@@ -22,6 +22,7 @@
 | Construction §11.3，引理 11.10 | 严格分支和等行分支的推导 | 若 $r_2=r_3>0$，增加假设 $r_3>r_5$。引理 11.13 已满足 |
 | Construction §11.5，v6 (11.28)，v7 (11.25) | $C$ 的指数，以及两支用截断前的签名计算指数 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
 | Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
+| Counting 定义 8.5，页 57–58 | (8.6)、(8.7) 和两侧允许的颜色 | 补上定义 2.24(1) 的条件，即两图的圆点格集合相同 |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
 
@@ -107,6 +108,17 @@ quasi-distinguished，因而不出现正的 $r_2=r_3$。
 命题 4.12 和 4.13 的组合结论对一般输入仍成立。
 
 ## 3. 按签名计数
+
+**坏奇偶部分。** 对 $B$ 型 $(1,1)$，左图只有一格，右图为空。
+仅按定义 8.5 的三个条件，左格可填 $\bullet,c,d$，共三种。
+要求两图圆点重合后剩 $c,d$，与 $\mathrm{GL}_1(\mathbb R)$ 的两种涂色相符。
+[BadExample.lean](../lean/CombUnipotent/CountingProof/BadExample.lean) 核验三个基数。
+一般地，令 $v$ 为左列去掉 $d$ 的高度加上右列高度。该列共同圆点数为
+$\lfloor v/2\rfloor$。这同时给出引理 9.2 的逆映射，见
+[BadPair.lean](../lean/CombUnipotent/CountingProof/BadPair.lean)
+和 [BadGL.lean](../lean/CombUnipotent/CountingProof/BadGL.lean)。
+
+**好奇偶部分。**
 
 令 $r_i=r_i(\check{\mathcal O})$，$k=(r_1-r_2)/2+1$。
 命题 10.9 中的对角平移对应 $(xy)^z$。去掉前两行，总次数相差 $r_1+r_2$。

@@ -115,3 +115,5 @@ import CombUnipotent.CountingProof.ABranching
 import CombUnipotent.CountingProof.FixedCount
 import CombUnipotent.CountingProof.BadLayers
 import CombUnipotent.CountingProof.BadPair
+import CombUnipotent.CountingProof.BadGL
+import CombUnipotent.CountingProof.BadExample
