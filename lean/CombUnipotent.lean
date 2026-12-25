@@ -94,3 +94,4 @@ import CombUnipotent.CountingProof.Independence
 import CombUnipotent.CountingProof.SelectedCM
 import CombUnipotent.CountingProof.SelectedSymbol
 import CombUnipotent.CountingProof.BDRecords
+import CombUnipotent.CountingProof.BDErase
