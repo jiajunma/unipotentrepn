@@ -81,3 +81,4 @@ import CombUnipotent.Orbit.CornerConstruction
 import CombUnipotent.Orbit.ResidualConstruction
 import CombUnipotent.Orbit.MatrixInduction
 import CombUnipotent.CountingProof.QuaternionicInput
+import CombUnipotent.CountingProof.QuaternionicCycle
