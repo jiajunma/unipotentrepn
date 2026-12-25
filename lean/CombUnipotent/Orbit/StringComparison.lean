@@ -56,10 +56,12 @@ variable {D : ∀ i, ClassicalSpace (M i)} (A : ∀ i, StandardString C X (D i) 
   (h : RealElement C X)
 include A
 
-theorem compare (hd : (∑ i : Fin l, (i.val+1) * finrank ℂ (M i)) = finrank ℂ V) :
+omit A in
+theorem compare_of_le (hb : ∀ i, (D i).gradingSignature ≤ h.pair i.val)
+    (hd : (∑ i : Fin l, (i.val+1) * finrank ℂ (M i)) = finrank ℂ V) :
     X^l = 0 ∧ ∀ i : Fin l, h.pair i.val = (D i).gradingSignature := by
   have hle (i : Fin l) (_ : i ∈ Finset.univ) : (i.val+1) * finrank ℂ (M i) ≤ h.mass i := by
-    obtain ⟨hp,hq⟩ := (A i).dominates h
+    obtain ⟨hp,hq⟩ := hb i
     rw [← (D i).gradingSignature_sum]
     exact Nat.mul_le_mul_left _ (Nat.add_le_add hp hq)
   have hi := Finset.sum_le_sum hle
@@ -70,13 +72,18 @@ theorem compare (hd : (∑ i : Fin l, (i.val+1) * finrank ℂ (M i)) = finrank �
   have hc := (Finset.sum_eq_sum_iff_of_le hle).mp he i (Finset.mem_univ i)
   have hv := Nat.mul_left_cancel (Nat.succ_pos _) hc
   have ht := (D i).gradingSignature_sum
-  obtain ⟨hp,hq⟩ := (A i).dominates h
+  obtain ⟨hp,hq⟩ := hb i
   exact Prod.ext (by omega) (by omega)
 
-/-- Agreement of (9.8) and the intrinsic algorithm, as a literal list. -/
-theorem read_eq (e : ((i : Fin l) → Fin (i.val+1) → M i) ≃ₗ[ℂ] V) :
+theorem compare (hd : (∑ i : Fin l, (i.val+1) * finrank ℂ (M i)) = finrank ℂ V) :
+    X^l = 0 ∧ ∀ i : Fin l, h.pair i.val = (D i).gradingSignature :=
+  compare_of_le h (fun i ↦ (A i).dominates h) hd
+
+omit A in
+theorem read_eq_of_le (hb : ∀ i, (D i).gradingSignature ≤ h.pair i.val)
+    (e : ((i : Fin l) → Fin (i.val+1) → M i) ≃ₗ[ℂ] V) :
     h.read l = List.ofFn fun i ↦ (D i).gradingSignature := by
-  obtain ⟨hz,he⟩ := compare A h (decomposition_size e)
+  obtain ⟨hz,he⟩ := compare_of_le h hb (decomposition_size e)
   have len (n k : ℕ) : (h.readFrom n k).length = k := by
     induction k generalizing n with
     | zero => rfl
@@ -88,6 +95,11 @@ theorem read_eq (e : ((i : Fin l) → Fin (i.val+1) → M i) ≃ₗ[ℂ] V) :
   rw [value,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hi] at hv
   rw [List.getElem_ofFn]
   exact hv.trans he'
+
+/-- Agreement of (9.8) and the intrinsic algorithm, as a literal list. -/
+theorem read_eq (e : ((i : Fin l) → Fin (i.val+1) → M i) ≃ₗ[ℂ] V) :
+    h.read l = List.ofFn fun i ↦ (D i).gradingSignature :=
+  read_eq_of_le h (fun i ↦ (A i).dominates h) e
 
 end StandardString
 end BMSZ.Orbit
