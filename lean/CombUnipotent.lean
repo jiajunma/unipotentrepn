@@ -214,3 +214,4 @@ import CombUnipotent.Orbit.SignedExistence
 import CombUnipotent.Orbit.ComplexPartition
 import CombUnipotent.Orbit.ComplexExistence
 import CombUnipotent.Orbit.HermitianOperator
+import CombUnipotent.Orbit.SpectralSign
