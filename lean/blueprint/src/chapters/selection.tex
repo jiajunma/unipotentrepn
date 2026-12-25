@@ -52,3 +52,48 @@
   The finite checks include the allowed symbols, layers, matching
   dots and uniqueness in rows and columns.
 \end{proof}
+
+\section{Integer coordinates for the paintings}
+
+\begin{lemma}[Column coordinates]
+  \label{lem:layer_table}
+  \lean{LayerCuts.Cuts, LayerCuts.Cuts.Valid, LayerCuts.Cuts.Allowed, LayerCuts.Cuts.read_valid, LayerCuts.Cuts.draw_mono, LayerCuts.Cuts.read_draw, LayerCuts.Cuts.draw_read}
+  \lean{LayerCuts.Table, LayerCuts.encode, LayerCuts.decode, LayerCuts.tableEquiv}
+  \leanok
+  For each column of height $n_j$ let $z_j,t_j,u_j,v_j$ be the
+  cumulative heights through $\bullet,s,r,c$ respectively. A painting
+  of one side amounts to
+  \[
+  0\le z_j\le t_j\le u_j\le v_j\le n_j,\qquad
+  v_j-u_j,\ n_j-v_j\le1,
+  \]
+  \[
+  t_{j+1}\le z_j,\qquad u_{j+1}\le t_j,\qquad v_{j+1}\le v_j .
+  \]
+  For a forbidden symbol its interval must be empty. For a pair
+  of paintings the two $z$ sequences must coincide.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each layer is a lower set. Equal $s$ entries in adjacent columns
+  are excluded exactly by $t_{j+1}\le z_j$ and likewise for $r$.
+  The intervals of $c,d$ have length at most one. Conversely the
+  inequalities imply that all four heights decrease weakly to the
+  right. Filling their successive differences recovers the original
+  entries. Only one side permits $s$ and only one permits $r$.
+\end{proof}
+
+\begin{lemma}[Signature in column coordinates]
+  \label{lem:layer_weight}
+  \lean{LayerCuts.card_cols, LayerCuts.read_delta, LayerCuts.Table.weight, LayerCuts.weight_encode, LayerCuts.signature_of_weight}
+  \leanok
+  \uses{lem:layer_table}
+  At fixed label the total number of boxes and the sum
+  $\sum_j (u_j+z_j-2t_j)$ over both paintings determine the signature.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In column $j$ the $r$ and $s$ intervals have respective lengths
+  $u_j-t_j$ and $t_j-z_j$. Their difference determines the
+  nonconstant contribution to $p-q$, and the size determines $p+q$.
+\end{proof}
