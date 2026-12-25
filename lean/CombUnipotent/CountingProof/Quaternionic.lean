@@ -144,14 +144,16 @@ def unmarkedC (h : Ordered a b) :
     (Σ s, CStar (markedA a b s) (markedB a b s)) ≃ CStar a b := by
   have e := emptyComponent (fun s ↦ CStar (markedA a b s) (markedB a b s))
     (fun _ τ ↦ (prop_10_1_CStar h τ).1)
-  simpa [markedA, markedB] using e
+  simpa [show markedA a b ∅ = a from by funext i; simp [markedA],
+    show markedB a b ∅ = b from by funext i; simp [markedB]] using e
 
 /-- The disjoint union statement of Proposition 10.1 for D*. -/
 def unmarkedD (m : ℕ) (h : Ordered a b) :
     (Σ s, DStar m (markedA a b s) (markedB a b s)) ≃ DStar m a b := by
   have e := emptyComponent (fun s ↦ DStar m (markedA a b s) (markedB a b s))
     (fun _ τ ↦ (prop_10_1_DStar h τ).1)
-  simpa [markedA, markedB] using e
+  simpa [show markedA a b ∅ = a from by funext i; simp [markedA],
+    show markedB a b ∅ = b from by funext i; simp [markedB]] using e
 
 /-- Proposition 10.8(a). Dropping the first left column of D* leaves the
 right r strip unchanged. It determines the old common dot heights. -/
@@ -168,7 +170,7 @@ theorem descentD_r (hs : Separated a b) (hl : ∀ i, b i ≤ leftD m a i)
     ((descentD hs hl) τ).rightSymbol i j = .r ↔ τ.symbol .R i j = .r := by
   have := τ.s_strip i
   simp [CStar.rightSymbol, DStar.symbol, descentD]
-  split_ifs <;> simp <;> omega
+  by_cases h : j < τ.t i <;> by_cases h' : j < a i <;> simp [h, h'] <;> omega
 
 
 /-- The positive and negative coordinates of (2.17) for C*. -/
@@ -624,7 +626,9 @@ theorem foldC_eq (hs : Separated a b) (τ : CStar a b) : foldC hs τ = τ.diagra
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [foldC, ih, liftD_diagram, liftC_diagram]
+    rw [foldC]
+    dsimp only
+    rw [ih, liftD_diagram, liftC_diagram]
 
 /-- The iterated lifts equal the signed row list of the D* correspondence. -/
 theorem foldD_eq (hs : Separated a b) (hl : ∀ i, b i ≤ leftD m a i)

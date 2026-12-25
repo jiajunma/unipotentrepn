@@ -3,6 +3,8 @@ import CombUnipotent.MYD.Lemma11_1_b
 import CombUnipotent.MYD.TailCorrection
 import CombUnipotent.MYD.Prop11_5_AtomicDischarge
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Orthogonal inputs to the cycle algorithm
 

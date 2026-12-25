@@ -10,6 +10,8 @@ Reference: [BMSZb] Proposition 10.8.
 import CombUnipotent.CountingProof.CorrespondenceM
 import CombUnipotent.CountingProof.ShapeShift
 
+set_option backward.isDefEq.respectTransparency false
+
 open Classical
 
 /-! ## Lift paint functions (B → M) -/
@@ -1955,7 +1957,7 @@ private theorem liftBM_card_balanced (r₁ r₂ : ℕ) (rest : DualPart)
        (σ.val.Q.paint (μQ.colLen 0 - 1) 0).layerOrd > 1).card +
     (Finset.univ.filter fun σ : PBPSet .Bminus μP.shiftLeft μQ =>
        (σ.val.Q.paint (μQ.colLen 0 - 1) 0).layerOrd ≤ 1).card := by
-    have h_univ := Finset.filter_card_add_filter_neg_card_eq_card
+    have h_univ := Finset.card_filter_add_card_filter_not
       (s := (Finset.univ : Finset (PBPSet .Bminus μP.shiftLeft μQ)))
       (p := fun σ => (σ.val.Q.paint (μQ.colLen 0 - 1) 0).layerOrd > 1)
     rw [Finset.card_univ] at h_univ

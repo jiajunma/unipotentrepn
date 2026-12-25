@@ -1,6 +1,8 @@
 import CombUnipotent.MYD.PaintedChain
 import CombUnipotent.MYD.CheckPaint
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Tail corrections on special shapes (BMSZ §11.2)
 

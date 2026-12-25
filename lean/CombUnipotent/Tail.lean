@@ -6,6 +6,8 @@ Reference: [BMSZb] Section 10.5; [BMSZ] Section 11.2.
 import CombUnipotent.Signature
 import CombUnipotent.Descent
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace PBP
 
 /-! ## Tail of a PBP (B/D types)

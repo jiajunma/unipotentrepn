@@ -46,7 +46,7 @@ theorem momentRight_eq_zero :
     (symplectic 1).momentRight (compactOrthogonal 1) phi = 0 := by
   apply LinearMap.ext
   intro z
-  rw [momentRight, comp_apply, bilAdjoint_phi, phi_apply, neg_smul, neg_add_cancel, zero_apply]
+  rw [momentRight, comp_apply, bilAdjoint_phi, phi_apply, neg_smul, neg_add_cancel, LinearMap.zero_apply]
 
 /-- The left moment in the symplectic plane. -/
 def e : Module.End ℂ (Coord 1 × Coord 1) :=
@@ -92,7 +92,7 @@ theorem range_e : range e = ker e := by
 theorem e_sq : e ^ 2 = 0 := by
   apply LinearMap.ext
   intro v
-  rw [pow_two, Module.End.mul_apply, zero_apply, ← mem_ker, ← range_e]
+  rw [pow_two, Module.End.mul_apply, LinearMap.zero_apply, ← mem_ker, ← range_e]
   exact ⟨v, rfl⟩
 
 private theorem length_two_finrank (a : ℂ) :

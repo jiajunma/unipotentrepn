@@ -18,6 +18,8 @@ import CombUnipotent.CountingProof.LiftRC
 import CombUnipotent.CountingProof.Correspondence
 import Mathlib.Algebra.Ring.Parity
 
+set_option backward.isDefEq.respectTransparency false
+
 open Classical
 
 /-! ## B-type recursion: dropping 2 rows = shiftLeft -/
@@ -5788,7 +5790,7 @@ private theorem validCol0_B_Qr_card_top_d (hP hQ : ℕ) (hle : hP ≤ hQ)
       -- Work on the ambient subtype {d // last=d} and split by the secondary predicate.
       -- Direct approach: use Finset filter cardinalities.
       -- Goal card = (card of ambient {last=d}) - (card of {last=d, ¬first=s}).
-      -- Use Finset.filter_card_add_filter_neg_card_eq_card.
+      -- Use Finset.card_filter_add_card_filter_not.
       let F := (Finset.univ : Finset (DSeq (hQ - hP + 1))).filter
         fun d => d.val ⟨hQ - hP, by omega⟩ = .d
       have hF_card : F.card = hQ - hP + 1 := by
@@ -5808,7 +5810,7 @@ private theorem validCol0_B_Qr_card_top_d (hP hQ : ℕ) (hle : hP ≤ hQ)
               ext d; simp [F, and_comm]
             rw [this]
           rw [heq, h_compl_card]
-        have := Finset.filter_card_add_filter_neg_card_eq_card (s := F)
+        have := Finset.card_filter_add_card_filter_not (s := F)
           (p := fun d => d.val ⟨0, by omega⟩ = .s)
         rw [hF_card, hFneg] at this
         omega

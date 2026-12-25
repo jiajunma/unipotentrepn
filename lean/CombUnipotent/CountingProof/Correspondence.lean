@@ -9,6 +9,8 @@ import CombUnipotent.CountingProof.LiftRC
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.Ring
 
+set_option backward.isDefEq.respectTransparency false
+
 open Classical
 
 /-! ## `shiftLeft` as `tail` on `colLens` -/
@@ -645,9 +647,10 @@ theorem X_r_tc_plus_X_c_tc_RC {μP μQ : YoungDiagram}
           · rw [hc]; decide
       rw [h_equiv]
       rw [Fintype.card_subtype_or_disjoint _ _
-          (Set.disjoint_iff.2 fun v ⟨hr, hc⟩ => by
-            change v.paint _ = .r at hr; change v.paint _ = .c at hc
-            rw [hr] at hc; exact DRCSymbol.noConfusion hc),
+              (fun _ h₁ h₂ v hv ↦ by
+                have hr := h₁ v hv
+                have hc := h₂ v hv
+                exact DRCSymbol.noConfusion (hr.symm.trans hc)),
           validCol0_card_top_r hQP (by omega), validCol0_card_top_c hQP (by omega)]; omega
     rw [h_R, h_C, hK_eq]; simp [tailCoeffs_scRC]
   · -- K ≥ 2
@@ -672,9 +675,10 @@ theorem X_r_tc_plus_X_c_tc_RC {μP μQ : YoungDiagram}
     rw [h_C]
     -- ValidCol0 top ∈ {.r,.c} = K + K = 2K
     rw [Fintype.card_subtype_or_disjoint _ _
-        (Set.disjoint_iff.2 fun v ⟨hr, hc⟩ => by
-          change v.paint _ = .r at hr; change v.paint _ = .c at hc
-          rw [hr] at hc; exact DRCSymbol.noConfusion hc)]
+              (fun _ h₁ h₂ v hv ↦ by
+                have hr := h₁ v hv
+                have hc := h₂ v hv
+                exact DRCSymbol.noConfusion (hr.symm.trans hc))]
     rw [validCol0_card_top_r hQP (by omega), validCol0_card_top_c hQP (by omega), hK_def]
     -- R_tc(RC) via TSeq bridge
     have h_R_val : Fintype.card {v : ValidCol0 μP μQ //
@@ -683,9 +687,7 @@ theorem X_r_tc_plus_X_c_tc_RC {μP μQ : YoungDiagram}
       -- Rewrite ∧(∨) as (∧)∨(∧), split, bridge each part
       rw [Fintype.card_congr (Equiv.subtypeEquivRight (fun v : ValidCol0 μP μQ => and_or_left)),
           Fintype.card_subtype_or_disjoint _ _
-            (Set.disjoint_iff.2 fun v hv => by
-              obtain ⟨⟨_, hr⟩, ⟨_, hc⟩⟩ := hv
-              rw [hr] at hc; exact DRCSymbol.noConfusion hc),
+            (fun _ h₁ h₂ v hv ↦ DRCSymbol.noConfusion ((h₁ v hv).2.symm.trans (h₂ v hv).2)),
           R_ValidCol0_tc_eq_TSeq_last hQP (by omega) hK2 .r, TSeq_card_last_r' _ (by omega),
           R_ValidCol0_tc_eq_TSeq_last hQP (by omega) hK2 .c, TSeq_card_last_c' _ (by omega)]
       omega
@@ -1104,9 +1106,10 @@ theorem card_PBPSet_D_combined (dp : DualPart) (μP μQ : YoungDiagram)
             tailClassOfSymbol (v.paint (μP.colLen 0 - 1)) = .RC} = 2 * K := by
           simp_rw [tailClassOfSymbol_RC]
           rw [Fintype.card_subtype_or_disjoint _ _
-              (Set.disjoint_iff.2 fun v ⟨hr, hc⟩ => by
-                change v.paint _ = .r at hr; change v.paint _ = .c at hc
-                rw [hr] at hc; exact DRCSymbol.noConfusion hc),
+              (fun _ h₁ h₂ v hv ↦ by
+                have hr := h₁ v hv
+                have hc := h₂ v hv
+                exact DRCSymbol.noConfusion (hr.symm.trans hc)),
               validCol0_card_top_r hQP hQP_lt, validCol0_card_top_c hQP hQP_lt, hK_def]; omega
         have h_rc : Fintype.card {τ : PBPSet .D μP μQ // tailClass_D τ.val = .RC} =
             (countPBP_D (r₁ :: r₂ :: rest)).2.1 :=
@@ -1320,9 +1323,10 @@ theorem card_PBPSet_D_combined (dp : DualPart) (μP μQ : YoungDiagram)
             tailClassOfSymbol (v.paint (μP.colLen 0 - 1)) = .RC} = (tailCoeffs K).1.2.1 := by
           simp_rw [tailClassOfSymbol_RC]
           rw [Fintype.card_subtype_or_disjoint _ _
-              (Set.disjoint_iff.2 fun v ⟨hr, hc⟩ => by
-                change v.paint _ = .r at hr; change v.paint _ = .c at hc
-                rw [hr] at hc; exact DRCSymbol.noConfusion hc)]
+              (fun _ h₁ h₂ v hv ↦ by
+                have hr := h₁ v hv
+                have hc := h₂ v hv
+                exact DRCSymbol.noConfusion (hr.symm.trans hc))]
           rw [validCol0_card_top_r hQP hQP_lt, validCol0_card_top_c hQP hQP_lt,
               hK_def, tailCoeffs_tRC _ hK_pos']; omega
         constructor

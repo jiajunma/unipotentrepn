@@ -164,13 +164,13 @@ theorem isNilpotent_momentLeft_iff :
     ext y
     rw [pow_succ, Module.End.mul_apply]
     change (C.momentRight D f ^ n) (f (C.bilAdjoint D f y)) = 0
-    rw [C.momentRight_pow_apply, hn, zero_apply, map_zero]
+    rw [C.momentRight_pow_apply, hn, LinearMap.zero_apply, map_zero]
   · rintro ⟨n, hn⟩
     refine ⟨n + 1, ?_⟩
     ext x
     rw [pow_succ, Module.End.mul_apply]
     change (C.momentLeft D f ^ n) (C.bilAdjoint D f (f x)) = 0
-    rw [← C.bilAdjoint_intertwine_pow, hn, zero_apply, map_zero]
+    rw [← C.bilAdjoint_intertwine_pow, hn, LinearMap.zero_apply, map_zero]
 
 theorem momentRight_mem_range (y : W) : C.momentRight D f y ∈ range f :=
   ⟨C.bilAdjoint D f y, rfl⟩
@@ -425,7 +425,7 @@ def descentGrading : Module.End ℂ (V ⧸ ker e) := by
   intro x hx
   rw [mem_ker]
   apply (Submodule.Quotient.mk_eq_zero _).mpr
-  rw [mem_ker, neg_apply, map_neg, ← he.2 x, mem_ker.mp hx, map_zero]
+  rw [mem_ker, LinearMap.neg_apply, map_neg, ← he.2 x, mem_ker.mp hx, map_zero]
 
 theorem descentGrading_apply (x : V) :
     C.descentGrading he ((ker e).mkQ x) = (ker e).mkQ (-C.S x) := rfl

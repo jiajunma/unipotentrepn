@@ -12,6 +12,8 @@ Strategy (mirrors CorrespondenceC.lean):
 -/
 import CombUnipotent.CountingProof.CorrespondenceB
 
+set_option backward.isDefEq.respectTransparency false
+
 open Classical
 
 /-! ## M→B descent -/

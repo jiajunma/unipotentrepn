@@ -38,6 +38,10 @@ theorem Q_dot_left_of_C (τ : PBP) (hγ : τ.γ = .C)
   by_contra hne
   exact τ.Q_s_rightmost_of_C hγ (τ.Q_nonDot_eq_s_of_C hγ i k hmem_k hne) hmem
 
+theorem mem_dotDiag_iff {D : PaintedYoungDiagram} {hm : D.layerMonotone} {i j : ℕ} :
+    (i, j) ∈ dotDiag D hm ↔ (i, j) ∈ D.shape ∧ D.paint i j = .dot := by
+  exact Finset.mem_filter
+
 theorem dotDiag_colLen_ge_Q_colLen_succ_of_C (τ : PBP) (hγ : τ.γ = .C) (k : ℕ) :
     (dotDiag τ.Q τ.mono_Q).colLen k ≥ τ.Q.shape.colLen (k + 1) := by
   by_contra h; push_neg at h
@@ -46,14 +50,14 @@ theorem dotDiag_colLen_ge_Q_colLen_succ_of_C (τ : PBP) (hγ : τ.γ = .C) (k : 
   have hdk_mem := τ.Q.shape.isLowerSet (Prod.mk_le_mk.mpr ⟨le_rfl, Nat.le_succ k⟩) hd_mem
   have hdk_dot := τ.Q_dot_left_of_C hγ hd_mem
   have : (d, k) ∈ (dotDiag τ.Q τ.mono_Q) := by
-    simp only [dotDiag, YoungDiagram.mem_mk, Finset.mem_filter, YoungDiagram.mem_cells]
+    rw [mem_dotDiag_iff]
     exact ⟨hdk_mem, hdk_dot⟩
   exact absurd this (by rw [YoungDiagram.mem_iff_lt_colLen]; omega)
 
 theorem dotDiag_le (D : PaintedYoungDiagram) (hm : D.layerMonotone) :
     dotDiag D hm ≤ D.shape := by
   intro ⟨i, j⟩ hmem
-  simp only [dotDiag, YoungDiagram.mem_mk, Finset.mem_filter, YoungDiagram.mem_cells] at hmem
+  rw [mem_dotDiag_iff] at hmem
   exact hmem.1
 
 /-! ## Dot+s layer count
@@ -74,12 +78,16 @@ def dotSdiag (D : PaintedYoungDiagram) (hm : D.layerMonotone) : YoungDiagram whe
     have hle' := Prod.mk_le_mk.mp hle
     exact le_trans (hm i₂ j₂ i₁ j₁ hle'.1 hle'.2 hmem.1) hmem.2
 
+theorem mem_dotSdiag_iff {D : PaintedYoungDiagram} {hm : D.layerMonotone} {i j : ℕ} :
+    (i, j) ∈ dotSdiag D hm ↔ (i, j) ∈ D.shape ∧ (D.paint i j).layerOrd ≤ 1 := by
+  exact Finset.mem_filter
+
 /-- i < dotSdiag.colLen(j) → paint(i, j).layerOrd ≤ 1. -/
 theorem layerOrd_le_one_of_lt_dotSdiag_colLen (D : PaintedYoungDiagram)
     (hm : D.layerMonotone) {i j : ℕ} (h : i < (dotSdiag D hm).colLen j) :
     (D.paint i j).layerOrd ≤ 1 := by
   have hmem : (i, j) ∈ dotSdiag D hm := YoungDiagram.mem_iff_lt_colLen.mpr h
-  simp only [dotSdiag, YoungDiagram.mem_mk, Finset.mem_filter, YoungDiagram.mem_cells] at hmem
+  rw [mem_dotSdiag_iff] at hmem
   exact hmem.2
 
 /-- Count of dot+s cells in column j.
@@ -509,7 +517,7 @@ theorem descent_eq_implies_cols_ge1_D (τ₁ τ₂ : PBP)
 theorem dotSdiag_le_shape (D : PaintedYoungDiagram) (hm : D.layerMonotone) :
     dotSdiag D hm ≤ D.shape := by
   intro ⟨i, j⟩ hmem
-  simp only [dotSdiag, YoungDiagram.mem_mk, Finset.mem_filter, YoungDiagram.mem_cells] at hmem
+  rw [mem_dotSdiag_iff] at hmem
   exact hmem.1
 
 /-- layerOrd > 1 at (i, j) in shape → i ≥ dotSdiag.colLen(j).
@@ -560,8 +568,8 @@ theorem Q_colLen_succ_le_dotScolLen_C (τ : PBP) (hγ : τ.γ = .C) (j : ℕ) :
   -- dotDiag ≤ dotSdiag (dot ⊆ dot+s)
   have hdot_le_dotS : dotDiag τ.P τ.mono_P ≤ dotSdiag τ.P τ.mono_P := by
     intro ⟨a, b⟩ h
-    simp only [dotDiag, dotSdiag, YoungDiagram.mem_mk, Finset.mem_filter,
-      YoungDiagram.mem_cells] at h ⊢
+    rw [mem_dotDiag_iff] at h
+    rw [mem_dotSdiag_iff]
     exact ⟨h.1, by rw [h.2]; simp [DRCSymbol.layerOrd]⟩
   -- Chain via colLen monotonicity
   calc τ.Q.shape.colLen (j + 1)
@@ -633,7 +641,7 @@ theorem descent_inj_CD (τ₁ τ₂ : PBP)
         · have hcl : i < dotScolLen τ.P j := by
             rw [dotScolLen_eq_dotSdiag_colLen _ τ.mono_P]
             rw [YoungDiagram.mem_iff_lt_colLen.symm]
-            simp [dotSdiag, Finset.mem_filter, YoungDiagram.mem_cells, hmem, hd, DRCSymbol.layerOrd]
+            simp [mem_dotSdiag_iff, hmem, hd, DRCSymbol.layerOrd]
           right; rw [if_neg hcr, if_pos hcl]
       -- Main proof: 4-way case split on dot vs non-dot
       have key := hdescL i j
@@ -748,7 +756,7 @@ theorem descent_eq_implies_cols_ge1_MB (τ₁ τ₂ : PBP)
     · left; rw [if_pos hcl]
     · have hcr : i < dotScolLen τ.Q j := by
         rw [dotScolLen_eq_dotSdiag_colLen _ τ.mono_Q, YoungDiagram.mem_iff_lt_colLen.symm]
-        simp [dotSdiag, Finset.mem_filter, YoungDiagram.mem_cells, hm, hd, DRCSymbol.layerOrd]
+        simp [mem_dotSdiag_iff, hm, hd, DRCSymbol.layerOrd]
       right; rw [if_neg hcl, if_pos hcr]
   -- Step 1: Q recovery (same pattern as C→D P recovery)
   have hQ : ∀ i j, τ₁.Q.paint i j = τ₂.Q.paint i j := by
@@ -810,13 +818,13 @@ theorem descent_eq_implies_cols_ge1_MB (τ₁ τ₂ : PBP)
         -- τ₂.P.paint = dot → (i,j) ∈ dotSdiag₂ → i < dotScolLen₂. Contradiction with h2.
         exact absurd (by
           rw [dotScolLen_eq_dotSdiag_colLen _ τ₂.mono_P, YoungDiagram.mem_iff_lt_colLen.symm]
-          simp only [dotSdiag, YoungDiagram.mem_mk, Finset.mem_filter, YoungDiagram.mem_cells]
+          rw [mem_dotSdiag_iff]
           exact ⟨hp₂, by rw [key.symm]; simp [DRCSymbol.layerOrd]⟩ : i < dotScolLen τ₂.P j) h2
       · -- symmetric: τ₂ in dot+s, τ₁ not
         rw [if_neg h1, if_pos h2] at key
         exact absurd (by
           rw [dotScolLen_eq_dotSdiag_colLen _ τ₁.mono_P, YoungDiagram.mem_iff_lt_colLen.symm]
-          simp only [dotSdiag, YoungDiagram.mem_mk, Finset.mem_filter, YoungDiagram.mem_cells]
+          rw [mem_dotSdiag_iff]
           exact ⟨hp, by rw [key]; simp [DRCSymbol.layerOrd]⟩ : i < dotScolLen τ₁.P j) h1
       · rw [if_neg h1, if_neg h2] at key; exact key
     · rw [τ₁.P.paint_outside i j hp, τ₂.P.paint_outside i j (hshapeP ▸ hp)]
@@ -877,7 +885,7 @@ theorem descent_recovery_BM (τ₁ τ₂ : PBP)
     · left; rw [if_pos hcr]
     · have hcl : i < dotScolLen τ.P j := by
         rw [dotScolLen_eq_dotSdiag_colLen _ τ.mono_P, YoungDiagram.mem_iff_lt_colLen.symm]
-        simp [dotSdiag, Finset.mem_filter, YoungDiagram.mem_cells, hm, hd, DRCSymbol.layerOrd]
+        simp [mem_dotSdiag_iff, hm, hd, DRCSymbol.layerOrd]
       right; rw [if_neg hcr, if_pos hcl]
   -- Step 1: P recovery (same as C→D)
   have hP : ∀ i j, τ₁.P.paint i j = τ₂.P.paint i j := by

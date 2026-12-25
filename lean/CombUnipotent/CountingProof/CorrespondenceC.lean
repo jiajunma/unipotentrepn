@@ -8,6 +8,8 @@ Reference: [BMSZb] Proposition 10.12.
 -/
 import CombUnipotent.CountingProof.Correspondence
 
+set_option backward.isDefEq.respectTransparency false
+
 open Classical
 
 /-! ## Helper lemmas for C→D descent -/

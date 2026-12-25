@@ -3,6 +3,8 @@ import CombUnipotent.MYD.PairShift
 import CombUnipotent.MYD.TailCorrection
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Signature distributions and the generating functions of [BMSZb, §10.6]
 
@@ -39,11 +41,7 @@ theorem nodup_table (l : Terms) : ((table l).map Prod.fst).Nodup := by
 
 private theorem coeff_decide (l : Terms) (u : Exponent) :
     coeff l u = @List.count Exponent instBEqOfDecidableEq u l := by
-  rw [coeff, List.count_eq_countP, @List.count_eq_countP Exponent instBEqOfDecidableEq]
-  congr 1
-  funext v
-  apply Bool.eq_iff_iff.mpr
-  simp
+  rfl
 
 theorem sum_coeff (l : Terms) : ∑ u ∈ l.toFinset, coeff l u = l.length := by
   refine Eq.trans ?_ (List.sum_toFinset_count_eq_length l)
@@ -560,7 +558,9 @@ theorem degree_signatureTerms {dp : DualPart} {γ : RootType} (hs : dp.SortedGE)
   obtain ⟨τ, hτ, rfl⟩ := List.mem_map.mp hu
   obtain ⟨rfl, hl, hr⟩ := (mem_atSelection _ _ _ _).mp hτ
   rw [specialDegree, ← columnLists_empty dp τ.γ hs hp hg, ← shapes_colLens,
-    ← hl, ← hr, sum_cols, sum_cols, τ.P.card_eq_sum_countSym, τ.Q.card_eq_sum_countSym]
+    ← hl, ← hr]
+  dsimp only
+  rw [sum_cols, sum_cols, τ.P.card_eq_sum_countSym, τ.Q.card_eq_sum_countSym]
   cases he : τ.γ <;> simp [PBP.signature, he] <;> omega
 
 /-- Restoring the first two rows adds their lengths to the degree. -/

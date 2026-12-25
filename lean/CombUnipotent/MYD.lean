@@ -24,6 +24,8 @@ import CombUnipotent.PBP
 import CombUnipotent.Signature
 import CombUnipotent.Tail
 
+set_option backward.isDefEq.respectTransparency false
+
 open Int
 
 /-! ## ILS: Irreducible Local System -/
@@ -1483,7 +1485,7 @@ theorem lemma_11_1_signed_first_entry_mem_SignTargetSet
 theorem lemma_11_1_b_bijection {α β : Type*} [Finite α] [Fintype β]
     (f : α → β) (e : α ≃ β) (hf : Function.Injective f) :
     Function.Bijective f :=
-  ⟨hf, hf.surjective_of_fintype e⟩
+  ⟨hf, hf.surjective_of_finite e⟩
 
 /-- **Lemma 11.1(b) target for `N = 0`**: if `|O| = 0`, the target
     set is `{(0, 0)}`. -/
@@ -4911,7 +4913,7 @@ theorem ac_twist_charTwist_surjective (j : ℤ) (ε_wp : Fin 2) :
 theorem surjectivity_from_counting {α β : Type*} [Finite α] [Fintype β]
     (f : α → β) (e : α ≃ β) (hf : Function.Injective f) :
     Function.Surjective f :=
-  hf.surjective_of_fintype e
+  hf.surjective_of_finite e
 
 end BMSZ
 

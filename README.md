@@ -13,7 +13,9 @@ counting and associated-cycle algorithms. For a dual partition, use
 extended paintings and their cycles. An unsuccessful descent returns `none`.
 A successfully computed zero cycle returns `some []`.
 
-Run `lake build` from `lean/`, followed by `lake env lean blueprint/Reader.lean`
+The project pins Lean and mathlib to v4.37.1. From `lean/`, run
+`lake exe cache get` on a fresh checkout, then `lake build`.
+Run `lake env lean blueprint/Reader.lean`
 to check each blueprint tag, Lean declaration and its axiom dependencies and
 write the static reader. The PDF uses the same chapters via
 `lean/blueprint/src/print.tex`. Run pdfLaTeX there until references settle.

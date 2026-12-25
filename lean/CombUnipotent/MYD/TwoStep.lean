@@ -1,5 +1,7 @@
 import CombUnipotent.MYD.TailCorrection
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The two lifts in [BMSZ, Lemma 11.5]
 
@@ -297,12 +299,12 @@ theorem twoStep_split_length (h : TwoStepData τ E n p q)
     · by_cases hx : 0 < xy.1
       · simp only [cutPlus, List.headD, hx, ↓reduceIte, List.flatMap_cons, List.flatMap_nil,
           List.append_nil, checkedAugment, hp, true_and]
-        split_ifs <;> simp <;> omega
+        split_ifs <;> (try simp) <;> omega
       · simp [cutPlus, hx]
     · by_cases hy : 0 < xy.2
       · simp only [cutMinus, List.headD, hy, ↓reduceIte, List.flatMap_cons, List.flatMap_nil,
           List.append_nil, checkedAugment, hq, and_true, true_and]
-        split_ifs <;> simp <;> omega
+        split_ifs <;> (try simp) <;> omega
       · simp [cutMinus, hy]
 
 end ILS

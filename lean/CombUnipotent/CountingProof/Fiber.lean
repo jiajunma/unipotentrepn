@@ -109,11 +109,11 @@ theorem liftPBP_D_injective {μP μQ : YoungDiagram}
             (liftPBP_D σ₂ col0₂ h_cond₂ hQP).val.P.paint :=
     congr_arg (fun τ => τ.P.paint) hval
   have hcol0 : col0₁.paint = col0₂.paint := by
-    ext i; have := congr_fun (congr_fun hP i) 0; simp [liftPaint_D] at this; exact this
+    ext i; have := congr_fun (congr_fun hP i) 0; exact this
   have hcol0_eq : col0₁ = col0₂ := by
     cases col0₁; cases col0₂; simp only [ValidCol0.mk.injEq]; exact hcol0
   have hσP : σ₁.val.P.paint = σ₂.val.P.paint := by
-    ext i j; have := congr_fun (congr_fun hP i) (j + 1); simp [liftPaint_D] at this; exact this
+    ext i j; have := congr_fun (congr_fun hP i) (j + 1); exact this
   have hσQ : σ₁.val.Q = σ₂.val.Q := by
     apply PaintedYoungDiagram.ext' (by rw [σ₁.prop.2.2, σ₂.prop.2.2])
     ext i j

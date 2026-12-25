@@ -71,14 +71,22 @@ def html (s : String) :=
 
 def repo := "https://github.com/jiajunma/unipotentrepn/blob/main/lean/"
 
-def checkedLink (s : String) : CommandElabM String := do
+def mathlibRevision : IO String := do
+  let manifest ← IO.ofExcept <| Json.parse (← IO.FS.readFile "lake-manifest.json")
+  let packages ← IO.ofExcept <| manifest.getObjValAs? (Array Json) "packages"
+  for pkg in packages do
+    if (pkg.getObjValAs? String "name").toOption == some "mathlib" then
+      return ← IO.ofExcept <| pkg.getObjValAs? String "rev"
+  throw <| IO.userError "Missing mathlib in lake-manifest.json"
+
+def checkedLink (rev s : String) : CommandElabM String := do
   let env ← getEnv
   let n := s.toName
   let some idx := env.getModuleIdxFor? n | throwError "Unknown Lean declaration {s}"
   let some range ← findDeclarationRanges? n | throwError "Missing source for {s}"
   let path := env.header.moduleNames[idx.toNat]!.toString.replace "." "/"
   let base := if path.startsWith "Mathlib/" then
-    "https://github.com/leanprover-community/mathlib4/blob/v4.28.0/" else repo
+    s!"https://github.com/leanprover-community/mathlib4/blob/{rev}/" else repo
   for ax in ← collectAxioms n do
     unless ["propext", "Quot.sound", "Classical.choice"].contains ax.toString do
       throwError "{s} depends on {ax}"
@@ -115,13 +123,14 @@ def formatProse (s : String) := Id.run do
   return res
 
 def reader (all : Array Item) : CommandElabM Unit := do
+  let rev ← mathlibRevision
   let tags := all.toList.map (·.tag) |>.filter (· != "")
   unless tags.eraseDups.length == tags.length do throwError "Duplicate tag"
   let mut links : Std.HashMap String String := {}
   let mut toc := ""
   let mut body := ""
-  let mut ch := 0
-  let mut no := 0
+  let mut ch : Nat := 0
+  let mut no : Nat := 0
   for i in all do
     let check := fun (msg : String) => s!"{i.file}:{i.line} {msg}"
     for dep in i.uses ++ refs i.body ++ refs i.title do
@@ -129,7 +138,7 @@ def reader (all : Array Item) : CommandElabM Unit := do
     let mut source := ""
     for s in i.decls do
       if !links.contains s then
-        try links := links.insert s (← checkedLink s)
+        try links := links.insert s (← checkedLink rev s)
         catch e => logError (check (← e.toMessageData.toString))
       source := source ++ links.getD s ""
     let title := formatProse i.title
