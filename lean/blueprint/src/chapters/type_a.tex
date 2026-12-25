@@ -1,0 +1,206 @@
+\chapter{General linear and unitary groups}
+\label{chap:type_a}
+
+In this chapter $\lambda=\check{\mathcal O}$ is given by its rows
+and $\mu=\lambda^t$ is the shape being painted. We include the empty
+diagram. In the mathematics indices start at one. In Lean the index
+of a row length $d$ is $d-1$.
+
+\section{The two general linear groups}
+
+\begin{lemma}[One final strip]
+  \label{lem:a_strip}
+  \lean{BMSZ.TypeA.Strip, BMSZ.TypeA.strip_iff, BMSZ.TypeA.multiplicity, BMSZ.TypeA.CutsA, BMSZ.TypeA.stripEquiv, BMSZ.TypeA.strip_card}
+  \leanok
+  A subdiagram $\nu$ obtained by removing at most one box in
+  each column of $\mu$ is equivalent to a family of integers
+  $0\le t_i\le r_i(\mu)-r_{i+1}(\mu)$. Here
+  $t_i=r_i(\mu)-r_i(\nu)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Containment and the column bound amount to the interlacing
+  inequalities $r_i(\mu)\ge r_i(\nu)\ge r_{i+1}(\mu)$.
+  The intervals imply that the resulting lengths are decreasing.
+  Zero lengths beyond the last row force no extra choices.
+\end{proof}
+
+\begin{proposition}[Counting (2.4), (7.8), (7.9)]
+  \label{prop:a_gl}
+  \lean{BMSZ.TypeA.LinearOK, BMSZ.TypeA.AR, BMSZ.TypeA.AH, BMSZ.TypeA.dot_height, BMSZ.TypeA.LinearOK.even_part}
+  \lean{BMSZ.TypeA.realStrip, BMSZ.TypeA.realEquiv, BMSZ.TypeA.AR.sign_iff, BMSZ.TypeA.AR.sign_inj}
+  \lean{BMSZ.TypeA.mult_diagram, BMSZ.TypeA.eq_7_8, BMSZ.TypeA.quaternionic_iff, BMSZ.TypeA.eq_7_9}
+  \leanok
+  \uses{lem:a_strip, lem:layer_table}
+  Write $m_i$ for the multiplicity of $i$ in $\lambda$.
+  The number of real general linear paintings is $\prod_i(m_i+1)$.
+  The signs prescribed on the factors of (2.4) determine the painting.
+  The quaternionic count is one if every row of $\lambda$ is even
+  and zero otherwise.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Delete the $d$ boxes to obtain $\nu$. If a column of $\nu$
+  has height $b$, exactly $2\lfloor b/2\rfloor$ boxes are dots
+  and the remaining box, if present, is $c$. These dot heights
+  decrease along the columns and hence give a legal inverse.
+  The sign on factor $j$ records whether the $j$th column lost a box.
+  In the quaternionic case every box is a dot.
+\end{proof}
+
+\begin{corollary}[Counting Proposition 7.4 and Theorem 2.12]
+  \label{cor:a_gl_rep}
+  \lean{BMSZ.TypeA.prop_7_4_real, BMSZ.TypeA.prop_7_4_quaternionic, BMSZ.TypeA.thm_2_12_real, BMSZ.TypeA.thm_2_12_quaternionic}
+  \leanok
+  \uses{prop:a_gl}
+  The product of the two counts on the separate parity parts
+  equals the count for $\lambda$. Given the coherent continuation
+  multiplicity and injectivity of the indicated induction map,
+  that map is bijective.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Each positive row length occurs in only one part. Apply the
+  two formulas above and compare finite cardinalities.
+\end{proof}
+
+\section{Unitary paintings}
+
+\begin{definition}[Counting (2.5) and Construction (12.3)]
+  \label{def:a_unitary}
+  \lean{BMSZ.TypeA.UnitaryOK, BMSZ.TypeA.UA, BMSZ.TypeA.signature, BMSZ.TypeA.unitaryFlip, BMSZ.TypeA.count_flip}
+  \leanok
+  \uses{prop:a_gl}
+  A unitary painting has alphabet $\{\bullet,s,r\}$ and even
+  dot counts in each row. Its signature is
+  $(\#\bullet/2+\#r,\#\bullet/2+\#s)$.
+  Transpose the diagram, replacing $s,r$ by $c,d$, respectively.
+  This identifies the paintings with real general linear paintings
+  of the transposed shape.
+\end{definition}
+
+\begin{theorem}[Signed diagrams in (7.11)]
+  \label{thm:a_signed}
+  \lean{BMSZ.TypeA.Signed, BMSZ.TypeA.columns_of_totals, BMSZ.TypeA.signedEquiv, BMSZ.TypeA.unitaryEquiv, BMSZ.TypeA.unitary_value}
+  \lean{BMSZ.TypeA.AR.core_row, BMSZ.TypeA.AR.dots_sum, BMSZ.TypeA.AR.d_sum, BMSZ.TypeA.first_formula, BMSZ.TypeA.unitary_signature}
+  \lean{BMSZ.TypeA.unitaryFixedEquiv, BMSZ.TypeA.eq_7_11}
+  \leanok
+  \uses{def:a_unitary, lem:a_strip}
+  For any shape and fixed signature the unitary paintings and
+  signed Young diagrams of that shape and signature are in bijection.
+  A row ending in $r$ contributes a positive initial sign.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $n_i=c_i(\mu)$ and let $a_i$ count rows of length $i$
+  ending in $r$. By the strip description the $a_i$ range
+  independently from $0$ to $n_i-n_{i+1}$. The negative
+  multiplicity is the complementary integer. In the diagram
+  after erasing $r$, the $i$th column has height $n_i-a_i$.
+  Rounding every row down to even length to recover the dot
+  diagram gives two columns of height $n_{2j}-a_{2j}$ in
+  positions $2j-1,2j$. Hence the first signature entry is
+  \[
+    \sum_j(n_{2j}-a_{2j})+\sum_i a_i
+       =\sum_j n_{2j}+\sum_j a_{2j-1}.
+  \]
+  This is the number of positive boxes in the signed diagram
+  with alternating signs. The total number of boxes gives the
+  second entry. The identification with geometric orbits is an
+  additional input.
+\end{proof}
+
+\begin{lemma}[Counting Lemma 7.6 and (2.6)]
+  \label{lem:a_split}
+  \lean{BMSZ.TypeA.Paired, BMSZ.TypeA.Split, BMSZ.TypeA.lemma_7_6, BMSZ.TypeA.Paired.split, BMSZ.TypeA.Split.unique, BMSZ.TypeA.split_iff}
+  \lean{BMSZ.TypeA.Split.total, BMSZ.TypeA.Split.required_good, BMSZ.TypeA.cover_odd}
+  \leanok
+  \uses{lem:decompose_mixed}
+  Let $e$ be the parity of $|\lambda|$ for the linear group and
+  of $|\lambda|+1$ for the cover. The bad part has transpose
+  with even rows exactly when $\lambda=g\sqcup_r b\sqcup_r b$
+  with $g$ of parity $e$ and $b$ of opposite parity. This
+  decomposition is unique. For the cover it forces even total size.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The multiplicities of bad rows are differences of consecutive
+  row lengths of the transposed bad part. Conversely, pairing equal
+  rows makes each of these lengths even. Removing the pairs
+  preserves the parity of the total. In odd size for the cover
+  the good rows would be even, which is impossible.
+\end{proof}
+
+\begin{theorem}[The count in (2.6)--(2.8), (7.15)]
+  \label{thm:a_count}
+  \lean{BMSZ.TypeA.signedList, BMSZ.TypeA.signedList_mem, BMSZ.TypeA.signedList_nodup, BMSZ.TypeA.fixedList_card, BMSZ.TypeA.unitaryCount}
+  \lean{BMSZ.TypeA.thm_2_15, BMSZ.TypeA.no_split, BMSZ.TypeA.thm_2_15_cover_odd, BMSZ.TypeA.test_2_7, BMSZ.TypeA.residual_size}
+  \lean{BMSZ.TypeA.thm_7_7_list, BMSZ.TypeA.eq_7_15, BMSZ.TypeA.spherical_bad, BMSZ.TypeA.branching_eq, BMSZ.TypeA.thm_2_16}
+  \lean{BMSZ.TypeA.example_2_14, BMSZ.TypeA.mixed}
+  \leanok
+  \uses{lem:a_split, thm:a_signed}
+  The product of the two branching factors of \S7.3 is zero
+  unless the split exists and $p,q\ge |b|$. Otherwise it is the
+  number of unitary paintings on $g^t$ of signature
+  $(p-|b|,q-|b|)$. With the representation multiplicities and
+  wavefront injectivity of induction as hypotheses, (2.8) is bijective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the bad factor, (7.14) is the even-row test in
+  Lemma~\ref{lem:a_split}. On the good factor enumerate the
+  positive multiplicities in increasing order for each length.
+  The list is exhaustive without repetitions. Filtering by
+  the shifted signature gives exactly the smaller list, term
+  for term. Example 2.14 gives six choices for $(6,5)$.
+  Inserting two rows of length two and replacing the signature
+  by $(8,7)$ leaves this list unchanged.
+\end{proof}
+
+\section{The unitary theta tower}
+
+\begin{lemma}[Construction Lemma 12.3]
+  \label{lem:a_descent}
+  \lean{BMSZ.TypeA.UA.paint_r, BMSZ.TypeA.UA.ext_r, BMSZ.TypeA.UA.descend, BMSZ.TypeA.UA.signed_descend, BMSZ.TypeA.UA.descend_r}
+  \lean{BMSZ.TypeA.UA.Rule, BMSZ.TypeA.UA.rule_iff, BMSZ.TypeA.Good.step, BMSZ.TypeA.lemma_12_3}
+  \leanok
+  \uses{thm:a_signed, lem:a_split}
+  Remove the first column and keep the locations of surviving
+  $r$ boxes. There is exactly one legal way to fill the other
+  boxes with dots and $s$. The new label is the cover just
+  when the old label was linear and the old size was odd.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In column $i$ the $r$ boxes are exactly its bottom $a_i$
+  boxes. Discarding the first pair of signed multiplicities
+  shifts this condition by one column. The inverse of
+  Theorem~\ref{thm:a_signed} gives the unique new painting.
+  Subtracting the first column length from the size gives the
+  stated parity rule.
+\end{proof}
+
+\begin{proposition}[The indices of Construction Theorem 12.5]
+  \label{prop:a_tower}
+  \lean{BMSZ.TypeA.PUP, BMSZ.TypeA.levels, BMSZ.TypeA.levels_inj, BMSZ.TypeA.PUP.descend_eq, BMSZ.TypeA.PUP.height, BMSZ.TypeA.PUP.dimension}
+  \lean{BMSZ.TypeA.PUP.tower_zero, BMSZ.TypeA.PUP.tower_step, BMSZ.TypeA.PUP.tower_injective, BMSZ.TypeA.thm_12_5_indices, BMSZ.TypeA.example_12_4, BMSZ.TypeA.thm_12_5}
+  \leanok
+  \uses{lem:a_descent, thm:a_count}
+  The full sequence of signatures and labels, including the
+  terminal label, recovers the painting. The number of such
+  towers at fixed good-parity input agrees with the count in
+  Theorem~\ref{thm:a_count}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Recover the tail by induction. Its first-column signature
+  and total signature, together with the original signature,
+  determine both discarded multiplicities. In Example 12.4 the
+  sequence is
+  $\mathrm U(4,5),\widetilde{\mathrm U}(2,2),\mathrm U(0,1),
+    \widetilde{\mathrm U}(0,0)$.
+  The formal implication to bijectivity assumes a well-defined
+  representation map separating the towers and the coherent
+  continuation multiplicity. It makes no assertion about analytic
+  unitarity of that map.
+\end{proof}
