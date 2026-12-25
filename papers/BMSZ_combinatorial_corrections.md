@@ -99,7 +99,10 @@ $c_1(\check{\mathcal O})$ 和 $c_1(\check{\mathcal O})-1$。
 
 [SignatureCounts.lean](../lean/CombUnipotent/CountingProof/SignatureCounts.lean)
 证明次数约束，验证这些输入的全系数，并证明在 $(1,1)$ 处还原原数值递推。
-一般 B、D 的逐系数等式仍须证明。次数条件本身只决定公因子。
+[OrthogonalSignatures.lean](../lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean)
+进一步证明了每个好奇偶 B、D 对偶轨道在空选择时的逐系数等式。
+固定尾类后，尾签名唯一决定整列。两次下降给出到候选对的单射，
+总数相等使三个尾类上的单射同时成为满射，从而保留每个单项式的重数。
 
 ## 4. 轨道诱导
 

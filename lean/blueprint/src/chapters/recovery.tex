@@ -212,3 +212,126 @@ A twist keeps this signature, but can change the signs of the markings.
   the second assertion. In the empty $D$ case the two excess lists
   are empty. Equal first descents imply equal second descents.
 \end{proof}
+
+\section{Counting the image}
+
+Write $X_b(\check{\mathcal O})$ for the list of special paintings.
+Here $b$ distinguishes $B$ from $D$ and the two $B$ labels occur
+in one list. Write $d,rc,s$ for the three classes of a tail.
+
+\begin{lemma}[Support of the tail polynomials]
+  \label{lem:tail_exponents}
+  \lean{SignatureCounts.Range, SignatureCounts.HasSC, SignatureCounts.mem_shift_nu, SignatureCounts.mem_tailD, SignatureCounts.mem_blocked, SignatureCounts.mem_singleB}
+  \lean{PBP.tailExp, PBP.tailExp_sum, PBP.HasTail.tailClass_d, PBP.HasTail.tailClass_s, PBP.HasTail.range, PBP.HasTail.hasSC, PBP.HasTail.perm_of_class}
+  \leanok
+  \uses{def:sc_step, lem:tail_counts}
+  For $k>0$ the terms of $T_k$ have degree $2k$ and the initial
+  $B$ polynomial for $2j$ has degree $2j+1$. In both cases the
+  support in each class is given by the middle column below.
+  For $H_k$ use the additional condition in the last column.
+  \[
+    \begin{array}{c|c|c}
+       & (p,q)\text{ in the support} & \text{additional condition}\\ \hline
+      d & p>0,\ q>0 & q\ge2\\
+      rc & p>0 & q\ge1\\
+      s & p=0 & q\ge1
+    \end{array}
+  \]
+  In a tail of length $k$ this last condition is equivalent to
+  the presence of $s$ or $c$. The class and exponents recover the tail.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A shift by $(a,b)$ of $\nu_{n-1}$ has $p\ge a,\ q\ge b$,
+  $p+q+2=a+b+2n$ and $p\equiv a\bmod 2$. Apply this to each
+  summand. In a tail, $q=2n_s+n_c+n_d$ and $n_d$ is one exactly
+  in class $d$. Apply Lemma~\ref{lem:tail_counts}.
+\end{proof}
+
+\begin{lemma}[From injections to permutations]
+  \label{lem:part_permutations}
+  \lean{SignatureCounts.part, SignatureCounts.all_terms, SignatureCounts.Recovers, SignatureCounts.length_sum, SignatureCounts.all_lengths, SignatureCounts.perm_parts}
+  \lean{DualPart.bdList, DualPart.nodup_bdList, DualPart.mem_bdSpecial, DualPart.bd_total}
+  \leanok
+  \uses{thm:sc_mass}
+  Partition $X_b$ by tail class. Suppose each of the three lists
+  injects into its own list of candidates and the candidate lengths
+  equal the three masses of the recursion. Each image list is then
+  a permutation of its candidate list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each image is duplicate free and included in its target. Its
+  length is at most the target length. The three differences are
+  nonnegative with sum zero by Theorem~\ref{thm:sc_mass}. Each
+  inclusion therefore preserves every multiplicity.
+\end{proof}
+
+\begin{theorem}[Proposition 10.11 for the special shapes]
+  \label{thm:bd_coefficients}
+  \lean{DualPart.bd_empty_D, DualPart.b_one_data, DualPart.bd_one_B, DualPart.bd_double, DualPart.bd_step_numbers}
+  \lean{SignatureCounts.record, SignatureCounts.candidates, SignatureCounts.combined, SignatureCounts.mem_candidates, SignatureCounts.Recovers.candidates}
+  \lean{DualPart.bd_step_member, DualPart.bd_step_subperm, DualPart.bd_step_perm, DualPart.bd_step_recovers, DualPart.bd_recovers}
+  \lean{DualPart.prop_10_11_special, DualPart.prop_10_11_polynomial, DualPart.prop_11_4_coordinates}
+  \leanok
+  \uses{lem:tail_exponents, lem:part_permutations, thm:bd_inverse, lem:balanced_image}
+  For every good-parity $B,D$ dual orbit and $\wp=\varnothing$,
+  Definition~\ref{def:sc_step} gives the exact signature polynomial
+  in each of the three classes. This equality holds coefficient by
+  coefficient and after evaluation in any commutative semiring.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The empty $D$ painting contributes one in class $d$. With at most
+  one row in $B$ the first descent has empty shapes of type $M$.
+  Its uniqueness and Theorem~\ref{thm:bd_inverse} give injectivity of
+  the signature within each class. The initial polynomial has the
+  required support by Lemma~\ref{lem:tail_exponents}. Apply
+  Lemma~\ref{lem:part_permutations}.
+
+  Now delete the first two rows. In each class record the pair
+  $((p_t,q_t),\rho)$ with $\rho=\nabla^2\tau$. This is injective
+  by Theorem~\ref{thm:bd_inverse}. For $r_2>r_3$ the candidate list
+  is the product of the terms of $T_k$ in that class with the whole
+  inner list. For $r_2=r_3$ use $T_k$ with the inner class $d$ and
+  $H_k$ with the inner class $rc$. Lemma~\ref{lem:balanced_image}
+  puts every image in the stated list.
+  By induction these products have exactly the lengths required by
+  the recursion. Apply Lemma~\ref{lem:part_permutations} again.
+  Each occurrence contributes
+  \[
+     (r_2-1,r_2-1)+(p_t,q_t)+\operatorname{Sign}\rho .
+  \]
+  Taking signatures of the two permutations proves the assertion,
+  even when several pairs have the same sum.
+\end{proof}
+
+\begin{theorem}[The actual map of Proposition 11.4]
+  \label{thm:bd_map}
+  \lean{DualPart.tailRows_input, DualPart.column_tail_info, DualPart.column_spec, DualPart.column_exists}
+  \lean{DualPart.sortedTail, DualPart.sortedTail_perm, DualPart.sortedTail_column, DualPart.column_paints, DualPart.tailColumn_legal, DualPart.tailColumn, DualPart.tailColumn_perm}
+  \lean{DualPart.BDSet, DualPart.bdMap, DualPart.bdMap_inj, DualPart.balanced_iff, DualPart.prop_11_4, DualPart.bdMap_bijective, DualPart.bd_second, DualPart.prop_11_4_signature}
+  \leanok
+  \uses{thm:bd_coefficients, thm:bd_inverse, lem:algorithm_column_D}
+  For $r_2>0$ the map $\tau\mapsto(\rho,\tau_t)$ into
+  $X_b(\check{\mathcal O}'')$ times the set of legal $D$ columns of
+  height $k$ is injective. It is bijective when $r_2>r_3$.
+  For $r_2=r_3$ the image consists exactly of pairs satisfying
+  \[
+    x_\rho=d\quad\text{or}\quad
+    \bigl(x_\rho\in\{r,c\}\text{ and }\tau_t\text{ contains }s\text{ or }c\bigr).
+  \]
+  The common shift in (11.7) and (11.9) is respectively
+  $c_2(\mathcal O)$ and $c_2(\mathcal O)-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding theorem to the two rows $(2k-1,1)$ in type $D$.
+  Every exponent in $T_k$ has a legal column representative.
+  A representative is unique by its counts and layer order.
+  Sorting the computed multiset therefore produces that same legal
+  column. The executable map uses this sort and the two descents.
+  The permutation of candidate lists now gives the asserted image.
+  Finally the second BV column is $r_2-1$ in the strict case and
+  $r_2$ at a tie. Both shifts are $r_2-1$.
+\end{proof}
