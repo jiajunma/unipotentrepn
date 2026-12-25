@@ -90,3 +90,4 @@ import CombUnipotent.CountingProof.SwapB
 import CombUnipotent.CountingProof.SelectedB
 import CombUnipotent.CountingProof.OddCorrection
 import CombUnipotent.CountingProof.OddReduction
+import CombUnipotent.CountingProof.Independence

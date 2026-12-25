@@ -29,6 +29,11 @@ are external inputs for Proposition 9.5.
 For an arbitrary dual orbit, the
 [mixed-parity calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:levi)
 computes both sides of the partition identity in counting (2.11).
+For good parity, [Proposition 10.2](https://jiajunma.github.io/unipotentrepn/reader.html#thm:all_pairs)
+is proved by signature-preserving bijections for arbitrary primitive
+selections. The [count in Section 8.4](https://jiajunma.github.io/unipotentrepn/reader.html#cor:count_main)
+gives the combinatorial factor of Theorem 2.27 in all six types.
+The comparison with representations uses Corollary 8.7.
 For a dual partition, use
 `DualPart.family` for the selected shapes and `DualPart.cycles` for the
 extended paintings and their cycles. The original `DualPart.computeAll`

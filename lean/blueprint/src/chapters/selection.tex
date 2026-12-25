@@ -269,3 +269,55 @@
   inverse. In $C$ the two signature coordinates are both the
   common total number of boxes.
 \end{proof}
+
+\section{The factor in Theorem 2.27}
+
+\begin{theorem}[Proposition 10.2 at a fixed real form]
+  \label{thm:all_pairs}
+  \lean{DualPart.OddSwap.Exchange.mass, DualPart.OddSwap.Exchange.balance, DualPart.OddSwap.Exchange.signature, DualPart.pairShiftD_signature, DualPart.prop_10_2_D}
+  \lean{DualPart.toSpecial, DualPart.toSpecial_signature, DualPart.prop_10_2, DualPart.prop_10_2_sum}
+  \leanok
+  \uses{lem:odd_correction, cor:odd_all, thm:all_pairs_B, thm:all_pairs_M}
+  For $B,C,D,\widetilde C$ and every primitive selection the
+  corresponding set of paintings is in signature-preserving
+  bijection with the special set. The two $B$ labels can be
+  treated separately. For every ordered signature $u$,
+  \[
+    \sum_{\wp\subseteq I}N_{\gamma,\wp}(u)
+       =2^{|I|}N_{\gamma,\varnothing}(u).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  It remains to check the signature in $D$. In the exchange at
+  $j$ only three consecutive summands of the weight can change.
+  Their sum differs from the quantity in Lemma~\ref{lem:odd_correction}
+  by $q_{j+1}+q_{j+2}-2t_{j+2}$, which is fixed. The total number
+  of boxes is unchanged. Apply Lemma~\ref{lem:layer_weight} at every
+  deletion and sum over subsets.
+\end{proof}
+
+\begin{corollary}[The combinatorial equality of Section 8.4]
+  \label{cor:count_main}
+  \lean{DualPart.Family, DualPart.Extended, DualPart.familyEquiv, DualPart.fixedEquiv, DualPart.family_perm_extended, DualPart.length_family_eq, DualPart.countGood, DualPart.countGood_eq, DualPart.countGood_B}
+  \lean{Quaternionic.count_special_C, Quaternionic.count_special_D}
+  \leanok
+  \uses{thm:all_pairs, cor:sc_inputs, thm:qfull}
+  The union over selections in [BMSZb, (8.15)] has the cardinality
+  on the right of Theorem 2.27. The factor multiplying the special
+  count is $2^{|I|}$ in the four ordinary types and one in the
+  two quaternionic types.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Keep the selection as a decoration and move its painting to the
+  special shape. This identifies the two parameter sets at the
+  prescribed signature and identifies the two computed lists up to
+  permutation of signatures. In $B$ add the two counts for the same
+  ordered pair $(p,q)$. In the quaternionic types use Proposition
+  10.1 to discard every nonempty selection, also on each fibre.
+\end{proof}
+
+The representation-theoretic equality with the number of unipotent
+representations uses [BMSZb, Corollary 8.7]. The result here computes
+its painting side for good parity.
