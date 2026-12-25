@@ -219,3 +219,4 @@ import CombUnipotent.Orbit.SpectralCartan
 import CombUnipotent.Orbit.RealHeads
 import CombUnipotent.Orbit.GradingCartan
 import CombUnipotent.Orbit.PrimitiveSpace
+import CombUnipotent.Orbit.PrimitiveKernel
