@@ -1,0 +1,202 @@
+\chapter{Quasi-distinguished orbits and fixed real forms}
+\label{chap:quasi}
+
+We prove the bijections for the actual cycle maps. All partitions have
+good parity. The labels in this chapter are $B,C,D,M$ with both choices
+of the $B$ label included. The geometric identification in (9.16)
+is an input when passing from diagrams to admissible orbit data.
+
+\section{Deleting columns and primitive pairs}
+
+\begin{definition}[Definitions 3.5 and 4.8]
+  \label{def:quasi}
+  \lean{DualPart.Quasi, DualPart.IsDiagram, DualPart.BDParam, DualPart.BDParam.mem, DualPart.BDExt, DualPart.CMExt, DualPart.DiagramSet}
+  \leanok
+  \uses{def:bv_columns, def:algorithm_inputs, def:marked_cycle}
+  A dual partition is quasi-distinguished when no distinguished pair
+  $(r_i,r_{i+1})$ is equal and positive. Here $i$ is even in $B,D$
+  and odd in $C,M$. Denote the set of marked diagrams in Definition 9.3
+  of BV shape $\mathcal O$ by $\MYD_\star(\mathcal O)$. For list
+  computations keep precisely as many entries as the number of positive
+  columns, including zero pairs at intermediate lengths. Regard a
+  diagram $E$ as the element $[E]$ of the free abelian group.
+\end{definition}
+
+\begin{lemma}[The primitive bit]
+  \label{lem:quasi_bit}
+  \lean{PPSet.prepend, PPSet.epsilon_prepend, PPSet.descend_prepend, PPSet.prepend_descend, PPSet.recover}
+  \lean{DualPart.Quasi.tail, DualPart.Quasi.strict, DualPart.Quasi.rest, DualPart.Quasi.strict_bd, DualPart.selections_bd, DualPart.selection_cm, DualPart.primitive_zero_cm, DualPart.selections_tailed, DualPart.bd_choice_iff}
+  \leanok
+  \uses{def:quasi, lem:selectionList}
+  Quasi-distinction passes to the tail. Starting with $B,D$ and
+  at least two rows, a primitive selection amounts to a selection
+  after two descents and a bit for $(r_2,r_3)$. The bit can be one
+  precisely in type $B$ or when a positive third row exists.
+  In type $C,M$ use one descent and the pair $(r_1,r_2)$, with $M$
+  in place of $B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Deleting one row changes the parity of the starting indices.
+  For $B,D$ the first deletion preserves the indices of the
+  selections when numbered by pairs. At the $C,M$ step, delete
+  index zero and decrement the remaining indices. The original
+  index zero records a strict drop of even size. A drop to zero
+  is even in type $M$ and odd in $C$. Prepending the bit and
+  shifting the remaining indices back gives the inverse.
+\end{proof}
+
+\begin{lemma}[A single diagram]
+  \label{lem:quasi_single}
+  \lean{DualPart.cycle_diagram, DualPart.Quasi.cols, ILS.ValidFor.tail, DualPart.IsDiagram.tail, DualPart.IsDiagram.diagonal, DualPart.IsDiagram.head_size, DualPart.IsDiagram.nil_of_base}
+  \lean{DualPart.IsDiagram.T, DualPart.IsDiagram.post, DualPart.IsDiagram.det, ACResult.ortho_step_length, DualPart.Quasi.cycle_length, DualPart.Quasi.singleton, DualPart.BDParam.det_singleton}
+  \leanok
+  \uses{lem:quasi_bit, thm:bv_descent, thm:cm_nonzero, thm:integral_cycle}
+  Every extended painting of a quasi-distinguished orbit gives
+  one term $[E]$ with $E\in\MYD_\star(\mathcal O)$.
+  In a nonempty descent the tail of a diagram lies over the
+  next BV shape. The first pair has absolute size $c_1-c_2$.
+  For $C,M$ it is $(n,n)$ with $n=(c_1-c_2)/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  There is no extra box at any positive descent. The BV shape loses
+  its first column and the parity requirement on the marks switches.
+  In $C,M$ the strict formula is a map of lists. An orthogonal
+  step on a singleton gives at most one term. Start with the
+  base singleton and apply nonvanishing and the width theorem.
+  Rows of length one account for $c_1-c_2$ boxes. Their marks are
+  equal and nonnegative in the symplectic case.
+\end{proof}
+
+\section{The two-step inverse}
+
+\begin{lemma}[Lemma 11.13]
+  \label{lem:quasi_bd_inj}
+  \lean{ILS.outerPost, ILS.outerPost_twice, ILS.innerPreTwist_twice, ILS.mark_post, ILS.mark_det, PBP.stitch, PBP.standard_singleton, PBP.stitch_cancel}
+  \lean{DualPart.bd_mid_zero, DualPart.BDParam.standard, DualPart.BDParam.one_B, DualPart.BDParam.last_D, DualPart.BDParam.double, DualPart.BDParam.cancel, DualPart.stitch_recover, DualPart.lemma_11_13}
+  \leanok
+  \uses{lem:quasi_single, lem:actual_two_steps, thm:det_cancel, thm:bd_inverse}
+  For $B,D$ and a quasi-distinguished dual orbit, equal computed
+  cycles force equal extended paintings.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a one-column output, use the common empty descent, the
+  signature and $\varepsilon_\tau$. This includes
+  $\check{\mathcal O}=(2m+1,1)$ of type $D$.
+  In the other positive-depth cases put $F=\Delta^{\epsilon_{\wp}}L_\rho$
+  after the double descent and write $(p_t,q_t)$ for the tail signature.
+  Suppressing brackets, the result of (11.11) is
+  \[
+    \left(T^{(p_t-q_t)/2}\bigl(F\circledast(n,n)\bigr)
+                   \circledast(p_t,q_t)\right)\otimes(0,\varepsilon_\tau).
+  \]
+  The determinant test recovers $\varepsilon_\tau$. Now the first
+  pair recovers the tail signature. Undo the outer twist, remove
+  the first pair and undo $T$ to recover $F$. The determinant test
+  on $F$ gives both the inner cycle and the bit. At empty $D$ this
+  bit is forced to zero by Lemma~\ref{lem:quasi_bit}.
+  Induction recovers the double descent, and
+  Theorem~\ref{thm:bd_inverse} recovers $\tau$.
+\end{proof}
+
+\begin{lemma}[Lemma 11.14]
+  \label{lem:quasi_bd_onto}
+  \lean{PBP.last_signed, DualPart.HasBDPreimage, DualPart.single_signs, DualPart.preimage_one_B, DualPart.preimage_empty_D, DualPart.preimage_tail_D, DualPart.preimage_last_D}
+  \lean{ILS.mark_unsigned, DualPart.bd_mark_size, DualPart.bd_mark_choice, DualPart.unstitch, DualPart.bd_preimage_step, DualPart.lemma_11_14}
+  \leanok
+  \uses{lem:quasi_bd_inj, thm:algorithm_signed_column_D, thm:bd_map, thm:bd_coefficients}
+  Each $E\in\MYD_\star(\mathcal O)$ has the form
+  $\Delta^e L_{\widehat\tau}$, with $e=0$ for the empty $D$ input.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In type $B$ with at most one dual row, choose the class $s$ if
+  the first mark vanishes, $d$ if both marks have the same nonzero
+  sign, and $rc$ otherwise. The single-row signature polynomial
+  supplies the painting. The external bit supplies the overall sign.
+  For $(2m+1,1)$ in type $D$ use the signed column bijection.
+  Empty $D$ gives the empty diagram.
+
+  Otherwise the first pair has absolute size $2k$ for
+  $k=(r_1-r_2)/2+1$. The same signed column bijection gives
+  a tail and a bit $e$. Apply $\Delta^e$, undo the post-twist
+  and delete the first pair. Apply the involution $T^{(p_t-q_t)/2}$
+  and delete the diagonal pair. By Lemma~\ref{lem:quasi_single}
+  the result is a diagram for the double descent.
+  Induction supplies its painting and determinant bit, which can be
+  inserted as the first primitive bit by Lemma~\ref{lem:quasi_bit}.
+  The strict case of Theorem~\ref{thm:bd_map} restores the painting
+  with exactly the required tail. Substitution in (11.11) gives $E$.
+\end{proof}
+
+\begin{theorem}[Proposition 11.15]
+  \label{thm:quasi_bd}
+  \lean{DualPart.bdCycle, DualPart.prop_11_15}
+  \leanok
+  \uses{thm:det_cancel, lem:quasi_bd_inj, lem:quasi_bd_onto, thm:integral_cycle}
+  Except for empty $D$, the map
+  $(\widehat\tau,e)\mapsto\Delta^e L_{\widehat\tau}$ is injective
+  and its image is exactly $\MYD_\star(\mathcal O)$ inside the
+  free abelian group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equality in the group permits a permutation of summands since
+  the widths agree. Cancel the determinant by Theorem~\ref{thm:det_cancel}
+  and apply Lemma~\ref{lem:quasi_bd_inj}. Lemmas~\ref{lem:quasi_single}
+  and~\ref{lem:quasi_bd_onto} give the two inclusions.
+\end{proof}
+
+\begin{theorem}[Proposition 11.17(c)]
+  \label{thm:quasi_cm}
+  \lean{DualPart.cm_bd_param, DualPart.cm_zero_selection, DualPart.cm_quasi_injective, DualPart.cm_preimage_step, DualPart.zeroM_mem, DualPart.cmCycle, DualPart.prop_11_17_c}
+  \leanok
+  \uses{thm:cm_inverse, thm:cm_recover, lem:quasi_bd_inj, lem:quasi_bd_onto, lem:quasi_single}
+  In types $C,M$ the map $\widehat\tau\mapsto L_{\widehat\tau}$
+  is injective and its image is exactly $\MYD_\star(\mathcal O)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The strict lift recovers the twisted input by deleting the
+  diagonal after undoing the character. Recover the bit and the
+  descended cycle as in Theorem~\ref{thm:cm_recover}. Apply
+  Lemma~\ref{lem:quasi_bd_inj} and the injectivity of descent.
+
+  Conversely let $(u,v)$ be the signature of the tail of $E$.
+  The character exponent is $(u-v)/2$ in $C$ and $(u-v+1)/2$
+  in $M$. Apply $T$ with that exponent to $E$ and delete the
+  diagonal. The signature of this tail is still $(u,v)$.
+  Lemma~\ref{lem:quasi_bd_onto} gives a descended painting and
+  a bit. Lift the painting by Theorem~\ref{thm:cm_inverse}
+  and insert the bit by Lemma~\ref{lem:quasi_bit}. For $C$ with
+  one row the missing bit is zero. Empty $M$ gives the empty diagram.
+\end{proof}
+
+\section{Fixing the real form}
+
+\begin{theorem}[The combinatorial statements in Propositions 4.10 and 4.11]
+  \label{thm:fixed_form}
+  \lean{ILS.MarkedPoint.forget, ILS.forget_marked, ACResult.support_inj, ACResult.singleton_eq, DualPart.DiagramFibre, DualPart.prop_4_10}
+  \lean{DualPart.fibre_unique, DualPart.fibre_bijOn, DualPart.zero_D_cycle, DualPart.prop_4_11_bd, DualPart.prop_4_11_other}
+  \leanok
+  \uses{lem:models, thm:integral_cycle, thm:quasi_bd, thm:quasi_cm}
+  Fix $(p,q)$. Every extended painting of this signature has a
+  nonzero integral cycle of coefficient one on its support. Its
+  terms have the prescribed BV shape and signature, and forgetting
+  the markings is injective on the support. This assertion holds
+  without quasi-distinction. For quasi-distinguished orbits the
+  two preceding bijections restrict to this signature. Empty $D$
+  has one input and one diagram with no extra bit.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The signature of each term equals the dimensions of the two
+  graded spaces of the classical model. Pairwise distinct signed
+  diagrams in the list give injectivity on the support of the
+  integral cycle. For the bijections, a basis element determines
+  its diagram at the common width, hence its signature. All
+  determinant twists preserve this signature, so the inverse
+  of any diagram of signature $(p,q)$ has the same signature.
+\end{proof}
