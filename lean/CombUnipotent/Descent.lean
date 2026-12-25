@@ -84,7 +84,7 @@ theorem layerOrd_le_one_of_lt_dotSdiag_colLen (D : PaintedYoungDiagram)
 
 /-- Count of dot+s cells in column j.
     Equals dotSdiag.colLen j, but defined independently via Finset.card. -/
-noncomputable def dotScolLen (D : PaintedYoungDiagram) (j : ℕ) : ℕ :=
+def dotScolLen (D : PaintedYoungDiagram) (j : ℕ) : ℕ :=
   (D.shape.cells.filter (fun c => c.2 = j ∧ (D.paint c.1 c.2).layerOrd ≤ 1)).card
 
 /-- dotScolLen = dotSdiag.colLen (bridge between the two definitions). -/
@@ -113,13 +113,13 @@ Convention: cL and cR denote the dot+s counts used in redistribution.
 
 /-- **D → C** left paint: P shifts left, top filled with dots.
     cL(j) = dotScolLen(P, j+1), P'(i,j) = dot if i < cL else P(i, j+1). -/
-noncomputable def descentPaintL_DC (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintL_DC (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j => if i < dotScolLen τ.P (j + 1) then .dot else τ.P.paint i (j + 1)
 
 /-- **D → C** right paint: Q keeps shape, top with dots, middle with s.
     cL(j) = dotScolLen(P, j+1), cR(j) = Q.colLen(j).
     Q'(i,j) = dot if i < cL, s if cL ≤ i < cR, dot if i ≥ cR. -/
-noncomputable def descentPaintR_DC (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintR_DC (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j =>
     if i < dotScolLen τ.P (j + 1) then .dot
     else if i < τ.Q.shape.colLen j then .s
@@ -128,7 +128,7 @@ noncomputable def descentPaintR_DC (τ : PBP) : ℕ → ℕ → DRCSymbol :=
 /-- **C → D** left paint: P keeps shape, top refilled.
     cL(j) = dotScolLen(P, j), cR(j) = Q.colLen(j+1).
     P'(i,j) = dot if i < cR, s if cR ≤ i < cL, P(i,j) if i ≥ cL. -/
-noncomputable def descentPaintL_CD (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintL_CD (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j =>
     if i < τ.Q.shape.colLen (j + 1) then .dot
     else if i < dotScolLen τ.P j then .s
@@ -136,13 +136,13 @@ noncomputable def descentPaintL_CD (τ : PBP) : ℕ → ℕ → DRCSymbol :=
 
 /-- **C → D** right paint: Q shifts left, all dots.
     cR(j) = Q.colLen(j+1). Q'(i,j) = dot if i < cR, dot otherwise. -/
-noncomputable def descentPaintR_CD (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintR_CD (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j => .dot  -- D-type right is always dot
 
 /-- **B → M** left paint: P keeps shape, top refilled.
     cL(j) = dotScolLen(P, j), cR(j) = dotScolLen(Q, j+1).
     P'(i,j) = dot if i < cR, s if cR ≤ i < cL, P(i,j) if i ≥ cL. -/
-noncomputable def descentPaintL_BM (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintL_BM (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j =>
     if i < dotScolLen τ.Q (j + 1) then .dot
     else if i < dotScolLen τ.P j then .s
@@ -151,7 +151,7 @@ noncomputable def descentPaintL_BM (τ : PBP) : ℕ → ℕ → DRCSymbol :=
 /-- **B → M** right paint: Q shifts left, top with dots, rest preserved.
     cR(j) = dotScolLen(Q, j+1).
     Q'(i,j) = dot if i < cR, Q(i, j+1) if i ≥ cR. -/
-noncomputable def descentPaintR_BM (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintR_BM (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j =>
     if i < dotScolLen τ.Q (j + 1) then .dot
     else τ.Q.paint i (j + 1)
@@ -159,7 +159,7 @@ noncomputable def descentPaintR_BM (τ : PBP) : ℕ → ℕ → DRCSymbol :=
 /-- **M → B** left paint: P shifts left, top with dots, rest preserved.
     cL(j) = dotScolLen(P, j+1).
     P'(i,j) = dot if i < cL, P(i, j+1) if i ≥ cL. -/
-noncomputable def descentPaintL_MB (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintL_MB (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j =>
     if i < dotScolLen τ.P (j + 1) then .dot
     else τ.P.paint i (j + 1)
@@ -167,7 +167,7 @@ noncomputable def descentPaintL_MB (τ : PBP) : ℕ → ℕ → DRCSymbol :=
 /-- **M → B** right paint: Q keeps shape, top refilled.
     cL(j) = dotScolLen(P, j+1), cR(j) = dotScolLen(Q, j).
     Q'(i,j) = dot if i < cL, s if cL ≤ i < cR, Q(i,j) if i ≥ cR. -/
-noncomputable def descentPaintR_MB (τ : PBP) : ℕ → ℕ → DRCSymbol :=
+def descentPaintR_MB (τ : PBP) : ℕ → ℕ → DRCSymbol :=
   fun i j =>
     if i < dotScolLen τ.P (j + 1) then .dot
     else if i < dotScolLen τ.Q j then .s
@@ -196,9 +196,9 @@ which can equivalently be expressed using PBP column lengths:
   c₁(j) = Q.shape.colLen 0,  c₂(j) = Q.shape.colLen 1
 -/
 
-/-- (2,3) ∈ ℘ inferred from B-type PBP shape:
+/-- B-type shape fallback used by standalone.descent when wp is absent.
     c₂(j) ≥ c₁(ι) + 2, i.e., Q's second column exceeds P's first by ≥ 2.
-    Reference: [BMSZb] Section 10.4, shape-based inference for B type. -/
+    This tests column lengths, not membership of a supplied primitive pair set. -/
 def has23_B (τ : PBP) : Prop :=
   τ.Q.shape.colLen 1 ≥ τ.P.shape.colLen 0 + 2
 
@@ -211,11 +211,15 @@ def has23_D (τ : PBP) : Prop :=
 instance (τ : PBP) : Decidable (has23_B τ) := Nat.decLe _ _
 instance (τ : PBP) : Decidable (has23_D τ) := Nat.decLe _ _
 
-/-- r₂(Ǒ) > 0 ↔ at least 2 non-empty columns in the combined PBP.
-    Equivalently: P.colLen(1) > 0 ∨ Q.colLen(0) > 0 (for B type).
-    Reference: algorithm_spec.md Section 4.2. -/
-def r2_pos (τ : PBP) : Prop :=
-  τ.P.shape.colLen 1 > 0 ∨ τ.Q.shape.colLen 0 > 0
+/-- Positive second row for the B shape of (3.7). The tested cell of Q is
+    at row c₁(P), so a nonempty P column is required even with zero-based indices. -/
+def r2_pos (τ : PBP) : Prop := 0 < τ.P.shape.colLen 0
+
+/-- On the B shapes of (3.7), this is exactly r₂ > 0. -/
+theorem r2_pos_iff (τ : PBP) (r₂ : ℕ) (he : r₂ = 2 * τ.P.shape.colLen 0) :
+    τ.r2_pos ↔ 0 < r₂ := by
+  unfold r2_pos
+  omega
 
 /-- r₂ = r₃ > 0 for D type ↔ c₂(ι) = c₁(j) + 1.
     Reference: algorithm_spec.md Section 4.2 (D correction condition). -/
@@ -294,6 +298,11 @@ noncomputable def fullDescentPaintL_BpM (τ : PBP) : ℕ → ℕ → DRCSymbol :
         -- P' col 0 has same shape as P (B→M keeps P shape)
         if i = τ.P.shape.colLen 0 - 1 then .s else naive
       else naive
+
+/-- If P is empty then Q(0,0) cannot stand in for the nonexistent boundary cell. -/
+theorem fullDescentPaintL_BpM_empty (τ : PBP) (h : τ.P.shape.colLen 0 = 0) (i j : ℕ) :
+    fullDescentPaintL_BpM τ i j = descentPaintL_BM τ i j := by
+  simp [fullDescentPaintL_BpM, r2_pos, h]
 
 /-- **B⁺ → M full descent** right paint.
     Naive descent + B⁺ correction (b) on Q' column 0 +

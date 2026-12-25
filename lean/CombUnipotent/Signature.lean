@@ -25,7 +25,7 @@ def PaintedYoungDiagram.countSym (D : PaintedYoungDiagram) (σ : DRCSymbol) : �
 
     For C/M:
       p = q = n_• + n_r + n_s + n_c + n_d -/
-noncomputable def PBP.signature (τ : PBP) : ℕ × ℕ :=
+def PBP.signature (τ : PBP) : ℕ × ℕ :=
   let nDot := τ.P.countSym .dot + τ.Q.countSym .dot
   let nR := τ.P.countSym .r + τ.Q.countSym .r
   let nS := τ.P.countSym .s + τ.Q.countSym .s

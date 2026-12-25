@@ -239,11 +239,11 @@ def ACResult.twistBD (ac : ACResult) (tp tn : ℤ) : ACResult :=
 /-! ## Descent of ℘ (primitive pair set) -/
 
 /-- Primitive pair set ℘: a finite set of indices.
-    Index i represents the pair (i+1, i+2) in the paper's notation.
+    Index i denotes (2i+1,2i+2) for C/M and (2i+2,2i+3) for B/D.
     Reference: [BMSZb] Section 10.4. -/
 abbrev PPSet := Finset ℕ
 
-/-- ε_℘: whether the first primitive pair (1,2) is in ℘.
+/-- ε_℘ for C/M: whether the first primitive pair (1,2) is in ℘.
     ε_℘ = 1 iff PPidx 0 ∈ ℘.
     Reference: [BMSZ] below Equation (3.16). -/
 def PPSet.epsilon (wp : PPSet) : Fin 2 :=
