@@ -128,3 +128,5 @@ import CombUnipotent.CountingProof.WeylShapes
 import CombUnipotent.CountingProof.WeylQuotient
 import CombUnipotent.CountingProof.WeylRanks
 import CombUnipotent.CountingProof.WeylLifts
+import CombUnipotent.CountingProof.Pieri
+import CombUnipotent.CountingProof.PieriWeight
