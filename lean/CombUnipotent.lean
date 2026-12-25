@@ -21,3 +21,4 @@ import CombUnipotent.Classical.HoweSwap
 import CombUnipotent.Classical.Equivariance
 import CombUnipotent.Classical.Descent
 import CombUnipotent.Classical.Signature
+import CombUnipotent.Classical.RankOne
