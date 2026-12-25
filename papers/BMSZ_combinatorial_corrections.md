@@ -23,6 +23,7 @@
 | Construction §11.5，v6 (11.28)，v7 (11.25) | $C$ 的指数，以及两支用截断前的签名计算指数 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
 | Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
 | Counting 定义 8.5，页 57–58 | (8.6)、(8.7) 和两侧允许的颜色 | 补上定义 2.24(1) 的条件，即两图的圆点格集合相同 |
+| Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | $\widetilde\tau_b$ 的标记从 $(\mathcal O'_b,\mathcal O'_b)$ 改为 $(\tau_{L,b},\tau_{R,b})$ |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
 
@@ -117,6 +118,12 @@ quasi-distinguished，因而不出现正的 $r_2=r_3$。
 $\lfloor v/2\rfloor$。这同时给出引理 9.2 的逆映射，见
 [BadPair.lean](../lean/CombUnipotent/CountingProof/BadPair.lean)
 和 [BadGL.lean](../lean/CombUnipotent/CountingProof/BadGL.lean)。
+
+在 $D^*$ 型，$\mathcal O'_b$ 是 (2.11) 中 $\mathrm{GL}_{n_b}$ 的轨道，
+有 $n_b$ 格。页 59 将此图重复两次，总格数为 $2n_b$。
+按 (8.6)、(8.7) 各列高度减半后，两个分图相等，总格数恰为 $n_b$。
+例如 $(3,2,2,1)$ 有 $n_b=2$，两张图各一格。
+见 [WeylRanks.lean](../lean/CombUnipotent/CountingProof/WeylRanks.lean)。
 
 **好奇偶部分。**
 

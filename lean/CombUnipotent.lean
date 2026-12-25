@@ -126,3 +126,4 @@ import CombUnipotent.CountingProof.Count
 import CombUnipotent.CountingProof.MixedExamples
 import CombUnipotent.CountingProof.WeylShapes
 import CombUnipotent.CountingProof.WeylQuotient
+import CombUnipotent.CountingProof.WeylRanks
