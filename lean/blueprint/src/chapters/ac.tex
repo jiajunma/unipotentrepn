@@ -214,8 +214,6 @@ needed to carry signatures and markings through an entire chain.
   condition ensures adjacency, and $C,M$ paintings have balanced
   signature. Thus the extracted chain is compatible. Apply
   Theorem~\ref{thm:AC_fold_valid_sign} to its last step.
-  The assertion concerns a supplied chain and does not construct a
-  descent for every initial painting.
 \end{proof}
 
 \section{Computing the chain}
@@ -274,8 +272,28 @@ needed to carry signatures and markings through an entire chain.
   \leanok
   Induct on depth and unfold the first descent. Apply the supplied
   chain theorem and the comparison for a fold. The example reduces
-  in the Lean kernel. A failed check returns no result, distinct
-  from a successful computation with zero surviving terms.
+  in the Lean kernel.
+\end{proof}
+
+\begin{theorem}[Totality of the checked algorithm]
+  \label{thm:cycle_total}
+  \lean{PBP.descend_success, PBP.descended, PBP.isDescent_descended, PBP.computeAC_success, PBP.descentChain_success, PBP.cycle, PBP.computeAC_eq}
+  \lean{PBP.cycle_empty, PBP.IsDescent.cycle_step, PBP.cycle_valid_sign, PBP.cycle_multiplicity}
+  \leanok
+  \uses{thm:descent_colors, lem:checkedDescent, lem:descentDepth, thm:computeAC, thm:paperSimple}
+  For every painted bipartition and every selection, the checked
+  descent chain exists and \texttt{computeAC} returns
+  \texttt{some} of the cycle. The function \texttt{cycle}
+  extracts it without a default. It satisfies the base and step
+  formulas. Every entry is valid, has the correct signature and
+  has coefficient one, with distinct signed diagrams.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At positive depth Theorem~\ref{thm:descent_colors} gives a
+  unique valid descent. The finite test accepts it and the depth
+  drops by one. Induct to the empty pair and use
+  Theorems~\ref{thm:computeAC} and~\ref{thm:paperSimple}.
 \end{proof}
 \section{The first column and the first pair}
 

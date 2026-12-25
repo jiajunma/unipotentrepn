@@ -89,6 +89,47 @@ the paints on the new shapes.
   Its absence gives $B^+$.
 \end{definition}
 
+\begin{lemma}[Redistributing the two lowest layers]
+  \label{lem:redistribute}
+  \lean{PBP.Redistribute.low, PBP.Redistribute.crop, PBP.Redistribute.refill, PBP.Redistribute.Source, PBP.Redistribute.Source.left_dot, PBP.Redistribute.Source.low_other}
+  \lean{PBP.Redistribute.crop_mono, PBP.Redistribute.refill_mono, PBP.Redistribute.Source.matching, PBP.Redistribute.Source.refill_s, PBP.Redistribute.Source.refill_one, PBP.Redistribute.pass_symbol, PBP.Redistribute.pass_row, PBP.Redistribute.crop_col, PBP.Redistribute.refill_col}
+  \leanok
+  \uses{def:descentPaint_DC, def:descentPaint_CD, def:descentPaint_BM, def:descentPaint_MB}
+  Let $U$ be the side allowing $s$ and let $V$ be the other side.
+  Delete column zero of $U$ and turn all its remaining $s$ into
+  dots. Keep those dots of $V$ matched by the new dots and turn
+  the other dots of $V$ into $s$. This gives a valid painting for
+  the next label.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A dot or $s$ in column $j+1$ of $U$ forces a dot in column
+  $j$ by monotonicity and uniqueness of $s$ in its row. This
+  dot is matched on $V$. Hence the new dot layer is contained
+  in the old one. Any new $s$ on $V$ is the last old dot of its
+  row. Both new layers are lower sets. Higher letters keep their
+  sides and relative positions, so the row and column constraints
+  hold.
+\end{proof}
+
+\begin{theorem}[Lemma 3.7 for the four ordinary types]
+  \label{thm:naive_unique}
+  \lean{PBP.shiftP, PBP.shiftQ, PBP.naive, PBP.naive_label, PBP.naive_P, PBP.naive_Q, PBP.naive_B, PBP.naive_M, PBP.naive_C, PBP.naive_D}
+  \lean{PBP.Redistribute.eraseS, PBP.Redistribute.eraseS_iff, PBP.Redistribute.Source.ext, PBP.ext_eraseS, PBP.IsNaive, PBP.isNaive, PBP.IsNaive.unique, PBP.lemma_3_7}
+  \leanok
+  \uses{lem:redistribute}
+  Every painted bipartition has a unique naive descent with the
+  given next label, shifted shapes and prescribed letters $r,c,d$.
+  This includes both $B$ labels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:redistribute} and compare both paints
+  cell by cell with the four formulas. On the side forbidding
+  $s$, all remaining cells are dots. Matching dots determines
+  the other side uniquely.
+\end{proof}
+
 \section{Full descent and the special shapes}
 
 In the general prescription of [BMSZb, (10.6)] the shapes depend
@@ -118,6 +159,29 @@ selection by (3.15).
   These are tests on the original paints. On the special D shapes,
   $m=b+1$ expresses $r_2=r_3>0$.
 \end{definition}
+
+\begin{theorem}[The two changes of color, Lemmas 3.10 and 3.12]
+  \label{thm:descent_colors}
+  \lean{PBP.Recolor, PBP.Recolor.above, PBP.Recolor.monotone, PBP.Recolor.dots, PBP.Recolor.column, PBP.Recolor.row, PBP.Recolor.result}
+  \lean{PBP.correctB_recolor, PBP.correctD_recolor, PBP.lemma_3_10, PBP.lemma_3_12, PBP.naive_descent, PBP.exists_unique_descent}
+  \leanok
+  \uses{thm:naive_unique, def:special_descent}
+  In each exceptional case the modified cell of the naive descent
+  carries $c$ and the new real letter is absent from that row.
+  The corrected descent exists and is unique.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In $B^+$ the boundary of $Q$ is $r$ or $d$, forcing $c$
+  opposite it. There is no dot to its right to turn into $s$.
+  In $D$ the $r$ in the deleted column excludes any further $r$
+  on that row. The $c$ in the next column becomes the new
+  bottom cell. In each case all cells above it have smaller
+  layer than $c$, since $c$ cannot repeat in a column. The new
+  letter is the highest permitted letter below $c$. This
+  preserves monotonicity and all uniqueness requirements.
+  The tests specify every cell.
+\end{proof}
 
 The identities in the next section concern the raw double-descent
 paints. Applying two corrected descents to a supplied painting

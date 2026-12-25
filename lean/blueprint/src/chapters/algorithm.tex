@@ -118,25 +118,25 @@ the recursion (11.2). We describe both lists explicitly.
 \begin{theorem}[List of cycle computations]
   \label{thm:computeAll}
   \lean{DualPart.computeAll, DualPart.mem_computeAll, DualPart.mem_computeAll_some, DualPart.mem_computeAll_none, DualPart.inputs_computeAll, DualPart.nodup_computeAll, DualPart.length_computeAll, DualPart.computeAll_valid_sign}
+  \lean{DualPart.computeAll_success, DualPart.computeAll_no_none, DualPart.cycles, DualPart.computeAll_cycles}
   \leanok
-  \uses{thm:algorithm_inputs, thm:computeAC}
+  \uses{thm:algorithm_inputs, thm:computeAC, thm:cycle_total}
   The list \texttt{computeAll} contains one triple $(\tau,\wp,A)$
   per extended input. Dropping $A$ recovers the whole extended list
   in order. The list has no duplicate triples and length
   $|X_{\varnothing}|\,2^m$.
-  A successful entry records exactly the fold of the checked descent
+  Every entry records exactly the fold of the checked descent
   chain of length $\operatorname{depth}(\tau)$. For each term $(c,E)$
   in that fold, $E$ satisfies the row constraints for $\gamma$ and
-  $\Sign(E)=\Sign(\tau)$. A failed descent check produces
-  \texttt{none}. A successful computation with no terms produces
-  \texttt{some []}.
+  $\Sign(E)=\Sign(\tau)$. No entry contains \texttt{none}.
+  The list \texttt{cycles} removes the option from every entry.
 \end{theorem}
 \begin{proof}
   \leanok
   Map the computation of Theorem~\ref{thm:computeAC} over the extended
   list, retaining the two inputs in each entry. Projection is a left
-  inverse, proving distinctness. The test for a failed check depends
-  only on the descent chain of $\tau$.
+  inverse, proving distinctness. Apply
+  Theorem~\ref{thm:cycle_total} to every input.
 \end{proof}
 
 \begin{lemma}[Recursion within the lists]
@@ -148,9 +148,8 @@ the recursion (11.2). We describe both lists explicitly.
   descent $\upsilon$. Delete the first row of the normalized partition.
   The resulting list for the label of $\upsilon$ contains the entry
   $(\upsilon,\widetilde{\nabla}\wp,A')$. Its value $A'$ gives the
-  original computation by one application of (11.2), propagating
-  failure if $A'$ is \texttt{none}.
-  A successful computation of depth at least two supplies two
+  original computation by one application of (11.2).
+  A computation of depth at least two supplies two
   consecutive checked descents.
 \end{lemma}
 \begin{proof}
@@ -182,8 +181,7 @@ the recursion (11.2). We describe both lists explicitly.
         & \text{for positive even parts}.
     \end{array}
   \]
-  The lengths count all inputs, including entries with zero cycle or
-  failed check.
+  The lengths count all inputs.
 \end{corollary}
 \begin{proof}
   \leanok

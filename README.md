@@ -19,9 +19,10 @@ For an arbitrary dual orbit, the
 [mixed-parity calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:levi)
 computes both sides of the partition identity in counting (2.11).
 For a dual partition, use
-`DualPart.family` for the selected shapes and `DualPart.computeAll` for the
-extended paintings and their cycles. An unsuccessful descent returns `none`.
-A successfully computed zero cycle returns `some []`.
+`DualPart.family` for the selected shapes and `DualPart.cycles` for the
+extended paintings and their cycles. The original `DualPart.computeAll`
+returns the same list with each result wrapped in `some`. Lean proves
+that no descent check fails.
 
 The project pins Lean and mathlib to v4.37.1. From `lean/`, run
 `lake exe cache get` on a fresh checkout, then `lake build`.
