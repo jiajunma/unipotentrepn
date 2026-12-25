@@ -21,6 +21,7 @@
 | Construction §11.3，(11.10) | (11.11)–(11.14) 的运算次序 | B 型删去额外的 $+1$，与 D 型同为 $(p_t-q_t)/2$ |
 | Construction §11.3，引理 11.10 | 严格分支和等行分支的推导 | 若 $r_2=r_3>0$，增加假设 $r_3>r_5$。引理 11.13 已满足 |
 | Construction §11.5，v6 (11.28)，v7 (11.25) | $C$ 的指数，以及两支用截断前的签名计算指数 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
+| Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
 
 ## 1. 实形式与标记
@@ -140,6 +141,12 @@ $[1,1]$ 取 $\kappa=1$，原式给签名 $(3,3)$，修正后为 $(2,2)$。
 v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ 倍 $(1,1)$ 项。
 §10.1 的 good descent 在 (9.37) 的类型中总有 $\kappa\ge c_1(\mathcal O')$，
 所以主归纳不经过这条分支。
+
+附录 A.2 记 $u=\dim\ker X_0$，$\kappa=\dim E$。
+若 $\kappa\ge u$，$S^*|_{\ker X_0}$ 单射，故 $V_S=0$。
+若 $\kappa<u$，其核与 $R_0$ 不交，投影后维数仍为 $u-\kappa$。
+因此取正部即可。[分块矩阵的秩](../lean/CombUnipotent/Orbit/ParabolicRank.lean)
+进一步从 (A.8)、(A.11) 两类代表元直接算出 §9.6 修订后的三列和全部后续列。
 
 [复轨道计算](../lean/CombUnipotent/Orbit/Induction.lean)证明了支配序刻画，
 [引理 10.3](../lean/CombUnipotent/Orbit/Doubling.lean)证明下降回原图。

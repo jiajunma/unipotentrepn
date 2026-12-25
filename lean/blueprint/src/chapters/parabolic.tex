@@ -1,0 +1,90 @@
+\chapter{Matrices for orbit induction}
+\label{chap:parabolic}
+\section{Representatives in Appendix A}
+
+\begin{definition}[The two choices of a block]
+  \label{def:parabolic_block}
+  \lean{BMSZ.Orbit.radical, BMSZ.Orbit.RegularForm, BMSZ.Orbit.Parabolic, BMSZ.Orbit.Parabolic.block, BMSZ.Orbit.Parabolic.residual, BMSZ.Orbit.Parabolic.topKernel}
+  \lean{BMSZ.Orbit.Parabolic.witt, BMSZ.Orbit.Parabolic.Compatible, BMSZ.Orbit.Parabolic.corner, BMSZ.Orbit.Parabolic.Extended, BMSZ.Orbit.Parabolic.Representative}
+  \leanok
+  \uses{def:classicalSpace, lem:jordan_ranks}
+  Write the Witt decomposition as $E\oplus V_0\oplus E'$.
+  Pair $E$ with $E'$ by a perfect pairing $D$. Let $B$ on $V_0$
+  have symmetry $\epsilon$ and put
+  \[
+  X=\begin{pmatrix}0&A&T\\0&N&S\\0&0&0\end{pmatrix},\quad
+  N=X_0,\quad A=-S^*,\quad F=\ker N\cap\ker A,\quad R=\ker S\cap\ker T.
+  \]
+  Assume $N$ is skew-adjoint, $\operatorname{im}N\cap\operatorname{im}S=0$
+  and $D(Tx,y)$ has symmetry $-\epsilon$. A regular form is nondegenerate
+  or alternating of odd dimension with one-dimensional radical.
+  Use one of the following choices.
+  \begin{enumerate}
+  \item In (A.8) take $F=0$, $\ker S+\ker T=E'$ and the form
+    $D(Tx,y)$ regular on $\ker S$.
+  \item In (A.11) take $A(\ker N)=E$, $A$ injective on
+    $R_0=\operatorname{rad}(\ker N)$, $F$ regular, and $T=0$.
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}[Dimensions at (A.6)]
+  \label{lem:parabolic_dim}
+  \lean{BMSZ.Orbit.orthogonal_range, BMSZ.Orbit.orthogonal_ker, BMSZ.Orbit.dim_radical_ker, BMSZ.Orbit.HasColumns.first_eq, BMSZ.Orbit.Parabolic.Compatible.dual_dim}
+  \lean{BMSZ.Orbit.Parabolic.Compatible.orthogonal_S, BMSZ.Orbit.Parabolic.Compatible.orthogonal_middle, BMSZ.Orbit.Parabolic.Representative.bound, BMSZ.Orbit.Parabolic.Representative.dim_residual, BMSZ.Orbit.Parabolic.Representative.dim_VS, BMSZ.Orbit.Parabolic.Representative.dim_ker_S}
+  \leanok
+  \uses{def:parabolic_block}
+  For $u=\dim\ker N$, $k=\dim E$, one has
+  \[
+   \dim R_0=c_2(N)\le k,\qquad \dim V_S=\dim F=(u-k)_+,\qquad
+   \dim\ker S=(k-u)_+.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The orthogonal complement of $\ker N$ is $\operatorname{im}N$.
+  Thus $R_0=\ker N\cap\operatorname{im}N$ and $A$ is injective
+  on it in either case. Rank-nullity on $\ker N$ gives $\dim F$.
+  The image of $F$ in $V_0/R_0$ has the same dimension since
+  $F\cap R_0=0$. This explains the positive part in the definition
+  of $d$ in Appendix A.2. Finally
+  $\operatorname{im}N\oplus\operatorname{im}S=F^\perp$, which gives the
+  formula for $\ker S$.
+\end{proof}
+
+\begin{theorem}[The ranks of the representatives]
+  \label{thm:parabolic_columns}
+  \lean{BMSZ.Orbit.skew_even, BMSZ.Orbit.RegularForm.dim, BMSZ.Orbit.Parabolic.Compatible.skew, BMSZ.Orbit.Parabolic.Compatible.corner_radical, BMSZ.Orbit.Parabolic.Representative.dim_topKernel, BMSZ.Orbit.Parabolic.Representative.dim_radical}
+  \lean{BMSZ.Orbit.Parabolic.Split.kernelEquiv, BMSZ.Orbit.Parabolic.block_pow, BMSZ.Orbit.Parabolic.block_nilpotent, BMSZ.Orbit.Parabolic.Compatible.rank_tail, BMSZ.Orbit.Parabolic.Representative.rank_two_formula, BMSZ.Orbit.Parabolic.Representative.triple, BMSZ.Orbit.Parabolic.Representative.columns, BMSZ.Orbit.Parabolic.Representative.signed_columns, BMSZ.Orbit.Parabolic.Representative.weight}
+  \leanok
+  \uses{lem:parabolic_dim, thm:orbit_induction, thm:signed_induction}
+  Put $a=\dim R$ and $b=\dim\operatorname{rad} F$.
+  If $N$ is nilpotent, $X$ is nilpotent and skew-adjoint.
+  Its columns begin with
+  \[
+   k+\dim F+a,\qquad k+b-a,\qquad \min(k,u)-b
+  \]
+  and continue with $c_2(N),c_3(N),\ldots$.
+  They agree with every signed term of Section 9.6 upon forgetting
+  the signs. The coefficient prescribed there equals $1+a+b$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two image conditions give $\ker X=E\oplus F\oplus R$.
+  Indeed $A(\ker N)$ annihilates $\ker S$ and $T(\ker S)$
+  annihilates $\ker T$. The intersection is zero by the extension
+  condition. Write $M=(0,N,S)$ and $Q=(A,N,0)^t$. For $j\ge0$,
+  \[
+     X^{j+2}=Q N^j M,\qquad
+     \operatorname{im}M=F^\perp,\qquad \ker Q=F .
+  \]
+  Hence $\operatorname{rank} X^2=\dim V_0-\dim F-b$.
+  Since $F\cap\operatorname{im}N=0$,
+  $F^\perp+\ker N=V_0$, and for $j\ge1$ the rank is
+  $\operatorname{rank}N^j$. Subtract consecutive ranks.
+  The radical of the corner form on $\ker S$ is $R$.
+  The determinant of an invertible skew matrix forces its size
+  to be even, so $a=(k-u)_+\bmod 2$ for $\epsilon=1$ and $a=0$
+  otherwise. Similarly $b=(u-k)_+\bmod 2$ for $\epsilon=-1$
+  and $b=0$ otherwise. Substitution gives the table of
+  Theorem~\ref{thm:orbit_induction} and the stated coefficient.
+\end{proof}
