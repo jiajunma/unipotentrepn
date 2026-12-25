@@ -1,0 +1,209 @@
+\chapter{Nonvanishing on extended paintings}
+\label{chap:nonvanishing}
+
+Let $\widehat\tau=(\tau,\wp)$ be an extended painting of a dual
+partition of good parity, in type $B,C,D$ or $M$. We write $L_\tau$
+for its computed list and use the descended selections when writing
+$L_\upsilon$ and $L_\rho$. In this chapter $\tau\to\upsilon\to\rho$
+begins in an orthogonal type, and $\upsilon\to\rho$ begins in $C$ or $M$.
+We allow either label for a painting of type $B$.
+
+\section{The branch and the image condition}
+
+\begin{lemma}[The parameter of the inner lift]
+  \label{lem:cm_parameter}
+  \lean{DualPart.descent_input, DualPart.cm_extra, DualPart.standardParameter, DualPart.cmParameter, DualPart.cm_parameter, DualPart.cm_data, DualPart.cm_tie_primitive}
+  \leanok
+  \uses{thm:algorithm_orbit, thm:bv_descent, lem:lift_shape, lem:computeAll_step}
+  Suppose the dual rows for $\upsilon$ begin with $b>0$ and $b'\ge0$,
+  padding with zero as needed. Let $c_1,c_2$ be the first two column
+  lengths of its Barbasch--Vogan dual, and put $n=\Sign(\upsilon)_1$.
+  For every $E$ in $L_\rho$ write $\Sign(E)=(u,v)$ and
+  $F(E)=(\alpha,\beta)$. Then
+  \[
+    n-u-\beta=n-v-\alpha=
+      \begin{cases}
+      (c_1-c_2)/2 & b>b',\\
+      -1 & b=b'.
+      \end{cases}
+  \]
+  In the second case the pre-twist bit of $\upsilon$ vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The computed source lies over the smaller dual diagram. Its size
+  exceeds the sum of columns after the first in the target by zero
+  for $b>b'$ and by one for $b=b'$. The two coordinates of
+  $(u+\beta,v+\alpha)$ agree by orthogonality. With zero excess,
+  adding $(c_1-c_2)/2$ to each gives $n$. With excess one the first
+  two columns agree and the common coordinate is $n+1$.
+  A selected first pair would force $b>b'$.
+\end{proof}
+
+\begin{lemma}[Image conditions in Propositions 11.4 and 11.16]
+  \label{lem:balanced_image}
+  \lean{PBP.HasTail.symbol, PBP.HasTail.D_last, PBP.HasTail.B_last, PBP.HasTail.Bplus, PBP.BalancedImage, PBP.balanced_image_D, PBP.B_label_of_dot, PBP.balanced_image_B, PBP.balanced_symbol_C, PBP.balanced_symbol_M, DualPart.cm_tie_shape, DualPart.cm_tail, DualPart.prop_11_4_image, DualPart.prop_11_16_image}
+  \leanok
+  \uses{lem:algorithm_tail, thm:algorithm_double_D, thm:algorithm_double_B, lem:paperTailVanishing}
+  Suppose $b=b'>0$. Then $\rho$ has a tail and $x_\rho\ne s$.
+  If $\upsilon$ itself comes from $\tau$ as above, then
+  \[
+    x_\rho=d\quad\text{or}\quad
+    \bigl(x_\rho\in\{r,c\}\ \text{and the tail of }\tau
+             \text{ contains }s\text{ or }c\bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $C$ the first left column is one longer than the first right
+  column. The bottom left letter is $r,c$ or $d$ and survives. For $M$
+  the two heights agree and are positive. A bottom right dot forces
+  the whole first left column to consist of dots, giving label $B^+$.
+  Otherwise the last $r$ or $d$ survives.
+
+  In type $D$ read the two left cells in the row just below the first
+  right column. The second cell cannot be $s$ by monotonicity and row
+  uniqueness. If its image is $d$ we are done. A correction supplies
+  $c$ in the tail. Without a correction, the only case to check is the
+  pair $(r,c)$. Here the bottom of the first column must be $c$,
+  since $r$ or $d$ would trigger the correction.
+
+  In type $B$ read the first two right cells in the last row of the
+  first left column. A first dot gives the new label $B^+$, and a
+  first dot or $s$ supplies the extra $s$ or $c$. A first $r$ or $d$
+  forces the second letter to be $d$, since $c$ is forbidden and $r$
+  cannot repeat. The second letter survives in $\rho$.
+\end{proof}
+
+\section{Two steps of the recursion}
+
+\begin{lemma}[Lemma 11.5 on extended inputs]
+  \label{lem:actual_two_steps}
+  \lean{PBP.HasTail.two_steps, PBP.standardCycle, PBP.plusCycle, PBP.minusCycle, DualPart.lemma_11_5_a, DualPart.lemma_11_5_b, DualPart.prop_11_7_split}
+  \leanok
+  \uses{lem:cm_parameter, thm:step_data, thm:two_step_cycle, thm:paperSimple}
+  Suppose the algorithm takes two steps, so both $\tau$ and $\upsilon$
+  have positive depth. For $r_2>r_3$ it gives (11.11) with
+  $n_0=(c_1-c_2)/2$ as in Lemma~\ref{lem:cm_parameter}.
+  For $r_2=r_3$ it gives (11.12)--(11.14) up to a permutation.
+  Both summands are multiplicity free. In each case use
+  $(p_t-q_t)/2$ as the exponent of $T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the two recursion identities into $L_\tau$. The middle
+  signature is balanced. Lemma~\ref{lem:cm_parameter} supplies a
+  single parameter on all terms and rules out a pre-twist in the
+  split case. Apply Theorem~\ref{thm:two_step_cycle}. Unit coefficients
+  and distinct signed diagrams pass to each sublist after permuting.
+\end{proof}
+
+\begin{lemma}[Depth at most one in the orthogonal types]
+  \label{lem:initial_tail_tests}
+  \lean{PBP.empty_signature, PBP.empty_tail_B, PBP.empty_tests, PBP.IsDescent.single, PBP.single_weights, PBP.single_tests}
+  \leanok
+  \uses{lem:11_1_a_empty, thm:algorithm_double_D, thm:algorithm_double_B, prop:11_8_steps}
+  The output is nonempty. Whenever there is a tail with last letter
+  $x$, the plus truncation is nonempty exactly for $x\ne s$ and
+  the minus truncation exactly for $x=d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The empty $D$ painting has no tail. The empty $B^+,B^-$ paintings
+  have tail letters $c,s$, respectively. In depth one the single
+  output has first entry $(p,(-1)^{\eps_\tau}q)$ where $p=p_t$.
+  In type $D$ we have $q=q_t$. In type $B$ the empty middle
+  painting descends to $B^+$, so $q=q_t-1$. If $x=d$, the extra
+  cell is $s$ or $c$ and gives $q_t\ge2$. Thus in either type a
+  last $d$ implies $q>0$. The tests follow from Lemma 11.3.
+\end{proof}
+
+\begin{theorem}[Proposition 11.8]
+  \label{thm:orthogonal_nonzero}
+  \lean{PBP.OrthogonalTests, PBP.standardCycle_tests, PBP.splitCycle_tests, DualPart.orthogonal_tests, DualPart.prop_11_8}
+  \leanok
+  \uses{lem:actual_two_steps, lem:initial_tail_tests, lem:balanced_image, prop:11_8_steps}
+  For each extended $B$ or $D$ painting the computed list $L_\tau$
+  is nonempty. Except for empty type $D$,
+  \[
+     L_\tau^+\ne0\iff x_\tau\ne s,\qquad
+     L_\tau^-\ne0\iff x_\tau=d .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on the number of positive dual rows. Use
+  Lemma~\ref{lem:initial_tail_tests} when there are fewer than two
+  steps. Otherwise remove the first two dual rows and apply the
+  induction hypothesis to the actual descended painting. In the
+  strict case use the standard family and in the tied case use
+  Lemma~\ref{lem:balanced_image} to apply the split tests.
+\end{proof}
+
+\section{The other half of the descent}
+
+\begin{theorem}[Formula (11.25) and Proposition 11.17(a)]
+  \label{thm:cm_nonzero}
+  \lean{RootType.cmExponent, ACResult.cmAugment, ACResult.cmAugment_inj, ACResult.cm_singleton, ACResult.CMData, ACResult.cm_standard_cycle, ACResult.cm_split_cycle, DualPart.cm_standard, DualPart.cm_split, DualPart.cm_tie_plus, DualPart.cm_cycle_nonzero, DualPart.cycle_nonzero, DualPart.computeAll_nonzero}
+  \leanok
+  \uses{lem:BM_correction, lem:cm_parameter, lem:balanced_image, thm:orthogonal_nonzero, thm:paperSimple}
+  For $C,M$ the list $L_\upsilon$ is nonempty and multiplicity free.
+  In positive depth put $(u,v)=\Sign(\rho)$. The exponent is
+  \[
+     j_C=(u-v)/2,\qquad j_M=(u-v+1)/2 .
+  \]
+  This is the same correction as in (9.32). It applies to both
+  occurrences of the exponent in the balanced case as well.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The strict case pre-twists, augments and applies $T^j$ to each
+  term. The balanced case gives, up to order,
+  \[
+     T^j(L_\rho^+\circledast(0,0))+
+     T^j(L_\rho^-\circledast(0,0)).
+  \]
+  In the latter case $x_\rho\ne s$ by Lemma~\ref{lem:balanced_image},
+  so the first summand survives by Theorem~\ref{thm:orthogonal_nonzero}.
+  The base list has one term. Theorem~\ref{thm:paperSimple} gives
+  distinctness of the underlying signed diagrams in every case.
+\end{proof}
+
+\section{Equality in the free abelian group}
+
+\begin{definition}[An integral marked cycle]
+  \label{def:marked_cycle}
+  \lean{ILS.markedRows, ILS.MarkedPoint, ILS.marked, ILS.MarkedCycle, ILS.marked_pad, ACResult.UnitCoeffs, ACResult.marks, ACResult.realize}
+  \leanok
+  \uses{def:AC_result}
+  Extend a list of marks by zero. A basis element is the resulting
+  function on lengths, indexed in Lean from zero. Thus appending
+  $(0,0)$ makes no change. The realization of a list of terms takes
+  the sum of their basis elements with the indicated integer coefficients.
+\end{definition}
+
+\begin{theorem}[Width, coefficients and nonvanishing]
+  \label{thm:integral_cycle}
+  \lean{ACResult.realize_count, ACResult.realize_ne_zero, ACResult.realize_one, ACResult.realize_eq_iff_perm, DualPart.base_width, DualPart.bv_width_step, DualPart.cycle_width, DualPart.realize_eq_iff_perm, DualPart.integral_cycle, DualPart.prop_11_8_integral}
+  \leanok
+  \uses{def:marked_cycle, thm:bv_descent, thm:orthogonal_nonzero, thm:cm_nonzero}
+  For the four ordinary types, every extended input gives a nonzero
+  integral cycle with coefficient one on its support. The truncation
+  tests of Theorem~\ref{thm:orthogonal_nonzero} hold in this group.
+  For a fixed dual diagram and type, including both $B$ labels,
+  two computed cycles agree if and only if their lists agree up to
+  permutation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Coefficients of unit lists count the occurrences of each row
+  function. The two truncations preserve unit coefficients on the
+  surviving terms. Distinctness after forgetting the marks implies
+  distinctness before forgetting them. In positive depth the
+  Barbasch--Vogan dual loses exactly one positive column at each
+  descent. An extra box can occur only when the first two columns
+  agree, so it extends an existing column. At depth zero the base
+  widths agree as well. Each computed diagram therefore has length
+  equal to the number of positive columns. Reading that many entries
+  of a row function recovers the list uniquely.
+\end{proof}

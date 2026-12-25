@@ -22,7 +22,10 @@ For a dual partition, use
 `DualPart.family` for the selected shapes and `DualPart.cycles` for the
 extended paintings and their cycles. The original `DualPart.computeAll`
 returns the same list with each result wrapped in `some`. Lean proves
-that no descent check fails.
+that no descent check fails. On every ordinary good-parity orbit,
+the [integral cycle](https://jiajunma.github.io/unipotentrepn/reader.html#thm:integral_cycle)
+of each input is nonzero, with coefficient one on its support. The two
+one-box truncations satisfy [Proposition 11.8](https://jiajunma.github.io/unipotentrepn/reader.html#thm:orthogonal_nonzero).
 
 The project pins Lean and mathlib to v4.37.1. From `lean/`, run
 `lake exe cache get` on a fresh checkout, then `lake build`.
