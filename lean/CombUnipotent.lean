@@ -109,3 +109,4 @@ import CombUnipotent.CountingProof.ASigned
 import CombUnipotent.CountingProof.AWeights
 import CombUnipotent.CountingProof.AParity
 import CombUnipotent.CountingProof.ACount
+import CombUnipotent.CountingProof.ADescent
