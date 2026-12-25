@@ -1,0 +1,177 @@
+\chapter{Duality, the moment map and good descent}
+\label{chap:orbit}
+
+\section{Partitions and nilpotent diagrams}
+
+\begin{definition}[Column convention]
+  \label{def:orbit_columns}
+  \lean{BMSZ.Orbit.orthogonal, BMSZ.Orbit.first, BMSZ.Orbit.second, BMSZ.Orbit.width, BMSZ.Orbit.diagram}
+  \lean{DualPart.PairParity, DualPart.NilParity, BMSZ.Orbit.Parity, BMSZ.Orbit.Partition}
+  \leanok
+  List the column lengths $c_1\ge c_2\ge\cdots$ of a Young diagram,
+  with zeros understood at the end. Row $i$ has length
+  $\#\{j:c_j\ge i\}$. In Lean both indices start at zero.
+  Put $\epsilon=1$ in the orthogonal complex types $B,D,D^*$ and
+  $\epsilon=0$ in the symplectic types $C,M,C^*$. The partition
+  condition is
+  \[
+    c_{2j+1+\epsilon}\equiv c_{2j+2+\epsilon}\pmod 2
+       \qquad(j\ge0).
+  \]
+  The group in [BMSZ] is the full isometry group. There is no
+  extra label here for a very even orthogonal partition.
+\end{definition}
+
+\begin{lemma}[Jordan block counts]
+  \label{lem:orbit_jordan}
+  \lean{YoungDiagram.colLens_getD, YoungDiagram.row_count_eq_columns, YoungDiagram.sum_colLens_eq_card}
+  \lean{BMSZ.Orbit.column_diagram, BMSZ.Orbit.row_diagram, BMSZ.Orbit.card_diagram, BMSZ.Orbit.diagram_eq, BMSZ.Orbit.Partition.nilpotent}
+  \leanok
+  \uses{def:orbit_columns}
+  The diagram has $\sum_j c_j$ boxes and exactly $c_i-c_{i+1}$
+  Jordan blocks of size $i$. Even blocks in the orthogonal case
+  and odd blocks in the symplectic case have even multiplicity.
+  Padding with zeros leaves the diagram unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Row $h$ has length $i$ precisely for $c_{i+1}<h\le c_i$.
+  Count the integers in this interval and apply the congruence.
+  Membership of a cell is unchanged by padding.
+\end{proof}
+
+\section{The Barbasch--Vogan diagram}
+
+\begin{definition}[Good parity and Definition 4.5]
+  \label{def:bv_columns}
+  \lean{DualPart.OrbitInput, DualPart.bvPairs, DualPart.bvCols, DualPart.orbitDim, DualPart.bvDiagram}
+  \leanok
+  \uses{def:orbit_columns}
+  The input is the list $r$ of positive row lengths of
+  $\check{\mathcal O}$, in decreasing order. Use even rows for $B,M$
+  and odd rows for $C,D$. The number of rows is odd in $C$ and even
+  in $D$. Use the $C,D$ rules for $C^*,D^*$ respectively.
+  In $B,D$ first record $r_1+1$ as a column, then pair the remaining
+  entries. The empty $B$ list gives $(1)$ and the empty $D$ list
+  gives the empty diagram. In $C,M$ pair from the beginning.
+  Replace each pair $(x,y)$ by
+  \[
+   \begin{cases}
+       (x,x)& x=y,\\
+       (x-1,y+1)& x>y.
+   \end{cases}
+  \]
+  An unpaired final row $x$ gives $(x-1,1)$ for even $x$ and
+  $(x-1)$ for odd $x$. Omit zero columns.
+\end{definition}
+
+\begin{theorem}[Dimension and parity of the dual]
+  \label{thm:bv_diagram}
+  \lean{DualPart.PairSpec, DualPart.bvPairs_spec, DualPart.OrbitSpec, DualPart.bvCols_spec, DualPart.bvDiagram_columns, DualPart.bvDiagram_card, DualPart.bvDiagram_nilpotent}
+  \leanok
+  \uses{def:bv_columns, lem:orbit_jordan}
+  The resulting columns are decreasing, positive and satisfy the
+  nilpotent parity condition. If $m=\sum r_i$, the number of boxes
+  is $m+1$ in $B$, $m-1$ in $C$ and $m$ in $M,D$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In a strict pair $x-y\ge2$, so that $y\le y+1\le x-1\le x$.
+  Thus the new pair lies between its old endpoints and has equal
+  parities. Each complete pair preserves the sum. Only an unpaired
+  odd row loses one box. The initial column in $D$ compensates this
+  loss when the input is nonempty.
+\end{proof}
+
+\begin{theorem}[Dimension of the painting and the form]
+  \label{thm:orbit_dimension}
+  \lean{DualPart.paired_area, DualPart.raw_area, DualPart.shapes_dimension, DualPart.family_dimension, DualPart.extended_dimension, DualPart.form_dimension}
+  \leanok
+  \uses{thm:bv_diagram, def:algorithm_inputs, def:signature_pbp, lem:formSign}
+  For each primitive selection in $B,C,D,M$ the two shapes $P,Q$
+  satisfy
+  \[
+      2(|P|+|Q|)+\mathbf{1}_{B}=|\mathcal O|.
+  \]
+  The two signature entries of a painting in the selected family or
+  in the extended family sum to $|\mathcal O|$. The same equality
+  holds for the dimensions of the two graded pieces of the associated
+  classical space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each paired contribution to twice the area equals $x+y$ for either
+  permitted choice. An unpaired odd row cannot be selected against
+  zero. Account for the leading column and the extra $B$ sign.
+  Deleting zero columns and sorting preserve the sum. The signature
+  counts every box with total weight two.
+\end{proof}
+
+\section{Descent and doubling}
+
+\begin{definition}[Lemmas 4.4 and 9.2, Definitions 8.6 and 10.1]
+  \label{def:good_orbit}
+  \lean{DualPart.addFirst, DualPart.momentDescent, DualPart.RegularDescent, BMSZ.Orbit.Good, BMSZ.Orbit.kappa}
+  \leanok
+  \uses{def:orbit_columns}
+  Write $N=|\mathcal O|$, $n=|s'|$, $x=c_1$, $y=c_2$ and
+  $d=n-(N-x)$. For $d\ge0$, delete the first column and add $d$
+  boxes to the new first column. This is the partition rule for
+  $\mathcal O'=\nabla_{s'}^s\mathcal O$. Regularity means $d=0$ or
+  $d>0$ and $x=y$. For good descent impose also the middle column
+  of the following table. The last column defines the induction parameter.
+  \[
+    \begin{array}{c|c|c}
+       s &\text{additional condition}&\kappa\\\hline
+       B,D & x>y & N-n-1\\
+       C,M & d\le1 & N-n+1\\
+       C^*,D^* & d=0 & N-n
+    \end{array}
+  \]
+\end{definition}
+
+\begin{theorem}[Duality and descent, Lemmas 4.7 and 10.10]
+  \label{thm:bv_descent}
+  \lean{DualPart.orbitDescent, DualPart.OrbitInput.descent, DualPart.bvExtra, DualPart.bvExtra_balanced, DualPart.bvCols_descent, DualPart.bvCols_dimension_step, DualPart.bv_moment_descent}
+  \lean{DualPart.bv_regular, DualPart.bv_first_gt_second, DualPart.bv_good, DualPart.bv_good_quaternionic}
+  \leanok
+  \uses{thm:bv_diagram, def:good_orbit}
+  Delete the leading row on the dual side, with the exception
+  $\varnothing_D\mapsto(1)_C$ in (3.10). Take $n$ to be the
+  dimension of the resulting Barbasch--Vogan diagram. Descent is
+  regular and the descended diagram is exactly that dual diagram.
+  It is good for $B,C,D,M$ when the original $D$ input is nonempty.
+  In $D^*$ it is good without this restriction. In $C^*$ the
+  calculation requires that the first two positive rows do not coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compare the two lists of columns pair by pair. In $B,D$ one
+  deletes the initial column. In $C,M$ a strict pair leaves $y+1$
+  as the first column, exactly the new initial column. An equal
+  pair leaves $y$, so one box is added. The empty $M$ input also
+  gains a box. This proves $d=0$ or $1$, with $d=1$ only at a
+  balanced head. For a nonempty $B,D$ input the initial column is
+  strictly higher than the next one.
+\end{proof}
+
+\begin{lemma}[Parameters for the induced orbit]
+  \label{lem:kappa}
+  \lean{BMSZ.Orbit.Good.descent, BMSZ.Orbit.Good.descent_size, BMSZ.Orbit.Good.kappa_eq, BMSZ.Orbit.Good.kappa_pos, BMSZ.Orbit.Good.kappa_ge, BMSZ.Orbit.kappa_even, BMSZ.Orbit.Good.kappa_real}
+  \leanok
+  \uses{def:good_orbit}
+  Suppose descent is good and $N\ge2$. The descended partition has
+  the dual type, size $n$, and $c_2(\mathcal O')\le\kappa$.
+  The integer $\kappa$ is positive, equals $p_0$ in the analytic
+  estimates and is even in the quaternionic cases when both
+  defining dimensions are even.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Its columns begin with $y+d,c_3,\ldots$. The parity constraints
+  shift by one, and in the orthogonal case $d=0$.
+  In $B,D$ one has $x\ge2$ and $\kappa=x-1\ge y$.
+  In $C,M$ one has $\kappa=x+1-d\ge x$ and in the quaternionic
+  cases $\kappa=x$. Substitution gives the real parameter used
+  in the convergence bound.
+\end{proof}

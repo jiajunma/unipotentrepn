@@ -10,7 +10,8 @@
 [Proof scope](lean/blueprint/src/chapters/status.tex)
 
 The [Lean entry point](lean/CombUnipotent.lean) imports the classical spaces,
-counting and associated-cycle algorithms, and the [integral estimates](lean/CombUnipotent/Analysis).
+counting and associated-cycle algorithms, [nilpotent orbits](lean/CombUnipotent/Orbit)
+and [integral estimates](lean/CombUnipotent/Analysis).
 For a dual partition, use
 `DualPart.family` for the selected shapes and `DualPart.computeAll` for the
 extended paintings and their cycles. An unsuccessful descent returns `none`.

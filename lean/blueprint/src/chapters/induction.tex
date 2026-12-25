@@ -1,0 +1,256 @@
+\chapter{Induction of nilpotent orbits}
+\label{chap:induction}
+
+\section{The complex orbit in (9.33)}
+
+\begin{definition}[The parity collapse]
+  \label{def:orbit_collapse}
+  \lean{BMSZ.Orbit.Triple, BMSZ.Orbit.inserted, BMSZ.Orbit.beforeCollapse, BMSZ.Orbit.Dominates, BMSZ.Orbit.IsCollapse}
+  \leanok
+  \uses{def:orbit_columns}
+  Let $\mathcal O'$ have columns $u,v,c'_3,\ldots$ and take
+  $\kappa>0$ with $\kappa\ge v$. Adding two boxes to each of the
+  first $\kappa$ rows gives the raw partition $R$.
+  A partition $A$ dominates $B$ of the same size if
+  $\sum_{i\le j} c_i(A)\le\sum_{i\le j}c_i(B)$ for all $j$.
+  The collapse of $R$ is the greatest classical partition of the
+  specified type dominated by $R$.
+\end{definition}
+
+\begin{remark}
+  The geometric identification of the induced orbit with this
+  collapse is the input from Collingwood--McGovern, Section 7.3.
+  The Levi factor in [BMSZ, (9.33)] carries the zero orbit on
+  $\mathfrak{gl}_\kappa$. All comparisons below are calculations
+  of partitions.
+\end{remark}
+
+\begin{theorem}[Three-column formula in Section 9.6]
+  \label{thm:orbit_induction}
+  \lean{BMSZ.Orbit.before_rows, BMSZ.Orbit.before_sorted, BMSZ.Orbit.collapsed, BMSZ.Orbit.induce, BMSZ.Orbit.induceComplex}
+  \lean{BMSZ.Orbit.induce_size, BMSZ.Orbit.induce_partition, BMSZ.Orbit.prefix_stable, BMSZ.Orbit.dominates_induce, BMSZ.Orbit.parity_prefix, BMSZ.Orbit.maximal_induce, BMSZ.Orbit.induce_isCollapse, BMSZ.Orbit.IsCollapse.unique_diagram}
+  \leanok
+  \uses{def:orbit_collapse, lem:orbit_jordan}
+  Put $\delta_0=\kappa-u$. The raw columns begin with
+  $(\max(u,\kappa),\kappa,\min(u,\kappa))$ and continue with
+  $v,c'_3,\ldots$. For a classical input the unique collapse keeps
+  the same tail and has the following first three columns.
+  \[
+  \begin{array}{c|l|c}
+   \text{complex type} &\text{condition}&(c_1,c_2,c_3)\\\hline
+   B,D,D^*&\delta_0>0\text{ odd}&(\kappa+1,\kappa-1,u)\\
+   C,M,C^*&\delta_0<0\text{ odd}&(u,\kappa+1,\kappa-1)\\
+   \text{all}&\text{otherwise}&(\max(u,\kappa),\kappa,\min(u,\kappa))
+  \end{array}
+  \]
+  Its size is $|\mathcal O'|+2\kappa$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Inserting two columns of height $\kappa$ gives the required row
+  lengths. The table produces decreasing columns of the prescribed
+  parity. For instance, in the second line $u\equiv v\bmod 2$
+  implies $\kappa-1\ge v$. Only a prefix of length one or two
+  changes, by one box. In an orthogonal partition the first column
+  has the parity of the total size. Thus in the first line every
+  allowed first column is at least $\kappa+1$. In a symplectic
+  partition the first two columns have even sum. In the second
+  line their sum must therefore be at least $u+\kappa+1$. These
+  are exactly the changes forced by dominance. Equality of all
+  prefix sums gives equality of the diagrams.
+\end{proof}
+
+\begin{theorem}[Doubling, Lemma 10.3]
+  \label{thm:orbit_doubling}
+  \lean{BMSZ.Orbit.doubleHead, BMSZ.Orbit.doubledOrbit, BMSZ.Orbit.Good.doubleHead_eq, BMSZ.Orbit.Good.doubled_formula, BMSZ.Orbit.Good.induced, BMSZ.Orbit.Good.doubled_size}
+  \lean{BMSZ.Orbit.Good.doubled_good, BMSZ.Orbit.Good.doubled_descent, BMSZ.Orbit.lemma_10_3}
+  \leanok
+  \uses{lem:kappa, thm:orbit_induction}
+  In the notation of Definition~\ref{def:good_orbit} suppose
+  $\mathcal O$ is good and $N\ge2$. Induce its descent $\mathcal O'$
+  using $\kappa$. The result $\mathcal O''$ is good for descent to
+  dimension $N$, and this descent equals $\mathcal O$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitution gives the following columns, followed by
+  $c_3(\mathcal O),c_4(\mathcal O),\ldots$.
+  \[
+   \begin{array}{c|c|c}
+    s & (c_1,c_2,c_3)(\mathcal O'')&\text{boxes added on descent}\\\hline
+    B,D &(x-1,x-1,y)&1\\
+    C,M &(x+2-d,x,y)&0\\
+    C^*,D^* &(x,x,y)&0
+   \end{array}
+  \]
+  The first case is balanced. The second has a strict inequality
+  since $d\le1$. In the third the descent is naive. In each case
+  the columns after descent are $x,y,c_3(\mathcal O),\ldots$.
+  The equality holds as Young diagrams, including zero columns.
+\end{proof}
+
+\section{Signed orbits and the moment map}
+
+\begin{definition}[Definition 9.1]
+  \label{def:signed_orbit}
+  \lean{BMSZ.Orbit.oddFree, BMSZ.Orbit.quaternionic, BMSZ.Orbit.RowOK, BMSZ.Orbit.SYD.Typed}
+  \lean{BMSZ.Orbit.SYD.value, BMSZ.Orbit.SYD.rows, BMSZ.Orbit.SYD.cols, BMSZ.Orbit.SYD.fc, BMSZ.Orbit.SYD.sig}
+  \leanok
+  A signed diagram $E$ lists the pairs $(p_i,q_i)$ of signed
+  row counts in order of increasing length $i$. In $B,D,C^*$ the
+  odd lengths allow independent signs. In $C,M,D^*$ the even
+  lengths do. At all other lengths $p_i=q_i$. Each independent
+  count must be even in $C^*,D^*$. Let $r(E)$ be the number of rows,
+  $F(E)$ the signature of the first column, and $S(E)$ the whole
+  signature. Write $\sigma$ for interchange of the two entries.
+  For $E=a::U$, prepending the length-one pair $a$ gives
+  \[
+     F(E)=a+\sigma F(U),\qquad S(E)=S(U)+F(E).
+  \]
+\end{definition}
+
+\begin{lemma}[Forgetting signs and marks]
+  \label{lem:signed_shape}
+  \lean{BMSZ.Orbit.SYD.Typed.partition, BMSZ.Orbit.SYD.Typed.rows_even, BMSZ.Orbit.SYD.sig_total, BMSZ.Orbit.SYD.row_count_diagram, BMSZ.Orbit.SYD.Typed.signature}
+  \lean{BMSZ.Orbit.SYD.unmark_fc, BMSZ.Orbit.SYD.unmark_sig, BMSZ.Orbit.SYD.unmark_typed}
+  \leanok
+  \uses{def:signed_orbit, def:orbit_columns, def:ILS_valid}
+  Forgetting signs gives a classical partition, with $p_i+q_i$ rows
+  of length $i$ and size $S(E)_1+S(E)_2$. Forgetting marks by
+  absolute values in the four ordinary types preserves the first
+  column and full signatures. The number of rows of a quaternionic
+  signed diagram is even.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first column has height $p_1+q_1+r(U)$ and the rest are the
+  columns of $U$. The restrictions alternate upon removing this
+  column. Each restricted sum is even. For marked diagrams the
+  two signature recurrences depend only on the absolute values.
+\end{proof}
+
+\begin{lemma}[Signed descent, Lemma 9.2]
+  \label{lem:signed_descent}
+  \lean{BMSZ.Orbit.SYD.augment, BMSZ.Orbit.SYD.descend?, BMSZ.Orbit.SYD.descend_some, BMSZ.Orbit.SYD.descend_spec}
+  \leanok
+  \uses{lem:signed_shape, def:good_orbit}
+  Let $U$ be the tail of $E$ and $t$ a signature of the dual type.
+  The signed rule succeeds exactly when $t\ge S(U)$ coordinatewise.
+  It adds $t-S(U)$ to the length-one pair of $U$. The output has
+  the dual type and signature $t$. Its columns equal the ordinary
+  moment descent to dimension $t_1+t_2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The length-one conditions are closed under nonnegative differences
+  and addition. The added rows contribute exactly the two signature
+  differences and add their sum to the first column.
+\end{proof}
+
+\begin{lemma}[The two quaternionic branches]
+  \label{lem:quaternionic_collapse}
+  \lean{BMSZ.Orbit.signed_compatibility, BMSZ.Orbit.Cstar_example, BMSZ.Orbit.doubling_example, BMSZ.Orbit.SYD.not_Cstar_two}
+  \leanok
+  \uses{thm:orbit_induction, lem:signed_shape}
+  For a quaternionic signed diagram and even $\kappa$ the complex
+  branches give the same columns. For unrestricted complex orbits
+  the two lists just after (9.35) require interchanging $C^*,D^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For signed inputs $\delta_0$ is even. In contrast, the complex
+  $C^*$ diagram with rows $(2)$ and $\kappa=2$ gives rows $(4,2)$
+  by the symplectic rule and $(4,1,1)$ by the orthogonal one.
+  Its single row rules out a signed $C^*$ representative. It is
+  the descent to dimension two of the $D^*$ diagram with columns
+  $(2,1,1)$. The second prescription would violate good descent.
+\end{proof}
+
+\section{Induction on signed cycles}
+
+\begin{definition}[Equations (9.36) and (9.37)]
+  \label{def:signed_induction}
+  \lean{BMSZ.Orbit.SYD.Permitted, BMSZ.Orbit.SYD.splits, BMSZ.Orbit.SYD.mem_splits, BMSZ.Orbit.SYD.choices, BMSZ.Orbit.SYD.changeRows, BMSZ.Orbit.SYD.term, BMSZ.Orbit.SYD.multiplicity}
+  \leanok
+  \uses{def:signed_orbit, thm:orbit_induction}
+  Suppose $E$ has the inducing type, $u=r(E)$, $\kappa>0$ and
+  $\kappa\ge c_2(E)$. Require even $\kappa$ in quaternionic types.
+  Set $m=|\kappa-u|$, $j=\lfloor m/2\rfloor$ and $e=m-2j$.
+  Write $[a]=(a,a)$. In the following table subtract $R$ from
+  the length-one pair, increase all remaining lengths by two,
+  and insert pairs $A,B$ of lengths one and two. Omit negative
+  truncations. In the summation rows $z=(a,b)$ runs over
+  $a+b=m$, both entries nonnegative, both even for $C^*,D^*$.
+  \[
+   \begin{array}{c|c|c|c|c|c}
+   \text{type of }E& \delta_0 &R&A&B&\text{coefficient}\\\hline
+   B,D,C^*&\ge0 &[0]&[e]&[j]&1+e\\
+           &<0 &z&z&[0]&1\\ \hline
+   C,M,D^*&\ge0 &[0]&[0]&z&1\\
+           &<0 &[j+e]&[j]&[e]&1+e
+   \end{array}
+  \]
+  The coefficients use the centralizer indices in Propositions A.6
+  and A.7. The geometric orbit classification and those index
+  calculations are inputs.
+\end{definition}
+
+\begin{theorem}[Image and nonemptiness]
+  \label{thm:signed_induction}
+  \lean{BMSZ.Orbit.SYD.Permitted.nonempty, BMSZ.Orbit.SYD.Permitted.weight, BMSZ.Orbit.SYD.Permitted.correct, BMSZ.Orbit.SYD.Correct.signature, BMSZ.Orbit.SYD.Correct.columns, BMSZ.Orbit.SYD.Permitted.term_spec}
+  \leanok
+  \uses{def:signed_induction, lem:quaternionic_collapse}
+  At least one term survives. Every term has the inducing type,
+  signature $S(E)+[\kappa]$ and the complex shape of
+  Theorem~\ref{thm:orbit_induction}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  When $m$ rows must be removed from the first pair $(p,q)$,
+  one has $m\le p+q$. In the free case take
+  $a=\min(m,p)$, $b=m-a$. In the balanced case $p=q$ and
+  $j+e\le p$. The parity restrictions are preserved.
+  With $U$ the truncated diagram and $w=r(U)$, the first three
+  column lengths are $|A|+|B|+w, |B|+w,w$.
+  The signature is $S(U)+[w+|B|]+A$. Substitution gives the claim.
+\end{proof}
+
+\begin{corollary}[The last pair of (9.37)]
+  \label{cor:negative_induction}
+  \lean{BMSZ.Orbit.SYD.negative_odd_example, BMSZ.Orbit.SYD.no_negative_937, BMSZ.Orbit.SYD.permitted_of_good}
+  \leanok
+  \uses{thm:signed_induction, thm:orbit_doubling}
+  When $\delta_0<0$ is odd in (9.37) use $R=[(1-\delta_0)/2]$
+  and $A=[(-1-\delta_0)/2]$. In the application of (9.37) in
+  Section 10.1 one always has $\delta_0\ge0$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The first column difference is $-\delta_0-1$. The printed
+  $A=R$ gives signature $(3,3)$ for the zero orbit of
+  $\mathfrak{sp}_2$ with $\kappa=1$, instead of $(2,2)$.
+  The intermediate types in Section 10.1 leading to (9.37)
+  are $B,D,C^*$. They have $d=0$ and $\kappa\ge y=u$.
+\end{proof}
+
+\begin{theorem}[Induction of integral cycles]
+  \label{thm:induction_cycle}
+  \lean{BMSZ.Orbit.SYD.point, BMSZ.Orbit.SYD.induced, BMSZ.Orbit.SYD.induced_congr, BMSZ.Orbit.SYD.inductionMap, BMSZ.Orbit.SYD.inductionMap_basis}
+  \lean{BMSZ.Orbit.SYD.term_injective, BMSZ.Orbit.SYD.Permitted.recover, BMSZ.Orbit.SYD.support_card, BMSZ.Orbit.SYD.Permitted.induction_spec, BMSZ.Orbit.SYD.Over.induce, BMSZ.Orbit.SYD.Over.coefficient, BMSZ.Orbit.SYD.Over.induce_ne_zero}
+  \leanok
+  \uses{thm:signed_induction}
+  The rule extends to the integral linear map of Section 9.6 on
+  cycles with fixed signature and complex shape. Each output
+  coefficient is its unique input coefficient times the indicated
+  index. In particular a nonzero cycle stays nonzero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Basis vectors are indexed by functions of the length, so trailing
+  zero pairs have no effect. Recover the parameter from the pair
+  at length two if $u\le\kappa$ and at length one otherwise.
+  This determines $R$. The pair at length three plus $R$ recovers
+  the original first pair. All higher pairs are unchanged after
+  shifting the indices back. The output supports are disjoint
+  and each is nonempty.
+\end{proof}
