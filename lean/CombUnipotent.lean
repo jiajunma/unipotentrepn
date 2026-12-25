@@ -57,3 +57,4 @@ import CombUnipotent.Orbit.Mixed
 import CombUnipotent.MYD.NaiveUnique
 import CombUnipotent.MYD.DescentTotal
 import CombUnipotent.MYD.BalancedTail
+import CombUnipotent.MYD.OrthogonalTests
