@@ -1,0 +1,144 @@
+\chapter{Signed diagrams of real nilpotent operators}
+\label{chap:primitive}
+
+\section{Inertia of a Hermitian form}
+
+\begin{lemma}[Indices and radical]
+  \label{lem:inertia_rank}
+  \lean{BMSZ.Orbit.Hermitian, BMSZ.Orbit.Hermitian.perp, BMSZ.Orbit.Hermitian.rad, BMSZ.Orbit.Hermitian.Definite, BMSZ.Orbit.Hermitian.index, BMSZ.Orbit.Hermitian.indices, BMSZ.Orbit.Hermitian.frame_spec}
+  \lean{BMSZ.Orbit.Hermitian.isotropic, BMSZ.Orbit.Hermitian.perp_bound, BMSZ.Orbit.Hermitian.Definite.split, BMSZ.Orbit.Hermitian.Definite.maximal, BMSZ.Orbit.Hermitian.definite_bound, BMSZ.Orbit.Hermitian.index_rank, BMSZ.Orbit.Hermitian.pullback}
+  \leanok
+  \uses{def:primitive}
+  For a complex Hermitian form $Q$ on $V$ write $I(S)=(p(S),q(S))$
+  for the two indices on a subspace $S$ and $r(S)$ for its radical
+  dimension. Then $p(S)+q(S)+r(S)=\dim S$. Pullback by a linear map
+  gives the indices on its image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A maximal positive definite subspace splits off orthogonally,
+  by rank-nullity applied to pairings with its basis vectors.
+  Its perpendicular in $S$ is nonpositive. Split off a maximal
+  negative definite subspace there. The remaining subspace is
+  totally isotropic by polarization and hence lies in the radical.
+  Conversely a positive definite subspace is disjoint from the sum
+  of any negative definite subspace and the radical. This gives
+  equality. For the last assertion send definite frames to the
+  image and use a linear section in the reverse direction.
+\end{proof}
+
+\begin{lemma}[Orthogonal subspaces]
+  \label{lem:inertia_orthogonal}
+  \lean{BMSZ.Orbit.Hermitian.orthogonal_bound, BMSZ.Orbit.Hermitian.orthogonal_indices}
+  \leanok
+  \uses{lem:inertia_rank}
+  Write $\rho(S)=\dim S-r(S)$. If $P,T\subset S$ are orthogonal,
+  $r(P)=r(S)+k$ and $\rho(S)=\rho(P)+\rho(T)+2k$, then
+  \[
+      I(S)=I(P)+I(T)+(k,k).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sum negative definite subspaces in $P$ and $T$ and adjoin
+  the radical of $P$. This nonpositive subspace is disjoint
+  from any positive definite subspace of $S$. Hence
+  $p(S)+q(P)+q(T)+r(P)\le\dim S$. Interchange signs, add
+  the two inequalities and use the hypotheses to see that
+  equality holds in each.
+\end{proof}
+
+\section{The primitive indices}
+
+\begin{theorem}[Rank and signature recursion]
+  \label{thm:primitive_recursion}
+  \lean{BMSZ.Orbit.RealElement, BMSZ.Orbit.RealElement.form, BMSZ.Orbit.RealElement.rad_top, BMSZ.Orbit.RealElement.rad_iff, BMSZ.Orbit.RealElement.map_rad, BMSZ.Orbit.RealElement.dim_rad}
+  \lean{BMSZ.Orbit.RealElement.pair, BMSZ.Orbit.RealElement.total, BMSZ.Orbit.RealElement.inertia, BMSZ.Orbit.RealElement.total_size, BMSZ.Orbit.RealElement.pair_size, BMSZ.Orbit.RealElement.indices_range, BMSZ.Orbit.RealElement.total_step, BMSZ.Orbit.RealElement.total_zero}
+  \leanok
+  \uses{lem:inertia_orthogonal, lem:jordan_ranks, lem:models}
+  Let $X$ be real and skew-adjoint. Use the expression of
+  Definition~\ref{def:primitive} on the entire space and let
+  $T_n$ denote its full indices, $A_n$ its indices on
+  $H_n=\ker X^{n+1}$. For $c_j=c_j(X)$ one has
+  \[
+    |T_n|=\operatorname{rank}X^n,\qquad |A_n|=c_{n+1}-c_{n+2},
+    \qquad T_n=A_n+T_{n+2}+(c_{n+2},c_{n+2}).
+  \]
+  Moreover $T_0$ is the signature read from the normalized grading.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The full radical is $\ker X^n$. Under $X^n$ the radical on $H_n$
+  maps onto $\ker X\cap\operatorname{im}X^{n+1}$ with that kernel,
+  since $H_n^\perp=\operatorname{im}X^{n+1}$ for the original
+  bilinear form and $JH_n=H_n$. This proves both rank identities.
+  The subspaces $H_n$ and $\operatorname{im}X$ are orthogonal
+  for $Q_n^X$, and $Q_n^X(Xx,Xy)=Q_{n+2}^X(x,y)$.
+  Apply Lemma~\ref{lem:inertia_orthogonal} with $k=c_{n+2}$.
+  At degree zero the two eigenspaces of the grading give
+  definite subspaces of complementary dimensions.
+\end{proof}
+
+\begin{lemma}[The row restrictions]
+  \label{lem:primitive_type}
+  \lean{BMSZ.Orbit.Hermitian.exchange, BMSZ.Orbit.Hermitian.stable_index, BMSZ.Orbit.RowType, BMSZ.Orbit.RowType.next, BMSZ.Orbit.RealElement.form_J, BMSZ.Orbit.RealElement.balanced, BMSZ.Orbit.RealElement.even_index, BMSZ.Orbit.RealElement.row_ok}
+  \leanok
+  \uses{thm:primitive_recursion, def:signed_orbit}
+  If $d(-1)^n=-1$, the two entries of $A_n$ are equal. If
+  $d(-1)^n=1$ and $J^2=-1$, both entries are even.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Under $J$ the primitive pairing becomes its conjugate times
+  $d(-1)^n$. In the first case $J$ exchanges positive and negative
+  definite subspaces. In the second case maximize the dimension
+  of a $J$-stable positive definite subspace. Any positive vector
+  $x$ in its orthogonal complement would give another definite
+  plane spanned by $x,Jx$, since $x$ and $Jx$ are orthogonal.
+  Thus this subspace realizes the full positive index. On it
+  $B(X^n x,y)$ is alternating and nondegenerate, forcing even
+  dimension. The negative case follows in the same way.
+\end{proof}
+
+\begin{theorem}[Definition 9.1 and (9.9) for a real nilpotent]
+  \label{thm:primitive_diagram}
+  \lean{BMSZ.Orbit.RealElement.readFrom, BMSZ.Orbit.RealElement.read, BMSZ.Orbit.RealElement.read_value, BMSZ.Orbit.RealElement.read_columns, BMSZ.Orbit.RealElement.read_signature, BMSZ.Orbit.RealElement.read_typed, BMSZ.Orbit.RealElement.diagram_spec}
+  \leanok
+  \uses{lem:primitive_type}
+  For $X^\ell=0$ the list $(A_0,\ldots,A_{\ell-1})$ has the
+  prescribed type, the Jordan columns of $X$, and the signature
+  of the original space. The indices are zero at every later
+  position.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sum the adjacent column differences. Iterate the recursion
+  for $T_0$ until the powers vanish. At each step the contribution
+  $(c_{n+2},c_{n+2})$ counts one positive and one negative box
+  for each row still having at least two boxes. This is exactly
+  the sum in (9.9).
+\end{proof}
+
+\begin{theorem}[Induction calculated from a Witt block]
+  \label{thm:witt_induction}
+  \lean{BMSZ.Orbit.stable_even, BMSZ.Orbit.Parabolic.WittBlock.signature, BMSZ.Orbit.Parabolic.WittBlock.permitted, BMSZ.Orbit.Parabolic.WittBlock.induction, BMSZ.Orbit.Parabolic.WittBlock.induction_index}
+  \leanok
+  \uses{thm:primitive_diagram, thm:signed_block}
+  Take a representative as in Chapter~\ref{chap:parabolic} in
+  $J$-stable Witt coordinates, with $k>0$, $N^\ell=0$ and the
+  prescribed source type. Read both diagrams by
+  Theorem~\ref{thm:primitive_diagram}, with bounds $\ell,\ell+2$.
+  The source is permitted. There is a unique parameter of the
+  signed algorithm giving the target diagram, and the coefficient
+  there equals the real centralizer index.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The form $B(Lx,y)$ is nondegenerate on every $J$-stable
+  subspace by positivity. It is alternating if $J^2=-1$,
+  so $k$ is even in quaternionic type. Use the isotropic space
+  $E$ and the middle summand in Lemma~\ref{lem:inertia_orthogonal}.
+  Their orthogonality and the dimension of $E'$ give signature
+  increase $(k,k)$. Lemma~\ref{lem:parabolic_dim} gives the
+  column bound. Theorem~\ref{thm:signed_block} now applies.
+\end{proof}

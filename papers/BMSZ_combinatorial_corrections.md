@@ -159,6 +159,9 @@ v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ �
 [带符号项的识别](../lean/CombUnipotent/Orbit/SignedBlock.lean)
 按各个长度的原始 Hermitian 型的正负指数读图，证明了原来长度至少为 2 的行
 增长两格后符号不变，同一个双曲平面给出 (9.37) 所需的 $(1,1)$。
+[由实幂零元读图](../lean/CombUnipotent/Orbit/PrimitiveType.lean)验证了六类群的行限制、
+Jordan 列长和 (9.9) 的总签名。[Witt 分解下的诱导](../lean/CombUnipotent/Orbit/WittSignature.lean)
+从矩阵同时读出两端的图，并证明目标图是源图的一个唯一参数项。
 几何上的开轨道分类和代表元穷尽性仍是输入。
 
 ## 5. 实现与证明边界
