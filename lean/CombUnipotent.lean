@@ -231,3 +231,4 @@ import CombUnipotent.Orbit.InducedClasses
 import CombUnipotent.Orbit.UniqueInduction
 import CombUnipotent.Orbit.FamilyDeterminant
 import CombUnipotent.Orbit.StringCentralizer
+import CombUnipotent.Orbit.EvenRows
