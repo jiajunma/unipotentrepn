@@ -166,3 +166,64 @@
   special-shape recurrence separately to the coefficients of
   the sum over both labels.
 \end{proof}
+
+\section{A strict pair of odd rows}
+
+\begin{lemma}[The inner two columns]
+  \label{lem:odd_inner}
+  \lean{DualPart.OddSwap.Edge, DualPart.OddSwap.Inner, DualPart.OddSwap.Inner.Fits, DualPart.OddSwap.Inner.raise, DualPart.OddSwap.Inner.lower}
+  \lean{DualPart.OddSwap.Inner.fits_raise, DualPart.OddSwap.Inner.fits_lower, DualPart.OddSwap.Inner.lower_raise, DualPart.OddSwap.Inner.raise_lower, DualPart.OddSwap.Inner.weight_raise}
+  \leanok
+  \uses{lem:layer_table}
+  Let $X>Y$ be nonnegative integers. For a $C$ pair change the
+  heights $(Y+1,X)$ to $(X+1,Y)$. Suppose the following pair
+  has heights at most $(Y+1,Y)$. There is a local bijection
+  preserving the total number of $r,s$ entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $a,b,c$ for the heights through $\bullet,r,c$ in the
+  first left column and $d,e$ for those through $r,c$ in the next.
+  If $a\le Y$, add $X-Y$ to $b,c$. Otherwise $a=b=c=Y+1$.
+  In this case use
+  \[
+  (a',b',c',d')=
+  \begin{cases}
+    (Y,X,X,Y)&d=Y+1,\\
+    (Y,X-1,X,d)&d\le Y .
+  \end{cases}
+  \]
+  The first exceptional image is characterized by $b'=c'=X$ and
+  $e>Y$. The second is characterized by $b'<X$ and $a'=Y$.
+  The inverse subtracts $X-Y$ from $b',c'$ in every other case.
+  The inequalities in Lemma~\ref{lem:layer_table} verify both
+  directions. The varying part of the count is $q+b+d-2a$,
+  where $q$ is the first right height.
+\end{proof}
+
+\begin{lemma}[Selected correction in Section 10.4(b)]
+  \label{lem:odd_correction}
+  \lean{DualPart.OddSwap.Window, DualPart.OddSwap.Window.Fits, DualPart.OddSwap.Window.Free, DualPart.OddSwap.Window.correct, DualPart.OddSwap.Window.restore}
+  \lean{DualPart.OddSwap.Window.correct_free, DualPart.OddSwap.Window.restore_fits, DualPart.OddSwap.Window.restore_correct, DualPart.OddSwap.Window.correct_restore, DualPart.OddSwap.Window.weight_correct}
+  \lean{DualPart.OddSwap.Window.fits_erase, DualPart.OddSwap.Window.fits_insert, DualPart.OddSwap.Window.insert_erase, DualPart.OddSwap.Window.erase_insert, DualPart.OddSwap.Window.weight_erase, DualPart.OddSwap.Window.same_erase}
+  \leanok
+  \uses{lem:odd_inner, lem:layer_weight}
+  In $D$, put a left column of height $n\ge X+1$ in front
+  of the selected pair $(X+1,Y)$. The correction makes the
+  tail below row $X$ independent of the inner $C$ painting.
+  Composing with Lemma~\ref{lem:odd_inner} gives an invertible
+  change to the unselected pair preserving the varying part
+  of the signature and every tail entry.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $t,u,v$ be the heights through $s,r,c$ of the added column.
+  Use $a,b,c,d$ from Lemma~\ref{lem:odd_inner}. If $t<X$, then
+  $t=b=X-1$, $c=X$. The inner column ends in $cd$. Replace this
+  by $rr$ if $u\ge X$, and by $rc$ otherwise. Increase $t$ to $X$
+  and replace $u$ by $\max(u,X)$. In the second case $v=X$.
+  Recover the first case by testing $b=X+1$ and $t=X$ in the
+  corrected data. Failing this, the second case is detected by
+  $c=X+1$ and $v=X$. In either inverse case restore $cd$.
+  The contribution $u-2t+q+b+d-2a$ is unchanged.
+\end{proof}
