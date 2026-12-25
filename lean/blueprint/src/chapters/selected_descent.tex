@@ -161,3 +161,91 @@
   and then $E^{-1}$. At the empty partition only the label
   remains and the signature distinguishes the two $B$ labels.
 \end{proof}
+
+\section{Cell formulas for the orthogonal descent}
+
+\begin{lemma}[The $B^+$ boundary at a difference of one]
+  \label{lem:counting_b_fallback}
+  \lean{DualPart.SwapB.read_left, DualPart.SwapB.read_right, DualPart.SwapB.read_test, DualPart.SwapB.short}
+  \lean{PBP.countingLB, PBP.countingRB, DualPart.Counting.B_short_iff, DualPart.Counting.fallback_B}
+  \leanok
+  \uses{lem:layer_table, lem:weyl_columns}
+  Put $a=c_1(\imath)$ and $b=c_2(\jmath)$. Membership of $(2,3)$
+  in the selection is equivalent to $a<b$. The implementation that
+  tests $a+2\le b$ and then checks for a final $d$ gives the same
+  cells on the admissible inputs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The heights in (8.9) give the equivalence. If $a<b$, the
+  cumulative height through $s$ in the first right column is at least
+  $b-1$, hence at least $a$. The left correction cannot fire. If
+  the cell at height $b$ on the right is $r$ or $d$, then the right
+  column of the naive descent must end in $d$. The extra change to
+  $r$ therefore handles $b=a+1$ exactly.
+\end{proof}
+
+\begin{proposition}[Counting \S10.4, type $B$]
+  \label{prop:counting_b_cells}
+  \lean{DualPart.SwapB.step_left, DualPart.SwapB.right_iff, DualPart.SwapB.step_right, DualPart.SwapB.left_cell, DualPart.SwapB.right_cell}
+  \lean{DualPart.Counting.bdDescend_shapes, DualPart.Counting.undoHead_B, DualPart.Counting.restoreM, DualPart.Counting.B_cells}
+  \leanok
+  \uses{def:counting_bd_conj, lem:counting_b_fallback}
+  The two paintings of $F^{-1}NE\tau$ agree at every box with
+  the $B$ rules of \S10.4, for either label.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For the selected pair the exchange interchanges the first
+  common dot height and the cumulative height through $r$ in
+  the second right column. The first right height through $s$
+  stays fixed. Thus the test in (b) becomes the test in (a)
+  after exchange. The inverse $\widetilde C$ change translates
+  $s$ to $r$ and $c$ to $d$, interchanging the first columns.
+  Every other box retains the naive rule.
+\end{proof}
+
+\begin{lemma}[Comparison of the two $C$ calculations]
+  \label{lem:counting_c_grid}
+  \lean{DualPart.OddSwap.Inner.up_top, DualPart.OddSwap.Inner.up_middle, DualPart.OddSwap.Inner.up_penult, DualPart.OddSwap.Inner.up_last, DualPart.OddSwap.Inner.up_first, DualPart.OddSwap.Inner.up_second}
+  \lean{DualPart.OddSwap.Exchange.raise_erased, DualPart.OddSwap.Exchange.up_zero, DualPart.OddSwap.Exchange.up_succ}
+  \leanok
+  \uses{lem:odd_inner, prop:pair_shift_first}
+  The height formula for Lemma 10.3 gives the same cells as the
+  four cases of the grid formula. In particular after erasure
+  and descent, the inverse change restores the second column too.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $Y+1$ and $X+1$ for the short and long left heights.
+  Check the rows through $Y$, the intervening rows and the last
+  two rows separately. In one-based row $Y+1$ of the second
+  column an $r$ occurs precisely when the cumulative height
+  through $r$ exceeds $Y$. This height becomes its minimum with
+  $Y$. The remaining columns are unaffected.
+\end{proof}
+
+\begin{proposition}[Counting \S10.4, type $D$]
+  \label{prop:counting_d_cells}
+  \lean{DualPart.OddSwap.Chain.crop_left, DualPart.OddSwap.Chain.crop_encode, DualPart.OddSwap.Exchange.encode_after_erase}
+  \lean{DualPart.OddSwap.Window.short_end, DualPart.OddSwap.Window.correct_cell, DualPart.OddSwap.Exchange.marked, DualPart.OddSwap.Exchange.rule_zero}
+  \lean{DualPart.OddSwap.Exchange.dot_erase, DualPart.OddSwap.Exchange.right_naive, DualPart.OddSwap.Exchange.selected_left, DualPart.OddSwap.Exchange.selected_right}
+  \lean{DualPart.Counting.undoHead_D, DualPart.Counting.restoreC, DualPart.Counting.D_has23_iff, DualPart.Counting.D_cells}
+  \leanok
+  \uses{def:counting_bd_conj, lem:counting_c_grid, lem:odd_correction}
+  Both paintings of $F^{-1}NE\tau$ satisfy the $D$ rules in
+  every box. Hence the image and recovery statements above apply
+  to the descent of the paper.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Off the selected branch the interval test gives (a). For a
+  selected pair write $X+1=c_2(\imath)$ and $Y=c_1(\jmath)$.
+  Here $Y<X$. A letter $r$ or $c$ at height $X$ in the first
+  left column forces the second column to end in $cd$. By
+  Lemma~\ref{lem:counting_c_grid} the change on the cropped
+  painting cancels the inverse change inside $E$. Its surviving
+  two-cell correction replaces $cd$ by $rr$ or $rc$, respectively.
+  The right dot counts agree on the retained rows by the
+  interlacing inequalities, so the right painting is naive.
+\end{proof}
