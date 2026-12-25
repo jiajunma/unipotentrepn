@@ -112,3 +112,4 @@ import CombUnipotent.CountingProof.ACount
 import CombUnipotent.CountingProof.ADescent
 import CombUnipotent.CountingProof.ATower
 import CombUnipotent.CountingProof.ABranching
+import CombUnipotent.CountingProof.FixedCount
