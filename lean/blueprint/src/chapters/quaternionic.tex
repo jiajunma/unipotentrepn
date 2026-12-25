@@ -296,3 +296,108 @@ of real orbits are outside the following combinatorial statements.
   a time. The recursion starts at the empty list and keeps a
   trailing $(0,0)$ when passing through the empty $D^*$ diagram.
 \end{proof}
+
+\section{From the dual orbit to all typed diagrams}
+
+\begin{lemma}[Reading (8.9) and the BV columns]
+  \label{lem:qinput}
+  \lean{Quaternionic.Heights, Quaternionic.heights, Quaternionic.leading, Quaternionic.Columns, Quaternionic.CInput, Quaternionic.DInput, Quaternionic.input_C, Quaternionic.input_D}
+  \lean{Quaternionic.num_pairs, Quaternionic.pair_entries, Quaternionic.coordinates_C, Quaternionic.coordinates_D, Quaternionic.Coordinates.shape, Quaternionic.Coordinates.beyond, Quaternionic.Coordinates.index_bound}
+  \lean{Quaternionic.quasi_C, Quaternionic.quasi_D, Quaternionic.marked_C, Quaternionic.marked_D, Quaternionic.empty_C, Quaternionic.empty_D}
+  \leanok
+  \uses{lem:weyl_columns, def:bv_columns, def:qorder, prop:qmarks}
+  For each good-parity input, pairing the rows as above gives
+  ordered, separated heights. The selected shapes agree at every
+  column with (8.9). For $D^*$ the additional left column has
+  height $m$. Every painting has empty selection. The dual orbit
+  is quasi-distinguished precisely when $a_i\le b_i$ for every $i$.
+  A pair contributes the following two BV columns.
+  \[
+  \begin{cases}
+     (2b_i,2a_i)& a_i\le b_i,\\
+     (2b_i+1,2b_i+1)& a_i=b_i+1.
+  \end{cases}
+  \]
+  Prepend $2m$ for $D^*$ and allow trailing zero columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The odd rows of a full pair give $b_i=\lfloor r/2\rfloor$ and
+  $a_i=(r'+1)/2$. For a singleton use $a_i=0$. Apply the two
+  branches of Definition 4.5 according to equality of $r,r'$.
+  Removing a pair preserves the input conditions. The indexing
+  of (8.9) first shifts by one row for $D^*$. Every primitive
+  index is inside the computed list since the next first row
+  is zero. Thus Proposition~\ref{prop:qmarks} detects every
+  selected index.
+\end{proof}
+
+\begin{lemma}[Inverse on arbitrary signed diagrams]
+  \label{lem:qrows}
+  \lean{Quaternionic.signedC, Quaternionic.signedD, Quaternionic.shape_step, Quaternionic.Columns.regular, Quaternionic.signedC_injective, Quaternionic.signedD_injective}
+  \lean{Quaternionic.signedC_spec, Quaternionic.signedD_spec, Quaternionic.signedC_surj, Quaternionic.signedD_surj}
+  \leanok
+  \uses{lem:qinput, def:qsplits, def:signed_orbit}
+  A signed diagram of the quaternionic type and the indicated
+  BV shape has a unique expression by the half-multiplicities
+  in Definition~\ref{def:qsplits}, up to terminal zeros.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every column of a typed quaternionic diagram has even height,
+  by applying the row parity condition to each successive tail.
+  This excludes the second branch of Lemma~\ref{lem:qinput}.
+  For $C^*$ the first row pair has even components summing to
+  $2(b_0-a_0)$. Half the first entry determines $u_0$ uniquely.
+  The second pair has equal components summing to $2(a_0-b_1)$,
+  with $b_1=0$ if needed. Delete these two pairs and repeat.
+  For $D^*$ first remove the forced pair $(m-b_0,m-b_0)$.
+  A diagram of zero height has zero entries at every length.
+  Conversely these formulas imply both the typing and every
+  column equality.
+\end{proof}
+
+\begin{theorem}[Propositions 11.18 and 11.19 on the original shapes]
+  \label{thm:qfull}
+  \lean{Quaternionic.ExtC, Quaternionic.ExtD, Quaternionic.reduceC, Quaternionic.reduceD, Quaternionic.rowsOfC, Quaternionic.rowsOfD, Quaternionic.Diagrams, Quaternionic.Corresponds}
+  \lean{Quaternionic.correspondence_C, Quaternionic.correspondence_D, Quaternionic.full_C, Quaternionic.full_D, Quaternionic.prop_11_18_C, Quaternionic.prop_11_18_D, Quaternionic.prop_11_19, Quaternionic.nonempty_C, Quaternionic.nonempty_D}
+  \leanok
+  \uses{lem:qrows, thm:qfold, thm:qcorrespondence}
+  On the disjoint union over primitive selections for the dual
+  partition, the iterated lift is injective. Its image consists of
+  all individual typed diagrams of the BV shape, each taken with
+  coefficient one. Both sets are empty precisely for inputs that
+  are not quasi-distinguished. Equal $D^*$ cycles give equal
+  signatures after descent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reduce to the empty selection by Lemma~\ref{lem:qinput}.
+  Theorem~\ref{thm:qfold} evaluates the actual lifts, and
+  Lemma~\ref{lem:qrows} supplies the inverse on the stated
+  codomain. The product of the split sets is nonempty precisely
+  when every $a_i\le b_i$. Equality of the singleton cycles implies
+  equality of the paintings, so their descents agree.
+\end{proof}
+
+\begin{corollary}[Real forms and double lifting]
+  \label{cor:qreal}
+  \lean{Quaternionic.Fibre, Quaternionic.Corresponds.prop_4_10, Quaternionic.Corresponds.prop_4_11, Quaternionic.Corresponds.prop_10_15, Quaternionic.reduceC_sign, Quaternionic.reduceD_sign}
+  \lean{Quaternionic.fixed_C, Quaternionic.fixed_D, Quaternionic.count_C, Quaternionic.count_D, Quaternionic.naive_recover, Quaternionic.situation, Quaternionic.double_C, Quaternionic.double_D}
+  \leanok
+  \uses{thm:qfull, thm:qfixed, thm:double_matching}
+  The bijection preserves the signature of the original painting.
+  Its restriction to any fixed signature gives the signed diagram
+  count in [BMSZb, Proposition 10.15]. The tail of each resulting
+  diagram satisfies the two-step identity of Proposition 10.5(c)
+  or (d), according to the type.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Transport through the empty selection preserves the original
+  heights, cuts and signature. Restrict the bijection to the
+  prescribed pair of integers. The tail has precisely the columns
+  obtained by removing the first column, so the dimension excess
+  is zero. The signature determines the missing first row pair,
+  and Theorem~\ref{thm:double_matching} applies.
+\end{proof}

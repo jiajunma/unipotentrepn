@@ -42,6 +42,10 @@ recover all markings for quasi-distinguished dual partitions in B, C, D
 and the metaplectic case. The [row hypothesis for Lemma 11.10](https://jiajunma.github.io/unipotentrepn/reader.html#thm:tail_recovery)
 is automatic there. The [six-row example](https://jiajunma.github.io/unipotentrepn/reader.html#prop:equal_rows)
 explains its role outside that range.
+For the [quaternionic types](https://jiajunma.github.io/unipotentrepn/reader.html#thm:qfull)
+the iterated lift gives every typed signed diagram of the BV shape once.
+The computation includes every primitive selection, the non-quasi-distinguished
+case and the restriction to each real form.
 
 The project pins Lean and mathlib to v4.37.1. From `lean/`, run
 `lake exe cache get` on a fresh checkout, then `lake build`.
