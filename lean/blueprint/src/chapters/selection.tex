@@ -97,3 +97,34 @@
   $u_j-t_j$ and $t_j-z_j$. Their difference determines the
   nonconstant contribution to $p-q$, and the size determines $p+q$.
 \end{proof}
+
+\section{The two labels of type B}
+
+\begin{theorem}[Proposition 10.2 in type B]
+  \label{thm:all_pairs_B}
+  \lean{DualPart.SwapB.Columns, DualPart.SwapB.coords, DualPart.SwapB.Rel, DualPart.SwapB.move, DualPart.SwapB.move_move}
+  \lean{DualPart.SwapB.on_shapes, DualPart.SwapB.weight_move, DualPart.SwapB.equiv_signature, DualPart.pairShiftB, DualPart.pairShiftB_signature, DualPart.prop_10_2_B}
+  \leanok
+  \uses{lem:layer_table, lem:layer_weight, lem:weyl_columns}
+  For either label $B^+$ or $B^-$ and every choice of primitive
+  pairs there is an explicit bijection with the special paintings
+  preserving the signature. Hence the number for any prescribed
+  real form is independent of the choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Index the columns from zero. Let $p_j,q_j$ be the two
+  heights, $z_j$ the common dot height, and $t_j,u_j$ the
+  heights through $s,r$ on the right. The remaining conditions are
+  \[
+    t_0\le u_0,\quad z_j\le p_j\le z_j+1,\quad
+    u_j\le q_j\le u_j+1,\quad
+    t_{j+1}\le z_j,u_{j+1}\le t_j .
+  \]
+  The last inequalities apply to both middle terms. Formula (8.9)
+  exchanges $p_j,q_{j+1}$ at each selected index. Exchange
+  $z_j,u_{j+1}$ there as well, leaving all $t_j$ and $u_0$ fixed.
+  This is an involution on the corresponding sets and preserves
+  $\sum_j (z_j+u_j-2t_j)$. The left painting contributes zero
+  to this sum. Apply Lemma~\ref{lem:layer_weight}.
+\end{proof}
