@@ -387,7 +387,7 @@ private theorem foldl_zipIdx_eq_signAux (E : ILS) (k : ℕ) (acc : ℤ × ℤ) :
     ext <;> simp <;> omega
 
 /-- `sign E = signAux E 0`. -/
-private theorem sign_eq_signAux (E : ILS) : sign E = signAux E 0 := by
+theorem sign_eq_signAux (E : ILS) : sign E = signAux E 0 := by
   simp only [sign]
   rw [foldl_zipIdx_eq_signAux]
   simp

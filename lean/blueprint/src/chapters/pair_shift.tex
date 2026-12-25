@@ -1,0 +1,263 @@
+\chapter{Primitive pairs and the shapes attached to a selection}
+\label{chap:pair_shift}
+
+We now apply the shape changes of Chapter~\ref{chap:shape_shift}
+to a fixed dual partition $\lambda$. The column formulas in
+[BMSZb, (8.9)] explain both the first-pair operation and the role
+of the other selected pairs. We also give a simultaneous change
+of columns in type $M$.
+
+\section{Rows, pairs and shapes}
+
+\begin{definition}[Primitive indices]
+  \label{def:primitive_pairs}
+  \lean{DualPart.regular, DualPart.row, DualPart.oddRows, DualPart.GoodParity, DualPart.primitivePairs, DualPart.selections}
+  \leanok
+  \uses{def:DualPart}
+  Remove zeros from the input list and sort the remaining parts in
+  decreasing order, with repetitions. Write $r_i$ for the resulting
+  row lengths, starting at one and continued by zeros.
+  Good parity means that the positive rows are even for $B^\pm,M$
+  and odd for $C,D$. In [BMSZb, Definition~2.21] the pair with
+  index $k\geq 0$ is $(i,i+1)$ where
+  \[
+    i=\begin{cases}
+        2k+1 & \gamma=C,M,\\
+        2k+2 & \gamma=B^\pm,D.
+      \end{cases}
+  \]
+  Let $I$ consist of those indices for which $r_i-r_{i+1}$ is
+  positive and even. A selection $\wp$ is a subset of $I$.
+\end{definition}
+
+\begin{lemma}[Finite search and terminal pairs]
+  \label{lem:primitive_pairs}
+  \lean{DualPart.mem_primitivePairs, DualPart.mem_primitivePairs_of_goodParity, DualPart.mem_selections, DualPart.card_selections, DualPart.erase_mem_selections}
+  \leanok
+  \uses{def:primitive_pairs}
+  The computed set consists exactly of the primitive indices, giving
+  $2^{|I|}$ selections. Under good parity the test is $r_i>r_{i+1}$
+  for $B^\pm,M$ and $r_i>r_{i+1}>0$ for $C,D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A strict drop requires $r_i>0$, so $k$ is smaller than the number
+  of positive rows. Two positive rows have the same parity. If the
+  second row is absent, the difference is the first row itself.
+  Thus the final odd row gives a tailed pair, while a final even
+  row paired with zero gives a primitive pair. Taking the power set
+  gives the stated count and permits erasing any index.
+\end{proof}
+
+\begin{definition}[Weyl group shapes]
+  \label{def:weyl_columns}
+  \lean{DualPart.pairHeights, DualPart.paired, DualPart.rawColumns, DualPart.columnLists, DualPart.shapes, DualPart.leftSlot, DualPart.rightSlot, DualPart.Paintings}
+  \leanok
+  \uses{def:primitive_pairs, def:PBPSet}
+  Write $(P_\wp,Q_\wp)$ for the shapes of [BMSZb, (8.9)] and
+  $X_\wp=\PBP_\gamma(P_\wp,Q_\wp)$. For each $k$ put
+  $(a,b)=(r_i,r_{i+1})$ if $k\notin\wp$ and
+  $(a,b)=(r_{i+1},r_i)$ otherwise. In the following table $L_j,R_j$
+  are the column heights of $P_\wp,Q_\wp$ with indices starting at zero.
+  \[
+  \begin{array}{c|c|c|c}
+   \gamma & \text{separate column} & \text{pair of columns}
+                              & \text{heights in left-right order}\\ \hline
+   B^\pm & R_0=r_1/2       & (L_k,R_{k+1}) & (a/2,b/2)\\
+   M     &                 & (L_k,R_k)     & (a/2,b/2)\\
+   D     & L_0=(r_1+1)/2   & (L_{k+1},R_k) & ((b+1)/2,(a-1)/2)\\
+   C     &                 & (L_k,R_k)     & ((b+1)/2,(a-1)/2)
+  \end{array}
+  \]
+  Use natural-number subtraction and integer division. In particular
+  $(0+1)/2=0$ in this convention. Omit zero heights.
+\end{definition}
+
+\begin{lemma}[Correctness of the column formulas]
+  \label{lem:weyl_columns}
+  \lean{DualPart.paired_getD, DualPart.shapes_colLens, DualPart.shapes_pair, DualPart.shapes_first_B, DualPart.shapes_first_D, DualPart.shapes_pair_congr}
+  \leanok
+  \uses{def:weyl_columns}
+  The column lengths of the two constructed Young diagrams agree
+  with the table at every index, including indices beyond the last
+  nonzero column. Changing a selection affects only the corresponding
+  pairs of columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Processing a pair consumes two rows and decreases the remaining
+  pair indices by one. This proves the formula for the raw list by
+  induction on $k$. Each row in an earlier pair is at least as long
+  as each row in a later pair. Both height functions are monotone,
+  so the two lists are already weakly decreasing, even after swaps.
+  The separate column in $B^\pm,D$ is at least as high as the next
+  column on its side. Removing terminal zeros therefore leaves all
+  zero-extended column values unchanged.
+\end{proof}
+
+\begin{lemma}[Recognition of a column list]
+  \label{lem:of_col_lens}
+  \lean{YoungDiagram.ofColLens?, YoungDiagram.ofColLens?_eq_some_iff}
+  \leanok
+  \uses{def:yd}
+  The partial constructor on a list $w$ returns a diagram $\mu$
+  exactly when $\mu$ has column list $w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check that the list is weakly decreasing and positive. The diagram
+  with those columns is the transpose of the diagram with rows $w$.
+  Reading the columns back and reconstructing from them are inverse.
+\end{proof}
+
+\begin{lemma}[The empty selection]
+  \label{lem:weyl_empty}
+  \lean{DualPart.specialColumns, DualPart.columnLists_empty}
+  \leanok
+  \uses{lem:weyl_columns, def:dpartColLens}
+  For a weakly decreasing list of positive parts of good parity,
+  $\wp=\varnothing$ yields exactly the lists of
+  Definition~\ref{def:dpartColLens} used in the counting theorems.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read each pair in its original order. In $M$ this alternates
+  the two half lengths. In $C$ the first row contributes to the
+  right, with a zero height for a row of length one. Induction on
+  the pairs gives both lists. The extra first row of $B^\pm,D$
+  contributes the separate column in the table.
+\end{proof}
+
+\begin{lemma}[Descent of the selection and its shapes]
+  \label{lem:weyl_descent}
+  \lean{DualPart.primitivePairs_descend, DualPart.descend_mem_selections, DualPart.selections_descend, DualPart.shapes_descend, DualPart.shapes_descend_erase}
+  \leanok
+  \uses{lem:primitive_pairs, lem:weyl_columns}
+  Delete the first row and change to the adjacent type
+  $B^\pm\leftrightarrow M$ or $D\leftrightarrow C$.
+  In $B^\pm,D$ keep the indices. In $C,M$ discard zero and
+  replace each remaining index $k$ by $k-1$. The resulting selections
+  exhaust the power set of the new primitive indices.
+
+  For the shapes, first erase index zero from $\wp$ in types $C,M$.
+  Now delete the first column of $Q$ in $B^\pm,C$ or the first
+  column of $P$ in $D,M$. This gives the shapes of the descended
+  selection as in [BMSZb, Section~10.4].
+\end{lemma}
+\begin{proof}
+  \leanok
+  Surviving pairs keep their two lengths and decrease their row
+  numbers by one. Any selection downstairs lifts by reversing the
+  index rule and leaving the discarded pair unselected.
+  The separate column disappears on descent from $B^\pm,D$.
+  In the other two types the unselected first pair supplies one
+  column to delete and one to retain as a separate column.
+\end{proof}
+
+\section{Counting at a fixed real form}
+
+\begin{lemma}[Signature in types $C,M$]
+  \label{lem:weyl_signature}
+  \lean{DualPart.specialSize, DualPart.column_sum_CM, DualPart.size_CM, DualPart.signature_CM, DualPart.cardAtSignature, DualPart.cardAtSignature_CM}
+  \leanok
+  \uses{lem:weyl_columns, lem:primitive_pairs, def:signature_pbp}
+  Assume good parity and write $n$ for the total number of boxes
+  at the empty selection. Every painting in $X_\wp$ has signature
+  $(n,n)$. Thus the count $N_\wp(p,q)$ at prescribed signature
+  $(p,q)$ equals $|X_\wp|$ for $(p,q)=(n,n)$ and zero otherwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each $M$ pair contributes the same sum of heights in either order.
+  In $C$ a selected pair has two positive odd lengths, so the
+  adjustments by $+1$ and $-1$ cancel. Sum the heights over the
+  columns. Every box contributes one to each signature component.
+\end{proof}
+
+\begin{proposition}[First-pair change at fixed dual partition]
+  \label{prop:pair_shift_first}
+  \lean{DualPart.shapeShiftC_rel, DualPart.pairShiftC, DualPart.shapeShiftM_swap, DualPart.card_erase_zero_C, DualPart.card_erase_zero_M, DualPart.card_erase_zero, DualPart.cardAtSignature_erase_zero}
+  \leanok
+  \uses{lem:weyl_columns, lem:weyl_signature, prop:10_2_C, prop:10_2_M}
+  Suppose $\gamma=C,M$ and $\lambda$ has good parity.
+  Let $\wp^-=\wp\setminus\{0\}$ in zero-based pair indices.
+  For every $\wp\subseteq I$, with arbitrary later choices,
+  \[
+    |X_\wp|=|X_{\wp^-}|,\qquad
+    N_\wp(p,q)=N_{\wp^-}(p,q).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Assume $0\in\wp$. All later columns are identical by
+  Lemma~\ref{lem:weyl_columns}. In $M$ the first two heights swap,
+  including when $r_2=0$. In $C$, write $r_1=2m+1$, $r_2=2k+1$.
+  Primitivity gives $0\leq k<m$. Going from $\wp^-$ to $\wp$
+  changes the first heights from $(k+1,m)$ to $(m+1,k)$, precisely
+  the hypotheses of Definition~\ref{def:shapeShiftC_shapes}.
+  Apply the respective bijections and Lemma~\ref{lem:weyl_signature}.
+\end{proof}
+
+\section{Simultaneous exchanges in type $M$}
+
+\begin{theorem}[All selections in type $M$]
+  \label{thm:all_pairs_M}
+  \lean{DualPart.SwapM.Rel, DualPart.SwapM.move, DualPart.SwapM.move_P, DualPart.SwapM.move_Q, DualPart.SwapM.move_move, DualPart.SwapM.equiv, DualPart.shapes_M_swap, DualPart.pairShiftM, DualPart.card_paintings_M, DualPart.prop_10_2_M}
+  \leanok
+  \uses{lem:weyl_columns, lem:weyl_signature, def:translateM}
+  For type $M$ the map $X_\varnothing\to X_\wp$ exchanging every
+  selected column between the two sides and applying
+  $\bullet\mapsto\bullet$, $s\leftrightarrow r$, $c\leftrightarrow d$
+  on those columns is a bijection. For good parity this proves
+  $N_\wp(p,q)=N_\varnothing(p,q)$ for every $\wp\subseteq I$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A left column uses $\bullet,s,c$ and a right column uses
+  $\bullet,r,d$. On each side the middle symbol is unique in a
+  row and the last symbol unique in a column. Every box strictly
+  to the left of a dot or a middle symbol in its row is a dot,
+  by layer order and row uniqueness. These earlier dots occur
+  on both sides.
+
+  After the exchanges, vertical order and column uniqueness hold
+  within each transported column. If a new box is a dot or a middle
+  symbol, the earlier boxes in that row are still dots regardless
+  of which columns were exchanged. This gives horizontal order and
+  row uniqueness. A last symbol imposes no further restriction on
+  the boxes to its left. Dot matching persists, and the new shapes
+  are exactly those in Lemma~\ref{lem:weyl_columns}. Repeating the
+  exchanges recovers the input. The signature assertion follows
+  from Lemma~\ref{lem:weyl_signature}.
+\end{proof}
+
+\begin{corollary}[The disjoint union in Proposition 10.2]
+  \label{cor:pair_shift_sum}
+  \lean{DualPart.prop_10_2_first, DualPart.cardAtSignature_sum, DualPart.prop_10_2_first_sum, DualPart.prop_10_2_M_sum}
+  \leanok
+  \uses{prop:pair_shift_first, thm:all_pairs_M, lem:primitive_pairs}
+  For $M$, and for $C$ when $I\subseteq\{0\}$, good parity gives
+  \[
+     \sum_{\wp\subseteq I} N_\wp(p,q)
+      =2^{|I|}N_\varnothing(p,q).
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  All summands agree by Theorem~\ref{thm:all_pairs_M} in $M$.
+  In the indicated $C$ case erasing zero leaves the empty selection,
+  so Proposition~\ref{prop:pair_shift_first} suffices.
+  Count the selections using Lemma~\ref{lem:primitive_pairs}.
+\end{proof}
+
+The general argument of [BMSZb, Section~10.6] for $B,D$ requires
+the three tail counts refined by signature, with both $B$ labels
+included. Proposition~10.11 expresses each of them in terms of the
+counts after deleting two rows. Its coefficients depend on the rows
+and on whether $(2,3)$ is primitive, independently of its selection.
+Induction then removes the dependence on all choices in $B,D$.
+For $C$, Proposition~10.12 uses the descended $D$ counts at $(1,1)$,
+meaning evaluation of the signature variables at one.
+A Lean proof along this route would require these recursions for
+the shapes of \emph{every} selection. The cardinality theorems for
+the empty selection alone do not supply that step.

@@ -18,6 +18,8 @@ import CombUnipotent.MYD.Compute
 import CombUnipotent.MYD.Primitive
 import CombUnipotent.MYD.Enumerate
 import CombUnipotent.MYD.Algorithm
+import CombUnipotent.MYD.Multiplicity
+import CombUnipotent.MYD.PairShift
 import CombUnipotent.CountingProof.Quaternionic
 import CombUnipotent.MYD.TailCorrection
 import CombUnipotent.Classical.RealForm
