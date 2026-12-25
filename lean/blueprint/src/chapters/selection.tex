@@ -227,3 +227,45 @@
   $c=X+1$ and $v=X$. In either inverse case restore $cd$.
   The contribution $u-2t+q+b+d-2a$ is unchanged.
 \end{proof}
+
+\begin{proposition}[An exchange at any position]
+  \label{prop:odd_exchange}
+  \lean{DualPart.OddSwap.Chain, DualPart.OddSwap.Chain.dEquiv, DualPart.OddSwap.Chain.cEquiv, DualPart.OddSwap.Chain.fits_window, DualPart.OddSwap.Chain.patch_valid, DualPart.OddSwap.Chain.patch_bound}
+  \lean{DualPart.OddSwap.Exchange, DualPart.OddSwap.Exchange.equivD, DualPart.OddSwap.Exchange.equivC, DualPart.OddSwap.exchangeD, DualPart.OddSwap.exchangeC, DualPart.OddSwap.eraseD, DualPart.OddSwap.eraseC}
+  \leanok
+  \uses{lem:odd_correction, lem:weyl_columns, prop:pair_shift_first}
+  For a good-parity $C$ or $D$ input, deleting any chosen primitive
+  pair gives an equivalence of the corresponding painting sets.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $p_j$ for the left heights. In $D$ take $q_j$ equal to the
+  right heights. In $C$ take $q_j$ equal to the right heights shifted
+  one column to the left. In both cases the data are sequences
+  $t_j,u_j,v_j$ satisfying Lemma~\ref{lem:layer_table} with
+  $z_j=q_j$. In $C$ the rightmost condition at the initial boundary
+  is $t_0\le c_1(\jmath)$ and the actual dots have height $t_j$.
+  For $(q_j,p_{j+1})=(Y,X+1)$ use Lemma~\ref{lem:odd_correction}.
+  The preceding right height is at least $X$ and the following
+  pair is bounded by $(Y+1,Y)$, by (8.9) for the two selections.
+  The change fixes $v_j,\max(X,t_j),\max(X,u_j)$, so all comparisons
+  with the preceding column survive. At the other end only $u_{j+2}$
+  can change and the two-column calculation checks its bounds.
+  The initial $C$ pair is Proposition~\ref{prop:pair_shift_first}.
+\end{proof}
+
+\begin{corollary}[Iterated deletion and Proposition 10.2 for C]
+  \label{cor:odd_all}
+  \lean{DualPart.reduceSelection, DualPart.reduceSelection_preserves, DualPart.pairShiftAllC, DualPart.pairShiftD, DualPart.card_paintings_C, DualPart.card_paintings_D, DualPart.pairShiftAllC_signature, DualPart.prop_10_2_C}
+  \leanok
+  \uses{prop:odd_exchange, lem:weyl_signature}
+  The total counts for $C,D$ agree with the special counts.
+  In $C$ the counts at every signature agree as well.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Delete the least selected index at each step. The size of the
+  finite selection decreases and each deletion has a specified
+  inverse. In $C$ the two signature coordinates are both the
+  common total number of boxes.
+\end{proof}
