@@ -75,3 +75,4 @@ import CombUnipotent.MYD.BalancedCollision
 import CombUnipotent.MYD.TailRecovery
 import CombUnipotent.Orbit.WittSignature
 import CombUnipotent.Orbit.StringComparison
+import CombUnipotent.Orbit.StableSpaces
