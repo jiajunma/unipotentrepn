@@ -1,12 +1,11 @@
 \chapter{The two-step formula and the first pair}
 \label{chap:11_5}
 
-We separate three parts of [BMSZ, Lemmas~11.5 and~11.6].
-The two determinant exponents combine by parity. The two augmentation
-parameters are determined by the signatures. Identifying those
-signatures with the descent and tail of a PBP is a further step.
-The statements bearing Lean declarations below specify which of
-these inputs are hypotheses.
+We compute the two successive lifts of a single summand in
+[BMSZ, Lemma~11.5]. The calculation uses the corrected tail of
+the outer painting. We state the signature and shape identities
+needed from the two descents explicitly. The split calculation
+also records the order and the survival tests of the two terms.
 
 \section{The two descents}
 
@@ -71,6 +70,47 @@ $(p-q)/2+(u-v)/2=(p_t-q_t)/2+u-v$ and $u-v$ is even.
 The D case is unchanged. In a split lift these computations use
 the signature of $\tau''$ before either truncation.
 
+\begin{definition}[Data for the two lifts]
+  \label{def:two_step_data}
+  \lean{ILS.TwoStepData, ILS.TwoStepData.of_offset, ILS.TwoStepData.difference, ILS.checkedAugment, ILS.checkedAugment_of_neg, ILS.checkedAugment_of_nonneg}
+  \leanok
+  \uses{def:gammaTau, def:thetaLift}
+  Fix an outer painting $\tau$ of type $B^\pm$ or $D$ and a diagram
+  $E$ with $\Sign(E)=(u,v)$ and $F(E)=(\alpha,\beta)$. Assume
+  $u+v$ odd in type $B$ and even in type $D$, together with
+  \[
+    p-2n+v=p_t,\qquad q-2n+u=q_t.
+  \]
+  These equations follow from the common offset and shape identity
+  above. Write $\Theta^{(2)}E$ for the list obtained by applying the
+  lift to $(n,n)$, lifting each resulting diagram to $(p,q)$ and
+  concatenating the outputs in order. In a list of contributions
+  write $\widehat A_{a,b}E=[A_{a,b}E]$ for $a,b\geq0$ and
+  $\widehat A_{a,b}E=[\,]$ otherwise.
+\end{definition}
+
+\begin{lemma}[The two powers of $T$ on each summand]
+  \label{lem:two_step_terms}
+  \lean{ILS.twoStep_terms}
+  \leanok
+  \uses{def:two_step_data, lem:gammaTau_B, lem:twist_sign, lem:twist_fcSign, def:theta_terms}
+  For each untwisted inner term $H\in U_n(E)$, write
+  $\Sign(H)=(s,t)$, $F(H)=(a,b)$. Its contribution to
+  $\Theta^{(2)}E$ is
+  \[
+    \widehat A_{p-s-b,\,q-t-a}\,T^{\gamma_\tau}H .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first power of $T$ preserves both signatures of $H$.
+  Thus the outer test uses the displayed parameters, and both
+  powers act on $H$ before the outer augmentation. Subtract the
+  equations of Definition~\ref{def:two_step_data} and apply the
+  parity calculation of Lemma~\ref{lem:gammaTau_B} in the appropriate
+  type. This holds separately for each element of the list.
+\end{proof}
+
 \section{The standard inner lift}
 
 \begin{lemma}[Augmentation parameters for Lemma~11.5(a)]
@@ -111,11 +151,35 @@ the signature of $\tau''$ before either truncation.
   Substituting $2n-c=u+v$ cancels the two old signature components.
 \end{proof}
 
-For $r_2>r_3$, the paper uses
-$n_0=(\mathbf c_1(\mathcal O')-\mathbf c_2(\mathcal O'))/2$,
+\begin{theorem}[Pointwise form of (11.11)]
+  \label{thm:two_step_standard}
+  \lean{ILS.twoStep_standard, PBP.paperTailSignature_nonneg, ILS.innerPreTwist, ILS.innerPreTwist_sign, ILS.innerPreTwist_firstColSign, ILS.TwoStepData.innerPreTwist, ILS.twoStep_standard_pre}
+  \leanok
+  \uses{lem:two_step_terms, lem:11_5_D_ILS, lem:11_5_shape, def:twistBD}
+  Assume Definition~\ref{def:two_step_data} and
+  $n-u-\beta=n-v-\alpha=n_0\geq0$.
+  Let $\widetilde E=\rho_{e,e}E$, where $e=\eps_{\wp'}$.
+  Before the final orthogonal twist, the two lifts give exactly
+  one term,
+  \[
+    \Theta^{(2)}\widetilde E=
+       [A_{p_t,q_t}\,T^{\gamma_\tau} A_{n_0,n_0}\widetilde E].
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The determinant twist preserves $\Sign$ and $F$. The untwisted
+  inner term $A_{n_0,n_0}\widetilde E$ has signature $(n,n)$ and first
+  column $(n-u,n-v)$. Lemma~\ref{lem:two_step_terms} gives the two
+  prescribed tail entries as the outer parameters. They are sums
+  of nonnegative symbol contributions, so the outer test succeeds.
+\end{proof}
+
+For $r_2>r_3$ the paper identifies $n_0$ with
+$(\mathbf c_1(\mathcal O')-\mathbf c_2(\mathcal O'))/2$,
 where $\mathcal O'$ is dual to the once-descended orbit.
-With this identification of the inner parameter, the signature
-identities above, and the corrected exponent, (11.11) reads
+When the numerical hypotheses hold on every source term, adding
+the final twist and extending linearly gives the corrected (11.11),
 \[
   \Ltau =
   \rho_{0,\eps_\tau}\,
@@ -123,13 +187,9 @@ identities above, and the corrected exponent, (11.11) reads
   A_{n_0,n_0}\,\rho_{\eps_{\wp'},\eps_{\wp'}}
   \mathcal L_{\tau''}.
 \]
-The operators act from right to left. The inner twist on
-$\mathcal L_{\tau''}$ leaves both signatures unchanged.
-The two $T$ powers act on the same intermediate list, so they
-combine before the outer augmentation.
-The preceding Lean results give the parameter calculation under
-their hypotheses. They do not assert this entire equality for
-every extended painting.
+The operators act from right to left. The pointwise theorem takes
+the common value $n_0$ as input. Its identification with the orbit
+columns is a separate requirement.
 
 \section{What the D-type cell counts supply}
 
@@ -216,18 +276,92 @@ $(p_t,q_t)$ in all cases.
 
 \begin{definition}[One-box truncations]
   \label{def:11_5_trunc}
-  \lean{ACResult.truncPlus, ACResult.truncMinus}
+  \lean{ILS.cutPlus, ILS.cutMinus, ILS.cutPlus_singleton, ILS.cutMinus_singleton}
   \leanok
   \uses{def:truncate, def:AC_result}
   Write $A^+=\Lambda_{1,0}A$ and $A^-=\Lambda_{0,1}A$.
   A term survives the first operation exactly when its first mark
   $x_1$ is positive, and the second exactly when $y_1$ is positive.
+  Write $E^+$ and $E^-$ for the resulting singleton or empty lists
+  from one diagram $E$. With coefficient $c$ restored, these agree
+  with the two cycle truncations of $[(c,E)]$.
 \end{definition}
 
-For $r_2=r_3>0$, the inner lift in (11.12)--(11.14) splits.
-The equal row lengths preclude selecting their pair as primitive,
-so the pre-twist at $\tau'$ is trivial. With the corrected
-$\gamma_\tau$ the formulas are
+\begin{lemma}[The inner bit in the balanced case]
+  \label{lem:two_step_balanced}
+  \lean{ILS.preTwist_bit_balanced}
+  \leanok
+  \uses{lem:AC_pairs}
+  If $r_2=r_3$ and $\wp$ consists of primitive pairs, then
+  $\eps_{\wp'}=0$ in the descended $C$ or $M$ step.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A selected $(1,2)$ after descent would come from $(2,3)$
+  before descent. Primitivity would imply $r_2>r_3$.
+\end{proof}
+
+\begin{lemma}[The two intermediate signatures]
+  \label{lem:two_step_split_sign}
+  \lean{ILS.split_terms, ILS.split_sign_plus, ILS.split_sign_minus}
+  \leanok
+  \uses{def:11_5_trunc, def:theta_terms, lem:augment_sign}
+  Suppose $n-u-\beta=n-v-\alpha=-1$. The untwisted inner
+  list is obtained by prepending $(0,0)$ to every term of $E^+$
+  followed by every term of $E^-$. Both kinds of surviving terms
+  have signature $(n,n)$. Their respective first columns are
+  \[
+    F(G_+)=(n-u+1,n-v),\qquad F(G_-)=(n-u,n-v+1).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $x_1>0$, reducing $x_1$ by one decreases the first component
+  of both $\Sign(E)$ and $F(E)$ by one. Prepending $(0,0)$ swaps the
+  two components of the new first column, giving
+  $(\beta,\alpha-1)=(n-u+1,n-v)$. Adding this pair to $(u-1,v)$
+  gives $(n,n)$. For $y_1>0$ the corresponding first column
+  is $(\beta-1,\alpha)$, which adds to $(u,v-1)$ to give $(n,n)$.
+\end{proof}
+
+\begin{theorem}[Pointwise form of (11.12)--(11.14)]
+  \label{thm:two_step_split}
+  \lean{ILS.twoStep_split, ILS.twoStep_split_length}
+  \leanok
+  \uses{lem:two_step_terms, lem:two_step_split_sign, lem:two_step_balanced}
+  Under Definition~\ref{def:two_step_data}, assume the two inner
+  parameters equal $-1$. Write $\mathbin{+\!\!+}$ for list
+  concatenation and extend operators termwise, discarding any
+  failed augmentation. Then
+  \[
+    \begin{aligned}
+      \Theta^{(2)}E
+        ={}&\widehat A_{p_t,q_t-1}\,T^{\gamma_\tau}A_{0,0} E^+\\
+           &\mathbin{+\!\!+}\ \widehat A_{p_t-1,q_t}\,T^{\gamma_\tau}A_{0,0} E^- .
+    \end{aligned}
+  \]
+  The length of this list is
+  \[
+    \mathbf 1_{\{x_1>0,\ q_t>0\}}+
+    \mathbf 1_{\{y_1>0,\ p_t>0\}},
+  \]
+  taking $(x_1,y_1)=(0,0)$ for the empty diagram.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract the swapped first columns of
+  Lemma~\ref{lem:two_step_split_sign} in the outer lift. This gives
+  $(p-2n+v,q-2n+u-1)$ and $(p-2n+v-1,q-2n+u)$.
+  Substitution yields the crossed decrements on the two tail entries.
+  Lemma~\ref{lem:two_step_terms} combines the powers of $T$ using
+  the original $(u,v)$ in both branches. The two tail entries
+  are nonnegative, so the first branch is killed by the outer test
+  exactly when $q_t=0$, and the second exactly when $p_t=0$.
+\end{proof}
+
+For $r_2=r_3>0$ Lemma~\ref{lem:two_step_balanced} removes the
+pre-twist. When the split parameter equations hold on the source
+terms, restoring the final twist gives
 \begin{align*}
   \mathcal L_{\tau,+}
     &=\rho_{0,\eps_\tau} A_{p_t,q_t-1}\,
@@ -237,23 +371,9 @@ $\gamma_\tau$ the formulas are
       T^{\gamma_\tau} A_{0,0}\,\mathcal L_{\tau''}^{-},\\
   \Ltau&=\mathcal L_{\tau,+}+\mathcal L_{\tau,-}.
 \end{align*}
-A negative augmentation parameter kills that family. These equalities
-are in the free abelian group. A list implementation can interleave
-the two families as it processes successive input diagrams.
-
-To see the crossed decrements, start with a source diagram of
-signature $(u,v)$ and inner parameters $(-1,-1)$. The two
-surviving types of intermediate first column are
-\[
-   F(G_+)=(n-u+1,n-v),\qquad F(G_-)=(n-u,n-v+1).
-\]
-Both full signatures are $(n,n)$. Subtracting the swapped first
-columns gives $(p-2n+v,q-2n+u-1)$ and
-$(p-2n+v-1,q-2n+u)$. The identities with
-$c=\mathbf c_2(\mathcal O)-1$ give the displayed split formulas.
-This is the paper-level calculation. Lean verifies the split rules,
-their signatures and relabeling. The identification of the two
-families with (11.13)--(11.14) for arbitrary PBP data remains separate.
+Here negative augmentation parameters contribute zero.
+The last equality groups summands in the free abelian group.
+The list calculation keeps the two branches of each input together.
 
 \section{First pairs in Lemma~11.6}
 
@@ -291,6 +411,8 @@ families with (11.13)--(11.14) for arbitrary PBP data remains separate.
 
 \begin{corollary}[Reading the paper's first pairs]
   \label{cor:11_6_pbp}
+  \lean{ACResult.family, ACResult.family_eq, ACResult.family_head, ACResult.postTwist_BD_first_entry}
+  \leanok
   \uses{lem:11_6_D, lem:11_6_B, lem:11_5_shape, def:11_5_trunc}
   Given the corresponding two-step formulas above, the possible
   first pairs of surviving terms are
@@ -308,4 +430,56 @@ families with (11.13)--(11.14) for arbitrary PBP data remains separate.
   length-one post-twist. In the split case apply this argument to
   the two families separately, since their intermediate first
   columns differ.
+\end{proof}
+
+\section{Two complete steps and the induction for nonvanishing}
+
+\begin{theorem}[Two steps on the entire cycle]
+  \label{thm:two_step_cycle}
+  \lean{ACResult.step_append, ACResult.intermediate, ACResult.two_lifts_singleton, ACResult.two_lifts_standard, ACResult.two_lifts_split, ACResult.standard_cycle, ACResult.split_cycle}
+  \leanok
+  \uses{thm:two_step_standard, thm:two_step_split, cor:11_6_pbp}
+  Suppose each term in the doubly descended list satisfies
+  Definition~\ref{def:two_step_data}. Suppose the two inner augmentation
+  parameters are equal to the same $k\geq 0$ on every term, or both
+  equal $-1$ on every term. The two actual steps of (11.2) give
+  (11.11) as list equality in the first case, including the determinant
+  pre-twist. In the second case take a trivial pre-twist. The output
+  then agrees up to permutation with the concatenation in
+  (11.12)--(11.14). Both statements include the final post-twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A step distributes over concatenation. Apply the pointwise
+  identities to the first summand and use induction for the rest.
+  In the split case interchange the first minus output with the
+  remaining plus outputs. This preserves the coefficient of each term.
+\end{proof}
+
+\begin{proposition}[Induction steps of Proposition 11.8]
+  \label{prop:11_8_steps}
+  \lean{ACResult.TailTests, ACResult.family_nonempty, ACResult.family_plus, ACResult.family_minus, ACResult.tail_second_weight, ACResult.tailTests_standard, ACResult.tailTests_split, ACResult.TailTests.perm, ACResult.standard_tests, ACResult.split_tests}
+  \leanok
+  \uses{thm:two_step_cycle, cor:paperTailBounds, lem:paperTailVanishing}
+  Under the first-column inequalities of Lemma~\ref{lem:tailSignFull}
+  and the numerical hypotheses of Theorem~\ref{thm:two_step_cycle},
+  write $x=x_\tau$. For the standard case assume the input is nonempty.
+  For the split case assume the conclusions below on the input with
+  symbol $y$, and suppose $y=d$ or $y\in\{r,c\}$ with $s$ or $c$ in
+  the outer tail, as in (11.8). Then the output $L$ satisfies
+  \[
+   L\ne0,\qquad L^+\ne0\iff x\ne s,\qquad L^-\ne0\iff x=d .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  A nonempty family survives augmentation by $(a,b)$ exactly when both
+  coordinates are nonnegative. It survives the plus truncation when
+  also $a\ge1$, and the minus truncation when also $b\ge1$ and
+  $\eps_\tau=0$. Apply these tests with the three pairs in
+  Corollary~\ref{cor:11_6_pbp}. If the minus input is absent, the
+  extra $s$ or $c$ gives $q_t\ge1$. When $x=d$ the distinct $d$
+  contributes a further unit, giving $q_t\ge2$. The required cases
+  now follow from the four bounds. Permuting the list preserves
+  these tests since both truncations act termwise.
 \end{proof}

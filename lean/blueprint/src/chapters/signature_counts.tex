@@ -1,0 +1,245 @@
+\chapter{Counting at a fixed signature}
+\label{chap:signature_counts}
+
+We use $x,y$ as variables and $p,q$ as exponents. The enumeration
+of Chapter~\ref{chap:algorithm} gives a finite method for computing
+every coefficient in [BMSZb, Section~10.6]. The two-row recurrence
+in Proposition~10.11 requires a correction to the printed exponent.
+We give the degree calculation and two counterexamples below.
+
+\section{Coefficients from the paintings}
+
+\begin{definition}[Lists of monomials]
+  \label{def:sc_terms}
+  \lean{SignatureCounts.Exponent, SignatureCounts.Terms, SignatureCounts.coeff, SignatureCounts.table, SignatureCounts.evaluate}
+  \leanok
+  A list $L$ of exponent pairs represents $\sum_{(p,q)\in L}x^p y^q$
+  with repetitions. Write $[u]L$ for the multiplicity of $u$ in $L$.
+  The executable table records $(u,[u]L)$ for each distinct entry.
+\end{definition}
+
+\begin{lemma}[Support and evaluation]
+  \label{lem:sc_eval}
+  \lean{SignatureCounts.mem_table, SignatureCounts.nodup_table, SignatureCounts.sum_coeff, SignatureCounts.evaluate_coeff, SignatureCounts.evaluate_one}
+  \leanok
+  \uses{def:sc_terms}
+  Each positive coefficient occurs once under its own exponent pair.
+  The polynomial equals $\sum_{u\in\mathrm{supp}(L)}[u]L\,x^{u_1}y^{u_2}$
+  and its value at $(1,1)$ is the length of $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Group the list by distinct entries and count repetitions.
+\end{proof}
+
+\begin{theorem}[Enumeration of signature fibers]
+  \label{thm:sc_exact}
+  \lean{DualPart.signatureTerms, DualPart.restrictedTerms, DualPart.signatureTerms_coeff, DualPart.restrictedTerms_coeff, DualPart.signatureTerms_sum, DualPart.termsB, DualPart.termsB_coeff}
+  \leanok
+  \uses{lem:sc_eval, thm:enumerate, def:algorithm_inputs, lem:weyl_signature}
+  For a label $\gamma$ and a selection $\wp$, map every painting
+  of the shapes (8.9) to its signature. The resulting list
+  $F_{\gamma,\wp}$ satisfies
+  \[
+    [(p,q)]F_{\gamma,\wp}=N_{\gamma,\wp}(p,q),\qquad
+    \sum_{(p,q)\in\mathrm{supp}(F_{\gamma,\wp})}N_{\gamma,\wp}(p,q)
+      = |X_{\gamma,\wp}|.
+  \]
+  Here $N$ counts paintings at the prescribed signature as in (8.15).
+  Any Boolean predicate on paintings can be imposed before counting.
+  For type $B$ add the two label counts, keeping their distinct
+  contributions to the signature.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Filter the list by the requested signature and predicate.
+  Theorem~\ref{thm:enumerate} identifies the resulting list without
+  duplicates with the corresponding finite subset of $X_{\gamma,\wp}$.
+  Apply Lemma~\ref{lem:sc_eval}.
+\end{proof}
+
+\begin{corollary}[The two kinds of marking]
+  \label{cor:sc_inputs}
+  \lean{DualPart.familyTerms, DualPart.familyTerms_coeff, DualPart.extendedTerms_coeff}
+  \leanok
+  \uses{thm:sc_exact, thm:algorithm_inputs}
+  For $I$ the primitive indices, the counting family has coefficient
+  $\sum_{\wp\subseteq I}N_{\gamma,\wp}(p,q)$, and the extended
+  construction inputs have coefficient
+  $2^{|I|}N_{\gamma,\varnothing}(p,q)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Concatenation adds coefficients. The extended list repeats the
+  same signature for each of the $2^{|I|}$ markings.
+\end{proof}
+
+\begin{definition}[Tail classes]
+  \label{def:sc_classes}
+  \lean{SignatureCounts.Triple, SignatureCounts.Triple.all, SignatureCounts.Triple.get, SignatureCounts.Triple.mass, SignatureCounts.tailClass, SignatureCounts.classify, DualPart.byTail}
+  \leanok
+  \uses{def:paperTail, thm:sc_exact}
+  Keep three lists, in order $\{d\},\{c,r\},\{s\}$, according to
+  the last symbol of the tail. Use the $d$ component for the empty
+  $D$ diagram. The three lengths are called the mass of the triple.
+  The computation uses Definition~\ref{def:paperTail} on the
+  supplied shapes. Its interpretation as the paper's tail is made
+  for special shapes.
+\end{definition}
+
+\begin{lemma}[Refined coefficients]
+  \label{lem:sc_refine}
+  \lean{SignatureCounts.classify_get, SignatureCounts.coeff_classify, SignatureCounts.Triple.length_all, DualPart.tail_coeff}
+  \leanok
+  \uses{def:sc_classes, thm:sc_exact}
+  Each entry counts the corresponding signature and computed tail
+  class. Adding the three entries recovers the unrestricted coefficient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:sc_exact} with the class predicate.
+  Each painting contributes to exactly one list.
+\end{proof}
+
+\section{The shift in Proposition 10.11}
+
+\begin{lemma}[Degree of the shift]
+  \label{lem:sc_degree}
+  \lean{DualPart.specialDegree, DualPart.degree_signatureTerms, DualPart.degree_two_rows, SignatureCounts.degree_shift}
+  \leanok
+  \uses{thm:sc_exact, def:signature_pbp, def:dpartColLens}
+  For special $B,D$ shapes from decreasing positive rows of good
+  parity, restoring rows $r_1,r_2$ adds $r_1+r_2$ to the total
+  degree. Suppose $r_2>0$ and put $k=(r_1-r_2)/2+1$.
+  A product of a degree $2k$ tail, the inner polynomial and
+  $(xy)^z$ has the required degree exactly when $z=r_2-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each box contributes two, and either $B$ label contributes one.
+  Sum the column heights in (8.9). The added heights in $B$ are
+  $r_1/2,r_2/2$, and in $D$ they are $(r_1+1)/2,(r_2-1)/2$.
+  Solve $2z+2k=r_1+r_2$.
+\end{proof}
+
+\begin{lemma}[Shifted convolution]
+  \label{lem:sc_conv}
+  \lean{SignatureCounts.shift, SignatureCounts.product, SignatureCounts.coeff_shift, SignatureCounts.coeff_product, SignatureCounts.evaluate_product, SignatureCounts.length_product}
+  \leanok
+  \uses{lem:sc_eval}
+  The product list for $(xy)^z LR$ has length $|L||R|$ and coefficient
+  \[
+    [u]\big((xy)^z LR\big)=
+    \sum_{v\in\mathrm{supp}(L)}[v]L\,[u-v-(z,z)]R.
+  \]
+  A negative coordinate gives zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each occurrence of $v$ translate every entry of $R$ by
+  $v+(z,z)$. Translation is injective. Group the equal translations.
+\end{proof}
+
+\begin{definition}[Two-row polynomial recursion]
+  \label{def:sc_step}
+  \lean{SignatureCounts.nuTerms, SignatureCounts.tailD, SignatureCounts.blocked, SignatureCounts.singleB, SignatureCounts.step, SignatureCounts.step_get, SignatureCounts.recurse}
+  \leanok
+  \uses{def:sc_classes, lem:sc_conv, lem:sc_degree}
+  Set $\nu_j=\sum_{i=0}^j x^{2i}y^{2(j-i)}$ for $j\ge0$ and
+  $\nu_j=0$ for $j<0$. The three components of the two tail
+  polynomials in [BMSZb, Section~10.6] are
+  \begin{align*}
+    T_k&=(xy\nu_{k-1}+x^2y^2\nu_{k-2},\
+           (x^2+xy)\nu_{k-1},\ y^{2k}),\\
+    H_k&=((x^2y^2+xy^3)\nu_{k-2},\
+           xy\nu_{k-1}+x^2y^2\nu_{k-2},\ y^{2k}).
+  \end{align*}
+  Start $D$ at $(1,0,0)$ for the empty input. In $B$ start a
+  single row $2j$ at
+  \[
+    ((x^2y+xy^2)\nu_{j-1},\ x\nu_j+x^2y\nu_{j-1},\ y^{2j+1}),
+  \]
+  including $j=0$. For inner triple $(A,B,C)$ use
+  \[
+    (xy)^{r_2-1}
+    \begin{cases}
+      T_k(A+B+C) & r_2>r_3,\\
+      T_k A+H_k B & r_2=r_3>0.
+    \end{cases}
+  \]
+  The strict inequality includes a terminal $D$ pair with $r_3=0$,
+  even though its odd gap is tailed in Definition~2.21.
+\end{definition}
+
+\begin{theorem}[Specialization at one]
+  \label{thm:sc_mass}
+  \lean{SignatureCounts.tailD_mass, SignatureCounts.blocked_mass, SignatureCounts.singleB_mass, SignatureCounts.step_mass, SignatureCounts.recurse_D_mass, SignatureCounts.recurse_B_mass, DualPart.recurse_B_total, DualPart.recurse_D_total}
+  \leanok
+  \uses{def:sc_step, prop:10_11_B, prop:10_11_D, cor:computeAll_count}
+  At $(1,1)$ the three components of the recursion agree with
+  the corresponding numerical recurrence of Chapter~\ref{chap:counting}.
+  For special shapes of decreasing positive rows of good parity,
+  the sum of the three values equals the total enumerated count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each $\nu_j$ has $\max(j+1,0)$ entries. The shift preserves
+  lengths and the product multiplies them. Induct by deleting two rows.
+  Cancel the positive number of markings in the extended counts.
+\end{proof}
+
+\begin{theorem}[The signature version of Proposition 10.12]
+  \label{thm:sc_cm}
+  \lean{SignatureCounts.readCM, SignatureCounts.readCM_mass, SignatureCounts.countsCM, SignatureCounts.countsCM_C, SignatureCounts.countsCM_M, DualPart.signatureTerms_CM, DualPart.countsCM_C_coeff, DualPart.countsCM_M_coeff}
+  \leanok
+  \uses{thm:sc_mass, lem:weyl_signature, prop:pair_shift_first, thm:all_pairs_M, prop:10_12_C, prop:10_12_M}
+  For decreasing positive rows of good parity, the coefficient
+  vanishes away from the signature $(n,n)$ of Lemma~\ref{lem:weyl_signature}.
+  At $(n,n)$ take the descended triple at $(1,1)$ and sum all entries
+  if $r_1>r_2$, or the first two if $r_1=r_2>0$. This holds for all
+  $M$ selections and for nonempty $C$ with a selection contained in
+  $\{0\}$ in zero-based pair indices. The empty $M$ count is one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The specialization gives the numerical $C,M$ formulas. Apply
+  the first-pair bijection for $C$ and the simultaneous exchanges
+  for $M$ to reduce to the special shapes.
+\end{proof}
+
+\section{Testing the printed exponent}
+
+\begin{proposition}[Two counterexamples in the counting paper]
+  \label{prop:sc_examples}
+  \lean{SignatureCounts.agrees, SignatureCounts.agrees_iff, SignatureCounts.printed_B_22, SignatureCounts.printed_D_11, SignatureCounts.corrected_B_22, SignatureCounts.corrected_D_11, SignatureCounts.corrected_B_222, DualPart.checkRecurrence, DualPart.checkRecurrence_iff}
+  \leanok
+  \uses{def:sc_step, thm:sc_exact, lem:sc_refine}
+  In [BMSZb, v4, pp.~72--73], Proposition~10.11(a) prints
+  $z=c_1(\check{\mathcal O})$, and (b) prints
+  $z=c_1(\check{\mathcal O})-1$. For the empty selection these
+  give the following discrepancies.
+  \[
+  \begin{array}{c|c|c|c|c}
+    \text{input}&z&\text{monomial}&\text{enumeration}&\text{printed formula}\\
+    \hline
+    B[2,2]&2&x^4y&1&0\\
+    D[1,1]&1&x^2&1&0
+  \end{array}
+  \]
+  Using $z=r_2-1$ gives equality of every coefficient after summing
+  the three classes for both inputs and all their selections.
+  The unrestricted coefficients also agree for $B[2,2,2]$
+  at the empty selection.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The kernel verifies the displayed coefficients and compares the
+  corrected lists up to permutation. For any fixed input the separate
+  Boolean test \texttt{checkRecurrence} returns true exactly when every
+  selection and each computed class agree at all signatures.
+\end{proof}
+
+For general $B,D$ inputs the equality of each coefficient in
+Definition~\ref{def:sc_step} with the enumerated distribution is
+still open in Lean. The degree constraint and the specialization
+at $(1,1)$ do not determine those coefficients.
