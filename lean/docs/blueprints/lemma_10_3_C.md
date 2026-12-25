@@ -1,133 +1,67 @@
-# Lemma 10.3 C-type — Shape Shifting 自然语言证明
+# BMSZb 引理 10.3 的 C 型换形
 
-## Lean 形式化
-- 主定理：`lemma_10_3_C`, `prop_10_2_PBP_C` in `CountingProof/Section10.lean`
-- `shapeShiftC`, `shapeShiftC_id`, `card_PBPSet_C_shapeShift` in `CountingProof/ShapeShiftC.lean`
-- Case a.1, a.2, b.2 已具体实现，Case b.1 (涉及 col 1 修改) 延迟
+Lean 的入口是 [ShapeShiftCFull.lean](../../CombUnipotent/CountingProof/ShapeShiftCFull.lean)
+中的 `shapeShiftCEquiv` 和 `card_PBPSet_C_shapeShift`。
+[ShapeShiftC.lean](../../CombUnipotent/CountingProof/ShapeShiftC.lean)
+保留了只编辑左边第一列的旧工具 `shapeShiftC`，其假设要求右图不动。
+它的恒等特例只验证工具本身。下文给出真正改变两个形状的映射。
 
-## 陈述
+## 高度和坐标
 
-设 ★ = C，$\check{\mathcal{O}}$ 具 good parity，$(1,2) \in \text{PP}_\star(\check{\mathcal{O}})$。令 $\wp \subseteq \text{PP}_\star(\check{\mathcal{O}})$ 且 $(1,2) \notin \wp$，$\wp_\uparrow := \wp \cup \{(1,2)\}$。
+设源为 $(P,Q)$，目标为 $(P',Q')$。`ShapeShiftC.Rel` 要求第一列高度满足
 
-则存在双射
-$$T_{\wp, \wp_\uparrow} : \text{PBP}_G(\check{\mathcal{O}}, \wp) \to \text{PBP}_G(\check{\mathcal{O}}, \wp_\uparrow), \quad \tau \mapsto \tau_\uparrow$$
+$$
+(h_P,h_Q)=(k+1,m),\qquad (h_{P'},h_{Q'})=(m+1,k),\qquad 0\le k<m,
+$$
 
-该双射是 shape-shifting：交换 $\iota_{\wp}$ 和 $\iota_{\wp_\uparrow}$ 的第一列（相差 1 格），$\jmath$ 形状不变。
+其余各列高度分别相同。这正是 §10.2 把首对 $(1,2)$ 加入 $\wp$ 时的换形条件。
+两侧高度变化量为 $m-k$，可能大于一。
 
-## 与 M 型对比
+以下行列一律从 **零** 起算。纸面上的 $P(c_1(\iota_\wp),1)$
+是 `P.paint k 0`，新左图的末格是 $(m,0)$。旧工具 `shiftPaintP_C_concrete`
+的两个参数是这两个末格的行下标。第二列与原来第一列等高意味着第二列高度为 $k+1$。
 
-已形式化的 M 型 shape-shift（`shapeShiftM`）对应 $\star = \tilde{C}$，交换 $\iota$ 和 $\jmath$ col 0 的角色，paint 用 `translateM` 函数翻译（r↔s, c↔d）。
+## 正向
 
-C 型 shape-shift 不同：
-- **Paint 翻译更复杂**：分多个 case 根据 $\mathcal{P}_\tau(c_1(\iota_\wp), 1)$ 的值
-- **不交换 P/Q 角色**，只是修改 P col 0
+右图缩到新形状，保留所有仍在图中的颜色，外部填默认的点。
+左图按下表修改，未列出的格子保持原色。区间为空时无需填格。
 
-## 定义：C 型 shape-shift 的 paint 函数
+| 条件 | 第一列置 $r$ 的行 | 第一列末端 | 其他修改 |
+| --- | --- | --- | --- |
+| (a.1) $P(k,0)\ne\bullet$，$k>0$ 且 $P(k-1,0)=c$ | $k-1\le i<m-1$ | 第 $m-1,m$ 行填 $c,d$ | 无 |
+| (a.2) $P(k,0)\ne\bullet$ 的其他情况 | $k\le i<m$ | 第 $m$ 行填原来的 $P(k,0)$ | 无 |
+| (b.1) $P(k,0)=\bullet$ 且 $P(k,1)=r$ | $k\le i<m$ | 第 $m$ 行填 $d$ | 将 $P(k,1)$ 从 $r$ 改为 $c$ |
+| (b.2) $P(k,0)=\bullet$ 的其他情况 | $k\le i<m-1$ | 第 $m-1,m$ 行填 $c,d$ | 无 |
 
-对 $\tau = (\iota_\wp, \mathcal{P}) \times (\jmath_\wp, \mathcal{Q}) \times \alpha \in \text{PBP}_G(\check{\mathcal{O}}, \wp)$，定义 $\tau_\uparrow \in \text{PBP}_G(\check{\mathcal{O}}, \wp_\uparrow)$：
+若 $P(k,1)=r$，由形状及行内 $r$ 唯一性可知第二列恰好高 $k+1$，
+且 $P(k,0)=\bullet$。`shapeShiftCEquiv_b1` 验证了这个分支的颜色变化。
 
-注意：
-- $\mathbf{c}_1(\iota_{\wp_\uparrow}) > \mathbf{c}_1(\iota_\wp) \geq 1$，因为 $(1,2) \in \text{PP}$
-- $\jmath$ 形状不变，故 $\mathcal{Q}_{\tau_\uparrow}(i, j) := \mathcal{Q}_\tau(i, j)$
+## 逆向
 
-### Case (a): $\mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp), 1) \neq \bullet$
+记 $A=P'(m-1,0)$、$B=P'(m,0)$。左图截短到高度 $k+1$，再按次序处理下列情况。
 
-记 $\alpha_0 := \mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp), 1) \in \{s, r, c, d\}$。
+1. 若 $A=c$ 且 $k>0$、$P'(k-1,0)=r$，把 $k-1,k$ 两行首格还原成 $c,d$。
+2. 若 $A=c$ 且上一条不适用，把 $(k,0)$ 还原成点。
+3. 若 $A=r$、$B=d$ 且 $P'(k,1)=c$，把 $(k,0)$ 还原成点，$(k,1)$ 还原成 $r$。
+4. 其余情形把 $(k,0)$ 还原成 $B$。
 
-#### Sub-case (a.1): $\mathbf{c}_1(\iota_\wp) \geq 2$ 且 $\mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp) - 1, 1) = c$
-$$\mathcal{P}_{\tau_\uparrow}(i, j) := \begin{cases}
-r, & j = 1 \text{ 且 } \mathbf{c}_1(\iota_\wp) - 1 \leq i \leq \mathbf{c}_1(\iota_{\wp_\uparrow}) - 2 \\
-c, & (i,j) = (\mathbf{c}_1(\iota_{\wp_\uparrow}) - 1, 1) \\
-d, & (i,j) = (\mathbf{c}_1(\iota_{\wp_\uparrow}), 1) \\
-\mathcal{P}_\tau(i, j), & \text{otherwise}
-\end{cases}$$
+右图第一列补回 $k\le i<m$ 的格子。若还原后的 $P(k,0)$ 为点，
+则 $Q(k,0)$ 也填点，其余补回的格子填 $s$。对应的逐格公式是
+`shapeShiftCEquiv_Q` 和 `shapeShiftCEquiv_symm_Q`。
 
-#### Sub-case (a.2): 否则
-$$\mathcal{P}_{\tau_\uparrow}(i, j) := \begin{cases}
-r, & j = 1 \text{ 且 } \mathbf{c}_1(\iota_\wp) \leq i \leq \mathbf{c}_1(\iota_{\wp_\uparrow}) - 1 \\
-\mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp), 1), & (i,j) = (\mathbf{c}_1(\iota_{\wp_\uparrow}), 1) \\
-\mathcal{P}_\tau(i, j), & \text{otherwise}
-\end{cases}$$
+## Lean 证明
 
-### Case (b): $\mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp), 1) = \bullet$
+`ShapeShiftC.gridEquiv` 用 $0,1,2,3$ 表示左图的 $\bullet,r,c,d$，
+用 $4$ 标识图外。左图的点决定了右图的全部颜色。具体地，点必须落在右图内，
+而右图第 $j+1$ 列存在的每一行，第 $j$ 列必须为点。这两个条件保证右图每行至多一个 $s$。
+左图还须满足横纵单调、横向不得重复 $r$、纵向不得重复 $c,d$。
+编码和解码互逆，因此这些条件与项目的 `PBPSet .C` 公理等价。
 
-#### Sub-case (b.1): $\mathbf{c}_2(\iota_\wp) = \mathbf{c}_1(\iota_\wp)$ 且 $\mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp), 2) = r$
-$$\mathcal{P}_{\tau_\uparrow}(i, j) := \begin{cases}
-r, & j = 1 \text{ 且 } \mathbf{c}_1(\iota_\wp) \leq i \leq \mathbf{c}_1(\iota_{\wp_\uparrow}) - 1 \\
-c, & (i,j) = (\mathbf{c}_2(\iota_\wp), 2) \\
-d, & (i,j) = (\mathbf{c}_1(\iota_{\wp_\uparrow}), 1) \\
-\mathcal{P}_\tau(i, j), & \text{otherwise}
-\end{cases}$$
+`ShapeShiftC.patch` 只替换第一列和第二列的候选格 $(k,1)$。
+源的第一列中 $c$ 若出现在末格之前，只能位于 $k-1$，其下必为 $d$。
+目标第一列从第 $k$ 行起没有点，在倒数第二格之前只能是 $r$。
+这些限制给出 `ShapeShiftC.up` 和 `ShapeShiftC.down` 中的分支，
+使两向的合法性与逐格互逆性都能在编码中验证。最后 `shapeShiftCEquiv`
+经编码等价得到两个 `PBPSet` 的双射，再用 `Fintype.card_congr` 取基数。
 
-#### Sub-case (b.2): 否则
-$$\mathcal{P}_{\tau_\uparrow}(i, j) := \begin{cases}
-r, & j = 1 \text{ 且 } \mathbf{c}_1(\iota_\wp) \leq i \leq \mathbf{c}_1(\iota_{\wp_\uparrow}) - 2 \\
-c, & (i,j) = (\mathbf{c}_1(\iota_\wp) - 1, 1) \\
-d, & (i,j) = (\mathbf{c}_1(\iota_{\wp_\uparrow}), 1) \\
-\mathcal{P}_\tau(i, j), & \text{otherwise}
-\end{cases}$$
-
-## 引理 10.3 双射性证明
-
-### Step 1: $\tau_\uparrow$ 是合法 PBP
-
-需验证：
-1. **paint 符号集合**：新 paint 仍在 C 型允许集合 $\{\bullet, s, r, c, d\}$（Def 2.25）
-2. **mono_P**：列方向 layerOrd 单调递增
-3. **mono_Q**：Q 未改动，由原 $\tau$ 的 mono_Q 继承
-4. **row_s, row_r**：每行 s/r 至多 1 个（跨 P, Q）
-5. **col_c_P, col_d_P**：每列 c/d 至多 1 个
-6. **dot_match**：$\mathcal{P}(i,j) = \bullet \iff (i,j) \in \iota_{\wp_\uparrow}$ 且 $\mathcal{Q}(i,j) = \bullet$（对 C，后者自动 dot）
-
-**详细验证**（Case a.1 为例）：
-- 新 paint 值 $\in \{r, c, d, \mathcal{P}_\tau(i,j)\}$ 全在 $\{\bullet, s, r, c, d\}$ ✓
-- mono_P: layerOrd 是 r(2) → c(3) → d(4)，递增 ✓
-- col_c_P: 新增一个 c 在 $(\mathbf{c}_1(\iota_{\wp_\uparrow}) - 1, 1)$，原来 $\mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp) - 1, 1) = c$ 的位置改为 r，所以 col 1 仍只一个 c ✓
-- col_d_P: 新增 d 在 col 1 底部，唯一 ✓
-- row_r: 第 $i$ 行（$\mathbf{c}_1(\iota_\wp) - 1 \leq i \leq \mathbf{c}_1(\iota_{\wp_\uparrow}) - 2$）新 paint r，需与原 $\tau$ 同行 s/r 位置不冲突——由 Q 同行无 s 保证（C 型 Q 只有 $\{\bullet, s\}$，同行 s 唯一）✓
-
-类似地验证其他 case。
-
-### Step 2: 形状匹配 $\wp_\uparrow$
-
-新的 $\iota_{\wp_\uparrow}$ col 0 比原来多 1 格（来自 $(1,2) \in \wp_\uparrow$）。$\tau_\uparrow$ 的 paint 在这些新格上填入具体值（d 在最底，c 在倒数第二，r 填中间），对应 $(1,2)$ primitive 的 paint convention。
-
-### Step 3: $T_{\wp_\uparrow, \wp}$（逆映射）
-
-对 $\tau' \in \text{PBP}_G(\check{\mathcal{O}}, \wp_\uparrow)$，按反 case 构造 $\tau \in \text{PBP}_G(\check{\mathcal{O}}, \wp)$：
-- 从 $\mathcal{P}_{\tau'}(\mathbf{c}_1(\iota_{\wp_\uparrow}) - 1, 1)$ 的值判断 case
-- 逆向恢复 Case (a)/(b) 及 sub-cases
-- 恢复 $\mathcal{P}_\tau$ on original $\iota_\wp$ 形状
-
-详细算法见 [BMSZb] p.66 Proof of Lemma 10.3。
-
-### Step 4: 双射性
-
-- $T_{\wp,\wp_\uparrow} \circ T_{\wp_\uparrow,\wp} = \text{id}$: 通过 case 对应关系直接验证
-- $T_{\wp_\uparrow,\wp} \circ T_{\wp,\wp_\uparrow} = \text{id}$: 同上
-
-## Lean 形式化策略
-
-类比 `CombUnipotent/CountingProof/ShapeShift.lean` 中 M 型的结构：
-
-1. **`translateC : DRCSymbol → DRCSymbol`** (可能不需要单独 translate，因 C 版直接按 case 填 paint 值)
-2. **`shiftPaintP_C : PBP → (ℕ → ℕ → DRCSymbol)`**：定义新 P paint 函数（分 case a.1/a.2/b.1/b.2）
-3. **`shiftPaintQ_C := Q.paint`**（不改）
-4. **辅助引理**：
-   - `shiftPaintP_C_allowed`：新 paint 是 C 型 allowed
-   - `shiftPaintP_C_mono`：列单调
-   - `shiftPaintP_C_row_s/r`：行约束
-   - `shiftPaintP_C_col_c/d`：列 c/d 唯一
-   - `shiftPaintP_C_dot_match`：dot_match 条件
-5. **`shapeShiftC : PBP → PBP`**：构造 $\tau_\uparrow$
-6. **`shapeShiftC_inverse`**：逆映射 $\tau'↓$
-7. **`shapeShiftC_involution`**：$T \circ T^{-1} = \text{id}$
-8. **`card_PBPSet_C_shapeShift`**：双射给出 cardinality equality
-
-**预估工作量**：约 400-600 行 Lean（对标 `ShapeShift.lean` M 型的 789 行，C 型 case 更复杂但 Q 不变更简单）。
-
-## 结论
-
-- Lemma 10.3 C 型的自然语言证明清晰（paper 已给详细 case 分析）
-- 形式化策略对标已完成的 M 型 `shapeShiftM`，结构明确
-- 完成后，`prop_10_2_PBP_C` 可从 `rfl` 升级到真正的双射版本（类比 `prop_10_2_PBP_M`）
+这里证明的是首对的换形。命题 10.2 涉及任意原始对集合，仍需相应的下降或计数论证。

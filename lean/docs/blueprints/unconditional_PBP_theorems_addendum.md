@@ -69,7 +69,7 @@ $$\text{firstColSign}(E).1 \geq 0,\quad \text{firstColSign}(E).2 \geq 0.$$
 
 整个 Section 10/11 的 ★ ∈ {B, D, C, M} 覆盖已达成，以下 2 个结构性 gap 留作 future work：
 - Canonical PBP 层的 ILS 构造（使 Prop 11.5 PBP 无条件）
-- shapeShiftC Case (b.1) 完成（M 型已完成，C 型此 case 因 col 1 修改延迟）
+- 更新见 [引理 10.3](lemma_10_3_C.md)。C 型 Case (b.1) 及互逆证明已完成。
 
 ## Commit 历史（本 session 关键）
 

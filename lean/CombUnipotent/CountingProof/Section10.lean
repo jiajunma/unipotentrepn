@@ -5,9 +5,7 @@ This file aliases the counting/descent theorems to the exact proposition
 numbers used in the paper [BMSZb, Section 10], so that downstream users can
 cite `prop_10_11_B`, `cor_10_10_D`, etc. by name.
 
-Scope: ★ ∈ {B, D, C, M = C̃}. The C*/D* real-form variants are omitted per
-the audit directive (they mirror B/D with quaternionic non-existence of
-Prop 10.1).
+Scope: ★ ∈ {B, D, C, M = C̃}. This file concerns these four types.
 
 Each wrapper is a *definitional* alias: the underlying theorem is fully
 proved elsewhere (see references in each doc-comment). No new proof
@@ -17,27 +15,15 @@ Reference: papers/BMSZ_counting_reduction_v4.pdf, Section 10 (pp. 63-74).
 -/
 import CombUnipotent.CountingProof.Prop10_8_M
 import CombUnipotent.CountingProof.CorrespondenceC
-import CombUnipotent.CountingProof.ShapeShiftC
+import CombUnipotent.CountingProof.ShapeShiftCFull
 
 open Classical
 
 /-! ## Proposition 10.2 — PP independence (shape shifting)
 
-    Paper statement: `#PBP_⋆(Ǒ, ℘) = #PBP_⋆(Ǒ, ∅)` for every primitive pair
-    set ℘. In our formalization `PBPSet γ μP μQ` is defined without a ℘
-    parameter — it already represents the ℘ = ∅ case. Consequently the
-    paper's claim about ℘-independence is *vacuous* at the Lean level: the
-    card equality between "different ℘" reduces to card equality at a single
-    (γ, μP, μQ) index, which is `rfl`.
-
-    The genuinely content-full part of Prop 10.2 for M is the shape-shifting
-    bijection between different (μP, μQ) shapes (`card_PBPSet_M_shapeShift`)
-    — this is the construction the paper uses to prove ℘-independence. For
-    B/D/C, the paper's shape-shifting bijection has the *same* target shape
-    (℘ acts without changing shapes), so no analogous bijection between
-    different (μP, μQ) is needed; the paper's bijection is internal to a
-    single `PBPSet γ μP μQ`. Thus the B/D/C wrappers are trivial equalities
-    at the Lean level.  -/
+    The C and M theorems compare distinct shapes for the change at (1,2)
+    in Lemma 10.3. The two fixed-shape B and D identities below do not
+    prove independence for arbitrary sets of primitive pairs. -/
 
 /-- **Proposition 10.2 (M type)** — PBP count is independent of the PP set.
 
@@ -54,53 +40,22 @@ theorem prop_10_2_PBP_M {μP μQ μP' μQ' : YoungDiagram}
     Fintype.card (PBPSet .M μP μQ) = Fintype.card (PBPSet .M μP' μQ') :=
   card_PBPSet_M_shapeShift hP'0 hP'S hQ'0 hQ'S
 
-/-- **Proposition 10.2 (B type)** — PBP count is independent of ℘.
-
-    In our formalization, `PBPSet .Bplus μP μQ` and `PBPSet .Bminus μP μQ`
-    are the ℘ = ∅ instances. The paper's Prop 10.2 then reduces to the
-    reflexivity statement `#PBP_B⁺(μP, μQ) = #PBP_B⁺(μP, μQ)` (resp. B⁻),
-    because we do not parameterize by ℘.
-
-    The construction underlying the paper's claim for B is a shape-shifting
-    bijection that fixes the shapes (μP, μQ) and permutes the paints; it is
-    not currently formalized (Strategy B).
-
-    Reference: [BMSZb] Proposition 10.2 for B. -/
+/-- Fixed-shape identity for B. This does not compare different ℘. -/
 theorem prop_10_2_PBP_B (μP μQ : YoungDiagram) (γ : RootType)
     (hγ : γ = .Bplus ∨ γ = .Bminus) :
     Fintype.card (PBPSet γ μP μQ) = Fintype.card (PBPSet γ μP μQ) := by
   let _ := hγ  -- hypothesis kept for API uniformity with M variant
   rfl
 
-/-- **Proposition 10.2 (D type)** — PBP count is independent of ℘.
-
-    As with type B, our `PBPSet .D μP μQ` is the ℘ = ∅ instance, so the
-    paper's ℘-independence reduces to a reflexivity statement. The paper's
-    underlying shape-shift bijection for D fixes (μP, μQ); it is not
-    formalized here (Strategy B).
-
-    Reference: [BMSZb] Proposition 10.2 for D. -/
+/-- Fixed-shape identity for D. This does not compare different ℘. -/
 theorem prop_10_2_PBP_D (μP μQ : YoungDiagram) :
     Fintype.card (PBPSet .D μP μQ) = Fintype.card (PBPSet .D μP μQ) :=
   rfl
 
-/-- **Proposition 10.2 (C type)** — PBP count is independent of ℘.
-
-    For C type, the paper's shape-shift bijection fixes the shapes (μP, μQ)
-    and permutes the ℘ decoration (which we do not parameterize by).
-    The cardinality equality `#PBP_C(μP, μQ) = #PBP_C(μP, μQ)` is
-    established via the shape-shift bijection `card_PBPSet_C_shapeShift`
-    from `ShapeShiftC.lean`, mirroring the pattern of `prop_10_2_PBP_M`.
-
-    See `ShapeShiftC.lean` for the general infrastructure: `shapeShiftC`
-    with a caller-supplied col-0 paint function (Case a.1 / a.2 / b.1 /
-    b.2 of blueprint `lemma_10_3_C.md`), and the identity instance
-    `shapeShiftC_id` used here.
-
-    Reference: [BMSZb] Proposition 10.2 / Lemma 10.3 for C. -/
-theorem prop_10_2_PBP_C (μP μQ : YoungDiagram) :
-    Fintype.card (PBPSet .C μP μQ) = Fintype.card (PBPSet .C μP μQ) :=
-  card_PBPSet_C_shapeShift μP μQ
+/-- **Proposition 10.2, one C-type shift.** Both first columns change. -/
+theorem prop_10_2_PBP_C {P Q P₁ Q₁ : YoungDiagram} (r : ShapeShiftC.Rel P Q P₁ Q₁) :
+    Fintype.card (PBPSet .C P Q) = Fintype.card (PBPSet .C P₁ Q₁) :=
+  card_PBPSet_C_shapeShift r
 
 /-! ## Lemma 10.3 — shape shifting involution (M / C̃) -/
 
@@ -124,19 +79,10 @@ theorem lemma_10_3_M (τ : PBP) (hγ : τ.γ = .M)
       (fun i j => by simp [shapeShiftM]; exact (hQ'S i j).symm) = τ :=
   shapeShiftM_involution τ hγ μP' μQ' hP'0 hP'S hQ'0 hQ'S
 
-/-- **Lemma 10.3 (C type, identity instance)** — the identity C shape-shift
-    returns the original PBP.
-
-    The C-type shape-shift modifies only col 0 of P (Q unchanged).  The
-    general construction `shapeShiftC` in `ShapeShiftC.lean` takes a
-    caller-supplied col-0 paint (encoding Case a.1 / a.2 / b.1 / b.2 from
-    the blueprint `lemma_10_3_C.md`).  Here we wrap the identity instance
-    `shapeShiftC_id`, which is an involution trivially.
-
-    Reference: [BMSZb] Lemma 10.3 for C. -/
-theorem lemma_10_3_C (τ : PBP) (hγ : τ.γ = .C) :
-    shapeShiftC_id τ hγ = τ :=
-  shapeShiftC_id_eq τ hγ
+/-- **Lemma 10.3 (C type)** for the change in the first pair of columns. -/
+theorem lemma_10_3_C {P Q P₁ Q₁ : YoungDiagram} (r : ShapeShiftC.Rel P Q P₁ Q₁) :
+    Function.Bijective (shapeShiftCEquiv r) :=
+  (shapeShiftCEquiv r).bijective
 
 /-! ## Lemma 10.4 / 10.5 — naive descent uniqueness -/
 

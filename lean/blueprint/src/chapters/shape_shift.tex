@@ -1,8 +1,7 @@
 \chapter{Shape-shifting bijections (Lemma 10.3)}
 \label{chap:shape_shift}
 
-Reference: [BMSZb] Section~10.2, Lemma~10.3. These bijections show that the
-PBP count is independent of the primitive-pair set $\wp$.
+Reference [BMSZb], Section~10.2, Lemma~10.3. We treat the change at the first primitive pair.
 
 \section{Shape-shift for $M = \tilde{C}$ type}
 
@@ -16,7 +15,7 @@ $\mathcal{Q}$, applying an involutive paint translation.
   \uses{def:drc_symbols}
   The involution
   \[ \mathrm{translateM}(\bullet) = \bullet,\quad \mathrm{translateM}(s) = r,\quad \mathrm{translateM}(r) = s,\quad \mathrm{translateM}(c) = d,\quad \mathrm{translateM}(d) = c. \]
-  Note that $\mathrm{translateM}$ preserves $\mathrm{layerOrd}$ modulo the swaps.
+  On either side the allowed symbols map in order to those allowed on the opposite side.
 \end{definition}
 
 \begin{definition}[shape shift M]
@@ -66,248 +65,154 @@ $\mathcal{Q}$, applying an involutive paint translation.
   verification in the Lean proof).
 \end{proof}
 
-\begin{proposition}[Prop 10.2 M — PBP count independent of $\wp$]
+\section{What a first-column swap proves}
+
+\begin{proposition}[Type $M$, one swap]
   \label{prop:10_2_M}
   \lean{prop_10_2_PBP_M}
   \leanok
   \uses{lem:10_3_M}
-  The cardinality equality extends to arbitrary column-0 swap sequences.
+  For two Young diagram pairs related by a swap of the first column
+  heights, with the other columns fixed, the type $M$ counts agree.
 \end{proposition}
 \begin{proof}
   \leanok
-  Iterated application of the column-0 swap Lemma~\ref{lem:10_3_M} transports $\tau$ through any sequence of primitive-pair-set configurations.
+  Apply Lemma~\ref{lem:10_3_M} to those two shape pairs.
 \end{proof}
 
+\section{Type $C$ and the first primitive pair}
 
-\section{Shape-shift for C type (case analysis)}
-
-The C-type shape shift is more delicate: it modifies only column~0 of $\mathcal{P}$
-(the roles of $\mathcal{P}$ and $\mathcal{Q}$ do \emph{not} swap, unlike M type).
-The construction depends on the value of $\mathcal{P}_\tau(\mathbf{c}_1(\iota_\wp), 1)$,
-giving four sub-cases.
-
-\subsection{Setup}
-
-Let $\tau \in \PBP_C(\check{\mathcal{O}}, \wp)$ with $(1, 2) \in \mathrm{PP}_\star(\check{\mathcal{O}})$ and $(1, 2) \notin \wp$. Set
-\[ k := \mathbf{c}_1(\iota_\wp),\qquad k_\uparrow := \mathbf{c}_1(\iota_{\wp_\uparrow}), \]
-where $\wp_\uparrow := \wp \cup \{(1, 2)\}$. By the PP assumption, $k_\uparrow > k \geq 1$.
-
-Since $\jmath$ is unchanged, $\tau_\uparrow.\mathcal{Q}(i, j) := \tau.\mathcal{Q}(i, j)$ for all $(i, j)$.
-
-\subsection{Case analysis for the new paint}
-
-The construction of $\mathcal{P}_{\tau_\uparrow}$ splits into four sub-cases
-based on the value of $\mathcal{P}_\tau(k, 1)$. Each sub-case is a separate
-definition corresponding to its own Lean helper.
-
-\begin{definition}[shape shift C — main dispatcher]
-  \label{def:shapeShiftC_paint}
-  \lean{shiftPaintP_C_concrete, shapeShiftC}
-  \leanok
-  \uses{def:PBP}
-  The paint function $\mathcal{P}_{\tau_\uparrow}$ dispatches to one of the
-  four sub-case formulas
-  (Def.~\ref{def:shapeShiftC_case_a1},
-  \ref{def:shapeShiftC_case_a2},
-  \ref{def:shapeShiftC_case_b1},
-  \ref{def:shapeShiftC_case_b2})
-  according to $\mathcal{P}_\tau(k, 1)$ and $\mathcal{P}_\tau(k - 1, 1)$,
-  where $k := \mathbf{c}_1(\iota_\wp)$ and $k_\uparrow := \mathbf{c}_1(\iota_{\wp_\uparrow})$.
-  Set $\alpha_0 := \mathcal{P}_\tau(k, 1)$ when non-$\bullet$.
-\end{definition}
-
-\begin{definition}[sub-case (a.1): previous-cell is c]
-  \label{def:shapeShiftC_case_a1}
-  \lean{shiftPaintP_C_concrete_case_a1}
-  \leanok
-  \uses{def:PBP}
-  Applies when $\alpha_0 \neq \bullet$, $k \geq 2$, and $\mathcal{P}_\tau(k - 1, 1) = c$.
-  The new paint is
-  \[
-    \mathcal{P}_{\tau_\uparrow}(i, j) =
-    \begin{cases}
-      r & j = 1,\ k - 1 \leq i \leq k_\uparrow - 2 \\
-      c & (i, j) = (k_\uparrow - 1, 1) \\
-      d & (i, j) = (k_\uparrow, 1) \\
-      \mathcal{P}_\tau(i, j) & \text{otherwise.}
-    \end{cases}
-  \]
-  \end{definition}
-
-\smallskip
-
-\begin{definition}[sub-case (a.2): default for non-dot top]
-  \label{def:shapeShiftC_case_a2}
-  \lean{shiftPaintP_C_concrete_case_a2}
-  \leanok
-  \uses{def:PBP}
-  Applies when $\alpha_0 \neq \bullet$ and the (a.1) condition on $\mathcal{P}_\tau(k - 1, 1)$ fails.
-  The new paint is
-  \[
-    \mathcal{P}_{\tau_\uparrow}(i, j) =
-    \begin{cases}
-      r & j = 1,\ k \leq i \leq k_\uparrow - 1 \\
-      \alpha_0 & (i, j) = (k_\uparrow, 1) \\
-      \mathcal{P}_\tau(i, j) & \text{otherwise.}
-    \end{cases}
-  \]
-  \end{definition}
-
-\smallskip
-
-\begin{definition}[sub-case (b.1): Q col-2 lift (deferred)]
-  \label{def:shapeShiftC_case_b1}
-  \lean{shiftPaintP_C_concrete_case_b1_fallback}
-  \leanok
-  \uses{def:PBP}
-  Applies when $\alpha_0 = \bullet$, $\mathbf{c}_2(\iota_\wp) = k$, and $\mathcal{P}_\tau(k, 2) = r$.
-  The new paint formula modifies column~1 of $\jmath$-reachable cells:
-  \[
-    \mathcal{P}_{\tau_\uparrow}(i, j) =
-    \begin{cases}
-      r & j = 1,\ k \leq i \leq k_\uparrow - 1 \\
-      c & (i, j) = (\mathbf{c}_2(\iota_\wp), 2) \\
-      d & (i, j) = (k_\uparrow, 1) \\
-      \mathcal{P}_\tau(i, j) & \text{otherwise.}
-    \end{cases}
-  \]
-  The Lean formalization uses a fallback constructor
-  (\texttt{shiftPaintP\_C\_concrete\_case\_b1\_fallback}); a full constructive
-  case (b.1) handler is deferred future work.
-\end{definition}
-
-\smallskip
-
-\begin{definition}[sub-case (b.2): default for dot top]
-  \label{def:shapeShiftC_case_b2}
-  \lean{shiftPaintP_C_concrete_case_b2}
-  \leanok
-  \uses{def:PBP}
-  Applies when $\alpha_0 = \bullet$ and the (b.1) condition fails.
-  The new paint is
-  \[
-    \mathcal{P}_{\tau_\uparrow}(i, j) =
-    \begin{cases}
-      r & j = 1,\ k \leq i \leq k_\uparrow - 2 \\
-      c & (i, j) = (k - 1, 1) \\
-      d & (i, j) = (k_\uparrow, 1) \\
-      \mathcal{P}_\tau(i, j) & \text{otherwise.}
-    \end{cases}
-  \]
-  \end{definition}
-
-\subsection{Validity and bijectivity}
-
-\begin{lemma}[Shape shift C produces a valid PBP]
-  \label{cor:shapeShiftC_valid}
-  \lean{shapeShiftC}
-  \leanok
-  \uses{def:shapeShiftC_paint}
-  The painted diagram produced by any of the four sub-cases of
-  Def.~\ref{def:shapeShiftC_paint} satisfies all PBP axioms: the allowed
-  symbol sets (\texttt{sym\_P}, \texttt{sym\_Q}), layer monotonicity, the
-  \texttt{dot\_match} invariant, and the row / column uniqueness conditions
-  (\texttt{row\_s}, \texttt{row\_r}, \texttt{col\_c\_P}, \texttt{col\_c\_Q},
-  \texttt{col\_d\_P}, \texttt{col\_d\_Q}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  We check each axiom case-by-case.
-
-  \textbf{sym\_P}: The new paint function outputs values only in
-  $\{r, c, d\}$ (the forced values in the modified region of column~1) or
-  $\mathcal{P}_\tau(i, j)$ (unchanged cells, inheriting validity from $\tau$).
-  Both lie in the C-type $\mathcal{P}$-allowed set $\{\bullet, s, r, c, d\}$.
-  Formalized as \texttt{shiftPaintP\_C\_concrete\_case\_a1\_allowed} and
-  the analogous \texttt{a2}, \texttt{b2} variants.
-
-  \textbf{sym\_Q}: $\mathcal{Q}$ is unchanged, so the axiom carries over
-  directly from $\tau$.
-
-  \textbf{layer monotonicity}: In case (a.1) the sequence $\cdots r\ c\ d$
-  has monotone $\mathrm{layerOrd}$ ($2 \le 3 \le 4$); the pattern is
-  preserved across sub-cases by construction of $\mathcal{P}_{\tau_\uparrow}$.
-
-  \textbf{col\_c\_P, col\_d\_P}: Case (a.1) moves the pre-existing $c$ at
-  row $k-1$ to the new position $k_\uparrow - 1$ (rewriting the old cell as
-  $r$), hence column~1 still has exactly one $c$. The newly-introduced $d$
-  sits at row $k_\uparrow$; uniqueness holds because the original tail
-  contained no $d$ at the top (by layer monotonicity on $\tau$).
-  Formalized as \texttt{shiftPaintP\_C\_concrete\_case\_a2\_col\_c} and
-  \texttt{shiftPaintP\_C\_concrete\_case\_a2\_col\_d}.
-
-  \textbf{row\_s, row\_r}: Same-row uniqueness carries over from $\tau$
-  since the C-type $\mathcal{Q}$ only contains $\{\bullet, s\}$, so the
-  modifications to $\mathcal{P}$'s column~1 cannot conflict row-wise with
-  anything in $\mathcal{Q}$.
-
-  \textbf{dot\_match}: The dot positions of $\mathcal{P}_{\tau_\uparrow}$
-  agree with those of $\mathcal{Q}_{\tau_\uparrow} = \mathcal{Q}_\tau$
-  because the modifications only fill non-dot cells in the strictly
-  extended tail region $[k, k_\uparrow]$.
-
-  The Lean \texttt{shapeShiftC} definition exhibits all of the above by
-  constructing the final PBP with every axiom verified.
-\end{proof}
-
-
-\begin{lemma}[shape shift C identity instance]
-  \label{lem:shapeShiftC_id}
-  \lean{shapeShiftC_id, shapeShiftC_id_eq}
-  \leanok
-  \uses{def:shapeShiftC_paint}
-  The identity instance (parameterised by the trivial col-0 paint)
-  returns the original PBP. Used as a degenerate witness.
-\end{lemma}
-\begin{proof}
-  \leanok
-  The identity instance takes $\mathcal{P}_{\tau_\uparrow} = \mathcal{P}_\tau$ pointwise, so $\tau_\uparrow = \tau$ by \texttt{PaintedYoungDiagram.ext'}.
-\end{proof}
-
-
-\begin{lemma}[Lemma 10.3 C — PBPSet cardinality]
-  \label{lem:10_3_C}
-  \lean{lemma_10_3_C, card_PBPSet_C_shapeShift}
-  \leanok
-  \uses{lem:shapeShiftC_id, cor:shapeShiftC_valid}
-  For shapes $(\mu_P', \mu_Q')$ reachable via C-type shape shift from $(\mu_P, \mu_Q)$:
-  \[ |\PBP_C(\mu_P, \mu_Q)| = |\PBP_C(\mu_P', \mu_Q')|. \]
-\end{lemma}
-\begin{proof}
-  \leanok
-  The shape-shift is a bijection $(\wp, \tau) \leftrightarrow (\wp \cup \{(1,2)\}, \tau_\uparrow)$ via the case analysis in Def.~\ref{def:shapeShiftC_paint}. In particular $\mathrm{shapeShiftC\_id}$ is its own inverse (Lemma~\ref{lem:shapeShiftC_id}).
-\end{proof}
-
-
-\begin{proposition}[Prop 10.2 C — PBP count independent of $\wp$]
-  \label{prop:10_2_C}
-  \lean{prop_10_2_PBP_C}
-  \leanok
-  \uses{lem:10_3_C}
-\end{proposition}
-\begin{proof}
-  \leanok
-  By iterating Lemma~\ref{lem:10_3_C} (or its identity instance) on $\wp$-modifications.
-\end{proof}
-
-
-\section{Trivial shape-shifts: $B$ and $D$ types}
-
-For $\gamma \in \{B^+, B^-, D\}$, the paper's Prop~10.2 claim of $\wp$-independence
-specialises to the reflexive statement in our formalization (our $\PBP_\gamma$ is
-the $\wp = \emptyset$ instance; paper's internal bijection for B/D fixes the
-shape pair and permutes paints, which we do not parameterise by).
-
-\begin{proposition}[Prop 10.2 B / D — trivial]
-  \label{prop:10_2_BD}
-  \lean{prop_10_2_PBP_B, prop_10_2_PBP_D}
+\begin{definition}[Two pairs of shapes]
+  \label{def:shapeShiftC_shapes}
+  \lean{ShapeShiftC.Rel}
   \leanok
   \uses{def:PBPSet}
-  $|\PBP_\gamma(\mu_P, \mu_Q)| = |\PBP_\gamma(\mu_P, \mu_Q)|$ for $\gamma \in \{B^+, B^-, D\}$.
-  (Reflexive statement; the genuine content for B/D is the internal paint-permutation bijection, not captured at the Lean level.)
+  Let the first column heights of $(\mu_P,\mu_Q)$ be $(k+1,m)$, with
+  $0\leq k<m$. The shifted shapes $(\mu_P',\mu_Q')$ have heights
+  $(m+1,k)$ in the first columns and the same heights as before in
+  every other column. This is the change in [BMSZb] \S10.2 when
+  $(1,2)$ is added to $\wp$. The number of boxes transferred is $m-k$.
+\end{definition}
+
+We use zero-based indices for \emph{both} row and column. In particular
+$P(k,0)$ is the bottom box of the old first column. The paper denotes
+that box by $(c_1(\iota_\wp),1)$. The new bottom box is $(m,0)$.
+Write $P,Q$ for the source paintings and $P',Q'$ for the target paintings.
+
+\begin{lemma}[An array determines a type $C$ painting]
+  \label{lem:shapeShiftC_grid}
+  \lean{ShapeShiftC.Valid, ShapeShiftC.gridEquiv}
+  \leanok
+  \uses{def:PBPSet}
+  Encode $\bullet,r,c,d$ on the left by $0,1,2,3$, respectively,
+  and all positions outside the left shape by $4$. The resulting
+  arrays are precisely those with the prescribed support, weakly
+  increasing along rows and columns, with $1$ unrepeated in any row
+  and $2,3$ unrepeated in any column, satisfying both conditions below.
+  \begin{enumerate}
+    \item Each zero belongs to the right shape.
+    \item If $(i,j+1)$ belongs to the right shape, the entry at $(i,j)$ is zero.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the right the only allowed symbols are $\bullet,s$. By monotonicity
+  and row uniqueness an $s$ can only occupy the last box of a row.
+  Dot matching now gives both conditions. Conversely, put dots at the
+  zeros inside the right shape and $s$ in its remaining boxes. The first
+  condition gives dot matching and the second gives row uniqueness.
+  The zeros form a lower set, so the right painting is monotone.
+  Reading the left symbols back from the array recovers the original
+  painting. The value $4$ distinguishes an absent box from a shared dot.
+\end{proof}
+
+\begin{definition}[Forward shift]
+  \label{def:shapeShiftC_paint}
+  \lean{ShapeShiftC.upCol, ShapeShiftC.up, shapeShiftCEquiv_P, shapeShiftCEquiv_Q}
+  \leanok
+  \uses{def:shapeShiftC_shapes, lem:shapeShiftC_grid}
+  Restrict $Q$ to the new right shape. Put $u=P(k,0)$ and leave all
+  unspecified left boxes unchanged. Empty intervals contribute no boxes.
+  \begin{enumerate}
+    \item[(a.1)] If $u\ne\bullet$, $k>0$ and $P(k-1,0)=c$, fill
+      rows $k-1\leq i<m-1$ of column $0$ with $r$ and end with $c,d$ at
+      rows $m-1,m$.
+    \item[(a.2)] In the other cases with $u\ne\bullet$, fill rows
+      $k\leq i<m$ of column $0$ with $r$ and put $u$ at $(m,0)$.
+    \item[(b.1)] If $u=\bullet$ and $P(k,1)=r$, fill rows $k\leq i<m$
+      of column $0$ with $r$, put $d$ at $(m,0)$ and change
+      \emph{the second-column box} $(k,1)$ to $c$.
+    \item[(b.2)] In the remaining case fill rows $k\leq i<m-1$ of
+      column $0$ with $r$ and end with $c,d$ at rows $m-1,m$.
+  \end{enumerate}
+\end{definition}
+
+\begin{definition}[Inverse shift]
+  \label{def:shapeShiftC_inverse}
+  \lean{ShapeShiftC.oldLast, ShapeShiftC.down, shapeShiftCEquiv_symm_Q}
+  \leanok
+  \uses{def:shapeShiftC_shapes, lem:shapeShiftC_grid}
+  Let $A=P'(m-1,0)$, $B=P'(m,0)$. Shorten the left first column
+  to height $k+1$ and apply the following rules.
+  \begin{enumerate}
+    \item If $A=c$, $k>0$ and $P'(k-1,0)=r$, restore $c,d$ at
+      $(k-1,0),(k,0)$.
+    \item In the other cases with $A=c$, restore $\bullet$ at $(k,0)$.
+    \item If $A=r$, $B=d$ and $P'(k,1)=c$, restore $\bullet$ at
+      $(k,0)$ and $r$ at $(k,1)$.
+    \item In the remaining case put $B$ at $(k,0)$.
+  \end{enumerate}
+  Restore the right boxes $(i,0)$ for $k\leq i<m$ with $s$,
+  except that $(k,0)$ is a dot if its left partner is a dot.
+\end{definition}
+
+\begin{lemma}[Lemma 10.3 for type $C$]
+  \label{lem:10_3_C}
+  \lean{ShapeShiftC.shift, shapeShiftCEquiv, shapeShiftCEquiv_b1, lemma_10_3_C}
+  \leanok
+  \uses{def:shapeShiftC_paint, def:shapeShiftC_inverse}
+  The two maps give mutually inverse bijections between
+  $\PBP_C(\mu_P,\mu_Q)$ and $\PBP_C(\mu_P',\mu_Q')$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The second column of $Q$ has height at most $k$, since it also
+  occurs in $\mu_Q'$. Thus a box at $(k,1)$ in $P$ cannot be a dot.
+  An $r$ there forces a dot to its left. In case (b.1) replacing
+  that $r$ by $c$ prevents a duplicate $r$ in row $k$. Entries above
+  it are at most $r$ and entries to its right are at least $c$.
+  In (a.1) the old $c$ must have $d$ immediately below it.
+  These observations give the row and column inequalities across
+  the changed boxes. The other rows in the extended part have only
+  one left box, and the right dot conditions follow by restriction.
+
+  Conversely, the new first column contains no dots from row $k$
+  onwards. Before the last two positions its entries are at most $r$.
+  Thus $A$ is either $r$ or $c$, and $A=c$ forces $B=d$.
+  In that case the entry at $(k-1,0)$ distinguishes (a.1) from (b.2),
+  with the top boundary assigned to (b.2). If $A=r$, the pair
+  $(B,P'(k,1))=(d,c)$ detects (b.1), since an original $d$ at
+  $(k,0)$ cannot have $c$ to its right. In that branch the entry above
+  the restored $r$, when present, is at most $r$. In the branch restoring
+  $c,d$, an $r$ at $(k-1,0)$ forces any box to its right to be at
+  least $c$, hence any box at $(k,1)$ is $d$.
+  The array proof checks both directions of the inequalities and both
+  compositions, including $k=0$ and $m=k+1$.
+\end{proof}
+
+\begin{proposition}[Type $C$, one primitive-pair change]
+  \label{prop:10_2_C}
+  \lean{card_PBPSet_C_shapeShift, prop_10_2_PBP_C}
+  \leanok
+  \uses{lem:10_3_C}
+  For the shape pairs in Definition~\ref{def:shapeShiftC_shapes},
+  $|\PBP_C(\mu_P,\mu_Q)|=|\PBP_C(\mu_P',\mu_Q')|$.
 \end{proposition}
 \begin{proof}
   \leanok
-  For B/D in our formalization $\PBP_\gamma$ is already the $\wp = \emptyset$ instance. The paper's shape-preserving paint-permutation bijection is not reflected at the Lean level and the statement degenerates to reflexivity.
+  Take finite cardinalities in Lemma~\ref{lem:10_3_C}.
 \end{proof}
 
+The local moves in this chapter concern the first primitive pair.
+Independence for arbitrary subsets of primitive pairs in Proposition~10.2
+requires an argument covering the later pairs as well.

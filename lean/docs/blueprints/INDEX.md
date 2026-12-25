@@ -23,7 +23,7 @@
 
 | Paper | Blueprint | Lean 定理 (unconditional) | 位置 |
 |---|---|---|---|
-| Lemma 10.3 (C) | [lemma_10_3_C.md](lemma_10_3_C.md) | `lemma_10_3_C`, `shapeShiftC_id_eq` | `CountingProof/ShapeShiftC.lean`, `Section10.lean` |
+| Lemma 10.3 (C) | [lemma_10_3_C.md](lemma_10_3_C.md) | `lemma_10_3_C`, `shapeShiftCEquiv`, `card_PBPSet_C_shapeShift` | `CountingProof/ShapeShiftCFull.lean`, `Section10.lean` |
 | Lemma 10.3 (M) | [lemma_10_3_M_shape_shifting.md](lemma_10_3_M_shape_shifting.md), [shape_shifting_M.md](shape_shifting_M.md) | `lemma_10_3_M`, `shapeShiftM`, `card_PBPSet_M_shapeShift` | `CountingProof/ShapeShift.lean`, `Section10.lean` |
 | Prop 10.8 (C/M) | (see counting blueprints) | `prop_10_8_{C,M}_{primitive,balanced}` | `Section10.lean` |
 | Prop 10.9 (D/B) | [balanced_double_descent_theorem.md](balanced_double_descent_theorem.md) | `prop_10_9_D`, `prop_10_9_B`, `cor_10_10_D/B` | `Section10.lean`, `Tail.lean` |
