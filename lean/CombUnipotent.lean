@@ -193,3 +193,4 @@ import CombUnipotent.Orbit.RealComponents
 import CombUnipotent.CountingProof.FlagClasses
 import CombUnipotent.CountingProof.RelevanceFlags
 import CombUnipotent.Orbit.HalfFlag
+import CombUnipotent.Orbit.HalfRank
