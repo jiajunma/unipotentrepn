@@ -191,3 +191,4 @@ import CombUnipotent.Orbit.OrientationUnique
 import CombUnipotent.Orbit.ComplexComponents
 import CombUnipotent.Orbit.RealComponents
 import CombUnipotent.CountingProof.FlagClasses
+import CombUnipotent.CountingProof.RelevanceFlags
