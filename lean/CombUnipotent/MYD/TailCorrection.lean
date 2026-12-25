@@ -232,4 +232,197 @@ theorem paperTail_D_rc :
 
 end Examples
 
+/-- The first-column inequalities used in the two orthogonal cases of §11.2. -/
+def HasTail (τ : PBP) : Prop :=
+  ((τ.γ = .Bplus ∨ τ.γ = .Bminus) ∧ τ.P.shape.colLen 0 ≤ τ.Q.shape.colLen 0) ∨
+  (τ.γ = .D ∧ τ.Q.shape.colLen 0 < τ.P.shape.colLen 0)
+
+theorem HasTail.nonempty {τ : PBP} (ht : HasTail τ) : τ.paperTailSymbols ≠ [] := by
+  intro he
+  have hn := congrArg List.length he
+  rcases ht with ⟨hg,_⟩ | ⟨hg,hl⟩
+  · rw [paperTailSymbols_length_B _ hg, List.length_nil] at hn
+    omega
+  · rw [paperTailSymbols_length_D _ hg, tailLen_D, List.length_nil] at hn
+    omega
+
+private theorem excessB_mem {τ : PBP} {x : DRCSymbol} :
+    x ∈ τ.excessB ↔ ∃ i, τ.P.shape.colLen 0 ≤ i ∧ i < τ.Q.shape.colLen 0 ∧
+      τ.Q.paint i 0 = x := by
+  simp only [excessB, List.mem_map, List.mem_range, tailLen_B]
+  constructor
+  · rintro ⟨i, hi, rfl⟩
+    exact ⟨_, Nat.le_add_right _ _, by omega, rfl⟩
+  · rintro ⟨i, hi, hi', rfl⟩
+    exact ⟨i - τ.P.shape.colLen 0, by omega, by rw [Nat.add_sub_of_le hi]⟩
+
+private theorem excessD_mem {τ : PBP} {x : DRCSymbol} :
+    x ∈ τ.excessD ↔ ∃ i, τ.Q.shape.colLen 0 ≤ i ∧ i < τ.P.shape.colLen 0 ∧
+      τ.P.paint i 0 = x := by
+  simp only [excessD, List.mem_map, List.mem_range, tailLen_D]
+  constructor
+  · rintro ⟨i, hi, rfl⟩
+    exact ⟨_, Nat.le_add_right _ _, by omega, rfl⟩
+  · rintro ⟨i, hi, hi', rfl⟩
+    exact ⟨i - τ.Q.shape.colLen 0, by omega, by rw [Nat.add_sub_of_le hi]⟩
+
+private theorem full_B {τ : PBP} (hg : τ.γ = .Bplus ∨ τ.γ = .Bminus) :
+    τ.paperTailSymbols = τ.tailExtraB :: τ.excessB := by
+  rcases hg with h|h <;> simp only [paperTailSymbols, h]
+
+private theorem full_D_mem {τ : PBP} {x : DRCSymbol} (hg : τ.γ = .D)
+    (hr : x ≠ .r) (hc : x ≠ .c) : x ∈ τ.paperTailSymbols ↔ x ∈ τ.excessD := by
+  simp only [paperTailSymbols, hg]
+  split
+  · rename_i h
+    rw [τ.excessD_correctD h]
+    simp [hr, hc]
+  · rfl
+
+theorem paperTail_no_dot (τ : PBP) : .dot ∉ τ.paperTailSymbols := by
+  have hb (h : τ.γ = .Bplus ∨ τ.γ = .Bminus) : .dot ∉ τ.paperTailSymbols := by
+    rw [full_B h, List.mem_cons, excessB_mem]
+    rintro (he | ⟨i, hi, hi', hp⟩)
+    · unfold tailExtraB at he
+      split_ifs at he <;> simp_all only [reduceCtorEq] <;> grind
+    · exact (Nat.not_lt_of_le hi) (YoungDiagram.mem_iff_lt_colLen.mp
+        ((τ.dot_match i 0).mpr ⟨YoungDiagram.mem_iff_lt_colLen.mpr hi', hp⟩).1)
+  cases hg : τ.γ with
+  | C | M => simp [paperTailSymbols, hg]
+  | Bplus => exact hb (.inl hg)
+  | Bminus => exact hb (.inr hg)
+  | D =>
+    rw [full_D_mem hg (by decide) (by decide), excessD_mem]
+    rintro ⟨i, hi, hi', hp⟩
+    exact (Nat.not_lt_of_le hi) (YoungDiagram.mem_iff_lt_colLen.mp
+      ((τ.dot_match i 0).mp ⟨YoungDiagram.mem_iff_lt_colLen.mpr hi', hp⟩).1)
+
+private theorem hasD_iff (P : PaintedYoungDiagram) :
+    P.hasDInCol0 = true ↔ ∃ i, i < P.shape.colLen 0 ∧ P.paint i 0 = .d := by
+  simp only [PaintedYoungDiagram.hasDInCol0, decide_eq_true_eq, Finset.Nonempty,
+    Finset.mem_filter, YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_colLen,
+    Prod.exists]
+  simp
+
+private theorem d_mem_iff {τ : PBP} (ht : HasTail τ) :
+    .d ∈ τ.paperTailSymbols ↔ τ.epsilon = 0 := by
+  rcases ht with ⟨hg, hl⟩ | ⟨hg, hl⟩
+  · have hn : τ.P.hasDInCol0 ≠ true := by
+      rw [ne_eq, hasD_iff]
+      rintro ⟨i, hi, he⟩
+      have ha := τ.sym_P i 0 (YoungDiagram.mem_iff_lt_colLen.mpr hi)
+      rcases hg with h|h <;> simp [h, he, DRCSymbol.allowed] at ha
+    have hb : .d = τ.tailExtraB ↔
+        0 < τ.P.shape.colLen 0 ∧ τ.Q.paint (τ.P.shape.colLen 0 - 1) 0 = .d := by
+      unfold tailExtraB
+      split_ifs <;> grind
+    rw [full_B hg, List.mem_cons, excessB_mem, hb]
+    simp only [epsilon, Bool.or_eq_true, hn, Bool.false_eq_true, false_or, hasD_iff, ite_eq_left_iff,
+      one_ne_zero, imp_false, not_not]
+    constructor
+    · rintro (⟨hp,he⟩ | ⟨i,_,hi,he⟩)
+      · exact ⟨_, by omega, he⟩
+      · exact ⟨i,hi,he⟩
+    · rintro ⟨i,hi,he⟩
+      by_cases hm : τ.P.shape.colLen 0 ≤ i
+      · exact .inr ⟨i,hm,hi,he⟩
+      · have hm' := τ.mono_Q i 0 (τ.P.shape.colLen 0 - 1) 0 (by omega) le_rfl
+          (YoungDiagram.mem_iff_lt_colLen.mpr (by omega))
+        rw [he] at hm'
+        left
+        refine ⟨by omega, ?_⟩
+        cases hx : τ.Q.paint (τ.P.shape.colLen 0 - 1) 0 <;> simp [hx, DRCSymbol.layerOrd] at hm' ⊢
+  · rw [full_D_mem hg (by decide) (by decide), excessD_mem,
+      PBPInstantiation.epsilon_zero_iff_tailSymbol_d τ hg hl, τ.tailSymbol_d_iff_d_in_col0 hg hl]
+    constructor
+    · rintro ⟨i,_,hi,he⟩
+      exact ⟨i,hi,he⟩
+    · rintro ⟨i,hi,he⟩
+      refine ⟨i, ?_, hi, he⟩
+      by_contra! h
+      have hm := YoungDiagram.mem_iff_lt_colLen.mpr h
+      have ha := τ.sym_Q i 0 hm
+      simp only [hg, DRCSymbol.allowed] at ha
+      have := ((τ.dot_match i 0).mpr ⟨hm,ha⟩).2
+      simp [he] at this
+
+/-- Lemma 11.3(a), including the extra B cell and the exceptional D cell. -/
+theorem epsilon_zero_iff_paperTailSymbol_d {τ : PBP} (ht : HasTail τ) :
+    τ.epsilon = 0 ↔ τ.paperTailSymbol = some .d := by
+  rw [← d_mem_iff ht, paperTailSymbol]
+  constructor
+  · intro hm
+    cases he : τ.paperTailSymbols.argmax DRCSymbol.layerOrd with
+    | none => exact (ht.nonempty (List.argmax_eq_none.mp he)).elim
+    | some x =>
+      have hx := List.le_of_mem_argmax (f := DRCSymbol.layerOrd) (m := x) hm he
+      cases x <;> simp_all [DRCSymbol.layerOrd]
+  · exact fun h ↦ List.argmax_mem (f := DRCSymbol.layerOrd) h
+
+private theorem fst_zero (τ : PBP) :
+    τ.paperTailSignature.1 = 0 ↔ ∀ x ∈ τ.paperTailSymbols, x = .s := by
+  have hn (l : List DRCSymbol) : 0 ≤ (l.map DRCSymbol.tailContrib).sum.1 := by
+    induction l with
+    | nil => exact le_rfl
+    | cons x l ih =>
+      rw [List.map_cons, List.sum_cons, Prod.fst_add]
+      exact add_nonneg x.tailContrib_nonneg.1 ih
+  unfold paperTailSignature
+  induction τ.paperTailSymbols with
+  | nil => simp
+  | cons x xs ih =>
+    rw [List.map_cons, List.sum_cons, Prod.fst_add, List.forall_mem_cons]
+    rw [add_eq_zero_iff_of_nonneg x.tailContrib_nonneg.1 (hn xs)]
+    exact and_congr x.tailContrib_fst_eq_zero_iff ih
+
+/-- Lemma 11.3(b) for both types. -/
+theorem paperTailSignature_fst_zero_iff {τ : PBP} (ht : HasTail τ) :
+    τ.paperTailSignature.1 = 0 ↔ τ.paperTailSymbol = some .s := by
+  rw [fst_zero, paperTailSymbol]
+  constructor
+  · intro hall
+    cases he : τ.paperTailSymbols.argmax DRCSymbol.layerOrd with
+    | none => exact (ht.nonempty (List.argmax_eq_none.mp he)).elim
+    | some x => exact congrArg some (hall x (List.argmax_mem (f := DRCSymbol.layerOrd) he))
+  · intro he x hx
+    have hl := List.le_of_mem_argmax (f := DRCSymbol.layerOrd) (m := .s) hx he
+    have hn := τ.paperTail_no_dot
+    cases x <;> simp_all [DRCSymbol.layerOrd]
+
+/-- The inequalities for the case split in the proof of Proposition 11.8.
+When x = r, both q = 0 and q > 0 are possible. -/
+theorem paperTail_bounds {τ : PBP} (ht : HasTail τ) {x : DRCSymbol}
+    (he : τ.paperTailSymbol = some x) :
+    let p := τ.paperTailSignature.1
+    let q := τ.paperTailSignature.2
+    match x with
+    | .dot => False
+    | .s => p = 0 ∧ 2 ≤ q ∧ τ.epsilon = 1
+    | .r => 2 ≤ p ∧ 0 ≤ q ∧ τ.epsilon = 1
+    | .c => 1 ≤ p ∧ 1 ≤ q ∧ τ.epsilon = 1
+    | .d => 1 ≤ p ∧ 1 ≤ q ∧ τ.epsilon = 0 := by
+  have hm : x ∈ τ.paperTailSymbols := List.argmax_mem (f := DRCSymbol.layerOrd) he
+  have bound (l : List DRCSymbol) :
+      0 ≤ (l.map DRCSymbol.tailContrib).sum.1 ∧ 0 ≤ (l.map DRCSymbol.tailContrib).sum.2 := by
+    induction l with
+    | nil => exact ⟨le_rfl, le_rfl⟩
+    | cons y l ih =>
+      rw [List.map_cons, List.sum_cons, Prod.fst_add, Prod.snd_add]
+      exact ⟨add_nonneg y.tailContrib_nonneg.1 ih.1, add_nonneg y.tailContrib_nonneg.2 ih.2⟩
+  have h : x.tailContrib.1 ≤ τ.paperTailSignature.1 ∧
+      x.tailContrib.2 ≤ τ.paperTailSignature.2 := by
+    obtain ⟨l,r,hl⟩ := List.append_of_mem hm
+    have hl' := bound l
+    have hr := bound r
+    simp only [paperTailSignature, hl, List.map_append, List.map_cons, List.sum_append,
+      List.sum_cons, Prod.fst_add, Prod.snd_add]
+    omega
+  have hε := epsilon_zero_iff_paperTailSymbol_d ht
+  have hs := paperTailSignature_fst_zero_iff ht
+  rw [he] at hε hs
+  cases x with
+  | dot => exact (τ.paperTail_no_dot hm).elim
+  | s | r | c | d =>
+    simp [DRCSymbol.tailContrib] at h hε hs ⊢; omega
+
 end PBP

@@ -172,6 +172,49 @@ The following two lemmas concern the original excess column $U_D$.
   Thus $x_\tau=r$ and $(p_t,q_t)=(2,2)$.
 \end{proof}
 
+\begin{lemma}[Lemma 11.3(a,b) for the full tail]
+  \label{lem:tailSignFull}
+  \lean{PBP.HasTail, PBP.HasTail.nonempty, PBP.paperTail_no_dot, PBP.epsilon_zero_iff_paperTailSymbol_d, PBP.paperTailSignature_fst_zero_iff}
+  \leanok
+  \uses{def:paperTail, def:epsilon_pbp}
+  Suppose $a\le b$ in type $B$, or $b<a$ in type $D$.
+  Then $U_t$ is nonempty, contains no dots and satisfies
+  \[
+   \eps_\tau=0\iff x_\tau=d,\qquad p_t=0\iff x_\tau=s .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  A dot beyond the shorter column would violate dot matching.
+  The extra symbol in $B$ is never a dot. A $d$ in the right column
+  must be at its bottom. It therefore lies in the excess part or
+  is exactly the boundary symbol. The $D$ exception replaces $r$
+  by $c$, preserving occurrence of $d$. Since $d$ is maximal,
+  its occurrence determines the first equivalence. Only $s$ has
+  zero first weight, and $s$ is the least symbol remaining.
+\end{proof}
+
+\begin{corollary}[Bounds used in Proposition 11.8]
+  \label{cor:paperTailBounds}
+  \lean{PBP.paperTail_bounds}
+  \leanok
+  \uses{lem:tailSignFull, lem:paperTailVanishing}
+  Under the same first-column inequalities the four cases give
+  \[
+    \begin{array}{c|ccc}
+      x_\tau & p_t & q_t & \eps_\tau\\ \hline
+      s & 0 & \ge 2 & 1\\
+      r & \ge 2 & \ge 0 & 1\\
+      c & \ge 1 & \ge 1 & 1\\
+      d & \ge 1 & \ge 1 & 0
+    \end{array}
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  The last symbol contributes its own weight, and each other
+  weight is nonnegative in both coordinates.
+\end{proof}
 \begin{lemma}[Examples of the boundary corrections]
   \label{lem:paperTailExamples}
   \lean{PBP.paperTail_Bplus_s, PBP.paperTail_D_rc}
