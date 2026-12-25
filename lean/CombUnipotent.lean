@@ -12,10 +12,11 @@ import CombUnipotent.MYD.Prop11_5_AtomicDischarge
 import CombUnipotent.MYD.SignatureDecomp
 import CombUnipotent.MYD.Validity
 import CombUnipotent.MYD.Relabel
+import CombUnipotent.MYD.Chain
 import CombUnipotent.Classical.RealForm
 import CombUnipotent.Classical.Models
 import CombUnipotent.Classical.Trace
 import CombUnipotent.Classical.HoweSwap
-import CombUnipotent.Classical.Signature
-import CombUnipotent.MYD.Chain
 import CombUnipotent.Classical.Equivariance
+import CombUnipotent.Classical.Descent
+import CombUnipotent.Classical.Signature
