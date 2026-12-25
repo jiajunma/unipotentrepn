@@ -124,3 +124,5 @@ import CombUnipotent.CountingProof.OrdinaryCount
 import CombUnipotent.CountingProof.QuaternionicCount
 import CombUnipotent.CountingProof.Count
 import CombUnipotent.CountingProof.MixedExamples
+import CombUnipotent.CountingProof.WeylShapes
+import CombUnipotent.CountingProof.WeylQuotient
