@@ -88,3 +88,82 @@
   and $b=0$ otherwise. Substitution gives the table of
   Theorem~\ref{thm:orbit_induction} and the stated coefficient.
 \end{proof}
+
+\section{The degree of the induction map}
+
+\begin{definition}[Definition A.2]
+  \label{def:central_index}
+  \lean{BMSZ.Orbit.fixSpace, BMSZ.Orbit.realCentralizer, BMSZ.Orbit.orbitIndex, BMSZ.Orbit.level, BMSZ.Orbit.Parabolic.axis, BMSZ.Orbit.Parabolic.RealBlock}
+  \leanok
+  \uses{def:parabolic_block, thm:cartan}
+  Use a classical space on the total space with the specified Witt form.
+  Suppose $J$ preserves $E$ and commutes with $X$. Write
+  $K_i=\ker X\cap\operatorname{im}X^i$, $H_i=\ker X^{i+1}$.
+  For $G$ the isometry group commuting with $J$, the index is
+  \[
+    [Z_G(X): Z_G(X)\cap \operatorname{Stab}(E)] .
+  \]
+\end{definition}
+
+\begin{lemma}[A reflection on a kernel level]
+  \label{lem:central_reflection}
+  \lean{BMSZ.Orbit.index_one, BMSZ.Orbit.DoubleLevel, BMSZ.Orbit.real_of_line, BMSZ.Orbit.real_witness, BMSZ.Orbit.orthogonal_ker_pow, BMSZ.Orbit.DoubleLevel.nontrivial_pair}
+  \lean{BMSZ.Orbit.DoubleLevel.reflecting_vector, BMSZ.Orbit.DoubleLevel.alternatives, BMSZ.Orbit.DoubleLevel.index_two_of_reflection, BMSZ.Orbit.line_centralizes, BMSZ.Orbit.plane_centralizes, BMSZ.Orbit.DoubleLevel.index_two_orthogonal, BMSZ.Orbit.DoubleLevel.index_two_symplectic}
+  \leanok
+  \uses{def:central_index}
+  If $E=K_i$ the index is one. Now take $i=0$ in the symmetric
+  case or $i=1$ in the alternating case. Suppose
+  \[
+    E\subset K_i,\qquad
+    \dim K_i=\dim E+1,\qquad \dim K_{i+1}<\dim E.
+  \]
+  If the preimage of $E$ under $X^i$ is totally isotropic for the
+  symmetric pairing $\beta(v,w)=B(X^iv,w)$, the index is two.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The levels are stable under the centralizer. In the second case
+  $J^2=1$ since $K_i/E$ is a complex line. The pairing on $H_i$
+  has a nonzero value $\beta(x,y)$ with $X^ix\in E$, since
+  $H_i^\perp=\operatorname{im}X^{i+1}$ and $E\not\subset K_{i+1}$.
+  Take $x,y$ real by decomposing into real and imaginary parts.
+  Put $t=y$ if $\beta(y,y)\ne0$ and $t=x+y$ otherwise.
+  Write $q=\beta(t,t)\ne0$.
+
+  For $i=0$ reflect in $t$. For $i=1$ negate the nondegenerate
+  alternating plane spanned by $Xt,t$, fixing its orthogonal complement.
+  The latter map is
+  \[
+    s(v)=v-\frac{2B(v,t)}q Xt+\frac{2B(v,Xt)}q t.
+  \]
+  Both maps are real isometries commuting with $X$ and satisfy
+  $s(X^iv)=X^iv-2\beta(v,t)X^it/q$. Thus $s$ moves $E$.
+  For a null vector $v\in H_i$ choose $c$ with $X^i(v-ct)\in E$.
+  Expansion gives $c(cq-2\beta(v,t))=0$, so either $X^iv\in E$
+  or $s(X^iv)\in E$. Every translate of $E$ by $Z_G(X)$ lies
+  in $E\cup sE$. A subspace in a union of two subspaces lies
+  in one of them. This proves the index calculation.
+\end{proof}
+
+\begin{theorem}[Propositions A.6(b) and A.7(b)]
+  \label{thm:parabolic_index}
+  \lean{BMSZ.Orbit.Parabolic.RealBlock.lie, BMSZ.Orbit.Parabolic.RealBlock.axis_one, BMSZ.Orbit.Parabolic.RealBlock.iso_zero, BMSZ.Orbit.Parabolic.RealBlock.iso_one}
+  \lean{BMSZ.Orbit.Parabolic.RealBlock.prop_A_6_b, BMSZ.Orbit.Parabolic.RealBlock.prop_A_7_b, BMSZ.Orbit.Parabolic.RealBlock.multiplicity, BMSZ.Orbit.Parabolic.RealBlock.support_spec, BMSZ.Orbit.Parabolic.RealBlock.coefficient}
+  \leanok
+  \uses{thm:parabolic_columns, lem:central_reflection, thm:induction_cycle}
+  The index is $1+a+b$. Each output coefficient in the integral
+  cycle computation is its unique input coefficient times the
+  real centralizer index.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $u\le k$ take $i=0$. The subspace $E$ is isotropic in
+  $\ker X$. For $k<u$ take $i=1$. Now $A(\ker N)=E$ gives
+  $E\subset K_1$. If $Xv\in E$, then the last coordinate of $v$
+  is zero by the disjointness of the two middle images and
+  injectivity of $S$. Thus $B(Xw,v)=0$ whenever $Xw\in E$.
+  In either case the three columns computed above give $K_i=E$
+  in the ordinary case and consecutive dimensions $k+1,k-1$ in
+  the exceptional case. Apply Lemma~\ref{lem:central_reflection}
+  and Theorem~\ref{thm:induction_cycle}.
+\end{proof}

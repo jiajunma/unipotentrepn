@@ -152,7 +152,11 @@ v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ �
 [引理 10.3](../lean/CombUnipotent/Orbit/Doubling.lean)证明下降回原图。
 [带符号图](../lean/CombUnipotent/Orbit/SignedInduction.lean)和
 [整数线性延拓](../lean/CombUnipotent/Orbit/InductionCycle.lean)验证目标轨道、
-签名和每项系数。几何上的诱导定理及附录 A 的中心化子指数是这项计算的输入。
+签名和每项系数。[实中心化子指数](../lean/CombUnipotent/Orbit/ParabolicIndex.lean)
+证明了 A.6(b)、A.7(b)，直接从定义 A.2 得到重数。A.7(b) 中指数为 2 时，
+取实向量 $t\in\ker X^2$ 使 $B(Xt,t)\ne0$，在 $\langle Xt,t\rangle$ 上取负恒等，
+在正交补上取恒等，便得到交换两条零线的实等距变换。
+几何上的开轨道分类和代表元穷尽性仍是输入。
 
 ## 5. 实现与证明边界
 
