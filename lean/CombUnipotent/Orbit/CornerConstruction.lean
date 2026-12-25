@@ -1,4 +1,5 @@
 import CombUnipotent.Orbit.RowModel
+import CombUnipotent.Orbit.FixedComplement
 
 /-! # Constructing every representative of (A.8) -/
 
@@ -109,26 +110,31 @@ theorem corner_form (hs : RowType C s 0) (hn : RealElement C N)
 end WittData
 
 /-- Existence in the matrix locus of (A.8) or (A.11) in fixed coordinates. -/
-def Realizes (C : ClassicalSpace V) (D : U →ₗ[ℂ] W →ₗ[ℂ] ℂ)
-    (H : ClassicalSpace (U × V × W)) (N : Module.End ℂ V) (s : Kind) (l : ℕ) (p : Point) : Prop :=
+def RealizesIn (C : ClassicalSpace V) (D : U →ₗ[ℂ] W →ₗ[ℂ] ℂ)
+    (H : ClassicalSpace (U × V × W)) (N : Module.End ℂ V) (s : Kind) (l : ℕ)
+    (L : Submodule ℂ V) (p : Point) : Prop :=
   ∃ (A : V →ₗ[ℂ] U) (T : W →ₗ[ℂ] U)
     (h : (assemble C D N A T).WittBlock C D (orthogonal s) H),
-      point (h.target.read (l+2)) = p
+      range (offDiagonal C D A) ≤ L ∧ point (h.target.read (l+2)) = p
+
+abbrev Realizes (C : ClassicalSpace V) (D : U →ₗ[ℂ] W →ₗ[ℂ] ℂ)
+    (H : ClassicalSpace (U × V × W)) (N : Module.End ℂ V) (s : Kind) (l : ℕ) :=
+  RealizesIn C D H N s l ⊤
 
 namespace WittData
 variable (Z : WittData C D H)
 
 include Z
 
-theorem large (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
+/-- For a fixed S the whole family is obtained by varying only T. -/
+theorem large_with (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
     (hp : Permitted s (finrank ℂ U) (hn.read l)) {z : Signs}
-    (hz : z ∈ choices s (finrank ℂ U) (hn.read l)) (hk : rows (hn.read l) ≤ finrank ℂ U) :
-    Realizes C D H N s l (point (term s (finrank ℂ U) (hn.read l) z)) := by
+    (hz : z ∈ choices s (finrank ℂ U) (hn.read l)) (hk : rows (hn.read l) ≤ finrank ℂ U)
+    (hA : Intertwines C.J Z.left A) (ha : ker N ⊔ ker A = ⊤) (hi : ker N ⊓ ker A = ⊥) :
+    ∃ (T : W →ₗ[ℂ] U) (h : (assemble C D N A T).WittBlock C D (orthogonal s) H),
+      point (h.target.read (l+2)) = point (term s (finrank ℂ U) (hn.read l) z) := by
   have hrow : rows (hn.read l) = finrank ℂ (ker N) := by
     rw [← first_cols,(hn.read_columns he).first_eq]
-  have hj : JSquare (quaternionic s) C.J := JSquare.of_classical hs.square
-  have hK : Hermitian.Stable C.J (ker N) := by simpa using hn.stable_ker 1
-  obtain ⟨A,hA,ha,hi,_⟩ := hj.prescribed (Z.left_sq hs) hK (JSquare.stable_bot _) bot_le (by omega)
   have hd := Z.dim_free hn ha hi
   rw [← hrow] at hd
   obtain ⟨hok,hm⟩ := hp.corner_size hz hk
@@ -140,7 +146,7 @@ theorem large (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
   have hrep : (assemble C D N A T).Representative C D (orthogonal s) :=
     ⟨hc,hs.sign,Z.images hn.skew ha,.inl ⟨hi,hx,hr⟩⟩
   have h := Z.realize hn hA hT hrep
-  refine ⟨A,T,h,h.read_of_indices hs he hp.positive hz ⟨?_,fun h' ↦ (h' hk).elim⟩⟩
+  refine ⟨T,h,h.read_of_indices hs he hp.positive hz ⟨?_,fun h' ↦ (h' hk).elim⟩⟩
   intro _ _
   have hd' : Y.d = -C.d := by
     have h₁ := hy.dot
@@ -149,6 +155,17 @@ theorem large (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
     rw [pow_zero,mul_one] at h₂
     rw [h₁,h₂]; cases oddFree s <;> simp
   exact (RowModel.signature hok) ▸ h.corner_lower Z hd' hf ht hb
+
+theorem large_in (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
+    (hp : Permitted s (finrank ℂ U) (hn.read l)) {z : Signs}
+    (hz : z ∈ choices s (finrank ℂ U) (hn.read l)) (hk : rows (hn.read l) ≤ finrank ℂ U)
+    {L : Submodule ℂ V} (hL : Slice C N L) :
+    RealizesIn C D H N s l L (point (term s (finrank ℂ U) (hn.read l) z)) := by
+  have hrow : rows (hn.read l) = finrank ℂ (ker N) := by
+    rw [← first_cols,(hn.read_columns he).first_eq]
+  obtain ⟨A,hA,ha,hi,hL',_⟩ := Z.choose_map hs hn hL (JSquare.stable_bot _) bot_le (by omega)
+  obtain ⟨T,h,ht⟩ := Z.large_with hs hn he hp hz hk hA ha hi
+  exact ⟨A,T,h,hL',ht⟩
 
 end WittData
 end Parabolic

@@ -90,14 +90,12 @@ variable {U W : Type*} [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module 
 
 include Z
 
-theorem small (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
+theorem small_in (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
     (hp : Permitted s (finrank ℂ U) (hn.read l)) (hz : z ∈ choices s (finrank ℂ U) (hn.read l))
-    (hk : ¬ rows (hn.read l) ≤ finrank ℂ U) :
-    Realizes C D H N s l (point (term s (finrank ℂ U) (hn.read l) z)) := by
+    (hk : ¬ rows (hn.read l) ≤ finrank ℂ U) {L : Submodule ℂ V} (hL : Slice C N L) :
+    RealizesIn C D H N s l L (point (term s (finrank ℂ U) (hn.read l) z)) := by
   obtain ⟨F,hf,hF,hd,hreg,hm,hsg⟩ := hn.choose_residual hs he hp hz hk
-  have hj : JSquare (quaternionic s) C.J := JSquare.of_classical hs.square
-  have hK : Stable C.J (ker N) := by simpa using hn.stable_ker 1
-  obtain ⟨A,hA,ha,hi,honto⟩ := hj.prescribed (Z.left_sq hs) hK hF hf hm.le
+  obtain ⟨A,hA,ha,hi,hL',honto⟩ := Z.choose_map hs hn hL hF hf hm.le
   have hdis : Disjoint (ker A) (radical C.B (ker N)) := by
     apply Submodule.disjoint_def.mpr
     intro x hx hy
@@ -107,7 +105,7 @@ theorem small (hs : RowType C s 0) (hn : RealElement C N) (he : N^l = 0)
     ⟨Z.compatible hn.skew (by simp),hs.sign,Z.images hn.skew ha,
       .inr ⟨honto hm,hdis,hreg,rfl⟩⟩
   have h := Z.realize hn hA (by intro w; simp) hrep
-  refine ⟨A,0,h,h.read_of_indices hs he hp.positive hz ⟨fun h' ↦ (hk h').elim,?_⟩⟩
+  refine ⟨A,0,h,hL',h.read_of_indices hs he hp.positive hz ⟨fun h' ↦ (hk h').elim,?_⟩⟩
   intro _ ho
   exact (hsg ho) ▸ h.residual_lower
 

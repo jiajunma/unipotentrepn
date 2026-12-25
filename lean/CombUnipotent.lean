@@ -79,3 +79,4 @@ import CombUnipotent.Orbit.StableSpaces
 import CombUnipotent.Orbit.PrescribedKernel
 import CombUnipotent.Orbit.CornerConstruction
 import CombUnipotent.Orbit.ResidualConstruction
+import CombUnipotent.Orbit.MatrixInduction
