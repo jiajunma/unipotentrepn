@@ -210,3 +210,4 @@ import CombUnipotent.Orbit.StringSpace
 import CombUnipotent.Orbit.StringShift
 import CombUnipotent.Orbit.OrthogonalFamily
 import CombUnipotent.Orbit.StringFamily
+import CombUnipotent.Orbit.SignedExistence
