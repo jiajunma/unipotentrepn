@@ -138,3 +138,4 @@ import CombUnipotent.CountingProof.PieriSign
 import CombUnipotent.CountingProof.PieriParameters
 import CombUnipotent.CountingProof.PieriBranching
 import CombUnipotent.Construction.Clifford
+import CombUnipotent.Construction.OrthogonalInduction
