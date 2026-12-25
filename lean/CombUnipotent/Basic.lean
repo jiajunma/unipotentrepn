@@ -11,10 +11,12 @@ import Mathlib.Combinatorics.Young.YoungDiagram
 
 /-- Root system type γ ∈ {B⁺, B⁻, C, D, M}.
     Reference: [BMSZb] Section 2.1.
-    - B⁺, B⁻: real forms of SO(n)
+    - B⁺, B⁻: the two painting labels for odd orthogonal groups
     - C: symplectic Sp(2n)
-    - D: even orthogonal SO(2n)
-    - M: metaplectic Mp(2n), denoted C̃ in the papers -/
+    - D: even orthogonal groups
+    - M: metaplectic Mp(2n), denoted C̃ in the papers
+    The construction uses full O(p,q). The two B labels specify the
+    extra sign in the painting, independently of the row characters. -/
 inductive RootType where
   | Bplus
   | Bminus
