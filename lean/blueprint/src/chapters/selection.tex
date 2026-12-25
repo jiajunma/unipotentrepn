@@ -128,3 +128,41 @@
   $\sum_j (z_j+u_j-2t_j)$. The left painting contributes zero
   to this sum. Apply Lemma~\ref{lem:layer_weight}.
 \end{proof}
+
+\begin{lemma}[The three classes and the cut]
+  \label{lem:selected_class}
+  \lean{SignatureCounts.wordClass, SignatureCounts.class_eq, SignatureCounts.B_small, SignatureCounts.D_small, SignatureCounts.class_B, SignatureCounts.class_D}
+  \leanok
+  \uses{def:selected_tail}
+  In $B,D$ the corrected word and the original class test give
+  the same class in $\{d\},\{r,c\},\{s\}$. In $B$ assume
+  $c_1(\iota)\le c_1(\jmath)$, as holds for (8.9).
+\end{lemma}
+\begin{proof}
+  \leanok
+  The class is determined by comparing the greatest entry with
+  $s$ and $c$. In $B$ every entry is at most $s$ precisely when
+  the label is $B^-$ and the whole first column of $Q$ is at most
+  $s$. All entries are at most $c$ precisely when that column
+  contains no $d$. Neither test depends on the cut. In $D$ the
+  exceptional replacement can occur only when the cuts agree.
+  Otherwise the last entry of the column gives both comparisons.
+  The empty word and the formal $d$ give the same class.
+\end{proof}
+
+\begin{corollary}[Proposition 10.11 in type B]
+  \label{cor:all_recurrence_B}
+  \lean{DualPart.SwapB.word_eq, DualPart.pairShiftB_tail, DualPart.pairShiftB_class, DualPart.classified_perm, DualPart.byTail_B_perm, DualPart.prop_10_11_all_B, DualPart.checkRecurrence_B}
+  \leanok
+  \uses{thm:all_pairs_B, lem:selected_class, thm:bd_coefficients}
+  The corrected recurrence in $B$ gives every coefficient in all
+  three classes for every choice of primitive pairs.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The full word depends only on the label, $h_B,q_0,t_0,u_0$.
+  These five parameters are fixed by the exchanges. Restrict the
+  signature-preserving bijection to each class and apply the
+  special-shape recurrence separately to the coefficients of
+  the sum over both labels.
+\end{proof}
