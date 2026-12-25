@@ -131,3 +131,4 @@ import CombUnipotent.CountingProof.WeylLifts
 import CombUnipotent.CountingProof.Pieri
 import CombUnipotent.CountingProof.PieriWeight
 import CombUnipotent.CountingProof.CartanB
+import CombUnipotent.CountingProof.PieriBad
