@@ -167,3 +167,4 @@ import CombUnipotent.Orbit.FormGraph
 import CombUnipotent.Orbit.GradeVector
 import CombUnipotent.Orbit.GraphExtension
 import CombUnipotent.Orbit.FormClassification
+import CombUnipotent.Orbit.CompactMatch
