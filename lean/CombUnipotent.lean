@@ -68,3 +68,4 @@ import CombUnipotent.CountingProof.OrthogonalSignatures
 import CombUnipotent.MYD.BDImage
 import CombUnipotent.MYD.Singleton
 import CombUnipotent.MYD.BDQuasiInjection
+import CombUnipotent.MYD.BDQuasiImage
