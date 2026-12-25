@@ -164,3 +164,4 @@ import CombUnipotent.Orbit.IndexTransport
 import CombUnipotent.Orbit.AmbientInduction
 import CombUnipotent.CountingProof.Isotropic
 import CombUnipotent.Orbit.FormGraph
+import CombUnipotent.Orbit.GradeVector
