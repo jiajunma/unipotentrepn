@@ -17,3 +17,5 @@ import CombUnipotent.Classical.Models
 import CombUnipotent.Classical.Trace
 import CombUnipotent.Classical.HoweSwap
 import CombUnipotent.Classical.Signature
+import CombUnipotent.MYD.Chain
+import CombUnipotent.Classical.Equivariance
