@@ -170,3 +170,4 @@ import CombUnipotent.Orbit.FormClassification
 import CombUnipotent.Orbit.CompactMatch
 import CombUnipotent.Orbit.FlagConjugacy
 import CombUnipotent.Orbit.ExactDeterminant
+import CombUnipotent.Orbit.FlagDeterminant
