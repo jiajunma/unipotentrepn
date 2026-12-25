@@ -34,6 +34,31 @@ is proved by signature-preserving bijections for arbitrary primitive
 selections. The [count in Section 8.4](https://jiajunma.github.io/unipotentrepn/reader.html#cor:count_main)
 gives the combinatorial factor of Theorem 2.27 in all six types.
 The comparison with representations uses Corollary 8.7.
+
+### Counting a dual partition
+
+The [validated count](https://jiajunma.github.io/unipotentrepn/reader.html#thm:validated_count)
+accepts decreasing positive rows, the group label and an ordered signature in
+complex dimensions. In Counting the orthogonal groups are special orthogonal.
+Use `.M` for the metaplectic group. The optional final argument distinguishes the
+two nonempty very even orbits of type D* according to (8.4), with default `.I`.
+
+```lean
+import CombUnipotent.CountingProof.Count
+open BMSZ.Counting
+
+example : count? [3,2,2,1] .D (4,4) = some 4 := by decide +kernel
+example : count? [2,2] .Dstar (2,2) .II = some 0 := by decide +kernel
+example : count? [3,2,2] .Cstar (3,3) = none := by decide +kernel
+```
+
+An invalid partition or signature gives `none`. A valid input with empty
+index set gives `some 0`. The proof of `count?_spec` identifies the output
+with the size of the index set in Corollary 8.7. The [bad parity bijection](https://jiajunma.github.io/unipotentrepn/reader.html#prop:bad_gl)
+uses the common dots of Definition 2.24(1) in Definition 8.5.
+
+### Painting and associated cycles
+
 For a dual partition, use
 `DualPart.family` for the selected shapes and `DualPart.cycles` for the
 extended paintings and their cycles. The original `DualPart.computeAll`

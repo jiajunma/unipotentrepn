@@ -1,0 +1,219 @@
+\chapter{Counting from an arbitrary dual partition}
+\label{chap:mixed}
+
+The input consists of the rows of $\check{\mathcal O}$, a group
+label and the ordered signature $(p,q)$ in complex dimensions.
+Use the two factors of Lemma~\ref{lem:decompose_mixed}.
+Write $\lambda$ for $\check{\mathcal O}'_b$, $\mu=\lambda^t$,
+$n_b=|\lambda|$, and $g$ for the good rows.
+For $B,D$ the count in this chapter concerns the special
+orthogonal group of [BMSZb].
+
+\section{The two diagrams of bad parity}
+
+\begin{definition}[Counting (8.6), (8.7) and Definition 8.5]
+  \label{def:bad_dots}
+  \lean{BMSZ.Counting.Bad.half, BMSZ.Counting.Bad.left_col, BMSZ.Counting.Bad.right_col, BMSZ.Counting.Bad.Ink}
+  \lean{BMSZ.Counting.Bad.Raw, BMSZ.Counting.Bad.Common, BMSZ.Counting.Bad.Paint}
+  \leanok
+  For each column of height $h$ in $\mu$, the left and right
+  heights are $L=\lceil h/2\rceil$ and $R=\lfloor h/2\rfloor$.
+  Impose the common dot set of Definition 2.24(1) on the two
+  paintings of Definition 8.5. Besides dots the allowed letters are
+  \[
+  \begin{array}{c|cc}
+  &P&Q\\ \hline
+  B,\widetilde C&c,d&\varnothing\\
+  C,D&d&c\\
+  C^*,D^*&\varnothing&\varnothing .
+  \end{array}
+  \]
+\end{definition}
+
+\begin{lemma}[The missing condition in Definition 8.5]
+  \label{lem:bad_dots_test}
+  \lean{BMSZ.Counting.Bad.Example.encode, BMSZ.Counting.Bad.Example.decode, BMSZ.Counting.Bad.Example.one_box}
+  \leanok
+  \uses{def:bad_dots}
+  For $B$ with bad rows $(1,1)$ the three printed requirements
+  alone give three paintings. With the common dot set the count is
+  two, equal to the general linear count.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The single left box admits $\bullet,c,d$. The right diagram
+  is empty, so the common dot set excludes exactly $\bullet$.
+  The general linear column of height one must have an even number
+  of dots, hence has letter $c$ or $d$.
+\end{proof}
+
+\begin{lemma}[Inverting the final strip]
+  \label{lem:bad_pair}
+  \lean{BMSZ.Counting.Bad.Levels, BMSZ.Counting.Bad.inkEquiv, BMSZ.Counting.Bad.common_iff}
+  \lean{BMSZ.Counting.Bad.Keep, BMSZ.Counting.Bad.keep, BMSZ.Counting.Bad.restore, BMSZ.Counting.Bad.keepEquiv}
+  \leanok
+  \uses{def:bad_dots, lem:layer_table}
+  Put $u$ equal to the left height after removing $d$.
+  The heights $v=u+R$ determine a subdiagram of $\mu$ obtained by
+  deleting at most one box per column. They determine both paintings
+  uniquely. Every such subdiagram occurs for the four ordinary types.
+  In the quaternionic types the only possibility is $\mu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $z$ be the common height of the dots.
+  For odd $h$ the right column consists of dots, hence $z=R$.
+  For even $h$ the left column has no $c$, hence $z=u$.
+  In both cases $h-1\le v\le h$ and $z=\lfloor v/2\rfloor$.
+  Conversely take $u=\lfloor(v+e)/2\rfloor$ where $e=1$
+  for $B,\widetilde C$ and $e=0$ otherwise. Since $e$ is fixed
+  throughout the diagram, both $u$ and $z$ decrease weakly across
+  columns. The layer differences are at most one and use only the
+  allowed colours. These formulas also recover the zero columns.
+\end{proof}
+
+\begin{proposition}[Counting Lemma 9.2]
+  \label{prop:bad_gl}
+  \lean{BMSZ.Counting.Bad.stripEquiv, BMSZ.Counting.Bad.realEquiv, BMSZ.Counting.Bad.bottom_iff, BMSZ.Counting.Bad.quatEquiv}
+  \lean{BMSZ.Counting.Bad.glEquiv, BMSZ.Counting.Bad.lemma_9_2, BMSZ.Counting.glProduct_eq}
+  \leanok
+  \uses{lem:bad_pair, prop:a_gl}
+  The bad paintings are in bijection with the general linear
+  paintings on $\mu$. Write $b(\lambda)$ for their number. It is
+  $\prod_{j\ge1}(1+m_j(\lambda))$ in the ordinary cases and one
+  in the two quaternionic cases.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the inverse of the type $A$ strip correspondence to $v$.
+  Since $h=L+R$, the inequality $v<h$ is equivalent to $u<L$.
+  This is precisely the equality of the bottom $d$ tests in Lemma 9.2.
+  In a quaternionic case the bad rows are even and both paintings
+  by dots are forced. Terms with $m_j=0$ contribute a factor of one.
+\end{proof}
+
+\section{Relevance and reduction}
+
+\begin{proposition}[The rank calculation of Counting Proposition 2.19]
+  \label{prop:residual_form}
+  \lean{BMSZ.Counting.Form, BMSZ.Counting.branch, BMSZ.Counting.branch_change, BMSZ.Counting.Relevant}
+  \lean{BMSZ.Counting.nb_even, BMSZ.Counting.prop_2_19, BMSZ.Counting.exceptional_iff, BMSZ.Counting.unique_relevant}
+  \lean{BMSZ.Counting.reduced_form, BMSZ.Counting.residual_iff, BMSZ.Counting.residual_model}
+  \leanok
+  \uses{thm:levi_induction, cor:very_even}
+  The rank test is $p,q\ge n_b$, automatic in $C,\widetilde C,D^*$.
+  When it holds the residual signature is uniquely
+  $z_g=(p-n_b,q-n_b)$. It is realized by a classical space of the
+  required type and dimension. For nonempty very even $D^*$ only the
+  branch I of (8.4) passes the orientation test.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The total dimension drops by $2n_b$. For $p=q$ this implies the
+  rank bound. The quaternionic bad rows are even, so subtraction
+  preserves both even indices of $C^*$. Apply the standard form models
+  to $z_g$. The exceptional diagram has $g=\varnothing$ and positive
+  size. In that case the comparison of the parity of the number of
+  negative coordinates with $n_b/2$ chooses the branch. The
+  identification of the orientation of the parabolic with branch I
+  is a geometric input. The row list alone contains no such label.
+\end{proof}
+
+\begin{theorem}[Counting Theorems 2.20 and 2.27, finite indices]
+  \label{thm:mixed_indices}
+  \lean{DualPart.card_fixed_family, DualPart.card_fixed_special, BMSZ.Counting.FamilyAt, BMSZ.Counting.SpecialAt}
+  \lean{BMSZ.Counting.card_special, BMSZ.Counting.card_family, BMSZ.Counting.thm_2_27}
+  \lean{BMSZ.Counting.Coherent, BMSZ.Counting.Levi, BMSZ.Counting.leviEquiv, BMSZ.Counting.mixedCount}
+  \lean{BMSZ.Counting.mixedCount_eq, BMSZ.Counting.mixed_formula, BMSZ.Counting.good_only, BMSZ.Counting.quaternionic_count, BMSZ.Counting.balanced_count}
+  \leanok
+  \uses{prop:bad_gl, prop:residual_form, cor:count_main, cor:qreal}
+  On a relevant input the index set of Corollary 8.7 is in
+  bijection with the product for the two Levi factors. Its size is
+  \[
+     b(\lambda)\,a(g)\,\#\mathrm{PBP}_{G_g}(g),
+     \qquad
+     a(g)=
+       \begin{cases}
+         1& C^*,D^*,\\
+         2^{\#\mathrm{PP}_\star(g)}& B,C,D,\widetilde C .
+       \end{cases}
+  \]
+  The size is zero on an irrelevant input. For $B$ the good count
+  includes both labels at the specified ordered signature.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:bad_gl} to the first factor.
+  On the second factor the bijections of Proposition 10.2 preserve
+  the signature, and only the empty selection survives for the
+  quaternionic types by Proposition 10.1. For good parity the bad
+  factor is the singleton on the empty diagram.
+\end{proof}
+
+\begin{corollary}[Counting (9.1), (9.3) and (9.6)]
+  \label{cor:mixed_induction}
+  \lean{BMSZ.Counting.prop_9_1, BMSZ.Counting.prop_9_3, BMSZ.Counting.thm_2_20_empty, BMSZ.Counting.thm_2_20}
+  \leanok
+  \uses{thm:mixed_indices}
+  Assume the representation counts for the two factors, the
+  multiplicity identity of Corollary 8.7 for the target, injectivity
+  in (9.1) and (9.3), and the commutative diagram (9.5).
+  The indicated induction map (9.6) is bijective. When there is
+  no relevant parabolic the target is empty.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The upper bound for the bad factor and Lemma 9.2 turn its injection
+  into a bijection. The commutative diagram gives injectivity of
+  (9.6), and the two finite cardinalities agree by
+  Theorem~\ref{thm:mixed_indices}. In the remaining case the
+  multiplicity identity gives cardinality zero.
+\end{proof}
+
+\section{A count without enumerating paintings}
+
+\begin{lemma}[The ordered signature from one exponent]
+  \label{lem:dense_signatures}
+  \lean{SignatureCounts.Dense.Represents, SignatureCounts.Dense.Represents.at_signature, SignatureCounts.Dense.Represents.mul}
+  \lean{SignatureCounts.Dense.advance_spec, SignatureCounts.Dense.compute_spec, BMSZ.Counting.bdCount_eq, BMSZ.Counting.cmCount_eq}
+  \lean{Quaternionic.splitSign_eq, Quaternionic.countC_eq, Quaternionic.countD_eq, Quaternionic.dense_entry, Quaternionic.sign_degree, Quaternionic.countC_dense}
+  \leanok
+  \uses{thm:all_recurrences, thm:qseries}
+  Each coefficient can be computed using a list indexed by the
+  first signature coordinate only, with zero outside its range.
+\end{lemma}
+\begin{proof}
+  \leanok
+  All terms have the prescribed total degree. Thus a test on the
+  first exponent and the total degree recovers both exponents.
+  For $B,D$ store one list for each tail class. For a tail monomial
+  with first exponent $i$, shift the corresponding inner list by
+  $r_2-1+i$ places, then sum these lists. In the equal-row branch
+  the inner $d$ and $\{c,r\}$ terms have different allowed tails.
+  For $C,\widetilde C$ the signature is balanced, so evaluation at
+  $(1,1)$ suffices after checking it. For $C^*$ sum the shifts
+  $2a_j+2i$ over $0\le i\le b_j-a_j$ for one column at a time.
+  An empty range gives zero. The $D^*$ signature is fixed and its
+  coefficient is the product of the numbers of cuts.
+\end{proof}
+
+\begin{theorem}[Certified input and count]
+  \label{thm:validated_count}
+  \lean{BMSZ.Counting.factor_eq, BMSZ.Counting.recursiveSpecial_eq, BMSZ.Counting.count, BMSZ.Counting.count_eq, BMSZ.Counting.count_spec}
+  \lean{BMSZ.Counting.count?, BMSZ.Counting.count?_spec, BMSZ.Counting.example_B, BMSZ.Counting.example_CD, BMSZ.Counting.example_Cstar, BMSZ.Counting.example_Dstar, BMSZ.Counting.invalid}
+  \leanok
+  \uses{thm:mixed_indices, lem:dense_signatures}
+  The program \texttt{BMSZ.Counting.count?} returns a number exactly
+  for a dual orbit with a compatible real form. The number is the
+  cardinality of the indices in Corollary 8.7. For example,
+  the $D$ rows $(3,2,2,1)$ at $(4,4)$ give four. The $D^*$ rows
+  $(2,2)$ at $(2,2)$ give one on branch I and zero on branch II.
+\end{theorem}
+\begin{proof}
+  \leanok
+  It suffices to test the multiplicity condition on lengths present
+  in the input. The good list is ordered and positive, so reading
+  primitive pairs from it directly agrees with normalization.
+  Use Lemma~\ref{lem:dense_signatures} for the second factor, and
+  Proposition~\ref{prop:bad_gl} for the first.
+\end{proof}
