@@ -59,14 +59,15 @@ footer{margin-top:4rem;padding:1rem 0;border-top:1px solid var(--rule)}
 <a href="#chap:levi"><b>20</b>General linear factors and mixed parity</a>
 <a href="#chap:tail"><b>21</b>First columns and the tail in Section 11.2</a>
 <a href="#chap:signature_counts"><b>22</b>Counting at a fixed signature</a>
-<a href="#chap:11_5"><b>23</b>The two-step formula and the first pair</a>
-<a href="#chap:11_main"><b>24</b>Section 11. Truncations, injectivity and the bijection problem</a>
-<a href="#chap:algorithm_tail"><b>25</b>Orthogonal inputs, tails and double descent</a>
-<a href="#chap:step_data"><b>26</b>Numerical data from two checked descents</a>
-<a href="#chap:nonvanishing"><b>27</b>Nonvanishing on extended paintings</a>
-<a href="#chap:recovery"><b>28</b>Recovering data from a cycle</a>
-<a href="#chap:quasi"><b>29</b>Quasi-distinguished orbits and fixed real forms</a>
-<a href="#chap:status"><b>30</b>Scope of the formal results</a>
+<a href="#chap:selection"><b>23</b>Changing the primitive selection</a>
+<a href="#chap:11_5"><b>24</b>The two-step formula and the first pair</a>
+<a href="#chap:11_main"><b>25</b>Section 11. Truncations, injectivity and the bijection problem</a>
+<a href="#chap:algorithm_tail"><b>26</b>Orthogonal inputs, tails and double descent</a>
+<a href="#chap:step_data"><b>27</b>Numerical data from two checked descents</a>
+<a href="#chap:nonvanishing"><b>28</b>Nonvanishing on extended paintings</a>
+<a href="#chap:recovery"><b>29</b>Recovering data from a cycle</a>
+<a href="#chap:quasi"><b>30</b>Quasi-distinguished orbits and fixed real forms</a>
+<a href="#chap:status"><b>31</b>Scope of the formal results</a>
 
 <a href="blueprint.pdf">Download the full PDF</a>
 <a href="https://github.com/jiajunma/unipotentrepn/blob/main/papers/BMSZ_combinatorial_corrections.md">Corrections to the papers</a>
@@ -75,7 +76,7 @@ footer{margin-top:4rem;padding:1rem 0;border-top:1px solid var(--rule)}
 <small>Barbasch · Ma · Sun · Zhu &nbsp; / &nbsp; Lean 4</small>
 <h1>Associated cycles of special unipotent representations</h1>
 <p>A blueprint for classical groups, painted bipartitions and marked diagrams.</p>
-<p class="metadata">346 statements. Use a tag to link to a result. Expand Lean for the formal declarations or Proof for the argument. The final chapter records the remaining hypotheses.</p>
+<p class="metadata">349 statements. Use a tag to link to a result. Expand Lean for the formal declarations or Proof for the argument. The final chapter records the remaining hypotheses.</p>
 <h2 id="chap:intro"><small>Chapter 1</small>Introduction</h2>
 <div class="text">We follow two papers of Barbasch, Ma, Sun and Zhu. We write [BMSZb]
 for the counting and reduction paper, using the repository's v4,
@@ -766,7 +767,7 @@ Use natural-number subtraction and integer division. In particular
 <article id="lem:weyl_columns"><header><a class="tag" href="#lem:weyl_columns">lem:weyl_columns</a><strong>Lemma 56</strong> Correctness of the column formulas</header><div>The column lengths of the two constructed Young diagrams agree
 with the table at every index, including indices beyond the last
 nonzero column. Changing a selection affects only the corresponding
-pairs of columns.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/pair_shift.tex#L76">TeX</a> · Uses <a class="tag" href="#def:weyl_columns">def:weyl_columns</a> · Used in <a class="tag" href="#lem:weyl_empty">lem:weyl_empty</a> <a class="tag" href="#lem:weyl_descent">lem:weyl_descent</a> <a class="tag" href="#lem:weyl_signature">lem:weyl_signature</a> <a class="tag" href="#prop:pair_shift_first">prop:pair_shift_first</a> <a class="tag" href="#thm:all_pairs_M">thm:all_pairs_M</a> <a class="tag" href="#lem:qinput">lem:qinput</a> <a class="tag" href="#lem:algorithm_tail">lem:algorithm_tail</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L213">DualPart.paired_getD</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L254">DualPart.shapes_colLens</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L400">DualPart.shapes_pair</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L406">DualPart.shapes_first_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L413">DualPart.shapes_first_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/PairShift.lean#L26">DualPart.shapes_pair_congr</a></div></details></article>
+pairs of columns.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/pair_shift.tex#L76">TeX</a> · Uses <a class="tag" href="#def:weyl_columns">def:weyl_columns</a> · Used in <a class="tag" href="#lem:weyl_empty">lem:weyl_empty</a> <a class="tag" href="#lem:weyl_descent">lem:weyl_descent</a> <a class="tag" href="#lem:weyl_signature">lem:weyl_signature</a> <a class="tag" href="#prop:pair_shift_first">prop:pair_shift_first</a> <a class="tag" href="#thm:all_pairs_M">thm:all_pairs_M</a> <a class="tag" href="#lem:qinput">lem:qinput</a> <a class="tag" href="#def:selected_tail">def:selected_tail</a> <a class="tag" href="#lem:algorithm_tail">lem:algorithm_tail</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L213">DualPart.paired_getD</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L254">DualPart.shapes_colLens</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L400">DualPart.shapes_pair</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L406">DualPart.shapes_first_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Primitive.lean#L413">DualPart.shapes_first_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/PairShift.lean#L26">DualPart.shapes_pair_congr</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Processing a pair consumes two rows and decreases the remaining
 pair indices by one. This proves the formula for the raw list by
 induction on \(k\). Each row in an earlier pair is at least as long
@@ -967,7 +968,7 @@ These are tests on the original paints. On the special D shapes,
 <article id="lem:d_interval"><header><a class="tag" href="#lem:d_interval">lem:d_interval</a><strong>Lemma 71</strong> The interval in Definition 3.14</header><div>The new \(D\) condition is the printed endpoint condition together
 with absence of \(c\) in the first column below row \(b-1\).
 Without a selected \((2,3)\) branch, the resulting left paint
-agrees everywhere with the rule in [BMSZb, \S10.4(a)].</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/descent.tex#L164">TeX</a> · Uses <a class="tag" href="#def:special_descent">def:special_descent</a> · Used in <a class="tag" href="#prop:d_endpoint">prop:d_endpoint</a> <a class="tag" href="#lem:tail_counts">lem:tail_counts</a> <a class="tag" href="#lem:undo_D">lem:undo_D</a></div><details><summary>Lean · 4</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L15">PBP.endpointD</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L25">PBP.correctD_iff</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L44">PBP.correctD_interval</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L66">PBP.nextPaintP_D_eq_full</a></div></details></article>
+agrees everywhere with the rule in [BMSZb, \S10.4(a)].</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/descent.tex#L164">TeX</a> · Uses <a class="tag" href="#def:special_descent">def:special_descent</a> · Used in <a class="tag" href="#prop:d_endpoint">prop:d_endpoint</a> <a class="tag" href="#def:selected_tail">def:selected_tail</a> <a class="tag" href="#lem:tail_counts">lem:tail_counts</a> <a class="tag" href="#lem:undo_D">lem:undo_D</a></div><details><summary>Lean · 4</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L15">PBP.endpointD</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L25">PBP.correctD_iff</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L44">PBP.correctD_interval</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L66">PBP.nextPaintP_D_eq_full</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The leading \(r\) forces each subsequent letter to be \(r,c\) or \(d\).
 Conversely, in the interval test the first letter is at most the
 adjacent \(c\) and hence is \(r\). Both rules now change just the same cell. &#x25A1;</details>
@@ -2837,7 +2838,7 @@ On the special shapes, \(m=b+1\) is the test
 </ul>
 The bottom symbol \(x_\tau\) of (11.5) is the maximum of \(U_t\) in layer
 order. Lean returns no symbol for an empty list. The signature is
-\((p_t,q_t)=\sum_{\sigma\in U_t}w(\sigma)\), counting multiplicities.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/tail.tex#L64">TeX</a> · Uses <a class="tag" href="#def:tailLen">def:tailLen</a> <a class="tag" href="#def:tailContrib">def:tailContrib</a> · Used in <a class="tag" href="#prop:d_endpoint">prop:d_endpoint</a> <a class="tag" href="#lem:paperTailSignature">lem:paperTailSignature</a> <a class="tag" href="#lem:paperTailVanishing">lem:paperTailVanishing</a> <a class="tag" href="#lem:tailSignFull">lem:tailSignFull</a> <a class="tag" href="#lem:paperTailExamples">lem:paperTailExamples</a> <a class="tag" href="#def:paperGammaTau">def:paperGammaTau</a> <a class="tag" href="#def:sc_classes">def:sc_classes</a> <a class="tag" href="#lem:tail_counts">lem:tail_counts</a></div><details><summary>Lean · 4</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L17">PBP.tailExtraB</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L32">PBP.paperTailSymbols</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L39">PBP.paperTailSymbol</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L43">PBP.paperTailSignature</a></div></details></article>
+\((p_t,q_t)=\sum_{\sigma\in U_t}w(\sigma)\), counting multiplicities.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/tail.tex#L64">TeX</a> · Uses <a class="tag" href="#def:tailLen">def:tailLen</a> <a class="tag" href="#def:tailContrib">def:tailContrib</a> · Used in <a class="tag" href="#prop:d_endpoint">prop:d_endpoint</a> <a class="tag" href="#lem:paperTailSignature">lem:paperTailSignature</a> <a class="tag" href="#lem:paperTailVanishing">lem:paperTailVanishing</a> <a class="tag" href="#lem:tailSignFull">lem:tailSignFull</a> <a class="tag" href="#lem:paperTailExamples">lem:paperTailExamples</a> <a class="tag" href="#def:paperGammaTau">def:paperGammaTau</a> <a class="tag" href="#def:sc_classes">def:sc_classes</a> <a class="tag" href="#def:selected_tail">def:selected_tail</a> <a class="tag" href="#lem:tail_counts">lem:tail_counts</a></div><details><summary>Lean · 4</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L17">PBP.tailExtraB</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L32">PBP.paperTailSymbols</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L39">PBP.paperTailSymbol</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L43">PBP.paperTailSignature</a></div></details></article>
 <article id="prop:d_endpoint"><header><a class="tag" href="#prop:d_endpoint">prop:d_endpoint</a><strong>Proposition 239</strong> A collision for the endpoint rule</header><div>For \(\check{\mathcal O}=(5,1,1,1)\), the endpoint condition in the
 printed Definition 3.14 makes (3.14) noninjective. The same condition
 in the two printed tail rules can produce an illegal column.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/tail.tex#L88">TeX</a> · Uses <a class="tag" href="#lem:d_interval">lem:d_interval</a> <a class="tag" href="#def:paperTail">def:paperTail</a></div><details><summary>Lean · 3</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L80">PBP.endpointTail</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L84">PBP.EndpointDescent</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DException.lean#L157">DualPart.endpointD_collision</a></div></details></article>
@@ -3100,7 +3101,32 @@ selection and each computed class agree at all signatures. &#x25A1;</details>
 <div class="text">Theorem <a class="tag" href="#thm:bd_coefficients">thm:bd_coefficients</a> proves the equality of every
 coefficient for special shapes. It uses the corrected descents to
 identify the pairs responsible for each occurrence of a monomial.</div>
-<h2 id="chap:11_5"><small>Chapter 23</small>The two-step formula and the first pair</h2>
+<h2 id="chap:selection"><small>Chapter 23</small>Changing the primitive selection</h2>
+<h3>The tail at a selected pair</h3>
+<article id="def:selected_tail"><header><a class="tag" href="#def:selected_tail">def:selected_tail</a><strong>Definition 266</strong> Tail for (10.7)</header><div>Put \(h_B=\max(c_1(\iota),c_2(\jmath))\) and
+\(h_D=\max(c_1(\jmath),c_2(\iota)-1)\). In \(B\) use the entries
+of column one of \(Q\) below row \(h_B\), with the additional
+symbol read at the boundary \(h_B\). In \(D\) use the entries of
+column one of \(P\) below row \(h_D\), with the interval rule of
+Lemma <a class="tag" href="#lem:d_interval">lem:d_interval</a>. For the empty \(D\) input take the
+formal single symbol \(d\) as in [BMSZb, Section 10.5].</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/selection.tex#L6">TeX</a> · Uses <a class="tag" href="#def:paperTail">def:paperTail</a> <a class="tag" href="#lem:d_interval">lem:d_interval</a> <a class="tag" href="#lem:weyl_columns">lem:weyl_columns</a> · Used in <a class="tag" href="#lem:selected_length">lem:selected_length</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L13">PBP.cutB</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L14">PBP.cutD</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L16">PBP.extraBAt</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L22">PBP.slice</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L26">PBP.selectedTail</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L52">DualPart.tailSizeBD</a></div></details></article>
+<article id="lem:selected_length"><header><a class="tag" href="#lem:selected_length">lem:selected_length</a><strong>Lemma 267</strong> Length of the tail</header><div>For good parity and every selection the tail has length
+\(k=\lfloor(r_1-r_2)/2\rfloor+1\). On the special nonempty
+shapes the rule agrees with Definition <a class="tag" href="#def:paperTail">def:paperTail</a>.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/selection.tex#L20">TeX</a> · Uses <a class="tag" href="#def:selected_tail">def:selected_tail</a> · Used in <a class="tag" href="#lem:selected_witness">lem:selected_witness</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L109">DualPart.cutB_eq</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L118">DualPart.cutD_eq</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L126">DualPart.selectedTail_length_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L139">DualPart.selectedTail_length_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L35">PBP.selectedTail_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L41">PBP.selectedTail_D</a></div></details></article>
+<details class="proof"><summary>Proof</summary>Formula (8.9) gives \(h_B=r_2/2\) and
+\(h_D=\max(0,(r_2-1)/2)\). The two slots are exchanged if
+\((2,3)\) is selected. Taking the larger height after accounting
+for the shift by one in \(D\) removes this dependence. Subtract
+the height from the first column and add one in \(B\). &#x25A1;</details>
+<article id="lem:selected_witness"><header><a class="tag" href="#lem:selected_witness">lem:selected_witness</a><strong>Lemma 268</strong> Failure of the printed cut</header><div>In \(B^+\) take \((2,2)\) and the single row \(sr\) in \(Q\).
+In \(D\) take \((3,3,1,1)\) and two rows \(sr\) in \(P\).
+In each case select \((2,3)\). The printed cut gives two
+symbols although \(k=1\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/selection.tex#L38">TeX</a> · Uses <a class="tag" href="#lem:selected_length">lem:selected_length</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L66">DualPart.CutExample.selected_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/SelectedTail.lean#L78">DualPart.CutExample.selected_D</a></div></details></article>
+<details class="proof"><summary>Proof</summary>The first painting gives \(c,s\) at the printed cut and \(c\)
+at the corrected cut. The second gives \(s,s\) and \(s\) respectively.
+The finite checks include the allowed symbols, layers, matching
+dots and uniqueness in rows and columns. &#x25A1;</details>
+<h2 id="chap:11_5"><small>Chapter 24</small>The two-step formula and the first pair</h2>
 <div class="text">We compute the two successive lifts of a single summand in
 [BMSZ, Lemma 11.5]. The calculation uses the corrected tail of
 the outer painting. We state the signature and shape identities
@@ -3129,12 +3155,12 @@ Here \(\mathcal O\) is the Barbasch--Vogan dual. In particular,
 To determine the new pairs one also needs the shape identity
 \(2n=c+u+v\).</div>
 <h3>The correction to (11.10)</h3>
-<article id="def:gammaTau"><header><a class="tag" href="#def:gammaTau">def:gammaTau</a><strong>Definition 266</strong> Combined exponent</header><div>In the corrected convention put
+<article id="def:gammaTau"><header><a class="tag" href="#def:gammaTau">def:gammaTau</a><strong>Definition 269</strong> Combined exponent</header><div>In the corrected convention put
 \(\gamma_\tau=(p_t-q_t)/2\) for both \(B\) and \(D\).
 Here the tail includes the boundary symbol for \(B\) and the exceptional
 replacement for \(D\) in Definition <a class="tag" href="#def:paperTail">def:paperTail</a>.
 Lemma <a class="tag" href="#lem:paperGammaTau">lem:paperGammaTau</a> gives the change from the raw column sum.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L36">TeX</a> · Uses <a class="tag" href="#def:paperGammaTau">def:paperGammaTau</a> · Used in <a class="tag" href="#lem:gammaTau_B">lem:gammaTau_B</a> <a class="tag" href="#def:two_step_data">def:two_step_data</a></div><details><summary>Lean · 1</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCorrection.lean#L47">PBP.paperGammaTau</a></div></details></article>
-<article id="lem:gammaTau_B"><header><a class="tag" href="#lem:gammaTau_B">lem:gammaTau_B</a><strong>Lemma 267</strong> Combination of the two B-type twists</header><div>Assume \(u+v\) odd and \(p-q=u-v+p_t-q_t\). Then on the
+<article id="lem:gammaTau_B"><header><a class="tag" href="#lem:gammaTau_B">lem:gammaTau_B</a><strong>Lemma 270</strong> Combination of the two B-type twists</header><div>Assume \(u+v\) odd and \(p-q=u-v+p_t-q_t\). Then on the
 intermediate diagram
 \[
 T^{(p-q+1)/2}T^{(u-v+1)/2}=T^{(p_t-q_t)/2}.
@@ -3148,7 +3174,7 @@ the printed B case of (11.10). &#x25A1;</details>
 \((p-q)/2+(u-v)/2=(p_t-q_t)/2+u-v\) and \(u-v\) is even.
 The D case is unchanged. In a split lift these computations use
 the signature of \(\tau''\) before either truncation.</div>
-<article id="def:two_step_data"><header><a class="tag" href="#def:two_step_data">def:two_step_data</a><strong>Definition 268</strong> Data for the two lifts</header><div>Fix an outer painting \(\tau\) of type \(B^\pm\) or \(D\) and a diagram
+<article id="def:two_step_data"><header><a class="tag" href="#def:two_step_data">def:two_step_data</a><strong>Definition 271</strong> Data for the two lifts</header><div>Fix an outer painting \(\tau\) of type \(B^\pm\) or \(D\) and a diagram
 \(E\) with \(\mathrm{Sign}(E)=(u,v)\) and \(F(E)=(\alpha,\beta)\). Assume
 \(u+v\) odd in type \(B\) and even in type \(D\), together with
 \[
@@ -3160,7 +3186,7 @@ lift to \((n,n)\), lifting each resulting diagram to \((p,q)\) and
 concatenating the outputs in order. In a list of contributions
 write \(\widehat A_{a,b}E=[A_{a,b}E]\) for \(a,b\geq0\) and
 \(\widehat A_{a,b}E=[\,]\) otherwise.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L73">TeX</a> · Uses <a class="tag" href="#def:gammaTau">def:gammaTau</a> <a class="tag" href="#def:thetaLift">def:thetaLift</a> · Used in <a class="tag" href="#lem:two_step_terms">lem:two_step_terms</a> <a class="tag" href="#thm:step_data">thm:step_data</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L31">ILS.TwoStepData</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L39">ILS.TwoStepData.of_offset</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L48">ILS.TwoStepData.difference</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L18">ILS.checkedAugment</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L21">ILS.checkedAugment_of_neg</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L25">ILS.checkedAugment_of_nonneg</a></div></details></article>
-<article id="lem:two_step_terms"><header><a class="tag" href="#lem:two_step_terms">lem:two_step_terms</a><strong>Lemma 269</strong> The two powers of \(T\) on each summand</header><div>For each untwisted inner term \(H\in U_n(E)\), write
+<article id="lem:two_step_terms"><header><a class="tag" href="#lem:two_step_terms">lem:two_step_terms</a><strong>Lemma 272</strong> The two powers of \(T\) on each summand</header><div>For each untwisted inner term \(H\in U_n(E)\), write
 \(\mathrm{Sign}(H)=(s,t)\), \(F(H)=(a,b)\). Its contribution to
 \(\Theta^{(2)}E\) is
 \[
@@ -3173,7 +3199,7 @@ equations of Definition <a class="tag" href="#def:two_step_data">def:two_step_da
 parity calculation of Lemma <a class="tag" href="#lem:gammaTau_B">lem:gammaTau_B</a> in the appropriate
 type. This holds separately for each element of the list. &#x25A1;</details>
 <h3>The standard inner lift</h3>
-<article id="lem:11_5_D_ILS"><header><a class="tag" href="#lem:11_5_D_ILS">lem:11_5_D_ILS</a><strong>Lemma 270</strong> Augmentation parameters for Lemma 11.5(a)</header><div>Suppose \(\mathrm{Sign}(E)=(u,v)\) and \(F(E)=(u-m,v-m)\) for some \(m\).
+<article id="lem:11_5_D_ILS"><header><a class="tag" href="#lem:11_5_D_ILS">lem:11_5_D_ILS</a><strong>Lemma 273</strong> Augmentation parameters for Lemma 11.5(a)</header><div>Suppose \(\mathrm{Sign}(E)=(u,v)\) and \(F(E)=(u-m,v-m)\) for some \(m\).
 Set \(n_0=n-u-v+m\) and assume \(n_0\geq0\). For any integer \(j\)
 put \(G=T^j A_{n_0,n_0}E\). The outer augmentation parameters are
 \[
@@ -3188,10 +3214,10 @@ The augmentation formulas and twist invariance give
 \]
 Subtract \(\mathrm{Sign}(G)\) and the <em>swapped</em> first column of \(G\)
 from \((p,q)\). This gives the displayed pair. &#x25A1;</details>
-<article id="lem:11_5_shape"><header><a class="tag" href="#lem:11_5_shape">lem:11_5_shape</a><strong>Lemma 271</strong> Using the shape and signature identities</header><div>If \(p=c+u+p_t\), \(q=c+v+q_t\) and \(2n=c+u+v\), then
+<article id="lem:11_5_shape"><header><a class="tag" href="#lem:11_5_shape">lem:11_5_shape</a><strong>Lemma 274</strong> Using the shape and signature identities</header><div>If \(p=c+u+p_t\), \(q=c+v+q_t\) and \(2n=c+u+v\), then
 \(p-2n+v=p_t\) and \(q-2n+u=q_t\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L141">TeX</a> · Uses <a class="tag" href="#lem:11_5_D_ILS">lem:11_5_D_ILS</a> · Used in <a class="tag" href="#thm:two_step_standard">thm:two_step_standard</a> <a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a> <a class="tag" href="#cor:11_6_pbp">cor:11_6_pbp</a></div><details><summary>Lean · 3</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L3301">ILS.lemma_11_5_D_shape_identity_bridge</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L3322">ILS.lemma_11_5_D_via_shape_identity</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L3346">prop_11_5_D_shape</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Substituting \(2n-c=u+v\) cancels the two old signature components. &#x25A1;</details>
-<article id="thm:two_step_standard"><header><a class="tag" href="#thm:two_step_standard">thm:two_step_standard</a><strong>Theorem 272</strong> Pointwise form of (11.11)</header><div>Assume Definition <a class="tag" href="#def:two_step_data">def:two_step_data</a> and
+<article id="thm:two_step_standard"><header><a class="tag" href="#thm:two_step_standard">thm:two_step_standard</a><strong>Theorem 275</strong> Pointwise form of (11.11)</header><div>Assume Definition <a class="tag" href="#def:two_step_data">def:two_step_data</a> and
 \(n-u-\beta=n-v-\alpha=n_0\geq0\).
 Let \(\widetilde E=\rho_{e,e}E\), where \(e=\varepsilon_{\wp'}\).
 Before the final orthogonal twist, the two lifts give exactly
@@ -3226,19 +3252,19 @@ Write \(a,b\) for the heights of the first columns of \(P,Q\), respectively,
 and \((t_1,t_2)\) for the raw D-type excess signature before the exceptional replacement.
 These heights are counts in the bipartition. We keep them separate
 from the columns of \(\mathcal O\).</div>
-<article id="lem:fact1_sig_sum"><header><a class="tag" href="#lem:fact1_sig_sum">lem:fact1_sig_sum</a><strong>Lemma 273</strong> Total signature</header><div>For a D-type painting, \(p+q=2N\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L202">TeX</a> · Uses <a class="tag" href="#def:signature_pbp">def:signature_pbp</a> <a class="tag" href="#def:cardCells">def:cardCells</a> · Used in <a class="tag" href="#lem:fact2_descent">lem:fact2_descent</a> <a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L75">PBP.signature_sum_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L46">PaintedYoungDiagram.card_eq_sum_countSym</a></div></details></article>
+<article id="lem:fact1_sig_sum"><header><a class="tag" href="#lem:fact1_sig_sum">lem:fact1_sig_sum</a><strong>Lemma 276</strong> Total signature</header><div>For a D-type painting, \(p+q=2N\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L202">TeX</a> · Uses <a class="tag" href="#def:signature_pbp">def:signature_pbp</a> <a class="tag" href="#def:cardCells">def:cardCells</a> · Used in <a class="tag" href="#lem:fact2_descent">lem:fact2_descent</a> <a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L75">PBP.signature_sum_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L46">PaintedYoungDiagram.card_eq_sum_countSym</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Partition both sets of cells by their symbols. Every right-hand
 cell is a dot in type D. Adding the two components counts every
 cell twice. &#x25A1;</details>
-<article id="lem:fact2_descent"><header><a class="tag" href="#lem:fact2_descent">lem:fact2_descent</a><strong>Lemma 274</strong> Inner size in the cell-count calculation</header><div>If \(p+q=2N\) and \(n=N-a\), then \(2n=p+q-2a\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L216">TeX</a> · Uses <a class="tag" href="#lem:fact1_sig_sum">lem:fact1_sig_sum</a> · Used in <a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a></div><details><summary>Lean · 1</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L3527">ILS.n_inner_eq_from_descent</a></div></details></article>
+<article id="lem:fact2_descent"><header><a class="tag" href="#lem:fact2_descent">lem:fact2_descent</a><strong>Lemma 277</strong> Inner size in the cell-count calculation</header><div>If \(p+q=2N\) and \(n=N-a\), then \(2n=p+q-2a\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L216">TeX</a> · Uses <a class="tag" href="#lem:fact1_sig_sum">lem:fact1_sig_sum</a> · Used in <a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a></div><details><summary>Lean · 1</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L3527">ILS.n_inner_eq_from_descent</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Double the second equality and substitute the first. &#x25A1;</details>
 <div class="text">The D-type specialization below defines \(n\) as \(N-a\).
 Identifying that value with the signature component of the
 intermediate painting is a separate descent statement.</div>
-<article id="lem:fact3_residual"><header><a class="tag" href="#lem:fact3_residual">lem:fact3_residual</a><strong>Lemma 275</strong> Tail contribution</header><div>The computed tail satisfies \(t_1+t_2=2(a-b)\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L232">TeX</a> · Uses <a class="tag" href="#def:tailSignature">def:tailSignature</a> · Used in <a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L100">PBP.tailSignature_D_sum_eq</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L154">PBP.residual_identity_D</a></div></details></article>
+<article id="lem:fact3_residual"><header><a class="tag" href="#lem:fact3_residual">lem:fact3_residual</a><strong>Lemma 278</strong> Tail contribution</header><div>The computed tail satisfies \(t_1+t_2=2(a-b)\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L232">TeX</a> · Uses <a class="tag" href="#def:tailSignature">def:tailSignature</a> · Used in <a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L100">PBP.tailSignature_D_sum_eq</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean#L154">PBP.residual_identity_D</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Each of the \(a-b\) cells contributes two in total. The inequality
 \(b\leq a\) in type D permits ordinary subtraction of the heights. &#x25A1;</details>
-<article id="thm:11_5_atomic_pbp"><header><a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a><strong>Theorem 276</strong> Conditional specialization to a D-type painting</header><div>Take \(n=N-a\) and \(c=2b\). Assume \(\mathrm{Sign}(E)=(u,v)\),
+<article id="thm:11_5_atomic_pbp"><header><a class="tag" href="#thm:11_5_atomic_pbp">thm:11_5_atomic_pbp</a><strong>Theorem 279</strong> Conditional specialization to a D-type painting</header><div>Take \(n=N-a\) and \(c=2b\). Assume \(\mathrm{Sign}(E)=(u,v)\),
 \(F(E)=(u-m,v-m)\), \(n-u-v+m\geq0\), and
 \[
 p=2b+u+t_1,\qquad q=2b+v+t_2.
@@ -3255,17 +3281,17 @@ tail and the two actual descents, see Theorems <a class="tag" href="#thm:algorit
 and <a class="tag" href="#thm:algorithm_double_B">thm:algorithm_double_B</a>. The exceptional replacement in type
 \(D\) affects each component, while preserving their sum.</div>
 <h3>The split inner lift</h3>
-<article id="def:11_5_trunc"><header><a class="tag" href="#def:11_5_trunc">def:11_5_trunc</a><strong>Definition 277</strong> One-box truncations</header><div>Write \(A^+=\Lambda_{1,0}A\) and \(A^-=\Lambda_{0,1}A\).
+<article id="def:11_5_trunc"><header><a class="tag" href="#def:11_5_trunc">def:11_5_trunc</a><strong>Definition 280</strong> One-box truncations</header><div>Write \(A^+=\Lambda_{1,0}A\) and \(A^-=\Lambda_{0,1}A\).
 A term survives the first operation exactly when its first mark
 \(x_1\) is positive, and the second exactly when \(y_1\) is positive.
 Write \(E^+\) and \(E^-\) for the resulting singleton or empty lists
 from one diagram \(E\). With coefficient \(c\) restored, these agree
 with the two cycle truncations of \([(c,E)]\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L274">TeX</a> · Uses <a class="tag" href="#def:truncate">def:truncate</a> <a class="tag" href="#def:AC_result">def:AC_result</a> · Used in <a class="tag" href="#lem:two_step_split_sign">lem:two_step_split_sign</a> <a class="tag" href="#cor:11_6_pbp">cor:11_6_pbp</a></div><details><summary>Lean · 4</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L100">ILS.cutPlus</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L105">ILS.cutMinus</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L109">ILS.cutPlus_singleton</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L118">ILS.cutMinus_singleton</a></div></details></article>
-<article id="lem:two_step_balanced"><header><a class="tag" href="#lem:two_step_balanced">lem:two_step_balanced</a><strong>Lemma 278</strong> The inner bit in the balanced case</header><div>If \(r_2=r_3\) and \(\wp\) consists of primitive pairs, then
+<article id="lem:two_step_balanced"><header><a class="tag" href="#lem:two_step_balanced">lem:two_step_balanced</a><strong>Lemma 281</strong> The inner bit in the balanced case</header><div>If \(r_2=r_3\) and \(\wp\) consists of primitive pairs, then
 \(\varepsilon_{\wp'}=0\) in the descended \(C\) or \(M\) step.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L287">TeX</a> · Uses <a class="tag" href="#lem:AC_pairs">lem:AC_pairs</a> · Used in <a class="tag" href="#thm:two_step_split">thm:two_step_split</a></div><details><summary>Lean · 1</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TwoStep.lean#L272">ILS.preTwist_bit_balanced</a></div></details></article>
 <details class="proof"><summary>Proof</summary>A selected \((1,2)\) after descent would come from \((2,3)\)
 before descent. Primitivity would imply \(r_2&gt;r_3\). &#x25A1;</details>
-<article id="lem:two_step_split_sign"><header><a class="tag" href="#lem:two_step_split_sign">lem:two_step_split_sign</a><strong>Lemma 279</strong> The two intermediate signatures</header><div>Suppose \(n-u-\beta=n-v-\alpha=-1\). The untwisted inner
+<article id="lem:two_step_split_sign"><header><a class="tag" href="#lem:two_step_split_sign">lem:two_step_split_sign</a><strong>Lemma 282</strong> The two intermediate signatures</header><div>Suppose \(n-u-\beta=n-v-\alpha=-1\). The untwisted inner
 list is obtained by prepending \((0,0)\) to every term of \(E^+\)
 followed by every term of \(E^-\). Both kinds of surviving terms
 have signature \((n,n)\). Their respective first columns are
@@ -3278,7 +3304,7 @@ two components of the new first column, giving
 \((\beta,\alpha-1)=(n-u+1,n-v)\). Adding this pair to \((u-1,v)\)
 gives \((n,n)\). For \(y_1&gt;0\) the corresponding first column
 is \((\beta-1,\alpha)\), which adds to \((u,v-1)\) to give \((n,n)\). &#x25A1;</details>
-<article id="thm:two_step_split"><header><a class="tag" href="#thm:two_step_split">thm:two_step_split</a><strong>Theorem 280</strong> Pointwise form of (11.12)--(11.14)</header><div>Under Definition <a class="tag" href="#def:two_step_data">def:two_step_data</a>, assume the two inner
+<article id="thm:two_step_split"><header><a class="tag" href="#thm:two_step_split">thm:two_step_split</a><strong>Theorem 283</strong> Pointwise form of (11.12)--(11.14)</header><div>Under Definition <a class="tag" href="#def:two_step_data">def:two_step_data</a>, assume the two inner
 parameters equal \(-1\). Write \(\mathbin{+\!\!+}\) for list
 concatenation and extend operators termwise, discarding any
 failed augmentation. Then
@@ -3319,19 +3345,19 @@ Here negative augmentation parameters contribute zero.
 The last equality groups summands in the free abelian group.
 The list calculation keeps the two branches of each input together.</div>
 <h3>First pairs in Lemma 11.6</h3>
-<article id="lem:11_6_D"><header><a class="tag" href="#lem:11_6_D">lem:11_6_D</a><strong>Lemma 281</strong> Outer step of type D</header><div>Suppose the immediate source list has common signature \((s,t)\)
+<article id="lem:11_6_D"><header><a class="tag" href="#lem:11_6_D">lem:11_6_D</a><strong>Lemma 284</strong> Outer step of type D</header><div>Suppose the immediate source list has common signature \((s,t)\)
 and common first column \((\alpha,\beta)\). Assume
 \(a=p-s-\beta\geq0\) and \(b=q-t-\alpha\geq0\).
 Every output term of the D step has first pair
 \((a,(-1)^{\varepsilon_\tau}b)\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L377">TeX</a> · Uses <a class="tag" href="#thm:thetaLift_first_entry">thm:thetaLift_first_entry</a> <a class="tag" href="#thm:postTwist_first_entry">thm:postTwist_first_entry</a> · Used in <a class="tag" href="#cor:11_6_pbp">cor:11_6_pbp</a> <a class="tag" href="#prop:11_8_pbp">prop:11_8_pbp</a></div><details><summary>Lean · 1</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L2908">AC.lemma_11_6_D_unconditional</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The \(C\to D\) lift prepends \((a,b)\). The post-twist acts on
 that pair by \(\rho_{0,\varepsilon_\tau}\). &#x25A1;</details>
-<article id="lem:11_6_B"><header><a class="tag" href="#lem:11_6_B">lem:11_6_B</a><strong>Lemma 282</strong> Outer step of type B</header><div>With the same signature and nonnegativity assumptions as in
+<article id="lem:11_6_B"><header><a class="tag" href="#lem:11_6_B">lem:11_6_B</a><strong>Lemma 285</strong> Outer step of type B</header><div>With the same signature and nonnegativity assumptions as in
 Lemma <a class="tag" href="#lem:11_6_D">lem:11_6_D</a>, the first pair for \(B^+\) and \(B^-\) is
 \((a,(-1)^{\varepsilon_\tau}b)\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/lemma_11_5.tex#L394">TeX</a> · Uses <a class="tag" href="#thm:thetaLift_first_entry">thm:thetaLift_first_entry</a> <a class="tag" href="#thm:postTwist_first_entry">thm:postTwist_first_entry</a> · Used in <a class="tag" href="#cor:11_6_pbp">cor:11_6_pbp</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L2956">AC.lemma_11_6_Bplus_unconditional</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L2997">AC.lemma_11_6_Bminus_unconditional</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The \(M\to B\) twist precedes augmentation. Hence its exponent
 cannot change the newly prepended pair. &#x25A1;</details>
-<article id="cor:11_6_pbp"><header><a class="tag" href="#cor:11_6_pbp">cor:11_6_pbp</a><strong>Corollary 283</strong> Reading the paper's first pairs</header><div>Given the corresponding two-step formulas above, the possible
+<article id="cor:11_6_pbp"><header><a class="tag" href="#cor:11_6_pbp">cor:11_6_pbp</a><strong>Corollary 286</strong> Reading the paper's first pairs</header><div>Given the corresponding two-step formulas above, the possible
 first pairs of surviving terms are
 \[
 \begin{array}{c|c|c}
@@ -3346,7 +3372,7 @@ length-one post-twist. In the split case apply this argument to
 the two families separately, since their intermediate first
 columns differ. &#x25A1;</details>
 <h3>Two complete steps and the induction for nonvanishing</h3>
-<article id="thm:two_step_cycle"><header><a class="tag" href="#thm:two_step_cycle">thm:two_step_cycle</a><strong>Theorem 284</strong> Two steps on the entire cycle</header><div>Suppose each term in the doubly descended list satisfies
+<article id="thm:two_step_cycle"><header><a class="tag" href="#thm:two_step_cycle">thm:two_step_cycle</a><strong>Theorem 287</strong> Two steps on the entire cycle</header><div>Suppose each term in the doubly descended list satisfies
 Definition <a class="tag" href="#def:two_step_data">def:two_step_data</a>. Suppose the two inner augmentation
 parameters are equal to the same \(k\geq 0\) on every term, or both
 equal \(-1\) on every term. The two actual steps of (11.2) give
@@ -3358,7 +3384,7 @@ then agrees up to permutation with the concatenation in
 identities to the first summand and use induction for the rest.
 In the split case interchange the first minus output with the
 remaining plus outputs. This preserves the coefficient of each term. &#x25A1;</details>
-<article id="prop:11_8_steps"><header><a class="tag" href="#prop:11_8_steps">prop:11_8_steps</a><strong>Proposition 285</strong> Induction steps of Proposition 11.8</header><div>Under the first-column inequalities of Lemma <a class="tag" href="#lem:tailSignFull">lem:tailSignFull</a>
+<article id="prop:11_8_steps"><header><a class="tag" href="#prop:11_8_steps">prop:11_8_steps</a><strong>Proposition 288</strong> Induction steps of Proposition 11.8</header><div>Under the first-column inequalities of Lemma <a class="tag" href="#lem:tailSignFull">lem:tailSignFull</a>
 and the numerical hypotheses of Theorem <a class="tag" href="#thm:two_step_cycle">thm:two_step_cycle</a>,
 write \(x=x_\tau\). For the standard case assume the input is nonempty.
 For the split case assume the conclusions below on the input with
@@ -3376,7 +3402,7 @@ extra \(s\) or \(c\) gives \(q_t\ge1\). When \(x=d\) the distinct \(d\)
 contributes a further unit, giving \(q_t\ge2\). The required cases
 now follow from the four bounds. Permuting the list preserves
 these tests since both truncations act termwise. &#x25A1;</details>
-<h2 id="chap:11_main"><small>Chapter 24</small>Section 11. Truncations, injectivity and the bijection problem</h2>
+<h2 id="chap:11_main"><small>Chapter 25</small>Section 11. Truncations, injectivity and the bijection problem</h2>
 <div class="text">The paper associates a cycle \(\mathcal L_{\widehat\tau}\) to an extended
 painted bipartition \(\widehat\tau=(\tau,\wp)\). Lean represents cycles
 by lists of coefficient--diagram pairs. In this chapter equality of lists
@@ -3385,12 +3411,12 @@ it has at least one entry. Passing to formal sums can forget order and
 combine coefficients. Theorem <a class="tag" href="#thm:integral_cycle">thm:integral_cycle</a> gives the
 comparison on actual inputs.</div>
 <h3>Base cases and signed entries</h3>
-<article id="lem:11_1_a_empty"><header><a class="tag" href="#lem:11_1_a_empty">lem:11_1_a_empty</a><strong>Lemma 286</strong> Base cases for Lemma 11.1(a)</header><div>The base list contains exactly one term with coefficient \(1\).
+<article id="lem:11_1_a_empty"><header><a class="tag" href="#lem:11_1_a_empty">lem:11_1_a_empty</a><strong>Lemma 289</strong> Base cases for Lemma 11.1(a)</header><div>The base list contains exactly one term with coefficient \(1\).
 Its diagram is \([(1,0)]\) for \(B^+\), \([(0,-1)]\) for \(B^-\),
 and the empty list for \(C,D,M\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L14">TeX</a> · Uses <a class="tag" href="#def:AC_base">def:AC_base</a> · Used in <a class="tag" href="#lem:11_1_a_r1">lem:11_1_a_r1</a> <a class="tag" href="#lem:algorithm_empty_B">lem:algorithm_empty_B</a> <a class="tag" href="#lem:initial_tail_tests">lem:initial_tail_tests</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L1283">lemma_11_1_a_empty</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L1296">lemma_11_1_a_empty_first_entry</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Evaluate the five cases of the base definition. The empty diagram
 has no first entry. &#x25A1;</details>
-<article id="lem:11_1_a_r1"><header><a class="tag" href="#lem:11_1_a_r1">lem:11_1_a_r1</a><strong>Lemma 287</strong> One orthogonal step from an empty diagram</header><div>Let \(\gamma\) be \(D\), \(B^+\) or \(B^-\), and let \(p,q\) be nonnegative
+<article id="lem:11_1_a_r1"><header><a class="tag" href="#lem:11_1_a_r1">lem:11_1_a_r1</a><strong>Lemma 290</strong> One orthogonal step from an empty diagram</header><div>Let \(\gamma\) be \(D\), \(B^+\) or \(B^-\), and let \(p,q\) be nonnegative
 integers. Start from the base of type \(C\) for \(D\) and of type \(M\)
 for either \(B\) label. For either value of each twist bit, one
 step to \(\gamma\) produces the single coefficient-one diagram
@@ -3404,7 +3430,7 @@ sign of \(q\) exactly when \(\varepsilon_\tau=1\). &#x25A1;</details>
 on the orbit \(\mathcal O\). The preceding computation evaluates a specified
 step of the recursion. Applying it to a general parameter requires
 identifying its source cycle.</div>
-<article id="thm:SignTargetSet_card"><header><a class="tag" href="#thm:SignTargetSet_card">thm:SignTargetSet_card</a><strong>Theorem 288</strong> Cardinality of the signed target</header><div>For \(N\in\mathbb N\), let
+<article id="thm:SignTargetSet_card"><header><a class="tag" href="#thm:SignTargetSet_card">thm:SignTargetSet_card</a><strong>Theorem 291</strong> Cardinality of the signed target</header><div>For \(N\in\mathbb N\), let
 \[
 S_N=\{(a,b)\in\mathbb Z^2\mid |a|+|b|=N\}.
 \]
@@ -3412,7 +3438,7 @@ Then \(|S_0|=1\), and \(|S_N|=4N\) for \(N&gt;0\).</div><div class="metadata"><a
 <details class="proof"><summary>Proof</summary>The origin is the only point for \(N=0\). For \(N&gt;0\) each of the
 \(N-1\) choices \(0&lt;|a|&lt;N\) gives four independent sign choices.
 The two axes contribute two points each, giving \(4(N-1)+4=4N\). &#x25A1;</details>
-<article id="lem:11_1_b_abstract"><header><a class="tag" href="#lem:11_1_b_abstract">lem:11_1_b_abstract</a><strong>Lemma 289</strong> What the signed first entry determines</header><div>For \(p,q\ge0\) and bits \(\varepsilon_\tau,e\), the entry
+<article id="lem:11_1_b_abstract"><header><a class="tag" href="#lem:11_1_b_abstract">lem:11_1_b_abstract</a><strong>Lemma 292</strong> What the signed first entry determines</header><div>For \(p,q\ge0\) and bits \(\varepsilon_\tau,e\), the entry
 \[
 ((-1)^e p,\,(-1)^{e+\varepsilon_\tau}q)
 \]
@@ -3420,7 +3446,7 @@ belongs to \(S_{p+q}\). Equal signed entries determine equal
 underlying pairs \((p,q)\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L71">TeX</a> · Uses <a class="tag" href="#lem:11_1_a_r1">lem:11_1_a_r1</a> <a class="tag" href="#thm:SignTargetSet_card">thm:SignTargetSet_card</a> · Used in <a class="tag" href="#thm:algorithm_signed_column_D">thm:algorithm_signed_column_D</a></div><details><summary>Lean · 5</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L1380">lemma_11_1_signed_first_entry</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L1385">lemma_11_1_signed_first_entry_fst_natAbs</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L1394">lemma_11_1_signed_first_entry_snd_natAbs</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L1459">lemma_11_1_signed_first_entry_mem_SignTargetSet</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L1403">lemma_11_1_signed_injective_pq</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The two absolute values are \(p\) and \(q\). A zero coordinate carries
 no information about its sign. &#x25A1;</details>
-<article id="lem:11_1_b_D"><header><a class="tag" href="#lem:11_1_b_D">lem:11_1_b_D</a><strong>Lemma 290</strong> Type D cardinality and conditional bijection</header><div>Let \(N=2m+2\), \(m\ge0\). Take the two shapes determined by the type
+<article id="lem:11_1_b_D"><header><a class="tag" href="#lem:11_1_b_D">lem:11_1_b_D</a><strong>Lemma 293</strong> Type D cardinality and conditional bijection</header><div>Let \(N=2m+2\), \(m\ge0\). Take the two shapes determined by the type
 \(D\) column formulas for \(\check{\mathcal O}=(1^N)\), and let \(X\) be
 the set of type \(D\) paintings of these shapes. Then
 \[
@@ -3440,7 +3466,7 @@ type \(D\) bijection for the dual rows \((2m+1,1)\), recovering both the paintin
 <div class="text">Write \(L^+\) and \(L^-\) for one-box truncation by \((1,0)\) and \((0,1)\).
 For a diagram with first entry \((a,b)\) the tests for survival are
 \(a\ge1\) and \(b\ge1\), respectively.</div>
-<article id="prop:11_8_ac"><header><a class="tag" href="#prop:11_8_ac">prop:11_8_ac</a><strong>Proposition 291</strong> List statements related to Proposition 11.8</header><div>An orthogonal step from a nonempty source has nonempty output if
+<article id="prop:11_8_ac"><header><a class="tag" href="#prop:11_8_ac">prop:11_8_ac</a><strong>Proposition 294</strong> List statements related to Proposition 11.8</header><div>An orthogonal step from a nonempty source has nonempty output if
 each source diagram has a nonempty lift.<br><br>Separately, suppose \(L\) is nonempty and every diagram in it has
 first entry \((u,(-1)^e v)\) with \(v\ge0\). The following implications
 hold, where \(0\) denotes the empty list.
@@ -3456,7 +3482,7 @@ u&gt;0,\ e=0,\ v&gt;0 &amp; \ne0 &amp; \ne0
 gives a term of the output, and the post-twist preserves its presence.
 For the second assertion apply the two survival tests to the common
 first entry. &#x25A1;</details>
-<article id="prop:11_8_pbp"><header><a class="tag" href="#prop:11_8_pbp">prop:11_8_pbp</a><strong>Proposition 292</strong> Specialization to the first-column sums</header><div>Fix a target painting of type \(D,B^+\) or \(B^-\).
+<article id="prop:11_8_pbp"><header><a class="tag" href="#prop:11_8_pbp">prop:11_8_pbp</a><strong>Proposition 295</strong> Specialization to the first-column sums</header><div>Fix a target painting of type \(D,B^+\) or \(B^-\).
 Assume the source diagrams share a signature \((p',q')\) and
 first-column signature \((f^+,f^-)\). Assume standard augmentation
 on every input, nonempty output \(L\), and the two identities
@@ -3485,16 +3511,16 @@ list calculation needs verification for each application.</div>
 Definition <a class="tag" href="#def:tailSignature">def:tailSignature</a> for two paintings with the same
 label. Write \(\Delta L\) for the determinant twist
 \(\mathrm{twistBD}(-1,-1)\), so \(\Delta^0 L=L\) and \(\Delta^1L=\Delta L\).</div>
-<article id="prop:11_9_D"><header><a class="tag" href="#prop:11_9_D">prop:11_9_D</a><strong>Lemma 293</strong> Type D numerical obstruction in Lemma 11.9</header><div>Assume two type \(D\) paintings with nonempty excess columns.
+<article id="prop:11_9_D"><header><a class="tag" href="#prop:11_9_D">prop:11_9_D</a><strong>Lemma 296</strong> Type D numerical obstruction in Lemma 11.9</header><div>Assume two type \(D\) paintings with nonempty excess columns.
 If the first has \(y_D=d\) and the second has \(y_D\ne s\), then
 \(-u_1=u_2-1\) is impossible.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L194">TeX</a> · Uses <a class="tag" href="#lem:11_3">lem:11_3</a> <a class="tag" href="#lem:tailSig_nonneg">lem:tailSig_nonneg</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4597">PBPInstantiation.prop_11_9_PBP_D_numerical</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4629">PBPInstantiation.BMSZ.prop_11_9_abstract</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The first painting has \(u_1\ge1\). The equation gives \(u_2\le0\).
 Nonnegativity forces \(u_2=0\), contradicting Lemma <a class="tag" href="#lem:11_3">lem:11_3</a>
 for the second painting. &#x25A1;</details>
-<article id="prop:11_9_B"><header><a class="tag" href="#prop:11_9_B">prop:11_9_B</a><strong>Lemma 294</strong> Numerical implication for either B label</header><div>For two \(B^+\) paintings or two \(B^-\) paintings, assume \(u_1\ge1\),
+<article id="prop:11_9_B"><header><a class="tag" href="#prop:11_9_B">prop:11_9_B</a><strong>Lemma 297</strong> Numerical implication for either B label</header><div>For two \(B^+\) paintings or two \(B^-\) paintings, assume \(u_1\ge1\),
 \(u_2\ge0\) and \(-u_1=u_2-1\). Then \(u_2=0\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L210">TeX</a> · Uses <a class="tag" href="#def:tailSignature">def:tailSignature</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5119">PBPInstantiation.prop_11_9_PBP_Bplus_abstract</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5128">PBPInstantiation.prop_11_9_PBP_Bminus_abstract</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Combine \(u_2=1-u_1\le0\) with the lower bound. &#x25A1;</details>
-<article id="prop:11_10_D"><header><a class="tag" href="#prop:11_10_D">prop:11_10_D</a><strong>Lemma 295</strong> Common first entries, related to Lemma 11.10</header><div>Let \(L\) be one nonempty list and \(e\) one fixed bit. Suppose that
+<article id="prop:11_10_D"><header><a class="tag" href="#prop:11_10_D">prop:11_10_D</a><strong>Lemma 298</strong> Common first entries, related to Lemma 11.10</header><div>Let \(L\) be one nonempty list and \(e\) one fixed bit. Suppose that
 for each \(i=1,2\) every diagram in \(L\) has first entry
 \((u_i,(-1)^e v_i)\). Then \((u_1,v_1)=(u_2,v_2)\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L223">TeX</a> · Uses <a class="tag" href="#def:tailSignature">def:tailSignature</a></div><details><summary>Lean · 3</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4645">PBPInstantiation.prop_11_10_PBP_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5138">PBPInstantiation.prop_11_10_PBP_Bplus</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5165">PBPInstantiation.prop_11_10_PBP_Bminus</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Choose an element of \(L\) and compare the two descriptions of its
@@ -3504,13 +3530,13 @@ truncations with matching parities, or equality of nonzero negative
 truncations. Proposition <a class="tag" href="#prop:equal_rows">prop:equal_rows</a> shows why the split case
 needs a row hypothesis. Theorem <a class="tag" href="#thm:tail_recovery">thm:tail_recovery</a> proves the
 corrected statement.</div>
-<article id="lem:11_11"><header><a class="tag" href="#lem:11_11">lem:11_11</a><strong>Lemma 296</strong> A sufficient condition for excluding a determinant twist</header><div>Suppose \(L_1,L_2\) are nonempty, and the entries of all diagrams
+<article id="lem:11_11"><header><a class="tag" href="#lem:11_11">lem:11_11</a><strong>Lemma 299</strong> A sufficient condition for excluding a determinant twist</header><div>Suppose \(L_1,L_2\) are nonempty, and the entries of all diagrams
 at length one in \(L_i\) equal a fixed pair \((a_i,b_i)\).
 Assume \(a_i\ge0\), that both \(b_i\) are nonnegative or both are
 nonpositive, and that \(a_1&gt;0\) or \(b_1\ne0\). Then \(\Delta L_1\ne L_2\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L244">TeX</a> · Uses <a class="tag" href="#def:twistBD">def:twistBD</a> · Used in <a class="tag" href="#prop:11_12">prop:11_12</a></div><details><summary>Lean · 5</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4935">prop_11_11_no_det</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4847">BMSZ.no_det_twist_same_sign</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4986">PBPInstantiation.prop_11_11_PBP_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5193">PBPInstantiation.prop_11_11_PBP_Bplus</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5237">PBPInstantiation.prop_11_11_PBP_Bminus</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Equality would give \((a_2,b_2)=(-a_1,-b_1)\). The sign assumptions
 imply \(a_1=b_1=0\), a contradiction. &#x25A1;</details>
-<article id="prop:11_12"><header><a class="tag" href="#prop:11_12">prop:11_12</a><strong>Proposition 297</strong> Cancellation of an outer bit in Proposition 11.12</header><div>Assume \(\Delta L_1\ne L_2\) and \(\Delta L_2\ne L_1\). If
+<article id="prop:11_12"><header><a class="tag" href="#prop:11_12">prop:11_12</a><strong>Proposition 300</strong> Cancellation of an outer bit in Proposition 11.12</header><div>Assume \(\Delta L_1\ne L_2\) and \(\Delta L_2\ne L_1\). If
 \(\Delta^{e_1}L_1=\Delta^{e_2}L_2\), then \(e_1=e_2\) and \(L_1=L_2\).
 The three type-specific results obtain the exclusions for nonempty
 lists with common first entries \((u_i,(-1)^{e_{\rm in}}v_i)\)
@@ -3521,7 +3547,7 @@ Lemma <a class="tag" href="#lem:11_11">lem:11_11</a> in each direction. &#x25A1;
 <div class="text">The equality \(\varepsilon_{\tau_1}=\varepsilon_{\tau_2}\) in the paper requires an
 additional argument from the truncations. The specialized Lean results
 already assume a common inner bit.</div>
-<article id="prop:11_13"><header><a class="tag" href="#prop:11_13">prop:11_13</a><strong>Lemma 298</strong> Cancellation with fixed parameters, related to Lemma 11.13</header><div>For fixed \(e\in\mathbb Z/2\mathbb Z\), \(z\in\mathbb Z^2\) and
+<article id="prop:11_13"><header><a class="tag" href="#prop:11_13">prop:11_13</a><strong>Lemma 301</strong> Cancellation with fixed parameters, related to Lemma 11.13</header><div>For fixed \(e\in\mathbb Z/2\mathbb Z\), \(z\in\mathbb Z^2\) and
 \(j\in\mathbb Z\), the following function on lists is injective.
 \[
 L\longmapsto T^j\bigl(\mathrm{augment}_z(\Delta^e L)\bigr).
@@ -3533,11 +3559,11 @@ discard a term or split it, and its augmentation depends on the input.
 The argument does not recover the sequence of paintings or the selected
 primitive pairs from an arbitrary output of <code>AC.fold</code>.</div>
 <h3>What remains for the bijections</h3>
-<article id="prop:11_14"><header><a class="tag" href="#prop:11_14">prop:11_14</a><strong>Lemma 299</strong> Finite-set criterion used for surjectivity</header><div>Let \(X,Y\) be finite sets. Given an equivalence \(e:X\simeq Y\)
+<article id="prop:11_14"><header><a class="tag" href="#prop:11_14">prop:11_14</a><strong>Lemma 302</strong> Finite-set criterion used for surjectivity</header><div>Let \(X,Y\) be finite sets. Given an equivalence \(e:X\simeq Y\)
 and an injective function \(f:X\to Y\), the function \(f\) is surjective.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L306">TeX</a> · Used in <a class="tag" href="#prop:11_15">prop:11_15</a> <a class="tag" href="#prop:11_16">prop:11_16</a> <a class="tag" href="#prop:11_17">prop:11_17</a></div><details><summary>Lean · 4</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4913">BMSZ.surjectivity_from_counting</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5404">PBPInstantiation.prop_11_14_PBP_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5410">PBPInstantiation.prop_11_14_PBP_Bplus</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5416">PBPInstantiation.prop_11_14_PBP_Bminus</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The image of the injection has \(|X|\) elements. The equivalence gives
 \(|X|=|Y|\), so the image is all of \(Y\). &#x25A1;</details>
-<article id="prop:11_15"><header><a class="tag" href="#prop:11_15">prop:11_15</a><strong>Proposition 300</strong> Conditional results related to Proposition 11.15</header><div>For lists, under the two determinant exclusions in
+<article id="prop:11_15"><header><a class="tag" href="#prop:11_15">prop:11_15</a><strong>Proposition 303</strong> Conditional results related to Proposition 11.15</header><div>For lists, under the two determinant exclusions in
 Proposition <a class="tag" href="#prop:11_12">prop:11_12</a>, equality after twisting recovers the
 outer bit and the untwisted list. Separately, for finite \(X,Y\), given
 \(e:X\simeq Y\) and an injective \(f:X\to Y\), the map \(f\) is bijective.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L319">TeX</a> · Uses <a class="tag" href="#prop:11_12">prop:11_12</a> <a class="tag" href="#prop:11_14">prop:11_14</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4955">prop_11_15</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L4871">BMSZ.prop_11_15_complete</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5081">PBPInstantiation.prop_11_15_PBP_D_injective_full</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5434">PBPInstantiation.prop_11_15_PBP_D_complete</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5440">PBPInstantiation.prop_11_15_PBP_Bplus_complete</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5446">PBPInstantiation.prop_11_15_PBP_Bminus_complete</a></div></details></article>
@@ -3554,7 +3580,7 @@ case is excluded. The specific map is
 Theorem <a class="tag" href="#thm:quasi_bd">thm:quasi_bd</a> proves injectivity for this map and
 identifies the image with the individual marked diagrams. Its
 proof constructs the inverse by two descents.</div>
-<article id="prop:11_16"><header><a class="tag" href="#prop:11_16">prop:11_16</a><strong>Proposition 301</strong> Finite-set implication related to Proposition 11.16</header><div>For either label \(C,M\), the named Lean declarations accept finite
+<article id="prop:11_16"><header><a class="tag" href="#prop:11_16">prop:11_16</a><strong>Proposition 304</strong> Finite-set implication related to Proposition 11.16</header><div>For either label \(C,M\), the named Lean declarations accept finite
 types \(X,Y\), an equivalence \(X\simeq Y\) and an injective \(f:X\to Y\).
 They conclude that \(f\) is bijective.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/main_bijection.tex#L347">TeX</a> · Uses <a class="tag" href="#prop:11_14">prop:11_14</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5464">PBPInstantiation.prop_11_16_PBP_C</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD.lean#L5472">PBPInstantiation.prop_11_16_PBP_M</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The injection is surjective by Lemma <a class="tag" href="#prop:11_14">prop:11_14</a>. &#x25A1;</details>
@@ -3564,7 +3590,7 @@ is the full set of descended paintings. In the equal-row case the
 image is restricted to paintings with \(x_{\nabla\tau}\ne s\).
 Theorem <a class="tag" href="#thm:cm_inverse">thm:cm_inverse</a> proves these assertions on the actual
 paintings by restoring the deleted column.</div>
-<article id="prop:11_17"><header><a class="tag" href="#prop:11_17">prop:11_17</a><strong>Proposition 302</strong> Conditional results related to Proposition 11.17</header><div>Given both determinant exclusions, equality of the pre-twisted
+<article id="prop:11_17"><header><a class="tag" href="#prop:11_17">prop:11_17</a><strong>Proposition 305</strong> Conditional results related to Proposition 11.17</header><div>Given both determinant exclusions, equality of the pre-twisted
 lists \(\Delta^{\varepsilon_{\wp_1}}L_1=\Delta^{\varepsilon_{\wp_2}}L_2\) implies
 \(\varepsilon_{\wp_1}=\varepsilon_{\wp_2}\) and \(L_1=L_2\). For finite \(X,Y\),
 an injection \(f:X\to Y\) together with an equivalence \(X\simeq Y\)
@@ -3580,9 +3606,9 @@ quasi-distinguished dual orbit, it proves injectivity of
 with \(\mathbf{MYD}_\star(\mathcal O)\). Theorems <a class="tag" href="#thm:cm_nonzero">thm:cm_nonzero</a>,
 <a class="tag" href="#thm:cm_recover">thm:cm_recover</a> and <a class="tag" href="#thm:quasi_cm">thm:quasi_cm</a> prove the three parts
 on the actual cycle map.</div>
-<h2 id="chap:algorithm_tail"><small>Chapter 25</small>Orthogonal inputs, tails and double descent</h2>
+<h2 id="chap:algorithm_tail"><small>Chapter 26</small>Orthogonal inputs, tails and double descent</h2>
 <h3>The tail tests at a dual partition</h3>
-<article id="lem:algorithm_tail"><header><a class="tag" href="#lem:algorithm_tail">lem:algorithm_tail</a><strong>Lemma 303</strong> First columns on the special shapes</header><div>Write \(r_1,r_2\) for the first two normalized dual rows, using zero
+<article id="lem:algorithm_tail"><header><a class="tag" href="#lem:algorithm_tail">lem:algorithm_tail</a><strong>Lemma 306</strong> First columns on the special shapes</header><div>Write \(r_1,r_2\) for the first two normalized dual rows, using zero
 for an absent row. For an extended input \((\tau,\wp)\) write \(a,b\)
 for the heights of its first left and right columns.
 \[
@@ -3603,7 +3629,7 @@ q_t=0\iff \text{all tail symbols are }r .
 empty selection. The ordering \(r_2\le r_1\) gives \(a\le b\) in type
 \(B\) and \(b&lt;a\) in nonempty type \(D\). Apply the full-tail tests,
 independently of the outcome of the cycle computation. &#x25A1;</details>
-<article id="lem:algorithm_tail_examples"><header><a class="tag" href="#lem:algorithm_tail_examples">lem:algorithm_tail_examples</a><strong>Lemma 304</strong> Two entries with computed cycles</header><div>Each of the following rows occurs with \(\wp=\varnothing\).
+<article id="lem:algorithm_tail_examples"><header><a class="tag" href="#lem:algorithm_tail_examples">lem:algorithm_tail_examples</a><strong>Lemma 307</strong> Two entries with computed cycles</header><div>Each of the following rows occurs with \(\wp=\varnothing\).
 The last column gives the marks of the sole term, of coefficient one.
 \[
 \begin{array}{c|c|c|c|c|c}
@@ -3620,7 +3646,7 @@ boundary symbol is \(c\). The displayed lists \(U_t\) precede sorting.
 The kernel checks both paintings, the prescribed shapes, the tail
 and the computed cycle. &#x25A1;</details>
 <h3>An all-ones count</h3>
-<article id="cor:algorithm_ones"><header><a class="tag" href="#cor:algorithm_ones">cor:algorithm_ones</a><strong>Corollary 305</strong> The all-ones dual partition</header><div>For \(\lambda=[1^N]\) with \(N=2m+2\) in type \(D\), the length of
+<article id="cor:algorithm_ones"><header><a class="tag" href="#cor:algorithm_ones">cor:algorithm_ones</a><strong>Corollary 308</strong> The all-ones dual partition</header><div>For \(\lambda=[1^N]\) with \(N=2m+2\) in type \(D\), the length of
 <code>computeAll</code> times two, accounting for the extra sign, is
 \(|\{(a,b)\in\mathbb Z^2:|a|+|b|=N\}|\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/algorithm_tail.tex#L65">TeX</a> · Uses <a class="tag" href="#cor:computeAll_count">cor:computeAll_count</a> <a class="tag" href="#lem:11_1_b_D">lem:11_1_b_D</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/AlgorithmTail.lean#L73">DualPart.primitivePairs_ones</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/AlgorithmTail.lean#L88">DualPart.length_computeAll_ones_D</a></div></details></article>
 <details class="proof"><summary>Proof</summary>No difference of two rows can be positive and even. Thus the only
@@ -3628,7 +3654,7 @@ selection is empty. The recursion gives \(4m+4\) inputs before the
 sign choice. Doubling gives \(4N\). This counts inputs. The signed entry
 map below uses a different family of dual partitions. &#x25A1;</details>
 <h3>Signature of a checked double descent</h3>
-<article id="thm:algorithm_double_D"><header><a class="tag" href="#thm:algorithm_double_D">thm:algorithm_double_D</a><strong>Theorem 306</strong> Type \(D\)</header><div>Suppose \(\tau\) has type \(D\) and the two painted descents
+<article id="thm:algorithm_double_D"><header><a class="tag" href="#thm:algorithm_double_D">thm:algorithm_double_D</a><strong>Theorem 309</strong> Type \(D\)</header><div>Suppose \(\tau\) has type \(D\) and the two painted descents
 \(\tau\to\upsilon\to\rho\) satisfy the checked descent relation. Then
 \[
 \mathrm{Sign}(\tau)=(2b,2b)+\mathrm{Sign}(\rho)+(p_t,q_t).
@@ -3649,7 +3675,7 @@ at row \(b+1\) becomes \(r\) in \(\rho\). Its change \((1,-1)\) cancels
 the change \((-1,1)\) in the corrected tail. Summing proves the
 signature identity. Subtract the coordinates and use the even
 total signature of \(\rho\) to obtain the twist identity. &#x25A1;</details>
-<article id="thm:algorithm_double_B"><header><a class="tag" href="#thm:algorithm_double_B">thm:algorithm_double_B</a><strong>Theorem 307</strong> Type \(B\)</header><div>Suppose \(\tau\) has type \(B^\pm\), \(a\le b\) and the two painted
+<article id="thm:algorithm_double_B"><header><a class="tag" href="#thm:algorithm_double_B">thm:algorithm_double_B</a><strong>Theorem 310</strong> Type \(B\)</header><div>Suppose \(\tau\) has type \(B^\pm\), \(a\le b\) and the two painted
 descents \(\tau\to\upsilon\to\rho\) satisfy the checked descent
 relation. Then
 \[
@@ -3688,7 +3714,7 @@ Lemma <a class="tag" href="#lem:computeAll_step">lem:computeAll_step</a> supplie
 <div class="text">The row bound in [BMSZ, Lemma 11.1] concerns \(\mathcal O\).
 The shapes in (11.4) are obtained from the <em>dual</em> rows
 \((2k-1,1)\). The following result is stated directly on these rows.</div>
-<article id="lem:algorithm_column_D"><header><a class="tag" href="#lem:algorithm_column_D">lem:algorithm_column_D</a><strong>Lemma 308</strong> Inputs and outputs of (11.4)</header><div>Fix \(k=m+1&gt;0\) and \(\lambda=(2k-1,1)\) in type \(D\).
+<article id="lem:algorithm_column_D"><header><a class="tag" href="#lem:algorithm_column_D">lem:algorithm_column_D</a><strong>Lemma 311</strong> Inputs and outputs of (11.4)</header><div>Fix \(k=m+1&gt;0\) and \(\lambda=(2k-1,1)\) in type \(D\).
 The extended inputs are exactly the paintings of a single left
 column of height \(k\), with empty right diagram and empty selection.
 Each computation succeeds and gives the term of coefficient one
@@ -3698,7 +3724,7 @@ difference \(1-0\) is odd. All later differences vanish.
 The two column lists are \([k]\) and \([\,]\). Removing the left
 column yields a checked empty \(C\) painting. The single lift
 from that base gives the asserted output. &#x25A1;</details>
-<article id="thm:algorithm_signed_column_D"><header><a class="tag" href="#thm:algorithm_signed_column_D">thm:algorithm_signed_column_D</a><strong>Theorem 309</strong> Signed-entry bijection on the column family</header><div>In this family the map of [BMSZ, Lemma 11.1(b)]
+<article id="thm:algorithm_signed_column_D"><header><a class="tag" href="#thm:algorithm_signed_column_D">thm:algorithm_signed_column_D</a><strong>Theorem 312</strong> Signed-entry bijection on the column family</header><div>In this family the map of [BMSZ, Lemma 11.1(b)]
 \[
 (\tau,e)\longmapsto (-1)^e(p_\tau,(-1)^{\varepsilon_\tau}q_\tau)
 \]
@@ -3713,18 +3739,18 @@ Consequently \(\varepsilon_\tau=1\) and the nonzero coordinate determines
 The type \(D\) recursion gives \(4k\) inputs, so
 adjoining the sign gives \(8k\) elements, precisely the cardinality
 of the target. &#x25A1;</details>
-<article id="lem:algorithm_empty_B"><header><a class="tag" href="#lem:algorithm_empty_B">lem:algorithm_empty_B</a><strong>Lemma 310</strong> The empty dual partition in type B</header><div>For either label the empty input has a unique extended painting
+<article id="lem:algorithm_empty_B"><header><a class="tag" href="#lem:algorithm_empty_B">lem:algorithm_empty_B</a><strong>Lemma 313</strong> The empty dual partition in type B</header><div>For either label the empty input has a unique extended painting
 with empty selection. Including the extra determinant bit gives
 a bijection from the two labels times the two bits to \(S_1\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/algorithm_tail.tex#L214">TeX</a> · Uses <a class="tag" href="#lem:11_1_a_empty">lem:11_1_a_empty</a> <a class="tag" href="#thm:SignTargetSet_card">thm:SignTargetSet_card</a> <a class="tag" href="#thm:computeAll">thm:computeAll</a></div><details><summary>Lean · 3</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/AlgorithmTail.lean#L810">DualPart.signedEmptyB</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/AlgorithmTail.lean#L818">DualPart.computeAll_empty_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/AlgorithmTail.lean#L829">DualPart.signedEmptyB_bijective</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The two base entries are \((1,0)\) and \((0,-1)\). The extra twist
 negates the nonzero coordinate. The four resulting entries are
 distinct and \(|S_1|=4\). &#x25A1;</details>
-<h2 id="chap:step_data"><small>Chapter 26</small>Numerical data from two checked descents</h2>
+<h2 id="chap:step_data"><small>Chapter 27</small>Numerical data from two checked descents</h2>
 <div class="text">Let \(\tau\to\upsilon\to\rho\) be two checked descents starting in
 type \(D\) or \(B^\pm\). Write their signatures as \((p,q)\), \((n,n)\)
 and \((u,v)\), respectively. Let \(a,b\) be the heights of the first
 columns of the left and right diagrams of \(\tau\).</div>
-<article id="lem:offset_shape"><header><a class="tag" href="#lem:offset_shape">lem:offset_shape</a><strong>Lemma 311</strong> The offset from the second deletion</header><div>We have \(2n=c+u+v\), where \(c=2b\) in type \(D\) and \(c=2a-1\)
+<article id="lem:offset_shape"><header><a class="tag" href="#lem:offset_shape">lem:offset_shape</a><strong>Lemma 314</strong> The offset from the second deletion</header><div>We have \(2n=c+u+v\), where \(c=2b\) in type \(D\) and \(c=2a-1\)
 in type \(B^\pm\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/step_data.tex#L9">TeX</a> · Uses <a class="tag" href="#lem:checkedDescent">lem:checkedDescent</a> <a class="tag" href="#def:signature_pbp">def:signature_pbp</a> · Used in <a class="tag" href="#thm:step_data">thm:step_data</a> <a class="tag" href="#cor:step_data_branch">cor:step_data_branch</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StepData.lean#L63">ILS.offset_shape_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StepData.lean#L79">ILS.offset_shape_B</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The two diagrams of \(\upsilon\) have \(n\) cells in total. In type
 \(D\) the first descent preserves the right shape. The second
@@ -3735,7 +3761,7 @@ cells outside that column. Thus \(\rho\) has \(n-b\) cells and
 left shape. The second deletes its first column of height \(a\).
 Either sign of the final \(B\) label adds one to the dimension,
 giving \(u+v=2(n-a)+1\). &#x25A1;</details>
-<article id="thm:step_data"><header><a class="tag" href="#thm:step_data">thm:step_data</a><strong>Theorem 312</strong> The hypotheses of the two-step formulas</header><div>Assume \(a\le b\) in type \(B^\pm\). For every diagram \(E\) with
+<article id="thm:step_data"><header><a class="tag" href="#thm:step_data">thm:step_data</a><strong>Theorem 315</strong> The hypotheses of the two-step formulas</header><div>Assume \(a\le b\) in type \(B^\pm\). For every diagram \(E\) with
 \(\mathrm{Sign}(E)=(u,v)\) the numerical conditions of
 Definition <a class="tag" href="#def:two_step_data">def:two_step_data</a> hold. In particular, when
 \(\tau\) has a tail, they hold for every term of a successful
@@ -3750,7 +3776,7 @@ p-2n+v=p_t,\qquad q-2n+u=q_t.
 \]
 Theorem <a class="tag" href="#thm:computeAC">thm:computeAC</a> supplies the signature of each
 computed term. &#x25A1;</details>
-<article id="cor:step_data_branch"><header><a class="tag" href="#cor:step_data_branch">cor:step_data_branch</a><strong>Corollary 313</strong> Reading the branch from the first column</header><div>Suppose \(\tau\) has a tail. For each computed term on \(\rho\)
+<article id="cor:step_data_branch"><header><a class="tag" href="#cor:step_data_branch">cor:step_data_branch</a><strong>Corollary 316</strong> Reading the branch from the first column</header><div>Suppose \(\tau\) has a tail. For each computed term on \(\rho\)
 write \(F(E)=(\alpha,\beta)\). The two inner parameters satisfy
 \[
 k=n-u-\beta=n-v-\alpha,\qquad 2k=c-(\alpha+\beta).
@@ -3763,7 +3789,7 @@ Adding the two expressions for \(k\) and substituting
 \(\alpha+\beta\le c\), and Theorem <a class="tag" href="#thm:two_step_split">thm:two_step_split</a>
 applies when \(\alpha+\beta=c+2\). Lemma <a class="tag" href="#lem:cm_parameter">lem:cm_parameter</a>
 identifies these conditions with the two cases on the dual rows.</div>
-<h2 id="chap:nonvanishing"><small>Chapter 27</small>Nonvanishing on extended paintings</h2>
+<h2 id="chap:nonvanishing"><small>Chapter 28</small>Nonvanishing on extended paintings</h2>
 <div class="text">Let \(\widehat\tau=(\tau,\wp)\) be an extended painting of a dual
 partition of good parity, in type \(B,C,D\) or \(M\). We write \(L_\tau\)
 for its computed list and use the descended selections when writing
@@ -3771,7 +3797,7 @@ for its computed list and use the descended selections when writing
 begins in an orthogonal type, and \(\upsilon\to\rho\) begins in \(C\) or \(M\).
 We allow either label for a painting of type \(B\).</div>
 <h3>The branch and the image condition</h3>
-<article id="lem:cm_parameter"><header><a class="tag" href="#lem:cm_parameter">lem:cm_parameter</a><strong>Lemma 314</strong> The parameter of the inner lift</header><div>Suppose the dual rows for \(\upsilon\) begin with \(b&gt;0\) and \(b'\ge0\),
+<article id="lem:cm_parameter"><header><a class="tag" href="#lem:cm_parameter">lem:cm_parameter</a><strong>Lemma 317</strong> The parameter of the inner lift</header><div>Suppose the dual rows for \(\upsilon\) begin with \(b&gt;0\) and \(b'\ge0\),
 padding with zero as needed. Let \(c_1,c_2\) be the first two column
 lengths of its Barbasch--Vogan dual, and put \(n=\mathrm{Sign}(\upsilon)_1\).
 For every \(E\) in \(L_\rho\) write \(\mathrm{Sign}(E)=(u,v)\) and
@@ -3791,7 +3817,7 @@ for \(b&gt;b'\) and by one for \(b=b'\). The two coordinates of
 adding \((c_1-c_2)/2\) to each gives \(n\). With excess one the first
 two columns agree and the common coordinate is \(n+1\).
 A selected first pair would force \(b&gt;b'\). &#x25A1;</details>
-<article id="lem:balanced_image"><header><a class="tag" href="#lem:balanced_image">lem:balanced_image</a><strong>Lemma 315</strong> Image conditions in Propositions 11.4 and 11.16</header><div>Suppose \(b=b'&gt;0\). Then \(\rho\) has a tail and \(x_\rho\ne s\).
+<article id="lem:balanced_image"><header><a class="tag" href="#lem:balanced_image">lem:balanced_image</a><strong>Lemma 318</strong> Image conditions in Propositions 11.4 and 11.16</header><div>Suppose \(b=b'&gt;0\). Then \(\rho\) has a tail and \(x_\rho\ne s\).
 If \(\upsilon\) itself comes from \(\tau\) as above, then
 \[
 x_\rho=d\quad\text{or}\quad
@@ -3813,7 +3839,7 @@ first dot or \(s\) supplies the extra \(s\) or \(c\). A first \(r\) or \(d\)
 forces the second letter to be \(d\), since \(c\) is forbidden and \(r\)
 cannot repeat. The second letter survives in \(\rho\). &#x25A1;</details>
 <h3>Two steps of the recursion</h3>
-<article id="lem:actual_two_steps"><header><a class="tag" href="#lem:actual_two_steps">lem:actual_two_steps</a><strong>Lemma 316</strong> Lemma 11.5 on extended inputs</header><div>Suppose the algorithm takes two steps, so both \(\tau\) and \(\upsilon\)
+<article id="lem:actual_two_steps"><header><a class="tag" href="#lem:actual_two_steps">lem:actual_two_steps</a><strong>Lemma 319</strong> Lemma 11.5 on extended inputs</header><div>Suppose the algorithm takes two steps, so both \(\tau\) and \(\upsilon\)
 have positive depth. For \(r_2&gt;r_3\) it gives (11.11) with
 \(n_0=(c_1-c_2)/2\) as in Lemma <a class="tag" href="#lem:cm_parameter">lem:cm_parameter</a>.
 For \(r_2=r_3\) it gives (11.12)--(11.14) up to a permutation.
@@ -3824,7 +3850,7 @@ signature is balanced. Lemma <a class="tag" href="#lem:cm_parameter">lem:cm_para
 single parameter on all terms and rules out a pre-twist in the
 split case. Apply Theorem <a class="tag" href="#thm:two_step_cycle">thm:two_step_cycle</a>. Unit coefficients
 and distinct signed diagrams pass to each sublist after permuting. &#x25A1;</details>
-<article id="lem:initial_tail_tests"><header><a class="tag" href="#lem:initial_tail_tests">lem:initial_tail_tests</a><strong>Lemma 317</strong> Depth at most one in the orthogonal types</header><div>The output is nonempty. Whenever there is a tail with last letter
+<article id="lem:initial_tail_tests"><header><a class="tag" href="#lem:initial_tail_tests">lem:initial_tail_tests</a><strong>Lemma 320</strong> Depth at most one in the orthogonal types</header><div>The output is nonempty. Whenever there is a tail with last letter
 \(x\), the plus truncation is nonempty exactly for \(x\ne s\) and
 the minus truncation exactly for \(x=d\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/nonvanishing.tex#L101">TeX</a> · Uses <a class="tag" href="#lem:11_1_a_empty">lem:11_1_a_empty</a> <a class="tag" href="#thm:algorithm_double_D">thm:algorithm_double_D</a> <a class="tag" href="#thm:algorithm_double_B">thm:algorithm_double_B</a> <a class="tag" href="#prop:11_8_steps">prop:11_8_steps</a> · Used in <a class="tag" href="#thm:orthogonal_nonzero">thm:orthogonal_nonzero</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CycleBase.lean#L32">PBP.empty_signature</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CycleBase.lean#L38">PBP.empty_tail_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CycleBase.lean#L45">PBP.empty_tests</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CycleBase.lean#L54">PBP.IsDescent.single</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CycleBase.lean#L63">PBP.single_weights</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CycleBase.lean#L100">PBP.single_tests</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The empty \(D\) painting has no tail. The empty \(B^+,B^-\) paintings
@@ -3834,7 +3860,7 @@ In type \(D\) we have \(q=q_t\). In type \(B\) the empty middle
 painting descends to \(B^+\), so \(q=q_t-1\). If \(x=d\), the extra
 cell is \(s\) or \(c\) and gives \(q_t\ge2\). Thus in either type a
 last \(d\) implies \(q&gt;0\). The tests follow from Lemma 11.3. &#x25A1;</details>
-<article id="thm:orthogonal_nonzero"><header><a class="tag" href="#thm:orthogonal_nonzero">thm:orthogonal_nonzero</a><strong>Theorem 318</strong> Proposition 11.8</header><div>For each extended \(B\) or \(D\) painting the computed list \(L_\tau\)
+<article id="thm:orthogonal_nonzero"><header><a class="tag" href="#thm:orthogonal_nonzero">thm:orthogonal_nonzero</a><strong>Theorem 321</strong> Proposition 11.8</header><div>For each extended \(B\) or \(D\) painting the computed list \(L_\tau\)
 is nonempty. Except for empty type \(D\),
 \[
 L_\tau^+\ne0\iff x_\tau\ne s,\qquad
@@ -3847,7 +3873,7 @@ induction hypothesis to the actual descended painting. In the
 strict case use the standard family and in the tied case use
 Lemma <a class="tag" href="#lem:balanced_image">lem:balanced_image</a> to apply the split tests. &#x25A1;</details>
 <h3>The other half of the descent</h3>
-<article id="thm:cm_nonzero"><header><a class="tag" href="#thm:cm_nonzero">thm:cm_nonzero</a><strong>Theorem 319</strong> Formula (11.25) and Proposition 11.17(a)</header><div>For \(C,M\) the list \(L_\upsilon\) is nonempty and multiplicity free.
+<article id="thm:cm_nonzero"><header><a class="tag" href="#thm:cm_nonzero">thm:cm_nonzero</a><strong>Theorem 322</strong> Formula (11.25) and Proposition 11.17(a)</header><div>For \(C,M\) the list \(L_\upsilon\) is nonempty and multiplicity free.
 In positive depth put \((u,v)=\mathrm{Sign}(\rho)\). The exponent is
 \[
 j_C=(u-v)/2,\qquad j_M=(u-v+1)/2 .
@@ -3865,11 +3891,11 @@ so the first summand survives by Theorem <a class="tag" href="#thm:orthogonal_no
 The base list has one term. Theorem <a class="tag" href="#thm:paperSimple">thm:paperSimple</a> gives
 distinctness of the underlying signed diagrams in every case. &#x25A1;</details>
 <h3>Equality in the free abelian group</h3>
-<article id="def:marked_cycle"><header><a class="tag" href="#def:marked_cycle">def:marked_cycle</a><strong>Definition 320</strong> An integral marked cycle</header><div>Extend a list of marks by zero. A basis element is the resulting
+<article id="def:marked_cycle"><header><a class="tag" href="#def:marked_cycle">def:marked_cycle</a><strong>Definition 323</strong> An integral marked cycle</header><div>Extend a list of marks by zero. A basis element is the resulting
 function on lengths, indexed in Lean from zero. Thus appending
 \((0,0)\) makes no change. The realization of a list of terms takes
 the sum of their basis elements with the indicated integer coefficients.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/nonvanishing.tex#L174">TeX</a> · Uses <a class="tag" href="#def:AC_result">def:AC_result</a> · Used in <a class="tag" href="#thm:integral_cycle">thm:integral_cycle</a> <a class="tag" href="#def:quasi">def:quasi</a></div><details><summary>Lean · 8</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L13">ILS.markedRows</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L15">ILS.MarkedPoint</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L17">ILS.marked</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L19">ILS.MarkedCycle</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L24">ILS.marked_pad</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L60">ACResult.UnitCoeffs</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L62">ACResult.marks</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/MarkedCycle.lean#L65">ACResult.realize</a></div></details></article>
-<article id="thm:integral_cycle"><header><a class="tag" href="#thm:integral_cycle">thm:integral_cycle</a><strong>Theorem 321</strong> Width, coefficients and nonvanishing</header><div>For the four ordinary types, every extended input gives a nonzero
+<article id="thm:integral_cycle"><header><a class="tag" href="#thm:integral_cycle">thm:integral_cycle</a><strong>Theorem 324</strong> Width, coefficients and nonvanishing</header><div>For the four ordinary types, every extended input gives a nonzero
 integral cycle with coefficient one on its support. The truncation
 tests of Theorem <a class="tag" href="#thm:orthogonal_nonzero">thm:orthogonal_nonzero</a> hold in this group.
 For a fixed dual diagram and type, including both \(B\) labels,
@@ -3885,12 +3911,12 @@ agree, so it extends an existing column. At depth zero the base
 widths agree as well. Each computed diagram therefore has length
 equal to the number of positive columns. Reading that many entries
 of a row function recovers the list uniquely. &#x25A1;</details>
-<h2 id="chap:recovery"><small>Chapter 28</small>Recovering data from a cycle</h2>
+<h2 id="chap:recovery"><small>Chapter 29</small>Recovering data from a cycle</h2>
 <div class="text">We use the notation of Chapter <a class="tag" href="#chap:nonvanishing">chap:nonvanishing</a>.
 The signature of a signed diagram is read after forgetting the marks.
 A twist keeps this signature, but can change the signs of the markings.</div>
 <h3>The determinant</h3>
-<article id="lem:head_signs"><header><a class="tag" href="#lem:head_signs">lem:head_signs</a><strong>Lemma 322</strong> The signs of the first pair</header><div>Take an extended painting of type \(B\) or \(D\), excluding the empty
+<article id="lem:head_signs"><header><a class="tag" href="#lem:head_signs">lem:head_signs</a><strong>Lemma 325</strong> The signs of the first pair</header><div>Take an extended painting of type \(B\) or \(D\), excluding the empty
 \(D\) input. If \((a,b)\) is a first pair in its cycle, then
 \(a\ge0\) and \(|a|+|b|=c_1(\mathcal O)-c_2(\mathcal O)&gt;0\).
 If all the first coordinates vanish, then every \(b\) is negative.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/recovery.tex#L10">TeX</a> · Uses <a class="tag" href="#thm:orthogonal_nonzero">thm:orthogonal_nonzero</a> <a class="tag" href="#thm:algorithm_orbit">thm:algorithm_orbit</a> · Used in <a class="tag" href="#thm:det_cancel">thm:det_cancel</a></div><details><summary>Lean · 8</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L134">DualPart.BDInput</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L139">DualPart.BDInput.of_mem</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L157">DualPart.BDInput.head_size</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L104">PBP.first_mark_nonneg</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L61">ACResult.HeadSigns</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L168">DualPart.BDInput.plus_zero</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L175">DualPart.BDInput.minus_ne</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Determinant.lean#L181">DualPart.BDInput.headSigns</a></div></details></article>
@@ -3898,7 +3924,7 @@ If all the first coordinates vanish, then every \(b\) is negative.</div><div cla
 successive column heights counts rows of length one. If the positive
 truncation vanishes, the tail ends in \(s\). Thus the other truncation
 also vanishes. This rules out \(b&gt;0\), and the count rules out \(b=0\). &#x25A1;</details>
-<article id="thm:det_cancel"><header><a class="tag" href="#thm:det_cancel">thm:det_cancel</a><strong>Theorem 323</strong> Lemma 11.11 and Proposition 11.12</header><div>On the same dual orbit and in the same type, suppose
+<article id="thm:det_cancel"><header><a class="tag" href="#thm:det_cancel">thm:det_cancel</a><strong>Theorem 326</strong> Lemma 11.11 and Proposition 11.12</header><div>On the same dual orbit and in the same type, suppose
 \(L_{\tau_1}\otimes(e_1,e_1)=L_{\tau_2}\otimes(e_2,e_2)\)
 as integral cycles, for \(e_i\in\mathbb Z/2\). Then \(e_1=e_2\),
 \(\varepsilon_{\tau_1}=\varepsilon_{\tau_2}\) and
@@ -3911,7 +3937,7 @@ negative in both cycles. The cycles are nonempty, so the twist is
 again impossible. Cancel equal twists by involutivity. Nonvanishing
 of the negative truncation detects \(\varepsilon_\tau=0\). &#x25A1;</details>
 <h3>The two symplectic types</h3>
-<article id="thm:cm_inverse"><header><a class="tag" href="#thm:cm_inverse">thm:cm_inverse</a><strong>Theorem 324</strong> Propositions 3.15(a) and 11.16 for \(C,M\)</header><div>The descent of paintings on the special shapes is injective. For a
+<article id="thm:cm_inverse"><header><a class="tag" href="#thm:cm_inverse">thm:cm_inverse</a><strong>Theorem 327</strong> Propositions 3.15(a) and 11.16 for \(C,M\)</header><div>The descent of paintings on the special shapes is injective. For a
 nonempty dual partition \((b,\check{\mathcal O}')\) and a painting
 \(\rho\) of the descended type, there is a unique preimage precisely when
 \[
@@ -3927,7 +3953,7 @@ the inverse, precisely \(x_\rho=s\). In type \(M\) the restored left
 column contains the first right column. At equality the only
 obstruction is a \(B^-\) label with a bottom right dot or \(s\).
 This again says \(x_\rho=s\) by the extra symbol rule. &#x25A1;</details>
-<article id="lem:split_signs"><header><a class="tag" href="#lem:split_signs">lem:split_signs</a><strong>Lemma 325</strong> The descent signature, (11.26) and (11.33)</header><div>Suppose \(\upsilon\) has positive depth and descends to \(\rho\) of
+<article id="lem:split_signs"><header><a class="tag" href="#lem:split_signs">lem:split_signs</a><strong>Lemma 328</strong> The descent signature, (11.26) and (11.33)</header><div>Suppose \(\upsilon\) has positive depth and descends to \(\rho\) of
 signature \((p',q')\). Delete the first pair of each term of
 \(L_\upsilon\) and take signatures. When \(r_1&gt;r_2\) this gives the
 singleton \(\{(p',q')\}\). At equality the set contains \((p'-1,q')\)
@@ -3937,7 +3963,7 @@ In the split case each truncation removes one unit of the indicated
 coordinate. The positive truncation survives since \(x_\rho\ne s\).
 Thus the minimum first coordinate, together with its accompanying
 second coordinate, recovers the original signature. &#x25A1;</details>
-<article id="thm:cm_recover"><header><a class="tag" href="#thm:cm_recover">thm:cm_recover</a><strong>Theorem 326</strong> Proposition 11.17(b)</header><div>Equality of integral cycles on a fixed \(C\) or \(M\) input implies
+<article id="thm:cm_recover"><header><a class="tag" href="#thm:cm_recover">thm:cm_recover</a><strong>Theorem 329</strong> Proposition 11.17(b)</header><div>Equality of integral cycles on a fixed \(C\) or \(M\) input implies
 equality of the descent signatures and of the two selection bits
 for the pair \((1,2)\). At positive depth with \(r_1&gt;r_2\) the descended
 cycles also agree.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/recovery.tex#L104">TeX</a> · Uses <a class="tag" href="#lem:split_signs">lem:split_signs</a> <a class="tag" href="#thm:det_cancel">thm:det_cancel</a> <a class="tag" href="#thm:integral_cycle">thm:integral_cycle</a> · Used in <a class="tag" href="#thm:quasi_cm">thm:quasi_cm</a></div><details><summary>Lean · 5</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DescentSignature.lean#L132">DualPart.cm_strict_pre</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DescentSignature.lean#L146">DualPart.cm_tailed_bit</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DescentSignature.lean#L156">DualPart.cm_strict_recover</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DescentSignature.lean#L182">DualPart.cm_empty_data</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DescentSignature.lean#L214">DualPart.prop_11_17_b</a></div></details></article>
@@ -3949,7 +3975,7 @@ and twist. Apply Theorem <a class="tag" href="#thm:det_cancel">thm:det_cancel</a
 and the descended cycle. When the descent gives the empty \(D\)
 painting, the last pair is tailed and its bit is already zero. &#x25A1;</details>
 <h3>Recovering the deleted columns</h3>
-<article id="lem:tail_counts"><header><a class="tag" href="#lem:tail_counts">lem:tail_counts</a><strong>Lemma 327</strong> Determination of the tail</header><div>Two nonempty tail multisets agree if and only if their signatures
+<article id="lem:tail_counts"><header><a class="tag" href="#lem:tail_counts">lem:tail_counts</a><strong>Lemma 330</strong> Determination of the tail</header><div>Two nonempty tail multisets agree if and only if their signatures
 and parities agree. In particular the actual tail, sorted by layer,
 is a legal \(D\) column.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/recovery.tex#L127">TeX</a> · Uses <a class="tag" href="#lem:d_interval">lem:d_interval</a> <a class="tag" href="#def:paperTail">def:paperTail</a> <a class="tag" href="#lem:tailSignFull">lem:tailSignFull</a> · Used in <a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a> <a class="tag" href="#lem:tail_exponents">lem:tail_exponents</a></div><details><summary>Lean · 7</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCounts.lean#L17">PBP.count_excessB</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCounts.lean#L21">PBP.count_excessD</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCounts.lean#L30">PBP.HasTail.count_c</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCounts.lean#L49">PBP.HasTail.count_d</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCounts.lean#L83">PBP.paperTailSignature_counts</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCounts.lean#L91">PBP.HasTail.perm</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailCounts.lean#L107">PBP.HasTail.perm_iff</a></div></details></article>
 <details class="proof"><summary>Proof</summary>There are no dots. Both \(c,d\) occur at most once. In type \(D\) the
@@ -3959,7 +3985,7 @@ is the original boundary \(d\). Write \(n_x\) for the count of \(x\).
 The parity determines \(n_d\) and the two coordinates
 \(2n_r+n_c+n_d,2n_s+n_c+n_d\) then determine \(n_c\) modulo two.
 This recovers all counts. &#x25A1;</details>
-<article id="lem:undo_D"><header><a class="tag" href="#lem:undo_D">lem:undo_D</a><strong>Lemma 328</strong> Reading the exceptional cell in type \(D\)</header><div>Write \(\rho=\nabla^2\tau\), \(b=c_1(\jmath)\) and \(m=c_2(\iota)\).
+<article id="lem:undo_D"><header><a class="tag" href="#lem:undo_D">lem:undo_D</a><strong>Lemma 331</strong> Reading the exceptional cell in type \(D\)</header><div>Write \(\rho=\nabla^2\tau\), \(b=c_1(\jmath)\) and \(m=c_2(\iota)\).
 The change of color occurred exactly when \(m=b+1\),
 \(P_\rho(b,0)=r\) and the tail has no \(s\). The double descent and
 the tail determine the original \(D\) painting of given shapes.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/recovery.tex#L148">TeX</a> · Uses <a class="tag" href="#lem:d_interval">lem:d_interval</a> <a class="tag" href="#thm:algorithm_double_D">thm:algorithm_double_D</a> · Used in <a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a></div><details><summary>Lean · 5</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DInverse.lean#L31">PBP.correctD_recover</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DInverse.lean#L64">PBP.excessD_of_correct</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DInverse.lean#L73">PBP.excessD_perm</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DInverse.lean#L15">PaintedYoungDiagram.col0_eq</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/DInverse.lean#L82">PBP.double_injective_D</a></div></details></article>
@@ -3970,7 +3996,7 @@ and cannot be another \(r\). Monotonicity forces \(s\), a contradiction.
 Undo the change by restoring \(c\) in the second column and replacing
 the added tail \(c\) by \(r\). The raw first column is sorted and starts
 with \(b\) dots. All right cells are dots. &#x25A1;</details>
-<article id="lem:undo_B"><header><a class="tag" href="#lem:undo_B">lem:undo_B</a><strong>Lemma 329</strong> Reading the boundary in type \(B\)</header><div>The double descent and the tail determine the painting of given
+<article id="lem:undo_B"><header><a class="tag" href="#lem:undo_B">lem:undo_B</a><strong>Lemma 332</strong> Reading the boundary in type \(B\)</header><div>The double descent and the tail determine the painting of given
 shapes with \(c_1(\iota)\le c_1(\jmath)\), including its \(B\) label.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/recovery.tex#L169">TeX</a> · Uses <a class="tag" href="#thm:algorithm_double_B">thm:algorithm_double_B</a> · Used in <a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a></div><details><summary>Lean · 6</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BInverse.lean#L15">PBP.extraB_c</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BInverse.lean#L18">PBP.extraB_min</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BInverse.lean#L34">PBP.extraB_eq</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BInverse.lean#L60">PBP.boundary_recover</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BInverse.lean#L73">PBP.first_Q_eq</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BInverse.lean#L91">PBP.double_injective_B</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The extra letter is \(c\) if present, otherwise the least tail letter.
 For an extra \(c\) or \(s\) the original label is respectively \(B^+\)
@@ -3981,7 +4007,7 @@ A missing left column uses a fictitious boundary dot.
 Removing the extra letter recovers the sorted right excess.
 Above the boundary both sides have dots. Dot matching determines
 the entire first left column, whose only possible other letter is \(c\). &#x25A1;</details>
-<article id="thm:bd_inverse"><header><a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a><strong>Theorem 330</strong> Proposition 3.15(b) and injectivity in Proposition 11.4</header><div>On special paintings of a fixed dual partition in type \(B\) or \(D\),
+<article id="thm:bd_inverse"><header><a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a><strong>Theorem 333</strong> Proposition 3.15(b) and injectivity in Proposition 11.4</header><div>On special paintings of a fixed dual partition in type \(B\) or \(D\),
 each of the following maps is injective.
 \[
 \tau\longmapsto(\nabla^2\tau,\tau_t),\qquad
@@ -4000,7 +4026,7 @@ are empty. Equal first descents imply equal second descents. &#x25A1;</details>
 <div class="text">Write \(X_b(\check{\mathcal O})\) for the list of special paintings.
 Here \(b\) distinguishes \(B\) from \(D\) and the two \(B\) labels occur
 in one list. Write \(d,rc,s\) for the three classes of a tail.</div>
-<article id="lem:tail_exponents"><header><a class="tag" href="#lem:tail_exponents">lem:tail_exponents</a><strong>Lemma 331</strong> Support of the tail polynomials</header><div>For \(k&gt;0\) the terms of \(T_k\) have degree \(2k\) and the initial
+<article id="lem:tail_exponents"><header><a class="tag" href="#lem:tail_exponents">lem:tail_exponents</a><strong>Lemma 334</strong> Support of the tail polynomials</header><div>For \(k&gt;0\) the terms of \(T_k\) have degree \(2k\) and the initial
 \(B\) polynomial for \(2j\) has degree \(2j+1\). In both cases the
 support in each class is given by the middle column below.
 For \(H_k\) use the additional condition in the last column.
@@ -4018,7 +4044,7 @@ the presence of \(s\) or \(c\). The class and exponents recover the tail.</div><
 \(p+q+2=a+b+2n\) and \(p\equiv a\bmod 2\). Apply this to each
 summand. In a tail, \(q=2n_s+n_c+n_d\) and \(n_d\) is one exactly
 in class \(d\). Apply Lemma <a class="tag" href="#lem:tail_counts">lem:tail_counts</a>. &#x25A1;</details>
-<article id="lem:part_permutations"><header><a class="tag" href="#lem:part_permutations">lem:part_permutations</a><strong>Lemma 332</strong> From injections to permutations</header><div>Partition \(X_b\) by tail class. Suppose each of the three lists
+<article id="lem:part_permutations"><header><a class="tag" href="#lem:part_permutations">lem:part_permutations</a><strong>Lemma 335</strong> From injections to permutations</header><div>Partition \(X_b\) by tail class. Suppose each of the three lists
 injects into its own list of candidates and the candidate lengths
 equal the three masses of the recursion. Each image list is then
 a permutation of its candidate list.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/recovery.tex#L251">TeX</a> · Uses <a class="tag" href="#thm:sc_mass">thm:sc_mass</a> · Used in <a class="tag" href="#thm:bd_coefficients">thm:bd_coefficients</a></div><details><summary>Lean · 10</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L9">SignatureCounts.part</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L19">SignatureCounts.all_terms</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L23">SignatureCounts.Recovers</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L33">SignatureCounts.length_sum</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L42">SignatureCounts.all_lengths</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L58">SignatureCounts.perm_parts</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L75">DualPart.bdList</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L81">DualPart.nodup_bdList</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L93">DualPart.mem_bdSpecial</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L113">DualPart.bd_total</a></div></details></article>
@@ -4026,7 +4052,7 @@ a permutation of its candidate list.</div><div class="metadata"><a href="https:/
 length is at most the target length. The three differences are
 nonnegative with sum zero by Theorem <a class="tag" href="#thm:sc_mass">thm:sc_mass</a>. Each
 inclusion therefore preserves every multiplicity. &#x25A1;</details>
-<article id="thm:bd_coefficients"><header><a class="tag" href="#thm:bd_coefficients">thm:bd_coefficients</a><strong>Theorem 333</strong> Proposition 10.11 for the special shapes</header><div>For every good-parity \(B,D\) dual orbit and \(\wp=\varnothing\),
+<article id="thm:bd_coefficients"><header><a class="tag" href="#thm:bd_coefficients">thm:bd_coefficients</a><strong>Theorem 336</strong> Proposition 10.11 for the special shapes</header><div>For every good-parity \(B,D\) dual orbit and \(\wp=\varnothing\),
 Definition <a class="tag" href="#def:sc_step">def:sc_step</a> gives the exact signature polynomial
 in each of the three classes. This equality holds coefficient by
 coefficient and after evaluation in any commutative semiring.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/recovery.tex#L270">TeX</a> · Uses <a class="tag" href="#lem:tail_exponents">lem:tail_exponents</a> <a class="tag" href="#lem:part_permutations">lem:part_permutations</a> <a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a> <a class="tag" href="#lem:balanced_image">lem:balanced_image</a> · Used in <a class="tag" href="#thm:bd_map">thm:bd_map</a> <a class="tag" href="#lem:quasi_bd_onto">lem:quasi_bd_onto</a></div><details><summary>Lean · 18</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalBase.lean#L51">DualPart.bd_empty_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalBase.lean#L65">DualPart.b_one_data</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalBase.lean#L93">DualPart.bd_one_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalLists.lean#L130">DualPart.bd_double</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L61">DualPart.bd_step_numbers</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L9">SignatureCounts.record</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L13">SignatureCounts.candidates</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L17">SignatureCounts.combined</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L20">SignatureCounts.mem_candidates</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L38">SignatureCounts.Recovers.candidates</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L91">DualPart.bd_step_member</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalStep.lean#L116">DualPart.bd_step_subperm</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean#L15">DualPart.bd_step_perm</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean#L25">DualPart.bd_step_recovers</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean#L40">DualPart.bd_recovers</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean#L55">DualPart.prop_10_11_special</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean#L60">DualPart.prop_10_11_polynomial</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean#L69">DualPart.prop_11_4_coordinates</a></div></details></article>
@@ -4050,7 +4076,7 @@ Each occurrence contributes
 \]
 Taking signatures of the two permutations proves the assertion,
 even when several pairs have the same sum. &#x25A1;</details>
-<article id="thm:bd_map"><header><a class="tag" href="#thm:bd_map">thm:bd_map</a><strong>Theorem 334</strong> The actual map of Proposition 11.4</header><div>For \(r_2&gt;0\) the map \(\tau\mapsto(\rho,\tau_t)\) into
+<article id="thm:bd_map"><header><a class="tag" href="#thm:bd_map">thm:bd_map</a><strong>Theorem 337</strong> The actual map of Proposition 11.4</header><div>For \(r_2&gt;0\) the map \(\tau\mapsto(\rho,\tau_t)\) into
 \(X_b(\check{\mathcal O}'')\) times the set of legal \(D\) columns of
 height \(k\) is injective. It is bijective when \(r_2&gt;r_3\).
 For \(r_2=r_3\) the image consists exactly of pairs satisfying
@@ -4068,20 +4094,20 @@ column. The executable map uses this sort and the two descents.
 The permutation of candidate lists now gives the asserted image.
 Finally the second BV column is \(r_2-1\) in the strict case and
 \(r_2\) at a tie. Both shifts are \(r_2-1\). &#x25A1;</details>
-<h2 id="chap:quasi"><small>Chapter 29</small>Quasi-distinguished orbits and fixed real forms</h2>
+<h2 id="chap:quasi"><small>Chapter 30</small>Quasi-distinguished orbits and fixed real forms</h2>
 <div class="text">We prove the bijections for the actual cycle maps. All partitions have
 good parity. The labels in this chapter are \(B,C,D,M\) with both choices
 of the \(B\) label included. The geometric identification in (9.16)
 is an input when passing from diagrams to admissible orbit data.</div>
 <h3>Deleting columns and primitive pairs</h3>
-<article id="def:quasi"><header><a class="tag" href="#def:quasi">def:quasi</a><strong>Definition 335</strong> Definitions 3.5 and 4.8</header><div>A dual partition is quasi-distinguished when no distinguished pair
+<article id="def:quasi"><header><a class="tag" href="#def:quasi">def:quasi</a><strong>Definition 338</strong> Definitions 3.5 and 4.8</header><div>A dual partition is quasi-distinguished when no distinguished pair
 \((r_i,r_{i+1})\) is equal and positive. Here \(i\) is even in \(B,D\)
 and odd in \(C,M\). Denote the set of marked diagrams in Definition 9.3
 of BV shape \(\mathcal O\) by \(\mathbf{MYD}_\star(\mathcal O)\). For list
 computations keep precisely as many entries as the number of positive
 columns, including zero pairs at intermediate lengths. Regard a
 diagram \(E\) as the element \([E]\) of the free abelian group.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/quasi.tex#L11">TeX</a> · Uses <a class="tag" href="#def:bv_columns">def:bv_columns</a> <a class="tag" href="#def:algorithm_inputs">def:algorithm_inputs</a> <a class="tag" href="#def:marked_cycle">def:marked_cycle</a> · Used in <a class="tag" href="#lem:quasi_bit">lem:quasi_bit</a> <a class="tag" href="#thm:tail_recovery">thm:tail_recovery</a></div><details><summary>Lean · 7</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Quasi.lean#L51">DualPart.Quasi</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Diagram.lean#L52">DualPart.IsDiagram</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Singleton.lean#L62">DualPart.BDParam</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Singleton.lean#L75">DualPart.BDParam.mem</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L100">DualPart.BDExt</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L122">DualPart.CMExt</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L107">DualPart.DiagramSet</a></div></details></article>
-<article id="lem:quasi_bit"><header><a class="tag" href="#lem:quasi_bit">lem:quasi_bit</a><strong>Lemma 336</strong> The primitive bit</header><div>Quasi-distinction passes to the tail. Starting with \(B,D\) and
+<article id="lem:quasi_bit"><header><a class="tag" href="#lem:quasi_bit">lem:quasi_bit</a><strong>Lemma 339</strong> The primitive bit</header><div>Quasi-distinction passes to the tail. Starting with \(B,D\) and
 at least two rows, a primitive selection amounts to a selection
 after two descents and a bit for \((r_2,r_3)\). The bit can be one
 precisely in type \(B\) or when a positive third row exists.
@@ -4094,7 +4120,7 @@ index zero and decrement the remaining indices. The original
 index zero records a strict drop of even size. A drop to zero
 is even in type \(M\) and odd in \(C\). Prepending the bit and
 shifting the remaining indices back gives the inverse. &#x25A1;</details>
-<article id="lem:quasi_single"><header><a class="tag" href="#lem:quasi_single">lem:quasi_single</a><strong>Lemma 337</strong> A single diagram</header><div>Every extended painting of a quasi-distinguished orbit gives
+<article id="lem:quasi_single"><header><a class="tag" href="#lem:quasi_single">lem:quasi_single</a><strong>Lemma 340</strong> A single diagram</header><div>Every extended painting of a quasi-distinguished orbit gives
 one term \([E]\) with \(E\in\mathbf{MYD}_\star(\mathcal O)\).
 In a nonempty descent the tail of a diagram lies over the
 next BV shape. The first pair has absolute size \(c_1-c_2\).
@@ -4107,7 +4133,7 @@ base singleton and apply nonvanishing and the width theorem.
 Rows of length one account for \(c_1-c_2\) boxes. Their marks are
 equal and nonnegative in the symplectic case. &#x25A1;</details>
 <h3>The two-step inverse</h3>
-<article id="lem:quasi_bd_inj"><header><a class="tag" href="#lem:quasi_bd_inj">lem:quasi_bd_inj</a><strong>Lemma 338</strong> Lemma 11.13</header><div>For \(B,D\) and a quasi-distinguished dual orbit, equal computed
+<article id="lem:quasi_bd_inj"><header><a class="tag" href="#lem:quasi_bd_inj">lem:quasi_bd_inj</a><strong>Lemma 341</strong> Lemma 11.13</header><div>For \(B,D\) and a quasi-distinguished dual orbit, equal computed
 cycles force equal extended paintings.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/quasi.tex#L74">TeX</a> · Uses <a class="tag" href="#lem:quasi_single">lem:quasi_single</a> <a class="tag" href="#lem:actual_two_steps">lem:actual_two_steps</a> <a class="tag" href="#thm:det_cancel">thm:det_cancel</a> <a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a> · Used in <a class="tag" href="#lem:quasi_bd_onto">lem:quasi_bd_onto</a> <a class="tag" href="#thm:quasi_bd">thm:quasi_bd</a> <a class="tag" href="#thm:quasi_cm">thm:quasi_cm</a></div><details><summary>Lean · 16</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Diagram.lean#L31">ILS.outerPost</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Diagram.lean#L33">ILS.outerPost_twice</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Diagram.lean#L38">ILS.innerPreTwist_twice</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L8">ILS.mark_post</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L13">ILS.mark_det</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L44">PBP.stitch</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L48">PBP.standard_singleton</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L61">PBP.stitch_cancel</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L90">DualPart.bd_mid_zero</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L102">DualPart.BDParam.standard</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiInjection.lean#L37">DualPart.BDParam.one_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiInjection.lean#L49">DualPart.BDParam.last_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/Singleton.lean#L95">DualPart.BDParam.double</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiInjection.lean#L69">DualPart.BDParam.cancel</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiInjection.lean#L82">DualPart.stitch_recover</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiInjection.lean#L95">DualPart.lemma_11_13</a></div></details></article>
 <details class="proof"><summary>Proof</summary>For a one-column output, use the common empty descent, the
 signature and \(\varepsilon_\tau\). This includes
@@ -4126,7 +4152,7 @@ on \(F\) gives both the inner cycle and the bit. At empty \(D\) this
 bit is forced to zero by Lemma <a class="tag" href="#lem:quasi_bit">lem:quasi_bit</a>.
 Induction recovers the double descent, and
 Theorem <a class="tag" href="#thm:bd_inverse">thm:bd_inverse</a> recovers \(\tau\). &#x25A1;</details>
-<article id="lem:quasi_bd_onto"><header><a class="tag" href="#lem:quasi_bd_onto">lem:quasi_bd_onto</a><strong>Lemma 339</strong> Lemma 11.14</header><div>Each \(E\in\mathbf{MYD}_\star(\mathcal O)\) has the form
+<article id="lem:quasi_bd_onto"><header><a class="tag" href="#lem:quasi_bd_onto">lem:quasi_bd_onto</a><strong>Lemma 342</strong> Lemma 11.14</header><div>Each \(E\in\mathbf{MYD}_\star(\mathcal O)\) has the form
 \(\Delta^e L_{\widehat\tau}\), with \(e=0\) for the empty \(D\) input.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/quasi.tex#L104">TeX</a> · Uses <a class="tag" href="#lem:quasi_bd_inj">lem:quasi_bd_inj</a> <a class="tag" href="#thm:algorithm_signed_column_D">thm:algorithm_signed_column_D</a> <a class="tag" href="#thm:bd_map">thm:bd_map</a> <a class="tag" href="#thm:bd_coefficients">thm:bd_coefficients</a> · Used in <a class="tag" href="#thm:quasi_bd">thm:quasi_bd</a> <a class="tag" href="#thm:quasi_cm">thm:quasi_cm</a></div><details><summary>Lean · 13</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiBase.lean#L8">PBP.last_signed</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiBase.lean#L42">DualPart.HasBDPreimage</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiBase.lean#L50">DualPart.single_signs</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiBase.lean#L63">DualPart.preimage_one_B</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiBase.lean#L93">DualPart.preimage_empty_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiBase.lean#L99">DualPart.preimage_tail_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiBase.lean#L116">DualPart.preimage_last_D</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/StandardDiagram.lean#L24">ILS.mark_unsigned</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L10">DualPart.bd_mark_size</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L22">DualPart.bd_mark_choice</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L33">DualPart.unstitch</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L59">DualPart.bd_preimage_step</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L83">DualPart.lemma_11_14</a></div></details></article>
 <details class="proof"><summary>Proof</summary>In type \(B\) with at most one dual row, choose the class \(s\) if
 the first mark vanishes, \(d\) if both marks have the same nonzero
@@ -4143,7 +4169,7 @@ Induction supplies its painting and determinant bit, which can be
 inserted as the first primitive bit by Lemma <a class="tag" href="#lem:quasi_bit">lem:quasi_bit</a>.
 The strict case of Theorem <a class="tag" href="#thm:bd_map">thm:bd_map</a> restores the painting
 with exactly the required tail. Substitution in (11.11) gives \(E\). &#x25A1;</details>
-<article id="thm:quasi_bd"><header><a class="tag" href="#thm:quasi_bd">thm:quasi_bd</a><strong>Theorem 340</strong> Proposition 11.15</header><div>Except for empty \(D\), the map
+<article id="thm:quasi_bd"><header><a class="tag" href="#thm:quasi_bd">thm:quasi_bd</a><strong>Theorem 343</strong> Proposition 11.15</header><div>Except for empty \(D\), the map
 \((\widehat\tau,e)\mapsto\Delta^e L_{\widehat\tau}\) is injective
 and its image is exactly \(\mathbf{MYD}_\star(\mathcal O)\) inside the
 free abelian group.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/quasi.tex#L134">TeX</a> · Uses <a class="tag" href="#thm:det_cancel">thm:det_cancel</a> <a class="tag" href="#lem:quasi_bd_inj">lem:quasi_bd_inj</a> <a class="tag" href="#lem:quasi_bd_onto">lem:quasi_bd_onto</a> <a class="tag" href="#thm:integral_cycle">thm:integral_cycle</a> · Used in <a class="tag" href="#thm:fixed_form">thm:fixed_form</a></div><details><summary>Lean · 2</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L103">DualPart.bdCycle</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/BDQuasiImage.lean#L111">DualPart.prop_11_15</a></div></details></article>
@@ -4151,7 +4177,7 @@ free abelian group.</div><div class="metadata"><a href="https://github.com/jiaju
 the widths agree. Cancel the determinant by Theorem <a class="tag" href="#thm:det_cancel">thm:det_cancel</a>
 and apply Lemma <a class="tag" href="#lem:quasi_bd_inj">lem:quasi_bd_inj</a>. Lemmas <a class="tag" href="#lem:quasi_single">lem:quasi_single</a>
 and <a class="tag" href="#lem:quasi_bd_onto">lem:quasi_bd_onto</a> give the two inclusions. &#x25A1;</details>
-<article id="thm:quasi_cm"><header><a class="tag" href="#thm:quasi_cm">thm:quasi_cm</a><strong>Theorem 341</strong> Proposition 11.17(c)</header><div>In types \(C,M\) the map \(\widehat\tau\mapsto L_{\widehat\tau}\)
+<article id="thm:quasi_cm"><header><a class="tag" href="#thm:quasi_cm">thm:quasi_cm</a><strong>Theorem 344</strong> Proposition 11.17(c)</header><div>In types \(C,M\) the map \(\widehat\tau\mapsto L_{\widehat\tau}\)
 is injective and its image is exactly \(\mathbf{MYD}_\star(\mathcal O)\).</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/quasi.tex#L152">TeX</a> · Uses <a class="tag" href="#thm:cm_inverse">thm:cm_inverse</a> <a class="tag" href="#thm:cm_recover">thm:cm_recover</a> <a class="tag" href="#lem:quasi_bd_inj">lem:quasi_bd_inj</a> <a class="tag" href="#lem:quasi_bd_onto">lem:quasi_bd_onto</a> <a class="tag" href="#lem:quasi_single">lem:quasi_single</a> · Used in <a class="tag" href="#thm:fixed_form">thm:fixed_form</a></div><details><summary>Lean · 7</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L16">DualPart.cm_bd_param</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L29">DualPart.cm_zero_selection</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L43">DualPart.cm_quasi_injective</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L68">DualPart.cm_preimage_step</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L118">DualPart.zeroM_mem</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L124">DualPart.cmCycle</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CMQuasi.lean#L128">DualPart.prop_11_17_c</a></div></details></article>
 <details class="proof"><summary>Proof</summary>The strict lift recovers the twisted input by deleting the
 diagonal after undoing the character. Recover the bit and the
@@ -4165,7 +4191,7 @@ a bit. Lift the painting by Theorem <a class="tag" href="#thm:cm_inverse">thm:cm
 and insert the bit by Lemma <a class="tag" href="#lem:quasi_bit">lem:quasi_bit</a>. For \(C\) with
 one row the missing bit is zero. Empty \(M\) gives the empty diagram. &#x25A1;</details>
 <h3>Fixing the real form</h3>
-<article id="thm:fixed_form"><header><a class="tag" href="#thm:fixed_form">thm:fixed_form</a><strong>Theorem 342</strong> The combinatorial statements in Propositions 4.10 and 4.11</header><div>Fix \((p,q)\). Every extended painting of this signature has a
+<article id="thm:fixed_form"><header><a class="tag" href="#thm:fixed_form">thm:fixed_form</a><strong>Theorem 345</strong> The combinatorial statements in Propositions 4.10 and 4.11</header><div>Fix \((p,q)\). Every extended painting of this signature has a
 nonzero integral cycle of coefficient one on its support. Its
 terms have the prescribed BV shape and signature, and forgetting
 the markings is injective on the support. This assertion holds
@@ -4180,14 +4206,14 @@ its diagram at the common width, hence its signature. All
 determinant twists preserve this signature, so the inverse
 of any diagram of signature \((p,q)\) has the same signature. &#x25A1;</details>
 <h3>The row hypothesis in Lemma 11.10</h3>
-<article id="lem:cut_support"><header><a class="tag" href="#lem:cut_support">lem:cut_support</a><strong>Lemma 343</strong> The two truncation supports</header><div>A one-box truncation selects the terms with positive mark in
+<article id="lem:cut_support"><header><a class="tag" href="#lem:cut_support">lem:cut_support</a><strong>Lemma 346</strong> The two truncation supports</header><div>A one-box truncation selects the terms with positive mark in
 the chosen coordinate, then subtracts one from that coordinate.
 Equality of two such truncated integral cycles of the same shape
 implies that the original lists contain the same surviving terms.</div><div class="metadata"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/src/chapters/quasi.tex#L206">TeX</a> · Uses <a class="tag" href="#thm:integral_cycle">thm:integral_cycle</a> <a class="tag" href="#lem:actual_two_steps">lem:actual_two_steps</a> · Used in <a class="tag" href="#lem:twist_obstruction">lem:twist_obstruction</a> <a class="tag" href="#prop:equal_rows">prop:equal_rows</a> <a class="tag" href="#thm:tail_recovery">thm:tail_recovery</a></div><details><summary>Lean · 12</summary><div class="links"><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L9">ACResult.cut</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L11">ACResult.live</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L13">ACResult.dec</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L15">ACResult.mem_cut</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L31">ACResult.mem_dec</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L42">ACResult.cut_ne</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L47">ACResult.cut_mem_transfer</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L58">ACResult.UnitCoeffs.cut</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L53">ACResult.Width.cut</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L63">ACResult.mem_family</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/CutSupport.lean#L72">ACResult.mark_family</a><a href="https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/MYD/TailRecovery.lean#L34">DualPart.BDParam.cut_perm</a></div></details></article>
 <details class="proof"><summary>Proof</summary>Each surviving term has a first pair. The operation preserves
 list width and unit coefficients. Pass to a permutation and
 restore the removed unit, which determines the full original term. &#x25A1;</details>
-<article id="lem:twist_obstruction"><header><a class="tag" href="#lem:twist_obstruction">lem:twist_obstruction</a><strong>Lemma 344</strong> Lemma 11.9</header><div>In types \(B,D\) let \(r_1&gt;r_3\) and let \(L,K\) be two computed cycles
+<article id="lem:twist_obstruction"><header><a class="tag" href="#lem:twist_obstruction">lem:twist_obstruction</a><strong>Lemma 347</strong> Lemma 11.9</header><div>In types \(B,D\) let \(r_1&gt;r_3\) and let \(L,K\) be two computed cycles
 for the same dual partition. For any integer \(j\),
 \[
 T^{j+1}(L^-\circledast(0,0))=T^j(K^+\circledast(0,0))
@@ -4204,7 +4230,7 @@ since the alternative in (11.8) would require an \(s\) or \(c\)
 in addition to \(d\) and hence \(q_t\ge2\). Use the minus branch.
 Undoing \(T^j\) leaves a strictly negative first coordinate at
 length two on the left. On the right that coordinate is nonnegative. &#x25A1;</details>
-<article id="prop:equal_rows"><header><a class="tag" href="#prop:equal_rows">prop:equal_rows</a><strong>Proposition 345</strong> Counterexample to the unrestricted Lemma 11.10</header><div>For \(D\) with dual partition \((1^6)\) take the single rows
+<article id="prop:equal_rows"><header><a class="tag" href="#prop:equal_rows">prop:equal_rows</a><strong>Proposition 348</strong> Counterexample to the unrestricted Lemma 11.10</header><div>For \(D\) with dual partition \((1^6)\) take the single rows
 \(rdd\) and \(rcd\) on the left, with empty right diagram.
 Both have signature \((4,2)\) and \(\varepsilon=1\).
 They give the same cycle with nonzero positive truncation,
@@ -4214,7 +4240,7 @@ but the respective tail signatures are \((2,0)\) and \((1,1)\).</div><div class=
 single diagram \(((1,0),(0,0),(0,0),(0,0),(1,0))\).
 All columns have height one, so the interval correction
 in Definition 3.14 leaves these computations unchanged. &#x25A1;</details>
-<article id="thm:tail_recovery"><header><a class="tag" href="#thm:tail_recovery">thm:tail_recovery</a><strong>Theorem 346</strong> Lemma 11.10 with the gap after two descents</header><div>Exclude empty \(D\). Add the assumption
+<article id="thm:tail_recovery"><header><a class="tag" href="#thm:tail_recovery">thm:tail_recovery</a><strong>Theorem 349</strong> Lemma 11.10 with the gap after two descents</header><div>Exclude empty \(D\). Add the assumption
 \[
 r_2=r_3&gt;0\quad\Longrightarrow\quad r_3&gt;r_5 .
 \]
@@ -4236,7 +4262,7 @@ the negative witness in Lemma <a class="tag" href="#lem:twist_obstruction">lem:t
 occur on the right. That lemma applies to the twice-descended
 partition precisely by \(r_3&gt;r_5\). Interchanging left and right
 finishes the proof. &#x25A1;</details>
-<h2 id="chap:status"><small>Chapter 30</small>Scope of the formal results</h2>
+<h2 id="chap:status"><small>Chapter 31</small>Scope of the formal results</h2>
 <div class="text">The reference in a heading identifies the paper statement.
 A link to Lean refers to the precise result stated here, including
 its hypotheses. Several local arguments can contribute to one

@@ -1,0 +1,54 @@
+\chapter{Changing the primitive selection}
+\label{chap:selection}
+
+\section{The tail at a selected pair}
+
+\begin{definition}[Tail for (10.7)]
+  \label{def:selected_tail}
+  \lean{PBP.cutB, PBP.cutD, PBP.extraBAt, PBP.slice, PBP.selectedTail, DualPart.tailSizeBD}
+  \leanok
+  \uses{def:paperTail, lem:d_interval, lem:weyl_columns}
+  Put $h_B=\max(c_1(\iota),c_2(\jmath))$ and
+  $h_D=\max(c_1(\jmath),c_2(\iota)-1)$. In $B$ use the entries
+  of column one of $Q$ below row $h_B$, with the additional
+  symbol read at the boundary $h_B$. In $D$ use the entries of
+  column one of $P$ below row $h_D$, with the interval rule of
+  Lemma~\ref{lem:d_interval}. For the empty $D$ input take the
+  formal single symbol $d$ as in [BMSZb, Section 10.5].
+\end{definition}
+
+\begin{lemma}[Length of the tail]
+  \label{lem:selected_length}
+  \lean{DualPart.cutB_eq, DualPart.cutD_eq, DualPart.selectedTail_length_B, DualPart.selectedTail_length_D, PBP.selectedTail_B, PBP.selectedTail_D}
+  \leanok
+  \uses{def:selected_tail}
+  For good parity and every selection the tail has length
+  $k=\lfloor(r_1-r_2)/2\rfloor+1$. On the special nonempty
+  shapes the rule agrees with Definition~\ref{def:paperTail}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Formula (8.9) gives $h_B=r_2/2$ and
+  $h_D=\max(0,(r_2-1)/2)$. The two slots are exchanged if
+  $(2,3)$ is selected. Taking the larger height after accounting
+  for the shift by one in $D$ removes this dependence. Subtract
+  the height from the first column and add one in $B$.
+\end{proof}
+
+\begin{lemma}[Failure of the printed cut]
+  \label{lem:selected_witness}
+  \lean{DualPart.CutExample.selected_B, DualPart.CutExample.selected_D}
+  \leanok
+  \uses{lem:selected_length}
+  In $B^+$ take $(2,2)$ and the single row $sr$ in $Q$.
+  In $D$ take $(3,3,1,1)$ and two rows $sr$ in $P$.
+  In each case select $(2,3)$. The printed cut gives two
+  symbols although $k=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first painting gives $c,s$ at the printed cut and $c$
+  at the corrected cut. The second gives $s,s$ and $s$ respectively.
+  The finite checks include the allowed symbols, layers, matching
+  dots and uniqueness in rows and columns.
+\end{proof}
