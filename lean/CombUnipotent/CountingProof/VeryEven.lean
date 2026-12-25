@@ -1,4 +1,5 @@
 import CombUnipotent.Orbit.VeryEvenInduction
+import CombUnipotent.Orbit.ComplexExistence
 import CombUnipotent.CountingProof.RelevanceFlags
 
 /-! # The two matrix orbits and their inducing flags in Counting (2.11) -/
@@ -69,5 +70,28 @@ theorem matrix_classes_of_one (h : DualOrbit xs (root s)) (hs : RowType C s 0)
   · intro i
     rw [real_iff (hm i) (hk i) hb,he]
     exact hrx i
+
+theorem bv_matrix (h : DualOrbit xs (root s)) (hs : RowType C s 0)
+    (hz : Form xs s C.gradingSignature) :
+    ∃ T ∈ C.g, HasColumns T (bvFull xs (root s)) :=
+  h.matrix (by rw [hs.sign]; cases s <;> rfl) (hz.dimension.symm.trans C.gradingSignature_sum)
+
+/-- Construct both classes directly from the dual partition and
+the ambient space. No orbit representative needs to be given. -/
+theorem matrix_classes (h : DualOrbit xs (root s)) (hs : RowType C s 0)
+    (hz : Form xs s C.gradingSignature) (hr : root s = .D) (hg : ∀ x ∈ xs, x%2 = 0) :
+    ∃ M, MatrixClasses C xs s M := by
+  obtain ⟨T,ht,hc⟩ := bv_matrix h hs hz
+  exact matrix_classes_of_one h hs hz hr (by rw [good,hr]; exact very_even_good_empty.mp hg) ht hc
+
+/-- Counting Lemma 2.17 and Proposition 2.19(b) for the exceptional
+case, with actual skew matrices and the real inducing flag condition. -/
+theorem exceptional_matrices (h : DualOrbit xs (root s)) (hs : RowType C s 0)
+    (hz : Form xs s C.gradingSignature) (he : Exceptional xs s) :
+    ∃ M, MatrixClasses C xs s M ∧ ¬ SpecialOrbit C (M .I) (M .II) ∧
+      ∀ i, (∃ P, Isotropic C P ∧ InductionAt C (M i) (bad xs s) P) ↔ i = .I := by
+  obtain ⟨M,hm⟩ := matrix_classes h hs hz (by rw [he.1]; rfl) (exceptional_iff.mp he).2.2
+  exact ⟨M,hm,fun h₀ ↦ hm.same.mp h₀ ((exceptional_split h hs hz).mp he).1,
+    fun i ↦ (hm.real i).symm.trans (unique_relevant h hz he)⟩
 
 end BMSZ.Counting
