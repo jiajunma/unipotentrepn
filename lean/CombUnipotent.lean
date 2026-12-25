@@ -144,3 +144,4 @@ import CombUnipotent.Construction.Count
 import CombUnipotent.Construction.Examples
 import CombUnipotent.Construction.Node
 import CombUnipotent.Construction.Recovery
+import CombUnipotent.Construction.Howe
