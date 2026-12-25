@@ -35,6 +35,4 @@ import CombUnipotent.Classical.Descent
 import CombUnipotent.Classical.Signature
 import CombUnipotent.Classical.Marking
 import CombUnipotent.Classical.RankOne
-import CombUnipotent.Analysis.Parameters
-import CombUnipotent.Analysis.Oscillator
-import CombUnipotent.Analysis.Haar
+import CombUnipotent.Analysis.Double
