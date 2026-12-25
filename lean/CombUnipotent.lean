@@ -60,3 +60,4 @@ import CombUnipotent.MYD.BalancedTail
 import CombUnipotent.MYD.OrthogonalTests
 import CombUnipotent.MYD.CycleNonzero
 import CombUnipotent.MYD.CycleWidth
+import CombUnipotent.MYD.DescentSignature
