@@ -71,3 +71,4 @@ import CombUnipotent.MYD.BDQuasiInjection
 import CombUnipotent.MYD.BDQuasiImage
 import CombUnipotent.MYD.CMQuasi
 import CombUnipotent.MYD.FixedForm
+import CombUnipotent.MYD.BalancedCollision
