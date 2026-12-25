@@ -26,6 +26,11 @@ that no descent check fails. On every ordinary good-parity orbit,
 the [integral cycle](https://jiajunma.github.io/unipotentrepn/reader.html#thm:integral_cycle)
 of each input is nonzero, with coefficient one on its support. The two
 one-box truncations satisfy [Proposition 11.8](https://jiajunma.github.io/unipotentrepn/reader.html#thm:orthogonal_nonzero).
+The [fixed-form bijections](https://jiajunma.github.io/unipotentrepn/reader.html#thm:fixed_form)
+recover all markings for quasi-distinguished dual partitions in B, C, D
+and the metaplectic case. The [row hypothesis for Lemma 11.10](https://jiajunma.github.io/unipotentrepn/reader.html#thm:tail_recovery)
+is automatic there. The [six-row example](https://jiajunma.github.io/unipotentrepn/reader.html#prop:equal_rows)
+explains its role outside that range.
 
 The project pins Lean and mathlib to v4.37.1. From `lean/`, run
 `lake exe cache get` on a fresh checkout, then `lake build`.

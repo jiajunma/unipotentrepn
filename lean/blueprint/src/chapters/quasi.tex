@@ -200,3 +200,104 @@ is an input when passing from diagrams to admissible orbit data.
   determinant twists preserve this signature, so the inverse
   of any diagram of signature $(p,q)$ has the same signature.
 \end{proof}
+
+\section{The row hypothesis in Lemma 11.10}
+
+\begin{lemma}[The two truncation supports]
+  \label{lem:cut_support}
+  \lean{ACResult.cut, ACResult.live, ACResult.dec, ACResult.mem_cut, ACResult.mem_dec, ACResult.cut_ne, ACResult.cut_mem_transfer}
+  \lean{ACResult.UnitCoeffs.cut, ACResult.Width.cut, ACResult.mem_family, ACResult.mark_family, DualPart.BDParam.cut_perm}
+  \leanok
+  \uses{thm:integral_cycle, lem:actual_two_steps}
+  A one-box truncation selects the terms with positive mark in
+  the chosen coordinate, then subtracts one from that coordinate.
+  Equality of two such truncated integral cycles of the same shape
+  implies that the original lists contain the same surviving terms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each surviving term has a first pair. The operation preserves
+  list width and unit coefficients. Pass to a permutation and
+  restore the removed unit, which determines the full original term.
+\end{proof}
+
+\begin{lemma}[Lemma 11.9]
+  \label{lem:twist_obstruction}
+  \lean{DualPart.last_mark, DualPart.BDParam.strict_mark, DualPart.FirstTie, DualPart.BDParam.plain_mark, DualPart.BDParam.split, DualPart.BDParam.tie_both, DualPart.BDParam.both}
+  \lean{ACResult.opposite_twists, DualPart.lemma_11_9}
+  \leanok
+  \uses{lem:cut_support, thm:orthogonal_nonzero, thm:bd_map}
+  In types $B,D$ let $r_1>r_3$ and let $L,K$ be two computed cycles
+  for the same dual partition. For any integer $j$,
+  \[
+   T^{j+1}(L^-\circledast(0,0))=T^j(K^+\circledast(0,0))
+   \quad\Longrightarrow\quad T^{j+1}(L^-\circledast(0,0))=0 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $L^-\ne0$. Its tail symbol is $d$. We find a term of $L$
+  with both first marks positive. In the strict and one-column
+  cases this follows from the common first positive mark. At a
+  positive tie $r_2=r_3$, write $(p_t,q_t)$ for the tail signature.
+  The sum $p_t+q_t=r_1-r_2+2$ is at least four. If $q_t\ge2$
+  use the plus branch with first pair $(p_t,q_t-1)$. Otherwise
+  $q_t=1$, so $p_t\ge3$. The inner minus truncation must survive,
+  since the alternative in (11.8) would require an $s$ or $c$
+  in addition to $d$ and hence $q_t\ge2$. Use the minus branch.
+  Undoing $T^j$ leaves a strictly negative first coordinate at
+  length two on the left. On the right that coordinate is nonnegative.
+\end{proof}
+
+\begin{proposition}[Counterexample to the unrestricted Lemma 11.10]
+  \label{prop:equal_rows}
+  \lean{DualPart.EqualRows.common, DualPart.EqualRows.collision, DualPart.equal_rows_no_gap}
+  \leanok
+  \uses{lem:cut_support, thm:computeAll}
+  For $D$ with dual partition $(1^6)$ take the single rows
+  $rdd$ and $rcd$ on the left, with empty right diagram.
+  Both have signature $(4,2)$ and $\varepsilon=1$.
+  They give the same cycle with nonzero positive truncation,
+  but the respective tail signatures are $(2,0)$ and $(1,1)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The successive nonempty rows are $rdd,dd,dd,d,d$ and
+  $rcd,rd,rd,d,d$. In both cases the algorithm gives the
+  single diagram $((1,0),(0,0),(0,0),(0,0),(1,0))$.
+  All columns have height one, so the interval correction
+  in Definition 3.14 leaves these computations unchanged.
+\end{proof}
+
+\begin{theorem}[Lemma 11.10 with the gap after two descents]
+  \label{thm:tail_recovery}
+  \lean{PBP.plus_head, PBP.minus_head, PBP.cross, PBP.intermediate_match, PBP.no_cross, DualPart.BDParam.tail_sum}
+  \lean{DualPart.TailGap, DualPart.TailGap.inner, DualPart.Quasi.tailGap, DualPart.BDParam.tail_le, DualPart.BDParam.tail_eq, DualPart.lemma_11_10}
+  \leanok
+  \uses{lem:twist_obstruction, lem:cut_support, thm:bd_map, def:quasi}
+  Exclude empty $D$. Add the assumption
+  \[
+       r_2=r_3>0\quad\Longrightarrow\quad r_3>r_5 .
+  \]
+  The tail signatures agree if $L^+_1=L^+_2$ and the two
+  $\varepsilon$ agree, or if $L^-_1=L^-_2\ne0$.
+  Quasi-distinction implies the new assumption.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The sum of the two tail weights is fixed by the shapes.
+  If the positive truncations vanish, both first weights are zero.
+  For nonzero negative truncations both $\varepsilon$ vanish.
+  Otherwise compare surviving terms. Outside a positive tie
+  the first coordinate of every term is the first tail weight.
+  At a positive tie, if the first weight on the left is larger,
+  Lemma~\ref{lem:cut_support} forces surviving terms to come
+  from the left minus and right plus branches. The weights then
+  differ by one, hence so do the character exponents. The same
+  outer pair is added to all terms of a branch, so the entire
+  left minus branch survives. After undoing the common post-twist
+  the negative witness in Lemma~\ref{lem:twist_obstruction} cannot
+  occur on the right. That lemma applies to the twice-descended
+  partition precisely by $r_3>r_5$. Interchanging left and right
+  finishes the proof.
+\end{proof}

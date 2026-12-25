@@ -19,6 +19,7 @@
 | Construction §9.6，v7 (9.37) 最后一行 | 系数 2、截断下标和 $(1,1)$ | 最后一对中的两个数改成 $(-1-\delta_0)/2$ |
 | Construction §11.2，引理 11.3 末项，仅 v6 | 末格 $x_\tau$ 和尾签名定义 | $q_t=0$ 的等价条件是尾列全部为 $r$，v7 已修正 |
 | Construction §11.3，(11.10) | (11.11)–(11.14) 的运算次序 | B 型删去额外的 $+1$，与 D 型同为 $(p_t-q_t)/2$ |
+| Construction §11.3，引理 11.10 | 严格分支和等行分支的推导 | 若 $r_2=r_3>0$，增加假设 $r_3>r_5$。引理 11.13 已满足 |
 | Construction §11.5，v6 (11.28)，v7 (11.25) | $C$ 的指数，以及两支用截断前的签名计算指数 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
 
@@ -82,6 +83,19 @@ $\varepsilon_\tau=1$。命题 11.8 的证明本来就分别讨论 $q_t=0$ 和 $q
 实现还需要区分列高差的原始权和与论文定义的完整尾部。
 B 型按 §11.2 多取一个边界符号，D 型在特殊情形把首个多出的 $r$ 换成 $c$。
 这是实现补全。完整尾部使用 PBP.paperTailSignature 和 PBP.paperGammaTau。
+
+**引理 11.10 的适用范围。** D 型 $\check{\mathcal O}=(1^6)$，左图一行
+分别为 $rdd,rcd$，右图空。两个输入的签名同为 $(4,2)$，$\varepsilon=1$，
+循环同为系数一的 $[(1,0),(0,0),(0,0),(0,0),(1,0)]$，正截断也非零。
+尾签名却为 $(2,0)$ 和 $(1,1)$。
+[BalancedCollision.lean](../lean/CombUnipotent/MYD/BalancedCollision.lean)
+逐步核验两条下降链和循环。此例每列只有一格，整段判据和端点判据一致。
+等行分支在双下降后调用引理 11.9，需要原图的 $r_3>r_5$。
+[Crossing.lean](../lean/CombUnipotent/MYD/Crossing.lean) 证明引理 11.9，
+[TailRecovery.lean](../lean/CombUnipotent/MYD/TailRecovery.lean)
+证明增加上述条件的引理 11.10。唯一引用它的引理 11.13 已假设
+quasi-distinguished，因而不出现正的 $r_2=r_3$。
+命题 4.12 和 4.13 的组合结论对一般输入仍成立。
 
 ## 3. 按签名计数
 
