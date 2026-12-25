@@ -57,3 +57,107 @@
   injection is onto this list. The corrected tail contains no dots,
   so class $\{s\}$ is equivalent to $x_{\tau'}=s$.
 \end{proof}
+
+\section{Two rows in the orthogonal types}
+
+\begin{lemma}[Removing just the first decision]
+  \label{lem:counting_bd_erase}
+  \lean{DualPart.Counting.swapB_first, DualPart.Counting.undoBD, DualPart.Counting.undoBD_preserves, DualPart.Counting.BD.change}
+  \lean{DualPart.Counting.undoHead, DualPart.Counting.undoHead_of_absent, DualPart.Counting.undoHead_preserves}
+  \leanok
+  \uses{thm:all_pairs_B, lem:odd_tail}
+  Write $E$ for the map erasing $(2,3)$ from the selection of
+  a painting of type $B$ or $D$. All other decisions and the
+  label are kept. This is an equivalence preserving the
+  signature and the full corrected word before sorting.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the pair is absent, $E$ is the identity. Otherwise use the
+  exchange at index zero. For $B$ use the equivalence separately
+  at the two labels and take their disjoint union. For $D$
+  use the inverse of the two-column change at that index.
+\end{proof}
+
+\begin{definition}[Descent by a change of shape]
+  \label{def:counting_bd_conj}
+  \lean{DualPart.Counting.bd_cm_selection, DualPart.Counting.bdNaive, DualPart.Counting.bdDescend, DualPart.Counting.bdDescend_of_absent}
+  \lean{DualPart.Counting.bdDescend_cancel, DualPart.Counting.double_eq, DualPart.Counting.bdDescend_tail, DualPart.Counting.bdDescend_symbol, DualPart.Counting.bdDescend_bit}
+  \lean{DualPart.Counting.doubleMap, DualPart.Counting.doubleMap_fst, DualPart.Counting.doubleMap_tail}
+  \leanok
+  \uses{lem:counting_bd_erase, def:counting_cm}
+  Let $N$ be the one-step map with the leading pair absent
+  and $F$ the symplectic change erasing $(1,2)$. Use
+  $\nabla=F^{-1}NE$ on the orthogonal side. The next descent is
+  $NF$, so that $\nabla^2=N^2E$. The word for the tail of $\tau$
+  is exactly the ordinary word of $E\tau$. Sorting the word yields
+  a legal one-column $D$ painting $\tau_t$.
+\end{definition}
+
+\begin{lemma}[The inverse with later decisions]
+  \label{lem:counting_bd_records}
+  \lean{DualPart.Counting.bd_word, DualPart.Counting.bd_numbers, DualPart.Counting.record_injective, DualPart.Counting.tie_image}
+  \lean{DualPart.Counting.record_mem, DualPart.Counting.record_perm, DualPart.Counting.record_inverse}
+  \leanok
+  \uses{thm:all_recurrences, thm:bd_inverse, lem:tail_exponents}
+  Suppose $(2,3)$ is absent and $r_2>0$. In each fixed tail
+  class, recording the tail signature and the double descent
+  gives each admissible pair exactly once, even if the new first
+  pair after double descent is selected.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The class and its exponents specify the ordered word.
+  Recovery on the two fixed shapes gives injectivity. The
+  last-cell test at $r_2=r_3$ gives the image restriction.
+  Count the records in this class by the recurrence of
+  Theorem~\ref{thm:all_recurrences}. The two lists have the
+  same length, hence the injection exhausts the admissible list.
+\end{proof}
+
+\begin{theorem}[Counting, Proposition 10.9 for $B,D$]
+  \label{thm:counting_bd_image}
+  \lean{DualPart.Counting.doubleMap_snd, DualPart.Counting.doubleMap_inj, DualPart.Counting.doubleMap_condition}
+  \lean{DualPart.Counting.prop_10_9, DualPart.Counting.doubleMap_bijective, DualPart.Counting.prop_10_9_signature}
+  \leanok
+  \uses{def:counting_bd_conj, lem:counting_bd_records, thm:bd_map}
+  Let $r_2>0$ and take any admissible selection. The map
+  $\tau\mapsto(\nabla^2\tau,\tau_t)$ is injective, with the
+  second component a $D$ column of length $(r_1-r_2)/2+1$.
+  It is bijective if $r_2>r_3$. At equality, a pair $(\rho,T)$
+  is attained exactly when $x_\rho=d$, or when
+  $x_\rho\in\{r,c\}$ and $T$ contains $s$ or $c$. In either case
+  \[
+    \operatorname{Sign}(\tau)=(z,z)
+      +\operatorname{Sign}(\nabla^2\tau)+\operatorname{Sign}(\tau_t),
+    \qquad z=c_2(\mathcal O)-\mathbf 1_{r_2=r_3}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:counting_bd_records} to $E\tau$.
+  Convert each record to its unique legal column as in
+  Theorem~\ref{thm:bd_map}. At equality, erase the leading
+  pair on the smaller diagram too, so its last letter is
+  computed with the corrected cut. The BV pair rule gives
+  $c_2(\mathcal O)=r_2$ at equality and $r_2-1$ otherwise.
+  The common contribution is thus $(r_2-1,r_2-1)$.
+\end{proof}
+
+\begin{corollary}[Counting, Corollary 10.10 for $B,D$]
+  \label{cor:counting_bd_inj}
+  \lean{DualPart.Counting.bd_naive_inj, DualPart.Counting.bd_double_inj, DualPart.Counting.bd_empty_inj, DualPart.Counting.firstStep, DualPart.Counting.cor_10_10}
+  \leanok
+  \uses{def:counting_bd_conj, thm:bd_inverse}
+  For every admissible selection the first descent, signature
+  and bit $\varepsilon_\tau$ determine $\tau$ uniquely.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A common first descent gives a common second descent. The
+  signature identity on the fixed erased shapes determines the
+  tail signature, including the one-row case. The bit recovers
+  the tail from that signature. Apply the two-step inverse
+  and then $E^{-1}$. At the empty partition only the label
+  remains and the signature distinguishes the two $B$ labels.
+\end{proof}
