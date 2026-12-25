@@ -99,3 +99,4 @@ import CombUnipotent.CountingProof.BDDescent
 import CombUnipotent.CountingProof.BDImage
 import CombUnipotent.CountingProof.BDInjective
 import CombUnipotent.CountingProof.BRule
+import CombUnipotent.CountingProof.BCells
