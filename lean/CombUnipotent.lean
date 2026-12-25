@@ -122,3 +122,5 @@ import CombUnipotent.CountingProof.MixedCount
 import CombUnipotent.CountingProof.Polynomial
 import CombUnipotent.CountingProof.OrdinaryCount
 import CombUnipotent.CountingProof.QuaternionicCount
+import CombUnipotent.CountingProof.Count
+import CombUnipotent.CountingProof.MixedExamples
