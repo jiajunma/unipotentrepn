@@ -1,0 +1,123 @@
+\chapter{Recovering data from a cycle}
+\label{chap:recovery}
+
+We use the notation of Chapter~\ref{chap:nonvanishing}.
+The signature of a signed diagram is read after forgetting the marks.
+A twist keeps this signature, but can change the signs of the markings.
+
+\section{The determinant}
+
+\begin{lemma}[The signs of the first pair]
+  \label{lem:head_signs}
+  \lean{DualPart.BDInput, DualPart.BDInput.of_mem, DualPart.BDInput.head_size, PBP.first_mark_nonneg}
+  \lean{ACResult.HeadSigns, DualPart.BDInput.plus_zero, DualPart.BDInput.minus_ne, DualPart.BDInput.headSigns}
+  \leanok
+  \uses{thm:orthogonal_nonzero, thm:algorithm_orbit}
+  Take an extended painting of type $B$ or $D$, excluding the empty
+  $D$ input. If $(a,b)$ is a first pair in its cycle, then
+  $a\ge0$ and $|a|+|b|=c_1(\mathcal O)-c_2(\mathcal O)>0$.
+  If all the first coordinates vanish, then every $b$ is negative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The outer orthogonal step gives the sign of $a$. The difference of
+  successive column heights counts rows of length one. If the positive
+  truncation vanishes, the tail ends in $s$. Thus the other truncation
+  also vanishes. This rules out $b>0$, and the count rules out $b=0$.
+\end{proof}
+
+\begin{theorem}[Lemma 11.11 and Proposition 11.12]
+  \label{thm:det_cancel}
+  \lean{ACResult.HeadSigns.no_det, ACResult.HeadSigns.cancel, DualPart.lemma_11_11}
+  \lean{DualPart.BDInput.epsilon_eq, DualPart.det_cancel, DualPart.prop_11_12}
+  \leanok
+  \uses{lem:head_signs, thm:integral_cycle}
+  On the same dual orbit and in the same type, suppose
+  $L_{\tau_1}\otimes(e_1,e_1)=L_{\tau_2}\otimes(e_2,e_2)$
+  as integral cycles, for $e_i\in\mathbb Z/2$. Then $e_1=e_2$,
+  $\varepsilon_{\tau_1}=\varepsilon_{\tau_2}$ and
+  $L_{\tau_1}=L_{\tau_2}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  All terms have the prescribed width, so equality permits a reordering.
+  A determinant twist negates both coordinates of every first pair.
+  If any first coordinate is positive, its negative cannot occur in the
+  second cycle. If they all vanish, all second coordinates must be
+  negative in both cycles. The cycles are nonempty, so the twist is
+  again impossible. Cancel equal twists by involutivity. Nonvanishing
+  of the negative truncation detects $\varepsilon_\tau=0$.
+\end{proof}
+
+\section{The two symplectic types}
+
+\begin{theorem}[Propositions 3.15(a) and 11.16 for $C,M$]
+  \label{thm:cm_inverse}
+  \lean{DualPart.Special, DualPart.Special.descend, DualPart.special_inverse_shapes, DualPart.M_interlace, DualPart.cm_heights}
+  \lean{PBP.C_descent, PBP.M_descent, PBP.C_preimage, PBP.M_preimage, PBP.tail_s_D, PBP.tail_s_Bminus}
+  \lean{DualPart.cm_injective, DualPart.C_lift, DualPart.M_lift, DualPart.prop_11_16}
+  \leanok
+  \uses{lem:balanced_image, prop:10_8_C_prim, prop:10_8_C_bal, prop:10_8_M_prim, prop:10_8_M_bal}
+  The descent of paintings on the special shapes is injective. For a
+  nonempty dual partition $(b,\check{\mathcal O}')$ and a painting
+  $\rho$ of the descended type, there is a unique preimage precisely when
+  \[
+      b=r_1(\check{\mathcal O}')\quad\Longrightarrow\quad x_\rho\ne s .
+  \]
+  In type $M$ both labels on the image side are allowed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Match the shapes, labels and cell functions of the counting descents
+  with Definition~3.14. The inverse identities give injectivity.
+  In type $C$ the inverse exists if each $s$ in the first left column
+  of $\rho$ lies within the restored right column. This is automatic
+  for strict inequality. At equality only a bottom $s$ can obstruct
+  the inverse, precisely $x_\rho=s$. In type $M$ the restored left
+  column contains the first right column. At equality the only
+  obstruction is a $B^-$ label with a bottom right dot or $s$.
+  This again says $x_\rho=s$ by the extra symbol rule.
+\end{proof}
+
+\begin{lemma}[The descent signature, (11.26) and (11.33)]
+  \label{lem:split_signs}
+  \lean{ACResult.descentSign, ACResult.HasSign, ACResult.HasSign.plus, ACResult.HasSign.minus, ACResult.HasSign.cmAugment}
+  \lean{ACResult.SplitSigns, ACResult.splitSigns, ACResult.SplitSigns.recover}
+  \lean{DualPart.descent_sign_strict, DualPart.descent_sign_split, DualPart.descent_sign_recover}
+  \leanok
+  \uses{thm:cm_nonzero, lem:cm_parameter}
+  Suppose $\upsilon$ has positive depth and descends to $\rho$ of
+  signature $(p',q')$. Delete the first pair of each term of
+  $L_\upsilon$ and take signatures. When $r_1>r_2$ this gives the
+  singleton $\{(p',q')\}$. At equality the set contains $(p'-1,q')$
+  and the only other possible value is $(p',q'-1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Deleting the augmentation leaves a twist, which preserves signature.
+  In the split case each truncation removes one unit of the indicated
+  coordinate. The positive truncation survives since $x_\rho\ne s$.
+  Thus the minimum first coordinate, together with its accompanying
+  second coordinate, recovers the original signature.
+\end{proof}
+
+\begin{theorem}[Proposition 11.17(b)]
+  \label{thm:cm_recover}
+  \lean{DualPart.cm_strict_pre, DualPart.cm_tailed_bit, DualPart.cm_strict_recover, DualPart.cm_empty_data, DualPart.prop_11_17_b}
+  \leanok
+  \uses{lem:split_signs, thm:det_cancel, thm:integral_cycle}
+  Equality of integral cycles on a fixed $C$ or $M$ input implies
+  equality of the descent signatures and of the two selection bits
+  for the pair $(1,2)$. At positive depth with $r_1>r_2$ the descended
+  cycles also agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At depth zero the shapes and the primitive condition determine
+  both data. At positive depth apply Lemma~\ref{lem:split_signs}.
+  A tied pair cannot be selected. In the strict case the common
+  signature determines the twist exponent. Undo the augmentation
+  and twist. Apply Theorem~\ref{thm:det_cancel} to recover the bit
+  and the descended cycle. When the descent gives the empty $D$
+  painting, the last pair is tailed and its bit is already zero.
+\end{proof}
