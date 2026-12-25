@@ -154,3 +154,4 @@ import CombUnipotent.Construction.MarkedIndices
 import CombUnipotent.Construction.Quasi
 import CombUnipotent.Orbit.Adapted
 import CombUnipotent.Orbit.ResidualForm
+import CombUnipotent.Orbit.Rebase
