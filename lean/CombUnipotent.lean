@@ -152,3 +152,4 @@ import CombUnipotent.Construction.Orientations
 import CombUnipotent.Construction.Support
 import CombUnipotent.Construction.MarkedIndices
 import CombUnipotent.Construction.Quasi
+import CombUnipotent.Orbit.Adapted
