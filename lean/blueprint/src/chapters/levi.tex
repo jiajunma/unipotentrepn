@@ -1,0 +1,230 @@
+\chapter{General linear factors and mixed parity}
+\label{chap:levi}
+
+\section{Collapse from power ranks}
+
+\begin{lemma}[The rank conditions]
+  \label{lem:rank_conditions}
+  \lean{BMSZ.Orbit.ranks, BMSZ.Orbit.ranks_step, BMSZ.Orbit.ConvexRanks, BMSZ.Orbit.EvenRanks, BMSZ.Orbit.sorted_iff_convex, BMSZ.Orbit.pair_iff_even, BMSZ.Orbit.parity_iff_even}
+  \lean{BMSZ.Orbit.ConvexRanks.decrease, BMSZ.Orbit.fromRanks, BMSZ.Orbit.fromRanks_get, BMSZ.Orbit.fromRanks_spec}
+  \leanok
+  \uses{lem:jordan_ranks, def:orbit_columns}
+  Write $r_j=\sum_{i>j} c_i$ for the power ranks. The columns are
+  decreasing if and only if $2r_{j+1}\le r_j+r_{j+2}$. The parity
+  condition is equivalent to $r_j$ being even at every index
+  $j\equiv\epsilon\bmod 2$. Call these indices constrained.
+  Every eventually zero sequence of nonnegative integers satisfying
+  the convexity condition is the sequence of ranks of the diagram
+  with columns $r_j-r_{j+1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Convexity says precisely that successive differences are
+  decreasing. They are nonnegative by backward induction from
+  the zero tail. At constrained indices the difference of
+  consecutive constrained ranks is the sum of a pair of columns.
+  Induct on the number of pairs and telescope the differences.
+\end{proof}
+
+\begin{theorem}[Collapse for arbitrary classical partitions]
+  \label{thm:rank_collapse}
+  \lean{BMSZ.Orbit.roundEven, BMSZ.Orbit.repaired, BMSZ.Orbit.repaired_even, BMSZ.Orbit.repaired_le, BMSZ.Orbit.repaired_zero, BMSZ.Orbit.repaired_forced, BMSZ.Orbit.repaired_between, BMSZ.Orbit.repaired_close, BMSZ.Orbit.repaired_convex, BMSZ.Orbit.le_repaired}
+  \lean{BMSZ.Orbit.collapse, BMSZ.Orbit.collapse_ranks, BMSZ.Orbit.collapse_partition, BMSZ.Orbit.collapse_size, BMSZ.Orbit.collapse_spec, BMSZ.Orbit.collapse_fixed}
+  \leanok
+  \uses{lem:rank_conditions, def:orbit_collapse}
+  Start with any Young diagram, of even size in the symplectic
+  case. At constrained indices replace $r_j$ by the largest even
+  integer $\rho_j\le r_j$. At the remaining positive indices put
+  \[
+    \rho_j=\min\left(r_j,\left\lfloor
+       \frac{\rho_{j-1}+\rho_{j+1}}2\right\rfloor\right).
+  \]
+  Keep $\rho_0=r_0$. These are the ranks of the collapse.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each loss is at most one. At an intervening index a loss occurs
+  precisely if both neighbors were odd and
+  $2r_j=r_{j-1}+r_{j+1}$. Hence a constrained entry which stays
+  unchanged has unchanged neighbors, and decreasing it by one
+  allows both neighbors to decrease by one. This proves convexity.
+  Any classical partition below the input satisfies the same upper
+  bounds, first by parity and then by convexity. Now apply
+  Lemmas~\ref{lem:rank_conditions} and~\ref{lem:jordan_ranks}.
+\end{proof}
+
+\begin{theorem}[Induction with a nilpotent GL factor]
+  \label{thm:general_gl}
+  \lean{BMSZ.Orbit.glRaw, BMSZ.Orbit.glRaw_sorted, BMSZ.Orbit.glRaw_perm, BMSZ.Orbit.glRaw_sum, BMSZ.Orbit.glRaw_width, BMSZ.Orbit.glRaw_rows, BMSZ.Orbit.glInduce, BMSZ.Orbit.glInduce_spec, BMSZ.Orbit.glInduce_size}
+  \lean{BMSZ.Orbit.columns_of_width, BMSZ.Orbit.dominates_of_columns, BMSZ.Orbit.IsCollapse.change_raw, BMSZ.Orbit.glInduce_zero}
+  \leanok
+  \uses{thm:rank_collapse, thm:orbit_induction}
+  Write $X$ for a classical diagram and $B$ for the GL diagram.
+  Merge the columns of $X$ with two copies of the columns of
+  $B$ and sort. The resulting row lengths are $r_i(X)+2r_i(B)$,
+  where here $r_i$ denotes row length. Collapsing gives the
+  classical induction rule and the size is $|X|+2|B|$.
+  For a single GL column of height $\kappa$ in the range of
+  Section 9.6 this agrees with Theorem~\ref{thm:orbit_induction}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Count the columns meeting each row. In the single-column case
+  the new lengths agree with the raw three-column formula,
+  hence so do all column heights with zero padding. Apply
+  uniqueness of the collapse.
+\end{proof}
+
+\section{Computing both sides of [BMSZb, (2.11)]}
+
+\begin{definition}[The full dual partition]
+  \label{def:mixed_orbit}
+  \lean{BMSZ.Orbit.badParity, BMSZ.Orbit.DualOrbit, BMSZ.Orbit.halfPairs, BMSZ.Orbit.parityRows, BMSZ.Orbit.halfOther, BMSZ.Orbit.goodRows, BMSZ.Orbit.glColumns}
+  \leanok
+  \uses{def:bv_columns}
+  Let $\lambda$ be the full list of positive dual rows in
+  decreasing order. Its sum is odd in $C$ and even otherwise.
+  A bad row has parity $q=1$ in $B,M$ and $q=0$ in $C,D$.
+  Each bad length occurs with even multiplicity. Let $g$ be
+  the list of good rows and $b$ half of the list of bad rows,
+  keeping one of each consecutive pair. Put $n_b=\sum b_i$.
+  The GL orbit of Lemma 2.17 has columns $b$.
+\end{definition}
+
+\begin{lemma}[Unique decomposition in (2.9)]
+  \label{lem:decompose_mixed}
+  \lean{BMSZ.Orbit.halfPairs_perm, BMSZ.Orbit.decompose_parity, BMSZ.Orbit.unique_parity, BMSZ.Orbit.DualOrbit.decomposition, BMSZ.Orbit.DualOrbit.unique, BMSZ.Orbit.DualOrbit.good, BMSZ.Orbit.DualOrbit.gl, BMSZ.Orbit.DualOrbit.gl_sorted}
+  \lean{BMSZ.Orbit.DualOrbit.dimension, BMSZ.Orbit.DualOrbit.dimension_split, BMSZ.Orbit.DualOrbit.half_even}
+  \leanok
+  \uses{def:mixed_orbit}
+  The sorted union of $g,b,b$ equals $\lambda$, and $g,b$ are
+  unique with the stated parities. The good part satisfies the
+  input conditions of Definition~\ref{def:bv_columns}. The defining
+  space dimension decreases by $2n_b$, with $n_b$ even in $C,D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Even multiplicity forces the two largest remaining bad rows to
+  agree. Remove them and continue. Compare counts at each length
+  for uniqueness. Removing pairs preserves the sum modulo two.
+  For $C,D$ every remaining row is odd, so the number of remaining
+  rows has the required parity and all entries of $b$ are even.
+\end{proof}
+
+\begin{definition}[Duality via collapse]
+  \label{def:bv_full}
+  \lean{BMSZ.Orbit.rowPlus, BMSZ.Orbit.rowMinus, BMSZ.Orbit.rowPlus_width, BMSZ.Orbit.rowMinus_width, BMSZ.Orbit.extendRow, BMSZ.Orbit.changeSize, BMSZ.Orbit.bvRaw, BMSZ.Orbit.bvFull, BMSZ.Orbit.bvFull_orthogonal, BMSZ.Orbit.bvFull_symplectic}
+  \leanok
+  \uses{thm:rank_collapse, def:mixed_orbit}
+  Start with $T=\lambda^t$. Write $C$ and $D$ for symplectic
+  and orthogonal collapse, with $D$ also used in odd dimension.
+  The superscripts $+$ and $-$ extend the first row and shorten
+  the last nonempty row by one, respectively. Use the following
+  operations from [BMSZ23, (3)--(5), (8)--(9)].
+  \[
+    \begin{array}{c|c@{\qquad}c|c}
+      B & D(C(T)^+) & D,D^* & D(T)\\
+      C,C^* & C(D(T)^-) & M & C((D(T)^+)^-)
+    \end{array}
+  \]
+  Column lists retain any terminal zeros during the calculation.
+\end{definition}
+
+\begin{lemma}[Rank bounds for the proposed columns]
+  \label{lem:bv_rank_bound}
+  \lean{BMSZ.Orbit.BVBounds, BMSZ.Orbit.BVBounds.close, BMSZ.Orbit.BVBounds.maximal, BMSZ.Orbit.bvPairs_bounds, BMSZ.Orbit.BVBounds.prepend, BMSZ.Orbit.bvCols_bounds, BMSZ.Orbit.DualParity, BMSZ.Orbit.unforced_even, BMSZ.Orbit.BVData, BMSZ.Orbit.bvData_good}
+  \lean{BMSZ.Orbit.InsertTwo, BMSZ.Orbit.exists_insert_two, BMSZ.Orbit.Cut, BMSZ.Orbit.cut_width, BMSZ.Orbit.BVData.insert_both, BMSZ.Orbit.BVData.cut_even, BMSZ.Orbit.BVData.insert_even, BMSZ.Orbit.BVData.insert_source, BMSZ.Orbit.BVData.insert_bounds, BMSZ.Orbit.BVData.insert, BMSZ.Orbit.BVData.glRaw, BMSZ.Orbit.glInduce_bv}
+  \leanok
+  \uses{lem:decompose_mixed, thm:bv_diagram, thm:general_gl}
+  Let $Y$ have the columns of the good-parity dual of $g$ merged
+  with two copies of $b$. Write $t_j=\sum_{i>j}\lambda_i$ and
+  let $s_j$ be the ranks of $Y$. Then $Y$ is classical and
+  \[
+      s_j\le t_j+q\le s_j+1 .
+  \]
+  Its ranks are maximal among classical partitions of the same
+  size satisfying the first inequality.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $b$ empty, compute two rows at a time. At an unconstrained
+  positive index a loss of one from $t_j+q$ requires
+  $\lambda_j=\lambda_{j+1}$ and losses at both neighbors. These
+  losses are forced by parity, so convexity forces the middle loss.
+
+  Insert a pair $k,k$ of bad parity after the $i$ rows larger
+  than $k$. The same cut works for $Y$ because a good height
+  changes by at most one and every existing bad height is
+  unchanged. Before the cut both rank sequences increase by
+  $2k$, with the suffix shifted by two places. At the new middle
+  index they equal the old values at $i$ plus $k$. If $i$ is
+  unconstrained, its tail sum is even and there is no loss at
+  the cut. Indeed, an odd tail sum there would require cutting
+  through an equal bad pair. Thus the new constrained rank is
+  even. If $i$ is constrained, a new middle loss has equal heights
+  and losses at both neighbors. This preserves the assertions
+  and proves maximality.
+\end{proof}
+
+\begin{lemma}[Comparison with the two collapse stages]
+  \label{lem:two_collapses}
+  \lean{BMSZ.Orbit.DualParity.forced, BMSZ.Orbit.DualParity.le_LS, BMSZ.Orbit.rowPlus_ranks, BMSZ.Orbit.rowMinus_ranks, BMSZ.Orbit.le_rowPlus, BMSZ.Orbit.le_rowMinus, BMSZ.Orbit.changeSize_sum, BMSZ.Orbit.changeSize_le, BMSZ.Orbit.le_changeSize}
+  \lean{BMSZ.Orbit.BVData.raw, BMSZ.Orbit.BVData.full, BMSZ.Orbit.bv_dimension_balance, BMSZ.Orbit.bvFull_good}
+  \leanok
+  \uses{lem:bv_rank_bound, def:bv_full}
+  At the target size the largest classical partition subject to
+  the upper bounds $t_j+q$ is precisely the dual computed by
+  Definition~\ref{def:bv_full}. In particular the two definitions
+  of duality agree on every good-parity input.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In $D$ this is the definition of collapse. In the other cases
+  the first collapse constrains the complementary indices.
+  Whenever it rounds an odd rank down, the cut lies inside an
+  equal bad pair. The two neighboring bounds $t_{j-1}+q$ and
+  $t_{j+1}+q$ are odd. The target ranks there are even, hence
+  convexity already forces a loss at $j$. The intermediate
+  corrections also follow by convexity. Thus the first collapse
+  leaves the set of competitors unchanged.
+
+  Adding one to the rank bounds is equivalent to extending the
+  first row, since ranks drop strictly while positive. Shortening
+  the last row is equivalent to imposing the smaller total size.
+  Convexity propagates the strict inequality at zero across the
+  initial equal columns up to the shortened column. Apply
+  Theorem~\ref{thm:rank_collapse} once more.
+\end{proof}
+
+\begin{theorem}[The partition calculation in Lemma 2.17]
+  \label{thm:levi_induction}
+  \lean{BMSZ.Orbit.bvFull_mixed, BMSZ.Orbit.lemma_2_17_gl, BMSZ.Orbit.DualOrbit.bv_columns, BMSZ.Orbit.lemma_2_17, BMSZ.Orbit.DualOrbit.bv_card, BMSZ.Orbit.DualOrbit.row, BMSZ.Orbit.mixed_example}
+  \leanok
+  \uses{lem:two_collapses, thm:general_gl, lem:decompose_mixed}
+  The BV dual of $\lambda$ equals the induced partition from
+  $b^t$ on GL and the BV dual of $g$ on the smaller classical
+  group. No further change of columns is needed after merging.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:bv_rank_bound} the merged diagram is already
+  classical. The rank comparison identifies it with the dual.
+  For example, take $\lambda=(5,4,4,3,2,2,1)$ in type $C$.
+  Then $g=(5,3,1)$ and $b=(4,2)$. Both calculations give
+  columns $(4,4,4,4,2,2)$.
+\end{proof}
+
+\begin{corollary}[The very even case]
+  \label{cor:very_even}
+  \lean{BMSZ.Orbit.very_even_good_empty, BMSZ.Orbit.very_even_iff}
+  \leanok
+  \uses{thm:levi_induction}
+  For $D,D^*$ all dual rows are even if and only if all rows of
+  the BV dual are even. This is equivalent to $g$ being empty.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Adding twice a row length preserves its parity. For nonempty
+  $g$ the first column of its dual is strictly higher than the
+  second, giving a row of length one.
+\end{proof}
