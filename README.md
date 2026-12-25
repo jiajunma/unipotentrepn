@@ -56,6 +56,8 @@ An invalid partition or signature gives `none`. A valid input with empty
 index set gives `some 0`. The proof of `count?_spec` identifies the output
 with the size of the index set in Corollary 8.7. The [bad parity bijection](https://jiajunma.github.io/unipotentrepn/reader.html#prop:bad_gl)
 uses the common dots of Definition 2.24(1) in Definition 8.5.
+The [Weyl and Pieri chapter](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weyl)
+derives the same indices from the paths in the branching formulas.
 
 ### Painting and associated cycles
 

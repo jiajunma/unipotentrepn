@@ -1,0 +1,220 @@
+\chapter{Weyl labels and Pieri multiplicities}
+\label{chap:weyl}
+
+We examine the indices in [BMSZb, \S8] before collecting paintings.
+The input consists of the character formulas in Propositions 8.1 and 8.2,
+the Weyl representation theory in Proposition 8.3 and Lemma 8.4,
+the branching rules (8.16) and the Pieri rule. Each occurrence of
+a diagram in a successive Pieri expansion is counted with its entire
+history of intermediate diagrams.
+
+\section{The range of Cartan parameters}
+
+\begin{lemma}[Counting \S8.2, p.~54]
+  \label{lem:cartan_range}
+  \lean{BMSZ.Counting.CartanB.Printed, BMSZ.Counting.CartanB.Range, BMSZ.Counting.CartanB.range_iff, BMSZ.Counting.CartanB.one_four}
+  \leanok
+  For the Cartan subgroup $H_{t,a}$ in type $B$, impose
+  \[
+     c+d\le a,\qquad 0\le n_b-c-d\le 2t,\qquad
+     n_b-c-d\equiv 0\pmod 2.
+  \]
+  The upper bound on $n_b-c-d$ is missing in the displayed set
+  on p.~54. With it, the decomposition of the complex factors is
+  unique.
+\end{lemma}
+\begin{proof}
+  \leanok
+  One needs $t_1=(n_b-c-d)/2$ and $t_2=t-t_1$ to be nonnegative
+  integers. For $\mathrm{SO}(3,2)$ and $(1^4)$ one has $n_b=2$.
+  The printed conditions admit $t=a=c=d=0$, which gives $t_2=-1$.
+\end{proof}
+
+\begin{proposition}[The summation indices of Propositions 8.1 and 8.2 in type B]
+  \label{prop:cartan_split}
+  \lean{BMSZ.Counting.CartanB.Parameter, BMSZ.Counting.CartanB.feasible, BMSZ.Counting.CartanB.split, BMSZ.Counting.CartanB.compact}
+  \lean{BMSZ.Counting.CartanB.label_iff, BMSZ.Counting.CartanB.factors}
+  \leanok
+  \uses{lem:cartan_range, prop:residual_form}
+  For $p,q\ge n_b$ the parameters above with $2t+a\le p,q$ are
+  equivalent to the two sets of indices
+  \[
+    2t_1+c+d=n_b,\qquad
+    0\le p_g-2t_2-a_g-2r\le1,\quad
+    0\le q_g-2t_2-a_g-2s\le1.
+  \]
+  Exactly one remainder is one. It determines the $B$ label.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Set $a_g=a-c-d$. Then $2t+a=n_b+2t_2+a_g$.
+  Taking the two integer parts after division by two recovers $r,s$.
+  The sum of the two remainders is odd, hence one.
+  Conversely use $a=a_g+c+d$, $t=t_1+t_2$.
+\end{proof}
+
+\section{Forgetting the order of a bipartition}
+
+\begin{lemma}[Counting (8.9)--(8.10)]
+  \label{lem:weyl_labels}
+  \lean{DualPart.Weyl.detects, DualPart.Weyl.ordered_iff, DualPart.Weyl.left_higher_D, DualPart.Weyl.unordered_D}
+  \lean{DualPart.Weyl.complement_swap, DualPart.Weyl.unordered_M, DualPart.Weyl.diagonal_M}
+  \leanok
+  The ordered left diagram determines the primitive selection.
+  For $D,D^*$ the unordered pair still determines it.
+  For $\widetilde C$ the unordered pair identifies precisely a subset
+  and its complement. The pair is diagonal exactly when there are
+  no primitive positions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a primitive position the two row heights differ by at least two.
+  The two possible left column heights therefore differ. For a
+  nonempty $D$ input, even across two different selections the first
+  left column is strictly higher than the first right column.
+  The empty input has only one selection. For $\widetilde C$ a
+  nonprimitive pair has equal row lengths. Complementing the
+  selection swaps every unequal pair and leaves the others unchanged.
+  Apply ordered injectivity.
+\end{proof}
+
+\begin{proposition}[The quotient in \S8.3 and the lifts of Lemma 8.4]
+  \label{prop:weyl_lifts}
+  \lean{DualPart.Weyl.orderEquiv, DualPart.Weyl.classEquiv, DualPart.Weyl.lifts, DualPart.Weyl.lifts_first, DualPart.Weyl.lifts_opposite}
+  \lean{DualPart.Weyl.classes_card, DualPart.Weyl.classes_empty, DualPart.Weyl.equal_rank, DualPart.Weyl.type_I}
+  \lean{DualPart.Weyl.lemma_8_4_D, DualPart.Weyl.lemma_8_4_M, DualPart.Weyl.inductionEquiv, DualPart.Weyl.regroup, DualPart.Weyl.lifted_paintings}
+  \leanok
+  \uses{lem:weyl_labels, thm:all_pairs}
+  Let $m$ be the number of primitive positions in type $\widetilde C$.
+  For $m>0$ the quotient has $2^{m-1}$ labels and each has two
+  lifts. For $m=0$ there is a single label with one lift.
+  Regrouping all the paintings over the lifts gives the full
+  $2^m$ factor at every signature. In $D,D^*$ there are two
+  orderings for $n_g>0$ and one for $n_g=0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Fix any primitive position $k$ if one exists. Choose the member
+  of the complementary pair omitting $k$, and record one bit for
+  the order. The inverse complements exactly when that bit is set.
+  Without such a position both shapes agree and each has size
+  $n_g/2$, whose parity specifies (8.5). The bijection with
+  ordered shapes carries along any family indexed by those shapes.
+  In particular it preserves the full fibre of paintings at fixed
+  signature. In $D,D^*$ the multiplicity calculation uses the
+  distinguished order of Lemma~\ref{lem:weyl_labels}.
+\end{proof}
+
+\begin{lemma}[The bad label in the proof of Proposition 8.6]
+  \label{lem:bad_rank}
+  \lean{BMSZ.Counting.Bad.rank_shapes, BMSZ.Counting.Bad.diagonal_iff, BMSZ.Counting.Bad.even_half, BMSZ.Counting.Bad.bad_rank}
+  \lean{BMSZ.Counting.Bad.label_Dstar, BMSZ.Counting.Bad.example_rank}
+  \leanok
+  \uses{def:bad_dots}
+  On p.~59 the label of $\widetilde\tau_b$ is
+  $(\tau_{L,b},\tau_{R,b})$ of (8.6)--(8.7).
+  In $D^*$ the two diagrams coincide and have $n_b/2$ boxes each.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two heights in each column sum to the height of the
+  general linear diagram. In $D^*$ all these heights before
+  division are even. The printed pair $(\mathcal O'_b,\mathcal O'_b)$
+  would have size $2n_b$. For example the dual rows $(3,2,2,1)$
+  give $n_b=2$, and each correct component has just one box.
+\end{proof}
+
+\section{The Pieri calculation}
+
+\begin{definition}[A pair of Pieri chains]
+  \label{def:pieri}
+  \lean{BMSZ.Counting.Pieri.Horizontal, BMSZ.Counting.Pieri.Vertical, BMSZ.Counting.Pieri.Chain, BMSZ.Counting.Pieri.Chain.Allows}
+  \lean{BMSZ.Counting.Pieri.Path, BMSZ.Counting.Pieri.Chain.size, BMSZ.Counting.Pieri.Path.amount}
+  \leanok
+  A path to $(P,Q)$ starts at the same Young diagram $\sigma$
+  on both sides. At each side it adds vertical strips $s,r$ and
+  horizontal strips $c,d$, in that order. A forbidden step has
+  empty strip. Vertical means at most one box per row, horizontal
+  at most one per column. Write $t=|\sigma|$ and use the letter of
+  each strip also for its total size on the two sides.
+\end{definition}
+
+\begin{proposition}[Ordinary types and the bad factor]
+  \label{prop:pieri_ordinary}
+  \lean{BMSZ.Counting.Pieri.vertical_iff, BMSZ.Counting.Pieri.chainEquiv, BMSZ.Counting.Pieri.ordinaryEquiv}
+  \lean{BMSZ.Counting.Pieri.size_read, BMSZ.Counting.Pieri.amount_eq, BMSZ.Counting.Pieri.signature_eq, BMSZ.Counting.Pieri.fixed}
+  \lean{BMSZ.Counting.Pieri.inkPath, BMSZ.Counting.Pieri.ink_base, BMSZ.Counting.Pieri.badEquiv, BMSZ.Counting.Pieri.card_badPath}
+  \leanok
+  \uses{def:pieri, lem:layer_table, prop:bad_gl}
+  With the alphabets of Definition 2.24 the paths for ordinary
+  types are equivalent to the paintings at each signature.
+  With the alphabets of Definition 8.5 the bad paths are equivalent
+  to the bad paintings of Definition~\ref{def:bad_dots}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A vertical step $A\subset B$ is equivalent to
+  $c_{j+1}(B)\le c_j(A)\le c_j(B)$. A horizontal step changes
+  each column height by zero or one. These conditions are the layer
+  inequalities. Reading off the four nested diagrams and painting
+  successive differences are inverse. Each difference has size
+  equal to the number of boxes in that colour. In the bad case
+  the first two strips are empty. The same $\sigma$ in both
+  components of (8.16) imposes exactly equality of the dotted boxes.
+\end{proof}
+
+\begin{proposition}[Quaternionic types]
+  \label{prop:pieri_quaternionic}
+  \lean{BMSZ.Counting.Pieri.middleEquivC, BMSZ.Counting.Pieri.middleEquivD, BMSZ.Counting.Pieri.middle_sign}
+  \lean{BMSZ.Counting.Pieri.vertical_finite, BMSZ.Counting.Pieri.dataC, BMSZ.Counting.Pieri.dataD, BMSZ.Counting.Pieri.boundsC, BMSZ.Counting.Pieri.boundsD}
+  \lean{BMSZ.Counting.Pieri.pieriC, BMSZ.Counting.Pieri.pieriD, BMSZ.Counting.Pieri.pieriC_sign, BMSZ.Counting.Pieri.pieriD_sign, BMSZ.Counting.Pieri.allC, BMSZ.Counting.Pieri.allD}
+  \leanok
+  \uses{def:pieri, def:qpaint, thm:qfull}
+  On each shape in (8.9), the paths for $C^*,D^*$ are equivalent
+  to the column parameters of Chapter~\ref{chap:quaternionic},
+  with exactly their prescribed signatures.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In $C^*$ the left diagram $P$ consists of dots.
+  The only free diagram $T$ satisfies $P\subseteq T\subseteq Q$
+  with both differences vertical. Its heights are the cuts on the
+  right. The two indices are $2|P|+2(|Q|-|T|)$ and $2|T|$.
+  In $D^*$ the free diagram $T$ is the common dot set and both
+  $P/T$ and $Q/T$ are vertical strips. Here the left shape
+  has a separate leading column. All bounds include the zero
+  columns beyond the last pair, so the finite lists recover the
+  whole diagram even when the input is empty.
+\end{proof}
+
+\begin{theorem}[Counting Proposition 8.6, the path multiplicities]
+  \label{thm:pieri_count}
+  \lean{BMSZ.Counting.Pieri.Path.total, BMSZ.Counting.Pieri.bad_size, BMSZ.Counting.Pieri.bad_quaternionic, BMSZ.Counting.Pieri.gIndex_label}
+  \lean{BMSZ.Counting.Pieri.good_CM, BMSZ.Counting.Pieri.good_D, BMSZ.Counting.Pieri.good_Cstar, BMSZ.Counting.Pieri.good_Dstar}
+  \lean{BMSZ.Counting.Pieri.OverClasses, BMSZ.Counting.Pieri.goodEquiv, BMSZ.Counting.Pieri.Indices, BMSZ.Counting.Pieri.prop_8_6}
+  \lean{BMSZ.Counting.Pieri.card_indices, BMSZ.Counting.Pieri.count_of_branching}
+  \leanok
+  \uses{prop:cartan_split, prop:weyl_lifts, lem:bad_rank, prop:pieri_ordinary, prop:pieri_quaternionic, thm:validated_count}
+  The paths after applying the branching formulas give exactly
+  the indices of Theorem~\ref{thm:mixed_indices}. In particular
+  the program of Theorem~\ref{thm:validated_count} computes their
+  multiplicity for each compatible real form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the bad side, $2t+c+d=n_b$, with $c=d=0$ in the quaternionic
+  cases. The strip sizes on the good side give
+  \[
+  \begin{array}{c|l}
+  B,D & (p_g,q_g)=(2t+c+d+2r,2t+c+d+2s)+\epsilon\\
+  C,\widetilde C & n_g=2t+(s+r)+(c+d)\\
+  C^*& (p_g,q_g)=(2(t+r),2(t+s))\\
+  D^*& n_g=2t+(s+r).
+  \end{array}
+  \]
+  Here $\epsilon$ is zero in $D$ and records the $B$ label
+  otherwise. For the metaplectic group, first regroup the paths
+  over the unordered labels and their lifts. Apply the fixed-form
+  equivalences on each factor. In the irrelevant case both sets
+  are empty.
+\end{proof}
