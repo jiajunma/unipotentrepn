@@ -229,3 +229,4 @@ import CombUnipotent.Orbit.ClassCycles
 import CombUnipotent.Orbit.OrbitMap
 import CombUnipotent.Orbit.InducedClasses
 import CombUnipotent.Orbit.UniqueInduction
+import CombUnipotent.Orbit.FamilyDeterminant
