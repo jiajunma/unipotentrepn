@@ -221,3 +221,4 @@ import CombUnipotent.Orbit.GradingCartan
 import CombUnipotent.Orbit.PrimitiveSpace
 import CombUnipotent.Orbit.PrimitiveKernel
 import CombUnipotent.Orbit.PrimitiveMatch
+import CombUnipotent.Orbit.PrimitiveRatio
