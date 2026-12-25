@@ -158,3 +158,4 @@ import CombUnipotent.Orbit.Rebase
 import CombUnipotent.Orbit.WittCoordinates
 import CombUnipotent.Orbit.UnitVectors
 import CombUnipotent.Orbit.IsotropicStep
+import CombUnipotent.Orbit.WittIndex
