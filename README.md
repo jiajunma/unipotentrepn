@@ -91,7 +91,9 @@ identifies all compatible Cartan operators up to conjugacy. The
 [orientation calculation](https://jiajunma.github.io/unipotentrepn/reader.html#prop:top_pairing)
 corrects the pairing before Counting (6.4) and determines
 [which flag classes have real points](https://jiajunma.github.io/unipotentrepn/reader.html#thm:flag_classes).
-The [complex nilpotent classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:nilpotent_isometry)
+Every [admissible signed diagram](https://jiajunma.github.io/unipotentrepn/reader.html#thm:signed_exists)
+is realized on the specified real form. The
+[complex nilpotent classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:nilpotent_isometry)
 uses the ranks of powers. For a very even matrix the
 [canonical isotropic subspace](https://jiajunma.github.io/unipotentrepn/reader.html#thm:two_orbits)
 determines the special orbit and the inducing parabolic class in Counting (2.11).

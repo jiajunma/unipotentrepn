@@ -6,6 +6,89 @@ Write $r_i(T)=\dim\operatorname{im}T^i$ and
 $c_i(T)=r_{i-1}(T)-r_i(T)$ for $i\ge1$. Thus $c_i$ is the
 height of column $i$. We allow trailing zeroes.
 
+\section{Existence on the specified space}
+
+\begin{lemma}[A string of length $n+1$]
+  \label{lem:string_space}
+  \lean{BMSZ.Orbit.StringSpace.weight, BMSZ.Orbit.StringSpace.prod, BMSZ.Orbit.StringSpace.reverse, BMSZ.Orbit.StringSpace.step, BMSZ.Orbit.StringSpace.pairing, BMSZ.Orbit.StringSpace.real, BMSZ.Orbit.StringSpace.cartan, BMSZ.Orbit.StringSpace.space}
+  \lean{BMSZ.Orbit.StringSpace.shift, BMSZ.Orbit.StringSpace.skew, BMSZ.Orbit.StringSpace.element, BMSZ.Orbit.StringSpace.slot, BMSZ.Orbit.StringSpace.ends, BMSZ.Orbit.StringSpace.killed, BMSZ.Orbit.StringSpace.form}
+  \leanok
+  \uses{def:primitive, lem:models}
+  Let $D$ be the multiplicity space and put
+  $w_i=(-1)^{\lfloor n/2\rfloor+i}$. On the sum of $n+1$ copies of $D$
+  indexed by $0\le i\le n$ take
+  \[
+    B(x,y)=\sum_i w_i B_D(x_i,y_{n-i}),\quad
+    (Jx)_i=J_Dx_i,\quad (Lx)_i=w_i L_Dx_{n-i}.
+  \]
+  These give a classical space with signs
+  $(\epsilon_D(-1)^n,d_D(-1)^n)$. The shift
+  $(Tx)_i=x_{i+1}$, with $x_{n+1}=0$, is real and skew.
+  On the last copy its degree $n$ primitive form is exactly $H_D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $w_iw_{n-i}=(-1)^n$ for symmetry and the square of $L$.
+  The positive form is the sum of the positive forms on the copies
+  in reverse order. Consecutive weights are opposite, giving
+  skew-adjointness. Since $T^n$ sends the last copy identically
+  to the first, $w_0$ cancels the sign in the primitive factor.
+  These are coordinates with shift coefficient one. The monomial
+  coordinates of Theorem~\ref{thm:string_comparison} have the
+  factorial in their endpoint formula.
+\end{proof}
+
+\begin{theorem}[Existence for signed diagrams]
+  \label{thm:signed_exists}
+  \lean{BMSZ.Orbit.OrthogonalFamily, BMSZ.Orbit.OrthogonalFamily.space, BMSZ.Orbit.OrthogonalFamily.sumMap, BMSZ.Orbit.OrthogonalFamily.element, BMSZ.Orbit.OrthogonalFamily.primitive_single}
+  \lean{BMSZ.Orbit.StringFamily, BMSZ.Orbit.StringFamily.family, BMSZ.Orbit.StringFamily.X, BMSZ.Orbit.StringFamily.element, BMSZ.Orbit.StringFamily.form, BMSZ.Orbit.StringFamily.dominates, BMSZ.Orbit.StringFamily.nilpotent, BMSZ.Orbit.StringFamily.read}
+  \lean{BMSZ.Orbit.StandardString.compare_of_le, BMSZ.Orbit.StandardString.read_eq_of_le, BMSZ.Orbit.SYD.Typed.level, BMSZ.Orbit.SYD.Typed.family, BMSZ.Orbit.SYD.Typed.realize, BMSZ.Orbit.signed_exists_iff, BMSZ.Orbit.SYD.Typed.matrix}
+  \leanok
+  \uses{lem:string_space, thm:primitive_diagram, thm:string_comparison, thm:cartan_classification}
+  On the given real classical space a finite list of signed
+  multiplicities is the list of primitive indices of a real
+  nilpotent matrix if and only if it satisfies the row conditions
+  of Definition 9.1 and has the prescribed total signature.
+  For a list of length $\ell$ one can require $T^\ell=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Necessity is Theorem~\ref{thm:primitive_diagram}. For the converse
+  choose the standard multiplicity space of the indicated signature
+  at each degree, alternating the type with the degree.
+  Form the orthogonal sum in Lemma~\ref{lem:string_space}.
+  At degree $n$ the last copy of the corresponding summand
+  supplies lower bounds for the two primitive indices.
+  The weighted sum of these lower bounds equals the total dimension,
+  so the dimension identity of Theorem~\ref{thm:string_comparison}
+  forces all of them to be exact. The computed ambient signature
+  permits transport by an isomorphism preserving $B,J,L$.
+\end{proof}
+
+\begin{theorem}[Existence for complex partitions]
+  \label{thm:complex_exists}
+  \lean{BMSZ.Orbit.skew_rank_even, BMSZ.Orbit.HasColumns.sorted, BMSZ.Orbit.HasColumns.partition, BMSZ.Orbit.Partition.signed, BMSZ.Orbit.skew_transport, BMSZ.Orbit.HasColumns.conj}
+  \lean{BMSZ.Orbit.Partition.matrix, BMSZ.Orbit.complex_exists_iff, BMSZ.Orbit.DualOrbit.matrix, BMSZ.Counting.bv_matrix}
+  \leanok
+  \uses{thm:signed_exists, thm:levi_induction}
+  A column list occurs for a complex skew nilpotent on $V$ exactly
+  when it is decreasing in the weak sense, has size $\dim V$ and
+  satisfies the classical parity rule for $B$. In particular every
+  computed BV partition of the appropriate size occurs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The columns decrease by inclusion of the images of powers.
+  If $\epsilon(-1)^n=-1$, the alternating form
+  $B(T^n x,y)$ is nondegenerate on a complement of $\ker T^n$,
+  so $r_n$ is even. This is precisely the rank form of the parity
+  rule. Conversely choose an auxiliary non-quaternionic real form.
+  Assign all free signs positive and split every other multiplicity
+  equally. The parity rule permits this choice. Apply
+  Theorem~\ref{thm:signed_exists} and transport the result by a
+  complex isometry.
+\end{proof}
+
 \section{Conjugacy over the complex numbers}
 
 \begin{lemma}[Extending identifications of string generators]
@@ -156,11 +239,12 @@ height of column $i$. We allow trailing zeroes.
 \begin{corollary}[Real flags in Counting (2.11)]
   \label{cor:matrix_classes}
   \lean{BMSZ.Orbit.HalfFlag.very_even_columns, BMSZ.Orbit.HalfFlag.real_iff, BMSZ.Counting.doubled, BMSZ.Counting.unique_real_inducing, BMSZ.Counting.MatrixClasses, BMSZ.Counting.matrix_classes_of_one}
+  \lean{BMSZ.Counting.matrix_classes, BMSZ.Counting.exceptional_matrices}
   \leanok
-  \uses{cor:very_even, thm:levi_induction, thm:two_orbits, thm:flag_classes}
+  \uses{cor:very_even, thm:complex_exists, thm:two_orbits, thm:flag_classes}
   Suppose that the dual input in $D$ or $D^*$ is very even.
-  Given one skew matrix with the computed BV diagram, one can
-  choose representatives covering all special orbits and matching
+  From the partition and the real form one can choose matrix
+  representatives covering all special orbits and matching
   their inducing flag components. For a fixed orbit, the real
   inducing flags form at most one orbit under the real group.
   For nonzero $D^*$ exactly one of the two classes has real flags.
@@ -168,7 +252,8 @@ height of column $i$. We allow trailing zeroes.
 \begin{proof}
   \leanok
   The good diagram is empty and every GL column occurs twice.
-  Transport the matrix to the representatives of
+  Start with a matrix supplied by Theorem~\ref{thm:complex_exists}.
+  Transport this matrix to the representatives of
   Theorem~\ref{thm:flag_classes}. Use Theorem~\ref{thm:two_orbits}
   in positive dimension. In dimension zero both labels coincide.
   On real flags complex special equivalence implies real special
