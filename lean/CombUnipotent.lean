@@ -134,3 +134,5 @@ import CombUnipotent.CountingProof.CartanB
 import CombUnipotent.CountingProof.PieriBad
 import CombUnipotent.CountingProof.PieriQuaternionic
 import CombUnipotent.CountingProof.PieriColumns
+import CombUnipotent.CountingProof.PieriSign
+import CombUnipotent.CountingProof.PieriParameters
