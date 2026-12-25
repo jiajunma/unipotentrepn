@@ -140,3 +140,5 @@ import CombUnipotent.CountingProof.PieriBranching
 import CombUnipotent.Construction.Clifford
 import CombUnipotent.Construction.OrthogonalInduction
 import CombUnipotent.Construction.Parameters
+import CombUnipotent.Construction.Count
+import CombUnipotent.Construction.Examples
