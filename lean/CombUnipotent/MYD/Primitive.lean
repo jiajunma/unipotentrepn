@@ -285,7 +285,7 @@ private theorem raw_pair (dp : DualPart) (γ : RootType) (wp : PPSet) (k : ℕ) 
     simpa [rawColumns, RootType.pairStart, leftSlot, rightSlot, row, List.getD,
       Nat.add_comm 1, Nat.add_assoc] using h
 
-private theorem row_le (dp : DualPart) {i j : ℕ} (h : i ≤ j) : row dp j ≤ row dp i := by
+theorem row_le (dp : DualPart) {i j : ℕ} (h : i ≤ j) : row dp j ≤ row dp i := by
   by_cases hj : j - 1 < (regular dp).length
   · have hi : i - 1 < (regular dp).length := by omega
     simpa [row, List.getD, List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hj] using

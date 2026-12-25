@@ -61,3 +61,4 @@ import CombUnipotent.MYD.OrthogonalTests
 import CombUnipotent.MYD.CycleNonzero
 import CombUnipotent.MYD.CycleWidth
 import CombUnipotent.MYD.DescentSignature
+import CombUnipotent.MYD.CMImage
