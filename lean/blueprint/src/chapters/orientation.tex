@@ -1,0 +1,144 @@
+\chapter{The top pairing and the two orthogonal components}
+\label{chap:orientation}
+
+Here $m=\dim V$. The orientation conventions in
+[BMSZb, \S6.1] affect the choice of the complex parabolic
+in the very even case. We use the following correction throughout
+this chapter, including on the dual space and its two summands.
+
+\section{Normalization}
+
+\begin{proposition}[The top pairing before (6.4)]
+  \label{prop:top_pairing}
+  \lean{BMSZ.Orbit.Orientation.anti, BMSZ.Orbit.Orientation.anti_step, BMSZ.Orbit.Orientation.anti_det, BMSZ.Orbit.Orientation.printed_conflict}
+  \lean{BMSZ.Orbit.Orientation.top, BMSZ.Orbit.Orientation.reverse_factor, BMSZ.Orbit.Orientation.flag_unit, BMSZ.Orbit.Orientation.even_unchanged, BMSZ.Orbit.Orientation.split}
+  \leanok
+  For the basis of (6.7) in dimension $m=2n$, the printed
+  self-pairing is $(-1)^n$. In particular the requirements
+  (6.4) and (6.7) are incompatible for odd $n$. Use instead
+  \[
+    \langle u_1\wedge\cdots\wedge u_m,v_1\wedge\cdots\wedge v_m\rangle
+       =\det[B(u_i,v_{m+1-j})]_{i,j=1}^m .
+  \]
+  This gives unit self-pairing in (6.7), agrees with the old
+  formula for $m$ divisible by four and respects (6.13).
+\end{proposition}
+\begin{proof}
+  \leanok
+  Expanding the anti-identity of size $m+1$ by the first row
+  gives $(-1)^m$ times the previous determinant. The solution
+  starting at one is $(-1)^{\lfloor m/2\rfloor}$. This is also
+  the factor introduced by reversing the second list. For
+  $m=a+b$ with $a$ even the exponent is
+  $a/2+\lfloor b/2\rfloor$. Apply the block determinant formula.
+\end{proof}
+
+\begin{lemma}[Quaternionic determinants]
+  \label{lem:quaternionic_det}
+  \lean{BMSZ.Orbit.JSquare.independent, BMSZ.Orbit.JSquare.line_injective, BMSZ.Orbit.JSquare.eigenpair, BMSZ.Orbit.JSquare.eigenplane, BMSZ.Orbit.JSquare.quotient_step}
+  \lean{BMSZ.Orbit.JSquare.det_positive, BMSZ.Orbit.det_quaternionic}
+  \leanok
+  \uses{lem:flag_stabilizer}
+  If $J^2=-1$, every complex automorphism commuting with $J$
+  has positive real determinant. If it also preserves $B$, its
+  determinant is one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose an eigenvector $x$ with eigenvalue $\lambda$.
+  The relation $Jx=cx$ would give $-1=|c|^2$. Thus $x,Jx$
+  span a plane on which the determinant is $|\lambda|^2>0$.
+  On the quotient by this plane, the induced inverse still
+  commutes with the induced quaternionic operator. By induction
+  its determinant is positive. Multiplying the original determinant
+  by this last one gives $|\lambda|^2$, by the same triangular
+  computation as in Lemma~\ref{lem:flag_stabilizer}.
+\end{proof}
+
+\begin{proposition}[The preferred orientation of (6.5)]
+  \label{prop:preferred_orientation}
+  \lean{BMSZ.Orbit.Orientation.axes_paired, BMSZ.Orbit.Orientation.Paired.exists_of_dim, BMSZ.Orbit.Orientation.Paired.gram_eq, BMSZ.Orbit.Orientation.Paired.det, BMSZ.Orbit.Orientation.Paired.normalized}
+  \lean{BMSZ.Orbit.Orientation.gram_change, BMSZ.Orbit.Orientation.wedge_iff, BMSZ.Orbit.Orientation.unit_sign, BMSZ.Orbit.Orientation.qlist_intertwines, BMSZ.Orbit.Orientation.unique}
+  \leanok
+  \uses{prop:top_pairing, thm:cartan_classification, lem:quaternionic_det}
+  In type $D^*$ take a $B$-orthonormal list of $J$-pairs
+  $(u_i,Ju_i)_{i=1}^n$. The wedge of the ordered pairs
+  $(i u_j,Ju_j)_{j=1}^n$ has unit self-pairing. In even rank
+  all normalized lists of the form (6.5) have the same top wedge.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport the coordinate axes of the standard model.
+  Grouping the first and second vectors of all pairs gives
+  Gram matrix $\operatorname{diag}(-I_n,I_n)$. Its determinant
+  is $(-1)^n$ before correcting the top pairing. For uniqueness,
+  a nonzero top pairing makes the list a basis. The change of
+  basis commutes with $J$. Its determinant has square one by
+  the Gram transformation formula, and is positive by
+  Lemma~\ref{lem:quaternionic_det}. The two lists therefore
+  agree under every scalar alternating form of top degree.
+\end{proof}
+
+\section{Compatibility}
+
+\begin{theorem}[Counting Remark 6.2(c)]
+  \label{thm:orientation_compatible}
+  \lean{BMSZ.Orbit.Orientation.Frame.exists_of_dim, BMSZ.Orbit.Orientation.Frame.left_metric, BMSZ.Orbit.Orientation.flag_right, BMSZ.Orbit.Orientation.Frame.pair}
+  \lean{BMSZ.Orbit.Orientation.order_partner, BMSZ.Orbit.Orientation.change, BMSZ.Orbit.Orientation.product, BMSZ.Orbit.Orientation.wedge_eq}
+  \lean{BMSZ.Orbit.Orientation.Frame.anti_gram, BMSZ.Orbit.Orientation.Frame.first, BMSZ.Orbit.Orientation.anti_independent, BMSZ.Orbit.Orientation.compatible, BMSZ.Orbit.Orientation.remark_6_2_c}
+  \leanok
+  \uses{prop:preferred_orientation, prop:real_transitive}
+  Suppose $\epsilon=1$, $d=-1$, $\dim V=4k$. Let $P$ be a
+  $J$-stable totally isotropic $2k$-space. For every normalized
+  orientation of (6.5) there is a basis with that top wedge,
+  Gram matrix the anti-identity, and first $2k$ vectors in $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $h$-orthonormal pairs $x_j,Jx_j$ in $P$ using the
+  compact form of Proposition~\ref{prop:real_transitive}.
+  Append the pairs $Lx_j,-LJx_j$ for $j=k,\ldots,1$.
+  The partner of $v$ in the reversed list is $-LJv$ since
+  $B(u,-LJv)=h(u,v)$. This proves the Gram assertion and
+  hence linear independence. For (6.5) take
+  \[
+    x_1,\ldots,x_k,Lx_k,\ldots,Lx_1
+  \]
+  as the unpaired vectors. Multiplying all $2k$ first vectors
+  of pairs by $i$ and reversing the signs of $k$ partners has
+  total factor $i^{2k}(-1)^k=1$. This identifies the wedge,
+  including its sign. Apply Proposition~\ref{prop:preferred_orientation}.
+\end{proof}
+
+\begin{theorem}[Real points in the complex flag classes]
+  \label{thm:flag_classes}
+  \lean{BMSZ.Orbit.Realized, BMSZ.Orbit.Isotropic.realized_of_dot, BMSZ.Orbit.Isotropic.realized_iff, BMSZ.Orbit.Isotropic.one_of_two}
+  \lean{BMSZ.Counting.dim_split, BMSZ.Counting.split_iff, BMSZ.Counting.exceptional_split, BMSZ.Counting.ordinary_points, BMSZ.Counting.FlagClasses, BMSZ.Counting.FlagClasses.of_first}
+  \lean{BMSZ.Counting.exceptional_points, BMSZ.Counting.prop_2_19_classes, BMSZ.Counting.preferred_basis, BMSZ.Counting.realized_congr}
+  \leanok
+  \uses{thm:special_flags, thm:orientation_compatible, thm:real_flags, prop:residual_form}
+  For a dual diagram and form as in [BMSZb, (2.10)], the
+  complex isotropic $n_b$-spaces form a single special orbit
+  except for a nonempty very even diagram in $D,D^*$.
+  A class has a real representative precisely when
+  $p,q\ge n_b$, with one additional condition in the split
+  case for $D^*$. There only the class compatible with (6.5)
+  contains real representatives. Within a fixed complex class
+  the real representatives are conjugate under the real group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract $2n_b$ from the ambient dimension. The remaining
+  dimension in types $D,D^*$ vanishes precisely when the good
+  diagram is empty. Use Theorem~\ref{thm:special_flags}.
+  Theorem~\ref{thm:real_flags} supplies a first real space
+  whenever the rank test holds. For $d=1$ a real reflection
+  of $V$ gives the other class in the split case. For $d=-1$
+  any two real spaces are related by a compact isometry of
+  determinant one. Theorem~\ref{thm:orientation_compatible}
+  identifies the class so obtained.
+\end{proof}
+
+This theorem compares the two classes of subspaces. Numbering them
+by the signs of the dual infinitesimal character in (8.4) also
+involves the identification of the induced nilpotent orbit in (2.11).

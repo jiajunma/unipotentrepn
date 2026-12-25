@@ -1,0 +1,183 @@
+\chapter{Classification of real forms and conjugacy of isotropic spaces}
+\label{chap:classification}
+
+We keep the symbols of Definition~\ref{def:classicalSpace}.
+An isomorphism of classical spaces preserves $B$ and intertwines
+both $J$ and $L$. All dimensions are complex. The argument works
+also for a space of dimension zero.
+
+\section{Extension of isometries}
+
+\begin{lemma}[Matching one grade]
+  \label{lem:match_grade}
+  \lean{BMSZ.Orbit.FormGraph.GradeVector, BMSZ.Orbit.FormGraph.unit_grade, BMSZ.Orbit.FormGraph.match_grade, BMSZ.Orbit.FormGraph.generated}
+  \leanok
+  \uses{lem:formSign, lem:isotropic_step}
+  Fix $\epsilon,d$. In two spaces of equal nonzero signature,
+  one can choose unit vectors $x,y$ of the same grade so that
+  $x\mapsto y$, $Jx\mapsto Jy$ give an isometry of the spans,
+  intertwining $J$ and $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $d=\epsilon=1$, use a $J$-fixed unit vector in the chosen
+  grade. In every other case $B(x,x)=0$. This follows from
+  alternation for $\epsilon=-1$, and from the two eigenvalues
+  of $L$ for $d=-1$. Thus $h(x,Jx)=0$ in these cases. The Gram
+  matrices for $h$ on the two lists agree. Their spans are
+  stable under both operators, even when $J$ exchanges the grades.
+\end{proof}
+
+\begin{theorem}[Partial isometries]
+  \label{thm:form_extension}
+  \lean{BMSZ.Orbit.Adapted.signature, BMSZ.Orbit.FormGraph, BMSZ.Orbit.FormGraph.form, BMSZ.Orbit.FormGraph.fst_inj, BMSZ.Orbit.FormGraph.snd_inj}
+  \lean{BMSZ.Orbit.FormGraph.partialEquiv, BMSZ.Orbit.FormGraph.partial_preserves, BMSZ.Orbit.FormGraph.remaining, BMSZ.Orbit.FormGraph.orthogonal_sum}
+  \lean{BMSZ.Orbit.FormGraph.enlarge, BMSZ.Orbit.FormGraph.full, BMSZ.Orbit.FormGraph.extend}
+  \leanok
+  \uses{lem:match_grade, lem:cartan_opposite}
+  Suppose $V,W$ have the same signs and ordered signature. Let
+  $R\subset V\times W$ be complex linear and stable under the
+  two simultaneous operators. Suppose for $(x,y),(u,v)\in R$ that
+  $h_V(x,u)=h_W(y,v)$. Then there is an isomorphism $f:V\to W$
+  with $fx=y$ for all $(x,y)\in R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Positivity makes both projections injective.
+  The identity $h(Lx,Ju)=\epsilon B(x,u)$ gives preservation of
+  $B$. The two images have the same signature, which subtracts
+  from the ambient signature on taking perpendicular complements.
+  If either complement is nonzero, Lemma~\ref{lem:match_grade}
+  enlarges the graph by an orthogonal sum. A graph of maximal
+  dimension containing $R$ therefore projects onto both spaces.
+\end{proof}
+
+\begin{theorem}[Classification and conjugacy of Cartan operators]
+  \label{thm:cartan_classification}
+  \lean{BMSZ.Orbit.CartanIso, BMSZ.Orbit.CartanIso.metric, BMSZ.Orbit.cartan_classification, BMSZ.Orbit.RowType.allowed, BMSZ.Orbit.RowType.standard, BMSZ.Orbit.cartan_conjugate}
+  \leanok
+  \uses{thm:form_extension, lem:models}
+  For fixed $\epsilon,d$ two classical spaces are isomorphic
+  exactly when their ordered signatures agree. Every space is
+  isomorphic to the corresponding coordinate model. For fixed
+  $B,J$ and fixed signs, all compatible $L$ are conjugate under
+  the real isometry group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An isomorphism identifies the two grades. For sufficiency
+  start with the zero graph in Theorem~\ref{thm:form_extension}.
+  The restrictions on the signature in Lemma~\ref{lem:formSign}
+  are precisely those needed to use Lemma~\ref{lem:models}.
+  With $B,J$ fixed, the signature is independent of $L$ by
+  Lemma~\ref{lem:formSign}.
+\end{proof}
+
+\section{Real and complex isotropic spaces}
+
+\begin{proposition}[Real transitivity]
+  \label{prop:real_transitive}
+  \lean{BMSZ.ClassicalSpace.compactForm, BMSZ.ClassicalSpace.positive_signature, BMSZ.Orbit.MetricIso, BMSZ.Orbit.MetricIso.exists_of_dim}
+  \lean{BMSZ.Orbit.Isotropic.pair_metric, BMSZ.Orbit.Isotropic.pairGraph, BMSZ.Orbit.Isotropic.extend_metric, BMSZ.Orbit.Isotropic.conjugate, BMSZ.Orbit.Isotropic.compact_transitive}
+  \leanok
+  \uses{thm:cartan_classification, thm:form_extension}
+  The real compact group acts transitively on $J$-stable totally
+  isotropic subspaces of given dimension. One may prescribe on
+  the subspace any complex isometry for $h$ commuting with $J$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The compact form $(B(L\,\cdot,\cdot),J,1)$ keeps $h$ and
+  restricts to each $J$-stable subspace. Its signature there is
+  $(k,0)$, so the prescribed kind of isometry exists. Extend
+  $e:P\to Q$ first by $x+Ly\mapsto ex+Ley$ for $x,y\in P$.
+  The cross terms vanish since $h(x,Ly)=B(x,Jy)=0$.
+  Apply Theorem~\ref{thm:form_extension} to the resulting graph.
+\end{proof}
+
+\begin{proposition}[Complex transitivity]
+  \label{prop:complex_transitive}
+  \lean{BMSZ.ClassicalSpace.Null, BMSZ.ClassicalSpace.Null.dim_le, BMSZ.ClassicalSpace.Null.exists_iff, BMSZ.ClassicalSpace.unitary_match}
+  \lean{BMSZ.ClassicalSpace.compactReal, BMSZ.ClassicalSpace.compactReal_metric, BMSZ.ClassicalSpace.complex_match, BMSZ.ClassicalSpace.Null.matching, BMSZ.ClassicalSpace.Null.extend, BMSZ.ClassicalSpace.Null.conjugate}
+  \leanok
+  \uses{thm:cartan_classification, thm:form_extension, thm:real_flags}
+  The full complex isometry group acts transitively on totally
+  isotropic $k$-spaces, which exist precisely for $2k\le\dim V$.
+  There is no reality constraint on these spaces.
+\end{proposition}
+\begin{proof}
+  \leanok
+  This time keep $B$ and replace $J,L$ by $J_c=L^{-1}J,1$.
+  Again the metric is $h$. Classification now says that dimension
+  and symmetry sign determine the complex form. A split model
+  supplies a $k$-space, while inclusion in the perpendicular
+  proves necessity. Match orthonormal bases of two such spaces for
+  $h$. Extend the graph by matching the $J_c$-images. The cross
+  terms vanish by $h(x,J_c y)=\epsilon B(x,y)$. Theorem~\ref{thm:form_extension}
+  completes the construction.
+\end{proof}
+
+\section{The determinant constraint}
+
+\begin{lemma}[Determinant on a stabilizer]
+  \label{lem:flag_stabilizer}
+  \lean{BMSZ.Orbit.det_upper, BMSZ.Orbit.det_exact, BMSZ.ClassicalSpace.det_isometry, BMSZ.ClassicalSpace.Null.det_stabilizer, BMSZ.ClassicalSpace.det_complexK}
+  \leanok
+  \uses{lem:formSign}
+  A complex isometry has determinant $\pm1$. If it preserves
+  a half-dimensional totally isotropic subspace then it has
+  determinant $1$. In particular for $d=-1$ all isometries
+  commuting with $L$ have determinant $1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The form identifies the action on $V$ with its contragredient.
+  In the half-dimensional case the map $V\to P^*$ induced by
+  $B$ is onto with kernel $P$. For an isometry stabilizing $P$
+  the two diagonal actions are $A$ and $(A^*)^{-1}$. Their
+  determinants multiply to one. A vector space splitting gives
+  a block triangular matrix regardless of the off-diagonal block.
+  For $d=-1$ apply this to the positive grade of $S$.
+\end{proof}
+
+\begin{lemma}[Reversing the determinant]
+  \label{lem:det_reflection}
+  \lean{BMSZ.Orbit.det_lineReflection, BMSZ.Orbit.real_anisotropic, BMSZ.Orbit.Isotropic.middle_rank, BMSZ.Orbit.Isotropic.opposite_det, BMSZ.ClassicalSpace.anisotropic, BMSZ.ClassicalSpace.Null.opposite_det}
+  \leanok
+  \uses{lem:flag_stabilizer, lem:cartan_opposite}
+  For $\epsilon=1$ and $2\dim P<\dim V$, a complex reflection
+  fixes $P$ pointwise. If $P$ is real and $d=1$ the reflection
+  can be chosen real.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The dimension of $P^\perp$ is greater than half the dimension
+  of $V$, so it contains a nonisotropic vector by polarization.
+  In the real case take a $J$-fixed unit vector in a nonzero
+  grade of $(P+LP)^\perp$. Reflection across the corresponding
+  hyperplane is the identity there and acts by $-1$ on the quotient.
+\end{proof}
+
+\begin{theorem}[Special conjugacy, {\rm [BMSZb, Lemma 2.17 and Proposition 2.19(a)]}]
+  \label{thm:special_flags}
+  \lean{BMSZ.Orbit.FlagMove, BMSZ.Orbit.FlagMove.unique, BMSZ.Orbit.SpecialMove, BMSZ.Orbit.SpecialMove.single, BMSZ.Orbit.SplitFlag.alternative, BMSZ.Orbit.SplitFlag.two}
+  \lean{BMSZ.Orbit.Isotropic.connected_compact, BMSZ.Orbit.Isotropic.special_iff, BMSZ.Orbit.Isotropic.real_iff_complex, BMSZ.Orbit.Isotropic.unique_real}
+  \leanok
+  \uses{prop:complex_transitive, prop:real_transitive, lem:flag_stabilizer, lem:det_reflection}
+  Use the special orthogonal group in the symmetric case and
+  the full group in the alternating case. At an allowed dimension
+  $k$ there is one complex orbit, except for $\epsilon=1$ and
+  $2k=\dim V>0$, when there are exactly two. Real subspaces in
+  the same complex orbit are conjugate by the real group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Away from the exception a reflection adjusts a negative
+  determinant whenever needed. In the exception the determinant
+  of a transport is independent of the transport by
+  Lemma~\ref{lem:flag_stabilizer}. A reflection of $V$ realizes
+  the opposite sign. For real spaces use Proposition~\ref{prop:real_transitive}.
+  When $d=-1$ a compact transport already has determinant one.
+  When $d=1$ use a real reflection below half dimension. At half
+  dimension the sign agrees with that of any complex transport.
+\end{proof}

@@ -86,6 +86,12 @@ classical space. The [ambient induction theorem](https://jiajunma.github.io/unip
 uses the actual real centralizer and the given isotropic subspace
 in the original group.
 
+The [classification of real forms](https://jiajunma.github.io/unipotentrepn/reader.html#thm:cartan_classification)
+identifies all compatible Cartan operators up to conjugacy. The
+[orientation calculation](https://jiajunma.github.io/unipotentrepn/reader.html#prop:top_pairing)
+corrects the pairing before Counting (6.4) and determines
+[which flag classes have real points](https://jiajunma.github.io/unipotentrepn/reader.html#thm:flag_classes).
+
 ### Painting and associated cycles
 
 For a dual partition, use
