@@ -15,6 +15,8 @@ import CombUnipotent.MYD.Relabel
 import CombUnipotent.MYD.Chain
 import CombUnipotent.MYD.PaintedChain
 import CombUnipotent.MYD.Compute
+import CombUnipotent.MYD.Primitive
+import CombUnipotent.MYD.Enumerate
 import CombUnipotent.MYD.TailCorrection
 import CombUnipotent.Classical.RealForm
 import CombUnipotent.Classical.Models
