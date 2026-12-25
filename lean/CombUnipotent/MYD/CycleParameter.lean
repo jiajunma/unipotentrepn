@@ -58,17 +58,20 @@ theorem cm_tie_shape (h : OrbitInput (b :: dp) υ.γ)
     simp [hg,leftSlot,rightSlot,pairHeights,oddRows,RootType.pairStart,hr₁,hr₂] at hr hh ⊢
     omega
 
+theorem cm_source_orthogonal (hm : υ.γ = .C ∨ υ.γ = .M) (k : υ.IsDescent ρ) :
+    PBP.IsB ρ.γ ∨ ρ.γ = .D := by
+  rcases hm with hg|hg
+  · right; simp [k.label,PBP.nextType,hg,PBP.descentType]
+  · left
+    rw [k.label,PBP.nextType,dite_eq_left hg,PBP.descentType_M]
+    split <;> simp [PBP.IsB]
+
 theorem cm_tail (h : OrbitInput (b :: dp) υ.γ)
     (ht : (υ,wp) ∈ extended (b :: dp) υ.γ) (hm : υ.γ = .C ∨ υ.γ = .M)
     (k : υ.IsDescent ρ) (he : b = first dp) :
     ρ.HasTail ∧ (PBP.IsB ρ.γ ∨ ρ.γ = .D) := by
   obtain ⟨hi,hρ⟩ := descent_input h ht k
-  have ho : PBP.IsB ρ.γ ∨ ρ.γ = .D := by
-    rcases hm with hg|hg
-    · right; simp [k.label,PBP.nextType,hg,PBP.descentType]
-    · left
-      rw [k.label,PBP.nextType,dite_eq_left hg,PBP.descentType_M]
-      split <;> simp [PBP.IsB]
+  have ho := cm_source_orthogonal hm k
   refine ⟨?_,ho⟩
   cases dp with
   | nil => exact (h.head_pos.ne' he).elim
