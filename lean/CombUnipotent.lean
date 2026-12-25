@@ -187,3 +187,4 @@ import CombUnipotent.Orbit.QuaternionicLine
 import CombUnipotent.Orbit.QuaternionicQuotient
 import CombUnipotent.Orbit.QuaternionicDeterminant
 import CombUnipotent.Orbit.TopChange
+import CombUnipotent.Orbit.OrientationUnique
