@@ -1,0 +1,59 @@
+\chapter{Descent with the selection retained}
+\label{chap:selected_descent}
+
+\section{One row in the symplectic types}
+
+\begin{definition}[Counting (10.6) for $C,\widetilde C$]
+  \label{def:counting_cm}
+  \lean{DualPart.Counting.swapM_first, DualPart.Counting.undoCM, DualPart.Counting.cmDescend, DualPart.Counting.cmDescend_of_absent}
+  \lean{PBP.selectedSymbol, PBP.selectedExp, PBP.selectedBit}
+  \leanok
+  \uses{prop:pair_shift_first, def:selected_tail}
+  If $(1,2)$ is selected, first apply the inverse change of
+  Lemma 10.3. Keep all subsequent decisions. Now use the ordinary
+  one-step descent of the painting. Write $x_\tau$ for the last
+  entry in the ordered word of Definition~\ref{def:selected_tail}.
+  The bit for an orthogonal painting is zero exactly for $x_\tau=d$.
+\end{definition}
+
+\begin{lemma}[Boundary and injectivity]
+  \label{lem:counting_cm_inj}
+  \lean{DualPart.Counting.descend_at, DualPart.Counting.cm_descent, DualPart.Counting.bd_descent, DualPart.Counting.bd_tail, DualPart.Counting.cm_shape_tie}
+  \lean{DualPart.Counting.cmDescend_injective, DualPart.Counting.cm_no_s, DualPart.Counting.cmDescend_mem}
+  \leanok
+  \uses{def:counting_cm, lem:weyl_columns}
+  The map is injective, with the prescribed shape and selection
+  after descent. When $r_1=r_2>0$, the new painting cannot have
+  tail class $\{s\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Formula (8.9) determines the two resulting shapes and the
+  surviving selection. The inverse change preserves injectivity,
+  and on fixed shapes one recovers the deleted column from the
+  ordinary descent. At a tie, the first left height exceeds
+  the first right height by one in $C$, and the two heights are
+  equal and positive in $\widetilde C$. The last-cell test
+  excludes $s$ in both cases.
+\end{proof}
+
+\begin{theorem}[Proposition 10.8]
+  \label{thm:counting_cm_image}
+  \lean{DualPart.Counting.cmTargets, DualPart.Counting.mem_cmTargets, DualPart.Counting.cmTargets_length, DualPart.Counting.cmDescend_image, DualPart.Counting.prop_10_8}
+  \lean{PBP.selected_no_dot, DualPart.Counting.class_eq_selected, DualPart.Counting.prop_10_8_selected}
+  \leanok
+  \uses{lem:counting_cm_inj, thm:all_recurrences, lem:selected_class}
+  For every nonempty good-parity $C,\widetilde C$ input and
+  every admissible selection the descent has exactly one preimage
+  over each painting of the descended family if $r_1>r_2$.
+  At a tie this holds exactly over the paintings with $x_{\tau'}\ne s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Form the target list by keeping all paintings in the strict case,
+  and concatenating classes $\{d\}$ and $\{r,c\}$ in the equal case.
+  Each painting occurs at most once. Theorem~\ref{thm:all_recurrences}
+  gives its length, equal to the size of the source. Thus the
+  injection is onto this list. The corrected tail contains no dots,
+  so class $\{s\}$ is equivalent to $x_{\tau'}=s$.
+\end{proof}
