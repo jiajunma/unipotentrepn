@@ -1,5 +1,7 @@
 # Recursive Counting of Painted Bipartitions
 
+See [the signature recurrence](../lean/blueprint/src/chapters/signature_counts.tex) for the degree correction in Proposition 10.11. It has no effect on total counts.
+
 This document summarizes the recursive counting formulas from [BMSZb] Section 10.6
 (Propositions 10.11-10.14) and their implementation in `recursive.py`.
 

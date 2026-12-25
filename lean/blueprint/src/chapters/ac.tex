@@ -1,173 +1,502 @@
-\chapter{AC Recursion and firstColSign Invariant}
+\chapter{Recursion for combinatorial cycles}
 \label{chap:ac}
 
-Reference: [BMSZ] Equation~(11.2); internal blueprint
-\texttt{firstColSign\_invariant.md}.
+Equation~(11.2) of [BMSZ] builds the combinatorial cycle from an
+extended painted bipartition by lifting from the next smaller diagram.
+This chapter describes the recursion on lists, including the conditions
+needed to carry signatures and markings through an entire chain.
 
-\section{AC recursion (Equation 11.2)}
+\section{Data for the recursion}
 
-\begin{definition}[AC base case]
+\begin{definition}[Lists of summands]
+  \label{def:AC_result}
+  \lean{ACResult, ACResult.thetaLift, ACResult.twistBD}
+  \leanok
+  \uses{def:ILS, def:thetaLift, def:twistBD}
+  An \texttt{ACResult} is a list of pairs $(c,E)$, with $c\in\mathbb Z$
+  and $E$ a list of marks. Each output term of $\Theta(E)$ inherits $c$.
+  Twists act termwise. The list retains the order of the summands
+  and does not collect equal terms or cancel coefficients.
+\end{definition}
+
+\begin{definition}[Initial cycle]
   \label{def:AC_base}
   \lean{AC.base}
   \leanok
-  \uses{def:ILS}
-  When $|\check{\mathcal{O}}| = 0$ the base $\mathcal{L}_\tau$ is determined by $\gamma$:
+  \uses{def:AC_result}
+  For $|\check{\mathcal O}|=0$ the initial list has one summand of
+  coefficient one. Its diagram is
   \[
-    \mathrm{AC.base}\,\gamma = \begin{cases}
-      [(1,\ [(1, 0)])] & \gamma = B^+ \\
-      [(1,\ [(0, -1)])] & \gamma = B^- \\
-      [(1,\ [])] & \gamma \in \{C, D, M\}.
+    E_\gamma =
+    \begin{cases}
+      [(1,0)] & \gamma=B^+,\\
+      [(0,-1)] & \gamma=B^-,\\
+      [\,] & \gamma=C,D,M.
     \end{cases}
   \]
-  (Each list entry is an \texttt{ACResult} branch: \texttt{(coeff, ILS)}.)
+  In particular the empty diagram represents a term, whereas the
+  empty list of summands represents zero.
 \end{definition}
 
-\begin{definition}[AC step — single recursion step]
+\begin{definition}[One lift in (11.2)]
   \label{def:AC_step}
-  \lean{AC.step}
+  \lean{ACStepData, AC.step, PBP.toACStepData}
   \leanok
-  \uses{def:AC_base, def:thetaLift, def:twistBD, def:charTwistCM}
-  Given a source $\mathrm{ACResult}$ and target $\gamma$, together with parameters
-  $(p, q, \eps_\tau, \eps_\wp) \in \mathbb{Z}^2 \times \{0, 1\}^2$, define:
-  \begin{itemize}
-    \item If $\gamma \in \{D, B^+, B^-\}$ (no C/M pre-twist):
-    \[
-      \mathrm{AC.step} =
-      \begin{cases}
-        (\mathrm{source.thetaLift}\,\gamma\,p\,q)\otimes(1, -1) & \eps_\tau = 1 \\
-        \mathrm{source.thetaLift}\,\gamma\,p\,q & \eps_\tau = 0
-      \end{cases}
-    \]
-    \item If $\gamma \in \{C, M\}$: first pre-twist the source by $\otimes(-1, -1)^{\eps_\wp}$, then theta lift.
-  \end{itemize}
-  The resulting \texttt{ACResult} carries all branches.
+  \uses{def:AC_result, def:signature_pbp, def:epsilon_pbp}
+  Let $d=(\gamma,p,q,\eps_\tau,\eps_\wp)$ record the target type,
+  signature and two bits. For a list $A$ write
+  \[
+    S_d(A)=
+    \begin{cases}
+      \rho_{0,\eps_\tau}\Theta(A)&\gamma=B^+,B^-,D,\\
+      \Theta(\rho_{\eps_\wp,\eps_\wp}A)&\gamma=C,M.
+    \end{cases}
+  \]
+  Thus the determinant twist on the orthogonal source occurs
+  \emph{before} a lift to $C,M$. The sign twist on an orthogonal
+  target occurs \emph{after} the lift. For a PBP the step uses its
+  own signature and $\eps_\tau$. The second bit is one exactly
+  when the target is $C,M$ and the selected index set contains zero.
 \end{definition}
 
-\begin{definition}[AC fold — chain of AC.step]
+\begin{definition}[Compatible chains]
+  \label{def:AC_compatible}
+  \lean{RootType.IsLiftFrom, ACStepData.Compatible, AC.Compatible, AC.IsLiftChain}
+  \leanok
+  \uses{def:AC_step}
+  The allowed adjacent types are $D\leftrightarrow C$ and
+  $B^\pm\leftrightarrow M$. The predicate \texttt{AC.IsLiftChain}
+  records the successive types and the final type.
+  The predicate \texttt{AC.Compatible} checks the adjacencies and
+  also requires $p=q$ for each $C,M$ target. It does not test the
+  orbit, admissibility of primitive pairs or nonvanishing of a lift.
+\end{definition}
+
+\begin{definition}[Recursion from the base]
   \label{def:AC_fold}
-  \lean{AC.fold}
+  \lean{AC.fold, AC.finalType, AC.baseSign, AC.finalSign}
   \leanok
   \uses{def:AC_base, def:AC_step}
-  Given a descent chain \texttt{chain : List ACStepData}, inductively apply
-  \texttt{AC.step} from \texttt{AC.base} to get the final \texttt{ACResult},
-  yielding $\mathcal{L}_\tau$ when the chain is $\tau$'s descent sequence.
+  For initial type $\gamma_0$ and steps $d_1,\ldots,d_m$ in
+  innermost-to-outermost order, put $A_0=[(1,E_{\gamma_0})]$ and
+  $A_i=S_{d_i}(A_{i-1})$. Then \texttt{AC.fold} returns $A_m$.
+  The final type and signature are read from $d_m$ for $m>0$ and
+  from the base for $m=0$.
 \end{definition}
 
-\section{Sign preservation through AC.step}
+\section{Validity and the full signature}
 
-\begin{theorem}[AC.step preserves signature ($\gamma = D$)]
+\begin{theorem}[Initial conditions]
+  \label{thm:AC_base_sign}
+  \lean{AC.base_sign, AC.base_valid, AC.base_firstColSign_eq_sign}
+  \leanok
+  \uses{def:AC_base, def:ILS_valid, def:sign, def:firstColSign}
+  $E_\gamma$ satisfies the row condition for $\gamma$ and
+  $F(E_\gamma)=\Sign(E_\gamma)$. This pair is $(1,0)$ for $B^+$,
+  $(0,1)$ for $B^-$ and $(0,0)$ otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Only length one can occur. Both signatures take absolute values
+  of its two marks.
+\end{proof}
+
+\begin{theorem}[A step with target D]
   \label{thm:AC_step_sign_D}
   \lean{AC.step_sign_D}
   \leanok
   \uses{def:AC_step, thm:thetaLift_sign, lem:twist_sign}
-  Every branch of the output has $\Sign = (p, q)$:
-  \[ \forall r \in \mathrm{AC.step}_{D}(\mathrm{source}, p, q, \eps_\tau, \eps_\wp),\quad \Sign(r.2) = (p, q). \]
+  Every surviving term of a step with target $D$ has signature $(p,q)$,
+  for any source list.
 \end{theorem}
 \begin{proof}
   \leanok
-  Unfold \texttt{AC.step} for $\gamma = D$: it is \texttt{thetaLift\_CD} followed (optionally) by \texttt{twistBD}. Both preserve $\Sign$; the initial value is $(p, q)$ by Theorem~\ref{thm:thetaLift_sign}.
+  A surviving $C\to D$ term must have both augmentation parameters
+  nonnegative. Substitution in Lemma~\ref{lem:augment_sign} gives
+  $(p,q)$, and the optional sign twist preserves it.
 \end{proof}
 
-
-\begin{theorem}[AC.step preserves signature (all $\gamma$)]
+\begin{theorem}[One compatible step]
   \label{thm:AC_step_sign_all}
-  \lean{AC.step_sign_Bplus, AC.step_sign_Bminus, AC.step_sign_C, AC.step_sign_M}
+  \lean{AC.step_sign_Bplus, AC.step_sign_Bminus, AC.step_sign_CM_of_isOrthogonal, AC.step_valid, AC.step_valid_sign}
   \leanok
-  \uses{thm:AC_step_sign_D}
-  Parallel statements for $\gamma \in \{B^+, B^-, C, M\}$.
+  \uses{def:AC_compatible, thm:thetaLift_valid, thm:thetaLift_sign, thm:AC_step_sign_D}
+  Suppose $d$ is compatible with the source type and all source
+  diagrams satisfy its row condition. Every surviving diagram in
+  $S_d(A)$ satisfies the target row condition and has signature $(p,q)$.
 \end{theorem}
 \begin{proof}
   \leanok
-  Parallel argument to the D case using the corresponding \texttt{thetaLift} / twist preservation for each $\gamma \in \{B^+, B^-, C, M\}$.
+  The argument for $D$ also works for $B^\pm$.
+  For $C,M$ the pre-twist changes only odd lengths, preserving the
+  orthogonal row condition. Apply Theorems~\ref{thm:thetaLift_valid}
+  and~\ref{thm:thetaLift_sign}, including the split case.
 \end{proof}
 
-
-\begin{theorem}[AC.base signature]
-  \label{thm:AC_base_sign}
-  \lean{AC.base_sign}
+\begin{theorem}[Validity and signature along the chain]
+  \label{thm:AC_fold_valid_sign}
+  \lean{AC.fold_valid_sign, AC.fold_append_valid_sign, AC.compatible_append_iff}
   \leanok
-  \uses{def:AC_base, def:sign}
-  $\Sign(\mathrm{AC.base}\,\gamma) = (0, 0)$ for $\gamma \in \{C, D, M\}$; $\Sign(\mathrm{AC.base}\,B^+) = (1, 0)$; $\Sign(\mathrm{AC.base}\,B^-) = (0, 1)$.
+  \uses{def:AC_fold, thm:AC_base_sign, thm:AC_step_sign_all}
+  For every compatible chain, all terms of its fold have valid rows
+  for the final type and the final signature. If a last step $d$
+  is displayed separately, these are exactly its target type and
+  its prescribed pair $(p,q)$.
 \end{theorem}
 \begin{proof}
   \leanok
-  By direct inspection of each case: \texttt{AC.base}$\,B^+ = [(1, [(1, 0)])]$ has $\Sign = (1, 0)$; $B^-$ gives $(0, 1)$; $C, D, M$ have empty ILS with $\Sign = (0, 0)$.
+  Start with Theorem~\ref{thm:AC_base_sign} and apply
+  Theorem~\ref{thm:AC_step_sign_all} successively. Compatibility of
+  a concatenation checks the second chain starting at the final type
+  of the first. If a step returns the empty list, every later list is
+  also empty and the universal assertion still holds.
 \end{proof}
 
+\section{From supplied paintings to a chain}
 
-\section{firstColSign invariant (the key structural lemma)}
-
-This section extracts the main content of
-\texttt{docs/blueprints/firstColSign\_invariant.md}.
-
-\begin{theorem}[firstColSign diff invariant]
-  \label{thm:fcSign_diff}
-  \lean{AC.chain_firstColSign_eq_diff_sign}
+\begin{definition}[Selected pairs and descent]
+  \label{def:AC_pairs}
+  \lean{RootType.pairStart, PPSet.HasPair, PPSet.IsPrimitiveFor, PPSet.descend, PPSet.descendCM, PPSet.descendBD}
   \leanok
-  \uses{def:firstColSign, def:AC_fold, thm:AC_step_sign_D}
-  Let $\mathcal{L}_\tau = \mathrm{AC.fold}\,\gamma\,(\mathrm{descent\ chain})$, with
-  the descent chain producing signatures $\Sign(\mathcal{L}_\tau)$ and
-  $\Sign(\mathcal{L}_{\tau''})$ at successive levels. Then
-  \[ \mathrm{fcSign}(\mathcal{L}_\tau) = \Sign(\mathcal{L}_\tau) - \Sign(\mathcal{L}_{\tau''}). \]
-  Equivalently:
-  \[ \mathrm{fcSign}(\mathcal{L}_\tau) = (p_\tau - p_{\tau''},\ q_\tau - q_{\tau''}). \]
-\end{theorem}
+  \uses{def:AC_step}
+  Index $k\geq0$ denotes the pair starting at row $2k+1$ for $C,M$
+  and $2k+2$ for $B^\pm,D$. Row numbers start at one.
+  A selected primitive pair has positive even difference of row
+  lengths. Deleting the first row discards index zero and decreases
+  all remaining indices by one for $C,M$. For $B^\pm,D$ it keeps
+  the indices unchanged.
+\end{definition}
 
+\begin{lemma}[The bit in (11.2)]
+  \label{lem:AC_pairs}
+  \lean{PPSet.hasPair_one, PPSet.hasPair_descend, PPSet.IsPrimitiveFor.descend, PBP.toACStepData_epsilon_wp}
+  \leanok
+  \uses{def:AC_pairs}
+  The pre-twist bit records the pair $(1,2)$ before descent.
+  For adjacent allowed types, the descended selection contains
+  $(i,i+1)$ exactly when the old one contains $(i+1,i+2)$, for $i>0$.
+  Primitivity is preserved on deleting the first row.
+\end{lemma}
 \begin{proof}
   \leanok
-  By induction on the descent chain length. Base: $\mathrm{fcSign}(\mathrm{AC.base}) = \Sign(\mathrm{AC.base})$ (\texttt{AC.base\_firstColSign\_eq\_sign}).
-  Step: Given $\mathrm{fcSign}(\text{prev}) = \Sign(\text{prev}) - \Sign(\text{prev}')$, the post-twist and theta-lift formulas (Thm~\ref{thm:thetaLift_fcSign}, Lem~\ref{lem:twist_fcSign}) give
-  \[ \mathrm{fcSign}(\text{curr}) = (\text{current } p - \Sign(\text{prev}).1,\ \text{current } q - \Sign(\text{prev}).2) \]
-  $= (p_\tau - p_{\tau''},\ q_\tau - q_{\tau''})$ since the current parameters are $\Sign(\tau) = (p_\tau, q_\tau)$ and the previous source has $\Sign = \Sign(\tau'')$ by IH.
+  Only $C,M$ admit a pair beginning at one. Substituting the two
+  index formulas gives the same shift of row numbers in both cases.
+  The difference of the two retained row lengths is unchanged.
 \end{proof}
 
-\begin{theorem}[AC.step fcSign invariant — per $\gamma$]
+\begin{definition}[Painted input]
+  \label{def:AC_painted}
+  \lean{PBP.nextType, PBP.FollowsTypes, PBP.IsDescent, PBP.IsDescentChain, PBP.toACChain, PBP.paintedAC}
+  \leanok
+  \uses{def:AC_fold, def:AC_pairs}
+  Supply the non-base paintings in outermost-to-innermost order.
+  The type condition checks the next label of each descent, including
+  the choice of $B^\pm$ from $M$. The stronger descent predicate
+  also checks the new shapes and paints and requires an empty base.
+  At a head $\tau$, recursively process the remaining paintings
+  with the descended selection. Append the step for $\tau$ with
+  its original selection last. This reverses descent order for the fold.
+\end{definition}
+
+\begin{theorem}[Cycle of a supplied descent]
+  \label{thm:AC_painted}
+  \lean{PBP.FollowsTypes.compatible, PBP.paintedAC_nil, PBP.paintedAC_cons, PBP.paintedAC_valid_sign, PBP.IsDescentChain.followsTypes, PBP.IsDescentChain.valid_sign}
+  \leanok
+  \uses{def:AC_painted, thm:AC_fold_valid_sign, lem:AC_pairs}
+  The empty input gives the base, and a nonempty input satisfies
+  the step recursion (11.2). Under the type condition every surviving
+  term has valid rows and the grading signature of the outermost
+  painting. In particular this holds for a checked descent chain.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The last appended step acts on the preceding fold. The label
+  condition ensures adjacency, and $C,M$ paintings have balanced
+  signature. Thus the extracted chain is compatible. Apply
+  Theorem~\ref{thm:AC_fold_valid_sign} to its last step.
+  The assertion concerns a supplied chain and does not construct a
+  descent for every initial painting.
+\end{proof}
+
+\section{Computing the chain}
+
+\begin{lemma}[One checked descent]
+  \label{lem:checkedDescent}
+  \lean{PaintedYoungDiagram.onShape, PBP.Legal, PBP.checkPaint, PBP.checkPaint_eq_some, PBP.descend?, PBP.descend?_eq_some, PBP.IsDescent.unique}
+  \leanok
+  \uses{def:AC_painted, def:PBP}
+  The finite painting test succeeds exactly on the two diagrams
+  satisfying the defining conditions for the specified label.
+  In particular a proposed descent succeeds with output $\upsilon$
+  exactly when $\upsilon$ satisfies the painted descent relation.
+  Such an output is unique.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cells outside a shape carry the default dot. Check membership
+  explicitly in the dot test, and use the two finite cell sets for
+  the other quantifiers. Restrict the proposed paints to the new
+  shapes. The result of the test determines both diagrams and the label.
+\end{proof}
+
+\begin{lemma}[Termination]
+  \label{lem:descentDepth}
+  \lean{PBP.depth, PBP.depth_zero, PBP.IsDescent.depth, PBP.descentChain?, PBP.descentChain?_eq_some}
+  \leanok
+  \uses{lem:checkedDescent}
+  Let $a,b$ be the widths of the two diagrams. When the next column
+  is removed on the left take $N=\max(2a-1,2b)$ and on the right
+  take $N=\max(2a,2b-1)$, with subtraction truncated at zero.
+  The depth is zero exactly on an empty pair. Each successful
+  nonempty descent lowers $N$ by one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The chosen width drops by one unless it is already zero. The side
+  alternates even in that case. Substitution gives the stated decrease.
+  Induction gives a checked chain of exactly $N$ steps on success.
+\end{proof}
+
+\begin{theorem}[Computation from a painting]
+  \label{thm:computeAC}
+  \lean{PBP.computeAC, PBP.computeAC_spec, PBP.computeAC_empty, PBP.computeAC_step, PBP.computeAC_valid_sign, PBP.computeAC_relabel, PBP.computeAC_M_one}
+  \leanok
+  \uses{lem:descentDepth, thm:AC_painted, thm:AC_fold_relabel}
+  Given $\tau,\wp$, the computation succeeds with $A$ exactly when
+  the checked descent chain of length $N$ exists and its fold gives
+  $A$. It satisfies (11.2), including the transported selection.
+  Every term has valid rows and signature $\Sign(\tau)$. The
+  relabeling comparison holds on the entire chain. For a single
+  left $s$ in type $M$ and empty selection the sole term has
+  coefficient one and marks $[(0,0),(-1,0)]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on depth and unfold the first descent. Apply the supplied
+  chain theorem and the comparison for a fold. The example reduces
+  in the Lean kernel. A failed check returns no result, distinct
+  from a successful computation with zero surviving terms.
+\end{proof}
+\section{The first column and the first pair}
+
+\begin{theorem}[First column of a standard step]
   \label{thm:AC_step_fcSign}
   \lean{AC.step_firstColSign_D, AC.step_firstColSign_Bplus, AC.step_firstColSign_Bminus, AC.step_firstColSign_C, AC.step_firstColSign_M, AC.step_firstColSign_BD}
   \leanok
-  \uses{thm:fcSign_diff}
-  For each $\gamma \in \{D, B^+, B^-, C, M\}$, every branch of $\mathrm{AC.step}$'s output has
-  $\mathrm{fcSign}(r.2) = (p - \mathrm{prev\_sig}.1,\ q - \mathrm{prev\_sig}.2)$ where $\mathrm{prev\_sig} = \Sign(\text{source})$.
+  \uses{def:AC_step, thm:thetaLift_fcSign, lem:twist_fcSign}
+  Suppose every source term has signature $(u,v)$. For each source
+  diagram $E$ with $F(E)=(\alpha,\beta)$ require
+  $p-u-\beta\geq0$ and $q-v-\alpha\geq0$.
+  Take $p=q$ for $C,M$. Then every output diagram $G$ satisfies
+  $F(G)=(p-u,q-v)$.
 \end{theorem}
 \begin{proof}
   \leanok
-  For each $\gamma$ the \texttt{AC.step} output is a lifted ILS $(p_0, q_0) :: \mathcal{E}'$ whose first-column signature equals $(p - \mathrm{src\_sig}.1, q - \mathrm{src\_sig}.2)$ by the augment + twist formulas (Theorem~\ref{thm:thetaLift_fcSign}, Lemma~\ref{lem:twist_fcSign}).
+  Both signatures are unchanged by the pre-twist, so the inequalities
+  remain true. Apply Theorem~\ref{thm:thetaLift_fcSign} termwise
+  and use invariance under the post-twist.
 \end{proof}
 
+\begin{theorem}[Difference at an orthogonal outer step]
+  \label{thm:fcSign_diff}
+  \lean{AC.chain_firstColSign_eq_diff_sign, AC.two_step_firstColSign_BD_outer}
+  \leanok
+  \uses{thm:AC_step_fcSign}
+  For a final $B^\pm,D$ step under the preceding hypotheses,
+  let $\sigma_{\mathrm{prev}}$ be the common signature of its
+  \emph{immediate} source. Then
+  \[
+       F(G)=(p,q)-\sigma_{\mathrm{prev}}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the standard-step formula to this last step.
+  When the source is the fold of a compatible prefix,
+  Theorem~\ref{thm:AC_fold_valid_sign} supplies its signature.
+  In descent notation the source is $\tau'$, one level below $\tau$.
+  The first-column formula for a split inner step is different.
+\end{proof}
 
-\begin{theorem}[ACResult.postTwist first entry]
+\begin{theorem}[First pair after the sign twist]
   \label{thm:postTwist_first_entry}
   \lean{ACResult.postTwist_BD_first_entry}
   \leanok
   \uses{def:twistBD, def:AC_step}
-  After the B/D post-twist $\otimes(1, -1)$ (when $\eps_\tau = 1$), the first entry of every branch transforms by $(a, b) \mapsto (a, -b)$.
+  If each term before the post-twist begins with $(a,b)$, then each
+  term after the twist begins with $(a,(-1)^{\eps_\tau}b)$.
 \end{theorem}
 \begin{proof}
   \leanok
-  $(a, b) \otimes (1, -1)$ maps $(a, b) \mapsto (a, -b)$ when $\eps_\tau = 1$ (by the definition of \texttt{twistBD} on the first row, which is odd-length), and is the identity otherwise.
+  Substitute $h=0$ in the formula for $\rho_{0,\eps_\tau}$.
 \end{proof}
 
+\section{Transport through the sign correction}
 
-\section{Multiplicity-free}
-
-\begin{definition}[MultiplicityFree]
-  \label{def:mfree}
-  \lean{ACResult.MultiplicityFree}
+\begin{definition}[Relabeling involutions]
+  \label{def:AC_relabel}
+  \lean{ILS.relabelAt, ILS.relabelRow, ILS.relabel, ACResult.relabel}
   \leanok
-  \uses{def:ILS}
-  An $\mathrm{ACResult}$ is \emph{multiplicity free} if no two branches carry the same ILS.
+  \uses{def:ILS, def:AC_result}
+  Following Section~3.1 of the corrections, let $R_\gamma$ negate
+  both marks at the lengths in the table and fix all other entries.
+  \[
+  \begin{array}{c|c}
+    \gamma& \ell\bmod 8\\ \hline
+    M&2,4\\
+    B^+,B^-&3,5\\
+    C,D&\text{none}
+  \end{array}
+  \]
+  Apply $R_\gamma$ termwise to a list, retaining every coefficient.
 \end{definition}
 
-\begin{proposition}[Prop 11.7 — $\mathcal{L}_\tau$ is multiplicity free]
+\begin{lemma}[Relabeling the operations]
+  \label{lem:AC_relabel_ops}
+  \lean{ILS.relabel_involutive, ILS.relabel_natAbs, ILS.relabel_sign, ILS.relabel_firstColSign, ILS.relabel_contains, ILS.relabel_truncate, ILS.relabel_twistBD, ILS.relabel_charTwistCM}
+  \leanok
+  \uses{def:AC_relabel, def:truncate, def:twistBD, def:charTwistCM}
+  $R_\gamma$ is an involution preserving the signed diagram and
+  both signatures. It preserves the containment test and commutes
+  with truncation and both twists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each row multiplier is a sign, so it squares to one and commutes
+  with the other sign multipliers. The length-one multiplier is one,
+  which leaves the entire truncation rule unchanged.
+\end{proof}
+
+\begin{theorem}[Conjugacy of the two lifting conventions]
+  \label{thm:AC_lift_relabel}
+  \lean{ILS.thetaLiftPublished, ILS.relabelB_cons, ILS.relabelM_cons, ILS.thetaLiftToCMTerms_relabelB, ILS.thetaLift_BM_relabelB, ILS.thetaLift_MB_relabelM, ILS.thetaLift_relabel}
+  \leanok
+  \uses{lem:BM_correction, lem:AC_relabel_ops}
+  Use $\Theta_{\mathrm{pub}}$ for the same list algorithm with the
+  printed exponent in (9.32). For each allowed $\gamma'\to\gamma$,
+  \[
+     \Theta_{\mathrm{corr}} R_{\gamma'}
+       =R_\gamma \Theta_{\mathrm{pub}}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $M\to B$, augmentation moves lengths $2,4$ to $3,5$ modulo
+  eight. For $B\to M$ it moves $3,5$ to $4,6$. The additional $T$
+  changes $2,6$, so the combined change is at $2,4$. The first row
+  is fixed by $R_B$, hence both split tests, decrements and their
+  order agree. For $C,D$ both relabelings are identities.
+\end{proof}
+
+\begin{theorem}[Conjugacy of the complete recursion]
+  \label{thm:AC_fold_relabel}
+  \lean{ACResult.thetaLift_relabel, AC.stepPublished, AC.step_relabel, AC.base_relabel, AC.foldPublished, AC.fold_relabel, AC.Compatible.isLiftChain, PBP.paintedAC_relabel}
+  \leanok
+  \uses{def:AC_fold, def:AC_compatible, thm:AC_lift_relabel}
+  For a chain of allowed types ending in $\gamma_m$,
+  \[
+    A_m^{\mathrm{corr}}=R_{\gamma_m} A_m^{\mathrm{pub}}.
+  \]
+  In particular this holds on every compatible chain, including
+  the chain extracted from supplied paintings satisfying the type condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The base has only lengths at most one. Pass $R$ through each
+  pre-twist, lift and post-twist using Lemma~\ref{lem:AC_relabel_ops}
+  and Theorem~\ref{thm:AC_lift_relabel}. Induction preserves the
+  order of terms and their coefficients.
+\end{proof}
+
+\section{Multiplicity and the scope of Proposition~11.7}
+
+\begin{definition}[List predicates]
+  \label{def:mfree}
+  \lean{ACResult.MultiplicityFree, ACResult.Nonzero}
+  \leanok
+  \uses{def:AC_result}
+  \texttt{MultiplicityFree} means that distinct list positions carry
+  distinct marked lists. \texttt{Nonzero} means that the list is nonempty.
+  The definition in [BMSZ, Section~11.1] also requires a sum with
+  unit coefficients and pairwise distinct images in $\SYD_\star$.
+  The two Lean predicates alone do not impose these requirements.
+\end{definition}
+
+\begin{proposition}[Distinctness in an orthogonal step]
   \label{prop:11_7}
-  \lean{prop_11_7_multiplicityFree}
+  \lean{AC.base_multiplicityFree, ACResult.thetaLift_multiplicityFree, AC.step_multiplicityFree_BD, prop_11_7_multiplicityFree}
   \leanok
   \uses{def:AC_step, def:mfree, lem:T_squared}
-  The AC output $\mathcal{L}_\tau \in \mathbb{Z}[\MYD_\star]$ is multiplicity free.
+  The base satisfies \texttt{MultiplicityFree}. A step with target
+  $B^\pm$ or $D$ preserves this property of the input list.
 \end{proposition}
 \begin{proof}
   \leanok
-  \uses{thm:AC_step_sign_all, lem:T_squared, lem:twist_sign}
-  By induction. Base: \texttt{AC.base}'s single branch is trivially multiplicity free.
-  Inductive step: the four operations (sign twist, $T$, augmentation, truncation) are either injective or extend uniformly across branches, and AC.step preserves distinct ILS's by tracking sign/fcSign differences.
+  The base is a singleton. Each source produces at most one output.
+  Undo the post-twist, remove the first pair and undo the same
+  target-dependent $T^j$ to recover the input diagram. Thus two
+  surviving diagrams can agree only if their sources agree.
+\end{proof}
+
+\begin{corollary}[Transfer of list properties]
+  \label{cor:AC_relabel_properties}
+  \lean{ACResult.relabel_involutive, ACResult.relabel_nonzero, ACResult.relabel_multiplicityFree}
+  \leanok
+  \uses{def:mfree, lem:AC_relabel_ops}
+  Relabeling preserves and reflects both list predicates.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The positions are unchanged and the map on marks is bijective.
+\end{proof}
+
+\section{Multiplicity after forgetting the character}
+
+\begin{definition}[Multiplicity freeness in Section 11.1]
+  \label{def:paperSimple}
+  \lean{ILS.unmark, ILS.signedRows, ACResult.Simple, ACResult.IsMultiplicityFree}
+  \leanok
+  \uses{def:mfree}
+  Replace every pair by its two absolute values and extend by zero.
+  This gives the underlying signed Young diagram. A list is
+  multiplicity free in the paper's sense if every coefficient is one
+  and the resulting signed diagrams are pairwise distinct.
+\end{definition}
+
+\begin{lemma}[Recovery across a split lift]
+  \label{lem:liftRecovery}
+  \lean{ILS.unmark_T, ILS.unmark_twist, ILS.signAux_of_unmark, ILS.unmark_of_tail, ILS.lift_unmark_recovers, ILS.lift_distinct}
+  \leanok
+  \uses{def:paperSimple, def:thetaLift}
+  For fixed target parameters and fixed source signature, equal
+  unmarked output lists imply equal unmarked input lists. The
+  outputs from a single input have distinct unmarked lists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A lift prepends one pair. A truncation can only change the old
+  first pair, and twists preserve absolute values. Therefore the
+  input length and all old rows of length at least two can be read
+  from the output. Subtract their signature contributions from the
+  common source signature to recover the two length-one multiplicities.
+  If both split terms survive, both marks being decremented are
+  positive. The two decrements give distinct absolute values.
+\end{proof}
+
+\begin{theorem}[Proposition 11.7 for computed cycles]
+  \label{thm:paperSimple}
+  \lean{ACResult.Simple.lift, AC.step_simple, AC.fold_simple, AC.fold_width, ILS.unmark_eq_of_signedRows, AC.fold_isMultiplicityFree, ACResult.IsMultiplicityFree.sublist, PBP.computeAC_isMultiplicityFree}
+  \leanok
+  \uses{lem:liftRecovery, thm:AC_fold_valid_sign, thm:computeAC}
+  Every compatible fold and every successful computed cycle is
+  multiplicity free in the sense of Definition~\ref{def:paperSimple}.
+  The same holds for each sublist, in particular either split family.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start at the one-term base. The common signature at each step
+  lets us apply Lemma~\ref{lem:liftRecovery}. All coefficients are
+  copied and no two images overlap. Every surviving list has the base
+  length plus the number of steps, so zero extension identifies no
+  additional diagrams. Restrict the pairwise property to any sublist.
 \end{proof}

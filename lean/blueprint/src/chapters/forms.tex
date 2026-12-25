@@ -1,0 +1,184 @@
+\chapter{Real forms, the Cartan involution and the marking}
+\label{chap:forms}
+
+\section{One classical space}
+
+\begin{definition}[Classical space, Section 4.1]
+  \label{def:classicalSpace}
+  \lean{BMSZ.ClassicalSpace, BMSZ.ClassicalSpace.phase, BMSZ.ClassicalSpace.S, BMSZ.ClassicalSpace.h, BMSZ.ClassicalSpace.H}
+  \leanok
+  Let $V$ be a finite dimensional complex vector space, $B$ a bilinear
+  form of symmetry $\epsilon=\pm1$, and $d=\dot\epsilon=\pm1$.
+  The conjugate-linear $J$ and linear $L$ commute and satisfy
+  \[
+   J^2=\epsilon d,\quad L^2=d,\quad
+   B(Jx,Jy)=\overline{B(x,y)},\quad B(Lx,Ly)=B(x,y).
+  \]
+  Require $\mathrm{Re}\,B(Lx,Jx)>0$ for $x\ne0$.
+  Put $a=1$ for $d=1$ and $a=i$ for $d=-1$.
+  Set $S=a^{-1}L$, $H(x,y)=aB(x,Jy)$ and $h(x,y)=B(Lx,Jy)$.
+  Write $V_\pm$ for the eigenspaces of $S$.
+\end{definition}
+
+\begin{lemma}[Signature]
+  \label{lem:formSign}
+  \lean{BMSZ.ClassicalSpace.S_sq, BMSZ.ClassicalSpace.H_conj, BMSZ.ClassicalSpace.h_conj, BMSZ.ClassicalSpace.H_S, BMSZ.ClassicalSpace.nondegenerate, BMSZ.ClassicalSpace.grading_isCompl, BMSZ.ClassicalSpace.gradingSignature_eq_of_B_J, BMSZ.ClassicalSpace.gradingSignature_eq_of_d_neg, BMSZ.ClassicalSpace.gradingSignature_even}
+  \leanok
+  \uses{def:classicalSpace}
+  The forms $H,h$ are Hermitian, $H(Sx,y)=h(x,y)$ and $B$ is
+  nondegenerate. The signature $(p,q)=(\dim V_+,\dim V_-)$ is
+  independent of the compatible $L$ for fixed $B,J,d$.
+  For $d=-1$ one has $p=q$. For $d=1$ and $\epsilon=-1$
+  both dimensions are even.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the identities for $J,L$ to the conjugates of the two
+  forms. Positivity gives nondegeneracy and makes the complementary
+  eigenspaces of $S$ positive and negative for $H$. Projection to
+  $V_+$ is injective on any positive subspace. Comparing in both
+  directions gives independence. For $d=-1$ the map $J$ exchanges
+  the two grades. In the alternating case with $d=1$ the restriction
+  of $B$ to each grade is nondegenerate.
+\end{proof}
+
+\begin{lemma}[Coordinate models]
+  \label{lem:models}
+  \lean{BMSZ.ClassicalSpace.orthogonal_signature, BMSZ.ClassicalSpace.symplectic_signature, BMSZ.ClassicalSpace.quaternionicOrthogonal_signature, BMSZ.ClassicalSpace.quaternionicSymplectic_signature}
+  \leanok
+  \uses{lem:formSign}
+  The models for $\mathrm O(p,q)$, $\mathrm{Sp}(2n,\mathbb R)$,
+  $\mathrm O^*(2n)$ and $\mathrm{Sp}(a,b)$ have grading dimensions
+  $(p,q)$, $(n,n)$, $(n,n)$ and $(2a,2b)$, respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take signed direct sums for $d=1$. For $d=-1$ each rotation
+  block has one eigenline of each phase.
+\end{proof}
+
+\begin{theorem}[Real form and Cartan decomposition]
+  \label{thm:cartan}
+  \lean{BMSZ.ClassicalSpace.mem_realGroup, BMSZ.ClassicalSpace.mem_compactGroup, BMSZ.ClassicalSpace.mem_complexK, BMSZ.ClassicalSpace.sigma_theta, BMSZ.ClassicalSpace.cartan_sup, BMSZ.ClassicalSpace.cartan_disjoint, BMSZ.ClassicalSpace.real_decomposition, BMSZ.ClassicalSpace.real_adjoint, BMSZ.ClassicalSpace.lie_p_p, BMSZ.ClassicalSpace.trace_cartan_neg, BMSZ.ClassicalSpace.eq_zero_of_real_nilpotent}
+  \leanok
+  \uses{def:classicalSpace}
+  Inside the isometry group of $B$, commuting with $J$ defines the
+  real group. Commuting with $L$ defines $K_{\mathbb C}$. Their
+  intersection gives $K$. On the complex Lie algebra of skew
+  endomorphisms for $B$, put $\sigma A=JAJ^{-1}$ and
+  $\theta A=LAL^{-1}$. They commute. Every real $A$ has a unique
+  real decomposition into the $+1,-1$ spaces of $\theta$.
+  Relative to $h$ its adjoint is $-\theta A$.
+  A real nilpotent in the minus space is zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two projections $(A\pm\theta A)/2$ preserve reality since
+  $JL=LJ$. The adjoint identity follows by moving $A$ across $B$.
+  On the minus space $A$ is self-adjoint. Repeatedly use
+  $h(A^k x,A^k x)=h(x,A^{2k}x)$ to lower a nilpotence bound.
+  The nilpotent diagrams therefore concern the complex minus space.
+\end{proof}
+
+\section{The Howe space}
+
+\begin{definition}[The corrected form on Hom]
+  \label{def:homForm}
+  \lean{BMSZ.ClassicalSpace.IsHoweDual, BMSZ.ClassicalSpace.bilAdjoint_spec, BMSZ.ClassicalSpace.homB_apply, BMSZ.ClassicalSpace.homJ_apply_J, BMSZ.ClassicalSpace.homL_apply, BMSZ.ClassicalSpace.polarization}
+  \leanok
+  \uses{def:classicalSpace}
+  Let $(\epsilon',d')=(-\epsilon,-d)$. Maps in
+  $W=\mathrm{Hom}(V,V')$ go from the target to the source of the lift.
+  With $B'(fx,y)=B(x,f^*y)$ keep the operators
+  $J_W f=J'fJ^{-1}$ and $L_W f=L'fL$. Set
+  \[
+    \Omega(f,g)=d\,\mathrm{tr}(f^*g),\qquad
+    \mathcal X=\ker(L_W+i).
+  \]
+  The central character convention is $e^{it}$.
+\end{definition}
+
+\begin{theorem}[Positivity and the choice of polarization]
+  \label{thm:polar}
+  \lean{BMSZ.ClassicalSpace.howeSpace, BMSZ.ClassicalSpace.homB_pos, BMSZ.ClassicalSpace.unsigned_trace_neg, BMSZ.ClassicalSpace.swapEquiv_homB, BMSZ.ClassicalSpace.isCompl_polarization_creation, BMSZ.ClassicalSpace.creation_action_kernel}
+  \leanok
+  \uses{def:homForm}
+  The Howe space satisfies the classical-space identities.
+  When $d=-1$ and $f\ne0$, omitting $d$ makes the real part of
+  $\Omega(L_W f,J_W f)$ negative. The creation space of eigenvalue
+  $+i$ complements $\mathcal X$. Under the unitary adjoint and
+  commutator identities with central factor $2i\Omega$, a nonzero
+  creation operator has zero kernel.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compute the trace in an orthonormal basis for $h$. With the
+  factor $d$ the resulting sum is positive for $f\ne0$.
+  The two eigenspaces split since $L_W^2=-1$. Apply the commutator
+  to a vector in the proposed kernel and use the adjoint identity.
+  The negative of a squared norm would be a positive multiple of
+  the squared norm of the vector, forcing the vector to vanish.
+\end{proof}
+
+\begin{lemma}[Graded descent]
+  \label{lem:gradedDescent}
+  \lean{BMSZ.ClassicalSpace.homL_apply_grading, BMSZ.ClassicalSpace.mem_polarization_iff, BMSZ.ClassicalSpace.mem_polarization_iff_adjoint, BMSZ.ClassicalSpace.momentLeft_mem_p, BMSZ.ClassicalSpace.momentRight_mem_p, BMSZ.ClassicalSpace.isNilpotent_momentLeft_iff, BMSZ.ClassicalSpace.kernelEndPiece_finrank, BMSZ.ClassicalSpace.descent_multiplicity, BMSZ.ClassicalSpace.exists_momentLeft_iff}
+  \leanok
+  \uses{def:homForm}
+  For $f\in\mathcal X$ one has $S'f=-fS$ and $Sf^*=f^*S'$.
+  The moments $e=f^*f$, $e'=ff^*$ are in the respective complex
+  minus spaces and are nilpotent simultaneously.
+  If the image of $f$ is nondegenerate, the multiplicity for $e'$
+  of length $n+1$ with a given sign at the kernel end agrees with
+  that for $e$ of length $n+2$, for $n>0$. At $n=0$ one adds
+  the corresponding graded dimension of the orthogonal complement
+  of the image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $L_W f=iS'fS$ and take the bilinear adjoint.
+  The map $f^*$ identifies the image of $f$ with the image of $e$
+  and intertwines the moments. Pass to successive quotients of
+  $\ker e\cap\mathrm{im}(e^n)$ in each grade. The complement of the
+  image contributes only length one.
+\end{proof}
+
+\section{From a trace to a mark}
+
+\begin{theorem}[Differentials of the two actions]
+  \label{thm:vacuum}
+  \lean{BMSZ.ClassicalSpace.trace_targetAction, BMSZ.ClassicalSpace.trace_sourceAction, BMSZ.ClassicalSpace.vacuum_target, BMSZ.ClassicalSpace.vacuum_source}
+  \leanok
+  \uses{lem:gradedDescent}
+  For $(A,A')$ in the two compact complex Lie algebras, write
+  $t(A)=\mathrm{tr}(A|_{V_+})$ and define $t'$ likewise.
+  The traces on $\mathcal X$ of $-fA$ and $A'f$ are
+  $(p'-q')t(A)$ and $(q-p)t'(A')$. Assuming the infinitesimal
+  vacuum identity $2\zeta=-\mathrm{tr}_{\mathcal X}$, the weights
+  are $-(p'-q')t(A)/2$ and $(p-q)t'(A')/2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Project to the fixed space of $f\mapsto-S'fS$ and take traces.
+  Both infinitesimal isometries have trace zero on their full spaces.
+  Substitution in the assumed identity gives the two weights.
+\end{proof}
+
+\begin{corollary}[The genuine shift]
+  \label{cor:markedLift}
+  \lean{PBP.gradingSignature_eq, PBP.gradingSignature_B_odd, PBP.classicalSpace_dual_nextType, PBP.thetaLift_BM_of_grading, PBP.marked_lift_BM, BMSZ.ClassicalSpace.RankOne.orbit_and_marking}
+  \leanok
+  \uses{thm:vacuum, lem:models}
+  For a painted descent from $M$ to $B^\pm$ the source has odd
+  $p'+q'$. Under the same vacuum identity the genuine identification
+  of Section~9.3 subtracts $t(A)/2$. The resulting coefficient
+  $j=(-(p'-q')-1)/2$ is an integer. With source signature $(p',q')$
+  the lift twists each surviving branch by $T^j$.
+  In rank one the underlying row is $(1,0)$ and its mark is $(-1,0)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the graded dimensions of the painted source. Since $T^2=1$,
+  $j$ and $(p'-q'+1)/2$ give the same twist. In rank one the
+  kernel and range of $e$ equal the positive line and $j=-1$.
+\end{proof}

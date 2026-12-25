@@ -1,271 +1,394 @@
-\chapter{Section 11 injectivity + main bijection}
+\chapter{Section 11. Truncations, injectivity and the bijection problem}
 \label{chap:11_main}
 
-Reference: [BMSZ] Prop~11.8 (non-vanishing), 11.9--11.12 (injectivity),
-11.14--11.15/17 (main bijection). Internal blueprints
-\texttt{lemma\_11\_9\_detailed.md}, \texttt{lemma\_11\_1\_*.md}.
+The paper associates a cycle $\mathcal L_{\widehat\tau}$ to an extended
+painted bipartition $\widehat\tau=(\tau,\wp)$. Lean represents cycles
+by lists of coefficient--diagram pairs. In this chapter equality of lists
+includes order and multiplicity, and nonvanishing of a list means that
+it has at least one entry. Passing to formal sums can forget order and
+combine coefficients. We state the hypotheses of the list results
+explicitly.
 
-\section{Lemma 11.1 — base cases}
+\section{Base cases and signed entries}
 
-\begin{lemma}[Lemma 11.1(a): $|\check{\mathcal{O}}| = 0$]
+\begin{lemma}[Base cases for Lemma 11.1(a)]
   \label{lem:11_1_a_empty}
   \lean{lemma_11_1_a_empty, lemma_11_1_a_empty_first_entry}
   \leanok
   \uses{def:AC_base}
-  When $|\check{\mathcal{O}}| = 0$: $\mathcal{L}_\tau = \mathrm{AC.base}\,\gamma$.
-  First entries: $(1, 0)$ for $B^+$, $(0, -1)$ for $B^-$, empty for $C, D, M$.
+  The base list contains exactly one term with coefficient $1$.
+  Its diagram is $[(1,0)]$ for $B^+$, $[(0,-1)]$ for $B^-$,
+  and the empty list for $C,D,M$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Direct inspection: $|\check{\mathcal{O}}| = 0$ means \texttt{AC.base}$\,\gamma$ is applied without any \texttt{AC.step}, giving the stated base-case ILS.
+  Evaluate the five cases of the base definition. The empty diagram
+  has no first entry.
 \end{proof}
 
-
-\begin{lemma}[Lemma 11.1(a): $\mathbf{r}_1(\check{\mathcal{O}}) = 1$]
+\begin{lemma}[One orthogonal step from an empty diagram]
   \label{lem:11_1_a_r1}
   \lean{lemma_11_1_a_r1_one, lemma_11_1_a_r1_one_first_entry}
   \leanok
   \uses{lem:11_1_a_empty, def:AC_step}
-  When $\mathbf{r}_1(\check{\mathcal{O}}) = 1$: $\mathcal{L}_\tau$ is a single-row ILS
-  $[(p_\tau, (-1)^{\eps_\tau} q_\tau)]$.
+  Let $\gamma$ be $D$, $B^+$ or $B^-$, and let $p,q$ be nonnegative
+  integers. Start from the base of type $C$ for $D$ and of type $M$
+  for either $B$ label. For either value of each twist bit, one
+  step to $\gamma$ produces the single coefficient-one diagram
+  \[
+    [(p,(-1)^{\eps_\tau}q)].
+  \]
 \end{lemma}
-
 \begin{proof}
   \leanok
-  \uses{lem:11_1_a_empty, def:AC_base, def:AC_step, thm:AC_step_sign_all}
-  Apply AC.step once to the empty base. For single-row ILS, $\Sign$ on row~0 gives $(|p|, |q|)$ exactly, so the post-twist by $\eps_\tau$ produces the claimed form.
+  The full and first-column signatures of the empty diagram are zero.
+  The lift prepends $(p,q)$, and the orthogonal post-twist changes the
+  sign of $q$ exactly when $\eps_\tau=1$.
 \end{proof}
 
-\begin{theorem}[SignTargetSet cardinality formula]
+The condition in [BMSZ, Lemma~11.1(a)] is $r_1(\mathcal O)\le1$
+on the orbit $\mathcal O$. The preceding computation evaluates a specified
+step of the recursion. Applying it to a general parameter requires
+identifying its source cycle.
+
+\begin{theorem}[Cardinality of the signed target]
   \label{thm:SignTargetSet_card}
-  \lean{SignTargetSet, SignTargetSet, mem_SignTargetSet}
+  \lean{SignTargetSet, mem_SignTargetSet, SignTargetSet_card, SignTargetSet_card_zero, SignTargetSet_card_pos}
   \leanok
-  \uses{def:ILS}
-  For $(p, q) \in \mathbb{N}^2$, the set $\{(\eps^+, \eps^-) \in \mathbb{Z}^2 : (\eps^+, \eps^-) \in \{(p, q), (p, -q), (-p, q), (-p, -q)\}\}$ has cardinality
-  $4m + 4$ when $p > 0, q > 0$ (after suitable deduplication for $p = 0$ or $q = 0$).
+  For $N\in\mathbb N$, let
+  \[
+    S_N=\{(a,b)\in\mathbb Z^2\mid |a|+|b|=N\}.
+  \]
+  Then $|S_0|=1$, and $|S_N|=4N$ for $N>0$.
 \end{theorem}
 \begin{proof}
   \leanok
-  Direct enumeration: for $p, q > 0$ the set $\{(\pm p, \pm q)\}$ has $4$ elements, with corner cases $p = 0$ or $q = 0$ handled by dedupe.
+  The origin is the only point for $N=0$. For $N>0$ each of the
+  $N-1$ choices $0<|a|<N$ gives four independent sign choices.
+  The two axes contribute two points each, giving $4(N-1)+4=4N$.
 \end{proof}
 
-
-\begin{lemma}[Lemma 11.1(b) — abstract bijection]
+\begin{lemma}[What the signed first entry determines]
   \label{lem:11_1_b_abstract}
-  \lean{lemma_11_1_b_bijection, lemma_11_1_b_bijection_concrete, lemma_11_1_signed_first_entry, lemma_11_1_signed_first_entry_fst_natAbs, lemma_11_1_signed_first_entry_snd_natAbs, lemma_11_1_signed_first_entry_mem_SignTargetSet, lemma_11_1_signed_injective_pq}
+  \lean{lemma_11_1_signed_first_entry, lemma_11_1_signed_first_entry_fst_natAbs, lemma_11_1_signed_first_entry_snd_natAbs, lemma_11_1_signed_first_entry_mem_SignTargetSet, lemma_11_1_signed_injective_pq}
   \leanok
-  \uses{lem:11_1_a_r1}
-  Abstract form: given finite types $\alpha \simeq \beta$ of equal cardinality and an injection $f : \alpha \to \beta$, $f$ is a bijection.
+  \uses{lem:11_1_a_r1, thm:SignTargetSet_card}
+  For $p,q\ge0$ and bits $\eps_\tau,e$, the entry
+  \[
+    ((-1)^e p,\,(-1)^{e+\eps_\tau}q)
+  \]
+  belongs to $S_{p+q}$. Equal signed entries determine equal
+  underlying pairs $(p,q)$.
 \end{lemma}
 \begin{proof}
   \leanok
-  A finite type $\alpha$ with an injection into $\beta$ and an equivalence $\alpha \simeq \beta$ satisfies $|\alpha| = |\beta|$; an injective map between finite sets of equal cardinality is bijective.
+  The two absolute values are $p$ and $q$. A zero coordinate carries
+  no information about its sign.
 \end{proof}
 
-
-\begin{lemma}[Lemma 11.1(b) D-type bijection]
+\begin{lemma}[Type D cardinality and conditional bijection]
   \label{lem:11_1_b_D}
-  \lean{lemma_11_1_b_bijection_D, PBPExt_at_r1_eq_1_D}
+  \lean{PBPExt_at_r1_eq_1_D, PBPExt_at_r1_eq_1_D_card, PBPExt_at_r1_eq_1_D_times_Fin2_card, lemma_11_1_b_bijection_concrete, lemma_11_1_b_bijection_D}
   \leanok
-  \uses{lem:11_1_a_r1, lem:11_1_b_abstract, thm:SignTargetSet_card}
-  D-type specialisation: when $\mathbf{r}_1(\check{\mathcal{O}}) = 1$, the map
-  $\PBP_D(\check{\mathcal{O}}) \times \mathrm{Fin}\,2 \to \MYD_D(\mathcal{O})$ given by $(\tau, \eps) \mapsto \mathcal{L}_\tau \otimes (\eps, \eps)$
-  is a bijection, with explicit $|\PBP_D(\ldots)| = 4m + 4$ card match.
+  \uses{thm:SignTargetSet_card, def:PBPSet}
+  Let $N=2m+2$, $m\ge0$. Take the two shapes determined by the type
+  $D$ column formulas for $\check{\mathcal O}=(1^N)$, and let $X$ be
+  the set of type $D$ paintings of these shapes. Then
+  \[
+    |X|=4m+4,\qquad |X\times\mathbb Z/2\mathbb Z|=8m+8=|S_N|.
+  \]
+  Every \emph{injective} map
+  $f:X\times\mathbb Z/2\mathbb Z\longrightarrow S_N$ is bijective.
 \end{lemma}
 \begin{proof}
   \leanok
-  Apply Lemma~\ref{lem:11_1_b_abstract} with $\alpha = \PBP_D(\check{\mathcal{O}}) \times \mathrm{Fin}\,2$ and $\beta = \MYD_D(\mathcal{O})$; the cardinality match follows from the explicit $4m + 4$ formula (Theorem~\ref{thm:SignTargetSet_card}).
+  The three counts for the all-ones partition are $1,2m+2,2m+1$.
+  Sum them and multiply by two for the additional bit. The result is
+  $4N$ by Theorem~\ref{thm:SignTargetSet_card}. An injection between
+  finite sets of this common size is surjective.
 \end{proof}
 
+\begin{remark}
+  Lemma~\ref{lem:11_1_b_D} assumes injectivity of $f$.
+  Lemma~\ref{lem:11_1_b_abstract} recovers the two absolute values.
+  Theorem~\ref{thm:algorithm_signed_column_D} proves the concrete
+  type $D$ bijection for the dual rows $(2m+1,1)$, recovering both the painting and the bit.
+\end{remark}
 
-\section{Proposition 11.8 — non-vanishing of $\mathcal{L}_\tau^\pm$}
+\section{Nonvanishing and the two truncations}
 
-\begin{proposition}[Prop 11.8 (AC level)]
+Write $L^+$ and $L^-$ for one-box truncation by $(1,0)$ and $(0,1)$.
+For a diagram with first entry $(a,b)$ the tests for survival are
+$a\ge1$ and $b\ge1$, respectively.
+
+\begin{proposition}[List statements related to Proposition 11.8]
   \label{prop:11_8_ac}
-  \lean{prop_11_8, prop_11_8_nonzero, prop_11_8_PBP}
+  \lean{prop_11_8_nonzero, BMSZ.prop_11_8, ACResult.truncPlus, ACResult.truncMinus}
   \leanok
-  \uses{lem:11_3, lem:11_6_D, prop:11_7}
-  For $\gamma \in \{D, B^+, B^-\}$ and tail symbol $x_\tau$:
-  \begin{enumerate}
-    \item[(a)] $\mathcal{L}_\tau \neq 0$.
-    \item[(b)] $x_\tau = s \Rightarrow \mathcal{L}_\tau^+ = 0$ and $\mathcal{L}_\tau^- = 0$.
-    \item[(c)] $x_\tau \in \{r, c\} \Rightarrow \mathcal{L}_\tau^+ \neq 0$ and $\mathcal{L}_\tau^- = 0$.
-    \item[(d)] $x_\tau = d \Rightarrow \mathcal{L}_\tau^+ \neq 0$ and $\mathcal{L}_\tau^- \neq 0$.
-  \end{enumerate}
-\end{proposition}
+  \uses{def:AC_step}
+  An orthogonal step from a nonempty source has nonempty output if
+  each source diagram has a nonempty lift.
 
+  Separately, suppose $L$ is nonempty and every diagram in it has
+  first entry $(u,(-1)^e v)$ with $v\ge0$. The following implications
+  hold, where $0$ denotes the empty list.
+  \[
+    \begin{array}{c|cc}
+      \text{Hypotheses} & L^+ & L^-\\ \hline
+      u=0,\ e=1,\ v>0 & =0 & =0\\
+      u>0,\ e=1       & \ne0 & =0\\
+      u>0,\ e=0,\ v>0 & \ne0 & \ne0
+    \end{array}
+  \]
+\end{proposition}
 \begin{proof}
   \leanok
-  \uses{lem:11_3, lem:11_6_D}
-  By case on $x_\tau$. From Lem~\ref{lem:11_6_D}:
-  $\mathcal{E}(1) = (p_{\tau_t}, (-1)^{\eps_\tau} q_{\tau_t})$.
-  \begin{itemize}
-    \item $x_\tau = s$: by Lem~\ref{lem:11_3}, $p_{\tau_t} = 0$ and $\eps_\tau = 1$ (since $x_\tau \neq d$), $q_{\tau_t} \geq 2$. Truncations $\Lambda_{(1, 0)}$ and $\Lambda_{(0, 1)}$ both fail (containment checks).
-    \item $x_\tau \in \{r, c\}$: $p_{\tau_t} \geq 1$, $\eps_\tau = 1$. $\Lambda_{(1, 0)}$ succeeds; $\Lambda_{(0, 1)}$ fails (since the second component is non-positive).
-    \item $x_\tau = d$: $p_{\tau_t} \geq 1, q_{\tau_t} \geq 1, \eps_\tau = 0$. Both truncations succeed.
-  \end{itemize}
+  Choose a source component. A surviving lift of that component
+  gives a term of the output, and the post-twist preserves its presence.
+  For the second assertion apply the two survival tests to the common
+  first entry.
 \end{proof}
 
-\begin{proposition}[Prop 11.8 (PBP level wrappers)]
+\begin{proposition}[Specialization to the first-column sums]
   \label{prop:11_8_pbp}
-  \lean{prop_11_8_PBP_D_closed, prop_11_8_PBP_Bplus_closed, prop_11_8_PBP_Bminus_closed}
+  \lean{PBPInstantiation.prop_11_8_PBP, PBPInstantiation.prop_11_8_PBP_D_closed, PBPInstantiation.prop_11_8_PBP_Bplus_closed, PBPInstantiation.prop_11_8_PBP_Bminus_closed}
   \leanok
-  \uses{prop:11_8_ac}
+  \uses{prop:11_8_ac, lem:11_3, lem:11_6_D}
+  Fix a target painting of type $D,B^+$ or $B^-$.
+  Assume the source diagrams share a signature $(p',q')$ and
+  first-column signature $(f^+,f^-)$. Assume standard augmentation
+  on every input, nonempty output $L$, and the two identities
+  \[
+    p_\tau-p'-f^-=u,\qquad q_\tau-q'-f^+=v
+  \]
+  for the sums in Definition~\ref{def:tailSignature}.
+  In the two $B$ cases assume $v\ge0$. Then the numerical implications
+  of Proposition~\ref{prop:11_8_ac} apply with $e=\eps_\tau$.
+  In type $D$ assume $b<a$ in the notation of Chapter~\ref{chap:tail}.
+  The type $D$ specialization gives
+  \begin{align*}
+    y_D=s &\ \Longrightarrow\ L^+=L^-=0,\\
+    y_D\notin\{s,d\} &\ \Longrightarrow\ L^+\ne0,\\
+    y_D=d &\ \Longrightarrow\ L^+\ne0,\quad L^-\ne0.
+  \end{align*}
 \end{proposition}
 \begin{proof}
   \leanok
-  Direct wrapper of Prop.~\ref{prop:11_8_ac}: given a PBP with the tail hypothesis, the AC-level conclusion applies to $\mathcal{L}_\tau$.
+  The augmentation identities and the post-twist give the required
+  common first entry. Use the numerical tests in
+  Proposition~\ref{prop:11_8_ac}. For $D$, Lemma~\ref{lem:11_3}
+  identifies the relevant signs and zero coordinates.
 \end{proof}
 
+The paper proves nonvanishing by induction and treats the separate
+first entries of the split case. The common-entry assumption in the
+list calculation needs verification for each application.
 
-\section{Propositions 11.9--11.12 — injectivity}
+\section{First entries and twist cancellation}
 
-\begin{lemma}[Prop 11.9 D — numerical constraint on cross-twist]
+Throughout this section $(u_i,v_i)$ are the first-column sums of
+Definition~\ref{def:tailSignature} for two paintings with the same
+label. Write $\Delta L$ for the determinant twist
+$\mathrm{twistBD}(-1,-1)$, so $\Delta^0 L=L$ and $\Delta^1L=\Delta L$.
+
+\begin{lemma}[Type D numerical obstruction in Lemma 11.9]
   \label{prop:11_9_D}
-  \lean{prop_11_9_PBP_D_numerical, prop_11_9_abstract}
+  \lean{PBPInstantiation.prop_11_9_PBP_D_numerical, PBPInstantiation.BMSZ.prop_11_9_abstract}
   \leanok
-  \uses{def:tailSymbol, def:tailSignature, prop:11_8_ac, lem:11_3, lem:tailSig_nonneg}
-  Assume $\tau_1, \tau_2 \in \PBP_D$ with $h_{\mathrm{tail}}$ satisfied, $x_{\tau_1} = d$, and the cross-twist first-component equation
-  $-p_{\tau_1, t} = p_{\tau_2, t} - 1$, plus $x_{\tau_2} \neq s$: \emph{contradiction}.
-\end{lemma}
-
-\begin{proof}
   \uses{lem:11_3, lem:tailSig_nonneg}
+  Assume two type $D$ paintings with nonempty excess columns.
+  If the first has $y_D=d$ and the second has $y_D\ne s$, then
+  $-u_1=u_2-1$ is impossible.
+\end{lemma}
+\begin{proof}
   \leanok
-  $x_{\tau_1} = d$ and $x_{\tau_1} \neq s$ $\Rightarrow p_{\tau_1, t} \geq 1$ (by Lem~\ref{lem:11_3}).
-  So $-p_{\tau_1, t} \leq -1$.
-  Then $p_{\tau_2, t} - 1 \leq -1$ $\Rightarrow p_{\tau_2, t} \leq 0$. With $p_{\tau_2, t} \geq 0$ (Lem~\ref{lem:tailSig_nonneg}), $p_{\tau_2, t} = 0$.
-  By Lem~\ref{lem:11_3}, $p_{\tau_2, t} = 0 \iff x_{\tau_2} = s$, contradicting $x_{\tau_2} \neq s$.
+  The first painting has $u_1\ge1$. The equation gives $u_2\le0$.
+  Nonnegativity forces $u_2=0$, contradicting Lemma~\ref{lem:11_3}
+  for the second painting.
 \end{proof}
 
-\begin{lemma}[Prop 11.9 B variants]
+\begin{lemma}[Numerical implication for either B label]
   \label{prop:11_9_B}
-  \lean{prop_11_9_PBP_Bplus_abstract, prop_11_9_PBP_Bminus_abstract}
+  \lean{PBPInstantiation.prop_11_9_PBP_Bplus_abstract, PBPInstantiation.prop_11_9_PBP_Bminus_abstract}
   \leanok
-  \uses{prop:11_9_D}
+  \uses{def:tailSignature}
+  For two $B^+$ paintings or two $B^-$ paintings, assume $u_1\ge1$,
+  $u_2\ge0$ and $-u_1=u_2-1$. Then $u_2=0$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Same argument as the D case (Prop.~\ref{prop:11_9_D}) applied to $B^+$ and $B^-$ via the appropriate tail signatures.
+  Combine $u_2=1-u_1\le0$ with the lower bound.
 \end{proof}
 
-
-\begin{lemma}[Prop 11.10 — tail signatures equal from equal AC]
+\begin{lemma}[Common first entries, related to Lemma 11.10]
   \label{prop:11_10_D}
-  \lean{prop_11_10_PBP_D, prop_11_10_PBP_Bplus, prop_11_10_PBP_Bminus}
+  \lean{PBPInstantiation.prop_11_10_PBP_D, PBPInstantiation.prop_11_10_PBP_Bplus, PBPInstantiation.prop_11_10_PBP_Bminus}
   \leanok
-  \uses{lem:11_6_D}
-  If $L_1 = L_2 \in \mathrm{ACResult}$ are non-empty with each branch having the
-  same first entry formula as $\tau_1, \tau_2$, then $(p_{\tau_1, t}, q_{\tau_1, t}) = (p_{\tau_2, t}, q_{\tau_2, t})$.
+  \uses{def:tailSignature}
+  Let $L$ be one nonempty list and $e$ one fixed bit. Suppose that
+  for each $i=1,2$ every diagram in $L$ has first entry
+  $(u_i,(-1)^e v_i)$. Then $(u_1,v_1)=(u_2,v_2)$.
 \end{lemma}
 \begin{proof}
   \leanok
-  By Lemma~\ref{lem:11_6_D}, each branch of $L_i$ has first entry $(p_{\tau_i, t}, (-1)^{\eps} q_{\tau_i, t})$. If $L_1 = L_2$, their first entries coincide, so the $p_t$ and $\pm q_t$ coordinates match.
+  Choose an element of $L$ and compare the two descriptions of its
+  first entry. Cancel the common sign in the second coordinate.
 \end{proof}
 
+The hypotheses in [BMSZ, Lemma~11.10] concern equality of the positive
+truncations with matching parities, or equality of nonzero negative
+truncations. Recovering the tail data from those hypotheses also
+requires the split-case argument.
 
-\begin{lemma}[Prop 11.11 — no det twist]
+\begin{lemma}[A sufficient condition for excluding a determinant twist]
   \label{lem:11_11}
-  \lean{prop_11_11_no_det, prop_11_11_PBP_D, prop_11_11_PBP_Bplus, prop_11_11_PBP_Bminus, BMSZ.no_det_twist_same_sign}
+  \lean{prop_11_11_no_det, BMSZ.no_det_twist_same_sign, PBPInstantiation.prop_11_11_PBP_D, PBPInstantiation.prop_11_11_PBP_Bplus, PBPInstantiation.prop_11_11_PBP_Bminus}
   \leanok
-  \uses{prop:11_8_ac, prop:11_10_D}
-  There exist no $\tau_1, \tau_2$ with $\mathcal{L}_{\tau_1} \otimes (1, 1) = \mathcal{L}_{\tau_2}$ (the \emph{det twist} would require impossible sign configurations).
+  \uses{def:twistBD}
+  Suppose $L_1,L_2$ are nonempty, and the entries of all diagrams
+  at length one in $L_i$ equal a fixed pair $(a_i,b_i)$.
+  Assume $a_i\ge0$, that both $b_i$ are nonnegative or both are
+  nonpositive, and that $a_1>0$ or $b_1\ne0$. Then $\Delta L_1\ne L_2$.
 \end{lemma}
-
 \begin{proof}
   \leanok
-  \uses{prop:11_8_ac}
-  The $\otimes(1, 1)$ twist negates the first entry: $(\mathcal{L}_{\tau_1} \otimes (1, 1))^+ = 0$ always. So $\mathcal{L}_{\tau_2}^+ = 0$, forcing $x_{\tau_2} = s$ (Prop~\ref{prop:11_8_ac}(b)). But then $(\mathcal{L}_{\tau_1} \otimes (1, 1))^- \neq 0$ while $\mathcal{L}_{\tau_2}^- = 0$: contradiction.
+  Equality would give $(a_2,b_2)=(-a_1,-b_1)$. The sign assumptions
+  imply $a_1=b_1=0$, a contradiction.
 \end{proof}
 
-\begin{proposition}[Prop 11.12 — injectivity modulo $\eps$]
+\begin{proposition}[Cancellation of an outer bit in Proposition 11.12]
   \label{prop:11_12}
-  \lean{prop_11_12, prop_11_12_PBP_D, prop_11_12_PBP, prop_11_12_PBP_Bplus, prop_11_12_PBP_Bminus}
+  \lean{prop_11_12, BMSZ.injectivity_mod_twist, PBPInstantiation.prop_11_12_PBP_D, PBPInstantiation.prop_11_12_PBP_Bplus, PBPInstantiation.prop_11_12_PBP_Bminus}
   \leanok
-  \uses{lem:11_11, prop:11_8_ac}
-  If $\mathcal{L}_{\tau_1} \otimes (\eps_1, \eps_1) = \mathcal{L}_{\tau_2} \otimes (\eps_2, \eps_2)$,
-  then $\eps_1 = \eps_2$, $\eps_{\tau_1} = \eps_{\tau_2}$, and $\mathcal{L}_{\tau_1} = \mathcal{L}_{\tau_2}$.
+  \uses{lem:11_11}
+  Assume $\Delta L_1\ne L_2$ and $\Delta L_2\ne L_1$. If
+  $\Delta^{e_1}L_1=\Delta^{e_2}L_2$, then $e_1=e_2$ and $L_1=L_2$.
+  The three type-specific results obtain the exclusions for nonempty
+  lists with common first entries $(u_i,(-1)^{e_{\rm in}}v_i)$
+  using a shared inner bit and nonnegative, nonzero pairs $(u_i,v_i)$.
 \end{proposition}
-
 \begin{proof}
-  \uses{lem:11_11, prop:11_8_ac}
   \leanok
-  If $\eps_1 \neq \eps_2$, the equation $\mathcal{L}_{\tau_1} \otimes (1, 1) = \mathcal{L}_{\tau_2}$ arises (via $\eps_1 \oplus \eps_2 = 1$), forbidden by Lem~\ref{lem:11_11}. So $\eps_1 = \eps_2$; cancellation gives $\mathcal{L}_{\tau_1} = \mathcal{L}_{\tau_2}$. Then $\eps_{\tau_1} = \eps_{\tau_2}$ follows from Prop~\ref{prop:11_8_ac}'s truncation pattern.
+  Unequal outer bits would give an excluded equality. For equal bits,
+  cancel the common involution. In the type-specific case apply
+  Lemma~\ref{lem:11_11} in each direction.
 \end{proof}
 
-\begin{proposition}[Prop 11.13 — chain injectivity]
+The equality $\eps_{\tau_1}=\eps_{\tau_2}$ in the paper requires an
+additional argument from the truncations. The specialized Lean results
+already assume a common inner bit.
+
+\begin{lemma}[Cancellation with fixed parameters, related to Lemma 11.13]
   \label{prop:11_13}
-  \lean{prop_11_13_PBP_D, prop_11_13_PBP_Bplus, prop_11_13_PBP_Bminus, BMSZ.ac_chain_injective, lemma_11_13_PBP}
+  \lean{BMSZ.ac_chain_injective, PBPInstantiation.lemma_11_13_PBP, PBPInstantiation.prop_11_13_PBP_D, PBPInstantiation.prop_11_13_PBP_Bplus, PBPInstantiation.prop_11_13_PBP_Bminus}
   \leanok
-  \uses{prop:11_12}
-  Full AC.fold chain injectivity: equal outputs $\Rightarrow$ equal chains $\Rightarrow$ equal input PBPs.
-\end{proposition}
+  \uses{def:augment, def:charTwistCM, def:twistBD}
+  For fixed $e\in\mathbb Z/2\mathbb Z$, $z\in\mathbb Z^2$ and
+  $j\in\mathbb Z$, the following function on lists is injective.
+  \[
+    L\longmapsto T^j\bigl(\mathrm{augment}_z(\Delta^e L)\bigr).
+  \]
+\end{lemma}
 \begin{proof}
   \leanok
-  By Prop.~\ref{prop:11_12} we recover $\mathcal{L}_{\tau_1} = \mathcal{L}_{\tau_2}$ and matching $\eps$; the chain injectivity then descends to the inputs via invertibility of each AC.step.
+  Cancel the invertible character twist, delete the prepended entry
+  in each diagram, and cancel the determinant twist.
 \end{proof}
 
+This calculation fixes all three parameters. An actual lift may
+discard a term or split it, and its augmentation depends on the input.
+The argument does not recover the sequence of paintings or the selected
+primitive pairs from an arbitrary output of \texttt{AC.fold}.
 
-\section{Main bijection (Prop 11.14, 11.15, 11.16, 11.17)}
+\section{What remains for the bijections}
 
-\begin{proposition}[Prop 11.14 — surjectivity from counting]
+\begin{lemma}[Finite-set criterion used for surjectivity]
   \label{prop:11_14}
-  \lean{prop_11_14_PBP_D, prop_11_14_PBP_Bplus, prop_11_14_PBP_Bminus, BMSZ.surjectivity_from_counting}
+  \lean{BMSZ.surjectivity_from_counting, PBPInstantiation.prop_11_14_PBP_D, PBPInstantiation.prop_11_14_PBP_Bplus, PBPInstantiation.prop_11_14_PBP_Bminus}
   \leanok
-  \uses{prop:11_12, prop:10_11_B, prop:10_11_D, prop:10_12_C, prop:10_12_M}
-  Given a finite $\alpha$, a finite $\beta$, an injection $f : \alpha \to \beta$, and an equivalence $e : \alpha \simeq \beta$ witnessing $|\alpha| = |\beta|$:
-  $f$ is surjective.
-
-  Applied with $\alpha = \PBP_\gamma \times \mathrm{Fin}\,2$ and $\beta = \MYD_\gamma$, with injectivity from Prop~\ref{prop:11_12} and card match from Section~10 counting.
-\end{proposition}
+  Let $X,Y$ be finite sets. Given an equivalence $e:X\simeq Y$
+  and an injective function $f:X\to Y$, the function $f$ is surjective.
+\end{lemma}
 \begin{proof}
   \leanok
-  A finite injective map into a finite set of equal cardinality is surjective; apply to $f : \alpha \to \beta$ with the cardinality witness $e : \alpha \simeq \beta$.
+  The image of the injection has $|X|$ elements. The equivalence gives
+  $|X|=|Y|$, so the image is all of $Y$.
 \end{proof}
 
-
-\begin{proposition}[Prop 11.15 — main bijection for B/D types]
+\begin{proposition}[Conditional results related to Proposition 11.15]
   \label{prop:11_15}
-  \lean{prop_11_15, prop_11_15_PBP, prop_11_15_PBP_D_complete, prop_11_15_PBP_Bplus_complete, prop_11_15_PBP_Bminus_complete, prop_11_15_complete, prop_11_15_injectivity, prop_11_15_PBP_D_injective_full}
+  \lean{prop_11_15, BMSZ.prop_11_15_complete, PBPInstantiation.prop_11_15_PBP_D_injective_full, PBPInstantiation.prop_11_15_PBP_D_complete, PBPInstantiation.prop_11_15_PBP_Bplus_complete, PBPInstantiation.prop_11_15_PBP_Bminus_complete}
   \leanok
-  \uses{prop:11_14, prop:11_12, prop:11_13, lem:11_1_b_D}
-  The map $(\tau, \eps) \mapsto \mathcal{L}_\tau \otimes (\eps, \eps)$ is a bijection
-  \[ \PBP_\gamma(\check{\mathcal{O}}) \times \mathrm{Fin}\,2 \ \xrightarrow{\sim}\ \MYD_\gamma(\mathcal{O}) \]
-  for $\gamma \in \{D, B^+, B^-\}$.
+  \uses{prop:11_12, prop:11_14}
+  For lists, under the two determinant exclusions in
+  Proposition~\ref{prop:11_12}, equality after twisting recovers the
+  outer bit and the untwisted list. Separately, for finite $X,Y$, given
+  $e:X\simeq Y$ and an injective $f:X\to Y$, the map $f$ is bijective.
 \end{proposition}
 \begin{proof}
   \leanok
-  Injectivity follows from Prop.~\ref{prop:11_12} plus Prop.~\ref{prop:11_13}. Surjectivity follows from Prop.~\ref{prop:11_14} with card match from Prop.~\ref{prop:10_11_B}/\ref{prop:10_11_D}.
+  Apply Proposition~\ref{prop:11_12} for cancellation. In the finite-set
+  statement combine the given injection with Lemma~\ref{prop:11_14}.
 \end{proof}
 
+For Proposition~11.15 of [BMSZ], take $\star\in\{B,D\}$. Assume that
+$\check{\mathcal O}$ is quasi-distinguished and the empty type $D$
+case is excluded. The specific map is
+\[
+  \PBP^{\mathrm{ext}}_\star(\check{\mathcal O})\times\mathbb Z/2\mathbb Z
+  \longrightarrow \mathbb Z[\MYD_\star(\mathcal O)],\qquad
+  (\widehat\tau,e)\longmapsto\Delta^e\mathcal L_{\widehat\tau}.
+\]
+The paper proves injectivity and identifies the image with the individual
+marked diagrams. Applying the finite-set criterion here would require a
+map into that subset, a proof of its injectivity on extended paintings,
+and a cardinality comparison for these particular sets. The results
+above leave these identifications open.
 
-\begin{proposition}[Prop 11.16 — C/$\tilde{C}$ bijection from counting]
+\begin{proposition}[Finite-set implication related to Proposition 11.16]
   \label{prop:11_16}
-  \lean{prop_11_16_PBP_C, prop_11_16_PBP_M}
+  \lean{PBPInstantiation.prop_11_16_PBP_C, PBPInstantiation.prop_11_16_PBP_M}
   \leanok
-  \uses{prop:11_14, prop:10_12_C, prop:10_12_M}
-  Paper Prop~11.16 (descent bijectivity for C/$\tilde{C}$ types) is captured at
-  the PBP level by the Section~10 counting equalities (Prop.~\ref{prop:10_12_C},
-  \ref{prop:10_12_M}). The abstract wrapper presented here re-exposes the result
-  via $\mathrm{surjectivity\_from\_counting}$: an injective map between finite
-  sets of equal cardinality is bijective.
+  \uses{prop:11_14}
+  For either label $C,M$, the named Lean declarations accept finite
+  types $X,Y$, an equivalence $X\simeq Y$ and an injective $f:X\to Y$.
+  They conclude that $f$ is bijective.
 \end{proposition}
 \begin{proof}
   \leanok
-  Apply Prop.~\ref{prop:11_14} with $\alpha = \PBP_C(\check{\mathcal{O}})$ and card match from Prop.~\ref{prop:10_12_C}; analogously for $\tilde{C}$ using Prop.~\ref{prop:10_12_M}.
+  The injection is surjective by Lemma~\ref{prop:11_14}.
 \end{proof}
 
+The paper concerns the descent $\tau\mapsto\nabla\tau$ itself.
+For $r_1(\check{\mathcal O})>r_2(\check{\mathcal O})$ the target
+is the full set of descended paintings. In the equal-row case the
+image is restricted to paintings with $x_{\nabla\tau}\ne s$.
+The abstract implication requires a choice of target and a proof
+that the given descent has the required properties.
 
-\begin{proposition}[Prop 11.17 — main bijection for C/$\tilde{C}$]
+\begin{proposition}[Conditional results related to Proposition 11.17]
   \label{prop:11_17}
-  \lean{prop_11_17, prop_11_17_PBP_C, prop_11_17_PBP_M, prop_11_17_PBP_C_injective, prop_11_17_PBP_M_injective, prop_11_17_injectivity}
+  \lean{prop_11_17, BMSZ.prop_11_17_injectivity, PBPInstantiation.prop_11_17_PBP_C_injective, PBPInstantiation.prop_11_17_PBP_M_injective, PBPInstantiation.prop_11_17_PBP_C, PBPInstantiation.prop_11_17_PBP_M}
   \leanok
-  \uses{prop:11_16, prop:11_12}
-  For $\star \in \{C, \tilde{C}\}$: $\tau \mapsto \mathcal{L}_\tau$ is a bijection
-  $\PBP_\star(\check{\mathcal{O}}) \xrightarrow{\sim} \MYD_\star(\mathcal{O})$.
+  \uses{prop:11_12, prop:11_14}
+  Given both determinant exclusions, equality of the pre-twisted
+  lists $\Delta^{\eps_{\wp_1}}L_1=\Delta^{\eps_{\wp_2}}L_2$ implies
+  $\eps_{\wp_1}=\eps_{\wp_2}$ and $L_1=L_2$. For finite $X,Y$,
+  an injection $f:X\to Y$ together with an equivalence $X\simeq Y$
+  again gives a bijection.
 \end{proposition}
 \begin{proof}
   \leanok
-  Combine injectivity (from Prop.~\ref{prop:11_12}) with card match (Prop.~\ref{prop:10_12_C}/\ref{prop:10_12_M}) via Prop.~\ref{prop:11_14}.
+  Apply Proposition~\ref{prop:11_12} to the pre-twist bits, and
+  Lemma~\ref{prop:11_14} to the supplied injection.
 \end{proof}
 
+For $C$ and $M=\widetilde C$, Proposition~11.17 of the paper also
+proves nonvanishing and multiplicity freeness. It starts the recovery
+argument from equality of the \emph{output} cycles and deduces the two
+descended signatures agree and the pre-twist bits agree. For a
+quasi-distinguished dual orbit, it proves injectivity of
+$\widehat\tau\mapsto\mathcal L_{\widehat\tau}$ and identifies the image
+with $\MYD_\star(\mathcal O)$. The list cancellation above starts at the
+pre-twisted inputs. Relating these inputs to equal outputs and establishing
+the claimed image are further steps.

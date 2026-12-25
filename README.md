@@ -1,5 +1,28 @@
 # unipotentrepn
 
+## Lean formalization
+
+[Read the tagged blueprint](https://jiajunma.github.io/unipotentrepn/reader.html) ·
+[Download the blueprint](docs/blueprint.pdf) ·
+[Paper corrections and conventions](papers/BMSZ_combinatorial_corrections.md) ·
+[Proof scope](lean/blueprint/src/chapters/status.tex)
+
+The [Lean entry point](lean/CombUnipotent.lean) imports the classical spaces,
+counting and associated-cycle algorithms. For a dual partition, use
+`DualPart.family` for the selected shapes and `DualPart.computeAll` for the
+extended paintings and their cycles. An unsuccessful descent returns `none`.
+A successfully computed zero cycle returns `some []`.
+
+Run `lake build` from `lean/`, followed by `lake env lean blueprint/Reader.lean`
+to check each blueprint tag, Lean declaration and its axiom dependencies and
+write the static reader. The PDF uses the same chapters via
+`lean/blueprint/src/print.tex`. Run pdfLaTeX there until references settle.
+
+## Historical Python package
+
+The code below documents the original implementation. Its B to M marking
+predates the [correction to the genuine twist](papers/BMSZ_combinatorial_corrections.md).
+
 A Python package for the **combinatorics of unipotent representations of classical groups**.
 
 This package implements algorithms for computing and studying unipotent representations
@@ -22,11 +45,11 @@ The theory of unipotent representations connects several areas of representation
 
 | Type | Group | Partition Parity |
 |------|-------|-----------------|
-| `C` | Sp(2n) - Symplectic group | Even-sized partition, good parity rows are even |
-| `D` | SO(2n) - Even orthogonal group | Even-sized partition, good parity rows are odd |
-| `B` | SO(2n+1) - Odd orthogonal group | Odd-sized partition, good parity rows are even |
+| `C` | Sp(2n) - Symplectic group | Odd-sized dual partition, good parity rows are odd |
+| `D` | O(2n) - Even orthogonal group | Even-sized partition, good parity rows are odd |
+| `B` | O(2n+1) - Odd orthogonal group | Even-sized dual partition, good parity rows are even |
 | `M` | Mp(2n) - Metaplectic group | Even-sized partition, good parity rows are even |
-| `CS` | Sp - compact/split variant | Odd-sized partition |
+| `CS` | Quaternionic symplectic Sp(p,q) | Odd-sized partition |
 | `DS` | O* - quaternionic variant | Even-sized partition |
 
 ## Package Structure

@@ -1,5 +1,7 @@
 # Blueprints Index — 自然语言证明 ↔ Lean 形式化对照
 
+> 当前版本请读 [带标签的蓝图](https://jiajunma.github.io/unipotentrepn/reader.html)、[章节源文件](../../blueprint/src/content.tex) 和[勘误](../../../papers/BMSZ_combinatorial_corrections.md)。下表保留早期证明笔记，定理范围以对应 Lean 声明为准。
+
 本索引给出每份自然语言证明 blueprint 对应的 Lean 形式化文件 / 定理名。
 过时或重复的文档已移到 [archive/](archive/)。
 
@@ -32,7 +34,7 @@
 | **Prop 10.12 (C)** | (see shape-shift blueprints) | `prop_10_12_C`, `card_PBPSet_C_eq_countPBP_C` | `CountingProof/CorrespondenceC.lean`, `Section10.lean` |
 | **Prop 10.12 (M)** | [COMPLETE_B_M_proof.md](COMPLETE_B_M_proof.md) | `prop_10_12_M`, `card_PBPSet_M_eq_countPBP_M` | `CountingProof/Prop10_8_M.lean`, `Section10.lean` |
 
-**状态**：所有 Section 10 主定理 **完全 unconditional**（只有 shape/dp 合法性假设）。
+计数的形状、签名及选择集假设见 [counting.tex](../../blueprint/src/chapters/counting.tex) 和 [signature_counts.tex](../../blueprint/src/chapters/signature_counts.tex)。
 
 ## Section 11 定理
 
@@ -86,19 +88,14 @@
 | Paper | Lean 定理 | 位置 |
 |---|---|---|
 | Prop 11.14 surjectivity | `prop_11_14_PBP_{D,Bplus,Bminus}` (abstract from `Finite α ≃ β`) | `MYD.lean` |
-| Prop 11.15 D complete bijection | `prop_11_15_PBP_D_complete`, `prop_11_15_PBP_D_injective_full` | `MYD.lean` |
+| Prop 11.15 D conditional bijection | `prop_11_15_PBP_D_complete`, `prop_11_15_PBP_D_injective_full` | `MYD.lean` |
 | Prop 11.16 C/M descent | `prop_11_16_PBP_{C,M}` | `MYD.lean` |
 | Prop 11.17 C/M main | `prop_11_17_PBP_{C,M}`, `prop_11_17_PBP_{C,M}_injective` | `MYD.lean` |
 
-## Unconditional 状态速览
+## 当前蓝图
 
-- **[BMSZb] Section 10** (PBP counting + structural): ✅ **完全 unconditional**
-- **[BMSZ] Section 11** AC-level: ✅ unconditional (take `source : ACResult`)
-- **[BMSZ] Section 11** PBP-level: 部分 unconditional（只 shape hyps）+ 部分取 ACResult/L₁L₂ 参数作为中间定理（合理）
-- **[BMSZ] Section 11** main bijection: 抽象形式（取 `e : α ≃ β` 见证 |α|=|β|），具体 concrete form 未形式化（MYD 无独立计数公式，所以 concrete form 非必要）
-
-详见：[unconditional_PBP_theorems.md](unconditional_PBP_theorems.md), [unconditional_PBP_theorems_addendum.md](unconditional_PBP_theorems_addendum.md)
-
-## 跳过的情况
-
-依据 `feedback_skip_cstar_dstar.md`：**跳过 C*/D* real-form variants**（Lemma 11.2, Prop 11.18–21 等）。仅覆盖 ★ ∈ {B, D, C, M}。
+- [实形式、Cartan 分解和极化](../../blueprint/src/chapters/forms.tex)
+- [原始对换形](../../blueprint/src/chapters/pair_shift.tex)和[组合算法](../../blueprint/src/chapters/algorithm.tex)
+- [四元数情形](../../blueprint/src/chapters/quaternionic.tex)
+- [两步公式与非消失归纳步骤](../../blueprint/src/chapters/lemma_11_5.tex)
+- [证明范围及未完成部分](../../blueprint/src/chapters/status.tex)

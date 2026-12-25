@@ -1,9 +1,11 @@
 \chapter{Painted Bipartitions (PBP)}
 \label{chap:pbp}
 
-Painted Bipartitions are the basic combinatorial data parametrising local
-systems on nilpotent orbits (they encode both the $\wp$-decorations and the
-local system type). We adopt the definitions of [BMSZb] Section~2.
+A painted bipartition records two painted shapes and a type label
+([BMSZb, Section~2] and [BMSZ, Definition~3.1]). The selected set
+$\wp$ of primitive pairs is separate data. In the counting paper it
+can change the prescribed shapes. In the construction paper it is
+paired with a painting of the special shapes in (3.7).
 
 \section{DRC symbols and layer order}
 
@@ -21,18 +23,16 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
   \lean{DRCSymbol.layerOrd}
   \leanok
   \uses{def:drc_symbols}
-  The \emph{layer order} is a function $\mathrm{layerOrd} : \mathrm{DRCSymbol} \to \mathbb{N}$ given by
-  \[ \mathrm{layerOrd}(\bullet) = 0,\ \mathrm{layerOrd}(s) = 1,\ \mathrm{layerOrd}(r) = 2,\ \mathrm{layerOrd}(c) = 3,\ \mathrm{layerOrd}(d) = 4. \]
-  This is the linear order $\bullet < s < r < c < d$.
+  The \emph{layer order} assigns the values $0,1,2,3,4$ in the order
+  $\bullet < s < r < c < d$.
 \end{definition}
 
 \begin{definition}[Tail contribution]
   \label{def:tailContrib}
-  \lean{DRCSymbol.tailContrib}
+  \lean{DRCSymbol.tailContrib, DRCSymbol.tailContrib_sum}
   \leanok
   \uses{def:drc_symbols}
-  Paper Eq.~(11.5). Each DRC symbol contributes a pair of non-negative integers
-  to the tail signature:
+  For the D-type tail, the contributions in [BMSZ, (3.3)] are
   \[
     \mathrm{tailContrib}(\bullet) = (1,1),\ \mathrm{tailContrib}(s) = (0, 2),\ \mathrm{tailContrib}(r) = (2, 0),
   \]
@@ -46,7 +46,7 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
 
 \begin{definition}[Young diagram]
   \label{def:yd}
-  % YoungDiagram from Mathlib
+  \lean{YoungDiagram, YoungDiagram.colLen}
   \leanok
   A Young diagram $\mu$ is a finite subset of $\mathbb{N}^2$ which is a
   \emph{down-set} under $(i, j) \leq (i', j') \iff i \leq i' \land j \leq j'$.
@@ -55,17 +55,18 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
 
 \begin{definition}[Painted Young diagram]
   \label{def:pyd}
-  \lean{PaintedYoungDiagram.layerMonotone}
+  \lean{PaintedYoungDiagram, PaintedYoungDiagram.layerMonotone}
   \leanok
   \uses{def:yd, def:layerOrd}
-  A \emph{painted Young diagram} is a triple $D = (\mu, \mathcal{P}, \mathrm{layerMono})$ where:
+  A \emph{painted Young diagram} consists of the following data.
   \begin{enumerate}
     \item $\mu$ is a Young diagram (the \emph{shape}).
     \item $\mathcal{P} : \mathbb{N}^2 \to \mathrm{DRCSymbol}$ is a paint function with
       $\mathcal{P}(i, j) = \bullet$ for $(i, j) \notin \mu$ (paint outside the shape is $\bullet$).
-    \item \textbf{layer monotonicity}: for all $(i_1, j_1), (i_2, j_2)$ with $i_1 \leq i_2$ and $j_1 \leq j_2$,
-      if $(i_2, j_2) \in \mu$ then $\mathrm{layerOrd}(\mathcal{P}(i_1, j_1)) \leq \mathrm{layerOrd}(\mathcal{P}(i_2, j_2))$.
   \end{enumerate}
+  The separate predicate \texttt{layerMonotone} requires the layer
+  order to be nondecreasing along the coordinatewise order within
+  $\mu$. Thus the cells up to any given layer form a Young diagram.
 \end{definition}
 
 \begin{definition}[$\mathrm{dotScolLen}$ — dot-and-s column length]
@@ -73,7 +74,9 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
   \lean{PBP.dotScolLen}
   \leanok
   \uses{def:pyd}
-  For a painted Young diagram $D$, $\mathrm{dotScolLen}(D, j)$ is the number of cells in column $j$ whose paint is $\bullet$ or $s$ (equivalently, the largest $k$ such that every cell $(i, j)$ with $i < k$ has $\mathrm{layerOrd}(\mathcal{P}(i, j)) \leq 1$).
+  For a painted diagram $D$, $\mathrm{dotScolLen}(D,j)$ counts
+  the cells in column $j$ whose paint is $\bullet$ or $s$.
+  Under layer monotonicity they form an initial segment of the column.
 \end{definition}
 
 \section{Root type and symbol allowances}
@@ -90,7 +93,7 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
   \lean{DRCSymbol.allowed}
   \leanok
   \uses{def:RootType, def:drc_symbols}
-  The following table gives the allowed DRC symbols for $\mathcal{P}$ and $\mathcal{Q}$ (paper Def.~2.25):
+  The allowed symbols are those of [BMSZb, Definition~2.24].
   \[
     \begin{array}{l|ll}
       \gamma & \mathcal{P}\text{ allowed} & \mathcal{Q}\text{ allowed} \\\hline
@@ -110,21 +113,23 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
   \lean{PBP}
   \leanok
   \uses{def:pyd, def:sym_allowed}
-  A \emph{painted bipartition} (PBP) is $\tau = (\mathcal{P}, \mathcal{Q}, \gamma)$ where
-  $\mathcal{P}$ and $\mathcal{Q}$ are painted Young diagrams with root type $\gamma$
-  satisfying:
+  A \emph{painted bipartition} $\tau=(\mathcal P,\mathcal Q,\gamma)$
+  consists of two painted Young diagrams and a type label.
+  It satisfies the following conditions.
   \begin{enumerate}
-    \item \textbf{sym\_P, sym\_Q}: $\mathcal{P}.\mathrm{paint}(i, j)$ is in the allowed set for $\mathcal{P}$ determined by $\gamma$ (Def.~\ref{def:sym_allowed}), and likewise for $\mathcal{Q}$.
-    \item \textbf{dot\_match}: $\mathcal{P}(i,j) = \bullet \Leftrightarrow \mathcal{Q}(i,j) = \bullet$ (the outside-shape convention makes this an equivalence between cell memberships).
-    \item \textbf{row\_s, row\_r}: each row contains at most one $s$ across $\mathcal{P} \cup \mathcal{Q}$; similarly at most one $r$.
-    \item \textbf{col\_c\_P / col\_c\_Q}: each column of $\mathcal{P}$ has at most one $c$; same for $\mathcal{Q}$.
-    \item \textbf{col\_d\_P / col\_d\_Q}: each column has at most one $d$.
+    \item Each side uses its allowed symbols and is layer-monotone.
+    \item Writing $\mu_P,\mu_Q$ for the shapes, the actual dot cells agree,
+      \[
+        \{z\in\mu_P:\mathcal P(z)=\bullet\}
+          =\{z\in\mu_Q:\mathcal Q(z)=\bullet\}.
+      \]
+      Outside-shape values are excluded from this equality.
+    \item In each row across the two diagrams together, $s$ and $r$
+      occur at most once each.
+    \item In each column of each diagram separately, $c$ and $d$
+      occur at most once each.
   \end{enumerate}
 \end{definition}
-
-\begin{remark}
-  The notation $\iota_\wp := \mathcal{P}$ and $\jmath_\wp := \mathcal{Q}$ appears in the paper and is used interchangeably. The index $\wp$ is a \emph{primitive pair set} which we usually omit, assuming the canonical $\wp$.
-\end{remark}
 
 \begin{definition}[PBPSet — PBPs of fixed shape]
   \label{def:PBPSet}
@@ -133,33 +138,36 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
   \uses{def:PBP}
   For $\gamma$ a root type and $\mu_P, \mu_Q$ Young diagrams,
   \[ \PBP_\gamma(\mu_P, \mu_Q) := \{\tau \in \mathrm{PBP} \mid \tau.\gamma = \gamma,\ \tau.\mathcal{P}.\mathrm{shape} = \mu_P,\ \tau.\mathcal{Q}.\mathrm{shape} = \mu_Q\}. \]
-  Given a dual partition $dp$, we set $\PBP_\gamma(\check{\mathcal{O}}) := \PBP_\gamma(\mu_P(dp), \mu_Q(dp))$ where $\mu_P, \mu_Q$ are derived from $dp$.
+  For the counting formulas we take the shapes of
+  Definition~\ref{def:dpartColLens}, corresponding to $\wp=\varnothing$.
+  The fixed-shape type \texttt{PBPSet} has no $\wp$ parameter.
 \end{definition}
 
 \section{Signature and epsilon}
 
 \begin{definition}[PBP signature $\Sign(\tau)$]
   \label{def:signature_pbp}
-  \lean{PBP.signature}
+  \lean{PaintedYoungDiagram.countSym, PBP.signature}
   \leanok
   \uses{def:PBP}
-  The signature $\Sign(\tau) = (p_\tau, q_\tau) \in \mathbb{N}^2$ counts paint
-  symbols weighted by paint multiplicities (paper Eq.~(3.3)). Specifically,
-  denoting by $\#_\sigma$ the count of symbol $\sigma$ in $\mathcal{P}$ and $\mathcal{Q}$,
-  and by $n_s, n_r$ the total $s, r$ counts across both,
+  Let $n_z$ count cells painted $z$ across both diagrams, and put
+  $w=n_\bullet+n_c+n_d$. Thus a shared dot contributes once
+  on each side. By [BMSZ, (3.3)] the signature for $B^\pm,D$ is
   \[
-    p_\tau = n_r, \qquad q_\tau = n_s,
+    (p_\tau,q_\tau)=
+    \big(w+2n_r+\mathbf 1_{\gamma=B^+},\
+         w+2n_s+\mathbf 1_{\gamma=B^-}\big).
   \]
-  with appropriate bookkeeping for $\bullet, c, d$ counts and per-$\gamma$ variations.
-  For D type: $p_\tau = \#_{\bullet,\iota} + \#_{\bullet,\jmath} + 2\#_{r,\iota} + \#_{c,\iota} + \#_{d,\iota}$ (and similarly for $q_\tau$ with $s$ in place of $r$).
+  For $C,M$ both components equal $w+n_r+n_s$.
 \end{definition}
 
 \begin{definition}[Epsilon $\eps_\tau$]
   \label{def:epsilon_pbp}
-  \lean{PBP.epsilon}
+  \lean{PaintedYoungDiagram.hasDInCol0, PBP.epsilon}
   \leanok
   \uses{def:PBP}
-  (Paper Eq.~(3.6).) $\eps_\tau \in \{0, 1\}$ is $1$ iff column~0 of $\mathcal{P}$ (or $\mathcal{Q}$, per $\gamma$) contains a $d$.
+  By [BMSZ, (3.6)], $\eps_\tau=0$ if a $d$ occurs in the first
+  column of either diagram, and $\eps_\tau=1$ otherwise.
 \end{definition}
 
 \begin{definition}[Total cell count $|\tau|$]
@@ -174,12 +182,15 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
 
 \begin{definition}[Dual partition legality]
   \label{def:DualPart}
-  \lean{DualPart, }
+  \lean{DualPart}
   \leanok
-  A \emph{dual partition} $dp$ is a \texttt{List ℕ} that is sorted $\geq$ (strictly decreasing with possible ties). Validity conditions:
+  The type \texttt{DualPart} is a list of natural numbers.
+  The cardinality theorems assume its row lengths
+  $r_1\geq r_2\geq\cdots$ are weakly decreasing, together with
+  the following parity conditions.
   \begin{itemize}
-    \item B-type / M-type: every entry is even and positive.
-    \item D-type / C-type: every entry is odd.
+    \item For $B,M$, every part is positive and even.
+    \item For $D,C$, every part is odd.
   \end{itemize}
 \end{definition}
 
@@ -188,5 +199,18 @@ local system type). We adopt the definitions of [BMSZb] Section~2.
   \lean{dpartColLensP_B, dpartColLensQ_B, dpartColLensP_D, dpartColLensQ_D, dpartColLensP_C, dpartColLensQ_C, dpartColLensP_M, dpartColLensQ_M}
   \leanok
   \uses{def:DualPart}
-  For each root type, functions compute the column-length lists of $\mu_P$ and $\mu_Q$ from $dp$. For example (D type): $\mu_P(dp)$ has column lengths $(dp_1 + 1)/2, (dp_2 + 1)/2, \ldots$, etc.
+  For $j=1,2,\ldots$ the $j$-th column heights of the two shapes
+  are given by the table. Omit missing rows and zero heights.
+  \[
+    \begin{array}{c|cc}
+      \gamma & \mu_P & \mu_Q\\ \hline
+      B^\pm & r_{2j}/2 & r_{2j-1}/2\\
+      D & (r_{2j-1}+1)/2 & (r_{2j}-1)/2\\
+      C & (r_{2j}+1)/2 & (r_{2j-1}-1)/2\\
+      M & r_{2j-1}/2 & r_{2j}/2
+    \end{array}
+  \]
+  These are the special shapes of [BMSZ, (3.7)].
+  Lean numbers columns from zero, so the first height is
+  $\mu.\mathrm{colLen}(0)$.
 \end{definition}

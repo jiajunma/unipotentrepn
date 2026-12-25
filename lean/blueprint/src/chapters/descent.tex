@@ -1,255 +1,360 @@
-\chapter{Descent maps (Lemmas 10.4, 10.5, Prop 10.8)}
+\chapter{Descent of painted bipartitions}
 \label{chap:descent}
 
-Descent maps remove the left-most column of $\mathcal{P}$, of $\mathcal{Q}$, or
-of both, producing a PBP on a shifted shape. They are the central structural
-tool of [BMSZb] Section~10.
+[BMSZb, Lemmas~10.4 and~10.5] specify the unique \emph{naive}
+painting on a shifted pair of shapes. The full descent in
+[BMSZb, Section~10.4] also uses the selected primitive pairs and
+may change the painting. For the cycle recursion [BMSZ, Section~3.3]
+gives a separate prescription on the special shapes (3.7).
+We distinguish all three operations below.
 
-\section{Single naive descent paints}
+\section{Naive descent}
 
-There are four single descent directions:
-\begin{itemize}
-\item D $\to$ C: cut col~0 of $\mathcal{Q}$ and shift $\mathcal{P}$ left by one column (refill top with $\bullet$).
-\item C $\to$ D: cut col~0 of $\mathcal{P}$ (refill top/middle with $\bullet, s$).
-\item B $\to$ M: cut col~0 of $\mathcal{Q}$ (refill $\mathcal{P}$, translate).
-\item M $\to$ B: cut col~0 of $\mathcal{P}$.
-\end{itemize}
+Write $P(i,j),Q(i,j)$ for the original paints, starting at row
+and column zero. Write $d_P(j),d_Q(j)$ for the heights of the
+initial $\bullet,s$ segments in column $j$ and $h_Q(j)$ for the
+full right column height. For a shape $\mu$, write $\mu^-$ for
+the result of removing column zero and shifting left. The two
+shapes become $(\mu_P,\mu_Q^-)$ for $B,C$ and
+$(\mu_P^-,\mu_Q)$ for $D,M$. The following formulas describe
+the paints on the new shapes.
 
-\begin{definition}[D $\to$ C paints]
+\begin{definition}[D to C]
   \label{def:descentPaint_DC}
-  \lean{descentPaintL_DC, descentPaintR_DC}
+  \lean{PBP.descentPaintL_DC, PBP.descentPaintR_DC}
   \leanok
   \uses{def:PBP, def:dotScolLen}
-  Let $c_L(j) := \mathrm{dotScolLen}(\tau.\mathcal{P}, j + 1)$ and $c_R(j) := \tau.\mathcal{Q}.\mathrm{colLen}(j)$.
-  \begin{align*}
-    (\nabla_{DC}\tau).\mathcal{P}(i, j) &= \begin{cases} \bullet & i < c_L(j) \\ \tau.\mathcal{P}(i, j + 1) & \text{otherwise} \end{cases} \\
-    (\nabla_{DC}\tau).\mathcal{Q}(i, j) &= \begin{cases} \bullet & i < c_L(j) \\ s & c_L(j) \leq i < c_R(j) \\ \bullet & i \geq c_R(j) \end{cases}
-  \end{align*}
-\end{definition}
-
-\begin{definition}[C $\to$ D paints]
-  \label{def:descentPaint_CD}
-  \lean{descentPaintL_CD, descentPaintR_CD}
-  \leanok
-  \uses{def:PBP, def:dotScolLen}
-  $c_L(j) := \mathrm{dotScolLen}(\tau.\mathcal{P}, j)$, $c_R(j) := \tau.\mathcal{Q}.\mathrm{colLen}(j + 1)$.
+  Put $l=d_P(j+1)$. Then
   \[
-    (\nabla_{CD}\tau).\mathcal{P}(i, j) = \begin{cases} \bullet & i < c_R(j) \\ s & c_R(j) \leq i < c_L(j) \\ \tau.\mathcal{P}(i, j) & i \geq c_L(j) \end{cases}
+    P'(i,j)=\begin{cases}\bullet&i<l,\\P(i,j+1)&i\geq l,\end{cases}
+    \qquad
+    Q'(i,j)=\begin{cases}\bullet&i<l,\\s&i\geq l.\end{cases}
   \]
-  $(\nabla_{CD}\tau).\mathcal{Q}$ is all $\bullet$ (D type has $\mathcal{Q}$-allowed $= \{\bullet\}$).
+  The second formula is restricted to $i<h_Q(j)$.
 \end{definition}
 
-\begin{definition}[B $\to$ M paints]
-  \label{def:descentPaint_BM}
-  \lean{descentPaintL_BM, descentPaintR_BM}
+\begin{definition}[C to D]
+  \label{def:descentPaint_CD}
+  \lean{PBP.descentPaintL_CD, PBP.descentPaintR_CD}
   \leanok
   \uses{def:PBP, def:dotScolLen}
-  $c_L(j) := \mathrm{dotScolLen}(\tau.\mathcal{P}, j)$, $c_R(j) := \mathrm{dotScolLen}(\tau.\mathcal{Q}, j + 1)$.
-  \begin{align*}
-    (\nabla_{BM}\tau).\mathcal{P}(i, j) &= \begin{cases} \bullet & i < c_R(j) \\ s & c_R(j) \leq i < c_L(j) \\ \tau.\mathcal{P}(i, j) & i \geq c_L(j) \end{cases} \\
-    (\nabla_{BM}\tau).\mathcal{Q}(i, j) &= \begin{cases} \bullet & i < c_R(j) \\ \tau.\mathcal{Q}(i, j + 1) & i \geq c_R(j) \end{cases}
-  \end{align*}
-\end{definition}
-
-\begin{definition}[M $\to$ B paints]
-  \label{def:descentPaint_MB}
-  \lean{descentPaintL_MB, descentPaintR_MB}
-  \leanok
-  \uses{def:PBP, def:dotScolLen}
-  $c_L(j) := \mathrm{dotScolLen}(\tau.\mathcal{P}, j + 1)$, $c_R(j) := \mathrm{dotScolLen}(\tau.\mathcal{Q}, j)$.
-  \begin{align*}
-    (\nabla_{MB}\tau).\mathcal{P}(i, j) &= \begin{cases} \bullet & i < c_L(j) \\ \tau.\mathcal{P}(i, j+1) & i \geq c_L(j) \end{cases} \\
-    (\nabla_{MB}\tau).\mathcal{Q}(i, j) &= \begin{cases} \bullet & i < c_L(j) \\ s & c_L(j) \leq i < c_R(j) \\ \tau.\mathcal{Q}(i, j) & i \geq c_R(j) \end{cases}
-  \end{align*}
-\end{definition}
-
-\section{Double descent $\nabla^2$}
-
-\begin{definition}[Double descent D type]
-  \label{def:doubleDescent_D}
-  \lean{doubleDescent_D_paintL}
-  \leanok
-  \uses{def:descentPaint_DC, def:descentPaint_CD, def:dotScolLen}
-  Composite D $\xrightarrow{\nabla_{DC}}$ C $\xrightarrow{\nabla_{CD}}$ D.
-  After simplification:
+  Put $l=d_P(j)$ and $r=h_Q(j+1)$. Then
   \[
-    (\nabla^2_D \tau).\mathcal{P}(i, j) = \begin{cases}
-      \bullet & i < \tau.\mathcal{Q}.\mathrm{colLen}(j + 1) \\
-      s & \tau.\mathcal{Q}.\mathrm{colLen}(j + 1) \leq i < \mathrm{dotScolLen}(\tau.\mathcal{P}, j + 1) \\
-      \tau.\mathcal{P}(i, j + 1) & i \geq \mathrm{dotScolLen}(\tau.\mathcal{P}, j + 1)
+    P'(i,j)=\begin{cases}
+       \bullet&i<r,\\
+       s&r\leq i<l,\\
+       P(i,j)&i\geq\max(l,r),
+    \end{cases}
+    \qquad Q'(i,j)=\bullet.
+  \]
+\end{definition}
+
+\begin{definition}[B to M]
+  \label{def:descentPaint_BM}
+  \lean{PBP.descentPaintL_BM, PBP.descentPaintR_BM}
+  \leanok
+  \uses{def:PBP, def:dotScolLen}
+  Put $l=d_P(j)$ and $r=d_Q(j+1)$. Then
+  \[
+    P'(i,j)=\begin{cases}
+       \bullet&i<r,\\
+       s&r\leq i<l,\\
+       P(i,j)&i\geq\max(l,r),
+    \end{cases}
+    \qquad
+    Q'(i,j)=\begin{cases}
+       \bullet&i<r,\\Q(i,j+1)&i\geq r.
     \end{cases}
   \]
-  (The resulting $\mathcal{Q}$ is all $\bullet$.)
 \end{definition}
 
-\begin{definition}[Double descent B type]
-  \label{def:doubleDescent_B}
-  \lean{doubleDescent_B_paintL, doubleDescent_B_paintR}
+\begin{definition}[M to B]
+  \label{def:descentPaint_MB}
+  \lean{PBP.descentPaintL_MB, PBP.descentPaintR_MB, PBP.descentType_M}
   \leanok
-  \uses{def:descentPaint_BM, def:descentPaint_MB, def:dotScolLen}
-  Composite B $\xrightarrow{\nabla_{BM}}$ M $\xrightarrow{\nabla_{MB}}$ B.
-  \begin{align*}
-    (\nabla^2_B \tau).\mathcal{P}(i, j) &= \begin{cases} \bullet & i < \mathrm{dotScolLen}(\tau.\mathcal{P}, j + 1) \\ \tau.\mathcal{P}(i, j + 1) & i \geq \ldots \end{cases} \\
-    (\nabla^2_B \tau).\mathcal{Q}(i, j) &= \begin{cases} \bullet & i < \mathrm{dotScolLen}(\tau.\mathcal{P}, j + 1) \\ s & \mathrm{dotScolLen}(\tau.\mathcal{P}, j + 1) \leq i < \mathrm{dotScolLen}(\tau.\mathcal{Q}, j + 1) \\ \tau.\mathcal{Q}(i, j + 1) & i \geq \ldots \end{cases}
-  \end{align*}
+  \uses{def:PBP, def:dotScolLen}
+  Put $l=d_P(j+1)$ and $r=d_Q(j)$. Then
+  \[
+    P'(i,j)=\begin{cases}
+       \bullet&i<l,\\P(i,j+1)&i\geq l,
+    \end{cases}
+    \qquad
+    Q'(i,j)=\begin{cases}
+       \bullet&i<l,\\
+       s&l\leq i<r,\\
+       Q(i,j)&i\geq\max(l,r).
+    \end{cases}
+  \]
+  A $c$ in the removed first column of $P$ gives label $B^-$.
+  Its absence gives $B^+$.
 \end{definition}
 
-\section{Lemmas 10.4, 10.5 — descent injectivity}
+\section{Full descent and the special shapes}
 
-\begin{lemma}[Lemma 10.4 C — C$\to$D descent is injective]
+In the general prescription of [BMSZb, (10.6)] the shapes depend
+on $\wp$. For example, selection of $(1,2)$ in type $C$ or $M$
+requires a shape shift before the naive descent. In type $B^+$
+the correction can affect the new left or right painting according
+to whether $(2,3)$ was selected. The special-shape rule below
+uses the painting in [BMSZ, (3.7)] and transports the separate
+selection by (3.15).
+
+\begin{definition}[Descent on the special shapes]
+  \label{def:special_descent}
+  \lean{PBP.nextShapeP, PBP.nextShapeQ, PBP.correctB, PBP.correctD, PBP.nextPaintP, PBP.nextPaintQ}
+  \leanok
+  \uses{def:dpartColLens, def:descentPaint_DC, def:descentPaint_BM, def:descentPaint_CD, def:descentPaint_MB}
+  For [BMSZ, Definition~3.14] start with the naive paints.
+  The right side stays unchanged. Write $a,b$ for the heights
+  of the first columns of $P,Q$ and $m$ for the height of the
+  second column of $P$. The only possible changes to the new
+  left side are as follows.
+  \begin{itemize}
+    \item For $B^+$, if $a>0$ and $Q(a-1,0)\in\{r,d\}$,
+    put $s$ at $(a-1,0)$.
+    \item For $D$, if $m=b+1$, $P(m-1,0)=r$, $P(m-1,1)=c$
+    and $P(a-1,0)\in\{r,d\}$, put $r$ at $(m-1,0)$.
+  \end{itemize}
+  These are tests on the original paints. On the special D shapes,
+  $m=b+1$ expresses $r_2=r_3>0$.
+\end{definition}
+
+The identities in the next section concern the raw double-descent
+paints. Applying two corrected descents to a supplied painting
+requires the corresponding correction tests.
+
+\section{Double descent paints}
+
+\begin{definition}[Double descent in type D]
+  \label{def:doubleDescent_D}
+  \lean{PBP.doubleDescent_D_paintL}
+  \leanok
+  \uses{def:descentPaint_DC, def:descentPaint_CD}
+  For $l=d_P(j+1)$ and $r=h_Q(j+1)$ the left paint is
+  \[
+    P''(i,j)=\begin{cases}
+       \bullet&i<r,\\s&r\leq i<l,\\P(i,j+1)&i\geq\max(l,r).
+    \end{cases}
+  \]
+  The right side is all dots.
+\end{definition}
+
+\begin{definition}[Double descent in type B]
+  \label{def:doubleDescent_B}
+  \lean{PBP.doubleDescent_B_paintL, PBP.doubleDescent_B_paintR}
+  \leanok
+  \uses{def:descentPaint_BM, def:descentPaint_MB}
+  For $l=d_P(j+1)$ and $r=d_Q(j+1)$ the two paints are
+  \[
+    P''(i,j)=\begin{cases}
+      \bullet&i<l,\\P(i,j+1)&i\geq l,
+    \end{cases}
+    \qquad
+    Q''(i,j)=\begin{cases}
+      \bullet&i<l,\\s&l\leq i<r,\\Q(i,j+1)&i\geq\max(l,r).
+    \end{cases}
+  \]
+\end{definition}
+
+\section{Reconstruction from descent data}
+
+The Lean declarations named after Lemmas~10.4 and~10.5 give the
+following reconstruction results. Uniqueness of a descended
+painting in the paper and recovery of its source are distinct
+assertions.
+
+\begin{lemma}[Injectivity for C to D]
   \label{lem:10_4_C}
-  \lean{descentCD_injective, lemma_10_4_C}
+  \lean{descentCD_PBP, descentCD_injective, lemma_10_4_C}
   \leanok
   \uses{def:descentPaint_CD}
-  Let $\mu_P, \mu_Q$ be shapes with $\mathrm{shiftLeft}(\mu_Q) \leq \mu_P$.
-  The map $\nabla_{CD} : \PBP_C(\mu_P, \mu_Q) \to \PBP_D(\mu_P, \mathrm{shiftLeft}(\mu_Q))$ is injective.
+  If $\mu_Q^-\subseteq\mu_P$, the naive descent
+  $\PBP_C(\mu_P,\mu_Q)\to\PBP_D(\mu_P,\mu_Q^-)$ is injective.
 \end{lemma}
 \begin{proof}
   \leanok
-  The C$\to$D descent writes $\mathcal{P}_\tau(i, j + 1)$ pointwise into $\mathcal{P}_{\nabla\tau}(i, j)$ for $i \geq c_L(j)$, and fills the dot/$s$ region uniquely. Given two C-type PBPs with equal descent, we recover $\mathcal{P}_\tau$ cell-by-cell.
+  Replace dots and $s$ in the descended left diagram by dots,
+  retaining $r,c,d$. This restores the whole original left
+  painting. Shared dots then determine the original right side
+  since its only other allowed symbol is $s$.
 \end{proof}
 
-
-\begin{lemma}[Lemma 10.4 B — B$\to$M + signature is injective]
+\begin{lemma}[Recovery for B to M]
   \label{lem:10_4_B}
   \lean{lemma_10_4_B, PBP.descent_inj_B}
   \leanok
-  \uses{def:descentPaint_BM, def:signature_pbp, def:epsilon_pbp, def:dotScolLen}
-  For $\gamma \in \{B^+, B^-\}$ and $\tau_1, \tau_2 \in \PBP_\gamma(\mu_P, \mu_Q)$
-  with the interlacing shape hypothesis $\mathrm{dotScolLen}(\tau_i.\mathcal{P}, j) \geq \mathrm{dotScolLen}(\tau_i.\mathcal{Q}, j + 1)$:
-  if $\nabla_{BM}\tau_1 = \nabla_{BM}\tau_2$, $\Sign(\tau_1) = \Sign(\tau_2)$, $\eps_{\tau_1} = \eps_{\tau_2}$,
-  then $\tau_1 = \tau_2$.
+  \uses{def:descentPaint_BM, def:signature_pbp, def:epsilon_pbp}
+  Fix $\gamma=B^+$ or $B^-$ and both shapes. Require
+  $d_P(j)\geq d_Q(j+1)$ for every $j$ on each input.
+  Equal naive paints, signature and $\eps_\tau$ imply equal inputs.
 \end{lemma}
 \begin{proof}
   \leanok
-  By \texttt{PBP.descent\_inj\_B}: equal B$\to$M descents plus equal signatures plus equal $\eps$ determine the paint cell-by-cell; the interlacing hypothesis localizes the recovery.
+  The interlacing recovers $P$ and all columns of $Q$ after the
+  first. Shared dots fix the initial dot segment of column zero.
+  The bit fixes the number of $d$ cells there, and the signature
+  determines the remaining $r,s$ counts. Layer order fixes their positions.
 \end{proof}
 
-
-\begin{lemma}[Lemma 10.5 M — M$\to$B descent is injective]
+\begin{lemma}[Injectivity for M to B]
   \label{lem:10_5_M}
   \lean{descentMB_PBP, descentMB_injective, lemma_10_5_M}
   \leanok
   \uses{def:descentPaint_MB}
-  Equal M$\to$B descent paints $\Rightarrow$ equal M-type PBPs (same shapes).
+  At fixed shapes, two M paintings with the same descended PBP,
+  including its B label, coincide.
 \end{lemma}
 \begin{proof}
   \leanok
-  The M$\to$B descent is a bijection onto its image (given fixed shapes). Equal images force equal pre-images.
+  The descent determines $Q$ and the columns of $P$ after the first.
+  In the missing column, dot matching fixes the dots and the label
+  detects the possible final $c$. The other cells must carry $s$.
 \end{proof}
 
-
-\begin{lemma}[Lemma 10.5 D — double descent + signature injective]
+\begin{lemma}[Recovery from the D double descent]
   \label{lem:10_5_D}
   \lean{doubleDescent_D_injective_on_PBPSet, lemma_10_5_D}
   \leanok
   \uses{def:doubleDescent_D, def:signature_pbp, def:epsilon_pbp}
-  On $\PBP_D(\mu_P, \mu_Q)$, the map $\tau \mapsto (\nabla^2\tau, \Sign(\tau), \eps_\tau)$ is injective.
+  On $\PBP_D(\mu_P,\mu_Q)$ the triple
+  $(P'',\Sign(\tau),\eps_\tau)$ determines $\tau$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \texttt{doubleDescent\_D\_injective\_on\_PBPSet}: two D-type PBPs with equal $\nabla^2\tau$ have column-$\geq 2$ data identical; column~1 is determined by $\mathcal{Q}.\mathrm{colLen}$; column~0 is determined by $(\Sign(\tau), \eps_\tau)$.
+  All cells of $Q$ are dots. The double paint recovers the later
+  columns of $P$. In its first column the dots are fixed by $Q$,
+  the $d$ count by $\eps_\tau$, and the $c$ count by the parity
+  of the remaining signature contribution. The counts of $r,s$
+  and their positions now follow.
 \end{proof}
 
+\section{Fixed-shape cardinalities for Proposition~10.8}
 
-\section{Proposition 10.8 — descent cardinality relations}
-
-We now turn these injectivity statements into cardinality equalities.
-
-\begin{proposition}[Prop 10.8(a) C primitive]
+\begin{proposition}[C, primitive case]
   \label{prop:10_8_C_prim}
   \lean{card_C_eq_card_D_primitive, prop_10_8_C_primitive}
   \leanok
   \uses{lem:10_4_C}
-  If $\mu_Q.\mathrm{colLen}(0) \geq \mu_P.\mathrm{colLen}(0)$ (\emph{primitive case}), then
-  \[ |\PBP_C(\mu_P, \mu_Q)| = |\PBP_D(\mu_P, \mathrm{shiftLeft}(\mu_Q))|. \]
+  Assume $\mu_Q^-\subseteq\mu_P$ and $h_Q(0)\geq h_P(0)$,
+  where $h_P(0)$ is the first left height. Then
+  \[
+    |\PBP_C(\mu_P,\mu_Q)|=|\PBP_D(\mu_P,\mu_Q^-)|.
+  \]
 \end{proposition}
 \begin{proof}
   \leanok
-  Under $\mu_Q.\mathrm{colLen}(0) \geq \mu_P.\mathrm{colLen}(0)$, every D-type on $(\mu_P, \mathrm{shiftLeft}(\mu_Q))$ is in the image of the C$\to$D descent; injectivity from Lemma~\ref{lem:10_4_C}.
+  The first right column can accommodate the entire initial
+  $\bullet,s$ segment of the first D column. The inverse construction
+  in Lemma~\ref{lem:10_4_C} therefore lifts every D painting.
 \end{proof}
 
-
-\begin{proposition}[Prop 10.8(b) C balanced]
+\begin{proposition}[C, balanced case]
   \label{prop:10_8_C_bal}
   \lean{card_C_eq_DD_plus_RC_balanced, prop_10_8_C_balanced}
   \leanok
   \uses{lem:10_4_C}
-  If $\mu_P.\mathrm{colLen}(0) = \mu_Q.\mathrm{colLen}(0) + 1$ (\emph{balanced case}), the C$\to$D descent image is $\{\sigma \in \PBP_D \mid \mathrm{tailClass}(\sigma) \in \{\mathrm{DD}, \mathrm{RC}\}\}$:
-  \[ |\PBP_C(\mu_P, \mu_Q)| = \#\{\mathrm{DD}\} + \#\{\mathrm{RC}\}. \]
+  Assume $\mu_Q^-\subseteq\mu_P$ and $h_P(0)=h_Q(0)+1$.
+  Then $|\PBP_C(\mu_P,\mu_Q)|$ equals the sum of the
+  $\mathrm{DD}$ and $\mathrm{RC}$ counts on $\PBP_D(\mu_P,\mu_Q^-)$.
 \end{proposition}
 \begin{proof}
   \leanok
-  The image of the C$\to$D descent in the balanced case consists exactly of the D-type PBPs with tail class $\mathrm{DD}$ or $\mathrm{RC}$: a $\mathrm{DD}$ tail corresponds to lifted $c$ in $\mathcal{P}$ col~0, $\mathrm{RC}$ to lifted $r$. Summing cardinalities gives the claim.
+  Here the initial $\bullet,s$ segment must stop before the bottom
+  of the first D column. This is equivalent to its bottom symbol
+  being $d,r$ or $c$.
 \end{proof}
 
-
-\begin{proposition}[Prop 10.8(a) M primitive]
+\begin{proposition}[M, primitive case]
   \label{prop:10_8_M_prim}
   \lean{descent_bijective_primitive, prop_10_8_M_primitive}
   \leanok
   \uses{lem:10_5_M}
-  If $\mu_P.\mathrm{colLen}(0) > \mu_Q.\mathrm{colLen}(0)$ (\emph{primitive}):
-  \[ |\PBP_M(\mu_P, \mu_Q)| = |\PBP_{B^+}(\mathrm{shiftLeft}(\mu_P), \mu_Q)| + |\PBP_{B^-}(\mathrm{shiftLeft}(\mu_P), \mu_Q)|. \]
+  If $\mu_P^-\subseteq\mu_Q\subseteq\mu_P$ and $h_P(0)>h_Q(0)$, then
+  \[
+    |\PBP_M(\mu_P,\mu_Q)|=
+    |\PBP_{B^+}(\mu_P^-,\mu_Q)|+|\PBP_{B^-}(\mu_P^-,\mu_Q)|.
+  \]
 \end{proposition}
 \begin{proof}
   \leanok
-  Descending M$\to$B at a primitive step splits into $B^+$ and $B^-$ branches according to the bottom-$\mathcal{Q}$ paint. Injectivity of each branch combined with the disjoint branches gives the sum.
+  The extra height on the left allows the inverse construction
+  both with and without a final $c$. Thus either label is allowed,
+  and Lemma~\ref{lem:10_5_M} gives uniqueness.
 \end{proof}
 
-
-\begin{proposition}[Prop 10.8(b) M balanced]
+\begin{proposition}[M, balanced case]
   \label{prop:10_8_M_bal}
   \lean{descent_image_balanced, prop_10_8_M_balanced}
   \leanok
   \uses{lem:10_5_M}
-  If $\mu_P.\mathrm{colLen}(0) = \mu_Q.\mathrm{colLen}(0) > 0$:
-  \[ |\PBP_M(\mu_P, \mu_Q)| = |\PBP_{B^+}(\cdots)| + |\{\sigma \in \PBP_{B^-}(\cdots) : \mathrm{layerOrd}(\sigma.\mathcal{Q}(c_2 - 1, 0)) > 1\}|. \]
+  Suppose $\mu_P^-\subseteq\mu_Q\subseteq\mu_P$ and
+  $h_P(0)=h_Q(0)=h>0$. Write $X_\pm=\PBP_{B^\pm}(\mu_P^-,\mu_Q)$.
+  Then
+  \[
+    |\PBP_M(\mu_P,\mu_Q)|=
+    |X_+|+|\{\sigma\in X_-:Q_\sigma(h-1,0)\in\{r,d\}\}|.
+  \]
 \end{proposition}
 \begin{proof}
   \leanok
-  The balanced case image restricts $B^-$ to those with $\mathrm{layerOrd}(\sigma.\mathcal{Q}(c_2 - 1, 0)) > 1$ (otherwise the descent produces a layer conflict); $B^+$ is unrestricted. Summing gives the card.
+  For $B^-$ the inverse needs room for a $c$ below the dot
+  segment. This requires the bottom right symbol to have layer
+  order greater than one. For $B^+$ the extra cell is unnecessary.
 \end{proof}
 
-
-\chapter{Double-descent injectivity (Prop 10.9, Cor 10.10)}
+\chapter{Double-descent injectivity}
 \label{chap:ddescent}
 
-\begin{proposition}[Prop 10.9 D — double descent is injective modulo $(\Sign, \eps)$]
+[BMSZb, Proposition~10.9] concerns the map
+$\tau\mapsto(\nabla^2\tau,\tau_t)$, including its image and
+signature formulas. Corollary~10.10 uses a \emph{single} full
+descent with signature and $\eps_\tau$. The correspondingly named
+Lean results below concern raw double-descent paints at fixed shapes.
+
+\begin{proposition}[D-type paints]
   \label{prop:10_9_D}
   \lean{PBP.ddescent_inj_D, prop_10_9_D}
   \leanok
-  \uses{lem:10_5_D, def:signature_pbp, def:epsilon_pbp}
-  For D-type PBPs $\tau_1, \tau_2$ with identical shapes, identical $\nabla^2\tau$, identical $\Sign$, and identical $\eps$: $\tau_1 = \tau_2$.
+  \uses{lem:10_5_D}
+  Two D paintings with equal shapes, double left paints, signature
+  and $\eps_\tau$ agree pointwise on both sides.
 \end{proposition}
 \begin{proof}
   \leanok
-  Immediate from Lemma~\ref{lem:10_5_D}: equal $(\nabla^2\tau, \Sign(\tau), \eps_\tau)$ determines $\tau$.
+  Recover the missing first column as in Lemma~\ref{lem:10_5_D}.
 \end{proof}
 
-
-\begin{proposition}[Prop 10.9 B — double descent injective]
+\begin{proposition}[B-type paints]
   \label{prop:10_9_B}
   \lean{PBP.ddescent_inj_B, prop_10_9_B}
   \leanok
-  \uses{lem:10_4_B, def:signature_pbp, def:epsilon_pbp}
-  Analogue for $\gamma \in \{B^+, B^-\}$, under the interlacing constraint.
+  \uses{def:doubleDescent_B, lem:10_4_B, def:signature_pbp, def:epsilon_pbp}
+  Fix one B label and both shapes. Suppose both inputs satisfy
+  $d_P(j)\geq d_Q(j+1)$ for all $j$. Equal double paints,
+  signature and $\eps_\tau$ imply agreement of both paintings.
 \end{proposition}
 \begin{proof}
   \leanok
-  Immediate from Lemma~\ref{lem:10_4_B}: equal $(\nabla^2\tau, \Sign(\tau), \eps_\tau)$ plus interlacing determines $\tau$.
+  Recover the columns after the first from the double paints.
+  In the first columns let $\Delta n_c,\Delta n_r$ be the differences
+  of the $c,r$ counts between the inputs. The $d$ counts agree by
+  $\eps_\tau$. Dot matching and equality of the first signature
+  component give $2\Delta n_r=\Delta n_c$. Since $|\Delta n_c|\leq1$,
+  both differences vanish. The remaining counts and layer order fix
+  both columns.
 \end{proof}
 
-
-\begin{corollary}[Cor 10.10 D/B — PBPSet injectivity]
+\begin{corollary}[Equality in the fixed-shape sets]
   \label{cor:10_10}
   \lean{cor_10_10_D, cor_10_10_B}
   \leanok
   \uses{prop:10_9_D, prop:10_9_B}
-  The map $\tau \mapsto (\nabla^2\tau, \Sign(\tau), \eps_\tau)$ is injective on $\PBP_\gamma(\mu_P, \mu_Q)$ for $\gamma \in \{D, B^+, B^-\}$.
+  Under the respective hypotheses above, the inputs are equal
+  as elements of $\PBP_\gamma(\mu_P,\mu_Q)$. The B statement
+  retains both interlacing hypotheses.
 \end{corollary}
 \begin{proof}
   \leanok
-  Direct PBPSet-level wrapper of Prop.~\ref{prop:10_9_D} / \ref{prop:10_9_B}: convert the equality between subtype witnesses to PBP-level equality, then apply the injectivity theorem.
+  The common type, shapes and pointwise paints determine the
+  underlying PBP. Equality in the subtype follows.
 \end{proof}
-

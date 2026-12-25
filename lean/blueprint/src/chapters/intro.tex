@@ -1,57 +1,40 @@
 \chapter{Introduction}
 \label{chap:intro}
 
-This blueprint documents the Lean~4 formalization of the combinatorial
-aspects of associated cycles of special unipotent representations of
-classical groups (Sp, SO, Mp). It follows two papers by
-Barbasch--Ma--Sun--Zhu:
+We follow two papers of Barbasch, Ma, Sun and Zhu. We write [BMSZb]
+for the counting and reduction paper, using the repository's v4,
+and [BMSZ] for the construction and unitarity paper. We use the
+equation numbers of the sign correction note. In the repository's
+v6 of [BMSZ], (4.10)--(4.13) have numbers (4.9)--(4.12) and
+(9.31)--(9.32) have numbers (9.29)--(9.30).
+
+\section{Conventions}
+
+The input $\check{\mathcal O}$ is a dual partition of good parity.
+We write $r_i$ for its row lengths, with trailing zeros. Positive
+rows are even for $B,M$ and odd for $C,D$. The letter $M$ denotes
+$\widetilde C$. In the construction paper the orthogonal group is
+the full $\mathrm O(p,q)$. The labels $B^+,B^-$ distinguish the
+two extensions in the odd orthogonal algorithm. The sign on a
+marked row records a character, independently of the grading of
+its underlying row.
+
+\section{Reading paths}
 
 \begin{itemize}
-\item \textbf{[BMSZb]} — counting reduction (Section~10): PBP counting recursion formulas for classical groups.
-\item \textbf{[BMSZ]} — construction and unitarity (Section~11): combinatorial
-      associated cycles $\mathcal{L}_\tau$.
+\item For the sign correction, start with Chapter~\ref{chap:forms},
+  then read Lemma~\ref{lem:BM_correction},
+  Theorem~\ref{thm:AC_fold_relabel} and Lemma~\ref{lem:gammaTau_B}.
+\item For the counting argument, start with Chapter~\ref{chap:pbp}.
+  Chapters~\ref{chap:shape_shift}--\ref{chap:counting} explain the
+  first-pair move, the descent maps and the recursions.
+\item For the construction, Chapters~\ref{chap:ils} and~\ref{chap:ac}
+  give the operations on marked diagrams and the algorithm.
+  Chapter~\ref{chap:tail} treats the boundary cells of the tail.
+  Chapters~\ref{chap:11_5} and~\ref{chap:11_main} separate local
+  two-step formulas from global assertions about all paintings.
 \end{itemize}
 
-The formalization covers $\star \in \{B, D, C, M = \tilde{C}\}$; the real-form
-variants $C^*$, $D^*$ are deliberately skipped (per a project directive).
-
-\section{Group / dual-partition conventions}
-
-For each root type $\star$ we work with a nilpotent orbit $\mathcal{O}$ in
-the Lie algebra of a classical group. The \emph{BV dual} (Barbasch--Vogan /
-Lusztig) $\check{\mathcal{O}}$ is a partition subject to parity conditions:
-
-\begin{center}
-\begin{tabular}{c|l|l}
-  $\star$ & Group & Dual partition $\check{\mathcal{O}}$ \\\hline
-  $B$ & $\mathrm{SO}(2n+1)$ & all parts even, positive \\
-  $D$ & $\mathrm{SO}(2n)$   & all parts odd \\
-  $C$ & $\mathrm{Sp}(2n)$   & all parts odd \\
-  $M = \tilde{C}$ & $\mathrm{Mp}(2n)$ & all parts even, positive \\
-\end{tabular}
-\end{center}
-
-From $\check{\mathcal{O}}$ we read off column lengths
-$\mathbf{c}_1 \geq \mathbf{c}_2 \geq \cdots$ and row lengths
-$\mathbf{r}_1 \geq \mathbf{r}_2 \geq \cdots$.
-
-\section{Scope and structure}
-
-This blueprint is organised as follows.
-
-\begin{itemize}
-\item Chapter~\ref{chap:pbp}: the painted bipartition (PBP) combinatorial data.
-\item Chapter~\ref{chap:shape_shift}: shape-shifting bijections (Lemma~10.3 for M and C).
-\item Chapter~\ref{chap:descent}: single/double descent (Lemmas~10.4, 10.5, Prop~10.8).
-\item Chapter~\ref{chap:ddescent}: Prop~10.9 / Cor~10.10 double-descent injectivity.
-\item Chapter~\ref{chap:counting}: main counting formulas (Prop~10.11/10.12).
-\item Chapter~\ref{chap:ils}: Integer List Sequences, ILS operations (Section~9.4).
-\item Chapter~\ref{chap:ac}: AC recursion Eq.~(11.2); sign/fcSign invariants.
-\item Chapter~\ref{chap:tail}: tail PBP, Lemma~11.3, Prop~11.4.
-\item Chapter~\ref{chap:11_5}: Lemma~11.5 two-step AC formula; Lemma~11.6 first entry.
-\item Chapter~\ref{chap:11_main}: injectivity (11.8--11.13), main bijection (11.14/15/17).
-\item Chapter~\ref{chap:status}: formal status.
-\end{itemize}
-
-All Lean declarations named via \texttt{\textbackslash lean\{...\}} can be
-clicked to reach the source code in the GitHub repository.
+Chapter~\ref{chap:status} records which paper statements still require
+further arguments. References to the original paper retain the paper's
+numbers even when the local statement is weaker.

@@ -120,19 +120,13 @@ Given E' ∈ MYD_{★'}(O'), compute:
 δ = c₁(O) - c₂(O)           ... from Lemma 4.4
 (p₀, q₀) = (p, q) - (p', q') - ˡSign(O') + (δ/2, δ/2)
 
-γ_T = ┌ (p_τt - q_τt)/2 + 1,    if ★ = B     ... (p_τt, q_τt) = tail signature
-      └ (p_τt - q_τt)/2,         if ★ = D
+γ_T = (p - q + 1)/2 for B, (p - q)/2 for D
 ```
-But in practice, use the formula from (11.10):
-```
-γ_τ = ┌ (p_τt - q_τt)/2 + 1,   if ★ = B
-      └ (p_τt - q_τt)/2,        if ★ = D
-```
-where (p_τt, q_τt) is the tail signature from Lemma 11.3.
+The two-step exponent (11.10) is a separate quantity. After the [marking correction](../papers/BMSZ_combinatorial_corrections.md), it is `(p_τt - q_τt)/2` in both types, using the full tail of Section 11.2.
 
 Result:
 ```
-ϑ̂(E') = (T^{γ_τ}(Λ_{(δ/2, δ/2)}(E'))) ⊗ (p₀, q₀)
+ϑ̂(E') = (T^{γ_T}(Λ_{(δ/2, δ/2)}(E'))) ⊗ (p₀, q₀)
 ```
 
 ### Case ★ ∈ {C, C̃} — formula (9.30)
@@ -143,7 +137,7 @@ Given E' ∈ MYD_{★'}(O'), compute:
 n₀ = δ/2 = (c₁(O) - c₂(O))/2
 
 γ_T = ┌ (p' - q')/2,       if ★ = C
-      └ (p' - q' - 1)/2,   if ★ = C̃
+      └ (p' - q' + 1)/2,   if ★ = C̃
 ```
 
 Result:

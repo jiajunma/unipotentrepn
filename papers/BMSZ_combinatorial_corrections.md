@@ -1,0 +1,98 @@
+# 两篇 BMSZ 论文的组合勘误及形式化对照
+
+这份勘误以仓库的 [Construction and unitarity v6](BMSZ_construction_unitarity.pdf)
+和 [Counting and reduction v4](BMSZ_counting_reduction_v4.pdf) 为底本。
+原 PDF 保留印刷公式。下表区分修正说明使用的编号和仓库的旧编号。
+[蓝图 PDF](../docs/blueprint.pdf) 与 [可按标签阅读的蓝图](https://jiajunma.github.io/unipotentrepn/reader.html)
+使用相同的 TeX 源文件。
+
+| 位置 | 保留的约定 | 改动 |
+|---|---|---|
+| Construction §4.1–4.3，v6 (4.9)–(4.12)，修正说明 (4.10)–(4.13) | 单个空间的 $J,L$，双线性伴随，$J_W,L_W$，中心特征 $e^{it}$ | Hom 上的形式乘 $d$，湮灭空间取 $-i$ |
+| Construction §9.5，v6 (9.30)，修正说明 (9.32) | 增广、截断和分裂条件 | 仅 $B\to M$ 的指数改为 $(p'-q'+1)/2$ |
+| Construction §11.2，引理 11.3 末项 | 末格 $x_\tau$ 和尾签名定义 | $q_t=0$ 的等价条件是尾列全部为 $r$ |
+| Construction §11.3，(11.10) | (11.11)–(11.14) 的运算次序 | B 型删去额外的 $+1$，与 D 型同为 $(p_t-q_t)/2$ |
+| Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
+
+## 1. 实形式与标记
+
+令 $\epsilon$ 表示双线性形式的对称性，$d=\dot\epsilon$。
+单个空间上 $J$ 反线性，$L$ 复线性，$J^2=\epsilon d$，$L^2=d$，
+$JL=LJ$。取 $a=1$ 或 $i$，使 $a^2=d$，写 $S=L/a$。
+正定的 Hermitian 形式是 $h(x,y)=B(Lx,Jy)$，带签名的形式是
+$H(x,y)=aB(x,Jy)$。两者满足 $H(Sx,y)=h(x,y)$。
+实群是等距群中与 $J$ 交换的部分。$\theta=\mathrm{Ad}(L)$ 在实李代数上给出
+Cartan 分解。实的 $\mathfrak p$ 中幂零元只能为零，图表参数化用的是复化后的负特征空间。
+
+令 $V$ 为提升的目标，$V'$ 为源，$W=\mathrm{Hom}(V,V')$。保留
+$J_W f=J'fJ^{-1}$ 和 $L_W f=L'fL=iS'fS$。采用
+
+$$
+\Omega(f,g)=d\,\mathrm{tr}(f^*g),\qquad \mathcal X=\ker(L_W+i).
+$$
+
+当 $d=-1$ 且 $f\ne0$ 时，裸迹使正定性测试得到负值。
+在上述极化中 $S'f=-fS$，而 $Sf^*=f^*S'$，因此下降保持核端的行符号。
+具体命题见 [forms.tex](../lean/blueprint/src/chapters/forms.tex) 和
+[HoweTrace.lean](../lean/CombUnipotent/Classical/HoweTrace.lean)。
+
+[Weights.lean](../lean/CombUnipotent/Classical/Weights.lean) 计算了两个作用在
+$\mathcal X$ 上的迹。假定引理 8.23 的真空角色微分恒等式，目标侧指数是
+$-(p'-q')/2$。$M=\widetilde C$ 的 genuine 约定再减 $1/2$。
+由 $T^2=1$ 得 $T^{-(p'-q'+1)/2}=T^{(p'-q'+1)/2}$。
+普通项和分裂两项都用截断前的源签名。逆方向 $M\to B$ 仍取
+$(p-q+1)/2$。详见 [PBP.marked_lift_BM](../lean/CombUnipotent/Classical/Marking.lean)。
+在秩一，轨道的行是 $(1,0)$，标记是 $(-1,0)$。
+
+旧递推与新递推还通过 [AC.fold_relabel](../lean/CombUnipotent/MYD/Relabel.lean)
+逐项对应。$R_B$ 同时变号的行长为 $3,5\bmod 8$，$R_M$ 为
+$2,4\bmod 8$。它们不改变底层 signed Young diagram。两次提升的 B 型指数
+相加后，除尾差的一半外只多出 $p''-q''+1$，这是偶数。
+[TwoStep.lean](../lean/CombUnipotent/MYD/TwoStep.lean) 和
+[FirstPair.lean](../lean/CombUnipotent/MYD/FirstPair.lean) 给出按项计算和整列计算，
+包括分裂两族的重排。
+
+## 2. 尾列的最小修订
+
+D 型 $\check{\mathcal O}=(3,1)$ 可取左列从上到下为 $s,r$，右图为空。
+其尾部末格为 $r$，但签名为 $(2,2)$。每格的第二权非负且仅在 $r$ 上为零，
+故等价条件必须检查全列。末格为 $r$ 仍可推出 $p_t\ge 2$ 和
+$\varepsilon_\tau=1$。命题 11.8 的证明本来就分别讨论 $q_t=0$ 和 $q_t>0$。
+[引理 11.3 和四组界](../lean/CombUnipotent/MYD/TailCorrection.lean)
+与 [从对偶分拆开始的检查](../lean/CombUnipotent/MYD/AlgorithmTail.lean)
+覆盖了该例。
+
+实现还需要区分列高差的原始权和与论文定义的完整尾部。
+B 型按 §11.2 多取一个边界符号，D 型在特殊情形把首个多出的 $r$ 换成 $c$。
+这是实现补全。完整尾部使用 PBP.paperTailSignature 和 PBP.paperGammaTau。
+
+## 3. 按签名计数
+
+令 $r_i=r_i(\check{\mathcal O})$，$k=(r_1-r_2)/2+1$。
+命题 10.9 中的对角平移对应 $(xy)^z$。去掉前两行，总次数相差 $r_1+r_2$。
+尾多项式总次数为 $2k$。因此 $2z+2k=r_1+r_2$ 唯一给出 $z=r_2-1$。
+这与两次下降中 D 型的 $2c_1(Q)$ 及 B 型的 $2c_1(P)-1$ 一致，
+这里 $P,Q$ 指特殊形状上的两张图。印刷式 (a) 和 (b) 分别使用
+$c_1(\check{\mathcal O})$ 和 $c_1(\check{\mathcal O})-1$。
+
+| 输入，空选择 | 单项式 | 实际涂色 | 印刷式 | 修正后 |
+|---|---|---:|---:|---:|
+| $B[2,2]$，合并两个标签 | $x^4 y$ | 1 | 0 | 1 |
+| $D[1,1]$ | $x^2$ | 1 | 0 | 1 |
+
+[SignatureCounts.lean](../lean/CombUnipotent/CountingProof/SignatureCounts.lean)
+证明次数约束，验证这些输入的全系数，并证明在 $(1,1)$ 处还原原数值递推。
+一般 B、D 的逐系数等式仍须证明。次数条件本身只决定公因子。
+
+## 4. 实现与证明边界
+
+[standalone.py](../standalone.py) 保留原实现供只读对照。其 theta_lift_ils 的
+B 到 M 三处分支仍使用旧指数，compute_tail_signature 返回原始列和。
+compute_AC 使用特殊形状上的涂色，选择集另行下降。Counting 中按不同选择换形的
+集合由 DualPart.family 给出，Construction 中的扩展参数由 DualPart.extended 给出。
+[DualPart.computeAll](../lean/CombUnipotent/MYD/Algorithm.lean) 保留每个输入，
+区分下降检查失败和成功返回空列表。Lean 检查的是写出的论文规格，
+没有宣称与历史程序在任意输入上逐行等价。
+
+全局证明进度见 [蓝图末章](../lean/blueprint/src/chapters/status.tex)。
+特别地，完整双射仍需将一般轨道上的非消失、恢复参数和目标基数连接起来。

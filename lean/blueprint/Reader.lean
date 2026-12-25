@@ -1,0 +1,174 @@
+import Lean
+import CombUnipotent
+
+/-!
+A static reader for the labelled statements in this project's TeX chapters.
+Run `lake env lean blueprint/Reader.lean` from the Lean directory after `lake build`.
+The labels are the permanent tags. Source links and axiom checks come from
+the imported Lean environment, so an unresolved reference stops generation.
+-/
+
+open Lean Elab Command
+namespace Blueprint
+
+structure Item where
+  kind : String := ""
+  title : String := ""
+  tag : String := ""
+  decls : List String := []
+  uses : List String := []
+  body : String := ""
+  file : String := ""
+  line : Nat := 0
+  deriving Inhabited
+
+def trim (s : String) := s.trimAscii.toString
+
+def inside (s : String) := trim (((s.dropWhile (· != '{')).drop 1).dropEnd 1).toString
+
+def entries (s : String) := ((inside s).splitOn ",").map trim |>.filter (· != "")
+
+def kinds := ["definition","theorem","proposition","lemma","corollary","remark","proof"]
+
+def parseChapter (file src : String) : Array Item := Id.run do
+  let mut out := #[]
+  let mut i : Item := {}
+  let mut line := 0
+  for row in src.splitOn "\n" do
+    line := line + 1
+    let s := trim row
+    if s.startsWith "%" then continue
+    let beginKind := kinds.find? fun k => s.startsWith ("\\begin{" ++ k ++ "}")
+    if s.startsWith "\\chapter{" || s.startsWith "\\section{" || beginKind.isSome then
+      if i.kind != "" then out := out.push i
+      if let some k := beginKind then
+        let title := ((s.dropWhile (· != '[')).drop 1).dropEnd 1
+        i := {kind := k, title := title.toString, file, line}
+      else
+        i := {kind := if s.startsWith "\\chapter" then "chapter" else "section", title := inside s, file, line}
+    else if s.startsWith "\\label{" then i := {i with tag := inside s}
+    else if s.startsWith "\\lean{" then i := {i with decls := i.decls ++ entries s}
+    else if s.startsWith "\\uses{" then i := {i with uses := i.uses ++ entries s}
+    else if s == "\\leanok" then continue
+    else if kinds.any (fun k => s == "\\end{" ++ k ++ "}") then
+      out := out.push i
+      i := {kind := "text", file, line}
+    else i := {i with body := i.body ++ s ++ "\n"}
+  if i.kind != "" then out := out.push i
+  return out.filter fun j => j.kind != "text" || trim j.body != ""
+
+def readItems : IO (Array Item) := do
+  let mut all := #[]
+  let src ← IO.FS.readFile "blueprint/src/content.tex"
+  for l in src.splitOn "\n" do
+    if l.startsWith "\\input{" then
+      let file := "blueprint/src/" ++ inside l ++ ".tex"
+      all := all ++ parseChapter file (← IO.FS.readFile file)
+  return all
+
+def html (s : String) :=
+  (((s.replace "&" "&amp;").replace "<" "&lt;").replace ">" "&gt;").replace "\"" "&quot;"
+
+def repo := "https://github.com/jiajunma/unipotentrepn/blob/main/lean/"
+
+def checkedLink (s : String) : CommandElabM String := do
+  let env ← getEnv
+  let n := s.toName
+  let some idx := env.getModuleIdxFor? n | throwError "Unknown Lean declaration {s}"
+  let some range ← findDeclarationRanges? n | throwError "Missing source for {s}"
+  let path := env.header.moduleNames[idx.toNat]!.toString.replace "." "/"
+  let base := if path.startsWith "Mathlib/" then
+    "https://github.com/leanprover-community/mathlib4/blob/v4.28.0/" else repo
+  for ax in ← collectAxioms n do
+    unless ["propext", "Quot.sound", "Classical.choice"].contains ax.toString do
+      throwError "{s} depends on {ax}"
+  return s!"<a href=\"{base}{path}.lean#L{range.selectionRange.pos.line}\">{html s}</a>"
+
+def link (tag : String) := s!"<a class=\"tag\" href=\"#{tag}\">{tag}</a>"
+
+def substArg (s cmd : String) (f : String → String) : String := Id.run do
+  let xs := s.splitOn ("\\" ++ cmd ++ "{")
+  let mut res := xs.headD ""
+  for x in xs.tail do
+    let a := (x.takeWhile (· != '}')).toString
+    res := res ++ f a ++ (x.drop (a.length + 1)).toString
+  return res
+
+def refs (s : String) := ((s.splitOn "\\ref{").tail.map fun x => (x.takeWhile (· != '}')).toString)
+
+def formatProse (s : String) := Id.run do
+  let mut t := html (trim s)
+  t := substArg t "ref" link
+  for (cmd, tag) in [("emph","em"), ("textbf","strong"), ("texttt","code")] do
+    t := substArg t cmd fun x => s!"<{tag}>{x.replace "\\_" "_"}</{tag}>"
+  for (k,v) in [("\\begin{itemize}","<ul>"), ("\\end{itemize}","</ul>"),
+    ("\\begin{enumerate}","<ol>"), ("\\end{enumerate}","</ol>"),
+    ("\\item","<li>"), ("~"," "), ("\n\n","<br><br>"),
+    ("\\PBP","\\mathrm{PBP}"), ("\\MYD","\\mathbf{MYD}"), ("\\SYD","\\mathbf{SYD}"),
+    ("\\Sign","\\mathrm{Sign}"), ("\\Ltau","\\mathcal{L}_\\tau"),
+    ("\\epsilon","\\varepsilon"), ("\\eps","\\varepsilon")] do
+    t := t.replace k v
+  let mut res := ""
+  for (x,j) in (t.splitOn "$").zipIdx do
+    let sep := if j == 0 then "" else if j % 2 == 1 then "\\(" else "\\)"
+    res := res ++ sep ++ x
+  return res
+
+def reader (all : Array Item) : CommandElabM Unit := do
+  let tags := all.toList.map (·.tag) |>.filter (· != "")
+  unless tags.eraseDups.length == tags.length do throwError "Duplicate tag"
+  let mut links : Std.HashMap String String := {}
+  let mut toc := ""
+  let mut body := ""
+  let mut ch := 0
+  let mut no := 0
+  for i in all do
+    let check := fun (msg : String) => s!"{i.file}:{i.line} {msg}"
+    for dep in i.uses ++ refs i.body ++ refs i.title do
+      unless tags.contains dep do logError (check s!"unresolved tag {dep}")
+    let mut source := ""
+    for s in i.decls do
+      if !links.contains s then
+        try links := links.insert s (← checkedLink s)
+        catch e => logError (check (← e.toMessageData.toString))
+      source := source ++ links.getD s ""
+    let title := formatProse i.title
+    let prose := formatProse i.body
+    let loc := s!"{repo}{i.file}#L{i.line}"
+    let anc := if i.tag.isEmpty then "" else s!" id=\"{i.tag}\""
+    match i.kind with
+    | "chapter" =>
+      ch := ch + 1
+      toc := toc ++ s!"<a href=\"#{i.tag}\"><b>{ch}</b>{title}</a>\n"
+      body := body ++ s!"<h2{anc}><small>Chapter {ch}</small>{title}</h2>\n"
+    | "section" => body := body ++ s!"<h3{anc}>{title}</h3>\n"
+    | "text" => pure ()
+    | "proof" =>
+      body := body ++ s!"<details class=\"proof\"><summary>Proof</summary>{prose} &#x25A1;</details>\n"
+      continue
+    | "remark" =>
+      body := body ++ s!"<aside{anc}><strong>Remark.</strong> {prose}</aside>\n"
+      continue
+    | k =>
+      if i.tag.isEmpty || i.decls.isEmpty then logError (check "missing tag or Lean reference")
+      no := no + 1
+      let mut metadata := s!"<div class=\"metadata\"><a href=\"{loc}\">TeX</a>"
+      if !i.uses.isEmpty then metadata := metadata ++ " · Uses " ++ String.intercalate " " (i.uses.map link)
+      let back := all.toList.filter fun x => x.tag != "" && x.uses.contains i.tag
+      if !back.isEmpty then
+        metadata := metadata ++ " · Used in " ++ String.intercalate " " (back.map fun x => link x.tag)
+      let proofLinks := s!"<details><summary>Lean · {i.decls.length}</summary><div class=\"links\">{source}</div></details>"
+      body := body ++ s!"<article{anc}><header>{link i.tag}<strong>{k.capitalize} {no}</strong> {title}</header><div>{prose}</div>{metadata}</div>{proofLinks}</article>\n"
+      continue
+    if !prose.isEmpty then body := body ++ s!"<div class=\"text\">{prose}</div>\n"
+  if (← get).messages.hasErrors then return
+  let template ← IO.FS.readFile "blueprint/reader.html"
+  let page := ((template.replace "@TOC@" toc).replace "@COUNT@" (toString no)).replace "@BODY@" body
+  IO.FS.writeFile "../docs/reader.html" page
+  IO.FS.writeFile "blueprint/lean_decls" (String.intercalate "\n" links.keys.mergeSort ++ "\n")
+  logInfo m!"Checked {links.size} distinct Lean declarations and {tags.length} tags in {ch} chapters ({no} statements)."
+
+set_option maxHeartbeats 0 in
+run_cmd reader (← readItems)
+
+end Blueprint

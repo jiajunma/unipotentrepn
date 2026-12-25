@@ -335,7 +335,7 @@ where:
 ```
 where:
 - n₀ = (c₁(O) - c₂(O))/2
-- t_exp = (p'-q')/2 for C, (|p'-q'|-1)/2 for C̃
+- t_exp = (p'-q')/2 for C, (p'-q'+1)/2 for C̃ under the [corrected marking](../papers/BMSZ_combinatorial_corrections.md)
 - Sum only over j where truncation condition (9.19) is satisfied
 
 ### Signed Young Diagram (SYD) computation

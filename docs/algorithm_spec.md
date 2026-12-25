@@ -1,5 +1,7 @@
 # Algorithm Specification: standalone.py
 
+> This document describes the historical standalone implementation. See the [paper corrections](../papers/BMSZ_combinatorial_corrections.md) and the [Lean specification](../lean/blueprint/src/chapters/ils.tex) for the current marking and tail formulas.
+
 Precise correspondence between `standalone.py` and the papers:
 
 - **[BMSZ]** Barbasch–Ma–Sun–Zhu, *Special unipotent representations: construction and unitarity*, arXiv:1712.05552v6
@@ -509,7 +511,7 @@ Note: order is **twist then prepend** (opposite of D→C).
 
 #### B → M (target Mp(2n), n = p = q)
 
-Same structure as D→C but twist parameter is `(ps−ns−1)//2` instead of `(ps−ns)//2`.
+The historical standalone implementation uses `(ps−ns−1)//2` in all three branches. The corrected formula is `(ps−ns+1)//2` in [ILS.thetaLift_BM](../lean/CombUnipotent/MYD.lean). It uses the source signature before either truncation.
 
 #### M → B (target O(p,q), p+q odd)
 
