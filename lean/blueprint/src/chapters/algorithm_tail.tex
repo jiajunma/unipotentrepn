@@ -1,0 +1,212 @@
+\chapter{Orthogonal inputs, tails and double descent}
+\label{chap:algorithm_tail}
+
+\section{The tail tests at a dual partition}
+
+\begin{lemma}[First columns on the special shapes]
+  \label{lem:algorithm_tail}
+  \lean{DualPart.special_first_B, DualPart.special_first_D, DualPart.hasTail_of_extended, DualPart.computeAll_tail_iff}
+  \leanok
+  \uses{thm:computeAll, lem:weyl_columns, lem:tailSignFull, lem:paperTailVanishing}
+  Write $r_1,r_2$ for the first two normalized dual rows, using zero
+  for an absent row. For an extended input $(\tau,\wp)$ write $a,b$
+  for the heights of its first left and right columns.
+  \[
+    \begin{array}{c|cc}
+      & a & b\\ \hline
+      B^\pm & \lfloor r_2/2\rfloor & \lfloor r_1/2\rfloor\\
+      D & \lfloor(r_1+1)/2\rfloor & \lfloor\max(r_2-1,0)/2\rfloor
+    \end{array}
+  \]
+  In type $B^\pm$ and in type $D$ with $r_1>0$, every entry of
+  \texttt{computeAll} therefore satisfies the following tail tests.
+  \[
+    \eps_\tau=0\iff x_\tau=d,\qquad
+    p_t=0\iff x_\tau=s,\qquad
+    q_t=0\iff \text{all tail symbols are }r .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the first unpaired row and the first pair of (8.9) with the
+  empty selection. The ordering $r_2\le r_1$ gives $a\le b$ in type
+  $B$ and $b<a$ in nonempty type $D$. Apply the full-tail tests,
+  independently of the outcome of the cycle computation.
+\end{proof}
+
+\begin{lemma}[Two entries with computed cycles]
+  \label{lem:algorithm_tail_examples}
+  \lean{DualPart.computeAll_D_sr, DualPart.computeAll_Bplus_s}
+  \leanok
+  \uses{lem:algorithm_tail, thm:computeAll}
+  Each of the following rows occurs with $\wp=\varnothing$.
+  The last column gives the marks of the sole term, of coefficient one.
+  \[
+    \begin{array}{c|c|c|c|c|c}
+      \gamma & \lambda & U_t & x_\tau & (p_t,q_t) & E\\ \hline
+      D & [3,1] & [s,r] & r & (2,2) & [(2,-2)]\\
+      B^+ & [2] & [c,s] & c & (1,3) & [(1,-2)]
+    \end{array}
+  \]
+  The first entry disproves $x_\tau=r\Rightarrow q_t=0$ on an actual
+  input of the cycle algorithm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In type $D$ put $s$ above $r$ on the left and leave the right
+  empty. In type $B^+$ put a single $s$ on the right. The extra
+  boundary symbol is $c$. The displayed lists $U_t$ precede sorting.
+  The kernel checks both paintings, the prescribed shapes, the tail
+  and the computed cycle.
+\end{proof}
+
+\section{An all-ones count}
+
+\begin{corollary}[The all-ones dual partition]
+  \label{cor:algorithm_ones}
+  \lean{DualPart.primitivePairs_ones, DualPart.length_computeAll_ones_D}
+  \leanok
+  \uses{cor:computeAll_count, lem:11_1_b_D}
+  For $\lambda=[1^N]$ with $N=2m+2$ in type $D$, the length of
+  \texttt{computeAll} times two, accounting for the extra sign, is
+  $|\{(a,b)\in\mathbb Z^2:|a|+|b|=N\}|$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  No difference of two rows can be positive and even. Thus the only
+  selection is empty. The recursion gives $4m+4$ inputs before the
+  sign choice. Doubling gives $4N$. This counts inputs. The signed entry
+  map below uses a different family of dual partitions.
+\end{proof}
+
+\section{Signature of a checked double descent}
+
+\begin{theorem}[Type $D$]
+  \label{thm:algorithm_double_D}
+  \lean{PBP.twoStep_paint_D, PBP.twoStep_signature_D, DualPart.computeAll_twoStep_D, PBP.twoStep_twist_D}
+  \leanok
+  \uses{lem:algorithm_tail, lem:computeAll_step, lem:checkedDescent, lem:paperTailSignature, lem:paperGammaTauTwist, lem:sig_sum_D}
+  Suppose $\tau$ has type $D$ and the two painted descents
+  $\tau\to\upsilon\to\rho$ satisfy the checked descent relation. Then
+  \[
+    \Sign(\tau)=(2b,2b)+\Sign(\rho)+(p_t,q_t).
+  \]
+  For an input of \texttt{computeAll} with positive odd second dual
+  row one has $2b=r_2-1$. The identity expresses the diagonal term
+  directly in the dual rows. For every marked diagram $E$ the
+  consecutive twists with exponents $(p_\rho-q_\rho)/2$ and
+  $(p_\tau-q_\tau)/2$ compose to the twist with exponent
+  $\gamma_\tau=(p_t-q_t)/2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each cell contributes the weight of Definition~\ref{def:tailContrib}.
+  In column one the first $b$ rows are matched dots and contribute
+  $(2b,2b)$. The remaining first-column cells contribute the
+  uncorrected tail. On the surviving columns, matching dots and
+  redistributing $s$ restores all the original symbols with one
+  possible exception. In the exceptional case the $c$ in column two
+  at row $b+1$ becomes $r$ in $\rho$. Its change $(1,-1)$ cancels
+  the change $(-1,1)$ in the corrected tail. Summing proves the
+  signature identity. Subtract the coordinates and use the even
+  total signature of $\rho$ to obtain the twist identity.
+\end{proof}
+
+\begin{theorem}[Type $B$]
+  \label{thm:algorithm_double_B}
+  \lean{PBP.twoStep_paint_B, PBP.twoStep_signature_B, DualPart.computeAll_twoStep_B, PBP.twoStep_twist_B}
+  \leanok
+  \uses{lem:algorithm_tail, lem:computeAll_step, lem:checkedDescent, lem:paperTailSignature, lem:paperGammaTauTwist}
+  Suppose $\tau$ has type $B^\pm$, $a\le b$ and the two painted
+  descents $\tau\to\upsilon\to\rho$ satisfy the checked descent
+  relation. Then
+  \[
+    \Sign(\tau)=(2a-1,2a-1)+\Sign(\rho)+(p_t,q_t).
+  \]
+  At an input of \texttt{computeAll} the inequality is automatic.
+  For even second dual row one has $2a-1=r_2-1$. The corrected
+  exponents $(p_\rho-q_\rho+1)/2$ and $(p_\tau-q_\tau+1)/2$
+  compose to the twist with exponent $\gamma_\tau$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The surviving columns return with their original paints. Indeed,
+  a $c$ on the left prevents a dot or $s$ one column farther to
+  the right on the other side, by dot matching and row uniqueness.
+  Thus these $c$ entries survive. They determine the left painting
+  and hence all the dots. The right $r,d$ entries also survive, so
+  the remaining right entries are $s$.
+
+  Write $v(B^+)=(1,0)$ and $v(B^-)=(0,1)$. Let $y$ be the entry
+  in row $a$ of the first right column, with $y=\bullet$ for $a=0$,
+  and let $e$ be the extra tail symbol. For $a>0$ the left column
+  contributes $(a,a)$ and the first $a-1$ entries on the right
+  are dots. The label of $\rho$ is $B^-$ exactly when a $c$
+  survives in the first left column of $\upsilon$. For $y=\bullet$
+  it is $B^+$, for $y=s$ it is $B^-$, and for $y=r,d$ it agrees
+  with the label of $\tau$ by the correction. Thus
+  \[
+      w(y)+v(\tau.\gamma)=w(e)+v(\rho.\gamma).
+  \]
+  This also holds with the virtual dot when $a=0$, giving the
+  offset $-1$ in that case. Adding the remaining cells proves the
+  formula. Subtract the coordinates and use the odd total signature
+  of $\rho$ to combine the two corrected twists.
+\end{proof}
+
+The two identities give the diagonal summand of (11.7) and (11.9)
+in terms of the painted columns. Identifying it with the corresponding
+expression in $c_2(\mathcal O)$ requires the orbit duality formulas.
+For successful computations of depth at least two,
+Lemma~\ref{lem:computeAll_step} supplies both checked descents.
+
+\section{The signed first entry on a single left column}
+
+The row bound in [BMSZ, Lemma~11.1] concerns $\mathcal O$.
+The shapes in (11.4) are obtained from the \emph{dual} rows
+$(2k-1,1)$. The following result is stated directly on these rows.
+
+\begin{lemma}[Inputs and outputs of (11.4)]
+  \label{lem:algorithm_column_D}
+  \lean{DualPart.tailRows, DualPart.ColumnD, DualPart.primitivePairs_tailRows, DualPart.columnD_iff, DualPart.computeAll_columnD}
+  \leanok
+  \uses{thm:computeAll, lem:weyl_empty, lem:11_1_a_r1}
+  Fix $k=m+1>0$ and $\lambda=(2k-1,1)$ in type $D$.
+  The extended inputs are exactly the paintings of a single left
+  column of height $k$, with empty right diagram and empty selection.
+  Each computation succeeds and gives the term of coefficient one
+  with marks $[(p_\tau,(-1)^{\eps_\tau}q_\tau)]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first candidate pair starts at the second row, and the
+  difference $1-0$ is odd. All later differences vanish.
+  The two column lists are $[k]$ and $[\,]$. Removing the left
+  column yields a checked empty $C$ painting. The single lift
+  from that base gives the asserted output.
+\end{proof}
+
+\begin{theorem}[Signed-entry bijection on the column family]
+  \label{thm:algorithm_signed_column_D}
+  \lean{PBP.descent_inj_D, DualPart.signedColumnD, DualPart.signedColumnD_injective, DualPart.signedColumnD_bijective}
+  \leanok
+  \uses{lem:algorithm_column_D, lem:11_1_b_abstract, thm:SignTargetSet_card, cor:computeAll_count}
+  In this family the map of [BMSZ, Lemma~11.1(b)]
+  \[
+    (\tau,e)\longmapsto (-1)^e(p_\tau,(-1)^{\eps_\tau}q_\tau)
+  \]
+  is a bijection from the extended inputs times $\mathbb Z/2\mathbb Z$
+  onto $\{(a,b)\in\mathbb Z^2:|a|+|b|=2k\}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The absolute values give $p_\tau,q_\tau$ with sum $2k$.
+  If both are positive, the two signs determine $e,\eps_\tau$.
+  If one vanishes, there is no $d$ since its weight is $(1,1)$.
+  Consequently $\eps_\tau=1$ and the nonzero coordinate determines
+  $e$. All higher columns are empty, so the signature and
+  $\eps_\tau$ recover the painting by first-column reconstruction.
+  The type $D$ recursion gives $4k$ inputs, so
+  adjoining the sign gives $8k$ elements, precisely the cardinality
+  of the target.
+\end{proof}

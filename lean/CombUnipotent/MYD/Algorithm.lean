@@ -1,6 +1,7 @@
 import CombUnipotent.MYD.Compute
 import CombUnipotent.MYD.Enumerate
 import CombUnipotent.MYD.Primitive
+import CombUnipotent.MYD.PairShift
 import CombUnipotent.CountingProof.Section10
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
@@ -110,6 +111,14 @@ theorem length_extended (dp : DualPart) (γ : RootType) :
         2 ^ (primitivePairs dp γ).card := by
   rw [extended, List.length_product, length_atSelection, length_selectionList]
 
+/-- For type M, the individual shape changes give equality of the two list lengths. -/
+theorem length_family_M (dp : DualPart) : (family dp .M).length = (extended dp .M).length := by
+  rw [length_family, length_extended]
+  change (∑ wp ∈ selections dp .M, Fintype.card (Paintings dp .M wp)) =
+    Fintype.card (Paintings dp .M ∅) * _
+  rw [Finset.sum_congr rfl (fun wp _ ↦ card_paintings_M dp wp), Finset.sum_const,
+    smul_eq_mul, card_selections, Nat.mul_comm]
+
 /-- A checked descent stays in the extended input list for the remaining rows.
 The special shapes descend with the empty subset, even when the label selects (1,2). -/
 theorem descend_mem_extended {dp : DualPart} {γ : RootType} {τ υ : PBP} {wp : PPSet}
@@ -182,6 +191,19 @@ theorem computeAll_step {dp : DualPart} {γ : RootType} {τ υ : PBP} {wp : PPSe
   obtain rfl := ((mem_extended _ _ _ _).mp he).2.1
   exact ⟨_, (mem_computeAll _ _ _ _ _).mpr ⟨descend_mem_extended he hd, rfl⟩,
     PBP.computeAC_step hd hn wp⟩
+
+/-- A successful computation of depth at least two supplies the two checked
+descents needed for the double-descent signature formulas. -/
+theorem computeAll_two_descents {dp : DualPart} {γ : RootType} {τ : PBP} {wp : PPSet}
+    {ac : ACResult} (h : (τ, wp, some ac) ∈ computeAll dp γ) (hd : 2 ≤ τ.depth) :
+    ∃ υ ρ, τ.IsDescent υ ∧ υ.IsDescent ρ := by
+  obtain ⟨_, base, ts, hl, he, hc, _⟩ := (mem_computeAll_some _ _ _ _ _).mp h
+  match ts with
+  | [] | [_] => simp at hl; omega
+  | t :: u :: ts =>
+    change t = τ at he
+    subst t
+    exact ⟨u, ts.headD base, hc.1, hc.2.1⟩
 
 /-! ## Counts of the extended inputs, via [BMSZb, Propositions 10.11 and 10.12] -/
 

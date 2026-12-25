@@ -1,0 +1,78 @@
+\chapter{Numerical data from two checked descents}
+\label{chap:step_data}
+
+Let $\tau\to\upsilon\to\rho$ be two checked descents starting in
+type $D$ or $B^\pm$. Write their signatures as $(p,q)$, $(n,n)$
+and $(u,v)$, respectively. Let $a,b$ be the heights of the first
+columns of the left and right diagrams of $\tau$.
+
+\begin{lemma}[The offset from the second deletion]
+  \label{lem:offset_shape}
+  \lean{ILS.offset_shape_D, ILS.offset_shape_B}
+  \leanok
+  \uses{lem:checkedDescent, def:signature_pbp}
+  We have $2n=c+u+v$, where $c=2b$ in type $D$ and $c=2a-1$
+  in type $B^\pm$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two diagrams of $\upsilon$ have $n$ cells in total. In type
+  $D$ the first descent preserves the right shape. The second
+  descent deletes its first column of height $b$. The map
+  $(i,j)\mapsto(i,j+1)$ identifies the shifted diagram with the
+  cells outside that column. Thus $\rho$ has $n-b$ cells and
+  $u+v=2(n-b)$. In type $B^\pm$ the first descent preserves the
+  left shape. The second deletes its first column of height $a$.
+  Either sign of the final $B$ label adds one to the dimension,
+  giving $u+v=2(n-a)+1$.
+\end{proof}
+
+\begin{theorem}[The hypotheses of the two-step formulas]
+  \label{thm:step_data}
+  \lean{ILS.TwoStepData.of_descent_D, ILS.TwoStepData.of_descent_B, ILS.TwoStepData.of_descent, ILS.TwoStepData.of_computeAC}
+  \leanok
+  \uses{def:two_step_data, lem:offset_shape, thm:algorithm_double_D, thm:algorithm_double_B, thm:computeAC}
+  Assume $a\le b$ in type $B^\pm$. For every diagram $E$ with
+  $\Sign(E)=(u,v)$ the numerical conditions of
+  Definition~\ref{def:two_step_data} hold. In particular, when
+  $\tau$ has a tail, they hold for every term of a successful
+  computation of \texttt{computeAC} on $\rho$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:offset_shape} gives the required parity of
+  $u+v$. Theorems~\ref{thm:algorithm_double_D}
+  and~\ref{thm:algorithm_double_B} give
+  $(p,q)=(c,c)+(u,v)+(p_t,q_t)$ for the corrected tail.
+  Substituting $c=2n-u-v$ gives
+  \[
+    p-2n+v=p_t,\qquad q-2n+u=q_t.
+  \]
+  Theorem~\ref{thm:computeAC} supplies the signature of each
+  computed term.
+\end{proof}
+
+\begin{corollary}[Reading the branch from the first column]
+  \label{cor:step_data_branch}
+  \lean{ILS.inner_parameters_of_computeAC}
+  \leanok
+  \uses{lem:offset_shape, thm:computeAC, lem:orthogonal_diff}
+  Suppose $\tau$ has a tail. For each computed term on $\rho$
+  write $F(E)=(\alpha,\beta)$. The two inner parameters satisfy
+  \[
+    k=n-u-\beta=n-v-\alpha,\qquad 2k=c-(\alpha+\beta).
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  The computed diagram is valid for the orthogonal label of
+  $\rho$. Thus $u-v=\alpha-\beta$. This gives the first equality.
+  Adding the two expressions for $k$ and substituting
+  $2n-u-v=c$ gives the second.
+\end{proof}
+
+Consequently Theorem~\ref{thm:two_step_standard} applies when
+$\alpha+\beta\le c$, and Theorem~\ref{thm:two_step_split}
+applies when $\alpha+\beta=c+2$. Identifying these conditions
+with cases on the dual rows requires additional information on
+the first column of the computed diagram.

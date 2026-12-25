@@ -99,6 +99,20 @@ the recursion (11.2). We describe both lists explicitly.
   The two formulas require no comparison between different $X_\wp$.
 \end{proof}
 
+\begin{corollary}[Count of the type $M$ family]
+  \label{cor:algorithm_family_M}
+  \lean{DualPart.length_family_M}
+  \leanok
+  \uses{thm:algorithm_inputs, thm:all_pairs_M}
+  In type $M$ the two lists have equal length.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The shape equivalence of Theorem~\ref{thm:all_pairs_M} identifies
+  the cardinality of each $X_\wp$ with $|X_\varnothing|$.
+  The sum has $2^m$ terms.
+\end{proof}
+
 \section{Computing every extended input}
 
 \begin{theorem}[List of cycle computations]
@@ -127,7 +141,7 @@ the recursion (11.2). We describe both lists explicitly.
 
 \begin{lemma}[Recursion within the lists]
   \label{lem:computeAll_step}
-  \lean{DualPart.descend_mem_extended, DualPart.computeAll_step}
+  \lean{DualPart.descend_mem_extended, DualPart.computeAll_step, DualPart.computeAll_two_descents}
   \leanok
   \uses{thm:computeAll, lem:weyl_descent, lem:AC_pairs}
   Suppose a nonempty painting in an extended input has a checked
@@ -136,13 +150,16 @@ the recursion (11.2). We describe both lists explicitly.
   $(\upsilon,\widetilde{\nabla}\wp,A')$. Its value $A'$ gives the
   original computation by one application of (11.2), propagating
   failure if $A'$ is \texttt{none}.
+  A successful computation of depth at least two supplies two
+  consecutive checked descents.
 \end{lemma}
 \begin{proof}
   \leanok
   Descend the shapes with the empty selection and descend the actual
   label by (3.15). The latter remains primitive for the remaining rows.
   The membership criterion and the one-step identity of
-  Theorem~\ref{thm:computeAC} now apply.
+  Theorem~\ref{thm:computeAC} now apply. In the last assertion
+  take the first two steps of the checked chain.
 \end{proof}
 
 \begin{corollary}[Number of computations]

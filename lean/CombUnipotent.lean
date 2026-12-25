@@ -21,6 +21,7 @@ import CombUnipotent.MYD.Algorithm
 import CombUnipotent.MYD.Multiplicity
 import CombUnipotent.MYD.PairShift
 import CombUnipotent.MYD.FirstPair
+import CombUnipotent.MYD.StepData
 import CombUnipotent.CountingProof.SignatureCounts
 import CombUnipotent.CountingProof.Quaternionic
 import CombUnipotent.MYD.TailCorrection
