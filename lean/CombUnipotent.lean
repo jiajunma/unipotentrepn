@@ -211,3 +211,4 @@ import CombUnipotent.Orbit.StringShift
 import CombUnipotent.Orbit.OrthogonalFamily
 import CombUnipotent.Orbit.StringFamily
 import CombUnipotent.Orbit.SignedExistence
+import CombUnipotent.Orbit.ComplexPartition
