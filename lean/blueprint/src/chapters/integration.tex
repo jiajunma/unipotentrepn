@@ -378,3 +378,71 @@ positivity theorem used in Theorem 6.15 are separate inputs.
   If only one row was present, the source is compact and
   Corollary~\ref{cor:compact_lift} applies directly.
 \end{proof}
+
+\section{Why both corrections are needed}
+
+\begin{proposition}[A diagonal Gaussian test]
+  \label{prop:gaussian_test}
+  \lean{BMSZ.Analysis.RankOne.overlap, BMSZ.Analysis.RankOne.overlap_eq, BMSZ.Analysis.RankOne.kernel, BMSZ.Analysis.RankOne.kernel_eq, BMSZ.Analysis.RankOne.kernel_bounds, BMSZ.Analysis.RankOne.no_product}
+  \leanok
+  \uses{def:schrodinger, thm:oscillator_joint}
+  For $\mathrm{Sp}(2,\mathbb R)$ and $\mathrm O(1,1)$ the two dilation
+  parameters are $|t+r|,|t-r|$. The absolute Gaussian coefficient is
+  \[
+       H(t,r)=\{\cosh(t+r)\cosh(t-r)\}^{-1/2}.
+  \]
+  No constant bounds $H(t,t)$ by that constant times
+  $\cosh(t/2)^{-4}$ for every $t\ge0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In one variable the normalized Gaussian integral gives
+  \[
+     \frac{e^{-w/2}}{\sqrt{\pi}}\int_{\mathbb R}
+       e^{-(e^{-w}x)^2/2}e^{-x^2/2}\,dx=(\cosh w)^{-1/2}.
+  \]
+  Multiplying the two factors and using
+  $|t+r|+|t-r|=2\max(|t|,|r|)$ bounds $H$ between
+  $e^{-\max(|t|,|r|)}$ and twice this number. In particular
+  $H(t,t)\ge e^{-t}$ while $\cosh(t/2)^{-4}\le16e^{-2t}$.
+\end{proof}
+
+\begin{proposition}[A convergent lift with loss]
+  \label{prop:rank_one_growth}
+  \lean{BMSZ.Analysis.RankOne.action, BMSZ.Analysis.RankOne.action_id, BMSZ.Analysis.RankOne.action_mul, BMSZ.Analysis.RankOne.spherical, BMSZ.Analysis.RankOne.input_bounded}
+  \lean{BMSZ.Analysis.RankOne.integrand_integrable, BMSZ.Analysis.RankOne.trivial_lower, BMSZ.Analysis.RankOne.no_pure_power, BMSZ.Analysis.RankOne.twisted_lower, BMSZ.Analysis.RankOne.lift_upper, BMSZ.Analysis.RankOne.no_old_exponent, BMSZ.Analysis.RankOne.rank_one_growth}
+  \leanok
+  \uses{prop:gaussian_test, lem:psi_comparison, thm:haar_lift}
+  Lift from $\mathrm O(1,1)$ to $\mathrm{Sp}(2,\mathbb R)$. For
+  $0\le\lambda<1$ put
+  \[
+       F_\lambda(t)=\int_{\mathbb R}\cosh(\lambda r)H(t,r)\,dr.
+  \]
+  This integral is finite. For the trivial input $F_0(t)$ has no
+  uniform bound $C\Psi_s(t)^2$. For $0<\lambda<1$ the input exponent
+  $\mu=-2\lambda$ gives $D=2-2\lambda>0$, and $F_\lambda$ is
+  $(-2\lambda)$-bounded but fails the original $0$-boundedness assertion.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the boost subgroup take the diagonal action with entries
+  $e^{\lambda r},e^{-\lambda r}$ and let a reflection exchange them.
+  Use the trivial action of the central involution. With the usual
+  Schrödinger splitting, the vector $(1,1)$ paired with $(1,1)/2$
+  gives $\cosh(\lambda r)$, and all coefficients have a uniform
+  majorant $e^{\lambda |r|}$ times vector norms. A change of splitting
+  can be absorbed by the inverse character. With counting measure on
+  the components normalized to total mass one, the Gaussian coefficient
+  of the pairing is $F_\lambda$. It is positive, so its vectors survive
+  passage to the quotient.
+
+  For $t\ge0$ integrate over $[0,t]$ to get $F_0(t)\ge t e^{-t}$.
+  On $[t,t+1]$ the integrand is at least
+  $e^{\lambda t}e^{-(t+1)}/2$. The upper bound follows by splitting
+  at $|r|=t$ as in Lemma~\ref{lem:radial_integral}, giving
+  $F_\lambda(t)\ll_\lambda(1+t)e^{-(1-\lambda)t}$. No polynomial
+  times $e^{-t}$ can absorb the lower bound for $\lambda>0$.
+  Here $\nu=2$, $\nu'=0$ and $a=1/2$, giving the stated exponents
+  by Lemma~\ref{lem:psi_comparison}. The nonunitary example has
+  $D<\delta$, outside the range of Theorem~\ref{thm:induction_margin}.
+\end{proof}
