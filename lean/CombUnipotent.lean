@@ -197,3 +197,4 @@ import CombUnipotent.Orbit.HalfRank
 import CombUnipotent.Orbit.HalfColumns
 import CombUnipotent.Orbit.FlagSaturation
 import CombUnipotent.Orbit.JordanHeads
+import CombUnipotent.Orbit.JordanDimension
