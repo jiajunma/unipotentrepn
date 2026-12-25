@@ -121,3 +121,94 @@ A twist keeps this signature, but can change the signs of the markings.
   and the descended cycle. When the descent gives the empty $D$
   painting, the last pair is tailed and its bit is already zero.
 \end{proof}
+
+\section{Recovering the deleted columns}
+
+\begin{lemma}[Determination of the tail]
+  \label{lem:tail_counts}
+  \lean{PBP.count_excessB, PBP.count_excessD, PBP.HasTail.count_c, PBP.HasTail.count_d}
+  \lean{PBP.paperTailSignature_counts, PBP.HasTail.perm, PBP.HasTail.perm_iff}
+  \leanok
+  \uses{lem:d_interval, def:paperTail, lem:tailSignFull}
+  Two nonempty tail multisets agree if and only if their signatures
+  and parities agree. In particular the actual tail, sorted by layer,
+  is a legal $D$ column.
+\end{lemma}
+\begin{proof}
+  \leanok
+  There are no dots. Both $c,d$ occur at most once. In type $D$ the
+  extra $c$ replaces an $r$ only in the absence of any $c$ in the
+  segment. In type $B$ the right column forbids $c$, and an extra $d$
+  is the original boundary $d$. Write $n_x$ for the count of $x$.
+  The parity determines $n_d$ and the two coordinates
+  $2n_r+n_c+n_d,2n_s+n_c+n_d$ then determine $n_c$ modulo two.
+  This recovers all counts.
+\end{proof}
+
+\begin{lemma}[Reading the exceptional cell in type $D$]
+  \label{lem:undo_D}
+  \lean{PBP.correctD_recover, PBP.excessD_of_correct, PBP.excessD_perm, PaintedYoungDiagram.col0_eq, PBP.double_injective_D}
+  \leanok
+  \uses{lem:d_interval, thm:algorithm_double_D}
+  Write $\rho=\nabla^2\tau$, $b=c_1(\jmath)$ and $m=c_2(\iota)$.
+  The change of color occurred exactly when $m=b+1$,
+  $P_\rho(b,0)=r$ and the tail has no $s$. The double descent and
+  the tail determine the original $D$ painting of given shapes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A change gives all three conditions. Without a change, an $r$ at
+  that position would come from an $r$ in the second column. Its left
+  neighbor cannot be a dot because the right diagram has ended,
+  and cannot be another $r$. Monotonicity forces $s$, a contradiction.
+  Undo the change by restoring $c$ in the second column and replacing
+  the added tail $c$ by $r$. The raw first column is sorted and starts
+  with $b$ dots. All right cells are dots.
+\end{proof}
+
+\begin{lemma}[Reading the boundary in type $B$]
+  \label{lem:undo_B}
+  \lean{PBP.extraB_c, PBP.extraB_min, PBP.extraB_eq, PBP.boundary_recover, PBP.first_Q_eq, PBP.double_injective_B}
+  \leanok
+  \uses{thm:algorithm_double_B}
+  The double descent and the tail determine the painting of given
+  shapes with $c_1(\iota)\le c_1(\jmath)$, including its $B$ label.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The extra letter is $c$ if present, otherwise the least tail letter.
+  For an extra $c$ or $s$ the original label is respectively $B^+$
+  or $B^-$. In both cases the label of $\rho$ distinguishes a dot
+  from an $s$ on the boundary. For an extra $r$ or $d$ this letter is
+  the boundary itself and the original label equals that of $\rho$.
+  A missing left column uses a fictitious boundary dot.
+  Removing the extra letter recovers the sorted right excess.
+  Above the boundary both sides have dots. Dot matching determines
+  the entire first left column, whose only possible other letter is $c$.
+\end{proof}
+
+\begin{theorem}[Proposition 3.15(b) and injectivity in Proposition 11.4]
+  \label{thm:bd_inverse}
+  \lean{DualPart.Special.same_shapes, DualPart.prop_11_4_injective, DualPart.same_tail_signature, DualPart.same_tail_multiset}
+  \lean{DualPart.double_injective_signature, DualPart.prop_3_15_b}
+  \leanok
+  \uses{lem:tail_counts, lem:undo_D, lem:undo_B}
+  On special paintings of a fixed dual partition in type $B$ or $D$,
+  each of the following maps is injective.
+  \[
+    \tau\longmapsto(\nabla^2\tau,\tau_t),\qquad
+    \tau\longmapsto(\nabla^2\tau,\operatorname{Sign}\tau,\varepsilon_\tau),
+    \qquad
+    \tau\longmapsto(\nabla\tau,\operatorname{Sign}\tau,\varepsilon_\tau).
+  \]
+  Both $B$ labels are taken together.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shapes depend only on the dual partition and group type.
+  Apply Lemmas~\ref{lem:undo_D} and~\ref{lem:undo_B} for the first
+  map. The signature identities of Chapter~\ref{chap:algorithm_tail}
+  determine the tail signature. Lemma~\ref{lem:tail_counts} then gives
+  the second assertion. In the empty $D$ case the two excess lists
+  are empty. Equal first descents imply equal second descents.
+\end{proof}
