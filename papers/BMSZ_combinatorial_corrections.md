@@ -129,6 +129,10 @@ $c_1(\check{\mathcal O})$ 和 $c_1(\check{\mathcal O})-1$。
 [SwapB.lean](../lean/CombUnipotent/CountingProof/SwapB.lean) 给出任意选择下
 分别保持两个 B 标签和签名的双射。[SelectedB.lean](../lean/CombUnipotent/CountingProof/SelectedB.lean)
 把 B 型三类多项式的等式推广到全部选择。
+[SelectedRecurrence.lean](../lean/CombUnipotent/CountingProof/SelectedRecurrence.lean)
+和 [SelectedCM.lean](../lean/CombUnipotent/CountingProof/SelectedCM.lean)
+进一步证明了任意合法选择下的命题 10.11 和 10.12，等式右边取原选择两次或一次
+下降得到的选择。D 型换列保留整个尾列和等行例外判据。
 
 ## 4. 轨道诱导
 
@@ -173,7 +177,8 @@ v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ �
 [由实幂零元读图](../lean/CombUnipotent/Orbit/PrimitiveType.lean)验证了六类群的行限制、
 Jordan 列长和 (9.9) 的总签名。[Witt 分解下的诱导](../lean/CombUnipotent/Orbit/WittSignature.lean)
 从矩阵同时读出两端的图，并证明目标图是源图的一个唯一参数项。
-几何上的开轨道分类和代表元穷尽性仍是输入。
+[矩阵实现](../lean/CombUnipotent/Orbit/MatrixInduction.lean) 反向构造每个带符号项，
+并核对中心化子指数给出的系数。几何上的开轨道刻画和波前循环比较仍是输入。
 
 ## 5. 实现与证明边界
 

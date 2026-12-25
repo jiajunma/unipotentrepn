@@ -321,3 +321,50 @@
 The representation-theoretic equality with the number of unipotent
 representations uses [BMSZb, Corollary 8.7]. The result here computes
 its painting side for good parity.
+
+\section{The recurrences on the selected shapes}
+
+\begin{lemma}[Stability of the D word]
+  \label{lem:odd_tail}
+  \lean{PBP.same_D_tail, DualPart.OddSwap.Exchange.untouched, DualPart.OddSwap.Exchange.cut, DualPart.OddSwap.Exchange.correction, DualPart.OddSwap.Exchange.tail, DualPart.pairShiftD_tail, DualPart.pairShiftD_class}
+  \leanok
+  \uses{lem:selected_class, prop:odd_exchange, lem:d_interval}
+  Every deletion in $D$ preserves the whole corrected tail word,
+  including the test for the possible replacement of $r$ by $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At the first pair an exchange requires strict inequality, so
+  the replacement does not apply. The cut is $X$ both times,
+  and the symbols below it are fixed. An exchange at the next
+  pair preserves the last entry of the second column because
+  its height is at least $X+1$ for that exchange. All later
+  changes leave the first two columns unchanged.
+\end{proof}
+
+\begin{theorem}[Propositions 10.11 and 10.12]
+  \label{thm:all_recurrences}
+  \lean{DualPart.byTail_perm, DualPart.prop_10_11_all, DualPart.checkRecurrence_all, DualPart.OrbitInput.double_selection, DualPart.byTail_recovers, DualPart.prop_10_11_step, DualPart.prop_10_11_evaluate}
+  \lean{DualPart.cm_selection, DualPart.countsCM_C_all, DualPart.countsCM_all, DualPart.countsCM_first, DualPart.readCM_selected, DualPart.prop_10_12_all}
+  \leanok
+  \uses{lem:odd_tail, cor:all_recurrence_B, thm:bd_coefficients, thm:sc_cm, thm:all_pairs}
+  For every good-parity orbit and every selection, all three
+  signature polynomials in $B,D$ satisfy the two-row recurrence
+  with shift $r_2-1$. The smaller polynomials use precisely the
+  twice-descended selection. For a nonempty $C,\widetilde C$ input
+  use the once-descended selection, evaluate at $(1,1)$ and keep
+  all three classes if the first pair is primitive, or only
+  $\{d\}$ and $\{r,c\}$ otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The bijections preserve the signature and the class. Thus the
+  three lists of exponents agree up to permutation with the special
+  lists, both before and after the specified descents. Products,
+  shifts and sums respect those permutations, giving the claim
+  coefficient by coefficient. Evaluation works over every
+  commutative semiring. For the second assertion use the numerical
+  recurrence and the same permutations on the descended shapes.
+  A singleton $C$ row descends to the empty $D$ diagram, whose
+  only term is in $\{d\}$.
+\end{proof}
