@@ -173,3 +173,4 @@ import CombUnipotent.Orbit.ExactDeterminant
 import CombUnipotent.Orbit.FlagDeterminant
 import CombUnipotent.Orbit.FlagReflection
 import CombUnipotent.Orbit.UnitaryMatch
+import CombUnipotent.Orbit.CompactReal
