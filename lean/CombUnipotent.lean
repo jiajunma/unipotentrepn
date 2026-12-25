@@ -202,3 +202,4 @@ import CombUnipotent.Orbit.JordanGraph
 import CombUnipotent.Orbit.JordanSimilarity
 import CombUnipotent.Orbit.PolynomialRoot
 import CombUnipotent.Orbit.OperatorRoot
+import CombUnipotent.Orbit.AdjustForm
