@@ -135,8 +135,8 @@ theorem descend_mem_extended {dp : DualPart} {γ : RootType} {τ υ : PBP} {wp :
   · rw [hd.shapeP, PBP.nextShapeP, hP, he]
   · rw [hd.shapeQ, PBP.nextShapeQ, hQ, he]
 
-/-- Compute (11.2) for each extended PBP. A zero cycle gives some [], and a
-failed intermediate check gives none. Both outputs retain the input label. -/
+/-- Compute (11.2) for each extended PBP. A zero cycle gives some [].
+The theorem computeAll_no_none in DescentTotal rules out failed checks. -/
 def computeAll (dp : DualPart) (γ : RootType) : List (PBP × PPSet × Option ACResult) :=
   (extended dp γ).map fun (τ, wp) ↦ (τ, wp, τ.computeAC wp)
 

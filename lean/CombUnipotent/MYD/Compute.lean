@@ -5,8 +5,8 @@ import CombUnipotent.MYD.PaintedChain
 # Computing the cycle from the two paintings and the selected primitive pairs
 
 Descent uses the special shapes of (3.7). We stop at the first empty painting
-as in standalone.compute_AC. A failed PBP check is distinct from a successful
-lift with no surviving terms.
+as in standalone.compute_AC. The file DescentTotal proves that all PBP
+checks succeed. Nonemptiness of the resulting cycle is a separate question.
 -/
 
 namespace PBP
@@ -122,8 +122,8 @@ theorem descentChain?_eq_some (τ base : PBP) (ts : List PBP) :
       ts.length = τ.depth ∧ ts.headD base = τ ∧ IsDescentChain base ts :=
   descendN_spec _ _ _ _ rfl
 
-/-- Compute the cycle of the extended PBP. An invalid intermediate painting
-returns none. The zero cycle is some []. -/
+/-- Compute the cycle of the extended PBP. The zero cycle is some [].
+The option is eliminated in DescentTotal without a fallback value. -/
 def computeAC (τ : PBP) (wp : PPSet) : Option ACResult :=
   τ.descentChain?.map fun (base, ts) ↦ paintedAC base.γ ts wp
 
