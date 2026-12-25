@@ -1,0 +1,178 @@
+\chapter{Realizing every induced signed diagram}
+\label{chap:realization}
+
+Fix $N=X_0$ on $V_0$ and the Witt decomposition of
+Definition~\ref{def:parabolic_block}. Put $K=\ker N$, $R_0=\operatorname{rad}K$,
+$u=\dim K$ and $k=\dim E>0$. Write $\Gamma$ for the signed diagram
+of $N$. Assume (A.6), namely $\dim R_0\le k$.
+We show that every parameter of Definition~\ref{def:signed_induction}
+occurs in this decomposition. All dimensions in this chapter are complex.
+
+\section{Equivariant choices}
+
+\begin{lemma}[Extension with a prescribed kernel]
+  \label{lem:real_extension}
+  \lean{BMSZ.Orbit.JSquare, BMSZ.Orbit.Intertwines, BMSZ.Orbit.doubleReal, BMSZ.Orbit.doubleReal_comm, BMSZ.Orbit.JSquare.projection, BMSZ.Orbit.JSquare.complement}
+  \lean{BMSZ.Orbit.JSquare.move, BMSZ.Orbit.JSquare.maximal, BMSZ.Orbit.JSquare.embedding, BMSZ.Orbit.JSquare.equiv, BMSZ.Orbit.JSquare.select, BMSZ.Orbit.JSquare.partial_projection, BMSZ.Orbit.JSquare.prescribed, BMSZ.Orbit.JSquare.onto}
+  \leanok
+  \uses{lem:models}
+  Let the conjugate linear maps on $V,W$ have common square
+  $\eta\in\{1,-1\}$. For stable subspaces $F\subset S\subset V$
+  with $\dim S-\dim F\le\dim W$, there is an intertwining linear map
+  $A\colon V\to W$ such that
+  \[
+     S\cap\ker A=F,\qquad S+\ker A=V .
+  \]
+  If equality holds in the dimension bound then $A(S)=W$.
+  Stable subspaces of every dimension up to $\dim S$ exist in $S$,
+  subject to even dimension if $\eta=-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $D(f)=f+\eta J_W f J_V$. For a projection onto a stable
+  space, $D(f)/2$ is a commuting projection. This supplies stable
+  complements. Choose an intertwiner $g$ of maximal rank. If
+  $0\ne x\in\ker g$ and $y\notin\operatorname{im}g$, take $f(x)=y$.
+  Since $D(f)-iD(if)=2f$, one of the two intertwiners takes $x$
+  outside the image. Compose it with the projection onto $\ker g$
+  and add it to $g$. The image strictly increases, a contradiction.
+  Thus the smaller space embeds in the larger. Embed a complement
+  of $F$ in $S$ into $W$, extending by zero on the remaining
+  summands. For the last assertion embed the standard real or
+  quaternionic coordinate model of the desired dimension.
+\end{proof}
+
+\begin{lemma}[Fixing (A.7)]
+  \label{lem:fixed_L0}
+  \lean{BMSZ.Orbit.Slice, BMSZ.Orbit.RealElement.slice, BMSZ.Orbit.Slice.dual, BMSZ.Orbit.Slice.retraction}
+  \lean{BMSZ.Orbit.Parabolic.WittData, BMSZ.Orbit.Parabolic.WittData.pairing, BMSZ.Orbit.Parabolic.offDiagonal, BMSZ.Orbit.Parabolic.offDiagonal_spec, BMSZ.Orbit.Parabolic.assemble}
+  \lean{BMSZ.Orbit.Parabolic.WittData.off_real, BMSZ.Orbit.Parabolic.WittData.choose_map, BMSZ.Orbit.Parabolic.WittData.images, BMSZ.Orbit.Parabolic.WittData.realize}
+  \leanok
+  \uses{lem:real_extension, def:parabolic_block}
+  Fix any stable complement $L_0$ of $\operatorname{im}N$.
+  For stable $F\subset K$ of codimension at most $k$ one can
+  choose $S\colon E'\to L_0$ commuting with $J$ so that
+  $A=-S^*$ has kernel $F$ on $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Taking perpendicular spaces gives $V_0=K\oplus L_0^\perp$.
+  Precompose the extension of Lemma~\ref{lem:real_extension}
+  with projection to $K$ along $L_0^\perp$. The equation
+  $B(v,Sw)=-D(Av,w)$ determines $S$ uniquely. Its image lies
+  in $(L_0^\perp)^\perp=L_0$. Conjugating the equation shows
+  that $S$ intertwines the real structures.
+\end{proof}
+
+\begin{lemma}[Stable regular subspaces]
+  \label{lem:stable_regular}
+  \lean{BMSZ.Orbit.Hermitian.fixed_positive, BMSZ.Orbit.Hermitian.fixed_index, BMSZ.Orbit.Hermitian.choose_definite, BMSZ.Orbit.Hermitian.choose_signature}
+  \lean{BMSZ.Orbit.JSquare.relative_complement, BMSZ.Orbit.Hermitian.reduce_rad, BMSZ.Orbit.Hermitian.paired_subspace, BMSZ.Orbit.Hermitian.choose_balanced, BMSZ.Orbit.RealElement.rad_eq}
+  \leanok
+  \uses{lem:real_extension, lem:inertia_rank, lem:primitive_type}
+  Put $Q=Q^N_0$ on $K$. On stable subspaces the radicals for $Q$
+  and $B$ agree. If $J$ preserves the sign of $Q$, every allowed
+  pair bounded by the two indices of $K$ occurs on a stable
+  nondegenerate subspace. If $J$ interchanges signs, every
+  $m\le u-\dim R_0$ occurs on a stable $F$ disjoint from $R_0$
+  with $\dim\operatorname{rad}F=m\bmod 2$, subject to even $m$
+  for $J^2=-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The radical assertion follows from $J(F)=F$ and the nonzero
+  phase of $Q$. In the sign preserving case take maximal stable
+  positive and negative spaces. In the real case a positive
+  vector $x$ gives a positive fixed vector among $x+Jx$ and
+  $i(x-Jx)$. In the quaternionic case use the definite plane
+  spanned by $x,Jx$. Maximality applied to the perpendicular
+  space gives the full index in either case. Apply
+  Lemma~\ref{lem:real_extension} to take the desired dimensions
+  inside these spaces. The two indices on the sum exhaust its
+  dimension.
+
+  If signs are interchanged, pass to a stable complement of
+  $R_0$ in $K$. For $n=\lfloor m/2\rfloor$ choose a positive
+  $n$-plane $P$. The space $P+JP$ is stable of dimension $2n$.
+  If $m$ is odd add a stable line in a complement. The two indices
+  on this space agree and are at least $n$, so its radical has
+  dimension $m-2n$.
+\end{proof}
+
+\section{The two constructions}
+
+\begin{theorem}[All parameters of (9.36) and (9.37)]
+  \label{thm:all_representatives}
+  \lean{BMSZ.Orbit.RowModel.model, BMSZ.Orbit.RowModel.type, BMSZ.Orbit.RowModel.signature, BMSZ.Orbit.RowModel.dimension, BMSZ.Orbit.SYD.Permitted.corner_size, BMSZ.Orbit.RegularForm.of_dim}
+  \lean{BMSZ.Orbit.SYD.choices_antichain, BMSZ.Orbit.Parabolic.WittBlock.read_of_indices, BMSZ.Orbit.Parabolic.WittBlock.residual_lower, BMSZ.Orbit.Parabolic.WittBlock.corner_lower}
+  \lean{BMSZ.Orbit.Parabolic.WittData.corner_exists, BMSZ.Orbit.Parabolic.WittData.dim_free, BMSZ.Orbit.Parabolic.WittData.corner_form, BMSZ.Orbit.Parabolic.WittData.large_with, BMSZ.Orbit.Parabolic.WittData.large_in}
+  \lean{BMSZ.Orbit.RealElement.choose_residual, BMSZ.Orbit.Parabolic.WittData.small_in}
+  \leanok
+  \uses{lem:stable_regular, lem:fixed_L0, thm:witt_induction, def:signed_induction}
+  For every allowed parameter $z$ there is a representative with
+  $S(E')\subset L_0$ whose signed diagram is the term for $z$.
+  If $k\ge u$, one may keep the same surjective $S$ for every $z$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Assume $k\ge u$. Take $F=0$ in Lemma~\ref{lem:fixed_L0}.
+  The space $M=\ker S$ has dimension $k-u$.
+  Realize $z$ on the coordinate model $Y$ of the dual type.
+  Its dimension is $\dim M$ except when the corner is alternating
+  and $\dim M$ is odd, in which case it is $\dim M-1$.
+  By Lemma~\ref{lem:real_extension} choose an intertwiner
+  $f\colon E'\to Y$ mapping $M$ onto $Y$ and vanishing on a
+  complement of $M$. Define $T$ by
+  \[
+     D(Tx,y)=B_Y(fx,fy).
+  \]
+  Perfection of the pairing and the real structures give a unique
+  real $T$. Its kernel equals $\ker f$. The restriction to $M$ is
+  regular, including in the exceptional case. A section of $f|_M$
+  lifts $Y$ to $\ker X^2$ via $w\mapsto(0,0,w)$. There the primitive
+  form $Q^X_1$ pulls back to $H_Y$ since $d_Y=-d$.
+  Both length-two indices are at least the entries of $z$.
+
+  Assume $k<u$. Use Lemma~\ref{lem:stable_regular} with $m=u-k$
+  to choose $F\subset K$ disjoint from $R_0$. In the free case take
+  indices $z$ and in the balanced case take the regular space
+  furnished by the lemma. Lemma~\ref{lem:fixed_L0} now gives
+  $A(K)=E$. Set $T=0$. The inclusion $v\mapsto(0,v,0)$ sends
+  $F$ into $\ker X$ and preserves the length-one form, giving
+  both required lower bounds in the free case.
+
+  In either construction Theorem~\ref{thm:witt_induction} gives
+  some allowed parameter. In the free case its entries have
+  prescribed sum, so both bounds are equalities. In the balanced
+  case the parameter set is a singleton.
+\end{proof}
+
+\begin{theorem}[Matrix calculation in Proposition 9.5]
+  \label{thm:matrix_cycle}
+  \lean{BMSZ.Orbit.Parabolic.RealizesIn, BMSZ.Orbit.Parabolic.RealizesIn.mem, BMSZ.Orbit.Parabolic.MatrixCycle, BMSZ.Orbit.Parabolic.WittData.permitted}
+  \lean{BMSZ.Orbit.Parabolic.WittData.support_iff, BMSZ.Orbit.Parabolic.WittData.independent, BMSZ.Orbit.Parabolic.WittData.matrix_cycle, BMSZ.Orbit.Parabolic.WittData.eq_938}
+  \leanok
+  \uses{thm:all_representatives, thm:witt_induction, thm:induction_cycle, thm:parabolic_index}
+  The unique integral cycle supported exactly on the signed diagrams
+  of the representatives with $S(E')\subset L_0$, and having
+  coefficient $[Z_G(X):Z_P(X)]$ at the diagram of each $X$,
+  is $\operatorname{Ind}_k[\Gamma]$ of Section 9.6.
+  It is independent of $L_0$. For a source cycle $\sum c_i[\Gamma_i]$
+  the sum of these matrix cycles weighted by $c_i$ is
+  $\operatorname{Ind}_k(\sum c_i[\Gamma_i])$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Condition (A.6) is the second column bound. Stability of $E$
+  gives even $k$ in quaternionic type. Theorems~\ref{thm:witt_induction}
+  and~\ref{thm:all_representatives} give the two inclusions on support
+  for every $L_0$. The actual index equals the coefficient for every
+  representative. This determines the cycle pointwise. Expand the
+  linear map on the finite support of the source cycle.
+\end{proof}
+
+For (9.38), identifying the representative locus with the induced
+orbits uses the geometry of Appendix A. The wavefront sum is the
+input of Theorem A.3. The comparison with weak associated cycles
+uses Schmid--Vilonen and the Kostant--Sekiguchi correspondence.
+The theorem above computes the terms of that sum.

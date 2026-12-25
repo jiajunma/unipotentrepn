@@ -20,6 +20,12 @@ derives the Jordan ranks and real centralizer indices of the representatives
 in Appendix A. The [primitive forms](https://jiajunma.github.io/unipotentrepn/reader.html#chap:primitive)
 read the signed diagrams from the matrices and give the same signatures
 as the standard strings in (9.6).
+The [converse construction](https://jiajunma.github.io/unipotentrepn/reader.html#thm:all_representatives)
+realizes every signed summand for any fixed complement in (A.7).
+The [matrix cycle](https://jiajunma.github.io/unipotentrepn/reader.html#thm:matrix_cycle)
+has exactly this support with coefficients given by the actual
+centralizer indices. Open orbit geometry and the wavefront comparison
+are external inputs for Proposition 9.5.
 For an arbitrary dual orbit, the
 [mixed-parity calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:levi)
 computes both sides of the partition identity in counting (2.11).
