@@ -64,3 +64,4 @@ import CombUnipotent.MYD.DescentSignature
 import CombUnipotent.MYD.CMImage
 import CombUnipotent.MYD.DException
 import CombUnipotent.MYD.BDInverse
+import CombUnipotent.CountingProof.OrthogonalSignatures
