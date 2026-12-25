@@ -70,3 +70,4 @@ import CombUnipotent.MYD.Singleton
 import CombUnipotent.MYD.BDQuasiInjection
 import CombUnipotent.MYD.BDQuasiImage
 import CombUnipotent.MYD.CMQuasi
+import CombUnipotent.MYD.FixedForm
