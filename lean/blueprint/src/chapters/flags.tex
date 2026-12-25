@@ -1,0 +1,158 @@
+\chapter{Real isotropic subspaces and induction in the original space}
+\label{chap:flags}
+
+Fix a classical space $(V,B,J,L)$ as in
+Definition~\ref{def:classicalSpace}. All dimensions are complex.
+This chapter derives the Witt coordinates of Appendix A in the given
+space. It also proves the dimension test used in [BMSZb, (2.12)].
+
+\section{The Cartan opposite}
+
+\begin{lemma}[Canonical complement]
+  \label{lem:cartan_opposite}
+  \lean{BMSZ.Orbit.Adapted, BMSZ.Orbit.Adapted.space, BMSZ.Orbit.Adapted.perp, BMSZ.Orbit.Adapted.compl}
+  \lean{BMSZ.Orbit.Isotropic, BMSZ.Orbit.Isotropic.partner, BMSZ.Orbit.Isotropic.disjoint, BMSZ.Orbit.Isotropic.plane, BMSZ.Orbit.Isotropic.adapted, BMSZ.Orbit.Isotropic.dimension}
+  \leanok
+  \uses{lem:formSign}
+  Let $X\subset V$ be $J$-stable and totally isotropic. Put
+  $X'=LX$ and $V_g=(X+X')^\perp$. Then
+  \[
+       V=X\oplus V_g\oplus X'.
+  \]
+  The space $X'$ is $J$-stable and totally isotropic. Both $J$ and
+  $L$ restrict to $V_g$ and define a classical space there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The isometry $L$ commutes with $J$. If $Lx\in X$ for $x\in X$
+  then $B(Lx,Jx)=0$, hence $x=0$. The sum $X+X'$ is stable under
+  both operators, so its restriction is nondegenerate by positivity.
+  Its orthogonal complement is stable by the identities for $B$.
+\end{proof}
+
+\begin{proposition}[The residual form]
+  \label{prop:residual_signature}
+  \lean{BMSZ.Orbit.signatureForm, BMSZ.Orbit.signature_apply, BMSZ.Orbit.Adapted.index, BMSZ.Orbit.Isotropic.rad, BMSZ.Orbit.Isotropic.signature, BMSZ.Orbit.Isotropic.bounds}
+  \leanok
+  \uses{lem:cartan_opposite, lem:inertia_orthogonal}
+  If the ordered signature is $(p,q)$ and $k=\dim X$, then
+  \[
+       (p,q)=\operatorname{sig}(V_g)+(k,k).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the inertia identity to $H(x,y)=aB(x,Jy)$ with
+  $X$ and $V_g$ as orthogonal subspaces. The radical of $X$ is
+  $X$ itself. The radicals of $V$ and $V_g$ vanish. The dimension
+  difference between $V$ and $V_g$ is $2k$.
+\end{proof}
+
+\section{Which dimensions occur?}
+
+\begin{lemma}[The first line]
+  \label{lem:isotropic_step}
+  \lean{BMSZ.ClassicalSpace.metric, BMSZ.ClassicalSpace.h_J, BMSZ.ClassicalSpace.stable_grade, BMSZ.Orbit.Hermitian.Positive.fixed, BMSZ.Orbit.Hermitian.Positive.pair}
+  \lean{BMSZ.Orbit.Isotropic.from_grades, BMSZ.Orbit.Isotropic.real_vector, BMSZ.Orbit.Isotropic.real_line, BMSZ.Orbit.Isotropic.quaternionic_vector, BMSZ.Orbit.Isotropic.quaternionic_line}
+  \leanok
+  \uses{lem:formSign}
+  Put $r=1$ for $J^2=1$ and $r=2$ for $J^2=-1$.
+  If $p,q\ge r$, there is a $J$-stable totally isotropic subspace
+  of dimension $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the positive metric $h$. For unit vectors $u\in V_+$,
+  $w\in V_-$ the vector $x=u+w$ is nonzero and $B(x,Jx)=0$.
+  For $J^2=1$ choose both vectors fixed by $J$ when $d=1$,
+  and take $w=Ju$ when $d=-1$. Then $x$ is fixed.
+  For $J^2=-1$ take the span of $x,Jx$. In $C^*$ the form $B$
+  is alternating. In $D^*$ take orthogonal unit vectors $u,v$
+  in $V_+$ and put $w=Jv$. Each grade is totally isotropic for
+  $B$ and $B(u,Jv)=0$, so $B(x,x)=0$ as well.
+\end{proof}
+
+\begin{theorem}[Real Witt index and Counting Proposition 2.19(b)]
+  \label{thm:real_flags}
+  \lean{BMSZ.Orbit.Isotropic.even, BMSZ.Orbit.Isotropic.extend, BMSZ.Orbit.Isotropic.increment, BMSZ.Orbit.Isotropic.extend_to, BMSZ.Orbit.Isotropic.exists_iff, BMSZ.Orbit.Isotropic.greatest}
+  \lean{BMSZ.Counting.fits_iff_isotropic, BMSZ.Counting.middle_signature, BMSZ.Counting.middle_form, BMSZ.Counting.prop_2_19_flags, BMSZ.Counting.balanced_axis}
+  \leanok
+  \uses{lem:isotropic_step, prop:residual_signature, prop:residual_form}
+  A real isotropic subspace of dimension $k$ exists exactly when
+  $k\le p,q$ and $J^2=-1$ implies $2\mid k$. Any smaller such
+  subspace can be retained. At $k=n_b$ the divisibility condition
+  follows from the dual partition. The residual space has the real
+  form of (2.13).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Necessity follows from Proposition~\ref{prop:residual_signature}
+  and evenness of quaternionic dimensions. In the residual space
+  apply Lemma~\ref{lem:isotropic_step} repeatedly. In $C,M,D^*$
+  the two signature entries agree, so the rank test follows from
+  the dimension identity. For a nonempty very even diagram in
+  $D^*$ the choice of orientation is a separate condition.
+\end{proof}
+
+\section{The actual stabilizer}
+
+\begin{proposition}[Witt coordinates for (A.2)]
+  \label{prop:witt_coordinates}
+  \lean{BMSZ.ClassicalSpace.Preserves, BMSZ.ClassicalSpace.rebase, BMSZ.ClassicalSpace.rebase_preserves, BMSZ.ClassicalSpace.rebase_L}
+  \lean{BMSZ.Orbit.Isotropic.coordinates, BMSZ.Orbit.Isotropic.axis_eq, BMSZ.Orbit.Isotropic.bilinear, BMSZ.Orbit.Isotropic.wittData, BMSZ.Orbit.Isotropic.witt_signature}
+  \leanok
+  \uses{lem:cartan_opposite}
+  Addition on $X\times V_g\times X'$ is a linear isomorphism
+  that identifies the first axis with $X$. The form in these
+  coordinates is
+  \[
+    B(x,y)=B(x_1,y_3)+B_g(x_2,y_2)+\epsilon B(y_1,x_3).
+  \]
+  The operator $J$ acts componentwise.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Expand the pairing and use the two isotropy conditions and
+  orthogonality of $V_g$. The action of $J$ follows from stability
+  of the three summands.
+\end{proof}
+
+\begin{lemma}[Transport]
+  \label{lem:transport_index}
+  \lean{BMSZ.Orbit.Conjugate, BMSZ.Orbit.Conjugate.realElement, BMSZ.Orbit.Conjugate.primitive_eq, BMSZ.Orbit.Conjugate.pair, BMSZ.Orbit.Conjugate.read}
+  \lean{BMSZ.Orbit.autEquiv, BMSZ.Orbit.aut_fix, BMSZ.Orbit.Conjugate.centralizer, BMSZ.Orbit.Conjugate.index}
+  \leanok
+  \uses{thm:primitive_diagram}
+  A linear isometry commuting with the real structures preserves
+  the signed diagram of a real nilpotent element and the index
+  of the stabilizer of a subspace in its real centralizer.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport each kernel and its primitive form by the isometry.
+  The two inequalities on the indices follow by using the isometry
+  and its inverse. Conjugation carries the full centralizer and the
+  stabilizer to their counterparts, hence preserves relative index.
+\end{proof}
+
+\begin{theorem}[Induction at a given isotropic subspace]
+  \label{thm:ambient_induction}
+  \lean{BMSZ.Orbit.Isotropic.Presents, BMSZ.Orbit.Isotropic.Presents.kills, BMSZ.Orbit.Isotropic.Presents.nilpotent, BMSZ.Orbit.Isotropic.realizes_iff}
+  \lean{BMSZ.Orbit.Isotropic.AmbientCycle, BMSZ.Orbit.Isotropic.ambient_iff, BMSZ.Orbit.Isotropic.ambient_induction}
+  \leanok
+  \uses{prop:witt_coordinates, lem:transport_index, thm:matrix_cycle}
+  Let $k=\dim X>0$. Let $N$ be real nilpotent on $V_g$ and
+  $\dim\operatorname{rad}(\ker N)\le k$. A complement as in
+  (A.7) exists. The cycle on the representative locus of Appendix A
+  in $\operatorname{End}(V)$, with weight
+  $[Z_G(Y):Z_G(Y)\cap\operatorname{Stab}(X)]$, equals the result
+  of the signed induction formula on the diagram of $N$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Proposition~\ref{prop:witt_coordinates} and transport the
+  representatives in both directions. If $N^l=0$ then $Y^{l+2}=0$
+  and $Y$ kills $X$. Apply Lemma~\ref{lem:transport_index} and
+  Theorem~\ref{thm:matrix_cycle} to identify the support and each
+  coefficient.
+\end{proof}

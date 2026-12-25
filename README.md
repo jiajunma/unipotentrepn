@@ -80,6 +80,12 @@ derives the full count from the connected one. Its hypotheses specify
 the use of Howe correspondence, the associated cycle of the theta lift
 and Clifford theory.
 
+The [real Witt index](https://jiajunma.github.io/unipotentrepn/reader.html#thm:real_flags)
+determines the allowed dimensions of isotropic flags on an arbitrary
+classical space. The [ambient induction theorem](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ambient_induction)
+uses the actual real centralizer and the given isotropic subspace
+in the original group.
+
 ### Painting and associated cycles
 
 For a dual partition, use
