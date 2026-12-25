@@ -1,0 +1,186 @@
+\chapter{Real orbits and induction on conjugacy classes}
+\label{chap:real_orbits}
+
+Let $G$ be the full group preserving $B$ and commuting with $J$.
+In the real orthogonal case this gives $\mathrm O(p,q)$.
+The Cartan operator helps construct isometries. We impose no
+condition of commuting with $L$ on an element of $G$.
+
+\section{Recovering the multiplicity spaces}
+
+\begin{lemma}[Compatible grading]
+  \label{lem:polar_grading}
+  \lean{BMSZ.Orbit.Hermitian.Represents, BMSZ.Orbit.Hermitian.represent, BMSZ.Orbit.Hermitian.Represents.symmetric, BMSZ.Orbit.Hermitian.Represents.injective, BMSZ.Orbit.Hermitian.Represents.commute}
+  \lean{BMSZ.Orbit.SpectralSign.op, BMSZ.Orbit.SpectralSign.coordinate, BMSZ.Orbit.SpectralSign.eigen, BMSZ.Orbit.SpectralSign.involutive, BMSZ.Orbit.SpectralSign.unitary, BMSZ.Orbit.SpectralSign.positive, BMSZ.Orbit.SpectralSign.conjugation}
+  \lean{BMSZ.Orbit.Hermitian.Grading, BMSZ.Orbit.Hermitian.grading_exists, BMSZ.Orbit.Hermitian.Grading.L, BMSZ.Orbit.Hermitian.Grading.sq, BMSZ.Orbit.Hermitian.Grading.commute, BMSZ.Orbit.Hermitian.Grading.isometry_B, BMSZ.Orbit.Hermitian.Grading.positive_B}
+  \leanok
+  Let $Q$ be a nonsingular Hermitian form, linear in its first
+  argument. Suppose that $J$ is antiunitary for an auxiliary positive
+  metric $h$ and that
+  $Q(Jx,Jy)=\delta\overline{Q(x,y)}$ with $\delta=\pm1$.
+  There is an involution $S$ preserving $Q$, satisfying
+  $SJ=\delta JS$ and making $Q(Sx,x)>0$ for nonzero $x$.
+  When $Q(x,y)=\phi(\delta)B(x,Jy)$,
+  write $L=\phi(\delta)S$ with $\phi(1)=1$, $\phi(-1)=i$.
+  Then $L^2=\delta$, $LJ=JL$ and $L$ preserves $B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $Q(x,y)=h(Ax,y)$. The invertible self-adjoint operator
+  $A$ satisfies $AJ=\delta JA$. In an orthonormal eigenbasis
+  take $S$ to be multiplication by the signs of the eigenvalues.
+  This prescription holds on each entire eigenspace, so it is
+  compatible with $J$. The new positive form has the absolute
+  eigenvalues of $A$ on its diagonal. Finally
+  $\overline{\phi(\delta)}=\delta\phi(\delta)$ gives the
+  commutation formula for $L$. Use the surjectivity of $J$
+  and the invariance of $Q$ to recover invariance of $B$.
+\end{proof}
+
+\begin{proposition}[The primitive space]
+  \label{prop:real_head}
+  \lean{BMSZ.Orbit.Jordan.primitive_rad, BMSZ.Orbit.RealElement.stable_rad, BMSZ.Orbit.Hermitian.reduce_rad, BMSZ.Orbit.Jordan.RealHead, BMSZ.Orbit.Jordan.real_head, BMSZ.Orbit.Jordan.RealHead.indices}
+  \lean{BMSZ.Orbit.Jordan.RealHead.pairing, BMSZ.Orbit.Jordan.RealHead.swap, BMSZ.Orbit.Jordan.RealHead.normalization, BMSZ.Orbit.Jordan.RealHead.polar, BMSZ.Orbit.Jordan.RealHead.space, BMSZ.Orbit.Jordan.RealHead.signature}
+  \leanok
+  \uses{lem:jordan_match, lem:polar_grading, thm:primitive_diagram, lem:real_extension}
+  In the notation of Lemma~\ref{lem:jordan_match} choose $H_n$
+  stable under $J$. The bilinear form on $H_n$ given by
+  \[
+     B_n(x,y)=(-1)^{\lfloor n/2\rfloor}B(T^n x,y)
+  \]
+  and the restriction of $J$ admit a Cartan operator. The signs
+  are $\epsilon(-1)^n,d(-1)^n$, and the signature is the pair
+  of primitive indices at degree $n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The radical of the degree $n$ primitive form on $K_{n+1}$ is
+  precisely $D_n$. It is $J$-stable. Choose a stable complement
+  as in Lemma~\ref{lem:real_extension}. The two indices of the
+  restriction cannot increase. Their sum is unchanged by
+  nondegeneracy on the complement, so both are unchanged.
+  The primitive form on this complement is
+  $\phi(d(-1)^n)B_n(x,Jy)$. Apply Lemma~\ref{lem:polar_grading}
+  with the restricted ambient positive metric.
+\end{proof}
+
+\section{Lifting an isometry}
+
+\begin{lemma}[A bound for the kernel on the primitive quotients]
+  \label{lem:primitive_kernel}
+  \lean{BMSZ.Orbit.Jordan.stable_kernel, BMSZ.Orbit.Jordan.stable_lower, BMSZ.Orbit.Jordan.filtration, BMSZ.Orbit.Jordan.range_after, BMSZ.Orbit.Jordan.nilpotent_kernel}
+  \leanok
+  \uses{lem:jordan_match}
+  Suppose $T^m=0$, $NT=TN$ and $N$ acts by zero on every
+  $K_{n+1}/D_n$. Then $N^{m^2}=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The assumption gives $N K_{n+1}\subset K_n+\operatorname{im}T$.
+  Iteration gives $N^m V\subset \operatorname{im}T$. Commutation
+  now gives $N^{mi} V\subset \operatorname{im}T^i$. Take $i=m$.
+\end{proof}
+
+\begin{theorem}[Classification under the full real group]
+  \label{thm:real_nilpotent}
+  \lean{BMSZ.Orbit.Jordan.RealMatch, BMSZ.Orbit.Jordan.match_of_pairs, BMSZ.Orbit.Jordan.RealMatch.real, BMSZ.Orbit.Jordan.RealMatch.primitive}
+  \lean{BMSZ.Orbit.Jordan.RealHead.in_lower, BMSZ.Orbit.Jordan.RealMatch.lower_ratio, BMSZ.Orbit.Jordan.RealMatch.unipotent, BMSZ.Orbit.Jordan.ratio_real, BMSZ.Orbit.Jordan.RealMatch.isometry}
+  \lean{BMSZ.Orbit.Conjugate.pair, BMSZ.Orbit.real_nilpotent_iff, BMSZ.Orbit.real_orbit_iff}
+  \leanok
+  \uses{prop:real_head, lem:primitive_kernel, thm:cartan_classification, lem:commuting_root, thm:nilpotent_isometry}
+  Two real skew nilpotents on classical spaces with equal signs
+  $\epsilon,d$ are intertwined by an isometry preserving $J$
+  if and only if all their primitive indices agree. On a single
+  space this identifies conjugacy under $G$ with equality of the
+  signed points of Section 9.6, independently of trailing zeroes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An intertwining isometry preserves the primitive forms.
+  Conversely match the spaces of Proposition~\ref{prop:real_head}
+  by Theorem~\ref{thm:cartan_classification}. The similarity $f$
+  of Lemma~\ref{lem:jordan_match} intertwines $J$ on the generators
+  and therefore everywhere. Define $A$ by $B(Ax,y)=B'(fx,fy)$.
+  It commutes with $T,J$. For $x,y\in H_n$ one has
+  $B(T^n(A-1)x,y)=0$ by the matching of the primitive pairings.
+  Since $H_n$ is stable under $J$ and $D_n$ is the radical, this
+  means $(A-1)x\in D_n$. Apply Lemma~\ref{lem:primitive_kernel}
+  to $A-1$. Now $A$ has a square root $R$ polynomial in $A$
+  with real coefficients. The adjusted similarity $fR^{-1}$
+  still intertwines $J$ and preserves $B$.
+\end{proof}
+
+\begin{corollary}[The quotient at fixed shape]
+  \label{cor:real_classes}
+  \lean{BMSZ.Orbit.RealMatrices, BMSZ.Orbit.RealMatrices.Same, BMSZ.Orbit.RealMatrices.classes, BMSZ.Orbit.RealClasses, BMSZ.Orbit.SignedAt}
+  \lean{BMSZ.Orbit.RealClasses.ofMatrix, BMSZ.Orbit.RealClasses.ofMatrix_eq, BMSZ.Orbit.RealClasses.label, BMSZ.Orbit.RealClasses.range, BMSZ.Orbit.RealClasses.classification, BMSZ.Orbit.RealClasses.classification_label}
+  \leanok
+  \uses{thm:signed_exists, thm:real_nilpotent}
+  For any column list the quotient of real matrices of that
+  complex shape by $G$ is in bijection with the typed signed points
+  of the given shape and signature. Both sets may be empty.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the list length as nilpotence cutoff. The classification
+  gives a well-defined injection from the quotient. The existence
+  theorem constructs a preimage for each point.
+\end{proof}
+
+\begin{corollary}[Quaternionic counts on matrices]
+  \label{cor:qmatrix}
+  \lean{Quaternionic.Corresponds.signsAt, Quaternionic.Corresponds.orbits, Quaternionic.Corresponds.orbit_label, Quaternionic.real_class_C, Quaternionic.real_class_D, Quaternionic.special_iff}
+  \leanok
+  \uses{cor:real_classes, cor:qreal, lem:quaternionic_det}
+  For $C^*,D^*$ and a good-parity dual input, the original extended
+  paintings at a fixed real form parametrize the real matrix classes
+  of the BV shape. In particular the coefficient formula for $C^*$
+  and the product for $D^*$ count these finite quotients.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Compose the painting bijection with the inverse of
+  Corollary~\ref{cor:real_classes}. Every real isometry in these
+  types has complex determinant one, so the determinant restriction
+  gives the same relation.
+\end{proof}
+
+\section{Induction on the quotient}
+
+\begin{theorem}[The matrix rule determines the full map]
+  \label{thm:orbit_map}
+  \lean{BMSZ.Orbit.OrbitCycle, BMSZ.Orbit.RealElement.read_shape, BMSZ.Orbit.RealClasses.encode, BMSZ.Orbit.RealClasses.decode, BMSZ.Orbit.RealClasses.encode_over, BMSZ.Orbit.RealClasses.encode_decode}
+  \lean{BMSZ.Orbit.Isotropic.orbitMap, BMSZ.Orbit.Isotropic.encode_map, BMSZ.Orbit.Isotropic.orbitMap_injective, BMSZ.Orbit.Isotropic.encoded_basis, BMSZ.Orbit.Isotropic.Presents.columns}
+  \lean{BMSZ.Orbit.Isotropic.InducedCycle, BMSZ.Orbit.Isotropic.InducedCycle.unique, BMSZ.Orbit.Isotropic.AmbientCycle.classes, BMSZ.Orbit.Isotropic.induced_iff, BMSZ.Orbit.Isotropic.orbit_eq_938}
+  \lean{BMSZ.Orbit.Isotropic.MatrixRule, BMSZ.Orbit.Isotropic.matrixRule_iff, BMSZ.Orbit.Isotropic.induction_unique, BMSZ.Orbit.Isotropic.induction_formula}
+  \leanok
+  \uses{cor:real_classes, thm:induction_cycle, thm:ambient_induction}
+  Fix a real isotropic subspace $P$ of dimension $k>0$, and the
+  source partition $c$ on the residual space, with $c_2\le k$.
+  Between the free abelian groups on the real orbits of $c$ and of
+  its induced shape there is a unique linear map with the following
+  property. For every source representative and every slice in (A.7)
+  the support of its image consists of the classes admitting the
+  representatives of (A.4) with the Appendix A conditions. A
+  representative $Y$ contributes coefficient
+  \[
+     [G_Y:G_Y\cap\operatorname{Stab}_G(P)] .
+  \]
+  This map is injective. In the signed basis it is exactly the
+  algorithm of Section 9.6, including the linear extension in (9.38).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Encode matrix classes by their signed points. The algorithm
+  preserves the target shape and signature, so decoding the output
+  to matrix classes loses no coefficient. Theorem~\ref{thm:ambient_induction}
+  gives precisely the asserted support and weight for basis elements.
+  Any other map with the same property agrees on each generator.
+  Every generator has a representative and a stable slice, giving
+  uniqueness on the free abelian group. Apply nonvanishing of signed
+  induction to a difference to get injectivity.
+\end{proof}
+
+The geometric identification of the Appendix A locus with open
+orbits and the induction theorem for wavefront cycles are the
+additional inputs in passing to Proposition 9.5.

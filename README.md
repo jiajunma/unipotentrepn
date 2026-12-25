@@ -97,6 +97,12 @@ is realized on the specified real form. The
 uses the ranks of powers. For a very even matrix the
 [canonical isotropic subspace](https://jiajunma.github.io/unipotentrepn/reader.html#thm:two_orbits)
 determines the special orbit and the inducing parabolic class in Counting (2.11).
+The [real orbit classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:real_nilpotent)
+identifies the matrix quotient by the full real isometry group with
+the signed diagrams. It gives the
+[quaternionic orbit counts](https://jiajunma.github.io/unipotentrepn/reader.html#cor:qmatrix)
+and the [unique integral induction map](https://jiajunma.github.io/unipotentrepn/reader.html#thm:orbit_map)
+on conjugacy classes satisfying the Appendix A matrix rule.
 
 ### Painting and associated cycles
 
