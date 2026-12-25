@@ -5,6 +5,8 @@
 原 PDF 保留印刷公式。下表区分修正说明使用的编号和仓库的旧编号。
 [蓝图 PDF](../docs/blueprint.pdf) 与 [可按标签阅读的蓝图](https://jiajunma.github.io/unipotentrepn/reader.html)
 使用相同的 TeX 源文件。
+积分估计的修订单列为[一页勘误](BMSZ_integral_correction.pdf)（[TeX](BMSZ_integral_correction.tex)）。
+它以 v7 编号为准，并注明 v6 中变动的编号。
 
 | 位置 | 保留的约定 | 改动 |
 |---|---|---|

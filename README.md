@@ -4,11 +4,13 @@
 
 [Read the tagged blueprint](https://jiajunma.github.io/unipotentrepn/reader.html) ·
 [Download the blueprint](docs/blueprint.pdf) ·
-[Paper corrections and conventions](papers/BMSZ_combinatorial_corrections.md) ·
+[Integral correction](papers/BMSZ_integral_correction.pdf) ·
+[Signs and combinatorial corrections](papers/BMSZ_combinatorial_corrections.md) ·
 [Proof scope](lean/blueprint/src/chapters/status.tex)
 
 The [Lean entry point](lean/CombUnipotent.lean) imports the classical spaces,
-counting and associated-cycle algorithms. For a dual partition, use
+counting and associated-cycle algorithms, and the [integral estimates](lean/CombUnipotent/Analysis).
+For a dual partition, use
 `DualPart.family` for the selected shapes and `DualPart.computeAll` for the
 extended paintings and their cycles. An unsuccessful descent returns `none`.
 A successfully computed zero cycle returns `some []`.
