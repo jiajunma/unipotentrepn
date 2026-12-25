@@ -5,14 +5,17 @@
 原 PDF 保留印刷公式。下表区分修正说明使用的编号和仓库的旧编号。
 [蓝图 PDF](../docs/blueprint.pdf) 与 [可按标签阅读的蓝图](https://jiajunma.github.io/unipotentrepn/reader.html)
 使用相同的 TeX 源文件。
-积分估计的修订单列为[一页勘误](BMSZ_integral_correction.pdf)（[TeX](BMSZ_integral_correction.tex)）。
-它以 v7 编号为准，并注明 v6 中变动的编号。
+可直接阅读[两页勘误](BMSZ_correction.pdf)（[TeX](BMSZ_correction.tex)），使用
+[Construction v7](https://arxiv.org/html/1712.05552v7) 的编号。第二页也可单独下载为
+[积分勘误](BMSZ_integral_correction.pdf)（[正文 TeX](BMSZ_estimates.tex)）。
 
 | 位置 | 保留的约定 | 改动 |
 |---|---|---|
 | Construction §4.1–4.3，v6 (4.9)–(4.12)，修正说明 (4.10)–(4.13) | 单个空间的 $J,L$，双线性伴随，$J_W,L_W$，中心特征 $e^{it}$ | Hom 上的形式乘 $d$，湮灭空间取 $-i$ |
 | Construction §9.5，v6 (9.30)，修正说明 (9.32) | 增广、截断和分裂条件 | 仅 $B\to M$ 的指数改为 $(p'-q'+1)/2$ |
-| Construction §11.2，引理 11.3 末项 | 末格 $x_\tau$ 和尾签名定义 | $q_t=0$ 的等价条件是尾列全部为 $r$ |
+| Construction §9.6，v7 (9.35) 后 | (9.36)、(9.37) 的实型分组 | 仅在复轨道的两张三列表内互换 $C^*,D^*$ |
+| Construction §9.6，v7 (9.37) 最后一行 | 系数 2、截断下标和 $(1,1)$ | 最后一对中的两个数改成 $(-1-\delta_0)/2$ |
+| Construction §11.2，引理 11.3 末项，仅 v6 | 末格 $x_\tau$ 和尾签名定义 | $q_t=0$ 的等价条件是尾列全部为 $r$，v7 已修正 |
 | Construction §11.3，(11.10) | (11.11)–(11.14) 的运算次序 | B 型删去额外的 $+1$，与 D 型同为 $(p_t-q_t)/2$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
 
@@ -86,7 +89,30 @@ $c_1(\check{\mathcal O})$ 和 $c_1(\check{\mathcal O})-1$。
 证明次数约束，验证这些输入的全系数，并证明在 $(1,1)$ 处还原原数值递推。
 一般 B、D 的逐系数等式仍须证明。次数条件本身只决定公因子。
 
-## 4. 实现与证明边界
+## 4. 轨道诱导
+
+按 [Construction §9.6](https://arxiv.org/html/1712.05552v7#S9.SS6)，
+$\kappa\ge c_2(\mathcal O')$。给前 $\kappa$ 行各加两格后，按复李代数的奇偶条件取
+支配序最大的分拆。因此正交一支是 $B,D,D^*$，辛一支是 $C,\widetilde C,C^*$。
+例如 $C^*$ 的复轨道行长为 $[2]$，取 $\kappa=2$，直接得到 $[4,2]$，已满足辛条件。
+原分组给出 $[4,1,1]$。这个输入没有 $C^*$ 带符号图。凡有四元数型带符号图时
+$c_1(\mathcal O')$ 与 $\kappa$ 都是偶数，两种分组给相同的列长。
+
+在 (9.37) 的 $\delta_0<0$ 奇数分支，置 $t=(1-\delta_0)/2$。
+截断仍删去 $(t,t)$。由 $c_2-c_3=2$ 及 $c_1-c_2=2(t-1)$，增补量依次为
+$(1,1)$、$(t-1,t-1)$，重数 2 取自附录 A.7(b)。例如 $C$ 型零轨道
+$[1,1]$ 取 $\kappa=1$，原式给签名 $(3,3)$，修正后为 $(2,2)$。
+v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ 倍 $(1,1)$ 项。
+§10.1 的 good descent 在 (9.37) 的类型中总有 $\kappa\ge c_1(\mathcal O')$，
+所以主归纳不经过这条分支。
+
+[复轨道计算](../lean/CombUnipotent/Orbit/Induction.lean)证明了支配序刻画，
+[引理 10.3](../lean/CombUnipotent/Orbit/Doubling.lean)证明下降回原图。
+[带符号图](../lean/CombUnipotent/Orbit/SignedInduction.lean)和
+[整数线性延拓](../lean/CombUnipotent/Orbit/InductionCycle.lean)验证目标轨道、
+签名和每项系数。几何上的诱导定理及附录 A 的中心化子指数是这项计算的输入。
+
+## 5. 实现与证明边界
 
 [standalone.py](../standalone.py) 保留原实现供只读对照。其 theta_lift_ils 的
 B 到 M 三处分支仍使用旧指数，compute_tail_signature 返回原始列和。
@@ -99,7 +125,7 @@ compute_AC 使用特殊形状上的涂色，选择集另行下降。Counting 中
 全局证明进度见 [蓝图末章](../lean/blueprint/src/chapters/status.tex)。
 特别地，完整双射仍需将一般轨道上的非消失、恢复参数和目标基数连接起来。
 
-## 5. 对主定理的影响
+## 6. 对主定理的影响
 
 Counting 的定理 2.27 对每个固定实群 $G$ 计数，因此仅检查
 $x=y=1$ 还不够。§8.4 通过推论 8.7 和命题 10.1、10.2 使用的是固定签名下

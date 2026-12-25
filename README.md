@@ -4,6 +4,7 @@
 
 [Read the tagged blueprint](https://jiajunma.github.io/unipotentrepn/reader.html) ·
 [Download the blueprint](docs/blueprint.pdf) ·
+[Two-page correction](papers/BMSZ_correction.pdf) ·
 [Integral correction](papers/BMSZ_integral_correction.pdf) ·
 [Signs and combinatorial corrections](papers/BMSZ_combinatorial_corrections.md) ·
 [Proof scope](lean/blueprint/src/chapters/status.tex)
