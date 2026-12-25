@@ -182,3 +182,4 @@ import CombUnipotent.Orbit.Orientation
 import CombUnipotent.Orbit.OrientationFrame
 import CombUnipotent.Orbit.PairedOrder
 import CombUnipotent.Orbit.QuaternionicFrame
+import CombUnipotent.Orbit.Compatible
