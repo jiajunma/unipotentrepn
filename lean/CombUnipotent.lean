@@ -206,3 +206,4 @@ import CombUnipotent.Orbit.AdjustForm
 import CombUnipotent.Orbit.NilpotentOrbit
 import CombUnipotent.Orbit.VeryEvenInduction
 import CombUnipotent.CountingProof.VeryEven
+import CombUnipotent.Orbit.StringSpace
