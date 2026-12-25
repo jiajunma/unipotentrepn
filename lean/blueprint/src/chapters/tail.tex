@@ -1,179 +1,310 @@
-\chapter{Tail PBP, Prop 11.3--11.4}
+\chapter{First columns and the tail in Section 11.2}
 \label{chap:tail}
 
-Reference: [BMSZb] Section~10.5 (tail definition); [BMSZ] Prop~11.3, 11.4;
-internal blueprint \texttt{tail\_definition.md}, \texttt{lemma\_11\_5\_PBP\_identity.md}.
+Write $a=c_1(\iota)$ and $b=c_1(\jmath)$ for the heights of the first
+columns of the two painted diagrams $P,Q$. In Lean the first column has
+index $0$ and its rows start at $0$. We use the same indexing for $P(i,j)$
+and $Q(i,j)$ below. We reserve $c_i(\mathcal O)$ for column lengths of
+the orbit diagram.
 
-\section{The tail PBP}
+\section{First-column data in Lean}
 
-\begin{definition}[Tail length $k$]
+\begin{definition}[Lengths of the excess columns]
   \label{def:tailLen}
   \lean{PBP.tailLen_D, PBP.tailLen_B}
   \leanok
   \uses{def:PBP}
-  For $\tau \in \PBP_D$ with $\mathcal{P}$ col~0 longer than $\mathcal{Q}$ col~0, the
-  \emph{tail length} is
-  \[ k := \tau.\mathcal{P}.\mathrm{colLen}(0) - \tau.\mathcal{Q}.\mathrm{colLen}(0). \]
-  Equivalently $k = (\mathbf{r}_1(\check{\mathcal{O}}) - \mathbf{r}_2(\check{\mathcal{O}}))/2 + 1$ via the BV dual correspondence.
+  Set $k_D=\max(a-b,0)$ and $k_B=\max(b-a,0)$. The corresponding
+  lists of symbols, from top to bottom, are
+  \[
+    U_D=(P(i,0))_{b\le i<a},\qquad
+    U_B=(Q(i,0))_{a\le i<b}.
+  \]
+  Either list is empty if its index interval is empty.
 \end{definition}
 
-\begin{definition}[Tail symbol $x_\tau$ and top-of-tail symbol $x_1$]
+\begin{definition}[Bottom symbol of a first column]
   \label{def:tailSymbol}
   \lean{PBP.tailSymbol_D, PBP.tailSymbol_B}
   \leanok
   \uses{def:tailLen}
-  For D type, the tail is the sequence of cells
-  $(\mathcal{Q}.\mathrm{colLen}(0), 0),\ (\mathcal{Q}.\mathrm{colLen}(0) + 1, 0),\ \ldots,\ (\mathcal{P}.\mathrm{colLen}(0) - 1, 0)$
-  in $\mathcal{P}$'s column~0. We write:
-  \begin{itemize}
-    \item $x_\tau := \mathcal{P}_\tau(\mathcal{P}.\mathrm{colLen}(0) - 1, 0)$ — \emph{bottom} tail cell (maximum $\mathrm{layerOrd}$ by layer monotonicity).
-    \item $x_1 := \mathcal{P}_\tau(\mathcal{Q}.\mathrm{colLen}(0), 0)$ — \emph{top} tail cell (minimum $\mathrm{layerOrd}$).
-  \end{itemize}
-  For B type: analogous symbols in $\mathcal{Q}$.
+  Write $y_D=P(a-1,0)$ and $y_B=Q(b-1,0)$, with truncated
+  subtraction in $\mathbb N$. When $k_D>0$ or $k_B>0$, respectively,
+  this is the last symbol of the corresponding list. The definitions
+  also return a value when the list is empty.
 \end{definition}
 
-\begin{definition}[Tail signature $\mathrm{tailSig}(\tau) = (p_{\tau_t}, q_{\tau_t})$]
+\begin{definition}[Signature of the excess column]
   \label{def:tailSignature}
   \lean{PBP.tailSignature_D, PBP.tailSignature_B}
   \leanok
   \uses{def:tailLen, def:tailContrib}
-  \[ \mathrm{tailSig}(\tau) := \sum_{i = \tau.\mathcal{Q}.\mathrm{colLen}(0)}^{\tau.\mathcal{P}.\mathrm{colLen}(0) - 1} \mathrm{tailContrib}(\mathcal{P}_\tau(i, 0)). \]
-  Each cell contributes $\mathrm{tailContrib}$ (Def.~\ref{def:tailContrib}); components sum to~$2$ per cell.
+  Let $w$ be the contribution of Definition~\ref{def:tailContrib}.
+  Write
+  \[
+    (u_D,v_D)=\sum_{b\le i<a} w(P(i,0)),\qquad
+    (u_B,v_B)=\sum_{a\le i<b} w(Q(i,0)).
+  \]
+  The sum of an empty list is $(0,0)$. We suppress the subscript
+  when the type is clear.
 \end{definition}
 
-\begin{lemma}[Tail signature sum identity]
+\section{Comparison with the paper's tail}
+
+In [BMSZ, Section~11.2], for types $B,D$ excluding the empty $D$ orbit,
+the tail $\tau_t$ is itself a type $D$ painted bipartition. Its left
+diagram is a column of length
+\[
+  k=\frac{r_1(\check{\mathcal O})-r_2(\check{\mathcal O})}{2}+1.
+\]
+Its right diagram is empty. For the shapes in (3.7), $k=k_B+1$
+in type $B$ and $k=k_D$ in type $D$. Lean computes the list of symbols
+from the paintings, with the orbit interpretation supplied by (3.7).
+
+\begin{definition}[Symbols and signature of the tail]
+  \label{def:paperTail}
+  \lean{PBP.tailExtraB, PBP.paperTailSymbols, PBP.paperTailSymbol, PBP.paperTailSignature}
+  \leanok
+  \uses{def:tailLen, def:tailContrib}
+  Form a list $U_t$ as follows.
+  \begin{itemize}
+    \item In type $B$, prepend one symbol $e$ to $U_B$. If $a=0$
+    or $Q(a-1,0)\in\{\bullet,s\}$, take $e=c$ for $B^+$ and $e=s$
+    for $B^-$. Otherwise take $e=Q(a-1,0)$.
+    \item In type $D$, put $m=c_2(\iota)$. Let $\delta=1$ if
+    \[
+      m=b+1,\qquad P(a-1,0)\in\{r,d\},\qquad
+      (P(m-1,0),P(m-1,1))=(r,c),
+    \]
+    and let $\delta=0$ otherwise. When $\delta=1$, replace the first
+    entry of $U_D$ by $c$. When $\delta=0$, keep $U_D$ unchanged.
+    On the special shapes, $m=b+1$ is the test
+    $r_2(\check{\mathcal O})=r_3(\check{\mathcal O})>0$ of Lemma~3.12.
+  \end{itemize}
+  The bottom symbol $x_\tau$ of (11.5) is the maximum of $U_t$ in layer
+  order. Lean returns no symbol for an empty list. The signature is
+  $(p_t,q_t)=\sum_{\sigma\in U_t}w(\sigma)$, counting multiplicities.
+\end{definition}
+
+\begin{lemma}[Corrections to the first-column sums]
+  \label{lem:paperTailSignature}
+  \lean{PBP.paperTailSignature_B, PBP.paperTailSignature_D, PBP.paperTailSymbols_length_B, PBP.paperTailSymbols_length_D, PBP.paperTailSignature_sum}
+  \leanok
+  \uses{def:tailSignature, def:paperTail}
+  In type $B$, $|U_t|=k_B+1$ and $(p_t,q_t)=(u_B,v_B)+w(e)$.
+  In type $D$, $|U_t|=k_D$ and $(p_t,q_t)=(u_D,v_D)+\delta(-1,1)$.
+  In both cases $p_t+q_t=2|U_t|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The extra entry in type $B$ contributes $w(e)$. In the exceptional
+  case in type $D$, $m=b+1$ implies $a\ge b+1$ and $P(b,0)=r$.
+  The replacement contributes $w(c)-w(r)=(-1,1)$.
+  Each entry contributes two to the sum of the coordinates.
+\end{proof}
+
+The following two lemmas concern the original excess column $U_D$.
+
+\begin{lemma}[Sum of the two components]
   \label{lem:tailSig_sum}
   \lean{PBP.tailSignature_D_sum_eq}
   \leanok
   \uses{def:tailSignature}
-  $p_{\tau_t} + q_{\tau_t} = 2k$ where $k$ is the tail length.
+  For every painted bipartition, $u_D+v_D=2k_D$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Each tail cell contributes $\mathrm{tailContrib}$ with $\mathrm{tailContrib}(\sigma).1 + \mathrm{tailContrib}(\sigma).2 = 2$ for every symbol $\sigma$. Summing over the $k$ tail cells gives $p_{\tau_t} + q_{\tau_t} = 2k$.
+  Each of the five values $w(\sigma)$ has component sum $2$.
+  Sum this equality over the $k_D$ terms.
 \end{proof}
 
-
-\begin{lemma}[Tail signature non-negativity]
+\begin{lemma}[Nonnegativity]
   \label{lem:tailSig_nonneg}
-  \lean{tailSig_nonneg_D}
+  \lean{PBPInstantiation.tailSig_nonneg_D}
   \leanok
   \uses{def:tailSignature}
-  $p_{\tau_t} \geq 0$ and $q_{\tau_t} \geq 0$.
+  If $\gamma=D$, then $u_D\ge0$ and $v_D\ge0$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Each $\mathrm{tailContrib}(\sigma)$ has non-negative components; the sum is non-negative in both components.
+  Each coordinate of every $w(\sigma)$ is nonnegative.
 \end{proof}
 
+\section{Vanishing criteria related to Lemma 11.3}
 
-\section{Proposition 11.3 — tail symbol characterisations}
-
-\begin{lemma}[Prop 11.3 — characterisation of $x_\tau$, $x_1$ via signatures and $\eps$]
+\begin{lemma}[The two coordinates and the last symbol]
   \label{lem:11_3}
-  \lean{epsilon_zero_iff_tailSymbol_d, tailSig_fst_zero_iff_tailSymbol_s, tailSig_snd_zero_iff_tail_all_r}
+  \lean{PBPInstantiation.epsilon_zero_iff_tailSymbol_d, PBPInstantiation.tailSig_fst_zero_iff_tailSymbol_s, PBPInstantiation.tailSig_snd_zero_iff_tail_all_r}
   \leanok
   \uses{def:tailSymbol, def:tailSignature, def:epsilon_pbp, def:tailContrib}
-  Assume $\mathcal{P}.\mathrm{colLen}(0) > \mathcal{Q}.\mathrm{colLen}(0)$. Then:
-  \begin{enumerate}
-    \item $\eps_\tau = 0 \iff x_\tau = d$.
-    \item $p_{\tau_t} = 0 \iff x_\tau = s \iff $ every tail cell is $s$.
-    \item $q_{\tau_t} = 0 \iff $ every tail cell is $r$ $\iff x_1 = r$ and $x_\tau = r$.
-  \end{enumerate}
+  Assume $\gamma=D$ and $b<a$. Then
+  \begin{align*}
+    \eps_\tau=0 &\iff y_D=d,\\
+    u_D=0 &\iff y_D=s,\\
+    v_D=0 &\iff P(i,0)=r\text{ for all } b\le i<a.
+  \end{align*}
 \end{lemma}
-
 \begin{proof}
   \leanok
-  \uses{def:tailContrib}
-
-  \textbf{(1)} By layer monotonicity in column~0, a symbol $d$ (with maximal
-  $\mathrm{layerOrd} = 4$) can only appear at the bottom.
-  Conversely, $\eps_\tau = 0$ iff $d$ is present somewhere in column~0, which
-  by monotonicity forces it to the bottom, i.e., $x_\tau = d$.
-
-  \textbf{(2)} $p_{\tau_t} = \sum_i \mathrm{tailContrib}(x_i).p$, and
-  $\mathrm{tailContrib}(\sigma).p = 0$ only for $\sigma = s$. Combined with
-  the non-negativity of each term, $p_{\tau_t} = 0 \iff $ every tail cell is $s$.
-
-  Now the equivalence ``every tail cell is $s$'' $\iff$ $x_\tau = s$ follows
-  from layer monotonicity: $x_\tau = s$ means the $\mathrm{layerOrd}$ at the
-  bottom is $1$; all cells above have $\mathrm{layerOrd} \leq 1$; combined
-  with non-dot (every tail cell is non-$\bullet$ by $\mathrm{dot\_match}$),
-  every cell has $\mathrm{layerOrd} = 1$, i.e., equals $s$.
-
-  \textbf{(3)} $q_{\tau_t} = \sum_i \mathrm{tailContrib}(x_i).q$, and
-  $\mathrm{tailContrib}(\sigma).q = 0$ only for $\sigma = r$. So
-  $q_{\tau_t} = 0 \iff$ every tail cell is $r$.
-
-  The second equivalence: ``every tail cell is $r$'' $\iff$ $x_1 = r$ and
-  $x_\tau = r$. Layer monotonicity gives
-  $\mathrm{layerOrd}(x_1) \leq \mathrm{layerOrd}(x_i) \leq \mathrm{layerOrd}(x_\tau)$
-  for every tail cell $x_i$. If $x_1 = x_\tau = r$ (both equal $2$), then
-  every $x_i$ has $\mathrm{layerOrd}$ sandwiched as $2 \leq \mathrm{layerOrd}(x_i) \leq 2$,
-  so $\mathrm{layerOrd}(x_i) = 2$, i.e., $x_i = r$. The converse is trivial.
+  The right diagram consists entirely of dots. A $d$ in the left first
+  column forces the bottom symbol to be $d$ by layer monotonicity.
+  Dot matching excludes dots from $U_D$. Since $s$ is the least
+  remaining symbol, a final $s$ forces every entry of $U_D$ to be $s$.
+  The nonnegative first coordinate of $w$ vanishes precisely at $s$,
+  and its second coordinate vanishes precisely at $r$.
 \end{proof}
 
-\begin{remark}
-  Unlike part~(2), part~(3) cannot be stated purely in terms of the bottom
-  symbol $x_\tau$: the tail can have an $s$ cell above an $r$ bottom (layer
-  orders $1 \leq 2$), giving $q_{\tau_t} = 2 \neq 0$. The correct statement
-  requires either every tail cell to be $r$ or, equivalently, both $x_1$ and
-  $x_\tau$ to be $r$.
-\end{remark}
+\begin{lemma}[Vanishing for the full tail]
+  \label{lem:paperTailVanishing}
+  \lean{PBP.paperTailSignature_snd_zero_iff, PBP.paperTail_sr}
+  \leanok
+  \uses{def:paperTail}
+  We have $q_t=0$ if and only if every entry of $U_t$ is $r$.
+  The implication $x_\tau=r\Rightarrow q_t=0$ in
+  [BMSZ, arXiv v6, Lemma~11.3] fails already for a type $D$ column
+  with $s$ above $r$ and $Q$ empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each second coordinate is nonnegative and vanishes precisely at $r$.
+  In the stated example the shapes correspond to
+  $\check{\mathcal O}=(3,1)$, $\delta=0$, and $U_t=[s,r]$.
+  Thus $x_\tau=r$ and $(p_t,q_t)=(2,2)$.
+\end{proof}
 
-\section{Signature sum and residual identity}
+\begin{lemma}[Examples of the boundary corrections]
+  \label{lem:paperTailExamples}
+  \lean{PBP.paperTail_Bplus_s, PBP.paperTail_D_rc}
+  \leanok
+  \uses{def:paperTail, def:tailSignature}
+  There are legal paintings of type $B^+$ with $(u_B,v_B)=(0,2)$,
+  $x_\tau=c$ and $(p_t,q_t)=(1,3)$, and of type $D$ with
+  $\delta=1$, $(u_D,v_D)=(2,0)$ and $U_t=[c]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $B^+$ take $P$ empty and $Q$ a single $s$. The added $c$ is
+  last in layer order. For $D$ take the single row $(r,c)$ on the left
+  and the empty diagram on the right. The replacement gives $(1,1)$.
+\end{proof}
 
-\begin{lemma}[D-type signature sum]
+\section{Signature identities for type D}
+
+\begin{lemma}[Total signature]
   \label{lem:sig_sum_D}
   \lean{PBP.signature_sum_D}
   \leanok
   \uses{def:signature_pbp, def:cardCells}
-  For $\tau \in \PBP_D$:
-  \[ p_\tau + q_\tau = 2\cdot|\tau|. \]
-  (Each cell contributes exactly $2$ to the total $p + q$.)
+  If $\gamma=D$, then $p_\tau+q_\tau=2|\tau|$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Combine $p_\tau = \#_\bullet + \#_s + 2\#_r + \#_c + \#_d$ and the symmetric expression for $q_\tau$. Since $\mathcal{Q}$ is all $\bullet$ for D type, the non-dot counts come from $\mathcal{P}$ only, and $p_\tau + q_\tau = 2 \cdot |\mathcal{P}| + 2 \cdot |\mathcal{Q}| = 2|\tau|$.
+  Counting symbols in both diagrams gives
+  \[
+    p_\tau=\#\bullet+2\#r+\#c+\#d,\qquad
+    q_\tau=\#\bullet+2\#s+\#c+\#d.
+  \]
+  Each cell contributes exactly twice to the sum.
 \end{proof}
 
-\begin{lemma}[Tail residual identity]
+\begin{lemma}[Residual identity]
   \label{lem:residual_D}
   \lean{PBP.residual_identity_D}
   \leanok
   \uses{def:tailSignature, lem:tailSig_sum}
-  For $\tau \in \PBP_D$:
-  \[ p_{\tau_t} + q_{\tau_t} = 2 \cdot \mathbf{c}_1(\mathcal{O}) - 2 \cdot \mathbf{c}_2(\mathcal{O}). \]
+  If $\gamma=D$, then $u_D+v_D=2a-2b$ in $\mathbb Z$.
 \end{lemma}
 \begin{proof}
   \leanok
-  $k = \mathbf{c}_1 - \mathbf{c}_2$ by the BV dual column-length relations (specifically $\mathcal{P}.\mathrm{colLen}(0) = \mathbf{c}_1$, $\mathcal{Q}.\mathrm{colLen}(0) = \mathbf{c}_2$). Apply Lem.~\ref{lem:tailSig_sum}.
+  Every cell of $Q$ is a dot matched by a dot in $P$, so $b\le a$.
+  The truncated difference in Lemma~\ref{lem:tailSig_sum} is therefore
+  the ordinary difference after casting to $\mathbb Z$.
 \end{proof}
 
-\section{Proposition 11.4 — signature decomposition}
-
-\begin{proposition}[Prop 11.4 D — signature decomposition (Eq 11.7)]
+\begin{proposition}[Column count related to Proposition 11.4]
   \label{prop:11_4}
   \lean{PBP.signature_fst_decomp_D, PBP.signature_snd_decomp_D, prop_11_4_signature_decomp_D}
   \leanok
-  \uses{def:signature_pbp, def:tailSignature, def:doubleDescent_D}
-  (Primitive case $\mathbf{r}_2(\check{\mathcal{O}}) > \mathbf{r}_3(\check{\mathcal{O}})$.) The signature splits as
-  \[ \Sign(\tau) = (\mathbf{c}_2(\mathcal{O}), \mathbf{c}_2(\mathcal{O})) + \Sign(\nabla^2\tau) + \mathrm{tailSig}(\tau). \]
-  More explicitly (Lean form):
+  \uses{def:signature_pbp, def:tailSignature}
+  Let $\gamma=D$. Write $n_\sigma$ for the number of symbols $\sigma$
+  in columns $j\ge1$ of $P$ and $N_Q$ for the number of dots in all of
+  $Q$. Then
   \begin{align*}
-    p_\tau &= \mathbf{c}_2(\mathcal{O}) + p_{\nabla^2\tau} + p_{\tau_t} \\
-    q_\tau &= \mathbf{c}_2(\mathcal{O}) + q_{\nabla^2\tau} + q_{\tau_t}
+    p_\tau &= b+(n_\bullet+N_Q+2n_r+n_c+n_d)+u_D,\\
+    q_\tau &= b+(n_\bullet+N_Q+2n_s+n_c+n_d)+v_D.
   \end{align*}
-  where $\mathbf{c}_2(\mathcal{O}) = \tau.\mathcal{Q}.\mathrm{colLen}(0)$.
+  Lean writes the last summands as counts of $r,c,d$ and $s,c,d$
+  in the interval $[b,a)$, with weights $2,1,1$ respectively.
 \end{proposition}
-
 \begin{proof}
   \leanok
-  Decompose $\mathcal{P}$'s cells into three groups:
-  \begin{enumerate}
-    \item \emph{Column~0 below $\mathcal{Q}$'s col~0} ($i < \mathcal{Q}.\mathrm{colLen}(0)$): these are all $\bullet$ by the dot\_match axiom, contributing $\mathbf{c}_2(\mathcal{O}) \cdot (1, 1) / 2$ per cell... actually the direct expansion gives $\mathbf{c}_2(\mathcal{O})$ to both $p$ and $q$ via the $\bullet$ contribution to the signature formula.
-    \item \emph{Columns $\geq 1$}: these match $\nabla^2\tau$'s columns exactly (up to shift), contributing $\Sign(\nabla^2\tau)$ (on a shifted shape).
-    \item \emph{Tail cells} ($\mathcal{Q}.\mathrm{colLen}(0) \leq i < \mathcal{P}.\mathrm{colLen}(0)$ in column~0): contribute $\mathrm{tailSig}(\tau)$ by Def.~\ref{def:tailSignature}.
-  \end{enumerate}
-  Uses \texttt{countSym\_split}, \texttt{col0\_dot\_below\_Q\_D}, \texttt{Q\_countSym\_eq\_zero\_of\_D}, and the per-component $\mathrm{tailContrib}$ table.
+  Split the left first column at row $b$. Its top $b$ cells are dots,
+  and its remaining cells have total contribution $(u_D,v_D)$.
+  The terms in parentheses count the remaining left columns and all
+  of $Q$, whose cells are dots. In particular the two first columns
+  together contribute $(2b,2b)+(u_D,v_D)$.
+\end{proof}
+
+\begin{remark}
+  Equations (11.7) and (11.9) concern the actual double descent, with
+  $\Sign(\tau)=\Sign(\nabla^2\tau)+\Sign(\tau_t)+(z,z)$.
+  The paper takes $z=c_2(\mathcal O)$ when $r_2>r_3$ and
+  $z=c_2(\mathcal O)-1$ when $r_2=r_3>0$, where the $r_i$ refer to
+  $\check{\mathcal O}$. Proposition~\ref{prop:11_4} counts cells of
+  the original paintings. Identifying the remaining terms with these
+  orbit and double-descent data is a separate step.
+\end{remark}
+
+\section{Effect on the determinant exponent}
+
+\begin{definition}[Exponent of the full tail]
+  \label{def:paperGammaTau}
+  \lean{PBP.paperGammaTau}
+  \leanok
+  \uses{def:paperTail}
+  With the corrected marking in (9.32), define
+  $\gamma_\tau=(p_t-q_t)/2$ for both types in (11.10).
+  Write $\gamma_U=(u_\star-v_\star)/2$ for the exponent computed
+  from the excess column alone by \texttt{PBP.gammaTau}.
+\end{definition}
+
+\begin{lemma}[Change of exponent]
+  \label{lem:paperGammaTau}
+  \lean{PBP.paperGammaTau_twice, PBP.paperGammaTau_B, PBP.paperGammaTau_D}
+  \leanok
+  \uses{def:paperGammaTau, lem:paperTailSignature}
+  The exponent is integral and satisfies
+  \[
+    \gamma_\tau-\gamma_U=
+    \begin{cases}
+      (w(e)_1-w(e)_2)/2 & \text{in type }B,\\
+      -\delta & \text{in type }D.
+    \end{cases}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum $p_t+q_t$ is even, so $2\gamma_\tau=p_t-q_t$.
+  Subtract the two coordinates in Lemma~\ref{lem:paperTailSignature}.
+\end{proof}
+
+\begin{lemma}[Composition of the twists]
+  \label{lem:paperGammaTauTwist}
+  \lean{PBP.paperGammaTau_B_two_step, PBP.paperGammaTau_D_two_step}
+  \leanok
+  \uses{lem:paperGammaTau, lem:BM_correction, lem:T_squared}
+  Suppose the outer and inner signatures $(p,q)$ and $(u,v)$ satisfy
+  $p-q=u-v+p_t-q_t$. For the twist $T$ on an intermediate diagram,
+  \begin{align*}
+    T^{(p-q+1)/2}T^{(u-v+1)/2}&=T^{\gamma_\tau}
+      &&\text{if }u+v\text{ is odd }(B),\\
+    T^{(p-q)/2}T^{(u-v)/2}&=T^{\gamma_\tau}
+      &&\text{if }u+v\text{ is even }(D).
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  \leanok
+  In type $B$ the sum of the exponents is $\gamma_\tau+(u-v+1)$.
+  In type $D$ it is $\gamma_\tau+(u-v)$. The extra summand is even
+  in each case and $T^2=1$.
 \end{proof}

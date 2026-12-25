@@ -1005,8 +1005,8 @@ noncomputable def PBP.tailSignature_B (τ : PBP) : ℤ × ℤ :=
   (Finset.range (c1Q - c1P)).fold (· + ·) (0, 0)
     fun i => (τ.Q.paint (c1P + i) 0).tailContrib
 
-/-- The combined determinant exponent of the two successive lifts in Lemma 11.5.
-    After correcting (9.32), γ_τ in (11.10) is (p_τt − q_τt)/2 for both B and D. -/
+/-- Exponent from the excess rows alone. For the full tail of (11.10),
+    including the B boundary and the D exception, use PBP.paperGammaTau. -/
 noncomputable def PBP.gammaTau (τ : PBP) : ℤ :=
   match τ.γ with
   | .D =>
@@ -1018,8 +1018,8 @@ noncomputable def PBP.gammaTau (τ : PBP) : ℤ :=
     (pt - qt) / 2
   | .C | .M => 0  -- not used for C/M types
 
-/-- After the correction, the double lift on a B-type diagram uses γ_τ.
-    The term common to both coordinates of (11.7) or (11.9) cancels. -/
+/-- Two twists under a difference identity for the raw excess rows.
+    For (11.7) or (11.9) use PBP.paperGammaTau_B_two_step. -/
 theorem PBP.gammaTau_B_two_step (τ : PBP) (hγ : τ.γ = .Bplus ∨ τ.γ = .Bminus)
     (E : ILS) (p q p₂ q₂ : ℤ) (hodd : (p₂ + q₂) % 2 = 1)
     (hsig : p - q = p₂ - q₂ + (τ.tailSignature_B.1 - τ.tailSignature_B.2)) :
