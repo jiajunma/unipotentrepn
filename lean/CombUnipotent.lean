@@ -118,3 +118,5 @@ import CombUnipotent.CountingProof.BadPair
 import CombUnipotent.CountingProof.BadGL
 import CombUnipotent.CountingProof.BadExample
 import CombUnipotent.CountingProof.Relevant
+import CombUnipotent.CountingProof.MixedCount
+import CombUnipotent.CountingProof.Polynomial
