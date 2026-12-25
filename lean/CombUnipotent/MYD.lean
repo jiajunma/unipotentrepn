@@ -5,6 +5,8 @@ Reference:
   [BMSZ] Barbasch–Ma–Sun–Zhu, "Special unipotent representations:
          construction and unitarity", arXiv:1712.05552v6
   Sections 9.1–9.5, 11.1–11.5.
+  The B → M exponent follows the sign correction to (9.32) in v7
+  numbering, retaining the genuine marking in (9.16).
 
 A marked Young diagram E of type ★ is a finite sequence
   E = ((p₁, q₁), (p₂, q₂), ..., (pₖ, qₖ))
@@ -147,6 +149,24 @@ def truncate (E : ILS) (pq : ℤ × ℤ) : ILS :=
 
 /-! ## Theta lift on ILS -/
 
+/-- Augmented terms of the D → C and B → M lifts before the character twist.
+    The exponent is computed from the original signature, even for a split lift. -/
+def thetaLiftToCMTerms (E : ILS) (n : ℤ) : List ILS :=
+  let (ps, ns) := sign E
+  let (fps, fns) := firstColSign E
+  let addp := n - ps - fns
+  let addn := n - ns - fps
+  if addp ≥ 0 ∧ addn ≥ 0 then
+    [augment (addp, addn) E]
+  else if (addp, addn) = (-1, -1) ∨ (addp, addn) = (-2, 0) ∨ (addp, addn) = (0, -2) then
+    match E with
+    | [] => []
+    | (pp0, nn0) :: rest =>
+      let r1 := if pp0 > 0 then [augment (0, 0) ((pp0 - 1, nn0) :: rest)] else []
+      let r2 := if nn0 > 0 then [augment (0, 0) ((pp0, nn0 - 1) :: rest)] else []
+      r1 ++ r2
+  else []
+
 /-- Theta lift D → C: target Sp(2n), sig = (n, n).
     Reference: [BMSZ] Equations (9.29)–(9.30), Section 11.1.
 
@@ -158,22 +178,7 @@ def truncate (E : ILS) (pq : ℤ × ℤ) : ILS :=
     If addp or addn < 0, the lift may split or vanish. -/
 def thetaLift_DC (E : ILS) (n : ℤ) : List ILS :=
   let (ps, ns) := sign E
-  let (fps, fns) := firstColSign E
-  let addp := n - ps - fns
-  let addn := n - ns - fps
-  if addp ≥ 0 ∧ addn ≥ 0 then
-    [charTwistCM (augment (addp, addn) E) ((ps - ns) / 2)]
-  else if (addp, addn) = (-1, -1) ∨ (addp, addn) = (-2, 0) ∨ (addp, addn) = (0, -2) then
-    match E with
-    | [] => []
-    | (pp0, nn0) :: rest =>
-      let γ := (ps - ns) / 2
-      let r1 := if pp0 > 0 then
-        [charTwistCM (augment (0, 0) ((pp0 - 1, nn0) :: rest)) γ] else []
-      let r2 := if nn0 > 0 then
-        [charTwistCM (augment (0, 0) ((pp0, nn0 - 1) :: rest)) γ] else []
-      r1 ++ r2
-  else []
+  (thetaLiftToCMTerms E n).map fun F ↦ charTwistCM F ((ps - ns) / 2)
 
 /-- Theta lift C → D: target O(p, q), p+q even.
     Reference: [BMSZ] Equations (9.29)–(9.30), Section 11.2. -/
@@ -189,23 +194,10 @@ def thetaLift_CD (E : ILS) (p q : ℤ) : List ILS :=
 /-- Theta lift B → M: target Mp(2n), sig = (n, n).
     Reference: [BMSZ] Section 11.3. -/
 def thetaLift_BM (E : ILS) (n : ℤ) : List ILS :=
+  -- The vacuum contributes −(ps − ns)/2 and the genuine marking contributes
+  -- −1/2. Since T² = 1, the corrected (9.32) uses (ps − ns + 1)/2.
   let (ps, ns) := sign E
-  let (fps, fns) := firstColSign E
-  let addp := n - ps - fns
-  let addn := n - ns - fps
-  if addp ≥ 0 ∧ addn ≥ 0 then
-    [charTwistCM (augment (addp, addn) E) ((ps - ns - 1) / 2)]
-  else if (addp, addn) = (-1, -1) ∨ (addp, addn) = (-2, 0) ∨ (addp, addn) = (0, -2) then
-    match E with
-    | [] => []
-    | (pp0, nn0) :: rest =>
-      let γ := (ps - ns - 1) / 2
-      let r1 := if pp0 > 0 then
-        [charTwistCM (augment (0, 0) ((pp0 - 1, nn0) :: rest)) γ] else []
-      let r2 := if nn0 > 0 then
-        [charTwistCM (augment (0, 0) ((pp0, nn0 - 1) :: rest)) γ] else []
-      r1 ++ r2
-  else []
+  (thetaLiftToCMTerms E n).map fun F ↦ charTwistCM F ((ps - ns + 1) / 2)
 
 /-- Theta lift M → B: target O(p, q), p+q odd.
     Reference: [BMSZ] Section 11.4. -/
@@ -607,13 +599,13 @@ theorem firstColSign_dec_snd (pp nn : ℤ) (rest : ILS) (hnn : nn > 0) :
   have : (nn - 1).natAbs = nn.natAbs - 1 := by omega
   ext <;> simp [this] <;> omega
 
-/-- D→C theta lift split case (-1,-1): both branches produce signature (n, n). -/
-theorem thetaLift_DC_sign_split (E : ILS) (n : ℤ)
+/-- Both terms in the split case (−1,−1) have signature (n,n). -/
+theorem thetaLiftToCMTerms_sign_split (E : ILS) (n : ℤ)
     (h_addp : n - (sign E).1 - (firstColSign E).2 = -1)
     (h_addn : n - (sign E).2 - (firstColSign E).1 = -1) :
-    ∀ r ∈ thetaLift_DC E n, sign r = (n, n) := by
+    ∀ r ∈ thetaLiftToCMTerms E n, sign r = (n, n) := by
   intro r hr
-  simp only [thetaLift_DC] at hr
+  simp only [thetaLiftToCMTerms] at hr
   have h_not_std : ¬(n - (sign E).1 - (firstColSign E).2 ≥ 0 ∧
       n - (sign E).2 - (firstColSign E).1 ≥ 0) := by omega
   rw [if_neg h_not_std] at hr
@@ -624,32 +616,53 @@ theorem thetaLift_DC_sign_split (E : ILS) (n : ℤ)
   | [], hr => simp at hr
   | (pp0, nn0) :: rest, hr =>
     -- hr is about membership in (if pp0 > 0 then [...] else []) ++ (if nn0 > 0 then [...] else [])
-    simp only [List.mem_append, List.mem_ite_nil_left, List.mem_ite_nil_right] at hr
+    simp only [List.mem_append, List.mem_ite_nil_right] at hr
     rcases hr with ⟨hpp, hr⟩ | ⟨hnn, hr⟩
     · simp only [List.mem_singleton] at hr; subst hr
-      rw [charTwistCM_sign, show augment _ _ = (_, _) :: _ from rfl,
+      rw [show augment _ _ = (_, _) :: _ from rfl,
           sign_cons_nonneg _ _ le_rfl le_rfl,
           sign_dec_fst pp0 nn0 rest hpp, firstColSign_dec_fst pp0 nn0 rest hpp]
       ext <;> simp <;> omega
     · simp only [List.mem_singleton] at hr; subst hr
-      rw [charTwistCM_sign, show augment _ _ = (_, _) :: _ from rfl,
+      rw [show augment _ _ = (_, _) :: _ from rfl,
           sign_cons_nonneg _ _ le_rfl le_rfl,
           sign_dec_snd pp0 nn0 rest hnn, firstColSign_dec_snd pp0 nn0 rest hnn]
       ext <;> simp <;> omega
 
-/-- D→C theta lift: **standard case** produces ILS with signature (n, n).
-    Note: the split case (addp+addn = -2) does NOT always preserve signature,
-    but never arises in actual AC computation (verified computationally for all types ≤ 30). -/
+/-- The standard augmented term has signature (n,n). -/
+theorem thetaLiftToCMTerms_sign_std (E : ILS) (n : ℤ)
+    (h : n - (sign E).1 - (firstColSign E).2 ≥ 0 ∧
+         n - (sign E).2 - (firstColSign E).1 ≥ 0) :
+    ∀ r ∈ thetaLiftToCMTerms E n, sign r = (n, n) := by
+  intro r hr
+  simp only [thetaLiftToCMTerms] at hr
+  rw [if_pos h] at hr
+  simp only [List.mem_singleton] at hr
+  subst hr
+  rw [show augment _ _ = (_, _) :: _ from rfl,
+      sign_cons_nonneg _ _ h.1 h.2]
+  ext <;> simp <;> omega
+
+/-- D→C theta lift split case (-1,-1): both branches produce signature (n, n). -/
+theorem thetaLift_DC_sign_split (E : ILS) (n : ℤ)
+    (h_addp : n - (sign E).1 - (firstColSign E).2 = -1)
+    (h_addn : n - (sign E).2 - (firstColSign E).1 = -1) :
+    ∀ r ∈ thetaLift_DC E n, sign r = (n, n) := by
+  intro r hr
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
+  rw [charTwistCM_sign]
+  exact thetaLiftToCMTerms_sign_split E n h_addp h_addn s hs
+
+/-- D→C theta lift in the standard case. For all orthogonal inputs see
+    `ILS.thetaLift_DC_sign` in `CombUnipotent.MYD.Validity`. -/
 theorem thetaLift_DC_sign_std (E : ILS) (n : ℤ)
     (h : n - (sign E).1 - (firstColSign E).2 ≥ 0 ∧
          n - (sign E).2 - (firstColSign E).1 ≥ 0) :
     ∀ r ∈ thetaLift_DC E n, sign r = (n, n) := by
   intro r hr
-  simp only [thetaLift_DC] at hr
-  rw [if_pos h] at hr; simp only [List.mem_singleton] at hr; subst hr
-  rw [charTwistCM_sign, show augment _ _ = (_, _) :: _ from rfl,
-      sign_cons_nonneg _ _ h.1 h.2]
-  ext <;> simp <;> omega
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
+  rw [charTwistCM_sign]
+  exact thetaLiftToCMTerms_sign_std E n h s hs
 
 /-- M→B theta lift: standard case produces ILS with signature (p, q). -/
 theorem thetaLift_MB_sign (E : ILS) (p q : ℤ) :
@@ -670,28 +683,9 @@ theorem thetaLift_BM_sign_split (E : ILS) (n : ℤ)
     (h_addn : n - (sign E).2 - (firstColSign E).1 = -1) :
     ∀ r ∈ thetaLift_BM E n, sign r = (n, n) := by
   intro r hr
-  simp only [thetaLift_BM] at hr
-  have h_not_std : ¬(n - (sign E).1 - (firstColSign E).2 ≥ 0 ∧
-      n - (sign E).2 - (firstColSign E).1 ≥ 0) := by omega
-  rw [if_neg h_not_std] at hr
-  have h_split : (n - (sign E).1 - (firstColSign E).2,
-      n - (sign E).2 - (firstColSign E).1) = (-1, -1) := by ext <;> simp <;> omega
-  rw [if_pos (Or.inl h_split)] at hr
-  match E, hr with
-  | [], hr => simp at hr
-  | (pp0, nn0) :: rest, hr =>
-    simp only [List.mem_append, List.mem_ite_nil_left, List.mem_ite_nil_right] at hr
-    rcases hr with ⟨hpp, hr⟩ | ⟨hnn, hr⟩
-    · simp only [List.mem_singleton] at hr; subst hr
-      rw [charTwistCM_sign, show augment _ _ = (_, _) :: _ from rfl,
-          sign_cons_nonneg _ _ le_rfl le_rfl,
-          sign_dec_fst pp0 nn0 rest hpp, firstColSign_dec_fst pp0 nn0 rest hpp]
-      ext <;> simp <;> omega
-    · simp only [List.mem_singleton] at hr; subst hr
-      rw [charTwistCM_sign, show augment _ _ = (_, _) :: _ from rfl,
-          sign_cons_nonneg _ _ le_rfl le_rfl,
-          sign_dec_snd pp0 nn0 rest hnn, firstColSign_dec_snd pp0 nn0 rest hnn]
-      ext <;> simp <;> omega
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
+  rw [charTwistCM_sign]
+  exact thetaLiftToCMTerms_sign_split E n h_addp h_addn s hs
 
 /-- B→M theta lift: **standard case** produces ILS with signature (n, n). -/
 theorem thetaLift_BM_sign_std (E : ILS) (n : ℤ)
@@ -699,11 +693,9 @@ theorem thetaLift_BM_sign_std (E : ILS) (n : ℤ)
          n - (sign E).2 - (firstColSign E).1 ≥ 0) :
     ∀ r ∈ thetaLift_BM E n, sign r = (n, n) := by
   intro r hr
-  simp only [thetaLift_BM] at hr
-  rw [if_pos h] at hr; simp only [List.mem_singleton] at hr; subst hr
-  rw [charTwistCM_sign, show augment _ _ = (_, _) :: _ from rfl,
-      sign_cons_nonneg _ _ h.1 h.2]
-  ext <;> simp <;> omega
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
+  rw [charTwistCM_sign]
+  exact thetaLiftToCMTerms_sign_std E n h s hs
 
 /-! ## T² = id and twist algebraic properties -/
 
@@ -781,6 +773,54 @@ theorem charTwistCM_parity (E : ILS) (j₁ j₂ : ℤ) (h : j₁ % 2 = j₂ % 2)
   simp only [charTwistCMRow]
   have : (j₁ % 2 = 1 ∧ (i + 1) % 4 = 2) = (j₂ % 2 = 1 ∧ (i + 1) % 4 = 2) := by rw [h]
   simp only [this]
+
+/-- Determinant exponents add under successive twists. -/
+theorem charTwistCM_add (E : ILS) (j k : ℤ) :
+    charTwistCM E (j + k) = charTwistCM (charTwistCM E j) k := by
+  by_cases h : j % 2 = 0
+  · rw [charTwistCM_even E j h]
+    exact charTwistCM_parity E _ k (by omega)
+  by_cases hk : k % 2 = 0
+  · rw [charTwistCM_even _ k hk]
+    exact charTwistCM_parity E _ j (by omega)
+  rw [charTwistCM_even E (j + k) (by omega),
+      charTwistCM_parity _ k j (by omega), charTwistCM_involutive]
+
+/-- For an odd orthogonal source, the implemented B → M twist is the
+    vacuum weight −(p−q)/2 followed by the genuine marking shift −1/2.
+    Oddness ensures that the combined weight is integral. -/
+theorem thetaLift_BM_vacuum_weight (E : ILS) (n : ℤ)
+    (hodd : ((sign E).1 + (sign E).2) % 2 = 1) :
+    thetaLift_BM E n = (thetaLiftToCMTerms E n).map
+      (fun F ↦ charTwistCM F ((-((sign E).1 - (sign E).2) - 1) / 2)) := by
+  unfold thetaLift_BM
+  apply List.map_congr_left
+  intro F _
+  have parity (p q : ℤ) (h : (p + q) % 2 = 1) :
+      ((p - q + 1) / 2) % 2 = ((-(p - q) - 1) / 2) % 2 := by omega
+  exact charTwistCM_parity F _ _ (parity (sign E).1 (sign E).2 hodd)
+
+/-- Relative to the exponent printed in (9.32), every B → M output
+    acquires exactly one additional T, including both split terms.
+    This identity also covers negative signature differences. -/
+theorem thetaLift_BM_eq_twist_published (E : ILS) (n : ℤ) :
+    thetaLift_BM E n =
+      ((thetaLiftToCMTerms E n).map fun F ↦
+        charTwistCM F (((sign E).1 - (sign E).2 - 1) / 2)).map
+          (fun F ↦ charTwistCM F 1) := by
+  have shift : ((sign E).1 - (sign E).2 + 1) / 2 =
+      ((sign E).1 - (sign E).2 - 1) / 2 + 1 := by omega
+  simp only [thetaLift_BM, shift, charTwistCM_add, List.map_map, Function.comp_def]
+
+/-- The B → M and M → B exponents combine to half the tail difference.
+    Both (11.7) and (11.9) imply the same relation on differences. -/
+theorem charTwistCM_BM_MB (E : ILS) (inner outer tail : ℤ)
+    (hodd : inner % 2 = 1) (hsig : outer = inner + tail) :
+    charTwistCM (charTwistCM E ((inner + 1) / 2)) ((outer + 1) / 2) =
+      charTwistCM E (tail / 2) := by
+  rw [← charTwistCM_add]
+  apply charTwistCM_parity
+  omega
 
 /-- Augmentation by (0,0) and sign. -/
 theorem sign_augment_zero (E : ILS) :
@@ -965,9 +1005,8 @@ noncomputable def PBP.tailSignature_B (τ : PBP) : ℤ × ℤ :=
   (Finset.range (c1Q - c1P)).fold (· + ·) (0, 0)
     fun i => (τ.Q.paint (c1P + i) 0).tailContrib
 
-/-- γ_τ: the character twist parameter for the theta lift.
-    Reference: [BMSZ] Equation (11.10).
-    γ_τ = (p_τt - q_τt)/2 for D, (p_τt - q_τt)/2 + 1 for B. -/
+/-- The combined determinant exponent of the two successive lifts in Lemma 11.5.
+    After correcting (9.32), γ_τ in (11.10) is (p_τt − q_τt)/2 for both B and D. -/
 noncomputable def PBP.gammaTau (τ : PBP) : ℤ :=
   match τ.γ with
   | .D =>
@@ -975,8 +1014,21 @@ noncomputable def PBP.gammaTau (τ : PBP) : ℤ :=
     (pt - qt) / 2
   | .Bplus | .Bminus =>
     let (pt, qt) := τ.tailSignature_B
-    (pt - qt) / 2 + 1
+    -- The extra T in the corrected B → M lift cancels the printed +1 in (11.10).
+    (pt - qt) / 2
   | .C | .M => 0  -- not used for C/M types
+
+/-- After the correction, the double lift on a B-type diagram uses γ_τ.
+    The term common to both coordinates of (11.7) or (11.9) cancels. -/
+theorem PBP.gammaTau_B_two_step (τ : PBP) (hγ : τ.γ = .Bplus ∨ τ.γ = .Bminus)
+    (E : ILS) (p q p₂ q₂ : ℤ) (hodd : (p₂ + q₂) % 2 = 1)
+    (hsig : p - q = p₂ - q₂ + (τ.tailSignature_B.1 - τ.tailSignature_B.2)) :
+    ILS.charTwistCM (ILS.charTwistCM E ((p₂ - q₂ + 1) / 2)) ((p - q + 1) / 2) =
+      ILS.charTwistCM E τ.gammaTau := by
+  have h : τ.gammaTau = (τ.tailSignature_B.1 - τ.tailSignature_B.2) / 2 := by
+    rcases hγ with h | h <;> simp only [PBP.gammaTau, h]
+  rw [h]
+  exact ILS.charTwistCM_BM_MB E _ _ _ (by omega) hsig
 
 /-- Every tail cell contribution sums to 2. -/
 theorem DRCSymbol.tailContrib_sum (σ : DRCSymbol) :
@@ -2460,6 +2512,21 @@ theorem thetaLift_MB_firstColSign (E : ILS) (p q : ℤ)
   simp only [Int.natAbs_of_nonneg h_std.1, Int.natAbs_of_nonneg h_std.2]
   ext <;> simp <;> ring
 
+/-- First-column signature of the standard augmented term. -/
+theorem thetaLiftToCMTerms_firstColSign (E : ILS) (n : ℤ)
+    (h_std : n - (sign E).1 - (firstColSign E).2 ≥ 0 ∧
+             n - (sign E).2 - (firstColSign E).1 ≥ 0) :
+    ∀ r ∈ thetaLiftToCMTerms E n,
+      firstColSign r = (n - (sign E).1, n - (sign E).2) := by
+  intro r hr
+  simp only [thetaLiftToCMTerms] at hr
+  rw [if_pos h_std] at hr
+  simp only [List.mem_singleton] at hr
+  subst hr
+  rw [show augment _ _ = (_, _) :: _ from rfl, firstColSign_cons]
+  simp only [Int.natAbs_of_nonneg h_std.1, Int.natAbs_of_nonneg h_std.2]
+  ext <;> simp
+
 /-- **firstColSign of thetaLift_DC (standard case)**: for `r` in the single-element
     output of `thetaLift_DC E n` with standard-case condition,
     `firstColSign r = (n - sign(E).1, n - sign(E).2)`.
@@ -2473,17 +2540,9 @@ theorem thetaLift_DC_firstColSign (E : ILS) (n : ℤ)
     ∀ r ∈ thetaLift_DC E n,
       firstColSign r = (n - (sign E).1, n - (sign E).2) := by
   intro r hr
-  simp only [thetaLift_DC] at hr
-  rw [if_pos h_std] at hr
-  simp only [List.mem_singleton] at hr; subst hr
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
   rw [charTwistCM_firstColSign]
-  rw [show augment (n - (sign E).1 - (firstColSign E).2,
-                     n - (sign E).2 - (firstColSign E).1) E =
-      (n - (sign E).1 - (firstColSign E).2,
-       n - (sign E).2 - (firstColSign E).1) :: E from rfl]
-  rw [firstColSign_cons]
-  simp only [Int.natAbs_of_nonneg h_std.1, Int.natAbs_of_nonneg h_std.2]
-  ext <;> simp <;> ring
+  exact thetaLiftToCMTerms_firstColSign E n h_std s hs
 
 /-- **firstColSign of thetaLift_BM (standard case)** — mirror of DC version. -/
 theorem thetaLift_BM_firstColSign (E : ILS) (n : ℤ)
@@ -2492,17 +2551,9 @@ theorem thetaLift_BM_firstColSign (E : ILS) (n : ℤ)
     ∀ r ∈ thetaLift_BM E n,
       firstColSign r = (n - (sign E).1, n - (sign E).2) := by
   intro r hr
-  simp only [thetaLift_BM] at hr
-  rw [if_pos h_std] at hr
-  simp only [List.mem_singleton] at hr; subst hr
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
   rw [charTwistCM_firstColSign]
-  rw [show augment (n - (sign E).1 - (firstColSign E).2,
-                     n - (sign E).2 - (firstColSign E).1) E =
-      (n - (sign E).1 - (firstColSign E).2,
-       n - (sign E).2 - (firstColSign E).1) :: E from rfl]
-  rw [firstColSign_cons]
-  simp only [Int.natAbs_of_nonneg h_std.1, Int.natAbs_of_nonneg h_std.2]
-  ext <;> simp <;> ring
+  exact thetaLiftToCMTerms_firstColSign E n h_std s hs
 
 end ILS
 
@@ -3730,8 +3781,18 @@ section Tests
 -- Theta lifts matching Python
 #eval ILS.thetaLift_DC [(1, 0)] 2                  -- expect [[(1, 1), (1, 0)]]
 #eval ILS.thetaLift_CD [(1, 1)] 3 1                -- expect []
-#eval ILS.thetaLift_BM [(1, 0)] 2                  -- expect [[(1, 1), (1, 0)]]
 #eval ILS.thetaLift_MB [(1, 1)] 3 2                -- expect [[(1, 0), (1, 1)]]
+
+-- Corrected metaplectic lift. A signature-only test cannot detect the marking.
+example : ILS.thetaLift_BM [(1, 0)] 1 = [[(0, 0), (-1, 0)]] := by decide
+example : (ILS.thetaLift_BM [(1, 0)] 1).map ILS.sign = [(1, 1)] := by decide
+example : ILS.thetaLift_BM [(1, 0)] 2 = [[(1, 1), (-1, 0)]] := by decide
+example : ILS.thetaLift_BM [(0, 1)] 1 = [[(0, 0), (0, 1)]] := by decide
+example : ILS.thetaLift_BM [(2, 1)] 2 =
+    [[(0, 0), (-1, -1)], [(0, 0), (-2, 0)]] := by decide
+
+-- The AC recursion must retain the new marking after dispatching the lift.
+example : AC.step (AC.base .Bplus) .M 1 1 0 0 = [(1, [(0, 0), (-1, 0)])] := by decide
 
 end Tests
 
