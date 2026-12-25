@@ -59,6 +59,27 @@ uses the common dots of Definition 2.24(1) in Definition 8.5.
 The [Weyl and Pieri chapter](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weyl)
 derives the same indices from the paths in the branching formulas.
 
+For the groups of the construction paper use
+[`BMSZ.Construction.count?`](https://jiajunma.github.io/unipotentrepn/reader.html#cor:full_count).
+It includes the determinant coordinate on the residual orthogonal
+factor. For example, the count for `[3,2,2,1]` and signature `(4,4)`
+is 4 for SO and 8 for O. For the very even `[2,2]` at `(2,2)`
+one SO orientation suffices and the O count is 2.
+
+```lean
+import CombUnipotent.Construction.Examples
+open BMSZ
+
+example : Counting.count? [3,2,2,1] .D (4,4) = some 4 := by decide +kernel
+example : Construction.count? [3,2,2,1] .D (4,4) = some 8 := by decide +kernel
+example : Construction.count? [2,2] .D (2,2) = some 2 := by decide +kernel
+```
+
+The [exhaustion argument](https://jiajunma.github.io/unipotentrepn/reader.html#thm:exhaustion)
+derives the full count from the connected one. Its hypotheses specify
+the use of Howe correspondence, the associated cycle of the theta lift
+and Clifford theory.
+
 ### Painting and associated cycles
 
 For a dual partition, use

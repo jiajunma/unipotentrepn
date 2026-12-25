@@ -1,0 +1,282 @@
+\chapter{Exhaustion and the determinant twist}
+\label{chap:exhaustion}
+
+Here we pass from [BMSZb] to [BMSZ, \S\S5 and 12.1].
+We state separately the representation-theoretic inputs. In particular
+no equality for the number of representations of the full even
+orthogonal group is assumed in the proof of exhaustion.
+
+\section{The good part}
+
+\begin{definition}[The two parameter sets]
+  \label{def:full_labels}
+  \lean{BMSZ.Construction.Markings, BMSZ.Construction.ExtendedAt, BMSZ.Construction.twists, BMSZ.Construction.Labels}
+  \lean{BMSZ.Construction.extendedEquiv, BMSZ.Construction.card_extended, BMSZ.Construction.card_labels}
+  \leanok
+  \uses{thm:validated_count, thm:qfull}
+  Write $x$ for a good dual partition of type $s$, and $z$ for the
+  ordered signature. Let $E(x,s,z)$ consist of the special paintings
+  with their subsets of primitive pairs as in (3.8). For $C^*,D^*$
+  the subset is empty. Put
+  \[
+    d(x,s)=
+    \begin{cases}
+      2 & s=B\ \text{or}\ (s=D,\ x\ne\varnothing),\\
+      1 & \text{otherwise}.
+    \end{cases}
+    \qquad
+    P(x,s,z)=E(x,s,z)\times\{0,\ldots,d(x,s)-1\}.
+  \]
+  The selected families of [BMSZb] are in bijection with $E(x,s,z)$.
+  In type $B$ the two terminal labels $B^+,B^-$ already occur in
+  $E$. The second factor of $P$ acts by determinant.
+\end{definition}
+
+\begin{lemma}[Recovery in one step]
+  \label{lem:source_data}
+  \lean{BMSZ.Construction.Node, BMSZ.Construction.Node.pre, BMSZ.Construction.Node.post, BMSZ.Construction.Node.source, BMSZ.Construction.Node.cycle}
+  \lean{BMSZ.Construction.Node.source_kind, BMSZ.Construction.Node.orth_source, BMSZ.Construction.Node.source_data, BMSZ.Construction.Node.determinant, BMSZ.Construction.Node.recover}
+  \leanok
+  \uses{def:full_labels, thm:det_cancel, thm:cm_recover, thm:bd_inverse, thm:cm_inverse}
+  Let $p=(\tau,\wp)$ be an ordinary extended painting and $p'$ its
+  descent. For $B,D$ put $(i,j)=(0,\varepsilon_\tau)$, and for
+  $C,M$ put $(i,j)=(\varepsilon_\wp,0)$. Equality of the two
+  determinant-translated cycles for the same group first forces
+  equality of the two outer determinant bits. If $x\ne\varnothing$,
+  the untwisted cycle determines the signature of $p'$ and the bits
+  $i,j$. The data $p',z,i,j$ determine $p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Proposition 11.12 to recover the outer determinant and $j$
+  in the orthogonal cases. The source is then balanced with
+  prescribed dimension. In the other cases Proposition 11.17(b)
+  gives the source signature and $i$. Proposition 3.15 recovers
+  the painting. The descent of $\wp$ loses only the membership of
+  $(1,2)$ in the symplectic cases, which is exactly $i$.
+\end{proof}
+
+\begin{corollary}[Recovery along a chain]
+  \label{cor:history}
+  \lean{BMSZ.Construction.Node.history, BMSZ.Construction.Node.eq_of_empty, BMSZ.Construction.Node.history_injective}
+  \lean{BMSZ.Construction.rootEquiv, BMSZ.Construction.mergeB, BMSZ.Construction.nodeEquiv}
+  \leanok
+  \uses{lem:source_data}
+  For fixed $x,s,z$ the sequence of untwisted marked cycles at
+  successive descents determines the entire ordinary extended
+  painting. This holds for arbitrary good parity.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Induct on the number of rows. At the empty partition the ordered
+  signature distinguishes the two possible terminal labels in $B$.
+  At each earlier stage apply Lemma~\ref{lem:source_data}.
+\end{proof}
+
+\begin{definition}[Representation inputs for ordinary groups]
+  \label{def:howe_input}
+  \lean{BMSZ.Construction.Howe, BMSZ.Construction.Howe.twist, BMSZ.Construction.Howe.ordinaryMap, BMSZ.Construction.Realized}
+  \leanok
+  \uses{lem:source_data}
+  On isomorphism classes use the two invertible character twists
+  $\det$ and $\chi=1^{+,-}$. The Howe relation for the pair
+  $(s,z),(s',z')$ has at most one source for a given target.
+  The input from (3.16) and Theorem 5.1 is that
+  \[
+    (\pi_{p'}\otimes\det^i,\ \pi_p\otimes\chi^{-j})
+       \quad\text{belongs to this relation},\qquad
+    \operatorname{AC}(\pi_p\otimes\det^e)=\mathcal L(p)\otimes\det^e .
+  \]
+  We assume that these representations are in the specified packet.
+  For $C^*,D^*$ use the single signed diagram of
+  Theorem~\ref{thm:qfull} as the associated cycle.
+\end{definition}
+
+\begin{lemma}[Injectivity in Theorem 5.2]
+  \label{lem:howe_inj}
+  \lean{BMSZ.Construction.Howe.descent, BMSZ.Construction.Howe.history, BMSZ.Construction.Howe.injective, BMSZ.Construction.Howe.ordinary_injective}
+  \lean{BMSZ.Construction.starEquiv, BMSZ.Construction.Realized.injective}
+  \leanok
+  \uses{def:howe_input, cor:history, cor:qreal}
+  Under the preceding inputs the map on $P(x,s,z)$ is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compare associated cycles and cancel the common outer determinant.
+  The source groups now agree by Lemma~\ref{lem:source_data}.
+  Cancel the common post-twist, apply uniqueness in the Howe relation,
+  then cancel the common pre-twist. Iteration gives equality of the
+  two sequences in Corollary~\ref{cor:history}. For quaternionic
+  groups apply the signed diagram bijection directly.
+\end{proof}
+
+\section{The index two argument}
+
+\begin{definition}[Clifford theory input]
+  \label{def:clifford}
+  \lean{BMSZ.Construction.Clifford, BMSZ.Construction.Clifford.lift, BMSZ.Construction.Clifford.extension}
+  \leanok
+  For a nontrivial orthogonal space let $X$ and $Y$ be the packets
+  for $\mathrm O$ and $\mathrm{SO}$, and write $x\sim y$ if $y$
+  occurs in the restriction of $x$. Let $D$ denote determinant
+  twist on $X$ and $c$ conjugation on $Y$. Assume each element on
+  either side has a neighbour. For $x\sim y$ assume the neighbours
+  of $x$ are $\{y,cy\}$, those of $y$ are $\{x,Dx\}$, and
+  $Dx=x$ if and only if $cy\ne y$.
+\end{definition}
+
+\begin{lemma}[The upper bound and the equality case]
+  \label{lem:clifford_upper}
+  \lean{BMSZ.Construction.Clifford.det_involutive, BMSZ.Construction.Clifford.conj_involutive, BMSZ.Construction.Clifford.extension_surjective, BMSZ.Construction.Clifford.upper}
+  \lean{BMSZ.Construction.Clifford.free_iff, BMSZ.Construction.Clifford.unique_below, BMSZ.Construction.Clifford.extension_bijective, BMSZ.Construction.Clifford.saturated}
+  \leanok
+  \uses{def:clifford}
+  For finite $Y$ we have $|X|\le 2|Y|$. Equality is equivalent
+  both to freeness of $D$ and to $c$ acting trivially.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a neighbour $a(y)$ of each $y$. The map
+  $(y,e)\mapsto D^ea(y)$ is onto. If the sizes agree, it is
+  bijective, so $a(y)$ cannot be fixed by $D$. Conversely,
+  freeness gives each $x$ a unique neighbour and distinguishes
+  the two neighbours above each $y$.
+\end{proof}
+
+\begin{theorem}[Proposition 3.6 and Theorems 5.2, 3.16(b)]
+  \label{thm:exhaustion}
+  \lean{BMSZ.Construction.Multiplicity, BMSZ.Construction.Multiplicity.card, BMSZ.Construction.UpperInput, BMSZ.Construction.prop_3_6}
+  \lean{BMSZ.Construction.thm_5_2, BMSZ.Construction.thm_3_16_b}
+  \leanok
+  \uses{lem:clifford_upper, lem:howe_inj, thm:pieri_count}
+  Assume the connected packet has the multiplicity of the good
+  Pieri paths and use the Clifford input when $d=2$. For a finite
+  packet $U$, the map of Definition~\ref{def:howe_input} is bijective
+  and $|U|=d(x,s)|E(x,s,z)|$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The number of paths equals $|E(x,s,z)|$.
+  Lemma~\ref{lem:clifford_upper} gives the upper bound if $d=2$.
+  For $d=1$ the count already gives equality. Injectivity supplies
+  the reverse bound and hence surjectivity.
+\end{proof}
+
+\begin{theorem}[Associated cycles, Theorem 5.3]
+  \label{thm:packet_ac}
+  \lean{ACResult.IsMultiplicityFree.pre, BMSZ.Construction.SimpleSupport, BMSZ.Construction.Node.support, BMSZ.Construction.simple, BMSZ.Construction.Howe.thm_5_3_a}
+  \lean{BMSZ.Construction.bdEquiv, BMSZ.Construction.cmEquiv, BMSZ.Construction.quasi_standard, BMSZ.Construction.quasi_labels}
+  \lean{BMSZ.Construction.Howe.thm_5_3_b, BMSZ.Construction.thm_5_3_star}
+  \leanok
+  \uses{thm:exhaustion, thm:fixed_form, cor:qreal}
+  With the same inputs, all associated cycles are nonzero, with
+  coefficient one over pairwise distinct signed diagrams. In the
+  quasi-distinguished case they give a bijection onto the prescribed
+  fibre of admissible diagrams.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Determinant twist preserves each underlying signed diagram.
+  Use the fixed-form bijection after reindexing by the two possible
+  $B$ labels and the external determinant factor. For $D$ in
+  dimension zero this factor has order one. The quaternionic
+  correspondence already has a single summand.
+\end{proof}
+
+\section{From special to full orthogonal induction}
+
+\begin{lemma}[Proposition 12.1, pure bad parity]
+  \label{lem:two_orientations}
+  \lean{BMSZ.Construction.Clifford.Oriented, BMSZ.Construction.Clifford.Oriented.moves, BMSZ.Construction.Clifford.Oriented.fixed, BMSZ.Construction.Clifford.Oriented.unique_first}
+  \lean{BMSZ.Construction.Clifford.Oriented.exists_first, BMSZ.Construction.Clifford.Oriented.first_bijective, BMSZ.Construction.Clifford.Oriented.packetEquiv}
+  \leanok
+  \uses{def:clifford}
+  Suppose $Y=Y_1\sqcup Y_2$ with $c$ interchanging the two parts,
+  as supplied by (12.1)--(12.2) for the nonempty very even case
+  of type $D$. Then $D$ fixes every $x$ and induction from $Y_1$
+  alone gives a bijection onto $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every conjugate pair has one element in each part. Each $x$ lies
+  above exactly one member of $Y_1$ and has reducible restriction.
+  Its two determinant translates coincide. It follows that each
+  member of $Y_1$ has only one neighbour.
+\end{proof}
+
+\begin{lemma}[Proposition 12.1 and the square on p.~75]
+  \label{lem:orthogonal_square}
+  \lean{BMSZ.Construction.Clifford.Normalizes, BMSZ.Construction.Clifford.free_of_lower, BMSZ.Construction.Clifford.prop_12_1_good, BMSZ.Construction.Clifford.Square}
+  \lean{BMSZ.Construction.Clifford.Square.surjective, BMSZ.Construction.Clifford.Square.injective, BMSZ.Construction.Clifford.thm_2_3_good}
+  \leanok
+  \uses{lem:clifford_upper, thm:exhaustion}
+  Suppose the residual orthogonal space is nonzero. Write $X_g,Y_g$
+  for its two packets and $H$ for the general linear packet.
+  Assume that the lower induction $L:H\times Y_g\to Y$ is
+  bijective and commutes with conjugation on the orthogonal factor.
+  Suppose $|X_g|=2|Y_g|$ and the upper induction $F:H\times X_g\to X$
+  satisfies
+  \[
+     x\sim y\Longrightarrow F(a,x)\sim L(a,y),\qquad
+     F(a,D_gx)=D F(a,x).
+  \]
+  Then $D$ acts freely and $F$ is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation acts trivially on $Y_g$ and hence on $Y$. This
+  proves freeness. For any element of $X$, lift a constituent by
+  $L$ and then choose a neighbour in $X_g$. The result or its
+  twist maps to the given element. Equal images have the same
+  constituent below. Injectivity of $L$ now recovers the general
+  linear factor and the constituent in $Y_g$. The remaining two
+  possibilities are distinguished by equivariance and freeness.
+\end{proof}
+
+\begin{theorem}[The finite argument of Theorem 2.3]
+  \label{thm:full_induction}
+  \lean{BMSZ.Construction.Factorization, BMSZ.Construction.Factorization.bijective, BMSZ.Construction.Factorization.connected, BMSZ.Construction.no_induction, BMSZ.Construction.no_oriented}
+  \lean{BMSZ.Construction.thm_2_3_single, BMSZ.Construction.thm_2_3_double, BMSZ.Construction.Clifford.thm_2_3_bad, BMSZ.Construction.thm_2_3_oriented}
+  \lean{BMSZ.Construction.Clifford.thm_2_3_bad_star, BMSZ.Construction.thm_2_3_star, BMSZ.Construction.split_D, BMSZ.Construction.packet_size}
+  \leanok
+  \uses{cor:mixed_induction, thm:exhaustion, lem:two_orientations, lem:orthogonal_square}
+  With the factorization and multiplicity inputs of [BMSZb, \S9],
+  the preceding lift and index two inputs, and compatibility of the
+  induction maps, parabolic induction is bijective when the space
+  contains the requisite isotropic subspace. In the excluded cases
+  the target packet is empty.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The lower bijection follows from the two injections of (9.5)
+  and the Pieri multiplicities. For a nonzero residual orthogonal
+  space derive $|X_g|=2|Y_g|$ by Theorem~\ref{thm:exhaustion}
+  before applying Lemma~\ref{lem:orthogonal_square}. For $D$ with
+  all dual rows even the signature must be $(n_b,n_b)$. In positive
+  dimension use Lemma~\ref{lem:two_orientations} and transitivity
+  of induction. For $D^*$ the second packet is empty by the
+  relevance condition. For the other groups the lower count applies
+  directly. Emptiness passes from the lower packet to the upper one
+  by existence of constituents.
+\end{proof}
+
+\begin{corollary}[Two executable counts]
+  \label{cor:full_count}
+  \lean{BMSZ.Construction.Induced, BMSZ.Construction.inducedEquiv, BMSZ.Construction.fromPieri, BMSZ.Construction.count, BMSZ.Construction.count?}
+  \lean{BMSZ.Construction.count_spec, BMSZ.Construction.count?_spec, BMSZ.Construction.count_D, BMSZ.Construction.count_B, BMSZ.Construction.count_examples, BMSZ.Construction.mixed_examples}
+  \lean{BMSZ.Construction.det, BMSZ.Construction.det_fixed_iff, BMSZ.Construction.prop_12_1_indices, BMSZ.Construction.prop_12_1_bv}
+  \leanok
+  \uses{def:full_labels, thm:pieri_count, thm:validated_count}
+  For a valid input let $N$ be the count of [BMSZb] with the
+  relevant orientation in $D^*$. The size of the induction
+  parameter set is $d(x_g,s)N$. In $D$ the determinant action
+  fixes a parameter if and only if all rows of $x$ are even.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply the equivalences of the two Levi factors. The extra bit
+  belongs to the residual factor and is reversed by determinant.
+  Its range has size one in type $D$ precisely if $x_g$ is empty.
+  This includes dimension zero. For example, $(2,2)$ gives two
+  parameters for $\mathrm O(2,2)$ and one for $\mathrm O^*(4)$.
+\end{proof}
