@@ -16,6 +16,7 @@ import CombUnipotent.MYD.Chain
 import CombUnipotent.Classical.RealForm
 import CombUnipotent.Classical.Models
 import CombUnipotent.Classical.Trace
+import CombUnipotent.Classical.Weights
 import CombUnipotent.Classical.HoweSwap
 import CombUnipotent.Classical.Equivariance
 import CombUnipotent.Classical.Descent
