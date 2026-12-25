@@ -22,6 +22,7 @@
 | Construction §11.3，引理 11.10 | 严格分支和等行分支的推导 | 若 $r_2=r_3>0$，增加假设 $r_3>r_5$。引理 11.13 已满足 |
 | Construction §11.5，v6 (11.28)，v7 (11.25) | $C$ 的指数，以及两支用截断前的签名计算指数 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
 | Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
+| Counting §8.2，页 54 | 命题 8.1、8.2 的求和指标 | 在 $(c,d)$ 的取值范围中加 $n_b-c-d\le 2t$ |
 | Counting 定义 8.5，页 57–58 | (8.6)、(8.7) 和两侧允许的颜色 | 补上定义 2.24(1) 的条件，即两图的圆点格集合相同 |
 | Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | $\widetilde\tau_b$ 的标记从 $(\mathcal O'_b,\mathcal O'_b)$ 改为 $(\tau_{L,b},\tau_{R,b})$ |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
@@ -109,6 +110,12 @@ quasi-distinguished，因而不出现正的 $r_2=r_3$。
 命题 4.12 和 4.13 的组合结论对一般输入仍成立。
 
 ## 3. 按签名计数
+
+**B 型 Cartan 参数。** 取 $\mathrm{SO}(3,2)$ 和 $\check{\mathcal O}=(1^4)$。
+这时 $n_b=2$，原文允许 $t=a=c=d=0$，会给出 $t_1=1,t_2=-1$。
+加上 $n_b-c-d\le 2t$ 恰好保证两个指数非负。逆向由
+$t=t_1+t_2$ 和 $a=c+d+a_g$ 恢复原参数，见
+[CartanB.lean](../lean/CombUnipotent/CountingProof/CartanB.lean)。
 
 **坏奇偶部分。** 对 $B$ 型 $(1,1)$，左图只有一格，右图为空。
 仅按定义 8.5 的三个条件，左格可填 $\bullet,c,d$，共三种。
