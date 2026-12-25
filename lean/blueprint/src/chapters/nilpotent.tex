@@ -1,0 +1,182 @@
+\chapter{Nilpotent conjugacy and the inducing flag}
+\label{chap:nilpotent}
+
+All spaces in this chapter are finite dimensional over $\mathbb C$.
+Write $r_i(T)=\dim\operatorname{im}T^i$ and
+$c_i(T)=r_{i-1}(T)-r_i(T)$ for $i\ge1$. Thus $c_i$ is the
+height of column $i$. We allow trailing zeroes.
+
+\section{Conjugacy over the complex numbers}
+
+\begin{lemma}[Extending identifications of string generators]
+  \label{lem:jordan_match}
+  \lean{BMSZ.Orbit.Jordan.lower, BMSZ.Orbit.Jordan.lower_eq, BMSZ.Orbit.Jordan.Head, BMSZ.Orbit.Jordan.exists_head, BMSZ.Orbit.Jordan.ker_generated, BMSZ.Orbit.Jordan.spans}
+  \lean{BMSZ.Orbit.Jordan.Head.dim, BMSZ.Orbit.Jordan.dimension, BMSZ.Orbit.Jordan.Match, BMSZ.Orbit.Jordan.Match.graph, BMSZ.Orbit.Jordan.Match.dim_graph, BMSZ.Orbit.Jordan.Match.extend}
+  \lean{BMSZ.Orbit.Jordan.similar_of_ranks, BMSZ.Orbit.Jordan.ranks_of_similar, BMSZ.Orbit.Jordan.similar_iff}
+  \leanok
+  Put $K_i=\ker T^i$ and
+  $D_n=K_{n+1}\cap(K_n+\operatorname{im}T)$.
+  Choose $H_n$ complementing $D_n$ in $K_{n+1}$.
+  Then $\dim H_n=c_{n+1}-c_{n+2}$. For two nilpotent operators
+  $T,U$, any linear identifications of their respective $H_n$
+  extend to a similarity. In particular the ranks of all powers
+  are complete invariants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $D_n$ under $T^n$ is
+  $K_1\cap\operatorname{im}T^{n+1}$ with kernel $K_n$.
+  The dimension formula follows. The $T$-stable span of the $H_n$
+  contains every $K_i$ modulo $\operatorname{im}T$ by induction
+  on $i$, so it is all of $V$ by nilpotence. Telescoping gives
+  $\sum_n(n+1)\dim H_n=\dim V$.
+  For identifications $f_n$, take the span of
+  $(T^j x,U^j f_nx)$ with $x\in H_n$ and $0\le j\le n$.
+  Each projection is onto. The dimension bound just proved
+  makes both projections bijective. This graph is stable under
+  $T\oplus U$.
+\end{proof}
+
+\begin{lemma}[A commuting square root]
+  \label{lem:commuting_root}
+  \lean{BMSZ.Orbit.SquareRoot.coefficient, BMSZ.Orbit.SquareRoot.lift, BMSZ.Orbit.SquareRoot.complex, BMSZ.Orbit.SquareRoot.unipotent}
+  \lean{BMSZ.Orbit.SquareRoot.invertible, BMSZ.Orbit.SquareRoot.eval_commute, BMSZ.Orbit.SquareRoot.eval_adjoint, BMSZ.Orbit.SquareRoot.real_root}
+  \leanok
+  Every invertible complex operator $A$ has a polynomial square
+  root. The root commutes with all operators commuting with $A$
+  and is self-adjoint for any bilinear form for which $A$ is
+  self-adjoint. For unipotent $A$ the coefficients can be real.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Remove factors of $X$ from an annihilating polynomial using
+  injectivity. Build a solution of $q^2-X=pr$ one linear factor
+  of the modulus at a time. To adjoin $X-a$, replace $q$ by
+  $q+cp$. If $p(a)\ne0$ choose $c$ to make the new value at $a$
+  a square root of $a$. Otherwise $q(a)\ne0$ and
+  $c=-r(a)/(2q(a))$ works. For $p=(X-1)^j$ one may work over
+  $\mathbb R$ throughout. Evaluate the resulting polynomial at $A$.
+\end{proof}
+
+\begin{theorem}[Complex isometry orbits]
+  \label{thm:nilpotent_isometry}
+  \lean{BMSZ.Orbit.Jordan.ratio, BMSZ.Orbit.Jordan.ratio_apply, BMSZ.Orbit.Jordan.ratio_injective, BMSZ.Orbit.Jordan.ratio_adjoint, BMSZ.Orbit.Jordan.ratio_commute, BMSZ.Orbit.Jordan.correction, BMSZ.Orbit.Jordan.adjusted}
+  \lean{BMSZ.Orbit.nilpotent_isometry}
+  \leanok
+  \uses{lem:jordan_match, lem:commuting_root}
+  For two nondegenerate bilinear forms of the same symmetry type,
+  two skew nilpotent operators admit an intertwining isometry
+  exactly when the ranks of their powers agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Given a similarity $f$, define $A$ by
+  $B(Ax,y)=B'(fx,fy)$. Nondegeneracy makes $A$ invertible.
+  Symmetry makes it self-adjoint, and skew-adjointness of the
+  two operators gives $AT=TA$. If $R$ is the square root in
+  Lemma~\ref{lem:commuting_root}, then $fR^{-1}$ works.
+  Conversely every intertwining isometry preserves the ranks.
+\end{proof}
+
+\section{A parabolic with zero residual space}
+
+\begin{proposition}[A canonical isotropic subspace]
+  \label{prop:half_flag}
+  \lean{BMSZ.Orbit.HalfFlag.piece, BMSZ.Orbit.HalfFlag.stage, BMSZ.Orbit.HalfFlag.space, BMSZ.Orbit.HalfFlag.space_inf, BMSZ.Orbit.HalfFlag.equivariant, BMSZ.Orbit.HalfFlag.invariant, BMSZ.Orbit.HalfFlag.null}
+  \lean{BMSZ.Orbit.HalfFlag.slice, BMSZ.Orbit.HalfFlag.overlap, BMSZ.Orbit.HalfFlag.stage_step, BMSZ.Orbit.HalfFlag.column_block, BMSZ.Orbit.HalfFlag.repeated, BMSZ.Orbit.HalfFlag.block_columns, BMSZ.Orbit.HalfFlag.dim_half, BMSZ.Orbit.HalfFlag.even_rank}
+  \leanok
+  For skew nilpotent $T$ put
+  \[
+    P(T)=\sum_{i\ge1}\ker T^i\cap\operatorname{im}T^i .
+  \]
+  This equivariant subspace is invariant and totally isotropic.
+  The columns of the restriction have heights $c_2,c_4,\ldots$.
+  Thus if the columns of $T$ are $b_1,b_1,b_2,b_2,\ldots$,
+  then $P(T)$ has half the ambient dimension, and the general
+  linear block has columns $b=(b_1,b_2,\ldots)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A summand of index $i$ pairs to zero with any summand of index
+  $j\ge i$, by moving $T^j$ across the pairing. The partial sum
+  through $i$ equals $P(T)\cap\ker T^i$. Its intersection with
+  the next summand is $\ker T^i\cap\operatorname{im}T^{i+1}$.
+  Since $\dim(\ker T^a\cap\operatorname{im}T^b)=r_b-r_{a+b}$,
+  the increment is $c_{2i+2}$. This computes all columns of
+  the restriction.
+\end{proof}
+
+\begin{theorem}[Uniqueness at maximal rank]
+  \label{thm:unique_inducing}
+  \lean{BMSZ.Orbit.HalfFlag.orthogonal_image, BMSZ.Orbit.HalfFlag.outer_rank, BMSZ.Orbit.HalfFlag.selfdual, BMSZ.Orbit.HalfFlag.half_bound, BMSZ.Orbit.HalfFlag.uniqueness}
+  \lean{BMSZ.Orbit.HalfFlag.Inducing, BMSZ.Orbit.HalfFlag.inducing_iff, BMSZ.Orbit.HalfFlag.det_centralizer}
+  \leanok
+  \uses{prop:half_flag, lem:flag_stabilizer}
+  For any half-dimensional totally isotropic $P$ one has
+  $r_{2i}(T)\le 2\dim T^i P$. If the columns of $T$ are the
+  adjacent doubles of $b$, the only invariant such $P$ with
+  restriction of columns $b$ is $P(T)$. Every isometry commuting
+  with $T$ then has determinant one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $U=\operatorname{im}T^i$, $R=U\cap P$ and $d=\dim T^i P$.
+  By duality and $P^\perp=P$, $\dim U-\dim R=d$.
+  Now $\dim T^i R\le d$, so $\dim T^i U\le2d$.
+  Equality forces $\ker T^i\cap R=\ker T^i\cap U$.
+  With the indicated columns equality holds for every $i$.
+  Thus $P(T)\subset P$ and the dimensions agree. Apply the
+  determinant formula for the stabilizer of $P(T)$.
+\end{proof}
+
+\begin{theorem}[The two special orbits of Counting Lemma 2.17]
+  \label{thm:two_orbits}
+  \lean{BMSZ.Orbit.SpecialOrbit, BMSZ.Orbit.SpecialOrbit.space, BMSZ.Orbit.SpecialOrbit.columns, BMSZ.Orbit.SpecialOrbit.skew, BMSZ.Orbit.conjugate_by, BMSZ.Orbit.very_even_special}
+  \lean{BMSZ.Orbit.HalfFlag.InductionAt, BMSZ.Orbit.HalfFlag.orbit_iff, BMSZ.Orbit.HalfFlag.same_iff, BMSZ.Orbit.HalfFlag.over_flag, BMSZ.Orbit.HalfFlag.two_orbits}
+  \leanok
+  \uses{thm:nilpotent_isometry, thm:unique_inducing, thm:special_flags}
+  Let $T$ be a skew matrix with the doubled columns above in a
+  nonzero orthogonal space. Its full orbit consists of exactly two
+  special orthogonal orbits. Two matrices in it are specially
+  conjugate if and only if their canonical subspaces belong to
+  the same special orbit. A representative over a given isotropic
+  half-dimensional $P$ with block $b$ occurs in the special orbit
+  of $T$ exactly when $P$ belongs to the orbit of $P(T)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A full isometry intertwining two matrices carries their canonical
+  spaces to one another. Its determinant is fixed by this transport,
+  since the stabilizer has determinant one. Conversely transport the
+  matrix by any isometry taking its canonical space to $P$ and apply
+  Theorem~\ref{thm:unique_inducing}. Both components occur because
+  transport by a determinant $-1$ isometry exchanges them.
+\end{proof}
+
+\begin{corollary}[Real flags in Counting (2.11)]
+  \label{cor:matrix_classes}
+  \lean{BMSZ.Orbit.HalfFlag.very_even_columns, BMSZ.Orbit.HalfFlag.real_iff, BMSZ.Counting.doubled, BMSZ.Counting.unique_real_inducing, BMSZ.Counting.MatrixClasses, BMSZ.Counting.matrix_classes_of_one}
+  \leanok
+  \uses{cor:very_even, thm:levi_induction, thm:two_orbits, thm:flag_classes}
+  Suppose that the dual input in $D$ or $D^*$ is very even.
+  Given one skew matrix with the computed BV diagram, one can
+  choose representatives covering all special orbits and matching
+  their inducing flag components. For a fixed orbit, the real
+  inducing flags form at most one orbit under the real group.
+  For nonzero $D^*$ exactly one of the two classes has real flags.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The good diagram is empty and every GL column occurs twice.
+  Transport the matrix to the representatives of
+  Theorem~\ref{thm:flag_classes}. Use Theorem~\ref{thm:two_orbits}
+  in positive dimension. In dimension zero both labels coincide.
+  On real flags complex special equivalence implies real special
+  equivalence. The real point test therefore gives the claim.
+\end{proof}
+
+The real point in this assertion is a flag. We use the usual
+description of induction by the dense orbit meeting the prescribed
+Levi type. The matrix statements above specify the incidence and
+the two components separately from that geometric description.
+The numbering of dual orbits via (8.4) is a further convention.
