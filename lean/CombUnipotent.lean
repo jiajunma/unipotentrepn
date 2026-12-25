@@ -73,6 +73,4 @@ import CombUnipotent.MYD.CMQuasi
 import CombUnipotent.MYD.FixedForm
 import CombUnipotent.MYD.BalancedCollision
 import CombUnipotent.MYD.TailRecovery
-import CombUnipotent.Orbit.ParabolicRank
-import CombUnipotent.Orbit.ParabolicIndex
-import CombUnipotent.Orbit.SignedRecognition
+import CombUnipotent.Orbit.SignedBlock

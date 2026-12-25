@@ -126,6 +126,27 @@ theorem prop_A_6_b (hk : finrank ℂ (ker P.N) ≤ finrank ℂ U) :
       omega
     · rfl
 
+/-- The same two-dimensional quotient controls the index in A.7(b)
+and both signs of the length-two pair in the last line of (9.37). -/
+theorem symplectic_level (hk : finrank ℂ U < finrank ℂ (ker P.N)) (ho : o = false)
+    (he : (finrank ℂ (ker P.N) - finrank ℂ U) % 2 = 1) :
+    DoubleLevel H P.block (axis U V W) 1 := by
+  have hd := h.triple
+  simp [collapsed,not_le.mpr hk,ho,he] at hd
+  have hs : H.ε = -1 := by rw [h.symmetry,h.sign,ho]; rfl
+  have hr := h.rank_two_formula
+  rw [h.dim_radical,h.dim_residual,ho,he] at hr
+  have hu := P.N.finrank_range_add_finrank_ker
+  have ht := rank_step P.block 2
+  rw [h.rank_tail h.disjoint 0,show powerRank P.N (0+1) = finrank ℂ (range P.N) by
+    rw [powerRank,pow_one]] at ht
+  have hp : 0 < finrank ℂ U := by simp only [Bool.false_eq_true,↓reduceIte] at hr; omega
+  refine ⟨h.lie,h.real,h.stable,h.axis_one hk,by rw [dim_axis]; omega,
+    by simp only [dim_axis,Nat.reduceAdd]; omega,?_,h.iso_one hk⟩
+  intro x y
+  rw [pow_one,eq_neg_of_add_eq_zero_left (h.lie x y),H.B_swap (P.block y) x,hs,
+    neg_one_mul,neg_neg]
+
 /-- The omitted calculation in Proposition A.7(b). -/
 theorem prop_A_7_b (hk : finrank ℂ U < finrank ℂ (ker P.N)) :
     orbitIndex H P.block (axis U V W) =
@@ -137,22 +158,7 @@ theorem prop_A_7_b (hk : finrank ℂ U < finrank ℂ (ker P.N)) :
     simp only [Bool.and_eq_true,Bool.not_eq_true',beq_iff_eq] at he
     have hs : H.ε = -1 := by rw [h.symmetry,h.sign,he.1]; rfl
     rw [he.1,he.2]
-    have hc := congrArg Triple.b hd
-    have hl := congrArg Triple.c hd
-    simp only at hc hl
-    have hr := h.rank_two_formula
-    rw [h.dim_radical,h.dim_residual,he.1,he.2] at hr
-    have hu := P.N.finrank_range_add_finrank_ker
-    have ht := rank_step P.block 2
-    rw [h.rank_tail h.disjoint 0,show powerRank P.N (0+1) = finrank ℂ (range P.N) by
-      rw [powerRank,pow_one]] at ht
-    have hp : 0 < finrank ℂ U := by simp only [Bool.false_eq_true,↓reduceIte] at hr; omega
-    refine DoubleLevel.index_two_symplectic
-      ⟨h.lie,h.real,h.stable,h.axis_one hk,by rw [dim_axis]; omega,
-        by simp only [dim_axis,Nat.reduceAdd]; omega,?_,h.iso_one hk⟩ hs
-    intro x y
-    rw [pow_one,eq_neg_of_add_eq_zero_left (h.lie x y),H.B_swap (P.block y) x,hs,
-      neg_one_mul,neg_neg]
+    exact (h.symplectic_level hk he.1 he.2).index_two_symplectic hs
   · rename_i he
     have hc := congrArg Triple.b hd
     simp only at hc
