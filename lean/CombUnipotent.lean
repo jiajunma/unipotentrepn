@@ -37,3 +37,4 @@ import CombUnipotent.Classical.Marking
 import CombUnipotent.Classical.RankOne
 import CombUnipotent.Analysis.Parameters
 import CombUnipotent.Analysis.Oscillator
+import CombUnipotent.Analysis.Haar
