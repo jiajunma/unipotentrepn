@@ -213,3 +213,4 @@ import CombUnipotent.Orbit.StringFamily
 import CombUnipotent.Orbit.SignedExistence
 import CombUnipotent.Orbit.ComplexPartition
 import CombUnipotent.Orbit.ComplexExistence
+import CombUnipotent.Orbit.HermitianOperator
