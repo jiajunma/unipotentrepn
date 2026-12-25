@@ -176,3 +176,4 @@ import CombUnipotent.Orbit.UnitaryMatch
 import CombUnipotent.Orbit.CompactReal
 import CombUnipotent.Orbit.ComplexFlags
 import CombUnipotent.Orbit.NullComplement
+import CombUnipotent.Orbit.FlagMove
