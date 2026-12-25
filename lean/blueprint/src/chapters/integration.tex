@@ -1,0 +1,380 @@
+\chapter{Matrix coefficients and absolute convergence}
+\label{chap:integration}
+
+\begin{remark}
+The references here use [BMSZ] v7. Its Proposition 6.12, Lemma 6.13 and
+Theorem 6.15 are Proposition 6.11, Lemma 6.12 and Theorem 6.14 in v6.
+Write $N=|s|$, $N'=|s'|$ and $N''=|s''|$ for dimensions of the complex
+defining spaces. A lift goes from $s'$ to $s$. The exponent of the input
+is denoted by $\mu$ to distinguish it from $\nu'=\nu_{s'}$. Write
+$\nu=\nu_s$. The paper correction gives the short replacements. This
+chapter derives the estimates, including the endpoint in the induction.
+\end{remark}
+
+\section{Cartan coordinates and the growth definition}
+
+\begin{definition}[Parameters in (6.4)]
+  \label{def:cartan_exponents}
+  \lean{BMSZ.Analysis.Kind, BMSZ.Analysis.Kind.dual, BMSZ.Analysis.Kind.nu, BMSZ.Analysis.Kind.extra, BMSZ.Analysis.Kind.mult, BMSZ.Analysis.Kind.alpha, BMSZ.Analysis.Kind.beta, BMSZ.Analysis.Kind.delta}
+  \lean{BMSZ.Analysis.Coord, BMSZ.Analysis.mass, BMSZ.Analysis.moment, BMSZ.Analysis.rho, BMSZ.Analysis.growth}
+  \leanok
+  The table gives $c$, the multiplicity of each positive weight in the
+  defining space, and $e=\nu_s^+-\nu_s$.
+  \[
+  \begin{array}{c|rrrrrr}
+   s & B & C & D & M & C^* & D^*\\ \hline
+   c & 1 & 1 & 1 & 1 & 2 & 2\\
+   \nu_s & N-2 & N & N-2 & N & N-1 & N-3\\
+   e & 1 & 0 & 0 & 0 & 1 & 1
+  \end{array}
+  \]
+  Put $a=c/2$, $b=c^2$, $\delta=b/a=2c$. For Cartan coordinates
+  $t_0\ge\cdots\ge t_{n-1}\ge0$, indexed from zero, put
+  \[
+    T=\sum_i |t_i|,\qquad I(t)=\sum_i i|t_i|,\qquad
+    \rho_s(t)=a\nu T-bI(t).
+  \]
+  Write $r,R$ for the source coordinates and their sum. The absolute
+  values extend majorants to the full coordinate spaces.
+\end{definition}
+
+\begin{definition}[Structural hypotheses]
+  \label{def:cartan_inputs}
+  \lean{BMSZ.Analysis.Cartan, BMSZ.Analysis.Density, BMSZ.Analysis.HC, BMSZ.Analysis.Input}
+  \leanok
+  \uses{def:cartan_exponents}
+  Assume the usual Cartan integration formula for nonnegative radial
+  functions, with the Haar normalization and the chamber indicator in
+  $J_s$. Assume the restricted root formula above and the bounds
+  \[
+    0\le J_s(t)\ll e^{2\rho_s(t)},\qquad
+    e^{-\rho_s(t)}\ll\Xi_s(t)\ll (1+T)^k e^{-\rho_s(t)}.
+  \]
+  In Lean the integration formula is an equality of nonnegative
+  integrals, allowed to be infinite. Outside the chamber one may set
+  $J_s=0$ and extend $\Xi_s$ by $e^{-\rho_s}$. A radial majorant for
+  the input coefficient is taken measurable, as in Definition 6.5.
+\end{definition}
+
+\begin{lemma}[Comparison for arbitrary real exponents]
+  \label{lem:psi_comparison}
+  \lean{BMSZ.Analysis.psi, BMSZ.Analysis.log_cosh_bounds, BMSZ.Analysis.log_psi, BMSZ.Analysis.log_psi_bounds, BMSZ.Analysis.psi_comparison}
+  \lean{BMSZ.Analysis.invariantPoly, BMSZ.Analysis.invariantPoly_le, BMSZ.Analysis.poly_le_invariant, BMSZ.Analysis.IsBounded, BMSZ.Analysis.ExpBound, BMSZ.Analysis.isBounded_iff}
+  \leanok
+  \uses{def:cartan_inputs}
+  For every $\eta\in\mathbb R$, the radial bound of Definition 6.5 is
+  equivalent, up to a constant and a polynomial factor, to
+  \[
+     F(t)\le C(1+T)^k e^{-a\eta T-\rho_s(t)}.
+  \]
+  For the invariant polynomial one can use a constant times
+  $(1+\sum_i t_i^2)^l$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pairing the eigenvalues $e^{t_i},e^{-t_i}$ gives
+  $\Psi_s(t)=\prod_i\cosh(t_i/2)^{-c}$.
+  Since $|x|-\log 2\le\log\cosh x\le|x|$, the quotient
+  $\Psi_s^\eta/e^{-a\eta T}$ and its reciprocal are at most
+  $\exp(|\eta|cn\log 2)$. Use the two bounds on $\Xi_s$.
+  The inequalities $1+\sum_i t_i^2\le(1+T)^2$ and
+  $1+T\le(1+n)(1+\sum_i t_i^2)$ compare the polynomials.
+  On the chamber $\sum_i t_i^2$ is the restriction of
+  $\mathrm{tr}(H^2)/(2c)$ on the Cartan tangent space.
+\end{proof}
+
+\section{The joint oscillator coefficient}
+
+\begin{definition}[Normal form in the Schrödinger model]
+  \label{def:schrodinger}
+  \lean{BMSZ.Analysis.Model, BMSZ.Analysis.dilate, BMSZ.Analysis.schrodinger, BMSZ.Analysis.weightSum, BMSZ.Analysis.InModel}
+  \leanok
+  \uses{def:cartan_exponents}
+  Use the standard symplectic Cartan normal form. After two compact
+  transformations the coefficient on Schwartz vectors $u,v$ has the form
+  \[
+      z e^{-\sum_\ell w_\ell/2}
+      \int u(e^{-w}x)\overline{v(x)}\,dx,\qquad |z|=1.
+  \]
+  Here the $w_\ell$ are the nonnegative parameters. For each $i,j$
+  the tensor weights contribute $c^2$ copies of both $|t_i+r_j|$ and
+  $|t_i-r_j|$. The remaining contribution to the sum of parameters is
+  $c(N'-2cm)T+c(N-2cn)R$, where $n,m$ are the respective ranks.
+  The model action and weight multiplicities are structural inputs.
+\end{definition}
+
+\begin{lemma}[Uniform seminorms]
+  \label{lem:compact_uniform}
+  \lean{BMSZ.Analysis.compact_uniform, BMSZ.Analysis.lOne, BMSZ.Analysis.continuous_lOne, BMSZ.Analysis.lOne_apply, BMSZ.Analysis.schrodinger_bound}
+  \leanok
+  \uses{def:schrodinger}
+  The integral is absolutely convergent. In absolute value the coefficient
+  is bounded by $e^{-\sum w_\ell/2}P(u)Q(v)$ for continuous seminorms
+  independent of both compact transformations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bound the first vector pointwise by its Schwartz seminorm of order
+  $(0,0)$ and integrate the absolute value of the second. The map into
+  $L^1$ is continuous. For a continuous seminorm $p$ and a compact
+  family of linear operators $A_k$ with jointly continuous evaluation,
+  $q(x)=\sup_k p(A_kx)$ is a continuous seminorm. Compactness bounds
+  the individual suprema and gives continuity of their maximum.
+\end{proof}
+
+\begin{theorem}[Corrected Lemma 6.8]
+  \label{thm:oscillator_joint}
+  \lean{BMSZ.Analysis.paired_weights, BMSZ.Analysis.weightSum_joint, BMSZ.Analysis.mixed, BMSZ.Analysis.joint, BMSZ.Analysis.oscillator_bound, BMSZ.Analysis.joint_right_zero}
+  \leanok
+  \uses{lem:compact_uniform}
+  For the two simultaneous Cartan variables the uniform bound is
+  \[
+    P(u)Q(v)\exp K(t,r),\qquad
+    K(t,r)=-aN'T-aNR+b\sum_{i,j}\min(|t_i|,|r_j|).
+  \]
+  With one variable zero this gives the original one-group decay.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute
+  $|x+y|+|x-y|=2(|x|+|y|-\min(|x|,|y|))$
+  in the sum in Definition~\ref{def:schrodinger}. The multiples of
+  $mT$ and $nR$ cancel the corresponding zero-weight corrections.
+  The resulting $-\sum_\ell w_\ell/2$ equals $K(t,r)$.
+\end{proof}
+
+\section{The first integral}
+
+\begin{lemma}[Splitting the mixed weights]
+  \label{lem:mixed_weights}
+  \lean{BMSZ.Analysis.loss, BMSZ.Analysis.mixed_bound, BMSZ.Analysis.excess, BMSZ.Analysis.excess_eq, BMSZ.Analysis.first_exponent}
+  \leanok
+  \uses{thm:oscillator_joint, lem:psi_comparison}
+  Set $D=\mu+N-\nu'>0$, $L(D)=(\delta-D)_+$ and
+  $\eta=N'-\nu-L(D)$. After multiplying by the input and the density,
+  the exponent satisfies
+  \[
+     K(t,r)-a\mu R+\rho_{s'}(r)
+     \le -a\eta T-\rho_s(t)-aD\sum_j (|r_j|-T)_+ .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $i>j$ bound the minimum by $|t_i|$. There are at most $i$
+  such terms per row. For $i<j$ use $|r_j|$ with at most $j$ terms
+  per column. On the diagonal use
+  \[
+    b\min(|t_i|,|r_i|)\le aL(D)|t_i|+aD\min(|r_i|,T).
+  \]
+  This follows from $b\le a(L(D)+D)$ and $|t_i|\le T$.
+  Subtracting $aDR$ gives the assertion. The argument applies to
+  rectangular arrays, even when one of the ranks is zero.
+\end{proof}
+
+\begin{lemma}[Polynomial cost of the interval]
+  \label{lem:radial_integral}
+  \lean{BMSZ.Analysis.atom_integrable, BMSZ.Analysis.envelope_bound, BMSZ.Analysis.integral_envelope, BMSZ.Analysis.poly_le_prod, BMSZ.Analysis.poly_exp_integrable, BMSZ.Analysis.radial_integral}
+  \leanok
+  \uses{lem:mixed_weights}
+  For $d>0$ and $T\ge0$,
+  \[
+    \int_{\mathbb R^m}(1+R)^k
+       \exp\left(-d\sum_j (|r_j|-T)_+\right)dr
+       \le C_{k,m,d}(1+T)^{(k+1)m}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bound $1+R$ by $\prod_j(1+|r_j|)$. In one variable put
+  $h(x)=(1+|x|)^k e^{-d|x|}$. After division by $(1+T)^k$
+  the integrand is dominated by
+  $\mathbf 1_{[-T,T]}(x)+h(x-T)+h(x+T)$.
+  This has integral $2T+2\int h$. Taking products proves the claim
+  with $C_{k,m,d}=(2+2\int h)^m$.
+\end{proof}
+
+\begin{theorem}[Absolute estimate in (6.7) and Proposition 6.12]
+  \label{thm:haar_lift}
+  \lean{BMSZ.Analysis.integrate_radial, BMSZ.Analysis.lift_absolute, BMSZ.Analysis.Input.bound, BMSZ.Analysis.cartan_lift, BMSZ.Analysis.model_lift, BMSZ.Analysis.Cartan.integrate, BMSZ.Analysis.haar_lift}
+  \leanok
+  \uses{def:cartan_inputs, lem:mixed_weights, lem:radial_integral, lem:psi_comparison}
+  Let $F$ be a nonnegative $\mu$-bounded majorant on the source. There
+  is an $\eta$-bounded positive function $U$ independent of the vectors
+  such that, whenever
+  $|f_t(g')|\le A e^{K(t,r(g'))}F(r(g'))$ and $f_t$ is measurable,
+  \[
+     \left|\int_{G_{s'}} f_t(g')\,dg'\right|
+     \le\int_{G_{s'}} |f_t(g')|\,dg'\le A U(t),
+     \qquad \eta=N'-\nu-L(D).
+  \]
+  On simple tensors $A$ can be taken to be the product of the four
+  vector seminorms. At $t=0$ this proves absolute convergence in (6.7).
+\end{theorem}
+\begin{proof}
+  \leanok
+  After multiplication by $J_{s'}$ the radial majorant is bounded by
+  \[
+    C A(1+R)^k e^{-a\eta T-\rho_s(t)}
+           \exp\left(-aD\sum_j(|r_j|-T)_+\right).
+  \]
+  Apply Lemma~\ref{lem:radial_integral} with $d=aD$, then
+  Lemma~\ref{lem:psi_comparison}. For the group statement compare the
+  nonnegative integral of $|f_t|$ with that of the radial majorant
+  before using the Cartan formula. This also proves integrability of
+  the original coefficient, without any radiality assumption on it.
+\end{proof}
+
+\begin{remark}
+The quotient assertion in Proposition 6.12 uses invariance as in the paper.
+On finite tensor sums the triangle inequality gives the same estimate for
+the projective seminorms, by taking infima over all presentations. Passing
+to the completion preserves this inequality. Invariance of the two kernels
+then allows the two quotient seminorms. The analytic estimate is uniform
+in the target and holds for the absolute integral before any quotient.
+\end{remark}
+
+\begin{corollary}[Compact source]
+  \label{cor:compact_lift}
+  \lean{BMSZ.Analysis.compact_lift, BMSZ.Analysis.moment_nonneg}
+  \leanok
+  \uses{thm:oscillator_joint, lem:psi_comparison}
+  For a compact source the absolute integral is $(N'-\nu)$-bounded.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The source coordinate is empty. Multiply $A e^{-aN'T}$ by the
+  finite source volume. Since $bI(t)\ge0$, the result is dominated
+  by a constant times $e^{-a(N'-\nu)T-\rho_s(t)}$.
+\end{proof}
+
+\section{Positivity and restriction}
+
+\begin{lemma}[Single-group integrals in Sections 6 and 7]
+  \label{lem:haar_tests}
+  \lean{BMSZ.Analysis.Cartan.decay, BMSZ.Analysis.haar_one, BMSZ.Analysis.haar_two, BMSZ.Analysis.xi_bounded, BMSZ.Analysis.trivial_bounded, BMSZ.Analysis.positivity_test, BMSZ.Analysis.almost_square}
+  \leanok
+  \uses{lem:psi_comparison, lem:radial_integral}
+  Let $U,V$ be nonnegative majorants of exponents $\mu,\eta$ on $G_s$.
+  Measurable coefficients dominated by $C e^{-aMT} U$ are integrable if
+  $\mu+M>\nu$, and those dominated by $C e^{-aMT} UV$ are integrable
+  if $\mu+\eta+M>0$. The functions $\Xi_s$ and $1$ have exponents
+  $0$ and $-\nu$. In particular, the positivity test with $V=\Xi_s$ and
+  $M=N_{\rm target}-\nu_s^+$ holds under overconvergence.
+  If $M\ge0$, $M\ge\nu$ and $(M,\nu)\ne(0,0)$, coefficients bounded by
+  $C e^{-aMT}$ belong to $L^p$ for every real $p>2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Include the density. In the first test the exponential is bounded
+  by $e^{-a(\mu+M-\nu)T}$, in the second by
+  $e^{-a(\mu+\eta+M)T}$. The $p$-th power test uses
+  $e^{-a(pM-2\nu)T}$. Each exponent has strictly negative slope in
+  its stated range. Use Lemma~\ref{lem:radial_integral} at cutoff zero.
+\end{proof}
+
+\begin{remark}
+In the omitted case of the last test the groups are compact or
+$\mathrm O(1,1)$. The latter has an abelian subgroup of finite index.
+Amenability gives the required weak containment in Lemma 6.13 directly.
+The representation-theoretic weak containment criterion and the
+positivity theorem used in Theorem 6.15 are separate inputs.
+\end{remark}
+
+\begin{lemma}[Restriction in Lemmas 7.1 and 7.3]
+  \label{lem:restricted_integral}
+  \lean{BMSZ.Analysis.pad, BMSZ.Analysis.mass_pad, BMSZ.Analysis.moment_pad, BMSZ.Analysis.restrict_bound, BMSZ.Analysis.restricted_integral}
+  \leanok
+  \uses{lem:haar_tests}
+  Under the inclusion of the first block of dimension $N'$ into a
+  defining space of dimension $N'+N''$, a bound of exponent $\xi$
+  restricts to one of exponent $\xi+N''$. The product with the first
+  input is integrable if $\mu+\xi>-N''$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Padding a tuple by zeros preserves $R$ and $I(r)$. The half-sum
+  parameter of the larger group is $\nu'+N''$. Substitute in
+  Lemma~\ref{lem:psi_comparison} and apply the second test in
+  Lemma~\ref{lem:haar_tests} with $M=0$.
+\end{proof}
+
+\section{Both orders of integration}
+
+\begin{theorem}[Convergence and Fubini in Proposition 7.4]
+  \label{thm:double_fubini}
+  \lean{BMSZ.Analysis.Kind.both_orders, BMSZ.Analysis.double_criteria, BMSZ.Analysis.second_exponent, BMSZ.Analysis.double_absolute, BMSZ.Analysis.cartan_double, BMSZ.Analysis.haar_double, BMSZ.Analysis.double_model}
+  \leanok
+  \uses{thm:haar_lift, lem:haar_tests, lem:restricted_integral}
+  Put $E=N'+N''-2\nu$. Sufficient conditions for both iterated lifts
+  and the absolute convergence of (7.8) are
+  \[
+                D>0,\qquad E>0,\qquad D+E>\delta.
+  \]
+  For the measurable product $f(g,g')$ of the input coefficient and the
+  two oscillator coefficients in (7.8), the two iterated integrals
+  are equal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:haar_lift} first to $g'$. The remaining
+  oscillator contributes $e^{-aN''T}$. In the $g$ integral the
+  exponential after including the density is bounded by
+  $e^{-a(E-L(D))T}$. The strict inequality $E>L(D)$ gives integrability
+  of the integral of the norm. The product-measure criterion and Fubini
+  now apply. This argument only uses the individual Cartan formulas.
+  In the other order the trivial input has exponent $-\nu$, so the
+  first margin is $E$ and the new exponent is
+  $N-(\nu'+N'')-L(E)$. Lemma~\ref{lem:restricted_integral} applies
+  because $D>L(E)$. The two strict inequalities are exactly the three
+  displayed conditions. This proves the analytic part of (7.7).
+\end{proof}
+
+\begin{proposition}[Lemma 7.11 and the use before (10.4)]
+  \label{prop:double_split}
+  \lean{BMSZ.Analysis.second_margin, BMSZ.Analysis.Kind.doubled, BMSZ.Analysis.Kind.doubled_margin, BMSZ.Analysis.Kind.doubled_over, BMSZ.Analysis.Kind.p₀, BMSZ.Analysis.Kind.kappa_eq, BMSZ.Analysis.Kind.hypothesis_10_1, BMSZ.Analysis.Kind.section_ten, BMSZ.Analysis.Kind.double_criteria_split}
+  \leanok
+  \uses{def:cartan_exponents, thm:double_fubini}
+  The second lift is convergent if $E>L(D)$ and overconvergent if
+  $E>L(D)+e$. In (7.20), $\kappa=|s_0|/2$ and the hypothesis
+  $\mu>-\kappa-1$ of Theorems 7.12 and 10.2 gives both orders of
+  ordinary convergence in Theorem~\ref{thm:double_fubini}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Subtract $\nu-N''$ or $\nu+e-N''$ from $N'-\nu-L(D)$.
+  Equation (7.20) gives $N'+N''=2(N-1)$ for $B,D$, $2(N+1)$ for
+  $C,M$ and $2N$ for $C^*,D^*$. Consequently $E=2$ except in type
+  $D^*$, where $E=6$. Since $\kappa=(N''-N')/2$, the hypothesis gives
+  $D>2$ for $C^*$ and $D>0$ otherwise. These are sufficient in all six
+  cases. Ordinary convergence is what is needed to define the second
+  quotient in (10.4).
+\end{proof}
+
+\begin{theorem}[Last growth estimate of Theorem 10.9]
+  \label{thm:induction_margin}
+  \lean{BMSZ.Analysis.Kind.shift, BMSZ.Analysis.Kind.induction_margin, BMSZ.Analysis.Kind.induction_bounds, BMSZ.Analysis.loss_zero}
+  \leanok
+  \uses{prop:double_split, cor:compact_lift, thm:haar_lift}
+  For two successive row deletions let $M_0$ be the size of the dual
+  partition, $R_1\ge R_2>0$ its first two row lengths, and $\sigma_s$
+  the dimension shift, equal to $1$ in type $B$, $-1$ in types $C,C^*$
+  and zero otherwise. Set
+  \[
+  \begin{aligned}
+    N&=M_0+\sigma_s,& N'&=M_0-R_1+\sigma_{s'},\\
+    N_2&=M_0-R_1-R_2+\sigma_s,& \mu&=N_2-\nu'.
+  \end{aligned}
+  \]
+  Then $D=R_1-R_2+\delta$, so the original exponent $N'-\nu$ is
+  attained. The hypotheses of the positivity test and of Theorem 10.2
+  hold, and the second margin also gives overconvergence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute the six possible rows of data in
+  Definition~\ref{def:cartan_exponents}. We get $N\ge\nu_{s'}^+$,
+  $\mu>\nu_{s'}^+-N$ and $\mu>-\kappa-1$. Since $D\ge\delta$,
+  $L(D)=0$ even when $R_1=R_2$. Also $E>e$ in (7.20).
+  If only one row was present, the source is compact and
+  Corollary~\ref{cor:compact_lift} applies directly.
+\end{proof}
