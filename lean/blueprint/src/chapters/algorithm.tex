@@ -1,0 +1,199 @@
+\chapter{From a dual partition to the list of cycles}
+\label{chap:algorithm}
+
+The choice of primitive pairs $\wp$ enters the construction in two ways.
+In [BMSZb, (8.9)] it specifies the two shapes to paint.
+In [BMSZ, (3.8)] an extended painted bipartition uses the special
+shapes of (3.7) for every $\wp$. Its label $\wp$ determines twists in
+the recursion (11.2). We describe both lists explicitly.
+
+\section{Enumerating paintings}
+
+\begin{definition}[Fixed shapes]
+  \label{def:enumerate}
+  \lean{PBP.Enumeration.boxes, PBP.Enumeration.colors, PBP.Enumeration.Compatible, PBP.Enumeration.assignments, PBP.Enumeration.candidates, PBP.enumerate}
+  \leanok
+  \uses{def:PBP, lem:checkedDescent}
+  For type $\gamma$ and shapes $P,Q$, list the boxes of each shape in
+  row order. Fill each list from the end using the symbols allowed on
+  that side. Reject a partial filling as soon as two boxes violate layer
+  monotonicity or a row or column restriction. Take all pairs of
+  surviving fillings and apply the full painting test, including equality
+  of the dot cells and the row conditions across both sides.
+\end{definition}
+
+\begin{theorem}[Exact enumeration]
+  \label{thm:enumerate}
+  \lean{PBP.Enumeration.mem_candidates, PBP.Enumeration.nodup_candidates, PBP.mem_enumerate, PBP.nodup_enumerate, PBP.length_enumerate}
+  \leanok
+  \uses{def:enumerate, def:PBPSet}
+  The list contains every element of $\PBP_\gamma(P,Q)$ exactly
+  once, and has length $|\PBP_\gamma(P,Q)|$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The boxes occur once each. A legal painting passes every partial
+  test, so its restrictions occur inductively on the two lists.
+  Conversely, each final output passes the full test.
+  The function assigning a symbol to each box recovers the choice made
+  at that box, and all values outside the shape are fixed. Thus no
+  two choices yield the same painting. A successful full test retains
+  the two input diagrams, so it also preserves distinctness.
+\end{proof}
+
+\section{Two lists indexed by primitive pairs}
+
+\begin{lemma}[Enumerating selections]
+  \label{lem:selectionList}
+  \lean{DualPart.selectionList, DualPart.mem_selectionList, DualPart.toFinset_selectionList, DualPart.length_selectionList, DualPart.nodup_selectionList}
+  \leanok
+  \uses{def:primitive_pairs}
+  For a dual partition $\lambda$ and label $\gamma$, let $I$ be the
+  set of primitive indices and $m=|I|$. The list of selections contains
+  each $\wp\subseteq I$ once and has length $2^m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sort $I$ in increasing order and take every sublist. Filtering for
+  membership in a given $\wp$ exhibits its sublist. The length is
+  $2^m$, the cardinality of the power set, so there are no duplicates.
+\end{proof}
+
+\begin{definition}[Family and extended inputs]
+  \label{def:algorithm_inputs}
+  \lean{DualPart.atSelection, DualPart.family, DualPart.extended}
+  \leanok
+  \uses{def:weyl_columns, def:enumerate, lem:selectionList}
+  Write $(P_\wp,Q_\wp)$ for the shapes in (8.9) and set
+  $X_\wp=\PBP_\gamma(P_\wp,Q_\wp)$. The function
+  \texttt{atSelection} enumerates $X_\wp$.
+  The two lists of pairs $(\tau,\wp)$ represent
+  \[
+    \begin{aligned}
+      \texttt{family}   &\quad \coprod_{\wp\subseteq I} X_\wp\times\{\wp\},\\
+      \texttt{extended} &\quad X_{\varnothing}\times\{\wp:\wp\subseteq I\}.
+    \end{aligned}
+  \]
+  The first corresponds to running \texttt{fill\_drc} on the shapes for
+  each selection. The second supplies the inputs to \texttt{compute\_AC}.
+  The two $B$ labels are processed separately.
+\end{definition}
+
+\begin{theorem}[Coverage and lengths]
+  \label{thm:algorithm_inputs}
+  \lean{DualPart.mem_atSelection, DualPart.nodup_atSelection, DualPart.length_atSelection, DualPart.mem_family, DualPart.nodup_family, DualPart.length_family, DualPart.mem_extended, DualPart.nodup_extended, DualPart.length_extended}
+  \leanok
+  \uses{def:algorithm_inputs, thm:enumerate}
+  Both lists enumerate exactly their indicated pairs without repetition.
+  Their respective lengths are
+  \[
+       \sum_{\wp\subseteq I}|X_\wp|
+       \qquad\text{and}\qquad |X_{\varnothing}|\,2^m .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:enumerate} to each pair of shapes.
+  Distinct selections label disjoint blocks of the first list.
+  The second is a product of two lists without duplicates.
+  The two formulas require no comparison between different $X_\wp$.
+\end{proof}
+
+\section{Computing every extended input}
+
+\begin{theorem}[List of cycle computations]
+  \label{thm:computeAll}
+  \lean{DualPart.computeAll, DualPart.mem_computeAll, DualPart.mem_computeAll_some, DualPart.mem_computeAll_none, DualPart.inputs_computeAll, DualPart.nodup_computeAll, DualPart.length_computeAll, DualPart.computeAll_valid_sign}
+  \leanok
+  \uses{thm:algorithm_inputs, thm:computeAC}
+  The list \texttt{computeAll} contains one triple $(\tau,\wp,A)$
+  per extended input. Dropping $A$ recovers the whole extended list
+  in order. The list has no duplicate triples and length
+  $|X_{\varnothing}|\,2^m$.
+  A successful entry records exactly the fold of the checked descent
+  chain of length $\operatorname{depth}(\tau)$. For each term $(c,E)$
+  in that fold, $E$ satisfies the row constraints for $\gamma$ and
+  $\Sign(E)=\Sign(\tau)$. A failed descent check produces
+  \texttt{none}. A successful computation with no terms produces
+  \texttt{some []}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Map the computation of Theorem~\ref{thm:computeAC} over the extended
+  list, retaining the two inputs in each entry. Projection is a left
+  inverse, proving distinctness. The test for a failed check depends
+  only on the descent chain of $\tau$.
+\end{proof}
+
+\begin{lemma}[Recursion within the lists]
+  \label{lem:computeAll_step}
+  \lean{DualPart.descend_mem_extended, DualPart.computeAll_step}
+  \leanok
+  \uses{thm:computeAll, lem:weyl_descent, lem:AC_pairs}
+  Suppose a nonempty painting in an extended input has a checked
+  descent $\upsilon$. Delete the first row of the normalized partition.
+  The resulting list for the label of $\upsilon$ contains the entry
+  $(\upsilon,\widetilde{\nabla}\wp,A')$. Its value $A'$ gives the
+  original computation by one application of (11.2), propagating
+  failure if $A'$ is \texttt{none}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Descend the shapes with the empty selection and descend the actual
+  label by (3.15). The latter remains primitive for the remaining rows.
+  The membership criterion and the one-step identity of
+  Theorem~\ref{thm:computeAC} now apply.
+\end{proof}
+
+\begin{corollary}[Number of computations]
+  \label{cor:computeAll_count}
+  \lean{DualPart.length_computeAll_B, DualPart.length_computeAll_D, DualPart.length_computeAll_C, DualPart.length_computeAll_M}
+  \leanok
+  \uses{thm:computeAll, lem:weyl_empty, prop:10_11_B, prop:10_11_D, prop:10_12_C, prop:10_12_M}
+  Assume that $\lambda$ is weakly decreasing. Let $L_\gamma$ be the
+  length of \texttt{computeAll} and use $m$ for the number of primitive
+  indices in the relevant type. Then
+  \[
+    \begin{array}{ll}
+      L_{B^+}+L_{B^-}=|N_B(\lambda)|\,2^m
+        & \text{for positive even parts},\\
+      L_D=|N_D(\lambda)|\,2^m
+        & \text{for odd parts},\\
+      L_C=N_C(\lambda)\,2^m
+        & \text{for a nonempty list of odd parts},\\
+      L_M=N_M(\lambda)\,2^m
+        & \text{for positive even parts}.
+    \end{array}
+  \]
+  The lengths count all inputs, including entries with zero cycle or
+  failed check.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:weyl_empty} identifies the special shapes with the
+  column lists used in Chapter~\ref{chap:counting}. Substitute the four
+  fixed-shape cardinalities. The two $B$ labels use the same index set.
+\end{proof}
+
+\begin{lemma}[The single row of length two in type $M$]
+  \label{lem:computeAll_rank_one}
+  \lean{DualPart.family_M_two, DualPart.computeAll_M_two}
+  \leanok
+  \uses{thm:computeAll}
+  For $\lambda=[2]$ the family has two paintings on the left for
+  $\wp=\varnothing$ and two on the right for $\wp=\{0\}$.
+  The extended inputs keep the box on the left. Each computation
+  gives one term of coefficient one, with marks
+  \[
+    \begin{array}{c|cc}
+      &\varnothing &\{0\}\\\hline
+      s & [(0,0),(-1,0)] & [(0,0),(1,0)]\\
+      c & [(0,0),(0,-1)] & [(0,0),(0,1)] .
+    \end{array}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The only primitive index is zero. Enumerating both choices and
+  applying the recursion gives the displayed lists by kernel reduction.
+\end{proof}

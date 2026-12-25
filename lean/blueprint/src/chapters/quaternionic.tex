@@ -1,0 +1,298 @@
+\chapter{Quaternionic paintings and signed diagrams}
+\label{chap:quaternionic}
+
+The two quaternionic types admit a common description by column
+heights. We use [BMSZb, Definitions~2.8, 2.21 and 2.24] for the
+paintings and [BMSZ, Section~11.6] for the signed diagrams. All
+indices in this chapter start at zero.
+
+\section{The two layers of each column}
+
+For a good-parity orbit the nonzero rows have odd length. In type
+$C^*$ pair the rows from the start. In type $D^*$ first remove the
+leading row $2m-1$, then form pairs. Append a zero to the last
+unpaired row. The empty $D^*$ case has $m=0$ and no pairs.
+Write the $n$ pairs as
+\[
+  (2b_i+1,\ \max(2a_i-1,0)),\qquad 0\le i<n.
+\]
+Thus $a_{n-1}=0$ for $n>0$. In $C^*$ the column heights of the
+left and right diagrams are $a_i,b_i$. In $D^*$ the left heights
+are $\ell_0=m$ and $\ell_{i+1}=a_i$, and the right heights are
+$b_i$. A final zero column can be omitted.
+
+\begin{definition}[Order and separation]
+  \label{def:qorder}
+  \lean{Quaternionic.Ordered, Quaternionic.Separated, Quaternionic.Quasi, Quaternionic.leftD}
+  \leanok
+  The pairs are ordered internally when $a_i\le b_i+1$.
+  Quasi-distinction excludes $a_i=b_i+1$ for every $i$.
+  The separation condition used below is $b_j\le a_i$ for $i<j$.
+  In type $D^*$ we also use $b_i\le\ell_i$.
+\end{definition}
+
+\begin{lemma}[Row inequalities]
+  \label{lem:qorder}
+  \lean{Quaternionic.ordered_rows, Quaternionic.Ordered.le, Quaternionic.separated_rows}
+  \leanok
+  \uses{def:qorder}
+  Internal order is equivalent to $\max(2a_i-1,0)\le 2b_i+1$.
+  Together with quasi-distinction it gives $a_i\le b_i$.
+  The ordering of rows from different pairs implies separation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $i<j$ use $2b_j+1\le \max(2a_i-1,0)$.
+  The other claims follow by integral arithmetic.
+\end{proof}
+
+\begin{definition}[Paintings by column boundaries]
+  \label{def:qpaint}
+  \lean{Quaternionic.CStar, Quaternionic.DStar, Quaternionic.CStar.rightSymbol, Quaternionic.DStar.symbol}
+  \leanok
+  \uses{def:qorder, def:layerOrd}
+  The painting is determined by heights $t_i$. We write $\bullet^h$
+  for $h$ consecutive dots, and likewise for $s,r$. In type $C^*$,
+  \[
+     P_i=\bullet^{a_i},\qquad
+     Q_i=\bullet^{a_i}s^{t_i-a_i}r^{b_i-t_i}.
+  \]
+  Require $a_i\le t_i\le b_i$, and for $i<j$ require
+  $t_j\le a_i$ and $b_j\le t_i$.
+  In type $D^*$,
+  \[
+     P_i=\bullet^{t_i}s^{\ell_i-t_i},\qquad
+     Q_i=\bullet^{t_i}r^{b_i-t_i}.
+  \]
+  Require $a_i\le t_i\le\min(\ell_i,b_i)$ and $b_j\le t_i$
+  for $i<j$.
+\end{definition}
+
+Indeed, dots must coincide and each symbol occupies one interval
+by layer order. Two occurrences of $s$ or of $r$ in the same row
+are forbidden. Thus each strip ends in a later column no lower than
+the start of the same strip in an earlier column. In type $D^*$
+the bound $a_i\le t_i$ tests this for $s$ in consecutive columns.
+For the prescribed Young shapes these conditions determine precisely
+the two kinds of painting. The symbols in the formulas are read only
+inside their respective shapes.
+
+\begin{proposition}[Primitive pairs, BMSZb 10.1]
+  \label{prop:qmarks}
+  \lean{Quaternionic.markedA, Quaternionic.markedB, Quaternionic.prop_10_1_CStar, Quaternionic.prop_10_1_DStar, Quaternionic.emptyComponent, Quaternionic.unmarkedC, Quaternionic.unmarkedD}
+  \leanok
+  \uses{def:qpaint, def:qorder}
+  Assume internal order. A painting of either type forces
+  $\wp=\varnothing$ and quasi-distinction. The disjoint union over
+  markings is equivalent to its empty component.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Marking a pair replaces $(a_i,b_i)$ by $(b_i+1,a_i-1)$ in
+  (10.1) and (10.2), using truncated subtraction. For either type
+  the first height must be at most the second since $t_i$ lies
+  between them. This rules out every marked pair and every
+  unmarked balanced pair. Projection onto the empty component
+  has inverse given by inclusion. The Lean argument allows all
+  subsets of pair indices, so the same exclusion applies to the
+  primitive subsets of the paper.
+\end{proof}
+
+\section{Descent and counting}
+
+In the following results assume separation and, for $D^*$,
+$b_i\le\ell_i$. Write $a',b'$ for the lists with their first entries
+removed. The empty lists serve both for the empty painting and for
+the inductive endpoint.
+
+\begin{definition}[Signature]
+  \label{def:qsig}
+  \lean{Quaternionic.CStar.p, Quaternionic.CStar.q, Quaternionic.DStar.signature, Quaternionic.sizeC, Quaternionic.CStar.total}
+  \leanok
+  \uses{def:qpaint}
+  Put $N=\sum_i(a_i+b_i)$. In type $C^*$, equation (2.17) gives
+  \[
+    p_\tau=\sum_i(2a_i+2(b_i-t_i)),\qquad
+    q_\tau=\sum_i(2a_i+2(t_i-a_i)).
+  \]
+  Their sum is $2N$. In type $D^*$ both coordinates are $m+N$.
+\end{definition}
+
+\begin{proposition}[Descent, BMSZb 10.8(a), BMSZ 11.20]
+  \label{prop:qdescent}
+  \lean{Quaternionic.descentD, Quaternionic.descentD_r, Quaternionic.drop, Quaternionic.Separated.rest, Quaternionic.Separated.left, Quaternionic.descentC, Quaternionic.descentC_r}
+  \leanok
+  \uses{def:qpaint}
+  Descent from $D^*$ to $C^*$ is a bijection preserving $t$.
+  From $C^*$ with at least one pair, descent gives $D^*$ data
+  $(a_0,a',b')$ and heights $t'_i=t_{i+1}$.
+  Both maps preserve the $r$ positions of surviving columns.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Deleting the first left column preserves the right $r$ strip.
+  Its upper boundary recovers the old common dot height.
+  The missing $C^*$ inequality follows from $t_j\le b_j\le a_i$
+  for $i<j$, and the inverse uses $t_i\le b_i\le\ell_i$.
+  Deleting the first right column instead gives common dot
+  heights $t_{i+1}$, bounded by the new left heights $a_i$.
+\end{proof}
+
+\begin{proposition}[Double descent, BMSZb 10.9(a), BMSZ 11.21]
+  \label{prop:qdouble}
+  \lean{Quaternionic.tail, Quaternionic.prepend, Quaternionic.doubleDescent, Quaternionic.doubleDescent_signature, Quaternionic.descentC_injective}
+  \leanok
+  \uses{prop:qdescent, def:qsig}
+  For type $C^*$ with $n>0$ and $a_0\le b_0$, put $k=b_0-a_0$.
+  The tail is $s^{k-u}r^u$, with $u=b_0-t_0$.
+  The map $\tau\mapsto(\nabla^2\tau,u)$ is a bijection onto
+  the paintings of $(a',b')$ times $\{0,\ldots,k\}$, and
+  \[
+     \Sign(\tau)=(2a_0,2a_0)+(2u,2(k-u))+\Sign(\nabla^2\tau).
+  \]
+  In particular $(\nabla\tau,p_\tau)$ determines $\tau$
+  as in Corollary~10.10.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Prepend $t_0=b_0-u$. Separation gives both strip conditions
+  across this first column. Split the signature sums at $i=0$.
+  The first coordinate then determines $u$ given the double descent.
+\end{proof}
+
+\begin{theorem}[Generating functions, BMSZb 10.13 and 10.14]
+  \label{thm:qseries}
+  \lean{Quaternionic.nu, Quaternionic.series, Quaternionic.series_empty, Quaternionic.prop_10_13_step, Quaternionic.prop_10_13_singleton, Quaternionic.prop_10_14}
+  \leanok
+  \uses{prop:qdouble, prop:qdescent}
+  Write $f_{a,b}=\sum_{\tau}x^{p_\tau}y^{q_\tau}$ for type $C^*$
+  and $\nu_k=\sum_{u=0}^k x^{2u}y^{2(k-u)}$.
+  For one unpaired row $f_{a,b}=\nu_{b_0}$.
+  For a full first pair with $a_0\le b_0$,
+  \[
+    f_{a,b}=(xy)^{2a_0}\nu_{b_0-a_0} f_{a',b'}.
+  \]
+  Here $2a_0=r_2+1$ and $b_0-a_0=(r_1-r_2)/2-1$ in the paper's
+  one-based row indices. The type $D^*$ count is $f_{a,b}(1,1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sum the monomials over the product in Proposition~\ref{prop:qdouble}.
+  The terminal sum over empty lists is one. For $D^*$ use
+  Proposition~\ref{prop:qdescent} and count all signatures.
+\end{proof}
+
+\section{Signed diagrams and the column recursion}
+
+For quasi-distinguished shapes the column lengths used for the
+dual orbit are
+\[
+  2b_0,\ 2a_0,\ 2b_1,\ 2a_1,\ldots
+\]
+in type $C^*$, preceded by $2m$ in type $D^*$.
+We take this column description as input. Subtracting consecutive
+heights gives the row multiplicities. The identification of these
+columns with the Barbasch--Vogan dual and the geometric classification
+of real orbits are outside the following combinatorial statements.
+
+\begin{definition}[Signed row multiplicities]
+  \label{def:qsplits}
+  \lean{Quaternionic.Splits, Quaternionic.first, Quaternionic.rowsC, Quaternionic.rowsD, Quaternionic.CStar.diagram, Quaternionic.DStar.diagram}
+  \leanok
+  \uses{def:qpaint, def:ILS}
+  By [BMSZ, Definitions~9.1 and~9.3], the pair of multiplicities
+  at each row length is either even in both coordinates or equal
+  in the two coordinates. For $0\le i<n$, put $k_i=b_i-a_i$.
+  The free parameter $u_i$ ranges from $0$ to $k_i$.
+  In type $C^*$ the entries at lengths $2i+1$ and $2i+2$ are
+  \[
+    (2u_i,2(k_i-u_i)),\qquad
+    (a_i-b_{i+1},a_i-b_{i+1}),
+  \]
+  with $b_n=0$. In type $D^*$ prepend $(m-b_0,m-b_0)$, taking
+  $b_0=0$ for the empty list. Trailing zero pairs have no effect.
+  The list attached to a painting takes $u_i=b_i-t_i$.
+\end{definition}
+
+\begin{proposition}[Row recursion of BMSZ 11.22]
+  \label{prop:qaugment}
+  \lean{Quaternionic.augment_CStar, Quaternionic.augment_DStar}
+  \leanok
+  \uses{def:qsplits, prop:qdescent, prop:qdouble, def:augment}
+  In type $C^*$ with a first pair, the list is obtained by
+  augmenting the descended list by the tail signature
+  $(2u_0,2(k_0-u_0))$. In type $D^*$ the augmentation is
+  $(m-b_0,m-b_0)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In each case the remaining pairs coincide entry by entry with
+  the list of the descent. These are the list recursions of
+  Lemma~11.22. Their derivation from the geometric lift in
+  (11.2) is a separate assertion.
+\end{proof}
+
+\begin{theorem}[Diagram correspondence of BMSZ 11.18 and 11.19]
+  \label{thm:qcorrespondence}
+  \lean{Quaternionic.cycleC, Quaternionic.cycleD, Quaternionic.rowsC_injective, Quaternionic.diagramC_unique, Quaternionic.diagramD_unique, Quaternionic.descentD_eq}
+  \leanok
+  \uses{def:qsplits, prop:qdescent}
+  Every list in Definition~\ref{def:qsplits} comes from exactly
+  one painting. Equal $D^*$ outputs give equal descended paintings
+  and hence equal descended signatures.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read off the free half-multiplicities $u_i$ and recover
+  $t_i=b_i-u_i$. The bounds on $u_i$ imply $a_i\le t_i\le b_i$,
+  and separation gives the remaining strip inequalities.
+  Apply the descent bijection for $D^*$.
+\end{proof}
+
+\begin{theorem}[Fixed signatures and the combinatorial count in BMSZb 10.15]
+  \label{thm:qfixed}
+  \lean{Quaternionic.CStar.diagram_sign, Quaternionic.DStar.diagram_sign, Quaternionic.signatureEquiv, Quaternionic.card_CStar, Quaternionic.card_DStar}
+  \leanok
+  \uses{thm:qcorrespondence, def:qsig, lem:augment_sign, def:firstColSign}
+  The list signature (9.10) agrees with the painting signature.
+  For $C^*$ the correspondence restricts to a bijection at every
+  fixed signature. For either type the total number of paintings
+  is $\prod_i(b_i+1-a_i)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In type $C^*$ the induction tracks the first-column signature
+  $(f_+,f_-)$ as well. It gives $f_-+p_\tau=f_++q_\tau=b_0+N$.
+  The empty list starts with zeros. Prepending two entries as in
+  Definition~\ref{def:qsplits} and applying the augmentation
+  signature identity twice gives both induction statements.
+  One further equal pair gives $(m+N,m+N)$ in type $D^*$.
+  Finally the independent choices of $u_i$ give the product.
+\end{proof}
+
+\begin{theorem}[Evaluation of the quaternionic lifts]
+  \label{thm:qfold}
+  \lean{Quaternionic.liftC, Quaternionic.liftD, Quaternionic.liftC_diagram, Quaternionic.liftD_diagram, Quaternionic.foldC, Quaternionic.foldD, Quaternionic.foldC_eq, Quaternionic.foldD_eq}
+  \leanok
+  \uses{prop:qaugment, thm:qfixed, lem:augment_sign}
+  For the above dual columns a descent removes the first column,
+  so the parameter $\delta$ in (9.29) and (9.30) is zero. With
+  $\Sign(E)=(p',q')$ and first-column signature $(f_+,f_-)$, the
+  $C^*$ lift augments $E$ by
+  \[
+     (p_\tau-p'-f_-,\ q_\tau-q'-f_+).
+  \]
+  The $D^*$ lift augments by $(d,d)$ with $d=(2m-2b_0)/2$.
+  Iterating these two operations as in (11.2) gives the lists of
+  Definition~\ref{def:qsplits}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Using Theorem~\ref{thm:qfixed}, solve the augmentation signature
+  identity for the two $C^*$ parameters. They are exactly the
+  two entries of the first pair in Proposition~\ref{prop:qaugment}.
+  For $D^*$ the unique summand of (9.30) has $d=m-b_0$.
+  Induct on the number of row pairs by taking two descents at
+  a time. The recursion starts at the empty list and keeps a
+  trailing $(0,0)$ when passing through the empty $D^*$ diagram.
+\end{proof}

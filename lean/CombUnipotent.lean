@@ -17,6 +17,8 @@ import CombUnipotent.MYD.PaintedChain
 import CombUnipotent.MYD.Compute
 import CombUnipotent.MYD.Primitive
 import CombUnipotent.MYD.Enumerate
+import CombUnipotent.MYD.Algorithm
+import CombUnipotent.CountingProof.Quaternionic
 import CombUnipotent.MYD.TailCorrection
 import CombUnipotent.Classical.RealForm
 import CombUnipotent.Classical.Models
