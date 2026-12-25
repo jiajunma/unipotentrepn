@@ -12,6 +12,9 @@
 The [Lean entry point](lean/CombUnipotent.lean) imports the classical spaces,
 counting and associated-cycle algorithms, [nilpotent orbits](lean/CombUnipotent/Orbit)
 and [integral estimates](lean/CombUnipotent/Analysis).
+The blueprint follows [orbit induction](https://jiajunma.github.io/unipotentrepn/reader.html#chap:induction)
+from the complex collapse to signed cycles, then compares these with
+[double lifting](https://jiajunma.github.io/unipotentrepn/reader.html#chap:matching).
 For a dual partition, use
 `DualPart.family` for the selected shapes and `DualPart.computeAll` for the
 extended paintings and their cycles. An unsuccessful descent returns `none`.

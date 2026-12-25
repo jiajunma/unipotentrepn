@@ -1,0 +1,227 @@
+\chapter{Double lifting and the induced cycle}
+\label{chap:matching}
+
+\section{Forgetting the marks}
+
+\begin{lemma}[Truncation in (9.29)]
+  \label{lem:weak_cut}
+  \lean{BMSZ.Orbit.SYD.remove, BMSZ.Orbit.SYD.remove_rows, BMSZ.Orbit.SYD.remove_sig, BMSZ.Orbit.SYD.contains_unmark, BMSZ.Orbit.SYD.forgetCut, BMSZ.Orbit.SYD.signedCut, BMSZ.Orbit.SYD.forgetCut_iff, BMSZ.Orbit.SYD.truncation_does_not_descend}
+  \leanok
+  \uses{def:truncate, lem:signed_shape}
+  Let $X$ be a marked diagram and $E=|X|$ the signed diagram
+  obtained by forgetting the marks. For $a\in\mathbb N^2$ define
+  $\Lambda_a E$ directly by subtracting $a$ from the length-one
+  pair and taking zero if this is impossible. Then
+  $|\Lambda_a X|=\Lambda_a E$ if and only if every possible
+  subtraction of $a$ on $E$ is also allowed on $X$.
+  The equality fails in general.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtracting a positive coordinate on a marked row requires a
+  positive mark with sufficient multiplicity. When allowed, it
+  commutes with absolute value and reduces the signature by $a$.
+  Otherwise the marked result vanishes. The two $B$ diagrams
+  with length-one pair $(1,0)$ and $(-1,0)$ have the same signed
+  diagram. Only the first admits the marked truncation by $(1,0)$.
+\end{proof}
+
+\begin{lemma}[Determinant twist]
+  \label{lem:weak_split}
+  \lean{BMSZ.Orbit.SYD.markedSplit, BMSZ.Orbit.SYD.signedSplit, BMSZ.Orbit.SYD.mark_det, BMSZ.Orbit.SYD.unmark_det, BMSZ.Orbit.SYD.split_det}
+  \leanok
+  \uses{lem:weak_cut, def:twistBD}
+  For the two unit vectors $e$, take all allowed marked removals
+  of $e$, forget the marks and prepend the zero pair. Adding the
+  results for $X$ and $X\otimes\det$ gives exactly the sum of
+  the allowed signed removals on $E$, with the same zero pair
+  prepended. The identity holds after any further operation on
+  the resulting diagrams, applied termwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant changes the two first marks to their negatives
+  and leaves $E$ unchanged. Of a nonzero integer and its negative
+  exactly one is positive. A zero coordinate contributes no term.
+\end{proof}
+
+\section{The calculation in Section 10.1}
+
+\begin{definition}[Source and two targets]
+  \label{def:matching_data}
+  \lean{BMSZ.Orbit.SYD.Situation, BMSZ.Orbit.SYD.Situation.rows_eq, BMSZ.Orbit.SYD.Situation.kappa_ge, BMSZ.Orbit.SYD.Situation.permitted, BMSZ.Orbit.SYD.base, BMSZ.Orbit.SYD.base_total, BMSZ.Orbit.SYD.base_cons}
+  \lean{BMSZ.Orbit.SYD.runLift, BMSZ.Orbit.SYD.via, BMSZ.Orbit.SYD.twice, BMSZ.Orbit.SYD.viaNaive, BMSZ.Orbit.SYD.twiceNaive}
+  \leanok
+  \uses{def:thetaLift, def:good_orbit, lem:kappa, thm:orbit_doubling, def:signed_orbit}
+  Write $s$ for the intermediate type, $N$ for its dimension,
+  $x,y$ for the first two columns of its good orbit $\mathcal O$,
+  $n$ for the source dimension and $d=n-(N-x)$. Assume $E$ is
+  of the dual type over the descent $\mathcal O'$. Thus
+  $u=r(E)=y+d$. The second target has signature $S(E)+[\kappa]$,
+  where $[t]=(t,t)$. Write
+  $b(E)=S(E)+\sigma F(E)$ for the signature after increasing
+  all lengths by one. For $|a|=a_1+a_2$ one has
+  \[
+       S(a::E)=b(E)+a,\qquad b(a::E)=S(E)+[u+|a|].
+  \]
+  Denote by $L_p(X)$ the weak cycle after the two lifts through
+  the intermediate signature $p$. In quaternionic types the
+  lifts use the signed rule without truncation.
+\end{definition}
+
+\begin{lemma}[One step and its inverse on signed diagrams]
+  \label{lem:lift_shape}
+  \lean{BMSZ.Orbit.SYD.bd_term, BMSZ.Orbit.SYD.cm_standard, BMSZ.Orbit.SYD.cm_split, BMSZ.Orbit.SYD.cm_nonempty, BMSZ.Orbit.SYD.Situation.term_cases}
+  \lean{BMSZ.Orbit.SYD.HasShape, BMSZ.Orbit.SYD.HasShape.diagram_eq, BMSZ.Orbit.SYD.Situation.grow_shape, BMSZ.Orbit.SYD.Situation.cut_shape, BMSZ.Orbit.SYD.Situation.lift_shape, BMSZ.Orbit.SYD.Situation.lift_descend}
+  \leanok
+  \uses{def:matching_data, lem:signed_descent, lem:weak_cut}
+  In the four ordinary types let $p$ be a signature of dimension
+  $N$, balanced for $C,M$. Every summand of the first lift has
+  shape $\mathcal O$. Signed descent to $S(E)$ recovers $E$,
+  up to trailing zeros.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $d=0$ the first pair is $p-b(E)$ and the tail is $E$.
+  The new column has height $x$. If $d=1$, then $x=y$ and the
+  lift removes a unit vector $e$ from the first pair of $E$ and
+  prepends zero. This changes $u=x+1$ to $x$ and duplicates that
+  column. Descent adds back $e$ since the signature of the tail
+  is $S(E)-e$.
+\end{proof}
+
+\begin{lemma}[Nonvanishing in Lemma 10.4]
+  \label{lem:second_nonzero}
+  \lean{BMSZ.Orbit.SYD.bd_nonempty, BMSZ.Orbit.SYD.Situation.bd_second, BMSZ.Orbit.SYD.Situation.cm_second, BMSZ.Orbit.SYD.lemma_10_4_term, BMSZ.Orbit.SYD.lemma_10_4, BMSZ.Orbit.SYD.lemma_10_4_quaternionic}
+  \leanok
+  \uses{lem:lift_shape, def:matching_data}
+  Each summand of the first lift has nonempty second lift. Hence
+  the second lift is nonzero on any nonzero positive subcycle of
+  the first lift.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $B,D$ the first lift prepends nonnegative marks of total
+  $x-y>0$. The second lift needs one positive mark, which exists.
+  For $C,M$ the base signature after the first step is bounded
+  coordinatewise by $S(E)+[\kappa]$, in both cases of
+  Lemma~\ref{lem:lift_shape}. For $C^*,D^*$ it equals this
+  signature, so the second step prepends zero. Positive
+  multiplicities preclude cancellation.
+\end{proof}
+
+\begin{theorem}[The four identities of Proposition 10.5]
+  \label{thm:double_matching}
+  \lean{BMSZ.Orbit.SYD.signatures, BMSZ.Orbit.SYD.translate_sum, BMSZ.Orbit.SYD.remove_one_sum, BMSZ.Orbit.SYD.sum_signedSplit, BMSZ.Orbit.SYD.induced_free, BMSZ.Orbit.SYD.induced_fixed, BMSZ.Orbit.SYD.induced_split}
+  \lean{BMSZ.Orbit.SYD.twice_bd, BMSZ.Orbit.SYD.twice_cm_standard, BMSZ.Orbit.SYD.twice_cm_split, BMSZ.Orbit.SYD.twice_naive, BMSZ.Orbit.SYD.prop_10_5_a, BMSZ.Orbit.SYD.prop_10_5_b, BMSZ.Orbit.SYD.prop_10_5_c, BMSZ.Orbit.SYD.prop_10_5_d}
+  \lean{BMSZ.Orbit.SYD.weighted, BMSZ.Orbit.SYD.weighted_induction, BMSZ.Orbit.SYD.doubleWeak, BMSZ.Orbit.SYD.doubleFactor, BMSZ.Orbit.SYD.prop_10_5_term, BMSZ.Orbit.SYD.prop_10_5}
+  \leanok
+  \uses{lem:weak_split, def:matching_data, thm:induction_cycle}
+  Write $I(E)$ for the induced signed cycle of Section 9.6.
+  In the balanced rows set $p_0=[N/2]$. In the sums take all
+  signatures of dimension $N$, both entries even for $C^*$.
+  In quaternionic types assume $N$ is even. Then
+  \[
+  \begin{array}{c|l}
+  s & \text{identity}\\\hline
+  B,D & \sum_p L_p(X)=2I(E)\\
+  C,M & L_{p_0}(X)+L_{p_0}(X\otimes\det)=I(E)\\
+  D^* & L_{p_0}(X)=I(E)\\
+  C^* & \sum_p L_p(X)=I(E).
+  \end{array}
+  \]
+  All four identities extend to integral combinations of diagrams
+  over the given descent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In $B,D$ put $a=p-b(E)$. Terms with a negative entry vanish.
+  The remaining $a$ run through the splits of $x-y=\kappa-u+1$.
+  The second base is $S(E)+[\kappa+1]$. After removing one mark
+  and prepending zero, each split $z$ of $\kappa-u$ occurs twice,
+  from $z+(1,0)$ and $z+(0,1)$.
+
+  In $C,M$ with $d=0$, the two new pairs in order of insertion
+  are $[(x-y)/2]$ and $[1]$. Both twists give this term, as
+  required by the odd difference $\kappa-u$. With $d=1$ one
+  has $\kappa=u-1$. Lemma~\ref{lem:weak_split} supplies every
+  allowed removal of a unit vector $e$ once. The second step
+  prepends that same $e$.
+
+  For $D^*$ the new pairs are $[(\kappa-u)/2]$ and zero.
+  For $C^*$ translation by $b(E)$ identifies the contributing
+  signatures with the even splits of $\kappa-u$, again followed
+  by zero. The integral assertion follows by distributing the
+  weights and applying linearity of induction.
+\end{proof}
+
+\section{The smaller space in Lemma 10.6}
+
+\begin{lemma}[Jordan columns from ranks]
+  \label{lem:jordan_ranks}
+  \lean{BMSZ.Orbit.powerRank, BMSZ.Orbit.column, BMSZ.Orbit.jordanColumns, BMSZ.Orbit.HasColumns, BMSZ.Orbit.column_antitone, BMSZ.Orbit.jordan_sorted, BMSZ.Orbit.rank_step, BMSZ.Orbit.nilpotent_columns}
+  \lean{BMSZ.Orbit.HasColumns.size, BMSZ.Orbit.HasColumns.nilpotent, BMSZ.Orbit.HasColumns.unique, BMSZ.Orbit.dominates_iff_ranks, BMSZ.Orbit.power_swap, BMSZ.Orbit.rank_swap}
+  \leanok
+  \uses{def:orbit_collapse}
+  For a nilpotent complex endomorphism $T$ on a finite dimensional
+  space, $c_{j+1}=\dim(\ker T\cap\operatorname{im} T^j)$ gives
+  decreasing columns. Then $\operatorname{rank} T^j=\sum_{i>j} c_i$.
+  For equal sizes, dominance is equivalent to all power ranks
+  being greater than or equal to the corresponding ranks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply rank-nullity to the restriction of $T$ to
+  $\operatorname{im} T^j$. The successive rank differences
+  telescope to the stated tail sums. Subtract prefix sums from
+  the common size. Also $(AB)^{j+1}=A(BA)^j B$, so its rank is
+  at most that of $(BA)^j$.
+\end{proof}
+
+\begin{theorem}[Strict boundary for the smaller intermediate space]
+  \label{thm:smaller_boundary}
+  \lean{BMSZ.Orbit.Good.Cstar_rank, BMSZ.Orbit.Good.Cstar_higher, BMSZ.Orbit.StrictBoundary, BMSZ.Orbit.StrictBoundary.ne, BMSZ.Orbit.boundary_of_ranks, BMSZ.Orbit.double_rank_le, BMSZ.Orbit.smaller_boundary, BMSZ.Orbit.lemma_10_6_boundary}
+  \leanok
+  \uses{lem:jordan_ranks, thm:orbit_doubling}
+  For $s=C^*$ and $N\ge2$ take complex linear maps
+  $A:V\to U$, $B:U\to V$, $C:U\to W$, $D:W\to U$ with
+  $\dim U=N-2$ and $\dim W=|\mathcal O''|$.
+  Suppose the power ranks of $BA$ are bounded by those of
+  $\mathcal O'$ and those of $DC$ by those of $AB$.
+  Then $CD$ is nilpotent and its partition is strictly below
+  $\mathcal O''$ in dominance order.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The columns of $\mathcal O''$ start with $x,x$ followed by
+  those of $\mathcal O'$. Its first rank is $N$, whereas
+  $\operatorname{rank} CD\le N-2$. At exponent $j+2$ the rank
+  of $CD$ is bounded by the rank of $(DC)^{j+1}$, hence by that
+  of $(AB)^{j+1}$ and then by that of $(BA)^j$. This is bounded
+  by the required tail sum, eventually zero.
+\end{proof}
+
+\section{The computed associated cycles}
+
+\begin{theorem}[The orbit of each summand]
+  \label{thm:algorithm_orbit}
+  \lean{BMSZ.Orbit.partition_bv, BMSZ.Orbit.good_bv, BMSZ.Orbit.descent_labels, BMSZ.Orbit.situation_bv, BMSZ.Orbit.depth_iff, BMSZ.Orbit.base_compute_shape, BMSZ.Orbit.step_unmark, BMSZ.Orbit.step_shape, BMSZ.Orbit.computeAC_shape, BMSZ.Orbit.computeAll_orbit}
+  \leanok
+  \uses{thm:computeAll, thm:computeAC, thm:bv_descent, thm:orbit_dimension, lem:lift_shape}
+  For a dual orbit input in $B,C,D,M$, every summand of every
+  successful output of the extended painting algorithm has
+  valid marks and the grading signature of the classical space
+  attached to the painting. Its signed diagram has the
+  Barbasch--Vogan shape. At each length $i\ge1$ the two signed
+  counts sum to the multiplicity of $i$ in that shape.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on the dual rows. At depth zero the only shapes are
+  the empty shape and the single box. Each descent moves to the
+  dual tail, possibly changing the odd orthogonal label. The
+  descent formula for duality gives the hypotheses of
+  Lemma~\ref{lem:lift_shape} for every previous term. The
+  character twists preserve the signed diagram. Apply the
+  one-step result and read the row counts from the columns.
+\end{proof}
