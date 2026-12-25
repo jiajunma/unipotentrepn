@@ -162,9 +162,9 @@ namespace PBP
 private def cellSum (D : PaintedYoungDiagram) : ℤ × ℤ :=
   ∑ z ∈ D.shape.cells, (D.paint z.1 z.2).tailContrib
 
-private abbrev IsB (γ : RootType) : Prop := γ = .Bplus ∨ γ = .Bminus
+abbrev IsB (γ : RootType) : Prop := γ = .Bplus ∨ γ = .Bminus
 
-private def tag (γ : RootType) : ℤ × ℤ :=
+def tag (γ : RootType) : ℤ × ℤ :=
   if γ = .Bplus then (1, 0) else if γ = .Bminus then (0, 1) else 0
 
 private theorem cellSum_orthogonal (τ : PBP) (hγ : IsB τ.γ ∨ τ.γ = .D) :
@@ -237,7 +237,7 @@ private theorem firstColumns_D {τ : PBP} (hg : τ.γ = .D) :
   change _ + τ.tailSignature_D + _ = _
   ext <;> simp only [Prod.fst_add, Prod.snd_add] <;> ring
 
-private theorem low_iff {D : PaintedYoungDiagram} (hm : D.layerMonotone) {i j : ℕ}
+theorem low_iff {D : PaintedYoungDiagram} (hm : D.layerMonotone) {i j : ℕ}
     (h : (i, j) ∈ D.shape) :
     i < dotScolLen D j ↔ (D.paint i j).layerOrd ≤ 1 := by
   refine ⟨fun hi ↦ ?_, fun he ↦ ?_⟩
@@ -245,7 +245,7 @@ private theorem low_iff {D : PaintedYoungDiagram} (hm : D.layerMonotone) {i j : 
     exact layerOrd_le_one_of_lt_dotSdiag_colLen D hm hi
   · exact lt_of_not_ge fun hn ↦ (layerOrd_gt_one_of_ge_dotScolLen D hm hn h).not_ge he
 
-private theorem twoShapes {τ υ ρ : PBP} (hg : τ.γ = .D)
+theorem twoShapes {τ υ ρ : PBP} (hg : τ.γ = .D)
     (h : τ.IsDescent υ) (k : υ.IsDescent ρ) :
     υ.γ = .C ∧ ρ.γ = .D ∧ υ.P.shape = τ.P.shape.shiftLeft ∧ υ.Q.shape = τ.Q.shape ∧
       ρ.P.shape = τ.P.shape.shiftLeft ∧ ρ.Q.shape = τ.Q.shape.shiftLeft := by
@@ -366,7 +366,7 @@ end DualPart
 
 namespace PBP
 
-private theorem twoShapesB {τ υ ρ : PBP} (hg : IsB τ.γ)
+theorem twoShapesB {τ υ ρ : PBP} (hg : IsB τ.γ)
     (h : τ.IsDescent υ) (k : υ.IsDescent ρ) :
     υ.γ = .M ∧ IsB ρ.γ ∧ υ.P.shape = τ.P.shape ∧ υ.Q.shape = τ.Q.shape.shiftLeft ∧
       ρ.P.shape = τ.P.shape.shiftLeft ∧ ρ.Q.shape = τ.Q.shape.shiftLeft := by
@@ -398,7 +398,7 @@ private theorem c_boundary {τ : PBP} {i j : ℕ}
   have := (τ.row_s i .R .R j (j + 1) hs.1 hs.2).2
   omega
 
-private theorem bm_left {τ υ : PBP} (hg : IsB τ.γ) (h : τ.IsDescent υ)
+theorem bm_left {τ υ : PBP} (hg : IsB τ.γ) (h : τ.IsDescent υ)
     {i j : ℕ} (hm : (i, j) ∈ υ.P.shape) :
     υ.P.paint i j = .c ↔ τ.P.paint i j = .c ∧
       ¬ (τ.γ = .Bplus ∧ τ.correctB ∧ i = τ.P.shape.colLen 0 - 1 ∧ j = 0) := by
@@ -468,10 +468,10 @@ theorem twoStep_paint_B {τ υ ρ : PBP} (hg : τ.γ = .Bplus ∨ τ.γ = .Bminu
     simp only [hg, descentPaintR_BM, low_iff τ.mono_Q ht] <;>
     cases τ.Q.paint i (j + 1) <;> decide
 
-private def boundary (τ : PBP) : DRCSymbol :=
+def boundary (τ : PBP) : DRCSymbol :=
   if τ.P.shape.colLen 0 = 0 then .dot else τ.Q.paint (τ.P.shape.colLen 0 - 1) 0
 
-private theorem upper_dot_B {τ : PBP} (hg : IsB τ.γ) {i : ℕ} (hi : i + 1 < τ.P.shape.colLen 0) :
+theorem upper_dot_B {τ : PBP} (hg : IsB τ.γ) {i : ℕ} (hi : i + 1 < τ.P.shape.colLen 0) :
     τ.P.paint i 0 = .dot := by
   have hm := YoungDiagram.mem_iff_lt_colLen.mpr hi
   by_contra hn
@@ -483,7 +483,7 @@ private theorem upper_dot_B {τ : PBP} (hg : IsB τ.γ) {i : ℕ} (hi : i + 1 < 
   exact (Nat.ne_of_lt (Nat.lt_succ_self _))
     (τ.col_c_P 0 i (i + 1) hc (τ.P_nonDot_eq_c_of_B hg _ _ hm hb))
 
-private theorem tag_boundary {τ υ ρ : PBP} (hg : IsB τ.γ)
+theorem tag_boundary {τ υ ρ : PBP} (hg : IsB τ.γ)
     (h : τ.IsDescent υ) (k : υ.IsDescent ρ) (hl : τ.P.shape.colLen 0 ≤ τ.Q.shape.colLen 0) :
     τ.boundary.tailContrib + tag τ.γ = τ.tailExtraB.tailContrib + tag ρ.γ := by
   obtain ⟨hc, _, hP, _⟩ := twoShapesB hg h k
@@ -670,7 +670,7 @@ private theorem columnD_cols (m : ℕ) :
   simp [specialColumns, tailRows, dpartColLensP_D, dpartColLensQ_D]
   omega
 
-private theorem columnD_shapes {m : ℕ} (t : ColumnD m) :
+theorem columnD_shapes {m : ℕ} (t : ColumnD m) :
     t.val.P.shape.shiftLeft = ⊥ ∧ t.val.Q.shape = ⊥ ∧
       t.val.P.shape.colLen 0 = m + 1 := by
   obtain ⟨hP, hQ⟩ := columnD_cols m

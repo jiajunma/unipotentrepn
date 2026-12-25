@@ -21,10 +21,10 @@ def tailExtraB (τ : PBP) : DRCSymbol :=
     if τ.γ = .Bplus then .c else .s
   else x
 
-private def excessB (τ : PBP) : List DRCSymbol :=
+def excessB (τ : PBP) : List DRCSymbol :=
   (List.range τ.tailLen_B).map fun i ↦ τ.Q.paint (τ.P.shape.colLen 0 + i) 0
 
-private def excessD (τ : PBP) : List DRCSymbol :=
+def excessD (τ : PBP) : List DRCSymbol :=
   (List.range τ.tailLen_D).map fun i ↦ τ.P.paint (τ.Q.shape.colLen 0 + i) 0
 
 /-- The multiset of symbols in (11.4), listed before rearranging in layer order.
@@ -248,7 +248,7 @@ theorem HasTail.nonempty {τ : PBP} (ht : HasTail τ) : τ.paperTailSymbols ≠ 
   · rw [paperTailSymbols_length_D _ hg, tailLen_D, List.length_nil] at hn
     omega
 
-private theorem excessB_mem {τ : PBP} {x : DRCSymbol} :
+theorem excessB_mem {τ : PBP} {x : DRCSymbol} :
     x ∈ τ.excessB ↔ ∃ i, τ.P.shape.colLen 0 ≤ i ∧ i < τ.Q.shape.colLen 0 ∧
       τ.Q.paint i 0 = x := by
   simp only [excessB, List.mem_map, List.mem_range, tailLen_B]
@@ -258,7 +258,7 @@ private theorem excessB_mem {τ : PBP} {x : DRCSymbol} :
   · rintro ⟨i, hi, hi', rfl⟩
     exact ⟨i - τ.P.shape.colLen 0, by omega, by rw [Nat.add_sub_of_le hi]⟩
 
-private theorem excessD_mem {τ : PBP} {x : DRCSymbol} :
+theorem excessD_mem {τ : PBP} {x : DRCSymbol} :
     x ∈ τ.excessD ↔ ∃ i, τ.Q.shape.colLen 0 ≤ i ∧ i < τ.P.shape.colLen 0 ∧
       τ.P.paint i 0 = x := by
   simp only [excessD, List.mem_map, List.mem_range, tailLen_D]
@@ -268,11 +268,11 @@ private theorem excessD_mem {τ : PBP} {x : DRCSymbol} :
   · rintro ⟨i, hi, hi', rfl⟩
     exact ⟨i - τ.Q.shape.colLen 0, by omega, by rw [Nat.add_sub_of_le hi]⟩
 
-private theorem full_B {τ : PBP} (hg : τ.γ = .Bplus ∨ τ.γ = .Bminus) :
+theorem full_B {τ : PBP} (hg : τ.γ = .Bplus ∨ τ.γ = .Bminus) :
     τ.paperTailSymbols = τ.tailExtraB :: τ.excessB := by
   rcases hg with h|h <;> simp only [paperTailSymbols, h]
 
-private theorem full_D_mem {τ : PBP} {x : DRCSymbol} (hg : τ.γ = .D)
+theorem full_D_mem {τ : PBP} {x : DRCSymbol} (hg : τ.γ = .D)
     (hr : x ≠ .r) (hc : x ≠ .c) : x ∈ τ.paperTailSymbols ↔ x ∈ τ.excessD := by
   simp only [paperTailSymbols, hg]
   split
@@ -306,7 +306,7 @@ private theorem hasD_iff (P : PaintedYoungDiagram) :
     Prod.exists]
   simp
 
-private theorem d_mem_iff {τ : PBP} (ht : HasTail τ) :
+theorem d_mem_iff {τ : PBP} (ht : HasTail τ) :
     .d ∈ τ.paperTailSymbols ↔ τ.epsilon = 0 := by
   rcases ht with ⟨hg, hl⟩ | ⟨hg, hl⟩
   · have hn : τ.P.hasDInCol0 ≠ true := by
@@ -361,7 +361,7 @@ theorem epsilon_zero_iff_paperTailSymbol_d {τ : PBP} (ht : HasTail τ) :
       cases x <;> simp_all [DRCSymbol.layerOrd]
   · exact fun h ↦ List.argmax_mem (f := DRCSymbol.layerOrd) h
 
-private theorem fst_zero (τ : PBP) :
+theorem fst_zero (τ : PBP) :
     τ.paperTailSignature.1 = 0 ↔ ∀ x ∈ τ.paperTailSymbols, x = .s := by
   have hn (l : List DRCSymbol) : 0 ≤ (l.map DRCSymbol.tailContrib).sum.1 := by
     induction l with
