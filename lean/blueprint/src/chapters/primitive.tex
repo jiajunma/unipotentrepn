@@ -142,3 +142,40 @@
   increase $(k,k)$. Lemma~\ref{lem:parabolic_dim} gives the
   column bound. Theorem~\ref{thm:signed_block} now applies.
 \end{proof}
+
+\section{Comparison with the standard strings}
+
+\begin{theorem}[The signatures in (9.8)]
+  \label{thm:string_comparison}
+  \lean{BMSZ.Orbit.StandardString, BMSZ.Orbit.StandardString.endpoint, BMSZ.Orbit.StandardString.scale_pos, BMSZ.Orbit.StandardString.normalization, BMSZ.Orbit.StandardString.dominates}
+  \lean{BMSZ.Orbit.RealElement.mass_sum, BMSZ.Orbit.decomposition_size, BMSZ.Orbit.StandardString.compare, BMSZ.Orbit.StandardString.read_eq}
+  \leanok
+  \uses{thm:primitive_diagram, def:primitive}
+  Given (9.6) in the standard monomial coordinates of Section 9.1,
+  the list of signatures of the multiplicity spaces in (9.8) equals
+  the list of primitive indices. The existence of the real
+  $\mathfrak{sl}_2$ decomposition is the structural input.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In a summand $D\otimes\mathrm{St}_{n+1}$ write
+  $f_j(v)=v\otimes e_1^{n-j}e_2^j$. The raising operator satisfies
+  $Xf_0=0$ and $Xf_j=jf_{j-1}$, so $X^nf_n=n!f_0$.
+  With $z=e_2^n$, the real structure fixes $z$ and
+  $L_{\mathrm{St}}z=(-1)^{\lfloor n/2\rfloor}e_1^n$.
+  The tensor pairing and $d=d_D(-1)^n$ give
+  \[
+      Q_n^X(f_n(v),f_n(w))
+        = n!\,h_{\mathrm{St}}(z,z)\,H_D(v,w).
+  \]
+  The scalar is positive by the fourth condition in (9.1).
+  Both entries of $A_n$ therefore dominate those of the
+  multiplicity-space signature. For any cutoff $\ell$, the
+  rank recursion gives
+  \[
+    \sum_{n<\ell}(n+1)|A_n|+
+      \ell c_{\ell+1}(X)+\operatorname{rank}X^\ell=\dim V .
+  \]
+  If the strings of lengths at most $\ell$ account for the whole
+  dimension in (9.6), each lower bound must be an equality.
+\end{proof}

@@ -15,6 +15,11 @@ and [integral estimates](lean/CombUnipotent/Analysis).
 The blueprint follows [orbit induction](https://jiajunma.github.io/unipotentrepn/reader.html#chap:induction)
 from the complex collapse to signed cycles, then compares these with
 [double lifting](https://jiajunma.github.io/unipotentrepn/reader.html#chap:matching).
+The [block calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:parabolic)
+derives the Jordan ranks and real centralizer indices of the representatives
+in Appendix A. The [primitive forms](https://jiajunma.github.io/unipotentrepn/reader.html#chap:primitive)
+read the signed diagrams from the matrices and give the same signatures
+as the standard strings in (9.6).
 For an arbitrary dual orbit, the
 [mixed-parity calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:levi)
 computes both sides of the partition identity in counting (2.11).
