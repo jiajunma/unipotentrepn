@@ -185,3 +185,4 @@ import CombUnipotent.Orbit.QuaternionicFrame
 import CombUnipotent.Orbit.Compatible
 import CombUnipotent.Orbit.QuaternionicLine
 import CombUnipotent.Orbit.QuaternionicQuotient
+import CombUnipotent.Orbit.QuaternionicDeterminant
