@@ -73,8 +73,7 @@ from the paintings, with the orbit interpretation supplied by (3.7).
     for $B^-$. Otherwise take $e=Q(a-1,0)$.
     \item In type $D$, put $m=c_2(\iota)$. Let $\delta=1$ if
     \[
-      m=b+1,\qquad P(a-1,0)\in\{r,d\},\qquad
-      (P(m-1,0),P(m-1,1))=(r,c),
+      m=b+1,\quad P(m-1,1)=c,\quad P(i,0)\in\{r,d\}\quad(m-1\le i<a),
     \]
     and let $\delta=0$ otherwise. When $\delta=1$, replace the first
     entry of $U_D$ by $c$. When $\delta=0$, keep $U_D$ unchanged.
@@ -85,6 +84,26 @@ from the paintings, with the orbit interpretation supplied by (3.7).
   order. Lean returns no symbol for an empty list. The signature is
   $(p_t,q_t)=\sum_{\sigma\in U_t}w(\sigma)$, counting multiplicities.
 \end{definition}
+
+\begin{proposition}[A collision for the endpoint rule]
+  \label{prop:d_endpoint}
+  \lean{PBP.endpointTail, PBP.EndpointDescent, DualPart.endpointD_collision}
+  \leanok
+  \uses{lem:d_interval, def:paperTail}
+  For $\check{\mathcal O}=(5,1,1,1)$, the endpoint condition in the
+  printed Definition 3.14 makes (3.14) noninjective. The same condition
+  in the two printed tail rules can produce an illegal column.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take left columns $(rcd,c)$ and $(srd,r)$, read downwards, and
+  empty right diagrams. Both have signature $(5,3)$, parity zero and
+  printed descent $r$. The first printed tail is $ccd$. With the
+  interval condition the descents are $c,r$ and the tails are
+  $rcd,srd$. With empty selection, the respective cycles are the
+  single marked diagrams
+  $((4,1),(0,0),(0,1))$ and $((3,2),(0,0),(1,0))$.
+\end{proof}
 
 \begin{lemma}[Corrections to the first-column sums]
   \label{lem:paperTailSignature}

@@ -207,7 +207,7 @@ The multiset = { P(j,1) | c₁(j)+2 ≤ j ≤ c₁(ι) } ∪ {extra}
 
 where extra =
 - {d}             if |Ǒ| = 0
-- {c}             if r₂ = r₃ > 0, P(c₁(ι),1) ∈ {r,d}, and
+- {c}             if r₂ = r₃ > 0, P(i,1) ∈ {r,d} for c₂(ι) ≤ i ≤ c₁(ι), and
                    (P(c₁(j)+1,1), P(c₁(j)+1,2)) = (r,c)
 - {P(c₁(j)+1,1)}  otherwise
 
@@ -263,7 +263,7 @@ The "• or s" ambiguity is resolved by the interlacing condition.
 
 **Lemma 3.12** (★ = D special):
 - Conditions: γ = D, r₂(Ǒ) = r₃(Ǒ) > 0, (P(c₂(ι),1), P(c₂(ι),2)) = (r,c),
-  P(c₁(ι),1) ∈ {r, d}
+  P(i,1) ∈ {r, d} for every c₂(ι) ≤ i ≤ c₁(ι) as in [BMSZb] §10.4(a)
 - Action: P'(c₁(ι'), 1) := r
 
 ### Dual descent of ℘ (equation 3.15)

@@ -123,15 +123,15 @@ theorem balanced_image_D (hg : τ.γ = .D) (h : τ.IsDescent υ) (k : υ.IsDesce
     rw [hr] at hm
     revert hm hnd' hn
     cases τ.P.paint i 1 <;> decide
-  let j := τ.P.shape.colLen 0 - 1
-  have hij : i ≤ j := Nat.le_sub_one_of_lt (YoungDiagram.mem_iff_lt_colLen.mp ha)
-  have hj : j < τ.P.shape.colLen 0 := by have := YoungDiagram.mem_iff_lt_colLen.mp ha; unfold j; omega
-  have hnj : ¬(τ.P.paint j 0 = .r ∨ τ.P.paint j 0 = .d) := by
-    intro hj'
+  have hf : ¬ ∀ j < τ.P.shape.colLen 0, i ≤ j →
+      τ.P.paint j 0 = .r ∨ τ.P.paint j 0 = .d := by
+    intro hall
     apply hc
     unfold correctD
     simp only [hb, Nat.add_sub_cancel]
-    exact ⟨trivial, hr, ez, hj'⟩
+    exact ⟨trivial, hr, ez, hall⟩
+  push Not at hf
+  obtain ⟨j,hj,hij,hnj⟩ := hf
   have hmj := τ.mono_P i 0 j 0 hij le_rfl (YoungDiagram.mem_iff_lt_colLen.mpr hj)
   rw [hr] at hmj
   refine .inr (excessD_mem.mpr ⟨j,hij,hj,?_⟩)

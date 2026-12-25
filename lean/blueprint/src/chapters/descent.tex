@@ -154,11 +154,29 @@ selection by (3.15).
     \item For $B^+$, if $a>0$ and $Q(a-1,0)\in\{r,d\}$,
     put $s$ at $(a-1,0)$.
     \item For $D$, if $m=b+1$, $P(m-1,0)=r$, $P(m-1,1)=c$
-    and $P(a-1,0)\in\{r,d\}$, put $r$ at $(m-1,0)$.
+    and $P(i,0)\in\{r,d\}$ for every $m-1\le i<a$, put $r$ at $(m-1,0)$.
   \end{itemize}
   These are tests on the original paints. On the special D shapes,
-  $m=b+1$ expresses $r_2=r_3>0$.
+  $m=b+1$ expresses $r_2=r_3>0$. The interval follows
+  [BMSZb, \S10.4(a)].
 \end{definition}
+
+\begin{lemma}[The interval in Definition 3.14]
+  \label{lem:d_interval}
+  \lean{PBP.endpointD, PBP.correctD_iff, PBP.correctD_interval, PBP.nextPaintP_D_eq_full}
+  \leanok
+  \uses{def:special_descent}
+  The new $D$ condition is the printed endpoint condition together
+  with absence of $c$ in the first column below row $b-1$.
+  Without a selected $(2,3)$ branch, the resulting left paint
+  agrees everywhere with the rule in [BMSZb, \S10.4(a)].
+\end{lemma}
+\begin{proof}
+  \leanok
+  The leading $r$ forces each subsequent letter to be $r,c$ or $d$.
+  Conversely, in the interval test the first letter is at most the
+  adjacent $c$ and hence is $r$. Both rules now change just the same cell.
+\end{proof}
 
 \begin{theorem}[The two changes of color, Lemmas 3.10 and 3.12]
   \label{thm:descent_colors}

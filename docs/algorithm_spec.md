@@ -338,10 +338,10 @@ Condition r₂ = r₃ > 0 is equivalent to c₂(ι) = c₁(j) + 1.
 
 **Note**: [BMSZ] Lemma 3.12 checks only endpoints (P(c₂,1)=r and
 P(c₁,1)∈{r,d}). The implementation uses the stronger condition from
-[BMSZb] Section 10.4 which checks ALL intermediate entries. The two
-formulations agree when ℘ = ∅ and no intermediate entry violates {r,d},
-but the general condition is necessary for correctness with non-special
-shapes.
+[BMSZb] Section 10.4 which checks all intermediate entries. This is
+necessary even at ℘ = ∅. Over (5,1,1,1) the endpoint rule gives the same
+descent to (rcd,c) and (srd,r), both with signature (5,3) and ε = 0.
+Use the same interval in the D tail rule. See DualPart.endpointD_collision.
 
 #### ★ ∈ {C, M}: no correction
 

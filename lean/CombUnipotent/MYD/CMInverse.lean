@@ -27,7 +27,8 @@ theorem tail_s_D (hg : τ.γ = .D) (ht : τ.HasTail) :
   · intro he
     have hn : ¬ τ.correctD := by
       intro h
-      have := h.2.2.2
+      have hm : τ.P.shape.colLen 1 = τ.Q.shape.colLen 0 + 1 := h.1
+      have := h.2.2.2 (τ.P.shape.colLen 0 - 1) (by omega) (by omega)
       simp [he] at this
     rw [← paperTailSignature_fst_zero_iff ht, fst_zero]
     intro x hx

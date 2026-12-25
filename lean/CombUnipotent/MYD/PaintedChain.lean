@@ -218,14 +218,16 @@ def correctB (τ : PBP) : Prop :=
   let m := τ.P.shape.colLen 0
   m > 0 ∧ (τ.Q.paint (m - 1) 0 = .r ∨ τ.Q.paint (m - 1) 0 = .d)
 
-/-- Test of Lemma 3.12 in the D branch. For special shapes r₂ = r₃ > 0 is equivalent
-to the second column of P having one more cell than the first column of Q. -/
+/-- The D branch of Lemma 3.12, with the whole interval test of
+[BMSZb] §10.4(a). An intervening c would give two c's in the tail.
+For special shapes r₂ = r₃ > 0 is equivalent to the second column of
+P having one more cell than the first column of Q. -/
 def correctD (τ : PBP) : Prop :=
   let m := τ.P.shape.colLen 1
   let n := τ.P.shape.colLen 0
   m = τ.Q.shape.colLen 0 + 1 ∧
     τ.P.paint (m - 1) 0 = .r ∧ τ.P.paint (m - 1) 1 = .c ∧
-    (τ.P.paint (n - 1) 0 = .r ∨ τ.P.paint (n - 1) 0 = .d)
+    ∀ i < n, m - 1 ≤ i → τ.P.paint i 0 = .r ∨ τ.P.paint i 0 = .d
 
 instance (τ : PBP) : Decidable τ.correctB := by unfold correctB; exact inferInstance
 instance (τ : PBP) : Decidable τ.correctD := by unfold correctD; exact inferInstance
