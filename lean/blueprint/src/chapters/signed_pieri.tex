@@ -184,3 +184,106 @@ the individual Cartan parameters until the last step.
   Proposition~\ref{prop:fixed_cartan} at these signatures and
   use Theorem~\ref{thm:pieri_count}.
 \end{proof}
+
+\section{Before the reduction to ordered labels}
+
+\begin{lemma}[The ordinary types]
+  \label{lem:ordinary_cartan}
+  \lean{BMSZ.Counting.Wreath.rotate, BMSZ.Counting.Wreath.rotate_blocks, BMSZ.Counting.Wreath.BSource, BMSZ.Counting.Wreath.B_mult, BMSZ.Counting.Wreath.B_constraints, BMSZ.Counting.Wreath.BAt, BMSZ.Counting.Wreath.BEquiv}
+  \lean{BMSZ.Counting.Wreath.DiagonalTerms, BMSZ.Counting.Wreath.diagonal_input, BMSZ.Counting.Wreath.diagonalEquiv}
+  \lean{BMSZ.Counting.Wreath.D_right_le, BMSZ.Counting.Wreath.Parameters, BMSZ.Counting.Wreath.datum, BMSZ.Counting.Wreath.D_reverse_zero, BMSZ.Counting.Wreath.D_restrict_eq, BMSZ.Counting.Wreath.EvenAt, BMSZ.Counting.Wreath.EvenD, BMSZ.Counting.Wreath.evenDEquiv}
+  \lean{BMSZ.Counting.Wreath.orderTestEquiv, BMSZ.Counting.Wreath.representative, BMSZ.Counting.Wreath.EvenM, BMSZ.Counting.Wreath.shuffleOrders, BMSZ.Counting.Wreath.evenMEquiv}
+  \leanok
+  \uses{prop:lift_trace, prop:cartan_split, lem:weyl_labels, lem:bad_rank, prop:fixed_cartan}
+  For $B,C,D,\widetilde C$ the tests at the integral Weyl group
+  in Propositions 8.1 and 8.2 give the ordered multiplicity
+  indices of Theorem~\ref{thm:signed_count}. Use $W_c$ in the
+  good $D$ factor.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In $B$ move $S_a$ past $W_s,W_r$ by a block permutation. The
+  two remainders in the signature conditions lie in $\{0,1\}$
+  and sum to one. Thus each tuple has a unique sign. For $C,D$
+  the bad label is diagonal, so restriction retains exactly the
+  ordered multiplicity. For $\widetilde C$ apply
+  Proposition~\ref{prop:lift_trace} to each unordered good label
+  and interchange the sums over sizes and orders.
+
+  In type $D$, write $(P,Q)$ for a selected good pair. If the
+  good orbit is nonempty then $c_1(P)>c_1(Q)$. In any path to
+  $(Q,P)$ the second diagram would consist entirely of dots.
+  These also lie in the first diagram, which would imply
+  $c_1(P)\le c_1(Q)$. This excludes the reversed order at
+  every tuple of sizes. At rank zero there is only one order.
+\end{proof}
+
+\begin{proposition}[The quaternionic factors]
+  \label{prop:star_cartan}
+  \lean{BMSZ.Counting.Wreath.SingleBase, BMSZ.Counting.Wreath.oneBase, BMSZ.Counting.Wreath.oneBase_unique, BMSZ.Counting.Wreath.oneBaseEquiv, BMSZ.Counting.Wreath.badStarEquiv}
+  \lean{BMSZ.Counting.Wreath.pairedInduction, BMSZ.Counting.Wreath.C_factor, BMSZ.Counting.Wreath.C_test, BMSZ.Counting.Wreath.C_test_eq, BMSZ.Counting.Wreath.cDatum, BMSZ.Counting.Wreath.CInduced, BMSZ.Counting.Wreath.CStarTerms, BMSZ.Counting.Wreath.cInducedEquiv, BMSZ.Counting.Wreath.cStarEquiv}
+  \lean{BMSZ.Counting.Wreath.dGroup, BMSZ.Counting.Wreath.dLetters, BMSZ.Counting.Wreath.dSource, BMSZ.Counting.Wreath.dMapRaw, BMSZ.Counting.Wreath.dMap, BMSZ.Counting.Wreath.dFrame, BMSZ.Counting.Wreath.dFrame_raw, BMSZ.Counting.Wreath.dFrame_apply, BMSZ.Counting.Wreath.dInduction, BMSZ.Counting.Wreath.dInduction_eq, BMSZ.Counting.Wreath.branchFactor, BMSZ.Counting.Wreath.D_factor, BMSZ.Counting.Wreath.D_test, BMSZ.Counting.Wreath.D_test_eq}
+  \lean{BMSZ.Counting.Wreath.dPartition, BMSZ.Counting.Wreath.DInduced, BMSZ.Counting.Wreath.DStarTerms, BMSZ.Counting.Wreath.D_zero_iff, BMSZ.Counting.Wreath.D_exception, BMSZ.Counting.Wreath.dInducedEquiv, BMSZ.Counting.Wreath.dStarEquiv, BMSZ.Counting.Wreath.dStarEmpty}
+  \leanok
+  \uses{lem:first_product, prop:joint_parity, prop:lift_trace, thm:paired_sums, lem:bad_rank}
+  Put $b=n_b$, $g=n_g$. Apply the induction of Corollary 6.15 to
+  the two Cartan factors. At an integral Weyl label the resulting
+  multiplicity is the ordered good multiplicity times
+  \[
+    \begin{cases}
+      0 & D^*,\ b>0,\ g=0,\ i=\mathrm{II},\\
+      1 & \text{otherwise}.
+    \end{cases}
+  \]
+  Here $i$ selects the bad constituent. Use direct induction to
+  $W'_b$ and the diagonal label whose entries have size $b/2$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In $C^*$ apply Lemma~\ref{lem:first_product}. Lifting either
+  constituent gives the ordered diagonal character, in which
+  $\eta$ occurs once. The same argument applies in $D^*$ for
+  $g>0$ by Proposition~\ref{prop:joint_parity}. The good
+  induction in $D^*$ uses $(1,-1)^t$ on the paired coordinates
+  and the identity on the $a$ remaining coordinates. Testing its
+  character against a restricted full label removes this
+  conjugation, giving the usual ordered multiplicity.
+
+  For $g=0$ the bad constituent itself is tested. By
+  Theorem~\ref{thm:paired_sums} this gives one for type I and
+  zero for type II when $b>0$. At $b=0$ the test is one.
+  The rank formula gives $g=0$ precisely when there are no good
+  rows. In this case $b>0$ is equivalent to the original orbit
+  partition being nonempty. The bad ordered path has no strips,
+  so its only parameter is the size of the common diagram.
+\end{proof}
+
+\begin{theorem}[Cartan multiplicity sum for Proposition 8.6]
+  \label{thm:cartan_count}
+  \lean{BMSZ.Counting.Wreath.CartanTerms, BMSZ.Counting.Wreath.CartanSum, BMSZ.Counting.Wreath.reduceCartan, BMSZ.Counting.Wreath.cartanEmpty, BMSZ.Counting.Wreath.cartanReduction, BMSZ.Counting.Wreath.cartanPaintings, BMSZ.Counting.Wreath.cartan_finite, BMSZ.Counting.Wreath.cartan_count, BMSZ.Counting.Wreath.cartan_eval}
+  \leanok
+  \uses{lem:ordinary_cartan, prop:star_cartan, thm:signed_count, thm:pieri_count}
+  Fix the dual partition, the real form and the branch. Sum the
+  finite group multiplicities from the corrected Propositions 8.1
+  and 8.2, using the labels of Section 8.3 and the intermediate
+  inductions of Corollary 6.15. Take the empty sum if subtracting
+  $n_b$ from either signature coordinate is impossible.
+  This sum has finite support. Its multiplicity indices are
+  equinumerous with the paintings in Corollary 8.7, and its value
+  is the output of the certified algorithm on every valid input.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:ordinary_cartan} and
+  Proposition~\ref{prop:star_cartan}. They account for all
+  restrictions and for the very even exception. Apply
+  Theorem~\ref{thm:signed_count}. The path equivalence of
+  Theorem~\ref{thm:pieri_count} gives the painting indices, which
+  are finite by the bad parity bijection and finiteness at the
+  residual signature.
+\end{proof}
+
+The identification of the original coherent continuation
+representations with the indicated inducing sums, and the
+identification of the cell labels, are separate inputs to the
+application of this theorem.

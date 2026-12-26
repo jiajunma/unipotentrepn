@@ -386,3 +386,115 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   Theorem~\ref{thm:even_complete} exhausts the remaining cases.
   At $t=0$ only the positive eigenspace survives.
 \end{proof}
+
+\section{Lifting a label back to the full group}
+
+\begin{lemma}[Two coset representatives]
+  \label{lem:two_traces}
+  \lean{BMSZ.Counting.Wreath.Double, BMSZ.Counting.Wreath.Double.rep, BMSZ.Counting.Wreath.Double.even, BMSZ.Counting.Wreath.Double.separate, BMSZ.Counting.Wreath.Double.coordinates, BMSZ.Counting.Wreath.Double.expanded, BMSZ.Counting.Wreath.Double.restricted, BMSZ.Counting.Wreath.Double.vanishes}
+  \lean{BMSZ.Counting.Wreath.odd_double, BMSZ.Counting.Wreath.carry, BMSZ.Counting.Wreath.carry_mul, BMSZ.Counting.Wreath.carry_trace, BMSZ.Counting.Wreath.trace_switch, BMSZ.Counting.Wreath.switched_plus, BMSZ.Counting.Wreath.switched_minus, BMSZ.Counting.Wreath.switched_sum}
+  \leanok
+  \uses{lem:coset_trace, lem:frame_compare}
+  Suppose $H\to G$ is injective with image the kernel of a
+  quadratic character taking value $-1$ at $a$. For an $H$-module
+  $A$ the character of its induction is zero off $H$. At $x\in H$
+  it is
+  \[
+    \chi_A(x)+\chi_A(a^{-1}xa).
+  \]
+  For the even signed group and a diagonal pair, the second term
+  for either exchange eigenspace is the first term for the other.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map $(b,h)\mapsto a^bh$ for $b\in\{0,1\}$ is bijective.
+  Use Lemma~\ref{lem:coset_trace}. On a diagonal pair, the action
+  of $a$ anticommutes with exchange and identifies the two
+  eigenspaces with the indicated change of action.
+\end{proof}
+
+\begin{proposition}[One or two orders]
+  \label{prop:lift_trace}
+  \lean{BMSZ.Counting.Wreath.diagonal_odd, BMSZ.Counting.Wreath.coind_standard, BMSZ.Counting.Wreath.coind_diagonal, BMSZ.Counting.Wreath.coind_empty, BMSZ.Counting.Wreath.coind_selected}
+  \lean{BMSZ.Counting.Wreath.eigen, BMSZ.Counting.Wreath.eigen_cases, BMSZ.Counting.Wreath.chosen, BMSZ.Counting.Wreath.chosen_simple, BMSZ.Counting.Wreath.chosen_test, BMSZ.Counting.Wreath.chosen_trace, BMSZ.Counting.Wreath.down_chosen, BMSZ.Counting.Wreath.chosen_induced, BMSZ.Counting.Wreath.lifted_induced}
+  \lean{BMSZ.Counting.Wreath.reciprocal, BMSZ.Counting.Wreath.chosen_restricted, BMSZ.Counting.Wreath.pair_restricted, BMSZ.Counting.Wreath.reindexed_mult, BMSZ.Counting.Wreath.Source.diagTest, BMSZ.Counting.Wreath.Source.diag_test_eq, BMSZ.Counting.Wreath.Source.pairTest, BMSZ.Counting.Wreath.Source.pair_test_eq, BMSZ.Counting.Wreath.Source.evenTest, BMSZ.Counting.Wreath.Source.even_test_eq}
+  \leanok
+  \uses{lem:two_traces, thm:paired_sums, lem:even_pair}
+  Let $m(P,Q)$ denote the multiplicity of the full label $B(P,Q)$
+  in a fixed induction to $W_n$. Restrict the induction to $W'_n$.
+  Its multiplicity at the label of $\{P,Q\}$ is
+  \[
+    \begin{cases}
+      m(P,Q)+m(Q,P) & P\ne Q,\\
+      m(P,P) & P=Q,
+    \end{cases}
+  \]
+  with the second line valid for either constituent. At $n=0$
+  both names denote the sole constituent and one uses it once.
+\end{proposition}
+\begin{proof}
+  \leanok
+  An off-diagonal restriction lifts to the sum of the two ordered
+  characters. They have the same value on the even subgroup and
+  opposite values on its complement. On the diagonal either
+  constituent lifts to the single full character by
+  Lemma~\ref{lem:two_traces}. This character vanishes on odd
+  elements since the parity twist fixes it. At rank zero use the
+  identity inclusion. Apply Frobenius reciprocity. Renaming all
+  coordinates in the inducing map preserves the character average.
+\end{proof}
+
+\begin{lemma}[Induction on the first factor]
+  \label{lem:first_product}
+  \lean{BMSZ.Counting.Wreath.mean_pair, BMSZ.Counting.Wreath.coind_outer_char, BMSZ.Counting.Wreath.firstLift, BMSZ.Counting.Wreath.first_product}
+  \leanok
+  \uses{lem:wreath_product, lem:coset_trace}
+  For $K\subset G$, let $A,C$ be $K$-modules and $B,D$ be
+  $H$-modules. For $\iota:K\times H\hookrightarrow G\times H$,
+  \[
+    [A\boxtimes B,\iota^*\operatorname{Ind}_{\iota}(C\boxtimes D)]
+       =[C,\operatorname{Res}^G_K\operatorname{Ind}_K^G A]\,[D,B].
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The finite sum for induction along a product of two
+  homomorphisms separates into two sums. Take the second
+  homomorphism to be the identity. Apply reciprocity in both
+  directions and Lemma~\ref{lem:wreath_product}.
+\end{proof}
+
+\begin{proposition}[The parity subgroup on page 59]
+  \label{prop:joint_parity}
+  \lean{BMSZ.Counting.Wreath.joint, BMSZ.Counting.Wreath.joint_iff, BMSZ.Counting.Wreath.bothEven, BMSZ.Counting.Wreath.both_injective, BMSZ.Counting.Wreath.component, BMSZ.Counting.Wreath.component_range, BMSZ.Counting.Wreath.simultaneous, BMSZ.Counting.Wreath.joint_double, BMSZ.Counting.Wreath.joint_carry, BMSZ.Counting.Wreath.both_bijective, BMSZ.Counting.Wreath.single_coset, BMSZ.Counting.Wreath.joint_restrict}
+  \lean{BMSZ.Counting.Wreath.down, BMSZ.Counting.Wreath.joint_regular, BMSZ.Counting.Wreath.joint_trace, BMSZ.Counting.Wreath.joint_character, BMSZ.Counting.Wreath.mixed, BMSZ.Counting.Wreath.mixed_product, BMSZ.Counting.Wreath.mixed_pure}
+  \leanok
+  \uses{lem:two_traces, lem:wreath_product}
+  Write $E=W'_b$, $F=W'_g$ and
+  $J=\{(u,v)\in W_b\times W_g:\epsilon(u)=\epsilon(v)\}$,
+  where $\epsilon$ is the product of the coordinate signs.
+  Let $\iota:E\times F\hookrightarrow J$. Let $A,C$ be
+  $E$-modules, $B$ a $W_g$-module and $D$ an $F$-module. Put
+  $\bar B=B|_F$. Then
+  \[
+    [A\boxtimes\bar B,\iota^*\operatorname{Ind}_{\iota}(C\boxtimes D)]
+    =[D,\bar B]\,
+    \begin{cases}
+       [C,(\operatorname{Ind}_E^{W_b}A)|_E] & g>0,\\
+       [C,A] & g=0.
+    \end{cases}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  For $b,g>0$, $E\times F$ has index two in $J$. Choose an
+  odd element in each factor. The second trace for $\bar B$
+  agrees with the first, since the conjugating element acts on
+  $B$. Thus on $J$ the character induced from $A\boxtimes\bar B$
+  is the restriction of the character of
+  $(\operatorname{Ind}_E^{W_b}A)\boxtimes B$. Both characters
+  vanish on pairs of odd elements. If $b=0$ the same equality
+  holds by the identity inclusion. Reciprocity and the product
+  formula give the first case. If $g=0$ the map $\iota$ itself
+  is bijective, so there is only one trace.
+\end{proof}

@@ -94,6 +94,11 @@ are checked against every irreducible, with the change of Cartan coordinates exp
 The [signed Pieri calculation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:signed_count)
 derives the six signature counts from the ordered signed Weyl multiplicities,
 keeping the parameters of each inducing factor.
+The [Cartan sum](https://jiajunma.github.io/unipotentrepn/reader.html#thm:cartan_count)
+starts from the corrected finite group inductions in Propositions 8.1 and 8.2.
+It proves the reduction at the [joint parity subgroup](https://jiajunma.github.io/unipotentrepn/reader.html#prop:joint_parity)
+and derives the very even exception. The coherent continuation formulas
+and the identification of the Lusztig cell labels remain inputs.
 The [string calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weights)
 gives the doubled infinitesimal character, the integral Weyl group,
 the two indices in (6.22) and the dominant representatives in Lemma 6.6.
