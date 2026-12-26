@@ -459,3 +459,5 @@ import CombUnipotent.Specht.OddTrace
 import CombUnipotent.Specht.InduceLabels
 import CombUnipotent.Specht.JointParity
 import CombUnipotent.Specht.JointTrace
+import CombUnipotent.Specht.ChoiceLabel
+import CombUnipotent.Specht.RestrictedTests
