@@ -386,3 +386,4 @@ import CombUnipotent.CountingProof.WeylCharacters
 import CombUnipotent.CountingProof.ChamberSort
 import CombUnipotent.CountingProof.ChamberUnique
 import CombUnipotent.CountingProof.ChamberChoice
+import CombUnipotent.CountingProof.WeightStabilizer
