@@ -410,3 +410,4 @@ import CombUnipotent.Specht.FourierSupport
 import CombUnipotent.Specht.SignedFrames
 import CombUnipotent.Specht.ColorOrbit
 import CombUnipotent.Specht.BlockAverage
+import CombUnipotent.Specht.CutBranch
