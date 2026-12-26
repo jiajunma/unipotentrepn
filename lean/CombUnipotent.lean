@@ -304,3 +304,4 @@ import CombUnipotent.CountingProof.EtaIntertwiner
 import CombUnipotent.CountingProof.WeylExchange
 import CombUnipotent.CountingProof.WeylFibre
 import CombUnipotent.CountingProof.WeylSupport
+import CombUnipotent.CountingProof.WeylSimple
