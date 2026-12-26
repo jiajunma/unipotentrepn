@@ -1,0 +1,133 @@
+\chapter{Pairings and the type A multiplicities}
+\label{chap:pairings}
+
+We evaluate the finite sums of branching multiplicities in
+Counting, Section 7. The coherent continuation identities of
+Propositions 7.1--7.3 specify which sums to use. The proofs here
+start with the actual symmetric group representations.
+
+\begin{lemma}[Counting (7.3)--(7.6)]
+  \label{lem:matching_sign}
+  \lean{BMSZ.Counting.Matching.Pairing, BMSZ.Counting.Matching.move, BMSZ.Counting.Matching.wreath, BMSZ.Counting.Matching.point, BMSZ.Counting.Matching.inclusion, BMSZ.Counting.Matching.inclusion_apply}
+  \lean{BMSZ.Counting.Matching.generated, BMSZ.Counting.Matching.inclusion_flip, BMSZ.Counting.Matching.inclusion_pair, BMSZ.Counting.Matching.wreathEquiv, BMSZ.Counting.Matching.inclusion_sign, BMSZ.Counting.Matching.wreath_parity}
+  \leanok
+  \uses{def:paired}
+  Fix a pairing on $2t$ letters. Its stabilizer is $W_t$.
+  The sign of $S_{2t}$ restricts to the product of the coordinate
+  signs $\varepsilon$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Represent the pairing by a fixed-point-free involution. A
+  permutation commuting with it sends each pair onto a pair. Read
+  its permutation of the pairs and its action on the first member
+  of each pair. These data determine it and recover every signed
+  permutation. Permuting whole pairs has sign one. Flipping one
+  pair is a transposition. These operations generate $W_t$.
+\end{proof}
+
+\begin{lemma}[The dimension bound]
+  \label{lem:matching_bound}
+  \lean{BMSZ.Counting.Matching.EvenRows, BMSZ.Counting.Matching.round, BMSZ.Counting.Matching.round_size, BMSZ.Counting.Matching.round_down, BMSZ.Counting.Matching.round_up, BMSZ.Counting.Matching.even_adjacent}
+  \lean{BMSZ.Counting.Matching.evenDegree, BMSZ.Counting.Matching.zero_even, BMSZ.Counting.Matching.even_step, BMSZ.Counting.Matching.doubled_factorial, BMSZ.Counting.Matching.cycle_type, BMSZ.Counting.Matching.match_bound}
+  \leanok
+  \uses{thm:specht_pieri}
+  Let $E_n$ be the sum of Specht degrees over diagrams of size $n$
+  whose rows all have even length. Then $E_0=1$ and
+  $E_{n+2}=(n+1)E_n$. The number of pairings on $2t$ letters is
+  at most $E_{2t}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A diagram of size $n+1$ has a one-box extension with even
+  rows precisely when there is just one odd row. The same
+  condition characterizes the existence of a one-box deletion
+  with even rows. Both choices are unique, by rounding all rows
+  up or down to even lengths. Apply the single-box restriction
+  and induction formulas and sum over the middle diagram.
+  The recurrence yields $2^t t! E_{2t}=(2t)!$. Each pairing has
+  cycle type $2^t$, whose class has this size $E_{2t}$.
+\end{proof}
+
+\begin{theorem}[Counting (7.10) and (7.14)]
+  \label{thm:matching_rule}
+  \lean{BMSZ.Counting.Matching.action, BMSZ.Counting.Matching.readPairs, BMSZ.Counting.Matching.rowPairing, BMSZ.Counting.Matching.even_sign, BMSZ.Counting.Matching.surviving_sign, BMSZ.Counting.Matching.read_nonzero, BMSZ.Counting.Matching.realize_ne_zero}
+  \lean{BMSZ.Counting.Matching.matching_expansion, BMSZ.Counting.Matching.fixedEquiv, BMSZ.Counting.Matching.twistEquiv, BMSZ.Counting.Matching.pair_trivial, BMSZ.Counting.Matching.eq_7_10, BMSZ.Counting.Matching.signed_branching, BMSZ.Counting.Matching.coreDim, BMSZ.Counting.Matching.core_rows, BMSZ.Counting.Matching.core_cols}
+  \leanok
+  \uses{lem:matching_sign, lem:matching_bound, lem:specht_dimensions}
+  For $|P|=2t$ the multiplicity of $S^P$ in
+  $\operatorname{Ind}_{W_t}^{S_{2t}} 1$ is one if all rows
+  of $P$ have even length and zero otherwise. For induction
+  of $\varepsilon$ the test is on all columns.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Send a word to the indicator function of the pairings on
+  which it is constant. This map commutes with the action of
+  $S_{2t}$. When the rows are even, pair neighboring boxes
+  row by row. Evaluate the image of a polytabloid there. For a
+  column permutation to contribute, the two permutations in each
+  pair of neighboring columns must agree. Its sign is then one,
+  and the identity contributes. Thus every indicated Specht
+  module occurs. Lemma~\ref{lem:matching_bound} and the degree
+  identity force each multiplicity to be one with no further
+  constituents. Evaluation at a fixed pairing identifies the Hom
+  space with the one for its stabilizer. Twist by sign and use
+  transposition for the second formula.
+\end{proof}
+
+\begin{proposition}[Real and quaternionic products in Proposition 7.4]
+  \label{prop:matching_linear}
+  \lean{BMSZ.Counting.Matching.realWeight, BMSZ.Counting.Matching.RealTerms, BMSZ.Counting.Matching.real_pos, BMSZ.Counting.Matching.real_one, BMSZ.Counting.Matching.read_erase, BMSZ.Counting.Matching.read_core, BMSZ.Counting.Matching.realTermsEquiv}
+  \lean{BMSZ.Counting.Matching.core_quaternionic, BMSZ.Counting.Matching.real_product, BMSZ.Counting.Matching.quaternionic_product}
+  \leanok
+  \uses{thm:matching_rule, thm:specht_pieri, prop:a_gl, cor:a_gl_rep}
+  Write $e(D)$ and $u(D)$ for the multiplicities for
+  $\varepsilon$ and $1$, extended by zero to odd sizes. For
+  a diagram $P$ the real sum
+  \[
+    \sum_{D,Q} e(D)m_r(D,Q)m_r(Q,P)
+  \]
+  counts its real linear paintings. The quaternionic count is
+  $e(P)$. In both cases the product for the transposes of
+  the two parity parts counts all paintings of the given type.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each surviving term has weight one. Once the last strip of
+  $d$'s is removed, $Q$ is known. Each column of $D$ must be even
+  and differ from the corresponding column of $Q$ by at most
+  one. Round down to recover it. This is exactly the inverse to
+  erasing $d$ in a real painting. The all-dot case gives the
+  quaternionic formula. Apply the two product identities in
+  Chapter~\ref{chap:type_a}.
+\end{proof}
+
+\begin{theorem}[Unitary multiplicities in (7.11) and (7.15)]
+  \label{thm:matching_unitary}
+  \lean{BMSZ.Counting.Matching.unitaryWeight, BMSZ.Counting.Matching.dim_transpose, BMSZ.Counting.Matching.transposeTerms, BMSZ.Counting.Matching.unitaryTermsEquiv, BMSZ.Counting.Matching.indexSig, BMSZ.Counting.Matching.unitary_weights, BMSZ.Counting.Matching.unitary_sig}
+  \lean{BMSZ.Counting.Matching.unitaryAtEquiv, BMSZ.Counting.Matching.unitary_good_count, BMSZ.Counting.Matching.bad_count, BMSZ.Counting.Matching.unitaryProduct, BMSZ.Counting.Matching.unitary_product}
+  \leanok
+  \uses{prop:matching_linear, thm:a_signed, lem:a_split, thm:a_count}
+  For the transpose $P$ of the good part take the terms
+  $u(D)m_c(D,Q)m_c(Q,P)$ with
+  \[
+     (p_g,q_g)=(|D|/2+|P|-|Q|,\ |D|/2+|Q|-|D|).
+  \]
+  Their sum counts both paintings and signed diagrams of that
+  signature. Multiply by $u$ of the transposed bad part and
+  subtract half the bad size from both input coordinates, taking
+  zero if either is insufficient. This gives the length of the
+  unitary enumeration for either choice of cover.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transpose all three diagrams and apply
+  Proposition~\ref{prop:matching_linear}. The dots account for
+  $|D|$ boxes, the $s$ strip for $|Q|-|D|$ and the $r$ strip
+  for $|P|-|Q|$. This gives the displayed signature with $r$
+  contributing to the first coordinate. The bad multiplicity is
+  one exactly when each bad length has even multiplicity.
+  Theorems~\ref{thm:a_signed} and~\ref{thm:a_count} finish the
+  fixed-signature calculation.
+\end{proof}

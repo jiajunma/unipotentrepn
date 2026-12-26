@@ -68,6 +68,10 @@ The [Pieri proof](https://jiajunma.github.io/unipotentrepn/reader.html#thm:spech
 uses [Specht modules adapted from OpenAI](lean/CombUnipotent/Specht/README.md).
 It proves both multiplicity rules by commuting strips and uses the
 actual Hom dimensions in the [weighted count](https://jiajunma.github.io/unipotentrepn/reader.html#cor:weighted_paths).
+The [pairing rules](https://jiajunma.github.io/unipotentrepn/reader.html#thm:matching_rule)
+give (7.10) and (7.14) for the signed permutation embedding.
+The resulting multiplicities recover the real and quaternionic products
+and the [unitary list length at each signature](https://jiajunma.github.io/unipotentrepn/reader.html#thm:matching_unitary).
 The [diagonal Weyl calculation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:weyl_diagonal)
 identifies type I on p. 55 by its multiplicity in (8.16), including
 the exceptional count for D*.
