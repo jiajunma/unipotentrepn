@@ -381,3 +381,5 @@ import CombUnipotent.CountingProof.IntegralRoots
 import CombUnipotent.CountingProof.IntegralWeyl
 import CombUnipotent.CountingProof.LatticeWeyl
 import CombUnipotent.CountingProof.LatticeIndex
+import CombUnipotent.CountingProof.Dominance
+import CombUnipotent.CountingProof.WeylCharacters
