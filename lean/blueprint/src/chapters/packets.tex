@@ -1,0 +1,274 @@
+\chapter{From Cartan characters to packets}
+\label{chap:packets}
+
+We relate the orbit formula in Counting Theorem 4.5 to the cell
+calculation. The packet at a fixed infinitesimal character is specified
+before applying any theorem. This matters for non-relevant real forms
+and for the two orientations in type $D$.
+
+\section{Grouping the cross-action orbits}
+
+\begin{definition}[A Cartan contribution]
+  \label{def:orbit_block}
+  \lean{BMSZ.Counting.Cartans.Block, BMSZ.Counting.Cartans.block, BMSZ.Counting.Cartans.dim, BMSZ.Counting.Cartans.product, BMSZ.Counting.Cartans.height, BMSZ.Counting.Cartans.tensor, BMSZ.Counting.Cartans.Matches, BMSZ.Counting.Cartans.Blocks, BMSZ.Counting.Cartans.Blocks.places, BMSZ.Counting.Cartans.Blocks.add, BMSZ.Counting.Cartans.Blocks.mul, BMSZ.Counting.Cartans.Blocks.atSigns, BMSZ.Counting.Cartans.Blocks.noTerms}
+  \leanok
+  A block $b$ consists of a finite group $K$, a label representation
+  $L$ and a source representation $M$. Put
+  $d(b)=\dim\operatorname{Hom}_K(L,M)$. A missing block has height
+  zero. A representation $A$ of $W$ and a function $f$ on $W$ match
+  the block if one isomorphism $W\to K$ identifies $\chi_A$ with
+  $\chi_L$ and $f$ with $\chi_M$. For a missing block require $f=0$.
+  A list $B$ of blocks has a set of places
+  $\coprod_{k\in I_B}\{1,\ldots,d(B_k)\}$. The index set can be
+  infinite. A signature condition replaces excluded entries by
+  missing blocks.
+\end{definition}
+
+\begin{lemma}[Operations on blocks]
+  \label{lem:orbit_blocks}
+  \lean{BMSZ.Counting.Cartans.dim_product, BMSZ.Counting.Cartans.height_tensor, BMSZ.Counting.Cartans.Matches.mean_eq, BMSZ.Counting.Cartans.Blocks.one, BMSZ.Counting.Cartans.Blocks.signed, BMSZ.Counting.Cartans.Blocks.sumEquiv, BMSZ.Counting.Cartans.Blocks.slots, BMSZ.Counting.Cartans.Blocks.prodEquiv, BMSZ.Counting.Cartans.Blocks.emptyEquiv}
+  \leanok
+  \uses{def:orbit_block}
+  Matching gives $d(b)=|W|^{-1}\sum_{g\in W} f(g)\chi_A(g^{-1})$.
+  Disjoint union and external tensor product induce disjoint union
+  and product on places.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Change variables in the finite character pairing. The trace of a
+  tensor product is the product of the traces. Factor the two sums
+  and split the interval of length $mn$ into $m$ intervals of length
+  $n$. This also handles a zero factor.
+\end{proof}
+
+\begin{definition}[Orbit formula and layout]
+  \label{def:orbit_table}
+  \lean{BMSZ.Counting.Cartans.OrbitTable, BMSZ.Counting.Cartans.OrbitTable.term, BMSZ.Counting.Cartans.OrbitTable.Standard, BMSZ.Counting.Cartans.OrbitTable.groupAt, BMSZ.Counting.Cartans.OrbitTable.Fit}
+  \leanok
+  \uses{def:orbit_block}
+  Write $W\hookrightarrow W_\Lambda$ for the integral subgroup.
+  For each of finitely many cross-action orbits $c$, fix a stabilizer
+  $K_c\subset W_\Lambda$ and a quadratic character $\eta_c$. Set
+  $f_c=\chi_{\operatorname{Ind}_{K_c}^{W_\Lambda}\eta_c}|_W$.
+  The input from Theorem 4.5 is $\chi_V=\sum_c f_c$ on $W$.
+  For a map $\pi$ from these orbits to $I_B$, require
+  $(A,\sum_{\pi(c)=k}f_c)$ to match $B_k$ for each $k$.
+\end{definition}
+
+\begin{proposition}[Finite support and multiplicity]
+  \label{prop:orbit_pairing}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.regroup, BMSZ.Counting.Cartans.OrbitTable.supported, BMSZ.Counting.Cartans.OrbitTable.keep, BMSZ.Counting.Cartans.OrbitTable.multiplicity}
+  \leanok
+  \uses{def:orbit_table}
+  The places are finite and their number equals
+  $\dim\operatorname{Hom}_W(A,V)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:orbit_blocks}
+  Only indices in the image of $\pi$ have nonzero height, since an
+  empty sum has zero pairing. Restrict the places to this finite
+  image, partition the orbit sum by fibres of $\pi$ and take the
+  character pairing. This avoids a finiteness assumption on the
+  integer parameters used to enumerate the Cartans.
+\end{proof}
+
+\begin{definition}[The lists in Propositions 8.1 and 8.2]
+  \label{def:orbit_lists}
+  \lean{BMSZ.Counting.Cartans.full, BMSZ.Counting.Cartans.diag, BMSZ.Counting.Cartans.off, BMSZ.Counting.Cartans.restricted, BMSZ.Counting.Cartans.symplectic, BMSZ.Counting.Cartans.orthogonal, BMSZ.Counting.Cartans.badFull, BMSZ.Counting.Cartans.badEven, BMSZ.Counting.Cartans.atB, BMSZ.Counting.Cartans.ordinary, BMSZ.Counting.Cartans.evenAt, BMSZ.Counting.Cartans.cStar, BMSZ.Counting.Cartans.dStar, BMSZ.Counting.Cartans.pieces, BMSZ.Counting.Cartans.Choices, BMSZ.Counting.Cartans.table, BMSZ.Counting.Cartans.indices}
+  \leanok
+  \uses{def:cell_summand,def:orbit_block}
+  Form the blocks from the inducing representations with the given
+  ranks. Pair the bad factor with both signed lists for $B$, use the
+  diagonal bad factor for $C,D$, and restrict the good factor to the
+  even subgroup for $D,M$. For $C^*$ induce through the full signed
+  first factor. For $D^*$ use the kernel of the product of the two
+  signs. In both cases restrict back before testing. If the bad
+  part cannot fit the real form, take the empty list.
+\end{definition}
+
+\begin{theorem}[The Cartan comparison]
+  \label{thm:orbit_comparison}
+  \lean{BMSZ.Counting.Cartans.height_full, BMSZ.Counting.Cartans.height_diag, BMSZ.Counting.Cartans.height_off, BMSZ.Counting.Cartans.height_restricted, BMSZ.Counting.Cartans.height_symplectic, BMSZ.Counting.Cartans.height_orthogonal, BMSZ.Counting.Cartans.badFullEquiv, BMSZ.Counting.Cartans.badEvenEquiv, BMSZ.Counting.Cartans.bEquiv, BMSZ.Counting.Cartans.orderedEquiv, BMSZ.Counting.Cartans.restrictedEquiv, BMSZ.Counting.Cartans.sympEquiv, BMSZ.Counting.Cartans.orthoEquiv, BMSZ.Counting.Cartans.piecesEquiv, BMSZ.Counting.Cartans.placesEquiv, BMSZ.Counting.Cartans.same_indices, BMSZ.Counting.Cartans.identifyIndex, BMSZ.Counting.Cartans.OrbitTable.Layout, BMSZ.Counting.Cartans.OrbitTable.comparison, BMSZ.Counting.Cartans.OrbitTable.no_orbits}
+  \leanok
+  \uses{def:orbit_lists,def:cc_catalogue,def:orbit_table}
+  One map of cross-action orbits to block indices suffices for all
+  primitive selections, provided the character matches hold for
+  each selected label. The multiplicity of each such label in $V$
+  then equals the cardinality of its cell summand.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{prop:orbit_pairing,thm:cartan_count}
+  The selection changes the tested representations while leaving the
+  index sets unchanged. For each of the six series, the block heights
+  are the individual Hom dimensions used in the cell sum. Apply the
+  preceding proposition and the equivalences for sums, products and
+  signature filters. If the list is empty, existence of the map of
+  orbits forces the orbit set to be empty as well.
+\end{proof}
+
+\section{Local hypotheses and their consequences}
+
+\begin{definition}[A specified problem]
+  \label{def:packet}
+  \lean{BMSZ.Theory.Packet, BMSZ.Theory.Packet.Translation, BMSZ.Theory.Packet.Filtration, BMSZ.Theory.Packet.FamilyOrder, BMSZ.Theory.Packet.CellData, BMSZ.Theory.Packet.Associated, BMSZ.Theory.Packet.WeakDuals, BMSZ.Theory.Packet.Labeling, BMSZ.Theory.Packet.GeometricCut, BMSZ.Theory.Packet.Standard, BMSZ.Theory.Packet.CartanCharts}
+  \leanok
+  \uses{def:orbit_table,def:cc_catalogue}
+  Fix the dual partition, real form, branch, $W$, weight stabilizer,
+  coherent modules before and after the associated-variety cutoff,
+  evaluation map, cell representations, family indices and orbit
+  table. Write $U$ for the finite set indexing the target basis.
+  The eight statements to be supplied are the translation rule, the
+  two cell filtrations, the ordered families with monotone cutoff, the
+  cell data with weak duals, the Weyl labels with their restrictions,
+  the geometric cutoff in these labels, the standard character formula
+  and the Cartan layout. The cell data include the reflection graphs,
+  the Goldie polynomials, their descent sets and the connectivity
+  hypothesis.
+\end{definition}
+
+\begin{theorem}[Counting with named hypotheses]
+  \label{thm:packet}
+  \lean{BMSZ.Theory.Packet.Associated.attached, BMSZ.Theory.Packet.WeakDuals.paired, BMSZ.Theory.Packet.reduce_count, BMSZ.Theory.Packet.count_eq, BMSZ.Theory.Packet.validated}
+  \leanok
+  \uses{def:packet}
+  Under these eight hypotheses the counting function for the specified
+  branch returns $|U|$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{prop:cc_edges,thm:cc_families,thm:cc_equation,thm:orbit_comparison,cor:cell_main}
+  Apply the descent calculation to the cell and its weak dual.
+  The resulting two family bounds put all constituents in the
+  attached family. Apply the cutoff to the two filtrations and
+  evaluate on the wall. Substitute the orbit comparison into (7.2)
+  and evaluate the resulting sum by the cell formula. Validity of
+  the input follows from the orbit and real form in the packet.
+\end{proof}
+
+\begin{definition}[Scope of the statements]
+  \label{def:packet_scope}
+  \lean{BMSZ.LocalData, BMSZ.LocalAssumptions, BMSZ.Theory.Connected, BMSZ.Theory.Full, BMSZ.Theory.IndexTwo.reindex}
+  \leanok
+  \uses{def:packet,def:clifford,def:howe_input}
+  A local list specifies the towers, real groups, index-two
+  restrictions and packets to which the classical statements apply.
+  Membership in the list is required at every use. The connected
+  case identifies a set with the specified packet, retaining all
+  four indices. In the case of two twists the full set is identified
+  with the upper set of an index-two restriction, whose lower set is
+  the connected packet. The constituent rules transport along this
+  identification.
+\end{definition}
+
+\begin{corollary}[The upper bound]
+  \label{cor:packet_upper}
+  \lean{BMSZ.Theory.Connected.finite, BMSZ.Theory.Connected.valid, BMSZ.Theory.Connected.count, BMSZ.Theory.Connected.paths, BMSZ.Theory.Connected.residual, BMSZ.Theory.Connected.empty, BMSZ.Theory.Full.finite, BMSZ.Theory.Full.valid, BMSZ.Theory.Full.upper}
+  \leanok
+  \uses{def:packet_scope}
+  Assume the local statements. The connected set has the cardinality
+  of the Pieri indices and is empty outside the relevant range.
+  For good parity the full set has size at most the number of
+  construction labels.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:packet,lem:clifford_upper,thm:mixed_indices}
+  Transport the count along the packet identification. In good
+  parity the bad factor disappears. Each lower constituent has at
+  most two extensions when the index-two relation is used.
+\end{proof}
+
+\begin{theorem}[Construction Theorem 3.16(b)]
+  \label{thm:packet_exhaust}
+  \lean{BMSZ.Theory.Full.exhaust, BMSZ.Theory.Recursion.exhaust, BMSZ.Theory.Full.quaternionic, BMSZ.Theory.IndexTwo.free}
+  \leanok
+  \uses{cor:packet_upper}
+  Assume good parity and the local statements. Suppose the constructed
+  labels land in the full packet and realize the recursive lifts with
+  their cycle identity, or the quaternionic signed diagrams with their
+  cycle identity. Then they parametrize the packet bijectively, and
+  the validated construction count is its cardinality. In the two-twist
+  case the determinant acts freely. In the quaternionic case the cycle
+  map is injective with image the specified signed-diagram fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:howe_inj,thm:exhaustion,lem:clifford_upper}
+  The cycle identity and the Howe statements separate the recursive
+  labels. The signed diagrams separate the quaternionic labels.
+  Equality in the upper bound gives surjectivity. When the full size
+  is twice the connected size, every fibre over a connected
+  constituent has two elements and conjugation fixes that constituent.
+\end{proof}
+
+\section{The map on the wall}
+
+\begin{proposition}[Counting Proposition 6.16]
+  \label{prop:packet_wall}
+  \lean{BMSZ.Counting.Continuation.Evaluation.action_tmul, BMSZ.Counting.Continuation.Evaluation.tensor, BMSZ.Counting.Continuation.map_injective, BMSZ.Counting.Continuation.Evaluation.onWall, BMSZ.Counting.Continuation.Evaluation.commutes, BMSZ.Counting.Continuation.Evaluation.unique, BMSZ.Counting.Continuation.Evaluation.onWall_injective, BMSZ.Counting.Continuation.Evaluation.sends_irr, BMSZ.Counting.Continuation.Evaluation.label_injective, BMSZ.Counting.Continuation.Evaluation.prop_6_16}
+  \leanok
+  \uses{prop:cc_wall}
+  Suppose the coherent map of (6.26) intertwines the product of
+  the two finite weight stabilizers, is injective, and takes pairs
+  of basal elements to basal elements. There is a unique linear map
+  on the evaluated spaces making the evaluation square commute.
+  It is injective and takes pairs of irreducibles to irreducibles.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:j_resolution}
+  Tensor the two evaluation rules. The action on pure tensors
+  factors, so each non-surviving basal pair is killed on the wall.
+  Identify evaluation with coinvariants. Averaging a left inverse
+  makes it equivariant, so the induced map on coinvariants is still
+  injective. Surjectivity of evaluation gives uniqueness. Lift a
+  pair of irreducibles to a basal pair. Its image evaluates either
+  to zero or to one irreducible, and injectivity rules out zero.
+\end{proof}
+
+\begin{lemma}[Restriction to the specified packets]
+  \label{lem:packet_join}
+  \lean{BMSZ.Counting.Continuation.WallProduct, BMSZ.Counting.Continuation.WallProduct.product, BMSZ.Counting.Continuation.WallProduct.wall, BMSZ.Counting.Continuation.WallProduct.survives, BMSZ.Counting.Continuation.WallProduct.join, BMSZ.Counting.Continuation.WallProduct.join_irr, BMSZ.Counting.Continuation.WallProduct.injective, BMSZ.Counting.Continuation.OnPackets, BMSZ.Counting.Continuation.OnPackets.injective}
+  \leanok
+  \uses{prop:packet_wall}
+  If the two source packets embed in the evaluated bases and the
+  map agrees after passage to the target basis with the map on the
+  wall, it is injective on the packets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equality in the packet implies equality of the two evaluated basis
+  vectors. Apply injectivity on the wall and then injectivity of both
+  embeddings.
+\end{proof}
+
+\begin{theorem}[Counting Theorem 2.20 and Construction Theorem 2.3]
+  \label{thm:packet_induction}
+  \lean{BMSZ.Theory.FirstMap, BMSZ.Theory.FirstMap.injective, BMSZ.Theory.Diagram, BMSZ.Theory.Diagram.factor, BMSZ.Theory.Diagram.thm_2_20, BMSZ.Theory.Diagram.single, BMSZ.Theory.IndexTwo.system, BMSZ.Theory.IndexTwo.full_finite, BMSZ.Theory.IndexTwo.sub_finite, BMSZ.Theory.IndexTwo.double, BMSZ.Theory.IndexTwo.oriented}
+  \leanok
+  \uses{lem:packet_join,def:packet_scope}
+  Assume that the rows fit the real form. In (9.5) identify the
+  general linear labels with the bad-part paintings and specify the
+  two connected packets. In the split case require an injective
+  parameter map and the injective representation map on parameters.
+  Require commutativity with the preceding wall map. The lower
+  induction is bijective. In the full orthogonal case impose the
+  constituent square and normalization for two twists, with the
+  realized residual labels, or the incidence condition with one
+  orientation for an all-bad $D$ partition. Full induction is then
+  bijective and its target has the validated construction count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:packet_upper,thm:packet_exhaust,cor:mixed_induction,thm:full_induction,lem:two_orientations}
+  In the quaternionic case there is at most one bad-part painting.
+  In the split case compare the two parameter images. The lemma
+  gives the second injection, and the Pieri factorization gives
+  equality of sizes. For two twists use saturation of the residual
+  Clifford bound and transport along the square. In the oriented
+  case each connected constituent is either in the first orientation
+  or conjugate to one there. This proves finiteness from the one
+  packet and gives one full representation per conjugate pair.
+\end{proof}
