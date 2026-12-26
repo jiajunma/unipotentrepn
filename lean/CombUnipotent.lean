@@ -329,3 +329,6 @@ import CombUnipotent.Specht.EraseCorner
 import CombUnipotent.Specht.SubsetModel
 import CombUnipotent.Specht.SubsetRestriction
 import CombUnipotent.Specht.SubsetBound
+import CombUnipotent.Specht.SubsetPositive
+import CombUnipotent.Specht.DegreeBounds
+import CombUnipotent.Specht.RowPieri
