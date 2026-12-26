@@ -348,3 +348,5 @@ import CombUnipotent.Specht.SignedPairing
 import CombUnipotent.Specht.SignedBranch
 import CombUnipotent.Specht.PairingCore
 import CombUnipotent.Specht.RealTerms
+import CombUnipotent.Specht.UnitaryTerms
+import CombUnipotent.Specht.TypeA
