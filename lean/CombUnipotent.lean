@@ -625,3 +625,7 @@ import CombUnipotent.Unitary.Profile
 import CombUnipotent.Unitary.Read
 import CombUnipotent.Unitary.ReadFlag
 import CombUnipotent.Unitary.Saturation
+import CombUnipotent.Theory.TypeAModel
+import CombUnipotent.Theory.TypeACases
+import CombUnipotent.Theory.TypeAProof
+import CombUnipotent.Theory.TypeAScoped
