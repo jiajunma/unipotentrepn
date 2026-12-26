@@ -1,0 +1,95 @@
+\chapter{Induction and restriction in Counting Section 8}
+\label{chap:branching}
+
+Throughout this chapter the groups are finite and the vector spaces
+are finite dimensional over $\mathbb C$. Write $[U,V]_G$ for the
+dimension of $\operatorname{Hom}_G(U,V)$. The tests below apply to
+the individual summands before using coherent continuation.
+
+\begin{lemma}[Product multiplicities]
+  \label{lem:wreath_product}
+  \lean{BMSZ.Counting.Wreath.outer, BMSZ.Counting.Wreath.pairChar, BMSZ.Counting.Wreath.char_outer, BMSZ.Counting.Wreath.line_char, BMSZ.Counting.Wreath.average, BMSZ.Counting.Wreath.average_prod, BMSZ.Counting.Wreath.hom_avg, BMSZ.Counting.Wreath.mult_avg, BMSZ.Counting.Wreath.outer_hom, BMSZ.Counting.Wreath.outer_mult}
+  \leanok
+  The multiplicity between two external tensor products is the
+  product of the two multiplicities. The same applies when the
+  source is induced from the product of two linear characters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Frobenius reciprocity for induction. On $G\times H$ the
+  character of the external tensor product takes the value
+  $\chi_U(g)\chi_V(h)$. Separate the two finite averages.
+\end{proof}
+
+\begin{lemma}[A quadratic character]
+  \label{lem:quadratic_cut}
+  \lean{BMSZ.Counting.Wreath.Cut, BMSZ.Counting.Wreath.Cut.two, BMSZ.Counting.Wreath.Cut.total, BMSZ.Counting.Wreath.Cut.averages, BMSZ.Counting.Wreath.twist, BMSZ.Counting.Wreath.char_twist, BMSZ.Counting.Wreath.Cut.hom, BMSZ.Counting.Wreath.restricted, BMSZ.Counting.Wreath.ind_hom, BMSZ.Counting.Wreath.Cut.restriction, BMSZ.Counting.Wreath.signed_cut}
+  \lean{BMSZ.Counting.Wreath.twist_mult_of_trivial, BMSZ.Counting.Wreath.Cut.doubled, BMSZ.Counting.Wreath.conjugate_induction}
+  \leanok
+  \uses{lem:wreath_product}
+  If $\varepsilon$ is a nontrivial quadratic character of $G$
+  with kernel $E$, then
+  \[
+    [U|_E,V|_E]_E=[U,V]_G+[U,\varepsilon\otimes V]_G .
+  \]
+  If $U$ is induced from a linear character of a subgroup of $E$,
+  the right side is $2[U,V]_G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply the character sum by $1+\varepsilon$. Off $E$ this
+  gives zero, and on $E$ it cancels the factor of two in the
+  denominator. For the last assertion restrict the twist to the
+  inducing subgroup and use Frobenius reciprocity.
+\end{proof}
+
+\begin{corollary}[The bad factor on page 59]
+  \label{cor:direct_bad}
+  \lean{BMSZ.Counting.Wreath.direct_Dstar, BMSZ.Counting.Wreath.printed_Dstar}
+  \leanok
+  \uses{lem:quadratic_cut, thm:weyl_diagonal, thm:cartan_split_label}
+  Let $n_b=2t>0$ and let $V$ be a diagonal bipartition
+  representation of $W_{2t}$. Its restriction pairs with
+  $\operatorname{Ind}_{H_t}^{W'_{2t}}\eta$ with multiplicity one.
+  Replacing this induction by the restriction of the full induction
+  gives multiplicity two.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Each element of $H_t$ has an even number of sign changes.
+  Apply Lemma~\ref{lem:quadratic_cut} and
+  Theorem~\ref{thm:weyl_diagonal}. Conjugating the embedding
+  of $H_t$ inside the full group preserves the pairing with
+  the full restriction, as is seen in the character average.
+  Thus take $C_b$ directly in $W'_{n_b}$ as in Proposition 8.1.
+  The direct formula also holds in rank zero.
+\end{proof}
+
+\begin{proposition}[The type $D$ summands on page 53]
+  \label{prop:printed_split}
+  \lean{BMSZ.Counting.Wreath.line_mult, BMSZ.Counting.Wreath.pairChar_inj, BMSZ.Counting.Wreath.line_prod, BMSZ.Counting.Wreath.join, BMSZ.Counting.Wreath.power, BMSZ.Counting.Wreath.line_join, BMSZ.Counting.Wreath.twist_one, BMSZ.Counting.Wreath.project, BMSZ.Counting.Wreath.barSign, BMSZ.Counting.Wreath.eta_test, BMSZ.Counting.Wreath.column_test, BMSZ.Counting.Wreath.rowSub, BMSZ.Counting.Wreath.row_test}
+  \lean{BMSZ.Counting.Wreath.TypeD.Coordinates, BMSZ.Counting.Wreath.TypeD.Factors, BMSZ.Counting.Wreath.TypeD.embed, BMSZ.Counting.Wreath.TypeD.inducing, BMSZ.Counting.Wreath.TypeD.term, BMSZ.Counting.Wreath.TypeD.test_full, BMSZ.Counting.Wreath.TypeD.test, BMSZ.Counting.Wreath.TypeD.discrepancy}
+  \lean{BMSZ.Counting.Wreath.TypeD.terms, BMSZ.Counting.Wreath.TypeD.total, BMSZ.Counting.Wreath.TypeD.terms_eq, BMSZ.Counting.Wreath.TypeD.total_eq, BMSZ.Counting.Wreath.TypeD.rank_four}
+  \leanok
+  \uses{lem:quadratic_cut, thm:validated_count}
+  For $\mathrm{SO}(n,n)$ with $n>0$, the multiplicity of the
+  trivial representation in the right hand side of Proposition 8.2
+  is $2n$ with $W_c$, and $2n+1$ with the printed $W'_c$.
+  In rank four the corrected value agrees with the painting
+  count for the dual orbit $(1^8)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two signature equations give $s=r$ and $d=n-2t-2r-c$.
+  The trivial character of $W_n$ contributes when $t=0$ and
+  $r=s\le1$. Indeed a paired sign change detects $\eta$ when
+  $t>0$, and a transposition detects the permutation sign in
+  either of the two column factors of rank at least two. The row
+  factors give $n+1$ choices for $r=0$ and $n-1$ for $r=1$.
+  The sign-change character still requires $t=0$, and a single
+  change enforces $s=r=d=0$. Thus $c=n$. With $W_c$ a single
+  sign change remains available, while $W'_c$ introduces one
+  extra copy by Lemma~\ref{lem:quadratic_cut}. In (8.9) the
+  zero orbit has a single row on the left and no boxes on the
+  right. Evaluate the independent count at $(4,4)$ to obtain eight.
+\end{proof}
