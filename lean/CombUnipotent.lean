@@ -391,3 +391,5 @@ import CombUnipotent.Specht.StringRows
 import CombUnipotent.Specht.RowGroup
 import CombUnipotent.Specht.TypeAStabilizer
 import CombUnipotent.Specht.YoungSign
+import CombUnipotent.Specht.Monomials
+import CombUnipotent.Specht.FirstDegree
