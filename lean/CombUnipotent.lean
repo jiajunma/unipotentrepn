@@ -478,3 +478,4 @@ import CombUnipotent.Cell.Board
 import CombUnipotent.Cell.GoodInput
 import CombUnipotent.Cell.GoodChoices
 import CombUnipotent.Cell.GoodColumns
+import CombUnipotent.Cell.BadColumns
