@@ -320,3 +320,5 @@ import CombUnipotent.Theory.Parameters
 import CombUnipotent.Specht.PieriRestriction
 import CombUnipotent.Specht.Strips
 import CombUnipotent.Specht.SpechtClassification
+import CombUnipotent.Specht.YoungLevels
+import CombUnipotent.Specht.StripSwitch
