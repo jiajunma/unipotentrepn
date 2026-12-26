@@ -296,3 +296,4 @@ import CombUnipotent.Orbit.LeviAttainment
 import CombUnipotent.Orbit.LeviMaximum
 import CombUnipotent.Orbit.FullInduction
 import CombUnipotent.Orbit.FullLevi
+import CombUnipotent.CountingProof.SignedPerm
