@@ -531,3 +531,8 @@ import CombUnipotent.JInduction.Induce
 import CombUnipotent.JInduction.Empty
 import CombUnipotent.JInduction.Group
 import CombUnipotent.JInduction.Springer
+import CombUnipotent.CellSum.Keys
+import CombUnipotent.CellSum.Fibre
+import CombUnipotent.CellSum.Sum
+import CombUnipotent.CellSum.Representatives
+import CombUnipotent.CellSum.Main
