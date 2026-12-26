@@ -279,3 +279,4 @@ import CombUnipotent.Orbit.EuclideanInertia
 import CombUnipotent.Orbit.OpenOrbit
 import CombUnipotent.Orbit.RealParabolic
 import CombUnipotent.Orbit.ParabolicGeometry
+import CombUnipotent.Orbit.OpenCycle
