@@ -511,3 +511,8 @@ import CombUnipotent.Cell.Branches
 import CombUnipotent.Cell.Joint
 import CombUnipotent.JInduction.Central
 import CombUnipotent.JInduction.Expansion
+import CombUnipotent.JInduction.Moment
+import CombUnipotent.JInduction.Peak
+import CombUnipotent.JInduction.Joined
+import CombUnipotent.JInduction.Triangular
+import CombUnipotent.JInduction.Block
