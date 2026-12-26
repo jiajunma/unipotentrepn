@@ -421,3 +421,5 @@ import CombUnipotent.Specht.YoungExpansion
 import CombUnipotent.Specht.ColorRegular
 import CombUnipotent.Specht.BiRegular
 import CombUnipotent.Specht.BiComplete
+import CombUnipotent.Specht.TwistBlocks
+import CombUnipotent.Specht.EvenPair
