@@ -322,3 +322,5 @@ import CombUnipotent.Specht.Strips
 import CombUnipotent.Specht.SpechtClassification
 import CombUnipotent.Specht.YoungLevels
 import CombUnipotent.Specht.StripSwitch
+import CombUnipotent.Specht.StripCommutation
+import CombUnipotent.Specht.StripSums
