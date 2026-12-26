@@ -556,3 +556,12 @@ import CombUnipotent.Continuation.Charts
 import CombUnipotent.Continuation.Catalogue
 import CombUnipotent.Continuation.Matching
 import CombUnipotent.Continuation.Equation
+import CombUnipotent.Cartans.Trace
+import CombUnipotent.Cartans.Lists
+import CombUnipotent.Cartans.Orbits
+import CombUnipotent.Cartans.Ordered
+import CombUnipotent.Cartans.Starred
+import CombUnipotent.Cartans.Blocks
+import CombUnipotent.Cartans.OrbitMatch
+import CombUnipotent.Theory.Packet
+import CombUnipotent.Theory.PacketProof
