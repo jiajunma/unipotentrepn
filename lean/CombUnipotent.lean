@@ -413,3 +413,6 @@ import CombUnipotent.Specht.BlockAverage
 import CombUnipotent.Specht.CutBranch
 import CombUnipotent.Specht.CoindTrace
 import CombUnipotent.Specht.CoindCosets
+import CombUnipotent.Specht.BiCharacter
+import CombUnipotent.Specht.BiSupport
+import CombUnipotent.Specht.BiPair
