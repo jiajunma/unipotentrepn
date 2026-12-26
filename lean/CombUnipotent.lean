@@ -470,3 +470,5 @@ import CombUnipotent.Specht.CStarLift
 import CombUnipotent.Specht.DStarBlock
 import CombUnipotent.Specht.DStarLift
 import CombUnipotent.Specht.CartanCount
+import CombUnipotent.Cell.Raise
+import CombUnipotent.Cell.Ties
