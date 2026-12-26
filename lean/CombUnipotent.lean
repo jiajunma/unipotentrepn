@@ -253,3 +253,4 @@ import CombUnipotent.Orbit.LeviLevel
 import CombUnipotent.Orbit.LeviResidual
 import CombUnipotent.Orbit.LeviQuotient
 import CombUnipotent.Orbit.LeviInduction
+import CombUnipotent.CountingProof.Levi
