@@ -300,3 +300,4 @@ import CombUnipotent.CountingProof.SignedPerm
 import CombUnipotent.CountingProof.PairedPerm
 import CombUnipotent.CountingProof.Transversal
 import CombUnipotent.CountingProof.WeylModel
+import CombUnipotent.CountingProof.EtaIntertwiner
