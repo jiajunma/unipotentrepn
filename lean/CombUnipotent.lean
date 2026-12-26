@@ -289,3 +289,4 @@ import CombUnipotent.Orbit.GeometricClasses
 import CombUnipotent.Orbit.GeometricMap
 import CombUnipotent.Orbit.SinglePair
 import CombUnipotent.Orbit.PairSpace
+import CombUnipotent.Orbit.PairLine
