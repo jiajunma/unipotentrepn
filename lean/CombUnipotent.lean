@@ -325,3 +325,7 @@ import CombUnipotent.Specht.StripSwitch
 import CombUnipotent.Specht.StripCommutation
 import CombUnipotent.Specht.StripSums
 import CombUnipotent.Specht.SpechtSums
+import CombUnipotent.Specht.EraseCorner
+import CombUnipotent.Specht.SubsetModel
+import CombUnipotent.Specht.SubsetRestriction
+import CombUnipotent.Specht.SubsetBound
