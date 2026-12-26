@@ -1,0 +1,229 @@
+\chapter{Counting in type A from the coherent module}
+\label{chap:type_a_modules}
+
+Write $P=\check{\mathcal O}_b^t$, $Q=\check{\mathcal O}_g^t$,
+$n=|P|$, $m=|Q|$ and $W=S_n\times S_m$.
+A partition attached to a Specht module is always its shape after
+the final sign twist in Counting (7.7). We first compute the stabilizer
+multiplicities on the entire set of irreducibles.
+
+\section{From the orbit condition to a single label}
+
+\begin{lemma}[Dominance from the row stabilizer]
+  \label{lem:am_dominance}
+  \lean{BMSZ.Counting.Labels.col_transversal, BMSZ.Counting.Symmetric.top, BMSZ.Counting.Symmetric.top_eq, BMSZ.Counting.Symmetric.top_ext, BMSZ.Counting.Symmetric.top_le, BMSZ.Counting.Symmetric.dominates}
+  \leanok
+  \uses{thm:macdonald}
+  Put $t_k(P)=\sum_{i=1}^k P_i$.
+  If $S^R$ contains a nonzero vector fixed by the row stabilizer
+  of $P$, then $t_k(P)\le t_k(R)$ for every $k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transpose and twist by sign. A nonzero alternating vector gives
+  a nonzero column alternation on a tabloid. Two common letters in
+  one column and one tabloid row would give a cancelling transposition.
+  Transposing back, each row of $P$ meets each column of $R$ in at
+  most one letter. Hence the first $k$ rows of $P$ contribute at most
+  $\min(k,R_j^t)$ letters in column $j$. Summing proves the inequality.
+\end{proof}
+
+\begin{proposition}[Orbit cutoff in Counting (7.7)]
+  \label{prop:am_cut}
+  \lean{BMSZ.Counting.Symmetric.Below, BMSZ.Counting.Symmetric.only_pair, BMSZ.Counting.Symmetric.restrict_eq_truncated, BMSZ.Counting.Symmetric.width_add, BMSZ.Counting.Symmetric.orbit_add, BMSZ.Counting.Symmetric.top_add, BMSZ.Counting.Symmetric.geometric}
+  \leanok
+  \uses{lem:am_dominance, thm:type_a_label}
+  The induced complex orbit for a pair $(R,T)$ has row lengths
+  $R_i+T_i$. Impose the closed orbit condition
+  \[
+    t_k(R)+t_k(T)\le t_k(P)+t_k(Q)\qquad(k\geq 0).
+  \]
+  Under this condition the dimension of the invariants of
+  $S^R\boxtimes S^T$ under the product of the row stabilizers
+  of $P,Q$ is $[R=P][T=Q]$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The right hand side of the inequality is the prefix of
+  $\check{\mathcal O}^{\,t}$, by splitting the column count according
+  to parity. If both multiplicities are nonzero, the preceding lemma
+  supplies each reverse inequality separately. All prefixes are equal
+  in each factor, so taking differences identifies the diagrams.
+  Each diagonal multiplicity is one by the column alternation argument.
+  This identifies the geometric restriction with degree truncation
+  even on labels of higher degree.
+\end{proof}
+
+\begin{theorem}[The single summand in (7.2)]
+  \label{thm:am_sum}
+  \lean{BMSZ.Counting.Symmetric.resolution, BMSZ.Counting.Symmetric.Index, BMSZ.Counting.Symmetric.whole, BMSZ.Counting.Symmetric.rowsOf, BMSZ.Counting.Symmetric.wall, BMSZ.Counting.Symmetric.allowed, BMSZ.Counting.Symmetric.weight_pair, BMSZ.Counting.Symmetric.weight_eq, BMSZ.Counting.Symmetric.point, BMSZ.Counting.Symmetric.multiplicity_at, BMSZ.Counting.Symmetric.kronecker, BMSZ.Counting.Symmetric.eq_7_2}
+  \leanok
+  \uses{prop:am_cut, thm:cc_cut_count}
+  Let $M$ denote the coherent module and $U$ the irreducible classes
+  obtained from its closed orbit slice by wall evaluation.
+  Under the filtration and compatibility hypotheses of
+  Theorem~\ref{thm:cc_cut_count},
+  \[
+     |U|=\dim\operatorname{Hom}_W(S^P\boxtimes S^Q,M).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Resolve the regular character on each factor in the Specht basis
+  and multiply the resolutions. The stabilizer weight is the product
+  of the two row multiplicities. By Proposition~\ref{prop:am_cut}
+  the filtered sum in (5.1) evaluates at the single pair $(P,Q)$.
+\end{proof}
+
+\section{The multiplicities in Propositions 7.1--7.4}
+
+\begin{definition}[The Cartan summands]
+  \label{def:am_inducer}
+  \lean{BMSZ.Counting.Symmetric.Inducer, BMSZ.Counting.Symmetric.Inducer.core, BMSZ.Counting.Symmetric.Inducer.add, BMSZ.Counting.Symmetric.Inducer.rep, BMSZ.Counting.Symmetric.Inducer.mult, BMSZ.Counting.Symmetric.Profile, BMSZ.Counting.Symmetric.Profile.d, BMSZ.Counting.Symmetric.Profile.signature, BMSZ.Counting.Symmetric.Profile.inducer}
+  \leanok
+  \uses{thm:matching_rule}
+  Choose $2t+c+d=l$. Embed $W_t$ on the first $2t$ letters by
+  (7.5)--(7.6), then append $S_c$ and $S_d$. For the real linear
+  group use $\epsilon\boxtimes 1\boxtimes 1$.
+  For the good unitary factor use $1\boxtimes\mathrm{sgn}\boxtimes
+  \mathrm{sgn}$ and retain the signature $(t+d,t+c)$.
+  The quaternionic linear group uses the paired block alone with
+  $\epsilon$, and the bad unitary factor uses it with $1$.
+  A paired block of odd size contributes the zero module.
+\end{definition}
+
+\begin{lemma}[The two Pieri steps]
+  \label{lem:am_paths}
+  \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
+  \lean{BMSZ.Counting.Symmetric.Ranked, BMSZ.Counting.Symmetric.forget, BMSZ.Counting.Symmetric.forget_injective, BMSZ.Counting.Symmetric.forget_sign, BMSZ.Counting.Symmetric.strip_le, BMSZ.Counting.Symmetric.supported, BMSZ.Counting.Symmetric.Slots, BMSZ.Counting.Symmetric.Paths, BMSZ.Counting.Symmetric.expand, BMSZ.Counting.Symmetric.insert_injective, BMSZ.Counting.Symmetric.insert_surjective, BMSZ.Counting.Symmetric.paths, BMSZ.Counting.Symmetric.path_sign, BMSZ.Counting.Symmetric.selected}
+  \leanok
+  \uses{def:am_inducer, thm:specht_pieri}
+  The multiplicity of a Specht module in a summand is the sum over
+  its two intermediate diagrams of the paired multiplicity times
+  the two Pieri coefficients. On nonzero terms the two diagrams
+  determine $t,c,d$, including the signature in the unitary case.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Average first over the last symmetric factor, then over the
+  preceding one. The trivial and sign characters select horizontal
+  and vertical strips respectively. The first shape has size $2t$,
+  the second $2t+c$ and the final shape $l$. Recover the three
+  integers by subtraction. This gives an inverse to the map forgetting
+  the ranks in the disjoint union of contributions.
+\end{proof}
+
+\begin{proposition}[The actual Cartan modules]
+  \label{prop:am_charts}
+  \lean{BMSZ.Counting.Symmetric.action_sum, BMSZ.Counting.Symmetric.char_sum, BMSZ.Counting.Symmetric.hom_sum, BMSZ.Counting.Symmetric.Cartans, BMSZ.Counting.Symmetric.Cartans.rep, BMSZ.Counting.Symmetric.Cartans.places, BMSZ.Counting.Symmetric.Cartans.multiplicity, BMSZ.Counting.Symmetric.Cartans.real, BMSZ.Counting.Symmetric.Cartans.unitary, BMSZ.Counting.Symmetric.Cartans.paired, BMSZ.Counting.Symmetric.Cartans.selectedPlaces}
+  \lean{BMSZ.Counting.Symmetric.Cartans.real_mult, BMSZ.Counting.Symmetric.Cartans.unitary_mult, BMSZ.Counting.Symmetric.Cartans.paired_mult, BMSZ.Counting.Symmetric.Cartans.none, BMSZ.Counting.Symmetric.Cartans.even, BMSZ.Counting.Symmetric.Cartans.even_mult, BMSZ.Counting.Symmetric.Cartans.at_real, BMSZ.Counting.Symmetric.Cartans.at_unitary, BMSZ.Counting.Symmetric.Cartans.at_even}
+  \lean{BMSZ.Counting.Symmetric.Charts, BMSZ.Counting.Symmetric.Charts.entry, BMSZ.Counting.Symmetric.Charts.iso, BMSZ.Counting.Symmetric.Factor, BMSZ.Counting.Symmetric.Comparison, BMSZ.Counting.Symmetric.hom_eq, BMSZ.Counting.Symmetric.product_hom, BMSZ.Counting.Symmetric.Comparison.iso, BMSZ.Counting.Symmetric.Comparison.multiplicity}
+  \leanok
+  \uses{lem:am_paths, lem:cross_ind, prop:cross_klv}
+  Suppose each factor has the standard Cartan character formula,
+  an indexing by the indicated Cartan parameters, and an identification
+  of each stabilizer embedding and its character up to conjugation.
+  Assume the single-valued parameter gluing and the generator matrices
+  of Proposition~\ref{prop:cross_klv}. Then the multiplicity in
+  Theorem~\ref{thm:am_sum} is the product of the multiplicities
+  in the two specified Cartan sums.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport induction across each stabilizer square. Summing the
+  transported traces identifies the factor character with that of
+  the direct sum of induced modules. The gluing theorem identifies
+  the product action on the coherent module. Its intertwining
+  dimension factors by the character average. Apply
+  Lemma~\ref{lem:am_paths} to each summand.
+\end{proof}
+
+\begin{corollary}[Fixed signature and the bad block]
+  \label{cor:am_product}
+  \lean{BMSZ.Counting.Symmetric.primary, BMSZ.Counting.Symmetric.secondary, BMSZ.Counting.Symmetric.acting, BMSZ.Counting.Symmetric.space, BMSZ.Counting.Symmetric.tau, BMSZ.Counting.Symmetric.coefficient, BMSZ.Counting.Symmetric.coeff, BMSZ.Counting.Symmetric.product_eq, BMSZ.Counting.Symmetric.RealInput, BMSZ.Counting.Symmetric.QuaternionicInput, BMSZ.Counting.Symmetric.prop_7_4_real, BMSZ.Counting.Symmetric.prop_7_4_quaternionic}
+  \lean{BMSZ.Counting.Symmetric.fits, BMSZ.Counting.Symmetric.NoParameters, BMSZ.Counting.Symmetric.NoParameters.hom, BMSZ.Counting.Symmetric.NoParameters.zero, BMSZ.Counting.Symmetric.UnitaryInput, BMSZ.Counting.Symmetric.outside, BMSZ.Counting.Symmetric.coefficient_unitary, BMSZ.Counting.Symmetric.lemma_7_6}
+  \leanok
+  \uses{prop:am_charts, prop:matching_linear, thm:matching_unitary}
+  Proposition 7.4 gives the number of paintings in the linear cases.
+  For the unitary groups a nonzero coefficient requires that the bad
+  rows occur in pairs and $p,q\ge n/2$. In this range the bad
+  coefficient is one and the good one is evaluated at
+  $(p-n/2,q-n/2)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The paired character tests even columns for $\epsilon$ and even
+  rows for $1$. The latter condition on $P$ means exactly that
+  equal bad rows have even multiplicity. If the signature or rank
+  excludes the decomposition, the empty parameter set of Lemma 6.3
+  gives the zero character. In the remaining cases use the two
+  products from the matching calculation.
+\end{proof}
+
+\section{Evaluation on individual cells}
+
+\begin{lemma}[Wall evaluation on a subquotient]
+  \label{lem:am_survivors}
+  \lean{BMSZ.Counting.Continuation.Evaluation.lift_injective, BMSZ.Counting.Continuation.Evaluation.ev_coord, BMSZ.Counting.Continuation.Evaluation.fixed_coord, BMSZ.Counting.Continuation.ByCells.Survivors, BMSZ.Counting.Continuation.ByCells.row, BMSZ.Counting.Continuation.ByCells.mk_row, BMSZ.Counting.Continuation.ByCells.row_injective, BMSZ.Counting.Continuation.ByCells.localEv, BMSZ.Counting.Continuation.ByCells.entry_eq, BMSZ.Counting.Continuation.ByCells.local_fixed, BMSZ.Counting.Continuation.ByCells.local_wall, BMSZ.Counting.Continuation.ByCells.onCell, BMSZ.Counting.Continuation.ByCells.local_count, BMSZ.Counting.Continuation.ByCells.hit_cell, BMSZ.Counting.Continuation.ByCells.indexEquiv}
+  \leanok
+  \uses{prop:cc_wall, lem:cc_cut}
+  Suppose the evaluation basis is the basal basis of the filtration.
+  For each cell $c$ the number of classes whose lift is in $c$ equals
+  the dimension of the stabilizer invariants of its subquotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each class $u$, its coordinate after evaluation is the coordinate
+  at its unique lift before evaluation. Restrict to the coordinates
+  lifted from $c$. On the cell basis the resulting map is invariant
+  because the entries inside the diagonal block agree with those of
+  the subquotient. Every killed basis element still has a wall acting
+  by $-1$ in that block. Apply the coinvariant formula to this map.
+  No splitting of the filtration has been used.
+\end{proof}
+
+\begin{proposition}[The survivor in a top cell]
+  \label{prop:am_unique}
+  \lean{BMSZ.Counting.Symmetric.Cells, BMSZ.Counting.Symmetric.Cells.only_label, BMSZ.Counting.Symmetric.Cells.filtration, BMSZ.Counting.Symmetric.Cells.compatible, BMSZ.Counting.Symmetric.Cells.Translation, BMSZ.Counting.Symmetric.Cells.count, BMSZ.Counting.Symmetric.Cells.degree, BMSZ.Counting.Symmetric.Cells.at_cell, BMSZ.Counting.Symmetric.Cells.isotypic, BMSZ.Counting.Symmetric.Cells.simple_degree}
+  \lean{BMSZ.Counting.Symmetric.Cells.Top, BMSZ.Counting.Symmetric.Cells.SimpleTop, BMSZ.Counting.Symmetric.Cells.local_card, BMSZ.Counting.Symmetric.Cells.unique, BMSZ.Counting.Symmetric.Cells.topEquiv, BMSZ.Counting.Symmetric.target, BMSZ.Counting.Symmetric.atPoint, BMSZ.Counting.Symmetric.bad_zero, BMSZ.Counting.Symmetric.AtOrbit, BMSZ.Counting.Symmetric.good_top, BMSZ.Counting.Symmetric.OverOrbit, BMSZ.Counting.Symmetric.asOrbit}
+  \leanok
+  \uses{lem:am_survivors, prop:am_cut, thm:cc_families}
+  Assume the weak dual data of Corollary 4.24 and the classical
+  singleton property of type A two-sided families. Let $a=(P,Q)$.
+  The number of survivors in a cell labelled $l$ is zero for
+  $l\ne a$ and is its internal multiplicity for $l=a$.
+  For a good-parity unitary group, $l=a$ is exactly the top orbit
+  condition. If each top cell is irreducible, its survivor is unique.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The family comparison puts every constituent at the attached
+  label. This proves compatibility with the orbit condition. Apply
+  Lemma~\ref{lem:am_survivors} and Proposition~\ref{prop:am_cut}.
+  For an irreducible cell the square of the multiplicity is the
+  dimension of the endomorphism space, hence one. In good parity
+  the bad partition is empty. Equality of the induced orbit with the
+  prescribed orbit therefore determines the good partition.
+\end{proof}
+
+\begin{theorem}[Counting (7.11) and (7.12)]
+  \label{thm:am_wavefront}
+  \lean{BMSZ.Counting.Symmetric.Wavefront, BMSZ.Counting.Symmetric.Wavefront.simple, BMSZ.Counting.Symmetric.Wavefront.eq_7_12, BMSZ.Counting.Symmetric.Wavefront.closure, BMSZ.Counting.Symmetric.Wavefront.thm_7_5, BMSZ.Counting.Symmetric.unitary_branch, BMSZ.Counting.Symmetric.unitary_count, BMSZ.Counting.Symmetric.eq_7_11}
+  \leanok
+  \uses{prop:am_unique, cor:am_product, thm:a_signed}
+  In good parity, assume the top cell theorem cited in Counting
+  Theorem 7.5, the distinction of real orbits by their closures,
+  and preservation of the assigned closure on nonzero translation.
+  Then each irreducible class has the closure of a unique real
+  orbit as wavefront set, and the resulting map is bijective.
+  The common cardinality is the number of unitary paintings at
+  the given signature.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Send a class to the cell containing its lift. The preceding
+  proposition makes this map bijective. Compose with the given
+  cell-to-orbit bijection. Translation identifies the closure of
+  its image with the wavefront set. The equality with the painting
+  count also follows directly from the Cartan calculation.
+\end{proof}
