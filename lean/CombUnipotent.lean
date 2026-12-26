@@ -453,3 +453,4 @@ import CombUnipotent.Specht.StageMultiplicity
 import CombUnipotent.Specht.PathAssembly
 import CombUnipotent.Specht.OrbitLayouts
 import CombUnipotent.Specht.CartanSignatures
+import CombUnipotent.Specht.SignedCount
