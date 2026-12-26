@@ -1,0 +1,139 @@
+\chapter{The stabilizer and the type A label}
+\label{chap:type_a_cell}
+
+This chapter computes the Young subgroup and the truncation of
+its induced sign in Counting (7.7). It works with the Specht
+modules of Chapter~\ref{chap:specht}. For a diagram $P$ set
+$b(P)=\sum_{(i,j)\in P} i$, with indices starting at zero.
+
+\section{From weights to cells of a diagram}
+
+\begin{lemma}[Factoring the weight stabilizer]
+  \label{lem:weight_stab}
+  \lean{BMSZ.Counting.Roots.fixed_lattice, BMSZ.Counting.Roots.fixes_blocks, BMSZ.Counting.Roots.weightStab, BMSZ.Counting.Roots.odd_even, BMSZ.Counting.Roots.effective_stab, BMSZ.Counting.Roots.weight_split, BMSZ.Counting.Roots.weight_integral, BMSZ.Counting.Roots.weightEquiv}
+  \leanok
+  \uses{thm:root_blocks}
+  For all the types in (6.10), $W_\lambda$ is contained
+  in $W(\Lambda)$. It is the embedded product of the two
+  stabilizers in the corresponding integral Weyl groups.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A stabilizer preserves the two parity blocks. The odd
+  block has no zero coordinates. The signs of a stabilizing
+  permutation there are the ratios of signs at the images
+  and sources, so their product is one. Thus a restriction
+  from $C$ to $D$ makes no change to that stabilizer. In
+  ambient type $D$ the remaining block must have even
+  sign changes too.
+\end{proof}
+
+\begin{proposition}[The first line of (7.7)]
+  \label{prop:young_weight}
+  \lean{BMSZ.Counting.Labels.index, BMSZ.Counting.Labels.index_inj, BMSZ.Counting.Labels.reorder, BMSZ.Counting.Labels.reorder_injective, BMSZ.Counting.Labels.rows, BMSZ.Counting.Labels.weight, BMSZ.Counting.Labels.rows_apply, BMSZ.Counting.Labels.fixPerm, BMSZ.Counting.Labels.perm_spectrum, BMSZ.Counting.Labels.ordered_spectrum, BMSZ.Counting.Labels.spectrum_split}
+  \lean{BMSZ.Counting.Labels.restrictFiber, BMSZ.Counting.Labels.restrict_injective, BMSZ.Counting.Labels.restrict_surjective, BMSZ.Counting.Labels.fibers, BMSZ.Counting.Labels.rowLetters, BMSZ.Counting.Labels.row_group, BMSZ.Counting.Labels.YoungGroup, BMSZ.Counting.Labels.wordProduct, BMSZ.Counting.Labels.groupProduct, BMSZ.Counting.Labels.weightProduct}
+  \lean{BMSZ.Counting.Labels.weight_A, BMSZ.Counting.Labels.unsigned, BMSZ.Counting.Labels.arranged, BMSZ.Counting.Labels.sorted_group, BMSZ.Counting.Labels.sorted_product, BMSZ.Counting.Labels.eq_7_7, BMSZ.Counting.Labels.partition_product}
+  \leanok
+  \uses{lem:weight_stab, prop:root_choice}
+  Let $P,Q$ be the transposes of the bad and good string
+  diagrams in type $A$. Then the two stabilizers are the row
+  groups of tableaux of shapes $P,Q$. In particular
+  \[
+    W_\lambda\simeq
+    \prod_{i\ge0}S_{r_i(P)}\times\prod_{i\ge0}S_{r_i(Q)} .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Assign to a doubled coordinate $x$ the integer $x$ if
+  $x\ge0$ and $-1-x$ otherwise. On one parity class these
+  indices distinguish the coordinates. Down a column of
+  length $d$ they permute the integers from zero to $d-1$.
+  Reorder each column accordingly. Positions in the same
+  new row now have the same value, and conversely. Restrict
+  a permutation to each fiber of this word. Taking their
+  disjoint union gives the inverse.
+\end{proof}
+
+\section{Truncation}
+
+\begin{lemma}[The sign line and the moment bound]
+  \label{lem:young_sign}
+  \lean{BMSZ.Counting.Labels.colSign, BMSZ.Counting.Labels.colSpace, BMSZ.Counting.Labels.colMult, BMSZ.Counting.Labels.colMult_eq, BMSZ.Counting.Labels.alt, BMSZ.Counting.Labels.col_line, BMSZ.Counting.Labels.col_one, BMSZ.Counting.Labels.col_bound, BMSZ.Counting.Labels.truncated_sign}
+  \leanok
+  \uses{def:pieri_hom}
+  Write $C_P$ for the column group of a tableau of shape
+  $P$. If $S^R$ occurs in the induction of the sign of
+  $C_P$ then $b(P)\le b(R)$, with equality only for $R=P$.
+  In the latter case the multiplicity is one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The column antisymmetrizer acts on a sign vector by
+  $|C_P|$. Thus an alternating vector has a nonzero
+  coefficient on a row word of $R$ whose entries in each
+  column of $P$ are distinct. Their sum is at least
+  $\sum_j\binom{c_j(P)}2=b(P)$. Equality forces each column
+  to contain precisely its original row indices and hence
+  $R=P$. On the tabloid module of $P$ the image of this
+  antisymmetrizer is the polytabloid line, contained in $S^P$.
+  Apply Frobenius reciprocity.
+\end{proof}
+
+\begin{theorem}[The Macdonald rule in type A]
+  \label{thm:macdonald}
+  \lean{BMSZ.Counting.Labels.Mon, BMSZ.Counting.Labels.Forms, BMSZ.Counting.Labels.pre, BMSZ.Counting.Labels.polynomial, BMSZ.Counting.Labels.injective_exp, BMSZ.Counting.Labels.distinct_exp, BMSZ.Counting.Labels.sign_degree, BMSZ.Counting.Labels.fromWords, BMSZ.Counting.Labels.firstMon, BMSZ.Counting.Labels.first_coeff}
+  \lean{BMSZ.Counting.Labels.monFinite, BMSZ.Counting.Labels.standard, BMSZ.Counting.Labels.standard_sign, BMSZ.Counting.Labels.firstMap, BMSZ.Counting.Labels.first_nonzero, BMSZ.Counting.Labels.sends_sign, BMSZ.Counting.Labels.signDegrees, BMSZ.Counting.Labels.degrees, BMSZ.Counting.Labels.degrees_le, BMSZ.Counting.Labels.sign_first, BMSZ.Counting.Labels.specht_first, BMSZ.Counting.Labels.sameDegree, BMSZ.Counting.Labels.sameDegree_iff, BMSZ.Counting.Labels.macdonald}
+  \leanok
+  \uses{lem:young_sign}
+  The least homogeneous polynomial degree for the sign of
+  $C_P$ and for $S^P$ equals $b(P)$. Consequently
+  $j_{C_P}^{S_n}\operatorname{sgn}=S^P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Index homogeneous coefficients by exponent tuples of
+  the prescribed total degree. A nonzero coefficient of an
+  alternating polynomial has distinct exponents in each
+  column. Thus its degree is at least $b(P)$. Interpreting
+  row indices as exponents and retaining degree $b(P)$
+  defines an equivariant map from the Specht module.
+  The coefficient of the original row word is one on the
+  polytabloid. This realizes both bounds. Conversely any
+  nonzero map out of $S^P$ is injective and carries the
+  polytabloid to a nonzero alternating polynomial. Apply
+  Lemma~\ref{lem:young_sign} at this degree.
+\end{proof}
+
+\begin{theorem}[The second line of (7.7) and the count]
+  \label{thm:type_a_label}
+  \lean{BMSZ.Counting.Labels.cancel_sign, BMSZ.Counting.Labels.cancelEquiv, BMSZ.Counting.Labels.rowMult, BMSZ.Counting.Labels.after_sign, BMSZ.Counting.Labels.row_one, BMSZ.Counting.Labels.row_bound, BMSZ.Counting.Labels.truncated_row, BMSZ.Counting.Labels.weight_one}
+  \lean{BMSZ.Counting.Wreath.outer, BMSZ.Counting.Wreath.pairChar, BMSZ.Counting.Wreath.char_outer, BMSZ.Counting.Wreath.average_prod, BMSZ.Counting.Wreath.outer_hom, BMSZ.Counting.Wreath.mult_avg, BMSZ.Counting.Wreath.outer_mult}
+  \lean{BMSZ.Counting.Labels.beforeSign, BMSZ.Counting.Labels.pairRow, BMSZ.Counting.Labels.pairRow_eq, BMSZ.Counting.Labels.pair_minimal, BMSZ.Counting.Labels.truncated, BMSZ.Counting.Labels.eq_7_7_label, BMSZ.Counting.Labels.coefficient, BMSZ.Counting.Labels.sum_cell, BMSZ.Counting.Labels.cellSum, BMSZ.Counting.Labels.cellSum_eq, BMSZ.Counting.Labels.real_sum, BMSZ.Counting.Labels.quaternionic_sum, BMSZ.Counting.Labels.unitary_sum}
+  \leanok
+  \uses{thm:macdonald, prop:young_weight, prop:matching_linear, thm:matching_unitary}
+  After the final sign twist, truncating in total degree
+  retains the pair $(P,Q)$ once. Its $W_\lambda$-fixed space
+  has dimension one. Summing against the branching terms of
+  Propositions 7.1--7.3 gives exactly the two general linear
+  counts and the length of the unitary list at each signature.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two row groups are the column groups of the transposes.
+  Tensoring by sign transposes a Specht diagram and converts
+  the column sign space to the fixed space. The multiplicity
+  for an external tensor product is the product of the two
+  multiplicities, by factoring the character average. In a
+  nonzero term both degree differences are nonnegative, hence
+  equality of the sums forces both equalities. Apply
+  Theorem~\ref{thm:macdonald} twice. Substituting the remaining
+  pair gives Proposition~\ref{prop:matching_linear} and
+  Theorem~\ref{thm:matching_unitary}.
+\end{proof}
+
+The representation-theoretic interpretation of the sum uses
+(7.2), the type A identification of $J$ with $j$ for
+this induction and the coherent continuation descriptions
+in Propositions 7.1--7.3. These inputs are separate from the
+polynomial and branching calculations.

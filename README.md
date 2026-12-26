@@ -78,6 +78,10 @@ identify type I in (8.4) and (8.16) and recover the exceptional count for D*.
 The [string calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weights)
 gives the doubled infinitesimal character, the integral Weyl group,
 the two indices in (6.22) and the dominant representatives in Lemma 6.6.
+The [type A label](https://jiajunma.github.io/unipotentrepn/reader.html#chap:type_a_cell)
+is recovered from the stabilizer by the first occurrence of Specht modules
+in homogeneous polynomials. The sum at the end of the chapter uses the
+branching terms of Propositions 7.1 through 7.3.
 
 For the groups of the construction paper use
 [`BMSZ.Construction.count?`](https://jiajunma.github.io/unipotentrepn/reader.html#cor:full_count).
