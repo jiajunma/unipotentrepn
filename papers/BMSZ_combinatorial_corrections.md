@@ -24,7 +24,7 @@
 | Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
 | Counting §6.1，页 40–42 | (6.4)–(6.7) 的取向和 (6.13) 的直和 | 在 (6.4) 前把顶次配对写成 $\det[\langle u_i,v_{m+1-j}\rangle]$，$m=\dim V$。原式在 $m=2n$、$n$ 奇数时给 (6.7) 的取向自配对 $-1$ |
 | Counting §8.2，页 54 | 命题 8.1、8.2 的求和指标 | 在 $(c,d)$ 的取值范围中加 $n_b-c-d\le 2t$ |
-| Counting §8.3，页 55 | (8.4)、(8.8)、(8.10)、(8.16) 的 I、II 编号 | $t=2r>0$ 时，把 $(\sigma,\sigma)_{\rm I}$ 定义为限制到 $W'_t$ 后在 $H_r$ 上含 $\eta$ 的分量。$t=0$ 只取平凡表示 |
+| Counting §§8.1–8.4 | (6.5)、(6.7)、(8.2)、(8.4)、(8.8) 和 (8.10) | 命题 8.1、8.2 及 (8.16) 中直接诱导到 $W'$ 时，将 $H_t$ 的嵌入用 $(1,-1)^t$ 共轭。$|\sigma|=t>0$ 时，以该嵌入下含 $\eta$ 的分量定义 I。零秩取平凡表示。(8.5) 选非负坐标，只在对角时使用 |
 | Counting 定义 8.5，页 57–58 | (8.6)、(8.7) 和两侧允许的颜色 | 补上定义 2.24(1) 的条件，即两图的圆点格集合相同 |
 | Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | $\widetilde\tau_b$ 的标记从 $(\mathcal O'_b,\mathcal O'_b)$ 改为 $(\tau_{L,b},\tau_{R,b})$ |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
@@ -128,6 +128,27 @@ $S_r$ 的表示，不能作为页 55 印刷式中 $S_{2r}$ 的输入。
 [WeylComponents.lean](../lean/CombUnipotent/CountingProof/WeylComponents.lean)
 证明二者不可约，[WeylDiagonal.lean](../lean/CombUnipotent/CountingProof/WeylDiagonal.lean)
 证明在 $\operatorname{Ind}_{H_r}^{W'_{2r}}\eta$ 中的重数依次为 1 和 0。
+
+**坐标决定哪支叫 I。** 上段先按 (8.1) 的标准嵌入计算。仅按该嵌入把含
+$\eta$ 的分量叫 I 会与 (8.4) 冲突。在 $D_2$ 的 $(2,2)$ 例子中，
+$\lambda=(1/2,1/2)$ 的稳定子由普通交换生成，$\eta$ 在其上为正，
+但 (8.4) 给 II。见 [RankTwoTest.lean](../lean/CombUnipotent/CountingProof/RankTwoTest.lean)。
+
+在 (6.5)–(6.7) 的相容基下，四元数配对部分的实条件为
+$a_{2i}=\overline{a_{2i-1}}$，虚根为 $e_{2i-1}-e_{2i}$。
+所以 (4.6) 的符号在普通交换上为负，在负交换上为正。令
+$v=(1,-1)^r$。保持抽象字符 (8.2)，把嵌入改为 $h\mapsto vhv^{-1}$，
+即得到这个字符。见 [CartanReal.lean](../lean/CombUnipotent/CountingProof/CartanReal.lean)
+及 [CartanCharacter.lean](../lean/CombUnipotent/CountingProof/CartanCharacter.lean)。
+诱导到整个 $W$ 时这是内共轭，不影响公式。
+
+相对于标准嵌入的交换对合，此时 I 的特征值为 $(-1)^r$。
+另一方面，左胞定义中两次符号在稳定子上相消，全正权的稳定子在
+$(\sigma,\sigma)$ 上恰固定一条交换为正的直线。每个负坐标翻转一次交换号，
+故两者相合恰当且仅当负坐标数与 $r$ 同奇偶。这给出原 (8.4)，
+也给出非负坐标下的 (8.5)。见
+[DoubleBranch.lean](../lean/CombUnipotent/Specht/DoubleBranch.lean)
+和 [CartanBranch.lean](../lean/CombUnipotent/CountingProof/CartanBranch.lean)。
 
 **坏奇偶部分。** 对 $B$ 型 $(1,1)$，左图只有一格，右图为空。
 仅按定义 8.5 的三个条件，左格可填 $\bullet,c,d$，共三种。
