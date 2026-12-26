@@ -417,3 +417,6 @@ import CombUnipotent.Specht.BiCharacter
 import CombUnipotent.Specht.BiSupport
 import CombUnipotent.Specht.BiPair
 import CombUnipotent.Specht.BiSimple
+import CombUnipotent.Specht.YoungExpansion
+import CombUnipotent.Specht.ColorRegular
+import CombUnipotent.Specht.BiRegular
