@@ -353,3 +353,5 @@ import CombUnipotent.Specht.TypeA
 import CombUnipotent.CountingProof.CartanSigns
 import CombUnipotent.CountingProof.CartanPair
 import CombUnipotent.CountingProof.RankTwoTest
+import CombUnipotent.CountingProof.CartanTransport
+import CombUnipotent.CountingProof.CartanBranch
