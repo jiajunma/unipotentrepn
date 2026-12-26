@@ -341,3 +341,5 @@ import CombUnipotent.Specht.PairingSize
 import CombUnipotent.Specht.PairingAction
 import CombUnipotent.Specht.PairingColumns
 import CombUnipotent.Specht.PairingExpansion
+import CombUnipotent.Specht.PairingFixed
+import CombUnipotent.Specht.PairingInduction
