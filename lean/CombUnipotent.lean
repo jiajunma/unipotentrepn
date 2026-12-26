@@ -516,3 +516,12 @@ import CombUnipotent.JInduction.Peak
 import CombUnipotent.JInduction.Joined
 import CombUnipotent.JInduction.Triangular
 import CombUnipotent.JInduction.Block
+import CombUnipotent.JInduction.Forms
+import CombUnipotent.JInduction.Bidegree
+import CombUnipotent.JInduction.Exponents
+import CombUnipotent.JInduction.Alternant
+import CombUnipotent.JInduction.First
+import CombUnipotent.JInduction.Passage
+import CombUnipotent.JInduction.Definition
+import CombUnipotent.JInduction.EvenFirst
+import CombUnipotent.JInduction.Special
