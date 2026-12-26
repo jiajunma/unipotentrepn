@@ -294,3 +294,4 @@ import CombUnipotent.Orbit.LeviTransitivity
 import CombUnipotent.Orbit.LeviLift
 import CombUnipotent.Orbit.LeviAttainment
 import CombUnipotent.Orbit.LeviMaximum
+import CombUnipotent.Orbit.FullInduction
