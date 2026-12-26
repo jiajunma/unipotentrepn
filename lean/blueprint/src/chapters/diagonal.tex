@@ -1,0 +1,217 @@
+\chapter{The split Weyl representation in Counting}
+\label{chap:diagonal}
+
+On p.~55 of [BMSZb], if the two entries are $\sigma$ of size $r>0$,
+the ambient rank is $2r$. The printed induction from $S_{2r}$ takes
+a representation of $S_r$ as its argument. Define type I by the
+occurrence of the $H_r$-character $\eta$ of (8.2) in the restriction
+to $W'_{2r}$. Keep the odd conjugate as type II. We prove this
+designation is unambiguous and gives the multiplicities of (8.16).
+
+\section{Paired coordinates}
+
+\begin{definition}[The groups in (7.3) and (8.1)]
+  \label{def:paired}
+  \lean{BMSZ.Counting.SignedPerm, BMSZ.Counting.SignedPerm.signs, BMSZ.Counting.SignedPerm.permute, BMSZ.Counting.SignedPerm.flip, BMSZ.Counting.SignedPerm.parity, BMSZ.Counting.SignedPerm.parity_sq, BMSZ.Counting.SignedPerm.parity_flip, BMSZ.Counting.SignedPerm.even}
+  \lean{BMSZ.Counting.Paired.Doubled, BMSZ.Counting.Paired.H, BMSZ.Counting.Paired.mem_H, BMSZ.Counting.Paired.H_le, BMSZ.Counting.Paired.eta, BMSZ.Counting.Paired.negatePair, BMSZ.Counting.Paired.eta_negate}
+  \leanok
+  Use the index set $E=I\times\{0,1\}$ with $|I|=r$. A signed
+  permutation $g=(\pi,\epsilon)$ acts by $e_i\mapsto
+  \epsilon_i e_{\pi(i)}$. The subgroup $W'$ is the kernel of
+  $\prod_i\epsilon_i$. In $H_r$ the pairs are permuted as sets
+  and the two signs within each pair agree. Thus $H_r\subset W'$
+  and $\eta(g)=\prod_{i\in I}\epsilon_{(i,0)}$ is a character.
+  Negative interchange followed by ordinary interchange changes
+  both signs in one pair and has $\eta=-1$.
+\end{definition}
+
+\begin{lemma}[Transversals]
+  \label{lem:transversal}
+  \lean{BMSZ.Counting.Paired.both, BMSZ.Counting.Paired.both_mem, BMSZ.Counting.Paired.swap, BMSZ.Counting.Paired.both_swap, BMSZ.Counting.Paired.phase, BMSZ.Counting.Paired.phase_mul, BMSZ.Counting.Paired.phase_both, BMSZ.Counting.Paired.phase_prod}
+  \lean{BMSZ.Counting.Paired.Runs, BMSZ.Counting.Paired.Transversal, BMSZ.Counting.Paired.Runs.unique, BMSZ.Counting.Paired.Runs.factor, BMSZ.Counting.Paired.Runs.phase_eq, BMSZ.Counting.Paired.trans_right, BMSZ.Counting.Paired.trans_left, BMSZ.Counting.Paired.transversal_iff}
+  \leanok
+  \uses{def:paired}
+  A frame $s\in S_E$ is transverse if each half of the frame meets
+  every pair once. This holds precisely when
+  $\chi_s(g)=\prod_i\epsilon_{s(i,0)}$ equals $\eta(g)$ on the
+  sign subgroup of $H_r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If a pair is missing from the first half, changing both signs
+  there gives opposite values. The two halves have complementary
+  sign products, equal on $W'$. A transversal reads each sign
+  exactly once. All transverse frames lie in one double coset
+  under pair-preserving permutations on the left and independent
+  permutations of the two halves on the right.
+\end{proof}
+
+\begin{definition}[The bipartition model]
+  \label{def:weyl_model}
+  \lean{BMSZ.Counting.Paired.Frames, BMSZ.Counting.Paired.model, BMSZ.Counting.Paired.frame, BMSZ.Counting.Paired.frame_eq, BMSZ.Counting.Paired.action, BMSZ.Counting.Paired.action_at, BMSZ.Counting.Paired.etaSpace, BMSZ.Counting.Paired.eta_iff}
+  \leanok
+  \uses{lem:transversal}
+  For complex representations $\rho,\sigma$ of $S_I$ on $V,W$,
+  use the functions $F:S_E\to\operatorname{Hom}(V,W)$ satisfying
+  \[
+    F(s(p,q))=\sigma(q)^{-1}F(s)\rho(p),\qquad
+    (gF)(\pi s)=\chi_s(g)F(s).
+  \]
+  The first equation specifies the space and the second the action.
+  The first factor is taken contragrediently.
+\end{definition}
+
+\begin{proposition}[The multiplicity space]
+  \label{prop:eta_hom}
+  \lean{BMSZ.Counting.Paired.eta_zero, BMSZ.Counting.Paired.eta_perm, BMSZ.Counting.Paired.eta_runs, BMSZ.Counting.Paired.eta_commutes, BMSZ.Counting.Paired.evaluate, BMSZ.Counting.Paired.evaluate_inj, BMSZ.Counting.Paired.fromHom, BMSZ.Counting.Paired.fromHom_model, BMSZ.Counting.Paired.fromHom_left, BMSZ.Counting.Paired.fromHom_eta, BMSZ.Counting.Paired.evaluate_surj, BMSZ.Counting.Paired.etaEquiv, BMSZ.Counting.Paired.eta_one, BMSZ.Counting.Paired.eta_none}
+  \lean{BMSZ.Counting.characterLine, BMSZ.Counting.characterSpace, BMSZ.Counting.characterEquiv, BMSZ.Counting.frobenius, BMSZ.Counting.inducedMultiplicity, BMSZ.Counting.inducedMultiplicity_eq, BMSZ.Counting.Paired.eta_full, BMSZ.Counting.Paired.eta_equal, BMSZ.Counting.Paired.eta_unequal}
+  \leanok
+  \uses{def:weyl_model}
+  Evaluation at the identity identifies the $\eta$-space with
+  $\operatorname{Hom}_{S_I}(V,W)$. This is also the multiplicity
+  space of maps from $\operatorname{Ind}_{H_r}^{W_{2r}}\eta$ to
+  the model. For irreducible factors its dimension is one for
+  equal factors and zero for inequivalent ones.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:transversal} forces vanishing off the transverse
+  frames. The simultaneous permutations impose the intertwining
+  relation at $1$. Given an intertwiner $A$, extend it by
+  $\sigma(q)^{-1}A\rho(p)$ on frames whose two lists of pair
+  indices are $p,q$. Simultaneously permuting the pair indices
+  leaves this value unchanged. Extend by zero elsewhere.
+  Apply Frobenius reciprocity to the one-dimensional character
+  and use Schur's lemma.
+\end{proof}
+
+\begin{lemma}[Irreducibility of the full model]
+  \label{lem:weyl_simple}
+  \lean{BMSZ.Counting.Paired.end_induction, BMSZ.Counting.Paired.matrix_whole, BMSZ.Counting.Paired.side, BMSZ.Counting.Paired.same_side, BMSZ.Counting.Paired.same_value, BMSZ.Counting.Paired.phase_flip, BMSZ.Counting.Paired.action_flip, BMSZ.Counting.Paired.isolate, BMSZ.Counting.Paired.isolate_at, BMSZ.Counting.Paired.project_finite, BMSZ.Counting.Paired.project}
+  \lean{BMSZ.Counting.Paired.value, BMSZ.Counting.Paired.transport, BMSZ.Counting.Paired.patch, BMSZ.Counting.Paired.value_whole, BMSZ.Counting.Paired.whole, BMSZ.Counting.Paired.action_irreducible}
+  \leanok
+  \uses{def:weyl_model}
+  For irreducible factors any nonzero invariant subspace is the
+  whole bipartition model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translate a nonzero value to $1$. By Burnside's theorem the two
+  independent permutations generate all left and right matrix
+  operations on the possible values there. From a nonzero map,
+  these produce every rank-one map and hence every value.
+  The projections $(1\pm g)/2$ for the individual sign changes
+  $g$ isolate a prescribed first half. Values on all orderings
+  of that half follow by covariance. Patch the finitely many
+  halves to recover any given function.
+\end{proof}
+
+\section{The invariant form on the symmetric-group factor}
+
+\begin{lemma}[Reversing a permutation]
+  \label{lem:cycle_reversal}
+  \lean{BMSZ.Counting.Paired.Reversal.related, BMSZ.Counting.Paired.Reversal.base_eq, BMSZ.Counting.Paired.Reversal.reflect, BMSZ.Counting.Paired.Reversal.neg_eq, BMSZ.Counting.Paired.Reversal.reflect_eq, BMSZ.Counting.Paired.Reversal.twice, BMSZ.Counting.Paired.Reversal.reversal, BMSZ.Counting.Paired.Reversal.conjugates, BMSZ.Counting.Paired.Reversal.fixed, BMSZ.Counting.Paired.Reversal.by_stabilizer}
+  \leanok
+  For each $g\in S_I$ and $a\in I$ some element of the stabilizer
+  of $a$ conjugates $g$ to $g^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a base point $b$ on every cycle and send $g^i b$ to
+  $g^{-i}b$. This involution reverses $g$. Compose with a power
+  of $g$ to fix $a$.
+\end{proof}
+
+\begin{lemma}[A symmetric matrix coefficient]
+  \label{lem:cyclic_metric}
+  \lean{BMSZ.Counting.Paired.Metric, BMSZ.Counting.Paired.orbit_induction, BMSZ.Counting.Paired.Coefficient, BMSZ.Counting.Paired.Coefficient.dual_ext, BMSZ.Counting.Paired.Coefficient.exists_dual, BMSZ.Counting.Paired.Coefficient.pairing, BMSZ.Counting.Paired.Coefficient.pairing_orbit, BMSZ.Counting.Paired.Coefficient.invariant, BMSZ.Counting.Paired.Coefficient.symmetric, BMSZ.Counting.Paired.Coefficient.nd, BMSZ.Counting.Paired.Coefficient.metric}
+  \leanok
+  Let $\rho$ be irreducible. Suppose $v\in V$ and $f\in V^\vee$
+  satisfy $f(v)\ne0$ and $f(\rho(g)v)=f(\rho(g^{-1})v)$ for all $g$.
+  Then $V$ has a nondegenerate invariant symmetric bilinear form.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Define $B(x,\rho(g)v)=f(\rho(g^{-1})x)$. For $x=\rho(k)v$
+  the right hand side is $f(\rho(k^{-1})\rho(g)v)$, linear in
+  the second vector. Such $x$ span $V$. This proves existence
+  and uniqueness of the linear extension. The formula gives
+  invariance and symmetry. The radical is invariant and proper
+  since $B(v,v)\ne0$.
+\end{proof}
+
+\begin{theorem}[Orthogonality of the symmetric-group representations]
+  \label{thm:symmetric_metric}
+  \lean{BMSZ.Counting.Paired.Summand, BMSZ.Counting.Paired.nontrivial, BMSZ.Counting.Paired.exists_summand, BMSZ.Counting.Paired.Summand.pr, BMSZ.Counting.Paired.Summand.commute, BMSZ.Counting.Paired.Summand.compress, BMSZ.Counting.Paired.Summand.trace_inv, BMSZ.Counting.Paired.Summand.trace_adj, BMSZ.Counting.Paired.Summand.coefficient_sym, BMSZ.Counting.Paired.Metric.anisotropic, BMSZ.Counting.Paired.symmetric_metric}
+  \leanok
+  \uses{lem:cycle_reversal, lem:cyclic_metric}
+  Every finite-dimensional complex irreducible representation
+  of $S_I$ has a nondegenerate invariant symmetric bilinear form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on $|I|$, starting with the trivial group. At a point
+  $a$, restrict to its stabilizer and use Maschke's theorem
+  to choose a simple summand $(W,\sigma)$ with equivariant
+  inclusion $i$ and projection $p$. Write $P=ip$. Since $P$
+  commutes with the stabilizer, Lemma~\ref{lem:cycle_reversal}
+  gives $\operatorname{tr}(P\rho(g))=\operatorname{tr}(P\rho(g^{-1}))$.
+  For $A\in\operatorname{End}(W)$ it follows that
+  \[
+    \operatorname{tr}(iAp\rho(g))=\operatorname{tr}(iA^*p\rho(g^{-1})),
+  \]
+  using the adjoint for the invariant form on $W$ given by induction.
+  Indeed for $A=\sigma(h)$ this follows by applying the preceding
+  identity at $hg$ and rotating the trace. Such $A$ span by
+  Burnside's theorem. Choose $w$ of nonzero self-pairing and
+  put $A(x)=B(w,x)w$. This self-adjoint rank-one operator gives
+  the hypothesis of Lemma~\ref{lem:cyclic_metric} with $v=iw$
+  and $f(x)=B(w,px)$.
+\end{proof}
+
+\section{Choosing the constituent}
+
+\begin{theorem}[The diagonal term in (8.16)]
+  \label{thm:weyl_diagonal}
+  \lean{BMSZ.Counting.Paired.Metric.move, BMSZ.Counting.Paired.Metric.adj, BMSZ.Counting.Paired.Metric.adj_eq, BMSZ.Counting.Paired.Metric.adj_adj, BMSZ.Counting.Paired.Metric.exchange, BMSZ.Counting.Paired.Metric.exchange_apply, BMSZ.Counting.Paired.Metric.involutive, BMSZ.Counting.Paired.Metric.twist, BMSZ.Counting.Paired.Metric.eta_fixed}
+  \lean{BMSZ.Counting.Paired.Metric.part, BMSZ.Counting.Paired.Metric.split, BMSZ.Counting.Paired.Metric.part_even, BMSZ.Counting.Paired.Metric.part_odd, BMSZ.Counting.Paired.Metric.restricted, BMSZ.Counting.Paired.Metric.multiplicity, BMSZ.Counting.Paired.Metric.pos_vector, BMSZ.Counting.Paired.Metric.neg_vector}
+  \lean{BMSZ.Counting.Paired.Metric.sum_stable, BMSZ.Counting.Paired.Metric.part_simple, BMSZ.Counting.Paired.Metric.irreducible_pair, BMSZ.Counting.Paired.intoEven, BMSZ.Counting.Paired.Metric.summand, BMSZ.Counting.Paired.Metric.simple_summands, BMSZ.Counting.Paired.Metric.line, BMSZ.Counting.Paired.Metric.eq_8_16, BMSZ.Counting.Paired.Metric.switch, BMSZ.Counting.Paired.Metric.switch_action, BMSZ.Counting.Paired.Metric.rank_zero, BMSZ.Counting.Paired.diagonal_rule}
+  \leanok
+  \uses{thm:symmetric_metric, prop:eta_hom, lem:weyl_simple}
+  For $r>0$ and irreducible $\sigma$ the model with factors
+  $(\sigma,\sigma)$ restricts to two irreducible summands of
+  $W'_{2r}$, exchanged by odd conjugation. Their multiplicities
+  in $\operatorname{Ind}_{H_r}^{W'_{2r}}\eta$ are $1,0$ in
+  that order. For $r=0$ there is just the trivial representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $u$ for exchange of the halves. The operator
+  $JF(s)=F(su)^*$ satisfies $J^2=1$ and
+  $Jg=(\prod_i\epsilon_i)gJ$. By Proposition~\ref{prop:eta_hom}
+  the value at $1$ of an $\eta$-vector is scalar. Its value at $u$
+  is the same, so $J$ fixes the entire line. This gives the two
+  multiplicities by Frobenius reciprocity.
+  Odd elements exchange the eigenspaces. A nonzero invariant
+  subspace of either eigenspace together with its odd translate
+  is invariant under the full group and thus exhausts the model.
+  Intersect with the original eigenspace to obtain irreducibility.
+  In rank zero $H_0$ is trivial, so the entire model is fixed by $J$.
+\end{proof}
+
+\begin{corollary}[The exceptional case of Proposition 8.6]
+  \label{cor:weyl_exceptional}
+  \lean{BMSZ.Counting.printed_size, BMSZ.Counting.Branch.eigen, BMSZ.Counting.exceptional_count, BMSZ.Counting.Paired.Metric.prop_8_6_exceptional}
+  \leanok
+  \uses{thm:weyl_diagonal, thm:validated_count, lem:bad_rank}
+  In type $D^*$ with a nonempty purely bad diagram, the count
+  is the actual induced multiplicity on the indicated summand.
+  It is $1$ in type I and $0$ in type II.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The symmetric group factor has degree $n_b/2$ by (8.6).
+  The preceding theorem applies to any irreducible of that
+  symmetric group. The residual signature is zero and the
+  empty good factor contributes one.
+\end{proof}

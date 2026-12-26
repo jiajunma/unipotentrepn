@@ -64,6 +64,9 @@ with the size of the index set in Corollary 8.7. The [bad parity bijection](http
 uses the common dots of Definition 2.24(1) in Definition 8.5.
 The [Weyl and Pieri chapter](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weyl)
 derives the same indices from the paths in the branching formulas.
+The [diagonal Weyl calculation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:weyl_diagonal)
+identifies type I on p. 55 by its multiplicity in (8.16), including
+the exceptional count for D*.
 
 For the groups of the construction paper use
 [`BMSZ.Construction.count?`](https://jiajunma.github.io/unipotentrepn/reader.html#cor:full_count).
