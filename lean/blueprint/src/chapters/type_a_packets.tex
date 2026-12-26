@@ -1,0 +1,122 @@
+\chapter{The type A classification statements}
+\label{chap:type_a_packets}
+
+\section{The local theorems used in type A}
+
+\begin{definition}[Fixed type A data]
+  \label{def:ap_scope}
+  \lean{BMSZ.Theory.A.Model, BMSZ.Theory.A.Model.Slice, BMSZ.Theory.A.Model.OnTop, BMSZ.Theory.A.Model.Filtration, BMSZ.Theory.A.Model.Translation, BMSZ.Theory.A.Model.FamiliesA, BMSZ.Theory.A.Model.Witness, BMSZ.Theory.A.Model.combine, BMSZ.Theory.A.Model.Witness.cells, BMSZ.Theory.A.Model.Witness.evaluation, BMSZ.Theory.A.Model.Witness.basal, BMSZ.Theory.A.Model.Witness.coefficient}
+  \lean{BMSZ.Theory.A.Paint, BMSZ.Theory.A.Linear, BMSZ.Theory.A.Linear.Cartans, BMSZ.Theory.A.Linear.Vogan, BMSZ.Theory.A.Unitary, BMSZ.Theory.A.Unitary.Cartans, BMSZ.Theory.A.Unitary.TopCells, BMSZ.Theory.A.Unitary.wavefront, BMSZ.Theory.A.Problem, BMSZ.Theory.A.Problem.OnModel, BMSZ.Theory.A.Problem.Cartans}
+  \leanok
+  \uses{def:packet_scope, prop:am_charts, prop:am_unique}
+  Fix the real group, partition, irreducible classes, coherent module,
+  cut module, labelled cells, basal basis, evaluation and prescribed
+  lift. For a linear group also specify the map of Definition 2.11
+  and the construction following it. For a unitary group specify
+  its signature, the covering group, and the wavefront and orbit
+  closure maps.
+\end{definition}
+
+The following fields of \texttt{LocalAssumptions} apply only to the
+declared problems in \texttt{LocalData.typeA}.
+\begin{itemize}
+  \item \texttt{aTranslation} supplies the wall equations and the
+  basis behaviour for this evaluation and lift.
+  \item \texttt{aFiltration} supplies the subquotient matrices in
+  the full module and in the associated variety slice.
+  \item \texttt{aFamilies} supplies classical two-sided family data
+  and paired weak dual witnesses.
+  \item \texttt{aCartans} supplies the factor charts, standard
+  characters and gluing data. In the excluded unitary range it
+  supplies the empty parameter set.
+  \item \texttt{vogan} gives the injectivity used after Proposition
+  7.4 for linear groups.
+  \item \texttt{topCells} is the good-parity cell and orbit input
+  of Theorem~\ref{thm:am_wavefront}.
+\end{itemize}
+
+\begin{theorem}[Counting Theorem 2.12]
+  \label{thm:ap_linear}
+  \lean{BMSZ.Counting.Symmetric.real_count, BMSZ.Counting.Symmetric.quaternionic_count, BMSZ.Counting.Symmetric.thm_2_12_real, BMSZ.Counting.Symmetric.thm_2_12_quaternionic, BMSZ.Counting.Symmetric.real_product, BMSZ.Counting.Symmetric.quaternionic_test}
+  \lean{BMSZ.Theory.A.Linear.count, BMSZ.Theory.A.Linear.classification, BMSZ.Theory.A.Linear.witness, BMSZ.Theory.A.Linear.count_eq, BMSZ.Theory.A.Linear.thm_2_12}
+  \leanok
+  \uses{def:ap_scope, thm:am_sum, cor:am_product, prop:a_gl}
+  For a linear problem in scope the map from paintings to irreducible
+  classes is bijective. For real linear groups the cardinality is
+  $\prod_{r\ge 1}(m_r+1)$ where $m_r$ counts dual rows of length $r$.
+  For quaternionic linear groups it is one if all dual rows are even,
+  and zero otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The first four inputs yield the cardinality by
+  Theorem~\ref{thm:am_sum} and Corollary~\ref{cor:am_product}.
+  Apply (7.8) or (7.9). Vogan's injectivity now gives bijectivity
+  between finite sets.
+\end{proof}
+
+\begin{theorem}[Counting Theorems 2.15 and 7.5]
+  \label{thm:ap_unitary}
+  \lean{BMSZ.Counting.Symmetric.thm_2_15, BMSZ.Counting.Symmetric.no_parameters, BMSZ.Counting.Symmetric.unitary_test, BMSZ.Counting.Symmetric.odd_cover, BMSZ.Theory.A.Unitary.count, BMSZ.Theory.A.Unitary.wavefront_bijective}
+  \lean{BMSZ.Theory.A.Unitary.witness, BMSZ.Theory.A.Unitary.count_eq, BMSZ.Theory.A.Unitary.thm_2_15, BMSZ.Theory.A.Unitary.no_split, BMSZ.Theory.A.Unitary.thm_7_5, BMSZ.Theory.A.Unitary.eq_7_11}
+  \leanok
+  \uses{def:ap_scope, cor:am_product, thm:am_wavefront, thm:a_count}
+  Write the dual rows as $g\sqcup b\sqcup b$ in (2.6) and put
+  $k=|b|$. The number of classes is the number of paintings on
+  $g^t$ with $(p_P+k,q_P+k)=(p,q)$. Without such a decomposition
+  the packet is empty. In particular an odd-rank unitary cover has
+  no classes. In good parity the wavefront map is a bijection
+  with the real orbits of signature $(p,q)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The wall coefficient equals the computed length of
+  \texttt{unitaryList}. The list is empty unless the bad rows pair.
+  Apply Theorem~\ref{thm:a_count} to the remaining signature.
+  The top-cell input is needed only for the assertion about
+  wavefront sets. Apply Theorem~\ref{thm:am_wavefront}.
+\end{proof}
+
+\section{The induction map}
+
+\begin{definition}[The remaining two external inputs]
+  \label{def:ap_reduction}
+  \lean{BMSZ.Counting.Symmetric.WavefrontInduction, BMSZ.Theory.A.Reduction, BMSZ.Theory.A.Reduction.Lands, BMSZ.Theory.A.Reduction.Barbasch}
+  \leanok
+  \uses{def:ap_scope, thm:ui_matrix}
+  Fix a reduction in \texttt{LocalData.reductions}, with both
+  unitary problems in scope, satisfying (2.6) and $p,q\ge |b|$.
+  The relation $v\sim u$ means that $u$ is the normalized induction
+  of $v$ with the prescribed complex linear factor.
+  \begin{enumerate}
+    \item \texttt{lands} asserts that for each $v$ the relation
+    specifies exactly one irreducible class $u$ in the target
+    packet, as in the paragraph preceding Counting Theorem 2.16.
+    \item \texttt{barbasch} is the part of the wavefront calculation
+    cited after (7.16) used here. If $v\sim u$, the top-dimensional
+    support of $u$ is nonempty. For every member $F$ and the
+    orbit $E$ whose closure is the wavefront set of $v$, there is a
+    flag as in Theorem~\ref{thm:ui_matrix} with diagrams $E,F$.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Counting (7.15), (7.16) and Theorem 2.16]
+  \label{thm:ap_reduction}
+  \lean{BMSZ.Counting.Symmetric.eq_7_15, BMSZ.Counting.Symmetric.eq_7_16_injective, BMSZ.Counting.Symmetric.thm_7_7, BMSZ.Counting.Symmetric.top_orbit, BMSZ.Counting.Symmetric.thm_2_16, BMSZ.Theory.A.Reduction.classify, BMSZ.Theory.A.Reduction.thm_2_16}
+  \leanok
+  \uses{def:ap_reduction, thm:ap_unitary, thm:ui_matrix}
+  The two packets have the same cardinality, and there is a
+  bijection $f$ such that $v\sim u$ exactly when $f(v)=u$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The source count uses the good rows and the residual signature.
+  The target count uses the same rows with both signature
+  coordinates shifted by $|b|$. This proves (7.15). If two
+  inductions give the same class, choose one orbit from its
+  top-dimensional support. Theorem~\ref{thm:ui_matrix} recovers the
+  same source diagram from each realization. By (7.12) the two
+  source classes coincide. This proves injectivity, hence also
+  surjectivity by (7.15). The argument allows several top orbits
+  as in Remark 7.8.
+\end{proof}
