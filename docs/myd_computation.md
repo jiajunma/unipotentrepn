@@ -1,6 +1,6 @@
 # MYD Computation from PBP via Descent Chain
 
-Reference: [BMSZ] arXiv:1712.05552v6, Sections 9.3-9.5, 11.1-11.5.
+Reference: [BMSZ] [JAMS](https://doi.org/10.1090/jams/1082), Sections 9.3-9.5, 11.1-11.5.
 
 ## Overview
 
@@ -24,7 +24,7 @@ A marked Young diagram of type ★ is a map E : N⁺ → Z × Z with finite supp
 
 The map V : Z × Z → N × N, (a,b) ↦ (|a|, |b|) sends MYD_★ to SYD_★.
 
-## Signature of an MYD (9.10)
+## Signature of an MYD (9.11)
 
 ```
 Sign(E) = (p, q) where
@@ -36,7 +36,7 @@ This must equal the group signature (p_τ, q_τ) of the PBP τ.
 
 ## Four Operations on MYD (Section 9.4)
 
-### (i) Sign Twist (9.15)
+### (i) Sign Twist (9.17)
 
 For ★ ∈ {B, D} and (ε⁺, ε⁻) ∈ Z/2Z × Z/2Z:
 ```
@@ -46,7 +46,7 @@ For ★ ∈ {B, D} and (ε⁺, ε⁻) ∈ Z/2Z × Z/2Z:
   └ (p_i, q_i),                                    if i is even.
 ```
 
-### (ii) Involution T (9.16)
+### (ii) Involution T (9.18)
 
 For ★ ∈ {C, C̃}:
 ```
@@ -55,16 +55,16 @@ For ★ ∈ {C, C̃}:
 ```
 T is an involution: T² = identity.
 
-### (iii) Augmentation (9.18)
+### (iii) Augmentation (9.20)
 
 For (p₀, q₀) ∈ N × N (or half-integers for C*, D*):
 ```
-(E' ⊗ (p₀, q₀))(i) = ┌ (p₀, q₀),    if i = 1;
+(E' ⊕ (p₀, q₀))(i) = ┌ (p₀, q₀),    if i = 1;
                         └ E'(i-1),      if i > 1.
 ```
 Shifts all entries up by 1 and inserts (p₀, q₀) at level 1.
 
-### (iv) Truncation Λ (9.19-9.20)
+### (iv) Truncation Λ (9.21-9.22)
 
 For E ∈ MYD_★ with E(1) = (p₁, q₁):
 
@@ -80,7 +80,7 @@ When E ⊇ (p₀, q₀):
                        └ E(i),                if i > 1.
 ```
 
-## Signed Young Diagram of an Orbit (9.1-9.8)
+## Signed Young Diagram of an Orbit (9.1–9.12)
 
 For O ∈ Nil(p_s) with row lengths (r₁ ≥ r₂ ≥ ...) and real form O(p,q):
 
@@ -104,7 +104,7 @@ Note the swap of (p, q) for odd indices.
 
 Given O ∈ Nil(g_s), its descent O' = ∇^s_{s'}(O) is:
 ```
-(p₀, q₀) = (p', q') - Sign(∇_naive(O))     ... (9.12)
+(p₀, q₀) = (p', q') - Sign(∇_naive(O))     ... (9.14)
 
 O'(1) = O(2) + (p₀, q₀)
 O'(i) = O(i+1)     for i ≥ 2
@@ -113,11 +113,11 @@ where ∇_naive(O)(i) = O(i+1) is the index-shifted SYD.
 
 ## Theta Lift Formulas
 
-### Case ★ ∈ {B, D} — formula (9.29)
+### Case ★ ∈ {B, D} — formula (9.31)
 
 Given E' ∈ MYD_{★'}(O'), compute:
 ```
-δ = c₁(O) - c₂(O)           ... from Lemma 4.4
+δ = c₁(O') - c₂(O)           ... from Lemma 4.4
 (p₀, q₀) = (p, q) - (p', q') - ˡSign(O') + (δ/2, δ/2)
 
 γ_T = (p - q + 1)/2 for B, (p - q)/2 for D
@@ -126,15 +126,15 @@ The two-step exponent (11.10) is a separate quantity. After the [marking correct
 
 Result:
 ```
-ϑ̂(E') = (T^{γ_T}(Λ_{(δ/2, δ/2)}(E'))) ⊗ (p₀, q₀)
+ϑ̂(E') = (T^{γ_T}(Λ_{(δ/2, δ/2)}(E'))) ⊕ (p₀, q₀)
 ```
 
-### Case ★ ∈ {C, C̃} — formula (9.30)
+### Case ★ ∈ {C, C̃} — formula (9.32)
 
 Given E' ∈ MYD_{★'}(O'), compute:
 ```
-δ = c₁(O) - c₂(O)
-n₀ = δ/2 = (c₁(O) - c₂(O))/2
+δ = c₁(O') - c₂(O)
+n₀ = (c₁(O) - c₂(O))/2
 
 γ_T = ┌ (p' - q')/2,       if ★ = C
       └ (p' - q' + 1)/2,   if ★ = C̃
@@ -142,7 +142,7 @@ n₀ = δ/2 = (c₁(O) - c₂(O))/2
 
 Result:
 ```
-ϑ̂(E') = T^{γ_T}( Σ_{j=0}^{δ} Λ_{(j, δ-j)}(E') ⊗ (n₀, n₀) )
+ϑ̂(E') = T^{γ_T}( Σ_{j=0}^{δ} Λ_{(j, δ-j)}(E') ⊕ (n₀, n₀) )
 ```
 
 ## Induction Formula (11.2)
@@ -172,33 +172,18 @@ Since ℘ = ∅, we have ε_℘ = 0, so for C/C̃: L_τ = ϑ̂(L_{τ'}).
 For ★ ∈ {B, D}: the ⊗ (0, ε_τ) is a sign twist applied AFTER the theta lift.
 This only affects odd-level entries.
 
-## Multiplicity and Splitting (Proposition 11.7)
+## Multiplicity and splitting
 
-- If r₂(Ǒ) > r₃(Ǒ) (quasi-distinguished at top): L_τ is a SINGLE MYD
-  (the sum in (9.30) collapses to one term because truncation fails for others).
+For two consecutive steps starting in type B or D, Lemma 11.5 applies
+to the cycle at depth two. In the strict case r₂ > r₃, (11.11) acts term
+by term. In the tied case r₂ = r₃, (11.13) and (11.14) give two sums,
+and either can vanish. Their first marks distinguish the surviving terms.
+Proposition 11.7 gives multiplicity one on the support. It does not bound
+the total number of terms by one or two.
 
-- If r₂(Ǒ) = r₃(Ǒ): L_τ = L_{τ,+} + L_{τ,-} (sum of two MYDs).
-  Both are computed via (11.13) and (11.14).
-
-## Delta Computation (Lemma 4.4)
-
-For O ∈ Nil(g_s) with BV dual O = d^★_BV(Ǒ):
-```
-δ = |s'| - |∇_naive(O)| = c₁(O) - c₂(O)
-```
-
-Alternatively, from the orbit Ǒ directly:
-- For ★ ∈ {B, D}: δ = r₁(Ǒ) - r₂(Ǒ) (when (1,2) is primitive) or
-                    δ = 0 (when (1,2) is balanced, i.e. r₁ = r₂)
-  More precisely: δ equals the difference of the first two column lengths of the
-  BV dual orbit O.
-
-## Implementation Notes
-
-- The descent chain can be computed once and cached.
-- For each step in the chain, we need: (drc, rtype, (p,q), ε, dpart).
-- The theta lift operates on Z[MYD], but for quasi-distinguished orbits, each
-  step produces at most 1 MYD term (the truncation sum has only 1 valid term).
-- For the balanced case (r₂ = r₃), the splitting produces 2 terms.
-- Python's `functools.lru_cache` can cache the descent chain and BV duals.
-- The lift tree visualization shows the full descent chain with MYD at each level.
+The truncation parameter δ = |s′| − |∇_naive(O)| = c₁(O′) − c₂(O)
+uses the **source** O′ in its first term (p. 66). The augmentation
+parameter 2n₀ = c₁(O) − c₂(O) on p. 67 uses the **target** O twice.
+For the computed C and M steps these give the standard pair (0,a) or
+the split pair (1,0). See the [lift definitions](../lean/blueprint/src/chapters/ils.tex)
+and [proof on extended inputs](../lean/blueprint/src/chapters/nonvanishing.tex).

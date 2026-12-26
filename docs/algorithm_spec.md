@@ -4,7 +4,7 @@
 
 Precise correspondence between `standalone.py` and the papers:
 
-- **[BMSZ]** Barbasch–Ma–Sun–Zhu, *Special unipotent representations: construction and unitarity*, arXiv:1712.05552v6
+- **[BMSZ]** Barbasch–Ma–Sun–Zhu, *Special unipotent representations: construction and unitarity*, [JAMS](https://doi.org/10.1090/jams/1082)
 - **[BMSZb]** Barbasch–Ma–Sun–Zhu, *Special unipotent representations: counting and reduction*, arXiv:2205.05266v4
 
 ---
@@ -57,11 +57,11 @@ primitive pairs.
 
 ### 1.3 Marked Young Diagram (MYD)
 
-**Reference**: [BMSZ] Definition 9.3, Equation (9.14).
+**Reference**: [BMSZ] Definition 9.3, Equation (9.16).
 
 A **marked Young diagram** (MYD) is a map N⁺ → Z × Z, i ↦ (pᵢ, qᵢ)
 with finite support ([BMSZ] Definition 9.3). Each MYD parametrizes an
-irreducible component of an admissible orbit datum via Equation (9.14).
+irreducible component of an admissible orbit datum via Equation (9.16).
 
 An MYD is encoded as a tuple:
 
@@ -82,7 +82,7 @@ This reflects that each MYD parametrizes an irreducible LS component.
 
 ### 1.4 Local System (LS)
 
-**Reference**: [BMSZ] Equation (9.28), Corollary 8.24.
+**Reference**: [BMSZ] Equations (9.16), (9.30) and Corollary 8.24.
 
 A **local system** (LS) is a `FrozenMultiset` of MYD tuples, representing
 an element of Z[MYD_★(O)] ([BMSZ] Equation (11.3)). Each element of the
@@ -126,7 +126,7 @@ The main theorem ([BMSZb] Theorem 2.27) states:
 Our implementation handles only good parity orbits. The reduction from
 general orbits to good parity is described in [BMSZb] Section 9.
 
-### 2.1 Primitive pairs: `compute_PPidx(dpart, rtype)` — Line 1158
+### 2.1 Primitive pairs: `compute_PPidx(dpart, rtype)`
 
 **Reference**: [BMSZb] Definition 2.21.
 
@@ -149,7 +149,7 @@ PPidx i  ⟺  pair (r_{2i}, r_{2i+1})  with  r_{2i} > r_{2i+1} ≥ 0
 
 A subset ℘ ⊆ PP_★(Ǒ) is represented as a `frozenset` of PPidx integers.
 
-### 2.2 Bipartition: `dpart_to_bipartition(dpart, rtype)` — Line 76
+### 2.2 Bipartition: `dpart_to_bipartition(dpart, rtype)`
 
 **Reference**: [BMSZb] Equation (2.16), (8.9) with ℘ = ∅.
 
@@ -189,7 +189,7 @@ normal:  (c_i(j), c_i(ι)) = ((r_{2i−1}−1)/2, (r_{2i}+1)/2)
 Note: for C, tauR corresponds to j (using `(r_{odd}−1)/2`) and tauL to ι
 (using `(r_{even}+1)/2`).
 
-### 2.3 All W-representations: `dpart2Wrepns_with_wp(dpart, rtype)` — Line 1204
+### 2.3 All W-representations: `dpart2Wrepns_with_wp(dpart, rtype)`
 
 **Reference**: [BMSZb] Equation (8.9), Section 8.3.
 
@@ -245,7 +245,7 @@ and zeros are stripped to produce the final bipartition.
 
 ## 3. Signature and Epsilon
 
-### `signature(drc, rtype)` — Line 688
+### `signature(drc, rtype)`
 
 **Reference**: [BMSZ] Equation (3.3); [BMSZb] Equation (2.17).
 
@@ -262,7 +262,7 @@ q = n_• + 2·n_s + n_c + n_d + [1 if γ = B⁻]
 p = q = n_• + n_r + n_s + n_c + n_d
 ```
 
-### `epsilon(drc, rtype)` — Line 712
+### `epsilon(drc, rtype)`
 
 **Reference**: [BMSZ] Equation (3.6).
 
@@ -275,7 +275,7 @@ p = q = n_• + n_r + n_s + n_c + n_d
 
 ## 4. Descent Algorithm
 
-### 4.1 Naive descent: `naive_descent(drc, rtype)` — Line 784
+### 4.1 Naive descent: `naive_descent(drc, rtype)`
 
 **Reference**: [BMSZ] Section 3.3, Lemma 3.7.
 
@@ -300,7 +300,7 @@ Symbols r, c, d are preserved from the source (shifted by one position).
 Positions with • or s are redistributed to satisfy the painting constraints
 ([BMSZb] Definition 2.25).
 
-### 4.2 Descent for ℘ = ∅: `descent(drc, rtype)` — Line 833
+### 4.2 Descent for ℘ = ∅: `descent(drc, rtype)`
 
 **Reference**: [BMSZ] Section 3.3, Definition 3.14.
 
@@ -319,7 +319,7 @@ Condition r₂(Ǒ) > 0 is checked as: DRC has ≥ 2 non-empty columns.
 
 B⁻ has no corrections.
 
-**B⁺ additional correction** (lines 891–904):
+**B⁺ additional correction**:
 
 Reverses the lift algorithm's `tR='r' → nsR='d'` conversion when
 P is "shorter" than Q's second column. Ported from
@@ -405,9 +405,9 @@ P'(c₁(ι_{℘'}), 1) := P(c₂(ι_℘) − 1, 1)
 
 ## 5. MYD Operations
 
-### `_ils_sign(myd)` — Line 1773
+### `_ils_sign(myd)`
 
-**Reference**: [BMSZ] Equation (9.10).
+**Reference**: [BMSZ] Equation (9.11).
 
 Signature (p, n) of MYD = ((p₁,n₁), ..., (pₖ,nₖ)):
 ```
@@ -416,9 +416,9 @@ For each row i (0-based), let (hrl, rrl) = divmod(i+1, 2):
   n += |nᵢ|·(hrl + rrl) + |pᵢ|·hrl
 ```
 
-### `_ils_firstcol_sign(myd)` — Line 1783
+### `_ils_firstcol_sign(myd)`
 
-**Reference**: [BMSZ] Equation (9.12), first column of Lemma 9.2.
+**Reference**: [BMSZ] the swap of the auxiliary signature in §9.5, p. 66.
 
 First-column signature:
 ```
@@ -426,9 +426,9 @@ For i even (0-based):  p += |pᵢ|, n += |nᵢ|
 For i odd:             p += |nᵢ|, n += |pᵢ|
 ```
 
-### `_ils_twist_BD(myd, twist)` — Line 1796
+### `_ils_twist_BD(myd, twist)`
 
-**Reference**: [BMSZ] Equation (9.15), sign twist operation.
+**Reference**: [BMSZ] Equation (9.17), sign twist operation.
 
 Determinant twist with `twist = (tp, tn)` where tp, tn ∈ {1, −1}.
 
@@ -445,9 +445,9 @@ Common cases:
 - `(−1, −1)`: ⊗ det twist (C/M pre-twist when ε_℘ = 1)
 - `(1, 1)`: identity
 
-### `_ils_char_twist_CM(myd, j)` — Line 1821
+### `_ils_char_twist_CM(myd, j)`
 
-**Reference**: [BMSZ] Equation (9.16)–(9.17), involution T.
+**Reference**: [BMSZ] Equation (9.18)–(9.19), involution T.
 
 Character twist T^j: negate entries at positions i where (i+1) ≡ 2 (mod 4),
 but only when j is odd. T² = identity.
@@ -461,12 +461,12 @@ _char_twist_C(myd, ps, ns) = _ils_char_twist_CM(myd, (ps−ns)//2)
 
 ## 6. Theta Lifting of MYD
 
-### `theta_lift_ils(myd, rtype, p, q)` — Line 1837
+### `theta_lift_ils(myd, rtype, p, q)`
 
-**Reference**: [BMSZ] Equations (9.29)–(9.30), Section 9.5.
+**Reference**: [BMSZ] Equations (9.31)–(9.32), Section 9.5.
 
 Theta lift of a single MYD to target type ★ with target signature (p, q).
-Implements ϑ̌ from Equation (9.29) for ★ ∈ {B, D} and (9.30) for ★ ∈ {C, C̃}.
+Implements ϑ̌ from Equation (9.31) for ★ ∈ {B, D} and (9.32) for ★ ∈ {C, C̃}.
 
 In all cases, first compute:
 ```
@@ -517,7 +517,7 @@ The historical standalone implementation uses `(ps−ns−1)//2` in all three br
 
 Same structure as C→D but twist parameter is `(p−q+1)//2` instead of `(p−q)//2`.
 
-### `theta_lift_ls(ls, rtype, p, q)` — Line 1920
+### `theta_lift_ls(ls, rtype, p, q)`
 
 Lifts each MYD in the `FrozenMultiset` independently:
 ```
@@ -527,7 +527,7 @@ for irr_s in ls:
 return FrozenMultiset(result)
 ```
 
-### `twist_ls(ls, twist)` — Line 1941
+### `twist_ls(ls, twist)`
 
 Apply `_ils_twist_BD` to every MYD in the multiset.
 
@@ -535,7 +535,7 @@ Apply `_ils_twist_BD` to every MYD in the multiset.
 
 ## 7. Associated Cycle (LS Computation)
 
-### `compute_AC(drc, wp, rtype, cache=None)` — Line 1978
+### `compute_AC(drc, wp, rtype, cache=None)`
 
 **Reference**: [BMSZ] Equation (3.16), (11.2).
 
@@ -581,7 +581,7 @@ if ε_τ ≠ 0:
     lifted = _ils_twist_BD(lifted, (1, −1))  # post-twist by 1⁺⁻
 ```
 
-### `_descend_wp(wp, rtype)` — Line 1271
+### `_descend_wp(wp, rtype)`
 
 **Reference**: [BMSZ] Equation (3.15); [BMSZb] Section 10.4.
 
@@ -602,7 +602,7 @@ B/D → C/M:  PPidx i maps to PPidx i (no shift)
 
 ## 8. Lifting Tree Visualization
 
-### `gen_lift_tree(dpart, rtype, format, filename)` — Line 2628
+### `gen_lift_tree(dpart, rtype, format, filename)`
 
 Generates two Graphviz graphs:
 1. **LS lift graph** (`{filename}.svg`): nodes grouped by LS value
@@ -725,7 +725,7 @@ the construction of representations in [BMSZ].
 
 ## 9. PBP Bijection
 
-### `build_pbp_bijection(dpart, rtype)` — Line 1288
+### `build_pbp_bijection(dpart, rtype)`
 
 **Reference**: [BMSZb] Propositions 10.2, 10.8, 10.9; Corollary 10.10.
 
@@ -770,34 +770,33 @@ For τ ∈ PBP(Ǒ, ℘):
 
 ## 10. Tail Symbol
 
-### `compute_tail_symbol(drc, rtype, dpart)` — Line 2211
+### `compute_tail_symbol(drc, rtype, dpart)`
 
 **Reference**: [BMSZ] Section 11.2, Equation (11.5); [BMSZb] Section 10.5.
 
 Computes x_τ ∈ {c, d, r, s} for ★ ∈ {B, D}.
 
-The tail τ_t consists of cells in the first column of P (for D) or Q (for B)
-that extend beyond the other diagram's columns.
-
-**For ★ = D**: x_τ is the last entry in fL (P's first column) when the tail
-has length > 1. For length ≤ 1, special handling for r₂ = r₃ case.
-
-**For ★ = B**: x_τ is the last entry in fR (Q's first column) when the tail
-has length > 1. For length ≤ 1, correction based on B⁺/B⁻.
+The historical helper reads the last entry of the longer column whenever
+the tail has length greater than one. This can miss a larger symbol
+introduced by the boundary correction. The [full rule](recursive_counting.md#tail-and-tail-symbol)
+uses the maximum in layer order after adding the B symbol or recoloring
+the D boundary. See `PBP.paperTailSymbol` and `PBP.paperTailSignature`.
 
 ---
 
 ## 11. Recursive Counting
 
-### `countPBP(dpart, rtype)` — Line 2299
+### `countPBP(dpart, rtype)`
 
 **Reference**: [BMSZb] Propositions 10.11–10.12.
 
 Counts #PBP_★(Ǒ, ∅) recursively. Since #PBP is independent of ℘
 (Proposition 10.2), this also gives #PBP for any ℘.
 
-**For D/B types**: returns decomposition (DD, RC, SS) counting PBPs by
-tail symbol: DD = #{x_τ = d}, RC = #{x_τ ∈ {c,r}}, SS = #{x_τ = s}.
+The internal D and B recurrences return (DD, RC, SS), with
+DD = #{x_τ = d}, RC = #{x_τ ∈ {c,r}}, SS = #{x_τ = s}.
+`countPBP` sums the components for D. For B it divides the sum by two,
+giving the count for a single label. Neither recurrence calls the tail helper.
 
 Recursive formula based on whether (2,3) is a primitive pair.
 
@@ -810,7 +809,7 @@ Recursive formula based on whether (2,3) is a primitive pair.
 
 ## 12. Descent Chain
 
-### `descent_chain(drc, rtype, dpart)` — Line 2092
+### `descent_chain(drc, rtype, dpart)`
 
 Computes the full descent chain from τ down to the trivial group.
 Returns list of `(drc, rtype, signature, epsilon, dpart)` tuples.
@@ -819,7 +818,7 @@ Returns list of `(drc, rtype, signature, epsilon, dpart)` tuples.
 For B/M chains, B⁺/B⁻ at O(1) descends one more step to Mp(0),
 ensuring a single connected tree.
 
-### `orbit_descent(dpart, rtype)` — Line 2065
+### `orbit_descent(dpart, rtype)`
 
 **Reference**: [BMSZ] Equation (3.10).
 

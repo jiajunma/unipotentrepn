@@ -66,7 +66,7 @@ $$\tau' = \nabla(\tau) \in \text{PBP}^{\text{ext}}_{\star'}(\check{\mathcal{O}}'
 应用 (11.2) 一次：
 $$\mathcal{L}_\tau = \check{\vartheta}^{s_\tau, \mathcal{O}}_{s_{\tau'}, \mathcal{O}'}(\mathcal{L}_{\tau'}) \otimes (0, \varepsilon_\tau)$$
 
-Base $\mathcal{L}_{\tau'}$ 来自 Case 1。由 (9.29)：theta lift $\check\vartheta$ 先做 $T^\gamma$（char twist），然后 augment by $(p_0, q_0)$；再应用 $\otimes (0, \varepsilon_\tau)$ 做 sign twist。
+Base $\mathcal{L}_{\tau'}$ 来自 Case 1。由 (9.31)：theta lift $\check\vartheta$ 先做 $T^\gamma$（char twist），然后 augment by $(p_0, q_0)$；再应用 $\otimes (0, \varepsilon_\tau)$ 做 sign twist。
 
 **关键**：对于 $\mathbf{r}_1(\mathcal{O}) = 1$，$\mathcal{O}$ 只有一"层"，所以 theta lift 的 augment 参数 $(p_0, q_0)$ 直接等于 $(p_\tau - \text{shift}, q_\tau - \text{shift})$，其中 shift 来自已经计入 base case 的 $(\pm 1, 0)$ 或 $(0, \pm 1)$。
 
@@ -75,7 +75,7 @@ Base $\mathcal{L}_{\tau'}$ 来自 Case 1。由 (9.29)：theta lift $\check\varth
 - Theta lift $C \to D$ augment：$\text{addp} = p_\tau - \text{sign}(\mathcal{L}_{\tau'})_1 - \text{fcSign}(\mathcal{L}_{\tau'})_2$。
 - 当 $\mathcal{L}_{\tau'} = (0,0)$ 时，sign = (0,0), fcSign = (0,0)，故 $\text{addp} = p_\tau$, $\text{addn} = q_\tau$。
 - 故 augment 后 $\mathcal{L} = [(p_\tau, q_\tau)]$。
-- 再做 $\otimes (0, \varepsilon_\tau)$：第一行 length 1（奇），$(p_\tau, q_\tau) \mapsto (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)$（eq 9.15 at index 0）。
+- 再做 $\otimes (0, \varepsilon_\tau)$：第一行 length 1（奇），$(p_\tau, q_\tau) \mapsto (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)$（eq 9.17 at index 0）。
 - 最终 $\mathcal{L}_\tau = (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)_\star$. ✓
 
 对 $\star = B$ 同理，theta lift $M \to B$ 给出类似结构。 $\square$

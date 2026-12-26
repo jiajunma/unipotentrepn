@@ -44,7 +44,7 @@ $$\text{sign}(T^\gamma F) = \text{sign}(F), \quad \text{firstColSign}(T^\gamma F
 $$\text{sign}((n_0, n_0) :: E) = (n_0 + \text{sign}(E)_1, n_0 + \text{sign}(E)_2)$$
 $$\text{firstColSign}((n_0, n_0) :: E) = (n_0 + \text{firstColSign}(E)_2, n_0 + \text{firstColSign}(E)_1)$$
 
-（firstColSign 在 cons 时 swap 后两个 component — 这是 eq (9.12) 的性质。）
+（firstColSign 在 cons 时 swap 后两个 component — 这是 §9.5 第 66 页辅助签名交换两分量 的性质。）
 
 代入：
 - $\text{sign}(\text{inner})_1 = n_0 + \text{sign}(E)_1$
@@ -69,7 +69,7 @@ $$\text{firstColSign}(\mathcal{L}_{\tau''})_1 = \text{firstColSign}(\mathcal{L}_
 
 $$\text{firstColSign}(\mathcal{L}_{\tau''})_1 = \#\{i : \mathcal{P}_{\tau''}(i, 1) \in \{\bullet, s\}, \ i \text{ 奇}\} + \#\{i : \mathcal{P}_{\tau''}(i, 1) \in \{r, c, d\}, \ i \text{ 偶}\}$$
 
-（大意）。这是 firstColSign 定义（eq 9.12）在 PBP 层的 unravel。
+（大意）。这是 firstColSign 定义（§9.5 第 66 页辅助签名交换两分量）在 PBP 层的 unravel。
 
 此处证明要用到 Lemma 11.1(a)（r₁≤1 base case 的 firstColSign 具体值）作为归纳基础。
 
@@ -134,7 +134,7 @@ $$\text{firstColSign}(\mathcal{L}_{\tau''})_1 = \mathbf{c}_2(\mathcal{O}) - 2n_0
 
 我刚才给出的是**证明框架**，不是完整严格证明。未闭合的关键缺口：
 
-1. **Claim B'**（firstColSign 的 PBP 解释）— 需要按 eq (9.12) 展开，对每行根据 parity 组合 |p_i|, |q_i|。具体公式我没完全推。
+1. **Claim B'**（firstColSign 的 PBP 解释）— 需要按 §9.5 第 66 页辅助签名交换两分量 展开，对每行根据 parity 组合 |p_i|, |q_i|。具体公式我没完全推。
 
 2. **invariant $\text{firstColSign}(\mathcal{L}_\sigma)_1 = \mathbf{c}_1(\mathcal{O}_\sigma)$** — 对 base case 需要验证（Lemma 11.1 级别），对归纳步骤需要追 firstColSign 经 thetaLift 的变化律。
 

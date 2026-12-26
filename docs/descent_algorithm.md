@@ -1,6 +1,6 @@
 # Descent Algorithm for Painted Bipartitions
 
-Reference: [BMSZ] arXiv:1712.05552v6, Section 3.3 (Definitions 3.8, 3.14; Lemmas 3.7, 3.10, 3.12).
+Reference: [BMSZ] [JAMS](https://doi.org/10.1090/jams/1082), Section 3.3 (Definitions 3.8, 3.14; Lemmas 3.7, 3.10, 3.12).
 
 ## Setup
 
@@ -131,13 +131,13 @@ All other cells use the naive descent values.
 
 **This correction does NOT apply to B⁻.**
 
-### Lemma 3.12 — correction for γ = D only
+### Lemma 3.12 and the interval used in Definition 3.14
 
 Conditions (ALL must hold):
 1. γ = D
 2. r₂(Ǒ) = r₃(Ǒ) > 0  (orbit rows 2 and 3 are equal and positive)
 3. (P(c₂(ι), 1), P(c₂(ι), 2)) = (r, c)  (specific symbols at bottom of cols 1,2 of P)
-4. P(c₁(ι), 1) ∈ {r, d}  (bottom cell of P's first column is r or d)
+4. P(i, 1) ∈ {r, d} for **every** c₂(ι) ≤ i ≤ c₁(ι).
 
 Correction:
 ```
@@ -148,11 +148,9 @@ overriding whatever the naive descent produced.
 
 All other cells use the naive descent values.
 
-**Important**: The implementation uses the **general algorithm** from [BMSZb] Section 10.4
-instead of Lemma 3.12. The general condition checks P(i,1) ∈ {r,d} for ALL rows
-c₂(ι) ≤ i ≤ c₁(ι), not just the endpoints. The two differ on 197 DRCs (size ≤ 30);
-the general algorithm matches the reference (drclift.py) while Lemma 3.12 does not.
-See `docs/algorithm_spec.md` Section 4.2 for details.
+The interval is the one in [BMSZb] §10.4. In [BMSZ] pp. 19–20 the
+endpoint test gives a collision over (5,1,1,1). The same interval is
+needed in the tail on p. 76. See [the counterexample and proof](../lean/blueprint/src/chapters/tail.tex).
 
 ## Step 4: Complete Descent (Definition 3.14)
 

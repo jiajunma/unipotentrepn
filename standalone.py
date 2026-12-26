@@ -4,7 +4,7 @@ standalone.py — Descent-based computation of painted bipartitions (DRC diagram
 
 Implements the combinatorics of special unipotent representations following:
   [BMSZ]  Barbasch–Ma–Sun–Zhu, "Special unipotent representations of real
-          classical groups: construction and unitarity", arXiv:1712.05552v6
+          classical groups: construction and unitarity", JAMS, DOI 10.1090/jams/1082
   [BMSZb] Barbasch–Ma–Sun–Zhu, "Special unipotent representations of real
           classical groups: counting and reduction", arXiv:2205.05266v4
 
@@ -1453,7 +1453,7 @@ def verify_pbp_bijection(dpart, rtype, legacy_dpart2drc=None):
 
 def myd_sign_twist(E, ep, em, rtype):
     """
-    Sign twist operation (9.15):
+    Sign twist operation (9.17):
     (E ⊗ (ε⁺, ε⁻))(i) = ((-1)^{(i+1)/2·ε⁺ + (i-1)/2·ε⁻} p_i,
                            (-1)^{(i-1)/2·ε⁺ + (i+1)/2·ε⁻} q_i)  if i is odd;
                         = (p_i, q_i)                               if i is even.
@@ -1486,7 +1486,7 @@ def ils_to_myd(ils):
 
 def myd_involution_T(E):
     """
-    Involution T (9.16): for ★ ∈ {C, C̃},
+    Involution T (9.18): for ★ ∈ {C, C̃},
     (TE)(i) = -E(i) if i ≡ 2 (mod 4); E(i) otherwise.
     T² = identity.
     """
@@ -1501,7 +1501,7 @@ def myd_involution_T(E):
 
 def myd_augmentation(Ep, p0, q0):
     """
-    Augmentation operation ⊕(p₀, q₀) (9.18):
+    Augmentation operation ⊕(p₀, q₀) (9.20):
     (E' ⊕ (p₀, q₀))(i) = (p₀, q₀)    if i = 1;
                          = E'(i - 1)   if i > 1.
     Maps MYD_{★'} → MYD_★.
@@ -1514,14 +1514,14 @@ def myd_augmentation(Ep, p0, q0):
 
 def myd_truncation(E, p0, q0):
     """
-    Truncation Λ_{(p₀,q₀)} (9.20):
+    Truncation Λ_{(p₀,q₀)} (9.22):
     (Λ_{(p₀,q₀)} E)(i) = E(1) - (p₀, q₀)   if i = 1;
                         = E(i)               if i > 1.
-    Requires E ⊒ (p₀, q₀) (condition 9.19).
+    Requires E ⊒ (p₀, q₀) (condition 9.21).
     Returns None if the condition is not satisfied.
     """
     p1, q1 = E.get(1, (0, 0))
-    # Check condition (9.19): E ⊒ (p₀, q₀)
+    # Check condition (9.21): E ⊒ (p₀, q₀)
     p_ok = (p1 >= p0 >= 0) or (p1 <= p0 <= 0)
     q_ok = (q1 >= q0 >= 0) or (q1 <= q0 <= 0)
     if not (p_ok and q_ok):
@@ -1545,8 +1545,8 @@ def myd_signature(E):
     """
     Compute the signature Sign(V ∘ E) of a marked Young diagram.
 
-    Uses |p_i|, |q_i| (absolute values) per the map V from equation (9.13)
-    of [BMSZ], composed with the Sign formula (9.10).
+    Uses |p_i|, |q_i| (absolute values) per the map V from equation (9.15)
+    of [BMSZ], composed with the Sign formula (9.11).
 
     Returns (p, q) where:
       (p,q) = Σ_{i∈N+} (i·|p_{2i}| + i·|q_{2i}|, i·|p_{2i}| + i·|q_{2i}|)
@@ -1573,205 +1573,12 @@ def myd_to_tuple(E):
 
 # ============================================================================
 # Phase 12b: Theta lift of marked Young diagrams
-#            (Section 9.5, formulas 9.29 and 9.30 of [BMSZ])
+#            (Section 9.5, formulas 9.31 and 9.32 of [BMSZ])
 # ============================================================================
-
-def _lsign(Oprime):
-    """
-    Compute ˡSign(O') = Σ (p'_{2i}, q'_{2i}) + Σ (q'_{2i-1}, p'_{2i-1}).
-    Reference: page 55 of [BMSZ].
-
-    Oprime here is the signed Young diagram of O' as a dict {i: (p_i, q_i)}.
-    """
-    sp, sq = 0, 0
-    for i, (pi, qi) in Oprime.items():
-        if i % 2 == 0:
-            sp += pi
-            sq += qi
-        else:
-            sp += qi
-            sq += pi
-    return (sp, sq)
-
-
-def _orbit_signed_yd(O_rows, p_total, q_total, rtype):
-    """
-    Compute the signed Young diagram of orbit O with row lengths O_rows
-    and real form signature (p_total, q_total) of type rtype.
-
-    Returns dict {i: (p_i, q_i)} where p_i = number of + rows of length i,
-    q_i = number of - rows of length i.
-
-    Reference: Definition 9.1, equation (9.8)-(9.9) of [BMSZ].
-
-    Parity constraints (Definition 9.1):
-      ★ ∈ {B, D}: p_i = q_i when i is even
-      ★ ∈ {C, C̃}: p_i = q_i when i is odd
-
-    Signature formula (9.9):
-      (p,q) = Σ_{k≥1} (k·p_{2k} + k·q_{2k}, k·p_{2k} + k·q_{2k})
-            + Σ_{k≥1} (k·p_{2k-1} + (k-1)·q_{2k-1}, (k-1)·p_{2k-1} + k·q_{2k-1})
-    """
-    from collections import Counter
-    row_counts = Counter(O_rows)
-    result = {}
-
-    # Determine which levels are "free" (can split) vs "forced" (p=q)
-    if rtype in ('B', 'B+', 'B-', 'D'):
-        # Even levels forced: p_i = q_i = ι(i)/2
-        # Odd levels free: p_i + q_i = ι(i), choose split
-        forced_even = True
-    elif rtype in ('C', 'M'):
-        # Odd levels forced: p_i = q_i = ι(i)/2
-        # Even levels free: p_i + q_i = ι(i), choose split
-        forced_even = False
-    else:
-        forced_even = True
-
-    # First pass: set forced levels
-    forced_p, forced_q = 0, 0
-    free_levels = []
-    for length, count in sorted(row_counts.items()):
-        is_even = (length % 2 == 0)
-        if (forced_even and is_even) or (not forced_even and not is_even):
-            # Forced: p_i = q_i = count/2
-            half = count // 2
-            result[length] = (half, half)
-            # Contribution to signature
-            k = length // 2 if is_even else (length + 1) // 2
-            if is_even:
-                forced_p += k * count
-                forced_q += k * count
-            else:
-                forced_p += k * half + (k - 1) * half
-                forced_q += (k - 1) * half + k * half
-        else:
-            # Free: need to determine split
-            free_levels.append((length, count))
-
-    # Remaining signature to distribute among free levels
-    rem_p = p_total - forced_p
-    rem_q = q_total - forced_q
-
-    # For free levels, each unit of p_i contributes differently than q_i.
-    # At odd level i=2k-1: p_i contributes (k, k-1), q_i contributes (k-1, k)
-    # At even level i=2k: p_i contributes (k, k), q_i contributes (k, k)
-    # So for free odd levels (B/D): p_i → (k, k-1), q_i → (k-1, k)
-    # For free even levels (C/M): p_i → (k, k), q_i → (k, k) — no difference!
-
-    if forced_even:
-        # Free levels are odd: i=2k-1
-        # p-q = Σ (p_i - q_i) for free levels
-        target_diff = rem_p - rem_q
-
-        # Assignment: process levels from SMALLEST to LARGEST
-        # This matches the sl₂ decomposition structure where
-        # smaller representations are assigned first.
-        for length, count in sorted(free_levels):
-            k = (length + 1) // 2
-            diff_i = max(-count, min(count, target_diff))
-            if (diff_i + count) % 2 != 0:
-                diff_i += 1 if diff_i < count else -1
-            p_i = (count + diff_i) // 2
-            q_i = count - p_i
-            result[length] = (p_i, q_i)
-            target_diff -= diff_i
-    else:
-        # Free levels are even: i=2k
-        # At even i=2k: both p_i and q_i contribute (k,k) — same!
-        # So the split doesn't affect the signature.
-        # Just split evenly or use any valid split.
-        for length, count in free_levels:
-            # Any split works since contribution is symmetric
-            result[length] = (count, 0)  # arbitrary
-
-    # Clean up zeros
-    result = {i: (p, q) for i, (p, q) in result.items() if p != 0 or q != 0}
-    return result
-
-
-def _compute_sig_from_syd(syd):
-    """
-    Compute signature (p, q) from a signed Young diagram.
-    Formula (9.9)/(9.10) of [BMSZ].
-    """
-    sp, sq = 0, 0
-    for idx, (pi, qi) in syd.items():
-        if idx % 2 == 0:
-            i = idx // 2
-            sp += i * pi + i * qi
-            sq += i * pi + i * qi
-        else:
-            i = (idx + 1) // 2
-            sp += i * pi + (i - 1) * qi
-            sq += (i - 1) * pi + i * qi
-    return (sp, sq)
-
-
-def _compute_descended_syd(O_syd, p_source, q_source):
-    """
-    Compute O' = ∇^s_{s'}(O) via Lemma 9.2 of [BMSZ].
-
-    O' is the geometric descent of the SYD O.
-    O'(1) = O(2) + (p₀, q₀) where (p₀,q₀) = (p',q') - Sign(∇_naive(O))
-    O'(i) = O(i+1) for i ≥ 2.
-
-    Args:
-        O_syd: the signed Young diagram O as dict {i: (p_i, q_i)}
-        p_source, q_source: (p', q') source signature
-
-    Returns the descended SYD O' as dict.
-    """
-    # ∇_naive(O)(i) = O(i+1)
-    nabla = {}
-    for i, (pi, qi) in O_syd.items():
-        if i >= 2:
-            nabla[i - 1] = (pi, qi)
-
-    # Sign(∇_naive(O))
-    sign_nabla = _compute_sig_from_syd(nabla)
-
-    # (p₀, q₀) from equation (9.12)
-    p0_912 = p_source - sign_nabla[0]
-    q0_912 = q_source - sign_nabla[1]
-
-    # O'(1) = O(2) + (p₀, q₀)
-    o2 = O_syd.get(2, (0, 0))
-    Oprime = dict(nabla)  # copy ∇_naive(O) for i ≥ 1
-    Oprime[1] = (o2[0] + p0_912, o2[1] + q0_912)
-
-    return _myd_clean(Oprime)
-
-
-def _compute_lsign_from_orbit(O_rows, p_target, q_target, target_rtype,
-                               p_source, q_source):
-    """
-    Compute ˡSign(O') for use in formula (9.29)/(9.30) of [BMSZ].
-
-    O is the BV dual orbit with row lengths O_rows and TARGET signature (p,q).
-    O' = ∇(O) is the descended SYD, computed via Lemma 9.2.
-
-    Args:
-        O_rows: row lengths of the orbit O (BV dual of Ǒ)
-        p_target, q_target: target signature (p, q) of the current step
-        target_rtype: type ★ of the current step
-        p_source, q_source: source signature (p', q')
-
-    Returns (ˡSign_p, ˡSign_q).
-    """
-    # 1. Build SYD O from orbit and target signature
-    O_syd = _orbit_signed_yd(O_rows, p_target, q_target, target_rtype)
-
-    # 2. Compute descended SYD O' via Lemma 9.2
-    Oprime = _compute_descended_syd(O_syd, p_source, q_source)
-
-    # 3. Compute ˡSign(O')
-    return _lsign(Oprime)
-
 
 def _ils_sign(irr_s):
     """Compute signature (p, n) of an ILS tuple.
-    Reference: [BMSZ] Section 9.3, LS._sign_ILS in LS.py."""
+    Reference: [BMSZ] (9.11) and (9.15)."""
     p, n = 0, 0
     for i, (pp, nn) in enumerate(irr_s):
         dii, rii = divmod(i + 1, 2)
@@ -1782,7 +1589,7 @@ def _ils_sign(irr_s):
 
 def _ils_firstcol_sign(irr_s):
     """Compute first-column signature of an ILS.
-    Reference: [BMSZ] Section 9.3, LS._sign_ILS_firstcol in LS.py."""
+    Reference: [BMSZ] Section 9.5, p. 66, auxiliary signature with coordinates swapped."""
     p, n = 0, 0
     for i, (pp, nn) in enumerate(irr_s):
         if i % 2 == 0:
@@ -1840,7 +1647,8 @@ def theta_lift_ils(irr_s, rtype, p, q):
     """
     Theta lift a single ILS to target type ★ with signature (p, q).
 
-    Reference: [BMSZ] Section 11.1-11.3.
+    Reference: [BMSZ] published (9.31)–(9.32), including the historical B → M sign.
+    For the corrected marking see ILS.thetaLift_BM in lean/CombUnipotent/MYD.lean.
     Ported from LS.py: lift_irr_D_C, lift_irr_C_D, lift_irr_B_M, lift_irr_M_B.
 
     Lift directions:
@@ -1950,7 +1758,7 @@ def twist_ls(ls, twist):
 
 # ============================================================================
 # Phase 12c: Associated cycle AC(τ) via iterated descent
-#            (Equation 4.17 of [BMSZ])
+#            (Equation 11.2 of [BMSZ])
 # ============================================================================
 
 def bv_dual(dpart, rtype):
@@ -1978,7 +1786,7 @@ def compute_AC(drc, wp, rtype, cache=None):
     """
     Compute the associated cycle AC(τ̂) for extended PBP τ̂ = (τ, ℘, ★).
 
-    Reference: [BMSZ] Equation (3.16), Section 11.2.
+    Reference: [BMSZ] Equations (3.16) and (11.2).
     - Base case (|τ| = 0): trivial/det/genuine ILS
     - ★ ∈ {B,D}: AC(τ̂) = ϑ̂(AC(∇τ̂)) ⊗ (0, ε_τ)     (Eq. 3.16 case 1)
     - ★ ∈ {C,M}: AC(τ̂) = ϑ̂(AC(∇τ̂) ⊗ (ε_℘, ε_℘))  (Eq. 3.16 case 2)
@@ -2164,54 +1972,9 @@ def print_descent_chain(drc, rtype, dpart=None):
 
 
 # ============================================================================
-# ============================================================================
 # Phase 12e: Tail of a painted bipartition (for ★ ∈ {B, D})
 #            ([BMSZb] Section 10.5, equation 10.7)
 # ============================================================================
-
-def compute_tail_signature(drc, rtype):
-    """
-    Compute the tail signature (p_τt, q_τt) for ★ ∈ {B, D}.
-
-    The tail τ_t consists of the cells in the "extra" columns of the
-    longer diagram beyond the shorter diagram.
-
-    For B type: tail = cells in Q's first column beyond P's first column.
-    For D type: tail = cells in P's first column beyond Q's first column.
-
-    The tail signature sums per-cell contributions to (p, q):
-      '*': (1, 1), 'r': (2, 0), 's': (0, 2), 'c': (1, 1), 'd': (1, 1)
-
-    Reference: [BMSZ] Lemma 11.3, equation (11.10).
-    """
-    drcL, drcR = drc
-    c1_iota = len(getz(drcL, 0, ''))
-    c1_j = len(getz(drcR, 0, ''))
-
-    # Per-cell contribution to (p, q)
-    _CELL_CONTRIB = {'*': (1, 1), 'r': (2, 0), 's': (0, 2), 'c': (1, 1), 'd': (1, 1)}
-
-    p_tail, q_tail = 0, 0
-
-    if rtype in ('B', 'B+', 'B-'):
-        # Tail is in Q (right diagram), rows c₁(ι) to c₁(j)-1 (0-indexed)
-        first_col_Q = getz(drcR, 0, '')
-        for row in range(c1_iota, c1_j):
-            sym = first_col_Q[row] if row < len(first_col_Q) else '*'
-            dp, dq = _CELL_CONTRIB.get(sym, (1, 1))
-            p_tail += dp
-            q_tail += dq
-    elif rtype == 'D':
-        # Tail is in P (left diagram), rows c₁(j) to c₁(ι)-1 (0-indexed)
-        first_col_P = getz(drcL, 0, '')
-        for row in range(c1_j, c1_iota):
-            sym = first_col_P[row] if row < len(first_col_P) else '*'
-            dp, dq = _CELL_CONTRIB.get(sym, (1, 1))
-            p_tail += dp
-            q_tail += dq
-
-    return (p_tail, q_tail)
-
 
 def compute_tail_symbol(drc, rtype, dpart=None):
     """
@@ -2496,17 +2259,6 @@ def _countPBP_M(dpart):
 
 RTYPE_GP = {'C': 'Sp(%d)', 'D': 'SO(%d,%d)', 'M': 'Mp(%d)',
             'B': 'O(%d,%d)', 'B+': 'O(%d,%d)', 'B-': 'O(%d,%d)'}
-
-
-def _format_myd(myd):
-    """Format a marked Young diagram as a compact string."""
-    if not myd:
-        return '(trivial)'
-    entries = sorted(myd.items())
-    parts = []
-    for i, (p, q) in entries:
-        parts.append(f'{i}:({p},{q})')
-    return ' '.join(parts)
 
 
 # Display symbols for LS/MYD visualization:

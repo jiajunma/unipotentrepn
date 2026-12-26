@@ -62,7 +62,7 @@ $T(\mathcal{L}_{\tau_1}^- \circledast (0, 0))$: augment 把 $(0, 0)$ 加在 MYD 
 
 Augmenting $(0, 0)$ 在 MYD 前面：新 MYD 的 first entry = $(0, 0)$，原 first entry 变成 second entry。
 
-$T$ 是 char twist — 在偶 / 奇位置按 mod 4 规则 flipping signs (eq 9.16)。对 first entry $(0, 0)$ 不 flipping（都是 0）。对原 first entry $(p_t, q_t - 1)$（现位于 index 1）：$T^\gamma$ 在 $(i+1) \equiv 2 \pmod 4$ 时 negate。index = 1 意味 $(i+1) = 2 \equiv 2$，故 negate: $(p_t, q_t - 1) \mapsto (-p_t, -(q_t - 1))$。
+$T$ 是 char twist — 在偶 / 奇位置按 mod 4 规则 flipping signs (eq 9.18)。对 first entry $(0, 0)$ 不 flipping（都是 0）。对原 first entry $(p_t, q_t - 1)$（现位于 index 1）：$T^\gamma$ 在 $(i+1) \equiv 2 \pmod 4$ 时 negate。index = 1 意味 $(i+1) = 2 \equiv 2$，故 negate: $(p_t, q_t - 1) \mapsto (-p_t, -(q_t - 1))$。
 
 所以 $T(\mathcal{L}_{\tau_1}^- \circledast (0, 0))$ 第二 entry = $(-p_t, -(q_t - 1))$.
 

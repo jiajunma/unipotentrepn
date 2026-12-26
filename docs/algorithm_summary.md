@@ -1,7 +1,7 @@
 # Algorithm Summary for `standalone.py`
 
 This document summarizes the complete computational pipeline implemented in
-`standalone.py`, following [BMSZ] (arXiv:1712.05552v6) and [BMSZb] (arXiv:2205.05266v4).
+`standalone.py`, following [BMSZ] ([JAMS](https://doi.org/10.1090/jams/1082)) and [BMSZb] (arXiv:2205.05266v4).
 
 ## Input
 
@@ -206,14 +206,14 @@ where extra =
 The multiset = { P(j,1) | c₁(j)+2 ≤ j ≤ c₁(ι) } ∪ {extra}
 
 where extra =
-- {d}             if |Ǒ| = 0
+- {d}             as the counting convention at empty D (no JAMS tail)
 - {c}             if r₂ = r₃ > 0, P(i,1) ∈ {r,d} for c₂(ι) ≤ i ≤ c₁(ι), and
                    (P(c₁(j)+1,1), P(c₁(j)+1,2)) = (r,c)
 - {P(c₁(j)+1,1)}  otherwise
 
 ### Tail symbol x_τ
 
-For ★ ∈ {B, D}:  x_τ := P_{τ_t}(k, 1), the symbol in the LAST box of the tail.
+For ★ ∈ {B, D}:  x_τ := P_{τ_t}(k, 1), the maximum in layer order after sorting the tail.
 
 x_τ ∈ {c, d, r, s} determines the "type" of the tail, used in:
 - Recursive counting (Proposition 10.11): f = f^{d} + f^{c,r} + f^{s}
@@ -301,7 +301,7 @@ signature, analogous to the DRC per-cell formula. The sign (±) encodes
 trivial vs non-trivial local system; the absolute value determines the
 signature contribution.
 
-Formally, via map V (equation 9.13): V(a,b) = (|a|, |b|), then formula (9.10):
+Formally, via map V (equation 9.15): V(a,b) = (|a|, |b|), then formula (9.11):
 ```
 Sign(E) = Σ_{k≥1} (k·|p_{2k}| + k·|q_{2k}|,  k·|p_{2k}| + k·|q_{2k}|)
         + Σ_{k≥1} (k·|p_{2k-1}| + (k-1)·|q_{2k-1}|,  (k-1)·|p_{2k-1}| + k·|q_{2k-1}|)
@@ -311,52 +311,45 @@ Sign(E) = Σ_{k≥1} (k·|p_{2k}| + k·|q_{2k}|,  k·|p_{2k}| + k·|q_{2k}|)
 
 ### Four operations on MYD (Section 9.4)
 
-1. **Sign twist** ⊗(ε⁺, ε⁻) (9.15): for ★ ∈ {B, D}, flips signs at odd levels
-2. **Involution T** (9.16): for ★ ∈ {C, C̃}, negates at i ≡ 2 (mod 4)
-3. **Augmentation** ⊕(p₀, q₀) (9.18): insert new entry at level 1, shift others
-4. **Truncation** Λ_{(p₀,q₀)} (9.20): subtract (p₀,q₀) from level 1 entry.
-   Requires condition (9.19): E ⊒ (p₀, q₀).
+1. **Sign twist** ⊗(ε⁺, ε⁻) (9.17): for ★ ∈ {B, D}, flips signs at odd levels
+2. **Involution T** (9.18): for ★ ∈ {C, C̃}, negates at i ≡ 2 (mod 4)
+3. **Augmentation** ⊕(p₀, q₀) (9.20): insert new entry at level 1, shift others
+4. **Truncation** Λ_{(p₀,q₀)} (9.22): subtract (p₀,q₀) from level 1 entry.
+   Requires condition (9.21): E ⊒ (p₀, q₀).
 
 ### Theta lift of MYD (Section 9.5)
 
-**For ★ ∈ {B, D}** — formula (9.29):
+**For ★ ∈ {B, D}** — formula (9.31):
 ```
 ϑ̂(E') = (T^{t_exp}(Λ_{(δ/2, δ/2)}(E'))) ⊕ (p₀, q₀)
 ```
 where:
-- δ = |s'| - |∇_naive(O)| (from Lemma 4.4, using SYD shift (9.11))
+- δ = |s'| - |∇_naive(O)| (from Lemma 4.4, using SYD shift (9.13))
 - (p₀, q₀) = (p,q) - (p',q') - ˡSign(O') + (δ/2, δ/2)
 - t_exp = (p-q+1)/2 for B, (p-q)/2 for D
 - ˡSign(O') computed from descended SYD via Lemma 9.2
 
-**For ★ ∈ {C, C̃}** — formula (9.30):
+**For ★ ∈ {C, C̃}** — formula (9.32):
 ```
 ϑ̂(E') = T^{t_exp}(Σ_{j=0}^{δ} Λ_{(j, δ-j)}(E') ⊕ (n₀, n₀))
 ```
 where:
 - n₀ = (c₁(O) - c₂(O))/2
 - t_exp = (p'-q')/2 for C, (p'-q'+1)/2 for C̃ under the [corrected marking](../papers/BMSZ_combinatorial_corrections.md)
-- Sum only over j where truncation condition (9.19) is satisfied
+- Sum only over j where truncation condition (9.21) is satisfied
 
-### Signed Young Diagram (SYD) computation
+### Recovering the auxiliary signature
 
-**Function**: `_orbit_signed_yd(O_rows, p, q, ★)`
+The lift reads the source diagram directly. At length i, write
+(p′ᵢ,q′ᵢ) for the absolute values of its marks. The sum of (p′ᵢ,q′ᵢ)
+at even lengths and (q′ᵢ,p′ᵢ) at odd lengths is ˡSign(O′) on p. 66.
+It equals the coordinate swap of `ILS.firstColSign`. The partition and
+total signature alone need not determine those marks.
 
-For orbit O with row lengths and signature (p,q):
-- Even levels (B/D) or odd levels (C/M): forced p_i = q_i
-- Free levels: assign (p_i, q_i) with p_i+q_i = ι(i) to match Σ(p_i-q_i) = p-q
-- Process free levels smallest-to-largest
-
-### ˡSign computation
-
-**Function**: `_compute_lsign_from_orbit(...)`
-
-1. Build SYD O from orbit row lengths and target (p,q)
-2. Compute descended SYD O' via Lemma 9.2:
-   - ∇_naive(O)(i) = O(i+1) — shift index
-   - (p₀^{9.12}, q₀^{9.12}) = (p', q') - Sign(∇_naive(O))
-   - O'(1) = O(2) + (p₀^{9.12}, q₀^{9.12}), O'(i) = O(i+1) for i ≥ 2
-3. ˡSign(O') = Σ_{even i} (p'_i, q'_i) + Σ_{odd i} (q'_i, p'_i)
+For reproducibility, `standalone.py` retains the printed B → M exponent
+(p′−q′−1)/2. The [Lean lift](../lean/CombUnipotent/MYD.lean)
+uses (p′−q′+1)/2 throughout. The [comparison theorem](../lean/CombUnipotent/MYD/StandaloneLift.lean)
+applies to the complete recursion.
 
 ### Recursive AC computation (equation 11.2)
 

@@ -285,7 +285,8 @@ Jordan 列长和 (9.9) 的总签名。[Witt 分解下的诱导](../lean/CombUnip
 恰为相同标签下提升结果非空的扩展输入数。
 
 原实现 theta_lift_ils 的 B 到 M 三处分支使用旧指数，原 compute_tail_signature
-只算列高差的原始权和。后者不参与 countPBP 和 compute_AC 的递归。
+只算列高差的原始权和。后者没有参与 countPBP 和 compute_AC 的递归，现已删除。
+完整的尾部签名和末格用 [PBP.paperTailSignature 和 PBP.paperTailSymbol](../lean/blueprint/src/chapters/tail.tex)。
 [新旧标记对照](../lean/CombUnipotent/MYD/StandaloneLift.lean) 覆盖实际下降链和分裂项，
 [整系数循环群的同构](../lean/CombUnipotent/MYD/CycleTransport.lean) 说明系数和循环相等性保留。
 compute_AC 使用特殊形状上的涂色，选择集另行下降。Counting 中按不同选择换形的

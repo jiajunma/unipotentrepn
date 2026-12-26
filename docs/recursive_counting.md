@@ -24,63 +24,25 @@ Total: `f = f^{d} + f^{c,r} + f^{s}`.
 
 ## Tail and Tail Symbol
 
-Reference: [BMSZb] Section 10.5.
+For the special shape in JAMS §11.2 let a = c₁(ι), b = c₁(j), m = c₂(ι).
+Rows and columns below start at one. Exclude empty type D.
 
-### Definition of the tail τ_t
+* For B take Q(i,1) with a < i ≤ b. Include one more symbol,
+  Q(a,1), unless a = 0 or Q(a,1) is • or s. In those cases include
+  c for B⁺ and s for B⁻.
+* For D take P(i,1) with b < i ≤ a. Replace the first symbol by c
+  when m = b+1, P(m,2) = c and every P(i,1) for m ≤ i ≤ a is r or d.
 
-Given a PBP τ = (P, Q) for ★ ∈ {B, D}:
+Order the resulting multiset by s < r < c < d. Its maximum is x_τ.
+The signature is the sum of (0,2) for s, (2,0) for r and (1,1) for
+each c or d. In particular q_t = 0 precisely when **every** symbol is r
+(JAMS Lemma 11.3, p. 77).
 
-- **★ = B**: c₁(ι) ≤ c₁(j). The tail τ_t consists of cells in Q's first column
-  from row c₁(ι)+1 to row c₁(j). That is, the cells in Q beyond the length of P's
-  first column.
-
-- **★ = D**: c₁(ι) ≥ c₁(j). The tail τ_t consists of cells in P's first column
-  from row c₁(j)+1 to row c₁(ι). That is, the cells in P beyond the length of Q's
-  first column.
-
-Here c₁(ι) = len(P[0]) and c₁(j) = len(Q[0]) are the lengths of the first columns.
-
-### Tail signature (p_{τ_t}, q_{τ_t})
-
-The tail signature sums per-cell contributions over all cells in τ_t:
-
-```
-Cell symbol → (Δp, Δq):
-  •  → (1, 1)
-  r  → (2, 0)
-  s  → (0, 2)
-  c  → (1, 1)
-  d  → (1, 1)
-```
-
-Reference: [BMSZ] Lemma 11.3, equation (11.10).
-
-In code: `compute_tail_signature(drc, rtype)` in `standalone.py`.
-
-### Tail symbol x_τ
-
-The tail symbol x_τ := P_{τ_t}(k, 1) is the symbol in the **last box** of the tail τ_t.
-x_τ ∈ {c, d, r, s}.
-
-#### ★ = B (types B, B+, B-)
-
-Let q_{c₁(ι)} = Q(c₁(ι), 1) be the symbol at position c₁(ι) in Q's first column.
-
-- If c₁(ι) = 0 or q_{c₁(ι)} ∈ {•, s}:
-  - B+ → x_τ = c
-  - B- → x_τ = s
-- Otherwise: x_τ = q_{c₁(ι)}
-
-#### ★ = D
-
-- If c₁(ι) = c₁(j) = 0 (empty orbit): x_τ = d
-- Otherwise let p_{c₁(j)+1} = P(c₁(j)+1, 1) be the symbol at position c₁(j)+1 in P's first column.
-- **Special case** (scattered tail, r₂ = r₃ > 0):
-  If the last symbol in P's first column is r or d, and (P(c₁(j)+1, 1), P(c₁(j)+1, 2)) = (r, c),
-  then x_τ = c.
-- **General case**: x_τ = p_{c₁(j)+1}
-
-In code: `compute_tail_symbol(drc, rtype, dpart)` in `standalone.py`.
+The [Lean proof](../lean/blueprint/src/chapters/tail.tex) covers the
+extra symbol and the boundary recoloring. The old helper for the raw
+column excess has been removed. The historical last-cell diagnostic
+remains available for comparison. Neither helper enters the recurrence.
+For the change of shape with a selected (2,3) see [the correction](../papers/BMSZ_combinatorial_corrections.md).
 
 ## Lusztig left cells and the bipartitions (ι_℘, j_℘)
 

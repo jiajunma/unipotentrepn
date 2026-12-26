@@ -43,7 +43,7 @@ $$\mathcal{L}_\tau = \check\vartheta(\mathcal{L}_{\tau'})$$
 
 没有 $\alpha$ 预扭曲（C*/D* 没有 $\alpha$），也没有 $\varepsilon_\tau$ 后扭曲。
 
-Theta lift （eq 9.29 for B/D, eq 9.30 for C/C̃；对 C*/D* 用 similar formulas）augment by $(p_0, q_0)$。对 $\mathbf{r}_1 = 1$，$(p_0, q_0) = (p_\tau, q_\tau)$ 直接成立（类比 11.1 的推理）。
+Theta lift （eq 9.31 for B/D, eq 9.32 for C/C̃；对 C*/D* 用 similar formulas）augment by $(p_0, q_0)$。对 $\mathbf{r}_1 = 1$，$(p_0, q_0) = (p_\tau, q_\tau)$ 直接成立（类比 11.1 的推理）。
 
 所以 $\mathcal{L}_\tau = [(p_\tau, q_\tau)] = (p_\tau, q_\tau)_\star$. ✓
 
