@@ -24,6 +24,7 @@
 | Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
 | Counting §6.1，页 40–42 | (6.4)–(6.7) 的取向和 (6.13) 的直和 | 在 (6.4) 前把顶次配对写成 $\det[\langle u_i,v_{m+1-j}\rangle]$，$m=\dim V$。原式在 $m=2n$、$n$ 奇数时给 (6.7) 的取向自配对 $-1$ |
 | Counting §8.2，页 54 | 命题 8.1、8.2 的求和指标 | 在 $(c,d)$ 的取值范围中加 $n_b-c-d\le 2t$ |
+| Counting §8.3，页 55 | (8.4)、(8.8)、(8.10)、(8.16) 的 I、II 编号 | $t=2r>0$ 时，把 $(\sigma,\sigma)_{\rm I}$ 定义为限制到 $W'_t$ 后在 $H_r$ 上含 $\eta$ 的分量。$t=0$ 只取平凡表示 |
 | Counting 定义 8.5，页 57–58 | (8.6)、(8.7) 和两侧允许的颜色 | 补上定义 2.24(1) 的条件，即两图的圆点格集合相同 |
 | Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | $\widetilde\tau_b$ 的标记从 $(\mathcal O'_b,\mathcal O'_b)$ 改为 $(\tau_{L,b},\tau_{R,b})$ |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
@@ -117,6 +118,16 @@ quasi-distinguished，因而不出现正的 $r_2=r_3$。
 加上 $n_b-c-d\le 2t$ 恰好保证两个指数非负。逆向由
 $t=t_1+t_2$ 和 $a=c+d+a_g$ 恢复原参数，见
 [CartanB.lean](../lean/CombUnipotent/CountingProof/CartanB.lean)。
+
+**相等双分拆的两个分量。** 若 $|\sigma|=r>0$，则 $\sigma$ 标记的是
+$S_r$ 的表示，不能作为页 55 印刷式中 $S_{2r}$ 的输入。
+固定其不变对称型，在双分拆模型中交换两半并取转置。
+由 (8.2) 的成对变号可知，$\eta$ 型向量只在每对各取一个坐标时非零。
+在标准坐标处取值将此空间等同于 $\operatorname{End}_{S_r}(\sigma)$，
+故为一维，交换对合在其上为正。单次变号互换两个分量。
+[WeylComponents.lean](../lean/CombUnipotent/CountingProof/WeylComponents.lean)
+证明二者不可约，[WeylDiagonal.lean](../lean/CombUnipotent/CountingProof/WeylDiagonal.lean)
+证明在 $\operatorname{Ind}_{H_r}^{W'_{2r}}\eta$ 中的重数依次为 1 和 0。
 
 **坏奇偶部分。** 对 $B$ 型 $(1,1)$，左图只有一格，右图为空。
 仅按定义 8.5 的三个条件，左格可填 $\bullet,c,d$，共三种。
