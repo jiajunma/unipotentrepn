@@ -450,3 +450,4 @@ import CombUnipotent.Specht.Stages
 import CombUnipotent.Specht.StageSame
 import CombUnipotent.Specht.StageAcross
 import CombUnipotent.Specht.StageMultiplicity
+import CombUnipotent.Specht.PathAssembly
