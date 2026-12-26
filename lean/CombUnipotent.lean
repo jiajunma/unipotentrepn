@@ -487,3 +487,5 @@ import CombUnipotent.Cell.Supports
 import CombUnipotent.Cell.Parameters
 import CombUnipotent.Cell.Quotient
 import CombUnipotent.Cell.Windows
+import CombUnipotent.Cell.ShapeRows
+import CombUnipotent.Cell.Runners
