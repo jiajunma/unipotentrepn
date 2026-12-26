@@ -24,10 +24,11 @@
 | Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
 | Counting §6.1，页 40–42 | (6.4)–(6.7) 的取向和 (6.13) 的直和 | 在 (6.4) 前把顶次配对写成 $\det[\langle u_i,v_{m+1-j}\rangle]$，$m=\dim V$。原式在 $m=2n$、$n$ 奇数时给 (6.7) 的取向自配对 $-1$ |
 | Counting §6.2，页 43–44 | (6.14)–(6.18) 及所有计数 | (6.15) 后 $A^{\mathbb R}$ 的坏行沿用原秩的奇偶性。两张格陪集表的首项都加上 $n$ 奇的 $\widetilde A$ |
+| Counting 命题 8.2，页 53 | $D$ 型整项在最后限制到 $W'_{n_g}$ | 把 $W'_c$ 改为 $W_c$ |
 | Counting §8.2，页 54 | 命题 8.1、8.2 的求和指标 | 在 $(c,d)$ 的取值范围中加 $n_b-c-d\le 2t$ |
 | Counting §§8.1–8.4 | (6.5)、(6.7)、(8.2)、(8.4)、(8.8) 和 (8.10) | 命题 8.1、8.2 及 (8.16) 中直接诱导到 $W'$ 时，将 $H_t$ 的嵌入用 $(1,-1)^t$ 共轭。$|\sigma|=t>0$ 时，以该嵌入下含 $\eta$ 的分量定义 I。零秩取平凡表示。(8.5) 选非负坐标，只在对角时使用 |
 | Counting 定义 8.5，页 57–58 | (8.6)、(8.7) 和两侧允许的颜色 | 补上定义 2.24(1) 的条件，即两图的圆点格集合相同 |
-| Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | $\widetilde\tau_b$ 的标记从 $(\mathcal O'_b,\mathcal O'_b)$ 改为 $(\tau_{L,b},\tau_{R,b})$ |
+| Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | 取 $\widetilde\tau_b=(\tau_{L,b},\tau_{R,b})$。按命题 8.1 取 $C_b=\operatorname{Ind}_{H_{n_b/2}}^{W'_{n_b}}\eta$，删去其后的限制 |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
 
@@ -127,6 +128,16 @@ $\Lambda_g$ 取半整。此时 $n_g$ 偶，$n_b$ 奇，(6.17) 已排除这一支
 $t=t_1+t_2$ 和 $a=c+d+a_g$ 恢复原参数，见
 [CartanB.lean](../lean/CombUnipotent/CountingProof/CartanB.lean)。
 
+**页 53 的撇号。** 对 $\mathrm{SO}(n,n)$，$n>0$，取对偶零轨道 $(1^{2n})$。
+(8.9) 给出单行和空图，对应平凡表示。命题 8.2 中 $r=s$。
+由 Frobenius 互反，限制到 $W'_n$ 后平凡表示的重数是限制前平凡字符与
+变号字符重数之和。前者要求 $t=0$ 且 $r=s\le1$，一共
+$(n+1)+(n-1)=2n$ 项。后者在原文的 $t=r=s=d=0,c=n$ 那一项又出现一次。
+把 $W'_c$ 改为 $W_c$ 即去掉多出的一次，此时 $c,d$ 两个颜色块都允许独立变号。
+见 [OrthogonalTerm.lean](../lean/CombUnipotent/Specht/OrthogonalTerm.lean)
+和 [OrthogonalSplit.lean](../lean/CombUnipotent/Specht/OrthogonalSplit.lean)。
+例如 $D_4$ 原式给 9，修正后给 8，与涂色程序的 8 一致。
+
 **相等双分拆的两个分量。** 若 $|\sigma|=r>0$，则 $\sigma$ 标记的是
 $S_r$ 的表示，不能作为页 55 印刷式中 $S_{2r}$ 的输入。
 固定其不变对称型，在双分拆模型中交换两半并取转置。
@@ -172,6 +183,11 @@ $\lfloor v/2\rfloor$。这同时给出引理 9.2 的逆映射，见
 按 (8.6)、(8.7) 各列高度减半后，两个分图相等，总格数恰为 $n_b$。
 例如 $(3,2,2,1)$ 有 $n_b=2$，两张图各一格。
 见 [WeylRanks.lean](../lean/CombUnipotent/CountingProof/WeylRanks.lean)。
+
+同页定义 $C_b$ 时须直接诱导到 $W'_{n_b}$。若先诱导到 $W_{n_b}$ 再限制，
+则因 $H_{n_b/2}\subset W'_{n_b}$，变号字符在诱导子群上恒为 1。
+当 $n_b>0$ 时，对角表示的整个限制给出的重数就从 1 变成了 2。
+见 [EvenInduction.lean](../lean/CombUnipotent/Specht/EvenInduction.lean)。
 
 **好奇偶部分。**
 
