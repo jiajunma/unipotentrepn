@@ -416,3 +416,4 @@ import CombUnipotent.Specht.CoindCosets
 import CombUnipotent.Specht.BiCharacter
 import CombUnipotent.Specht.BiSupport
 import CombUnipotent.Specht.BiPair
+import CombUnipotent.Specht.BiSimple
