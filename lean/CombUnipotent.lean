@@ -458,3 +458,4 @@ import CombUnipotent.Specht.TwoCosets
 import CombUnipotent.Specht.OddTrace
 import CombUnipotent.Specht.InduceLabels
 import CombUnipotent.Specht.JointParity
+import CombUnipotent.Specht.JointTrace
