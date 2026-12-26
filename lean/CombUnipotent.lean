@@ -439,3 +439,5 @@ import CombUnipotent.Specht.PermFactors
 import CombUnipotent.Specht.StripAverage
 import CombUnipotent.Specht.ExtraColors
 import CombUnipotent.Specht.ExtraTerm
+import CombUnipotent.Specht.ExtraAverage
+import CombUnipotent.Specht.ExtraStrip
