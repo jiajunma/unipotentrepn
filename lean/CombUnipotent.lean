@@ -437,3 +437,5 @@ import CombUnipotent.Specht.EtaExhaustion
 import CombUnipotent.Specht.EtaSigned
 import CombUnipotent.Specht.PermFactors
 import CombUnipotent.Specht.StripAverage
+import CombUnipotent.Specht.ExtraColors
+import CombUnipotent.Specht.ExtraTerm
