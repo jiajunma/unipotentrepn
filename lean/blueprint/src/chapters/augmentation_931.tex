@@ -1,0 +1,86 @@
+\chapter{The augmentation in Construction (9.31)}
+\label{chap:augmentation_931}
+
+On p.~66 of the JAMS version change only the last summand of the
+augmentation parameter immediately before (9.31). Keep the
+truncation and the character exponents in that display.
+
+\begin{definition}[Separating the cut and the summand]
+  \label{def:aug931}
+  \lean{BMSZ.Orbit.SYD.Augmentation.run, BMSZ.Orbit.SYD.Augmentation.run_iff, BMSZ.Orbit.SYD.Augmentation.even}
+  \leanok
+  \uses{lem:signed_descent,def:truncate}
+  Let the target have type $B,D$ or $C^*$ and signature $z=(p,q)$.
+  The defect is even, say $\delta=2k$, since both the source and the
+  naive descent have balanced signatures. Write $E$ for the signed
+  source. Let $b(E)$ be its signature plus its first-column signature
+  with the coordinates interchanged. Cut $(k,k)$ from the
+  multiplicities of rows of length one, then augment by $a$ where
+  \[
+                     a+b(E)=z+(d,d).
+  \]
+  Impose the original conditions on the cut and on $a$.
+  The printed formula takes $d=k$.
+\end{definition}
+
+\begin{proposition}[The required summand]
+  \label{prop:aug931}
+  \lean{BMSZ.Orbit.SYD.Augmentation.cut_base, BMSZ.Orbit.SYD.Augmentation.balance, BMSZ.Orbit.SYD.Augmentation.target_iff, BMSZ.Orbit.SYD.Augmentation.printed, BMSZ.Orbit.SYD.Augmentation.good}
+  \leanok
+  \uses{def:aug931,def:good_orbit}
+  A surviving term $F$ satisfies
+  $\operatorname{Sign}(F)+(2k,2k)=z+(d,d)$.
+  Thus $d=\delta$ is necessary and sufficient for the prescribed
+  signature. Under Definition 10.1 the two rules agree as functions
+  on the entire source.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The cut lowers both the signature and the first-column signature
+  by $(k,k)$. Substitute into the equation for $a$. For $B,D$ the
+  strict column inequality excludes the positive-defect alternative
+  in Definition 8.6. For $C^*$ Definition 10.1 imposes zero defect.
+\end{proof}
+
+\begin{lemma}[The two zero orbits]
+  \label{lem:aug931_example}
+  \lean{BMSZ.Orbit.SYD.Augmentation.zero_orbits, BMSZ.Orbit.SYD.Augmentation.marked_term, BMSZ.Orbit.SYD.Augmentation.wrong_target}
+  \leanok
+  \uses{prop:aug931}
+  The general definition on p.~66 can give a nonzero term outside
+  the target in (9.30).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the zero orbits for $D$ of signature $(2,2)$ and $C$ of
+  signature $(1,1)$. Their column lists are $(4)$ and $(2)$.
+  Descent gives the second from the first, with $\delta=2$.
+  The source mark $(1,1)$ permits the entire cut and the exponent
+  is zero. The printed rule inserts $(1,1)$ and produces signature
+  $(1,1)$. The corrected rule inserts $(2,2)$ and recovers the target.
+\end{proof}
+
+\begin{theorem}[The signed inverse and the marked support]
+  \label{thm:aug931_inverse}
+  \lean{BMSZ.Orbit.SYD.Augmentation.remove_augment, BMSZ.Orbit.SYD.Augmentation.base_congr, BMSZ.Orbit.SYD.Augmentation.cut_augment, BMSZ.Orbit.SYD.Augmentation.back, BMSZ.Orbit.SYD.Augmentation.reconstruct, BMSZ.Orbit.SYD.Augmentation.inverse}
+  \lean{BMSZ.Orbit.SYD.Augmentation.typed, BMSZ.Orbit.SYD.Augmentation.shape, BMSZ.Orbit.SYD.Augmentation.term, BMSZ.Orbit.SYD.Augmentation.same_shape, BMSZ.Orbit.SYD.Augmentation.markedOutput, BMSZ.Orbit.SYD.Augmentation.forget, BMSZ.Orbit.SYD.Augmentation.marked_balance, BMSZ.Orbit.SYD.Augmentation.marked_shape}
+  \leanok
+  \uses{prop:aug931,lem:weak_cut}
+  Every actual signed descent in these three cases is inverted by
+  the corrected rule. For each signed input of the descended shape
+  a surviving output has the required type, signature and full column
+  list. It descends to the input. On the domain of the marked cut
+  the signature and column statements hold after any power of $T$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The signed descent adds equal counts to the shortest rows since
+  both signatures there are balanced. Removing these counts inverts
+  the addition, including when a trailing zero has to be padded.
+  The signature determines the pair of new shortest-row counts.
+  The source column list is the target tail with $2k$ added to its
+  first entry. Truncation subtracts $2k$ there. The remaining column
+  is fixed by the total size. On the marked domain the absolute row
+  counts after truncation agree with the signed cut. The character
+  twist preserves those counts.
+\end{proof}
