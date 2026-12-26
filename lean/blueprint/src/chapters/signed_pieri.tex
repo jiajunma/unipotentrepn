@@ -1,0 +1,186 @@
+\chapter{From signed Weyl multiplicities to paintings}
+\label{chap:signed_pieri}
+
+This chapter gives the calculation after reduction to ordered Weyl
+labels in Counting, Section 8.4. The input is a sum of multiplicities
+for the finite groups $W_n$. It includes the block characters in
+Propositions 8.1 and 8.2, with $W_c$ in the $D$ term. We keep
+the individual Cartan parameters until the last step.
+
+\section{One factor}
+
+\begin{lemma}[Partial averages on symmetric groups]
+  \label{lem:strip_average}
+  \lean{BMSZ.Counting.Wreath.permBlock, BMSZ.Counting.Wreath.perm_left, BMSZ.Counting.Wreath.perm_right, BMSZ.Counting.Wreath.perm_block, BMSZ.Counting.Wreath.retained, BMSZ.Counting.Wreath.retained_image, BMSZ.Counting.Wreath.ordinary_pair, BMSZ.Counting.Wreath.retainedHom}
+  \lean{BMSZ.Counting.Wreath.strip, BMSZ.Counting.Wreath.ordinary_sq, BMSZ.Counting.Wreath.twist_trivial, BMSZ.Counting.Wreath.ordinary_false, BMSZ.Counting.Wreath.strip_dim, BMSZ.Counting.Wreath.partialChar, BMSZ.Counting.Wreath.mean_right, BMSZ.Counting.Wreath.strip_factor, BMSZ.Counting.Wreath.partial_coeff, BMSZ.Counting.Wreath.strip_average}
+  \leanok
+  \uses{thm:specht_pieri, thm:ordered_complete}
+  Let $\alpha$ be the trivial or sign character on permutations.
+  Use $d_\alpha(T,Q)$ for the horizontal or vertical strip
+  multiplicity, respectively. For $|Q|=b+z$ and $x\in S_b$,
+  \[
+    \frac{1}{z!}\sum_{y\in S_z}\chi_Q(x,y)\alpha(y)
+       =\sum_{T\vdash b}d_\alpha(T,Q)\chi_T(x).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The setwise stabilizer of the $b$ retained letters is the image
+  of $S_b\times S_z$. Restriction of the intertwining maps in
+  Definition~\ref{def:pieri_hom} identifies them with maps on this
+  product. For a vertical strip twist both modules by permutation
+  sign. On the retained letters the two signs cancel. Compute
+  each coefficient by character orthogonality and expand the
+  resulting class function in the Specht basis.
+\end{proof}
+
+\begin{lemma}[The negative coordinates of a new block]
+  \label{lem:surviving_color}
+  \lean{BMSZ.Counting.Wreath.extra, BMSZ.Counting.Wreath.extra_left, BMSZ.Counting.Wreath.extra_middle, BMSZ.Counting.Wreath.extra_right, BMSZ.Counting.Wreath.extra_block, BMSZ.Counting.Wreath.fill, BMSZ.Counting.Wreath.weight_fill, BMSZ.Counting.Wreath.fill_iff, BMSZ.Counting.Wreath.extendColor, BMSZ.Counting.Wreath.extend_inj, BMSZ.Counting.Wreath.extend_range, BMSZ.Counting.Wreath.extra_coloring}
+  \lean{BMSZ.Counting.Wreath.fixed_move, BMSZ.Counting.Wreath.extra_move, BMSZ.Counting.Wreath.at_fixed, BMSZ.Counting.Wreath.extra_fixed, BMSZ.Counting.Wreath.extra_zero, BMSZ.Counting.Wreath.factor_neg, BMSZ.Counting.Wreath.factor_pos, BMSZ.Counting.Wreath.factor_inv, BMSZ.Counting.Wreath.extraMean, BMSZ.Counting.Wreath.extra_cancel, BMSZ.Counting.Wreath.extra_short, BMSZ.Counting.Wreath.extra_survive}
+  \leanok
+  \uses{def:ordered_pair, prop:ordered_hom}
+  Fix a signed permutation $g$ on the original letters and append
+  $W_z$. In the character of $B(P,Q)$ evaluated at $(g,y)$, average
+  over $y$ against $\epsilon(y)\alpha(\pi y)$, where $\epsilon$
+  is the product of the coordinate signs. Only subsets containing
+  every new letter can contribute. In particular the average
+  vanishes if $z>|Q|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For an omitted new letter translate $y$ by its sign flip.
+  The coset term stays fixed and the factor changes sign.
+  Removing all new letters gives a bijection from the remaining
+  subsets to the old subsets of size $|Q|-z$. Choose the old
+  coset representative on the old letters and the identity on
+  the new ones. If $g$ preserves the old subset, the resulting
+  block element is $(x_1,(x_2,y))$, with $(x_1,x_2)$ given by
+  the old representative. If it fails to preserve the subset
+  both coset terms vanish.
+\end{proof}
+
+\begin{theorem}[Pieri rules on the two sides]
+  \label{thm:signed_pieri}
+  \lean{BMSZ.Counting.Wreath.extra_factor, BMSZ.Counting.Wreath.extra_strip, BMSZ.Counting.Wreath.right_strip, BMSZ.Counting.Wreath.swapped_trace, BMSZ.Counting.Wreath.switched_mean, BMSZ.Counting.Wreath.left_short, BMSZ.Counting.Wreath.left_strip, BMSZ.Counting.Wreath.appended_mean, BMSZ.Counting.Wreath.right_rule, BMSZ.Counting.Wreath.left_rule, BMSZ.Counting.Wreath.short_rule}
+  \leanok
+  \uses{lem:strip_average, lem:surviving_color, lem:even_pair}
+  For any finite group map $\phi:G\to W_n$ and linear character
+  $\psi$ of $G$, write $m(P,Q)$ for the multiplicity of $B(P,Q)$
+  in $\operatorname{Ind}_\phi\psi$, extended by zero in other ranks.
+  Append a factor $W_z$ with character $\alpha\circ\pi$ on the
+  left, or $(\alpha\circ\pi)\epsilon$ on the right. Then
+  \[
+  \begin{aligned}
+    m_L(P,Q)&=\sum_{|T|+z=|P|}d_\alpha(T,P)m(T,Q),\\
+    m_R(P,Q)&=\sum_{|T|+z=|Q|}d_\alpha(T,Q)m(P,T).
+  \end{aligned}
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the right side cancel the two factors $\epsilon(y)$ in each
+  surviving term. The remaining average descends to $S_z$. Use
+  Lemma~\ref{lem:strip_average} and then sum the terms for each
+  old subset. This gives the character identity at each fixed
+  $g$. Twist by the sign product and exchange the ordered labels
+  to obtain the left side. Finally average over $G$ against
+  $\psi(x^{-1})$ with $g=\phi(x)$.
+\end{proof}
+
+\begin{corollary}[An ordinary factor]
+  \label{cor:ordinary_factor}
+  \lean{BMSZ.Counting.Wreath.Source, BMSZ.Counting.Wreath.Source.rank, BMSZ.Counting.Wreath.Source.paired, BMSZ.Counting.Wreath.Source.append, BMSZ.Counting.Wreath.Source.ordinaryBlock, BMSZ.Counting.Wreath.Source.rank_paired, BMSZ.Counting.Wreath.Source.rank_append, BMSZ.Counting.Wreath.Source.rank_ordinary, BMSZ.Counting.Wreath.Source.chart, BMSZ.Counting.Wreath.Source.part, BMSZ.Counting.Wreath.Source.part_eq, BMSZ.Counting.Wreath.Source.mult, BMSZ.Counting.Wreath.Source.mult_eq, BMSZ.Counting.Wreath.Source.mult_label, BMSZ.Counting.Wreath.Source.mult_zero, BMSZ.Counting.Wreath.Source.mult_paired}
+  \lean{BMSZ.Counting.Wreath.Source.fits, BMSZ.Counting.Wreath.Source.strip_iff, BMSZ.Counting.Wreath.Source.prior, BMSZ.Counting.Wreath.Source.mem_prior, BMSZ.Counting.Wreath.Source.prior_sum, BMSZ.Counting.Wreath.Source.append_right, BMSZ.Counting.Wreath.Source.append_left, BMSZ.Counting.Wreath.block_rename, BMSZ.Counting.Wreath.Source.transport, BMSZ.Counting.Wreath.Source.two, BMSZ.Counting.Wreath.Source.splitBlock, BMSZ.Counting.Wreath.Source.regroup, BMSZ.Counting.Wreath.Source.ordinary_sum}
+  \leanok
+  \uses{thm:signed_symmetric, thm:signed_pieri, thm:paired_sums}
+  Appending $S_z$ with character $\alpha$ gives the sum over
+  $0\le j\le z$ of the two successive operations $L_{z-j},R_j$.
+  The initial multiplicity for $H_t$ is one at $(P,P)$ with
+  $|P|=t$ and zero elsewhere.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:signed_symmetric} with the preceding
+  factors present. Regroup the domain product and the coordinate
+  sets. These bijections preserve the inducing character,
+  inclusion and character average.
+\end{proof}
+
+\section{The four symbols}
+
+\begin{definition}[Block positions]
+  \label{def:stage}
+  \lean{BMSZ.Counting.Wreath.Layout, BMSZ.Counting.Wreath.Layout.Size, BMSZ.Counting.Wreath.Layout.allows, BMSZ.Counting.Wreath.Layout.attach, BMSZ.Counting.Wreath.Layout.amount, BMSZ.Counting.Wreath.Layout.rank_attach, BMSZ.Counting.Wreath.fits_refl, BMSZ.Counting.Wreath.fits_le, BMSZ.Counting.Wreath.prior_spec, BMSZ.Counting.Wreath.Passage, BMSZ.Counting.Wreath.stationary, BMSZ.Counting.Wreath.Stage, BMSZ.Counting.Wreath.Stage.first, BMSZ.Counting.Wreath.Stage.second, BMSZ.Counting.Wreath.Stage.size, BMSZ.Counting.Wreath.Stage.total, BMSZ.Counting.Wreath.Stage.profile, BMSZ.Counting.Wreath.Slice}
+  \leanok
+  \uses{def:pieri, cor:ordinary_factor}
+  Use two stages. First add the vertical strips $s,r$, then
+  the horizontal strips $c,d$. For each stage $LL$ and $RR$
+  denote two signed factors on the same side. The positions $LR$
+  and $RL$ denote a single symmetric-group factor, the two letters
+  recording the order of the symbols. An absent stage has two
+  identity steps. Use the following positions.
+  \[
+  \begin{array}{c|ccc}
+    & \text{bad }c,d & \text{good }s,r & \text{good }c,d\\ \hline
+    B & LL & RR & LR\\
+    C & RL & RL & LL\\
+    \widetilde C & LL & LR & LR\\
+    D & RL & LL & LL\\
+    C^* & \text{absent} & RR & \text{absent}\\
+    D^* & \text{absent} & LR & \text{absent}
+  \end{array}
+  \]
+  The bad part has no column factors. A prescribed pair of
+  signed factors fixes both strip sizes. A prescribed ordinary
+  factor fixes only their sum.
+\end{definition}
+
+\begin{proposition}[Fixed Cartan parameters]
+  \label{prop:fixed_cartan}
+  \lean{BMSZ.Counting.Wreath.resting, BMSZ.Counting.Wreath.quiet, BMSZ.Counting.Wreath.quiet_unique, BMSZ.Counting.Wreath.Twice, BMSZ.Counting.Wreath.doublePassage, BMSZ.Counting.Wreath.leftTwice, BMSZ.Counting.Wreath.rightTwice, BMSZ.Counting.Wreath.singlePassage, BMSZ.Counting.Wreath.single_fits, BMSZ.Counting.Wreath.single_eq, BMSZ.Counting.Wreath.Across, BMSZ.Counting.Wreath.acrossStage, BMSZ.Counting.Wreath.across_left, BMSZ.Counting.Wreath.across_right, BMSZ.Counting.Wreath.acrossEquiv}
+  \lean{BMSZ.Counting.Wreath.quietEquiv, BMSZ.Counting.Wreath.sliceEnum, BMSZ.Counting.Wreath.below, BMSZ.Counting.Wreath.stage_sum, BMSZ.Counting.Wreath.stageEquiv, BMSZ.Counting.Wreath.symbols, BMSZ.Counting.Wreath.Tables, BMSZ.Counting.Wreath.Sizes, BMSZ.Counting.Wreath.inducing, BMSZ.Counting.Wreath.rowsOf, BMSZ.Counting.Wreath.colsOf, BMSZ.Counting.Wreath.sizes, BMSZ.Counting.Wreath.combine, BMSZ.Counting.Wreath.Grouped, BMSZ.Counting.Wreath.assemble, BMSZ.Counting.Wreath.baseIndex, BMSZ.Counting.Wreath.cartanEquiv, BMSZ.Counting.Wreath.Indices, BMSZ.Counting.Wreath.termsEquiv, BMSZ.Counting.Wreath.terms_sizes}
+  \leanok
+  \uses{def:stage}
+  At fixed paired rank $t$ and fixed sizes of the factors, the
+  multiplicity of an ordered label equals the number of pairs of
+  paths of those sizes starting at a common diagram of size $t$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On one side the two immediate predecessors recover the middle
+  and starting diagrams. For a split stage the number of boxes
+  added on the right recovers $j$ in Corollary~\ref{cor:ordinary_factor}.
+  This gives inverse parametrizations for every stage, including
+  zero sizes. Apply them first to remove $c,d$, then to remove
+  $s,r$. The remaining multiplicity is the test for one common
+  diagram. Combining the two stages recovers the original paths.
+\end{proof}
+
+\begin{theorem}[The ordered multiplicity sum at each real form]
+  \label{thm:signed_count}
+  \lean{BMSZ.Counting.Wreath.convertTables, BMSZ.Counting.Wreath.columns, BMSZ.Counting.Wreath.rows, BMSZ.Counting.Wreath.badRows, BMSZ.Counting.Wreath.ordinaryTables, BMSZ.Counting.Wreath.badTables, BMSZ.Counting.Wreath.symplecticTables, BMSZ.Counting.Wreath.orthogonalTables, BMSZ.Counting.Wreath.inducing_rank, BMSZ.Counting.Wreath.sizes_rank, BMSZ.Counting.Wreath.indices_rank}
+  \lean{BMSZ.Counting.Wreath.pairLengths, BMSZ.Counting.Wreath.classicalSign, BMSZ.Counting.Wreath.sign_classical, BMSZ.Counting.Wreath.signStarC, BMSZ.Counting.Wreath.signStarD, BMSZ.Counting.Wreath.sign_starC, BMSZ.Counting.Wreath.sign_starD, BMSZ.Counting.Wreath.OrderedAt, BMSZ.Counting.Wreath.orderedPaths}
+  \lean{BMSZ.Counting.Wreath.BadTerms, BMSZ.Counting.Wreath.badPaths, BMSZ.Counting.Wreath.SelectedTerms, BMSZ.Counting.Wreath.selectedPaths, BMSZ.Counting.Wreath.ClassTerms, BMSZ.Counting.Wreath.classPaths, BMSZ.Counting.Wreath.Symplectic, BMSZ.Counting.Wreath.Orthogonal, BMSZ.Counting.Wreath.symplecticPaths, BMSZ.Counting.Wreath.orthogonalPaths, BMSZ.Counting.Wreath.GoodTerms, BMSZ.Counting.Wreath.goodPaths, BMSZ.Counting.Wreath.Terms, BMSZ.Counting.Wreath.allPaths, BMSZ.Counting.Wreath.signed_count, BMSZ.Counting.Wreath.signed_eval}
+  \leanok
+  \uses{prop:fixed_cartan, thm:pieri_count, prop:weyl_lifts}
+  Use the ordered labels in (8.6)--(8.7) and (8.13) after the
+  reduction to full signed groups. Use one order for a repeated
+  label and both orders for a distinct metaplectic pair. Take
+  zero in the irrelevant cases. At each signature the resulting
+  sum of products of multiplicities is the value of the counting
+  algorithm for all six types.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The positions in Definition~\ref{def:stage} give exactly the
+  allowed symbols. Every nonzero term has the required rank.
+  In types $B,D$ put $d_0=2t+\#c+\#d$. The residual signature is
+  $(d_0+2\#r,d_0+2\#s)$ plus the indicated one-dimensional
+  correction for each $B$ label. For $C^*$ the coordinates are
+  $2(t+\#r),2(t+\#s)$. For the other three types use the two
+  equal coordinates given by the residual rank. These equations
+  agree with the path signatures. Apply
+  Proposition~\ref{prop:fixed_cartan} at these signatures and
+  use Theorem~\ref{thm:pieri_count}.
+\end{proof}
