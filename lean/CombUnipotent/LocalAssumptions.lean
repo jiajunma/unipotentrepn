@@ -1,6 +1,7 @@
 import CombUnipotent.Theory.Howe
 import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
+import CombUnipotent.Theory.PacketProof
 
 /-!
 # The local ledger of external theorems
@@ -21,6 +22,7 @@ structure LocalData where
   towers : Set Tower := ∅
   groups : Set RealGroup := ∅
   restrictions : Set IndexTwo := ∅
+  packets : Set Packet := ∅
 
 /-- Only external theorems. Recursion (3.16), cycle comparison, packet
 membership and the combinatorial calculations are separate obligations. -/
@@ -32,6 +34,14 @@ class LocalAssumptions (D : LocalData) : Prop where
   jacobian : ∀ R ∈ D.groups, R.JacobianBound
   harishChandra : ∀ R ∈ D.groups, R.HarishChandra
   clifford : ∀ P ∈ D.restrictions, P.CliffordTheory
+  translation : ∀ P ∈ D.packets, P.Translation
+  filtration : ∀ P ∈ D.packets, P.Filtration
+  familyOrder : ∀ P ∈ D.packets, P.FamilyOrder
+  weakDuals : ∀ P ∈ D.packets, P.WeakDuals
+  labeling : ∀ P ∈ D.packets, P.Labeling
+  geometricCut : ∀ P ∈ D.packets, P.GeometricCut
+  standard : ∀ P ∈ D.packets, P.Standard
+  cartanCharts : ∀ P ∈ D.packets, P.CartanCharts
 
 namespace Theory
 variable {D : LocalData} [LocalAssumptions D]
@@ -57,5 +67,35 @@ theorem RealGroup.harishChandra {R : RealGroup} (h : R ∈ D.groups) : R.HarishC
 theorem IndexTwo.clifford {P : IndexTwo} (h : P ∈ D.restrictions) : P.CliffordTheory :=
   LocalAssumptions.clifford P h
 
+namespace Packet
+variable {P : Packet}
+
+theorem translation (h : P ∈ D.packets) : P.Translation := LocalAssumptions.translation P h
+
+theorem filtration (h : P ∈ D.packets) : P.Filtration := LocalAssumptions.filtration P h
+
+theorem familyOrder (h : P ∈ D.packets) : P.FamilyOrder := LocalAssumptions.familyOrder P h
+
+theorem weakDuals (h : P ∈ D.packets) : P.WeakDuals := LocalAssumptions.weakDuals P h
+
+theorem labeling (h : P ∈ D.packets) : P.Labeling := LocalAssumptions.labeling P h
+
+theorem geometricCut (h : P ∈ D.packets) : P.GeometricCut := LocalAssumptions.geometricCut P h
+
+theorem standard (h : P ∈ D.packets) : P.Standard := LocalAssumptions.standard P h
+
+theorem cartanCharts (h : P ∈ D.packets) : P.CartanCharts := LocalAssumptions.cartanCharts P h
+
+/-- The equation for the number of irreducible classes is derived here. -/
+theorem count_eq (h : P ∈ D.packets) :
+    Nat.card P.U = Counting.count P.xs P.s P.z P.i :=
+  reduce_count (translation h) (filtration h) (familyOrder h) (weakDuals h)
+    (labeling h) (geometricCut h) (standard h) (cartanCharts h)
+
+theorem validated (h : P ∈ D.packets) :
+    Counting.count? P.xs P.s P.z P.i = some (Nat.card P.U) := by
+  rw [Counting.count?,ite_eq_left ⟨P.orbit,P.form⟩,count_eq h]
+
+end Packet
 end Theory
 end BMSZ
