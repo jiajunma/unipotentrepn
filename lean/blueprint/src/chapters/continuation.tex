@@ -1,0 +1,355 @@
+\chapter{Coherent continuation and counting}
+\label{chap:continuation}
+
+Here we derive Counting (7.2) from its classical inputs and use
+the individual Cartans to obtain the validated count. Write
+$W=W(\Lambda)$, $H=W_\nu$, and $s_j$ for the simple reflections
+indexed by $j\in J$. Let $\epsilon$ be the sign character.
+All representations of these finite groups are over $\mathbb C$.
+We distinguish the special representation of a double cell from
+the representation carried by a Harish-Chandra cell.
+
+\section{The two parabolic sums}
+
+\begin{definition}[The operator in Section 3.8]
+  \label{def:par_sums}
+  \lean{BMSZ.Counting.Continuation.parabolic, BMSZ.Counting.Continuation.parSum, BMSZ.Counting.Continuation.par_apply, BMSZ.Counting.Continuation.num, BMSZ.Counting.Continuation.normalized, BMSZ.Counting.Continuation.tau, BMSZ.Counting.Continuation.mem_tau}
+  \leanok
+  For $S\subseteq J$ put $W_S=\langle s_j\mid j\in S\rangle$.
+  For an action $\rho$ set
+  \[
+    Q_S=\sum_{g\in W_S}\rho(g),\qquad
+    R_S=\sum_{g\in W_S}\epsilon(g)\rho(g),\qquad
+    e_S=\frac{Q_{S^c}R_S}{|W_{S^c}|\,|W_S|}.
+  \]
+  Write $\tau_\rho=\{S\subseteq J\mid e_S\ne0\}$.
+  Both orders of parabolic subgroups in the denominator are positive.
+\end{definition}
+
+\begin{lemma}[Reversing the product]
+  \label{lem:cc_reverse}
+  \lean{BMSZ.Counting.Continuation.pair, BMSZ.Counting.Continuation.separate, BMSZ.Counting.Continuation.pair_subst, BMSZ.Counting.Continuation.signed_subst, BMSZ.Counting.Continuation.pair_sum, BMSZ.Counting.Continuation.sum_pair}
+  \lean{BMSZ.Counting.Continuation.Symmetric, BMSZ.Counting.Continuation.reverse_zero, BMSZ.Counting.Continuation.reverse_ne, BMSZ.Counting.Continuation.sym_par, BMSZ.Counting.Continuation.sym_sign}
+  \leanok
+  \uses{def:par_sums}
+  The operators $Q_T R_S$ and $R_S Q_T$ vanish simultaneously
+  for all $S,T\subseteq J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a complex linear form $f$ use the real pairing
+  \[
+    B_f(v,w)=\sum_{g\in W}
+       \operatorname{Re}f(\rho(g)v)\operatorname{Re}f(\rho(g)w).
+  \]
+  If $v\ne0$, choose $f(v)=1$. The identity summand shows
+  $B_f(v,v)>0$. Right translation of the summation variable
+  moves $\rho(k)$ across the pairing as $\rho(k^{-1})$.
+  The same identity holds with the sign twist. Summing over a
+  subgroup gives symmetry of both operators. If $A,B$ are
+  symmetric for all $B_f$ and $AB=0$, then
+  $B_f(BAx,BAx)=B_f(x,ABBAx)=0$ for every $x,f$. Hence $BA=0$.
+\end{proof}
+
+\begin{lemma}[Counting Lemma 4.21 on representations]
+  \label{lem:cc_twist}
+  \lean{BMSZ.Counting.Continuation.twist_twice, BMSZ.Counting.Continuation.tau_twist, BMSZ.Counting.Continuation.map_par, BMSZ.Counting.Continuation.map_num, BMSZ.Counting.Continuation.tau_sub, BMSZ.Counting.Continuation.tau_equiv, BMSZ.Counting.Continuation.lem_4_21}
+  \leanok
+  \uses{lem:cc_reverse}
+  If $\sigma\simeq\rho\otimes\epsilon$, then
+  $S\in\tau_\sigma$ if and only if $S^c\in\tau_\rho$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intertwiners commute with both sums. On the twisted representation
+  the numerator becomes $R_{S^c}Q_S$. Apply
+  Lemma~\ref{lem:cc_reverse} and cancel the denominator.
+\end{proof}
+
+\begin{proposition}[Descent sets and (3.26)]
+  \label{prop:cc_graph}
+  \lean{BMSZ.Counting.Continuation.fix_vector, BMSZ.Counting.Continuation.fix_form, BMSZ.Counting.Continuation.par_left, BMSZ.Counting.Continuation.par_right, BMSZ.Counting.Continuation.par_fixed, BMSZ.Counting.Continuation.par_coord}
+  \lean{BMSZ.Counting.Continuation.Graph, BMSZ.Counting.Continuation.Graph.anti_fixed, BMSZ.Counting.Continuation.Graph.on_coord, BMSZ.Counting.Continuation.Graph.missing, BMSZ.Counting.Continuation.Graph.kills}
+  \lean{BMSZ.Counting.Continuation.Graph.eq_3_26, BMSZ.Counting.Continuation.Graph.occurs, BMSZ.Counting.Continuation.Graph.absent, BMSZ.Counting.Continuation.Graph.tau_eq}
+  \leanok
+  \uses{def:par_sums}
+  Let $(v_i)$ be a finite basis, $(v_i^*)$ its dual, and $D_i$
+  the descent sets. Assume the two reflection rules
+  \[
+    s_jv_i=-v_i\quad(j\in D_i),\qquad
+    v_i^*s_j=v_i^*\quad(j\notin D_i).
+  \]
+  For $S=D_i$ one has
+  $v_k^*(e_Sv_i)=v_k^*(v_i)$ whenever $D_k\subseteq S$.
+  Moreover $\tau_\rho=\{D_i\mid i\}$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The signed sum acts on $v_i$ as $|W_{D_i}|$. The other
+  sum acts on each stated coordinate as $|W_{D_i^c}|$.
+  This gives (3.26), and setting $k=i$ proves nonvanishing.
+  Conversely $R_Sv$ has zero coordinate at $k$ if $S$ contains
+  any non-descent of $v_k$, by left translation by that reflection.
+  If $D_k$ contains any element outside $S$, right translation by
+  that reflection gives $Q_{S^c}v_k=0$. Only the indices with
+  $D_k=S$ can contribute.
+\end{proof}
+
+\section{From edge transport to two-sided families}
+
+\begin{lemma}[Goldie rank polynomials and Lemma 3.36]
+  \label{lem:cc_goldie}
+  \lean{BMSZ.Counting.Continuation.Goldie, BMSZ.Counting.Continuation.Goldie.coord, BMSZ.Counting.Continuation.Goldie.graph, BMSZ.Counting.Continuation.Goldie.lem_3_36}
+  \leanok
+  \uses{prop:cc_graph}
+  Suppose the representation of a double cell $D$ has the
+  preceding reflection rules. Use the map to its special
+  representation from Proposition 3.22. In the notation of
+  Proposition 3.24 let the image of $v_i$ be $a_i p_{L_i}$,
+  with $a_i\ne0$, where the $p_L$ indexed by the left cells
+  form a basis and $D_i$ depends only on $L_i$. Then the
+  special representation $\sigma_D$ satisfies
+  $\tau_{\sigma_D}=\{D_i\mid i\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The negative eigenvector rule descends since $a_i\ne0$.
+  For a non-descent of $L$, every coordinate above $L$ is
+  unchanged. Their linear combination giving the $p_L$
+  coordinate is therefore unchanged as well. Each left cell has
+  a representative. Apply Proposition~\ref{prop:cc_graph} in
+  the polynomial basis.
+\end{proof}
+
+\begin{proposition}[Edge transport, Proposition 4.17]
+  \label{prop:cc_edges}
+  \lean{BMSZ.Counting.Continuation.Graph.edge, BMSZ.Counting.Continuation.Edges, BMSZ.Counting.Continuation.Edges.step, BMSZ.Counting.Continuation.Edges.Connected, BMSZ.Counting.Continuation.Edges.lift_step}
+  \lean{BMSZ.Counting.Continuation.Edges.lift_path, BMSZ.Counting.Continuation.Edges.covers, BMSZ.Counting.Continuation.Edges.prop_4_17, BMSZ.Counting.Continuation.Edges.tau_eq, BMSZ.Counting.Continuation.Edges.special_tau}
+  \leanok
+  \uses{lem:cc_goldie}
+  Let $C$ be a nonempty Harish-Chandra cell attached to $D$.
+  Suppose that the moves on the two sets satisfy (4.16) and
+  the left cells in $D$ satisfy the connectivity assertion of
+  Proposition 4.18. The map $i\mapsto L_i$ from $C$ reaches
+  every left cell in $D$. With the reflection rules and the
+  identification (4.7), the representation of $C$ has the
+  same $\tau$-invariant as $\sigma_D$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Start with any element of $C$. For each allowed move and each
+  target of the move from $L_i$, equation (4.16) supplies a
+  preimage in $C$. Induction on a directed path gives
+  surjectivity. Take the ranges of the descent sets, then apply
+  Proposition~\ref{prop:cc_graph} and Lemma~\ref{lem:cc_goldie}.
+  The path argument also applies to the four $D_4$ operations.
+\end{proof}
+
+\begin{theorem}[Classical case of Proposition 3.38 and Theorem 4.23]
+  \label{thm:cc_families}
+  \lean{BMSZ.Counting.Continuation.Families, BMSZ.Counting.Continuation.Families.dual, BMSZ.Counting.Continuation.Families.prop_3_38, BMSZ.Counting.Continuation.Families.familyEquiv, BMSZ.Counting.Continuation.Families.mult_dual}
+  \lean{BMSZ.Counting.Continuation.Families.Bounds, BMSZ.Counting.Continuation.Families.Attached, BMSZ.Counting.Continuation.Families.attach, BMSZ.Counting.Continuation.Families.thm_4_23}
+  \lean{BMSZ.Counting.Continuation.Families.Paired, BMSZ.Counting.Continuation.Families.cor_4_24}
+  \leanok
+  \uses{lem:cc_twist, prop:cc_edges, lem:j_resolution}
+  Suppose sign twist reverses the two-sided order and preserves
+  specialness. Assume the separation of special representations
+  by $\tau$ in Proposition 3.37. Each special representation has
+  a unique special representation with complementary $\tau$,
+  and sign twist bijects the two families.
+  Suppose $C$ has a weak Vogan dual $C^*$, and use the previous
+  proposition and the bound (4.17) for both cells. Every
+  constituent of $C$ lies in the family of $\sigma_C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The sign twist of a special representation has the required
+  invariant by Lemma~\ref{lem:cc_twist}. Use separation for
+  uniqueness. Reversing the order twice preserves the relation of
+  belonging to the same family. The two attached special labels
+  are therefore related by sign twist. For a constituent $\lambda$
+  of $C$, the multiplicity of $\lambda\otimes\epsilon$ in $C^*$
+  is the same by the character inner product. Thus
+  \[
+    \sigma_C\le_{LR}\lambda,\qquad
+    \sigma_{C^*}\le_{LR}\lambda\otimes\epsilon.
+  \]
+  Reverse the second inequality by sign twist and use
+  antisymmetry on the set of families.
+\end{proof}
+
+\section{The wall and the associated variety}
+
+\begin{proposition}[Evaluation, Proposition 5.1]
+  \label{prop:cc_wall}
+  \lean{BMSZ.Counting.Continuation.Evaluation, BMSZ.Counting.Continuation.Evaluation.back, BMSZ.Counting.Continuation.Evaluation.back_irr, BMSZ.Counting.Continuation.Evaluation.ev_back, BMSZ.Counting.Continuation.Evaluation.onto}
+  \lean{BMSZ.Counting.Continuation.Evaluation.killed, BMSZ.Counting.Continuation.Evaluation.mk_back_ev, BMSZ.Counting.Continuation.Evaluation.kernel, BMSZ.Counting.Continuation.Evaluation.descend, BMSZ.Counting.Continuation.Evaluation.descend_mk}
+  \lean{BMSZ.Counting.Continuation.coinvDual, BMSZ.Counting.Continuation.coinv_rank, BMSZ.Counting.Continuation.prop_5_1}
+  \leanok
+  Let $X$ be the coherent representation for the prescribed
+  associated variety. Suppose evaluation is $H$-invariant and the
+  surviving basal elements map bijectively to the irreducible
+  basis indexed by $U$. Suppose each killed basis vector has
+  eigenvalue $-1$ under some element of $H$. Then evaluation
+  induces an isomorphism $X_H\simeq K_{\nu,S}(G)$ and
+  \[
+    \# U=\dim\operatorname{Hom}_W
+      (\operatorname{Ind}_H^W{\bf1},X).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Send each irreducible back to its surviving basis vector.
+  A killed vector has zero class in the coinvariants since its
+  class equals its negative. Thus the composite in the other
+  direction induces the identity on $X_H$, as can be checked on
+  the basal basis. Dualizing the quotient identifies its dual
+  with the invariant linear forms. Apply symmetry of the
+  finite-group character pairing and Frobenius reciprocity.
+\end{proof}
+
+The assertion that the nonzero images are distinct is part of
+the translation input. Knowing only that each nonzero image is
+irreducible would leave open linear relations among the images.
+
+\begin{lemma}[Cutting the cell filtration]
+  \label{lem:cc_cut}
+  \lean{BMSZ.Counting.Continuation.ByCells, BMSZ.Counting.Continuation.trace_on_basis, BMSZ.Counting.Continuation.ByCells.trace, BMSZ.Counting.Continuation.ByCells.mult}
+  \lean{BMSZ.Counting.Continuation.Cut, BMSZ.Counting.Continuation.Cut.Compatible, BMSZ.Counting.Continuation.Cut.slice_eq, BMSZ.Counting.Continuation.Cut.prop_5_2, BMSZ.Counting.Continuation.Cut.mult_le, BMSZ.Counting.Continuation.Cut.mult_eq}
+  \lean{BMSZ.Counting.Continuation.Families.cut, BMSZ.Counting.Continuation.Families.compatible}
+  \leanok
+  \uses{thm:cc_families}
+  Write $Y$ for the full coherent module. Let $A$ consist of
+  the irreducible labels in the families selected by the closed
+  set $S$. On the successive subquotients assume that $X$
+  retains precisely the cells with special label in $A$.
+  Suppose each constituent of each retained cell belongs to $A$.
+  Then its multiplicity $m_X(\lambda)$ satisfies
+  \[
+    m_X(\lambda)\le m_Y(\lambda),\qquad
+    m_X(\lambda)=0\quad(\lambda\notin A).
+  \]
+  If every cell satisfies the conclusion of
+  Theorem~\ref{thm:cc_families}, then equality holds on $A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the trace in the basal basis by summing over cells.
+  Each diagonal block is the corresponding subquotient matrix.
+  The character inner product therefore gives the sum of the
+  cell multiplicities. The restricted sum gives the inequality
+  and vanishes off $A$. For equality, every cell contributing
+  to a label in $A$ has its special label in $A$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.3 and Corollary 5.4]
+  \label{thm:cc_cut_count}
+  \lean{BMSZ.Counting.Continuation.weight, BMSZ.Counting.Continuation.eq_5_1, BMSZ.Counting.Continuation.thm_5_3_le, BMSZ.Counting.Continuation.thm_5_3, BMSZ.Counting.Continuation.Active, BMSZ.Counting.Continuation.Thin, BMSZ.Counting.Continuation.collapse, BMSZ.Counting.Continuation.cor_5_4_le, BMSZ.Counting.Continuation.cor_5_4}
+  \leanok
+  \uses{prop:cc_wall, lem:cc_cut, lem:j_resolution}
+  Put $d_\lambda=[{\bf1}_H:\lambda]$. With the preceding inputs,
+  \[
+    \#U=\sum_{\lambda\in A}m_X(\lambda)d_\lambda
+       \le\sum_{\lambda\in A}m_Y(\lambda)d_\lambda.
+  \]
+  Equality holds under the family condition. If $d_\lambda\le1$
+  on $A$, the sum on the right is the unweighted sum over the
+  active labels $\lambda\in A$ with $d_\lambda\ne0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:j_resolution} to
+  Proposition~\ref{prop:cc_wall}. Use the three multiplicity
+  statements of Lemma~\ref{lem:cc_cut}. In the last case discard
+  zero terms and replace the remaining factors by one.
+\end{proof}
+
+\section{Identifying the surviving labels}
+
+\begin{definition}[Restriction data]
+  \label{def:cc_catalogue}
+  \lean{BMSZ.Counting.Continuation.Test, BMSZ.Counting.Continuation.Test.action, BMSZ.Counting.Continuation.Test.mult, BMSZ.Counting.Continuation.Test.prod, BMSZ.Counting.Continuation.Test.SameTrace, BMSZ.Counting.Continuation.Test.Embeds}
+  \lean{BMSZ.Counting.Continuation.Ranked, BMSZ.Counting.Continuation.whole, BMSZ.Counting.Continuation.halfTest, BMSZ.Counting.Continuation.Split, BMSZ.Counting.Continuation.Frame, BMSZ.Counting.Continuation.name, BMSZ.Counting.Continuation.Charts, BMSZ.Counting.Continuation.Match, BMSZ.Counting.Continuation.standard}
+  \lean{BMSZ.Counting.Continuation.Catalogue, BMSZ.Counting.Continuation.Catalogue.Cutoff}
+  \leanok
+  \uses{thm:direct_cell, thm:j_springer}
+  Take a resolution of $W$ as in Lemma~\ref{lem:j_resolution}.
+  A catalogue labels its simple representations bijectively by
+  the valid signed or even labels of the two ranks. We ask for
+  the following comparisons when interpreting this resolution.
+  \begin{itemize}
+    \item The restriction at each label embeds in the restriction
+      of the whole ordered pair. A diagonal before splitting
+      contains both constituents when it has positive rank.
+    \item In coordinates for the neutral spectrum, the character
+      on the stabilizer agrees, after reindexing, with the product
+      of the two test characters. For a split diagonal these are
+      the characters on the indicated eigenspaces. The bad
+      coordinates satisfy (8.4), and the good ones are nonnegative.
+    \item For a label with $d_\lambda\ne0$, membership in $A$
+      is equivalent to passing both symbol tests.
+  \end{itemize}
+  The last item is the classical identification of the geometric
+  cutoff with truncation in (3.23). These comparisons relate a
+  given coherent representation to the explicit finite group
+  models of the earlier chapters.
+\end{definition}
+
+\begin{proposition}[Multiplicity one at the maximal orbit]
+  \label{prop:cc_thin}
+  \lean{BMSZ.Counting.Continuation.Test.mult_prod, BMSZ.Counting.Continuation.Test.SameTrace.eq, BMSZ.Counting.Continuation.Test.rank_eq, BMSZ.Counting.Continuation.Test.Embeds.le}
+  \lean{BMSZ.Counting.Continuation.whole_mult, BMSZ.Counting.Continuation.tag_change, BMSZ.Counting.Continuation.obtain_frame, BMSZ.Counting.Continuation.joint_pos, BMSZ.Counting.Continuation.joint_one, BMSZ.Counting.Continuation.obtain_charts}
+  \lean{BMSZ.Counting.Continuation.Catalogue.weight_le, BMSZ.Counting.Continuation.Catalogue.weight_eq, BMSZ.Counting.Continuation.Catalogue.active_code, BMSZ.Counting.Continuation.Catalogue.thin}
+  \lean{BMSZ.Counting.Continuation.Catalogue.represented, BMSZ.Counting.Continuation.Catalogue.identify, BMSZ.Counting.Continuation.Catalogue.code_identify, BMSZ.Counting.Continuation.Catalogue.identify_iff}
+  \leanok
+  \uses{def:cc_catalogue, prop:direct_branch, thm:direct_cell}
+  Under these comparisons, (3.24) holds for the infinitesimal
+  character of the dual orbit. The active labels correspond
+  bijectively to the computed support $L$ of (7.1).
+\end{proposition}
+\begin{proof}
+  \leanok
+  For an active label the whole ordered pair passes the two
+  symbol tests. Restricting the embedding to invariants bounds
+  $d_\lambda$ by the simultaneous multiplicity of
+  Theorem~\ref{thm:direct_cell}. It is therefore one.
+  Apply Proposition~\ref{prop:direct_branch} to each nonempty split
+  diagonal. Character comparison in the resulting coordinates
+  gives one exactly for the specified branch. Elsewhere the
+  unsplit test already gives one. This identifies the label.
+  Conversely, realize each computed label at its two ranks.
+  The same character comparison gives a nonzero multiplicity,
+  so the cutoff identifies it as active. Injectivity follows
+  from the classification of labels.
+\end{proof}
+
+\begin{theorem}[Equation (7.2) and the validated count]
+  \label{thm:cc_equation}
+  \lean{BMSZ.Counting.Continuation.Catalogue.homDim, BMSZ.Counting.Continuation.Catalogue.homDim_at, BMSZ.Counting.Continuation.Catalogue.eq_7_2_le, BMSZ.Counting.Continuation.Catalogue.eq_7_2}
+  \lean{BMSZ.Counting.Continuation.Catalogue.CartanAt, BMSZ.Counting.Continuation.Catalogue.cartan, BMSZ.Counting.Continuation.Catalogue.validated, BMSZ.Counting.Continuation.Catalogue.count_of_evaluation}
+  \leanok
+  \uses{thm:cc_cut_count, prop:cc_thin, cor:cell_main}
+  With the translation, cell, duality and restriction data above,
+  the number of irreducible classes is
+  \[
+    \# U=\sum_{\sigma\in L}
+           \dim\operatorname{Hom}_W(\sigma,Y).
+  \]
+  If the individual Hom dimensions have the Cartan description
+  of Definition~\ref{def:cell_summand}, the validated algorithm
+  on a valid partition and real form returns $\# U$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Proposition~\ref{prop:cc_thin} in
+  Theorem~\ref{thm:cc_cut_count}. Reindex along its bijection
+  and apply Corollary~\ref{cor:cell_main}. The upper bound in
+  (7.2) uses only the one-sided cell bounds.
+\end{proof}
+
+These are conditional statements about the coherent representation.
+The real-group translation theorem, the realization of the cell
+filtration and its edge rules, the classical connectivity and
+separation theorems, existence of weak Vogan duals, and the
+interpretation of the Cartans remain external inputs.
+The Lean argument uses no assumed value of the packet cardinality.
