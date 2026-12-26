@@ -387,3 +387,6 @@ import CombUnipotent.CountingProof.ChamberSort
 import CombUnipotent.CountingProof.ChamberUnique
 import CombUnipotent.CountingProof.ChamberChoice
 import CombUnipotent.CountingProof.WeightStabilizer
+import CombUnipotent.Specht.StringRows
+import CombUnipotent.Specht.RowGroup
+import CombUnipotent.Specht.TypeAStabilizer
