@@ -73,8 +73,8 @@ give (7.10) and (7.14) for the signed permutation embedding.
 The resulting multiplicities recover the real and quaternionic products
 and the [unitary list length at each signature](https://jiajunma.github.io/unipotentrepn/reader.html#thm:matching_unitary).
 The [diagonal Weyl calculation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:weyl_diagonal)
-identifies type I on p. 55 by its multiplicity in (8.16), including
-the exceptional count for D*.
+and the [oriented Cartan](https://jiajunma.github.io/unipotentrepn/reader.html#thm:cartan_split_label)
+identify type I in (8.4) and (8.16) and recover the exceptional count for D*.
 
 For the groups of the construction paper use
 [`BMSZ.Construction.count?`](https://jiajunma.github.io/unipotentrepn/reader.html#cor:full_count).
