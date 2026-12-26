@@ -1,0 +1,207 @@
+\chapter{From the neutral spectrum to the cell multiplicities}
+\label{chap:cell_stabilizer}
+
+In Proposition 8.3 write the inducing character and the outside
+sign in the same coordinates. Their restrictions cancel on the
+weight stabilizer. We compute the remaining induction of the trivial
+character by Frobenius reciprocity. We use the symbol formula of
+Chapter~\ref{chap:cell_symbols} for the degree test before the twist.
+Thus the sign on a symmetric group of size $r$ costs $r(r-1)/2$
+and the corresponding strip after the twist is horizontal.
+
+\section{The inducing subgroup}
+
+\begin{definition}[Canonical coordinates]
+  \label{def:canonical_coordinates}
+  \lean{BMSZ.Counting.Symbols.source, BMSZ.Counting.Symbols.multiplicity, BMSZ.Counting.Symbols.blockValue, BMSZ.Counting.Symbols.coords, BMSZ.Counting.Symbols.value_pos, BMSZ.Counting.Symbols.coords_bound, BMSZ.Counting.Symbols.Component, BMSZ.Counting.Symbols.Component.S, BMSZ.Counting.Symbols.Component.I, BMSZ.Counting.Symbols.Component.x, BMSZ.Counting.Symbols.Bpart, BMSZ.Counting.Symbols.Gpart, BMSZ.Counting.Symbols.infinitesimal}
+  \uses{def:mixed_orbit, def:symbol_rows}
+  \leanok
+  For a list of strings of uniform parity $p\in\{0,1\}$ put
+  $m_t=\#\{j:x_j>2t+1\}$ and $N=\max_j\lfloor x_j/2\rfloor$,
+  with empty maximum zero. Take one coordinate for every pair
+  of opposite weights, and one zero for every pair of zeros.
+  Concretely take $k$ zeros followed by $m_t$ copies of $2t+1+p$
+  for $0\le t<N$. Here $k=0$ for even strings and $k$ is half
+  the number of odd strings, rounded down, otherwise.
+  Use the doubled list on the bad factor.
+\end{definition}
+
+\begin{lemma}[Exact multiplicities of the neutral element]
+  \label{lem:exact_spectrum}
+  \lean{BMSZ.Counting.Symbols.freq, BMSZ.Counting.Symbols.freq_eq, BMSZ.Counting.Symbols.col_parity, BMSZ.Counting.Symbols.Fibre, BMSZ.Counting.Symbols.in_column, BMSZ.Counting.Symbols.stringsEquiv, BMSZ.Counting.Symbols.freq_strings, BMSZ.Counting.Symbols.freq_zero, BMSZ.Counting.Symbols.freq_next, BMSZ.Counting.Symbols.freq_origin, BMSZ.Counting.Symbols.freq_at, BMSZ.Counting.Symbols.freq_absent, BMSZ.Counting.Symbols.freq_cartan, BMSZ.Counting.Symbols.freq_negative}
+  \lean{BMSZ.Counting.Symbols.standardWeights, BMSZ.Counting.Symbols.standard_freq, BMSZ.Counting.Symbols.IsSpectrum, BMSZ.Counting.Symbols.matchWeights, BMSZ.Counting.Symbols.matched, BMSZ.Counting.Symbols.IsSpectrum.basis, BMSZ.Counting.Symbols.IsSpectrum.on_basis, BMSZ.Counting.Symbols.IsSpectrum.rank, BMSZ.Counting.Symbols.isSpectrum, BMSZ.Counting.Symbols.extra, BMSZ.Counting.Symbols.good_spectrum, BMSZ.Counting.Symbols.bad_spectrum}
+  \lean{BMSZ.Counting.Symbols.hasWeight, BMSZ.Counting.Symbols.columnIndex, BMSZ.Counting.Symbols.column_bijective, BMSZ.Counting.Symbols.all_strings, BMSZ.Counting.Symbols.mixed_freq, BMSZ.Counting.Symbols.sum_freq, BMSZ.Counting.Symbols.sum_standard, BMSZ.Counting.Symbols.IsSpectrum.combine, BMSZ.Counting.Symbols.full_spectrum}
+  \uses{def:canonical_coordinates, prop:neutral, lem:decompose_mixed}
+  \leanok
+  Adjoin all negatives to these coordinates, and in type $C$
+  adjoin one more zero. There is a weight-preserving bijection
+  from this list to the basis of the original Jordan strings.
+  In particular, the number of coordinates in each factor
+  is its rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An integer $z$ occurs in a string of length $d$ exactly if
+  $|z|<d$ and $z\not\equiv d\pmod 2$. The unique position is
+  $(d-1-z)/2$. Counting columns by their index distinguishes
+  repeated strings. For positive $z=2t+1+p$ the count is $m_t$.
+  For $z=0$ it is the number of odd strings, which is odd only
+  on the good factor in type $C$. Add the multiplicities over
+  the two lists and use the fiber bijections at each integer.
+\end{proof}
+
+\begin{proposition}[The actual stabilizer]
+  \label{prop:actual_stabilizer}
+  \lean{BMSZ.Counting.Symbols.constant_stab, BMSZ.Counting.Symbols.fixed_abs, BMSZ.Counting.Symbols.next_stab, BMSZ.Counting.Symbols.empty_signed, BMSZ.Counting.Symbols.empty_left, BMSZ.Counting.Symbols.coords_range, BMSZ.Counting.Symbols.source_inj, BMSZ.Counting.Symbols.source_one, BMSZ.Counting.Symbols.coordEquiv, BMSZ.Counting.Symbols.trivial_range, BMSZ.Counting.Symbols.Stab, BMSZ.Counting.Symbols.stab_mult, BMSZ.Counting.Symbols.multiplicity_stab, BMSZ.Counting.Symbols.zero_coord, BMSZ.Counting.Symbols.odd_stabilizer}
+  \lean{BMSZ.Counting.Symbols.Component.coset, BMSZ.Counting.Symbols.Component.nonnegative, BMSZ.Counting.Symbols.Component.odd_stab, BMSZ.Counting.Symbols.B_coset, BMSZ.Counting.Symbols.G_coset, BMSZ.Counting.Symbols.integral_group, BMSZ.Counting.Symbols.actual_stab, BMSZ.Counting.Symbols.Component.subgroup, BMSZ.Counting.Symbols.Component.bad_subgroup, BMSZ.Counting.Symbols.Component.good_subgroup, BMSZ.Counting.Symbols.subgroup_product}
+  \uses{lem:exact_spectrum, thm:root_blocks}
+  \leanok
+  In the full signed group the stabilizer is the embedded product
+  \[
+     W_k\times\prod_{0\le t<N} S_{m_t}.
+  \]
+  In the even group replace $W_k$ by $W'_k$.
+  Under the product in (6.22) the stabilizer is the product of the
+  two corresponding subgroups.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A signed permutation preserves absolute weights. On a new
+  positive level, distinct from all preceding ones, every sign
+  must be positive. The initial zero block admits all signs.
+  It contains an element with odd sign product precisely when
+  $k>0$. The two factors have different parities of doubled
+  weights, so apply the lattice decomposition and the integral
+  reflection calculation to the reconstructed representative.
+\end{proof}
+
+\section{Induction before truncation}
+
+\begin{proposition}[Induced Hom dimensions]
+  \label{prop:walks_count}
+  \lean{BMSZ.Counting.Symbols.seed, BMSZ.Counting.Symbols.empty_col, BMSZ.Counting.Symbols.singleRow_col, BMSZ.Counting.Symbols.seed_read, BMSZ.Counting.Symbols.initial_iff, BMSZ.Counting.Symbols.empty_card, BMSZ.Counting.Symbols.singleRow_card, BMSZ.Counting.Symbols.from_empty, BMSZ.Counting.Symbols.initial_mult, BMSZ.Counting.Symbols.Before, BMSZ.Counting.Symbols.before, BMSZ.Counting.Symbols.priorEquiv, BMSZ.Counting.Symbols.stepIndex}
+  \lean{BMSZ.Counting.Symbols.Walk, BMSZ.Counting.Symbols.Walk.shorten, BMSZ.Counting.Symbols.Walk.extend, BMSZ.Counting.Symbols.Walk.splitLast, BMSZ.Counting.Symbols.Walk.startIndex, BMSZ.Counting.Symbols.Walk.indices}
+  \uses{prop:actual_stabilizer, cor:ordinary_factor, def:stage, lem:reconstruct_strips}
+  \leanok
+  In the full signed group the multiplicity of an ordered pair
+  $P$ in induction of the trivial character of the stabilizer
+  equals the number of chains from $((k),\varnothing)$ to $P$
+  with two horizontal strips of total size $m_t$ at step $t$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At the initial stage induction from the whole residual
+  signed group gives one copy of the trivial label. On adjoining
+  an ordinary permutation group, the right strip size is exactly
+  the difference of the right diagram sizes. The left strip
+  then has the complementary size. This gives a bijection of
+  the Pieri summands with all allowed predecessors. Splitting
+  off the last step and applying induction gives the result.
+\end{proof}
+
+\begin{theorem}[A single test on the endpoint]
+  \label{thm:cut_once}
+  \lean{BMSZ.Counting.Symbols.target, BMSZ.Counting.Symbols.gap, BMSZ.Counting.Symbols.Accepted, BMSZ.Counting.Symbols.target_step, BMSZ.Counting.Symbols.gap_add, BMSZ.Counting.Symbols.Strips.bound, BMSZ.Counting.Symbols.Walk.lastStrip, BMSZ.Counting.Symbols.Walk.bound, BMSZ.Counting.Symbols.Walk.split_test, BMSZ.Counting.Symbols.Walk.test_iff}
+  \lean{BMSZ.Counting.Symbols.Strips.stationary, BMSZ.Counting.Symbols.Widths.stop, BMSZ.Counting.Symbols.Chain.frozen, BMSZ.Counting.Symbols.Chain.forget, BMSZ.Counting.Symbols.Walk.upgrade, BMSZ.Counting.Symbols.cutMult, BMSZ.Counting.Symbols.cutIndices, BMSZ.Counting.Symbols.cutEquiv, BMSZ.Counting.Symbols.cut_exact, BMSZ.Counting.Symbols.good_mult, BMSZ.Counting.Symbols.bad_mult, BMSZ.Counting.Symbols.Component.test, BMSZ.Counting.Symbols.Component.count, BMSZ.Counting.Symbols.Component.count_eq, BMSZ.Counting.Symbols.Component.count_one}
+  \uses{prop:walks_count, lem:symbol_minimum, thm:symbol_cell}
+  \leanok
+  Subtract the degree of the initial symbol from the degree
+  of the endpoint. Retain the full multiplicity if twice this
+  difference is
+  \[
+       \sum_{0\le t<N}m_t(m_t-1)
+  \]
+  for all sufficiently large paddings, and zero otherwise.
+  The result is one exactly on the ordered outputs of
+  (8.6)--(8.9).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each difference along a chain is at least the corresponding
+  summand after doubling. The differences telescope, so equality
+  holds if and only if every step attains its bound. A strip
+  of size zero gives an identity step, so a retained finite
+  chain prolongs uniquely to the chains of
+  Chapter~\ref{chap:cell_symbols}. Their endpoints determine
+  the entire chains.
+\end{proof}
+
+\section{The even subgroup}
+
+\begin{lemma}[When both orders contribute]
+  \label{lem:both_orders}
+  \lean{BMSZ.Counting.Symbols.evenSum, BMSZ.Counting.Symbols.sum_score, BMSZ.Counting.Symbols.twice_swap, BMSZ.Counting.Symbols.accept_swap, BMSZ.Counting.Symbols.even_subgroup, BMSZ.Counting.Symbols.no_odd_subgroup, BMSZ.Counting.Symbols.Component.bothOrders, BMSZ.Counting.Symbols.Component.subgroup_iff, BMSZ.Counting.Symbols.Component.direct, BMSZ.Counting.Symbols.Component.direct_eq, BMSZ.Counting.Symbols.Component.truncated, BMSZ.Counting.Symbols.Component.truncated_eq}
+  \uses{prop:actual_stabilizer, thm:cut_once}
+  \leanok
+  Write $M(P,Q)$ for the retained full multiplicity and
+  $S$ for the full stabilizer. In $W'$ test the restriction
+  of the ordered pair against induction from $S\cap W'$.
+  After truncation the answer is
+  \[
+     M(P,Q)+\mathbf 1_{k>0}M(Q,P).
+  \]
+  At a nonempty diagonal this is the sum over both constituents.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $k=0$, the stabilizer is already even. Otherwise the
+  averaging projector for $S\cap W'$ is the sum of the
+  projectors for the trivial character and the sign product
+  of $S$. Twisting by the latter exchanges the two diagrams.
+  The degree test at defect zero is unchanged by this exchange,
+  since the entries occur in pairs and the last unmatched
+  entry of a sufficiently padded symbol has zero increment.
+\end{proof}
+
+\begin{proposition}[The diagonal constituent]
+  \label{prop:direct_branch}
+  \lean{BMSZ.Counting.Symbols.branch_at, BMSZ.Counting.Symbols.oriented_test, BMSZ.Counting.Symbols.from_opposites, BMSZ.Counting.Symbols.SplitAt, BMSZ.Counting.Symbols.split_at, BMSZ.Counting.Symbols.badSplit, BMSZ.Counting.Symbols.metaSplit, BMSZ.Counting.Symbols.exists_signs, BMSZ.Counting.Symbols.on_bad, BMSZ.Counting.Symbols.even_diagonal, BMSZ.Counting.Symbols.on_good}
+  \uses{lem:both_orders, thm:cartan_split_label, prop:double_spectrum}
+  \leanok
+  On an even diagonal $(P,P)$ with $|P|=n>0$ the signed
+  string representative selects type I precisely when the
+  number of negative coordinates is congruent to $n$ modulo
+  two. On the good factor in $\widetilde C$ use the nonnegative
+  representative. At rank zero there is one label.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The line fixed by the signed stabilizer has exchange eigenvalue
+  $(-1)^{\#\mathrm{negative}}$. Transport of the paired Cartan
+  contributes $(-1)^n$ to the type I convention.
+  The corresponding constituent has multiplicity one, the other
+  zero. On the bad part the signed representatives realize both
+  parities in positive rank. In $D$ the first column separates
+  the two diagrams whenever the good part is nonempty.
+  In $\widetilde C$ equality occurs exactly when there are no
+  primitive pairs, so the doubled string computation applies.
+\end{proof}
+
+\begin{theorem}[Proposition 8.3 in induced Hom dimensions]
+  \label{thm:direct_cell}
+  \lean{BMSZ.Counting.Symbols.B_truncated, BMSZ.Counting.Symbols.goodComponent, BMSZ.Counting.Symbols.ordered, BMSZ.Counting.Symbols.occurs, BMSZ.Counting.Symbols.occurs_iff, BMSZ.Counting.Symbols.both_iff, BMSZ.Counting.Symbols.M_exchange, BMSZ.Counting.Symbols.D_disjoint, BMSZ.Counting.Symbols.D_empty, BMSZ.Counting.Symbols.ordered_swap, BMSZ.Counting.Symbols.good_truncated, BMSZ.Counting.Symbols.G_truncated}
+  \lean{BMSZ.Counting.Symbols.joint, BMSZ.Counting.Symbols.joint_prod, BMSZ.Counting.Symbols.joint_value, BMSZ.Counting.Symbols.BranchTests, BMSZ.Counting.Symbols.joint_branches, BMSZ.Counting.Symbols.DirectSupport, BMSZ.Counting.Symbols.direct_parameter, BMSZ.Counting.Symbols.direct_support, BMSZ.Counting.Symbols.directCell, BMSZ.Counting.Symbols.directCell_apply, BMSZ.Counting.Symbols.special_direct}
+  \uses{thm:symbol_cell, prop:direct_branch, lem:both_orders}
+  \leanok
+  Apply the two degree tests to induction from the actual product
+  stabilizer and resolve diagonal constituents by
+  Proposition~\ref{prop:direct_branch}. The result is multiplicity
+  free. Its labels are in bijection with $\overline A(\check{\mathcal O})$
+  by the map of Proposition 8.3, with the unique special label
+  represented by $\varnothing$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The joint Hom dimension is the product of the factor
+  dimensions. On the bad factor only the prescribed pair occurs.
+  In the good $D$ factor with $k>0$, the first-column inequality
+  prevents both orders from being outputs. In $\widetilde C$
+  we have $k=0$, and complementary selections describe the same
+  restriction. Thus the induced calculation gives exactly the
+  support of Theorem~\ref{thm:symbol_cell}. Transfer the quotient
+  bijection and the interlacing test along this equality.
+\end{proof}
+
+The conclusion uses the classical symbol interpretation of the
+degree and of specialness. The Springer assertion (8.11) also
+requires the separate $j$-induction calculation.
