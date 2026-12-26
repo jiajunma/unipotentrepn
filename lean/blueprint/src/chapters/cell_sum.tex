@@ -1,0 +1,109 @@
+\chapter{Summing over the left cell}
+\label{chap:cell_sum}
+
+Counting (7.2) sums over distinct irreducible labels. A primitive
+selection is a convenient way to write a label. In type
+$\widetilde C$ two such selections can specify the same label.
+We keep this identification separate from the multiplicity of a
+label in coherent continuation.
+
+\begin{definition}[Indices and Cartan summands]
+  \label{def:cell_summand}
+  \lean{BMSZ.Counting.CellSum.Key, BMSZ.Counting.CellSum.keyOf, BMSZ.Counting.CellSum.choice, BMSZ.Counting.CellSum.key_choice, BMSZ.Counting.CellSum.finite_key, BMSZ.Counting.CellSum.selectedPair}
+  \lean{BMSZ.Counting.CellSum.BTerm, BMSZ.Counting.CellSum.CStarTerm, BMSZ.Counting.CellSum.DStarTerm, BMSZ.Counting.CellSum.term, BMSZ.Counting.CellSum.summand, BMSZ.Counting.CellSum.Cartan}
+  \uses{thm:direct_cell, thm:cartan_count}
+  \leanok
+  Write $K$ for the set of primitive selections on the good rows,
+  replacing a selection by its unordered pair in type $\widetilde C$.
+  For a selection $u$ let $T(u)$ index the Cartan terms of its
+  label. If the signature left after removing the bad columns
+  is impossible, put $T(u)=\varnothing$. Otherwise use the following
+  tests at that remaining signature.
+  \begin{itemize}
+    \item In type $B$ add both alternatives for the last coordinate
+      inside one summand. Multiply by the bad factor.
+    \item In types $C,D$ test the bad diagonal using (8.4).
+      Test the good pair in the signed group for $C$ and the even
+      subgroup for $D$.
+    \item In type $\widetilde C$ multiply the bad factor by the even
+      subgroup test on the good pair. The branch on the good rows
+      is always determined by (8.5).
+    \item In $C^*,D^*$ use the two successive inductions of
+      Corollary 6.15. Keep the branch of the bad factor in this test,
+      including when the good rows are empty.
+  \end{itemize}
+  For a multiplicity function $m$ on the cell, the pointwise Cartan
+  input says $m(\sigma_u)=\#T(u)$ for each $u$.
+\end{definition}
+
+\begin{lemma}[Changing a representative]
+  \label{lem:cell_representative}
+  \lean{BMSZ.Counting.CellSum.key_eq, BMSZ.Counting.CellSum.cellLabel, BMSZ.Counting.CellSum.cell_bijective, BMSZ.Counting.CellSum.cell, BMSZ.Counting.CellSum.cell_label, BMSZ.Counting.CellSum.cell_selected}
+  \lean{BMSZ.Counting.CellSum.evenOrder, BMSZ.Counting.CellSum.atChoice, BMSZ.Counting.CellSum.fibreAt, BMSZ.Counting.CellSum.mult_selected, BMSZ.Counting.CellSum.same_card, BMSZ.Counting.CellSum.compare_iff}
+  \uses{def:cell_summand, thm:direct_cell}
+  \leanok
+  The map from $K$ to the support $L$ of (7.1) is bijective.
+  Equivalent selections give summands of equal cardinality.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel relation of the map on selections is equality up to
+  complementation for $\widetilde C$ and equality for the other
+  types. The same relation describes the fibres over $K$.
+  In type $\widetilde C$, expand the even subgroup test into the
+  sum of the signed group tests indexed by the distinct orderings.
+  Both representatives give exactly this sum. There is only one
+  ordering on the diagonal.
+\end{proof}
+
+\begin{theorem}[Proposition 8.6 on the computed support]
+  \label{thm:cell_multiplicity}
+  \lean{BMSZ.Counting.CellSum.filtered, BMSZ.Counting.CellSum.change_test, BMSZ.Counting.CellSum.changeBranch, BMSZ.Counting.CellSum.commonLeft, BMSZ.Counting.CellSum.regroup, BMSZ.Counting.CellSum.Fibre, BMSZ.Counting.CellSum.totalEquiv}
+  \lean{BMSZ.Counting.CellSum.supportFinite, BMSZ.Counting.CellSum.fibreFinite, BMSZ.Counting.CellSum.mult, BMSZ.Counting.CellSum.sum_eq, BMSZ.Counting.CellSum.prop_8_6, BMSZ.Counting.CellSum.paths}
+  \leanok
+  \uses{lem:cell_representative, thm:cartan_count, thm:mixed_indices}
+  For every function $m$ satisfying the pointwise Cartan input,
+  \[
+    \sum_{\sigma\in L}m(\sigma)
+      = \#\mathrm{PBP}(\check{\mathcal O}_b)
+        \cdot\#\mathrm{PBP}_{G_g}(\check{\mathcal O}_g)
+  \]
+  in the relevant cases, and the sum is zero otherwise. The second
+  factor uses the family for the residual form of
+  Theorem~\ref{thm:mixed_indices}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reindex the disjoint union of the Cartan summands by $K$ using
+  Lemma~\ref{lem:cell_representative}. Pull out the bad factor when
+  it is independent of the good choice. In $B$ distribute the
+  disjoint union over the two coordinate choices. In the ordinary
+  even tests the source is restricted from the signed group, so both
+  constituents on a split diagonal have the same multiplicity.
+  No such replacement is made for the bad constituent in the
+  $D^*$ test. This gives exactly the index set of
+  Theorem~\ref{thm:cartan_count}, including its empty cases.
+\end{proof}
+
+\begin{corollary}[From (7.2) to the main counts]
+  \label{cor:cell_main}
+  \lean{BMSZ.Counting.CellSum.cor_8_7, BMSZ.Counting.CellSum.validated, BMSZ.Counting.CellSum.good_part, BMSZ.Counting.CellSum.good_labels, BMSZ.Counting.CellSum.irrelevant, BMSZ.Counting.CellSum.induction}
+  \leanok
+  \uses{thm:cell_multiplicity, thm:validated_count, cor:mixed_induction}
+  Assume (7.2) with these multiplicities. Then Corollary 8.7 holds
+  and the validated algorithm returns the number of representations.
+  For good parity this is the number of special paintings multiplied
+  by the decoration factor. For mixed parity the induction in
+  Theorem 2.20 is bijective under the two injectivity statements
+  in (9.5), commutativity of that diagram and the counts for the
+  two Levi factors.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Substitute Theorem~\ref{thm:cell_multiplicity} into (7.2).
+  For good parity there are no bad columns. For a relevant mixed
+  orbit the product is the cardinality of the inducing set by the
+  general linear painting bijection. Apply
+  Corollary~\ref{cor:mixed_induction}. In the irrelevant case the
+  finite target has cardinality zero.
+\end{proof}
