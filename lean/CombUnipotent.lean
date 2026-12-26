@@ -251,3 +251,4 @@ import CombUnipotent.Orbit.LeviColumns
 import CombUnipotent.Orbit.LeviSeparation
 import CombUnipotent.Orbit.LeviLevel
 import CombUnipotent.Orbit.LeviResidual
+import CombUnipotent.Orbit.LeviQuotient
