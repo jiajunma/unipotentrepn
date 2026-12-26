@@ -397,3 +397,4 @@ import CombUnipotent.Specht.RowInvariants
 import CombUnipotent.Specht.Outer
 import CombUnipotent.Specht.TypeACell
 import CombUnipotent.Specht.EvenAverage
+import CombUnipotent.Specht.EvenInduction
