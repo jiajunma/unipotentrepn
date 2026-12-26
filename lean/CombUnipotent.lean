@@ -338,3 +338,6 @@ import CombUnipotent.Specht.WeightedPaths
 import CombUnipotent.Specht.EvenNeighbours
 import CombUnipotent.Specht.EvenDegree
 import CombUnipotent.Specht.PairingSize
+import CombUnipotent.Specht.PairingAction
+import CombUnipotent.Specht.PairingColumns
+import CombUnipotent.Specht.PairingExpansion
