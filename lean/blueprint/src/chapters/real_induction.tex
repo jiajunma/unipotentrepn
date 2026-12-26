@@ -1,0 +1,213 @@
+\chapter{Open real orbits in Appendix A}
+\label{chap:real_induction}
+
+Let $E\subset V$ be a real isotropic subspace of complex dimension
+$k>0$ and let $P$ be its stabilizer. Put $V_0=E^\perp/E$. Take
+a real nilpotent $N$ on $V_0$ with real orbit $\mathcal O_0$.
+Throughout this chapter $G$ is the full real isometry group.
+We assume (A.6), namely $c_2(N)\le k$. Write
+\[
+ \mathcal F=\mathcal O_0+\mathfrak u_{\mathbb R},\qquad
+ \mathcal F_N=N+\mathfrak u_{\mathbb R},
+\]
+using zero on the general linear factor. Our goal is to recover
+the induction of Section 9.6 from the topology of $\mathcal F$.
+
+\begin{definition}[Definitions A.1 and A.2]
+  \label{def:open_cycle}
+  \lean{BMSZ.Orbit.RealOrbit, BMSZ.Orbit.OpenOrbit, BMSZ.Orbit.OpenCycle, BMSZ.Orbit.OpenCycle.unique, BMSZ.Orbit.OpenCycle.orbit_iff, BMSZ.Orbit.OpenCycle.index_eq}
+  \lean{BMSZ.Orbit.Parabolic.fibre, BMSZ.Orbit.Parabolic.family, BMSZ.Orbit.Isotropic.realTranslate, BMSZ.Orbit.Isotropic.realFamily, BMSZ.Orbit.Isotropic.realInductionSet}
+  \leanok
+  \uses{def:central_index, thm:real_nilpotent}
+  A real orbit is induced if its intersection with $\mathcal F$
+  is nonempty and relatively open for the Euclidean topology.
+  Its coefficient is $[Z_G(X):Z_P(X)]$ at any point $X$ of this
+  intersection. The formalized cycle condition requires the same
+  coefficient at every point.
+\end{definition}
+
+\section{Two changes of coordinates}
+
+\begin{lemma}[Reduction to a fixed complement]
+  \label{lem:real_shear}
+  \lean{BMSZ.Orbit.Intertwines.factor, BMSZ.Orbit.Parabolic.Over, BMSZ.Orbit.Parabolic.Over.index, BMSZ.Orbit.Parabolic.shear, BMSZ.Orbit.Parabolic.WittData.shear_form, BMSZ.Orbit.Parabolic.WittData.shear_real, BMSZ.Orbit.Parabolic.WittData.shear_over}
+  \lean{BMSZ.Orbit.Parabolic.WittData.raw, BMSZ.Orbit.Parabolic.WittData.to_slice, BMSZ.Orbit.Parabolic.WittData.lift_S, BMSZ.Orbit.Parabolic.WittData.polarize, BMSZ.Orbit.Parabolic.WittData.to_corner, BMSZ.Orbit.Parabolic.WittData.normalize}
+  \leanok
+  \uses{def:parabolic_block, lem:real_extension, lem:fixed_L0, lem:transport_index}
+  In Witt coordinates $E,V_0,E'$ write a general element of
+  $\mathcal F_N$ as in (A.4), with $A=-S^*$. Fix any stable
+  complement $L_0$ to $\operatorname{im}N$. By real unipotent
+  conjugations fixing $E$ pointwise we can arrange that
+  \[
+     \operatorname{im}S\subset L_0,\qquad \ker S+\ker T=E'.
+  \]
+  This preserves $A|_{\ker N}$ and the relative index.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any intertwiner $B\colon V_0\to E$, put $R=-B^*$. The matrix
+  \[
+   \begin{pmatrix}1&B&BR/2\\0&1&R\\0&0&1\end{pmatrix}
+  \]
+  is a real isometry. Conjugation sends $A$ to $A'=A+BN$,
+  $S$ to $S-NR$, and $T$ to $T+BS-A'R$. Take $A'$ to be $A$
+  composed with the projection onto $\ker N$ along $L_0^\perp$.
+  The difference $A'-A$ factors through $N$, and averaging a
+  factorization with its conjugate gives the required real $B$.
+  This proves the first assertion.
+
+  With these new blocks fix a real projection $p$ onto $\ker S$.
+  Write $t(w,z)=D(Tw,z)$. Choose $B$ with $BN=0$ and
+  \[
+     D(BSw,z)=\tfrac12 t(pw-w,z+pz).
+  \]
+  This is possible since the right side vanishes for $w\in\ker S$
+  and $\operatorname{im}S$ misses $\operatorname{im}N$. The change
+  of $t$ is the displayed form minus $\epsilon$ times its transpose.
+  The result is $t(pw,pz)$. This step leaves $S$ unchanged and
+  works even for degenerate restrictions.
+\end{proof}
+
+\begin{proposition}[A test on three powers]
+  \label{prop:real_sharp}
+  \lean{BMSZ.Orbit.RegularForm.of_bound, BMSZ.Orbit.Parabolic.Sharp, BMSZ.Orbit.Parabolic.disjoint_of_three, BMSZ.Orbit.Parabolic.Compatible.defect, BMSZ.Orbit.Parabolic.Compatible.rank_two_formula, BMSZ.Orbit.Parabolic.Compatible.representative, BMSZ.Orbit.Parabolic.Representative.sharp}
+  \lean{BMSZ.Orbit.Parabolic.Sharp.of_columns, BMSZ.Orbit.Parabolic.Sharp.mono, BMSZ.Orbit.Parabolic.WittData.sharp_normal, BMSZ.Orbit.Parabolic.WittData.sharp_iff, BMSZ.Orbit.Parabolic.WittData.sharp_index}
+  \leanok
+  \uses{lem:real_shear, thm:parabolic_columns, thm:matrix_cycle}
+  Put $u=\dim\ker N$, $d=(u-k)_+$, $a=(k-u)_+$.
+  Let $\alpha$ be $a\bmod 2$ in orthogonal type and zero otherwise.
+  Let $\beta$ be $d\bmod 2$ in symplectic type and zero otherwise.
+  For an arbitrary $X\in\mathcal F_N$ the conditions
+  \[
+   \dim\ker X\le k+d+\alpha,\qquad
+   \operatorname{rank} X^2\ge\dim V_0-d-\beta,\qquad
+   \operatorname{rank} X^3\ge\operatorname{rank}N
+  \]
+  are equivalent to the columns of Theorem~\ref{thm:orbit_induction}.
+  Every such $X$ is conjugate under the stabilizer of $E$ to one
+  of the representatives of Definition~\ref{def:parabolic_block}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:real_shear} and put $F=\ker N\cap\ker A$.
+  The third power factors through $\operatorname{im}N$ followed
+  by $v\mapsto(Av,Nv,0)$, so $F\cap\operatorname{im}N=0$.
+  The block calculation gives
+  \[
+  \begin{aligned}
+   \dim\ker X &= k+\dim F+\dim(\ker S\cap\ker T),\\
+   \operatorname{rank} X^2 &=\dim V_0-\dim F-\dim\operatorname{rad}F,\\
+   \dim\ker S+u &= k+\dim F .
+  \end{aligned}
+  \]
+  For $u\le k$ the second inequality forces $F=0$. The first
+  gives regularity on $\ker S$. For $u>k$ the first forces
+  $\dim F=d$ and $\ker S=0$, whence $T=0$. The second gives
+  regularity of $F$. These are exactly the two cases required.
+  Conversely the three bounds follow at once from the columns.
+\end{proof}
+
+\section{The Euclidean topology}
+
+\begin{lemma}[Local constancy at fixed ranks]
+  \label{lem:euclidean_inertia}
+  \lean{BMSZ.Orbit.Euclidean.topology, BMSZ.Orbit.Euclidean.agrees, BMSZ.Orbit.Euclidean.OpenIn, BMSZ.Orbit.Euclidean.DenseIn, BMSZ.Orbit.Euclidean.polynomial, BMSZ.Orbit.Euclidean.ranks_near}
+  \lean{BMSZ.Orbit.Euclidean.form_entry, BMSZ.Orbit.Euclidean.frame_continuous, BMSZ.Orbit.Euclidean.positive_near, BMSZ.Orbit.Euclidean.frame_near, BMSZ.Orbit.Euclidean.index_near, BMSZ.Orbit.Euclidean.total_near, BMSZ.Orbit.Euclidean.conjugate_near}
+  \leanok
+  \uses{thm:primitive_recursion, thm:real_nilpotent, lem:rank_open}
+  A real nilpotent $X$ has a neighbourhood in which every real
+  skew matrix with the same power ranks is real conjugate to $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use all complex linear coordinates to give the usual topology
+  on the matrix space. For the form of degree $n$ on the entire
+  space choose a frame attaining its positive index. On the unit
+  sphere of the parameter space the associated quadratic function
+  is strictly positive. Joint continuity and compactness give one
+  neighbourhood in which this still holds on the whole sphere.
+  Repeat for the negative index. The sum of the two indices is
+  the rank of the $n$-th power, so neither can change at fixed ranks.
+  There are only finitely many nonzero powers. The recursion in
+  Theorem~\ref{thm:primitive_recursion} recovers the two primitive
+  indices at every length. Apply the real orbit classification.
+\end{proof}
+
+\begin{theorem}[The open intersections]
+  \label{thm:real_open}
+  \lean{BMSZ.Orbit.Euclidean.line, BMSZ.Orbit.Euclidean.dense_of_lines, BMSZ.Orbit.Euclidean.DenseIn.meets, BMSZ.Orbit.Euclidean.dense_ranks, BMSZ.Orbit.Euclidean.rank_upper, BMSZ.Orbit.Euclidean.open_orbit_iff}
+  \lean{BMSZ.Orbit.Parabolic.fibre_line, BMSZ.Orbit.Parabolic.same_source, BMSZ.Orbit.Parabolic.same_bound, BMSZ.Orbit.Parabolic.WittData.fibre_exists, BMSZ.Orbit.Parabolic.WittData.fibre_shape, BMSZ.Orbit.Parabolic.family_real}
+  \lean{BMSZ.Orbit.Parabolic.WittData.family_rigid, BMSZ.Orbit.Parabolic.WittData.family_dense, BMSZ.Orbit.Parabolic.WittData.family_bound, BMSZ.Orbit.Parabolic.WittData.family_open_iff}
+  \leanok
+  \uses{def:open_cycle, prop:real_sharp, lem:euclidean_inertia, thm:all_representatives}
+  An orbit meeting $\mathcal F$ has relatively open intersection
+  with it precisely when its columns are those of Section 9.6.
+  The same criterion holds on $\mathcal F_N$ and on every nonempty
+  union of such translates.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Through each point take the real affine line to a representative
+  in its own translate. Along this line the rank bounds at the
+  representative persist off finitely many parameters by the
+  polynomial minors of Lemma~\ref{lem:rank_open}. Thus the
+  specified shape occurs densely. Its ranks bound all others
+  by lower semicontinuity. Every open intersection must meet
+  that shape. Conversely the rank bounds hold near every matrix
+  of this shape, so Lemma~\ref{lem:euclidean_inertia} gives openness
+  for the individual real orbit.
+\end{proof}
+
+\section{The integral map}
+
+\begin{theorem}[Induced real orbits and multiplicities]
+  \label{thm:open_cycle}
+  \lean{BMSZ.Orbit.Parabolic.WittData.family_index, BMSZ.Orbit.Parabolic.WittData.open_cycle, BMSZ.Orbit.Parabolic.WittData.open_cycle_iff, BMSZ.Orbit.Parabolic.WittData.prop_A_6_7}
+  \lean{BMSZ.Orbit.Euclidean.continuous_linear, BMSZ.Orbit.Euclidean.openIn_iff, BMSZ.Orbit.Conjugate.open_iff, BMSZ.Orbit.OpenCycle.map, BMSZ.Orbit.Parabolic.WittData.last_zero, BMSZ.Orbit.Parabolic.WittData.fibre_iff}
+  \lean{BMSZ.Orbit.Isotropic.diagonal_real, BMSZ.Orbit.Isotropic.realTranslate_iff, BMSZ.Orbit.Isotropic.coordinate_translate, BMSZ.Orbit.Isotropic.coordinate_family, BMSZ.Orbit.Isotropic.family_nilpotent, BMSZ.Orbit.Isotropic.family_cycle}
+  \lean{BMSZ.Orbit.Isotropic.induction_nilpotent, BMSZ.Orbit.Isotropic.induction_cycle, BMSZ.Orbit.Isotropic.translate_cycle, BMSZ.Orbit.Isotropic.induction_iff, BMSZ.Orbit.Isotropic.induced_orbit_iff, BMSZ.Orbit.Isotropic.induced_index}
+  \leanok
+  \uses{thm:real_open, thm:parabolic_index, thm:matrix_cycle, prop:witt_coordinates, lem:levi_affine}
+  The cycles of Definition~\ref{def:open_cycle} for $\mathcal F$
+  and $\mathcal F_N$ coincide. They are the signed sum in
+  (9.36)--(9.37) with the correction of
+  Corollary~\ref{cor:negative_induction}. At every point of
+  an open intersection the relative index is $1+\alpha+\beta$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the original space, the equations are $X(E)=0$ and
+  $X|_{E^\perp/E}=N$ for a fixed translate. Skewness forces the
+  last row of blocks to vanish and the two adjacent entries to
+  be negative adjoints. This recovers (A.4). Changes of Witt
+  coordinates preserve relative openness, real conjugacy and
+  the relative index. Apply Proposition~\ref{prop:real_sharp} to
+  any point of an open intersection, then apply the representative
+  calculation of Theorem~\ref{thm:matrix_cycle}. Conversely every
+  term is realized in the fixed translate, where it has the
+  required shape. Theorem~\ref{thm:real_open} applies in both sets.
+\end{proof}
+
+\begin{corollary}[Construction (9.38) on real orbit classes]
+  \label{cor:open_map}
+  \lean{BMSZ.Orbit.Isotropic.GeometricCycle, BMSZ.Orbit.Isotropic.GeometricCycle.unique, BMSZ.Orbit.Isotropic.open_columns, BMSZ.Orbit.Isotropic.geometric_basis, BMSZ.Orbit.Isotropic.geometric_cycle_iff}
+  \lean{BMSZ.Orbit.Isotropic.GeometricRule, BMSZ.Orbit.Isotropic.geometric_iff_matrix, BMSZ.Orbit.Isotropic.geometric_rule_iff, BMSZ.Orbit.Isotropic.geometric_unique, BMSZ.Orbit.Isotropic.geometric_formula, BMSZ.Orbit.Isotropic.geometric_eq_938}
+  \leanok
+  \uses{thm:open_cycle, thm:orbit_map}
+  Geometric induction on a fixed input shape determines a unique
+  linear map of integral cycles indexed by real matrix classes.
+  It is injective and agrees with signed induction after encoding.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Every open orbit has the required shape. On each basis element
+  Theorem~\ref{thm:open_cycle} gives exactly the support and
+  coefficients of Theorem~\ref{thm:orbit_map}. Apply its uniqueness
+  assertion and expand the input over its finite support.
+\end{proof}
+
+This proves the orbit calculation used in Proposition 9.5.
+Identifying the sum of induced orbits with the wavefront cycle of
+an induced representation uses Theorem A.3. The passage to weak
+associated cycles also uses Schmid--Vilonen and the
+Kostant--Sekiguchi correspondence.

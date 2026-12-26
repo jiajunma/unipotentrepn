@@ -205,7 +205,12 @@ v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ �
 Jordan 列长和 (9.9) 的总签名。[Witt 分解下的诱导](../lean/CombUnipotent/Orbit/WittSignature.lean)
 从矩阵同时读出两端的图，并证明目标图是源图的一个唯一参数项。
 [矩阵实现](../lean/CombUnipotent/Orbit/MatrixInduction.lean) 反向构造每个带符号项，
-并核对中心化子指数给出的系数。几何上的开轨道刻画和波前循环比较仍是输入。
+并核对中心化子指数给出的系数。
+[开轨道判据](../lean/CombUnipotent/Orbit/ParabolicGeometry.lean)证明在实抛物子代数中，
+与 $\mathcal O_0+\mathfrak u_{\mathbb R}$ 相交的轨道满足定义 A.1 当且仅当具有修正后的分拆。
+[原群上的计算](../lean/CombUnipotent/Orbit/AmbientOpen.lean)在交集的每一点验证重数，
+[几何诱导映射](../lean/CombUnipotent/Orbit/GeometricMap.lean)证明了 (9.38) 的整数线性延拓。
+定理 A.3 和波前循环到弱伴随循环的比较仍是表示论输入。
 
 ## 5. 实现与证明边界
 
@@ -218,7 +223,8 @@ compute_AC 使用特殊形状上的涂色，选择集另行下降。Counting 中
 没有宣称与历史程序在任意输入上逐行等价。
 
 全局证明进度见 [蓝图末章](../lean/blueprint/src/chapters/status.tex)。
-特别地，完整双射仍需将一般轨道上的非消失、恢复参数和目标基数连接起来。
+[穷尽性证明](../lean/blueprint/src/chapters/exhaustion.tex)把非消失、参数恢复和基数上界
+连接到定理 3.16(b)，并列出使用的表示论假设。
 
 ## 6. 对主定理的影响
 

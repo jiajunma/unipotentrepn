@@ -24,8 +24,9 @@ The [converse construction](https://jiajunma.github.io/unipotentrepn/reader.html
 realizes every signed summand for any fixed complement in (A.7).
 The [matrix cycle](https://jiajunma.github.io/unipotentrepn/reader.html#thm:matrix_cycle)
 has exactly this support with coefficients given by the actual
-centralizer indices. Open orbit geometry and the wavefront comparison
-are external inputs for Proposition 9.5.
+centralizer indices. The [open intersection theorem](https://jiajunma.github.io/unipotentrepn/reader.html#thm:open_cycle)
+recovers this cycle directly from Definitions A.1 and A.2.
+Proposition 9.5 still uses the representation-theoretic wavefront comparison.
 For an arbitrary dual orbit, the
 [mixed-parity calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:levi)
 computes both sides of the partition identity in counting (2.11).
@@ -108,8 +109,8 @@ determines the special orbit and the inducing parabolic class in Counting (2.11)
 The [real orbit classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:real_nilpotent)
 identifies the matrix quotient by the full real isometry group with
 the signed diagrams. It gives the
-[unique integral induction map](https://jiajunma.github.io/unipotentrepn/reader.html#thm:orbit_map)
-on conjugacy classes satisfying the Appendix A matrix rule. The
+[unique integral induction map](https://jiajunma.github.io/unipotentrepn/reader.html#cor:open_map)
+on conjugacy classes determined by geometric induction. The
 [signature test](https://jiajunma.github.io/unipotentrepn/reader.html#thm:real_shape)
 and the [special branch test](https://jiajunma.github.io/unipotentrepn/reader.html#prop:real_at)
 decide existence on a given real form. The
