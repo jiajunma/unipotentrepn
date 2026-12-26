@@ -431,3 +431,5 @@ import CombUnipotent.Specht.RenameLabel
 import CombUnipotent.Specht.SignedCover
 import CombUnipotent.Specht.BranchSplit
 import CombUnipotent.Specht.EvenComplete
+import CombUnipotent.Specht.EtaOrientation
+import CombUnipotent.Specht.EtaConstituents
