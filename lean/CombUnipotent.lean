@@ -402,3 +402,4 @@ import CombUnipotent.Specht.LineBlocks
 import CombUnipotent.Specht.LinearTests
 import CombUnipotent.Specht.OrthogonalTerm
 import CombUnipotent.Specht.OrthogonalSplit
+import CombUnipotent.CountingProof.Standalone
