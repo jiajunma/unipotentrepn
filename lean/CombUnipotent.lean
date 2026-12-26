@@ -565,3 +565,11 @@ import CombUnipotent.Cartans.Blocks
 import CombUnipotent.Cartans.OrbitMatch
 import CombUnipotent.Theory.Packet
 import CombUnipotent.Theory.PacketProof
+import CombUnipotent.Theory.Scoped
+import CombUnipotent.Theory.Exhaust
+import CombUnipotent.Continuation.TensorWall
+import CombUnipotent.Continuation.OnTheWall
+import CombUnipotent.Continuation.Prop616
+import CombUnipotent.Continuation.Join
+import CombUnipotent.Theory.Mixed
+import CombUnipotent.Theory.Orthogonal
