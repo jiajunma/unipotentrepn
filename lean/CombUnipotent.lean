@@ -525,3 +525,9 @@ import CombUnipotent.JInduction.Passage
 import CombUnipotent.JInduction.Definition
 import CombUnipotent.JInduction.EvenFirst
 import CombUnipotent.JInduction.Special
+import CombUnipotent.JInduction.Product
+import CombUnipotent.JInduction.Inputs
+import CombUnipotent.JInduction.Induce
+import CombUnipotent.JInduction.Empty
+import CombUnipotent.JInduction.Group
+import CombUnipotent.JInduction.Springer
