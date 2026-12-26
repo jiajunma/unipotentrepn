@@ -311,3 +311,4 @@ import CombUnipotent.CountingProof.WeylReciprocity
 import CombUnipotent.CountingProof.WeylDiagonal
 import CombUnipotent.CountingProof.WeylCorrection
 import CombUnipotent.CountingProof.CycleReversal
+import CombUnipotent.CountingProof.CyclicMetric
