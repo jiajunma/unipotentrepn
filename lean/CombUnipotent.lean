@@ -383,3 +383,6 @@ import CombUnipotent.CountingProof.LatticeWeyl
 import CombUnipotent.CountingProof.LatticeIndex
 import CombUnipotent.CountingProof.Dominance
 import CombUnipotent.CountingProof.WeylCharacters
+import CombUnipotent.CountingProof.ChamberSort
+import CombUnipotent.CountingProof.ChamberUnique
+import CombUnipotent.CountingProof.ChamberChoice
