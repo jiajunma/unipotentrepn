@@ -454,3 +454,6 @@ import CombUnipotent.Specht.PathAssembly
 import CombUnipotent.Specht.OrbitLayouts
 import CombUnipotent.Specht.CartanSignatures
 import CombUnipotent.Specht.SignedCount
+import CombUnipotent.Specht.TwoCosets
+import CombUnipotent.Specht.OddTrace
+import CombUnipotent.Specht.InduceLabels
