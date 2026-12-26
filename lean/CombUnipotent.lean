@@ -374,3 +374,4 @@ import CombUnipotent.Specht.DoubleStrings
 import CombUnipotent.Specht.DoubleDiagram
 import CombUnipotent.Specht.DoubleLabels
 import CombUnipotent.Specht.DoubleCount
+import CombUnipotent.CountingProof.WeightCoset
