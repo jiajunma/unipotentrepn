@@ -420,3 +420,4 @@ import CombUnipotent.Specht.BiSimple
 import CombUnipotent.Specht.YoungExpansion
 import CombUnipotent.Specht.ColorRegular
 import CombUnipotent.Specht.BiRegular
+import CombUnipotent.Specht.BiComplete
