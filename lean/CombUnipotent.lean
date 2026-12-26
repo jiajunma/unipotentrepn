@@ -390,3 +390,4 @@ import CombUnipotent.CountingProof.WeightStabilizer
 import CombUnipotent.Specht.StringRows
 import CombUnipotent.Specht.RowGroup
 import CombUnipotent.Specht.TypeAStabilizer
+import CombUnipotent.Specht.YoungSign
