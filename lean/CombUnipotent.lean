@@ -308,3 +308,4 @@ import CombUnipotent.CountingProof.WeylSimple
 import CombUnipotent.CountingProof.WeylSplit
 import CombUnipotent.CountingProof.WeylComponents
 import CombUnipotent.CountingProof.WeylReciprocity
+import CombUnipotent.CountingProof.WeylDiagonal
