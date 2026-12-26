@@ -276,3 +276,4 @@ import CombUnipotent.Orbit.ParabolicSharp
 import CombUnipotent.Orbit.ParabolicRecognition
 import CombUnipotent.Orbit.EuclideanTopology
 import CombUnipotent.Orbit.EuclideanInertia
+import CombUnipotent.Orbit.OpenOrbit
