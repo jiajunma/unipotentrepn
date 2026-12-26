@@ -485,3 +485,4 @@ import CombUnipotent.Cell.Strips
 import CombUnipotent.Cell.Chain
 import CombUnipotent.Cell.Supports
 import CombUnipotent.Cell.Parameters
+import CombUnipotent.Cell.Quotient
