@@ -315,3 +315,4 @@ import CombUnipotent.CountingProof.CyclicMetric
 import CombUnipotent.CountingProof.SimpleSummand
 import CombUnipotent.CountingProof.SymmetricTrace
 import CombUnipotent.CountingProof.SymmetricMetric
+import CombUnipotent.LocalAssumptions
