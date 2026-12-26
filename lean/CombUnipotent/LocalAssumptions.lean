@@ -2,6 +2,7 @@ import CombUnipotent.Theory.Howe
 import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
+import CombUnipotent.Theory.TypeAProof
 
 /-!
 # The local ledger of external theorems
@@ -23,6 +24,8 @@ structure LocalData where
   groups : Set RealGroup := ∅
   restrictions : Set IndexTwo := ∅
   packets : Set Packet := ∅
+  typeA : Set A.Problem := ∅
+  reductions : Set A.Reduction := ∅
 
 /-- Only external theorems. Recursion (3.16), cycle comparison, packet
 membership and the combinatorial calculations are separate obligations. -/
@@ -42,6 +45,15 @@ class LocalAssumptions (D : LocalData) : Prop where
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
   standard : ∀ P ∈ D.packets, P.Standard
   cartanCharts : ∀ P ∈ D.packets, P.CartanCharts
+  aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
+  aFiltration : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Filtration P
+  aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
+  aCartans : ∀ P ∈ D.typeA, P.Cartans
+  vogan : ∀ L : A.Linear, .linear L ∈ D.typeA → L.Vogan
+  topCells : ∀ {xs : DualPart} {hs : xs.SortedGE} {cv : Bool} {pq : Orbit.Signs}
+    (P : A.Unitary hs cv pq), .unitary P ∈ D.typeA → TypeA.Good cv xs → P.TopCells
+  lands : ∀ J ∈ D.reductions, J.Lands
+  barbasch : ∀ J ∈ D.reductions, J.Barbasch
 
 namespace Theory
 variable {D : LocalData} [LocalAssumptions D]
