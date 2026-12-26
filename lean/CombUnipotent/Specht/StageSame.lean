@@ -33,8 +33,7 @@ def leftTwice (col : Bool) (a b : ℕ) (P Q : YoungDiagram) :
   let F : Twice col a b P → Slice col (.same false) (a,b) P Q :=
     fun t ↦ ⟨⟨doublePassage t,stationary _ _ _ _⟩,by
       simp [Stage.size,Stage.first,Stage.second,doublePassage,stationary,
-        (prior_spec.mp t.2.prop).2,(prior_spec.mp t.1.prop).2]
-      rfl⟩
+        (prior_spec.mp t.2.prop).2,(prior_spec.mp t.1.prop).2]⟩
   refine Equiv.ofBijective F ⟨?_,?_⟩
   · rintro ⟨⟨m,hm⟩,⟨s,hs⟩⟩ ⟨⟨n,hn⟩,⟨r,hr⟩⟩ h
     have he : m = n := congrArg (fun u ↦ u.val.left.mid) h
@@ -45,16 +44,15 @@ def leftTwice (col : Bool) (a b : ℕ) (P Q : YoungDiagram) :
     have hr := resting r
     subst r
     simp [Stage.size,Stage.first,Stage.second,stationary] at ht
-    exact ⟨⟨⟨l.mid,prior_spec.mpr ⟨l.two,(Prod.mk.inj ht).2⟩⟩,
-      ⟨l.start,prior_spec.mpr ⟨l.one,(Prod.mk.inj ht).1⟩⟩⟩,rfl⟩
+    exact ⟨⟨⟨l.mid,prior_spec.mpr ⟨l.two,ht.2⟩⟩,
+      ⟨l.start,prior_spec.mpr ⟨l.one,ht.1⟩⟩⟩,rfl⟩
 
 def rightTwice (col : Bool) (a b : ℕ) (P Q : YoungDiagram) :
     Twice col a b Q ≃ Slice col (.same true) (a,b) P Q := by
   let F : Twice col a b Q → Slice col (.same true) (a,b) P Q :=
     fun t ↦ ⟨⟨stationary _ _ _ _,doublePassage t⟩,by
       simp [Stage.size,Stage.first,Stage.second,doublePassage,stationary,
-        (prior_spec.mp t.2.prop).2,(prior_spec.mp t.1.prop).2]
-      rfl⟩
+        (prior_spec.mp t.2.prop).2,(prior_spec.mp t.1.prop).2]⟩
   refine Equiv.ofBijective F ⟨?_,?_⟩
   · rintro ⟨⟨m,hm⟩,⟨s,hs⟩⟩ ⟨⟨n,hn⟩,⟨r,hr⟩⟩ h
     have he : m = n := congrArg (fun u ↦ u.val.right.mid) h
@@ -65,7 +63,7 @@ def rightTwice (col : Bool) (a b : ℕ) (P Q : YoungDiagram) :
     have hl := resting l
     subst l
     simp [Stage.size,Stage.first,Stage.second,stationary] at ht
-    exact ⟨⟨⟨r.mid,prior_spec.mpr ⟨r.two,(Prod.mk.inj ht).2⟩⟩,
-      ⟨r.start,prior_spec.mpr ⟨r.one,(Prod.mk.inj ht).1⟩⟩⟩,rfl⟩
+    exact ⟨⟨⟨r.mid,prior_spec.mpr ⟨r.two,ht.2⟩⟩,
+      ⟨r.start,prior_spec.mpr ⟨r.one,ht.1⟩⟩⟩,rfl⟩
 
 end BMSZ.Counting.Wreath

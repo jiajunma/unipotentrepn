@@ -22,7 +22,7 @@ inductive Layout
 
 namespace Layout
 
-def Size : Layout → Type
+abbrev Size : Layout → Type
   | .absent => Unit
   | .same _ => ℕ × ℕ
   | .across _ => ℕ
@@ -45,7 +45,6 @@ def amount : (m : Layout) → m.Size → ℕ
 theorem rank_attach (S : Source) (col : Bool) (m : Layout) (k : m.Size) :
     (m.attach S col k).rank = S.rank + m.amount k := by
   cases m <;> simp [attach,amount,Nat.add_assoc]
-  exact S.rank_ordinary col k
 
 end Layout
 
