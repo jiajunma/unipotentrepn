@@ -335,3 +335,6 @@ import CombUnipotent.Specht.RowPieri
 import CombUnipotent.Specht.RowTransport
 import CombUnipotent.Specht.StripMultiplicity
 import CombUnipotent.Specht.WeightedPaths
+import CombUnipotent.Specht.EvenNeighbours
+import CombUnipotent.Specht.EvenDegree
+import CombUnipotent.Specht.PairingSize
