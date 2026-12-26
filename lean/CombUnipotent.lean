@@ -443,3 +443,5 @@ import CombUnipotent.Specht.ExtraAverage
 import CombUnipotent.Specht.ExtraStrip
 import CombUnipotent.Specht.LeftStrip
 import CombUnipotent.Specht.BlockCoefficients
+import CombUnipotent.Specht.Source
+import CombUnipotent.Specht.Predecessors
