@@ -435,3 +435,5 @@ import CombUnipotent.Specht.EtaOrientation
 import CombUnipotent.Specht.EtaConstituents
 import CombUnipotent.Specht.EtaExhaustion
 import CombUnipotent.Specht.EtaSigned
+import CombUnipotent.Specht.PermFactors
+import CombUnipotent.Specht.StripAverage
