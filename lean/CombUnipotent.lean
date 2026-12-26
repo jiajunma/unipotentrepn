@@ -395,3 +395,4 @@ import CombUnipotent.Specht.Monomials
 import CombUnipotent.Specht.FirstDegree
 import CombUnipotent.Specht.RowInvariants
 import CombUnipotent.Specht.Outer
+import CombUnipotent.Specht.TypeACell
