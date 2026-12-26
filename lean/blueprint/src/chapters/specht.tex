@@ -1,0 +1,154 @@
+\chapter{The Pieri rule and its multiplicities}
+\label{chap:specht}
+
+We prove the rule used after (7.10) and (8.16) of [BMSZb].
+The proof works over $\mathbb C$, including rank zero.
+Our Specht modules and the first nonzero map use the
+\texttt{OAI.Saxl} library, adapted from OpenAI's
+\texttt{openai/math} at revision \texttt{25d68c0}.
+For the precise attribution and file list see
+\texttt{CombUnipotent/Specht/README.md}.
+
+\section{Restriction}
+
+\begin{definition}[The two spaces of maps]
+  \label{def:pieri_hom}
+  \lean{OAI.Saxl.Tableau, OAI.Saxl.canonicalTableau, OAI.Saxl.wordRep, OAI.Saxl.polytabloid, OAI.Saxl.spechtRep, OAI.Saxl.spechtSub_tableau_independent}
+  \lean{BMSZ.Counting.Pieri.rowSpace, BMSZ.Counting.Pieri.columnSpace, BMSZ.Counting.Pieri.mem_columnSpace}
+  \leanok
+  For $P$ of size $a$, $Q$ of size $n$, fix an embedding of the
+  $a$ letters in the $n$ letters. Write $S^P,S^Q$ for the Specht
+  modules. On restricting $S^Q$ to the setwise stabilizer
+  $S_a\times S_{n-a}$, take maps to $S^P$ with the complementary
+  group acting either trivially or by sign. Call the two dimensions
+  $m_r(P,Q)$ and $m_c(P,Q)$. They are zero if $a>n$.
+  For a permutation $g$ preserving the subset with restriction $h$,
+  the sign on the complement is $\mathrm{sgn}(g)\mathrm{sgn}(h)$.
+\end{definition}
+
+\begin{lemma}[Nonzero maps]
+  \label{lem:strip_maps}
+  \lean{OAI.Saxl.HorizontalStrip, OAI.Saxl.wordRestrict, OAI.Saxl.strip_contraction_pair, OAI.Saxl.pieri_strip_restriction, OAI.Saxl.specht_sign_transpose}
+  \lean{BMSZ.Counting.Pieri.horizontal_cells, BMSZ.Counting.Pieri.vertical_cells, BMSZ.Counting.Pieri.row_restriction, BMSZ.Counting.Pieri.column_restriction}
+  \leanok
+  \uses{def:pieri_hom, def:pieri}
+  If $Q/P$ is horizontal then $m_r(P,Q)>0$. If $Q/P$ is
+  vertical then $m_c(P,Q)>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the word model contract the added positions by the sum of the
+  coordinates. Pair the image of the column alternant with the
+  smaller alternant. At most one deleted position lies in any
+  column, so the coefficient of the retained row word is one
+  before summing over the smaller column group. Orthogonal
+  projection to $S^P$ gives a nonzero map. A permutation changes
+  this embedding of letters to any other one. Transpose both
+  diagrams and twist both representations by sign for the second
+  assertion.
+\end{proof}
+
+\begin{lemma}[The dimension inequalities]
+  \label{lem:specht_dimensions}
+  \lean{OAI.Saxl.specht_irreducible, OAI.Saxl.specht_shape_rigidity, OAI.Saxl.spechtCharacter_orthonormal, OAI.Saxl.spechtCharacter_span, OAI.Saxl.irreducible_equiv_specht}
+  \lean{BMSZ.Counting.Pieri.level, BMSZ.Counting.Pieri.degree, BMSZ.Counting.Pieri.mult, BMSZ.Counting.Pieri.mult_dual, BMSZ.Counting.Pieri.fourier_one, BMSZ.Counting.Pieri.dimension, BMSZ.Counting.Pieri.sharp_mult}
+  \lean{BMSZ.Counting.Pieri.covariant, BMSZ.Counting.Pieri.addRow, BMSZ.Counting.Pieri.read_injective, BMSZ.Counting.Pieri.dim_subset, BMSZ.Counting.Pieri.rowReciprocity, BMSZ.Counting.Pieri.rowMult_eq}
+  \lean{BMSZ.Counting.Pieri.previous_nonempty, BMSZ.Counting.Pieri.previous_degree_le, BMSZ.Counting.Pieri.up_degree_le}
+  \leanok
+  \uses{lem:strip_maps}
+  Put $d(P)=\dim S^P$. Let $D(Q)$ be the set of all diagrams
+  obtained by deleting a single corner and $U_n(P)$ the size $n$
+  diagrams obtained by adding a horizontal strip. Then
+  \[
+    \sum_{T\in D(Q)}d(T)\le d(Q),\qquad
+    \sum_{Q\in U_n(P)}d(Q)\le \binom{n}{a}d(P).
+  \]
+  Equality in the second bound forces multiplicity one on the
+  indicated diagrams and zero on all others.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Specht characters form an orthonormal basis of the class
+  functions. Evaluate the character expansion at $1$. For the
+  first inequality restrict to a point stabilizer. For the second
+  use functions $F$ on $S_n$ satisfying $F(gr)=hF(r)$ for $g$ in
+  the setwise stabilizer with restriction $h$. They are determined
+  by one value for each $a$-subset. Evaluation at the identity
+  identifies the multiplicity space with the first Hom space in
+  Definition~\ref{def:pieri_hom}. Apply Lemma~\ref{lem:strip_maps}
+  and use $d(Q)>0$.
+\end{proof}
+
+\section{Commuting strips}
+
+\begin{lemma}[A local rule for four diagrams]
+  \label{lem:strip_switch}
+  \lean{BMSZ.Counting.Pieri.Square, BMSZ.Counting.Pieri.lowered, BMSZ.Counting.Pieri.raised, BMSZ.Counting.Pieri.lower_square, BMSZ.Counting.Pieri.raise_square}
+  \lean{BMSZ.Counting.Pieri.Square.lower_eq, BMSZ.Counting.Pieri.Square.raise_eq, BMSZ.Counting.Pieri.Square.size, BMSZ.Counting.Pieri.flat_count, BMSZ.Counting.Pieri.extra_count, BMSZ.Counting.Pieri.corner_rule}
+  \leanok
+  \uses{def:pieri}
+  Fix $P,Q$. Common horizontal extensions $R$ of $P,Q$ correspond
+  bijectively to pairs $(S,k)$ with $P,Q$ horizontal extensions of
+  $S$ and $k\ge0$. The sizes satisfy $|R|+|S|=|P|+|Q|+k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $P_i$ for row lengths, starting at $i=1$. Use
+  \[
+    R_1=\max(P_1,Q_1)+k,\qquad
+    R_{i+1}+S_i=\min(P_i,Q_i)+\max(P_{i+1},Q_{i+1}).
+  \]
+  Both $R_{i+1}$ and $S_i$ range in the closed interval between
+  the maximum and minimum in this sum. Interlacing is therefore
+  preserved in both directions. Sum beyond the last nonzero
+  row to get the identity of sizes.
+\end{proof}
+
+\begin{theorem}[Horizontal and vertical Pieri rules]
+  \label{thm:specht_pieri}
+  \lean{BMSZ.Counting.Pieri.commute, BMSZ.Counting.Pieri.weighted_step, BMSZ.Counting.Pieri.weighted_pieri, BMSZ.Counting.Pieri.one_box_sum}
+  \lean{BMSZ.Counting.Pieri.degree_step, BMSZ.Counting.Pieri.degree_branching, BMSZ.Counting.Pieri.up_degree, BMSZ.Counting.Pieri.row_pieri, BMSZ.Counting.Pieri.rowCongr, BMSZ.Counting.Pieri.column_pieri}
+  \leanok
+  \uses{lem:strip_switch, lem:specht_dimensions}
+  Both dimension inequalities are equalities. The number
+  $m_r(P,Q)$ is the indicator of a horizontal strip and
+  $m_c(P,Q)$ the indicator of a vertical strip.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the preceding square to $|R|=n+1$ and $|Q|=n$.
+  Either $k=0$ and $S\in D(P)$, or $k=1$ and $S=P$. Thus
+  \[
+    \sum_{R\in U_{n+1}(P)}\sum_{Q\in D(R)}d(Q)
+       =\sum_{S\in D(P)}\sum_{Q\in U_n(S)}d(Q)
+        +\sum_{Q\in U_n(P)}d(Q).
+  \]
+  If single deletion is exact through size $n$, induction using
+  this identity and Pascal's rule gives the binomial formula
+  through size $n$. For $|P|=n$ the displayed sum is then
+  $(n+1)d(P)$. Both inequalities of
+  Lemma~\ref{lem:specht_dimensions} must be equalities term by
+  term. Every nonempty $R$ has a removable corner, so this
+  proves the next single deletion formula. The induction starts
+  at the empty diagram. Apply the multiplicity assertion of the
+  same lemma and the sign twist under transposition.
+\end{proof}
+
+\begin{corollary}[The weighted sum after (8.16)]
+  \label{cor:weighted_paths}
+  \lean{BMSZ.Counting.Pieri.rowDim, BMSZ.Counting.Pieri.colDim, BMSZ.Counting.Pieri.row_dim, BMSZ.Counting.Pieri.column_dim, BMSZ.Counting.Pieri.Terms.weight, BMSZ.Counting.Pieri.series}
+  \lean{BMSZ.Counting.Pieri.ProductTerms, BMSZ.Counting.Pieri.reduceTerms, BMSZ.Counting.Pieri.weightedGood, BMSZ.Counting.Pieri.Weighted, BMSZ.Counting.Pieri.reduceWeights, BMSZ.Counting.Pieri.weighted_count}
+  \leanok
+  \uses{thm:specht_pieri, thm:pieri_count}
+  For each side allow arbitrary intermediate diagrams, weighting
+  the four successive transitions by $m_c,m_c,m_r,m_r$.
+  Require the prescribed trivial steps, common initial diagram,
+  signature and relevance. For all six families the resulting
+  sum is the output of the counting algorithm.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:specht_pieri} leaves exactly one copy of
+  every legal chain. Pair the two sides and apply
+  Theorem~\ref{thm:pieri_count}.
+\end{proof}
