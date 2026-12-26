@@ -464,3 +464,5 @@ import CombUnipotent.Specht.RestrictedTests
 import CombUnipotent.Specht.RestrictedD
 import CombUnipotent.Specht.RestrictedM
 import CombUnipotent.Specht.BBlocks
+import CombUnipotent.Specht.OuterLift
+import CombUnipotent.Specht.BadBranch
