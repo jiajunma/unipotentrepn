@@ -446,3 +446,6 @@ import CombUnipotent.Specht.BlockCoefficients
 import CombUnipotent.Specht.Source
 import CombUnipotent.Specht.Predecessors
 import CombUnipotent.Specht.SourceTransport
+import CombUnipotent.Specht.Stages
+import CombUnipotent.Specht.StageSame
+import CombUnipotent.Specht.StageAcross
