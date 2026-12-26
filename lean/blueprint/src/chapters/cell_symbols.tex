@@ -225,6 +225,125 @@ passing between the two conventions.
   already identified with the empty one.
 \end{proof}
 
-The theorem concerns the numerical symbol rule. The use of the
-classical identification of the $a$-function and the passage
-to the Springer orbit in (8.11) are separate issues.
+The theorem concerns the numerical symbol rule. Its interpretation
+in terms of the classical $a$-function is a separate input.
+
+\section{The two-quotient in (8.11)}
+
+We compute the partition side of the Springer rule for the
+trivial local system. For the classical identification see
+Juteau, Lecouvey and Sorlin, \emph{Springer basic sets and
+modular Springer correspondence for classical types},
+\S7.2 (arXiv 1410.1477). The metaplectic case uses a symplectic
+target. We number rows and columns from zero.
+
+\begin{definition}[Two runners]
+  \label{def:springer_runners}
+  \lean{BMSZ.Counting.Symbols.beta, BMSZ.Counting.Symbols.origin, BMSZ.Counting.Symbols.runner, BMSZ.Counting.Symbols.leftRun, BMSZ.Counting.Symbols.rightRun, BMSZ.Counting.Symbols.TwoQuotient, BMSZ.Counting.Symbols.SamePair, BMSZ.Counting.Symbols.RunnerMatch, BMSZ.Counting.Symbols.skip}
+  \leanok
+  Write $\beta_i(\lambda)=\lambda_i-i-1$ for every $i\ge0$,
+  including the zero tail. The two-quotient $(P,Q)$ satisfies
+  \[
+  \{\beta_i(\lambda)\}
+   =\{2P_j-2j-u\}\cup\{2Q_j-2j-v\},\qquad
+  (u,v)=
+    \begin{cases}
+     (0,3)& B,\\
+     (1,2)& C,M,\\
+     (2,1)& D .
+    \end{cases}
+  \]
+  Here $P_j,Q_j$ denote row lengths. The core $(1)$ in $B$
+  shifts the two origins in opposite directions. In $D$ the
+  order is fixed for the computation.
+\end{definition}
+
+\begin{lemma}[Uniqueness and normalization]
+  \label{lem:runners_unique}
+  \lean{BMSZ.Counting.Symbols.decreasing_unique, BMSZ.Counting.Symbols.runner_anti, BMSZ.Counting.Symbols.runner_injective, BMSZ.Counting.Symbols.run_ne, BMSZ.Counting.Symbols.TwoQuotient.unique, BMSZ.Counting.Symbols.skip_le, BMSZ.Counting.Symbols.RunnerMatch.quotient, BMSZ.Counting.Symbols.singleRow, BMSZ.Counting.Symbols.units_width, BMSZ.Counting.Symbols.singleRow_len, BMSZ.Counting.Symbols.empty_len, BMSZ.Counting.Symbols.B_regular, BMSZ.Counting.Symbols.B_zero}
+  \uses{def:springer_runners}
+  \leanok
+  At most one ordered pair satisfies this equation. In type $B$
+  the regular partition gives $((n),\varnothing)$ and the zero
+  partition gives $(\varnothing,(1^n))$, including rank zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Parity separates the two sets. Their strictly decreasing
+  enumerations are unique. For $B$ isolate $\beta_0$ on the first
+  runner, then compare $\beta_{2j+1},\beta_{2j+2}$ with entries
+  $j+1,j$ of the respective runners.
+\end{proof}
+
+\begin{lemma}[Consecutive BV rows]
+  \label{lem:bv_windows}
+  \lean{BMSZ.Counting.Symbols.Window, BMSZ.Counting.Symbols.window_step, BMSZ.Counting.Symbols.window_even, BMSZ.Counting.Symbols.width_zero, BMSZ.Counting.Symbols.width_anti, BMSZ.Counting.Symbols.window_two, BMSZ.Counting.Symbols.window_one, BMSZ.Counting.Symbols.base_single, BMSZ.Counting.Symbols.base_step, BMSZ.Counting.Symbols.base_width, BMSZ.Counting.Symbols.window_head, BMSZ.Counting.Symbols.head_width, BMSZ.Counting.Symbols.bump, BMSZ.Counting.Symbols.bv_window, BMSZ.Counting.Symbols.first_even, BMSZ.Counting.Symbols.first_width, BMSZ.Counting.Symbols.width_first}
+  \uses{def:bv_columns}
+  \leanok
+  Let $g$ be the good dual rows, $w_i=\#\{x\in g:x>i\}$
+  with multiplicity, and $\lambda=d_{\rm BV}(g)$. Set $a=1$
+  in $B,D$ and $a=0$ otherwise. If $H>0$ has good parity,
+  put $l=w_{H-1}, r=w_H$. Then
+  \[
+  (\lambda_{H-1},\lambda_H)=
+  \begin{cases}
+      (l,r) & l=r,\\
+      (l-((l+a)\bmod 2),r+((r+a)\bmod 2)) & l>r.
+  \end{cases}
+  \]
+  In $B,M$ the initial row has length $2\lfloor w_0/2\rfloor+1$
+  and $2\lceil w_0/2\rceil$, respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Start with $a=0$. Remove two rows greater than $H$ and
+  both widths decrease by two. All rows below $H$ remain
+  below it, even after adding one. An unequal pair straddling
+  $H$ can therefore change the widths only if one row equals
+  $H$. At the first boundary an odd $r$ raises a row, at the
+  second an odd $l$ shortens one. If the height is absent there
+  is no change. A singleton is paired with zero as in the BV
+  rule. Separating the initial column in $B,D$ shifts the
+  parities by one. When its original height is exactly $H$ the
+  new column contributes to both rows. Counting positive
+  columns gives the assertion at index zero.
+\end{proof}
+
+\begin{theorem}[The partition calculation for (8.11)]
+  \label{thm:springer_pair}
+  \lean{BMSZ.Counting.Symbols.read_empty, BMSZ.Counting.Symbols.initial_left, BMSZ.Counting.Symbols.first_shape, BMSZ.Counting.Symbols.second_shape, BMSZ.Counting.Symbols.row_shift, BMSZ.Counting.Symbols.match_step, BMSZ.Counting.Symbols.good_match, BMSZ.Counting.Symbols.bad_shape, BMSZ.Counting.Symbols.addRows, BMSZ.Counting.Symbols.width_columns, BMSZ.Counting.Symbols.addRows_row, BMSZ.Counting.Symbols.addRows_card, BMSZ.Counting.Symbols.joinRows}
+  \lean{BMSZ.Counting.Symbols.SamePair.add, BMSZ.Counting.Symbols.left_join, BMSZ.Counting.Symbols.right_join, BMSZ.Counting.Symbols.RunnerMatch.join, BMSZ.Counting.Symbols.no_break, BMSZ.Counting.Symbols.springerPair, BMSZ.Counting.Symbols.mixed_match, BMSZ.Counting.Symbols.springer_iff}
+  \uses{lem:runners_unique, lem:bv_windows, prop:good_symbol, prop:bad_symbol, thm:levi_induction}
+  \leanok
+  For the full BV dual, the two-quotient is the componentwise
+  row sum of the good pair for $\varnothing$ and the bad pair.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $e=1$ in $B,C$ and $e=0$ in $D,M$. For the good pair,
+  (8.9) gives
+  \[
+    P_j=\left\lfloor(w_{2j}+1-e)/2\right\rfloor,\qquad
+    Q_j=\left\lfloor(w_{2j+1}+e)/2\right\rfloor.
+  \]
+  Put $k=1$ in $B,M$ and $k=0$ otherwise. Substituting
+  $H=2j+k+1$ in Lemma~\ref{lem:bv_windows} gives
+  \[
+    \{\beta_{H-1},\beta_H\}=
+    \{2P_{j+k}-2(j+k)-u,\ 2Q_j-2j-v\}.
+  \]
+  Indeed for $k=0$ use $(w_{2j},w_{2j+1})=(l,r)$,
+  and for $k=1$ use $(w_{2j+2},w_{2j+1})=(r,l)$.
+  In the latter case $\beta_0=2P_0-u$.
+
+  Let $\mu$ be the GL diagram in (8.12). The bad pair has rows
+  $\mu_{2j},\mu_{2j+1}$. No column of $\mu$ has height $H$,
+  so $\mu_{H-1}=\mu_H$. Adding $2\mu$ to the BV rows adds
+  $2\mu_H$ to all four entries in the comparison, and adds
+  $2\mu_0$ to the initial comparison if present.
+  Now apply Lemma~\ref{lem:runners_unique}.
+\end{proof}
+
+For a very even partition the two geometric labels still require
+the convention for the two $\mathrm{SO}$ orbits. The computation
+above only uses the underlying partition.
