@@ -476,3 +476,4 @@ import CombUnipotent.Cell.Paths
 import CombUnipotent.Cell.Truncation
 import CombUnipotent.Cell.Board
 import CombUnipotent.Cell.GoodInput
+import CombUnipotent.Cell.GoodChoices

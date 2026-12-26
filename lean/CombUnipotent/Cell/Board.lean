@@ -57,9 +57,10 @@ theorem tie_odd (j : ℕ) : b.entry (2*j+1) = b.entry (2*j+1+1) ↔
   rw [show 2*j+1+1=2*(j+1) by omega,odd,even]
   cases h : b.full <;> simp <;> split <;> omega
 
-/-- Position of column j after the sign twist (exchange and transpose). -/
-def left (j : ℕ) := if b.full = false ∧ j < b.k then 2*j else 2*j+1
-def right (j : ℕ) := if b.full = false ∧ j < b.k then 2*j+1 else 2*j
+/-- Position of column j after the sign twist (exchange and transpose).
+At defect zero put the left column first also in the tied tail. -/
+def left (j : ℕ) := if b.full then 2*j+1 else 2*j
+def right (j : ℕ) := if b.full then 2*j else 2*j+1
 
 def initial (j : ℕ) : ℕ := if j < b.k then 1 else 0
 
@@ -71,9 +72,7 @@ theorem left_entry (j : ℕ) : b.entry (b.left j) =
 
 theorem right_entry (j : ℕ) : b.entry (b.right j) = -(j : ℤ) := by
   unfold right
-  split
-  · next h => simp [odd,h.1]
-  · next h => simp [even,h]
+  cases h : b.full <;> simp [even,odd,h]
 
 theorem covers (i : ℕ) : ∃ j, i = b.left j ∨ i = b.right j := by
   refine ⟨i/2,?_⟩
