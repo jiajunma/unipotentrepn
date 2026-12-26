@@ -629,3 +629,12 @@ import CombUnipotent.Theory.TypeAModel
 import CombUnipotent.Theory.TypeACases
 import CombUnipotent.Theory.TypeAProof
 import CombUnipotent.Theory.TypeAScoped
+import CombUnipotent.Fock.Operators
+import CombUnipotent.Fock.Vanishing
+import CombUnipotent.Fock.Join
+import CombUnipotent.Fock.Root
+import CombUnipotent.Fock.Differentiate
+import CombUnipotent.Fock.Invariant
+import CombUnipotent.Fock.Tensor
+import CombUnipotent.Fock.Example
+import CombUnipotent.Fock.Recursion
