@@ -412,3 +412,4 @@ import CombUnipotent.Specht.ColorOrbit
 import CombUnipotent.Specht.BlockAverage
 import CombUnipotent.Specht.CutBranch
 import CombUnipotent.Specht.CoindTrace
+import CombUnipotent.Specht.CoindCosets
