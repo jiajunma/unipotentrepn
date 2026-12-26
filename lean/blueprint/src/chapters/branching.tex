@@ -93,3 +93,87 @@ the individual summands before using coherent continuation.
   zero orbit has a single row on the left and no boxes on the
   right. Evaluate the independent count at $(4,4)$ to obtain eight.
 \end{proof}
+
+\section{The two symmetric-group terms of (8.16)}
+
+Write $W_I$ for the signed permutations of $I$, $S_I$ for its permutation
+subgroup and $\epsilon(g)=\prod_i\epsilon_i(g)$ for the product of
+coordinate signs. For a function $f$ on a finite group write
+$\mathbb E_g f(g)$ for its average. A subset $M\subset I$ defines
+$u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
+
+\begin{lemma}[Sign expansion and cancellation]
+  \label{lem:signed_fourier}
+  \lean{BMSZ.Counting.Wreath.signsEquiv, BMSZ.Counting.Wreath.card_signed, BMSZ.Counting.Wreath.mean, BMSZ.Counting.Wreath.mean_eq, BMSZ.Counting.Wreath.mean_equiv, BMSZ.Counting.Wreath.mean_prod, BMSZ.Counting.Wreath.mean_sum, BMSZ.Counting.Wreath.mean_mul, BMSZ.Counting.Wreath.mean_mult, BMSZ.Counting.Wreath.phase, BMSZ.Counting.Wreath.phase_mul, BMSZ.Counting.Wreath.phase_flip, BMSZ.Counting.Wreath.phase_permute, BMSZ.Counting.Wreath.phase_total, BMSZ.Counting.Wreath.fourier}
+  \lean{BMSZ.Counting.Wreath.Central, BMSZ.Counting.Wreath.Fixes, BMSZ.Counting.Wreath.fixes_symm, BMSZ.Counting.Wreath.witness, BMSZ.Counting.Wreath.witness_perm, BMSZ.Counting.Wreath.witness_inv, BMSZ.Counting.Wreath.toggle, BMSZ.Counting.Wreath.toggle_perm, BMSZ.Counting.Wreath.toggle_twice, BMSZ.Counting.Wreath.toggleEquiv, BMSZ.Counting.Wreath.phase_toggle, BMSZ.Counting.Wreath.stabilize, BMSZ.Counting.Wreath.orbit_mean}
+  \leanok
+  \uses{lem:wreath_product}
+  For a class function $f$ on $W_I$,
+  \[
+    \mathbb E_{p\in S_I} f(p)
+       = \sum_{M\subseteq I}\mathbb E_{g\in W_I}
+         \mathbf 1_{\pi(g)M=M}\,f(g)u_M(g).
+  \]
+  The summand depends only on $|M|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum of $u_M(g)$ over all $M$ is
+  $\prod_i(1+\epsilon_i(g))$, equal to $2^{|I|}$ on $S_I$
+  and zero elsewhere. For any permutation moving $M$, choose a letter
+  whose membership differs from that of its preimage. Conjugating
+  by the change of sign at this letter leaves the permutation
+  unchanged and negates $u_M$. This involution cancels the unwanted
+  terms. Permutation conjugacy transports the result between
+  subsets of the same size.
+\end{proof}
+
+\begin{lemma}[Normalization at each cut]
+  \label{lem:signed_orbits}
+  \lean{BMSZ.Counting.Wreath.rename, BMSZ.Counting.Wreath.rename_perm, BMSZ.Counting.Wreath.rename_sign, BMSZ.Counting.Wreath.rename_symm, BMSZ.Counting.Wreath.signedCongr, BMSZ.Counting.Wreath.coloring, BMSZ.Counting.Wreath.coloring_apply, BMSZ.Counting.Wreath.leftSet, BMSZ.Counting.Wreath.rightSet, BMSZ.Counting.Wreath.block, BMSZ.Counting.Wreath.block_inj, BMSZ.Counting.Wreath.block_left, BMSZ.Counting.Wreath.block_right, BMSZ.Counting.Wreath.block_sign_left, BMSZ.Counting.Wreath.block_sign_right, BMSZ.Counting.Wreath.block_fixes, BMSZ.Counting.Wreath.restrictSigns, BMSZ.Counting.Wreath.restrict_perm, BMSZ.Counting.Wreath.block_range, BMSZ.Counting.Wreath.phase_block}
+  \lean{BMSZ.Counting.Wreath.weight, BMSZ.Counting.Wreath.Colors, BMSZ.Counting.Wreath.weight_permute, BMSZ.Counting.Wreath.weight_coloring, BMSZ.Counting.Wreath.frame_exists, BMSZ.Counting.Wreath.move, BMSZ.Counting.Wreath.moved, BMSZ.Counting.Wreath.ofPerm, BMSZ.Counting.Wreath.moved_block, BMSZ.Counting.Wreath.signedOrbit, BMSZ.Counting.Wreath.orbit_card, BMSZ.Counting.Wreath.sum_stable, BMSZ.Counting.Wreath.sum_colors, BMSZ.Counting.Wreath.cutSize, BMSZ.Counting.Wreath.cuts, BMSZ.Counting.Wreath.fiberColors, BMSZ.Counting.Wreath.permute_mean}
+  \leanok
+  \uses{lem:signed_fourier}
+  Fix $a+b=n$ and an identification of the letters with two blocks of
+  sizes $a,b$. For $M$ ranging over the subsets of size $b$ the
+  combined contribution is
+  \[
+    \mathbb E_{(x,y)\in W_a\times W_b} f(x\oplus y)\epsilon(y).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction to the blocks identifies the stabilizer of the second
+  block with $W_a\times W_b$. Choose a permutation taking that
+  block to $M$. Every element with image $M$ factors uniquely as
+  this permutation times a stabilizer element. Consequently the
+  number of subsets cancels exactly with the index, including when
+  $a=b$ or one block is empty.
+\end{proof}
+
+\begin{theorem}[Row and column induction in (8.16)]
+  \label{thm:signed_symmetric}
+  \lean{BMSZ.Counting.Wreath.ordinary, BMSZ.Counting.Wreath.factor, BMSZ.Counting.Wreath.cutChar, BMSZ.Counting.Wreath.ordinary_block, BMSZ.Counting.Wreath.ordinary_inv, BMSZ.Counting.Wreath.parity_inv, BMSZ.Counting.Wreath.cutChar_inv, BMSZ.Counting.Wreath.ordinary_conj, BMSZ.Counting.Wreath.direct_cut, BMSZ.Counting.Wreath.pair_apply, BMSZ.Counting.Wreath.cut_branch}
+  \leanok
+  \uses{lem:signed_orbits, lem:wreath_product}
+  For $\lambda=1$ or $\operatorname{sgn}$ put
+  $\bar\lambda=\lambda\circ\pi$. For every $W_n$-module $V$,
+  \[
+    [\operatorname{Ind}_{S_n}^{W_n}\lambda,V]_{W_n}
+    =\sum_{a+b=n}
+      [\operatorname{Ind}_{W_a\times W_b}^{W_n}
+        (\bar\lambda\boxtimes\bar\lambda\epsilon),V]_{W_n}.
+  \]
+  The same formula holds with an extra finite factor carrying any
+  linear character, with both inductions taken along the same
+  homomorphism from the product with $W_n$ to an ambient group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding lemma to the trace times $\bar\lambda$.
+  The sign of a block permutation is the product of its two
+  permutation signs. On the right block the additional factor
+  $\epsilon$ comes from the subset character. If there is an extra
+  factor, fix its element during the calculation and average over it
+  at the end. Its image commutes with the signed group image.
+\end{proof}
