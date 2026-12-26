@@ -362,3 +362,6 @@ import CombUnipotent.CountingProof.CartanCharacter
 import CombUnipotent.Specht.DoubleSupport
 import CombUnipotent.Specht.DoubleMatrix
 import CombUnipotent.Specht.DoubleFixed
+import CombUnipotent.CountingProof.CartanStabilizer
+import CombUnipotent.Specht.DoubleLine
+import CombUnipotent.Specht.DoubleWeights
