@@ -407,3 +407,6 @@ import CombUnipotent.MYD.StandaloneLift
 import CombUnipotent.MYD.CycleTransport
 import CombUnipotent.Specht.FourierSigns
 import CombUnipotent.Specht.FourierSupport
+import CombUnipotent.Specht.SignedFrames
+import CombUnipotent.Specht.ColorOrbit
+import CombUnipotent.Specht.BlockAverage

@@ -99,7 +99,7 @@ theorem phase_flip [DecidableEq I] (m : I → Bool) (i : I) :
 @[simp] theorem phase_permute (m : I → Bool) (p : Perm I) :
     phase m (permute p) = 1 := by simp [phase]
 
-theorem phase_total (g : SignedPerm I) :
+theorem phase_total [DecidableEq I] (g : SignedPerm I) :
     (∑ m : I → Bool, phase m g) =
       if g = permute g.π then (Nat.card (I → Bool) : ℂ) else 0 := by
   by_cases he : g = permute g.π
@@ -115,7 +115,7 @@ theorem phase_total (g : SignedPerm I) :
   rw [← Fintype.prod_sum (fun (i : I) (b : Bool) ↦ if b then g.ε i else 1)]
   exact prod_eq_zero (mem_univ i) (by simp [(g.signs i).resolve_left hi])
 
-theorem fourier (f : SignedPerm I → ℂ) :
+theorem fourier [DecidableEq I] (f : SignedPerm I → ℂ) :
     mean (fun p ↦ f (permute p)) =
       ∑ m : I → Bool, mean (fun g ↦ f g * phase m g) := by
   let := Fintype.ofFinite (SignedPerm I)
