@@ -398,3 +398,5 @@ import CombUnipotent.Specht.Outer
 import CombUnipotent.Specht.TypeACell
 import CombUnipotent.Specht.EvenAverage
 import CombUnipotent.Specht.EvenInduction
+import CombUnipotent.Specht.LineBlocks
+import CombUnipotent.Specht.LinearTests
