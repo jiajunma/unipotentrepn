@@ -1,0 +1,183 @@
+\chapter{Two consecutive lifts for unitary groups}
+\label{chap:unitary_fock}
+
+\section{The tensor convention in Construction, pp.~91--92}
+
+Consider the action $(g,h)(v\otimes w)=gv\otimes hw$ on the ordinary
+complex tensor of the two standard Hermitian spaces. Use the product
+Hermitian form of p.~91 and the same central character $t\mapsto e^t$
+at every step. We test the recursion immediately before Theorem 12.5
+with exactly this convention. Changing the action on the second
+factor to the conjugate action changes the test.
+
+\begin{proposition}[A three-box index]
+  \label{prop:fk_index}
+  \lean{BMSZ.UnitaryFock.paint_dot, BMSZ.UnitaryFock.rows, BMSZ.UnitaryFock.signs, BMSZ.UnitaryFock.sorted, BMSZ.UnitaryFock.pos, BMSZ.UnitaryFock.good, BMSZ.UnitaryFock.shape, BMSZ.UnitaryFock.columns, BMSZ.UnitaryFock.painting, BMSZ.UnitaryFock.signed, BMSZ.UnitaryFock.example_tower, BMSZ.UnitaryFock.count, BMSZ.UnitaryFock.groups, BMSZ.UnitaryFock.example_paint, BMSZ.UnitaryFock.example_lower_paint, BMSZ.UnitaryFock.singleton}
+  \leanok
+  \uses{prop:a_tower, thm:a_signed}
+  For $U(2,1)$ and dual rows $(1,1,1)$ the unique index is
+  $\bullet\bullet r$. In descent order the nonempty paintings are
+  $\bullet\bullet r$, $sr$, $r$, with groups
+  $U(2,1),\widetilde U(1,1),U(1,0)$. The empty diagram has the
+  double-cover label.
+\end{proposition}
+\begin{proof}
+  \leanok
+  All columns have height one and the parity is good. The row has
+  two dots and one $r$ by (12.3) and the repetition rule. Its signed
+  multiplicities in increasing order of length are $(0,0),(0,0),(1,0)$.
+  Dropping the first pair at each step determines the next painting
+  by Lemma 12.3. The change of label occurs exactly at odd size.
+\end{proof}
+
+\begin{definition}[Full lift and two recursions]
+  \label{def:fk_system}
+  \lean{BMSZ.UnitaryFock.GroupLabel, BMSZ.UnitaryFock.System, BMSZ.UnitaryFock.System.run, BMSZ.UnitaryFock.System.run_step, BMSZ.UnitaryFock.System.run_base, BMSZ.UnitaryFock.System.Full, BMSZ.UnitaryFock.System.Printed}
+  \lean{BMSZ.UnitaryFock.Tensor, BMSZ.UnitaryFock.Tensor.zero, BMSZ.UnitaryFock.quotient_invariant}
+  \leanok
+  \uses{prop:a_tower, def:howe_input}
+  Write $L_{g,h}(x)=(\omega_{g,h}\widehat\otimes x)_{G_h}$
+  with Hausdorff coinvariants. A full step has the canonical
+  continuous equivariant bilinear map, dense linear span of pure
+  tensors, and a quotient with kernel the closed span of differences.
+  The two recursions have the same seeds. For a nonempty index with
+  group label $g$ and descent label $h$, the printed step is
+  $L_{g,h}(x)$ and the proposed step is $L_{g,h}(x^\vee)$, where $x$
+  is the previous value and $\vee$ denotes the smooth contragredient.
+  The Boolean in \texttt{run} selects the second rule when true.
+\end{definition}
+
+\section{The polynomial obstruction}
+
+\begin{definition}[Three infinitesimal operators]
+  \label{def:fk_operators}
+  \lean{BMSZ.UnitaryFock.Degrees, BMSZ.UnitaryFock.Poly, BMSZ.UnitaryFock.mon, BMSZ.UnitaryFock.onMonomials, BMSZ.UnitaryFock.on_mon, BMSZ.UnitaryFock.ext_mon, BMSZ.UnitaryFock.lower, BMSZ.UnitaryFock.raise, BMSZ.UnitaryFock.coeff, BMSZ.UnitaryFock.weight, BMSZ.UnitaryFock.torus, BMSZ.UnitaryFock.root, BMSZ.UnitaryFock.Kills}
+  \leanok
+  Take $p$ positive and $q$ negative copies of a Hermitian plane of
+  signature $(1,1)$. On the polynomial space with variable pairs
+  $(x_i,y_i)$ and $(u_j,v_j)$ put $E_z=z\partial_z$ and use
+  \[
+  \begin{aligned}
+   H_1 &= \sum_i E_{x_i}-\sum_j E_{u_j}+(p-q)/2,\\
+   H_2 &= \sum_i E_{y_i}-\sum_j E_{v_j}+(p-q)/2,\\
+   D &= a\sum_i\partial_{x_i}\partial_{y_i}+b\sum_j u_jv_j,\qquad b\ne0 .
+  \end{aligned}
+  \]
+  A map kills these operators if it vanishes on their images.
+  Monomials form the basis of the finitely supported functions on
+  exponent pairs in the Lean implementation.
+\end{definition}
+
+\begin{lemma}[One negative copy]
+  \label{lem:fk_vanish}
+  \lean{BMSZ.UnitaryFock.vacuum_shift, BMSZ.UnitaryFock.Kills.boundary, BMSZ.UnitaryFock.Kills.all_monomials, BMSZ.UnitaryFock.Kills.zero}
+  \leanok
+  \uses{def:fk_operators}
+  If $p>1$ and $q=1$, a complex linear map killing $H_1,H_2,D$
+  is zero, for any complex vector space as target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $u,v$ for the last pair. If either variable is absent from a
+  monomial, one of the first two weights is strictly positive.
+  Otherwise write the monomial as $uvM$. Applying the map to $DM$
+  expresses its value on $uvM$ in terms of values on monomials of
+  smaller $u$-degree. Induction applies since $b\ne0$.
+\end{proof}
+
+\begin{lemma}[Restriction to the middle group]
+  \label{lem:fk_join}
+  \lean{BMSZ.UnitaryFock.left, BMSZ.UnitaryFock.right, BMSZ.UnitaryFock.weights, BMSZ.UnitaryFock.join, BMSZ.UnitaryFock.join_mon, BMSZ.UnitaryFock.join_zero, BMSZ.UnitaryFock.Diagonal, BMSZ.UnitaryFock.join_torus, BMSZ.UnitaryFock.lower_inl, BMSZ.UnitaryFock.lower_inr, BMSZ.UnitaryFock.join_root, BMSZ.UnitaryFock.consecutive_zero}
+  \leanok
+  \uses{lem:fk_vanish}
+  Let $f$ be bilinear on the two polynomial models with copy counts
+  $(2,1)$ and $(1,0)$. If for $A=H_1,H_2,D$ we have
+  $f(Ax,y)+f(x,Ay)=0$ with the same constants on the two factors,
+  then $f=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Join the two sets of positive variables and keep the unique
+  negative pair. The two half-traces add to $1$. The contraction
+  sum splits over the two disjoint positive sets and the creation
+  term acts only on the first factor. Thus the joined linear map
+  satisfies Lemma~\ref{lem:fk_vanish} with $(p,q)=(3,1)$.
+  Its monomial values give every pair of monomial values of $f$.
+\end{proof}
+
+\section{Passage to the Hausdorff quotient}
+
+\begin{definition}[The external oscillator input]
+  \label{def:fk_model}
+  \lean{BMSZ.UnitaryFock.Tangent, BMSZ.UnitaryFock.Outer, BMSZ.UnitaryFock.Inner, BMSZ.UnitaryFock.derived, BMSZ.UnitaryFock.Model, BMSZ.UnitaryFock.System.StandardFock}
+  \leanok
+  \uses{def:fk_operators, prop:fk_index}
+  Let $X,Y$ denote the two oscillators in descending order. The model
+  input consists of linear maps from the two polynomial spaces with
+  dense images in $X,Y$. The pairs of operators in
+  Lemma~\ref{lem:fk_join} must belong to the complex span of pairs of
+  derivatives along the same real group curve in the middle group.
+  The limit and the difference quotient are taken in the spaces of
+  smooth vectors.
+\end{definition}
+
+The restriction of the two ordinary tensor spaces to the middle
+group is respectively two positive copies and one negative copy,
+then one positive copy. In the second space interchange the two
+tensor factors, which preserves the product form. For the oscillator
+formulas see Funke and Hofmann, \emph{The construction of Green
+currents and singular theta lifts for unitary groups}, Appendix B,
+Lemma B.2, with $r=s=1$. Divide the two diagonal formulas by $2i$.
+The last root has $a=-4\lambda$ and $b=-1/\lambda$ in their
+coordinates. Common rescaling of the variables is harmless. The
+identification of the smooth oscillators with these models and the
+density statements are external inputs.
+
+\begin{lemma}[Continuous invariant pairings]
+  \label{lem:fk_pair}
+  \lean{BMSZ.UnitaryFock.Invariant, BMSZ.UnitaryFock.differentiate, BMSZ.UnitaryFock.diagonal_of_mem, BMSZ.UnitaryFock.Model.vanish}
+  \leanok
+  \uses{lem:fk_join, def:fk_model}
+  With the specified model every continuous bilinear map from
+  $X\times Y$ to a Hausdorff complex topological vector space,
+  invariant under the diagonal middle group, vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a common curve let $x_t,y_t$ be the translated polynomial
+  vectors. Invariance gives
+  \[
+   f((x_t-x)/t,y_t)+f(x,(y_t-y)/t)=0.
+  \]
+  Pass to the limit, then to the complex span of derivative pairs.
+  Apply Lemma~\ref{lem:fk_join} and use density in the product.
+\end{proof}
+
+\begin{theorem}[Obstruction to the printed recursion in Theorem 12.5]
+  \label{thm:fk_obstruction}
+  \lean{BMSZ.UnitaryFock.Model.pure_zero, BMSZ.UnitaryFock.Model.two_lifts_zero, BMSZ.UnitaryFock.Model.not_simple, BMSZ.UnitaryFock.System.printed_zero, BMSZ.UnitaryFock.System.printed_fails}
+  \leanok
+  \uses{prop:fk_index, def:fk_system, lem:fk_pair}
+  With the full printed steps and the oscillator input above the
+  value at $\bullet\bullet r$ is zero. Thus the printed map with
+  the ordinary tensor action cannot take values in the indicated
+  set of irreducibles.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $r$ for the lower quotient, $q$ for the upper quotient and
+  fix any vector $z$ in the representation of $U(1,0)$. The map
+  \[
+    (x,y)\longmapsto q(x\otimes r(y\otimes z))
+  \]
+  is continuous. Equivariance of $r$ and the relations in the kernel
+  of $q$ give the required invariance. Lemma~\ref{lem:fk_pair}
+  annihilates this map for each $z$. First use the dense span of
+  pure tensors below and surjectivity of $r$, then the dense span
+  above and surjectivity of $q$. The output is the zero space.
+\end{proof}
+
+The obstruction concerns the displayed construction in Section 12.2.
+It does not use any assumption on which class occurs at $U(1,0)$.
+The counting and wavefront parametrizations in
+Theorem~\ref{thm:ap_unitary} are independent of this recursion.
