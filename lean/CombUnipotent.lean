@@ -451,3 +451,5 @@ import CombUnipotent.Specht.StageSame
 import CombUnipotent.Specht.StageAcross
 import CombUnipotent.Specht.StageMultiplicity
 import CombUnipotent.Specht.PathAssembly
+import CombUnipotent.Specht.OrbitLayouts
+import CombUnipotent.Specht.CartanSignatures
