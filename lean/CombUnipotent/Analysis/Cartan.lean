@@ -102,7 +102,7 @@ def InModel {K : Type*} (A : K → Model l →ₗ[ℝ] Model l) (u v : Model l)
   ∃ (w : Coord l) (z : ℂ) (k k' : K), ∑ i, w i = weightSum c N N' t r ∧ ‖z‖ = 1 ∧
     ω = ∫ x, schrodinger w z (A k u) (A k' v) x
 
-/-- The corrected growth assertion of Proposition 6.12 (6.11 in v6) on
+/-- The corrected growth assertion of Proposition 6.12 (JAMS, p. 36) on
 decomposable tensors. The controlling function and seminorms are independent
 of all four vectors. The Jacobian is included in this integral. -/
 theorem model_lift {K : Type*} [TopologicalSpace K] [CompactSpace K]

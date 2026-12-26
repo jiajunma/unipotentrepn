@@ -207,3 +207,60 @@ We allow either label for a painting of type $B$.
   equal to the number of positive columns. Reading that many entries
   of a row function recovers the list uniquely.
 \end{proof}
+
+\section{The original count and the change of marking}
+
+\begin{theorem}[Counting a single choice]
+  \label{thm:standalone_count}
+  \lean{countPBP, card_Bplus_eq_Bminus, DualPart.countPBP_special, DualPart.countPBP_exact, DualPart.countPBP_decorated, DualPart.countPBP_nonempty}
+  \leanok
+  \uses{prop:10_11_B, prop:10_11_D, prop:10_12_C, prop:10_12_M, thm:all_pairs, cor:computeAll_count, thm:cm_nonzero}
+  Fix an ordinary good-parity input and one tag $\gamma$, including
+  the choice of sign for type $B$. For every subset of the primitive
+  pairs, the number of paintings on its own shapes is the unweighted
+  count returned by \texttt{countPBP}. Multiplying by
+  $2^{|\mathrm{PP}|}$ gives the length of either enumeration and
+  the number of inputs returning nonempty lifting results.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The unweighted recurrences count the special shapes. The two
+  $B$ tags give equal cardinalities by changing the tag alone.
+  Divide their combined count by two. Transport to the indicated
+  shapes by Theorem~\ref{thm:all_pairs} and count all decorations.
+  Each input survives by the nonvanishing theorem.
+\end{proof}
+
+\begin{theorem}[Integral cycles with the original exponent]
+  \label{thm:standalone_lift}
+  \lean{ILS.unmark_relabel, ILS.signedRows_relabel, ILS.standalone_rank_one, ACResult.forgetMarks, ACResult.forgetMarks_relabel, ACResult.isMultiplicityFree_relabel, ACResult.relabel_perm}
+  \lean{PBP.oldCycle, PBP.cycle_from_old, PBP.old_cycle_support, PBP.old_cycle_perm, PBP.old_cycle_CD, DualPart.old_cycle_nonzero}
+  \lean{ILS.markedRows_relabel, ILS.changePoint, ILS.change_marked, ILS.change_involutive, ILS.changeEquiv, ILS.changeCycle, ILS.change_coefficient, ILS.change_twice}
+  \lean{ACResult.realize_relabel, PBP.old_cycle_integral, PBP.old_cycle_equal}
+  \leanok
+  \uses{thm:AC_fold_relabel, thm:integral_cycle}
+  On a fixed descent chain use the printed or corrected
+  $B\to M$ exponent throughout. The outputs give the same list
+  after forgetting the marks, with the same coefficients. On
+  integral cycles there is an involutive linear automorphism
+  $R_\gamma$ such that
+  \[
+       L^{\rm corr}_\tau=R_\gamma L^{\rm old}_\tau,\qquad
+       L^{\rm corr}_\tau(R_\gamma E)=L^{\rm old}_\tau(E).
+  \]
+  In particular equality of two integral cycles is preserved and
+  reflected, even across the two $B$ tags. In $C,D$ the marked
+  outputs themselves agree. For $B\to M$ the input $[(1,0)]$ at
+  target signature $(1,1)$ gives length-two mark $(1,0)$ in the
+  original algorithm and $(-1,0)$ in the corrected one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:AC_fold_relabel} to the computed descent
+  chain. The row involution fixes the zero pair. Consequently it
+  is well defined on zero-extended row functions and squares to
+  the identity there. Permute the basis elements of the free
+  abelian group by this involution. It agrees with relabeling a
+  list before realization and is identical for both $B$ tags.
+  For the stated example the exponents are zero and one.
+\end{proof}

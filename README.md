@@ -9,6 +9,11 @@
 [Signs and combinatorial corrections](papers/BMSZ_combinatorial_corrections.md) ·
 [Proof scope](lean/blueprint/src/chapters/status.tex)
 
+The corrections and the blueprint use the [JAMS edition of Construction
+and unitarity](https://doi.org/10.1090/jams/1082) published online
+September 21, 2026. Page numbers refer to the PDF starting at page 1.
+[Counting and reduction](papers/BMSZ_counting_reduction_v4.pdf) uses v4.
+
 The [Lean entry point](lean/CombUnipotent.lean) imports the classical spaces,
 counting and associated-cycle algorithms, [nilpotent orbits](lean/CombUnipotent/Orbit)
 and [integral estimates](lean/CombUnipotent/Analysis).
@@ -42,6 +47,11 @@ gives the combinatorial factor of Theorem 2.27 in all six types.
 The comparison with representations uses Corollary 8.7.
 
 ### Counting a dual partition
+
+With a single B tag, [the original unweighted count](https://jiajunma.github.io/unipotentrepn/reader.html#thm:standalone_count)
+counts paintings for any one primitive selection. The
+[comparison of lifting conventions](https://jiajunma.github.io/unipotentrepn/reader.html#thm:standalone_lift)
+specifies the change of marks on the full integral cycle.
 
 The [validated count](https://jiajunma.github.io/unipotentrepn/reader.html#thm:validated_count)
 accepts decreasing positive rows, the group label and an ordered signature in

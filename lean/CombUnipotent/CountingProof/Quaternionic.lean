@@ -554,7 +554,7 @@ private theorem CStar.diagram_info (hs : Separated a b) (τ : CStar a b) :
     simp only [Prod.mk.injEq]
     omega
 
-/-- The actual signed diagram has the PBP signature, using (9.10). -/
+/-- The actual signed diagram has the PBP signature, using (9.11). -/
 theorem CStar.diagram_sign (hs : Separated a b) (τ : CStar a b) :
     ILS.sign τ.diagram = ((τ.p : ℤ), (τ.q : ℤ)) :=
   (τ.diagram_info hs).1
@@ -584,12 +584,12 @@ def signatureEquiv (hs : Separated a b) (p q : ℕ) :
     rw [τ.diagram_sign hs]
     simp
 
-/-- The C* term of (9.29) for δ = 0, computed from target signature and source. -/
+/-- The C* term of (9.31) for δ = 0, computed from target signature and source. -/
 def liftC (p q : ℕ) (E : ILS) : ILS :=
   ILS.augment ((p : ℤ) - E.sign.1 - E.firstColSign.2,
     (q : ℤ) - E.sign.2 - E.firstColSign.1) E
 
-/-- The unique D* summand of (9.30) for δ = 0 and columns 2m, 2b₀. -/
+/-- The unique D* summand of (9.32) for δ = 0 and columns 2m, 2b₀. -/
 def liftD (m : ℕ) (b : Fin n → ℕ) (E : ILS) : ILS :=
   let d := (2 * m - 2 * first b) / 2
   ILS.augment (d, d) E

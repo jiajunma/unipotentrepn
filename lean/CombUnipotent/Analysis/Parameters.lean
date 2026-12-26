@@ -123,7 +123,7 @@ theorem induction_margin (s : Kind) (M r₁ r₂ : ℝ) :
   cases s <;> simp [dual, shift, nu, delta, mult] <;> ring
 
 /-- The induction meets the original growth exponent, the numerical hypotheses
-of Theorems 6.14 and 10.2, and the strict second overconvergence inequality. -/
+of Theorems 6.15 and 10.2, and the strict second overconvergence inequality. -/
 theorem induction_bounds (s : Kind) {M r₁ r₂ : ℝ} (h₁ : 0 < r₁) (h₂ : r₂ ≤ r₁) :
     let N := M + s.shift
     let N' := M - r₁ + s.dual.shift

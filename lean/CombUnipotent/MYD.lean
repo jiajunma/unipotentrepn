@@ -3,10 +3,10 @@
 
 Reference:
   [BMSZ] Barbasch–Ma–Sun–Zhu, "Special unipotent representations:
-         construction and unitarity", arXiv:1712.05552v6
+         construction and unitarity", JAMS, doi:10.1090/jams/1082
   Sections 9.1–9.5, 11.1–11.5.
-  The B → M exponent follows the sign correction to (9.32) in v7
-  numbering, retaining the genuine marking in (9.16).
+  The B → M exponent corrects (9.32) on p. 67, retaining the genuine
+  marking of (9.16) on pp. 63–64.
 
 A marked Young diagram E of type ★ is a finite sequence
   E = ((p₁, q₁), (p₂, q₂), ..., (pₖ, qₖ))
@@ -43,7 +43,7 @@ namespace ILS
     Let (h, r) = divmod(i+1, 2), then
       p += |pᵢ|·(h + r) + |qᵢ|·h
       q += |qᵢ|·(h + r) + |pᵢ|·h
-    Reference: [BMSZ] Equation (9.10). -/
+    Reference: [BMSZ] Equation (9.11), p. 62. -/
 def signRow (i : ℕ) (pq : ℤ × ℤ) : ℤ × ℤ :=
   let h : ℤ := (i + 1) / 2
   let r : ℤ := (i + 1) % 2
@@ -52,7 +52,7 @@ def signRow (i : ℕ) (pq : ℤ × ℤ) : ℤ × ℤ :=
   (p, q)
 
 /-- Signature Sign(E) = (p, q) of an ILS.
-    Reference: [BMSZ] Equation (9.10). -/
+    Reference: [BMSZ] Equation (9.11), p. 62. -/
 def sign (E : ILS) : ℤ × ℤ :=
   (E.zipIdx).foldl (fun acc ⟨pq, i⟩ =>
     let s := signRow i pq
@@ -63,13 +63,13 @@ def sign (E : ILS) : ℤ × ℤ :=
 /-- First-column signature contribution of row i (0-based).
     For i even:  p += |pᵢ|, q += |qᵢ|
     For i odd:   p += |qᵢ|, q += |pᵢ|  (swap!)
-    Reference: [BMSZ] Equation (9.12). -/
+    Reference: [BMSZ] signature difference from (9.11) and (9.13), p. 62. -/
 def firstColSignRow (i : ℕ) (pq : ℤ × ℤ) : ℤ × ℤ :=
   if i % 2 = 0 then (pq.1.natAbs, pq.2.natAbs)
   else (pq.2.natAbs, pq.1.natAbs)
 
 /-- First-column signature of an ILS.
-    Reference: [BMSZ] Equation (9.12), Lemma 9.2. -/
+    Reference: [BMSZ] (9.11) and Lemma 9.2, pp. 62–63. -/
 def firstColSign (E : ILS) : ℤ × ℤ :=
   (E.zipIdx).foldl (fun acc ⟨pq, i⟩ =>
     let s := firstColSignRow i pq
@@ -88,7 +88,7 @@ def firstColSign (E : ILS) : ℤ × ℤ :=
       (pᵢ, qᵢ) ↦ (tpp · pᵢ, tnn · qᵢ)
     Even-length rows (i odd) are unchanged.
 
-    Reference: [BMSZ] Equation (9.15). -/
+    Reference: [BMSZ] Equation (9.17), p. 64. -/
 def twistBDRow (i : ℕ) (tp tn : ℤ) (pq : ℤ × ℤ) : ℤ × ℤ :=
   let ℓ := i + 1
   if ℓ % 2 = 0 then pq  -- even-length row: unchanged
@@ -99,7 +99,7 @@ def twistBDRow (i : ℕ) (tp tn : ℤ) (pq : ℤ × ℤ) : ℤ × ℤ :=
     (tpp * pq.1, tnn * pq.2)
 
 /-- Sign twist ⊗ (ε⁺, ε⁻) on an ILS.
-    Reference: [BMSZ] Equation (9.15).
+    Reference: [BMSZ] Equation (9.17), p. 64.
 
     Common cases:
       (1, -1): sign twist ⊗ 1⁺⁻ (B/D post-twist when ε_τ = 1)
@@ -113,12 +113,12 @@ def twistBD (E : ILS) (tp tn : ℤ) : ILS :=
 /-- Character twist T^j on a single row at index i (0-based).
     Negates entries at positions where (i+1) ≡ 2 (mod 4), when j is odd.
     T² = identity, so only parity of j matters.
-    Reference: [BMSZ] Equation (9.16)–(9.17). -/
+    Reference: [BMSZ] Equation (9.18)–(9.19), p. 64. -/
 def charTwistCMRow (j : ℤ) (i : ℕ) (pq : ℤ × ℤ) : ℤ × ℤ :=
   if j % 2 = 1 ∧ (i + 1) % 4 = 2 then (-pq.1, -pq.2) else pq
 
 /-- Character twist T^j on an ILS.
-    Reference: [BMSZ] Equation (9.16)–(9.17). -/
+    Reference: [BMSZ] Equation (9.18)–(9.19), p. 64. -/
 def charTwistCM (E : ILS) (j : ℤ) : ILS :=
   E.mapIdx fun i pq => charTwistCMRow j i pq
 
@@ -126,7 +126,7 @@ def charTwistCM (E : ILS) (j : ℤ) : ILS :=
 
 /-- Augmentation E' ⊗ (p₀, q₀): shift all rows up by 1 and insert (p₀, q₀)
     at position 1 (index 0).
-    Reference: [BMSZ] Equation (9.18). -/
+    Reference: [BMSZ] Equation (9.20), p. 65. -/
 def augment (pq : ℤ × ℤ) (E : ILS) : ILS := pq :: E
 
 /-! ## Truncation Λ -/
@@ -134,7 +134,7 @@ def augment (pq : ℤ × ℤ) (E : ILS) : ILS := pq :: E
 /-- Containment check: E ⊇ (p₀, q₀).
     Requires the first entry of E to "contain" (p₀, q₀):
       (p₁ ≥ p₀ ≥ 0 or p₁ ≤ p₀ ≤ 0) and similarly for q.
-    Reference: [BMSZ] Equation (9.19). -/
+    Reference: [BMSZ] Equation (9.21), p. 65. -/
 def contains (E : ILS) (pq : ℤ × ℤ) : Prop :=
   match E with
   | [] => pq = (0, 0)
@@ -143,7 +143,7 @@ def contains (E : ILS) (pq : ℤ × ℤ) : Prop :=
     (0 ≤ pq.2 ∧ pq.2 ≤ q₁ ∨ q₁ ≤ pq.2 ∧ pq.2 ≤ 0)
 
 /-- Truncation Λ_{(p₀, q₀)} E: subtract (p₀, q₀) from the first entry.
-    Reference: [BMSZ] Equation (9.19)–(9.20). -/
+    Reference: [BMSZ] Equation (9.21)–(9.22), p. 65. -/
 def truncate (E : ILS) (pq : ℤ × ℤ) : ILS :=
   match E with
   | [] => []
@@ -170,7 +170,7 @@ def thetaLiftToCMTerms (E : ILS) (n : ℤ) : List ILS :=
   else []
 
 /-- Theta lift D → C: target Sp(2n), sig = (n, n).
-    Reference: [BMSZ] Equations (9.29)–(9.30), Section 11.1.
+    Reference: [BMSZ] Equation (9.32), type C, p. 67.
 
     Given E' ∈ MYD_D(O'), compute ϑ̂(E') ∈ MYD_C(O).
     addp = n - ps - fns, addn = n - ns - fps.
@@ -183,7 +183,7 @@ def thetaLift_DC (E : ILS) (n : ℤ) : List ILS :=
   (thetaLiftToCMTerms E n).map fun F ↦ charTwistCM F ((ps - ns) / 2)
 
 /-- Theta lift C → D: target O(p, q), p+q even.
-    Reference: [BMSZ] Equations (9.29)–(9.30), Section 11.2. -/
+    Reference: [BMSZ] Equation (9.31), type D, p. 66. -/
 def thetaLift_CD (E : ILS) (p q : ℤ) : List ILS :=
   let (ps, ns) := sign E
   let (fps, fns) := firstColSign E
@@ -194,7 +194,7 @@ def thetaLift_CD (E : ILS) (p q : ℤ) : List ILS :=
   else []
 
 /-- Theta lift B → M: target Mp(2n), sig = (n, n).
-    Reference: [BMSZ] Section 11.3. -/
+    Reference: [BMSZ] Equations (9.32) and (11.25), pp. 67 and 84. -/
 def thetaLift_BM (E : ILS) (n : ℤ) : List ILS :=
   -- The vacuum contributes −(ps − ns)/2 and the genuine marking contributes
   -- −1/2. Since T² = 1, the corrected (9.32) uses (ps − ns + 1)/2.
@@ -202,7 +202,7 @@ def thetaLift_BM (E : ILS) (n : ℤ) : List ILS :=
   (thetaLiftToCMTerms E n).map fun F ↦ charTwistCM F ((ps - ns + 1) / 2)
 
 /-- Theta lift M → B: target O(p, q), p+q odd.
-    Reference: [BMSZ] Section 11.4. -/
+    Reference: [BMSZ] Equation (9.31), type B, p. 66. -/
 def thetaLift_MB (E : ILS) (p q : ℤ) : List ILS :=
   let (ps, ns) := sign E
   let (fps, fns) := firstColSign E
@@ -214,7 +214,7 @@ def thetaLift_MB (E : ILS) (p q : ℤ) : List ILS :=
 
 /-- Theta lift a single ILS to target type ★ with signature (p, q).
     Dispatches to the appropriate lift formula based on target type.
-    Reference: [BMSZ] Sections 11.1–11.4. -/
+    Reference: [BMSZ] Equations (9.31)–(9.32), pp. 66–67. -/
 def thetaLift (E : ILS) (target : RootType) (p q : ℤ) : List ILS :=
   match target with
   | .C => thetaLift_DC E p       -- D → C, target Sp(2n), n = p = q
@@ -708,13 +708,13 @@ private theorem mapIdx_id_ILS (E : ILS) :
   | cons hd tl ih => simp [List.mapIdx_cons, ih]
 
 /-- charTwistCMRow is an involution: applying it twice gives the identity.
-    Reference: [BMSZ] Equation (9.17): T² = id. -/
+    Reference: [BMSZ] Equation (9.19): T² = id. -/
 theorem charTwistCMRow_involutive (j : ℤ) (i : ℕ) (pq : ℤ × ℤ) :
     charTwistCMRow j i (charTwistCMRow j i pq) = pq := by
   simp only [charTwistCMRow]; split <;> simp [neg_neg]
 
 /-- T² = id: charTwistCM is an involution.
-    Reference: [BMSZ] Equation (9.17). -/
+    Reference: [BMSZ] Equation (9.19). -/
 theorem charTwistCM_involutive (E : ILS) (j : ℤ) :
     charTwistCM (charTwistCM E j) j = E := by
   simp only [charTwistCM, List.mapIdx_mapIdx]
@@ -1056,7 +1056,7 @@ Reference: [BMSZ] Lemma 11.3.
 For ★ ∈ {B, D}, (★, |Ǒ|) ≠ (D, 0), and τ ∈ PBP_★(Ǒ):
   • ε_τ = 0 iff x_τ = d
   • p_{τ_t} = 0 iff x_τ = s
-  • q_{τ_t} = 0 iff x_τ = r
+  • q_{τ_t} = 0 iff every symbol in the tail is r (JAMS, p. 77)
 
 The proof relies on:
 1. tailContrib: each symbol's (p, q) contribution
@@ -1133,7 +1133,8 @@ theorem PBP.tail_all_s_of_tailSymbol_s (τ : PBP) (hγ : τ.γ = .D)
 [BMSZ] Lemma 11.3:
   (a) ε_τ = 0 iff x_τ = d — proved below
   (b) p_{τ_t} = 0 iff x_τ = s — proved below (using tail_all_s_of_tailSymbol_s)
-  (c) q_{τ_t} = 0 iff x_τ = r — not formalized (the claim needs refinement) -/
+  (c) q_{τ_t} = 0 iff every symbol in the tail is r, proved for the full tail
+      in MYD/TailCorrection.lean. -/
 
 /-- Lemma 11.3(a) for D type: tailSymbol = d ↔ there exists d in P's column 0.
     By layer monotonicity, d (layerOrd 4) can only appear at the bottom. -/
@@ -1171,7 +1172,7 @@ def ACResult.truncPlus (ac : ACResult) : ACResult :=
       if p₁ ≥ 1 then some (c, (p₁ - 1, q₁) :: rest) else none
 
 /-- One-box truncation A⁻ := Λ_{(0,1)}(A): subtract (0,1) from every ILS's first entry.
-    Containment (9.19): component survives iff q₁ ≥ 1. -/
+    Containment (9.21): component survives iff q₁ ≥ 1. -/
 def ACResult.truncMinus (ac : ACResult) : ACResult :=
   ac.filterMap fun ⟨c, ils⟩ =>
     match ils with
@@ -2023,14 +2024,8 @@ theorem lemma_11_1_b_bijection_concrete {α : Type*} [Fintype α] {N : ℕ}
 This is the key structural lemma. It applies (11.2) twice to express
 L_τ in terms of L_{τ''} (double descent).
 
-The proof requires Prop 11.4 (descent map properties from [BMSZb]).
-We state it here and prove downstream results assuming it. -/
-
--- Lemma 11.6(a): First entry of L_τ when r₂ > r₃.
--- E(1) = (p_{τ_t}, (-1)^{ε_τ} q_{τ_t}).
--- Follows from Lemma 11.5(a): augment puts (p_{τ_t}, q_{τ_t}) at position 1,
--- sign twist ⊗(0, ε_τ) multiplies q by (-1)^{ε_τ}.
--- Requires Lemma 11.5 which depends on Prop 11.4 (not yet formalized).
+The general formulas are proved in MYD/TwoStep.lean and MYD/FirstPair.lean.
+For the descent hypotheses see MYD/AlgorithmTail.lean. -/
 
 /-! ## Proposition 11.7: Multiplicity free
 
@@ -2125,10 +2120,7 @@ The key deductions:
   (-1)^0 q_{τ_t} = q_{τ_t}. Since x=d, n_d ≥ 1, q_{τ_t} = 2n_s + n_c + n_d ≥ 1.
   So E(1).2 = q_{τ_t} ≥ 1. Λ_{(0,1)}: 0 ≤ 1 ≤ q_{τ_t}. ✓. So L_τ⁻ ≠ 0. -/
 
--- Proposition 11.8(a): L_τ ≠ 0.
--- Requires: at each step, theta lift produces at least one component.
--- This holds when step data comes from a valid PBP descent chain.
--- Proof requires descent chain validity (Prop 11.4 from [BMSZb]).
+-- For nonvanishing on each full chain see MYD/CycleNonzero.lean.
 
 /-! ## Propositions 11.9-11.15: Downstream results
 
@@ -2140,8 +2132,8 @@ The remaining theorems form a chain:
   → 11.17 (main result for C/C̃)
 
 All depend on the upstream chain 11.3 → 11.5 → 11.6 → 11.7 → 11.8.
-The key missing piece is Lemma 11.5 which requires Prop 11.4
-(descent map from [BMSZb] Section 10.5). -/
+The equal-row clause of Lemma 11.10 uses the gap hypothesis in
+MYD/TailRecovery.lean. See MYD/BalancedCollision.lean for the counterexample. -/
 
 /-- The bottom cell of D-type tail is non-dot. -/
 theorem PBP.tailSymbol_D_ne_dot (τ : PBP) (hγ : τ.γ = .D)
@@ -3091,28 +3083,11 @@ theorem AC.step_firstColSign_M (source : ACResult) (n : ℤ) (ε_τ ε_wp : Fin 
       exact h_std r' hr'
   exact ACResult.thetaLift_BM_firstColSign twisted n source_sig h_sign_tw h_std_tw r hr
 
-/-! ### Lemma 11.5 — approach
+/-! ### Lemma 11.5 and the first column
 
-The full Lemma 11.5 requires tracking `firstColSign` through AC.step,
-which is not yet proved. Instead, we state the KEY CONSEQUENCE
-(Lemma 11.6) directly as a property and prove downstream theorems from it.
-
-The property is: for D-type PBP τ with C→D outermost lift,
-the first entry of L_τ equals (addp, (-1)^{ε_τ} · addn) where
-addp = p_τ - sign(L_{τ'}).1 - firstColSign(L_{τ'}).2.
-
-By signature decomposition (Prop 11.4): this equals (p_{τ_t}, q_{τ_t}).
-The connection requires firstColSign(L_{τ'}) = specific value derived from
-the descended PBP, which is the parameter computation at the heart of 11.5.
-
-Lemma 11.5 is computationally verified on all D-type test orbits.
-The formal proof requires either:
-(a) Proving firstColSign preservation through AC.step, or
-(b) A direct inductive argument on the descent chain.
-
-For now, the downstream theorems (11.6-11.15) are documented with
-their proof structures and the abstract ingredients are all proved.
-The full Lemma 11.5 formalization is left as the remaining gap. -/
+The following parameter calculation treats a C → D lift after D → C.
+MYD/TwoStep.lean proves the twofold lift for the two complete families,
+including the two possible first-column decrements. -/
 
 /-- **Lemma 11.5 parameter identity:** The outer C→D lift augmentation parameter,
     when the source is the inner D→C lift result, equals the tail signature.
@@ -4286,16 +4261,9 @@ theorem tailSig_nonneg_D (τ : PBP) (hγ : τ.γ = .D) :
   · exact fold_add_pair_fst_nonneg _ _ fun i _ => (DRCSymbol.tailContrib_nonneg _).1
   · exact fold_add_pair_snd_nonneg _ _ fun i _ => (DRCSymbol.tailContrib_nonneg _).2
 
-/-- **Lemma 11.3(c) at PBP level (corrected form):**
-    `q_{τ_t} = 0` iff every cell in the tail (P col 0 from Q.colLen 0 up to P.colLen 0) is r.
-
-    The naïve paper formulation `q_{τ_t} = 0 ↔ x_τ = r` (with `x_τ` the bottom cell)
-    is insufficient: the tail can contain an `s` cell above an `r` bottom, giving
-    `q_{τ_t} ≥ 2`. Layer monotonicity alone only constrains the bottom to be an
-    upper bound on layer order.
-
-    The correct iff is that _every_ tail cell is `r`, which by
-    `tailContrib_snd_eq_zero_iff` is exactly the condition `q_{τ_t} = 0`. -/
+/-- The all-r criterion of Lemma 11.3 (JAMS, p. 77) on the raw D excess.
+For the full tail after the exceptional recoloring see
+"paperTailSignature_snd_zero_iff" in MYD/TailCorrection.lean. -/
 theorem tailSig_snd_zero_iff_tail_all_r (τ : PBP) (hγ : τ.γ = .D)
     (h_tail : τ.Q.shape.colLen 0 < τ.P.shape.colLen 0) :
     (PBP.tailSignature_D τ).2 = 0 ↔
@@ -5105,11 +5073,8 @@ theorem prop_11_15_PBP_D_injective_full (τ₁ τ₂ : PBP)
 
 /-! ## Prop 11.9-11.12 PBP B⁺/B⁻ mirrors
 
-B-type PBP tail-symbol infrastructure (analogues of `tailSig_nonneg_D`,
-`tailSig_fst_zero_iff_tailSymbol_s`, `epsilon_zero_iff_tailSymbol_d`) is not yet
-developed at PBP level. The B⁺/B⁻ mirrors below take the abstract
-`(p_t, q_t)` non-negativity and non-triviality hypotheses directly; these will
-later be specialised once B-type tail-symbol lemmas exist. -/
+The B⁺ and B⁻ variants here use numerical bounds. MYD/TailCorrection.lean
+and MYD/AlgorithmTail.lean prove the bounds on the actual full tails. -/
 
 /-- **Prop 11.9 B⁺/B⁻ abstract numerical core:** Same numerical core as
     `prop_11_9_PBP_D_numerical` but without the PBP-level specialisation to
