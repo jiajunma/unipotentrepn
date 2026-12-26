@@ -306,3 +306,4 @@ import CombUnipotent.CountingProof.WeylFibre
 import CombUnipotent.CountingProof.WeylSupport
 import CombUnipotent.CountingProof.WeylSimple
 import CombUnipotent.CountingProof.WeylSplit
+import CombUnipotent.CountingProof.WeylComponents
