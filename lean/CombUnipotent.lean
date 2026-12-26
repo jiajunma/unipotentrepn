@@ -332,3 +332,4 @@ import CombUnipotent.Specht.SubsetBound
 import CombUnipotent.Specht.SubsetPositive
 import CombUnipotent.Specht.DegreeBounds
 import CombUnipotent.Specht.RowPieri
+import CombUnipotent.Specht.RowTransport
