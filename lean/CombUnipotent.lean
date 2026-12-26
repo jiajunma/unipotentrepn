@@ -370,3 +370,7 @@ import CombUnipotent.Specht.DoubleBranch
 import CombUnipotent.Orbit.Neutral
 import CombUnipotent.Orbit.NeutralForm
 import CombUnipotent.Orbit.NeutralTriple
+import CombUnipotent.Specht.DoubleStrings
+import CombUnipotent.Specht.DoubleDiagram
+import CombUnipotent.Specht.DoubleLabels
+import CombUnipotent.Specht.DoubleCount
