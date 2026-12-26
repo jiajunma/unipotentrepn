@@ -100,9 +100,13 @@ determines the special orbit and the inducing parabolic class in Counting (2.11)
 The [real orbit classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:real_nilpotent)
 identifies the matrix quotient by the full real isometry group with
 the signed diagrams. It gives the
-[quaternionic orbit counts](https://jiajunma.github.io/unipotentrepn/reader.html#cor:qmatrix)
-and the [unique integral induction map](https://jiajunma.github.io/unipotentrepn/reader.html#thm:orbit_map)
-on conjugacy classes satisfying the Appendix A matrix rule.
+[unique integral induction map](https://jiajunma.github.io/unipotentrepn/reader.html#thm:orbit_map)
+on conjugacy classes satisfying the Appendix A matrix rule. The
+[signature test](https://jiajunma.github.io/unipotentrepn/reader.html#thm:real_shape)
+and the [special branch test](https://jiajunma.github.io/unipotentrepn/reader.html#prop:real_at)
+decide existence on a given real form. The
+[quaternionic painting bijection](https://jiajunma.github.io/unipotentrepn/reader.html#thm:imaginary)
+counts orbits on the intersection with the imaginary real Lie algebra.
 
 ### Painting and associated cycles
 

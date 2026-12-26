@@ -1,0 +1,166 @@
+\chapter{Real points in a special orbit}
+\label{chap:real_points}
+
+Write $c=(c_1,c_2,\ldots)$ for the column heights of a partition,
+including any trailing zeroes. Use complex dimensions throughout.
+The real group here consists of all real points. The special group
+imposes determinant one in the orthogonal case.
+
+\section{Existence before choosing the component}
+
+\begin{lemma}[Range of the signature]
+  \label{lem:signature_range}
+  \lean{BMSZ.Orbit.halfArea, BMSZ.Orbit.SYD.halfArea_le, BMSZ.Orbit.SYD.Typed.even_columns, BMSZ.Orbit.even_halfArea, BMSZ.Orbit.Partition.typed, BMSZ.Orbit.SYD.Typed.reassign, BMSZ.Orbit.signature_exists_iff}
+  \leanok
+  Suppose $c$ is an admissible partition for the complex group.
+  Let $(p,q)$ be an allowed signature of total size $\sum c_j$.
+  Put $h=c_2+c_4+\cdots$. There is a signed diagram of shape $c$
+  and signature $(p,q)$ if and only if
+  \[
+    h\le\min(p,q),\qquad
+    c_j\equiv0\pmod 2\ \text{for all }j\text{ in types }C^*,D^* .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every row of length $d$ contributes $\lfloor d/2\rfloor$ to
+  each component before its possible last sign. In quaternionic
+  type every multiplicity is even. Conversely choose one diagram
+  satisfying the row rules, splitting a constrained multiplicity in
+  half and assigning all free signs at a given length to one side.
+  For $L^2=-1$ the signature is forced. For $L^2=1$ distribute the
+  odd rows between the two remaining capacities $p-h,q-h$. At each
+  odd length fill the first capacity as far as possible and use the
+  second for the rest. In quaternionic type the capacities and the
+  numbers being distributed are all even.
+\end{proof}
+
+\begin{theorem}[Real shape criterion]
+  \label{thm:real_shape}
+  \lean{BMSZ.Orbit.real_shape_iff}
+  \leanok
+  \uses{lem:signature_range, thm:signed_exists, thm:complex_exists}
+  On the specified classical space a real skew nilpotent has
+  prescribed columns $c$ for some choice of matrix if and only if
+  the size, classical parity and signature tests of
+  Lemma~\ref{lem:signature_range} hold.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the inertia indices on the primitive quotients of a real
+  matrix for necessity. Use the string construction on the given
+  space for sufficiency.
+\end{proof}
+
+\section{The determinant of an intertwiner}
+
+\begin{lemma}[Centralizer signs]
+  \label{lem:centralizer_sign}
+  \lean{BMSZ.Orbit.det_one_factor, BMSZ.Orbit.det_family, BMSZ.Orbit.StringFamily.action, BMSZ.Orbit.StringFamily.commutes, BMSZ.Orbit.StringFamily.levi, BMSZ.Orbit.StringFamily.levi_injective, BMSZ.Orbit.StringFamily.det_action}
+  \lean{BMSZ.Orbit.EvenRows, BMSZ.Orbit.evenRows_iff, BMSZ.Orbit.EvenRows.doubled, BMSZ.Orbit.EvenRows.centralizer, BMSZ.Orbit.odd_row}
+  \lean{BMSZ.Orbit.StringFamily.dimension, BMSZ.Orbit.StringFamily.extend_factor, BMSZ.Orbit.StringFamily.negative, BMSZ.Orbit.StringFamily.negative_of_odd, BMSZ.Orbit.RealElement.strings, BMSZ.Orbit.det_aut}
+  \lean{BMSZ.Orbit.real_centralizer_negative, BMSZ.Orbit.complex_centralizer_negative}
+  \leanok
+  \uses{thm:real_nilpotent, thm:nilpotent_isometry, prop:half_flag}
+  The centralizer in the complex orthogonal group contains an
+  element of determinant $-1$ if and only if some row is odd.
+  The same holds in $\mathrm O(p,q)$ for a real matrix.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the string model the product of the multiplicity groups acts
+  faithfully. The determinant is $\prod_d\det(g_d)^d$ since $g_d$
+  occurs on each of the $d$ levels of a string of length $d$.
+  Reflect in a nonisotropic real line in a nonzero odd multiplicity
+  space. Transport this element by an intertwiner. For the complex
+  assertion choose auxiliary ordinary orthogonal real data.
+  If all rows are even, adjacent columns coincide in pairs. The
+  centralizer then preserves the canonical half-dimensional
+  isotropic subspace, whose stabilizer has determinant one.
+\end{proof}
+
+\begin{theorem}[Special conjugacy]
+  \label{thm:special_classes}
+  \lean{BMSZ.Orbit.RealSpecial, BMSZ.Orbit.RealSpecial.complex, BMSZ.Orbit.positive_intertwiner, BMSZ.Orbit.special_of_odd, BMSZ.Orbit.EvenRows.det_of_special, BMSZ.Orbit.real_special_iff, BMSZ.Orbit.special_classes}
+  \lean{BMSZ.Orbit.EvenRows.balanced, BMSZ.Orbit.EvenRows.real_iff_complex, BMSZ.Orbit.EvenRows.two_real}
+  \leanok
+  \uses{lem:centralizer_sign, thm:real_nilpotent, thm:two_orbits}
+  Two real matrices of the same nilpotent shape are conjugate under
+  the real special group precisely when their signed diagrams and
+  complex special orbits agree. For a nonempty very even shape
+  occurring over $\mathrm O(p,q)$ there is one full real orbit and
+  there are exactly two $\mathrm{SO}(p,q)$ orbits.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In ordinary orthogonal type an odd row permits changing the
+  determinant of a real intertwiner. With all rows even the complex
+  intertwiners have a common determinant. The row rules then force
+  all multiplicity signatures and an ambient real reflection
+  exchanges the two branches. In quaternionic orthogonal type
+  every real isometry has positive complex determinant, hence
+  determinant one.
+\end{proof}
+
+\section{Real flags and real matrices}
+
+\begin{proposition}[The branch test]
+  \label{prop:real_at}
+  \lean{BMSZ.Orbit.RealElement.half, BMSZ.Orbit.RealElement.conjugate, BMSZ.Orbit.HalfFlag.real_over_flag, BMSZ.Orbit.HalfFlag.real_matrix_iff, BMSZ.Orbit.real_special_point_iff}
+  \lean{BMSZ.Orbit.EvenRows.halfArea_eq, BMSZ.Orbit.EvenRows.even_columns, BMSZ.Orbit.EvenRows.real_point_iff, BMSZ.Orbit.HalfFlag.doubled_even, BMSZ.Orbit.HalfFlag.real_doubled_iff, BMSZ.Orbit.HalfFlag.real_at}
+  \leanok
+  \uses{thm:real_shape, thm:special_classes, thm:unique_inducing, thm:flag_classes}
+  For a specified special orbit, Theorem~\ref{thm:real_shape}
+  requires one further test in very even orthogonal type. The
+  component of the canonical flag must admit a real point.
+  In this case the flag test alone suffices, and one can choose
+  a real matrix over each real inducing flag of this component.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For a real matrix $T$ the sum of $\ker T^i\cap\operatorname{im}T^i$
+  is stable under $J$. Conversely an isotropic real flag of half
+  dimension forces $p=q=h$. Paired columns and the orthogonal
+  parity condition force all columns even. Thus a real matrix
+  exists. Move its canonical subspace onto the prescribed flag
+  by a full real isometry and apply the special orbit criterion.
+\end{proof}
+
+\begin{corollary}[Counting, exceptional branch]
+  \label{cor:real_branches}
+  \lean{BMSZ.Counting.MatrixClasses.points, BMSZ.Counting.exceptional_real_orbits, BMSZ.Counting.bv_even_iff, BMSZ.Counting.special_mixed_D}
+  \leanok
+  \uses{prop:real_at, cor:matrix_classes}
+  In the exceptional case of Proposition 2.19 exactly branch I
+  contains real matrices, using the real flag to mark branch I.
+  In type D with nonempty good part the BV shape gives a single
+  complex special orbit.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:real_at} to both components.
+  A nonempty good part gives an odd row in the BV shape.
+\end{proof}
+
+\begin{theorem}[Counting, Proposition 10.15]
+  \label{thm:imaginary}
+  \lean{BMSZ.Orbit.ImaginaryMatrices, BMSZ.Orbit.ImaginaryMatrices.Same, BMSZ.Orbit.ImaginaryMatrices.classes, BMSZ.Orbit.ImaginaryMatrices.special, BMSZ.Orbit.ImaginaryClasses}
+  \lean{BMSZ.Orbit.columns_smul, BMSZ.Orbit.SingleOrbit, BMSZ.Orbit.SingleOrbit.of_symplectic, BMSZ.Orbit.SingleOrbit.of_odd, BMSZ.Orbit.SingleOrbit.empty, BMSZ.Orbit.SingleOrbit.mulI, BMSZ.Orbit.SingleOrbit.same, BMSZ.Orbit.SingleOrbit.imaginary}
+  \lean{BMSZ.Counting.single_D, BMSZ.Counting.imaginary_paintings, BMSZ.Counting.prop_10_15}
+  \leanok
+  \uses{cor:qmatrix, thm:special_classes}
+  For a good parity input of type $C^*$ or $D^*$ and a fixed real
+  form, the paintings of that signature are in bijection with
+  \[
+     G\backslash\bigl(i\mathfrak g_0\cap\mathcal O\bigr),
+     \qquad \mathcal O=d_{\mathrm{BV}}(\check{\mathcal O}).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The BV shape determines the special orbit. For nonempty type D
+  the first two columns have distinct heights. The empty case is
+  the zero space. Multiplication by $i$ preserves all power ranks
+  and intertwines conjugation in both directions. Compose the
+  resulting equivalence on quotients with Corollary~\ref{cor:qmatrix}.
+\end{proof}
