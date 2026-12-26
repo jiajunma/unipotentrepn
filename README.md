@@ -75,6 +75,9 @@ and the [unitary list length at each signature](https://jiajunma.github.io/unipo
 The [diagonal Weyl calculation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:weyl_diagonal)
 and the [oriented Cartan](https://jiajunma.github.io/unipotentrepn/reader.html#thm:cartan_split_label)
 identify type I in (8.4) and (8.16) and recover the exceptional count for D*.
+The [string calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weights)
+gives the doubled infinitesimal character, the integral Weyl group,
+the two indices in (6.22) and the dominant representatives in Lemma 6.6.
 
 For the groups of the construction paper use
 [`BMSZ.Construction.count?`](https://jiajunma.github.io/unipotentrepn/reader.html#cor:full_count).

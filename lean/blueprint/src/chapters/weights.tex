@@ -1,0 +1,204 @@
+\chapter{From strings to the integral Weyl group}
+\label{chap:weights}
+
+We compute with $x=2\lambda$. The lattice in Counting (6.9)
+then acts by translations by even vectors. Write $M$ for
+$\widetilde C$. In the diagram of string lengths a row is one
+string. In the transposed diagram $\mu$ it is a column.
+
+\section{The two cosets}
+
+\begin{proposition}[The neutral element in (6.11)]
+  \label{prop:neutral}
+  \lean{BMSZ.Orbit.StringSpace.twice, BMSZ.Orbit.StringSpace.twice_rev, BMSZ.Orbit.StringSpace.twice_step, BMSZ.Orbit.StringSpace.twice_parity, BMSZ.Orbit.StringSpace.neutral, BMSZ.Orbit.StringSpace.neutral_slot, BMSZ.Orbit.StringSpace.factor, BMSZ.Orbit.StringSpace.lowering, BMSZ.Orbit.StringSpace.ef, BMSZ.Orbit.StringSpace.he, BMSZ.Orbit.StringSpace.hf}
+  \lean{BMSZ.Orbit.StringSpace.factor_rev, BMSZ.Orbit.StringSpace.neutral_real, BMSZ.Orbit.StringSpace.lowering_skew, BMSZ.Orbit.StringSpace.lowering_real, BMSZ.Orbit.triple_or_zero, BMSZ.Orbit.StringSpace.triple}
+  \lean{BMSZ.Orbit.StringFamily.H, BMSZ.Orbit.StringFamily.F, BMSZ.Orbit.StringFamily.real_H, BMSZ.Orbit.StringFamily.real_F, BMSZ.Orbit.StringFamily.triple, BMSZ.Orbit.StringFamily.lie, BMSZ.Orbit.StringFamily.weights}
+  \leanok
+  \uses{lem:string_space}
+  On a string of length $d$ let $E$ be the shift of
+  Lemma~\ref{lem:string_space}. With $0\le j<d$ put
+  \[
+   H v_j=(d-1-2j)v_j,\qquad Fv_j=(j+1)(d-1-j)v_{j+1}
+  \]
+  with $Fv_{d-1}=0$. On an orthogonal family these are real Lie
+  algebra elements. They give an $\mathfrak{sl}_2$ triple for
+  $E\ne0$, and all three vanish for $E=0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The diagonal coefficients of $EF-FE$ are the differences
+  $(j+1)(d-1-j)-j(d-j)=d-1-2j$, also at the ends.
+  Consecutive eigenvalues differ by two, giving the other
+  brackets. Opposite eigenvalues add to zero, and the lowering
+  coefficients at $j,d-2-j$ agree. These identities give
+  skewness for the string pairing. Take direct sums.
+\end{proof}
+
+\begin{lemma}[Counting (6.14)--(6.16)]
+  \label{lem:coset}
+  \lean{BMSZ.Counting.Roots.Family, BMSZ.Counting.Roots.goodBit, BMSZ.Counting.Roots.bit_lt, BMSZ.Counting.Roots.integral_bad, BMSZ.Counting.Roots.Coset, BMSZ.Counting.Roots.coset_iff, BMSZ.Counting.Roots.string_coset, BMSZ.Counting.Roots.coset_rows, BMSZ.Counting.Roots.eq_6_16, BMSZ.Counting.Roots.Coset.select}
+  \lean{BMSZ.Counting.Roots.even_total, BMSZ.Counting.Roots.split_sum, BMSZ.Counting.Roots.odd_cover, BMSZ.Counting.Roots.real_odd, BMSZ.Counting.Roots.two_edges, BMSZ.Counting.Diagonal.stringWeight, BMSZ.Counting.Diagonal.string_eigen}
+  \leanok
+  \uses{prop:neutral}
+  Let $p$ be the parity of a good string length in the
+  ambient group. Then $x_b$ has constant parity $p$ and $x_g$
+  has parity $1-p$. Thus $\Lambda_b$ is integral precisely
+  under the following convention for the two cosets, which
+  also specifies the shift on an empty block. Take $p=0$ for
+  $A^{\mathbb R},A$ in even rank, $\widetilde A$ in odd rank,
+  and $A^{\mathbb H},B,M$. Take $p=1$ otherwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a string $d-1-2j$ has parity opposite to $d$.
+  Permutations, sign changes and restriction to one member
+  of an opposite pair preserve the assertion.
+  For $\widetilde A$ of odd rank the good rows have even
+  length, so $n_b$ is odd. This case belongs to the first
+  line of both tables and is excluded by (6.17).
+  For $A^{\mathbb R}$ in odd rank, for example $(2,1)$,
+  keep the ambient designation of bad rows after (6.15).
+  Recomputing their parity at rank $n_b$ would make them good.
+\end{proof}
+
+\section{The two Weyl groups of a coset}
+
+\begin{lemma}[Counting (6.10)]
+  \label{lem:root_reflections}
+  \lean{BMSZ.Counting.Roots.Dynkin, BMSZ.Counting.Roots.plus, BMSZ.Counting.Roots.axes, BMSZ.Counting.Roots.Reflection, BMSZ.Counting.Roots.weyl, BMSZ.Counting.Roots.perm_mem, BMSZ.Counting.Roots.plus_mem, BMSZ.Counting.Roots.ref_mem, BMSZ.Counting.Roots.contains_perms, BMSZ.Counting.Roots.contains_even, BMSZ.Counting.Roots.contains_signed, BMSZ.Counting.Roots.eq_6_10}
+  \leanok
+  \uses{def:paired}
+  The reflections in the listed roots generate the permutation
+  group for $A$, all signed permutations for $B,C$, and the
+  subgroup with even sign changes for $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differences give all transpositions. Multiplying a sum
+  reflection by the corresponding transposition flips just
+  the two indicated signs. Remove signs in pairs. If an odd
+  number remains, a coordinate reflection is needed and is
+  available in $B,C$. This argument includes the empty set.
+\end{proof}
+
+\begin{theorem}[Counting (6.20)--(6.22)]
+  \label{thm:root_blocks}
+  \lean{BMSZ.Counting.Roots.blocks, BMSZ.Counting.Roots.blocks_injective, BMSZ.Counting.Roots.blocks_parity, BMSZ.Counting.Roots.blocks_eq, BMSZ.Counting.Roots.left_swap, BMSZ.Counting.Roots.right_swap, BMSZ.Counting.Roots.left_plus, BMSZ.Counting.Roots.right_plus, BMSZ.Counting.Roots.left_flip, BMSZ.Counting.Roots.right_flip}
+  \lean{BMSZ.Counting.Roots.axis, BMSZ.Counting.Roots.effective, BMSZ.Counting.Roots.eff_axes, BMSZ.Counting.Roots.Integral, BMSZ.Counting.Roots.uniform, BMSZ.Counting.Roots.fromBlock, BMSZ.Counting.Roots.integral_split, BMSZ.Counting.Roots.integralW, BMSZ.Counting.Roots.product, BMSZ.Counting.Roots.blocks_mem, BMSZ.Counting.Roots.integral_uniform, BMSZ.Counting.Roots.integral_product}
+  \lean{BMSZ.Counting.Roots.ambient, BMSZ.Counting.Roots.badType, BMSZ.Counting.Roots.goodIntegral, BMSZ.Counting.Roots.eq_6_20, BMSZ.Counting.Roots.eq_6_21, BMSZ.Counting.Roots.eq_6_22, BMSZ.Counting.Roots.lattice, BMSZ.Counting.Roots.mem_lattice, BMSZ.Counting.Roots.lattice_blocks, BMSZ.Counting.Roots.fullCoset, BMSZ.Counting.Roots.block_weyl, BMSZ.Counting.Roots.nested}
+  \leanok
+  \uses{lem:coset, lem:root_reflections}
+  Inside signed permutations one has
+  \[
+    W(\Lambda)=W_b\times W'_g\ \subseteq\
+    W_b\times W_g\ \subseteq\ W_\Lambda .
+  \]
+  The types of the three factors $(W_b,W_g,W'_g)$ are
+  $(D,C,C)$ for $C,C^*$, and $(C,C,D)$ for $M$.
+  In all other cases all three have the ambient root type.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A pair contributes a reflection if $x_i-x_j$ or $x_i+x_j$
+  respectively is even. Both tests say that the coordinates
+  belong to the same block. An axis contributes in $B$ because
+  $2x_i$ is even. In $C$ it contributes exactly when $x_i$ is
+  even. Apply Lemma~\ref{lem:root_reflections} to the two
+  embeddings. Their images commute and the product embedding
+  is injective. The last inclusion follows by reducing modulo two.
+\end{proof}
+
+\begin{corollary}[The index in Proposition 6.13]
+  \label{cor:root_index}
+  \lean{BMSZ.Counting.Roots.decompose, BMSZ.Counting.Roots.trivial_parity, BMSZ.Counting.Roots.index_C, BMSZ.Counting.Roots.parity_D, BMSZ.Counting.Roots.index_D, BMSZ.Counting.Roots.prop_6_13_index, BMSZ.Counting.Roots.metaplectic_index}
+  \leanok
+  \uses{thm:root_blocks}
+  The second inclusion has index two for $C,C^*$ when $n_b>0$,
+  and for $D,D^*$ when $n_bn_g>0$. Otherwise it has index one.
+  The first inclusion has index two exactly for $M$ with $n_g>0$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A coset stabilizer preserves each parity block. In $C$ a
+  single flip in the bad block switches the cosets. In $D$
+  the block parities agree, and one must flip a sign in each
+  block. For $M$ use a single flip in the good block.
+  The assertions concern the group indices. The statement
+  about real parameters in Proposition 6.13 requires the real
+  Cartan subgroup calculation as well.
+\end{proof}
+
+\section{Dominant representatives}
+
+\begin{theorem}[Counting, Lemma 6.6 in Cartan coordinates]
+  \label{thm:root_dominant}
+  \lean{BMSZ.Counting.Roots.Allowed, BMSZ.Counting.Roots.allowed_iff, BMSZ.Counting.Roots.Dominant, BMSZ.Counting.Roots.Chamber, BMSZ.Counting.Roots.dominant_iff, BMSZ.Counting.Roots.dominant_split, BMSZ.Counting.Roots.lemma_6_6_dominant}
+  \lean{BMSZ.Counting.Roots.Sends, BMSZ.Counting.Roots.Sends.mul, BMSZ.Counting.Roots.Sends.inv, BMSZ.Counting.Roots.Sends.abs, BMSZ.Counting.Roots.Sends.coset, BMSZ.Counting.Roots.Sends.blocks, BMSZ.Counting.Roots.Conjugate, BMSZ.Counting.Roots.Conjugate.trans, BMSZ.Counting.Roots.lemma_6_6}
+  \leanok
+  \uses{thm:root_blocks}
+  Fix an initial pair of Cartan representatives for the two
+  parts of (6.12). Replacing the two by dominant representatives
+  in their $W_b$ and $W_g$ orbits gives a dominant weight in
+  the original Weyl orbit.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Condition (3.3) says that a doubled pairing may be negative
+  only if it is odd. All mixed pairs are odd. On a single
+  block one therefore has the ordinary inequalities of the
+  integral root system. Embed the two conjugating elements by
+  Theorem~\ref{thm:root_blocks}.
+\end{proof}
+
+\begin{proposition}[Choice and uniqueness]
+  \label{prop:root_choice}
+  \lean{BMSZ.Counting.Roots.magnitude, BMSZ.Counting.Roots.ordered, BMSZ.Counting.Roots.sorted, BMSZ.Counting.Roots.perm_sends, BMSZ.Counting.Roots.sign_sends, BMSZ.Counting.Roots.reflectAt, BMSZ.Counting.Roots.reflect_sends, BMSZ.Counting.Roots.chamber_last, BMSZ.Counting.Roots.adjust, BMSZ.Counting.Roots.representative, BMSZ.Counting.Roots.representative_chamber, BMSZ.Counting.Roots.representative_conjugate}
+  \lean{BMSZ.Counting.Roots.antitone_unique, BMSZ.Counting.Roots.Chamber.sorted_abs, BMSZ.Counting.Roots.equal_abs, BMSZ.Counting.Roots.eq_or_last, BMSZ.Counting.Roots.unique_D, BMSZ.Counting.Roots.chamber_unique, BMSZ.Counting.Roots.unique_representative, BMSZ.Counting.Roots.metaplectic_iff, BMSZ.Counting.Roots.meta_choices, BMSZ.Counting.Roots.choose, BMSZ.Counting.Roots.choose_spec}
+  \leanok
+  \uses{thm:root_dominant}
+  The representatives are unique except for the good block
+  of $M$ in positive rank. In that block there are exactly two,
+  and one may take the nonnegative choice.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Sort in descending order, first taking absolute values outside
+  type $A$. In $D$ flip the last coordinate if the sign changes
+  had odd parity. The chamber inequalities determine the sorted
+  absolute values and force nonnegativity before the last entry.
+  If the last value is nonzero all entries are nonzero, and
+  its stabilizer in signed permutations has only even sign
+  changes. Thus a single flip cannot preserve the $D$ orbit.
+  In $M$ the entire $C$ group acts on a $D$ chamber. The
+  coordinates are odd so the last entry, if present, is nonzero.
+\end{proof}
+
+\section{Substitution in the diagonal count}
+
+\begin{proposition}[The full string spectrum in (8.4)--(8.9)]
+  \label{prop:double_spectrum}
+  \lean{BMSZ.Counting.Diagonal.Halves, BMSZ.Counting.Diagonal.position, BMSZ.Counting.Diagonal.label, BMSZ.Counting.Diagonal.positions, BMSZ.Counting.Diagonal.weight_position, BMSZ.Counting.Diagonal.signed, BMSZ.Counting.Diagonal.signed_weight, BMSZ.Counting.Diagonal.signed_count, BMSZ.Counting.Diagonal.full, BMSZ.Counting.Diagonal.full_spectrum}
+  \lean{BMSZ.Counting.Diagonal.Repeated, BMSZ.Counting.Diagonal.repeated_all, BMSZ.Counting.Diagonal.repeatEquiv, BMSZ.Counting.Diagonal.repeat_weight, BMSZ.Counting.Diagonal.full_weight, BMSZ.Counting.Diagonal.bad_halves, BMSZ.Counting.Diagonal.single, BMSZ.Counting.Diagonal.meta_repeat, BMSZ.Counting.Diagonal.meta_halves, BMSZ.Counting.Diagonal.bad_spectrum, BMSZ.Counting.Diagonal.meta_spectrum}
+  \lean{BMSZ.Counting.Diagonal.exceptional, BMSZ.Counting.Diagonal.metaplectic}
+  \leanok
+  \uses{prop:neutral, lem:bad_rank, thm:cartan_split_label, prop:root_choice}
+  On the even bad strings of $C,C^*,D,D^*$ and on the diagonal
+  good input of $M$, the absolute coordinates are $2i+1$ for
+  each box in row $i$ of each of the two equal diagrams, with
+  $i$ starting at zero. In particular the stabilizer multiplicities
+  in Theorem~\ref{thm:cartan_split_label} apply directly to the
+  partition. In the exceptional $D^*$ case the oriented
+  multiplicity equals the fixed signature count.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The bad strings occur in equal pairs. In $M$ the absence of
+  primitive pairs gives the same equality of consecutive lengths.
+  On a string of length $2d$ the two positions for the box of
+  index $i<d$ are $d-1-i$ and $d+i$. Their weights are
+  $2i+1$ and $-2i-1$. Choose a sign independently in each copy.
+  Adjoining the opposite signs gives a bijection onto all string
+  positions. The number of negative coordinates is the number
+  of negative choices. Substitute it in (8.4) and use the
+  nonnegative choice for (8.5).
+\end{proof}
