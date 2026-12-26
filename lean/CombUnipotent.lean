@@ -423,3 +423,6 @@ import CombUnipotent.Specht.BiRegular
 import CombUnipotent.Specht.BiComplete
 import CombUnipotent.Specht.TwistBlocks
 import CombUnipotent.Specht.EvenPair
+import CombUnipotent.Specht.FrameFiber
+import CombUnipotent.Specht.FrameIso
+import CombUnipotent.Specht.FrameTrace
