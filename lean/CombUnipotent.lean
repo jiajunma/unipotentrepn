@@ -319,3 +319,4 @@ import CombUnipotent.LocalAssumptions
 import CombUnipotent.Theory.Parameters
 import CombUnipotent.Specht.PieriRestriction
 import CombUnipotent.Specht.Strips
+import CombUnipotent.Specht.SpechtClassification
