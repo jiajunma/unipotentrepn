@@ -1,0 +1,181 @@
+\chapter{Detecting the inducing unitary orbit}
+\label{chap:unitary_induction}
+
+The argument after Counting (7.15) needs to distinguish the source
+orbits of induced representations. A single orbit in the target
+suffices, even if the wavefront set has several maximal orbits.
+Write $x$ for the column heights of the residual orbit and $b$
+for the column heights on the complex general linear block.
+The required target columns are the decreasing rearrangement
+$d=x\sqcup b\sqcup b$.
+
+\section{Insertion and recovery of signed rows}
+
+\begin{definition}[A pair of columns of height $k$]
+  \label{def:ui_step}
+  \lean{BMSZ.TypeA.Induction.Extends, BMSZ.TypeA.Induction.erase, BMSZ.TypeA.Induction.parts, BMSZ.TypeA.Induction.fresh, BMSZ.TypeA.Induction.divide, BMSZ.TypeA.Induction.step, BMSZ.TypeA.Induction.support, BMSZ.TypeA.Induction.recover}
+  \leanok
+  \uses{thm:a_signed}
+  A signed diagram is a list $E$ of pairs indexed by row length
+  starting with length one. Write $u(E)$ for its number of rows.
+  The following rules lengthen $k$ longest rows by two, padding by
+  empty rows when needed. A pair $a$ has size $|a|=a_++a_-$.
+  \begin{enumerate}
+    \item If $k\ge u(E)$ insert $0,a$ at the front, with
+    $|a|=k-u(E)$.
+    \item If $E=(a,E')$ and $u(E')\le k<u(E)$, choose
+    $a=b'+c$ with $|c|=k-u(E')$. Return $(b',0,c,E')$.
+    \item If $E=(a,E')$ and $k<u(E')$, keep $a$ and recurse on $E'$.
+  \end{enumerate}
+  Denote by $\mathcal S_b(E)$ the finite set obtained by applying
+  these steps from the last column of $b$ to the first.
+\end{definition}
+
+\begin{lemma}[Exact fibres]
+  \label{lem:ui_inverse}
+  \lean{BMSZ.TypeA.Induction.mem_parts, BMSZ.TypeA.Induction.has_parts, BMSZ.TypeA.Induction.step_nonempty, BMSZ.TypeA.Induction.Extends.mem, BMSZ.TypeA.Induction.of_fresh, BMSZ.TypeA.Induction.of_divide, BMSZ.TypeA.Induction.mem_step, BMSZ.TypeA.Induction.Extends.height, BMSZ.TypeA.Induction.Extends.recover, BMSZ.TypeA.Induction.Extends.source, BMSZ.TypeA.Induction.Extends.first_unchanged, BMSZ.TypeA.Induction.Extends.signature, BMSZ.TypeA.Induction.Extends.perm, BMSZ.TypeA.Induction.Extends.columns}
+  \lean{BMSZ.TypeA.Induction.support_step, BMSZ.TypeA.Induction.supported, BMSZ.TypeA.Induction.erase_all, BMSZ.TypeA.Induction.support_signature, BMSZ.TypeA.Induction.support_columns, BMSZ.TypeA.Induction.separated, BMSZ.TypeA.Induction.support_injective, BMSZ.TypeA.Induction.height_bound, BMSZ.TypeA.Induction.at_front, BMSZ.TypeA.Induction.has_source, BMSZ.TypeA.Induction.single_inverse, BMSZ.TypeA.Induction.inverse, BMSZ.TypeA.Induction.fibre}
+  \leanok
+  \uses{def:ui_step}
+  Each $\mathcal S_b(E)$ is nonempty. Its diagrams have signature
+  $\operatorname{sig}(E)+(|b|,|b|)$ and column heights $d$.
+  Every signed diagram $F$ of shape $d$ occurs for exactly one
+  signed diagram of shape $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The one-step choices are precisely the bounded decompositions
+  of a pair at the cut. Compute the signature by the first two
+  rows of the list. In the recursive case the first column signature
+  of the tail is unchanged. To invert one step, find the first
+  occurrence of height $k$. The next column also has height $k$.
+  If these are the first two columns, drop the first two entries
+  of the list. Otherwise reunite the two parts $b'$ and $c$ from
+  the second rule. All shorter rows are unchanged. Iterate in
+  reverse order to obtain a unique source. This is an assertion
+  about the combinatorial sets $\mathcal S_b(E)$.
+\end{proof}
+
+\begin{definition}[Power signatures]
+  \label{def:ui_power}
+  \lean{BMSZ.TypeA.Induction.powers, BMSZ.TypeA.Induction.powers_zero, BMSZ.TypeA.Induction.powers_succ, BMSZ.TypeA.Induction.drop_columns, BMSZ.TypeA.Induction.powers_total, BMSZ.TypeA.Induction.signature_diff, BMSZ.TypeA.Induction.first_of_powers, BMSZ.TypeA.Induction.powers_ext, BMSZ.TypeA.Induction.Bound}
+  \leanok
+  \uses{def:ui_step}
+  Write $s_j(E)$ for the signature after dropping the first $j$
+  entries of $E$, and $r_i(b)=\sum_{a>i} b_a$. Thus
+  $s_j^+(E)+s_j^-(E)=r_j(x)$. The difference $s_j-s_{j+1}$
+  is the first column signature of the shortened diagram.
+  Subtracting the next such difference with its coordinates
+  exchanged recovers the pair for length $j+1$.
+\end{definition}
+
+\begin{proposition}[Recognition by power signatures]
+  \label{prop:ui_recognition}
+  \lean{BMSZ.TypeA.Induction.two_bound, BMSZ.TypeA.Induction.rows_drop, BMSZ.TypeA.Induction.two_shift, BMSZ.TypeA.Induction.new_bound, BMSZ.TypeA.Induction.Extends.upper, BMSZ.TypeA.Induction.Extends.long, BMSZ.TypeA.Induction.support_bound, BMSZ.TypeA.Induction.Bound.equality, BMSZ.TypeA.Induction.Bound.unique, BMSZ.TypeA.Induction.Bound.mem, BMSZ.TypeA.Induction.signed_support_iff}
+  \leanok
+  \uses{def:ui_power, lem:ui_inverse, lem:levi_space}
+  Let the columns of $F$ be $d$. Then $F\in\mathcal S_b(E)$ if and
+  only if
+  \[
+    s_{2i+j}^{\pm}(F)\le s_j^{\pm}(E)+r_i(b)
+    \qquad (i,j\ge 0).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  A single step satisfies $s_j^\pm(F)\le s_j^\pm(E)+k$
+  and $s_{2+j}^\pm(F)\le s_j^\pm(E)$. In the first rule the
+  latter is equality. For the former, deleting two columns removes
+  at most one sign of each kind from every row. In the second rule
+  this argument applies after deleting one column. In the third,
+  apply induction to the tail, using its unchanged first column
+  signature for the estimate at $j=0$. Iterate the first bound
+  if $i=0$, and the second while $i>0$.
+
+  Conversely, for each $j$ choose a place in the merged list where
+  exactly $j$ residual columns and $i$ pairs have passed. Ties may
+  be resolved by placing pairs first. Then
+  $r_{2i+j}(d)=r_j(x)+2r_i(b)$. Adding the two inequalities forces
+  equality in each. This recovers both coordinates of every
+  $s_j(E)$. The unique source of Lemma~\ref{lem:ui_inverse} has
+  these signatures, so it equals $E$.
+\end{proof}
+
+\section{Power signatures of an actual Hermitian nilpotent}
+
+\begin{lemma}[Primitive inertia]
+  \label{lem:ui_primitive}
+  \lean{BMSZ.TypeA.Induction.Adjoint, BMSZ.TypeA.Induction.Adjoint.pow_adj, BMSZ.TypeA.Induction.Adjoint.form, BMSZ.TypeA.Induction.Adjoint.shift, BMSZ.TypeA.Induction.Adjoint.rad_top, BMSZ.TypeA.Induction.Adjoint.stable, BMSZ.TypeA.Induction.Adjoint.orthogonal, BMSZ.TypeA.Induction.Adjoint.perp_kernel}
+  \lean{BMSZ.TypeA.Induction.Adjoint.rad_iff, BMSZ.TypeA.Induction.Adjoint.ker_le_rad, BMSZ.TypeA.Induction.Adjoint.map_rad, BMSZ.TypeA.Induction.Adjoint.dim_rad, BMSZ.TypeA.Induction.Adjoint.pair, BMSZ.TypeA.Induction.Adjoint.total, BMSZ.TypeA.Induction.Adjoint.total_size, BMSZ.TypeA.Induction.Adjoint.pair_size, BMSZ.TypeA.Induction.Adjoint.indices_range, BMSZ.TypeA.Induction.Adjoint.total_step}
+  \leanok
+  \uses{lem:inertia_rank, lem:inertia_orthogonal}
+  Use a nondegenerate Hermitian form $H$ linear in the first
+  argument and the self-adjoint representative $T\in i\mathfrak u(H)$.
+  Let $H_j(v,w)=H(T^jv,w)$. Write $p_j$ for its two inertia indices
+  on the whole space, $a_j$ for its indices on $\ker T^{j+1}$ and
+  $c_j=\dim(\ker T\cap\operatorname{im}T^j)$. Then
+  \[
+     |a_j|=c_j-c_{j+1},\qquad
+     p_j=a_j+p_{j+2}+(c_{j+1},c_{j+1}).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The radical of $H_j$ is $\ker T^j$. On $\ker T^{j+1}$ its
+  radical maps under $T^j$ onto $\ker T\cap\operatorname{im}T^{j+1}$,
+  since $(\ker T^{j+1})^\perp=\operatorname{im}T^{j+1}$.
+  The kernel of this map is $\ker T^j$. Rank-nullity gives the
+  first equality. For the second apply the orthogonal inertia
+  identity to $\ker T^{j+1}$ and $\operatorname{im}T$ for $H_j$.
+  The latter restriction pulls back to $H_{j+2}$.
+\end{proof}
+
+\begin{corollary}[Reading a signed diagram]
+  \label{cor:ui_read}
+  \lean{BMSZ.TypeA.Induction.Adjoint.readFrom, BMSZ.TypeA.Induction.Adjoint.read, BMSZ.TypeA.Induction.Adjoint.vanishing, BMSZ.TypeA.Induction.Adjoint.readFrom_value, BMSZ.TypeA.Induction.Adjoint.read_value, BMSZ.TypeA.Induction.Adjoint.read_rows, BMSZ.TypeA.Induction.Adjoint.readFrom_sig, BMSZ.TypeA.Induction.Adjoint.readFrom_power, BMSZ.TypeA.Induction.Adjoint.read_power, BMSZ.TypeA.Induction.Adjoint.read_columns, BMSZ.TypeA.Induction.Adjoint.read_length, BMSZ.TypeA.Induction.Adjoint.shape}
+  \leanok
+  \uses{lem:ui_primitive, def:ui_power}
+  If $T$ is nilpotent with prescribed column list $d$, its list
+  of pairs $a_j$ of length $\ell(d)$ has columns $d$ and satisfies
+  $s_j=p_j$ for every $j$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Start where $T^j=0$ and apply the two recursions of
+  Lemma~\ref{lem:ui_primitive} downwards. The signature recursion
+  is exactly the formula for two consecutive entries of a signed
+  diagram. Applying it at each starting index gives the assertion
+  for all powers. Summing the two indices recovers each power rank.
+\end{proof}
+
+\begin{theorem}[Recovering the middle orbit]
+  \label{thm:ui_matrix}
+  \lean{BMSZ.TypeA.Induction.Flag, BMSZ.TypeA.Induction.Flag.invariant, BMSZ.TypeA.Induction.Flag.level, BMSZ.TypeA.Induction.Flag.power_value, BMSZ.TypeA.Induction.Flag.index, BMSZ.TypeA.Induction.Flag.bounds, BMSZ.TypeA.Induction.Flag.induced, BMSZ.TypeA.Induction.Flag.middle_rows, BMSZ.TypeA.Induction.Flag.signature, BMSZ.TypeA.Induction.Occurs, BMSZ.TypeA.Induction.Occurs.mem}
+  \leanok
+  \uses{cor:ui_read, prop:ui_recognition}
+  Let $P$ be a $T$-stable isotropic subspace. Suppose the column
+  lists on $P$, $P^\perp/P$, and the full space are respectively
+  $b,x,d$. Denote the signed diagrams of the quotient and the full
+  space by $E,F$. Then $F\in\mathcal S_b(E)$. In particular, $F$ and
+  $b$ recover $E$ independently of the chosen flag.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a maximal positive or negative definite subspace for
+  $H_{2i+j}$. Intersecting with $(T^iP)^\perp$ loses dimension at
+  most $\dim T^iP=r_i(b)$. On this intersection $v\mapsto T^iv$
+  takes values in $P^\perp$. Its composite with projection to the
+  middle quotient pulls back the quotient form of degree $j$ to
+  $H_{2i+j}$, since
+  \[
+    H(T^{2i+j}v,w)=H(T^j T^iv,T^iw).
+  \]
+  Thus the dimension after intersection is at most the corresponding
+  quotient index. Use Corollary~\ref{cor:ui_read} and
+  Proposition~\ref{prop:ui_recognition}.
+\end{proof}
+
+The last theorem concerns flags with the specified maximal complex
+shape. The application to Counting (7.16) needs only this direction.
+It does not assert the occurrence of every combinatorial extension
+in a given wavefront cycle.
