@@ -482,3 +482,4 @@ import CombUnipotent.Cell.BadColumns
 import CombUnipotent.Cell.Special
 import CombUnipotent.Cell.Entries
 import CombUnipotent.Cell.Strips
+import CombUnipotent.Cell.Chain
