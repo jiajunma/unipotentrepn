@@ -53,8 +53,8 @@ theorem col_one (t u : Tableau n P) : colMult t u = 1 := by
   rw [colMult_eq,col_line]
   exact finrank_span_singleton (fun h ↦ polytabloid_ne_zero t (congrArg Subtype.val h))
 
-theorem col_bound (t : Tableau n P) (u : Tableau n Q) (h : 0 < colMult t u) :
-    rowMoment P ≤ rowMoment Q ∧ (rowMoment P = rowMoment Q → P = Q) := by
+theorem col_transversal (t : Tableau n P) (u : Tableau n Q) (h : 0 < colMult t u) :
+    ∃ g : Perm (Fin n), Function.Injective (fun i ↦ ((u (g i)).val.1,(t i).val.2)) := by
   let := Fintype.ofFinite (columnGroup t)
   rw [colMult_eq] at h
   have hnz : ∃ v : colSpace t u, v ≠ 0 := by
@@ -67,8 +67,12 @@ theorem col_bound (t : Tableau n P) (u : Tableau n Q) (h : 0 < colMult t u) :
   have hz : columnAlt t v.val.val ≠ 0 := by
     rw [alt t u v.prop]
     exact smul_ne_zero (complex_card_ne_zero _) hn
-  obtain ⟨g,hg⟩ := mixed_injective_of_columnAlt_ne_zero t u
+  exact mixed_injective_of_columnAlt_ne_zero t u
     (spechtSub_le_tabloidSub u v.val.prop) hz
+
+theorem col_bound (t : Tableau n P) (u : Tableau n Q) (h : 0 < colMult t u) :
+    rowMoment P ≤ rowMoment Q ∧ (rowMoment P = rowMoment Q → P = Q) := by
+  obtain ⟨g,hg⟩ := col_transversal t u h
   exact ⟨mixed_moment_le t u g hg,shapes_eq_of_mixed t u g hg⟩
 
 theorem truncated_sign (t : Tableau n P) (u : Tableau n Q) :
