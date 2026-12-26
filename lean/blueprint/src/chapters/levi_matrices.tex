@@ -1,0 +1,184 @@
+\chapter{The inducing subspace for a general Levi}
+\label{chap:levi_matrices}
+
+Let $T$ be skew for the classical form on $V$. Write
+$K_i=\ker T^i$, $R_i=\operatorname{im} T^i$ and $r_i(T)=\dim R_i$.
+For a $T$-stable isotropic subspace $P$, let $A$ and $N$ be the
+endomorphisms of $P$ and $P^\perp/P$. Denote their column lists
+by $b$ and $x$ respectively. Write $m$ for the sorted union of
+$x,b,b$, and $r_i(x)$ for the sum of the columns of $x$ after
+the first $i$.
+
+\section{Upper bounds}
+
+\begin{lemma}[The three blocks]
+  \label{lem:three_blocks}
+  \lean{BMSZ.Orbit.Levi.modDim, BMSZ.Orbit.Levi.residualRank, BMSZ.Orbit.Levi.Flag, BMSZ.Orbit.Levi.modDim_inf, BMSZ.Orbit.Levi.modDim_sup, BMSZ.Orbit.Levi.modDim_mono, BMSZ.Orbit.Levi.modDim_triangle, BMSZ.Orbit.Levi.modDim_map, BMSZ.Orbit.Levi.rank_image, BMSZ.Orbit.Levi.bound}
+  \lean{BMSZ.Orbit.Levi.stable_perp, BMSZ.Orbit.Levi.Middle, BMSZ.Orbit.Levi.quotientEnd, BMSZ.Orbit.Levi.quotient_pow, BMSZ.Orbit.Levi.quotient_range, BMSZ.Orbit.Levi.quotient_rank, BMSZ.Orbit.Levi.blocks_iff}
+  \leanok
+  \uses{thm:unique_inducing}
+  For any $a,j,c\ge0$,
+  \[
+      r_{a+j+c}(T)\le r_a(A)+r_j(N)+r_c(A).
+  \]
+  Equality implies $K_a\cap R_{j+c}\subset P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $d(U,W)=\dim U-\dim(U\cap W)$. This quantity is subadditive
+  along a sequence of subspaces and cannot increase upon applying
+  one linear map to both arguments. Duality gives
+  $d(R_c,P^\perp)=r_c(A)$. Since $d(T^jP^\perp,P)=r_j(N)$,
+  we get $d(R_{j+c},P)\le r_c(A)+r_j(N)$.
+  Now apply $T^a$ to $R_{j+c}$, first restricting it to
+  $R_{j+c}\cap P$. Equality forces every kernel vector in
+  $R_{j+c}$ to belong to this intersection.
+\end{proof}
+
+\begin{proposition}[Upper bound after collapse]
+  \label{prop:levi_bound}
+  \lean{BMSZ.Orbit.Levi.cut, BMSZ.Orbit.Levi.cut_mono, BMSZ.Orbit.Levi.cut_exists, BMSZ.Orbit.Levi.pair_height, BMSZ.Orbit.Levi.single_height, BMSZ.Orbit.Levi.merge_rank, BMSZ.Orbit.Levi.distribute}
+  \lean{BMSZ.Orbit.Levi.Flag.outer, BMSZ.Orbit.Levi.Flag.size, BMSZ.Orbit.Levi.Flag.raw_bound, BMSZ.Orbit.Levi.Flag.kill, BMSZ.Orbit.Levi.Flag.collapse_bound, BMSZ.Orbit.Levi.Flag.forced}
+  \leanok
+  \uses{lem:three_blocks, thm:general_gl, thm:complex_exists}
+  If the two blocks are nilpotent then so is $T$. The ranks of $T$
+  are bounded by the ranks of the classical collapse of $m$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Merge the lists, putting a GL pair before any equal residual
+  column. Count how many entries of each list occur in the first
+  $n$ positions. Using these three counts in Lemma~\ref{lem:three_blocks}
+  gives $r_n(T)\le r_n(m)$, hence nilpotence. The classical parity
+  conditions now give the asserted bound by maximality of collapse.
+\end{proof}
+
+\section{Reconstructing the flag}
+
+For $b_i>0$ let $d_i$ be the number of columns of $x$ strictly
+higher than $b_i$, with indices starting at one. Set $d_0=0$.
+For zero padding take $d_i=\operatorname{length}(x)+i$. Write
+\[
+              P(T)=\sum_{i\ge1} K_i\cap R_{i+d_i}.
+\]
+
+\begin{lemma}[The general linear block]
+  \label{lem:levi_space}
+  \lean{BMSZ.Orbit.Levi.layer, BMSZ.Orbit.Levi.space, BMSZ.Orbit.Levi.null, BMSZ.Orbit.Levi.functorial, BMSZ.Orbit.Levi.invariant, BMSZ.Orbit.Levi.equivariant, BMSZ.Orbit.Levi.isotropic, BMSZ.Orbit.Levi.separate, BMSZ.Orbit.Levi.next, BMSZ.Orbit.Levi.overlap}
+  \lean{BMSZ.Orbit.Levi.step, BMSZ.Orbit.Levi.glBlock, BMSZ.Orbit.Levi.gl_column, BMSZ.Orbit.Levi.gl_columns, BMSZ.Orbit.Levi.gl_rank, BMSZ.Orbit.Levi.Flag.unique}
+  \leanok
+  \uses{prop:levi_bound, prop:half_flag}
+  Suppose $T$ has columns $m$. The space $P(T)$ is isotropic,
+  $T$-stable, functorial for intertwiners and real when $T$ is
+  real. The columns of its restriction are $b$. Any inducing
+  subspace with the two prescribed blocks equals $P(T)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each summand lies in $K_i\cap R_i$. The increase in dimension
+  from $P(T)\cap K_{i-1}$ to $P(T)\cap K_i$ is the dimension of
+  $(K_i\cap R_{i+d_i})/(K_{i-1}\cap R_{i+d_i})$, namely the height
+  of column $2i+d_i$ of $m$. This is $b_i$. The rank inequality
+  is an equality at $(i,d_i,i)$ by the merge rule, so every
+  inducing subspace contains each summand. Compare dimensions.
+\end{proof}
+
+\begin{lemma}[The middle quotient]
+  \label{lem:levi_residual}
+  \lean{BMSZ.Orbit.Levi.dual_slice, BMSZ.Orbit.Levi.perp_bound, BMSZ.Orbit.Levi.perp_image, BMSZ.Orbit.Levi.no_string, BMSZ.Orbit.Levi.paired_bound}
+  \lean{BMSZ.Orbit.Levi.mem_of_levels, BMSZ.Orbit.Levi.modDim_exact, BMSZ.Orbit.Levi.level_lower, BMSZ.Orbit.Levi.level_upper, BMSZ.Orbit.Levi.range_mod, BMSZ.Orbit.Levi.range_exact, BMSZ.Orbit.Levi.residual_exact, BMSZ.Orbit.Levi.residual_columns}
+  \leanok
+  \uses{lem:levi_space, lem:three_blocks}
+  Under the same hypothesis set $P=P(T)$ and $Q=P^\perp$.
+  For $d_i\le j\le d_{i+1}$ one has
+  \[
+        r_j(N)+2r_i(A)=r_{2i+j}(T).
+  \]
+  In particular the columns of $N$ are $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $U=T^j Q$ and $U=R_{i+j}$ in turn. In both cases
+  \[
+     K_i\cap U\subset P,\qquad P\subset (K_i\cap P)+U.
+  \]
+  For the second inclusion consider each summand of $P$ of
+  index $k>i$. Its vectors admit preimages under $T^j$ in
+  $K_{k+j}\cap R_k$, orthogonal to $P$ by the defining sum.
+  The inclusion for $R_{i+j}$ follows directly. The first inclusion
+  for $R_{i+j}$ uses $d_i\le j$. For $T^jQ$, duality gives
+  $Q\subset K_{k+d_k}+R_k$ at every $k$. For $0\le k<i$ this
+  gives $T^jQ\subset K_k+R_{k+1+d_{k+1}}$ when $d_{k+1}<j$.
+  At equality the two adjacent columns of the GL pair have the
+  same height, so
+  $K_{k+1}\cap R_{k+j}\subset K_k+R_{k+j+1}$.
+  Combining the bounds at $k$ and $k+1$ gives the same inclusion.
+  Intersect with $K_i$ and descend on $i$.
+
+  The two inclusions give $\dim T^i U=d(U,P)+r_i(A)$.
+  Use $d(R_{i+j},P)=\dim T^{i+j}Q$ to combine the two identities.
+  The merge rule gives the remaining rank $r_j(x)$ for every $j$.
+\end{proof}
+
+\section{Maximal ranks in Counting}
+
+\begin{theorem}[The unique inducing flag]
+  \label{thm:levi_max}
+  \lean{BMSZ.Orbit.Levi.flag, BMSZ.Orbit.Levi.flag_iff, BMSZ.Orbit.Levi.unique_flag, BMSZ.Orbit.Levi.MaximalAt, BMSZ.Orbit.Levi.InducedAt, BMSZ.Orbit.Levi.maximal, BMSZ.Orbit.Levi.over, BMSZ.Orbit.Levi.maximal_iff, BMSZ.Orbit.Levi.induced_iff, BMSZ.Orbit.Levi.real_unique}
+  \leanok
+  \uses{lem:levi_residual, prop:complex_transitive, thm:special_flags}
+  Suppose the merged list $m$ occurs on $V$. Over each isotropic
+  subspace of dimension $|b|$ all power ranks simultaneously attain
+  their upper bounds. The maximizing matrices have columns $m$,
+  and each such matrix lies over the unique subspace $P(T)$.
+  A specified complex special orbit of shape $m$ attains the maximum
+  over $P$ precisely when its canonical subspace is carried to $P$
+  by a special isometry.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The previous lemmas compute both blocks and force the subspace.
+  Use transitivity under the full complex group to move the matrix
+  to the prescribed flag. Equivariance of the canonical subspace
+  then gives the assertion for the special group.
+\end{proof}
+
+\begin{theorem}[Counting, the matrix calculation in (2.11)]
+  \label{thm:levi_211}
+  \lean{BMSZ.Counting.goodBV, BMSZ.Counting.inducingSpace, BMSZ.Counting.bv_raw, BMSZ.Counting.inducing_dim, BMSZ.Counting.eq_2_11, BMSZ.Counting.eq_2_11_real, BMSZ.Counting.bv_maximal, BMSZ.Counting.bv_over, BMSZ.Counting.bv_induced}
+  \lean{BMSZ.Counting.lemma_2_17, BMSZ.Counting.inducing_half, BMSZ.Counting.orthogonal_even, BMSZ.Counting.bv_special_iff, BMSZ.Counting.same_over}
+  \leanok
+  \uses{thm:levi_max, thm:levi_induction, thm:complex_exists, cor:real_branches}
+  Use the dual partition before separation into parities. Take
+  $x$ to be the BV columns of the good part and $b$ the rows
+  of the half bad part. The simultaneous maxima are precisely the
+  BV matrices over their canonical flags. These flags have
+  dimension $n_b$. Two BV matrices are in the same special orbit
+  if and only if their canonical flags are in the same special
+  orbit. In particular the maxima over any one flag belong to a
+  single special orbit.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The merge gives the full BV columns and is already admissible.
+  The only possible split has orthogonal type and all rows even.
+  This forces type D with empty good part. The canonical space
+  then coincides with the half-dimensional space of
+  Proposition~\ref{prop:half_flag}, and the two criteria agree.
+\end{proof}
+
+\begin{corollary}[Counting, Proposition 2.19 on flags]
+  \label{cor:levi_real}
+  \lean{BMSZ.Counting.prop_2_19_a, BMSZ.Counting.LeviClasses, BMSZ.Counting.levi_classes, BMSZ.Counting.LeviClasses.prop_2_19_b}
+  \leanok
+  \uses{thm:levi_211, thm:flag_classes}
+  For each special orbit the real inducing flags, when present,
+  form a single real special class. They exist exactly under
+  (2.12) with the exceptional $D^*$ branch restriction.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Choose a maximal matrix over each of the two flag representatives,
+  using the same class twice if the flag variety has only one class.
+  Apply the real flag criterion to these representatives.
+\end{proof}

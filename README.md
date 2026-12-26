@@ -86,6 +86,11 @@ classical space. The [ambient induction theorem](https://jiajunma.github.io/unip
 uses the actual real centralizer and the given isotropic subspace
 in the original group.
 
+For [Counting (2.11)](https://jiajunma.github.io/unipotentrepn/reader.html#thm:levi_211)
+the kernel and image filtrations recover the unique inducing subspace.
+Lean computes the Jordan types on this subspace and on its orthogonal
+subquotient, including a nonzero nilpotent on the general linear block.
+
 The [classification of real forms](https://jiajunma.github.io/unipotentrepn/reader.html#thm:cartan_classification)
 identifies all compatible Cartan operators up to conjugacy. The
 [orientation calculation](https://jiajunma.github.io/unipotentrepn/reader.html#prop:top_pairing)
