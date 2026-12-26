@@ -1,0 +1,324 @@
+\chapter{First occurrence and the Springer label}
+\label{chap:j_induction}
+
+We prove the finite group calculation in Counting (8.11).
+Here $W_I$ is the signed permutation group on the finite set $I$.
+Write $W'_I$ for the kernel of the product of the coordinate
+signs. For a bipartition $p=(P,Q)$ write $B_p$ for the ordered
+label of Definition~\ref{def:ordered_pair}. Write $p+q$ for
+componentwise addition of row lengths. We use row indices starting
+at zero throughout this chapter.
+
+\section{Character and column tests}
+
+\begin{lemma}[Resolution by irreducible characters]
+  \label{lem:j_resolution}
+  \lean{BMSZ.Counting.JInduction.central, BMSZ.Counting.JInduction.averaged, BMSZ.Counting.JInduction.realize, BMSZ.Counting.JInduction.Resolution, BMSZ.Counting.JInduction.Resolution.action, BMSZ.Counting.JInduction.Resolution.columns, BMSZ.Counting.JInduction.Resolution.mult, BMSZ.Counting.JInduction.Resolution.expansion, BMSZ.Counting.JInduction.Resolution.induction}
+  \lean{BMSZ.Counting.JInduction.Resolution.outer_simple, BMSZ.Counting.JInduction.Resolution.regular_action, BMSZ.Counting.JInduction.Resolution.tensor, BMSZ.Counting.JInduction.chart, BMSZ.Counting.JInduction.signed, BMSZ.Counting.JInduction.pair, BMSZ.Counting.JInduction.pair_injective, BMSZ.Counting.JInduction.pair_exists, BMSZ.Counting.JInduction.pair_rank, BMSZ.Counting.JInduction.test_decomposition, BMSZ.Counting.JInduction.tensor_test}
+  \uses{thm:ordered_complete, lem:coset_trace}
+  \leanok
+  Let $R_i$ be a finite family of simple modules of a finite
+  group $G$ such that $\sum_i\dim(R_i)\chi_i$ is the regular
+  character. For every representation $V$, subgroup map
+  $\phi:H\to G$ and linear character $\xi$,
+  \[
+     [V:\xi]_H=\sum_i[V:R_i]_G[R_i:\xi]_H.
+  \]
+  Here the brackets are dimensions of intertwining spaces. This
+  applies to $W_I$ on any alphabet and to any two such groups in
+  direct product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $R_i$ the sum of the operators $tgt^{-1}$ over $t\in G$
+  is scalar by Schur's lemma. Taking traces before and after
+  multiplication by $h$ gives
+  \[
+     \chi_i(g)\chi_i(h)
+       =\chi_i(1)|G|^{-1}\sum_t\chi_i(tgt^{-1}h).
+  \]
+  Sum over $i$, put $h=x^{-1}$ and average against $\chi_V(x)$.
+  The regular character retains exactly $x=tgt^{-1}$. Thus
+  $\chi_V(g)=\sum_i[V:R_i]_G\chi_i(g)$. Take the inner product
+  on $H$. The regular identity transports under renaming of the
+  letters and multiplies for products of groups.
+\end{proof}
+
+\begin{definition}[Signed columns and the row statistic]
+  \label{def:j_columns}
+  \lean{BMSZ.Counting.JInduction.moment, BMSZ.Counting.JInduction.moment_cast, BMSZ.Counting.JInduction.stair, BMSZ.Counting.JInduction.twice_stair, BMSZ.Counting.JInduction.row_moment, BMSZ.Counting.JInduction.add_moment, BMSZ.Counting.JInduction.b, BMSZ.Counting.JInduction.b_join, BMSZ.Counting.JInduction.single, BMSZ.Counting.JInduction.single_row, BMSZ.Counting.JInduction.single_card, BMSZ.Counting.JInduction.single_moment}
+  \lean{BMSZ.Counting.JInduction.partAt, BMSZ.Counting.JInduction.edit, BMSZ.Counting.JInduction.raise, BMSZ.Counting.JInduction.cost, BMSZ.Counting.JInduction.b_raise, BMSZ.Counting.JInduction.test, BMSZ.Counting.JInduction.test_append, BMSZ.Counting.JInduction.Peak, BMSZ.Counting.JInduction.Peak.one, BMSZ.Counting.JInduction.Peak.rank, BMSZ.Counting.JInduction.Peak.lower, BMSZ.Counting.JInduction.Columns, BMSZ.Counting.JInduction.Columns.fill, BMSZ.Counting.JInduction.Columns.fillDiagram, BMSZ.Counting.JInduction.columns_exist, BMSZ.Counting.JInduction.source, BMSZ.Counting.JInduction.built}
+  \uses{thm:signed_pieri, thm:springer_pair}
+  \leanok
+  Put $m(P)=\sum_i iP_i$ and $b(P,Q)=2m(P)+2m(Q)+|Q|$.
+  For each column of height $h$ use a copy of $W_h$ with
+  character $\operatorname{sgn}(\pi)\epsilon^s$, where $\pi$
+  is the ordinary permutation and $\epsilon$ is the product
+  of the signs. Use $s=0$ for $P$ and $s=1$ for $Q$.
+  Write $T_p$ for the multiplicity of the product character
+  on the column subgroup, and $c_s(h)=h(h-1)+sh$ for the
+  cost of one column. The costs add to $b(p)$, and
+  $b(p+q)=b(p)+b(q)$.
+\end{definition}
+
+\begin{lemma}[First rows of a vertical strip]
+  \label{lem:j_stair}
+  \lean{BMSZ.Counting.JInduction.minimum_indices, BMSZ.Counting.JInduction.vertical_minimum, BMSZ.Counting.JInduction.prior_minimum, BMSZ.Counting.JInduction.prior_top, BMSZ.Counting.JInduction.cancel_rows}
+  \uses{def:j_columns}
+  \leanok
+  If $R/P$ is a vertical strip of size $h$ then
+  $m(R)-m(P)\ge h(h-1)/2$. Equality holds precisely for the
+  row sum of $P$ and a single column of height $h$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference is the sum of the $h$ distinct occupied
+  row indices. The weight $2h-2i-1$ is positive exactly at
+  indices $0,\ldots,h-1$. The sum of these weights over $h$
+  indices is uniquely maximized on that interval.
+\end{proof}
+
+\begin{proposition}[The column matrix]
+  \label{prop:j_triangular}
+  \lean{BMSZ.Counting.JInduction.Peak.append, BMSZ.Counting.JInduction.paired_zero, BMSZ.Counting.JInduction.Columns.peak, BMSZ.Counting.JInduction.together, BMSZ.Counting.JInduction.test_empty_right, BMSZ.Counting.JInduction.test_assoc, BMSZ.Counting.JInduction.add_empty, BMSZ.Counting.JInduction.raise_join, BMSZ.Counting.JInduction.Peak.together_right, BMSZ.Counting.JInduction.product_test, BMSZ.Counting.JInduction.reletter, BMSZ.Counting.JInduction.reletter_test, BMSZ.Counting.JInduction.reletter_both}
+  \lean{BMSZ.Counting.JInduction.Indices, BMSZ.Counting.JInduction.matrix, BMSZ.Counting.JInduction.matrix_diag, BMSZ.Counting.JInduction.matrix_up, BMSZ.Counting.JInduction.letters, BMSZ.Counting.JInduction.two, BMSZ.Counting.JInduction.kronecker, BMSZ.Counting.JInduction.kronecker_diag, BMSZ.Counting.JInduction.kronecker_up, BMSZ.Counting.JInduction.both, BMSZ.Counting.JInduction.both_peak}
+  \uses{lem:j_stair, thm:signed_pieri, lem:j_resolution}
+  \leanok
+  In the range $b(q)\le b(p)$ one has
+  $T_p(B_q)={\bf 1}_{p=q}$. For the combined column subgroup
+  of two disjoint alphabets the least label is $p+q$, again
+  with multiplicity one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Begin at rank zero. Appending one column is a sum over all
+  predecessor diagrams by the signed Pieri rule. Every
+  predecessor costs at least the previous total, and the new
+  strip costs at least $c_s(h)$ by Lemma~\ref{lem:j_stair}.
+  Equality forces the unique previous diagram and the first
+  $h$ rows. Conversely those rows always give a vertical strip.
+  Regrouping the two lists of columns and reindexing their
+  letters preserve the multiplicity by conjugacy.
+\end{proof}
+
+\begin{lemma}[Extracting the leading coefficient]
+  \label{lem:j_extract}
+  \lean{BMSZ.Counting.JInduction.extract}
+  \uses{prop:j_triangular}
+  \leanok
+  Suppose $t_i=\sum_j x_j A_{ij}$ in nonnegative integers,
+  $A_{ii}=1$, and $A_{ij}\ne0$ for $j\ne i$ implies
+  $d_i<d_j$. If $t_j=0$ for all $d_j>d_i$, then $x_i=t_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each $x_j$ is bounded by $t_j$. Delete the terms with
+  $d_j>d_i$ from row $i$.
+\end{proof}
+
+\begin{theorem}[The leading block multiplicity]
+  \label{thm:j_blocks}
+  \lean{BMSZ.Counting.JInduction.target, BMSZ.Counting.JInduction.restricted, BMSZ.Counting.JInduction.restricted_eq, BMSZ.Counting.JInduction.leading, BMSZ.Counting.JInduction.productRep, BMSZ.Counting.JInduction.product, BMSZ.Counting.JInduction.product_char, BMSZ.Counting.JInduction.label_char, BMSZ.Counting.JInduction.index_label, BMSZ.Counting.JInduction.block_char, BMSZ.Counting.JInduction.block_leading}
+  \uses{lem:j_extract, lem:j_resolution}
+  \leanok
+  For every identification $I\sqcup J\simeq K$ and every
+  $r$ with $b(r)\le b(p)+b(q)$,
+  \[
+    \dim\operatorname{Hom}_{W_I\times W_J}
+       (B_p\boxtimes B_q,B_r)={\bf 1}_{r=p+q}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Test the restriction by $T_p\boxtimes T_q$. Its matrix is
+  the product of the two column matrices. All tests of higher
+  total degree vanish by Proposition~\ref{prop:j_triangular}.
+  Apply Lemma~\ref{lem:j_extract}, then use the same proposition
+  on the combined columns.
+\end{proof}
+\section{The polynomial degree}
+
+\begin{definition}[Homogeneous forms]
+  \label{def:j_forms}
+  \lean{BMSZ.Counting.JInduction.Mon, BMSZ.Counting.JInduction.exp_le, BMSZ.Counting.JInduction.monFinite, BMSZ.Counting.JInduction.Forms, BMSZ.Counting.JInduction.pull, BMSZ.Counting.JInduction.phaseAt, BMSZ.Counting.JInduction.phase_comp, BMSZ.Counting.JInduction.poly, BMSZ.Counting.JInduction.poly_apply, BMSZ.Counting.JInduction.diagonal, BMSZ.Counting.JInduction.poly_trace, BMSZ.Counting.JInduction.renameMon, BMSZ.Counting.JInduction.renamed_poly, BMSZ.Counting.JInduction.empty_poly, BMSZ.Counting.JInduction.occurrence, BMSZ.Counting.JInduction.occurrence_avg}
+  \lean{BMSZ.Counting.JInduction.First, BMSZ.Counting.JInduction.First.at_degree, BMSZ.Counting.JInduction.First.lower, BMSZ.Counting.JInduction.First.least}
+  \leanok
+  Let $F_d(I)$ be the space of coefficient vectors of monomials
+  in $I$ of total degree $d$. For $g=(\pi,\epsilon_i)\in W_I$
+  set
+  \[
+     (gf)_a=\left(\prod_{i\in I}\epsilon_i^{a_{\pi i}}\right)
+                 f_{a\circ\pi}.
+  \]
+  The trace is the sum of the displayed factors at fixed
+  exponents. For a representation $A$ of a subgroup write
+  $m_A(d)=\dim\operatorname{Hom}(A,F_d(I))$ on that subgroup.
+  Say $A$ has a simple first occurrence in degree $u$ if
+  $m_A(d)=0$ for $d<u$ and $m_A(u)=1$.
+\end{definition}
+
+\begin{lemma}[Two groups of variables]
+  \label{lem:j_poly_product}
+  \lean{BMSZ.Counting.JInduction.SplitMon, BMSZ.Counting.JInduction.paste, BMSZ.Counting.JInduction.paste_bijective, BMSZ.Counting.JInduction.paste_phase, BMSZ.Counting.JInduction.paste_fixed, BMSZ.Counting.JInduction.paste_diagonal, BMSZ.Counting.JInduction.poly_blocks, BMSZ.Counting.JInduction.separate, BMSZ.Counting.JInduction.poly_average, BMSZ.Counting.JInduction.poly_induced, BMSZ.Counting.JInduction.First.convolve}
+  \lean{BMSZ.Counting.JInduction.product_simple, BMSZ.Counting.JInduction.product_occurrence, BMSZ.Counting.JInduction.First.product_first, BMSZ.Counting.JInduction.occurrence_rename, BMSZ.Counting.JInduction.join_inj, BMSZ.Counting.JInduction.product_over}
+  \uses{def:j_forms}
+  \leanok
+  For subgroups acting on disjoint sets of letters,
+  $m_{A\boxtimes B}(d)=\sum_{r=0}^d m_A(r)m_B(d-r)$.
+  Simple first occurrences add.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split an exponent vector at its degree $r$ in the first
+  group of variables. Both the fixed condition and the
+  coefficient factor separate. Multiply the two traces and
+  average on each factor. At the sum of the two first degrees
+  only the two initial terms contribute.
+\end{proof}
+
+\begin{lemma}[The two Vandermonde lines]
+  \label{lem:j_vandermonde}
+  \lean{BMSZ.Counting.JInduction.pattern, BMSZ.Counting.JInduction.pattern_injective, BMSZ.Counting.JInduction.pattern_weight, BMSZ.Counting.JInduction.altSpace, BMSZ.Counting.JInduction.column_value, BMSZ.Counting.JInduction.permuted, BMSZ.Counting.JInduction.exponent_inj, BMSZ.Counting.JInduction.flip_phase, BMSZ.Counting.JInduction.exponent_mod, BMSZ.Counting.JInduction.column_support}
+  \lean{BMSZ.Counting.JInduction.standardMon, BMSZ.Counting.JInduction.alternant, BMSZ.Counting.JInduction.coeff_one, BMSZ.Counting.JInduction.phase_pattern, BMSZ.Counting.JInduction.pull_pattern, BMSZ.Counting.JInduction.alt_mem, BMSZ.Counting.JInduction.span_alternant, BMSZ.Counting.JInduction.first_alt, BMSZ.Counting.JInduction.lower_alt, BMSZ.Counting.JInduction.column_first}
+  \uses{def:j_forms, lem:j_stair}
+  \leanok
+  The $W_h$ column character of side $s$ first occurs in
+  degree $c_s(h)$ with multiplicity one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A single coordinate flip forces each exponent to have
+  parity $s$. A transposition of two equal exponents would
+  negate their nonzero coefficient. Thus the exponents are
+  $2k_i+s$ with distinct $k_i$. At the minimum the $k_i$ exhaust
+  $0,\ldots,h-1$, by the argument of Lemma~\ref{lem:j_stair}.
+  The signed sum of the permutations of this pattern has
+  coefficient one on the ordered monomial. Every other coefficient
+  is forced by this one and the permutation sign.
+\end{proof}
+
+\begin{theorem}[The signed first degree]
+  \label{thm:j_first}
+  \lean{BMSZ.Counting.JInduction.polyTest, BMSZ.Counting.JInduction.zero_first, BMSZ.Counting.JInduction.Columns.first, BMSZ.Counting.JInduction.poly_reletter, BMSZ.Counting.JInduction.poly_resolution, BMSZ.Counting.JInduction.signed_first, BMSZ.Counting.JInduction.label_first}
+  \uses{lem:j_vandermonde, lem:j_poly_product, lem:j_extract, lem:j_resolution}
+  \leanok
+  The first occurrence of $B_p$ is simple and is in degree
+  $b(p)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start with constants at rank zero. By the preceding two
+  lemmas $T_p(F_d)$ is zero for $d<b(p)$ and one at equality.
+  On the other hand $T_p(F_d)=\sum_q m_{B_q}(d)T_p(B_q)$.
+  Lemma~\ref{lem:j_extract} gives the assertion in all degrees
+  $d\le b(p)$.
+\end{proof}
+
+\begin{proposition}[Weights on the even subgroup]
+  \label{prop:j_even}
+  \lean{BMSZ.Counting.JInduction.occurrence_even, BMSZ.Counting.JInduction.swap_degrees, BMSZ.Counting.JInduction.even_first, BMSZ.Counting.JInduction.equal_weight, BMSZ.Counting.JInduction.chosen_occurrence, BMSZ.Counting.JInduction.chosen_first, BMSZ.Counting.JInduction.chosen_lies_over}
+  \lean{BMSZ.Counting.JInduction.Oriented, BMSZ.Counting.JInduction.oriented_of_rows, BMSZ.Counting.JInduction.special_oriented, BMSZ.Counting.JInduction.bad_equal, BMSZ.Counting.JInduction.strict_D, BMSZ.Counting.JInduction.join_comm, BMSZ.Counting.JInduction.joined_special, BMSZ.Counting.JInduction.strict_join, BMSZ.Counting.JInduction.empty_join, BMSZ.Counting.JInduction.special_D}
+  \uses{thm:j_first, thm:even_complete, thm:cartan_split_label, thm:springer_pair}
+  \leanok
+  If $|P|>|Q|$ the restriction of $B_{P,Q}$ has simple
+  first occurrence in degree $b(P,Q)$. On a diagonal, each
+  chosen branch has simple first occurrence in the same degree.
+  All even factors in the special input of (8.11) are covered
+  by these two cases.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At positive rank, restriction to the index two subgroup
+  adds the multiplicities for $(P,Q)$ and $(Q,P)$.
+  Equal weights give two copies at the first degree of the
+  whole restriction. For $P=Q$, inducing either chosen branch
+  gives the full label, so reciprocity gives one copy in
+  each branch. At rank zero there is one character.
+
+  For the even good factor the row formulas in
+  Theorem~\ref{thm:springer_pair} give $P_i\ge Q_i$ for every
+  $i$, so equal cardinalities imply equality of diagrams. In
+  $D$ the first column is strictly higher on the left whenever
+  the good part is nonempty. The even bad factor is diagonal
+  by (8.6)--(8.7). Thus in type $D$ the sum is strictly oriented
+  except when the good factor has rank zero.
+\end{proof}
+\section{The special input}
+
+\begin{lemma}[The multiplicity-one criterion for $j$-induction]
+  \label{lem:j_unique}
+  \lean{BMSZ.Counting.JInduction.restrictMap, BMSZ.Counting.JInduction.post, BMSZ.Counting.JInduction.post_inj, BMSZ.Counting.JInduction.retract, BMSZ.Counting.JInduction.through, BMSZ.Counting.JInduction.unique_path, BMSZ.Counting.JInduction.IsJ, BMSZ.Counting.JInduction.IsJ.of_positive, BMSZ.Counting.JInduction.IsJ.induced, BMSZ.Counting.JInduction.IsJ.lower, BMSZ.Counting.JInduction.IsJ.unique}
+  \uses{def:j_forms}
+  \leanok
+  Let $G\subset H\subset W_I$ and let $A,B$ be simple modules
+  of $G,H$ with simple first occurrence in the same degree $d$.
+  If $A$ occurs in the restriction of $B$, then $B$ occurs
+  exactly once in ordinary induction, and is the unique simple
+  constituent up to isomorphism occurring in $F_d(I)$. None
+  occurs in any smaller degree. Thus $B=j_G^H A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An embedding of $B$ into $F_d$ injects the space of maps
+  $A\to B$ into a line. This proves the multiplicity assertion
+  by Frobenius reciprocity. The same argument excludes smaller
+  degrees. If another simple module $C$ has these properties,
+  the two nonzero composites from $A$ to $F_d$ are proportional.
+  Project to $C$ along an invariant complement. The resulting
+  map $B\to C$ is nonzero, hence an isomorphism.
+\end{proof}
+
+\begin{proposition}[Passage to the reflection subgroups]
+  \label{prop:j_passage}
+  \lean{BMSZ.Counting.JInduction.Alphabet, BMSZ.Counting.JInduction.signedLabel, BMSZ.Counting.JInduction.target_pair, BMSZ.Counting.JInduction.signed_degree, BMSZ.Counting.JInduction.strict_degree, BMSZ.Counting.JInduction.strict_simple, BMSZ.Counting.JInduction.Input, BMSZ.Counting.JInduction.Input.action, BMSZ.Counting.JInduction.Input.full, BMSZ.Counting.JInduction.Input.even_image, BMSZ.Counting.JInduction.Input.strict, BMSZ.Counting.JInduction.Input.split, BMSZ.Counting.JInduction.Input.oriented, BMSZ.Counting.JInduction.Input.atLabel}
+  \lean{BMSZ.Counting.JInduction.Input.card, BMSZ.Counting.JInduction.Input.outputFrame, BMSZ.Counting.JInduction.Input.intoSigned, BMSZ.Counting.JInduction.Input.jointAction, BMSZ.Counting.JInduction.Input.output, BMSZ.Counting.JInduction.Input.output_degree, BMSZ.Counting.JInduction.Input.over_signed, BMSZ.Counting.JInduction.Input.signed_j, BMSZ.Counting.JInduction.Input.even_incl, BMSZ.Counting.JInduction.Input.intoEven, BMSZ.Counting.JInduction.Input.even_j}
+  \lean{BMSZ.Counting.JInduction.Input.no_letters, BMSZ.Counting.JInduction.Input.no_element, BMSZ.Counting.JInduction.Input.b_empty, BMSZ.Counting.JInduction.Input.trivial_character, BMSZ.Counting.JInduction.Input.drop_empty, BMSZ.Counting.JInduction.Input.identity_j}
+  \uses{thm:j_blocks, lem:j_poly_product, prop:j_even, lem:j_unique}
+  \leanok
+  Take either a full label or a branch as in
+  Proposition~\ref{prop:j_even} in each factor. The $j$-induced
+  label in the full group is $p+q$. For two even factors with
+  strictly larger first weight in $p+q$, the target in the even
+  group is its restriction. If the second factor is empty,
+  projection onto the first preserves its chosen branch.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The input occurs in the restriction of $B_p\boxtimes B_q$.
+  By Theorem~\ref{thm:j_blocks} this simple product embeds in
+  the restriction of $B_{p+q}$. Compose the two embeddings and
+  apply Lemma~\ref{lem:j_unique} in the common first degree.
+  For the empty factor the projection is an isomorphism and
+  the character of the product is the pullback of the first one.
+\end{proof}
+
+\begin{theorem}[The finite calculation in Counting (8.11)]
+  \label{thm:j_springer}
+  \lean{BMSZ.Counting.JInduction.badPair, BMSZ.Counting.JInduction.goodPair, BMSZ.Counting.JInduction.badInput, BMSZ.Counting.JInduction.goodInput, BMSZ.Counting.JInduction.special_joint, BMSZ.Counting.JInduction.input_ranks, BMSZ.Counting.JInduction.Input.rename_image, BMSZ.Counting.JInduction.Input.rename_joint, BMSZ.Counting.JInduction.Input.range_blocks, BMSZ.Counting.JInduction.integral_image}
+  \lean{BMSZ.Counting.JInduction.Result, BMSZ.Counting.JInduction.result, BMSZ.Counting.JInduction.ambientFull, BMSZ.Counting.JInduction.ambient_group, BMSZ.Counting.JInduction.even_cases, BMSZ.Counting.JInduction.j_special, BMSZ.Counting.JInduction.eq_8_11}
+  \uses{thm:direct_cell, prop:actual_stabilizer, prop:j_passage, thm:springer_pair}
+  \leanok
+  Take the special input $\tau_b\boxtimes\tau_\varnothing$
+  of Proposition 8.3, with (8.4) and the nonnegative choice in
+  (8.5). Its subgroup in the neutral coordinates is exactly
+  $W(\Lambda)$. Its $j$-induction to $W$ has the bipartition
+  of the two-quotient of $d_{\rm BV}(\check{\mathcal O})$.
+  When the output is split in $D$, it retains the branch of
+  the bad factor.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The nonvanishing joint test recovers both ranks. Identify
+  the two sets of letters separately with the weight coordinates.
+  Renaming preserves parity, so the image is the product of
+  the two groups calculated in Proposition~\ref{prop:actual_stabilizer}.
+  Apply Proposition~\ref{prop:j_passage} and the size check of
+  Proposition~\ref{prop:j_even}. The resulting row sum is
+  the two-quotient by Theorem~\ref{thm:springer_pair}.
+\end{proof}
+
+The geometric Springer rule interpreting the two-quotient, including
+the identification of the two very even $\mathrm{SO}$ orbits,
+remains a classical input. The polynomial computation in this chapter
+uses the first degree $b$. The earlier cell calculation uses
+Lusztig's symbol formula for $a$.
