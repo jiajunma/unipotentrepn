@@ -433,3 +433,5 @@ import CombUnipotent.Specht.BranchSplit
 import CombUnipotent.Specht.EvenComplete
 import CombUnipotent.Specht.EtaOrientation
 import CombUnipotent.Specht.EtaConstituents
+import CombUnipotent.Specht.EtaExhaustion
+import CombUnipotent.Specht.EtaSigned
