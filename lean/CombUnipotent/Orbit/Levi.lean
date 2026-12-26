@@ -5,8 +5,8 @@ import CombUnipotent.Orbit.Collapse
 
 The raw partition adds twice each row of the GL partition to the
 corresponding classical row, with implicit zeros. It is convenient
-to implement this by merging columns. The identification of the
-geometric induction with the classical collapse is the CM input.
+to implement this by merging columns. The geometric identification
+with the classical collapse is proved in FullInduction and FullLevi.
 -/
 
 namespace BMSZ.Orbit

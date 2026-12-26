@@ -192,6 +192,11 @@ v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ �
 
 [复轨道计算](../lean/CombUnipotent/Orbit/Induction.lean)证明了支配序刻画，
 [引理 10.3](../lean/CombUnipotent/Orbit/Doubling.lean)证明下降回原图。
+[式 (9.33)](../lean/CombUnipotent/Orbit/FullLevi.lean) 直接使用全等距群和非空
+Zariski 开集的定义。对任意幂零 GL 块，先将其列长各并入两次，再作经典型
+collapse，就得到唯一的诱导轨道。固定两个 Levi 矩阵后，该轨道在对应的幂零根基
+平移中仍然开且稠密。这里已证明所用的 CM 公式。Counting (2.11) 还需区分
+特殊正交群的分支，见[相应的几何证明](../lean/CombUnipotent/CountingProof/LeviOrbit.lean)。
 [带符号图](../lean/CombUnipotent/Orbit/SignedInduction.lean)和
 [整数线性延拓](../lean/CombUnipotent/Orbit/InductionCycle.lean)验证目标轨道、
 签名和每项系数。[实中心化子指数](../lean/CombUnipotent/Orbit/ParabolicIndex.lean)

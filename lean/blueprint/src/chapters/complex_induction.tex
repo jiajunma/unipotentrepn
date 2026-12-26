@@ -1,0 +1,192 @@
+\chapter{Classical collapse by geometric induction}
+\label{chap:complex_induction}
+
+We prove the orbit calculation in [BMSZ, (9.33)] from its open
+intersection definition. This chapter uses the full complex isometry
+group. Chapter~\ref{chap:levi_geometry} keeps track of the special
+orthogonal branch required in Counting. Retain the notation
+$x,b,m,P,T$ of Chapter~\ref{chap:levi_matrices} and denote the
+collapse by $c$. Write $M_k(x)$ for the sorted insertion of two
+columns of height $k$.
+
+\section{One GL column in any position}
+
+\begin{lemma}[A single change of rank]
+  \label{lem:cm_pair}
+  \lean{BMSZ.Orbit.Levi.singleton_sorted, BMSZ.Orbit.Levi.position, BMSZ.Orbit.Levi.pair_raw_left, BMSZ.Orbit.Levi.pair_raw_middle, BMSZ.Orbit.Levi.pair_raw_right, BMSZ.Orbit.Levi.pair_only_odd, BMSZ.Orbit.Levi.pair_unchanged}
+  \lean{BMSZ.Orbit.Levi.pair_left, BMSZ.Orbit.Levi.pair_right, BMSZ.Orbit.Levi.pair_middle, BMSZ.Orbit.Levi.pair_columns}
+  \leanok
+  \uses{thm:rank_collapse, prop:levi_bound}
+  Let $x$ be classical. For $k>0$ let $j$ count the columns of $x$
+  taller than $k$. Then $y=c(M_k(x))$ satisfies
+  \[
+    r_i(y)=r_i(x)+2k\quad(i\le j),\qquad
+    r_{i+2}(y)=r_i(x)\quad(i\ge j).
+  \]
+  The inserted pair is $(k,k)$ or $(k+1,k-1)$.
+  For $k=0$ take $j$ beyond the end of $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The raw ranks satisfy both formulas and the missing rank is
+  $r_j(x)+k$. Only this rank can violate the evenness requirement.
+  The correction at an intervening index in
+  Theorem~\ref{thm:rank_collapse} requires violations at both its
+  neighbours, so all other ranks are unchanged. The possible loss
+  at $j+1$ is one. Take consecutive differences.
+\end{proof}
+
+\begin{lemma}[Removing a pair on the matrix]
+  \label{lem:cm_remove}
+  \lean{BMSZ.Orbit.Levi.PairSpace, BMSZ.Orbit.Levi.PairSpace.invariant, BMSZ.Orbit.Levi.PairSpace.upper, BMSZ.Orbit.Levi.PairSpace.lift_le, BMSZ.Orbit.Levi.PairSpace.null, BMSZ.Orbit.Levi.PairSpace.early, BMSZ.Orbit.Levi.PairSpace.late_step, BMSZ.Orbit.Levi.PairSpace.late, BMSZ.Orbit.Levi.PairSpace.block, BMSZ.Orbit.Levi.PairSpace.flag}
+  \lean{BMSZ.Orbit.Levi.complex_quadratic, BMSZ.Orbit.Levi.null_vector, BMSZ.Orbit.Levi.lower_lifts, BMSZ.Orbit.Levi.pair_lower, BMSZ.Orbit.Levi.pair_line, BMSZ.Orbit.Levi.pair_gap, BMSZ.Orbit.Levi.pair_space, BMSZ.Orbit.Levi.single_flag}
+  \leanok
+  \uses{lem:cm_pair, lem:three_blocks}
+  Every skew $T$ of shape $y$ in Lemma~\ref{lem:cm_pair} admits an
+  isotropic $k$-plane $E\subset\ker T$ such that the endomorphism
+  of $E^\perp/E$ has shape $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $L_i=\ker T\cap\operatorname{im} T^i$. We require
+  \[
+    L_{j+1}\subset E\subset L_j,\qquad E\subset T^j(E^\perp).
+  \]
+  The first choice $E=L_{j+1}$ works for $(k,k)$. In the other
+  case the gap has dimension two. Choose a two-dimensional
+  subspace of $\ker T^{j+1}$ mapping isomorphically under $T^j$
+  to $L_j/L_{j+1}$. The quadratic equation $B(T^j v,v)=0$ has
+  a nonzero solution there over $\mathbb C$.
+  Put $E=L_{j+1}+\mathbb C T^jv$. Skewness gives $v\perp L_{j+1}$
+  and $L_{j+1}\subset T^j(E^\perp)$, so the requirements hold.
+
+  Since $E^\perp$ is stable, $E\subset T^i(E^\perp)$ for $i\le j$.
+  This includes isotropy at $i=0$. Duality and passage to the
+  quotient remove $k$ dimensions each from $r_i(T)$ in this range.
+  For $i>j$ and $U\subset\operatorname{im}T^i$ one has
+  $U\cap E=U\cap\ker T$. Thus taking the dimension modulo $E$
+  amounts to taking the dimension of $TU$. Apply this first to
+  $T^i(E^\perp)$ and then, by duality, to $\operatorname{im}T^{i+1}$.
+  The answer is $r_{i+2}(T)$. Both ranges give the claimed ranks.
+\end{proof}
+
+\section{Successive insertions}
+
+\begin{lemma}[Transitivity of collapse]
+  \label{lem:cm_transitive}
+  \lean{BMSZ.Orbit.Levi.pair_raw_bounds, BMSZ.Orbit.Levi.le_pair_raw, BMSZ.Orbit.Levi.repaired_add, BMSZ.Orbit.Levi.pair_repair, BMSZ.Orbit.Levi.pair_collapse, BMSZ.Orbit.Levi.raw_step, BMSZ.Orbit.Levi.induction_step}
+  \leanok
+  \uses{thm:rank_collapse, lem:cm_pair}
+  For every sorted list $z$ the ranks of $c(M_k(z))$ agree with
+  those of $c(M_k(c(z)))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a convex sequence $g$ the bound $g\le r(M_k(z))$ is
+  equivalent to
+  \[
+    g_i\le r_i(z)+2k,\qquad g_{i+2}\le r_i(z)
+  \]
+  for all $i$. Indeed the two bounds give the raw ranks on the
+  respective sides of the insertion. Convexity fills the gap by
+  averaging. If $g$ has the required even entries, both bounds
+  continue to hold upon replacing $z$ by $c(z)$. The rank repair
+  commutes with adding $2k$, and shifting $g$ by two indices
+  preserves convexity and parity. The converse follows by
+  $r(c(z))\le r(z)$. Take the greatest such sequences.
+\end{proof}
+
+\begin{lemma}[Lifting through the quotient]
+  \label{lem:cm_lift}
+  \lean{BMSZ.Orbit.Isotropic.enlarge, BMSZ.Orbit.Isotropic.le_enlarge, BMSZ.Orbit.Isotropic.mem_enlarge, BMSZ.Orbit.Isotropic.enlarge_sup, BMSZ.Orbit.Isotropic.enlarge_le, BMSZ.Orbit.Isotropic.enlarge_dim, BMSZ.Orbit.Isotropic.enlarge_perp, BMSZ.Orbit.Isotropic.enlarge_null}
+  \lean{BMSZ.Orbit.Isotropic.mid_pow_mod, BMSZ.Orbit.Isotropic.enlarge_invariant, BMSZ.Orbit.Isotropic.enlarge_map, BMSZ.Orbit.Isotropic.enlarge_mod, BMSZ.Orbit.Isotropic.enlarge_residual}
+  \leanok
+  \uses{lem:levi_affine, lem:cm_remove}
+  Let $\bar T$ be the operator on $E^\perp/E$. Lift a stable
+  isotropic $Q$ in this quotient to its inverse image $P$ in
+  $E^\perp$. Then $P$ is stable and isotropic, the residual ranks
+  agree, and $\dim T^{i+1}P\le\dim\bar T^i Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In Witt coordinates $P=E\oplus Q$ and
+  $P^\perp=E\oplus Q^\perp$. Modulo $E$, each power of $T$ on
+  the middle summand acts by the corresponding power of $\bar T$.
+  This gives the residual ranks. As $TE=0$, applying $T$ to
+  $T^iP$ factors through its image modulo $E$.
+\end{proof}
+
+\begin{proposition}[Attainment of the upper bound]
+  \label{prop:cm_attainment}
+  \lean{BMSZ.Orbit.Levi.outer_lower, BMSZ.Orbit.Levi.block_of_upper, BMSZ.Orbit.Levi.lift_flag, BMSZ.Orbit.Levi.cm_flag}
+  \lean{BMSZ.Orbit.Levi.map_perp, BMSZ.Orbit.Levi.map_intertwine, BMSZ.Orbit.Levi.modDim_equiv, BMSZ.Orbit.Levi.Flag.transport, BMSZ.Orbit.Levi.cm_over, BMSZ.Orbit.Levi.cm_maximal_iff}
+  \leanok
+  \uses{lem:cm_transitive, lem:cm_lift, prop:levi_bound, lem:levi_align, thm:complex_exists}
+  Every skew matrix of shape $c(m)$ admits a stable isotropic
+  subspace with block shapes $b,x$. Conversely for a fixed
+  isotropic $P$ of dimension $|b|$ in dimension $|x|+2|b|$ the
+  simultaneous maxima in $F_P(x,b)$ are precisely the matrices
+  of shape $c(m)$, and they exist.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Induct on the list $b$. For the empty list take $P=0$.
+  Write $b=(k,b')$. By transitivity remove a pair of height $k$,
+  apply induction to the quotient for $b'$, and lift the result.
+  We obtain the prescribed middle ranks and the upper bounds
+  $\dim T^iP\le r_i(b)$.
+
+  For each $i$ take $j=d_i$ from Chapter~\ref{chap:levi_matrices}.
+  By the merge identity and the loss of at most one under collapse,
+  \[
+    2r_i(b)+r_j(x)-1\le r_{2i+j}(T)
+      \le 2\dim T^iP+r_j(x).
+  \]
+  Integrality forces equality in the desired GL rank bound.
+  Finally construct a skew matrix of shape $c(m)$ and move its
+  inducing subspace to the prescribed one by an isometry.
+  Proposition~\ref{prop:levi_bound} gives maximality.
+\end{proof}
+
+\section{The open orbit}
+
+\begin{theorem}[Geometric induction for the full group]
+  \label{thm:cm_geometric}
+  \lean{BMSZ.Orbit.Zariski.DenseIn.meet, BMSZ.Orbit.FullOrbit, BMSZ.Orbit.FullOrbit.skew, BMSZ.Orbit.FullOrbit.symm, BMSZ.Orbit.FullOrbit.columns, BMSZ.Orbit.Levi.ContainsOpen, BMSZ.Orbit.Levi.cm_generic, BMSZ.Orbit.Levi.cm_intersection, BMSZ.Orbit.Levi.cm_iff, BMSZ.Orbit.Levi.cm_dense_iff}
+  \lean{BMSZ.Orbit.Isotropic.fullSet, BMSZ.Orbit.Isotropic.fullSet_eq, BMSZ.Orbit.Isotropic.full_induction, BMSZ.Orbit.Isotropic.full_translate, BMSZ.Orbit.Isotropic.full_unique}
+  \leanok
+  \uses{prop:cm_attainment, prop:levi_dense, thm:nilpotent_isometry}
+  Let $A,N$ have nilpotent types $b,x$ on the Levi summands.
+  Exactly one full isometry orbit contains a nonempty relatively
+  Zariski open subset of
+  $D(\mathcal O_A,\mathcal O_N)+\mathfrak u_P$.
+  It has shape $c(m)$. Its intersection is open and dense,
+  including on every fixed translate $D(A,N)+\mathfrak u_P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Jordan conjugacy and the full isometry classification identify
+  the displayed set with $F_P(x,b)$. In any nonempty union of
+  its fibres the simultaneous maxima are relatively open and
+  dense. They have one shape by the preceding proposition and
+  hence lie in one full orbit. Any nonempty open subset meets
+  these maxima. Conversely a dense intersection must meet
+  their nonempty open locus.
+\end{proof}
+
+\begin{corollary}[Construction (9.33)]
+  \label{cor:cm_933}
+  \lean{BMSZ.Orbit.zero_columns, BMSZ.Orbit.diagram_ranks, BMSZ.Orbit.Isotropic.eq_9_33}
+  \leanok
+  \uses{thm:cm_geometric, thm:orbit_induction, thm:general_gl}
+  Under (9.34) the orbit defined by (9.33) has exactly the
+  corrected three columns of Theorem~\ref{thm:orbit_induction}
+  and the unchanged tail.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The zero GL matrix has the single column $\kappa$.
+  Apply the theorem and the single-column comparison in
+  Theorem~\ref{thm:general_gl}. Trailing zero columns leave every
+  rank unchanged.
+\end{proof}

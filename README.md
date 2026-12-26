@@ -15,6 +15,11 @@ and [integral estimates](lean/CombUnipotent/Analysis).
 The blueprint follows [orbit induction](https://jiajunma.github.io/unipotentrepn/reader.html#chap:induction)
 from the complex collapse to signed cycles, then compares these with
 [double lifting](https://jiajunma.github.io/unipotentrepn/reader.html#chap:matching).
+The [geometric proof of (9.33)](https://jiajunma.github.io/unipotentrepn/reader.html#chap:complex_induction)
+derives the collapse for an arbitrary nilpotent GL block from the
+nonempty Zariski open intersection condition. The
+[special orthogonal calculation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:levi_geometry)
+also distinguishes the very even branches of Counting (2.11).
 The [block calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:parabolic)
 derives the Jordan ranks and real centralizer indices of the representatives
 in Appendix A. The [primitive forms](https://jiajunma.github.io/unipotentrepn/reader.html#chap:primitive)
