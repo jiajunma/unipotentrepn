@@ -1,27 +1,27 @@
 # 两篇 BMSZ 论文的组合勘误及形式化对照
 
-这份勘误以仓库的 [Construction and unitarity v6](BMSZ_construction_unitarity.pdf)
-和 [Counting and reduction v4](BMSZ_counting_reduction_v4.pdf) 为底本。
-原 PDF 保留印刷公式。下表区分修正说明使用的编号和仓库的旧编号。
+Construction 的页码、式号和定理编号以 [JAMS 发表版](https://doi.org/10.1090/jams/1082)
+为准，2026 年 9 月 21 日在线发表，正文页码从 1 起。Counting 仍以
+[Counting and reduction v4](BMSZ_counting_reduction_v4.pdf) 为准。
 [蓝图 PDF](../docs/blueprint.pdf) 与 [可按标签阅读的蓝图](https://jiajunma.github.io/unipotentrepn/reader.html)
 使用相同的 TeX 源文件。
-可直接阅读[两页勘误](BMSZ_correction.pdf)（[TeX](BMSZ_correction.tex)），使用
-[Construction v7](https://arxiv.org/html/1712.05552v7) 的编号。第二页也可单独下载为
+可直接阅读[两页勘误](BMSZ_correction.pdf)（[TeX](BMSZ_correction.tex)）。第二页也可单独下载为
 [积分勘误](BMSZ_integral_correction.pdf)（[正文 TeX](BMSZ_estimates.tex)）。
 
 | 位置 | 保留的约定 | 改动 |
 |---|---|---|
-| Construction 定义 3.14、§11.2，Counting §10.5 | D 型例外的改色位置和颜色 | 引理 3.12 的首列条件改为从 $c_2(\iota)$ 到 $c_1(\iota)$ 逐格属于 $\{r,d\}$，与 Counting §10.4(a) 一致 |
-| Construction §4.1–4.3，v6 (4.9)–(4.12)，修正说明 (4.10)–(4.13) | 单个空间的 $J,L$，双线性伴随，$J_W,L_W$，中心特征 $e^{it}$ | Hom 上的形式乘 $d$，湮灭空间取 $-i$ |
-| Construction §9.4，v7 (9.29) 前 | 带标记截断 (9.26) | 直接对非负行数定义截断，越界给零，删去“一般可经 (9.27) 下降”的断言 |
-| Construction §9.5，v6 (9.30)，修正说明 (9.32) | 增广、截断和分裂条件 | 仅 $B\to M$ 的指数改为 $(p'-q'+1)/2$ |
-| Construction §9.6，v7 (9.35) 后 | (9.36)、(9.37) 的实型分组 | 仅在复轨道的两张三列表内互换 $C^*,D^*$ |
-| Construction §9.6，v7 (9.37) 最后一行 | 系数 2、截断下标和 $(1,1)$ | 最后一对中的两个数改成 $(-1-\delta_0)/2$ |
-| Construction §11.2，引理 11.3 末项，仅 v6 | 末格 $x_\tau$ 和尾签名定义 | $q_t=0$ 的等价条件是尾列全部为 $r$，v7 已修正 |
-| Construction §11.3，(11.10) | (11.11)–(11.14) 的运算次序 | B 型删去额外的 $+1$，与 D 型同为 $(p_t-q_t)/2$ |
-| Construction §11.3，引理 11.10 | 严格分支和等行分支的推导 | 若 $r_2=r_3>0$，增加假设 $r_3>r_5$。引理 11.13 已满足 |
-| Construction §11.5，v6 (11.28)，v7 (11.25) | $C$ 的指数，以及两支用截断前的签名计算指数 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
-| Construction 附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
+| JAMS 页 19、76，定义 3.14、§11.2，Counting §10.5 | D 型例外的改色位置和颜色 | 调用引理 3.12 及定义尾列时，要求 $P(i,1)\in\{r,d\}$ 对 $c_2(\iota)\le i\le c_1(\iota)$ 都成立，与 Counting §10.4(a) 一致 |
+| JAMS 页 24–25，(4.10) 后、(4.11)–(4.12) | 引理 4.1 的 $J,L$、(4.10) 的双线性伴随、$J_W,L_W$、(4.13) | Hom 上的形式乘 $d$，湮灭空间取 $-i$，两条交换式的符号随之反转 |
+| JAMS 页 26–27、58，引理 4.3、§4.3、引理 8.21 | 页 32–33 的中心特征 $e^{it}$ 和 (6.3)，页 59 引理 8.23 的微分恒等式 | 像空间特征值取 $-id\lambda$，目标侧角色取逆，中间竖箭头取 $iL_W$ |
+| JAMS 页 60，(9.1) 后 | 第四条正定归一化 | 删除“前三条推出 Hermitian 性”的断言 |
+| JAMS 页 66，(9.29) 前 | 页 65 的带标记截断 (9.26) | 直接对非负行数定义截断，越界给零，删去“一般可经 (9.27) 下降”的断言。页 71 命题 10.5(b) 合并两项 |
+| JAMS 页 67，(9.32) | 页 63–64 的 (9.16)、页 66 的 (9.31)、增广和截断条件 | 仅 $B\to M$ 的指数改为 $(p'-q'+1)/2$ |
+| JAMS 页 68，(9.35) 后 | (9.36)、(9.37) 的实型分组 | 仅在复轨道的两张三列表内互换 $C^*,D^*$ |
+| JAMS 页 68，(9.37) 最后一行 | 系数 2、截断下标和 $(1,1)$ | 最后一对中的两个数改成 $(-1-\delta_0)/2$ |
+| JAMS 页 77，(11.10) | (11.11)–(11.14) 的运算次序 | B 型删去额外的 $+1$，与 D 型同为 $(p_t-q_t)/2$ |
+| JAMS 页 80–81，引理 11.10 | 严格分支和等行分支的推导 | 若 $r_2=r_3>0$，增加假设 $r_3>r_5$。页 82 引理 11.13 已满足 |
+| JAMS 页 84，(11.25) | $C$ 的指数，两支都用截断前的签名 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
+| JAMS 页 94，附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
 | Counting §6.1，页 40–42 | (6.4)–(6.7) 的取向和 (6.13) 的直和 | 在 (6.4) 前把顶次配对写成 $\det[\langle u_i,v_{m+1-j}\rangle]$，$m=\dim V$。原式在 $m=2n$、$n$ 奇数时给 (6.7) 的取向自配对 $-1$ |
 | Counting §6.2，页 43–44 | (6.14)–(6.18) 及所有计数 | (6.15) 后 $A^{\mathbb R}$ 的坏行沿用原秩的奇偶性。两张格陪集表的首项都加上 $n$ 奇的 $\widetilde A$ |
 | Counting 命题 8.2，页 53 | $D$ 型整项在最后限制到 $W'_{n_g}$ | 把 $W'_c$ 改为 $W_c$ |
@@ -31,6 +31,10 @@
 | Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | 取 $\widetilde\tau_b=(\tau_{L,b},\tau_{R,b})$。按命题 8.1 取 $C_b=\operatorname{Ind}_{H_{n_b/2}}^{W'_{n_b}}\eta$，删去其后的限制 |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
+
+积分勘误对应页 36–37 的引理 6.8、命题 6.12 和引理 6.13，页 39–40 的命题 7.4，
+页 45–46 的引理 7.11，页 72 的 (10.4) 前和页 74 的定理 10.9 证明末段。
+见[积分估计与反例](https://jiajunma.github.io/unipotentrepn/reader.html#chap:integration)。
 
 ## 1. 实形式与标记
 
@@ -88,6 +92,7 @@ $(srd,r)$，右图都为空。二者的签名都是 $(5,3)$，且 $\varepsilon=0
 [DException.lean](../lean/CombUnipotent/MYD/DException.lean) 同时证明了判据的
 等价性、原文反例和修订后的两个组合循环。引理 3.12 的局部改色本身仍合法。
 
+**引理 11.3 沿用发表版。** 页 77 的最后一条已明确检查整列。
 D 型 $\check{\mathcal O}=(3,1)$ 可取左列从上到下为 $s,r$，右图为空。
 其尾部末格为 $r$，但签名为 $(2,2)$。每格的第二权非负且仅在 $r$ 上为零，
 故等价条件必须检查全列。末格为 $r$ 仍可推出 $p_t\ge 2$ 和
@@ -219,13 +224,13 @@ $c_1(\check{\mathcal O})$ 和 $c_1(\check{\mathcal O})-1$。
 
 ## 4. 轨道诱导
 
-v7 (9.29) 中的带符号截断应直接定义。在 B 型，第一行标记 $(1,0)$、$(-1,0)$ 忘标记后相同，
+页 66 (9.29) 中的带符号截断应直接定义。在 B 型，第一行标记 $(1,0)$、$(-1,0)$ 忘标记后相同，
 但带标记的 $\Lambda_{(1,0)}$ 只保留前者。因此原文所说的一般下降不成立。
 在命题 10.5(b) 中，对原项和行列式扭转项先分别做带标记提升，再忘标记相加。
 每个非零坐标在两次中恰有一次为正，恰好得到两种允许的带符号删格项。
 详见[截断与行列式扭转](../lean/CombUnipotent/Orbit/Truncation.lean)。
 
-按 [Construction §9.6](https://arxiv.org/html/1712.05552v7#S9.SS6)，
+按 JAMS 页 67 的 (9.34)，
 $\kappa\ge c_2(\mathcal O')$。给前 $\kappa$ 行各加两格后，按复李代数的奇偶条件取
 支配序最大的分拆。因此正交一支是 $B,D,D^*$，辛一支是 $C,\widetilde C,C^*$。
 例如 $C^*$ 的复轨道行长为 $[2]$，取 $\kappa=2$，直接得到 $[4,2]$，已满足辛条件。
@@ -236,7 +241,6 @@ $c_1(\mathcal O')$ 与 $\kappa$ 都是偶数，两种分组给相同的列长。
 截断仍删去 $(t,t)$。由 $c_2-c_3=2$ 及 $c_1-c_2=2(t-1)$，增补量依次为
 $(1,1)$、$(t-1,t-1)$，重数 2 取自附录 A.7(b)。例如 $C$ 型零轨道
 $[1,1]$ 取 $\kappa=1$，原式给签名 $(3,3)$，修正后为 $(2,2)$。
-v6 的相应未编号公式还对 $a+b=2$ 求和，应同时改用 v7 的 $2$ 倍 $(1,1)$ 项。
 §10.1 的 good descent 在 (9.37) 的类型中总有 $\kappa\ge c_1(\mathcal O')$，
 所以主归纳不经过这条分支。
 
@@ -275,8 +279,15 @@ Jordan 列长和 (9.9) 的总签名。[Witt 分解下的诱导](../lean/CombUnip
 
 ## 5. 实现与证明边界
 
-[standalone.py](../standalone.py) 保留原实现供只读对照。其 theta_lift_ils 的
-B 到 M 三处分支仍使用旧指数，compute_tail_signature 返回原始列和。
+[standalone.py](../standalone.py) 的计数递推保留。对每个好奇偶输入和每个合法选择，
+[countPBP_exact](../lean/CombUnipotent/CountingProof/Standalone.lean) 证明 Lean 中的旧计数入口
+等于实际涂色列表长度。B 型按单个标签计算。乘以 $2^{|\mathrm{PP}|}$ 后，
+恰为相同标签下提升结果非空的扩展输入数。
+
+原实现 theta_lift_ils 的 B 到 M 三处分支使用旧指数，原 compute_tail_signature
+只算列高差的原始权和。后者不参与 countPBP 和 compute_AC 的递归。
+[新旧标记对照](../lean/CombUnipotent/MYD/StandaloneLift.lean) 覆盖实际下降链和分裂项，
+[整系数循环群的同构](../lean/CombUnipotent/MYD/CycleTransport.lean) 说明系数和循环相等性保留。
 compute_AC 使用特殊形状上的涂色，选择集另行下降。Counting 中按不同选择换形的
 集合由 DualPart.family 给出，Construction 中的扩展参数由 DualPart.extended 给出。
 [DualPart.computeAll](../lean/CombUnipotent/MYD/Algorithm.lean) 保留每个输入，
