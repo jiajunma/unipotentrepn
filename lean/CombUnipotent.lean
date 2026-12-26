@@ -376,3 +376,6 @@ import CombUnipotent.Specht.DoubleLabels
 import CombUnipotent.Specht.DoubleCount
 import CombUnipotent.CountingProof.WeightCoset
 import CombUnipotent.CountingProof.RootReflections
+import CombUnipotent.CountingProof.RootBlocks
+import CombUnipotent.CountingProof.IntegralRoots
+import CombUnipotent.CountingProof.IntegralWeyl
