@@ -350,3 +350,6 @@ import CombUnipotent.Specht.PairingCore
 import CombUnipotent.Specht.RealTerms
 import CombUnipotent.Specht.UnitaryTerms
 import CombUnipotent.Specht.TypeA
+import CombUnipotent.CountingProof.CartanSigns
+import CombUnipotent.CountingProof.CartanPair
+import CombUnipotent.CountingProof.RankTwoTest
