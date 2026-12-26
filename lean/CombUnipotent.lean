@@ -461,3 +461,5 @@ import CombUnipotent.Specht.JointParity
 import CombUnipotent.Specht.JointTrace
 import CombUnipotent.Specht.ChoiceLabel
 import CombUnipotent.Specht.RestrictedTests
+import CombUnipotent.Specht.RestrictedD
+import CombUnipotent.Specht.RestrictedM
