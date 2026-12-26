@@ -248,3 +248,4 @@ import CombUnipotent.Orbit.LeviMerge
 import CombUnipotent.Orbit.LeviDominance
 import CombUnipotent.Orbit.LeviSpace
 import CombUnipotent.Orbit.LeviColumns
+import CombUnipotent.Orbit.LeviSeparation
