@@ -298,3 +298,4 @@ import CombUnipotent.Orbit.FullInduction
 import CombUnipotent.Orbit.FullLevi
 import CombUnipotent.CountingProof.SignedPerm
 import CombUnipotent.CountingProof.PairedPerm
+import CombUnipotent.CountingProof.Transversal
