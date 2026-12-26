@@ -324,3 +324,4 @@ import CombUnipotent.Specht.YoungLevels
 import CombUnipotent.Specht.StripSwitch
 import CombUnipotent.Specht.StripCommutation
 import CombUnipotent.Specht.StripSums
+import CombUnipotent.Specht.SpechtSums
