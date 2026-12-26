@@ -480,3 +480,5 @@ import CombUnipotent.Cell.GoodChoices
 import CombUnipotent.Cell.GoodColumns
 import CombUnipotent.Cell.BadColumns
 import CombUnipotent.Cell.Special
+import CombUnipotent.Cell.Entries
+import CombUnipotent.Cell.Strips
