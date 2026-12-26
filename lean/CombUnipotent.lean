@@ -393,3 +393,5 @@ import CombUnipotent.Specht.TypeAStabilizer
 import CombUnipotent.Specht.YoungSign
 import CombUnipotent.Specht.Monomials
 import CombUnipotent.Specht.FirstDegree
+import CombUnipotent.Specht.RowInvariants
+import CombUnipotent.Specht.Outer
