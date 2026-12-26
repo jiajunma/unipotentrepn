@@ -5,8 +5,8 @@ import CombUnipotent.Orbit.SignedInduction
 # From representatives in Appendix A to the three columns of §9.6
 
 Here the dimensions required by (9.34) and both parity changes are
-deduced from the actual linear maps. The choice of a representative of
-each open orbit remains a separate geometric question.
+deduced from the actual linear maps. ParabolicGeometry and ParabolicCycle
+identify all the open orbits of this shape.
 -/
 
 noncomputable section

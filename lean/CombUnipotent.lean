@@ -286,3 +286,4 @@ import CombUnipotent.Orbit.RealFibre
 import CombUnipotent.Orbit.RealTranslate
 import CombUnipotent.Orbit.AmbientOpen
 import CombUnipotent.Orbit.GeometricClasses
+import CombUnipotent.Orbit.GeometricMap

@@ -37,8 +37,7 @@ theorem matrixRule_iff (hs : RowType C s 0) (hk : 0 < finrank ℂ P)
     exact (hp.induced_iff hs hk hb hn hc hl).mpr rfl
 
 /-- The linear map is determined by the matrix condition alone.
-Identifying the representative locus with the open orbits, and
-parabolic induction of representations, are separate questions. -/
+GeometricMap proves equivalence with the open orbit condition of A.1. -/
 theorem induction_unique (hs : RowType C s 0) (hk : 0 < finrank ℂ P)
     (hb : second xs ≤ finrank ℂ P) :
     ∃! F, hp.MatrixRule s xs F := by
