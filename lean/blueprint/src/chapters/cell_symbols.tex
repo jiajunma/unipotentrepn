@@ -1,0 +1,230 @@
+\chapter{The symbol calculation in Counting Proposition 8.3}
+\label{chap:cell_symbols}
+
+This chapter computes the support from the numerical truncation
+rule. The diagrams are written after tensoring with sign, as in
+(8.8) and (8.10). Thus one symmetric-group factor adds horizontal
+strips. Its truncation test uses the symbol before that tensor
+product. We use Lusztig's symbol convention as in Geck and Iancu,
+\emph{Ordering Lusztig's families in type B}, Example 3.7,
+Proposition 7.2 and Lemmas 7.9--7.10 (arXiv 1205.3762).
+In particular the two rows are exchanged and transposed when
+passing between the two conventions.
+
+\section{Truncation of one step}
+
+\begin{lemma}[Equality in the degree bound]
+  \label{lem:symbol_minimum}
+  \lean{BMSZ.Counting.Symbols.Largest, BMSZ.Counting.Symbols.addAt, BMSZ.Counting.Symbols.twice, BMSZ.Counting.Symbols.raised, BMSZ.Counting.Symbols.changeAt, BMSZ.Counting.Symbols.charge, BMSZ.Counting.Symbols.charge_le, BMSZ.Counting.Symbols.charge_exact, BMSZ.Counting.Symbols.charge_cross, BMSZ.Counting.Symbols.sum_added, BMSZ.Counting.Symbols.sum_charge, BMSZ.Counting.Symbols.change_total, BMSZ.Counting.Symbols.truncation_bound, BMSZ.Counting.Symbols.top_on, BMSZ.Counting.Symbols.truncation_iff, BMSZ.Counting.Symbols.Truncated, BMSZ.Counting.Symbols.truncated_iff, BMSZ.Counting.Symbols.translated}
+  \leanok
+  For a symbol with entries $f_i$ put
+  \[
+     A_U(f)=\sum_{i,j\in U}\min(f_i,f_j)-\sum_{i\in U}f_i.
+  \]
+  This is twice the sum of the minima over unordered pairs.
+  Let $S$ have size $r$. On every finite $U$ containing $S$,
+  \[
+     A_U(f+1_S)-A_U(f)\ \ge\ r(r-1).
+  \]
+  Equality on all sufficiently long initial segments is equivalent
+  to $f_i\ge f_j$ whenever $i\in S$ and $j\notin S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each ordered pair in $S^2$ contributes one to the difference
+  of the double sums. All other changes are nonnegative. A mixed
+  pair contributes one precisely when its selected entry is
+  strictly smaller. Use a segment containing the pair to detect it.
+  The change of the subtracted sum is $r$. Translating all
+  entries by a common constant preserves the test.
+\end{proof}
+
+\begin{definition}[The two symbol rows]
+  \label{def:symbol_rows}
+  \lean{BMSZ.Counting.Symbols.Board, BMSZ.Counting.Symbols.Board.entry, BMSZ.Counting.Symbols.Board.even, BMSZ.Counting.Symbols.Board.odd, BMSZ.Counting.Symbols.Board.twoRows, BMSZ.Counting.Symbols.Board.tie_even, BMSZ.Counting.Symbols.Board.tie_odd, BMSZ.Counting.Symbols.Board.left, BMSZ.Counting.Symbols.Board.right, BMSZ.Counting.Symbols.Board.initial, BMSZ.Counting.Symbols.Board.left_entry, BMSZ.Counting.Symbols.Board.right_entry, BMSZ.Counting.Symbols.Board.covers, BMSZ.Counting.Symbols.Board.L, BMSZ.Counting.Symbols.Board.R, BMSZ.Counting.Symbols.Board.read_injective}
+  \lean{BMSZ.Counting.Symbols.Board.flat, BMSZ.Counting.Symbols.Board.flat_left, BMSZ.Counting.Symbols.Board.flat_right, BMSZ.Counting.Symbols.Board.flat_sum, BMSZ.Counting.Symbols.Board.flat_range, BMSZ.Counting.Symbols.Board.flat_injective, BMSZ.Counting.Symbols.Board.baseline, BMSZ.Counting.Symbols.Board.baseline_left, BMSZ.Counting.Symbols.Board.baseline_right, BMSZ.Counting.Symbols.Board.score, BMSZ.Counting.Symbols.Board.score_left, BMSZ.Counting.Symbols.Board.score_right, BMSZ.Counting.Symbols.FitsIn, BMSZ.Counting.Symbols.flat_area, BMSZ.Counting.Symbols.flat_padded, BMSZ.Counting.Symbols.Reads, BMSZ.Counting.Symbols.Reads.unique, BMSZ.Counting.Symbols.reads_iff, BMSZ.Counting.Symbols.Reads.score}
+  \leanok
+  Put $e=1$ for $W$ and $e=0$ for $W'$. For a pair $(P,Q)$
+  write $L_j=c_{j+1}(P)$, $R_j=c_{j+1}(Q)$ with $j\ge0$.
+  The two entries for column $j$, with the common shift omitted, are
+  $L_j-j-e$ and $R_j-j$. List the left entry first for $e=0$
+  and the right entry first for $e=1$. At the initial signed
+  factor of rank $k$, $L_j=1_{j<k}$ and $R_j=0$. The initial
+  list is decreasing in the weak sense and the entry two places
+  later is always strictly smaller.
+\end{definition}
+
+\begin{proposition}[Pieri step]
+  \label{prop:truncated_step}
+  \lean{BMSZ.Counting.Symbols.Strips, BMSZ.Counting.Symbols.Raises, BMSZ.Counting.Symbols.Raises.score, BMSZ.Counting.Symbols.Raises.unique, BMSZ.Counting.Symbols.Raises.rank, BMSZ.Counting.Symbols.Raises.strips, BMSZ.Counting.Symbols.changed, BMSZ.Counting.Symbols.mem_changed, BMSZ.Counting.Symbols.Strips.raises, BMSZ.Counting.Symbols.Strips.card, BMSZ.Counting.Symbols.MinDegree, BMSZ.Counting.Symbols.Raises.minimal, BMSZ.Counting.Symbols.step_iff}
+  \leanok
+  \uses{lem:symbol_minimum, def:symbol_rows}
+  Between two bipartitions the following conditions are equivalent.
+  \begin{enumerate}
+    \item The differences are horizontal strips of total size $r$
+    and the increment of $A_U$ is $r(r-1)$ for all sufficiently
+    large truncations.
+    \item Exactly $r$ positions are raised by one and every
+    position so raised was at least as large as every other
+    position left unchanged.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  \leanok
+  The changed positions are precisely the columns that gained
+  a box. Sum both column lengths over an interval containing
+  both shapes. The change of rank counts those positions.
+  Apply Lemma~\ref{lem:symbol_minimum}.
+\end{proof}
+
+\section{The whole chain}
+
+\begin{theorem}[Independent choices at ties]
+  \label{thm:symbol_ties}
+  \lean{BMSZ.Counting.Symbols.Path, BMSZ.Counting.Symbols.Widths, BMSZ.Counting.Symbols.Widths.sorted, BMSZ.Counting.Symbols.Path.value, BMSZ.Counting.Symbols.Path.value_step, BMSZ.Counting.Symbols.Path.persists, BMSZ.Counting.Symbols.Path.initial_lt, BMSZ.Counting.Symbols.Path.ordered_take, BMSZ.Counting.Symbols.Path.take_iff, BMSZ.Counting.Symbols.Path.added_at}
+  \lean{BMSZ.Counting.Symbols.TwoRows, BMSZ.Counting.Symbols.Tied, BMSZ.Counting.Symbols.Exchange, BMSZ.Counting.Symbols.Exchange.tied, BMSZ.Counting.Symbols.swapAt, BMSZ.Counting.Symbols.swap_left, BMSZ.Counting.Symbols.swap_right, BMSZ.Counting.Symbols.swap_invol, BMSZ.Counting.Symbols.swaps, BMSZ.Counting.Symbols.swap_level, BMSZ.Counting.Symbols.swap_pair, BMSZ.Counting.Symbols.Path.reversed, BMSZ.Counting.Symbols.Path.reversed_tied, BMSZ.Counting.Symbols.Path.ordered_final}
+  \lean{BMSZ.Counting.Symbols.Choices, BMSZ.Counting.Symbols.Path.final, BMSZ.Counting.Symbols.recover, BMSZ.Counting.Symbols.sample, BMSZ.Counting.Symbols.mem_sample, BMSZ.Counting.Symbols.realize, BMSZ.Counting.Symbols.recover_realize, BMSZ.Counting.Symbols.Path.take_ext, BMSZ.Counting.Symbols.realize_recover, BMSZ.Counting.Symbols.choicesEquiv, BMSZ.Counting.Symbols.Path.final_injective}
+  \leanok
+  \uses{prop:truncated_step}
+  Write $a_i$ for the weakly decreasing initial entries, with
+  $a_i>a_{i+2}$. Take steps of sizes $m_t$ and write $d_i$
+  for their transpose, so $i<m_t$ if and only if $t<d_i$.
+  All indices start at zero. A chain of choices of largest entries
+  is determined by the final increments. The increments are the
+  $d_i$ with independent exchanges at positions
+  \[
+          a_i=a_{i+1},\qquad d_i>d_{i+1}.
+  \]
+  Each subset of these positions gives one chain.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A strict inequality persists. Sort the final list by reversing
+  just the initial ties which are now in the wrong order. In this
+  order each earlier choice was an initial segment. Indeed choosing
+  a later entry alone would have made it strictly larger at the
+  next step. Consequently after $u$ steps position $i$ in the
+  sorted list has gained $\min(u,d_i)$. Taking $u=d_0$ gives
+  the claimed increments. Conversely permute every initial
+  segment by the fixed disjoint exchanges. The initial values
+  are unchanged and in the permuted order the increments at
+  every stage are weakly decreasing. Each choice is therefore
+  allowed and the reversals can be read back from the result.
+\end{proof}
+
+\begin{lemma}[Reconstructing the diagrams]
+  \label{lem:reconstruct_strips}
+  \lean{BMSZ.Counting.Symbols.Board.left_decreasing, BMSZ.Counting.Symbols.Board.right_decreasing, BMSZ.Counting.Symbols.Chain, BMSZ.Counting.Symbols.Chain.increases, BMSZ.Counting.Symbols.Chain.above, BMSZ.Counting.Symbols.Chain.reads, BMSZ.Counting.Symbols.Chain.path, BMSZ.Counting.Symbols.Chain.path_reads, BMSZ.Counting.Symbols.Chain.path_injective, BMSZ.Counting.Symbols.Chain.end_injective}
+  \lean{BMSZ.Counting.Symbols.Path.bounded, BMSZ.Counting.Symbols.Path.intermediate, BMSZ.Counting.Symbols.Path.read_intermediate, BMSZ.Counting.Symbols.Path.passes, BMSZ.Counting.Symbols.Path.toChain, BMSZ.Counting.Symbols.Path.toChain_end}
+  \leanok
+  \uses{thm:symbol_ties, def:symbol_rows}
+  An allowed symbol path ending in a pair of diagrams gives a
+  unique chain of the strips in Proposition~\ref{prop:truncated_step}
+  ending there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Within either symbol row entries start strictly decreasing.
+  Strict inequalities persist, so subtraction of the fixed staircase
+  leaves weakly decreasing column lengths. Cut each final diagram
+  to these lengths at each stage. Conversely recover the selected
+  positions from successive strips and apply Theorem~\ref{thm:symbol_ties}.
+\end{proof}
+
+\section{Evaluation on the strings}
+
+\begin{proposition}[The good part]
+  \label{prop:good_symbol}
+  \lean{BMSZ.Counting.Symbols.fullGroup, BMSZ.Counting.Symbols.goodBoard, BMSZ.Counting.Symbols.halves, BMSZ.Counting.Symbols.factors, BMSZ.Counting.Symbols.widths, BMSZ.Counting.Symbols.pos, BMSZ.Counting.Symbols.pos_injective, BMSZ.Counting.Symbols.rows_at, BMSZ.Counting.Symbols.row_data, BMSZ.Counting.Symbols.primitive_iff, BMSZ.Counting.Symbols.CanSwap, BMSZ.Counting.Symbols.stopped, BMSZ.Counting.Symbols.at_pos, BMSZ.Counting.Symbols.active_pos, BMSZ.Counting.Symbols.canSwap_iff}
+  \lean{BMSZ.Counting.Symbols.placement, BMSZ.Counting.Symbols.placement_iff, BMSZ.Counting.Symbols.separate, BMSZ.Counting.Symbols.choiceOf, BMSZ.Counting.Symbols.selectionOf, BMSZ.Counting.Symbols.mem_selectionOf, BMSZ.Counting.Symbols.goodChoices, BMSZ.Counting.Symbols.GoodPath, BMSZ.Counting.Symbols.goodPaths, BMSZ.Counting.Symbols.moved, BMSZ.Counting.Symbols.moved_pair, BMSZ.Counting.Symbols.moved_first, BMSZ.Counting.Symbols.out, BMSZ.Counting.Symbols.goodPaths_final, BMSZ.Counting.Symbols.out_pair}
+  \lean{BMSZ.Counting.Symbols.paired_slots, BMSZ.Counting.Symbols.paired_initial, BMSZ.Counting.Symbols.paired_read, BMSZ.Counting.Symbols.B_first, BMSZ.Counting.Symbols.D_first, BMSZ.Counting.Symbols.good_read, BMSZ.Counting.Symbols.good_output, BMSZ.Counting.Symbols.good_support, BMSZ.Counting.Symbols.G, BMSZ.Counting.Symbols.goodEnd, BMSZ.Counting.Symbols.selectedChain, BMSZ.Counting.Symbols.selected_end, BMSZ.Counting.Symbols.goodChains, BMSZ.Counting.Symbols.goodChains_end}
+  \leanok
+  \uses{lem:reconstruct_strips, lem:weyl_labels}
+  For good rows $x_0\ge x_1\ge\cdots$ put $d_i=\lfloor x_i/2\rfloor$
+  and $m_t=\#\{i:d_i>t\}$. Take $(e,k)$ as follows, with $l$
+  the number of rows.
+  \[
+  \begin{array}{c|cccc}
+    &B&C,C^*&D,D^*&\widetilde C\\ \hline
+    e&1&1&0&0\\
+    k&0&\lfloor l/2\rfloor&l/2&0
+  \end{array}
+  \]
+  The chains are in bijection with the subsets of primitive pairs.
+  Their final ordered diagrams are exactly (8.9).
+\end{proposition}
+\begin{proof}
+  \leanok
+  In defect one the initial tie starts at $2j$ for $j<k$
+  and at $2j+1$ for $j\ge k$. In defect zero it starts at
+  $2j$ for $j\ge k$ and at $2j+1$ for $j+1<k$.
+  Require also $d_i>d_{i+1}$. The remaining positions start
+  at zero for $C,\widetilde C$ and one for $B,D$, with step two.
+  For odd rows the second row must be present. For even rows a
+  missing second row can be replaced by zero. These are precisely
+  the conditions of Definition 2.21.
+
+  In an even pair $(x,y)$ the two columns have heights
+  $(x/2,y/2)$ or the reverse. For a positive odd pair
+  the unexchanged heights are $((y+1)/2,(x-1)/2)$.
+  Exchange the increments before adding the initial left box.
+  A terminal odd row $x$ gives $(0,(x-1)/2)$.
+  The unpaired first column is on the right in $B$, on the
+  left in $D$, with the initial box in $D$ only for nonempty input.
+\end{proof}
+
+\begin{proposition}[The bad part]
+  \label{prop:bad_symbol}
+  \lean{BMSZ.Counting.Symbols.doubleRows, BMSZ.Counting.Symbols.copied, BMSZ.Counting.Symbols.bad_factors, BMSZ.Counting.Symbols.badBoard, BMSZ.Counting.Symbols.BadPath, BMSZ.Counting.Symbols.bad_no_choice, BMSZ.Counting.Symbols.onlyChoice, BMSZ.Counting.Symbols.badPaths, BMSZ.Counting.Symbols.badPaths_final, BMSZ.Counting.Symbols.bad_read, BMSZ.Counting.Symbols.bad_output, BMSZ.Counting.Symbols.B, BMSZ.Counting.Symbols.badEnd, BMSZ.Counting.Symbols.bad_end, BMSZ.Counting.Symbols.badChain, BMSZ.Counting.Symbols.badChains}
+  \leanok
+  \uses{lem:reconstruct_strips, lem:bad_rank}
+  Start with two copies of each GL row. For odd GL rows
+  take $e=1$ and $k$ the number of GL rows. For even GL rows
+  take $e=k=0$. The same sizes $m_t$ as above give a unique
+  ordered chain. Its end is (8.6)--(8.7).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The entries $d_{2j},d_{2j+1}$ are equal. Any tie starting at
+  an odd index lies beyond the positive increments. Thus no tie
+  can be exchanged. For each GL row $x$ the two increments are
+  $\lfloor x/2\rfloor$. The initial left box is present precisely
+  for odd $x$.
+\end{proof}
+
+\begin{theorem}[The quotient and the special member]
+  \label{thm:symbol_cell}
+  \lean{BMSZ.Counting.Symbols.Interlaces, BMSZ.Counting.Symbols.Special, BMSZ.Counting.Symbols.alternating, BMSZ.Counting.Symbols.left_value, BMSZ.Counting.Symbols.right_value, BMSZ.Counting.Symbols.interlace_iff, BMSZ.Counting.Symbols.initial_plus, BMSZ.Counting.Symbols.bad_special, BMSZ.Counting.Symbols.canonical_iff, BMSZ.Counting.Symbols.flipped_D, BMSZ.Counting.Symbols.special_iff, BMSZ.Counting.Symbols.SameLabel, BMSZ.Counting.Symbols.unique_special}
+  \lean{BMSZ.Counting.Symbols.Stages, BMSZ.Counting.Symbols.allChains, BMSZ.Counting.Symbols.allChains_end, BMSZ.Counting.Symbols.Label, BMSZ.Counting.Symbols.orientation, BMSZ.Counting.Symbols.tag, BMSZ.Counting.Symbols.tag_eq, BMSZ.Counting.Symbols.Related, BMSZ.Counting.Symbols.relations, BMSZ.Counting.Symbols.Abar, BMSZ.Counting.Symbols.tag_iff, BMSZ.Counting.Symbols.goodBranch, BMSZ.Counting.Symbols.Labels, BMSZ.Counting.Symbols.encode, BMSZ.Counting.Symbols.labelOf, BMSZ.Counting.Symbols.Support, BMSZ.Counting.Symbols.parameter, BMSZ.Counting.Symbols.label_eq, BMSZ.Counting.Symbols.parameter_iff}
+  \lean{BMSZ.Counting.Symbols.mapClass, BMSZ.Counting.Symbols.mapClass_bijective, BMSZ.Counting.Symbols.prop_8_3, BMSZ.Counting.Symbols.prop_8_3_apply, BMSZ.Counting.Symbols.trivialSelection, BMSZ.Counting.Symbols.SpecialStages, BMSZ.Counting.Symbols.specialLabel, BMSZ.Counting.Symbols.special_exact, BMSZ.Counting.Symbols.IsSpecial, BMSZ.Counting.Symbols.unique_special_label}
+  \leanok
+  \uses{prop:good_symbol, prop:bad_symbol, prop:weyl_lifts, thm:cartan_split_label}
+  Form the support by reading both chains, retaining the order for
+  $W$ and forgetting it for $W'$. On nonempty diagonals use the
+  branch in (8.4) and the nonnegative choice in (8.5).
+  The map in Proposition 8.3 gives a bijection from
+  $\overline A(\check{\mathcal O})$ to this support. The unique
+  special label is represented by the empty subset.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In $D,D^*$ the first column distinguishes the order for every
+  nonempty good part. In $\widetilde C$ the two orders correspond
+  to complementary subsets. This proves the assertion on the
+  fibers, including the singleton case.
+
+  At defect one the special criterion is
+  $R_{j+1}\le L_j\le R_j+1$ for every $j$. At defect zero
+  it is $L_{j+1}\le R_j+1$ and $R_j\le L_j$ for every $j$,
+  after choosing one of the two orders. These are precisely the
+  conditions that the interleaved symbol is weakly decreasing.
+  Any exchanged tie violates this in the chosen order. Conversely
+  without exchanges the entries and increments are both weakly
+  decreasing. The bad part has this property automatically.
+  In $\widetilde C$ changing order can give the full subset,
+  already identified with the empty one.
+\end{proof}
+
+The theorem concerns the numerical symbol rule. The use of the
+classical identification of the $a$-function and the passage
+to the Springer orbit in (8.11) are separate issues.
