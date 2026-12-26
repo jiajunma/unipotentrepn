@@ -359,3 +359,6 @@ import CombUnipotent.CountingProof.CartanFrame
 import CombUnipotent.CountingProof.CartanReal
 import CombUnipotent.CountingProof.CartanImaginary
 import CombUnipotent.CountingProof.CartanCharacter
+import CombUnipotent.Specht.DoubleSupport
+import CombUnipotent.Specht.DoubleMatrix
+import CombUnipotent.Specht.DoubleFixed
