@@ -177,3 +177,95 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   factor, fix its element during the calculation and average over it
   at the end. Its image commutes with the signed group image.
 \end{proof}
+
+\section{The ordered bipartitions on page 55}
+
+\begin{lemma}[Coset trace]
+  \label{lem:coset_trace}
+  \lean{BMSZ.Counting.Wreath.evaluate, BMSZ.Counting.Wreath.insertAt, BMSZ.Counting.Wreath.resolve, BMSZ.Counting.Wreath.diagonal, BMSZ.Counting.Wreath.coind_char, BMSZ.Counting.Wreath.cosetTerm, BMSZ.Counting.Wreath.term_sum, BMSZ.Counting.Wreath.coset_change, BMSZ.Counting.Wreath.term_zero, BMSZ.Counting.Wreath.term_eval, BMSZ.Counting.Wreath.character_cosets, BMSZ.Counting.Wreath.hom_symm, BMSZ.Counting.Wreath.ind_coind, BMSZ.Counting.Wreath.coind_hom, BMSZ.Counting.Wreath.mean_hom}
+  \leanok
+  \uses{lem:wreath_product}
+  Let $\phi:H\to G$ be a homomorphism and $V$ an $H$-module.
+  Coinduction has the same Hom dimensions as induction. Its trace at
+  $g$ is
+  \[
+    \sum_{x\in G}\mathbb E_{h\in H}
+       \mathbf 1_{\phi(h)x=xg}\,\chi_V(h).
+  \]
+  For an embedding one can instead sum over representatives $a$
+  of $G/\phi(H)$. A coset contributes $\chi_V(h)$ if
+  $a\phi(h)=ga$ for some $h$, and contributes zero otherwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two adjunctions and symmetry of the character pairing give the
+  first claim. On the space of covariant functions let $L_x v$ be
+  the average of point functions supported at $\phi(h)x$ with value
+  $hv$. The action of $g$ is the sum of $L_x$ composed with evaluation
+  at $xg$. Interchanging the two maps inside the trace gives the first
+  formula. Substitute $x=(a\phi(y))^{-1}$ and conjugate the summation
+  variable in $H$ by $y$ to get the second.
+\end{proof}
+
+\begin{definition}[The signed group module of a pair]
+  \label{def:ordered_pair}
+  \lean{BMSZ.Counting.Wreath.promote, BMSZ.Counting.Wreath.promote_char, BMSZ.Counting.Wreath.bi, BMSZ.Counting.Wreath.atColor, BMSZ.Counting.Wreath.bi_character, BMSZ.Counting.Wreath.at_rep, BMSZ.Counting.Wreath.at_standard, BMSZ.Counting.Wreath.block_identity, BMSZ.Counting.Wreath.coset_smul, BMSZ.Counting.Wreath.at_sign, BMSZ.Counting.Wreath.at_support}
+  \leanok
+  \uses{lem:coset_trace, lem:signed_orbits}
+  For an $S_a\times S_b$-module $U$ let $B(U)$ be coinduction
+  to $W_{a+b}$ of its inflation to $W_a\times W_b$ twisted by
+  $\epsilon$ on the second block. Write $B(P,Q)$ when $U$ is the
+  external tensor product of the two Specht modules. Each coset term
+  is indexed by a subset $M$ of size $b$. The term at $g$ is zero
+  unless $\pi(g)$ preserves $M$, and multiplying $g$ on the right
+  by a coordinate sign $d$ multiplies that term by $u_M(d)$.
+\end{definition}
+
+\begin{proposition}[Orthogonality of ordered pairs]
+  \label{prop:ordered_hom}
+  \lean{BMSZ.Counting.Wreath.mean_cancel, BMSZ.Counting.Wreath.kill, BMSZ.Counting.Wreath.promote_change, BMSZ.Counting.Wreath.cross, BMSZ.Counting.Wreath.cross_zero, BMSZ.Counting.Wreath.bi_cross, BMSZ.Counting.Wreath.different_weight, BMSZ.Counting.Wreath.mean_const, BMSZ.Counting.Wreath.inflate_mean, BMSZ.Counting.Wreath.promote_hom, BMSZ.Counting.Wreath.same_weight, BMSZ.Counting.Wreath.bi_outer}
+  \lean{BMSZ.Counting.Wreath.simple_of_end, BMSZ.Counting.Wreath.bi_simple, BMSZ.Counting.Wreath.young, BMSZ.Counting.Wreath.young_hom, BMSZ.Counting.Wreath.young_pair, BMSZ.Counting.Wreath.biGroup, BMSZ.Counting.Wreath.young_simple}
+  \leanok
+  \uses{def:ordered_pair, lem:wreath_product}
+  The Hom dimension between $B(U)$ and $B(U')$ is zero for
+  distinct second block sizes. With the same blocks it is
+  $[U,U']_{S_a\times S_b}$. In particular the $B(P,Q)$ are
+  irreducible and two labels have pairing one precisely when both
+  diagrams agree in order.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use Frobenius reciprocity on the source and expand the target over
+  subsets. If $M$ differs from the source's second block, translate the
+  summation variable by a sign change in the symmetric difference.
+  The two factors have opposite eigenvalues there. The single possible
+  surviving term cancels the source's sign factor. Averaging over
+  the remaining permutations now gives the claimed pairing.
+  For Specht factors the endomorphism space has dimension one.
+  By Maschke any nonzero submodule is the image of a nonzero
+  equivariant projection. This projection spans the endomorphisms,
+  so its image contains the image of the identity.
+\end{proof}
+
+\begin{theorem}[Completeness for the full signed group]
+  \label{thm:ordered_complete}
+  \lean{BMSZ.Counting.Wreath.young_expansion, BMSZ.Counting.Wreath.regular, BMSZ.Counting.Wreath.regular_coord, BMSZ.Counting.Wreath.regular_sum, BMSZ.Counting.Wreath.card_blocks, BMSZ.Counting.Wreath.bundleYoung, BMSZ.Counting.Wreath.pairYoung, BMSZ.Counting.Wreath.pair_trace, BMSZ.Counting.Wreath.at_identity, BMSZ.Counting.Wreath.sum_block_char, BMSZ.Counting.Wreath.sum_color_off, BMSZ.Counting.Wreath.sum_color}
+  \lean{BMSZ.Counting.Wreath.label, BMSZ.Counting.Wreath.label_simple, BMSZ.Counting.Wreath.label_one, BMSZ.Counting.Wreath.sum_at_weight, BMSZ.Counting.Wreath.signed_regular, BMSZ.Counting.Wreath.Index, BMSZ.Counting.Wreath.irreps, BMSZ.Counting.Wreath.model, BMSZ.Counting.Wreath.model_simple, BMSZ.Counting.Wreath.model_pair, BMSZ.Counting.Wreath.regular_model, BMSZ.Counting.Wreath.model_dimension, BMSZ.Counting.Wreath.complete}
+  \leanok
+  \uses{prop:ordered_hom, lem:signed_fourier}
+  Every irreducible complex representation of $W_n$ has a unique
+  ordered bipartition label, also for $n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the regular character of each symmetric group in its
+  Specht basis. For a fixed subset of size $b$ the two expansions
+  show that the sum weighted by the products of the Specht degrees
+  vanishes if the permutation is nonidentity. On the sign group
+  it gives $a! b!\,u_M$. Each degree in the signed group carries
+  an additional factor $\binom{n}{b}$. Thus summing over all subsets
+  yields $n!\sum_M u_M$, equal to $|W_n|$ at the identity and
+  zero elsewhere. Taking the pairing with an arbitrary nonzero
+  irreducible gives its positive dimension. Some pairing is nonzero,
+  hence gives an isomorphism. Orthogonality gives uniqueness.
+\end{proof}
