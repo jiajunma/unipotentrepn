@@ -474,3 +474,4 @@ import CombUnipotent.Cell.Raise
 import CombUnipotent.Cell.Ties
 import CombUnipotent.Cell.Paths
 import CombUnipotent.Cell.Truncation
+import CombUnipotent.Cell.Board
