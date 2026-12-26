@@ -429,3 +429,4 @@ import CombUnipotent.Specht.FrameTrace
 import CombUnipotent.Specht.EtaAll
 import CombUnipotent.Specht.RenameLabel
 import CombUnipotent.Specht.SignedCover
+import CombUnipotent.Specht.BranchSplit
