@@ -404,3 +404,4 @@ import CombUnipotent.Specht.OrthogonalTerm
 import CombUnipotent.Specht.OrthogonalSplit
 import CombUnipotent.CountingProof.Standalone
 import CombUnipotent.MYD.StandaloneLift
+import CombUnipotent.MYD.CycleTransport
