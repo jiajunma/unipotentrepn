@@ -426,3 +426,4 @@ import CombUnipotent.Specht.EvenPair
 import CombUnipotent.Specht.FrameFiber
 import CombUnipotent.Specht.FrameIso
 import CombUnipotent.Specht.FrameTrace
+import CombUnipotent.Specht.EtaAll
