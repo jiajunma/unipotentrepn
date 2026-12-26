@@ -346,3 +346,5 @@ import CombUnipotent.Specht.PairingInduction
 import CombUnipotent.Specht.SignedEmbedding
 import CombUnipotent.Specht.SignedPairing
 import CombUnipotent.Specht.SignedBranch
+import CombUnipotent.Specht.PairingCore
+import CombUnipotent.Specht.RealTerms
