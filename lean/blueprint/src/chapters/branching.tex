@@ -269,3 +269,120 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   irreducible gives its positive dimension. Some pairing is nonzero,
   hence gives an isomorphism. Orthogonality gives uniqueness.
 \end{proof}
+
+\section{Passage to the even subgroup}
+
+\begin{lemma}[Exchange and the two inner products]
+  \label{lem:even_pair}
+  \lean{BMSZ.Counting.Wreath.coind_transport, BMSZ.Counting.Wreath.change_frame, BMSZ.Counting.Wreath.change_order, BMSZ.Counting.Wreath.change_character, BMSZ.Counting.Wreath.parity_block, BMSZ.Counting.Wreath.switch_label, BMSZ.Counting.Wreath.hom_same_char, BMSZ.Counting.Wreath.label_pair, BMSZ.Counting.Wreath.evenLabel, BMSZ.Counting.Wreath.even_empty, BMSZ.Counting.Wreath.empty_pair, BMSZ.Counting.Wreath.even_pair, BMSZ.Counting.Wreath.even_simple, BMSZ.Counting.Wreath.even_diagonal, BMSZ.Counting.Wreath.equiv_of_pair, BMSZ.Counting.Wreath.even_swap}
+  \leanok
+  \uses{lem:quadratic_cut, prop:ordered_hom}
+  Put $E(P,Q)=B(P,Q)|_{W'}$. Twisting $B(P,Q)$ by the product of
+  coordinate signs exchanges $P$ and $Q$. For positive rank,
+  \[
+    [E(P,Q),E(T,U)]_{W'} =
+      \delta_{P,T}\delta_{Q,U}+\delta_{P,U}\delta_{Q,T}.
+  \]
+  Thus for $P\ne Q$ the two orders give equivalent irreducibles.
+  For $P=Q$ the endomorphism space has dimension two. In rank zero
+  the second term is absent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation by a permutation changes the frame for the inducing
+  subgroup without changing the character. Exchange the two frames.
+  On $W_a\times W_b$ the twist multiplies the second sign product
+  by the product of both, leaving the first. Apply
+  Lemma~\ref{lem:quadratic_cut}. In rank zero $W'=W$.
+\end{proof}
+
+\begin{lemma}[Comparison with paired frames]
+  \label{lem:frame_compare}
+  \lean{BMSZ.Counting.Wreath.half, BMSZ.Counting.Wreath.half_left, BMSZ.Counting.Wreath.half_right, BMSZ.Counting.Wreath.block_both, BMSZ.Counting.Wreath.pure_both, BMSZ.Counting.Wreath.half_phase, BMSZ.Counting.Wreath.fiber, BMSZ.Counting.Wreath.fiber_action, BMSZ.Counting.Wreath.inv_both, BMSZ.Counting.Wreath.action_block, BMSZ.Counting.Wreath.Sections, BMSZ.Counting.Wreath.toSections, BMSZ.Counting.Wreath.ofSections, BMSZ.Counting.Wreath.of_to, BMSZ.Counting.Wreath.to_of, BMSZ.Counting.Wreath.frameIso}
+  \lean{BMSZ.Counting.Wreath.symmetric_inverse, BMSZ.Counting.Wreath.fiber_trace, BMSZ.Counting.Wreath.bi_same_char, BMSZ.Counting.Wreath.frameRep, BMSZ.Counting.Wreath.frames, BMSZ.Counting.Wreath.frames_trace, BMSZ.Counting.Wreath.frame_character, BMSZ.Counting.Wreath.mult_same_char, BMSZ.Counting.Wreath.eta_balanced, BMSZ.Counting.Wreath.transversal_weight, BMSZ.Counting.Wreath.same_phase, BMSZ.Counting.Wreath.eta_unbalanced, BMSZ.Counting.Wreath.eta_all}
+  \leanok
+  \uses{def:ordered_pair, def:paired, thm:weyl_diagonal}
+  On $2t$ letters the multiplicity of $\eta$ in $B(P,Q)|_{H_t}$ is
+  $\delta_{P,Q}$, with no size condition on $P$ or $Q$ except
+  $|P|+|Q|=2t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If a sign subset contains exactly one point of every pair, it
+  has size $t$. Otherwise choose a pair with both points in the
+  subset or both outside it. Flipping both signs preserves the coset
+  term and changes the sign of $\eta$. This kills all terms for
+  $|Q|\ne t$.
+
+  For equal sizes use the space of paired frames with fibre
+  $\operatorname{Hom}(S^Q,S^P)$. In these frames the coordinates
+  $(i,0)$ carry the sign product, hence form the \emph{second}
+  block. Send $F$ to the coinduced section $g\mapsto (gF)(1)$.
+  Its inverse sends $f$ to $s\mapsto f(\widehat{s^{-1}})$, where
+  the hat inserts a pure permutation. The frame relation checks
+  covariance. To check the second composite, factor every signed
+  permutation into a coordinate sign followed by a pure permutation.
+  Since every permutation is conjugate to its inverse, the trace
+  on the fibre is $\chi_P(x)\chi_Q(y)$. The paired calculation
+  now gives $[S^Q,S^P]_{S_t}$.
+\end{proof}
+
+\begin{theorem}[Exhaustion for the even signed group]
+  \label{thm:even_complete}
+  \lean{BMSZ.Counting.Wreath.parity_rename, BMSZ.Counting.Wreath.evenCongr, BMSZ.Counting.Wreath.block_trans, BMSZ.Counting.Wreath.bi_rename, BMSZ.Counting.Wreath.hom_reindex, BMSZ.Counting.Wreath.simple_reindex, BMSZ.Counting.Wreath.hom_char_sum, BMSZ.Counting.Wreath.subgroup_dimension, BMSZ.Counting.Wreath.signed_cover, BMSZ.Counting.Wreath.even_cover}
+  \lean{BMSZ.Counting.Wreath.packet, BMSZ.Counting.Wreath.piece, BMSZ.Counting.Wreath.trace_split, BMSZ.Counting.Wreath.sum_summands, BMSZ.Counting.Wreath.branch, BMSZ.Counting.Wreath.branch_trace, BMSZ.Counting.Wreath.branch_simple, BMSZ.Counting.Wreath.testH, BMSZ.Counting.Wreath.branch_test, BMSZ.Counting.Wreath.branch_eta, BMSZ.Counting.Wreath.branch_separate, BMSZ.Counting.Wreath.youngMetric, BMSZ.Counting.Wreath.branch_split, BMSZ.Counting.Wreath.zero_complete, BMSZ.Counting.Wreath.diagonal_cover, BMSZ.Counting.Wreath.even_complete}
+  \leanok
+  \uses{thm:ordered_complete, lem:even_pair, lem:frame_compare}
+  In positive rank every irreducible of $W'$ comes from an unordered
+  pair of distinct partitions or one of the two exchange eigenspaces
+  for a repeated partition. Each diagonal restriction has character
+  the sum of the two characters, and the paired character distinguishes
+  the two summands. Rank zero has one irreducible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For an inclusion $G\to W_n$ pair the restricted regular character
+  with an irreducible $U$ of $G$. The result is
+  $|W_n|\dim U/|G|>0$. Thus some ordered label restricts to a module
+  receiving a nonzero map from $U$. Apply this to $W'$ and use
+  Lemma~\ref{lem:even_pair}. On the diagonal, conjugate each action
+  matrix by the addition map from the product of the two eigenspaces.
+  It becomes block diagonal, so the two traces add. The nonzero map
+  gives an isomorphism to one of the simple summands.
+\end{proof}
+
+\begin{theorem}[The two paired inductions in (8.16)]
+  \label{thm:paired_sums}
+  \lean{BMSZ.Counting.Wreath.embeddingH, BMSZ.Counting.Wreath.direction, BMSZ.Counting.Wreath.direction_eq, BMSZ.Counting.Wreath.direction_cases, BMSZ.Counting.Wreath.direction_pair, BMSZ.Counting.Wreath.full_conjugate, BMSZ.Counting.Wreath.even_eta, BMSZ.Counting.Wreath.oriented_split, BMSZ.Counting.Wreath.selected, BMSZ.Counting.Wreath.other, BMSZ.Counting.Wreath.selected_eta, BMSZ.Counting.Wreath.selected_simple_pos, BMSZ.Counting.Wreath.other_zero, BMSZ.Counting.Wreath.selected_empty, BMSZ.Counting.Wreath.selected_simple, BMSZ.Counting.Wreath.other_absent}
+  \lean{BMSZ.Counting.Wreath.split_hom, BMSZ.Counting.Wreath.selected_pair, BMSZ.Counting.Wreath.selected_sound, BMSZ.Counting.Wreath.selected_complete, BMSZ.Counting.Wreath.eta_even_sum, BMSZ.Counting.Wreath.full_cover, BMSZ.Counting.Wreath.diagonal_sum, BMSZ.Counting.Wreath.eta_signed_sum}
+  \leanok
+  \uses{thm:even_complete, thm:cartan_split_label}
+  Let $j$ be the embedding of $H_t$ in (8.1) or its conjugate by
+  $(1,-1)^t$. Set $s=1$ in the former convention and $s=(-1)^t$
+  in the latter. Write $E_s(P)$ for the exchange eigenspace with
+  eigenvalue $s$. For arbitrary irreducibles $U$ of $W_{2t}$ and
+  $V$ of $W'_{2t}$,
+  \[
+  \begin{aligned}
+    {}[\operatorname{Ind}_{H_t}^{W_{2t}}\eta,U]
+       &=\sum_{P\vdash t}[B(P,P),U],\\
+    [\operatorname{Ind}_{j(H_t)}^{W'_{2t}}(\eta\circ j^{-1}),V]
+       &=\sum_{P\vdash t}[E_s(P),V].
+  \end{aligned}
+  \]
+  In the Cartan convention $E_s(P)$ is the type I constituent.
+  The formulas include $t=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The first formula follows from Lemma~\ref{lem:frame_compare}
+  and ordered orthogonality. Conjugation preserves the full trace.
+  Thus any off-diagonal restriction still contributes zero on the
+  left of the second formula. The exchange operator commutes with
+  even elements and anticommutes with odd ones. Transport by the
+  alternating signs therefore sends the $\eta$-line into $E_s(P)$.
+  Its complementary summand contributes zero. The selected
+  summands are pairwise orthogonal by Lemma~\ref{lem:even_pair};
+  Theorem~\ref{thm:even_complete} exhausts the remaining cases.
+  At $t=0$ only the positive eigenspace survives.
+\end{proof}

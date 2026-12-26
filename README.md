@@ -88,6 +88,9 @@ identify type I in (8.4) and (8.16) and recover the exceptional count for D*.
 The [sign expansion](https://jiajunma.github.io/unipotentrepn/reader.html#thm:signed_symmetric)
 proves both symmetric-group induction rules of (8.16) in Hom dimensions,
 including the version with an extra direct factor.
+The [even subgroup classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:even_complete)
+includes rank zero. The [two paired inductions](https://jiajunma.github.io/unipotentrepn/reader.html#thm:paired_sums)
+are checked against every irreducible, with the change of Cartan coordinates explicit.
 The [string calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weights)
 gives the doubled infinitesimal character, the integral Weyl group,
 the two indices in (6.22) and the dominant representatives in Lemma 6.6.
