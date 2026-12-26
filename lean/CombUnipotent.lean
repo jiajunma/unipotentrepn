@@ -343,3 +343,6 @@ import CombUnipotent.Specht.PairingColumns
 import CombUnipotent.Specht.PairingExpansion
 import CombUnipotent.Specht.PairingFixed
 import CombUnipotent.Specht.PairingInduction
+import CombUnipotent.Specht.SignedEmbedding
+import CombUnipotent.Specht.SignedPairing
+import CombUnipotent.Specht.SignedBranch
