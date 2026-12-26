@@ -317,3 +317,4 @@ import CombUnipotent.CountingProof.SymmetricTrace
 import CombUnipotent.CountingProof.SymmetricMetric
 import CombUnipotent.LocalAssumptions
 import CombUnipotent.Theory.Parameters
+import CombUnipotent.Specht.PieriRestriction
