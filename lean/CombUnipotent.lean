@@ -468,3 +468,4 @@ import CombUnipotent.Specht.OuterLift
 import CombUnipotent.Specht.BadBranch
 import CombUnipotent.Specht.CStarLift
 import CombUnipotent.Specht.DStarBlock
+import CombUnipotent.Specht.DStarLift
