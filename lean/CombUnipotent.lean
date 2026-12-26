@@ -367,3 +367,6 @@ import CombUnipotent.Specht.DoubleLine
 import CombUnipotent.Specht.DoubleWeights
 import CombUnipotent.CountingProof.CartanInvariants
 import CombUnipotent.Specht.DoubleBranch
+import CombUnipotent.Orbit.Neutral
+import CombUnipotent.Orbit.NeutralForm
+import CombUnipotent.Orbit.NeutralTriple
