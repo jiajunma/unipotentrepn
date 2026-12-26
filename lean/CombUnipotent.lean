@@ -379,3 +379,5 @@ import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
 import CombUnipotent.CountingProof.IntegralWeyl
+import CombUnipotent.CountingProof.LatticeWeyl
+import CombUnipotent.CountingProof.LatticeIndex
