@@ -314,3 +314,4 @@ import CombUnipotent.CountingProof.CycleReversal
 import CombUnipotent.CountingProof.CyclicMetric
 import CombUnipotent.CountingProof.SimpleSummand
 import CombUnipotent.CountingProof.SymmetricTrace
+import CombUnipotent.CountingProof.SymmetricMetric
