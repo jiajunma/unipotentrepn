@@ -47,9 +47,6 @@ theorem split (hd : S.sig.kind = .D ∨ S.sig.kind = .Dstar → S.rows.sum % 2 =
 variable [LocalAssumptions D]
 
 include P in
-include P in
-include P in
-include P in
 theorem duflo : Duflo S.R := LocalAssumptions.duflo (D := D) S.R P.registered
 
 def left := maximal P.duflo P.χ
