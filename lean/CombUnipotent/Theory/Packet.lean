@@ -1,4 +1,4 @@
-import CombUnipotent.Cartans.RealOrbits
+import CombUnipotent.Cartans.RepresentativeIff
 
 /-! # Classical input statements for one coherent continuation problem -/
 
@@ -135,6 +135,13 @@ def Standard : Prop := P.table.Standard (realize P.whole)
 
 /-- The real parameter lists as signed sets for the integral Weyl group. -/
 def CartanParameters : Prop := P.table.Parameters P.coordinates.ambient P.orbit P.i P.z
+
+/-- Choose real representatives, identify their stabilizers and check the signs there. -/
+def CartanRepresentatives : Prop :=
+  P.table.Representatives P.coordinates.ambient P.orbit P.i P.z
+
+theorem representatives_iff : P.CartanRepresentatives ↔ P.CartanParameters :=
+  Cartans.OrbitTable.representatives_iff
 
 /-- Group the real Cartan orbits by inducing data before selecting a simple. -/
 def CartanSources : Prop := P.table.Sources P.coordinates.ambient P.orbit P.i P.z

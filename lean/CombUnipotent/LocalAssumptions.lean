@@ -58,7 +58,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   weakDuals : ∀ P ∈ D.packets, P.WeakDuals
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
   standard : ∀ P ∈ D.packets, P.Standard
-  cartanParameters : ∀ P ∈ D.packets, P.CartanParameters
+  cartanRepresentatives : ∀ P ∈ D.packets, P.CartanRepresentatives
   aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
   aFiltration : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Filtration P
   aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
@@ -68,6 +68,10 @@ class LocalAssumptions (D : LocalData) : Prop where
     (P : A.Unitary hs cv pq), .unitary P ∈ D.typeA → TypeA.Good cv xs → P.TopCells
   lands : ∀ J ∈ D.reductions, J.Lands
   barbasch : ∀ J ∈ D.reductions, J.Barbasch
+
+theorem LocalAssumptions.cartanParameters {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.CartanParameters :=
+  P.representatives_iff.mp (LocalAssumptions.cartanRepresentatives P h)
 
 namespace Theory
 variable {D : LocalData} [LocalAssumptions D]
