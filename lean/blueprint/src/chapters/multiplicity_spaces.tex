@@ -1,0 +1,179 @@
+\chapter{Multiplicity spaces as intertwining maps}
+\label{chap:hom}
+
+We prove the tensor decomposition and the signature calculation on
+page 61 of Construction. Throughout this chapter $n$ is the degree,
+so the corresponding row has length $n+1$. We use the triple of
+Definition~\ref{def:ks_normal} and denote its action on $V$ by $\rho$.
+
+\section{The normalization on pages 59--60}
+
+\begin{definition}[The polynomial string]
+  \label{def:hom_std}
+  \lean{BMSZ.Cayley.St.unitLine, BMSZ.Cayley.St.Std, BMSZ.Cayley.St.space, BMSZ.Cayley.St.triple, BMSZ.Cayley.St.bin, BMSZ.Cayley.St.bin_eq, BMSZ.Cayley.St.bin_apply, BMSZ.Cayley.St.expand, BMSZ.Cayley.St.monomial, BMSZ.Cayley.St.epsilon, BMSZ.Cayley.St.dot, BMSZ.Cayley.St.real_apply, BMSZ.Cayley.St.L_apply, BMSZ.Cayley.St.B_apply, BMSZ.Cayley.St.map_H, BMSZ.Cayley.St.map_E, BMSZ.Cayley.St.map_F, BMSZ.Cayley.St.h_bin, BMSZ.Cayley.St.first_zero, BMSZ.Cayley.St.shift_bin, BMSZ.Cayley.St.lower_bin, BMSZ.Cayley.St.shift_monomial, BMSZ.Cayley.St.lower_monomial, BMSZ.Cayley.St.monomial_real, BMSZ.Cayley.St.rotate_monomial, BMSZ.Cayley.St.paired, BMSZ.Cayley.St.antidiagonal}
+  \leanok
+  \uses{lem:ks_string}
+  Write $S_n=\mathrm{St}_{n+1}$. Use monomials
+  $m_j=x^{n-j}y^j$ and coordinates in the divided basis $b_j=m_j/j!$
+  for $0\leq j\leq n$. The action on monomials is
+  \[
+    Hm_j=(n-2j)m_j,\quad Em_j=j m_{j-1},\quad
+    Fm_j=(n-j)m_{j+1}
+  \]
+  with zero at the two ends. Put $w_j=(-1)^{\lfloor n/2\rfloor+j}$.
+  Conjugation fixes the monomials, $L_n m_j=w_{n-j} m_{n-j}$,
+  and $B_n(b_j,b_k)=w_j$ if $j+k=n$ and zero otherwise.
+  Thus $L_n$ is the signed rotation prescribed in Section 9.1.
+\end{definition}
+
+\begin{lemma}[The fourth condition of (9.1)]
+  \label{lem:hom_positive}
+  \lean{BMSZ.Cayley.St.Invariant, BMSZ.Cayley.St.invariant, BMSZ.Cayley.St.Invariant.off, BMSZ.Cayley.St.Invariant.step, BMSZ.Cayley.St.Invariant.scalar, BMSZ.Cayley.St.bin_ne, BMSZ.Cayley.St.real_value, BMSZ.Cayley.St.positive, BMSZ.Cayley.St.Invariant.positive_iff, BMSZ.Cayley.St.first_three, BMSZ.Cayley.St.trace_even, BMSZ.Cayley.St.signature_even, BMSZ.Cayley.St.signature_odd}
+  \leanok
+  \uses{def:hom_std}
+  The invariant forms satisfying the positivity condition are
+  precisely the positive real multiples of $B_n$. The signatures
+  for $n=2a$ and $n=2a+1$ are $(a+1,a)$ and $(a+1,a+1)$,
+  respectively. The first three conditions alone do not imply
+  the Hermitian assertion after (9.1).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invariance under $H$ forces all entries off the antidiagonal
+  to vanish. Invariance under $E$ makes successive entries there
+  negatives of one another. This leaves one complex scalar.
+  On $m_j$ the Hermitian diagonal for $B_n$ is $j!(n-j)!$.
+  The fourth condition forces a positive real scalar already on
+  $m_0$. Indeed $i B_n$ satisfies the first three conditions
+  and has a nonreal diagonal value. For $n=2a$ the middle
+  monomial contributes $+1$ to the trace of the grading and all
+  other terms cancel. In odd degree the grading is balanced.
+\end{proof}
+
+\section{The Hom definition}
+
+\begin{lemma}[Highest weight test]
+  \label{lem:hom_highest}
+  \lean{BMSZ.Cayley.St.factor_ne, BMSZ.Cayley.St.shift_kernel, BMSZ.Cayley.St.scalar_kernel, BMSZ.Cayley.St.all_bins, BMSZ.Cayley.St.irreducible, BMSZ.Cayley.St.neutral_first, BMSZ.Cayley.St.other_weight, BMSZ.Cayley.St.multiplicity, BMSZ.Cayley.St.Mult, BMSZ.Cayley.St.mem_iff, BMSZ.Cayley.St.on_H, BMSZ.Cayley.St.on_E, BMSZ.Cayley.St.on_F, BMSZ.Cayley.St.value, BMSZ.Cayley.St.highest, BMSZ.Cayley.St.highest_apply, BMSZ.Cayley.St.killed, BMSZ.Cayley.St.eigen, BMSZ.Cayley.St.highest_injective, BMSZ.Cayley.St.different, BMSZ.Cayley.St.on_power, BMSZ.Cayley.St.vanishing}
+  \leanok
+  \uses{def:hom_std,def:ks_normal}
+  The module $S_n$ is irreducible. Define
+  \[
+     M_n=\operatorname{Hom}_{\mathfrak{sl}_2}(S_n,V)
+     =\{f\mid \rho(a) f(u)= f(a u)\text{ for every }a,u\}.
+  \]
+  Each $f$ is determined by $f(b_0)$, a vector killed by $E$
+  of $H$-weight $n$ if nonzero. The space $M_n$ vanishes for
+  $n\geq l$ when $E^l=0$. It also vanishes on a target consisting
+  only of strings of degree $m\ne n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Testing on $H,E,F$ suffices by linearity. On a string the
+  kernel of $E$ consists of the first slot. A nonzero invariant
+  subspace of $S_n$ meets this slot by nilpotence. Repeated
+  lowering by $F$ generates all the slots since the intervening
+  coefficients are nonzero. This proves irreducibility and the
+  uniqueness test. Use $b_0=E^n b_n$ for the cutoff and compare
+  the first-slot weights for the last assertion.
+\end{proof}
+
+\begin{proposition}[Choosing coordinates on the target]
+  \label{prop:hom_model}
+  \lean{BMSZ.Cayley.St.pure, BMSZ.Cayley.St.pure_apply, BMSZ.Cayley.St.pure_bin, BMSZ.Cayley.St.pure_H, BMSZ.Cayley.St.pure_E, BMSZ.Cayley.St.pure_F, BMSZ.Cayley.St.string, BMSZ.Cayley.St.project, BMSZ.Cayley.St.off, BMSZ.Cayley.St.includeMap, BMSZ.Cayley.St.include_apply, BMSZ.Cayley.St.project_include, BMSZ.Cayley.St.project_injective, BMSZ.Cayley.St.atLength, BMSZ.Cayley.St.atLength_apply, BMSZ.Cayley.St.Respects, BMSZ.Cayley.St.Respects.symm, BMSZ.Cayley.St.post, BMSZ.Cayley.St.Respects.push, BMSZ.Cayley.St.respects_transport, BMSZ.Cayley.St.Model, BMSZ.Cayley.St.Model.identify, BMSZ.Cayley.St.Model.evaluate, BMSZ.Cayley.St.model_exists}
+  \leanok
+  \uses{lem:hom_highest,prop:ks_realize,prop:ks_compact}
+  For any compatible triple with $E^l=0$ there is a simultaneous
+  isometry from an orthogonal sum of strings of degrees $0\le n<l$.
+  It intertwines the full action. The multiplicity vector space
+  of the $n$-th string in this model is isomorphic to $M_n$.
+  In these coordinates, $x$ represents the map sending
+  $u=\sum_j u_j b_j$ to the single string $(u_j x)_j$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the signed rows of $E$ to construct a compatible triple
+  on the sum. Matching the total signature gives an isometry
+  preserving $B,J,L$. Its transported triple and the original
+  triple have the same real nilpotent class. Compact conjugacy
+  adjusts this isometry to intertwine all three generators.
+  Project an intertwiner to each degree. Only the matching degree
+  can survive by Lemma~\ref{lem:hom_highest}. In that degree
+  evaluation on the first slot inverts the displayed formula.
+\end{proof}
+
+\section{Canonical evaluation and the two signatures}
+
+\begin{theorem}[Construction, (9.6)]
+  \label{thm:hom_eval}
+  \lean{BMSZ.Cayley.St.Total, BMSZ.Cayley.St.coordinates, BMSZ.Cayley.St.coordinates_tmul, BMSZ.Cayley.St.Model.contract, BMSZ.Cayley.St.Model.evaluation, BMSZ.Cayley.St.Model.evaluation_tmul, BMSZ.Cayley.St.ext_evaluation, BMSZ.Cayley.St.evaluation_unique, BMSZ.Cayley.St.equation_9_6}
+  \leanok
+  \uses{prop:hom_model}
+  There is a unique linear isomorphism
+  \[
+    \bigoplus_{0\leq n<l} M_n\otimes_{\mathbb C} S_n
+       \longrightarrow V,\qquad f\otimes u\longmapsto f(u).
+  \]
+  Here $E^l=0$. In particular, the sum may be taken over all
+  nonnegative degrees, since the omitted spaces are zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the isomorphism of Proposition~\ref{prop:hom_model}
+  in each degree and distribute the tensor product over the
+  finite coordinate spaces of the string. On a pure tensor in
+  one summand the result is $f(u)$. Such tensors span the source,
+  proving uniqueness even if some slots are zero.
+\end{proof}
+
+\begin{theorem}[The three factors on a multiplicity space]
+  \label{thm:hom_factors}
+  \lean{BMSZ.Cayley.St.pure_real, BMSZ.Cayley.St.pure_cartan, BMSZ.Cayley.St.pure_form, BMSZ.Cayley.St.Model.rowSpace, BMSZ.Cayley.St.Model.rowIso, BMSZ.Cayley.St.Model.rowType, BMSZ.Cayley.St.Model.real, BMSZ.Cayley.St.Model.cartan, BMSZ.Cayley.St.Model.form, BMSZ.Cayley.St.Model.orthogonal, BMSZ.Cayley.St.Factors, BMSZ.Cayley.St.Factors.unique, BMSZ.Cayley.St.IsRow, BMSZ.Cayley.St.IsRow.unique, BMSZ.Cayley.St.Model.isRow, BMSZ.Cayley.St.equation_9_8, BMSZ.Cayley.St.row, BMSZ.Cayley.St.row_spec, BMSZ.Cayley.St.summand, BMSZ.Cayley.St.mem_summand, BMSZ.Cayley.St.summand_induction, BMSZ.Cayley.St.stable_J, BMSZ.Cayley.St.stable_L, BMSZ.Cayley.St.nondegenerate, BMSZ.Cayley.St.orthogonal}
+  \leanok
+  \uses{thm:hom_eval,lem:hom_positive}
+  Different degrees are orthogonal for $B$. Each summand is
+  $J,L$-stable and nondegenerate. For each $n$ there are unique
+  factors $B'_n,J'_n,L'_n$ on $M_n$ satisfying
+  \[
+    \begin{aligned}
+      B(f(u),g(v))&=B'_n(f,g) B_n(u,v),\\
+      J f(u)&=(J'_n f)(J_n u),\\
+      L f(u)&=(L'_n f)(L_n u).
+    \end{aligned}
+  \]
+  They form a classical space with $d'=d(-1)^n$ and
+  $\varepsilon' d'=\varepsilon d$, also for $M_n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull back the multiplicity space of the matching string to $M_n$.
+  In the coordinates $u_j x$, conjugate linearity gives the
+  $J$-identity. Reversing the coordinates with the string
+  coefficients gives the $L$-identity. The antidiagonal sum
+  gives the bilinear formula. Distinct slots in the orthogonal
+  sum do not pair. Since $B_n$ has a nonzero entry and $J_n,L_n$
+  are onto, the three identities determine the factors on every
+  vector. The two signs fix the type even for a zero space.
+  Extend stability to the span. A vector $v$ in the radical of
+  the summand would satisfy
+  $B(Lv,Jv)=d B(v,LJv)=0$, forcing $v=0$.
+\end{proof}
+
+\begin{corollary}[The entries in (9.8)]
+  \label{cor:hom_signature}
+  \lean{BMSZ.Cayley.St.Model.raised, BMSZ.Cayley.St.Model.rows, BMSZ.Cayley.St.Model.row_signature, BMSZ.Cayley.St.Model.row_graded, BMSZ.Cayley.St.signature, BMSZ.Cayley.St.signed_row, BMSZ.Cayley.St.row_dimension}
+  \leanok
+  \uses{thm:hom_factors,thm:ks_bijection}
+  The ordered signature of $M_n$ equals both the real primitive
+  indices of $E$ and the two graded multiplicities of $X$ in
+  length $n+1$. In particular the row count $\dim M_n$ is the
+  difference between columns $n+1$ and $n+2$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The simultaneous isometry intertwines the raising operators
+  and preserves primitive indices. The string calculation reads
+  the signature of precisely the matching slot. Equating the
+  labels in Theorem~\ref{thm:ks_bijection} gives the graded
+  assertion. Add the two indices and use the column recursion.
+\end{proof}
