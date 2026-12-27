@@ -1093,3 +1093,10 @@ import CombUnipotent.Cayley.Reflect
 import CombUnipotent.Cayley.Preserved
 import CombUnipotent.Cayley.Average
 import CombUnipotent.Cayley.Root
+import CombUnipotent.Cayley.RatioForm
+import CombUnipotent.Cayley.Adjustment
+import CombUnipotent.Cayley.Uniqueness
+import CombUnipotent.Cayley.Labels
+import CombUnipotent.Cayley.Orbits
+import CombUnipotent.Cayley.Surjections
+import CombUnipotent.Cayley.Correspondence
