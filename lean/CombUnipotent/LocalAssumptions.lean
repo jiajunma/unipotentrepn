@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.Howe
+import CombUnipotent.Theory.LocalRows
 import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
@@ -22,12 +23,17 @@ replace the accessor's body. The applications retain their statements.
 
 namespace BMSZ
 open Theory
+open Analysis.SectionTen.InductionStep (Stage Smooth Theta CharacterLaw)
 
 structure LocalData where
   unitarySystems : Set UnitaryFock.System := ∅
   unitaryLifts : Set UnitaryLift.Data := ∅
   splitCartans : ∀ s n, Set (SplitX s n) := fun _ _ ↦ ∅
   towers : Set Tower := ∅
+  cycleStages : Set Stage := ∅
+  orbitFrames : ∀ S, Set (OrbitFrame S) := fun _ ↦ ∅
+  fullLifts : ∀ {S A : Stage} {x : ℕ} {X : Smooth A} (t : Theta S X x),
+    Set (RowFrame t) := fun _ ↦ ∅
   groups : Set RealGroup := ∅
   restrictions : Set IndexTwo := ∅
   packets : Set Packet := ∅
@@ -50,6 +56,16 @@ class LocalAssumptions (D : LocalData) : Prop where
   howeCW : ∀ T ∈ D.towers, T.HoweCW
   howeDuality : ∀ T ∈ D.towers, T.HoweDuality
   howeMultiplicity : ∀ T ∈ D.towers, T.HoweMultiplicity
+  characterAction : ∀ S ∈ D.cycleStages, CharacterLaw S
+  primitive : ∀ {S} (u : OrbitFrame S), u ∈ D.orbitFrames S → u.PrimitiveTheory
+  przebinda : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
+    r ∈ D.fullLifts t → r.Transfer
+  goodFiltration : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
+    r ∈ D.fullLifts t → r.Filtered
+  finiteTypes : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
+    r ∈ D.fullLifts t → RowFrame.FiniteTypes t
+  jointHowe : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
+    r ∈ D.fullLifts t → RowFrame.Quotients t
   cartan : ∀ R ∈ D.groups, R.CartanFormula
   jacobian : ∀ R ∈ D.groups, R.JacobianBound
   harishChandra : ∀ R ∈ D.groups, R.HarishChandra
@@ -79,6 +95,19 @@ theorem LocalAssumptions.cartanParameters {D : LocalData} [LocalAssumptions D]
 
 namespace Theory
 variable {D : LocalData} [LocalAssumptions D]
+
+theorem characterLaw {S : Stage} (h : S ∈ D.cycleStages) : CharacterLaw S :=
+  LocalAssumptions.characterAction S h
+
+def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : u ∈ D.orbitFrames S) :
+    Analysis.SectionTen.InductionStep.Category S :=
+  u.category (LocalAssumptions.primitive u h)
+
+noncomputable def RowFrame.scopedTheory {S A : Stage} {x} {X : Smooth A} {t : Theta S X x}
+    (r : RowFrame t) (hr : r ∈ D.fullLifts t) (hu : r.tests ∈ D.orbitFrames S) : t.Theory :=
+  r.theory (LocalAssumptions.primitive _ hu) (LocalAssumptions.przebinda r hr)
+    (LocalAssumptions.goodFiltration r hr) (LocalAssumptions.finiteTypes r hr)
+    (LocalAssumptions.jointHowe r hr)
 
 theorem ParabolicModel.comparisons {J : ParabolicModel} (h : J ∈ D.parabolics) :
     J.SchmidVilonen ∧ J.Barbasch :=
