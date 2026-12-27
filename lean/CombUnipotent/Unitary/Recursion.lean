@@ -20,7 +20,8 @@ theorem transfer (ht : t.shape.colLens ≠ []) (p : D.Result t.descend x)
     (H.duality.conjugate _ _ p.simple p.unitary).some
     (H.duality.signs _ N).some (p.test N hN)
   have hf := (H.completions t ht (D.M.dual t.descend.group x)).full
-  obtain ⟨e⟩ := H.theta.whittaker t ht x p.simple hf T N (HomModel.tower D.A ht hT hN)
+  obtain ⟨e⟩ := H.theta.whittaker t ht _ (H.duality.admissible _ _ p.simple)
+    hf T N false (HomModel.tower D.A ht hT hN)
   obtain ⟨f,k,hne⟩ := hd
   exact ⟨e f,e k,e.injective.ne hne⟩
 

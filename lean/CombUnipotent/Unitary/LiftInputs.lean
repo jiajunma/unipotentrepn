@@ -48,8 +48,10 @@ structure Duality : Prop where
 
 /-- Howe finiteness, transfer of infinitesimal characters, the upper
 bound on associated characters, and Gómez–Zhu for a full rank Hom map.
-The first three statements use the representation actually tensored in
-the coinvariants. The last uses the isotypic quotient convention. -/
+The variable y is always the representation actually tensored in
+the coinvariants. The isotypic quotient in the Hom model uses its
+contragredient. The two choices of b name the same signed test by
+replacing N with its negative. -/
 structure Theta : Prop where
   finite : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
     D.M.Full t.group t.descend.group y →
@@ -64,13 +66,12 @@ structure Theta : Prop where
     D.bounded t.group t.shape.colLens x ∧
       Upper t (D.cycle t.group t.shape.colLens x)
         (D.cycle t.descend.group t.descend.shape.colLens y)
-  whittaker : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ x, D.Simple t.descend.group x →
-    D.M.Full t.group t.descend.group (D.M.dual t.descend.group x) →
-    ∀ (T : D.A.Mat t) (N : D.A.Mat t.descend),
-    HomModel.Maximal (D.A.space t) (D.A.space t.descend) T.op N.op →
-    Nonempty (((D.test t.descend.group N.op).space
-      (D.M.rep t.descend.group (D.M.dual t.descend.group x)) false) ≃ₗ[ℂ]
-      ((D.test t.group T.op).space (D.M.rep t.group (D.M.step t.group t.descend.group x)) true))
+  whittaker : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
+    D.M.Full t.group t.descend.group y →
+    ∀ (T : D.A.Mat t) (N : D.A.Mat t.descend) (b : Bool),
+    HomModel.Maximal (D.A.space t) (D.A.space t.descend) T.op (if b then -N.op else N.op) →
+    Nonempty (((D.test t.descend.group N.op).space (D.M.rep t.descend.group y) b) ≃ₗ[ℂ]
+      ((D.test t.group T.op).space (D.M.rep t.group (D.M.lift t.group t.descend.group y)) true))
 
 structure Inputs : Prop where
   completions : D.M.Completions
