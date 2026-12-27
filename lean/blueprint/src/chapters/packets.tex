@@ -377,3 +377,26 @@ and for the two orientations in type $D$.
   or conjugate to one there. This proves finiteness from the one
   packet and gives one full representation per conjugate pair.
 \end{proof}
+
+\begin{corollary}[Testing the common dot condition on a connected packet]
+  \label{cor:connected_boxes}
+  \lean{BMSZ.Theory.Connected.paper_count, BMSZ.Theory.Connected.support, BMSZ.Theory.Connected.overcount, BMSZ.Theory.Connected.printed_nonempty, BMSZ.Theory.Connected.no_injection, BMSZ.Theory.Connected.exhaust_cells}
+  \leanok
+  \uses{def:packet_scope,thm:packet,thm:both_paper_counts,cor:paper_overcount}
+  Let $U$ be a connected packet in the local list, in the specified
+  orientation. The corrected assignments to the boxes in Corollary 8.7
+  have cardinality $|U|$. For a map from those assignments to $U$,
+  injectivity or surjectivity suffices for bijectivity.
+
+  If the equality of the dot sets is omitted in Definition 8.5,
+  nonemptiness is unchanged. The resulting count exceeds $|U|$
+  exactly when $U$ is nonempty, the bad part is nonempty and
+  the type belongs to $B,C,D,\widetilde C$. In these cases no
+  injection of the resulting assignments into $U$ exists.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Compose the count in the chosen orientation with the branching
+  equivalence on the boxes. Apply Corollary~\ref{cor:paper_overcount}
+  and compare the cardinalities of the finite sets.
+\end{proof}

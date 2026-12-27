@@ -120,3 +120,25 @@ declared problems in \texttt{LocalData.typeA}.
   surjectivity by (7.15). The argument allows several top orbits
   as in Remark 7.8.
 \end{proof}
+
+\begin{corollary}[The validated input and the packet]
+  \label{cor:ap_boxes}
+  \lean{BMSZ.Theory.A.Linear.assignments, BMSZ.Theory.A.Linear.assignments_bijective, BMSZ.Theory.A.Linear.checked, BMSZ.Theory.A.Unitary.checked, BMSZ.Theory.A.Unitary.assignments, BMSZ.Theory.A.Unitary.chains, BMSZ.Theory.A.Unitary.signature_support}
+  \leanok
+  \uses{thm:ap_linear,thm:ap_unitary,cor:a_paper_count,cor:a_tower_fixed,cor:q_unitary_support}
+  For the general linear groups the parameter map on the assignments
+  of Definitions 2.8 and 2.11 is bijective. For either unitary label the number
+  of distinct full signature chains equals both the number of
+  assignments with the prescribed shift and the cardinality of
+  the packet. The packet is nonempty exactly when the bad rows
+  occur in pairs and the size of one half of the bad rows plus
+  the sum of the even-indexed good rows is at most $\min(p,q)$.
+  In each case the checked count returns the packet cardinality.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Transport the general linear classification through the equivalence
+  between functions on boxes and painted diagrams. In the unitary case
+  use the packet count, the injective reading of all levels of the
+  tower, and the coefficient support criterion.
+\end{proof}
