@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.Howe
-import CombUnipotent.Theory.LocalRows
+import CombUnipotent.Theory.InductionFrame
+import CombUnipotent.Cartans.FamilyPacket
 import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
@@ -35,6 +36,7 @@ structure LocalData where
   towers : Set Tower := ∅
   cycleStages : Set Stage := ∅
   orbitFrames : ∀ S, Set (OrbitFrame S) := fun _ ↦ ∅
+  inductionFrames : ∀ S, Set (InductionFrame S) := fun _ ↦ ∅
   fullLifts : ∀ {S A : Stage} {x : ℕ} {X : Smooth A} (t : Theta S X x),
     Set (RowFrame t) := fun _ ↦ ∅
   groups : Set RealGroup := ∅
@@ -65,6 +67,9 @@ class LocalAssumptions (D : LocalData) : Prop where
     UnitaryLift.Series (T.rep s z) (T.cw s z) a
   characterAction : ∀ S ∈ D.cycleStages, CharacterLaw S
   primitive : ∀ {S} (u : OrbitFrame S), u ∈ D.orbitFrames S → u.PrimitiveTheory
+  normalizedCenter : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.CenterFormula
+  inducedSupport : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.SupportInduction
+  cycleDomain : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.CycleDomain
   przebinda : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
     r ∈ D.fullLifts t → r.Transfer
   goodFiltration : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
@@ -83,7 +88,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   weakDuals : ∀ P ∈ D.packets, P.WeakDuals
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
   standard : ∀ P ∈ D.packets, P.Standard
-  cartanRepresentatives : ∀ P ∈ D.packets, P.CartanRepresentatives
+  cartanFrames : ∀ P ∈ D.packets, P.CartanFrames
   aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
   aFiltration : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Filtration P
   aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
@@ -105,6 +110,10 @@ theorem LocalAssumptions.unitaryFock {D : LocalData} [LocalAssumptions D]
 theorem LocalAssumptions.unitaryClassical {D : LocalData} [LocalAssumptions D]
     (C : UnitaryLift.Data) (h : C ∈ D.unitaryLifts) : C.Classical :=
   ⟨LocalAssumptions.unitaryPrimitive _ h,LocalAssumptions.unitaryStandard _ (Or.inl h)⟩
+
+theorem LocalAssumptions.cartanRepresentatives {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.CartanRepresentatives :=
+  P.representatives_of_frames (LocalAssumptions.cartanFrames P h)
 
 theorem LocalAssumptions.cartanParameters {D : LocalData} [LocalAssumptions D]
     (P : Packet) (h : P ∈ D.packets) : P.CartanParameters :=
