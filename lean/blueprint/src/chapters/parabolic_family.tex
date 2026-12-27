@@ -1,0 +1,305 @@
+\chapter{Parabolic induction on the specified real form}
+\label{chap:parabolic_family}
+
+We verify the three tests of Definition~\ref{def:ambient_induction}
+on a family of induced sections. The tests involve three different
+spaces. The deck transformation acts on the sections, the invariant
+algebra acts through the differentiated representation, and the support
+belongs to the associated graded module. All three refer to the same
+induced representation.
+
+\section{The parameter of the induced representation}
+
+\begin{lemma}[The two occurrences of the bad rows]
+  \label{lem:par_weights}
+  \lean{BMSZ.Theory.InductionParameter.abs_reflect, BMSZ.Theory.InductionParameter.abs_linear, BMSZ.Theory.InductionParameter.weights, BMSZ.Theory.InductionParameter.zero_count, BMSZ.Theory.InductionParameter.combined, BMSZ.Theory.InductionParameter.abs_values, BMSZ.Theory.InductionParameter.absolute}
+  \leanok
+  \uses{lem:ten_neutral}
+  Write $x=g\sqcup b\sqcup b$ for the partition of the dual orbit,
+  with $g$ the good rows. In doubled coordinates put
+  $S(r)=(r-1,r-3,\ldots,1-r)$. Let $P(y)$ be the multiset of positive
+  entries in the strings for $y$, let $u(y)$ be the total number of
+  zero entries, and put
+  \[
+    z(y)=\lfloor |y|/2\rfloor-\#P(y),\qquad
+    N(y)=P(y)\sqcup 0^{z(y)}.
+  \]
+  Then the absolute values of $N(g)$ together with a single copy
+  of the full strings for $b$ give exactly $N(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The positive entries for $x$ consist of $P(g)$ and two copies
+  of $P(b)$. Each positive entry for $b$ has its opposite in the same
+  string, so taking absolute values provides these two copies.
+  The remaining entries agree because
+  \[
+     z(x)-z(g)=|b|-2\#P(b)=u(b).
+  \]
+  This also accounts for odd strings of length one.
+\end{proof}
+
+\begin{proposition}[Invariant character in (2.1)]
+  \label{prop:par_center}
+  \lean{BMSZ.Theory.InductionParameter.square_abs, BMSZ.Theory.InductionParameter.squared, BMSZ.Theory.InductionParameter.same_squares, BMSZ.Theory.InductionParameter.spectral, BMSZ.Theory.InductionParameter.permutation, BMSZ.Theory.InductionParameter.rank, BMSZ.Theory.InductionParameter.central, BMSZ.Theory.AmbientInduction.LeviCharacter, BMSZ.Theory.AmbientInduction.central}
+  \leanok
+  \uses{lem:par_weights,thm:ten_10_7}
+  Suppose the normalized induction formula gives the parameter
+  $\nu=(S(b)/2,N(g)/2)$, where $S(b)$ concatenates the strings.
+  The invariant algebra $U(\mathfrak g)^{G_{\mathbb C}}$ of JAMS
+  (2.1) acts by the character attached to $x$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The list has length $\lfloor |x|/2\rfloor$. Squaring the
+  coordinates after dividing by two removes the absolute values
+  in Lemma~\ref{lem:par_weights}. Every evaluation in the
+  Harish--Chandra description of this algebra depends only on the
+  resulting multiset. In even orthogonal type this computation
+  concerns the invariants for the full complex orthogonal group.
+  It leaves the two possible extensions to the center of the
+  enveloping algebra to be treated separately.
+\end{proof}
+
+\section{The action on sections}
+
+\begin{lemma}[Image of the deck transformation]
+  \label{lem:par_deck}
+  \lean{BMSZ.Theory.MetaplecticLevi.projection, BMSZ.Theory.MetaplecticLevi.projection_deck, BMSZ.Theory.MetaplecticLevi.Above, BMSZ.Theory.MetaplecticLevi.Above.deck_mem, BMSZ.Theory.MetaplecticLevi.Above.deck_levi, BMSZ.Theory.MetaplecticLevi.Above.genuine}
+  \leanok
+  \uses{lem:mp_levi_stage,lem:mp_levi_diagonal,thm:metaplectic_levi}
+  Use the pullback description of the covered parabolic. Thus its
+  image in the matrix group is the ordinary parabolic, its covered
+  Levi coordinate lies over the ordinary Levi projection, and the
+  two coordinates together separate elements. The nonidentity deck
+  transformation maps to the remaining central involution of the
+  diagonal quotient and acts on the induced representation by $-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection of the deck transformation is the identity, so
+  it belongs to the inverse image of the parabolic. Its Levi
+  coordinate belongs to the kernel of the map to the ordinary
+  Levi. This kernel has two elements. The identity would give
+  the same two coordinates as the identity of the parabolic,
+  contrary to injectivity. The other element acts by $-1$ on
+  the inducing tensor. Since the deck transformation is central
+  of order two, section covariance gives the assertion.
+\end{proof}
+
+\begin{proposition}[Normalization and genuineness]
+  \label{prop:par_sections}
+  \lean{BMSZ.Theory.InducedUnitary.ProductSections, BMSZ.Theory.InducedUnitary.ProductSections.normalized, BMSZ.Theory.SectionInduction, BMSZ.Theory.SectionInduction.realize}
+  \leanok
+  \uses{lem:par_deck,thm:metaplectic_levi}
+  Take a compact picture with the normalizing Jacobian, the
+  covariant section realization and prescribed elementary tensor
+  values at the identity. Use the diagonal quotient and the preceding
+  pullback data in metaplectic type. These data give a normalized
+  induction model with the required central sign.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluation at the identity is linear. The closure of its range
+  is a closed subspace containing all pure tensors. Induction on the
+  completed projective tensor product shows that this is the whole
+  inducing space. In the ordinary case this is the density condition
+  in the compact picture. In the metaplectic case use the descent in
+  Theorem~\ref{thm:metaplectic_levi} and Lemma~\ref{lem:par_deck}.
+\end{proof}
+
+\section{Which closure bounds the support?}
+
+\begin{lemma}[Saturating a dense intersection]
+  \label{lem:par_closure}
+  \lean{BMSZ.Orbit.Zariski.pull_linear, BMSZ.Orbit.Zariski.continuous_linear, BMSZ.Orbit.Levi.saturation, BMSZ.Orbit.Levi.orbitClosure, BMSZ.Orbit.Levi.saturatedClosure, BMSZ.Orbit.Levi.conjugate_closure, BMSZ.Orbit.Levi.DenseOrbit.saturated}
+  \lean{BMSZ.Orbit.Levi.allConjugates, BMSZ.Orbit.Levi.fullClosure, BMSZ.Orbit.Levi.shape, BMSZ.Orbit.Levi.shapeClosure, BMSZ.Orbit.Levi.shape_conjugate, BMSZ.Orbit.Levi.DenseOrbit.meets, BMSZ.Orbit.Levi.DenseOrbit.full}
+  \leanok
+  \uses{prop:levi_dense}
+  Write $H$ for the full complex isometry group and $H^+$ for
+  its determinant-one subgroup. Suppose $A$ is a nonempty
+  parabolic locus and $(H^+T)\cap A$ is dense in $A$.
+  Then
+  \[
+    \overline{H^+A}=\overline{H^+T},\qquad
+    \overline{HA}=\overline{HT}.
+  \]
+  For nilpotent $T$ in the isometry Lie algebra the last orbit is
+  the whole stratum of its Jordan type.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The intersection contains a point, so the saturations contain
+  the corresponding orbits. Conversely each fixed conjugation
+  is linear, hence continuous for the Zariski topology. Indeed,
+  composition with a linear map pulls linear functions back to
+  linear functions and therefore preserves the algebra of polynomial
+  functions. Thus every translate of $A$ lies in the corresponding
+  orbit closure. For the last assertion, conjugation preserves the
+  skew condition and every kernel dimension. The isometry classification
+  for nilpotents gives the converse, including both special orbits
+  when a Jordan type splits.
+\end{proof}
+
+\begin{definition}[The stratum for the chosen real form]
+  \label{def:par_stratum}
+  \lean{BMSZ.Counting.realBranch, BMSZ.Counting.expectedVariety, BMSZ.Counting.inducedVariety, BMSZ.Counting.realBranch_full}
+  \leanok
+  \uses{thm:levi_211}
+  Let $P$ be a real isotropic space of complex dimension $|b|$,
+  and let $A(P;r,b)$ denote the parabolic locus with columns
+  $r$ on the residual block and $b$ on the linear block.
+  Put $J=H^+$ in type $D^*$ and $J=H$ otherwise.
+  Let $B(x)$ consist of all skew nilpotents $Y$ with the columns
+  of the Barbasch--Vogan dual of $x$. In type $D^*$ impose the
+  additional condition that the inducing space of $Y$ can be taken
+  by $H^+$ to a real isotropic space.
+\end{definition}
+
+\begin{theorem}[Support variety of the real parabolic]
+  \label{thm:par_variety}
+  \lean{BMSZ.Counting.realBranch_star, BMSZ.Counting.LeviClasses.first_stratum, BMSZ.Counting.induction_variety}
+  \leanok
+  \uses{def:par_stratum,lem:par_closure,thm:levi_geometry,thm:special_flags,cor:levi_real}
+  With $r$ the columns of the dual of $g$ one has
+  \[
+     \overline{J A(P;r,b)}=\overline{B(x)} .
+  \]
+  In type $D^*$ the stratum is the first orbit in the real
+  labelling, independently of the choice of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:levi_geometry} gives a maximum $T$ in the
+  parabolic locus, its Jordan type, and the dense intersection
+  for $H^+T$. For $J=H$ apply Lemma~\ref{lem:par_closure} directly.
+  For $D^*$ the inducing space of $T$ is $P$. If $Y\in B(x)$,
+  its inducing space moves by $H^+$ to a real isotropic $Q$
+  of the same dimension. Since $d=-1$, the compact group takes
+  $Q$ to $P$ with determinant one by Theorem~\ref{thm:special_flags}.
+  The criterion for the special orbit in Theorem~\ref{thm:levi_211}
+  now gives $Y\in H^+T$. Conversely the same criterion transports
+  the inducing space of any $Y\in H^+T$ back to $P$.
+  This identifies $B(x)$ with $H^+T$, which is the orbit
+  selected by the real flag in the first branch. Apply the first
+  equality of Lemma~\ref{lem:par_closure}.
+\end{proof}
+
+\section{The induction family}
+
+\begin{definition}[Local inputs at a parabolic]
+  \label{def:par_frame}
+  \lean{BMSZ.Theory.InductionFrame, BMSZ.Theory.InductionFrame.CenterFormula, BMSZ.Theory.InductionFrame.variety, BMSZ.Theory.InductionFrame.SupportInduction, BMSZ.Theory.InductionFrame.CycleDomain}
+  \lean{BMSZ.LocalData.inductionFrames, BMSZ.LocalAssumptions.normalizedCenter, BMSZ.LocalAssumptions.inducedSupport, BMSZ.LocalAssumptions.cycleDomain}
+  \leanok
+  \uses{def:par_stratum,def:ambient_induction}
+  Register a smooth representation with its compact action, $P$,
+  the two Levi parameters and the two orbit shapes. For a good
+  filtration $F$ on this action write
+  \[
+     V(F)=\{T:\mathfrak m_T\in
+        \operatorname{Supp}_{\mathbb C[\operatorname{End}(V)]}
+                               (\operatorname{gr}_F)\}.
+  \]
+  Here $\mathfrak m_T$ is the evaluation ideal. On registered
+  data the following are inputs.
+  \begin{enumerate}
+    \item The normalized induction formula for the invariant
+      algebra uses the concatenation of the two parameters.
+    \item There is a good filtration with
+      $V(F)\subseteq\overline{JA(P;r,b)}$. This is the support
+      bound used in Counting, Proposition 9.5, citing Barbasch,
+      Corollary 5.0.10.
+    \item A good filtration with
+      $V(F)\subseteq\overline{B(x)}$ puts the action in the
+      domain of the cycle relation.
+  \end{enumerate}
+  In the last item no value or nonvanishing of the cycle is specified.
+  The middle item is used only for inducing data with the stated
+  bounds on the two factors.
+\end{definition}
+
+\begin{proposition}[Verification of the three tests]
+  \label{prop:par_tests}
+  \lean{BMSZ.Theory.InductionFrame.row_type, BMSZ.Theory.InductionFrame.bounded, BMSZ.Theory.ParabolicFamily, BMSZ.Theory.ParabolicFamily.ambient, BMSZ.Theory.ParabolicFamily.frame, BMSZ.Theory.ParabolicFamily.Registered}
+  \lean{BMSZ.Theory.ParabolicFamily.size, BMSZ.Theory.ParabolicFamily.valid, BMSZ.Theory.ParabolicFamily.fits, BMSZ.Theory.ParabolicFamily.center, BMSZ.Theory.ParabolicFamily.residual, BMSZ.Theory.ParabolicFamily.tested}
+  \leanok
+  \uses{def:par_frame,prop:par_center,prop:par_sections,thm:par_variety}
+  Use one stage for the target real form of signature $(p,q)$
+  and one isotropic $P$ of dimension $|b|$. For every pair of
+  Levi representations take the sections of
+  Proposition~\ref{prop:par_sections} in the registered smooth
+  category. Register their frames as in Definition~\ref{def:par_frame}
+  with parameters $S(b)/2,N(g)/2$ and the shapes in
+  Theorem~\ref{thm:par_variety}. Then $|b|\leq\min(p,q)$, the
+  signature on the residual space is $(p-|b|,q-|b|)$, and each
+  induced representation passes the three tests.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The signature of the defining space agrees with the stage.
+  Its dimension identity gives the size for the given dual
+  partition, including the shift by one in odd orthogonal and
+  symplectic type. A Witt decomposition for $P$ removes $|b|$
+  hyperbolic planes, proving both claims on signatures.
+  Proposition~\ref{prop:par_sections} gives the action of the
+  kernel. The first registered input and Proposition~\ref{prop:par_center}
+  give the invariant character. Take the filtration in the second
+  input. Theorem~\ref{thm:par_variety} identifies its support bound
+  with the one in the third input. Thus the cycle exists for the
+  very same action.
+\end{proof}
+
+\begin{theorem}[Construction (2.3) with associated cycles]
+  \label{thm:par_same}
+  \lean{BMSZ.Theory.ParabolicFamily.theorem_2_3, BMSZ.Theory.ParabolicFamily.union}
+  \leanok
+  \uses{prop:par_tests,thm:ambient_packet_induction,cor:ambient_star}
+  Assume the good construction data and the comparison on ambient
+  characters in Definition~\ref{def:ambient_character}. For a registered
+  family as above there is a single bijection $f:H_b\times V_g\to U$
+  giving the normalized realization, unitarity and the equalities
+  \[
+       I(x,v)\simeq f(x,v),\qquad
+       \operatorname{AC}(I(x,v))=\operatorname{AC}(f(x,v)).
+  \]
+  Here $H_b,V_g,U$ are the linear, good and target packets.
+  In the positive very even $D^*$ case, under the assumptions of
+  Corollary~\ref{cor:ambient_star}, the same result holds for the
+  union of both candidate packets.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:par_tests} gives the signature inequality
+  and the three tests used by Theorem~\ref{thm:ambient_packet_induction}.
+  Use the bijection furnished by the multiplicity computation.
+  Its multiplicity vector for each pair is the single basis
+  vector at $f(x,v)$, so additivity reads precisely the displayed
+  cycle. The intertwiner supplied by the composition series pulls
+  the compact model back to this representative. Both factors
+  are unitary by the linear result and the good construction.
+  Normalized induction and surjectivity give unitarity throughout
+  the target packet. In the last case the second set is empty,
+  so adjoining it leaves every representative unchanged.
+\end{proof}
+
+\begin{corollary}[From sections to Table 2.1]
+  \label{cor:par_main}
+  \lean{BMSZ.Theory.ParabolicInput, BMSZ.Theory.ParabolicInput.ambient, BMSZ.Theory.ParabolicInput.table, BMSZ.Theory.ParabolicInput.classification, BMSZ.Theory.ParabolicInput.form}
+  \leanok
+  \uses{prop:par_tests,thm:ambient_packet_induction,thm:main_table21}
+  In the six series $B,C,\widetilde C,C^*,D,D^*$ of Table 2.1 use the
+  registered family and ambient character comparisons only for
+  mixed parity at a fitting signature. Keep the counting data for
+  excluded signatures and for the good case. Under these hypotheses
+  and the good construction data, the packet has the computed
+  cardinality and every member has a continuous positive definite
+  invariant Hermitian form.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Replace the three tests in Theorem~\ref{thm:ambient_packet_induction}
+  by Proposition~\ref{prop:par_tests}. Neither of the other two
+  cases uses parabolic sections. This supplies the required entry
+  of Theorem~\ref{thm:main_table21}.
+\end{proof}
