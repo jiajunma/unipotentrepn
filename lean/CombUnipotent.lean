@@ -40,13 +40,13 @@ import CombUnipotent.Analysis.BalancedVacuumWeyl
 import CombUnipotent.Analysis.HeisenbergPrincipal
 import CombUnipotent.Analysis.IntegralCompactMoves
 import CombUnipotent.Analysis.IntegralCycleQuaternionic
-import CombUnipotent.Analysis.IntegralCycleResult
-import CombUnipotent.Analysis.IntegralFockHalfBlock
+import CombUnipotent.Analysis.IntegralFockBlockIntegral
+import CombUnipotent.Analysis.IntegralFockDoubleCoordinates
 import CombUnipotent.Analysis.IntegralFockIntegral
 import CombUnipotent.Analysis.IntegralFockNativeCovariance
 import CombUnipotent.Analysis.IntegralFockRegularGood
 import CombUnipotent.Analysis.IntegralInducedFamily
-import CombUnipotent.Analysis.IntegralLeviCorrection
+import CombUnipotent.Analysis.IntegralLeviClasses
 import CombUnipotent.Analysis.IntegralThetaGeometry
 import CombUnipotent.Analysis.OpenCellCompactTenStatement
 import CombUnipotent.Analysis.QuaternionDoubledActual
@@ -1166,3 +1166,7 @@ import CombUnipotent.Cayley.Burnside
 import CombUnipotent.Cayley.CompactAdjoint
 import CombUnipotent.Cayley.Reductive
 import CombUnipotent.Cayley.Radical
+import CombUnipotent.Cayley.HomPeak
+import CombUnipotent.Cayley.MultiplicityQuotient
+import CombUnipotent.Cayley.RowAction
+import CombUnipotent.Cayley.RowDeterminant

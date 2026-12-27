@@ -1,0 +1,64 @@
+\chapter{Lifts from the compact subgroup}
+\label{chap:fock_lifts}
+
+We use the standard covering data in the induction step. The
+linear groups have an injective projection, while the metaplectic
+group comes with the compact double cover given by the two square
+roots of the positive grade determinant.
+
+\begin{lemma}[The compact square root and its sign]
+  \label{lem:fock_half_sign}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.standard}
+  \lean{BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.continuous_active, BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.sign_unique, BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.compact_norm}
+  \leanok
+  In the standard metaplectic model the genuine line on the
+  compact group is continuous and has modulus one. Its value
+  distinguishes the two points over a compact matrix. A continuous
+  choice of square root along a real path is determined by its
+  initial value whenever the squared value never vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the pullback description the line is the square root
+  coordinate. Continuity can also be checked after pulling back
+  to the product of the finite kernel and the compact group by
+  $(z,k)\mapsto zk^2$. This is a quotient map by compactness and
+  surjectivity, and the resulting function is the product of the
+  kernel character and the continuous grade determinant. A compact
+  group character has modulus one by boundedness of its powers
+  and the powers of its inverse. Along a path the ratio of two
+  choices is a continuous sign, hence constant.
+\end{proof}
+
+\begin{theorem}[Extension of the compact lift]
+  \label{thm:fock_double_lift}
+  \lean{BMSZ.Analysis.Heisenberg.Canonical.Action.word, BMSZ.Analysis.Heisenberg.Canonical.Action.word_one, BMSZ.Analysis.Heisenberg.Canonical.Action.word_surjective}
+  \lean{BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.word_proper, BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.word_quotient}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.agree, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.adjoint_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.pivot, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.pivot_central}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.evaluate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.evaluate_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.evaluate_proj, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.evaluate_same, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.lift, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.unique}
+  \leanok
+  \uses{lem:fock_half_sign}
+  For two standard groups $A,U$, let $f$ be a continuous
+  homomorphism from $A$ to the matrix group under $U$. A
+  continuous homomorphic lift $\psi:K_A\to U$ of $f|_{K_A}$
+  extends uniquely to a continuous homomorphic lift on $A$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a lift $j$ of the Cartan operator. The map
+  $(k,g)\mapsto kgjg^{-1}j^{-1}$ is a surjective quotient
+  map by polar decomposition and properness. For such a word
+  take the product
+  \[
+       \psi(k)\operatorname{Ad}(f(g))(\psi(j))\,\psi(j)^{-1}.
+  \]
+  Centrality of the covering kernel makes the adjoint action
+  well defined. If two words agree, the second coordinates
+  differ by a compact factor. Its commutator with $j$ projects
+  to the identity and the change in the first factor cancels
+  the resulting central term. The product therefore descends
+  continuously and lifts $f$. Any two continuous lifts agreeing
+  on the compact subgroup agree everywhere, since their ratio
+  in the finite kernel is constant along paths to this subgroup.
+  Apply this argument in each variable to the product law.
+\end{proof}

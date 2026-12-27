@@ -1627,24 +1627,279 @@ Write $N',N,N''$ for the first three dimensions, respectively.
   Haar invariance now give the integral above.
 \end{proof}
 
+\begin{lemma}[The Siegel exponent in the defining coordinates]
+  \label{lem:open_siegel_power}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Siegel.Radical.trace_twist, BMSZ.Analysis.OpenCell.Compact.Siegel.Radical.trace_twist_flip, BMSZ.Analysis.OpenCell.Compact.Siegel.Radical.Axes.project, BMSZ.Analysis.OpenCell.Compact.Siegel.Radical.Axes.rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.op_dual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.plane_axes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.dim_plane, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.rad_rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.signs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.exponent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.exponent_nu, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.full_rank}
+  \leanok
+  \uses{lem:open_native_paper, thm:open_siegel_modular}
+  Write $N$ for the ambient complex dimension, $c$ for the
+  multiplicity of a positive torus coordinate in the defining
+  module and $\varepsilon$ for the symmetry sign. On the Section
+  10 data, $N=2c\,\mathrm{rank}>0$. The real dimension of the
+  Siegel radical is $N(N-2\varepsilon)/8$. For $N>0$ the
+  normalizing half-modulus thus contributes the exponent
+  $p=(N-2\varepsilon)/4$ of the absolute complex determinant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two ambient signature entries are equal. In type $D^*$
+  they are even by validity of the dual $C^*$ signature.
+  The size condition and the rank formulas now give the assertion.
+  The null plane has real dimension $N$. On its real endomorphisms
+  write $T_A(X)=AXA^t$ and $F(X)=X^t$. The operators $I,J$
+  on the plane are orthogonal and anticommute, with
+  $I^2=-1$, $J^2=s$ and $ds=\varepsilon$ for the adjoint sign $d$.
+  The radical is the image of the commuting projections with product
+  $(1+T_I)(1+T_J)(1-dF)/8$.
+  Matrix units give $\mathrm{tr}(T_A)=(\mathrm{tr}\,A)^2$ and
+  $\mathrm{tr}(T_AF)=\mathrm{tr}(A^2)$. The traces of $I,J,IJ$
+  vanish by anticommutation. Expanding gives the dimension.
+  The half-modulus formula then gives $p$.
+\end{proof}
+
+\begin{lemma}[A determinant bound for Iwasawa coordinates]
+  \label{lem:open_wallach_mass}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Wallach.det_compress, BMSZ.Analysis.OpenCell.Compact.Wallach.squeezed_det, BMSZ.Analysis.OpenCell.Compact.Wallach.uniform, BMSZ.Analysis.OpenCell.Compact.Wallach.all_signs, BMSZ.Analysis.OpenCell.Compact.Wallach.compressed, BMSZ.Analysis.OpenCell.Compact.Wallach.mass_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.slack}
+  \leanok
+  \uses{thm:spherical_native}
+  Let $b$ belong to the minimal $NA$ and write $h=H(b)$ for
+  its logarithmic torus coordinates. If $b=k a(t) l$ with $k,l$
+  compact, then $\sum_i|h_i|\le L+\sum_i |t_i|$ for a fixed
+  $L\ge0$. In particular this applies to the $NA$ factor of
+  $k a(t)$ uniformly in $k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a diagonal coordinate projection $P$ put
+  $D_P(X)=\det(1-P+XP)$. Torus conjugation preserves this
+  determinant. Contracting the unipotent part gives
+  $D_P(b)=D_P(a(h))$. Select the positive weights of $h$, so
+  this equals $\exp(c\sum_i |h_i|)$. Write $x$ for the full
+  weight vector of $t$ and $Q=\mathrm{diag}(e^{-\max(x_j,0)})$.
+  Left multiplication of $1-P+k a(t) lP$ by $kQk^{-1}$ gives
+  \[
+     k\bigl(Qk^{-1}(1-P)+Q a(t) lP\bigr).
+  \]
+  Both diagonal factors $Q,Qa(t)$ lie in a compact unit cube.
+  Compactness bounds the resulting determinant by a constant
+  $C\ge1$. Since $\det Q=\exp(-c\sum_i|t_i|)$, take
+  $L=(\log C)/c$. The last assertion follows by moving the
+  compact Iwasawa factor to the right.
+\end{proof}
+
+\begin{lemma}[The positive weight plane and the inducing character]
+  \label{lem:open_wallach_plane}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Wallach.dim_plus, BMSZ.Analysis.OpenCell.Compact.Wallach.eigen, BMSZ.Analysis.OpenCell.Compact.Wallach.J_stable, BMSZ.Analysis.OpenCell.Compact.Wallach.null, BMSZ.Analysis.OpenCell.Compact.Wallach.off_diagonal, BMSZ.Analysis.OpenCell.Compact.Wallach.preserve, BMSZ.Analysis.OpenCell.Compact.Wallach.sylvester, BMSZ.Analysis.OpenCell.Compact.Wallach.block_det, BMSZ.Analysis.OpenCell.Compact.Wallach.character, BMSZ.Analysis.OpenCell.Compact.Wallach.real_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.equivalent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.into_null, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.into_ops, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.standard, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.align, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.Aligned.conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.Aligned.det_conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.induced_power, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.Aligned.value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.Aligned.norm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.Aligned.average}
+  \leanok
+  \uses{lem:open_siegel_power, lem:open_arbitrary_plane, lem:open_native_view, lem:open_wallach_mass}
+  On a split native plane of positive dimension suppose that
+  $|\psi|=|\det_{\mathbb C}|^\chi$ as in (6.5).
+  A single $u\in K$ gives, for all $g$,
+  \[
+      w(u^{-1}g)=\exp\left(c(p+\chi)\sum_i H_i(g)\right),
+  \]
+  where $H(g)$ is read from the minimal $NAK$ decomposition on
+  the matrix group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the expanding eigenspace for $a(1,\ldots,1)$. It is
+  null and stable under $J$, and has complex dimension $N/2$.
+  It is invariant under $NA$. Indeed an entry from this plane
+  to its complement is multiplied by a factor at least one
+  along the contraction of $N$ and must vanish. This includes
+  equality of the two contraction weights.
+  The determinant on the plane equals the compression determinant
+  for the fixed positive selector by $\det(1+AB)=\det(1+BA)$.
+  Contraction therefore gives $\exp(c\sum_i H_i)$.
+
+  To identify the two null planes with their antilinear structures
+  $J_1,J_2$ of square $s=\pm1$, choose any complex isomorphism
+  $f$ and set $r=sJ_2 fJ_1$, $Y=i(f-r)$. Then
+  $f+r+tY=2f+(t+i)Y$ intertwines the structures for real $t$.
+  It is invertible away from the finite exceptions given by
+  the eigenvalues of $f^{-1}Y$. Apply
+  Lemma~\ref{lem:open_arbitrary_plane} to transport the given
+  plane to the expanding plane by $u$. For $g=bv$ lift the
+  compact factor first, so $u^{-1}bu$ stabilizes the original
+  plane. Right compact invariance of $w$ gives the formula.
+\end{proof}
+
+\begin{theorem}[Lemma 6.7 on the split native planes]
+  \label{thm:open_wallach_native}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.rate_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.budget_positive, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.parabolic_upper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.compare_average, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.wallach_exponent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.wallach}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.majorant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.majorant_pos, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.majorant_bounded, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.lemma_6_7, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.section_bound}
+  \leanok
+  \uses{lem:open_wallach_plane, lem:open_wallach_mass, thm:spherical_native, lem:lemma_6_7}
+  For each continuous character of (6.5) on these planes, the
+  positive compact integral $\Psi(g)=\int_K w(kg)\,dk$
+  is $(c-2|\chi|-N/2)$-bounded and satisfies
+  \[
+      |\langle g f,f'\rangle|
+      \le \Psi(g)\,\|f|_K\|_\infty\,\|f'|_K\|_\infty
+  \]
+  for the normalized sections in (6.6). Here $c=1$ in the
+  ordinary cases and $c=2$ in the starred cases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $N>0$ put $B=(c/2)(N/2-c+2|\chi|)$. Each coefficient
+  of the restricted half-sum $\rho$ differs from $c(p+\chi)$
+  by at most $B$, by $p-\nu/2=c/2-N/4$ and
+  $2c\,\mathrm{rank}=N$. Thus
+  \[
+    c(p+\chi)\sum_i h_i\le \rho(h)+B\sum_i |h_i|.
+  \]
+  Translate the compact integral by $u^{-1}$ and push normalized
+  Haar to the matrix compact subgroup. The two preceding lemmas
+  bound it, at $a(t)$, by
+  $\mathrm{vol}(K)\exp(B(L+\sum_i|t_i|))\,\Xi(a(t))$.
+  Apply Theorem~\ref{thm:spherical_native} on the ordered chamber.
+  When $N=0$ the Cartan coordinate space is a singleton.
+  Positivity follows from the nonvanishing character. Parabolic
+  covariance and the compact supremum estimate of
+  Lemma~\ref{lem:lemma_6_7} give (6.6).
+\end{proof}
+
+\begin{lemma}[Lifting a homomorphism preserving the grade determinant]
+  \label{lem:open_mp_lift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.compactPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.compactPair_injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.compactPair_embedding, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.compactPair_image, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.compact_lift, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.lift}
+  \leanok
+  \uses{thm:fock_double_lift, lem:fock_half_sign}
+  Let $A,U$ be standard metaplectic covers and let $f$ be a
+  continuous homomorphism from $A$ to the matrix group under $U$.
+  If $f$ preserves the selected compact groups and the determinant
+  on the positive grade there, it has a continuous homomorphic lift
+  preserving the compact square root.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each compact cover embeds by its projection and continuous
+  square root into the product of the matrix group and
+  $\mathbb C^\times$. Indeed the line detects the kernel and
+  a continuous injection from a compact space into a Hausdorff
+  space is an embedding. The pullback model realizes both roots
+  of the determinant over each compact matrix. Consequently
+  $k\mapsto (f(k),\mathrm{line}_A(k))$ takes values in this
+  embedded compact cover and gives a continuous homomorphic lift
+  there. Apply Theorem~\ref{thm:fock_double_lift}.
+\end{proof}
+
+\begin{lemma}[The middle embedding, including metaplectic rank zero]
+  \label{lem:open_mp_middle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeFrame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.intoMiddle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.intoMiddle_positive, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.compact_middle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.grade_det, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.transfer_deck, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.faithful_positive}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.block, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.block_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.commute, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.preserve, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.realized, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.projection_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.continuous_projection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.covering, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeMiddle.faithful}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeFrame.exists_middle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeFrame.embedding, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeFrame.continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeFrame.injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeFrame.phase, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeFrame.native}
+  \leanok
+  \uses{lem:open_mp_lift, lem:open_native_plane, lem:open_wallach_plane, thm:compact_vacuum}
+  The two defining-space embeddings of Lemma~\ref{lem:open_native_plane}
+  supply a continuous injective middle group map. On metaplectic
+  compact subgroups it preserves the square root of the positive
+  determinant, including over the zero space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the action by the identity on the metric complement of
+  $j$. The intertwining identities for $i,J$ and the grading
+  prove that the block matrix commutes with both auxiliary
+  operators and preserves the form. It thus defines a homomorphism
+  to the target matrix group. Continuity follows by evaluating
+  its entries in the defining basis. The positive-grade matrix
+  differs from the identity by a map with image in $j$ and
+  restricts there to the source positive-grade matrix.
+  The determinant identity $\det(1+AB)=\det(1+BA)$ therefore
+  gives equal grade determinants.
+
+  For linear groups invert the target projection. For metaplectic
+  groups use Lemma~\ref{lem:open_mp_lift}. Its choice of square
+  root ensures that the deck element maps to the nontrivial deck
+  element, and the defining matrices detect all other elements.
+  In positive rank every lift is faithful, since the lifted
+  involution of determinant $-1$ in Theorem~\ref{thm:compact_vacuum}
+  squares to the deck element on both sides.
+\end{proof}
+
+\begin{lemma}[The defining-space frame from the signatures]
+  \label{lem:open_coordinates_exists}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.residual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.exists_complement, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.exists_decomposition}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.flagReal_rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.middleReal_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.frame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.standard, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Coordinates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Coordinates.frame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.coordinates}
+  \leanok
+  \uses{lem:open_mp_middle, lem:open_wallach_plane, lem:positive_classification, lem:positive_auxiliary, thm:actual_split}
+  For the input of Section 10 with a cycle in the specified fibre,
+  compatible real coordinates and both defining-space embeddings
+  always exist.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The target has the two middle signature entries increased by
+  $\kappa$. Choose a complementary classical space of signature
+  $(\kappa,\kappa)$ with the same structural signs. For an odd
+  orthogonal middle space the even-dimensional complement uses
+  type $D$. In the starred cases $\kappa$ is even by
+  Theorem~\ref{thm:actual_split}. Hence the complement has exactly
+  $\kappa$ positive weights in the defining representation.
+  Use its expanding plane as in Lemma~\ref{lem:open_wallach_plane}.
+  It is null and stable under the antilinear structure.
+  Lemma~\ref{lem:positive_classification} identifies the direct
+  sum of the middle space and this complement with the target,
+  preserving the form, grading and real structure. Transport
+  the two summands and restrict scalars to $\mathbb R$, using
+  the real part of the positive form as metric. The flag now
+  has real dimension $2\kappa$. The ambient real coordinates
+  come from the given orthogonal sum in the doubling family.
+  Lemma~\ref{lem:open_mp_middle} supplies the group embedding.
+\end{proof}
+
+\begin{lemma}[The four unique inducing characters in (7.21)]
+  \label{lem:open_natural_four}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.complexDet, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.complexDet_cont, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.quaternionic_det, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.root, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.root_square, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.square_trivial, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.equal_squares}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.siegel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.siegel_faithful, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.opposite_square, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.Natural, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.natural_unique}
+  \leanok
+  \uses{lem:open_ten_quaternionic, thm:open_ten_restrictions, lem:open_coordinates_exists}
+  On the native parabolic, (7.21) has a unique continuous
+  solution for $C,\widetilde C,C^*,D^*$. It is trivial in the
+  first two cases. In the starred cases it is the positive
+  square root of the complex determinant on the prescribed
+  block, with the opposite block used for $D^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a quaternionic plane apply the scalar reduction in
+  Lemma~\ref{lem:open_ten_quaternionic} to the complex determinant
+  character. Every invertible plane block is a positive scalar
+  times a block of determinant one. Its determinant is therefore
+  positive. The opposite block has reciprocal determinant by
+  positivity and the absolute determinant formula.
+  This proves existence and continuity. For uniqueness, the
+  quotient of two solutions has square one and is trivial on
+  the matrix kernel, which is trivial for these linear groups.
+  Apply the same scalar reduction to the quotient. A positive
+  scalar block is the square of another scalar block and the
+  residual shear is killed by the character. Hence the quotient
+  is one.
+\end{proof}
+
 \begin{theorem}[The native open orbit in the proof of Theorem 10.2]
   \label{thm:open_ten_native}
   \lean{BMSZ.Analysis.StarExact.CompactSource.unscale, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.MatrixCoordinates.small, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.defining, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.diagonal_type, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.embeddings, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.overlap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.openGrowth}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.induced, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.induces_fixed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SectionInduction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.native_7_5}
   \leanok
-  \uses{lem:open_native_view, lem:open_native_frame, lem:open_native_embeddings, thm:open_ten_restrictions, thm:open_defining_7_5, thm:sharp_embedding, def:ten_native_principal}
-  For the real forms in Section 10 take the two embeddings in
-  Lemma~\ref{lem:open_native_plane} and a continuous character
+  \uses{lem:open_natural_four, thm:open_wallach_native, lem:open_native_frame, lem:open_native_embeddings, thm:open_ten_restrictions, thm:open_defining_7_5, thm:sharp_embedding, def:ten_native_principal}
+  For the real forms in Section 10 use any coordinates of
+  Lemma~\ref{lem:open_coordinates_exists} and a continuous character
   with the powers in (7.21) for the plane of
-  Lemma~\ref{lem:open_native_paper}. Retain the section and
+  Lemma~\ref{lem:open_native_paper}. The four unique choices are
+  supplied by Lemma~\ref{lem:open_natural_four}. Retain the section and
   representation hypotheses of Theorem~\ref{thm:open_defining_7_5}.
   Use all continuous
   one-parameter subgroups in the section tests. The differential
   frames and compact box estimate follow from the coordinates.
-  Require the middle embedding to be
-  injective on the metaplectic group and the inducing factors to be
-  genuine there. Given the spherical estimate on the
-  ordered ambient chamber, the bound of order $\beta>-\kappa-1$
+  Require genuineness of both inducing factors in the metaplectic
+  case. Given the bound of order $\beta>-\kappa-1$
   and the weak cycle formula for ordinary parabolic induction, one
   obtains both compact pairings and the integral presentation required
   by Definition~\ref{def:ten_native_principal} on the given sections.
@@ -1652,13 +1907,15 @@ Write $N',N,N''$ for the first three dimensions, respectively.
 \begin{proof}
   \leanok
   The compact square-root model bounds the defining kernel by
-  two elements. Lemma~\ref{lem:open_native_plane} constructs both
+  two elements. Lemma~\ref{lem:open_mp_middle} constructs the
+  middle group map. Lemma~\ref{lem:open_native_plane} constructs both
   stabilizers and the faithful radical. Take the closed small subgroup
   itself with its inclusion, and use any Haar measure on the ambient
   stabilizer. Lemma~\ref{lem:open_native_paper} identifies the
   conjugation sign and flag rank. Lemma~\ref{lem:open_native_view}
   supplies the compact picture and reduces its majorant to the
-  ordered chamber. Lemma~\ref{lem:open_native_frame}
+  ordered chamber. Theorem~\ref{thm:open_wallach_native} supplies
+  the required spherical estimate. Lemma~\ref{lem:open_native_frame}
   gives both adjoint changes of coordinates and converts each
   test to the three kinds of axes without increasing differential
   order. The phase data give the overlap
