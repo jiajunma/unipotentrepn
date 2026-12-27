@@ -108,13 +108,67 @@ and for the two orientations in type $D$.
   orbits forces the orbit set to be empty as well.
 \end{proof}
 
+\section{One source list for every primitive selection}
+
+\begin{lemma}[Change of Cartan coordinates]
+  \label{lem:cartan_relabel}
+  \lean{BMSZ.Counting.Cartans.change_rename, BMSZ.Counting.Cartans.char_rename, BMSZ.Counting.Cartans.down_rename, BMSZ.Counting.Cartans.even_normal, BMSZ.Counting.Cartans.twistEven, BMSZ.Counting.Cartans.twistEven_val, BMSZ.Counting.Cartans.ind_rename}
+  \lean{BMSZ.Counting.Cartans.sourceTrace, BMSZ.Counting.Cartans.sourceTrace_eq, BMSZ.Counting.Cartans.absent_trace, BMSZ.Counting.Cartans.fullEquiv, BMSZ.Counting.Cartans.offEquiv, BMSZ.Counting.Cartans.chart_label, BMSZ.Counting.Cartans.full_match, BMSZ.Counting.Cartans.off_match}
+  \lean{BMSZ.Counting.Cartans.toggleSign, BMSZ.Counting.Cartans.toggle_parity, BMSZ.Counting.Cartans.doubled, BMSZ.Counting.Cartans.halfEquiv, BMSZ.Counting.Cartans.half_val, BMSZ.Counting.Cartans.empty_chosen, BMSZ.Counting.Cartans.half_label, BMSZ.Counting.Cartans.half_source, BMSZ.Counting.Cartans.diag_match, BMSZ.Counting.Cartans.restricted_match}
+  \leanok
+  \uses{def:orbit_lists,thm:resolved_labels}
+  On a single factor induced to a full signed group, pull the inducing
+  character back to the integral subgroup by any matching of letters.
+  Set it to zero in the wrong rank. The same function matches the
+  source for each ordered label, unordered label and diagonal branch
+  when the label is put in the corresponding chart.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two matchings differ by permutation conjugacy. On a nonempty
+  diagonal, use one additional sign change exactly when (8.4)
+  changes the orientation. Conjugacy in the full group preserves
+  the inducing character. The exchange of the half representations
+  follows from Proposition~\ref{prop:neutral_parity}. In rank zero
+  the only half used is the entire representation.
+\end{proof}
+
+\begin{proposition}[The six series simultaneously]
+  \label{prop:cartan_sources}
+  \lean{BMSZ.Counting.Cartans.external, BMSZ.Counting.Cartans.Matches.transfer, BMSZ.Counting.Cartans.Matches.product, BMSZ.Counting.Cartans.symplecticTrace, BMSZ.Counting.Cartans.orthogonalTrace, BMSZ.Counting.Cartans.symplectic_match, BMSZ.Counting.Cartans.orthogonal_match}
+  \lean{BMSZ.Counting.Cartans.rightPair, BMSZ.Counting.Cartans.leftPair, BMSZ.Counting.Cartans.left_eq, BMSZ.Counting.Cartans.ranks, BMSZ.Counting.Cartans.left_rank, BMSZ.Counting.Cartans.right_rank, BMSZ.Counting.Cartans.good_D_off, BMSZ.Counting.Cartans.selectedRep, BMSZ.Counting.Cartans.selected_char}
+  \lean{BMSZ.Counting.Cartans.SourceIndex, BMSZ.Counting.Cartans.index_eq, BMSZ.Counting.Cartans.integralPair, BMSZ.Counting.Cartans.sources, BMSZ.Counting.Cartans.FitsSource, BMSZ.Counting.Cartans.sources_match, BMSZ.Counting.Cartans.sourceKey, BMSZ.Counting.Cartans.sourceKey_compat, BMSZ.Counting.Cartans.source_table}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Sources, BMSZ.Counting.Cartans.OrbitTable.Sources.layout, BMSZ.Theory.Packet.CartanSources, BMSZ.Theory.Packet.charts_of_sources, BMSZ.Theory.Packet.cartanSources, BMSZ.Theory.Packet.cartanCharts}
+  \leanok
+  \uses{def:orbit_table,def:orbit_lists,thm:resolved_labels}
+  Fix the real form, partition and branch. Group the cross-action
+  orbits once by the discrete parameters of the inducing lists.
+  Suppose each group has the prescribed sum of inducing characters
+  in neutral coordinates. When the signature cannot accommodate
+  the bad part require the orbit set to be empty. These conditions
+  imply the comparisons of Theorem~\ref{thm:orbit_comparison}
+  for all primitive selections.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:cartan_relabel,prop:neutral_tags}
+  In the four ordinary series multiply the two comparisons, with
+  the two signature lists for type $B$. In the quaternionic series
+  transport the bad half before the intermediate induction. In
+  type $D^*$ the good pair is off the diagonal unless it is empty.
+  Thus its restricted full character is exactly the required simple.
+  The index of a Cartan depends only on the series and residual
+  signature. In every case the selected pair gives the character
+  attached to the packet code by Theorem~\ref{thm:resolved_labels}.
+\end{proof}
+
 \section{Local hypotheses and their consequences}
 
 \begin{definition}[A specified problem]
   \label{def:packet}
   \lean{BMSZ.Theory.Packet, BMSZ.Theory.Packet.Translation, BMSZ.Theory.Packet.Filtration, BMSZ.Theory.Packet.FamilyOrder, BMSZ.Theory.Packet.CellData, BMSZ.Theory.Packet.Associated, BMSZ.Theory.Packet.WeakDuals, BMSZ.Theory.Packet.Labeling, BMSZ.Theory.Packet.GeometricCut, BMSZ.Theory.Packet.Standard, BMSZ.Theory.Packet.CartanCharts}
   \leanok
-  \uses{def:orbit_table,def:cc_catalogue,thm:resolved_labels}
+  \uses{def:orbit_table,def:cc_catalogue,thm:resolved_labels,prop:cartan_sources}
   Fix the dual partition, real form, branch, $W$, weight stabilizer,
   coherent modules before and after the associated-variety cutoff,
   evaluation map, cell representations, family indices and orbit
@@ -126,7 +180,7 @@ and for the two orientations in type $D$.
   two cell filtrations, the ordered families with monotone cutoff, the
   cell data with weak duals,
   the geometric cutoff in these labels, the standard character formula
-  and the Cartan layout. The cell data include the reflection graphs,
+  and the grouped Cartan sources. The cell data include the reflection graphs,
   the Goldie polynomials, their descent sets and the connectivity
   hypothesis.
 \end{definition}
@@ -141,7 +195,7 @@ and for the two orientations in type $D$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{prop:cc_edges,thm:cc_families,thm:cc_equation,thm:orbit_comparison,cor:cell_main}
+  \uses{prop:cc_edges,thm:cc_families,thm:cc_equation,thm:orbit_comparison,prop:cartan_sources,cor:cell_main}
   Apply the descent calculation to the cell and its weak dual.
   The resulting two family bounds put all constituents in the
   attached family. Apply the cutoff to the two filtrations and
