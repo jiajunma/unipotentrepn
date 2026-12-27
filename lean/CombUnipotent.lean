@@ -769,3 +769,8 @@ import CombUnipotent.Specht.CartanCoordinatesQuotient
 import CombUnipotent.Specht.CartanCoordinatesAction
 import CombUnipotent.Cartans.DoubleCoset
 import CombUnipotent.Cartans.DoubleCosets
+import CombUnipotent.Cartans.Intersection
+import CombUnipotent.Cartans.TwoOrbits
+import CombUnipotent.Cartans.StabilizerCharts
+import CombUnipotent.Cartans.MatrixLines
+import CombUnipotent.Cartans.MatrixOrbits
