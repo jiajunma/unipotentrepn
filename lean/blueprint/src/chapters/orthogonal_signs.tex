@@ -1,0 +1,55 @@
+\chapter{Determinants on real orthogonal groups}
+\label{chap:orthogonal_signs}
+
+Throughout this chapter $\det$ is taken on the defining complex
+space. The reflection below supplies a real representative of the
+nonidentity coset of the special orthogonal subgroup in the argument after (12.2) of the
+published paper. These calculations use the signs of
+Definition~\ref{def:classicalSpace}.
+
+\begin{lemma}[A real orthogonal reflection]
+  \label{lem:real_orthogonal_reflection}
+  \lean{BMSZ.ClassicalSpace.det_line, BMSZ.ClassicalSpace.det_phase, BMSZ.ClassicalSpace.real_unit_exists, BMSZ.ClassicalSpace.real_reflection, BMSZ.ClassicalSpace.orthogonal_det_neg}
+  \leanok
+  \uses{def:classicalSpace,lem:models}
+  Suppose $\epsilon=d=1$ and $\dim_{\mathbb C} V>0$. There is an
+  involution in the compact subgroup with determinant $-1$.
+  In particular this holds in $\mathrm O(p,q)$ for $p+q>0$,
+  including both definite signatures.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a nonzero eigenvector of $L$ with eigenvalue $1$ or $-1$.
+  The eigenspace is stable under $J$, which is conjugate linear and
+  squares to one. Taking a nonzero real or imaginary part and scaling
+  by a positive real gives a vector $x$ with $Jx=x$ and $h(x,x)=1$.
+  The map
+  \[
+       r(v)=v-2h(v,x)x
+  \]
+  is an $h$-isometry commuting with $L$ and $J$, hence lies in
+  the compact subgroup. It is the identity on $x^\perp$ and sends
+  $x$ to $-x$. The determinant computation uses
+  $\det(1+u f)=1+f(u)$ for a column $u$ and a linear functional
+  $f$. In dimension zero the only determinant is one.
+\end{proof}
+
+\begin{lemma}[Determinant of a quaternionic orthogonal isometry]
+  \label{lem:quaternionic_orthogonal_det}
+  \lean{BMSZ.ClassicalSpace.real_det_one, BMSZ.ClassicalSpace.quaternionicOrthogonal_det}
+  \leanok
+  \uses{thm:balanced_geometry,lem:models}
+  If $d=-1$ then every element of the real classical group has
+  determinant one. In particular this holds in $\mathrm O^*(2n)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every isometry of the nondegenerate bilinear form has determinant
+  of square one. For a compact element the two $S$-eigenspaces are
+  stable. As $d=-1$, the form vanishes on each eigenspace and pairs
+  them perfectly with each other. Their two determinants are
+  reciprocal. The polar decomposition writes a general element as
+  a compact element times a positive element. The positive element
+  has a square root inside the real group, so its determinant is
+  also one.
+\end{proof}

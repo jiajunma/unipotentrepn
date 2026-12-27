@@ -1,0 +1,372 @@
+\chapter{Realizing the type A packets of Construction (2.2)}
+\label{chap:type_a_realization}
+
+The four type A rows of Table 2.1 use the full center in (2.1).
+We follow Construction, pp.~4--6. There are two ways of specifying
+a class at the given infinitesimal character. Formula (2.2) tests
+an ideal on smooth vectors. Coherent continuation uses a bound on
+associated varieties. We first compare these tests on a fixed
+representation. We then compare the indices of the two evaluations
+at the wall. For the linear groups one can also start with explicit
+induced representations and recover exhaustivity from their count.
+
+\section{The action of the enveloping algebra}
+
+\begin{lemma}[Central character and maximal ideal]
+  \label{lem:arp_center}
+  \lean{BMSZ.Theory.TypeAPacket.over_iff, BMSZ.Theory.TypeAPacket.kernel_iff, BMSZ.Theory.TypeAPacket.annihilator_iff}
+  \leanok
+  Let $R$ be a complex algebra, $\chi$ a character of $Z(R)$, and
+  $d$ a unital action on $E$. Suppose Duflo's uniqueness and
+  existence theorem holds for $R$. Write $I_\chi$ for the maximal
+  two-sided ideal containing $\ker\chi$. On a nonzero space $E$,
+  \[
+    d(I_\chi)E=0
+    \quad\Longleftrightarrow\quad
+    \operatorname{Ann}(d)=I_\chi
+    \quad\Longleftrightarrow\quad
+    \begin{cases}
+      d(z)=\chi(z)\operatorname{id}_E & (z\in Z(R)),\\
+      \operatorname{Ann}(d)\text{ is maximal.}
+    \end{cases}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The annihilator is proper since $1$ acts as the identity.
+  Maximality turns containment into equality. The central character
+  identity is equivalent to $\ker\chi\subseteq\operatorname{Ann}(d)$
+  by applying the containment to $z-\chi(z)1$. Duflo's uniqueness
+  gives the last equivalence.
+\end{proof}
+
+\begin{definition}[Genuineness]
+  \label{def:arp_deck}
+  \lean{BMSZ.Theory.TypeAPacket.Deck, BMSZ.Theory.TypeAPacket.Deck.Genuine, BMSZ.Theory.TypeAPacket.plain, BMSZ.Theory.TypeAPacket.unitary}
+  \leanok
+  A subgroup $N$ of $G$ and a multiplicative function $\epsilon$
+  on $G$ give the condition $\pi(n)v=\epsilon(n)v$ for $n\in N$.
+  Use the identity subgroup in the linear cases. In the unitary
+  coordinates use the kernel of projection to $U(p,q)$ and
+  the phase character.
+\end{definition}
+
+\begin{lemma}[The sign on the determinant cover]
+  \label{lem:arp_sign}
+  \lean{BMSZ.Theory.TypeAPacket.plain_genuine, BMSZ.Theory.TypeAPacket.genuine_iff, BMSZ.Theory.TypeAPacket.linear_genuine, BMSZ.Theory.TypeAPacket.centerSign, BMSZ.Theory.TypeAPacket.projected, BMSZ.Theory.TypeAPacket.phase, BMSZ.Theory.TypeAPacket.kernel_eq, BMSZ.Theory.TypeAPacket.cover_genuine}
+  \leanok
+  \uses{def:arp_deck,lem:op-phase,lem:op-forget}
+  For each uncovered group the condition is automatic. On
+  $\widetilde U(p,q)$ the kernel consists of $1$ and
+  $z=(1,-1)$. The condition is precisely $\pi(z)v=-v$ for all $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A point over the identity has square phase $1$. Its projection
+  and its phase determine the point. The two possibilities are
+  realized by $1$ and $z$.
+\end{proof}
+
+\begin{definition}[The test on smooth vectors]
+  \label{def:arp_frame}
+  \lean{BMSZ.Theory.TypeAPacket.Frame, BMSZ.Theory.TypeAPacket.Frame.Regular, BMSZ.Theory.TypeAPacket.Frame.Differentiated, BMSZ.Theory.TypeAPacket.Frame.character, BMSZ.Theory.TypeAPacket.Frame.ideal, BMSZ.Theory.TypeAPacket.Frame.Regular.Central}
+  \lean{BMSZ.Theory.TypeAPacket.Frame.Killed, BMSZ.Theory.TypeAPacket.Frame.Irr, BMSZ.Theory.TypeAPacket.Frame.Special, BMSZ.Theory.TypeAPacket.Frame.Packet, BMSZ.Theory.TypeAPacket.Frame.paper}
+  \leanok
+  \uses{def:arp_deck,def:ten_paths,def:main_packets}
+  Fix the Casselman--Wallach category, an enveloping algebra $R$,
+  paths determining the differentiated action, a Harish-Chandra
+  character map and the Duflo input of Lemma~\ref{lem:arp_center}.
+  The character map takes doubled coordinates. Thus a dual row
+  of length $r$ contributes $r-1,r-3,\ldots,1-r$ to the argument
+  for the half-neutral element.
+  A regular realization includes a compatible action $d$ of $R$
+  and a separating continuous dual. Use the predicate
+  \[
+     X\text{ is irreducible Casselman--Wallach and genuine},
+     \qquad
+     \exists d\ \forall a\in I_{\check{\mathcal O}}\ \forall v,\
+       d(a)v=0 .
+  \]
+  Here $d$ ranges over regular realizations. Given representatives
+  $P_i$, take the subtype of indices satisfying this test.
+\end{definition}
+
+\begin{lemma}[Independence of the differential]
+  \label{lem:arp_paths}
+  \lean{BMSZ.Theory.TypeAPacket.Frame.Regular.unique, BMSZ.Theory.TypeAPacket.Frame.Regular.intertwined, BMSZ.Theory.TypeAPacket.Frame.Regular.killed_iff, BMSZ.Theory.TypeAPacket.Frame.Regular.equal_iff, BMSZ.Theory.TypeAPacket.Frame.Regular.special_iff}
+  \leanok
+  \uses{def:arp_frame,lem:ten_action,lem:arp_center}
+  The differential is unique and commutes with continuous
+  intertwiners. In the preceding test any compatible differential
+  suffices. On an irreducible genuine Casselman--Wallach space the
+  test is equivalent to the prescribed central character and
+  maximality of the annihilator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate along the common paths, using the separating
+  continuous dual for uniqueness. These identities extend to the
+  algebra generated by the directions. Apply
+  Lemma~\ref{lem:arp_center} to the resulting nonzero module.
+\end{proof}
+
+\begin{definition}[The geometric input on p.~5]
+  \label{def:arp_geometry}
+  \lean{BMSZ.Theory.TypeAPacket.Frame.Geometry, BMSZ.Theory.TypeAPacket.Frame.AtPoint, BMSZ.Theory.TypeAPacket.Frame.Point}
+  \leanok
+  \uses{def:arp_frame}
+  At the prescribed central character on irreducible genuine
+  Casselman--Wallach spaces, assume maximality of the annihilator
+  is equivalent to the specified geometric bound. In the
+  application the bound is
+  $\operatorname{AV}_{\mathbb C}(X)\subseteq
+    \overline{\mathcal O}$ for the Barbasch--Vogan dual orbit.
+  The point of the filtration consists of irreducible genuine
+  Casselman--Wallach spaces with this central character and bound.
+\end{definition}
+
+\begin{lemma}[Comparison on the same action]
+  \label{lem:arp_point}
+  \lean{BMSZ.Theory.TypeAPacket.Frame.Geometry.identifies, BMSZ.Theory.TypeAPacket.Frame.Geometry.classes, BMSZ.Theory.TypeAPacket.Frame.Geometry.acts}
+  \leanok
+  \uses{def:arp_geometry,lem:arp_paths}
+  The point and (2.2) have canonically equivalent classes.
+  This equivalence fixes the underlying representative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a point use the differential witnessing the central character.
+  For a member of (2.2) use the one witnessing annihilation.
+  Lemma~\ref{lem:arp_paths} and the geometric input give both
+  implications, keeping the same index.
+\end{proof}
+
+\section{Comparing the two evaluations at the wall}
+
+\begin{lemma}[Common basal basis]
+  \label{lem:arp_wall}
+  \lean{BMSZ.Theory.TypeAPacket.Wall.range_iff, BMSZ.Theory.TypeAPacket.Wall.same_range, BMSZ.Theory.TypeAPacket.Wall.compare, BMSZ.Theory.TypeAPacket.Wall.lifts, BMSZ.Theory.TypeAPacket.Wall.unique, BMSZ.Theory.TypeAPacket.Wall.compare_coord}
+  \leanok
+  \uses{prop:cc_wall}
+  Let two wall evaluations of the same representation $\rho$ have
+  the same basal basis $(b_i)$. Their irreducible bases may lie in
+  different spaces. There is a unique bijection of indices
+  identifying the lifts. Corresponding irreducible coordinates
+  agree after evaluation on every vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An index $i$ is in the image of a lift precisely when $b_i$
+  survives evaluation. The kernel of either evaluation is the
+  kernel of projection onto the coinvariants of $\rho$. Thus the
+  two lifts, both injective, have the same range. Invert the second
+  lift on this range. The coordinate of a surviving index is the
+  corresponding basal coordinate before evaluation.
+\end{proof}
+
+\begin{definition}[Evaluation indexed by representations]
+  \label{def:arp_reading}
+  \lean{BMSZ.Theory.TypeAPacket.WallReading}
+  \leanok
+  \uses{def:ap_scope,def:arp_geometry}
+  In addition to the type A model, use an evaluation on its cut
+  module with the same basal basis and with irreducible basis
+  indexed by the specified classes at the point. This requires the
+  wall equations and the surviving basis theorem for the
+  representation-theoretic evaluation.
+\end{definition}
+
+\begin{proposition}[Comparison with the counting model]
+  \label{prop:arp_reading}
+  \lean{BMSZ.Theory.TypeAPacket.WallReading.classes, BMSZ.Theory.TypeAPacket.WallReading.lifts, BMSZ.Theory.TypeAPacket.WallReading.coordinate, BMSZ.Theory.TypeAPacket.WallReading.packet}
+  \leanok
+  \uses{def:arp_reading,lem:arp_wall,lem:arp_point}
+  Given the model witness, evaluation identifies its classes with
+  the classes at the point, with the prescribed lifts and the
+  prescribed coefficients. Under the geometric input this gives a
+  bijection to (2.2).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The witness gives the coordinate basis on the first evaluation.
+  Apply Lemma~\ref{lem:arp_wall} and then
+  Lemma~\ref{lem:arp_point}.
+\end{proof}
+
+\begin{definition}[Unitary group data]
+  \label{def:arp_unitary}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily, BMSZ.Theory.TypeAPacket.UnitaryFamily.deck, BMSZ.Theory.TypeAPacket.UnitaryFamily.Packet, BMSZ.Theory.TypeAPacket.UnitaryFamily.Point, BMSZ.Theory.TypeAPacket.UnitaryFamily.Geometry, BMSZ.Theory.TypeAPacket.UnitaryFamily.data}
+  \leanok
+  \uses{def:arp_frame,def:arp_geometry}
+  Use actual group coordinates, actions, the geometric bound,
+  cycles and Whittaker tests for each signature and each choice of
+  cover. In the data of Section 12.2 put the genuine condition into
+  the ambient Casselman--Wallach predicate. Define central
+  character by the action of the center and annihilation by
+  vanishing on smooth vectors.
+\end{definition}
+
+\begin{proposition}[The two unitary rows]
+  \label{prop:arp_unitary}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.irr, BMSZ.Theory.TypeAPacket.UnitaryFamily.member, BMSZ.Theory.TypeAPacket.UnitaryFamily.classes, BMSZ.Theory.TypeAPacket.UnitaryFamily.action, BMSZ.Theory.TypeAPacket.UnitaryFamily.genuine}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.point_iff, BMSZ.Theory.TypeAPacket.UnitaryFamily.primitive, BMSZ.Theory.TypeAPacket.UnitaryFamily.read, BMSZ.Theory.TypeAPacket.UnitaryFamily.read_lift}
+  \leanok
+  \uses{def:arp_unitary,lem:arp_sign,prop:arp_reading}
+  For these data the packet in Section 12.2 is the subtype of
+  (2.2), with the same actions. Every member satisfies the required
+  condition on the kernel. Under the geometric input the
+  central-character and orbit test agrees with annihilation on
+  irreducibles. The wall comparison gives the bijection from the
+  counting classes and preserves their chosen representatives at
+  the point.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Reassociate the three conditions defining the irreducible
+  classes. The sign assertion follows from
+  Lemma~\ref{lem:arp_sign}. Use Lemma~\ref{lem:arp_point} on
+  irreducibles and compose the bijection in
+  Proposition~\ref{prop:arp_reading} with the change of subtype.
+\end{proof}
+
+\section{Changing smooth representatives}
+
+\begin{lemma}[Transport along an isomorphism]
+  \label{lem:arp_match}
+  \lean{BMSZ.Theory.TypeAPacket.inverse, BMSZ.Theory.TypeAPacket.compose, BMSZ.Theory.TypeAPacket.matched_simple, BMSZ.Theory.TypeAPacket.matched_deck, BMSZ.Theory.TypeAPacket.matched_ideal, BMSZ.Theory.TypeAPacket.matched_unitary, BMSZ.Theory.TypeAPacket.Frame.Special.transfer}
+  \leanok
+  \uses{lem:arp_paths,lem:fair-map}
+  Continuous equivariant linear homeomorphisms have equivariant
+  inverses and compose. They preserve irreducibility, genuineness
+  and, for regular realizations, the annihilator. A positive
+  invariant form pulls back to such a form. If all
+  Casselman--Wallach spaces admit regular realizations,
+  membership in (2.2) passes between isomorphic such spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take preimages of closed invariant subspaces. Use surjectivity
+  for the scalar action of the kernel. Apply the intertwining
+  identity of Lemma~\ref{lem:arp_paths} to compute the
+  annihilator on each side. For the form pull back along the
+  injective continuous map.
+\end{proof}
+
+\begin{lemma}[Models of induced representations]
+  \label{lem:arp_transport}
+  \lean{BMSZ.Theory.TypeAPacket.sections, BMSZ.Theory.TypeAPacket.characterModel, BMSZ.Theory.TypeAPacket.trivialModel}
+  \leanok
+  \uses{lem:arp_match,prop:induced_sections,def:glu_model,lem:gu_gl}
+  An isomorphism to a representation with a normalized section
+  model gives the same model on the source. This applies in
+  particular to induction from a character or the trivial module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the realization by the isomorphism. Injectivity is
+  preserved. Covariance follows by evaluation on the image, and
+  translation by equivariance.
+\end{proof}
+
+\begin{proposition}[Arbitrary smooth realizations]
+  \label{prop:arp_atlas}
+  \lean{BMSZ.Theory.TypeAPacket.Frame.Atlas, BMSZ.Theory.TypeAPacket.Frame.Atlas.realizes, BMSZ.Theory.TypeAPacket.Frame.Atlas.unitarizable}
+  \leanok
+  \uses{lem:arp_match}
+  Suppose the family $P_i$ represents every irreducible
+  Casselman--Wallach class exactly once, and every
+  Casselman--Wallach space admits a regular realization. Every
+  action satisfying (2.2) is isomorphic to a representative in the
+  corresponding subtype. Unitarity of that subtype implies
+  unitarity on every such action.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a representative in the ambient category. Transport
+  membership by Lemma~\ref{lem:arp_match} and pull back the form.
+\end{proof}
+
+\section{The real and quaternionic general linear groups}
+
+\begin{definition}[A linear family]
+  \label{def:arp_linear}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Group, BMSZ.Theory.TypeAPacket.Linear.Paint, BMSZ.Theory.TypeAPacket.Linear.Family, BMSZ.Theory.TypeAPacket.Linear.Family.Packet, BMSZ.Theory.TypeAPacket.Linear.Family.paper}
+  \leanok
+  \uses{def:ap_scope,def:arp_frame,def:arp_reading}
+  Fix a linear problem of Counting, Theorem 2.12. Take actions of
+  its real or quaternionic general linear group, the geometric
+  input, and a wall evaluation indexed by classes at the point.
+\end{definition}
+
+\begin{proposition}[The linear rows of Table 2.1]
+  \label{prop:arp_linear}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Family.member, BMSZ.Theory.TypeAPacket.Linear.Family.classes, BMSZ.Theory.TypeAPacket.Linear.Family.family, BMSZ.Theory.TypeAPacket.Linear.Family.acts, BMSZ.Theory.TypeAPacket.Linear.Family.count}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Family.table, BMSZ.Theory.TypeAPacket.Linear.Family.classification, BMSZ.Theory.TypeAPacket.Linear.Family.count_and_form}
+  \leanok
+  \uses{def:arp_linear,prop:arp_reading,thm:ap_linear,thm:main_table21}
+  The number of classes satisfying (2.2) equals the number of
+  paintings. If the representations obtained by the wall
+  comparison have the registered normalized character models,
+  these give the corresponding linear row of Table 2.1. There is
+  a bijection from paintings to the classes of (2.2) with the
+  prescribed models, and all the representatives are unitarizable.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The kernel condition is automatic. Use
+  Proposition~\ref{prop:arp_reading} for the class bijection.
+  The counting theorem gives the cardinality and its
+  parameterization. The action of each class is unchanged by the
+  change of index, so the normalized models and the positive forms
+  of Theorem~\ref{thm:main_table21} apply.
+\end{proof}
+
+\begin{definition}[Basic segments before classification]
+  \label{def:arp_segments}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Segments}
+  \leanok
+  \uses{def:arp_linear,prop:arp_atlas,def:glu_model}
+  For every painting $p$ take the normalized smooth induced
+  representation $Z_p$ with the indicated character. Assume the
+  ambient representative and differentiation inputs of
+  Proposition~\ref{prop:arp_atlas}. Require $Z_p$ to be
+  irreducible Casselman--Wallach with the specified central
+  character and associated variety bound, and require
+  $Z_p\simeq Z_q$ to imply $p=q$. These are inputs about the
+  constructed representations, prior to proving exhaustivity.
+\end{definition}
+
+\begin{theorem}[Exhaustivity and unitarity from the basic segments]
+  \label{thm:arp_segments}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Segments.special, BMSZ.Theory.TypeAPacket.Linear.Segments.exists_match, BMSZ.Theory.TypeAPacket.Linear.Segments.label, BMSZ.Theory.TypeAPacket.Linear.Segments.comparison}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Segments.injective, BMSZ.Theory.TypeAPacket.Linear.Segments.parameters, BMSZ.Theory.TypeAPacket.Linear.Segments.model, BMSZ.Theory.TypeAPacket.Linear.Segments.class_form, BMSZ.Theory.TypeAPacket.Linear.Segments.form}
+  \leanok
+  \uses{def:arp_segments,lem:arp_point,prop:arp_atlas,lem:arp_transport,prop:arp_reading,thm:ap_linear,lem:glu_character}
+  Assume the basic segment inputs, the counting model witness and
+  the Cartan data. The map $p\mapsto [Z_p]$ is bijective onto the
+  classes defined by (2.2). Each representative has the indicated
+  normalized section model. Every irreducible Casselman--Wallach
+  action annihilated by $I_{\check{\mathcal O}}$ on smooth vectors
+  carries a continuous invariant positive definite Hermitian form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:arp_point}, each $Z_p$ belongs to (2.2).
+  Choose its representative as in Proposition~\ref{prop:arp_atlas}.
+  Equality of two chosen labels gives an isomorphism by composing
+  one comparison with the inverse of the other. Separation of the
+  segments proves injectivity. The count from the model witness
+  and Cartan data agrees with the cardinality of the subtype by
+  Proposition~\ref{prop:arp_reading}. Finiteness gives
+  surjectivity. Pull back the section model for each label by
+  Lemma~\ref{lem:arp_transport}. The character has absolute value
+  one, so normalized induction gives the form. Apply
+  Proposition~\ref{prop:arp_atlas} once more to the given action.
+\end{proof}
+
+This last proof uses no compatibility hypothesis between a
+preassigned map on paintings and a choice of smooth representatives.
+Its external inputs include the geometric criterion, both wall
+evaluations, the ambient Casselman--Wallach theory, and
+irreducibility, separation, central character and support for the
+basic segments.
