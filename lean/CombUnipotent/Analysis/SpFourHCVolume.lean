@@ -1,0 +1,105 @@
+import CombUnipotent.Analysis.SpFourHCUpper
+
+/-! # A uniform lower bound for the volume of the thin tube -/
+
+noncomputable section
+namespace BMSZ.Analysis.Principal.Model.SpFour.Tube
+open Real Set MeasureTheory
+open QMat (H pack)
+open scoped ENNReal
+
+open QFour.Tube (band disc band_pos disc_pos band_open disc_open shiftRow shift_cross
+  prod_norm cube split shift_integral iterate)
+
+theorem radius {ε : ℝ} (hε : ε ≤ 1/16) {v : H} (hv : v ∈ slab ε)
+    (h : (split v).2 ∈ cube (1/16)) : ‖v‖ ≤ 1/8 := by
+  refine QFour.Tube.radius le_rfl ((QFour.Tube.slab_iff _ _).mpr h) ?_
+  have hs : v 0 ∈ Icc (-ε) ε := (slab_iff _ _).mp hv
+  exact ⟨(neg_le_neg hε).trans hs.1,hs.2.trans hε⟩
+
+theorem included {ε : ℝ} (hε : ε ≤ 1/16) {a b c d : H} (ha : a ∈ band)
+    (hc : c ∈ disc) (hd : d ∈ disc)
+    (hv : shiftRow a c d b ∈ slab ε)
+    (h : (split (shiftRow a c d b)).2 ∈ cube (1/16)) :
+    ((a,b),(c,d)) ∈ tube ε := by
+  have ha₁ : 1/2 < ‖a‖ := ha.1
+  have ha₂ : ‖a‖ < 2/3 := ha.2
+  have hc' : ‖c‖ < 1/8 := hc
+  have hd' : ‖d‖ < 1/8 := hd
+  have hp : ‖c‖*‖d‖ ≤ (1/8:ℝ)*(1/8) :=
+    mul_le_mul hc'.le hd'.le (norm_nonneg _) (by norm_num)
+  have hh : ‖QFour.Tube.prod a b‖ ≤ ‖shiftRow a c d b‖ + ‖QFour.Tube.prod c d‖ := by
+    simpa only [shiftRow,add_sub_cancel_right] using
+      norm_sub_le (shiftRow a c d b) (QFour.Tube.prod c d)
+  rw [prod_norm,prod_norm] at hh
+  have hb : ‖b‖ ≤ 1/2 := by nlinarith [radius hε hv h]
+  constructor
+  · rw [dot,QFour.energy]
+    change (‖a‖^2+‖b‖^2)+(‖c‖^2+‖d‖^2) ≤ 1
+    nlinarith [pow_le_pow_left₀ (norm_nonneg _) ha₂.le 2,
+      pow_le_pow_left₀ (norm_nonneg _) hb 2,pow_le_pow_left₀ (norm_nonneg _) hc'.le 2,
+      pow_le_pow_left₀ (norm_nonneg _) hd'.le 2]
+  · rwa [← shift_cross]
+
+theorem fibre_volume {ε : ℝ} (hε : ε ≤ 1/16) {a c d : H} (ha : a ∈ band)
+    (hc : c ∈ disc) (hd : d ∈ disc) :
+    (ENNReal.ofReal (1/8))^3 * ENNReal.ofReal (2*ε) ≤
+      ∫⁻ b, (tube ε).indicator (fun _ ↦ (1:ℝ≥0∞)) ((a,b),(c,d)) := by
+  have hn : a ≠ 0 := norm_ne_zero_iff.mp
+    (ne_of_gt ((show (0:ℝ) < 1/2 by norm_num).trans ha.1))
+  have hu : ENNReal.ofReal 1 ≤ ENNReal.ofReal (‖a‖^4)⁻¹ :=
+    ENNReal.ofReal_le_ofReal (one_le_inv₀ (by positivity) |>.mpr
+      (pow_le_one₀ (norm_nonneg _) (ha.2.le.trans (by norm_num))))
+  rw [ENNReal.ofReal_one] at hu
+  rw [← small_integral,← slice_integral ε _ small_meas]
+  apply le_trans (le_mul_of_one_le_left' hu)
+  rw [← shift_integral hn c d _ (slice_meas ε small_meas)]
+  refine lintegral_mono fun b ↦ ?_
+  by_cases h : shiftRow a c d b ∈ slab ε
+  · rw [slice,indicator_of_mem h,small]
+    by_cases he : (split (shiftRow a c d b)).2 ∈ cube (1/16)
+    · rw [indicator_of_mem he,indicator_of_mem (included hε ha hc hd h he)]
+    · rw [indicator_of_notMem he]
+      exact bot_le
+  · rw [slice,indicator_of_notMem h]
+    exact bot_le
+
+def base := volume band * volume disc * volume disc * (ENNReal.ofReal (1/8))^3
+
+theorem base_pos : 0 < base :=
+  by
+    rw [base]
+    exact pos_iff_ne_zero.mpr (mul_ne_zero (mul_ne_zero (mul_ne_zero band_pos.ne'
+      disc_pos.ne') disc_pos.ne') (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (by norm_num)).ne'))
+
+theorem base_finite : base ≠ ∞ := by
+  have hb := measure_mono (μ := (volume : Measure H))
+    (show band ⊆ Metric.closedBall 0 1 from fun x hx ↦ by
+      rw [Metric.mem_closedBall,dist_zero_right]; exact hx.2.le.trans (by norm_num))
+  have hd := measure_mono (μ := (volume : Measure H))
+    (show disc ⊆ Metric.closedBall 0 1 from fun x hx ↦ by
+      rw [Metric.mem_closedBall,dist_zero_right]; exact (show ‖x‖ < 1/8 from hx).le.trans (by norm_num))
+  have hc : volume (Metric.closedBall (0:H) 1) < ∞ := (isCompact_closedBall _ _).measure_lt_top
+  exact ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top (hb.trans_lt hc).ne
+    (hd.trans_lt hc).ne) (hd.trans_lt hc).ne) (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
+
+theorem tube_volume_lower {ε : ℝ} (hε : ε ≤ 1/16) :
+    base * ENNReal.ofReal (2*ε) ≤ volume (tube ε) := by
+  let f := (tube ε).indicator (fun _ ↦ (1:ℝ≥0∞))
+  have he : volume (tube ε) = ∫⁻ x, f x := by
+    rw [show f = _ from rfl,lintegral_indicator (tube_compact ε).measurableSet,setLIntegral_const,
+      one_mul]
+  rw [he,iterate _ (measurable_const.indicator (tube_compact ε).measurableSet)]
+  let b := (ENNReal.ofReal (1/8))^3 * ENNReal.ofReal (2*ε)
+  have hi : base * ENNReal.ofReal (2*ε) = ∫⁻ _ in band, ∫⁻ _ in disc, ∫⁻ _ in disc, b := by
+    simp only [setLIntegral_const,b,base]
+    ac_rfl
+  rw [hi]
+  refine le_trans ?_ (setLIntegral_le_lintegral band _)
+  refine setLIntegral_mono' band_open.measurableSet fun a ha ↦ ?_
+  refine le_trans ?_ (setLIntegral_le_lintegral disc _)
+  refine setLIntegral_mono' disc_open.measurableSet fun c hc ↦ ?_
+  refine le_trans ?_ (setLIntegral_le_lintegral disc _)
+  exact setLIntegral_mono' disc_open.measurableSet fun d hd ↦ fibre_volume hε ha hc hd
+
+end BMSZ.Analysis.Principal.Model.SpFour.Tube
