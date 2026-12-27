@@ -1,0 +1,330 @@
+\chapter{Good parity on a fixed system of real groups}
+\label{chap:good_parameter}
+
+We specialize the construction of Chapters~\ref{chap:good_tower}
+and~\ref{chap:good_coinvariant} to the six rows
+$B,C,\widetilde C,D,C^*,D^*$ of JAMS Table~2.1.
+The input to the recursion is a dual partition $\lambda$, a row $s$
+and a signature $z=(p,q)$. We separate membership and unitarity of
+the output of (3.16) from the exhaustion of the packet.
+
+\section{The parameter and its central ideal}
+
+\begin{lemma}[Parameters of painted diagrams]
+  \label{lem:gp_parameter}
+  \lean{BMSZ.Theory.GoodParameter.retained, BMSZ.Theory.GoodParameter.no_exception, BMSZ.Theory.GoodParameter.targetOrbit, BMSZ.Theory.GoodParameter.paintedInput, BMSZ.Theory.GoodParameter.paintedForm, BMSZ.Theory.GoodParameter.Parameter, BMSZ.Theory.GoodParameter.parameter, BMSZ.Theory.GoodParameter.Parameter.ext, BMSZ.Theory.GoodParameter.Parameter.Valid, BMSZ.Theory.GoodParameter.Parameter.valid, BMSZ.Theory.GoodParameter.Parameter.dimension, BMSZ.Theory.GoodParameter.Parameter.rank}
+  \leanok
+  Each painting, including the end of a descent, determines a
+  good-parity parameter $(\lambda,s,z)$. Its target orbit is the
+  Barbasch--Vogan dual, computed by the column algorithm. The
+  defining space has complex dimension $p+q$ and the group
+  has complex rank $r$, where
+  \[
+     p+q=|\lambda|+\delta_s,\qquad
+     r=\left\lfloor (p+q)/2\right\rfloor,
+  \]
+  with $\delta_B=1$, $\delta_C=\delta_{C^*}=-1$ and
+  $\delta_{\widetilde C}=\delta_D=\delta_{D^*}=0$. All nonzero rows
+  survive the good-parity filter. Thus there is no nonempty
+  parameter with empty good part.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the ordinary cases use the dimension and signature formulas
+  for extended paintings. The two last signs of type $B$ have the
+  same target orbit. In the quaternionic cases the fixed-form
+  correspondence identifies the signature with that of the
+  signed diagram, whose size is the sum of the column lengths.
+  The parity of each row gives the filter assertion. Pairing the
+  neutral eigenvalues gives the indicated number of Cartan
+  coordinates.
+\end{proof}
+
+\begin{definition}[Data for a real form]
+  \label{def:gp_form}
+  \lean{BMSZ.Theory.GoodParameter.RealForm, BMSZ.Theory.GoodParameter.Catalog, BMSZ.Theory.GoodParameter.Catalog.realForm, BMSZ.Theory.GoodParameter.Catalog.size, BMSZ.Theory.GoodParameter.Catalog.dimension, BMSZ.Theory.GoodParameter.Catalog.rank, BMSZ.Theory.GoodParameter.Catalog.character, BMSZ.Theory.GoodParameter.Catalog.coordinate}
+  \leanok
+  \uses{lem:gp_parameter}
+  Choose once for each occurring $(s,z)$ a real classical group,
+  its cover and coordinates on the given group, the enveloping
+  algebra with its generating one-parameter subgroups, and the
+  adjoint action. Use the invariant center generators and the
+  extra generator $w$ of the full center. The Harish-Chandra
+  evaluation is given at tuples of the appropriate rank. On an
+  even orthogonal group of positive rank the square of the
+  coordinate of $w$ is the square of the product of the Cartan
+  coordinates. Elsewhere the extra coordinate is zero. Adjoint
+  action on $w$ is multiplication by the determinant. We
+  evaluate this data at the half-neutral element of $\lambda$.
+\end{definition}
+
+\begin{proposition}[A single maximal ideal]
+  \label{prop:gp_ideal}
+  \lean{BMSZ.Theory.GoodParameter.pfaffian_zero, BMSZ.Theory.GoodParameter.singular, BMSZ.Theory.GoodParameter.maximal, BMSZ.Theory.GoodParameter.selected, BMSZ.Theory.GoodParameter.chart, BMSZ.Theory.GoodParameter.symmetry, BMSZ.Theory.GoodParameter.action, BMSZ.Theory.GoodParameter.independent, BMSZ.Theory.GoodParameter.Catalog.stage, BMSZ.Theory.GoodParameter.Catalog.kind, BMSZ.Theory.GoodParameter.Catalog.signs, BMSZ.Theory.GoodParameter.Catalog.input, BMSZ.Theory.GoodParameter.Catalog.unique, BMSZ.Theory.GoodParameter.Catalog.injective, BMSZ.Theory.GoodParameter.Catalog.point, BMSZ.Theory.GoodParameter.Catalog.adjoint, BMSZ.Theory.GoodParameter.Catalog.chosen, BMSZ.Theory.GoodParameter.Catalog.chart, BMSZ.Theory.GoodParameter.Catalog.maximal}
+  \leanok
+  \uses{def:gp_form,lem:central_pfaffian,thm:central_core}
+  Write $\chi$ for the full central character just obtained.
+  For good parity, $\chi(w)=0$ and the maximal stable ideal of
+  JAMS p.~5 is the single Duflo ideal $I_\chi$. In particular
+  the ideal of the stage is determined by $(\lambda,s,z)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A nonzero Pfaffian coordinate would force a nonempty
+  even orthogonal partition with empty good part. This
+  contradicts Lemma~\ref{lem:gp_parameter}. The two full
+  characters therefore coincide, so their maximal ideals
+  have the same intersection. To make the comparison independent
+  of the presentation, take the subgroup of algebra
+  automorphisms fixing the invariant coordinates and sending
+  $w$ to $\pm w$. It contains the given sign exchange.
+  The maximal stable ideal theorem for this group and for
+  any admissible adjoint action gives the same intersection.
+\end{proof}
+
+\begin{lemma}[One chart for all paintings of a parameter]
+  \label{lem:gp_chart}
+  \lean{BMSZ.Theory.GoodParameter.Catalog.inGroup, BMSZ.Theory.GoodParameter.Catalog.move, BMSZ.Theory.GoodParameter.Catalog.coords, BMSZ.Theory.GoodParameter.Catalog.coords_at, BMSZ.Theory.GoodParameter.Catalog.charts, BMSZ.Theory.GoodParameter.Catalog.position, BMSZ.Theory.GoodParameter.Catalog.stages, BMSZ.Theory.GoodParameter.Catalog.painted, BMSZ.Theory.GoodParameter.Catalog.covers, BMSZ.Theory.GoodParameter.Catalog.cycles, BMSZ.Theory.GoodParameter.Catalog.Pairs, BMSZ.Theory.GoodParameter.Catalog.coordinates, BMSZ.Theory.GoodParameter.align, BMSZ.Theory.GoodParameter.RealForm.chart, BMSZ.Theory.GoodParameter.Catalog.marked, BMSZ.Theory.GoodParameter.Catalog.shownAt, BMSZ.Theory.GoodParameter.Catalog.group, BMSZ.Theory.GoodParameter.Catalog.sameGroup, BMSZ.Theory.GoodParameter.Catalog.every}
+  \leanok
+  \uses{prop:gp_ideal,lem:gp_parameter}
+  Fix the geometric cycle theory of the cover on the computed
+  target orbit. The charts are indexed by the parameters and are
+  independent of the predicted marked cycle. The group
+  coordinates depend only on $(s,z)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the partition, kind and signs back from a stage. These
+  three invariants determine the parameter. A painting sets the
+  marked cycle to its prediction. Erasing this prediction gives
+  precisely the original stage. Reinstating an arbitrary cycle
+  now accounts for every position in the charts. The
+  identifications of the groups are the original coordinates on
+  each real form after transport along the equalities of kinds
+  and signatures.
+\end{proof}
+
+\section{Characters and the initial representations}
+
+\begin{lemma}[Extension of a compact sign]
+  \label{lem:gp_extension}
+  \lean{BMSZ.Theory.GoodParameter.extend, BMSZ.Theory.GoodParameter.negative_mul, BMSZ.Theory.GoodParameter.grade, BMSZ.Theory.GoodParameter.continuous_grade, BMSZ.Theory.GoodParameter.negative_character}
+  \leanok
+  For a finite cover in the construction, every continuous
+  quadratic character of the maximal compact subgroup extends
+  to a continuous quadratic character of the group. On the
+  orthogonal rows this gives the character $1^{+,-}$ of
+  JAMS (3.16), with compact value $1\boxtimes\det$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the compact character by the continuous polar section,
+  making it constant along the lifted positive axes. Denote
+  this function by $f$. It takes values in $\{1,-1\}$. For two
+  elements choose paths $a u(t)$ and $b v(t)$ from their
+  compact factors to the given elements. The continuous
+  function $f(a u(t)b v(t))$ takes only the two sign values.
+  It is therefore constant, so its value at $1$ is
+  $f(ab)=f(a)f(b)$. This proves multiplicativity. Uniqueness
+  follows because an element is a compact factor times a square.
+
+  With $P_\pm=(1\pm S)/2$ the grading projections, set
+  $N(g)=P_++gP_-$. If $h$ is compact, then $h$ preserves
+  both grades, and $N(gh)=N(g)N(h)$. The determinant of $N$
+  is continuous by its matrix entries. On the compact subgroup
+  it is the determinant of the negative block, whose square
+  is one since the orthogonal form restricts nondegenerately
+  to that block. Apply the preceding extension argument.
+\end{proof}
+
+\begin{proposition}[Smooth actions and the two twists]
+  \label{prop:gp_smooth}
+  \lean{BMSZ.Theory.GoodParameter.RealForm.Smoothness, BMSZ.Theory.GoodParameter.Catalog.Categories, BMSZ.Theory.GoodParameter.Catalog.regular, BMSZ.Theory.GoodParameter.Catalog.category, BMSZ.Theory.GoodParameter.no_twist, BMSZ.Theory.GoodParameter.value, BMSZ.Theory.GoodParameter.localSign, BMSZ.Theory.GoodParameter.Catalog.signAt, BMSZ.Theory.GoodParameter.Catalog.component, BMSZ.Theory.GoodParameter.Catalog.compactValues, BMSZ.Theory.GoodParameter.Catalog.components}
+  \leanok
+  \uses{lem:gp_chart,lem:gp_extension,prop:gt_smooth}
+  Suppose the chosen smooth categories consist of complete
+  metrizable locally convex representations with continuous
+  orbit maps and compatible differentiated actions. Suppose
+  they contain the unitary lines and are closed under quadratic
+  unitary twists. The chart presentations and both twists of
+  (3.16) can be chosen simultaneously.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pull the group action back along the fixed coordinates. The
+  identity map on the representation space supplies its
+  presentation. Use the ordinary determinant before a lift
+  and Lemma~\ref{lem:gp_extension} for the negative character
+  after a lift whenever the corresponding painting bit is set.
+  For any occurring signature choose one parameter to define
+  these two characters. The compact values agree for every
+  parameter of that signature by Lemma~\ref{lem:gp_chart}.
+  Outside the range of the charts use the identity twist.
+\end{proof}
+
+\begin{lemma}[Rank zero and the initial lines]
+  \label{lem:gp_zero}
+  \lean{BMSZ.Theory.GoodParameter.kernel, BMSZ.Theory.GoodParameter.matrix, BMSZ.Theory.GoodParameter.compact, BMSZ.Theory.GoodParameter.finite, BMSZ.Theory.GoodParameter.square, BMSZ.Theory.GoodParameter.genuine, BMSZ.Theory.GoodParameter.sign, BMSZ.Theory.GoodParameter.line, BMSZ.Theory.GoodParameter.initial, BMSZ.Theory.GoodParameter.Catalog.seed, BMSZ.Theory.GoodParameter.Catalog.Constants, BMSZ.Theory.GoodParameter.Catalog.rank_zero, BMSZ.Theory.GoodParameter.Catalog.scalar, BMSZ.Theory.GoodParameter.Zero, BMSZ.Theory.GoodParameter.vacant, BMSZ.Theory.GoodParameter.Catalog.zeroSpace, BMSZ.Theory.GoodParameter.Catalog.pairs}
+  \leanok
+  \uses{prop:gp_smooth,lem:gp_parameter}
+  At the empty partition the initial lines are the determinant
+  for $\mathrm O(0,1)$, the genuine sign for
+  $\widetilde{\mathrm{Sp}}_0(\mathbb R)$ and the trivial line
+  otherwise. If the invariant coordinates contain the constants,
+  their action in rank zero is forced. For a pair of zero spaces
+  the remaining condition on the chosen oscillator space is a
+  topological linear isomorphism with $\mathbb C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A zero-dimensional defining space has trivial matrix group.
+  The whole cover is compact and finite. In the metaplectic
+  case the square of the standard compact line is one, and
+  genuineness forces the nontrivial deck value $-1$. Present
+  each prescribed character in the smooth category. In rank
+  zero, the only Cartan tuple is empty. Comparing an invariant
+  generator with the constant having its value there proves
+  equality by separation of coordinates. Finally a signature
+  with total dimension zero is $(0,0)$. For the dual pair
+  condition one may check all pairs of valid signatures, since
+  both a painting and its tail give valid forms.
+\end{proof}
+
+\section{Reading the invariant center on actual actions}
+
+\begin{lemma}[Eliminating the nilpotent Pfaffian]
+  \label{lem:gp_pfaffian}
+  \lean{BMSZ.Theory.GoodParameter.closed_kernel, BMSZ.Theory.GoodParameter.square_zero, BMSZ.Theory.GoodParameter.equations, BMSZ.Theory.GoodParameter.fixed_of_full, BMSZ.Theory.GoodParameter.pfaffian_squared, BMSZ.Theory.GoodParameter.full_of_pfaffian, BMSZ.Theory.GoodParameter.kills_pfaffian, BMSZ.Theory.GoodParameter.central}
+  \leanok
+  \uses{prop:gp_ideal}
+  For a smooth irreducible representative of the given group
+  the invariant infinitesimal character condition is equivalent
+  to the full central condition at $\chi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The full condition implies the equations on the invariant
+  generators. Conversely those equations imply
+  $d(w)^2=0$ since $w^2$ is invariant and $\chi(w)=0$.
+  The kernel of $d(w)$ is closed. Indeed, it is the intersection
+  of the kernels of the continuous functions
+  $v\mapsto L(d(w)v)$ for continuous linear functionals $L$.
+  It is invariant since the adjoint action on $w$ is by the
+  nonzero determinant. Irreducibility makes this kernel either
+  zero or the whole space. In the first case the image of
+  $d(w)$ lies in the zero kernel, so in both cases $d(w)=0$.
+  The invariant generators and $w$ generate the full center.
+\end{proof}
+
+\begin{proposition}[The characterization following JAMS (2.2)]
+  \label{prop:gp_actual}
+  \lean{BMSZ.Theory.GoodParameter.Catalog.ideal, BMSZ.Theory.GoodParameter.Catalog.indices, BMSZ.Theory.GoodParameter.Catalog.representatives, BMSZ.Theory.GoodParameter.Catalog.equivalence, BMSZ.Theory.GoodParameter.Catalog.compare, BMSZ.Theory.GoodParameter.Catalog.Geometry, BMSZ.Theory.GoodParameter.Catalog.AtPoint, BMSZ.Theory.GoodParameter.Catalog.Point, BMSZ.Theory.GoodParameter.Catalog.identifies, BMSZ.Theory.GoodParameter.Catalog.pointClasses, BMSZ.Theory.GoodParameter.Catalog.unchanged, BMSZ.Theory.GoodParameter.Catalog.Invariant, BMSZ.Theory.GoodParameter.Catalog.invariant_iff, BMSZ.Theory.GoodParameter.Catalog.representative, BMSZ.Theory.GoodParameter.sameIdeal, BMSZ.Theory.GoodParameter.samePoint, BMSZ.Theory.GoodParameter.Catalog.test, BMSZ.Theory.GoodParameter.Catalog.special_iff}
+  \leanok
+  \uses{lem:gp_pfaffian,prop:gp_smooth,prop:paper_chart}
+  Let $B(I)$ denote the associated-variety cutoff on two-sided
+  ideals for the closure of the complex dual orbit. Assume the
+  geometric criterion that on genuine irreducible representatives
+  of full character $\chi$ the annihilator is maximal if and
+  only if it satisfies $B$. Then an arbitrary genuine irreducible
+  smooth action $X$ with compatible differential $d$ satisfies
+  (2.2) if and only if it has the prescribed invariant central
+  character and $B(\ker d)$ holds.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For a representative, the nonzero space has proper annihilator.
+  Containment of the maximal ideal $I_\chi$ is thus equality.
+  By Duflo this is equivalent to full central character and
+  maximality. Use the geometric criterion and
+  Lemma~\ref{lem:gp_pfaffian}. The equivalence of the two
+  subtypes preserves the underlying representative. For an
+  arbitrary action take a continuous equivariant isomorphism to
+  a representative. Differentiating along the specified paths
+  intertwines the two actions of the enveloping algebra. Their
+  kernels agree by injectivity and surjectivity of the
+  isomorphism, so the invariant equations and the cutoff agree
+  as well. Passing to isomorphism classes uses completeness and
+  separation of the representatives.
+\end{proof}
+
+\section{Construction and exhaustion}
+
+\begin{definition}[Geometric data remaining at the rows]
+  \label{def:gp_input}
+  \lean{BMSZ.Theory.GoodParameter.Catalog.Origin, BMSZ.Theory.GoodParameter.Catalog.Local, BMSZ.Theory.GoodParameter.Catalog.Local.scope, BMSZ.Theory.GoodParameter.Catalog.Local.families, BMSZ.Theory.GoodParameter.Catalog.scopeData, BMSZ.Theory.GoodParameter.Catalog.registered, BMSZ.Theory.GoodParameter.Catalog.Special, BMSZ.Theory.GoodParameter.Catalog.Local.model, BMSZ.Theory.GoodParameter.Catalog.Realized, BMSZ.Theory.GoodParameter.Catalog.Realized.label}
+  \leanok
+  \uses{lem:gp_zero,prop:gc_verified,prop:gt_summands}
+  Fix the admissible pairs and registered smooth categories of
+  Chapter~\ref{chap:good_coinvariant}. In addition to the group,
+  center and smooth input above, the row construction takes the
+  following geometric data.
+  \begin{enumerate}
+    \item Register the cycle theory at each unmarked stage and
+      the orbit tests at the small stages. Supply the reading
+      of the initial lines at the origin.
+    \item At a nonempty stage of dimension at most one, give a
+      normalized oscillator step and its compatible differential.
+    \item At the larger stages, take the doubled families of
+      Proposition~\ref{prop:gt_summands}, including their tests,
+      readings, differentiated actions, principal-series data
+      and the comparison with the chosen oscillator.
+  \end{enumerate}
+  The scope adds the verified tower and restricts the analytic
+  rows to the chosen oscillator. It preserves the registration
+  of the enveloping algebra. The predicate on actions is the
+  genuine irreducible Casselman--Wallach condition together
+  with annihilation by the ideal of Proposition~\ref{prop:gp_ideal}.
+\end{definition}
+
+\begin{lemma}[Counting at the translation wall]
+  \label{lem:gp_wall}
+  \lean{BMSZ.Theory.GoodParameter.Evaluation, BMSZ.Theory.GoodParameter.Evaluation.packet, BMSZ.Theory.GoodParameter.Evaluation.connected, BMSZ.Theory.GoodParameter.Restriction, BMSZ.Theory.GoodParameter.Restriction.model, BMSZ.Theory.GoodParameter.Problems, BMSZ.Theory.GoodParameter.Problems.full, BMSZ.Theory.GoodParameter.Catalog.Wall, BMSZ.Theory.GoodParameter.Catalog.Wall.full, BMSZ.Theory.GoodParameter.Catalog.wall}
+  \leanok
+  \uses{prop:gp_actual}
+  Register the coherent continuation and translation data using
+  coordinates indexed by the actual representatives passing
+  the infinitesimal character and associated-variety tests.
+  In the index-two case register these data on the special
+  orthogonal subgroup and register Clifford restriction,
+  the determinant twist and odd conjugation on the indicated
+  sets. These inputs suffice for the full-packet comparison.
+  The wall can be specified with either central character test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:gp_actual} to identify the indices
+  with the chart classes, without changing the underlying
+  labels. Use this identification directly in the connected
+  case. In the index-two case apply it to the full set of the
+  restriction problem and use the subgroup evaluation for its
+  other set. Freeness of the determinant is never assumed.
+  The evaluation on the actual indices and the corresponding
+  registrations remain classical data.
+\end{proof}
+
+\begin{theorem}[JAMS Theorems 3.16 and 2.1 in good parity]
+  \label{thm:gp_realized}
+  \lean{BMSZ.Theory.GoodParameter.Catalog.Realized.member, BMSZ.Theory.GoodParameter.Catalog.Local.row, BMSZ.Theory.GoodParameter.Catalog.Local.conclusions, BMSZ.Theory.GoodParameter.Catalog.Local.theorem_2_1, BMSZ.Theory.GoodParameter.Catalog.Local.label, BMSZ.Theory.GoodParameter.Catalog.Local.classification, BMSZ.Theory.GoodParameter.Catalog.Local.evaluated, BMSZ.Theory.GoodParameter.Catalog.Local.labelled, BMSZ.Theory.GoodParameter.Catalog.Realized.row, BMSZ.Theory.GoodParameter.Catalog.Realized.classification}
+  \leanok
+  \uses{def:gp_input,lem:gp_wall,thm:gc_classes,thm:paper_2_1}
+  With the data of Definition~\ref{def:gp_input}, every computed
+  label gives an irreducible unitarizable action satisfying
+  (2.2), with its predicted associated cycle. With the further
+  wall input of Lemma~\ref{lem:gp_wall}, the label map is a
+  bijection onto the isomorphism classes of (2.2). Their number
+  is the computed count. Each actual action in this set has a
+  continuous invariant positive definite Hermitian form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The lifted labels use the actual Hausdorff coinvariants and
+  the two characters of Proposition~\ref{prop:gp_smooth}.
+  Apply the construction to each label, then use the single
+  maximal ideal of Proposition~\ref{prop:gp_ideal}. This first
+  step is independent of the counting comparison. Next apply
+  Lemma~\ref{lem:gp_wall} and the exhaustion theorem to obtain
+  the bijection with its prescribed label values. The bad
+  part is empty. Thus the pure alternative gives the required
+  row in Theorem~\ref{thm:paper_2_1}, which yields unitarity
+  on every realization.
+\end{proof}

@@ -1,0 +1,128 @@
+\chapter{Strict exactness in Theorem 7.12(d)}
+\label{chap:family_globalization}
+
+Theorem~\ref{thm:family_completion_actual} uses the closed image
+for the cycle comparison. Here we obtain the strict sequence with
+the original first term under a classical globalization input.
+The argument applies to the principal series comparison before
+the induction on orbit data.
+
+\begin{definition}[The extension input]
+  \label{def:family_globalization}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.Full, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.OnLayers, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.Extends}
+  \leanok
+  For a smooth representation $V$ write $V_K$ for its
+  $K$-finite module. Fix paths and coefficients giving the
+  noncompact Lie directions. For representations $V,W$, use
+  the following part of the Casselman--Wallach equivalence.
+  Every complex linear map $V_K\to W_K$ commuting with $K$ and
+  those infinitesimal actions extends to a continuous linear map
+  $V\to W$. Apply this input with $V$ a closed invariant subspace
+  of the target and $W$ a Hausdorff quotient of the source.
+\end{definition}
+
+The extension theorem remains a classical input.
+In the classical groups one uses paths for the noncompact
+directions together with the compact action. The two sets of
+directions span the complexified Lie algebra by the Cartan
+decomposition. The section spaces, smooth lifts and their
+subquotients are taken in the Casselman--Wallach category when
+invoking this theorem.
+
+\begin{lemma}[The inverse on compact finite vectors]
+  \label{lem:family_globalization_inverse}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.relations, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.finite_equiv, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.onto}
+  \leanok
+  \uses{def:family_globalization}
+  Let $p:W\to V$ be a continuous injective intertwiner.
+  Assume $V$ is Hausdorff with separating dual, $V_K$ is dense,
+  and $V_K\subset p(W)$. Assume the two differentials and the
+  extension input for $V,W$. Then $p$ is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse image of a compact finite vector is compact
+  finite by injectivity on its orbit span. Thus the restriction
+  gives $W_K\simeq V_K$. Its inverse commutes with the compact
+  action. Differentiating the intertwining identity for $p$
+  after applying a continuous functional gives
+  \[
+    p\,d\pi_W(Z)x=d\pi_V(Z)\,p x.
+  \]
+  This identity holds along each chosen path and hence for every
+  prescribed linear combination. By injectivity it gives the
+  corresponding identity for the algebraic inverse.
+  In the good filtration model, each compact action preserves
+  $F_n$ and each infinitesimal action takes $F_n$ into $F_{n+1}$,
+  so these identities act on the entire compact finite module.
+  Extend the inverse continuously to $q:V\to W$. The equality
+  $pq=1$ on $V_K$ extends to $V$ by density.
+\end{proof}
+
+\begin{proposition}[Closedness of the intertwining maps]
+  \label{prop:family_globalization_closed}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.quotient, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.stable, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.reduced, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.reduced_injective, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.reduced_equivariant}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.closed_of_finite, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.frechet_closed, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.closed}
+  \lean{BMSZ.Analysis.StarExact.Decay.finite_dense}
+  \leanok
+  \uses{lem:family_globalization_inverse,lem:tests_closed}
+  Let $f:X\to Y$ intertwine two smooth Fréchet spaces.
+  Assume compact continuity on $X$, compact averaging and the
+  admissible paired action on $Y$, the path differentials and
+  the extension input of Definition~\ref{def:family_globalization}.
+  Then $f(X)$ is closed. On the actual weak cycle domain the
+  filtrations supply both differentials and the analytic
+  conditions for compact averaging.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Put $N=\ker f$ and $S=\overline{f(X)}$. These are closed
+  invariant subspaces. The map
+  \[
+      X/N\longrightarrow S,\qquad x+N\longmapsto f(x)
+  \]
+  is a continuous injective intertwiner. The differential on
+  $X$ descends and that on $Y$ restricts to $S$.
+  Compact reproduction as in Lemma~\ref{lem:tests_closed}
+  places every $K$-finite vector of $S$ in $f(X)$.
+  These vectors are dense since finite compact convolutions
+  separate the quotient by their closed span. Apply
+  Lemma~\ref{lem:family_globalization_inverse} with
+  $V=S$ and $W=X/N$.
+\end{proof}
+
+\begin{theorem}[The original first term of the sequence]
+  \label{thm:family_globalization_strict}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Globalization.sumAction}
+  \lean{BMSZ.Analysis.Symplectic.Two.theorem_7_12_d_of_full, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.strict_test}
+  \leanok
+  \uses{prop:family_globalization_closed,thm:tests_third,thm:tests_full,thm:family_lower}
+  Use the Rallis exact sequence of Lemma~7.9(d), the integral
+  presentations of its first two terms after the star operation,
+  and the oscillator splitting for each residual signature.
+  Let $X$ be the sum of the iterated integral lifts and $Y$
+  the induced representation of Theorem~7.12(d). Under the
+  compact and extension hypotheses of
+  Proposition~\ref{prop:family_globalization_closed}, there is
+  a strict exact sequence
+  \[
+      0\longrightarrow X\longrightarrow Y\longrightarrow J
+        \longrightarrow 0
+  \]
+  and a continuous equivariant open surjection onto $J$ from
+  the sum of the iterated full lifts at dimension $k-2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Form the finite sum action and its differential componentwise.
+  The first arrow is injective by the integral comparison.
+  Proposition~\ref{prop:family_globalization_closed} gives
+  closed range. Apply Theorem~\ref{thm:tests_third} to obtain
+  the exact sequence with its quotient topology. Theorem~\ref{thm:tests_full}
+  identifies the source of the final surjection.
+  In the application to the real forms, the upper and induced
+  weak classes furnish the required filtrations. The same strict
+  exponent bound gives the smaller oscillator splittings,
+  and openness of the original residual projection follows
+  from the Fréchet open mapping theorem.
+\end{proof}

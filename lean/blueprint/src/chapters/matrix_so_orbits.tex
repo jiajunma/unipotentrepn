@@ -1,0 +1,93 @@
+\chapter{Conjugacy of the Cartan centralizers under the special group}
+\label{chap:matrix_so_orbits}
+
+Use the notation of Definition~\ref{def:matrix_cartan_algebra}.
+Write $\widetilde G=\operatorname O(V)$ for the full real group
+and $G=\operatorname{SO}(V)$ for its determinant-one subgroup.
+We first classify the subgroups alone, without the parameters.
+
+\begin{lemma}[The orthogonal transporter]
+  \label{lem:matrix_position}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Sends, BMSZ.Counting.RealMatrix.Regular.Orth, BMSZ.Counting.RealMatrix.Regular.Special, BMSZ.Counting.RealMatrix.Regular.Reversing, BMSZ.Counting.RealMatrix.Regular.Sends.refl, BMSZ.Counting.RealMatrix.Regular.Sends.symm, BMSZ.Counting.RealMatrix.Regular.Sends.trans, BMSZ.Counting.RealMatrix.Regular.trans_det, BMSZ.Counting.RealMatrix.Regular.symm_det}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Position, BMSZ.Counting.RealMatrix.Regular.position_iff, BMSZ.Counting.RealMatrix.Regular.Position.through, BMSZ.Counting.RealMatrix.Regular.Position.through_map, BMSZ.Counting.RealMatrix.Regular.Position.moves, BMSZ.Counting.RealMatrix.Regular.Position.sends, BMSZ.Counting.RealMatrix.Regular.Position.compare}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Position.carrier, BMSZ.Counting.RealMatrix.Regular.Position.carries, BMSZ.Counting.RealMatrix.Regular.TypeD.orth, BMSZ.Counting.RealMatrix.Regular.TypeB.orth}
+  \leanok
+  \uses{cor:matrix_distinct,thm:matrix_all_cartans}
+  Two Cartan centralizers are $\widetilde G$-conjugate if and only
+  if they have the same standard shape.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $P,Q$ carry $H,K$ respectively to their standard tori.
+  If $f\in\widetilde G$ carries $H$ onto $K$ then $QfP^{-1}$
+  intertwines the two diagonal families in both directions
+  and preserves $B,J$. Corollary~\ref{cor:matrix_distinct} gives
+  equality of shapes. Conversely for equal shapes $Q^{-1}P$
+  is an isomorphism of classical spaces carrying $H$ onto $K$.
+\end{proof}
+
+\begin{lemma}[The determinant on the normalizer]
+  \label{lem:matrix_reversing}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.sign_blocks, BMSZ.Counting.RealMatrix.TypeDModel.sign_negative, BMSZ.Counting.RealMatrix.TypeDModel.negative_matrix, BMSZ.Counting.RealMatrix.TypeDModel.linear_orthogonal, BMSZ.Counting.RealMatrix.TypeDModel.linear_exists, BMSZ.Counting.RealMatrix.TypeDModel.linear_normalizer, BMSZ.Counting.RealMatrix.TypeDModel.negative_linear}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Position.normalizer, BMSZ.Counting.RealMatrix.Regular.Position.reversing, BMSZ.Counting.RealMatrix.Regular.TypeD.reversing, BMSZ.Counting.RealMatrix.Regular.negating}
+  \leanok
+  \uses{lem:real_even_normalizer,lem:matrix_position}
+  In type B the normalizer of every $H$ in $\widetilde G$
+  contains an element of determinant $-1$. In type D, with
+  $t$ complex pairs, $s,r$ compact axes and $a$ real split
+  axes, this holds exactly when $s+r+a>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In odd dimension take $-1_V$. In even dimension conjugate
+  by a presentation $P$. By Lemma~\ref{lem:real_even_normalizer}
+  the determinant of a normalizing matrix is the product of
+  the signed permutation parities on the two compact blocks
+  and the split block. The complex pairs have even parity.
+  A single sign change in a nonempty remaining block realizes
+  determinant $-1$. If all three are empty the determinant is $1$.
+  The passage from matrices to real linear automorphisms uses
+  the two form-preservation identities and invertibility,
+  allowing either determinant.
+\end{proof}
+
+\begin{theorem}[The two orientations of a pure complex Cartan]
+  \label{thm:matrix_so_orbits}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Special.orth, BMSZ.Counting.RealMatrix.Regular.Special.refl, BMSZ.Counting.RealMatrix.Regular.Special.symm, BMSZ.Counting.RealMatrix.Regular.Special.trans, BMSZ.Counting.RealMatrix.Regular.Sends.det_cases, BMSZ.Counting.RealMatrix.Regular.Sends.symm_det_eq, BMSZ.Counting.RealMatrix.Regular.Sends.special, BMSZ.Counting.RealMatrix.Regular.Orth.special, BMSZ.Counting.RealMatrix.Regular.Sends.two}
+  \lean{BMSZ.Counting.RealMatrix.Regular.moved, BMSZ.Counting.RealMatrix.Regular.to_moved, BMSZ.Counting.RealMatrix.Regular.compactIso, BMSZ.Counting.RealMatrix.Regular.Position.move, BMSZ.Counting.RealMatrix.Regular.TypeD.move, BMSZ.Counting.RealMatrix.Regular.zero_special}
+  \lean{BMSZ.Counting.RealMatrix.Regular.TypeB.special, BMSZ.Counting.RealMatrix.Regular.TypeD.single, BMSZ.Counting.RealMatrix.Regular.TypeD.test, BMSZ.Counting.RealMatrix.Regular.TypeD.two, BMSZ.Counting.RealMatrix.Regular.Splits, BMSZ.Counting.RealMatrix.Regular.split_iff, BMSZ.Counting.RealMatrix.Regular.split_signature}
+  \leanok
+  \uses{lem:matrix_position,lem:matrix_reversing,lem:real_orthogonal_reflection}
+  In type B there is a single $G$-class for each shape.
+  In type D a shape gives two $G$-classes precisely when
+  \[
+    t>0,\qquad s=r=a=0.
+  \]
+  Then $p=q=2t$. Every other shape gives a single class,
+  including in dimension zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $f\in\widetilde G$ carry $H$ to $K$. All real
+  isometries have determinant $\pm1$. If $\det f=-1$,
+  a determinant-one transporter exists exactly when one can
+  multiply $f$ on the right by a determinant-minus-one element
+  normalizing $H$. Apply Lemma~\ref{lem:matrix_reversing}.
+  In the remaining nonzero case choose a compact real
+  reflection $c$ using Lemma~\ref{lem:real_orthogonal_reflection}.
+  Then $cHc^{-1}$ is still a Cartan centralizer of the same
+  shape since $c$ commutes with $L$. It cannot be
+  $G$-conjugate to $H$. Every other centralizer of that
+  shape has a transporter from $H$ by
+  Lemma~\ref{lem:matrix_position}. The determinant of the
+  transporter decides which of the two $G$-classes occurs.
+  When $V=0$ every transporter has determinant $1$.
+\end{proof}
+
+\begin{remark}
+  The test $s+r+a>0$ concerns the entire normalizer of the
+  Cartan. A character family can have a smaller stabilizer.
+  In particular the test for the enlarged stabilizer of a
+  parameter in the restriction computation can differ from
+  the test for the underlying subgroup.
+\end{remark}

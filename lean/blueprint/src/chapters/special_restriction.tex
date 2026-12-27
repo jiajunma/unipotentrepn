@@ -1,0 +1,154 @@
+\chapter{Restriction of normalized induction to the special orthogonal group}
+\label{chap:special_restriction}
+
+Write $i:H\hookrightarrow G$ for the special subgroup and $Q$ for
+the parabolic in the full group. The distinction in the orthogonal
+argument of JAMS, Section 12, is whether $Q$ contains an element of
+negative determinant. This chapter treats the case when it does.
+
+\begin{lemma}[The open subgroup]
+  \label{lem:ss_directions}
+  \lean{BMSZ.Theory.SmoothInduction.Kernel, BMSZ.Theory.SmoothInduction.lines, BMSZ.Theory.SmoothInduction.Kernel.openMap, BMSZ.Theory.SmoothInduction.Kernel.directions, BMSZ.Theory.SmoothInduction.Kernel.covers, BMSZ.Theory.SmoothInduction.Kernel.covers_of_residual, BMSZ.Theory.SmoothInduction.residual_reflection, BMSZ.Theory.SmoothInduction.smaller_reflection}
+  \leanok
+  \uses{lem:real_orthogonal_reflection,lem:ps_det}
+  Let $i$ be a topological embedding onto the kernel of a continuous
+  quadratic character $\delta$ on $G$. It is open and induces a
+  bijection on real one-parameter subgroups. If $Q$ maps onto the
+  residual factor with the determinant of Lemma~\ref{lem:ps_det}
+  and the residual twist number is two, then $G=Qi(H)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The range is the complement of $\delta^{-1}(-1)$. For every
+  one-parameter subgroup $z$, $\delta(z(t))=\delta(z(t/2))^2=1$.
+  The unique lifts of its values form a continuous homomorphism
+  by the embedding property. In type B the residual space has
+  odd dimension, and in type D the twist number two requires a
+  nonempty residual diagram. Lift a reflection from this nonzero
+  space to the residual group, then lift it to $q\in Q$. Thus
+  $\delta(q)=-1$. For $g$ outside $i(H)$ use $q^{-1}g\in i(H)$.
+\end{proof}
+
+\begin{lemma}[Gluing on translates]
+  \label{lem:ss_smooth}
+  \lean{BMSZ.Theory.SmoothInduction.Directions, BMSZ.Theory.SmoothInduction.Covers, BMSZ.Theory.SmoothInduction.Directions.continuous, BMSZ.Theory.SmoothInduction.Directions.descend, BMSZ.Theory.SmoothInduction.Directions.smooth, BMSZ.Theory.SmoothInduction.order_pull, BMSZ.Theory.SmoothInduction.Smooth.pull}
+  \leanok
+  \uses{def:ps_full,lem:ss_directions}
+  Suppose $G=Qi(H)$ with $i$ as above. A function on $G$ is
+  smooth if its pullbacks to all $x\mapsto q i(x)$ are smooth.
+  Restriction to $H$ preserves smoothness.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test against a continuous linear functional. Each parametrization
+  is continuous and open, so continuity can be checked on the
+  pullbacks. Given a direction $z$ with lift $d$, the derivative
+  at $q i(x)$ is computed on $q i(xd(t))$. Its uniqueness makes
+  the local derivatives agree wherever two translates meet.
+  Induct on the order of differentiation for the resulting
+  scalar function. For restriction use the image of each direction.
+\end{proof}
+
+\begin{proposition}[Restriction is an isomorphism]
+  \label{prop:ss_iso}
+  \lean{BMSZ.Theory.SmoothInduction.weight, BMSZ.Theory.SmoothInduction.covariance, BMSZ.Theory.SmoothInduction.at_one, BMSZ.Theory.SmoothInduction.weight_one, BMSZ.Theory.SmoothInduction.weight_mul, BMSZ.Theory.SmoothInduction.weight_inverse, BMSZ.Theory.SmoothInduction.dense_product}
+  \lean{BMSZ.Theory.SmoothInduction.toQ, BMSZ.Theory.SmoothInduction.OnSubgroup, BMSZ.Theory.SmoothInduction.OnSubgroup.agree, BMSZ.Theory.SmoothInduction.OnSubgroup.extend, BMSZ.Theory.SmoothInduction.Fibre, BMSZ.Theory.SmoothInduction.Fibre.family, BMSZ.Theory.SmoothInduction.Fibre.restrict, BMSZ.Theory.SmoothInduction.Fibre.back, BMSZ.Theory.SmoothInduction.Fibre.equivalence, BMSZ.Theory.SmoothInduction.Intersection, BMSZ.Theory.SmoothInduction.Intersection.fibre, BMSZ.Theory.SmoothInduction.Intersection.equivalence}
+  \leanok
+  \uses{lem:ps_point,lem:ss_smooth}
+  Assume $G=Qi(H)$ and let $Y,Y'$ be full models for
+  $Q$ and $i^{-1}Q$ with dense evaluation at the identity
+  for $Y$. Let $E$ identify the inducing spaces topologically
+  and intertwine the normalized actions on $i^{-1}Q$. Then
+  \[
+     Y|_H \simeq Y',\qquad F\longmapsto E(F\circ i).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Covariance and evaluation at $1$ show $A(1)=1$ and
+  $A(qr)=A(q)A(r)$ on a dense subspace, hence everywhere.
+  This uses no choice of a splitting of a cover. The proposed
+  map satisfies Lemma~\ref{lem:ps_point} by
+  Lemma~\ref{lem:ss_smooth}. It commutes with right translation
+  and is injective by covariance. For $f$ in the smaller model put
+  \[
+      F(qi(x))=A(q)E^{-1}f(x).
+  \]
+  If $qi(x)=ri(y)$ then $b=xy^{-1}$ belongs to $i^{-1}Q$ and
+  $qi(b)=r$. Use $f(x)=A'(b)f(y)$ and the intertwining relation
+  for $E$ to obtain the same value. Multiplicativity gives
+  covariance. The displayed formula on every translate gives
+  smoothness by Lemma~\ref{lem:ss_smooth}. Fullness places $F$
+  in $Y$, proving surjectivity. Apply the open mapping theorem.
+  For tensor fibres one takes $E=1\otimes E_0$. Compatibility
+  follows on elementary tensors from equality of the moduli
+  and the two Levi projections on the intersection, then by
+  continuity. Prescribing elementary tensors at $1$ gives
+  the required density by linearity and completion.
+\end{proof}
+
+\begin{lemma}[A summand in a free determinant pair]
+  \label{lem:ss_partner}
+  \lean{BMSZ.Theory.Orthogonal.specialMap, BMSZ.Theory.Orthogonal.Piece.exact, BMSZ.Theory.Orthogonal.Piece.matchOfPartner}
+  \leanok
+  \uses{lem:orthogonal_average,def:orthogonal_piece}
+  Suppose an irreducible $X$ and its determinant twist have
+  distinct isomorphism classes. Any nonzero topological direct
+  summand of $X|_H$ is all of $X|_H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $P$ for the projection followed by inclusion and $c$
+  for the linear isomorphism to the twisted model. The operator
+  $cP$ is nonzero and intertwines $H$. Its even average vanishes
+  by separation of the two full classes, so it intertwines the
+  remaining coset with a minus sign. Its kernel is closed and
+  invariant under the full group. Irreducibility gives injectivity,
+  and $cPP=cP$ gives $P=1$.
+\end{proof}
+
+\begin{theorem}[The mixed orthogonal comparison]
+  \label{thm:ss_double}
+  \lean{BMSZ.Theory.SmoothInduction.Restricted, BMSZ.Theory.SmoothInduction.Restricted.intertwiner, BMSZ.Theory.SmoothInduction.from_piece}
+  \lean{BMSZ.Theory.Langlands.Branch.Ordinary, BMSZ.Theory.Langlands.Branch.by_iso, BMSZ.Theory.Langlands.Branch.direct, BMSZ.Theory.Langlands.DoubleSections, BMSZ.Theory.Langlands.DoubleSections.model, BMSZ.Theory.Langlands.DoubleSections.cases}
+  \leanok
+  \uses{lem:ss_partner,prop:ss_iso,lem:ss_directions,cor:ps_twist,prop:distribution_wall}
+  For residual twist number two take the connected counts on
+  both sides, the ordinary special-group models of induction,
+  the determinant data of Corollary~\ref{cor:ps_twist} and the
+  character tests of Proposition~\ref{prop:distribution_wall}
+  with identity projection. The restriction comparison needed
+  in the two-sheeted argument follows from a nonzero direct
+  summand on the residual group and compatible full sections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The comparison is used after the residual determinant action
+  is known to be free. At that point Lemma~\ref{lem:ss_partner}
+  identifies the chosen summand with the entire restriction.
+  Apply Lemma~\ref{lem:ss_directions} and
+  Proposition~\ref{prop:ss_iso} to the two parabolic models.
+  Their isomorphic actions have equal distribution characters.
+  Together with the ordinary source character and the determinant
+  identity this supplies the comparisons.
+\end{proof}
+
+\begin{corollary}[Passage to the ambient induction argument]
+  \label{cor:ss_input}
+  \lean{BMSZ.Theory.Langlands.TraceCases, BMSZ.Theory.Langlands.TraceCases.agreement, BMSZ.Theory.Langlands.Parabolics, BMSZ.Theory.Langlands.Parabolics.input}
+  \leanok
+  \uses{thm:ss_double,prop:distribution_wall,prop:ambient_agreement,thm:ambient_packet_induction}
+  With the outside and pure inputs unchanged, the mixed part
+  of the parabolic input follows from registered families and
+  the applicable ordinary character comparisons.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:distribution_wall} to the ordinary
+  model in the single case, to Theorem~\ref{thm:ss_double} in the
+  double case, and to the first infinitesimal summand when the
+  two orientations occur. For this last step an identification
+  after projection is required. The registered tests give the
+  finite series used in Corollary~\ref{cor:ps_twist}. Now use
+  Proposition~\ref{prop:ambient_agreement} in the ambient argument.
+\end{proof}

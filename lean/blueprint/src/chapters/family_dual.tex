@@ -1,0 +1,139 @@
+\chapter{The conjugate representation in Theorem 7.5}
+\label{chap:family_dual}
+
+The principal series comparison in the proof of Theorem~10.9
+uses the preceding representation $X$ as the input to
+Theorem~7.5. We give the analytic data on its two factors
+using one invariant form. The statements below concern this
+application to a unitary $X$.
+
+\begin{lemma}[The Hilbert pair and compact admissibility]
+  \label{lem:family_dual_pair}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.inclusion, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.conjugate, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.hilbert, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.isometry, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.injective, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.conjugate_injective, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.dense, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.conjugate_dense}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.rep, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.filtered, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.countable, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.admissible}
+  \lean{BMSZ.Analysis.QuotientDual.CountableTypes.finite, BMSZ.Analysis.QuotientDual.CountableTypes.irreducible}
+  \leanok
+  \uses{lem:family_bar,lem:positive_hilbert_bridge}
+  Suppose $X$ is the preceding complete smooth representation
+  with its good filtration and the invariant form $H$ of
+  Lemma~\ref{lem:family_bar}. Let $K$ be its maximal compact
+  group. There are continuous dense injections
+  $j:X\to\mathcal H$ and $v:\overline X\to\mathcal H$ into
+  the same Hilbert space, linear and conjugate-linear respectively,
+  such that
+  \[
+     B_0(x,\bar y)=\langle v(\bar y),j(x)\rangle,\qquad
+     \|j(\pi(g)x)\|=\|j(x)\|.
+  \]
+  The conjugate representation is $K$-admissible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the Hilbert completion of $(X,H)$ and set $v(\bar y)=j(y)$.
+  The displayed identities follow from the definition of $H$
+  and its invariance. The identity $\|j(x)\|^2=H(x,x)$ gives
+  continuity and injectivity. The image of $v$ equals that of $j$.
+
+  Conjugation sends the complex span of a compact orbit onto the
+  span of the conjugate orbit. Thus the conjugates of the finite
+  filtration spaces cover all $K$-finite vectors of $\overline X$.
+  For a compact type $V$, identify
+  $\operatorname{Hom}_K(V,\overline X)$ with a closed subspace
+  of $\overline X^{\dim V}$ by evaluation on a basis.
+  Each coordinate takes values in this countable union of
+  finite-dimensional spaces. The inverse images are closed
+  subspaces. By the Baire theorem one of them has interior
+  and hence is the entire intertwining space. Applying this
+  to each coordinate proves finite multiplicity. The compact
+  averaging criterion applies since the orbit maps are continuous
+  and $\overline X$ is complete.
+\end{proof}
+
+\begin{lemma}[Weak derivatives on both factors]
+  \label{lem:family_dual_directions}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.Exponentials, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.derivative, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.regular, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.weak_on, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.transport, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.weak, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.opposite_weak}
+  \leanok
+  \uses{lem:family_bar}
+  Use the real Lie directions among the generators of the
+  complexified enveloping algebra. Assume that every continuous
+  one-parameter subgroup is represented by one of their
+  exponential curves. The compatibility of the differential
+  at the identity implies that every scalar coefficient of $X$
+  or $\overline X$ along any such subgroup is smooth.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $a(t)=\exp(tZ)$. Apply compatibility at zero to the
+  functional $\ell\circ\pi(a(t))$ and translate in the parameter.
+  Since $a(t+u)=a(t)a(u)$, this gives
+  \[
+    \frac{d}{dt}\ell(\pi(a(t))x)
+    =\ell(\pi(a(t))\,d\pi(Z)x).
+  \]
+  Induction on the order of differentiation gives all finite
+  orders. For a continuous linear functional $m$ on $\overline X$
+  use $\ell(x)=\overline{m(\bar x)}$ and conjugate the coefficient.
+  In particular the two derivatives required by the section
+  argument exist on each side.
+\end{proof}
+
+\begin{proposition}[One compact Sobolev topology]
+  \label{prop:family_dual_topology}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.Sobolev, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.source, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.word, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.smooth, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.opposite}
+  \leanok
+  \uses{lem:family_dual_pair,lem:family_dual_directions}
+  Assume the Harish-Chandra topology statement for $X$.
+  Its smooth topology is generated by the seminorms
+  $x\mapsto\|j(Dx)\|$ for words $D$ in compact derivatives,
+  including the empty word. Then on each of $X$ and $\overline X$
+  any continuous seminorm is controlled by a constant times
+  the maximum of a finite family of these seminorms, using
+  $j$ on $X$ and $v$ on $\overline X$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On $X$ this follows by taking a basic neighbourhood of zero
+  in the unit ball of the given seminorm and rescaling.
+  For a word $D$ put $\bar D(\bar x)=\overline{Dx}$.
+  The identity and composition commute with this operation.
+  The difference quotient along a compact direction has a real
+  step, so conjugation commutes with the quotient and its limit.
+  Thus $\bar D$ is a word along the same directions.
+  Pull the given conjugate-space seminorm back to $X$ and use
+  $\|v(\bar D\bar x)\|=\|j(Dx)\|$. Both the list of words
+  and the constant are preserved.
+\end{proof}
+
+\begin{theorem}[Principal series on a fixed doubled family]
+  \label{thm:family_dual_series}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.RowSections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.native_of_row, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.RowSeries, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.RowSeries.rallis}
+  \lean{BMSZ.Theory.series_sections, BMSZ.Theory.NativeRow.of_series, BMSZ.Theory.row_of_series, BMSZ.Theory.GoodTower.Doubled.of_series}
+  \leanok
+  \uses{lem:family_dual_pair,lem:family_dual_directions,prop:family_dual_topology,thm:family_weak_diagrams,prop:family_principal,prop:gt_summands}
+  Fix the real forms and the oscillator diagrams before choosing
+  the source. For each preceding row assume the exponential
+  and Sobolev inputs above, the scalar and induced section charts
+  with the character identities and wavefront comparison of
+  Theorem~\ref{thm:family_sections}, and the principal series
+  decomposition of Definition~\ref{def:family_rallis}.
+  In the residual case retain the classical generation and Howe
+  inputs of Theorem~\ref{thm:family_weak_diagrams}.
+  These data supply the principal series comparison required by
+  Proposition~\ref{prop:gt_summands} for the selected oscillator.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the good filtration from the induction hypothesis on the
+  preceding row. Choose one invariant form with the stated compact
+  topology. The previous lemmas give the Hilbert pair, admissibility,
+  weak derivatives and both topology estimates for each chart.
+  The same pairing works in both summands in types $B,D$.
+  In type $C^*$ use the exact sequence and all the lower
+  signatures of dimension $k-2$ from
+  Theorem~\ref{thm:family_weak_diagrams}. Applying
+  Proposition~\ref{prop:family_principal} gives the required
+  comparison. With the group identification, oscillator realization,
+  differential and registered local data this gives the fixed doubled
+  family. No assertion on the result of the current lift enters
+  the construction.
+\end{proof}

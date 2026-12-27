@@ -1,0 +1,189 @@
+\chapter{Type D families with a fixed volume on the original space}
+\label{chap:matrix_marked}
+
+We now keep the orientation, the Cartan and the character family
+together. Fix a real orthogonal classical space $V$ of signature
+$(p,q)$ and dimension $2n$, and a top wedge $\omega$ of unit
+self-pairing as in Proposition~\ref{prop:top_pairing}. We use the
+corrected pairing throughout. Write $G=\operatorname{SO}(V)$.
+
+\begin{definition}[Compatible weight lines in Counting (6.7)]
+  \label{def:matrix_marked}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.slot, BMSZ.Counting.RealMatrix.TypeDModel.slot_bijective, BMSZ.Counting.RealMatrix.TypeDModel.slots, BMSZ.Counting.RealMatrix.TypeDModel.reverse, BMSZ.Counting.RealMatrix.TypeDModel.lines, BMSZ.Counting.RealMatrix.TypeDModel.reverse_line}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.Place, BMSZ.Counting.RealMatrix.TypeDModel.flag, BMSZ.Counting.RealMatrix.TypeDModel.flag_map, BMSZ.Counting.RealMatrix.TypeDModel.flag_gram, BMSZ.Counting.RealMatrix.TypeDModel.flag_normalized, BMSZ.Counting.RealMatrix.TypeDModel.compatible, BMSZ.Counting.RealMatrix.TypeDModel.compatible_iff, BMSZ.Counting.RealMatrix.TypeDModel.flag_move}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.Volume, BMSZ.Counting.RealMatrix.TypeDModel.flagBasis, BMSZ.Counting.RealMatrix.TypeDModel.flag_basis, BMSZ.Counting.RealMatrix.TypeDModel.volume, BMSZ.Counting.RealMatrix.TypeDModel.Marked, BMSZ.Counting.RealMatrix.TypeDModel.Marked.isCartan}
+  \leanok
+  \uses{prop:top_pairing,thm:matrix_all_cartans,prop:real_even_family}
+  Write $T$ for a standard real diagonal torus of the given
+  shape. A marked parameter consists of a subgroup $H$ of $G$,
+  a presentation $P$ carrying $H$ onto $T$, and a parameter
+  $x=(q_x,\Gamma)$ of Proposition~\ref{prop:real_even_family}.
+  Use $q_x$ to label the weight lines. List first the positive
+  slots in order, then their partners in reverse order. Let
+  $v_i$ be the coordinate vectors of these lines pulled back by $P$.
+  We impose
+  \[
+     v_1\wedge\cdots\wedge v_{2n}=\omega .
+  \]
+  In Lean a volume is represented by a normalized basis $b$.
+  The condition means $F(v)=F(b)$ for every scalar alternating
+  form $F$ of degree $2n$, equivalently $\det_b(v)=1$.
+\end{definition}
+
+The ordered lines satisfy $\pi(i)=2n+1-i$ in one-based notation.
+Thus $[B(v_i,v_j)]$ is the anti-identity and the ordered list
+has unit top pairing. The first $n$ vectors span a totally
+isotropic subspace. The group $H$ is a Cartan centralizer by
+Theorem~\ref{thm:matrix_all_cartans}.
+
+\begin{lemma}[Availability and change of order]
+  \label{lem:matrix_marked_flag}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.slotPerm, BMSZ.Counting.RealMatrix.TypeDModel.slot_parity, BMSZ.Counting.RealMatrix.TypeDModel.flag_product, BMSZ.Counting.RealMatrix.TypeDModel.flag_sign, BMSZ.Counting.RealMatrix.TypeDModel.flag_cross, BMSZ.Counting.RealMatrix.TypeDModel.realize_oriented}
+  \leanok
+  \uses{def:matrix_marked,lem:real_orthogonal_reflection}
+  Every parameter of the given shape can be presented on $V$
+  with the prescribed volume. Replacing $q_x$ by $q_xw$ multiplies
+  the wedge by the signed permutation parity of $w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Start with any presentation of this shape. Its ordered
+  list has determinant $1$ or $-1$ relative to $b$ by the
+  change of Gram matrix. If the determinant is $-1$, the
+  dimension is positive, and a compact real reflection
+  applied to the entire presentation gives the required
+  sign. In dimension zero the determinant is always $1$.
+  For a change of order, permuting two axes permutes both
+  lists, while a sign change exchanges one slot with its
+  partner. Thus the sign is exactly the product of the
+  coordinate signs. The determinant-one cross action preserves
+  the prescribed volume.
+\end{proof}
+
+\begin{lemma}[Characters on the subgroup in the given space]
+  \label{lem:matrix_marked_character}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization, BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization.value, BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization.read, BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization.formula, BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization.unique, BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization.torus, BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization.torus_apply, BMSZ.Counting.RealMatrix.Regular.Position.Diagonalization.transport}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.coordinate, BMSZ.Counting.RealMatrix.TypeDModel.Marked.character, BMSZ.Counting.RealMatrix.TypeDModel.Marked.sameCharacter, BMSZ.Counting.RealMatrix.TypeDModel.character_test}
+  \leanok
+  \uses{def:matrix_marked}
+  Reading the diagonal coordinates of $PhP^{-1}$ defines a
+  multiplicative bijection $\rho_P:H\to T$. The character
+  $\Gamma_\nu\circ\rho_P$ on $H$ is defined at every weight.
+  A transporter $f$ preserves all these characters if and only
+  if $QfP^{-1}$ transports the two diagonal character families.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each diagonal is uniquely determined by its action on
+  the vector with every coordinate equal to $1$. This gives
+  uniqueness, multiplication, and injectivity. The reverse
+  inclusion in the presentation gives surjectivity. For
+  $h\in H$ and $k\in K$ the equality $fh=kf$ holds precisely
+  when $QfP^{-1}$ intertwines the diagonals
+  $\rho_P(h),\rho_Q(k)$. Evaluate the two characters.
+\end{proof}
+
+\begin{theorem}[The oriented parameter classes]
+  \label{thm:matrix_marked_conjugacy}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.through_orthogonal, BMSZ.Counting.RealMatrix.TypeDModel.through_normalizes, BMSZ.Counting.RealMatrix.TypeDModel.realize_matrix, BMSZ.Counting.RealMatrix.TypeDModel.transport_vectors, BMSZ.Counting.RealMatrix.TypeDModel.volume_det}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.Marked.sameLines, BMSZ.Counting.RealMatrix.TypeDModel.from_lines, BMSZ.Counting.RealMatrix.TypeDModel.full_test, BMSZ.Counting.RealMatrix.TypeDModel.Related, BMSZ.Counting.RealMatrix.TypeDModel.related_iff}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.relation, BMSZ.Counting.RealMatrix.TypeDModel.Oriented, BMSZ.Counting.RealMatrix.TypeDModel.classify, BMSZ.Counting.RealMatrix.TypeDModel.classify_injective, BMSZ.Counting.RealMatrix.TypeDModel.classify_surjective, BMSZ.Counting.RealMatrix.TypeDModel.classesEquiv}
+  \leanok
+  \uses{lem:matrix_marked_flag,lem:matrix_marked_character,thm:real_even_conjugacy,thm:matrix_so_orbits}
+  Let two marked parameters have the same underlying shape.
+  The following are equivalent.
+  \begin{enumerate}
+  \item There is an $f\in G$ carrying the first Cartan subgroup to
+    the second, matching each labelled weight line and transporting
+    every character at its given weight.
+  \item The two standard parameters are conjugate by the full
+    real orthogonal normalizer of $T$.
+  \end{enumerate}
+  Thus the $G$-classes are in bijection with the normalizer
+  classes of the standard parameters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The matrix $M=QfP^{-1}$ gives the forward implication.
+  Conversely a transporting normalizer matrix gives a real
+  isometry $f=Q^{-1}MP$ carrying $H$ onto $K$. Its effect on
+  the ordered vectors is $f v_i=z_i v'_i$ for nonzero scalars
+  $z_i$. In fact $M$ is a product of a signed permutation on
+  weight lines and a diagonal with reciprocal partners, so
+  $\prod_i z_i=1$. Evaluating the determinant in the fixed
+  volume basis on the two ordered lists gives $\det f=1$.
+  Apply Lemma~\ref{lem:matrix_marked_character} for the
+  characters, and Lemma~\ref{lem:matrix_marked_flag} for
+  surjectivity onto all standard classes.
+\end{proof}
+
+This deals with the splitting in Theorem~\ref{thm:matrix_so_orbits}.
+For a pure complex Cartan the standard parameters already
+record the orientation whenever such a parameter exists. A further factor of two
+for the subgroup would duplicate them.
+
+\begin{proposition}[The cross action and the returning element]
+  \label{prop:matrix_marked_return}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.Marked.cross, BMSZ.Counting.RealMatrix.TypeDModel.Marked.cross_preserves, BMSZ.Counting.RealMatrix.TypeDModel.cross, BMSZ.Counting.RealMatrix.TypeDModel.classify_cross, BMSZ.Counting.RealMatrix.TypeDModel.classify_action, BMSZ.Counting.RealMatrix.TypeDModel.marked_fixed, BMSZ.Counting.RealMatrix.TypeDModel.RealOrbits, BMSZ.Counting.RealMatrix.TypeDModel.orbitEquiv}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.return_iff, BMSZ.Counting.RealMatrix.TypeDModel.returning_matrix, BMSZ.Counting.RealMatrix.TypeDModel.unique_return}
+  \leanok
+  \uses{thm:matrix_marked_conjugacy,prop:real_even_cross,prop:real_even_stabilizer}
+  The bijection of classes is equivariant for the cross group
+  of simultaneous even parity, hence induces a bijection on
+  its orbits. For a stabilizer element the returning normalizer
+  computed from the standard parameter lifts to a real element
+  of $G$ returning the marked family, and is unique modulo $H$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the cross action to the parameter, keeping its
+  presentation fixed. Lemma~\ref{lem:matrix_marked_flag}
+  preserves compatibility. The conjugacy test passes to the
+  quotient and gives equivariance. For a returning element use
+  the standard permutation matrix with diagonal part $1$ in the
+  preceding proof. Conversely any returning isometry induces
+  a normalizer with the same signed permutation since the
+  chart determines it by cancellation. The remaining factor
+  is a diagonal in $T$.
+\end{proof}
+
+\begin{theorem}[The real type D orbit table]
+  \label{thm:matrix_marked_table}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.lift_conjugate, BMSZ.Counting.RealMatrix.TypeDModel.in_stabilizer, BMSZ.Counting.RealMatrix.TypeDModel.rowChange, BMSZ.Counting.RealMatrix.TypeDModel.match_exists, BMSZ.Counting.RealMatrix.TypeDModel.matchRows}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.axesD, BMSZ.Counting.RealMatrix.TypeDModel.Input, BMSZ.Counting.RealMatrix.TypeDModel.Input.presentation, BMSZ.Counting.RealMatrix.TypeDModel.Representatives, BMSZ.Counting.RealMatrix.TypeDModel.enumerate, BMSZ.Counting.RealMatrix.TypeDModel.orientedTable, BMSZ.Counting.RealMatrix.TypeDModel.tableChange, BMSZ.Counting.RealMatrix.TypeDModel.geometric}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.initialShape, BMSZ.Counting.RealMatrix.TypeDModel.input_exists, BMSZ.Counting.RealMatrix.TypeDModel.givenTable, BMSZ.Counting.RealMatrix.TypeDModel.given_geometry}
+  \lean{BMSZ.Theory.Packet.oriented_input, BMSZ.Theory.Packet.orientedCartans, BMSZ.Theory.Packet.oriented_frames, BMSZ.Theory.Packet.oriented_representatives, BMSZ.Theory.Packet.frames_of_oriented_cartans, BMSZ.Theory.Packet.representatives_of_oriented_cartans}
+  \leanok
+  \uses{prop:matrix_marked_return,thm:real_even_table}
+  Use the same normalized volume on $V$ for every standard
+  shape. Form the table of cross orbits on the marked
+  $G$-classes, choosing representatives in this table
+  independently of the diagonal model. Their stabilizers and
+  imaginary signs give the finite type D table up to change
+  of representatives. In particular the representative theorem
+  holds for the packet with this table.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a normalized volume, for instance from any ordered
+  standard basis. Such a basis exists since $p+q$ is even
+  and the shape $t=0$, $a=p\bmod 2$, $s=\lfloor q/2\rfloor$,
+  $r=\lfloor p/2\rfloor$ occurs. Apply the preceding proposition
+  separately to each shape. If $u$ relates the two chosen
+  orbit representatives, their stabilizers are conjugate by
+  $u$. The corresponding returning permutations are conjugate
+  by the real normalizer element matching the two charts.
+  The imaginary signs agree by multiplicativity. This gives
+  the comparison of inducing data, which composes with
+  Theorem~\ref{thm:real_even_table}.
+\end{proof}
+
+\begin{remark}
+  The real group input remains the reduction to a
+  $\theta$-stable Cartan and the Langlands description of
+  the parameter family, its cross action and the returning
+  sign in (4.6). A packet supplied with an independent
+  table needs a comparison with this geometric construction.
+  The last theorem proves the passage from that comparison
+  to the required counting statement.
+\end{remark}

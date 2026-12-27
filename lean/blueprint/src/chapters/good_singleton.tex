@@ -1,0 +1,100 @@
+\chapter{The singleton descent at zero dimension}
+\label{chap:good_singleton}
+
+This chapter supplies the small nonempty row of
+Definition~\ref{def:gp_input} and recovers the zero oscillator
+line of Lemma~\ref{lem:gp_zero} from Howe multiplicity.
+
+\begin{lemma}[The adapted oscillator]
+  \label{lem:gs_oscillator}
+  \lean{BMSZ.Theory.GoodSingleton.duality, BMSZ.Theory.GoodSingleton.oscillator, BMSZ.Theory.GoodSingleton.frame, BMSZ.Theory.GoodSingleton.pair}
+  \leanok
+  \uses{lem:gt_singleton}
+  Suppose a step removes a nonempty row and the target
+  dimension is at most one. The row has length one, the
+  remaining partition is empty and both dimensions are zero.
+  In this situation an adapted oscillator is given by the
+  identity on the Schwartz space in zero variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The successor dimension formulas give the assertions about
+  the partition and leave the two target rows $C,C^*$. In
+  all six cases duality of labels gives opposite signs of the
+  form and the grading. The symplectic space of maps between
+  the defining spaces is zero, so the unique linear
+  equivalence from the zero phase space is adapted. Taking
+  the identity implementer preserves every central coordinate
+  of the Heisenberg group. The phase component is unique.
+\end{proof}
+
+\begin{proposition}[The differentiated quotient]
+  \label{prop:gs_theta}
+  \lean{BMSZ.Theory.GoodSingleton.atOne, BMSZ.Theory.GoodSingleton.augmentation, BMSZ.Theory.GoodSingleton.on_generators, BMSZ.Theory.GoodSingleton.compatible, BMSZ.Theory.GoodSingleton.step, BMSZ.Theory.GoodSingleton.tiny}
+  \leanok
+  \uses{lem:gs_oscillator,prop:gp_smooth}
+  The singleton step exists for any smooth source. Both
+  characters may be taken trivial.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The target is linear of dimension zero and hence trivial.
+  Present its trivial line. Transport the differential of the
+  line to $\mathbb C$ and evaluate at $1$, obtaining an
+  algebra homomorphism to the scalars. Every generating curve
+  is constant. Differentiating its matrix coefficients shows
+  that this homomorphism vanishes on the generators of the
+  Lie algebra. Scalar multiplication therefore defines a
+  compatible differential on every representation of the
+  trivial group, in particular on the full Hausdorff quotient.
+  There is no metaplectic target in this case.
+\end{proof}
+
+\begin{proposition}[The chosen oscillator is a line]
+  \label{prop:gs_line}
+  \lean{BMSZ.Theory.GoodSingleton.simple, BMSZ.Theory.GoodSingleton.joint, BMSZ.Theory.GoodSingleton.multiple, BMSZ.Theory.GoodSingleton.oscillatorLine, BMSZ.Theory.GoodSingleton.Nonzero, BMSZ.Theory.GoodSingleton.even_zero, BMSZ.Theory.GoodSingleton.linear_pair, BMSZ.Theory.GoodSingleton.group_zero, BMSZ.Theory.GoodSingleton.linear, BMSZ.Theory.GoodSingleton.zeroSpace}
+  \leanok
+  \uses{def:gc_howe,lem:gp_chart,prop:gp_smooth}
+  Assume the registered oscillator at a pair of zero spaces
+  is nonzero and locally convex. For every such pair of charts
+  its space is topologically linearly isomorphic to $\mathbb C$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The dimension formula excludes $B$ at dimension zero.
+  Duality then excludes $\widetilde C$ on either side.
+  The two groups are trivial by injectivity of the projections
+  to the matrix groups. Their smooth categories contain the
+  trivial lines. Every continuous linear functional $u$ on
+  the oscillator space defines a joint bilinear map
+  $(c,x)\mapsto c\,u(x)$ between these lines. Choose $w\ne0$
+  and a continuous functional $u$ with $u(w)=1$. By Howe
+  multiplicity, every continuous functional is a scalar
+  multiple of $u$. Thus all such functionals have equal
+  values at $x$ and $u(x)w$. They separate points, so
+  $x=u(x)w$. The inverse map $c\mapsto cw$ is continuous.
+\end{proof}
+
+\begin{theorem}[The reduced input in good parity]
+  \label{thm:gs_reduced}
+  \lean{BMSZ.Theory.GoodSingleton.Data, BMSZ.Theory.GoodSingleton.Data.rows, BMSZ.Theory.GoodSingleton.Data.spaces, BMSZ.Theory.GoodSingleton.Data.label, BMSZ.Theory.GoodSingleton.Data.member, BMSZ.Theory.GoodSingleton.Data.row, BMSZ.Theory.GoodSingleton.Data.bijective, BMSZ.Theory.GoodSingleton.Data.unitary}
+  \leanok
+  \uses{prop:gs_theta,prop:gs_line,thm:gp_realized,prop:gp_actual}
+  In Theorem~\ref{thm:gp_realized} the small nonempty step
+  and the chosen oscillator line may be replaced by the
+  nonvanishing and local convexity in
+  Proposition~\ref{prop:gs_line}. The geometric reading at
+  the origin, the associated orbit tests and the doubled
+  families remain inputs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Propositions~\ref{prop:gs_theta} and~\ref{prop:gs_line}.
+  Membership, the invariant form at a label and the cycle
+  now follow before the counting comparison. With the wall
+  input the map sending each label to the class of the
+  computed action is bijective. For an arbitrary smooth
+  realization the invariant central equations and
+  associated-variety criterion of Proposition~\ref{prop:gp_actual}
+  give the required annihilation test.
+\end{proof}

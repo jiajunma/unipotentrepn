@@ -1,0 +1,132 @@
+\chapter{Full smooth sections and the determinant}
+\label{chap:parabolic_sections}
+
+Here and in Chapter~\ref{chap:special_restriction} the group acts
+by right translation. The normalizing factor in the covariance
+identity is the positive square root. We work with all the smooth
+sections when constructing inverses.
+The compact picture used to pull back the invariant form requires
+less.
+
+\begin{definition}[Full realization]
+  \label{def:ps_full}
+  \lean{BMSZ.Theory.SmoothInduction.CompleteModel, BMSZ.Theory.SmoothInduction.regular, BMSZ.Theory.SmoothInduction.Smooth, BMSZ.Theory.SmoothInduction.Covariant, BMSZ.Theory.SmoothInduction.Full, BMSZ.Theory.SmoothInduction.value, BMSZ.Theory.SmoothInduction.same}
+  \leanok
+  Let $Z$ consist of real one-parameter subgroups of $G$.
+  Smoothness of a vector-valued map is tested by continuous
+  linear functionals and all ordered invariant derivatives along
+  $Z$, with continuity at each order. Write $S$ for a continuous
+  injective realization of $Y$ in the continuous functions on $G$
+  with values in the inducing space $X$. Put
+  \[
+       A(q)=\delta_Q(q)^{1/2}X(\ell(q)),\qquad
+       (Sy)(qg)=A(q)(Sy)(g).
+  \]
+  We take $Y$ first countable and complete and require its image
+  to consist of all smooth maps satisfying this covariance.
+  When using evaluation at the identity below we also require
+  its range to be dense. For a completed tensor product, prescribed
+  values on elementary tensors suffice.
+\end{definition}
+
+\begin{lemma}[Lifting a pointwise formula]
+  \label{lem:ps_point}
+  \lean{BMSZ.Theory.SmoothInduction.CompleteModel.baire, BMSZ.Theory.SmoothInduction.CompleteModel.graph, BMSZ.Theory.SmoothInduction.CompleteModel.openMap, BMSZ.Theory.SmoothInduction.Full.lift, BMSZ.Theory.SmoothInduction.matched}
+  \leanok
+  \uses{def:ps_full}
+  Suppose $L_g:V\to X$ is continuous and linear for every $g$,
+  where $V$ is also complete and first countable. If
+  $g\mapsto L_gv$ is smooth and covariant for every $v$, then
+  $(STv)(g)=L_gv$ defines a continuous linear map $T:V\to Y$.
+  A bijective intertwiner obtained this way is a topological
+  isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Existence follows from fullness and linearity from uniqueness.
+  If $v_n\to v$ and $Tv_n\to y$, evaluate at $g$. Continuity of
+  evaluation gives $(Sy)(g)=L_gv$. This holds for every $g$, so
+  $Tv=y$. Apply the closed graph theorem. The first countability
+  and completeness hypotheses give the Baire property. For the
+  last assertion apply the open mapping theorem.
+\end{proof}
+
+
+\begin{lemma}[Determinant of the middle block]
+  \label{lem:ps_det}
+  \lean{BMSZ.Theory.SmoothInduction.det_flag, BMSZ.Theory.SmoothInduction.preserve_perp, BMSZ.Theory.SmoothInduction.det_middle, BMSZ.Theory.SmoothInduction.FlagAction, BMSZ.Theory.SmoothInduction.FlagAction.quadratic, BMSZ.Theory.SmoothInduction.FlagAction.residual}
+  \leanok
+  Let $P$ be isotropic and let $g$ be an isometry preserving $P$.
+  Then $g$ preserves $P^\perp$ and
+  \[
+         \det g=\det(g\mid P^\perp/P).
+  \]
+  In particular the full determinant on $Q$ is the determinant
+  character of the residual factor of the Levi whenever its
+  defining action is identified with this subquotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The restriction $A$ of $g$ to $P$ is injective and therefore
+  onto. Hence $gP^\perp=P^\perp$. The surjection
+  $V\to P^*$ defined by the form has kernel $P^\perp$ and
+  satisfies $A^*\pi g=\pi$. Taking determinants in this exact
+  sequence gives $\det(g)\det(A)=\det(g\mid P^\perp)$.
+  The filtration $P\subset P^\perp$ gives
+  $\det(g\mid P^\perp)=\det(A)\det(g\mid P^\perp/P)$.
+  Cancel the nonzero factor.
+\end{proof}
+
+\begin{proposition}[The section intertwiner]
+  \label{prop:ps_intertwiner}
+  \lean{BMSZ.Theory.SmoothInduction.Smooth.comp, BMSZ.Theory.SmoothInduction.order_character, BMSZ.Theory.SmoothInduction.Smooth.character, BMSZ.Theory.SmoothInduction.Change, BMSZ.Theory.SmoothInduction.Change.inverse, BMSZ.Theory.SmoothInduction.Change.family, BMSZ.Theory.SmoothInduction.Change.family_apply, BMSZ.Theory.SmoothInduction.Change.covariance, BMSZ.Theory.SmoothInduction.Change.smooth, BMSZ.Theory.SmoothInduction.Change.transfer, BMSZ.Theory.SmoothInduction.Change.equivalence}
+  \lean{BMSZ.Theory.SmoothInduction.onSecond, BMSZ.Theory.SmoothInduction.onSecond_pure, BMSZ.Theory.SmoothInduction.onSecond_action, BMSZ.Theory.SmoothInduction.Pair, BMSZ.Theory.SmoothInduction.Pair.intertwiner}
+  \leanok
+  \uses{lem:ps_point,lem:ps_det}
+  Let $\delta$ be a continuous quadratic character and $E$ a
+  topological linear isomorphism of the inducing spaces with
+  $E(\delta(q)A(q)x)=A'(q)Ex$. For the two full models
+  transformation by $F(g)\mapsto\delta(g)E(F(g))$ intertwines
+  the twist of the first induction with the second induction.
+  For the determinant take $E$ to be the identity on the
+  linear factor tensored with the residual twist isomorphism.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a one-parameter subgroup $d$,
+  $\delta(d(t))=\delta(d(t/2))^2=1$. Thus the multiplier passes
+  unchanged through all the invariant derivatives, by induction
+  on their order. Covariance follows from the displayed condition.
+  Apply Lemma~\ref{lem:ps_point} in both directions. The inverse
+  uses $E^{-1}$ and the same character. The identity
+  $\delta(ga)=\delta(g)\delta(a)$ gives intertwining for right
+  translation. In the determinant case use Lemma~\ref{lem:ps_det}
+  on each elementary tensor. The intertwining equality extends
+  to their completed tensor product by continuity.
+\end{proof}
+
+
+\begin{corollary}[Twisting the whole finite length representation]
+  \label{cor:ps_twist}
+  \lean{BMSZ.Theory.Langlands.twistExact, BMSZ.Theory.Langlands.FullTrace, BMSZ.Theory.Langlands.FullTrace.read, BMSZ.Theory.Langlands.FullTrace.twistCoordinates, BMSZ.Theory.Langlands.DetModels, BMSZ.Theory.Langlands.DetModels.det_basis, BMSZ.Theory.Langlands.DetModels.identity, BMSZ.Theory.Langlands.DetModels.twist_multiplicities, BMSZ.Theory.Langlands.DetSections, BMSZ.Theory.Langlands.DetSections.models}
+  \leanok
+  \uses{prop:ps_intertwiner,lem:distribution_coordinates,prop:ambient_support}
+  Suppose the twists on the two packets are realized by the
+  determinant, the smooth category is closed under this twist
+  and the induction has the two full realizations of
+  Proposition~\ref{prop:ps_intertwiner}. Write $m(x,v)$ for its
+  multiplicities with linear label $x$ and residual label $v$.
+  Then $m(x,\det v)=\det_*m(x,v)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Twisting all three actions preserves a strict exact sequence
+  with its original maps. Hence reading the character after
+  twisting is additive. In coordinates indexed by $\det i$ its
+  value at an irreducible $a$ is $[i=a]$, since the permutation
+  is involutive. By additivity along a composition series,
+  this coordinate at the induction from $(x,v)$ is $m(x,v)_i$.
+  Proposition~\ref{prop:ps_intertwiner} identifies the twisted
+  action with the induction from $(x,\det v)$. Equality of
+  characters under this isomorphism gives the assertion.
+\end{proof}

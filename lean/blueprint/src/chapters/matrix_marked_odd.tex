@@ -1,0 +1,103 @@
+\chapter{Type B families on the original space}
+\label{chap:matrix_marked_odd}
+
+Let $V$ have signature $(p,q)$ with $p+q=2n+1$ and let
+$G=\operatorname{SO}(V)$. Its Cartan centralizers have the shapes
+of Theorem~\ref{thm:matrix_all_cartans}. For each shape we use
+the corresponding real torus $T$ with the unpaired axis fixed
+pointwise. This includes $n=0$.
+
+\begin{definition}[The type B data]
+  \label{def:matrix_marked_odd}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.Place, BMSZ.Counting.RealMatrix.TypeBModel.coordinate, BMSZ.Counting.RealMatrix.TypeBModel.odd_cardinal, BMSZ.Counting.RealMatrix.TypeBModel.odd_source, BMSZ.Counting.RealMatrix.TypeBModel.across_iff, BMSZ.Counting.RealMatrix.TypeBModel.through_real, BMSZ.Counting.RealMatrix.TypeBModel.through_normalizes, BMSZ.Counting.RealMatrix.TypeBModel.realize_matrix}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.Marked, BMSZ.Counting.RealMatrix.TypeBModel.Marked.isCartan, BMSZ.Counting.RealMatrix.TypeBModel.Marked.vector, BMSZ.Counting.RealMatrix.TypeBModel.Marked.vector_eq, BMSZ.Counting.RealMatrix.TypeBModel.Marked.character, BMSZ.Counting.RealMatrix.TypeBModel.Marked.sameLines, BMSZ.Counting.RealMatrix.TypeBModel.Marked.sameCharacter, BMSZ.Counting.RealMatrix.TypeBModel.Marked.relatedBy, BMSZ.Counting.RealMatrix.TypeBModel.Marked.Related, BMSZ.Counting.RealMatrix.TypeBModel.Marked.character_test}
+  \leanok
+  \uses{lem:matrix_marked_character,prop:real_odd_family,thm:matrix_all_cartans}
+  Choose $H\subset G$, a presentation $P$ of $H$ by $T$, and
+  a standard parameter $x$ of Proposition~\ref{prop:real_odd_family}.
+  Its labelled nonzero weight lines in $V$ are the inverse images
+  under $P$ of the coordinate lines in the chart of $x$.
+  Its characters on $H$ are $\Gamma_\nu\circ\rho_P$ at all
+  weights, with $\rho_P$ read from the diagonal as in
+  Lemma~\ref{lem:matrix_marked_character}. Two data are equivalent
+  if an element of $G$ carries the subgroups, the labelled
+  lines and all these characters to one another.
+\end{definition}
+
+\begin{lemma}[The central sign]
+  \label{lem:matrix_marked_odd_sign}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.neg_sends, BMSZ.Counting.RealMatrix.TypeBModel.neg_det, BMSZ.Counting.RealMatrix.TypeBModel.adjust, BMSZ.Counting.RealMatrix.TypeBModel.adjust_through, BMSZ.Counting.RealMatrix.TypeBModel.adjust_source}
+  \leanok
+  \uses{def:matrix_marked_odd}
+  Let $f$ be a real orthogonal transporter between two such
+  data, in presentations $P,Q$. One can arrange $\det f=1$.
+  One can also arrange $\det(QfP^{-1})=1$ when passing to the
+  standard coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each determinant is a sign. Replacing $f$ by $-f$ preserves
+  all conjugations and the line and character conditions.
+  The dimension is odd, so this changes each determinant
+  by $-1$. We make the choice separately in the two directions.
+\end{proof}
+
+\begin{proposition}[Conjugacy and the cross action]
+  \label{prop:matrix_marked_odd_conjugacy}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.from_lines, BMSZ.Counting.RealMatrix.TypeBModel.transport_vectors, BMSZ.Counting.RealMatrix.TypeBModel.matrix_of_actual, BMSZ.Counting.RealMatrix.TypeBModel.actual_of_matrix, BMSZ.Counting.RealMatrix.TypeBModel.related_equiv}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.relation, BMSZ.Counting.RealMatrix.TypeBModel.Actual, BMSZ.Counting.RealMatrix.TypeBModel.classify, BMSZ.Counting.RealMatrix.TypeBModel.classify_injective, BMSZ.Counting.RealMatrix.TypeBModel.classesEquiv, BMSZ.Counting.RealMatrix.TypeBModel.Marked.cross, BMSZ.Counting.RealMatrix.TypeBModel.cross, BMSZ.Counting.RealMatrix.TypeBModel.classify_cross, BMSZ.Counting.RealMatrix.TypeBModel.classify_action, BMSZ.Counting.RealMatrix.TypeBModel.return_iff}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.returning, BMSZ.Counting.RealMatrix.TypeBModel.returns_family, BMSZ.Counting.RealMatrix.TypeBModel.returning_matrix, BMSZ.Counting.RealMatrix.TypeBModel.unique_return}
+  \leanok
+  \uses{lem:matrix_marked_odd_sign,prop:real_odd_normalizers,thm:real_odd_actions}
+  The $G$-classes in Definition~\ref{def:matrix_marked_odd}
+  are in equivariant bijection with classes of the standard
+  character families. The returning permutation for a
+  stabilizer element lifts to a real special orthogonal
+  transformation of $V$, unique modulo $H$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the preceding lemma to test conjugacy in the standard
+  coordinates. Any such transporter normalizes $T$ and is
+  monomial on the nonzero weight lines. The action on the
+  residual axis compensates the determinant of the paired
+  coordinates. Matching the lines is exactly the condition
+  on the signed chart, and the character test is
+  Lemma~\ref{lem:matrix_marked_character}. The standard
+  conjugacy criterion gives injectivity. For surjectivity
+  use the given presentation for every standard parameter.
+  Applying the cross action to the family commutes with the
+  passage to classes. In the returning case the two
+  presentations are the same. The standard returning matrix
+  with trivial torus part therefore retains determinant one
+  when transferred to $V$. Its signed permutation is fixed
+  by the two charts, leaving only a torus factor.
+\end{proof}
+
+\begin{theorem}[The type B table on a fixed space]
+  \label{thm:matrix_marked_odd_table}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.RealOrbits, BMSZ.Counting.RealMatrix.TypeBModel.orbitEquiv, BMSZ.Counting.RealMatrix.TypeBModel.toFrames, BMSZ.Counting.RealMatrix.TypeBModel.match_exists, BMSZ.Counting.RealMatrix.TypeBModel.matchRows}
+  \lean{BMSZ.Counting.RealMatrix.TypeBModel.Input, BMSZ.Counting.RealMatrix.TypeBModel.Input.presentation, BMSZ.Counting.RealMatrix.TypeBModel.chamber, BMSZ.Counting.RealMatrix.TypeBModel.Representatives, BMSZ.Counting.RealMatrix.TypeBModel.enumerate, BMSZ.Counting.RealMatrix.TypeBModel.subgroupTable, BMSZ.Counting.RealMatrix.TypeBModel.tableChange, BMSZ.Counting.RealMatrix.TypeBModel.geometric, BMSZ.Counting.RealMatrix.TypeBModel.input, BMSZ.Counting.RealMatrix.TypeBModel.givenTable, BMSZ.Counting.RealMatrix.TypeBModel.given_geometry}
+  \lean{BMSZ.Theory.Packet.odd_input, BMSZ.Theory.Packet.oddCartans, BMSZ.Theory.Packet.odd_subgroup_frames, BMSZ.Theory.Packet.odd_subgroup_representatives, BMSZ.Theory.Packet.frames_of_odd_cartans, BMSZ.Theory.Packet.representatives_of_odd_cartans}
+  \leanok
+  \uses{prop:matrix_marked_odd_conjugacy,thm:real_odd_table}
+  The orbit table of these real data, using a representative
+  chosen in each actual cross orbit and its own stabilizer
+  sign, agrees with the finite type B table up to change of
+  representatives. It satisfies the packet representative theorem.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding equivariant bijection on each shape, then
+  pass to cross orbits. Representatives chosen on either side
+  are related by a cross element and a normalizer element.
+  The comparison of returning permutations in
+  Theorem~\ref{thm:real_odd_table} matches their stabilizers
+  and imaginary signs. The resulting row comparisons give
+  the asserted table comparison.
+\end{proof}
+
+As in type D, the separate representation-theoretic input
+is the identification of the Langlands data, cross action
+and sign with this geometric model after reduction to a
+$\theta$-stable real Cartan.
