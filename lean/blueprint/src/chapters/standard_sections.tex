@@ -1,0 +1,130 @@
+\chapter{From the two inductions to the quotient in (2.2)}
+\label{chap:standard_sections}
+
+\begin{lemma}[Testing for constituents outside a block]
+  \label{lem:ss_positive}
+  \lean{BMSZ.Theory.CharacterSpace.Block.outside, BMSZ.Theory.CharacterSpace.Block.outside_simple, BMSZ.Theory.CharacterSpace.Block.outside_expand, BMSZ.Theory.CharacterSpace.Block.outside_length, BMSZ.Theory.CharacterSpace.Block.of_expansion}
+  \lean{BMSZ.Theory.CharacterSpace.Block.of_simple_trace, BMSZ.Theory.CharacterSpace.Block.characterChart, BMSZ.Theory.CharacterSpace.Block.object_of_expansion}
+  \leanok
+  \uses{def:distribution_hc,lem:st_filtration}
+  Let $(\pi_i)_{i\in I}$ be pairwise inequivalent irreducibles
+  of a smooth category of finite length, closed under subobjects.
+  Assume additivity and independence of irreducible characters.
+  If an object $X$ of the category has an expansion
+  \[
+                \Theta_X=\sum_{i\in I}a_i\Theta_{\pi_i},
+        \qquad a_i\in\mathbb C
+  \]
+  with finite support, it has a composition series with factors
+  $\pi_i$, of multiplicity $a_i$. For one term with coefficient
+  one, $X$ is topologically isomorphic to that term. If the
+  category is also closed under quotients, the character test
+  defines an exact block.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the span of all simple characters take the linear functional
+  $\ell$ with value zero on the displayed family and one on every
+  other simple character. Independence makes this well defined.
+  Extend it linearly to the test distributions. Its values on
+  characters are independent of the extension.
+
+  Induct on a composition series. For a zero representation the
+  value is zero. At the next step it increases by zero or one,
+  according as the last simple quotient occurs in the family or
+  outside it. Thus it is a nonnegative integer. If its value
+  is zero, the same holds on the previous submodule and the last
+  quotient has character $\Theta_{\pi_i}$ for some $i$. Character
+  independence identifies the quotient with $\pi_i$. Compose the
+  open projection with this identification. Induction now gives
+  the series and independence gives all its multiplicities.
+  The case of a single factor gives a topological isomorphism,
+  since the kernel is zero. Nonnegative additivity also proves
+  closure of the zero locus under subobjects and quotients.
+\end{proof}
+
+\begin{proposition}[The ordinary mixed character]
+  \label{prop:ss_character}
+  \lean{BMSZ.Theory.Langlands.BadGroup.two, BMSZ.Theory.Langlands.PureSections.Method, BMSZ.Theory.Langlands.PureSections.Method.realizes, BMSZ.Theory.Langlands.PureSections.Method.models, BMSZ.Theory.Langlands.PureSections.Method.source, BMSZ.Theory.Langlands.PureSections.Method.pure, BMSZ.Theory.Langlands.PureSections.Method.basis, BMSZ.Theory.Langlands.PureSections.Method.prop_9_3}
+  \lean{BMSZ.Theory.Langlands.StandardSections, BMSZ.Theory.Langlands.StandardSections.blocks, BMSZ.Theory.Langlands.StandardSections.linear, BMSZ.Theory.Langlands.StandardSections.model, BMSZ.Theory.Langlands.StandardSections.character}
+  \lean{BMSZ.Theory.Langlands.StandardSections.label, BMSZ.Theory.Langlands.StandardSections.trace, BMSZ.Theory.Langlands.StandardSections.identified, BMSZ.Theory.Langlands.StandardSections.irreducible, BMSZ.Theory.Langlands.StandardSections.separated}
+  \leanok
+  \uses{lem:ss_positive,thm:pc_pure,thm:st_wall,prop:langlands_95,prop:packet_wall}
+  Fix the first and the mixed induction on the same linear
+  coordinates. Use the pure models of Theorem~\ref{thm:pc_pure}
+  and the two presentations on evaluated standard families of
+  Theorem~\ref{thm:st_wall}. Let $\alpha(x)$ be the first label
+  of the linear input $x$ and $\beta(y)$ the ambient label of
+  the residual input $y$ on the special group.
+  Write $Z_{x,y}$ for the actual ordinary mixed induction.
+  In the entire ordinary character space,
+  \[
+     \Theta_{Z_{x,y}} =
+       \Theta_{\pi_{\varphi_\nu(\alpha(x),\beta(y))}} .
+  \]
+  Under smooth finite length, the $Z_{x,y}$ are irreducible
+  and two of them are isomorphic exactly when their inputs agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the linear basis vector indexed by $x$ the first transfer
+  is the unit vector at $\alpha(x)$. The matching of the linear
+  bases makes the Levi character in the second induction the
+  tensor coordinate of $x$ and $\beta(y)$. Apply (9.5) there.
+  Proposition 6.16 gives a single irreducible coordinate with
+  coefficient one, including vanishing of every other coordinate.
+  Lemma~\ref{lem:ss_positive} identifies the actual induction
+  with this irreducible. Injectivity of both label maps and of
+  $\varphi_\nu$ separates the inputs. No count of mixed
+  irreducibles enters this argument.
+\end{proof}
+
+\begin{theorem}[The actual parameterization]
+  \label{thm:ss_classes}
+  \lean{BMSZ.Theory.Langlands.StandardSections.Single, BMSZ.Theory.Langlands.StandardSections.direct, BMSZ.Theory.Langlands.StandardSections.Oriented, BMSZ.Theory.Langlands.StandardSections.oriented, BMSZ.Theory.Langlands.StandardSections.Both, BMSZ.Theory.Langlands.StandardSections.double}
+  \lean{BMSZ.Theory.Langlands.StandardSections.Models, BMSZ.Theory.Langlands.StandardSections.Models.blocks, BMSZ.Theory.Langlands.StandardSections.Models.comparison, BMSZ.Theory.Langlands.StandardSections.Models.theorem_2_3}
+  \lean{BMSZ.Theory.Paper.Representatives.reindex, BMSZ.Theory.Paper.Atlas.same, BMSZ.Theory.Paper.Atlas.induced, BMSZ.Theory.Langlands.StandardSections.Models.enumeration, BMSZ.Theory.Langlands.StandardSections.Models.representatives, BMSZ.Theory.Langlands.StandardSections.Models.classification}
+  \leanok
+  \uses{prop:ss_character,thm:ra_paper,thm:par_same,thm:paper_2_1}
+  Assume the preceding standard presentations, a registered
+  parabolic family and the connected packet identifications.
+  Use one of the three geometric restriction models in
+  Theorem~\ref{thm:ra_paper}. Fix the construction on the good
+  packet, the differentiated atlas and the identification of
+  the full ideal. Then
+  \[
+     (x,y)\longmapsto [\,Y_{x,y}\,]
+  \]
+  is a bijection from the linear packet times the full residual
+  packet to the topological isomorphism classes in (2.2).
+  Here $Y_{x,y}$ is the original full normalized induction,
+  $y$ now denotes a full residual parameter, and brackets denote
+  the quotient by continuous equivariant isomorphism. The
+  classes have the stated cardinality and every action in
+  (2.2) is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The computation of the Levi coordinate in
+  Proposition~\ref{prop:ss_character} supplies the ordinary
+  model for each flag. For one sheet use the restriction
+  intertwiner. For two determinant twists compare the residual
+  summand with its conjugate and restrict sections along the
+  special subgroup. For the two maximal flags take the projection
+  to the chosen Pfaffian block. These are the three comparisons
+  of Theorem~\ref{thm:ra_paper}. They give the hypotheses of
+  Theorem~\ref{thm:par_same} with no extra equation on the mixed
+  irreducible characters.
+
+  Denote the resulting packet bijection by $f$. Its value at
+  $(x,y)$ intertwines with $Y_{x,y}$. Transport simplicity
+  along this isomorphism. Both labels are now irreducible in
+  the original atlas, so separation gives equality of the
+  labels themselves. The full ideal identifies that packet
+  with the labels annihilated in (2.2). Relabel the
+  representatives by $f$ and take the quotient. Since the
+  representatives are literally $Y_{x,y}$, the displayed
+  formula follows. Transport their invariant forms to all
+  realizations by the same argument as in
+  Theorem~\ref{thm:paper_2_1}.
+\end{proof}

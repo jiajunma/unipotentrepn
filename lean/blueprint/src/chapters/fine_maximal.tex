@@ -1,0 +1,38 @@
+\section{Recovering the inner compact subgroup}
+\label{sec:fv_maximal}
+
+\begin{lemma}[Compact image containing the orthogonal group]
+  \label{lem:fv_maximal}
+  \lean{BMSZ.Theory.FineMaximal.gram, BMSZ.Theory.FineMaximal.gram_continuous, BMSZ.Theory.FineMaximal.invariant, BMSZ.Theory.FineMaximal.positive, BMSZ.Theory.FineMaximal.Invariant, BMSZ.Theory.FineMaximal.Invariant.off, BMSZ.Theory.FineMaximal.Invariant.diagonal, BMSZ.Theory.FineMaximal.Invariant.scalar, BMSZ.Theory.FineMaximal.maximal}
+  \leanok
+  Let $m$ be a continuous real matrix representation of a compact group.
+  If its image contains the full orthogonal group in these coordinates,
+  then every $m(k)$ is orthogonal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $B=\int m(k)m(k)^t\,dk$. Left invariance gives
+  $m(g)B m(g)^t=B$. Each diagonal entry of the integrand is
+  nonnegative and equals one at the identity. Thus $B_{ii}>0$.
+  The coordinate reflections kill all off-diagonal entries of $B$.
+  The permutation matrices force the diagonal entries to coincide.
+  In positive dimension divide the invariance identity by this
+  common entry. In dimension zero the matrix identity is automatic.
+\end{proof}
+
+\begin{proposition}[The inner compact group in induction by stages]
+  \label{prop:fv_inner}
+  \lean{BMSZ.Theory.FineMaximal.block, BMSZ.Theory.FineMaximal.continuous_block, BMSZ.Theory.FineMaximal.contains, BMSZ.Theory.FineMaximal.standard, BMSZ.Theory.FineMaximal.from_outer, BMSZ.Theory.FineMaximal.Geometry, BMSZ.Theory.FineMaximal.Geometry.inner, BMSZ.Theory.FineMaximal.Geometry.aligned}
+  \leanok
+  \uses{lem:fv_maximal,prop:fu_blocks,thm:fu_models}
+  In Theorem~\ref{thm:fu_models} the condition on the inner compact
+  subgroup is redundant. Its equality with $\prod_j\mathrm O(b_j)$
+  follows from the compact projection of the outer stage.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The block map of the outer stage sends $K\cap P_b$ into the
+  compact subgroup of the inner model. By Proposition~\ref{prop:fu_blocks}
+  every tuple of orthogonal matrices occurs. Apply Lemma~\ref{lem:fv_maximal}
+  to each coordinate of the compact subgroup to obtain the reverse inclusion.
+\end{proof}

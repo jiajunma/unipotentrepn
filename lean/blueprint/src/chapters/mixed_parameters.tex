@@ -138,8 +138,8 @@ for parabolic induction only when the parabolic is used.
   \leanok
   \uses{prop:mx_preservation,prop:gp_smooth,def:scoped_orbit}
   The smooth category on the original atlas extends to the enlarged
-  one. For a registered orbit frame at a mixed parameter it gives the
-  smooth block of the parabolic comparison.
+  one. Together with the primitive ideal test at a mixed parameter
+  it gives the smooth block of the parabolic comparison.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -148,8 +148,8 @@ for parabolic induction only when the parabolic is used.
   curves are the same. This gives the required presentation, including
   completeness. Transport the character lines by the same coordinate
   equality. Take the differentiated action of each representative
-  from this category. The frame registration still supplies the
-  bounded annihilator theorem for the mixed row. The open-support
+  from this category. Apply the primitive ideal test only to its
+  bounded irreducible representatives. The open-support
   theorem in the good-parity recursion is only used at good parameters.
 \end{proof}
 
@@ -178,6 +178,73 @@ for parabolic induction only when the parabolic is used.
   a consequence of the relevance test.
 \end{proof}
 
+\begin{proposition}[The annihilator before induction]
+  \label{prop:mx_cut}
+  \lean{BMSZ.Theory.MixedParameter.single, BMSZ.Theory.MixedParameter.oriented_empty, BMSZ.Theory.MixedParameter.determines}
+  \lean{BMSZ.Theory.MixedParameter.Bound, BMSZ.Theory.MixedParameter.dense, BMSZ.Theory.MixedParameter.cut, BMSZ.Theory.MixedParameter.stable, BMSZ.Theory.MixedParameter.StableBound, BMSZ.Theory.MixedParameter.cut_of_stable, BMSZ.Theory.MixedParameter.stable_of_frame}
+  \leanok
+  \uses{prop:mx_opposite,lem:mx_block,lem:ten_ann,prop:primitive_choice,lem:primitive_transport,prop:central_real}
+  Let $X$ run through the genuine irreducible Casselman--Wallach
+  representatives with the prescribed invariant infinitesimal
+  character and with associated variety bounded by the dual orbit.
+  Assume the bounded annihilator theorem in the form
+  \[
+    K\subseteq \operatorname{Ann}(X_{\mathrm{fin}}),
+  \]
+  where $X_{\mathrm{fin}}$ consists of the compact-finite vectors.
+  Then $\operatorname{Ann}(X)$ is the exact ideal used in the
+  selected chart. This conclusion uses the second-chart hypothesis
+  of Proposition~\ref{prop:mx_opposite} in the exceptional case.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compact-finite vectors are dense and the differentiated operators
+  are weakly continuous, so Lemma~\ref{lem:ten_ann} transfers the
+  inclusion to $X$. For a single maximal ideal equality follows
+  from $X\ne0$. If the two ideals are distinct on the full real
+  orthogonal group, a reflection exchanges them. Hence the
+  annihilator is exactly their intersection by
+  Proposition~\ref{prop:primitive_choice}.
+
+  On the quaternionic group each ideal is stable. The common kernel
+  of one ideal is closed and invariant. Irreducibility gives one of
+  the two maximal ideals as the annihilator, again by
+  Proposition~\ref{prop:primitive_choice}. Equality with the opposite
+  ideal would put this very representative in the opposite chart.
+  The relevance test and the registered count for branch
+  $\mathrm{II}$ make that chart empty. This argument uses neither a
+  count for branch $\mathrm{I}$ nor the induction bijection.
+\end{proof}
+
+\begin{lemma}[Evaluation on the actual labels]
+  \label{lem:mx_evaluation}
+  \lean{BMSZ.Theory.MixedParameter.TranslationAt, BMSZ.Theory.MixedParameter.TranslationAt.finite, BMSZ.Theory.MixedParameter.TranslationAt.packet, BMSZ.Theory.MixedParameter.Evaluated, BMSZ.Theory.MixedParameter.Evaluated.connected}
+  \lean{BMSZ.Theory.MixedParameter.Opposite, BMSZ.Theory.MixedParameter.opposite_second, BMSZ.Theory.MixedParameter.opposite_empty, BMSZ.Theory.MixedParameter.Boundary, BMSZ.Theory.MixedParameter.Boundary.whole, BMSZ.Theory.MixedParameter.Boundary.missing, BMSZ.Theory.MixedParameter.outside_evaluation}
+  \leanok
+  \uses{prop:mx_opposite,def:gp_input,def:main_packets}
+  Take the coherent continuation problem for the stated partition
+  and signature. Let $V$ be its finite-dimensional space after the
+  orbit cutoff and let $U$ be the set of actual representatives.
+  Suppose that evaluation $V\to\mathbb C^U$ takes a basal value
+  $\mathbf 1_{\{u\}}$ for every $u\in U$. Then $U$ is finite.
+  Register the problem with these coordinates and the specified
+  branch. For the opposite chart in type $D^*$ this gives precisely
+  the second-chart identification. For a signature outside the
+  parabolic range the appropriate evaluation and restriction data
+  imply emptiness of the packet and a construction count of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose one preimage of each coordinate function. They are linearly
+  independent because their images are. Evaluation can now be recorded
+  with this finite label set, so the identification on labels is the
+  identity. For the exterior signatures use the full packet on a
+  single sheet, the restriction summands for a disconnected group,
+  and the first oriented set of summands in positive very even
+  type $D$. In each case the relevance test gives emptiness and the
+  signature test gives zero in the construction count.
+\end{proof}
+
 \begin{theorem}[The mixed row of JAMS Theorem 2.1]
   \label{thm:mx_unitary}
   \lean{BMSZ.Theory.MixedParameter.special, BMSZ.Theory.MixedParameter.row, BMSZ.Theory.MixedParameter.conclusions, BMSZ.Theory.MixedParameter.theorem_2_1}
@@ -203,17 +270,21 @@ for parabolic induction only when the parabolic is used.
 
 \begin{theorem}[The induction map in JAMS Theorem 2.3]
   \label{thm:mx_induction}
+  \lean{BMSZ.Theory.MixedParameter.SectionData, BMSZ.Theory.MixedParameter.Sections.of_stable, BMSZ.Theory.MixedParameter.Sections.of_frame, BMSZ.Theory.MixedParameter.of_evaluation}
   \lean{BMSZ.Theory.MixedParameter.residual, BMSZ.Theory.MixedParameter.residual_classes, BMSZ.Theory.MixedParameter.outside, BMSZ.Theory.MixedParameter.Sections, BMSZ.Theory.MixedParameter.Sections.source, BMSZ.Theory.MixedParameter.Sections.family, BMSZ.Theory.MixedParameter.Sections.fits}
   \lean{BMSZ.Theory.MixedParameter.Sections.input, BMSZ.Theory.MixedParameter.Sections.theorem_2_3, BMSZ.Theory.MixedParameter.Sections.conclusions}
   \leanok
-  \uses{prop:mx_preservation,lem:mx_block,prop:par_sections,prop:par_tests,thm:par_same,thm:ra_paper,thm:mx_unitary}
+  \uses{prop:mx_preservation,lem:mx_block,prop:mx_cut,lem:mx_evaluation,prop:par_sections,prop:par_tests,thm:par_same,thm:ra_paper,thm:mx_unitary}
   Write $U_{\mathrm b}$ for the linear packet and $U_{\mathrm g}$
   for the original good packet at the reduced signature. Suppose
   the linear model is registered. Give an isotropic subspace of
   dimension $|\lambda_{\mathrm b}|$ and normalized sections for
   every member of $U_{\mathrm b}\times U_{\mathrm g}$ with
-  Casselman--Wallach output. Assume the orbit and induction frames
-  are registered and the corresponding ordinary or restriction
+  Casselman--Wallach output. Assume the stable ideal inclusion
+  of Proposition~\ref{prop:mx_cut} and, in the exceptional case,
+  the opposite evaluation of Lemma~\ref{lem:mx_evaluation}.
+  Suppose the induction frames are registered and the applicable
+  ordinary or restriction
   comparison of Theorem~\ref{thm:ra_paper} is given. Normalized
   induction then defines a bijection from this product to the packet
   in the chosen chart. It identifies the actions and their associated
@@ -227,7 +298,9 @@ for parabolic induction only when the parabolic is used.
   residual partition has good parity, so
   Proposition~\ref{prop:mx_preservation} identifies the two residual
   packets on each underlying representative. Use this identification
-  on the second factor and leave the linear factor fixed. Insert the
+  on the second factor and leave the linear factor fixed.
+  Proposition~\ref{prop:mx_cut} supplies the primitive ideal test
+  before any composition factors are computed. Insert the
   differentiated block, its cover and the cycle test of
   Proposition~\ref{prop:mx_stage} into the parabolic family.
   Its normalized section at each input is the given section there.

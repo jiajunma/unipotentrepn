@@ -1,0 +1,181 @@
+\chapter{Compact induction in stages}
+\label{chap:fine_stage}
+
+The quotient constructed using integration on the real Levi
+uses two successive section spaces. We derive both compact
+pictures from those very spaces, including in the presence
+of a metaplectic kernel. We do not require a second global
+realization of the full principal series.
+
+\section{Lifting the scalar compact function}
+
+\begin{definition}[Compact square]
+  \label{def:fu_square}
+  \lean{BMSZ.Theory.FineStage.Square, BMSZ.Theory.FineStage.Law}
+  \leanok
+  Let $r:H\to K$ be the outer compact stabilizer map,
+  $p:H\to W$ the surjection to the inner compact group, and
+  $j:L\to W$ the inner stabilizer map. Let $N$ have maps
+  $s:N\to H$, $t:N\to L$ realizing every pair satisfying
+  $p(h)=j(l)$ and obeying $ps=jt$.
+  For characters $a$ on $H$ and $\beta$ on $L$, prescribe
+  the covariance
+  \[
+    f(r(s(z))k)=a(s(z))\beta(t(z))f(k).
+  \]
+  In the topological assertions all indicated homomorphisms
+  used for descent are continuous, the groups are compact and
+  $W$ is Hausdorff.
+\end{definition}
+
+\begin{lemma}[Descent on the compact fibre]
+  \label{lem:fu_fibre}
+  \lean{BMSZ.Theory.FineStage.Square.shift, BMSZ.Theory.FineStage.Square.independent, BMSZ.Theory.FineStage.Square.restrict, BMSZ.Theory.FineStage.Square.fibre, BMSZ.Theory.FineStage.Square.fibre_apply, BMSZ.Theory.FineStage.Square.fibre_covariant, BMSZ.Theory.FineStage.Square.fibre_finite, BMSZ.Theory.FineStage.Square.fibre_continuous}
+  \leanok
+  \uses{def:fu_square}
+  Given a continuous right finite $f$ with this covariance,
+  the formula
+  \[
+       g_k(p(h))=a(h^{-1})f(r(h)k)
+  \]
+  gives a continuous right finite function on $W$ with left
+  transformation law $\beta$ on $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two representatives differ by an element of the kernel of $p$.
+  Apply covariance with $l=1$. The resulting function is continuous
+  since the surjection from the compact group is a quotient map.
+  For the left transformation law use a lift of $(h,l)$ with
+  $p(h)=j(l)$. For right finiteness choose any section of $p$.
+  Restriction along this section, multiplied by the inverse
+  character, is linear on the finite-dimensional translate
+  span of $f$. The right translates of $g_k$ belong to its image.
+\end{proof}
+
+\begin{lemma}[Weak smoothness of a finite family]
+  \label{lem:fu_smooth}
+  \lean{BMSZ.Theory.FineStage.coefficient, BMSZ.Theory.FineStage.coefficient_finite, BMSZ.Theory.FineStage.coefficient_continuous, BMSZ.Theory.FineStage.smooth}
+  \leanok
+  \uses{lem:fs_smooth}
+  For an arbitrary linear map $T$ on scalar functions, with
+  values in a topological vector space, the function
+  $k\mapsto T(R_k f)$ is weakly smooth for every continuous
+  right finite $f$, where $R_k f(x)=f(xk)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose $T$ with a continuous linear functional.
+  On the finite-dimensional orbit span the resulting functional
+  is continuous. Its coefficients are continuous and still
+  right finite, so the directional derivative test applies
+  to every order.
+\end{proof}
+
+\begin{proposition}[Recovery of the inducing vector]
+  \label{prop:fu_vector}
+  \lean{BMSZ.Theory.FineStage.Square.read, BMSZ.Theory.FineStage.Square.read_injective, BMSZ.Theory.FineStage.Square.inner, BMSZ.Theory.FineStage.Square.realize}
+  \leanok
+  \uses{lem:fu_fibre,lem:fu_smooth,def:fe_picture}
+  Suppose the inner representation $X$ has the scalar picture
+  on $W$ with character $\beta$. Write $E_w$ for evaluation.
+  For every $f$ as above there is a weakly smooth $v:K\to X$
+  such that
+  \[
+       v(r(h)k)=a(h)X(p(h))v(k),\qquad E_1v(k)=f(k).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The linear map $x\mapsto(h\mapsto a(h)E_{p(h)}x)$
+  is injective since $p$ is surjective and evaluations separate.
+  Lemma~\ref{lem:fu_fibre} and inner compact extension put
+  $h\mapsto f(r(h)k)$ in its image.
+  Apply a fixed linear left inverse to recover $v(k)$.
+  Lemma~\ref{lem:fu_smooth} applies to the composite of
+  restriction and this left inverse. The two identities
+  follow by testing the recovered vector against every evaluation.
+\end{proof}
+
+\begin{proposition}[Composition of compact pictures]
+  \label{prop:fu_compose}
+  \lean{BMSZ.Theory.FineStage.Vector, BMSZ.Theory.FineStage.Vector.line, BMSZ.Theory.FineStage.Square.compose}
+  \leanok
+  \uses{prop:fu_vector}
+  For vector-valued outer compact sections with the stated
+  transformation law, composition of evaluations with $E_1$
+  gives a scalar compact picture for $N$. For an inducing line
+  the vector picture itself gives the scalar one for $H$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Translate by lifts of $W$ to see separation. The commuting
+  square gives covariance. Apply the outer smooth extension
+  property to the vectors of Proposition~\ref{prop:fu_vector}.
+\end{proof}
+
+\section{The actual normalized section spaces}
+
+\begin{lemma}[Vector extension in the outer group]
+  \label{lem:fu_normalized}
+  \lean{BMSZ.Theory.FineStage.step, BMSZ.Theory.FineStage.step_one, BMSZ.Theory.FineStage.step_mul, BMSZ.Theory.FineStage.extend, BMSZ.Theory.FineStage.extend_apply, BMSZ.Theory.FineStage.extend_compact, BMSZ.Theory.FineStage.extend_covariant, BMSZ.Theory.FineStage.Coordinates, BMSZ.Theory.FineStage.step_coordinates, BMSZ.Theory.FineStage.step_compact, BMSZ.Theory.FineStage.vector}
+  \leanok
+  \uses{lem:fe_normalized}
+  Let $G=QK$ with the given normalized sections of the outer
+  representation. Write $T(q)=\delta_Q(q)^{1/2}a(q)X(b(q))$
+  in its Levi coordinates. If $v$ on $K$ transforms by $T$
+  on $K\cap Q$, then $V(qk)=T(q)v(k)$ is well defined,
+  is covariant and restricts to $v$.
+  The full model tested for smoothness on $K$ therefore yields
+  the required vector compact picture.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The transition operators multiply by the character and
+  representation laws. For $qk=q'k'$ the element
+  $q^{-1}q'=k(k')^{-1}$ lies in the compact intersection.
+  The two expressions for $V$ consequently agree. Its restriction
+  to $K$ is already smooth. A continuous positive modulus is
+  trivial on the compact intersection.
+\end{proof}
+
+\begin{proposition}[The square for the real Levi]
+  \label{prop:fu_blocks}
+  \lean{BMSZ.Theory.FineStage.StandardCompact, BMSZ.Theory.FineStage.assemble, BMSZ.Theory.FineStage.quotient, BMSZ.Theory.FineStage.quotient_onto, BMSZ.Theory.FineStage.quotient_continuous, BMSZ.Theory.FineStage.inner, BMSZ.Theory.FineStage.square, BMSZ.Theory.FineStage.fullValue, BMSZ.Theory.FineStage.compact_intersection, BMSZ.Theory.FineStage.principal}
+  \leanok
+  \uses{prop:fu_compose,lem:fu_normalized,prop:fr_minimal,prop:fm_projection,thm:fs_global}
+  For the nested flags take $H=K\cap P_b$, $W=\prod_j\mathrm O(b_j)$,
+  $L=W\cap B_b$, and $N=K\cap P_0$.
+  Restriction to the blocks realizes the compact square, hence
+  gives the scalar picture for the two successive inductions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Assemble a tuple of orthogonal matrices into one block diagonal
+  element and lift it by Proposition~\ref{prop:fm_projection}.
+  The pullback condition is precisely the defining condition for
+  $P_0$. Use the global smooth inner realization and the outer
+  compact model, then apply Proposition~\ref{prop:fu_compose}.
+\end{proof}
+
+\begin{theorem}[The stages giving the quotient suffice]
+  \label{thm:fu_models}
+  \lean{BMSZ.Theory.FineStage.Aligned, BMSZ.Theory.FineStage.bottomValue, BMSZ.Theory.FineStage.Aligned.pictures, BMSZ.Theory.FineStage.Aligned.ordinary, BMSZ.Theory.FineStage.Aligned.genuine}
+  \leanok
+  \uses{prop:fu_blocks,thm:fr_model,thm:fm_model}
+  Use the two induction stages of the real GL quotient
+  with the given topology, flag stabilizer, compact groups and
+  block quotient. Assume continuity of the outer modulus and use
+  one-parameter directions for the weak smoothness test.
+  Fix the trivial outer twist or the genuine character given by
+  the chosen lift to (2.6). The full series and the parabolic
+  quotient then have a common admissible fine family of degree one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Identify the vector-valued outer action in the supplied block
+  coordinates. Use Proposition~\ref{prop:fu_blocks} on the full model
+  and its line version on the quotient. The two computed
+  characters agree with the ones in Theorem~\ref{thm:fr_model}.
+  The compact multiplicity result applies to both.
+\end{proof}

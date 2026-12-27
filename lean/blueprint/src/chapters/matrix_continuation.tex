@@ -1,0 +1,168 @@
+\chapter{Continuation on the weight coset of the packet}
+\label{chap:matrix_continuation}
+
+\section{The action on coherent functions}
+
+\begin{proposition}[Counting, (3.1) and (3.2)]
+  \label{prop:matrix_continuation}
+  \lean{BMSZ.Counting.RealTorus.Coherent.Coset, BMSZ.Counting.RealTorus.Coherent.Coset.perm, BMSZ.Counting.RealTorus.Coherent.Coset.one_linear, BMSZ.Counting.RealTorus.Coherent.Coset.mul_linear, BMSZ.Counting.RealTorus.Coherent.Coset.comp}
+  \lean{BMSZ.Counting.RealTorus.Coherent.System.Invariant, BMSZ.Counting.RealTorus.Coherent.System.Invariant.stable, BMSZ.Counting.RealTorus.Coherent.System.continuation, BMSZ.Counting.RealTorus.Coherent.System.continuation_apply}
+  \lean{BMSZ.Counting.RealTorus.Coherent.System.Morphism, BMSZ.Counting.RealTorus.Coherent.System.Morphism.push, BMSZ.Counting.RealTorus.Coherent.System.Morphism.intertwiner, BMSZ.Counting.RealTorus.Coherent.System.Morphism.intertwiner_apply}
+  \leanok
+  \uses{def:matrix_coset_translation}
+  Let $W$ act on the coset in lattice coordinates by maps
+  $A_w$ with linear parts $L_w$, so
+  $A_w(\nu+\beta)=A_w\nu+L_w\beta$. Assume
+  $K_{A_w\nu}=K_\nu$ and $L_w M_F=M_F$ for every weight multiset.
+  The assignment
+  \[
+     (\sigma(w)x)(\nu)=x(A_{w^{-1}}\nu)
+  \]
+  defines a representation on the coherent space.
+  A linear map preserving blocks and commuting with the
+  corresponding tensor operators acts by postcomposition,
+  equivariantly, when the corresponding weight multisets agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The block condition is immediate. For the tensor equation at
+  $\nu$ use the equation at $A_{w^{-1}}\nu$ and reindex its
+  multiset of weights by $L_{w^{-1}}$. Inversion gives the
+  correct order in the product of two operators. A linear map
+  of coefficient spaces distributes over the sum and commutes
+  with precomposition.
+\end{proof}
+
+\begin{corollary}[Equivariance on the smaller coset]
+  \label{cor:matrix_continuation_restriction}
+  \lean{BMSZ.Counting.RealTorus.Coherent.System.Inclusion.intertwiner, BMSZ.Counting.RealTorus.Coherent.System.Inclusion.equivariant_restriction}
+  \leanok
+  \uses{prop:matrix_continuation,thm:matrix_coset_restriction}
+  If a homomorphism $\phi\colon H\to W$ satisfies
+  $A_{\phi(h)}(a+j\mu)=a+jB_h\mu$ for the two actions in
+  lattice coordinates, restriction intertwines the $H$-actions.
+  Under the regular evaluation hypotheses it is an isomorphism
+  of $H$-modules.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Evaluate at $\mu$ and use the displayed identity for $h^{-1}$.
+  Apply Theorem~\ref{thm:matrix_coset_restriction}.
+\end{proof}
+
+\section{The actual signed group}
+
+\begin{lemma}[Affine action in doubled coordinates]
+  \label{lem:matrix_continuation_signed}
+  \lean{BMSZ.Counting.RealTorus.Coherent.Signed.weight, BMSZ.Counting.RealTorus.Coherent.Signed.weight_apply, BMSZ.Counting.RealTorus.Coherent.Signed.weight_inj, BMSZ.Counting.RealTorus.Coherent.Signed.linear, BMSZ.Counting.RealTorus.Coherent.Signed.linear_one, BMSZ.Counting.RealTorus.Coherent.Signed.linear_mul, BMSZ.Counting.RealTorus.Coherent.Signed.affine_exists, BMSZ.Counting.RealTorus.Coherent.Signed.act, BMSZ.Counting.RealTorus.Coherent.Signed.weight_act, BMSZ.Counting.RealTorus.Coherent.Signed.weight_add, BMSZ.Counting.RealTorus.Coherent.Signed.action}
+  \leanok
+  \uses{lem:real_odd_coset,prop:real_even_cross,prop:matrix_continuation}
+  Let $B,G$ index the bad and good coordinates. Put $m=1$ for
+  $B$ and $M$ series, and $m=0$ for the other four series.
+  Define
+  \[
+      d_m(\nu)=(2\nu_B+1-m,\ 2\nu_G+m).
+  \]
+  For each pair of signed permutations $u$ acting on the two
+  blocks there is a unique affine action satisfying
+  $d_m(A_u\nu)=u\,d_m(\nu)$. Its linear part is the usual
+  signed action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each coordinate of the image has the correct parity, hence
+  lies in the image of the injection $d_m$. Injectivity gives
+  the group law, and
+  $d_m(\nu+\beta)=d_m(\nu)+2\beta$ gives the linear part.
+\end{proof}
+
+\begin{theorem}[Ambient and integral groups on the matrix table]
+  \label{thm:matrix_continuation_group}
+  \lean{BMSZ.Counting.RealTorus.Coherent.Signed.undo, BMSZ.Counting.RealTorus.Coherent.Signed.undo_half, BMSZ.Counting.RealTorus.Coherent.Signed.undo_parity, BMSZ.Counting.RealTorus.Coherent.Signed.undoPair, BMSZ.Counting.RealTorus.Coherent.Signed.undo_joint, BMSZ.Counting.RealTorus.Coherent.Signed.undo_range}
+  \lean{BMSZ.Counting.RealTorus.Coherent.Signed.goodHalf, BMSZ.Counting.RealTorus.Coherent.Signed.Indices, BMSZ.Counting.RealTorus.Coherent.Signed.allowed, BMSZ.Counting.RealTorus.Coherent.Signed.Coordinates, BMSZ.Counting.RealTorus.Coherent.Signed.finite_coordinates, BMSZ.Counting.RealTorus.Coherent.Signed.transport, BMSZ.Counting.RealTorus.Coherent.Signed.coordinates}
+  \lean{BMSZ.Counting.RealTorus.Coherent.Signed.coset, BMSZ.Counting.RealTorus.Coherent.Signed.integral, BMSZ.Counting.RealTorus.Coherent.Signed.acts, BMSZ.Counting.RealTorus.Coherent.Signed.integral_act, BMSZ.Counting.RealTorus.Coherent.Signed.integral_linear, BMSZ.Counting.RealTorus.Coherent.Signed.Lattice, BMSZ.Counting.RealTorus.Coherent.Signed.matrix, BMSZ.Counting.RealTorus.Coherent.Signed.matrix_integral}
+  \lean{BMSZ.Counting.RealTorus.Coherent.Signed.display, BMSZ.Counting.RealTorus.Coherent.Signed.display_injective, BMSZ.Counting.RealTorus.Coherent.Signed.Preserves, BMSZ.Counting.RealTorus.Coherent.Signed.preserves_iff, BMSZ.Counting.RealTorus.Coherent.Signed.allowed_iff, BMSZ.Counting.RealTorus.Coherent.Signed.full_group, BMSZ.Counting.RealTorus.Coherent.Signed.matrix_group}
+  \lean{BMSZ.Theory.Packet.integral_invariant, BMSZ.Theory.Packet.restriction_on_functions}
+  \leanok
+  \uses{lem:matrix_continuation_signed,thm:matrix_packet_frames}
+  In the coordinate lattice of the packet the ambient group
+  of $T_V$ maps injectively to the signed permutations of
+  $B\sqcup G$. Its image consists exactly of the elements
+  preserving the doubled coset, with sign product one in
+  $D,D^*$. The integral embedding acts through the given
+  integral coordinates of the packet on both the lattice
+  and the coherent space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The parity test separates the two blocks. When orientation
+  is required, the two sign products must agree. For the
+  finite tables this gives the full product in $B,C,M$ and
+  the joint subgroup in $D$. In the quaternionic cases undo
+  the pairing of the bad letters and conjugation by the
+  chosen branch change. This preserves sign product and
+  recovers the original bad component on every integral
+  element, giving the full product in $C^*$ and the joint
+  subgroup in $D^*$. Transport along the group isomorphism
+  of Theorem~\ref{thm:matrix_packet_frames}. The resulting
+  square with the integral embedding commutes. Apply (3.1)
+  for the assertion on coherent functions.
+\end{proof}
+
+\section{A test at one weight}
+
+\begin{lemma}[Scalars on the chosen representatives]
+  \label{lem:matrix_continuation_scalar}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.scalar, BMSZ.Counting.Cartans.OrbitTable.scalar_one, BMSZ.Counting.Cartans.OrbitTable.scalar_mul, BMSZ.Counting.Cartans.OrbitTable.scalar_return, BMSZ.Counting.Cartans.OrbitTable.scalar_base, BMSZ.Counting.Cartans.OrbitTable.Test, BMSZ.Counting.Cartans.OrbitTable.test_one, BMSZ.Counting.Cartans.OrbitTable.test_mul, BMSZ.Counting.Cartans.OrbitTable.generatorTests}
+  \leanok
+  \uses{lem:matrix_generator_product,lem:matrix_generator_schreier}
+  Set $d(g,x)=\eta_c(\dot{(gx)}^{-1}g\dot x)$ for $x\in X_c$.
+  If a basis satisfies the triangular condition on generators
+  with leading coefficient $d(s,x)$, then the return tests of
+  Definition~\ref{def:matrix_generator_rules} follow.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The representative changes multiply, so
+  $d(gh,x)=d(g,hx)d(h,x)$. The same product law for leading
+  coefficients extends the equality from the generators. At
+  an identity coset each returning coefficient is the value
+  of the stabilizer character, independent of the representative.
+\end{proof}
+
+\begin{theorem}[One regular weight suffices for the coefficient tests]
+  \label{thm:matrix_continuation_test}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.lower, BMSZ.Counting.Cartans.OrbitTable.values, BMSZ.Counting.Cartans.OrbitTable.below_zero, BMSZ.Counting.Cartans.OrbitTable.AtWeight, BMSZ.Counting.Cartans.OrbitTable.lift_test, BMSZ.Counting.Cartans.OrbitTable.test_at_weight, BMSZ.Counting.Cartans.OrbitTable.decomposition_at_weight}
+  \lean{BMSZ.Theory.Packet.standard_at_weight, BMSZ.Theory.Packet.reduce_at_weight}
+  \leanok
+  \uses{thm:matrix_continuation_group,lem:matrix_continuation_scalar,prop:matrix_generator_trace}
+  Identify the whole module of the packet with the integral
+  continuation action on a space of coherent functions.
+  Let $b_x$ be a basis indexed by the matrix parameters.
+  Suppose evaluation at $\nu$ is injective and, for some
+  levels $r$ constant on cross orbits and generators $s$ of
+  the full cross group, one has in the coefficient space
+  \[
+    b_x(A_{s^{-1}}\nu)-d(s,x)b_{sx}(\nu)
+       \ \in\ \operatorname{span}_{\mathbb C}
+           \{b_y(\nu)\mid r(y)<r(x)\}.
+  \]
+  Then the full induced decomposition holds. Together with
+  the first five inputs of Definition~\ref{def:packet} this
+  gives the packet count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluation takes the span of the lower basis vectors onto
+  the displayed span. By injectivity the relation lifts to
+  coherent functions. A coordinate functional of level at
+  least $r(x)$ vanishes on the lower span. Hence the only
+  possible coefficient at those levels is the prescribed
+  one at $sx$. Apply the preceding lemma and
+  Proposition~\ref{prop:matrix_generator_trace}.
+\end{proof}
+
+The regular part of Counting, Theorem~4.1, gives the required
+injectivity. The displayed comparisons of values in the
+Grothendieck space remain representation-theoretic input for
+an application of this criterion.

@@ -12,7 +12,7 @@ the parabolic induction.
 
 \begin{definition}[Ambient induction]
   \label{def:ambient_induction}
-  \lean{BMSZ.Theory.Position.action, BMSZ.Theory.Position.Regular, BMSZ.Theory.Position.Regular.smooth, BMSZ.Theory.Position.Regular.presents, BMSZ.Theory.Position.BoundedClass, BMSZ.Theory.Position.SmoothBlock, BMSZ.LocalAssumptions.finiteLength, BMSZ.Theory.AmbientInduction, BMSZ.Theory.AmbientInduction.Tested}
+  \lean{BMSZ.Theory.Position.action, BMSZ.Theory.Position.Regular, BMSZ.Theory.Position.Regular.smooth, BMSZ.Theory.Position.Regular.presents, BMSZ.Theory.Position.BoundedClass, BMSZ.Theory.Position.PrimitiveCut, BMSZ.Theory.Position.SmoothBlock, BMSZ.LocalAssumptions.finiteLength, BMSZ.Theory.AmbientInduction, BMSZ.Theory.AmbientInduction.Tested}
   \leanok
   \uses{def:good_charts,def:scoped_orbit,lem:reduction_levi}
   Fix the infinitesimal parameter, the real form and a set of
@@ -21,6 +21,9 @@ the parabolic induction.
   their Fréchet topology and compatible differentiated actions.
   Finite length in the registered category gives a series with
   closed inclusions, open quotient maps and irreducible quotients.
+  The primitive ideal test concerns genuine irreducible representatives
+  at this position with the given central character and orbit bound.
+  Their smooth annihilator must equal the ideal of the chart.
 
   Let $H$ be the packet on the linear factor, $V$ the full packet
   for the good part and $U$ the target packet. For $(x,v)\in H\times V$
@@ -67,7 +70,7 @@ the parabolic induction.
 
 \begin{proposition}[Packet support and cycle expansion]
   \label{prop:ambient_support}
-  \lean{BMSZ.Theory.OrbitFrame.PrimitiveTheory.bk, BMSZ.Theory.Position.simple, BMSZ.Theory.Position.BoundedClass.belongs, BMSZ.Theory.Position.SmoothBlock.factors, BMSZ.Theory.AmbientInduction.supported, BMSZ.Theory.AmbientInduction.multiplicity, BMSZ.Theory.AmbientInduction.series, BMSZ.Theory.AmbientInduction.cycle}
+  \lean{BMSZ.Theory.OrbitFrame.PrimitiveTheory.bk, BMSZ.Theory.Position.simple, BMSZ.Theory.Position.BoundedClass.belongs, BMSZ.Theory.Position.PrimitiveCut.of_frame, BMSZ.Theory.Position.SmoothBlock.of_frame, BMSZ.Theory.Position.SmoothBlock.factors, BMSZ.Theory.AmbientInduction.supported, BMSZ.Theory.AmbientInduction.multiplicity, BMSZ.Theory.AmbientInduction.series, BMSZ.Theory.AmbientInduction.cycle}
   \leanok
   \uses{lem:ambient_exact,def:scoped_orbit,lem:ten_ann}
   There are nonnegative finitely supported multiplicities
@@ -82,16 +85,14 @@ the parabolic induction.
   \leanok
   Induct on the smooth series. For a zero object take the zero
   multiplicities. For the last simple quotient apply
-  Lemma~\ref{lem:ambient_exact}. The maximal compact subgroup is
-  second countable, and the action on each vector remains
-  continuous after inversion on it. The quotient is genuine, with
-  the prescribed infinitesimal character and complete Fréchet
-  topology. The annihilator assertion in
-  Definition~\ref{def:scoped_orbit} applies in either parity.
-  Its algebraic annihilator is the specified ideal.
-  Lemma~\ref{lem:ten_ann} gives the same equality for the smooth
-  annihilator. This step requires no rank formula. With the deck
-  test this puts the quotient in $U$. Add its unit mass to the
+  Lemma~\ref{lem:ambient_exact}. The quotient is a genuine irreducible
+  in the same smooth category with the prescribed character and
+  support bound. Apply the primitive ideal test at this representative.
+  When supplied by a registered orbit frame, this test follows from
+  Definition~\ref{def:scoped_orbit} and Lemma~\ref{lem:ten_ann}.
+  For the mixed atlas its derivation from the stable ideal is given
+  in Proposition~\ref{prop:mx_cut}. The resulting smooth annihilator
+  and the deck test put the quotient in $U$. Add its unit mass to the
   multiplicities on the kernel and use cycle additivity. Mapping
   these masses along $U\hookrightarrow\{\text{ambient classes}\}$
   recovers the original series, including repeated factors.

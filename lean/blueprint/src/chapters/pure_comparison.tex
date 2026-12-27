@@ -79,23 +79,24 @@
 
 \begin{theorem}[The first induction in Counting, Proposition 9.3]
   \label{thm:pc_pure}
-  \lean{BMSZ.Theory.Langlands.PureSections.series, BMSZ.Theory.CharacterSpace.Reading.support_of_sections, BMSZ.Theory.Langlands.PureModels.support, BMSZ.Theory.Langlands.PureModels.induction, BMSZ.Theory.Langlands.PureModels.prop_9_3}
+  \lean{BMSZ.Theory.Langlands.PureSections.expansion, BMSZ.Theory.Langlands.PureSections.series, BMSZ.Theory.CharacterSpace.Reading.support_of_sections, BMSZ.Theory.Langlands.PureModels.support, BMSZ.Theory.Langlands.PureModels.induction, BMSZ.Theory.Langlands.PureModels.prop_9_3}
   \leanok
-  \uses{prop:par_tests,lem:fp_support,prop:fp_selection,lem:pc_one,prop:pc_half,thm:fine_pure}
+  \uses{lem:ss_positive,prop:par_tests,lem:fp_support,prop:fp_selection,lem:pc_one,prop:pc_half,thm:fine_pure}
   Use the registered full parabolic family, one of the comparisons
   above, the connected count, the standard character models and the
   compact models of the ordinary inductions. In the real split case
   take the split series and the identification of its fine
-  constituent. In the quaternionic case use the ordinary smooth
-  block. Then the map $x\mapsto X_x$ consists of irreducibles and
+  constituent. In the quaternionic case use smooth finite length
+  and closure under subobjects. Then the map $x\mapsto X_x$ consists of irreducibles and
   identifies the linear packet bijectively with $J$.
 \end{theorem}
 \begin{proof}
   \leanok
   In the real case the linear classification gives a painting
   above every $x$. The quotient at that painting supplies a
-  filtration of $X_x$ in $I$. In the quaternionic case use finite
-  length in the given block.
+  filtration of $X_x$ in $I$. In the quaternionic case the standard presentations
+  give a virtual character expansion in $I$. Apply
+  Lemma~\ref{lem:ss_positive} to obtain the actual filtration.
   The geometric estimate for $Y_x$ puts each of its constituents
   in the full packet. Fix an index outside $J$. After restriction
   and projection its coefficient is zero for every one of those
