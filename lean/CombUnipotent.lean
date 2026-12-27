@@ -787,3 +787,13 @@ import CombUnipotent.CountingProof.SelectedTag
 import CombUnipotent.CountingProof.SelectedTagPairs
 import CombUnipotent.CountingProof.TailLegality
 import CombUnipotent.CountingProof.QuaternionicShiftUnique
+import CombUnipotent.CountingProof.SignatureSupport
+import CombUnipotent.CountingProof.SignatureSupportB
+import CombUnipotent.CountingProof.SignatureSupportLabels
+import CombUnipotent.CountingProof.SignatureSupportCount
+import CombUnipotent.CountingProof.QuaternionicSupport
+import CombUnipotent.CountingProof.QuaternionicSupportMixed
+import CombUnipotent.CountingProof.QuaternionicSupportUnitary
+import CombUnipotent.CountingProof.QuaternionicDescent
+import CombUnipotent.CountingProof.QuaternionicCoefficients
+import CombUnipotent.CountingProof.QuaternionicBase
