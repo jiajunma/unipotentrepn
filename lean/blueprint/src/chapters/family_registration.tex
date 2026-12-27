@@ -1,0 +1,83 @@
+\chapter{Registering the bounds in the induction}
+\label{chap:family_registration}
+
+The step in Proposition~\ref{prop:scoped_plan} is quantified over
+every representation satisfying the preceding conclusion. An
+argument for one recursively chosen representative would leave a
+gap in that step. We fix a partial cycle invariant at each stage
+before choosing a representation. The restriction concerns the
+allowed stabilizer fibres and does not prescribe their support.
+
+\begin{proposition}[Restriction to stabilizer lines]
+  \label{prop:family_lines}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.fullClass, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.recover, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.subquotients, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.lines, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.line_reading}
+  \leanok
+  \uses{thm:compare_theory,lem:family_read,def:family_reads}
+  Fix a real form and an orbit. Restrict the partial marked
+  invariant of Definition~\ref{def:family_reads} to representations
+  for which the marked class $v$ is multiplicity free and some
+  good filtration has the following property. Its full stabilizer
+  class $Y$ and $v$ together form a sum of pairs consisting of
+  an admissible line and its actual marking. This domain is
+  closed under kernels and quotients of equivariant open
+  surjections. Its marked invariant is additive on these sequences.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply exactness on the bounded domain to the marked and the
+  full stabilizer classes separately. For the kernel and quotient
+  we get
+  \[
+    v=v_1+v_2,\qquad Y=Y_1+Y_2,\qquad 0\leq Y_i\leq Y.
+  \]
+  Each $Y_i$ comes from an actual good filtration. As in
+  Lemma~\ref{lem:family_read}, the surviving lines on this
+  filtration give a paired marking $w_i\leq v$. Uniqueness for
+  the original marked assignment gives $w_i=v_i$. This proves
+  the required closure and the asserted additivity.
+\end{proof}
+
+\begin{theorem}[The real forms from the preceding result]
+  \label{thm:family_fixed}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.FixedReadings, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.fixed_readings, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.FixedRows, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.principal_rows, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.from_result, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.real_forms}
+  \leanok
+  \uses{prop:family_lines,lem:family_characters,thm:family_estimates,def:ten_native_principal}
+  Use the restricted invariant on the source and each intermediate
+  real form and the whole bounded domain on the final group.
+  Assume the preceding induction conclusion. Whenever a source
+  witness exists, choose a witness and a doubled family containing
+  the prescribed summand with the ambient compact characters of
+  Lemma~\ref{lem:family_characters} and the principal series data
+  of Definition~\ref{def:ten_native_principal}. Then both upper
+  bounds hold at every index, giving the real-form premise of
+  Proposition~\ref{prop:scoped_plan}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The previous source cycle gives compact averages and a good
+  filtration paired with the given marking. The orbit of the tail
+  is the moment descent. Restrict the ambient characters to the two
+  blocks. Both assignments read every paired multiplicity-free
+  class. Apply Theorem~\ref{thm:family_estimates} at each index.
+\end{proof}
+
+\begin{corollary}[Registration of the rows]
+  \label{cor:family_register}
+  \lean{BMSZ.Theory.FamilyRow, BMSZ.Theory.FamilyRow.model, BMSZ.Theory.FamilyPlan, BMSZ.Theory.FamilyPlan.register, BMSZ.Theory.FamilyPlan.model}
+  \leanok
+  \uses{thm:family_fixed,prop:scoped_plan,thm:scoped_good}
+  Fix the covers and the restricted invariant at each stage.
+  Retain the character, scope and scalar input of
+  Proposition~\ref{prop:scoped_plan}. On each large row take
+  the data in Theorem~\ref{thm:family_fixed}. These choices
+  give a registered plan and, with the registered tower and its
+  comparison, a construction model for Theorem~\ref{thm:scoped_good}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For an arbitrary input satisfying the preceding result, apply
+  Theorem~\ref{thm:family_fixed} on the large rows. Keep the empty
+  and small models unchanged. This supplies every field of the
+  registered plan. Its lift plan uses the scoped classical
+  assumptions. Adjoin the given tower and its comparison.
+\end{proof}
