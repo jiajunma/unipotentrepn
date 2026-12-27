@@ -3,7 +3,8 @@
 依据 [JAMS 发表版](https://doi.org/10.1090/jams/1082) 第 90–92 页。
 固定第 91 页的乘积 Hermitian 型、中心特征 $t\mapsto e^t$ 和普通作用
 $(g,h)(v\otimes w)=gv\otimes hw$。下面对“自然同态”的解读是这一个作用。
-若另取同态，例如在标准签名基下令第二因子按 $\bar h$ 作用，须明确写出并另行比较。
+第 91 页没有把该同态写成矩阵公式。若本意是在签名基下令第二因子按 $\bar h$ 作用，
+则有另一种保留原递推的写法，见下文的比较。
 
 ## 建议的最小改动
 
@@ -54,8 +55,32 @@ $(x,d)\mapsto\langle r_0(Bx\otimes z),d\rangle$ 在 $X\times P^\vee$ 上非零�
 它连续且不变，故修订后的上层商非零。这一步另用振子表示的正交直和分解、光滑对偶的分离性和完备投射张量积的延拓性质。
 
 上述依赖列在 [LocalAssumptions.lean](../lean/CombUnipotent/LocalAssumptions.lean) 的
-`unitaryTensors`, `unitaryDuals`, `unitaryFock`, `unitarySum` 四项。
+`unitaryTensors`、`unitaryDuals`、`unitaryJacobi`、`unitarySum` 四项。
+其中 `unitaryFock` 已由 [Jacobi 协变性与实曲线求导](../lean/CombUnipotent/Fock/CovariantRealization.lean)
+推出。所用的稠密多项式模型、辛李代数作用和实际群作用与微分的相容性仍是输入。
 [两种递推的比较](../lean/CombUnipotent/Fock/Scope.lean) 不以任何一次提升的非零性为假设。
+
+## 若“自然同态”采用共轭下层作用
+
+取签名基下的 $\theta(h)=\bar h$，在行列式平方根盖上取
+$\theta(h,z)=(\bar h,\bar z)$。它固定覆盖核。两种[张量作用](../lean/CombUnipotent/Fock/CovariantTensor.lean)
+都保持第 91 页的乘积型，故单由保型不能区分它们。在 $U(1,1)$ 上取
+$h=i\,1_2$，两种作用的第二因子分别为 $i\,1_2$ 与 $-i\,1_2$，切换盖的分支无法改变这一差别。
+
+对递推中实际出现的下层表示 $P$，需要 MVW 同构
+$E:P\longrightarrow P^\vee$，它是复线性拓扑同构且满足
+$E P(h)=P^\vee(\theta h) E$。此时可以明确指定 $g\otimes\bar h$ 的作用并保留原递推。
+的确，$1\widehat\otimes E$ 将共轭约定下的对角作用变成
+$\omega(g,\theta h)\widehat\otimes P^\vee(\theta h)$。
+由于 $\theta$ 满射，令 $h$ 取遍小群时产生的闭关系子空间正好等于普通作用配光滑逆表示的闭关系子空间。
+于是两种 Hausdorff 商等变同构，逐步归纳得到同一递推结果。见
+[闭关系与张量延拓](../lean/CombUnipotent/Fock/CovariantTransfer.lean)
+以及[对所有涂色的比较](../lean/CombUnipotent/Fock/CovariantConvention.lean)。
+这里只须另用普通酉群的 MVW 定理。对真表示，先扭去相位字符使之下降到普通群；
+因相位在 $\theta$ 下变为其逆，把普通群的同构拉回去即得所需同构。Lean 已核对
+[下降及对偶](../lean/CombUnipotent/Fock/OppositionDual.lean) 和
+[这一约定下的定理 12.5](../lean/CombUnipotent/Fock/OppositionCount.lean)。
+普通张量下的三盒反例不使用 MVW。
 
 ## 一般签名图的计算
 
@@ -133,6 +158,6 @@ $$
 
 ## 结论的范围
 
-三盒例子影响第 92 页具体递推映射的良定义性。它没有给出 Counting 的计数、
+在普通张量作用下，三盒例子影响第 92 页具体递推映射的良定义性。它没有给出 Counting 的计数、
 抽象表示的酉性或其他类型主定理的反例。上述一般结论是对明确列出的经典结果的归约。
 尤其酉性直接使用第 90 页的独立结果，不能把这条证明当作该结果的新证明。
