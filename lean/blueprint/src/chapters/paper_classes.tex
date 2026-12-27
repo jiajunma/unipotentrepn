@@ -138,6 +138,28 @@ quotient can belong to the next universe.
   imposes just the ordinary CW and annihilator conditions.
 \end{definition}
 
+\begin{lemma}[Type A in the local register]
+  \label{lem:paper_scoped}
+  \lean{BMSZ.Theory.Paper.linear, BMSZ.Theory.Paper.unitary, BMSZ.LocalAssumptions.weaklyFair}
+  \leanok
+  \uses{def:paper_row,thm:arp_linear_table,thm:arp_local}
+  For a registered linear problem the segment data suffice for
+  the linear row. For a unitary problem take the given realization
+  at the chosen signature, its representatives and differentiation,
+  and register the weakly fair module and counting problem. This
+  suffices for the unitary row, including the double cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the first case specialize the filtration, coherent family
+  and Cartan inputs at the given linear problem. In the second
+  case the weakly fair theorem supplies the positive form input,
+  and the registered type A calculation supplies the count for
+  the same signature. Apply the corresponding constructor of
+  Definition~\ref{def:paper_row}. The separate theta recursion
+  of Section~12.2 is not used for this implication.
+\end{proof}
+
 \begin{theorem}[JAMS Theorem 2.1 and the count on (2.2)]
   \label{thm:paper_2_1}
   \lean{BMSZ.Theory.Paper.typeA, BMSZ.Theory.Paper.other, BMSZ.Theory.Paper.Row.count_and_form, BMSZ.Theory.Paper.theorem_2_1}

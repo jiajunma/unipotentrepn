@@ -1,0 +1,289 @@
+\chapter{The smooth realization of the six good-parity towers}
+\label{chap:good_tower}
+
+The index of a painting in (3.16) includes a choice of real form.
+By contrast the full lift is the quotient of a particular tensor
+product of representations. We relate these descriptions using the
+same oscillator for the chosen summand of the doubled family and for
+the operation on smooth classes. This gives the actual map onto the
+isomorphism classes defined by (2.2), together with its cycle formula.
+
+\section{Smooth models and characters}
+
+\begin{definition}[Representatives at a real form]
+  \label{def:gt_atlas}
+  \lean{BMSZ.Theory.GoodTower.Representatives, BMSZ.Theory.GoodTower.Atlas, BMSZ.Theory.GoodTower.complete, BMSZ.Theory.GoodTower.paper}
+  \leanok
+  \uses{lem:paper_quotient}
+  Fix a category of Casselman--Wallach actions at each signature.
+  Choose representatives of all its topological isomorphism classes,
+  including the zero object and the reducible objects. We require
+  that a representative belong to the category and that two
+  representatives be isomorphic only if their indices agree. The
+  simple members give the representatives of
+  Lemma~\ref{lem:paper_quotient}.
+\end{definition}
+
+\begin{lemma}[Choosing an index]
+  \label{lem:gt_index}
+  \lean{BMSZ.Theory.GoodTower.equivalence, BMSZ.Theory.GoodTower.intertwines, BMSZ.Theory.GoodTower.matchOfEquiv, BMSZ.Theory.GoodTower.Representatives.label, BMSZ.Theory.GoodTower.Representatives.valid, BMSZ.Theory.GoodTower.Representatives.comparison, BMSZ.Theory.GoodTower.Representatives.unique}
+  \leanok
+  \uses{def:gt_atlas}
+  Each action in the category determines a unique index and admits a
+  continuous linear equivariant equivalence with its representative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The comparison is a surjective linear embedding. Its inverse is
+  continuous by the induced topology. Compose two comparisons using
+  one inverse and apply the separation condition.
+\end{proof}
+
+\begin{proposition}[Change of smooth model]
+  \label{prop:gt_smooth}
+  \lean{BMSZ.Theory.GoodTower.SmoothCategory, BMSZ.Theory.GoodTower.transport_complete, BMSZ.Theory.GoodTower.orbit_continuous, BMSZ.Theory.GoodTower.differential, BMSZ.Theory.GoodTower.SmoothCategory.differentiated}
+  \leanok
+  \uses{lem:gt_index,lem:paper_transport}
+  Use the coordinates of an actual real form at a stage. Suppose each
+  object in the category is presented by a complete smooth model in
+  these coordinates, and every continuous unitary character gives an
+  object. The action on each representative is strongly continuous
+  on a Fr\'echet space. Its differentiated action is compatible with
+  the specified paths in the real group.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $i$ for the topological intertwiner from a smooth model to the
+  representative. Both $i$ and its inverse are uniformly continuous
+  for the additive uniformities. Hence the representative is complete.
+  Its topology is first countable and given by seminorms pulled back
+  along $i^{-1}$. For the action $\pi$ on the model and its derivative
+  $d$, use $i\pi(g)i^{-1}$ and $i d(r)i^{-1}$. The weak derivative
+  tested at $v$ against $\ell$ is the derivative on the model at
+  $i^{-1}v$ against $\ell\circ i$. This also identifies the derivative
+  used in (2.2).
+\end{proof}
+
+\begin{lemma}[The initial line]
+  \label{lem:gt_seed}
+  \lean{BMSZ.Theory.GoodTower.Lines, BMSZ.Theory.GoodTower.scalar, BMSZ.Theory.GoodTower.initial, BMSZ.Theory.GoodTower.SmoothCategory.seed}
+  \leanok
+  \uses{prop:gt_smooth,lem:ten_initial,prop:scoped_plan}
+  A line satisfying the initial character prescription defines an
+  index of the tower which presents the initial representation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transfer its character to the tower group by the inverse coordinate
+  isomorphism. The scalar action on $\mathbb C$ lies in the category.
+  Compose the coordinate of the given line with the comparison of
+  Lemma~\ref{lem:gt_index}. The initial representation in the recursion
+  comes with just such a line.
+\end{proof}
+
+\begin{lemma}[The two involutions]
+  \label{lem:gt_twist}
+  \lean{BMSZ.Theory.GoodTower.twist, BMSZ.Theory.GoodTower.twisted, BMSZ.Theory.GoodTower.twice, BMSZ.Theory.GoodTower.Representatives.Closed, BMSZ.Theory.GoodTower.Representatives.Closed.label, BMSZ.Theory.GoodTower.Representatives.Closed.label_valid, BMSZ.Theory.GoodTower.Representatives.Closed.model, BMSZ.Theory.GoodTower.Representatives.Closed.involution, BMSZ.Theory.GoodTower.Representatives.Closed.permutation, BMSZ.Theory.GoodTower.character, BMSZ.Theory.GoodTower.identity}
+  \leanok
+  \uses{lem:gt_index,def:tower_char}
+  Suppose the category is closed under a quadratic character $\eta$.
+  The operation $X\mapsto\eta\otimes X$ induces an involution on the
+  indices, with the comparison maps required for the character action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the index of the twisted representative. Two consecutive
+  comparison maps compose to an ordinary intertwiner since
+  $\eta(g)^2=1$. Apply uniqueness. Extend the involution by the
+  identity on unused indices.
+\end{proof}
+
+\begin{proposition}[Determinant and negative determinant]
+  \label{prop:gt_components}
+  \lean{BMSZ.Theory.GoodTower.Components, BMSZ.Theory.GoodTower.Components.determinant, BMSZ.Theory.GoodTower.Components.rows, BMSZ.Theory.GoodTower.Components.ContinuousNeg, BMSZ.Theory.GoodTower.SmoothCategory.continuous_neg, BMSZ.Theory.GoodTower.Components.last}
+  \leanok
+  \uses{lem:gt_twist,prop:gt_smooth,lem:tower_square,lem:tower_bits,prop:family_make}
+  Choose two quadratic characters preserving the smooth category.
+  On an orthogonal group prescribe their compact restrictions to be
+  the full determinant and the determinant on the negative subspace.
+  They determine both operations of (3.16) and the final analytic
+  character of Proposition~\ref{prop:family_make}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The first character agrees with the determinant on the whole group
+  by Lemma~\ref{lem:tower_square}. To see that the second character
+  is continuous, twist the trivial line, apply strong continuity, and
+  evaluate its orbit at $1$. A quadratic character has values in
+  $\{1,-1\}$. Use this unitary character exactly when the final bit is
+  set. In this case the target is orthogonal. Otherwise take the
+  trivial character.
+\end{proof}
+
+\section{The oscillator of a selected summand}
+
+\begin{lemma}[One realization suffices for all sources]
+  \label{lem:gt_tensor}
+  \lean{BMSZ.Theory.GoodTower.diagonal, BMSZ.Theory.GoodTower.pure, BMSZ.Theory.GoodTower.Tensors, BMSZ.Theory.GoodTower.Tensors.Realization, BMSZ.Theory.GoodTower.Tensors.model}
+  \leanok
+  \uses{def:tower_tensor,lem:gt_index}
+  Let $G$ be the target and $H$ the source. Represent the tensor
+  operation of the tower by the diagonal action on
+  $X\widehat\otimes W$, where $W$ is fixed for the pair. Suppose
+  $i$ identifies the selected Schr\"odinger oscillator with $W$ in
+  the chosen group coordinates. Then the two comparisons of
+  Definition~\ref{def:tower_tensor} hold for every source $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull the external tensor action back along
+  $(g,h)\mapsto (h,(g,h))$. On elementary tensors this gives
+  \[
+    (g,h)(x\otimes y)=\pi_X(h)x\otimes W(g,h)y .
+  \]
+  Compose $1\widehat\otimes i$ with the comparison to the tower
+  tensor. Substituting $(1,h)$ and $(g,1)$ gives the two intertwining
+  relations, with the same $i$.
+\end{proof}
+
+\begin{lemma}[Restriction to the given oscillator]
+  \label{lem:gt_scope}
+  \lean{BMSZ.Theory.GoodTower.Tensors.Assigned, BMSZ.Theory.GoodTower.Tensors.assigned, BMSZ.Theory.GoodTower.Tensors.bind, BMSZ.Theory.GoodTower.Tensors.boundAssumptions, BMSZ.Theory.GoodTower.Tensors.bound_iff, BMSZ.Theory.GoodTower.Tensors.large}
+  \leanok
+  \uses{lem:gt_tensor,prop:scoped_plan}
+  In the scope of registered full lifts, retain only those with the
+  specified oscillator realization. A row in this restricted scope
+  amounts to an originally registered row with this realization.
+  Every selected row of target dimension at least two in the
+  resulting recursion has this property.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signatures determine the positions of both groups. Thus a
+  comparison made in one such pair of positions works in all of them.
+  Restrict the four local statements on full lifts along inclusion
+  of the scopes. The orbit tests, counting models and theorems on
+  the tower keep their original scope. Apply
+  Proposition~\ref{prop:scoped_plan} to the very row selected by the
+  recursion. This uses no uniqueness theorem for oscillators.
+\end{proof}
+
+\begin{lemma}[The singleton]
+  \label{lem:gt_singleton}
+  \lean{BMSZ.Theory.GoodTower.trivial, BMSZ.Theory.GoodTower.small_signs, BMSZ.Theory.GoodTower.Tensors.ZeroSpace, BMSZ.Theory.GoodTower.Tensors.singleton, BMSZ.Theory.GoodTower.Tensors.realize}
+  \leanok
+  \uses{lem:gt_scope,lem:tower_bits,lem:ten_initial}
+  Assume the oscillator space for the pair of zero spaces is a line.
+  On a nonempty row with target dimension at most one, the two
+  character requirements and the oscillator comparison hold
+  automatically.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The dimension relation and positivity of the rows force the
+  singleton $(1)$, target of kind $C$ or $C^*$, and both dimensions
+  zero. The covers are linear in these kinds and their duals. Both
+  groups are trivial. In particular the input determinant is one,
+  and the final bit cannot be set on this target. The Schr\"odinger
+  model has zero variables. Identify both spaces with $\mathbb C$
+  and apply the identity action. Together with
+  Lemma~\ref{lem:gt_scope} this covers every nonempty row.
+\end{proof}
+
+\begin{proposition}[The doubled family at a row]
+  \label{prop:gt_summands}
+  \lean{BMSZ.Theory.GoodTower.Coordinates, BMSZ.Theory.GoodTower.Coordinates.out, BMSZ.Theory.GoodTower.Coordinates.src, BMSZ.Theory.GoodTower.Coordinates.forms, BMSZ.Theory.GoodTower.Doubled, BMSZ.Theory.GoodTower.Doubled.summand, BMSZ.Theory.GoodTower.Doubled.principal_data}
+  \leanok
+  \uses{prop:gt_components,lem:gt_scope,lem:family_choice,thm:family_parameters}
+  Fix the stages and their group coordinates. At each large row
+  choose the doubled family, the identification of its prescribed
+  summand, the ambient tests and the readings before choosing a
+  source representation. Identify the first oscillator of that
+  summand with the fixed oscillator for the pair. Given the
+  differential on the full quotient, the row registration and
+  the principal-series input at the stated strict bound, this gives
+  a summand in the restricted scope and a witness for the
+  principal-series comparison.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The input character and the first oscillator come from the same
+  entry of the family. Use Proposition~\ref{prop:gt_components} for
+  the final character. The selected oscillator is exactly the one
+  required by Lemma~\ref{lem:gt_scope}. The predecessor gives the
+  two strict inequalities of Theorem~\ref{thm:family_parameters}.
+  In particular the condition $-\kappa-1<\mu$ allows us to invoke
+  the principal-series input for the actual source.
+\end{proof}
+
+\begin{theorem}[Construction of the tower comparison]
+  \label{thm:gt_construction}
+  \lean{BMSZ.Theory.GoodTower.comparison, BMSZ.Theory.GoodTower.construction, BMSZ.Theory.GoodTower.Families, BMSZ.Theory.GoodTower.Families.summands, BMSZ.Theory.GoodTower.Families.model}
+  \leanok
+  \uses{prop:gt_summands,lem:gt_seed,lem:gt_tensor,lem:gt_singleton,thm:tower_compat,thm:scoped_good}
+  Suppose the real forms, covers and square-root cycle readings are
+  fixed. Supply the initial lines, scalar models and small full
+  quotients, and the doubled families of
+  Proposition~\ref{prop:gt_summands} at the large rows.
+  Under the registered local results on these stages and the tower,
+  these data give the comparison of the analytic recursion with
+  the action on the smooth classes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Assemble the summands. In the small case use
+  Lemma~\ref{lem:gt_singleton} to obtain the character prescriptions.
+  In the large case use the chosen family with its restricted
+  registration. The resulting induction starts with
+  Lemma~\ref{lem:gt_seed}. Its tensor comparison for every source
+  follows from Lemma~\ref{lem:gt_tensor}. The comparison on full
+  quotients now follows from Theorem~\ref{thm:tower_compat}.
+\end{proof}
+
+\section{The target of the construction map}
+
+\begin{proposition}[The class attached to each label]
+  \label{prop:gt_entry}
+  \lean{BMSZ.Theory.GoodTower.Families.lift, BMSZ.Theory.GoodTower.Families.classified, BMSZ.Theory.GoodTower.Families.classes, BMSZ.Theory.GoodTower.Families.entry, BMSZ.Theory.GoodTower.Families.actual}
+  \leanok
+  \uses{thm:gt_construction,prop:gt_smooth,lem:paper_quotient,thm:scoped_good}
+  Suppose the vanishing test for an ideal $I$ agrees with membership
+  in the packet on the representatives. At good parity each label
+  gives a genuine simple action killed by $I$, with the cycle
+  predicted in Theorem~3.16. With the counting identification the
+  resulting map onto isomorphism classes is bijective.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the lifted representative, view it as an action killed by $I$
+  and pass to its isomorphism class. This changes neither its
+  underlying representation nor its cycle. The assertion for each
+  label uses part (a) only. For bijectivity apply
+  Theorem~\ref{thm:scoped_good} and compose with the two equivalences,
+  first for the ideal test and then for the quotient by isomorphism.
+\end{proof}
+
+\begin{theorem}[The map to (2.2) in good parity]
+  \label{thm:gt_center}
+  \lean{BMSZ.Theory.GoodTower.parabolic, BMSZ.Theory.GoodTower.ideal, BMSZ.Theory.GoodTower.Families.over_center}
+  \leanok
+  \uses{prop:gt_entry,prop:paper_chart,lem:paper_transport}
+  Take the invariant central character of (2.1), its action on the
+  center and the chart of Proposition~\ref{prop:paper_chart}. Let $I$
+  be maximal among stable ideals over that character. Under the
+  preceding geometric, classical and counting hypotheses the label
+  map of (3.16) gives a bijection onto the actual isomorphism classes
+  in (2.2). The representative at every label has the predicted
+  cycle, the count is the computed one, and every realization in
+  the packet is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The bad subdiagram is empty, so its size fits every signature and
+  no mixed case can occur. The counting identification at this orbit
+  therefore gives the parabolic comparison used in
+  Proposition~\ref{prop:paper_chart}. This identifies the ideal test,
+  including the orientation comparison when required. Apply
+  Proposition~\ref{prop:gt_entry}. Transport the positive form on
+  the lifted representative to any isomorphic realization.
+\end{proof}

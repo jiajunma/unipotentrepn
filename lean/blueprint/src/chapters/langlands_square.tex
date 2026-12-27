@@ -1,0 +1,126 @@
+\chapter{The induction square on standard families}
+\label{chap:langlands_square}
+
+We separate the parameter calculation in Counting, Section~9.3,
+from its passage to characters. The standard module rules here
+are the Langlands input of Counting, p.~62. Their specializations
+at a singular weight may be virtual or zero.
+
+\begin{lemma}[Comparison on the matching Cartan]
+  \label{lem:langlands_pull}
+  \lean{BMSZ.Theory.Langlands.pull, BMSZ.Theory.Langlands.descend, BMSZ.Theory.Langlands.product, BMSZ.Theory.Langlands.matchOnCover, BMSZ.Theory.Langlands.Family, BMSZ.Theory.Langlands.Family.Same, BMSZ.Theory.Langlands.Family.Restricts, BMSZ.Theory.Langlands.Family.compare, BMSZ.Theory.Langlands.Family.iso, BMSZ.Theory.Langlands.Comparison, BMSZ.Theory.Langlands.Comparison.directLabel, BMSZ.Theory.Langlands.Comparison.joinedLabel, BMSZ.Theory.Langlands.Comparison.equal}
+  \leanok
+  Fix the same Cartan $T$ in the two constructions. Suppose that
+  $\zeta:H_b\times H_g\to T$ is onto and the pullback $d$ on
+  covectors is injective. After pullback the two families give
+  $(\xi_b,\xi_g)$ and $(\xi_b',\xi_g)$ on covectors and
+  $\Gamma_b\widehat\otimes\Gamma_g$ and
+  $\Gamma_b'\widehat\otimes\Gamma_g$ on Cartan representations.
+  If $\xi_b=\xi_b'$ and $\Gamma_b\simeq\Gamma_b'$ weight by
+  weight, the two standard parameters have the same class.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Injectivity of $d$ gives the equality of covectors.
+  Tensor the given topological intertwiner with the identity.
+  The inverse tensors to its inverse. Intertwining on the
+  completed tensor product follows by continuity from the identity
+  on pure tensors and their finite sums. Compose with the two
+  pullback identifications. For $t\in T$, choose any preimage
+  under $\zeta$ and use the intertwining identity there. This
+  argument allows a nontrivial central kernel and does not require
+  the Cartan representations to be lines. Passage to the quotient
+  by isomorphism gives the equality of labels.
+\end{proof}
+
+\begin{proposition}[Counting, Lemma 9.4]
+  \label{prop:langlands_94}
+  \lean{BMSZ.Theory.Langlands.Standards, BMSZ.Theory.Langlands.Standards.first, BMSZ.Theory.Langlands.Standards.direct, BMSZ.Theory.Langlands.Standards.first_std, BMSZ.Theory.Langlands.Standards.direct_std, BMSZ.Theory.Langlands.Standards.lemma_9_4, BMSZ.Theory.Langlands.Standards.tmul}
+  \leanok
+  \uses{lem:langlands_pull}
+  Let $I_b$ and $I$ be given on the standard coherent bases by
+  the small and direct Langlands induction rules. Suppose the
+  resulting standard parameters satisfy the Cartan tests of
+  Lemma~\ref{lem:langlands_pull}, with the joined label obtained
+  by the standard parameter rule (6.26) for $\varphi$. Then
+  \[
+      I = \varphi\circ(I_b\otimes 1).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take a pair of basis elements. The image under the left hand
+  side has the direct label. Applying $I_b$ and (6.26) gives the
+  joined label. The lemma identifies them. Tensor products of the
+  two bases form a basis, so the maps agree everywhere.
+\end{proof}
+
+\begin{proposition}[Counting, diagram (9.5)]
+  \label{prop:langlands_95}
+  \lean{BMSZ.Theory.Langlands.EvaluationData, BMSZ.Theory.Langlands.EvaluationData.bad, BMSZ.Theory.Langlands.EvaluationData.direct, BMSZ.Theory.Langlands.EvaluationData.on_values, BMSZ.Theory.Langlands.EvaluationData.eq_9_5, BMSZ.Theory.Langlands.EvaluationData.tmul}
+  \leanok
+  \uses{prop:langlands_94,prop:packet_wall}
+  Suppose the ordinary induction formulas at the chosen
+  infinitesimal characters hold on evaluations of the standard
+  families. If evaluation on the two source factors is onto, then
+  on the ambient Grothendieck spaces one has
+  \[
+    I_\lambda(x\otimes y)
+      =\varphi_\lambda(I_{b,\lambda_b}(x)\otimes y).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  On each standard basis, induction at the fixed parameter after
+  evaluation agrees with evaluation after coherent induction.
+  Extend linearly. Lift $x,y$ to arbitrary coherent families, use
+  Proposition~\ref{prop:langlands_94} on them and commute
+  $\varphi$ with evaluation. The answer depends only on $x,y$.
+  No orbit bound was used.
+\end{proof}
+
+\begin{lemma}[The multiplicity-one step of Counting, Proposition 9.3]
+  \label{lem:langlands_pure}
+  \lean{BMSZ.Theory.Langlands.pure_atom}
+  \leanok
+  Let $m_i$ be finitely supported nonnegative integral multiplicities
+  and $C_i$ effective cycles. Suppose every $C_i$ with $m_i>0$
+  is nonzero and $\sum_i m_i C_i=[\mathcal O]$. Then a unique
+  $i$ occurs, with $m_i=1$ and $C_i=[\mathcal O]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $m_i>0$ choose an orbit with positive coefficient in $C_i$.
+  Its coefficient in the sum is positive, so this orbit is
+  $\mathcal O$. Thus $0<\sum_i m_i\leq\sum_i m_i C_i(\mathcal O)=1$.
+  Substitute the resulting unit mass back into the cycle equality.
+\end{proof}
+
+\begin{proposition}[The first irreducible label]
+  \label{prop:langlands_label}
+  \lean{BMSZ.Theory.Langlands.Pure, BMSZ.Theory.Langlands.Pure.single, BMSZ.Theory.Langlands.Pure.label, BMSZ.Theory.Langlands.Pure.multiplicity, BMSZ.Theory.Langlands.Pure.image, BMSZ.Theory.Langlands.Pure.factor, BMSZ.Theory.Langlands.Pure.injective}
+  \leanok
+  \uses{lem:langlands_pure,thm:sr_all}
+  Use the finite-length expansion of the pure induction. Assume
+  its top wavefront cycle is one orbit with multiplicity one and
+  each constituent contributes to that dimension. In the real
+  linear case suppose that a constituent realizes the prescribed
+  fine $K$-type subquotient label. Then the induced class is a
+  single irreducible basis vector and its label determines the
+  linear input.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:langlands_pure} to the character
+  multiplicities and their additive top cycles. In the real case
+  the constituent detecting the fine label must be the unique
+  one just found. Hence the parameter factors through the first
+  label. Use the split Cartan injection of Theorem~\ref{thm:sr_all}.
+  In the quaternionic case the linear source has at most one
+  member.
+\end{proof}
+
+Here the nonvanishing at the top dimension is a separate
+geometric input. A shorter constituent of smaller associated
+variety would be invisible to the top cycle. The argument
+does not infer its absence from multiplicity one alone.

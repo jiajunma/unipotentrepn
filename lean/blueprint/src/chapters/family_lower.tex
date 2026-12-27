@@ -1,0 +1,126 @@
+\chapter{The smaller full lifts in Lemma 7.9(d)}
+\label{chap:family_lower}
+
+In the $C^*$ case put $n=|s'|$, $k=|s|\geq 2$, and
+$\kappa=k-n$. Fix one of the even signatures of size $k-2$
+in Definition~\ref{def:family_rallis}. Let $H$ be its group,
+$U$ the final group and $V_H,V_U$ the two defining spaces.
+Write $M$ for the first full lift to $H$ and $N$ for its
+full lift to $U$. Neither representation is required to be
+nonzero.
+
+\begin{lemma}[The polynomial presentation]
+  \label{lem:family_lower_polynomial}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.evaluate, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.faithful, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.projection, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.onto, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.graded}
+  \leanok
+  \uses{thm:moment_cut}
+  Let $P_H,P_U$ be the polynomial rings on the two matrix spaces.
+  Let $C$ be the polynomial algebra on the joint space and let
+  $\beta(z):V_U\to V_H$ and $\alpha(z):V_H\to V_U$ give the
+  two moments by composition. Suppose $P_U$ acts by pullback
+  along $z\mapsto\alpha(z)\beta(z)$. For a $P_H$-module $E$,
+  every $P_U$-quotient $D$ of the compact coinvariants of
+  $C\otimes_{P_H}E$ admits a surjection
+  \[
+      C\otimes_{\mathbf C} E\longrightarrow D
+  \]
+  intertwining $P_U$ on the first factor with its action on $D$.
+  This gives the moment presentation of
+  Theorem~\ref{thm:moment_cut}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The natural map of tensor products is surjective, since
+  pure tensors generate. Compose it with the coinvariant
+  projection and the given quotient. Multiplication by a
+  polynomial from $P_U$ acts on the first factor throughout.
+  Evaluation on all joint points is injective over $\mathbf C$.
+  The pullback identity gives the requisite action formula at
+  each point.
+\end{proof}
+
+\begin{lemma}[The lower compact group]
+  \label{lem:family_lower_compact}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.real_source, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.factors, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.extension, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.admits}
+  \leanok
+  \uses{lem:family_cover}
+  The completed first lift admits compact averages. Assume that
+  it has a good filtration and that differentiation along the
+  native paths is covariant under the compact subgroup of $H$.
+  Then the compact action on the associated graded module extends
+  algebraically to the complex compact group with the prescribed
+  vacuum character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Strong continuity on the completed tensor quotient gives
+  continuity of all compact translates. The space of relations
+  is closed, so the compact integration lemma applies to the
+  quotient. The compact matrix map is continuous in coordinates
+  and covers the matrix compact group by Lemma~\ref{lem:family_cover}.
+  In type $C^*$ the vacuum exponent on this factor is zero.
+  The defining covering map is injective, so equal compact matrices
+  act identically on each finite-dimensional compact subspace.
+  The native direction coefficients are linear. The algebraic
+  continuation of the compact action therefore applies to the
+  given filtration.
+\end{proof}
+
+\begin{theorem}[The actual graded smaller term]
+  \label{thm:family_lower}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.Howe, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.fock, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.groups, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.size, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.smaller}
+  \leanok
+  \uses{lem:family_lower_polynomial,lem:family_lower_compact,thm:fock_graded,prop:family_projection,thm:moment_boundary}
+  Assume the preceding lemma's Harish-Chandra hypotheses for
+  $M$ and finite multiplicities of compact types for $N$.
+  Then $N$ admits the smaller graded presentation in
+  Theorem~\ref{thm:moment_boundary}. In particular every matrix
+  in its graded support has rank at most $k-2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The dimension of $V_U$ is $n+2\max(k-n,0)\geq k$, whereas
+  $\dim V_H=k-2$. Thus the polarization chart is available.
+  Its two size parameters can be taken to be
+  $\dim V_U-\dim V_H$ and $\dim V_H$. Only the dimensions
+  enter this use of the chart.
+  By Lemma~\ref{lem:family_lower_compact} the input filtration
+  carries its algebraic compact action. Use the same vacuum
+  normalization and Schr\"odinger realization as in
+  Proposition~\ref{prop:family_projection}.
+  The polynomial comparison of Theorem~\ref{thm:fock_graded}
+  gives a surjection from the commutative lift of
+  $\operatorname{gr} M$ to the graded Fock module.
+  Compact averaging and the finite multiplicity assumption for
+  $N$ give the further graded surjection to $\operatorname{gr} N$.
+  Apply Lemma~\ref{lem:family_lower_polynomial} to the composite.
+  Since the final moment factors through $V_H$, every minor of
+  size $k-1$ vanishes. The support bound follows from
+  Theorem~\ref{thm:moment_cut}. It also holds for $k=2$.
+\end{proof}
+
+\begin{corollary}[The residual branch from the exact sequence]
+  \label{cor:family_lower_rallis}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.open_projection, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.Measured, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.Measured.visible}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Rallis.of_howe}
+  \leanok
+  \uses{def:family_rallis,thm:family_lower,thm:moment_d}
+  In Definition~\ref{def:family_rallis} assume the continuous
+  equivariant exact sequence of part (d) and the stated
+  Schwartz generation property. Suppose every defined weak cycle
+  is given by the ranks of the ideal layers on each good filtration.
+  The hypotheses of Theorem~\ref{thm:family_lower} on each lower
+  signature then suffice for the residual comparison.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Each lower ambient summand is the quotient of the oscillator
+  space by a closed space of relations. Its finite product is
+  Hausdorff, complete and first countable, hence Baire. The
+  Fr\'echet open mapping theorem applies to the given surjection
+  onto this product. A nonzero weak cycle requires a nonzero
+  fibre at a point of the specified orbit. This gives visibility.
+  Theorem~\ref{thm:family_lower} supplies all the smaller
+  presentations. These statements give the residual data used
+  by Theorem~\ref{thm:moment_d}.
+\end{proof}

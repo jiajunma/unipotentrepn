@@ -1,0 +1,151 @@
+\chapter{Realizing all orthogonal Cartans on the given space}
+\label{chap:matrix_all_cartans}
+
+Fix a finite-dimensional classical space $V$ with
+$\varepsilon=d=1$ and signature $(p,q)$. Write
+$G=\operatorname{SO}(V)$ for the real determinant-one group
+including all its components. An isomorphism of classical spaces
+preserves $B,J,L$ and hence $h$.
+
+\begin{definition}
+  \label{def:matrix_cartan_algebra}
+  \lean{BMSZ.Counting.RealMatrix.Regular.IsCartan}
+  \leanok
+  We consider the subgroups $H=Z_G(\mathfrak a)$ where
+  $\mathfrak a$ is a $\theta$-stable abelian subalgebra of the
+  real Lie algebra, of dimension $\lfloor (p+q)/2\rfloor$.
+  We call such $H$ a Cartan centralizer.
+\end{definition}
+
+\begin{lemma}[The standard infinitesimal coordinates]
+  \label{lem:matrix_infinitesimal}
+  \lean{BMSZ.Counting.RealTorus.Parameters, BMSZ.Counting.RealTorus.coordinate, BMSZ.Counting.RealTorus.parameters, BMSZ.Counting.RealTorus.tangent_rank}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Diagonal, BMSZ.Counting.RealMatrix.Regular.flip, BMSZ.Counting.RealMatrix.Regular.evenData, BMSZ.Counting.RealMatrix.Regular.oddData, BMSZ.Counting.RealMatrix.Regular.even_rank, BMSZ.Counting.RealMatrix.Regular.odd_rank}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Diagonal.op, BMSZ.Counting.RealMatrix.Regular.Diagonal.apply, BMSZ.Counting.RealMatrix.Regular.Diagonal.injective, BMSZ.Counting.RealMatrix.Regular.Diagonal.family, BMSZ.Counting.RealMatrix.Regular.Diagonal.adjoin}
+  \leanok
+  \uses{prop:real_torus_factor}
+  For a real diagonal torus with $t$ complex pairs, $s$ negative
+  and $r$ positive compact axes and $a$ real split axes, its
+  logarithmic coordinate space has real dimension $2t+s+r+a$.
+  The signed coordinates give an injective map onto a
+  $\theta$-stable abelian real Lie subalgebra. Its dimension is
+  half the natural dimension rounded down.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Independently choose $z\in\mathbf C$ on each pair,
+  $u\in\mathbf R$ on each compact axis, and $v\in\mathbf R$
+  on each split axis. The corresponding coordinates are
+  $(z,-\overline z)$, $\mathrm i u$, and $v$. Include the
+  negative on each partner line and zero on the optional
+  residual line. Denote the resulting function by $w$.
+  For the pairing and real permutations $\pi,\sigma$ one has
+  $w_{\pi i}=-w_i$ and $w_{\sigma i}=\overline{w_i}$.
+  These give skewness for $B$ and commutation with $J$.
+  Conjugation by $L$ takes $w$ to $-\overline w$, which belongs
+  to the same family. The natural dimension is twice the number
+  of axes, plus one in the odd case.
+\end{proof}
+
+\begin{proposition}[The centralizer includes the split signs]
+  \label{prop:matrix_diagonal_lie}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Diagonal.distinct, BMSZ.Counting.RealMatrix.Regular.Diagonal.member, BMSZ.Counting.RealMatrix.Regular.Diagonal.realization}
+  \lean{BMSZ.Counting.RealMatrix.Regular.even_centralizer, BMSZ.Counting.RealMatrix.Regular.odd_centralizer, BMSZ.Counting.RealMatrix.Regular.shapeD, BMSZ.Counting.RealMatrix.Regular.shapeB, BMSZ.Counting.RealMatrix.Regular.realize_D, BMSZ.Counting.RealMatrix.Regular.realize_B}
+  \leanok
+  \uses{lem:matrix_infinitesimal,prop:matrix_rank_bound,prop:matrix_maximal}
+  In either parity the centralizer of this real Lie algebra in
+  the standard special orthogonal group consists exactly of
+  the real diagonal torus of Proposition~\ref{prop:real_torus_factor},
+  extended by $1$ on the optional residual line.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a member of the family with simple spectrum. The values
+  on distinct lines are distinct since two independent coordinate
+  vectors cannot belong to one of its eigenspaces. A commuting
+  transformation preserves every line, so is diagonal. The
+  calculation of Proposition~\ref{prop:matrix_maximal} gives the
+  entire real torus. Conversely all members of this torus commute
+  with all the infinitesimal diagonals.
+\end{proof}
+
+\begin{lemma}[Real orthonormal frames]
+  \label{lem:matrix_gram}
+  \lean{BMSZ.Counting.RealMatrix.Regular.RealBasis.projection, BMSZ.Counting.RealMatrix.Regular.RealBasis.project, BMSZ.Counting.RealMatrix.Regular.RealBasis.projectAll, BMSZ.Counting.RealMatrix.Regular.RealBasis.perpendicular, BMSZ.Counting.RealMatrix.Regular.RealBasis.real_perpendicular, BMSZ.Counting.RealMatrix.Regular.RealBasis.family, BMSZ.Counting.RealMatrix.Regular.RealBasis.eigenspace}
+  \lean{BMSZ.Counting.RealMatrix.Regular.RealBasis.sign, BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame, BMSZ.Counting.RealMatrix.Regular.RealBasis.independent, BMSZ.Counting.RealMatrix.Regular.RealBasis.exists_frame}
+  \leanok
+  There is an $h$-orthonormal complex basis fixed pointwise by
+  $J$ and adapted to the grading, with $p$ positive and $q$
+  negative vectors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On either graded piece $U$, take an orthonormal family of
+  $J$-fixed vectors $e_i$ shorter than $\dim_{\mathbf C} U$.
+  The linear map $x\mapsto(h(x,e_i))_i$ has nonzero kernel.
+  For nonzero $x$ in this kernel, $Jx$ is in it too. Take
+  $x+Jx$ if nonzero, and otherwise take $\mathrm i x$. The
+  resulting vector is nonzero and $J$-fixed. Rescale by a
+  positive real number and proceed by induction. The two
+  pieces are orthogonal. Pairing with each basis vector proves
+  independence of their combined family, and its size is
+  $\dim_{\mathbf C}V$.
+\end{proof}
+
+\begin{proposition}[Classification with the positive metric]
+  \label{prop:matrix_gram_isometry}
+  \lean{BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame.mapTo, BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame.sends, BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame.intertwines, BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame.grading, BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame.carries_h, BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame.recover_B, BMSZ.Counting.RealMatrix.Regular.RealBasis.Frame.equivalence}
+  \lean{BMSZ.Counting.RealMatrix.Regular.RealBasis.isometry, BMSZ.Counting.RealMatrix.Regular.RealBasis.isometry_iff}
+  \leanok
+  \uses{lem:matrix_gram}
+  Two classical spaces with $\varepsilon=d=1$ are isomorphic
+  if and only if their grading signatures agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Send one graded real orthonormal basis to the other in the
+  indicated order. The map respects $J$ and $L$ on basis
+  vectors, hence everywhere. It preserves $h$ by comparison
+  of Gram matrices. Recover $B(x,y)=h(Lx,Jy)$. Conversely the
+  signature of the form $B(x,Jy)$ is invariant under any
+  isometry respecting $J$.
+\end{proof}
+
+\begin{theorem}[All shapes on a fixed classical space]
+  \label{thm:matrix_all_cartans}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Isometry.pull_map, BMSZ.Counting.RealMatrix.Regular.Isometry.pull_theta, BMSZ.Counting.RealMatrix.Regular.Isometry.pull, BMSZ.Counting.RealMatrix.Regular.Isometry.pull_injective, BMSZ.Counting.RealMatrix.Regular.Isometry.transfer_pull, BMSZ.Counting.RealMatrix.Regular.Isometry.transfer_back, BMSZ.Counting.RealMatrix.Regular.Isometry.transfer_iff, BMSZ.Counting.RealMatrix.Regular.Isometry.centralizer_iff, BMSZ.Counting.RealMatrix.Regular.Isometry.realize}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Diagonal.of_realization, BMSZ.Counting.RealMatrix.Regular.Diagonal.exists_realization}
+  \lean{BMSZ.Counting.RealMatrix.Regular.TypeD.isCartan, BMSZ.Counting.RealMatrix.Regular.TypeB.isCartan, BMSZ.Counting.RealMatrix.Regular.IsCartan.even_iff, BMSZ.Counting.RealMatrix.Regular.IsCartan.odd_iff, BMSZ.Counting.RealMatrix.Regular.TypeD.exists_in, BMSZ.Counting.RealMatrix.Regular.TypeB.exists_in}
+  \leanok
+  \uses{def:matrix_cartan_algebra,prop:matrix_diagonal_lie,prop:matrix_gram_isometry,thm:matrix_lie_cartan}
+  A subgroup of $G$ is a Cartan centralizer if and only if it
+  has a unique standard shape under isomorphisms of classical
+  spaces. Every shape of signature $(p,q)$ for the appropriate
+  parity occurs on $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:matrix_lie_cartan} in one direction.
+  For the converse, an isomorphism to a standard space
+  intertwines the two Cartan involutions and identifies the
+  two special real groups by conjugation. Pull back the
+  infinitesimal diagonal family. Its centralizer is exactly
+  the inverse image of the standard torus by
+  Proposition~\ref{prop:matrix_diagonal_lie}. For existence
+  choose this isomorphism using equality of signatures.
+\end{proof}
+
+\begin{remark}[Summary of the orthogonal calculation]
+  The input from real group theory is conjugacy of a Cartan
+  subgroup to a centralizer of
+  Definition~\ref{def:matrix_cartan_algebra}. From that point,
+  Proposition~\ref{prop:matrix_rank_bound} extracts the natural
+  weights. Theorem~\ref{thm:matrix_lie_cartan} recovers the
+  block shape and its signature.
+  Theorem~\ref{thm:matrix_all_cartans} realizes precisely these
+  shapes on $V$. The tangent coordinates above are the ones
+  used to impose the character periods of
+  Lemma~\ref{lem:real_torus_periods}. The comparison of shapes
+  allows the full real orthogonal group. Conjugacy inside $G$
+  requires a separate determinant calculation.
+\end{remark}

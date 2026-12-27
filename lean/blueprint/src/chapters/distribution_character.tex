@@ -1,0 +1,95 @@
+\chapter{The ordinary character of parabolic induction}
+\label{chap:distribution_character}
+
+\begin{definition}[Trace distributions]
+  \label{def:distribution_hc}
+  \lean{BMSZ.Theory.CharacterSpace, BMSZ.Theory.CharacterSpace.Independent, BMSZ.Theory.CharacterSpace.Additive, BMSZ.Theory.CharacterSpace.Parabolic, BMSZ.Theory.CharacterSpace.Parabolic.Formula, BMSZ.LocalAssumptions.characterIndependent, BMSZ.LocalAssumptions.characterAdditive, BMSZ.LocalAssumptions.normalizedTrace}
+  \leanok
+  For a fixed smooth category take its test space and the trace
+  $\Theta_X$ of each representation on the test space. In the
+  application the test space is $C^\infty_c(G)$. The registered
+  Harish-Chandra statements are independence on pairwise
+  inequivalent irreducibles, vanishing on zero objects and
+  additivity on short exact sequences in this category. For
+  $P=MN$, put
+  \[
+       f_P(m)=\delta_P(m)^{1/2}
+         \int_K\int_N f(k^{-1}mnk)\,dn\,dk.
+  \]
+  With the Haar normalizations in this formula the ordinary
+  normalized induction theorem says
+  $\Theta_Y(f)=\Theta_V(f_P)$ for the registered induction
+  of $V$ to $Y$. Sections use left covariance and right translation.
+  The category, test functions, constant term, Haar measures and
+  models are supplied as data. Only registered data can invoke
+  these three external theorems.
+\end{definition}
+
+\begin{lemma}[Restriction and character coordinates]
+  \label{lem:distribution_coordinates}
+  \lean{BMSZ.Theory.CharacterSpace.Block, BMSZ.Theory.CharacterSpace.Block.expand, BMSZ.Theory.CharacterSpace.Block.single, BMSZ.Theory.CharacterSpace.Block.injective, BMSZ.Theory.CharacterSpace.Block.uniqueness, BMSZ.Theory.CharacterSpace.pullExact, BMSZ.Theory.CharacterSpace.Reading, BMSZ.Theory.CharacterSpace.Reading.trace, BMSZ.Theory.CharacterSpace.Reading.coordinates, BMSZ.Theory.CharacterSpace.Reading.coefficient, BMSZ.Theory.CharacterSpace.nullAction, BMSZ.Theory.CharacterSpace.null_v, BMSZ.Theory.CharacterSpace.ofMatch, BMSZ.Theory.CharacterSpace.trace_match}
+  \leanok
+  \uses{def:distribution_hc,def:ambient_character}
+  Restrict the action to the given subgroup, then apply a fixed
+  linear operator on distributions, for example projection onto
+  one infinitesimal character. Suppose restriction preserves
+  membership in the stated category and that category is closed
+  under closed subrepresentations. For a family of inequivalent
+  irreducibles $(\pi_i)$, the resulting distribution has additive
+  coordinates which agree with its coefficients whenever it is
+  a finite linear combination of the $\Theta_{\pi_i}$.
+  Isomorphic objects have equal trace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map $E:(a_i)\mapsto\sum_i a_i\Theta_{\pi_i}$ from finitely
+  supported vectors is injective by independence. Choose a linear
+  left inverse. Its values on the image are independent of this
+  choice. Restriction preserves both the inclusion and quotient
+  maps of a short exact sequence, including their topological
+  properties. Apply additivity, then the linear operator and the
+  left inverse. For an isomorphism use the exact sequence with
+  zero kernel.
+\end{proof}
+
+\begin{proposition}[Character comparison on the full basis]
+  \label{prop:distribution_wall}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.transfer, BMSZ.Theory.CharacterSpace.Parabolic.transfer_trace, BMSZ.Theory.Langlands.Tests, BMSZ.Theory.Langlands.Tests.standard, BMSZ.Theory.Langlands.Tests.virtual, BMSZ.Theory.Langlands.Tests.induced, BMSZ.Theory.Langlands.Tests.actual, BMSZ.Theory.Langlands.Branch, BMSZ.Theory.Langlands.Branch.wall, BMSZ.Theory.Langlands.Branch.Model, BMSZ.Theory.Langlands.Branch.agrees, BMSZ.Theory.Langlands.Branch.from_pull}
+  \leanok
+  \uses{lem:distribution_coordinates,prop:langlands_95,prop:langlands_label}
+  Let $L$ give the trace distribution of a virtual Levi class.
+  Suppose that for each pair of evaluated standard families
+  $x,y$ the transfer of $L(x\otimes y)$ is the trace expansion
+  of the directly induced standard family. On individual target
+  irreducibles assume the multiplicity-free branching rule of
+  Definition~\ref{def:ambient_character}. Let the restricted,
+  projected character of $I(x,v)$ be that of the ordinary
+  parabolic model with Levi trace $L(x\otimes y)$.
+  Then the comparison of Definition~\ref{def:ambient_character}
+  holds on every ambient coordinate.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $T\theta(f)=\theta(f_P)$. First compare
+  $TL$ with the direct induction map followed by expansion in
+  the target irreducibles and application of $E$.
+  Precompose both maps with the tensor product of the two
+  evaluation maps. They agree on the tensor products of standard
+  basis elements by hypothesis. Surjectivity on the two factors
+  gives equality on all pure tensors of evaluated vectors and
+  hence on the whole tensor product. For the stated model
+  Definition~\ref{def:distribution_hc} identifies the left hand
+  side with its actual trace. On the right use
+  Proposition~\ref{prop:langlands_95} and substitute the first
+  label of Proposition~\ref{prop:langlands_label}. Apply the
+  left inverse in Lemma~\ref{lem:distribution_coordinates}.
+  On the individual target irreducibles this gives the branching
+  indicators. On the induced representation it gives the
+  required wall coordinates.
+\end{proof}
+
+In the absence of a projection one can take the restricted action
+itself as the induction model. The identification of a restriction
+or an infinitesimal summand with such a model is a separate
+representation-theoretic step. No equality of the final packet
+multiplicities is among the standard-family tests.

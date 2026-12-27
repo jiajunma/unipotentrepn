@@ -1,0 +1,148 @@
+\chapter{The weak cycle of the doubled family}
+\label{chap:family_weak}
+
+Use the same defining space and the same orbit closure on the
+last group throughout the doubling argument. This group receives
+a sum of lifts. Its marked assignment is therefore taken on the
+whole bounded domain.
+
+\begin{lemma}[The graded finite sum]
+  \label{lem:family_weak_sum}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.value_sum, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.transport, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.transport_apply, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.map_scalar, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.transport_compatible, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.transport_algebraic}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.extends_sum, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.valid_sum, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.sum_formula, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.reader, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.marked_sum}
+  \leanok
+  \uses{lem:family_read,def:family_reads}
+  Let $X_i$ be a finite family of representations carrying
+  marked classes $v_i$ for the fixed bounded assignment.
+  The product representation has class $\sum_i v_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Filter the product degree by degree. The graded projections
+  identify its associated graded module with
+  $\bigoplus_i \operatorname{gr}X_i$ and intertwine the compact
+  actions. The individual extensions to the complex compact group
+  transport through this identification. Their matrix coefficients
+  after the vacuum twist remain polynomial because only finitely
+  many coordinate inclusions and sums are required.
+  The product filtration is good. Take a common upper bound for
+  the powers of the orbit ideal annihilating the graded summands.
+  The same power annihilates the product. This verifies the domain
+  condition. To compute the value, split off one projection.
+  Its kernel has the remaining projections with zero joint kernel,
+  and each coordinate still lifts with all other coordinates zero.
+  Additivity of the class on this short exact sequence and induction
+  give the formula. Compact averages and strong continuity pass to
+  the finite product coordinatewise.
+\end{proof}
+
+\begin{proposition}[The forgetful image]
+  \label{prop:family_weak_actual}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.equiv, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.cok, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.kernel_equiv, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.cokernel}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.has, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.actual, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.forgets}
+  \leanok
+  \uses{lem:family_weak_sum}
+  On a representation $X$ with bounded marked class $v$, take
+  its weak value to be $\operatorname{forget}(v)$. The resulting
+  partial assignment is invariant under topological equivalence,
+  additive on finite sums and satisfies
+  \[
+     w(Y/dX)=w(Y)-w(X)
+  \]
+  for each closed equivariant embedding $d:X\to Y$ in its domain.
+\end{proposition}
+\begin{proof}
+  \leanok
+  An equivalence is an open surjection with zero kernel.
+  Exactness of the marked assignment and uniqueness on the
+  target identify the two classes. For $d$ the cokernel
+  action is the one induced on the Hausdorff quotient by the
+  closed image. Identify the kernel of the quotient map with
+  $X$ by the homeomorphism onto that image. Exactness gives
+  the difference of the marked classes. Apply the linear
+  forgetful map to this difference and to the formula of
+  Lemma~\ref{lem:family_weak_sum}.
+\end{proof}
+
+\begin{lemma}[Visibility after a change of filtration]
+  \label{lem:family_weak_visible}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.support_le, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.support_eq, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.visible}
+  \leanok
+  \uses{prop:family_weak_actual,thm:family_wavefront}
+  If the weak value is nonzero, the support of \emph{every}
+  good filtration contains a point of the specified orbit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $F,G$ be good filtrations for the same action. The
+  continuous dual separates points, so the infinitesimal actions
+  computed from the same paths agree. Write
+  $J=\operatorname{Ann}(\operatorname{gr}_G X)$. The comparison of
+  filtrations shows that a power of $J$ annihilates
+  $\operatorname{gr}_F X$. Every prime in the support for $F$
+  therefore contains $J$. Since $\operatorname{gr}_G X$ is finite
+  over the polynomial ring, this prime belongs to the support for
+  $G$. Interchanging the filtrations gives equality.
+  For one filtration the weak value is given by the fibre ranks
+  of the ideal layers, as in Theorem~\ref{thm:family_wavefront}.
+  A nonzero rank detects a point in its support. This same point
+  works for all the filtrations.
+\end{proof}
+
+\begin{lemma}[Compatibility with the actual determinant]
+  \label{lem:family_weak_character}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.unit, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.determinant, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.character}
+  \leanok
+  \uses{prop:family_weak_actual,lem:family_characters}
+  The two test characters, the trivial character and the
+  determinant in the indicated orthogonal cases, are continuous
+  and unitary. For each bounded marked class $v$ the determinant
+  changes $v$ by the sign twist $(-1,-1)$ and leaves
+  $\operatorname{forget}(v)$ unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant is a polynomial in the defining matrix
+  entries, and its square is one. Its restriction to the compact
+  group is the product of the two grade determinants. The square
+  identity and the doubling law for the native paths leave the
+  differential unchanged. The compact action on the associated
+  graded module is multiplied by this character. Apply the compact
+  character formula on the ideal layers and forget the markings.
+  This computation allows arbitrary multiplicity in the last group.
+\end{proof}
+
+\begin{theorem}[The family from the actual diagrams]
+  \label{thm:family_weak_diagrams}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.Diagrams, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.Diagrams.family, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.Diagrams.tests, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.Diagrams.readings, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.Diagrams.visibility}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Rallis.of_diagrams, BMSZ.Theory.NativeRow.of_diagrams, BMSZ.Theory.row_of_diagrams}
+  \leanok
+  \uses{lem:family_weak_visible,lem:family_weak_character,cor:family_lower_rallis,cor:family_native_register}
+  Fix the real groups, their common block embeddings, the
+  normalized oscillator diagrams and the irreducibility input
+  of Lemma~7.9(e). These data determine the two test characters,
+  the marked and weak assignments and their comparison in the
+  family of real forms. In part (d) of Lemma~7.9 the hypotheses
+  of Corollary~\ref{cor:family_lower_rallis} on weak cycle readings
+  can be dropped for this family. With the native section data,
+  the selected group identification, the final character,
+  the differential and the registered scope, the result is a
+  large row of Corollary~\ref{cor:family_native_register}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the marked assignment on stabilizer lines for the
+  intermediate groups and the entire bounded assignment on the
+  last one. Use Proposition~\ref{prop:family_weak_actual} for
+  the weak cycle. The determinant of a block diagonal matrix
+  restricts to the determinant on each block. The only
+  nontrivial test has an orthogonal last group, so
+  Lemma~\ref{lem:family_weak_character} gives the forgetful
+  comparison. In the residual sequence use
+  Lemma~\ref{lem:family_weak_visible} directly in place of the
+  support hypothesis. The open mapping and smaller graded
+  arguments are those of Corollary~\ref{cor:family_lower_rallis}.
+  The resulting family has the fixed readings and compact tests
+  required for registration. Apply the preceding-row construction
+  of Corollary~\ref{cor:family_native_register}.
+\end{proof}

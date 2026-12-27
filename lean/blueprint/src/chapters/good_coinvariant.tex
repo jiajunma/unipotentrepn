@@ -1,0 +1,182 @@
+\chapter{Howe input and the actual Hausdorff quotient}
+\label{chap:good_coinvariant}
+
+We give the tower of Chapter~\ref{chap:good_tower} directly in terms
+of its smooth categories and oscillators. Let $H$ be the source
+group, $G$ the target, and $W$ the fixed oscillator of $G\times H$,
+with the central normalization of the chosen pair.
+
+\section{Input before the choice of representatives}
+
+\begin{definition}[Classical theorems for a fixed pair]
+  \label{def:gc_howe}
+  \lean{BMSZ.Theory.GoodCoinvariant.Category, BMSZ.Theory.GoodCoinvariant.Length, BMSZ.Theory.GoodCoinvariant.Category.FiniteLength, BMSZ.Theory.GoodCoinvariant.Pair, BMSZ.Theory.GoodCoinvariant.Isomorphic, BMSZ.Theory.GoodCoinvariant.Pair.Joint, BMSZ.Theory.GoodCoinvariant.Pair.Related, BMSZ.Theory.GoodCoinvariant.Pair.Howe, BMSZ.Theory.GoodCoinvariant.Pair.Closed}
+  \leanok
+  \uses{def:howe_input,lem:gt_tensor}
+  For smooth objects $X$ of $H$ and $Y$ of $G$, write $J(X,Y)$
+  for the space of jointly continuous complex bilinear maps
+  $B:X\times W\longrightarrow Y$ satisfying
+  \[
+    B\bigl(X(h)x,W(g,h)w\bigr)=Y(g)B(x,w).
+  \]
+  In the quotient convention of (3.16) the given source $X$
+  occurs in this tensor product. The corresponding factor on the
+  Hom side is contragredient. The following are precisely the
+  external inputs here.
+  \begin{enumerate}
+    \item For simple objects $X,Y$, nonvanishing of $J(X,Y)$
+      determines either isomorphism class from the other, and
+      $\dim J(X,Y)\leq 1$.
+    \item The Hausdorff full lift of a smooth object lies in the
+      target category. The tensor action must be identified
+      topologically and equivariantly with the diagonal action on
+      the completed projective tensor $X\widehat\otimes W$.
+    \item Each object of the specified smooth category has a
+      finite composition series with closed inclusions and open
+      quotient maps.
+  \end{enumerate}
+\end{definition}
+
+The three statements are registered in \texttt{LocalAssumptions} as
+\texttt{howeBilinear}, \texttt{howeClosure} and \texttt{smoothFinite}.
+The first two concern only the specified dual pairs. They allow
+the full lift to vanish and to be reducible.
+
+\begin{lemma}[Transport of composition series]
+  \label{lem:gc_length}
+  \lean{BMSZ.Theory.GoodCoinvariant.reverse, BMSZ.Theory.GoodCoinvariant.exactSequence, BMSZ.Theory.GoodCoinvariant.category, BMSZ.Theory.GoodCoinvariant.seriesOfMatch, BMSZ.Theory.GoodCoinvariant.series}
+  \leanok
+  \uses{def:gc_howe,lem:gt_index,thm:ut_length}
+  The composition series on smooth objects gives a series of chosen
+  representatives with the same simple quotients up to isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In each short exact sequence choose a representative of the
+  subobject and of the quotient. Conjugate the two maps by the
+  comparison isomorphisms. These are homeomorphisms. The first map
+  is still a closed embedding, the second is open and onto, and
+  image equals kernel by the middle isomorphism. Simplicity passes
+  to the quotient representative. Induct on the shorter series,
+  starting at the zero object.
+\end{proof}
+
+\section{The full lift as a quotient}
+
+\begin{proposition}[The residual action]
+  \label{prop:gc_quotient}
+  \lean{BMSZ.Theory.GoodCoinvariant.right, BMSZ.Theory.GoodCoinvariant.left, BMSZ.Theory.GoodCoinvariant.commute, BMSZ.Theory.GoodCoinvariant.relations, BMSZ.Theory.GoodCoinvariant.quotient, BMSZ.Theory.GoodCoinvariant.canonical, BMSZ.Theory.GoodCoinvariant.changeModel}
+  \leanok
+  \uses{lem:tower_close}
+  For an action $F$ of $G\times H$ let
+  \[
+    N=\overline{\operatorname{span}_{\mathbb C}
+       \{F(1,h)v-v\mid h\in H,\ v\in F\}} .
+  \]
+  The quotient $F/N$ carries the action induced by $F(g,1)$.
+  Its projection is continuous, open, surjective and has kernel
+  $N$. The same statements hold after composition with any
+  continuous equivariant linear isomorphism having continuous inverse.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The operators $F(g,1)$ and $F(1,h)$ commute. Hence the former
+  preserve both the span and its closure and give continuous maps
+  on the quotient. Check identity and multiplication on images of
+  vectors of $F$. Closedness gives a Hausdorff quotient. The standard
+  quotient projection has the asserted properties. A subsequent
+  homeomorphism preserves openness and injectivity of that
+  homeomorphism preserves the kernel.
+\end{proof}
+
+\begin{theorem}[Construction of the tower]
+  \label{thm:gc_tower}
+  \lean{BMSZ.Theory.GoodCoinvariant.Models, BMSZ.Theory.GoodCoinvariant.Models.dualPair, BMSZ.Theory.GoodCoinvariant.Models.tensor, BMSZ.Theory.GoodCoinvariant.Models.full, BMSZ.Theory.GoodCoinvariant.Models.Stable, BMSZ.Theory.GoodCoinvariant.Models.member, BMSZ.Theory.GoodCoinvariant.Models.lift, BMSZ.Theory.GoodCoinvariant.Models.valid_lift, BMSZ.Theory.GoodCoinvariant.Models.comparison, BMSZ.Theory.GoodCoinvariant.Models.tower, BMSZ.Theory.GoodCoinvariant.Models.representatives, BMSZ.Theory.GoodCoinvariant.Models.howeCW, BMSZ.Theory.GoodCoinvariant.Models.tensors}
+  \leanok
+  \uses{prop:gc_quotient,lem:gt_tensor,lem:gt_index,def:gc_howe}
+  Given the smooth categories, their representatives and the
+  specified oscillator for each pair, assume the closure input of
+  Definition~\ref{def:gc_howe}. These data determine the full-lift
+  operation and a tower realizing it. The tensor comparison to its
+  chosen oscillator is the identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:gc_quotient} to the diagonal action on
+  $X\widehat\otimes W$. Closure places the quotient in the smooth
+  category. Choose its unique representative index and compose the
+  projection with the comparison map to that representative.
+  This defines the operation at every valid pair and source.
+  Extend it on unused indices by leaving them fixed.
+\end{proof}
+
+\begin{lemma}[Restriction to elementary tensors]
+  \label{lem:gc_bilinear}
+  \lean{BMSZ.Theory.GoodCoinvariant.product, BMSZ.Theory.GoodCoinvariant.Pair.Projection, BMSZ.Theory.GoodCoinvariant.Pair.projection, BMSZ.Theory.GoodCoinvariant.Pair.Projection.restrict, BMSZ.Theory.GoodCoinvariant.Pair.Projection.nonzero, BMSZ.Theory.GoodCoinvariant.Pair.Projection.related, BMSZ.Theory.GoodCoinvariant.Pair.Projection.multiplicity}
+  \leanok
+  \uses{thm:gc_tower,def:gc_howe}
+  Let $Z$ be the full lift of $X$, with quotient map $q$. For a
+  continuous intertwiner $f:Z\to Y$ the rule
+  \[
+     B_f(x,w)=f(q(x\otimes w))
+  \]
+  lies in $J(X,Y)$ and detects nonzero maps. Proportionality of
+  two such bilinear maps implies proportionality of the original
+  intertwiners.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The quotient kills every $H$-difference. The remaining $G$-action
+  therefore gives the joint identity of Definition~\ref{def:gc_howe}.
+  Joint continuity follows from the continuous map to elementary
+  tensors. If $B_f=0$, then $f q$ vanishes by density of the span
+  of elementary tensors. Surjectivity of $q$ gives $f=0$. Apply
+  the same argument to $g-cf$ for proportionality.
+\end{proof}
+
+\begin{proposition}[The quotient graph]
+  \label{prop:gc_verified}
+  \lean{BMSZ.Theory.GoodCoinvariant.Models.Registered, BMSZ.Theory.GoodCoinvariant.Models.Registered.stable, BMSZ.Theory.GoodCoinvariant.Models.Registered.howe, BMSZ.Theory.GoodCoinvariant.Models.Registered.finite, BMSZ.Theory.GoodCoinvariant.Models.Registered.related, BMSZ.Theory.GoodCoinvariant.Models.Registered.duality, BMSZ.Theory.GoodCoinvariant.Models.Registered.multiplicity, BMSZ.Theory.GoodCoinvariant.verified, BMSZ.Theory.GoodCoinvariant.verifiedAssumptions, BMSZ.Theory.GoodCoinvariant.Models.Registered.tower}
+  \leanok
+  \uses{lem:gc_bilinear,lem:gc_length,def:howe_input}
+  Assume the three inputs of Definition~\ref{def:gc_howe}.
+  The constructed tower satisfies the two directions of Howe
+  duality and multiplicity one on the graph used in the induction.
+  It may be included in the scope of the tower results.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A quotient map to a simple object is nonzero. Restricting it
+  as in Lemma~\ref{lem:gc_bilinear} gives the required nonzero
+  joint map. The two uniqueness statements give isomorphisms, hence
+  equality of representative indices. The dimension bound descends
+  by the proportionality assertion. Combine this with closure and
+  Lemma~\ref{lem:gc_length}. Retain the previous scope on all other
+  data.
+\end{proof}
+
+\begin{theorem}[The labels for the actual full lifts]
+  \label{thm:gc_classes}
+  \lean{BMSZ.Theory.GoodCoinvariant.transfer_row, BMSZ.Theory.GoodCoinvariant.transfer_families, BMSZ.Theory.GoodCoinvariant.transfer_ideal, BMSZ.Theory.GoodCoinvariant.Models.Registered.label, BMSZ.Theory.GoodCoinvariant.Models.Registered.classification}
+  \leanok
+  \uses{prop:gc_verified,thm:gt_center}
+  For the six good-parity families the conclusion of
+  Theorem~\ref{thm:gt_center} holds with the actual full lift of
+  Theorem~\ref{thm:gc_tower} at every row. For the tower input it
+  suffices to register the specified smooth categories and dual pairs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend the scope by Proposition~\ref{prop:gc_verified}.
+  The chosen doubled families and their row registrations are
+  unchanged. The single-ideal test and the two oriented tests use
+  the same counting data as before. Apply the construction at this
+  extended scope and read the resulting representative at each
+  label.
+\end{proof}
+
+The geometric inputs of Theorem~\ref{thm:gt_construction} remain
+necessary in this deduction. They include the actual oscillators of
+the doubled families, the cycle readings and the principal-series
+comparison. The chart of the invariant central character and the
+identification with the counting packet are also still required.

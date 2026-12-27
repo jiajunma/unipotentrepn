@@ -1,0 +1,112 @@
+\chapter{From a real Cartan algebra to the natural weights}
+\label{chap:matrix_lie_cartan}
+
+We remove the hypothesis on the list of weights in
+Definition~\ref{def:matrix_regular}. Throughout the proof
+$V$ is a finite-dimensional classical space. Put
+$n=\dim_{\mathbf C}V$ and $r=\lfloor n/2\rfloor$. We use a real
+linear map $u\mapsto X_u$ from a real vector space $U$ into the
+real Lie algebra. Its image is assumed abelian and stable under
+the Cartan involution $\theta$. Write $\mathfrak t$ for the
+complex span of this image.
+
+\begin{lemma}[Semisimplicity]
+  \label{lem:matrix_semisimple}
+  \lean{BMSZ.Counting.RealMatrix.Regular.adjoint, BMSZ.Counting.RealMatrix.Regular.adjoint.ker, BMSZ.Counting.RealMatrix.Regular.adjoint.nil, BMSZ.Counting.RealMatrix.Regular.shifted_adjoint, BMSZ.Counting.RealMatrix.Regular.shifted_normal, BMSZ.Counting.RealMatrix.Regular.theta_eigen, BMSZ.Counting.RealMatrix.Regular.ordinary, BMSZ.Counting.RealMatrix.Regular.Toral}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Toral.normal, BMSZ.Counting.RealMatrix.Regular.Toral.joint, BMSZ.Counting.RealMatrix.Regular.Toral.common, BMSZ.Counting.RealMatrix.Regular.Toral.joint_iff, BMSZ.Counting.RealMatrix.Regular.Toral.opposite}
+  \leanok
+  The common eigenspaces of the $X_u$ span $V$. For a common
+  eigenvector $x$ with eigenvalues $\lambda(u)$, the vector
+  $JLx$ has eigenvalues $-\lambda(u)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $X=X_u$ the operator $A=X-\mu$ commutes with its
+  $h$-adjoint $A^*=-\theta X-\overline{\mu}$. If $Ax=0$ then
+  $h(A^*x,A^*x)=h(AA^*x,x)=0$. If $A^2x=0$ this gives
+  $A^*Ax=0$ and hence $Ax=0$. Induction removes all higher
+  generalized eigenvectors. Apply the simultaneous generalized
+  eigenspace theorem for commuting operators over $\mathbf C$.
+  Finally $Xx=\mu x$ gives $\theta Xx=-\overline\mu x$ by the
+  same kernel argument, and applying $JL$ gives the opposite
+  eigenvalue.
+\end{proof}
+
+\begin{lemma}[The rank and the natural weights]
+  \label{lem:matrix_weight_rank}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Toral.complexification, BMSZ.Counting.RealMatrix.Regular.Toral.weights, BMSZ.Counting.RealMatrix.Regular.Toral.common_weight, BMSZ.Counting.RealMatrix.Regular.Toral.separates, BMSZ.Counting.RealMatrix.Regular.Toral.restrict, BMSZ.Counting.RealMatrix.Regular.Toral.restrict_injective}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Toral.evaluation_injective, BMSZ.Counting.RealMatrix.Regular.Toral.independent, BMSZ.Counting.RealMatrix.Regular.Toral.not_opposite, BMSZ.Counting.RealMatrix.Regular.Toral.signs, BMSZ.Counting.RealMatrix.Regular.Toral.distinct, BMSZ.Counting.RealMatrix.Regular.Toral.occurs}
+  \lean{BMSZ.Counting.RealMatrix.Regular.det_skew, BMSZ.Counting.RealMatrix.Regular.zero_weight}
+  \leanok
+  \uses{lem:matrix_semisimple}
+  If $m=\dim_{\mathbf C}\mathfrak t$, there are $m$ linearly
+  independent natural weights on $\mathfrak t$. These and
+  their negatives give $2m$ distinct forms on $U$, all
+  occurring in the natural representation. If $n$ is odd, the
+  zero form occurs pointwise as well.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Given a nonzero common eigenvector $x$, choose $y$ with
+  $B(x,y)\ne0$. Its eigenvalue on $A\in\mathfrak t$ is
+  $B(Ax,y)/B(x,y)$ by linear extension. The resulting weights
+  separate $\mathfrak t$ because their vectors span $V$.
+  Evaluation on a maximal independent subset of the weights
+  remains injective. Comparing dimensions gives exactly $m$
+  independent weights. None is zero or the negative of another,
+  and restriction to $U$ is injective since the real image
+  spans $\mathfrak t$ over $\mathbf C$. The preceding lemma
+  supplies their negatives. In odd dimension $B$ identifies
+  $-X$ with the transpose of $X$, so that
+  $\det X=\det(-X)=-\det X$.
+\end{proof}
+
+\begin{proposition}[Real and complex dimensions]
+  \label{prop:matrix_rank_bound}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Toral.op_sum, BMSZ.Counting.RealMatrix.Regular.Toral.disjoint, BMSZ.Counting.RealMatrix.Regular.Toral.relation, BMSZ.Counting.RealMatrix.Regular.Toral.independent_basis, BMSZ.Counting.RealMatrix.Regular.Toral.span_basis, BMSZ.Counting.RealMatrix.Regular.Toral.rank}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Toral.rank_le, BMSZ.Counting.RealMatrix.Regular.Toral.FullRank, BMSZ.Counting.RealMatrix.Regular.Toral.full, BMSZ.Counting.RealMatrix.Regular.Toral.weight_family, BMSZ.Counting.RealMatrix.Regular.Toral.generic_centralizer}
+  \leanok
+  \uses{lem:matrix_weight_rank,lem:matrix_generic}
+  Assume $U$ is finite-dimensional and $u\mapsto X_u$ is
+  injective. Then $m=\dim_{\mathbf R}U\le r$. At equality the
+  hypothesis on weights in Definition~\ref{def:matrix_regular}
+  holds. One can therefore choose a simple-spectrum element with
+  exactly the common centralizer.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A complex linear relation on the images of a real basis
+  gives $X_u+\mathrm iX_v=0$. Conjugation by $J$ gives
+  $X_u-\mathrm iX_v=0$, so both terms vanish. This proves the
+  dimension identity. Avoid the finitely many equality
+  hyperplanes of the forms just constructed. There are
+  $2m+(n\bmod 2)$ distinct eigenvalues at the resulting element,
+  hence $m\le r$. When $m=r$ the list has length $n$.
+\end{proof}
+
+\begin{theorem}[The real Cartan centralizer]
+  \label{thm:matrix_lie_cartan}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Toral.even, BMSZ.Counting.RealMatrix.Regular.Toral.odd}
+  \leanok
+  \uses{prop:matrix_rank_bound,thm:matrix_regular}
+  Suppose $\varepsilon=d=1$ and the signature of $V$ is
+  $(p,q)$. For a $\theta$-stable abelian real Lie subalgebra
+  of dimension $\lfloor(p+q)/2\rfloor$, its centralizer in
+  $\operatorname{SO}(V)$ has a unique standard shape in type B
+  or D according to parity. An isomorphism of classical spaces
+  preserving the positive metric carries the full centralizer
+  onto the standard real diagonal torus.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the inclusion as the injective real linear map in the
+  preceding proposition and apply Theorem~\ref{thm:matrix_regular}.
+\end{proof}
+
+\begin{remark}
+  For application to the real group one uses that a Cartan
+  subgroup is conjugate to the centralizer of a $\theta$-stable
+  real Cartan algebra of the indicated dimension. The choice of
+  weight vectors, their multiplicities, and the signs of the
+  two structure maps in the new basis have all been derived.
+\end{remark}

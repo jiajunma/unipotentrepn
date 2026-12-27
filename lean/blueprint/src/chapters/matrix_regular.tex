@@ -1,0 +1,200 @@
+\chapter{Centralizers in the original classical space}
+\label{chap:matrix_regular}
+
+Let $(V,B,J,L)$ be a classical space with signs $\varepsilon,d$
+as in the form calculation. Write $h(x,y)=B(Lx,Jy)$ and use the
+Cartan involution $\theta$ on endomorphisms. In this chapter the
+maps and subgroups initially act on $V$. We construct the paired
+weight basis required in Chapter~\ref{chap:matrix_normal_form}.
+
+\section{Separating the weights}
+
+\begin{definition}[Real families]
+  \label{def:matrix_regular}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Family, BMSZ.Counting.RealMatrix.Regular.Element, BMSZ.Counting.RealMatrix.Regular.centralizer}
+  \leanok
+  Consider a commuting family $u\mapsto X_u$ of real Lie
+  algebra elements indexed by a real vector space $U$. Assume
+  that $\theta$ preserves this family. The weight hypothesis
+  is a list of $\dim_{\mathbf C} V$ distinct real linear forms
+  $\lambda_i:U\to\mathbf C$, with $\lambda_i(u)$ an eigenvalue
+  of $X_u$ for each $i,u$. The group under consideration is the
+  common centralizer of all $X_u$ in the group of determinant-one
+  real isometries of $V$.
+\end{definition}
+
+\begin{lemma}[Choice of a separating element]
+  \label{lem:matrix_generic}
+  \lean{BMSZ.Counting.RealMatrix.Regular.avoid, BMSZ.Counting.RealMatrix.Regular.generic, BMSZ.Counting.RealMatrix.Regular.separable, BMSZ.Counting.RealMatrix.Regular.count, BMSZ.Counting.RealMatrix.Regular.eigenbasis, BMSZ.Counting.RealMatrix.Regular.coord, BMSZ.Counting.RealMatrix.Regular.line, BMSZ.Counting.RealMatrix.Regular.proportional}
+  \lean{BMSZ.Counting.RealMatrix.Regular.scalar_on_line, BMSZ.Counting.RealMatrix.Regular.commutative, BMSZ.Counting.RealMatrix.Regular.Family.choose, BMSZ.Counting.RealMatrix.Regular.Family.centralizer}
+  \leanok
+  \uses{def:matrix_regular}
+  There exists $X=X_u$ with separable characteristic polynomial
+  whose centralizer equals the common centralizer. In particular
+  $[X,\theta X]=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Avoid the kernels of the finitely many nonzero forms
+  $\lambda_i-\lambda_j$ with $i\ne j$. To add one avoidance
+  condition, take a line through the point already chosen with
+  direction outside the new kernel. Each condition excludes at
+  most one real parameter on this line. At the resulting point
+  the characteristic polynomial has as many distinct roots as
+  its degree. A nonzero vector on each eigenline gives a basis,
+  and any two operators commuting with $X$ preserve each line,
+  so commute with each other. Apply this to the given family
+  and its centralizer.
+\end{proof}
+
+\begin{remark}
+  Simple spectrum here is a property of the chosen generic
+  element. In type D the root hyperplanes are $e_i\pm e_j=0$.
+  A regular element can still have $e_i=0$, giving the zero
+  eigenvalue twice in the natural representation. Avoidance
+  also excludes the hyperplane $e_i-(-e_i)=0$.
+\end{remark}
+
+\section{Recovering the signs}
+
+\begin{lemma}[The two involutions on weights]
+  \label{lem:matrix_weights}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.theta_weight, BMSZ.Counting.RealMatrix.Regular.Element.J_weight, BMSZ.Counting.RealMatrix.Regular.Element.L_weight, BMSZ.Counting.RealMatrix.Regular.Element.K_weight, BMSZ.Counting.RealMatrix.Regular.Element.orthogonal, BMSZ.Counting.RealMatrix.Regular.Element.unpaired}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.partner, BMSZ.Counting.RealMatrix.Regular.Element.bar, BMSZ.Counting.RealMatrix.Regular.Element.commute, BMSZ.Counting.RealMatrix.Regular.Element.fixed, BMSZ.Counting.RealMatrix.Regular.Element.real_weight, BMSZ.Counting.RealMatrix.Regular.Element.compact_weight}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.fixed_card, BMSZ.Counting.RealMatrix.Regular.Element.paired, BMSZ.Counting.RealMatrix.Regular.Element.residual}
+  \leanok
+  \uses{lem:matrix_generic}
+  The actions of $J,L,JL$ on weight lines send $\mu$ to
+  $\overline\mu,-\overline\mu,-\mu$, respectively. Different
+  lines are $h$-orthogonal. The bilinear form pairs only opposite
+  weights. The involution $\mu\mapsto-\mu$ has exactly
+  $\dim_{\mathbf C}V\bmod 2$ fixed points.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The operator $\theta X$ preserves each eigenline, and
+  $h(Xx,y)=-h(x,\theta Xy)$. At $x=y$ this determines its
+  scalar on the $\mu$-line to be $-\overline\mu$. The assertions
+  about $L$ and $J$ follow from the Cartan involution and reality.
+  On two eigenvectors the adjoint identity gives orthogonality,
+  and skewness for $B$ forces the two weights to sum to zero
+  whenever their pairing is nonzero. Only zero can be fixed by
+  negation. Counting the other weights in pairs proves the claim.
+\end{proof}
+
+\begin{lemma}[Choosing unit vectors]
+  \label{lem:matrix_units}
+  \lean{BMSZ.Counting.RealMatrix.Regular.K, BMSZ.Counting.RealMatrix.Regular.K_J, BMSZ.Counting.RealMatrix.Regular.K_sq, BMSZ.Counting.RealMatrix.Regular.h_J, BMSZ.Counting.RealMatrix.Regular.h_L, BMSZ.Counting.RealMatrix.Regular.h_K, BMSZ.Counting.RealMatrix.Regular.normalize}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.fixed_vector, BMSZ.Counting.RealMatrix.Regular.Element.real_requires_involution, BMSZ.Counting.RealMatrix.Regular.Element.unit, BMSZ.Counting.RealMatrix.Regular.Element.vector_J, BMSZ.Counting.RealMatrix.Regular.Element.adapted, BMSZ.Counting.RealMatrix.Regular.Element.weights, BMSZ.Counting.RealMatrix.Regular.Element.weights_h}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.J_weights, BMSZ.Counting.RealMatrix.Regular.Element.K_positive, BMSZ.Counting.RealMatrix.Regular.Element.K_negative, BMSZ.Counting.RealMatrix.Regular.Element.L_compact}
+  \leanok
+  \uses{lem:matrix_weights}
+  One may choose an $h$-orthonormal eigenbasis $(v_\mu)$
+  so that for $\varepsilon d=1$ one has
+  $Jv_\mu=v_{\overline\mu}$. With $K=JL$ one has
+  \[
+      Kv_\mu=v_{-\mu}\quad(\operatorname{Re}\mu>0),
+      \qquad
+      Kv_\mu=\varepsilon v_{-\mu}\quad(\operatorname{Re}\mu<0).
+  \]
+  If $\operatorname{Re}\mu=0$, then $Lv_\mu=c_\mu v_\mu$
+  with $c_\mu^2=d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A real eigenvalue is possible only for $\varepsilon d=1$,
+  since the square of an antilinear bijection of a single
+  complex line acts by a positive number. On a real eigenline
+  use $x+Jx$ if it is nonzero and $\mathrm i x$ otherwise,
+  and normalize by a positive real factor. Choose unit vectors
+  above the real axis and obtain the ones below it by $J$.
+  For negative real part replace the vector by $K$ of the vector
+  at the opposite weight. This is compatible with $J$ since $J$
+  and $K$ commute. Now use $K^2=\varepsilon$ and $L^2=d$.
+\end{proof}
+
+\begin{proposition}[Orthogonal sign data]
+  \label{prop:matrix_weights_form}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.coeff, BMSZ.Counting.RealMatrix.Regular.Element.weights_B, BMSZ.Counting.RealMatrix.Regular.Element.K_sign, BMSZ.Counting.RealMatrix.Regular.Element.coeff_sq, BMSZ.Counting.RealMatrix.Regular.Element.coeff_partner, BMSZ.Counting.RealMatrix.Regular.Element.coeff_real, BMSZ.Counting.RealMatrix.Regular.Element.data}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.coords, BMSZ.Counting.RealMatrix.Regular.Element.coords_B, BMSZ.Counting.RealMatrix.Regular.Element.coords_J, BMSZ.Counting.RealMatrix.Regular.Element.coords_h, BMSZ.Counting.RealMatrix.Regular.Element.signature, BMSZ.Counting.RealMatrix.Regular.Element.initial}
+  \leanok
+  \uses{lem:matrix_units,prop:matrix_space}
+  In the orthogonal real case $\varepsilon=d=1$, one can take
+  all the coefficients of $J$ on the conjugate lines to be one.
+  The numbers $b_\mu=B(v_\mu,v_{-\mu})$ are signs, constant on
+  each orbit of conjugation and negation. These yield the paired
+  form data and an isomorphism preserving $B,J,h$ and the grading
+  signature.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a purely imaginary weight one has
+  $Kv_\mu=c_\mu v_{-\mu}$ with $c_\mu=\pm1$. On every other
+  weight this holds with $c_\mu=1$. Since
+  $B(v_\mu,Kv_\mu)=h(v_\mu,v_\mu)=1$, the assertion about
+  $b_\mu$ follows. Symmetry and conjugation give the remaining
+  sign identities. Expand the two forms in the chosen basis.
+\end{proof}
+
+\section{The full centralizer}
+
+\begin{lemma}[Unitary change to the standard model]
+  \label{lem:matrix_presentation}
+  \lean{BMSZ.Counting.RealMatrix.Change.Coordinates.unitary, BMSZ.Counting.RealMatrix.Change.Coordinates.h, BMSZ.Counting.RealMatrix.Change.Parts.scalar_norm, BMSZ.Counting.RealMatrix.Change.Parts.unitary_even, BMSZ.Counting.RealMatrix.Change.Parts.unitary_odd}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Isometry, BMSZ.Counting.RealMatrix.Regular.Isometry.L, BMSZ.Counting.RealMatrix.Regular.Isometry.transfer, BMSZ.Counting.RealMatrix.Regular.Isometry.transfer_det, BMSZ.Counting.RealMatrix.Regular.Isometry.transfer_real}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Presentation, BMSZ.Counting.RealMatrix.Regular.Presentation.change, BMSZ.Counting.RealMatrix.Regular.Presentation.commutes, BMSZ.Counting.RealMatrix.Regular.Presentation.is_diagonal}
+  \leanok
+  \uses{prop:matrix_weights_form,prop:matrix_rescale,lem:matrix_central}
+  The change of paired coordinates used in the normal form
+  preserves the positive Hermitian metric as well as $B,J$.
+  It therefore intertwines $L$. The composite change of basis
+  from $V$ transports real isometries and preserves determinant.
+  In the resulting coordinates every operator commuting with
+  $X$ is diagonal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar on each new weight vector has absolute value one.
+  Use the coordinate sum for $h$. Since $B$ is nondegenerate
+  and $J$ is onto, the identity $h(x,y)=B(Lx,Jy)$ determines
+  $L$. Conjugation preserves the determinant. Finally $X$
+  remains diagonal with pairwise distinct entries under the
+  change of weighted coordinates, so its lines are preserved
+  by every commuting operator.
+\end{proof}
+
+\begin{theorem}[Orthogonal centralizers]
+  \label{thm:matrix_regular}
+  \lean{BMSZ.Counting.RealMatrix.Regular.realizes, BMSZ.Counting.RealMatrix.Regular.compare, BMSZ.Counting.RealMatrix.Regular.Presentation.realization, BMSZ.Counting.RealMatrix.Regular.TypeB, BMSZ.Counting.RealMatrix.Regular.TypeD}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.odd, BMSZ.Counting.RealMatrix.Regular.Element.even, BMSZ.Counting.RealMatrix.Regular.Family.odd, BMSZ.Counting.RealMatrix.Regular.Family.even}
+  \leanok
+  \uses{lem:matrix_generic,lem:matrix_presentation,prop:matrix_maximal,cor:matrix_distinct}
+  In the orthogonal real case and for signature $(p,q)$, the
+  centralizer in Definition~\ref{def:matrix_regular} has a unique
+  standard shape, of type B for $p+q$ odd and type D for $p+q$
+  even. There is a complex linear isomorphism preserving
+  $B,J,L,h$ which carries the whole centralizer onto the
+  corresponding standard real diagonal torus.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the separating element and change basis as above. Its
+  centralizer in the special real group consists of diagonal
+  elements, hence commutes with the standard diagonal family.
+  Proposition~\ref{prop:matrix_maximal} places these elements
+  in that family. Conversely every member of the family is
+  a determinant-one real isometry commuting with the chosen
+  element. Two such realizations give a real isometry between
+  the standard families, and Corollary~\ref{cor:matrix_distinct}
+  implies equality of the shapes.
+\end{proof}
+
+\begin{remark}
+  The theorem determines the shape before choosing an orientation.
+  The additional type D orientation test is
+  Theorem~\ref{thm:real_even_conjugacy}. Applying the theorem to
+  a geometric Cartan starts with a $\theta$-stable real Cartan
+  algebra and its natural weights. No normalization of the weight
+  vectors or choice of the coefficients of $J$ is part of that
+  input.
+\end{remark}
