@@ -1,0 +1,115 @@
+\chapter{Complex nilpotent orbits and their multiplicities}
+\label{chap:jm}
+
+For Construction (9.3)--(9.4) and (9.10) we use the full
+complex isometry group of $B$. In particular, a very even
+partition contributes a single orbit here. We impose neither
+of the two involution conditions from (9.5).
+
+\section{The two elements of (9.2)}
+
+\begin{lemma}[One complex orbit]
+  \label{lem:jm_orbit}
+  \lean{BMSZ.Cayley.JM.Skew, BMSZ.Cayley.JM.ef, BMSZ.Cayley.JM.he, BMSZ.Cayley.JM.hf, BMSZ.Cayley.JM.Skew.frame, BMSZ.Cayley.JM.act_X, BMSZ.Cayley.JM.act_e, BMSZ.Cayley.JM.raising, BMSZ.Cayley.JM.lowering, BMSZ.Cayley.JM.columns_e, BMSZ.Cayley.JM.move, BMSZ.Cayley.JM.columns_X, BMSZ.Cayley.JM.Skew.orbit}
+  \leanok
+  \uses{def:ks_normal,lem:ks_change,thm:nilpotent_isometry}
+  Let $\rho$ be a homomorphism from $\mathfrak{sl}_2(\mathbb C)$
+  into the endomorphisms skew for $B$. The images of $X$ and
+  $e=iE$ in (9.2) belong to one complex nilpotent orbit.
+  Its column lengths agree with those of $\rho(E)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the weight argument and the exponential identity of
+  Lemma~\ref{lem:ks_change}, which use only the bracket relations
+  for nilpotence and similarity. Multiplication by $i$ preserves
+  the ranks of all powers. All three operators are skew, so
+  Theorem~\ref{thm:nilpotent_isometry} supplies an isometry.
+\end{proof}
+
+\begin{theorem}[Construction, (9.3)]
+  \label{thm:jm_hom}
+  \lean{BMSZ.Cayley.JM.orbits, BMSZ.Cayley.JM.Represents, BMSZ.Cayley.JM.Respects, BMSZ.Cayley.JM.Respects.symm, BMSZ.Cayley.JM.Equivalent, BMSZ.Cayley.JM.full, BMSZ.Cayley.JM.isometric_bijective, BMSZ.Cayley.JM.unique_E, BMSZ.Cayley.JM.unique_e, BMSZ.Cayley.JM.unique_X, BMSZ.Cayley.JM.equivalent_iff, BMSZ.Cayley.JM.transfer, BMSZ.Cayley.JM.transfer_skew, BMSZ.Cayley.JM.transfer_action, BMSZ.Cayley.JM.Realization, BMSZ.Cayley.JM.Realization.hom, BMSZ.Cayley.JM.Realization.skew, BMSZ.Cayley.JM.Realization.acts, BMSZ.Cayley.JM.realize_E, BMSZ.Cayley.JM.realize_e, BMSZ.Cayley.JM.model, BMSZ.Cayley.JM.equation_9_3, BMSZ.Cayley.JM.Represents.orbit, BMSZ.Cayley.JM.equivalent_orbit, BMSZ.Cayley.JM.unique}
+  \leanok
+  \uses{lem:jm_orbit,thm:complex_exists,prop:ks_realize,lem:ks_projection,lem:ks_isometry}
+  For any complex skew nilpotent $T$ there exists such a
+  homomorphism with $\rho(e)=T$. For every nilpotent orbit
+  there is a homomorphism carrying both $X$ and $e$ into that
+  orbit. The orbit determines the homomorphism up to conjugacy
+  by the full complex isometry group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  First prescribe the value on $E$. Choose signs on the given
+  partition in an auxiliary nonquaternionic real form. Allow
+  its total signature to be determined by those signs.
+  Proposition~\ref{prop:ks_realize} produces a compatible triple
+  on this auxiliary space. Its raising operator has exactly the
+  desired columns. A complex isometry intertwining the two
+  nilpotents transports the entire homomorphism. Start with
+  $-iT$ to prescribe the value on $e$.
+  Lemma~\ref{lem:jm_orbit} handles the other matrix.
+
+  Given two homomorphisms, conjugacy on $e$ gives an isometry
+  intertwining the raising operators. Project this isometry to
+  an intertwiner for all three generators as in
+  Lemma~\ref{lem:ks_projection}. The adjoint argument of
+  Lemma~\ref{lem:ks_isometry} shows that this new map is again
+  an isometry. Nondegeneracy and finite dimension make it
+  invertible. This also proves that every homomorphism in the
+  statement admits the auxiliary model used for existence.
+\end{proof}
+
+\section{Passing to ordinary diagrams}
+
+\begin{lemma}[Column lists and row functions]
+  \label{lem:jm_rows}
+  \lean{BMSZ.Cayley.JM.tail, BMSZ.Cayley.JM.Allowed, BMSZ.Cayley.JM.size, BMSZ.Cayley.JM.diagrams, BMSZ.Cayley.JM.Rows, BMSZ.Cayley.JM.allowed_cons, BMSZ.Cayley.JM.Rows.cons, BMSZ.Cayley.JM.Rows.stop, BMSZ.Cayley.JM.Rows.parity, BMSZ.Cayley.JM.Rows.sorted, BMSZ.Cayley.JM.Rows.first_sum, BMSZ.Cayley.JM.Rows.weight, BMSZ.Cayley.JM.columns, BMSZ.Cayley.JM.length_columns, BMSZ.Cayley.JM.rows_columns, BMSZ.Cayley.JM.diagram_iff, BMSZ.Cayley.JM.Rows.unique}
+  \leanok
+  A finite row function $w_n$ records the number of rows of
+  length $n+1$. It has size $d$ and the prescribed parity if and
+  only if there is an admissible column list of size $d$ with
+  \[
+    c_n=w_n+c_{n+1}\qquad(n\geq 0).
+  \]
+  Column indices start at zero and missing entries vanish.
+  The resulting column heights are unique.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Start with the empty tail and add $w_n$ to the next height.
+  This produces a decreasing list. Its sum is
+  $\sum_n(n+1)w_n$. Equality of two adjacent heights modulo
+  two is exactly evenness of their difference. Thus the
+  orthogonal rule pairs the heights at indices $1,2$ then $3,4$
+  and so on. The symplectic rule starts with $0,1$.
+  Descending induction from a common cutoff removes all
+  ambiguity from terminal zeros.
+\end{proof}
+
+\begin{theorem}[Construction, (9.10)]
+  \label{thm:jm_labels}
+  \lean{BMSZ.Cayley.JM.multiplicity, BMSZ.Cayley.JM.Mult, BMSZ.Cayley.JM.compatible, BMSZ.Cayley.JM.post, BMSZ.Cayley.JM.Respects.push, BMSZ.Cayley.JM.dimension, BMSZ.Cayley.JM.row_length, BMSZ.Cayley.JM.finite_support, BMSZ.Cayley.JM.label, BMSZ.Cayley.JM.label_rows, BMSZ.Cayley.JM.same_label, BMSZ.Cayley.JM.label_mem, BMSZ.Cayley.JM.realize_label, BMSZ.Cayley.JM.classify, BMSZ.Cayley.JM.classify_eq, BMSZ.Cayley.JM.bijective, BMSZ.Cayley.JM.equation_9_10, BMSZ.Cayley.JM.multiplicity_formula}
+  \leanok
+  \uses{thm:jm_hom,lem:jm_rows,cor:hom_signature}
+  Complex nilpotent orbits are in bijection with finite
+  nonnegative row functions of size $\dim V$ and the prescribed
+  parity. For every representing homomorphism the bijection is
+  \[
+    w_n=\dim_{\mathbb C}
+         \operatorname{Hom}_{\mathfrak{sl}_2}(S_n,V_\rho).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the Hom spaces to the auxiliary model from
+  Theorem~\ref{thm:jm_hom} by postcomposition. The dimension
+  identity in Corollary~\ref{cor:hom_signature} gives
+  $w_n+c_{n+1}=c_n$ there. The columns agree under transport.
+  Lemma~\ref{lem:jm_rows} and complex isometry classification
+  show that equality of labels implies equality of orbits.
+  Conversely every allowed row function gives an admissible
+  partition. Realize it by a skew nilpotent and use
+  Theorem~\ref{thm:jm_hom}. The column recursion recovers the
+  original function on every length.
+\end{proof}
