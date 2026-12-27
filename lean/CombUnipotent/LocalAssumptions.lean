@@ -3,7 +3,7 @@ import CombUnipotent.Theory.GoodCoinvariantHowe
 import CombUnipotent.Theory.DistributionCharacter
 import CombUnipotent.Theory.CentralDuflo
 import CombUnipotent.Theory.InductionFrame
-import CombUnipotent.Cartans.FamilyPacket
+import CombUnipotent.Cartans.RealMatrixPacketCount
 import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
@@ -95,8 +95,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   familyOrder : ∀ P ∈ D.packets, P.FamilyOrder
   weakDuals : ∀ P ∈ D.packets, P.WeakDuals
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
-  standard : ∀ P ∈ D.packets, P.Standard
-  cartanFrames : ∀ P ∈ D.packets, P.CartanFrames
+  standard : ∀ P ∈ D.packets, P.matrixCartans.Standard
   aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
   aFiltration : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Filtration P
   aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
@@ -133,13 +132,15 @@ theorem LocalAssumptions.unitaryClassical {D : LocalData} [LocalAssumptions D]
     (C : UnitaryLift.Data) (h : C ∈ D.unitaryLifts) : C.Classical :=
   ⟨LocalAssumptions.unitaryPrimitive _ h,LocalAssumptions.unitaryStandard _ (Or.inl h)⟩
 
-theorem LocalAssumptions.cartanRepresentatives {D : LocalData} [LocalAssumptions D]
-    (P : Packet) (h : P ∈ D.packets) : P.CartanRepresentatives :=
-  P.representatives_of_frames (LocalAssumptions.cartanFrames P h)
+theorem LocalAssumptions.cartanFrames {D : LocalData}
+    (P : Packet) (_h : P ∈ D.packets) : P.matrixCartans.CartanFrames := P.matrix_frames
 
-theorem LocalAssumptions.cartanParameters {D : LocalData} [LocalAssumptions D]
-    (P : Packet) (h : P ∈ D.packets) : P.CartanParameters :=
-  P.representatives_iff.mp (LocalAssumptions.cartanRepresentatives P h)
+theorem LocalAssumptions.cartanRepresentatives {D : LocalData}
+    (P : Packet) (_h : P ∈ D.packets) : P.matrixCartans.CartanRepresentatives :=
+  P.matrix_representatives
+
+theorem LocalAssumptions.cartanParameters {D : LocalData}
+    (P : Packet) (_h : P ∈ D.packets) : P.matrixCartans.CartanParameters := P.matrix_parameters
 
 namespace Theory
 variable {D : LocalData} [LocalAssumptions D]
@@ -201,22 +202,24 @@ theorem weakDuals (h : P ∈ D.packets) : P.WeakDuals := LocalAssumptions.weakDu
 
 theorem geometricCut (h : P ∈ D.packets) : P.GeometricCut := LocalAssumptions.geometricCut P h
 
-theorem standard (h : P ∈ D.packets) : P.Standard := LocalAssumptions.standard P h
+theorem standard (h : P ∈ D.packets) : P.matrixCartans.Standard := LocalAssumptions.standard P h
 
-theorem cartanParameters (h : P ∈ D.packets) : P.CartanParameters :=
+omit [LocalAssumptions D] in
+theorem cartanParameters (h : P ∈ D.packets) : P.matrixCartans.CartanParameters :=
   LocalAssumptions.cartanParameters P h
 
-theorem cartanSources (h : P ∈ D.packets) : P.CartanSources :=
-  P.sources_of_parameters (cartanParameters h)
+omit [LocalAssumptions D] in
+theorem cartanSources (h : P ∈ D.packets) : P.matrixCartans.CartanSources :=
+  P.matrixCartans.sources_of_parameters (cartanParameters h)
 
-theorem cartanCharts (h : P ∈ D.packets) : P.CartanCharts :=
-  P.charts_of_sources (cartanSources h)
+omit [LocalAssumptions D] in
+theorem cartanCharts (_h : P ∈ D.packets) : P.matrixCartans.CartanCharts := P.matrix_charts
 
 /-- The equation for the number of irreducible classes is derived here. -/
 theorem count_eq (h : P ∈ D.packets) :
     Nat.card P.U = Counting.count P.xs P.s P.z P.i :=
-  reduce_count (translation h) (filtration h) (familyOrder h) (weakDuals h)
-    (geometricCut h) (standard h) (cartanCharts h)
+  reduce_with_matrices (translation h) (filtration h) (familyOrder h) (weakDuals h)
+    (geometricCut h) (standard h)
 
 theorem validated (h : P ∈ D.packets) :
     Counting.count? P.xs P.s P.z P.i = some (Nat.card P.U) := by
