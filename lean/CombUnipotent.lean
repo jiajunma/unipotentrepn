@@ -867,3 +867,16 @@ import CombUnipotent.CountingProof.LegacyVerify
 import CombUnipotent.CountingProof.LegacyVerifyFamilies
 import CombUnipotent.Theory.PaperPackets
 import CombUnipotent.Theory.PaperTypeA
+import CombUnipotent.MYD.TwistRows
+import CombUnipotent.MYD.CMDescentTotal
+import CombUnipotent.MYD.LegacyBatch
+import CombUnipotent.MYD.LegacyCycleEquality
+import CombUnipotent.MYD.LegacyDescentCheck
+import CombUnipotent.MYD.LegacyILS
+import CombUnipotent.MYD.LegacyOrthogonalOutput
+import CombUnipotent.MYD.LegacyOrthogonalWords
+import CombUnipotent.MYD.LegacySelection
+import CombUnipotent.MYD.LegacySelectionB
+import CombUnipotent.MYD.LegacySelectionBFamily
+import CombUnipotent.MYD.LegacySelectionCM
+import CombUnipotent.MYD.LegacySelectionD
