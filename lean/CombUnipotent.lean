@@ -1149,3 +1149,10 @@ import CombUnipotent.Cayley.RowFactors
 import CombUnipotent.Cayley.Tensor
 import CombUnipotent.Cayley.Canonical
 import CombUnipotent.Cayley.Isotypic
+import CombUnipotent.Cayley.ComplexTriple
+import CombUnipotent.Cayley.ComplexUnique
+import CombUnipotent.Cayley.ComplexModel
+import CombUnipotent.Cayley.ComplexHom
+import CombUnipotent.Cayley.Rows
+import CombUnipotent.Cayley.ComplexOrbits
+import CombUnipotent.Cayley.ComplexBijection
