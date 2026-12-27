@@ -18,17 +18,23 @@ and unitarity](https://doi.org/10.1090/jams/1082) published online
 September 21, 2026. Page numbers refer to the PDF starting at page 1.
 [Counting and reduction](papers/BMSZ_counting_reduction_v4.pdf) uses v4.
 
-The [statement of JAMS Theorem 2.1](lean/CombUnipotent/Theory/MainTheorem.lean)
-asks for a continuous positive definite invariant Hermitian form.
-The Lean proof covers all ten entries of Table 2.1 **conditionally**.
+The [proof of JAMS Theorem 2.1](lean/CombUnipotent/Theory/PaperTheorem.lean)
+covers all ten entries of Table 2.1 **conditionally**. It proves
+finiteness and the count for the [quotient by topological
+isomorphism](lean/CombUnipotent/Theory/PaperClasses.lean), and constructs a
+continuous positive definite invariant Hermitian form on each action
+satisfying (2.2). The [inputs for each row](lean/CombUnipotent/Theory/PaperRow.lean)
+specify its real group, smooth category and model comparisons.
 It uses [registered classical results](lean/CombUnipotent/LocalAssumptions.lean)
 and [comparisons with the actual models](lean/blueprint/src/chapters/main_theorem.tex).
 For mixed parity, [the same bijection](lean/CombUnipotent/Theory/ParabolicConclusion.lean)
 identifies the induced sections, the packet members and their associated
 cycles. This step still requires the comparison of ambient characters.
 The [tensor convention in Theorem 12.5](papers/BMSZ_unitary_12_5.md)
-affects the unitary recursion. The proof of Theorem 2.1 for those groups
-uses the independent unitarity input on p. 90.
+affects the unitary recursion. The separate [unitarity proof for one
+signature](lean/CombUnipotent/Theory/TypeAPacketLocal.lean) reduces the
+good-parity assertion on p. 90 to the ordinary weakly fair theorem
+and the [geometric models for the signed diagrams](lean/blueprint/src/chapters/type_a_columns.tex).
 
 The [Lean entry point](lean/CombUnipotent.lean) imports the classical spaces,
 counting and associated-cycle algorithms, [nilpotent orbits](lean/CombUnipotent/Orbit)

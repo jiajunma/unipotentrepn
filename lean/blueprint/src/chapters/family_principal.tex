@@ -1,0 +1,128 @@
+\chapter{The principal series at the preceding row}
+\label{chap:family_principal}
+
+We use the two characters on p.~44 and Lemma~7.9 on p.~45 of
+the published article. Write $X$ for the preceding representation,
+$k$ for the dimension of the intermediate group, and $\mu$ for
+the exponent already obtained on $X$.
+
+\begin{lemma}[The conjugate smooth space]
+  \label{lem:family_bar}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.toBar, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.ofBar, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.onto, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.action, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.compare}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.pair, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.paired, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.bounded, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.witness, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bar.complete}
+  \leanok
+  Let $X$ be Hausdorff, locally convex and first countable.
+  Suppose a continuous invariant pairing $B$ on $X\times U$ and
+  a continuous conjugate-linear map $j:X\to U$ realize a positive
+  definite invariant form $H(x,y)=B(y,jx)$. Suppose the coefficients
+  of $B$ satisfy Definition~6.5 with exponent $\mu$. Then
+  \[
+     B_0(x,\bar y)=B(x,jy)
+     \qquad(x,y\in X)
+  \]
+  separates $X$ and $\overline X$ and satisfies the same estimate
+  with the same group majorant. If $X$ is complete, so is its
+  conjugate space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Give $\overline X$ the additive group and topology of $X$, with
+  scalars acting by conjugation. In particular it inherits the
+  countable neighbourhood basis and completeness. The map
+  $\bar y\mapsto jy$ is continuous and complex linear.
+  Positivity of $H$ gives separation on both sides. Invariance
+  applied to $y$ and $\pi(g^{-1})x$ gives the adjoint identity
+  \[
+     B_0(x,\overline{\pi(g)y})
+       =B_0(\pi(g^{-1})x,\bar y).
+  \]
+  Pull the second seminorm in Definition~6.5 back along
+  $\bar y\mapsto jy$. This leaves every factor depending on the
+  group variable unchanged.
+\end{proof}
+
+\begin{definition}[The input from the Rallis decomposition]
+  \label{def:family_rallis}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Characters, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.characters_card, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Lower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.lower_signatures}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Rallis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Rallis.direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Rallis.residual}
+  \leanok
+  \uses{thm:family_sections,thm:moment_boundary}
+  Use the actual paired section spaces of
+  Theorem~\ref{thm:family_sections}. Let $T$ be the sum of
+  the full lifts of the trivial representations in Lemma~7.9,
+  including the indicated determinant twist in part (b).
+  The classical decomposition is supplied in the following form.
+  \begin{enumerate}
+    \item For $B,D$, supply an equivariant topological isomorphism
+      $T\simeq I(\dot\chi)\oplus I(\dot\chi')$ with the two choices
+      from (7.21). For $C,\widetilde C,D^*$ use the isomorphism
+      $T\simeq I(\dot\chi)$.
+    \item For $C^*$ supply the equivariant exact sequence
+      \[
+        0\longrightarrow T\longrightarrow I(\dot\chi)
+          \longrightarrow
+          \bigoplus_{\substack{a+b=k-2\\a,b\text{ even}}}
+             T_{a,b}\longrightarrow 0
+      \]
+      with continuous arrows and open quotient map. Here $T_{a,b}$
+      is the lower full lift on the ambient group at signature
+      $(a,b)$. At $k=2$ the index set consists of $(0,0)$.
+      Assume Schwartz generation on the closed invariant subspaces
+      of the target sections. Use the weak support condition and
+      the graded presentations for the smaller iterated full lifts
+      of Theorem~\ref{thm:moment_boundary}.
+  \end{enumerate}
+  The formal direct decomposition uses an index of the indicated
+  cardinality. The character powers are tested on each section
+  space. Distinctness of the two characters in part (a) is not
+  used in the comparison once the isomorphism has been supplied.
+\end{definition}
+
+\begin{proposition}[The actual principal series comparison]
+  \label{prop:family_principal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.from_rallis}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Presentation, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.preceding, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.from_presentation}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.ConjugateSections, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.conjugate_presentation, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.principal}
+  \leanok
+  \uses{lem:family_bar,def:family_rallis,thm:family_sections,def:ten_native_principal,prop:family_lines}
+  Suppose the preceding row has the asserted result for its
+  fixed line assignment. Assume the data in
+  Definition~\ref{def:family_rallis} on $X,\overline X$ for one
+  of its unitary forms. If $\mu>-\kappa-1$, these sections
+  give the principal series comparison of
+  Definition~\ref{def:ten_native_principal}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The preceding row gives a complete space, a genuine action
+  whenever required and a cycle in the line assignment.
+  Forget the line condition and identify the preceding orbit
+  with the moment descent. Lemma~\ref{lem:family_bar} supplies
+  the paired coefficient estimate at $\mu$.
+  Theorem~\ref{thm:family_sections} now computes each induced
+  weak cycle and gives the star presentation with this pairing.
+  In the direct sum the number of terms is $2$ for $B,D$ and
+  $1$ otherwise. In the residual case take the native paths of
+  the final group and the exact sequence on the indicated
+  signatures. These are the two alternatives of
+  Definition~\ref{def:ten_native_principal}.
+\end{proof}
+
+\begin{corollary}[Registration without a separate cycle comparison]
+  \label{cor:family_native_register}
+  \lean{BMSZ.Theory.NativeRow, BMSZ.Theory.NativeRow.summand, BMSZ.Theory.NativePlan, BMSZ.Theory.NativePlan.summands, BMSZ.Theory.NativePlan.register}
+  \leanok
+  \uses{prop:family_principal,thm:family_parameters}
+  In Theorem~\ref{thm:family_parameters} one may supply the native
+  section and Rallis data on each preceding row in place of the
+  principal series comparison. The result is a registered plan.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The small stages are unchanged. For a large stage use the
+  fixed cover and cycle assignment of its tail in
+  Proposition~\ref{prop:family_principal}. This constructs the
+  comparison at the exponent required by
+  Theorem~\ref{thm:family_parameters}, which gives the registration.
+  Only the result for the tail enters the construction.
+\end{proof}

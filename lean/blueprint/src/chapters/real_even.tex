@@ -1,0 +1,250 @@
+\chapter{Even orthogonal matrices and Langlands parameters}
+\label{chap:real_even}
+
+Fix a standard real Cartan as in Chapter~\ref{chap:matrix_normal_form}.
+Let $T$ count complex pairs of axes, let $A$ index split axes, and
+let $s,r$ count negative and positive compact planes. Thus
+\[
+    p=2T+|A|+2r,\qquad q=2T+|A|+2s.
+\]
+Write $I$ for the set of axes, with its two compact blocks kept
+separate. The compact letters can also be enumerated by a single
+interval of length $s+r$. We use that enumeration for the finite
+frames of Chapter~\ref{chap:even_orbits} and keep the two blocks
+separate on the matrix side. All permutations below act on lines
+in the convention of Chapter~\ref{chap:real_odd}.
+
+\section{Complex and real normalizers}
+
+\begin{lemma}[The full real normalizer]
+  \label{lem:real_even_normalizer}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.gram_sq, BMSZ.Counting.RealMatrix.TypeDModel.det_sq, BMSZ.Counting.RealMatrix.TypeDModel.orthogonal, BMSZ.Counting.RealMatrix.TypeDModel.representative, BMSZ.Counting.RealMatrix.TypeDModel.representative_inj}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.representative_orthogonal, BMSZ.Counting.RealMatrix.TypeDModel.representative_normalizes, BMSZ.Counting.RealMatrix.TypeDModel.representative_det, BMSZ.Counting.RealMatrix.TypeDModel.normalizer}
+  \lean{BMSZ.Counting.CartanD.Langlands.mergeCompact, BMSZ.Counting.CartanD.Langlands.merge, BMSZ.Counting.CartanD.Langlands.merge_incl, BMSZ.Counting.CartanD.Langlands.merge_block, BMSZ.Counting.CartanD.Langlands.merge_sign, BMSZ.Counting.CartanD.Langlands.merge_half}
+  \leanok
+  \uses{prop:matrix_real_action,prop:matrix_maximal,prop:even_frames}
+  An element of the orthogonal normalizer is uniquely a real
+  diagonal multiplier followed by a signed permutation in
+  \[
+     N=H_T\times W_A\times W_s\times W_r .
+  \]
+  Its determinant is the product of the coordinate signs.
+  Merging the compact blocks in the coordinate enumeration carries
+  this action to the one on finite frames.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Gram matrix squares to the identity, so its preservation
+  forces the determinant to square to one. The torus separates
+  the lines, hence the normalizer is monomial. The Gram equation
+  forces the permutation to respect partners and the scalar
+  on each partner to be reciprocal. Commutation with the real
+  structure gives the stated subgroup and the real torus
+  condition on the scalars. Exchanging two pairs is even and
+  interchanging the two lines of a pair is odd. This proves
+  the determinant formula, which is unchanged by renumbering.
+\end{proof}
+
+\begin{proposition}[The coset and the physical cross group]
+  \label{prop:real_even_cross}
+  \lean{BMSZ.Counting.CartanD.Langlands.doubledAt, BMSZ.Counting.CartanD.Langlands.coset, BMSZ.Counting.CartanD.Langlands.parameterize, BMSZ.Counting.CartanD.Langlands.full_integral, BMSZ.Counting.CartanD.Langlands.full_cross}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.ComplexGroup.special, BMSZ.Counting.RealMatrix.TypeDModel.ComplexGroup.normalizes, BMSZ.Counting.RealMatrix.TypeDModel.ComplexGroup.rep, BMSZ.Counting.RealMatrix.TypeDModel.ComplexGroup.rep_special, BMSZ.Counting.RealMatrix.TypeDModel.ComplexGroup.complex_normalizer, BMSZ.Counting.RealMatrix.TypeDModel.ComplexGroup.transports_iff, BMSZ.Counting.RealMatrix.TypeDModel.ComplexGroup.integral_normalizer}
+  \leanok
+  \uses{lem:real_even_normalizer,lem:real_odd_coset}
+  Fix an order $B\sqcup G\simeq I$. For type D a doubled weight
+  in the prescribed coset has odd coordinates on $B$ and even
+  coordinates on $G$. It can be written uniquely as
+  $2\nu+1_B$ with $\nu$ integral. The normalizer in the complex
+  special orthogonal group acts on the axes by all even signed
+  permutations. Those preserving the coset are precisely
+  \[
+     J=\{(u,v)\in W_B\times W_G :
+                    \varepsilon(u)\varepsilon(v)=1\},
+  \]
+  where $\varepsilon$ is the product of coordinate signs.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Divide each coordinate by two with the indicated remainder.
+  A signed permutation preserves these remainders precisely
+  when its underlying permutation preserves the two blocks.
+  For the complex torus the Gram equation still forces the
+  pairs of lines to be respected, with arbitrary reciprocal
+  multipliers. Every such monomial matrix normalizes the
+  complex torus. Its determinant cuts out exactly the displayed
+  condition on the signed blocks.
+\end{proof}
+
+\section{The character families}
+
+\begin{lemma}[The imaginary shift]
+  \label{lem:real_even_shift}
+  \lean{BMSZ.Counting.CartanD.Langlands.actionOnRoot, BMSZ.Counting.CartanD.Langlands.onPair, BMSZ.Counting.CartanD.Langlands.onPlane, BMSZ.Counting.CartanD.Langlands.factor, BMSZ.Counting.CartanD.Langlands.plane_formula}
+  \lean{BMSZ.Counting.CartanD.Langlands.planeShift, BMSZ.Counting.CartanD.Langlands.plane_even, BMSZ.Counting.CartanD.Langlands.delta, BMSZ.Counting.CartanD.Langlands.delta_left, BMSZ.Counting.CartanD.Langlands.base_left}
+  \leanok
+  \uses{prop:matrix_imaginary,lem:real_odd_delta}
+  Transport a fixed chamber by a signed identification $f$.
+  On a complex pair both entries of $2\delta$ are the same
+  unit sign, read from the imaginary sum root. On a split
+  axis the entry is zero. On a compact axis $k$ it is
+  \[
+     \sum_{\ell\ne k} c_{k\ell}
+       \bigl(d_f(k,\ell,+)+d_f(k,\ell,-)\bigr),
+     \qquad
+     c_{k\ell}=
+       \begin{cases}
+       -1&\text{for equal plane signatures},\\
+       1&\text{for opposite plane signatures}.
+       \end{cases}
+  \]
+  Here $d_f(k,\ell,\pm)$ is the coefficient at $k$ of the
+  positive root on the line of $e_k\pm e_\ell$. This sum is
+  even. The shift is equivariant under the full real normalizer.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum root on each complex pair lies in $\mathfrak p$.
+  For two compact planes the two long roots lie in
+  $\mathfrak k$ exactly when the plane signs agree.
+  Formula (4.2) subtracts twice the compact root sum after
+  doubling, giving the factor $c_{k\ell}$. The two coefficients
+  add to zero or twice a sign, according to the order of the
+  two source letters. A real permutation preserves the plane
+  signatures. Reindexing the sum therefore gives covariance,
+  including the sign of the transported coordinate.
+\end{proof}
+
+\begin{proposition}[Complete type D families]
+  \label{prop:real_even_family}
+  \lean{BMSZ.Counting.CartanD.Langlands.order, BMSZ.Counting.CartanD.Langlands.half, BMSZ.Counting.CartanD.Langlands.base, BMSZ.Counting.CartanD.Langlands.differentialAt, BMSZ.Counting.CartanD.Langlands.differential_formula, BMSZ.Counting.CartanD.Langlands.admissible}
+  \lean{BMSZ.Counting.CartanD.Langlands.Parameter, BMSZ.Counting.CartanD.Langlands.identify, BMSZ.Counting.CartanD.Langlands.realize, BMSZ.Counting.CartanD.Langlands.realize_chart, BMSZ.Counting.CartanD.Langlands.realize_split}
+  \leanok
+  \uses{lem:real_even_shift,cor:real_character_family,lem:even_periods}
+  For the signed identification $f$ the doubled differential
+  of $\Gamma_{\nu}$, using the lattice coordinate $\nu$, is
+  \[
+     f(2\nu+1_B)+2\delta_f .
+  \]
+  A family exists precisely when each complex pair has the
+  same residue on both members and each compact letter belongs
+  to the integral block. The family is uniquely determined by
+  its character on the split signs at $\nu=0$. This gives a
+  bijection of the full families, with their identifications,
+  with the finite frames at this Cartan.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On complex pairs the two shift entries add to an even
+  integer. On a compact letter the shift is already even.
+  The period criterion thus gives the two stated conditions.
+  The component character extends uniquely by
+  Corollary~\ref{cor:real_character_family}. Reading the
+  normalized split signs and undoing that normalization are
+  inverse operations.
+\end{proof}
+
+\section{Orientation and the action on parameters}
+
+\begin{theorem}[The matrix conjugacy test]
+  \label{thm:real_even_conjugacy}
+  \lean{BMSZ.Counting.CartanD.Langlands.Conjugate, BMSZ.Counting.CartanD.Langlands.conjugate_iff, BMSZ.Counting.CartanD.Langlands.same, BMSZ.Counting.CartanD.Langlands.proper_conjugacy}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.transports, BMSZ.Counting.RealMatrix.TypeDModel.transports_iff, BMSZ.Counting.RealMatrix.TypeDModel.intertwines_iff, BMSZ.Counting.RealMatrix.TypeDModel.carries, BMSZ.Counting.RealMatrix.TypeDModel.carries_iff}
+  \lean{BMSZ.Counting.RealMatrix.TypeDModel.matrix_conjugacy, BMSZ.Counting.RealMatrix.TypeDModel.special_conjugacy, BMSZ.Counting.RealMatrix.TypeDModel.physical_fixed}
+  \leanok
+  \uses{lem:real_even_normalizer,prop:real_even_family,prop:even_frames}
+  Let $[x]$ denote the class of a family with its identification
+  under $N$. Then $[x]=[y]$ precisely when a real orthogonal
+  matrix normalizing the torus transports the weight lines and
+  the character values of $y$ to those of $x$ simultaneously.
+  Such a matrix can be chosen in the special orthogonal group
+  precisely when in addition the two identifications have the
+  same orientation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The support of the matrix determines the permutation of
+  lines. For diagonal entries $z,w$, the equation
+  $M\operatorname{diag}(z)=\operatorname{diag}(w)M$
+  says exactly that $w$ is pulled back from $z$ by this
+  permutation. The transformed base character has the required
+  differential by covariance, and its restriction to the split
+  signs is just relabeled. Uniqueness and translation give the
+  formula for every character. The determinant computed in
+  Lemma~\ref{lem:real_even_normalizer} is the ratio of the two
+  orientations.
+\end{proof}
+
+\begin{proposition}[Cross action and stabilizers]
+  \label{prop:real_even_stabilizer}
+  \lean{BMSZ.Counting.CartanD.Langlands.shift_eq, BMSZ.Counting.CartanD.Langlands.split_shift, BMSZ.Counting.CartanD.Langlands.Cross, BMSZ.Counting.CartanD.Langlands.cross_iff, BMSZ.Counting.CartanD.Langlands.commuting, BMSZ.Counting.CartanD.Langlands.onPoints, BMSZ.Counting.CartanD.Langlands.onPoints_action}
+  \lean{BMSZ.Counting.CartanD.Langlands.orientation_action, BMSZ.Counting.CartanD.Langlands.fixed_proper, BMSZ.Counting.CartanD.Langlands.conjugator, BMSZ.Counting.CartanD.Langlands.conjugator_eq, BMSZ.Counting.CartanD.Langlands.proper_return}
+  \lean{BMSZ.Counting.CartanD.Langlands.Physical, BMSZ.Counting.CartanD.Langlands.physicalLift, BMSZ.Counting.CartanD.Langlands.lift_returns, BMSZ.Counting.CartanD.Langlands.imaginary, BMSZ.Counting.CartanD.Langlands.imaginary_formula}
+  \leanok
+  \uses{thm:real_even_conjugacy,prop:real_even_cross,prop:even_line}
+  Formula (4.5) gives the action of $W_B\times W_G$ on the
+  full families and commutes with real conjugation. Its
+  orientation-preserving subgroup is $J$. If $u\in J$ fixes
+  the class of $x$, the real returning element on the axes
+  is $fuf^{-1}$ and has determinant one. Its character in
+  (4.6) is the imaginary sign of Proposition~\ref{prop:even_line}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two doubled differentials have the same parity on every
+  axis. Their difference divided by two is therefore integral.
+  On a split sign the correction is the difference of the two
+  signed weights, since the shift vanishes there. Tensor by
+  the resulting algebraic character and use uniqueness at the
+  base point followed by translation. This recovers (4.5) on
+  all torus elements and intertwines the frame action.
+  For a fixing element the chart equality forces the stated
+  returning permutation. Its determinant is the total coordinate
+  sign of $u$. The matrix conjugacy test realizes the return
+  on the chosen orientation. Taking the imaginary sign gives
+  the claimed character.
+\end{proof}
+
+\begin{theorem}[Comparison with the counting table in type D]
+  \label{thm:real_even_table}
+  \lean{BMSZ.Counting.CartanD.Restriction.Cuts, BMSZ.Counting.CartanD.Restriction.toOrbit, BMSZ.Counting.CartanD.Restriction.toOrbit_injective, BMSZ.Counting.CartanD.Restriction.toOrbit_surjective, BMSZ.Counting.CartanD.Restriction.orbits}
+  \lean{BMSZ.Counting.CartanD.Langlands.onOrbits, BMSZ.Counting.CartanD.Langlands.chamber, BMSZ.Counting.CartanD.Langlands.enumerate, BMSZ.Counting.CartanD.Langlands.chosen, BMSZ.Counting.CartanD.Langlands.match_stabilizer, BMSZ.Counting.CartanD.Langlands.compare_lift, BMSZ.Counting.CartanD.Langlands.comparison}
+  \lean{BMSZ.Counting.CartanD.Langlands.table, BMSZ.Counting.CartanD.Langlands.geometry, BMSZ.Counting.CartanD.Langlands.realTable, BMSZ.Counting.CartanD.Langlands.real_geometry}
+  \lean{BMSZ.Theory.Packet.withEvenTori, BMSZ.Theory.Packet.even_frames, BMSZ.Theory.Packet.even_representatives, BMSZ.Theory.Packet.frames_of_even_tori}
+  \leanok
+  \uses{prop:real_even_stabilizer,thm:even_table,def:cartan_frame_input,lem:cartan_geometry}
+  Use all standard shapes of signature $(p,q)$. At each shape
+  take the $J$-orbits on classes of full families and choose
+  representatives independently in those orbits. Their table
+  with the stabilizers and characters of the preceding proposition
+  is equivalent to the type D table of Chapter~\ref{chap:even_orbits}
+  as a signed set with cross action. Consequently it satisfies
+  the frame and representative comparisons for the packet.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $W=W_B\times W_G$. For a representative $v$ of a
+  $W$-orbit in the finite point set, the double coset of $a$
+  in $J\backslash W/W_v$ maps to the $J$-orbit of $av$.
+  Two images agree precisely when the two representatives
+  differ on the left by $J$ and on the right by $W_v$.
+  This proves the bijection on indices, including the cases
+  with two orientations. If the chosen family is moved by
+  $u\in J$ to the class of $av$, the stabilizer changes by
+  conjugation by $u$. The two returning real elements are
+  conjugate in $N$, by the real permutation that relates
+  the two identifications. The imaginary sign is invariant
+  under that conjugation. Thus the comparison preserves the
+  signs, as required.
+\end{proof}
+
+\begin{remark}
+  In this computation the orientation records the choice of
+  identification relative to the paired weight basis. A change of
+  basis of negative determinant changes that orientation as well.
+  The same-orientation test above prevents a spurious identification
+  by such a change inside a fixed special orthogonal group.
+  The normal form theorem starts with a paired weight basis.
+  For a separately given packet, the comparison still requires
+  identifying its geometric parameters with the standard matrix
+  model and matching the convention for imaginary roots.
+\end{remark}

@@ -1,0 +1,169 @@
+\chapter{Counting the isomorphism classes of (2.2)}
+\label{chap:paper_classes}
+
+We now allow an arbitrary smooth action of the fixed group. In
+particular its representation space can differ from all those in the
+chosen system of representatives. We work on complex topological
+vector spaces in a fixed universe. The set of actions and its
+quotient can belong to the next universe.
+
+\section{The chart determined by the central equations}
+
+\begin{lemma}[The first quaternionic orientation]
+  \label{lem:paper_orientation}
+  \lean{BMSZ.Theory.ParabolicInput.quaternionic, BMSZ.Theory.ParabolicInput.orientations}
+  \leanok
+  \uses{cor:par_main,cor:even_orientation_count}
+  For $D^*$ the comparison in the parabolic reduction already
+  identifies the first packet with a connected counting problem.
+  In the nonempty very even diagram case one more identification
+  with the second counting problem suffices for the pair of charts.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant factor has size one on the full diagram and
+  its good part. Outside the range of signatures and for pure good
+  parity, the prescribed comparison therefore gives the connected
+  count directly. In mixed parity a two-sheet comparison would
+  require determinant factor two on the good part. The oriented
+  orthogonal comparison would require type $D$. Hence only the
+  single comparison occurs and it has the required first packet.
+\end{proof}
+
+\begin{proposition}[Identifying the stable ideal]
+  \label{prop:paper_chart}
+  \lean{BMSZ.Theory.Central.Parameters.Chart, BMSZ.Theory.Central.Parameters.Chart.ordinary_ideal, BMSZ.Theory.Central.Parameters.Chart.full}
+  \leanok
+  \uses{lem:paper_orientation,thm:central_core,prop:central_12_2,prop:central_real}
+  Let $K$ be maximal among proper two-sided ideals invariant under
+  the complex group and containing the kernel of the character of
+  the invariant center. Use the coordinates, adjoint actions and
+  central character theorem of Chapter~\ref{chap:central_ideals}.
+  Assume the chart is defined by the same maximality condition,
+  except in type $D^*$ with a nonempty very even diagram. In that
+  case use the maximal ideals over the two extensions of the
+  character, with identical real group coordinates and the second
+  counting identification. Assume compatible differentiation of
+  CW representatives. Then the vanishing condition for $K$
+  gives precisely the packet of the first chart.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:central_core} determines $K$ uniquely. Its value
+  is the intersection from (12.2). The same uniqueness identifies
+  the ordinary chart. In types $D,D^*$ the size of the dual
+  partition is even, so the Pfaffian test applies. If the two ideals
+  differ in type $D$, a real group element exchanges them. In the
+  exceptional quaternionic case the central character theorem
+  identifies each of the two maximal ideals separately. Apply
+  Lemma~\ref{lem:paper_orientation} and the real adjoint calculation.
+  The second chart contributes no classes. Now use
+  the identification in Theorem~\ref{thm:primitive_packet}.
+\end{proof}
+
+\begin{lemma}[Changing the smooth realization]
+  \label{lem:paper_transport}
+  \lean{BMSZ.Theory.Position.pull, BMSZ.Theory.Position.transfer, BMSZ.Theory.Central.Parameters.Chart.classification, BMSZ.Theory.Central.Parameters.Chart.action_form}
+  \leanok
+  \uses{prop:paper_chart,thm:primitive_packet}
+  Assume a complete system of smooth irreducible representatives
+  with compatible differentials. Given the construction and
+  parabolic comparisons, the count and invariant form in
+  Theorem~\ref{thm:primitive_packet} apply to $K$. The form exists
+  on any irreducible genuine smooth action killed by $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Match the given action $X$ to the representative $Y$ by an
+  equivariant topological isomorphism $f$. Pull both actions back
+  by the group coordinates of the same chart. The deck action
+  transfers by surjectivity. Apply continuous functionals on $Y$
+  and differentiate the intertwining identity along each of the
+  specified paths. Separation gives $f\,d_X(t)=d_Y(t)f$ on the
+  generators and the algebra operations extend this to all $t$.
+  Thus every $t\in K$ kills $Y$ as well. Apply
+  Proposition~\ref{prop:paper_chart} and pull the form back by $f$.
+\end{proof}
+
+\section{The quotient of all actions}
+
+\begin{lemma}[Representatives and the quotient]
+  \label{lem:paper_quotient}
+  \lean{BMSZ.Theory.Paper.iso, BMSZ.Theory.Paper.Classes, BMSZ.Theory.Paper.Representatives, BMSZ.Theory.Paper.Representatives.cls, BMSZ.Theory.Paper.Representatives.bijective, BMSZ.Theory.Paper.Representatives.equivalence, BMSZ.Theory.Paper.Representatives.count_and_form, BMSZ.Theory.Paper.Representatives.conclusions}
+  \leanok
+  Let $P$ be a condition on actions of $G$ implying irreducibility.
+  Suppose $\pi_x$ for $x\in U$ give pairwise inequivalent actions
+  satisfying $P$, and each action satisfying $P$ is isomorphic to
+  one of them. Then
+  \[
+       U \longrightarrow \{ X \mid P(X) \}/{\simeq},\qquad
+       x\longmapsto[\pi_x]
+  \]
+  is bijective. Finiteness, the count and the existence of positive
+  definite continuous invariant forms pass to this quotient and
+  to its representatives.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identity, inversion and composition of equivariant topological
+  isomorphisms give an equivalence relation. Equality of quotient
+  classes implies existence of such an isomorphism and hence
+  equality of indices. Every quotient class has a representative,
+  so the image is the whole quotient. Transfer finiteness and
+  cardinality by the bijection and pull back each Hermitian form
+  along a matching isomorphism.
+\end{proof}
+
+\begin{definition}[Input for a row of Table 2.1]
+  \label{def:paper_row}
+  \lean{BMSZ.Theory.Paper.Atlas, BMSZ.Theory.Paper.Special, BMSZ.Theory.Paper.Row}
+  \leanok
+  \uses{thm:arp_linear_table,thm:arp_local,prop:paper_chart}
+  Fix the real group, its CW category, ordinary representatives of
+  irreducibles, their differentiation and the indicated central
+  character. Use the following comparisons for the chosen row.
+  \begin{itemize}
+  \item For the two general linear groups take the standard segments,
+    filtration, families and Cartans of Theorem~\ref{thm:arp_linear_table}.
+  \item For the ordinary or covered unitary group take the actual
+    counting data, the weakly fair theorem and the local construction
+    of Theorem~\ref{thm:arp_local}.
+  \item For the remaining groups use Proposition~\ref{prop:paper_chart},
+    the construction model, the parabolic comparison and the
+    classical results in the specified scope.
+  \end{itemize}
+  The predicate $P(X)$ requires an irreducible genuine CW action with
+  compatible differential and $d_X(t)v=0$ for all $t$ in the prescribed
+  ideal and all $v$. For a group without a deck character this
+  imposes just the ordinary CW and annihilator conditions.
+\end{definition}
+
+\begin{theorem}[JAMS Theorem 2.1 and the count on (2.2)]
+  \label{thm:paper_2_1}
+  \lean{BMSZ.Theory.Paper.typeA, BMSZ.Theory.Paper.other, BMSZ.Theory.Paper.Row.count_and_form, BMSZ.Theory.Paper.theorem_2_1}
+  \leanok
+  \uses{def:paper_row,lem:paper_quotient,lem:paper_transport,thm:arp_linear_table,thm:arp_local}
+  Under the inputs of Definition~\ref{def:paper_row} the quotient
+  of the actions satisfying $P$ is finite. Its cardinality is the
+  general linear painting count, the unitary count, or the full
+  group count of Construction, respectively. For every such action
+  $X$ there is a continuous positive definite Hermitian form $Q$
+  on its space satisfying
+  \[
+       Q(X(g)v,X(g)w)=Q(v,w) \qquad(g\in G).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the complete system of CW representatives to the
+  annihilator and deck conditions. Lemma~\ref{lem:paper_transport}
+  and the type $A$ transfer give surjectivity onto isomorphism
+  classes. Separation of the original representatives gives
+  injectivity. In the linear case the counting problem has a
+  finite set of indices. In the unitary case use the bijection
+  with the actual evaluation at the wall. In the other six cases
+  use the equivalence with the finite parameter set for induction.
+  Apply Lemma~\ref{lem:paper_quotient} with the corresponding
+  formula and form in each case. This proves finiteness even when
+  the computed number is zero.
+\end{proof}

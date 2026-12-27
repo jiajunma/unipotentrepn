@@ -4,6 +4,20 @@
 [证明范围](../../blueprint/src/chapters/status.tex)列出尚需引用的结果。
 两篇论文的页码和修正见[勘误](../../../papers/BMSZ_combinatorial_corrections.md)。
 
+## 主定理和证明范围
+
+| 位置 | 证明入口 |
+|---|---|
+| JAMS (2.2) 和 Theorem 2.1 | [十类群逐项输入](../../CombUnipotent/Theory/PaperRow.lean)、[同构类商集](../../CombUnipotent/Theory/PaperClasses.lean)、[有限性、计数与任意表示上的正定形式](../../CombUnipotent/Theory/PaperTheorem.lean) |
+| JAMS §12.1 | [中心理想交与 Pfaffian](../../blueprint/src/chapters/central_ideals.tex)、[Proposition 12.1 的两个方向](../../blueprint/src/chapters/orthogonal_intertwiners.tex) |
+| JAMS 第 90 页 | [普通酉群的 weakly fair 定理与逐图实现](../../blueprint/src/chapters/type_a_columns.tex)、[单一签名和余群](../../CombUnipotent/Theory/TypeAPacketLocal.lean) |
+| JAMS §7–10 | [同一旗标上的波前诱导](../../blueprint/src/chapters/family_wavefront.tex)、[逐行退化主级数](../../CombUnipotent/Theory/FamilyNative.lean)、[逐次提升与积分估计](../../blueprint/src/chapters/induction_step.tex) |
+
+以上主定理仍依赖[登记的经典结果](../../CombUnipotent/LocalAssumptions.lean)以及各行的模型与比较。
+例如混合宇称还需要把实际诱导表示的特征标与墙上取值联系起来。
+
+## 旧代码
+
 [旧 Lean 代码核对表](lean_audit.md)分列旧版假设、证明缺口和现在使用的声明。
 [原程序核对表](program_audit.md)分列单选择、双标签、指定签名、空输入和辅助检查的结论。
 [原程序章](../../blueprint/src/chapters/original_programs.tex)给出对应的证明。

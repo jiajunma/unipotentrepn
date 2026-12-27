@@ -62,6 +62,7 @@ the actual actions, including the twist on the shorter tower.
 \begin{proposition}[Local data sufficient for the induction]
   \label{prop:scoped_plan}
   \lean{BMSZ.Theory.ScalarModel, BMSZ.Theory.ScalarModel.origin, BMSZ.Theory.ModelRow, BMSZ.Theory.ModelRow.data, BMSZ.Theory.RegisteredPlan, BMSZ.Theory.RegisteredPlan.plan}
+  \lean{BMSZ.Theory.GoodTower.selected, BMSZ.Theory.GoodTower.registered}
   \leanok
   \uses{lem:scoped_theory,lem:ten_initial,cor:ten_native_selected,def:good_plan}
   Fix the stages of a painting and all its tails. At the empty
@@ -71,7 +72,8 @@ the actual actions, including the twist on the shorter tower.
   given a source satisfying the induction conclusion, supply a
   registered row with the prescribed characters and the
   real-form data of Corollary~\ref{cor:ten_native_selected}.
-  These conditions give a lift plan.
+  These conditions give a lift plan. At dimension at least two
+  the full lift used by the recursion has the stated registration.
 \end{proposition}
 \begin{proof}
   \leanok
@@ -85,6 +87,9 @@ the actual actions, including the twist on the shorter tower.
   upper bounds and principal-series comparison give the doubled
   comparison by Corollary~\ref{cor:ten_native_selected}. These
   choices provide the required step for every nonempty painting.
+  Keep the chosen full lift together with the proof of its row
+  properties. Taking its first projection in the recursion recovers
+  that same lift, so the original registration applies to it.
 \end{proof}
 
 The real-form premise here is substantial. In particular it
