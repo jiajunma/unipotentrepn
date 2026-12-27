@@ -1070,3 +1070,13 @@ import CombUnipotent.Cayley.Triple
 import CombUnipotent.Cayley.Matrices
 import CombUnipotent.Cayley.Hom
 import CombUnipotent.Cayley.Compatible
+import CombUnipotent.Cayley.Ratio
+import CombUnipotent.Cayley.Metric
+import CombUnipotent.Cayley.Standard
+import CombUnipotent.Cayley.Powers
+import CombUnipotent.Cayley.Crest
+import CombUnipotent.Cayley.Level
+import CombUnipotent.Cayley.Sum
+import CombUnipotent.Cayley.Coincidence
+import CombUnipotent.Cayley.Transport
+import CombUnipotent.Cayley.Realize
