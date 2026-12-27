@@ -1,0 +1,163 @@
+\chapter{Reducing the contragredient comparison to ordinary unitary groups}
+\label{chap:fock_opposition}
+
+The ordinary tensor convention of Construction, pp.~91--92, uses
+a dual in the corrected nonempty branch. To keep the printed branch
+with the conjugate second embedding, Theorem~\ref{thm:cov-equivalent}
+uses a small-side comparison. We reduce that input to the ordinary
+unitary group, including when the smaller representation is genuine.
+
+\begin{lemma}[The phase under conjugation]
+  \label{lem:op-phase}
+  \lean{BMSZ.UnitaryFock.Opposition.metric, BMSZ.UnitaryFock.Opposition.metric_ne_zero, BMSZ.UnitaryFock.Opposition.metric_entry, BMSZ.UnitaryFock.Opposition.metric_eq, BMSZ.UnitaryFock.Opposition.unitary_det, BMSZ.UnitaryFock.Opposition.scalar_unit, BMSZ.UnitaryFock.Opposition.inverse_phase}
+  \leanok
+  \uses{def:cov-signature,lem:cov-signature}
+  Let $J$ be the diagonal signature matrix and $\chi(g,c)=c$ the
+  phase character. Then
+  \[
+    \overline g^{\,t}Jg=J,\qquad
+    \det(g)\overline{\det(g)}=1,\qquad
+    \chi(\theta x)=\chi(x)^{-1}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the form identity to two coordinate vectors. Taking determinants
+  and cancelling $\det J$ gives the second formula. For the cover,
+  $(c\bar c)^2=1$ and $c\bar c\geq 0$. For the ordinary group $c=1$.
+\end{proof}
+
+\begin{lemma}[Projection to the ordinary group]
+  \label{lem:op-forget}
+  \lean{BMSZ.UnitaryFock.Opposition.plain, BMSZ.UnitaryFock.Opposition.plain_phase, BMSZ.UnitaryFock.Opposition.forget, BMSZ.UnitaryFock.Opposition.forget_matrix, BMSZ.UnitaryFock.Opposition.forget_kernel, BMSZ.UnitaryFock.Opposition.forget_onto, BMSZ.UnitaryFock.Opposition.forget_involution, BMSZ.UnitaryFock.Opposition.phase_kernel, BMSZ.UnitaryFock.Opposition.phase_injective, BMSZ.UnitaryFock.Opposition.project, BMSZ.UnitaryFock.Opposition.theta, BMSZ.UnitaryFock.Opposition.project_onto, BMSZ.UnitaryFock.Opposition.project_theta}
+  \leanok
+  \uses{lem:op-phase}
+  In signature coordinates or after transport by a group isomorphism,
+  the projection $p$ forgetting the phase is surjective and
+  $p\theta=\theta_0p$, with $\theta_0$ conjugation on $U(p,q)$.
+  The kernel is detected by the phase and its values there belong
+  to $\{1,-1\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Over a given matrix $g$ in the covering case take any square root of
+  $\det g$, for example $\exp((\log\det g)/2)$. This choice is used
+  only for surjectivity. Over the identity the phase has square one.
+  The pair of matrix and phase determines a group element.
+\end{proof}
+
+\begin{definition}[Genuine classes and twists]
+  \label{def:op-twist}
+  \lean{BMSZ.UnitaryFock.Opposition.Genuine, BMSZ.UnitaryFock.Opposition.genuine_iff, BMSZ.UnitaryFock.Opposition.genuine_plain, BMSZ.UnitaryFock.Opposition.character, BMSZ.UnitaryFock.Opposition.character_dual, BMSZ.UnitaryFock.Opposition.character_original, BMSZ.UnitaryFock.Opposition.character_theta, BMSZ.UnitaryFock.Opposition.character_cancel, BMSZ.UnitaryFock.Opposition.character_ne_zero, BMSZ.UnitaryFock.Opposition.character_unit, BMSZ.UnitaryFock.Opposition.character_kernel, BMSZ.UnitaryFock.Opposition.twisted}
+  \leanok
+  \uses{lem:op-forget,lem:glu_twist}
+  Say that a representation $P$ is genuine when its restriction to
+  $\ker p$ is scalar by $\chi$. This is automatic on the ordinary
+  group. On the cover it requires the nontrivial deck element to act
+  by minus the identity. Use twists $\chi^{-1}P$ for the original
+  representation and $\chi D$ for its dual.
+\end{definition}
+
+
+\begin{proposition}[Descent without changing the vector topology]
+  \label{prop:op-down}
+  \lean{BMSZ.UnitaryFock.Opposition.twisted_kernel, BMSZ.UnitaryFock.Opposition.quotient, BMSZ.UnitaryFock.Opposition.quotient_apply, BMSZ.UnitaryFock.Opposition.quotient_symm, BMSZ.UnitaryFock.Opposition.down, BMSZ.UnitaryFock.Opposition.down_apply, BMSZ.UnitaryFock.Opposition.down_stable, BMSZ.UnitaryFock.Opposition.down_simple, BMSZ.UnitaryFock.Opposition.down_form, BMSZ.UnitaryFock.Opposition.down_unitary}
+  \leanok
+  \uses{def:op-twist,lem:induced_tensor}
+  The twists of genuine representations descend to ordinary
+  representations $P_0,D_0$ on the original topological vector spaces.
+  For example
+  \[
+    P_0(px)=\chi(x)^{-1}P(x),\qquad D_0(px)=\chi(x)D(x).
+  \]
+  The invariant subspaces, simplicity and unitarizability are
+  unchanged in each passage.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each twist cancels the deck action. Use the quotient representation
+  and identify the quotient by $\ker p$ with $U(p,q)$. A subspace is
+  stable under an operator exactly when it is stable under any nonzero
+  multiple of it. The factors on the two variables of a Hermitian
+  form multiply to one by Lemma~\ref{lem:op-phase}. Surjectivity gives
+  both directions of the assertions.
+\end{proof}
+
+\begin{lemma}[The two duality structures descend]
+  \label{lem:op-duals}
+  \lean{BMSZ.UnitaryFock.Opposition.Genuine.dual, BMSZ.UnitaryFock.Opposition.character_conj, BMSZ.UnitaryFock.Opposition.evaluation, BMSZ.UnitaryFock.Opposition.conjugates}
+  \leanok
+  \uses{prop:op-down,lem:fs_transfer}
+  A continuous invariant separating pairing on $P\times D$ gives one
+  on $P_0\times D_0$. A bicontinuous conjugate-linear intertwiner from
+  $P$ to $D$ transfers genuineness and also intertwines $P_0$ and $D_0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the bilinear pairing use $\chi^{-1}\chi=1$. For the intertwiner
+  use that the deck signs are real and $\overline{\chi^{-1}}=\chi$.
+  The maps of vector spaces stay the same.
+\end{proof}
+
+\begin{lemma}[Ordinary and genuine MVW comparisons]
+  \label{lem:op-mvw}
+  \lean{BMSZ.UnitaryFock.Opposition.pullComparison, BMSZ.UnitaryFock.Opposition.pushComparison, BMSZ.UnitaryFock.Opposition.comparison_iff}
+  \leanok
+  \uses{prop:op-down,lem:cov-transport}
+  The same complex linear topological isomorphism $E$ solves either
+  of the two equivalent intertwining problems
+  \[
+  E P_0(u)=D_0(\theta_0u)E\quad(u\in U(p,q)),\qquad
+  E P(x)=D(\theta x)E .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $u=px$ and use $p\theta=\theta_0p$. The left and right sides
+  of the ordinary equality contain the same nonzero scalar, since
+  $\chi(\theta x)=\chi(x)^{-1}$.
+\end{proof}
+
+
+\section{The conjugated embedding in Theorem 12.5}
+
+\begin{definition}[Ordinary MVW input]
+  \label{def:op-context}
+  \lean{BMSZ.UnitaryFock.Opposition.Context, BMSZ.UnitaryFock.Opposition.Context.OrdinaryMVW}
+  \leanok
+  \uses{def:ut_inputs,def:op-twist,lem:op-mvw}
+  Supply signature coordinates for the tower and require the stated
+  genuine action on its Casselman--Wallach classes. For each simple
+  class and its smooth dual, the external MVW input is the ordinary
+  comparison of Lemma~\ref{lem:op-mvw} for the two descended actions.
+  This last input is restricted to those specified representations.
+\end{definition}
+
+\begin{theorem}[The unchanged recurrence for the conjugated embedding]
+  \label{thm:op-print}
+  \lean{BMSZ.UnitaryFock.Opposition.Context.comparison, BMSZ.UnitaryFock.Opposition.Context.recursion_mvw, BMSZ.UnitaryFock.Opposition.Context.recursion, BMSZ.UnitaryFock.Opposition.Context.construct, BMSZ.UnitaryFock.Opposition.Context.construct_eq, BMSZ.UnitaryFock.Opposition.Context.bijective, BMSZ.UnitaryFock.Opposition.Context.thm_12_5}
+  \leanok
+  \uses{def:op-context,thm:cov-equivalent,thm:ul_run,thm:ap_unitary}
+  Under Definition~\ref{def:op-context} and the ordinary tensor
+  hypotheses of Theorem~\ref{thm:ul_run}, use the conjugated second
+  embedding and keep the recursion on p.~92 as printed. The resulting
+  classes have the membership and top cycles of the corrected
+  construction. When Counting~(7.11) applies to this packet, the
+  map in Theorem~12.5 is bijective and all members are unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:ul_run} yields a simple class at each step of the
+  corrected tower. Apply admissibility of its smooth dual and
+  Lemma~\ref{lem:op-mvw} to supply precisely the comparison needed
+  by Theorem~\ref{thm:cov-equivalent}. That theorem verifies the
+  Hausdorff quotient at each actual step and the equality of the
+  resulting classes for all paintings. The same injectivity proof by
+  top cycles applies. The finite packet count gives surjectivity,
+  and each output is unitarizable by the inductive result.
+\end{proof}
+
+This comparison does not identify the two projected actions on the
+standard tensor space. Lemma~\ref{lem:cov-opposite} distinguishes
+them already on the middle group. The ordinary action with the
+printed branch remains subject to Theorem~\ref{thm:fk_obstruction}.

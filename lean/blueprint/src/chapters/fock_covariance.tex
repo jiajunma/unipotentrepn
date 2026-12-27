@@ -1,0 +1,598 @@
+\chapter{The second tensor factor in the unitary recursion}
+  \label{chap:fock-covariance}
+
+Construction, pp.\ 91--92, specifies the product Hermitian form, the
+Heisenberg central character and a \emph{natural homomorphism} to the
+metaplectic cover. The action on elementary tensors is implicit. We
+separate two readings of that homomorphism.
+\begin{itemize}
+\item For $gv\otimes hw$, the recursion printed before Theorem 12.5
+gives zero in the three-box test. The local change is to use
+$\pi_{\tau'}^\vee$ in its nonempty branch.
+\item For $gv\otimes\overline h w$ in signature coordinates, the
+printed nonempty branch can be kept, subject to a small-side
+contragredient isomorphism stated below. On the determinant cover
+the phase is conjugated as well.
+\end{itemize}
+The two readings use the same Heisenberg group. The second changes
+the projected action, already before lifting to a double cover.
+The zero-dimensional seeds and the combinatorial descent agree.
+
+The first part of this chapter derives the three operators in the
+ordinary tensor test from the Jacobi relations. We require the
+standard polynomial Heisenberg realization on dense smooth vectors
+and compatibility of its Lie algebra action with differentiation.
+No scalar in an oscillator differential operator is prescribed.
+The second part compares the two conventions at the level of the
+actual closed subspaces of relations.
+
+\section{Polynomial Heisenberg variables}
+
+
+\begin{definition}
+  \label{def:cov-monomial}
+  \lean{BMSZ.UnitaryFock.Covariant.Powers, BMSZ.UnitaryFock.Covariant.Site, BMSZ.UnitaryFock.Covariant.pick, BMSZ.UnitaryFock.Covariant.degree, BMSZ.UnitaryFock.Covariant.modify, BMSZ.UnitaryFock.Covariant.adjust, BMSZ.UnitaryFock.Covariant.inc, BMSZ.UnitaryFock.Covariant.dec, BMSZ.UnitaryFock.Covariant.vec, BMSZ.UnitaryFock.Covariant.vacuum, BMSZ.UnitaryFock.Covariant.create, BMSZ.UnitaryFock.Covariant.annihilate}
+  \leanok
+  \uses{def:fk_operators}
+  Let $I,J$ be the finite sets of positive and negative copies of the
+  common plane. The polynomial variables are indexed by
+  $S=(I\sqcup J)\times\{1,2\}$. A monomial $m_d$ is recorded as one pair
+  of degrees per copy. The vacuum is $m_0$. At a site $i$ let $C_i$ add
+  one to the degree and let $D_i$ reduce it by one with coefficient $d_i$.
+  At zero degree $D_i$ acts by zero.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:cov-ccr}
+  \lean{BMSZ.UnitaryFock.Covariant.degree_ext, BMSZ.UnitaryFock.Covariant.degree_zero, BMSZ.UnitaryFock.Covariant.degree_adjust, BMSZ.UnitaryFock.Covariant.adjust_comm, BMSZ.UnitaryFock.Covariant.dec_inc, BMSZ.UnitaryFock.Covariant.inc_dec, BMSZ.UnitaryFock.Covariant.induction, BMSZ.UnitaryFock.Covariant.vec_ext, BMSZ.UnitaryFock.Covariant.vec_apply, BMSZ.UnitaryFock.Covariant.create_vec, BMSZ.UnitaryFock.Covariant.annihilate_vec, BMSZ.UnitaryFock.Covariant.annihilate_vacuum, BMSZ.UnitaryFock.Covariant.number_vec, BMSZ.UnitaryFock.Covariant.number_coeff, BMSZ.UnitaryFock.Covariant.ccr, BMSZ.UnitaryFock.Covariant.create_swap, BMSZ.UnitaryFock.Covariant.annihilate_swap, BMSZ.UnitaryFock.Covariant.vacuum_line}
+  \leanok
+  \uses{def:cov-monomial}
+  The monomials are obtained by successive creations. One has
+  \[
+   [C_i,C_j]=[D_i,D_j]=0,\qquad
+   [D_i,C_j]=\delta_{ij}\operatorname{id},\qquad
+   C_iD_i m_d=d_i m_d.
+  \]
+  The simultaneous kernel of the $D_i$ is the vacuum line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Changes at distinct sites commute. At one site the coefficients in
+  $D_iC_i$ and $C_iD_i$ differ by one, including at degree zero.
+  Induction on total degree gives the creation assertion. The coefficient
+  of $m_d$ in $C_iD_i p$ is $d_i$ times its coefficient in $p$, which
+  eliminates each nonconstant monomial in the joint kernel.
+\end{proof}
+
+\begin{definition}
+  \label{def:cov-rank}
+  \lean{BMSZ.UnitaryFock.Covariant.RankOne, BMSZ.UnitaryFock.Covariant.RankOne.cartan, BMSZ.UnitaryFock.Covariant.RankOne.cartan_apply}
+  \leanok
+  \uses{def:cov-monomial}
+  At a site $i$ consider operators $P,Q$ satisfying
+  \[
+   [P,C_j]=\delta_{ij}D_i,\quad [D_j,P]=0,\quad
+   [Q,C_j]=0,\quad [D_j,Q]=\delta_{ij}C_i.
+  \]
+  Write $K_i=[P,Q]$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:cov-half}
+  \lean{BMSZ.UnitaryFock.Covariant.RankOne.p_vacuum, BMSZ.UnitaryFock.Covariant.RankOne.q_vacuum, BMSZ.UnitaryFock.Covariant.RankOne.cartan_vacuum, BMSZ.UnitaryFock.Covariant.RankOne.cartan_create, BMSZ.UnitaryFock.Covariant.RankOne.cartan_vec, BMSZ.UnitaryFock.Covariant.RankOne.cartan_number}
+  \leanok
+  \uses{def:cov-rank,lem:cov-ccr}
+  These four relations force $K_i=C_iD_i+\tfrac12\operatorname{id}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $P m_0$ and $(Q-C_i^2/2)m_0$ are killed by all $D_j$.
+  The two unspecified multiples of $m_0$ cancel in the commutator.
+  Since $[P,C_i^2]m_0=m_0$, one gets $K_i m_0=m_0/2$.
+  The identity $[K_i,C_j]=\delta_{ij}C_i$ completes the induction.
+\end{proof}
+
+
+\begin{definition}
+  \label{def:cov-direction}
+  \lean{BMSZ.UnitaryFock.Covariant.compact, BMSZ.UnitaryFock.Covariant.Direction}
+  \leanok
+  \uses{def:cov-rank}
+  Write $H_e=\sum_{i\in I}K_{i,e}-\sum_{j\in J}K_{j,e}$.
+  Consider an operator $L$ with $[L,H_1]=L$. In the first coordinate
+  of a positive copy suppose $[L,C_x]=a D_y$, $[L,D_x]=0$.
+  In a negative copy suppose $[L,C_u]=0$, $[L,D_u]=-b C_v$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:cov-direction}
+  \lean{BMSZ.UnitaryFock.Covariant.compact_eq, BMSZ.UnitaryFock.Covariant.contraction, BMSZ.UnitaryFock.Covariant.creation, BMSZ.UnitaryFock.Covariant.Direction.positive, BMSZ.UnitaryFock.Covariant.Direction.negative, BMSZ.UnitaryFock.Covariant.Direction.root_eq}
+  \leanok
+  \uses{def:cov-direction,lem:cov-half,def:fk_operators}
+  Then $H_1,H_2$ are exactly the torus operators of
+  Definition~\ref{def:fk_operators}, and
+  \[
+   L=a\sum_{i\in I}D_{x_i}D_{y_i}+b\sum_{j\in J}C_{u_j}C_{v_j}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signed sum of the half traces is $(|I|-|J|)/2$.
+  Commuting $L$ with $C_xD_x$ gives $aD_yD_x$ and commuting
+  it with $C_uD_u$ gives $-bC_uC_v$. Taking the signed sum gives
+  $[L,H_1]$ and therefore the entire operator $L$.
+\end{proof}
+
+
+\section{The ordinary tensor action on the common plane}
+
+\begin{definition}
+  \label{def:cov-plane}
+  \lean{BMSZ.UnitaryFock.Covariant.Plane, BMSZ.UnitaryFock.Covariant.Mat, BMSZ.UnitaryFock.Covariant.act, BMSZ.UnitaryFock.Covariant.bar, BMSZ.UnitaryFock.Covariant.pair, BMSZ.UnitaryFock.Covariant.form, BMSZ.UnitaryFock.Covariant.dual, BMSZ.UnitaryFock.Covariant.IsReal, BMSZ.UnitaryFock.Covariant.diagonal, BMSZ.UnitaryFock.Covariant.boost, BMSZ.UnitaryFock.Covariant.low}
+  \leanok
+  Write $J_0=\operatorname{diag}(1,-1)$ on $V=\mathbb C^2$.
+  Use $P(v,u)=v^tJ_0u$, $Q(v,w)=P(v,\overline w)$ and
+  $X^\sharp=-J_0X^tJ_0$. A real infinitesimal isometry satisfies
+  $Q(Xv,w)+Q(v,Xw)=0$. Put
+  \[
+   A_1=E_{11},\qquad A_2=-E_{22},\qquad
+   B_z=zE_{12}+\overline z E_{21},\qquad F=E_{21}.
+  \]
+\end{definition}
+
+\begin{lemma}
+  \label{lem:cov-plane}
+  \lean{BMSZ.UnitaryFock.Covariant.dual_pair, BMSZ.UnitaryFock.Covariant.real_iff, BMSZ.UnitaryFock.Covariant.act_linear, BMSZ.UnitaryFock.Covariant.dual_linear, BMSZ.UnitaryFock.Covariant.act_add, BMSZ.UnitaryFock.Covariant.act_smul, BMSZ.UnitaryFock.Covariant.dual_add, BMSZ.UnitaryFock.Covariant.dual_smul, BMSZ.UnitaryFock.Covariant.act_bracket, BMSZ.UnitaryFock.Covariant.dual_bracket, BMSZ.UnitaryFock.Covariant.real_rotation, BMSZ.UnitaryFock.Covariant.real_boost, BMSZ.UnitaryFock.Covariant.low_span, BMSZ.UnitaryFock.Covariant.low_bracket}
+  \leanok
+  \uses{def:cov-plane}
+  The map $X\mapsto X^\sharp$ is complex linear and respects Lie
+  brackets. An infinitesimal isometry satisfies
+  $\overline{Xv}=X^\sharp\overline v$, and conversely.
+  The four matrices $iA_1,iA_2,B_1,B_i$ are real directions. One has
+  $F=(B_1+i B_i)/2$ and $[F,A_1]=F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identity $P(Xv,u)+P(v,X^\sharp u)=0$ determines the second
+  operator by evaluation on the two basis vectors. Apply it twice
+  for the bracket and once at $u=\overline w$ for the real condition.
+  The displayed matrices give the asserted identities entry by entry.
+\end{proof}
+
+\begin{definition}
+  \label{def:cov-polar}
+  \lean{BMSZ.UnitaryFock.Covariant.Block, BMSZ.UnitaryFock.Covariant.sign, BMSZ.UnitaryFock.Covariant.polar, BMSZ.UnitaryFock.Covariant.det, BMSZ.UnitaryFock.Covariant.action, BMSZ.UnitaryFock.Covariant.block, BMSZ.UnitaryFock.Covariant.Space, BMSZ.UnitaryFock.Covariant.omega, BMSZ.UnitaryFock.Covariant.embed, BMSZ.UnitaryFock.Covariant.standard}
+  \leanok
+  \uses{def:cov-plane,def:cov-monomial}
+  Let $\epsilon_s$ be $1$ on $I$ and $-1$ on $J$.
+  On a copy $s$ write $v=(x,y)$ and use $u=(x',y')$ as an independent
+  variable specializing to $\overline v$ on the real slice. The two
+  ordered coordinate pairs $(z,w)$ on this copy are
+  \[
+   \begin{array}{c|cc}
+  &1&2\\ \hline
+  \epsilon_s=1 &(x,x')&(y',y)\\
+  \epsilon_s=-1 &(x',x)&(y,y')
+   \end{array}
+  \]
+  Write $W=(\mathbb C^2)^S$ in these coordinates and $\Omega$ for
+  the sum of the determinants on the sites. Denote by $\iota$ the
+  embedding of the real slice. Transport
+  $(v,u)\mapsto(Xv,X^\sharp u)$ on every copy to an endomorphism
+  $T_X$ of $W$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:cov-polar}
+  \lean{BMSZ.UnitaryFock.Covariant.polar_det, BMSZ.UnitaryFock.Covariant.polar_real, BMSZ.UnitaryFock.Covariant.action_bracket, BMSZ.UnitaryFock.Covariant.block_polar, BMSZ.UnitaryFock.Covariant.block_real, BMSZ.UnitaryFock.Covariant.block_bracket, BMSZ.UnitaryFock.Covariant.block_symplectic, BMSZ.UnitaryFock.Covariant.standard_apply, BMSZ.UnitaryFock.Covariant.standard_bracket, BMSZ.UnitaryFock.Covariant.standard_real, BMSZ.UnitaryFock.Covariant.omega_embed, BMSZ.UnitaryFock.Covariant.split_plane, BMSZ.UnitaryFock.Covariant.split_real}
+  \leanok
+  \uses{def:cov-polar,lem:cov-plane}
+  The $T_X$ give a complex linear Lie algebra action. For real $X$
+  they carry $\iota v$ to $\iota(Xv)$. On the real slice
+  \[
+   \Omega(\iota v,\iota w)
+   =\sum_s\epsilon_s\bigl(Q(v_s,w_s)-\overline{Q(v_s,w_s)}\bigr).
+  \]
+  Every vector of $W$ has the form $\iota a+i\iota b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In one block the determinant sum on $(v,u),(w,t)$ is
+  $\epsilon_s(P(v,t)-P(w,u))$. This gives the formula at
+  $u=\bar v$, $t=\bar w$ and verifies infinitesimal invariance by
+  Lemma~\ref{lem:cov-plane}. The coordinate arrangement preserves the
+  bracket by conjugation. To split a pair $(v,u)$ use
+  $a=(v+\bar u)/2$ and $b=(v-\bar u)/(2i)$.
+\end{proof}
+
+
+\begin{lemma}
+  \label{lem:cov-weyl}
+  \lean{BMSZ.UnitaryFock.Covariant.symbolAt, BMSZ.UnitaryFock.Covariant.symbol, BMSZ.UnitaryFock.Covariant.symbol_single, BMSZ.UnitaryFock.Covariant.local_ccr, BMSZ.UnitaryFock.Covariant.symbol_ccr, BMSZ.UnitaryFock.Covariant.omega_single, BMSZ.UnitaryFock.Covariant.omega_nondegenerate, BMSZ.UnitaryFock.Covariant.omega_skew, BMSZ.UnitaryFock.Covariant.omega_add, BMSZ.UnitaryFock.Covariant.omega_smul, BMSZ.UnitaryFock.Covariant.omega_sub}
+  \leanok
+  \uses{def:cov-polar,lem:cov-ccr}
+  The form $\Omega$ is alternating, bilinear and nondegenerate. Put
+  \[
+   \Phi(z,w)=\sum_{j\in S}(z_j C_j-w_jD_j).
+  \]
+  Then $[\Phi(a),\Phi(b)]=\Omega(a,b)\operatorname{id}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test each site against its two basis vectors to detect all coordinates.
+  The determinant is alternating and bilinear. In the commutator the
+  off-site terms vanish. Each diagonal term is the determinant of the
+  two coordinate pairs times the identity by Lemma~\ref{lem:cov-ccr}.
+\end{proof}
+
+In the group law on p.~91 the center is $i\mathbb R$ and
+$\operatorname{Im} z=(z-\bar z)/2$. Its commutator therefore contains
+$z-\bar z$. Lemma~\ref{lem:cov-polar} gives exactly this coefficient
+for the product Hermitian form. Differentiating $t\mapsto e^t$ on
+the center leaves the coefficient unchanged.
+
+\begin{definition}
+  \label{def:cov-sp}
+  \lean{BMSZ.UnitaryFock.Covariant.sp, BMSZ.UnitaryFock.Covariant.sp_iff, BMSZ.UnitaryFock.Covariant.sp_bracket, BMSZ.UnitaryFock.Covariant.bracket, BMSZ.UnitaryFock.Covariant.standard_sp, BMSZ.UnitaryFock.Covariant.lift, BMSZ.UnitaryFock.Covariant.bracket_lift}
+  \leanok
+  \uses{lem:cov-polar,lem:cov-weyl}
+  Let $\mathfrak{sp}(W)$ consist of the operators $A$ satisfying
+  $\Omega(Aa,b)=\Omega(Ab,a)$. Skew symmetry gives closure under the
+  commutator, and $X\mapsto T_X$ lands in this algebra.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:cov-shear}
+  \lean{BMSZ.UnitaryFock.Covariant.nil, BMSZ.UnitaryFock.Covariant.shear, BMSZ.UnitaryFock.Covariant.shear_apply, BMSZ.UnitaryFock.Covariant.shear_single, BMSZ.UnitaryFock.Covariant.rotation, BMSZ.UnitaryFock.Covariant.rotation_apply, BMSZ.UnitaryFock.Covariant.shear_sp, BMSZ.UnitaryFock.Covariant.rotation_sp, BMSZ.UnitaryFock.Covariant.diagonal_eq, BMSZ.UnitaryFock.Covariant.generator, BMSZ.UnitaryFock.Covariant.lift_diagonal}
+  \leanok
+  \uses{def:cov-sp,def:cov-plane}
+  At one site let $p(z,w)=(0,-z)$ and $q(z,w)=(w,0)$, acting by zero
+  at the other sites. Both belong to $\mathfrak{sp}(W)$. Moreover
+  \[
+   T_{A_e}=\sum_{s\in I\sqcup J}\epsilon_s[p_{s,e},q_{s,e}].
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant criterion gives both inclusions.
+  The commutator acts by $(z,w)\mapsto(z,-w)$ at that site.
+  Use the coordinate table of Definition~\ref{def:cov-polar} for each
+  of the four sign and coordinate choices.
+\end{proof}
+
+
+\begin{definition}[The Jacobi input]
+  \label{def:cov-jacobi}
+  \lean{BMSZ.UnitaryFock.Covariant.Differential}
+  \leanok
+  \uses{def:cov-sp,lem:cov-weyl}
+  A differential in the polynomial model is a complex linear Lie
+  algebra action $\rho$ of $\mathfrak{sp}(W)$ on the polynomials with
+  \[
+   [\rho(A),\Phi(\iota v)]=\Phi(A\iota v)
+  \]
+  for all real Heisenberg vectors $v$. This is the infinitesimal
+  covariance requirement from the semidirect product.
+\end{definition}
+
+\begin{proposition}[The three oscillator operators]
+  \label{prop:cov-operators}
+  \lean{BMSZ.UnitaryFock.Covariant.Differential.covariance, BMSZ.UnitaryFock.Covariant.Differential.elementary, BMSZ.UnitaryFock.Covariant.Differential.rank, BMSZ.UnitaryFock.Covariant.Differential.compact_direction, BMSZ.UnitaryFock.Covariant.Differential.torus_direction}
+  \lean{BMSZ.UnitaryFock.Covariant.low_positive, BMSZ.UnitaryFock.Covariant.low_negative, BMSZ.UnitaryFock.Covariant.Differential.low_positive_comm, BMSZ.UnitaryFock.Covariant.Differential.low_negative_comm, BMSZ.UnitaryFock.Covariant.Differential.low_raising, BMSZ.UnitaryFock.Covariant.Differential.direction, BMSZ.UnitaryFock.Covariant.Differential.root_direction}
+  \leanok
+  \uses{def:cov-jacobi,lem:cov-shear,lem:cov-direction}
+  In these coordinates
+  \[
+   \rho(T_{A_e})=H_e,\qquad
+   \rho(T_F)=-\sum_i D_{x_i}D_{y_i}+\sum_j C_{u_j}C_{v_j}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  By the real splitting in Lemma~\ref{lem:cov-polar}, covariance
+  holds on all of $W$. Apply it to vectors supported at one site.
+  For $P=\rho(p)$ and $Q=\rho(q)$ this gives the four relations of
+  Definition~\ref{def:cov-rank}. Lemma~\ref{lem:cov-shear} now gives
+  the compact operators, including the half traces.
+
+  On the first site $T_F$ moves $(z,w)$ to the second site as $(0,z)$
+  in a positive copy and as $(w,0)$ in a negative copy.
+  The field of $(1,0)$ is $C$ and that of $(0,1)$ is $-D$. Thus
+  the relations of Definition~\ref{def:cov-direction} hold with
+  $a=-1,b=1$. Finally $[F,A_1]=F$ supplies the last bracket there.
+  Apply Lemma~\ref{lem:cov-direction}.
+\end{proof}
+
+
+\section{Real curves in the middle group}
+
+\begin{definition}
+  \label{def:cov-cover}
+  \lean{BMSZ.UnitaryFock.Covariant.act_one, BMSZ.UnitaryFock.Covariant.act_mul, BMSZ.UnitaryFock.Covariant.Preserves, BMSZ.UnitaryFock.Covariant.cover, BMSZ.UnitaryFock.Covariant.matrix, BMSZ.UnitaryFock.Covariant.phase, BMSZ.UnitaryFock.Covariant.phase_squared, BMSZ.UnitaryFock.Covariant.matrix_preserves, BMSZ.UnitaryFock.Covariant.phase_ne_zero, BMSZ.UnitaryFock.Covariant.cover_ext, BMSZ.UnitaryFock.Covariant.sheet, BMSZ.UnitaryFock.Covariant.matrix_sheet, BMSZ.UnitaryFock.Covariant.phase_sheet, BMSZ.UnitaryFock.Covariant.Curve}
+  \leanok
+  \uses{def:cov-plane}
+  Use the group specified after Table~2.1,
+  \[
+   \widetilde U(1,1)=\{(g,c)\in\mathrm{GL}_2(\mathbb C)\times\mathbb C^\times
+       \mid Q(gv,gw)=Q(v,w),\ c^2=\det g\}.
+  \]
+  We test curves $(g(t),c(t))$ through $(1,1)$ with real derivatives at
+  zero equal to $X$ entrywise and $\operatorname{tr}(X)/2$ in the phase.
+\end{definition}
+
+\begin{lemma}[Four common curves]
+  \label{lem:cov-curve}
+  \lean{BMSZ.UnitaryFock.Covariant.preserves_of_columns, BMSZ.UnitaryFock.Covariant.signedI, BMSZ.UnitaryFock.Covariant.character, BMSZ.UnitaryFock.Covariant.character_derivative, BMSZ.UnitaryFock.Covariant.character_half, BMSZ.UnitaryFock.Covariant.circle_unit, BMSZ.UnitaryFock.Covariant.turn, BMSZ.UnitaryFock.Covariant.turn_preserves, BMSZ.UnitaryFock.Covariant.turn_det, BMSZ.UnitaryFock.Covariant.circleCurve, BMSZ.UnitaryFock.Covariant.circle_curve}
+  \lean{BMSZ.UnitaryFock.Covariant.hyperbolic, BMSZ.UnitaryFock.Covariant.boost_det, BMSZ.UnitaryFock.Covariant.boost_preserves, BMSZ.UnitaryFock.Covariant.boostCurve, BMSZ.UnitaryFock.Covariant.cosh_derivative, BMSZ.UnitaryFock.Covariant.sinh_derivative, BMSZ.UnitaryFock.Covariant.boost_curve}
+  \leanok
+  \uses{def:cov-cover,lem:cov-plane}
+  The compact directions $iA_1,iA_2$ are obtained by rotating the
+  first or second coordinate with respective exponents $it,-it$,
+  using half the exponent in the phase. For $z\bar z=1$ the curve
+  \[
+   \left(
+  \begin{pmatrix}
+   \cosh t & z\sinh t\\
+   \bar z\sinh t & \cosh t
+  \end{pmatrix},1
+   \right)
+  \]
+  gives $B_z$. In particular both $B_1$ and $B_i$ are available.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the two signed column norms and their orthogonality.
+  For the hyperbolic matrix the determinant is
+  $\cosh^2t-\sinh^2t=1$. For the rotations use the exponential
+  addition law. Differentiate the entries and the indicated phases.
+\end{proof}
+
+\begin{lemma}[Changing the second action changes the projection]
+  \label{lem:cov-opposite}
+  \lean{BMSZ.UnitaryFock.Covariant.conjugate, BMSZ.UnitaryFock.Covariant.conjugate_mul, BMSZ.UnitaryFock.Covariant.conjugate_twice, BMSZ.UnitaryFock.Covariant.conjugate_act, BMSZ.UnitaryFock.Covariant.form_bar, BMSZ.UnitaryFock.Covariant.conjugate_preserves, BMSZ.UnitaryFock.Covariant.conjugate_det, BMSZ.UnitaryFock.Covariant.conjugateSheet, BMSZ.UnitaryFock.Covariant.matrix_conjugate, BMSZ.UnitaryFock.Covariant.phase_conjugate, BMSZ.UnitaryFock.Covariant.sheet_twice, BMSZ.UnitaryFock.Covariant.opposition, BMSZ.UnitaryFock.Covariant.opposite_act, BMSZ.UnitaryFock.Covariant.opposition_deck, BMSZ.UnitaryFock.Covariant.imaginaryScalar, BMSZ.UnitaryFock.Covariant.opposite_distinct}
+  \leanok
+  \uses{def:cov-cover}
+  Entrywise conjugation $\theta(g,c)=(\bar g,\bar c)$ is an
+  automorphism of the cover, fixing the deck kernel pointwise.
+  The two projected actions $gv$ and $\bar gv$ differ.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature basis is real. Complex conjugation therefore
+  preserves the isometry condition, commutes with the determinant,
+  and sends each phase over the identity to itself.
+  Evaluate $(i\operatorname{id},i)$ on the first basis vector.
+  The coefficients are $i$ and $-i$.
+\end{proof}
+
+
+\section{Product forms and both restrictions}
+
+\begin{definition}
+  \label{def:cov-signature}
+  \lean{BMSZ.UnitaryFock.Covariant.Signature.Axis, BMSZ.UnitaryFock.Covariant.Signature.Sq, BMSZ.UnitaryFock.Covariant.Signature.V, BMSZ.UnitaryFock.Covariant.Signature.Q, BMSZ.UnitaryFock.Covariant.Signature.Unitary, BMSZ.UnitaryFock.Covariant.Signature.Phase, BMSZ.UnitaryFock.Covariant.Signature.group, BMSZ.UnitaryFock.Covariant.Signature.projection, BMSZ.UnitaryFock.Covariant.Signature.scalar, BMSZ.UnitaryFock.Covariant.Signature.group_ext, BMSZ.UnitaryFock.Covariant.Signature.form_preserved, BMSZ.UnitaryFock.Covariant.Signature.phase_eq, BMSZ.UnitaryFock.Covariant.Signature.scalar_ne_zero}
+  \leanok
+  \uses{def:fk_system}
+  For each group label take the disjoint union of $p$ positive and
+  $q$ negative axes with $Q(v,w)=\sum_i\epsilon_i v_i\overline{w_i}$.
+  Use the subgroup of $\mathrm{GL}_{p+q}(\mathbb C)\times\mathbb C^\times$
+  preserving $Q$ and satisfying $c=1$ in the ordinary case or
+  $c^2=\det g$ in the covering case. At dimension zero this gives
+  precisely the trivial group and the group of two signs.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:cov-signature}
+  \lean{BMSZ.UnitaryFock.Covariant.Signature.sign_real, BMSZ.UnitaryFock.Covariant.Signature.form_conjugate, BMSZ.UnitaryFock.Covariant.Signature.conjugate_preserves, BMSZ.UnitaryFock.Covariant.Signature.phase_conjugate, BMSZ.UnitaryFock.Covariant.Signature.opposite, BMSZ.UnitaryFock.Covariant.Signature.projection_opposite, BMSZ.UnitaryFock.Covariant.Signature.scalar_opposite, BMSZ.UnitaryFock.Covariant.Signature.opposite_twice, BMSZ.UnitaryFock.Covariant.Signature.involution, BMSZ.UnitaryFock.Covariant.Signature.deck, BMSZ.UnitaryFock.Covariant.Signature.involution_mulVec}
+  \leanok
+  \uses{def:cov-signature}
+  The automorphism $\theta(g,c)=(\bar g,\bar c)$ in every signature
+  squares to the identity, acts on vectors by $v\mapsto\overline{g\bar v}$
+  when used to reindex the standard representation, and fixes the deck
+  kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signs $\epsilon_i$ are real. Apply conjugation to matrix products,
+  the identity expressing preservation of $Q$, and the phase condition.
+  The phase at any element above the identity is real.
+\end{proof}
+
+\begin{proposition}[Two actions on the same Hermitian tensor]
+  \label{prop:cov-tensor}
+  \lean{BMSZ.UnitaryFock.Covariant.Signature.Product, BMSZ.UnitaryFock.Covariant.Signature.hermitian, BMSZ.UnitaryFock.Covariant.Signature.hermitian_pure, BMSZ.UnitaryFock.Covariant.Signature.hermitian_swap, BMSZ.UnitaryFock.Covariant.Signature.right_row, BMSZ.UnitaryFock.Covariant.Signature.hermitian_right, BMSZ.UnitaryFock.Covariant.Signature.hermitian_left}
+  \lean{BMSZ.UnitaryFock.Covariant.Signature.ordinary, BMSZ.UnitaryFock.Covariant.Signature.alternative, BMSZ.UnitaryFock.Covariant.Signature.ordinary_pure, BMSZ.UnitaryFock.Covariant.Signature.alternative_pure, BMSZ.UnitaryFock.Covariant.Signature.ordinary_preserves, BMSZ.UnitaryFock.Covariant.Signature.alternative_preserves}
+  \leanok
+  \uses{lem:cov-signature}
+  Identify the tensor of the two standard spaces with rectangular
+  matrices, $v\otimes w\mapsto vw^t$. The product form is
+  \[
+  Q_\otimes(Z,W)=\sum_{i,j}\epsilon_i\epsilon'_j
+                   Z_{ij}\overline{W_{ij}} .
+  \]
+  The actions $Z\mapsto gZh^t$ and $Z\mapsto gZ\overline h^{\,t}$
+  both preserve $Q_\otimes$. On pure tensors they give $gv\otimes hw$
+  and $gv\otimes\overline h w$, respectively.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Expand the two sums on a pure tensor. Right multiplication by the
+  transpose acts on each row by the second standard representation.
+  Transposition swaps the forms, so the left action also preserves
+  the product. Precompose with $\theta$ on the second group.
+\end{proof}
+
+\begin{lemma}[The common determinant cover]
+  \label{lem:cov-identify}
+  \lean{BMSZ.UnitaryFock.Covariant.Signature.plane, BMSZ.UnitaryFock.Covariant.Signature.plane_apply, BMSZ.UnitaryFock.Covariant.Signature.sum_middle, BMSZ.UnitaryFock.Covariant.Signature.form_plane, BMSZ.UnitaryFock.Covariant.Signature.coordinates, BMSZ.UnitaryFock.Covariant.Signature.entries, BMSZ.UnitaryFock.Covariant.Signature.coordinates_det, BMSZ.UnitaryFock.Covariant.Signature.plane_action, BMSZ.UnitaryFock.Covariant.Signature.plane_preserves}
+  \lean{BMSZ.UnitaryFock.Covariant.Signature.forward, BMSZ.UnitaryFock.Covariant.Signature.matrix_forward, BMSZ.UnitaryFock.Covariant.Signature.phase_forward, BMSZ.UnitaryFock.Covariant.Signature.backward, BMSZ.UnitaryFock.Covariant.Signature.identify, BMSZ.UnitaryFock.Covariant.Signature.identify_opposite}
+  \leanok
+  \uses{def:cov-cover,lem:cov-opposite,lem:cov-signature}
+  The signature model of the middle group is isomorphic to the
+  two-coordinate group of Definition~\ref{def:cov-cover}. The
+  isomorphism preserves the phase and intertwines the two conjugations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Order the positive axis first. Reindexing both rows and columns
+  preserves determinant, sends the signed sum to the plane form,
+  and commutes with entrywise conjugation.
+\end{proof}
+
+
+\begin{proposition}[The two restrictions in the three-box test]
+  \label{prop:cov-restrictions}
+  \lean{BMSZ.UnitaryFock.Covariant.Signature.Indexing, BMSZ.UnitaryFock.Covariant.Signature.Indexing.read, BMSZ.UnitaryFock.Covariant.Signature.Indexing.read_action, BMSZ.UnitaryFock.Covariant.Signature.Indexing.read_form, BMSZ.UnitaryFock.Covariant.Signature.Indexing.read_omega, BMSZ.UnitaryFock.Covariant.Signature.upperIndex, BMSZ.UnitaryFock.Covariant.Signature.lowerIndex, BMSZ.UnitaryFock.Covariant.Signature.lowerRead, BMSZ.UnitaryFock.Covariant.Signature.upper_action, BMSZ.UnitaryFock.Covariant.Signature.lower_action, BMSZ.UnitaryFock.Covariant.Signature.upper_omega, BMSZ.UnitaryFock.Covariant.Signature.lower_omega}
+  \lean{BMSZ.UnitaryFock.Covariant.conj_derivative, BMSZ.UnitaryFock.Covariant.Curve.first, BMSZ.UnitaryFock.Covariant.Curve.second, BMSZ.UnitaryFock.Covariant.Curve.isReal, BMSZ.UnitaryFock.Covariant.Curve.polarized, BMSZ.UnitaryFock.Covariant.Curve.upper_derivative, BMSZ.UnitaryFock.Covariant.Curve.lower_derivative}
+  \leanok
+  \uses{prop:fk_index,prop:cov-tensor,lem:cov-identify,lem:cov-polar}
+  Under the ordinary tensor convention, the middle group acts on the
+  upper tensor by two positive and one negative copy of its standard
+  plane, and on the lower tensor by a single positive copy.
+  In both identifications the real symplectic form is
+  $Q_\otimes-\overline{Q_\otimes}$ in the commutator convention.
+  For any curve of Definition~\ref{def:cov-cover}, the derivative
+  of the projected action on each polarized space is $T_X$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Read the upper space by rows. Transpose the lower matrix, then
+  read its only row. This transposition is complex linear, with no
+  conjugation. Apply Proposition~\ref{prop:cov-tensor} and
+  Lemma~\ref{lem:cov-polar} to the signed sums. Differentiating
+  $Q(g(t)v,g(t)w)=Q(v,w)$ gives the real condition on $X$.
+  Differentiate each row, commuting conjugation with the real
+  derivative on the indicated coordinates in the polarization table.
+\end{proof}
+
+\section{From real derivatives to the smooth quotient}
+
+\begin{definition}[Analytic hypotheses on the oscillators]
+  \label{def:cov-realization}
+  \lean{BMSZ.UnitaryFock.Covariant.Realization, BMSZ.UnitaryFock.Covariant.Realization.directions, BMSZ.UnitaryFock.Covariant.JacobiModel, BMSZ.LocalAssumptions.unitaryJacobi}
+  \leanok
+  \uses{def:cov-jacobi,prop:cov-restrictions,def:fk_model}
+  Fix a common identification of the middle group with
+  $\widetilde U(1,1)$. For the two oscillators take dense linear
+  images of the corresponding polynomial spaces and differentials
+  as in Definition~\ref{def:cov-jacobi}. Assume compatibility with
+  differentiation. For each curve of Definition~\ref{def:cov-cover}
+  the smooth-vector derivative on the image of $p$ is the image
+  of $\rho(T_X)p$ on each side. The complex subspace of matrix
+  directions is the inverse image of the space of derivative pairs
+  in Definition~\ref{def:fk_model}.
+\end{definition}
+
+\begin{theorem}[The operator input follows from Jacobi covariance]
+  \label{thm:cov-standard}
+  \lean{BMSZ.UnitaryFock.Covariant.Realization.curve_mem, BMSZ.UnitaryFock.Covariant.Realization.diagonal_mem, BMSZ.UnitaryFock.Covariant.Realization.low_mem, BMSZ.UnitaryFock.Covariant.Realization.torus_mem, BMSZ.UnitaryFock.Covariant.Realization.root_mem, BMSZ.UnitaryFock.Covariant.Realization.model, BMSZ.UnitaryFock.Covariant.JacobiModel.standard, BMSZ.UnitaryFock.Covariant.JacobiModel.printed_fails, BMSZ.UnitaryFock.Covariant.JacobiModel.test_both}
+  \leanok
+  \uses{def:cov-realization,lem:cov-curve,prop:cov-operators,thm:fk_obstruction,thm:fs_three}
+  The hypotheses of Definition~\ref{def:cov-realization} imply
+  the operator input of Definition~\ref{def:fk_model}.
+  In particular the ordinary printed lift of $\bullet\bullet r$ fails
+  to be simple under the full printed steps. Under the additional
+  completion, dual separation and orthogonal sum hypotheses of
+  Theorem~\ref{thm:fs_three}, its value is zero and that of the
+  contragredient recursion is nonzero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each common curve contributes a pair of derivatives to the
+  defining span. Divide the first two by $i$, and combine the other
+  two as $(B_1+iB_i)/2$. Proposition~\ref{prop:cov-operators}
+  identifies the pairs with $H_1,H_2,D$ with $a=-1,b=1$.
+  In particular the coefficient of creation is nonzero. Apply
+  Theorems~\ref{thm:fk_obstruction} and~\ref{thm:fs_three}.
+\end{proof}
+
+
+\section{The conjugate second-factor convention}
+
+\begin{lemma}[The closed relations are unchanged]
+  \label{lem:cov-relations}
+  \lean{BMSZ.UnitaryFock.Covariant.reindex, BMSZ.UnitaryFock.Covariant.reindex_apply, BMSZ.UnitaryFock.Covariant.reindex_relations, BMSZ.UnitaryFock.Covariant.reindex_coinvariants}
+  \leanok
+  \uses{def:fk_system}
+  Let $\theta$ be any automorphism of $H$. Write $T^\theta(g,h)$
+  for $T(g,\theta h)$ on the original space of a representation of
+  $G\times H$. The two closed subspaces generated by
+  $T^\theta(1,h)t-t$ and $T(1,h)t-t$ coincide. The same quotient
+  map realizes the Hausdorff coinvariants on both sides.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two generating sets coincide by surjectivity of $\theta$.
+  The first group acts through identical operators since $\theta(1)=1$.
+\end{proof}
+
+\begin{lemma}[Transport of the completed product]
+  \label{lem:cov-transport}
+  \lean{BMSZ.UnitaryFock.Covariant.Comparison, BMSZ.UnitaryFock.Covariant.Comparison.range, BMSZ.UnitaryFock.Covariant.Comparison.tensor, BMSZ.UnitaryFock.Covariant.Comparison.transfer}
+  \leanok
+  \uses{lem:cov-relations,lem:fs_functional}
+  Suppose $E:P\to D$ is a complex linear topological isomorphism
+  with $E P(h)=D(\theta h)E$. Given a tensor model of $X$ and $D$
+  on $T$, there is a tensor model of $X^\theta$ and $P$ on $T^\theta$.
+  The scalar extension property passes to this model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send $(x,p)$ to the original tensor of $x$ with $Ep$.
+  The range on pure tensors is unchanged, and the intertwining formula
+  gives equivariance. Precompose the second variable of a continuous
+  bilinear functional by $E^{-1}$ and extend on the original product.
+\end{proof}
+
+\begin{definition}[The small-side duality input]
+  \label{def:cov-mvw}
+  \lean{BMSZ.UnitaryFock.Covariant.Coordinates, BMSZ.UnitaryFock.Covariant.Coordinates.theta, BMSZ.UnitaryFock.Covariant.Coordinates.theta_involutive, BMSZ.UnitaryFock.Covariant.Coordinates.theta_deck, BMSZ.UnitaryFock.Covariant.Coordinates.MVW}
+  \leanok
+  \uses{lem:cov-signature,lem:cov-transport}
+  Choose signature coordinates on the groups of the tower and transport
+  $\theta(g,c)=(\bar g,\bar c)$ through these identifications.
+  For each smaller representation $P$ reached by the corrected tower,
+  require the MVW isomorphism in the precise form
+  \[
+   E:P\xrightarrow{\sim}P^\vee,\qquad
+   E P(h)=P^\vee(\theta h) E,
+  \]
+  where $E$ is complex linear and bicontinuous on smooth vectors.
+  No such comparison for arbitrary reducible representations is used.
+\end{definition}
+
+\begin{theorem}[An equivalent convention for all paintings]
+  \label{thm:cov-equivalent}
+  \lean{BMSZ.UnitaryFock.Covariant.Coordinates.alternate, BMSZ.UnitaryFock.Covariant.Coordinates.same_run, BMSZ.UnitaryFock.Covariant.Coordinates.projective_step, BMSZ.UnitaryFock.Covariant.Coordinates.projective_run, BMSZ.UnitaryFock.Covariant.Coordinates.printed, BMSZ.UnitaryFock.Covariant.Coordinates.equivalent, BMSZ.UnitaryFock.Covariant.Coordinates.three_box}
+  \leanok
+  \uses{def:cov-mvw,def:fs_inputs,lem:cov-relations,lem:cov-transport,thm:cov-standard}
+  Assume the projective tensor and quotient models along the tower
+  and the comparison of Definition~\ref{def:cov-mvw}.
+  For $\omega^\theta(g,h)=\omega(g,\theta h)$ one can keep the
+  printed recursion and take exactly the same outputs as for the
+  ordinary oscillator with a smooth dual in each nonempty step.
+  Thus, under the hypotheses of Theorem~\ref{thm:cov-standard},
+  the conjugate convention with the printed input also survives the
+  three-box test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start at the same seeds. At each step take the tensor for
+  $\omega$ and $P^\vee$, reindex the second group, and replace
+  the pure tensors by those of Lemma~\ref{lem:cov-transport}.
+  Lemma~\ref{lem:cov-relations} verifies the very same quotient map
+  for the new pair. Induct on the number of columns. The last
+  assertion follows by applying the resulting identity to
+  $\bullet\bullet r$.
+\end{proof}
+
+Consequently the ordinary reading of p.~91 calls for just the
+following nonempty branch on p.~92,
+\[
+ \pi_\tau=(\omega_{\tau,\tau'}\widehat\otimes
+                \pi_{\tau'}^\vee)_{G_{\tau'}}.
+\]
+If the second embedding was intended to be conjugated, it suffices
+instead to specify that embedding and the phase convention explicitly,
+with the comparison above. The tensor test alone does not determine
+which convention the authors intended.

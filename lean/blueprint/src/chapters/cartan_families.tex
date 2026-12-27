@@ -1,0 +1,156 @@
+\chapter{From signed Cartan frames to the counting formula}
+\label{chap:cartan_families}
+
+Throughout this chapter $W_\Lambda$ denotes the full cross group
+and $W(\Lambda)$ its integral subgroup. We keep them separate when
+comparing parameter orbits with the rows in Propositions~8.1 and~8.2.
+In particular an orbit for $W_\Lambda$ may become several orbits
+after restriction.
+
+\section{The finite comparison}
+
+\begin{lemma}[Change of representative]
+  \label{lem:cartan_family_change}
+  \lean{BMSZ.Counting.Cartans.InducingChange, BMSZ.Counting.Cartans.InducingChange.present, BMSZ.Counting.Cartans.compare_returns, BMSZ.Counting.Cartans.RowChange, BMSZ.Counting.Cartans.RowChange.chart, BMSZ.Counting.Cartans.RowChange.one, BMSZ.Counting.Cartans.RowChange.through, BMSZ.Counting.Cartans.RowChange.after}
+  \lean{BMSZ.Counting.Cartans.Aligned, BMSZ.Counting.Cartans.aligned_pair, BMSZ.Counting.Cartans.empty_bad}
+  \leanok
+  \uses{lem:cartan_dc}
+  Suppose $e\colon W\to W'$ is an isomorphism carrying one
+  integral embedding to the other. Let $i\colon K\to W$ and
+  $j\colon K'\to W'$ be the stabilizer inclusions. For a bijection
+  $f\colon K\to K'$ and $b\in W'$ assume that
+  \[
+    b j(f(x))=e(i(x))b,\qquad \eta'(f(x))=\eta(x)
+    \qquad(x\in K).
+  \]
+  Then $wK\mapsto e(w)bK'$ preserves the integral action and
+  the signs at fixed points. One may compose this change with
+  a decomposition into double cosets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first equation is precisely conjugacy of the two stabilizers.
+  The second identifies the signs before induction. In a double
+  coset chart multiply the image of each old representative by
+  $b$ on the right. Applying the inverse change of coordinates
+  proves separation and coverage. For a product of two ordinary
+  rows the two rank equalities supply the relabellings of the
+  coordinates. A wrong rank gives the empty set.
+\end{proof}
+
+\begin{proposition}[Representatives in the six tables]
+  \label{prop:cartan_family_tables}
+  \lean{BMSZ.Counting.Cartans.Family, BMSZ.Counting.Cartans.Family.full, BMSZ.Counting.Cartans.Family.active, BMSZ.Counting.Cartans.DoubleCosets.pull, BMSZ.Counting.Cartans.Family.matching, BMSZ.Counting.Cartans.Family.divide}
+  \lean{BMSZ.Counting.CartanB.Frame.Comparison.change, BMSZ.Counting.CartanB.Frame.compare_lines, BMSZ.Counting.CartanB.model_eq, BMSZ.Counting.CartanB.alignment, BMSZ.Counting.CartanB.table_parameters, BMSZ.Counting.CartanB.representatives}
+  \lean{BMSZ.Counting.CartanSp.ParameterFrame.orbit_change, BMSZ.Counting.CartanSp.compare_lines, BMSZ.Counting.CartanSp.Symplectic.alignment, BMSZ.Counting.CartanSp.Genuine.alignment, BMSZ.Counting.CartanSp.Symplectic.parameters, BMSZ.Counting.CartanSp.Genuine.parameters, BMSZ.Counting.CartanSp.Symplectic.representatives, BMSZ.Counting.CartanSp.Genuine.representatives}
+  \lean{BMSZ.Counting.CartanD.Packet.orbit_change, BMSZ.Counting.CartanD.compare_lines, BMSZ.Counting.CartanD.alignment, BMSZ.Counting.CartanD.parameters, BMSZ.Counting.CartanD.representatives}
+  \lean{BMSZ.Counting.Cartans.finiteTable, BMSZ.Counting.Cartans.finite_parameters, BMSZ.Counting.Cartans.finite_representatives, BMSZ.Counting.Cartans.finite_sources}
+  \leanok
+  \uses{lem:cartan_family_change,thm:odd_all_frames,cor:odd_whole_table,thm:sp_tables,thm:even_table,thm:quat_tables,lem:real_inverse}
+  Given the dual partition, signature, branch and integral
+  coordinates, form the table of admissible signed frames in each
+  of the six series. These tables satisfy the full representative
+  comparison of Definition~\ref{def:real_reps}, including the
+  stabilizer signs and the empty fibres.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In types $B,C,M$ order the paired and split letters and match the
+  component characters. Conjugating by a real normalizer element
+  transports the elements returning the old frame to the elements
+  returning the new one. Their imaginary signs agree since the
+  normalizer character is invariant under conjugation. The
+  stabilizers thus satisfy Lemma~\ref{lem:cartan_family_change}.
+  The two type $B$ signature lists are kept separate.
+
+  In type $D$ apply this argument first to the enlarged action,
+  then partition each row by the simultaneous orientation subgroup
+  and its stabilizer. The double coset decomposition supplies all
+  the pieces over the same row, including the two pieces when an
+  orbit splits. In the two quaternionic series use
+  Theorem~\ref{thm:quat_tables}. In each case a missing row is
+  empty by the rank or signature test. This gives an equivariant
+  matching in each fibre, and Lemma~\ref{lem:real_inverse} recovers
+  the representatives for the integral action.
+\end{proof}
+
+\section{The real parameter set}
+
+\begin{definition}[Real Cartan frame coordinates]
+  \label{def:cartan_frame_input}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.fullRow, BMSZ.Counting.Cartans.OrbitTable.Space, BMSZ.Counting.Cartans.OrbitTable.start, BMSZ.Counting.Cartans.OrbitTable.Geometry, BMSZ.Theory.Packet.withCartans, BMSZ.Theory.Packet.CartanFrames, BMSZ.LocalAssumptions.cartanFrames}
+  \leanok
+  \uses{def:packet,prop:cartan_family_tables}
+  Let $X$ be the real parameter set of Definition~4.2 and $Y$
+  the admissible signed frames modulo the real normalizer. In
+  the Lean interfaces these are the unions of the homogeneous
+  spaces of their respective tables. Cartan frame coordinates
+  consist of an isomorphism $e$ of the full cross groups preserving
+  the specified integral embeddings, and a bijection $F\colon X\to Y$
+  such that
+  \[
+    F(wx)=e(w)F(x),\qquad
+    \eta_x(w)=\eta_{F(x)}(e(w))\quad\text{if }wx=x.
+  \]
+  The signs are the imaginary root signs in (4.6). Constructing
+  these coordinates for a real group requires the classification
+  of its Cartans, their characters and the real Weyl action.
+\end{definition}
+
+\begin{lemma}[Orbit and stabilizer comparison]
+  \label{lem:cartan_geometry}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Geometry.move_fixed, BMSZ.Counting.Cartans.OrbitTable.Geometry.signed, BMSZ.Counting.Cartans.SignedChange.inverse, BMSZ.Counting.Cartans.SignedChange.owner_at, BMSZ.Counting.Cartans.SignedChange.owners}
+  \lean{BMSZ.Counting.Cartans.Line.Chart.lift_bijective, BMSZ.Counting.Cartans.OrbitTable.Geometry.orbits, BMSZ.Counting.Cartans.OrbitTable.Geometry.chart, BMSZ.Counting.Cartans.OrbitTable.Geometry.offset, BMSZ.Counting.Cartans.OrbitTable.Geometry.stabilizer, BMSZ.Counting.Cartans.OrbitTable.Geometry.row}
+  \lean{BMSZ.Counting.Cartans.RowChange.points, BMSZ.Counting.Cartans.RowChange.move, BMSZ.Counting.Cartans.RowChange.weight, BMSZ.Counting.Cartans.CosetMatch.relabel, BMSZ.Counting.Cartans.Matched.relabel, BMSZ.Counting.Cartans.OrbitTable.Geometry.parameters}
+  \leanok
+  \uses{def:cartan_frame_input,lem:cartan_family_change}
+  Real Cartan frame coordinates induce a bijection of full cross
+  orbits. For each real representative $x_c$ write
+  $F(x_c)=b_c y_d$ in its frame orbit. If $K_c$ and $K'_d$ are
+  the respective stabilizers, then
+  \[
+      w\in K_c\quad\Longleftrightarrow\quad
+      b_c^{-1}e(w)b_c\in K'_d.
+  \]
+  This conjugation preserves the signs. The comparison of signed
+  sets with the source rows therefore passes from $Y$ to $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every point of a full orbit is obtained by moving its base
+  point. Thus the index of the orbit of its image is independent
+  of the point, and applying the inverse bijection proves that
+  this is a bijection on indices. The fixed point condition gives
+  the displayed equivalence, and the sign equation gives the
+  equality of the characters on the corresponding elements.
+  On a moved point both local weights are zero.
+  Apply Lemma~\ref{lem:cartan_family_change} in each orbit and
+  transport the disjoint union in each source fibre. Empty fibres
+  remain empty.
+\end{proof}
+
+\begin{theorem}[The Cartan input to the packet count]
+  \label{thm:cartan_frame_count}
+  \lean{BMSZ.Theory.Packet.computed_frames, BMSZ.Theory.Packet.computed_parameters, BMSZ.Theory.Packet.computed_representatives, BMSZ.Theory.Packet.computed_charts}
+  \lean{BMSZ.Theory.Packet.parameters_of_frames, BMSZ.Theory.Packet.representatives_of_frames, BMSZ.Theory.Packet.charts_of_frames}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Geometry.term, BMSZ.Counting.Cartans.OrbitTable.Geometry.standard_iff, BMSZ.Theory.Packet.standard_of_frames, BMSZ.Theory.Packet.Associated.withCartans, BMSZ.Theory.Packet.WeakDuals.withCartans, BMSZ.Theory.Packet.reduce_with_cartans, BMSZ.Theory.Packet.reduce_with_frames}
+  \leanok
+  \uses{prop:cartan_family_tables,lem:cartan_geometry,lem:real_inverse,thm:packet}
+  Assume the translation, filtration, family order, weak dual and
+  geometric cutoff hypotheses of Theorem~\ref{thm:packet}.
+  The count follows from Theorem~4.5 for the real parameter set
+  together with Definition~\ref{def:cartan_frame_input}. If one
+  already has Theorem~4.5 in signed frame coordinates, that
+  formula suffices in place of these two inputs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:cartan_family_tables} and
+  Lemma~\ref{lem:cartan_geometry}. This proves the representative
+  comparison in the original real table. Equivalently, each term
+  in the standard character formula agrees with the corresponding
+  term in the signed frame coordinates. Changing only this table
+  preserves both cell graphs, their edges, the Goldie data and
+  the weak duals. Theorem~\ref{thm:packet} now applies in the
+  computed coordinates.
+\end{proof}
