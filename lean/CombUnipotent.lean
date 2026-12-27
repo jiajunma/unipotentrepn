@@ -673,3 +673,9 @@ import CombUnipotent.Unitary.HermitianRatio
 import CombUnipotent.Unitary.UnipotentRatio
 import CombUnipotent.Unitary.HermitianRoot
 import CombUnipotent.Unitary.NilpotentClass
+import CombUnipotent.Unitary.StandardForm
+import CombUnipotent.Unitary.FixedMoments
+import CombUnipotent.Unitary.UnitaryClasses
+import CombUnipotent.Unitary.UnitaryFamily
+import CombUnipotent.Unitary.MatrixPath
+import CombUnipotent.Unitary.MatrixBijection
