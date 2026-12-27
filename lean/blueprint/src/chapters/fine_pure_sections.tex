@@ -1,0 +1,83 @@
+\section{One compact family for the pure real transfer}
+\label{sec:fp_pure}
+
+\begin{definition}[The geometry over all paintings]
+  \label{def:fp_setup}
+  \lean{BMSZ.Theory.FinePure.Twist, BMSZ.Theory.FinePure.Twist.phase, BMSZ.Theory.FinePure.Twist.family, BMSZ.Theory.FinePure.Setup, BMSZ.Theory.FinePure.Setup.family, BMSZ.Theory.FinePure.order, BMSZ.Theory.FinePure.special_eq, BMSZ.Theory.FinePure.Setup.signature, BMSZ.Theory.FinePure.Setup.ordinary, BMSZ.Theory.FinePure.Setup.positiveFrame, BMSZ.Theory.FinePure.Setup.cover}
+  \leanok
+  \uses{prop:fm_native,prop:fm_half}
+  Put $n=n_b$ in Counting (6.19). Fix a single frame and a single
+  numbering of the slots of the bad blocks. The prescribed signature is
+  $(n,n+1)$ in row B and $(n,n)$ in rows C, D and $\widetilde{\mathrm C}$.
+  In the first three rows use the determinant kernel of the orthogonal
+  stage and the untwisted exterior family. Its carrier is the very subgroup
+  used in the restriction argument. In the last row use the covering group
+  itself, its positive compact square root and the chosen lift of (2.6).
+  Equip the compact group with probability Haar measure. The continuous
+  compact action on the underlying Fréchet space of each smooth object
+  is common input for all paintings.
+\end{definition}
+
+\begin{proposition}[Simultaneous principal and quotient models]
+  \label{prop:fp_models}
+  \lean{BMSZ.Theory.FinePure.Twist.models, BMSZ.Theory.FinePure.Setup.models, BMSZ.Theory.FinePure.Split, BMSZ.Theory.FinePure.Split.series, BMSZ.Theory.FinePure.Split.picture}
+  \leanok
+  \uses{def:fp_setup,prop:fv_inner,thm:fu_models}
+  Given the two normalized induction stages at a painting $a$, with
+  coordinates as in Proposition~\ref{prop:fv_inner}, place the full
+  series in its infinitesimal block. Its principal comparison and the
+  quotient's compact multiplicity calculation use the same test family.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:fu_models} in the chosen convention. The first
+  projection supplies the principal compact model. The quotient map uses
+  exactly the stages entering this projection. The second projection
+  supplies the quotient compact model.
+\end{proof}
+
+\begin{lemma}[Recognizing the block on the inducing side]
+  \label{lem:fp_chart}
+  \lean{BMSZ.Theory.FinePure.Category, BMSZ.Theory.FinePure.Category.chart, BMSZ.Theory.FinePure.source, BMSZ.Theory.FinePure.inChart, BMSZ.Theory.FinePure.ofLevi}
+  \leanok
+  \uses{prop:fp_models}
+  Suppose the smooth category has finite length and is closed under
+  subobjects and quotients. Let $Y$ be the smooth full series and let
+  $X$ be its actual inducing action in the Levi coordinates, including
+  the common twist. For registered normalized induction models it
+  suffices that the trace of $X$ has a finite complex expansion in the
+  given Levi block.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the normalized constant term formula to the expansion. The
+  transfer on the wall, computed on the standard basis, expresses
+  the resulting trace of $Y$ in the target block. The multiplicity
+  outside this block therefore vanishes. Additivity and nonnegativity
+  give a chart closed under subobjects and quotients.
+\end{proof}
+
+\begin{theorem}[Pure sections for the real blocks]
+  \label{thm:fp_sections}
+  \lean{BMSZ.Theory.FinePure.Data, BMSZ.Theory.FinePure.Data.sections}
+  \leanok
+  \uses{prop:fp_models,lem:fp_chart}
+  Retain the ordinary induction and connected packet data, and fix
+  the geometry of Definition~\ref{def:fp_setup}. For every painting
+  take the stages of Proposition~\ref{prop:fp_models} in a common
+  chart, obtainable for example by Lemma~\ref{lem:fp_chart}.
+  Use Vogan's identification of the fine constituent on each full
+  series at the corresponding ordered Cartan parameter. These inputs
+  yield the real branch of the pure section comparison for Counting
+  Proposition~9.3.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each index of the linear packet comes from a painting by the
+  type A parametrization. Apply the second projection of
+  Proposition~\ref{prop:fp_models} to that painting. For the principal
+  comparison use the first projection at the original painting. Its
+  underlying full action is unchanged, so the Vogan identification
+  applies to the same filtration. The comparison of the special
+  subgroup with the full group is a separate input.
+\end{proof}

@@ -1,0 +1,69 @@
+\section{The quaternionic transfer and its spherical line}
+\label{sec:fq_quaternionic}
+
+\begin{lemma}[The one quaternionic input]
+  \label{lem:fq_one}
+  \lean{BMSZ.Theory.FineQuaternion.standard_closed, BMSZ.Theory.FineQuaternion.closed, BMSZ.Theory.FineQuaternion.group, BMSZ.Theory.FineQuaternion.hausdorff, BMSZ.Theory.FineQuaternion.inducing_eq, BMSZ.Theory.FineQuaternion.block, BMSZ.Theory.FineQuaternion.singleton, BMSZ.Theory.FineQuaternion.count, BMSZ.Theory.FineQuaternion.point, BMSZ.Theory.FineQuaternion.point_eq, BMSZ.Theory.FineQuaternion.blocks, BMSZ.Theory.FineQuaternion.inner, BMSZ.Theory.FineQuaternion.target}
+  \leanok
+  In rows $\mathrm C^*$ and $\mathrm D^*$ of Counting (6.19)
+  the bad factor has type $\mathrm D^*$. Its linear packet has
+  exactly one element. The quaternionic GL model for that element
+  is induced from the trivial character with blocks $b_j/2$,
+  where the $b_j$ are the bad rows taken once from each pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bad rows in both cases are even. The bad-painting count and
+  the linear parametrization give one label. Substitute it into
+  the registered normalized section model of Counting (2.4).
+  The character is identically one. The standard block parabolic
+  is closed by the defining entry equations, also over the quaternions.
+\end{proof}
+
+\begin{proposition}[The compact flag from the constant term embedding]
+  \label{prop:fq_flag}
+  \lean{BMSZ.Theory.FineQuaternion.Geometry, BMSZ.Theory.FineQuaternion.Geometry.projection, BMSZ.Theory.FineQuaternion.Geometry.projection_continuous, BMSZ.Theory.FineQuaternion.Geometry.onto, BMSZ.Theory.FineQuaternion.Geometry.compact_intersection, BMSZ.Theory.FineQuaternion.Geometry.refine, BMSZ.Theory.FineQuaternion.Geometry.square, BMSZ.Theory.FineQuaternion.Outer, BMSZ.Theory.FineQuaternion.Outer.change, BMSZ.Theory.FineQuaternion.Outer.coordinates, BMSZ.Theory.FineQuaternion.Outer.vector}
+  \leanok
+  \uses{prop:fu_vector,prop:fu_compose}
+  Write $Q$ for the outer parabolic, $K$ for the compact group
+  in the constant term, $W$ for the inner compact group, and $B$
+  for the GL block parabolic. Suppose the Levi projection is a
+  continuous retraction in the prescribed GL coordinates, carries
+  $Q\cap K$ into $W$, and the constant term embedding sends
+  $W$ into $K$. Then the combined compact stabilizer is the inverse
+  image of $B\cap W$ in $Q\cap K$, with the compact square of
+  Proposition~\ref{prop:fu_compose}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Every element of $W$ lifts through the given embedding. This
+  gives surjectivity and the definition of inverse image gives
+  the pullback equality. Transport the inducing action by its
+  topological intertwiner and use Proposition~\ref{prop:fu_vector}
+  to obtain vector sections.
+\end{proof}
+
+\begin{theorem}[Pure quaternionic sections]
+  \label{thm:fq_sections}
+  \lean{BMSZ.Theory.FineQuaternion.Stages, BMSZ.Theory.FineQuaternion.Stages.picture, BMSZ.Theory.FineQuaternion.Stages.spherical, BMSZ.Theory.FineQuaternion.Data, BMSZ.Theory.FineQuaternion.Data.compact, BMSZ.Theory.FineQuaternion.Data.picture, BMSZ.Theory.FineQuaternion.Data.sections, BMSZ.Theory.FineQuaternion.onStage}
+  \leanok
+  \uses{lem:fq_one,prop:fq_flag,thm:fe_mass,thm:fs_global}
+  Use smooth normalized sections at both stages, with the
+  coordinates of Proposition~\ref{prop:fq_flag}. The compact
+  test consists of the trivial type and its multiplicity equals
+  one. The ordinary transfer data and the usual smooth category
+  conditions therefore give the quaternionic branch of the
+  pure section comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Obtain scalar sections of the inner model from the smooth compact
+  or global realization. Compose with the vector sections of the
+  outer stage. The character of the combined stabilizer is trivial,
+  so compact Frobenius reciprocity gives precisely the spherical
+  line of Theorem~\ref{thm:fe_mass}. By Lemma~\ref{lem:fq_one}
+  the transfer has just one input label and one induced action.
+  For the native compact group the given stage supplies compactness
+  and second countability. The construction requires no additional
+  principal series or choice of a fine constituent.
+\end{proof}

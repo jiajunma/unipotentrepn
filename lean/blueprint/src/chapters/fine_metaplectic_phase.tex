@@ -1,0 +1,67 @@
+\section{Testing the genuine phase on the compact intersection}
+\label{sec:fh_phase}
+
+\begin{lemma}[Normal generators of the block group]
+  \label{lem:fh_normal}
+  \lean{BMSZ.Theory.FinePhase.conjugate, BMSZ.Theory.FinePhase.generate, BMSZ.Theory.FinePhase.Euclid, BMSZ.Theory.FinePhase.Rot, BMSZ.Theory.FinePhase.matrix, BMSZ.Theory.FinePhase.orth, BMSZ.Theory.FinePhase.unit, BMSZ.Theory.FinePhase.transpose, BMSZ.Theory.FinePhase.onto, BMSZ.Theory.FinePhase.single, BMSZ.Theory.FinePhase.single_orth, BMSZ.Theory.FinePhase.product, BMSZ.Theory.FinePhase.Tests, BMSZ.Theory.FinePhase.Tests.all, BMSZ.Theory.FinePhase.Tests.equal}
+  \leanok
+  Let $p:H\to\prod_j\mathrm O(b_j)$ be onto, with $b_j>0$.
+  Two complex characters of $H$ agree if they agree on $\ker p$
+  and on one lift of a single hyperplane reflection in each factor,
+  with the other coordinates equal to the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The equalizer is a normal subgroup. Its image in the product is
+  normal and contains the chosen reflections. In each orthogonal group
+  any two hyperplane reflections are conjugate. Indeed a reflection
+  in the hyperplane normal to the difference of two unit normals
+  interchanges them. The Cartan--Dieudonné theorem gives the whole
+  group in that coordinate. Multiplying over the coordinates gives
+  the product. Pull back using the kernel condition.
+\end{proof}
+
+\begin{proposition}[The kernel on the metaplectic row]
+  \label{prop:fh_deck}
+  \lean{BMSZ.Theory.FinePhase.project_one, BMSZ.Theory.FinePhase.projection, BMSZ.Theory.FinePhase.orthogonal, BMSZ.Theory.FinePhase.reflection, BMSZ.Theory.FinePhase.phase, BMSZ.Theory.FinePhase.Spans, BMSZ.Theory.FinePhase.symplectic, BMSZ.Theory.FinePhase.classified, BMSZ.Theory.FinePhase.kernel, BMSZ.Theory.FinePhase.compact_ext, BMSZ.Theory.FinePhase.deck_lift, BMSZ.Theory.FinePhase.sheets, BMSZ.Theory.FinePhase.spans}
+  \leanok
+  \uses{lem:fh_normal,prop:fm_half,prop:fu_blocks}
+  On $H=K\cap P_b$ in the metaplectic row the projection to
+  $\prod_j\mathrm O(b_j)$ is onto with kernel $\{1,z\}$.
+  The positive compact square root takes the value $-1$ on $z$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the compact block lifts of Proposition~\ref{prop:fu_blocks}.
+  A block upper triangular orthogonal matrix with identity diagonal
+  blocks is the identity. A kernel element fixes the isotropic
+  plane and commutes with $L$, hence fixes its $L$-translate.
+  These planes span in the standard symplectic coordinates and the
+  classification isometry transports this property to the given
+  stage. The element therefore acts trivially on the defining space.
+  The projected group element and the compact square root together
+  separate points on the cover. Both sheets occur, even in rank zero.
+\end{proof}
+
+\begin{theorem}[Normalizing the character of (2.6)]
+  \label{thm:fh_phase}
+  \lean{BMSZ.Theory.FinePhase.Checks, BMSZ.Theory.FinePhase.Checks.compact, BMSZ.Theory.FinePhase.Checks.lift, BMSZ.Theory.FinePhase.Checks.character_lift, BMSZ.Theory.FinePhase.of_lift, BMSZ.Theory.FinePhase.lift_iff, BMSZ.Theory.FinePhase.setup, BMSZ.Theory.FinePhase.setup_phase}
+  \leanok
+  \uses{lem:fh_normal,prop:fh_deck,thm:fp_sections}
+  Let $\alpha$ be the scalar character of the outer stage, and
+  $m(q)$ the induced real linear action on the isotropic plane.
+  A continuous lift to the square (2.6) realizing $\alpha$ with
+  the prescribed compact phase exists exactly when $\alpha$ is
+  continuous, $\alpha(q)^2=\operatorname{sgn}\det m(q)$,
+  $\alpha(z)=-1$, and $\alpha$ agrees with the compact square root
+  on one lift of one reflection in each block.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The proposition and lemma give equality on all of $H$. The pair
+  $(m(q),\alpha(q))$ now gives the lift by the defining equation
+  of the square. Its scalar character is literally $\alpha$ in the
+  setup of Theorem~\ref{thm:fp_sections}. Conversely a lift supplies
+  the square identity and the compact values. Each positive block
+  admits a coordinate unit vector and hence a reflection to test.
+\end{proof}

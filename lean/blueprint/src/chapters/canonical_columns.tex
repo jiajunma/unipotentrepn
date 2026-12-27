@@ -1,0 +1,155 @@
+\chapter{Canonical columns and the comparison in Counting 6.14}
+\label{chap:canonical_columns}
+
+The comparison of transition matrices in
+Definition~\ref{def:cross_klv} can be deduced from the operations
+on normalized standard vectors. We use the convention $q=v^2$
+and $\overline v=v^{-1}$. For the character convention at a regular
+infinitesimal character see
+\href{https://arxiv.org/pdf/1212.2192}{Adams, van Leeuwen,
+Trapa and Vogan, Theorem 18.10(4)}.
+For the general notion of a canonical basis see
+\href{https://arxiv.org/abs/1403.4013}{Marberg, Section 2}.
+The algebra below applies to any finite bar table. The
+interpretation of an individual table as the character calculation
+for a particular real group is a separate input.
+
+\begin{lemma}[Uniqueness]
+  \label{lem:klv_unique}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Ring, BMSZ.Counting.CrossAction.Canonical.Negative, BMSZ.Counting.CrossAction.Canonical.Negative.zero, BMSZ.Counting.CrossAction.Canonical.Negative.sub, BMSZ.Counting.CrossAction.Canonical.Negative.rigid, BMSZ.Counting.CrossAction.Canonical.Table, BMSZ.Counting.CrossAction.Canonical.Table.bar, BMSZ.Counting.CrossAction.Canonical.Table.bar_sub, BMSZ.Counting.CrossAction.Canonical.Table.top, BMSZ.Counting.CrossAction.Canonical.Table.vanishes, BMSZ.Counting.CrossAction.Canonical.Table.Lift, BMSZ.Counting.CrossAction.Canonical.Table.unique}
+  \leanok
+  Put $R=\mathbb Z[v,v^{-1}]$ and $R_-=v^{-1}\mathbb Z[v^{-1}]$.
+  Take a finite set $A$ with length $\ell$ and an antilinear
+  operator $D$ on $R^A$. Assume $De_i-e_i$ is supported in lengths
+  strictly less than $\ell(i)$. There is at most one vector $c_i$
+  such that
+  \[
+               Dc_i=c_i,\qquad c_i-e_i\in (R_-)^A .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the difference of two solutions. If it is nonzero, select
+  a nonzero coefficient $p$ of maximal length. Triangularity
+  gives $p=\overline p$. This is impossible for a nonzero
+  Laurent polynomial supported on strictly negative exponents.
+\end{proof}
+
+\begin{proposition}[Descending algorithm]
+  \label{prop:klv_solve}
+  \lean{BMSZ.Counting.CrossAction.Canonical.negativePart, BMSZ.Counting.CrossAction.Canonical.neg_coeff, BMSZ.Counting.CrossAction.Canonical.neg_part, BMSZ.Counting.CrossAction.Canonical.reconstruct, BMSZ.Counting.CrossAction.Canonical.Table.defect, BMSZ.Counting.CrossAction.Canonical.Table.correction, BMSZ.Counting.CrossAction.Canonical.Table.Above, BMSZ.Counting.CrossAction.Canonical.Table.skew, BMSZ.Counting.CrossAction.Canonical.Table.add, BMSZ.Counting.CrossAction.Canonical.Table.correction_negative, BMSZ.Counting.CrossAction.Canonical.Table.step}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Table.solve, BMSZ.Counting.CrossAction.Canonical.Table.fixed, BMSZ.Counting.CrossAction.Canonical.Table.remainder, BMSZ.Counting.CrossAction.Canonical.Table.seed, BMSZ.Counting.CrossAction.Canonical.Table.column, BMSZ.Counting.CrossAction.Canonical.Table.lifts, BMSZ.Counting.CrossAction.Canonical.Table.exists_unique}
+  \leanok
+  \uses{lem:klv_unique}
+  Assume $D^2=1$. Start with $x=e_i$. At each length $n$,
+  from the largest length down to zero, form $d=Dx-x$. For every
+  $j$ of length $n$ add the strictly negative part of $d_j$
+  to $x_j$. Use the same $d$ for all positions of that length.
+  The result is $c_i$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At the start of the step the defect vanishes above $n$.
+  Since $Dd=-d$, its coefficient $p$ in length $n$ satisfies
+  $\overline p=-p$. The constant coefficient is zero, and the
+  coefficients at opposite exponents are negatives of each other.
+  Hence $p=p_- -\overline{p_-}$. Adding $p_-$ kills the defect
+  in this position. Other changes at the same length do not
+  affect it. Higher lengths are unchanged. Induct downwards to
+  obtain zero defect everywhere. Each correction uses only
+  strictly negative exponents, so the initial congruence persists.
+  Apply Lemma~\ref{lem:klv_unique}.
+\end{proof}
+
+\begin{lemma}[Products and embeddings]
+  \label{lem:klv_product}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Negative.add, BMSZ.Counting.CrossAction.Canonical.Negative.mul, BMSZ.Counting.CrossAction.Canonical.pair, BMSZ.Counting.CrossAction.Canonical.Table.tensor, BMSZ.Counting.CrossAction.Canonical.Table.bar_pair, BMSZ.Counting.CrossAction.Canonical.Table.lift_pair}
+  \lean{BMSZ.Counting.CrossAction.Canonical.place, BMSZ.Counting.CrossAction.Canonical.placed, BMSZ.Counting.CrossAction.Canonical.off, BMSZ.Counting.CrossAction.Canonical.place_ext, BMSZ.Counting.CrossAction.Canonical.place_add, BMSZ.Counting.CrossAction.Canonical.place_smul, BMSZ.Counting.CrossAction.Canonical.Table.Preserves, BMSZ.Counting.CrossAction.Canonical.Table.from_columns, BMSZ.Counting.CrossAction.Canonical.Table.Preserves.lift, BMSZ.Counting.CrossAction.Canonical.Table.Preserves.column}
+  \leanok
+  \uses{prop:klv_solve}
+  The canonical column on $A\times B$ at $(i,j)$ is
+  $c_i\otimes c_j$. If extension by zero along an injection
+  $m:A\times B\hookrightarrow C$ commutes with the bar operations,
+  it sends this column to $c_{m(i,j)}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the sum of the lengths. The product bar matrix is triangular
+  for this length and its action on a product vector factors by
+  summing separately in the two indices. A product of two strictly
+  negative Laurent polynomials is again strictly negative.
+  Expand the difference from the leading basis vector into its
+  two linear terms and the product of the two remainders.
+  Thus the product satisfies both conditions. The same conditions
+  persist under extension by zero, including on indices outside
+  the image. Uniqueness proves both assertions.
+\end{proof}
+
+\begin{proposition}[Local tests for the bar operation]
+  \label{prop:klv_moves}
+  \lean{BMSZ.Counting.CrossAction.Canonical.act, BMSZ.Counting.CrossAction.Canonical.place_act, BMSZ.Counting.CrossAction.Canonical.place_seed, BMSZ.Counting.CrossAction.Canonical.Table.bar_seed, BMSZ.Counting.CrossAction.Canonical.Table.bar_smul, BMSZ.Counting.CrossAction.Canonical.Table.bar_zero, BMSZ.Counting.CrossAction.Canonical.Table.preserves_of_seeds}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Reached, BMSZ.Counting.CrossAction.Canonical.Moves, BMSZ.Counting.CrossAction.Canonical.Moves.on_reached, BMSZ.Counting.CrossAction.Canonical.Moves.preserves}
+  \leanok
+  \uses{lem:klv_product}
+  On source and target choose corresponding operations commuting
+  with their respective bars, for example the normalized Hecke
+  operators $v^{-1}(T_s+1)$. Require that the two standard
+  columns of each move agree after extension by zero. Check the
+  same equality for the bar operation only on a set of initial
+  parameters. Suppose these initial vectors generate every
+  standard vector by sums, scalar multiplication, the moves
+  and cancellation of nonzero Laurent factors. Then extension by
+  zero commutes with the bar operations on all vectors.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $E$ for extension by zero and $D,D'$ for the two
+  bars. The column test on an operation gives $EH=H'E$ by
+  expanding a vector in the standard basis. For a vector $x$
+  satisfying $EDx=D'Ex$,
+  \[
+             EDHx=H'EDx=H'D'Ex=D'EHx .
+  \]
+  The equality is additive and both sides act on a scalar by
+  inversion of $v$. A nonzero factor remains nonzero under
+  inversion and cancels coordinate by coordinate in the integral
+  domain $R$. Induction over the generation rules now gives the
+  assertion on every standard vector. Expand once more.
+\end{proof}
+
+\begin{theorem}[The comparison and its specialization]
+  \label{thm:klv_transfer}
+  \lean{BMSZ.Counting.CrossAction.Canonical.signed, BMSZ.Counting.CrossAction.Canonical.signed_term, BMSZ.Counting.CrossAction.Canonical.signed_sum, BMSZ.Counting.CrossAction.Canonical.Realizes, BMSZ.Counting.CrossAction.Canonical.basal_column, BMSZ.Counting.CrossAction.Canonical.Specializes, BMSZ.Counting.CrossAction.Canonical.Test, BMSZ.Counting.CrossAction.Canonical.Test.standard, BMSZ.Counting.CrossAction.Canonical.Test.klv, BMSZ.Counting.CrossAction.Canonical.Test.prop_6_14}
+  \lean{BMSZ.Counting.CrossAction.Canonical.wall, BMSZ.Counting.CrossAction.Canonical.standard, BMSZ.Counting.CrossAction.Canonical.prop_6_16, BMSZ.Counting.CrossAction.Canonical.label}
+  \leanok
+  \uses{prop:klv_moves,prop:cross_klv,prop:packet_wall}
+  Suppose the three individual standard and basal bases satisfy
+  the normalized character formula and the tests in
+  Proposition~\ref{prop:klv_moves}. Assume the generator actions
+  on the two standard bases are given by the same specialization
+  and affine change of the corresponding Hecke operators.
+  Then the linear map (6.26) intertwines the group actions
+  and carries each product of basal elements to the matched
+  basal element. With the evaluation hypotheses of Proposition
+  6.16 it induces the unique map on the wall, injective on
+  vectors and on the surviving irreducible labels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the signed character formula, if the length difference is
+  $d$, the normalized coefficient $v^{-d}P(v^2)$ specializes
+  at $v=-1$ to $(-1)^dP(1)$. This follows term by term for any
+  finitely supported integral polynomial. Evaluation is a ring
+  homomorphism. Thus Lemma~\ref{lem:klv_product} identifies all
+  basal transition coefficients, including the zeros outside
+  the matched set. The affine change of each operation adds only
+  a multiple of the identity and multiplies the operation by
+  a common scalar. The generator columns therefore also match.
+  Apply Proposition~\ref{prop:cross_klv} and the evaluation
+  square of Proposition~\ref{prop:packet_wall}.
+\end{proof}
+
+The local tests include the support of every standard move,
+the chosen initial vectors and their generation property.
+No assertion about their validity for a specific real block
+follows from uniqueness of the canonical basis alone.

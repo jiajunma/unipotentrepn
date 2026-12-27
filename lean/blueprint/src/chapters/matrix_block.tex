@@ -1,0 +1,93 @@
+\chapter{The integral comparison needed for counting}
+\label{chap:matrix_block}
+
+The full continuation decomposition of Counting, Theorem~4.5,
+specifies an action of $W_\Lambda$. The packet calculation only
+uses its restriction to $W(\Lambda)$. This distinction removes
+the extra involution of Theorem~\ref{thm:matrix_steps_parity}
+from the tests needed for counting.
+
+\begin{lemma}[Exact action on each line]
+  \label{lem:matrix_block_action}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.line_action, BMSZ.Counting.Cartans.OrbitTable.exact_action, BMSZ.Counting.Cartans.OrbitTable.exact_basis}
+  \leanok
+  \uses{lem:matrix_continuation_scalar,lem:matrix_standard_cosets}
+  For a matrix orbit $c$, write $x$ for a coset of its
+  stabilizer and choose a representative $\dot x$.
+  Write $d(g,x)=\eta_c(\dot{(gx)}^{-1}g\dot x)$. In the
+  standard direct sum of induced modules, the coset
+  basis has action $g b_x=d(g,x)b_{gx}$. A module isomorphism
+  on restriction to the integral group transfers this formula
+  for integral elements.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Factor $g\dot x=\dot{(gx)}k$. In the coinvariant model,
+  replace the vector at $(\dot{(gx)}k)^{-1}$ by $\eta_c(k)$
+  times the vector at $\dot{(gx)}^{-1}$. The direct sum
+  inclusions commute with these actions.
+\end{proof}
+
+\begin{proposition}[A criterion on integral operators]
+  \label{prop:matrix_block_test}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.previous, BMSZ.Counting.Cartans.OrbitTable.IntegralStep, BMSZ.Counting.Cartans.OrbitTable.previous_mem, BMSZ.Counting.Cartans.OrbitTable.previous_le, BMSZ.Counting.Cartans.OrbitTable.previous_stable, BMSZ.Counting.Cartans.OrbitTable.integral_one, BMSZ.Counting.Cartans.OrbitTable.integral_mul, BMSZ.Counting.Cartans.OrbitTable.integral_generated}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.previous_zero, BMSZ.Counting.Cartans.OrbitTable.integral_diagonal, BMSZ.Counting.Cartans.OrbitTable.integral_character, BMSZ.Counting.Cartans.OrbitTable.standard_iff_integral_steps}
+  \lean{BMSZ.Theory.Packet.reflections, BMSZ.Theory.Packet.reflections_generate, BMSZ.Theory.Packet.standard_iff_reflections, BMSZ.Theory.Packet.reduce_on_reflections}
+  \leanok
+  \uses{lem:matrix_block_action,prop:matrix_steps_integral,lem:matrix_standard_module}
+  Let $\rho$ be the whole packet module, or any isomorphic
+  representation of the integral Weyl group. Fix any levels
+  $r$ on the full cross orbits. Its standard character
+  identity is equivalent to existence of a basis indexed by
+  the matrix parameters with
+  \[
+     \rho(s)b_x-d(s,x)b_{sx}
+       \in V_{<r(x)}=\operatorname{span}_{\mathbb C}
+                     \{b_y\mid r(y)<r(x)\}
+  \]
+  for every integral root reflection $s$. These conditions and
+  the first five packet hypotheses imply the packet count.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The standard character identity gives the restricted module
+  isomorphism, so the preceding lemma gives a basis with zero
+  errors. Conversely, any operator satisfying the displayed
+  congruences preserves every lower span. Multiply two
+  congruences and apply $d(gh,x)=d(g,hx)d(h,x)$. Since the
+  group is finite, products of the generating reflections
+  cover it. A diagonal coordinate vanishes on the lower
+  span, so each diagonal entry is zero at a moved coset and
+  equals the stabilizer character at a fixed coset. Summing
+  gives the required trace.
+\end{proof}
+
+\begin{theorem}[One regular block of the adjoint coset suffices]
+  \label{thm:matrix_block_regular}
+  \lean{BMSZ.Counting.RealTorus.Coherent.System.evaluationIso, BMSZ.Counting.RealTorus.Coherent.System.atBlock, BMSZ.Counting.RealTorus.Coherent.System.atBlock_value, BMSZ.Counting.RealTorus.Coherent.System.evaluationEquiv}
+  \lean{BMSZ.Theory.Packet.RootComparison, BMSZ.Theory.Packet.standard_iff_root_comparison, BMSZ.Theory.Packet.standard_iff_regular_comparison, BMSZ.Theory.Packet.reduce_on_root_block}
+  \leanok
+  \uses{prop:matrix_block_test,prop:matrix_adjoint_restriction}
+  Identify the whole packet module with continuation on the
+  adjoint coset $a+Q_{\mathfrak g}$. At one regular parameter
+  $\nu$ in its lattice coordinates let evaluation be bijective.
+  It suffices to use the previous test in the single block
+  $K_\nu$, replacing $\rho(s)v$ by
+  \[
+    (\operatorname{ev}_\nu^{-1}v)(A_{s^{-1}}\nu).
+  \]
+  A basis satisfying the resulting comparisons exists if and
+  only if the standard character identity holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Conjugate continuation by evaluation. Equation~(3.1) gives
+  the displayed operator. Apply Proposition~\ref{prop:matrix_block_test}.
+  With the regular evaluation theorem on the adjoint coset,
+  a regular point exists by the coroot calculation in
+  Proposition~\ref{prop:matrix_adjoint_restriction}.
+\end{proof}
+
+The existence assertion concerns a choice of basis. Checking
+these comparisons on a prescribed basis of actual standard
+modules is a separate representation-theoretic issue.

@@ -1,0 +1,89 @@
+\chapter{Comparing imaginary directions on the matrix Cartans}
+\label{chap:matrix_chamber}
+
+\begin{lemma}[Compact planes in a transported chamber]
+  \label{lem:matrix_chamber_compact}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.earlier, BMSZ.Counting.CartanB.Langlands.Chamber.position, BMSZ.Counting.CartanB.Langlands.Chamber.position_lt, BMSZ.Counting.CartanB.Langlands.Chamber.orderPerm, BMSZ.Counting.CartanB.Langlands.Chamber.order_iff, BMSZ.Counting.CartanB.Langlands.Chamber.reorder}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.slot, BMSZ.Counting.CartanB.Langlands.Chamber.sourceRank, BMSZ.Counting.CartanB.Langlands.Chamber.source_inj, BMSZ.Counting.CartanB.Langlands.Chamber.ranked, BMSZ.Counting.CartanB.Langlands.Chamber.sign, BMSZ.Counting.CartanB.Langlands.Chamber.sign_sq, BMSZ.Counting.CartanB.Langlands.Chamber.sign_mul, BMSZ.Counting.CartanB.Langlands.Chamber.sign_image, BMSZ.Counting.CartanB.Langlands.Chamber.comparePair, BMSZ.Counting.CartanB.Langlands.Chamber.comparePair_eq, BMSZ.Counting.CartanB.Langlands.Chamber.longProduct, BMSZ.Counting.CartanB.Langlands.Chamber.long_eq, BMSZ.Counting.CartanB.Langlands.Chamber.compactMove, BMSZ.Counting.CartanB.Langlands.Chamber.slot_move, BMSZ.Counting.CartanB.Langlands.Chamber.ranked_move, BMSZ.Counting.CartanB.Langlands.Chamber.long_move}
+  \leanok
+  \uses{prop:matrix_imaginary,thm:imaginary}
+  Let $q$ be a signed identification and $o$ an order on its
+  source axes. For each pair of compact axes $i<j$, multiply
+  the directions of $e_i+e_j$ and $e_i-e_j$ in the chamber
+  transported by $q$. Their product is $+1$ if the preimage
+  of $i$ precedes that of $j$, and $-1$ otherwise. The
+  product over all these roots is the sign of the ordering
+  permutation of the compact axes, including comparisons
+  between axes of opposite signatures.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Rank an axis by the number of earlier compact axes in the
+  source order. These ranks are strictly increasing with the
+  source position, so they form a permutation. The earlier
+  letter contributes the same sign to both roots if it is
+  $i$ and opposite signs if it is $j$. Apply the inversion
+  formula for the sign of the ranking permutation. Reordering
+  the axes on the left composes this permutation with the
+  inverse permutation on the compact planes.
+\end{proof}
+
+\begin{proposition}[Product over all positive imaginary roots]
+  \label{prop:matrix_chamber_product}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.axisProduct, BMSZ.Counting.CartanB.Langlands.Chamber.axis_move, BMSZ.Counting.CartanB.Langlands.Chamber.pairProduct, BMSZ.Counting.CartanB.Langlands.Chamber.pair_move, BMSZ.Counting.CartanB.Langlands.Chamber.orientation, BMSZ.Counting.CartanB.Langlands.Chamber.orientation_sq, BMSZ.Counting.CartanB.Langlands.Chamber.orientation_move}
+  \leanok
+  \uses{lem:matrix_chamber_compact}
+  Denote by $P_o(q)$ the preceding product times the
+  direction of the sum root on each complex pair and,
+  when axial roots are present, the direction on each
+  compact axis. For a returning real Weyl element $h$,
+  \[
+      P_o(q)^2=1,\qquad
+      P_o(hq)=\operatorname{sgn}_{\mathrm{im}}(h)P_o(q).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  A complex pair changes its sum direction by its common
+  sign. A single axial root or a doubled axial root changes
+  direction by the sign of the corresponding plane. Reindex
+  the products and multiply by the conversion formula of
+  Lemma~\ref{lem:matrix_chamber_compact}.
+\end{proof}
+
+\begin{theorem}[Comparison on arbitrary representatives]
+  \label{thm:matrix_chamber_lifts}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.ChamberModel, BMSZ.Counting.Cartans.OrbitTable.Chambers}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.ChamberModel.chart, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.product, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.product_sq, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.returns, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.compare, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.compare_lift, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.compare_mul}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.ChamberModel.odd, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.symplectic, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.orthogonal, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.quat, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.liftC, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.liftC_map, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.liftC_sign, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.liftD, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.liftD_map, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.liftD_sign}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.ChamberModel.oddRows, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.realRows, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.evenRows, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.quaternionicC, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.quaternionicD, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.givenB, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.givenD, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.givenSp, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.givenQ}
+  \lean{BMSZ.Theory.Packet.chambers}
+  \leanok
+  \uses{prop:matrix_chamber_product,def:matrix_packet}
+  For each matrix row take its base chart $q$, its chamber
+  order $o$, and the signed right action $\iota$. Put
+  \[
+       p(u)=P_o(q\iota(u^{-1})),\qquad
+       c(w,u)=p(wu)p(u).
+  \]
+  For every stabilizer element $k$, with imaginary character
+  $\eta$, one has $p(uk)=\eta(k)p(u)$. Consequently $c(w,u)$
+  depends only on the coset of $u$ and satisfies
+  $c(gh,u)=c(g,hu)c(h,u)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the returning normalizer element $h(k)$ of each
+  matrix row. In $B,C,M$ use its action on the weight axes.
+  In $D$ unmerge the two compact blocks and take the proper
+  orthogonal lift. In $C^*,D^*$ change the difference-root
+  convention to the sum-root convention on each complex
+  pair, using the signed chart of the marked subgroup.
+  These constructions give
+  $h(k)q=q\iota(k)$ and
+  $\operatorname{sgn}_{\mathrm{im}}(h(k))=\eta(k)$.
+  Apply Proposition~\ref{prop:matrix_chamber_product} to
+  $h(k^{-1})$. The two equal factors $\eta(k)$ cancel in the
+  comparison of representatives. The common intermediate
+  direction product cancels in the product formula.
+\end{proof}

@@ -1,0 +1,184 @@
+\chapter{Normalized induction on the classes of (2.2)}
+\label{chap:mixed_classes}
+
+We work with the real groups of Chapter~\ref{chap:mixed_parameters}.
+The letters $I_+$ and $I_-$ still denote the two maximal ideals, with
+$K=I_+\cap I_-$. Here we distinguish a label in the catalog from the
+class of an action modulo continuous equivariant isomorphism. This
+distinction matters for the two inducing factors as well as the target.
+
+\section{The chart and the action}
+
+\begin{lemma}[The condition on an arbitrary action]
+  \label{lem:mc_intrinsic}
+  \lean{BMSZ.Theory.MixedParameter.core, BMSZ.Theory.MixedParameter.pull, BMSZ.Theory.MixedParameter.intrinsic, BMSZ.Theory.MixedParameter.stable_eq, BMSZ.Theory.MixedParameter.pull_eq, BMSZ.Theory.MixedParameter.special_eq}
+  \leanok
+  \uses{lem:mx_key,lem:mx_positions,prop:mx_opposite,def:paper_row}
+  On the real group of signature $z$ and type $s$, take the simple
+  Casselman--Wallach actions satisfying the genuine condition and
+  admitting a compatible differentiated action killed by $K$.
+  This is the predicate of (2.2) in every selected chart. It is
+  independent of the sign chosen above the invariant character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The pullback of the group action uses the coordinates of the real
+  form. These agree with the chart coordinates. A change of sign
+  interchanges the factors of $K$. The curves for the differential
+  are fixed. Substitution in the operator condition proves the claim.
+\end{proof}
+
+\begin{lemma}[Choosing a sign for each real form and orbit]
+  \label{lem:mc_orientation}
+  \lean{BMSZ.Theory.MixedParameter.test, BMSZ.Theory.MixedParameter.Fibre, BMSZ.Theory.MixedParameter.action_eq, BMSZ.Theory.MixedParameter.test_iff, BMSZ.Theory.MixedParameter.fibre, BMSZ.Theory.MixedParameter.fibre_val}
+  \lean{BMSZ.Theory.MixedParameter.Oriented, BMSZ.Theory.MixedParameter.Oriented.selector, BMSZ.Theory.MixedParameter.Oriented.ordinary_sign, BMSZ.Theory.MixedParameter.Oriented.evaluated, BMSZ.Theory.MixedParameter.Oriented.second, BMSZ.Theory.MixedParameter.Oriented.empty}
+  \leanok
+  \uses{lem:mc_intrinsic,lem:mx_evaluation,prop:mx_cut}
+  For each positive very even quaternionic parameter suppose that
+  one of the two signs has the registered evaluation for branch
+  $\mathrm{II}$ on the actual irreducible representatives with that
+  annihilator. Then one can choose signs on the entire atlas so that
+  the opposite packet at every such parameter is empty. No choice
+  of signs at other parameters enters the local hypothesis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A representative belongs to the chart precisely when it is valid,
+  simple and genuine and its differential has the chart ideal as
+  annihilator. For the reverse implication uniqueness of a compatible
+  differential follows from separation by continuous functionals.
+  Thus the equivalence with the local labels is the identity on the
+  underlying representative. Select the other sign at each exceptional
+  parameter and the default sign elsewhere. Transport the evaluation
+  along this equivalence and apply the relevance test for branch
+  $\mathrm{II}$.
+\end{proof}
+
+\begin{proposition}[Comparison with the quotient before induction]
+  \label{prop:mc_quotient}
+  \lean{BMSZ.Theory.MixedParameter.contained, BMSZ.Theory.MixedParameter.killed, BMSZ.Theory.MixedParameter.indices, BMSZ.Theory.MixedParameter.representatives, BMSZ.Theory.MixedParameter.equivalence, BMSZ.Theory.MixedParameter.compare}
+  \lean{BMSZ.Theory.MixedParameter.OnGroup, BMSZ.Theory.MixedParameter.in_chart, BMSZ.Theory.MixedParameter.on_group, BMSZ.Theory.MixedParameter.of_local, BMSZ.Theory.MixedParameter.exterior}
+  \leanok
+  \uses{lem:mc_orientation,prop:mx_cut,lem:paper_quotient,lem:mx_evaluation}
+  Assume the smooth category data and the second-chart identification.
+  The packet of the selected chart maps bijectively to the classes
+  defined by the predicate of Lemma~\ref{lem:mc_intrinsic}. The map
+  sends each label to the class of its own action. For an excluded
+  signature the counting data of Lemma~\ref{lem:mx_evaluation} imply
+  emptiness of this quotient.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For an irreducible genuine representative, annihilation by $K$
+  determines the chart ideal by the two cases in the proof of
+  Proposition~\ref{prop:mx_cut}. Conversely $K$ is contained in the
+  chart ideal. This identifies the two sets of representatives.
+  Apply Lemma~\ref{lem:paper_quotient}, and in the exterior case
+  transport emptiness along the resulting equivalence.
+
+  The bounded annihilator hypothesis used later may be stated once
+  on the real group. The two formulations are equivalent by equality
+  of the group actions, uniqueness of the differential and equality
+  of the two stabilizer assignments. Thus the selected sign imposes
+  no additional bounded theorem.
+\end{proof}
+
+\section{The actual map}
+
+Throughout this section assume the smooth and parabolic hypotheses of
+Theorem~\ref{thm:mx_induction}, including the comparison of characters.
+Write $U_{\mathrm b}$ and $U_{\mathrm g}$ for the sets of linear and
+residual representatives.
+
+\begin{proposition}[The ambient label already gives the class]
+  \label{prop:mc_output}
+  \lean{BMSZ.Theory.MixedParameter.Sections.identified, BMSZ.Theory.MixedParameter.Sections.member, BMSZ.Theory.MixedParameter.Sections.output, BMSZ.Theory.MixedParameter.Sections.bijective}
+  \lean{BMSZ.Theory.MixedParameter.Sections.induced, BMSZ.Theory.MixedParameter.Sections.induced_apply, BMSZ.Theory.MixedParameter.Sections.actual}
+  \leanok
+  \uses{prop:mc_quotient,thm:mx_induction,lem:gt_index}
+  For each $x\in U_{\mathrm b}\times U_{\mathrm g}$, the label
+  assigned to its normalized section representation belongs to the
+  packet. The function assigning this very label is bijective and
+  the corresponding class map is bijective as well. The resulting
+  quotient has the construction count and all its members are
+  unitarizable.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:mx_induction} supplies a packet representative
+  and an isomorphism to the ambient action of the sections. This
+  action is therefore simple. The catalog separates isomorphism
+  classes of simple objects, so the ambient and packet labels agree.
+  This proves the bijection on labels. Compose it with
+  Proposition~\ref{prop:mc_quotient} and use
+  Lemma~\ref{lem:mc_intrinsic} for the count and invariant forms.
+\end{proof}
+
+\begin{lemma}[The residual packet on the original atlas]
+  \label{lem:mc_residual}
+  \lean{BMSZ.Theory.MixedParameter.Smaller, BMSZ.Theory.MixedParameter.Paints, BMSZ.Theory.MixedParameter.reducedParameter, BMSZ.Theory.MixedParameter.full_transfer, BMSZ.Theory.MixedParameter.Sections.smaller_full, BMSZ.Theory.MixedParameter.Sections.smaller, BMSZ.Theory.MixedParameter.Sections.smaller_val, BMSZ.Theory.MixedParameter.Sections.smaller_cycle}
+  \leanok
+  \uses{prop:mx_preservation,thm:mx_induction,thm:gt_construction}
+  The character comparison already supplies the counting problem
+  for the good part at the reduced signature. The original lift is
+  a bijection onto $U_{\mathrm g}$, with the original cycle formula.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature inequalities give a valid good parameter. Take the
+  residual term of the comparison. By
+  Proposition~\ref{prop:mx_preservation} the two residual packets are
+  equivalent on the same labels. In the single-sheet case compose
+  this equivalence with the identification for the connected count.
+  In the two-sheet case compose with the identification of the full
+  packet, leaving restriction unchanged. Apply the good construction
+  theorem to this counting problem on the original atlas.
+\end{proof}
+
+\begin{theorem}[JAMS Theorem 2.3 on both inducing packets]
+  \label{thm:mc_levi}
+  \lean{BMSZ.Theory.MixedParameter.Sections.product, BMSZ.Theory.MixedParameter.Sections.product_apply, BMSZ.Theory.MixedParameter.Levi.classes, BMSZ.Theory.MixedParameter.Levi.classes_apply, BMSZ.Theory.MixedParameter.Levi.theorem_2_3}
+  \leanok
+  \uses{prop:mc_output,lem:mc_residual,lem:paper_quotient,prop:par_sections}
+  Suppose the linear model is the registered real or quaternionic
+  segment family. There is a bijection from the product of the two
+  sets of isomorphism classes in (2.2) for the inducing factors to
+  the corresponding set for the target. On each pair of chosen
+  representatives it is the class of the normalized section action.
+  The genuine linear twist of (2.6) occurs in the metaplectic row.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The good packet is identified with the quotient on the residual
+  real group. For the linear family take the class equivalence for
+  its actual segment representatives. Compose the inverses of these
+  two equivalences with Proposition~\ref{prop:mc_output}. On each
+  representative the two inverse compositions cancel. The section
+  realization gives the asserted normalized model, including the
+  twist in the metaplectic case.
+\end{proof}
+
+\begin{theorem}[The formula on paintings]
+  \label{thm:mc_paints}
+  \lean{BMSZ.Theory.MixedParameter.Sections.label, BMSZ.Theory.MixedParameter.Sections.normalized, BMSZ.Theory.MixedParameter.Sections.paints, BMSZ.Theory.MixedParameter.Sections.paints_apply, BMSZ.Theory.MixedParameter.Sections.label_injective}
+  \lean{BMSZ.Theory.MixedParameter.originalModel, BMSZ.Theory.MixedParameter.originalCategory, BMSZ.Theory.MixedParameter.same_lift, BMSZ.Theory.MixedParameter.Sections.smallerKey, BMSZ.Theory.MixedParameter.Sections.pair, BMSZ.Theory.MixedParameter.Sections.pair_val, BMSZ.Theory.MixedParameter.Sections.pair_cycle, BMSZ.Theory.MixedParameter.Sections.realized}
+  \leanok
+  \uses{lem:mc_residual,prop:mc_output,thm:gp_realized}
+  For an allowed inducing signature, take a bad-part painting and
+  a good label at the reduced signature. Apply the linear parameter
+  map to the first and the original iterated oscillator construction
+  to the second. The label of the normalized induction of this pair
+  is injective in the two inputs. Its class gives a bijection onto
+  the classes of (2.2), and the action is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the product of the linear parameter bijection and the lift of
+  Lemma~\ref{lem:mc_residual}, then apply
+  Proposition~\ref{prop:mc_output}. By construction the resulting
+  class is represented by the normalized sections at this pair.
+  Equal output labels have equal classes, so injectivity on classes
+  implies injectivity on labels. In the real-form model the residual
+  lift is definitionally the original oscillator construction, and its
+  cycle is the prediction of Theorem~\ref{thm:gp_realized}.
+\end{proof}
