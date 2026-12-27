@@ -1,0 +1,109 @@
+\chapter{The matrix classes in the compact estimate}
+\label{chap:unitary_graded}
+
+\begin{lemma}[Graded multiplicity spaces]
+  \label{lem:ug_head}
+  \lean{BMSZ.TypeA.Induction.Graded.purePart, BMSZ.TypeA.Induction.Graded.Part, BMSZ.TypeA.Induction.Graded.exists_part, BMSZ.TypeA.Induction.Graded.Reverses.ker, BMSZ.TypeA.Induction.Graded.Reverses.lower, BMSZ.TypeA.Induction.Graded.Part.grade, BMSZ.TypeA.Induction.Graded.assemble, BMSZ.TypeA.Induction.Graded.Part.split, BMSZ.TypeA.Induction.Graded.Part.separate, BMSZ.TypeA.Induction.Graded.Part.dim, BMSZ.TypeA.Induction.Graded.multiplicities}
+  \leanok
+  \uses{lem:uk_read}
+  For each $i$ choose Jordan heads of length $i+1$ separately
+  in each grade. Their dimensions are the two entries of $F_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $K_i=\ker T^{i+1}$ and $L_i=K_i\cap(\ker T^i+\operatorname{im}T)$.
+  Both are invariant under the two projectors. In $K_i\cap V_b$
+  choose a complement $H_{i,b}$ to $L_i\cap V_b$. The two
+  complements together give a Jordan head, as one sees by
+  projecting a relation to each grade. With the notation of
+  Lemma~\ref{lem:uk_read},
+  \[
+       Z_{i,b}=Z_{i+1,-b}\oplus T^i H_{i,b}.
+  \]
+  Indeed the inverse image of $Z_{i+1,-b}$ in $K_i\cap V_b$ is
+  $L_i\cap V_b$. Since $\ker T^i\subset L_i$, the second summand
+  has dimension $\dim H_{i,b}$. Subtract the two successive
+  rank drops to obtain the formula for $F_i$.
+\end{proof}
+
+\begin{theorem}[Graded conjugacy]
+  \label{thm:ug_conjugacy}
+  \lean{BMSZ.TypeA.Induction.Graded.join, BMSZ.TypeA.Induction.Graded.join_grade, BMSZ.TypeA.Induction.Graded.matchPair, BMSZ.TypeA.Induction.Graded.matchPair_grade, BMSZ.TypeA.Induction.Graded.Related, BMSZ.TypeA.Induction.Graded.Related.ranks_eq, BMSZ.TypeA.Induction.Graded.extend, BMSZ.TypeA.Induction.Graded.Label.related, BMSZ.TypeA.Induction.Graded.classified}
+  \leanok
+  \uses{lem:ug_head}
+  Two odd nilpotent operators with the same shape are intertwined
+  by a grade-preserving isomorphism exactly when their signed
+  diagrams agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An isomorphism preserves the two projected ranks at every
+  power. Conversely match the two head spaces separately at each
+  length by their dimensions. Extend the resulting isomorphism
+  along the Jordan strings. The simultaneous equalizer of the
+  two projection identities contains all heads. It is stable
+  under the operator because the latter exchanges the grades.
+  Thus the identities hold everywhere.
+\end{proof}
+
+\begin{proposition}[Realization and enumeration]
+  \label{prop:ug_realize}
+  \lean{BMSZ.TypeA.Induction.Graded.product, BMSZ.TypeA.Induction.Graded.signature_product, BMSZ.TypeA.Induction.Graded.Sides.pull, BMSZ.TypeA.Induction.Graded.Sides.pull_signature, BMSZ.TypeA.Induction.Graded.coordinate, BMSZ.TypeA.Induction.Graded.standard, BMSZ.TypeA.Induction.Graded.standard_signature, BMSZ.TypeA.Induction.Graded.exists_sides, BMSZ.TypeA.Induction.Graded.chain, BMSZ.TypeA.Induction.Graded.chain_odd, BMSZ.TypeA.Induction.Graded.chain_slot, BMSZ.TypeA.Induction.Graded.grading, BMSZ.TypeA.Induction.Graded.grading_odd, BMSZ.TypeA.Induction.Graded.grading_head, BMSZ.TypeA.Induction.Graded.detect_head, BMSZ.TypeA.Induction.Graded.injective_head, BMSZ.TypeA.Induction.Graded.string_head, BMSZ.TypeA.Induction.Graded.string_part, BMSZ.TypeA.Induction.Graded.read_slot, BMSZ.TypeA.Induction.Graded.realize, BMSZ.TypeA.Induction.Graded.Related.transfer, BMSZ.TypeA.Induction.Graded.zero, BMSZ.TypeA.Induction.Graded.same_space, BMSZ.TypeA.Induction.Graded.fixed, BMSZ.TypeA.Induction.Graded.Related.refl, BMSZ.TypeA.Induction.Graded.Related.symm, BMSZ.TypeA.Induction.Graded.Related.trans, BMSZ.TypeA.Induction.Graded.Matrix, BMSZ.TypeA.Induction.Graded.conjugacy, BMSZ.TypeA.Induction.Graded.Orbits, BMSZ.TypeA.Induction.Graded.Matrix.orbit, BMSZ.TypeA.Induction.Graded.Matrix.exists_label, BMSZ.TypeA.Induction.Graded.Matrix.label, BMSZ.TypeA.Induction.Graded.Matrix.read, BMSZ.TypeA.Induction.Graded.Matrix.relation, BMSZ.TypeA.Induction.Graded.label, BMSZ.TypeA.Induction.Graded.label_bijective, BMSZ.TypeA.Induction.Graded.classify, BMSZ.TypeA.Induction.Graded.realClasses, BMSZ.TypeA.Induction.Graded.count}
+  \leanok
+  \uses{lem:um_strings, thm:ug_conjugacy, thm:uc_graph}
+  On a prescribed graded space every signed diagram of the
+  corresponding signature occurs. At fixed shape the quotient by
+  graded conjugacy and the real unitary orbit set are in bijection
+  by their labels. In good parity their cardinality is the
+  unitary count.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For a length $i+1$ block choose the grading of the generating
+  slot with dimensions $F_i$. Alternate these grades down the
+  string. The primitive form at that slot is regular, so it maps
+  injectively to the primitive quotient. The dimensions agree.
+  Hence Lemma~\ref{lem:ug_head} reads back the prescribed
+  multiplicities, including zero entries. Transfer the grading
+  and operator to the specified space. Take the quotient using
+  Theorem~\ref{thm:ug_conjugacy} and apply Theorem~\ref{thm:uc_graph}
+  to the same labels.
+\end{proof}
+
+\begin{theorem}[Fixed compact representatives]
+  \label{thm:ug_fixed}
+  \lean{BMSZ.TypeA.Induction.Graded.Hit, BMSZ.TypeA.Induction.Graded.rank_at_tail, BMSZ.TypeA.Induction.Graded.hit_of_tail, BMSZ.TypeA.Induction.Graded.hit_iff, BMSZ.TypeA.Induction.Graded.compact_iff, BMSZ.TypeA.Induction.Graded.incidence_iff, BMSZ.TypeA.Induction.Graded.corrected_iff}
+  \leanok
+  \uses{prop:ug_realize, prop:uk_descent}
+  Fix odd nilpotents $T$ on $V$ and $N$ on the original small
+  space $U$, of labels $F,E$. Suppose their shapes differ by
+  deleting the first column. For $W=U^*$ impose the grades of
+  Proposition~\ref{prop:uk_descent}. There exist $A,B$ with
+  $AB=T$ and $BA=N^t$ exactly when $E=\sigma\partial F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Factor $T$ through its image with reversed grading. This gives
+  label $\partial F$ there. The grading on $U^*$ gives $N^t$
+  label $\sigma E$. When the labels agree, the graded conjugacy
+  theorem supplies the change of the intermediate space. The
+  converse follows from the rank calculation.
+\end{proof}
+
+\begin{corollary}[Summing over actual classes]
+  \label{cor:ug_estimate}
+  \lean{BMSZ.Theory.UnitaryLift.Compact.space, BMSZ.Theory.UnitaryLift.Compact.Matrix, BMSZ.Theory.UnitaryLift.Compact.Classes, BMSZ.Theory.UnitaryLift.Compact.name, BMSZ.Theory.UnitaryLift.Compact.names, BMSZ.Theory.UnitaryLift.Compact.shape, BMSZ.Theory.UnitaryLift.Compact.signature, BMSZ.Theory.UnitaryLift.Compact.relates, BMSZ.Theory.UnitaryLift.Compact.relates_iff, BMSZ.Theory.UnitaryLift.Compact.unique, BMSZ.Theory.UnitaryLift.Compact.Estimate, BMSZ.Theory.UnitaryLift.Compact.Estimate.upper}
+  \leanok
+  \uses{thm:ug_fixed, prop:uk_bound}
+  The character estimate with a finite sum over small compact
+  conjugacy classes satisfying the two matrix equations implies
+  the labelled bound in Proposition~\ref{prop:uk_bound}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Replace the index set by its image under the reading map.
+  Injectivity preserves the sum. Every label in the image satisfies
+  the compact incidence condition by Theorem~\ref{thm:ug_fixed}.
+  In particular two solutions for a fixed $T$ always give the
+  same small conjugacy class.
+\end{proof}
