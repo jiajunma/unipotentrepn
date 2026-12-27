@@ -1,0 +1,246 @@
+\chapter{Induced characters and the full packet}
+\label{chap:induced_characters}
+
+Fix one of the six non-type-A groups in Table 2.1. Write $s$
+for its type, $z$ for its ordered signature, and $\lambda$ for
+the rows of the dual orbit. Write $\lambda_g$ for the good part
+and $\lambda_b'$ for one copy of the bad part. Put
+$n_b=|\lambda_b'|$ and $z_g=(p-n_b,q-n_b)$ when $z=(p,q)$.
+Equation (2.4) follows from the parity condition on dual orbits.
+We use (2.7) in the form $n_b\leq\min(p,q)$. For the balanced
+signatures this is automatic.
+
+\section{From coherent continuation to a single constituent}
+
+\begin{lemma}[Excluded signatures]
+  \label{lem:reduction_missing}
+  \lean{BMSZ.Theory.Sheet, BMSZ.Theory.Sheet.sub, BMSZ.Theory.Sheet.system, BMSZ.Theory.TwoOrbits, BMSZ.Theory.twoOrbits_iff, BMSZ.Theory.Whole, BMSZ.Theory.Full.empty, BMSZ.Theory.Whole.valid, BMSZ.Theory.Whole.empty, BMSZ.Theory.Whole.missing}
+  \leanok
+  \uses{thm:packet,def:clifford,lem:two_orientations}
+  Suppose the packet is identified with the connected packet or
+  is given by the index-two restriction data. For a nonempty
+  very even orbit in $D$, use the connected packet for just the
+  first orientation and the involution exchanging orientations.
+  If (2.7) fails, the full packet is empty and its computed count
+  is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Counting gives zero on the connected side. Every member of the
+  full packet has a constituent there on restriction. In the
+  two-orbit case every member has a constituent of the first
+  orientation by Lemma~\ref{lem:two_orientations}. Thus no member
+  exists. The empty set of induced labels gives the asserted
+  numerical value. The two-orbit case is exactly the change from
+  two formal twists for $\lambda$ to one for $\lambda_g$.
+  This excludes the rank-zero diagram.
+\end{proof}
+
+\begin{proposition}[The connected map from a support condition]
+  \label{prop:reduction_wall}
+  \lean{BMSZ.Theory.ReductionWall, BMSZ.Theory.ReductionWall.lands, BMSZ.Theory.ReductionWall.joint, BMSZ.Theory.ReductionWall.lower, BMSZ.Theory.ReductionWall.lower_class, BMSZ.Theory.ReductionWall.unique, BMSZ.Theory.ReductionWall.onPackets, BMSZ.Theory.ReductionWall.split, BMSZ.Theory.ReductionWall.diagram, BMSZ.Theory.ReductionWall.bijective, BMSZ.Theory.ReductionWall.Coordinates, BMSZ.Theory.ReductionWall.Coordinates.value}
+  \leanok
+  \uses{thm:sr_all}
+  Suppose (2.7) holds. On the connected side use the coherence
+  map of (6.26), the split Cartan parameter comparison of (9.5)
+  and the indicated packet embeddings into the ambient bases of
+  irreducible characters. Suppose each image of a product vector
+  belongs to the linear span of the prescribed target packet.
+  Then it is precisely one member of the target basis with
+  coefficient $1$. The resulting map $\ell$ from the product of
+  the linear and residual packets is bijective.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At the wall the product vector is already a single ambient
+  basis vector by the survival and injectivity argument in
+  coherent continuation. A basis vector belongs to the span of
+  a subset of a basis exactly when its index is in the subset.
+  This gives a unique target class. Taking coordinates yields
+  its delta function, including the value $1$.
+
+  Factor the map through the image of the split Cartan map.
+  On that image the comparison with the first arrow of (9.5)
+  is unchanged. The second arrow has the prescribed value on
+  the ambient basis. Theorem~\ref{thm:sr_all} and the count of
+  the connected target now give injectivity and equality of the
+  finite cardinalities, hence surjectivity.
+\end{proof}
+
+\section{Restriction with multiplicities}
+
+\begin{definition}[Nonnegative characters]
+  \label{def:reduction_weight}
+  \lean{BMSZ.Theory.PacketWeight.atom, BMSZ.Theory.PacketWeight.atom_injective, BMSZ.Theory.PacketWeight.restrict, BMSZ.Theory.PacketWeight.push, BMSZ.Theory.PacketWeight.push_atom, BMSZ.Theory.PacketWeight.Compatibility}
+  \leanok
+  \uses{def:clifford}
+  Write $x\succ y$ if the restricted irreducible $x$ contains
+  $y$. For a finite multiplicity function $w$ on the full packet
+  put
+  \[
+       R(w)(y)=\sum_{x\succ y}w(x).
+  \]
+  Write $\delta_x$ for the unit mass at $x$ and $d$ for
+  determinant twisting. For a linear class $a$ and a full
+  residual class $u$, the two identities of Section 12.1 are
+  \[
+    R(w_{a,u})(v)=
+       \#\{y\mid u\succ y,\ \ell(a,y)=v\},
+    \qquad w_{a,du}=d_*w_{a,u}.
+  \]
+  These identities make sense before proving simplicity.
+\end{definition}
+
+\begin{lemma}[Restriction detects a single term]
+  \label{lem:reduction_weight}
+  \lean{BMSZ.Theory.PacketWeight.positive, BMSZ.Theory.PacketWeight.over, BMSZ.Theory.PacketWeight.one_of_restriction, BMSZ.Theory.PacketWeight.read_first, BMSZ.Theory.PacketWeight.oriented}
+  \leanok
+  \uses{def:reduction_weight,lem:two_orientations}
+  If $R(w)=\delta_y$, then $w=\delta_x$ for some $x\succ y$.
+  When conjugation exchanges the two orientations, the entire
+  function $w$ is determined by $R(w)$ on the first orientation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $x$ in the support choose a constituent of its
+  restriction. That constituent occurs with positive coefficient
+  in $R(w)$, hence it equals $y$. Therefore the coefficient at
+  $y$ is the total mass of $w$. A nonnegative integral function
+  of total mass one is a unit mass. In the two-orbit case each
+  $y$ in the first orientation has a unique $x$ above it.
+  Thus $R(w)(y)=w(x)$, and these $x$ exhaust the full packet
+  without repetition.
+\end{proof}
+
+\begin{theorem}[The three cases of the character calculation]
+  \label{thm:reduction_identity}
+  \lean{BMSZ.Theory.PacketWeight.Compatibility.component, BMSZ.Theory.PacketWeight.Compatibility.lift, BMSZ.Theory.ReductionIdentity, BMSZ.Theory.ReductionIdentity.residual, BMSZ.Theory.ReductionIdentity.induction}
+  \leanok
+  \uses{lem:reduction_weight,prop:reduction_wall,lem:orthogonal_square,thm:exhaustion}
+  Assume the connected comparison of Proposition~\ref{prop:reduction_wall}
+  and the realization of the good packet. Use the connected
+  coordinates when there is no index-two extension. For two
+  index-two extensions assume the conjugation law for $\ell$
+  and the identities of Definition~\ref{def:reduction_weight}.
+  For the two orientations in $D$ assume the identity on the
+  first orientation coming from transitivity of induction.
+  Then each multiplicity function is a unit mass and their
+  indices give a bijection onto the full packet. Its cardinality
+  is the computed full-group count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The connected case follows by taking coordinates. In the case
+  with two extensions, exhaustion in good parity and the connected
+  count give twice as many full residual classes as connected
+  ones. Clifford theory makes determinant twisting free on the
+  residual packet. Hence $u$ has exactly one constituent $y$
+  below it. The first identity now has right side
+  $\delta_{\ell(a,y)}$. By Lemma~\ref{lem:reduction_weight}
+  write $w_{a,u}=\delta_{f(a,u)}$. Equality of unit masses
+  gives $f(a,du)=df(a,u)$. The normalizing element centralizes
+  the linear factor, so the conjugation law and
+  Lemma~\ref{lem:orthogonal_square} give the required bijection.
+
+  For two orientations, the first orientation alone gives the
+  answer by Lemma~\ref{lem:reduction_weight}. Compose $\ell$ with
+  the bijection from that orientation to the full packet.
+  In all cases multiply the linear count by the number of good
+  labels, using the determinant index of $\lambda_g$.
+\end{proof}
+
+\section{Topological identification and unitarity}
+
+\begin{lemma}[From length one to a topological isomorphism]
+  \label{lem:reduction_series}
+  \lean{BMSZ.Theory.Action.Match, BMSZ.Theory.UnitaryLift.ShortExact.match_of_zero, BMSZ.Theory.Tower.Factors, BMSZ.Theory.Tower.Factors.no_tail, BMSZ.Theory.Tower.Factors.simple_subobject, BMSZ.Theory.Tower.factors_of_series}
+  \leanok
+  A composition series of smooth representations gives a finite
+  multiplicity function on the ambient irreducible classes. If
+  this function is $\delta_a$, the chosen representative of $a$
+  is topologically and equivariantly isomorphic to the original
+  representation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Add a unit mass for each simple quotient in the series. Zero
+  multiplicities force the space to be zero since any final
+  simple quotient would contribute at least one. If the result
+  is $\delta_a$, its last simple quotient has class $a$. Cancel
+  that mass. The previous term is zero by the preceding argument.
+  The open projection to the quotient is therefore a continuous
+  bijection with continuous inverse. Inverting the intertwining
+  identity proves equivariance of the inverse.
+\end{proof}
+
+\begin{lemma}[Transport of the compact picture]
+  \label{lem:reduction_levi}
+  \lean{BMSZ.Theory.InducedUnitary.Model.pull, BMSZ.Theory.InducedUnitary.Normalized.pull, BMSZ.Theory.FromLevi, BMSZ.Theory.FromLevi.pull, BMSZ.Theory.FromLevi.unitary}
+  \leanok
+  \uses{thm:general_linear_unitary,cor:glu_genuine,thm:induced_unitarity}
+  The normalized compact picture pulls back along this
+  identification. For a simple target it proves unitarity once
+  the residual class is unitarizable and the linear factor is
+  in the specified family. In type $\widetilde C$ use the
+  genuine twist of (2.6).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose every evaluation with the intertwiner. Its
+  injectivity gives separation of points and its surjectivity
+  preserves the range at the chosen compact point. Equivariance
+  gives the same formula for translates, with unchanged Jacobian.
+  Theorems~\ref{thm:general_linear_unitary}
+  and~\ref{thm:induced_unitarity} now apply, using
+  Corollary~\ref{cor:glu_genuine} for the genuine factor.
+\end{proof}
+
+\begin{theorem}[Construction, Theorem 2.3 on the six towers]
+  \label{thm:reduction_induced}
+  \lean{BMSZ.Theory.Charts.Residual, BMSZ.Theory.MixedModel, BMSZ.Theory.MixedModel.residual, BMSZ.Theory.MixedModel.Conclusion, BMSZ.Theory.MixedModel.theorem_2_3, BMSZ.Theory.MixedModel.classes}
+  \leanok
+  \uses{thm:scoped_good,thm:reduction_identity,lem:reduction_series,lem:reduction_levi}
+  Suppose (2.7) holds. Use the registered linear and good-parity
+  models. Assume the normalized induction spaces have composition
+  series supported on the specified packet and their
+  multiplicities satisfy the comparison of
+  Theorem~\ref{thm:reduction_identity}. Then normalized induction
+  gives a bijection of the product of packets with the full
+  packet. Each output is intertwined with its original induction
+  space and is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:scoped_good} to the residual packet with
+  rows $\lambda_g$ and signature $z_g$. The character calculation
+  gives a bijection $f$ and multiplicity $\delta_{f(a,u)}$ at
+  every induced representation. The injection of the packet
+  into the ambient classes carries this unit mass to a unit
+  mass, so Lemma~\ref{lem:reduction_series} provides the promised
+  intertwiner. Apply Lemma~\ref{lem:reduction_levi} and residual
+  unitarity at every preimage under $f$. For the parametrization
+  compose $f$ with the two bijections from the linear paintings
+  and the good labels.
+\end{proof}
+
+The support of the composition series and the character identities
+are independent comparison hypotheses in this proof. Neither
+follows from the numerical agreement of the packet sizes.
+
+\begin{corollary}[All parities and signatures]
+  \label{cor:all_six}
+  \lean{BMSZ.Theory.bad_nil, BMSZ.Theory.no_bad, BMSZ.Theory.PacketInput, BMSZ.Theory.ConstructionModel.classification, BMSZ.Theory.ConstructionModel.theorem_2_1}
+  \leanok
+  \uses{lem:reduction_missing,thm:scoped_good,thm:reduction_induced}
+  Under the corresponding hypotheses in the three cases, the
+  induced labels parametrize the full packet. The count succeeds
+  with its cardinality and every class is unitarizable.
+\end{corollary}
+\begin{proof}
+  \leanok
+  If (2.7) fails both sets are empty. In good parity the bad
+  partition is empty and its linear count is the empty product
+  $1$. Delete that factor. Neither the signature nor the twist
+  index changes. Apply Theorem~\ref{thm:scoped_good}. In the only
+  remaining case use Theorem~\ref{thm:reduction_induced}.
+\end{proof}

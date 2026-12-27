@@ -1,0 +1,234 @@
+\chapter{The symplectic and metaplectic cross actions}
+\label{chap:sp_orbits}
+
+We treat the linear group $\mathrm{Sp}_{2n}(\mathbb R)$ and the
+genuine representations of its double cover together. We use $m=0$
+in the linear case and $m=1$ in the genuine case. As in
+[BMSZb, (6.16)], the good residue is $m/2$ modulo $\mathbb Z$ and
+the bad residue is $(1-m)/2$. We write $M$ for the series denoted
+by $\widetilde C$ in the paper.
+
+The real group inputs are the usual Cartan classification and
+topology, the action of the real Weyl group and the description of
+the metaplectic cover of the maximal compact subgroup as the
+square root of the determinant on $\mathrm U(n)$. We use the
+character criterion by the differential and circle monodromy,
+together with the interpretation of Definition~4.2 and
+Theorem~4.5. The finite calculation below begins with a Cartan
+having $t+u$ complex pairs, $c+d+l$ split axes and $k$ compact
+planes. Its real Weyl group is
+\[
+    H_{t+u}\times W_{c+d+l}\times S_k .
+\]
+All compact planes now form one permutation block. We first work
+with the full cross-action group $W_{n_b}\times W_{n_g}$.
+
+\section{The compact cover and the periods}
+
+\begin{lemma}[Genuine components on split signs]
+  \label{lem:sp_cover}
+  \lean{BMSZ.Counting.CartanSp.Cover.group, BMSZ.Counting.CartanSp.Cover.deck, BMSZ.Counting.CartanSp.Cover.fiber, BMSZ.Counting.CartanSp.Cover.components}
+  \lean{BMSZ.Counting.CartanSp.Cover.relabel_signs, BMSZ.Counting.CartanSp.Cover.conjugation, BMSZ.Counting.CartanSp.Cover.cross_extend, BMSZ.Counting.CartanSp.Cover.twist}
+  \leanok
+  \uses{lem:split_components}
+  Write $A$ for the set of split axes. On the inverse image
+  \[
+      \{(a,z)\in\{\pm1\}^{A}\times\mathbb C^\times
+        \mid z^2=\prod_{i\in A}a_i\}
+  \]
+  every genuine character is uniquely of the form
+  $(a,z)\mapsto z\chi(a)$ for an ordinary component character
+  $\chi$. Given the action by signed permutations on the diagonal
+  signs, conjugation by a compact lift keeps $z$ unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The fibres of projection to $a$ consist of the two points related
+  by the nonidentity deck transformation. Divide the character by
+  projection to $z$. The result is constant on these fibres, so
+  it descends to a character on the ordinary signs. Multiplication
+  by $z$ gives the inverse operation. The determinant square-root
+  coordinate is central in the product model of the compact cover,
+  and inversion fixes the two ordinary signs.
+\end{proof}
+
+\begin{lemma}[Which axes may carry a half-integral weight]
+  \label{lem:sp_periods}
+  \lean{BMSZ.Counting.CartanSp.double_axis, BMSZ.Counting.CartanSp.delta_pair, BMSZ.Counting.CartanSp.delta_split, BMSZ.Counting.CartanSp.delta_compact}
+  \lean{BMSZ.Counting.CartanSp.generator_periods, BMSZ.Counting.CartanSp.periods_iff, BMSZ.Counting.CartanSp.halfOf_periods}
+  \leanok
+  \uses{lem:odd_root_lists}
+  The circle conditions in Definition~4.2 require equal residues
+  in every complex pair and residue $m/2$ on every compact axis.
+  Split axes admit both residues.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace the axial roots of type B by $\pm2e_i$. This preserves
+  their real and imaginary support and makes the doubled shift
+  $2\delta$ even on every compact axis. The sum of its two
+  coordinates on a complex pair is still even. A full compact
+  turn has determinant winding one and a complex pair circle
+  has determinant winding zero. Thus twice a compact period is
+  congruent to $m$ modulo two, whereas twice a complex circle
+  period is even. Testing the individual generators suffices by
+  additivity on the full winding lattice.
+\end{proof}
+
+\section{The finite orbits}
+
+\begin{proposition}[The two component actions]
+  \label{prop:sp_actions}
+  \lean{BMSZ.Counting.CartanSp.ParameterFrame, BMSZ.Counting.CartanSp.ParameterFrame.commuting, BMSZ.Counting.CartanSp.ParameterFrame.localEquiv}
+  \lean{BMSZ.Counting.CartanSp.ParameterFrame.weight_eq, BMSZ.Counting.CartanSp.ParameterFrame.translation_eq, BMSZ.Counting.CartanSp.ParameterFrame.character_change, BMSZ.Counting.CartanSp.ParameterFrame.formula_4_5, BMSZ.Counting.CartanSp.ParameterFrame.genuine_change, BMSZ.Counting.CartanSp.ParameterFrame.genuine_4_5}
+  \leanok
+  \uses{lem:sp_cover,lem:sp_periods,prop:odd_translation}
+  The finite data are an admissible signed identification and a
+  component character, ordinary for $m=0$ and genuine for $m=1$.
+  In normalized coordinates a sign change toggles a split bit
+  precisely when its residue is half-integral. This rule applies
+  to the bad split axes for $m=0$ and to the good ones for $m=1$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the genuine case first remove the factor $z$ of
+  Lemma~\ref{lem:sp_cover}. Restore the ordinary split bits by the
+  orientation toggle of Proposition~\ref{prop:odd_translation}.
+  Evaluating (4.5) on the split signs uses only the ordinary
+  integer translation, since every imaginary root vanishes there.
+  Restoring $z$ commutes with real conjugation and contributes no
+  extra sign to that translation.
+\end{proof}
+
+\begin{theorem}[The two sets of rank constraints]
+  \label{thm:sp_orbits}
+  \lean{BMSZ.Counting.CartanSp.bad_coordinates, BMSZ.Counting.CartanSp.good_coordinates, BMSZ.Counting.CartanSp.realized, BMSZ.Counting.CartanSp.data_orbit}
+  \lean{BMSZ.Counting.CartanSp.Label, BMSZ.Counting.CartanSp.ParameterFrame.fiber, BMSZ.Counting.CartanSp.ParameterFrame.same, BMSZ.Counting.CartanSp.ParameterFrame.same_entry, BMSZ.Counting.CartanSp.read_shape, BMSZ.Counting.CartanSp.crossOrbits}
+  \leanok
+  \uses{prop:sp_actions,thm:odd_cross_orbits}
+  Let $t,u$ count respectively integral and half-integral complex
+  pairs, $c,d$ the two integral split colours, $l$ the
+  half-integral split axes, and $k$ the compact planes.
+  The orbits over all Cartans correspond bijectively to nonnegative
+  solutions of
+  \[
+  \begin{array}{c|cc}
+    &n_b&n_g\\ \hline
+    m=0&2u+l&2t+c+d+k\\
+    m=1&2t+c+d&2u+l+k .
+  \end{array}
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  After dividing out signed identifications in each residue class,
+  only the assignment of residues and split bits remains. The
+  compact factor acts trivially on these data. Hence the same
+  matching of equal colour classes as in Theorem~\ref{thm:odd_cross_orbits}
+  gives the equivalence relation for each Cartan. The six integers
+  recover the Cartan shape. For the inverse construct the standard
+  assignment in blocks, then match the abstract letters with its
+  two residue classes using the displayed ranks.
+\end{proof}
+
+\section{The inducing terms}
+
+\begin{theorem}[Full cross stabilizers before restriction]
+  \label{thm:sp_stab}
+  \lean{BMSZ.Counting.CartanSp.merge_injective, BMSZ.Counting.CartanSp.merge_range, BMSZ.Counting.CartanSp.blocksC, BMSZ.Counting.CartanSp.blocksM, BMSZ.Counting.CartanSp.embed_C, BMSZ.Counting.CartanSp.embed_M}
+  \lean{BMSZ.Counting.CartanSp.imSign_eq, BMSZ.Counting.CartanSp.imSign_sq, BMSZ.Counting.CartanSp.sign_C, BMSZ.Counting.CartanSp.sign_M, BMSZ.Counting.CartanSp.ParameterFrame.conjugate_eq}
+  \lean{BMSZ.Counting.CartanSp.Ordered.stabilizer, BMSZ.Counting.CartanSp.Ordered.character, BMSZ.Counting.CartanSp.orderedC, BMSZ.Counting.CartanSp.orderedM}
+  \leanok
+  \uses{thm:sp_orbits,prop:odd_stabilizer,thm:odd_induced}
+  The stabilizers, with the bad block first, are
+  \[
+  \begin{array}{c|cc}
+    &\text{bad}&\text{good}\\ \hline
+    m=0&H_u\times S_l&H_t\times S_k\times W_c\times W_d\\
+    m=1&H_t\times W_c\times W_d&H_u\times S_k\times S_l .
+  \end{array}
+  \]
+  Each $H$ contributes $\eta$, $S_k$ contributes the permutation
+  sign, and all other factors contribute the trivial character.
+  At the standard representative the induced character equals that
+  of the two corresponding source lines induced in the full group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reuse the paired and split blocks of
+  Proposition~\ref{prop:odd_stabilizer}. The only additional block
+  is the permutation group on the compact planes. Its long and
+  short root directions give the permutation sign, since no
+  coordinate inversions occur there. Conjugating a fixing element
+  by the signed identification gives the unique real lift. In
+  each ordering the block embedding and the imaginary sign
+  coincide with those of the two prescribed sources. Transporting
+  the inducing line proves the character identity.
+\end{proof}
+
+\begin{theorem}[The two symplectic tables in Propositions 8.1 and 8.2]
+  \label{thm:sp_tables}
+  \lean{BMSZ.Counting.CartanSp.moveNormal_incl, BMSZ.Counting.CartanSp.moveNormal_smul, BMSZ.Counting.CartanSp.ParameterFrame.match_square, BMSZ.Counting.CartanSp.ParameterFrame.orbit_character, BMSZ.Counting.CartanSp.compare}
+  \lean{BMSZ.Counting.CartanSp.signature_C, BMSZ.Counting.CartanSp.signature_M, BMSZ.Counting.CartanSp.indicesC, BMSZ.Counting.CartanSp.indicesM, BMSZ.Counting.CartanSp.rankB_eq, BMSZ.Counting.CartanSp.rankG_eq, BMSZ.Counting.CartanSp.balanced}
+  \lean{BMSZ.Counting.CartanSp.restrict_injective, BMSZ.Counting.CartanSp.frame_C, BMSZ.Counting.CartanSp.frame_M, BMSZ.Counting.CartanSp.inactive_C, BMSZ.Counting.CartanSp.inactive_M}
+  \lean{BMSZ.Counting.CartanSp.Label.code, BMSZ.Counting.CartanSp.rep_entry, BMSZ.Counting.CartanSp.orbitTable, BMSZ.Counting.CartanSp.orbitTerm, BMSZ.Counting.CartanSp.sum_active, BMSZ.Counting.CartanSp.table_C, BMSZ.Counting.CartanSp.table_M}
+  \leanok
+  \uses{thm:sp_stab,thm:sp_orbits}
+  Let the dual orbit and the real form be admissible. At any
+  signed identification, the orbit character of Theorem~\ref{thm:sp_stab}
+  agrees, after restriction, with the product of the corresponding
+  source characters in Propositions~8.1 and~8.2. The restrictions
+  are to
+  \[
+    W'_{n_b}\times W_{n_g}\quad(m=0),\qquad
+    W_{n_b}\times W'_{n_g}\quad(m=1),
+  \]
+  where $W'_d$ is the subgroup with an even number of sign changes.
+  In the genuine case Proposition~8.2 uses the full group on the
+  good block. Its restriction enters only at (6.22). The orbit
+  table has exactly one orbit over each source index of
+  the prescribed rank. The remaining indices have zero character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reindex the pairs and split axes according to their colours,
+  then apply a real Weyl element to recover the standard assignment.
+  The resulting square of signed identifications conjugates the
+  stabilizer and preserves its character. This proves the identity
+  for every frame, so we may take arbitrary representatives in the
+  two quotients. The dual orbit dimension and the balanced real
+  signature give residual signature $(n_g,n_g)$. Under this cut,
+  the ranks of the two sources are exactly the two expressions of
+  Theorem~\ref{thm:sp_orbits}. Matching the six sizes gives an
+  inverse on the indices with correct bad rank. A wrong bad rank
+  gives a zero trace by definition. Summing over each fibre now
+  gives the assertion for the complete orbit table.
+\end{proof}
+
+\section{The odd orthogonal table}
+
+\begin{corollary}[The table including the excluded forms]
+  \label{cor:odd_whole_table}
+  \lean{BMSZ.Counting.CartanB.Parameter.code, BMSZ.Counting.CartanB.compact_factor_sq, BMSZ.Counting.CartanB.imaginary_sq, BMSZ.Counting.CartanB.rep_orbit}
+  \lean{BMSZ.Counting.CartanB.orbitTable, BMSZ.Counting.CartanB.orbitTerm, BMSZ.Counting.CartanB.inactive, BMSZ.Counting.CartanB.table_B}
+  \leanok
+  \uses{thm:odd_list,thm:odd_all_frames,thm:sp_tables}
+  For the odd orthogonal real form of signature $(p,q)$ the same
+  equality holds with both signed groups full. If $p<n_b$ or
+  $q<n_b$, the orbit table is empty.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The four integers $t,a,c,d$ of Section~8.2 are bounded by $p$,
+  so the orbit set is finite. The sign squares to one on both
+  compact factors and on the paired block. Apply the fibre
+  argument of Theorem~\ref{thm:sp_tables} to the correspondence
+  of Theorem~\ref{thm:odd_list} and the character identity of
+  Theorem~\ref{thm:odd_all_frames}. Outside the indicated signature
+  range the parameter inequalities already rule out every orbit.
+\end{proof}
+
+These three equalities supply the finite orbit tables used in the
+multiplicity calculation. Identifying the real Cartan parameters
+and their actions with the finite models, and applying the character
+theorem for coherent continuation, remain the real group inputs.

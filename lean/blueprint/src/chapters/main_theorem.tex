@@ -1,0 +1,94 @@
+\chapter{Unitarity for the groups of Table 2.1}
+\label{chap:main_theorem}
+
+Here we give the joint application to Construction, Theorem 2.1,
+p.~6, and the corresponding count. In particular the proof for
+unitary groups can be read without the construction in Section 12.2.
+
+\begin{definition}[The packet and its index]
+  \label{def:main_packets}
+  \lean{BMSZ.Theory.UnipotentPacket, BMSZ.Theory.UnipotentPacket.generalLinear, BMSZ.Theory.UnipotentPacket.unitary, BMSZ.Theory.UnipotentPacket.other, BMSZ.Theory.Table21}
+  \leanok
+  A packet consists of the group $G$, the set of classes $U$
+  and a fixed representative $\pi_a$ for each $a\in U$.
+  Give each packet its orbit, real form and count from the same
+  input. The hypotheses for the three rows below are indexed by
+  those choices.
+  \begin{center}
+  \begin{tabular}{ll}
+    Types & Data used to identify and count the packet\\
+    \hline
+    $A_{\mathbb R}, A_{\mathbb H}$ & Linear packet and normalized character models\\
+    $A,\widetilde A$ & Unitary packet, count and reduction to good parity\\
+    $B,C,\widetilde C,D,C^*,D^*$ & Registered row and induction models
+  \end{tabular}
+  \end{center}
+  A count is taken at the specified real form. For an orthogonal
+  group we count the full packet.
+\end{definition}
+
+\begin{lemma}[Separate scope of the type A input]
+  \label{lem:main_unitary}
+  \lean{BMSZ.Theory.UnitaryLift.Data.PrimitiveInput, BMSZ.Theory.UnitaryLift.Data.StandardUnitarity, BMSZ.LocalAssumptions.unitaryClassical, BMSZ.Theory.UnitaryInput, BMSZ.Theory.UnitaryInput.cardinal, BMSZ.Theory.UnitaryInput.positive}
+  \leanok
+  \uses{thm:gu_independent}
+  For the unitary groups and their covers it suffices to register
+  the independent good-parity result cited on p.~90, the counting
+  packet and the reduction data when the nonempty bad part fits.
+  The count holds and every member is unitarizable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the identification of the annihilator packet with the
+  counting packet to transport cardinality. A given member makes
+  this finite cardinality positive. The construction of
+  Theorem~\ref{thm:gu_independent} now applies, using the
+  independently registered good-parity theorem and the
+  surjectivity proved in Counting, Theorem 2.16, on the indicated
+  reduction. The good-parity input applies both to packets
+  registered separately and to those also equipped with the
+  oscillator models. Only in the latter argument in Section 12.2
+  do we need its additional primitive-ideal and cycle hypotheses.
+\end{proof}
+
+\begin{theorem}[Construction, Theorem 2.1, with its comparison hypotheses]
+  \label{thm:main_table21}
+  \lean{BMSZ.Theory.Table21.UnitarityStatement, BMSZ.Theory.Table21.count_and_form, BMSZ.Theory.theorem_2_1}
+  \leanok
+  \uses{def:main_packets,thm:general_linear_unitary,lem:main_unitary,cor:all_six}
+  Assume the classical inputs and the model identifications for
+  the chosen row of Definition~\ref{def:main_packets}. Then the
+  computed count is $|U|$. For every $a\in U$ there exists a
+  continuous positive definite Hermitian form $Q$ on the
+  representative of $a$ such that
+  \[
+      Q(\pi_a(g)x,\pi_a(g)y)=Q(x,y)
+      \qquad(g\in G).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the two linear groups use Counting, Theorem 2.12, for the
+  count and Theorem~\ref{thm:general_linear_unitary} for the
+  form. For the two unitary groups apply
+  Lemma~\ref{lem:main_unitary}. In the six other cases
+  Corollary~\ref{cor:all_six} gives both conclusions.
+  Expanding unitarizability gives precisely the assertion about
+  $Q$. This argument includes empty packets.
+\end{proof}
+
+\section{What remains to specialize the theorem}
+
+For the passage from these implications to the particular groups
+of the paper, one must identify the classical models and verify
+the comparison hypotheses. In Counting this includes coherent
+continuation, its geometric support cut and the real Cartan
+parametrizations. For the rows of the construction one needs
+the oscillator and tensor models, the primitive-ideal and
+filtration theorems, and the geometric and principal-series
+comparisons described in Chapter~\ref{chap:scoped_induction}.
+In mixed parity one also needs the support and character
+identities in Chapter~\ref{chap:induced_characters}. The ledger
+\texttt{LocalAssumptions} is a parameter to the theorem.
+Its registration sets are not assertions that the required
+models have been constructed.

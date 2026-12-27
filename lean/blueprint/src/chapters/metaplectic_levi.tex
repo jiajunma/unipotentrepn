@@ -1,0 +1,131 @@
+\chapter{The diagonal quotient in the metaplectic Levi}
+\label{chap:metaplectic_levi}
+
+In Construction, Theorem 2.3, p.~8, let $G'_b$ be the cover in
+(2.6) and $G_g$ the residual metaplectic group. The Levi is
+$(G'_b\times G_g)/\{\pm1\}$, with the simultaneous sign in the
+denominator. We identify its surviving sign and the action on the
+smooth inducing space. The real group comparison with a parabolic
+and the change of variables are inputs to the section model.
+
+\section{The two signs}
+
+\begin{lemma}[The residual group in fixed coordinates]
+  \label{lem:mp_levi_stage}
+  \lean{BMSZ.Theory.MetaplecticLevi.unique_deck, BMSZ.Theory.MetaplecticLevi.stageDeck, BMSZ.Theory.MetaplecticLevi.stageDeck_kernel, BMSZ.Theory.MetaplecticLevi.stageDeck_ne, BMSZ.Theory.MetaplecticLevi.stageDeck_square, BMSZ.Theory.MetaplecticLevi.stageDeck_central}
+  \lean{BMSZ.Theory.MetaplecticLevi.residual, BMSZ.Theory.MetaplecticLevi.residual_ne, BMSZ.Theory.MetaplecticLevi.residual_square, BMSZ.Theory.MetaplecticLevi.residual_central, BMSZ.Theory.MetaplecticLevi.residual_fixed, BMSZ.Theory.MetaplecticLevi.residual_genuine}
+  \leanok
+  \uses{prop:compact_vacuum_lines,lem:fock_half_sign,thm:general_zeta,def:good_charts,def:tower_tensor}
+  The residual stage with standard covering data has a unique
+  nonidentity element over the identity matrix. Its image $\epsilon_g$
+  in the packet coordinates is a central involution independent of
+  the predicted cycle. It acts by $-1$ on every member of the packet.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull $(1,-1)$ back through the compact square root model. The
+  second coordinate distinguishes the two elements over $1$, even
+  at rank zero. The compact line gives centrality and the square
+  relation. Erasing the predicted cycle leaves a common stage for
+  the prescribed rows, type and signature, so the coordinate maps
+  give the same element. Transport the genuine action in the
+  definition of a special representation through its intertwiner.
+\end{proof}
+
+\begin{lemma}[The quotient and its central involution]
+  \label{lem:mp_levi_diagonal}
+  \lean{BMSZ.Theory.MetaplecticLevi.Product, BMSZ.Theory.MetaplecticLevi.linear_square, BMSZ.Theory.MetaplecticLevi.simultaneous, BMSZ.Theory.MetaplecticLevi.simultaneous_square, BMSZ.Theory.MetaplecticLevi.simultaneous_central, BMSZ.Theory.MetaplecticLevi.diagonal, BMSZ.Theory.MetaplecticLevi.diagonal_iff, BMSZ.Theory.MetaplecticLevi.normal}
+  \lean{BMSZ.Theory.MetaplecticLevi.Levi, BMSZ.Theory.MetaplecticLevi.quotient, BMSZ.Theory.MetaplecticLevi.quotient_onto, BMSZ.Theory.MetaplecticLevi.quotient_iff, BMSZ.Theory.MetaplecticLevi.quotient_simultaneous, BMSZ.Theory.MetaplecticLevi.epsilon, BMSZ.Theory.MetaplecticLevi.epsilon_residual, BMSZ.Theory.MetaplecticLevi.epsilon_ne, BMSZ.Theory.MetaplecticLevi.epsilon_square, BMSZ.Theory.MetaplecticLevi.epsilon_central}
+  \leanok
+  \uses{lem:glu_cover,lem:mp_levi_stage}
+  Write $\epsilon_b=(1,-1)$ in $G'_b$. The subgroup
+  $\Delta=\{1,(\epsilon_b,\epsilon_g)\}$ is central. The two
+  elements $(\epsilon_b,1)$ and $(1,\epsilon_g)$ represent the
+  same nontrivial central involution $\epsilon$ of
+  $M=(G'_b\times G_g)/\Delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both central signs square to one. The quotient map is surjective,
+  and two lifts agree in the quotient precisely when they coincide
+  or differ by $(\epsilon_b,\epsilon_g)$. Apply this to the two
+  single signs and to the identity.
+\end{proof}
+
+\begin{proposition}[Projection to the matrix Levi]
+  \label{prop:mp_levi_matrix}
+  \lean{BMSZ.Theory.MetaplecticLevi.LinearLevi, BMSZ.Theory.MetaplecticLevi.matrixMap, BMSZ.Theory.MetaplecticLevi.matrixMap_onto, BMSZ.Theory.MetaplecticLevi.residual_kernel, BMSZ.Theory.MetaplecticLevi.diagonal_kernel, BMSZ.Theory.MetaplecticLevi.forget, BMSZ.Theory.MetaplecticLevi.forget_apply, BMSZ.Theory.MetaplecticLevi.forget_onto, BMSZ.Theory.MetaplecticLevi.forget_epsilon, BMSZ.Theory.MetaplecticLevi.forget_kernel, BMSZ.Theory.MetaplecticLevi.forget_fiber}
+  \leanok
+  \uses{lem:mp_levi_diagonal}
+  The natural homomorphism from $M$ onto
+  $\mathrm{GL}_{n_b}(\mathbb R)\times\mathrm{Sp}(V_g)$ has kernel
+  $\{1,\epsilon\}$. Each fibre consists of two elements.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Both matrix projections are surjective, and their product kills
+  $\Delta$. The four possible pairs over the identity matrix reduce
+  to the identity and $\epsilon$ in $M$. Apply the kernel criterion
+  to $xy^{-1}$ to compare arbitrary lifts.
+\end{proof}
+
+\section{Descent of the inducing representation}
+
+\begin{proposition}[The genuine tensor on the quotient]
+  \label{prop:mp_levi_tensor}
+  \lean{BMSZ.Theory.MetaplecticLevi.simultaneous_trivial, BMSZ.Theory.MetaplecticLevi.diagonal_trivial, BMSZ.Theory.MetaplecticLevi.action, BMSZ.Theory.MetaplecticLevi.action_apply, BMSZ.Theory.MetaplecticLevi.lift_independent, BMSZ.Theory.MetaplecticLevi.action_pure, BMSZ.Theory.MetaplecticLevi.action_genuine, BMSZ.Theory.MetaplecticLevi.action_simple, BMSZ.Theory.MetaplecticLevi.action_unitary, BMSZ.Theory.MetaplecticLevi.action_unitary_of_simple}
+  \leanok
+  \uses{lem:mp_levi_stage,lem:mp_levi_diagonal,cor:glu_genuine,lem:induced_tensor,prop:induced_product}
+  Let $X$ be a real linear packet member and $Y$ a residual packet
+  member. Write $X'$ for the twist of $X$ as in (2.6).
+  The action on $E=X'\widehat\otimes_\pi Y$ descends to $M$ by
+  \[
+      [(a,b)](v\otimes w)=X'(a)v\otimes Y(b)w .
+  \]
+  It is independent of the lift and is genuine. Irreducibility and
+  unitarizability are equivalent before and after descent. If $Y$ is
+  unitarizable and the Levi action is irreducible, that action is
+  unitarizable.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the completed tensor product the simultaneous sign acts by
+  $(-1)(-1)=1$. The single sign acts by $-1$. Quotienting the acting
+  group leaves the space, topology and set of operators unchanged.
+  Apply Proposition~\ref{prop:induced_product} and
+  Corollary~\ref{cor:glu_genuine}.
+\end{proof}
+
+\begin{theorem}[Normalized induction from the quotient]
+  \label{thm:metaplectic_levi}
+  \lean{BMSZ.Theory.MetaplecticLevi.Model, BMSZ.Theory.MetaplecticLevi.Model.dense, BMSZ.Theory.MetaplecticLevi.Model.normalized, BMSZ.Theory.MetaplecticLevi.Model.genuine, BMSZ.Theory.MetaplecticLevi.Model.unitary, BMSZ.Theory.MetaplecticLevi.Model.of_simple_levi, BMSZ.Theory.MetaplecticLevi.Model.fromLevi, BMSZ.Theory.MetaplecticLevi.fromModels}
+  \leanok
+  \uses{prop:mp_levi_tensor,prop:induced_sections,thm:induced_unitarity}
+  Take the normalized section model for $Q$ with Levi action as in
+  Proposition~\ref{prop:mp_levi_tensor}. Suppose one can prescribe
+  an arbitrary elementary tensor as value at the identity.
+  This gives the metaplectic case of \texttt{FromLevi} in the
+  reduction of Theorem 2.3. For unitarizable $Y$, the induced
+  action is unitarizable if either it or the Levi action is
+  irreducible. An involution of $Q$ that is central in the ambient
+  group and projects to $\epsilon$ acts by $-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The closure of the range of evaluation is a closed subspace
+  containing every pure tensor. It is the whole projective completion.
+  Lift each Levi coordinate through the quotient. Independence of
+  the lift gives the same section covariance, with the original
+  scalar Jacobian. This yields the normalized model for $X',Y$.
+  The identification of residual rows preserves each class label,
+  giving the comparison for the entire family of inductions.
+  Apply Theorem~\ref{thm:induced_unitarity} for an irreducible target.
+  For an irreducible Levi action apply
+  Proposition~\ref{prop:induced_sections} directly.
+
+  The parabolic modulus takes value one at the central involution
+  since it is positive and its square is one. Centrality moves right
+  translation to the left in the covariance formula. The sign then
+  follows from the action of $\epsilon$ and injectivity of the
+  section realization.
+\end{proof}

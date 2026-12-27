@@ -1,0 +1,176 @@
+\chapter{Unitarity for real and quaternionic general linear groups}
+\label{chap:general_linear_unitary}
+
+Construction, pp.~5--6, includes the cases $A_{\mathbb R}$ and
+$A_{\mathbb H}$ in Theorem 2.1 by the classification of Vogan
+[Vog86, p.~450]. We use the normalized inductions of Counting,
+Section 2.4, pp.~7--8, and deduce their unitarity from the integral
+on the compact subgroup. The last section treats the genuine
+character in Construction (2.6), p.~7.
+
+\section{The Levi and its characters}
+
+\begin{lemma}[Block upper triangular matrices]
+  \label{lem:glu_blocks}
+  \lean{BMSZ.Theory.GLUnitary.upper_inverse, BMSZ.Theory.GLUnitary.standard, BMSZ.Theory.GLUnitary.standard_complex, BMSZ.Theory.GLUnitary.Piece, BMSZ.Theory.GLUnitary.block_mul, BMSZ.Theory.GLUnitary.block, BMSZ.Theory.GLUnitary.block_apply, BMSZ.Theory.GLUnitary.Levi, BMSZ.Theory.GLUnitary.project, BMSZ.Theory.GLUnitary.project_surjective, BMSZ.Theory.GLUnitary.block_continuous}
+  \leanok
+  \uses{lem:gu_gl}
+  Over a division ring $D$, the invertible block upper triangular
+  matrices with block sizes $b_1,\ldots,b_k$ form a subgroup $P_b$.
+  Diagonal blocks give a surjective homomorphism
+  \[
+    P_b\longrightarrow \prod_{j=1}^k\mathrm{GL}_{b_j}(D).
+  \]
+  Each coordinate map is continuous in the topology on units
+  induced by the matrix and its inverse. For $D=\mathbb C$ this
+  is the subgroup of Lemma~\ref{lem:gu_gl}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Right multiplication on the left vector space of rows preserves
+  the subspace of rows supported in blocks $i$ through $k$ for
+  every $i$. Its restriction is injective and hence surjective by
+  finite dimension. The inverse therefore preserves these subspaces.
+  This also proves inverse closure over the quaternions.
+  In a diagonal block of a product only the summands in that
+  block contribute. Applying this identity to a matrix and its
+  inverse proves invertibility of each diagonal block.
+  Block diagonal matrices realize arbitrary tuples. Extraction of
+  entries in the matrix and inverse is continuous.
+\end{proof}
+
+\begin{lemma}[The inducing character]
+  \label{lem:glu_character}
+  \lean{BMSZ.Theory.GLUnitary.quaternionBlocks, BMSZ.Theory.GLUnitary.quaternionBlocks_eq, BMSZ.Theory.GLUnitary.quaternion_rank, BMSZ.Theory.GLUnitary.Group, BMSZ.Theory.GLUnitary.parabolic, BMSZ.Theory.GLUnitary.quaternionic_packet}
+  \lean{BMSZ.Theory.GLUnitary.signDet, BMSZ.Theory.GLUnitary.signDet_apply, BMSZ.Theory.GLUnitary.signDet_cases, BMSZ.Theory.GLUnitary.signDet_continuous, BMSZ.Theory.GLUnitary.realCharacter, BMSZ.Theory.GLUnitary.realCharacter_apply, BMSZ.Theory.GLUnitary.realCharacter_continuous, BMSZ.Theory.GLUnitary.realCharacter_sq, BMSZ.Theory.GLUnitary.inducing, BMSZ.Theory.GLUnitary.inducing_continuous, BMSZ.Theory.GLUnitary.inducing_sq, BMSZ.Theory.GLUnitary.inducing_norm}
+  \leanok
+  \uses{lem:glu_blocks,prop:a_gl,thm:ap_linear}
+  Write $r_1,\ldots,r_k$ for the nonempty dual rows, of total
+  size $n$. In the real case the standard parabolic of Counting
+  (2.4) has block sizes $r_j$. For a painting $P$ of the transpose,
+  write $u_j$ for the symbol at the bottom of column $j$. Its
+  inducing character is
+  \[
+        \xi_P(g)=\prod_{j:\,u_j=d}\operatorname{sgn}\det(g_{jj}).
+  \]
+  In the quaternionic case the packet is empty if any row is odd.
+  Otherwise it is a singleton, the block sizes are $r_j/2$,
+  and $\xi_P=1$. In both cases the character is continuous,
+  $\xi_P^2=1$ and $|\xi_P|=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each diagonal block is invertible by Lemma~\ref{lem:glu_blocks}.
+  The real determinant has locally constant sign on invertible
+  matrices and is multiplicative. Apply the last-box rule separately
+  in each column, including repeated lengths. The product of the
+  resulting characters has square one. For quaternionic paintings
+  the dots fill each column and have even multiplicity there.
+  The halved sizes sum to $n/2$. Theorem~\ref{thm:ap_linear}
+  gives the packet cardinality. In the empty case we use a single
+  block of size $n/2$ to index the ambient matrix group. There is
+  then no painting to which this choice is applied.
+\end{proof}
+
+\section{From a character to a packet member}
+
+\begin{lemma}[Pullback and unitary twist]
+  \label{lem:glu_twist}
+  \lean{BMSZ.Theory.GLUnitary.twist, BMSZ.Theory.GLUnitary.twist_apply, BMSZ.Theory.GLUnitary.twist_form, BMSZ.Theory.GLUnitary.twist_unitary, BMSZ.Theory.GLUnitary.twist_iff, BMSZ.Theory.GLUnitary.line, BMSZ.Theory.GLUnitary.line_apply, BMSZ.Theory.GLUnitary.line_unitary}
+  \leanok
+  \uses{lem:ut_test,lem:gu_gl}
+  For a homomorphism $\rho:H\to G$, a character $\xi$ of modulus
+  one and an action $X$ of $G$, let $h$ act by $\xi(h)X(\rho(h))$.
+  This preserves unitarizability. For surjective $\rho$ it also
+  reflects unitarizability. In particular the character line is
+  unitarizable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar contributes $\xi(h)\overline{\xi(h)}=1$ to a Hermitian
+  pairing. Thus invariance under the twist is precisely invariance
+  under the image of $\rho$. Take the trivial line for $X$ to get
+  the last assertion.
+\end{proof}
+
+\begin{definition}[The normalized section comparison]
+  \label{def:glu_model}
+  \lean{BMSZ.Theory.GLUnitary.FromCharacter, BMSZ.Theory.GLUnitary.Family, BMSZ.Theory.GLUnitary.Family.Models}
+  \leanok
+  \uses{def:ap_scope,lem:glu_character,prop:induced_sections}
+  A family assigns an action $X_u$ to each counting class $u$.
+  The field \texttt{linearModels} of \texttt{LocalAssumptions}
+  is restricted to families in \texttt{LocalData.linearFamilies}.
+  For every painting $P$ it identifies the action assigned by
+  Definition~\ref{def:ap_scope} with a normalized section model
+  for $\xi_P$. The input consists of the decomposition, measure
+  and scalar Jacobian of Proposition~\ref{prop:induced_sections}
+  and a continuous linear injection into sections with the given
+  covariance and right translation. The character is evaluated
+  on the parabolic element itself.
+\end{definition}
+
+\begin{theorem}[Construction, Theorem 2.1 in the two linear cases]
+  \label{thm:general_linear_unitary}
+  \lean{BMSZ.Theory.GLUnitary.FromCharacter.formula, BMSZ.Theory.GLUnitary.FromCharacter.unitary, BMSZ.Theory.GLUnitary.Family.parameter_unitary, BMSZ.Theory.GLUnitary.Family.unitary_of_surjective, BMSZ.Theory.GLUnitary.Family.unitary}
+  \leanok
+  \uses{def:glu_model,lem:glu_twist,prop:induced_sections,thm:ap_linear}
+  Every action in the registered family of a linear counting
+  problem in scope is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:ap_linear}, choose a painting for the class.
+  Its sections satisfy
+  \[
+       F_x(qa)=\delta_{P_b}(q)^{1/2}\xi_P(q)F_x(a).
+  \]
+  The character line is unitarizable by Lemmas~\ref{lem:glu_character}
+  and~\ref{lem:glu_twist}. Proposition~\ref{prop:induced_sections}
+  gives a continuous invariant positive definite form on the
+  corresponding action.
+\end{proof}
+
+\section{The metaplectic Levi}
+
+\begin{lemma}[Construction (2.6)]
+  \label{lem:glu_cover}
+  \lean{BMSZ.Theory.GLUnitary.cover, BMSZ.Theory.GLUnitary.mem_cover, BMSZ.Theory.GLUnitary.projection, BMSZ.Theory.GLUnitary.chi, BMSZ.Theory.GLUnitary.chi_continuous, BMSZ.Theory.GLUnitary.chi_square, BMSZ.Theory.GLUnitary.chi_fourth, BMSZ.Theory.GLUnitary.chi_norm, BMSZ.Theory.GLUnitary.chi_values, BMSZ.Theory.GLUnitary.projection_onto, BMSZ.Theory.GLUnitary.deck, BMSZ.Theory.GLUnitary.chi_deck, BMSZ.Theory.GLUnitary.projection_deck, BMSZ.Theory.GLUnitary.deck_ne, BMSZ.Theory.GLUnitary.deck_central, BMSZ.Theory.GLUnitary.fiber}
+  \leanok
+  \uses{lem:glu_character}
+  The subgroup
+  \[
+    \widetilde{\mathrm{GL}}_n(\mathbb R)=
+    \{(g,z)\in\mathrm{GL}_n(\mathbb R)\times\mathbb C^\times
+                   \mid z^2=\operatorname{sgn}\det g\}
+  \]
+  projects onto the real general linear group with central kernel
+  generated by $\epsilon=(1,-1)$. The continuous character
+  $\widetilde\chi_n(g,z)=z$ has fourth power one, has modulus one
+  and takes value $-1$ on $\epsilon$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The defining equation equates two characters. Above a positive
+  determinant take $z=1$, and above a negative determinant take
+  $z=i$. Equality of squares gives exactly the two choices $z,-z$,
+  interchanged by $\epsilon$. The assertions about the character
+  follow by projecting to the second coordinate.
+\end{proof}
+
+\begin{corollary}[The genuine linear factor on p.~8]
+  \label{cor:glu_genuine}
+  \lean{BMSZ.Theory.GLUnitary.genuine, BMSZ.Theory.GLUnitary.genuine_deck, BMSZ.Theory.GLUnitary.genuine_iff, BMSZ.Theory.GLUnitary.covered, BMSZ.Theory.GLUnitary.covered_unitary, BMSZ.Theory.GLUnitary.covered_deck, BMSZ.Theory.GLUnitary.Family.covered_unitary}
+  \leanok
+  \uses{lem:glu_cover,lem:glu_twist,thm:general_linear_unitary}
+  For every real linear action $X$ the twist
+  $(g,z)\mapsto zX(g)$ is genuine and is unitarizable exactly when
+  $X$ is. In particular the linear factor of the metaplectic Levi
+  obtained from any registered real packet member is unitarizable.
+\end{corollary}
+\begin{proof}
+  \leanok
+  On $\epsilon$ the operator equals $-1$. Apply the surjective
+  case of Lemma~\ref{lem:glu_twist} and
+  Theorem~\ref{thm:general_linear_unitary}.
+\end{proof}
