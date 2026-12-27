@@ -3,6 +3,7 @@ import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
 import CombUnipotent.Theory.TypeAProof
+import CombUnipotent.Theory.SplitCartan
 import CombUnipotent.Fock.Scope
 import CombUnipotent.Unitary.LiftInputs
 
@@ -24,6 +25,7 @@ open Theory
 structure LocalData where
   unitarySystems : Set UnitaryFock.System := ∅
   unitaryLifts : Set UnitaryLift.Data := ∅
+  splitCartans : ∀ s n, Set (SplitX s n) := fun _ _ ↦ ∅
   towers : Set Tower := ∅
   groups : Set RealGroup := ∅
   restrictions : Set IndexTwo := ∅
@@ -42,6 +44,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   unitaryClassical : ∀ C ∈ D.unitaryLifts, C.Classical
   unitaryDuality : ∀ C ∈ D.unitaryLifts, C.Duality
   unitaryTheta : ∀ C ∈ D.unitaryLifts, C.Theta
+  splitVogan : ∀ {s n} (M : SplitX s n), M ∈ D.splitCartans s n → M.Vogan
   howeCW : ∀ T ∈ D.towers, T.HoweCW
   howeDuality : ∀ T ∈ D.towers, T.HoweDuality
   howeMultiplicity : ∀ T ∈ D.towers, T.HoweMultiplicity
