@@ -1,0 +1,133 @@
+\chapter{Full character families in types \(C\) and \(M\)}
+\label{chap:matrix_sp_families}
+
+\section{Compactness of the imaginary roots}
+
+\begin{lemma}[A tensor calculation for both signs of the form]
+  \label{lem:matrix_sp_tensor}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Data.tensor, BMSZ.Counting.RealMatrix.Standard.Data.tensor_apply, BMSZ.Counting.RealMatrix.Standard.Data.tensor_mem, BMSZ.Counting.RealMatrix.Standard.Data.tensor_flip, BMSZ.Counting.RealMatrix.Standard.Data.tensor_theta}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Data.generator, BMSZ.Counting.RealMatrix.Standard.Data.generator_ne, BMSZ.Counting.RealMatrix.Standard.Data.generator_mem, BMSZ.Counting.RealMatrix.Standard.Data.generator_weight, BMSZ.Counting.RealMatrix.Standard.Data.fixed_lines, BMSZ.Counting.RealMatrix.Standard.Data.exchange, BMSZ.Counting.RealMatrix.Standard.Data.grade}
+  \leanok
+  \uses{thm:matrix_sp_charts}
+  In any of the charts of Chapter~\ref{chap:matrix_sp_weyl},
+  put
+  \[
+    X_{ij}(v)=B(e_i,v)e_j-\epsilon B(e_j,v)e_i .
+  \]
+  This is in the Lie algebra and has character $z_i z_j$.
+  It is nonzero if $i\ne j$ or $\epsilon=-1$.
+  If $L$ acts by $\alpha,\beta$ on the two lines,
+  then $\theta X_{ij}=\alpha\beta X_{ij}$.
+  If $L$ exchanges the two lines, then
+  $\theta X_{ij}=-\epsilon d X_{ij}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two terms of the infinitesimal isometry equation cancel by
+  $B(y,x)=\epsilon B(x,y)$. Evaluate at the vector paired with
+  $e_i$ and take the $j$-th component to prove nonvanishing.
+  Conjugation by a form isometry acts on the two input vectors.
+  Apply this first to the torus and then to $L$. In the exchange
+  case the product of the two scalars is $d$ and
+  $X_{ji}=-\epsilon X_{ij}$.
+\end{proof}
+
+\begin{proposition}[Compact root test]
+  \label{prop:matrix_sp_root_test}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Chart.graded_member, BMSZ.Counting.RealMatrix.Standard.Chart.graded_circle, BMSZ.Counting.RealMatrix.Standard.Chart.theta_member, BMSZ.Counting.RealMatrix.Standard.Chart.pair_grade, BMSZ.Counting.RealMatrix.Standard.Chart.compactPair, BMSZ.Counting.RealMatrix.Standard.Chart.circle_grade}
+  \lean{BMSZ.Counting.CartanSp.Langlands.Chamber.compact, BMSZ.Counting.CartanSp.Langlands.Chamber.roots, BMSZ.Counting.CartanSp.Langlands.Chamber.doubled, BMSZ.Counting.CartanSp.Langlands.pairSum, BMSZ.Counting.CartanSp.Langlands.compactSum, BMSZ.Counting.CartanSp.Langlands.fromSpace, BMSZ.Counting.CartanSp.Langlands.fromSpace_eq, BMSZ.Counting.CartanSp.Langlands.fromSpace_covariant}
+  \leanok
+  \uses{lem:matrix_sp_tensor}
+  In a complex pair the imaginary root is compact precisely
+  when $\epsilon d=-1$. On compact axes the compact roots are
+  \[
+    \begin{array}{c|l}
+       C,M,D^* & e_i-e_j \text{ and their negatives}\\
+       C^* & \pm 2e_i,\quad\pm e_i\pm e_j
+         \text{ within either signature block}.
+    \end{array}
+  \]
+  Here $i\ne j$ for any two-axis root. The resulting doubled
+  shift in (4.2) for $C,M$ is equivariant for $H_t\times W_a\times S_k$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The involution interchanges the two lines of each complex
+  pair. On compact axes its grading operator $L$ has eigenvalues
+  $i,-i$ if $d=-1$. If $d=1$ both lines have eigenvalue equal
+  to the sign of their block. Apply Lemma~\ref{lem:matrix_sp_tensor}.
+  In particular for $C,M$ the compact sum at $e_i$ includes
+  precisely the oriented differences $e_i-e_j$ with $j\ne i$.
+  The full imaginary sum has the two roots $e_i\pm e_j$ for
+  each such $j$ and the doubled axial root. Orient every root
+  using the first nonzero letter in the transported ordering.
+  Relabeling by the real normalizer preserves the order pulled
+  back to the source and permutes the summands, with the
+  corresponding sign on each complex pair.
+\end{proof}
+
+\section{Classifying the whole family}
+
+\begin{theorem}[From full characters to signed frames]
+  \label{thm:matrix_sp_families}
+  \lean{BMSZ.Counting.CartanSp.Langlands.baseWeight, BMSZ.Counting.CartanSp.Langlands.periods, BMSZ.Counting.CartanSp.Langlands.admissible, BMSZ.Counting.CartanSp.Langlands.Param, BMSZ.Counting.CartanSp.Langlands.index, BMSZ.Counting.CartanSp.Langlands.identify, BMSZ.Counting.CartanSp.Langlands.realize, BMSZ.Counting.CartanSp.Langlands.realize_chart, BMSZ.Counting.CartanSp.Langlands.realize_split}
+  \leanok
+  \uses{thm:matrix_sp_cover,prop:matrix_sp_root_test,lem:sp_periods}
+  Fix a labeling of the Cartan axes by bad and good letters.
+  A parameter consists of the signed chart $\xi$ and all
+  characters $\Gamma_\nu$ with the prescribed differential,
+  integral translation rule and central sign. Such parameters
+  are in bijection with the signed frames of
+  Chapter~\ref{chap:sp_orbits}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Descend by Theorem~\ref{thm:matrix_sp_cover}. With $b$ the
+  doubled differential, the period conditions become
+  \[
+     b_{i,0}+b_{i,1}\in2\mathbb{Z},\qquad
+     b_j-m\in2\mathbb{Z}
+  \]
+  for complex pairs and compact axes, respectively.
+  By Lemma~\ref{lem:sp_periods} this is exactly the coloring
+  test. At a chart passing the test, the differential leaves
+  only an ordinary split sign character free. Recover the
+  genuine split component by multiplication by the phase when
+  $m=1$. This is the component used by the finite frame.
+\end{proof}
+
+\begin{theorem}[Equivariance on the covering torus]
+  \label{thm:matrix_sp_cross}
+  \lean{BMSZ.Counting.CartanSp.Langlands.delta_parity, BMSZ.Counting.CartanSp.Langlands.cross_even, BMSZ.Counting.CartanSp.Langlands.shift, BMSZ.Counting.CartanSp.Langlands.shift_eq, BMSZ.Counting.CartanSp.Langlands.split_shift, BMSZ.Counting.CartanSp.Langlands.differentialAt, BMSZ.Counting.CartanSp.Langlands.Cross, BMSZ.Counting.CartanSp.Langlands.cross_realize, BMSZ.Counting.CartanSp.Langlands.cross_iff}
+  \lean{BMSZ.Counting.CartanSp.Langlands.correction_left, BMSZ.Counting.CartanSp.Langlands.base_left, BMSZ.Counting.CartanSp.Langlands.normalized_left, BMSZ.Counting.CartanSp.Langlands.Conjugate, BMSZ.Counting.CartanSp.Langlands.conjugate_realize, BMSZ.Counting.CartanSp.Langlands.conjugate_iff, BMSZ.Counting.CartanSp.Langlands.commuting}
+  \lean{BMSZ.Counting.CartanSp.Langlands.Classes, BMSZ.Counting.CartanSp.Langlands.same, BMSZ.Counting.CartanSp.Langlands.onPoints, BMSZ.Counting.CartanSp.Langlands.onPoints_action, BMSZ.Counting.CartanSp.Langlands.class_fixed, BMSZ.Counting.CartanSp.Langlands.conjugator, BMSZ.Counting.CartanSp.Langlands.conjugator_eq, BMSZ.Counting.CartanSp.Langlands.compare_conjugator, BMSZ.Counting.CartanSp.Langlands.actual_change}
+  \leanok
+  \uses{thm:matrix_sp_families,lem:matrix_sp_cover,prop:sp_actions}
+  The cross action of (4.5) on all $\Gamma_\nu$ and the pullback
+  by real conjugation correspond to the two commuting actions on
+  frames. The bijection descends to real conjugacy classes,
+  preserving cross stabilizers and their imaginary characters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At the base weight, the difference of two doubled
+  differentials before and after a cross move is even in
+  every coordinate. Indeed the coloring is unchanged, and
+  the parity of the imaginary shift depends only on the kind
+  of axis. Denote the half difference by $\beta$. On the
+  split signs this is precisely the tensor exponent of
+  Proposition~\ref{prop:sp_actions}. On exponential rays the
+  differential determines the quotient of characters. At
+  any translated weight $\nu$ the exponent becomes
+  $\beta+\xi'\nu-\xi\nu$. The tensor character comes from
+  the base torus, so the central sign is preserved.
+
+  Real conjugation pulls back the characters on each component
+  by Lemma~\ref{lem:matrix_sp_cover} and transports the
+  differential by Proposition~\ref{prop:matrix_sp_root_test}.
+  This identifies the full pullback on every weight. For a
+  stabilizing $w$, the real element returning the chart has
+  image $\xi w\xi^{-1}$. Faithfulness on weight lines makes
+  it unique, so the imaginary character agrees with that read
+  from the frame.
+\end{proof}

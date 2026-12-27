@@ -1,0 +1,83 @@
+\chapter{Uniform moderate growth of the actual recursion}
+\label{chap:good_growth}
+
+\begin{lemma}[An open quotient preserves uniform moderate growth]
+  \label{lem:gw_transfer}
+  \lean{BMSZ.Theory.GoodGrowth.transfer}
+  \leanok
+  Let $f\colon E\to F$ be a continuous open linear map
+  intertwining two actions $a,b$ with $F$ locally convex.
+  Fix a positive weight $w$. If every continuous seminorm
+  $p$ on $E$ admits a continuous seminorm $r$ and an
+  integer $n\geq0$ with
+  \[
+     p(a(g)x)\leq w(g)^n r(x),
+  \]
+  then the same assertion holds on $F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a continuous seminorm $p$ on $F$ apply the bound
+  to $p\circ f$, obtaining $r,n$. Openness gives a
+  continuous seminorm $q$ on $F$ with
+  \[
+    \{q<1\}\subseteq f(\{r<1\}).
+  \]
+  Fix $g,y$. If $d=p(b(g)y)/w(g)^n>q(y)$, choose a
+  preimage of $y/d$ of $r$-seminorm strictly less than
+  one. The estimate at this preimage contradicts the
+  definition of $d$. Thus $q,n$ work simultaneously
+  for all $g,y$.
+\end{proof}
+
+\begin{proposition}[One exponent for each seminorm]
+  \label{prop:gw_growth}
+  \lean{BMSZ.Theory.GoodGrowth.Moderate, BMSZ.Theory.GoodGrowth.scalar, BMSZ.Theory.GoodGrowth.quotient, BMSZ.Theory.GoodGrowth.twist, BMSZ.Theory.GoodGrowth.lifted, BMSZ.Theory.GoodGrowth.series}
+  \leanok
+  \uses{lem:gw_transfer,thm:tests_osc_growth,thm:tests_growth}
+  Each space in the painted recursion has uniform
+  moderate growth for the exponential of the sum of
+  absolute Cartan coordinates. This includes the
+  Hausdorff full lift of every source with the topology
+  used in the construction.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A unitary character preserves seminorms on a line.
+  For the full lift the target acts only on the
+  oscillator factor. The oscillator estimate and its
+  extension to the completed projective tensor product
+  give a uniform bound before taking coinvariants.
+  The quotient map is open, so
+  Lemma~\ref{lem:gw_transfer} applies to the Hausdorff
+  quotient. Multiplication by the final unitary character
+  leaves all seminorms unchanged.
+\end{proof}
+
+\begin{theorem}[The domain of the compact Sobolev theorem]
+  \label{thm:gw_regular}
+  \lean{BMSZ.Theory.GoodGrowth.Operators, BMSZ.Theory.GoodGrowth.operators, BMSZ.Theory.GoodGrowth.Regular, BMSZ.Theory.GoodGrowth.regular, BMSZ.Theory.GoodGrowth.CompactTopology, BMSZ.Theory.GoodGrowth.sobolev}
+  \leanok
+  \uses{prop:gw_growth,thm:gr_all,lem:gd_generator,lem:family_dual_directions,thm:ten_series}
+  On a preceding row of the actual recursion, all
+  one-parameter subgroups have continuous differential
+  operators. The source is complete, irreducible, of
+  uniform moderate growth and has the prescribed
+  invariant central character. Hence the classical
+  compact Sobolev topology input for such representations
+  supplies the seminorm statement for the Hilbert
+  completion used by the integral.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Theorem~\ref{thm:gr_all} to choose a generator
+  for each direction. Lemma~\ref{lem:gd_generator}
+  gives a continuous derivative operator and the
+  derivative identity at every time. Apply
+  Proposition~\ref{prop:gw_growth} and the preceding
+  row of the analytic induction. Choose the invariant
+  form supplied by that same row. The remaining
+  Harish-Chandra input says that all words in compact
+  derivatives of its Hilbert norm generate the smooth
+  topology. It is used only on the regular source.
+\end{proof}

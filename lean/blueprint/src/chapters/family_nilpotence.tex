@@ -1,0 +1,115 @@
+\chapter{Nilpotent support from compact multiplicities}
+\label{chap:family_nilpotence}
+
+For the intermediate group in Lemma~7.9(d) one needs a
+support bound before taking a second full lift. This chapter derives
+the bound from ordinary admissibility. It applies to the entire
+nilpotent cone and uses no information about the orbit attached
+to a representation in Theorem~10.9.
+
+Let $K$ be the compact group, $\pi$ a representation on a Hausdorff
+locally convex space $E$, and $F$ a good filtration of its compact
+finite vectors. Its first step is indexed by $1$, with $F_0=0$.
+Write $M=\operatorname{gr}_F E$ and $R$ for the polynomial ring
+with generators labelled by all linear functionals on
+$\operatorname{End}(V)$. A generator acts by a degree one symbol.
+Use the compact measure $dk$ and continuous scalar kernels $\kappa$
+whose translates span a finite-dimensional space. We assume that
+compact averages exist and that each such kernel acts on $E$ with
+finite rank.
+
+\begin{lemma}[A finite rank average in high degrees]
+  \label{lem:family_nil_cutoff}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.High, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.high_zero, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.High.add, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.High.smul, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.High.shift, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.High.positive, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.high_power}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.Reproduces, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.Reproduces.mul, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.reproduces_term, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.Reproduces.slot, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.cutoff}
+  \leanok
+  A homogeneous $u\in M$ has a kernel $\kappa$ as above such that
+  \[
+    \ell(u)=\int_K\kappa(k)\ell(k^{-1}u)\,dk
+    \qquad(\ell\in M^*).
+  \]
+  For fixed $\kappa$ there is $N$ such that every vector in
+  degrees greater than $N$ satisfying this identity is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a representative of $u$ in its finite-dimensional
+  filtration step. A matrix coefficient kernel reproducing that
+  representative also reproduces its symbol. This argument takes
+  no integral in the graded module itself.
+
+  Let $S\subset E$ be a finite-dimensional space containing
+  the image of the average for $\kappa$. Choose $N$ so that
+  $S\cap F_n$ is constant for $n\geq N$. For a graded vector
+  satisfying the identity, consider a representative
+  $z\in F_{n+1}$ of its component in degree $n+1$ and let
+  $y\in S$ be the average of $z$. Continuous functionals on
+  $E/F_n$ separate points since $F_n$ is finite-dimensional
+  and closed. Testing the identity against them gives
+  $z-y\in F_n$. If $n\geq N$, then
+  $y\in S\cap F_{n+1}=S\cap F_n$, so the component is zero.
+\end{proof}
+
+\begin{lemma}[Invariant polynomial actions]
+  \label{lem:family_nil_invariant}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.kills_term, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.invariant}
+  \leanok
+  \uses{lem:family_nil_cutoff}
+  If $p(0)=0$ and multiplication by $p\in R$ commutes with $K$
+  on $M$, then $p\in\sqrt{\operatorname{Ann}_R M}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a homogeneous $u$, choose $\kappa$ as in
+  Lemma~\ref{lem:family_nil_cutoff}. It reproduces $p^j u$
+  for all $j$, by composing functionals with multiplication.
+  Each nonconstant monomial raises degree by at least one, so
+  $p^j u$ lies entirely in degrees greater than $j$.
+  The lemma therefore gives $p^N u=0$ for a suitable $N$.
+  The ascending chain of kernels of the powers of $p$ stabilizes
+  since the good filtration makes $M$ Noetherian over $R$.
+  One power therefore kills all homogeneous vectors and hence
+  their finite sums.
+\end{proof}
+
+\begin{theorem}[The regular nilpotent bound]
+  \label{thm:family_nil_bound}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.same_action, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.characteristic, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.nilpotent, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.matrix, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.below, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.NilSupport.annihilates}
+  \leanok
+  \uses{lem:family_nil_invariant,lem:family_parabolic_points,lem:family_recognition_power}
+  Take the native noncompact directions and suppose the graded
+  compact action extends algebraically and is compatible with
+  the action on the variables by conjugation. Put $a=\dim V$.
+  Every matrix point $x$ of the support then satisfies
+  \[
+      x^a=0,\qquad \operatorname{rank}(x^j)\leq\max(a-j,0).
+  \]
+  For each $b\geq0$, some power of the input ideal for the
+  column list $(b,1^a)$ kills $M$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equality as polynomial functions on matrices implies equality
+  of the corresponding operators on $M$. Indeed, expand in a
+  basis of the matrix space as in
+  Lemma~\ref{lem:family_parabolic_points}. The expansions agree
+  over the infinite field $\mathbf C$, and the linearity of
+  the symbols identifies the resulting actions.
+  Thus every conjugation invariant polynomial acts by an
+  operator commuting with $K$.
+
+  For $t\in\mathbf C$ apply Lemma~\ref{lem:family_nil_invariant}
+  to $\det(tI-X)-t^a$. It vanishes at every supported point,
+  so $x$ has characteristic polynomial $T^a$. Cayley--Hamilton
+  gives $x^a=0$, also in dimension zero.
+  The successive drops in $\operatorname{rank}(x^j)$ are
+  nonincreasing, being dimensions of
+  $\ker x\cap\operatorname{im}(x^j)$. A zero drop forces
+  all later ranks to be constant and thus zero. Until that
+  point each drop is at least one. This proves the inequalities.
+  The moment descent in dimension $a$ deletes the first column
+  from $(b,1^a)$. The ranks just proved are precisely its bounds.
+  Apply Lemma~\ref{lem:family_parabolic_points} to pass from matrix
+  points to the full support and Lemma~\ref{lem:family_recognition_power}
+  to obtain the required power of the ideal.
+\end{proof}

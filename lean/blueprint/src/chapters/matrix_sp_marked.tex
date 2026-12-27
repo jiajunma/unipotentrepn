@@ -1,0 +1,88 @@
+\chapter{The symplectic parameter table on the given space}
+\label{chap:matrix_sp_marked}
+
+\begin{proposition}[The Cartans of each rank]
+  \label{prop:matrix_sp_shapes}
+  \lean{BMSZ.Counting.RealMatrix.TypeSpModel.Input, BMSZ.Counting.RealMatrix.TypeSpModel.At, BMSZ.Counting.RealMatrix.TypeSpModel.Input.exists_at, BMSZ.Counting.RealMatrix.TypeSpModel.Input.presentation, BMSZ.Counting.RealMatrix.TypeSpModel.Input.complete, BMSZ.Counting.RealMatrix.TypeSpModel.Input.conjugate_iff}
+  \leanok
+  \uses{thm:matrix_sp_charts,prop:matrix_sp_unique}
+  Let $V$ be a classical space with $\epsilon=d=-1$ and
+  grading signature $(n,n)$. Conjugacy classes of real Cartans
+  in the base group correspond bijectively to
+  \[
+    (t,a,k)\qquad 2t+a+k=n.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The generic simultaneous eigenspaces give the Cartan chart.
+  Its second compact block is empty since $d=-1$. Its signature
+  is $(2t+k+a,2t+k+a)$, proving the constraint and, by the
+  isometry classification, existence of every such chart.
+  Real conjugacy preserves the three cardinalities. Conversely
+  two realizations of one chart differ by a real isometry.
+\end{proof}
+
+\begin{theorem}[Real conjugacy on the original space]
+  \label{thm:matrix_sp_marked}
+  \lean{BMSZ.Counting.RealMatrix.Standard.vector, BMSZ.Counting.RealMatrix.Standard.sameLines, BMSZ.Counting.RealMatrix.Standard.lines_iff, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.read, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.labelled, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.compact}
+  \lean{BMSZ.Counting.RealMatrix.TypeSpModel.Marked, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.isCartan, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.cover, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.character, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.sameCharacter, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.relatedBy, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.Related}
+  \lean{BMSZ.Counting.RealMatrix.TypeSpModel.Marked.character_test, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.related_iff, BMSZ.Counting.RealMatrix.TypeSpModel.Marked.related_equiv, BMSZ.Counting.RealMatrix.TypeSpModel.Actual, BMSZ.Counting.RealMatrix.TypeSpModel.classesEquiv}
+  \leanok
+  \uses{prop:matrix_sp_shapes,thm:matrix_sp_cross,lem:matrix_sp_cover}
+  Fix a shape. A marked family consists of a subgroup $H$,
+  its realization in this chart, an ordered signed labeling
+  of its weight lines and the character family on the
+  determinant cover of $H$. Two such families determine the
+  same real parameter precisely when a real group element
+  carries the subgroups and labeled lines to one another and
+  transports every character. In this comparison conjugate
+  base elements have lifts with the same phase.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The real transporter of two Cartans permutes the lines
+  up to nonzero scalars. The permutation determines a unique
+  real Weyl element $w$. Preservation of the labels says
+  $\xi'=w\xi$. Conjugation in the covering model is the
+  phase-preserving lift of Lemma~\ref{lem:matrix_sp_cover},
+  so the character test is precisely the pullback identity
+  at each translated weight. Conversely $w$ admits an
+  actual compact representative intertwining the subgroups.
+  This gives a bijection of the two quotients, independent
+  of the chosen realization of the chart.
+\end{proof}
+
+\begin{theorem}[Equality of orbit data]
+  \label{thm:matrix_sp_orbits}
+  \lean{BMSZ.Counting.RealMatrix.TypeSpModel.Marked.cross, BMSZ.Counting.RealMatrix.TypeSpModel.classify_action, BMSZ.Counting.RealMatrix.TypeSpModel.return_iff, BMSZ.Counting.RealMatrix.TypeSpModel.character_cross, BMSZ.Counting.RealMatrix.TypeSpModel.returning, BMSZ.Counting.RealMatrix.TypeSpModel.returns_family, BMSZ.Counting.RealMatrix.TypeSpModel.returning_matrix, BMSZ.Counting.RealMatrix.TypeSpModel.unique_return}
+  \lean{BMSZ.Counting.CartanSp.Langlands.move_returns, BMSZ.Counting.CartanSp.Langlands.shifted, BMSZ.Counting.CartanSp.Langlands.select}
+  \lean{BMSZ.Counting.RealMatrix.TypeSpModel.RealOrbits, BMSZ.Counting.RealMatrix.TypeSpModel.toFrames, BMSZ.Counting.RealMatrix.TypeSpModel.match_exists, BMSZ.Counting.RealMatrix.TypeSpModel.matchRows, BMSZ.Counting.RealMatrix.TypeSpModel.enumerate, BMSZ.Counting.RealMatrix.TypeSpModel.subgroupTable, BMSZ.Counting.RealMatrix.TypeSpModel.tableChange, BMSZ.Counting.RealMatrix.TypeSpModel.geometric, BMSZ.Counting.RealMatrix.TypeSpModel.input, BMSZ.Counting.RealMatrix.TypeSpModel.given_geometry}
+  \lean{BMSZ.Theory.Packet.symplectic_input, BMSZ.Theory.Packet.symplecticCartans, BMSZ.Theory.Packet.symplectic_subgroup_frames, BMSZ.Theory.Packet.symplectic_subgroup_representatives, BMSZ.Theory.Packet.frames_of_symplectic_cartans, BMSZ.Theory.Packet.representatives_of_symplectic_cartans}
+  \leanok
+  \uses{thm:matrix_sp_marked,thm:matrix_sp_cross,thm:sp_tables}
+  In each of types $C$ and $M$, quotient the actual marked
+  families by real conjugacy and then by the cross action.
+  Their orbit table agrees with the finite Cartan table,
+  including the embedding of the integral Weyl group and the
+  character of every stabilizer.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate the tensor formula of Theorem~\ref{thm:matrix_sp_cross}
+  on the given subgroup. It preserves the conjugacy relation
+  and gives the action on classes. A fixing element admits a
+  compact representative returning the family, and all returning
+  elements have the same permutation on the weight lines.
+  Changing either orbit representative conjugates its
+  stabilizer and carries its imaginary character along with it.
+  Taking the disjoint union over Proposition~\ref{prop:matrix_sp_shapes}
+  gives a bijection of orbits with this compatibility.
+  Restriction to the integral subgroup preserves it.
+\end{proof}
+
+For an externally specified packet one still identifies its
+geometric parameter table with the marked Cartan table. The
+calculation here gives the comparison from this last table
+to the finite frames. In type $M$ the identification uses
+the covering-group input in Chapter~\ref{chap:matrix_sp_cover}.

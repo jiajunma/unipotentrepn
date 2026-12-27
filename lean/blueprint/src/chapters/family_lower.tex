@@ -70,10 +70,10 @@ nonzero.
   \label{thm:family_lower}
   \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.Howe, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.fock, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.groups, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.size, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.smaller}
   \leanok
-  \uses{lem:family_lower_polynomial,lem:family_lower_compact,thm:fock_graded,prop:family_projection,thm:moment_boundary}
-  Assume the preceding lemma's Harish-Chandra hypotheses for
-  $M$ and finite multiplicities of compact types for $N$.
-  Then $N$ admits the smaller graded presentation in
+  \uses{lem:family_lower_polynomial,lem:family_lower_compact,thm:family_nil_bound,thm:reflection_integral,thm:fock_graded,prop:family_projection,thm:moment_boundary}
+  Assume the first full lift $M$ has a good filtration.
+  Then $N$ has finite multiplicities of compact types.
+  It admits the smaller graded presentation in
   Theorem~\ref{thm:moment_boundary}. In particular every matrix
   in its graded support has rank at most $k-2$.
 \end{theorem}
@@ -81,18 +81,27 @@ nonzero.
   \leanok
   The dimension of $V_U$ is $n+2\max(k-n,0)\geq k$, whereas
   $\dim V_H=k-2$. Thus the polarization chart is available.
-  Its two size parameters can be taken to be
-  $\dim V_U-\dim V_H$ and $\dim V_H$. Only the dimensions
-  enter this use of the chart.
+  Put $a=\dim V_H$ and $b=\dim V_U-a$. Use the auxiliary
+  column list $(b,1^a)$, whose regular descent is $(1^a)$.
+  The closed tensor quotient $M$ is complete. Its good filtration
+  exhausts the compact finite vectors by countably many
+  finite-dimensional subspaces. The Baire argument on each
+  compact isotypic space gives finite multiplicities, so finite
+  kernels act with finite rank.
   By Lemma~\ref{lem:family_lower_compact} the input filtration
-  carries its algebraic compact action. Use the same vacuum
+  carries its algebraic compact action. Theorem~\ref{thm:family_nil_bound}
+  now gives the power of the input ideal needed in the Fock
+  multiplicity argument. Use the same vacuum
   normalization and Schr\"odinger realization as in
   Proposition~\ref{prop:family_projection}.
   The polynomial comparison of Theorem~\ref{thm:fock_graded}
   gives a surjection from the commutative lift of
   $\operatorname{gr} M$ to the graded Fock module.
-  Compact averaging and the finite multiplicity assumption for
-  $N$ give the further graded surjection to $\operatorname{gr} N$.
+  Apply the full lift argument in Theorem~\ref{thm:reflection_integral}.
+  The input bound and the algebraic comparison give finite
+  multiplicities in the dense Fock image and then in $N$.
+  Compact averaging thus gives the further graded surjection
+  to $\operatorname{gr} N$.
   Apply Lemma~\ref{lem:family_lower_polynomial} to the composite.
   Since the final moment factors through $V_H$, every minor of
   size $k-1$ vanishes. The support bound follows from

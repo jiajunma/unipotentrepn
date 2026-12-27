@@ -1,0 +1,166 @@
+\chapter{Standard characters and induction in stages}
+\label{chap:standard_transfer}
+
+We give a way to verify the standard-family tests in
+Proposition~\ref{prop:distribution_wall}. It uses ordinary
+normalized inductions from a common Levi subgroup. This
+also handles virtual evaluations on a wall in Counting (9.5).
+The normalization of the constant term is that of
+Definition~\ref{def:distribution_hc}.
+
+\begin{lemma}[Filtration multiplicities]
+  \label{lem:st_filtration}
+  \lean{BMSZ.Theory.CharacterSpace.Filtration, BMSZ.Theory.CharacterSpace.Filtration.member, BMSZ.Theory.CharacterSpace.complexify, BMSZ.Theory.CharacterSpace.complexify_apply, BMSZ.Theory.CharacterSpace.complexify_succ, BMSZ.Theory.CharacterSpace.record, BMSZ.Theory.CharacterSpace.record_single, BMSZ.Theory.CharacterSpace.Filtration.character, BMSZ.Theory.CharacterSpace.Filtration.unique}
+  \leanok
+  \uses{def:distribution_hc}
+  Let $\pi_i$ be smooth representatives. A finite filtration by
+  closed subrepresentations with open quotient maps onto the
+  $\pi_i$ gives the character $\sum_i m_i\Theta_{\pi_i}$, where
+  $m_i$ counts the quotients of index $i$. For pairwise
+  inequivalent irreducibles the resulting multiplicities are
+  independent of the filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Begin with the zero representation. At each step the short
+  exact sequence adds the character of its last term, and
+  changes the integral multiplicity vector by one basis element.
+  Extension of scalars to $\mathbb C$ respects this addition.
+  Character independence gives equality in every complex
+  coordinate. The map from $\mathbb N$ into $\mathbb C$ is
+  injective.
+\end{proof}
+
+\begin{lemma}[Compact conjugation]
+  \label{lem:st_compact}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.kernel, BMSZ.Theory.CharacterSpace.Parabolic.raw, BMSZ.Theory.CharacterSpace.Parabolic.raw_eq, BMSZ.Theory.CharacterSpace.Parabolic.Compact, BMSZ.Theory.CharacterSpace.Parabolic.Compact.incl, BMSZ.Theory.CharacterSpace.Parabolic.Compact.shift, BMSZ.Theory.CharacterSpace.Parabolic.Compact.invariant, BMSZ.Theory.CharacterSpace.Parabolic.Chain, BMSZ.Theory.CharacterSpace.Parabolic.Chain.remove}
+  \leanok
+  \uses{def:distribution_hc}
+  Write $P=MN$ in $G$ and $Q=HU$ in $M$. Choose maximal
+  compact groups $K_M\subset K_G$ with probability measures.
+  Suppose conjugation by $K_M$ preserves Haar measure on $N$.
+  The normalized constant term $C_P f$ is invariant under
+  $K_M$-conjugation. In particular
+  \[
+     C_Q(C_P f)(h)=\delta_Q(h)^{1/2}
+       \int_U C_P f(hu)\,du.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $l\in K_M$ the modulus at $l^{-1}ml$ equals that at
+  $m$. In the $N$-integral for this conjugate replace $n$ by
+  $lnl^{-1}$. The remaining kernel is exactly the kernel at $m$
+  with $k$ replaced by $lk$. Left invariance on $K_G$ gives
+  the assertion. The integral over $K_M$ of a constant returns
+  that constant.
+\end{proof}
+
+\begin{proposition}[Absolute convergence and transitivity]
+  \label{prop:st_transitive}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.integrand, BMSZ.Theory.CharacterSpace.Parabolic.supported, BMSZ.Theory.CharacterSpace.Parabolic.Chain.joint, BMSZ.Theory.CharacterSpace.Parabolic.Chain.chart, BMSZ.Theory.CharacterSpace.Parabolic.Chain.Absolute, BMSZ.Theory.CharacterSpace.Parabolic.Chain.absolute, BMSZ.Theory.CharacterSpace.Parabolic.Chain.exchange, BMSZ.Theory.CharacterSpace.Parabolic.Chain.transitive, BMSZ.Theory.CharacterSpace.Parabolic.Tests, BMSZ.Theory.CharacterSpace.Parabolic.Tests.transitivity}
+  \leanok
+  \uses{lem:st_compact}
+  Put $D=H(UN)$ and assume the compatible Haar decomposition
+  $U\times N\longrightarrow UN$, $(u,n)\mapsto un$, with the
+  same $K_G$ upstairs. Suppose $UN$ is closed, $\delta_P|_U=1$,
+  and $\delta_D(h)=\delta_Q(h)\delta_P(h)$ on $H$. For a
+  continuous compactly supported test function $f$ the joint
+  integral is absolutely convergent and
+  \[
+       C_Q(C_P f)=C_D f .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Let $S$ be the closed support of $f$. For $k\in K_G$ and
+  $v\in UN$ the condition $f(k^{-1}hvk)\ne0$ implies
+  \[
+       v\in UN\cap\{h^{-1}kyk^{-1}: k\in K_G,\ y\in S\}.
+  \]
+  This intersection is compact since $UN$ is closed. The
+  continuous integrand therefore has compact support on
+  $K_G\times UN$. Haar measure is finite on compact sets.
+  Pull back its integral by the measure preserving product chart.
+  This proves absolute convergence even when the chart is only
+  given as a measurable equivalence. Fubini now gives
+  \[
+    \int_{K_G}\int_{UN} f(k^{-1}hvk)\,dv\,dk
+      = \int_U\int_{K_G}\int_N f(k^{-1}hunk)\,dn\,dk\,du .
+  \]
+  By Lemma~\ref{lem:st_compact} the smaller compact integral has
+  already disappeared. Since $\delta_P(hu)=\delta_P(h)$, the
+  two positive square roots combine to give $\delta_D(h)^{1/2}$.
+\end{proof}
+
+\begin{proposition}[Presentations on a common Levi]
+  \label{prop:st_common}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Virtual, BMSZ.Theory.CharacterSpace.Parabolic.Virtual.transfer_eq, BMSZ.Theory.CharacterSpace.Parabolic.Virtual.unique, BMSZ.Theory.CharacterSpace.Parabolic.test_of_eq, BMSZ.Theory.CharacterSpace.Parabolic.read_of_eq, BMSZ.Theory.CharacterSpace.Parabolic.Stages, BMSZ.Theory.CharacterSpace.Parabolic.Stages.comparison, BMSZ.Theory.CharacterSpace.Parabolic.Presentation, BMSZ.Theory.CharacterSpace.Parabolic.Presentation.transfer_eq}
+  \leanok
+  \uses{lem:st_filtration,prop:st_transitive}
+  Let $a$ and $b$ be standard classes on $M$ and $G$.
+  Suppose they are read from filtrations of the ordinary
+  inductions via $Q$ and $D$ of the same virtual class $z$ on
+  $H$. Assume the ordinary normalized trace formula on those
+  models. Then the distribution of $b$ is the transfer of the
+  distribution of $a$ through $P$. Finite linear combinations
+  and direct ordinary models for $P$ may be used together.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:st_filtration} and the ordinary trace formula give
+  $\Theta_a=\Theta_z\circ C_Q$ and
+  $\Theta_b=\Theta_z\circ C_D$. The test spaces at the three
+  shared groups have been identified. For every $f$,
+  Proposition~\ref{prop:st_transitive} yields
+  \[
+    \Theta_a(C_P f)=\Theta_z(C_Q(C_P f))
+       =\Theta_z(C_D f)=\Theta_b(f).
+  \]
+  Apply linearity to the virtual coefficients. In particular
+  the argument applies if either evaluation on a wall is zero.
+\end{proof}
+
+\begin{theorem}[Construction of both maps in Counting (9.5)]
+  \label{thm:st_wall}
+  \lean{BMSZ.Theory.Langlands.SmallEvaluation, BMSZ.Theory.Langlands.SmallEvaluation.map, BMSZ.Theory.Langlands.SmallEvaluation.standard_full, BMSZ.Theory.Langlands.SmallEvaluation.extend, BMSZ.Theory.Langlands.SmallEvaluation.unique}
+  \lean{BMSZ.Theory.Langlands.SmallStandards, BMSZ.Theory.Langlands.SmallStandards.transfer, BMSZ.Theory.Langlands.SmallStandards.standard, BMSZ.Theory.Langlands.SmallStandards.small, BMSZ.Theory.Langlands.SmallStandards.first_eq}
+  \lean{BMSZ.Theory.Langlands.MixedStandards, BMSZ.Theory.Langlands.MixedStandards.tests, BMSZ.Theory.Langlands.MixedStandards.source, BMSZ.Theory.Langlands.MixedStandards.actual}
+  \leanok
+  \uses{prop:st_common,prop:langlands_94,prop:langlands_95}
+  Give the evaluated standard classes the presentations of
+  Proposition~\ref{prop:st_common}, both for the bad factor and
+  for the full parabolic. Use the coherent standard labels of
+  Proposition~\ref{prop:langlands_94}. Then the small map
+  $I_b$ is obtained by reading the normalized transfer in the
+  independent basis of bad characters. The full map is uniquely
+  determined and is
+  \[
+         I=\varphi_\lambda\circ(I_b\otimes 1).
+  \]
+  On a pair of simple Levi labels it gives the distribution of
+  the actual normalized induction of the specified Levi model.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a linear left inverse of the expansion in irreducible
+  bad characters. Its values off the image are immaterial.
+  Indeed the standard presentations show that the transfers of
+  evaluated standard families lie in the image and give their
+  exact coordinates. Evaluation is surjective and the standard
+  families form a basis. This proves the assertion on all small
+  characters. Apply the coherent inclusion to a standard
+  tensor. Commutation with evaluation and
+  Proposition~\ref{prop:langlands_94} give the required full
+  standard value. Such evaluated tensors span, proving
+  uniqueness as in Proposition~\ref{prop:langlands_95}.
+
+  Expand in the tensor basis of the two irreducible Levi
+  blocks and send each basis tensor to the trace of its actual
+  Levi representation. This also works on a common central
+  quotient. Proposition~\ref{prop:st_common} verifies the
+  standard tests. Extending linearly and applying the ordinary
+  trace formula identifies the distribution of the induced
+  action. Specialization still requires the ordinary models
+  realizing the indicated standards and their common Levi data.
+\end{proof}
