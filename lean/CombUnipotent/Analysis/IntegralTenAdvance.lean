@@ -43,7 +43,9 @@ theorem induction_step (D : T.Theory) (hp : Predecessor A) (h : Result X)
     oscillator_step (dk := (Measure.haar (G := S.native.K)).inv) D.cat.primitive T.compat hz T.after_sq S.add
       D.good D.cat.cont D.cat.separates hu D.finite M.full M.integral M.equal M.visible
       b.dense hl hb
-  refine ⟨⟨hh.nonzero,hh.simple,?_,T.genuine,hh.cycle,hh.visible,hz,hh.ann⟩,he⟩
+  have hc : @CompleteSpace T.rep.E (IsTopologicalAddGroup.rightUniformSpace _) :=
+    QuotientAddGroup.completeSpace_right _ (differences T.Ω T.input).toAddSubgroup
+  refine ⟨⟨hh.nonzero,hh.simple,?_,T.genuine,hh.cycle,hh.visible,hz,hh.ann,hc⟩,he⟩
   let W := CompletedTensor b.U (Model T.l) ⧸ Λ.matrix.form.flip.ker
   exact ⟨{ U := W
            pair := C

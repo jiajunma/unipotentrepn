@@ -47,10 +47,14 @@ theorem central : Infinitesimal X.d A.center.incl (A.center.character A.rows) :=
 theorem result : Result X := by
   have h := B.cat.primitive.algebraic B.origin B.line.nonzero B.line.irreducible
     X.compat B.central
-  refine ⟨B.line.nonzero,B.line.irreducible,⟨B.line.witness (small_rank B.size)⟩,
-    B.genuine,B.origin,h.2,B.central,?_⟩
   have : FiniteDimensional ℂ X.E :=
     FiniteDimensional.of_injective B.line.coord.toLinearEquiv.toLinearMap B.line.coord.injective
+  have hc : @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSpace _) := by
+    let : UniformSpace X.E := IsTopologicalAddGroup.rightUniformSpace _
+    let : IsUniformAddGroup X.E := isUniformAddGroup_of_addCommGroup
+    exact FiniteDimensional.completeSpace ℂ X.E
+  refine ⟨B.line.nonzero,B.line.irreducible,⟨B.line.witness (small_rank B.size)⟩,
+    B.genuine,B.origin,h.2,B.central,?_,hc⟩
   rw [← h.1]
   exact Set.ext fun _ ↦ ⟨fun hr y _ ↦ hr y,fun hr y ↦ hr y (by
     unfold FiniteOrbit

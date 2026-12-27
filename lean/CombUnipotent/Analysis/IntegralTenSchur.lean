@@ -59,11 +59,9 @@ theorem Theta.Theory.unique {T : Theta S X x} (D : T.Theory) (r : Result T.rep) 
   have : CompactSpace S.native.K := S.native.compact
   have : SecondCountableTopology S.native.K :=
     Topology.IsInducing.subtypeVal.secondCountableTopology
-  have hc : @CompleteSpace T.rep.E (IsTopologicalAddGroup.rightUniformSpace _) :=
-    QuotientAddGroup.completeSpace_right _ (differences T.Ω T.input).toAddSubgroup
   have hs (u : T.rep.E) : Continuous fun k ↦ T.rep.π (D.cat.i k)⁻¹ u :=
     (T.rep.strong u).comp D.cat.cont.inv
-  have ha := admissible (dk := (Measure.haar (G := S.native.K)).inv) hc hs D.finite
+  have ha := admissible (dk := (Measure.haar (G := S.native.K)).inv) r.complete hs D.finite
   have := compact_right (Measure.haar (G := S.native.K))
   have := inversion (Measure.haar (G := S.native.K))
   rw [Measure.inv_eq_self] at ha

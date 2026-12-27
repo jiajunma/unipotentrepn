@@ -127,6 +127,9 @@ structure Result (X : Smooth S) : Prop where
   visible : S.cycle ≠ 0
   central : Infinitesimal X.d S.center.incl (S.center.character S.rows)
   annihilator_eq : annihilator X.d = S.ideal
+  /-- The next comparison of smooth matrix coefficients takes place on
+  a complete space. The line and each full lift supply this property. -/
+  complete : @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSpace _)
 
 end InductionStep
 
