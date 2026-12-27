@@ -1162,3 +1162,7 @@ import CombUnipotent.Cayley.GroupProduct
 import CombUnipotent.Cayley.Projection
 import CombUnipotent.Cayley.Commutator
 import CombUnipotent.Cayley.Splitting
+import CombUnipotent.Cayley.Burnside
+import CombUnipotent.Cayley.CompactAdjoint
+import CombUnipotent.Cayley.Reductive
+import CombUnipotent.Cayley.Radical
