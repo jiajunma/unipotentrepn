@@ -92,6 +92,67 @@ orthogonal group of [BMSZb].
   by dots are forced. Terms with $m_j=0$ contribute a factor of one.
 \end{proof}
 
+\begin{theorem}[Exact range of the overcount in Definition 8.5]
+  \label{thm:raw_bad_count}
+  \lean{BMSZ.Counting.Bad.finiteInk, BMSZ.Counting.Bad.finiteRaw, BMSZ.Counting.Bad.empty_iff_cols}
+  \lean{BMSZ.Counting.Bad.dots, BMSZ.Counting.Bad.bottoms, BMSZ.Counting.Bad.rawDots, BMSZ.Counting.Bad.rawBottoms}
+  \lean{BMSZ.Counting.Bad.rawDots_common, BMSZ.Counting.Bad.rawBottoms_common, BMSZ.Counting.Bad.common_empty, BMSZ.Counting.Bad.common_quaternionic}
+  \lean{BMSZ.Counting.Bad.all_common_iff, BMSZ.Counting.Bad.common_iff_uniform, BMSZ.Counting.Bad.paint_lt_raw_iff, BMSZ.Counting.Bad.raw_eq_paint_iff, BMSZ.Counting.Bad.raw_strict}
+  \lean{BMSZ.Counting.Bad.raw_eq_gl_iff, BMSZ.Counting.Bad.gl_lt_raw_iff, BMSZ.Counting.Bad.raw_eq_count_iff, BMSZ.Counting.Bad.count_lt_raw_iff}
+  \leanok
+  \uses{lem:bad_dots_test, lem:bad_pair, prop:bad_gl}
+  Write $R(\mu,s)$ for the number given by the three printed conditions
+  alone. For the bad diagrams in (8.6)--(8.7), the following are equivalent.
+  \begin{enumerate}
+    \item Every independent pair has the same dot set on both sides.
+    \item $R(\mu,s)=b(\lambda)$.
+    \item $\mu$ is empty or $s\in\{C^*,D^*\}$.
+  \end{enumerate}
+  For every nonempty bad diagram of ordinary type the printed count is
+  strictly larger than $b(\lambda)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The all-dot pair has common dots exactly when each column height
+  $h$ of $\mu$ is even. In ordinary types there is another legal
+  independent pair. Put a $d$ at the bottom of every nonempty left
+  column and dots elsewhere. The remaining heights
+  $\max(\lceil h/2\rceil-1,0)$ decrease weakly, so this defines a
+  painting. Agreement with the all-dot right side now requires every
+  positive $h$ to be odd. Together the two tests force $\mu$ to be
+  empty.
+
+  For quaternionic types only the all-dot pair is possible and all
+  column heights in the bad diagram are even. This proves the
+  equivalence on paintings. Each painting is determined by its
+  restriction to a finite set of cells, so the proper inclusion of
+  the corrected set strictly lowers its cardinality. Apply
+  Proposition~\ref{prop:bad_gl} to this corrected set.
+\end{proof}
+
+\begin{corollary}[Size of the printed set in ordinary types]
+  \label{cor:raw_bad_exact}
+  \lean{BMSZ.Counting.Bad.bottomEquiv, BMSZ.Counting.Bad.raw_square, BMSZ.Counting.Bad.twoStrips, BMSZ.Counting.Bad.ordinaryOddEquiv, BMSZ.Counting.Bad.raw_sum}
+  \leanok
+  \uses{thm:raw_bad_count, prop:bad_gl}
+  In types $C,D$ one has $R(\mu,s)=b(\lambda)^2$.
+  In types $B,\widetilde C$ write $L$ for the left half and let
+  $\mathcal S(L)$ consist of the subdiagrams obtained by deleting at
+  most one box per column. Then
+  \[
+     R(\mu,s)=\sum_{\nu\in\mathcal S(L)}|\mathcal S(\nu)|.
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  For $C,D$ the halves coincide. The only extra letter is $d$ on
+  the left and $c$ on the right. Replacing $d$ by $c$ identifies
+  the two independent choices, with the common-dot condition imposing
+  the graph of this bijection. For $B,\widetilde C$ the right side is
+  forced. On the left erase $d$ and then $c$. This gives two successive
+  strip deletions. Reversing the deletions recovers the painting.
+\end{proof}
+
 \section{Relevance and reduction}
 
 \begin{proposition}[The rank calculation of Counting Proposition 2.19]
@@ -172,6 +233,114 @@ orthogonal group of [BMSZb].
   multiplicity identity gives cardinality zero.
 \end{proof}
 
+\section{The split Cartan parameter of Counting, Proposition 9.3}
+
+\begin{definition}[The two parts of the character on page 62]
+  \label{def:block_chars}
+  \lean{BMSZ.Counting.BlockSigns.Param, BMSZ.Counting.BlockSigns.Param.ν, BMSZ.Counting.BlockSigns.Carries, BMSZ.Counting.BlockSigns.carries_iff, BMSZ.Counting.BlockSigns.orbitRel, BMSZ.Counting.BlockSigns.orbit, BMSZ.Counting.BlockSigns.orbit_eq}
+  \lean{BMSZ.Counting.BlockSigns.Coords, BMSZ.Counting.BlockSigns.weight, BMSZ.Counting.BlockSigns.parameter, BMSZ.Counting.BlockSigns.parameter_δ, BMSZ.Counting.BlockSigns.parameter_ν, BMSZ.Counting.BlockSigns.trivialRank, BMSZ.Counting.BlockSigns.arrange}
+  \leanok
+  \uses{def:paired, prop:a_gl}
+  Let the general linear blocks have lengths $n_j$ and characters
+  $b_j\in\{0,1\}$, where $1$ denotes the sign character. Number the
+  pairs $(j,i)$ with $0\le i<n_j$ by the Cartan coordinates. Put
+  \[
+    \delta_{j,i}=b_j,\qquad
+    \nu_{j,i}=\frac{n_j-1-2i}{2}.
+  \]
+  For a subgroup $W$ of the signed permutations, take the orbit of
+  $(\delta,\nu)$ under simultaneous permutations and the prescribed
+  sign changes on $\nu$. Inversion leaves $\delta$ unchanged.
+\end{definition}
+
+\begin{lemma}[Recovering the multiplicities of the blocks]
+  \label{lem:block_orbit}
+  \lean{BMSZ.Counting.BlockSigns.hits, BMSZ.Counting.BlockSigns.mass, BMSZ.Counting.BlockSigns.mass_orbit, BMSZ.Counting.BlockSigns.blocks, BMSZ.Counting.BlockSigns.mass_step, BMSZ.Counting.BlockSigns.recover}
+  \lean{BMSZ.Counting.BlockSigns.reorder, BMSZ.Counting.BlockSigns.match_blocks, BMSZ.Counting.BlockSigns.orbit_iff_blocks}
+  \leanok
+  \uses{def:block_chars}
+  For $k\ge0$ define
+  \[
+    M_b(k)=\#\{t:\delta_t=b,\ 2\nu_t=k\}
+          +\#\{t:\delta_t=b,\ 2\nu_t=-k\}.
+  \]
+  Let $m_b(d)$ count blocks of length $d$ and character $b$.
+  Then $M_b(k)$ depends only on the orbit and
+  \[
+    M_b(k)=M_b(k+2)+2m_b(k+1).
+  \]
+  If all lengths are positive and $W$ contains all pure permutations,
+  two parameters obtained this way have the same orbit if and only if
+  their multisets of pairs $(n_j,b_j)$ agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reflection of one coordinate interchanges its two tests in the
+  sum. Within a block, reversing the order negates the doubled weights.
+  The two tests therefore contribute equally, including at zero.
+  Compare the test for $k$ with that for $k+2$ one position earlier.
+  Only a highest weight equal to $k$ contributes to the difference.
+  Conversely match blocks separately at each length and character.
+  Matching corresponding positions within those blocks gives a pure
+  permutation of the Cartan coordinates.
+\end{proof}
+
+\begin{theorem}[The finite map $\mathcal P$ in Proposition 9.3]
+  \label{thm:block_parameter}
+  \lean{BMSZ.Counting.BlockSigns.card_coords, BMSZ.Counting.BlockSigns.chars, BMSZ.Counting.BlockSigns.chars_iff, BMSZ.Counting.BlockSigns.chars_suffix, BMSZ.Counting.BlockSigns.suffix, BMSZ.Counting.BlockSigns.chars_recover, BMSZ.Counting.BlockSigns.chars_mass, BMSZ.Counting.BlockSigns.chars_injective}
+  \lean{BMSZ.Counting.BlockSigns.recover_painting, BMSZ.Counting.BlockSigns.orbit_iff_painting, BMSZ.Counting.BlockSigns.arrange_δ, BMSZ.Counting.BlockSigns.arrange_ν, BMSZ.Counting.BlockSigns.labels, BMSZ.Counting.BlockSigns.labels_bottom}
+  \lean{BMSZ.Counting.BlockSigns.numbering, BMSZ.Counting.BlockSigns.splitParam, BMSZ.Counting.BlockSigns.split_δ, BMSZ.Counting.BlockSigns.split_ν, BMSZ.Counting.BlockSigns.split_recover, BMSZ.Counting.BlockSigns.finiteP, BMSZ.Counting.BlockSigns.finiteP_injective}
+  \lean{BMSZ.Counting.BlockSigns.finiteP_eq_iff, BMSZ.Counting.BlockSigns.split_D, BMSZ.Counting.BlockSigns.paintings_injective}
+  \leanok
+  \uses{lem:block_orbit, prop:bad_gl}
+  Use the rows of $\lambda$ as block lengths and read the sign bit
+  from the bottom letter $d$ in the corresponding column of $\mu$.
+  Listing the trivial blocks first gives exactly
+  $\delta_\ell$ with $\ell=\sum_{b_j=0}n_j$. The split coordinates
+  form the consecutive strings of Definition~\ref{def:block_chars}.
+  The orbit determines the general linear painting and hence the
+  original bad painting. For the even signed permutations in type $D$
+  it is independent of the block numbering.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Concatenate the strings of the two groups of blocks in turn.
+  Lemma~\ref{lem:block_orbit} applies to every numbering and recovers
+  $m_1(n_j)$. Deleting the final $d$-strip leaves weakly decreasing
+  column heights, so at any fixed height the sign blocks form a suffix.
+  Thus the $j$th character is the sign precisely when
+  \[
+    \#\{i\ge j:n_i=n_j\}\le m_1(n_j).
+  \]
+  The strip and the painting are recovered even with repeated lengths.
+  Apply Proposition~\ref{prop:bad_gl} to return to the two bad diagrams.
+  Pure permutations have even sign-change parity.
+\end{proof}
+
+\begin{corollary}[The induction map under the Cartan factorization]
+  \label{cor:block_induction}
+  \lean{BMSZ.Counting.BlockSigns.factor_injective, BMSZ.Counting.BlockSigns.prop_9_3_cartan, BMSZ.Counting.BlockSigns.prop_9_3_quaternionic}
+  \leanok
+  \uses{thm:block_parameter, prop:bad_gl}
+  Assume the source of (9.3) is identified with the general linear
+  paintings and the finite target has cardinality at most the number
+  of bad paintings. In the ordinary cases assume that (9.3) takes
+  values in this target and, in the ambient representation set, has
+  the form $X\circ\mathcal P$ for the specified signed Weyl model
+  and an injective $X$. Then (9.3) is bijective. In quaternionic
+  types the conclusion needs only the source identification, the
+  upper bound and a map to this target.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:block_parameter} gives injectivity of the composite.
+  In the quaternionic cases the source has one element. In both cases
+  the bound and Proposition~\ref{prop:bad_gl} force surjectivity.
+  The real Cartan identification, the assertion on irreducibility,
+  Vogan's injection and the factorization remain representation-theoretic
+  inputs.
+\end{proof}
+
 \section{A count without enumerating paintings}
 
 \begin{lemma}[The ordered signature from one exponent]
@@ -218,4 +387,286 @@ orthogonal group of [BMSZb].
   primitive pairs from it directly agrees with normalization.
   Use Lemma~\ref{lem:dense_signatures} for the second factor, and
   Proposition~\ref{prop:bad_gl} for the first.
+\end{proof}
+
+\section{The combinatorial count for complex groups}
+\label{sec:complex_groups_count}
+
+\begin{theorem}[Counting, Section 2.9, right hand side]
+  \label{thm:complex_groups_count}
+  \lean{BMSZ.Counting.ComplexGroups.Label, BMSZ.Counting.ComplexGroups.Label.root, BMSZ.Counting.ComplexGroups.Valid, BMSZ.Counting.ComplexGroups.valid_A}
+  \lean{BMSZ.Counting.ComplexGroups.valid_classical, BMSZ.Counting.ComplexGroups.pairs, BMSZ.Counting.ComplexGroups.indices, BMSZ.Counting.ComplexGroups.count}
+  \lean{BMSZ.Counting.ComplexGroups.count?, BMSZ.Counting.ComplexGroups.indices_A, BMSZ.Counting.ComplexGroups.indices_eq, BMSZ.Counting.ComplexGroups.card_indices}
+  \lean{BMSZ.Counting.ComplexGroups.count?_spec, BMSZ.Counting.ComplexGroups.count?_none, BMSZ.Counting.ComplexGroups.count?_positive, BMSZ.Counting.ComplexGroups.count?_A}
+  \lean{BMSZ.Counting.ComplexGroups.count?_classical, BMSZ.Counting.ComplexGroups.canonical, BMSZ.Counting.ComplexGroups.reduction_valid, BMSZ.Counting.ComplexGroups.valid_split_iff}
+  \lean{BMSZ.Counting.ComplexGroups.reduction_indices, BMSZ.Counting.ComplexGroups.reduction, BMSZ.Counting.ComplexGroups.count?_of_split, BMSZ.Counting.ComplexGroups.count?_one_iff}
+  \lean{BMSZ.Counting.ComplexGroups.count?_very_even}
+  \leanok
+  \uses{lem:decompose_mixed, lem:primitive_pairs}
+  Given a label in $\{A^{\mathbb C},B^{\mathbb C},C^{\mathbb C},
+  D^{\mathbb C},\widetilde C^{\mathbb C}\}$, the rank $n$ and the
+  full row list $\lambda$, the program
+  \texttt{BMSZ.Counting.ComplexGroups.count?} requires positive
+  rows in weakly decreasing order. In type $A$ it requires size
+  $n$. In the other cases the size is $2n+1$ for $C^{\mathbb C}$
+  and $2n$ otherwise, and each length of bad parity must occur
+  with even multiplicity.
+
+  The program returns \texttt{none} exactly outside this domain.
+  Every valid input has a positive count. Type $A$ gives one.
+  In the other cases decompose
+  $\lambda=g\sqcup_r b\sqcup_r b$ as in (2.9). The two smaller
+  inputs $b,g$ are valid at ranks $|b|,n-|b|$ for type $A$ and
+  the original label respectively. Conversely a unique split into
+  a valid good part and a valid general linear block of bad parity,
+  with the stated ranks, characterizes a valid input. The parameter
+  set is unchanged
+  on passing to $g$, and its cardinality is
+  \[
+       2^{\#\operatorname{PP}_\star(g)}.
+  \]
+  This equals one exactly when every strict drop at a prescribed
+  pair of $g$ is an odd final row followed by zero. In particular
+  the count for a very even type $D$ partition is one per orbit.
+\end{theorem}
+\begin{proof}
+  \leanok
+  It suffices to test the input lengths. Every other length
+  has multiplicity zero. Lemma~\ref{lem:decompose_mixed}
+  gives the canonical split and
+  $|\lambda|=|g|+2|b|$. Conversely, merging a valid good part with
+  two copies of the bad part gives the required size and even
+  multiplicities at all bad lengths. Selecting good rows a second time
+  leaves $g$ unchanged. Thus the set of all subsets of primitive
+  pairs is identical before and after reduction. The type $A$
+  parameter is the single empty selection. For the other labels
+  apply Lemma~\ref{lem:primitive_pairs}. A strict drop between
+  two positive rows of $g$ always contributes a primitive pair.
+  At zero padding the drop contributes exactly in the even-row
+  cases. A very even partition in type $D$ has empty good part.
+\end{proof}
+
+\section{The cells of Definition 8.5 and the fibres of Lemma 9.2}
+
+\begin{theorem}[Bad paintings on the actual cells]
+  \label{thm:bad_paper}
+  \lean{BMSZ.Counting.Bad.leftLetters, BMSZ.Counting.Bad.rightLetters, BMSZ.Counting.Bad.Side, BMSZ.Counting.Bad.Ink.paper, BMSZ.Counting.Bad.sideEquiv}
+  \lean{BMSZ.Counting.Bad.Printed, BMSZ.Counting.Bad.printedEquiv, BMSZ.Counting.Bad.AtDot, BMSZ.Counting.Bad.atDot_iff}
+  \lean{BMSZ.Counting.Bad.Matched, BMSZ.Counting.Bad.Corrected, BMSZ.Counting.Bad.matched_iff, BMSZ.Counting.Bad.correctedEquiv}
+  \lean{BMSZ.Counting.Bad.glBoxes, BMSZ.Counting.Bad.correctedGL, BMSZ.Counting.Bad.matched_all_iff}
+  \lean{BMSZ.Counting.Bad.printed_eq_iff, BMSZ.Counting.Bad.printed_overcount_iff, BMSZ.Counting.Bad.corrected_count}
+  \leanok
+  \uses{thm:paper_painting, prop:a_paper_boxes, def:bad_dots, prop:bad_gl, thm:raw_bad_count}
+  Write \(L,R\) for the diagrams of the two half heights.
+  Let \(X\) consist of the pairs of functions on their actual cells
+  satisfying Definition 2.8 and the three bullets in Definition 8.5
+  in isolation. Let \(Y\subseteq X\) impose equal dot sets.
+  These sets identify respectively with the independent and the
+  matched paintings of Definition~\ref{def:bad_dots}.
+  Even without the parity assumption, \(X=Y\) holds exactly for the
+  empty diagram or in a quaternionic type with all column heights even.
+
+  Assume now that the nonzero heights of \(\mu\) have bad parity.
+  Then \(Y\) is in bijection with the GL paintings on the cells of
+  \(\mu\) of type (9.2), with cardinality given by Lemma~9.2
+  of Counting. The three bullets alone give a strict overcount
+  precisely for nonempty \(\mu\) in \(B,C,D,\widetilde C\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend by dots outside each diagram. The four deletion tests
+  give monotonicity, and the alphabets rule out \(s,r\), making
+  both row tests automatic in the inverse direction. Thus restriction
+  is inverse to extension on each side. A dot at a specified position
+  requires a cell there, so the additional equality is precisely
+  equality of the two internal dot sets. Apply the independent count
+  and the GL bijection, then restrict the GL painting to its cells.
+\end{proof}
+
+\begin{theorem}[What the bottom cells determine]
+  \label{thm:bad_paper_bottom}
+  \lean{BMSZ.Counting.Bad.firstStrip, BMSZ.Counting.Bad.jointStrip, BMSZ.Counting.Bad.jointStrip_eq_iff, BMSZ.Counting.Bad.repair}
+  \lean{BMSZ.Counting.Bad.joint_repair, BMSZ.Counting.Bad.repair_val, BMSZ.Counting.Bad.repair_fixed}
+  \lean{BMSZ.Counting.Bad.printedGL, BMSZ.Counting.Bad.printedGL_val, BMSZ.Counting.Bad.printedGL_surjective, BMSZ.Counting.Bad.printedGL_eq_iff, BMSZ.Counting.Bad.printedGL_injective_iff}
+  \lean{BMSZ.Counting.Bad.bottomBox, BMSZ.Counting.Bad.left_pos, BMSZ.Counting.Bad.extend_bottom, BMSZ.Counting.Bad.BottomRelation}
+  \lean{BMSZ.Counting.Bad.printedGL_bottom, BMSZ.Counting.Bad.bottomRelation_iff, BMSZ.Counting.Bad.bottom_unique_matched}
+  \leanok
+  \uses{thm:bad_paper, lem:bad_pair, prop:a_gl}
+  Continue with the bad parity assumption and put \(K(x)=L\setminus d\)
+  for \(x\in X\). There is a retraction \(X\to Y\) preserving \(K(x)\).
+  The resulting map from \(X\) to GL paintings is surjective, and two
+  pairs give the same painting exactly when their diagrams \(K\) agree.
+  In the four ordinary types its graph is the condition in the proof
+  of Counting Lemma 9.2. For every nonempty column of \(\mu\), its
+  bottom cell carries \(d\) exactly when the bottom cell of the
+  corresponding column of \(L\) carries \(d\). Every GL painting
+  has exactly one matched preimage.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Add the heights of \(R\) to those of \(K(x)\). The resulting diagram
+  differs from \(\mu\) by a horizontal strip. Restoring the matched
+  pair by Lemma~\ref{lem:bad_pair} recovers these sums, hence \(K(x)\)
+  by cancellation. It fixes exactly the matched pairs.
+  In the ordinary types the erased strip specifies all the GL signs.
+  Conversely those signs determine the strip and the GL painting.
+  A zero column contributes no sign, so the test needs only genuine
+  cells at the bottom of positive columns.
+\end{proof}
+
+\begin{proposition}[The exact size of each fibre]
+  \label{prop:bad_paper_fibres}
+  \lean{BMSZ.Counting.Bad.Residual, BMSZ.Counting.Bad.printedStrips, BMSZ.Counting.Bad.printedStrips_fst, BMSZ.Counting.Bad.remaining}
+  \lean{BMSZ.Counting.Bad.fibreEquiv, BMSZ.Counting.Bad.fibre_count, BMSZ.Counting.Bad.bottom_fibre_count, BMSZ.Counting.Bad.bottom_product}
+  \lean{BMSZ.Counting.Bad.remaining_d, BMSZ.Counting.Bad.bottom_singleton_iff}
+  \leanok
+  \uses{thm:bad_paper_bottom, lem:a_strip, prop:a_gl}
+  Fix a GL painting \(g\) and write \(K_g\) for the first deletion
+  in its matched preimage. In \(B,\widetilde C\) put \(\nu=K_g\).
+  In \(C,D\) put \(\nu=R\). The number of preimages of \(g\) in \(X\) is
+  \[
+    \prod_{i\geq1} (1+m_i(\nu)),\qquad
+    m_i(\nu)=\#\{\text{columns of }\nu\text{ of height }i\}.
+  \]
+  The fibre is a singleton precisely when every nonempty column of
+  \(\mu\) has height one and ends in \(d\) in \(g\).
+  In either quaternionic type every fibre is a singleton.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Once the \(d\)'s are fixed, choose independent horizontal strips of
+  \(c\)'s in \(K_g\) and \(R\). A forbidden letter forces the empty
+  strip. Drawing the three strips in reverse order gives the inverse.
+  The one permitted strip in the ordinary types has the displayed
+  count, equal to one precisely when \(\nu\) is empty.
+  For even heights, \(R\) is empty only for \(\mu=\varnothing\).
+  For odd heights, a single deletion per column empties \(L\)
+  exactly when all positive heights of \(\mu\) are one and every
+  corresponding sign is marked.
+\end{proof}
+
+\begin{corollary}[Passing from the cells to the split blocks]
+  \label{cor:bad_paper_blocks}
+  \lean{BMSZ.Counting.BlockSigns.glBoxes_extend, BMSZ.Counting.BlockSigns.column_pos, BMSZ.Counting.BlockSigns.labels_glBoxes}
+  \lean{BMSZ.Counting.BlockSigns.fromBoxes, BMSZ.Counting.BlockSigns.labels_fromBoxes, BMSZ.Counting.BlockSigns.orbit_fromBoxes_iff}
+  \lean{BMSZ.Counting.BlockSigns.badDiagram_empty_iff, BMSZ.Counting.BlockSigns.printed_orbit_injective_iff, BMSZ.Counting.BlockSigns.corrected_orbit_injective}
+  \leanok
+  \uses{thm:block_parameter, thm:bad_paper_bottom}
+  For any dual orbit and any subgroup of the signed permutations
+  in the split parameter construction, equality of parameter orbits
+  for two elements of \(X\) is equivalent to equality of \(K\).
+  The map is injective on \(Y\). On \(X\) it is injective exactly
+  for an empty bad part or a quaternionic label.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Each bad row is positive, so its sign is read at a genuine bottom
+  cell of the GL painting. In the ordinary types it is also read
+  directly from the corresponding left cell. Apply the injectivity
+  of Theorem~\ref{thm:block_parameter} on the GL labels and the
+  fibre criterion of Theorem~\ref{thm:bad_paper_bottom}.
+\end{proof}
+
+\section{Counting pairs of painted diagrams on the actual cells}
+
+\begin{theorem}[All selected shapes and the special shape]
+  \label{thm:paper_family}
+  \lean{BMSZ.Counting.Cells.Ordinary, BMSZ.Counting.Cells.forgetTag, BMSZ.Counting.Cells.ordinary}
+  \lean{BMSZ.Counting.Cells.weight, BMSZ.Counting.Cells.weight_eq, BMSZ.Counting.Cells.At, BMSZ.Counting.Cells.ordinaryAt}
+  \lean{BMSZ.Counting.Cells.SelectedAt, BMSZ.Counting.Cells.selected, BMSZ.Counting.Cells.All, BMSZ.Counting.Cells.Special}
+  \lean{BMSZ.Counting.Cells.allEquiv, BMSZ.Counting.Cells.specialEquiv, BMSZ.Counting.Cells.allSpecial}
+  \lean{BMSZ.Counting.Cells.finiteAll, BMSZ.Counting.Cells.finiteSpecial}
+  \leanok
+  \uses{thm:paper_painting, thm:qpaper_columns, def:signature_pbp, cor:count_main}
+  Fix a good-parity partition $g$, a type and an ordered signature $z$.
+  Use assignments on the two diagrams as in Definitions 2.8 and 2.24,
+  the shapes in (8.9) and the signature in (2.17).
+  Let $\mathcal A_z(g)$ be the disjoint union over all selections and
+  $\mathcal S_z(g)$ the family for the special shape. Use both $B$ tags.
+  Write $W(g)$ for the primitive subsets in ordinary types and a
+  one-element set in quaternionic types. There is an equivalence of
+  finite sets
+  \[
+         \mathcal A_z(g)\ \simeq\ \mathcal S_z(g)\times W(g).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  On an ordinary pair of diagrams the separate deletion tests and
+  alphabet conditions give a unique ordinary painting by
+  Theorem~\ref{thm:paper_painting}. Each common dot is counted twice.
+  For $C,M$ adding the five multiplicities gives the size of the pair.
+  For $B,D$ the two weighted sums include the indicated extra $B$
+  letter. Thus the correspondence respects (2.17) before summing over
+  selections. Apply the signature-preserving change of shapes to the
+  ordinary families. For the two quaternionic types use
+  Theorem~\ref{thm:qpaper_columns}, which also rules out all
+  nonempty selections. The finite cell models on each side give the
+  asserted finiteness.
+\end{proof}
+
+\begin{theorem}[Both counts from a full input]
+  \label{thm:both_paper_counts}
+  \lean{BMSZ.Counting.Cells.Indices, BMSZ.Counting.Cells.coherent, BMSZ.Counting.Cells.branching, BMSZ.Counting.Cells.counting_iff}
+  \lean{BMSZ.Counting.Cells.Full, BMSZ.Counting.Cells.induced, BMSZ.Counting.Cells.allToFull, BMSZ.Counting.Cells.construction_iff}
+  \lean{BMSZ.Counting.Cells.cells_nonempty, BMSZ.Counting.Cells.full_nonempty}
+  \leanok
+  \uses{thm:paper_family, thm:bad_paper, thm:validated_count, thm:full_induction, thm:q_all_support}
+  Fix a legal full partition $\lambda$ with good part $g$, general
+  linear factor $\mu$, ordered signature $z$ and branch $i$.
+  Let $z'$ be the reduced signature, $D(g)$ the determinant choices
+  of Construction, $P(\mu)$ the corrected bad paintings and
+  $G(\mu)$ the general linear paintings. The two programs
+  \texttt{count?} have the following finite sets as counting domains.
+  \begin{itemize}
+    \item Counting uses $X_i=P(\mu)\times\mathcal A_{z'}(g)$ when
+      relevant and the empty set otherwise.
+    \item Construction uses
+      $Y=G(\mu)\times(\mathcal S_{z'}(g)\times W(g))\times D(g)$
+      when the general linear block fits and the empty set otherwise.
+  \end{itemize}
+  The programs return their respective cardinalities exactly on
+  the legal input domain. There is a bijection
+  $X_{\rm I}\times D(g)\simeq Y$.
+  Nonemptiness of $X_i$ is precisely the condition of
+  Theorem~\ref{thm:q_all_support} with branch $i$.
+  For $Y$ use that condition with branch I.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:bad_paper} identifies the bad paintings with
+  the two general linear models. Apply Theorem~\ref{thm:paper_family}
+  to the good factor. These identifications match the two program
+  specifications and the Pieri multiplicity indices.
+  The relevance condition in branch I is precisely the condition
+  that the block fits. The determinant factor belongs to $g$ and
+  is always nonempty. In particular the empty type $D$ residual
+  contributes a single choice.
+\end{proof}
+
+\begin{corollary}[Effect of Definition 8.5 at one ordered signature]
+  \label{cor:paper_overcount}
+  \lean{BMSZ.Counting.Cells.Unmatched, BMSZ.Counting.Cells.bad_empty_iff, BMSZ.Counting.Cells.unmatched_card}
+  \lean{BMSZ.Counting.Cells.overcount_iff, BMSZ.Counting.Cells.scale_error, BMSZ.Counting.Cells.le_unmatched}
+  \lean{BMSZ.Counting.Cells.unaffected_iff, BMSZ.Counting.Cells.unmatched_nonempty}
+  \leanok
+  \uses{thm:both_paper_counts, cor:raw_bad_exact}
+  Write $N=\#X_i$ and use the three printed tests in Definition 8.5
+  alone to obtain $N_0$. Write $b=\#G(\mu)$ and let $R$ be the number
+  of bad paintings before requiring common dots. Then
+  \[
+      N_0 b = N R,\qquad
+      N_0>0\ \Longleftrightarrow\ N>0,\qquad N_0\ge N .
+  \]
+  The inequality is strict exactly when the type is ordinary, the
+  bad part is nonempty and the ordered signature satisfies the
+  support test for branch $i$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  An irrelevant input gives zero on both sides. Otherwise the two
+  products share the good factor. The general linear count $b$ is
+  positive. Cancel a positive good factor in the strict comparison
+  and apply the criterion for $R>b$ in Theorem~\ref{thm:raw_bad_count}.
+  A zero good factor makes both products zero.
 \end{proof}

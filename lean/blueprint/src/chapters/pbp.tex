@@ -2,7 +2,7 @@
 \label{chap:pbp}
 
 A painted bipartition records two painted shapes and a type label
-([BMSZb, Section~2] and [BMSZ, Definition~3.1]). The selected set
+([BMSZb, Definitions~2.8 and~2.24] and [BMSZ, Definition~3.1]). The selected set
 $\wp$ of primitive pairs is separate data. In the counting paper it
 can change the prescribed shapes. In the construction paper it is
 paired with a painting of the special shapes in (3.7).
@@ -138,10 +138,43 @@ paired with a painting of the special shapes in (3.7).
   \uses{def:PBP}
   For $\gamma$ a root type and $\mu_P, \mu_Q$ Young diagrams,
   \[ \PBP_\gamma(\mu_P, \mu_Q) := \{\tau \in \mathrm{PBP} \mid \tau.\gamma = \gamma,\ \tau.\mathcal{P}.\mathrm{shape} = \mu_P,\ \tau.\mathcal{Q}.\mathrm{shape} = \mu_Q\}. \]
-  For the counting formulas we take the shapes of
+  For the special-shape count in Theorem 2.27 take the shapes of
   Definition~\ref{def:dpartColLens}, corresponding to $\wp=\varnothing$.
   The fixed-shape type \texttt{PBPSet} has no $\wp$ parameter.
 \end{definition}
+
+\begin{theorem}[Recovering the literal definition of a painting]
+  \label{thm:paper_painting}
+  \lean{PaintedYoungDiagram.paperCuts, PaintedYoungDiagram.paperCuts_iff, PaintedYoungDiagram.PaperValid}
+  \lean{PaintedYoungDiagram.PaperValid.mono, PaintedYoungDiagram.PaperValid.valid}
+  \lean{PBP.PaperPair, PBP.paperPair, PBP.PaperPair.table, PBP.paperPair_iff, PBP.PaperSet, PBP.paperEquiv}
+  \leanok
+  \uses{def:layerOrd, def:pyd, def:sym_allowed, def:PBP, def:PBPSet}
+  For a painted diagram $D$, put
+  $Y_k=\{z\in D:\operatorname{layerOrd}(D(z))\le k\}$.
+  The four deletion tests of [BMSZb, Definition~2.8] are equivalent
+  to layer monotonicity. For each ordinary tag $\gamma$ and ordered
+  pair of shapes, the pairs of paintings satisfying [BMSZb,
+  Definition~2.24] correspond bijectively to the elements of
+  $\operatorname{PBPSet}$ with these data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each $Y_k$ is a lower set by monotonicity. Conversely, for cells
+  $z\le w$ set $k=\operatorname{layerOrd}(D(w))$.
+  If $k<4$ then $w\in Y_k$ implies $z\in Y_k$. For $k=4$ the desired
+  bound holds for every symbol.
+  Thus $s,r$ each form a vertical strip (at most once per row)
+  and $c,d$ each form a horizontal strip (at most once per column)
+  after imposing the remaining tests of Definition~2.8.
+  For each of $s,r$, the symbol table permits it on only one side.
+  Consequently testing that symbol row by row on both sides separately
+  gives exactly the combined row condition. The two sets $Y_0$
+  must agree, including when one shape is empty. Reading the heights
+  of the four cuts and drawing from them recovers both paintings
+  cell by cell, with the prescribed exterior convention. This gives
+  existence and uniqueness in both directions.
+\end{proof}
 
 \section{Signature and epsilon}
 
@@ -180,7 +213,7 @@ paired with a painting of the special shapes in (3.7).
 
 \section{Dual partitions and shape derivation}
 
-\begin{definition}[Dual partition legality]
+\begin{definition}[Row conditions for the special shapes]
   \label{def:DualPart}
   \lean{DualPart}
   \leanok
@@ -192,6 +225,12 @@ paired with a painting of the special shapes in (3.7).
     \item For $B,M$, every part is positive and even.
     \item For $D,C$, every part is odd.
   \end{itemize}
+  An actual good-parity orbit input in
+  Definition~\ref{def:bv_columns} also requires an odd number of
+  positive rows for $C$ and an even number for $D$. The same row
+  and length restrictions hold for $C^*$ and $D^*$, respectively.
+  The validated input of Theorem~\ref{thm:validated_count} uses
+  the given list in order, with no zero entries.
 \end{definition}
 
 \begin{definition}[Column lengths from dp]

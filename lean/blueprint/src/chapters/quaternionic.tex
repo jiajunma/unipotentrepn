@@ -100,6 +100,26 @@ inside their respective shapes.
 
 \section{Descent and counting}
 
+\begin{lemma}[Uniqueness of the descents in Counting 10.4 and 10.5]
+  \label{lem:qnaive_unique}
+  \lean{Quaternionic.CStar.right_r_iff, Quaternionic.DStar.right_r_iff, Quaternionic.DStar.later_cut, Quaternionic.DStar.naive, Quaternionic.DStar.naive_iff, Quaternionic.lemma_10_5_DStar, Quaternionic.descentD_iff}
+  \lean{Quaternionic.CStar.naive, Quaternionic.CStar.naive_iff, Quaternionic.lemma_10_4_CStar, Quaternionic.lemma_10_4_CStar_empty, Quaternionic.descentC_iff}
+  \leanok
+  \uses{def:qpaint}
+  Without a separation hypothesis, the positions of $r$ on the
+  retained right columns determine a unique target painting after
+  removing the first right column of $C^*$ or first left column
+  of $D^*$. The empty input has the empty target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The right strip starts at the cut height. Two different cuts are
+  distinguished at the smaller cut, which is strictly inside the
+  column. The strip conditions supply the inequalities for the
+  retained cuts, so they define the desired painting. With no
+  columns there is only one empty family of cuts.
+\end{proof}
+
 In the following results assume separation and, for $D^*$,
 $b_i\le\ell_i$. Write $a',b'$ for the lists with their first entries
 removed. The empty lists serve both for the empty painting and for
@@ -400,4 +420,236 @@ conjugacy classes on a specified real space.
   obtained by removing the first column, so the dimension excess
   is zero. The signature determines the missing first row pair,
   and Theorem~\ref{thm:double_matching} applies.
+\end{proof}
+
+\begin{lemma}[Construction 11.2]
+  \label{lem:qbase}
+  \lean{Quaternionic.EvenPairs, Quaternionic.column_C, Quaternionic.firstPairC, Quaternionic.lemma_11_2}
+  \leanok
+  \uses{cor:qreal}
+  When the $C^*$ orbit has at most one column, the first pair
+  gives a bijection from its extended paintings to pairs of
+  nonnegative even integers summing to the size of the orbit.
+  This includes size zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  All entries after the first vanish by the shape condition.
+  The first pair gives the signature and has even coordinates
+  by typing. It determines the entire row function. Conversely
+  the diagram made from any allowed pair has the required shape
+  and type, so the fixed-form correspondence gives its preimage.
+\end{proof}
+
+\begin{proposition}[The target of Construction (11.37)]
+  \label{prop:qdescended}
+  \lean{Quaternionic.descendExtD, Quaternionic.descendExtD_rows, Quaternionic.descendExtD_basis_iff, Quaternionic.eq_11_37}
+  \leanok
+  \uses{thm:qfull, prop:qdescent, lem:qrows}
+  For a nonempty good-parity $D^*$ input, two cycles agree if and
+  only if the descended cycles agree. The common descended cycle
+  belongs to $C^*$ on the BV dual of the tail. In particular the
+  descended signatures agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two original diagrams start with the same forced pair.
+  Their remaining entries are exactly those of the $C^*$ descents.
+  Removing or adjoining that pair respects equality modulo terminal
+  zeros. Read off the signature from the resulting row function.
+\end{proof}
+
+\section{Quaternionic tails and ordered coefficients}
+
+\begin{proposition}[The maps of (10.7) and (10.8) on the original partitions]
+  \label{prop:q_tail_partition}
+  \lean{Quaternionic.singleCut, Quaternionic.singleCut_sign, Quaternionic.pairCuts, Quaternionic.pairCuts_sign}
+  \lean{Quaternionic.prop_10_8_Dstar, Quaternionic.descendExtC, Quaternionic.pairCuts_descent, Quaternionic.widthC}
+  \lean{Quaternionic.prop_10_9_Cstar, Quaternionic.prop_10_9_Cstar_cells, Quaternionic.prop_10_9_Cstar_sign}
+  \lean{Quaternionic.descendExtC_single, Quaternionic.prop_10_9_Cstar_single, Quaternionic.prop_10_9_single_sign, Quaternionic.prop_10_9_single_descent}
+  \leanok
+  \uses{prop:qdescent, prop:qdouble, lem:qinput, thm:qfull, prop:qdescended}
+  Write $E_C(\lambda)$ and $E_D(\lambda)$ for the disjoint unions of
+  paintings of types $C^*$ and $D^*$ on the selected shapes. All
+  partitions here have good parity. In the notation of \S10.3 put
+  $\delta_D(\varnothing)=[1]$ and delete the first row in all other
+  cases. The $D^*$ descent gives a bijection
+  \[
+    E_D(\lambda)\longrightarrow E_C(\delta_D(\lambda)).
+  \]
+  For $\lambda=(x,y,\mu)$ of type $C^*$, with $x>y$, put
+  $k=(x-y)/2-1$. The bijection in (10.8) takes the form
+  \[
+    E_C(\lambda)\longrightarrow E_C(\mu)\times E_C([2k+1]).
+  \]
+  The first component is the composite of the two descents. The
+  second component reads the first right column in order below
+  row $(y+1)/2$, with no reordering of its $s$ and $r$ entries.
+  If $\lambda=[x]$, the two target partitions are $[1]$ and $[x]$,
+  and the original painting is the entire tail. In both cases
+  \[
+    \operatorname{Sign}(\tau)=(d,d)+
+      \operatorname{Sign}(\nabla^2\tau)+\operatorname{Sign}(\tau_t),
+    \qquad d=c_2(d_{\rm BV}(\lambda)).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The nonempty $D^*$ step is Proposition~\ref{prop:qdescended}.
+  At empty input both sides are singletons. For $C^*$, reduce the
+  selections by Theorem~\ref{thm:qfull}. The cut in the first right
+  column counts the $r$ entries and ranges from $0$ to $k$. It gives
+  the unique tail with that many $r$ entries. If the boundary between
+  $s$ and $r$ in the original column is at height $t$, the same
+  boundary in the tail is at $t-(y+1)/2$. The remaining cuts are
+  precisely those retained by the two descents. The column formula
+  gives $d=y+1$ for the strict pair and $d=0$ for a singleton.
+  In the latter case the intermediate $D^*$ partition is empty.
+\end{proof}
+
+\begin{corollary}[Ordered coefficients in Propositions 10.13 and 10.14]
+  \label{cor:q_tail_coeff}
+  \lean{Quaternionic.prop_10_13_single_coeff, Quaternionic.prop_10_13_coeff, Quaternionic.sum_countC, Quaternionic.prop_10_14_coeff}
+  \leanok
+  \uses{prop:q_tail_partition, thm:q_C_support, cor:q_D_support}
+  Denote the fixed counts by $c_\lambda(p,q)$ and $d_\lambda(p,q)$
+  in types $C^*$ and $D^*$, respectively. Give a negative argument
+  coefficient zero. For $\lambda=[x]$ one has $c_\lambda(p,q)=1$
+  exactly for even $p,q$ with $p+q=x-1$, and zero otherwise.
+  For a complete first pair,
+  \[
+    c_{(x,y,\mu)}(p,q)=
+      \sum_{0\le i<(x-y)/2} c_\mu(p-y-1-2i,q-x+1+2i).
+  \]
+  The empty sum gives zero at an equal pair, in agreement with
+  Proposition 10.1 before the quasi-distinction assumption of \S10.1.
+  For $\nu=\delta_D(\lambda)$ the $D^*$ count is zero off the balanced
+  signature, and
+  \[
+    d_\lambda(|\lambda|/2,|\lambda|/2)=
+      \sum_{0\le j<|\nu|}c_\nu(j,|\nu|-1-j)=P(\nu).
+  \]
+  In particular the empty $D^*$ partition uses the unique signature
+  of the descended partition $[1]$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A first cut with $i$ entries $r$ contributes
+  $(y+1+2i,x-1-2i)$ including the common shift. Each admissible
+  residual painting therefore contributes once. When $x=y$ the
+  first cut has no possible value. In the single-row case the cut
+  is determined by $p/2$. For $D^*$ sum all ordered coefficients
+  of the descended $C^*$ polynomial by evaluating it at $(1,1)$.
+\end{proof}
+
+\section{The quaternionic diagrams as painted cells}
+
+\begin{theorem}[The cell definition and the strip paths]
+  \label{thm:qpaper_paths}
+  \lean{BMSZ.Counting.Pieri.Paper, BMSZ.Counting.Pieri.PaperC, BMSZ.Counting.Pieri.PaperD}
+  \lean{BMSZ.Counting.Pieri.Paper.allows, BMSZ.Counting.Pieri.Paper.toPath, BMSZ.Counting.Pieri.Paper.read_left}
+  \lean{BMSZ.Counting.Pieri.Paper.read_right, BMSZ.Counting.Pieri.Paper.draw_valid, BMSZ.Counting.Pieri.Paper.draw_letters}
+  \lean{BMSZ.Counting.Pieri.Paper.ofPath, BMSZ.Counting.Pieri.Paper.paths, BMSZ.Counting.Pieri.Paper.amount}
+  \leanok
+  \uses{thm:paper_painting, def:pieri, lem:layer_table}
+  Fix Young diagrams \(P,Q\). Use the four deletion tests of
+  Counting Definition 2.8 on each painting together with its row
+  and column restrictions. Require the two dot sets inside the
+  respective diagrams to be identical. The two alphabets of
+  Construction Definition 3.3 are
+  \[
+    C^*:\quad \{\bullet\},\ \{\bullet,s,r\},
+    \qquad
+    D^*:\quad \{\bullet,s\},\ \{\bullet,r\}.
+  \]
+  Such pairs of painted diagrams correspond bijectively to the
+  Pieri paths to \(P,Q\) with those alphabets. Each of the five
+  symbol multiplicities agrees with its value on the path.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the nested diagrams up to \(\bullet,s,r,c\) on each side.
+  Their inequalities follow from the deletion and strip conditions.
+  A forbidden symbol gives two identical successive diagrams.
+  The initial diagrams coincide since the dot sets agree. Conversely
+  colour successive differences, starting with dots. These operations
+  are inverse on all cells. Each multiplicity is a difference of
+  cardinalities, with dots counted in both components. Outside values
+  of the painting functions do not enter these counts.
+\end{proof}
+
+\begin{theorem}[Columns, signatures and original inputs]
+  \label{thm:qpaper_columns}
+  \lean{BMSZ.Counting.Pieri.paperC, BMSZ.Counting.Pieri.paperD, BMSZ.Counting.Pieri.paperC_t}
+  \lean{BMSZ.Counting.Pieri.paperD_t, BMSZ.Counting.Pieri.paperC_left, BMSZ.Counting.Pieri.paperC_right}
+  \lean{BMSZ.Counting.Pieri.paperD_left, BMSZ.Counting.Pieri.paperD_right, BMSZ.Counting.Pieri.paperD_last}
+  \lean{BMSZ.Counting.Pieri.Paper.count, BMSZ.Counting.Pieri.cellSignC, BMSZ.Counting.Pieri.cellSignD}
+  \lean{BMSZ.Counting.Pieri.cellSignC_path, BMSZ.Counting.Pieri.cellSignD_path, BMSZ.Counting.Pieri.paperC_sign}
+  \lean{BMSZ.Counting.Pieri.paperD_sign}
+  \lean{BMSZ.Counting.Pieri.OriginalC, BMSZ.Counting.Pieri.OriginalD, BMSZ.Counting.Pieri.columnsC}
+  \lean{BMSZ.Counting.Pieri.columnsD, BMSZ.Counting.Pieri.columnsC_sign, BMSZ.Counting.Pieri.columnsD_sign}
+  \lean{BMSZ.Counting.Pieri.paper_selection_C, BMSZ.Counting.Pieri.paper_selection_D, BMSZ.Counting.Pieri.AllPaperC}
+  \lean{BMSZ.Counting.Pieri.AllPaperD, BMSZ.Counting.Pieri.selectedC, BMSZ.Counting.Pieri.selectedD}
+  \lean{BMSZ.Counting.Pieri.selectedCAt, BMSZ.Counting.Pieri.selectedDAt, BMSZ.Counting.Pieri.constructionC}
+  \lean{BMSZ.Counting.Pieri.constructionD, BMSZ.Counting.Pieri.constructionC_cycle, BMSZ.Counting.Pieri.constructionD_cycle}
+  \leanok
+  \uses{thm:qpaper_paths, prop:pieri_quaternionic, thm:qfull, prop:qmarks}
+  The cell paintings above and the column parameters of
+  Definition~\ref{def:qpaint} are equivalent. In \(C^*\) take a
+  common width bound \(n\) for \(P,Q\). In \(D^*\) the bounds are
+  \(n+1,n\), respectively. In both cases this equivalence preserves
+  every cell colour as well as the signature in (3.3).
+
+  The equivalence applies to each shape in (8.9), to the disjoint
+  union over all primitive selections and to its fibres of fixed
+  ordered signature. On a good-parity input a nonempty selection
+  has no cell painting. Thus the empty-selection paintings of (3.8)
+  already parametrize the whole union. The correspondence with
+  signed diagrams of the BV shape holds with this domain and with
+  signatures read directly from the painted cells.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In \(C^*\) the cuts are the heights of the right diagram through
+  \(s\). In \(D^*\) they are the common dot heights. If an additional
+  left column exists it consists entirely of \(s\), including when
+  \(n=0\). These descriptions recover the symbols inside each shape.
+  Neither \(c\) nor \(d\) contributes to (3.3). In \(C^*\) count
+  dots once in each component and double the respective \(r,s\)
+  counts. In \(D^*\) each coordinate equals \(|P|+|Q|\).
+  Apply the path equivalences at each selection, then use
+  Proposition~\ref{prop:qmarks} and transport the signed diagram
+  correspondence along the empty-component equivalence.
+\end{proof}
+
+\begin{theorem}[Construction Lemma 3.7 on quaternionic cells]
+  \label{thm:qpaper_descent}
+  \lean{BMSZ.Counting.Pieri.Paper.midC, BMSZ.Counting.Pieri.Paper.midD, BMSZ.Counting.Pieri.Paper.erase_left}
+  \lean{BMSZ.Counting.Pieri.Paper.strip, BMSZ.Counting.Pieri.Paper.erase_right, BMSZ.Counting.Pieri.Paper.erase_C}
+  \lean{BMSZ.Counting.Pieri.Paper.erase_D, BMSZ.Counting.Pieri.Paper.strip_iff, BMSZ.Counting.Pieri.Paper.reverse_vertical}
+  \lean{BMSZ.Counting.Pieri.Paper.shift_vertical, BMSZ.Counting.Pieri.Paper.stepC, BMSZ.Counting.Pieri.Paper.stepD}
+  \lean{BMSZ.Counting.Pieri.Paper.stepC_iff, BMSZ.Counting.Pieri.Paper.stepD_iff, BMSZ.Counting.Pieri.Paper.lemma_3_7_C}
+  \lean{BMSZ.Counting.Pieri.Paper.lemma_3_7_D, BMSZ.Counting.Pieri.Paper.shift_bound, BMSZ.Counting.Pieri.Paper.stepC_cuts}
+  \lean{BMSZ.Counting.Pieri.Paper.stepD_cuts}
+  \leanok
+  \uses{thm:qpaper_columns, thm:naive_unique}
+  On arbitrary source shapes, including empty diagrams, the cell
+  conditions of Lemma 3.7 specify a unique quaternionic target.
+  Write \(P^-,Q^-\) for deletion of the first column.
+  The target shapes in \(C^*\) are \(P,Q^-\), and in \(D^*\)
+  they are \(P^-,Q\). In \(C^*\) the target cuts are
+  \(t'_i=t_{i+1}\). In \(D^*\) they are \(t'_i=t_i\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Identify \(s\) with a dot, exactly as permitted in Lemma 3.7.
+  The left side then consists of dots. On the right only the
+  \(r\) strip remains. Its complement in \(Q\) is the intermediate
+  diagram \(T\) through the \(s\) layer. In \(C^*\) the new
+  intermediate diagram must be \(T^-\), and in \(D^*\) it must be
+  \(T\). A vertical strip from \(A\) to \(B\) gives a vertical
+  strip from \(B^-\) to \(A\) by interlacing of column heights.
+  Applying this twice also shifts both diagrams. Hence the required
+  intermediate diagram exists and uniquely determines the target.
+  Reading column heights gives the two cut formulas.
 \end{proof}

@@ -204,3 +204,332 @@ of a row length $d$ is $d-1$.
   continuation multiplicity. It makes no assertion about analytic
   unitarity of that map.
 \end{proof}
+
+\section{Rank, relevance and support in type A}
+\label{sec:a_conditions}
+
+Write $\lambda$ for the positive rows of the input in decreasing
+order, $n=|\lambda|$, $g$ for its good rows and $B$ for all its
+bad rows. Here $n_b=|B|$ and $n_g=|g|$ as in (6.12).
+
+\begin{lemma}[The ranks and labels in (6.14)--(6.19)]
+  \label{lem:a_rank}
+  \lean{BMSZ.TypeA.AdmissibleA, BMSZ.TypeA.unitaryLabel, BMSZ.TypeA.admissible_unitary, BMSZ.TypeA.unitary_parity, BMSZ.TypeA.goodLabelA}
+  \lean{BMSZ.TypeA.badLabelA, BMSZ.TypeA.goodRankA, BMSZ.TypeA.badRankA, BMSZ.TypeA.ranks_add, BMSZ.TypeA.rank_parities}
+  \lean{BMSZ.TypeA.ranks_A, BMSZ.TypeA.blocks_admissible, BMSZ.TypeA.goodLabel_parity, BMSZ.TypeA.badLabel_parity_iff, BMSZ.TypeA.goodBlock_rows}
+  \lean{BMSZ.TypeA.badBlock_rows_iff, BMSZ.TypeA.badSize_even_iff}
+  \leanok
+  \uses{lem:coset}
+  For $A^{\mathbb R},A^{\mathbb H},A$ the rank $n_b$ is even
+  and $n_g\equiv n\pmod2$. The quaternionic label requires even
+  $n$. For $\widetilde A$ one has $n_b\equiv n\pmod2$ and $n_g$
+  even. Both block labels are admissible at their respective
+  ranks. At odd rank, (6.14) replaces $\widetilde A$ by $A$ on
+  the good block, and (6.15) replaces $A$ by $\widetilde A$ on
+  the bad block.
+
+  The prescribed parity on the good block agrees with the ambient
+  one. The bad rows have bad parity for the new label and rank
+  except precisely for $A^{\mathbb R}$ of odd rank with $B$
+  nonempty. In that case use the original designation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  One of the two blocks consists of even rows, and
+  $n_g+n_b=n$. This gives the two rank congruences in each
+  case. Substitute in (2.2) with the block labels of (6.14)
+  and (6.15). For real general linear groups of odd rank the
+  even bad rows become good at even rank $n_b$. The assertion
+  on bad rows is vacuous for an empty block.
+\end{proof}
+
+\begin{proposition}[Numerical relevance in the unitary cases]
+  \label{prop:a_relevance}
+  \lean{BMSZ.TypeA.badSize, BMSZ.TypeA.URelevant, BMSZ.TypeA.unitary_relevance_iff, BMSZ.TypeA.some_relevant_iff, BMSZ.TypeA.unitary_residual_iff}
+  \lean{BMSZ.TypeA.URelevant.labels, BMSZ.TypeA.Split.badSize, BMSZ.TypeA.Split.relevant_iff, BMSZ.TypeA.unitary_reduction}
+  \leanok
+  \uses{lem:a_rank, lem:a_split, thm:a_count}
+  Fix $p+q=n$ and $\star\in\{A,\widetilde A\}$. Conditions
+  (6.17)--(6.18) say that $n_b$ is even and
+  $n_b\le 2\min(p,q)$. Equivalently there is a unique pair
+  $(p_g,q_g)$ of nonnegative integers satisfying
+  \[
+    p_g+q_g=n_g,\qquad 2p=2p_g+n_b,\qquad 2q=2q_g+n_b.
+  \]
+  A relevant signature exists exactly when $\star=A$ or $n$
+  is even. On all relevant signatures the good block retains
+  the ambient label. When (2.6) holds with $B=b\sqcup_r b$,
+  numerical relevance is precisely (2.7), and (7.15) holds
+  term by term on the lists at the residual signature.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The equations force even $n_b$ and give the unique residual
+  pair by subtracting $n_b/2$ from both coordinates. Conversely
+  the rank bound permits these subtractions. For existence take
+  $p=n_b/2$ and use Lemma~\ref{lem:a_rank}. A doubled bad part
+  has size $2|b|$, so Theorem~\ref{thm:a_count} gives the list identity.
+\end{proof}
+
+\begin{theorem}[When relevance suffices]
+  \label{thm:a_relevant_support}
+  \lean{BMSZ.TypeA.unitary_support_iff, BMSZ.TypeA.unitary_zero_of_irrelevant, BMSZ.TypeA.Split.all_relevant_iff, BMSZ.TypeA.all_relevant_iff, BMSZ.TypeA.some_unitary_iff}
+  \lean{BMSZ.TypeA.relevant_but_empty_iff, BMSZ.TypeA.two_bad_rows}
+  \leanok
+  \uses{prop:a_relevance, cor:q_unitary_support}
+  Among relevant signatures, at least one has positive count if and
+  only if every bad length occurs with even multiplicity. In this
+  case every relevant signature has positive count exactly when
+  $g$ has at most one row. For a given signature the count is
+  positive exactly when it is relevant, the multiplicity condition
+  holds and
+  \[
+       \min(p,q)\ \ge\ n_b/2+\sum_{j\ge1}g_{2j}.
+  \]
+  Relevant signatures exist but all their counts vanish exactly
+  when $n_b$ is even and some bad length has odd multiplicity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Corollary~\ref{cor:q_unitary_support}. When $B$ consists
+  of pairs, choose any signed diagram for the good block and
+  add $|b|$ to both signature coordinates. For the assertion
+  about every relevant signature, take $(|b|,|b|+|g|)$.
+  The even-indexed sum must vanish, which for positive rows
+  amounts to $g$ having at most one row. Conversely the rank
+  bound then suffices. For a family showing that even bad rank
+  alone does not imply a doubled bad part, take two distinct
+  positive odd rows for $A$, or two distinct positive even rows
+  for $\widetilde A$. The balanced signature passes the rank
+  test and both bad lengths have multiplicity one.
+\end{proof}
+
+\begin{corollary}[Type A input checks]
+  \label{cor:a_validated}
+  \lean{BMSZ.TypeA.ValidRows, BMSZ.TypeA.GLInput, BMSZ.TypeA.UInput, BMSZ.TypeA.GLPaint, BMSZ.TypeA.UPaint}
+  \lean{BMSZ.TypeA.card_UPaint, BMSZ.TypeA.generalLinearCount, BMSZ.TypeA.card_GLPaint, BMSZ.TypeA.generalLinearCount?, BMSZ.TypeA.generalLinearCount?_spec}
+  \lean{BMSZ.TypeA.generalLinearCount?_none, BMSZ.TypeA.generalLinearCount?_positive, BMSZ.TypeA.unitaryCount?, BMSZ.TypeA.unitaryCount?_valid, BMSZ.TypeA.unitaryCount?_spec}
+  \lean{BMSZ.TypeA.unitaryCount?_none, BMSZ.TypeA.unitaryCount?_positive, BMSZ.TypeA.unitaryCount?_odd_cover}
+  \leanok
+  \uses{prop:a_gl, thm:a_count, thm:a_relevant_support, prop:bad_gl}
+  The two type A programs validate both the partition and
+  the group. The functions \texttt{generalLinearCount?} and
+  \texttt{unitaryCount?} in \texttt{BMSZ.TypeA} take a Boolean choosing
+  the quaternionic general linear group or the unitary cover,
+  respectively. Both require a weakly decreasing list of positive
+  lengths, allowing the empty list. Quaternionic general linear
+  input requires even total size. Unitary input requires
+  $p+q=|\lambda|$. On this domain they return the cardinalities
+  of the corresponding painting families. Outside it they return
+  \texttt{none}. The odd-rank unitary cover returns zero.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For real general linear groups take one factor per distinct
+  positive length, as in Proposition~\ref{prop:bad_gl}.
+  The quaternionic count tests whether every row is even.
+  For the unitary groups an irrelevant signature has zero count,
+  so it can be rejected before enumerating signed diagrams.
+  Otherwise apply Theorem~\ref{thm:a_count} with an empty family
+  if the bad multiplicities fail the test.
+\end{proof}
+
+\begin{proposition}[Assignments on the boxes in type A]
+  \label{prop:a_paper_boxes}
+  \lean{BMSZ.TypeA.Paper.Boxes, BMSZ.TypeA.Paper.extend, BMSZ.TypeA.Paper.restrict_extend, BMSZ.TypeA.Paper.extend_restrict}
+  \lean{BMSZ.TypeA.Paper.boxEquiv, BMSZ.TypeA.Paper.GLType, BMSZ.TypeA.Paper.U, BMSZ.TypeA.Paper.real_iff}
+  \lean{BMSZ.TypeA.Paper.quat_iff, BMSZ.TypeA.Paper.unitary_iff, BMSZ.TypeA.Paper.PAPGL, BMSZ.TypeA.Paper.PAPU}
+  \lean{BMSZ.TypeA.Paper.papReal, BMSZ.TypeA.Paper.papQuat, BMSZ.TypeA.Paper.papUnitary, BMSZ.TypeA.Paper.signature_iff}
+  \lean{BMSZ.TypeA.Paper.PAPShifted, BMSZ.TypeA.Paper.papShifted, BMSZ.TypeA.Paper.pap_signature}
+  \leanok
+  \uses{thm:paper_painting, prop:a_gl, thm:a_signed}
+  On the transpose of the input diagram, the assignments of
+  Definition~2.8 satisfying Definition~2.11 are in bijection
+  with the real or quaternionic general linear paintings used in
+  Proposition~\ref{prop:a_gl}. For Definition~2.13 they are in
+  bijection with the unitary paintings of Theorem~\ref{thm:a_signed},
+  preserving the ordered signature of (2.5).
+\end{proposition}
+\begin{proof}
+  \leanok
+  Extend a function on boxes by dots outside the shape. Restriction
+  and extension are inverse, since the value outside is prescribed.
+  The four deletion conditions give layer monotonicity by
+  Theorem~\ref{thm:paper_painting}. In the general linear cases
+  neither $s$ nor $r$ occurs, so the row conditions hold automatically.
+  In the unitary cases the column conditions for $c,d$ are automatic.
+  Dots are counted only within the shape. Thus extension preserves
+  the even column or row tests. In the unitary case, writing $N_x$
+  for the number of boxes carrying $x$, the signature satisfies
+  \[
+    2p_P=N_\bullet+2N_r,\qquad 2q_P=N_\bullet+2N_s .
+  \]
+  These equalities follow from the signed diagram correspondence
+  and the total number of boxes, so the division in (2.5) is exact.
+\end{proof}
+
+\begin{corollary}[Literal paintings in the checked counts]
+  \label{cor:a_paper_count}
+  \lean{BMSZ.TypeA.Paper.glEquiv, BMSZ.TypeA.Paper.PAPMixed, BMSZ.TypeA.Paper.uEquiv, BMSZ.TypeA.Paper.splitEquiv}
+  \lean{BMSZ.TypeA.Paper.listPAPEquiv, BMSZ.TypeA.Paper.checked_GL, BMSZ.TypeA.Paper.checked_U}
+  \leanok
+  \uses{prop:a_paper_boxes, cor:a_validated, thm:a_count}
+  The two checked programs of Corollary~\ref{cor:a_validated}
+  return a number $k$ exactly when the input is valid and the
+  corresponding family of assignments on boxes has cardinality $k$.
+  In the unitary case the family is empty if (2.6) fails. Otherwise
+  the assignments on the transpose of the good part satisfying
+  $(p_P+|b|,q_P+|b|)=(p,q)$ are in bijection with the entries of
+  the computed list, where $b$ denotes one copy of the bad part.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:a_paper_boxes} to the appropriate
+  shape. Restrict the unitary equivalence to the shifted signature.
+  Theorem~\ref{thm:a_count} identifies its signed diagrams with the
+  entries of the list without repetitions. If the split fails,
+  both the list and the assignment family are empty.
+\end{proof}
+
+\section{Reconstructing the unitary tower}
+\label{sec:a_tower_paper}
+
+\begin{lemma}[Lifting the box rule in Construction Lemma 12.3]
+  \label{lem:a_tower_lift}
+  \lean{BMSZ.TypeA.Tower.base, BMSZ.TypeA.Tower.base_tail, BMSZ.TypeA.Tower.sig_cons, BMSZ.TypeA.Tower.lift?}
+  \lean{BMSZ.TypeA.Tower.lift?_cons, BMSZ.TypeA.Tower.lift?_spec, BMSZ.TypeA.Tower.lift?_none, BMSZ.TypeA.Tower.lifted_cols}
+  \lean{BMSZ.TypeA.Tower.ua_lift_iff, BMSZ.TypeA.Tower.ua_lift_exists_iff, BMSZ.TypeA.Tower.OnBoxes.rule, BMSZ.TypeA.Tower.OnBoxes.data}
+  \lean{BMSZ.TypeA.Tower.OnBoxes.descend, BMSZ.TypeA.Tower.OnBoxes.rule_iff, BMSZ.TypeA.Tower.OnBoxes.descend_data, BMSZ.TypeA.Tower.OnBoxes.lift_iff}
+  \lean{BMSZ.TypeA.Tower.OnBoxes.lift_exists_iff}
+  \leanok
+  \uses{lem:a_descent, prop:a_paper_boxes}
+  Fix a nonempty shape $\mu$ and a painting on the shape
+  obtained by deleting its first column. Write $F$ for the signed
+  diagram of this smaller painting, $r$ for its number of rows and
+  $\operatorname{fc}(F)$ for the signature of its first column.
+  Put
+  \[
+    B(F)=\operatorname{sig}(F)+\operatorname{swap}(\operatorname{fc}(F))
+         =\operatorname{sig}(\operatorname{tail}(F))+(r,r),
+  \]
+  where the tail drops the pair of multiplicities at length one.
+  There is a unique painting of $\mu$ with signature $z=(p,q)$
+  descending to the given painting exactly when
+  $p+q=|\mu|$ and $B(F)\le z$ coordinatewise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By the box rule the signed diagram upstairs must be $a::F$.
+  Its signature is $a+B(F)$ because adding the first column to
+  the surviving rows exchanges their first signs. The two
+  coordinates of $\operatorname{fc}(F)$ sum to $r$, giving the
+  second expression for $B(F)$. The only possible $a$ is
+  $z-B(F)$, which is nonnegative under the stated inequalities.
+  The size equation forces the length of the missing first
+  column. The signed diagram correspondence then produces the
+  unique painting on the boxes of $\mu$.
+\end{proof}
+
+\begin{theorem}[A local criterion for a sequence of groups]
+  \label{thm:a_tower_read}
+  \lean{BMSZ.TypeA.Tower.Trace, BMSZ.TypeA.Tower.below, BMSZ.TypeA.Tower.below_levels, BMSZ.TypeA.Tower.base_levels}
+  \lean{BMSZ.TypeA.Tower.read?, BMSZ.TypeA.Tower.read?_spec, BMSZ.TypeA.Tower.read?_levels, BMSZ.TypeA.Tower.Allowed}
+  \lean{BMSZ.TypeA.Tower.allowed_levels, BMSZ.TypeA.Tower.Allowed.read, BMSZ.TypeA.Tower.allowed_iff, BMSZ.TypeA.Tower.read?_none}
+  \lean{BMSZ.TypeA.Tower.allowed_good_tail}
+  \leanok
+  \uses{lem:a_tower_lift, prop:a_tower}
+  Let $x_1,\dots,x_m$ be the column lengths of a good-parity
+  shape, and fix the initial label. Write $z_i=(p_i,q_i)$
+  for the ordered signature after $i$ descents. A sequence of
+  $m+1$ labelled signatures occurs exactly when the labels
+  follow Lemma~\ref{lem:a_descent}, $z_m=(0,0)$ and, for
+  $0\le i<m$,
+  \[
+    p_i+q_i=\sum_{j=i+1}^m x_j,\qquad
+    z_i\ \ge\ z_{i+2}+(x_{i+2},x_{i+2}).
+  \]
+  Set $z_{m+1}=(0,0)$ and $x_{m+1}=0$. The signed diagram
+  is unique whenever it exists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At level $i$ the lower signed diagram has $x_{i+2}$ rows,
+  and its tail has signature $z_{i+2}$. Apply
+  Lemma~\ref{lem:a_tower_lift} at that level. Starting with
+  the empty diagram at level $m$, successive differences
+  reconstruct all multiplicities. The program \texttt{read?}
+  performs these steps and rejects every sequence that fails
+  a dimension, label or inequality test.
+\end{proof}
+
+\begin{proposition}[The recursion preceding Construction Theorem 12.5]
+  \label{prop:a_tower_build}
+  \lean{BMSZ.TypeA.Tower.levels_head, BMSZ.TypeA.Tower.terminal, BMSZ.TypeA.Tower.terminal_step, BMSZ.TypeA.Tower.Allowed.terminal_label}
+  \lean{BMSZ.TypeA.Tower.last_group, BMSZ.TypeA.Tower.nil_iff, BMSZ.TypeA.Tower.next_iff, BMSZ.TypeA.Tower.decrease}
+  \lean{BMSZ.TypeA.Tower.build, BMSZ.TypeA.Tower.evaluate, BMSZ.TypeA.Tower.evaluate_zero, BMSZ.TypeA.Tower.evaluate_step}
+  \lean{BMSZ.TypeA.Tower.evaluate_unique, BMSZ.TypeA.Tower.evaluate_trace}
+  \leanok
+  \uses{thm:a_tower_read}
+  If the starting shape is empty, the terminal group retains
+  its label. Otherwise the terminal label is the cover exactly
+  when the column lengths are odd. Let $X$ be any set, let
+  $b_\gamma\in X$ be a specified value for each of the two
+  terminal labels, and let $L_{G,H}:X\to X$ be a specified
+  operation for each adjacent pair of labelled groups. There
+  is a unique function $f$ on painted unitary partitions with
+  \[
+    f(\tau)=
+    \begin{cases}
+      b_\gamma,& |\mu|=0,\\
+      L_{G_\tau,G_{\nabla\tau}}\bigl(f(\nabla\tau)\bigr),&|\mu|>0.
+    \end{cases}
+  \]
+  Taking lists as values, starting at the zero-dimensional group
+  and prepending the upper group recovers the trace of
+  Proposition~\ref{prop:a_tower}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  All remaining columns have the same parity until the last
+  nonempty shape. With one column the good-parity condition
+  forces the linear label, so the last descent gives the cover
+  precisely for odd column length. Recursion on the signed
+  multiplicity list constructs $f$. Each nonterminal descent
+  strictly decreases the size, so induction on size proves
+  uniqueness. The two initial values and the operations are
+  inputs to this combinatorial statement.
+\end{proof}
+
+\begin{corollary}[The exact image at fixed ordered signature]
+  \label{cor:a_tower_fixed}
+  \lean{BMSZ.TypeA.Tower.OnBoxes.pup, BMSZ.TypeA.Tower.OnBoxes.pup_descend, BMSZ.TypeA.Tower.OnBoxes.read_pup, BMSZ.TypeA.Tower.OnBoxes.allowed_box_iff}
+  \lean{BMSZ.TypeA.Tower.OnBoxes.pup_head, BMSZ.TypeA.Tower.traces, BMSZ.TypeA.Tower.traces_nodup, BMSZ.TypeA.Tower.traces_card}
+  \lean{BMSZ.TypeA.Tower.mem_traces_split, BMSZ.TypeA.Tower.mem_traces, BMSZ.TypeA.Tower.mem_traces_good, BMSZ.TypeA.Tower.mem_traces_boxes}
+  \lean{BMSZ.TypeA.Tower.decode?, BMSZ.TypeA.Tower.decode?_spec, BMSZ.TypeA.Tower.decode?_accept, BMSZ.TypeA.Tower.checked_traces}
+  \leanok
+  \uses{thm:a_tower_read, prop:a_tower_build, cor:a_paper_count, thm:a_count}
+  For good parity the traces enumerated at signature $(p,q)$
+  are precisely the sequences of Theorem~\ref{thm:a_tower_read}
+  starting at the specified group. Each is the trace of a unique
+  assignment on the boxes in Construction Theorem~12.5.
+
+  For a general unitary input, the list is empty unless
+  $\lambda=g\sqcup_r b\sqcup_r b$ as in Counting (2.6) and
+  $p,q\ge |b|$. Under these conditions the same criterion
+  applies to $g^t$ with initial signature $(p-|b|,q-|b|)$
+  and the original label. The list has no repetitions. On
+  valid input its cardinality is the checked unitary count.
+  The program \texttt{decode?} verifies a proposed trace and
+  returns its signed diagram without enumerating the list.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The correspondence with assignments on boxes commutes with
+  descent and preserves the ordered signature. Reading the
+  trace recovers its unique signed diagram, and the first group
+  fixes the signature. By Theorem~\ref{thm:a_count} the list
+  of signed diagrams for a mixed input is the list for the
+  good part with the shifted signature. Applying the injective
+  trace map preserves its cardinality and gives exactly the
+  asserted sequences.
+\end{proof}

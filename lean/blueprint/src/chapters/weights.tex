@@ -61,6 +61,58 @@ string. In the transposed diagram $\mu$ it is a column.
   Recomputing their parity at rank $n_b$ would make them good.
 \end{proof}
 
+\begin{lemma}[Detecting parity on a string]
+  \label{lem:string_parity}
+  \lean{BMSZ.Counting.Roots.string_coset_iff, BMSZ.Counting.Roots.coset_rows_iff, BMSZ.Counting.Roots.coset_both_iff}
+  \leanok
+  \uses{lem:coset}
+  Let $\lambda$ be a list of positive row lengths in decreasing
+  order, and put $\mu=\lambda^t$. For $e\in\{0,1\}$ every entry
+  of the doubled weight on $\mu$ is congruent to $1-e$ modulo two
+  if and only if every row length of $\lambda$ is congruent to $e$.
+  Both congruences hold simultaneously exactly for the empty diagram.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A column of height $d>0$ starts at $d-1$ and continues by
+  subtracting two. The top entry recovers the parity of $d$.
+  An empty diagram imposes no conditions.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 2.7 on the diagonal]
+  \label{thm:diagonal_even}
+  \lean{BMSZ.Counting.Roots.principalRows, BMSZ.Counting.Roots.principalParity, BMSZ.Counting.Roots.principalParity_lt, BMSZ.Counting.Roots.principal_rows_parity, BMSZ.Counting.Roots.principalParity_eq}
+  \lean{BMSZ.Counting.Roots.stringSign, BMSZ.Counting.Roots.stringSign_eq, BMSZ.Counting.Roots.stringSign_neg, BMSZ.Counting.Roots.principal_sign, BMSZ.Counting.Roots.MatchesPrincipal}
+  \lean{BMSZ.Counting.Roots.matchesPrincipal_iff, BMSZ.Counting.Roots.lemma_2_7_regular, BMSZ.Counting.Roots.lemma_2_7_cover, BMSZ.Counting.Roots.stringSign_exp, BMSZ.Counting.Roots.principal_exp}
+  \lean{BMSZ.Counting.Roots.DiagonalEven, BMSZ.Counting.Roots.diagonalEven_iff, BMSZ.Counting.Roots.diagonalEven_regular, BMSZ.Counting.Roots.diagonalEven_cover}
+  \leanok
+  \uses{prop:neutral, lem:string_parity}
+  Take the string lengths of a dual orbit for one of the ten labels
+  of Counting, Section 2.3, with even rank for $A^{\mathbb H}$.
+  Test Definition 2.4 by comparing the diagonal exponentials of
+  the neutral and principal strings. For all labels other than
+  $\widetilde A$ this test holds exactly when all row lengths have
+  good parity. For $\widetilde A$ it holds exactly when all row
+  lengths have the same parity. Here the dual quotient allows
+  one simultaneous sign change on the entire diagonal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the principal strings take $(n)$ for the four type $A$
+  labels, $(2n)$ for $B,M$, $(2n+1)$ for $C,C^*$ and
+  $(2n-1,1)$ for $D,D^*$ in positive rank. Use the empty list
+  when the standard dual space has dimension zero. Let $a$ be
+  the common parity of the principal lengths. At an entry
+  $x=d-1-2j$ the exponential $\exp(\pi\mathrm i x)$ equals
+  $1$ or $-1$ according as $x$ is even or odd, by division
+  by two and $\exp(2\pi\mathrm i)=1$. The principal value is
+  therefore $(-1)^{1-a}$. Lemma~\ref{lem:string_parity} gives
+  the test with $e=a$, which is the required good parity outside
+  $\widetilde A$. In the quotient by $\{\pm I\}$, equality of the
+  diagonals also allows the common opposite sign. Hence either
+  $e=a$ or $e=1-a$ works, precisely the uniform parity criterion.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
