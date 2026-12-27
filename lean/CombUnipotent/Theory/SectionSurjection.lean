@@ -44,15 +44,13 @@ theorem preimage_lift (m : Full S Z) (n : Full R Z) :
     exact hs.times h₀ (f := fun a ↦ L a w) (n.smooth w)
   exact preimage_covariant c hv
 
-include hp c hv he h₀ hs in
-/-- For a fixed compact lift of one, pointwise induction of the
-projection admits a continuous linear right inverse. -/
-theorem split (m : Full S Z) (n : Full R Z) :
+include hp he in
+theorem verify (T : Y.V →L[ℂ] W.V) (B : W.V →L[ℂ] Y.V)
+    (hT : ∀ y a, R.realize (T y) a = p (S.realize y a))
+    (hB : ∀ w a, S.realize (B w) a = preimage R t X v w a) :
     ∃ (T : Y.V →L[ℂ] W.V) (B : W.V →L[ℂ] Y.V),
       Y.Intertwines W T ∧ (∀ y a, R.realize (T y) a = p (S.realize y a)) ∧
       Function.RightInverse B T := by
-  obtain ⟨T,hT⟩ := projection p hp c m n
-  obtain ⟨B,hB⟩ := preimage_lift c hv h₀ hs m n
   refine ⟨T,B,?_,hT,?_⟩
   · intro g y
     apply same R
@@ -65,6 +63,17 @@ theorem split (m : Full S Z) (n : Full R Z) :
   let z : ℂ := R.realize w a
   change p (z • frame A X χ t v a) = z
   rw [map_smul,normalized p hp he,smul_eq_mul,mul_one]
+
+include hp c hv he h₀ hs in
+/-- For a fixed compact lift of one, pointwise induction of the
+projection admits a continuous linear right inverse. -/
+theorem split (m : Full S Z) (n : Full R Z) :
+    ∃ (T : Y.V →L[ℂ] W.V) (B : W.V →L[ℂ] Y.V),
+      Y.Intertwines W T ∧ (∀ y a, R.realize (T y) a = p (S.realize y a)) ∧
+      Function.RightInverse B T := by
+  obtain ⟨T,hT⟩ := projection p hp c m n
+  obtain ⟨B,hB⟩ := preimage_lift c hv h₀ hs m n
+  exact verify p hp he T B hT hB
 
 include hp c hv he h₀ hs in
 theorem quotient (m : Full S Z) (n : Full R Z) : Y.Quotient W := by

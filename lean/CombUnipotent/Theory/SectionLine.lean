@@ -50,12 +50,8 @@ theorem normalized (hv : p v = 1) (A : Decomposition Q dk) (g : G) :
   rw [map_smul,hp,hv,smul_eq_mul,mul_one,inv_mul_cancel₀ hn]
 
 include hp c in
-theorem projection (m : Full S Z) (n : Full R Z) :
-    ∃ T : Y.V →L[ℂ] W.V, ∀ y a, R.realize (T y) a = p (S.realize y a) := by
-  let L : G → Y.V →L[ℂ] ℂ := fun g ↦ p.comp (value (X := twist u τ X) S g)
-  apply n.lift m.complete L
-  · exact fun y ↦ (m.smooth y).comp (E := (twist u τ X).V) p
-  intro y q a
+theorem projected (y : Y.V) : Covariant R (fun a ↦ p (S.realize y a)) := by
+  intro q a
   let r : ℂ := (Real.sqrt (A.δ q) : ℂ)
   change p (S.realize y (q*a)) = r • (line (τ * χ.comp u)).act (R.levi q) (p (S.realize y a))
   rw [S.covariance]
@@ -63,6 +59,14 @@ theorem projection (m : Full S Z) (n : Full R Z) :
   change p (r • (τ (S.levi q) • X.act (u (S.levi q)) x)) =
       r * ((τ (R.levi q) * χ (u (R.levi q))) * p x)
   rw [map_smul,map_smul,hp,c.compatible,c.source,c.target,smul_eq_mul,smul_eq_mul,mul_assoc]
+
+include hp c in
+theorem projection (m : Full S Z) (n : Full R Z) :
+    ∃ T : Y.V →L[ℂ] W.V, ∀ y a, R.realize (T y) a = p (S.realize y a) := by
+  let L : G → Y.V →L[ℂ] ℂ := fun g ↦ p.comp (value (X := twist u τ X) S g)
+  apply n.lift m.complete L
+  · exact fun y ↦ (m.smooth y).comp (E := (twist u τ X).V) p
+  exact projected p hp c
 
 end Outer
 end SmoothInduction

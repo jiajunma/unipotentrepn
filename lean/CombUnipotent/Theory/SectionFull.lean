@@ -44,17 +44,17 @@ variable {V : Action M}
 
 /-- Continuous linearity follows from the pointwise formula, without
 assuming any continuity of a chosen inverse to realization. -/
-theorem lift (m : Full S Z) (c : CompleteModel V) (L : G → V.V →L[ℂ] X.V)
-    (sm : ∀ v, Smooth Z (fun a ↦ L a v)) (co : ∀ v, Covariant S (fun a ↦ L a v)) :
+theorem linear (m : CompleteModel Y) (c : CompleteModel V) (L : G → V.V →L[ℂ] X.V)
+    (h : ∀ v, ∃ y, ∀ a, S.realize y a = L a v) :
     ∃ T : V.V →L[ℂ] Y.V, ∀ v a, S.realize (T v) a = L a v := by
-  choose T hT using (fun v ↦ m.onto _ (sm v) (co v))
+  choose T hT using h
   let B : V.V →ₗ[ℂ] Y.V := {
     toFun := T
     map_add' v w := same S (fun a ↦ by rw [map_add,add_apply,hT,hT,hT,map_add])
     map_smul' k v := same S (fun a ↦ by
       rw [map_smul,smul_apply,hT,hT,map_smul,RingHom.id_apply]) }
   have h : Continuous B := by
-    apply c.graph m.complete
+    apply c.graph m
     intro x y u hu hv
     apply same S
     intro a
@@ -64,6 +64,11 @@ theorem lift (m : Full S Z) (c : CompleteModel V) (L : G → V.V →L[ℂ] X.V)
     simp only [hT] at hL
     exact (hT x a).trans (tendsto_nhds_unique hr hL)
   exact ⟨⟨B,h⟩,hT⟩
+
+theorem lift (m : Full S Z) (c : CompleteModel V) (L : G → V.V →L[ℂ] X.V)
+    (sm : ∀ v, Smooth Z (fun a ↦ L a v)) (co : ∀ v, Covariant S (fun a ↦ L a v)) :
+    ∃ T : V.V →L[ℂ] Y.V, ∀ v a, S.realize (T v) a = L a v :=
+  linear m.complete c L (fun v ↦ m.onto _ (sm v) (co v))
 
 end Full
 
