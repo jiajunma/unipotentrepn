@@ -664,3 +664,12 @@ import CombUnipotent.Fock.Vacuum
 import CombUnipotent.Fock.Projective
 import CombUnipotent.Fock.Survival
 import CombUnipotent.Fock.Scope
+import CombUnipotent.Unitary.DefiniteMatch
+import CombUnipotent.Unitary.HermitianSplit
+import CombUnipotent.Unitary.HermitianClass
+import CombUnipotent.Unitary.HermitianHead
+import CombUnipotent.Unitary.PrimitiveEquivalence
+import CombUnipotent.Unitary.HermitianRatio
+import CombUnipotent.Unitary.UnipotentRatio
+import CombUnipotent.Unitary.HermitianRoot
+import CombUnipotent.Unitary.NilpotentClass
