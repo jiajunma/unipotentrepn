@@ -1,5 +1,6 @@
 import CombUnipotent.Analysis.IntegralTenIntegrate
 import CombUnipotent.Analysis.PositivePeterNative
+import CombUnipotent.Analysis.IntegralFockBaire
 
 /-! # The Casselman–Wallach and associated-cycle inputs at each stage -/
 
@@ -52,6 +53,19 @@ end Category
 namespace Theta
 variable (T : Theta S X x)
 
+/-- The full lift is a complete quotient before any cycle comparison. -/
+theorem complete : @CompleteSpace T.space (IsTopologicalAddGroup.rightUniformSpace _) :=
+  QuotientAddGroup.completeSpace_right _ (differences T.Ω T.input).toAddSubgroup
+
+/-- A good filtration exhausts the compact finite vectors in countably
+many finite-dimensional steps. Completeness gives finite multiplicities. -/
+theorem filtered_finite {J : Type} [Fintype J] {P : Paths S.V S.G J}
+    {F : Layers S.V T.space} (h : Layers.Good P S.native.K.subtype T.output F) :
+    IrreducibleMultiplicity S.native.K.subtype T.output := by
+  have : T2Space (CompletedTensor X.E (Model T.l) ⧸
+      Target.rel T.input (Symplectic.source T.Ω)) := T.separated
+  exact h.multiplicity T.complete
+
 /-- Information about the full lift from the CW category and the
 fundamental theorem of Howe. No irreducibility of the output is required. -/
 structure Theory where
@@ -59,9 +73,12 @@ structure Theory where
   cat : Category S
   filtration : Layers S.V T.space
   good : Layers.Good cat.P cat.i T.output filtration
-  finite : IrreducibleMultiplicity cat.i T.output
   howe : Nontrivial X.E → Positive.Irreducible (fun g ↦ (T.input g).toLinearMap) →
     Genuine A.native.defining T.input → JointHowe T.Ω T.input
+
+theorem Theory.finite {T : Theta S X x} (D : T.Theory) :
+    IrreducibleMultiplicity D.cat.i T.output :=
+  T.filtered_finite D.good
 
 /-- Cycle identification for one and the same Haar integral. -/
 structure Matching (b : Witness X) (Λ : T.Integral b) where

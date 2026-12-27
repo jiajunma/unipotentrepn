@@ -55,18 +55,21 @@ def Filtered : Prop :=
 def FiniteTypes (t : Theta S X x) : Prop :=
   IrreducibleMultiplicity S.native.K.subtype t.output
 
+theorem Filtered.finiteTypes {r : RowFrame t} (h : r.Filtered) : FiniteTypes t := by
+  obtain ⟨_, g⟩ := h
+  exact t.filtered_finite g
+
 /-- Howe is used on the source action after the inner character twist. -/
 def Quotients (t : Theta S X x) : Prop :=
   Nontrivial X.E → Analysis.Positive.Irreducible (fun g ↦ (t.input g).toLinearMap) →
     Genuine A.native.defining t.input → JointHowe t.Ω t.input
 
 def theory (hp : r.tests.PrimitiveTheory) (hc : r.Transfer)
-    (hg : r.Filtered) (hf : FiniteTypes t) (hh : Quotients t) : t.Theory where
+    (hg : r.Filtered) (hh : Quotients t) : t.Theory where
   central := ⟨r.w,r.w',r.left,r.right,r.op,r.transpose,hc.some⟩
   cat := r.tests.category hp
   filtration := hg.choose
   good := hg.choose_spec
-  finite := hf
   howe := hh
 
 end RowFrame

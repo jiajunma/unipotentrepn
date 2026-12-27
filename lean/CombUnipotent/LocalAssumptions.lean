@@ -86,8 +86,6 @@ class LocalAssumptions (D : LocalData) : Prop where
     r ∈ D.fullLifts t → r.Transfer
   goodFiltration : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
     r ∈ D.fullLifts t → r.Filtered
-  finiteTypes : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
-    r ∈ D.fullLifts t → RowFrame.FiniteTypes t
   jointHowe : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
     r ∈ D.fullLifts t → RowFrame.Quotients t
   cartan : ∀ R ∈ D.groups, R.CartanFormula
@@ -125,6 +123,12 @@ class LocalAssumptions (D : LocalData) : Prop where
   normalizedTrace : ∀ {M G : Type} [Group M] [Group G] (p : CharacterSpace.Parabolic M G),
     p ∈ D.traceModels M G → p.Formula
 
+/-- Finite multiplicity follows from the registered full lift filtration. -/
+theorem LocalAssumptions.finiteTypes {D : LocalData} [LocalAssumptions D]
+    {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t)
+    (hr : r ∈ D.fullLifts t) : RowFrame.FiniteTypes t :=
+  (LocalAssumptions.goodFiltration r hr).finiteTypes
+
 theorem LocalAssumptions.unitaryFock {D : LocalData} [LocalAssumptions D]
     (M : UnitaryFock.System) (h : M ∈ D.unitarySystems) : M.StandardFock :=
   (LocalAssumptions.unitaryJacobi _ h).standard
@@ -158,8 +162,7 @@ def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : u ∈ D.orbitF
 noncomputable def RowFrame.scopedTheory {S A : Stage} {x} {X : Smooth A} {t : Theta S X x}
     (r : RowFrame t) (hr : r ∈ D.fullLifts t) (hu : r.tests ∈ D.orbitFrames S) : t.Theory :=
   r.theory (LocalAssumptions.primitive _ hu) (LocalAssumptions.przebinda r hr)
-    (LocalAssumptions.goodFiltration r hr) (LocalAssumptions.finiteTypes r hr)
-    (LocalAssumptions.jointHowe r hr)
+    (LocalAssumptions.goodFiltration r hr) (LocalAssumptions.jointHowe r hr)
 
 theorem ParabolicModel.comparisons {J : ParabolicModel} (h : J ∈ D.parabolics) :
     J.SchmidVilonen ∧ J.Barbasch :=
