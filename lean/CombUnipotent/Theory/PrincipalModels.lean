@@ -1,0 +1,95 @@
+import CombUnipotent.Theory.FineTheorem
+import CombUnipotent.Theory.PrincipalSupport
+
+/-! # Pure bad induction from normalized sections and the actual split principal series -/
+
+noncomputable section
+
+namespace BMSZ.Theory
+open Analysis (Kind)
+open DualPart Orbit Counting Counting.BlockSigns
+open scoped Classical
+
+open Construction
+open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
+open scoped ComplexConjugate
+
+open Counting.Continuation
+
+namespace Langlands
+variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+    {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
+    {P : WallProduct} {q : Standards P} {e : EvaluationData q}
+    {b : BadModel D h L} {I : Type} {w : L.model.U → I →₀ ℕ}
+    {G M J : Type} [Group G] [Group M]
+    {r : SmallStandards D q J M G}
+open CharacterSpace
+
+/-- The full group's family, a restriction on irreducibles and a
+comparison of the two section models. In the split case the filtration
+of the quotient will be deduced from induction in stages. -/
+structure PureModels (C : Charts T) (b : BadModel D h L)
+    (r : SmallStandards D q J M G) where
+  tag : L.model.U ↪ J
+  ind : L.model.U → Action G
+  ordinary : ∀ x, (r.linear.π (tag x),ind x) ∈ r.p.models
+  packet : Set P.U
+  connected : Connected D packet (BadGroup.rows xs s) (BadGroup.kind s)
+    (BadGroup.sign xs s) .I
+  family : ParabolicFamily D C (BadGroup.orbit h) (BadGroup.sign xs s) L
+  registered : family.Registered
+  unit : C.Residual (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s)
+  read : Reading T (BadGroup.kind s) (BadGroup.sign xs s) r.p.target
+  restricts : read.Restricts r.bad packet C (BadGroup.rows xs s)
+  compare : ∀ x, read.trace (T.rep _ _ (family.ind (x,unit))) = r.p.target.trace (ind x)
+  compact : FineExterior.Family r.p.target
+  pictures : ∀ x, FineExterior.Model (ind x) compact
+  stages : (quaternionic s ∧ ∃ c : r.bad.Chart D, ∀ x, ind x ∈ c.objects) ∨
+    ∃ B : SplitX s (nb xs s), B ∈ D.splitCartans _ _ ∧ ∃ view : P.U → B.target,
+      ∀ t, ∃ d : SplitSeries D r.bad compact h (Equiv.cast b.source t) (ind (L.parameter t)),
+        d.Vogan B view
+
+namespace PureModels
+variable (a : PureModels C b r)
+
+theorem series (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x) w := by
+  rcases a.stages with ⟨_,c,hc⟩|⟨B,_,v,hv⟩
+  · exact c.filtration (hc x)
+  obtain ⟨t,rfl⟩ := (A.Linear.thm_2_12 b.member).2 x
+  obtain ⟨d,_⟩ := hv t
+  exact d.quotient_series
+
+theorem support (x : L.model.U) {m : P.U →₀ ℕ}
+    (hm : r.p.target.Filtration r.bad.π (a.ind x) m) :
+    ∀ i ∈ m.support, i ∈ a.packet :=
+  a.read.support_of_sections r.bad a.packet r.tgt a.family a.registered (x,a.unit)
+    a.restricts (a.compare x) hm
+
+def induction : PureInduction b r where
+  tag := a.tag
+  ind := a.ind
+  ordinary := a.ordinary
+  packet := a.packet
+  connected := a.connected
+  series x := by
+    obtain ⟨w,hw⟩ := a.series x
+    exact ⟨w,hw,a.support x hw⟩
+  compact := a.compact
+  pictures := a.pictures
+  principal := by
+    rcases a.stages with ⟨hq,_⟩|⟨B,hB,v,hv⟩
+    · exact Or.inl hq
+    refine Or.inr ⟨B,hB,v,fun t ↦ ?_⟩
+    obtain ⟨d,hd⟩ := hv t
+    exact ⟨d.comparison,d.fine hd⟩
+
+theorem prop_9_3 :
+    ∃ f : L.model.U ≃ a.packet, ∀ x,
+      (a.ind x).Simple ∧ Nonempty (Action.Match (r.bad.π (f x).val) (a.ind x)) ∧
+      r.transfer (Finsupp.single (a.tag x) 1) = P.b.irr (f x).val :=
+  a.induction.prop_9_3
+
+end PureModels
+end Langlands
+
+end BMSZ.Theory
