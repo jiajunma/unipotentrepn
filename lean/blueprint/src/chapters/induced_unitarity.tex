@@ -1,0 +1,202 @@
+\chapter{Unitarity of normalized parabolic induction}
+\label{chap:induced_unitarity}
+
+This chapter supplies the analytic step from Theorem 2.3 to Theorem 2.1
+of Construction. Theorem 2.3 on page 8, proved on pages 89--90, gives
+the packet bijection and irreducibility of its image. We explain why
+the image of a pair of unitarizable representations is unitarizable.
+The inputs from real group theory are the section model and the scalar
+change of variables specified below. The group actions and invariant
+forms use the same topologies as the packet representations.
+
+\section{The compact integral}
+
+\begin{lemma}[Restriction to a compact space]
+  \label{lem:induced_integral}
+  \lean{BMSZ.Theory.InducedUnitary.Restriction, BMSZ.Theory.InducedUnitary.Restriction.coefficient, BMSZ.Theory.InducedUnitary.Restriction.continuous_coefficient, BMSZ.Theory.InducedUnitary.Restriction.integrable, BMSZ.Theory.InducedUnitary.Restriction.form, BMSZ.Theory.InducedUnitary.Restriction.form_apply, BMSZ.Theory.InducedUnitary.Restriction.continuous_form, BMSZ.Theory.InducedUnitary.Restriction.value, BMSZ.Theory.InducedUnitary.Restriction.definite}
+  \leanok
+  \uses{lem:ut_test}
+  Let $K$ be compact with a finite measure $dk$ positive on every
+  nonempty open set. Suppose linear maps $R_k:Z\to E$ separate points
+  and $(u,k)\mapsto R_ku$ is continuous. For any continuous Hermitian
+  form $B$ on $E$ the form
+  \[
+    I_B(u,v)=\int_K B(R_k u,R_k v)\,dk
+  \]
+  is well defined, Hermitian and jointly continuous.
+  If $B$ is positive definite, so is $I_B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The integrand is continuous on $Z\times Z\times K$. The compact set
+  $K$ supports all the integrands, so integration preserves continuity
+  in the two parameters. Additivity, scalar multiplication and conjugation
+  pass through the integral. If $u\ne0$, some $R_k u$ is nonzero.
+  The continuous nonnegative real diagonal is then positive on an open
+  neighborhood of $k$, hence has positive integral.
+\end{proof}
+
+\begin{proposition}[Cancellation of the Jacobian]
+  \label{prop:induced_change}
+  \lean{BMSZ.Theory.InducedUnitary.Picture, BMSZ.Theory.InducedUnitary.Picture.translate_coefficient, BMSZ.Theory.InducedUnitary.Picture.change_integral, BMSZ.Theory.InducedUnitary.Picture.invariant, BMSZ.Theory.InducedUnitary.Picture.unitarizable, BMSZ.Theory.InducedUnitary.ofIwasawa}
+  \leanok
+  \uses{lem:induced_integral,lem:spherical_picture}
+  Let $\sigma$ act on $E$ and $\pi$ on $Z$. Suppose
+  \[
+    R_k\pi(g)u=j(g,k)\sigma(m(g,k))R_{\kappa(g,k)}u,
+  \]
+  and suppose that for every continuous real $f$ on $K$,
+  \[
+    \int_K |j(g,k)|^2 f(\kappa(g,k))\,dk=\int_K f(k)\,dk.
+  \]
+  If $B$ is $\sigma$-invariant then $I_B$ is $\pi$-invariant.
+  In particular unitarizability passes from $\sigma$ to $\pi$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Invariance on the fibre and sesquilinearity give the transformed
+  coefficient $|j(g,k)|^2 B(R_{\kappa(g,k)}u,R_{\kappa(g,k)}v)$.
+  It is integrable since it is the coefficient of the translated
+  vectors. Apply the scalar identity to the real and imaginary parts
+  of the original continuous coefficient. This also applies to the
+  Iwasawa normalization of Lemma~\ref{lem:spherical_picture}.
+\end{proof}
+
+\begin{proposition}[Normalized smooth sections]
+  \label{prop:induced_sections}
+  \lean{BMSZ.Theory.InducedUnitary.Decomposition, BMSZ.Theory.InducedUnitary.Sections, BMSZ.Theory.InducedUnitary.Sections.decompose, BMSZ.Theory.InducedUnitary.Sections.separates, BMSZ.Theory.InducedUnitary.Sections.restrict, BMSZ.Theory.InducedUnitary.Sections.restriction, BMSZ.Theory.InducedUnitary.Sections.picture, BMSZ.Theory.InducedUnitary.Sections.unitarizable}
+  \leanok
+  \uses{prop:induced_change}
+  Use $G=QK$ and choose $a=q(a)\kappa(a)$ with $q(a)\in Q$,
+  $\kappa(a)\in K$. Write $\delta$ for the positive parabolic modulus.
+  Assume the scalar change of variables above with
+  $\kappa(g,k)=\kappa(kg)$ and $|j(g,k)|^2=\delta(q(kg))$.
+  A continuous linear injection $u\mapsto F_u$ into $C(G,E)$ with
+  the compact-open topology gives the required compact model if
+  \[
+    F_u(qa)=\delta(q)^{1/2}\sigma(m(q))F_u(a),\qquad
+    F_{\pi(g)u}(a)=F_u(ag).
+  \]
+  Here $m(q)$ represents the Levi coordinate of $q$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Put $R_ku=F_u(k)$. Restriction to $K$ is continuous and evaluation
+  there is jointly continuous. The factorization of $a$ recovers
+  $F_u(a)$ from its compact restriction, proving separation.
+  Apply covariance at $a=kg$ to obtain the transformation law.
+  Squaring the positive square root gives exactly $\delta(q(kg))$.
+\end{proof}
+
+\section{The smooth external tensor product}
+
+\begin{lemma}[Hilbert realization]
+  \label{lem:induced_hilbert}
+  \lean{BMSZ.Theory.InducedUnitary.operators, BMSZ.Theory.InducedUnitary.reversed, BMSZ.Theory.InducedUnitary.reversed_apply, BMSZ.Theory.InducedUnitary.reversed_unitary, BMSZ.Theory.InducedUnitary.HilbertMap, BMSZ.Theory.InducedUnitary.HilbertMap.form, BMSZ.Theory.InducedUnitary.HilbertMap.continuous_form, BMSZ.Theory.InducedUnitary.HilbertMap.val, BMSZ.Theory.InducedUnitary.HilbertMap.form_invariant, BMSZ.Theory.InducedUnitary.HilbertMap.positive, BMSZ.Theory.InducedUnitary.HilbertMap.unitarizable, BMSZ.Theory.InducedUnitary.hilbert_iff, BMSZ.Theory.InducedUnitary.HilbertMap.injective_of_simple, BMSZ.Theory.InducedUnitary.HilbertMap.unitarizable_of_simple}
+  \leanok
+  \uses{lem:ut_test}
+  An action on $X$ is unitarizable exactly when there is a continuous
+  linear injection $i:X\to\mathcal H$ into a Hilbert space such that
+  $\langle i(gx),i(gy)\rangle=\langle i(x),i(y)\rangle$.
+  For an irreducible action it suffices that $i$ be nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reverse the arguments of the given form to use the convention for
+  the Hilbert completion in which the second argument is linear.
+  Its diagonal shows continuity and injectivity of the canonical map.
+  Conversely pull the inner product back and reverse its arguments.
+  The kernel is closed and invariant by the identity on the diagonal.
+  Irreducibility makes a proper kernel zero.
+\end{proof}
+
+\begin{lemma}[The Levi product and its central quotient]
+  \label{lem:induced_tensor}
+  \lean{BMSZ.Theory.InducedUnitary.tensorOperators, BMSZ.Theory.InducedUnitary.tensor, BMSZ.Theory.InducedUnitary.tensor_pure, BMSZ.Theory.InducedUnitary.tensorOperators_pure, BMSZ.Theory.InducedUnitary.tensor_scalar, BMSZ.Theory.InducedUnitary.tensor_sign, BMSZ.Theory.InducedUnitary.tensor_sign_kernel, BMSZ.Theory.InducedUnitary.descend, BMSZ.Theory.InducedUnitary.descend_apply, BMSZ.Theory.InducedUnitary.descend_unitarizable, BMSZ.Theory.InducedUnitary.descend_simple}
+  \leanok
+  \uses{lem:tensor_map}
+  The two inducing representations on $X,Y$ have an external product
+  on the completed projective tensor product $E=X\widehat\otimes_\pi Y$.
+  Scalar operators $a,b$ act by $ab$ on $E$. In the metaplectic case
+  the two genuine signs therefore give an action of the quotient by
+  the diagonal central involution. Passing to this quotient preserves
+  and reflects irreducibility and unitarizability.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The completed tensor maps preserve identity and composition.
+  Check scalar multiplication first on pure tensors and extend by
+  linearity and continuity. The quotient acts through the same set of
+  operators, proving both equivalences.
+\end{proof}
+
+\begin{proposition}[Continuous map into the Hilbert tensor product]
+  \label{prop:induced_product}
+  \lean{BMSZ.Theory.InducedUnitary.HilbertMap.elementary, BMSZ.Theory.InducedUnitary.HilbertMap.elementary_pure, BMSZ.Theory.InducedUnitary.HilbertMap.gauge, BMSZ.Theory.InducedUnitary.HilbertMap.continuous_gauge, BMSZ.Theory.InducedUnitary.HilbertMap.elementary_norm, BMSZ.Theory.InducedUnitary.HilbertMap.continuous_elementary, BMSZ.Theory.InducedUnitary.HilbertMap.project, BMSZ.Theory.InducedUnitary.HilbertMap.project_pure, BMSZ.Theory.InducedUnitary.HilbertMap.project_inner, BMSZ.Theory.InducedUnitary.HilbertMap.project_nonzero, BMSZ.Theory.InducedUnitary.HilbertMap.project_invariant, BMSZ.Theory.InducedUnitary.HilbertMap.product, BMSZ.Theory.InducedUnitary.HilbertMap.product_pure, BMSZ.Theory.InducedUnitary.nonzero_pure, BMSZ.Theory.InducedUnitary.tensor_unitarizable}
+  \leanok
+  \uses{lem:induced_hilbert,lem:induced_tensor,lem:tensor_quotient_gauge}
+  For Hilbert realizations $i,j$ of $X,Y$ the rule
+  $T(x\otimes y)=i(x)\otimes j(y)$ extends to a continuous linear map
+  from $E$ into the Hilbert tensor product. Its pullback form is
+  invariant and is positive on every nonzero pure tensor.
+  If $E$ is irreducible, this makes $E$ unitarizable.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The norm on elementary tensors equals $\|i(x)\|\,\|j(y)\|$.
+  Thus the associated projective seminorm bounds the norm on finite
+  sums and gives a continuous extension to the completion.
+  The inner product of two elementary images is the product of their
+  two inner products. Invariance extends first in one variable and then
+  in the other by additivity, continuity and density. If $E$ is nonzero
+  some pure tensor is nonzero. For an irreducible $E$, apply
+  Lemma~\ref{lem:induced_hilbert}.
+\end{proof}
+
+\section{Using irreducibility from Theorem 2.3}
+
+\begin{lemma}[Detecting a section]
+  \label{lem:induced_detect}
+  \lean{BMSZ.Theory.InducedUnitary.Restriction.project, BMSZ.Theory.InducedUnitary.Restriction.project_apply, BMSZ.Theory.InducedUnitary.Picture.stable, BMSZ.Theory.InducedUnitary.Picture.detects, BMSZ.Theory.InducedUnitary.Picture.unitarizable_of_simple, BMSZ.Theory.InducedUnitary.Restriction.nontrivial, BMSZ.Theory.InducedUnitary.Restriction.detects_dense}
+  \leanok
+  \uses{prop:induced_change,lem:induced_hilbert}
+  Let $T:E\to\mathcal H$ be continuous linear with invariant pullback
+  form, and let $Z$ be irreducible. If some $TR_k u$ is nonzero,
+  the induced form on $Z$ is positive definite. This hypothesis holds
+  whenever $T$ is nonzero and one evaluation has dense range.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The continuous linear map $u\mapsto(k\mapsto TR_k u)$ has closed
+  kernel. This kernel is invariant by the transformation law and
+  invariance of the norm under the Levi operators. It is proper by
+  hypothesis, hence zero. Every nonzero section now has strictly positive
+  integral of $\|TR_k u\|^2$ by positivity on open sets.
+  A continuous map vanishing on a dense set vanishes everywhere.
+\end{proof}
+
+\begin{theorem}[Unitarity in the reduction to good parity]
+  \label{thm:induced_unitarity}
+  \lean{BMSZ.Theory.InducedUnitary.Model, BMSZ.Theory.InducedUnitary.Normalized, BMSZ.Theory.InducedUnitary.Picture.induce, BMSZ.Theory.InducedUnitary.Normalized.unitarizable, BMSZ.Theory.InducedUnitary.Sections.cover, BMSZ.Theory.InducedUnitary.Sections.cover_apply, BMSZ.Theory.InducedUnitary.Sections.normalized, BMSZ.Theory.InducedUnitary.Sections.normalized_of_surjective, BMSZ.Theory.InducedUnitary.Sections.normalized_quotient, BMSZ.Theory.InducedUnitary.Sections.induce_of_simple_tensor, BMSZ.Theory.InducedUnitary.Sections.induce_quotient_of_simple_tensor}
+  \leanok
+  \uses{lem:induced_detect,prop:induced_product,prop:induced_sections}
+  Let $X,Y$ be unitarizable. Let $Z$ be irreducible and have the
+  compact model of Proposition~\ref{prop:induced_change} with fibre
+  $E=X\widehat\otimes_\pi Y$ and dense evaluation at one point.
+  Then $Z$ is unitarizable. In the smooth section model it suffices to
+  prescribe a dense set of values at the identity. The conclusion also
+  holds for the diagonal quotient in Theorem 2.3.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $Z$ is nonzero and restriction separates points, $E$ is nonzero.
+  Proposition~\ref{prop:induced_product} gives an invariant pullback
+  with a nonzero value on a pure tensor. Apply
+  Lemma~\ref{lem:induced_detect}. This argument avoids any injectivity
+  assumption on $T$ after projective completion.
+  For the quotient choose lifts of the Levi coordinates. The action
+  is independent of the lifts by Lemma~\ref{lem:induced_tensor}.
+  Alternatively, given irreducibility of the external tensor product,
+  Proposition~\ref{prop:induced_sections} applies directly without
+  density of evaluation or irreducibility of $Z$.
+\end{proof}

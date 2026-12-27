@@ -1,0 +1,175 @@
+\chapter{Identifying the class of the full lift}
+\label{chap:tower_compat}
+
+Theorem~\ref{thm:good_classification} uses presentations of the
+recursive representations. Here we construct all the presentations
+from coordinates on the groups, the initial lines and the actions
+on pure tensors. In particular, the representation used to prove
+positivity is the same class that enters the Howe graph in the
+exhaustion proof.
+
+\section{The two quotients}
+
+\begin{lemma}[Independence of a Hausdorff quotient presentation]
+  \label{lem:tower_close}
+  \lean{BMSZ.Theory.CompareQuotient.same_kernel, BMSZ.Theory.CompareQuotient.maps, BMSZ.Theory.CompareQuotient.iff_mem, BMSZ.Theory.CompareQuotient.transport, BMSZ.Theory.Action.operator, BMSZ.Theory.Action.relations_eq}
+  \leanok
+  Let $a_h$ and $b_k$ be families of continuous operators on
+  complex topological vector spaces $E,F$ respectively. Set
+  \[
+    R(a)=\overline{\operatorname{span}}\{a_h x-x\}.
+  \]
+  Suppose $i:E\to F$ is a topological linear isomorphism carrying
+  the first action to the second along a bijection $h\mapsto j(h)$.
+  For every open continuous linear surjection $q:F\to Z$ with
+  kernel $R(b)$ there is a topological linear isomorphism
+  \[
+    \bar i:E/R(a)\longrightarrow Z,\qquad [x]\longmapsto q(i x).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The preimage of $R(b)$ is closed and contains the generators
+  of $R(a)$. The inverse isomorphism gives the other inclusion.
+  Thus the quotient map and $q i$ have identical kernels. Each
+  factors through the other by a continuous map since both are
+  open surjections. The two composites are identities on the
+  images of surjective maps. This also checks the two ways of
+  ordering the equality in the definition of a generator.
+\end{proof}
+
+\begin{definition}[Two tests on pure tensors]
+  \label{def:tower_tensor}
+  \lean{BMSZ.Theory.TensorComparison, BMSZ.Theory.OscillatorModel, BMSZ.Theory.Position, BMSZ.Theory.Position.group, BMSZ.Theory.Position.presents}
+  \leanok
+  \uses{def:good_charts}
+  Use the signature coordinates to write the two groups as $G,H$.
+  Let $\omega$ be the oscillator of this row, $X$ the actual
+  source and $\chi$ the prescribed source character. For the
+  tensor object $F$ in the Howe tower require a topological linear
+  isomorphism $i:X\widehat\otimes\omega\to F$ satisfying
+  \begin{align*}
+    i(\chi(h)\pi(h)v\otimes\omega(1,h)w)
+       &=(1,h)i(v\otimes w),\\
+    i(v\otimes\omega(g,1)w)&=(g,1)i(v\otimes w).
+  \end{align*}
+  The oscillator model supplies these identities on the tower's
+  chosen source representative. For that representative the action
+  already includes $\chi$.
+\end{definition}
+
+\begin{proposition}[The full quotient before the final character]
+  \label{prop:tower_coinvariants}
+  \lean{BMSZ.Theory.TensorComparison.source_act, BMSZ.Theory.TensorComparison.target_act, BMSZ.Theory.TensorComparison.identifies, BMSZ.Theory.OscillatorModel.transfer}
+  \leanok
+  \uses{lem:tower_close,def:tower_tensor}
+  An intertwining identification of the twisted source with the
+  tower representative induces a $G$-equivariant topological
+  isomorphism of the full lifts.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Tensor the source intertwiner with the identity on the oscillator.
+  Its inverse is the tensor of the two inverse maps. The two tests
+  then hold for the actual source. Equality on pure tensors extends
+  by linearity and continuity into the Hausdorff target.
+  Apply Lemma~\ref{lem:tower_close} to the first test and the open
+  quotient in the tower. On a representative $[x]$ the resulting
+  map sends $g[x]$ to $q(i((g,1)x))$. The second test and
+  equivariance of $q$ give $gq(i x)$. Every class has such a
+  representative. This proof also applies to zero quotients.
+\end{proof}
+
+\section{Characters in (3.16)}
+
+\begin{lemma}[A compact representative modulo squares]
+  \label{lem:tower_square}
+  \lean{BMSZ.Theory.compact_times_square, BMSZ.Theory.compact_quadratic}
+  \leanok
+  Let $G$ be one of the groups in a stage, including a compact
+  covering kernel, and $K$ the inverse image of the maximal compact
+  subgroup of its matrix quotient. Every $g\in G$ has the form
+  $k b^2$ for some $k\in K$ and $b\in G$. Two quadratic characters
+  agreeing on $K$ agree everywhere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the matrix quotient write the image of $g$ as a compact
+  factor times a positive factor. Taking half powers in a positive
+  eigenbasis gives a square root of the positive factor within
+  the same real isometry group. Choose any lift $b$ of this root.
+  Then $g b^{-2}$ lies over the compact factor and hence belongs
+  to $K$. Both characters have value one on $b^2$.
+\end{proof}
+
+\begin{definition}[Twisting a class]
+  \label{def:tower_char}
+  \lean{BMSZ.Theory.CharacterIso, BMSZ.Theory.CharacterOp, BMSZ.Theory.RowCharacters, BMSZ.Theory.RowCharacters.bit}
+  \leanok
+  A character operator permutes the classes of a given smooth
+  category, preserving membership in both directions, and provides
+  an isomorphism intertwining the new representative with the old
+  one multiplied by the character. For bit zero take the identity.
+  For bit one use the defining determinant on the source or the
+  quadratic character restricting to $1\boxtimes\det$ on the
+  target compact, as prescribed in (3.16).
+\end{definition}
+
+\begin{lemma}[The two bits are read on different sides]
+  \label{lem:tower_bits}
+  \lean{BMSZ.Theory.CharacterIso.back, BMSZ.Theory.CharacterIso.opposite, BMSZ.Theory.CharacterIso.symm, BMSZ.Theory.CharacterIso.simple, BMSZ.Theory.CharacterIso.simple_iff, BMSZ.Theory.CharacterOp.irr, BMSZ.Theory.CharacterOp.back, BMSZ.Theory.Position.twist, BMSZ.Theory.RowCharacters.before, BMSZ.Theory.RowCharacters.after, BMSZ.Theory.RowCharacters.before_orth, BMSZ.Theory.RowCharacters.after_orth, BMSZ.Theory.RowCharacters.input, BMSZ.Theory.RowCharacters.output}
+  \leanok
+  \uses{lem:tower_square,def:tower_char}
+  These operations preserve irreducibility in both directions.
+  The source and target characters of the analytic row agree with
+  the class operations in (3.16), including the two terminal signs
+  of type $B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse intertwines with the character evaluated at the
+  inverse group element. Pull a closed invariant subspace back by
+  the original intertwiner and multiply the twisted action by that
+  inverse scalar. This proves stability and hence the assertion
+  about irreducibility.
+
+  For $C,\widetilde C$ the input bit is the indicator of
+  $(1,2)\in\wp$ and the output bit is zero. The tail is orthogonal.
+  For $B^+,B^-,D$ the input bit is zero and the output is
+  $\varepsilon_\tau$. Both bits are zero for $C^*,D^*$.
+  For a nonzero input bit the determinant identity is the defining
+  one. For a nonzero output bit the restrictions agree on the
+  compact subgroup. Apply Lemma~\ref{lem:tower_square}.
+\end{proof}
+
+\begin{theorem}[The recursion in the Howe tower]
+  \label{thm:tower_compat}
+  \lean{BMSZ.Theory.OscillatorModel.twisted_input, BMSZ.Theory.OscillatorModel.quotient, BMSZ.Theory.TowerForms, BMSZ.Theory.TowerForms.out, BMSZ.Theory.TowerForms.src, BMSZ.Theory.TowerPlan, BMSZ.Theory.TowerPlan.rep, BMSZ.Theory.TowerPlan.step, BMSZ.Theory.TowerPlan.ordinary, BMSZ.Theory.TowerPlan.presents, BMSZ.Theory.TowerPlan.star, BMSZ.Theory.TowerPlan.ordinarySeries, BMSZ.Theory.TowerPlan.packet}
+  \leanok
+  \uses{prop:tower_coinvariants,lem:tower_bits,def:good_plan,def:good_series_models}
+  Suppose the initial lines present the stated classes, the
+  signature pairs are in the tower, the oscillator models of
+  Definition~\ref{def:tower_tensor} are supplied for the smooth
+  source classes and the character operators are as above.
+  Assume preservation of the smooth category under full lifting.
+  Then the analytic representation presents the class defined by
+  (3.16) at every row. With the character action on associated
+  cycles these data supply the matching required in
+  Theorem~\ref{thm:good_classification}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on the number of dual rows. The empty case is the
+  chosen line. Compose the intertwiner for the tail with the
+  source character intertwiner, using Lemma~\ref{lem:tower_bits}.
+  Proposition~\ref{prop:tower_coinvariants} now compares the two
+  full quotients. The full lift lies in the smooth category, so
+  the target character intertwiner applies to it. Composing once
+  more gives the desired presentation, in exactly the indicated
+  order. Ordinary nodes and the corresponding plain paintings
+  have the same tail and bits. Restricting the recursion to these
+  nodes therefore gives the class recursion for Howe descent.
+  Restricting to the quaternionic paintings gives the other
+  presentation. The final optional determinant is handled by
+  the same class operator, independently of the two row bits.
+\end{proof}

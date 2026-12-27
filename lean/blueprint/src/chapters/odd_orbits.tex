@@ -1,0 +1,272 @@
+\chapter{The type B cross action}
+\label{chap:odd_orbits}
+
+We compute the finite data in [BMSZb, \S8.2, pp.~53--54] for
+$\mathrm{SO}(p,q)$, where $p+q=2n+1$. We use the classification of
+real Cartans (8.3), their topology and their real Weyl groups.
+We also use the identification of a character on the identity
+component by its differential and integral circle periods. These
+real group facts and the passage to coherent continuation in
+Theorem~4.5 are external inputs.
+
+For a fixed Cartan write $t,a$ for the numbers of complex and split
+factors. The compact planes have multiplicities
+$r=\lfloor(p-2t-a)/2\rfloor$ and $s=\lfloor(q-2t-a)/2\rfloor$
+of positive and negative signature, respectively. Write $W_m$ for
+the signed permutation group on $m$ letters. The groups acting on
+the two sides of the Cartan identifications are
+\[
+ N=H_t\times W_a\times W_s\times W_r,\qquad
+ W_\Lambda=W_{n_b}\times W_{n_g}.
+\]
+Here a pair in $H_t$ has one common sign and its two members can
+interchange. Either sign is permitted in every signed block.
+
+\section{The roots and the differential}
+
+\begin{lemma}[The root lists on p.~53]
+  \label{lem:odd_root_lists}
+  \lean{BMSZ.Counting.CartanB.RootTest.Short, BMSZ.Counting.CartanB.RootTest.Long, BMSZ.Counting.CartanB.RootTest.short_iff, BMSZ.Counting.CartanB.RootTest.long_iff}
+  \lean{BMSZ.Counting.CartanB.RootTest.conjugation, BMSZ.Counting.CartanB.RootTest.real_short, BMSZ.Counting.CartanB.RootTest.real_long, BMSZ.Counting.CartanB.RootTest.imaginary_short, BMSZ.Counting.CartanB.RootTest.imaginary_long, BMSZ.Counting.CartanB.RootTest.no_split_imaginary}
+  \leanok
+  Write $A$ for the split axes and $C$ for the compact axes. In a
+  complex pair write $i,i'$ for its members. The real roots are
+  the pair differences $\pm(e_i-e_{i'})$ and all roots of $B_A$.
+  The imaginary roots are the pair sums $\pm(e_i+e_{i'})$ and
+  all roots of $B_C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Real conjugation fixes the split coordinates, negates the compact
+  coordinates and interchanges the members of a complex pair while
+  negating both. Test the eigenvalue $+1$ or $-1$ on a coordinate
+  and on $e_i+z e_j$ with $z=\pm1$. Testing against the individual
+  coordinate vectors shows that the two indices must be preserved
+  or exchanged. In the exchange case both coefficients of the
+  involution are $-1$, giving exactly the two pair roots above.
+\end{proof}
+
+\begin{remark}
+  In the real-root display on p.~53 include $\pm e_i\pm e_j$
+  for $2t<i<j\le 2t+a$. In the imaginary-root display read
+  $\pm e_k$ in the last set. This gives precisely the root systems
+  used in the Weyl group and sign calculations on p.~54.
+\end{remark}
+
+\begin{lemma}[The period condition in Definition 4.2]
+  \label{lem:odd_periods}
+  \lean{BMSZ.Counting.CartanB.Directions.twiceDelta, BMSZ.Counting.CartanB.Directions.split_zero, BMSZ.Counting.CartanB.Directions.complex_even, BMSZ.Counting.CartanB.Directions.compact_odd}
+  \lean{BMSZ.Counting.CartanB.Directions.periods_iff, BMSZ.Counting.CartanB.unitSign_val, BMSZ.Counting.CartanB.admissible_iff}
+  \leanok
+  \uses{lem:odd_root_lists}
+  Call the integral residue bad and the half-integral residue good.
+  The differential $\xi(\nu)+\delta(\xi)$ has integral circle
+  periods precisely when every compact axis is good and the two
+  members of each complex pair have the same residue.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Work with twice the differential. The compact-root sum subtracted
+  in (4.2) has even coefficients after doubling. Each complex circle
+  tests the sum of the two coordinates, so the pair root contributes
+  an even number. Each compact coordinate has one odd contribution
+  from its short root. For each other compact axis the two long
+  roots contribute two units, whose sum is even. A split coordinate
+  receives zero. This argument applies to either orientation of
+  every root and to every integral translate of $\nu$.
+\end{proof}
+
+\section{The two actions}
+
+\begin{definition}[A signed identification and normalized component data]
+  \label{def:odd_frame}
+  \lean{BMSZ.Counting.CartanB.SplitSlot, BMSZ.Counting.CartanB.SplitSlot.turn, BMSZ.Counting.CartanB.Split.equivalence, BMSZ.Counting.CartanB.Assignment, BMSZ.Counting.CartanB.Frame, BMSZ.Counting.CartanB.LocalParameter}
+  \leanok
+  \uses{lem:odd_periods,lem:split_components}
+  Fix a bijection from the abstract bad and good letters to the
+  Cartan axes. Relative to it a frame records a signed identification
+  $\xi$, the common residue on each complex pair, and the residue and
+  a bit on each split axis. Residues agree with the transported
+  abstract ones. A bit specifies the value $(-1)^b$ on the
+  corresponding generator of the component group.
+  At the base weight $\nu=(0^{n_b},(\tfrac12)^{n_g})$ recover the
+  actual bit by toggling the recorded bit exactly on the good split
+  axes with negative orientation in $\xi$.
+\end{definition}
+
+\begin{proposition}[Translation in (4.5)]
+  \label{prop:odd_translation}
+  \lean{BMSZ.Counting.CartanB.Frame.localEquiv, BMSZ.Counting.CartanB.SplitSlot.shift_eq, BMSZ.Counting.CartanB.SplitSlot.twist, BMSZ.Counting.CartanB.Split.equation_4_5}
+  \lean{BMSZ.Counting.CartanB.Frame.changeBy, BMSZ.Counting.CartanB.Frame.rightBy, BMSZ.Counting.CartanB.Frame.commuting, BMSZ.Counting.CartanB.Frame.weight_eq, BMSZ.Counting.CartanB.Frame.translation_eq, BMSZ.Counting.CartanB.Frame.character_change, BMSZ.Counting.CartanB.Frame.formula_4_5}
+  \leanok
+  \uses{def:odd_frame,lem:odd_root_lists}
+  Frames are in bijection with the admissible $\xi$ and the split
+  character at $\nu$. Real conjugation permutes the actual bits.
+  Cross action by $w$ replaces $\xi$ by $\xi w^{-1}$ and fixes the
+  normalized data. The two actions commute.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a split axis $i$ the difference between the two $\delta$ terms
+  vanishes. If the orientation changes, the translation in (4.5)
+  is zero for a bad axis and $\pm1$ for a good axis. For no change
+  of orientation the translation is zero. Evaluation on
+  $u_i\in\{\pm1\}$ multiplies the component character by
+  $u_i^{(\xi w^{-1}\nu-\xi\nu)_i}$. Thus normalization absorbs
+  exactly this translation, and applying the orientation toggle
+  twice recovers the original bit. A real coordinate inversion
+  acts trivially on $\{\pm1\}$. In normalized coordinates it
+  toggles just the corresponding good bit. Commutativity follows
+  from the commuting left and right products on $\xi$.
+\end{proof}
+
+\begin{theorem}[The cross orbits on p.~54]
+  \label{thm:odd_cross_orbits}
+  \lean{BMSZ.Counting.CartanB.SplitSlot.same_color, BMSZ.Counting.CartanB.onPairs_onto, BMSZ.Counting.CartanB.occurrences_iff, BMSZ.Counting.CartanB.Assignment.orbit_iff, BMSZ.Counting.CartanB.Assignment.goodAt_bad}
+  \lean{BMSZ.Counting.CartanB.Assignment.base_counts, BMSZ.Counting.CartanB.Choice.index_surjective, BMSZ.Counting.CartanB.Choice.orbits, BMSZ.Counting.CartanB.Frame.fiber, BMSZ.Counting.CartanB.Frame.same, BMSZ.Counting.CartanB.Frame.realized, BMSZ.Counting.CartanB.Frame.crossOrbits, BMSZ.Counting.CartanB.crossIndices}
+  \leanok
+  \uses{prop:odd_translation,lem:cartan_range,prop:cartan_split}
+  After dividing by $N$, the $W_\Lambda$-orbits at a fixed Cartan
+  correspond bijectively to
+  \[
+    c+d\le a,\qquad 0\le n_b-c-d\le 2t,\qquad
+    n_b-c-d\equiv0\pmod 2 .
+  \]
+  At a standard representative $c$ bad split bits are zero, $d$
+  bad split bits are one, and all $a'=a-c-d$ good split bits are
+  zero. There are $t_1=(n_b-c-d)/2$ bad complex pairs and
+  $t_2=t-t_1$ good complex pairs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Two frames give identical normalized data exactly when their
+  identifications differ by $W_\Lambda$. For any assignment
+  with $n_b$ bad coordinates we can match its two residue classes
+  with the two abstract blocks. Thus the double quotient is the
+  $N$-orbit set on assignments with that number of bad coordinates.
+  Complex pairs admit arbitrary permutations. Split axes of
+  integral residue have two colours, and those of half-integral
+  residue have one since either bit can be reached by inversion.
+  Matching the fibres of equal colours proves sufficiency of the
+  counts. The displayed conditions give nonnegative integral sizes
+  for all five classes. The standard representative realizes them.
+\end{proof}
+
+\section{The character on the stabilizer}
+
+\begin{proposition}[The full stabilizer]
+  \label{prop:odd_stabilizer}
+  \lean{BMSZ.Counting.CartanB.blocks_paired, BMSZ.Counting.CartanB.joinPairs_range, BMSZ.Counting.CartanB.joinSplit_range, BMSZ.Counting.CartanB.includeFactors_injective, BMSZ.Counting.CartanB.stabilizer, BMSZ.Counting.CartanB.stabilizerEquiv}
+  \lean{BMSZ.Counting.CartanB.realIncl_injective, BMSZ.Counting.CartanB.factors_embed, BMSZ.Counting.CartanB.Frame.fixes_iff, BMSZ.Counting.CartanB.conjugation, BMSZ.Counting.CartanB.cross_stabilizer}
+  \leanok
+  \uses{thm:odd_cross_orbits}
+  For the standard representative $\gamma$ the stabilizer inside
+  $W_{n_b}\times W_{n_g}$ is
+  \[
+     (H_{t_1}\times W_c\times W_d)
+       \times (H_{t_2}\times S_{a'}\times W_s\times W_r).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  A fixing $w$ lifts to an element $g$ of $N$ with
+  $g\xi=\xi w$ fixing the assignment. Preserving the pair colours
+  splits the paired group into two paired blocks. On split axes the
+  two integral colours retain all sign changes. On the good block
+  any sign change would toggle a zero bit. This leaves the ordinary
+  permutation group. The compact factors are unrestricted. Rearranging
+  the letters into bad and good order gives exactly the stated
+  inclusion, also for blocks of size zero.
+\end{proof}
+
+\begin{theorem}[The type B terms in Propositions 8.1 and 8.2]
+  \label{thm:odd_induced}
+  \lean{BMSZ.Counting.CartanB.complex_direction, BMSZ.Counting.CartanB.eta_joinPairs, BMSZ.Counting.CartanB.compactB_blocks, BMSZ.Counting.CartanB.imaginary_eq, BMSZ.Counting.CartanB.imaginary_inducing}
+  \lean{BMSZ.Counting.CartanB.Frame.conjugate_eq, BMSZ.Counting.CartanB.Frame.orbitLine, BMSZ.Counting.CartanB.cross_sign, BMSZ.Counting.CartanB.toOrbit, BMSZ.Counting.CartanB.induced_character}
+  \leanok
+  \uses{lem:odd_root_lists,prop:odd_stabilizer,lem:direct_split}
+  The character (4.6) on the two sets of factors is
+  \[
+    (\eta\otimes 1\otimes 1)
+       \boxtimes(\eta\otimes 1\otimes\mathrm{sgn}\otimes\mathrm{sgn}).
+  \]
+  The character induced from this cross stabilizer is the character
+  of the outer tensor product of the corresponding two induced
+  representations in Propositions~8.1 and~8.2.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compute the product of the direction signs on the positive
+  imaginary roots. A pair sum has the common sign of the pair, even
+  if the two axes interchange. Their product is $\eta$ and factors
+  over the pair colours. The compact long roots, including those
+  between planes of opposite signatures, give the permutation sign
+  as in Lemma~\ref{lem:direct_split}. The short roots multiply this
+  by the product of coordinate signs. Hence each compact block
+  gives its full signed Weyl sign. A fixing element has a unique
+  lift $\xi w\xi^{-1}$ to the real normalizer. Transport the
+  inducing line by this lift and the coordinate rearrangement in
+  Proposition~\ref{prop:odd_stabilizer}, then use induction for a
+  product group.
+\end{proof}
+
+\section{The integral Cartan table}
+
+\begin{theorem}[The nonempty type B rows]
+  \label{thm:odd_list}
+  \lean{BMSZ.Counting.CartanB.GoodTerm.sizes_injective, BMSZ.Counting.CartanB.GoodTerm.parameters, BMSZ.Counting.CartanB.GoodTerm.rank, BMSZ.Counting.CartanB.listed}
+  \lean{BMSZ.Counting.CartanB.rank_bad_part, BMSZ.Counting.CartanB.rank_good_part, BMSZ.Counting.CartanB.total_rank, BMSZ.Counting.CartanB.list_size, BMSZ.Counting.CartanB.listParameters}
+  \lean{BMSZ.Counting.CartanB.AllOrbits, BMSZ.Counting.CartanB.allParameters, BMSZ.Counting.CartanB.excluded, BMSZ.Counting.CartanB.crossList, BMSZ.Counting.CartanB.Live.character, BMSZ.Counting.CartanB.cross_character}
+  \leanok
+  \uses{thm:odd_induced,prop:cartan_split,def:orbit_lists}
+  For a dual orbit and an admissible real form of type B, there
+  are no cross orbits if $\min(p,q)<n_b$. Otherwise the disjoint
+  union over Cartans of the double quotients above is in bijection
+  with the nonempty entries of the integral Cartan table at
+  $(p-n_b,q-n_b)$. Each such entry contains one orbit. At its
+  standard representative the induced character agrees with the
+  source table on every element of the integral group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The number of bad axes cannot exceed $2t+a$, hence cannot
+  exceed either signature entry. In the feasible case use
+  Proposition~\ref{prop:cartan_split} to separate the indices.
+  The two signature remainders have sum one. They determine the
+  unique choice of $B^+$ or $B^-$ and give the required rank on
+  the good side. The bad row is present precisely in rank
+  $2t_1+c+d=n_b$. Transport both factors to the coordinate sets
+  of the integral group. The character comparison follows from
+  Theorem~\ref{thm:odd_induced} and is independent of the choice
+  of coordinate bijections, since changing one conjugates the
+  corresponding signed permutations.
+\end{proof}
+
+\begin{theorem}[An arbitrary Cartan identification]
+  \label{thm:odd_all_frames}
+  \lean{BMSZ.Counting.CartanB.moveReal_incl, BMSZ.Counting.CartanB.moveReal_sign, BMSZ.Counting.CartanB.Assignment.reindex_smul, BMSZ.Counting.CartanB.Frame.Comparison.character}
+  \lean{BMSZ.Counting.CartanB.Frame.adjust_square, BMSZ.Counting.CartanB.Frame.match_exists, BMSZ.Counting.CartanB.Frame.match_square, BMSZ.Counting.CartanB.Frame.orbit_character, BMSZ.Counting.CartanB.Frame.to_standard}
+  \lean{BMSZ.Counting.CartanB.parameterOf, BMSZ.Counting.CartanB.entry_sizes, BMSZ.Counting.CartanB.frame_character, BMSZ.Counting.CartanB.local_character}
+  \leanok
+  \uses{thm:odd_list,prop:odd_translation}
+  For any initial identification and any admissible component
+  character, the character induced from its own stabilizer equals
+  the character of its entry in the source table. This equality
+  holds on the full integral Weyl group, before any multiplicity
+  test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The quotient map records the two original split counts $c,d$.
+  The rank and signature equations recover the sizes of all seven
+  blocks from the original assignment. Match the complex pairs and
+  the split axes with those of the standard representative. This
+  change of indices preserves the imaginary product. An element
+  of $N$ now takes the assignment to the standard one. After this
+  change, the transition between the two identifications preserves
+  the two abstract residue classes and therefore belongs to
+  $W_\Lambda$. It conjugates the stabilizers. The corresponding
+  real elements are conjugate after the change of indices, so their
+  signs agree. Transporting induction through these two
+  identifications proves the equality.
+\end{proof}
