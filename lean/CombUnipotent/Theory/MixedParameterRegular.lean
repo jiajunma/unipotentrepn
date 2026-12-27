@@ -39,13 +39,13 @@ theorem category : SmoothCategory (M.representatives r.stable) (charts b r f) wh
       exact a.lines (b.shownAt r i.witness c) χ
 
 variable {E : LocalData} [LocalAssumptions E] (g : ConstructionModel E (b.charts r))
-  (h : frame b k (f k) ∈ E.orbitFrames (stage b k (f k)))
+  (h : (position b r f k).PrimitiveCut)
 
 /-- The tests and the differentiated action in the parabolic family
 come from the common real form and its original smooth category. -/
 def block : Position.SmoothBlock (extendScope E) (position b r f k) where
   tests := frame b k (f k)
-  member := h
+  cut := h
   reg i hi := ((category b r f a).differentiated (position b r f k) i hi).some
   tower := g.tower
 

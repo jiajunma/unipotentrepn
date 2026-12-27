@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.InductionParts
+import CombUnipotent.Theory.PrimitiveAction
 
 /-! # Obtain the packet support and the cycle expansion from the three tests -/
 
@@ -19,20 +20,33 @@ open Analysis.StarExact Analysis.QuotientDual Topology
 variable {S : Stage} {s : Kind} {z : Signs} {T : Tower} {C : Charts T}
   {a b c : T.A} {u : Position C S s z}
 
-open PacketWeight
+open PacketWeight Analysis.SectionTen
 
 namespace Position
+
+/-- Only test irreducible representatives in the smooth category of
+this position. Each representative carries its own boundedness test. -/
+def PrimitiveCut (u : Position C S s z) : Prop :=
+  ∀ {a} (q : u.Regular a), u.BoundedClass q → T.Irr s z a → annihilator q.d = S.ideal
+
+theorem PrimitiveCut.of_frame {D : LocalData} [LocalAssumptions D] {r : OrbitFrame S}
+    (hr : r ∈ D.orbitFrames S) : u.PrimitiveCut :=
+  fun q h hi ↦ (q.belongs_iff.mp (h.belongs hr hi)).2.2
 
 /-- The smooth category at one infinitesimal parameter. Neither
 the constituents nor a subcategory cut out by a nilpotent orbit
 enter the finite length hypothesis. -/
 structure SmoothBlock (D : LocalData) (u : Position C S s z) where
   tests : OrbitFrame S
-  member : tests ∈ D.orbitFrames S
+  cut : u.PrimitiveCut
   reg : ∀ a, a ∈ T.cw s z → u.Regular a
   tower : T ∈ D.towers
 
 variable {D : LocalData} [LocalAssumptions D] (j : SmoothBlock D u)
+
+def SmoothBlock.of_frame (r : OrbitFrame S) (hr : r ∈ D.orbitFrames S)
+    (reg : ∀ a, a ∈ T.cw s z → u.Regular a) (tower : T ∈ D.towers) : SmoothBlock D u :=
+  ⟨r,PrimitiveCut.of_frame (u := u) hr,reg,tower⟩
 
 /-- Cut the composition series of a smooth representative by the
 primitive ideal. Coefficients are computed in the ambient category.
@@ -52,7 +66,8 @@ theorem SmoothBlock.factors (ha : a ∈ T.cw s z)
     obtain ⟨hu,hv⟩ := u.parts e (j.reg _ hx) (j.reg _ hy) (j.reg _ ht) hb
     obtain ⟨w,hw,hr⟩ := ih hx hu
     have hi : T.Irr s z t := ⟨ht,hs⟩
-    let r : C.Unip S.rows s z := ⟨t,hv.belongs j.member hi⟩
+    let r : C.Unip S.rows s z :=
+      ⟨t,(j.reg _ ht).belongs_iff.mpr ⟨hi,hv.genuine,j.cut _ hv hi⟩⟩
     refine ⟨atom r + w,?_,?_⟩
     · rw [Finsupp.mapDomain_add,atom,Finsupp.mapDomain_single]
       exact Tower.Factors.step t hi e hw

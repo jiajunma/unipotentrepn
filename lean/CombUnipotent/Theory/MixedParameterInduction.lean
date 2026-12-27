@@ -1,4 +1,4 @@
-import CombUnipotent.Theory.MixedParameterPaper
+import CombUnipotent.Theory.MixedParameterBound
 import CombUnipotent.Theory.ParabolicPaper
 
 /-! # Mixed parabolic sections on the fixed mixed target and original residual packet -/
@@ -33,9 +33,8 @@ theorem outside (hn : ¬Fits k.xs k.s k.z)
 
 /-- The geometric target, its central ideal and its group coordinates
 have already been chosen. The source uses the original good packet. -/
-structure Sections (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
+structure SectionData (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
     (L : A.Linear) where
-  tests : frame b k (f k) ∈ D.orbitFrames (stage b k (f k))
   bad : BadModel D k.orbit L
   linear : GLUnitary.Family L
   registered : linear ∈ D.linearFamilies L
@@ -47,8 +46,25 @@ structure Sections (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k 
   sections : ∀ x, SectionInduction (charts b r f) (stage b k (f k)) k.z
     (reduced k.xs k.s k.z) linear x.1 x.2.val (ind x) (position b r f k)
 
+structure Sections (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
+    (L : A.Linear) extends SectionData b r f k L where
+  tests : (position b r f k).PrimitiveCut
+
 namespace Sections
-variable {b r f k} {L : A.Linear} (q : Sections b r f k L)
+
+variable {b r f k} {L : A.Linear}
+
+/-- Use the bounded theorem for the stable ideal before the
+parabolic comparison or any use of Theorem 2.3. -/
+def of_stable (v : SectionData b r f k L) (o : Second b r f k (scope b r))
+    (m : StableBound b r f k) : Sections b r f k L :=
+  ⟨v,cut_of_stable b r f k o m⟩
+
+def of_frame (v : SectionData b r f k L)
+    (t : frame b k (f k) ∈ D.orbitFrames (stage b k (f k))) : Sections b r f k L :=
+  ⟨v,Position.PrimitiveCut.of_frame t⟩
+
+variable (q : Sections b r f k L)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   (g : ConstructionModel (b.scopeData r) (b.charts r))
 
