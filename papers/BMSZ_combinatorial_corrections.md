@@ -26,6 +26,7 @@ Construction 的页码、式号和定理编号以 [JAMS 发表版](https://doi.o
 | JAMS 页 87，(11.37) | 下降后循环的类型与轨道 | 等式右端改为 $\mathrm{MYD}_{C^*}(\mathcal O')$，下文识别为 $\mathrm{SYD}_{C^*}$，其中 $\mathcal O'$ 是下降后对偶分拆的 BV 对偶 |
 | JAMS 页 94，附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
 | Counting (2.17) 前 | 定义 2.24 的标签和 (2.17) 的签名 | 计数符号中的 $\{\alpha\}$ 改为 $\{\gamma\}$ |
+| Counting §4.3，页 32，(4.13) 前 | 第二条微分条件，定义 4.2 及 (4.13)–(4.14) | 第一条中的 $\xi_{\mathfrak b'}(\beta)$ 改为 $\xi_{\mathfrak b'}(w\beta)$ |
 | Counting 命题 7.4 证明 | 四元数一般线性群的计数 | 同时引用命题 7.2 |
 | Counting §6.1，页 40–42 | (6.4)–(6.7) 的取向和 (6.13) 的直和 | 在 (6.4) 前把顶次配对写成 $\det[\langle u_i,v_{m+1-j}\rangle]$，$m=\dim V$。原式在 $m=2n$、$n$ 奇数时给 (6.7) 的取向自配对 $-1$ |
 | Counting §6.2，页 43–44 | (6.14)–(6.18) 及所有计数 | (6.15) 后 $A^{\mathbb R}$ 的坏行沿用原秩的奇偶性。两张格陪集表的首项都加上 $n$ 奇的 $\widetilde A$ |
@@ -248,6 +249,17 @@ $C^*$ 涂色。标记图同时去掉只由形状决定的首对 $(m-b_0,m-b_0)$�
 
 ## 3. 按签名计数
 
+**Counting 第 32 页的平移条件。** 固定 $\mathfrak b'$ 后，微分之差为
+$$
+d\Gamma_{\nu+\beta}-d\Gamma_\nu
+=\xi_{\mathfrak b'}(w(\nu+\beta)-\rho)-\xi_{\mathfrak b'}(w\nu-\rho)
+=\xi_{\mathfrak b'}(w\beta).
+$$
+若按原印第一条取微分，右端会是 $\xi_{\mathfrak b'}(\beta)$，
+迫使 $w$ 固定 $Q$ 的每个元素。定义 4.2 中 $\xi$ 随参数变动，不需加 $w$。
+见 [平移的必要性和存在唯一性](../lean/CombUnipotent/Cartans/RealParameterBorelWeight.lean) 与
+[秩一反例](../lean/CombUnipotent/Cartans/RealParameterBorelOrbit.lean)。
+
 **两种奇数秩。** 长 $d$ 的串上 $2\lambda$ 的坐标为 $d-1-2j$。
 对 $\widetilde A$ 的奇数秩，坏行长为奇数，故 $\Lambda_b$ 取整，
 $\Lambda_g$ 取半整。此时 $n_g$ 偶，$n_b$ 奇，(6.17) 已排除这一支。
@@ -442,7 +454,12 @@ $(\epsilon,n-1-2j)$，$0\le j<n$。
 按符号和绝对值计数，从相差 2 的两项相减即可恢复每种块长的重数。
 这给出[带符号置换轨道的单射](../lean/CombUnipotent/CountingProof/BlockSignsOrbit.lean)
 及[归约的基数论证](../lean/CombUnipotent/CountingProof/BlockSignsInduction.lean)。
-把实际诱导表示识别成该模型里的参数还需要外部假设。
+用[实际分裂 Cartan 的字符](../lean/CombUnipotent/Theory/SplitVogan.lean)，
+只需检查单个坐标在 $-1$ 和 $e^2$ 上的值即可恢复符号和指数。
+[主级数中的识别](../lean/CombUnipotent/Theory/FineVogan.lean)使用登记主级数对共同
+fine 次商的分离定理。两种数据须同时取 Weyl 轨道。
+在 [$D$ 型 $(4,4,2,2,2,2)$ 的例子](../lean/CombUnipotent/Theory/FineVoganCollision.lean)中，
+两种不同的 painting 有相同的紧类型和相同的指数置换轨道。
 
 在 $D^*$ 型，$\mathcal O'_b$ 是 (2.11) 中 $\mathrm{GL}_{n_b}$ 的轨道，
 有 $n_b$ 格。页 59 将此图重复两次，总格数为 $2n_b$。
