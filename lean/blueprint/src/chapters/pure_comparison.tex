@@ -1,0 +1,109 @@
+\chapter{Reading the isolated bad factor on the special group}
+\label{chap:pure_comparison}
+
+\begin{definition}[The two section spaces]
+  \label{def:pc_realizations}
+  \lean{BMSZ.Theory.Langlands.PureSections, BMSZ.Theory.CharacterSpace.Reading.Restricts, BMSZ.Theory.Langlands.PureModels}
+  \leanok
+  \uses{def:par_frame,lem:fp_series,thm:oq_split}
+  Take the doubled bad partition with signature
+  $(n_b,n_b+\mathbf 1_{\star=B})$ and type $D,D^*$ in place of
+  $C,C^*$ respectively. Use the full group for the geometric
+  induction and a fixed residual parameter at rank zero. Write
+  $Y_x$ for that induction and $X_x$ for the ordinary induction
+  on the group used in the connected count. Denote the ambient
+  ordinary block by $I$, its simple objects by $\pi_i$, and its
+  designated connected packet by $J\subset I$.
+
+  A comparison takes the restricted character and applies a linear
+  map $p$. We ask that the image of the character of each full
+  packet member lie in the span of the characters for $J$, and that
+  $p\,\Theta_{\operatorname{Res}Y_x}=\Theta_{X_x}$. The span
+  condition allows zero. It involves only irreducible inputs.
+\end{definition}
+
+\begin{lemma}[One coset]
+  \label{lem:pc_one}
+  \lean{BMSZ.Theory.Langlands.PureSections.Direct, BMSZ.Theory.Langlands.PureSections.direct, BMSZ.Theory.CharacterSpace.Reading.restricts_of_branching}
+  \leanok
+  \uses{def:pc_realizations}
+  Suppose each restricted full packet member is isomorphic to one
+  $\pi_i$ with $i\in J$ and that restriction identifies $Y_x$ with
+  $X_x$. The identity on distributions gives the comparison.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transfer the character through each intertwiner. In the first
+  identity the coefficient vector is the unit vector at $i$.
+  More generally, if the restriction coefficients are indicators
+  of a relation with values in $J$, their support is contained in $J$.
+\end{proof}
+
+\begin{proposition}[Two maximal flags]
+  \label{prop:pc_half}
+  \lean{BMSZ.Theory.Langlands.PureSections.Half, BMSZ.Theory.Langlands.PureSections.Half.lift, BMSZ.Theory.Langlands.PureSections.Half.disjoint, BMSZ.Theory.Langlands.PureSections.Half.read}
+  \lean{BMSZ.Theory.Langlands.PureSections.Half.restricts, BMSZ.Theory.Langlands.PureSections.Half.compare, BMSZ.Theory.Langlands.PureSections.Half.models}
+  \leanok
+  \uses{def:pc_realizations,prop:ve_sequence,lem:ve_project,prop:ve_separate,lem:fp_series}
+  In the positive very even split case take the determinant kernel
+  and an odd element $t$. Assume that each irreducible full packet
+  member has a summand in $J$. Use the finite type and smooth
+  category hypotheses of the restriction argument, the Pfaffian
+  action on the ordinary block, and the two compatible normalized
+  section spaces at a maximal isotropic flag. Projection to the
+  ordinary block gives the comparison.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each one-parameter subgroup lies in the determinant kernel,
+  since its value at $u$ is the square of its value at $u/2$.
+  The Pfaffian eigenvalue is nonzero and conjugation by $t$
+  changes its sign. Hence the block and its conjugate are disjoint.
+
+  Start with a summand $\pi_i$ in $J$. Its conjugate cannot be
+  isomorphic to it. The index-two restriction sequence has the
+  two characters $\Theta_{\pi_i}$ and $\Theta_{\pi_i^t}$ as its
+  terms. Projection keeps the first and kills the second.
+
+  For induction itself, restriction of sections gives
+  \[
+    0\longrightarrow X_x^t\longrightarrow
+      \operatorname{Res}Y_x\longrightarrow X_x\longrightarrow0 .
+  \]
+  By finite length and the split quotient construction, $X_x$
+  has a filtration in the ordinary block. Project its character
+  term by term. All conjugate terms vanish, and the surviving
+  sum is $\Theta_{X_x}$. This argument needs no irreducibility
+  of $X_x$.
+\end{proof}
+
+\begin{theorem}[The first induction in Counting, Proposition 9.3]
+  \label{thm:pc_pure}
+  \lean{BMSZ.Theory.Langlands.PureSections.series, BMSZ.Theory.CharacterSpace.Reading.support_of_sections, BMSZ.Theory.Langlands.PureModels.support, BMSZ.Theory.Langlands.PureModels.induction, BMSZ.Theory.Langlands.PureModels.prop_9_3}
+  \leanok
+  \uses{prop:par_tests,lem:fp_support,prop:fp_selection,lem:pc_one,prop:pc_half,thm:fine_pure}
+  Use the registered full parabolic family, one of the comparisons
+  above, the connected count, the standard character models and the
+  compact models of the ordinary inductions. In the real split case
+  take the split series and the identification of its fine
+  constituent. In the quaternionic case use the ordinary smooth
+  block. Then the map $x\mapsto X_x$ consists of irreducibles and
+  identifies the linear packet bijectively with $J$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the real case the linear classification gives a painting
+  above every $x$. The quotient at that painting supplies a
+  filtration of $X_x$ in $I$. In the quaternionic case use finite
+  length in the given block.
+  The geometric estimate for $Y_x$ puts each of its constituents
+  in the full packet. Fix an index outside $J$. After restriction
+  and projection its coefficient is zero for every one of those
+  constituents. Additivity and independence force its multiplicity
+  in $X_x$ to vanish. Thus every constituent of $X_x$ lies in $J$.
+  Apply the compact multiplicity argument of
+  Theorem~\ref{thm:fine_pure}, using the fine label on the full
+  split series before passing to the quotient. This also identifies
+  the ordinary transfer of the linear basis vector with the basis
+  vector of the resulting irreducible.
+\end{proof}

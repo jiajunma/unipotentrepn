@@ -1,0 +1,166 @@
+\chapter{Restriction to a root-lattice coset}
+\label{chap:matrix_coset}
+
+Counting, Lemma~4.4, compares two coherent family spaces by
+restriction. Write the large coset with translation lattice $L$
+and fix a base point. In these coordinates the smaller coset
+has the form $a+jM$, with $j\colon M\hookrightarrow L$ the
+inclusion of the root lattice. Keeping $a$ in the formulas
+accounts for a change of base point.
+
+\section{Restriction of the parameters}
+
+\begin{lemma}[The full character family]
+  \label{lem:matrix_coset_gamma}
+  \lean{BMSZ.Counting.RealTorus.twice_add, BMSZ.Counting.RealTorus.twice_neg}
+  \lean{BMSZ.Counting.RealTorus.Gamma.restrict, BMSZ.Counting.RealTorus.Gamma.restrict_zero, BMSZ.Counting.RealTorus.Gamma.prolong, BMSZ.Counting.RealTorus.Gamma.prolong_restrict, BMSZ.Counting.RealTorus.Gamma.restrict_prolong, BMSZ.Counting.RealTorus.Gamma.restriction, BMSZ.Counting.RealTorus.Gamma.restriction_apply, BMSZ.Counting.RealTorus.Gamma.split_restriction}
+  \lean{BMSZ.Counting.CartanSp.Meta.Family.restrict, BMSZ.Counting.CartanSp.Meta.Family.restrict_zero, BMSZ.Counting.CartanSp.Meta.Family.ordinary_restrict, BMSZ.Counting.CartanSp.Meta.Family.bijective, BMSZ.Counting.CartanSp.Meta.Family.restriction, BMSZ.Counting.CartanSp.Meta.Family.restriction_apply}
+  \leanok
+  \uses{cor:real_character_family,thm:matrix_sp_cover}
+  Write $w$ for twice the differential at the large base point
+  and $\xi$ for the lattice map in the Cartan chart. Restriction
+  gives a bijection
+  \[
+    \Gamma(\xi,w)\longrightarrow
+    \Gamma(\xi j,w+2\xi a),\qquad
+       \gamma\longmapsto (\mu\longmapsto\gamma_{a+j\mu}).
+  \]
+  It holds also on the twofold cover with either central character.
+  On the ordinary torus, the new character of the split component
+  group is the old one times the restriction of the algebraic
+  character of $\xi a$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translation and the differential condition descend by addition
+  of weights. Given the smaller family $\delta$, extend
+  $\delta_0\otimes e^{-\xi a}$ from the large base point by the
+  translation law. Its differential is $w/2$. Both composites
+  preserve the base character and hence the whole family.
+  Evaluate the translation law on the split signs for the last
+  assertion. On the cover, removing the fixed genuine factor
+  commutes with restriction and subtracts the same correction
+  from both base differentials.
+\end{proof}
+
+\begin{lemma}[Transport and tensor correction]
+  \label{lem:matrix_coset_tensor}
+  \lean{BMSZ.Counting.RealTorus.displacement_add, BMSZ.Counting.RealTorus.shifted_twice, BMSZ.Counting.RealTorus.correction_at}
+  \lean{BMSZ.Counting.RealTorus.Gamma.transport_restrict, BMSZ.Counting.RealTorus.Gamma.transport_at, BMSZ.Counting.RealTorus.Gamma.cross_restrict, BMSZ.Counting.RealTorus.Gamma.TensorStep, BMSZ.Counting.RealTorus.Gamma.tensor_restrict}
+  \lean{BMSZ.Counting.CartanSp.Meta.Family.transport_restrict, BMSZ.Counting.CartanSp.Meta.Family.transport_at, BMSZ.Counting.CartanSp.Meta.Family.cross_restrict, BMSZ.Counting.CartanSp.Meta.Family.TensorStep, BMSZ.Counting.CartanSp.Meta.Family.tensor_restrict}
+  \leanok
+  \uses{lem:matrix_coset_gamma}
+  Assume a transporter identifies the two algebraic lattice
+  actions. Then it identifies the families if and only if it
+  identifies the restricted families. The tensor equation in
+  the cross action is likewise equivalent on the two cosets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For transport it suffices to compare the characters at $a$.
+  To test the tensor equation suppose at $a$ the two characters
+  differ by $e^\beta$ and the differentials by $\beta$. At
+  $a+\nu$ the required weight is
+  \[
+        \beta+\psi(\nu)-\xi(\nu)
+  \]
+  for lattice maps $\xi,\psi$. The translation equations give
+  the character identity for this weight, and subtraction gives
+  the differential identity. This proves the assertion from a
+  single value, also after pulling back to the cover.
+\end{proof}
+
+\begin{proposition}[Real conjugacy classes]
+  \label{prop:matrix_coset_classes}
+  \lean{BMSZ.Counting.CartanB.Langlands.Subcoset, BMSZ.Counting.CartanB.Langlands.restriction, BMSZ.Counting.CartanB.Langlands.Subcoset.conjugate, BMSZ.Counting.CartanB.Langlands.Subcoset.cross, BMSZ.Counting.CartanB.Langlands.restriction_conjugate, BMSZ.Counting.CartanB.Langlands.restriction_cross, BMSZ.Counting.CartanB.Langlands.allowedClasses, BMSZ.Counting.CartanB.Langlands.restriction_classes}
+  \lean{BMSZ.Counting.CartanD.Langlands.Subcoset, BMSZ.Counting.CartanD.Langlands.restriction, BMSZ.Counting.CartanD.Langlands.Subcoset.conjugate, BMSZ.Counting.CartanD.Langlands.Subcoset.cross, BMSZ.Counting.CartanD.Langlands.restriction_conjugate, BMSZ.Counting.CartanD.Langlands.restriction_cross, BMSZ.Counting.CartanD.Langlands.allowedClasses, BMSZ.Counting.CartanD.Langlands.restriction_classes}
+  \lean{BMSZ.Counting.CartanSp.Langlands.Subcoset, BMSZ.Counting.CartanSp.Langlands.restriction, BMSZ.Counting.CartanSp.Langlands.Subcoset.conjugate, BMSZ.Counting.CartanSp.Langlands.Subcoset.cross, BMSZ.Counting.CartanSp.Langlands.restriction_conjugate, BMSZ.Counting.CartanSp.Langlands.restriction_cross, BMSZ.Counting.CartanSp.Langlands.allowedClasses, BMSZ.Counting.CartanSp.Langlands.restriction_classes}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Subcoset, BMSZ.Counting.CartanQ.Langlands.restriction, BMSZ.Counting.CartanQ.Langlands.Subcoset.conjugate, BMSZ.Counting.CartanQ.Langlands.Subcoset.cross, BMSZ.Counting.CartanQ.Langlands.restriction_conjugate, BMSZ.Counting.CartanQ.Langlands.restriction_cross, BMSZ.Counting.CartanQ.Langlands.allowedClasses}
+  \leanok
+  \uses{lem:matrix_coset_tensor,thm:real_odd_actions,thm:real_even_conjugacy,thm:matrix_sp_cross,thm:matrix_quat_gamma}
+  In each of the six series, restriction on a fixed Cartan
+  induces a bijection of the parameter classes. The allowed
+  charts and the permissible normalizer elements may include
+  the orientation conditions. For a cross element preserving
+  the smaller coset the bijection respects the cross action.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Restrict the character family while retaining its signed chart.
+  The real normalizer transports the lattice through this chart.
+  In type $D$ one first merges the two compact coordinate sets.
+  In type $M$ the lattice characters are pulled back from the
+  base torus. The preceding lemma now identifies the two
+  conjugacy relations and the equations of (4.5) in both
+  directions. Restrict to the prescribed charts and pass to
+  the quotients. One can use the same set of Cartan shapes
+  on both sides because the bijection holds in each shape.
+\end{proof}
+
+\section{Restriction of the coherent families}
+
+\begin{definition}[Translation equations]
+  \label{def:matrix_coset_translation}
+  \lean{BMSZ.Counting.RealTorus.Coherent.restrict, BMSZ.Counting.RealTorus.Coherent.Compatible, BMSZ.Counting.RealTorus.Coherent.map, BMSZ.Counting.RealTorus.Coherent.map_apply, BMSZ.Counting.RealTorus.Coherent.System}
+  \lean{BMSZ.Counting.RealTorus.Coherent.System.space, BMSZ.Counting.RealTorus.Coherent.System.evaluation, BMSZ.Counting.RealTorus.Coherent.System.Inclusion, BMSZ.Counting.RealTorus.Coherent.System.Inclusion.compatible}
+  \leanok
+  Let $K$ be the complex Grothendieck space, $K_\nu$ its
+  infinitesimal-character blocks and $F$ the tensor operators
+  of Counting, Definition~3.2. Use the weight multiset $M_F$
+  including multiplicities. The coherent space consists of
+  functions $x$ with
+  \[
+     x(\nu)\in K_\nu,\qquad
+     F x(\nu)=\sum_{\beta\in M_F}x(\nu+\beta).
+  \]
+  For a smaller system take the blocks $K_{a+j\mu}$ and
+  operators from the large system whose weight multisets
+  agree after applying $j$. Restriction takes coherent families
+  to coherent families, since $a+j(\mu+\beta)=a+j\mu+j\beta$.
+\end{definition}
+
+\begin{lemma}[Restriction in standard module bases]
+  \label{lem:matrix_coset_basis}
+  \lean{BMSZ.Counting.RealTorus.Coherent.restrictValues, BMSZ.Counting.RealTorus.Coherent.compatible_of_basis, BMSZ.Counting.RealTorus.Coherent.on_basis, BMSZ.Counting.RealTorus.Coherent.equivalence, BMSZ.Counting.RealTorus.Coherent.equivalence_apply, BMSZ.Counting.RealTorus.Coherent.unique_extension}
+  \leanok
+  \uses{def:matrix_coset_translation,prop:matrix_coset_classes}
+  If the bases indexed by matching parameters agree on the
+  smaller coset, then restriction is an isomorphism. Every
+  coherent family on the smaller coset extends uniquely.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the basis restriction agrees with the linear equivalence
+  induced by the parameter bijection. Extend this equality by
+  linearity and apply the inverse.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 4.4, from regular evaluation]
+  \label{thm:matrix_coset_restriction}
+  \lean{BMSZ.Counting.RealTorus.Coherent.avoid, BMSZ.Counting.RealTorus.Coherent.Regular, BMSZ.Counting.RealTorus.Coherent.regular_exists, BMSZ.Counting.RealTorus.Coherent.bijective_of_regular}
+  \lean{BMSZ.Counting.RealTorus.Coherent.System.Inclusion.isomorphism, BMSZ.Counting.RealTorus.Coherent.System.Inclusion.lemma_4_4}
+  \leanok
+  \uses{def:matrix_coset_translation}
+  Assume the regular evaluation isomorphisms of Counting,
+  Theorem~4.1, on both coherent spaces. Then restriction is
+  a linear isomorphism. This argument requires no compatibility
+  assumption on the two bases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a common regular weight. To see existence, avoid the
+  finitely many affine coroot hyperplanes one at a time.
+  Suppose a point already avoids the preceding hyperplanes.
+  Move by nonnegative integral multiples of the next root.
+  Its pairing with its own coroot is two. Thus the new
+  hyperplane excludes at most one integer. Each preceding
+  hyperplane also excludes at most one, since it misses the
+  starting point. This proves the claim, including an empty
+  root system. Evaluation at the chosen weight has the same
+  target block in both systems and commutes with restriction.
+  Both evaluations are isomorphisms, as desired.
+\end{proof}
+
+The statement concerns the underlying vector spaces. The
+stabilizer of the smaller coset can be a proper subgroup
+of the stabilizer of the larger one.

@@ -1,0 +1,241 @@
+\chapter{Mixed parameters on the same real groups}
+\label{chap:mixed_parameters}
+
+Fix the real groups, the covers and the smooth representatives of
+Chapter~\ref{chap:good_parameter}. Write $\lambda$ for the entire dual
+partition, $\lambda_{\mathrm g}$ for the good part and $\lambda_{\mathrm b}$
+for one copy of the paired bad part. We extend the charts to all
+parameters with $\lambda_{\mathrm b}\ne\varnothing$, including
+$\lambda_{\mathrm g}=\varnothing$. We impose the signature inequalities
+for parabolic induction only when the parabolic is used.
+
+\section{The parameter, the center and the orbit}
+
+\begin{lemma}[Reusing the real group]
+  \label{lem:mx_key}
+  \lean{BMSZ.Theory.MixedParameter.Key, BMSZ.Theory.MixedParameter.Key.ext, BMSZ.Theory.MixedParameter.same_size, BMSZ.Theory.MixedParameter.Key.witness, BMSZ.Theory.MixedParameter.Key.size, BMSZ.Theory.MixedParameter.Key.valid, BMSZ.Theory.MixedParameter.model, BMSZ.Theory.MixedParameter.rank}
+  \leanok
+  \uses{lem:gp_parameter,def:gp_form}
+  Let $(\lambda,s,z)$ be a dual orbit, a row of Table~2.1 among
+  $B,C,\widetilde C,D,C^*,D^*$ and an allowed signature of the right
+  dimension. There is a good-parity partition $\mu$ of the same size
+  in this row. Thus the catalog already contains the real group for
+  $(s,z)$. The half-neutral tuple of $\lambda$ has the required rank
+  for this group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If good rows are odd, use $|\lambda|$ copies of $1$. Otherwise
+  the dual partition has even size, and we use $|\lambda|/2$ copies
+  of $2$. The size conditions and parity tests give the assertion in
+  both cases. The dimension shift depends only on $s$. The number
+  of coordinates in the half-neutral tuple depends only on the size.
+  The catalog chooses the group by $(s,z)$, so the auxiliary partition
+  serves only to establish that this entry exists.
+\end{proof}
+
+\begin{lemma}[Central character of the entire partition]
+  \label{lem:mx_point}
+  \lean{BMSZ.Theory.MixedParameter.neutral, BMSZ.Theory.MixedParameter.character, BMSZ.Theory.MixedParameter.flip_character, BMSZ.Theory.MixedParameter.evaluation, BMSZ.Theory.MixedParameter.coordinate}
+  \leanok
+  \uses{lem:mx_key,lem:central_choices,lem:central_pfaffian}
+  Evaluate at the half-neutral tuple of $\lambda$. The two extensions
+  $\chi_+$ and $\chi_-$ agree on the invariant center. In positive
+  even orthogonal dimension the squares of their values on the
+  Pfaffian generator $w$ both equal the square of the product of the
+  coordinates of this tuple. In the other rows this extra coordinate
+  is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take $\chi_+$ from the Harish-Chandra evaluation in
+  Definition~\ref{def:gp_form} and apply the central involution to
+  obtain $\chi_-$. It fixes the invariant generators and negates $w$.
+  In even orthogonal type the dimension is $|\lambda|$, positive
+  exactly when the partition is nonempty.
+\end{proof}
+
+\begin{proposition}[Ideal and cycle test of the mixed stage]
+  \label{prop:mx_stage}
+  \lean{BMSZ.Theory.MixedParameter.ideal, BMSZ.Theory.MixedParameter.stage, BMSZ.Theory.MixedParameter.kind, BMSZ.Theory.MixedParameter.signs, BMSZ.Theory.MixedParameter.frame, BMSZ.Theory.MixedParameter.cycles, BMSZ.Theory.MixedParameter.characters, BMSZ.Theory.MixedParameter.reads}
+  \lean{BMSZ.Theory.MixedParameter.point, BMSZ.Theory.MixedParameter.adjoint, BMSZ.Theory.MixedParameter.ordinary, BMSZ.Theory.MixedParameter.oriented, BMSZ.Theory.MixedParameter.maximal}
+  \leanok
+  \uses{lem:mx_point,thm:central_core,prop:central_12_2,lem:scoped_columns,lem:par_cycle_domain}
+  Write $I_\pm$ for the maximal ideals over $\chi_\pm$ and $K$ for
+  $I_+\cap I_-$. The maximal stable ideal in (2.2) is $K$. Use $K$
+  in the chart except for the positive very even case in type $D^*$.
+  There choose one $I_\pm$ for the chart. In every case the cycle
+  test is the stabilizer assignment at the columns of
+  $\operatorname{BV}(\lambda)$. Its transformation law under the row
+  characters and its reading on good filtrations hold on this stage.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use Theorem~\ref{thm:central_core} with the registered enveloping
+  algebra. The adjoint action and its values on the central generators
+  are those of the same real form. The orbit in the frame is defined
+  by taking the column lengths after the full Barbasch--Vogan
+  computation. The finite cover gives the stabilizer assignment
+  and the two character and filtration identities. This argument
+  makes no assertion that a mixed induced module has a single
+  irreducible constituent.
+\end{proof}
+
+\section{An enlarged atlas}
+
+\begin{lemma}[Positions and coordinates]
+  \label{lem:mx_positions}
+  \lean{BMSZ.Theory.MixedParameter.extra, BMSZ.Theory.MixedParameter.separate, BMSZ.Theory.MixedParameter.same_key, BMSZ.Theory.MixedParameter.move, BMSZ.Theory.MixedParameter.coords, BMSZ.Theory.MixedParameter.charts, BMSZ.Theory.MixedParameter.old_coords, BMSZ.Theory.MixedParameter.mixed_coords, BMSZ.Theory.MixedParameter.position, BMSZ.Theory.MixedParameter.group, BMSZ.Theory.MixedParameter.same_group}
+  \lean{BMSZ.Theory.MixedParameter.include_position, BMSZ.Theory.MixedParameter.include_group, BMSZ.Theory.MixedParameter.include_presentation, BMSZ.Theory.MixedParameter.marked, BMSZ.Theory.MixedParameter.located, BMSZ.Theory.MixedParameter.located_group, BMSZ.Theory.MixedParameter.every, BMSZ.Theory.MixedParameter.row_characters}
+  \leanok
+  \uses{prop:mx_stage,lem:gp_chart,lem:gp_extension}
+  Choose a sign $f(\lambda,s,z)$ for each new parameter. Adjoin all
+  the resulting charts to the good-parity atlas. Each position is an
+  original position or one of these new positions with a marked cycle.
+  Group coordinates are unchanged on the original atlas. At each
+  new position they agree with those at the auxiliary good parameter.
+  The two row characters therefore extend to the enlarged atlas.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Agreement of rows and type between an original and an added stage
+  would imply that the added partition has good parity. For two added
+  stages, the rows, type and signature determine the key and hence the
+  selected sign. This proves uniqueness of the background stage in
+  the union. A mark changes only its cycle. Use the original
+  coordinates on the first summand and the real-form coordinates on
+  the second. Pull back the original character identities along these
+  equalities.
+\end{proof}
+
+\begin{proposition}[Preservation of the good-parity construction]
+  \label{prop:mx_preservation}
+  \lean{BMSZ.Theory.MixedParameter.original, BMSZ.Theory.MixedParameter.belongs, BMSZ.Theory.MixedParameter.classes, BMSZ.Theory.MixedParameter.forms, BMSZ.Theory.MixedParameter.tower}
+  \lean{BMSZ.Theory.MixedParameter.extendScope, BMSZ.Theory.MixedParameter.extended, BMSZ.Theory.MixedParameter.scalar, BMSZ.Theory.MixedParameter.same_row, BMSZ.Theory.MixedParameter.rows, BMSZ.Theory.MixedParameter.same_plan, BMSZ.Theory.MixedParameter.construction}
+  \leanok
+  \uses{lem:mx_positions,prop:scoped_plan,lem:gt_tensor,thm:gt_construction}
+  For every good parameter the two packets are equivalent by the
+  identity on representatives. The original sequence of lifts and
+  its tensor comparison define a construction on the enlarged atlas.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the definition of membership the witnessing stage of a good
+  parameter belongs to the original atlas by parity. The presentation
+  transports in both directions by equality of the coordinates.
+  For the lift plan enlarge the list of stages for the character law
+  by stages where the law is already proved. All other registered
+  data stay fixed. The predicates specifying scalar models and
+  admissible rows are equivalent before and after this operation.
+  Extensionality identifies the predicates, so the selected rows
+  agree. In the tensor comparison the two intertwining identities
+  transport by equality of the source and target group coordinates.
+\end{proof}
+
+\begin{lemma}[Smooth actions and annihilator tests]
+  \label{lem:mx_block}
+  \lean{BMSZ.Theory.MixedParameter.category, BMSZ.Theory.MixedParameter.block, BMSZ.Theory.MixedParameter.scope, BMSZ.Theory.MixedParameter.registered}
+  \leanok
+  \uses{prop:mx_preservation,prop:gp_smooth,def:scoped_orbit}
+  The smooth category on the original atlas extends to the enlarged
+  one. For a registered orbit frame at a mixed parameter it gives the
+  smooth block of the parabolic comparison.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At an added position use the smooth presentation at the auxiliary
+  parameter. The group, space, action, differentiation and generating
+  curves are the same. This gives the required presentation, including
+  completeness. Transport the character lines by the same coordinate
+  equality. Take the differentiated action of each representative
+  from this category. The frame registration still supplies the
+  bounded annihilator theorem for the mixed row. The open-support
+  theorem in the good-parity recursion is only used at good parameters.
+\end{proof}
+
+\section{The two JAMS theorems}
+
+\begin{proposition}[The second quaternionic chart]
+  \label{prop:mx_opposite}
+  \lean{BMSZ.Theory.MixedParameter.opposite, BMSZ.Theory.MixedParameter.opposite_group, BMSZ.Theory.MixedParameter.invariant, BMSZ.Theory.MixedParameter.Second, BMSZ.Theory.MixedParameter.chart}
+  \leanok
+  \uses{lem:mx_positions,prop:central_real,cor:ambient_star}
+  Reversing the choice of signs leaves $K$ and the group coordinates
+  unchanged. For a positive very even parameter of type $D^*$, assume
+  the coherent continuation identification of the opposite packet
+  with branch $\mathrm{II}$. Then the two atlases supply the central
+  charts needed for (2.2). In every other case the first atlas suffices.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The central involution exchanges $I_+$ and $I_-$. The intersection
+  is symmetric. In the exceptional case replacing the ideal by the
+  opposite maximal ideal gives exactly the stage selected by the
+  reversed sign. Both charts use the same generating curves and group
+  coordinates. Branch $\mathrm{I}$ will be obtained from the parabolic
+  comparison. The hypothesis on branch $\mathrm{II}$ specifies the
+  counting problem on the actual opposite packet. Its emptiness is
+  a consequence of the relevance test.
+\end{proof}
+
+\begin{theorem}[The mixed row of JAMS Theorem 2.1]
+  \label{thm:mx_unitary}
+  \lean{BMSZ.Theory.MixedParameter.special, BMSZ.Theory.MixedParameter.row, BMSZ.Theory.MixedParameter.conclusions, BMSZ.Theory.MixedParameter.theorem_2_1}
+  \leanok
+  \uses{prop:mx_opposite,lem:mx_block,def:gp_input,thm:gp_realized,def:paper_row,thm:paper_2_1}
+  Use the local data for the good construction, its zero-dimensional
+  oscillator model, the second-chart identification when required,
+  and the parabolic comparison on the enlarged atlas. The classes of
+  genuine irreducible Casselman--Wallach representations killed by
+  $K$ form a finite set of size given by the construction count.
+  Each such action admits a continuous positive definite invariant
+  Hermitian form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the original construction model from the local data and
+  extend it by Proposition~\ref{prop:mx_preservation}. The mixed
+  stage has the prescribed central character and adjoint action.
+  The identification with (2.2) uses the stable ideal $K$ even in
+  the oriented case. Apply Theorem~\ref{thm:paper_2_1} with the
+  original representatives and the differentiated smooth category.
+\end{proof}
+
+\begin{theorem}[The induction map in JAMS Theorem 2.3]
+  \label{thm:mx_induction}
+  \lean{BMSZ.Theory.MixedParameter.residual, BMSZ.Theory.MixedParameter.residual_classes, BMSZ.Theory.MixedParameter.outside, BMSZ.Theory.MixedParameter.Sections, BMSZ.Theory.MixedParameter.Sections.source, BMSZ.Theory.MixedParameter.Sections.family, BMSZ.Theory.MixedParameter.Sections.fits}
+  \lean{BMSZ.Theory.MixedParameter.Sections.input, BMSZ.Theory.MixedParameter.Sections.theorem_2_3, BMSZ.Theory.MixedParameter.Sections.conclusions}
+  \leanok
+  \uses{prop:mx_preservation,lem:mx_block,prop:par_sections,prop:par_tests,thm:par_same,thm:ra_paper,thm:mx_unitary}
+  Write $U_{\mathrm b}$ for the linear packet and $U_{\mathrm g}$
+  for the original good packet at the reduced signature. Suppose
+  the linear model is registered. Give an isotropic subspace of
+  dimension $|\lambda_{\mathrm b}|$ and normalized sections for
+  every member of $U_{\mathrm b}\times U_{\mathrm g}$ with
+  Casselman--Wallach output. Assume the orbit and induction frames
+  are registered and the corresponding ordinary or restriction
+  comparison of Theorem~\ref{thm:ra_paper} is given. Normalized
+  induction then defines a bijection from this product to the packet
+  in the chosen chart. It identifies the actions and their associated
+  cycles. The packet has the construction count and is unitary.
+  With Proposition~\ref{prop:mx_opposite} this yields the conclusions
+  for (2.2) as well.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The isotropic subspace gives the signature inequalities. The
+  residual partition has good parity, so
+  Proposition~\ref{prop:mx_preservation} identifies the two residual
+  packets on each underlying representative. Use this identification
+  on the second factor and leave the linear factor fixed. Insert the
+  differentiated block, its cover and the cycle test of
+  Proposition~\ref{prop:mx_stage} into the parabolic family.
+  Its normalized section at each input is the given section there.
+  The comparison on blocks gives character agreement on this family.
+  Apply Theorem~\ref{thm:par_same} and transport its bijection along
+  the source identification. The two infeasible clauses of the
+  parabolic input are excluded by the signature inequalities and
+  the bad part, respectively. Apply Theorem~\ref{thm:mx_unitary}.
+  Outside the signature range the separate counting identification
+  for the whole packet supplies the parabolic input by itself.
+\end{proof}
