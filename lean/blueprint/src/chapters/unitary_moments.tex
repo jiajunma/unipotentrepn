@@ -1,0 +1,169 @@
+\chapter{Unitary moment maps for the ordinary tensor}
+\label{chap:unitary_moments}
+
+\section{The relative sign in Construction, Section 12.2}
+
+Work over $\mathbb C$ in finite dimension. Use Hermitian forms $Q,R$
+on $V,W$, linear in the first variable. For the unitary groups we
+take the forms to be nonsingular. Write $H=Q\otimes R$ on
+$V\otimes W$, as on p.~91. We use self-adjoint matrices to label
+functionals by $D\mapsto\operatorname{Im}\operatorname{tr}(DT)$.
+A common scalar in the two moment maps plays no role in comparing
+their signs.
+
+\begin{definition}[Two contractions]
+  \label{def:um_contractions}
+  \lean{BMSZ.TypeA.Induction.Moment, BMSZ.TypeA.Induction.Moment.pure, BMSZ.TypeA.Induction.Moment.pure_apply, BMSZ.TypeA.Induction.Moment.left, BMSZ.TypeA.Induction.Moment.left_pure, BMSZ.TypeA.Induction.Moment.right, BMSZ.TypeA.Induction.Moment.right_pure, BMSZ.TypeA.Induction.Moment.transpose, BMSZ.TypeA.Induction.Moment.top, BMSZ.TypeA.Induction.Moment.bottom, BMSZ.TypeA.Induction.Moment.moments, BMSZ.TypeA.Induction.Moment.evaluate, BMSZ.TypeA.Induction.Moment.evaluate_pure, BMSZ.TypeA.Induction.Moment.evaluate_herm, BMSZ.TypeA.Induction.Moment.product, BMSZ.TypeA.Induction.Moment.product_pure}
+  \leanok
+  A tensor $z=\sum_i v_i\otimes w_i$ defines antilinear maps
+  \[
+     A_z y=\sum_i R(w_i,y)v_i,\qquad B_z x=\sum_i Q(v_i,x)w_i .
+  \]
+  They satisfy $Q(A_z y,x)=R(B_z x,y)$. Put $T=A_zB_z$,
+  $N=B_zA_z$. The relation in Lean also allows an abstract pair
+  of contractions satisfying these three identities.
+\end{definition}
+
+\begin{proposition}[Trace and sign]
+  \label{prop:um_trace}
+  \lean{BMSZ.TypeA.Induction.Moment.top_adj, BMSZ.TypeA.Induction.Moment.source_adj, BMSZ.TypeA.Induction.Moment.trace_left, BMSZ.TypeA.Induction.Moment.flip, BMSZ.TypeA.Induction.Moment.trace_right, BMSZ.TypeA.Induction.Moment.trace_action, BMSZ.TypeA.Induction.Moment.trace_action_im}
+  \leanok
+  \uses{def:um_contractions}
+  The two operators are self-adjoint. For the action $g\otimes h$
+  the infinitesimal action satisfies
+  \[
+     H((D\otimes1+1\otimes E)z,z)
+       =\operatorname{tr}(DT)+\operatorname{tr}(EN).
+  \]
+  In particular the two moment coordinates have the same sign.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For the first term polarize in $z,t$ and compute
+  $\operatorname{tr}(D A_z B_t)$. For $z=v\otimes w$ this is
+  the trace of the rank at most one map
+  $x\mapsto Q(x,A_t w)Dv$, hence $Q(Dv,A_t w)$.
+  Extend linearly and interchange the tensor factors for the
+  second term. Take imaginary parts. Self-adjointness follows
+  from the contraction identity and Hermitian symmetry.
+\end{proof}
+
+\begin{lemma}[Removing the first column]
+  \label{lem:um_descent}
+  \lean{BMSZ.TypeA.Induction.index_le_anti, BMSZ.TypeA.Induction.section_anti, BMSZ.TypeA.Induction.pull_anti, BMSZ.TypeA.Induction.Moment.shift, BMSZ.TypeA.Induction.Moment.pairing, BMSZ.TypeA.Induction.Moment.surjective, BMSZ.TypeA.Induction.Moment.quadratic, BMSZ.TypeA.Induction.Moment.indices, BMSZ.TypeA.Induction.Moment.onto, BMSZ.TypeA.Induction.Moment.descent, BMSZ.TypeA.Induction.Moment.source_columns, BMSZ.TypeA.Induction.Moment.signed_source}
+  \leanok
+  \uses{prop:um_trace, cor:ui_read}
+  Suppose $T$ has column list $(a,x)$, obtained by prepending $a$
+  to a list $x$, and $\dim W=\sum x_i$. Then $N$ has column list
+  $x$. If $F$ is the signed diagram of $T$, the signed diagram of
+  $N$ is $\partial F$, obtained by dropping the pair for length one
+  and decreasing all remaining lengths by one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  We have $\operatorname{rank}T=\dim W$, so $B_z$ is onto. For all
+  $j\ge0$,
+  \[
+      Q(T^{j+1}u,v)=R(B_z v,N^j B_z u).
+  \]
+  Thus the two power forms have equal inertia indices. In one
+  direction use the injectivity of the contraction on any definite
+  subspace. In the other use an antilinear section. The sums of
+  the indices give the ranks of the powers and hence the columns.
+  The ordered pairs determine the signed diagram by
+  Corollary~\ref{cor:ui_read}.
+\end{proof}
+
+\begin{lemma}[Effect of negating the small moment]
+  \label{lem:um_opposite}
+  \lean{BMSZ.TypeA.Induction.alternate, BMSZ.TypeA.Induction.oppose, BMSZ.TypeA.Induction.alternate_twice, BMSZ.TypeA.Induction.alternate_tail, BMSZ.TypeA.Induction.alternate_rows, BMSZ.TypeA.Induction.alternate_cols, BMSZ.TypeA.Induction.alternate_sig, BMSZ.TypeA.Induction.alternate_powers, BMSZ.TypeA.Induction.oppose_powers, BMSZ.TypeA.Induction.oppose_sig, BMSZ.TypeA.Induction.oppose_cols, BMSZ.TypeA.Induction.oppose_twice, BMSZ.TypeA.Induction.oppose_fixed}
+  \lean{BMSZ.TypeA.Induction.index_of_values, BMSZ.TypeA.Induction.columns_neg, BMSZ.TypeA.Induction.Adjoint.neg, BMSZ.TypeA.Induction.Adjoint.neg_total, BMSZ.TypeA.Induction.Adjoint.neg_read, BMSZ.TypeA.Induction.Moment.opposite_source}
+  \leanok
+  \uses{lem:um_descent}
+  Negating $N$ interchanges the two multiplicities at every even
+  row length. Denote this involution by $\sigma$. It preserves
+  both the partition and the total signature. In the preceding
+  lemma the signed diagram of $-N$ is $\sigma\partial F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The form for the $j$th power changes by $(-1)^j$, so its two
+  indices are interchanged exactly at odd $j$. The resulting
+  sequence is the power signature of $\sigma\partial F$.
+\end{proof}
+
+\section{Existence of the required tensors}
+
+\begin{lemma}[Prescribed signed rows]
+  \label{lem:um_strings}
+  \lean{BMSZ.TypeA.Induction.String.chain, BMSZ.TypeA.Induction.String.pairing, BMSZ.TypeA.Induction.String.probe, BMSZ.TypeA.Induction.String.shifted, BMSZ.TypeA.Induction.String.adjoint, BMSZ.TypeA.Induction.String.endpoint_form, BMSZ.TypeA.Induction.String.orthogonal, BMSZ.TypeA.Induction.String.single, BMSZ.TypeA.Induction.String.sum_adj}
+  \lean{BMSZ.TypeA.Induction.String.basic, BMSZ.TypeA.Induction.String.basic_signature, BMSZ.TypeA.Induction.String.form, BMSZ.TypeA.Induction.String.regular, BMSZ.TypeA.Induction.String.part, BMSZ.TypeA.Induction.String.space, BMSZ.TypeA.Induction.String.H, BMSZ.TypeA.Induction.String.X, BMSZ.TypeA.Induction.String.model, BMSZ.TypeA.Induction.String.bottom, BMSZ.TypeA.Induction.String.killed, BMSZ.TypeA.Induction.String.primitive_entry, BMSZ.TypeA.Induction.String.bound, BMSZ.TypeA.Induction.String.dominates}
+  \lean{BMSZ.TypeA.Induction.String.dimension, BMSZ.TypeA.Induction.String.exact_size, BMSZ.TypeA.Induction.String.blocks, BMSZ.TypeA.Induction.String.realize, BMSZ.TypeA.Induction.String.columns, BMSZ.TypeA.Induction.String.signature}
+  \leanok
+  \uses{lem:ui_primitive, cor:ui_read}
+  Every signed diagram $F$ occurs for a self-adjoint nilpotent on
+  a nonsingular Hermitian space of signature $s_0(F)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each length $j+1$ take a multiplicity space with form $h_j$
+  of the prescribed signature. Put the shift on $j+1$ copies of
+  this space with form $\sum_{i=0}^j h_j(u_i,v_{j-i})$ and take
+  the orthogonal sum over $j$. Testing on one slot proves
+  nonsingularity. The shift is self-adjoint and the endpoint
+  gives $h_j$ inside the primitive form. Thus both primitive
+  indices dominate the requested ones. With $a_i,c_i$ as in
+  Lemma~\ref{lem:ui_primitive} we have
+  \[
+     \dim V=\sum_{i<l}(i+1)|a_i|+l c_l+\operatorname{rank}T^l .
+  \]
+  At the length of the list the requested dimensions already
+  exhaust $\dim V$, which gives equality at every length.
+\end{proof}
+
+\begin{lemma}[Realization through the image]
+  \label{lem:um_image}
+  \lean{BMSZ.TypeA.Induction.Moment.induced, BMSZ.TypeA.Induction.Moment.induced_apply, BMSZ.TypeA.Induction.Moment.formula, BMSZ.TypeA.Induction.Moment.source_regular, BMSZ.TypeA.Induction.Moment.factor, BMSZ.TypeA.Induction.Moment.dual_frame, BMSZ.TypeA.Induction.Moment.tensor_preimage, BMSZ.TypeA.Induction.Moment.tensor_pair, BMSZ.TypeA.Induction.Moment.realize}
+  \leanok
+  \uses{def:um_contractions}
+  For any $Q$-self-adjoint $T$ on $V$ there are a nonsingular
+  Hermitian form on $W=\operatorname{im}T$ and an ordinary tensor
+  $z\in V\otimes W$ with $A_zB_z=T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a conjugation $c$ on $W$ and put $B=cT$ with codomain $W$,
+  $A=\mathrm{incl}\circ c^{-1}$. For an antilinear section $s$ of $B$
+  put $R(u,v)=Q(Ts v,s u)$. Self-adjointness gives
+  $R(Bx,v)=Q(Av,x)$, which also proves nonsingularity by injectivity
+  of $A$. Given a basis $b_i$ of $W$ choose $w_i$ with
+  $R(w_i,b_j)=\delta_{ij}$. The tensor $\sum_i A b_i\otimes w_i$
+  contracts to $A$. Nonsingularity forces its other contraction
+  to be $B$.
+\end{proof}
+
+\begin{theorem}[The two incidence relations]
+  \label{thm:um_incidence}
+  \lean{BMSZ.TypeA.Induction.Moment.Incident, BMSZ.TypeA.Induction.Moment.Incident.necessary, BMSZ.TypeA.Induction.Moment.of_operator, BMSZ.TypeA.Induction.Moment.incident_iff, BMSZ.TypeA.Induction.Profile.source}
+  \leanok
+  \uses{lem:um_descent, lem:um_opposite, lem:um_strings, lem:um_image}
+  Require signed diagram $F$ at $T$ with columns $(a,x)$ and
+  $\dim W=\sum x_i$. There exists a common tensor with prescribed
+  signed diagram $E$ at $N$ exactly when $E=\partial F$. For the
+  prescription at $-N$ the condition is $E=\sigma\partial F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Necessity follows by computing the two power signatures.
+  Conversely, first realize $F$ by the string construction and
+  then factor its operator through the image. Its rank is exactly
+  the required dimension. Apply the same signature computation
+  to this tensor.
+\end{proof}
+
+The relation used for the dualized lift reads the input at $N$.
+For the printed lift it reads the input at $-N$, since tensoring
+with a representation in the coinvariants tests the opposite
+functional. The matrix calculation proves the incidence criteria.
+An assertion relating the wavefront set of a representation to
+these moment maps requires a separate theorem about theta lifting.
