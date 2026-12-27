@@ -1,0 +1,301 @@
+\chapter{Which estimates enter the proof of unitarity?}
+\label{chap:estimate_dependencies}
+
+There are two uses of theta lifting in [BMSZ, Section 10]. The
+comparison of cycles in Theorem 10.2 uses two convergent integrals.
+The induction in Theorem 10.9 uses positivity of the first integral
+and a bound on its translates. We trace both arguments with the
+notation of the published paper.
+
+\section{One lift and its positive form}
+
+Write $s'\to s\to s''$ for the two lifts, $N',N,N''$ for the
+dimensions, and $\nu',\nu$ for the first two parameters in (6.4).
+Put $e_s=\nu_s^+-\nu_s$, equal to one for $B,C^*,D^*$ and zero
+otherwise. Let $c=2$ in quaternionic type and $c=1$ otherwise.
+For an input bound of order $\mu$ in Definition 6.5 set
+\[
+  a=c/2,\qquad b=c^2,\qquad \delta=2c,\qquad
+  D=\mu+N-\nu',\qquad E=N'+N''-2\nu,\qquad
+  L(x)=\max(0,\delta-x).
+\]
+Use the Cartan and spherical estimates of
+Definition~\ref{def:cartan_inputs}. Take a strongly continuous
+input with its continuous pairing, the defining spaces and a
+Schr\"odinger action implementing the dual pair as in
+Theorem~\ref{thm:general_joint}. All bounds on quotients below
+use the pairing of the two radical quotients. The identification
+with the smooth contragredient uses the duality hypotheses of
+Theorem~\ref{thm:quotient_dual_bound}.
+
+\begin{lemma}[From Lemma 6.8 to Proposition 6.12]
+  \label{lem:estimate_one}
+  \lean{BMSZ.Analysis.Symplectic.DualPair.estimate, BMSZ.Analysis.Symplectic.DualPair.quotient, BMSZ.Analysis.Symplectic.second_iff}
+  \leanok
+  \uses{thm:general_joint,thm:haar_lift,thm:integral_coinvariants,thm:general_single}
+  If $D>0$, the full lift maps openly and equivariantly onto the
+  integral lift. The latter has a bound of order $H=N'-\nu-L(D)$.
+  For any $\epsilon$ the test on this particular bound is
+  \[
+     H>\nu+\epsilon-N''
+       \quad\Longleftrightarrow\quad
+     E>\epsilon\ \text{ and }\ D+E>\delta+\epsilon .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For decreasing nonnegative Cartan coordinates $t,r$ write
+  $T=\sum_i t_i$, $R=\sum_j r_j$, $I(t)=\sum_{i\ge0}i t_i$.
+  The reciprocal weights on the Hom space give the joint majorant
+  \[
+    \exp\!\left(-aN'T-aNR+b\sum_{i,j}\min(t_i,r_j)\right).
+  \]
+  At $t=0$ the mixed term vanishes. Lemma 6.11 follows by integrating
+  a polynomial times $e^{-aDR-bI(r)}$. Right translation kills the
+  closed span of source differences, giving the quotient map.
+  For general $t$ the diagonal estimate of
+  Theorem~\ref{thm:haar_lift} leaves a polynomial in $1+T$ times
+  $e^{-a(N'-L(D))T+bI(t)}=e^{-aHT-\rho_s(t)}$.
+  The uniform seminorms pass to the completion and the two quotients.
+  Finally $H-(\nu+\epsilon-N'')=E-\epsilon-L(D)$.
+\end{proof}
+
+\begin{lemma}[The separate positivity test in Theorem 6.15]
+  \label{lem:estimate_positive}
+  \lean{BMSZ.Analysis.Positive.weak_6_13, BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.single_6_15, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.theorem_6_15}
+  \leanok
+  \uses{lem:estimate_one,lem:positive_split,thm:regular_lorentz,thm:verified_weak,thm:positive_single,thm:ten_native_single}
+  With the classical group data of Theorem~\ref{thm:ten_native_single},
+  let a continuous antilinear map of dense image realize the unitary
+  form of the source in its paired space. If $N\ge\nu_{s'}^+$ and
+  $D>e_{s'}$, the same integral quotient carries an invariant
+  positive definite form.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $m=\max(0,\nu_{s'}^+)$. In the oscillator splitting, the piece
+  of dimension $m$ is weakly contained in the regular representation
+  of the source by Lemma 6.13. For the noncompact endpoint
+  $m=\nu'=0$, $G_{s'}=\mathrm O(1,1)$, the oscillator is a unitary
+  line. Its nonzero diagonal coefficients have constant modulus.
+  The normalized tent functions of Theorem~\ref{thm:regular_lorentz}
+  supply weak containment there. On the other piece the input
+  coefficient times the oscillator coefficient is integrable
+  against $\Xi_{s'}$ by $\mu+N-m>0$ when $\nu_{s'}^+\ge0$.
+  A negative $\nu_{s'}^+$ gives a compact source. Apply Lemma 6.16
+  to finite sums and extend by continuity. Density in the paired
+  space identifies the null space with the left radical.
+\end{proof}
+
+\section{Two orders of integration}
+
+\begin{proposition}[Proposition 7.4 and the tests in Lemma 7.11]
+  \label{prop:estimate_two}
+  \lean{BMSZ.Analysis.Symplectic.Two.Normalization.proposition_7_4, BMSZ.Analysis.ActualMargins.Split.lemma_7_11_first, BMSZ.Analysis.ActualMargins.Split.lemma_7_11_second, BMSZ.Analysis.Symplectic.DualPair.lemma_7_11}
+  \leanok
+  \uses{lem:estimate_one,def:general_data,thm:general_double,thm:actual_split,cor:general_split}
+  Take the doubled realization and compact normalizations of
+  Definition~\ref{def:general_data}. The three inequalities
+  $D>0$, $E>0$, $D+E>\delta$ suffice for all four convergence
+  assertions and (7.7). Under (7.20) put $\kappa=|s_0|/2$.
+  The hypothesis $\mu>-\kappa-1$ of Theorem 7.12 suffices for
+  these inequalities, also after a unitary character twist.
+  For overconvergence of the second lift the bound $H$ requires
+  $\mu>-\kappa$ in types $B,C^*$ and $\mu>-\kappa-1$ elsewhere.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The forward test is $E>L(D)$. In the opposite order use the
+  trivial input of order $-\nu$ on the linear group of (7.6).
+  Its margin is $E$ and the ambient parameter is $\nu'+N''$.
+  The sum of the resulting order and $\mu$ is $D-L(E)-N''$,
+  strictly greater than $-N''$ as required by Definition 7.2.
+  For absolute convergence in (7.8) the remaining Haar integral
+  costs a polynomial times $e^{-a(E-L(D))T-bI(t)}$. Fubini gives
+  the same continuous form in either order, hence the same left
+  radical on the completed triple tensor product.
+
+  In the split case $N''=N'+2\kappa$. Substitution gives
+  \[
+    D=\mu+\kappa+1+2\,\mathbf 1_{\{s\text{ of type }C^*\}},
+    \qquad E=2+4\,\mathbf 1_{\{s\text{ of type }D^*\}} .
+  \]
+  Use Lemma~\ref{lem:estimate_one} with $\epsilon=0$ and then
+  $\epsilon=e_s$. The first lift alone requires only $D>0$,
+  as in (7.22). The twists preserve absolute values.
+\end{proof}
+
+\begin{lemma}[The summands in Theorem 7.12]
+  \label{lem:estimate_summands}
+  \lean{BMSZ.Analysis.ActualMargins.Split.principal_series, BMSZ.Analysis.Symplectic.Two.lemma_7_10, BMSZ.Analysis.Symplectic.Two.Normalization.summand, BMSZ.Analysis.ActualMargins.Split.smaller}
+  \lean{BMSZ.Analysis.StarExact.theorem_7_12_abc_compact, BMSZ.Analysis.Symplectic.Two.theorem_7_12_d}
+  \leanok
+  \uses{prop:estimate_two,cor:actual_residual,thm:general_rallis,thm:general_member,thm:open_ten_native,thm:tests_abc,thm:tests_d}
+  Suppose $k=N\ge2$, (7.20)--(7.21) and $\mu>-\kappa-1$.
+  Assume the ambient isomorphism or exact sequence and irreducibility
+  in Lemma 7.9, the open orbit presentations of Theorem 7.5 and
+  the compact averaging and closed image hypotheses of
+  Theorems~\ref{thm:tests_abc} and~\ref{thm:tests_d}.
+  The Rallis summands of dimension $k$ give the iterated integral
+  lifts in (a)--(d). The cokernel in (d) is a quotient of the
+  sum of the iterated full lifts of dimension $k-2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By (7.21), $2|\nu_{\dot\chi}|=c-1$. Thus the lower threshold
+  $2|\nu_{\dot\chi}|-\kappa-c$ from Lemma 6.7 and Theorem 7.5
+  is exactly $-\kappa-1$. In the reverse inner integral the balanced
+  ambient signature fixes the vacuum under the middle compact group.
+  The positive coefficient of Theorem~\ref{thm:general_rallis} makes
+  the projection nonzero. Irreducibility gives the isomorphism
+  of Lemma 7.10. Now use Proposition~\ref{prop:estimate_two} and
+  pass the ambient intertwiners through the integral pairings.
+  In (d) the image of the first map is closed under the stated
+  hypotheses. The map from the third tensor term to its cokernel
+  kills the source differences and hence factors through full
+  coinvariants. The smaller margins $D-2>0$ and $6$ also suffice
+  for integration, but the surjection onto the cokernel uses the
+  full coinvariants.
+\end{proof}
+
+\begin{remark}
+  In the positive Schwartz function argument on p.~45, the
+  configuration space has real dimension $\dot p\,|s_1|$, half
+  the dimension of the real symplectic space. In types $C^*,D^*$
+  the displayed $V_{s_1}(\mathbb R)=V_{s_1}$ has real dimension
+  $2|s_1|$, so use $\dot p/2$ copies. Here $\dot p=k$ is even.
+  The proof using the vacuum above is independent of that choice
+  of coordinates.
+\end{remark}
+
+\section{The cycle comparison and the induction}
+
+\begin{theorem}[The two inequalities used in Theorem 10.2]
+  \label{thm:estimate_cycles}
+  \lean{BMSZ.Analysis.SectionTen.Setup.convergence, BMSZ.Analysis.SectionTen.projection_step, BMSZ.Analysis.SectionTen.equality, BMSZ.Analysis.SectionTen.theorem_10_2}
+  \lean{BMSZ.Analysis.SectionTen.WeakAC.lemma_10_6_d, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.combine, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Combined.equalities}
+  \leanok
+  \uses{lem:estimate_summands,lem:integral_margins,thm:integral_10_2,thm:double_formula,thm:positive_formula,thm:moment_boundary,thm:ten_native_combined}
+  Assume good descent, the signature and partition hypotheses of
+  Lemma~\ref{lem:integral_margins}, $\mu>-\kappa-1$ and a source
+  cycle in the prescribed marked span. Assume the effective cycle
+  comparisons for the full and algebraic lifts, additivity on
+  quotients, and the weak induction identity for the sum of the
+  second integral cycles as in Theorem~\ref{thm:integral_10_2}.
+  At each test the integral, full smooth and algebraic cycles agree
+  with the predicted cycle at both steps.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $P_i$ for the first prediction, $S_i$ for the second
+  geometric lift and $A_i,B_i$ for the two integral cycles.
+  Ordinary convergence gives the projection of
+  Lemma~\ref{lem:estimate_one} twice. With the cycle comparisons
+  this gives (10.3) and (10.4),
+  \[
+           0\le A_i\le P_i,\qquad B_i\le S_i A_i\le S_i P_i .
+  \]
+  In particular the second projection needs no positivity test.
+  Proposition 10.5 computes the weak sum of $S_iP_i$. For
+  $C,\widetilde C$, take both $\pi'$ and $\pi'\otimes\det$ as
+  in Proposition 10.5(b) and Theorem 7.12(b). The outer determinant
+  twist preserves weak cycles. Apply the inequalities to both
+  inputs before deducing the individual equality in Lemma 10.6.
+
+  The two weak sums agree by hypothesis. Each nonzero effective
+  difference $S_iP_i-B_i$ has strictly positive total rank.
+  Hence every difference vanishes. Now $S_i(P_i-A_i)=0$,
+  so Lemma 10.4 gives $P_i=A_i$. Squeezing the two intermediate
+  cycles proves the remaining equalities.
+\end{proof}
+
+\begin{remark}
+  The weak sum can be obtained from Lemma~\ref{lem:estimate_summands}
+  and the parabolic comparison of Theorem~\ref{thm:wi_938}.
+  In case (d) one also needs the filtered presentation and support
+  comparison in Theorem~\ref{thm:moment_boundary}. The smaller
+  moment maps factor through dimension $k-2$ whereas the doubled
+  orbit has rank $k$. This proves vanishing of the weak cycle of
+  $J$ on that orbit. The argument allows $J\ne0$.
+  For general stabilizer representations the reading of
+  Theorem~\ref{thm:cycle_assignment} preserves ranks. To deduce
+  equality in the full Grothendieck group from a vanishing rank
+  one needs effectivity of the actual geometric difference.
+\end{remark}
+
+\begin{corollary}[The last use of Proposition 6.12 on p.~74]
+  \label{cor:estimate_induction}
+  \lean{BMSZ.Analysis.ActualMargins.Rows.theorem_10_9, BMSZ.Analysis.ActualMargins.one_row, BMSZ.Analysis.GrowthStep.adjusted, BMSZ.Analysis.GrowthStep.growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.Successor.growth, BMSZ.Analysis.SectionTen.InductionStep.Series.theorem_10_9, BMSZ.Analysis.SectionTen.InductionStep.Series.theorem_5_1}
+  \leanok
+  \uses{lem:estimate_positive,thm:estimate_cycles,thm:induction_margin,cor:actual_rows,lem:ten_successive,thm:ten_kernel,thm:ten_irreducible,thm:ten_series}
+  For a series with the origin and row data of
+  Theorem~\ref{thm:ten_series}, the bound propagated by (3.16)
+  at each nonempty row has order $d'_\tau-\nu_s=N'-\nu$.
+  The first integral meets the positivity test, and the comparison
+  with the full lift preserves this bound and unitarity.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For two leading rows $R_1\ge R_2>0$ use the input order
+  $\mu=d'_{\tau'}-\nu'$. Substituting the dimensions after zero,
+  one and two deletions gives
+  \[
+      D=d'_{\tau'}+N-2\nu'=R_1-R_2+\delta .
+  \]
+  Thus $L(D)=0$, including at equal rows. For a single row the
+  source has rank zero, so one may increase its order until $D\ge
+  \delta$. In both cases $N\ge\nu_{s'}^+$, $\mu>\nu_{s'}^+-N$
+  and $\mu>-\kappa-1$ by Lemma~\ref{lem:ten_successive} and
+  Corollary~\ref{cor:actual_rows}. Apply Lemma~\ref{lem:estimate_positive}
+  to the first lift. The row comparison gives the same nonzero
+  cycle on the full lift and on its integral quotient. The kernel
+  has zero cycle, so the infinitesimal character and the irreducible
+  subquotient test in Lemmas 10.7 and 10.8 force it to vanish.
+  Pull back the form and the bound. Howe uniqueness and admissibility
+  give irreducibility. The line calculation of
+  Theorem~\ref{thm:ten_series} handles the small initial dimensions.
+\end{proof}
+
+\begin{remark}
+  The induction is conditional on a series of representations.
+  In Corollary~\ref{cor:ten_native_selected} the data for a large
+  step include the oscillator with its twists, the full lift with
+  its filtration, central action and Howe duality, and a family
+  realizing the selected summand with the geometric upper bounds
+  and principal series data. Theorem~\ref{thm:open_ten_native}
+  gives the open orbit presentation from the indicated section
+  and representation data. Existence of these models is a separate
+  input to the recurrence.
+\end{remark}
+
+\section{Two distinct failures of the stronger estimates}
+
+\begin{remark}
+  In Theorem~\ref{thm:four_actual} the trivial input on
+  $\mathrm O^*(4)$ with middle group $\mathrm{Sp}(1,1)$ and final
+  group $\mathrm O^*(4)$ has $D=E=2$. The greatest source, first
+  lift and reverse lift orders are $-1,-1,-3$. Thus the second and
+  fourth tests of Proposition 7.4 fail. The source misses the
+  strict threshold of Theorem 7.12 at $\kappa=0$.
+  Theorem~\ref{thm:sharp_haar} explains why the mixed strict test
+  is active when both real ranks are positive.
+\end{remark}
+
+\begin{remark}
+  For the sentence before (10.4), use instead the signatures in
+  Proposition~\ref{prop:principal_orbits} with dimensions $6,8,10$.
+  Normalized induction on $\mathrm O^*(6)$ with character
+  $|\det_{\mathbb C}|^{-1}$ on the quaternionic line has order
+  $\mu=-2>-3$. The orbit calculation gives $(3,3)$ from $(1,1)$
+  in row notation. The associated variety bound uses Proposition 9.5.
+  Now $D=3$, $E=2$ and $H=-2$. The positive wall coefficient in
+  Theorem~\ref{thm:principal_actual} excludes all larger orders.
+  Its explicit construction is on the split torus times the source.
+  The full group statement assumes a compatible oscillator with
+  the indicated Cartan frames and vacuum phase, and the smooth
+  compact pictures must contain the constant sections.
+  Ordinary convergence requires $H>-3$, overconvergence $H>-2$.
+  This separates the two requirements within the numerical range
+  of Theorem 10.2. The proof of (10.4) uses the former.
+\end{remark}
