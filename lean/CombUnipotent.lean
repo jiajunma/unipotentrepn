@@ -1101,3 +1101,10 @@ import CombUnipotent.Cayley.Orbits
 import CombUnipotent.Cayley.Surjections
 import CombUnipotent.Cayley.Correspondence
 import CombUnipotent.Cayley.Fixed
+import CombUnipotent.Cayley.Cycles
+import CombUnipotent.Cayley.Induction
+import CombUnipotent.Cayley.Fibres
+import CombUnipotent.Cayley.Lines
+import CombUnipotent.Theory.ParabolicCycles
+import CombUnipotent.Theory.ParabolicComparison
+import CombUnipotent.Theory.ParabolicScoped

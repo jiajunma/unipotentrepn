@@ -4,6 +4,7 @@ import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
 import CombUnipotent.Theory.TypeAProof
 import CombUnipotent.Theory.SplitCartan
+import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Fock.Scope
 import CombUnipotent.Unitary.LiftInputs
 
@@ -32,6 +33,7 @@ structure LocalData where
   packets : Set Packet := ∅
   typeA : Set A.Problem := ∅
   reductions : Set A.Reduction := ∅
+  parabolics : Set ParabolicModel := ∅
 
 /-- Only external theorems. Recursion (3.16), cycle comparison, packet
 membership and the combinatorial calculations are separate obligations. -/
@@ -68,6 +70,8 @@ class LocalAssumptions (D : LocalData) : Prop where
     (P : A.Unitary hs cv pq), .unitary P ∈ D.typeA → TypeA.Good cv xs → P.TopCells
   lands : ∀ J ∈ D.reductions, J.Lands
   barbasch : ∀ J ∈ D.reductions, J.Barbasch
+  schmidVilonen : ∀ J ∈ D.parabolics, J.SchmidVilonen
+  wavefrontInduction : ∀ J ∈ D.parabolics, J.Barbasch
 
 theorem LocalAssumptions.cartanParameters {D : LocalData} [LocalAssumptions D]
     (P : Packet) (h : P ∈ D.packets) : P.CartanParameters :=
@@ -75,6 +79,10 @@ theorem LocalAssumptions.cartanParameters {D : LocalData} [LocalAssumptions D]
 
 namespace Theory
 variable {D : LocalData} [LocalAssumptions D]
+
+theorem ParabolicModel.comparisons {J : ParabolicModel} (h : J ∈ D.parabolics) :
+    J.SchmidVilonen ∧ J.Barbasch :=
+  ⟨LocalAssumptions.schmidVilonen _ h, LocalAssumptions.wavefrontInduction _ h⟩
 
 theorem UnitaryLift.Data.inputs {C : UnitaryLift.Data} (h : C ∈ D.unitaryLifts)
     (hM : C.M ∈ D.unitarySystems) : C.Inputs :=
