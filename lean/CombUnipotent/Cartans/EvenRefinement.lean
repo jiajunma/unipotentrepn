@@ -1,0 +1,58 @@
+import CombUnipotent.Cartans.Refinement
+import CombUnipotent.Cartans.MatrixFamily
+
+/-! # Number and signs of the orientations of an integral Cartan term -/
+
+noncomputable section
+
+namespace BMSZ.Counting.Cartans
+open Equiv Representation Module Finset Wreath SignedPerm OAI.Saxl
+open scoped Classical TensorProduct
+open JInduction
+open Analysis (Kind)
+open DualPart DualPart.Weyl Orbit Symbols Wreath.Source
+open Paired Diagonal
+open Continuation
+
+namespace EvenSources
+
+variable {A : Component} {S : Source} (e : A.b.full = false)
+  (hi : Function.Injective S.incl) (hp : Preserves S)
+
+def count (A : Component) (S : Source) : ℕ :=
+  if A.S.rank = S.rank then if S.rank = 0 then 1 else 2 else 0
+
+def decompose (e : A.b.full = false) (hi : Function.Injective S.incl) (hp : Preserves S) :
+    {D : Refinement (rowOf A S hi) // D.size = count A S} := by
+  by_cases h : A.S.rank = S.rank
+  · rw [rowOf,dite_eq_left h,count,ite_eq_left h]
+    let f := (offEquiv (S := S) e (Fintype.equivOfCardEq h)).toMonoidHom
+    by_cases hz : S.rank = 0
+    · rw [ite_eq_left hz]
+      let D := (zero S hi hz).restrict f
+      exact ⟨⟨Unit,_,⟨D.matching⟩⟩,Fintype.card_unit⟩
+    · rw [ite_eq_right hz]
+      have hn : Nonempty S.K := Fintype.card_pos_iff.mp (Nat.pos_of_ne_zero hz)
+      let D := (positive S hi hp (Classical.choice hn)).restrict f
+      exact ⟨⟨Bool,_,⟨D.matching⟩⟩,Fintype.card_bool⟩
+  · rw [rowOf,dite_eq_right h,count,ite_eq_right h]
+    exact ⟨Refinement.empty,Fintype.card_eq_zero (α := Empty)⟩
+
+end EvenSources
+
+namespace EvenReal
+
+variable (t s r c d : ℕ) {A : Component} (e : A.b.full = false)
+
+def refineMatrix (e : A.b.full = false) :
+    Refinement (rowOf A (listSource t s r c d) (inducing_inj _ _ (sizesD t s r c d))) :=
+  let F := family t s r c d e
+  ⟨F.Z,F.row,F.matchRows⟩
+
+theorem size_refineMatrix :
+    (refineMatrix t s r c d e).size = number t s r c d A :=
+  (family t s r c d e).size
+
+end EvenReal
+
+end BMSZ.Counting.Cartans
