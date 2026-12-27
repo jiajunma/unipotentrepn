@@ -482,7 +482,7 @@ the one used to bound the double integral.
 
 \begin{definition}[Stages of the character and lift construction]
   \label{def:ten_stage}
-  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup, BMSZ.Analysis.SectionTen.InductionStep.Stage, BMSZ.Analysis.SectionTen.InductionStep.Stage.order, BMSZ.Analysis.SectionTen.InductionStep.Smooth, BMSZ.Analysis.SectionTen.InductionStep.Witness, BMSZ.Analysis.SectionTen.InductionStep.Result}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup, BMSZ.Analysis.SectionTen.InductionStep.Stage, BMSZ.Analysis.SectionTen.InductionStep.Stage.order, BMSZ.Analysis.SectionTen.InductionStep.Smooth, BMSZ.Analysis.SectionTen.InductionStep.Witness, BMSZ.Analysis.SectionTen.InductionStep.Result, BMSZ.Analysis.SectionTen.InductionStep.Result.complete}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.Predecessor, BMSZ.Analysis.SectionTen.InductionStep.Successor, BMSZ.Analysis.SectionTen.InductionStep.Theta, BMSZ.Analysis.SectionTen.InductionStep.Theta.rep}
   \leanok
   \uses{def:ten_associated,thm:positive_geometry}
@@ -491,6 +491,9 @@ the one used to bound the double integral.
   a signature $s$ with $|s|=|\lambda|+\operatorname{shift}(s)$, a proposed
   cycle, an orbit category and an infinitesimal action. A smooth object
   carries the continuous action and its compatible differentiation.
+  The conclusion at each stage includes completeness for the
+  uniformity of the additive group. This allows the next comparison
+  of smooth coefficients to use the space just constructed.
   A witness to the coefficient estimate includes the realization of a
   positive definite invariant form by a conjugate-linear map with dense
   image in the right space. For $\lambda=(x,\lambda')$ its required order is
@@ -581,7 +584,8 @@ the one used to bound the double integral.
   The defining group has rank zero and the line coordinate gives a
   perfect pairing with the scalar field. Use conjugation in these
   coordinates. Every coefficient has constant absolute value on the group.
-  The primitive criterion applies to the entire finite dimensional space.
+  The line is complete by finite dimensionality. The primitive
+  criterion applies to the entire space.
   For a nonempty dual partition in these dimensions the possible
   preceding signature has dimension zero.
 \end{proof}
@@ -776,7 +780,7 @@ the one used to bound the double integral.
   two realized pairings. Multiplication by $z$ leaves those radicals
   unchanged. On a line the ratio is obtained by evaluation on a
   nonzero vector. On a full lift, finite compact multiplicities and
-  completeness give admissibility. The compact Haar measure is also
+  the completeness recorded at that stage give admissibility. The compact Haar measure is also
   right invariant because right translations preserve its total mass.
 \end{proof}
 
@@ -801,7 +805,10 @@ the one used to bound the double integral.
   by the native compact representation theorem. With the two cycles
   identified, apply Corollary~\ref{cor:ten_oscillator}. It gives
   irreducibility, equality of annihilators, the dense conjugate-linear
-  map and the new bound on the full lift. Proposition~\ref{prop:ten_metrics} permits a change
+  map and the new bound on the full lift. The completed tensor
+  space is complete and metrizable. We divide by the closed span of
+  the differences specifying the coinvariants, so the quotient is
+  again complete for its additive uniformity. Proposition~\ref{prop:ten_metrics} permits a change
   of realization. Descent through the
   specified projection identifies the class of every tensor.
 \end{proof}
@@ -814,7 +821,7 @@ the one used to bound the double integral.
   \uses{lem:ten_initial,cor:ten_paint,prop:ten_advance}
   Assume the initial data and the step data of
   Proposition~\ref{prop:ten_advance} for a chain of (3.16).
-  At every stage the constructed full lift is nonzero, irreducible,
+  At every stage the constructed full lift is complete, nonzero, irreducible,
   unitarizable and genuine, with the prescribed central character,
   annihilator and coefficient order. Its associated cycle is the
   nonzero output of the original painted algorithm. At each step

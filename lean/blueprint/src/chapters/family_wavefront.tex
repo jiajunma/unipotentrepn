@@ -1,0 +1,126 @@
+\chapter{Wavefront induction for the actual open orbit}
+\label{chap:family_wavefront}
+
+We compare the flag in the proof of Theorem 7.5 with the real
+matrix classes used in Proposition 9.5. Write $s'$ for the source
+and $s''$ for the last group. Put $\lambda'$ equal to the moment
+descent of $\lambda$ at $|s'|$.
+
+\begin{lemma}[The actual middle space]
+  \label{lem:family_middle}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.flag, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.row_type, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_signature, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_coordinate, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_cartan, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.perpendicular, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.lands, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_injective, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_rank}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_equiv, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_form, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_real, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_grading, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.middle_action}
+  \leanok
+  \uses{thm:open_ten_native}
+  In the coordinates of the open orbit let $P$ be the null flag
+  in $V_{s''}$, $j$ the given embedding of $V_{s'}$, and
+  $M=(P+LP)^\perp$ for the bilinear form. Then $j$ identifies
+  $V_{s'}$ with $M$ as a classical space with $B,J,L$. It
+  intertwines the given group action with the actual middle
+  embedding used for the induced sections. In particular the
+  signature of $M$ is that of $s'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The defining equations give $J$-stability and isotropy of $P$.
+  In the real coordinates the embedding intertwines the two
+  rotation operators. Returning to the complex coordinates gives
+  $Lj=jL$. Orthogonality for the positive form gives
+  $B(Lz,Jjx)=0$ for $z\in P$. Since $Jj=jJ$ and $J$ is onto,
+  this gives orthogonality to $LP$. Applying invariance under $L$
+  gives orthogonality to $P$. The positive metric makes $j$
+  injective. The equality
+  $\dim M=|s''|-2\dim P=|s'|$ proves surjectivity.
+  The group identity follows by transporting the action on the
+  middle summand through these same coordinates. Removing the
+  two null summands subtracts $(\kappa,\kappa)$ from the
+  signature.
+\end{proof}
+
+\begin{proposition}[Induction on the same real matrices]
+  \label{prop:family_induction}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.over_class, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.real_source, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.source_classes, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.source_encoding, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.source_unique, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.real_target, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.ranges, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.unique_rule, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.transfer_rule, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.contributions, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.at_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.transfer_at}
+  \leanok
+  \uses{lem:family_middle,cor:marked_real,cor:open_map}
+  Let $v$ be any integral marked cycle in the prescribed source
+  fibre. There is a unique cycle $m$ of real matrix classes on $M$
+  encoding the signed cycle obtained by forgetting the marks of
+  $v$. The two geometric conditions of Appendix A determine a
+  unique injective linear induction rule on these classes. Its
+  encoded value at $m$ is
+  \[
+      \operatorname{Ind}_{\kappa}
+      (\operatorname{forget} v).
+  \]
+  The same conclusion for this value only requires the conditions
+  on classes in the support of $m$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On each generator choose the signed row list of length
+  $\ell(\lambda')$ by Corollary~\ref{cor:marked_real}. Its row
+  function and signature are unchanged. The support of a sum
+  lies in the union of the summands' supports, so the same
+  assertion holds for an integral cycle. Apply the real orbit
+  classification on $M$ to decode this cycle uniquely. Goodness
+  gives $\kappa>0$ and $\kappa\geq\lambda'_2$, where the subscript
+  refers to the second column. Apply Corollary~\ref{cor:open_map}
+  at $P$. In the last assertion multiply each geometric contribution
+  by its coefficient in $m$ and sum as in (9.38).
+\end{proof}
+
+\begin{theorem}[Weak cycles from the measured source ranks]
+  \label{thm:family_wavefront}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.ranked, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.ranks, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.ranked.twist, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.determinant_ranks, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.accepts, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.graded_accepts, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.forgets, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.weak_induction, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.RealTransfer, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.RealTransfer.of_induction, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.from_ranks, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.from_actual, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.from_determinant}
+  \leanok
+  \uses{prop:compact_forget,prop:family_induction,thm:induced_weak}
+  Assume Schmid--Vilonen on the source and target and the
+  representation-theoretic wavefront transfer of Theorem A.3 at
+  the given induced representation. On the source these statements
+  need only apply to the ranks of one good filtration. Then its
+  induced weak cycle is the value of
+  Proposition~\ref{prop:family_induction}, also for a source
+  twisted by the determinant.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the filtration computing the marked cycle. Summing ranks
+  through all powers of the ideal by
+  Proposition~\ref{prop:compact_forget} gives the weak cycle of
+  this very filtration. A character of square one is trivial on
+  each infinitesimal path by the doubling identity. Twisting
+  preserves that filtration and hence its ranks. In particular a
+  weak theory accepting these rank computations forgets the
+  determinant twist. Apply the source correspondence to the
+  uniquely decoded cycle. The support version of
+  Proposition~\ref{prop:family_induction} evaluates the real
+  transfer. Apply the target correspondence to finish.
+\end{proof}
+
+\begin{theorem}[The two section spaces]
+  \label{thm:family_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.NativeSections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.NativeSections.chart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.from_sections}
+  \leanok
+  \uses{thm:family_wavefront,thm:open_ten_native}
+  Suppose the bounded assignment gives the source a marked cycle
+  $v$ in the prescribed fibre. Assume the pairing is separating
+  and invariant, the source is genuine when required, and the
+  coefficient bound has exponent $\mu>-\kappa-1$. Supply the smooth compact pictures
+  and dual sections of Theorem~\ref{thm:open_ten_native}, including
+  their regularity, admissibility and topology hypotheses. Use
+  the parabolic character powers of (7.21) and impose the genuine
+  kernel value in type $B$. Assume the classical wavefront statements
+  of Theorem~\ref{thm:family_wavefront} at the same flag. Then the
+  star presentation and the induced weak cycle needed in
+  Definition~\ref{def:ten_native_principal} hold for these sections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The adjoint identity for the pairing implies invariance by
+  applying it to $\pi(g)x$ and using $g^{-1}g=1$.
+  The bounded cycle assignment supplies strong continuity.
+  Theorem~\ref{thm:family_wavefront} computes the cycle of the
+  given target sections. This supplies the last hypothesis
+  of Theorem~\ref{thm:open_ten_native}, which now gives the
+  presentation with its compact pairings.
+\end{proof}

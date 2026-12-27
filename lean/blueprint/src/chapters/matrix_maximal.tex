@@ -1,0 +1,38 @@
+\chapter{Centralizers of the orthogonal diagonal families}
+\label{chap:matrix_maximal}
+
+\begin{lemma}[Commutation forces a diagonal matrix]
+  \label{lem:matrix_central}
+  \lean{BMSZ.Counting.RealMatrix.Change.centralizes, BMSZ.Counting.RealMatrix.Change.centralizes_of_scale, BMSZ.Counting.RealMatrix.Change.diagonal, BMSZ.Counting.RealMatrix.Change.scale_of_diagonal, BMSZ.Counting.RealMatrix.Change.reciprocal_of_isometry, BMSZ.Counting.RealMatrix.Change.real_of_isometry}
+  \leanok
+  \uses{lem:matrix_intertwiner,prop:matrix_space}
+  A linear equivalence commuting with every member of a separating
+  diagonal family is diagonal. If it is a real isometry, its entries
+  satisfy the reciprocal and reality equations of
+  Lemma~\ref{lem:matrix_spectrum}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If entry $(i,j)$ is nonzero, every diagonal in the family has
+  $z_i=z_j$. Separation implies $i=j$. Apply the isometry identity
+  to the basis vectors on a line and its partner. Applying the
+  commutation identity with $J$ to each basis vector gives the
+  remaining equation.
+\end{proof}
+
+\begin{proposition}[Maximality in the special orthogonal group]
+  \label{prop:matrix_maximal}
+  \lean{BMSZ.Counting.RealMatrix.Change.maximal, BMSZ.Counting.RealMatrix.Change.maximal_even, BMSZ.Counting.RealMatrix.Change.maximal_odd}
+  \leanok
+  \uses{lem:matrix_central,prop:matrix_real_action,prop:matrix_intertwiner_counts}
+  In both types B and D the standard real diagonal family lies in
+  the special orthogonal group and equals its centralizer there.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The diagonal isometry equations verify inclusion. Conversely
+  the preceding lemma gives a real reciprocal diagonal on the
+  paired space. Its determinant there is one. In odd dimension
+  the determinant equation consequently forces the entry on the
+  remaining line to be one. All diagonal operators commute.
+\end{proof}

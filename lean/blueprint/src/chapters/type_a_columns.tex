@@ -1,0 +1,207 @@
+\chapter{Unitary groups from the individual column modules}
+\label{chap:type_a_columns}
+
+For Construction, Theorem 2.1, one can use the ordinary weakly
+fair theorem cited on p.~90 together with geometric information
+on individual column modules. We explain precisely which class
+comparisons follow from the count. This argument uses neither a
+choice of oscillator duality convention nor a parametrization of
+theta lifts.
+
+\section{Recognizing the column representations}
+
+\begin{definition}[Geometric input on each signed diagram]
+  \label{def:arp_columns}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns, BMSZ.Theory.TypeAPacket.Frame.ofAlgebra}
+  \leanok
+  \uses{def:arp_frame,lem:arp_place,def:fair-data,lem:fair-map}
+  Fix a good-parity problem of shape $\lambda$, with dual
+  rows $\lambda^t$, group $G$ and the evaluation at the point
+  of Lemma~\ref{lem:arp_place}. Use the ambient representatives
+  and differentiability of Proposition~\ref{prop:arp_atlas}.
+  The enveloping algebra may use the Duflo theorem of the local
+  ledger. For every signed diagram $o$ of the given signature
+  take the ordered blocks $B_o$ and the canonical weight $l_o$.
+  Write $Y_o$ for the ordinary derived functor module at these
+  blocks and weight, pulled back and twisted by the determinant
+  phase as in Definition~\ref{def:fair-data}. Require the following
+  geometric data.
+  \begin{itemize}
+    \item An irreducible Casselman--Wallach action $X_o$ with a
+    nonzero continuous intertwiner $X_o\to Y_o$.
+    \item The central character on $X_o$ at the derived functor
+    parameter of $B_o,l_o$, translated by the phase, and the
+    complex associated variety bound for the dual orbit.
+    \item Invariance of the top wavefront support under smooth
+    isomorphism and the support $\{o\}$ on $X_o$.
+  \end{itemize}
+  These inputs concern individual actions. No multiplicity of
+  the top orbit is prescribed.
+\end{definition}
+
+\begin{lemma}[Restriction of the central character]
+  \label{lem:arp_restrict}
+  \lean{BMSZ.Theory.TypeAPacket.Frame.Regular.subaction, BMSZ.Theory.TypeAPacket.Frame.Regular.central_of_subaction, BMSZ.Theory.TypeAPacket.UnitaryFamily.column_restriction}
+  \leanok
+  \uses{def:arp_columns,lem:arp_center,lem:arp_paths,lem:fair-map}
+  If the ambient derived functor module $Y_o$ has a regular
+  differential and the given central character, then $X_o$ has
+  that character. Its annihilator contains that of $Y_o$.
+  Irreducibility is needed only on $X_o$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The nonzero map has closed invariant kernel, hence is injective.
+  The differentiated action commutes with the map by
+  Lemma~\ref{lem:arp_paths}. Every element killing $Y_o$ therefore
+  kills $X_o$. Apply this to the kernel of the central character
+  as in Lemma~\ref{lem:arp_center}.
+\end{proof}
+
+\begin{proposition}[Distinct classes in (2.2)]
+  \label{prop:arp_columns}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.genuine, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.character, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.special, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.exists_match}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.label, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.comparison, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.top, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.injective}
+  \leanok
+  \uses{def:arp_columns,lem:fair-map,lem:fair-parameter,lem:arp_point,prop:arp_atlas}
+  Each $X_o$ is genuine and belongs to (2.2). Its chosen smooth
+  representative $P_{i(o)}$ has top wavefront support $\{o\}$,
+  and $o\mapsto i(o)$ is injective.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the kernel of projection to the ordinary group, the
+  twisted module acts through the phase. Injectivity of the
+  intertwiner gives this action on $X_o$. The ordered blocks
+  have the prescribed column lengths. The weight computation of
+  Lemma~\ref{lem:fair-parameter} identifies the translated
+  parameter with the doubled coordinates of the half-neutral
+  element. Use the complex bound and Lemma~\ref{lem:arp_point},
+  then choose the representative by
+  Proposition~\ref{prop:arp_atlas}. Its top support is preserved
+  by the isomorphism. Equality of two labels forces their
+  singleton supports to agree.
+\end{proof}
+
+\begin{theorem}[Exhaustivity from signed diagrams]
+  \label{thm:arp_columns}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.occurrence_pull, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.occurs, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.count, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.parameters}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.realization, BMSZ.Theory.TypeAPacket.UnitaryFamily.Columns.form, BMSZ.Theory.TypeAPacket.UnitaryFamily.classify, BMSZ.Theory.TypeAPacket.UnitaryFamily.fair}
+  \leanok
+  \uses{prop:arp_columns,lem:arp_place,prop:fair-count,thm:fair-root,thm:fair-good}
+  The signed diagrams parametrize the classes of (2.2) bijectively.
+  Every representative has a nonzero continuous intertwiner into
+  the corresponding $Y_o$. Under the ordinary weakly fair theorem
+  every such representative is unitarizable. When the individual
+  data are provided at all good-parity problems these results
+  supply the weakly fair models used in Theorem~\ref{thm:arp_unitary_table}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The cardinality of the signed diagrams is the computed unitary
+  count by Proposition~\ref{prop:fair-count}. This equals the
+  cardinality of the packet by Lemma~\ref{lem:arp_place}.
+  Finiteness and Proposition~\ref{prop:arp_columns} give
+  surjectivity. Precomposition with the surjective smooth
+  isomorphism preserves nonvanishing. The canonical weight is
+  weakly fair and comes from a unitary inducing line. Apply the
+  weakly fair theorem, twist by the unitary phase and pull back
+  the form along the injective intertwiner.
+\end{proof}
+
+\section{The signature test and unitarity}
+
+\begin{proposition}[When a representation exists]
+  \label{prop:arp_signature}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting.positive, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting.support, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting.split_support, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting.odd_empty, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting.exists_action}
+  \leanok
+  \uses{lem:arp_place,thm:ap_unitary,prop:arp_atlas}
+  For dual rows $x$ and signature $(p,q)$ of the prescribed
+  total size the packet is nonempty precisely when the bad rows
+  are paired and, writing $x=g\sqcup b\sqcup b$ with $g$ the
+  good rows, one has
+  \[
+           |b|+\sum_{i\geq1}g_{2i}\leq\min(p,q).
+  \]
+  In particular the odd-rank determinant cover has empty packet.
+  With the ambient representatives and differentiability this
+  criterion is also equivalent to existence of an actual action
+  satisfying (2.2).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The evaluation gives finiteness. The count of
+  Lemma~\ref{lem:arp_place} is therefore positive precisely
+  for nonempty packets. Apply the signature test in
+  Theorem~\ref{thm:ap_unitary}. In odd rank the cover cannot
+  have the required pairing. For arbitrary actions use
+  Proposition~\ref{prop:arp_atlas} in one direction and take
+  a fixed representative in the other.
+\end{proof}
+
+\begin{theorem}[The two unitary rows on arbitrary smooth actions]
+  \label{thm:arp_action}
+  \lean{BMSZ.Theory.TypeAPacket.withFair, BMSZ.Theory.TypeAPacket.withFairAssumptions, BMSZ.Theory.TypeAPacket.genuine_test, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.table, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.positive, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.count_and_form, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.action_form}
+  \leanok
+  \uses{thm:arp_columns,thm:arp_unitary_table,thm:arp_reduction,prop:arp_signature,lem:arp_sign,prop:arp_atlas}
+  Assume the ordinary weakly fair theorem and the individual
+  geometric data of Definition~\ref{def:arp_columns} for every
+  good-parity problem. Assume the counting inputs at the given
+  full-group point and the mixed models where required in
+  Theorem~\ref{thm:arp_unitary_table}. Then the count holds and
+  every irreducible Casselman--Wallach action $X$ satisfying
+  \[
+    d_X(a)v=0 \quad(a\in I_{\check{\mathcal O}},\ v\in X),
+    \qquad X(1,-1)v=-v\quad\text{in the covering case}
+  \]
+  is unitarizable. Here the ambient representatives and regular
+  differentials are as in Proposition~\ref{prop:arp_atlas}.
+  With the top-cell input when the full group has good parity,
+  the same hypotheses give these rows of Table 2.1.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:arp_columns} supplies the weakly fair models.
+  Adjoining the families with proofs of such models preserves
+  the local ledger by the argument of Proposition~\ref{prop:arp_scope}.
+  Apply Theorem~\ref{thm:arp_unitary_table} for the table assertion.
+  For the direct argument, positive count supplies an index in
+  good parity. In mixed parity use the surjectivity of
+  Theorem~\ref{thm:arp_reduction} and unitarity of normalized
+  induction. This argument only needs the top-cell theorem on
+  the residual good-parity group. Use Lemma~\ref{lem:arp_sign}
+  and Proposition~\ref{prop:arp_atlas} to pass to $X$.
+\end{proof}
+
+\begin{theorem}[The local input for one fixed real form]
+  \label{thm:arp_local}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.ColumnInput, BMSZ.Theory.TypeAPacket.UnitaryFamily.columnInput, BMSZ.Theory.TypeAPacket.UnitaryFamily.ColumnInput.form, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.Geometric.form}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.AtSignature, BMSZ.Theory.TypeAPacket.UnitaryFamily.AtSignature.positive, BMSZ.Theory.TypeAPacket.UnitaryFamily.AtSignature.count_and_form, BMSZ.Theory.TypeAPacket.UnitaryFamily.AtSignature.action_form}
+  \leanok
+  \uses{prop:arp_signature,thm:arp_columns,thm:arp_reduction,prop:arp_sections,prop:arp_atlas}
+  For a fixed orbit, signature and cover the count and the
+  assertion on arbitrary actions in Theorem~\ref{thm:arp_action}
+  hold with the following restricted geometric input.
+  \begin{itemize}
+    \item If the signature test fails, the full point and counting
+    inputs suffice.
+    \item In the nonempty good-parity case use just one column
+    construction for this group and shape.
+    \item In the nonempty mixed case use the smooth induction data
+    for the indicated split, with just one column construction
+    for the residual group and shape.
+  \end{itemize}
+\end{theorem}
+\begin{proof}
+  \leanok
+  A class forces the signature condition by
+  Proposition~\ref{prop:arp_signature}. In good parity a positive
+  count supplies a painted diagram with the given signature.
+  Its shape and group select the column problem, so
+  Theorem~\ref{thm:arp_columns} applies. Otherwise the unique
+  split has $b\ne\varnothing$. Theorem~\ref{thm:arp_reduction}
+  produces a preimage of the given class. The residual column
+  problem gives a form on the preimage. Use
+  Proposition~\ref{prop:arp_sections} for induction and
+  Proposition~\ref{prop:arp_atlas} on the original action.
+\end{proof}

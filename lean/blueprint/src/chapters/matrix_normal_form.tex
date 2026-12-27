@@ -1,0 +1,96 @@
+\chapter{Normal forms of orthogonal Cartans in paired coordinates}
+\label{chap:matrix_normal_form}
+
+Let $D$ be a finite set of weight lines with the two commuting
+involutions and signs of Proposition~\ref{prop:matrix_space}.
+We require no ordering on this set in the classification. During
+the proof we choose an order to select one line in each orbit.
+
+\begin{lemma}[Recovering the lines]
+  \label{lem:matrix_onto}
+  \lean{BMSZ.Counting.RealMatrix.Change.Parts.hit, BMSZ.Counting.RealMatrix.Change.Parts.onto, BMSZ.Counting.RealMatrix.Change.Parts.bijection, BMSZ.Counting.RealMatrix.Change.Parts.residual_real, BMSZ.Counting.RealMatrix.Change.Parts.augmentedBijection}
+  \leanok
+  \uses{lem:matrix_blocks}
+  The block index map reaches exactly those lines moved by the
+  partner involution $a$. If $a$ has one fixed point, adjoining the
+  unpaired real line gives a bijection on all indices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any line moved by $a$, its least orbit representative $i$
+  is also moved by $a$. The original line belongs to
+  $\{i,ai,ci,aci\}$. In a compact block $ci=ai$ and in a split
+  block $ci=i$, so all possibilities occur in the indexed block.
+  If there is just one fixed point of $a$, commutation forces $c$
+  to fix it as well.
+\end{proof}
+
+\begin{proposition}[Explicit changes of basis]
+  \label{prop:matrix_rescale}
+  \lean{BMSZ.Counting.RealMatrix.Change.Parts.phase, BMSZ.Counting.RealMatrix.Change.Parts.phase_sq, BMSZ.Counting.RealMatrix.Change.Parts.phase_conj, BMSZ.Counting.RealMatrix.Change.Parts.phase_norm, BMSZ.Counting.RealMatrix.Change.Parts.scalar, BMSZ.Counting.RealMatrix.Change.Parts.gram, BMSZ.Counting.RealMatrix.Change.Parts.conjugation}
+  \lean{BMSZ.Counting.RealMatrix.Change.Parts.normalize, BMSZ.Counting.RealMatrix.Change.Parts.residual_sign, BMSZ.Counting.RealMatrix.Change.Parts.normalizeOdd, BMSZ.Counting.RealMatrix.Change.Parts.standard_even, BMSZ.Counting.RealMatrix.Change.Parts.standard_odd}
+  \leanok
+  \uses{lem:matrix_onto,lem:matrix_spectrum,lem:matrix_signature}
+  Suppose $a$ has no fixed point or just one. In the standard
+  blocks use the following coordinate multipliers. Write
+  $b=b_i$, $j=j_i$ on the representative and put
+  $u(1)=1$, $u(-1)=\sqrt{-1}$.
+  \[
+  \begin{array}{c|c|c}
+     \text{block}&\text{order of indices}&\text{multipliers}\\ \hline
+     \text{complex}&i,ai,aci,ci&1,b,bj,j\\
+     \text{compact}&i,ai&1,b\\
+     \text{split}&i,ai&u(j),b\overline{u(j)}\\
+     \text{unpaired}&i&u(j)
+  \end{array}
+  \]
+  These multipliers give a real isometry conjugating the entire
+  diagonal family to the standard one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In each row substitute the listed scalars into the two identities
+  of Lemma~\ref{lem:matrix_spectrum}. Use $b^2=j^2=1$ and
+  $\overline{u(j)}=j u(j)$, $u(j)^2=j$. The compact and unpaired
+  signs in the standard space are both $bj$. The isometry and
+  signature claims follow from the coordinate change lemma.
+\end{proof}
+
+\begin{theorem}[Classification in a paired weight basis]
+  \label{thm:matrix_classify}
+  \lean{BMSZ.Counting.RealMatrix.Change.across.symm, BMSZ.Counting.RealMatrix.Change.across.trans, BMSZ.Counting.RealMatrix.Change.conjugate.symm, BMSZ.Counting.RealMatrix.Change.conjugate.trans}
+  \lean{BMSZ.Counting.RealMatrix.Change.OddCartan.identify, BMSZ.Counting.RealMatrix.Change.OddCartan.classify, BMSZ.Counting.RealMatrix.Change.EvenCartan.classify}
+  \leanok
+  \uses{prop:matrix_rescale,cor:matrix_distinct}
+  Let the classical space of $D$ have signature $(p,q)$. If $a$
+  has a unique fixed line, the real diagonal family of $D$ is
+  conjugate by a real isometry to that of exactly one pair
+  \[
+        (T,a_0),\qquad 2T+a_0\le\min(p,q)
+  \]
+  in (8.3). If $a$ has no fixed line, there is exactly one
+  unoriented type D shape $(T,a_0,s,r)$ with
+  \[
+      p=2T+a_0+2r,\qquad q=2T+a_0+2s
+  \]
+  whose diagonal family is conjugate to the given one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose an order and apply the preceding proposition. In odd
+  dimension the compact plane counts are obtained by dividing the
+  two residual dimensions by two and rounding down. The parity
+  of the positive residual dimension determines the extra sign.
+  In even dimension use both signature equations directly.
+  The inverse and the composite of equivariant isometries are
+  again equivariant isometries. Uniqueness now follows from
+  Corollary~\ref{cor:matrix_distinct}.
+\end{proof}
+
+\begin{remark}
+  This theorem starts with a paired weight basis. Passing from
+  an abstract real Cartan to such a basis is a structural question.
+  The equivalence above allows all real isometries. In even
+  dimension the orientation constraint must still be imposed
+  when one passes to the special orthogonal group.
+\end{remark}

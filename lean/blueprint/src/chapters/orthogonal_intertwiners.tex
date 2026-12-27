@@ -1,0 +1,123 @@
+\chapter{Determinant twisting on the full orthogonal packet}
+\label{chap:orthogonal_intertwiners}
+
+We complete the argument for JAMS Proposition 12.1, pp.~88--89.
+The result on parameter labels alone does not identify the effect
+of an actual tensor product on a representation. Here we work with
+the given actions and restrict them to the kernel of the determinant.
+
+\section{The two parts of an intertwiner}
+
+\begin{lemma}[Averaging over the components]
+  \label{lem:orthogonal_average}
+  \lean{BMSZ.Theory.Orthogonal.Map, BMSZ.Theory.Orthogonal.Even, BMSZ.Theory.Orthogonal.Odd, BMSZ.Theory.Orthogonal.sign, BMSZ.Theory.Orthogonal.mul, BMSZ.Theory.Orthogonal.inv}
+  \lean{BMSZ.Theory.Orthogonal.act_mul, BMSZ.Theory.Orthogonal.act_one, BMSZ.Theory.Orthogonal.other, BMSZ.Theory.Orthogonal.other_apply, BMSZ.Theory.Orthogonal.other_mul, BMSZ.Theory.Orthogonal.other_iff}
+  \lean{BMSZ.Theory.Orthogonal.Even.same, BMSZ.Theory.Orthogonal.Even.average}
+  \leanok
+  Let $G=O(p,q)$, $H=\ker\det$, and let
+  $F:X\to Y$ be a continuous $H$-map. If $\det(r)=-1$, then
+  \[
+     F+\pi_Y(r)F\pi_X(r^{-1})
+  \]
+  is a $G$-map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $gF=\pi_Y(g)F\pi_X(g^{-1})$. The equality $gF=F$ is precisely
+  the intertwining condition for $g$. Thus $gF$ only depends on the
+  sign of the determinant of $g$, since elements of the same sign
+  differ by right multiplication by an element of $H$. Multiplying
+  by $r$ changes this sign. Hence $gF+(gr)F=F+rF$.
+\end{proof}
+
+\begin{lemma}[No three distinct classes]
+  \label{lem:orthogonal_three}
+  \lean{BMSZ.Theory.Orthogonal.Separated, BMSZ.Theory.Orthogonal.Even.odd, BMSZ.Theory.Orthogonal.Odd.injective, BMSZ.Theory.Orthogonal.Odd.comp, BMSZ.Theory.Orthogonal.Related, BMSZ.Theory.Orthogonal.comp_nonzero}
+  \lean{BMSZ.Theory.Orthogonal.no_three, BMSZ.Theory.Orthogonal.no_fixed}
+  \leanok
+  \uses{lem:orthogonal_average}
+  Use representatives of irreducible classes with zero $G$-morphisms
+  between distinct classes. A nonzero continuous $H$-map between two
+  different representatives is injective. There is no chain of two
+  such maps through three distinct classes. Moreover the target of
+  such a map cannot be isomorphic to its determinant twist.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Averaging a map $F$ between different classes gives zero. It follows
+  that $F\pi_X(g)=\det(g)\pi_Y(g)F$ for every $g$. The kernel of $F$
+  is therefore a closed $G$-submodule and must be zero. A composition
+  of two such maps is a nonzero $G$-map because the signs cancel.
+  This excludes three distinct classes. Composing $F$ with a
+  determinant intertwiner of its target would give a nonzero
+  $G$-map between the original two classes, also impossible.
+\end{proof}
+
+\section{Using the connected count}
+
+\begin{definition}[One summand of each restriction]
+  \label{def:orthogonal_piece}
+  \lean{BMSZ.Theory.Orthogonal.SpecialGroup, BMSZ.Theory.Orthogonal.Piece, BMSZ.Theory.Orthogonal.Piece.related, BMSZ.Theory.Orthogonal.Distinct, BMSZ.Theory.Orthogonal.Hits}
+  \leanok
+  Let $U$ denote the full packet and $(W_y)_{y\in Y}$ the
+  representatives of the connected packet. For each $x\in U$ take
+  a nonzero $W_y$ with continuous $H$-maps
+  \[
+    W_y \xrightarrow{i_x} X_x \xrightarrow{p_x} W_y,\qquad
+    p_xi_x=1 .
+  \]
+  Only existence is required. Neither a choice of the other
+  constituents nor their multiplicities enter this comparison.
+\end{definition}
+
+\begin{proposition}[Equality in the upper bound]
+  \label{prop:orthogonal_free}
+  \lean{BMSZ.Theory.Orthogonal.partner, BMSZ.Theory.Orthogonal.free}
+  \leanok
+  \uses{lem:orthogonal_three,def:orthogonal_piece}
+  Under the preceding assumptions, if $Y$ is finite and
+  $|U|=2|Y|$, no member of $U$ is fixed by the determinant twist.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Select one $y$ for each $x$ as in
+  Definition~\ref{def:orthogonal_piece}. Two members $x,x'$ over the
+  same $y$ admit the nonzero $H$-map $i_{x'}p_x$. By
+  Lemma~\ref{lem:orthogonal_three} every fiber has size at most two.
+  Mark one element in every nonempty fiber. Its label $y$ and the
+  bit recording whether it was marked give an injection
+  $U\to Y\times\{0,1\}$. Equality of the cardinalities gives
+  surjectivity, so each $x$ has a different partner. Apply the
+  last assertion of the lemma.
+\end{proof}
+
+\begin{theorem}[JAMS Proposition 12.1 on (2.2)]
+  \label{thm:orthogonal_12_1}
+  \lean{BMSZ.Theory.Orthogonal.double, BMSZ.Theory.Orthogonal.converse, BMSZ.Theory.Orthogonal.proposition_12_1}
+  \leanok
+  \uses{thm:central_bad,prop:central_12_2,prop:orthogonal_free,cor:par_main}
+  Assume the central and real group data of
+  Chapter~\ref{chap:central_ideals} and the construction and
+  parabolic comparisons of Corollary~\ref{cor:par_main}. Use
+  distinct irreducible representatives as above. In the presence
+  of an odd row, assume the connected counting identification for
+  the same partition and real form and the summand comparison of
+  Definition~\ref{def:orthogonal_piece}. Then a representation
+  satisfying (2.2) for $O(p,q)$, $p+q$ even, obeys
+  \[
+      \pi\simeq\pi\otimes\det
+      \quad\Longleftrightarrow\quad
+      \text{all rows of the dual partition are even}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  If every row is even, apply Theorem~\ref{thm:central_bad}.
+  Otherwise the Pfaffian eigenvalue is zero, so the stable ideal is
+  maximal. Vanishing on it identifies the annihilator exactly.
+  The full count is twice the connected count because the good
+  part is nonempty and the determinant label has two values.
+  Proposition~\ref{prop:orthogonal_free} applies. This use of the
+  full count requires the parabolic character comparisons before
+  any assertion that the full determinant action is free.
+\end{proof}

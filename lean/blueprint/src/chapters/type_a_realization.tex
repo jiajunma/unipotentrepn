@@ -370,3 +370,310 @@ Its external inputs include the geometric criterion, both wall
 evaluations, the ambient Casselman--Wallach theory, and
 irreducibility, separation, central character and support for the
 basic segments.
+
+\section{Using a single evaluation}
+
+\begin{lemma}[The smooth classes as wall coordinates]
+  \label{lem:arp_native}
+  \lean{BMSZ.Theory.TypeAPacket.Wall.coordinates, BMSZ.Theory.TypeAPacket.WallReading.finite, BMSZ.Theory.TypeAPacket.WallReading.native, BMSZ.Theory.TypeAPacket.WallReading.translation, BMSZ.Theory.TypeAPacket.WallReading.witness, BMSZ.Theory.TypeAPacket.WallReading.native_lift, BMSZ.Theory.TypeAPacket.WallReading.native_ev}
+  \leanok
+  \uses{def:arp_reading,lem:arp_wall,def:ap_scope}
+  Let the given representation-theoretic evaluation have
+  irreducible basis $(c_t)_{t\in T}$, lift $\ell$ and target $W$.
+  Given $f\colon T\to U$ bijective, use $U$ as the class type
+  with coordinates and lifts
+  \[
+      \operatorname{ev}'(v)_u=c^*_{f^{-1}u}(\operatorname{ev}(v)),
+      \qquad \ell'(u)=\ell(f^{-1}u).
+  \]
+  This gives translation for the new counting model. Together with
+  the original filtration and family inputs it gives the full model
+  witness. If the old model also has a witness, corresponding
+  coordinates and lifts agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The lift injects into the finite set of basal indices. Evaluating
+  at a lifted basal vector gives the appropriate coordinate vector.
+  Vanishing in every coordinate is equivalent to vanishing in $W$.
+  Thus the survivor and reflection conditions pass to the new
+  evaluation. Invariance passes by linearity. Apply
+  Lemma~\ref{lem:arp_wall} for the last assertion.
+\end{proof}
+
+\begin{proposition}[Reusing local theorems]
+  \label{prop:arp_scope}
+  \lean{BMSZ.Theory.TypeAPacket.Checked, BMSZ.Theory.TypeAPacket.verified, BMSZ.Theory.TypeAPacket.verifiedAssumptions}
+  \leanok
+  \uses{def:ap_scope,def:ap_reduction,def:glu_model}
+  The local assumptions remain valid on adjoining the following
+  instances to the three type A registers.
+  \begin{itemize}
+    \item Counting problems with proofs of translation, filtration,
+    the family and Cartan inputs, and either injectivity in the
+    linear case or the top-cell theorem whenever parity is good
+    in the unitary case.
+    \item Linear families with proofs of the required character models.
+    \item Reductions with proofs of unique landing and top-orbit
+    incidence.
+  \end{itemize}
+\end{proposition}
+\begin{proof}
+  \leanok
+  In each union apply the given local theorem to the original
+  members and the corresponding supplied proof to any added
+  member. Every other field is unchanged. This constructs the
+  local assumptions on the enlarged scope.
+\end{proof}
+
+\begin{theorem}[The two linear rows from a single evaluation]
+  \label{thm:arp_linear_table}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Segments.problem, BMSZ.Theory.TypeAPacket.Linear.Segments.family, BMSZ.Theory.TypeAPacket.Linear.Segments.models, BMSZ.Theory.TypeAPacket.Linear.Segments.checked}
+  \lean{BMSZ.Theory.TypeAPacket.Linear.Segments.parameters_of_point, BMSZ.Theory.TypeAPacket.Linear.Segments.table, BMSZ.Theory.TypeAPacket.Linear.Segments.count_and_form, BMSZ.Theory.TypeAPacket.Linear.Segments.action_form}
+  \leanok
+  \uses{def:arp_segments,thm:arp_segments,lem:arp_native,prop:arp_scope,prop:arp_atlas}
+  With the basic segments and the point of Definition~\ref{def:arp_linear},
+  assume filtration, the family data and the Cartan inputs.
+  These give the linear row of Table 2.1 for the packet (2.2)
+  in the scope of Proposition~\ref{prop:arp_scope}. The count,
+  bijectivity for the segment parameters and unitarity on every
+  smooth realization follow directly from these inputs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:arp_native} with the equivalence of
+  Lemma~\ref{lem:arp_point}. Give the model the map on paintings
+  constructed in Theorem~\ref{thm:arp_segments}. Its injectivity
+  proof uses only separation of the segments. For each painting
+  the smooth isomorphism pulls back the required section model.
+  This proves all the assertions needed for the linear register.
+  Apply Counting, Theorem 2.12, to this model. The same section
+  models give the forms and Proposition~\ref{prop:arp_atlas}
+  transports them.
+\end{proof}
+
+\begin{lemma}[A unitary counting model at the point]
+  \label{lem:arp_place}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Place, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.labels, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.index, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.problem, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.witness, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.cartans}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Aligned, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.cells, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.count, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.transport, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.aligned}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.counting, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting.checked, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.Counting.register}
+  \leanok
+  \uses{prop:arp_unitary,lem:arp_native,prop:arp_scope,thm:ap_unitary}
+  Put the unitary packet (2.2) itself in the counting model.
+  Keep the orbit closure map and use the wavefront data on the
+  smooth classes. The original filtration, family and Cartan data
+  give the count. To include this model in the enlarged scope,
+  supply the top-cell theorem when parity is good. One may transport
+  it from the original model if its wavefront values agree with
+  those on corresponding representatives.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Change coordinates by Lemma~\ref{lem:arp_native} and use the
+  count in Theorem~\ref{thm:ap_unitary}. The cells and their
+  labels are unchanged. The lift identity transports the condition
+  selecting the top cell of each class. The asserted agreement
+  then gives its closure. Pulling the old wavefront function along
+  the inverse class bijection is one way to arrange the agreement.
+\end{proof}
+
+
+\section{The parabolic on the unitary determinant cover}
+
+In Construction (2.4)--(2.8), pp.~7--8, write the dual rows as
+$g\sqcup b\sqcup b$, set $k=|b|$ and suppose
+$k\leq\min(p,q)$. The linear factor in both unitary rows is
+$\mathrm{GL}_k(\mathbb C)$. Formula (2.6) concerns the
+metaplectic row. For $\widetilde U(p,q)$ the phase comes from
+the determinant of the entire unitary matrix.
+
+\begin{lemma}[The determinant in a Witt basis]
+  \label{lem:arp_det}
+  \lean{BMSZ.Theory.TypeAPacket.Witt.normalize, BMSZ.Theory.TypeAPacket.Witt.angular, BMSZ.Theory.TypeAPacket.Witt.angular_apply, BMSZ.Theory.TypeAPacket.Witt.angular_sq, BMSZ.Theory.TypeAPacket.Witt.Basis, BMSZ.Theory.TypeAPacket.Witt.Chart, BMSZ.Theory.TypeAPacket.Witt.Chart.determinant}
+  \leanok
+  \uses{lem:gu_gl}
+  Use the ordinary parabolic $Q_0$ with diagonal projections
+  $a,h$ and a change of basis giving an upper triangular block
+  matrix with diagonal
+  $a,h,(a^{-1})^*$, where $h\in U(p-k,q-k)$. Put
+  $\alpha(a)=\det(a)/|\det(a)|$. For $x\in Q_0$ one has
+  \[
+      \det(x)=\frac{\det(a)}{\overline{\det(a)}}\det(h)
+             =\alpha(a)^2\det(h).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant is unchanged by conjugation and simultaneous
+  reindexing of rows and columns. Take the product of the three
+  block determinants. The last one is the inverse of the conjugate
+  of $\det(a)$. The norm is multiplicative and its square is the
+  product with the conjugate. This proves the identity and
+  multiplicativity of $\alpha$, including empty blocks.
+\end{proof}
+
+\begin{proposition}[The Levi projection on the cover]
+  \label{prop:arp_levi}
+  \lean{BMSZ.Theory.TypeAPacket.Witt.Chart.lifted, BMSZ.Theory.TypeAPacket.Witt.Chart.under, BMSZ.Theory.TypeAPacket.Witt.Chart.phaseGL, BMSZ.Theory.TypeAPacket.Witt.Chart.total, BMSZ.Theory.TypeAPacket.Witt.Chart.smallPhase, BMSZ.Theory.TypeAPacket.Witt.Chart.phase_formula, BMSZ.Theory.TypeAPacket.Witt.Chart.phase_valid}
+  \lean{BMSZ.Theory.TypeAPacket.Witt.Chart.smaller, BMSZ.Theory.TypeAPacket.Witt.Chart.levi, BMSZ.Theory.TypeAPacket.Witt.Chart.levi_apply, BMSZ.Theory.TypeAPacket.Witt.Chart.central, BMSZ.Theory.TypeAPacket.Witt.Chart.projection_smaller, BMSZ.Theory.TypeAPacket.Witt.Chart.lift_pair, BMSZ.Theory.TypeAPacket.Witt.Chart.onto, BMSZ.Theory.TypeAPacket.Witt.Chart.kernel}
+  \leanok
+  \uses{lem:arp_det,lem:arp_sign}
+  On the inverse image $Q$ of $Q_0$ the map
+  \[
+     (x,z)\longmapsto\bigl(a,(h,z/\alpha(a))\bigr)
+  \]
+  is a homomorphism to
+  $\mathrm{GL}_k(\mathbb C)\times\widetilde U(p-k,q-k)$.
+  It is surjective if the ordinary projection is. Its kernel
+  consists of the lifts of the ordinary kernel with phase one.
+  In particular the nontrivial element over the identity maps
+  to $(1,(1,-1))$. On the ordinary unitary groups take all
+  phases and the divisor to be one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:arp_det} gives
+  $(z/\alpha(a))^2=\det(h)$. Multiplicativity follows on each
+  coordinate. Given an ordinary preimage $x$ of $(a,h)$ and a
+  residual phase $w$, use $z=\alpha(a)w$ to lift $x$. Conversely
+  a trivial image forces $a=h=1$ and hence $z=1$. At the identity
+  both ordinary projections are trivial and $\alpha(1)=1$.
+\end{proof}
+
+\begin{lemma}[Genuineness of the induced sections]
+  \label{lem:arp_induced_sign}
+  \lean{BMSZ.Theory.TypeAPacket.signPoint, BMSZ.Theory.TypeAPacket.centerCommutes, BMSZ.Theory.TypeAPacket.centerSquare, BMSZ.Theory.TypeAPacket.modulus, BMSZ.Theory.TypeAPacket.centralSection, BMSZ.Theory.TypeAPacket.LeviSign, BMSZ.Theory.TypeAPacket.induced_genuine, BMSZ.Theory.TypeAPacket.Witt.Chart.signs, BMSZ.Theory.TypeAPacket.Witt.Chart.genuine}
+  \leanok
+  \uses{prop:arp_levi,lem:arp_sign,prop:induced_sections,prop:induced_product}
+  Let $X$ be any representation of the general linear factor and
+  $Y$ a genuine representation of the residual group. A faithful
+  normalized section model induced from $X\widehat\otimes Y$
+  using this Levi projection is genuine.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The element $z_0=(1,-1)$ commutes with every group element and
+  has square one, as seen on projection and phase. Positivity of
+  the parabolic modulus and $\delta(z_0)^2=1$ give
+  $\delta(z_0)=1$. Proposition~\ref{prop:arp_levi} gives the
+  scalar $-1$ on the completed tensor. Right translation of a
+  section $f$ by $z_0$ has value
+  \[
+       f(xz_0)=f(z_0x)=\delta(z_0)^{1/2}(-f(x))=-f(x).
+  \]
+  Use faithfulness and Lemma~\ref{lem:arp_sign}. The ordinary
+  condition is automatic.
+\end{proof}
+
+\begin{proposition}[Smooth induction with the distinguished linear factor]
+  \label{prop:arp_sections}
+  \lean{BMSZ.Theory.TypeAPacket.Witt.Smooth, BMSZ.Theory.TypeAPacket.Witt.Smooth.levi_onto, BMSZ.Theory.TypeAPacket.Witt.Smooth.genuine, BMSZ.Theory.TypeAPacket.Witt.Smooth.normalized, BMSZ.Theory.TypeAPacket.Witt.Smooth.matched, BMSZ.Theory.TypeAPacket.Witt.Smooth.form}
+  \leanok
+  \uses{prop:arp_levi,lem:arp_induced_sign,lem:gu_gl,thm:induced_unitarity}
+  Fix the preceding parabolic with surjective ordinary projection,
+  and let $X$ have the standard normalized model induced from the
+  trivial character for the blocks of $b$. Use the given compact
+  decomposition and its Jacobian law. For each residual action
+  $Y_v$ use a faithful smooth section model $Z_v$ with this Levi
+  coordinate and dense evaluation at the identity. Genuineness
+  passes from $Y_v$ to $Z_v$. The normalized model passes to
+  isomorphic smooth actions. If $Y_v$ is unitarizable and $Z_v$
+  is irreducible, then $Z_v$ is unitarizable.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The first two assertions follow from
+  Lemma~\ref{lem:arp_induced_sign} and precomposition of the
+  compact realization. The linear factor is unitarizable by
+  Lemma~\ref{lem:gu_gl}. Dense evaluation gives the normalized
+  model in Theorem~\ref{thm:induced_unitarity}.
+\end{proof}
+
+
+\section{From induced actions to the two unitary rows}
+
+\begin{lemma}[Landing in a unique class]
+  \label{lem:arp_lands}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Series, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.genuine, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.special, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.relates, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.exists_match, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.unique, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.normalized}
+  \leanok
+  \uses{lem:arp_place,prop:arp_sections,lem:arp_point,prop:arp_atlas}
+  Take $v$ in the residual packet (2.2), and let $Z_v$ be
+  as in Proposition~\ref{prop:arp_sections}. Assume $Z_v$ is
+  irreducible Casselman--Wallach with the required central
+  character and complex associated variety bound. Use the ambient
+  representative and differentiation hypotheses of
+  Proposition~\ref{prop:arp_atlas}. Then there is a unique
+  full packet label $u$ for which $P_u\simeq Z_v$. This
+  representative inherits the normalized model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The residual action is genuine, hence so is $Z_v$.
+  Lemma~\ref{lem:arp_point} gives the annihilation required
+  in (2.2). Apply Proposition~\ref{prop:arp_atlas} to $Z_v$.
+  Two such labels would give isomorphic representatives by
+  composition through $Z_v$, so separation gives uniqueness.
+  Pull back the model along the chosen smooth isomorphism.
+\end{proof}
+
+\begin{theorem}[Counting, Theorem 2.16, on smooth classes]
+  \label{thm:arp_reduction}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.reduction, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.lands, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.Support, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.barbasch, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.mixed, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.classify}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.mixed_not_good, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.Geometric, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.geometric, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.Geometric.classification, BMSZ.Theory.TypeAPacket.UnitaryFamily.Series.Geometric.registered}
+  \leanok
+  \uses{lem:arp_lands,lem:arp_place,thm:ap_reduction,prop:arp_scope,def:gu_mixed}
+  Use the counting inputs for the full and residual groups and
+  the good-parity top-cell theorem for the latter. Assume the
+  top-dimensional wavefront support is invariant under smooth
+  isomorphism and nonempty on $Z_v$. Assume Barbasch's incidence
+  on $Z_v$ for every top orbit and the given residual wavefront.
+  Under the hypotheses of Lemma~\ref{lem:arp_lands}, the relation
+  $P_u\simeq Z_v$ is the graph of a bijection between the two
+  packets (2.2). If $b\ne\varnothing$ it gives the registered
+  mixed model in the enlarged scope.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the actual packet types in both models of
+  Lemma~\ref{lem:arp_place}. Lemma~\ref{lem:arp_lands} proves
+  unique landing. Transport nonemptiness and incidence to $P_u$.
+  These are exactly the hypotheses of
+  Theorem~\ref{thm:ap_reduction}. Since the two counting models
+  already use the smooth packet labels, the two comparisons in
+  Definition~\ref{def:gu_mixed} are identities. If $b$ is
+  nonempty, any of its rows witnesses failure of good parity in
+  the full parameter. Thus only the residual top-cell assertion
+  enters Proposition~\ref{prop:arp_scope}.
+\end{proof}
+
+\begin{theorem}[The two unitary rows of Table 2.1]
+  \label{thm:arp_unitary_table}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.AllSeries, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.AllSeries.models, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.AllSeries.input, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.AllSeries.table}
+  \lean{BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.AllSeries.nativeInput, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.AllSeries.nativeTable, BMSZ.Theory.TypeAPacket.UnitaryFamily.Place.AllSeries.count_and_form}
+  \leanok
+  \uses{lem:arp_place,thm:arp_reduction,thm:fair-good,thm:main_table21}
+  Assume the good-parity realization and weakly fair input, the
+  full-group counting problem and its evaluation at the ordinary
+  point. For a split with $b\ne\varnothing$ require the smooth
+  data of Theorem~\ref{thm:arp_reduction} only when
+  \[
+       |b|+\sum_{i\geq 1} g_{2i}\ \leq\ \min(p,q).
+  \]
+  These inputs give the unitary row of Table 2.1 in the scope of
+  Proposition~\ref{prop:arp_scope}. One may start with the old
+  full counting problem, or use only the point, the filtration,
+  family and Cartan data, and the full top-cell theorem when
+  parity is good. The number of classes in (2.2) is the unitary
+  count and each representative admits a continuous invariant
+  positive definite Hermitian form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the first case use the bijection in
+  Proposition~\ref{prop:arp_unitary}. In the second apply
+  Lemma~\ref{lem:arp_place} and take the identity. The displayed
+  inequality implies the signature condition (2.7). For each
+  required mixed case Theorem~\ref{thm:arp_reduction} supplies
+  the registered model. Apply Theorem~\ref{thm:main_table21}
+  and transport the count and forms along the unchanged actions.
+\end{proof}

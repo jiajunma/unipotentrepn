@@ -1,0 +1,126 @@
+\chapter{Conjugacy invariants of orthogonal Cartans}
+\label{chap:matrix_distinct}
+
+Retain the notation of Proposition~\ref{prop:matrix_space}.
+The conjugation on weight lines is denoted by $c$ and the partner
+involution by $a$. The following argument compares two possibly
+different weight bases, allowing an arbitrary complex linear
+isometry which commutes with the real structures.
+
+\begin{lemma}[An intertwiner matches the weight lines]
+  \label{lem:matrix_intertwiner}
+  \lean{BMSZ.Counting.RealMatrix.Change.separates, BMSZ.Counting.RealMatrix.Change.across, BMSZ.Counting.RealMatrix.Change.letter_scale, BMSZ.Counting.RealMatrix.Change.same_value, BMSZ.Counting.RealMatrix.Change.unique_value, BMSZ.Counting.RealMatrix.Change.index_inj, BMSZ.Counting.RealMatrix.Change.lineMap, BMSZ.Counting.RealMatrix.Change.match_lines}
+  \leanok
+  Let two diagonal families separate the coordinate lines in their
+  respective spaces. A linear equivalence transporting one family
+  onto the other induces a bijection of the lines.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For an intertwining pair of diagonals $z,w$, a nonzero
+  $k$-coordinate of the image of the $i$-th basis vector forces
+  $z_i=w_k$. Separation by the target diagonals gives at most one
+  such coordinate. Invertibility gives at least one.
+  Separation in the source gives injectivity of the induced map
+  on indices, and equality of dimensions gives surjectivity.
+\end{proof}
+
+\begin{proposition}[The numbers of split and compact lines]
+  \label{prop:matrix_intertwiner_counts}
+  \lean{BMSZ.Counting.RealMatrix.Change.J_letter, BMSZ.Counting.RealMatrix.Change.map_real, BMSZ.Counting.RealMatrix.Change.map_partner, BMSZ.Counting.RealMatrix.Change.count_eq, BMSZ.Counting.RealMatrix.Change.conjugate, BMSZ.Counting.RealMatrix.Change.invariants}
+  \lean{BMSZ.Counting.RealMatrix.Change.separate, BMSZ.Counting.RealMatrix.Change.separate_odd, BMSZ.Counting.RealMatrix.Change.split_count, BMSZ.Counting.RealMatrix.Change.compact_count, BMSZ.Counting.RealMatrix.Change.split_count_odd, BMSZ.Counting.RealMatrix.Change.compact_count_odd, BMSZ.Counting.RealMatrix.Change.odd_card}
+  \leanok
+  \uses{lem:matrix_intertwiner,lem:real_odd_line,prop:matrix_space}
+  A real isometry conjugating two such tori preserves the number
+  of lines fixed by $c$ and the number fixed by $ac$. For a standard
+  Cartan with $T$ complex pairs, $a_0$ split axes and $r,s$ compact
+  planes the two counts are
+  \[
+      2a_0+\ell,\qquad 2(r+s)+\ell ,
+  \]
+  where $\ell=0$ in even dimension and $\ell=1$ in odd dimension.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Commutation with $J$ implies that the bijection of lines
+  intertwines $c$. The unique line pairing nontrivially with
+  each given line for $B$ is its partner. Thus the same bijection
+  intertwines $a$. On the standard paired space $c$ fixes exactly
+  the split lines and $ac$ fixes exactly the compact lines. In odd
+  dimension both permutations fix the additional line.
+\end{proof}
+
+\begin{corollary}[Distinct standard Cartans]
+  \label{cor:matrix_distinct}
+  \lean{BMSZ.Counting.RealMatrix.Change.OddCartan.distinct, BMSZ.Counting.RealMatrix.Change.EvenCartan.signature, BMSZ.Counting.RealMatrix.Change.EvenCartan.distinct}
+  \leanok
+  \uses{prop:matrix_intertwiner_counts,lem:matrix_signature}
+  At fixed signature $(p,q)$, two standard Cartans of type B or
+  type D are conjugate under the real isometry group exactly when
+  their shape parameters agree.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The two counts recover $a_0$ and $r+s$. Subtracting the
+  contributions of these lines and the possible unpaired line
+  leaves $4T$ lines. The two signature equations recover $r$ and
+  $s$ separately. For equal parameters the identity suffices.
+\end{proof}
+
+\section{Reindexing a paired weight basis}
+
+\begin{lemma}[The diagonal family and a change of coordinates]
+  \label{lem:matrix_spectrum}
+  \lean{BMSZ.Counting.RealMatrix.Change.spectrum, BMSZ.Counting.RealMatrix.Change.spectrum_even, BMSZ.Counting.RealMatrix.Change.spectrum_odd, BMSZ.Counting.RealMatrix.Change.Coordinates, BMSZ.Counting.RealMatrix.Change.Coordinates.nonzero, BMSZ.Counting.RealMatrix.Change.Coordinates.linear, BMSZ.Counting.RealMatrix.Change.Coordinates.transport}
+  \lean{BMSZ.Counting.RealMatrix.Change.Coordinates.torus_action, BMSZ.Counting.RealMatrix.Change.Coordinates.J, BMSZ.Counting.RealMatrix.Change.Coordinates.B, BMSZ.Counting.RealMatrix.Change.Coordinates.isometry, BMSZ.Counting.RealMatrix.Change.Coordinates.signature}
+  \leanok
+  \uses{prop:matrix_space,lem:matrix_signature}
+  For a paired weight basis with at most one unpaired line, take
+  the family
+  \[
+    z_i z_{a i}=1,\qquad z_{c i}=\overline{z_i},\qquad
+      z_i=1\text{ if }a i=i.
+  \]
+  In the standard models this gives precisely the real diagonal
+  tori above. Let $e$ be a bijection from new indices to old indices
+  respecting $a,c$. The coordinate change $y_k=\lambda_k x_{e k}$
+  preserves the form and the real structure if
+  \[
+    b'_k\lambda_k\lambda_{a'k}=b_{e k},\qquad
+    j'_k\overline{\lambda_{c'k}}=\lambda_k j_{e k}.
+  \]
+  It then conjugates the diagonal families and preserves signature.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first identity forces each scalar to be nonzero. The two
+  identities give the required equalities for $B$ and $J$ by
+  substitution and reindexing. Pullback by $e$ carries the three
+  diagonal conditions to their counterparts in both directions.
+  The isometry of the associated Hermitian forms gives the
+  signature assertion.
+\end{proof}
+
+\begin{lemma}[Two-line and four-line blocks]
+  \label{lem:matrix_blocks}
+  \lean{BMSZ.Counting.RealMatrix.Change.least, BMSZ.Counting.RealMatrix.Change.least_partner, BMSZ.Counting.RealMatrix.Change.least_real, BMSZ.Counting.RealMatrix.Change.least_grade, BMSZ.Counting.RealMatrix.Change.complete, BMSZ.Counting.RealMatrix.Change.stable, BMSZ.Counting.RealMatrix.Change.least_nonfixed, BMSZ.Counting.RealMatrix.Change.Parts, BMSZ.Counting.RealMatrix.Change.parts}
+  \lean{BMSZ.Counting.RealMatrix.Change.Parts.index, BMSZ.Counting.RealMatrix.Change.Parts.index_partner, BMSZ.Counting.RealMatrix.Change.Parts.index_real, BMSZ.Counting.RealMatrix.Change.Parts.least_index, BMSZ.Counting.RealMatrix.Change.Parts.not_fixed, BMSZ.Counting.RealMatrix.Change.Parts.four_different, BMSZ.Counting.RealMatrix.Change.Parts.injective}
+  \leanok
+  \uses{lem:matrix_spectrum}
+  Order the lines and choose the least representative of each
+  joint orbit of $a,c$ off the fixed set of $a$. An orbit has
+  four lines when both $c$ and $ac$ move its representative.
+  Otherwise it has two lines, split when $c$ fixes the representative
+  and compact when $ac$ fixes it. The sign of a compact block is
+  $b_i j_i$. Restoring the standard blocks gives an injective index
+  map respecting the two involutions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The minimum of $i,ai,ci,aci$ is invariant under both permutations.
+  A line with $ai\ne i$ cannot be fixed by both $c$ and $ac$.
+  In a four-line block the displayed indices are pairwise distinct.
+  In a two-line block use $i,ai$. Different blocks have distinct
+  least representatives. This proves injectivity, and applying
+  $a$ and $c$ to each list gives the two equivariance identities.
+\end{proof}

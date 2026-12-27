@@ -1,0 +1,98 @@
+\chapter{Choosing the summand in the doubled family}
+\label{chap:family_summands}
+
+The equality selecting a summand in
+Corollary~\ref{cor:ten_native_selected} compares the group,
+the cycle assignment, the oscillator and the input character.
+Here the oscillator is chosen from the family itself. One
+still fixes the same intermediate matrix group at the indicated
+index. No identification between independently chosen models of
+the oscillator is needed.
+
+\begin{lemma}[The prescribed first lift]
+  \label{lem:family_choice}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.First, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.first, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.place, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.place_entry, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.character_ext, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.character_at, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.unswitched, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.picked, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.picked_bit, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.picked_before, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.slot, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.selected}
+  \leanok
+  \uses{lem:family_characters,prop:family_lines,thm:family_fixed}
+  Fix the data of Theorem~\ref{thm:family_fixed}. At the index
+  consisting of the target signature and the input bit of (3.16),
+  identify the intermediate group with the target. If the first
+  oscillator agrees with that of a row having the prescribed
+  characters, the corresponding entries agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The moment orbit of the program is the orbit of the painting.
+  Thus both entries use the same restricted cycle assignment.
+  Restricting the ambient character to the first block gives
+  either the trivial character or the full determinant, as
+  specified by the input bit. This identifies all four components.
+\end{proof}
+
+\begin{proposition}[Constructing the row before comparing cycles]
+  \label{prop:family_make}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Last, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Last.square, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Last.metaplectic, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.incoming, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.incoming_mp, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Differential, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.make, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.make_characters, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.make_selected}
+  \leanok
+  \uses{lem:family_choice,lem:family_characters}
+  Take the prescribed real form in the family and the differential
+  action on its full quotient. For the final character prescribe
+  the trivial character if the output bit vanishes, and otherwise
+  prescribe its compact restriction to be the negative-grade
+  determinant. These choices give the row of (3.16) and select
+  its entry in the family.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the first oscillator and its dual pair. The phase data give
+  the normalization on the metaplectic group. The input character
+  is the restriction determined above. It squares to one and
+  can be nontrivial only for an orthogonal source. On the output,
+  the nontrivial bit requires an orthogonal target. The square
+  of the character is one on the compact subgroup by the
+  determinant computation, hence on the whole group by the
+  character restriction lemma. Thus both character twists are
+  trivial on a metaplectic factor. The prescribed differential
+  action is compatible on the full quotient, so this is a row
+  with the required characters. Lemma~\ref{lem:family_choice}
+  identifies its entry.
+\end{proof}
+
+\begin{theorem}[A single exponent and a single pairing]
+  \label{thm:family_parameters}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.margins, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.switch_witness, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.PrincipalAt, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.fixed_rows}
+  \lean{BMSZ.Theory.Stages.predecessor, BMSZ.Theory.Summand, BMSZ.Theory.Summand.row, BMSZ.Theory.SummandPlan, BMSZ.Theory.SummandPlan.family, BMSZ.Theory.SummandPlan.register}
+  \leanok
+  \uses{prop:family_make,cor:family_register,def:ten_native_principal}
+  Let $s'$ be the source and $s$ the target, with $|s|\geq2$.
+  The exponent $\mu$ furnished by the preceding stage satisfies
+  \[
+     \nu_{s'}^+-|s|<\mu,\qquad -\kappa-1<\mu.
+  \]
+  On the empty and small stages take the scalar models, the
+  initial lines and the indicated oscillator and character choices.
+  On each larger stage take the doubled family, fixed readings and
+  scope of Proposition~\ref{prop:family_make}, with the principal
+  series data of Definition~\ref{def:ten_native_principal} for
+  one source pairing satisfying the induction bounds. With the
+  registered character stages and fixed covers this gives a
+  registered plan.
+\end{theorem}
+\begin{proof}
+  \leanok
+  When a tail is nonempty its next tail supplies the required
+  predecessor signature. For an empty tail there is no signature
+  to supply. Apply the successive-row estimates and identify the
+  doubling parameter from the signature at the prescribed index.
+  This gives both strict inequalities with the same $\mu$.
+
+  Suppose a source witness is given. Its simplicity, genuineness
+  and cycle assertions are independent of the pairing. Use the
+  witness chosen for the principal series, twist its invariant
+  form and coefficient estimate, and use the first strict inequality
+  in the lift integral. This gives a source witness for the new
+  pairing with the same two inequalities. The second inequality
+  allows the chosen principal series comparison. Apply
+  Proposition~\ref{prop:family_make} and
+  Corollary~\ref{cor:family_register}. For the small rows the
+  linearity requirement follows from the fixed covers.
+\end{proof}
