@@ -1,0 +1,45 @@
+\section{Topology of the Cartan embeddings}
+\label{sec:ft_topology}
+
+\begin{lemma}[Topology read from the defining matrix and phase]
+  \label{lem:ft_embedding}
+  \lean{BMSZ.Theory.FlagTopology.written, BMSZ.Theory.FlagTopology.continuous_of_written, BMSZ.Theory.FlagTopology.continuous_written, BMSZ.Theory.FlagTopology.matrix_criterion, BMSZ.Theory.FlagTopology.faithful_cover, BMSZ.Theory.FlagTopology.pair_embedding, BMSZ.Theory.FlagTopology.pair, BMSZ.Theory.FlagTopology.covered_embedding}
+  \leanok
+  \uses{prop:pf_lift}
+  A map to the native matrix quotient is continuous exactly
+  when it acts continuously on each vector in fixed linear
+  coordinates. The projection in the linear rows is a closed
+  embedding. On the refined metaplectic subgroup the projection
+  together with the parabolic phase is a closed embedding.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The defining matrix induces the quotient topology. Changes
+  of finite-dimensional coordinates are continuous. Restrict
+  the proper projection to the closed refined subgroup.
+  Adjoining the continuous phase retains properness since
+  the product is Hausdorff. Use injectivity in the linear
+  case and the matrix and phase criterion of
+  Proposition~\ref{prop:pf_lift} on the cover.
+\end{proof}
+
+\begin{proposition}[Topological factorization of the full flag]
+  \label{prop:ft_product}
+  \lean{BMSZ.Theory.FlagTopology.closed_kernel, BMSZ.Theory.FlagTopology.closed_torus, BMSZ.Theory.FlagTopology.continuous_remove, BMSZ.Theory.FlagTopology.product, BMSZ.Theory.FlagTopology.product_apply, BMSZ.Theory.FlagTopology.continuous_scale, BMSZ.Theory.FlagTopology.continuous_torus, BMSZ.Theory.FlagTopology.continuous_phase, BMSZ.Theory.FlagTopology.Ordinary.continuous, BMSZ.Theory.FlagTopology.Ordinary.embedding, BMSZ.Theory.FlagTopology.Ordinary.decomposition, BMSZ.Theory.FlagTopology.Cover.continuous, BMSZ.Theory.FlagTopology.Cover.embedding, BMSZ.Theory.FlagTopology.Cover.decomposition}
+  \leanok
+  \uses{lem:ft_embedding,lem:pf_retraction,prop:oc_flag,prop:gc_native}
+  The Cartans are closed in the actual groups. Multiplication
+  induces a homeomorphism from the product of the Cartan and
+  the kernel of the retraction onto $P_0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The diagonal entries and their inverses are continuous.
+  On the cover the second coordinate is the prescribed
+  continuous phase. Lemma~\ref{lem:ft_embedding} gives
+  continuity of the embeddings. They have continuous left
+  inverses in $P_0$, so they have closed image there and
+  in the ambient group. The factorization of
+  Lemma~\ref{lem:pf_retraction} has continuous inverse
+  $g\mapsto(p(g),\iota(p(g))^{-1}g)$.
+\end{proof}

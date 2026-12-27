@@ -1,0 +1,105 @@
+\chapter{Restricting the regular computation and specializing to a wall}
+\label{chap:canonical_wall}
+
+The recursion used in this chapter is a certificate for the target
+table. In particular the data below do not include a second recursion
+for the comparison. The existence of the certificate and the geometric
+interpretation of the regular basis are separate inputs.
+
+\begin{lemma}[Restriction of a recursion]
+  \label{lem:kw_restrict}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Closed, BMSZ.Counting.CrossAction.Canonical.restrict, BMSZ.Counting.CrossAction.Canonical.restrict_seed, BMSZ.Counting.CrossAction.Canonical.restrict_off, BMSZ.Counting.CrossAction.Canonical.Closed.pull, BMSZ.Counting.CrossAction.Canonical.Closed.restrict_reached, BMSZ.Counting.CrossAction.Canonical.Closed.restrict_column, BMSZ.Counting.CrossAction.Canonical.Closed.restrict_clear, BMSZ.Counting.CrossAction.Canonical.Closed.restrict_recursion, BMSZ.Counting.CrossAction.Canonical.Closed.rigidity, BMSZ.Counting.CrossAction.Canonical.Simple.Near.image, BMSZ.Counting.CrossAction.Canonical.Simple.closed, BMSZ.Counting.CrossAction.Canonical.Simple.rigidity}
+  \leanok
+  \uses{thm:kr_recursion,cor:kr_product}
+  Let $m$ embed the source labels in the target labels. Suppose the
+  root types and all links in the local rules agree under $m$, and
+  the target rules are reciprocal. Suppose also that
+  $\ell'(mx)\leq\ell'(my)$ implies $\ell(x)\leq\ell(y)$.
+  If both sets of operators respect the bar involutions, a recursive
+  construction on the target implies preservation of canonical columns.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Suppose the column at $j$ contributes at $mi$ with $j$ outside the
+  image. Reciprocity puts $j$ among the neighbours at $mi$, all of which
+  lie in the image by the local comparison. Thus no such contribution
+  occurs. The columns at $mi$ are extensions by zero of the source
+  columns. Consequently restriction of functions to the image commutes
+  with every operator. A seed restricts to the corresponding seed or to
+  zero according as its label lies in the image or outside it.
+
+  Restrict the two alternatives of the recursion at $mi$. In the
+  generation alternative, induction on the expression gives the required
+  source expression. In the reduction alternative the rank implication
+  preserves the strict comparisons needed for each pivot. The smaller
+  steps have strictly smaller values of the target depth composed with
+  $m$. This gives the comparison recursion. Apply
+  Theorem~\ref{thm:kr_recursion}.
+\end{proof}
+
+\begin{proposition}[Survivors of the regular comparison]
+  \label{prop:kw_image}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Singular.regular, BMSZ.Counting.CrossAction.Canonical.Singular.regular_spec, BMSZ.Counting.CrossAction.Canonical.Singular.regular_injective, BMSZ.Counting.CrossAction.Canonical.Singular.evaluation, BMSZ.Counting.CrossAction.Canonical.Singular.join_spec, BMSZ.Counting.CrossAction.Canonical.Singular.join_range, BMSZ.Counting.CrossAction.Canonical.Singular.bijective, BMSZ.Counting.CrossAction.Canonical.stabilized, BMSZ.Counting.CrossAction.Canonical.stabilized_standard, BMSZ.Counting.CrossAction.Canonical.stabilized_regular, BMSZ.Counting.CrossAction.Canonical.lifted_join, BMSZ.Counting.CrossAction.Canonical.image, BMSZ.Counting.CrossAction.Canonical.join_bijective, BMSZ.Counting.CrossAction.Canonical.image_side, BMSZ.Counting.CrossAction.Canonical.killed_iff}
+  \leanok
+  \uses{thm:klv_transfer,prop:packet_wall,lem:kw_restrict}
+  Restrict the regular comparison for the product Weyl group along
+  the maps from the two finite weight stabilizers. Write $s,r,q$
+  for the two source evaluations and the target evaluation, and
+  $\lambda_s,\lambda_r,\lambda_q$ for their unique lifts of surviving
+  irreducible labels to regular labels. Then
+  \[
+    \lambda_q(u\star v)=m(\lambda_s u,\lambda_r v),\qquad
+    z\in\operatorname{im}(\star)
+    \ \Longleftrightarrow
+    \lambda_q z\in\operatorname{im}(m).
+  \]
+  In particular surjectivity at regular parameters implies a bijection
+  on the walls. With a two-coset frame the image is detected by the
+  identity coset of the regular lift. A matched regular irreducible is
+  killed exactly when one of its two factors is killed.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The intertwining relation restricts along the two homomorphisms.
+  On coinvariants the induced map stays injective by averaging over
+  the finite stabilizers. Evaluation of the regular product column is
+  therefore zero exactly when its pure tensor of evaluations is zero.
+  For a pair of survivors, uniqueness of the regular lift proves the
+  first formula. Conversely if $\lambda_q z=m(i,j)$, neither factor
+  can vanish. Take their surviving labels and use injectivity of
+  $\lambda_q$. The frame description is now the test for membership
+  in the regular image.
+\end{proof}
+
+\begin{theorem}[The parameter of a normalized induction in (9.4)--(9.5)]
+  \label{thm:kw_parameter}
+  \lean{BMSZ.Theory.Langlands.fromCanonical, BMSZ.Theory.Langlands.direct_comparison, BMSZ.Theory.Langlands.canonical_9_4, BMSZ.Theory.Langlands.fromRegular, BMSZ.Theory.Langlands.at_parameter, BMSZ.Theory.Langlands.canonical_9_5, BMSZ.Theory.Langlands.singular_match, BMSZ.Theory.Langlands.induced_trace, BMSZ.Theory.Langlands.induced_parameter}
+  \leanok
+  \uses{prop:langlands_94,prop:langlands_95,prop:ss_character,prop:kw_image}
+  Assume the regular comparison and the Cartan comparisons for the
+  standard modules. The joined label in row $(i,j)$ must be
+  $m(u(i),j)$, where $u$ is the smaller induction on standard labels.
+  Use the normalized trace models for the smaller and the mixed
+  inductions. If the linear input transfers to the smaller irreducible
+  $w$, then the mixed induction with residual label $y$ has the
+  character of $w\star y$. If this induction belongs to the indicated
+  finite length category closed under subobjects, it is irreducible.
+  There is a unique matching label $z$ with
+  $\lambda_q z=m(\lambda_s w,\lambda_r y)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Read the direct label from the Cartan comparison. On standards the
+  normalized induction agrees with the composite in (9.4), and evaluation
+  gives the asserted value on the wall. Surjectivity of evaluation and
+  the standard bases determine the whole linear map in (9.5). Apply it
+  to the tensor of the given input and the residual irreducible. Expanding
+  its coordinates in the target character basis leaves one term with
+  coefficient one by Proposition~\ref{prop:kw_image}. Additivity and
+  independence of irreducible characters in the finite length category
+  give a single composition factor of multiplicity one. The regular
+  lift is injective, proving uniqueness.
+\end{proof}

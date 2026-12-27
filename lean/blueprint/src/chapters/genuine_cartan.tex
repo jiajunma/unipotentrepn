@@ -1,0 +1,156 @@
+\section{The real Weyl action on the metaplectic split Cartan}
+\label{sec:gc_real}
+
+\begin{definition}[The diagonal pullback of Construction (2.6)]
+  \label{def:gc_cover}
+  \lean{BMSZ.Theory.GenuineCartan.determinant, BMSZ.Theory.GenuineCartan.orientation, BMSZ.Theory.GenuineCartan.product, BMSZ.Theory.GenuineCartan.orientation_diagonal, BMSZ.Theory.GenuineCartan.invariant, BMSZ.Theory.GenuineCartan.group, BMSZ.Theory.GenuineCartan.mem, BMSZ.Theory.GenuineCartan.torus, BMSZ.Theory.GenuineCartan.phase, BMSZ.Theory.GenuineCartan.square, BMSZ.Theory.GenuineCartan.onto, BMSZ.Theory.GenuineCartan.deck, BMSZ.Theory.GenuineCartan.ext}
+  \leanok
+  \uses{def:sv_weyl,lem:sv_tests}
+  Let $H=(\mathbb R^\times)^n$ and
+  $\eta(a)=\prod_i\operatorname{sgn}(a_i)$. Along the diagonal
+  embedding into the real general linear group, the pullback of
+  the square in (2.6) is
+  \[
+    \widetilde H=\{(a,z)\in H\times\mathbb C^\times:z^2=\eta(a)\}.
+  \]
+  Write $\pi(a,z)=a$ and $\alpha(a,z)=z$. The projection is
+  surjective, the deck element is $(1,-1)$ and
+  $\eta(p_g a)=\eta(a)$ for every signed permutation $g$.
+\end{definition}
+
+\begin{lemma}[The candidate on both sheets]
+  \label{lem:gc_pull}
+  \lean{BMSZ.Theory.GenuineCartan.change, BMSZ.Theory.GenuineCartan.coordinates, BMSZ.Theory.GenuineCartan.phase_change, BMSZ.Theory.GenuineCartan.change_one, BMSZ.Theory.GenuineCartan.change_mul, BMSZ.Theory.GenuineCartan.continuous_change, BMSZ.Theory.GenuineCartan.twist, BMSZ.Theory.GenuineCartan.genuine, BMSZ.Theory.GenuineCartan.continuous_twist, BMSZ.Theory.GenuineCartan.compare, BMSZ.Theory.GenuineCartan.carries_iff, BMSZ.Theory.GenuineCartan.conjugate_iff}
+  \leanok
+  \uses{def:gc_cover,prop:sv_orbit}
+  The maps $c_g(a,z)=(p_g a,z)$ are continuous and
+  $c_{gh}=c_h c_g$. For $\widetilde\chi=\alpha(\chi\circ\pi)$,
+  one has
+  $\widetilde\psi=\widetilde\chi\circ c_g$ if and only if
+  $\psi=\chi\circ p_g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The square equation is preserved. The scalar $z$ is invertible
+  and cancels, and $\pi$ is onto. To identify these maps with
+  actual conjugations one must still determine the action on $z$.
+\end{proof}
+
+\begin{lemma}[The compact phase determines the lift]
+  \label{lem:gc_phase}
+  \lean{BMSZ.Theory.GenuineCartan.decompose, BMSZ.Theory.GenuineCartan.CompactLine, BMSZ.Theory.GenuineCartan.Over, BMSZ.Theory.GenuineCartan.on_signs, BMSZ.Theory.GenuineCartan.on_squares, BMSZ.Theory.GenuineCartan.actual}
+  \leanok
+  \uses{lem:gc_pull,thm:fh_phase}
+  Embed $\widetilde H$ in the ambient cover. Suppose that the
+  inverse image of the signs lies in $K$ and $\alpha$ agrees there
+  with a character of $K$. A compact normalizer inducing $p_g$
+  on $H$ acts by $c_g$ on $\widetilde H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $t$ over $a$ take any lift $v$ of
+  $(\sqrt{|a_i|})_i$. Then $u=tv^{-2}$ projects to the signs.
+  The character of $K$ is invariant under conjugation, hence
+  the phase of $u$ is fixed. On $v^2$ the phase equals
+  $\eta(\pi v)$, also invariant. Multiply the two equalities.
+  This works without choosing a continuous square root on $H$.
+\end{proof}
+\begin{proposition}[The compact normalizer in symplectic coordinates]
+  \label{prop:gc_compact}
+  \lean{BMSZ.Theory.GenuineCartan.Plane, BMSZ.Theory.GenuineCartan.scale, BMSZ.Theory.GenuineCartan.scale_mul, BMSZ.Theory.GenuineCartan.scale_one, BMSZ.Theory.GenuineCartan.linear, BMSZ.Theory.GenuineCartan.scale_form, BMSZ.Theory.GenuineCartan.axis, BMSZ.Theory.GenuineCartan.compact_sign, BMSZ.Theory.GenuineCartan.injective_axis, BMSZ.Theory.GenuineCartan.turn, BMSZ.Theory.GenuineCartan.back, BMSZ.Theory.GenuineCartan.rotate, BMSZ.Theory.GenuineCartan.turn_form, BMSZ.Theory.GenuineCartan.compact, BMSZ.Theory.GenuineCartan.intertwine, BMSZ.Theory.GenuineCartan.rotates, BMSZ.Theory.GenuineCartan.Presentation, BMSZ.Theory.GenuineCartan.Presentation.action, BMSZ.Theory.GenuineCartan.Presentation.realizes, BMSZ.Theory.GenuineCartan.CarriesAxis, BMSZ.Theory.GenuineCartan.pick, BMSZ.Theory.GenuineCartan.read, BMSZ.Theory.GenuineCartan.signed, BMSZ.Theory.GenuineCartan.auto, BMSZ.Theory.GenuineCartan.Presentation.normalizer, BMSZ.Theory.GenuineCartan.Presentation.Conjugate, BMSZ.Theory.GenuineCartan.Presentation.comparison}
+  \leanok
+  \uses{lem:gc_phase}
+  Suppose the defining projection is onto the real symplectic
+  group, $K$ contains the lifts of its compact subgroup and
+  $\widetilde H$ is the whole inverse image of
+  $a\mapsto\operatorname{diag}(a,a^{-1})$. Under the compact
+  character condition the automorphisms induced by the compact
+  normalizer are precisely the $c_g$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Permute the symplectic planes and on each inverted coordinate
+  turn $(x_i,y_i)$ into $(y_i,-x_i)$. These real maps preserve
+  the alternating form and commute with the Cartan operator.
+  Lift them and apply Lemma~\ref{lem:gc_phase}. Conversely a
+  normalizer induces a map $q$ on the diagonal coordinates. For
+  each $i$, a nonzero entry in row $i$ of the defining matrix
+  gives $q(a)_i=a_j$ or $a_j^{-1}$ for every $a$. If some $j$
+  is unused, changing just its sign contradicts injectivity of
+  $q$. Thus the indices constitute a permutation.
+\end{proof}
+
+\begin{lemma}[Passage to the full real normalizer]
+  \label{lem:gc_full}
+  \lean{BMSZ.Theory.GenuineCartan.first, BMSZ.Theory.GenuineCartan.second, BMSZ.Theory.GenuineCartan.two, BMSZ.Theory.GenuineCartan.test, BMSZ.Theory.GenuineCartan.scale_first, BMSZ.Theory.GenuineCartan.scale_second, BMSZ.Theory.GenuineCartan.eigen_first, BMSZ.Theory.GenuineCartan.eigen_second, BMSZ.Theory.GenuineCartan.determined, BMSZ.Theory.GenuineCartan.first_axis, BMSZ.Theory.GenuineCartan.second_axis, BMSZ.Theory.GenuineCartan.cross, BMSZ.Theory.GenuineCartan.real_entry, BMSZ.Theory.GenuineCartan.centralizer, BMSZ.Theory.GenuineCartan.Presentation.full, BMSZ.Theory.GenuineCartan.Presentation.RealConjugate, BMSZ.Theory.GenuineCartan.Presentation.compact_iff}
+  \leanok
+  \uses{prop:gc_compact}
+  Conjugation by the full real normalizer has exactly the same
+  image on $\widetilde H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the defining group scale a single coordinate by $2$ and its
+  partner by $1/2$. These two eigenlines are preserved separately
+  by every matrix centralizing $H$. Their eigenvectors form a
+  basis. Reality forces real entries and the alternating pairing
+  makes the two scalars reciprocal. Thus the centralizer equals
+  $H$. The row argument of the proposition applies to every real
+  normalizer. Removing a compact representative of its signed
+  permutation leaves an element projecting to this centralizer.
+  It belongs to the abelian group $\widetilde H$ and acts trivially.
+\end{proof}
+
+\begin{proposition}[The Cartan inside the given covering group]
+  \label{prop:gc_native}
+  \lean{BMSZ.Theory.GenuineCartan.Data, BMSZ.Theory.GenuineCartan.Data.unique, BMSZ.Theory.GenuineCartan.Data.exists_lift, BMSZ.Theory.GenuineCartan.Data.lift, BMSZ.Theory.GenuineCartan.Data.matrix_lift, BMSZ.Theory.GenuineCartan.Data.root_lift, BMSZ.Theory.GenuineCartan.Data.presentation, BMSZ.Theory.GenuineCartan.block, BMSZ.Theory.GenuineCartan.block_val, BMSZ.Theory.GenuineCartan.block_axis, BMSZ.Theory.GenuineCartan.block_apply, BMSZ.Theory.GenuineCartan.block_det, BMSZ.Theory.GenuineCartan.block_thin, BMSZ.Theory.GenuineCartan.upper, BMSZ.Theory.GenuineCartan.sorted, BMSZ.Theory.GenuineCartan.write, BMSZ.Theory.GenuineCartan.write_apply, BMSZ.Theory.GenuineCartan.maximal, BMSZ.Theory.GenuineCartan.Basis, BMSZ.Theory.GenuineCartan.Basis.coordinate, BMSZ.Theory.GenuineCartan.Basis.restricts, BMSZ.Theory.GenuineCartan.Basis.classified, BMSZ.Theory.GenuineCartan.Basis.native, BMSZ.Theory.GenuineCartan.native, BMSZ.Theory.GenuineCartan.model, BMSZ.Theory.GenuineCartan.comparison, BMSZ.Theory.GenuineCartan.image}
+  \leanok
+  \uses{prop:fh_deck,thm:fh_phase,prop:gc_compact}
+  With the positive frame and the lift in Theorem~\ref{thm:fh_phase},
+  the given metaplectic group satisfies the hypotheses of
+  Proposition~\ref{prop:gc_compact}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the same isometry as in the classification of the positive
+  frame. In these coordinates the diagonal torus preserves the
+  flag and acts on its maximal isotropic space by the reordered
+  diagonal matrix. The determinant sign is $\eta(a)$, independent
+  of ordering. Given $(a,z)$, take any preimage of the diagonal
+  element. Its parabolic phase is $z$ or $-z$. In the latter
+  case multiply by the deck element. Two choices with the same
+  phase differ by an element of the compact kernel with trivial
+  compact character, hence coincide by Proposition~\ref{prop:fh_deck}.
+  Uniqueness proves multiplicativity. Every preimage is obtained
+  by taking its own phase, and on the compact signs this is the
+  prescribed compact character.
+\end{proof}
+\begin{theorem}[The genuine separation statement]
+  \label{thm:gc_separation}
+  \lean{BMSZ.Theory.GenuineCartan.refined, BMSZ.Theory.GenuineCartan.inclusion_refined, BMSZ.Theory.GenuineCartan.refined_factors, BMSZ.Theory.GenuineCartan.inducing, BMSZ.Theory.GenuineCartan.permutation, BMSZ.Theory.GenuineCartan.inducing_eq, BMSZ.Theory.GenuineCartan.conjugate, BMSZ.Theory.GenuineCartan.orbit_iff, BMSZ.Theory.GenuineCartan.basis, BMSZ.Theory.GenuineCartan.Separates, BMSZ.Theory.GenuineCartan.separation_iff, BMSZ.Theory.GenuineCartan.vogan, BMSZ.Theory.GenuineCartan.registered, BMSZ.Theory.GenuineCartan.painting}
+  \leanok
+  \uses{lem:gc_full,prop:gc_native,lem:vv_inflate,prop:vv_label}
+  For the metaplectic stages, the separation condition of
+  Definition~\ref{def:sv_models} on the geometric triples is
+  equivalent to the following statement. If one irreducible
+  representation occurs as a subquotient of both full principal
+  series and contains their common matching fine type, the two
+  genuine inducing characters on $\widetilde H$ are conjugate
+  under the real normalizer. The real orbit of each genuine
+  character determines the painting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The diagonal blocks are upper triangular, so the embedding
+  of Proposition~\ref{prop:gc_native} factors through the
+  refined flag. Restriction of its character at painting $a$
+  gives $z\,\chi_{x_a}(p_{\sigma_a}t)$ on $(t,z)$, where
+  $\sigma_a$ undoes the ordering of the slots. The two ordering
+  permutations can be absorbed independently in the real Weyl
+  orbit. Apply Lemmas~\ref{lem:gc_full} and~\ref{lem:gc_pull}
+  and recover the painting by Proposition~\ref{prop:sv_orbit}
+  and Proposition~\ref{prop:sr_inj}. The equivalence identifies
+  the exact classical separation input still needed for these
+  representations. It supplies the labels used in
+  Theorem~\ref{thm:vv_pure} whenever that input is available.
+\end{proof}

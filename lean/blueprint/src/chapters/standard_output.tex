@@ -1,0 +1,73 @@
+\chapter{The full group on the single branch}
+\label{chap:standard_output}
+
+We work with the ordinary full group realization of the mixed
+induction. The argument recovers the coordinates of the output
+packet after the simplicity and counting arguments.
+
+\begin{lemma}[Recognition by a span]
+  \label{lem:sf_span}
+  \lean{BMSZ.Theory.CharacterSpace.Block.trace_index, BMSZ.Theory.CharacterSpace.Block.Within, BMSZ.Theory.CharacterSpace.Block.Within.entry, BMSZ.Theory.CharacterSpace.Block.Within.index, BMSZ.Theory.CharacterSpace.Block.Within.identifies, BMSZ.Theory.CharacterSpace.Block.Within.coordinates, BMSZ.Theory.CharacterSpace.Block.Within.index_iff}
+  \leanok
+  \uses{lem:ss_positive}
+  An actual simple object with character in the span of an irreducible
+  block has exactly one matching index. Its coordinates are the unit
+  vector there. For a packet of inequivalent representatives this
+  construction gives an embedding.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The linear functional counting constituents outside the block
+  vanishes on the span. It takes value one on every simple character
+  outside the block. The character therefore coincides with one of
+  the listed characters. Independence identifies the actions and
+  gives the coordinate assertion. If two representatives get the
+  same index, composing the two intertwiners identifies them.
+\end{proof}
+
+\begin{proposition}[Actual normalized induction]
+  \label{prop:sf_simple}
+  \lean{BMSZ.Theory.Langlands.sourceRow, BMSZ.Theory.Langlands.sourceRow_apply, BMSZ.Theory.Langlands.OrdinaryStandards, BMSZ.Theory.Langlands.OrdinaryStandards.mixed, BMSZ.Theory.Langlands.OrdinaryStandards.coordinates, BMSZ.Theory.Langlands.OrdinaryStandards.Family, BMSZ.Theory.Langlands.OrdinaryStandards.Family.label, BMSZ.Theory.Langlands.OrdinaryStandards.Family.trace, BMSZ.Theory.Langlands.OrdinaryStandards.Family.identifies, BMSZ.Theory.Langlands.OrdinaryStandards.Family.irreducible, BMSZ.Theory.Langlands.OrdinaryStandards.Family.separated}
+  \leanok
+  \uses{lem:sf_span,prop:ss_character,thm:kw_parameter}
+  Assume the smaller induction comparison, the two standard module
+  presentations, and membership of the residual characters in their
+  block span. For actual normalized inductions in the registered
+  finite length category closed under subobjects, the outputs are
+  irreducible, with label $w(x)\star r(y)$. Two outputs are isomorphic
+  exactly when the two pairs of inputs coincide.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the basis of the linear factor the source coefficient at $(i,j)$
+  is the product of its two evaluated coordinates. Apply the ordinary
+  transfer formula to the actual Levi actions. Substituting the smaller
+  comparison leaves one target basis vector. Additivity and independence
+  give simplicity and an intertwiner with that target. The two
+  constituent maps and the join are injective. Compose the intertwiners
+  to get the assertion for the actual actions.
+\end{proof}
+
+\begin{theorem}[Read the image after the geometric cut]
+  \label{thm:sf_output}
+  \lean{BMSZ.Theory.Langlands.OrdinaryStandards.Family.belongs, BMSZ.Theory.Langlands.OrdinaryStandards.Family.output, BMSZ.Theory.Langlands.OrdinaryStandards.Family.bijective, BMSZ.Theory.Langlands.OrdinaryStandards.Family.whole, BMSZ.Theory.Langlands.OrdinaryStandards.Realized, BMSZ.Theory.Langlands.OrdinaryStandards.Realized.sections, BMSZ.Theory.Langlands.OrdinaryStandards.Realized.direct, BMSZ.Theory.Langlands.OrdinaryStandards.Realized.models, BMSZ.Theory.Langlands.OrdinaryStandards.Family.realized, BMSZ.Theory.Langlands.OrdinaryStandards.Family.models, BMSZ.Theory.Langlands.OrdinaryStandards.Family.read, BMSZ.Theory.Langlands.OrdinaryStandards.Family.graph, BMSZ.Theory.Langlands.OrdinaryStandards.Family.lift, BMSZ.Theory.Langlands.OrdinaryStandards.Family.image}
+  \leanok
+  \uses{prop:sf_simple,prop:kw_image,thm:ss_classes}
+  Assume the geometric bound for the outputs, a fitting parabolic,
+  and the two connected packet counts. The map onto the target packet
+  is bijective. Its image in the ambient block consists exactly of
+  the joined labels in Proposition~\ref{prop:sf_simple}. The unique
+  regular lift is the regular join of the lifts of the factors.
+  With one twist this supplies the direct case of the section comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the primitive ideal cutoff to each output, now known to be
+  simple. Separation gives an injection. The linear painting count,
+  the residual multiplicity and the branching formula give equality
+  of the finite cardinalities. Thus every target character is obtained,
+  so its membership in the block span follows. Lemma~\ref{lem:sf_span}
+  recovers the unique embedding. Apply Proposition~\ref{prop:kw_image}
+  to compute the lift and transport the actual induction along the
+  original chart intertwiners.
+\end{proof}

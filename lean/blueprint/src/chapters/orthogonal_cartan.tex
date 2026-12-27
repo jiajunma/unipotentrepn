@@ -1,0 +1,161 @@
+\section{The split Cartan of the special orthogonal bad factor}
+\label{sec:oc_split}
+
+\begin{lemma}[Ordinary and translated component characters]
+  \label{lem:oc_translation}
+  \lean{BMSZ.Theory.OrthogonalCartan.reduced, BMSZ.Theory.OrthogonalCartan.slots, BMSZ.Theory.OrthogonalCartan.weight_eq, BMSZ.Theory.OrthogonalCartan.negative, BMSZ.Theory.OrthogonalCartan.translates, BMSZ.Theory.OrthogonalCartan.value, BMSZ.Theory.OrthogonalCartan.signUnit, BMSZ.Theory.OrthogonalCartan.signUnit_eq, BMSZ.Theory.OrthogonalCartan.term}
+  \leanok
+  \uses{prop:odd_translation,def:sv_weyl}
+  Write $m=2q+e$ with $q\in\mathbb Z$ and $e\in\{0,1\}$.
+  For $t\in\mathbb R^\times$ the individual factor of the principal
+  character has the two expressions
+  \[
+    \operatorname{sgn}(t)^\delta |t|^{m/2}
+    =\operatorname{sgn}(t)^{\delta+q}\, t^q\, |t|^{e/2}.
+  \]
+  Inversion preserves $\delta$. After removing the algebraic
+  character $t^q$ it toggles the component bit precisely when
+  $e=1$. Thus passing to the two base weights intertwines signed
+  permutations with the split coordinate rule of Counting (4.5).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $t=\operatorname{sgn}(t)|t|$ and evaluate both component
+  characters at $1$ and $-1$. For $-m$ the Euclidean quotient
+  is $-q-e$ and the remainder is $e$. The difference of the
+  two quotients is congruent to $e$ modulo $2$. Apply this
+  calculation at each inverted coordinate.
+\end{proof}
+
+\begin{lemma}[The real diagonal subgroup]
+  \label{lem:oc_witt}
+  \lean{BMSZ.Theory.OrthogonalCartan.Space, BMSZ.Theory.OrthogonalCartan.Witt, BMSZ.Theory.OrthogonalCartan.witt, BMSZ.Theory.OrthogonalCartan.witt_inl, BMSZ.Theory.OrthogonalCartan.witt_star, BMSZ.Theory.OrthogonalCartan.pair, BMSZ.Theory.OrthogonalCartan.witt_form, BMSZ.Theory.OrthogonalCartan.pair_scale, BMSZ.Theory.OrthogonalCartan.diagonal, BMSZ.Theory.OrthogonalCartan.diagonal_witt, BMSZ.Theory.OrthogonalCartan.real, BMSZ.Theory.OrthogonalCartan.axis, BMSZ.Theory.OrthogonalCartan.axis_injective, BMSZ.Theory.OrthogonalCartan.paired, BMSZ.Theory.OrthogonalCartan.paired_scale, BMSZ.Theory.OrthogonalCartan.weight, BMSZ.Theory.OrthogonalCartan.weight_single, BMSZ.Theory.OrthogonalCartan.centralizes, BMSZ.Theory.OrthogonalCartan.axis_det}
+  \leanok
+  \uses{lem:gc_full}
+  In signature $(n,n+r)$ take coordinates
+  \[
+    ((x,y),u)\longmapsto (x+y,(x-y,u))
+  \]
+  with $x,y\in\mathbb C^n$ and $u\in\mathbb C^r$.
+  The maps $(x,y,u)\mapsto (ax,a^{-1}y,u)$ give an embedding
+  of $H=(\mathbb R^\times)^n$ into $\mathrm{SO}(n,n+r)$.
+  The centralizer of this action among isometries of the
+  first $2n$ coordinates has determinant $1$ there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The new coordinates commute with conjugation and the form
+  becomes
+  \[
+    2(x\cdot y'+y\cdot x')-u\cdot u'.
+  \]
+  The diagonal maps preserve it and act faithfully. The
+  eigenline argument of Lemma~\ref{lem:gc_full} applies on
+  the paired coordinates. A commuting isometry scales each
+  pair of lines by reciprocal factors, since their pairing
+  is nonzero. Multiply the determinants of the two diagonal
+  blocks. The diagonal embedding has the identity on the
+  remaining coordinates.
+\end{proof}
+
+\begin{lemma}[Compact representatives]
+  \label{lem:oc_reps}
+  \lean{BMSZ.Theory.OrthogonalCartan.permute, BMSZ.Theory.OrthogonalCartan.permute_dot, BMSZ.Theory.OrthogonalCartan.permute_det, BMSZ.Theory.OrthogonalCartan.signs, BMSZ.Theory.OrthogonalCartan.signs_dot, BMSZ.Theory.OrthogonalCartan.signs_star, BMSZ.Theory.OrthogonalCartan.signs_det, BMSZ.Theory.OrthogonalCartan.tail, BMSZ.Theory.OrthogonalCartan.negativePart, BMSZ.Theory.OrthogonalCartan.split_negative, BMSZ.Theory.OrthogonalCartan.negative_dot, BMSZ.Theory.OrthogonalCartan.negative_star, BMSZ.Theory.OrthogonalCartan.compact, BMSZ.Theory.OrthogonalCartan.negative_det, BMSZ.Theory.OrthogonalCartan.compact_det, BMSZ.Theory.OrthogonalCartan.determinant_one, BMSZ.Theory.OrthogonalCartan.swap, BMSZ.Theory.OrthogonalCartan.swap_add, BMSZ.Theory.OrthogonalCartan.swap_sub, BMSZ.Theory.OrthogonalCartan.compact_witt, BMSZ.Theory.OrthogonalCartan.swap_scale, BMSZ.Theory.OrthogonalCartan.representative, BMSZ.Theory.OrthogonalCartan.action}
+  \leanok
+  \uses{lem:oc_witt}
+  Put $\eta(g)=\prod_i\epsilon_i$ for a signed permutation
+  $g=(\pi,\epsilon)$. There is a compact real orthogonal representative
+  of the pullback $p_g$ with determinant $\eta(g)^{1+r}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Permute the paired coordinates simultaneously and exchange
+  the two isotropic lines at each inverted coordinate. In the
+  original orthogonal coordinates this applies the permutation
+  to both blocks, with the extra signs on the negative block.
+  Multiply $u$ by $\eta(g)$. This commutes with the Cartan
+  operator. The determinant signs from the two permutations
+  cancel, and exchanging the lines inverts the diagonal entry.
+\end{proof}
+\begin{proposition}[Image of the full real normalizer]
+  \label{prop:oc_real}
+  \lean{BMSZ.Theory.OrthogonalCartan.CarriesAxis, BMSZ.Theory.OrthogonalCartan.inWitt, BMSZ.Theory.OrthogonalCartan.on_coordinates, BMSZ.Theory.OrthogonalCartan.vanishes, BMSZ.Theory.OrthogonalCartan.active, BMSZ.Theory.OrthogonalCartan.active_map, BMSZ.Theory.OrthogonalCartan.active_carries, BMSZ.Theory.OrthogonalCartan.signed, BMSZ.Theory.OrthogonalCartan.active_pair, BMSZ.Theory.OrthogonalCartan.det_zero, BMSZ.Theory.OrthogonalCartan.parity, BMSZ.Theory.OrthogonalCartan.spare, BMSZ.Theory.OrthogonalCartan.spare_cases, BMSZ.Theory.OrthogonalCartan.criterion, BMSZ.Theory.OrthogonalCartan.normalizer}
+  \leanok
+  \uses{lem:oc_witt,lem:oc_reps,prop:gc_compact}
+  In rows $\mathrm B,\mathrm C,\mathrm D$ of Counting (6.19)
+  the image of the normalizer in the special orthogonal bad
+  factor is the full signed permutation group for $\mathrm B$
+  and its even sign subgroup for both $\mathrm C$ and $\mathrm D$.
+  Every such action is realized by a compact element.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A normalizer preserves the paired subspace. Indeed, the
+  diagonal element with all entries $-1$ negates this
+  subspace, and every diagonal element fixes the remaining
+  coordinates. Projection of its image onto those coordinates
+  therefore vanishes. The row argument of
+  Proposition~\ref{prop:gc_compact} now gives a signed
+  permutation. In row $\mathrm B$ we have $r=1$ and all
+  representatives in Lemma~\ref{lem:oc_reps} have determinant
+  one. In rows $\mathrm C,\mathrm D$ we have $r=0$. Removing
+  the representative of the signed permutation leaves a
+  centralizer of determinant one by Lemma~\ref{lem:oc_witt}.
+  Hence precisely the even sign representatives belong to
+  the special group.
+\end{proof}
+
+\begin{proposition}[The Cartan of the chosen flag]
+  \label{prop:oc_flag}
+  \lean{BMSZ.Theory.OrthogonalCartan.Basis, BMSZ.Theory.OrthogonalCartan.Basis.coordinate, BMSZ.Theory.OrthogonalCartan.Basis.det, BMSZ.Theory.OrthogonalCartan.Basis.restricts, BMSZ.Theory.OrthogonalCartan.Basis.classified, BMSZ.Theory.OrthogonalCartan.Basis.native, BMSZ.Theory.OrthogonalCartan.matrix, BMSZ.Theory.OrthogonalCartan.matrix_injective, BMSZ.Theory.OrthogonalCartan.matrix_det, BMSZ.Theory.OrthogonalCartan.onto, BMSZ.Theory.OrthogonalCartan.maximal, BMSZ.Theory.OrthogonalCartan.includeH, BMSZ.Theory.OrthogonalCartan.projects, BMSZ.Theory.OrthogonalCartan.injective, BMSZ.Theory.OrthogonalCartan.preimage, BMSZ.Theory.OrthogonalCartan.realizes, BMSZ.Theory.OrthogonalCartan.auto, BMSZ.Theory.OrthogonalCartan.RealConjugate, BMSZ.Theory.OrthogonalCartan.full, BMSZ.Theory.OrthogonalCartan.compact_iff, BMSZ.Theory.OrthogonalCartan.comparison, BMSZ.Theory.OrthogonalCartan.kind, BMSZ.Theory.OrthogonalCartan.linear, BMSZ.Theory.OrthogonalCartan.frame, BMSZ.Theory.OrthogonalCartan.basis, BMSZ.Theory.OrthogonalCartan.frame_ordinary}
+  \leanok
+  \uses{prop:oc_real,prop:fp_models}
+  The given orthogonal stage has a diagonal subgroup inside its
+  determinant kernel. On the isotropic space of the chosen flag
+  it acts by the diagonal entries in the given order. Conjugacy
+  of characters by the full real normalizer, conjugacy by the
+  compact normalizer and the signed orbit relation of
+  Definition~\ref{def:sv_weyl} agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the isometry chosen in classifying the frame. The
+  positive isotropic map $x\mapsto(x,(x,0))$ is the first
+  isotropic inclusion of Lemma~\ref{lem:oc_witt}. Transport
+  along the isometry preserves determinants and carries
+  compact elements to compact elements. The given projection
+  is faithful in these rows and covers the determinant kernel,
+  so every diagonal element has a unique lift. Uniqueness
+  gives a homomorphism and transports the conjugation
+  identities of Proposition~\ref{prop:oc_real}.
+\end{proof}
+
+\begin{theorem}[Separation on the ordinary split stages]
+  \label{thm:oc_separation}
+  \lean{BMSZ.Theory.OrthogonalCartan.lift, BMSZ.Theory.OrthogonalCartan.image, BMSZ.Theory.OrthogonalCartan.refined, BMSZ.Theory.OrthogonalCartan.inclusion_refined, BMSZ.Theory.OrthogonalCartan.refined_factors, BMSZ.Theory.OrthogonalCartan.inducing, BMSZ.Theory.OrthogonalCartan.permutation, BMSZ.Theory.OrthogonalCartan.inducing_eq, BMSZ.Theory.OrthogonalCartan.conjugate, BMSZ.Theory.OrthogonalCartan.orbit_iff, BMSZ.Theory.OrthogonalCartan.stageCharacter, BMSZ.Theory.OrthogonalCartan.painting, BMSZ.Theory.OrthogonalCartan.Separates, BMSZ.Theory.OrthogonalCartan.separation_iff, BMSZ.Theory.OrthogonalCartan.vogan, BMSZ.Theory.OrthogonalCartan.registered}
+  \leanok
+  \uses{prop:oc_flag,lem:vv_inflate,prop:vv_label,prop:sv_orbit,prop:sr_inj}
+  For each fixed flag in these rows the real orbit of the
+  principal character restricted to $H$ determines its
+  painting. On the geometric triples, the condition of
+  Definition~\ref{def:sv_models} is equivalent to the following
+  classical input. If one irreducible representation is a
+  subquotient of the two full principal series and contains
+  their common matching fine type, the restricted characters
+  are conjugate by the real normalizer.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The diagonal blocks are upper triangular, so the embedding
+  factors through the refined flag. After sorting the slots,
+  restriction at $a$ is $\chi_{x_a}\circ p_{\sigma_a}$ for a
+  permutation $\sigma_a$. The two reorderings can be absorbed
+  independently in the real Weyl group by
+  Proposition~\ref{prop:oc_flag}. Now apply
+  Propositions~\ref{prop:sv_orbit} and~\ref{prop:sr_inj}.
+  This converts the two formulations of separation into
+  one another and gives the labels for Theorem~\ref{thm:vv_pure}
+  under the stated classical input. The normalizer computation
+  alone makes no assertion that a shared fine type forces
+  conjugacy.
+\end{proof}

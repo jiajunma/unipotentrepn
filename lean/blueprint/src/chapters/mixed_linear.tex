@@ -1,0 +1,257 @@
+\chapter{The linear blocks in normalized induction}
+\label{chap:mixed_linear}
+
+We verify the linear input to Chapter~\ref{chap:mixed_sections} in
+the coordinates of \emph{Counting}, Section~2.4. Let
+$\lambda=(a_1,\ldots,a_t)$ be the dual partition in decreasing order,
+$\mathbb D=\mathbb R$ or $\mathbb H$, and $e=1$ or $2$, respectively.
+For an actual painting the block sizes over $\mathbb D$ are
+$b_i=a_i/e$. The zero-dimensional case allows the empty list.
+
+\section{The scalar induction}
+
+\begin{lemma}[The compact integration group]
+  \label{lem:ml_compact}
+  \lean{BMSZ.Theory.MixedParameter.Segment.compact_matrix, BMSZ.Theory.MixedParameter.Segment.compact_real, BMSZ.Theory.MixedParameter.Segment.compact_quaternion, BMSZ.Theory.MixedParameter.Segment.embed, BMSZ.Theory.MixedParameter.Segment.mem_range, BMSZ.Theory.MixedParameter.Segment.embed_continuous, BMSZ.Theory.MixedParameter.Segment.compact_range}
+  \lean{BMSZ.Theory.MixedParameter.Segment.K, BMSZ.Theory.MixedParameter.Segment.compact, BMSZ.Theory.MixedParameter.Segment.top, BMSZ.Theory.MixedParameter.Segment.hausdorff, BMSZ.Theory.MixedParameter.Segment.measurable, BMSZ.Theory.MixedParameter.Segment.borel_space, BMSZ.Theory.MixedParameter.Segment.Integration}
+  \leanok
+  \uses{lem:glu_character}
+  The subgroup $K$ of $\operatorname{GL}_{\sum b_i}(\mathbb D)$
+  defined by $A^*=A^{-1}$ is compact in its matrix topology.
+  It carries the Borel structure and Haar measure used below.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the real part to the $j$th diagonal entry of $A^*A=1$.
+  This gives $\sum_i\lVert A_{ij}\rVert^2=1$ in both cases, since
+  $\overline{x}x=\lVert x\rVert^2$ for quaternions.
+  All entries lie in the closed unit ball. The unitary equations
+  define a closed subset of the compact product of those balls.
+  Its map to the group of units is continuous since both $A$ and
+  its inverse $A^*$ depend continuously on the matrix. Its image
+  is exactly $K$.
+\end{proof}
+
+\begin{proposition}[The scalar formula on the ordinary block parabolic]
+  \label{prop:ml_scalar}
+  \lean{BMSZ.Theory.MixedParameter.Segment.scalar, BMSZ.Theory.MixedParameter.Segment.scalar_eq, BMSZ.Theory.MixedParameter.Segment.unit, BMSZ.Theory.MixedParameter.Segment.quaternion, BMSZ.Theory.MixedParameter.Segment.Scalar, BMSZ.Theory.MixedParameter.Segment.Scalar.normalized, BMSZ.Theory.MixedParameter.Segment.Scalar.sectionModel, BMSZ.Theory.MixedParameter.Segment.Scalar.unitarizable, BMSZ.Theory.MixedParameter.Segment.Scalar.along}
+  \leanok
+  \uses{lem:ml_compact,lem:glu_character,def:glu_model,def:ms_covariance,thm:general_linear_unitary}
+  Let $Q$ be the standard block upper triangular parabolic. Suppose
+  the group integration formula of Definition~\ref{def:ms_covariance}
+  holds on $QK$. For a painting $p$ set
+  \[
+    c_p(a)=\prod_{i\,:\,\text{column }i\text{ ends in }d}
+        \operatorname{sgn}\det_{\mathbb R}(a_{ii})
+  \]
+  in the real case and $c_p=1$ in the quaternionic case.
+  An action realized by an injective continuous linear map into
+  continuous scalar functions, with right translation and
+  \[
+      F_x(ag)=\Delta_Q(a)^{1/2}c_p(a)F_x(g),
+  \]
+  is unitarizable. The same formula holds on any isomorphic action
+  by precomposition with the isomorphism.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:glu_character} identifies the scalar with the
+  unitary character of the concrete parabolic. In the quaternionic
+  case all rows have even length whenever a painting exists.
+  Use the identity on $Q$ for the inducing map in the
+  one-dimensional model. Theorem~\ref{thm:general_linear_unitary}
+  applies with the compact subgroup of Lemma~\ref{lem:ml_compact}.
+  A change of representative commutes with the formula by linearity
+  and intertwines the right translations.
+\end{proof}
+
+\begin{lemma}[Recovering the order of repeated blocks]
+  \label{lem:ml_unique}
+  \lean{BMSZ.Theory.MixedParameter.Segment.column, BMSZ.Theory.MixedParameter.Segment.suffix, BMSZ.Theory.MixedParameter.Segment.negative, BMSZ.Theory.MixedParameter.Segment.negative_iff, BMSZ.Theory.MixedParameter.Segment.count_strict, BMSZ.Theory.MixedParameter.Segment.counts_injective}
+  \lean{BMSZ.Theory.MixedParameter.Segment.factors, BMSZ.Theory.MixedParameter.Segment.permuted, BMSZ.Theory.MixedParameter.Segment.UniqueFactors, BMSZ.Theory.MixedParameter.Segment.UniqueFactors.separate}
+  \leanok
+  \uses{prop:a_gl,lem:glu_character}
+  For real blocks the unordered collection of pairs
+  $(b_i,\epsilon_i)$, with $\epsilon_i$ recording the sign character,
+  determines the painting. For quaternionic blocks there is at most
+  one painting.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Erasing $d$ leaves a Young diagram. Among columns of any one
+  height $a$, those shortened by the erasure form a final interval,
+  since the remaining heights are weakly decreasing. If a column
+  belongs to one such interval and not another, the former interval
+  has strictly greater cardinality. A permutation respecting the
+  pairs preserves all these cardinalities. Thus the signs at every
+  column agree, including the zero extensions, and
+  Proposition~\ref{prop:a_gl} recovers the painting. The assertion
+  over $\mathbb H$ follows from the requirement that every box carry
+  a dot.
+\end{proof}
+
+\begin{lemma}[The doubled infinitesimal character]
+  \label{lem:ml_center}
+  \lean{BMSZ.Theory.MixedParameter.Segment.sizes, BMSZ.Theory.MixedParameter.Segment.degree, BMSZ.Theory.MixedParameter.Segment.complex_sizes, BMSZ.Theory.MixedParameter.Segment.weights, BMSZ.Theory.MixedParameter.Segment.weights_eq}
+  \leanok
+  \uses{lem:glu_character,lem:ut_parameter,lem:fair-parameter}
+  The sum of the doubled $\rho$-strings of the complexified
+  blocks is the parameter of $\lambda$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Real blocks have complex size $b_i$. In the quaternionic case a
+  painting gives $a_i$ even, so $2b_i=a_i$. In either case the
+  $i$th string is $a_i-1,a_i-3,\ldots,1-a_i$. Summing over the
+  actual blocks gives the parameter by
+  Lemma~\ref{lem:fair-parameter}.
+\end{proof}
+
+\section{Induction of the zero orbit in type A}
+
+\begin{lemma}[The rank bound and the flag at equality]
+  \label{lem:ml_ranks}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Lowered, BMSZ.Theory.MixedParameter.Segment.Lowered.size, BMSZ.Theory.MixedParameter.Segment.Lowered.kills, BMSZ.Theory.MixedParameter.Segment.Lowered.rank, BMSZ.Theory.MixedParameter.Segment.Lowered.nilpotent, BMSZ.Theory.MixedParameter.Segment.Lowered.dominance}
+  \lean{BMSZ.Theory.MixedParameter.Segment.kernel_dimension, BMSZ.Theory.MixedParameter.Segment.kernels, BMSZ.Theory.MixedParameter.Segment.Lowered.unique}
+  \leanok
+  \uses{lem:jordan_ranks}
+  Let $V$ be a complex vector space and consider flags
+  $0=F_0\subseteq\cdots\subseteq F_t=V$ with successive dimensions
+  $a_1,\ldots,a_t$. Extend the flag by $V$ after $t$.
+  If $T F_{i+1}\subseteq F_i$ then
+  \[
+       \operatorname{rank} T^i\leq\sum_{j>i} a_j.
+  \]
+  At simultaneous equality the flag exists and is unique.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction gives $F_i\subseteq\ker T^i$. Taking dimensions proves
+  the inequality and $T^t=0$. At equality $\dim\ker T^i$ is the
+  prescribed dimension of $F_i$, so $F_i=\ker T^i$. Conversely
+  these kernels then satisfy the flag and lowering conditions.
+\end{proof}
+
+\begin{theorem}[A single orbit with all ranks maximal]
+  \label{thm:ml_max}
+  \lean{BMSZ.Theory.MixedParameter.Segment.shift, BMSZ.Theory.MixedParameter.Segment.shift_pow, BMSZ.Theory.MixedParameter.Segment.shift_rank, BMSZ.Theory.MixedParameter.Segment.shift_columns, BMSZ.Theory.MixedParameter.Segment.move_columns, BMSZ.Theory.MixedParameter.Segment.padded, BMSZ.Theory.MixedParameter.Segment.prepend, BMSZ.Theory.MixedParameter.Segment.realize}
+  \lean{BMSZ.Theory.MixedParameter.Segment.MaxRanks, BMSZ.Theory.MixedParameter.Segment.max_iff, BMSZ.Theory.MixedParameter.Segment.max_orbit, BMSZ.Theory.MixedParameter.Segment.max_unique}
+  \leanok
+  \uses{lem:ml_ranks,lem:jordan_match}
+  If $\dim V=\sum_i a_i$, the operators of
+  Lemma~\ref{lem:ml_ranks} with all ranks maximal form a single
+  nonempty orbit. Its Jordan columns are $\lambda$, hence its rows
+  are $\lambda^{\mathrm t}$. Above each of its points there is
+  exactly one lowering flag.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start with the zero-dimensional space. To prepend the column $a$,
+  take an operator $T$ with the remaining columns on $W$. Its kernel
+  has dimension at most $a$ by the order of the columns. Take
+  $U=\ker T\oplus\mathbb C^{a-\dim\ker T}$. Extend the inclusion
+  $\ker T\hookrightarrow U$ to $j\colon W\to U$. The map
+  $w\mapsto(jw,Tw)$ is injective. On $U\oplus W$ define
+  $S(u,w)=(jw,Tw)$. Then
+  \[
+      S^{i+1}(u,w)=(jT^i w,T^{i+1} w),
+      \qquad \operatorname{rank} S^{i+1}=\operatorname{rank}T^i.
+  \]
+  This realizes the new column, and an isomorphism transports the
+  construction to any space of the given dimension. Together with
+  Lemma~\ref{lem:ml_ranks} this proves attainment and uniqueness
+  of the flag. Equality of all power ranks characterizes similarity
+  of nilpotent operators by Lemma~\ref{lem:jordan_match}.
+\end{proof}
+
+\begin{proposition}[The bound at the linear point]
+  \label{prop:ml_support}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Space, BMSZ.Theory.MixedParameter.Segment.dimension, BMSZ.Theory.MixedParameter.Segment.support, BMSZ.Theory.MixedParameter.Segment.support_iff, BMSZ.Theory.MixedParameter.Segment.Variety, BMSZ.Theory.MixedParameter.Segment.from_flags}
+  \leanok
+  \uses{lem:ml_center,lem:ml_ranks,thm:ml_max,def:arp_geometry}
+  On the complexified defining space let $Y$ be a set of
+  endomorphisms. The rank inequalities in Lemma~\ref{lem:ml_ranks}
+  on $Y$ are equivalent to nilpotency and dominance by the orbit
+  with columns $\lambda$. In particular they follow if each point
+  of $Y$ lowers a flag of the complexified block sizes.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At $i=t$ the bound forces $T^t=0$. Write down the columns of
+  $T$ by successive differences of ranks. The sums of the tails
+  of these columns are the ranks themselves, and the sums of all
+  columns agree. This gives both directions by
+  Lemma~\ref{lem:jordan_ranks}. Apply Lemma~\ref{lem:ml_center}
+  for the block sizes and Lemma~\ref{lem:ml_ranks} to each flag.
+\end{proof}
+
+\section{From scalar sections to the linear packet}
+
+\begin{definition}[Classical input for the linear groups]
+  \label{def:ml_standard}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Series, BMSZ.Theory.MixedParameter.Segment.Standard}
+  \leanok
+  \uses{prop:ml_scalar,lem:ml_unique,lem:ml_center,prop:ml_support,def:ps_full,def:arp_frame}
+  For each painting take a full smooth scalar model as in
+  Proposition~\ref{prop:ml_scalar} in the given smooth category.
+  Use one compact integration formula for the family. At the
+  irreducible point with the prescribed character, interpret the
+  orbit filtration in terms of the ranks in
+  Proposition~\ref{prop:ml_support}. The following inputs are
+  stated separately.
+  \begin{enumerate}
+    \item The normalized models are irreducible. For real blocks,
+    isomorphic models have the same factors up to permutation.
+    This is the unitary classification input used in
+    \emph{Counting}, Sections~2.4 and~7.2.
+    \item The Harish-Chandra character of normalized induction is
+    evaluated at the sum of the doubled block strings.
+    \item Every point of the associated variety lowers a flag
+    with the complexified block sizes. This is the geometric
+    inclusion for induction of characters.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Theorem 2.12 of \emph{Counting} on the scalar models]
+  \label{thm:ml_packet}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Series.unitarizable, BMSZ.Theory.MixedParameter.Segment.Series.central, BMSZ.Theory.MixedParameter.Segment.Series.variety, BMSZ.Theory.MixedParameter.Segment.Series.bound, BMSZ.Theory.MixedParameter.Segment.Series.segments}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Series.on_representative, BMSZ.Theory.MixedParameter.Segment.Series.paints, BMSZ.Theory.MixedParameter.Segment.Series.packet}
+  \leanok
+  \uses{def:ml_standard,lem:ml_unique,lem:ml_center,prop:ml_support,thm:arp_segments,thm:arp_linear_table}
+  Assume Definition~\ref{def:ml_standard} and the atlas,
+  differentiation and counting data of Theorem~\ref{thm:arp_linear_table}.
+  The paintings correspond bijectively to the actual linear packet.
+  Each representative has the stated scalar section model on the
+  same compact matrix group and is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:ml_unique} proves separation, including repeated
+  blocks. Lemma~\ref{lem:ml_center} computes the character at the
+  point. The lowering condition implies the required orbit bound by
+  Proposition~\ref{prop:ml_support}. These facts supply the segment
+  data of Definition~\ref{def:arp_segments}. The linear point count
+  gives surjectivity by Theorem~\ref{thm:arp_linear_table}. Transport
+  the scalar realization to each representative and apply
+  Proposition~\ref{prop:ml_scalar}.
+\end{proof}
+
+\begin{lemma}[Independence of the full model]
+  \label{lem:ml_compare}
+  \lean{BMSZ.Theory.MixedParameter.AtLevi.compare, BMSZ.Theory.MixedParameter.Segment.Series.compare}
+  \leanok
+  \uses{def:ms_covariance,def:ml_standard,lem:ps_point}
+  Two full realizations with the same inducing action, Levi map
+  and integration data are isomorphic by an intertwiner preserving
+  every section value. In particular this applies to the scalar
+  models above.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each realization contains all the smooth covariant functions in
+  question. Apply Lemma~\ref{lem:ps_point} to evaluation in the
+  first model to get a continuous linear map to the second one.
+  Equality of all evaluations proves equivariance and injectivity,
+  and fullness of the first model proves surjectivity. The open
+  mapping theorem supplies continuity of the inverse.
+\end{proof}

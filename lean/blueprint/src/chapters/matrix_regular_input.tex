@@ -1,0 +1,101 @@
+\chapter{Translation from the full block}
+\label{chap:matrix_regular_input}
+
+\begin{lemma}[A regular translate]
+  \label{lem:matrix_distant}
+  \lean{BMSZ.Counting.Continuation.Wall.distance_sq, BMSZ.Counting.Continuation.Wall.far, BMSZ.Counting.Continuation.Wall.avoid_fixed, BMSZ.Counting.Continuation.Wall.distant}
+  \leanok
+  Let $W$ be a finite group acting by real linear isometries and
+  let a lattice $Q$ span the weight space. Suppose $d\nu\in Q$
+  for some positive integer $d$. There exists $\eta\in Q$ such
+  that $\mu=\nu+\eta$ is regular and
+  \[
+      \|w\mu-\nu\|\leq\|\eta\|\quad\Longrightarrow\quad w\nu=\nu.
+  \]
+  Here regularity means that any element fixing the point acts
+  trivially on the weight space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $\beta\in Q$ outside the fixed spaces of all nontrivial
+  transformations. Indeed a transformation moving a lattice vector
+  $y$ gives a nonzero linear form
+  $v\mapsto\langle wy-y,wv-v\rangle$ on the lattice. Avoid the
+  finitely many kernels. Put $\eta=nd\nu+\beta$. With
+  $z=w^{-1}\nu$ the difference of squared distances is
+  \[
+     \|w\mu-\nu\|^2-\|\eta\|^2
+       =(1+nd)\|\nu-z\|^2+2\langle\beta,\nu-z\rangle.
+  \]
+  If $z\ne\nu$ this is strictly positive for all sufficiently
+  large $n$, simultaneously for the finitely many $w$. Therefore
+  $w\mu=\mu$ forces $w\nu=\nu$ and then $w\beta=\beta$.
+  The choice of $\beta$ proves regularity.
+\end{proof}
+
+\begin{lemma}[Recovery of the projection at a regular point]
+  \label{lem:matrix_extremal}
+  \lean{BMSZ.Counting.Continuation.Wall.Extremal, BMSZ.Counting.Continuation.Wall.Extremal.faithful, BMSZ.Counting.Continuation.Wall.Extremal.bound, BMSZ.Counting.Continuation.Wall.Extremal.exists_return}
+  \leanok
+  \uses{lem:matrix_distant}
+  Use the preceding weight space and the usual finite-dimensional
+  theorem giving a tensor factor of extremal weight $\eta$ with
+  weights in the convex hull of $W\eta$. Assume regular evaluation
+  is injective and distinct infinitesimal characters have the
+  usual block projections. Suppose every element of $W$ fixing
+  $\nu$ is represented by the specified weight stabilizer on the
+  coset. Then the translation of Lemma~\ref{lem:matrix_return}
+  exists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The convex hull lies in the closed ball of radius $\|\eta\|$.
+  If $\nu+\gamma=w\mu$ for a tensor weight $\gamma$, the bound
+  on $\|\gamma\|$ gives $w\nu=\nu$. For all other translated
+  weights the block projection is zero. The extremal weight
+  itself gives the marked term.
+\end{proof}
+
+\begin{lemma}[Surjectivity on the selected rows]
+  \label{lem:matrix_full_block}
+  \lean{BMSZ.Counting.Continuation.Wall.Chart.level, BMSZ.Counting.Continuation.Wall.Chart.level_val, BMSZ.Counting.Continuation.Wall.Chart.level_onto, BMSZ.Counting.Continuation.Wall.includeBasis, BMSZ.Counting.Continuation.Wall.includeBasis_apply, BMSZ.Counting.Continuation.Wall.includeBasis_injective, BMSZ.Counting.Continuation.Wall.FullBlock, BMSZ.Counting.Continuation.Wall.FullBlock.hit}
+  \lean{BMSZ.Theory.Packet.Rows.Block, BMSZ.Theory.Packet.Rows.Block.inc, BMSZ.Theory.Packet.Rows.Block.inj, BMSZ.Theory.Packet.Rows.Block.basis, BMSZ.Theory.Packet.Rows.Block.keep, BMSZ.Theory.Packet.Rows.Block.hit, BMSZ.Theory.Packet.Rows.Block.onto, BMSZ.Theory.Packet.Rows.Block.simple}
+  \leanok
+  \uses{lem:matrix_grouped}
+  Assume Schmid--Zuckerman surjectivity on the full block and
+  the zero or simple rule on the full basal basis. Suppose the
+  irreducibles of the selected block are identified with the
+  simple values whose attached variety belongs to the cutoff,
+  and evaluation commutes with this inclusion. Then every
+  irreducible of the selected block is the value of a retained
+  basal element, and the restricted evaluation is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each simple coordinate in the full block occurs on some basis
+  value, since otherwise it vanishes identically. For a selected
+  simple, the associated variety condition places this preimage
+  in a retained row. The coordinate inclusion is injective by
+  extraction of the selected coordinates. This proves the
+  asserted equality in the selected block. Its simple classes span.
+\end{proof}
+
+\begin{proposition}[Full block inputs suffice]
+  \label{prop:matrix_full_input}
+  \lean{BMSZ.Theory.Packet.Rows.RegularInput, BMSZ.Theory.Packet.Rows.RegularInput.zero, BMSZ.Theory.Packet.Rows.RegularInput.singular, BMSZ.Theory.Packet.FullCellTheory, BMSZ.Theory.Packet.FullCellTheory.cellTheory}
+  \leanok
+  \uses{lem:matrix_extremal,lem:matrix_full_block,prop:matrix_packet_cells}
+  In Proposition~\ref{prop:matrix_packet_cells} the data can be
+  obtained from the full block as above, agreement of singular
+  annihilators and the simple descent criterion for highest weight
+  modules.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If the real family vanishes at $\nu$, the matched highest
+  weight family also vanishes, since their annihilators agree.
+  A simple descent in the stabilizer gives vanishing at its
+  simple wall on the highest weight side. Transfer this back
+  to the real family by equality of annihilators at that wall.
+  The previous two lemmas give the remaining translation data.
+\end{proof}

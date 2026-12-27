@@ -1,0 +1,153 @@
+\chapter{The actual inputs to the mixed construction}
+\label{chap:mixed_direct}
+
+We use the flag and Haar data of Chapter~\ref{chap:mixed_sections}.
+Let $p$ be a painting of $\lambda_b$ over the prescribed field,
+$t$ a label for $(\lambda_g,s,z_g)$, and $X_p$ the action on the
+scalar sections of Chapter~\ref{chap:mixed_linear}. We identify both
+inputs to induction on the spaces used to construct them. This
+separates the formula for each action from the packet comparison
+which proves that all the actions have been found.
+
+\section{Changing the linear coordinates}
+
+\begin{lemma}[Change of inducing space]
+  \label{lem:md_change}
+  \lean{BMSZ.Theory.MixedParameter.AtLevi.change, BMSZ.Theory.MixedParameter.AtLevi.change_value, BMSZ.Theory.MixedParameter.AtLevi.change_full}
+  \lean{BMSZ.Theory.MixedParameter.Flag.on_first, BMSZ.Theory.MixedParameter.Flag.Plain.change, BMSZ.Theory.MixedParameter.Flag.Plain.change_full, BMSZ.Theory.MixedParameter.Flag.Covered.descended, BMSZ.Theory.MixedParameter.Flag.Covered.change, BMSZ.Theory.MixedParameter.Flag.Covered.change_full}
+  \lean{BMSZ.Theory.MixedParameter.Flag.AtMatrix.change, BMSZ.Theory.MixedParameter.Flag.AtMatrix.change_full}
+  \leanok
+  \uses{def:ms_covariance,prop:ms_models,lem:langlands_pull,lem:mf_linear}
+  Let $i\colon X\to X'$ be an equivariant topological isomorphism
+  of inducing spaces. The change $F_v(a)\mapsto iF_v(a)$ gives a
+  model of the same section action at the same Levi map. It
+  preserves fullness. Changing only the linear factor preserves
+  the condition on elementary values, simultaneously for every
+  member of the family.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Postcomposition is continuous linear and injective and commutes
+  with right translations. The intertwining identity gives
+  covariance. Postcomposition by $i^{-1}$ carries any smooth
+  covariant function back to the original space, proving the
+  fullness assertion. For a change of linear factor use
+  $i\widehat\otimes 1$. A prescribed value $x'\otimes y$ comes
+  from $i^{-1}x'\otimes y$. In type $M$ first twist on the linear
+  cover by (2.6). By surjectivity of the map to the central
+  quotient, the intertwining identity upstairs proves the identity
+  on the quotient. The covering homomorphism stays fixed.
+\end{proof}
+
+\begin{proposition}[The family indexed by scalar paintings]
+  \label{prop:md_scalar}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Data, BMSZ.Theory.MixedParameter.Segment.Data.segments, BMSZ.Theory.MixedParameter.Segment.Data.index, BMSZ.Theory.MixedParameter.Segment.Data.direct, BMSZ.Theory.MixedParameter.Segment.Data.direct_apply, BMSZ.Theory.MixedParameter.Segment.Data.identifies, BMSZ.Theory.MixedParameter.Segment.Data.scalar, BMSZ.Theory.MixedParameter.Segment.Data.full, BMSZ.Theory.MixedParameter.Segment.Data.unitarizable}
+  \lean{BMSZ.Theory.MixedParameter.Flag.direct, BMSZ.Theory.MixedParameter.Direct, BMSZ.Theory.MixedParameter.Direct.matrix, BMSZ.Theory.MixedParameter.Direct.full}
+  \leanok
+  \uses{thm:ml_packet,prop:ms_bundle,lem:md_change}
+  Assume the linear data of Theorem~\ref{thm:ml_packet}. For every
+  pair $(p,y)$ of a painting and a residual packet label supply a
+  smooth action $Z(p,y)$ of the ambient category with the sections
+  of Proposition~\ref{prop:ms_models} for $X_p$ and $\pi_y$.
+  These actions give a family as in Proposition~\ref{prop:ms_bundle}.
+  On ordinary groups fullness of the given sections implies
+  fullness for the resulting family.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $a$ for the linear packet index of
+  Theorem~\ref{thm:ml_packet}. Use $X_{a^{-1}(x)}$ at the linear
+  label $x$. It has its full scalar model and an invariant positive
+  form. The segment comparison identifies this action with
+  $\pi_x$ since $a(a^{-1}(x))=x$. Apply Lemma~\ref{lem:md_change}
+  for every pair. The ambient action is still $Z(a^{-1}(x),y)$.
+\end{proof}
+
+\section{Reading the residual lift}
+
+\begin{lemma}[The last twist and the marked cycle]
+  \label{lem:md_lift}
+  \lean{BMSZ.Theory.MixedParameter.Lift.action, BMSZ.Theory.MixedParameter.Lift.formula, BMSZ.Theory.MixedParameter.Lift.model, BMSZ.Theory.MixedParameter.Lift.same}
+  \lean{BMSZ.Theory.MixedParameter.Lift.Choice, BMSZ.Theory.MixedParameter.Lift.select, BMSZ.Theory.MixedParameter.Lift.prediction, BMSZ.Theory.MixedParameter.Lift.original, BMSZ.Theory.MixedParameter.Lift.presents}
+  \lean{BMSZ.Theory.MixedParameter.Lift.place, BMSZ.Theory.MixedParameter.Lift.cycle, BMSZ.Theory.MixedParameter.Lift.output, BMSZ.Theory.MixedParameter.Lift.rep, BMSZ.Theory.MixedParameter.Lift.compare, BMSZ.Theory.MixedParameter.Lift.simple, BMSZ.Theory.MixedParameter.Lift.unitary}
+  \leanok
+  \uses{def:tower_tensor,def:good_series_models,lem:good_twist,thm:good_ordinary_cycles,prop:good_star,lem:arp_match}
+  Let $y(t)$ denote the label of the original good lift. There is
+  a smooth action $Y_t$ on the space of the iterated lift with
+  its prescribed final determinant twist. It realizes $\pi_{y(t)}$,
+  is simple and unitarizable, and its marked cycle is the prediction
+  at $t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For ordinary groups take the painting of the corresponding node
+  and the second coordinate of $t$ as the bit. The bound on that
+  coordinate is precisely the admissibility condition for the
+  twist. For quaternionic groups take the star painting and bit
+  zero. In each case the painting has the stated kind and signature.
+  The two series give the presentation of the resulting action,
+  and Lemma~\ref{lem:good_twist} gives the cycle, including the
+  linear preimage for the chosen bit. In the chart with group map
+  $u$, the catalog action is $g\mapsto Y_t(u^{-1}g)$. The
+  presentation intertwines it with $\pi_{y(t)}$. Transport
+  simplicity and the invariant form from the individual assertion
+  of Theorem~3.16(a).
+\end{proof}
+
+\begin{proposition}[The two actual inducing factors]
+  \label{prop:md_induces}
+  \lean{BMSZ.Theory.MixedParameter.Direct.input, BMSZ.Theory.MixedParameter.Direct.action_value, BMSZ.Theory.MixedParameter.Direct.induced, BMSZ.Theory.MixedParameter.Direct.lifted, BMSZ.Theory.MixedParameter.Direct.compare, BMSZ.Theory.MixedParameter.Direct.from_lift}
+  \lean{BMSZ.Theory.MixedParameter.induces.unitary, BMSZ.Theory.MixedParameter.Direct.unitary}
+  \leanok
+  \uses{prop:md_scalar,lem:md_lift,lem:mf_source,lem:mf_linear,cor:mf_arbitrary,thm:induced_unitarity}
+  The action $Z(p,y(t))$ has a normalized compact picture with
+  factors $X_p,Y_t$, with the twist of $X_p$ in (2.6) for type
+  $M$. If $Z(p,y(t))$ is simple then it is unitarizable. These
+  implications require no packet count on the ambient group.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The source of Lemma~\ref{lem:mf_source} is $(a(p),y(t))$.
+  Cancelling $a^{-1}a$ gives the original section action.
+  Lemma~\ref{lem:mf_linear} gives the required linear input. Use
+  the inverse comparison of Lemma~\ref{lem:md_lift} on the second
+  factor, as in the change of variables in
+  Corollary~\ref{cor:mf_arbitrary}. The two inducing actions are
+  unitarizable by Proposition~\ref{prop:md_scalar} and
+  Lemma~\ref{lem:md_lift}. The character of (2.6) has absolute
+  value one. Apply Theorem~\ref{thm:induced_unitarity} to this
+  compact picture and the given simplicity.
+\end{proof}
+
+\section{Exhaustion and uniqueness}
+
+\begin{theorem}[The mixed parameter on the original spaces]
+  \label{thm:md_exact}
+  \lean{BMSZ.Theory.MixedParameter.Direct.on_paints, BMSZ.Theory.MixedParameter.Direct.on_lifts, BMSZ.Theory.MixedParameter.Direct.arguments, BMSZ.Theory.MixedParameter.Direct.arguments_apply, BMSZ.Theory.MixedParameter.Direct.bijective}
+  \lean{BMSZ.Theory.MixedParameter.Direct.classes, BMSZ.Theory.MixedParameter.Direct.separate, BMSZ.Theory.MixedParameter.Direct.realizes}
+  \leanok
+  \uses{prop:md_induces,thm:mf_classes,thm:mf_paints,lem:mf_scope,lem:paper_quotient}
+  Impose the hypotheses of Theorem~\ref{thm:mf_classes} on the
+  family of Proposition~\ref{prop:md_scalar}. Both maps
+  \[
+    (p,t)\longmapsto(p,y(t)),\qquad
+    (p,y)\longmapsto[Z(p,y)]
+  \]
+  are bijective onto their respective targets, the product of
+  the linear paintings and the residual packet, and the ambient
+  packet of (2.2). Every action satisfying (2.2) is isomorphic
+  to $Z(p,y(t))$ for exactly one $(p,t)$, with the normalized
+  picture of Proposition~\ref{prop:md_induces}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The residual counting problem is part of the block comparison.
+  Apply the good classification there. Lemma~\ref{lem:mf_scope}
+  identifies the resulting label with $y(t)$, giving the first
+  bijection. Theorem~\ref{thm:mf_paints} and the identity of
+  actions in Proposition~\ref{prop:md_induces} give the composite.
+  Cancel the first bijection to obtain the second. Equality in
+  the quotient is precisely isomorphism of actions, so two
+  isomorphic outputs have the same pair. Surjectivity applied to
+  any given representative proves existence.
+\end{proof}

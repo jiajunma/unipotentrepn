@@ -1,0 +1,98 @@
+\chapter{The embedding in Counting Proposition 4.10}
+\label{chap:matrix_casian}
+
+\begin{definition}[The input from Casian]
+  \label{def:matrix_casian}
+  \lean{BMSZ.Counting.Continuation.Wall.Chart, BMSZ.Counting.Continuation.Wall.Chart.value, BMSZ.Counting.Continuation.Wall.Chart.point, BMSZ.Counting.Continuation.Wall.Chart.injective, BMSZ.Counting.Continuation.Wall.Chart.ext, BMSZ.Counting.Continuation.Wall.Chart.lift, BMSZ.Counting.Continuation.Wall.Chart.lift_value, BMSZ.Counting.Continuation.Wall.Chart.fixed, BMSZ.Counting.Continuation.Wall.Derived, BMSZ.Counting.Continuation.Wall.Derived.euler, BMSZ.Counting.Continuation.Wall.Casian, BMSZ.Counting.Continuation.Wall.Summand, BMSZ.Counting.Continuation.Wall.Cartans}
+  \leanok
+  \uses{prop:matrix_continuation,lem:matrix_borel_forget}
+  Realize the continuation modules as solutions to (3.1). For
+  each Cartan representative choose a Borel and use the parameters
+  of Section 4.3 with the corrected translation. We use the
+  following classical facts at the coefficient level.
+
+  \begin{itemize}
+    \item Each Euler map respects the infinitesimal-character
+    blocks and commutes with tensoring by finite-dimensional
+    modules, as in Cas86, Proposition 4.11.
+    \item At a regular point $\mu$ the Euler map on a simple $X$
+    is the alternating sum of the classes of the derived modules
+    $D_q(X)$. Supply their finite composition series and the
+    inclusions $\operatorname{Ann}(X)\subseteq
+    \operatorname{Ann}(D_q(X))$ from Cas86, Corollary 4.15.
+    \item Together the Euler maps separate the coefficient space
+    by the Osborne character formula and Cas86, Corollary 4.9.
+  \end{itemize}
+
+  We also use injectivity of evaluation at $\mu$ on the target
+  coherent families, and agreement of regular annihilators after
+  forgetting the Cartan.
+\end{definition}
+
+\begin{lemma}[Counting Lemma 4.11 and (4.15)]
+  \label{lem:matrix_casian}
+  \lean{BMSZ.Counting.Continuation.Wall.Derived.natural, BMSZ.Counting.Continuation.Wall.Derived.component, BMSZ.Counting.Continuation.Wall.Derived.sum_in, BMSZ.Counting.Continuation.Wall.Derived.support, BMSZ.Counting.Continuation.Wall.Casian.action, BMSZ.Counting.Continuation.Wall.Casian.formula_4_15, BMSZ.Counting.Continuation.Wall.Summand.gamma, BMSZ.Counting.Continuation.Wall.Summand.upper, BMSZ.Counting.Continuation.Wall.Summand.maps, BMSZ.Counting.Continuation.Wall.Summand.copies, BMSZ.Counting.Continuation.Wall.Summand.maps_forget, BMSZ.Counting.Continuation.Wall.Cartans.gamma, BMSZ.Counting.Continuation.Wall.Cartans.gamma_value, BMSZ.Counting.Continuation.Wall.Cartans.gamma_intertwines, BMSZ.Counting.Continuation.Wall.Cartans.lemma_4_11}
+  \leanok
+  \uses{def:matrix_casian,lem:matrix_wall_transfer}
+  The Euler maps induce a single injective intertwiner on coherent
+  families with components indexed by the Cartan representatives.
+  At $\mu$, every nonzero basal entry from $X$ to $Y$ satisfies
+  $\operatorname{Ann}(X)\subseteq\operatorname{Ann}(Y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the coefficient maps pointwise. The tensor identity
+  preserves the translation equations and precomposition by a
+  Weyl element commutes with this operation. Equality of all
+  images implies equality at every weight by separation.
+  In a composition series of $D_q(X)$ each factor inherits
+  its annihilator containment. Thus each class lies in the
+  required basal span. This span is closed under alternating
+  sums. Evaluation at $\mu$ identifies the resulting sum with
+  the image of the coherent family, proving the entry condition
+  even if some of the terms cancel.
+\end{proof}
+
+\begin{proposition}[Counting Proposition 4.10]
+  \label{prop:matrix_casian_embedding}
+  \lean{BMSZ.Counting.Continuation.Wall.Cartans.powers, BMSZ.Counting.Continuation.Wall.Cartans.powers_maps, BMSZ.Counting.Continuation.Wall.right, BMSZ.Counting.Continuation.Wall.right_stable, BMSZ.Counting.Continuation.Wall.highest, BMSZ.Counting.Continuation.Wall.Comparison, BMSZ.Counting.Continuation.Wall.Comparison.stable, BMSZ.Counting.Continuation.Wall.Comparison.real, BMSZ.Counting.Continuation.Wall.Comparison.carries, BMSZ.Counting.Continuation.Wall.Comparison.prop_4_10, BMSZ.Counting.Continuation.Wall.Comparison.embedding}
+  \leanok
+  \uses{lem:matrix_wall_cells,lem:matrix_casian,lem:matrix_borel_forget}
+  For each highest weight index $k$ let $S_k$ consist of all
+  indices reachable from $k$ under the left and right actions.
+  The real basal span of the inverse image of $S_k$ embeds
+  equivariantly in finitely many copies of the highest weight
+  span indexed by $S_k$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:matrix_borel_forget} separately at each
+  Cartan after Lemma~\ref{lem:matrix_casian}. The components of the
+  resulting intertwiner are indexed by pairs of a Cartan and one
+  of its occurring lattice orbits. These maps still have zero
+  common kernel. An annihilator inclusion at $\mu$ gives left
+  reachability by BV83a, Proposition 2.9. Hence the maps restrict
+  to the two indicated stable spans. This construction allows
+  the point $\mu$ to differ from any points used for wall
+  crossing.
+\end{proof}
+
+\begin{corollary}[Reduction of (4.17)]
+  \label{cor:matrix_casian_bound}
+  \lean{BMSZ.Counting.Continuation.Wall.Copies.occurs, BMSZ.Counting.Continuation.Wall.quotient_occurs, BMSZ.Counting.Continuation.Wall.sub_occurs, BMSZ.Counting.Continuation.Wall.Subquotient, BMSZ.Counting.Continuation.Wall.Subquotient.occurs, BMSZ.Counting.Continuation.Wall.Comparison.to_highest, BMSZ.Counting.Continuation.Wall.Comparison.first_bound}
+  \leanok
+  \uses{prop:matrix_casian_embedding}
+  A simple constituent of a subquotient of the real span occurs in
+  the highest weight span. Thus a lower bound for the two-sided
+  families on that highest weight span gives the same bound for
+  any such subquotient.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A nonzero intertwiner to a submodule stays nonzero after inclusion.
+  For quotients, reverse the Hom space using equality of the two
+  dimensions for finite groups, and precompose with the surjection.
+  Finally a nonzero map into the real span has nonzero composite
+  with at least one component of the embedding. This proves the
+  reduction before any use of weak Vogan duality.
+\end{proof}

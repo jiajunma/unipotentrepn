@@ -224,7 +224,8 @@ and for the two orientations in type $D$.
   Use the block coordinates for $W$ and the stabilizer inclusion.
   Theorem~\ref{thm:resolved_labels} determines the code of every simple
   representation in these coordinates.
-  The first five inputs are the translation rule, the pair of
+  The reduction separates six statements. Its first five inputs
+  are the translation rule, the pair of
   cell filtrations, the family order with monotone cutoff, the
   cell data with weak duals and the geometric cutoff in these
   labels. The cell data include the reflection graphs, the Goldie
@@ -232,6 +233,8 @@ and for the two orientations in type $D$.
   The sixth input is the standard character formula of Counting,
   Theorem~4.5, restricted to the integral group and written on
   the matrix Cartans of Definition~\ref{def:matrix_packet}.
+  The hypotheses for an actual packet supply a single realization
+  from which we derive the first, second, fourth and sixth statements.
 \end{definition}
 
 \begin{lemma}[Reduction for an arbitrary orbit table]
@@ -256,15 +259,24 @@ and for the two orientations in type $D$.
 
 \begin{theorem}[Counting with named hypotheses]
   \label{thm:packet}
-  \lean{BMSZ.LocalAssumptions.standard, BMSZ.Theory.Packet.standard, BMSZ.Theory.Packet.reduce_with_matrices, BMSZ.Theory.Packet.count_eq, BMSZ.Theory.Packet.validated}
+  \lean{BMSZ.LocalAssumptions.characterInput, BMSZ.LocalAssumptions.fullCellTheory, BMSZ.LocalAssumptions.cellTheory, BMSZ.LocalAssumptions.translation, BMSZ.LocalAssumptions.filtration, BMSZ.LocalAssumptions.weakDuals, BMSZ.LocalAssumptions.standard, BMSZ.Theory.Packet.standard, BMSZ.Theory.Packet.reduce_with_matrices, BMSZ.Theory.Packet.count_eq, BMSZ.Theory.Packet.validated}
   \leanok
-  \uses{def:packet,thm:matrix_packet_frames,thm:cartan_frame_count}
-  Under the six hypotheses of Definition~\ref{def:packet} the
-  counting function for the specified branch returns $|U|$.
+  \uses{def:packet,thm:matrix_packet_frames,thm:cartan_frame_count,prop:matrix_full_input,prop:matrix_packet_cells,prop:matrix_character_input,prop:matrix_regular_characters}
+  Assume the joint cell and regular character data of
+  Proposition~\ref{prop:matrix_regular_characters}, the classical
+  family order and the geometric cutoff. The counting function for the
+  specified branch returns $|U|$.
 \end{theorem}
 \begin{proof}
   \leanok
-  By Theorem~\ref{thm:matrix_packet_frames} the matrix Cartans give
+  Propositions~\ref{prop:matrix_full_input} and
+  \ref{prop:matrix_packet_cells} give the evaluation on the
+  selected block, both cell filtrations and the bounds for the
+  real cells and their weak duals.
+  Proposition~\ref{prop:matrix_regular_characters} constructs
+  the standard basis and verifies the simple reflection tests
+  of Proposition~\ref{prop:matrix_character_input}. By
+  Theorem~\ref{thm:matrix_packet_frames} the matrix Cartans give
   the same standard character formula as the signed frames. Apply
   Theorem~\ref{thm:cartan_frame_count} in these coordinates. The
   orbit and real form in the packet ensure that the validity check

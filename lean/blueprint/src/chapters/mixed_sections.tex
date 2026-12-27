@@ -1,0 +1,202 @@
+\chapter{Normalized sections for the two computed Levi blocks}
+\label{chap:mixed_sections}
+
+Fix the flag $P$ of Chapter~\ref{chap:mixed_flags}.
+Write $Q$ for its stabilizer upstairs, $\pi$ for the map to the
+matrix group and $K$ for the inverse image of the compact group of
+the Cartan form. We use the actual Levi coordinates of
+Chapter~\ref{chap:mixed_blocks} throughout this chapter.
+
+\section{The compact picture}
+
+\begin{lemma}[Factorization on the specified real form]
+  \label{lem:ms_factor}
+  \lean{BMSZ.Theory.MixedParameter.Flag.Domain, BMSZ.Theory.MixedParameter.Flag.domainGroup, BMSZ.Theory.MixedParameter.Flag.domainTopology, BMSZ.Theory.MixedParameter.Flag.chart, BMSZ.Theory.MixedParameter.Flag.chart_embedding, BMSZ.Theory.MixedParameter.Flag.chart_continuous, BMSZ.Theory.MixedParameter.Flag.domainGroupTopology, BMSZ.Theory.MixedParameter.Flag.domainT2}
+  \lean{BMSZ.Theory.MixedParameter.Flag.compactGroup, BMSZ.Theory.MixedParameter.Flag.compactSpace, BMSZ.Theory.MixedParameter.Flag.measurable, BMSZ.Theory.MixedParameter.Flag.borel_space, BMSZ.Theory.MixedParameter.Flag.groupQ, BMSZ.Theory.MixedParameter.Flag.mem_compact, BMSZ.Theory.MixedParameter.Flag.factor}
+  \leanok
+  \uses{lem:mf_subgroup,prop:real_transitive}
+  Give the catalog group $G$ the topology transported from the
+  real group by its chart. It is a Hausdorff topological group,
+  $K$ is compact with its Borel structure, and $G=QK$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse chart is an embedding by the definition of the
+  topology. Its inverse is continuous, so the image of the original
+  compact group is compact. Membership in this image is equivalent
+  to membership of the projected matrix in the compact group of
+  the defining space. For $g\in G$ put $P'=\pi(g)^{-1}P$. It is
+  isotropic and has the same dimension as $P$. Compact transitivity
+  gives a compact matrix carrying $P'$ to $P$. Lift it to $k\in K$.
+  Then $\pi(gk^{-1})$ preserves $P$, giving the required factorization.
+\end{proof}
+
+\begin{definition}[Integration data and normalized sections]
+  \label{def:ms_covariance}
+  \lean{BMSZ.Theory.MixedParameter.Flag.Integration, BMSZ.Theory.MixedParameter.AtLevi, BMSZ.Theory.MixedParameter.AtLevi.sections, BMSZ.Theory.MixedParameter.AtLevi.Full}
+  \leanok
+  \uses{lem:ms_factor,prop:induced_sections,def:ps_full}
+  Use Haar measure $dk$ on this $K$. The integration input is a
+  positive character $\Delta$ of $Q$ and a choice
+  $g=q(g)\kappa(g)$ giving, for continuous real $f$ on $K$,
+  \[
+    \int_K\Delta(q(kg)) f(\kappa(kg))\,dk=\int_K f(k)\,dk.
+  \]
+  This is the compact change of variables from real group theory.
+  Lemma~\ref{lem:ms_factor} alone does not give this identity for
+  an arbitrary choice of factors.
+  Fix a homomorphism $\ell\colon Q\to H$ and an action $X$ of $H$.
+  A normalized section model of $Y$ is a continuous linear injection
+  $v\mapsto F_v$ into $C(G,X)$ satisfying
+  \[
+    F_v(qa)=\Delta(q)^{1/2}X(\ell(q))F_v(a),\qquad
+    F_{Y(g)v}(a)=F_v(ag).
+  \]
+  We call it full when it satisfies Definition~\ref{def:ps_full}
+  for all continuous one-parameter subgroups. This last requirement
+  is used in the comparison of two smooth inductions.
+\end{definition}
+
+\begin{proposition}[The inducing action at the flag]
+  \label{prop:ms_models}
+  \lean{BMSZ.Theory.MixedParameter.Flag.Plain, BMSZ.Theory.MixedParameter.Flag.Plain.product, BMSZ.Theory.MixedParameter.Flag.Plain.atFlag, BMSZ.Theory.MixedParameter.Flag.Covered, BMSZ.Theory.MixedParameter.Flag.Covered.product, BMSZ.Theory.MixedParameter.Flag.Covered.atFlag}
+  \lean{BMSZ.Theory.MixedParameter.Flag.AtMatrix, BMSZ.Theory.MixedParameter.Flag.AtMatrix.atFlag, BMSZ.Theory.MixedParameter.Flag.AtMatrix.ordinary}
+  \leanok
+  \uses{def:ms_covariance,thm:mb_plain,thm:mb_cover,def:mf_sections,prop:mp_levi_tensor}
+  For every inducing pair let the sections at $1$ attain every
+  elementary tensor. For the ordinary groups use the two computed
+  matrix blocks on $P$ and $P^\perp/P$. For type $M$ use a common
+  lift as in Theorem~\ref{thm:mb_cover} and the descended product
+  of the two genuine actions, with the residual good rows.
+  Each of these models gives the sections at the flag required in
+  Definition~\ref{def:mf_sections}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The fixed Levi map in Definition~\ref{def:ms_covariance} gives the
+  evaluation and translation formulas. In the ordinary case these
+  are the required tensor product formulas directly. In type $M$
+  the simultaneous sign acts trivially. The covering map has the
+  computed linear projection and separates the two lifts by
+  Theorem~\ref{thm:mb_cover}, supplying the two compatibility
+  conditions for genuine induction. All pairs use the same $Q$,
+  $K$, Haar measure and change of variables.
+\end{proof}
+
+\begin{proposition}[One family for all labels]
+  \label{prop:ms_bundle}
+  \lean{BMSZ.Theory.MixedParameter.Flag.smaller, BMSZ.Theory.MixedParameter.Flag.smaller_sign, BMSZ.Theory.MixedParameter.Flag.models, BMSZ.Theory.MixedParameter.MatrixBundle, BMSZ.Theory.MixedParameter.MatrixBundle.bundle, BMSZ.Theory.MixedParameter.MatrixBundle.family}
+  \leanok
+  \uses{prop:ms_models,lem:mf_flag,def:mf_bundle,prop:mf_frames}
+  Choose the original residual chart at the good rows and signature
+  $z_g$. Suppose the normalized actions of
+  Proposition~\ref{prop:ms_models} belong to the given smooth
+  category. With the linear counting data of
+  Definition~\ref{def:mf_bundle} these actions give a family of
+  normalized inductions at $P$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The good chart is a member of the enlarged catalog. Its signature
+  is the one computed for $P^\perp/P$ by Lemma~\ref{lem:mf_flag}.
+  Every original residual label is the image of a label in that
+  chart under the change of index. Apply Proposition~\ref{prop:ms_models}
+  to the preimage. The change of index preserves the underlying
+  action. Thus the hypotheses of Definition~\ref{def:mf_bundle}
+  hold for the supplied sections. The resulting family can be used in
+  Theorem~\ref{thm:mf_paints} with its stated comparison hypotheses.
+\end{proof}
+
+\section{Determinant twists on ordinary groups}
+
+\begin{lemma}[The two actions on the middle quotient]
+  \label{lem:ms_determinant}
+  \lean{BMSZ.Theory.MixedParameter.Flag.det, BMSZ.Theory.MixedParameter.Flag.det_val, BMSZ.Theory.MixedParameter.Flag.det_continuous, BMSZ.Theory.MixedParameter.Flag.defining, BMSZ.Theory.MixedParameter.Flag.flagAction, BMSZ.Theory.MixedParameter.Flag.Plain.pair, BMSZ.Theory.MixedParameter.Flag.Plain.intertwiner}
+  \leanok
+  \uses{thm:mb_plain,prop:mb_quotient,lem:ms_factor,prop:ms_models,lem:ps_det,prop:ps_intertwiner}
+  Let $\delta$ and $\chi$ be the defining determinants on the
+  ambient and residual groups. Suppose two full models have the
+  same linear factor and their residual factors are related by
+  $\chi$. The second induced action is isomorphic to the twist of
+  the first by $\delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinants are continuous by the chart topology. The
+  residual action of $\ell(q)$ is conjugate to the induced action
+  of $\pi(q)$ on $P^\perp/P$ by the isometry of
+  Proposition~\ref{prop:mb_quotient}. This supplies the flag of
+  Lemma~\ref{lem:ps_det}, hence $\delta(q)=\chi(\ell(q)_2)$.
+  Both section models have the same Levi map, so
+  Proposition~\ref{prop:ps_intertwiner} applies with the identity on
+  the linear factor.
+\end{proof}
+
+\begin{lemma}[Full sections on the given representatives]
+  \label{lem:ms_full}
+  \lean{BMSZ.Theory.MixedParameter.AtLevi.along, BMSZ.Theory.MixedParameter.AtLevi.along_full, BMSZ.Theory.MixedParameter.Flag.Plain.along}
+  \lean{BMSZ.Theory.MixedParameter.MatrixBundle.Source, BMSZ.Theory.MixedParameter.MatrixBundle.value, BMSZ.Theory.MixedParameter.MatrixBundle.complete, BMSZ.Theory.MixedParameter.MatrixBundle.plain, BMSZ.Theory.MixedParameter.MatrixBundle.labelled, BMSZ.Theory.MixedParameter.MatrixBundle.Full, BMSZ.Theory.MixedParameter.MatrixBundle.labelled_full, BMSZ.Theory.MixedParameter.MatrixBundle.pair}
+  \leanok
+  \uses{prop:ms_bundle,lem:ms_determinant,def:ps_full,lem:mf_transport,def:gt_atlas}
+  Assume fullness of the ordinary section models. It persists
+  on passing to the chosen representatives of the smooth category.
+  The determinant comparison of Lemma~\ref{lem:ms_determinant}
+  thus applies to the very representatives used by the ambient
+  induction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the realization with the inverse of the atlas
+  isomorphism from the given section action to its representative.
+  Injectivity and the translation formula follow by intertwining.
+  Surjectivity of the isomorphism preserves both the elementary
+  values and the full image of the realization. The representative
+  is in the smooth category, which gives completeness and a
+  countable neighborhood basis. The two transported models therefore
+  give the required pair.
+\end{proof}
+
+\begin{proposition}[The permutation on induced labels]
+  \label{prop:ms_labels}
+  \lean{BMSZ.Theory.MixedParameter.Flag.target_closed, BMSZ.Theory.MixedParameter.Flag.smaller_group, BMSZ.Theory.MixedParameter.Flag.smaller_closed, BMSZ.Theory.MixedParameter.in_atlas, BMSZ.Theory.MixedParameter.MatrixBundle.permutes}
+  \leanok
+  \uses{lem:ms_full,lem:gt_twist,def:gt_atlas}
+  Write $d$ and $d_g$ for the permutations of the labels given by
+  the two determinant characters. Under the hypotheses of
+  Lemma~\ref{lem:ms_full}, if $y'=d_g(y)$ is in the residual packet,
+  \[
+     \operatorname{ind}(x,y')=d\bigl(\operatorname{ind}(x,y)\bigr).
+  \]
+  This assertion uses no exhaustivity or multiplicity calculation
+  on the ambient packet.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The original and enlarged charts give the same group maps.
+  The category is stable under the two quadratic unitary characters.
+  Membership of a label follows from its presentation. Use
+  Lemma~\ref{lem:gt_twist} to realize $d_g$ by an isomorphism,
+  then apply Lemma~\ref{lem:ms_full}. The result and the
+  representative labelled by $d$ are isomorphic to the same twisted
+  action. Separation in the atlas identifies their labels.
+\end{proof}
+
+\begin{corollary}[The determinant input for the trace calculation]
+  \label{cor:ms_trace}
+  \lean{BMSZ.Theory.MixedParameter.MatrixBundle.trace}
+  \leanok
+  \uses{lem:ms_full,prop:ms_labels,cor:ps_twist}
+  Use a registered trace space with the same smooth category.
+  Suppose the ambient and residual Clifford tables identify their
+  determinant involutions with $d$ and $d_g$. The determinant
+  section input of Corollary~\ref{cor:ps_twist} follows.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The two identifications give the required action isomorphisms by
+  Lemma~\ref{lem:gt_twist}. The atlas and stability under twists
+  come from the catalog. Insert the pairs of
+  Lemma~\ref{lem:ms_full} for $y$ and its specified determinant
+  partner. The induced isomorphisms are thus consequences of the
+  section formulas.
+\end{proof}

@@ -1,0 +1,71 @@
+\chapter{Regular Cartan characters and the standard module}
+\label{chap:matrix_character_input}
+
+\begin{lemma}[Independence on a stratum]
+  \label{lem:matrix_character_strata}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.below_from_restrictions, BMSZ.Counting.Cartans.OrbitTable.independent_sums}
+  \leanok
+  Let $b_i$ be a basis with integral heights $r_i$. Suppose
+  $R_n$ is linear, $R_n b_i=0$ if $r_i<n$ and $R_{r_i}b_i=v_i$
+  with the $v_i$ independent. If $R_n x=0$ for all $n\ge d$,
+  then $x$ is a combination of vectors of height $<d$.
+  Independence holds if the $v_i$ are sums over disjoint lists of
+  independent characters, with some nonzero coefficient in each list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the conclusion fails, take the maximal height in the support
+  of $x$ and apply the restriction at that height. Independence
+  contradicts the existence of a nonzero coefficient there.
+  For the last assertion expand any relation and read a nonzero
+  character coefficient in each list.
+\end{proof}
+
+\begin{lemma}[The regular numerator]
+  \label{lem:matrix_character_move}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Numerator, BMSZ.Counting.Cartans.OrbitTable.Numerator.weight, BMSZ.Counting.Cartans.OrbitTable.Numerator.weight_sq, BMSZ.Counting.Cartans.OrbitTable.Numerator.move_weight, BMSZ.Counting.Cartans.OrbitTable.Numerator.alternating, BMSZ.Counting.Cartans.OrbitTable.Numerator.covariance, BMSZ.Counting.Cartans.OrbitTable.Numerator.value, BMSZ.Counting.Cartans.OrbitTable.Numerator.translated, BMSZ.Counting.Cartans.OrbitTable.Numerator.linearIndependent}
+  \leanok
+  \uses{thm:matrix_chamber_lifts,lem:matrix_character_strata}
+  On a fixed Cartan row form the sum
+  $A(u)=\sum_n\epsilon(n)\chi(n,u)$ over the real Weyl terms.
+  The sign is the imaginary sign of the represented normalizer.
+  Assume replacing $u$ by $uk$ for a stabilizer element $k$
+  permutes the terms by right multiplication by the normalizer
+  lift of $k^{-1}$. This inverse appears because the chart at $u$
+  uses $u^{-1}$. Suppose the individual characters at the chosen coset
+  representatives are independent. Then $A(uk)=\epsilon(k)A(u)$,
+  and the sums at the chosen representatives are independent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reindex by the given permutation. The imaginary sign is
+  multiplicative and squares to one. Independence follows by the
+  previous lemma since each real Weyl list is nonempty.
+\end{proof}
+
+\begin{proposition}[Regular tests for Counting Theorem 4.5]
+  \label{prop:matrix_character_input}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Restrictions, BMSZ.Counting.Cartans.OrbitTable.Restrictions.test, BMSZ.Counting.Cartans.OrbitTable.Restrictions.lower, BMSZ.Counting.Cartans.OrbitTable.Restrictions.equal, BMSZ.Counting.Cartans.OrbitTable.Restrictions.step, BMSZ.Counting.Cartans.OrbitTable.Restrictions.standard}
+  \lean{BMSZ.Theory.Packet.CharacterInput, BMSZ.Theory.Packet.CharacterInput.fullCellTheory, BMSZ.Theory.Packet.CharacterInput.standard, BMSZ.Theory.Packet.CharacterInput.count}
+  \leanok
+  \uses{prop:matrix_full_input,prop:matrix_block_test,lem:matrix_character_move}
+  Use the same coherent realization for the wall argument and the
+  standard modules. Choose oriented standard vectors indexed by
+  the matrix Cartans. Assume their regular character restrictions
+  at one weight $\mu$ and its simple translates vanish above the
+  indicated stratum and have the preceding numerator there,
+  with argument $gu$ at $g^{-1}\mu$. These are classical character
+  inputs. The standard formula follows on the integral group.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Subtract from the translate the standard vector at the new
+  coset with coefficient given by the representative change.
+  On the original stratum the difference vanishes by the
+  numerator identity. Higher restrictions vanish separately.
+  Lemma~\ref{lem:matrix_character_strata} puts the difference
+  in the lower span. Apply Proposition~\ref{prop:matrix_block_test}
+  on the generators. No character on a lower stratum is needed.
+  With the family order and geometric cutoff the same realization
+  now gives the packet count.
+\end{proof}

@@ -1,0 +1,159 @@
+\section{The complete flag and the kernel of its Cartan projection}
+\label{sec:pf_flag}
+
+\begin{lemma}[The original order of the flag]
+  \label{lem:pf_order}
+  \lean{BMSZ.Theory.PrincipalFlag.slot, BMSZ.Theory.PrincipalFlag.slot_injective, BMSZ.Theory.PrincipalFlag.Index, BMSZ.Theory.PrincipalFlag.finiteIndex, BMSZ.Theory.PrincipalFlag.left, BMSZ.Theory.PrincipalFlag.middle, BMSZ.Theory.PrincipalFlag.right, BMSZ.Theory.PrincipalFlag.index, BMSZ.Theory.PrincipalFlag.index_injective, BMSZ.Theory.PrincipalFlag.orderIndex, BMSZ.Theory.PrincipalFlag.left_lt, BMSZ.Theory.PrincipalFlag.right_lt, BMSZ.Theory.PrincipalFlag.left_middle, BMSZ.Theory.PrincipalFlag.middle_right, BMSZ.Theory.PrincipalFlag.left_right, BMSZ.Theory.PrincipalFlag.product, BMSZ.Theory.PrincipalFlag.diagonal, BMSZ.Theory.PrincipalFlag.entry, BMSZ.Theory.PrincipalFlag.diagonal_entry, BMSZ.Theory.PrincipalFlag.diagonal_slot, BMSZ.Theory.PrincipalFlag.entry_upper, BMSZ.Theory.PrincipalFlag.column, BMSZ.Theory.PrincipalFlag.continuous_diagonal}
+  \leanok
+  \uses{lem:vv_inflate}
+  In the real cases of Counting (6.19), order the isotropic
+  lines by the block number and then the index within the
+  block. For the full defining space append the remaining
+  $r$ coordinates and the dual lines in reverse order. On
+  the refined subgroup $P_0$, restriction to the maximal
+  isotropic space is an upper triangular real matrix $A(g)$.
+  Its diagonal, written in the fixed frame, defines a
+  continuous homomorphism $d:P_0\to H=(\mathbb R^\times)^n$,
+  common to all the paintings.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Entries below distinct diagonal blocks vanish by the
+  block flag condition. Within a block use the defining
+  upper triangular condition of the refinement. Compose
+  the continuous Levi projection with the product of the
+  individual diagonal projections.
+\end{proof}
+
+\begin{proposition}[Intrinsic flag description]
+  \label{prop:pf_flag}
+  \lean{BMSZ.Theory.PrincipalFlag.cut, BMSZ.Theory.PrincipalFlag.level, BMSZ.Theory.PrincipalFlag.contains, BMSZ.Theory.PrincipalFlag.level_le, BMSZ.Theory.PrincipalFlag.isotropic, BMSZ.Theory.PrincipalFlag.Preserves, BMSZ.Theory.PrincipalFlag.preserves, BMSZ.Theory.PrincipalFlag.coordinate_real, BMSZ.Theory.PrincipalFlag.read_column, BMSZ.Theory.PrincipalFlag.vanishes, BMSZ.Theory.PrincipalFlag.flag, BMSZ.Theory.PrincipalFlag.mem, BMSZ.Theory.PrincipalFlag.preserves_iff, BMSZ.Theory.PrincipalFlag.stabilizer, BMSZ.Theory.PrincipalFlag.initial, BMSZ.Theory.PrincipalFlag.dimension, BMSZ.Theory.PrincipalFlag.complete, BMSZ.Theory.PrincipalFlag.stable}
+  \leanok
+  \uses{lem:pf_order}
+  In the given group $P_0$ is precisely the stabilizer of
+  the complete isotropic flag of dimensions $1,\ldots,n$ in
+  this order, including the covering kernel when present.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the image of the vectors supported on each initial
+  segment of the order under the given isotropic inclusion.
+  Restriction of coordinates identifies the segment with a
+  vector space of the required dimension. Lemma~\ref{lem:pf_order}
+  gives stability. Conversely the image of each basis vector
+  is supported on its own initial segment. Commutation with
+  the real structure forces all these coefficients to be real.
+  This gives the block flag condition for the element and its
+  inverse and the upper triangularity of the diagonal blocks.
+  Even one-sided preservation suffices by equality of
+  dimensions.
+\end{proof}
+\begin{proposition}[The unipotent test on the defining matrix]
+  \label{prop:pf_unipotent}
+  \lean{BMSZ.Theory.PrincipalFlag.Planes, BMSZ.Theory.PrincipalFlag.Adapted, BMSZ.Theory.PrincipalFlag.pack, BMSZ.Theory.PrincipalFlag.Adapted.write, BMSZ.Theory.PrincipalFlag.Adapted.basis, BMSZ.Theory.PrincipalFlag.Adapted.basis_apply, BMSZ.Theory.PrincipalFlag.Adapted.read_inl, BMSZ.Theory.PrincipalFlag.Adapted.write_basis, BMSZ.Theory.PrincipalFlag.Adapted.basis_left, BMSZ.Theory.PrincipalFlag.Adapted.pair_apply, BMSZ.Theory.PrincipalFlag.Adapted.matrix, BMSZ.Theory.PrincipalFlag.Adapted.matrix_apply, BMSZ.Theory.PrincipalFlag.Adapted.matrix_left, BMSZ.Theory.PrincipalFlag.Adapted.left_block, BMSZ.Theory.PrincipalFlag.Adapted.middle_left, BMSZ.Theory.PrincipalFlag.Adapted.right_left, BMSZ.Theory.PrincipalFlag.Adapted.matrix_right, BMSZ.Theory.PrincipalFlag.Adapted.right_middle, BMSZ.Theory.PrincipalFlag.Adapted.right_block, BMSZ.Theory.PrincipalFlag.Adapted.triangular, BMSZ.Theory.PrincipalFlag.Adapted.paired, BMSZ.Theory.PrincipalFlag.Adapted.det, BMSZ.Theory.PrincipalFlag.Adapted.middle_one, BMSZ.Theory.PrincipalFlag.Adapted.all_one, BMSZ.Theory.PrincipalFlag.triangular_nilpotent, BMSZ.Theory.PrincipalFlag.upper_unipotent, BMSZ.Theory.PrincipalFlag.Adapted.unipotent, BMSZ.Theory.PrincipalFlag.Adapted.support, BMSZ.Theory.PrincipalFlag.Adapted.recognition, BMSZ.Theory.PrincipalFlag.ordinary, BMSZ.Theory.PrincipalFlag.discard, BMSZ.Theory.PrincipalFlag.genuine, BMSZ.Theory.PrincipalFlag.ordinary_unipotent, BMSZ.Theory.PrincipalFlag.genuine_det, BMSZ.Theory.PrincipalFlag.genuine_unipotent}
+  \leanok
+  \uses{prop:pf_flag,lem:oc_witt,prop:gc_native}
+  The upper triangular elements in the adapted full defining
+  representation are exactly the elements of $P_0$.
+  For $g\in P_0$, the defining matrix of $g$ is unipotent
+  if and only if $d(g)=1$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pair the first isotropic space with its opposite. In the
+  orthogonal and symplectic coordinates the pairing on these
+  spaces is respectively twice the dot product and the dot
+  product. The invariance identity
+  $B(x,gy)=B(g^{-1}x,y)$ gives the inverse transpose
+  $A(g^{-1})^{\mathsf t}$ on the opposite space modulo the
+  other two blocks. Reversing the order of the opposite
+  coordinates makes that block upper triangular. The same
+  identity gives the zero block below the residual space.
+  The converse follows by preservation of the initial
+  coordinate segments. The determinants of the paired
+  diagonal blocks cancel. When $r=1$ the special orthogonal
+  condition therefore forces the remaining entry to be $1$.
+  A triangular matrix $M$ has all diagonal entries $1$ if
+  and only if $M-1$ is nilpotent, by Cayley--Hamilton in
+  one direction and multiplication of diagonals in the
+  other.
+\end{proof}
+\begin{lemma}[Cartan retractions]
+  \label{lem:pf_retraction}
+  \lean{BMSZ.Theory.PrincipalFlag.Projection, BMSZ.Theory.PrincipalFlag.Projection.kernel, BMSZ.Theory.PrincipalFlag.Projection.remove, BMSZ.Theory.PrincipalFlag.Projection.decompose, BMSZ.Theory.PrincipalFlag.Projection.unique, BMSZ.Theory.PrincipalFlag.Projection.inflated, BMSZ.Theory.PrincipalFlag.Projection.determine, BMSZ.Theory.PrincipalFlag.entry_det, BMSZ.Theory.PrincipalFlag.sign_det, BMSZ.Theory.PrincipalFlag.diagonal_upper, BMSZ.Theory.PrincipalFlag.ordered, BMSZ.Theory.PrincipalFlag.principal, BMSZ.Theory.PrincipalFlag.Ordinary.cartan, BMSZ.Theory.PrincipalFlag.Ordinary.continuous, BMSZ.Theory.PrincipalFlag.Ordinary.kernel, BMSZ.Theory.PrincipalFlag.Ordinary.factorization, BMSZ.Theory.PrincipalFlag.Cover.root, BMSZ.Theory.PrincipalFlag.Cover.square, BMSZ.Theory.PrincipalFlag.Cover.project, BMSZ.Theory.PrincipalFlag.Cover.projects, BMSZ.Theory.PrincipalFlag.Cover.projects_phase, BMSZ.Theory.PrincipalFlag.Cover.continuous, BMSZ.Theory.PrincipalFlag.Cover.kernel, BMSZ.Theory.PrincipalFlag.Cover.cartan, BMSZ.Theory.PrincipalFlag.Cover.coordinates, BMSZ.Theory.PrincipalFlag.Cover.unit, BMSZ.Theory.PrincipalFlag.Cover.alternatives}
+  \leanok
+  \uses{prop:pf_unipotent,prop:oc_flag,prop:gc_native}
+  In the orthogonal groups $d$ is a retraction onto the
+  specified diagonal subgroup. For the given metaplectic
+  parabolic lift put $z(g)=\widetilde\chi_{\mathrm{nb}}(g)$
+  in the convention of Construction (2.6). Then
+  \[
+    z(g)^2=\prod_i\operatorname{sgn}d_i(g).
+  \]
+  The pair $(d,z)$ is a continuous retraction onto
+  $\widetilde H$. In either case, writing $p$ for the
+  retraction and $\iota$ for the Cartan embedding, one has
+  a unique factorization $g=\iota(p(g))u$ with $u\in\ker p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the determinant of $A(g)$ in the original order.
+  Equation (2.6) gives the square of the phase. The diagonal
+  projections and the given parabolic lift are continuous.
+  The Cartan embeddings have the prescribed components by
+  Propositions~\ref{prop:oc_flag} and~\ref{prop:gc_native}.
+  Apply $p$ to recover the first factor and multiply by its
+  inverse to obtain $u$.
+\end{proof}
+
+\begin{proposition}[The unique lift of the unipotent subgroup]
+  \label{prop:pf_lift}
+  \lean{BMSZ.Theory.PrincipalFlag.Cover.acts, BMSZ.Theory.PrincipalFlag.Cover.acts_one, BMSZ.Theory.PrincipalFlag.Cover.separate, BMSZ.Theory.PrincipalFlag.Cover.faithful, BMSZ.Theory.PrincipalFlag.Cover.lift, BMSZ.Theory.PrincipalFlag.Upper, BMSZ.Theory.PrincipalFlag.Unitriangular, BMSZ.Theory.PrincipalFlag.det_one, BMSZ.Theory.PrincipalFlag.exists_preimage, BMSZ.Theory.PrincipalFlag.ordinary_lift, BMSZ.Theory.PrincipalFlag.genuine_lift}
+  \leanok
+  \uses{prop:pf_unipotent,lem:pf_retraction}
+  The defining projection identifies the kernel of the
+  retraction with all real upper unitriangular isometries.
+  In the metaplectic case this kernel takes the lift with
+  $z=1$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A unitriangular isometry has determinant one and so has
+  a preimage. Its triangularity puts that preimage in $P_0$.
+  In the ordinary case the projection is faithful and
+  Proposition~\ref{prop:pf_unipotent} applies. In the cover
+  the phase of the preimage is $1$ or $-1$. Removing the
+  Cartan factor retains its defining matrix and gives phase
+  $1$. The matrix and the phase together determine an element
+  of the covered parabolic, which gives uniqueness.
+\end{proof}
+
+\begin{theorem}[The actual inducing character]
+  \label{thm:pf_character}
+  \lean{BMSZ.Theory.PrincipalFlag.Ordinary.inflation, BMSZ.Theory.PrincipalFlag.Ordinary.trivial, BMSZ.Theory.PrincipalFlag.Cover.inflation, BMSZ.Theory.PrincipalFlag.Cover.on_unipotent, BMSZ.Theory.PrincipalFlag.Cover.deck, BMSZ.Theory.PrincipalFlag.ordinary_character, BMSZ.Theory.PrincipalFlag.genuine_character}
+  \leanok
+  \uses{lem:pf_retraction,prop:pf_lift,thm:gc_separation,thm:oc_separation}
+  The inducing character of the refined flag is uniquely
+  determined by its indicated Cartan character and triviality
+  on the lifts in Proposition~\ref{prop:pf_lift}. On all of
+  $P_0$ its value at painting $a$ is
+  \[
+     \chi_{x_a}(p_{\sigma_a}d(g))\quad\hbox{or}\quad
+     z(g)\chi_{x_a}(p_{\sigma_a}d(g)),
+  \]
+  respectively, with $\sigma_a$ the permutation undoing
+  the chosen numbering of the slots. On the entire preimage
+  of the unitriangular subgroup the genuine character is
+  $z(g)$. In particular it takes the value $-1$ on the deck
+  transformation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the product of the triangular general linear blocks
+  every character factor reads the corresponding diagonal
+  entry. Reordering gives $p_{\sigma_a}d(g)$ and the
+  metaplectic lift contributes the fixed phase. These
+  expressions are the inflations along the retractions in
+  Lemma~\ref{lem:pf_retraction}. The uniqueness assertion
+  follows by applying a character to the factorization there.
+\end{proof}

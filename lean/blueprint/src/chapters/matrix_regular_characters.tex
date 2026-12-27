@@ -1,0 +1,104 @@
+\chapter{Regular characters of Langlands triples}
+\label{chap:matrix_regular_characters}
+
+\begin{lemma}[Recovering the parameter]
+  \label{lem:matrix_regular_atom}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Atom.Weights, BMSZ.Counting.Cartans.OrbitTable.Atom.Parameter, BMSZ.Counting.Cartans.OrbitTable.Atom.Parameter.atOrigin, BMSZ.Counting.Cartans.OrbitTable.Atom.Parameter.recover_frame, BMSZ.Counting.Cartans.OrbitTable.Atom.Parameter.atOrigin_injective}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Atom.Tag, BMSZ.Counting.Cartans.OrbitTable.Atom.tag, BMSZ.Counting.Cartans.OrbitTable.Atom.tag_injective, BMSZ.Counting.Cartans.OrbitTable.Atom.Types, BMSZ.Counting.Cartans.OrbitTable.Atom.Functions, BMSZ.Counting.Cartans.OrbitTable.Atom.character, BMSZ.Counting.Cartans.OrbitTable.Atom.synthesis, BMSZ.Counting.Cartans.OrbitTable.Atom.synthesis_single, BMSZ.Counting.Cartans.OrbitTable.Atom.coefficient, BMSZ.Counting.Cartans.OrbitTable.Atom.coefficient_character, BMSZ.Counting.Cartans.OrbitTable.Atom.distinct_characters, BMSZ.Counting.Cartans.OrbitTable.Atom.regular_characters}
+  \leanok
+  Fix a regular origin $\mu$ in the coset. Write the argument of
+  $\Gamma$ as displacement from $\mu$. On each Cartan $H$ choose
+  a reference imaginary shift $\delta_0$. Multiply $\Gamma_0$ by
+  the correction character with differential
+  $\delta_0-\delta(\xi)$. The normalized character has differential
+  $\xi\mu+\delta_0$. It determines the triple in these coordinates.
+  Distinct normalized characters, extended by zero to the other
+  Cartans, are linearly independent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equal normalized characters have equal differentials. Regularity
+  implies that the frames agree. Cancel their common correction
+  character pointwise and use
+  $\Gamma_{\nu+\beta}=\Gamma_\nu\otimes\xi(\beta)$ to recover the
+  entire family. On a single Cartan the linear independence of
+  distinct multiplicative characters gives a coefficient functional
+  for each character. Compose this functional with restriction to
+  that Cartan.
+\end{proof}
+
+\begin{lemma}[The returning real Weyl element]
+  \label{lem:matrix_regular_return}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.RealLabels}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.RealLabels.unique, BMSZ.Counting.Cartans.OrbitTable.RealLabels.returned, BMSZ.Counting.Cartans.OrbitTable.RealLabels.returning, BMSZ.Counting.Cartans.OrbitTable.RealLabels.returning_eq, BMSZ.Counting.Cartans.OrbitTable.RealLabels.inverse_lift, BMSZ.Counting.Cartans.OrbitTable.RealLabels.reindex, BMSZ.Counting.Cartans.OrbitTable.RealLabels.square, BMSZ.Counting.Cartans.OrbitTable.RealLabels.label, BMSZ.Counting.Cartans.OrbitTable.RealLabels.change}
+  \leanok
+  \uses{thm:matrix_chamber_lifts}
+  Model the quotient in Counting (4.3) by a map from triples to
+  the matrix parameter space. Its fibres on a fixed Cartan are
+  real Weyl orbits. The cross action commutes with the real Weyl
+  action and descends by (4.5). For the chosen triple $x_i$ above
+  a row origin and $k$ in the row stabilizer there is a unique
+  real Weyl element $r$ with $rx_i=k\times x_i$.
+  In the signed coordinates of the row it represents the lift
+  of $k^{-1}$. The term at $(n,uk)$ equals that at $(nr,u)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Existence follows from the quotient property. A real Weyl
+  element acts on the left of the signed frame by a faithful
+  representation. Cancellation proves uniqueness. On the seed
+  frame $q$ one has $rq=q\,\mathrm{right}(k^{-1})$, which identifies
+  $r$. Commuting $u$ with $r$ gives the term identity.
+\end{proof}
+
+\begin{lemma}[Separation on the regular locus]
+  \label{lem:matrix_regular_locus}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.RealLabels.Terms, BMSZ.Counting.Cartans.OrbitTable.RealLabels.term, BMSZ.Counting.Cartans.OrbitTable.RealLabels.assigned, BMSZ.Counting.Cartans.OrbitTable.RealLabels.term_injective, BMSZ.Counting.Cartans.OrbitTable.RealLabels.parameter, BMSZ.Counting.Cartans.OrbitTable.RealLabels.parameter_injective, BMSZ.Counting.Cartans.OrbitTable.RealLabels.character, BMSZ.Counting.Cartans.OrbitTable.RealLabels.independent, BMSZ.Counting.Cartans.OrbitTable.RealLabels.numerator}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.RealLabels.Locus, BMSZ.Counting.Cartans.OrbitTable.RealLabels.Locus.Values, BMSZ.Counting.Cartans.OrbitTable.RealLabels.Locus.restrict, BMSZ.Counting.Cartans.OrbitTable.RealLabels.Locus.continuous_on, BMSZ.Counting.Cartans.OrbitTable.RealLabels.Locus.independent, BMSZ.Counting.Cartans.OrbitTable.RealLabels.Locus.numerator}
+  \leanok
+  \uses{lem:matrix_regular_atom,lem:matrix_regular_return,lem:matrix_character_move}
+  Assume that the regular locus of each Cartan is dense and the
+  normalized characters are continuous. Take one representative
+  per parameter point and all its real Weyl translates.
+  The normalized characters remain independent when restricted
+  to regular elements. They supply the numerator of
+  Lemma~\ref{lem:matrix_character_move}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The quotient of a real Weyl translate remembers the point.
+  For fixed point, freeness on the frame remembers the translating
+  element. The first lemma therefore applies to the whole list.
+  A finite linear combination vanishing on regular elements
+  vanishes everywhere by continuity. Reindex by the returning
+  element of the second lemma.
+\end{proof}
+
+\begin{proposition}[The common regular character input]
+  \label{prop:matrix_regular_characters}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.basis_from_restrictions}
+  \lean{BMSZ.Theory.Packet.Rows.Formula, BMSZ.Theory.Packet.Rows.Formula.basis, BMSZ.Theory.Packet.Rows.Formula.restrictions, BMSZ.Theory.Packet.Rows.Formula.standard, BMSZ.Theory.Packet.RegularCharacters, BMSZ.Theory.Packet.RegularCharacters.characterInput, BMSZ.Theory.Packet.RegularCharacters.standard, BMSZ.Theory.Packet.RegularCharacters.count}
+  \leanok
+  \uses{lem:matrix_character_strata,lem:matrix_regular_locus,prop:matrix_character_input}
+  The remaining standard module data are the identification of
+  the Langlands triples with the matrix parameters as above,
+  the Langlands indexing of the basal basis, and the classical
+  character restrictions for the standard vectors.
+  At $\mu$ and the simple translates $g^{-1}\mu$ these restrictions
+  vanish above their Cartan stratum. On that stratum, in fixed
+  imaginary orientations, they give the sum of normalized
+  characters at $gu$ with the imaginary signs of the real Weyl
+  elements. These hypotheses imply the standard character identity
+  for the integral Weyl group. With the common wall data, family
+  order and geometric cutoff they imply the packet count.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Map the reindexed basal basis to the proposed standard vectors.
+  In the kernel all pulled-back restrictions vanish. Apply
+  Lemma~\ref{lem:matrix_character_strata} at height zero to obtain
+  the zero subspace. This injective endomorphism is surjective by
+  finite dimensionality, so its images form a basis. Apply
+  Proposition~\ref{prop:matrix_character_input} with this basis
+  and the numerator just constructed.
+\end{proof}
