@@ -1,8 +1,7 @@
-# `swap_b0_cell` — Formalization-Ready Detailed Natural Language Proof
+# D 型边界格交换
 
-This document provides a step-by-step informal proof for the 13 PBP
-constraint verifications needed to define `swap_b0_cell`. Each step is
-written so that the corresponding Lean proof is mechanical.
+[Swap.lean](../CombUnipotent/CountingProof/Swap.lean) 中的 `swap_b0_cell` 交换边界格上的 r 和 c。
+下文逐项检查涂色条件，交换两次还原原图。
 
 ## Setup
 
@@ -238,8 +237,3 @@ The challenge in Lean is that when we write `refine ⟨⟨.D, ⟨σ.val.P.shape,
 Alternatively: use `simp only [show (⟨shape, paint, po⟩ : PaintedYoungDiagram).paint = paint from rfl]` to fold the projection.
 
 Alternatively: abstract the new PaintedYoungDiagram as a `let` before the `refine`, so the proofs operate on a single named entity.
-
-## Line-count estimate
-
-Each constraint is ~10-40 lines of Lean code. Total for all 13: ~250 lines.
-With proper refactoring using helper lemmas (e.g., case_at_b0, case_away_b0), this can be reduced to ~150-200 lines.

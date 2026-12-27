@@ -1,15 +1,33 @@
-# Blueprint: [BMSZ] Section 11 — Combinatorial Associated Cycles
+# Construction 第 11 节的组合证明
 
-> 第 11 节的详细证明见带标签的蓝图。引理 11.3、11.5、11.6 和命题 11.7、11.8 已有新的 [Lean 证明及范围说明](../../blueprint/src/chapters/status.tex)。符号修正见[论文勘误](../../../papers/BMSZ_combinatorial_corrections.md)。
+本文按 [JAMS 发表版](https://doi.org/10.1090/jams/1082)第 74–87 页排列。
+[勘误](../../../papers/BMSZ_combinatorial_corrections.md)列出修订的公式和适用范围。
+[旧代码核对表](lean_audit.md)说明如何区分通用引理和实际参数上的命题。
+[六型 AC 单射定理及证明](ac_injectivity.md)给出全体有序签名上的充要条件，并区分单项性、固定签名及表示包上的结论。
 
-Source: [BMSZ] [JAMS](https://doi.org/10.1090/jams/1082), pages 74–87.
+## 定理与证明入口
 
-## Lean 形式化（总览）
-- 核心：`CombUnipotent/MYD.lean`（ILS / AC.step / AC.fold / 早期 Section 11 引理）
-- 子模块：`CombUnipotent/MYD/Prop11_5_AtomicDischarge.lean`, `CombUnipotent/MYD/SignatureDecomp.lean`, `CombUnipotent/MYD/Lemma11_1_b.lean`
-- 索引：[INDEX.md](INDEX.md)
+在 B 型中合并两个标签，M 表示论文的 $\widetilde C$。以下先按好奇偶的对偶轨道叙述。
 
-## Dependency Map: Paper → Lean
+| 论文 | 结论与条件 | Lean 证明 |
+|---|---|---|
+| 引理 11.1 | BV 轨道至多一列，首对公式及带行列式位的双射 | [OrthogonalBase](../../CombUnipotent/MYD/OrthogonalBase.lean) |
+| 引理 11.2 | $C^*$ 的首对到非负偶数对的双射 | [QuaternionicBase](../../CombUnipotent/CountingProof/QuaternionicBase.lean) |
+| 引理 11.3、命题 11.4 | 原分拆上的完整尾列，双下降的像、逆映射和签名 | [AlgorithmTail](../../CombUnipotent/MYD/AlgorithmTail.lean)、[BDImage](../../CombUnipotent/MYD/BDImage.lean)、[BDInverse](../../CombUnipotent/MYD/BDInverse.lean) |
+| 引理 11.5、11.6，命题 11.7 | 两条整数循环公式及三条首对公式。分裂两支支撑不交且系数为一 | [IntegralBranches](../../CombUnipotent/MYD/IntegralBranches.lean) |
+| 命题 11.8 | 无重、非零及两种截断的非消失条件 | [OrthogonalTests](../../CombUnipotent/MYD/OrthogonalTests.lean)、[CycleWidth](../../CombUnipotent/MYD/CycleWidth.lean) |
+| 引理 11.9、11.10 | 异号扭转的障碍，尾签名的精确恢复判据 | [Crossing](../../CombUnipotent/MYD/Crossing.lean)、[SharpTailRecovery](../../CombUnipotent/MYD/SharpTailRecovery.lean) |
+| 引理 11.11、命题 11.12 | 一般 B、非空 D 上恢复行列式位和涂色的 $\varepsilon$ | [Determinant](../../CombUnipotent/MYD/Determinant.lean) |
+| 引理 11.13、11.14，命题 11.15 | 准区别的正交输入，构造并反演实际映射 | [BDQuasiInjection](../../CombUnipotent/MYD/BDQuasiInjection.lean)、[BDQuasiImage](../../CombUnipotent/MYD/BDQuasiImage.lean) |
+| 命题 11.16 | C、M 的下降像和唯一原像。空 M 恰好降到空 B⁺ | [CMImage](../../CombUnipotent/MYD/CMImage.lean)、[CMDescentTotal](../../CombUnipotent/MYD/CMDescentTotal.lean) |
+| (11.24)–(11.29) | 首对为原始对时，跨签名的标记图双射、交换方块与整数系数恢复 | [FirstPrimitiveSquare](../../CombUnipotent/MYD/FirstPrimitiveSquare.lean) |
+| (11.30)–(11.33) | 平衡时两支的支撑互斥，第二个签名出现当且仅当下降尾字为 d | [BalancedTheta](../../CombUnipotent/MYD/BalancedTheta.lean)、[CMDescentTotalRecovery](../../CombUnipotent/MYD/CMDescentTotalRecovery.lean) |
+| 命题 11.17 | 一般 C、M 的非零性与签名恢复，准区别时的双射 | [CycleNonzero](../../CombUnipotent/MYD/CycleNonzero.lean)、[DescentSignature](../../CombUnipotent/MYD/DescentSignature.lean)、[CMQuasi](../../CombUnipotent/MYD/CMQuasi.lean) |
+| 命题 11.18–11.19 | 四元数型的实际形状、全体选择和下降签名 | [QuaternionicExtended](../../CombUnipotent/CountingProof/QuaternionicExtended.lean)、[QuaternionicDescent](../../CombUnipotent/CountingProof/QuaternionicDescent.lean) |
+| 命题 11.20–11.21，引理 11.22 | 四元数型的单下降、双下降和逐行递归 | [Quaternionic](../../CombUnipotent/CountingProof/Quaternionic.lean)、[QuaternionicCycle](../../CombUnipotent/CountingProof/QuaternionicCycle.lean) |
+| 推回命题 4.10–4.13 | 固定实形式上的标记图和签名纤维，几何识别另列 | [FixedForm](../../CombUnipotent/MYD/FixedForm.lean)、[FixedFormCount](../../CombUnipotent/MYD/FixedFormCount.lean)、[QuaternionicExtended](../../CombUnipotent/CountingProof/QuaternionicExtended.lean) |
+
+## 定义对应表
 
 | Paper | Lean declaration | Status |
 |-------|-----------------|--------|
@@ -21,7 +39,10 @@ Source: [BMSZ] [JAMS](https://doi.org/10.1090/jams/1082), pages 74–87.
 | Eq (9.19) T^2=id | `charTwistCM_involutive` | proved |
 | Eq (9.20) augment | `ILS.augment` | formalized |
 | Eqs (9.21)–(9.22) truncate | `ILS.truncate` | formalized |
-| Eq (9.31)-(9.32) theta lift | `ILS.thetaLift_{DC,CD,BM,MB}` | formalized |
+| (9.26)–(9.29) 截断 | [有类型的截断与忘标记](../../blueprint/src/chapters/nonvanishing.tex) | 有符号的截断在 B、D 上只有零截量能在所有标记下下降 |
+| (9.31) 缺陷 | [TypedThetaTarget](../../CombUnipotent/MYD/TypedThetaTarget.lean)、[StarMarkErratum](../../CombUnipotent/MYD/StarMarkErratum.lean) | 增广用 $(\delta,\delta)$，好提升的 $\delta=0$ |
+| (9.32) 指数 | `ILS.thetaLift_{DC,CD,BM,MB}` | $B\to M$ 取 $(p'-q'+1)/2$，含分裂两支 |
+| §9.5 单步系数 | [ThetaCoeff](../../CombUnipotent/MYD/ThetaCoeff.lean) | 固定源签名的偏逆及核，独立于递归标签的单射判据 |
 | Eq (11.2) AC recursion | `AC.step`, `AC.fold` | formalized |
 | Eq (3.3) signature | `PBP.signature` | formalized |
 | Eq (3.6) epsilon | `PBP.epsilon` | formalized |
@@ -56,7 +77,9 @@ Source: [BMSZ] [JAMS](https://doi.org/10.1090/jams/1082), pages 74–87.
 `DualPart.lemma_11_5_a`、`DualPart.lemma_11_5_b`、`DualPart.prop_11_7_split`
 和 `DualPart.prop_11_8`，并单独处理不足两步的输入。
 
-## 后续结果
+## 引理 11.9–11.10 的修订
 
-[证明状态与范围](../../blueprint/src/chapters/status.tex) 列出后续引理、
-各型的输入条件、所引用的表示论定理及尚待补全的步骤。
+若 $r_2=r_3>0$，双下降后使用引理 11.9 需要 $r_3>r_5$。
+在原有截断比较前提下，即使不加行长假设，尾签名相等也恰好等价于两条尾列对 $c$ 的出现与否一致。
+[例外模式的证明](../../blueprint/src/chapters/quasi.tex)同时处理正、负两种截断，
+给出每种情形在 B、D 两型上的整族构造。引理 11.13 已经有准区别假设，不受这个修订影响。

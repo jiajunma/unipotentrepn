@@ -2,12 +2,9 @@
 
 ## Context
 
-This is the balanced-case recursive step for Prop 10.11 D-type in its
-*total-count form*. Together with the already-proved
-`card_PBPSet_D_primitive_step`, it will give the full recursive formula
-for `|PBPSet .D μP μQ|` matching `countPBP .D` from Counting.lean, with
-the single remaining sorry being `fiber_card_balanced_RC_aggregate`
-(which is a purely combinatorial symmetry fact about the RC class).
+[LiftRC.lean](../CombUnipotent/CountingProof/LiftRC.lean) proves the balanced step
+for the total number of paintings in Proposition 10.11. The RC part uses
+the [aggregate identity](RC_aggregate_detailed.md).
 
 ## Notation
 
@@ -65,7 +62,7 @@ via `Finset.sum_congr`.
 **Proof:** Direct application of `fiber_card_balanced_RC_aggregate`.
 
 **Dependencies:**
-- `fiber_card_balanced_RC_aggregate` ⚠️ **sorry** (leaf)
+- `fiber_card_balanced_RC_aggregate`
 
 ### Part 3: SS contribution
 
@@ -152,17 +149,3 @@ Derivation from our hypotheses:
 
 Therefore `μP.colLen 0 - μQ.colLen 0 ≥ 1`, so `μP.colLen 0 > μQ.colLen 0`.
 This gives `hQP_lt` by `omega`.
-
-## Summary of dependencies
-
-```
-card_PBPSet_D_balanced_step
-├── card_PBPSet_eq_sum_fiber ✓
-├── fiber_card_balanced_DD ✓
-├── fiber_card_balanced_RC_aggregate ⚠️ sorry (unchanged)
-├── fiber_card_balanced_SS ✓
-├── tailCoeffs_total ✓ (for 4k simplification)
-└── Finset.sum manipulation lemmas (Mathlib)
-```
-
-No new sorries introduced.

@@ -1,122 +1,68 @@
-# Lemma 11.1 自然语言证明
+# 引理 11.1 的首项与双射
 
-## Lean 形式化
-- (a) empty: `lemma_11_1_a_empty`, `lemma_11_1_a_empty_first_entry` in `CombUnipotent/MYD.lean`
-- (a) r₁=1: `lemma_11_1_a_r1_one`, `lemma_11_1_a_r1_one_first_entry` in `CombUnipotent/MYD.lean`
-- (b) bijection: `lemma_11_1_b_bijection`, `lemma_11_1_b_bijection_concrete`, `PBPExt_at_r1_eq_1_D` in `MYD.lean`, `CombUnipotent/MYD/Lemma11_1_b.lean`
+[OrthogonalBase.lean](../../CombUnipotent/MYD/OrthogonalBase.lean) 中
+`DualPart.lemma_11_1_a` 和 `DualPart.lemma_11_1_b` 证明了 JAMS 第 75 页的完整陈述。
+输入条件取 BV 对偶 $\mathcal O$ 的首行长。记 $\lambda=\check{\mathcal O}$。
+`bd_zero_columns` 和 `bd_one_column` 给出全部情形。
 
-## 陈述
+| 型 | $\lambda$ | $r_1(\mathcal O)$ | $\lvert\mathcal O\rvert$ |
+|---|---|---|---|
+| D | $\varnothing$ | 0 | 0 |
+| B | $\varnothing$ | 1 | 1 |
+| B | $(2k),\ k>0$ | 1 | $2k+1$ |
+| D | $(2k+1,1),\ k\ge0$ | 1 | $2k+2$ |
 
-设 ★ ∈ {B, D}。
+首行长为 1 时选择集为空，下降图的深度为零。`signedFirstBD` 从实际循环读出
+加上行列式扭转的首标记。先消去行列式位，恢复原签名与涂色位，再用命题 3.15(b)
+从同一个空下降图恢复涂色。D 型零维的空表对应零行函数，只适用第 (a) 部分。
 
-**(a)** 若 $\mathbf{r}_1(\mathcal{O}) \leq 1$，则 $\mathcal{L}_\tau \in \text{MYD}_\star(\mathcal{O})$ 且
-$$\mathcal{L}_\tau = (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)_\star.$$
+## 递归基与提升
 
-**(b)** 若 $\mathbf{r}_1(\mathcal{O}) = 1$，则映射
-$$\text{PBP}^{\text{ext}}_\star(\check{\mathcal{O}}) \times \mathbb{Z}/2\mathbb{Z} \to \{(a,b) \in \mathbb{Z}\times\mathbb{Z} : |a|+|b| = |\mathcal{O}|\}, \quad (\tau, \epsilon) \mapsto (-1)^\epsilon \mathcal{L}_\tau(1)$$
-是双射。
+$B^+$、$B^-$ 的基分别为 $[(1,0)]$ 和 $[(0,-1)]$，$C,D,M$ 的基都是空图。
 
-## 记号约定
+提升到 $D$ 时取 $C$ 的空图，提升到 $B^\pm$ 时取 $M$ 的空图。
+空图的总签名和首列签名都为零。给定 $p,q\ge0$，提升就添上 $(p,q)$。
+正交群一侧的扭转只在 $\varepsilon_\tau=1$ 时改变第二个符号，所以结果为
+$[(p,(-1)^{\varepsilon_\tau}q)]$。见
+[递归基与单步公式](../../blueprint/src/chapters/main_bijection.tex)。
+源循环的条件由 `BDParam.column_base` 证明。
 
-- $|\mathcal{O}| = \sum_i r_i(\mathcal{O})$ 是 orbit 总格数。
-- $(a,b)_\star$ 表示 $\text{MYD}_\star$ 中第一位为 $(a,b)$、其余为 $(0,0)$ 的（唯一）标记 Young 图（若存在）。
-- $\mathcal{L}_\tau \in \mathbb{Z}[\text{MYD}_\star(\mathcal{O})]$ 由 (11.2) 递归定义。
+## D 型的单列族
 
-## 证明 (a)
+设 $k>0$，对偶分拆为 $(2k-1,1)$。首个候选行对的差为 $1$，后续差都为零，
+故选择集为空。左图只有高为 $k$ 的一列，右图为空。下降给出空的 $C$ 型涂色。
 
-### Case 1: $\mathbf{r}_1(\mathcal{O}) = 0$（空 orbit）
+[AlgorithmTail.lean](../../CombUnipotent/MYD/AlgorithmTail.lean) 中的
+`signedColumnD_bijective` 证明以下映射为双射，其中 $e\in\mathbb Z/2\mathbb Z$。
 
-此时 $|\mathcal{O}| = 0$，$\mathcal{O}$ 是空 Young 图。对应地 $\check{\mathcal{O}}$ 也是空 orbit。
+$$
+(\tau,e)\longmapsto (-1)^e(p_\tau,(-1)^{\varepsilon_\tau}q_\tau),
+\qquad |a|+|b|=2k\quad\text{对像 }(a,b).
+$$
 
-$\text{PBP}^{\text{ext}}_\star(\check{\mathcal{O}})$ 的元素 $\tau = (\iota_\wp, \mathcal{P}) \times (\jmath_\wp, \mathcal{Q}) \times \alpha$ 中 $\iota_\wp = \jmath_\wp = \emptyset$（空 shape），故 $\mathcal{P}, \mathcal{Q}$ 都是"空函数"。
+两个绝对值恢复签名。若两坐标均非零，两个符号就确定 $e$ 与 $\varepsilon_\tau$。
+若有一个坐标为零，由于 $d$ 对签名贡献 $(1,1)$，涂色中没有 $d$，
+故 $\varepsilon_\tau=1$，非零坐标确定 $e$。现在签名、$\varepsilon_\tau$
+和空的下降图共同恢复涂色，得到单射。计数递推给出 $4k$ 个涂色。
+添上 $e$ 后，定义域和目标的基数同为 $8k$，所以映射满射。
 
-由 (11.2) 的基础 case：
-$$\mathcal{L}_\tau := \begin{cases}(1,0)_\star & \alpha_\tau = B^+\\ (0,-1)_\star & \alpha_\tau = B^-\\ (0,0)_\star & \text{otherwise (D, C*, D*)}\end{cases}$$
+## B 型的空对偶分拆
 
-计算 $(p_\tau, q_\tau) = \text{Sign}(\tau)$（eq 3.3 加上 $\alpha$ 的修正项）：
-- 空 PBP 的基础 sign 都是 $(0,0)$。
-- $\alpha = B^+$ 贡献 $+1$ 到 $p$ 分量，故 Sign = $(1, 0)$。
-- $\alpha = B^-$ 贡献 $+1$ 到 $q$ 分量，故 Sign = $(0, 1)$。
-- 其他情形 Sign = $(0, 0)$。
+两种标签分别贡献 $(1,0)$ 和 $(0,-1)$，附加符号 $e$ 允许同时取负。
+四个像互异且穷尽 $|a|+|b|=1$ 的整点。见 `signedEmptyB_bijective` 和
+[带标签蓝图](../../blueprint/src/chapters/algorithm_tail.tex)。
 
-计算 $\varepsilon_\tau$（eq 3.6，$\varepsilon = 0$ 当且仅当 $\mathcal{P}$ 或 $\mathcal{Q}$ 第一列含 $d$）：
-- 空 PBP 没有任何 cells，尤其没有 $d$ 符号，故 $\varepsilon_\tau = 1$。
+## B 型的所有单列轨道
 
-验证 $\mathcal{L}_\tau = (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)_\star$：
+给定 $|a|+|b|=2k+1$。若 $a=0$，取尾类 $s$。若 $ab>0$，取尾类 $d$。
+其余情形取尾类 $\{r,c\}$。`single_signs` 证明符号位可以选取，
+`bd_one_B` 给出签名 $(|a|,|b|)$ 的原像。`preimage_one_B` 把两者合并。
+两个 B 标签都属于定义域。这一论证也覆盖 $k=0$。
 
-| $\alpha$ | $p_\tau$ | $q_\tau$ | $\varepsilon_\tau$ | $(-1)^{\varepsilon_\tau} q_\tau$ | $(p_\tau, (-1)^{\varepsilon_\tau}q_\tau)_\star$ | $\mathcal{L}_\tau$ |
-|---|---|---|---|---|---|---|
-| $B^+$ | 1 | 0 | 1 | $-0 = 0$ | $(1, 0)_\star$ | $(1, 0)_\star$ ✓ |
-| $B^-$ | 0 | 1 | 1 | $-1$ | $(0, -1)_\star$ | $(0, -1)_\star$ ✓ |
-| 其他 | 0 | 0 | 1 | 0 | $(0, 0)_\star$ | $(0, 0)_\star$ ✓ |
+## 全 1 分拆为什么不能用来证明双射
 
-故 (a) 在 $\mathbf{r}_1 = 0$ 时成立。 $\square$
-
-### Case 2: $\mathbf{r}_1(\mathcal{O}) = 1$
-
-此时 $\mathcal{O}$ 是列向量（所有 $r_i = 1$），$|\mathcal{O}| = m$（行数）。对应的 $\check{\mathcal{O}}$：
-- $\star = B$: $\check{\mathcal{O}}$ 是 BV 对偶，单行 $(2m+1)$ 长，因为 B 型 odd total。实际上要分析行长决定的。
-- $\star = D$: $\check{\mathcal{O}}$ 是 single row of length $2m$。
-
-对 $\tau \in \text{PBP}^{\text{ext}}_\star(\check{\mathcal{O}})$，做一步 descent：
-$$\tau' = \nabla(\tau) \in \text{PBP}^{\text{ext}}_{\star'}(\check{\mathcal{O}}')$$
-
-其中 $\check{\mathcal{O}}'$ 是 $\check{\mathcal{O}}$ 去掉第一行，变成**空**（因为 $\check{\mathcal{O}}$ 单行）。这样 $|\check{\mathcal{O}}'| = 0$，落到 Case 1。
-
-应用 (11.2) 一次：
-$$\mathcal{L}_\tau = \check{\vartheta}^{s_\tau, \mathcal{O}}_{s_{\tau'}, \mathcal{O}'}(\mathcal{L}_{\tau'}) \otimes (0, \varepsilon_\tau)$$
-
-Base $\mathcal{L}_{\tau'}$ 来自 Case 1。由 (9.31)：theta lift $\check\vartheta$ 先做 $T^\gamma$（char twist），然后 augment by $(p_0, q_0)$；再应用 $\otimes (0, \varepsilon_\tau)$ 做 sign twist。
-
-**关键**：对于 $\mathbf{r}_1(\mathcal{O}) = 1$，$\mathcal{O}$ 只有一"层"，所以 theta lift 的 augment 参数 $(p_0, q_0)$ 直接等于 $(p_\tau - \text{shift}, q_\tau - \text{shift})$，其中 shift 来自已经计入 base case 的 $(\pm 1, 0)$ 或 $(0, \pm 1)$。
-
-具体计算（以 $\star = D$, $\check{\mathcal{O}} = [1]$ 为例）：
-- $\mathcal{L}_{\tau'}$ 来自 D 空 orbit：$\mathcal{L}_{\tau'} = (0,0)_D = []$（空 MYD）或单元 $(0,0)$。
-- Theta lift $C \to D$ augment：$\text{addp} = p_\tau - \text{sign}(\mathcal{L}_{\tau'})_1 - \text{fcSign}(\mathcal{L}_{\tau'})_2$。
-- 当 $\mathcal{L}_{\tau'} = (0,0)$ 时，sign = (0,0), fcSign = (0,0)，故 $\text{addp} = p_\tau$, $\text{addn} = q_\tau$。
-- 故 augment 后 $\mathcal{L} = [(p_\tau, q_\tau)]$。
-- 再做 $\otimes (0, \varepsilon_\tau)$：第一行 length 1（奇），$(p_\tau, q_\tau) \mapsto (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)$（eq 9.17 at index 0）。
-- 最终 $\mathcal{L}_\tau = (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)_\star$. ✓
-
-对 $\star = B$ 同理，theta lift $M \to B$ 给出类似结构。 $\square$
-
-## 证明 (b)
-
-若 $\mathbf{r}_1(\mathcal{O}) = 1$，由 (a)：每个 $\tau \in \text{PBP}^{\text{ext}}_\star(\check{\mathcal{O}})$ 对应 $\mathcal{L}_\tau(1) = (p_\tau, (-1)^{\varepsilon_\tau} q_\tau)$。
-
-映射 $(\tau, \epsilon) \mapsto (-1)^\epsilon \mathcal{L}_\tau(1) = (-1)^\epsilon (p_\tau, (-1)^{\varepsilon_\tau} q_\tau) = ((-1)^\epsilon p_\tau, (-1)^{\epsilon + \varepsilon_\tau} q_\tau)$.
-
-**单射性**：
-- 若两对 $(\tau_i, \epsilon_i)$ 映射到同一 $(a, b)$，由 $|a| = p_{\tau_i}$ 且 $p_\tau \geq 0$，sign 决定 $p_{\tau_1} = p_{\tau_2} = |a|$。
-- 类似 $q_{\tau_1} = q_{\tau_2} = |b|$。
-- Sign $(p_\tau, q_\tau)$ 由 $(\tau)$ 的 PBP 结构唯一确定——对于 $\mathbf{r}_1 = 1$（single column orbit），PBP 由 $\alpha$ 和每个 cell 的 paint 决定，它们各自地定义 $p_\tau, q_\tau$ 和 $\varepsilon_\tau$。
-- 所以 Sign 相等意味着 PBP 结构相等（对低秩 orbit 容易枚举）。具体地：$\tau$ 由 $(\alpha, \{paint of col 0 cells\})$ 决定，而 sign 和 $\varepsilon$ 分辨这些 paint。
-- $\epsilon$ 由 $a$ 的符号决定（或 $b$ 的相对 sign）。
-
-**满射性**：对任意 $(a, b)$ 且 $|a|+|b| = |\mathcal{O}| = m$，我们需要构造 $(\tau, \epsilon)$ 使 $(-1)^\epsilon \mathcal{L}_\tau(1) = (a, b)$。
-- $p_\tau + q_\tau$（即 $|\mathcal{O}|$）必须 $= |a| + |b|$，由 $\text{sign}(\tau)_\text{total} = |\mathcal{O}|$ 保证。
-- 对每个 $(|a|, |b|)$ 带 $|a|+|b|=m$，存在正好一个 $\tau$ 使 Sign $= (|a|, |b|)$：即 $|a|$ 个 cells 贡献 $p$，$|b|$ 个 cells 贡献 $q$；具体是 B+/B- 的选择 + paint 符号的选择。
-- 选 $\epsilon \in \{0, 1\}$ 以匹配 $(a, b)$ 的符号组合（和 $\varepsilon_\tau$ 一起决定两个 $\pm$）。
-
-对 B 型（$|\mathcal{O}| = 2m+1$ odd）、D 型（$|\mathcal{O}| = 2m$ even），详细枚举可验证基数相等，配合单射即得双射。$\square$
-
-## 形式化策略
-
-对 Lean：
-1. **Part (a) $|\check{\mathcal{O}}|=0$**：直接验证 `AC.base γ` = 对应 $(p_\tau, (-1)^{\varepsilon_\tau}q_\tau)_\star$ 的 list。
-   - Lean 中 PBP 没有 "空 γ" 的 canonical construction；需要把 "空 PBP for γ" 定义为 $\tau_\emptyset(\gamma)$。
-2. **Part (a) $\mathbf{r}_1=1$**：用 AC.step 一次 + `thetaLift_CD/MB_first_entry` + `twistBD_first_entry`。
-3. **Part (b)**：计数即可；用 `surjectivity_from_counting`。
-
-当前 Lean 已有 `AC.base_first_entry`（第一项 $\geq 0$）；需补：
-- `AC.base_eq_formula γ τ` — 对空 PBP，AC.base γ 等于 $(p_\tau, (-1)^{\varepsilon_\tau}q_\tau)$ 列表
-- `lemma_11_1_a_r1_one` — 一步 descent 情形
-- `lemma_11_1_b_bijection` — 用 counting 导出 bijection
-
-## 规模估计
-
-- (a) $|\check{\mathcal{O}}|=0$: ~30 行 Lean（case analysis on γ）
-- (a) $\mathbf{r}_1=1$: ~100 行 Lean（one descent + theta lift + twist）
-- (b) bijection: ~80 行 Lean（counting + injectivity）
-
-合计约 **200 行**。分类为 **mirror**（模仿已有 AC.base + theta_lift 证明模式）。
+旧文件 [Lemma11_1_b.lean](../../CombUnipotent/MYD/Lemma11_1_b.lean)
+证明了 $\lambda=(1^{2m+2})$ 的基数等式。`bvCols_ones_D` 给出 BV 对偶的列高
+$(2,1^{2m})$。若 $m>0$，首标记的绝对值之和为 $c_1-c_2=1$，
+所需总量为 $2m+2$。`signed_ones_D_outside` 证明所有实际循环项和两种符号位都不满足
+目标条件。这是旧形式化的范围错误，论文引理 11.1 的陈述成立。

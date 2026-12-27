@@ -4,10 +4,13 @@
 
 [Read the tagged blueprint](https://jiajunma.github.io/unipotentrepn/reader.html) ·
 [Download the blueprint](docs/blueprint.pdf) ·
-[Two-page correction](papers/BMSZ_correction.pdf) ·
+[Corrections to both papers](papers/BMSZ_correction.pdf) ·
 [Integral correction](papers/BMSZ_integral_correction.pdf) ·
 [Signs and combinatorial corrections](papers/BMSZ_combinatorial_corrections.md) ·
-[Proof scope](lean/blueprint/src/chapters/status.tex)
+[Proof scope](lean/blueprint/src/chapters/status.tex) ·
+[Combinatorial proof index](lean/docs/blueprints/INDEX.md) ·
+[Earlier Lean statements](lean/docs/blueprints/lean_audit.md) ·
+[Original program audit](lean/docs/blueprints/program_audit.md)
 
 The corrections and the blueprint use the [JAMS edition of Construction
 and unitarity](https://doi.org/10.1090/jams/1082) published online
@@ -30,6 +33,11 @@ derives the Jordan ranks and real centralizer indices of the representatives
 in Appendix A. The [primitive forms](https://jiajunma.github.io/unipotentrepn/reader.html#chap:primitive)
 read the signed diagrams from the matrices and give the same signatures
 as the standard strings in (9.6).
+For the [Kostant–Sekiguchi correspondence](lean/CombUnipotent/Cayley/Correspondence.lean),
+Lean constructs the homomorphisms in (9.5), proves uniqueness up to
+compact conjugacy and [identifies the two signed diagrams](lean/CombUnipotent/Cayley/Fixed.lean)
+on each complex orbit. It uses the matrices of (9.2) with the factor
+$i$ on the real side.
 The [converse construction](https://jiajunma.github.io/unipotentrepn/reader.html#thm:all_representatives)
 realizes every signed summand for any fixed complement in (A.7).
 The [matrix cycle](https://jiajunma.github.io/unipotentrepn/reader.html#thm:matrix_cycle)
@@ -58,6 +66,13 @@ accepts decreasing positive rows, the group label and an ordered signature in
 complex dimensions. In Counting the orthogonal groups are special orthogonal.
 Use `.M` for the metaplectic group. The optional final argument distinguishes the
 two nonempty very even orbits of type D* according to (8.4), with default `.I`.
+
+The [coefficient formula for Proposition 10.11](lean/CombUnipotent/CountingProof/PrintedRecurrence.lean)
+uses the primitive pair test on the original partition. The two branches
+have the same [unique shift](lean/CombUnipotent/CountingProof/ShiftRigidity.lean)
+$r_2-1$. A different shift makes every coefficient in the required dimension
+zero and leaves the total count unchanged. For the [type D zero dual orbit](lean/CombUnipotent/CountingProof/SplitZero.lean)
+of positive rank, the signature polynomial is $n(xy)^{n-1}(x+y)^2$.
 
 ```lean
 import CombUnipotent.CountingProof.Count
@@ -97,8 +112,14 @@ keeping the parameters of each inducing factor.
 The [Cartan sum](https://jiajunma.github.io/unipotentrepn/reader.html#thm:cartan_count)
 starts from the corrected finite group inductions in Propositions 8.1 and 8.2.
 It proves the reduction at the [joint parity subgroup](https://jiajunma.github.io/unipotentrepn/reader.html#prop:joint_parity)
-and derives the very even exception. The coherent continuation formulas
-and the identification of the Lusztig cell labels remain inputs.
+and derives the very even exception. The [integral Cartan calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:integral_cartans)
+reduces the contribution of the Cartan subgroups to the specified
+representatives. The [external inputs](lean/CombUnipotent/LocalAssumptions.lean)
+include the representation-theoretic translation and filtration results.
+For the [split zero dual orbit](https://jiajunma.github.io/unipotentrepn/reader.html#thm:split_zero)
+in $\mathrm{SO}(n,n)$, the even Cartan stabilizers and the signature
+recurrence independently give $2n$ for every $n>0$. The extra prime
+in Proposition 8.2 counts the all-$c$ orbit twice.
 The [string calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:weights)
 gives the doubled infinitesimal character, the integral Weyl group,
 the two indices in (6.22) and the dominant representatives in Lemma 6.6.
@@ -174,27 +195,86 @@ that no descent check fails. On every ordinary good-parity orbit,
 the [integral cycle](https://jiajunma.github.io/unipotentrepn/reader.html#thm:integral_cycle)
 of each input is nonzero, with coefficient one on its support. The two
 one-box truncations satisfy [Proposition 11.8](https://jiajunma.github.io/unipotentrepn/reader.html#thm:orthogonal_nonzero).
+[Lemma 11.1](lean/CombUnipotent/MYD/OrthogonalBase.lean) recovers the
+painting and determinant bit from the first mark when the BV dual
+has one column. The all-ones dual partition in type D has the same
+cardinality formula, but its BV dual has more than one column in size
+greater than two.
 The [fixed-form bijections](https://jiajunma.github.io/unipotentrepn/reader.html#thm:fixed_form)
 recover all markings for quasi-distinguished dual partitions in B, C, D
 and the metaplectic case. The [row hypothesis for Lemma 11.10](https://jiajunma.github.io/unipotentrepn/reader.html#thm:tail_recovery)
-is automatic there. The [six-row example](https://jiajunma.github.io/unipotentrepn/reader.html#prop:equal_rows)
-explains its role outside that range.
+is automatic there. For both types the [exact comparison](lean/CombUnipotent/MYD/SharpTailRecovery.lean)
+only needs one additional bit, the presence of $c$ in the tail.
+[Two families](lean/CombUnipotent/MYD/RepeatedRows.lean) realize all possible
+unequal signature patterns, for both positive and negative truncation.
+The [type D endpoint theorem](lean/CombUnipotent/MYD/EndpointFailure.lean)
+characterizes every two-element fibre of the printed descent.
 For the [quaternionic types](https://jiajunma.github.io/unipotentrepn/reader.html#thm:qfull)
 the iterated lift gives every typed signed diagram of the BV shape once.
 The computation includes every primitive selection, the non-quasi-distinguished
 case and the restriction to each real form.
+The [descent rules](lean/CombUnipotent/CountingProof/QuaternionicShiftUnique.lean)
+determine the target uniquely from the retained $r$ positions.
+[Lemma 11.2](lean/CombUnipotent/CountingProof/QuaternionicBase.lean) identifies
+the allowed first pairs. In [equation (11.37)](lean/CombUnipotent/CountingProof/QuaternionicDescent.lean)
+the common cycle has type $C^*$ on the BV dual of the tail.
+
+#### When does the complete marked cycle determine a label?
+
+Fix a good-parity dual partition with row lengths $r_i$ numbered from 1
+and extended by zeros. Keep every term of the cycle with its marking
+and coefficient. The [injectivity theorem](lean/docs/blueprints/ac_injectivity.md)
+gives the following necessary and sufficient conditions for injectivity
+on **every ordered signature**.
+
+| Type | Row condition |
+|---|---|
+| $B,D$ | $r_i=0$ or $r_i>r_{i+3}$ for each even $i\ge2$ |
+| $C,M=\widetilde C$ | $r_i=0$ or $r_i>r_{i+3}$ for each odd $i\ge3$ |
+| $C^*,D^*$ | Always |
+
+A forbidden block gives two distinct labels of one signature with
+[identical full cycles](lean/CombUnipotent/MYD/ACCollisionIff.lean).
+A specific signature can still be injective. The
+[fixed-signature decision procedure](lean/CombUnipotent/MYD/FixedACReport.lean)
+handles this separately in the four ordinary types.
+The [reduced procedure](lean/CombUnipotent/MYD/ChoiceReport.lean)
+compares only special paintings. It recovers the relative choice and
+determinant twist from one matching marked term, then checks the complete
+cycles, including multiplicities. Both procedures give the same verdict.
+The [singleton criterion](lean/CombUnipotent/MYD/QuasiCriterion.lean)
+tests equal adjacent pairs and is stronger.
+The [six-type theorem](lean/CombUnipotent/MYD/StarMarkLabels.lean)
+concerns combinatorial labels. The
+[passage to packets](lean/CombUnipotent/MYD/ACUniformPacket.lean)
+specifies the required representation-theoretic inputs.
+
+For [mixed parity](lean/docs/blueprints/mixed_ac.md), each ordinary
+type admits collisions even without four consecutive equal rows.
+The quaternionic cases are separated by their signed diagrams. The
+[twist criterion](lean/CombUnipotent/MYD/MixedACTwist.lean)
+also gives an exact threshold for a family of full orthogonal groups.
+
+#### Checking the proof and the blueprint
 
 The project pins Lean and mathlib to v4.37.1. From `lean/`, run
 `lake exe cache get` on a fresh checkout, then `lake build`.
+Run `lake env lean blueprint/Audit.lean` to check all declarations
+in the imported project modules, including private lemmas. The check
+permits only `propext`, `Quot.sound` and `Classical.choice`.
 Run `lake env lean blueprint/Reader.lean`
 to check each blueprint tag, Lean declaration and its axiom dependencies and
-write the static reader. The PDF uses the same chapters via
+write the static reader and the declaration index. The PDF uses the same chapters via
 `lean/blueprint/src/print.tex`. Run pdfLaTeX there until references settle.
 
 ## Historical Python package
 
-The code below documents the original implementation. Its B to M marking
-predates the [correction to the genuine twist](papers/BMSZ_combinatorial_corrections.md).
+The original implementation uses the earlier B to M marking. The
+[comparison with Lean](lean/docs/blueprints/program_audit.md)
+explains the choice of labels, signature coefficients, remaining
+primitive pairs and boundary cases. The
+[marking correction](papers/BMSZ_combinatorial_corrections.md)
+preserves equality of complete cycles.
 
 A Python package for the **combinatorics of unipotent representations of classical groups**.
 
@@ -284,10 +364,16 @@ The main verification and computation framework, matching DRC diagrams with loca
 - Packet display: `strLSpacket`, `getLSpacket`
 
 #### `recursive.py` - Signature Polynomial Counting
-Counting unipotent representations using recursive formulas with signature polynomials in p, q:
-- `countB`, `countC`, `countD`, `countM`, `countCS`, `countDS`
-- Returns (DD, RC, SS) triples tracking signature patterns
-- Unified API: `countunip(partition, rtype)`
+The dispatcher `countunip(partition, rtype)` uses positive row lengths
+in weakly decreasing order, subject to good parity.
+- `countB` and `countD` return triples (DD, RC, SS). The dispatcher adds
+  them to obtain a signature polynomial for one selection. B includes both labels.
+- `countC` and `countM` return integers that already include the choice
+  at the first pair. The remaining primitive pairs contribute a factor
+  of two each to the full count.
+- `countCS` returns a signature polynomial. `countDS` returns the
+  balanced count on nonempty input. On the empty DS input its call to
+  `countCS` fails an assertion. The mathematical count is one.
 
 #### `lsdrcgraph.py` - Visualization
 Generates Graphviz digraphs showing the theta lifting tree with DRC packet annotations.
@@ -359,24 +445,21 @@ The package requires:
 
 ## Usage
 
+For type D, supply a weakly decreasing tuple of positive odd row
+lengths with even total size. To read one signature at one selection,
+extract a single coefficient.
+
 ```python
-from combunipotent import *
+from combunipotent.recursive import countunip
 
-# Compute DRC diagrams for a type C partition
-drcs = dpart2drc((5, 3, 3, 1), rtype='C')
-
-# Compute local systems
-LSs = part2LS((4, 2, 2), rtype='C')
-
-# Count unipotent representations
-count = countunip((4, 2), rtype='D')
-
-# Barbasch-Vogan duality
-dual = dualBVW((5, 3, 1), rtype='C', partrc='c')
-
-# Generate lifting graph visualization
-svg = gen_lift_graph((5, 3, 3, 1), rtype='C')
+def selected_D(rows, i, j):
+    polynomial = countunip(rows, rtype="D")
+    return polynomial.get((i, j), 0)
 ```
+
+For the full D count multiply by two for every primitive pair.
+The [validated Lean entry point](lean/CombUnipotent/CountingProof/Count.lean)
+includes these factors and checks the input.
 
 ## Command-Line Tools
 

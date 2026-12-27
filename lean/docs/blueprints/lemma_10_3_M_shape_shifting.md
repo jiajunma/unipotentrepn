@@ -24,16 +24,13 @@ Reference: [BMSZb] Section 10.2, Lemma 10.3.
 
 设 τ 是 M 型 PBP，P.shape = μP，Q.shape = μQ。
 
-存在两种交错（interleaving）情况：
+设 p = P.colLen(0)，q = Q.colLen(0)。交换首列后两个形状仍为 Young 图的条件是
 
-**(A) (1,2) ∉ ℘（右交错）**: P.colLen(0) ≥ Q.colLen(0) ≥ P.colLen(1) ≥ Q.colLen(1) ≥ ...
+- q ≥ P.colLen(1)。
+- p ≥ Q.colLen(1)。
 
-**(B) (1,2) ∈ ℘（左交错）**: Q.colLen(0) ≥ P.colLen(0) ≥ Q.colLen(1) ≥ P.colLen(1) ≥ ...
-
-两种情况的共同性质（设 p = P.colLen(0), q = Q.colLen(0)）：
-- **Shape 有效性条件**：q ≥ P.colLen(1) 且 p ≥ Q.colLen(1)。
-  - 情况 A：q ≥ P.colLen(1)（交错）；p ≥ q ≥ Q.colLen(1)（交错+单调）。✓
-  - 情况 B：p ≥ Q.colLen(1)（交错）；q ≥ p ≥ P.colLen(1)（交错+单调）。✓
+前者保证新左图首列不短于次列，后者保证新右图首列不短于次列。其余列各自保持原来的单调性。
+任意选择集上的换形见[逐对换形](../../blueprint/src/chapters/pair_shift.tex)。
 
 ---
 

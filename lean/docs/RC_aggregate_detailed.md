@@ -1,7 +1,10 @@
-# Detailed informal proof: `fiber_card_balanced_RC_aggregate`
+# Type D balanced fibers in the RC class
 
-Every step must be trivial equality substitution. This document is the formalization-ready
-reference for all remaining RC-aggregate proofs.
+[Swap.lean](../CombUnipotent/CountingProof/Swap.lean) proves
+`r_sub_card_eq_c_sub_card` by [exchanging the boundary cell](swap_b0_cell_detailed.md).
+[LiftRC.lean](../CombUnipotent/CountingProof/LiftRC.lean) proves
+`fiber_card_balanced_R`, `fiber_card_balanced_C`, `X_r_plus_X_c_eq_two_scTotal`
+and `fiber_card_balanced_RC_aggregate`.
 
 ## Setup
 
@@ -376,11 +379,3 @@ Use `Finset.sum_congr`.
 **[8]**: Symmetric use of Phase 1.
 
 **[9]**: `|A ⊔ B| = |A| + |B|` for disjoint finsets.
-
-## Dependencies summary
-
-- Phase 1 (already proved): `r_sub_card_eq_c_sub_card`.
-- Lemma R (to prove): fiber size for R_sub. Requires new lift infrastructure.
-- Lemma C (to prove): fiber size for C_sub. Requires new lift infrastructure.
-- Lemma 3 (to prove): arithmetic.
-- Combine (to prove): sum manipulation + [1]-[9] above.
