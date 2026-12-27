@@ -1,0 +1,109 @@
+\chapter{Refining the given isotropic flag}
+\label{chap:fine_refine}
+
+There are two orders in the proof of Counting, Proposition 9.3.
+Induction in stages refines the given flag in the original
+block order. The split parameter lists the trivial blocks first.
+We keep the flag fixed and renumber its compact diagonal entries.
+This works even when blocks of different sizes have to change places.
+
+\begin{lemma}[Refining every real block]
+  \label{lem:fr_diagonal}
+  \lean{BMSZ.Theory.FineRefine.Thin, BMSZ.Theory.FineRefine.diagonal, BMSZ.Theory.FineRefine.singleton_thin, BMSZ.Theory.FineRefine.standard_of_diagonal, BMSZ.Theory.FineRefine.thin_of_diagonal, BMSZ.Theory.FineRefine.reindex, BMSZ.Theory.FineRefine.reindex_entry, BMSZ.Theory.FineRefine.reindex_orth, BMSZ.Theory.FineRefine.reindex_diagonal, BMSZ.Theory.FineRefine.reorder, BMSZ.Theory.FineRefine.reorder_orth, BMSZ.Theory.FineRefine.reorder_thin, BMSZ.Theory.FineRefine.reorder_projected}
+  \leanok
+  \uses{lem:fe_real,lem:fm_blocks}
+  An orthogonal real block upper triangular matrix whose
+  diagonal blocks are also upper triangular is diagonal.
+  Every numbering of its slots yields an orthogonal diagonal
+  matrix, with the same projected matrix in the original
+  coordinates when these labels are changed consistently.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The off-block entries vanish by orthogonality. Inside each
+  diagonal block the inverse is upper triangular and is the
+  transpose, so the strictly upper entries vanish as well.
+  Relabel rows and columns by the same permutation.
+\end{proof}
+
+\begin{proposition}[The nested parabolic]
+  \label{prop:fr_minimal}
+  \lean{BMSZ.Theory.FineRefine.blocks, BMSZ.Theory.FineRefine.minimal, BMSZ.Theory.FineRefine.le, BMSZ.Theory.FineRefine.mem_minimal, BMSZ.Theory.FineRefine.inclusion, BMSZ.Theory.FineRefine.factors, BMSZ.Theory.FineRefine.factors_eq, BMSZ.Theory.FineRefine.blocks_continuous, BMSZ.Theory.FineRefine.minimal_closed, BMSZ.Theory.FineRefine.factors_continuous}
+  \leanok
+  \uses{prop:fm_projection,lem:fm_closed}
+  Let $\beta:P_b\to \prod_j\mathrm{GL}_{b_j}(\mathbb R)$ be the
+  block quotient of the isotropic parabolic and $B_b$ the product
+  of the upper triangular subgroups. Then
+  $P_0=\beta^{-1}(B_b)$ is a closed subgroup in the original
+  classical group. The maps $P_0\to P_b$ and $P_0\to B_b$
+  commute with the respective inclusions and block maps.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each diagonal block is continuous in the matrix and its inverse.
+  The product Borel is closed by its zero-entry equations.
+  Pull back inside $P_b$ and use the closed inclusion of $P_b$
+  into the ambient group.
+\end{proof}
+
+\begin{proposition}[Sorting after compact restriction]
+  \label{prop:fr_projection}
+  \lean{BMSZ.Theory.FineRefine.intersection, BMSZ.Theory.FineRefine.into, BMSZ.Theory.FineRefine.compactBlocks, BMSZ.Theory.FineRefine.compact_orth, BMSZ.Theory.FineRefine.compact_thin, BMSZ.Theory.FineRefine.compact_onto, BMSZ.Theory.FineRefine.sortedBlocks, BMSZ.Theory.FineRefine.sorted_onto, BMSZ.Theory.FineRefine.projection}
+  \leanok
+  \uses{prop:fr_minimal,lem:fr_diagonal,prop:fm_projection}
+  For every numbering $f$ of the slots, $K\cap P_0$ projects
+  onto the orthogonal subgroup of the singleton composition in
+  the order $f$. The matrix on the fixed compact quotient
+  agrees with this projection in the relabeled coordinates.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Restrict the compact block projection and apply
+  Lemma~\ref{lem:fr_diagonal}. Conversely, take an orthogonal
+  singleton matrix and use $f^{-1}$ to put its diagonal in block
+  order. The compact block lift belongs to $P_0$ since the
+  new diagonal blocks are triangular.
+\end{proof}
+
+\begin{lemma}[The two presentations of the parameter]
+  \label{lem:fr_split}
+  \lean{BMSZ.Theory.FineRefine.sorted_entry, BMSZ.Theory.FineRefine.sorted_character, BMSZ.Theory.FineRefine.restriction, BMSZ.Theory.FineRefine.split, BMSZ.Theory.FineRefine.split_formula, BMSZ.Theory.FineRefine.split_restriction, BMSZ.Theory.FineRefine.split_continuous}
+  \leanok
+  \uses{prop:fr_projection,prop:ft_character,thm:gp_split}
+  Pull back the positive split principal-series character of the
+  block groups along $P_0\to B_b$. On $P_0$ this character equals
+  \[
+       (\delta_{B_b}^{1/2}\circ\beta)
+       \prod_j\operatorname{sgn}(\det\beta_j)^{\varepsilon_j}.
+  \]
+  On $K\cap P_0$ it is the ordered singleton painting of the same
+  split parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first equation is the positive-root calculation on
+  each real block. On the compact diagonal, the entry at $f(t)$
+  equals the $t$-entry of $\beta$. Reindex the product
+  defining the character and apply Proposition~\ref{prop:ft_character}.
+\end{proof}
+
+\begin{theorem}[One compact family for the nested models]
+  \label{thm:fr_model}
+  \lean{BMSZ.Theory.FineRefine.ordinary, BMSZ.Theory.FineRefine.genuineSplit, BMSZ.Theory.FineRefine.genuine_formula, BMSZ.Theory.FineRefine.genuine}
+  \leanok
+  \uses{lem:fr_split,thm:ft_model,thm:fm_model}
+  The principal series on $P_0$ obtained from these real blocks
+  has the same admissible exterior test family of degree one as
+  the induction on $P_b$. On the metaplectic cover the genuine
+  character of $P_0$ is obtained by restricting the chosen lift
+  on $P_b$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The normalized section model and the computed compact
+  projection give the ordinary result. For the genuine result
+  multiply both inducing characters by the same fourth-root
+  character and apply the genuine compact test. This step
+  uses no equivalence between principal series related by
+  a permutation of the real exponents.
+\end{proof}

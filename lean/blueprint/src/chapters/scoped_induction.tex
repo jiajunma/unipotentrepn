@@ -8,20 +8,77 @@ the actual actions, including the twist on the shorter tower.
 
 \begin{definition}[Tests at an orbit]
   \label{def:scoped_orbit}
-  \lean{BMSZ.Theory.OrbitFrame, BMSZ.Theory.OrbitFrame.P, BMSZ.Theory.OrbitFrame.PrimitiveTheory, BMSZ.Theory.OrbitFrame.category}
+  \lean{BMSZ.Theory.OrbitFrame, BMSZ.Theory.OrbitFrame.P, BMSZ.Theory.OrbitFrame.orbit, BMSZ.Theory.OrbitFrame.ranks, BMSZ.Theory.OrbitFrame.BoundedBK, BMSZ.Theory.OrbitFrame.PrimitiveTheory, BMSZ.Theory.OrbitFrame.category}
   \leanok
-  \uses{def:ten_stage,def:ten_associated}
+  \uses{def:ten_stage,def:ten_associated,def:bv_full}
   Fix a stage $S$. Use the one-parameter groups obtained by
   lifting the standard matrix directions to its finite cover.
-  Choose the open-orbit points with their rank tests.
-  The primitive-ideal hypothesis for these tests has three parts.
-  A good filtration reads the weak cycle at the specified points.
-  In the associated category the infinitesimal character of
-  $\check{\mathcal O}$ on a nonzero irreducible object implies
-  the required annihilator. Conversely a nonzero irreducible
-  object in the category with that annihilator has a good
-  filtration whose graded support meets one of the open points.
+  Apply Definition~\ref{def:bv_full} to the complete dual partition
+  of $S$, including the rows of bad parity. Take the column lengths
+  of the resulting Young diagram. Use one matrix representative for
+  each open orbit of this shape. The registered inputs depend on
+  the parity of the dual partition.
+  \begin{enumerate}
+    \item In good parity use the two classical assertions of
+      Lemma~10.8 of the paper. On a nonzero irreducible object
+      of the bounded category the infinitesimal character of
+      $\check{\mathcal O}$ implies the required algebraic
+      annihilator. For an object with this annihilator a good
+      filtration has graded support meeting an open point.
+    \item With a nonempty bad part use only the annihilator
+      assertion for a nonzero irreducible genuine smooth
+      representation on a complete Fréchet space in the bounded
+      category, with the prescribed infinitesimal character.
+  \end{enumerate}
 \end{definition}
+
+\begin{lemma}[The columns used at a stage]
+  \label{lem:scoped_columns}
+  \lean{BMSZ.Theory.OrbitFrame.orbit_column, BMSZ.Theory.OrbitFrame.orbit_good}
+  \leanok
+  \uses{def:scoped_orbit,lem:two_collapses,thm:bv_diagram}
+  At every index, with zero padding, the columns in
+  Definition~\ref{def:scoped_orbit} agree with the output of the
+  full collapse formula. For good parity their list equals the
+  list obtained by the pairwise rule of Definition~4.5 of the paper.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The collapse output is decreasing. Passing to its diagram and
+  reading the columns back removes exactly the terminal zeros.
+  For good parity Lemma~\ref{lem:two_collapses} identifies this
+  diagram with the one obtained by the pairwise rule. All columns
+  of the latter list are positive by Theorem~\ref{thm:bv_diagram}.
+\end{proof}
+
+\begin{lemma}[Ranks on every good filtration]
+  \label{lem:scoped_read}
+  \lean{BMSZ.Theory.GoodParameter.stageInput, BMSZ.Theory.OrbitFrame.Reads, BMSZ.Theory.OrbitFrame.paint, BMSZ.Theory.OrbitFrame.reading, BMSZ.Theory.GoodPrimitive.weak}
+  \leanok
+  \uses{lem:scoped_columns,prop:family_lines,lem:family_charts_adjoint,prop:ten_primitive_read}
+  At any painted stage use the assignment on stabilizer lines of
+  Proposition~\ref{prop:family_lines}. On every object in its
+  domain, forgetting the marks gives the ranks at the points of
+  Definition~\ref{def:scoped_orbit} for every good filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the four ordinary types the orbit formula uses the root type
+  of the painting. In the quaternionic types it uses type $C$ or
+  $D$ respectively. These are exactly the root types of the stage,
+  and its rows are the rows of the painting. These satisfy the
+  good-parity conditions, so Lemma~\ref{lem:scoped_columns} applies.
+
+  The domain supplies strong continuity, compact averages and
+  a separated locally convex topology. Apply
+  Lemma~\ref{lem:family_charts_adjoint} to get covariance of
+  the differential. The lifted directions are linear in the
+  matrix coordinates. The graded assignment underlying the
+  restriction to stabilizer lines therefore satisfies
+  Proposition~\ref{prop:ten_primitive_read}. This computes the
+  ranks even when the filtration used to test support differs
+  from the one realizing the marking.
+\end{proof}
 
 \begin{definition}[Classical hypotheses for the full lift]
   \label{def:scoped_row}
@@ -42,7 +99,7 @@ the actual actions, including the twist on the shorter tower.
   \lean{BMSZ.Theory.RowFrame.theory, BMSZ.Theory.OrbitFrame.scopedCategory, BMSZ.Theory.RowFrame.scopedTheory, BMSZ.Theory.RegisteredRow.theory, BMSZ.Theory.characterLaw, BMSZ.Theory.characterLaw_reset}
   \lean{BMSZ.Theory.RowFrame.Filtered.finiteTypes, BMSZ.LocalAssumptions.goodFiltration, BMSZ.LocalAssumptions.finiteTypes}
   \leanok
-  \uses{def:scoped_row,lem:ten_full_types,cor:ten_native_selected,prop:family_lines}
+  \uses{def:scoped_row,lem:scoped_read,lem:ten_full_types,cor:ten_native_selected,prop:family_lines}
   Suppose the target has dimension at least two. Use the cycle
   assignment of Proposition~\ref{prop:family_lines} on its prescribed
   orbit. Assume the registrations of Definition~\ref{def:scoped_row},
@@ -60,16 +117,18 @@ the actual actions, including the twist on the shorter tower.
   condition, a unitary form and the coefficient bounds. The
   predecessor condition gives both strict margins. Apply the
   first character rule to the twisted source. The real-form
-  comparison now gives a
-  reading for the selected full lift. Apply the second character
-  rule to read the action on the full output of (3.16).
+  comparison gives a reading for the selected full lift. Apply
+  the second character rule to read the action on the full
+  output of (3.16).
 
   By Proposition~\ref{prop:family_lines} this reading includes a
   good filtration for the same lifted matrix paths as the orbit
   tests. Lemma~\ref{lem:ten_full_types} gives finite multiplicities.
   This argument uses the induction conclusion only at the shorter
-  sequence. Apply the primitive-ideal hypothesis to the chosen
-  tests and the transfer identity to the two oscillator actions.
+  sequence. The target painting gives good parity, so we can
+  combine both registered primitive-ideal assertions with
+  Lemma~\ref{lem:scoped_read}. Apply the transfer identity
+  to the two oscillator actions.
   The twisted input meets the conditions for joint Howe duality.
 \end{proof}
 
@@ -78,14 +137,15 @@ the actual actions, including the twist on the shorter tower.
   \lean{BMSZ.Theory.ScalarModel, BMSZ.Theory.ScalarModel.origin, BMSZ.Theory.ModelRow, BMSZ.Theory.ModelRow.data, BMSZ.Theory.RegisteredPlan, BMSZ.Theory.RegisteredPlan.plan}
   \lean{BMSZ.Theory.GoodTower.selected, BMSZ.Theory.GoodTower.registered}
   \leanok
-  \uses{lem:scoped_theory,lem:ten_initial,cor:ten_native_selected,def:good_plan}
-  Fix the stages of a painting and all its tails. At the empty
+  \uses{lem:scoped_theory,lem:scoped_read,lem:ten_initial,cor:ten_native_selected,def:good_plan}
+  Fix the stages of a painting and all its tails with the cycle
+  assignment of Proposition~\ref{prop:family_lines}. At the empty
   painting supply a line with the stated action. At dimension
   at most one supply the linear groups, the scalar central
   action and the cycle reading for a line. At a larger target,
   given a source constructed by the preceding rows, supply a
-  registered row with the prescribed characters, the cycle
-  assignment on stabilizer lines and the real-form data of
+  registered row with the prescribed characters and the
+  real-form data of
   Corollary~\ref{cor:ten_native_selected}.
   These conditions give a lift plan. At dimension at least two
   the full lift used by the recursion has the stated registration.
@@ -93,7 +153,8 @@ the actual actions, including the twist on the shorter tower.
 \begin{proof}
   \leanok
   At the origin, combine the scalar action and the line reading
-  with the category of Definition~\ref{def:scoped_orbit}.
+  with the category of Definition~\ref{def:scoped_orbit}, using
+  Lemma~\ref{lem:scoped_read} for its rank formula.
   This also treats a small target. Otherwise both the target and
   the shorter stage have registered character actions.
   Lemma~\ref{lem:scoped_theory} provides the category and oscillator

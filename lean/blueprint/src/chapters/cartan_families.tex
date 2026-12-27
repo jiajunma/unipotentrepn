@@ -78,13 +78,13 @@ after restriction.
 
 \begin{definition}[Real Cartan frame coordinates]
   \label{def:cartan_frame_input}
-  \lean{BMSZ.Counting.Cartans.OrbitTable.fullRow, BMSZ.Counting.Cartans.OrbitTable.Space, BMSZ.Counting.Cartans.OrbitTable.start, BMSZ.Counting.Cartans.OrbitTable.Geometry, BMSZ.Theory.Packet.withCartans, BMSZ.Theory.Packet.CartanFrames, BMSZ.LocalAssumptions.cartanFrames}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.fullRow, BMSZ.Counting.Cartans.OrbitTable.Space, BMSZ.Counting.Cartans.OrbitTable.start, BMSZ.Counting.Cartans.OrbitTable.Geometry, BMSZ.Theory.Packet.withCartans, BMSZ.Theory.Packet.CartanFrames}
   \leanok
   \uses{def:packet,prop:cartan_family_tables}
-  Let $X$ be the real parameter set of Definition~4.2 and $Y$
-  the admissible signed frames modulo the real normalizer. In
-  the Lean interfaces these are the unions of the homogeneous
-  spaces of their respective tables. Cartan frame coordinates
+  Let $X$ be the disjoint union of the homogeneous spaces in a
+  given table for the parameters of Counting, Definition~4.2,
+  and $Y$ the admissible signed frames modulo the real normalizer.
+  Cartan frame coordinates
   consist of an isomorphism $e$ of the full cross groups preserving
   the specified integral embeddings, and a bijection $F\colon X\to Y$
   such that
@@ -92,9 +92,9 @@ after restriction.
     F(wx)=e(w)F(x),\qquad
     \eta_x(w)=\eta_{F(x)}(e(w))\quad\text{if }wx=x.
   \]
-  The signs are the imaginary root signs in (4.6). Constructing
-  these coordinates for a real group requires the classification
-  of its Cartans, their characters and the real Weyl action.
+  The signs are the imaginary root signs in (4.6).
+  Theorem~\ref{thm:matrix_packet_frames} constructs these
+  coordinates for the real matrix table of each packet.
 \end{definition}
 
 \begin{lemma}[Orbit and stabilizer comparison]
@@ -129,19 +129,18 @@ after restriction.
   remain empty.
 \end{proof}
 
-\begin{theorem}[The Cartan input to the packet count]
+\begin{theorem}[Counting in signed frame coordinates]
   \label{thm:cartan_frame_count}
   \lean{BMSZ.Theory.Packet.computed_frames, BMSZ.Theory.Packet.computed_parameters, BMSZ.Theory.Packet.computed_representatives, BMSZ.Theory.Packet.computed_charts}
   \lean{BMSZ.Theory.Packet.parameters_of_frames, BMSZ.Theory.Packet.representatives_of_frames, BMSZ.Theory.Packet.charts_of_frames}
   \lean{BMSZ.Counting.Cartans.OrbitTable.Geometry.term, BMSZ.Counting.Cartans.OrbitTable.Geometry.standard_iff, BMSZ.Theory.Packet.standard_of_frames, BMSZ.Theory.Packet.Associated.withCartans, BMSZ.Theory.Packet.WeakDuals.withCartans, BMSZ.Theory.Packet.reduce_with_cartans, BMSZ.Theory.Packet.reduce_with_frames}
   \leanok
-  \uses{prop:cartan_family_tables,lem:cartan_geometry,lem:real_inverse,thm:packet}
+  \uses{prop:cartan_family_tables,lem:cartan_geometry,thm:cartan_reps,lem:packet_reduction}
   Assume the translation, filtration, family order, weak dual and
-  geometric cutoff hypotheses of Theorem~\ref{thm:packet}.
-  The count follows from Theorem~4.5 for the real parameter set
-  together with Definition~\ref{def:cartan_frame_input}. If one
-  already has Theorem~4.5 in signed frame coordinates, that
-  formula suffices in place of these two inputs.
+  geometric cutoff hypotheses of Definition~\ref{def:packet}.
+  The count follows from Theorem~4.5 in signed frame coordinates.
+  Equivalently one can use Theorem~4.5 on any table equipped
+  with the comparison of Definition~\ref{def:cartan_frame_input}.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -151,6 +150,6 @@ after restriction.
   in the standard character formula agrees with the corresponding
   term in the signed frame coordinates. Changing only this table
   preserves both cell graphs, their edges, the Goldie data and
-  the weak duals. Theorem~\ref{thm:packet} now applies in the
+  the weak duals. Lemma~\ref{lem:packet_reduction} now applies in the
   computed coordinates.
 \end{proof}

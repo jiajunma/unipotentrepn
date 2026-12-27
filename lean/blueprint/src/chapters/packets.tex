@@ -138,7 +138,7 @@ and for the two orientations in type $D$.
   \lean{BMSZ.Counting.Cartans.external, BMSZ.Counting.Cartans.Matches.transfer, BMSZ.Counting.Cartans.Matches.product, BMSZ.Counting.Cartans.symplecticTrace, BMSZ.Counting.Cartans.orthogonalTrace, BMSZ.Counting.Cartans.symplectic_match, BMSZ.Counting.Cartans.orthogonal_match}
   \lean{BMSZ.Counting.Cartans.rightPair, BMSZ.Counting.Cartans.leftPair, BMSZ.Counting.Cartans.left_eq, BMSZ.Counting.Cartans.ranks, BMSZ.Counting.Cartans.left_rank, BMSZ.Counting.Cartans.right_rank, BMSZ.Counting.Cartans.good_D_off, BMSZ.Counting.Cartans.selectedRep, BMSZ.Counting.Cartans.selected_char}
   \lean{BMSZ.Counting.Cartans.SourceIndex, BMSZ.Counting.Cartans.index_eq, BMSZ.Counting.Cartans.integralPair, BMSZ.Counting.Cartans.sources, BMSZ.Counting.Cartans.FitsSource, BMSZ.Counting.Cartans.sources_match, BMSZ.Counting.Cartans.sourceKey, BMSZ.Counting.Cartans.sourceKey_compat, BMSZ.Counting.Cartans.source_table}
-  \lean{BMSZ.Counting.Cartans.OrbitTable.Sources, BMSZ.Counting.Cartans.OrbitTable.Sources.layout, BMSZ.Theory.Packet.CartanSources, BMSZ.Theory.Packet.charts_of_sources, BMSZ.Theory.Packet.cartanSources, BMSZ.Theory.Packet.cartanCharts}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Sources, BMSZ.Counting.Cartans.OrbitTable.Sources.layout, BMSZ.Theory.Packet.CartanSources, BMSZ.Theory.Packet.charts_of_sources}
   \leanok
   \uses{def:orbit_table,def:orbit_lists,thm:resolved_labels}
   Fix the real form, partition and branch. Group the cross-action
@@ -189,7 +189,7 @@ and for the two orientations in type $D$.
   \label{prop:cartan_parameters}
   \lean{BMSZ.Counting.Cartans.prod_inj, BMSZ.Counting.Cartans.join_inj, BMSZ.Counting.Cartans.paired_inj, BMSZ.Counting.Cartans.append_inj, BMSZ.Counting.Cartans.ordinary_inj, BMSZ.Counting.Cartans.attach_inj, BMSZ.Counting.Cartans.inducing_inj, BMSZ.Counting.Cartans.bSource_inj, BMSZ.Counting.Cartans.star_inj, BMSZ.Counting.Cartans.dMap_inj, BMSZ.Counting.Cartans.lineOf, BMSZ.Counting.Cartans.starLine, BMSZ.Counting.Cartans.dLine}
   \lean{BMSZ.Counting.Cartans.rowTrace, BMSZ.Counting.Cartans.pairRows, BMSZ.Counting.Cartans.pairRows_trace, BMSZ.Counting.Cartans.rowOf, BMSZ.Counting.Cartans.rowOf_trace, BMSZ.Counting.Cartans.symplecticRow, BMSZ.Counting.Cartans.symplecticRow_trace, BMSZ.Counting.Cartans.orthogonalRow, BMSZ.Counting.Cartans.orthogonalRow_trace, BMSZ.Counting.Cartans.Presentation, BMSZ.Counting.Cartans.ordinaryRows, BMSZ.Counting.Cartans.presentation, BMSZ.Counting.Cartans.modelRow, BMSZ.Counting.Cartans.modelRow_trace}
-  \lean{BMSZ.Counting.Cartans.OrbitTable.Parameters, BMSZ.Counting.Cartans.OrbitTable.Parameters.sources, BMSZ.Counting.Cartans.OrbitTable.Parameters.layout, BMSZ.Theory.Packet.CartanParameters, BMSZ.Theory.Packet.sources_of_parameters, BMSZ.Theory.Packet.cartanParameters}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Parameters, BMSZ.Counting.Cartans.OrbitTable.Parameters.sources, BMSZ.Counting.Cartans.OrbitTable.Parameters.layout, BMSZ.Theory.Packet.CartanParameters, BMSZ.Theory.Packet.sources_of_parameters}
   \leanok
   \uses{def:orbit_lists,def:orbit_table}
   For each set of discrete Cartan data use the cosets of the listed
@@ -218,42 +218,57 @@ and for the two orientations in type $D$.
   \uses{def:orbit_table,def:cc_catalogue,thm:resolved_labels,prop:cartan_parameters}
   Fix the dual partition, real form, branch, $W$, weight stabilizer,
   coherent modules before and after the associated-variety cutoff,
-  evaluation map, cell representations, family indices and orbit
-  table. Write $U$ for the finite set indexing the target basis.
+  evaluation map, cell representations and family indices. An
+  auxiliary orbit table allows changes of coordinates.
+  Write $U$ for the finite set indexing the target basis.
   Use the block coordinates for $W$ and the stabilizer inclusion.
   Theorem~\ref{thm:resolved_labels} determines the code of every simple
   representation in these coordinates.
-  The seven statements to be supplied are the translation rule, the
-  two cell filtrations, the ordered families with monotone cutoff, the
-  cell data with weak duals,
-  the geometric cutoff in these labels, the standard character formula
-  and the identification of individual real parameters with signed
-  frames, including their signs on returning elements.
-  Lemma~\ref{lem:cartan_geometry} supplies the representatives
-  used below from these coordinates. The equivalent description
-  by a full parameter matching is Theorem~\ref{thm:cartan_reps}.
-  The cell data include the reflection graphs,
-  the Goldie polynomials, their descent sets and the connectivity
-  hypothesis.
+  The first five inputs are the translation rule, the pair of
+  cell filtrations, the family order with monotone cutoff, the
+  cell data with weak duals and the geometric cutoff in these
+  labels. The cell data include the reflection graphs, the Goldie
+  polynomials, their descent sets and the connectivity hypothesis.
+  The sixth input is the standard character formula of Counting,
+  Theorem~4.5, restricted to the integral group and written on
+  the matrix Cartans of Definition~\ref{def:matrix_packet}.
 \end{definition}
 
-\begin{theorem}[Counting with named hypotheses]
-  \label{thm:packet}
-  \lean{BMSZ.Theory.Packet.Associated.attached, BMSZ.Theory.Packet.WeakDuals.paired, BMSZ.Theory.Packet.reduce_count, BMSZ.Theory.Packet.count_eq, BMSZ.Theory.Packet.validated}
+\begin{lemma}[Reduction for an arbitrary orbit table]
+  \label{lem:packet_reduction}
+  \lean{BMSZ.Theory.Packet.Associated.attached, BMSZ.Theory.Packet.WeakDuals.paired, BMSZ.Theory.Packet.reduce_count}
   \leanok
   \uses{def:packet}
-  Under these seven hypotheses the counting function for the specified
-  branch returns $|U|$.
-\end{theorem}
+  Assume the first five inputs of Definition~\ref{def:packet}.
+  If a table satisfies the standard character formula and its
+  grouped characters give the prescribed Cartan terms, then the
+  count for the specified branch equals $|U|$.
+\end{lemma}
 \begin{proof}
   \leanok
-  \uses{prop:cc_edges,thm:cc_families,thm:cc_equation,thm:orbit_comparison,prop:cartan_parameters,prop:cartan_sources,cor:cell_main,thm:cartan_reps}
+  \uses{prop:cc_edges,thm:cc_families,thm:cc_equation,thm:orbit_comparison,cor:cell_main}
   Apply the descent calculation to the cell and its weak dual.
   The resulting two family bounds put all constituents in the
   attached family. Apply the cutoff to the two filtrations and
   evaluate on the wall. Substitute the orbit comparison into (7.2)
-  and evaluate the resulting sum by the cell formula. Validity of
-  the input follows from the orbit and real form in the packet.
+  and evaluate the resulting sum by the cell formula.
+\end{proof}
+
+\begin{theorem}[Counting with named hypotheses]
+  \label{thm:packet}
+  \lean{BMSZ.LocalAssumptions.standard, BMSZ.Theory.Packet.standard, BMSZ.Theory.Packet.reduce_with_matrices, BMSZ.Theory.Packet.count_eq, BMSZ.Theory.Packet.validated}
+  \leanok
+  \uses{def:packet,thm:matrix_packet_frames,thm:cartan_frame_count}
+  Under the six hypotheses of Definition~\ref{def:packet} the
+  counting function for the specified branch returns $|U|$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:matrix_packet_frames} the matrix Cartans give
+  the same standard character formula as the signed frames. Apply
+  Theorem~\ref{thm:cartan_frame_count} in these coordinates. The
+  orbit and real form in the packet ensure that the validity check
+  succeeds.
 \end{proof}
 
 \begin{definition}[Scope of the statements]

@@ -1,0 +1,117 @@
+\chapter{The induced representations in Counting, Theorem 4.5}
+\label{chap:matrix_standard}
+
+Write $W=W_\Lambda$, $I=W(\Lambda)$ and let
+$\iota\colon I\hookrightarrow W$ be the integral embedding.
+For an orbit table $T$ write $K_c$ for the stabilizer in $W$,
+$\eta_c$ for its character in (4.6), and $X_c=W/K_c$.
+The distinction between a specified action of $W$ and the
+existence of an extension of an $I$-action is important here.
+
+\section{The full group and the integral group}
+
+\begin{lemma}[Restriction of the induced sum]
+  \label{lem:matrix_standard_module}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.standardModule, BMSZ.Counting.Cartans.OrbitTable.IntegralModule, BMSZ.Counting.Cartans.OrbitTable.FullModule, BMSZ.Counting.Cartans.OrbitTable.standardModule_character}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.full_integral, BMSZ.Counting.Cartans.OrbitTable.integral_full, BMSZ.Counting.Cartans.OrbitTable.standard_iff_integral_module, BMSZ.Counting.Cartans.OrbitTable.standard_iff_full_module}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.InducedDecomposition, BMSZ.Counting.Cartans.OrbitTable.induced_iff_character, BMSZ.Counting.Cartans.OrbitTable.restrict_decomposition}
+  \leanok
+  \uses{def:orbit_table,lem:cross_recognition}
+  Form the actual $W$-module
+  \[
+     D_T=\bigoplus_c\operatorname{Ind}_{K_c}^W\eta_c .
+  \]
+  For a given finite dimensional complex $W$-module $A$,
+  an isomorphism $A\simeq D_T$ is equivalent to the character
+  identity on all of $W$. For a finite dimensional complex
+  $I$-module $E$, the following conditions are equivalent.
+  \begin{enumerate}
+    \item The standard character formula holds on $I$ for $E$.
+    \item $E\simeq\iota^*D_T$.
+    \item The action on $E$ extends to some action of $W$ for
+      which $E\simeq D_T$ as $W$-modules.
+  \end{enumerate}
+  If $E\simeq\iota^*A$, an isomorphism $A\simeq D_T$ implies
+  all three conditions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The trace on the direct sum is the sum of the traces.
+  Apply Lemma~\ref{lem:cross_recognition} first to $W$ and then
+  to $I$. The group $I$ is finite by injectivity of $\iota$.
+  Restrict an isomorphism to obtain the second condition from
+  the third. Conversely, given $e\colon E\simeq\iota^*D_T$,
+  let $w$ act by $e^{-1}D_T(w)e$. The intertwining equation for
+  $e$ gives precisely the prescribed action on $I$.
+\end{proof}
+
+\section{A basis of the induced sum}
+
+\begin{lemma}[Coset vectors and their action]
+  \label{lem:matrix_standard_cosets}
+  \lean{BMSZ.Counting.Cartans.Line.Summand, BMSZ.Counting.Cartans.Line.cosetVector, BMSZ.Counting.Cartans.Line.coset_vector_right, BMSZ.Counting.Cartans.Line.coset_vector_span, BMSZ.Counting.Cartans.Line.coset_vector_card}
+  \lean{BMSZ.Counting.Cartans.Line.cosetBasis, BMSZ.Counting.Cartans.Line.coset_basis_apply, BMSZ.Counting.Cartans.Line.coset_factor, BMSZ.Counting.Cartans.Line.induced_basis_action}
+  \leanok
+  \uses{lem:cartan_fixed}
+  Let $K$ be a finite group embedded in $W$ by $j$, with a
+  character $\eta$. Choose a representative $\dot x$ of each
+  $x\in W/j(K)$. In the coinvariant model
+  \[
+    \operatorname{Ind}_j\eta=
+    \bigl(\mathbb C[W]\otimes\mathbb C_\eta\bigr)_K
+  \]
+  the vectors $v_x=[\dot x^{-1}\otimes 1]$ form a basis.
+  For $w\in W$ there is a unique $k\in K$ with
+  $\dot{(wx)}j(k)=w\dot x$, and $wv_x=\eta(k)v_{wx}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The action of $K$ in the coinvariants uses left translation
+  by $j(k)$ on the group algebra. Hence
+  \[
+    [(\dot xj(k))^{-1}\otimes 1]
+       =[\dot x^{-1}\otimes\eta(k)]=\eta(k)v_x.
+  \]
+  Every element of $W$ has a unique factorization $\dot xj(k)$.
+  Applying this to inverses shows that the vectors span. More
+  explicitly, the projection to the quotient by their span
+  vanishes on every tensor generator, so it is zero. Evaluate
+  the fixed coset formula of Lemma~\ref{lem:cartan_fixed} at
+  the identity. Each coset contributes one, giving dimension
+  $|W/j(K)|$ and thus linear independence. Finally $w$ acts
+  on the group algebra by right translation by $w^{-1}$.
+  Factor $w\dot x$ to get the stated formula.
+\end{proof}
+
+\begin{theorem}[Counting from the full continuation representation]
+  \label{thm:matrix_standard_induction}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.SumSpace, BMSZ.Counting.Cartans.OrbitTable.sumBasis, BMSZ.Counting.Cartans.OrbitTable.sum_basis_apply_row, BMSZ.Counting.Cartans.OrbitTable.sum_basis_action, BMSZ.Counting.Cartans.OrbitTable.basis_of_module}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.standard_iff_monomial_basis, BMSZ.Counting.Cartans.OrbitTable.basis_of_decomposition, BMSZ.Counting.Cartans.OrbitTable.standard_of_decomposition}
+  \lean{BMSZ.Theory.Packet.matrix_standard_iff_induced, BMSZ.Theory.Packet.matrix_standard_iff_basis, BMSZ.Theory.Packet.matrix_standard_iff_extension}
+  \lean{BMSZ.Theory.Packet.matrix_basis_of_induction, BMSZ.Theory.Packet.reduce_with_induction}
+  \leanok
+  \uses{lem:matrix_standard_module,lem:matrix_standard_cosets,prop:matrix_packet_basis}
+  The three conditions of Lemma~\ref{lem:matrix_standard_module}
+  are equivalent to the existence of the basis in
+  Proposition~\ref{prop:matrix_packet_basis}.
+  In particular, take $T=T_V$ and let $E$ be the whole coherent
+  module of the packet. Suppose $E\simeq\iota^*A$ for a full
+  continuation representation $A$ satisfying the isomorphism
+  of Counting, Theorem~4.5. The first five inputs of
+  Definition~\ref{def:packet} then imply the packet count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Insert each coset basis into its direct summand. The resulting
+  basis of $D_T$ has index set $\coprod_c X_c$. The action remains
+  in the summand of $c$ and, at a fixed point, its scalar is
+  $\eta_c(k)$ by Lemma~\ref{lem:matrix_standard_cosets}. Restrict
+  and transport the basis along $E\simeq\iota^*D_T$. The converse
+  and the count follow from Proposition~\ref{prop:matrix_packet_basis}.
+\end{proof}
+
+This construction can change the basis on the coherent module.
+Theorem~4.5 for the given continuation action remains a
+representation-theoretic input. An extension obtained by transport
+from the integral group alone need not recover that particular
+action.

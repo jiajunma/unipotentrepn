@@ -190,7 +190,7 @@ induced representation.
 \begin{definition}[Local inputs at a parabolic]
   \label{def:par_frame}
   \lean{BMSZ.Theory.InductionFrame, BMSZ.Theory.InductionFrame.CenterFormula, BMSZ.Theory.InductionFrame.variety, BMSZ.Theory.InductionFrame.SupportInduction, BMSZ.Theory.InductionFrame.CycleDomain}
-  \lean{BMSZ.LocalData.inductionFrames, BMSZ.LocalAssumptions.normalizedCenter, BMSZ.LocalAssumptions.inducedSupport, BMSZ.LocalAssumptions.cycleDomain}
+  \lean{BMSZ.LocalData.inductionFrames, BMSZ.LocalAssumptions.normalizedCenter, BMSZ.LocalAssumptions.inducedSupport}
   \leanok
   \uses{def:par_stratum,def:ambient_induction}
   Register a smooth representation with its compact action, $P$,
@@ -210,23 +210,55 @@ induced representation.
       $V(F)\subseteq\overline{JA(P;r,b)}$. This is the support
       bound used in Counting, Proposition 9.5, citing Barbasch,
       Corollary 5.0.10.
-    \item A good filtration with
-      $V(F)\subseteq\overline{B(x)}$ puts the action in the
-      domain of the cycle relation.
   \end{enumerate}
-  In the last item no value or nonvanishing of the cycle is specified.
-  The middle item is used only for inducing data with the stated
+  The second input is used for inducing data with the stated
   bounds on the two factors.
 \end{definition}
+
+\begin{lemma}[The cycle domain before decomposition]
+  \label{lem:par_cycle_domain}
+  \lean{BMSZ.Theory.OrbitFrame.below, BMSZ.Theory.OrbitFrame.characters, BMSZ.Theory.OrbitFrame.reading_of_assignment, BMSZ.Theory.InductionFrame.cycleDomain}
+  \leanok
+  \uses{def:par_frame,lem:scoped_columns,prop:family_leg,lem:family_parabolic_points,lem:family_recognition_power,lem:family_charts_adjoint,thm:compact_domain,prop:ten_primitive_read}
+  At the mixed target use the geometric assignment of
+  Proposition~\ref{prop:family_leg} on its full domain. Let $X$ be
+  a genuine strongly continuous representation on a Fréchet space.
+  A good filtration $F$ with $V(F)\subseteq\overline{B(x)}$ puts $X$
+  in this domain. The open fibres may have arbitrary multiplicities.
+  Forgetting the marks gives the weak cycle for every good filtration,
+  and both determinant twists act by their usual signs in orthogonal type.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $c$ for the columns of Lemma~\ref{lem:scoped_columns}.
+  On $B(x)$ the rank of $T^i$ is $\sum_{j>i}c_j$ for every $i$.
+  The minors of $T^i$ give the corresponding upper bounds on the
+  closure, also when $B(x)$ is a single oriented branch.
+  Lemma~\ref{lem:family_parabolic_points} places the graded support
+  in the noncompact summand and in the zero locus of the rank ideal.
+  Its power annihilates $\operatorname{gr}_F X$ by Noetherianity
+  and Lemma~\ref{lem:family_recognition_power}.
+
+  Completeness supplies the compact averages. Genuineness cancels
+  the action of the kernel against the vacuum character. By
+  Lemma~\ref{lem:family_charts_adjoint} the lifted directions transform
+  by the adjoint action. Theorem~\ref{thm:compact_domain} now gives the
+  algebraic compact extension and hence the graded assignment.
+  Proposition~\ref{prop:ten_primitive_read} gives its weak reading.
+  A determinant twist multiplies the compact action on each power
+  layer by the corresponding character. Taking the sum of the
+  resulting fibre classes gives the stated signs.
+\end{proof}
 
 \begin{proposition}[Verification of the three tests]
   \label{prop:par_tests}
   \lean{BMSZ.Theory.InductionFrame.row_type, BMSZ.Theory.InductionFrame.bounded, BMSZ.Theory.ParabolicFamily, BMSZ.Theory.ParabolicFamily.ambient, BMSZ.Theory.ParabolicFamily.frame, BMSZ.Theory.ParabolicFamily.Registered}
-  \lean{BMSZ.Theory.ParabolicFamily.size, BMSZ.Theory.ParabolicFamily.valid, BMSZ.Theory.ParabolicFamily.fits, BMSZ.Theory.ParabolicFamily.center, BMSZ.Theory.ParabolicFamily.residual, BMSZ.Theory.ParabolicFamily.tested}
+  \lean{BMSZ.Theory.ParabolicFamily.size, BMSZ.Theory.ParabolicFamily.valid, BMSZ.Theory.ParabolicFamily.fits, BMSZ.Theory.ParabolicFamily.center, BMSZ.Theory.ParabolicFamily.residual, BMSZ.Theory.ParabolicFamily.cycleDomain, BMSZ.Theory.ParabolicFamily.tested}
   \leanok
-  \uses{def:par_frame,prop:par_center,prop:par_sections,thm:par_variety}
-  Use one stage for the target real form of signature $(p,q)$
-  and one isotropic $P$ of dimension $|b|$. For every pair of
+  \uses{def:par_frame,prop:par_center,prop:par_sections,thm:par_variety,lem:par_cycle_domain}
+  Use one stage for the target real form of signature $(p,q)$,
+  the cycle assignment of Lemma~\ref{lem:par_cycle_domain} and
+  one isotropic $P$ of dimension $|b|$. For every pair of
   Levi representations take the sections of
   Proposition~\ref{prop:par_sections} in the registered smooth
   category. Register their frames as in Definition~\ref{def:par_frame}
@@ -246,8 +278,8 @@ induced representation.
   kernel. The first registered input and Proposition~\ref{prop:par_center}
   give the invariant character. Take the filtration in the second
   input. Theorem~\ref{thm:par_variety} identifies its support bound
-  with the one in the third input. Thus the cycle exists for the
-  very same action.
+  with $\overline{B(x)}$. Apply Lemma~\ref{lem:par_cycle_domain}
+  to the complete space of sections with this same action.
 \end{proof}
 
 \begin{theorem}[Construction (2.3) with associated cycles]

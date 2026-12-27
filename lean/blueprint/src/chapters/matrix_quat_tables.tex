@@ -1,0 +1,173 @@
+\chapter{The quaternionic tables on a common source}
+\label{chap:matrix_quat_tables}
+
+Put $n_b=2u$ and take $G$ to be the set of good letters.
+All rows use the same abstract source
+$(\{1,\ldots,u\}\times\{0,1\})\sqcup G$.
+We write $W$ for the full cross group. In $C^*$ it is the
+product of the two signed permutation groups. In $D^*$ it
+consists of pairs whose two sign products are equal.
+
+\section{Which subgroups support a family}
+
+\begin{theorem}[One shape for each supporting real Cartan]
+  \label{thm:matrix_quat_shapes}
+  \lean{BMSZ.Counting.CartanQ.Langlands.InC, BMSZ.Counting.CartanQ.Langlands.InD, BMSZ.Counting.CartanQ.Langlands.InC.all, BMSZ.Counting.CartanQ.Langlands.InD.all, BMSZ.Counting.CartanQ.Langlands.AtC, BMSZ.Counting.CartanQ.Langlands.AtD, BMSZ.Counting.CartanQ.Langlands.SupportsC, BMSZ.Counting.CartanQ.Langlands.SupportsD, BMSZ.Counting.CartanQ.Langlands.InC.support, BMSZ.Counting.CartanQ.Langlands.support_D, BMSZ.Counting.CartanQ.Langlands.InC.exists_at, BMSZ.Counting.CartanQ.Langlands.InD.exists_at, BMSZ.Counting.CartanQ.Langlands.InC.place, BMSZ.Counting.CartanQ.Langlands.InD.place, BMSZ.Counting.CartanQ.Langlands.unique_C, BMSZ.Counting.CartanQ.Langlands.unique_D}
+  \lean{BMSZ.Counting.CartanQ.CShape.occurs, BMSZ.Counting.CartanQ.DShape.occurs, BMSZ.Counting.CartanQ.CShape.occurs_iff, BMSZ.Counting.CartanQ.DShape.occurs_iff, BMSZ.Counting.CartanQ.all_C, BMSZ.Counting.CartanQ.all_D}
+  \leanok
+  \uses{thm:matrix_sp_charts,prop:matrix_sp_unique,thm:matrix_quat_gamma,lem:quat_periods}
+  For a fixed real space, all subgroups carrying a marked
+  family of the specified ranks have exactly one of the
+  following shapes, up to real conjugacy.
+  \begin{enumerate}
+    \item For $C^*$ with signature $(p,q)$, the shapes are
+      $(m,s,r)$ with
+      \[
+        p=2(m+r),\qquad q=2(m+s),\qquad
+        m=u+t,\qquad |G|=2t+s+r.
+      \]
+    \item For $D^*$ of rank $2u+|G|$, the shapes are pairs
+      $(m,k)$ with $m=u+t$ and $|G|=2t+k$. The chart
+      obeys the preferred orientation.
+  \end{enumerate}
+  Here $t$ ranges over nonnegative integers. Every listed
+  shape occurs, and distinct shapes give disjoint orbits.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both signs satisfy $\epsilon d=-1$. Thus no split axis
+  is possible. In $D^*$ there is only one color of compact
+  planes. The real Cartan classification gives the shapes
+  before imposing periods. Apply the family criterion of
+  Theorem~\ref{thm:matrix_quat_gamma} and count the paired
+  blocks of each residue. The realization and uniqueness
+  assertions for the real space follow by the signature
+  and normalizer tests. The identity chart in difference
+  coordinates realizes the prescribed residues, with
+  the preferred orientation in $D^*$.
+\end{proof}
+
+\section{The action and the matrix sign}
+
+\begin{lemma}[A common choice of source letters]
+  \label{lem:matrix_quat_source}
+  \lean{BMSZ.Counting.CartanQ.Langlands.order, BMSZ.Counting.CartanQ.Langlands.change, BMSZ.Counting.CartanQ.Langlands.localAction, BMSZ.Counting.CartanQ.Langlands.block_order, BMSZ.Counting.CartanQ.Langlands.action_square, BMSZ.Counting.CartanQ.Langlands.order_colors, BMSZ.Counting.CartanQ.Langlands.change_colors, BMSZ.Counting.CartanQ.Langlands.Marked.reindex, BMSZ.Counting.CartanQ.Langlands.Marked.read_reindex, BMSZ.Counting.CartanQ.Langlands.Marked.reindex_onto, BMSZ.Counting.CartanQ.Langlands.Marked.reindex_criterion, BMSZ.Counting.CartanQ.Langlands.Marked.reindex_via, BMSZ.Counting.CartanQ.Langlands.Marked.reindex_related}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Marked.translated, BMSZ.Counting.CartanQ.Langlands.Marked.character_rule, BMSZ.Counting.CartanQ.Langlands.Marked.read_translated, BMSZ.Counting.CartanQ.Langlands.Marked.identity, BMSZ.Counting.CartanQ.Langlands.Marked.composition, BMSZ.Counting.CartanQ.Langlands.Marked.oriented_iff}
+  \lean{BMSZ.Counting.CartanQ.CShape.pairsOrder, BMSZ.Counting.CartanQ.CShape.matrix, BMSZ.Counting.CartanQ.CShape.chamber, BMSZ.Counting.CartanQ.CShape.Local, BMSZ.Counting.CartanQ.CShape.origin, BMSZ.Counting.CartanQ.CShape.start, BMSZ.Counting.CartanQ.CShape.complete}
+  \lean{BMSZ.Counting.CartanQ.DShape.pairsOrder, BMSZ.Counting.CartanQ.DShape.matrix, BMSZ.Counting.CartanQ.DShape.chamber, BMSZ.Counting.CartanQ.DShape.Local, BMSZ.Counting.CartanQ.DShape.origin, BMSZ.Counting.CartanQ.DShape.start, BMSZ.Counting.CartanQ.DShape.complete}
+  \lean{BMSZ.Counting.CartanQ.CShape.labels, BMSZ.Counting.CartanQ.CShape.source, BMSZ.Counting.CartanQ.CShape.commonOrder, BMSZ.Counting.CartanQ.CShape.Common, BMSZ.Counting.CartanQ.CShape.point, BMSZ.Counting.CartanQ.CShape.local_action, BMSZ.Counting.CartanQ.CShape.exhaustive, BMSZ.Counting.CartanQ.CShape.via, BMSZ.Counting.CartanQ.CShape.fixed}
+  \lean{BMSZ.Counting.CartanQ.DShape.labels, BMSZ.Counting.CartanQ.DShape.source, BMSZ.Counting.CartanQ.DShape.commonOrder, BMSZ.Counting.CartanQ.DShape.Common, BMSZ.Counting.CartanQ.DShape.point, BMSZ.Counting.CartanQ.DShape.local_action, BMSZ.Counting.CartanQ.DShape.exhaustive, BMSZ.Counting.CartanQ.DShape.via, BMSZ.Counting.CartanQ.DShape.fixed}
+  \lean{BMSZ.Counting.CartanQ.CShape.adjustment, BMSZ.Counting.CartanQ.DShape.oriented, BMSZ.Counting.CartanQ.DShape.preserve, BMSZ.Counting.CartanQ.DShape.preferred}
+  \leanok
+  \uses{thm:matrix_quat_transporter,thm:matrix_quat_shapes,prop:quat_transitive}
+  In each shape there is a marked family $\gamma$ on the
+  common source whose cross translates meet every real
+  class of that shape. In $D^*$ translation preserves the
+  preferred orientation precisely for elements of $W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Start with the chart $1$ on the paired and compact
+  blocks. The two frame transitivity statements give
+  the required translates by the real transporter test.
+  Transport the good letters to the common source.
+  In $C^*$ include the reversal of each second complex
+  axis on this good block in the coordinate change, as
+  the good inducing line is given in sum coordinates.
+  If $c$ denotes the change and $w'$ the resulting local
+  action, then $c[w]=[w']c$. Thus the same real matrix
+  transports the two labelled families before and after
+  the change. This operation is surjective on the marked
+  families, including their characters. For $D^*$ the
+  good block is already in difference coordinates. The
+  sign product of the chart after translation changes
+  by the product of the signs of the two blocks. This
+  proves the exact parity condition, including empty
+  blocks.
+\end{proof}
+
+\begin{proposition}[The returning subgroup and its character]
+  \label{prop:matrix_quat_entry}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Model.real_injective, BMSZ.Counting.CartanQ.Langlands.Model.compact_injective, BMSZ.Counting.CartanQ.Langlands.Marked.stab, BMSZ.Counting.CartanQ.Langlands.Marked.stab_eq, BMSZ.Counting.CartanQ.Langlands.Marked.exists_return, BMSZ.Counting.CartanQ.Langlands.Marked.returning, BMSZ.Counting.CartanQ.Langlands.Marked.returning_eq}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Entry, BMSZ.Counting.CartanQ.Langlands.Entry.ext, BMSZ.Counting.CartanQ.Langlands.Entry.finite, BMSZ.Counting.CartanQ.Langlands.Marked.entry, BMSZ.Counting.CartanQ.Langlands.Marked.member, BMSZ.Counting.CartanQ.Langlands.Marked.matrix, BMSZ.Counting.CartanQ.Langlands.Marked.value, BMSZ.Counting.CartanQ.Langlands.Marked.entry_eq, BMSZ.Counting.CartanQ.Langlands.Marked.Seen}
+  \lean{BMSZ.Counting.CartanQ.CShape.actual, BMSZ.Counting.CartanQ.CShape.actual_eq, BMSZ.Counting.CartanQ.CShape.compact_return, BMSZ.Counting.CartanQ.CShape.return_sign}
+  \lean{BMSZ.Counting.CartanQ.DShape.actual, BMSZ.Counting.CartanQ.DShape.actual_eq, BMSZ.Counting.CartanQ.DShape.compact_return, BMSZ.Counting.CartanQ.DShape.return_sign}
+  \leanok
+  \uses{lem:matrix_quat_source,thm:quat_stabilizer}
+  Let $S$ be the subgroup of $W$ for which $\gamma$ returns
+  by some real matrix. The returning element of the real
+  Weyl group is uniquely determined and is multiplicative
+  on $S$. Together with the imaginary-root character of
+  Counting (4.6), p.~30, this subgroup gives exactly the
+  inducing line of Theorem~\ref{thm:quat_stabilizer}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the local chart $1$ the return condition reduces to
+  $[w']=\iota(g)$ for the real Weyl element $g$. The map
+  $\iota$ is injective, so multiplication of this equation
+  gives the homomorphism. Theorem~\ref{thm:matrix_quat_transporter}
+  lifts $g$ to a compact isometry, and any returning matrix
+  gives the same signed action. Apply the subgroup and
+  character formulas of Theorem~\ref{thm:quat_stabilizer}.
+\end{proof}
+
+\begin{theorem}[All points, with their fixed-point signs]
+  \label{thm:matrix_quat_points}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Marked.translated_test, BMSZ.Counting.CartanQ.Langlands.Marked.translated_via, BMSZ.Counting.CartanQ.Langlands.Marked.translated_related, BMSZ.Counting.CartanQ.Langlands.Marked.refl, BMSZ.Counting.CartanQ.Langlands.Marked.Related.trans, BMSZ.Counting.CartanQ.Langlands.Marked.Related.symm, BMSZ.Counting.CartanQ.Langlands.Marked.Related.replace}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Entry.line, BMSZ.Counting.CartanQ.Langlands.Entry.coset, BMSZ.Counting.CartanQ.Langlands.Entry.move, BMSZ.Counting.CartanQ.Langlands.Marked.move_iff, BMSZ.Counting.CartanQ.Langlands.Marked.representative, BMSZ.Counting.CartanQ.Langlands.Marked.moved, BMSZ.Counting.CartanQ.Langlands.Marked.coset_class, BMSZ.Counting.CartanQ.Langlands.Marked.classify, BMSZ.Counting.CartanQ.Langlands.Marked.fixed_via}
+  \lean{BMSZ.Counting.CartanQ.CShape.parameter, BMSZ.Counting.CartanQ.CShape.classify, BMSZ.Counting.CartanQ.CShape.action, BMSZ.Counting.CartanQ.CShape.point_matrix, BMSZ.Counting.CartanQ.CShape.point_sign}
+  \lean{BMSZ.Counting.CartanQ.DShape.parameter, BMSZ.Counting.CartanQ.DShape.classify, BMSZ.Counting.CartanQ.DShape.action, BMSZ.Counting.CartanQ.DShape.point_matrix, BMSZ.Counting.CartanQ.DShape.point_sign}
+  \lean{BMSZ.Counting.CartanQ.DShape.preferred_parameter}
+  \leanok
+  \uses{prop:matrix_quat_entry}
+  The left cosets $W/S$ give all the real classes of the
+  shape, once each. Left multiplication describes cross
+  translation. The weight of every fixed point is the
+  product of the signs on the paired imaginary roots
+  and the sign on the compact-axis root system, evaluated
+  on the permutation induced by any returning isometry.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $a,b,w\in W$, a real matrix takes the $w$-translate
+  of $a\times\gamma$ to $b\times\gamma$ precisely when
+  the same matrix returns $\gamma$ after translation by
+  $b^{-1}wa$. By the preceding proposition this holds
+  for some isometry if and only if $waS=bS$. The orbit
+  statement of Lemma~\ref{lem:matrix_quat_source} gives
+  existence. Taking $w=1$ gives uniqueness. For a fixed
+  coset use a representative $a$ and the returning element
+  $a^{-1}wa$ to apply the sign calculation of the proposition.
+\end{proof}
+
+\section{Passage to the packet}
+
+\begin{theorem}[The two actual tables]
+  \label{thm:matrix_quat_tables}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Entry.table, BMSZ.Counting.CartanQ.Langlands.Entry.table_eq, BMSZ.Counting.CartanQ.Langlands.Input, BMSZ.Counting.CartanQ.Langlands.Input.sympl, BMSZ.Counting.CartanQ.Langlands.Input.orth, BMSZ.Counting.CartanQ.Langlands.givenTable, BMSZ.Counting.CartanQ.Langlands.given_eq}
+  \lean{BMSZ.Counting.CartanQ.CShape.subgroupTable, BMSZ.Counting.CartanQ.CShape.subgroup_eq}
+  \lean{BMSZ.Counting.CartanQ.DShape.subgroupTable, BMSZ.Counting.CartanQ.DShape.subgroup_eq}
+  \lean{BMSZ.Theory.Packet.quaternionicCartans, BMSZ.Theory.Packet.quaternionic_table, BMSZ.Theory.Packet.quaternionic_subgroup_frames, BMSZ.Theory.Packet.quaternionic_subgroup_representatives, BMSZ.Theory.Packet.frames_of_quaternionic_cartans, BMSZ.Theory.Packet.representatives_of_quaternionic_cartans}
+  \leanok
+  \uses{thm:matrix_quat_points,thm:quat_tables,lem:cartan_geometry}
+  With the same integral coordinates the table built
+  from the original subgroups, their marked families and
+  the returning matrices equals the finite quaternionic
+  table. In particular its packet has the required
+  representative property.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the unique shapes above as indices. The actual
+  returning subgroups and their characters agree at each
+  index by Proposition~\ref{prop:matrix_quat_entry}.
+  Restrict to the prescribed integral coordinates on both
+  sides. Apply Theorem~\ref{thm:quat_tables}.
+\end{proof}
+
+Definition~\ref{def:matrix_packet} uses the subgroup model in
+both quaternionic series. If the standard module theorem is
+given in other coordinates, one can transport it by an
+equivariant identification preserving signs at fixed points,
+as in Theorem~\ref{thm:cartan_frame_count}.

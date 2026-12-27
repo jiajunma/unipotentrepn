@@ -1,0 +1,128 @@
+\chapter{The quotient from the full principal series}
+\label{chap:outer_quotient}
+
+For the split linear inputs in Counting, Proposition 9.3, the
+projection obtained inside the linear Levi must pass through a
+second induction. We construct that projection on smooth sections.
+At the outer step let $G=QK$, let $t:Q\to M$ be the projection to
+the product of the real general linear blocks, and let $X$ be the
+inner principal series of $M$. The inducing character of its
+quotient is denoted by $\chi$.
+
+\begin{lemma}[A compact lift of one]
+  \label{lem:oq_vector}
+  \lean{BMSZ.Theory.GLPrincipal.Data.eigen, BMSZ.Theory.GLPrincipal.Data.unit_lift}
+  \leanok
+  \uses{prop:gp_quotient,thm:fs_global}
+  Let $p:X\to\mathbb C_\chi$ be the compact integral. There is a
+  vector $v\in X$ such that $p(v)=1$ and $X(k)v=\chi(k)v$
+  for every element $k$ of the chosen maximal compact subgroup
+  of $M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the restriction of $\chi$ to a section. Right translation
+  by $k$ on its compact restriction is multiplication by $\chi(k)$,
+  hence it has the same effect on the global section. Its integral
+  after untwisting is the positive volume of the compact group.
+  Divide the section by this volume.
+\end{proof}
+
+\begin{lemma}[The compensated action]
+  \label{lem:oq_frame}
+  \lean{BMSZ.Theory.SmoothInduction.Outer.translate, BMSZ.Theory.SmoothInduction.Outer.translate_mul, BMSZ.Theory.SmoothInduction.Outer.Spherical, BMSZ.Theory.SmoothInduction.Outer.Spherical.fixed, BMSZ.Theory.SmoothInduction.Outer.frame, BMSZ.Theory.SmoothInduction.Outer.Spherical.covariant, BMSZ.Theory.SmoothInduction.Outer.Spherical.on_compact, BMSZ.Theory.SmoothInduction.Outer.normalized}
+  \leanok
+  \uses{lem:oq_vector}
+  Assume $t(Q\cap K)$ lies in the compact subgroup of the preceding
+  lemma. For any factorization $g=qk$ put
+  \[
+       b(g)=\chi(t(q))^{-1} X(t(q))v .
+  \]
+  The value is well defined. It is $v$ on $K$, and $p(b(g))=1$
+  everywhere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $U(q)=\chi(t(q))^{-1}X(t(q))$. Two choices of $q$ differ
+  on the right by an element of $Q\cap K$. By
+  Lemma~\ref{lem:oq_vector}, $U$ fixes $v$ on this intersection.
+  Multiplicativity now gives $b(qg)=U(q)b(g)$. Take $q=1$ to
+  compute the compact restriction, and apply the equivariance of
+  $p$ to get the last identity.
+\end{proof}
+
+\begin{proposition}[Smooth sections and a common twist]
+  \label{prop:oq_compact}
+  \lean{BMSZ.Theory.SmoothInduction.Full.linear, BMSZ.Theory.SmoothInduction.CompactSections, BMSZ.Theory.SmoothInduction.CompactSections.lift, BMSZ.Theory.SmoothInduction.Outer.Coordinates}
+  \lean{BMSZ.Theory.SmoothInduction.Outer.projected, BMSZ.Theory.SmoothInduction.Outer.preimage, BMSZ.Theory.SmoothInduction.Outer.preimage_covariant, BMSZ.Theory.SmoothInduction.Outer.verify, BMSZ.Theory.SmoothInduction.Outer.compact_projection, BMSZ.Theory.SmoothInduction.Outer.compact_preimage, BMSZ.Theory.SmoothInduction.Outer.compact_split, BMSZ.Theory.GLPrincipal.Data.compact}
+  \leanok
+  \uses{lem:ps_point,lem:oq_frame}
+  Let the two normalized section models for $G$ have inducing
+  actions $\tau(q)X(t(q))$ and $\tau(q)\chi(t(q))$ in the same
+  Levi coordinates. A common character $\tau$ is allowed on the
+  covering group. Use the full compact model, so that normalized
+  covariance and smoothness on $K$ characterize sections. Then
+  pointwise composition with $p$ is a continuous open equivariant
+  surjection. It has a continuous linear right inverse.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The map $T(F)(g)=p(F(g))$ respects covariance by equivariance
+  of $p$ on $M$. It commutes with right translation. For a scalar
+  section $f$ take $B(f)(g)=f(g)b(g)$. Its transformation law at
+  $qg$ follows by multiplying the two factors
+  \[
+    \delta_Q(q)^{1/2}\tau(q)\chi(t(q)),\qquad
+    \chi(t(q))^{-1}X(t(q)).
+  \]
+  On $K$ these maps are composition with a continuous linear
+  functional and multiplication by the fixed vector $v$. They
+  preserve smoothness. Point evaluations are continuous and
+  separate sections, so the two graphs are closed. The closed
+  graph theorem gives continuity and $p(b(g))=1$ gives $TB=1$.
+  Apply the open mapping theorem to $T$.
+\end{proof}
+
+\begin{lemma}[The variant with global derivatives]
+  \label{lem:oq_global}
+  \lean{BMSZ.Theory.SmoothInduction.order_lower, BMSZ.Theory.SmoothInduction.order_plus, BMSZ.Theory.SmoothInduction.order_times, BMSZ.Theory.SmoothInduction.Smooth.times}
+  \lean{BMSZ.Theory.SmoothInduction.Outer.projection, BMSZ.Theory.SmoothInduction.Outer.preimage_lift, BMSZ.Theory.SmoothInduction.Outer.split, BMSZ.Theory.SmoothInduction.Outer.quotient, BMSZ.Theory.GLPrincipal.Data.Chart, BMSZ.Theory.GLPrincipal.Data.induced, BMSZ.Theory.GLPrincipal.Data.induced_quotient}
+  \leanok
+  \uses{prop:oq_compact,def:ps_full}
+  The same conclusion holds in the global smooth model if the
+  testing paths start at the identity and the function $b$ of
+  Lemma~\ref{lem:oq_frame} is weakly smooth along them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on the order of the derivatives, using the product rule
+  and the fact that the paths start at the identity. Testing by
+  each continuous functional proves smoothness of $f(g)b(g)$.
+  This replaces the compact restriction step of
+  Proposition~\ref{prop:oq_compact}. Its remaining argument applies
+  unchanged.
+\end{proof}
+
+\begin{theorem}[The ordered split input of Proposition 9.3]
+  \label{thm:oq_split}
+  \lean{BMSZ.Theory.GLPrincipal.bottom, BMSZ.Theory.GLPrincipal.Stages, BMSZ.Theory.GLPrincipal.Stages.quotient}
+  \leanok
+  \uses{thm:gp_split,cor:fs_linear,prop:oq_compact}
+  For a fixed real linear painting use the positive principal
+  series at the signed split parameter, with the corresponding
+  root Jacobian and smooth global realization. Take the full
+  principal series by normalized induction in stages, with
+  the common outer compact coordinates of
+  Proposition~\ref{prop:oq_compact}. The parabolic induction
+  belonging to that painting is a quotient of this full series.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The signed Weyl parameter orders the coordinates of the inner
+  induction. By Theorem~\ref{thm:gp_split} its character is
+  $\delta_B^{1/2}\chi|_B$ for the upper triangular group of the
+  linear Levi. Corollary~\ref{cor:fs_linear} supplies the compact
+  lift for this particular section model. Apply
+  Proposition~\ref{prop:oq_compact}. No scalar factor from the
+  common genuine character remains in the lifting vector.
+\end{proof}

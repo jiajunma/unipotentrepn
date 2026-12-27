@@ -1,0 +1,133 @@
+\chapter{Extension of right finite compact sections}
+\label{chap:fine_sections}
+
+We verify the extension step in compact Frobenius reciprocity
+from either realization of the smooth scalar induction.
+The compact realization uses the project's test by iterated
+derivatives along continuous one-parameter subgroups.
+The global realization tests smoothness after pullback to
+the parabolic product. The identification with a given
+Casselman--Wallach model remains a structural input.
+
+\section{Automatic smoothness}
+
+\begin{lemma}[Finite-dimensional translation space]
+  \label{lem:fs_finite}
+  \lean{BMSZ.Theory.FineSections.right, BMSZ.Theory.FineSections.orbit, BMSZ.Theory.FineSections.orbit_mem, BMSZ.Theory.FineSections.orbit_stable, BMSZ.Theory.FineSections.orbit_finite, BMSZ.Theory.FineSections.rotation, BMSZ.Theory.FineSections.rotation_continuous}
+  \leanok
+  \uses{def:fe_picture}
+  If a continuous $f$ on $K$ has finite-dimensional right
+  translate span, the span in $C(K,\mathbb C)$ affords a
+  continuous matrix representation of $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Forgetting continuity gives a linear injection into the
+  original span of functions. Every translation preserves
+  the span. Joint continuity of multiplication in $K$ gives
+  continuous orbit maps in the compact-open topology.
+  In finite dimension these imply continuity of the operator.
+\end{proof}
+
+\begin{lemma}[Derivatives stay in the same span]
+  \label{lem:fs_smooth}
+  \lean{BMSZ.Theory.FineSections.derivative, BMSZ.Theory.FineSections.order, BMSZ.Theory.FineSections.smooth, BMSZ.Theory.FineSections.realizes}
+  \leanok
+  \uses{lem:fs_finite}
+  A continuous right finite function passes the compact
+  smoothness test to every order. In particular every such
+  function with the correct covariance belongs to the
+  full smooth compact model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Along a continuous one-parameter subgroup, a continuous
+  finite-dimensional representation is a matrix exponential.
+  Differentiate the vector in its finite-dimensional span,
+  then apply evaluation at each $k$. Iterate the same argument
+  on the resulting vector.
+\end{proof}
+
+\begin{proposition}[From compact smooth induction]
+  \label{prop:fs_compact}
+  \lean{BMSZ.Theory.FineSections.toParabolic, BMSZ.Theory.FineSections.restrict, BMSZ.Theory.FineSections.Smooth, BMSZ.Theory.FineSections.extends_compact, BMSZ.Theory.FineSections.picture, BMSZ.Theory.FineSections.extends_inf, BMSZ.Theory.FineSections.principal_full}
+  \leanok
+  \uses{lem:fs_smooth,lem:fe_normalized}
+  The full smooth compact realization gives the required
+  extension at the actual compact intersection $Q\cap K$,
+  in either its presentation inside $K$ or inside $G$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:fs_smooth} with all compact
+  one-parameter subgroups. The modulus is trivial on the
+  compact intersection by Lemma~\ref{lem:fe_normalized}.
+\end{proof}
+
+\section{Constructing a global section}
+
+\begin{proposition}[Descent from the product]
+  \label{prop:fs_descend}
+  \lean{BMSZ.Theory.FineSections.product_order, BMSZ.Theory.FineSections.onCompact, BMSZ.Theory.FineSections.PullbackSmooth, BMSZ.Theory.FineSections.descend}
+  \leanok
+  \uses{lem:fs_smooth}
+  Let $Q$ be closed, $i:K\to G$ continuous, $K$ compact
+  and $G=Qi(K)$. For a continuous character $c$ of $Q$,
+  let $f$ be continuous and right finite on $K$ with
+  $f(hk)=c(i(h))f(k)$ whenever $i(h)\in Q$. Then
+  \[
+      F(qi(k))=c(q)f(k)
+  \]
+  defines a continuous $Q$-covariant function on $G$, smooth
+  after pullback to $Q\times K$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Two decompositions differ by an element of $i^{-1}(Q)$.
+  Covariance gives the same value for both. Multiplication
+  $Q\times K\to G$ is a closed surjection by compactness of
+  $K$ and closedness of $Q$, hence a quotient map. This proves
+  continuity even if the chosen decompositions vary
+  discontinuously. On the product, the derivative along a
+  one-parameter subgroup is the character times a linear
+  combination of the original compact function and its
+  derivative. Lemma~\ref{lem:fs_smooth} allows iteration.
+\end{proof}
+
+\begin{theorem}[From global smooth induction]
+  \label{thm:fs_global}
+  \lean{BMSZ.Theory.FineSections.total, BMSZ.Theory.FineSections.total_continuous, BMSZ.Theory.FineSections.Global, BMSZ.Theory.FineSections.compact_intersection, BMSZ.Theory.FineSections.total_restrict, BMSZ.Theory.FineSections.extends_global, BMSZ.Theory.FineSections.globalPicture}
+  \leanok
+  \uses{prop:fs_descend,lem:fe_normalized}
+  Assume the normalized global model contains the continuous
+  scalar sections satisfying the covariance and smooth pullback
+  conditions of Proposition~\ref{prop:fs_descend}. Here the
+  usual submersion $Q\times K\to G$ gives the geometric test for
+  smooth sections. Then the compact picture of
+  Definition~\ref{def:fe_picture} follows.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $c=\delta_Q^{1/2}\phi$ with $\phi$ the inducing
+  character. Continuity of $\delta_Q$ and $\phi$ gives
+  continuity of $c$. On the compact intersection $c=\phi$.
+  Apply Proposition~\ref{prop:fs_descend} and realize its
+  global section in the given representation.
+\end{proof}
+
+\begin{corollary}[The projection on the real linear blocks]
+  \label{cor:fs_linear}
+  \lean{BMSZ.Theory.FineSections.upper_closed, BMSZ.Theory.FineSections.modulus_continuous, BMSZ.Theory.FineSections.inf_compact, BMSZ.Theory.FineSections.projection, BMSZ.Theory.FineSections.global_full, BMSZ.Theory.FineSections.global_projection}
+  \leanok
+  \uses{prop:fs_compact,thm:fs_global,thm:gp_split}
+  Either standard smooth realization suffices for the
+  open surjection in Theorem~\ref{thm:gp_split}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The product Borel is closed by the equations on its entries.
+  Its modulus is continuous by the positive-root formula
+  and nonvanishing of the diagonal entries. The preceding
+  results supply the compact extension required by the
+  integral construction.
+\end{proof}

@@ -1,0 +1,155 @@
+\chapter{Tests on generators for the standard module formula}
+\label{chap:matrix_generators}
+
+Use the notation of Chapter~\ref{chap:matrix_standard}.
+The purpose of these tests is to allow lower terms in the
+continuation of standard modules. The matrices to be checked
+are those of generators of $W_\Lambda$. They can contain
+arbitrary coefficients below the indicated Cartan level.
+
+\section{Leading terms}
+
+\begin{definition}[Triangularity and return tests]
+  \label{def:matrix_generator_rules}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.shift, BMSZ.Counting.Cartans.OrbitTable.shift_one, BMSZ.Counting.Cartans.OrbitTable.shift_mul, BMSZ.Counting.Cartans.OrbitTable.shift_base, BMSZ.Counting.Cartans.OrbitTable.shift_out, BMSZ.Counting.Cartans.OrbitTable.entry, BMSZ.Counting.Cartans.OrbitTable.TriangularAt, BMSZ.Counting.Cartans.OrbitTable.leading, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules}
+  \leanok
+  \uses{def:cartan_frame_input,lem:matrix_standard_module}
+  Fix a representation $\sigma$ of $W$ with basis $b_x$ for
+  $x\in X=\coprod_c X_c$ and a level $r(c)\in\mathbb N$.
+  Write $r(x)=r(c)$ for $x\in X_c$, and $o_c=K_c$.
+  Let $m_w(y,x)$ be the coefficient of $b_y$ in $\sigma(w)b_x$.
+  Put $a(w,x)=m_w(wx,x)$.
+  Choose generators $S$ of $W$ and generators $H_c$ of $K_c$.
+  The tests are
+  \begin{align*}
+    m_s(y,x)&=0 &&(s\in S,\ r(y)\geq r(x),\ y\ne sx),\\
+    m_k(o_c,o_c)&=\eta_c(k) &&(k\in H_c).
+  \end{align*}
+  The first test leaves all the coefficients $a(s,x)$ free.
+\end{definition}
+
+\begin{lemma}[Passage to arbitrary elements]
+  \label{lem:matrix_generator_product}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.generators_induction, BMSZ.Counting.Cartans.OrbitTable.triangular_one, BMSZ.Counting.Cartans.OrbitTable.entry_mul, BMSZ.Counting.Cartans.OrbitTable.triangular_mul, BMSZ.Counting.Cartans.OrbitTable.leading_one}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.triangular, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.leading_mul, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.leading_ne, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.base_sign, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.returning, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.diagonal_weight}
+  \leanok
+  \uses{def:matrix_generator_rules}
+  Both tests extend from the indicated generators to their groups.
+  The leading coefficients are nonzero and satisfy
+  \[
+    a(gh,x)=a(g,hx)a(h,x).
+  \]
+  In particular if $x\in X_c$ and $wx=x$, then
+  $a(w,x)=\eta_c(\dot x^{-1}w\dot x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Assume the first test for $g$ and $h$. When $r(z)\geq r(x)$,
+  the sum for $m_{gh}(z,x)$ can only receive a contribution
+  from the intermediate point $hx$. Indeed a term of lower
+  level after applying $h$ cannot reach $z$ under $g$. Thus
+  $m_{gh}(z,x)=m_g(z,hx)a(h,x)$. This proves stability of
+  the test under multiplication and gives the product formula.
+  Every element of a finite group is a positive word in the
+  generators or the identity. Applying the formula to $g^{-1}g$
+  proves nonvanishing.
+  At $o_c$ it gives multiplicativity on $K_c$, so the second
+  test extends to the whole stabilizer. Finally write
+  $w\dot x=\dot x k$ and compare the two products at $o_c$.
+  Cancel $a(\dot x,o_c)$ to obtain the claimed sign.
+\end{proof}
+
+\begin{proposition}[The induced decomposition from the tests]
+  \label{prop:matrix_generator_trace}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.character, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.decomposition}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.decomposition_iff_generators}
+  \lean{BMSZ.Theory.Packet.standard_of_generators, BMSZ.Theory.Packet.reduce_with_generators}
+  \leanok
+  \uses{lem:matrix_generator_product,lem:matrix_standard_cosets,thm:matrix_standard_induction}
+  These tests imply $\sigma\simeq D_T$. Conversely any finite
+  dimensional $\sigma\simeq D_T$ admits a basis and levels
+  satisfying the tests. On the matrix table $T_V$ the tests
+  suffice for the sixth packet input when the integral action
+  is identified with $\iota^*\sigma$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A moved point has zero diagonal entry by triangularity.
+  At fixed points the preceding lemma gives the stabilizer
+  character. The diagonal sum is therefore the character of
+  $D_T$ by Lemma~\ref{lem:cartan_fixed}. Compare characters on
+  the full group and then restrict. For the converse transport
+  the direct sum of the coset bases and give all orbits level zero.
+\end{proof}
+
+\section{Tests using only the matrices of the cross generators}
+
+\begin{lemma}[Returning words]
+  \label{lem:matrix_generator_words}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.wordValue, BMSZ.Counting.Cartans.OrbitTable.triangular_word, BMSZ.Counting.Cartans.OrbitTable.word_value, BMSZ.Counting.Cartans.OrbitTable.WordRules, BMSZ.Counting.Cartans.OrbitTable.WordRules.generators, BMSZ.Counting.Cartans.OrbitTable.WordRules.decomposition}
+  \lean{BMSZ.Theory.Packet.standard_of_words}
+  \leanok
+  \uses{prop:matrix_generator_trace}
+  For each $k\in H_c$ choose a word $s_1\cdots s_m=k$ in $S$.
+  Keeping the first test, the second test can be replaced by
+  \[
+    \prod_{j=1}^{m} a(s_j,s_{j+1}\cdots s_m o_c)=\eta_c(k).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction on words using the matrix multiplication argument
+  of Lemma~\ref{lem:matrix_generator_product} identifies the
+  product with $a(k,o_c)$ using only the first test. Since
+  $k$ fixes $o_c$, this is the required diagonal entry.
+\end{proof}
+
+\begin{lemma}[Schreier generators]
+  \label{lem:matrix_generator_schreier}
+  \lean{BMSZ.Counting.Cartans.Line.factor, BMSZ.Counting.Cartans.Line.factor_spec, BMSZ.Counting.Cartans.Line.factor_eq, BMSZ.Counting.Cartans.Line.factor_one, BMSZ.Counting.Cartans.Line.factor_mul, BMSZ.Counting.Cartans.Line.factor_onto, BMSZ.Counting.Cartans.Line.schreier, BMSZ.Counting.Cartans.Line.schreier_generates}
+  \leanok
+  \uses{lem:matrix_standard_cosets}
+  For any choice of representatives the elements
+  \[
+    k(s,x)=\dot{(sx)}^{-1}s\dot x,\qquad s\in S,\ x\in X_c,
+  \]
+  generate $K_c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The equation $k(gh,x)=k(g,hx)k(h,x)$ and $k(1,x)=1$
+  show that the subgroup generated by the displayed elements
+  contains every $k(g,x)$. For fixed $x$ and arbitrary $k\in K_c$
+  take $g=\dot x k\dot x^{-1}$. This $g$ fixes $x$ and
+  $k(g,x)=k$.
+\end{proof}
+
+\begin{theorem}[Counting from cross generators]
+  \label{thm:matrix_generator_count}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.SchreierSigns, BMSZ.Counting.Cartans.OrbitTable.wordRules, BMSZ.Counting.Cartans.OrbitTable.decomposition_of_schreier, BMSZ.Counting.Cartans.OrbitTable.word_exists, BMSZ.Counting.Cartans.OrbitTable.GeneratorRules.signs, BMSZ.Counting.Cartans.OrbitTable.decomposition_iff_schreier}
+  \lean{BMSZ.Theory.Packet.standard_of_schreier, BMSZ.Theory.Packet.reduce_with_schreier}
+  \leanok
+  \uses{lem:matrix_generator_words,lem:matrix_generator_schreier,thm:packet}
+  Fix any generating set $S$ of $W$. For a finite dimensional
+  representation $\sigma$ the induced decomposition of
+  Theorem~4.5 is equivalent to the existence of a basis and
+  levels satisfying triangularity on $S$ and the returning
+  word tests for $k(s,x)$ above.
+  In particular for $T_V$ the count follows from the first
+  five inputs of Definition~\ref{def:packet}, the identification
+  of the whole module with $\iota^*\sigma$ and these tests.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The last two lemmas give all the tests of
+  Definition~\ref{def:matrix_generator_rules}. Conversely in
+  the transported coset basis the two tests hold for all
+  group elements. Write each $k(s,x)$ as a word in $S$ and
+  apply Lemma~\ref{lem:matrix_generator_words}.
+\end{proof}
+
+For a given category the remaining representation-theoretic
+work in this approach is to provide the basis and to verify
+these generator relations for its continuation action. The
+equivalence allows the use of the standard module theorem
+directly when it is available.

@@ -1,0 +1,73 @@
+\chapter{The ordered split Cartan and the compact model}
+\label{chap:fine_cartan}
+
+Counting, Proposition 9.3 orders the split coordinates
+by placing the trivial blocks first. For this ordering we
+identify the compact character of the full principal series
+directly from $(\delta_\ell,\nu)$. The calculation uses the
+half-integral strings of the paper, with no regularity condition
+on $\nu$.
+
+\begin{lemma}[The one-row painting]
+  \label{lem:ft_paint}
+  \lean{BMSZ.Theory.FineCartan.ones, BMSZ.Theory.FineCartan.sorted, BMSZ.Theory.FineCartan.len, BMSZ.Theory.FineCartan.width, BMSZ.Theory.FineCartan.single, BMSZ.Theory.FineCartan.index, BMSZ.Theory.FineCartan.index_val, BMSZ.Theory.FineCartan.row, BMSZ.Theory.FineCartan.strip, BMSZ.Theory.FineCartan.paint, BMSZ.Theory.FineCartan.sign, BMSZ.Theory.FineCartan.rank, BMSZ.Theory.FineCartan.ordered_sign}
+  \leanok
+  Let $b$ be the real block list, let $n=\sum b_j$, and let
+  $\ell$ be the sum of the sizes of its trivial blocks.
+  For the singleton composition $1^n$, retaining the first
+  $\ell$ columns before restoring the final color gives a legal
+  real painting. Its sign in column $i$, starting at zero,
+  equals the bit $\delta_\ell(i)$ in the ordered split parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The column lengths before and after deletion differ by at
+  most one. The final color occurs just when $\ell\le i<n$,
+  precisely the interval of the nontrivial characters.
+  This also covers $\ell=0$, $\ell=n$, and $n=0$.
+\end{proof}
+
+\begin{proposition}[Restriction of the split character]
+  \label{prop:ft_character}
+  \lean{BMSZ.Theory.FineCartan.torus, BMSZ.Theory.FineCartan.torus_continuous, BMSZ.Theory.FineCartan.diagonal_entry, BMSZ.Theory.FineCartan.compact_entry, BMSZ.Theory.FineCartan.character, BMSZ.Theory.FineCartan.character_continuous, BMSZ.Theory.FineCartan.character_formula, BMSZ.Theory.FineCartan.restriction, BMSZ.Theory.FineCartan.split_restrict}
+  \leanok
+  \uses{lem:ft_paint,prop:fm_projection}
+  On the upper triangular group with diagonal $(a_i)$ the
+  inducing character is
+  \[
+      \prod_i \operatorname{sgn}(a_i)^{\delta_\ell(i)}
+                         |a_i|^{\nu_i}.
+  \]
+  It is continuous. Its restriction to the orthogonal
+  elements equals the character of Lemma~\ref{lem:ft_paint}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The singleton diagonal blocks give a continuous projection
+  to the product of one-dimensional general linear groups.
+  Pull back the split parameter along it.
+  In the compact intersection each block is orthogonal,
+  hence its entry is $1$ or $-1$. Every absolute value
+  factor is then one and the remaining signs give the painting.
+\end{proof}
+
+\begin{theorem}[A common family for the full principal series]
+  \label{thm:ft_model}
+  \lean{BMSZ.Theory.FineCartan.parameter, BMSZ.Theory.FineCartan.parameter_continuous, BMSZ.Theory.FineCartan.ordinary, BMSZ.Theory.FineCartan.genuine}
+  \leanok
+  \uses{prop:ft_character,thm:fm_model}
+  For the full normalized principal series with ordered split
+  parameter, the same exterior family as for the block induction
+  is admissible and has degree one. This applies on the special
+  orthogonal group and on the metaplectic cover with the compact
+  phase of Definition~\ref{def:fm_characters}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the complete isotropic flag for the ordered coordinates
+  and pull back the character of Proposition~\ref{prop:ft_character}.
+  The section realization gives the required compact picture.
+  In the genuine case multiply by the prescribed fourth-root
+  character. Its compact restriction is the same half determinant
+  that twists the exterior types. Apply Theorem~\ref{thm:fm_model}.
+\end{proof}

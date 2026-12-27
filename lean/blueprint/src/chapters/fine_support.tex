@@ -1,0 +1,78 @@
+\chapter{Finite length and support of the fine constituent}
+\label{chap:fine_support}
+
+\begin{lemma}[Passage to the ordinary block]
+  \label{lem:fp_series}
+  \lean{BMSZ.Theory.Action.Intertwines.stable, BMSZ.Theory.Action.Intertwines.kernel, BMSZ.Theory.Action.Intertwines.sequence, BMSZ.Theory.Action.Quotient.sequence, BMSZ.Theory.UnitaryLift.ShortExact.across}
+  \lean{BMSZ.Theory.CharacterSpace.Block.relabel, BMSZ.Theory.CharacterSpace.Block.Chart, BMSZ.Theory.CharacterSpace.Block.Chart.filtration, BMSZ.Theory.CharacterSpace.Block.Chart.image}
+  \leanok
+  \uses{lem:st_filtration}
+  Fix an ordinary infinitesimal block in the smooth category,
+  stable under closed kernels and quotients. Suppose that its
+  simple objects are represented by $(\pi_i)_{i\in I}$.
+  Under smooth finite length, each object has a finite
+  filtration with these particular representatives as quotients.
+  An open equivariant epimorphism from such an object also gives
+  filtrations for its kernel and image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the action on the source to the closed kernel of the
+  continuous projection. This gives a strict exact sequence.
+  Apply finite length to the objects in question. Induct on the
+  given composition series. At the last step identify the simple
+  quotient with one of the $\pi_i$ and compose the projection
+  with that isomorphism. This preserves openness and the kernel.
+  More generally, under restriction to a subgroup one can use
+  this argument whenever the factors remain simple with known
+  labels. In this case any prescribed support condition on the
+  new labels persists through the induction.
+\end{proof}
+
+\begin{proposition}[The subquotient selected by the compact types]
+  \label{prop:fp_selection}
+  \lean{BMSZ.Theory.CharacterSpace.Block.Chart.compare, BMSZ.Theory.CharacterSpace.Block.Chart.compare_full, BMSZ.Theory.CharacterSpace.Principal.exists_fine, BMSZ.Theory.CharacterSpace.Principal.unique_fine}
+  \lean{BMSZ.Theory.CharacterSpace.SplitSeries, BMSZ.Theory.CharacterSpace.SplitSeries.comparison, BMSZ.Theory.CharacterSpace.SplitSeries.quotient_series, BMSZ.Theory.CharacterSpace.SplitSeries.Vogan, BMSZ.Theory.CharacterSpace.SplitSeries.fine}
+  \leanok
+  \uses{lem:fp_series,thm:oq_split,lem:fine_transfer,thm:fe_mass}
+  For the two inductions of Theorem~\ref{thm:oq_split} assume
+  the full principal series belongs to this block. Use the
+  compact section model giving $d(F)=1$ for that series.
+  There is precisely one constituent of $F$ with positive
+  degree. If the usual fine constituent theorem identifies its
+  class with $\mathsf X(\mathsf P(x))$, every constituent of
+  positive degree in the parabolic quotient has that label.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:oq_split} constructs the quotient. Apply
+  Lemma~\ref{lem:fp_series} to get all three filtrations.
+  The nonnegative sum for $d(F)$ has value one, so a positive
+  term exists. Lemma~\ref{lem:fine_transfer} proves both uniqueness
+  and the assertion for the quotient.
+\end{proof}
+
+\begin{lemma}[Restriction and support]
+  \label{lem:fp_support}
+  \lean{BMSZ.Theory.CharacterSpace.Reading.excludes, BMSZ.Theory.CharacterSpace.Reading.support}
+  \leanok
+  \uses{prop:ambient_support,lem:distribution_coordinates}
+  Suppose a full induced object passes the three tests of
+  Proposition~\ref{prop:ambient_support}. Take a restriction,
+  followed if necessary by a block projection. Suppose the
+  resulting character equals that of $Y$ in the ordinary block.
+  If the same operation on every member of the full packet has
+  branching coefficients supported on $J\subset I$, then every
+  constituent of $Y$ belongs to $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $i\notin J$. Evaluation of the $i$th coefficient is
+  linear on the span of the independent simple characters.
+  By character additivity its value on the full induction
+  after restriction and projection is the sum of its values
+  on the full packet, weighted by their composition
+  multiplicities. Every term vanishes. The same coordinate on
+  $Y$ is the complex image of its integral multiplicity at $i$,
+  hence that multiplicity is zero.
+\end{proof}

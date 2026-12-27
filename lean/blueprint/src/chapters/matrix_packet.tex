@@ -1,0 +1,115 @@
+\chapter{The matrix Cartans of a specified packet}
+\label{chap:matrix_packet}
+
+\section{The table determined by the real form}
+
+\begin{definition}[The matrix table]
+  \label{def:matrix_packet}
+  \lean{BMSZ.Theory.Packet.space, BMSZ.Theory.Packet.space_signature, BMSZ.Theory.Packet.space_type, BMSZ.Theory.Packet.space_dot, BMSZ.Theory.Packet.space_sign, BMSZ.Theory.Packet.space_J}
+  \lean{BMSZ.Theory.Packet.oddData, BMSZ.Theory.Packet.evenData, BMSZ.Theory.Packet.symplecticData, BMSZ.Theory.Packet.quaternionicData, BMSZ.Theory.Packet.matrixTable, BMSZ.Theory.Packet.matrixCartans}
+  \leanok
+  \uses{def:packet,lem:models,lem:primitive_type,thm:all_representatives}
+  For the packet $P$ of Definition~\ref{def:packet} take the
+  coordinate model $V$ used for primitive spaces of row length
+  one. Its grading signature is the real form $(p,q)$ of $P$.
+  The form signs and the groups used for Cartan conjugacy are
+  \[
+  \begin{array}{c|rrr|l}
+   & \epsilon & d & J^2 & \text{matrix group}\\ \hline
+   B,D & 1 & 1 & 1 & \mathrm{SO}(p,q)\\
+   C,M & -1 & -1 & 1 & \mathrm{Sp}(2n,\mathbb R),\quad p=q=n\\
+   C^* & -1 & 1 & -1 & \mathrm{Sp}(p/2,q/2)\\
+   D^* & 1 & -1 & -1 & \mathrm{O}^*(2n),\quad p=q=n .
+  \end{array}
+  \]
+  Use the marked subgroups of $V$, their returning matrices and
+  the imaginary characters to form the orbit table $T_V$. In
+  type $D$ choose a normalized volume as in
+  Theorem~\ref{thm:matrix_marked_table}. Type $M$ uses genuine
+  characters on the cover of the Cartan in the base group.
+  Write $P_V$ for the packet obtained by replacing its auxiliary
+  orbit table by $T_V$, keeping its integral coordinates.
+\end{definition}
+
+\begin{theorem}[Matrix Cartans and signed frames]
+  \label{thm:matrix_packet_frames}
+  \lean{BMSZ.Theory.Packet.matrix_frames, BMSZ.Theory.Packet.matrix_representatives, BMSZ.Theory.Packet.matrix_parameters, BMSZ.Theory.Packet.matrix_charts, BMSZ.Theory.Packet.matrix_standard_iff}
+  \lean{BMSZ.Theory.Packet.matrix_irrelevant, BMSZ.Theory.Packet.matrix_idempotent, BMSZ.Theory.Packet.matrix_independent}
+  \lean{BMSZ.LocalAssumptions.cartanFrames, BMSZ.LocalAssumptions.cartanRepresentatives, BMSZ.LocalAssumptions.cartanParameters}
+  \lean{BMSZ.Theory.Packet.cartanParameters, BMSZ.Theory.Packet.cartanSources, BMSZ.Theory.Packet.cartanCharts}
+  \leanok
+  \uses{def:matrix_packet,thm:matrix_marked_odd_table,thm:matrix_marked_table,thm:matrix_sp_orbits,thm:matrix_quat_tables,thm:cartan_frame_count}
+  The table $T_V$ has the frame coordinates of
+  Definition~\ref{def:cartan_frame_input}. Consequently its
+  integral representatives, signed parameter matching and grouped
+  character identities hold for every packet. The standard
+  character formula for $P_V$ is equivalent to the formula in
+  signed frame coordinates. Neither $T_V$ nor this formula depends
+  on the auxiliary table of $P$, and $(P_V)_V=P_V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The row model has the displayed signs by $J^2=\epsilon d$
+  and the symmetry of the primitive form at length one. The
+  admissibility of the real form gives its signature.
+  Apply the marked subgroup comparison in type $B$, its oriented
+  version in type $D$, the symplectic comparison in $C,M$ and
+  the quaternionic comparison in $C^*,D^*$. Each preserves the
+  full cross action, the integral embedding and the signs at
+  fixed points. Lemma~\ref{lem:cartan_geometry} matches the
+  stabilizers and their characters. The signed representative
+  calculation of Proposition~\ref{prop:cartan_family_tables}
+  therefore applies on $T_V$. Summing the character equalities
+  over the resulting bijection of full orbits proves the
+  equivalence of the standard formulas. The construction uses
+  only the original form, orbit and integral coordinates, so
+  replacing the auxiliary table has no effect.
+\end{proof}
+
+The sixth local input in Theorem~\ref{thm:packet} is the
+representation-theoretic formula for $P_V$. In an application
+to a real group this uses reduction to $\theta$-stable Cartans,
+the Langlands description of the parameters and the standard
+module theorem. In type $M$ one also uses the restriction of
+the cover described in Chapter~\ref{chap:matrix_sp_cover}.
+The frame comparison and the representatives above require
+no local hypothesis.
+
+\section{A sufficient basis calculation}
+
+\begin{proposition}[The standard character from returning scalars]
+  \label{prop:matrix_packet_basis}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.MonomialBasis, BMSZ.Counting.Cartans.OrbitTable.diagonal_weight, BMSZ.Counting.Cartans.OrbitTable.standard_of_basis}
+  \lean{BMSZ.Theory.Packet.MatrixBasis, BMSZ.Theory.Packet.standard_of_matrix_basis, BMSZ.Theory.Packet.reduce_with_basis}
+  \leanok
+  \uses{lem:cartan_fixed,thm:matrix_packet_frames,thm:packet}
+  Let $T$ be an orbit table with orbits $W_\Lambda/K_c$ and
+  stabilizer characters $\eta_c$. Write $\iota$ for the integral
+  embedding. Suppose $\rho$ has a basis $b_{c,x}$ indexed by the
+  disjoint union of these orbits and that
+  \[
+    \rho(g)b_{c,x}=a(g,c,x)b_{c,\iota(g)x},\qquad
+    a(g,c,x)=\eta_c(k)
+       \quad\text{if }\iota(g)\dot x=\dot x k,\quad k\in K_c,
+  \]
+  where $\dot x$ represents $x$. Then
+  \[
+    \operatorname{tr}\rho(g)=
+      \sum_c \bigl(\operatorname{Ind}_{K_c}^{W_\Lambda}
+                     \eta_c\bigr)(\iota(g)).
+  \]
+  In particular such a basis for the whole coherent module on
+  $T_V$, together with the first five inputs of
+  Definition~\ref{def:packet}, implies the packet count.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At a moved coset the diagonal coefficient is zero regardless
+  of the scalar. At a fixed coset it is the prescribed returning
+  sign. Sum the diagonal over each orbit and apply
+  Lemma~\ref{lem:cartan_fixed}. For $T_V$ the resulting trace
+  supplies the sixth input of Theorem~\ref{thm:packet}.
+\end{proof}
+
+One may transport the basis through a module isomorphism.
+The criterion imposes no normalization at moved cosets.

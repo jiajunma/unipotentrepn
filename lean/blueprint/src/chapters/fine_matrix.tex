@@ -1,0 +1,261 @@
+\chapter{The compact intersection in the classical coordinates}
+\label{chap:fine_matrix}
+
+For Counting, Proposition 9.3, the group of the bad factor
+is the one in (6.19). In the real orthogonal cases it has
+signature $(n,n+r)$, with $r=1$ for the label B and $r=0$
+for C and D. For the metaplectic label it covers
+$\mathrm{Sp}_{2n}(\mathbb R)$. We compute the compact projection
+of an actual flag stabilizer and fix the square root convention
+used in the exterior type calculation. The two quaternionic
+cases require only the spherical type.
+
+\section{A flag in a classical space}
+
+\begin{definition}[The defining action and the frame]
+  \label{def:fm_frame}
+  \lean{BMSZ.Theory.FineMatrix.Model, BMSZ.Theory.FineMatrix.Frame, BMSZ.Theory.FineMatrix.Model.compact, BMSZ.Theory.FineMatrix.Model.Coefficients}
+  \leanok
+  Let $V$ be a classical space with operators $B,J,L$ and positive
+  form $h(x,y)=B(Lx,Jy)$. Let $G$ act by real isometries and assume
+  that every real isometry of determinant one lifts. Write $K$ for
+  the inverse image of the centralizer of $L$ and suppose the
+  matrix coefficients of the defining action are continuous.
+
+  A frame consists of a real totally isotropic inclusion
+  $a:\mathbb C^n\to V$ and a left inverse $t$ with $K$-stable kernel.
+  The restriction of $h$ along $a$ is a nonzero scalar times
+  the standard positive form. For every $M\in\mathrm O(n)$
+  we require a determinant-one compact transformation
+  $u$ with $ua=aM$. We construct these frames below.
+\end{definition}
+
+\begin{lemma}[The compact quotient]
+  \label{lem:fm_compact}
+  \lean{BMSZ.Theory.FineMatrix.Model.matrix, BMSZ.Theory.FineMatrix.Model.matrix_apply, BMSZ.Theory.FineMatrix.Model.matrix_one, BMSZ.Theory.FineMatrix.Model.read_compact, BMSZ.Theory.FineMatrix.Model.rho, BMSZ.Theory.FineMatrix.Model.diagonal, BMSZ.Theory.FineMatrix.Model.contains, BMSZ.Theory.FineMatrix.Model.matrix_continuous, BMSZ.Theory.FineMatrix.Model.rho_continuous}
+  \leanok
+  \uses{def:fm_frame}
+  The matrix $\rho(k)=tka$ defines a continuous representation
+  of $K$ whose image contains $\mathrm O(n)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference $x-atx$ is in the stable kernel of $t$.
+  Hence $tkx=\rho(k)tx$. Apply this to $x=k'a v$.
+  The entries are matrix coefficients. The last assertion
+  follows by lifting $u$ in Definition~\ref{def:fm_frame}.
+\end{proof}
+
+\begin{lemma}[Numbering the blocks]
+  \label{lem:fm_blocks}
+  \lean{BMSZ.Theory.FineMatrix.toCoord, BMSZ.Theory.FineMatrix.toCoord_injective, BMSZ.Theory.FineMatrix.toCoord_orth, BMSZ.Theory.FineMatrix.orth_of_metric, BMSZ.Theory.FineMatrix.orth_reindex}
+  \leanok
+  Choose a bijection $e$ from the $n$ coordinates to the slots
+  of the ordered blocks $b$. Relabeling and extending real entries
+  to $\mathbb C$ gives an injective multiplicative map $T_e$.
+  Preservation of the positive form by $T_e(q)$ is equivalent
+  to $q^{\mathsf T}q=1$ for real $q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reindex the sum in matrix multiplication by $e$.
+  Evaluate the positive form on each pair of basis vectors.
+  Conjugation fixes the real entries and the resulting Gram
+  matrix is $T_e(q^{\mathsf T}q)$.
+\end{proof}
+
+\begin{proposition}[The actual restriction homomorphism]
+  \label{prop:fm_projection}
+  \lean{BMSZ.Theory.FineMatrix.Model.Restricts, BMSZ.Theory.FineMatrix.Model.restricts_mul, BMSZ.Theory.FineMatrix.Model.matrix_eq, BMSZ.Theory.FineMatrix.Model.parabolic, BMSZ.Theory.FineMatrix.Model.unique, BMSZ.Theory.FineMatrix.Model.levi, BMSZ.Theory.FineMatrix.Model.levi_restricts, BMSZ.Theory.FineMatrix.Model.compactLevi, BMSZ.Theory.FineMatrix.Model.compactLevi_orth, BMSZ.Theory.FineMatrix.Model.compactLevi_onto, BMSZ.Theory.FineMatrix.Model.projection}
+  \leanok
+  \uses{lem:fm_blocks,lem:fm_compact,lem:fe_real}
+  Write $P_b$ for the subgroup of $G$ preserving $a(\mathbb C^n)$
+  with real block upper triangular action in the chosen coordinates.
+  The equation $ga=aT_e(q)$ defines the restriction map $\ell(g)=q$.
+  On $K\cap P_b$ it has image exactly $\prod_j\mathrm O(b_j)$
+  and $\rho(k)=T_e(\ell(k))$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The restriction equation is stable under composition and inversion.
+  Apply $t$ to see uniqueness. A compact element preserves $h$,
+  so the scalar in its restriction cancels and
+  Lemma~\ref{lem:fm_blocks} applies. A block upper triangular
+  orthogonal matrix is block diagonal since its inverse is also
+  block upper triangular. Conversely the lifts of the frame
+  realize every such block diagonal element.
+\end{proof}
+
+\begin{lemma}[Topology of the parabolic]
+  \label{lem:fm_closed}
+  \lean{BMSZ.Theory.FineMatrix.Model.realBlock, BMSZ.Theory.FineMatrix.Model.realBlock_eq, BMSZ.Theory.FineMatrix.Model.Flag, BMSZ.Theory.FineMatrix.Model.flag_of_mem, BMSZ.Theory.FineMatrix.Model.realBlock_product, BMSZ.Theory.FineMatrix.Model.mem_iff, BMSZ.Theory.FineMatrix.Model.realBlock_continuous, BMSZ.Theory.FineMatrix.Model.flag_closed, BMSZ.Theory.FineMatrix.Model.parabolic_closed, BMSZ.Theory.FineMatrix.Model.levi_continuous}
+  \leanok
+  \uses{prop:fm_projection}
+  The subgroup $P_b$ is closed and $\ell$ is continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the entire group let $R(g)$ be the entrywise real part of
+  $tga$ indexed by $e^{-1}$. Impose the equations
+  $ga=aT_e(R(g))$ and the vanishing below the block diagonal
+  for both $g$ and $g^{-1}$. These are closed conditions, as
+  is seen by testing the vector equations against the dual.
+  Composing the two equations proves $R(g)R(g^{-1})=1$
+  and its reverse. Thus the resulting set is exactly $P_b$
+  and both matrix components of the map to real units are continuous.
+\end{proof}
+
+\section{Orthogonal and symplectic frames}
+
+\begin{lemma}[Diagonal lifts]
+  \label{lem:fm_lifts}
+  \lean{BMSZ.Theory.FineMatrix.RealO, BMSZ.Theory.FineMatrix.RealO.fromMatrix, BMSZ.Theory.FineMatrix.RealO.split, BMSZ.Theory.FineMatrix.RealO.split_dot, BMSZ.Theory.FineMatrix.RealO.split_star, BMSZ.Theory.FineMatrix.RealO.pad, BMSZ.Theory.FineMatrix.RealO.split_pad, BMSZ.Theory.FineMatrix.RealO.pad_dot, BMSZ.Theory.FineMatrix.RealO.pad_star, BMSZ.Theory.FineMatrix.RealO.extend, BMSZ.Theory.FineMatrix.RealO.split_extend, BMSZ.Theory.FineMatrix.RealO.extend_dot, BMSZ.Theory.FineMatrix.RealO.extend_star, BMSZ.Theory.FineMatrix.RealO.extend_pad, BMSZ.Theory.FineMatrix.RealO.extend_det}
+  \leanok
+  A real orthogonal matrix $M$ acts by a complex linear isometry of the
+  bilinear dot product, commutes with conjugation, and has determinant
+  of square one. Extending $M$ by the identity on the last $r$ coordinates
+  preserves the determinant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse is the complexified transpose. Split the sum defining
+  the dot product at coordinate $n$ and conjugate the product
+  transformation by this splitting. The additional determinant is one.
+\end{proof}
+
+\begin{proposition}[The two coordinate frames]
+  \label{prop:fm_coordinates}
+  \lean{BMSZ.Theory.FineMatrix.Frame.orthogonalFrame, BMSZ.Theory.FineMatrix.Frame.symplecticFrame, BMSZ.Theory.FineMatrix.Frame.symplectic_phase}
+  \leanok
+  \uses{def:fm_frame,lem:fm_lifts}
+  In the orthogonal space take $a(x)=(x,(x,0))$ and
+  $t(x,y)=x$. In the symplectic space take $a(x)=(x,0)$
+  and $t(x,y)=x-iy$. Both give frames, with metric scalars
+  $2$ and $1$ respectively.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluate $B,J,L$ in the coordinate models.
+  The kernel of the first readout is the negative eigenspace
+  of $L$. For the second, $L(x,y)=(y,-x)$ and $tL=it$,
+  so the kernel is the $-i$ eigenspace. Both are stable under
+  the centralizer. Lift $M$ by $(M,M\oplus 1_r)$ or $(M,M)$,
+  respectively. In both cases the determinant is one,
+  even for a single reflection.
+\end{proof}
+
+\begin{proposition}[Passage to the given real group]
+  \label{prop:fm_native}
+  \lean{BMSZ.Theory.FineMatrix.Frame.move, BMSZ.Theory.FineMatrix.Frame.move_det, BMSZ.Theory.FineMatrix.Frame.transport, BMSZ.Theory.FineMatrix.Frame.classified, BMSZ.Theory.FineMatrix.Native.full, BMSZ.Theory.FineMatrix.Native.full_compact, BMSZ.Theory.FineMatrix.Native.full_coefficients, BMSZ.Theory.FineMatrix.Native.special, BMSZ.Theory.FineMatrix.Native.special_closed, BMSZ.Theory.FineMatrix.Native.restricted, BMSZ.Theory.FineMatrix.Native.restricted_coefficients, BMSZ.Theory.FineMatrix.Native.restricted_compact, BMSZ.Theory.FineMatrix.Native.orthogonal, BMSZ.Theory.FineMatrix.Native.symplectic}
+  \leanok
+  \uses{prop:fm_coordinates}
+  The real group and covering map of the analytic induction
+  give the required model. For the special orthogonal case
+  restrict to the closed subgroup of determinant one. Its compact
+  subgroup is the corresponding closed part of the original compact.
+  The signature and the two signs of the classical space suffice
+  to transport the frame.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The classification of the classical spaces gives an isometry
+  intertwining $J$ and $L$. Transport the two maps and conjugate
+  the diagonal lifts by this isometry. Conjugation preserves their
+  determinant. Matrix continuity in the polar basis gives all defining
+  coefficients by composition with a linear functional.
+  The determinant-one condition is closed in this same basis.
+\end{proof}
+
+\section{The genuine square and the degree}
+
+\begin{lemma}[The positive-grade determinant]
+  \label{lem:fm_grade}
+  \lean{BMSZ.Theory.FineMatrix.Frame.Positive, BMSZ.Theory.FineMatrix.Frame.orthogonal_positive, BMSZ.Theory.FineMatrix.Frame.symplectic_positive, BMSZ.Theory.FineMatrix.Frame.transport_positive, BMSZ.Theory.FineMatrix.Frame.classified_positive, BMSZ.Theory.FineMatrix.Frame.read_plus, BMSZ.Theory.FineMatrix.Frame.gradeEquiv, BMSZ.Theory.FineMatrix.Frame.det_rho}
+  \leanok
+  \uses{prop:fm_native,lem:fm_compact}
+  For each constructed frame, $\det\rho(k)$ equals the determinant
+  of the defining action on the positive grade. In the symplectic
+  case this is the $+i$ eigenspace of $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With $S=L/\operatorname{phase}(d)$ one has $tS=t$.
+  Therefore the projection $(1+S)/2$ followed by $t$ is still $t$.
+  On the positive grade this gives a surjection to $\mathbb C^n$.
+  The signature shows the dimensions agree. The resulting isomorphism
+  intertwines the two compact actions.
+\end{proof}
+
+\begin{proposition}[Both sheets of the compact Levi]
+  \label{prop:fm_half}
+  \lean{BMSZ.Theory.FineMatrix.Model.kernel_levi, BMSZ.Theory.FineMatrix.Model.kernel_rho, BMSZ.Theory.FineMatrix.Native.character, BMSZ.Theory.FineMatrix.Native.character_continuous, BMSZ.Theory.FineMatrix.Native.half, BMSZ.Theory.FineMatrix.Native.deck, BMSZ.Theory.FineMatrix.Native.lift_onto}
+  \leanok
+  \uses{lem:fm_grade,prop:fm_projection,lem:fe_cover}
+  On the actual metaplectic cover the chosen compact line is
+  a continuous character $\chi$ with $\chi^2=\det\rho$.
+  Every point of the real orthogonal block subgroup of the
+  Cartesian square in Construction (2.6) occurs from $K\cap P_b$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:fm_grade} to the native compact line.
+  The other point over the identity has value $-1$, acts
+  trivially on the frame and belongs to $P_b$.
+  Multiplication by this point supplies the second lift over
+  every orthogonal block element, including when $n=0$.
+\end{proof}
+
+\begin{lemma}[The section input]
+  \label{lem:fm_sections}
+  \lean{BMSZ.Theory.FineMatrix.Sections, BMSZ.Theory.FineMatrix.Sections.picture, BMSZ.Theory.FineMatrix.Sections.twist, BMSZ.Theory.FineMatrix.Sections.twist_continuous, BMSZ.Theory.FineMatrix.Sections.twistPicture, BMSZ.Theory.FineMatrix.Sections.spherical, BMSZ.Theory.FineMatrix.Sections.trivial}
+  \leanok
+  \uses{prop:fs_compact,thm:fs_global,lem:fe_normalized}
+  Use normalized induction with the stated maximal compact,
+  a continuous modulus and either smooth realization of the sections.
+  A continuous inducing character on a closed subgroup yields the
+  compact picture. A continuous positive real character multiplying it
+  has no effect on this picture. For trivial compact restriction
+  the spherical family has total multiplicity one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the compact or the global extension theorem.
+  The extra character restricts trivially to the compact
+  intersection, since its powers are bounded there.
+  Apply compact Frobenius reciprocity to the trivial type.
+\end{proof}
+
+\begin{definition}[Choice over the real parabolic]
+  \label{def:fm_characters}
+  \lean{BMSZ.Theory.FineMatrix.Model.signs, BMSZ.Theory.FineMatrix.Model.signs_continuous, BMSZ.Theory.FineMatrix.Model.Lift, BMSZ.Theory.FineMatrix.Model.Lift.compact, BMSZ.Theory.FineMatrix.Model.Lift.signs, BMSZ.Theory.FineMatrix.Model.Lift.signs_continuous}
+  \leanok
+  \uses{prop:fm_half,lem:fm_closed,lem:fe_real}
+  The real character is the product of the selected signs of block
+  determinants after restriction by $\ell$. For the genuine case
+  use the specified continuous map of the parabolic to the
+  GL cover in (2.6), over $\ell$, with compact phase $\chi$.
+  The two components then identify its compact restriction
+  uniquely. This choice fixes the sign over determinant minus one.
+  The global map on the parabolic is input to the model.
+\end{definition}
+
+\begin{theorem}[The fine models for the actual flag]
+  \label{thm:fm_model}
+  \lean{BMSZ.Theory.FineMatrix.Model.ordinaryFamily, BMSZ.Theory.FineMatrix.Model.genuineFamily, BMSZ.Theory.FineMatrix.Model.ordinary, BMSZ.Theory.FineMatrix.Model.genuine, BMSZ.Theory.FineMatrix.Model.ordinary_twist, BMSZ.Theory.FineMatrix.Model.genuine_twist, BMSZ.Theory.FineMatrix.Native.compactData, BMSZ.Theory.FineMatrix.Native.special_model, BMSZ.Theory.FineMatrix.Native.metaplectic_model}
+  \leanok
+  \uses{def:fm_characters,lem:fm_sections,thm:fe_mass,prop:fe_simple,lem:fe_genuine}
+  On a fixed real group the family in the compact test is independent
+  of the block sizes and painting. For every such normalized induction
+  the ordinary or genuine exterior family is admissible and has degree one.
+  The same conclusion holds after any continuous positive twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the normalized compact Haar measure and the continuous compact
+  action on the Fréchet spaces of the category. Apply the compact
+  projection and section results to the exterior family of $\rho$.
+  In the genuine case use $\chi\otimes\bigwedge^{n-l}\overline{\rho}$.
+  Both occurrences of $\chi$ cancel on the intersection.
+  The remaining real block signs give Theorem~\ref{thm:fe_mass}.
+  This calculation does not require a single real wave front orbit.
+\end{proof}
