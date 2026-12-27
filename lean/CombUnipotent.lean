@@ -1638,3 +1638,8 @@ import CombUnipotent.Theory.TypeAPacketMain
 import CombUnipotent.Theory.TypeAPacketRestriction
 import CombUnipotent.Theory.TypeAPacketSupport
 import CombUnipotent.Theory.TypeAPacketTable
+import CombUnipotent.Cartans.RealFrameRestriction
+import CombUnipotent.Cartans.RealMatrixEvenComplex
+import CombUnipotent.Theory.CentralChart
+import CombUnipotent.Theory.CentralModels
+import CombUnipotent.Theory.CentralTransport
