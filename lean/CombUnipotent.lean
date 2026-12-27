@@ -1063,3 +1063,10 @@ import CombUnipotent.Moment.Family
 import CombUnipotent.Moment.Realization
 import CombUnipotent.Moment.Classification
 import CombUnipotent.Moment.FixedShape
+import CombUnipotent.Cayley.Exponential
+import CombUnipotent.Cayley.Change
+import CombUnipotent.Cayley.Nilpotence
+import CombUnipotent.Cayley.Triple
+import CombUnipotent.Cayley.Matrices
+import CombUnipotent.Cayley.Hom
+import CombUnipotent.Cayley.Compatible
