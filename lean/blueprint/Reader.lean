@@ -17,6 +17,7 @@ structure Item where
   tag : String := ""
   decls : List String := []
   uses : List String := []
+  leanok : Bool := false
   body : String := ""
   file : String := ""
   line : Nat := 0
@@ -49,7 +50,7 @@ def parseChapter (file src : String) : Array Item := Id.run do
     else if s.startsWith "\\label{" then i := {i with tag := inside s}
     else if s.startsWith "\\lean{" then i := {i with decls := i.decls ++ entries s}
     else if s.startsWith "\\uses{" then i := {i with uses := i.uses ++ entries s}
-    else if s == "\\leanok" then continue
+    else if s == "\\leanok" then i := {i with leanok := true}
     else if kinds.any (fun k => s == "\\end{" ++ k ++ "}") then
       out := out.push i
       i := {kind := "text", file, line}
@@ -79,7 +80,7 @@ def mathlibRevision : IO String := do
       return ← IO.ofExcept <| pkg.getObjValAs? String "rev"
   throw <| IO.userError "Missing mathlib in lake-manifest.json"
 
-def checkedLink (rev s : String) : CommandElabM String := do
+def checkedSource (rev s : String) : CommandElabM (String × Json) := do
   let env ← getEnv
   let n := s.toName
   let some idx := env.getModuleIdxFor? n | throwError "Unknown Lean declaration {s}"
@@ -90,7 +91,16 @@ def checkedLink (rev s : String) : CommandElabM String := do
   for ax in ← collectAxioms n do
     unless ["propext", "Quot.sound", "Classical.choice"].contains ax.toString do
       throwError "{s} depends on {ax}"
-  return s!"<a href=\"{base}{path}.lean#L{range.selectionRange.pos.line}\">{html s}</a>"
+  let line := range.selectionRange.pos.line
+  let url := s!"{base}{path}.lean#L{line}"
+  let file := if path.startsWith "Mathlib/" then
+    s!"lean/.lake/packages/mathlib/{path}.lean" else s!"lean/{path}.lean"
+  let row := Json.mkObj [("name", toJson s), ("file", toJson file), ("line", toJson line)]
+  let row := if base == repo then row else row.setObjVal! "url" (toJson url)
+  return (s!"<a href=\"{url}\">{html s}</a>", row)
+
+def checkedLink (rev s : String) : CommandElabM String := do
+  return (← checkedSource rev s).1
 
 def link (tag : String) := s!"<a class=\"tag\" href=\"#{tag}\">{tag}</a>"
 
@@ -122,11 +132,38 @@ def formatProse (s : String) := Id.run do
     res := res ++ sep ++ x
   return res
 
+/-- Validate the stated proof dependencies, allowing references to later chapters. -/
+def checkDependencies (all : Array Item) : CommandElabM Unit := do
+  let mut waiting := all.filter (·.tag != "")
+  let mut done : Std.HashSet String := {}
+  let mut previous := ""
+  for i in all do
+    if previous != "" && i.kind != "proof" then
+      throwError "Missing proof for {previous}"
+    if i.kind == "proof" && previous == "" then
+      throwError "{i.file}:{i.line} proof without a statement"
+    if kinds.contains i.kind && i.kind != "remark" && !i.leanok then
+      throwError "{i.file}:{i.line} missing Lean completion marker"
+    previous := if ["theorem", "lemma", "proposition", "corollary"].contains i.kind
+      then i.tag else ""
+  unless previous == "" do throwError "Missing proof for {previous}"
+  for _ in [:waiting.size] do
+    if waiting.isEmpty then break
+    let ready := waiting.filter fun i => i.uses.all done.contains
+    if ready.isEmpty then
+      let unresolved := waiting.toList.take 8 |>.map fun i =>
+        i.tag ++ " depends on " ++ String.intercalate ", " (i.uses.filter (!done.contains ·))
+      throwError "Cyclic or unresolved dependencies\n{String.intercalate "\n" unresolved}"
+    for i in ready do done := done.insert i.tag
+    waiting := waiting.filter (!done.contains ·.tag)
+
 def reader (all : Array Item) : CommandElabM Unit := do
   let rev ← mathlibRevision
   let tags := all.toList.map (·.tag) |>.filter (· != "")
   unless tags.eraseDups.length == tags.length do throwError "Duplicate tag"
+  checkDependencies all
   let mut links : Std.HashMap String String := {}
+  let mut sources : List (String × Json) := []
   let mut toc := ""
   let mut body := ""
   let mut ch : Nat := 0
@@ -138,7 +175,10 @@ def reader (all : Array Item) : CommandElabM Unit := do
     let mut source := ""
     for s in i.decls do
       if !links.contains s then
-        try links := links.insert s (← checkedLink rev s)
+        try
+          let (anchor, row) ← checkedSource rev s
+          links := links.insert s anchor
+          sources := (s, row) :: sources
         catch e => logError (check (← e.toMessageData.toString))
       source := source ++ links.getD s ""
     let title := formatProse i.title
@@ -175,6 +215,10 @@ def reader (all : Array Item) : CommandElabM Unit := do
   let page := ((template.replace "@TOC@" toc).replace "@COUNT@" (toString no)).replace "@BODY@" body
   IO.FS.writeFile "../docs/reader.html" page
   IO.FS.writeFile "blueprint/lean_decls" (String.intercalate "\n" links.keys.mergeSort ++ "\n")
+  let index := Json.mkObj [("generated_by", toJson "lean/blueprint/Reader.lean"),
+    ("count", toJson links.size), ("decls", Json.mkObj sources)]
+  IO.FS.createDirAll "../docs/blueprint/find"
+  IO.FS.writeFile "../docs/blueprint/find/lean_decls.json" (index.compress ++ "\n")
   logInfo m!"Checked {links.size} distinct Lean declarations and {tags.length} tags in {ch} chapters ({no} statements)."
 
 set_option maxHeartbeats 0 in
