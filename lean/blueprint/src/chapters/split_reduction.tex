@@ -1,0 +1,123 @@
+\chapter{The two induction maps in Counting, Section 9}
+\label{chap:split_reduction}
+
+\section{Recovering a split Cartan parameter}
+
+\begin{definition}[The finite part of the map on page 62]
+  \label{def:sr_blocks}
+  \lean{BMSZ.Counting.BlockSigns.Param, BMSZ.Counting.BlockSigns.Param.ν, BMSZ.Counting.BlockSigns.Carries, BMSZ.Counting.BlockSigns.carries_iff, BMSZ.Counting.BlockSigns.orbitRel, BMSZ.Counting.BlockSigns.orbit, BMSZ.Counting.BlockSigns.orbit_eq, BMSZ.Counting.BlockSigns.Coords, BMSZ.Counting.BlockSigns.weight, BMSZ.Counting.BlockSigns.parameter, BMSZ.Counting.BlockSigns.parameter_ν, BMSZ.Counting.BlockSigns.trivialRank, BMSZ.Counting.BlockSigns.arrange, BMSZ.Counting.BlockSigns.arrange_δ, BMSZ.Counting.BlockSigns.arrange_ν, BMSZ.Counting.BlockSigns.underlying, BMSZ.Counting.BlockSigns.underlying_gl, BMSZ.Counting.BlockSigns.labels, BMSZ.Counting.BlockSigns.labels_bottom, BMSZ.Counting.BlockSigns.numbering, BMSZ.Counting.BlockSigns.splitParam, BMSZ.Counting.BlockSigns.split_δ, BMSZ.Counting.BlockSigns.split_ν, BMSZ.Theory.splitWeyl, BMSZ.Theory.split_permutations, BMSZ.Theory.split_cases}
+  \leanok
+  \uses{prop:bad_gl}
+  On a block of length $n$ record the same determinant bit on
+  every coordinate and the doubled split weights
+  $n-1,n-3,\ldots,1-n$. Order the blocks with trivial characters
+  first. Take signed permutation orbits, permitting only even
+  sign changes when the split bad factor has type $D$. By (6.19)
+  this last condition applies both to $C$ and to $D$ in the
+  original group. The compact bits travel with the permutation
+  and are unchanged by inversion of the split coordinate.
+\end{definition}
+
+\begin{lemma}[Recovering all block multiplicities]
+  \label{lem:sr_mass}
+  \lean{BMSZ.Counting.BlockSigns.reorder, BMSZ.Counting.BlockSigns.hits, BMSZ.Counting.BlockSigns.hits_neg, BMSZ.Counting.BlockSigns.mass, BMSZ.Counting.BlockSigns.mass_orbit, BMSZ.Counting.BlockSigns.blocks, BMSZ.Counting.BlockSigns.mem_blocks, BMSZ.Counting.BlockSigns.mass_step, BMSZ.Counting.BlockSigns.recover, BMSZ.Counting.BlockSigns.match_blocks, BMSZ.Counting.BlockSigns.orbit_iff_blocks}
+  \leanok
+  \uses{def:sr_blocks}
+  Fix the bit $b$. For $k\ge0$ let $m_b(k)$ count the occurrences
+  with that bit of $k$ and $-k$, counting zero twice. The number
+  of blocks of length $k+1$ with bit $b$ is
+  \[
+      \frac{m_b(k)-m_b(k+2)}{2}.
+  \]
+  For positive block lengths two such parameters are in the same
+  orbit exactly when every length and bit has the same multiplicity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The masses are invariant under all signed permutations.
+  On a string the positive and negative contributions agree by
+  reversing its indices. Subtraction singles out precisely the
+  string with top weight $k$. Conversely match blocks by length
+  and bit and preserve order inside each matched block. The
+  resulting permutation needs no sign changes.
+\end{proof}
+
+\begin{proposition}[Injectivity of the painting parameter]
+  \label{prop:sr_inj}
+  \lean{BMSZ.Counting.BlockSigns.chars, BMSZ.Counting.BlockSigns.chars_iff, BMSZ.Counting.BlockSigns.chars_suffix, BMSZ.Counting.BlockSigns.suffix, BMSZ.Counting.BlockSigns.chars_recover, BMSZ.Counting.BlockSigns.chars_mass, BMSZ.Counting.BlockSigns.chars_injective, BMSZ.Counting.BlockSigns.recover_painting, BMSZ.Counting.BlockSigns.orbit_iff_painting, BMSZ.Counting.BlockSigns.split_recover, BMSZ.Counting.BlockSigns.finiteP, BMSZ.Counting.BlockSigns.finiteP_injective, BMSZ.Counting.BlockSigns.finiteP_eq_iff, BMSZ.Counting.BlockSigns.split_D, BMSZ.Counting.BlockSigns.paintings_injective, BMSZ.Theory.SplitX.parameter, BMSZ.Theory.SplitX.order_free, BMSZ.Theory.SplitX.parameter_injective}
+  \leanok
+  \uses{lem:sr_mass, prop:bad_gl}
+  The Weyl orbit is independent of the ordering of the blocks
+  and determines the general linear painting uniquely.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Within the columns of any fixed length the determinant marks
+  form a suffix. By Lemma~\ref{lem:sr_mass} its length is known.
+  This recovers every bottom mark, and hence the painting,
+  including when there are repeated parts.
+\end{proof}
+
+\section{The isolated factor and the wall diagram}
+
+\begin{proposition}[The entire bad factor]
+  \label{prop:sr_bad}
+  \lean{BMSZ.Theory.BadFactor.kind, BMSZ.Theory.BadFactor.rows, BMSZ.Theory.BadFactor.base, BMSZ.Theory.BadFactor.sign, BMSZ.Theory.BadFactor.kind_root, BMSZ.Theory.BadFactor.dual, BMSZ.Theory.BadFactor.zero, BMSZ.Theory.BadFactor.split, BMSZ.Theory.BadFactor.residual, BMSZ.Theory.BadFactor.relevant, BMSZ.Theory.BadFactor.form, BMSZ.Theory.BadFactor.origin, BMSZ.Theory.BadFactor.count, BMSZ.Theory.BadFactor.other}
+  \leanok
+  \uses{prop:bad_gl, thm:validated_count}
+  Form the bad factor of (6.19) by repeating every bad general
+  linear block twice. In the order $B,C,C^*,\widetilde C,D,D^*$
+  its types are $B,D,D^*,\widetilde C,D,D^*$. Its signature is
+  $(n_b,n_b+1)$ in type $B$ and $(n_b,n_b)$ otherwise.
+  The count in branch I is the number of bad paintings. In
+  branch II the only difference is a zero for a nonempty
+  bad factor of type $D^*$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The parity of a bad length is unchanged by the replacement of
+  the type. By uniqueness of the decomposition the new good list
+  is empty and its general linear list is the original bad list.
+  Subtracting $(n_b,n_b)$ leaves $(0,1)$ for $B$ and zero
+  otherwise. Evaluation of the good count gives one in each
+  case. Apply Lemma 9.2 to the remaining factor. For branch II
+  apply the relevance condition, keeping the empty list separate.
+\end{proof}
+
+\begin{definition}[The remaining classical identifications]
+  \label{def:sr_x}
+  \lean{BMSZ.Theory.SplitX, BMSZ.Theory.SplitX.Vogan, BMSZ.LocalData.splitCartans, BMSZ.LocalAssumptions.splitVogan, BMSZ.Theory.BadModel, BMSZ.Theory.BadModel.source, BMSZ.Theory.BadModel.gl, BMSZ.Theory.BadModel.gl_apply, BMSZ.Theory.BadModel.Factor}
+  \leanok
+  \uses{thm:ap_linear, def:packet_scope, prop:sr_inj}
+  Use Theorem 2.12 on the specified general linear group, with
+  the correct partition and field. In the split cases use the
+  injectivity of Vogan's $X$ on the indicated Weyl quotient and
+  the identification of the induced class with $X$ applied to
+  the computed parameter. The maps to packets require the
+  representation-theoretic membership and irreducibility assertions
+  of Section 9. In the quaternionic cases the set of general
+  linear paintings has at most one element.
+\end{definition}
+
+\begin{theorem}[The three bijections]
+  \label{thm:sr_all}
+  \lean{BMSZ.Counting.BlockSigns.factor_injective, BMSZ.Counting.BlockSigns.prop_9_3_cartan, BMSZ.Counting.BlockSigns.prop_9_3_quaternionic, BMSZ.Theory.BadModel.first, BMSZ.Theory.BadModel.prop_9_3, BMSZ.Theory.BadModel.bijective, BMSZ.Theory.Connected.prop_9_1, BMSZ.Theory.BadModel.diagram, BMSZ.Theory.BadModel.reduction}
+  \leanok
+  \uses{def:sr_x, prop:sr_bad, lem:packet_join, cor:mixed_induction}
+  Assume the scoped packet data of Definition~\ref{def:sr_x},
+  the wall identification for the second map and the commuting
+  square (9.5). When the full orbit is relevant, (9.3), (9.1)
+  on the specified packets and their composition in Theorem 2.20
+  are bijective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:sr_inj} and the identification with $X$
+  give injectivity of the first map. In the quaternionic cases
+  this follows from the source alone. Proposition~\ref{prop:sr_bad}
+  and the scoped packet count yield equality of the finite
+  cardinalities. The wall inclusion gives injectivity of the
+  second map. Its source has the product of the just computed
+  bad count and the residual good count, hence the size of the
+  target. Compose the two bijections and use (9.5).
+\end{proof}
