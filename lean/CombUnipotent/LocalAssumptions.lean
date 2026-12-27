@@ -7,8 +7,9 @@ import CombUnipotent.Theory.TypeAProof
 import CombUnipotent.Theory.GeneralLinearUnitaryModels
 import CombUnipotent.Theory.SplitCartan
 import CombUnipotent.Theory.ParabolicComparison
-import CombUnipotent.Fock.Scope
+import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
+import CombUnipotent.Unitary.Series
 
 /-!
 # The local ledger of external theorems
@@ -49,7 +50,7 @@ membership and the combinatorial calculations are separate obligations. -/
 class LocalAssumptions (D : LocalData) : Prop where
   unitaryTensors : ∀ M ∈ D.unitarySystems, M.Completions
   unitaryDuals : ∀ M ∈ D.unitarySystems, M.Separates
-  unitaryFock : ∀ M ∈ D.unitarySystems, M.StandardFock
+  unitaryJacobi : ∀ M ∈ D.unitarySystems, UnitaryFock.Covariant.JacobiModel M
   unitarySum : ∀ M ∈ D.unitarySystems, M.StandardSum
   unitaryOrigin : ∀ C ∈ D.unitaryLifts, C.Origin
   unitaryPrimitive : ∀ C ∈ D.unitaryLifts, C.PrimitiveInput
@@ -60,6 +61,8 @@ class LocalAssumptions (D : LocalData) : Prop where
   howeCW : ∀ T ∈ D.towers, T.HoweCW
   howeDuality : ∀ T ∈ D.towers, T.HoweDuality
   howeMultiplicity : ∀ T ∈ D.towers, T.HoweMultiplicity
+  finiteLength : ∀ T ∈ D.towers, ∀ s z a, a ∈ T.cw s z →
+    UnitaryLift.Series (T.rep s z) (T.cw s z) a
   characterAction : ∀ S ∈ D.cycleStages, CharacterLaw S
   primitive : ∀ {S} (u : OrbitFrame S), u ∈ D.orbitFrames S → u.PrimitiveTheory
   przebinda : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
@@ -94,6 +97,10 @@ class LocalAssumptions (D : LocalData) : Prop where
   barbasch : ∀ J ∈ D.reductions, J.Barbasch
   schmidVilonen : ∀ J ∈ D.parabolics, J.SchmidVilonen
   wavefrontInduction : ∀ J ∈ D.parabolics, J.Barbasch
+
+theorem LocalAssumptions.unitaryFock {D : LocalData} [LocalAssumptions D]
+    (M : UnitaryFock.System) (h : M ∈ D.unitarySystems) : M.StandardFock :=
+  (LocalAssumptions.unitaryJacobi _ h).standard
 
 theorem LocalAssumptions.unitaryClassical {D : LocalData} [LocalAssumptions D]
     (C : UnitaryLift.Data) (h : C ∈ D.unitaryLifts) : C.Classical :=

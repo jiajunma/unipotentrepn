@@ -30,7 +30,7 @@ structure SmoothBlock (D : LocalData) (u : Position C S s z) where
   tests : OrbitFrame S
   member : tests ∈ D.orbitFrames S
   reg : ∀ a, a ∈ T.cw s z → u.Regular a
-  finiteLength : ∀ a, a ∈ T.cw s z → UnitaryLift.Series (T.rep s z) (T.cw s z) a
+  tower : T ∈ D.towers
 
 variable {D : LocalData} [LocalAssumptions D] (j : SmoothBlock D u)
 
@@ -42,7 +42,7 @@ theorem SmoothBlock.factors (ha : a ∈ T.cw s z)
     ∃ w : C.Unip S.rows s z →₀ ℕ,
       T.Factors s z (T.rep s z a) (Finsupp.mapDomain Subtype.val w) ∧
       C.ac S.rows s z a = w.sum (fun x n ↦ n • C.ac S.rows s z x.val) := by
-  have ser := j.finiteLength a ha
+  have ser := LocalAssumptions.finiteLength T j.tower s z a ha
   induction ser with
   | zero hx =>
     obtain ⟨v,hv⟩ := hb.bounded
