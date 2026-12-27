@@ -809,3 +809,16 @@ import CombUnipotent.CountingProof.ATowerPaper
 import CombUnipotent.CountingProof.ATowerPaperRead
 import CombUnipotent.CountingProof.ATowerPaperBuild
 import CombUnipotent.CountingProof.ATowerPaperCount
+import CombUnipotent.CountingProof.QuaternionicPaper
+import CombUnipotent.CountingProof.QuaternionicPaperColumns
+import CombUnipotent.CountingProof.QuaternionicPaperInput
+import CombUnipotent.CountingProof.QuaternionicPaperDescent
+import CombUnipotent.CountingProof.RawCount
+import CombUnipotent.CountingProof.RawCountExact
+import CombUnipotent.CountingProof.BadPaper
+import CombUnipotent.CountingProof.BadPaperGL
+import CombUnipotent.CountingProof.BadPaperFibres
+import CombUnipotent.CountingProof.BadPaperBlocks
+import CombUnipotent.CountingProof.PaperFamily
+import CombUnipotent.CountingProof.PaperCount
+import CombUnipotent.CountingProof.PaperOvercount
