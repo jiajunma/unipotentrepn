@@ -1,0 +1,249 @@
+\chapter{Markings and admissible isotropy representations}
+\label{chap:hom_marks}
+
+We prove (9.16) of Construction, pp.~63--64, in the stabilizer
+description of equivariant bundles on a homogeneous orbit.
+The comparison of the two ways to read a mark uses the actual
+action on each intertwining space. It also checks the order of
+the two determinant characters.
+
+\section{The two determinant formulas}
+
+\begin{proposition}[Evaluation at the end of a string]
+  \label{prop:hom_endpoint}
+  \lean{BMSZ.Cayley.St.tip, BMSZ.Cayley.St.endpoint, BMSZ.Cayley.St.tip_eval, BMSZ.Cayley.St.Model.endpoint_apply, BMSZ.Cayley.St.Model.raised_X, BMSZ.Cayley.St.Model.level_iff, BMSZ.Cayley.St.endpoint_peak, BMSZ.Cayley.St.grade, BMSZ.Cayley.St.grade_spec, BMSZ.Cayley.St.grade_same, BMSZ.Cayley.St.Graded, BMSZ.Cayley.St.graded_dim, BMSZ.Cayley.St.end_mem, BMSZ.Cayley.St.toEnd, BMSZ.Cayley.St.toEnd_injective, BMSZ.Cayley.St.toEndEquiv}
+  \leanok
+  \uses{cor:hom_signature,thm:hom_eval}
+  For $a=\pm 1$ put
+  \[
+       F_n(a)=\ker X\cap\operatorname{im}X^n\cap V_a,\qquad
+       Q_n(a)=F_n(a)/F_{n+1}(a).
+  \]
+  Here $V_a$ is the $a$-eigenspace of the normalized grading.
+  Let $\sigma_n=-1$ if $d'_n=-1$ and $n$ is odd, and let
+  $\sigma_n=1$ otherwise. Evaluation at the highest vector
+  for $\mathring X$ induces an isomorphism
+  \[
+                  (M_n)_{\sigma_n a}\simeq Q_n(a).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  In each standard string the chosen vector is killed by
+  $\mathring X$ and lies in the $n$-th image. Its image
+  under $f$ is in grade $a$ by the tensor formula for the
+  Cartan operator. The direct sum decomposition shows that
+  a vector in this string of length $n+1$ belonging to the
+  next image is zero. This proves injectivity. Equality of
+  dimensions follows from Corollary~\ref{cor:hom_signature}.
+\end{proof}
+
+\begin{theorem}[Restriction of a character]
+  \label{thm:hom_char}
+  \lean{BMSZ.Cayley.Levi.polar, BMSZ.Cayley.Levi.to_primitive, BMSZ.Cayley.Levi.row_factors, BMSZ.Cayley.Levi.stable_piece, BMSZ.Cayley.Levi.equivariant, BMSZ.Cayley.Levi.graded_det, BMSZ.Cayley.Levi.row_character, BMSZ.Cayley.Levi.orthogonal_character}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.band, BMSZ.ClassicalSpace.PolarOrbit.row, BMSZ.ClassicalSpace.PolarOrbit.gradeDet, BMSZ.ClassicalSpace.PolarOrbit.Central.primitive, BMSZ.ClassicalSpace.PolarOrbit.Central.det_primitive}
+  \leanok
+  \uses{prop:hom_endpoint,prop:row_retract,thm:row_product}
+  For $g\in P$ let $g_n$ be the component of $\pi(g)$ on
+  $M_n$. Then
+  \[
+      \frac{\det(g|_{F_n(a)})}{\det(g|_{F_{n+1}(a)})}
+      =\det(g|_{Q_n(a)})=\det(g_n|_{(M_n)_{\sigma_n a}}).
+  \]
+  In particular, every orthogonal row uses the original
+  grade $a$ on the right.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Exactness gives the quotient formula. The difference
+  $g-\pi(g)$ raises the filtration on $\ker X$ by one
+  as in Lemma~\ref{lem:row_kernel}. Thus $g$ and $\pi(g)$
+  agree on $Q_n(a)$. For the latter the evaluation map
+  intertwines the actions by the definition of postcomposition.
+  On an orthogonal row $d'_n=1$ and $\sigma_n=1$.
+\end{proof}
+
+\section{The fibre and the vacuum character}
+
+\begin{definition}[The stabilizer formulation of Definition 4.2]
+  \label{def:hom_admissible}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Cover, BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.Curve, BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.SquareCondition}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Graded.Realizes, BMSZ.ClassicalSpace.PolarOrbit.Graded.isotropy, BMSZ.ClassicalSpace.PolarOrbit.Graded.Levi.AlgebraicOn}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace, BMSZ.Analysis.SectionTen.Moment.Cycle.unvacuum, BMSZ.Analysis.SectionTen.Moment.Cycle.unvacuum_at, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum, BMSZ.Analysis.SectionTen.Moment.Cycle.Correction, BMSZ.Analysis.SectionTen.Moment.Cycle.correction, BMSZ.Analysis.SectionTen.Moment.Cycle.star_correction}
+  \leanok
+  Let $p:G\to K_{\mathbb C}$ be onto, with vacuum
+  character $\omega$. The nilpotent $X$ lies in the minus space
+  of the indicated classical type. Write $\mathfrak p_X$
+  for the Lie algebra of the stabilizer $P$ in this chapter.
+  The action $R$ on the fibre over $X$ satisfies the following
+  conditions.
+  \begin{enumerate}
+  \item $\omega R$ descends to a representation of $P$
+    with polynomial matrix coefficients.
+  \item Along every curve through the identity of $p^{-1}P$
+    whose projection has velocity $A$, the derivative of
+    $R(g)^2$ at the identity is
+    $\operatorname{tr}(\operatorname{ad} A|_{\mathfrak p_X}) I$.
+  \end{enumerate}
+  For a line we store the descended character and recover its
+  action by dividing by $\omega$. In (9.16) use $\eta=1$ for
+  the linear groups and the specified genuine half determinant
+  for the metaplectic group. The normalization used below is
+  \[
+     \omega(g)\eta(g)=\det(p(g)|_{V_+})^m
+                   \qquad (g\in G,\ m\in\mathbb Z\text{ fixed}).
+  \]
+  This identity follows from the vacuum formulas for the two
+  types of dual pairs.
+\end{definition}
+
+\begin{lemma}[Irreducible admissible fibres are lines]
+  \label{lem:hom_line}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.CayleyArc.path, BMSZ.Analysis.SectionTen.Moment.Cycle.CayleyTrivial.trivial, BMSZ.Analysis.SectionTen.Moment.Cycle.active_sign}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.row_tests}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.variation, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.project, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.cayley, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.detects, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.scalar, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.all_eigen, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.datum, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.probes, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.basis, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.Irreducible, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.irreducible_iff, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.line}
+  \leanok
+  \uses{def:hom_admissible}
+  Every finite-dimensional admissible fibre has a basis
+  consisting of simultaneous eigenvectors for the whole
+  stabilizer. In particular an irreducible fibre has
+  dimension one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The differential condition makes the derivative of the
+  conjugation action on the endomorphism space zero along
+  rational curves at the identity. Translation gives the
+  same result at every regular point. Apply this to
+  the Cayley curve joining the identity to any stabilizer
+  matrix without eigenvalue $-1$. Its action by conjugation
+  is rational and constant, hence trivial. The kernel includes
+  the unipotent subgroup and, factor by factor, all elements
+  with trivial determinants on the orthogonal factors.
+  For the latter claim use elementary paired changes of basis
+  in the linear case, symplectic transvections in the alternating
+  case and products of reflections of even length in each
+  orthogonal factor.
+
+  Select a reflection for each nonzero orthogonal grade
+  at every length. The resulting matrices are commuting
+  involutions, so admit a common eigenbasis after applying
+  the descended representation. Every element differs from
+  a product of these by an element acting trivially by
+  conjugation. Such an element acts by a scalar, which proves
+  the assertion.
+\end{proof}
+
+\begin{proposition}[The determinant exponents]
+  \label{prop:hom_powers}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Graded.Frame.retract, BMSZ.ClassicalSpace.PolarOrbit.Graded.Frame.insert, BMSZ.ClassicalSpace.PolarOrbit.Graded.Frame.retract_insert, BMSZ.ClassicalSpace.PolarOrbit.Graded.Frame.unipotent, BMSZ.ClassicalSpace.PolarOrbit.Graded.Frame.decomposition, BMSZ.ClassicalSpace.PolarOrbit.Graded.Levi.AlgebraicOn.trivial, BMSZ.ClassicalSpace.PolarOrbit.Graded.Levi.classify, BMSZ.ClassicalSpace.PolarOrbit.Graded.powers}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Reading, BMSZ.ClassicalSpace.PolarOrbit.Reading.probe}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.action_one, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.action_mul, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.read, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.of_line}
+  \lean{BMSZ.Cayley.Levi.lift, BMSZ.Cayley.Levi.componentDet, BMSZ.Cayley.Levi.row_dot, BMSZ.Cayley.Levi.det_eq, BMSZ.Cayley.Levi.HomReading, BMSZ.Cayley.Levi.fromMatrix, BMSZ.Cayley.Levi.HomReading.matrix, BMSZ.Cayley.Levi.readingEquiv, BMSZ.Cayley.Levi.actual_grade, BMSZ.Cayley.Levi.HomReading.normalized}
+  \leanok
+  \uses{def:hom_admissible,thm:hom_char,lem:hom_line}
+  For a line of character $\chi$ there are integers $b_{n,a}$,
+  almost all zero, such that for $i\in p^{-1}P$,
+  \[
+     \frac{\chi(i)}{\eta(i)}
+       =\prod_{n\ge 0}\prod_{a=\pm1}
+        \det(p(i)|_{Q_n(a)})^{b_{n,a}} .
+  \]
+  The formula using the determinants of Theorem~\ref{thm:hom_char}
+  gives the same powers. In a row with $d'_n=1$ and
+  $\varepsilon'_n=-1$ they can be taken zero.
+\end{proposition}
+\begin{proof}
+  \leanok
+  An algebraic character takes value one on every unipotent
+  element $u$. Indeed, its values on $u^j$ are polynomial in
+  $j\ge 0$ by the binomial theorem and are also the $j$-th
+  powers of a nonzero scalar. Comparison of leading terms
+  after translation by one forces that scalar to equal one.
+  Thus the twisted character factors through the row groups.
+  On an orthogonal group the reflections determine its
+  determinant parity. It is trivial on symplectic transvections.
+  On a general linear factor restriction to a one-dimensional
+  torus gives a unit in the Laurent polynomial ring, hence a
+  monomial, and elementary matrices give the determinant
+  formula. Divide out the $m$-th power of the positive
+  determinant by taking determinants along all strings.
+  This gives the assertion for $\chi/\eta$.
+\end{proof}
+
+\section{The bijection}
+
+\begin{theorem}[Construction (9.16)]
+  \label{thm:hom_916}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.factor_probe, BMSZ.Analysis.SectionTen.Moment.Cycle.paired_agree, BMSZ.Analysis.SectionTen.Moment.Cycle.orthogonal_agree}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.unique, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.flip, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.toggle, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.label, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.spec, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.test, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.independent, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.injective, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.bijective, BMSZ.Analysis.SectionTen.Moment.Cycle.Datum.model}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.Equivalent, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.model_irreducible, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.character, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.apply_character, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.model_character, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.equivalent_iff, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.marked_iff, BMSZ.Analysis.SectionTen.Moment.Cycle.AdmissibleSpace.marked_onto}
+  \lean{BMSZ.Cayley.Levi.Matches, BMSZ.Cayley.Levi.matches_iff, BMSZ.Cayley.Levi.markings, BMSZ.Cayley.Levi.Describes, BMSZ.Cayley.Levi.label_iff, BMSZ.Cayley.Levi.equation_9_16, BMSZ.Cayley.Levi.unique_description, BMSZ.Cayley.Levi.independent}
+  \leanok
+  \uses{prop:hom_powers,lem:hom_line,def:ILS}
+  In row $n+1$ take the ordered pair of multiplicities
+  $(p_{n+1},q_{n+1})$. When $d'_n=\varepsilon'_n=1$, put
+  \[
+        E(n+1)=\big((-1)^{b_{n,1}}p_{n+1},
+                       (-1)^{b_{n,-1}}q_{n+1}\big).
+  \]
+  On all other rows keep the unsigned pair. This gives
+  an injection from isomorphism classes of irreducible
+  admissible fibres to marked diagrams over the given signed
+  orbit. It is independent of the exponents and of the triple.
+  If there exists an admissible line, the injection is onto.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Test the normalized character on the reflections of
+  Lemma~\ref{lem:hom_line}. Each one measures one sign and
+  leaves all others unchanged. A zero coordinate has no
+  choice of sign. This determines the marking from the
+  primitive quotients independently of all choices.
+  Theorem~\ref{thm:hom_char} identifies it with the
+  prescription on page 63.
+
+  Suppose two lines have the same signs. Their characters
+  agree on the orthogonal and symplectic factors. On a linear
+  factor compare their squared derivatives on a curve scaling
+  one vector and inversely scaling its paired vector.
+  The two trace terms and the vacuum terms agree, so the
+  determinant exponents on this factor coincide. This proves
+  injectivity. Starting from one admissible line, tensor with
+  the product of the determinants at the signs that need
+  changing. This is algebraic with square one, which preserves
+  the differential condition.
+\end{proof}
+
+\begin{theorem}[Changing the point of the orbit]
+  \label{thm:hom_transport}
+  \lean{BMSZ.Cayley.Levi.intertwine_back, BMSZ.Cayley.Levi.char_back, BMSZ.Cayley.Levi.central_back, BMSZ.Cayley.Levi.band_back, BMSZ.Cayley.Levi.row_back, BMSZ.Cayley.Levi.fits_forward, BMSZ.Cayley.Levi.pushReading, BMSZ.Cayley.Levi.same_label}
+  \lean{BMSZ.Cayley.Levi.conjugate_central, BMSZ.Cayley.Levi.central_map, BMSZ.Cayley.Levi.tr_forward, BMSZ.Cayley.Levi.curve_back, BMSZ.Cayley.Levi.square_forward}
+  \lean{BMSZ.Cayley.Levi.back_mem, BMSZ.Cayley.Levi.back, BMSZ.Cayley.Levi.pull, BMSZ.Cayley.Levi.pull_polynomial, BMSZ.Cayley.Levi.pull_action, BMSZ.Cayley.Levi.transportDatum, BMSZ.Cayley.Levi.transport_action}
+  \lean{BMSZ.Cayley.Levi.label_transport, BMSZ.Cayley.Levi.inverse_conj, BMSZ.Cayley.Levi.labels_iff, BMSZ.Cayley.Levi.unambiguous, BMSZ.Cayley.Levi.transport_bijective, BMSZ.Cayley.Levi.nonempty_iff}
+  \leanok
+  \uses{thm:hom_916,thm:gc_labels}
+  For two nilpotents in the same classical space with the
+  same covering data, equality of marked diagrams is equivalent
+  to conjugacy of the pairs consisting of a nilpotent and an
+  admissible line. On a fixed orbit, transport between points
+  is a bijection independent of the transporting element.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Suppose $Y=p(g)Xp(g)^{-1}$. Pull the descended character
+  back by conjugation by $p(g)^{-1}$. Its coefficients remain
+  polynomial by linear substitution. Conjugation takes
+  stabilizer curves and their velocities to those for $X$
+  and intertwines the two adjoint maps on stabilizer Lie
+  algebras. Their traces agree, proving admissibility.
+  The vacuum and $\eta$ are conjugation invariant, and
+  $p(g)$ intertwines the actions on the corresponding
+  quotients $Q_n(a)$. Hence the labels agree.
+
+  Conversely, forget the signs. Theorem~\ref{thm:gc_labels}
+  gives a conjugating matrix and surjectivity gives a lift.
+  For every such lift, injectivity at $Y$ identifies the
+  transported line with the given one. Use the inverse lift
+  for the inverse map.
+\end{proof}
