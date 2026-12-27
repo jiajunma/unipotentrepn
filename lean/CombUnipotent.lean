@@ -1086,3 +1086,10 @@ import CombUnipotent.Cayley.Project
 import CombUnipotent.Cayley.Difference
 import CombUnipotent.Cayley.Frame
 import CombUnipotent.Cayley.Isometry
+import CombUnipotent.Cayley.Rotated
+import CombUnipotent.Cayley.Bases
+import CombUnipotent.Cayley.Involutions
+import CombUnipotent.Cayley.Reflect
+import CombUnipotent.Cayley.Preserved
+import CombUnipotent.Cayley.Average
+import CombUnipotent.Cayley.Root
