@@ -1,4 +1,5 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
+import CombUnipotent.Analysis.IntegralFockNativeCovariance
 
 /-! # The smaller quaternionic full lifts from standard Howe inputs -/
 
@@ -44,15 +45,23 @@ variable {AG UG RG : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   [IsTopologicalAddGroup E] [PolynormableSpace ℂ E] [FirstCountableTopology E]
   (π : AG.G →* (E →L[ℂ] E))
 
+omit [FirstCountableTopology E] in
+/-- On a lower full lift the weak differential is covariant by the
+compact adjoint identity for the actual lifted curves. -/
+theorem covariance (i : I) : PolynomialImage.Covariant (src UG (Z.H i))
+    (compact (Z.phase i).middle.standard.line)
+    ((Z.H i).native.paths (Z.phase i).middle.finite) (Z.H i).native.K.subtype
+    (Symplectic.full (Z.d i).first π) := by
+  have := separating_lift (Z.d i).first π
+  intro D k z x
+  exact (Z.H i).native.covariance (Z.phase i).middle.finite D
+    (full_strong π (Z.d i).first continuous_id) k z x
+
 /-- The two ordinary Harish-Chandra properties of the unmodified full
 lifts. No nilpotent orbit, rank cutoff or nonvanishing assertion occurs. -/
 structure Howe (π : AG.G →* (E →L[ℂ] E)) (i : I) : Prop where
   good : ∃ L, Layers.Good ((Z.H i).native.paths (Z.phase i).middle.finite)
     (Z.H i).native.K.subtype (⇑(Symplectic.full (Z.d i).first π)) L
-  covariance : PolynomialImage.Covariant (src UG (Z.H i))
-    (compact (Z.phase i).middle.standard.line)
-    ((Z.H i).native.paths (Z.phase i).middle.finite) (Z.H i).native.K.subtype
-    (Symplectic.full (Z.d i).first π)
   finite : IrreducibleMultiplicity UG.native.K.subtype (Z.lifts π i)
 
 set_option maxHeartbeats 1400000 in
@@ -70,7 +79,7 @@ theorem smaller (hC : s = .Cstar) (a : UG.CoverData) (i : I) (h : Howe Z π i) :
   exact groups (Z.phase i).target (Z.phase i).middle (Z.d i).D'
     ((Z.phase i).second.normalized (Z.phase i).target.standard
       (Z.phase i).middle.standard (.inl hd)) (size hs (Z.size i)) ha g
-    (extension (Z.phase i).middle UG (Z.kind i) ha g h.covariance) h.finite (Z.size i)
+    (extension (Z.phase i).middle UG (Z.kind i) ha g (covariance Z π i)) h.finite (Z.size i)
 
 end Lower
 
