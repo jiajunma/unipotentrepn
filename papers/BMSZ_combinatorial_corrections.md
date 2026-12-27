@@ -5,7 +5,7 @@ Construction 的页码、式号和定理编号以 [JAMS 发表版](https://doi.o
 [Counting and reduction v4](BMSZ_counting_reduction_v4.pdf) 为准。
 [蓝图 PDF](../docs/blueprint.pdf) 与 [可按标签阅读的蓝图](https://jiajunma.github.io/unipotentrepn/reader.html)
 使用相同的 TeX 源文件。
-可直接阅读[两页勘误](BMSZ_correction.pdf)（[TeX](BMSZ_correction.tex)）。第二页也可单独下载为
+可直接阅读[合并勘误](BMSZ_correction.pdf)（[TeX](BMSZ_correction.tex)）。积分部分也可单独下载为
 [积分勘误](BMSZ_integral_correction.pdf)（[正文 TeX](BMSZ_estimates.tex)）。
 
 | 位置 | 保留的约定 | 改动 |
@@ -15,14 +15,18 @@ Construction 的页码、式号和定理编号以 [JAMS 发表版](https://doi.o
 | JAMS 页 26–27、58，引理 4.3、§4.3、引理 8.21 | 页 32–33 的中心特征 $e^{it}$ 和 (6.3)，页 59 引理 8.23 的微分恒等式 | 像空间特征值取 $-id\lambda$，目标侧角色取逆，中间竖箭头取 $iL_W$ |
 | JAMS 页 60，(9.1) 后 | 第四条正定归一化 | 删除“前三条推出 Hermitian 性”的断言 |
 | JAMS 页 66，(9.29) 前 | 页 65 的带标记截断 (9.26) | 直接对非负行数定义截断，越界给零，删去“一般可经 (9.27) 下降”的断言。页 71 命题 10.5(b) 合并两项 |
-| JAMS 页 66，(9.31) 前 | 截断下标和 $T$ 的指数 | 增广参数末项改为 $(\delta,\delta)$。总签名和首列签名各减一次截断量。好下降时 $\delta=0$ |
-| JAMS 页 67，(9.32) | 页 63–64 的 (9.16)、(9.31) 中的指数、截断条件 | 仅 $B\to M$ 的指数改为 $(p'-q'+1)/2$ |
+| JAMS 页 66，(9.31) | $B,D,C^*$ 截断前的源签名、首列签名以及 $\Lambda_{\delta/2,\delta/2}$ | 增广中的两项各加 $\delta$，原式各加 $\delta/2$。好提升无改动 |
+| JAMS 页 67，(9.32) | 页 63–64 的 (9.16)、增广和截断条件 | 仅 $B\to M$ 的指数改为 $(p'-q'+1)/2$ |
 | JAMS 页 68，(9.35) 后 | (9.36)、(9.37) 的实型分组 | 仅在复轨道的两张三列表内互换 $C^*,D^*$ |
 | JAMS 页 68，(9.37) 最后一行 | 系数 2、截断下标和 $(1,1)$ | 最后一对中的两个数改成 $(-1-\delta_0)/2$ |
 | JAMS 页 77，(11.10) | (11.11)–(11.14) 的运算次序 | B 型删去额外的 $+1$，与 D 型同为 $(p_t-q_t)/2$ |
 | JAMS 页 80–81，引理 11.10 | 严格分支和等行分支的推导 | 若 $r_2=r_3>0$，增加假设 $r_3>r_5$。页 82 引理 11.13 已满足 |
+| JAMS 页 82，引理 11.14 | 标记图的轨道与选择集 | $\mathrm{MYD}$ 中的 $\check{\mathcal O}$、$\check{\mathcal O}''$ 分别改为 $\mathcal O$、$\mathcal O''$。证明末尾的 $\wp\in\mathrm{PP}_\star(\check{\mathcal O})$ 改为 $\wp\subseteq\mathrm{PP}_\star(\check{\mathcal O})$ |
 | JAMS 页 84，(11.25) | $C$ 的指数，两支都用截断前的签名 | $M$ 同步使用 (9.32) 的 $(p'-q'+1)/2$ |
+| JAMS 页 87，(11.37) | 下降后循环的类型与轨道 | 等式右端改为 $\mathrm{MYD}_{C^*}(\mathcal O')$，下文识别为 $\mathrm{SYD}_{C^*}$，其中 $\mathcal O'$ 是下降后对偶分拆的 BV 对偶 |
 | JAMS 页 94，附录 A.2，(A.6) 后 | $V_S$ 的定义和 A.7 的参数 | 统一写 $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ |
+| Counting (2.17) 前 | 定义 2.24 的标签和 (2.17) 的签名 | 计数符号中的 $\{\alpha\}$ 改为 $\{\gamma\}$ |
+| Counting 命题 7.4 证明 | 四元数一般线性群的计数 | 同时引用命题 7.2 |
 | Counting §6.1，页 40–42 | (6.4)–(6.7) 的取向和 (6.13) 的直和 | 在 (6.4) 前把顶次配对写成 $\det[\langle u_i,v_{m+1-j}\rangle]$，$m=\dim V$。原式在 $m=2n$、$n$ 奇数时给 (6.7) 的取向自配对 $-1$ |
 | Counting §6.2，页 43–44 | (6.14)–(6.18) 及所有计数 | (6.15) 后 $A^{\mathbb R}$ 的坏行沿用原秩的奇偶性。两张格陪集表的首项都加上 $n$ 奇的 $\widetilde A$ |
 | Counting 命题 8.2，页 53 | $D$ 型整项在最后限制到 $W'_{n_g}$ | 把 $W'_c$ 改为 $W_c$ |
@@ -75,10 +79,73 @@ $2,4\bmod 8$。它们不改变底层 signed Young diagram。两次提升的 B �
 [FirstPair.lean](../lean/CombUnipotent/MYD/FirstPair.lean) 给出按项计算和整列计算，
 包括分裂两族的重排。
 
+**(9.29) 能否由忘标记得到。** 写 $U$ 为 (9.27)，$z$ 为长度一的合法截断标记。
+在整个标记图群上有 $P U=U\Lambda_z$ 的签名图线性算子 $P$ 存在，
+当且仅当类型是 $C,M,C^*,D^*$ 之一，或者 $z=(0,0)$。
+对 B、D 的非零 $z$，只需比较长度一的两个标记图 $[z]$ 与 $[-z]$。两者忘标记后相同。
+先截断时前者给空图这个基向量，后者给零向量。因此即使允许 $P$ 是任意函数也无解。
+[有类型的截断](../lean/blueprint/src/chapters/nonvanishing.tex)给出两向证明。
+命题 10.5(b) 要先合并两个扭转项，所需恒等式见[双提升](../lean/blueprint/src/chapters/matching.tex)。
+
+**(9.31) 的增广量。** 以下对 $B,D,C^*$ 使用截断前的源签名 $(u,v)$、
+源首列签名 $(\alpha,\beta)$ 和目标签名 $(p,q)$。设 $\delta=2k$。
+在截断 $\Lambda_{k,k}$ 后，前两对各减 $(k,k)$。
+若把新增的首对写作
+
+$$
+  (p-u-\beta+b,\ q-v-\alpha+b),
+$$
+
+则每一个非零输出的签名均为 $(p+b-2k,q+b-2k)$。所以对任何一个存活项，
+输出签名正确当且仅当 $b=2k=\delta$。印刷式的 $b=k$ 在正缺陷下少了 $(k,k)$。
+好提升的 $\delta=0$，两个公式完全一致。
+[B、D 的全族证明](../lean/CombUnipotent/MYD/TypedThetaTarget.lean)取 $p,q\ge k>0$，
+$p+q$ 符合目标型的奇偶，目标列高为 $[p+q]$，源列高为 $[2k]$。
+源只有长度一的 $(k,k)$。两个公式都不为零，印刷式给 $(p-k,q-k)$。
+
+$C^*$ 还须区分两种失效方式。先不要求正则，取 $k=2r>0$，
+源和目标都是列高 $[2k]$、签名 $(k,k)$。印刷式给出空图，系数一，落在目标群之外。
+在定义 8.6 的正则正缺陷情形，$c_1=c_2$，印刷式首对之和为 $-2k$，
+从而所有项都被杀掉。对每个 $k>0$，取目标列高 $[2k,2k]$、源列高 $[4k]$，
+两边签名均为 $(2k,2k)$。目标只在长度二有标记 $(k,k)$，它确实下降到源图，
+修正式给出系数一。见[正则性和下降](../lean/CombUnipotent/MYD/StarMarkRegular.lean)
+与[两种失效](../lean/CombUnipotent/MYD/StarMarkErratum.lean)。
+这一步证明的是签名、形状与系数。和几何提升、余不变量空间的识别仍须用表示论。
+
+**(11.10) 的单独影响。** 固定已修正的内部提升，只在 B 的两步公式中多加印刷式的 $1$。
+行长模 4 余 3 的两坐标同时变号，忘标记的循环不变。
+若对每个 $j\ge 0$ 都有 $r_{4j+2}=r_{4j+5}$，带标记循环也相同。
+这等价于去掉第一行之后，每个正行长的重数都被 4 整除。
+否则新旧带标记支撑不交。这个检验与同时更换整条链上 (9.32) 的指数不同。
+见[整系数的两步公式与末端](../lean/blueprint/src/chapters/nonvanishing.tex)。
+
 ## 2. 尾列的最小修订
 
 Counting §10.5 中 $k$ 由前两行决定。选中 $(2,3)$ 后，(8.9) 把两列交换，
 截取高度也要跟着换列。B 型总取 $r_2/2$，D 型总取 $\max(0,(r_2-1)/2)$。
+对任意合法选择，印刷式比规定的 $k$ 格恰好多出
+$\mathbf 1_{(2,3)\in\wp}(r_2-r_3)/2$ 格。选中时这个差为正整数。
+没有选中时，B 型的多重集正确。D 型还须排除端点改色在已有 $c$ 时再插入
+一个 $c$ 的情形，这时印刷式恰有两个 $c$。
+[任意选择的判据](../lean/CombUnipotent/CountingProof/PrintedTail.lean)和
+[尾列存在唯一性](../lean/CombUnipotent/CountingProof/TailLegality.lean)
+证明了上述两项检查的充分性。每当印刷式给出合法的 $k$ 格尾列时，它都与修订后相同。
+
+**D 型端点规则的行长判据。** 固定好奇偶的 D 型分拆和任意合法选择 $\wp$。
+Construction 的原始涂色取在特殊形状上，只把 $\wp$ 当作标签。
+原下降有一个二元纤维，等价于有一条原尾列含两个 $c$，也等价于
+
+$$
+ r_2=r_3>0,\qquad r_1\ge r_2+4.
+$$
+
+Counting 取由 $\wp$ 指定的形状。上述端点障碍的存在条件相同，
+但 (10.7) 的列长还会受选中 $(2,3)$ 影响。
+所以原式对该选择的全部涂色都给出合法尾列，当且仅当 $(2,3)\notin\wp$ 且没有上述障碍。
+对全部选择均正确，当且仅当 $r_3=0$，或 $r_2=r_3$ 且 $r_1\le r_2+2$。
+见[端点障碍的形状判据](../lean/CombUnipotent/MYD/EndpointShapeTail.lean)
+与[下降和纤维的证明](../lean/blueprint/src/chapters/recovery.tex)。
+
 例如 $B^+$ 的 $(2,2)$ 取右图一行 $sr$，D 的 $(3,3,1,1)$ 取左图两行 $sr$，
 都只选 $(2,3)$。原式分别给出 $c,s$ 和 $s,s$，两者均应只有一格。
 修正后分别为 $c$ 和 $s$。反例和任意选择时的长度证明见
@@ -93,6 +160,14 @@ $(srd,r)$，右图都为空。二者的签名都是 $(5,3)$，且 $\varepsilon=0
 [DException.lean](../lean/CombUnipotent/MYD/DException.lean) 同时证明了判据的
 等价性、原文反例和修订后的两个组合循环。引理 3.12 的局部改色本身仍合法。
 
+[原下降的全部纤维](../lean/CombUnipotent/MYD/EndpointFailure.lean) 可以统一描述。
+在 Construction 的扩展参数中，固定 D 型分拆、选择、签名及 $\varepsilon$。
+按原规则下降，每个纤维至多两点。恰有两点当且仅当其中有涂色通过端点检验，
+且左首列超出段含 $c$。此时 $\varepsilon=0$。设右首列高 $b$，超出段的 $c$
+在第 $k$ 行，从零编号。把左图 $(b,0),(b,1),(k,0)$ 三格的 $(r,c,c)$ 改成
+$(s,r,r)$，就得到另一个原像。恢复下降目标首列末格是否改过色后，
+由修订后的命题 3.15(b) 每种选择至多产生一个原像。
+
 **引理 11.3 沿用发表版。** 页 77 的最后一条已明确检查整列。
 D 型 $\check{\mathcal O}=(3,1)$ 可取左列从上到下为 $s,r$，右图为空。
 其尾部末格为 $r$，但签名为 $(2,2)$。每格的第二权非负且仅在 $r$ 上为零，
@@ -106,18 +181,53 @@ $\varepsilon_\tau=1$。命题 11.8 的证明本来就分别讨论 $q_t=0$ 和 $q
 B 型按 §11.2 多取一个边界符号，D 型在特殊情形把首个多出的 $r$ 换成 $c$。
 这是实现补全。完整尾部使用 PBP.paperTailSignature 和 PBP.paperGammaTau。
 
-**引理 11.10 的适用范围。** D 型 $\check{\mathcal O}=(1^6)$，左图一行
-分别为 $rdd,rcd$，右图空。两个输入的签名同为 $(4,2)$，$\varepsilon=1$，
-循环同为系数一的 $[(1,0),(0,0),(0,0),(0,0),(1,0)]$，正截断也非零。
-尾签名却为 $(2,0)$ 和 $(1,1)$。
-[BalancedCollision.lean](../lean/CombUnipotent/MYD/BalancedCollision.lean)
-逐步核验两条下降链和循环。此例每列只有一格，整段判据和端点判据一致。
-等行分支在双下降后调用引理 11.9，需要原图的 $r_3>r_5$。
-[Crossing.lean](../lean/CombUnipotent/MYD/Crossing.lean) 证明引理 11.9，
-[TailRecovery.lean](../lean/CombUnipotent/MYD/TailRecovery.lean)
-证明增加上述条件的引理 11.10。唯一引用它的引理 11.13 已假设
-quasi-distinguished，因而不出现正的 $r_2=r_3$。
+**引理 11.10 的精确修订。** 固定好奇偶的 B 型或非空 D 型对偶分拆。
+考虑原文的两种比较，即正截断相等且 $\varepsilon$ 相同，或负截断相等且非零。
+令 $a=r_1-r_2$。[截断分类](../lean/CombUnipotent/MYD/SharpTailRecovery.lean)
+证明，尾签名不同必有 $r_2=r_3=r_4=r_5>0$，交换两边后只有下表两种可能。
+
+| 截断 | 共同的 $\varepsilon$ | 左尾签名 | 右尾签名 | 附加限制 |
+|---|---|---|---|---|
+| 正 | 1 | $(a+2,0)$ | $(a+1,1)$ | $a\ge 0$ |
+| 负 | 0 | $(a+1,1)$ | $(a,2)$ | $a>0$ |
+
+两种情形下，右边的尾列多重集都由左边把一次 $r$ 换成 $c$ 得到。
+因此在原比较前提下，**两尾签名相同当且仅当两条尾列同时含 $c$ 或同时不含 $c$**。
+此判据也恰好等价于两尾列多重集相同。正截断在 $\varepsilon=0$ 时总能恢复尾签名。
+负截断只需排除 $r_1>r_2=r_5>0$。
+
+[两族构造](../lean/CombUnipotent/MYD/RepeatedRows.lean) 对所有 $m\ge 0$ 取
+B 型 $(y+2m,y,y,y,y)$，其中 $y$ 为正偶数，或 D 型 $(y+2m,y,y,y,y,1)$，
+其中 $y$ 为正奇数。每对涂色都可取空选择且总签名相同。
+记 $K(t,y)$ 为系数一的单项 $[(t,0),(0,0),(0,0),(0,0),(y,0)]$。
+正截断一行可取两个完整循环都等于 $K(2m+1,y)$，正截断非零。
+$m>0$ 时，负截断一行可取两个负截断都等于 $K(2m,y)$。
+这也包含[原先的六行反例](../lean/CombUnipotent/MYD/BalancedCollision.lean)。
+
+**任意后缀及完整循环。** [任意后缀的构造](../lean/CombUnipotent/MYD/RepeatedSuffix.lean)
+证明上述表中的行长限制也是充分的。正截断的例外总可以使两个完整循环相同。
+对给定的好奇偶 B 或非空 D 分拆，存在尾签名不同而完整循环相同的两个参数，
+当且仅当 $r_2=r_3=r_4=r_5>0$。负截断的例外还须 $r_1>r_2$。
+在等行段之前接回任意合法前缀，可使两个参数依旧有同一有序签名，
+空选择，且整个循环完全相同。因此共同首标记的归纳恢复与反方向的构造一起，
+给出[六型、全体签名的单射充要条件](../lean/docs/blueprints/ac_injectivity.md)。
+仅固定一个实形式时，存在碰撞的签名未必是所给签名。
+
+等行分支在双下降后调用[引理 11.9](../lean/CombUnipotent/MYD/Crossing.lean)，
+需要原图的 $r_3>r_5$。[行长条件版](../lean/CombUnipotent/MYD/TailRecovery.lean)
+由此得到。引理 11.13 已假设 quasi-distinguished，因而不出现正的 $r_2=r_3$。
 命题 4.12 和 4.13 的组合结论对一般输入仍成立。
+
+**引理 11.14 的两类参数。** 涂色取在对偶轨道上，标记图的各行重数由
+$\mathcal O$ 决定。两次下降后同理。恢复原选择集时，内层选择和首对的一位
+共同给出原始对集合的一个子集。见[双下降的逆映射](../lean/CombUnipotent/MYD/BDQuasiImage.lean)。
+
+**式 (11.37) 的下降。** 对非空 $D^*$ 对偶分拆，去掉左图首列，得到尾分拆上的
+$C^*$ 涂色。标记图同时去掉只由形状决定的首对 $(m-b_0,m-b_0)$。
+因此两原循环相等当且仅当两下降循环相等，且共同的下降图直接给出命题 11.19 的签名等式。
+见[下降等价与循环等式](../lean/CombUnipotent/CountingProof/QuaternionicDescent.lean)。
+在 $C^*$ 轨道至多一列时，[引理 11.2](../lean/CombUnipotent/CountingProof/QuaternionicBase.lean)
+还给出首对到非负偶数对的双射，两个分量之和固定为轨道分拆的大小。
 
 ## 3. 按签名计数
 
@@ -128,21 +238,99 @@ $\Lambda_g$ 取半整。此时 $n_g$ 偶，$n_b$ 奇，(6.17) 已排除这一支
 判断会变成好行。保留原秩下的名称即可，命题 7.1 的两个因子用同一公式。
 见 [WeightCoset.lean](../lean/CombUnipotent/CountingProof/WeightCoset.lean)。
 
+**A 型的数值相关性。** 奇秩实一般线性群且坏块非空，恰好是把坏块按其自身秩
+重新分类会改变坏行奇偶性的全部情形。对酉型，令 $B$ 为坏块大小。
+(6.17)–(6.18) 只要求 $B$ 为偶数且 $B\le2\min(p,q)$。
+(2.6) 另要求每个坏行长度出现偶数次。满足该条件后，剩余签名唯一，
+为 $(p-B/2,q-B/2)$，正计数还须该签名在好部分的支撑内。
+存在数值相关的签名而所有签名的计数都为零，当且仅当 $B$ 偶且存在奇重数的坏行长。
+见[标签、相关性和支撑](../lean/blueprint/src/chapters/type_a.tex)。
+
 **B 型 Cartan 参数。** 取 $\mathrm{SO}(3,2)$ 和 $\check{\mathcal O}=(1^4)$。
 这时 $n_b=2$，原文允许 $t=a=c=d=0$，会给出 $t_1=1,t_2=-1$。
 加上 $n_b-c-d\le 2t$ 恰好保证两个指数非负。逆向由
 $t=t_1+t_2$ 和 $a=c+d+a_g$ 恢复原参数，见
 [CartanB.lean](../lean/CombUnipotent/CountingProof/CartanB.lean)。
 
-**页 53 的撇号。** 对 $\mathrm{SO}(n,n)$，$n>0$，取对偶零轨道 $(1^{2n})$。
-(8.9) 给出单行和空图，对应平凡表示。命题 8.2 中 $r=s$。
-由 Frobenius 互反，限制到 $W'_n$ 后平凡表示的重数是限制前平凡字符与
-变号字符重数之和。前者要求 $t=0$ 且 $r=s\le1$，一共
-$(n+1)+(n-1)=2n$ 项。后者在原文的 $t=r=s=d=0,c=n$ 那一项又出现一次。
-把 $W'_c$ 改为 $W_c$ 即去掉多出的一次，此时 $c,d$ 两个颜色块都允许独立变号。
-见 [OrthogonalTerm.lean](../lean/CombUnipotent/Specht/OrthogonalTerm.lean)
-和 [OrthogonalSplit.lean](../lean/CombUnipotent/Specht/OrthogonalSplit.lean)。
-例如 $D_4$ 原式给 9，修正后给 8，与涂色程序的 8 一致。
+**第 53 页命题 8.2 的 D 型诱导子群。** $\mathrm{SO}(4,4)$ 的对偶零轨道
+$(1^8)$ 在印刷式中确实给出 **9**。在原文实 Cartan 参数化下，从定理 4.5 的稳定子公式出发得到 **8**，
+涂色递推也给出 **8**。差额来自最大分裂 Cartan 上的平凡分量群字符。
+命题 8.2 位于 §8.1。紧接的 §8.2 只展开了 B 型。
+
+在命题的好部分记 $n=n_g$，$(p_g,q_g)$ 为剩余签名，取行列式一的整个
+$\mathrm{SO}(p_g,q_g)$。D 型有 $\Lambda_g=\mathbb Z^n$，$W_g=W'_n$。
+将 D 行的 $W'_c$ 改为 $W_c$，保留末尾对 $W'_n$ 的限制。修订后的各项为
+
+$$
+\left.\operatorname{Ind}_{H_t\times W_s\times W_r\times W_c\times W_d}^{W_n}
+\left(\eta\boxtimes\overline{\mathrm{sgn}}\boxtimes
+\overline{\mathrm{sgn}}\boxtimes 1\boxtimes 1\right)\right|_{W'_n},
+\qquad
+\begin{aligned}
+ 2t+c+d+2r&=p_g,\\
+ 2t+c+d+2s&=q_g .
+\end{aligned}
+$$
+
+这里 $\eta$ 见 (8.2)，$\overline{\mathrm{sgn}}$ 是 (7.4) 的置换符号。
+$W'_n$ 是坐标变号之积为 $1$ 的子群。先看定理 4.5 所需的实际稳定子。
+
+取 $t$ 个复数对、$s$ 个负定和 $r$ 个正定紧平面，另有 $a=c+d$ 条分裂坐标。
+在复双曲基中，每条权线 $x$ 与相反权线 $\iota x$ 配对。
+实共轭的置换 $b$ 在复数对上交换两个坐标并反转两个权，在紧坐标上反转权，
+在分裂坐标上固定权线。实共轭在负定紧平面上另带负号。
+[实对角群](../lean/CombUnipotent/Specht/CartanCoordinatesTorus.lean)
+由 $z_xz_{\iota x}=1$、$z_{b x}=\overline{z_x}$ 给出，记为 $T$。
+它分离所有权线，所以正规化矩阵必为单项矩阵。保持配对使其支撑置换来自带符号置换。
+若交换正、负紧平面，则[实结构条件](../lean/CombUnipotent/Specht/CartanCoordinatesConjugation.lean)
+将迫使 $|z_x|^2=-1$。配对之间的置换对行列式贡献平方，互逆乘子相消，
+只剩每对内部的变号。于是[正规化子商群](../lean/CombUnipotent/Specht/CartanCoordinatesQuotient.lean)为
+
+$$
+N(T)/T\simeq W'_n\cap(H_t\times W_s\times W_r\times W_a).
+$$
+
+把这一矩阵计算用于原文时，使用实 Cartan 的共轭分类及
+$T\simeq(\mathbb C^\times)^t\times\mathrm{SO}(2)^{s+r}\times(\mathbb R^\times)^a$
+的拓扑描述。固定 $\xi$，定义 4.2 在 $\nu=0$ 规定 $d\Gamma_0=\delta(\xi)$。
+(4.2) 中 $D_{s+r}$ 的正根半和及紧虚正根之和有整数坐标。
+这里 $s+r<2$ 时相应根集为空。复数对上的半根 $\pm(e_i+e_j)/2$ 在相应紧圆上也是整数权。
+因此 $\Gamma_0$ 在恒等分支上唯一，剩下的选择是 $\{\pm1\}^a$ 的字符。
+(4.5) 的虚根平移在分裂符号矩阵上平凡。
+[矩阵共轭](../lean/CombUnipotent/Specht/CartanCoordinatesAction.lean)
+在符号上只留下坐标置换，所有置换都能实现。
+[字符轨道](../lean/CombUnipotent/Specht/SplitCharacters.lean)由所选子集大小 $d$ 唯一决定。
+在适合该取向的坐标下，[稳定子](../lean/CombUnipotent/Specht/CartanStabilizerD.lean)为
+
+$$
+W_\gamma=W'_n\cap(H_t\times W_s\times W_r\times W_c\times W_d).
+$$
+
+偶数次变号的条件只施加一次。若有未配对坐标，完整诱导子群含奇数次变号，
+故诱导后限制等于从上述交群直接诱导。若正秩下全是复数对，限制会保留
+[两种共轭嵌入](../lean/CombUnipotent/Specht/CartanRestrictionD.lean)的贡献。
+对最大分裂 Cartan，轨道大小为 $\binom nc$，合计 $2^n$。
+印刷式把每个 $c>0$ 项的维数翻倍，[维数总和](../lean/CombUnipotent/Specht/SplitDimension.lean)
+就成了 $2^{n+1}-1$。
+
+**平凡重数的差额。** 对偶轨道 $(1^{2n})$ 满足 $\lambda=0$。由 (7.1)，
+稳定子是整个 $W'_n$，两次符号相消，故 (7.2) 只取平凡重数。
+当 $n>0$ 时，[虚根符号](../lean/CombUnipotent/Specht/CartanSignD.lean)
+在每个复数对的同时变号上为负，故 $t>0$ 时任何取向都无贡献。
+紧平面上两根 $e_i\pm e_j$ 的方向符号之积恰在置换逆序时为负。
+由 Frobenius 互反，每个轨道贡献一份平凡表示当且仅当 $t=0$ 且 $s,r\le1$。
+对 $(n,n)$ 有 $s=r$，两支分别给出 $n+1$ 和 $n-1$ 项，合计 $2n$。
+
+[逐项比较](../lean/CombUnipotent/Specht/OrthogonalTerm.lean)表明印刷式多出平凡重数
+恰在 $t=s=r=d=0$，即 $c=n$。此时真实稳定子已是整个 $W'_n$。
+印刷式从 $W'_n$ 诱导平凡表示到 $W_n$，再限制回 $W'_n$，得到两份平凡表示。
+故[原式与直接轨道和](../lean/CombUnipotent/Specht/CartanMultiplicityD.lean)依次为 $2n+1$ 和 $2n$。
+
+独立地，[签名递推](../lean/CombUnipotent/CountingProof/SplitZero.lean)给出实际涂色的
+签名多项式 $n(xy)^{n-1}(x+y)^2$。三类尾项在 $(n,n)$ 的系数依次为 $1,n,n-1$。
+Lean 已核验给定实结构下的矩阵正规化子、分裂符号作用及有限群重数计算。
+实 Cartan 的共轭分类、拓扑分量群和定义 4.2 的参数识别，以及定理 4.5、
+式 (7.2) 到表示计数的联系仍是外部输入。
 
 **相等双分拆的两个分量。** 若 $|\sigma|=r>0$，则 $\sigma$ 标记的是
 $S_r$ 的表示，不能作为页 55 印刷式中 $S_{2r}$ 的输入。
@@ -184,6 +372,31 @@ $\lfloor v/2\rfloor$。这同时给出引理 9.2 的逆映射，见
 [BadPair.lean](../lean/CombUnipotent/CountingProof/BadPair.lean)
 和 [BadGL.lean](../lean/CombUnipotent/CountingProof/BadGL.lean)。
 
+**定义 8.5 的完整误差。** 对 (8.6)–(8.7) 的坏部分，写 $b(\lambda)$ 为相应 GL 涂色数，
+$R$ 为仅满足印刷三条件的两幅图的独立涂色数。
+$R=b(\lambda)$ 当且仅当坏部分为空或类型为 $C^*,D^*$。
+任一非空普通型都严格多算。$C,D$ 给出 $R=b(\lambda)^2$。
+对 $B,M$，写 $L$ 为左半图，$\mathcal S(L)$ 为每列至多删一格后所得的全部子图，
+包括 $L$ 本身。此时
+
+$$
+ R=\sum_{\nu\in\mathcal S(L)}\#\mathcal S(\nu).
+$$
+
+见[精确误差](../lean/CombUnipotent/CountingProof/RawCountExact.lean)。
+在 (8.15) 中还要指定实形式并计入好部分。固定合法有序签名及相关分支，
+漏掉圆点格相同的条件会严格多算，当且仅当该签名有贡献、坏部分非空，
+且类型为 $B,C,D,M$ 之一。若好部分在该签名处为零，两边同时为零。
+[逐签名误差](../lean/CombUnipotent/CountingProof/PaperOvercount.lean)
+给出原计数与修订计数之比在分母非零时恰为 $R/b(\lambda)$。
+
+在命题 9.3 的有限模型中，给长度 $n$、符号 $\epsilon$ 的 GL 块配置弦
+$(\epsilon,n-1-2j)$，$0\le j<n$。
+按符号和绝对值计数，从相差 2 的两项相减即可恢复每种块长的重数。
+这给出[带符号置换轨道的单射](../lean/CombUnipotent/CountingProof/BlockSignsOrbit.lean)
+及[归约的基数论证](../lean/CombUnipotent/CountingProof/BlockSignsInduction.lean)。
+把实际诱导表示识别成该模型里的参数还需要外部假设。
+
 在 $D^*$ 型，$\mathcal O'_b$ 是 (2.11) 中 $\mathrm{GL}_{n_b}$ 的轨道，
 有 $n_b$ 格。页 59 将此图重复两次，总格数为 $2n_b$。
 按 (8.6)、(8.7) 各列高度减半后，两个分图相等，总格数恰为 $n_b$。
@@ -195,6 +408,24 @@ $\lfloor v/2\rfloor$。这同时给出引理 9.2 的逆映射，见
 当 $n_b>0$ 时，对角表示的整个限制给出的重数就从 1 变成了 2。
 见 [EvenInduction.lean](../lean/CombUnipotent/Specht/EvenInduction.lean)。
 
+**命题 10.1 证明中的列指标。** 第 64 页在 (10.1)、(10.2) 后两次以 $j$ 为变量统计第 $i$ 列的圆点。按 (2.3) 的坐标约定，
+两处都要把 $(i,j)$、$P(i,j)$、$Q(i,j)$ 改成 $(j,i)$、$P(j,i)$、$Q(j,i)$。
+$C^*$ 中左列全为点，故 $c_i(\iota_\wp)$ 等于该列点数。
+$D^*$ 中仍以 $c_{i+1}(\iota_\wp)$ 为第 $i$ 列点数的下界。
+两型的右图点集与左图相同，故该数至多为 $c_i(\jmath_\wp)$。
+命题的结论保持不变。见[列的逐格条件](../lean/CombUnipotent/CountingProof/QuaternionicPaperColumns.lean)
+和[非空迫使选择为空](../lean/CombUnipotent/CountingProof/QuaternionicPaperInput.lean)。
+
+**M 型的 (10.5)–(10.6)。** 原文先逆移形再作朴素下降。直接用原始列时，
+未选 $(1,2)$ 就检查 $P$ 首列是否有 $c$，选中则检查 $Q$ 首列是否有 $d$。
+满足对应条件时取 $B^-$，否则取 $B^+$。
+当首对已选，若形状和格色都按逆移形后的图下降，唯独标签仍检查原始 $P$，
+则固定选择下恰好一半涂色被误标，这个混合规则也失去单射性。
+若完全跳过逆移形，则[朴素下降](../lean/CombUnipotent/CountingProof/CMDescent.lean)
+在固定形状下仍单射，但[输出的右首列](../lean/CombUnipotent/MYD/LegacySelectionCM.lean)多出 $(r_1-r_2)/2$ 格。
+[标签配对](../lean/CombUnipotent/CountingProof/SelectedTagPairs.lean)
+给出两向条件。按 (10.6) 的复合次序读取时无须改式。
+
 **好奇偶部分。**
 
 令 $r_i=r_i(\check{\mathcal O})$，$k=(r_1-r_2)/2+1$。
@@ -204,13 +435,22 @@ $\lfloor v/2\rfloor$。这同时给出引理 9.2 的逆映射，见
 这里 $P,Q$ 指特殊形状上的两张图。印刷式 (a) 和 (b) 分别使用
 $c_1(\check{\mathcal O})$ 和 $c_1(\check{\mathcal O})-1$。
 
-| 输入，空选择 | 单项式 | 实际涂色 | 印刷式 | 修正后 |
-|---|---|---:|---:|---:|
-| $B[2,2]$，合并两个标签 | $x^4 y$ | 1 | 0 | 1 |
-| $D[1,1]$ | $x^2$ | 1 | 0 | 1 |
+[逐系数公式](../lean/CombUnipotent/CountingProof/PrintedRecurrence.lean)
+使用原文判据 $(2,3)\in\mathrm{PP}_\star(\check{\mathcal O})$。
+D 型只剩两行时，第二行与补上的零行之差为奇数，故该对不在原始对集合中。
+此时内层三元组为 $(1,0,0)$，两支给出同一个平移后的尾多项式。
+对于不受限尾列取 $e=0$，受限尾列取 $e=1$。三类 $d,\{r,c\},s$ 的首指数
+依次遍历 $[1,2k-1-e]$、$[1,2k-e]$、$\{0\}$ 中的整数，每项一次。
+从所求签名中减去 $(z+i,z+2k-i)$ 后取内层系数求和，负坐标贡献零。
 
-[SignatureCounts.lean](../lean/CombUnipotent/CountingProof/SignatureCounts.lean)
-证明次数约束，验证这些输入的全系数，并证明在 $(1,1)$ 处还原原数值递推。
+[平移指数的唯一性](../lean/CombUnipotent/CountingProof/ShiftRigidity.lean)
+适用于每个合法选择以及任一尾类或三类总和。令 $N$ 为签名总维数。
+三类多项式均非零。换用指数 $z$ 后，支撑的总次数为
+$N+2(z-(r_2-1))$。因此只要指数有误，总次数 $N$ 上的所有系数就都变成零，
+而取值 $(1,1)$ 永远不变。令 $m=c_1(\check{\mathcal O})$ 为正行数，
+印刷式对全部签名正确当且仅当原始对分支 $r_2=m+1$ 或另一分支 $r_2=m$。
+D 型的 $m$ 偶而 $r_2$ 奇，后一种相等不可能。
+
 [OrthogonalSignatures.lean](../lean/CombUnipotent/CountingProof/OrthogonalSignatures.lean)
 进一步证明了每个好奇偶 B、D 对偶轨道在空选择时的逐系数等式。
 固定尾类后，尾签名唯一决定整列。两次下降给出到候选对的单射，
@@ -223,7 +463,50 @@ $c_1(\check{\mathcal O})$ 和 $c_1(\check{\mathcal O})-1$。
 进一步证明了任意合法选择下的命题 10.11 和 10.12，等式右边取原选择两次或一次
 下降得到的选择。D 型换列保留整个尾列和等行例外判据。
 
+**全部展开后的指数。** 单步平移唯一，但不同层的偏差可能相消。
+设 $m$ 为正行数，$h=\lfloor m/2\rfloor$。把命题 10.11 的印刷式一直迭代到底，
+得到的全部系数都正确当且仅当
+
+$$
+ \sum_{j=1}^h r_{2j}=h(m-h+1)+\#\mathrm{PP}_\star(\check{\mathcal O}).
+$$
+
+见[迭代判据](../lean/blueprint/src/chapters/selected_descent.tex)。
+这一等式只检验最终结果，不能代替逐步的 $r_2-1$。
+
+**给定有序签名的非零判据。** 先检查分拆和实形式本身合法。
+设 $g$ 是好部分，$m_b$ 是坏部分大小的一半，下面的 $r_i$ 均取自 $g$。
+定义
+
+$$
+ L(g)=\sum_{j\ge1}r_{2j}-\#\mathrm{PP}_\star(g)-
+       \mathbf 1_{\{\star=D,\ g\ne\varnothing\}},\qquad
+ L_*(g)=\sum_{1\le j\le\lfloor\ell(g)/2\rfloor}(r_{2j}+1).
+$$
+
+称所有完整对严格，是指对每个 $2j\le\ell(g)$ 都有 $r_{2j-1}>r_{2j}$。
+令 $g'$ 表示去掉首行的好部分，空图的 $g'$ 仍为空。下表列出总计数为正的充要条件。
+
+| 类型 | 条件 |
+|---|---|
+| $B,D$ | $\min(p,q)\ge m_b+L(g)$ |
+| $C,M$ | 所有合法输入 |
+| $C^*$ | $g$ 的所有完整对严格，且 $\min(p,q)\ge m_b+L_*(g)$ |
+| $D^*$ | $g'$ 的所有完整对严格。若原分拆非空而 $g$ 为空，还须取分支 I |
+
+见[普通正交型的签名区间](../lean/blueprint/src/chapters/selected_descent.tex)
+和[混合六型的判据](../lean/blueprint/src/chapters/selected_descent.tex)。
+
 ## 4. 轨道诱导
+
+**从矩阵到轨道标签。** 页 60 的两个矩阵分别给出
+$X=H+i(E+F)$ 和 $iE$。[相容同态](../lean/CombUnipotent/Cayley/Compatible.lean)
+同时满足复共轭和负转置的交换图。
+[存在性](../lean/CombUnipotent/Cayley/Realize.lean)和
+[紧群共轭唯一性](../lean/CombUnipotent/Cayley/Labels.lean)
+给出 [Kostant–Sekiguchi 双射](../lean/CombUnipotent/Cayley/Correspondence.lean)。
+在[固定复轨道](../lean/CombUnipotent/Cayley/Fixed.lean)内，$E$ 的本原型指数
+逐行等于 $X$ 的分次核商重数。因此两侧可用同一张带符号杨图计算。
 
 页 66 (9.29) 中的带符号截断应直接定义。在 B 型，第一行标记 $(1,0)$、$(-1,0)$ 忘标记后相同，
 但带标记的 $\Lambda_{(1,0)}$ 只保留前者。因此原文所说的一般下降不成立。
@@ -285,16 +568,45 @@ Jordan 列长和 (9.9) 的总签名。[Witt 分解下的诱导](../lean/CombUnip
 等于实际涂色列表长度。B 型按单个标签计算。乘以 $2^{|\mathrm{PP}|}$ 后，
 恰为相同标签下提升结果非空的扩展输入数。
 
-原实现 theta_lift_ils 的 B 到 M 三处分支使用旧指数，原 compute_tail_signature
-只算列高差的原始权和。后者没有参与 countPBP 和 compute_AC 的递归，现已删除。
+[原程序核对表](../lean/docs/blueprints/program_audit.md)区分单个选择、单个标签和指定签名的完整计数。
+[`recursive.py`](../combunipotent/recursive.py) 中 B、D 的共同移位已正确使用 $r_2-1$。
+对分拆 $1^{2n}$，原 D 型三项的分裂系数分别为 $1,n,n-1$。
+C、M 的函数已经计入首对选择。其余选择对应的因子见
+[原程序章](../lean/blueprint/src/chapters/original_programs.tex)。
+
+还有一处差异来自 `run_tests` 比较的两个集合。固定普通型标签，记
+$a=\mathtt{countPBP}$，$m=|\mathrm{PP}|$。直接入口成功时只列出空选择的图，
+包内入口列出全部选择的图。去掉空词后，前者包含于后者，
+[集合差的基数](../lean/CombUnipotent/CountingProof/LegacyComparison.lean)恰为
+$a(2^m-1)$。这解释了有原始对时的比较失败。`verify_pbp_bijection` 用包内
+全枚举核对字典时两边一致。[下降核验](../lean/CombUnipotent/MYD/LegacyDescentCheck.lean)
+涵盖每一条有效输入记录。空 D 直接读首行会在进入核验循环前越界。
+
+原实现 `theta_lift_ils` 的 B 到 M 三处分支使用旧指数。
+[形状下降与选择集的分开递推](../lean/CombUnipotent/MYD/LegacyAC.lean)给出数学分支的逐项等式。
+辅助函数 `compute_tail_symbol` 在长尾上有时会误读底格，
+但 `countPBP` 和 `compute_AC` 都不调用它。
 完整的尾部签名和末格用 [PBP.paperTailSignature 和 PBP.paperTailSymbol](../lean/blueprint/src/chapters/tail.tex)。
 [新旧标记对照](../lean/CombUnipotent/MYD/StandaloneLift.lean) 覆盖实际下降链和分裂项，
 [整系数循环群的同构](../lean/CombUnipotent/MYD/CycleTransport.lean) 说明系数和循环相等性保留。
-compute_AC 使用特殊形状上的涂色，选择集另行下降。Counting 中按不同选择换形的
+新旧循环的[精确相等条件](../lean/CombUnipotent/MYD/LegacyCycleEquality.lean)为
+$B^\pm$ 中对所有 $j\ge0$ 有 $r_{8j+2}=r_{8j+7}$，M 中有 $r_{8j+1}=r_{8j+6}$，
+C、D 无附加条件。行长末尾补零。条件不成立时，带标记的支集不交。
+这个比较适用于[从空缓存或正确缓存出发的顺序调用](../lean/CombUnipotent/MYD/LegacyBatch.lean)。
+
+`compute_AC` 使用特殊形状上的涂色，选择集另行下降。Counting 中按不同选择换形的
 集合由 DualPart.family 给出，Construction 中的扩展参数由 DualPart.extended 给出。
 [DualPart.computeAll](../lean/CombUnipotent/MYD/Algorithm.lean) 保留每个输入，
 区分下降检查失败和成功返回空列表。Lean 检查的是写出的论文规格，
 没有宣称与历史程序在任意输入上逐行等价。
+
+进一步按[六型签名表](../lean/CombUnipotent/CountingProof/LegacyReport.lean)查原程序时，
+B 型第一坐标为奇数需先交换两坐标。非空普通型输入在
+[递归字典](../lean/CombUnipotent/CountingProof/LegacyDictionaryList.lean)中按所有选择枚举，
+[直接读形的入口](../lean/CombUnipotent/CountingProof/LegacySpecialOutput.lean)只枚举特殊形状。
+B、D 显式传入 `wp` 时，原程序将第 2、3 行这一对的零基索引 0 误读成 1。
+[返回值的逐型判据](../lean/CombUnipotent/MYD/LegacyOrthogonalOutput.lean)也证明省略 `wp` 时两型均正确。
+这处下标问题不影响 `compute_AC`。
 
 全局证明进度见 [蓝图末章](../lean/blueprint/src/chapters/status.tex)。
 [穷尽性证明](../lean/blueprint/src/chapters/exhaustion.tex)把非消失、参数恢复和基数上界
@@ -315,4 +627,7 @@ Construction 的定理 2.1 断言可酉化。标记变换保留底层图、各�
 而且可逆，故组合上的分离论证可以随标记一起转移。这个事实不能单独推出表示的
 可酉性。原构造的参数 $\pi_\tau$ 须按修正后的 theta lifting 统一定义。
 固定原标号下逐个表示的等式和 associated cycle 的具体标记，必须采用修正后的公式。
-现有检查未发现需要改变分类、穷尽性或可酉性主陈述的理由。
+对第 12 节的酉群，另见[定理 12.5 的三盒检验](BMSZ_unitary_12_5.md)。
+若采用文中 $g\otimes h$ 的作用，原递推可能得到零表示。使用光滑对偶是
+该约定下的修订建议，具体表示论输入列在[条件定理](../lean/CombUnipotent/Unitary/Construction.lean)中。
+目前没有得到分类、穷尽性或可酉性主陈述的反例。
