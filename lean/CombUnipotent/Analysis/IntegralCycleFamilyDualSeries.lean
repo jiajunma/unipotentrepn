@@ -1,5 +1,6 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyDualRow
 import CombUnipotent.Analysis.IntegralCycleFamilyWeakRallis
+import CombUnipotent.Analysis.IntegralCycleFamilyLowerFirst
 
 /-! # The principal series identities for the actual preceding row -/
 
@@ -54,10 +55,9 @@ inductive RowSeries (X : Smooth A) : Prop
     (hg : ∀ (M : Submodule ℂ Y.X), IsClosed (M : Set Y.X) →
       ∀ h : ∀ g y, y ∈ M → Y.τ g y ∈ M, SchwartzGenerated UG.dg
         (RadialGrowth.weight UG.native.coord) UG.native.K.subtype (restricted Y.τ M h))
-    (hl : ∀ r, FamilyBounds.Lower.Howe Z X.π r)
 
 set_option maxHeartbeats 900000 in
-theorem RowSeries.rallis
+theorem RowSeries.rallis (hsetup : Setup s xs q)
     {xs₀ : DualPart} {t : MarkedCycle} {a : A.toClassicalGroup.CoverData}
     (r : Result X) (ha : (FamilyBounds.assignment a xs₀).has X.π t)
     (b : Witness X) (htop : FamilyBounds.Bar.Sobolev b)
@@ -66,7 +66,8 @@ theorem RowSeries.rallis
   cases z with
   | direct hs p e he =>
     exact .direct hs (fun j ↦ T.family.native_of_row r ha b htop hexp (p j)) e he
-  | residual hC Z signs sectionData hi hf hsurj hk he hg hl =>
+  | residual hC Z signs sectionData hi hf hsurj hk he hg =>
+    have hl := FamilyBounds.Lower.first Z hsetup hC i ha r.complete
     exact Rallis.of_diagrams T hC Z signs
       (T.family.native_of_row r ha b htop hexp sectionData) hi hf hsurj hk he hg hl
 

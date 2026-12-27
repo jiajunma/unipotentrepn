@@ -31,7 +31,7 @@ variable {p : Paint (x :: xs)} (s : p.Realizes S) (u : p.tail.Realizes A)
 include hA hexp hc z in
 theorem series_sections : ConjugateSections s u hd T.family r := by
   obtain ⟨b,hb⟩ := hc
-  exact ⟨b,z.rallis T r (preceding s u hd a hA r) b hb hexp⟩
+  exact ⟨b,z.rallis T (p.program s u hd).setup r (preceding s u hd a hA r) b hb hexp⟩
 
 /-- The induction hypothesis is used solely at the preceding row. -/
 def NativeRow.of_series : NativeRow D s u hd r :=
