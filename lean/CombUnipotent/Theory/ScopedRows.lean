@@ -77,8 +77,8 @@ def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan
   seed p := by
     obtain ⟨Y,⟨d⟩,hv⟩ := h.seed p
     exact ⟨Y,⟨d.origin⟩,hv⟩
-  step p Y hy := by
-    obtain ⟨t,d⟩ := h.step p Y hy
-    exact ⟨t,d.data (h.stages p) (h.stages p.tail)⟩
+  step p Y hy :=
+    ⟨(h.step p Y hy).choose,
+      (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail)⟩
 
 end BMSZ.Theory
