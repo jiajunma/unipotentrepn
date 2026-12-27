@@ -58,6 +58,20 @@ def parseChapter (file src : String) : Array Item := Id.run do
   if i.kind != "" then out := out.push i
   return out.filter fun j => j.kind != "text" || trim j.body != ""
 
+/-- A proof has no tag of its own. Its dependencies belong to the preceding
+statement, both in the directed graph and in the reverse links. -/
+def withProof (i : Item) (p : Option Item) : Item :=
+  match p with
+  | some proof =>
+    if proof.kind == "proof" then
+      {i with uses := (i.uses ++ proof.uses).eraseDups}
+    else i
+  | none => i
+
+theorem mem_withProof (i p : Item) (hp : p.kind = "proof") (t : String) :
+    t ∈ (withProof i (some p)).uses ↔ t ∈ i.uses ∨ t ∈ p.uses := by
+  simp [withProof,hp]
+
 def readItems : IO (Array Item) := do
   let mut all := #[]
   let src ← IO.FS.readFile "blueprint/src/content.tex"
@@ -65,7 +79,7 @@ def readItems : IO (Array Item) := do
     if l.startsWith "\\input{" then
       let file := "blueprint/src/" ++ inside l ++ ".tex"
       all := all ++ parseChapter file (← IO.FS.readFile file)
-  return all
+  return all.mapIdx fun j i => withProof i all[j+1]?
 
 def html (s : String) :=
   (((s.replace "&" "&amp;").replace "<" "&lt;").replace ">" "&gt;").replace "\"" "&quot;"
