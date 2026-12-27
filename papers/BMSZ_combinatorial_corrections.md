@@ -63,6 +63,19 @@ $$
 具体命题见 [forms.tex](../lean/blueprint/src/chapters/forms.tex) 和
 [HoweTrace.lean](../lean/CombUnipotent/Classical/HoweTrace.lean)。
 
+**(9.1) 后只须删去一句推论。** 保留第四条和标准模上的 $J,L$。
+若 $B_n$ 满足全部归一化条件，$iB_n$ 满足前三条，但相应的对角值是非零纯虚数。
+加上第四条后，允许的形式恰为 $B_n$ 的正实数倍。
+见[标准模的正定归一化](https://jiajunma.github.io/unipotentrepn/reader.html#lem:hom_positive)。
+
+**(4.7)、(9.16) 沿用发表版。** $d=-1$ 时正分次是 $\ker(L-i)$。
+在[二重覆盖](https://jiajunma.github.io/unipotentrepn/reader.html#thm:half_47)
+上写 $z^2=\det(g|_{V_+})$。真半行列式为 $z$，纤维特征标须先除以 $z$，
+才能在矩阵群上读取行标记。Lean 证明了[稳定子的 Levi 分解](https://jiajunma.github.io/unipotentrepn/reader.html#thm:half_levi)
+及[两种行列式读法相同](https://jiajunma.github.io/unipotentrepn/reader.html#thm:hom_char)。
+在稳定子表示的模型中，[标记](https://jiajunma.github.io/unipotentrepn/reader.html#thm:hom_916)
+与代表元和三元组的选择无关。满射使用页 64 的非空条件。
+
 [Weights.lean](../lean/CombUnipotent/Classical/Weights.lean) 计算了两个作用在
 $\mathcal X$ 上的迹。假定引理 8.23 的真空角色微分恒等式，目标侧指数是
 $-(p'-q')/2$。$M=\widetilde C$ 的 genuine 约定再减 $1/2$。
@@ -630,4 +643,9 @@ Construction 的定理 2.1 断言可酉化。标记变换保留底层图、各�
 对第 12 节的酉群，另见[定理 12.5 的三盒检验](BMSZ_unitary_12_5.md)。
 若采用文中 $g\otimes h$ 的作用，原递推可能得到零表示。使用光滑对偶是
 该约定下的修订建议，具体表示论输入列在[条件定理](../lean/CombUnipotent/Unitary/Construction.lean)中。
+积分修正改变了命题 6.12 的一般增长指数，并给命题 7.4 增加了严格不等式。
+在[定理 10.9 的最后一次归纳](https://jiajunma.github.io/unipotentrepn/reader.html#thm:induction_margin)
+中，行长满足 $r_1\ge r_2$，故 $D=r_1-r_2+\delta\ge\delta$，增长损失为零。
+单行时源群紧，直接使用单变量估计。关于实际表示的比较还需要
+[定理 10.9 所列的输入](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ten_10_9)。
 目前没有得到分类、穷尽性或可酉性主陈述的反例。

@@ -36,16 +36,28 @@ read the signed diagrams from the matrices and give the same signatures
 as the standard strings in (9.6).
 For the [Kostant–Sekiguchi correspondence](lean/CombUnipotent/Cayley/Correspondence.lean),
 Lean constructs the homomorphisms in (9.5), proves uniqueness up to
-compact conjugacy and [identifies the two signed diagrams](lean/CombUnipotent/Cayley/Fixed.lean)
+compact conjugacy and [identifies the two signed diagrams](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ks_bijection)
 on each complex orbit. It uses the matrices of (9.2) with the factor
-$i$ on the real side.
+$i$ on the real side. The [complex homomorphism](https://jiajunma.github.io/unipotentrepn/reader.html#thm:jm_hom)
+gives (9.3), and [evaluation of intertwiners](https://jiajunma.github.io/unipotentrepn/reader.html#thm:hom_eval)
+gives the tensor decomposition in (9.6).
+The [matrix stabilizer](https://jiajunma.github.io/unipotentrepn/reader.html#thm:row_radical)
+and [its double cover](https://jiajunma.github.io/unipotentrepn/reader.html#thm:half_levi)
+admit the Levi decompositions on page 63. For [(9.16)](https://jiajunma.github.io/unipotentrepn/reader.html#thm:hom_916)
+an irreducible admissible stabilizer representation determines one
+marking, independent of the representative and the triple. If one
+admissible line exists, every marking is attained. The
+[normalization on the double cover](https://jiajunma.github.io/unipotentrepn/reader.html#cor:half_mark)
+uses the inverse genuine half determinant as printed.
 The [converse construction](https://jiajunma.github.io/unipotentrepn/reader.html#thm:all_representatives)
 realizes every signed summand for any fixed complement in (A.7).
 The [matrix cycle](https://jiajunma.github.io/unipotentrepn/reader.html#thm:matrix_cycle)
 has exactly this support with coefficients given by the actual
 centralizer indices. The [open intersection theorem](https://jiajunma.github.io/unipotentrepn/reader.html#thm:open_cycle)
 recovers this cycle directly from Definitions A.1 and A.2.
-Proposition 9.5 still uses the representation-theoretic wavefront comparison.
+For [Proposition 9.5](https://jiajunma.github.io/unipotentrepn/reader.html#thm:wi_938)
+the passage from integral orbit cycles to representations uses
+the Schmid–Vilonen comparison and wavefront induction.
 For an arbitrary dual orbit, the
 [mixed-parity calculation](https://jiajunma.github.io/unipotentrepn/reader.html#chap:levi)
 computes both sides of the partition identity in counting (2.11).
@@ -54,6 +66,19 @@ is proved by signature-preserving bijections for arbitrary primitive
 selections. The [count in Section 8.4](https://jiajunma.github.io/unipotentrepn/reader.html#cor:count_main)
 gives the combinatorial factor of Theorem 2.27 in all six types.
 The comparison with representations uses Corollary 8.7.
+
+### Integral estimates
+
+The [joint oscillator estimate](https://jiajunma.github.io/unipotentrepn/reader.html#thm:general_joint)
+includes a mixed term in the two Cartan variables. This leads to the
+[loss in Proposition 6.12](https://jiajunma.github.io/unipotentrepn/reader.html#thm:general_single)
+and the extra strict inequality for [Proposition 7.4](https://jiajunma.github.io/unipotentrepn/reader.html#thm:general_double).
+The [quaternionic example](https://jiajunma.github.io/unipotentrepn/reader.html#thm:quaternion_exception)
+and the [boundary calculation before (10.4)](https://jiajunma.github.io/unipotentrepn/reader.html#thm:wall_sharp)
+explain why the stronger assertions require correction.
+The [last use of the estimate in Theorem 10.9](https://jiajunma.github.io/unipotentrepn/reader.html#thm:induction_margin)
+has zero loss. The [comparison of lifts](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ten_10_9)
+retains explicit representation-theoretic hypotheses.
 
 ### Counting a dual partition
 
