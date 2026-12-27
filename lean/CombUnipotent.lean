@@ -1054,3 +1054,12 @@ import CombUnipotent.Moment.HeadIso
 import CombUnipotent.Moment.RowTypes
 import CombUnipotent.Moment.Matching
 import CombUnipotent.Moment.Uniqueness
+import CombUnipotent.Moment.EigenString
+import CombUnipotent.Moment.EigenForm
+import CombUnipotent.Moment.Peak
+import CombUnipotent.Moment.Highest
+import CombUnipotent.Moment.Comparison
+import CombUnipotent.Moment.Family
+import CombUnipotent.Moment.Realization
+import CombUnipotent.Moment.Classification
+import CombUnipotent.Moment.FixedShape
