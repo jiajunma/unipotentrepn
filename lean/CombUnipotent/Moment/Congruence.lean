@@ -45,8 +45,13 @@ theorem ratio_grade (hf : ∀ x, D.S (f x) = f (C.S x)) (x : V) :
   intro y
   rw [map_sub,LinearMap.sub_apply,C.move,ratio_apply,ratio_apply,← hf,← hf,D.move,sub_self]
 
-theorem adjust (hf : ∀ x, D.S (f x) = f (C.S x)) :
-    ∃ g : V ≃ₗ[ℂ] W, C.Isometry D g := by
+/-- The polynomial correction retains every intertwining relation whose
+source operator commutes with the ratio. -/
+theorem adjust_all (hf : ∀ x, D.S (f x) = f (C.S x)) :
+    ∃ g : V ≃ₗ[ℂ] W, C.Isometry D g ∧
+      ∀ (T : Module.End ℂ V) (U : Module.End ℂ W),
+        (∀ x, U (f x) = f (T x)) → (∀ x, T (C.ratio D f x) = C.ratio D f (T x)) →
+        ∀ x, U (g x) = g (T x) := by
   obtain ⟨q,hq⟩ := SquareRoot.invertible (C.ratio_injective D f)
   let A := Polynomial.aeval (C.ratio D f) q
   have hi : Function.Injective A := by
@@ -60,17 +65,23 @@ theorem adjust (hf : ∀ x, D.S (f x) = f (C.S x)) :
     rw [← SquareRoot.eval_adjoint (C.ratio_adjoint D f) q (A x) y]
     change C.B ((A*A) x) y = _
     rw [show A*A = C.ratio D f from hq,ratio_apply]
-  have hc (x : V) : C.S (P x) = P (C.S x) :=
-    SquareRoot.eval_commute (C.ratio_grade D f hf) q x
-  refine ⟨P.symm.trans f,?_,?_⟩
+  have keep (T : Module.End ℂ V) (U : Module.End ℂ W)
+      (hu : ∀ x, U (f x) = f (T x)) (ht : ∀ x, T (C.ratio D f x) = C.ratio D f (T x))
+      (x : V) : U ((P.symm.trans f) x) = (P.symm.trans f) (T x) := by
+    have he (v : V) : T (P v) = P (T v) := SquareRoot.eval_commute ht q v
+    rw [LinearEquiv.trans_apply,LinearEquiv.trans_apply,hu]
+    apply congrArg f
+    apply P.injective
+    rw [← he,LinearEquiv.apply_symm_apply,LinearEquiv.apply_symm_apply]
+  refine ⟨P.symm.trans f,⟨?_,keep C.S D.S hf (C.ratio_grade D f hf)⟩,keep⟩
   · intro x y
     rw [LinearEquiv.trans_apply,LinearEquiv.trans_apply,← hP,
       LinearEquiv.apply_symm_apply,LinearEquiv.apply_symm_apply]
-  · intro x
-    rw [LinearEquiv.trans_apply,LinearEquiv.trans_apply,hf]
-    apply congrArg f
-    apply P.injective
-    rw [← hc,LinearEquiv.apply_symm_apply,LinearEquiv.apply_symm_apply]
+
+theorem adjust (hf : ∀ x, D.S (f x) = f (C.S x)) :
+    ∃ g : V ≃ₗ[ℂ] W, C.Isometry D g := by
+  obtain ⟨g,hg,_⟩ := C.adjust_all D f hf
+  exact ⟨g,hg⟩
 
 theorem classification [FiniteDimensional ℂ W] :
     (∃ f : V ≃ₗ[ℂ] W, C.Isometry D f) ↔ C.dim 1 = D.dim 1 ∧ C.dim (-1) = D.dim (-1) := by
