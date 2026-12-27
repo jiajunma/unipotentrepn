@@ -4,6 +4,7 @@ import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
 import CombUnipotent.Theory.TypeAProof
+import CombUnipotent.Theory.GeneralLinearUnitaryModels
 import CombUnipotent.Theory.SplitCartan
 import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Fock.Scope
@@ -38,6 +39,7 @@ structure LocalData where
   restrictions : Set IndexTwo := ∅
   packets : Set Packet := ∅
   typeA : Set A.Problem := ∅
+  linearFamilies : ∀ L : A.Linear, Set (GLUnitary.Family L) := fun _ ↦ ∅
   reductions : Set A.Reduction := ∅
   parabolics : Set ParabolicModel := ∅
 
@@ -82,6 +84,8 @@ class LocalAssumptions (D : LocalData) : Prop where
   aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
   aCartans : ∀ P ∈ D.typeA, P.Cartans
   vogan : ∀ L : A.Linear, .linear L ∈ D.typeA → L.Vogan
+  linearModels : ∀ {L : A.Linear} (F : GLUnitary.Family L),
+    F ∈ D.linearFamilies L → F.Models
   topCells : ∀ {xs : DualPart} {hs : xs.SortedGE} {cv : Bool} {pq : Orbit.Signs}
     (P : A.Unitary hs cv pq), .unitary P ∈ D.typeA → TypeA.Good cv xs → P.TopCells
   lands : ∀ J ∈ D.reductions, J.Lands
