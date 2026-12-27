@@ -1,0 +1,218 @@
+\chapter{From the unitary tower to all signatures}
+\label{chap:good_unitary}
+
+We treat $U(p,q)$ and its double cover in Construction, Theorems 2.1
+and 2.3. The good-parity input on p.~90 is the classical unitarity
+theorem cited there from [BV83, Section 4] and [Tra04, Section 2].
+The corrected parametrization on p.~92 determines which representation
+enters an induction. Unitarity of the good-parity packet is an
+independent input to that parametrization.
+
+\section{The dual at a nonempty step}
+
+\begin{lemma}[The form on the smooth dual]
+  \label{lem:gu_dual}
+  \lean{BMSZ.Theory.GoodUnitary.conjugateForm, BMSZ.Theory.GoodUnitary.conjugate_unitary, BMSZ.Theory.GoodUnitary.conjugate_iff, BMSZ.Theory.GoodUnitary.smooth_dual, BMSZ.Theory.GoodUnitary.corrected_factor}
+  \leanok
+  \uses{lem:ut_test,def:ut_inputs,thm:ul_run}
+  An antilinear equivariant homeomorphism $a:X\to Y$ preserves
+  unitarizability in both directions. At a nonempty painting $\tau$
+  with descent $\tau'$, the representation $\pi_{\tau'}^\vee$ used in
+  the corrected expression
+  \[
+      (\omega_{\tau,\tau'}\widehat\otimes\pi_{\tau'}^\vee)_{G_{\tau'}}
+  \]
+  is irreducible and unitarizable. The quotient is the full lift
+  of precisely this representation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With the first variable linear, transport a form $B$ by
+  $B_Y(y,z)=B(a^{-1}z,a^{-1}y)$. The reversal of arguments restores
+  linearity. Continuity, definiteness and invariance follow from
+  the properties of $a^{-1}$. Apply this also to $a^{-1}$.
+  Theorem~\ref{thm:ul_run} gives a unitarizable simple representation
+  downstairs. The duality hypothesis supplies the antilinear
+  equivalence to its smooth dual and simplicity of the latter.
+  The completion hypothesis identifies the quotient.
+\end{proof}
+
+\begin{proposition}[Contragredience on the packet]
+  \label{prop:gu_opposite}
+  \lean{BMSZ.Theory.GoodUnitary.opposite_single, BMSZ.Theory.GoodUnitary.dual_packet, BMSZ.Theory.GoodUnitary.dual_ne, BMSZ.Theory.GoodUnitary.dual_fixed, BMSZ.Theory.GoodUnitary.dual_iff, BMSZ.Theory.GoodUnitary.self_dual_iff, BMSZ.Theory.GoodUnitary.dual_permutation}
+  \leanok
+  \uses{lem:um_opposite,thm:ul_run,thm:ul_bijective}
+  The smooth dual acts on the good-parity packet by the involution
+  $\sigma$ of Lemma~\ref{lem:um_opposite}. Two classes are dual
+  exactly when their signed diagrams differ by $\sigma$.
+  In particular a class is self-dual exactly when for each even
+  length the two row multiplicities agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The duality input preserves the central parameter and orbit bound,
+  so the primitive ideal criterion keeps the dual in the packet.
+  The transpose formula sends a single top label $F$ with coefficient
+  one to $\sigma F$ with coefficient one. Compare these labels under
+  the cycle bijection of Theorem~\ref{thm:ul_bijective}.
+  Applying $\sigma$ twice proves involutivity on classes.
+\end{proof}
+
+\begin{corollary}[The three boxes]
+  \label{cor:gu_three}
+  \lean{BMSZ.Theory.GoodUnitary.middle_dual, BMSZ.Theory.GoodUnitary.printed_zero, BMSZ.Theory.GoodUnitary.printed_excluded, BMSZ.Theory.GoodUnitary.corrected_three, BMSZ.Theory.GoodUnitary.three_box_packet}
+  \leanok
+  \uses{prop:gu_opposite,prop:fk_index,cor:up_rectangles,thm:ul_vanishing,thm:ul_run,thm:ap_unitary}
+  For $U(2,1)$ and dual rows $(1,1,1)$, the intermediate class on
+  $\widetilde U(1,1)$ is distinct from its dual. The printed quotient
+  is zero. The corrected quotient is the unique class in the packet,
+  is unitarizable and has the prescribed top cycle.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The intermediate signed diagram has just one row of length two.
+  Its sign changes under $\sigma$. A nonzero printed quotient would
+  give a signed path for $\bullet\bullet r$, excluded by
+  Corollary~\ref{cor:up_rectangles}. A packet member is irreducible
+  and hence nonzero. The corrected quotient belongs to the packet by
+  Theorem~\ref{thm:ul_run}, and the count is one.
+\end{proof}
+
+\section{The complex general linear factor}
+
+\begin{lemma}[The standard block parabolic]
+  \label{lem:gu_gl}
+  \lean{BMSZ.Theory.GoodUnitary.Slots, BMSZ.Theory.GoodUnitary.GLc, BMSZ.Theory.GoodUnitary.rank, BMSZ.Theory.GoodUnitary.parabolic, BMSZ.Theory.GoodUnitary.mem_parabolic, BMSZ.Theory.GoodUnitary.trivialLine, BMSZ.Theory.GoodUnitary.trivial_unitary, BMSZ.Theory.GoodUnitary.FromTrivial, BMSZ.Theory.GoodUnitary.FromTrivial.unitary, BMSZ.Theory.GoodUnitary.gl_unitary}
+  \leanok
+  \uses{lem:induced_hilbert,prop:induced_sections}
+  Let $b=(b_1,\ldots,b_\ell)$ record one copy of each pair of
+  bad-parity rows, with repetitions. Index the standard basis by
+  $(i,j)$ with $1\le i\le\ell$ and $1\le j\le b_i$.
+  The corresponding block upper triangular subgroup $P_b$ of
+  $\mathrm{GL}_{|b|}(\mathbb C)$ gives a unitarizable normalized
+  smooth induction of the trivial character. Counting, Section 2.9,
+  identifies this induction as the distinguished factor on p.~8 of
+  Construction. We use the section and measure data of that model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The index set has cardinality $\sum_i b_i$. Matrices whose entries
+  vanish when the row block exceeds the column block are closed under
+  multiplication and, for invertible matrices, under inversion.
+  The identity map of $\mathbb C$ is a Hilbert realization of the
+  trivial character. Apply Proposition~\ref{prop:induced_sections}
+  to the normalized induction from $P_b$.
+\end{proof}
+
+\begin{definition}[Matching the counting and section models]
+  \label{def:gu_mixed}
+  \lean{BMSZ.Theory.GoodUnitary.smaller, BMSZ.Theory.GoodUnitary.larger, BMSZ.Theory.GoodUnitary.Paint, BMSZ.Theory.GoodUnitary.Mixed, BMSZ.Theory.GoodUnitary.goodAction, BMSZ.Theory.GoodUnitary.Registered}
+  \leanok
+  \uses{def:ap_reduction,lem:gu_gl,thm:induced_unitarity,def:fk_system}
+  In a registered reduction of Definition~\ref{def:ap_reduction}
+  write the dual rows as the sorted union $g\sqcup b\sqcup b$.
+  Keep the cover label and replace $(p,q)$ by
+  $(p-|b|,q-|b|)$ for the smaller group. Identify the smaller and
+  larger counting packets with the corresponding representation
+  classes. Use the complex factor of Lemma~\ref{lem:gu_gl}.
+  For each pair $v\sim u$ require that the action representing $u$
+  have the normalized model of Theorem~\ref{thm:induced_unitarity}
+  for this factor and the action representing $v$. These are
+  comparisons of models. The bijection and the invariant forms
+  are derived below.
+\end{definition}
+
+\begin{proposition}[The mixed packet]
+  \label{prop:gu_mixed}
+  \lean{BMSZ.Theory.GoodUnitary.Mixed.parametrization, BMSZ.Theory.GoodUnitary.Mixed.unitary, BMSZ.Theory.GoodUnitary.Registered.blocks, BMSZ.Theory.GoodUnitary.Registered.unitary}
+  \leanok
+  \uses{def:gu_mixed,lem:a_split,thm:ap_reduction,thm:ul_bijective,lem:gu_gl,thm:induced_unitarity}
+  The smaller paintings parametrize the full packet by normalized
+  induction of the distinguished complex factor and the corrected
+  lift. Every class so obtained is unitarizable. Both lists $g,b$
+  are forced by the original dual rows and the cover label.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:a_split} recovers $g$ as the rows of required
+  parity and $b$ as half of the other rows. Compose the corrected
+  bijection of Theorem~\ref{thm:ul_bijective} with the induction
+  bijection of Theorem~\ref{thm:ap_reduction}. Each pair in its
+  graph has the prescribed normalized model. The inducing factors
+  are unitarizable by Lemma~\ref{lem:gu_gl} and
+  Theorem~\ref{thm:ul_bijective}. Every output is an irreducible
+  packet member, so Theorem~\ref{thm:induced_unitarity} applies.
+\end{proof}
+
+\begin{theorem}[Construction, Theorem 2.1 for unitary groups]
+  \label{thm:good_unitary}
+  \lean{BMSZ.Theory.GoodUnitary.support, BMSZ.Theory.GoodUnitary.eligible, BMSZ.Theory.GoodUnitary.empty_of_invalid, BMSZ.Theory.GoodUnitary.cover_odd_empty, BMSZ.Theory.GoodUnitary.unitary}
+  \leanok
+  \uses{cor:ap_boxes,lem:a_split,thm:ul_bijective,prop:gu_mixed}
+  Assume the counting and tower inputs for the same packet of the
+  specified size and signature. The packet is nonempty exactly when
+  all bad rows pair and
+  \[
+        |b|+g_2+g_4+\cdots\ \le\ \min(p,q).
+  \]
+  In odd dimension the double cover has empty packet.
+  Assume the model comparison of Definition~\ref{def:gu_mixed}
+  whenever the displayed test holds for a split with $b\ne\varnothing$.
+  Then every packet member is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport Corollary~\ref{cor:ap_boxes} to the representation
+  packet. In odd dimension the cover requires even good rows, so
+  pairing the other rows would force an even total size. Given a
+  member, the support criterion supplies a split satisfying the
+  displayed bound. In good parity apply Theorem~\ref{thm:ul_bijective}
+  directly. Otherwise the split has $b\ne\varnothing$, so the model
+  comparison and Proposition~\ref{prop:gu_mixed} finish the proof.
+\end{proof}
+
+\section{Unitarity independently of the lift}
+
+\begin{lemma}[Specializing the classical theorem]
+  \label{lem:gu_positive}
+  \lean{BMSZ.Theory.GoodUnitary.of_positive}
+  \leanok
+  \uses{prop:a_tower}
+  Suppose the classical good-parity theorem on p.~90 holds at the
+  shape and group of every painted index. If a good-parity parameter
+  has positive combinatorial count, that theorem applies to every
+  representation in the specified packet.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The count is the cardinality of the set of paintings with the
+  specified signature. Choose any one. Its shape has the given
+  column lengths and its group has the given cover and signature.
+  Substitute these two equalities in the classical theorem.
+  This argument never forms the representation attached to a painting.
+\end{proof}
+
+\begin{theorem}[Unitarity without Theorem 12.5]
+  \label{thm:gu_independent}
+  \lean{BMSZ.Theory.GoodUnitary.Mixed.direct, BMSZ.Theory.GoodUnitary.direct, BMSZ.Theory.GoodUnitary.independent}
+  \leanok
+  \uses{lem:gu_positive,thm:a_count,thm:ap_reduction,lem:gu_gl,thm:induced_unitarity}
+  Assume the classical input of Lemma~\ref{lem:gu_positive} and
+  that a nonempty packet has positive combinatorial count.
+  In the mixed case assume the comparison of section models and
+  surjectivity of the induction relation whenever the signature
+  test holds. These hypotheses suffice for unitarizability of all
+  packet members. They use neither of the two theta recursions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix a class. Positivity gives the required split and signature
+  test. In good parity apply Lemma~\ref{lem:gu_positive}.
+  In mixed parity take any preimage under induction. Equality (7.15)
+  transfers positivity to the smaller good-parity parameter.
+  Apply Lemma~\ref{lem:gu_positive} to the preimage, and combine
+  Lemma~\ref{lem:gu_gl} with Theorem~\ref{thm:induced_unitarity}.
+  For the registered counting problems an equivalence of the
+  counting and representation packets gives positivity by finite
+  cardinality. Theorem~\ref{thm:ap_reduction} supplies surjectivity.
+\end{proof}

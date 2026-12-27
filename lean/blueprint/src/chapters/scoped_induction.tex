@@ -1,0 +1,126 @@
+\chapter{Classical hypotheses at the rows of the construction}
+\label{chap:scoped_induction}
+
+We give the precise hypotheses under which the integral argument
+and the independent count imply the good-parity part of the
+construction theorem. All the families used below are indexed by
+the actual actions, including the twist on the shorter tower.
+
+\begin{definition}[Tests at an orbit]
+  \label{def:scoped_orbit}
+  \lean{BMSZ.Theory.OrbitFrame, BMSZ.Theory.OrbitFrame.PrimitiveTheory, BMSZ.Theory.OrbitFrame.category}
+  \leanok
+  \uses{def:ten_stage,def:ten_associated}
+  Fix a stage $S$. Choose infinitesimal paths, a finite set of
+  directions and the open-orbit points with their rank tests.
+  The primitive-ideal hypothesis for these tests has three parts.
+  A good filtration reads the weak cycle at the specified points.
+  In the associated category the infinitesimal character of
+  $\check{\mathcal O}$ on a nonzero irreducible object implies
+  the required annihilator. Conversely a nonzero irreducible
+  object in the category with that annihilator has a good
+  filtration whose graded support meets one of the open points.
+\end{definition}
+
+\begin{definition}[Classical hypotheses for the full lift]
+  \label{def:scoped_row}
+  \lean{BMSZ.Theory.RowFrame, BMSZ.Theory.RowFrame.Transfer, BMSZ.Theory.RowFrame.Filtered, BMSZ.Theory.RowFrame.FiniteTypes, BMSZ.Theory.RowFrame.Quotients, BMSZ.Theory.RegisteredRow}
+  \leanok
+  \uses{def:scoped_orbit,def:ten_paths}
+  For a row with oscillator $\omega$, fix its two infinitesimal
+  actions, the antipode on the source side and its action on the
+  centre. Register this choice for this particular row and register
+  its orbit tests for the target. The classical inputs are the
+  central transfer identity, a good filtration of the full output,
+  finite multiplicities of irreducible compact types and the joint
+  Howe theorem on the input. The last applies when the twisted
+  source is nonzero, irreducible and genuine.
+\end{definition}
+
+\begin{lemma}[Using the classical hypotheses]
+  \label{lem:scoped_theory}
+  \lean{BMSZ.Theory.RowFrame.theory, BMSZ.Theory.OrbitFrame.scopedCategory, BMSZ.Theory.RowFrame.scopedTheory, BMSZ.Theory.RegisteredRow.theory, BMSZ.Theory.characterLaw, BMSZ.Theory.characterLaw_reset}
+  \leanok
+  \uses{def:scoped_row}
+  With the indicated registrations in \texttt{LocalAssumptions},
+  the hypotheses on infinitesimal actions, types and quotients in
+  the analytic step hold. Character equivariance of the cycle
+  operation at the same stage with prediction zero implies its
+  equivariance with any prediction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the primitive-ideal hypothesis to the orbit tests. Apply
+  the four row hypotheses to the registered oscillator, choosing
+  the transfer witness and a filtration. The transpose used for
+  central transfer is the one fixed with the oscillator actions.
+  For equivariance, the determinant and grading laws involve
+  the associated-cycle operation and the actions only. These
+  data agree before and after resetting the prediction.
+\end{proof}
+
+\begin{proposition}[Local data sufficient for the induction]
+  \label{prop:scoped_plan}
+  \lean{BMSZ.Theory.ScalarModel, BMSZ.Theory.ScalarModel.origin, BMSZ.Theory.ModelRow, BMSZ.Theory.ModelRow.data, BMSZ.Theory.RegisteredPlan, BMSZ.Theory.RegisteredPlan.plan}
+  \leanok
+  \uses{lem:scoped_theory,lem:ten_initial,cor:ten_native_selected,def:good_plan}
+  Fix the stages of a painting and all its tails. At the empty
+  painting supply a line with the stated action. At dimension
+  at most one supply the linear groups, the scalar central
+  action and the cycle reading for a line. At a larger target,
+  given a source satisfying the induction conclusion, supply a
+  registered row with the prescribed characters and the
+  real-form data of Corollary~\ref{cor:ten_native_selected}.
+  These conditions give a lift plan.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At the origin, combine the scalar action and the line reading
+  with the category of Definition~\ref{def:scoped_orbit}.
+  This also treats a small target. Otherwise both the target and
+  the shorter stage have registered character actions. Use
+  Lemma~\ref{lem:scoped_theory} on the chosen row. Once a source
+  witness exists, the real-form data choose a witness and a
+  family containing the desired first quotient. Their geometric
+  upper bounds and principal-series comparison give the doubled
+  comparison by Corollary~\ref{cor:ten_native_selected}. These
+  choices provide the required step for every nonempty painting.
+\end{proof}
+
+The real-form premise here is substantial. In particular it
+includes the full-lift geometric bounds and the identification
+of the weak cycle on the induced side, as well as the comparison
+of the open-cell models. The normalized integral estimates do
+not by themselves identify those cycles.
+
+\begin{theorem}[Construction, Theorems 3.16, 2.4 and 2.1 in good parity]
+  \label{thm:scoped_good}
+  \lean{BMSZ.Theory.GoodPacket.realized, BMSZ.Theory.ConstructionModel, BMSZ.Theory.ConstructionModel.packet, BMSZ.Theory.ConstructionModel.lift, BMSZ.Theory.ConstructionModel.realized, BMSZ.Theory.ConstructionModel.theorem_3_16, BMSZ.Theory.ConstructionModel.theorem_2_4, BMSZ.Theory.ConstructionModel.theorem_2_1_good}
+  \leanok
+  \uses{prop:scoped_plan,thm:tower_compat,thm:good_classification}
+  Let $\check{\mathcal O}$ have good parity in type
+  $B,C,D,\widetilde C,C^*,D^*$. Suppose the registered data of
+  Proposition~\ref{prop:scoped_plan} and the class comparisons
+  of Theorem~\ref{thm:tower_compat} are given, with the initial
+  lines, character operators and tensor models. Identify the
+  packet of classes defined by the annihilator with the packet
+  used in counting, allowing the index-two restriction in the
+  orthogonal case. Then the recursive map on labels is bijective,
+  its cycles are the predicted ones, the packet has the computed
+  cardinality, and every member is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the analytic series by the proposition. Theorem
+  \ref{thm:tower_compat} gives the comparison at every nonempty
+  row by induction from the lines. In the ordinary case inclusion
+  into the tower now gives the Howe realization of the map on
+  labels. In the quaternionic case read the weak cycle of the
+  representative. Forgetting the marks imposed by the construction
+  gives back the labeling diagram. Thus both maps have the
+  realization required for exhaustion. Theorem
+  \ref{thm:good_classification} gives the cycle formula and the
+  count together with bijectivity. Given any class, pick its
+  preimage. The positive form on that output proves the final
+  assertion.
+\end{proof}
