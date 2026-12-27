@@ -2,11 +2,11 @@ import CombUnipotent.MYD.NaiveDescent
 import CombUnipotent.MYD.PairShift
 
 /-!
-# Integer coordinates for a painting (Counting, Definition 2.25)
+# Integer coordinates for a painting (Counting Definition 2.8)
 
-In each column record the heights through dot, s, r, c. The first two
-horizontal strip conditions interlace adjacent columns. The last two
-vertical strip conditions bound the increments by one.
+In each column record the heights through dot, s, r, c. The vertical
+strips of s and r interlace adjacent column heights. The horizontal
+strips of c and d increase each column height by at most one.
 -/
 
 namespace LayerCuts

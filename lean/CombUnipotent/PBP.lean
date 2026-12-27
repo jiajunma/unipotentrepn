@@ -1,7 +1,7 @@
 /-
 # Painted Bipartition (PBP)
 
-Reference: [BMSZb] Definitions 2.8 and 2.24, [BMSZ] Definition 3.1.
+See Counting Definitions 2.8 and 2.24 and JAMS Definitions 3.1 and 3.3.
 
 A painted bipartition (PBP) τ = (ι, P) × (j, Q) × γ consists of:
 - Two Young diagrams ι and j (the shapes, forming a bipartition)
@@ -57,7 +57,7 @@ def paintBySide (P Q : PaintedYoungDiagram) : Side → ℕ → ℕ → DRCSymbol
 
 /-- A painted bipartition (PBP), also called a DRC diagram.
 
-    Reference: [BMSZb] Definition 2.24–2.25; [BMSZ] Definition 3.1.
+    See Counting Definition 2.24 and JAMS Definition 3.3.
 
     The five constraint groups correspond to the mathematical conditions
     in the paper definitions. All are stated as Props (proof obligations). -/

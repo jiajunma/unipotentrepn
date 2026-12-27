@@ -27,8 +27,7 @@ inductive RootType where
 
 /-! ## DRC symbols -/
 
-/-- Symbols used in painted bipartitions.
-    Reference: [BMSZb] Definition 2.25.
+/-- Symbols in Counting Definitions 2.8 and 2.24 and JAMS Definitions 3.1 and 3.3.
     - dot (•): shared between the two diagrams
     - s, r: real symbols (at most one each per row across both diagrams)
     - c: compact (at most one per column in each diagram)
@@ -73,7 +72,7 @@ inductive Side where
 
 /-! ## Allowed symbol sets
 
-Reference: [BMSZb] Definition 2.25.
+The alphabets are those in Counting Definition 2.24 and JAMS Definition 3.3.
 
 | γ       | P (left) symbols | Q (right) symbols |
 |---------|------------------|-------------------|
@@ -83,8 +82,7 @@ Reference: [BMSZb] Definition 2.25.
 | M (=C̃)  | {•, s, c}        | {•, r, d}         |
 -/
 
-/-- Predicate: symbol σ is allowed for root type γ on side s.
-    Reference: [BMSZb] Definition 2.25. -/
+/-- Allowed symbols on each side in Counting Definition 2.24(2)–(3). -/
 def DRCSymbol.allowed (γ : RootType) (s : Side) (σ : DRCSymbol) : Prop :=
   match γ, s with
   | .Bplus,  .L | .Bminus, .L => σ = .dot ∨ σ = .c
