@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.FineTheorem
 import CombUnipotent.Theory.PrincipalSupport
+import CombUnipotent.Theory.DistributionExact
 
 /-! # Pure bad induction from normalized sections and the actual split principal series -/
 
@@ -40,7 +41,8 @@ structure PureSections (C : Charts T) (b : BadModel D h L)
   unit : C.Residual (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s)
   compact : FineExterior.Family r.p.target
   pictures : ∀ x, FineExterior.Model (ind x) compact
-  stages : (quaternionic s ∧ ∃ c : r.bad.Chart D, ∀ x, ind x ∈ c.objects) ∨
+  stages : (quaternionic s ∧ r.p.target.category ∈ D.smoothCategories ∧
+    r.p.target.ClosedUnderSubobjects ∧ ∀ x, ind x ∈ r.p.target.cw) ∨
     ∃ B : SplitX s (nb xs s), B ∈ D.splitCartans _ _ ∧ ∃ view : P.U → B.target,
       ∀ t, ∃ d : SplitSeries D r.bad compact h (Equiv.cast b.source t) (ind (L.parameter t)),
         d.Vogan B view
@@ -48,9 +50,16 @@ structure PureSections (C : Charts T) (b : BadModel D h L)
 namespace PureSections
 variable (a : PureSections C b r)
 
+theorem expansion (x : L.model.U) :
+    r.p.target.trace (a.ind x) = r.bad.expand
+      (P.b.irr.repr (r.transfer (Finsupp.single (a.tag x) 1))) := by
+  rw [← r.first_eq,r.linear.single,one_smul,
+    Parabolic.transfer_trace r.registered (a.ordinary x)]
+
 theorem series (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x) w := by
-  rcases a.stages with ⟨_,c,hc⟩|⟨B,_,v,hv⟩
-  · exact c.filtration (hc x)
+  rcases a.stages with ⟨_,hr,hc,hx⟩|⟨B,_,v,hv⟩
+  · obtain ⟨w,hw,_⟩ := r.bad.of_expansion r.tgt hc hr (hx x) (a.expansion x)
+    exact ⟨w,hw⟩
   obtain ⟨t,rfl⟩ := (A.Linear.thm_2_12 b.member).2 x
   obtain ⟨d,_⟩ := hv t
   exact d.quotient_series
