@@ -1,0 +1,132 @@
+\chapter{The Weyl labels at the neutral element}
+\label{chap:neutral_labels}
+
+Fix the orbit and the real form series. Write $W_\Lambda$ for the
+integral Weyl group and $W_\lambda$ for the weight stabilizer.
+The labels used in the counting argument are determined by these
+groups, their inclusion and the choice in (8.4).
+
+\begin{lemma}[The square of inclusions]
+  \label{lem:neutral_square}
+  \lean{BMSZ.Counting.Continuation.factorGroup, BMSZ.Counting.Continuation.subgroup_le, BMSZ.Counting.Continuation.put, BMSZ.Counting.Continuation.Coordinates, BMSZ.Counting.Continuation.joinBlocks, BMSZ.Counting.Continuation.joinBlocks_val}
+  \lean{BMSZ.Counting.Continuation.integral, BMSZ.Counting.Continuation.wall, BMSZ.Counting.Continuation.integral_eq, BMSZ.Counting.Continuation.wall_eq, BMSZ.Counting.Continuation.wall_le, BMSZ.Counting.Continuation.wallIn, BMSZ.Counting.Continuation.integralEquiv, BMSZ.Counting.Continuation.wallEquiv, BMSZ.Counting.Continuation.actual}
+  \leanok
+  \uses{thm:root_blocks}
+  For the two blocks $c=b,g$ let $W_c$ be the corresponding signed
+  or even signed group. Denote by $H_c$ the stabilizer of the
+  nonnegative neutral coordinates in $W_c$. The two block
+  isomorphisms identify the inclusion $W_\lambda\to W_\Lambda$
+  with the product of the inclusions $H_c\to W_c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply (6.20)--(6.22) inside the signed permutations. The block
+  inclusion is injective. Its restriction maps the product of the
+  two stabilizers onto the full weight stabilizer. Both composites
+  act by the same signed permutation on each coordinate.
+\end{proof}
+
+\begin{proposition}[The simple characters of a block]
+  \label{prop:neutral_tags}
+  \lean{BMSZ.Counting.Continuation.stock, BMSZ.Counting.Continuation.parityEquiv, BMSZ.Counting.Continuation.stock_pair, BMSZ.Counting.Continuation.stock_simple, BMSZ.Counting.Continuation.stock_pos, BMSZ.Counting.Continuation.turn, BMSZ.Counting.Continuation.turn_inj, BMSZ.Counting.Continuation.eigen_turn}
+  \lean{BMSZ.Counting.Continuation.doubleChart, BMSZ.Counting.Continuation.doubleEven, BMSZ.Counting.Continuation.atom, BMSZ.Counting.Continuation.atomRep, BMSZ.Counting.Continuation.atom_simple, BMSZ.Counting.Continuation.atom_ordinary, BMSZ.Counting.Continuation.atom_split, BMSZ.Counting.Continuation.eigen_sum, BMSZ.Counting.Continuation.atom_sum}
+  \lean{BMSZ.Counting.Continuation.simple_pos, BMSZ.Counting.Continuation.atom_separate, BMSZ.Counting.Continuation.stock_support, BMSZ.Counting.Continuation.atom_same, BMSZ.Counting.Continuation.forget_tag, BMSZ.Counting.Continuation.split_unique, BMSZ.Counting.Continuation.atom_iff, BMSZ.Counting.Continuation.atom_pair}
+  \leanok
+  \uses{lem:neutral_square,lem:even_pair,thm:weyl_diagonal}
+  Let $p,q$ be ordered bipartitions of the rank of a block. Write
+  $R_p$ for the restriction of the full signed character to $W_c$.
+  Then
+  \[
+     \langle R_p,R_q\rangle =
+       [p=q]+[W_c\text{ is of even type and has positive rank}]\,
+               [p=q^{\mathrm{op}}].
+  \]
+  The simple characters are distinguished exactly by the ordered
+  tag for a full group and the unordered tag for an even group,
+  augmented by I or II on a nonempty diagonal.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The second term is the parity twist. In rank zero the even
+  subgroup is the whole group, so there is just one term.
+  Off a nonempty even diagonal the norm is one. On that diagonal
+  the character is the sum of the two exchange eigenspaces.
+  Their $\eta$ multiplicities on the paired subgroup are $1$ and
+  $0$. This separates the two labels. The displayed pairing forces
+  any two equal constituents to have the same underlying tag.
+\end{proof}
+
+\begin{lemma}[Exhaustion on the two factors]
+  \label{lem:neutral_exhaust}
+  \lean{BMSZ.Counting.Continuation.square_sum, BMSZ.Counting.Continuation.unique_index, BMSZ.Counting.Continuation.distinct_index, BMSZ.Counting.Continuation.subgroup_sum, BMSZ.Counting.Continuation.restrict_cover, BMSZ.Counting.Continuation.whole_trace}
+  \lean{BMSZ.Counting.Continuation.item, BMSZ.Counting.Continuation.item_simple, BMSZ.Counting.Continuation.item_iff, BMSZ.Counting.Continuation.item_support, BMSZ.Counting.Continuation.atom_in, BMSZ.Counting.Continuation.item_in, BMSZ.Counting.Continuation.item_cover}
+  \leanok
+  \uses{lem:j_resolution,prop:neutral_tags}
+  The external tensor products of the preceding simple characters
+  exhaust the irreducibles of $W_b\times W_g$. Each occurs at a
+  unique index in any resolution by the regular character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the regular character of the two full signed groups to
+  the product of the integral factors. Its inner product with any
+  simple character is the index times the degree, hence positive.
+  Some ordered product contains that simple. Expand each split
+  diagonal as a sum. A constituent of the resulting list has
+  positive pairing with the chosen simple. The product formula for
+  Hom dimensions gives simplicity and the precise equality of tags.
+  In an arbitrary resolution the sum of the squares of the
+  multiplicities of this simple equals one.
+\end{proof}
+
+\begin{proposition}[The change of orientation]
+  \label{prop:neutral_parity}
+  \lean{BMSZ.Counting.Continuation.freq_abs_pos, BMSZ.Counting.Continuation.spectrum_abs, BMSZ.Counting.Continuation.match_abs, BMSZ.Counting.Continuation.signed_transport}
+  \lean{BMSZ.Counting.Continuation.renamed_mem, BMSZ.Counting.Continuation.conjugate_mem_iff, BMSZ.Counting.Continuation.signedRelabel, BMSZ.Counting.Continuation.signedRelabel_val, BMSZ.Counting.Continuation.stabilizer_map, BMSZ.Counting.Continuation.toStabilizer, BMSZ.Counting.Continuation.toStabilizer_val}
+  \lean{BMSZ.Counting.Continuation.changed, BMSZ.Counting.Continuation.chosen_odd, BMSZ.Counting.Continuation.chosen_transport, BMSZ.Counting.Continuation.change_sign, BMSZ.Counting.Continuation.sample, BMSZ.Counting.Continuation.sample_half, BMSZ.Counting.Continuation.sample_frame, BMSZ.Counting.Continuation.even_good_spectrum}
+  \leanok
+  \uses{prop:neutral_tags,lem:exact_spectrum,prop:direct_branch}
+  On a nonempty split diagonal let $x$ be a neutral representative
+  with no zero coordinates and let $r$ count its negative entries.
+  Transport to the nonnegative representative preserves the two
+  labels for even $r$ and exchanges them for odd $r$. The character
+  identity holds on the entire stabilizer.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The defining spectrum gives each positive absolute multiplicity
+  by adding the two signed frequencies in a half list. At zero the
+  doubled frequency determines the multiplicity as well. Match
+  equal absolute values, then insert the signs. The resulting
+  signed permutation has parity $(-1)^r$ and conjugates the
+  stabilizers, including the permutations of repeated values.
+  Even conjugation preserves the character. Odd conjugation
+  interchanges the exchange eigenspaces. On the bad block the
+  alternation is exactly the change from $r=0$ in (8.4). On the
+  good block (8.5) takes $r=0$.
+\end{proof}
+
+\begin{theorem}[The restriction catalogue]
+  \label{thm:resolved_labels}
+  \lean{BMSZ.Counting.Continuation.Coordinates.pull, BMSZ.Counting.Continuation.Coordinates.pull_simple, BMSZ.Counting.Continuation.Coordinates.pull_injective, BMSZ.Counting.Continuation.Coordinates.pull_surjective}
+  \lean{BMSZ.Counting.Continuation.Coordinates.Represents, BMSZ.Counting.Continuation.Coordinates.exists_code, BMSZ.Counting.Continuation.Coordinates.code, BMSZ.Counting.Continuation.Coordinates.represents, BMSZ.Counting.Continuation.Coordinates.code_iff, BMSZ.Counting.Continuation.Coordinates.inj, BMSZ.Counting.Continuation.Coordinates.onto}
+  \lean{BMSZ.Counting.Continuation.Coordinates.restrict_eq, BMSZ.Counting.Continuation.Coordinates.sample_trace, BMSZ.Counting.Continuation.Coordinates.into_stock, BMSZ.Counting.Continuation.Coordinates.embeds, BMSZ.Counting.Continuation.rank_of_tag, BMSZ.Counting.Continuation.Coordinates.ranks, BMSZ.Counting.Continuation.Coordinates.traces}
+  \lean{BMSZ.Counting.Continuation.Coordinates.catalogue, BMSZ.Counting.Continuation.actualCatalogue, BMSZ.Theory.Packet.incl, BMSZ.Theory.Packet.code, BMSZ.Theory.Packet.labeling}
+  \leanok
+  \uses{def:cc_catalogue,lem:neutral_square}
+  For every resolution in the neutral block coordinates and either
+  choice of branch, there is a bijective labeling by the valid
+  tags. Each restriction embeds in the ordered product and has
+  the character prescribed by every admissible pair of charts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:neutral_exhaust,prop:neutral_parity}
+  Pull a simple representation back to the product. The preceding
+  classification gives a unique tag and realizes every tag.
+  The simple has positive pairing with the ordered product, so a
+  nonzero intertwiner embeds it. Restrict the intertwiner along
+  the square of inclusions. Multiply the two transported character
+  identities on the stabilizer. The geometric cutoff in (3.23)
+  remains a separate hypothesis.
+\end{proof}
