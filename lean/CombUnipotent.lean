@@ -1866,3 +1866,17 @@ import CombUnipotent.Theory.SectionWeight
 import CombUnipotent.Theory.SectionDouble
 import CombUnipotent.Theory.SectionSO
 import CombUnipotent.Theory.SectionTrace
+import CombUnipotent.Cartans.RealMatrixSpData
+import CombUnipotent.Cartans.RealMatrixSpForm
+import CombUnipotent.Cartans.RealMatrixSpFrame
+import CombUnipotent.Cartans.RealMatrixSpGrading
+import CombUnipotent.Cartans.RealMatrixSpIsometry
+import CombUnipotent.Cartans.RealMatrixSpSpace
+import CombUnipotent.Theory.GoodSingletonApplication
+import CombUnipotent.Theory.GoodSingletonDifferential
+import CombUnipotent.Theory.GoodSingletonJoint
+import CombUnipotent.Theory.GoodSingletonLine
+import CombUnipotent.Theory.GoodSingletonModel
+import CombUnipotent.Theory.GoodSingletonRows
+import CombUnipotent.Theory.GoodSingletonTheta
+import CombUnipotent.Theory.GoodSingletonZero
