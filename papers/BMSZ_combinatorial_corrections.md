@@ -35,6 +35,7 @@ Construction 的页码、式号和定理编号以 [JAMS 发表版](https://doi.o
 | Counting §§8.1–8.4 | (6.5)、(6.7)、(8.2)、(8.4)、(8.8) 和 (8.10) | 命题 8.1、8.2 及 (8.16) 中直接诱导到 $W'$ 时，将 $H_t$ 的嵌入用 $(1,-1)^t$ 共轭。$|\sigma|=t>0$ 时，以该嵌入下含 $\eta$ 的分量定义 I。零秩取平凡表示。(8.5) 选非负坐标，只在对角时使用 |
 | Counting 定义 8.5，页 57–58 | (8.6)、(8.7) 和两侧允许的颜色 | 补上定义 2.24(1) 的条件，即两图的圆点格集合相同 |
 | Counting 命题 8.6 证明，页 59 | $D^*$ 型坏部分的 Weyl 群及其诱导 | 取 $\widetilde\tau_b=(\tau_{L,b},\tau_{R,b})$。按命题 8.1 取 $C_b=\operatorname{Ind}_{H_{n_b/2}}^{W'_{n_b}}\eta$，删去其后的限制 |
+| Counting 命题 9.3，页 61–62 | 命题与轨道上界 | 删除单轨道断言。先用 fine 型选次商，计数穷尽后由重数 1 得不可约 |
 | Counting §10.5，(10.7) 下方 | $k$、尾列的颜色和排序规则 | 仅当 $(2,3)\in\wp$ 时，B 型的 $c_1(\iota)$ 改为 $c_2(\jmath)$，D 型的 $c_1(\jmath)$ 改为 $c_2(\iota)-1$ |
 | Counting §10.6，命题 10.11，页 72–73 | 尾多项式、两类递推和总数算法 | 两支公因子的指数统一为 $r_2(\check{\mathcal O})-1$ |
 
@@ -405,6 +406,33 @@ $$
 且类型为 $B,C,D,M$ 之一。若好部分在该签名处为零，两边同时为零。
 [逐签名误差](../lean/CombUnipotent/CountingProof/PaperOvercount.lean)
 给出原计数与修订计数之比在分母非零时恰为 $R/b(\lambda)$。
+
+**命题 9.3 的证明，页 61–62。** 保留命题和轨道上界，删去开头“波前循环只有一个轨道”的断言。
+例如 $\widetilde C$ 型的 $\check{\mathcal O}_b=(1,1)$，从秩一线性因子的 genuine 角色诱导到
+$\mathrm{Mp}_2(\mathbb R)$，两个正则实轨道的系数各为 1。
+四元数因子 $\mathrm{SO}^*(4)$ 从 $\mathrm{GL}_1(\mathbb H)$ 诱导也有两项。
+在 JAMS (9.37) 中分别取空源图和 $\kappa=1,2$ 即可看出。
+[符号图计算](../lean/CombUnipotent/Theory/InductionTwoOrbits.lean)
+和[实矩阵共轭类](../lean/CombUnipotent/Theory/InductionTwoClasses.lean)
+分别给出有限计算和应用波前诱导公式后的结论。
+
+只需把原证明的计数提前。所有不可约次商仍由无穷小特征和轨道上界落在目标包中。
+实线性情形在分块抛物的紧图使用文中的外幂族。对角变号要求外幂基向量恰好包含
+符号块的全部坐标，其余块一个也不取。这条线在每个块上按所需的行列式角色作用，
+所以所有测试类型的重数之和为 1。元辛情形两侧保留同一个 genuine 半行列式角色，
+把外幂换成共轭外幂时，在实正交块上的计算相同。四元数情形只取平凡紧类型。
+
+每个诱导表示先选出含测试类型的不可约次商。按极小主系列中的 Vogan 参数，
+不同线性输入选出不同的次商，四元数情形只有一个输入。由推论 8.7 和引理 9.2
+的计数，这些次商已经穷尽目标包。于是包内每个表示都含测试类型。
+由紧类型重数的可加性，任何一个诱导表示的合成长度至多为 1，且不为零。
+
+[极小主系列到商](../lean/CombUnipotent/Theory/FinePrincipal.lean)、
+[实际坏因子的计数](../lean/CombUnipotent/Theory/BadGroupCount.lean)、
+[合成列与重数](../lean/CombUnipotent/Theory/FineLabels.lean)
+和[命题 9.3](../lean/CombUnipotent/Theory/FineTheorem.lean)
+给出了此论证。表示模型须满足标准主系列的商映射、轨道界与参数识别，
+对应输入列在 [PureInduction](../lean/CombUnipotent/Theory/FineInduction.lean) 中。
 
 在命题 9.3 的有限模型中，给长度 $n$、符号 $\epsilon$ 的 GL 块配置弦
 $(\epsilon,n-1-2j)$，$0\le j<n$。
