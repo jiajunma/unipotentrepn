@@ -75,8 +75,9 @@ the individual summands before using coherent continuation.
   For $\mathrm{SO}(n,n)$ with $n>0$, the multiplicity of the
   trivial representation in the right hand side of Proposition 8.2
   is $2n$ with $W_c$, and $2n+1$ with the printed $W'_c$.
-  In rank four the corrected value agrees with the painting
-  count for the dual orbit $(1^8)$.
+  Here $\Lambda_g=\mathbb Z^n$ and $W'_n$ is the kernel of the
+  coordinate-sign product $\epsilon$ of (7.3). We determine
+  the inducing subgroup independently below.
 \end{proposition}
 \begin{proof}
   \leanok
@@ -86,13 +87,374 @@ the individual summands before using coherent continuation.
   $t>0$, and a transposition detects the permutation sign in
   either of the two column factors of rank at least two. The row
   factors give $n+1$ choices for $r=0$ and $n-1$ for $r=1$.
-  The sign-change character still requires $t=0$, and a single
-  change enforces $s=r=d=0$. Thus $c=n$. With $W_c$ a single
-  sign change remains available, while $W'_c$ introduces one
-  extra copy by Lemma~\ref{lem:quadratic_cut}. In (8.9) the
-  zero orbit has a single row on the left and no boxes on the
-  right. Evaluate the independent count at $(4,4)$ to obtain eight.
+  By Lemma~\ref{lem:quadratic_cut}, restriction to $W'_n$
+  adds the multiplicity of $\epsilon$ in the full induction.
+  The paired change again requires $t=0$, and single changes
+  force $s=r=d=0$. Thus $c=n$. The corrected subgroup $W_n$
+  still has single changes. With the printed $W'_n$ one obtains
+  $\operatorname{Ind}_{W'_n}^{W_n}1=1\oplus\epsilon$, giving
+  two trivial copies on restriction. This is the only extra
+  trivial copy. In (8.9) the zero orbit has a single row on
+  the left and no boxes on the right.
 \end{proof}
+
+\section{The stabilizer for type D at zero}
+
+\begin{remark}
+  The $D$ line of Proposition 8.2 occurs in Section 8.1 of Counting.
+  Section 8.2 gives the type $B$ example. In the $D$ line put $n=n_g$,
+  so $\Lambda_g=\mathbb Z^n$ and $W_g=W'_n$. The proposed correction
+  is to use $W_c$ in the induction to $W_n$, retaining the final
+  restriction to $W'_n$. The two compact factors carry the permutation
+  signs of (7.4).
+
+  To apply Theorem 4.5 to the full determinant-one group
+  $\mathrm{SO}(p_g,q_g)$, use the real Cartan classification and the
+  topological description
+  \[
+    T\simeq(\mathbb C^\times)^t\times\mathrm{SO}(2)^{s+r}
+       \times(\mathbb R^\times)^a,\qquad
+    p_g=2t+2r+a,\qquad q_g=2t+2s+a.
+  \]
+  Here $s$ and $r$ count negative and positive compact planes.
+  For fixed $\xi$, Definition 4.2 specifies
+  $d\Gamma_0=\delta(\xi)$, and $\Gamma_0$ determines the whole family.
+  In (4.2) the half-sum of positive roots of $D_{s+r}$ and the sum
+  of compact positive imaginary roots have integral coordinates.
+  We use the empty compact-coordinate root system for $s+r<2$.
+  On each complex pair the half-root $\pm(e_i+e_j)/2$ has integral
+  weight on its compact circle. Thus the differential determines a
+  unique character on the identity component, leaving the choice of
+  a character of the split signs. At zero the difference of the two
+  imaginary shifts in (4.5) is trivial on those signs.
+
+  The following results first compute the finite action and then
+  derive it from matrices for the specified real structure. The
+  classification of Cartan subgroups up to real conjugacy, the
+  topological component group and the identification of the
+  parameters in Definition 4.2 are external inputs.
+\end{remark}
+
+\begin{lemma}[The two colours of the split coordinates]
+  \label{lem:split_components}
+  \lean{BMSZ.Counting.Wreath.TypeD.ComponentChar, BMSZ.Counting.Wreath.TypeD.signChar, BMSZ.Counting.Wreath.TypeD.signChar_test, BMSZ.Counting.Wreath.TypeD.signChar_bijective, BMSZ.Counting.Wreath.TypeD.signEquiv, BMSZ.Counting.Wreath.TypeD.component_card, BMSZ.Counting.Wreath.TypeD.cross, BMSZ.Counting.Wreath.TypeD.inversion, BMSZ.Counting.Wreath.TypeD.cross_signChar, BMSZ.Counting.Wreath.TypeD.split_stabilizer, BMSZ.Counting.Wreath.TypeD.standardChar, BMSZ.Counting.Wreath.TypeD.cross_iff, BMSZ.Counting.Wreath.TypeD.unique_weight}
+  \lean{BMSZ.Counting.Wreath.TypeD.Normalizer, BMSZ.Counting.Wreath.TypeD.normalMap, BMSZ.Counting.Wreath.TypeD.realWeyl, BMSZ.Counting.Wreath.TypeD.real_parity, BMSZ.Counting.Wreath.TypeD.real_cross_iff, BMSZ.Counting.Wreath.TypeD.real_unique_weight, BMSZ.Counting.Wreath.TypeD.stabilizer, BMSZ.Counting.Wreath.TypeD.merge, BMSZ.Counting.Wreath.TypeD.merge_injective, BMSZ.Counting.Wreath.TypeD.merge_map, BMSZ.Counting.Wreath.TypeD.splitChar, BMSZ.Counting.Wreath.TypeD.stabilizer_iff}
+  \leanok
+  Each character of $\{\pm1\}^a$ is a product of a unique subset
+  of the coordinates. The orbits correspond to $c+d=a$, where
+  $d$ is the size of the subset. In coordinates adapted to the
+  Cartan orientation the stabilizer is
+  \[
+     W'_n\cap(H_t\times W_s\times W_r\times W_c\times W_d),
+     \qquad n=2t+s+r+a .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate on the individual negative generators. Their squares are
+  one, and the values on them determine the character. Inversion
+  fixes both units. Every permutation of the split lines is allowed
+  since it makes no sign change. A stabilizing permutation preserves
+  each colour. Merging the two signed blocks maps the intersection
+  injectively onto exactly these stabilizing elements.
+\end{proof}
+
+\begin{lemma}[The pairing and the determinant]
+  \label{lem:cartan_coordinates}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.onLines, BMSZ.Counting.Wreath.TypeD.Lines.onLines_apply, BMSZ.Counting.Wreath.TypeD.Lines.onLines_injective, BMSZ.Counting.Wreath.TypeD.Lines.PairedLines, BMSZ.Counting.Wreath.TypeD.Lines.onLines_paired}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.base, BMSZ.Counting.Wreath.TypeD.Lines.paired_iff, BMSZ.Counting.Wreath.TypeD.Lines.sign_onLines, BMSZ.Counting.Wreath.TypeD.Lines.matrix, BMSZ.Counting.Wreath.TypeD.Lines.gram}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.Reciprocal, BMSZ.Counting.Wreath.TypeD.Lines.matrix_apply, BMSZ.Counting.Wreath.TypeD.Lines.gram_entry, BMSZ.Counting.Wreath.TypeD.Lines.gram_iff, BMSZ.Counting.Wreath.TypeD.Lines.reciprocal_prod}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.determinant, BMSZ.Counting.Wreath.TypeD.Lines.special_iff, BMSZ.Counting.Wreath.TypeD.Lines.split_stabilizer}
+  \leanok
+  \uses{lem:split_components}
+  For finite $I$, index the weight lines by $X=I\times\{0,1\}$, with partner
+  involution $\iota(i,b)=(i,1-b)$. Give them the symmetric form
+  $F_{xy}=[\iota x=y]$. Write $M(p,z)_{xy}=z_x[px=y]$.
+  Then $MFM^{\mathsf T}=F$ holds exactly when $p$ commutes with
+  $\iota$ and $z_xz_{\iota x}=1$ for all $x$. Such $p$ correspond
+  bijectively to signed permutations $g$ on $I$, and
+  $\det M=\prod_{i\in I}\epsilon_i(g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $(x,y)$ entry on the left is
+  $z_xz_y[\iota(px)=py]$. Set $y=\iota x$ for necessity.
+  A permutation commuting with $\iota$ permutes the pairs, and
+  its action on the first member records whether it swaps the two
+  members. Permuting pairs has sign one, since the underlying
+  permutation occurs twice. Every internal swap has sign $-1$.
+  The scalar factors cancel in pairs. In particular, a colouring
+  of the split coordinates imposes just one determinant condition
+  on the two signed blocks together.
+\end{proof}
+
+\begin{lemma}[The three types of coordinates]
+  \label{lem:cartan_real_coordinates}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.compact, BMSZ.Counting.Wreath.TypeD.Lines.complexPair, BMSZ.Counting.Wreath.TypeD.Lines.commute_pair, BMSZ.Counting.Wreath.TypeD.Lines.commute_compact_split, BMSZ.Counting.Wreath.TypeD.Lines.Axes}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.realAction, BMSZ.Counting.Wreath.TypeD.Lines.positive, BMSZ.Counting.Wreath.TypeD.Lines.normalMap_injective, BMSZ.Counting.Wreath.TypeD.Lines.normalMap_iff, BMSZ.Counting.Wreath.TypeD.Lines.RealLines}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.realLines_iff, BMSZ.Counting.Wreath.TypeD.Lines.normalizer_iff, BMSZ.Counting.Wreath.TypeD.Lines.realWeyl_iff, BMSZ.Counting.Wreath.TypeD.Lines.selected, BMSZ.Counting.Wreath.TypeD.Lines.selected_iff}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.stabilizer_coordinates}
+  \leanok
+  \uses{lem:cartan_coordinates, lem:split_components}
+  Take $I$ to consist of $t$ complex pairs, $s$ negative and
+  $r$ positive compact coordinates, and a finite set $K$ of split
+  coordinates. Let $b$ swap the two coordinates of each complex
+  pair and reverse both weights there, reverse the weights on the
+  compact coordinates, and fix the split weights. Within the
+  permutations of $X$ commuting with $\iota$ and $b$, those
+  preserving the positive compact coordinates are precisely
+  \[
+      H_t\times W_s\times W_r\times W_K .
+  \]
+  Determinant one intersects this product with $W'_n$,
+  where $n=2t+s+r+|K|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The permutation of the underlying coordinates induced by $b$
+  moves just the complex pairs. Commuting with it and the weight
+  reversal there requires a permutation of the pairs with equal
+  signs on the two coordinates in each pair. This is $H_t$.
+  Among the remaining coordinates $b$ distinguishes compact from
+  split by its sign. Preserving the positive compact part also
+  preserves the negative part. Each block acts independently.
+\end{proof}
+
+\begin{proposition}[Recovering the compact signs]
+  \label{prop:cartan_conjugation}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.compactAxis, BMSZ.Counting.Wreath.TypeD.Lines.LinesOf, BMSZ.Counting.Wreath.TypeD.Lines.bar, BMSZ.Counting.Wreath.TypeD.Lines.coeff, BMSZ.Counting.Wreath.TypeD.Lines.bar_sq}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.compact_iff, BMSZ.Counting.Wreath.TypeD.Lines.coeff_bar, BMSZ.Counting.Wreath.TypeD.Lines.coeff_reciprocal, BMSZ.Counting.Wreath.TypeD.Lines.J, BMSZ.Counting.Wreath.TypeD.Lines.J_involution}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.J_gram, BMSZ.Counting.Wreath.TypeD.Lines.Compatible, BMSZ.Counting.Wreath.TypeD.Lines.compatible_iff, BMSZ.Counting.Wreath.TypeD.Lines.preserves_real, BMSZ.Counting.Wreath.TypeD.Lines.unit_compatible}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.SpecialReal, BMSZ.Counting.Wreath.TypeD.Lines.special_real_iff, BMSZ.Counting.Wreath.TypeD.Lines.special_stabilizer_iff}
+  \leanok
+  \uses{lem:cartan_real_coordinates}
+  Set $\kappa_x=-1$ on the negative compact lines and $1$ elsewhere.
+  The matrix $J=M(b,\kappa)$ defines a real structure
+  $v\mapsto\overline v J$ on row vectors, compatible with $F$.
+  A permutation of the lines admits a monomial representative
+  satisfying
+  \[
+    AFA^{\mathsf T}=F,\qquad \det A=1,\qquad JA=\overline A J
+  \]
+  precisely when it belongs to the determinant-one group of
+  Lemma~\ref{lem:cartan_real_coordinates}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  We have $\overline J J=1$ and $JFJ^{\mathsf T}=F$.
+  For $A=M(p,z)$ with reciprocal scalars, compatibility gives
+  $pb=bp$ and $\kappa_xz_{b x}=\overline{z_x}\kappa_{p x}$.
+  The compact lines are characterized by $b x=\iota x$.
+  Interchanging their two signs would imply
+  $z_x\overline{z_x}=-1$, impossible over $\mathbb C$.
+  Conversely every allowed permutation works with all scalars one.
+\end{proof}
+
+\begin{lemma}[Separation by real diagonal matrices]
+  \label{lem:cartan_torus_separates}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.Torus, BMSZ.Counting.Wreath.TypeD.Lines.probe, BMSZ.Counting.Wreath.TypeD.Lines.probe_torus, BMSZ.Counting.Wreath.TypeD.Lines.probe_separates, BMSZ.Counting.Wreath.TypeD.Lines.Normalizes}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.same_column, BMSZ.Counting.Wreath.TypeD.Lines.monomial}
+  \leanok
+  \uses{prop:cartan_conjugation}
+  Let $T$ consist of $D(z)=\operatorname{diag}(z)$ with
+  $z_xz_{\iota x}=1$ and $z_{b x}=\overline{z_x}$.
+  Its weights on $X$ are pairwise distinct. Every invertible
+  matrix normalizing $T$ is monomial.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a given $x$ put $a=1+\mathrm i$, and take $f$ equal to $a$
+  at $x$, $a^{-1}$ at $\iota x$ and $1$ elsewhere. Then
+  $z_y=f(y)\overline{f(b y)}$ gives a point of $T$.
+  The value at $x$ lies in $\{2,\mathrm i,1+\mathrm i\}$.
+  No product $u\overline v$ with
+  $u\in\{a^{-1},1\}$ and $v\in\{a,a^{-1},1\}$ belongs to this set.
+  In $AD(z)=D(w)A$ all columns meeting the same row in a nonzero
+  entry have the same weight. Thus each row has at most one
+  nonzero entry. Invertibility excludes empty rows and columns.
+\end{proof}
+
+\begin{theorem}[Normalizing matrices in the chosen real form]
+  \label{thm:cartan_coordinates}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.matrix_unique, BMSZ.Counting.Wreath.TypeD.Lines.torus_compatible_iff, BMSZ.Counting.Wreath.TypeD.Lines.torus_iff, BMSZ.Counting.Wreath.TypeD.Lines.pullback, BMSZ.Counting.Wreath.TypeD.Lines.intertwine_iff}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.normalizes, BMSZ.Counting.Wreath.TypeD.Lines.matrix_normalizer, BMSZ.Counting.Wreath.TypeD.Lines.PreservesSelected, BMSZ.Counting.Wreath.TypeD.Lines.preservesSelected_iff, BMSZ.Counting.Wreath.TypeD.Lines.matrix_stabilizer}
+  \leanok
+  \uses{lem:cartan_torus_separates, prop:cartan_conjugation}
+  The diagonal points of the group in Proposition~\ref{prop:cartan_conjugation}
+  are exactly $T$. The normalizer of $T$ in this group consists of the matrices $M(p,z)$
+  with $D(z)\in T$ and
+  $p\in W'_n\cap(H_t\times W_s\times W_r\times W_K)$.
+  The two factors are unique. For $K$ partitioned into blocks of
+  sizes $c,d$, requiring that every nonzero entry preserve the
+  marked $d$-block replaces $W_K$ by $W_c\times W_d$ inside the
+  intersection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separation gives the permutation. The compact signs are preserved,
+  so the scalar equation becomes $z_{b x}=\overline{z_x}$.
+  Conversely $M(p,z)D(u)=D(u\circ p)M(p,z)$, and pullback by
+  either $p$ or $p^{-1}$ preserves $T$. The support and its entries
+  recover $p$ and $z$. Apply the split character stabilizer of
+  Lemma~\ref{lem:split_components} to the two colours.
+\end{proof}
+
+\begin{theorem}[The matrix normalizer quotient]
+  \label{thm:cartan_matrix_quotient}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.Mat, BMSZ.Counting.Wreath.TypeD.Lines.Centralizes, BMSZ.Counting.Wreath.TypeD.Lines.centralizes_iff, BMSZ.Counting.Wreath.TypeD.Lines.centralizer, BMSZ.Counting.Wreath.TypeD.Lines.weight}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.weight_injective, BMSZ.Counting.Wreath.TypeD.Lines.HasSupport, BMSZ.Counting.Wreath.TypeD.Lines.HasSupport.unique, BMSZ.Counting.Wreath.TypeD.Lines.hasSupport_iff, BMSZ.Counting.Wreath.TypeD.Lines.weight_pullback}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.matrix_mul, BMSZ.Counting.Wreath.TypeD.Lines.HasSupport.mul, BMSZ.Counting.Wreath.TypeD.Lines.HasSupport.inv, BMSZ.Counting.Wreath.TypeD.Lines.matrixGroup}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.rowSupport, BMSZ.Counting.Wreath.TypeD.Lines.has_rowSupport, BMSZ.Counting.Wreath.TypeD.Lines.projection, BMSZ.Counting.Wreath.TypeD.Lines.sectionMap, BMSZ.Counting.Wreath.TypeD.Lines.projection_section}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.projection_surjective, BMSZ.Counting.Wreath.TypeD.Lines.projection_kernel, BMSZ.Counting.Wreath.TypeD.Lines.quotientEquiv}
+  \leanok
+  \uses{thm:cartan_coordinates}
+  In the chosen determinant-one real matrix group the centralizer
+  of $T$ equals $T$. There is a split surjective homomorphism
+  \[
+    N(T)\longrightarrow W'_n\cap(H_t\times W_s\times W_r\times W_K),
+    \qquad M(p,z)\longmapsto p^{-1}
+  \]
+  with kernel $T$. It induces an isomorphism from $N(T)/T$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A matrix commuting with every $D(z)$ has zero off-diagonal entries
+  by separation. For row vectors the support of
+  $M(p,z)M(q,w)$ is $q p$, and its multiplier is $z(w\circ p)$.
+  Taking inverse support therefore gives a homomorphism.
+  The permutation matrices give a section. Identity support is
+  precisely the diagonal condition. Apply the first isomorphism theorem.
+\end{proof}
+
+\begin{proposition}[Conjugation on the split signs]
+  \label{prop:cartan_matrix_action}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.splitSigns, BMSZ.Counting.Wreath.TypeD.Lines.splitSigns_torus, BMSZ.Counting.Wreath.TypeD.Lines.splitSigns_injective, BMSZ.Counting.Wreath.TypeD.Lines.splitSigns_pullback, BMSZ.Counting.Wreath.TypeD.Lines.conjugate_split}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.conjugate_character, BMSZ.Counting.Wreath.TypeD.Lines.projected_character, BMSZ.Counting.Wreath.TypeD.Lines.projected_stabilizer, BMSZ.Counting.Wreath.TypeD.Lines.inclusion, BMSZ.Counting.Wreath.TypeD.Lines.inclusion_injective}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.colourGroup, BMSZ.Counting.Wreath.TypeD.Lines.mem_colourGroup, BMSZ.Counting.Wreath.TypeD.Lines.colourProjection, BMSZ.Counting.Wreath.TypeD.Lines.colour_surjective, BMSZ.Counting.Wreath.TypeD.Lines.colour_kernel}
+  \lean{BMSZ.Counting.Wreath.TypeD.Lines.colourQuotient}
+  \leanok
+  \uses{thm:cartan_matrix_quotient, lem:split_components}
+  Represent $x\in\{\pm1\}^K$ by a diagonal matrix $S(x)$ with
+  value $x_i$ on both lines of the split coordinate $i$ and $1$
+  elsewhere. For $A\in N(T)$ let $g$ denote the split factor of
+  its projection. Then
+  \[
+      A^{-1}S(x)A=S(x\circ\pi(g)).
+  \]
+  The pullback on characters is the action of
+  Lemma~\ref{lem:split_components}. Fixing the character marked
+  by the $d$-block is equivalent to preserving that colour on all
+  nonzero entries of $A$. The subgroup preserving that colour,
+  modulo $T$, is isomorphic to
+  $W'_n\cap(H_t\times W_s\times W_r\times W_c\times W_d)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two entries at each split coordinate are equal, so exchanging
+  partners fixes them. Apply the intertwining equation to $A^{-1}$
+  and use injectivity of the sign embedding. A permutation and its
+  inverse preserve exactly the same subsets. The stabilizer now
+  follows from the two-colour decomposition. Restrict the projection
+  to the inverse image of the merged stabilizer. Its section lifts
+  that subgroup and its kernel is still $T$.
+\end{proof}
+
+\begin{proposition}[Dimension of the maximally split part]
+  \label{prop:split_dimension}
+  \lean{BMSZ.Counting.Wreath.TypeD.splitEmbedding, BMSZ.Counting.Wreath.TypeD.splitEmbedding_injective, BMSZ.Counting.Wreath.TypeD.split_row_index, BMSZ.Counting.Wreath.TypeD.split_index, BMSZ.Counting.Wreath.TypeD.splitDimension, BMSZ.Counting.Wreath.TypeD.split_dimension}
+  \leanok
+  \uses{lem:split_components, prop:cartan_matrix_action, lem:quadratic_cut}
+  For $t=s=r=0$, the sum of the subgroup indices in $W_n$ is
+  $2^n$ with $W_c$ and $2^{n+1}-1$ with $W'_c$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The ordinary index is $\binom{n}{c}$. Imposing the extra parity
+  on $W_c$ doubles this index for every $c>0$. Restriction preserves
+  dimension. Only the first sum agrees in positive rank with the
+  number of component characters in Lemma~\ref{lem:split_components}.
+\end{proof}
+
+\begin{lemma}[Imaginary sign and direct induction]
+  \label{lem:direct_split}
+  \lean{BMSZ.Counting.Wreath.TypeD.pair_sum, BMSZ.Counting.Wreath.TypeD.direction, BMSZ.Counting.Wreath.TypeD.direction_pair, BMSZ.Counting.Wreath.TypeD.compactSign, BMSZ.Counting.Wreath.TypeD.compact_sign, BMSZ.Counting.Wreath.TypeD.compact_blocks, BMSZ.Counting.Wreath.TypeD.imaginaryProduct, BMSZ.Counting.Wreath.TypeD.imaginary_inducing}
+  \lean{BMSZ.Counting.Wreath.intoCut, BMSZ.Counting.Wreath.fromIntersection, BMSZ.Counting.Wreath.Cut.transverse, BMSZ.Counting.Wreath.TypeD.direct, BMSZ.Counting.Wreath.TypeD.direct_iff, BMSZ.Counting.Wreath.TypeD.paired_zero, BMSZ.Counting.Wreath.TypeD.embed_parity, BMSZ.Counting.Wreath.TypeD.unpaired_odd, BMSZ.Counting.Wreath.TypeD.direct_eq, BMSZ.Counting.Wreath.TypeD.orbitTest, BMSZ.Counting.Wreath.TypeD.orbitTest_eq, BMSZ.Counting.Wreath.TypeD.orbitTest_value}
+  \leanok
+  \uses{prop:cartan_matrix_action, prop:printed_split, lem:quadratic_cut}
+  For $n>0$ the trivial multiplicity in the finite induction from
+  one character stabilizer is one if $t=0$ and $s,r\le1$, and zero
+  otherwise. The inducing character is the product of the direction
+  signs on the positive imaginary roots in these coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Order the complex pairs so that the imaginary roots are the sums
+  of the two coordinates. Their direction signs multiply to $\eta$.
+  Among the compact coordinates the two roots $e_i\pm e_j$ with
+  $i<j$ give a negative product exactly at an inversion. Including
+  pairs of opposite signatures gives the permutation sign on each
+  compact block. When $t>0$, negating one complex pair belongs to the
+  even stabilizer and has imaginary sign $-1$. This kills the trivial
+  multiplicity for either orientation. If a non-paired coordinate
+  exists, its single sign change belongs to the full inducing group.
+  Averaging over the even intersection therefore agrees with the
+  restricted full induction by the quadratic character formula.
+  Apply Proposition~\ref{prop:printed_split} term by term.
+\end{proof}
+
+\begin{proposition}[One or two Cartan orientations]
+  \label{prop:cartan_orientations}
+  \lean{BMSZ.Counting.Wreath.TypeD.restrictionTest, BMSZ.Counting.Wreath.TypeD.restrictionTest_eq, BMSZ.Counting.Wreath.TypeD.one_coset, BMSZ.Counting.Wreath.TypeD.otherOrientation, BMSZ.Counting.Wreath.TypeD.two_cosets}
+  \lean{BMSZ.Counting.Wreath.TypeD.cartan_one_coset, BMSZ.Counting.Wreath.TypeD.paired_even, BMSZ.Counting.Wreath.TypeD.cartan_two_cosets}
+  \leanok
+  \uses{lem:direct_split, lem:quadratic_cut}
+  Test the corrected induction against any finite-dimensional
+  representation of the even subgroup. When $s+r+c+d>0$ its
+  restriction has the same multiplicity as induction from the
+  even stabilizer. For purely paired coordinates in positive rank
+  the two embeddings related by an odd element contribute separately.
+  The printed prime also forces the two contributions when
+  $s=r=d=0$ and $c>0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  By reciprocity the coinduced test character vanishes outside the
+  even subgroup and is the sum of two conjugate terms inside it.
+  If the inducing group contains an odd element, conjugation by it
+  reindexes the average and identifies the two terms. Otherwise
+  both averages remain, one for each embedding.
+\end{proof}
+
+\begin{theorem}[Zero dual orbit at every positive split rank]
+  \label{thm:split_zero}
+  \lean{BMSZ.Counting.count?_split_zero, BMSZ.Counting.Wreath.TypeD.orbitTerms, BMSZ.Counting.Wreath.TypeD.orbitTotal, BMSZ.Counting.Wreath.TypeD.orbitTerms_eq, BMSZ.Counting.Wreath.TypeD.orbitTotal_eq, BMSZ.Counting.Wreath.TypeD.zero_comparison, BMSZ.Counting.Wreath.cartan_split_zero}
+  \leanok
+  \uses{lem:direct_split, prop:split_dimension, thm:zero_distribution}
+  For $n>0$, the finite orbit sum for signature $(n,n)$ at
+  $(1^{2n})$ and the validated signature recurrence both give $2n$.
+  The printed induction gives $2n+1$. At rank four the orbit sum
+  is $8$ and the printed induction gives $9$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The signature conditions give $s=r$. By Lemma~\ref{lem:direct_split}
+  the purely paired Cartan with $t>0$ contributes zero in both
+  orientations, so the proof allows any number of these copies.
+  For $t=0$, the surviving orbits give $n+1$ choices at $r=0$ and
+  $n-1$ at $r=1$.
+  Independently, Theorem~\ref{thm:zero_distribution} gives
+  the central coefficient $2n$ of the painting polynomial.
+\end{proof}
+
+\begin{remark}
+  To pass to the representation count, use the orbit induction of
+  Theorem 4.5 and the counting identity (7.2) of Counting.
+  For the zero dual orbit, $\lambda=0$ and its stabilizer is
+  $W'_n$. In (7.1) the two sign characters therefore cancel, so
+  (7.2) tests just the trivial multiplicity. These
+  representation-theoretic inputs are separate from the finite
+  equality proved above.
+\end{remark}
 
 \section{The two symmetric-group terms of (8.16)}
 

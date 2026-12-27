@@ -368,3 +368,22 @@ its painting side for good parity.
   A singleton $C$ row descends to the empty $D$ diagram, whose
   only term is in $\{d\}$.
 \end{proof}
+
+\begin{theorem}[All signatures of the zero dual orbit in type D]
+  \label{thm:zero_distribution}
+  \lean{BMSZ.Counting.SplitZero.multiplicity, BMSZ.Counting.SplitZero.coefficient, BMSZ.Counting.SplitZero.distribution, BMSZ.Counting.count?_zero_D}
+  \leanok
+  \uses{thm:bd_coefficients, thm:validated_count}
+  For $n>0$ the actual paintings of $(1^{2n})$ have signature
+  polynomial $n(pq)^{n-1}(p+q)^2$. The validated count gives every
+  coefficient and rejects signatures whose total differs from $2n$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Track the first coordinate by $u$. Adding two unit rows replaces
+  $(D,C,S)$ by $(uD,(u^2+u)D+uC,D+C)$, starting with $(1,0,0)$.
+  Thus $D_n=u^n$, $C_n=n(u^n+u^{n+1})$ and for $n>0$,
+  $S_n=nu^{n-1}+(n-1)u^n$. Matching every coefficient with the
+  list of signatures proves equality up to permutation, including
+  all repeated signatures.
+\end{proof}
