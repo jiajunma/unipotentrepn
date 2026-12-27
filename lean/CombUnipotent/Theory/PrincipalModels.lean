@@ -25,10 +25,9 @@ variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
     {r : SmallStandards D q J M G}
 open CharacterSpace
 
-/-- The full group's family, a restriction on irreducibles and a
-comparison of the two section models. In the split case the filtration
+/-- The two section models. In the split case the filtration
 of the quotient will be deduced from induction in stages. -/
-structure PureModels (C : Charts T) (b : BadModel D h L)
+structure PureSections (C : Charts T) (b : BadModel D h L)
     (r : SmallStandards D q J M G) where
   tag : L.model.U ↪ J
   ind : L.model.U → Action G
@@ -39,9 +38,6 @@ structure PureModels (C : Charts T) (b : BadModel D h L)
   family : ParabolicFamily D C (BadGroup.orbit h) (BadGroup.sign xs s) L
   registered : family.Registered
   unit : C.Residual (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s)
-  read : Reading T (BadGroup.kind s) (BadGroup.sign xs s) r.p.target
-  restricts : read.Restricts r.bad packet C (BadGroup.rows xs s)
-  compare : ∀ x, read.trace (T.rep _ _ (family.ind (x,unit))) = r.p.target.trace (ind x)
   compact : FineExterior.Family r.p.target
   pictures : ∀ x, FineExterior.Model (ind x) compact
   stages : (quaternionic s ∧ ∃ c : r.bad.Chart D, ∀ x, ind x ∈ c.objects) ∨
@@ -49,8 +45,8 @@ structure PureModels (C : Charts T) (b : BadModel D h L)
       ∀ t, ∃ d : SplitSeries D r.bad compact h (Equiv.cast b.source t) (ind (L.parameter t)),
         d.Vogan B view
 
-namespace PureModels
-variable (a : PureModels C b r)
+namespace PureSections
+variable (a : PureSections C b r)
 
 theorem series (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x) w := by
   rcases a.stages with ⟨_,c,hc⟩|⟨B,_,v,hv⟩
@@ -58,6 +54,19 @@ theorem series (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x)
   obtain ⟨t,rfl⟩ := (A.Linear.thm_2_12 b.member).2 x
   obtain ⟨d,_⟩ := hv t
   exact d.quotient_series
+
+end PureSections
+
+/-- Compare both realizations, first on the irreducible packet of
+the full group and then on individual induced actions. -/
+structure PureModels (C : Charts T) (b : BadModel D h L)
+    (r : SmallStandards D q J M G) extends PureSections C b r where
+  read : Reading T (BadGroup.kind s) (BadGroup.sign xs s) r.p.target
+  restricts : read.Restricts r.bad packet C (BadGroup.rows xs s)
+  compare : ∀ x, read.trace (T.rep _ _ (family.ind (x,unit))) = r.p.target.trace (ind x)
+
+namespace PureModels
+variable (a : PureModels C b r)
 
 theorem support (x : L.model.U) {m : P.U →₀ ℕ}
     (hm : r.p.target.Filtration r.bad.π (a.ind x) m) :
