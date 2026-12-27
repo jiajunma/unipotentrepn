@@ -208,6 +208,1232 @@ We allow either label for a painting of type $B$.
   of a row function recovers the list uniquely.
 \end{proof}
 
+\section{Integral operators on marked and signed diagrams}
+
+\begin{lemma}[Independence of the final zero rows]
+  \label{lem:marked_padding}
+  \lean{ILS.pad, ILS.pad_marked, ILS.of_pad, ILS.sign_pad, ILS.firstColSign_pad}
+  \lean{ILS.twistBD_pad, ILS.charTwistCM_pad, ILS.terms_pad, ILS.thetaLift_pad}
+  \lean{ILS.cutAt, ILS.contains_pad, ILS.cutAt_pad, ILS.cutAt_p, ILS.cutAt_q}
+  \leanok
+  \uses{def:marked_cycle, def:thetaLift, def:sign, def:truncate}
+  A function of marked row lists is well defined on marked row
+  functions if it is unchanged by appending a single zero.
+  A twist, a lift, and a truncation with zero outside its domain
+  commute with appending this zero to each output term.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equal row functions agree on the common prefix. Any remaining
+  entries of the longer list are zero. Apply the one-zero rule
+  successively. For the lifts the total signature and the first
+  column are unchanged. The period-four rule acts trivially on
+  the appended pair, so every branching test and each surviving
+  term is preserved. For truncation of the empty list the only
+  surviving parameter is zero.
+\end{proof}
+
+\begin{theorem}[Linear extensions of the rules in Section 9.4]
+  \label{thm:linear_operators}
+  \lean{ACResult.onTerms, ACResult.basisImage, ACResult.basis_congr, ACResult.linear}
+  \lean{ACResult.linear_single, ACResult.realize_terms, ACResult.realize_row_operation}
+  \lean{ACResult.linearTwist, ACResult.realize_twist, ACResult.linearT, ACResult.realize_T}
+  \lean{ACResult.linearAugment, ACResult.realize_augment, ACResult.linearTheta, ACResult.realize_theta}
+  \lean{ACResult.linearTruncate, ACResult.truncate_single, ACResult.onTerms_truncPlus}
+  \lean{ACResult.onTerms_truncMinus, ACResult.realize_cut, ACResult.cut_congr}
+  \leanok
+  \uses{lem:marked_padding}
+  For a list operation $P$ on individual diagrams satisfying the
+  padding rule, there is an integral linear operator $[P]$ with
+  \[
+    [P]\left(\sum_i m_i [E_i]\right)
+      = \sum_i m_i\sum_{F\in P(E_i)}[F].
+  \]
+  The inner sum counts occurrences. The rule applies to the two
+  kinds of twists, augmentation, the four ordinary lifts and
+  marked truncation. In particular the two one-box filters compute
+  these truncations on any list of integral terms.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a representative of each row function and sum its
+  output list. The padding lemma gives independence of the
+  representative. Linear combination on the free abelian group
+  gives the extension. Induction on the input list proves the
+  displayed formula, including negative coefficients and cancellations.
+  For the one-box parameters the two domain tests reduce to
+  positivity of the respective marked coordinate.
+\end{proof}
+
+\begin{theorem}[Composition in (11.2)]
+  \label{thm:linear_step}
+  \lean{AC.linearStep, AC.realize_step, AC.step_congr, AC.linearChain, AC.realize_chain, AC.realize_fold}
+  \leanok
+  \uses{thm:linear_operators, def:AC_step}
+  In the step with target $\gamma$, precompose the lift with the
+  determinant twist for $\gamma=C,M$ and pre-twist bit one.
+  Postcompose it with the $(1,-1)$ twist for $\gamma=B,D$
+  and post-twist bit one. In all other cases use the identity
+  at the corresponding end. This composition computes (11.2)
+  on integral cycles. For a list of steps ordered from the innermost
+  to the outermost, the list recursion realizes their composite.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split on the two bit tests and apply the linear extension
+  formula to each operation. The assertion for lists follows by
+  induction with arbitrary initial cycle. Taking the base list
+  as initial value gives the full recursion.
+\end{proof}
+
+\begin{theorem}[The forgetful homomorphism (9.27)]
+  \label{thm:forget_span}
+  \lean{BMSZ.Orbit.MYD.free, BMSZ.Orbit.MYD.Allowed, BMSZ.Orbit.MYD.Typed}
+  \lean{BMSZ.Orbit.MYD.allowed_zero, BMSZ.Orbit.MYD.allowed_int, BMSZ.Orbit.MYD.Typed.signed}
+  \lean{BMSZ.Orbit.MYD.positive, BMSZ.Orbit.MYD.positive_unmark, BMSZ.Orbit.MYD.positive_typed}
+  \lean{BMSZ.Orbit.MYD.typed_pad, BMSZ.Orbit.MYD.typed_congr}
+  \lean{BMSZ.Orbit.MYD.forgetPoint, BMSZ.Orbit.MYD.forgetPoint_eq, BMSZ.Orbit.MYD.generator}
+  \lean{BMSZ.Orbit.MYD.forget, BMSZ.Orbit.MYD.forget_generator, BMSZ.Orbit.MYD.forget_generators}
+  \lean{BMSZ.Orbit.MYD.markedSpan, BMSZ.Orbit.MYD.signedSpan, BMSZ.Orbit.MYD.generator_mem}
+  \lean{BMSZ.Orbit.MYD.basis_mem, BMSZ.Orbit.MYD.forget_surjective, BMSZ.Orbit.MYD.maps_span}
+  \lean{BMSZ.Orbit.MYD.ext_on_generators, BMSZ.Orbit.MYD.ext_on_typed, BMSZ.Orbit.MYD.descended_unique}
+  \leanok
+  \uses{lem:marked_padding}
+  In each of the six types, take the integral spans of all
+  admissible marked and signed diagrams. Forgetting the marks
+  maps the first span onto the second. Any signed linear operator
+  determined by its composite with this map is unique on the
+  signed span.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At length one the marked pairs are arbitrary integers for
+  $B,D$, equal nonnegative integers for $C,M,D^*$, and a pair
+  of even nonnegative integers for $C^*$. At each successive
+  length replace the type by its dual. These conditions allow
+  a final zero and taking absolute values gives the signed rule.
+  Conversely mark every entry of a signed diagram nonnegatively.
+  This is a lift on generators. Linearity gives surjectivity
+  on the integral spans, which implies uniqueness there.
+\end{proof}
+
+\begin{theorem}[Truncation in (9.26) and (9.29)]
+  \label{thm:typed_truncation}
+  \lean{BMSZ.Orbit.MYD.free_iff, BMSZ.Orbit.MYD.allowed_free, BMSZ.Orbit.MYD.Typed.head}
+  \lean{BMSZ.Orbit.MYD.Typed.truncate, BMSZ.Orbit.MYD.truncate_generator, BMSZ.Orbit.MYD.truncate_maps}
+  \lean{BMSZ.Orbit.MYD.signedCut_congr, BMSZ.Orbit.MYD.signedTruncate}
+  \lean{BMSZ.Orbit.MYD.signedTruncate_basis, BMSZ.Orbit.MYD.signedTruncate_maps}
+  \lean{BMSZ.Orbit.MYD.forget_truncate, BMSZ.Orbit.MYD.int_abs, BMSZ.Orbit.MYD.truncation_square}
+  \lean{BMSZ.Orbit.MYD.truncation_commutes, BMSZ.Orbit.MYD.truncation_obstruction}
+  \lean{BMSZ.Orbit.MYD.truncation_factors_iff}
+  \leanok
+  \uses{thm:linear_operators, thm:forget_span}
+  Fix an admissible marked pair $z$ of type $s$ at length one.
+  Marked truncation by $z$ and signed truncation by $|z|$
+  preserve their respective spans. Write $U$ for (9.27).
+  There is a signed linear map $P$ such that $P U=U\Lambda_z$
+  on the entire marked span exactly when
+  \[
+      s\in\{C,M,C^*,D^*\}\quad\text{or}\quad z=(0,0).
+  \]
+  In these cases one can take $P$ to be (9.29).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtraction of an admissible pair within the marked interval
+  preserves the required signs, equalities and evenness. On
+  signed diagrams the analogous assertion uses the coordinatewise
+  order. For a nonnegative first pair the two tests agree for
+  nonnegative $z$, and both tests always pass for $z=0$.
+  Equality on generators then gives equality on the span.
+  For $s=B,D$ and $z\ne0$, the diagrams with sole marked pair
+  $z$ and $-z$ have the same image under $U$. The first gives
+  the empty-diagram generator after truncation and the second
+  gives the zero cycle. This rules out even a set map $P$.
+\end{proof}
+
+\begin{lemma}[Definition 9.3 on ordinary painting labels]
+  \label{lem:typed_ordinary}
+  \lean{BMSZ.Orbit.MYD.allowed_ordinary, BMSZ.Orbit.MYD.typed_iff_validFor, BMSZ.Orbit.MYD.Typed.twistBD, BMSZ.Orbit.MYD.Typed.charTwistCM}
+  \leanok
+  \uses{thm:forget_span, lem:marked_pairs}
+  For $\gamma\in\{B^+,B^-,C,D,M\}$, where $M=\widetilde C$,
+  the marked row condition of Definition 9.3 on the underlying type
+  is equivalent to the program predicate $\mathrm{ValidFor}(\gamma)$.
+  In types $B,D$ the sign twist preserves it. In types $C,M$ every
+  integer power of $T$ preserves it.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the first row length the two entries must be equal and
+  nonnegative for $C,M$. There is no constraint on the first pair
+  for $B,D$. Both predicates then use the dual type on the rest.
+  Induction on the list proves the equivalence, including both
+  $B$ labels. In each operation the changed entries occur only at
+  unconstrained row lengths.
+\end{proof}
+
+\begin{theorem}[The integral twists in (9.23) and (9.24)]
+  \label{thm:typed_twist}
+  \lean{BMSZ.Orbit.MYD.twist_generator, BMSZ.Orbit.MYD.T_generator, BMSZ.Orbit.MYD.twist_maps, BMSZ.Orbit.MYD.T_maps}
+  \lean{BMSZ.Orbit.MYD.linearTwist_mul, BMSZ.Orbit.MYD.linearT_add, BMSZ.Orbit.MYD.linearTwist_squared, BMSZ.Orbit.MYD.linearT_squared}
+  \lean{BMSZ.Orbit.MYD.twistEquiv, BMSZ.Orbit.MYD.TEquiv, BMSZ.Orbit.MYD.twistEquiv_apply, BMSZ.Orbit.MYD.TEquiv_apply, BMSZ.Orbit.MYD.twistEquiv_symm, BMSZ.Orbit.MYD.TEquiv_symm}
+  \leanok
+  \uses{lem:typed_ordinary, thm:linear_operators, lem:T_squared}
+  Write $R_{a,b}$ for (9.23), with $a=(-1)^{\epsilon^+}$ and
+  $b=(-1)^{\epsilon^-}$. For $B,D$ this is a linear automorphism
+  of the integral span of the admissible marked diagrams. In types
+  $C,M$ the same holds for $T^j$ of (9.24) with $j\in\mathbb Z$.
+  Each automorphism is its own inverse, and
+  \[
+    R_{a,b}R_{c,d}=R_{ac,bd},\qquad T^kT^j=T^{j+k}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  On row length $2h+1$ the two factors in (9.17) are
+  $a^{h+1}b^h$ and $b^{h+1}a^h$. Multiplying these factors gives
+  the composition rule. On even lengths $R_{a,b}$ is unchanged.
+  The only negations in $T$ occur at lengths congruent to $2$
+  modulo $4$. The rules on generators extend by linearity.
+  Restrict each involution using Lemma~\ref{lem:typed_ordinary}.
+\end{proof}
+
+\begin{corollary}[Descent through (9.27)]
+  \label{cor:twist_forget}
+  \lean{BMSZ.Orbit.MYD.forget_twist, BMSZ.Orbit.MYD.forget_T, BMSZ.Orbit.MYD.forget_twist_iff, BMSZ.Orbit.MYD.descends_to_identity}
+  \leanok
+  \uses{thm:typed_twist, thm:forget_span}
+  The induced maps on the respective signed spans are uniquely
+  equal to the identity. More precisely, for integers $a,b$ the
+  equality $V R_{a,b}=V$ on a marked $B$ or $D$ span holds if and
+  only if $|a|=|b|=1$. Also $VT^j=V$ for all $j$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The stipulated signs preserve each absolute multiplicity. Conversely,
+  test the first pair with one entry of each sign at length one and
+  no other rows. Its two absolute multiplicities become $|a|$ and
+  $|b|$. Equality on this generator forces both to be one.
+  Surjectivity in (9.27) gives uniqueness on the signed span.
+\end{proof}
+
+\begin{theorem}[Augmentation in all six types, (9.20) and (9.25)]
+  \label{thm:typed_augment}
+  \lean{BMSZ.Orbit.MYD.Augment.double, BMSZ.Orbit.MYD.Augment.half, BMSZ.Orbit.MYD.Augment.half_double, BMSZ.Orbit.MYD.Augment.Legal}
+  \lean{BMSZ.Orbit.MYD.Augment.legal_coordinates, BMSZ.Orbit.MYD.Augment.legal_double, BMSZ.Orbit.MYD.Augment.legal_iff, BMSZ.Orbit.MYD.Augment.legal_by_type}
+  \lean{BMSZ.Orbit.MYD.Augment.markedPoint, BMSZ.Orbit.MYD.Augment.markedPoint_eq, BMSZ.Orbit.MYD.Augment.markedPoint_injective}
+  \lean{BMSZ.Orbit.MYD.Augment.linearAugment_generator, BMSZ.Orbit.MYD.Augment.linearAugment_eq, BMSZ.Orbit.MYD.Augment.marked, BMSZ.Orbit.MYD.Augment.marked_generator}
+  \lean{BMSZ.Orbit.MYD.Augment.marked_span, BMSZ.Orbit.MYD.Augment.markedMap, BMSZ.Orbit.MYD.Augment.markedMap_generator, BMSZ.Orbit.MYD.Augment.unique_extension}
+  \leanok
+  \uses{thm:forget_span, thm:linear_operators}
+  Let $s'$ be the Howe dual of $s$. Write $w=(2p,2q)\in\mathbb Z^2$
+  for the parameter $(p,q)\in(\tfrac12\mathbb Z)^2$. It is admissible
+  when $p,q\in\mathbb N$ and the following condition holds.
+  \[
+    \begin{array}{c|c}
+      s & \text{additional condition}\\ \hline
+      B,D & \text{none}\\
+      C,M,D^* & p=q\\
+      C^* & p,q\in 2\mathbb N
+    \end{array}
+  \]
+  For such a parameter the rule on row multiplicities
+  \[
+      (A_w E)(1)=(p,q),\qquad (A_w E)(i+1)=E(i)
+      \quad(i\geq 1)
+  \]
+  extends uniquely to a homomorphism from the marked group of type
+  $s'$ to that of type $s$. For every other parameter set $A_w=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coordinate test requires both entries of $w$ to be nonnegative
+  and even. Dividing by two gives the unique pair of multiplicities.
+  The type condition at length one gives the displayed table, including
+  the explicit exceptions for $B,D$ in (9.20). All later conditions
+  hold because increasing the lengths by one interchanges $s'$ and $s$.
+  Prepending the pair acts on row functions independently of any final
+  zeros. On basis vectors this is the linear augmentation of
+  Theorem~\ref{thm:linear_operators}. Its restriction to the typed
+  span is determined by these values since the generators span.
+\end{proof}
+
+\begin{theorem}[Unique descent of augmentation, (9.28)]
+  \label{thm:typed_augment_descent}
+  \lean{BMSZ.Orbit.MYD.Augment.signedPoint, BMSZ.Orbit.MYD.Augment.signedPoint_eq, BMSZ.Orbit.MYD.Augment.signedPoint_injective}
+  \lean{BMSZ.Orbit.MYD.Augment.signed, BMSZ.Orbit.MYD.Augment.signed_basis, BMSZ.Orbit.MYD.Augment.signed_span, BMSZ.Orbit.MYD.Augment.invalid, BMSZ.Orbit.MYD.Augment.commutes, BMSZ.Orbit.MYD.Augment.unique_on_span}
+  \lean{BMSZ.Orbit.MYD.Augment.projection, BMSZ.Orbit.MYD.Augment.projection_surjective, BMSZ.Orbit.MYD.Augment.signedMap, BMSZ.Orbit.MYD.Augment.signedMap_basis}
+  \lean{BMSZ.Orbit.MYD.Augment.typed_square, BMSZ.Orbit.MYD.Augment.unique_descent, BMSZ.Orbit.MYD.Augment.typed_invalid}
+  \lean{BMSZ.Orbit.MYD.Augment.marked_injective, BMSZ.Orbit.MYD.Augment.signed_injective, BMSZ.Orbit.MYD.Augment.markedMap_injective_iff, BMSZ.Orbit.MYD.Augment.signedMap_injective_iff}
+  \leanok
+  \uses{thm:typed_augment, thm:forget_span}
+  Write $\pi_s$ for the forgetful map of (9.27). There is a unique
+  homomorphism $\overline A_w$ from the signed group of type $s'$
+  to that of type $s$ satisfying
+  \[
+       \pi_s A_w=\overline A_w\pi_{s'}.
+  \]
+  For admissible parameters it prepends $(p,q)$ to the row
+  multiplicities. Otherwise it is zero. Both $A_w$ and $\overline A_w$
+  are injective exactly for admissible parameters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Taking absolute values fixes the new nonnegative pair and commutes
+  with shifting all remaining entries. This gives the identity on
+  generators and hence on integral cycles. The identity also holds
+  when both maps are zero. Surjectivity of $\pi_{s'}$ gives uniqueness.
+  In the admissible case deleting the new first entry recovers each
+  input row function, so distinct basis elements have distinct images.
+  In the other case the zero maps kill the nonzero generator of the
+  empty diagram.
+\end{proof}
+
+\begin{theorem}[Closure of the ordinary lifts and of the recursion]
+  \label{thm:typed_theta}
+  \lean{BMSZ.Orbit.MYD.realize_typed, BMSZ.Orbit.MYD.linearTheta_generator, BMSZ.Orbit.MYD.theta_maps, BMSZ.Orbit.MYD.step_maps}
+  \lean{BMSZ.Orbit.MYD.step_maps_of_lift, BMSZ.Orbit.MYD.chain_maps, BMSZ.Orbit.MYD.thetaMap, BMSZ.Orbit.MYD.stepMap}
+  \lean{BMSZ.Orbit.MYD.Theta.bdWeight, BMSZ.Orbit.MYD.Theta.bdExponent, BMSZ.Orbit.MYD.Theta.bdTerm, BMSZ.Orbit.MYD.Theta.bdTerm_pad}
+  \lean{BMSZ.Orbit.MYD.Theta.bd, BMSZ.Orbit.MYD.Theta.bd_generator, BMSZ.Orbit.MYD.Theta.bd_maps, BMSZ.Orbit.MYD.Theta.split}
+  \lean{BMSZ.Orbit.MYD.Theta.cm, BMSZ.Orbit.MYD.Theta.split_maps, BMSZ.Orbit.MYD.Theta.cm_maps, BMSZ.Orbit.MYD.Theta.bdMap}
+  \lean{BMSZ.Orbit.MYD.Theta.cmMap, BMSZ.Orbit.MYD.Theta.corrected_M}
+  \leanok
+  \uses{thm:linear_operators, thm:forget_span, thm:linear_step, thm:typed_truncation, thm:typed_twist, thm:typed_augment, lem:typed_ordinary, thm:thetaLift_valid}
+  For each ordinary target $s$ and its Howe dual $s'$, the formulas
+  (9.31)--(9.32) and the implemented lift send the integral marked
+  span of type $s'$ into that of type $s$. The same holds for (11.2)
+  with either value of each twist bit, and by composition for any
+  compatible chain. These assertions concern the row conditions.
+
+  Write $(u,v)$ and $(\alpha,\beta)$ for the source signature and
+  first-column signature. Write $A_{a,b}$ for augmentation by the
+  actual pair $(a,b)$, using zero outside the allowed range. For $B,D$
+  and $\delta=2k$ the printed operator on a generator is
+  \[
+    A_{p-u-\beta+k,\,q-v-\alpha+k} T^j\Lambda_{k,k},
+    \qquad
+    j=\begin{cases}
+      (p-q+1)/2 & B,\\
+      (p-q)/2 & D.
+    \end{cases}
+  \]
+  For $C,M$, fixing the exponent before truncation, the operator is
+  \[
+    T^j A_{d/2,d/2}\sum_{i=0}^{\delta}\Lambda_{i,\delta-i},
+    \qquad d=c_1-c_2.
+  \]
+  For $C$ take $j=(u-v)/2$. For $M$ the printed exponent is
+  $(u-v-1)/2$ and the corrected one is $(u-v+1)/2$.
+  The correction composes the result with $T$ for every defect.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In (9.31) padding preserves the two signatures and the marked row
+  function. The diagonal truncation and $T$ preserve the source span,
+  and augmentation changes the type. In (9.32) each truncation
+  preserves the orthogonal span. Sum there, then augment and twist.
+  The two exponents for $M$ differ by one. For the executable step
+  use Lemma~\ref{lem:typed_ordinary} and the termwise validity of
+  the lift and twists. A term of coefficient $m$ contributes $m$
+  times a typed generator. Linearity and induction give the chain
+  assertion, including either sign of $B$ next to $M$.
+\end{proof}
+
+\begin{theorem}[Pointwise specialization on the good descended orbit]
+  \label{thm:typed_theta_good}
+  \lean{BMSZ.Orbit.MYD.Theta.truncate_zero, BMSZ.Orbit.MYD.Theta.split_zero, BMSZ.Orbit.MYD.Theta.split_one, BMSZ.Orbit.MYD.Theta.bd_zero}
+  \lean{BMSZ.Orbit.MYD.Theta.cm_standard, BMSZ.Orbit.MYD.Theta.cm_split, BMSZ.Orbit.MYD.Theta.cmCase, BMSZ.Orbit.MYD.Theta.cm_cases}
+  \lean{BMSZ.Orbit.MYD.Theta.published_M}
+  \lean{BMSZ.Orbit.MYD.Theta.defect, BMSZ.Orbit.MYD.Theta.diagonal, BMSZ.Orbit.MYD.Theta.bd_good, BMSZ.Orbit.MYD.Theta.cm_good_numbers}
+  \lean{BMSZ.Orbit.MYD.Theta.cm_good_case, BMSZ.Orbit.MYD.Theta.cm_good, BMSZ.Orbit.MYD.Theta.published_M_good}
+  \leanok
+  \uses{thm:typed_theta, def:good_orbit, def:thetaLift, lem:orthogonal_diff, lem:BM_correction}
+  Suppose the descent is good in the sense of Section 10.1 and the
+  input lies over the descended orbit itself. On each marked generator
+  the implementation agrees in the integral marked group with (9.31)
+  or (9.32), using the corrected $M$ exponent. The implementation with
+  the printed exponent agrees with the printed formula under the same
+  hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $B,D$ the defect is zero. Truncation by $(0,0)$ is the identity
+  and the two nonnegativity tests give exactly the augmentation test.
+
+  For $C,M$ write $2n$ for the target dimension. By
+  Lemma~\ref{lem:orthogonal_diff} the two computed entries are equal to
+  $a=n-u-\beta=n-v-\alpha$. The source has $c_2+\delta$ rows and
+  $2n-c_1+\delta$ boxes. Adding the two expressions gives
+  \[
+        2a=c_1-c_2-2\delta .
+  \]
+  Goodness gives either $\delta=0$ and $2a=c_1-c_2\geq0$, or
+  $\delta=1$, $c_1=c_2$ and $a=-1$. The first case is standard
+  augmentation. In the second the sum of the two truncations is
+  precisely the pair of one-box filters with their respective marked
+  positivity tests. The order of the terms has no effect in the
+  integral group. Both cases use the original source signature for
+  the character.
+\end{proof}
+
+\begin{theorem}[Correction to (9.31) for ordinary orthogonal targets]
+  \label{thm:typed_theta_correction}
+  \lean{BMSZ.Orbit.MYD.Theta.bdWith, BMSZ.Orbit.MYD.Theta.bdWith_printed, BMSZ.Orbit.MYD.Theta.bdWith_generator, BMSZ.Orbit.MYD.Theta.bdCorrected}
+  \lean{BMSZ.Orbit.MYD.Theta.bdCorrected_maps, BMSZ.Orbit.MYD.Theta.bdCorrected_eq, BMSZ.Orbit.MYD.Theta.bdCorrected_zero, BMSZ.Orbit.MYD.Theta.output}
+  \lean{BMSZ.Orbit.MYD.Theta.output_unmark, BMSZ.Orbit.MYD.Theta.output_typed, BMSZ.Orbit.MYD.Theta.bdWith_output, BMSZ.Orbit.MYD.Theta.bdWith_survives}
+  \lean{BMSZ.Orbit.MYD.Theta.bdWith_signature_iff, BMSZ.Orbit.MYD.Theta.bd_printed_signature, BMSZ.Orbit.MYD.Theta.bdWith_fibre_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.bdCorrected_target, BMSZ.Orbit.MYD.Theta.bd_printed_wrong, BMSZ.Orbit.MYD.Theta.bd_printed_family, BMSZ.Orbit.MYD.Theta.cm_target}
+  \leanok
+  \uses{thm:typed_theta, thm:typed_theta_good, thm:typed_augment}
+  Suppose the source signatures in (9.31) are evaluated before
+  truncation and $\delta=2k$. For $B,D$ replace the printed
+  augmentation by
+  \[
+      A_{p-u-\beta+2k,\,q-v-\alpha+2k}.
+  \]
+  More precisely, replace the additive shift in each coordinate by
+  $b\in\mathbb N$. Every nonzero output has signature $(p,q)$
+  if and only if $b=2k$, with this equivalence valid for each
+  individual surviving generator. The printed shift $b=k$ gives
+  signature $(p-k,q-k)$. The corrected operator is exactly the
+  composite of $\Lambda_{k,k}$ followed by the implemented lift
+  with target $(p,q)$. Good orthogonal descent has $k=0$ and is
+  unaffected.
+
+  For an input of the full descended shape, the corrected operator
+  is zero or gives a marked diagram of the prescribed target shape
+  and signature. For $C,M$ each surviving summand in (9.32) has
+  the prescribed target shape and balanced signature, with either
+  choice of metaplectic exponent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Removing $(k,k)$ at length one lowers each coordinate of the total
+  signature and each coordinate of the first-column signature by $k$.
+  The intervening $T$ preserves both. After increasing all remaining
+  row lengths by one and augmenting, the result has signature
+  $(p+b-2k,q+b-2k)$. Computing the weight with shift $2k$ is thus
+  equivalent to computing it after the cut with shift zero.
+
+  The discrepancy occurs already for the whole family of target
+  column lists $[p+q]$ and source diagrams supported in length one
+  with multiplicities $(k,k)$, where $p,q\geq k>0$. Choose the parity
+  of $p+q$ for $B$ or $D$. The source columns $[2k]$ are the moment
+  descent. Both formulas survive, and the printed output misses the
+  prescribed signature.
+
+  For the shape assertion let $x$ be the target column list. In both
+  formulas a surviving cut removes $\delta$ rows of length one,
+  recovering the tail of $x$. Augmentation restores every column
+  after the first. For $B,D$ the corrected total dimension determines
+  the first column. For $C,M$ the new block has $c_1-c_2$ rows, hence
+  the new first column has height $c_1$. The row conditions force
+  balanced signature and the character preserves it.
+\end{proof}
+
+\begin{theorem}[The marking is unique in the quaternionic types]
+  \label{thm:star_mark}
+  \lean{BMSZ.Orbit.MYD.Typed.star_positive, BMSZ.Orbit.MYD.positive_rows, BMSZ.Orbit.MYD.positivePoint}
+  \lean{BMSZ.Orbit.MYD.positivePoint_eq, BMSZ.Orbit.MYD.forget_positivePoint, BMSZ.Orbit.MYD.markedPoints}
+  \lean{BMSZ.Orbit.MYD.signedPoints, BMSZ.Orbit.MYD.positive_forgetPoint, BMSZ.Orbit.MYD.starPoints}
+  \lean{BMSZ.Orbit.MYD.putMarks, BMSZ.Orbit.MYD.putMarks_basis, BMSZ.Orbit.MYD.forget_putMarks}
+  \lean{BMSZ.Orbit.MYD.putMarks_forget, BMSZ.Orbit.MYD.putMarks_typed, BMSZ.Orbit.MYD.starSpan}
+  \lean{BMSZ.Orbit.MYD.starSpan_apply, BMSZ.Orbit.MYD.starSpan_symm}
+  \leanok
+  \uses{thm:forget_span}
+  In types $C^*,D^*$ the forgetful map is a bijection of the full
+  sets of admissible marked and signed row functions. It induces
+  an integral linear isomorphism on their spans. The inverse $P$
+  assigns the nonnegative mark in each coordinate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every quaternionic row has nonnegative marked coordinates.
+  Thus taking absolute values and then using the nonnegative
+  representatives recovers the input, including zero coordinates.
+  Conversely a nonnegative marking is always allowed. Both
+  constructions respect padding. Extend by linearity and test the
+  compositions on the admissible generators.
+\end{proof}
+
+\begin{theorem}[The disjoint union in (9.30)]
+  \label{thm:marked_fibre_union}
+  \lean{BMSZ.Orbit.MYD.overSigned, BMSZ.Orbit.MYD.markedFibre, BMSZ.Orbit.MYD.overSigned_forget}
+  \lean{BMSZ.Orbit.MYD.overSigned_disjoint, BMSZ.Orbit.MYD.markedFibre_union, BMSZ.Orbit.MYD.forget_mem}
+  \lean{BMSZ.Orbit.MYD.putMarks_mem, BMSZ.Orbit.MYD.markedFibre_span, BMSZ.Orbit.MYD.overSigned_star}
+  \lean{BMSZ.Orbit.MYD.starFibre, BMSZ.Orbit.MYD.normalizeMarked, BMSZ.Orbit.MYD.markedFibre_ordinary}
+  \lean{BMSZ.Orbit.MYD.markedFibre_bv}
+  \leanok
+  \uses{thm:star_mark, lem:typed_ordinary, lem:signed_shape}
+  Write $M_s(x,z)$ for the marked basis elements of type $s$,
+  column list $x$ and ordered signature $z$. Write $S_s(x,z)$
+  for the corresponding signed basis. In all six types,
+  \[
+    M_s(x,z)=\bigsqcup_{u\in S_s(x,z)}
+       \{[E]\mid E\text{ is admissible of type }s,\ [|E|]=u\}.
+  \]
+  The shape is the prescribed complex orbit, with equality of
+  column functions. In the quaternionic types each summand is
+  $\{Pu\}$. In the ordinary types the same set is enumerated by
+  the algorithm that uses exactly the length of $x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equal signed row functions have equal signatures and columns.
+  Distinct signed basis elements have disjoint inverse images.
+  For the exact-width presentation, induct on the columns, retaining
+  the marked pair at the current length and normalizing the tail.
+  Once all columns have been used, every remaining pair is zero.
+\end{proof}
+
+\begin{lemma}[Naive quaternionic lift]
+  \label{lem:star_naive}
+  \lean{BMSZ.Orbit.MYD.naive_congr, BMSZ.Orbit.MYD.signedNaive, BMSZ.Orbit.MYD.signedNaive_basis}
+  \lean{BMSZ.Orbit.MYD.starLift, BMSZ.Orbit.MYD.starLift_forget, BMSZ.Orbit.MYD.starLift_generator}
+  \lean{BMSZ.Orbit.MYD.starLift_span, BMSZ.Orbit.MYD.starWeight, BMSZ.Orbit.MYD.starWeight_eq}
+  \lean{BMSZ.Orbit.MYD.starLift_augment, BMSZ.Orbit.MYD.star_delta, BMSZ.Orbit.MYD.starLift_target}
+  \lean{BMSZ.Orbit.MYD.starLift_D}
+  \leanok
+  \uses{thm:star_mark, thm:typed_augment, def:good_orbit}
+  For a signed diagram $Y$ put
+  $B(Y)=\operatorname{sig}(Y)+\operatorname{fc}(Y)^{\mathrm{op}}$,
+  where $\mathrm{op}$ exchanges the two components of the
+  first-column signature. At target signature $z$, the naive lift
+  forgets the marks, prepends $z-B(Y)$ when that pair is admissible
+  and applies $P$. It gives zero for an inadmissible pair. On a
+  typed quaternionic source this equals marked augmentation by
+  the same pair. In the good range $\delta=0$. For a $D^*$ target
+  the two new multiplicities are $(c_1-c_2)/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signed formula depends only on the row function. Compare
+  augmentation in doubled coordinates to the test for the existence
+  of $a$ with $B(Y)+a=z$. The surviving term has the prescribed
+  shape because its tail is the naive descent and its signature
+  fixes the size. For $D^*$ both coordinates of $B(Y)$ agree.
+  Their sum is the size of $Y$ plus its number of rows.
+\end{proof}
+
+\begin{lemma}[Signature audit for all three lines of (9.31)]
+  \label{lem:star_weight_audit}
+  \lean{BMSZ.Orbit.MYD.Theta.base_cut, BMSZ.Orbit.MYD.Theta.bdWeight_cut, BMSZ.Orbit.MYD.Theta.bdWeight_balance}
+  \lean{BMSZ.Orbit.MYD.Theta.bdWeight_target, BMSZ.Orbit.MYD.Theta.bdWeight_printed, BMSZ.Orbit.MYD.Theta.cut_shape}
+  \lean{BMSZ.Orbit.MYD.Theta.augment_shape, BMSZ.Orbit.MYD.Theta.cut_situation}
+  \leanok
+  \uses{thm:typed_truncation, thm:typed_augment, lem:signed_shape}
+  Suppose $\delta=2k$. Use the source signature $(u,v)$ and
+  first-column signature $(\alpha,\beta)$ before truncation,
+  as on page 66. Replace the common additive shift in (9.31) by $b$.
+  The proposed first pair is
+  \[
+     (p-u-\beta+b,\ q-v-\alpha+b).
+  \]
+  Each surviving term has signature $(p+b-2k,q+b-2k)$.
+  Thus the target signature forces $b=\delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The cut $\Lambda_{k,k}$ removes $(k,k)$ from the total signature
+  and $(k,k)$ from the first-column signature. Consequently the
+  vector $B$ drops by $(2k,2k)$. Equivalently, compute the weight
+  after the cut with shift zero. The cut removes precisely the
+  excess in the first column of the descended shape. The prescribed
+  total size then determines the first column of the lifted shape.
+\end{proof}
+
+\begin{theorem}[Quaternionic theta lifts for every defect]
+  \label{thm:star_theta}
+  \lean{BMSZ.Orbit.MYD.Theta.markedFibre_signature, BMSZ.Orbit.MYD.Theta.cStarTerm, BMSZ.Orbit.MYD.Theta.cStarTerm_pad}
+  \lean{BMSZ.Orbit.MYD.Theta.cStarWith, BMSZ.Orbit.MYD.Theta.cStarWith_generator, BMSZ.Orbit.MYD.Theta.cStar}
+  \lean{BMSZ.Orbit.MYD.Theta.cStar_cut, BMSZ.Orbit.MYD.Theta.cStar_zero, BMSZ.Orbit.MYD.Theta.cStar_maps}
+  \lean{BMSZ.Orbit.MYD.Theta.cStar_target, BMSZ.Orbit.MYD.Theta.cStarWith_target_iff, BMSZ.Orbit.MYD.Theta.dIndex}
+  \lean{BMSZ.Orbit.MYD.Theta.dIndex_ok, BMSZ.Orbit.MYD.Theta.dStarTerm, BMSZ.Orbit.MYD.Theta.dStar}
+  \lean{BMSZ.Orbit.MYD.Theta.dStar_maps, BMSZ.Orbit.MYD.Theta.dStar_zero, BMSZ.Orbit.MYD.Theta.dStarTerm_target}
+  \lean{BMSZ.Orbit.MYD.Theta.dStar_target, BMSZ.Orbit.MYD.Theta.star_even, BMSZ.Orbit.MYD.Theta.star_odd_empty}
+  \lean{BMSZ.Orbit.MYD.Theta.starTheta, BMSZ.Orbit.MYD.Theta.starTheta_coeff, BMSZ.Orbit.MYD.Theta.starTheta_target}
+  \lean{BMSZ.Orbit.MYD.Theta.starTheta_maps, BMSZ.Orbit.MYD.Theta.starTheta_good}
+  \leanok
+  \uses{thm:marked_fibre_union, lem:star_weight_audit, lem:star_naive, lem:signed_descent}
+  Let $x$ be the target column list, $z$ its prescribed classical
+  signature and $w$ the source signature. Use the descent $x'$ of
+  Lemma 4.4 and write $\delta=|w|-\sum_{i\geq2}c_i(x)\geq0$.
+  For $\delta=2k$ these formulas define homomorphisms
+  $\mathbb{Z}[M_{s'}(x',w)]\to\mathbb{Z}[M_s(x,z)]$.
+  \[
+  \begin{aligned}
+    C^* &\quad L_z\,\Lambda_{k,k},\\
+    D^* &\quad A_{n_0,n_0}\sum_{j=0}^{k}
+                       \Lambda_{2j,\,2k-2j},
+      \qquad n_0=(c_1(x)-c_2(x))/2 .
+  \end{aligned}
+  \]
+  Here $L_z$ is the naive operator of Lemma~\ref{lem:star_naive}
+  and $A$ denotes augmentation. This gives the repaired (9.31)
+  and the last line of (9.32). If the source fibre is nonempty
+  and $\delta$ is odd, the target fibre is empty and the map is zero.
+  In good descent both operators reduce to $L_z$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each cut removes all excess rows and leaves a typed naive source.
+  Apply Lemma~\ref{lem:star_naive} to every surviving summand.
+  In particular the $D^*$ augmentation is independent of the
+  chosen even split. The source first column and the target
+  second column both have even height whenever both fibres are
+  nonempty. Their difference is $\delta$. The empty-target
+  convention avoids evaluating a half-integral truncation.
+\end{proof}
+
+\begin{theorem}[The descent relation of (4.20) on diagrams]
+  \label{thm:star_theta_coeff}
+  \lean{BMSZ.Orbit.SYD.Descends, BMSZ.Orbit.SYD.CutTail, BMSZ.Orbit.SYD.CutTail.sign}
+  \lean{BMSZ.Orbit.SYD.CutTail.unique, BMSZ.Orbit.SYD.CutTail.descends, BMSZ.Orbit.SYD.Descends.cut}
+  \lean{BMSZ.Orbit.SYD.Descends.split, BMSZ.Orbit.SYD.Descends.cStar, BMSZ.Orbit.SYD.Descends.dStar}
+  \lean{BMSZ.Orbit.MYD.Theta.starNaive_coeff, BMSZ.Orbit.MYD.Theta.starCut_coeff, BMSZ.Orbit.MYD.Theta.cStar_coeff}
+  \lean{BMSZ.Orbit.MYD.Theta.dStarTerm_cut, BMSZ.Orbit.MYD.Theta.dStarTerm_coeff, BMSZ.Orbit.MYD.Theta.dStar_coeff}
+  \leanok
+  \uses{thm:star_theta, lem:signed_descent, thm:typed_truncation}
+  For every source and target diagram in the preceding theorem,
+  the coefficient at $F$ in the lift of $E$ is one if the signed
+  diagram $|F|$ descends to $|E|$ at the source signature, and
+  zero otherwise. This is the incidence calculation in (4.20).
+  The geometric coinvariants of (4.18) are a separate input.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $Y$ for the tail of $|F|$. By Lemma 9.2 the descent equals
+  $|E|$ exactly when one can remove
+  $a=\operatorname{sig}(|E|)-\operatorname{sig}(Y)$ from the
+  length-one group of $|E|$ to obtain $Y$. This determines the cut.
+  Its entries sum to $2k$. A $D^*$ source forces $a=(k,k)$,
+  while a $C^*$ source forces both entries even. Thus exactly one
+  allowed cut contributes in the incidence case. The target
+  signature determines the missing first pair.
+\end{proof}
+
+\begin{corollary}[Failures of the printed shift in (9.31)]
+  \label{cor:star_theta_erratum}
+  \lean{BMSZ.Orbit.MYD.generator_ne_zero, BMSZ.Orbit.MYD.markedFibre_of_coeff, BMSZ.Orbit.MYD.generator_span_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.cStarWith_span_iff, BMSZ.Orbit.MYD.Theta.bdWeight_printed_size, BMSZ.Orbit.MYD.Theta.bdWeight_printed_regular}
+  \lean{BMSZ.Orbit.MYD.Theta.cStar_printed_failure, BMSZ.Orbit.MYD.Theta.cStar_regular_failure}
+  \leanok
+  \uses{lem:star_weight_audit, thm:star_theta_coeff}
+  For $C^*$, on every nonzero term, membership in the prescribed
+  free group is equivalent to using shift $2k$. The printed shift
+  $k$ can give a nonzero term outside that group. In regular
+  positive defect it kills every term, even when the set of signed
+  descents is nonempty.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Distinct marked generators are linearly independent. Set $k=2r$
+  with $r>0$ and use the single column $[2k]$ with signature $(k,k)$
+  on both sides. The source is supported at length one. After the
+  cut, the printed weight produces the empty diagram with coefficient
+  one. The full shift restores the target.
+
+  In general the proposed first pair with the printed shift has
+  sum $c_1-c_2-2k$. For positive regular defect Definition 8.6 gives
+  $c_1=c_2$. To see a lost incidence for every $k>0$, take target
+  columns $[2k,2k]$, source columns $[4k]$ and common signature
+  $(2k,2k)$. The source has pair $(2k,2k)$ at length one.
+  The target has pair $(k,k)$ at length two and no other rows.
+  Lemma 9.2 gives the required descent. Its coefficient is one
+  after the correction.
+\end{proof}
+
+\begin{theorem}[The quaternionic recursion in (11.2)]
+  \label{thm:star_mark_program}
+  \lean{BMSZ.Orbit.MYD.starLift_tail, Quaternionic.rowsC_typed, Quaternionic.CStar.diagram_typed}
+  \lean{Quaternionic.DStar.diagram_typed, Quaternionic.liftC_linear, Quaternionic.liftD_linear}
+  \lean{Quaternionic.linearC, Quaternionic.linearD, Quaternionic.linearC_eq}
+  \lean{Quaternionic.linearD_eq, Quaternionic.markedC, Quaternionic.markedD}
+  \lean{Quaternionic.markedC_eq, Quaternionic.markedD_eq, Quaternionic.Corresponds.marked_bijOn}
+  \lean{Quaternionic.fixed_markedC, Quaternionic.fixed_markedD, BMSZ.Orbit.MYD.Theta.starTheta_diagram}
+  \lean{Quaternionic.linearC_paper, Quaternionic.linearD_paper}
+  \leanok
+  \uses{thm:star_theta, thm:qfull, cor:qreal}
+  Starting with the empty basis element, the integral operators
+  along the quaternionic painting chain give the generator of the
+  original recursive row list. On the full extended input of fixed
+  signature the marked output is bijective onto $M_s(x,z)$ for
+  the Barbasch--Vogan columns $x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The explicit rows are typed. A diagram is recovered from its
+  tail and signature by the naive lift. At each descent this is
+  the defect-zero paper operator. Induct over successive pairs
+  of descents and retain the terminal equal pair in type $D^*$.
+  The result is $P$ applied to the signed generator. Compose
+  Corollary~\ref{cor:qreal} with the inverse marking bijection.
+\end{proof}
+
+\begin{corollary}[One marked codomain for all six label maps]
+  \label{cor:star_mark_labels}
+  \lean{BMSZ.Construction.starMarkedEquiv, BMSZ.Construction.starMarkedEquiv_forget, BMSZ.Construction.markedLabelCycle}
+  \lean{BMSZ.Construction.markedLabelCycle_ordinary, BMSZ.Construction.markedLabelCycle_star, BMSZ.Construction.markedLabelCycle_C}
+  \lean{BMSZ.Construction.markedLabelCycle_D, BMSZ.Construction.markedLabelCycle_mem, BMSZ.Construction.markedLabelCycle_eq_iff}
+  \lean{BMSZ.Construction.allMarkedLabelCycles_injective_iff, BMSZ.Construction.markedLabelCycle_range_star, BMSZ.Construction.markedLabelCycle_range_iff}
+  \leanok
+  \uses{thm:star_mark_program, thm:marked_fibre_union, thm:ac_uniform_labels, cor:ac_uniform_image}
+  Every good-parity label cycle belongs to the integral span of
+  (9.30), with the original ordinary markings and the unique star
+  markings. In this common codomain the injectivity criterion on
+  the disjoint union of signatures is unchanged. Equality of the
+  image with the single marked diagrams in every real form holds
+  precisely in the quaternionic or quasi-distinguished cases.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For ordinary labels use the support theorem and expand the cycle
+  on its support. For star labels the recursion realizes the marked
+  equivalence. Forgetting recovers the original signed cycle, so
+  equality of any two outputs at the given type is unchanged.
+  Apply Theorem~\ref{thm:ac_uniform_labels} and use the exact-width
+  identification of Theorem~\ref{thm:marked_fibre_union}.
+\end{proof}
+
+\begin{lemma}[Surviving markings under a prescribed cut]
+  \label{lem:theta_cut_marks}
+  \lean{BMSZ.Orbit.MYD.Theta.negMark, BMSZ.Orbit.MYD.Theta.CutMarks, BMSZ.Orbit.MYD.Theta.mark_tail_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.marked_T_iff, BMSZ.Orbit.MYD.Theta.marked_point_congr, BMSZ.Orbit.MYD.Theta.cut_marked_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.unmark_tail, BMSZ.Orbit.MYD.Theta.cut_tail_iff, BMSZ.Orbit.MYD.Theta.split_size}
+  \leanok
+  \uses{thm:typed_truncation, lem:signed_descent}
+  Write $E_1$ for the first pair of a marked row function $E$,
+  $\partial E$ for its tail, and $N(E)=\min(E_1,0)$ coordinatewise.
+  For a nonnegative pair $a$, truncation by $a$ sends $[E]$ to
+  $[G]$ precisely when the corresponding signed truncation succeeds
+  with result $|G|$ and
+  \[
+    N(E)=N(G),\qquad \partial E=\partial G.
+  \]
+  All equalities here are equalities of row functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A negative entry cannot lose a positive number of rows. Its
+  negative part therefore survives unchanged. On a nonnegative
+  entry the signed truncation already determines the remaining
+  coordinate. Check the two entries independently and retain
+  the remaining marks.
+\end{proof}
+
+\begin{theorem}[Ordinary coefficients of (9.31) and (9.32)]
+  \label{thm:theta_ordinary_coeff}
+  \lean{BMSZ.Orbit.MYD.Theta.BDMarks, BMSZ.Orbit.MYD.Theta.bd_marks_iff, BMSZ.Orbit.MYD.Theta.bd_match_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.bd_cut_weight, BMSZ.Orbit.MYD.Theta.bd_coeff_cut, BMSZ.Orbit.MYD.Theta.bd_coeff}
+  \lean{BMSZ.Orbit.MYD.Theta.CMMarks, BMSZ.Orbit.MYD.Theta.cm_target_head, BMSZ.Orbit.MYD.Theta.cm_term_coeff}
+  \lean{BMSZ.Orbit.MYD.Theta.cm_coeff}
+  \leanok
+  \uses{lem:theta_cut_marks, lem:star_weight_audit, thm:typed_theta_correction, thm:star_theta_coeff}
+  Fix a target shape $x$, a source signature $w$ and a target
+  signature $z$. Let $E$ be a marked source diagram of the
+  moment descent and $F$ a target diagram. Put
+  $\delta=|w|-\sum_{i\geq2}c_i(x)\geq0$. In $B,D$ use the corrected
+  shift from Lemma~\ref{lem:star_weight_audit}. Each coefficient
+  $[F]\vartheta[E]$ is zero or one. It is one precisely when
+  $|F|$ descends to $|E|$ by Lemma 9.2 and the following marks agree.
+
+  For $B,D$ require $F_1$ nonnegative and take $G=T^j(\partial F)$,
+  using the exponent of (9.31) at $z$. For $C,M$ take
+  $G=\partial(T^jF)$, using the exponent of (9.32) at $w$.
+  In either case require $N(E)=N(G)$ and $\partial E=\partial G$.
+  For $B,D$ the first equality holds automatically. The $C,M$
+  calculation works for any fixed exponent, including both
+  metaplectic conventions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The signed descent relation in (4.20) forces
+  $a=w-\operatorname{sig}(|\partial F|)$, of size $\delta$.
+  In $B,D$ both coordinates equal $\delta/2$. The corrected
+  augmentation is then the absolute first pair of $F$, and the
+  actual output has nonnegative marks there. In $C,M$ the shape
+  already forces the equal nonnegative first pair. Inverting $T^j$
+  at the appropriate stage reduces both cases to
+  Lemma~\ref{lem:theta_cut_marks}. Only the forced split can
+  contribute to a $C,M$ coefficient. This proof tests marked
+  diagrams and uses no assertion about the coinvariants of (4.18).
+\end{proof}
+
+\begin{theorem}[An executable partial inverse]
+  \label{thm:theta_partial_inverse}
+  \lean{BMSZ.Orbit.MYD.Theta.restore, BMSZ.Orbit.MYD.Theta.Restorable, BMSZ.Orbit.MYD.Theta.restore_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.restore_unmark, BMSZ.Orbit.MYD.Theta.restore_typed, BMSZ.Orbit.MYD.Theta.restore_point}
+  \lean{BMSZ.Orbit.MYD.Theta.restore_sig, BMSZ.Orbit.MYD.Theta.restore_shape, BMSZ.Orbit.MYD.Theta.restore_source}
+  \lean{BMSZ.Orbit.MYD.Theta.restore_signed_iff, BMSZ.Orbit.MYD.Theta.Compatible, BMSZ.Orbit.MYD.Theta.inverseTail}
+  \lean{BMSZ.Orbit.MYD.Theta.inverseTail_signed, BMSZ.Orbit.MYD.Theta.inverseTail_typed, BMSZ.Orbit.MYD.Theta.HeadOK}
+  \lean{BMSZ.Orbit.MYD.Theta.compatible_iff, BMSZ.Orbit.MYD.Theta.inverse?, BMSZ.Orbit.MYD.Theta.inverse_source}
+  \lean{BMSZ.Orbit.MYD.Theta.inverse_iff, BMSZ.Orbit.MYD.Theta.inverse_unique}
+  \leanok
+  \uses{thm:theta_ordinary_coeff, thm:marked_fibre_union}
+  At fixed $w$ a marked target $F$ has at most one marked preimage.
+  Compute $G$ as above and test $F_1\geq0$ for $B,D$. Require
+  $\operatorname{sig}(|G|)\leq w$ and put
+  $a=w-\operatorname{sig}(|G|)$. For each coordinate with negative
+  entry in $G_1$, require the corresponding entry of $a$ to vanish.
+  If all tests succeed the preimage has first pair $G_1+a$ and
+  tail $\partial G$. Otherwise there is no preimage.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coordinate test inverts truncation even in the presence of
+  zero coordinates. The signed result adds precisely $a$ at
+  length one. This restores the signature $w$ and adds $\delta$
+  boxes in the first column of the naive descent, as in Lemma 4.4.
+  The source row condition holds because $a$ is the difference
+  of two admissible ordered signatures in the same type.
+\end{proof}
+
+\begin{theorem}[Partial pullback on integral cycles]
+  \label{thm:theta_partial_pullback}
+  \lean{BMSZ.Orbit.MYD.Theta.readCoeff, BMSZ.Orbit.MYD.Theta.readCoeff_generator, BMSZ.Orbit.MYD.Theta.readCoeff_linear}
+  \lean{BMSZ.Orbit.MYD.Theta.bd_pullback, BMSZ.Orbit.MYD.Theta.cm_pullback, BMSZ.Orbit.MYD.Theta.readCoeff_range}
+  \lean{BMSZ.Orbit.MYD.Theta.Pullback, BMSZ.Orbit.MYD.Theta.bd_matrix, BMSZ.Orbit.MYD.Theta.cm_matrix}
+  \lean{BMSZ.Orbit.MYD.Theta.ordinary_matrix, BMSZ.Orbit.MYD.Theta.Pullback.generator_coeff, BMSZ.Orbit.MYD.Theta.Pullback.inverse_exists}
+  \leanok
+  \uses{thm:theta_partial_inverse, thm:typed_theta_correction}
+  Let $I_w(F)$ denote the partial inverse. For every integral
+  source cycle $v$ in the given fibre, the target coefficient is
+  \[
+    (\vartheta v)(F)=
+    \begin{cases}
+      v(I_w(F)) & \text{if the inverse succeeds},\\
+      0 & \text{otherwise}.
+    \end{cases}
+  \]
+  Thus a row of the matrix either vanishes or contains a unique
+  entry equal to one and all other entries zero. The lift maps
+  into the target span at arbitrary defect.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:theta_ordinary_coeff} to a generator
+  and extend by integral linearity. A successful inverse lies in
+  the source fibre, so the corresponding generator attains one.
+  The target assertion follows termwise from the shape computation
+  in Theorem~\ref{thm:typed_theta_correction}.
+\end{proof}
+
+\begin{theorem}[Support size for every defect]
+  \label{thm:theta_cut_interval}
+  \lean{BMSZ.Orbit.MYD.Theta.cutRange, BMSZ.Orbit.MYD.Theta.cutRange_iff, BMSZ.Orbit.MYD.Theta.cutRange_card}
+  \lean{BMSZ.Orbit.MYD.Theta.cutRange_nonempty, BMSZ.Orbit.MYD.Theta.cmImage, BMSZ.Orbit.MYD.Theta.cmImage_unmark}
+  \lean{BMSZ.Orbit.MYD.Theta.cmImage_cut, BMSZ.Orbit.MYD.Theta.cmImage_signed_inj, BMSZ.Orbit.MYD.Theta.cmImage_marked_inj}
+  \lean{BMSZ.Orbit.MYD.Theta.cm_sum, BMSZ.Orbit.MYD.Theta.cmImage_coeff, BMSZ.Orbit.MYD.Theta.cm_support}
+  \lean{BMSZ.Orbit.MYD.Theta.cm_support_inj, BMSZ.Orbit.MYD.Theta.cm_support_size, BMSZ.Orbit.MYD.Theta.cm_ne_zero}
+  \lean{BMSZ.Orbit.MYD.Theta.cm_full_size, BMSZ.Orbit.MYD.Theta.bd_ne_zero}
+  \leanok
+  \uses{thm:theta_ordinary_coeff}
+  For a $C,M$ target let $(u,v)$ be the coordinatewise positive
+  part of $E_1$. The surviving splits $(i,\delta-i)$ are precisely
+  \[
+     \max(0,\delta-v)\leq i\leq\min(\delta,u).
+  \]
+  Their marked outputs have coefficient one and pairwise distinct
+  underlying signed diagrams. The support size is
+  \[
+     \max\bigl(0,1+\min(\delta,u)-\max(0,\delta-v)\bigr).
+  \]
+  It is positive exactly for $\delta\leq u+v$, and equals
+  $\delta+1$ exactly for $\delta\leq\min(u,v)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The containment inequalities give the interval. The common
+  diagonal augmentation is legal by the parity of $c_1-c_2$.
+  After dropping that pair, the difference in the signed
+  signatures recovers $(i,\delta-i)$. Distinct indices therefore
+  remain distinct upon forgetting the marks. Count the integers
+  in the interval.
+\end{proof}
+
+\begin{corollary}[The kernel is spanned by the killed diagrams]
+  \label{cor:theta_partial_kernel}
+  \lean{BMSZ.Orbit.MYD.Theta.sourceFibre, BMSZ.Orbit.MYD.Theta.Pullback.read_at, BMSZ.Orbit.MYD.Theta.Pullback.disjoint}
+  \lean{BMSZ.Orbit.MYD.Theta.Pullback.zero_iff, BMSZ.Orbit.MYD.Theta.Pullback.injOn_iff, BMSZ.Orbit.MYD.Theta.bd_injOn_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.no_positive_head, BMSZ.Orbit.MYD.Theta.cm_injOn_iff, BMSZ.Orbit.MYD.Theta.bd_truncation}
+  \lean{BMSZ.Orbit.MYD.Theta.bd_survival}
+  \leanok
+  \uses{thm:theta_partial_pullback, thm:theta_cut_interval}
+  At a fixed source signature, distinct marked generators have
+  disjoint marked output supports. A virtual cycle vanishes under
+  the lift exactly when each generator in its support vanishes.
+  In $C,M$ the lift is injective on its source fibre span precisely
+  in defect zero or for an empty source fibre. In $B,D$ the cut
+  never fails on the prescribed source shape.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The partial inverse reads each surviving coefficient separately.
+  In positive defect a nonempty orthogonal source admits a marking
+  with no positive entries at length one. This generator is killed
+  by every split in (9.32). For an orthogonal target the balanced
+  source has $c_2(x)+\delta-c_3(x)$ rows of length one and each
+  coordinate is at least $\delta/2$.
+\end{proof}
+
+\begin{lemma}[Sharp first-column bound]
+  \label{lem:theta_fc_bound}
+  \lean{BMSZ.Orbit.SYD.headBound, BMSZ.Orbit.SYD.fcBound, BMSZ.Orbit.SYD.headBound_spec}
+  \lean{BMSZ.Orbit.SYD.fcBound_spec, BMSZ.Orbit.SYD.fcBound_addFirst}
+  \lean{BMSZ.Orbit.SYD.fcBound_area}
+  \leanok
+  \uses{lem:signed_shape, lem:signature_range}
+  Given an ordinary signed diagram of shape $y$, either
+  first-column signature coordinate is bounded above by $b(y)$.
+  For each free row length add the whole row multiplicity to
+  $b(y)$, and for each balanced length add half the multiplicity.
+  Both extrema are attained, possibly on different diagrams.
+  Write $H(y)=c_2(y)+c_4(y)+\cdots$. For a symplectic source,
+  \[
+     |y|/2+b(y)=c_1(y)+H(y).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a free length put every row in the desired sign, allowing
+  for the sign exchange when passing to the tail. At a balanced
+  length the two multiplicities coincide. For the last identity,
+  remove two successive columns and use their equal parity.
+\end{proof}
+
+\begin{theorem}[Closed injectivity tests for one ordinary lift]
+  \label{thm:theta_one_step_iff}
+  \lean{BMSZ.Orbit.MYD.Theta.bd_injOn_threshold, BMSZ.Orbit.MYD.Theta.halfArea_addFirst}
+  \lean{BMSZ.Orbit.MYD.Theta.cm_source_nonempty, BMSZ.Orbit.MYD.Theta.cm_injOn_threshold, BMSZ.Orbit.MYD.Theta.ordinary_injOn_criterion}
+  \leanok
+  \uses{cor:theta_partial_kernel, lem:theta_fc_bound, lem:signature_range}
+  Fix the two classical signatures $w,z$ and target partition $x$,
+  with $|z|=|x|$ and $|w|\geq|\partial x|$. The ordinary lift
+  on the integral span over the moment descent is injective
+  precisely under the following conditions.
+  \[
+  \begin{array}{ll}
+    B,D & \min(z_1,z_2)\geq c_2(x)+H(\partial x),\\
+    C,M & |w|=|\partial x|\ \text{or}\ \min(w_1,w_2)<H(\partial x).
+  \end{array}
+  \]
+  These conditions concern a single map between two fixed real
+  forms. Injectivity of the entire label recursion is a separate
+  question.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In $B,D$ put $\delta=2k$. The balanced source has signature
+  coordinates $|\partial x|/2+k$. Adding $2k$ length-one rows
+  to the naive source raises $b$ by $k$. Both first-column
+  extrema occur at the required signature because it is balanced.
+  The corrected augmentation subtracts the source signature and
+  the opposite first-column coordinate, then adds $2k$.
+  Nonnegativity for every source generator is therefore equivalent
+  to the first inequality by Lemma~\ref{lem:theta_fc_bound}.
+  In $C,M$, adding rows of length one preserves $H$. The second
+  alternative is precisely emptiness of the source fibre by
+  Lemma~\ref{lem:signature_range}. Apply
+  Corollary~\ref{cor:theta_partial_kernel}.
+\end{proof}
+
+\section{The two formulas on integral cycles}
+
+\begin{theorem}[All inputs of Lemma 11.5]
+  \label{thm:integral_branches}
+  \lean{PBP.twiceCycle, DualPart.lemma_11_5_a_integral, DualPart.lemma_11_5_b_integral}
+  \leanok
+  \uses{lem:actual_two_steps, thm:integral_cycle, thm:bd_column_cycle, thm:algorithm_double_B, thm:algorithm_double_D}
+  For every good-parity extended input of type $B$ or nonempty $D$
+  write $L_2$ for the cycle after two descents, with the descended
+  primitive selection. If $r_2>r_3$, (11.11) holds as an equality of
+  integral cycles. If $r_2=r_3$, then $L_\tau=L_{\tau,+}+L_{\tau,-}$
+  with the summands of (11.13) and (11.14). Both formulas use the
+  exponent $(p_t-q_t)/2$ and include the cases of zero intermediate
+  depth.
+\end{theorem}
+\begin{proof}
+  \leanok
+  When the algorithm takes two steps, pass from the list identity or
+  permutation of Lemma~\ref{lem:actual_two_steps} to the free abelian
+  group. The two successive choices on the right become the original
+  choices with the first decision removed. In a strict step the
+  intervening bit is the pre-twist.
+
+  In a strict step with empty intermediate painting, the partition is
+  $(x,1)$ of type $D$. The intermediate BV columns are empty and
+  $n_0=0$. Here $(p_t,q_t)=(p_\tau,q_\tau)$, and (11.11) gives the
+  signed first pair of Lemma 11.1 followed by a zero pair.
+  In a tie at zero the input is of type $B$ with at most one row.
+  Its descent is the empty $M$ painting and the next label is $B^+$.
+  The inner cycle consists of $((1,0))$. Now $(p_t,q_t)=(p_\tau,q_\tau+1)$,
+  so the minus branch vanishes and the plus branch gives the same
+  signed first pair followed by two zero pairs. Trailing zero pairs
+  represent the same marked row function in each case.
+\end{proof}
+
+\begin{theorem}[Lemma 11.6 and Proposition 11.7 on integral supports]
+  \label{thm:integral_marks}
+  \lean{ACResult.family_first, DualPart.lemma_11_6_a, DualPart.lemma_11_6_b, DualPart.lemma_11_6_c}
+  \lean{DualPart.branch_disjoint, DualPart.prop_11_7_integral}
+  \leanok
+  \uses{thm:integral_branches, thm:integral_cycle}
+  Write $e=(-1)^{\varepsilon_\tau}$. Every marked point with nonzero
+  coefficient in the indicated cycle has the following first pair
+  \[
+    \begin{array}{c|c|c}
+      \text{cycle}& E(1)&\text{necessary bound}\\ \hline
+      L_\tau\ (r_2>r_3)&(p_t,e q_t)&p_t,q_t\ge0\\
+      L_{\tau,+}\ (r_2=r_3)&(p_t,e(q_t-1))&q_t\ge1\\
+      L_{\tau,-}\ (r_2=r_3)&(p_t-1,e q_t)&p_t\ge1 .
+    \end{array}
+  \]
+  The last two supports are disjoint and each coefficient on either
+  support is one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a surviving augmentation both coordinates before twisting are
+  nonnegative. A nonzero coefficient of the sum must have a contributing
+  term. Each such term has the displayed first pair by the final twist.
+  The last two rows have different first coordinates. Consequently the
+  coefficient of each summand on its support equals the corresponding
+  coefficient of the full cycle. Apply Theorem~\ref{thm:integral_cycle}.
+\end{proof}
+
+\begin{lemma}[Rows of length three modulo four in type B]
+  \label{lem:twist_rows}
+  \lean{DualPart.NoThirdRows, DualPart.noThirdRows_iff, DualPart.bv_third_row_iff, DualPart.bv_third_row_iff_block}
+  \lean{DualPart.noThirdRows_bv_iff_rows, DualPart.noThirdRows_bv_iff, DualPart.not_noThirdRows_bv_iff}
+  \leanok
+  \uses{def:bv_columns, thm:bv_diagram}
+  Let $r_i$ be the rows of a good-parity dual input of type $B$,
+  and let $c_i$ be the columns of its Barbasch--Vogan dual.
+  Extend both sequences by zeros. For each $j\ge0$,
+  \[
+    c_{4j+3}-c_{4j+4}=0
+    \quad\Longleftrightarrow\quad
+    r_{4j+2}=r_{4j+3}=r_{4j+4}=r_{4j+5}.
+  \]
+  Thus the dual has no row of length congruent to $3$ modulo $4$
+  exactly when deleting the first input row leaves a concatenation
+  of blocks $(y,y,y,y)$. Equivalently, the obstruction occurs
+  precisely when $r_{4j+2}>r_{4j+5}$ for some $j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After the initial column $r_1+1$, the rule pairs consecutive
+  rows. Write $(a,b,c,d)$ for the indicated block. The right
+  column of the first pair is $b$ if $a=b$ and $b+1$ otherwise.
+  The left column of the next pair is $c$ if $c=d$ and $c-1$
+  otherwise. Since $b\ge c$, equality requires both pairs to be
+  constant with $b=c$. The rule also holds for a partial block,
+  since a last unpaired positive even row $x$ gives $(x-1,1)$.
+  No nonempty partial block can pass the test. Removing four
+  rows skips four columns, so induction gives the block condition.
+  The empty input and a single row both leave the empty block list.
+\end{proof}
+
+\begin{lemma}[The extra character on the final diagram]
+  \label{lem:twist_effect}
+  \lean{ILS.extraRow, ILS.extra, ILS.extra_augment, ILS.extra_twist, ILS.markedRows_extra}
+  \lean{ILS.extraPoint, ILS.extra_marked, ILS.extra_involutive, ILS.extra_forget}
+  \lean{ACResult.extra, ACResult.realize_extra, ACResult.extra_fixed_iff}
+  \lean{DualPart.IsDiagram.extra_iff, DualPart.extra_cycle_iff, DualPart.extra_disjoint}
+  \leanok
+  \uses{lem:twist_rows, thm:integral_cycle, thm:fixed_form}
+  Adding one to the exponent of $T$ just before an outer augmentation
+  negates both marks at each final row length congruent to $3$ modulo
+  $4$. Call this involution $U$. It preserves the signed diagram after
+  forgetting marks. For a computed cycle $L$ on an ordinary good-parity
+  input, $U L=L$ precisely when the BV diagram has no such row.
+  Otherwise the two marked supports are disjoint.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The additional factor $T$ changes both coordinates at lengths
+  congruent to $2$ modulo $4$. Augmentation increases each length by
+  one. The outer sign twist commutes with this simultaneous negation.
+  The resulting operation acts on marked row functions and is independent
+  of zero padding.
+
+  The signed diagram determines a point of the support uniquely.
+  If $E$ and $U E$ are both in that support they therefore agree.
+  This requires both coordinates to vanish at every affected length,
+  which is equivalent to the corresponding adjacent column differences
+  being zero. The shape is constant across the nonempty support.
+\end{proof}
+
+\begin{theorem}[Exact validity range of the printed type B exponent]
+  \label{thm:printed_twist}
+  \lean{ACResult.atExponent, ACResult.atExponent_succ, DualPart.printedTwist}
+  \lean{DualPart.printedTwist_eq, DualPart.printedTwist_forget}
+  \lean{DualPart.printedTwist_iff, DualPart.printedTwist_iff_rows, DualPart.printedTwist_disjoint, DualPart.printedTwist_strict}
+  \leanok
+  \uses{thm:integral_branches, lem:twist_effect, lem:twist_rows}
+  In type $B$, keep the inner cycle of the corrected one-step
+  algorithm. In the right side of (11.11) or (11.12)--(11.14)
+  insert the printed exponent $(p_t-q_t)/2+1$ of (11.10).
+  For any extended parameter, the result equals its computed
+  integral cycle if and only if
+  \[
+       r_{4j+2}=r_{4j+5}\qquad\text{for every }j\ge0.
+  \]
+  Equivalently, after deleting the first row, the positive row
+  multiplicities are all divisible by four. In particular the printed
+  exponent always fails in the strict branch. When equality fails
+  the marked supports are disjoint, although forgetting the marks
+  gives the same signed cycle in all cases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In each surviving summand the new exponent gives exactly $U$ applied
+  to the old term. Both constructions discard a summand with a negative
+  augmentation parameter. Pass to the group of integral cycles and
+  apply Theorem~\ref{thm:integral_branches}. Lemmas~\ref{lem:twist_effect}
+  and~\ref{lem:twist_rows} give the equivalences. A strict drop
+  $r_2>r_3$ violates the equality for $j=0$.
+\end{proof}
+
+\begin{theorem}[Operator forms of (11.2) and (11.11)--(11.14)]
+  \label{thm:linear_branches}
+  \lean{PBP.IsDescent.linear_cycle_step, ACResult.linearPre, ACResult.realize_pre}
+  \lean{ACResult.linearMiddle, ACResult.realize_middle, ACResult.linearFamily, ACResult.realize_family}
+  \lean{PBP.linearStandard, PBP.linearBranch, PBP.realize_standard, PBP.realize_plus, PBP.realize_minus}
+  \lean{DualPart.linear_11_5_a, DualPart.linear_11_5_b}
+  \leanok
+  \uses{thm:integral_branches, thm:linear_step, thm:typed_truncation}
+  Under the hypotheses of Theorem~\ref{thm:integral_branches},
+  write $A_{u,v}$ for augmentation, $D$ for the determinant
+  twist, $S$ for the $(1,-1)$ twist, and put
+  \[
+     H_k=T^{\gamma_\tau} A_{k,k},\qquad
+     F_{a,b}=S^{\varepsilon_\tau} A_{a,b}.
+  \]
+  Use the corrected tail exponent and put $(a,b)=(p_t,q_t)$.
+  With $w$ the primitive bit and $k$ the standard inner parameter,
+  the output is the value on the twice-descended integral cycle of
+  \[
+    \begin{cases}
+      F_{a,b} H_k D^w, & r_2>r_3,\\
+      F_{a,b-1} H_0 \Lambda_{1,0}+
+      F_{a-1,b} H_0 \Lambda_{0,1}, & r_2=r_3 .
+    \end{cases}
+  \]
+  The single descent is the linear step on the descended cycle
+  with the descended selection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a single descent substitute the linear step into the
+  list recursion. For two descents apply the linear extension
+  to each operation in the integral identities, starting from the
+  right. A negative augmentation parameter gives zero. In the
+  second line the removed sign and the reduced augmentation
+  coordinate are opposite. Both summands therefore depend only
+  on the integral input cycle.
+\end{proof}
+
+\section{Multiplicity and signatures of integral cycles}
+
+\begin{theorem}[The signature set of (11.24)]
+  \label{thm:descent_support}
+  \lean{BMSZ.Orbit.MYD.descentSignAt, BMSZ.Orbit.MYD.descentSignAt_marked, BMSZ.Orbit.MYD.descentSignAt_eq}
+  \lean{BMSZ.Orbit.MYD.descentSigns, BMSZ.Orbit.MYD.mem_descentSigns, BMSZ.Orbit.MYD.descentSigns_empty}
+  \lean{BMSZ.Orbit.MYD.descentSigns_singleton, BMSZ.Orbit.MYD.descentSigns_generator}
+  \leanok
+  \uses{def:marked_span_fibre, def:marked_cycle}
+  For an integral cycle $V$ let $\widehat S(V)$ be the set of
+  signatures of the naive descents of the marked points of
+  $\operatorname{supp} V$. This set is empty exactly at zero.
+  If every point has the same descent signature and $V\ne0$,
+  the set is the corresponding singleton.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On a generator forget the marks and delete the pair at length
+  one. This commutes with zero padding. Take the image of the
+  finite support, using the coefficients after all equal marked
+  points have been collected.
+\end{proof}
+
+\begin{theorem}[Proposition 11.7 after forgetting the marks]
+  \label{thm:branches_apart}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree, BMSZ.Orbit.MYD.Apart, BMSZ.Orbit.MYD.Apart.disjoint}
+  \lean{BMSZ.Orbit.MYD.Apart.symm, BMSZ.Orbit.MYD.support_add_disjoint}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree.realize, BMSZ.Orbit.MYD.MultiplicityFree.zero}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree.generator, BMSZ.Orbit.MYD.MultiplicityFree.add}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree.parts, BMSZ.Orbit.MYD.support_of_sum}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree.sum, BMSZ.Orbit.MYD.MultiplicityFree.map}
+  \lean{BMSZ.Orbit.MYD.prop_11_7_signed}
+  \leanok
+  \uses{thm:integral_marks, thm:paperSimple, thm:forget_span}
+  Call a marked cycle multiplicity free if it has coefficient one
+  throughout its support and forgetting the marks is injective
+  on that support. In the equal case of Lemma 11.5, for $B$ or
+  nonempty $D$, both branches have this property, and their
+  underlying signed supports are disjoint.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The marked supports are disjoint. Their union is the support
+  of the full cycle and the coefficient there agrees with the
+  coefficient on the unique contributing branch. Restrict
+  injectivity on the full support to either branch and to
+  comparisons between the two branches.
+\end{proof}
+
+\begin{theorem}[Four operations preserving multiplicity freeness]
+  \label{thm:multiplicity_ops}
+  \lean{BMSZ.Orbit.MYD.apart_generator, BMSZ.Orbit.MYD.MultiplicityFree.twist}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree.character, BMSZ.Orbit.MYD.MultiplicityFree.augment}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree.typed_augment, BMSZ.Orbit.MYD.cut_abs}
+  \lean{BMSZ.Orbit.MYD.cut_recover, BMSZ.Orbit.MYD.MultiplicityFree.truncate}
+  \leanok
+  \uses{thm:branches_apart, thm:linear_operators, thm:typed_augment, thm:typed_twist}
+  Both character operations, augmentation and marked truncation
+  preserve multiplicity freeness, for every integral cycle with
+  this property. Truncation allows arbitrary integer parameters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand in the support basis. Each operation sends a generator
+  to zero or one generator. Distinct signed inputs have disjoint
+  signed outputs. Indeed the characters leave the absolute
+  values unchanged and augmentation is inverted by deleting the
+  new first pair. For a surviving cut by $z$, the signed first
+  pair has decreased by $|z|$. Adding this pair back recovers
+  the signed input. The test deciding survival may still need
+  the original marks, as in Theorem~\ref{thm:typed_truncation}.
+\end{proof}
+
+\begin{theorem}[Distinct cuts of an integral cycle]
+  \label{thm:distinct_cuts}
+  \lean{BMSZ.Orbit.MYD.map_support_source, BMSZ.Orbit.MYD.pointSig, BMSZ.Orbit.MYD.pointSig_marked}
+  \lean{BMSZ.Orbit.MYD.pointSig_of_fibre, BMSZ.Orbit.MYD.pointSig_cut, BMSZ.Orbit.MYD.cuts_apart}
+  \lean{BMSZ.Orbit.MYD.MultiplicityFree.split, BMSZ.Orbit.MYD.MultiplicityFree.cm}
+  \lean{BMSZ.Orbit.MYD.cmCut, BMSZ.Orbit.MYD.cmCut_descent, BMSZ.Orbit.MYD.cmCut_signed}
+  \lean{BMSZ.Orbit.MYD.apart_of_descent, BMSZ.Orbit.MYD.cmCut_disjoint}
+  \leanok
+  \uses{thm:descent_support, thm:multiplicity_ops, thm:typed_theta}
+  Take any integral cycle $V$ in one marked fibre of signature
+  $q$. If the absolute pairs $|a|$ and $|b|$ differ, the signed
+  supports of $\Lambda_a V$ and $\Lambda_b V$ are disjoint.
+  Consequently (9.32) preserves multiplicity freeness at any
+  defect. For $P_a=T^j A_{0,0}\Lambda_a$ one has
+  $\widehat S(P_a V)\subseteq\{q-|a|\}$ in $\mathbb Z^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Any point of a linear image comes from at least one source
+  point with a nonzero contribution. Removing the first pair of
+  $P_a$ and forgetting the twist leaves the signed truncation,
+  with the specified signature. For the sum in (9.32) the
+  absolute pairs $(i,\delta-i)$ are distinct. Apply
+  Theorem~\ref{thm:multiplicity_ops} before and after summation.
+\end{proof}
+
 \section{The original count and the change of marking}
 
 \begin{theorem}[Counting a single choice]

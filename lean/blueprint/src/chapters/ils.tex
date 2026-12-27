@@ -2,7 +2,8 @@
 \label{chap:ils}
 
 We use (9.16) of [BMSZ, pp.~63--64], including the inverse genuine
-half determinant. Keep (9.31) on p.~66 and use the corrected
+half determinant. In (9.31) on p.~66 we correct the augmentation
+when the defect is positive. We use the corrected
 $B\to M$ exponent in (9.32) on p.~67 and (11.25) on p.~84.
 The Lean files use $M$ for $\widetilde C$.
 
@@ -198,9 +199,13 @@ The Lean files use $M$ for $\widetilde C$.
 
 For comparison, the general paper formulas use the defect
 $\delta=|\mathbf{s}'|-|\nabla_{\mathrm{naive}}(\mathcal O)|$.
-For targets $B,D$, (9.31) first truncates by
-$(\delta/2,\delta/2)$ and adds $\delta/2$ to each augmentation
-parameter below. For $C,M$, (9.32) applies $T^j$ to
+For $B,D,C^*$ set $k=\delta/2$ when $\delta$ is even.
+The cut $(k,k)$ reduces the source signature and the auxiliary
+first-column signature by $(k,k)$ each. When using both signatures
+before the cut, add $(\delta,\delta)$ to the augmentation pair.
+The printed $(k,k)$ gives the wrong signature at positive defect
+by Lemma~\ref{lem:star_weight_audit}. At zero defect they agree.
+For $C,M$, (9.32) applies $T^j$ to
 \[
    \sum_{k=0}^{\delta} A_{n_0,n_0}\Lambda_{k,\delta-k}E,\qquad
    n_0=\frac{\mathbf c_1(\mathcal O)-\mathbf c_2(\mathcal O)}{2}.

@@ -1,0 +1,1967 @@
+
+
+\chapter{What the original programs count}
+\label{chap:original_programs}
+
+We compare the mathematical branches of the original programs with
+the paper formulas. Throughout this chapter the row list is a
+good-parity input in weakly decreasing order, without padding.
+We distinguish a fixed selection, the sum over selections, and
+the contribution of a single ordered signature. The comparison
+does not verify the Python interpreter or its libraries.
+
+\section{Ordinary signature polynomials}
+
+\begin{theorem}[The three outputs of \texttt{countB} and \texttt{countD}]
+  \label{thm:legacy_poly}
+  \lean{BMSZ.Counting.Legacy.rs, BMSZ.Counting.Legacy.rs_eq, BMSZ.Counting.Legacy.plain, BMSZ.Counting.Legacy.restricted, BMSZ.Counting.Legacy.firstB}
+  \lean{BMSZ.Counting.Legacy.plain_eq, BMSZ.Counting.Legacy.restricted_eq, BMSZ.Counting.Legacy.firstB_eq, BMSZ.Counting.Legacy.total, BMSZ.Counting.Legacy.loop}
+  \lean{BMSZ.Counting.Legacy.atWeights, BMSZ.Counting.Legacy.total_atWeights, BMSZ.Counting.Legacy.loop_eq, BMSZ.Counting.Legacy.countBD, BMSZ.Counting.Legacy.countBD_eq}
+  \lean{BMSZ.Counting.Legacy.countBD_class, BMSZ.Counting.Legacy.countBD_sum, BMSZ.Counting.Legacy.countBD_coeff}
+  \lean{BMSZ.Counting.Legacy.list_coeff, BMSZ.Counting.Legacy.bdPolynomial, BMSZ.Counting.Legacy.polynomial_coeff}
+  \leanok
+  \uses{thm:all_recurrences, cor:primitive_coeff, lem:dense_signatures}
+  Fix any selection. For $T=\mathrm{DD},\mathrm{RC},\mathrm{SS}$ the
+  corresponding component of the recursion in
+  \texttt{combunipotent/recursive.py} equals
+  \[
+       \sum_{\tau\text{ of class }T}p^{s_1(\tau)}q^{s_2(\tau)}
+  \]
+  where $(s_1,s_2)$ is the ordered signature. Both labels occur
+  in type $B$. Adding the three components preserves the signature
+  grading. Evaluation at $p=q=1$ additionally sums over signatures.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The loop of length $m$ gives
+  $\sum_{i=0}^{m-1}p^{2i}q^{2(m-1-i)}$, including the empty
+  sum for $m=0$. Substituting it into the three cases gives the
+  factors of Corollary~\ref{cor:primitive_coeff}. For two leading
+  rows $x,y$ the common monomial is $(pq)^{y-1}$ in both branches.
+  In the two-row case of type $D$, the strict branch is selected
+  even though the final odd row has no primitive partner.
+  The inner triple $(1,0,0)$ makes the two updates equal.
+  Induct on the row list and apply Theorem~\ref{thm:all_recurrences}.
+  In the integer polynomial ring each signature contributes its
+  own unit monomial. Its coefficient in the sum is its multiplicity,
+  also given by Lemma~\ref{lem:dense_signatures}.
+\end{proof}
+
+\begin{corollary}[The split coefficient of the original recursion]
+  \label{cor:legacy_split}
+  \lean{BMSZ.Counting.SplitZero.input, BMSZ.Counting.SplitZero.split_entries}
+  \lean{BMSZ.Counting.Legacy.split_classes, BMSZ.Counting.Legacy.split_sum, BMSZ.Counting.Legacy.split_triple, BMSZ.Counting.Legacy.split_polynomial}
+  \leanok
+  \uses{thm:legacy_poly, thm:zero_distribution, thm:split_zero}
+  At the zero dual orbit $(1^{2n})$ of type $D$ with $n>0$ the sum
+  of the three polynomials is
+  \[
+       n(p+q)^2(pq)^{n-1}.
+  \]
+  The individual coefficients of $p^nq^n$ are $1,n,n-1$, in that
+  order. Their sum $2n$ agrees with the direct Cartan computation
+  of Theorem~\ref{thm:split_zero}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Put $u=pq$. With initial triple $(1,0,0)$ the update for two
+  more unit rows sends $(A,B,C)$ to
+  \[
+       (uA,\ (p^2+u)A+uB,\ q^2(A+B)).
+  \]
+  Hence after $n$ updates $A=u^n$, $B=n(p^2+u)u^{n-1}$
+  and $C=nq^2u^{n-1}+(n-1)u^n$. Summing gives the stated
+  factorization. Reading the central entry of each vector in
+  Theorem~\ref{thm:zero_distribution} also gives the three
+  individual coefficients.
+\end{proof}
+
+\section{Selections included in the return value}
+
+\begin{theorem}[The first pair in \texttt{countC} and \texttt{countM}]
+  \label{thm:legacy_first}
+  \lean{BMSZ.Counting.Legacy.read, BMSZ.Counting.Legacy.countCM, BMSZ.Counting.Legacy.read_eq, BMSZ.Counting.Legacy.firstChoice, BMSZ.Counting.Legacy.countCM_spec}
+  \lean{BMSZ.Counting.Legacy.countCM_standalone, BMSZ.Counting.Legacy.countCM_selection, BMSZ.Counting.Legacy.one_selection_pos, BMSZ.Counting.Legacy.countCM_pos, BMSZ.Counting.Legacy.single_iff}
+  \lean{BMSZ.Counting.Legacy.later, BMSZ.Counting.Legacy.later_factor, BMSZ.Counting.Legacy.family_size, BMSZ.Counting.Legacy.eq_all_iff, BMSZ.Counting.Legacy.lt_all_iff}
+  \leanok
+  \uses{thm:legacy_poly, thm:standalone_count, thm:cm_primitive, thm:cm_nonzero}
+  For $C,M$ let $P$ be the set of primitive pairs, $e$ the indicator
+  of $(1,2)\in P$ and $t=|P|-e$. If $a$ is the number of paintings
+  at any fixed selection, the returned number is $v=2^e a$.
+  The complete family has size $2^t v$. Thus $v=a$ exactly when
+  $e=0$ and $v$ equals the complete count exactly when $t=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The strict branch doubles the sum of the three orthogonal
+  components. The other branch adds only the first two.
+  By Theorem~\ref{thm:cm_primitive} strictness here is precisely
+  $e=1$, with the terminal row handled by the parity convention.
+  Remove the factor $2^e$ to obtain the single-selection count in
+  Theorem~\ref{thm:standalone_count}. It is positive. Deleting the
+  first pair leaves $t$ independent choices, giving both
+  equivalences.
+\end{proof}
+
+\begin{theorem}[The full count at an ordered signature]
+  \label{thm:legacy_checked}
+  \lean{BMSZ.Counting.Legacy.value, BMSZ.Counting.Legacy.included, BMSZ.Counting.Legacy.remaining, BMSZ.Counting.Legacy.value_eq}
+  \lean{BMSZ.Counting.Legacy.decoration_factor, BMSZ.Counting.Legacy.count_factor, BMSZ.Counting.Legacy.checked}
+  \lean{BMSZ.Counting.Legacy.value_nonneg, BMSZ.Counting.Legacy.value_positive_iff, BMSZ.Counting.Legacy.lt_count_iff, BMSZ.Counting.Legacy.eq_count_iff}
+  \leanok
+  \uses{thm:legacy_first, thm:legacy_poly, thm:validated_count, thm:q_all_support}
+  For each of the four ordinary types and an admissible signature
+  $z$, let $v_z$ be the corresponding coefficient from
+  Theorem~\ref{thm:legacy_poly}, or the scalar of
+  Theorem~\ref{thm:legacy_first} for $C,M$.
+  Let $P'$ contain all primitive pairs for $B,D$, and all except
+  $(1,2)$ for $C,M$. The validated count is
+  \[
+       N_z=2^{|P'|}v_z.
+  \]
+  In particular $v_z<N_z$ if and only if $z$ is supported and
+  $P'$ is nonempty.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $C,M$ the dimension and balance conditions determine $z$.
+  In all four cases factor the number of decorations into the
+  factor already included in $v_z$ and the one supplied by $P'$.
+  Use Theorem~\ref{thm:validated_count} in good parity.
+  The remaining factor is positive, so $v_z$ is positive exactly
+  on the support of Theorem~\ref{thm:q_all_support}. There the
+  comparison is strict exactly when $2^{|P'|}>1$.
+\end{proof}
+
+\section{Which B signatures does the original table display?}
+
+In \texttt{combunipotent/drc.py}, \texttt{gp\_form\_B} on lines
+907--915 assigns one ordered signature to each untagged diagram.
+Lines 1033--1050 and 1072--1096 group these signatures by shape.
+We describe the table for the family of untagged cell paintings,
+assuming the input enumeration supplies each once. A missing entry
+has value zero. The polynomial printed after the table is a
+separate calculation.
+
+\begin{theorem}[Selection of the exterior label]
+  \label{thm:legacy_tag}
+  \lean{BMSZ.Counting.LegacyTag.Diagram, BMSZ.Counting.LegacyTag.base, BMSZ.Counting.LegacyTag.gpFormB}
+  \lean{BMSZ.Counting.LegacyTag.plus, BMSZ.Counting.LegacyTag.minus, BMSZ.Counting.LegacyTag.gpFormB_even}
+  \lean{BMSZ.Counting.LegacyTag.gpFormB_plus_iff, BMSZ.Counting.LegacyTag.gpFormB_minus_iff, BMSZ.Counting.LegacyTag.Report, BMSZ.Counting.LegacyTag.Both}
+  \lean{BMSZ.Counting.LegacyTag.tagged, BMSZ.Counting.LegacyTag.erase, BMSZ.Counting.LegacyTag.erase_tagged, BMSZ.Counting.LegacyTag.reportEquiv, BMSZ.Counting.LegacyTag.report_empty}
+  \lean{BMSZ.Counting.LegacyTag.Row, BMSZ.Counting.LegacyTag.TableAt, BMSZ.Counting.LegacyTag.tableEquiv, BMSZ.Counting.LegacyTag.card_both, BMSZ.Counting.LegacyTag.row_count, BMSZ.Counting.LegacyTag.table_count}
+  \leanok
+  \uses{thm:paper_family, thm:both_paper_counts}
+  Put \(u=\#\bullet+2\#r+\#c+\#d\) and
+  \(v=\#\bullet+2\#s+\#c+\#d\), counting both diagrams.
+  The rule chooses \(B^+\) for odd \(u\) and \(B^-\) for even \(u\).
+  The output always has even first coordinate and odd second
+  coordinate. For every shape and every signature \((a,b)\), the
+  reported entry is the full coefficient for both labels if \(a\)
+  is even, and zero otherwise. This also holds after summation over
+  the primitive selections of a good-parity input.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The alphabets agree for both labels and \(u\equiv v\pmod 2\).
+  The two signatures are \((u+1,v)\) and \((u,v+1)\).
+  On an even-first fibre, forgetting the label and choosing by
+  parity are inverse maps preserving the actual cells. Take their
+  disjoint union over the selections.
+\end{proof}
+
+\begin{theorem}[Exchanging coordinates on every shape]
+  \label{thm:legacy_tag_swap}
+  \lean{BMSZ.Counting.LegacyTag.Exchange.overlap, BMSZ.Counting.LegacyTag.Exchange.reflect, BMSZ.Counting.LegacyTag.Exchange.bounds, BMSZ.Counting.LegacyTag.Exchange.valid}
+  \lean{BMSZ.Counting.LegacyTag.Exchange.twice, BMSZ.Counting.LegacyTag.Exchange.delta_sum, BMSZ.Counting.LegacyTag.Exchange.tables, BMSZ.Counting.LegacyTag.Exchange.weight_neg}
+  \lean{BMSZ.Counting.LegacyTag.Exchange.exchange, BMSZ.Counting.LegacyTag.Exchange.exchange_signature, BMSZ.Counting.LegacyTag.exchangeAt, BMSZ.Counting.LegacyTag.swapBoth, BMSZ.Counting.LegacyTag.terms_swap}
+  \leanok
+  \uses{thm:legacy_tag, lem:layer_table, lem:layer_weight}
+  On arbitrary fixed B shapes the \(B^+\) paintings of signature
+  \((a,b)\) correspond bijectively to the \(B^-\) paintings of
+  signature \((b,a)\). Hence the two-label coefficient is symmetric.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the right diagram let \(z_j,t_j,r_j\) be the column heights up
+  to dots, \(s\) and \(r\), respectively, starting at \(j=0\).
+  Set \(e_0=0\), \(e_{j+1}=\max(0,r_{j+1}-z_j)\).
+  With \(z,r\) fixed the admissible interval for \(t_j\) is
+  \([z_j+e_{j+1},r_j-e_j]\). Reflect each \(t_j\) in this interval.
+  All strip restrictions and dot positions are preserved and the
+  operation is involutive. The sum of the old and new values of
+  \(r_j+z_j-2t_j\) is \(2(e_j-e_{j+1})\). This telescopes to zero
+  because the overlap vanishes past the last column. The left
+  diagram contains neither \(r\) nor \(s\). Exchanging the label
+  therefore negates the signature difference while keeping its sum.
+\end{proof}
+
+\begin{corollary}[Recovering the ordered count from the table]
+  \label{cor:legacy_tag_count}
+  \lean{BMSZ.Counting.LegacyTag.normalize, BMSZ.Counting.LegacyTag.normalize_even, BMSZ.Counting.LegacyTag.row_normalized, BMSZ.Counting.LegacyTag.table_normalized}
+  \lean{BMSZ.Counting.LegacyTag.left_injective, BMSZ.Counting.LegacyTag.Untagged, BMSZ.Counting.LegacyTag.untagged_count, BMSZ.Counting.LegacyTag.number_of_diagrams}
+  \lean{BMSZ.Counting.LegacyTag.row_polynomial, BMSZ.Counting.LegacyTag.table_row, BMSZ.Counting.LegacyTag.form_odd, BMSZ.Counting.LegacyTag.row_form, BMSZ.Counting.LegacyTag.table_checked}
+  \leanok
+  \uses{thm:legacy_tag_swap, thm:legacy_checked, thm:standalone_count, thm:validated_count}
+  Let \(\lambda\) have good B parity, \(m=\#\mathrm{PP}_B(\lambda)\),
+  and \(a+b=|\lambda|+1\). Read the column \((a,b)\) when \(a\)
+  is even and \((b,a)\) otherwise. Each selected row in this
+  column gives the \(p^a q^b\) coefficient of the original
+  \texttt{countunip} polynomial. Its column sum is \(2^m\) times
+  this coefficient and equals the checked count for \((a,b)\).
+  The total number of untagged diagrams is \(2^m\) times the
+  standalone single-label count.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A primitive pair has a positive even difference. Its two choices
+  have different left column heights, so using shapes as dictionary
+  keys keeps all selections distinct. The signature total is odd.
+  The preceding two theorems identify the indicated entry with the
+  full two-label coefficient for the requested order. Apply selection
+  independence and the good-parity count. Forgetting the exterior
+  label on the untagged family amounts to using one fixed label
+  when counting its total size.
+\end{proof}
+
+\section{The original Python recursions for the quaternionic types}
+
+The statements below concern the mathematical operations in
+\texttt{combunipotent/recursive.py}, lines 36--41 and 224--263,
+with assertions enabled. Rows are natural numbers in weakly decreasing
+order as required by the caller. A failed assertion or a missing
+array entry gives \texttt{none} in the specification. The semantics
+of the interpreter and the polynomial library are outside the
+formalization.
+
+\begin{theorem}[The branches of \texttt{countCS}]
+  \label{thm:legacy_star_recursion}
+  \lean{BMSZ.Counting.LegacyStar.checks, BMSZ.Counting.LegacyStar.checks_iff, BMSZ.Counting.LegacyStar.checks_C, BMSZ.Counting.LegacyStar.checks_D}
+  \lean{BMSZ.Counting.LegacyStar.rs_n, BMSZ.Counting.LegacyStar.tailIndex, BMSZ.Counting.LegacyStar.countCS, BMSZ.Counting.LegacyStar.countDS}
+  \lean{BMSZ.Counting.LegacyStar.rs_n_eq, BMSZ.Counting.LegacyStar.tailIndex_iff, BMSZ.Counting.LegacyStar.countCS_eq, BMSZ.Counting.LegacyStar.countCS_one}
+  \lean{BMSZ.Counting.LegacyStar.countCS_none_iff}
+  \leanok
+  \uses{thm:qseries, cor:q_tail_coeff, thm:q_C_support}
+  For sorted input the two assertions in \texttt{countCS} are
+  equivalent to a good-parity \(C^*\) input \(\lambda\).
+  The function succeeds exactly on this domain. Put
+  \[
+    H_n(p,q)=\sum_{i=0}^{n}(p^2)^i(q^2)^{n-i}.
+  \]
+  On a single row \(x\) the result is \(H_{(x-1)/2}\).
+  On \(x,y,\lambda'\), put
+  \(n=\lfloor(x-y)/2\rfloor-1\). A negative index returns zero,
+  and a nonnegative index gives
+  \[
+    p^{y+1}q^{y+1}\,F_{\lambda'}(p,q)\,H_n(p,q).
+  \]
+  In any commutative semiring, writing \(d=|\lambda|-1\),
+  the result equals
+  \[
+    F_\lambda(p,q)=\sum_{i=0}^d N_\lambda(i,d-i)\,p^i q^{d-i},
+  \]
+  where \(N_\lambda\) is the count of the ordered signature.
+  Its value at \(1,1\) is the product of the half differences of
+  successive disjoint pairs, times \((x+1)/2\) for the final row \(x\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The sum of odd rows has the parity of their number. Thus reading the
+  third row is safe whenever the single-row case is bypassed.
+  The test \(n\geq0\) is exactly \(x>y\). Splitting the height product
+  at its first factor gives the shift
+  \(2\lfloor(y+1)/2\rfloor=y+1\) and the tail index
+  \(\lfloor x/2\rfloor-\lfloor(y+1)/2\rfloor=n\) in the strict case.
+  Equal rows give a zero factor. Deleting two rows preserves the input
+  conditions, so induction identifies every branch with the product.
+  Apply the coefficient and specialization formulas for \(C^*\).
+\end{proof}
+
+\begin{corollary}[The integer polynomial and its support]
+  \label{cor:legacy_star_coeff}
+  \lean{BMSZ.Counting.LegacyStar.RingPQ, BMSZ.Counting.LegacyStar.polynomial, BMSZ.Counting.LegacyStar.exponent, BMSZ.Counting.LegacyStar.coefficient}
+  \lean{BMSZ.Counting.LegacyStar.exponent_inj, BMSZ.Counting.LegacyStar.term_coeff, BMSZ.Counting.LegacyStar.coefficient_eq, BMSZ.Counting.LegacyStar.coefficient_positive, BMSZ.Counting.LegacyStar.evaluation}
+  \lean{BMSZ.Counting.LegacyStar.cs_cells, BMSZ.Counting.LegacyStar.cs_zero_iff, BMSZ.Counting.LegacyStar.cs_checked}
+  \leanok
+  \uses{thm:legacy_star_recursion, thm:qpaper_columns, thm:q_C_support, thm:mixed_indices, thm:validated_count}
+  Over \(\mathbb Z[p,q]\), the coefficient of \(p^a q^b\) equals
+  the number of paintings of ordered signature \((a,b)\), including
+  all primitive selections. It agrees with the checked count on
+  every valid real form. It is positive precisely when \(\lambda\)
+  is quasi-distinguished and
+  \[
+    a+b=|\lambda|-1,\qquad a,b\in 2\mathbb N,\qquad
+    \min(a,b)\geq\sum_{1\leq j\leq\lfloor\ell(\lambda)/2\rfloor}(\lambda_{2j}+1).
+  \]
+  The polynomial is zero exactly when the quasi-distinguished test fails.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The ordered pair defines an injective exponent vector in the two
+  variables. Extracting the coefficient leaves at most one summand
+  of the preceding theorem. Off the total degree both sides vanish.
+  Use the fixed-signature equivalence on cells and the support theorem.
+  Specializing at \(1,1\) detects every nonempty family.
+\end{proof}
+
+\begin{theorem}[The complete failure condition for \texttt{countDS}]
+  \label{thm:legacy_star_ds}
+  \lean{BMSZ.Counting.LegacyStar.dsEvaluation, BMSZ.Counting.LegacyStar.dsEvaluation_eq, BMSZ.Counting.LegacyStar.countDS_eq, BMSZ.Counting.LegacyStar.countDS_none_iff}
+  \lean{BMSZ.Counting.LegacyStar.ds_inner_check, BMSZ.Counting.LegacyStar.ds_cells, BMSZ.Counting.LegacyStar.dsAt, BMSZ.Counting.LegacyStar.ds_ordered}
+  \lean{BMSZ.Counting.LegacyStar.ds_cells_at, BMSZ.Counting.LegacyStar.ds_support, BMSZ.Counting.LegacyStar.ds_zero_iff, BMSZ.Counting.LegacyStar.ds_checked}
+  \lean{BMSZ.Counting.LegacyStar.ds_discrepancy_iff, BMSZ.Counting.LegacyStar.ds_descent, BMSZ.Counting.LegacyStar.ds_failure_value}
+  \leanok
+  \uses{cor:legacy_star_coeff, cor:q_tail_coeff, thm:qpaper_columns, thm:validated_count}
+  The two outer assertions accept exactly the good-parity \(D^*\)
+  inputs. On this domain the scalar computation differs from the checked
+  count exactly for the empty partition.
+  For each nonempty input the scalar equals the product for the
+  \(C^*\) tail. It gives the full multiplicity at the balanced
+  signature \((|\lambda|/2,|\lambda|/2)\), with zero multiplicity
+  at all other signatures. A zero scalar occurs exactly when the
+  input fails the quasi-distinguished test.
+  For the empty input both outer assertions pass and the inner
+  odd-total assertion fails. The mathematical count is one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a nonempty input deleting the first odd row changes even total
+  to odd total. Evaluating the resulting integer polynomial at \(1,1\)
+  gives exactly the scalar in Proposition 10.14 of Counting.
+  Deleting the first row of the empty list leaves it empty, so the
+  second assertion of \texttt{countCS} fails. The dual descent in
+  Counting \S10.3 assigns the single row of length one in this case.
+  Using that descent yields the cardinality on cells for every
+  valid \(D^*\) input.
+\end{proof}
+
+\section{Checking a pair of column strings}
+\label{sec:legacy_verify}
+
+\begin{theorem}[Exact repair of the original painting test]
+  \label{thm:legacy_verify}
+  \lean{PBP.LegacyVerify.trim, PBP.LegacyVerify.trim_iff, PBP.LegacyVerify.height, PBP.LegacyVerify.strips}
+  \lean{PBP.LegacyVerify.ordered, PBP.LegacyVerify.height_iff, PBP.LegacyVerify.monotone_iff}
+  \lean{PBP.LegacyVerify.dots, PBP.LegacyVerify.mem_dots, PBP.LegacyVerify.dots_range, PBP.LegacyVerify.common_iff}
+  \lean{PBP.LegacyVerify.Raw, PBP.LegacyVerify.raw_of_pbp, PBP.LegacyVerify.paper_iff, PBP.LegacyVerify.strict_iff}
+  \lean{PBP.LegacyVerify.false_positive_iff, PBP.LegacyVerify.steps, PBP.LegacyVerify.steps_iff, PBP.LegacyVerify.repair_iff}
+  \leanok
+  \uses{thm:paper_painting}
+  Consider an ordinary label and two Young diagrams. Write $R$ for
+  the tests applied by \texttt{verify\_drc} in \texttt{standalone.py}
+  to strings of the prescribed column heights. Every legal painting
+  passes $R$. Among pairs passing $R$, the exact additional requirement
+  for legality is that adjacent letters in each column be weakly
+  increasing from top to bottom in the order $\bullet<s<r<c<d$.
+  The resulting criterion is equivalent to acceptance by
+  \texttt{PBP.checkPaint} and to the existence of a unique painted
+  bipartition with those data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At a layer threshold $k$ the original test strips a suffix of
+  letters above $k$. A position survives exactly when it or a
+  later position in the same column has layer at most $k$. With
+  the adjacent comparisons imposed, this is equivalent to its own
+  layer being at most $k$. The tests on stripped heights now give
+  precisely the remaining Young diagram conditions. Dots form
+  initial segments in each column, so equality of dot counts in
+  each column gives equality of dot positions. Conversely, layer
+  monotonicity implies all these comparisons and the suffix tests.
+  Apply Theorem~\ref{thm:paper_painting}.
+\end{proof}
+
+\begin{corollary}[False positives on special shapes]
+  \label{cor:legacy_verify}
+  \lean{PBP.LegacyVerify.rows, PBP.LegacyVerify.rows_valid, PBP.LegacyVerify.rows_shapes, PBP.LegacyVerify.false_positive}
+  \leanok
+  \uses{thm:legacy_verify, lem:weyl_columns}
+  For every $n>0$, at the empty selection on each of the following
+  inputs the original test accepts a pair whose dot positions differ.
+  \[
+    \begin{array}{c|c}
+      B^+,B^-,\widetilde C &(2n+2,2n)\\
+      C &(2n+1,2n+1,1)\\
+      D &(2n+1,2n+1).
+    \end{array}
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  Formula (8.9) gives one column on each side of heights $n$
+  and $n+1$. The taller column is on the right for the two $B$
+  labels and on the left otherwise. Put $r$ at its top, using $s$
+  instead for $\widetilde C$, and fill all remaining boxes with
+  dots. Both columns contain $n$ dots. Stripping a suffix always
+  leaves a single column on each side, so the original tests pass.
+  The first two letters in the taller column are inverted.
+\end{proof}
+
+\section{The last-box shortcut in the original program}
+\label{sec:legacy_tail}
+
+The routine \texttt{compute\_tail\_symbol} in \texttt{standalone.py}
+takes the lower box of the original first column when the tail is
+long. The lower box of (10.7) or (11.4) is the maximum of the tail
+multiset in the order $s<r<c<d$. We compare the branches on legal
+paintings with their original labels. The Lean statements model
+these branches on painted diagrams.
+
+\begin{theorem}[The two labels of type B]
+  \label{thm:legacy_tail_b}
+  \lean{PBP.Legacy.bottom, PBP.Legacy.max_symbol, PBP.Legacy.bottom_mem, PBP.Legacy.le_bottom}
+  \lean{PBP.Legacy.slice_max, PBP.Legacy.rawB, PBP.Legacy.missesB, PBP.Legacy.symbol_B}
+  \lean{PBP.Legacy.paper_B, PBP.Legacy.selected_B, PBP.Legacy.miss_B_values, PBP.Legacy.paper_B_error}
+  \lean{PBP.Legacy.selected_B_error, PBP.Legacy.epsilon_B, PBP.Legacy.ss_B}
+  \leanok
+  \uses{thm:printed_tail, lem:paperTailVanishing}
+  Let $a=c_1(\iota)\le b=c_1(\jmath)$. The routine returns the
+  correction letter when $a=b$, and $Q(b,1)$ otherwise. For the
+  printed multiset take $m=a$. For a general selection take
+  $m=h_B$ of Definition~\ref{def:selected_tail}. In either comparison
+  the returned symbol is wrong exactly when
+  \[
+    a<b,\qquad \gamma=B^+,\qquad
+    (m=0\ \text{or}\ Q(m,1)\in\{\bullet,s\}),\qquad
+    Q(b,1)\in\{s,r\}.
+  \]
+  In these cases the maximum is $c$. The test for $d$ always
+  gives the correct parity bit. For the corrected tail, the last
+  symbol is $s$ exactly when the routine returns $s$ and
+  $\gamma=B^-$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $a<b$ the last right box lies outside the left shape,
+  so it is neither a dot nor a $c$. All preceding boxes in
+  the column have weakly smaller layer. The only additional
+  letter that can exceed the last right box is a $c$ supplied
+  by the $B^+$ rule. This includes the case $m=b$, when only
+  the boundary letter remains. If $a=b$ the boundary letter is
+  used directly. In particular a $B^+$ tail cannot end in $s$.
+\end{proof}
+
+\begin{theorem}[The type D branch]
+  \label{thm:legacy_tail_d}
+  \lean{PBP.Legacy.rawD, PBP.Legacy.endpoint_test, PBP.Legacy.missesD, PBP.Legacy.end_D}
+  \lean{PBP.Legacy.resultD, PBP.Legacy.printed_D, PBP.Legacy.paper_D, PBP.Legacy.selected_D}
+  \lean{PBP.Legacy.raw_D_result, PBP.Legacy.miss_D_value, PBP.Legacy.selected_D_error, PBP.Legacy.epsilon_D}
+  \lean{PBP.Legacy.empty_D}
+  \leanok
+  \uses{thm:printed_tail, lem:paperTailVanishing}
+  Suppose $a=c_1(\jmath)<b=c_1(\iota)$. The printed multiset
+  and the corrected tail have the same maximum. With the original
+  partition supplied, the routine is wrong exactly when
+  \[
+    b>a+1,\qquad r_2=r_3>0,\qquad
+    (P(a+1,1),P(a+1,2))=(r,c),\qquad P(b,1)=r.
+  \]
+  Without the optional partition argument, omit the condition
+  $b>a+1$. The error always replaces $c$ by $r$, preserving the
+  parity bit and the three-way tail class. The empty input returns
+  the formal $d$ of Counting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The tie is equivalent to $c_2(\iota)=a+1$. Replacing the
+  initial $r$ by $c$ changes the maximum only if the bottom
+  letter is $r$. In that case monotonicity rules out any
+  intervening $c$, so the interval test also holds. A bottom
+  $d$ survives the replacement. The program tests the tie only
+  for a single excess cell and a supplied partition.
+\end{proof}
+
+\begin{corollary}[Errors on special shapes of unbounded size]
+  \label{cor:legacy_tail_families}
+  \lean{PBP.Legacy.family_B, PBP.Legacy.family_D}
+  \leanok
+  \uses{thm:legacy_tail_b, thm:legacy_tail_d, lem:weyl_empty}
+  For every $n>0$ the empty selection in type $B^+$ on $(2n)$
+  admits each of the two erroneous returns $s,r$. In type $D$
+  the empty selection on $(2n+1,1,1,1)$ admits the erroneous
+  return $r$ with or without the partition argument.
+\end{corollary}
+\begin{proof}
+  \leanok
+  In type $B^+$ the left shape is empty. Fill the right column
+  uniformly with the proposed letter. In type $D$ the right shape
+  is empty. Fill the first left column of height $n+1$ with $r$
+  and its adjacent singleton with $c$. These paintings obey the
+  layer and uniqueness conditions, and the required maximum
+  is $c$ in each case.
+\end{proof}
+
+\section{The original associated-cycle recursion}
+
+\begin{theorem}[The shape-based recursion in the original program]
+  \label{thm:legacy_ac}
+  \lean{BMSZ.Construction.LegacyAC.pairs, BMSZ.Construction.LegacyAC.second, BMSZ.Construction.LegacyAC.indices, BMSZ.Construction.LegacyAC.indices_eq, BMSZ.Construction.LegacyAC.first_bd}
+  \lean{BMSZ.Construction.LegacyAC.left, BMSZ.Construction.LegacyAC.right, BMSZ.Construction.LegacyAC.cells, BMSZ.Construction.LegacyAC.descend, BMSZ.Construction.LegacyAC.descend_eq}
+  \lean{BMSZ.Construction.LegacyAC.loop, BMSZ.Construction.LegacyAC.loop_eq, BMSZ.Construction.LegacyAC.compute, BMSZ.Construction.LegacyAC.old_base, BMSZ.Construction.LegacyAC.old_step, BMSZ.Construction.LegacyAC.compute_eq, BMSZ.Construction.LegacyAC.corrected}
+  \leanok
+  \uses{def:algorithm_inputs, lem:counting_b_fallback, lem:d_interval, thm:standalone_lift}
+  On a good-parity partition, the padded loop of
+  \texttt{compute\_PPidx} gives the primitive indices. For an
+  extended parameter $(\tau,\wp)$ use the special painting
+  independently of $\wp$. Apply the shape tests of
+  \texttt{descent} without passing $\wp$, and descend the indices
+  separately. The mathematical recursion of
+  \texttt{compute\_AC} gives the complete original list of
+  Theorem~\ref{thm:standalone_lift}. Applying $R_\gamma$ once to
+  that output gives the corrected list in the same order.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The loop visits exactly the pairs whose first row is present.
+  The second entry of an incomplete pair is zero in $B,M$ and
+  $-1$ in $C,D$, excluding the final unpaired odd row.
+  In $B,D$, $(2,3)$ has index zero. On the special shape the
+  selected branch of either correction is absent. The $B^+$
+  fallback agrees with the special descent by
+  Lemma~\ref{lem:counting_b_fallback}. The $D$ test agrees by
+  Lemma~\ref{lem:d_interval} since $c_2(\imath)\le c_1(\jmath)+1$.
+  The remaining labels use the naive descent.
+
+  Each call preserves the special shape for the residual rows.
+  In $C,M$ the initial bit determines the source twist and the
+  remaining indices decrease by one. In $B,D$ indices are kept
+  and the painting determines the target twist. Distributing these
+  operations over the two loops preserves the order and coefficient
+  of every split term. Induct on the descent depth, stopping at the
+  first empty painting with the specified base for each $B$ sign.
+  Theorem~\ref{thm:standalone_lift} gives the last assertion.
+\end{proof}
+
+The comparison concerns calls without an explicit selection in
+\texttt{descent}. The next theorem treats the cache and tuple
+access. Python serialization lies outside the model.
+
+\begin{theorem}[Partial tuple access and the shared cache in \texttt{compute\_AC}]
+  \label{thm:legacy_ils}
+  \lean{BMSZ.Construction.LegacyILS.readsHead, BMSZ.Construction.LegacyILS.lift?, BMSZ.Construction.LegacyILS.index_failure, BMSZ.Construction.LegacyILS.lift_safe, BMSZ.Construction.LegacyILS.loop?, BMSZ.Construction.LegacyILS.loop_safe}
+  \lean{BMSZ.Construction.LegacyILS.normalize, BMSZ.Construction.LegacyILS.normalize_get, BMSZ.Construction.LegacyILS.key, BMSZ.Construction.LegacyILS.key_eq_iff, BMSZ.Construction.LegacyILS.Sound, BMSZ.Construction.LegacyILS.sound_empty, BMSZ.Construction.LegacyILS.sound_write, BMSZ.Construction.LegacyILS.total_zero}
+  \lean{BMSZ.Construction.LegacyILS.run, BMSZ.Construction.LegacyILS.Extends, BMSZ.Construction.LegacyILS.run_eq, BMSZ.Construction.LegacyILS.compute, BMSZ.Construction.LegacyILS.compute_eq, BMSZ.Construction.LegacyILS.corrected, BMSZ.Construction.LegacyILS.none_eq_empty, BMSZ.Construction.LegacyILS.normalize_eq, BMSZ.Construction.LegacyILS.hit, BMSZ.Construction.LegacyILS.base, BMSZ.Construction.LegacyILS.fresh}
+  \leanok
+  \uses{thm:legacy_ac, thm:standalone_lift}
+  The split branch of \texttt{theta\_lift\_ils} reads a missing
+  first pair exactly for the empty tuple with target \(C\) or
+  \(\widetilde C\) and first signature coordinate \(-1\).
+  This cannot happen in the associated-cycle recursion.
+
+  A cache is sound if every stored answer at a key of a valid
+  extended painting equals its historical cycle list.
+  Starting from the empty cache or any sound shared cache, the
+  mathematical model of \texttt{compute\_AC} returns the historical
+  list, leaves every earlier entry intact and preserves soundness.
+  It stores the answer at every nonempty input. The same outer
+  relabelling as in Theorem~\ref{thm:legacy_ac} recovers the
+  corrected list.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The empty tuple has zero ordinary and first-column signatures.
+  The two augmentation coordinates for the symplectic targets
+  are then both \(p\). Among \((-1,-1),(-2,0),(0,-2)\)
+  only the first has equal coordinates. The actual \(p\) counts
+  cells. Hence tuple access is safe even after the source twist.
+  Induction on the source list gives the uncached lifting loop in
+  its original order.
+
+  Both painted diagrams, the label and the normalized primitive
+  selection form the key. Decoding the absent selection as empty
+  inverts normalization. Equal keys therefore give identical
+  inputs to the list recursion, independently of the initial
+  partition. Induct on descent depth. The total cell count is zero
+  precisely at depth zero, where the function returns the base
+  without consulting the cache. A nonempty hit returns the stored
+  list by soundness. On a miss, apply the induction hypothesis to
+  the descended input, perform the lifting loop and write its
+  answer at the missed key. The key equality criterion preserves
+  soundness, and no earlier entry changes.
+\end{proof}
+
+The cache here is a mathematical table of immutable values. The
+result assumes no external mutation of shared answers. On a
+nonempty input an arbitrary preloaded entry is returned verbatim.
+
+\begin{theorem}[Exact agreement of the historical and corrected cycles]
+  \label{thm:legacy_cycle_equality}
+  \lean{DualPart.NoRelabelRows, DualPart.IsDiagram.change_iff, DualPart.legacy_intersection}
+  \lean{DualPart.legacy_list_eq, DualPart.legacy_list_eq_iff, DualPart.legacy_cycle_eq_iff, DualPart.legacy_cycle_disjoint_iff}
+  \lean{DualPart.bv_even_boundary_iff, DualPart.noRelabelRows_M_iff, DualPart.noRelabelRows_B_iff, DualPart.noRelabelRows_CD}
+  \lean{BMSZ.Construction.LegacyILS.compute_comparison}
+  \leanok
+  \uses{thm:legacy_ils, thm:standalone_lift, thm:cm_nonzero, thm:fixed_form, lem:quasi_single, lem:twist_rows}
+  Fix a good-parity dual partition with rows \(r_i\), a valid extended
+  painting and a sound initial cache. Write \(c_i\) for the column
+  heights of the BV diagram. Extend both sequences by zeros.
+  The historical and corrected outputs agree as integral marked
+  cycles if and only if they agree as ordered lists. This happens
+  precisely when \(c_i=c_{i+1}\) at every length \(i\) affected by
+  the change of marking. Equivalently, the corresponding condition
+  in the last column holds for every \(j\geq0\).
+  \[
+  \begin{array}{c|c|c}
+    \text{type} & i\bmod 8 & \text{condition on the dual partition}\\ \hline
+    B^\pm & 3,5 & r_{8j+2}=r_{8j+7}\\
+    \widetilde C & 2,4 & r_{8j+1}=r_{8j+6}\\
+    C,D & \varnothing & \text{always}
+  \end{array}
+  \]
+  If the test fails, the two marked supports are disjoint.
+  The test concerns changing the one-step exponent throughout the
+  recursion. The separate change to (11.10) is treated in
+  Theorem~\ref{thm:printed_twist}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Relabelling both marks at length \(i\) fixes that pair exactly
+  when both entries vanish. Their absolute values sum to
+  \(c_i-c_{i+1}\), independent of the chosen summand.
+  A common point and its relabelled image belong to the corrected
+  support and have the same signed diagram. By multiplicity
+  freeness they coincide. This forces the column test, which in
+  turn fixes every summand in place. Nonvanishing gives a common
+  point whenever the two integral cycles agree. The cache assertion
+  follows from Theorem~\ref{thm:legacy_ils}.
+
+  In type \(\widetilde C\), equality across the BV boundary
+  \(2k+2,2k+3\) is equivalent to \(r_{2k+1}=r_{2k+4}\).
+  For the initial boundary, prepend a copy of the first positive row
+  and apply the type \(B\) boundary calculation in
+  Lemma~\ref{lem:twist_rows}. The empty input is immediate.
+  Removing the first pair proves the general case by induction.
+  Taking \(k=4j,4j+1\) gives two overlapping blocks of four rows,
+  hence six equal rows by monotonicity. In type \(B\), removing
+  the first dual row and the first BV column shifts both tests
+  by one position.
+\end{proof}
+
+\section{Passing a selection directly to descent}
+
+\begin{theorem}[Explicit primitive indices in the original descent]
+  \label{thm:legacy_selection}
+  \lean{BMSZ.Construction.LegacySelection.leftD, BMSZ.Construction.LegacySelection.fallback, BMSZ.Construction.LegacySelection.agrees_of_same_test, BMSZ.Construction.LegacySelection.fixed_cells}
+  \lean{BMSZ.Construction.LegacySelection.rows, BMSZ.Construction.LegacySelection.orbit, BMSZ.Construction.LegacySelection.indices, BMSZ.Construction.LegacySelection.selected, BMSZ.Construction.LegacySelection.heights, BMSZ.Construction.LegacySelection.painting, BMSZ.Construction.LegacySelection.valid}
+  \lean{BMSZ.Construction.LegacySelection.output, BMSZ.Construction.LegacySelection.output_mem, BMSZ.Construction.LegacySelection.output_eq, BMSZ.Construction.LegacySelection.naive, BMSZ.Construction.LegacySelection.explicit, BMSZ.Construction.LegacySelection.genuine, BMSZ.Construction.LegacySelection.prefix_eq, BMSZ.Construction.LegacySelection.discrepancy}
+  \leanok
+  \uses{prop:counting_d_cells, thm:legacy_ac}
+  For a nonempty good-parity $D$ partition, let $w$ denote the
+  selected primitive indices and let $\tau$ have the corresponding
+  shape. In the explicit-selection branch of \texttt{descent}, testing
+  $0\in w$ gives the Counting descent on every left cell. Testing
+  $1\in w$ gives the same answer whenever both tests agree.
+
+  For every integer $n\geq 0$, take
+  \[
+      (2n+3,2n+3,1,1),\qquad w=\{0\},\qquad
+      P=(s^nrd,\ r^ncd),\qquad Q=\varnothing,
+  \]
+  writing columns from top to bottom. This is a valid selected
+  painting. The original explicit test $1\in w$ gives the left
+  column $r^ncd$. The Counting descent gives $r^{n+2}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Proposition~\ref{prop:counting_d_cells} the shape test
+  $c_2(\imath)\geq c_1(\jmath)+2$ is equivalent to $0\in w$.
+  The explicit branch uses the index test solely for this Boolean
+  decision. Substitution gives the two agreement statements.
+
+  In the displayed family the only primitive pair is $(2,3)$,
+  indexed by zero. The two selected left heights are both $n+2$
+  and the right diagram is empty. The displayed words have increasing
+  layers in the weak sense, at most one $s$ and one $r$ per row,
+  and at most one $c$ and one $d$ per column. There are no dots.
+  Removing the first column leaves $r^ncd$ unchanged by redistribution.
+  The unselected correction requires $n+2=1$, so testing $1\in w$
+  leaves this column intact. The selected correction reads $r$ in
+  the penultimate cell of the original first column and changes the
+  last two entries to $rr$. Both cells lie in the actual target shape.
+\end{proof}
+
+The source of \texttt{standalone.py} tests \texttt{1 in wp} in
+both the $B^+$ and $D$ branches when \texttt{wp} is supplied.
+In both types the index of $(2,3)$ is zero. The family above
+establishes a discrepancy in type $D$. It is reachable through the
+selected-shape enumeration. In the $D$ filling procedure remove
+$d$ from both columns, then $c$ from the second, then remove
+$(1,n)$ copies of $r$ from the respective columns. This leaves a
+single column of $n$ letters $s$, empty for $n=0$.
+The calls inside \texttt{compute\_AC} and \texttt{build\_pbp\_bijection}
+omit the optional argument and use the shape test.
+
+\begin{theorem}[Which explicit arguments change the type B output?]
+  \label{thm:legacy_selection_b}
+  \lean{BMSZ.Construction.LegacySelection.leftB, BMSZ.Construction.LegacySelection.rightB, BMSZ.Construction.LegacySelection.right_forces_left, BMSZ.Construction.LegacySelection.shortB}
+  \lean{BMSZ.Construction.LegacySelection.missedB, BMSZ.Construction.LegacySelection.agreesB, BMSZ.Construction.LegacySelection.changedB, BMSZ.Construction.LegacySelection.changedB_iff, BMSZ.Construction.LegacySelection.fixedB}
+  \leanok
+  \uses{lem:counting_b_fallback, prop:counting_b_cells, thm:legacy_selection}
+  Fix a nonempty good-parity input, a selection $w$ and a painting
+  on its shape. Suppose the explicit argument tests $k\in w$
+  for the pair $(2,3)$, retaining the final right-column correction.
+  Put $a=c_1(P)$ and $n=c_2(Q)$. The output differs from the
+  Counting descent on at least one box if and only if
+  \[
+    \gamma=B^+,\quad 0\notin w,\quad k\in w,\quad
+    a>0,\quad Q(a,1)\in\{r,d\}.
+  \]
+  Thus $k=0$ always works. The historical branch tests $k=1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  There is no change for $B^-$. In $B^+$, the pair is selected
+  exactly when $a<n$. In that case the left test fails and any
+  enabled right correction acts on a naive $d$. The final test
+  changes this $d$ to $r$ even when $k\notin w$.
+
+  Now let $n\leq a$. A change requires $k\in w$. A positive
+  right test with $0<n<a$ is impossible, since every first-column
+  cell above the last one on the left is a dot and the dots match.
+  For $n=a>0$ the right test implies the left test. A missing
+  right column cannot be modified. It therefore suffices to test
+  for a missed left correction. If it is missed, the actual bottom
+  cell on the left still reads $c$ instead of $s$.
+\end{proof}
+
+\begin{theorem}[An infinite family affected by the explicit index in $B^+$]
+  \label{thm:legacy_selection_b_family}
+  \lean{BMSZ.Construction.LegacySelection.BFamily.rows, BMSZ.Construction.LegacySelection.BFamily.rows_injective, BMSZ.Construction.LegacySelection.BFamily.orbit, BMSZ.Construction.LegacySelection.BFamily.indices}
+  \lean{BMSZ.Construction.LegacySelection.BFamily.selected, BMSZ.Construction.LegacySelection.BFamily.L, BMSZ.Construction.LegacySelection.BFamily.R, BMSZ.Construction.LegacySelection.BFamily.heights}
+  \lean{BMSZ.Construction.LegacySelection.BFamily.mem_L, BMSZ.Construction.LegacySelection.BFamily.mem_R, BMSZ.Construction.LegacySelection.BFamily.left, BMSZ.Construction.LegacySelection.BFamily.right}
+  \lean{BMSZ.Construction.LegacySelection.BFamily.painting, BMSZ.Construction.LegacySelection.BFamily.valid, BMSZ.Construction.LegacySelection.BFamily.input, BMSZ.Construction.LegacySelection.BFamily.correct}
+  \lean{BMSZ.Construction.LegacySelection.BFamily.discrepancy, BMSZ.Construction.LegacySelection.BFamily.infinitely_many, BMSZ.Construction.LegacySelection.BFamily.output, BMSZ.Construction.LegacySelection.BFamily.cells}
+  \leanok
+  \uses{thm:legacy_selection_b}
+  For each $n\geq 0$ take the dual partition and selection
+  \[
+    \lambda_n=(2n+2,2,2,2),\qquad w=\{1\}.
+  \]
+  The $B^+$ painting with column words
+  $P=(c)$ and $Q=(r^{n+1},d,d)$ is legal at $w$.
+  Testing the zero-based index $k$ in the explicit-selection branch
+  changes a cell of the descent if and only if $k=1$.
+  At this index the top left cells of the two output diagrams read
+  $(c,r)$, whereas the Counting descent gives $(s,d)$.
+  Thus the discrepancy occurs on infinitely many distinct partitions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Rows two and three agree. Row four and the padded zero form the
+  sole primitive pair, at index one. Its selection gives column
+  lengths $(1)$ and $(n+1,1,1)$. There are no dots, the layers are
+  monotone, every $r$ lies in the first right column, and each
+  column contains at most one $c$ and at most one $d$.
+
+  The first left and second right heights both equal one, and
+  the first right column begins with $r$. Thus the left correction
+  applies at the true index zero. By the preceding criterion an
+  error occurs exactly when $k\in w$. The uncorrected first cells
+  are $c$ and $d$. The true test changes the left $c$ to $s$,
+  while the test at one changes the right $d$ to $r$. Both cells
+  belong to the output shapes. The first row recovers $n$.
+\end{proof}
+
+\begin{theorem}[Which explicit arguments change the type D output?]
+  \label{thm:legacy_selection_d}
+  \lean{BMSZ.Construction.LegacySelection.penultimate, BMSZ.Construction.LegacySelection.long_of_test, BMSZ.Construction.LegacySelection.naive_ne_r, BMSZ.Construction.LegacySelection.explicit_long, BMSZ.Construction.LegacySelection.explicit_short}
+  \lean{BMSZ.Construction.LegacySelection.missedD, BMSZ.Construction.LegacySelection.agreesD, BMSZ.Construction.LegacySelection.changedD, BMSZ.Construction.LegacySelection.changedD_iff}
+  \leanok
+  \uses{prop:counting_d_cells, thm:legacy_selection}
+  Under the same assumptions in type $D$, put $m=c_2(P)$,
+  $b=c_1(Q)$. Testing $k\in w$ changes an output box exactly in
+  the following two cases.
+  \begin{itemize}
+    \item $0\notin w$, $k\in w$ and the interval correction applies,
+      that is, $m=b+1$, $P(m,2)=c$ and $P(i,1)\in\{r,d\}$
+      for every $m\leq i\leq c_1(P)$.
+    \item $0\in w$, $k\notin w$ and $P(m-1,1)\in\{r,c\}$.
+  \end{itemize}
+\end{theorem}
+\begin{proof}
+  \leanok
+  The true selection test is $m\geq b+2$. When it fails and
+  $m\geq2$, the right cell in row $m-1$ is a dot, forcing a
+  matching dot on the left. Consequently the second correction
+  cannot fire. Missing the first one leaves a bottom $c$ in
+  place of the required $r$.
+
+  When the true test holds, $m=b+1$ is impossible. If the second
+  correction is missed, its penultimate box detects the error.
+  In fact the naive entry there cannot be $r$. If its original
+  left neighbour is $r$, this would repeat $r$ in the row.
+  If the neighbour is $c$, it would violate layer monotonicity.
+  Both witness boxes lie in the descended shape.
+\end{proof}
+
+\section{The ordered Weyl keys of the original shape loops}
+
+\begin{lemma}[Padding and the primitive test]
+  \label{lem:legacy_shape_padding}
+  \lean{BMSZ.Counting.LegacyShapes.offset, BMSZ.Counting.LegacyShapes.sentinel, BMSZ.Counting.LegacyShapes.padded, BMSZ.Counting.LegacyShapes.pair_count}
+  \lean{BMSZ.Counting.LegacyShapes.padded_length, BMSZ.Counting.LegacyShapes.prefix_in_bounds, BMSZ.Counting.LegacyShapes.pair_in_bounds, BMSZ.Counting.LegacyShapes.padded_get}
+  \lean{BMSZ.Counting.LegacyShapes.entries, BMSZ.Counting.LegacyShapes.entries_eq, BMSZ.Counting.LegacyShapes.ppidx, BMSZ.Counting.LegacyShapes.ppidx_nodup}
+  \lean{BMSZ.Counting.LegacyShapes.ppidx_eq}
+  \leanok
+  \uses{lem:primitive_pairs, thm:legacy_ac}
+  Let $n$ be the number of positive rows after sorting and put
+  $e=1$ in $B,D$ and $e=0$ in $C,M$.
+  The loop bound $a$ equals $\lfloor n/2\rfloor$ for $e=1$ and
+  $\lceil n/2\rceil$ for $e=0$. The programs append a row precisely
+  when $n\bmod 2\ne e$. Its value is $0$ in $B,M$ and $-1$ in $C,D$.
+  The padded list has length $e+2a$, including when $n=0$.
+  For a good-parity input the indices returned by the strict test
+  are exactly the primitive indices, each once.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Division by two gives the asserted length in each parity.
+  For $0\le i<a$ the positions $e+2i,e+2i+1$ in zero-based indexing
+  both exist, and the first precedes the end of the unpadded list.
+  If the entries are $x,y$, the test is $x>y\ge0$. An appended zero
+  permits the last positive even row to pair with zero, while an
+  appended $-1$ excludes the last positive odd row. This is the
+  index test in Theorem~\ref{thm:legacy_ac}. The list is a filter
+  of a range, so it has no repetitions.
+\end{proof}
+
+\begin{theorem}[Ordered column lengths after regularization]
+  \label{thm:legacy_shape_key}
+  \lean{BMSZ.Counting.LegacyShapes.halves, BMSZ.Counting.LegacyShapes.loop, BMSZ.Counting.LegacyShapes.natPair, BMSZ.Counting.LegacyShapes.halves_eq}
+  \lean{BMSZ.Counting.LegacyShapes.paired_length, BMSZ.Counting.LegacyShapes.loop_eq, BMSZ.Counting.LegacyShapes.raw, BMSZ.Counting.LegacyShapes.first_eq}
+  \lean{BMSZ.Counting.LegacyShapes.raw_eq, BMSZ.Counting.LegacyShapes.reg, BMSZ.Counting.LegacyShapes.reg_eq, BMSZ.Counting.LegacyShapes.key}
+  \lean{BMSZ.Counting.LegacyShapes.key_eq, BMSZ.Counting.LegacyShapes.key_colLens, BMSZ.Counting.LegacyShapes.left_injective, BMSZ.Counting.LegacyShapes.key_eq_iff}
+  \lean{BMSZ.Counting.LegacyShapes.empty_key}
+  \leanok
+  \uses{lem:legacy_shape_padding, lem:weyl_columns, lem:weyl_labels}
+  For each choice $\wp$, the ordered pair returned by the inner loop
+  in \texttt{dualpart2Wrepn}, \texttt{dpart2Wrepns} and
+  \texttt{dpart2Wrepns\_with\_wp} equals the column lists of
+  $(P_\wp,Q_\wp)$ in (8.9). For fixed type and partition, the
+  left list alone determines any legal choice. The package branches
+  \texttt{CS} and \texttt{DS} use the $C$ and $D$ shape formulas
+  respectively. Restrictions on subsequent paintings are separate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $[t]=\lfloor t/2\rfloor$. The paired contributions in left,
+  right order are
+  \[
+    \begin{array}{c|cc}
+       & i\notin\wp & i\in\wp\\ \hline
+      B,M & ([x],[y]) & ([y],[x])\\
+      C,D & ([y+1],[x-1]) & ([x+1],[y-1]).
+    \end{array}
+  \]
+  When $y=-1$ the pair is unselected and $[y+1]=0$.
+  The initial entry $t$ contributes $[t]$ on the right in $B$
+  and $[t+1]$ on the left in $D$. For the empty input the initial
+  entry is the sentinel and both contributions vanish.
+  Deleting nonpositive entries before sorting gives the same list
+  as replacing negative entries by zero and applying regularization.
+  Comparing the paired lists by length and by each position now gives
+  Lemma~\ref{lem:weyl_columns}. The left column lengths determine
+  the left diagram, so Lemma~\ref{lem:weyl_labels} recovers $\wp$.
+\end{proof}
+
+\begin{theorem}[Enumeration and dictionary keys]
+  \label{thm:legacy_shape_enumeration}
+  \lean{BMSZ.Counting.LegacyShapes.mask, BMSZ.Counting.LegacyShapes.masks, BMSZ.Counting.LegacyShapes.get_mem_mask, BMSZ.Counting.LegacyShapes.masks_nodup}
+  \lean{BMSZ.Counting.LegacyShapes.masks_eq, BMSZ.Counting.LegacyShapes.choose, BMSZ.Counting.LegacyShapes.choose_cons, BMSZ.Counting.LegacyShapes.combinations}
+  \lean{BMSZ.Counting.LegacyShapes.combinations_length, BMSZ.Counting.LegacyShapes.combinations_eq, BMSZ.Counting.LegacyShapes.combinations_nodup, BMSZ.Counting.LegacyShapes.combinations_perm_masks}
+  \lean{BMSZ.Counting.LegacyShapes.choices, BMSZ.Counting.LegacyShapes.writes, BMSZ.Counting.LegacyShapes.standalone, BMSZ.Counting.LegacyShapes.package}
+  \lean{BMSZ.Counting.LegacyShapes.choices_eq, BMSZ.Counting.LegacyShapes.mem_choices, BMSZ.Counting.LegacyShapes.writes_nodup, BMSZ.Counting.LegacyShapes.mem_writes}
+  \lean{BMSZ.Counting.LegacyShapes.writes_values, BMSZ.Counting.LegacyShapes.standalone_nodup, BMSZ.Counting.LegacyShapes.package_perm, BMSZ.Counting.LegacyShapes.package_nodup}
+  \lean{BMSZ.Counting.LegacyShapes.standalone_eq, BMSZ.Counting.LegacyShapes.package_eq, BMSZ.Counting.LegacyShapes.lengths, BMSZ.Counting.LegacyShapes.empty_results}
+  \lean{BMSZ.Counting.LegacyShapes.choices_perm, BMSZ.Counting.LegacyShapes.family_fst_nodup, BMSZ.Counting.LegacyShapes.paintings_nodup}
+  \leanok
+  \uses{thm:legacy_shape_key, lem:selectionList, thm:algorithm_inputs}
+  With $m$ primitive indices, both enumerations return $2^m$ distinct
+  ordered shape pairs and agree up to permutation. The routine
+  \texttt{dpart2Wrepns\_with\_wp} stores each subset exactly once,
+  with the corresponding ordered pair as its value. The empty input
+  gives the single entry $\varnothing\mapsto((),())$.
+  For a fixed label, complete paintings on these shapes remain
+  distinct after erasing the subset from each source pair in
+  \texttt{family}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The standalone program runs over the integers from $0$ through
+  $2^m-1$. Membership of the $j$th primitive index reads off bit $j$
+  of the integer. Higher bits vanish, proving injectivity and hence
+  coverage by cardinality. The package enumerates combinations by
+  size. For each positive size it takes combinations containing the
+  first item before those omitting it. The subsets are obtained by
+  filtering the index list and every subset occurs. The total
+  length equals the number of sublists, $2^m$, so each occurs once.
+  Apply Theorem~\ref{thm:legacy_shape_key} to the two orders.
+  Finally, a complete source painting determines its left shape,
+  hence its subset. Use Theorem~\ref{thm:algorithm_inputs} within
+  each subset. This argument concerns source paintings and leaves
+  the distinct question of descent lookup keys to the descent lemmas.
+\end{proof}
+
+\section{The two iterators for strip deletions}
+
+The functions \texttt{\_yield\_cindex} and \texttt{\_yield\_r\_del}
+in \texttt{standalone.py}, lines 455--491, have the same state updates
+as \texttt{yield\_cindex} and \texttt{yield\_r\_del} in
+\texttt{combunipotent/drc.py}, lines 693--746.
+
+\begin{theorem}[Exact order, termination and coverage]
+  \label{thm:legacy_digits}
+  \lean{BMSZ.Counting.LegacyDigits.Valid, BMSZ.Counting.LegacyDigits.Trace, BMSZ.Counting.LegacyDigits.Trace.unique, BMSZ.Counting.LegacyDigits.zeros}
+  \lean{BMSZ.Counting.LegacyDigits.Scan.start, BMSZ.Counting.LegacyDigits.Scan.step, BMSZ.Counting.LegacyDigits.Scan.rank, BMSZ.Counting.LegacyDigits.Scan.size}
+  \lean{BMSZ.Counting.LegacyDigits.Scan.valid_start, BMSZ.Counting.LegacyDigits.Scan.start_rank, BMSZ.Counting.LegacyDigits.Scan.rank_inj, BMSZ.Counting.LegacyDigits.Scan.rank_lt, BMSZ.Counting.LegacyDigits.Scan.next_rank}
+  \lean{BMSZ.Counting.LegacyDigits.Scan.run, BMSZ.Counting.LegacyDigits.Scan.run_trace, BMSZ.Counting.LegacyDigits.Scan.trace_spec, BMSZ.Counting.LegacyDigits.Scan.enumerate, BMSZ.Counting.LegacyDigits.Scan.trace, BMSZ.Counting.LegacyDigits.Scan.spec}
+  \lean{BMSZ.Counting.LegacyDigits.rStep, BMSZ.Counting.LegacyDigits.cStep, BMSZ.Counting.LegacyDigits.rDigits, BMSZ.Counting.LegacyDigits.cDigits}
+  \lean{BMSZ.Counting.LegacyDigits.r_trace, BMSZ.Counting.LegacyDigits.c_trace, BMSZ.Counting.LegacyDigits.r_pivot, BMSZ.Counting.LegacyDigits.c_pivot, BMSZ.Counting.LegacyDigits.r_stop, BMSZ.Counting.LegacyDigits.c_stop}
+  \lean{BMSZ.Counting.LegacyDigits.mem_rDigits, BMSZ.Counting.LegacyDigits.mem_cDigits, BMSZ.Counting.LegacyDigits.nodup_rDigits, BMSZ.Counting.LegacyDigits.nodup_cDigits, BMSZ.Counting.LegacyDigits.length_rDigits, BMSZ.Counting.LegacyDigits.length_cDigits}
+  \leanok
+  For bounds \(b=(b_1,\ldots,b_k)\) in \(\mathbb N^k\) each iterator
+  visits every vector \(d\) with \(0\le d_i\le b_i\) exactly once.
+  The row iterator starts at \(b\), decrements the first positive entry,
+  restores all earlier entries to their bounds and stops after yielding
+  zero. The column iterator starts at zero, increments the last entry
+  below its bound, sets every later entry to zero and stops after yielding
+  \(b\). The output length is \(\prod_i (b_i+1)\) in both cases,
+  including the empty bounds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put the fastest changing entry first, reversing both lists for the
+  column iterator. Set \(v_i=d_i\) for rows and \(v_i=b_i-d_i\) for
+  columns in scan order. Use the rank
+  \[
+     R(d)=\sum_{i=1}^k v_i\prod_{j<i}(b_j+1).
+  \]
+  Its initial value is \(\prod_i(b_i+1)-1\). The successive remainders
+  determine every digit, so the rank is injective on valid vectors.
+  In a successful update the first nonzero \(v_i\) decreases by one,
+  while all preceding \(v_j\) become \(b_j\). Hence the rank drops by
+  exactly one. Termination occurs at rank zero. Induction on the rank
+  proves that the finite output starting from any valid vector contains
+  exactly the valid vectors of no greater rank, without repetitions.
+  The trace records the terminating yield and is unique by determinism.
+\end{proof}
+
+\begin{corollary}[Actual column index lists]
+  \label{cor:legacy_column_indices}
+  \lean{BMSZ.Counting.LegacyDigits.Groups, BMSZ.Counting.LegacyDigits.sizes, BMSZ.Counting.LegacyDigits.tails, BMSZ.Counting.LegacyDigits.select, BMSZ.Counting.LegacyDigits.cIndices}
+  \lean{BMSZ.Counting.LegacyDigits.select_nil, BMSZ.Counting.LegacyDigits.select_cons, BMSZ.Counting.LegacyDigits.select_zeros, BMSZ.Counting.LegacyDigits.select_last}
+  \lean{BMSZ.Counting.LegacyDigits.select_sublist, BMSZ.Counting.LegacyDigits.select_nodup, BMSZ.Counting.LegacyDigits.select_first, BMSZ.Counting.LegacyDigits.select_inj}
+  \lean{BMSZ.Counting.LegacyDigits.mem_cIndices, BMSZ.Counting.LegacyDigits.nodup_cIndices, BMSZ.Counting.LegacyDigits.length_cIndices, BMSZ.Counting.LegacyDigits.tails_suffixes, BMSZ.Counting.LegacyDigits.of_suffixes, BMSZ.Counting.LegacyDigits.mem_cIndices_iff_suffixes}
+  \lean{BMSZ.Counting.LegacyDigits.mem_select_cIndices, BMSZ.Counting.LegacyDigits.select_unique, BMSZ.Counting.LegacyDigits.columns, BMSZ.Counting.LegacyDigits.columns_apply}
+  \lean{BMSZ.Counting.LegacyDigits.trim, BMSZ.Counting.LegacyDigits.trim_reverse, BMSZ.Counting.LegacyDigits.cDigits_filter, BMSZ.Counting.LegacyDigits.sizes_filter, BMSZ.Counting.LegacyDigits.select_trim, BMSZ.Counting.LegacyDigits.cIndices_filter}
+  \leanok
+  \uses{thm:legacy_digits}
+  Given groups \(G_i\) of column indices, take \(b_i=|G_i|\).
+  The emitted lists are exactly the concatenations of one suffix
+  of each \(G_i\) in order. The first output is the concatenation
+  of the full groups and the last is empty. There are
+  \(\prod_i(|G_i|+1)\) outputs. If the concatenated input has
+  distinct indices, the outputs are distinct and no individual
+  output repeats an index. Deleting all empty groups preserves
+  the entire output list in its original order.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Offset \(d_i\) drops the first \(d_i\) indices of \(G_i\).
+  Every suffix arises by such a deletion, and the output is a sublist
+  of the input concatenation. Under the distinctness hypothesis,
+  filtering the output by membership in the first group recovers
+  its suffix. Its length determines the first offset. Cancel that
+  suffix and proceed by induction. Finally an empty group has
+  bound zero. Its only possible digit is always saturated, so
+  removing it commutes with initialization and every step.
+  Uniqueness of the trace and the empty contribution to the
+  concatenation give the equality in order.
+\end{proof}
+
+\section{The four ordinary filling routines}
+
+\begin{lemma}[Deletion digits and actual positions]
+  \label{lem:legacy_strips}
+  \lean{BMSZ.Counting.LegacyFill.bounds, BMSZ.Counting.LegacyFill.bounds_length, BMSZ.Counting.LegacyFill.Admissible, BMSZ.Counting.LegacyFill.coordinate, BMSZ.Counting.LegacyFill.coordinates}
+  \lean{BMSZ.Counting.LegacyFill.horizontalDigits, BMSZ.Counting.LegacyFill.reverseSizes, BMSZ.Counting.LegacyFill.verticalDigits, BMSZ.Counting.LegacyFill.transposeStrip}
+  \lean{BMSZ.Counting.LegacyFill.cStep, BMSZ.Counting.LegacyFill.rStep, BMSZ.Counting.LegacyFill.cStep_rows, BMSZ.Counting.LegacyFill.rStep_cols}
+  \lean{BMSZ.Counting.LegacyFill.block, BMSZ.Counting.LegacyFill.blocks, BMSZ.Counting.LegacyFill.groups, BMSZ.Counting.LegacyFill.block_bounds, BMSZ.Counting.LegacyFill.mem_block}
+  \lean{BMSZ.Counting.LegacyFill.flatten_blocks, BMSZ.Counting.LegacyFill.flatten_groups, BMSZ.Counting.LegacyFill.sizes_groups, BMSZ.Counting.LegacyFill.selected_groups, BMSZ.Counting.LegacyFill.selected_iff, BMSZ.Counting.LegacyFill.cStep_cols, BMSZ.Counting.LegacyFill.indices_nodup}
+  \lean{BMSZ.Counting.LegacyFill.fillC, BMSZ.Counting.LegacyFill.fillR, BMSZ.Counting.LegacyFill.mem_fillC, BMSZ.Counting.LegacyFill.mem_fillR, BMSZ.Counting.LegacyFill.nodup_fillC, BMSZ.Counting.LegacyFill.nodup_fillR}
+  \leanok
+  \uses{lem:a_strip, def:pieri, thm:legacy_digits, cor:legacy_column_indices}
+  On any input diagram $P$, \texttt{fill\_c} visits once each
+  subdiagram obtained by deleting at most one box per column.
+  The routine \texttt{fill\_r} visits once each subdiagram obtained by
+  deleting at most one box per row. These assertions describe the
+  choices passed to the next routine, before any later rejection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index both axes from zero and write $a_i$ for the length of row $i$.
+  Columns of height $i+1$ form the interval $[a_{i+1},a_i)$.
+  Reading these blocks in decreasing height gives all column
+  indices in order. The offset $b_i$ keeps the first $b_i$ columns
+  of this block unchanged and shortens the remaining ones by one.
+  Row $i$ therefore has length $a_{i+1}+b_i$ after deletion.
+  As $0\le b_i\le a_i-a_{i+1}$, the complement of each digit
+  is exactly the strip coordinate of Lemma~\ref{lem:a_strip}.
+  Corollary~\ref{cor:legacy_column_indices} permits including
+  blocks of size zero. For the other operation transpose the strip
+  correspondence. A column of height $p_j$ loses precisely $d_j$
+  cells, where $0\le d_j\le p_j-p_{j+1}$. Apply
+  Theorem~\ref{thm:legacy_digits} in both cases.
+\end{proof}
+
+\begin{theorem}[Filling each ordinary diagram exactly once]
+  \label{thm:legacy_fill}
+  \lean{BMSZ.Counting.LegacyFill.dSource, BMSZ.Counting.LegacyFill.cSource, BMSZ.Counting.LegacyFill.rowSource, BMSZ.Counting.LegacyFill.lastSource, BMSZ.Counting.LegacyFill.dots}
+  \lean{BMSZ.Counting.LegacyFill.Steps, BMSZ.Counting.LegacyFill.Admitted, BMSZ.Counting.LegacyFill.Run, BMSZ.Counting.LegacyFill.fixedH, BMSZ.Counting.LegacyFill.fixedV, BMSZ.Counting.LegacyFill.pathsOf, BMSZ.Counting.LegacyFill.readSteps}
+  \lean{BMSZ.Counting.LegacyFill.read_admitted, BMSZ.Counting.LegacyFill.paths_read, BMSZ.Counting.LegacyFill.pathsEquiv, BMSZ.Counting.LegacyFill.paintings}
+  \lean{BMSZ.Counting.LegacyFill.column, BMSZ.Counting.LegacyFill.word, BMSZ.Counting.LegacyFill.column_draw, BMSZ.Counting.LegacyFill.left_word, BMSZ.Counting.LegacyFill.right_word}
+  \lean{BMSZ.Counting.LegacyFill.fits, BMSZ.Counting.LegacyFill.fits_iff, BMSZ.Counting.LegacyFill.afterC, BMSZ.Counting.LegacyFill.afterD, BMSZ.Counting.LegacyFill.traces, BMSZ.Counting.LegacyFill.mem_afterC, BMSZ.Counting.LegacyFill.mem_afterD, BMSZ.Counting.LegacyFill.mem_traces}
+  \lean{BMSZ.Counting.LegacyFill.nodup_afterC, BMSZ.Counting.LegacyFill.nodup_afterD, BMSZ.Counting.LegacyFill.nodup_traces, BMSZ.Counting.LegacyFill.runEquiv, BMSZ.Counting.LegacyFill.fill}
+  \lean{BMSZ.Counting.LegacyFill.mem_fill, BMSZ.Counting.LegacyFill.nodup_fill, BMSZ.Counting.LegacyFill.enumeration, BMSZ.Counting.LegacyFill.length_fill}
+  \leanok
+  \uses{lem:legacy_strips, prop:pieri_ordinary, lem:layer_table, thm:enumerate}
+  Fix left and right shapes $P,Q$. In the following table $U,V,W$
+  are the residual diagrams on the active side of the first, second
+  and third deletion. The two sides refer to the original diagrams,
+  including when the routine interchanges its arguments.
+  \[
+    \begin{array}{c|ccc|cc}
+      \gamma & \text{first} & \text{second} & \text{third}
+          & \text{last letter} & \text{common dots}\\ \hline
+      B^\pm & d_R\colon Q\to U & c_L\colon P\to V & r_R\colon U\to W & s_R & V\\
+      C     & d_L\colon P\to U & c_L\colon U\to V & s_R\colon Q\to W & r_L & W\\
+      D     & d_L\colon P\to U & c_L\colon U\to V & r_L\colon V\to W & s_L & Q\\
+      M     & d_R\colon Q\to U & c_L\colon P\to V & r_R\colon U\to W & s_L & W
+    \end{array}
+  \]
+  On a successful last step, filling the dots and appending
+  the deleted letters returns each admissible painted pair once.
+  The resulting list is a permutation of \texttt{PBP.enumerate}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $a_j$ be the remaining column heights on the side of the
+  last letter and $b_j$ the heights on the opposite side.
+  At column $j$, \texttt{fill\_rdot} tests $a_j\ge b_j$ and
+  $a_j-b_j\le a_j-a_{j+1}$. These say $a_{j+1}\le b_j\le a_j$.
+  Beyond the maximum of the two widths all entries are zero.
+  This is exactly the last strip condition. The common dots have
+  shape given by the last column of the table.
+
+  Insert identity steps on the sides where each letter is forbidden.
+  The three choices and the final condition then give the two paths
+  of Proposition~\ref{prop:pieri_ordinary}. Reading the three
+  intermediate shapes gives the inverse, also when some strips
+  are empty. At heights $z\le t\le r\le c\le h$ of the five layers
+  the emitted column is
+  $\bullet^z s^{t-z} r^{r-t} c^{c-r} d^{h-c}$.
+  This is the column read from Lemma~\ref{lem:layer_table}.
+  Lemma~\ref{lem:legacy_strips} makes each of the three choices
+  without repetition. Their successive shapes distinguish the
+  lists at different iterations. Theorem~\ref{thm:enumerate}
+  now gives the permutation assertion.
+\end{proof}
+
+\section{Quaternionic filling in the package}
+
+\begin{theorem}[Quaternionic filling and ordered signatures in \texttt{drc.py}]
+  \label{thm:legacy_star_fill}
+  \lean{BMSZ.Counting.LegacyStarFill.Deletions, BMSZ.Counting.LegacyStarFill.Deletions.restore, BMSZ.Counting.LegacyStarFill.Deletions.strip, BMSZ.Counting.LegacyStarFill.Deletions.recover_retained, BMSZ.Counting.LegacyStarFill.Deletions.retained_recover}
+  \lean{BMSZ.Counting.LegacyStarFill.RDot, BMSZ.Counting.LegacyStarFill.rdot_iff, BMSZ.Counting.LegacyStarFill.CS, BMSZ.Counting.LegacyStarFill.DS, BMSZ.Counting.LegacyStarFill.cs_iff, BMSZ.Counting.LegacyStarFill.ds_iff}
+  \lean{BMSZ.Counting.LegacyStarFill.middleCS, BMSZ.Counting.LegacyStarFill.middleDS, BMSZ.Counting.LegacyStarFill.fillCS, BMSZ.Counting.LegacyStarFill.fillDS}
+  \lean{BMSZ.Counting.LegacyStarFill.cs_left, BMSZ.Counting.LegacyStarFill.cs_right, BMSZ.Counting.LegacyStarFill.ds_left, BMSZ.Counting.LegacyStarFill.ds_right}
+  \lean{BMSZ.Counting.LegacyStarFill.gp_form_CS, BMSZ.Counting.LegacyStarFill.gp_form_DS, BMSZ.Counting.LegacyStarFill.form_CS, BMSZ.Counting.LegacyStarFill.form_DS, BMSZ.Counting.LegacyStarFill.cs_area, BMSZ.Counting.LegacyStarFill.ds_area, BMSZ.Counting.LegacyStarFill.csAt, BMSZ.Counting.LegacyStarFill.dsAt}
+  \leanok
+  \uses{thm:qpaper_paths, prop:pieri_quaternionic, thm:qpaper_columns}
+  Fix any pair of Young diagrams \(P,Q\), with column heights
+  \(p_j,q_j\) indexed from zero and padded by zeros.
+  The successful deletion vectors in \texttt{steps\_CS} and
+  \texttt{steps\_DS} are in bijection with the \(C^*\) and \(D^*\)
+  paintings of \(P,Q\), respectively. Each bijection restricts to
+  every ordered signature. The model reads the cells inside the
+  diagrams and ignores empty columns at the ends of the output tuples.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The outer swap puts \(Q\) first. Both procedures delete
+  \(0\leq d_j\leq q_j-q_{j+1}\) cells from it. The retained heights
+  \(t_j=q_j-d_j\) satisfy \(q_{j+1}\leq t_j\leq q_j\).
+  Thus they define a diagram \(T\), and \(T\) recovers every \(d_j\).
+  On input \(A,B\), the integer test of \texttt{fill\_rdot}
+  is \(a_j\geq b_j\geq a_{j+1}\). The subscript \(j-1\) printed
+  in its docstring should read \(j+1\), as in the implementation.
+
+  In \(C^*\) the inner test takes \(T,P\), giving
+  \(t_{j+1}\leq p_j\leq t_j\). In \(D^*\) the second swap
+  gives \(P,T\), hence \(p_{j+1}\leq t_j\leq p_j\).
+  These are precisely the two intermediate diagrams of
+  Proposition~\ref{prop:pieri_quaternionic}. In column \(j\)
+  the actual words after restoring the swaps are
+  \[
+  \begin{array}{c|cc}
+    & P & Q\\ \hline
+    C^* & \bullet^{p_j} & \bullet^{p_j}s^{t_j-p_j}r^{d_j}\\
+    D^* & \bullet^{t_j}s^{p_j-t_j} & \bullet^{t_j}r^{d_j}.
+  \end{array}
+  \]
+  In particular the additional left column allowed in \(D^*\)
+  consists entirely of \(s\). The function \texttt{countdrcform}
+  counts both copies of every common dot, then \(r,s,c,d\) in
+  that order. Writing \(p=|P|,\ q=|Q|,\ t=|T|\), the signatures
+  returned by \texttt{gp\_form\_CS} and \texttt{gp\_form\_DS} are
+  \[
+      (2p+2(q-t),\,2p+2(t-p)),\qquad (p+q,\,p+q),
+  \]
+  in agreement with Theorem~\ref{thm:qpaper_columns}.
+\end{proof}
+
+\begin{corollary}[Multiplicity one in the emitted lists]
+  \label{cor:legacy_star_lists}
+  \lean{BMSZ.Counting.LegacyDigits.mem_rDigits, BMSZ.Counting.LegacyDigits.nodup_rDigits, BMSZ.Counting.LegacyStarFill.bounds, BMSZ.Counting.LegacyStarFill.valid_iff, BMSZ.Counting.LegacyStarFill.vectors, BMSZ.Counting.LegacyStarFill.mem_vectorsList, BMSZ.Counting.LegacyStarFill.nodup_vectorsList}
+  \lean{BMSZ.Counting.LegacyStarFill.test_iff, BMSZ.Counting.LegacyStarFill.testCS_iff, BMSZ.Counting.LegacyStarFill.testDS_iff, BMSZ.Counting.LegacyStarFill.listCS, BMSZ.Counting.LegacyStarFill.listDS}
+  \lean{BMSZ.Counting.LegacyStarFill.mem_listCS, BMSZ.Counting.LegacyStarFill.mem_listDS, BMSZ.Counting.LegacyStarFill.nodup_listCS, BMSZ.Counting.LegacyStarFill.nodup_listDS}
+  \lean{BMSZ.Counting.LegacyStarFill.allCSAt, BMSZ.Counting.LegacyStarFill.allDSAt, BMSZ.Counting.LegacyStarFill.cs_count, BMSZ.Counting.LegacyStarFill.ds_count}
+  \lean{BMSZ.Counting.LegacyStarFill.listCS_nil, BMSZ.Counting.LegacyStarFill.listDS_nil, BMSZ.Counting.LegacyStarFill.count_signs_eq, BMSZ.Counting.LegacyStarFill.signsCS, BMSZ.Counting.LegacyStarFill.signsDS}
+  \leanok
+  \uses{thm:legacy_star_fill, thm:qpaper_columns, thm:legacy_digits}
+  On any fixed pair of shapes the two list procedures each emit
+  every legal painting exactly once. For good-parity partitions
+  with the shapes of (8.9), the entry of \texttt{count\_signs} at
+  any ordered signature agrees with the corresponding
+  \texttt{countC} or \texttt{countD}, with missing keys read as zero.
+  This includes the empty \(D^*\) input.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The row deletion iterator lists every vector bounded componentwise
+  by the successive differences of the \(q_j\) once. Padding by
+  zeros and cropping at the width of \(Q\) are inverse. The inner
+  loop needs only the maximum of the two regularized widths since
+  all later tests compare zeros. Filtering the iterator and applying
+  Theorem~\ref{thm:legacy_star_fill} proves completeness and uniqueness.
+  By Theorem~\ref{thm:qpaper_columns} every nonempty primitive
+  selection contributes an empty list. The signature filter on
+  the remaining list counts precisely the prescribed cell fibre.
+  This calculation concerns the filling and signature functions,
+  independently of any further calls made by the reporting code.
+\end{proof}
+
+\section{The complete signature report}
+
+\begin{theorem}[The enumeration and both counters on the same input]
+  \label{thm:legacy_report}
+  \lean{BMSZ.Counting.LegacyFill.byMask, BMSZ.Counting.LegacyFill.bySize, BMSZ.Counting.LegacyFill.byMask_perm, BMSZ.Counting.LegacyFill.bySize_perm, BMSZ.Counting.LegacyFill.bySize_nodup, BMSZ.Counting.LegacyFill.total_size}
+  \lean{BMSZ.Counting.LegacyFill.untagged, BMSZ.Counting.LegacyFill.mem_untagged, BMSZ.Counting.LegacyFill.nodup_untagged, BMSZ.Counting.LegacyFill.entry, BMSZ.Counting.LegacyFill.entry_eq}
+  \lean{BMSZ.Counting.LegacyFill.columnKey, BMSZ.Counting.LegacyFill.bEntry, BMSZ.Counting.LegacyFill.bEntry_eq, BMSZ.Counting.LegacyFill.reported, BMSZ.Counting.LegacyFill.columnSum, BMSZ.Counting.LegacyFill.columnSum_eq}
+  \lean{BMSZ.Counting.LegacyFill.reported_eq, BMSZ.Counting.LegacyFill.sum_checked, BMSZ.Counting.LegacyFill.displayed_value, BMSZ.Counting.LegacyFill.displayed_CS, BMSZ.Counting.LegacyFill.displayed_DS, BMSZ.Counting.LegacyFill.empty_DS}
+  \leanok
+  \uses{thm:legacy_shape_enumeration, thm:legacy_fill, cor:legacy_star_lists, cor:legacy_tag_count, thm:legacy_checked, cor:legacy_star_coeff, thm:legacy_star_ds}
+  For all six types take a good-parity input and an admissible
+  ordered signature $z$. In type $B$ exchange coordinates when the
+  first coordinate is odd. For the remaining types keep the order.
+  Summing the entries in that column of the enumeration in
+  \texttt{drc.py} gives the validated count for $z$.
+  This proves the hypothesis on the input list in
+  Corollary~\ref{cor:legacy_tag_count} for these loops.
+
+  For the ordinary types the separate output of \texttt{countunip}
+  gives this column sum after the factor of
+  Theorem~\ref{thm:legacy_checked}. For $C^*$ its coefficient
+  equals the column sum. For $D^*$ the two numbers agree on nonempty
+  inputs. At the empty $D^*$ input the column sum is one, while the
+  separate counter fails its inner assertion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:legacy_shape_enumeration} gives a distinct key
+  for each selection in both loop orders. For an ordinary label
+  the combined output without attached selection is a permutation
+  of the source family with its second coordinates erased.
+  Theorem~\ref{thm:legacy_fill} gives the exact list at each key.
+  Reading the symbols gives the ordered signature, with the exterior
+  label determined as in Corollary~\ref{cor:legacy_tag_count} in
+  type $B$. Each ordinary row contributes the same coefficient.
+  For the two quaternionic types apply
+  Corollary~\ref{cor:legacy_star_lists}. Only the empty selection
+  can contribute. Summing proves the first assertion. Substitute in
+  the counting identities, including Theorem~\ref{thm:legacy_star_ds}
+  at the empty input, to obtain the comparison of return values.
+\end{proof}
+
+\section{The first-pair branch of the recursive bijection}
+
+\begin{theorem}[Column words before descent]
+  \label{thm:legacy_twist}
+  \lean{BMSZ.Counting.LegacyTwist.read, BMSZ.Counting.LegacyTwist.wordsC, BMSZ.Counting.LegacyTwist.twistC, BMSZ.Counting.LegacyTwist.twistM}
+  \lean{BMSZ.Counting.LegacyTwist.valid_length, BMSZ.Counting.LegacyTwist.adjacent_iff, BMSZ.Counting.LegacyTwist.wordsC_eq, BMSZ.Counting.LegacyTwist.twistC_symm}
+  \lean{BMSZ.Counting.LegacyTwist.twistC_eq, BMSZ.Counting.LegacyTwist.tr_eq, BMSZ.Counting.LegacyTwist.twistM_eq, BMSZ.Counting.LegacyTwist.undoCM_read}
+  \lean{BMSZ.Counting.LegacyTwist.reg, BMSZ.Counting.LegacyTwist.reg_eq, BMSZ.Counting.LegacyTwist.packed, BMSZ.Counting.LegacyTwist.undoCM_packed}
+  \leanok
+  \uses{def:counting_cm, def:shapeShiftC_inverse, def:translateM}
+  Let the dual partition have good parity in type $C$ or $\widetilde C$,
+  let $w$ be an admissible selection and take any painting for $w$.
+  The word operations in \texttt{standalone.py}, lines 1344--1351,
+  give exactly the painting of Definition~\ref{def:counting_cm}
+  before naive descent, for $w\setminus\{0\}$. This holds entry by
+  entry and for the finite tuples after \texttt{reg\_drc}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:10_3_C, lem:10_3_M, prop:pair_shift_first}
+  An absent first pair leaves every word fixed. When it is selected,
+  the metaplectic branch exchanges the first left and right words and
+  simultaneously swaps $c,d$ and $r,s$ in them, fixing the dot
+  (lines 962 and 1003--1013). Empty partners are allowed.
+
+  In type $C$ write $f,g$ for the first two left words and $h$ for the
+  first right word. Set $m=|f|-1$ and $k=|h|$. The shape inequalities
+  give $k<m$, so the length parameter in line 1031 is $m-k-1\ge0$.
+  The penultimate letter of $f$ is $c$ or $r$. For $c$, the guarded
+  test $k>0$ and $f_{k-1}=r$ determines whether to append $cd$ to
+  the first $k-1$ letters or a dot to the first $k$ letters.
+  For $r$, the cell $g_k=c$ forces $|g|=k+1$, since $g$ has the
+  same height after erasing the first decision and the new first
+  left column has height $k+1$. Thus line 1044 tests exactly
+  $g_k=c$ and $f_m=d$. In that case the $k$-letter prefixes of $f,g$
+  acquire a dot and $r$, respectively. Otherwise the prefix of $f$
+  acquires $f_m$. The second left word changes only in the exceptional
+  case. The right word acquires $m-k$ letters $s$, with the first
+  replaced by a dot precisely when the left word ends in a dot.
+
+  The resulting words equal the inverse shift, including the unchanged
+  columns. Beyond the first slot each side retains its original column
+  heights. The emitted slots therefore cover the whole new shape.
+  Nonempty columns form an initial segment of each Young diagram, so
+  filtering out every empty word gives its canonical finite tuple.
+\end{proof}
+
+\begin{theorem}[Faithfulness of finite column tuples]
+  \label{thm:legacy_packed}
+  \lean{BMSZ.Counting.LegacyTwist.tuple, BMSZ.Counting.LegacyTwist.tuple_column, BMSZ.Counting.LegacyTwist.tuple_height, BMSZ.Counting.LegacyTwist.tuple_paint, BMSZ.Counting.LegacyTwist.tuple_injective}
+  \lean{BMSZ.Counting.LegacyTwist.packed_tuple, BMSZ.Counting.LegacyTwist.packed_read, BMSZ.Counting.LegacyTwist.packed_eq_iff, BMSZ.Counting.LegacyTwist.packed_eq_iff_of_label}
+  \lean{BMSZ.Counting.LegacyTwist.labelled_injective, BMSZ.Counting.LegacyTwist.packed_injective, BMSZ.Counting.LegacyTwist.packed_paintings, BMSZ.Counting.LegacyTwist.packed_run_injective}
+  \leanok
+  \uses{thm:legacy_twist, thm:legacy_fill}
+  For arbitrary paintings $s,t$, equality of the two finite column
+  tuples is equivalent to $P_s=P_t$ and $Q_s=Q_t$ as painted diagrams.
+  If the labels agree, this is equivalent to $s=t$. Including the label
+  gives an injective key on all paintings. On fixed input shapes and a
+  fixed label, the finite tuple pair also determines the filling run.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The filling and the twist both read a column with
+  \texttt{LegacyFill.column}. Reading past the finite tuple gives the
+  empty word. Its length convention recovers every column height,
+  including zero. Reading a letter past the end of a word gives a dot,
+  recovering the paint function on the whole grid. This recovers each
+  diagram and hence the painting once the label is known.
+  Applying the two word formulas of Theorem~\ref{thm:legacy_fill}
+  to the finite ranges on the left and right identifies the tuple pair
+  produced by the strips. The equivalence there recovers the run.
+\end{proof}
+
+\section{Reading the special shape directly}
+
+\begin{theorem}[The direct and dictionary special columns]
+  \label{thm:legacy_special}
+  \lean{BMSZ.Counting.LegacySpecial.Columns, BMSZ.Counting.LegacySpecial.pad, BMSZ.Counting.LegacySpecial.pad_two, BMSZ.Counting.LegacySpecial.pad_head, BMSZ.Counting.LegacySpecial.scanB, BMSZ.Counting.LegacySpecial.scanM, BMSZ.Counting.LegacySpecial.scanOdd}
+  \lean{BMSZ.Counting.LegacySpecial.scanB_eq, BMSZ.Counting.LegacySpecial.scanM_eq, BMSZ.Counting.LegacySpecial.scanOdd_eq, BMSZ.Counting.LegacySpecial.clean, BMSZ.Counting.LegacySpecial.specialRaw, BMSZ.Counting.LegacySpecial.compare_raw}
+  \lean{BMSZ.Counting.LegacySpecial.direct, BMSZ.Counting.LegacySpecial.direct_eq, BMSZ.Counting.LegacySpecial.failure, BMSZ.Counting.LegacySpecial.canonical, BMSZ.Counting.LegacySpecial.table, BMSZ.Counting.LegacySpecial.table_eq, BMSZ.Counting.LegacySpecial.table_empty}
+  \leanok
+  \uses{thm:legacy_shape_key, thm:legacy_shape_enumeration}
+  In the four ordinary types, the two lists of column heights from
+  \texttt{dpart\_to\_bipartition} are precisely the entry at the
+  empty selection in \texttt{dpart2Wrepns\_with\_wp}, except on
+  empty $D$. This is the only legal input on which the direct
+  routine makes an invalid read. Its dictionary entry consists
+  of two empty lists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compare the loops by induction, consuming two rows at a time.
+  The first row in $B$ goes to the right, with missing value zero.
+  Positive rows prevent the loop from stopping at an interior pair.
+  In $\widetilde C$, padding the list to even length adds exactly the
+  missing partner. Both loops give heights $(x/2,y/2)$.
+
+  In $C$ the list is padded to odd length. In $D$ removing the
+  first row from a nonempty list padded to even length leaves the
+  same odd-length padding on the tail. The paired heights in
+  left-right order are $((y+1)/2,(x-1)/2)$. For a lone row of
+  length $x$, both loops record $(x-1)/2$ on the right. The zero
+  on the left is written in $C$ and omitted in $D$. Filtering
+  already makes the lists agree before sorting. When the $D$
+  input is empty, padding leaves it empty and the first read
+  fails. The padded dictionary loop instead reads its sentinel
+  $-1$ and produces the left height zero.
+\end{proof}
+
+\begin{theorem}[The direct list and its cardinality]
+  \label{thm:legacy_direct_list}
+  \lean{BMSZ.Counting.LegacySpecial.generate, BMSZ.Counting.LegacySpecial.generate_key, BMSZ.Counting.LegacySpecial.DRC, BMSZ.Counting.LegacySpecial.drcs, BMSZ.Counting.LegacySpecial.selected, BMSZ.Counting.LegacySpecial.from_table, BMSZ.Counting.LegacySpecial.drcs_eq, BMSZ.Counting.LegacySpecial.same_order}
+  \lean{BMSZ.Counting.LegacySpecial.selected_perm, BMSZ.Counting.LegacySpecial.selected_nodup, BMSZ.Counting.LegacySpecial.selected_length, BMSZ.Counting.LegacySpecial.counted}
+  \leanok
+  \uses{thm:legacy_special, thm:legacy_fill, thm:legacy_packed, thm:legacy_report}
+  For every admissible input other than empty $D$, the standalone
+  \texttt{dpart2drc} returns the same list, in the same order, as
+  filling the dictionary entry at the empty selection. It contains
+  every special pair of column tuples exactly once and its length
+  equals \texttt{countPBP}. For each individual selection the
+  dictionary list has this same length, including at empty $D$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The column-length parser recovers the two Young diagrams.
+  Both paths call the same filling loop. The resulting list is
+  a permutation of the abstract enumeration. Packing retains
+  injectivity at a fixed label, and selection independence gives
+  the length. At empty $D$ only the dictionary call is available.
+\end{proof}
+
+\begin{theorem}[Reading the signature and bit from finite tuples]
+  \label{thm:legacy_attributes}
+  \lean{BMSZ.Counting.LegacyTwist.countSymbol, BMSZ.Counting.LegacyTwist.signature, BMSZ.Counting.LegacyTwist.firstD, BMSZ.Counting.LegacyTwist.epsilon}
+  \lean{BMSZ.Counting.LegacyTwist.tuple_count, BMSZ.Counting.LegacyTwist.countSymbol_packed, BMSZ.Counting.LegacyTwist.signature_packed, BMSZ.Counting.LegacyTwist.firstD_tuple, BMSZ.Counting.LegacyTwist.epsilon_packed}
+  \leanok
+  \uses{thm:legacy_packed}
+  For every ordinary painted bipartition $\tau$, the word counts in
+  \texttt{standalone.py}, lines 336--339 and 687--708, with its exterior
+  label, give its ordered signature. The test on the two first words in
+  lines 711--722 gives exactly $\varepsilon_\tau$. Both statements
+  allow either side to be empty.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:legacy_packed}
+  For each letter, partition the cells carrying it by column. Row indices
+  in each part correspond bijectively to occurrences in the column word.
+  Summing over both tuples counts the two occurrences of each common dot.
+  Substitution gives the signature, including the extra unit in the first
+  coordinate for $B^+$ and in the second for $B^-$. On each side, reading
+  a missing first word as the empty word makes membership of $d$ equivalent
+  to the existence of a first-column cell carrying $d$. The disjunction
+  of the two tests is precisely the condition for the bit to be zero.
+\end{proof}
+
+\begin{corollary}[All entries of \texttt{compute\_all\_pbp}]
+  \label{cor:legacy_records}
+  \lean{BMSZ.Counting.LegacySpecial.labels, BMSZ.Counting.LegacySpecial.mem_labels, BMSZ.Counting.LegacySpecial.labels_nodup, BMSZ.Counting.LegacySpecial.retag, BMSZ.Counting.LegacySpecial.Record, BMSZ.Counting.LegacySpecial.report, BMSZ.Counting.LegacySpecial.rowOf, BMSZ.Counting.LegacySpecial.report_packed, BMSZ.Counting.LegacySpecial.row_injective}
+  \lean{BMSZ.Counting.LegacySpecial.records, BMSZ.Counting.LegacySpecial.computeAllPBP, BMSZ.Counting.LegacySpecial.computeAllPBP_eq, BMSZ.Counting.LegacySpecial.nodup_records, BMSZ.Counting.LegacySpecial.length_records, BMSZ.Counting.LegacySpecial.mem_records}
+  \leanok
+  \uses{thm:legacy_direct_list, thm:legacy_attributes}
+  Except at empty $D$, the records consist exactly of the pair of
+  column tuples, the exterior label, the ordered signature and the
+  bit of each legal special painting. There are no duplicates.
+  The length is twice \texttt{countPBP} in $B$ and equals
+  \texttt{countPBP} in the other ordinary types.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Pair each tuple with the permitted labels in the order of the
+  inner loop. The two $B$ labels use the same shapes and allowed
+  letters, so either can be restored without changing the words.
+  Theorem~\ref{thm:legacy_attributes} computes the last two fields.
+  The first two fields recover the labelled painting. Taking
+  lengths in the product list gives the assertion.
+\end{proof}
+
+\begin{theorem}[The four string routines for naive descent]
+  \label{thm:legacy_naive_fill}
+  \lean{BMSZ.Construction.LegacySelection.lowCount, BMSZ.Construction.LegacySelection.lowCount_eq, BMSZ.Construction.LegacySelection.replaceLow, BMSZ.Construction.LegacySelection.lowerWord}
+  \lean{BMSZ.Construction.LegacySelection.fill, BMSZ.Construction.LegacySelection.fill_eq, BMSZ.Construction.LegacySelection.tag, BMSZ.Construction.LegacySelection.tag_eq}
+  \lean{BMSZ.Construction.LegacySelection.Tuples, BMSZ.Construction.LegacySelection.unpack, BMSZ.Construction.LegacySelection.unpack_eq, BMSZ.Construction.LegacySelection.zipWidth}
+  \lean{BMSZ.Construction.LegacySelection.zipWidth_eq, BMSZ.Construction.LegacySelection.fillPacked, BMSZ.Construction.LegacySelection.fill_packed_eq, BMSZ.Construction.LegacySelection.runNaive}
+  \lean{BMSZ.Construction.LegacySelection.runNaive_eq, BMSZ.Construction.LegacySelection.regPacked, BMSZ.Construction.LegacySelection.regPacked_fillPacked}
+  \leanok
+  \uses{lem:redistribute, thm:naive_unique, lem:selected_tag, thm:legacy_twist, thm:legacy_packed}
+  For every ordinary painted bipartition, the finite column tuples
+  and label returned by \texttt{naive\_descent} are those of its
+  naive descent. This includes both signs of $B$ and empty sides.
+  Filtering empty words again leaves the tuples unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a column word $a$, let $v(a)$ count dots and letters $s$.
+  In a prefix of length $m$ their count is the minimum of $m$ and
+  the low layer height, by monotonicity. In particular the two string
+  counts add to that height. Call the shifted side $U$ and the
+  retained side $V$. After deletion, pair columns of $U$ and $V$
+  as words $a,b$, using the empty word for a missing column.
+  Put $u=v(a)$ and $v=v(b)$. The original row condition and dot
+  matching give $u\leq v$, since every low cell in the shifted
+  column has a dot to its left in the original diagram.
+  The two new words are
+  \[
+    \bullet^u\,\operatorname{drop}_u(a),\qquad
+    \bullet^u s^{v-u}\,\operatorname{drop}_v(b).
+  \]
+  This gives the two cases in which the right word is entirely low
+  by substituting its length for its count. The new words have the
+  same lengths as $a,b$. Hence the maximum of the two widths after
+  deletion suffices, and removing empty words gives the finite tuples.
+  The $M$ label tests $c$ in the original first left column. All
+  other labels are determined by the input type.
+\end{proof}
+
+\begin{theorem}[When direct C and M calls give the Counting descent]
+  \label{thm:legacy_selection_cm}
+  \lean{BMSZ.Construction.LegacySelection.CM.prepared, BMSZ.Construction.LegacySelection.CM.absent, BMSZ.Construction.LegacySelection.CM.excess, BMSZ.Construction.LegacySelection.CM.excess_pos}
+  \lean{BMSZ.Construction.LegacySelection.CM.heights, BMSZ.Construction.LegacySelection.CM.shapes_iff, BMSZ.Construction.LegacySelection.CM.direct_iff, BMSZ.Construction.LegacySelection.CM.target_iff}
+  \lean{BMSZ.Construction.LegacySelection.CM.run, BMSZ.Construction.LegacySelection.CM.run_eq, BMSZ.Construction.LegacySelection.CM.prepare, BMSZ.Construction.LegacySelection.CM.prepare_eq}
+  \lean{BMSZ.Construction.LegacySelection.CM.run_prepared, BMSZ.Construction.LegacySelection.CM.run_direct_iff, BMSZ.Construction.LegacySelection.CM.run_cells}
+  \leanok
+  \uses{thm:legacy_naive_fill, thm:legacy_twist, def:counting_cm, lem:counting_cm_inj, lem:weyl_columns, thm:descent_colors, lem:selected_tag}
+  Fix a good-parity partition of type $C$ or $M$, a legal selection
+  $w$, and a painting of that shape. In Counting \S10.4, a direct call
+  to \texttt{descent} on the given painting returns the correct shapes
+  if and only if $0\notin w$. The same criterion holds for equality
+  of the complete output, including the label. For a nonempty orbit
+  input it also characterizes membership in the prescribed family
+  of descended paintings. These equivalences are independent of
+  the optional argument \texttt{wp}.
+
+  If $0\in w$, the first column on the left for $C$, or on the right
+  for $M$, is too tall by $(r_1-r_2)/2$ boxes. Every other column
+  has the correct height. Applying the inverse first-pair change
+  when $0\in w$ and leaving the painting alone otherwise gives the
+  correct output on every cell and the correct label for every $w$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In these two branches the function only performs naive descent
+  and filters empty words again. The optional argument is unused.
+  The Counting map applies naive descent to the painting at
+  $w\setminus\{0\}$ obtained by the inverse change. Its finite
+  tuples are those obtained by the preprocessing step of
+  \texttt{build\_pbp\_bijection}. When $0\notin w$ that change
+  is the identity.
+
+  When $0\in w$, the first pair is primitive, so $r_1-r_2$ is
+  positive and even. In $C$ the retained first height before and
+  after the change is $(r_1+1)/2$ and $(r_2+1)/2$, respectively.
+  In $M$ the corresponding heights are $r_1/2$ and $r_2/2$.
+  All later pair choices agree and the other first column is deleted.
+  This proves the asserted excess, also for $M$ with $r_2=0$.
+  The target family has fixed shapes even when the orthogonal label
+  has two signs. Thus a discrepancy in height excludes membership
+  regardless of the label. The label alone can still agree, as
+  described in Lemma~\ref{lem:selected_tag}.
+\end{proof}
+
+\begin{theorem}[Full orthogonal output with or without a selection]
+  \label{thm:legacy_orthogonal_words}
+  \lean{BMSZ.Construction.LegacySelection.Patch, BMSZ.Construction.LegacySelection.edit, BMSZ.Construction.LegacySelection.changed, BMSZ.Construction.LegacySelection.edit_tuple, BMSZ.Construction.LegacySelection.edit_iff}
+  \lean{BMSZ.Construction.LegacySelection.isRD, BMSZ.Construction.LegacySelection.patchLB, BMSZ.Construction.LegacySelection.patchRB, BMSZ.Construction.LegacySelection.patchD, BMSZ.Construction.LegacySelection.runB, BMSZ.Construction.LegacySelection.runD}
+  \lean{BMSZ.Construction.LegacySelection.two_columns, BMSZ.Construction.LegacySelection.patchLB_eq, BMSZ.Construction.LegacySelection.patchRB_eq, BMSZ.Construction.LegacySelection.patchD_eq}
+  \lean{BMSZ.Construction.LegacySelection.filtered, BMSZ.Construction.LegacySelection.finish, BMSZ.Construction.LegacySelection.finishB, BMSZ.Construction.LegacySelection.finishD, BMSZ.Construction.LegacySelection.same_target}
+  \lean{BMSZ.Construction.LegacySelection.trueOutput, BMSZ.Construction.LegacySelection.runB_iff, BMSZ.Construction.LegacySelection.unchanged_right, BMSZ.Construction.LegacySelection.runD_iff}
+  \lean{BMSZ.Construction.LegacySelection.inferB, BMSZ.Construction.LegacySelection.inferD, BMSZ.Construction.LegacySelection.flag, BMSZ.Construction.LegacySelection.callB, BMSZ.Construction.LegacySelection.callD}
+  \lean{BMSZ.Construction.LegacySelection.defaultB, BMSZ.Construction.LegacySelection.defaultD, BMSZ.Construction.LegacySelection.checkedB, BMSZ.Construction.LegacySelection.checkedD}
+  \leanok
+  \uses{thm:legacy_naive_fill, thm:legacy_selection_b, thm:legacy_selection_d, thm:legacy_packed}
+  On each painting of a selected shape for a nonempty ordinary
+  good-parity input of type $B$ or $D$, omitting \texttt{wp} returns
+  exactly the two column tuples and the label of the Counting descent.
+  An explicit selection with index $0$ has the same output.
+  The original explicit selection with index $1$ agrees if and only if
+  none of the corresponding exceptions in
+  Theorems~\ref{thm:legacy_selection_b} and~\ref{thm:legacy_selection_d}
+  occurs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply each edit at the original row and column indices of the
+  naive output. Its two shapes and its label already agree with
+  the desired target. The words in each finite tuple are nonempty,
+  and editing preserves their lengths. Thus the final deletion of
+  empty words changes nothing. Equality of these tuples is equivalent
+  to equality on every box. The edits on those boxes are precisely
+  the corrections analysed in the two cited theorems.
+
+  In $D$ the default height test detects $0\in w$ exactly. In $B$
+  the default inequality $c_2(Q)\geq c_1(P)+2$ implies $0\in w$.
+  If the inequality fails the test returns false. Neither outcome
+  can give the exceptional combination of a true flag and $0\notin w$.
+  The final right-column correction is included in this argument.
+\end{proof}
+
+\section{Checking the special descent list}
+
+\begin{theorem}[The actual target of \texttt{verify\_descent}]
+  \label{thm:legacy_descent_check}
+  \lean{BMSZ.Construction.LegacyDescentCheck.Item, BMSZ.Construction.LegacyDescentCheck.encode, BMSZ.Construction.LegacyDescentCheck.project, BMSZ.Construction.LegacyDescentCheck.project_report, BMSZ.Construction.LegacyDescentCheck.Accepted}
+  \lean{BMSZ.Construction.LegacyDescentCheck.accepted, BMSZ.Construction.LegacyDescentCheck.run, BMSZ.Construction.LegacyDescentCheck.Safe, BMSZ.Construction.LegacyDescentCheck.safe, BMSZ.Construction.LegacyDescentCheck.packed_nil}
+  \lean{BMSZ.Construction.LegacyDescentCheck.empty_B, BMSZ.Construction.LegacyDescentCheck.run_special, BMSZ.Construction.LegacyDescentCheck.empty_M, BMSZ.Construction.LegacyDescentCheck.Genuine, BMSZ.Construction.LegacyDescentCheck.Genuine}
+  \lean{BMSZ.Construction.LegacyDescentCheck.genuine, BMSZ.Construction.LegacyDescentCheck.genuine_output, BMSZ.Construction.LegacyDescentCheck.Pass, BMSZ.Construction.LegacyDescentCheck.items, BMSZ.Construction.LegacyDescentCheck.testItems}
+  \lean{BMSZ.Construction.LegacyDescentCheck.accepts_source, BMSZ.Construction.LegacyDescentCheck.items_eq, BMSZ.Construction.LegacyDescentCheck.testItems_eq, BMSZ.Construction.LegacyDescentCheck.record_correct}
+  \leanok
+  \uses{thm:legacy_verify, thm:legacy_direct_list, cor:legacy_records, thm:legacy_selection_cm, thm:legacy_orthogonal_words, thm:cm_descent_total}
+  Fix an admissible input of type $B,C,D$ or $M$. The external
+  argument \texttt{B} gives two internal labels $B^+,B^-$, in that
+  order. Except at empty $D$, the list entering the verification loop
+  equals the list of records of Corollary~\ref{cor:legacy_records}
+  after retaining only their two column tuples and label.
+  The preliminary $B$ test accepts both labels for every pair.
+
+  For each record represented by $\tau$, the default call
+  \texttt{descent(drc,rt,dpart)} returns exactly the encoded
+  $\nabla\tau$ with its actual label. Both the source and the target
+  satisfy the full painting conditions and the strict checker recovers
+  them. The target belongs to the special shape obtained by deleting
+  the first row of the input. At empty $M$ its label is $B^+$.
+  At empty $B$ each label gives the empty $M$ painting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The input test follows from Theorem~\ref{thm:legacy_verify} applied
+  to each of the two genuine $B$ paintings. The call supplies no
+  selection argument. In $C,M$ the empty selection requires no
+  preliminary shift. In nonempty $B,D$ the default word corrections
+  give the selected descent, which agrees with ordinary special
+  descent because the first pair is absent. For the direct subscripts,
+  the first left word after naive descent has the original first
+  height in $B$ and the original second height in $D$. The second
+  height is bounded by the first. Thus the guards on the corrections
+  suffice whenever they access these words. The empty cases follow
+  from the empty column tuples and the first-column label rule in $M$.
+  Special descent preserves membership in the prescribed smaller
+  shape. This supplies the strict validity independently of whether
+  the weaker test can accept other words.
+\end{proof}
+
+\begin{corollary}[The two counters]
+  \label{cor:legacy_descent_counts}
+  \lean{BMSZ.Construction.LegacyDescentCheck.items_success, BMSZ.Construction.LegacyDescentCheck.items_nodup, BMSZ.Construction.LegacyDescentCheck.record_passes_iff, BMSZ.Construction.LegacyDescentCheck.step, BMSZ.Construction.LegacyDescentCheck.verifyDescent}
+  \lean{BMSZ.Construction.LegacyDescentCheck.loop, BMSZ.Construction.LegacyDescentCheck.labels_length, BMSZ.Construction.LegacyDescentCheck.verify_descent, BMSZ.Construction.LegacyDescentCheck.verify_descent_iff, BMSZ.Construction.LegacyDescentCheck.verify_empty}
+  \leanok
+  \uses{thm:legacy_descent_check, cor:legacy_records}
+  A record is tested and passes precisely when the direct call
+  returns and the record comes from a special painting of the given
+  ordinary type, with its own label, signature and $\epsilon$.
+  No record occurs twice. For $a=\texttt{countPBP}$ the returned
+  pair of counters is
+  \[
+     (\mathrm{passed},\mathrm{failed})=
+       \begin{cases}
+         (2a,0)&\text{in }B,\\
+         (a,0)&\text{in }C,M\text{ and nonempty }D .
+       \end{cases}
+  \]
+  At empty $B,M$ we have $a=1$. At empty $D$ the direct call
+  fails before the loop and there is no returned pair.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The product of the special list with the label list has no
+  repetitions. By Theorem~\ref{thm:legacy_descent_check} every
+  iteration increments the first counter. Induction on the list
+  adds its length to that counter and preserves the second.
+\end{proof}
+
+\section{The symplectic lookup and the exterior label}
+
+\begin{theorem}[The \(C,\widetilde C\) inverse-descent table]
+  \label{thm:legacy_lookup_cm}
+  \lean{DualPart.Counting.LegacyLookupCM.Keys, DualPart.Counting.LegacyLookupCM.descend, DualPart.Counting.LegacyLookupCM.lookup, DualPart.Counting.LegacyLookupCM.key, DualPart.Counting.LegacyLookupCM.key_injective, DualPart.Counting.LegacyLookupCM.special_injective, DualPart.Counting.LegacyLookupCM.special_iff}
+  \lean{DualPart.Counting.LegacyLookupCM.untag, DualPart.Counting.LegacyLookupCM.raw, DualPart.Counting.LegacyLookupCM.raw_eq_iff, DualPart.Counting.LegacyLookupCM.signedChange, DualPart.Counting.LegacyLookupCM.tagged, DualPart.Counting.LegacyLookupCM.tagged_cells}
+  \lean{DualPart.Counting.LegacyLookupCM.request, DualPart.Counting.LegacyLookupCM.request_eq, DualPart.Counting.LegacyLookupCM.hit_iff, DualPart.Counting.LegacyLookupCM.all_hit_iff, DualPart.Counting.LegacyLookupCM.keys_nodup}
+  \leanok
+  \uses{lem:counting_cm_inj, thm:counting_cm_image, lem:counting_bd_erase}
+  Fix a good-parity input with first row \(x>0\), remaining rows
+  \(\lambda\), and primitive selection \(w\). Let \(y\) be the first
+  row of \(\lambda\), zero for the empty partition. Write
+  \(v=\{i-1\mid i\in w,\ i>0\}\). First apply the inverse
+  shape change for index zero if needed. The two painted diagrams
+  and the target label of the resulting descent form the key.
+
+  On the special shape these keys occur without repetition in
+  any enumeration order. A tagged painting on the lower special
+  shape has a unique preimage exactly when
+  \[
+       x=y\quad\Longrightarrow\quad
+       \text{its tail class differs from }\mathrm{SS}.
+  \]
+  For the recursive call, suppose \(e\) pairs the lower diagrams at
+  selection \(v\) bijectively with the lower special diagrams, using
+  \(B^+\) as the representative in type \(B\). Write \(\widehat e\)
+  for application of \(e\) followed by restoration of the saved
+  label. Every requested key occurs if and only if, when \(x=y\),
+  \(\widehat e\) sends every lower painting outside \(\mathrm{SS}\)
+  to a painting outside \(\mathrm{SS}\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The label and the two diagrams determine the tagged painting.
+  Theorem~\ref{thm:counting_cm_image} identifies the image for
+  selection \(w\) with precisely the lower paintings at \(v\)
+  satisfying the displayed test. It also identifies the special
+  image by taking \(w=\varnothing\). The recursive call forgets
+  exactly the label. Restoring that label produces precisely
+  the key of \(\widehat e\) on the lower painting. Apply the two
+  image descriptions to get both directions.
+\end{proof}
+
+\begin{corollary}[Restoring a saved \(B\) label]
+  \label{cor:legacy_lookup_cm}
+  \lean{DualPart.Counting.LegacyLookupCM.lowerC, DualPart.Counting.LegacyLookupCM.flip_tail, DualPart.Counting.LegacyLookupCM.flip_preserves, DualPart.Counting.LegacyLookupCM.class_perm, DualPart.Counting.LegacyLookupCM.Preserves, DualPart.Counting.LegacyLookupCM.signedChange_preserves, DualPart.Counting.LegacyLookupCM.tagged_preserves}
+  \lean{DualPart.Counting.LegacyLookupCM.transport, DualPart.Counting.LegacyLookupCM.step, DualPart.Counting.LegacyLookupCM.step_eq, DualPart.Counting.LegacyLookupCM.step_signature, DualPart.Counting.LegacyLookupCM.step_key, DualPart.Counting.LegacyLookupCM.unique_hit, DualPart.Counting.LegacyLookupCM.step_shortcut, DualPart.Counting.LegacyLookupCM.step_empty}
+  \lean{DualPart.Counting.LegacyLookupCM.fetch, DualPart.Counting.LegacyLookupCM.fetch_key, DualPart.Counting.LegacyLookupCM.fetch_step}
+  \leanok
+  \uses{thm:legacy_lookup_cm, cor:signature_labels, thm:selected_tag_pairs}
+  Suppose the lower bijection preserves signature and the multiset
+  of tail letters in (10.7). Then the inverse-table step is itself
+  a bijection. The corresponding descents agree in label, signature
+  and tail class. Looking up the requested key in the special list
+  returns exactly that step.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Changing \(B^+\) to \(B^-\) replaces each \(c\) of the selected
+  tail by \(s\). Indeed the right alphabet excludes \(c\), so the
+  only letter that can change is the additional boundary symbol.
+  Applying this substitution on both sides preserves permutation
+  of the tail words. The signature changes by the same fixed
+  displacement on both sides. Consequently \(\widehat e\)
+  preserves the signature and the class for each saved label.
+  It restricts to a bijection between the two key sets, and the
+  inverse special descent completes the step.
+
+  With the identity table at the empty lower selection, this rule
+  fixes the upper empty selection. When only index zero is selected
+  it returns the inverse shape change directly, as in the early
+  return of \texttt{build\_pbp\_bijection}. In type \(\widetilde C\)
+  the saved tag must be read after the shape change, as quantified
+  in Theorem~\ref{thm:selected_tag_pairs}.
+\end{proof}
+
+\section{The orthogonal lookup in \texttt{build\_pbp\_bijection}}
+
+\begin{lemma}[Keys for $B$ and $D$]
+  \label{lem:legacy_lookup_bd_key}
+  \lean{DualPart.Counting.LegacyLookupBD.bit, DualPart.Counting.LegacyLookupBD.bit_eq, DualPart.Counting.LegacyLookupBD.Source, DualPart.Counting.LegacyLookupBD.tagged}
+  \lean{DualPart.Counting.LegacyLookupBD.down, DualPart.Counting.LegacyLookupBD.descend_eq, DualPart.Counting.LegacyLookupBD.key, DualPart.Counting.LegacyLookupBD.request}
+  \lean{DualPart.Counting.LegacyLookupBD.request_injective, DualPart.Counting.LegacyLookupBD.specialKey, DualPart.Counting.LegacyLookupBD.specialKey_injective}
+  \leanok
+  \uses{thm:legacy_tail_b, thm:legacy_tail_d, lem:counting_b_fallback, prop:counting_b_cells, prop:counting_d_cells, cor:counting_bd_inj}
+  Fix a nonempty orbit input of type $B$ or $D$. Read the untagged
+  $B$ paintings as $B^+$ throughout this call. Write $d_\wp$ for
+  descent without the optional subset argument, and $b(\tau)=0$
+  when \texttt{compute\_tail\_symbol} returns $d$, with $b(\tau)=1$
+  otherwise. Suppose $E$ is a bijection from the descended family at
+  $\wp$ to the special family there. The requested key
+  \[
+       \bigl((P,Q)_{E(d_\wp\tau)},\ (p_\tau,q_\tau),\ b(\tau)\bigr)
+  \]
+  is injective for fixed $\wp$. In particular the special table
+  built with the empty choice and the identity has distinct keys.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The shape tests implement both corrections by
+  Propositions~\ref{prop:counting_b_cells} and~\ref{prop:counting_d_cells}
+  and Lemma~\ref{lem:counting_b_fallback}. The possible symbol errors
+  in Theorems~\ref{thm:legacy_tail_b} and~\ref{thm:legacy_tail_d}
+  preserve the test for $d$. Thus $b$ is the bit of the selected tail.
+  The two inner diagrams determine their painting because its type
+  is fixed, $M$ or $C$. Cancel $E$ and apply
+  Corollary~\ref{cor:counting_bd_inj}.
+\end{proof}
+
+\begin{theorem}[Existence of the requested entry]
+  \label{thm:legacy_lookup_bd}
+  \lean{DualPart.Counting.LegacyLookupBD.recover_label, DualPart.Counting.LegacyLookupBD.transfer, DualPart.Counting.LegacyLookupBD.undoHead_label, DualPart.Counting.LegacyLookupBD.Preserves}
+  \lean{DualPart.Counting.LegacyLookupBD.bit_special, DualPart.Counting.LegacyLookupBD.down_special, DualPart.Counting.LegacyLookupBD.matched_pair, DualPart.Counting.LegacyLookupBD.matched}
+  \lean{DualPart.Counting.LegacyLookupBD.lookup_unique, DualPart.Counting.LegacyLookupBD.hit, DualPart.Counting.LegacyLookupBD.hit_bijective, DualPart.Counting.LegacyLookupBD.step}
+  \lean{DualPart.Counting.LegacyLookupBD.step_key, DualPart.Counting.LegacyLookupBD.step_preserves, DualPart.Counting.LegacyLookupBD.step_signature, DualPart.Counting.LegacyLookupBD.step_tail}
+  \lean{DualPart.Counting.LegacyLookupBD.step_empty}
+  \leanok
+  \uses{lem:legacy_lookup_bd_key, def:counting_bd_conj, lem:counting_bd_records, lem:undo_B, thm:all_pairs}
+  Suppose that the tagged descent of $E(a)$ has the same label,
+  ordered signature and tail class as the tagged descent of $a$
+  for each inner painting $a$. Each requested key occurs exactly
+  once in the special table. The resulting map is a bijection
+  preserving the ordered signature and the multiset of the selected
+  tail. It fixes the special paintings when $E$ is the identity there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Erase just the leading choice in the source, obtaining $u$.
+  The signature is unchanged and the ordinary tail of $u$ is the
+  selected tail of the source. The middle changes of shape cancel,
+  so the descent of $a=d_\wp\tau$ is the ordinary double descent
+  of $u$. Write $\rho$ for the descent of $E(a)$.
+
+  If the second row is present, retain the tail class and exponents
+  of $u$ and substitute $\rho$ for its double descent in
+  Lemma~\ref{lem:counting_bd_records}. At $r_2=r_3$ the image
+  restriction depends only on these retained data and the inner
+  class, which is unchanged. The resulting special painting has
+  the same tail multiset, hence the same bit. Its signature is
+  unchanged by the double descent formula. In type $B$ the tail
+  multiset determines the extra letter. Lemma~\ref{lem:undo_B}
+  recovers the outer label from that letter and the inner label,
+  so a $B^+$ source has a $B^+$ match. Injectivity of the inner
+  descent identifies the first descent with $E(a)$.
+
+  For a single row the only subset is empty and the inner painting
+  is unique. This proves existence in all cases. The key lemma
+  gives uniqueness and injectivity of the resulting map.
+  Equal finite cardinalities from Theorem~\ref{thm:all_pairs} give
+  surjectivity. When the empty choice and the identity give the
+  same key as the source, uniqueness fixes that source.
+\end{proof}
+
+\begin{corollary}[Reading the special list]
+  \label{cor:legacy_lookup_bd_list}
+  \lean{DualPart.Counting.LegacyLookupBD.after_cm, DualPart.Counting.LegacyLookupBD.before_cm, DualPart.Counting.LegacyLookupBD.specialKey_eq, DualPart.Counting.LegacyLookupBD.keys_nodup}
+  \lean{DualPart.Counting.LegacyLookupBD.fetch, DualPart.Counting.LegacyLookupBD.fetch_key, DualPart.Counting.LegacyLookupBD.fetch_step}
+  \leanok
+  \uses{thm:legacy_lookup_bd, thm:algorithm_inputs, thm:legacy_lookup_cm, cor:legacy_lookup_cm}
+  The hypotheses and conclusions above compose with the $C,M$
+  step. Equality search in any permutation of the special list
+  gives the same result for each requested key.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The inner step supplies the three invariants of the second
+  descent. The outer step preserves the signature and selected
+  tail multiset required at the next stage. At the empty selection
+  the fallback descent is the ordinary descent. The list contains
+  each special painting once and the key map is injective on it,
+  so the search finds the unique match independently of order.
+\end{proof}
+
+\section{The recursive correspondence on the full dictionary}
+
+\begin{theorem}[The inverse lookups at arbitrary depth]
+  \label{thm:legacy_dictionary}
+  \lean{DualPart.Counting.LegacyDictionary.Tables, DualPart.Counting.LegacyDictionary.nil_choice, DualPart.Counting.LegacyDictionary.initial, DualPart.Counting.LegacyDictionary.prepend, DualPart.Counting.LegacyDictionary.build}
+  \lean{DualPart.Counting.LegacyDictionary.orth_preserves, DualPart.Counting.LegacyDictionary.symp_preserves, DualPart.Counting.LegacyDictionary.no_selection, DualPart.Counting.LegacyDictionary.orth_zero, DualPart.Counting.LegacyDictionary.symp_shortcut}
+  \lean{DualPart.Counting.LegacyDictionary.targets, DualPart.Counting.LegacyDictionary.targets_perm, DualPart.Counting.LegacyDictionary.orth_lookup, DualPart.Counting.LegacyDictionary.symp_lookup}
+  \lean{DualPart.Counting.LegacyDictionary.convert, DualPart.Counting.LegacyDictionary.convert_signature, DualPart.Counting.LegacyDictionary.convert_empty, DualPart.Counting.LegacyDictionary.bijection, DualPart.Counting.LegacyDictionary.retains, DualPart.Counting.LegacyDictionary.fixed}
+  \leanok
+  \uses{thm:legacy_twist, cor:legacy_lookup_cm, cor:legacy_lookup_bd_list, thm:legacy_fill}
+  For a fixed ordinary label $\gamma$ and a good-parity input,
+  every inverse lookup in \texttt{build\_pbp\_bijection} succeeds
+  and has a unique value. The resulting map
+  \[
+    \coprod_{\wp\subseteq\mathrm{PP}}
+       \mathrm{PBP}_\gamma(\check{\mathcal O},\wp)
+    \ \longrightarrow\
+       \mathrm{PBP}_\gamma(\check{\mathcal O},\varnothing)
+       \times \mathcal P(\mathrm{PP})
+  \]
+  is a bijection preserving the selection and the ordered signature.
+  In particular it restricts to a bijection at each signature.
+  The empty selection is fixed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on the row list, constructing together the $B,M$ tables,
+  or the $D,C$ tables. An empty row list allows only the empty
+  selection. At every later step the orthogonal table preserves
+  signature and the selected tail multiset. The symplectic table
+  preserves the label, signature and tail class of the next descent.
+  Corollaries~\ref{cor:legacy_lookup_cm} and
+  \ref{cor:legacy_lookup_bd_list} show that each invariant on the
+  shorter list supplies the hypothesis for the opposite table.
+  Theorem~\ref{thm:legacy_fill} supplies the actual special list
+  for these inverse lookups.
+
+  At an empty selection the unique hit remains the input diagram.
+  If the only selected pair in $C,M$ is the first one, the lower
+  selection is empty. The result is the inverse shift of
+  Theorem~\ref{thm:legacy_twist}, agreeing with the early return.
+  In type $B$ restore the exterior sign after pairing the unsigned
+  diagrams. The tail multiset property permits this restoration
+  for either sign. The symplectic signature follows from the
+  common shape size. Take the disjoint union over the selections.
+\end{proof}
+
+\begin{corollary}[Keys, values and missing queries]
+  \label{cor:legacy_graph}
+  \lean{DualPart.Counting.LegacyDictionary.DRC, DualPart.Counting.LegacyDictionary.inputs, DualPart.Counting.LegacyDictionary.mem_inputs, DualPart.Counting.LegacyDictionary.inputs_eq, DualPart.Counting.LegacyDictionary.source, DualPart.Counting.LegacyDictionary.target}
+  \lean{DualPart.Counting.LegacyDictionary.source_injective, DualPart.Counting.LegacyDictionary.target_injective, DualPart.Counting.LegacyDictionary.nodup_inputs, DualPart.Counting.LegacyDictionary.graph, DualPart.Counting.LegacyDictionary.entry}
+  \lean{DualPart.Counting.LegacyDictionary.keys_nodup, DualPart.Counting.LegacyDictionary.values_nodup, DualPart.Counting.LegacyDictionary.values_cover, DualPart.Counting.LegacyDictionary.keys_eq}
+  \lean{DualPart.Counting.LegacyDictionary.valueList, DualPart.Counting.LegacyDictionary.nodup_valueList, DualPart.Counting.LegacyDictionary.values_perm, DualPart.Counting.LegacyDictionary.get, DualPart.Counting.LegacyDictionary.get_eq, DualPart.Counting.LegacyDictionary.get_none_iff}
+  \leanok
+  \uses{thm:legacy_dictionary, thm:legacy_packed, thm:legacy_shape_enumeration, thm:legacy_report}
+  The finite pairs of column tuples in the original input loop
+  occur without repetition as keys. The values are a permutation
+  of the extended list of special paintings and choices, expressed
+  in the same tuple notation. A query returns no match exactly
+  when its two tuples are absent from the source list.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:legacy_packed} recovers both paintings from
+  the tuples at a fixed sign. Theorem~\ref{thm:legacy_shape_enumeration}
+  then recovers the selection from the left shape. Thus forgetting
+  the selection on the source side loses no information.
+  The source list contains every painting once by
+  Theorem~\ref{thm:legacy_report}. On the target side the selection
+  is recorded explicitly. Theorem~\ref{thm:legacy_dictionary}
+  gives injectivity and surjectivity of the list of values.
+  A search by key therefore finds its prescribed value if it is
+  present, independently of the insertion order.
+\end{proof}
+
+\section{Comparing the two diagram enumerators}
+
+\begin{theorem}[The two sets in \texttt{run\_tests}]
+  \label{thm:legacy_comparison}
+  \lean{BMSZ.Counting.LegacyComparison.normalize, BMSZ.Counting.LegacyComparison.normalize_packed, BMSZ.Counting.LegacyComparison.normalize_padding, BMSZ.Counting.LegacyComparison.normalize_list, BMSZ.Counting.LegacyComparison.normalize_selected}
+  \lean{BMSZ.Counting.LegacyComparison.count_positive, BMSZ.Counting.LegacyComparison.reference, BMSZ.Counting.LegacyComparison.rows, BMSZ.Counting.LegacyComparison.mem_rows, BMSZ.Counting.LegacyComparison.rows_nodup}
+  \lean{BMSZ.Counting.LegacyComparison.rows_flat, BMSZ.Counting.LegacyComparison.reference_perm, BMSZ.Counting.LegacyComparison.reference_nodup, BMSZ.Counting.LegacyComparison.reference_eq_keys, BMSZ.Counting.LegacyComparison.reference_card}
+  \lean{BMSZ.Counting.LegacyComparison.mem_reference, BMSZ.Counting.LegacyComparison.special_subset, BMSZ.Counting.LegacyComparison.selection_unique, BMSZ.Counting.LegacyComparison.mem_missing, BMSZ.Counting.LegacyComparison.special_card}
+  \lean{BMSZ.Counting.LegacyComparison.missing_card, BMSZ.Counting.LegacyComparison.special_eq_iff, BMSZ.Counting.LegacyComparison.runTests, BMSZ.Counting.LegacyComparison.direct_iff, BMSZ.Counting.LegacyComparison.run_tests_iff}
+  \lean{BMSZ.Counting.LegacyComparison.direct_differences}
+  \leanok
+  \uses{thm:legacy_direct_list, thm:legacy_report, cor:legacy_graph, thm:legacy_first, lem:tail_class_positive}
+  Take an admissible input of type $B,C,D$ or $M$, using $B^+$ to
+  represent one copy of the untagged words for the Python argument
+  \texttt{B}. Write $P$ for the primitive pairs, $m=|P|$ and
+  $a=\texttt{countPBP}$. Let $S_w$ be the set of pairs of column
+  tuples at selection $w$, with empty words deleted on both sides.
+  Then $a>0$ and the package call to \texttt{dpart2drc} with
+  \texttt{report=False}, followed by \texttt{reg\_drc}, gives
+  \[
+     R=\bigsqcup_{w\subseteq P} S_w,\qquad |S_w|=a,\qquad |R|=2^m a .
+  \]
+  The option suppresses printing and leaves all selections enabled.
+  The standalone function of the same name returns $S_\varnothing$
+  except at empty $D$, where its direct shape call fails. Whenever it
+  returns, the two differences in \texttt{run\_tests} are
+  \[
+    \mathrm{extra}=\varnothing,\qquad
+    \mathrm{missing}=\bigsqcup_{\varnothing\ne w\subseteq P}S_w,
+    \qquad |\mathrm{missing}|=(2^m-1)a .
+  \]
+  Hence the comparison reaches equality exactly when the input is
+  outside the empty $D$ exception and $P=\varnothing$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The normalization filter fixes every packed column tuple since
+  each of its column heights is positive. It removes any empty words
+  appended by the generator. The package lists the selections in
+  increasing order of cardinality. Permuting these blocks into mask
+  order gives the dictionary keys of Corollary~\ref{cor:legacy_graph}.
+  The left shape recovers the selection, so distinct blocks cannot
+  share a word pair. Theorem~\ref{thm:legacy_direct_list} gives each
+  block length and identifies the direct list with the empty block.
+  Positivity follows from Theorem~\ref{thm:legacy_first} for $C,M$.
+  For nonempty $B,D$, the $DD$ tail already occurs by
+  Lemma~\ref{lem:tail_class_positive}. The two $B$ labels have equal
+  counts. The initial terms give positivity at empty $B,D$ as well.
+  Subtracting the size of the empty block gives the claimed
+  difference and the equality criterion.
+\end{proof}
+
+\begin{corollary}[The assertions in \texttt{verify\_pbp\_bijection}]
+  \label{cor:legacy_bijection_checks}
+  \lean{BMSZ.Counting.LegacyComparison.total, BMSZ.Counting.LegacyComparison.InternalChecks, BMSZ.Counting.LegacyComparison.total_eq, BMSZ.Counting.LegacyComparison.internal_checks, BMSZ.Counting.LegacyComparison.CallbackChecks}
+  \lean{BMSZ.Counting.LegacyComparison.callback_checks_iff, BMSZ.Counting.LegacyComparison.standalone_differences, BMSZ.Counting.LegacyComparison.Callback, BMSZ.Counting.LegacyComparison.verify, BMSZ.Counting.LegacyComparison.verify_iff}
+  \leanok
+  \uses{thm:legacy_comparison, cor:legacy_graph, thm:legacy_shape_enumeration}
+  With the same inputs, every table row has length $a$, the sum of
+  row lengths is $a2^m$, and the dictionary has exactly that many
+  keys. Thus all three internal checks pass, including at empty $D$.
+  A supplied callback receives just the partition and type. Its
+  returned list passes both difference checks exactly when its
+  normalized set is $R$.
+
+  With no callback, or with the package function using its default
+  \texttt{report=True} and \texttt{getlist=True}, the verifier succeeds
+  on all admissible inputs. With the standalone function it succeeds
+  exactly on the inputs where \texttt{run\_tests} reaches equality.
+  At empty $D$ this callback fails before returning. Elsewhere it gives
+  $\mathrm{missing}=\varnothing$ and $|\mathrm{extra}|=(2^m-1)a$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Flattening the table in mask order gives the dictionary key list,
+  which has no duplicates. The primitive index list has no duplicates
+  either and its length is $m$. The two final assertions ask for
+  mutual inclusion of the normalized callback set and the key set.
+  The latter is $R$ by Theorem~\ref{thm:legacy_comparison}.
+  The standalone callback reverses the roles of the two sets in
+  \texttt{run\_tests}, which interchanges the names of the differences.
+\end{proof}
+
+\begin{corollary}[The 27 example comparisons]
+  \label{cor:legacy_examples}
+  \lean{BMSZ.Counting.LegacyComparison.Example, BMSZ.Counting.LegacyComparison.examples, BMSZ.Counting.LegacyComparison.examples_valid, BMSZ.Counting.LegacyComparison.primitiveNumber, BMSZ.Counting.LegacyComparison.primitiveNumber_eq, BMSZ.Counting.LegacyComparison.direct, BMSZ.Counting.LegacyComparison.direct_spec, BMSZ.Counting.LegacyComparison.examples_summary, BMSZ.Counting.LegacyComparison.package_verification}
+  \leanok
+  \uses{thm:legacy_comparison,cor:legacy_bijection_checks}
+  All 27 inputs in \texttt{standalone.run\_tests} are admissible.
+  The direct comparison gives equal sets on 11 inputs and different
+  sets on 16 inputs. Comparing the full dictionary with the package
+  gives equal sets on every one of the 27 inputs.
+\end{corollary}
+\begin{proof}
+  \leanok
+  In the given order, check parity, positivity and monotonicity.
+  Count the primitive pairs directly on the input rows and apply
+  Theorem~\ref{thm:legacy_comparison}. The last assertion follows
+  from Corollary~\ref{cor:legacy_bijection_checks}.
+\end{proof}
+
+\section{Sequential evaluation with a shared cache}
+
+\begin{theorem}[Evaluation of all extended parameters]
+  \label{thm:legacy_batch}
+  \lean{BMSZ.Construction.LegacyILS.Request, BMSZ.Construction.LegacyILS.Row, BMSZ.Construction.LegacyILS.ValidRequests, BMSZ.Construction.LegacyILS.Covers}
+  \lean{BMSZ.Construction.LegacyILS.historical, BMSZ.Construction.LegacyILS.correct, BMSZ.Construction.LegacyILS.batch}
+  \lean{BMSZ.Construction.LegacyILS.valid_of_perm, BMSZ.Construction.LegacyILS.batch_run, BMSZ.Construction.LegacyILS.batch_replay}
+  \lean{BMSZ.Construction.LegacyILS.corrected_all, BMSZ.Construction.LegacyILS.batch_all, BMSZ.Construction.LegacyILS.batch_empty, BMSZ.Construction.LegacyILS.batch_perm}
+  \lean{BMSZ.Construction.LegacyILS.graphInputs, BMSZ.Construction.LegacyILS.packRequest, BMSZ.Construction.LegacyILS.graphInputs_eq, BMSZ.Construction.LegacyILS.graphInputs_perm, BMSZ.Construction.LegacyILS.batch_graph}
+  \leanok
+  \uses{thm:legacy_ils, thm:computeAll, cor:legacy_graph}
+  Evaluate the historical \texttt{compute\_AC} on a list of extended
+  parameters, passing the cache returned by each call to the next.
+  Start with an empty or sound cache. Repetitions and changes of label
+  or partition are allowed. Each call returns the historical cycle of
+  its own input. The final cache is sound, retains all previous entries
+  and contains the historical answer for each request with nonempty
+  painting. Repeating the list returns the same answers and leaves the
+  final cache unchanged.
+
+  In the order of \texttt{DualPart.extended}, applying the change of
+  marking once to each returned cycle gives \texttt{DualPart.computeAll}
+  exactly, including term order and coefficients. For a valid orbit input
+  and a fixed label, the order of the dictionary values gives a permutation
+  of these rows. The finite column tuples and selections in the returned
+  rows occur in precisely the order of the values in
+  Corollary~\ref{cor:legacy_graph}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:legacy_ils, thm:legacy_ac, thm:computeAll, cor:legacy_graph}
+  Induct on the request list. Theorem~\ref{thm:legacy_ils} gives the
+  first answer, preserves the old entries and supplies a sound cache for
+  the remaining requests. Their evaluation preserves every entry just
+  stored, which proves coverage. In a second pass each nonempty painting
+  gives a hit, and each empty painting takes its base case without a write.
+  Theorem~\ref{thm:legacy_ac} identifies each relabelled row. Mapping
+  this equality over the canonical input list gives the claimed equality
+  by Theorem~\ref{thm:computeAll}.
+
+  In the dictionary order, retain the label on the special painting
+  produced by each lookup. Projecting to finite tuples and selections
+  gives the original value list in that order. These projected values
+  have no duplicates. The inverse bijection supplies an input for each
+  extended parameter, so the labelled requests are a permutation of the
+  canonical list. Mapping the row computation over this permutation
+  preserves the order within every output cycle.
+\end{proof}

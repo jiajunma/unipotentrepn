@@ -155,6 +155,162 @@
   weights and applying linearity of induction.
 \end{proof}
 
+\begin{theorem}[Integral cycles of a fixed orbit and signature]
+  \label{def:marked_span_fibre}
+  \lean{BMSZ.Orbit.MYD.fibreSpan, BMSZ.Orbit.MYD.fibreSpan_mem, BMSZ.Orbit.MYD.fibreSpan_le}
+  \lean{BMSZ.Orbit.MYD.fibreSpan_support, BMSZ.Orbit.MYD.mem_fibreSpan, BMSZ.Orbit.MYD.subcycle_mem}
+  \lean{BMSZ.Orbit.MYD.Sources, BMSZ.Orbit.MYD.sources_of_descent}
+  \leanok
+  \uses{thm:marked_fibre_union, thm:forget_span, def:matching_data}
+  Write $V_s(x,p)$ for the integral span of the generators
+  in (9.30) of column lengths $x$ and signature $p$.
+  Equivalently require every support point to belong to this
+  fibre. In particular if $0\le W\le V$ coefficientwise and
+  $V$ belongs to this span, then so does $W$. On a good descent
+  each point satisfies Definition~\ref{def:matching_data}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In a sum the support is contained in the union of the supports.
+  Scalar multiplication cannot add a point. This proves one
+  implication by span induction. For the converse expand in the
+  basis of row functions. A positive subcycle has smaller support.
+  The size of the source shape is the prescribed descent dimension.
+\end{proof}
+
+\begin{theorem}[The two descriptions of a good lift]
+  \label{thm:good_fibre_lift}
+  \lean{BMSZ.Orbit.MYD.ordinaryFormula, BMSZ.Orbit.MYD.formula, BMSZ.Orbit.MYD.liftMap}
+  \lean{BMSZ.Orbit.MYD.formula_ordinary, BMSZ.Orbit.MYD.liftMap_ordinary}
+  \lean{BMSZ.Orbit.MYD.ordinaryFormula_good, BMSZ.Orbit.MYD.ordinaryFormula_target}
+  \lean{BMSZ.Orbit.MYD.formula_generator, BMSZ.Orbit.MYD.formula_good}
+  \leanok
+  \uses{def:marked_span_fibre, thm:typed_theta_good, thm:typed_theta_correction, thm:star_theta}
+  Let $x$ be a partition of type $s$ in column notation, with
+  good descent $x'$ to dimension $|q|$. For each target signature
+  $p$ of dimension $|x|$ in type $s$, the corrected combinatorial
+  formulas (9.31) and (9.32) map $V_{s'}(x',q)$ into $V_s(x,p)$.
+  They agree on this domain with the implemented lifts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On each generator the source dimension and the defect are
+  determined by $q$. In the orthogonal cases the defect is zero.
+  In the symplectic and metaplectic cases $p$ is balanced and the
+  character uses the source signature before the cut. In both
+  quaternionic cases the naive lift suffices. Apply the corresponding
+  generator formulas. Their equality and membership of the target
+  span are preserved by addition and integral scalar multiplication.
+\end{proof}
+
+\begin{theorem}[Proposition 10.5 on the free abelian groups]
+  \label{thm:double_map}
+  \lean{BMSZ.Orbit.MYD.forget_realize, BMSZ.Orbit.MYD.theta_generator}
+  \lean{BMSZ.Orbit.MYD.twiceMap, BMSZ.Orbit.MYD.twiceMap_generator}
+  \lean{BMSZ.Orbit.MYD.twiceStarMap, BMSZ.Orbit.MYD.twiceStarMap_generator}
+  \lean{BMSZ.Orbit.MYD.doubleMap, BMSZ.Orbit.MYD.doubleMap_generator}
+  \lean{BMSZ.Orbit.MYD.expansion, BMSZ.Orbit.MYD.ext_on_support, BMSZ.Orbit.MYD.prop_10_5_linear}
+  \leanok
+  \uses{thm:double_matching, thm:linear_operators, lem:star_naive, def:marked_span_fibre}
+  On an integral cycle $V$ with the source data of
+  Definition~\ref{def:matching_data}, let $D$ be the sum of
+  the composites of the two implemented lifts, with the
+  multiplicities and twists of Theorem~\ref{thm:double_matching},
+  followed by forgetting marks. Then
+  \[
+     D(V)=m_s I\bigl(U(V)\bigr),\qquad
+     m_B=m_D=2,\quad m_C=m_M=m_{C^*}=m_{D^*}=1.
+  \]
+  Here $U$ is (9.27), $I$ is signed induction, and $N$ is even
+  in the quaternionic cases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand $V$ as the finite sum of its individual support points
+  with their integer coefficients. The ordinary lift of a generator
+  is the sum over its list of terms. In the quaternionic cases
+  forgetting after the lift is signed augmentation after forgetting.
+  Thus both composites have the generator values in
+  Theorem~\ref{thm:double_matching}. Equality of the two linear
+  maps on this support suffices.
+\end{proof}
+
+\begin{theorem}[Lemma 10.4 for the coefficientwise order]
+  \label{thm:positive_subcycle}
+  \lean{BMSZ.Orbit.MYD.generator_pos, BMSZ.Orbit.MYD.support_positive, BMSZ.Orbit.MYD.map_positive}
+  \lean{BMSZ.Orbit.MYD.support_source, BMSZ.Orbit.MYD.sum_generator_pos, BMSZ.Orbit.MYD.support_generator}
+  \lean{BMSZ.Orbit.MYD.lemma_10_4_ordinary, BMSZ.Orbit.MYD.lemma_10_4_star}
+  \leanok
+  \uses{lem:second_nonzero, thm:double_map}
+  Let $L_1,L_2$ be the two implemented lifts on marked cycles
+  in Lemma~\ref{lem:second_nonzero}. For every integral input
+  $V$ with the prescribed source data, if $0<W\le L_1(V)$
+  then $0<L_2(W)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A support point of $W$ has positive coefficient in $L_1(V)$.
+  In the finite expansion at that point some source term has
+  nonzero contribution. In the ordinary cases this supplies a
+  term of a first lift. Its second lift is a nonempty sum of
+  generators. In the quaternionic cases the second augmentation
+  prepends zero and again gives a generator. Every summand
+  in the expansion of $L_2(W)$ is therefore strictly positive,
+  and the support of $W$ is nonempty.
+\end{proof}
+
+\begin{theorem}[Both lifts of Lemma 10.4 over the specified orbits]
+  \label{thm:positive_formula}
+  \lean{BMSZ.Orbit.MYD.finalSig, BMSZ.Orbit.MYD.total_even_star, BMSZ.Orbit.MYD.finalSig_valid}
+  \lean{BMSZ.Orbit.MYD.middle_mem, BMSZ.Orbit.MYD.second_good}
+  \lean{BMSZ.Orbit.MYD.liftMap_second, BMSZ.Orbit.MYD.lemma_10_4_formula}
+  \leanok
+  \uses{thm:good_fibre_lift, thm:positive_subcycle, thm:orbit_doubling}
+  In the setting of Theorem~\ref{thm:good_fibre_lift} assume
+  $N=|x|\ge2$ and $q$ is a signature of type $s'$.
+  Put $t=q+[\kappa]$ and take $y$ to be the induced orbit of
+  Lemma 10.3. Use the corrected formulas of (9.30) at both stages,
+  denoted by $\Theta_1$ and $\Theta_2$. For $V\in V_{s'}(x',q)$,
+  \[
+      0<W\le\Theta_1(V)\quad\Longrightarrow\quad
+      0<\Theta_2(W)\in V_{s'}(y,t).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Lemma 10.3 the second descent is good, has the correct
+  dimension and gives back $x$ up to zero padding. The target
+  signature is valid, using evenness of $\kappa$ for the two
+  quaternionic types. The first image and every positive
+  subcycle lie in $V_s(x,p)$. Apply Theorem~\ref{thm:good_fibre_lift}
+  first on the original fibre and then on this intermediate one.
+  Theorem~\ref{thm:positive_subcycle} gives strict positivity.
+\end{proof}
+
+\begin{theorem}[Proposition 10.5 using (9.30) at both stages]
+  \label{thm:double_formula}
+  \lean{BMSZ.Orbit.MYD.twiceFormula, BMSZ.Orbit.MYD.twiceLiftMap, BMSZ.Orbit.MYD.twiceFormula_eq}
+  \lean{BMSZ.Orbit.MYD.collect, BMSZ.Orbit.MYD.collect_liftMap}
+  \lean{BMSZ.Orbit.MYD.det_mem, BMSZ.Orbit.MYD.collect_congr, BMSZ.Orbit.MYD.prop_10_5_formula}
+  \leanok
+  \uses{thm:positive_formula, thm:double_map, thm:typed_twist}
+  With the same orbit and signature data, assume $N$ is even
+  for $C^*,D^*$. The four identities of
+  Theorem~\ref{thm:double_matching} hold on $V_{s'}(x',q)$
+  with the corrected diagram formulas at both stages.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compare the composites at one intermediate signature by
+  restricting both maps to the fibres in the preceding proof.
+  In $B,D,C^*$ every signature in the sum is admissible.
+  In $C,M,D^*$ use $[N/2]$, with even dimension in $C,M$
+  following from paired column parity. In $C,M$ the determinant
+  translate stays in the original fibre because its absolute
+  multiplicities agree. Sum the comparisons and apply
+  Theorem~\ref{thm:double_map}.
+\end{proof}
+
 \section{The smaller space in Lemma 10.6}
 
 \begin{lemma}[Jordan columns from ranks]

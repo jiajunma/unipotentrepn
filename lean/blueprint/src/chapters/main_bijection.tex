@@ -1,4 +1,4 @@
-\chapter{Section 11. Truncations, injectivity and the bijection problem}
+\chapter{Section 11. The first row, truncations and recovery}
 \label{chap:11_main}
 
 The paper associates a cycle $\mathcal L_{\widehat\tau}$ to an extended
@@ -46,10 +46,54 @@ comparison on actual inputs.
   sign of $q$ exactly when $\eps_\tau=1$.
 \end{proof}
 
-The condition in [BMSZ, Lemma~11.1(a)] is $r_1(\mathcal O)\le1$
-on the orbit $\mathcal O$. The preceding computation evaluates a specified
-step of the recursion. Applying it to a general parameter requires
-identifying its source cycle.
+\begin{lemma}[The orbit condition in Lemma 11.1]
+  \label{lem:bd_first_row}
+  \lean{DualPart.bv_first_row, DualPart.bd_zero_columns, DualPart.bd_one_column}
+  \lean{DualPart.choices_one_B, DualPart.choices_last_D, DualPart.BDParam.last_D, DualPart.BDParam.column_base}
+  \leanok
+  \uses{thm:bv_diagram, def:algorithm_inputs, thm:bd_coefficients}
+  Let $\lambda=\check{\mathcal O}$ have good parity in type $B$ or $D$.
+  The first row of its BV dual $\mathcal O$ is empty only for the
+  empty $D$ input. It has length one precisely in the following cases.
+  \[
+    \begin{array}{c|c|c}
+    \star & \lambda & |\mathcal O| \\ \hline
+    B & \varnothing\ \text{or}\ (2k),\ k>0 & 1\ \text{or}\ 2k+1\\
+    D & (2k+1,1),\ k\ge0 & 2k+2
+    \end{array}
+  \]
+  In every one-column case the selection is empty and the descended
+  painting has depth zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first row length counts positive columns. After the initial
+  column the pair rule gives no columns precisely on the empty
+  remainder or the singleton $(1)$. Even parts in type $B$ exclude
+  the singleton. In nonempty type $D$ the number of parts is even,
+  excluding the empty remainder. None of the possible tails has a
+  primitive pair. The descended shape formulas now give empty diagrams
+  of type $M$ and $C$, respectively. The empty $B$ input already
+  has its base cycle.
+\end{proof}
+
+\begin{theorem}[Lemma 11.1(a) on all extended inputs]
+  \label{thm:bd_column_cycle}
+  \lean{PBP.last_signed, DualPart.bdEntry, DualPart.BDParam.column_cycle, DualPart.lemma_11_1_a}
+  \leanok
+  \uses{lem:bd_first_row, lem:11_1_a_empty, lem:11_1_a_r1, thm:algorithm_orbit}
+  If $r_1(\mathcal O)\le1$, the cycle is a single marked diagram of
+  $\mathcal O$ with coefficient one. Its row of length one is
+  $(p_\tau,(-1)^{\eps_\tau}q_\tau)$ and every higher entry vanishes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:bd_first_row}. For a positive-depth painting the
+  source is the empty diagram, so the one-step formula applies. The two
+  $B$ labels at depth zero give the same formula by the base rule.
+  The empty type $D$ list represents the zero row function. In all
+  cases the orbit and row conditions follow from the cycle computation.
+\end{proof}
 
 \begin{theorem}[Cardinality of the signed target]
   \label{thm:SignTargetSet_card}
@@ -86,7 +130,42 @@ identifying its source cycle.
   no information about its sign.
 \end{proof}
 
-\begin{lemma}[Type D cardinality and conditional bijection]
+\begin{theorem}[Lemma 11.1(b) on all extended inputs]
+  \label{thm:bd_signed_first}
+  \lean{DualPart.bdFirstMark, DualPart.bdFirstMark_eq, DualPart.bdFirstMark_mem, DualPart.signedFirstBD}
+  \lean{DualPart.BDParam.cancel, DualPart.BDParam.last, DualPart.BDParam.one_B, DualPart.bd_column_diagram}
+  \lean{DualPart.single_signs, DualPart.preimage_one_B, DualPart.preimage_last_D, DualPart.lemma_11_1_b}
+  \leanok
+  \uses{thm:bd_column_cycle, lem:11_1_b_abstract, thm:det_cancel, thm:bd_inverse, thm:algorithm_signed_column_D, thm:bd_coefficients}
+  If $r_1(\mathcal O)=1$, the map
+  \[
+    \PBP^{\mathrm{ext}}_\star(\check{\mathcal O})\times\mathbb Z/2\mathbb Z
+    \longrightarrow S_{|\mathcal O|},\qquad
+    (\widehat\tau,e)\longmapsto (-1)^e\mathcal L_{\widehat\tau}(1)
+  \]
+  is bijective. The domain in type $B$ includes both labels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:bd_column_cycle}, the first mark determines the
+  whole twisted cycle. Cancel its determinant bit by
+  Theorem~\ref{thm:det_cancel}. The remaining mark recovers the
+  signature and the painting bit. Both descents are the same empty
+  painting, so Theorem~\ref{thm:bd_inverse} recovers the painting.
+  The selection is unique.
+
+  Conversely, every $(a,b)\in S_{|\mathcal O|}$ is the single row of
+  a valid marked diagram. In type $D$ use the column bijection of
+  Theorem~\ref{thm:algorithm_signed_column_D}. In type $B$ choose
+  the class $s$ when $a=0$, the class $d$ when $ab>0$, and the
+  class $\{r,c\}$ otherwise. The one-row signature formula in
+  Theorem~\ref{thm:bd_coefficients} supplies a painting of that class
+  and signature $(|a|,|b|)$. Choose the bit from the sign of $a$
+  when $a\ne0$ and from the sign of $b$ on the other axis.
+  The computed first entry is then $(a,b)$.
+\end{proof}
+
+\begin{lemma}[An independent type D cardinality identity]
   \label{lem:11_1_b_D}
   \lean{PBPExt_at_r1_eq_1_D, PBPExt_at_r1_eq_1_D_card, PBPExt_at_r1_eq_1_D_times_Fin2_card, lemma_11_1_b_bijection_concrete, lemma_11_1_b_bijection_D}
   \leanok
@@ -108,12 +187,26 @@ identifying its source cycle.
   finite sets of this common size is surjective.
 \end{proof}
 
-\begin{remark}
-  Lemma~\ref{lem:11_1_b_D} assumes injectivity of $f$.
-  Lemma~\ref{lem:11_1_b_abstract} recovers the two absolute values.
-  Theorem~\ref{thm:algorithm_signed_column_D} proves the concrete
-  type $D$ bijection for the dual rows $(2m+1,1)$, recovering both the painting and the bit.
-\end{remark}
+\begin{proposition}[Which first marks have full size]
+  \label{prop:bd_first_size}
+  \lean{DualPart.IsDiagram.head_size, DualPart.IsDiagram.first_mark_full, DualPart.bvCols_ones_D, DualPart.signed_ones_D_outside}
+  \leanok
+  \uses{thm:bv_diagram, thm:algorithm_orbit}
+  For each marked diagram $E$ of $\mathcal O$ its first mark lies in
+  $S_{|\mathcal O|}$ if and only if $r_1(\mathcal O)\le1$.
+  For the all-ones dual partition $(1^{2m+2})$ of type $D$ with $m>0$,
+  every summand misses this target for both determinant bits.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The sum of the absolute values of the first mark is $c_1-c_2$,
+  whereas $|\mathcal O|=\sum_j c_j$. Equality holds exactly when
+  there is no second positive column. The BV columns of $(1^{2m+2})$
+  are $(2,1^{2m})$, since each remaining equal pair contributes
+  two unit columns and the final singleton contributes none.
+  Twisting preserves absolute values. This explains why the cardinality
+  identity in Lemma~\ref{lem:11_1_b_D} alone cannot prove Lemma 11.1(b).
+\end{proof}
 
 \section{Nonvanishing and the two truncations}
 
@@ -275,9 +368,10 @@ corrected statement.
   Lemma~\ref{lem:11_11} in each direction.
 \end{proof}
 
-The equality $\eps_{\tau_1}=\eps_{\tau_2}$ in the paper requires an
-additional argument from the truncations. The specialized Lean results
-already assume a common inner bit.
+The cancellation argument here assumes a common inner bit.
+Theorem~\ref{thm:det_cancel} recovers
+$\eps_{\tau_1}=\eps_{\tau_2}$ from the actual cycles in type $B$
+and nonempty type $D$.
 
 \begin{lemma}[Cancellation with fixed parameters, related to Lemma 11.13]
   \label{prop:11_13}
@@ -301,7 +395,7 @@ discard a term or split it, and its augmentation depends on the input.
 The argument does not recover the sequence of paintings or the selected
 primitive pairs from an arbitrary output of \texttt{AC.fold}.
 
-\section{What remains for the bijections}
+\section{Finite-set implications and the concrete bijections}
 
 \begin{lemma}[Finite-set criterion used for surjectivity]
   \label{prop:11_14}
@@ -362,8 +456,10 @@ The paper concerns the descent $\tau\mapsto\nabla\tau$ itself.
 For $r_1(\check{\mathcal O})>r_2(\check{\mathcal O})$ the target
 is the full set of descended paintings. In the equal-row case the
 image is restricted to paintings with $x_{\nabla\tau}\ne s$.
-Theorem~\ref{thm:cm_inverse} proves these assertions on the actual
-paintings by restoring the deleted column.
+Theorem~\ref{thm:cm_inverse} restores the deleted column on
+nonempty inputs. Theorem~\ref{thm:cm_descent_total} gives the
+bijection in all cases, including the empty $M$ input whose only
+image has label $B^+$.
 
 \begin{proposition}[Conditional results related to Proposition 11.17]
   \label{prop:11_17}
@@ -390,4 +486,6 @@ quasi-distinguished dual orbit, it proves injectivity of
 $\widehat\tau\mapsto\mathcal L_{\widehat\tau}$ and identifies the image
 with $\MYD_\star(\mathcal O)$. Theorems~\ref{thm:cm_nonzero},
 \ref{thm:cm_recover} and~\ref{thm:quasi_cm} prove the three parts
-on the actual cycle map.
+on the actual cycle map. The full support alternatives in (11.33)
+and the recovery on integral cycles are Theorem~\ref{thm:cm_support_exact}
+and Corollary~\ref{cor:cm_integral_recovery}.

@@ -32,7 +32,8 @@ A twist keeps this signature, but can change the signs of the markings.
   \lean{DualPart.BDInput.epsilon_eq, DualPart.det_cancel, DualPart.prop_11_12}
   \leanok
   \uses{lem:head_signs, thm:integral_cycle}
-  On the same dual orbit and in the same type, suppose
+  Fix the same good-parity dual orbit of type $B$ or nonempty
+  type $D$ for both parameters. Suppose
   $L_{\tau_1}\otimes(e_1,e_1)=L_{\tau_2}\otimes(e_2,e_2)$
   as integral cycles, for $e_i\in\mathbb Z/2$. Then $e_1=e_2$,
   $\varepsilon_{\tau_1}=\varepsilon_{\tau_2}$ and
@@ -120,6 +121,248 @@ A twist keeps this signature, but can change the signs of the markings.
   and twist. Apply Theorem~\ref{thm:det_cancel} to recover the bit
   and the descended cycle. When the descent gives the empty $D$
   painting, the last pair is tailed and its bit is already zero.
+\end{proof}
+
+\section{A primitive first pair in types C and M}
+
+\begin{definition}[The integral groups in (11.24)]
+  \label{def:first_primitive}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive, BMSZ.Orbit.MYD.FirstPrimitive.n, BMSZ.Orbit.MYD.FirstPrimitive.pair, BMSZ.Orbit.MYD.FirstPrimitive.target}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.source, BMSZ.Orbit.MYD.FirstPrimitive.signedSource, BMSZ.Orbit.MYD.FirstPrimitive.signedDiagrams}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.theta, BMSZ.Orbit.MYD.FirstPrimitive.signAt, BMSZ.Orbit.MYD.FirstPrimitive.signAt_marked, BMSZ.Orbit.MYD.FirstPrimitive.signaturesOf}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.diagram_union, BMSZ.Orbit.MYD.FirstPrimitive.diagram_span, BMSZ.Orbit.MYD.FirstPrimitive.fibre_le, BMSZ.Orbit.MYD.FirstPrimitive.fibres_independent}
+  \leanok
+  \uses{def:marked_span_fibre, thm:descent_support, def:quasi}
+  Suppose the dual partition has good parity and its first pair is
+  primitive. Thus \(r_1-r_2\) is positive and even. Later pairs may be
+  balanced. Write \(X\) and \(X'\) for the BV column lists before and
+  after descent. Write \(s\) for the target type and \(s'\) for its dual.
+  The full marked group of shape \(X'\) is the internal direct sum
+  \[
+    V_{s'}(X')=\bigoplus_q V_{s'}(X',q)
+  \]
+  over ordered signatures. Empty fibres contribute zero. In fact,
+  evaluation at a basis point of signature \(q\) annihilates every
+  other summand. For \(A\) in this group let \(\operatorname{Sign}(A)\)
+  be the set of signatures on its support after collecting coefficients.
+\end{definition}
+
+\begin{theorem}[The integral lift and descent signatures, (11.24)--(11.26)]
+  \label{thm:first_primitive_signs}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.push, BMSZ.Orbit.MYD.FirstPrimitive.push_descent, BMSZ.Orbit.MYD.FirstPrimitive.pushPoint, BMSZ.Orbit.MYD.FirstPrimitive.pushPoint_marked}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.pushPoint_injective, BMSZ.Orbit.MYD.FirstPrimitive.lift, BMSZ.Orbit.MYD.FirstPrimitive.lift_generator, BMSZ.Orbit.MYD.FirstPrimitive.lift_injective}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.lift_support, BMSZ.Orbit.MYD.FirstPrimitive.descent_lift, BMSZ.Orbit.MYD.FirstPrimitive.signs}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.pair_ok, BMSZ.Orbit.MYD.FirstPrimitive.double_pair, BMSZ.Orbit.MYD.FirstPrimitive.cm_zero, BMSZ.Orbit.MYD.FirstPrimitive.lift_fibre}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.strict, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.columns, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.partition}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.source_eq, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.target_eq}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.theta_eq_generator, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.theta_eq}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.theta_fibre, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.theta_formula, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.theta_signs, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.theta_descent}
+  \leanok
+  \uses{def:first_primitive, thm:bv_descent, thm:good_fibre_lift, thm:typed_twist}
+  Put \(n_0=(X_1-X_2)/2\) and \(p=(|X|/2,|X|/2)\).
+  Then \(X'=X_{\rm tail}\). On a generator \(E\) of signature
+  \(q=(u,v)\) the lift \(\Theta\) with target signature \(p\) is
+  \[
+    E\longmapsto T^{J(q)}\bigl((n_0,n_0)::E\bigr),
+    \qquad
+    J(q)=
+    \begin{cases}
+       (u-v)/2 & C,\\
+       (u-v+1)/2 & M .
+    \end{cases}
+  \]
+  Here \(::\) inserts the first multiplicity pair and \(M\) uses the
+  implemented marking. For every integral cycle \(A\) of shape \(X'\),
+  \(\widehat{\operatorname{Sign}}(\Theta A)=\operatorname{Sign}(A)\).
+  On \(V_{s'}(X',q)\) this set is \(\{q\}\) for \(A\ne0\) and is
+  empty for \(A=0\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The strict drop makes the extra box count zero. The ordinary
+  good lift thus has no truncation and inserts the displayed
+  diagonal. Its target is balanced by the row conditions.
+  The signed tail recovers \(q\), so the exponent is known even
+  when the input mixes several signatures. Undo \(T^{J(q)}\)
+  and delete the first entry to recover the input. This gives
+  injectivity on row functions, including representatives padded
+  by zeros. Hence the output support is exactly the image of
+  the input support, with no restriction on the signs of coefficients.
+\end{proof}
+
+\begin{theorem}[The two diagram bijections, (11.27) and (11.28)]
+  \label{thm:first_primitive_diagrams}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.lift_mem, BMSZ.Orbit.MYD.FirstPrimitive.lift_preimage, BMSZ.Orbit.MYD.FirstPrimitive.marked_bijOn, BMSZ.Orbit.MYD.FirstPrimitive.span_image}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.signedLift, BMSZ.Orbit.MYD.FirstPrimitive.signedLift_basis, BMSZ.Orbit.MYD.FirstPrimitive.signedLift_injective}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.forget_lift, BMSZ.Orbit.MYD.FirstPrimitive.signed_bijOn}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.marked_bijection, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.map_span, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.injective_span}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.forget_theta, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.signed_target_eq, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.signed_bijection}
+  \leanok
+  \uses{thm:first_primitive_signs, thm:marked_fibre_union, cor:twist_forget}
+  The lift gives a bijection from all marked diagrams of shape \(X'\)
+  to all marked diagrams of shape \(X\), and an isomorphism of
+  their free abelian groups. It commutes with forgetting marks.
+  The induced bijection on signed diagrams inserts \((n_0,n_0)\).
+  Both diagram bijections also hold for an arbitrary integral
+  exponent function \(J(q)\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  In a typed target diagram the first multiplicities are equal,
+  nonnegative and sum to \(X_1-X_2\), even after applying the
+  inverse twist. Deleting this first entry leaves the required
+  source type and shape. This proves surjectivity by the inverse
+  already used for injectivity. After forgetting, insertion is
+  injective and every signed target lifts to a marked one by
+  choosing nonnegative marks.
+\end{proof}
+
+\begin{theorem}[The square (11.29)]
+  \label{thm:first_primitive_square}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.top, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.top_value}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.top_injective, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.top_surjective, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.top_bijective}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.Primitive.depth, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.bd_fibre, BMSZ.Orbit.MYD.FirstPrimitive.lift_realize, BMSZ.Orbit.MYD.FirstPrimitive.Primitive.commutes}
+  \lean{BMSZ.Orbit.MYD.FirstPrimitive.printedM, BMSZ.Orbit.MYD.FirstPrimitive.correct_M, BMSZ.Orbit.MYD.FirstPrimitive.printed_square}
+  \leanok
+  \uses{thm:first_primitive_diagrams, thm:cm_inverse, lem:quasi_bit, thm:typed_theta_good}
+  For an extended painting \(a=(\tau,\wp)\) put
+  \(b=(\nabla\tau,\nabla\wp)\) and \(e=\varepsilon_{\wp}\).
+  The map \(a\mapsto (b,e)\) is a bijection onto all descended
+  extended paintings times \(\mathbb Z/2\), with both \(B\) labels
+  in the \(M\) case. With \(\Delta\) the determinant involution,
+  \[
+      \Theta(\Delta^e L_b)=L_a .
+  \]
+  For \(M\), using the exponent \((u-v-1)/2\) printed in (11.25)
+  instead gives \(T L_a\) on the right in the implemented marking.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition 11.16 supplies the unique painting over the descended
+  painting. Shift all the selected pairs back and insert the free
+  first bit. The determinant twist preserves shape and signature.
+  The first pair is primitive, so the recursion takes its strict
+  branch. Applying the integral formula on the resulting source
+  summand gives the identity. The two \(M\) exponents differ by one.
+\end{proof}
+
+\section{A balanced first pair in types C and M}
+
+\begin{theorem}[Equations (11.30)--(11.32)]
+  \label{thm:balanced_integral}
+  \lean{BMSZ.Orbit.MYD.cmCut_apart, BMSZ.Orbit.MYD.balanced_formula}
+  \lean{BMSZ.Orbit.MYD.balanced_support, BMSZ.Orbit.MYD.balanced_ne_zero}
+  \lean{BMSZ.Orbit.MYD.balanced_descentSigns, BMSZ.Orbit.MYD.balanced_theta}
+  \lean{BMSZ.Orbit.MYD.balanced_11_30_32}
+  \leanok
+  \uses{thm:distinct_cuts, def:first_primitive, thm:bv_descent, thm:typed_theta_good}
+  Suppose the first two positive rows of the good-parity dual
+  partition are equal. On the entire integral fibre of the smaller
+  BV shape at signature $(p',q')$, the map in (11.24) is
+  $P_{1,0}+P_{0,1}$ with the exponent computed before truncation.
+  The descent-signature set of its value on $V$ contains precisely
+  $(p'-1,q')$ when $P_{1,0}V\ne0$ and $(p',q'-1)$ when
+  $P_{0,1}V\ne0$, taking the union of the contributions.
+  Its support is the disjoint union of the two supports.
+  It vanishes exactly when both branches vanish and preserves
+  multiplicity freeness.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The BV descent contributes one extra box, forcing equality
+  of the first two target columns. Hence the diagonal augmentation
+  has parameter zero. The source signature specifies the character
+  on every term, so the formula extends from generators to
+  the span. Theorem~\ref{thm:distinct_cuts} separates the two
+  branches even after forgetting the marks. Thus no term can
+  cancel across the branches and Theorem~\ref{thm:descent_support}
+  gives the two signature tests.
+\end{proof}
+
+\begin{theorem}[Proposition 11.16 including the vacant pair]
+  \label{thm:cm_descent_total}
+  \lean{DualPart.empty_M_label, DualPart.special_nil, DualPart.prop_11_16_empty}
+  \lean{DualPart.prop_11_16_total, DualPart.cmDescentImage, DualPart.prop_11_16_bijOn}
+  \leanok
+  \uses{thm:cm_inverse, thm:cm_recover}
+  Let the input be any good-parity partition in type \(C\) or \(M\),
+  extending its rows by zeros. Descent is a bijection from the
+  paintings on the special shape onto the descended paintings \(\rho\)
+  satisfying
+  \[
+       r_1=r_2\quad\Longrightarrow\quad x_\rho\ne s.
+  \]
+  Both \(B\) labels occur in the ambient target for \(M\).
+  In particular, the empty \(M\) input has image exactly the empty
+  \(B^+\) painting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:cm_inverse} covers nonempty partitions. At a
+  vacant pair only \(M\) is possible. There is exactly one painting
+  for each empty shape with fixed label. No cell can trigger the
+  negative label, so descent has label \(B^+\). The extra tail
+  symbols for \(B^+\) and \(B^-\) are \(c\) and \(s\), respectively.
+  This proves the same image test at zero.
+\end{proof}
+
+\begin{theorem}[The exact alternatives in (11.33)]
+  \label{thm:cm_support_exact}
+  \lean{BMSZ.Orbit.MYD.descent_cycle_mem, BMSZ.Orbit.MYD.balanced_depth}
+  \lean{BMSZ.Orbit.MYD.cmCut_realize, BMSZ.Orbit.MYD.cmCut_nonzero}
+  \lean{BMSZ.Orbit.MYD.balanced_painting, BMSZ.Orbit.MYD.balanced_painting_cuts, BMSZ.Orbit.MYD.eq_11_33}
+  \lean{BMSZ.Orbit.MYD.cmSignatureSet, BMSZ.Orbit.MYD.cm_integral_base, BMSZ.Orbit.MYD.cm_strict_signs, BMSZ.Orbit.MYD.cm_signature_set}
+  \leanok
+  \uses{thm:cm_descent_total, thm:balanced_integral, thm:descent_support, lem:split_signs, thm:integral_cycle}
+  For an extended painting \(a=(\tau,\wp)\) of type \(C\) or \(M\),
+  write \(b=(\rho,\nabla\wp)\) for its descent and
+  \((p',q')=\Sign(\rho)\). Compute the descent signatures from
+  the support of the integral cycle. Then
+  \[
+    \widehat{\operatorname{Sign}}(L_a)=
+    \begin{cases}
+      \{(p',q')\} & r_1>r_2,\\
+      \{(p'-1,q'),(p',q'-1)\} & r_1=r_2,\ x_\rho=d,\\
+      \{(p'-1,q')\} & r_1=r_2,\ x_\rho\ne d .
+    \end{cases}
+  \]
+  In particular the two-element alternative is equivalent to
+  the \(d\) tail in the balanced case.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At a positive tie the first selection bit is zero, and the
+  right cycle is exactly the lift of \(L_b\) in (11.24).
+  Both zero augmentation and the character preserve nonvanishing.
+  Proposition 11.8 gives survival of the positive cut since
+  \(x_\rho\ne s\), and survival of the other cut exactly for \(d\).
+  The two branches have disjoint descent signatures.
+  For a strict pair of positive depth apply Lemma~\ref{lem:split_signs}
+  and the unit coefficients. At zero depth the descent signature set
+  is \(\{(0,0)\}\). In \(C\) the descended signature is \((0,0)\).
+  In \(M\) it is \((1,0)\), with tail \(c\), giving the third line.
+\end{proof}
+
+\begin{corollary}[Integral recovery in Proposition 11.17]
+  \label{cor:cm_integral_recovery}
+  \lean{BMSZ.Orbit.MYD.cm_signature_bounds, BMSZ.Orbit.MYD.cm_support_recover}
+  \lean{BMSZ.Orbit.MYD.prop_11_17_a_integral, BMSZ.Orbit.MYD.cm_integral_recovery}
+  \leanok
+  \uses{thm:cm_support_exact, thm:cm_recover, thm:integral_cycle}
+  Each \(L_a\) is nonzero and multiplicity free in the sense of (11.1).
+  On a fixed input its descent-signature set alone determines
+  \((p',q')\), and at a tie determines whether \(x_\rho=d\).
+  Equality of integral cycles also recovers the first selection bit,
+  which is zero at a tie. At a strict pair it recovers the entire
+  descended integral cycle.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The signed diagrams of the unit-coefficient terms are distinct.
+  At a tie the point with smallest first coordinate is \((p'-1,q')\).
+  The cardinality detects the second point. In the strict case apply
+  Theorem~\ref{thm:cm_recover} in positive depth. At depth zero the
+  original painting and selection are unique.
 \end{proof}
 
 \section{Recovering the deleted columns}
@@ -211,6 +454,194 @@ A twist keeps this signature, but can change the signs of the markings.
   determine the tail signature. Lemma~\ref{lem:tail_counts} then gives
   the second assertion. In the empty $D$ case the two excess lists
   are empty. Equal first descents imply equal second descents.
+\end{proof}
+
+\section{Fibres of the endpoint rule}
+
+\begin{lemma}[Companions for the exceptional endpoint cases]
+  \label{lem:endpoint_companion}
+  \lean{PBP.EndpointMove, PBP.endpointMove_exists, PBP.EndpointMove.paint, PBP.EndpointMove.diagram}
+  \lean{PBP.EndpointMove.dot, PBP.EndpointMove.lower, PBP.EndpointMove.no_c, PBP.EndpointMove.mono}
+  \lean{PBP.EndpointMove.new_s, PBP.EndpointMove.row_s, PBP.EndpointMove.new_r, PBP.EndpointMove.row_r}
+  \lean{PBP.EndpointMove.keep_d, PBP.EndpointMove.old_c, PBP.EndpointMove.companion}
+  \lean{PBP.EndpointMove.start_s, PBP.EndpointMove.corner_r, PBP.EndpointMove.inside_r, PBP.EndpointMove.counts}
+  \lean{PBP.EndpointMove.signature_eq, PBP.EndpointMove.epsilon_eq, PBP.EndpointMove.not_endpoint}
+  \lean{PBP.EndpointMove.low_iff, PBP.EndpointMove.corner_high, PBP.EndpointMove.left, PBP.EndpointMove.right}
+  \lean{PBP.endpoint_agree, PBP.EndpointMove.descent_iff, PBP.EndpointMove.companion_iff, PBP.EndpointMove.separated}
+  \lean{PBP.endpoint_epsilon_zero, PBP.endpointD_collision_of_excess, PBP.endpointDescent_existsUnique}
+  \leanok
+  \uses{lem:d_interval, prop:d_endpoint}
+  The printed rule of Definition~3.14 gives a unique legal target for
+  every $D$ painting. Call a painting exceptional here if it passes the
+  endpoint test but its first left excess contains $c$. Every such
+  painting has $\varepsilon_\tau=0$ and a distinct companion of the same
+  shapes, signature and parity. Their printed descents agree and their
+  corrected descents differ.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $b$ for the first right column height, using zero-based indices.
+  The second left column has height $b+1$. The excess starts with $r$,
+  so its unique $c$ lies at some $k>b$. The endpoint test and layer
+  order then force the bottom letter to be $d$. Change only
+  \[
+    \bigl(P(b,0),P(b,1),P(k,0)\bigr)
+      \quad\text{from }(r,c,c)\quad\text{to }(s,r,r).
+  \]
+  The cells above $(b,0)$ are dots. All predecessors of the two
+  former $c$'s now have layer at most $r$, since these two columns
+  have lost their only $c$'s. Row $b$ had no $s$ and its unique $r$
+  moves one step right. Row $k$ has length one. This proves legality.
+  Both triples contribute $(4,2)$ and the $d$ stays in place.
+
+  The companion fails the endpoint test. In the surviving columns,
+  the lengths of the initial segments of dots and $s$'s agree.
+  Deleting the first column leaves just one difference at $(b,0)$,
+  where the printed rule turns the original $c$ into $r$. Thus the
+  original printed target is the companion's corrected target.
+  The corrected original keeps $c$ there. Outside the exceptional
+  case the two rules agree by Lemma~\ref{lem:d_interval}.
+\end{proof}
+
+\begin{theorem}[Fibres of the printed type $D$ descent]
+  \label{thm:endpoint_fibres}
+  \lean{PBP.EndpointDescent.restore, PBP.EndpointDescent.recover}
+  \lean{DualPart.EndpointSource, DualPart.EndpointSource.unique, DualPart.EndpointSource.other}
+  \lean{DualPart.endpoint_injective_iff, DualPart.EndpointFibre, DualPart.endpointFibreEmbedding}
+  \lean{DualPart.endpoint_fibre_le_two, DualPart.endpoint_fibre_two_iff}
+  \leanok
+  \uses{lem:endpoint_companion, thm:bd_inverse}
+  Fix the dual partition, the primitive selection $\wp$, the signature
+  and $\varepsilon_\tau$ in the extended parametrization of type $D$.
+  Each fibre of the printed descent has at most two elements.
+  It has two exactly when it contains an exceptional painting, in which
+  case the two elements are that painting and its companion. Hence the
+  printed descent is injective for the fixed data exactly when there
+  are no exceptional paintings with those data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For an exceptional preimage, restore $c$ at the bottom of the first
+  left column of the printed target. For any other preimage keep the
+  target unchanged. Either choice determines the corrected descent,
+  so Theorem~\ref{thm:bd_inverse} gives at most one preimage per choice.
+  Lemma~\ref{lem:endpoint_companion} supplies the second preimage
+  whenever the exceptional one occurs. The primitive selection remains
+  admissible because both shapes and the dual partition are unchanged.
+\end{proof}
+
+\begin{lemma}[Which shapes admit an exceptional painting?]
+  \label{lem:endpoint_heights}
+  \lean{PBP.EndpointShape, PBP.EndpointShape.cut, PBP.EndpointShape.cut_anti}
+  \lean{PBP.EndpointShape.left, PBP.EndpointShape.right, PBP.EndpointShape.dots, PBP.EndpointShape.mono}
+  \lean{PBP.EndpointShape.no_s, PBP.EndpointShape.at_r, PBP.EndpointShape.row_r, PBP.EndpointShape.at_c, PBP.EndpointShape.at_d}
+  \lean{PBP.EndpointShape.painting, PBP.EndpointShape.endpoint, PBP.EndpointShape.excess, PBP.endpoint_gap}
+  \lean{DualPart.endpoint_columns, DualPart.endpoint_interlace, DualPart.endpoint_excess_iff_heights}
+  \leanok
+  \uses{lem:weyl_columns, thm:algorithm_inputs, lem:endpoint_companion}
+  Write $L_j,R_j$ for the column heights of the special $D$ shapes,
+  indexed from zero. For each primitive selection in the extended
+  parametrization, an exceptional painting exists exactly when
+  \[
+    L_1=R_0+1,\qquad L_0\ge R_0+3.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first equality is part of the endpoint test. The first excess
+  must contain an $r$, an intervening $c$ and a final $d$ in that order.
+  Conversely, by Lemma~\ref{lem:weyl_columns} the special shapes satisfy
+  $R_j\le L_j$ and $L_{j+1}\le R_j+1$ for all $j$.
+  Fill the right diagram and its copy on the left with dots.
+  In the first left column fill the excess with $r$'s followed by $cd$.
+  In each later column fill every nonempty excess with $r$'s followed
+  by a single $c$.
+
+  The heights $L_0-1,L_1,L_2,\ldots$ form a decreasing sequence
+  allowing equality. They are the heights remaining after deleting
+  $d$. Deleting the $c$'s next leaves decreasing heights as well,
+  since in each column we stop at the dots. Thus the layers have
+  the required order. An $r$ in column $j+1$ lies in a row
+  $i<L_{j+1}-1\le R_j$, so every earlier cell of its row is a dot.
+  Column uniqueness holds by construction. Row $R_0$ starts with
+  $r,c$ and the first excess has its $c$ in the penultimate cell.
+\end{proof}
+
+\begin{theorem}[The first three rows and the printed Construction rules]
+  \label{thm:endpoint_rows}
+  \lean{DualPart.endpoint_excess_iff_rows, DualPart.endpoint_double_iff_rows}
+  \lean{DualPart.endpoint_allowed_iff_rows, DualPart.endpoint_injective_iff_rows}
+  \lean{DualPart.endpoint_tail_eq_iff_rows, DualPart.endpoint_tail_fits_iff_rows, DualPart.endpoint_tail_two_c_iff_rows}
+  \leanok
+  \uses{lem:endpoint_heights, thm:endpoint_fibres, thm:printed_tail, thm:tail_legality}
+  Assume good parity in type $D$ and fix any primitive selection $\wp$.
+  Construction uses $X_{\varnothing}$ with the additional label $\wp$.
+  The following conditions are equivalent.
+  \begin{enumerate}
+    \item $r_2=r_3>0$ and $r_1\ge r_2+4$.
+    \item An exceptional painting exists.
+    \item For some signature and $\varepsilon_\tau=0$, the printed
+      descent has a fibre of size two.
+    \item Some printed Construction tail contains exactly two $c$'s.
+  \end{enumerate}
+  Equivalently, the printed descent is injective at every fixed
+  signature and parity precisely when
+  \[
+    r_3=0\qquad\text{or}\qquad r_3<r_2\qquad\text{or}\qquad r_1\le r_2+2.
+  \]
+  This is exactly when all printed Construction tails equal the
+  corrected words. For a nonempty partition it is also exactly when
+  every such tail gives a legal column of the prescribed height.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute $L_0=(r_1+1)/2$, $R_0=(r_2-1)/2$ and $L_1=(r_3+1)/2$
+  in Lemma~\ref{lem:endpoint_heights}, using the zero convention
+  of Definition~\ref{def:weyl_columns}. The equality forces $r_3>0$.
+  All three positive rows are odd, giving the stated bounds.
+  Apply Theorem~\ref{thm:endpoint_fibres}. The printed tail replaces
+  an initial $r$ with $c$ on the endpoint test, so a second $c$
+  occurs precisely in the exceptional case. Otherwise the two words
+  agree. For a nonempty input the column test is the empty-selection
+  case of Theorem~\ref{thm:tail_legality}.
+\end{proof}
+
+\begin{theorem}[The selected shapes in Counting]
+  \label{thm:selected_endpoint_rows}
+  \lean{DualPart.OddSwap.Exchange.endpoint, DualPart.OddSwap.Exchange.excluded, DualPart.pairShiftD_excluded}
+  \lean{DualPart.selected_excess_iff_rows, DualPart.special_paintings_D_nonempty, DualPart.selected_paintings_D_nonempty}
+  \lean{DualPart.selected_printed_tail_iff_rows, DualPart.all_selected_printed_tail_iff_rows}
+  \leanok
+  \uses{thm:endpoint_rows, lem:primitive_pairs, cor:odd_all, lem:odd_tail, thm:printed_tail, thm:tail_legality}
+  Under the same parity assumption, Counting uses $X_\wp$ itself.
+  The criterion $r_2=r_3>0$ and $r_1\ge r_2+4$ for the existence
+  of an exceptional painting still holds. The printed Counting tail
+  gives a legal column of the prescribed height for every painting
+  of these shapes exactly when
+  \[
+    (2,3)\notin\wp\quad\text{and}\quad
+    (r_3=0\ \text{or}\ r_3<r_2\ \text{or}\ r_1\le r_2+2).
+  \]
+  It works for all selections exactly when
+  $r_3=0$ or both $r_2=r_3$ and $r_1\le r_2+2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Exchanging the first pair rules out the endpoint equality on
+  both sides, since the paired heights differ strictly before the
+  offset by one. Any later exchange preserves the first left column
+  and, when the height equality holds, the bottom of the second
+  left column by Lemma~\ref{lem:odd_tail}. Thus both the endpoint
+  and interval tests are invariant. The equivalence with
+  $X_{\varnothing}$ transports the exceptional paintings.
+
+  These sets are nonempty. On the special shapes use the filling in
+  Lemma~\ref{lem:endpoint_heights} with the same rule in every column,
+  placing just $c$ after the $r$'s in each nonempty excess. Transport
+  it to $X_\wp$. Apply Theorems~\ref{thm:printed_tail}
+  and~\ref{thm:tail_legality} to separate the error in the height
+  from the endpoint error. Finally $(2,3)$ can be selected precisely
+  when $r_2>r_3>0$.
 \end{proof}
 
 \section{Counting the image}

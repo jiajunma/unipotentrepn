@@ -280,3 +280,1585 @@ orthogonal group is assumed in the proof of exhaustion.
   This includes dimension zero. For example, $(2,2)$ gives two
   parameters for $\mathrm O(2,2)$ and one for $\mathrm O^*(4)$.
 \end{proof}
+
+\section{Counting the fibre of Proposition 4.11}
+
+\begin{lemma}[Finiteness and the signature test]
+  \label{lem:fixed_finite}
+  \lean{DualPart.diagramFibre_finite, DualPart.diagramFibre_of_ordinary, DualPart.diagramFibre_nil_D, DualPart.card_diagramFibre_nil_D}
+  \lean{BMSZ.Construction.diagramFibre_form}
+  \leanok
+  \uses{def:quasi, thm:fixed_form, prop:residual_form}
+  For $s\in\{B,C,D,M\}$ let $\mathcal D_s(x,z)$ be the fibre of
+  marked diagrams of BV shape dual to $x$ and ordered signature $z$.
+  It is finite, without a quasi-distinction hypothesis. For a good
+  dual partition $x$, a nonempty fibre forces $z$ to be a valid
+  real form. The two $B$ labels have the same target fibre. For
+  $D$ and $x=\varnothing$ the fibre consists of the empty diagram
+  at $z=(0,0)$ and is empty at every other pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the BV diagram has width $w$ and first column of height $c$,
+  each list has $w$ entries in $([-c,c]\cap\mathbb Z)^2$.
+  Forgetting the marks preserves the signature. Its two components
+  sum to the size of the shape and obey the row condition for $s$.
+  Both the shape and that condition agree for $B^+$ and $B^-$.
+  At width zero only the empty list is possible.
+\end{proof}
+
+\begin{corollary}[Fixed-form count from the extended lists and the recurrence]
+  \label{cor:fixed_count}
+  \lean{DualPart.OrbitInput.dualOrbit, DualPart.extendedMultiplicity, DualPart.extendedMultiplicity_eq}
+  \lean{BMSZ.Construction.diagramEquiv, BMSZ.Construction.card_diagramFibre, BMSZ.Construction.card_diagramFibre_B, BMSZ.Construction.card_diagramFibre_other}
+  \lean{BMSZ.Construction.count_good, BMSZ.Construction.count?_good, BMSZ.Construction.count?_diagramFibre, BMSZ.Construction.count?_diagramFibre_iff}
+  \lean{BMSZ.Construction.count?_ordinary_diagramFibre, BMSZ.Construction.count?_zero_iff, BMSZ.Construction.count?_positive_iff}
+  \leanok
+  \uses{lem:fixed_finite, thm:fixed_form, def:full_labels, cor:count_main, thm:mixed_indices, cor:full_count}
+  Suppose $x$ is a quasi-distinguished good dual partition.
+  Let $m_\gamma(z)$ count entries of the extended list for label
+  $\gamma$ with signature $z$. For every ordered pair $z$,
+  \[
+    |\mathcal D_s(x,z)|=d(x,s)
+      \begin{cases}
+        m_{B^+}(z)+m_{B^-}(z) & s=B,\\
+        m_s(z) & s=C,D,M .
+      \end{cases}
+  \]
+  The program \texttt{BMSZ.Construction.count?} returns this
+  cardinality exactly when $z$ is valid. A positive result is
+  equivalent to a nonempty fibre. Zero means that the pair is
+  valid and the fibre is empty.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The fixed-form bijection identifies $\mathcal D_s(x,z)$ with
+  $P(x,s,z)$ of Definition~\ref{def:full_labels}. The two $B$
+  input lists are disjoint. Each includes all primitive selections,
+  independently of the two determinant choices. In $D$ the determinant
+  contributes two choices precisely when $x$ is nonempty.
+  Corollary~\ref{cor:count_main} gives
+  $m_\gamma(z)=2^{|I|}N_{\gamma,\varnothing}(z)$ for the primitive
+  index set $I$. Good parity passes the orbit check and leaves the
+  good part unchanged, with empty general linear part. Hence
+  multiplying the result of \texttt{BMSZ.Counting.count?} by $d(x,s)$
+  gives the full count for either branch. Both programs reject the
+  same invalid pairs. Lemma~\ref{lem:fixed_finite} now gives the
+  two assertions on positivity and zero.
+\end{proof}
+
+\section{Counting marked diagrams from the column heights}
+
+Here $s\in\{B,C,D,M\}$. The enumeration and the coefficient formula
+below do not require quasi-distinction. We use it only to compare the
+answer with the two painting counts.
+
+\begin{lemma}[Allowed marks at a single row length]
+  \label{lem:marked_pairs}
+  \lean{BMSZ.MarkedCount.marks, BMSZ.MarkedCount.mem_marks, BMSZ.MarkedCount.nodup_marks}
+  \lean{BMSZ.MarkedCount.freePairs, BMSZ.MarkedCount.mem_freePairs, BMSZ.MarkedCount.nodup_freePairs, BMSZ.MarkedCount.length_freePairs}
+  \lean{BMSZ.MarkedCount.rowPairs, BMSZ.MarkedCount.mem_rowPairs, BMSZ.MarkedCount.nodup_rowPairs, BMSZ.MarkedCount.valid_cons}
+  \leanok
+  \uses{def:ILS_valid, thm:SignTargetSet_card}
+  Given columns $c_1\ge\cdots\ge c_w\ge0$, put $c_{w+1}=0$
+  and $m_j=c_j-c_{j+1}$. The choices $A_j$ at length $j$ are
+  the integer pairs $(a,b)$ with $|a|+|b|=m_j$. Impose $a=b\ge0$
+  additionally at even lengths in $B,D$ and odd lengths in $C,M$.
+  At these lengths there is one choice if $m_j$ is even and none
+  otherwise. At the other lengths there are $4m_j$ choices for
+  positive $m_j$ and one for $m_j=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Enumerate $|a|=0,\ldots,m_j$, set $|b|=m_j-|a|$, and mark each
+  nonzero component independently by a sign. The split is recovered
+  from $a$, so the list has no repetitions. The extra condition
+  forces the diagonal pair $(m_j/2,m_j/2)$. Removing the first
+  entry interchanges the two parity conditions.
+\end{proof}
+
+\begin{lemma}[An enumeration at fixed width]
+  \label{lem:marked_lists}
+  \lean{BMSZ.MarkedCount.diagrams, BMSZ.MarkedCount.mem_diagrams, BMSZ.MarkedCount.nodup_diagrams, BMSZ.MarkedCount.mem_bv}
+  \lean{BMSZ.MarkedCount.Fibre, BMSZ.MarkedCount.fibre_bv, BMSZ.MarkedCount.fixed, BMSZ.MarkedCount.mem_fixed, BMSZ.MarkedCount.nodup_fixed}
+  \lean{BMSZ.MarkedCount.fixed_bijOn, BMSZ.MarkedCount.fibre_finite, BMSZ.MarkedCount.fixed_card}
+  \leanok
+  \uses{lem:marked_pairs, def:sign, def:marked_cycle, def:quasi}
+  For any column list $c$ and ordered pair $z$, write
+  $\mathcal F_s(c,z)$ for the marked basis elements with these
+  columns and signature. The Cartesian product of the $A_j$,
+  filtered by signature $z$, lists this finite fibre exactly once.
+  For the columns of Definition~4.5 this is $\mathcal D_s(x,z)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tail of a list realizes the remaining columns. Prepending
+  $(a,b)$ gives the required first height precisely when
+  $|a|+|b|+c_2=c_1$. Induction from the unique empty list proves
+  completeness and excludes repetitions. Every list has the same
+  width, so equality of its marked basis element recovers the list,
+  even when the last pair is zero.
+\end{proof}
+
+\begin{theorem}[Signature polynomial of marked diagrams]
+  \label{thm:marked_count}
+  \lean{BMSZ.MarkedCount.weight, BMSZ.MarkedCount.int_weight, BMSZ.MarkedCount.total, BMSZ.MarkedCount.int_total, BMSZ.MarkedCount.total_zero}
+  \lean{BMSZ.MarkedCount.dense, BMSZ.MarkedCount.dense_spec, BMSZ.MarkedCount.forColumns, BMSZ.MarkedCount.forColumns_eq_length, BMSZ.MarkedCount.forColumns_spec}
+  \lean{BMSZ.MarkedCount.count, BMSZ.MarkedCount.count_spec}
+  \leanok
+  \uses{lem:marked_lists, def:signRow, lem:dense_signatures}
+  For $j=2h+r$ with $r\in\{0,1\}$ put
+  $u_j(a,b)=(h+r)|a|+h|b|$. Then
+  \[
+    |\mathcal F_s(c,(p,q))|=
+    \begin{cases}
+      [T^p]\displaystyle\prod_{j=1}^w
+        \left(\sum_{(a,b)\in A_j} T^{u_j(a,b)}\right)
+        & p+q=\sum_j c_j,\\
+      0 & \text{otherwise}.
+    \end{cases}
+  \]
+  The empty product is one. Different markings with the same
+  contribution give repeated monomials.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equation (9.11) adds the two signature components separately.
+  Multiply the factors in decreasing order of $j$, shifting the
+  coefficient list of the tail once per allowed pair and adding
+  the results. The coefficient at $p$ counts lists of positive
+  dimension $p$. Their common total dimension determines the
+  negative dimension. This computes the fibre size without forming
+  the Cartesian product of the lists of choices.
+\end{proof}
+
+\begin{corollary}[Full partitions and comparison with the painting programs]
+  \label{cor:marked_full}
+  \lean{BMSZ.MarkedCount.dense_congr, BMSZ.MarkedCount.forColumns_congr, BMSZ.MarkedCount.fullCount, BMSZ.MarkedCount.fullCount_spec, BMSZ.MarkedCount.fullCount_good}
+  \lean{BMSZ.MarkedCount.count?, BMSZ.MarkedCount.count?_spec, BMSZ.MarkedCount.count?_zero_iff, BMSZ.MarkedCount.full_form, BMSZ.MarkedCount.count?_positive_iff, BMSZ.MarkedCount.count?_good}
+  \lean{BMSZ.MarkedCount.quasi_count, BMSZ.MarkedCount.quasi_construction, BMSZ.MarkedCount.quasi_counting}
+  \leanok
+  \uses{thm:marked_count, lem:two_collapses, thm:levi_induction, cor:fixed_count}
+  For a valid ordinary dual partition $x$ of any parity and real
+  form $z$, \texttt{BMSZ.MarkedCount.count?} returns the size of
+  $\mathcal F_s(c,z)$ for the full BV columns $c$. It rejects
+  invalid inputs and quaternionic types. A returned zero is
+  equivalent to a valid input with empty fibre.
+  For quasi-distinguished $x$ of good parity its result equals
+  \texttt{BMSZ.Construction.count?}. It also equals the result of
+  \texttt{BMSZ.Counting.count?} for either branch after multiplying
+  any returned number by $d(x,s)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Trailing zero heights add only the pair $(0,0)$ and multiply the
+  polynomial by one. Hence the two rules for the dual columns give
+  identical counts on good parity. Any marked diagram satisfies the
+  real form test by its total dimension and the row conditions.
+  For the comparison apply Corollary~\ref{cor:fixed_count} to the
+  same fibre. The two labels in type $B$ give one target shape and
+  both labels already occur on the painting side.
+\end{proof}
+
+\section{Total counts and the fibre over one signed orbit}
+
+\begin{theorem}[Product over row lengths]
+  \label{thm:marked_product}
+  \lean{BMSZ.MarkedCount.constrained, BMSZ.MarkedCount.constrained_succ, BMSZ.MarkedCount.rowFactor, BMSZ.MarkedCount.length_rowPairs}
+  \lean{BMSZ.MarkedCount.allCount, BMSZ.MarkedCount.allCount_cons, BMSZ.MarkedCount.length_diagrams, BMSZ.MarkedCount.diagrams_bijOn, BMSZ.MarkedCount.diagramSet_finite, BMSZ.MarkedCount.card_diagramSet}
+  \lean{BMSZ.MarkedCount.forms, BMSZ.MarkedCount.mem_forms, BMSZ.MarkedCount.mem_forms_iff, BMSZ.MarkedCount.sum_forColumns, BMSZ.MarkedCount.sum_diagramFibre, BMSZ.MarkedCount.sum_fullCount}
+  \lean{BMSZ.MarkedCount.quasi_construction_total, BMSZ.MarkedCount.quasi_counting_total}
+  \leanok
+  \uses{lem:marked_pairs, lem:marked_lists, cor:marked_full}
+  Let $c=(c_1,\ldots,c_w)$ be the BV columns, $N=\sum_jc_j$ and
+  $m_j=c_j-c_{j+1}$ with $c_{w+1}=0$. Among $1\le j\le w$, let
+  $J_s$ consist of odd lengths for $B,D$ and even lengths for
+  $C,M$. Write $R_s(N)$
+  for the ordered pairs of sum $N$, retaining only $p=q$ for $C,M$.
+  Then
+  \[
+    \sum_{z\in R_s(N)}|\mathcal F_s(c,z)|
+    =\prod_{\substack{j\in J_s\\m_j>0}}4m_j
+       \prod_{\substack{1\le j\le w\\j\notin J_s}}
+           \mathbf 1_{\{m_j\text{ even}\}}.
+  \]
+  This counts the entire marked diagram set, also for the full dual
+  of a mixed-parity partition. For quasi-distinguished $x$ of good
+  parity it equals both the sum of the full-group counts and
+  $d(x,s)$ times the sum of the connected counts over $R_s(N)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each diagram has one signature in $R_s(N)$. Partition the list
+  of Lemma~\ref{lem:marked_lists} by that signature, or multiply
+  the numbers of choices from Lemma~\ref{lem:marked_pairs}. At an
+  unrestricted length of multiplicity zero there is one choice.
+  For the last assertion sum the two comparisons of
+  Corollary~\ref{cor:marked_full}. The determinant factor is
+  independent of $z$.
+\end{proof}
+
+\begin{theorem}[Characters above a fixed signed diagram]
+  \label{thm:marked_fibres}
+  \lean{BMSZ.MarkedCount.ordinary_row, BMSZ.MarkedCount.signedPairs, BMSZ.MarkedCount.mem_signedPairs, BMSZ.MarkedCount.signedDiagrams, BMSZ.MarkedCount.mem_signedDiagrams, BMSZ.MarkedCount.signedAt, BMSZ.MarkedCount.mem_signedAt}
+  \lean{BMSZ.MarkedCount.markOptions, BMSZ.MarkedCount.mem_markOptions, BMSZ.MarkedCount.rowBits, BMSZ.MarkedCount.length_marks, BMSZ.MarkedCount.card_markOptions, BMSZ.MarkedCount.bits, BMSZ.MarkedCount.bits_cons}
+  \lean{BMSZ.MarkedCount.markings, BMSZ.MarkedCount.mem_markings, BMSZ.MarkedCount.card_markings, BMSZ.MarkedCount.unmark_mem, BMSZ.MarkedCount.markings_eq, BMSZ.MarkedCount.weighted_sum}
+  \lean{BMSZ.MarkedCount.HasSigned, BMSZ.MarkedCount.hasSigned_single, BMSZ.MarkedCount.Above, BMSZ.MarkedCount.eq_of_value, BMSZ.MarkedCount.markings_bijOn, BMSZ.MarkedCount.card_above}
+  \leanok
+  \uses{thm:marked_count, def:ILS_valid, def:signed_orbit}
+  Let $S_s(c,z)$ consist of the signed diagrams of columns $c$
+  and signature $z$, with each row length represented once.
+  For $E\in S_s(c,z)$ write $(a_j,b_j)$ for the two nonnegative
+  multiplicities at length $j$. Put
+  \[
+     b_s(E)=\sum_{j\in J_s}
+       \left(\mathbf 1_{\{a_j>0\}}+\mathbf 1_{\{b_j>0\}}\right).
+  \]
+  Exactly $2^{b_s(E)}$ marked basis elements lie over $E$. Thus
+  \[
+     |\mathcal F_s(c,z)|=\sum_{E\in S_s(c,z)}2^{b_s(E)}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Enumerate the signed diagrams by splitting $m_j$ into $a_j+b_j$,
+  with $a_j=b_j$ at the constrained lengths. There the marking is
+  forced. At each unrestricted length the two coordinates have
+  independent sign choices whenever positive. Multiplying these
+  factors gives the displayed power of two. The marked lists have
+  fixed width, so different choices give different basis elements
+  of the free abelian group. Grouping by the underlying signed
+  diagram gives the sum.
+\end{proof}
+
+\begin{corollary}[Real orbits and zero padding]
+  \label{cor:marked_real}
+  \lean{BMSZ.MarkedCount.bits_congr, BMSZ.MarkedCount.normalize, BMSZ.MarkedCount.signed_rep, BMSZ.MarkedCount.signed_bijOn, BMSZ.MarkedCount.card_signedAt, BMSZ.MarkedCount.card_above_shape, BMSZ.MarkedCount.real_classes}
+  \leanok
+  \uses{thm:marked_fibres, cor:real_classes, lem:qrows}
+  The underlying signed row functions are in bijection with
+  $S_s(c,z)$. For a classical space of the prescribed type and
+  signature, the number of real matrix orbits is $|S_s(c,z)|$.
+  The fibre formula above holds for any list representing the
+  signed row function.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Read a signed row function up to the prescribed width. When
+  no column remains, the number of remaining rows is zero.
+  This gives a unique list of that width. Terminal zero pairs
+  add no sign choices. Use Corollary~\ref{cor:real_classes}
+  to identify the row functions with real matrix classes.
+\end{proof}
+
+\begin{corollary}[Propositions 4.10 and 4.11 over a single real orbit]
+  \label{cor:marked_packet}
+  \lean{BMSZ.MarkedCount.support_bound, BMSZ.MarkedCount.unique_mark, BMSZ.MarkedCount.prop_4_10_bound, BMSZ.MarkedCount.support_le_real_classes}
+  \lean{BMSZ.MarkedCount.card_over_signed, BMSZ.MarkedCount.quasi_signed, BMSZ.MarkedCount.packet_signed}
+  \leanok
+  \uses{thm:fixed_form, cor:marked_real, thm:packet_ac}
+  For good parity, the support of each computed cycle at signature
+  $z$ has size at most $|S_s(c,z)|$. Above any one signed orbit
+  it contains at most one mark, with coefficient one if present.
+  If the dual orbit is quasi-distinguished, precisely $2^{b_s(E)}$
+  labels in $P(x,s,z)$ give a cycle over a prescribed signed orbit
+  $E$. With the representation-theoretic inputs of Theorem~5.3(b)
+  the same count holds in the packet.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Proposition 4.10 makes forgetting the marks injective on each
+  support. In the quasi-distinguished case restrict the fixed-form
+  bijection to the inverse image of $E$. Theorem~\ref{thm:marked_fibres}
+  counts that fibre. For the packet apply the same restriction to
+  the bijection of Theorem~\ref{thm:packet_ac}.
+\end{proof}
+
+\section{The largest support and a converse to quasi-distinction}
+
+\begin{definition}[Distinct lengths of equal distinguished pairs]
+  \label{def:distinct_ties}
+  \lean{DualPart.PairSupport.ties, DualPart.PairSupport.mem_ties, DualPart.tieLengths, DualPart.mem_tieLengths}
+  \lean{DualPart.PairSupport.power, DualPart.PairSupport.factor, DualPart.PairSupport.factor_pair, DualPart.PairSupport.power_step}
+  \lean{DualPart.maxCycleSize, DualPart.maxCycleSize_of_ordinary, DualPart.quasi_iff_tieLengths_empty, DualPart.maxCycleSize_eq_one}
+  \leanok
+  \uses{def:quasi}
+  For a good-parity dual partition $\lambda$ define
+  \[
+    T_\star(\lambda)=
+    \{r_i>0\mid r_i=r_{i+1},\
+      i\text{ even for }B,D\text{ or odd for }C,M\},
+    \qquad N_\star(\lambda)=2^{|T_\star(\lambda)|}.
+  \]
+  Several equal distinguished pairs of the same length contribute
+  one factor of two. Thus $N_\star(\lambda)=1$ precisely in the
+  quasi-distinguished case.
+\end{definition}
+
+\begin{lemma}[Two truncations of a cycle]
+  \label{lem:sharp_cuts}
+  \lean{ACResult.cutCount, ACResult.cutCount_perm, ACResult.cutCount_append, ACResult.cutCount_le}
+  \lean{ACResult.family_length, ACResult.family_length_le, ACResult.cutCount_family, ACResult.cutCount_family_le, ACResult.cutCount_family_pos, ACResult.cutCount_family_one}
+  \lean{PBP.standardCycle_length, PBP.split_length_le, PBP.split_length, PBP.split_cutCount_le, PBP.split_cutCount}
+  \lean{DualPart.PairSupport.bd_step, DualPart.PairSupport.cm_step}
+  \leanok
+  \uses{lem:actual_two_steps, thm:orthogonal_nonzero, thm:cm_nonzero, thm:bd_column_cycle}
+  Write $l(L)$ for the number of terms and
+  $c(L)=l(L^+)+l(L^-)$ for the total after the two one-box
+  truncations. In $B,D$ with initial rows $x,y$ let $z$ be the
+  next row, taken as zero if absent. Write $L$ for the outer cycle
+  and $R$ for the cycle after two descents. Then
+  \[
+    l(L)\le
+      \begin{cases}l(R)&y>z,\\c(R)&y=z,\end{cases}
+    \qquad
+    c(L)\le
+      \begin{cases}l(L)&x=y=z,\\2l(L)&\text{otherwise}.\end{cases}
+  \]
+  Both bounds are equalities for a tail ending in $d$ with weights
+  $(m,m)$, where $m=(x-y)/2+1$. In $C,M$ with initial row $y$,
+  the first formula is an equality with $R$ taken after one descent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A term contributes one to $c$ for each strictly positive coordinate
+  of its first marked pair. Strict steps preserve the length.
+  At a tie, the $C,M$ step takes both truncated lists. The subsequent
+  orthogonal step can discard a family if its new outer weights are
+  negative. When $x=y=z$, the two outer weights sum to one before
+  the sign twist, so each surviving term contributes at most once to
+  the next truncation count.
+
+  For a balanced $d$ tail the sign twist is trivial. At a tie the
+  two new first pairs are $(m,m-1)$ and $(m-1,m)$, so both lists
+  survive. Each contributes once per term for $m=1$ and twice
+  for $m>1$. Good parity gives $m=1$ exactly when $x=y$.
+  At a strict step the first pair is $(m,m)$. For a terminal
+  one-column lift both truncations of the singleton survive for a
+  $d$ tail by the truncation test.
+\end{proof}
+
+\begin{theorem}[Exact maximum over the ordinary extended parameters]
+  \label{thm:sharp_cycle_size}
+  \lean{DualPart.PairSupport.bd_bound, DualPart.PairSupport.bd_peak, DualPart.PairSupport.cm_bound, DualPart.PairSupport.cm_peak}
+  \lean{DualPart.cycle_size_le, DualPart.cycle_size_attained, ACResult.support_card_eq_length, ACResult.signed_card_eq_length}
+  \lean{BMSZ.Construction.Node.cycle_size, BMSZ.Construction.ordinaryCycle_signed_card, BMSZ.Construction.ordinaryCycle_size_le, BMSZ.Construction.ordinaryCycle_size_attained}
+  \leanok
+  \uses{def:distinct_ties, lem:sharp_cuts, prop:11_4, thm:cm_inverse, thm:fixed_form, def:full_labels}
+  For $B,C,D,M$, over all signatures, the largest number of support
+  points of a cycle is $N_\star(\lambda)$. The same maximum counts
+  underlying signed orbits. A single special painting attains the
+  bound for every primitive selection, including the empty one.
+  Include both terminal labels in type $B$. Every allowed determinant
+  translate preserves the size.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start the orthogonal induction at the empty partition or a single
+  row. The length is one. For a positive single row $x$ of type $B$
+  take the $d$ painting of signature $(x,1)$ to attain $c=2$.
+  At each double lift choose the balanced $d$ tail of
+  Lemma~\ref{lem:sharp_cuts}. At a tie the inner partition is
+  nonempty and its tail already ends in $d$, so the inverse
+  descent admits this choice. This also guarantees the existence
+  of the last $C,M$ lift when one is required.
+
+  Adding a positive equal pair of length $y$ introduces a new
+  length precisely when the remaining distinguished pairs do
+  not already contain $y$. By decreasing row order a repetition
+  occurs precisely when the inner orthogonal partition begins with
+  three copies of $y$. This is exactly the exceptional factor one
+  in the bound for $c$. The two simultaneous bounds therefore give
+  $N_\star(\lambda)$ by induction, with equality for the chosen
+  painting. The determinant acts termwise. Multiplicity freeness
+  identifies the list length with both support cardinalities.
+\end{proof}
+
+\begin{corollary}[Converse to the singleton and fixed-form assertions]
+  \label{cor:quasi_criterion}
+  \lean{DualPart.quasi_iff_empty_singleton, DualPart.quasi_iff_singleton, DualPart.quasi_iff_signed_singleton}
+  \lean{BMSZ.Construction.quasi_iff_ordinary_singleton, BMSZ.Construction.quasi_iff_ordinary_fibres}
+  \leanok
+  \uses{thm:sharp_cycle_size, lem:quasi_single, thm:packet_ac}
+  Quasi-distinction is equivalent to every actual extended painting
+  giving one marked diagram, and also to every cycle having one
+  underlying signed orbit. It suffices to check all special paintings
+  with empty primitive selection. Equivalently, for every ordered
+  signature the image of the ordinary parameter map on cycles is
+  contained in the corresponding single-diagram fibre.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Quasi-distinction gives a single diagram and the fixed-form
+  bijection. Each element of a single-diagram fibre has support
+  of size one. Conversely any positive equal distinguished pair
+  forces a maximum of at least two. A maximizing painting with
+  empty primitive selection witnesses the failure in its own
+  signature.
+\end{proof}
+
+\section{Injectivity for cycles with several terms}
+
+\begin{definition}[The row condition for recovering the parameters]
+  \label{def:ac_gap}
+  \lean{DualPart.NoFour, DualPart.PairGap, DualPart.NoFour.pairGap, DualPart.PairGap.of_ordinary, DualPart.PairGap.tail, DualPart.PairGap.rest, DualPart.PairGap.tailGap, DualPart.PairGap.cm}
+  \lean{DualPart.ACGap, DualPart.acStart, DualPart.acGap_bd, DualPart.acGap_cm, DualPart.acGap_iff_rows, DualPart.NoFour.acGap}
+  \leanok
+  \uses{def:quasi, thm:tail_recovery}
+  Write $r_i$ for the row lengths of a good-parity dual partition,
+  padded by zeros. Impose the condition
+  \[
+      r_i=r_{i+3}\ \Longrightarrow\ r_i=0,\qquad
+      i=\begin{cases}
+        2,4,6,\ldots & B,D,\\
+        3,5,7,\ldots & C,M .
+      \end{cases}
+  \]
+  The rows are decreasing in the weak sense. Thus excluding every
+  block of four equal positive rows suffices. In $B,D$ the condition
+  passes to the partition after two descents. In $C,M$ it is exactly
+  the $B,D$ condition after one descent.
+\end{definition}
+
+\begin{lemma}[Recovering a complete family from one surviving term]
+  \label{lem:ac_common_mark}
+  \lean{ACResult.atMark, ACResult.CommonMark, ACResult.commonMark_of_perm, ACResult.commonMark_of_cut}
+  \lean{ACResult.atMark_family, ACResult.CommonMark.perm, ACResult.CommonMark.branches, ACResult.CommonMark.permuted, ACResult.family_cancel}
+  \lean{PBP.recover_standard, PBP.recover_split}
+  \leanok
+  \uses{lem:cut_support, lem:actual_two_steps, thm:integral_cycle}
+  Suppose two orthogonal cycles agree in full or have the same
+  nonzero one-box truncation. Some first mark occurs in both cycles
+  with exactly the same nonempty list of terms up to permutation.
+  If the two outer tail signatures and bits agree, then at a strict
+  step the inner cycles agree after their primitive twists. At a
+  tie the two inner cycles have a common nonzero truncation of the
+  same sign.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restore the removed unit on a surviving term. Every other term
+  of that first mark passes the same test, and multiplicity freeness
+  turns equality of the surviving sets into a permutation.
+  In the strict formula there is only one first mark. In the split
+  formula the two first coordinates are $a$ and $a-1$, where $a$ is
+  the first tail weight. Thus the chosen first mark selects a whole
+  summand on both sides. Undo the common character on the outer
+  lift, delete the first pair, then undo the intermediate character
+  and delete the diagonal pair.
+\end{proof}
+
+\begin{theorem}[Recovering all orthogonal parameters]
+  \label{thm:ac_injection_bd}
+  \lean{DualPart.BDMatch, DualPart.BDParam.match_of_perm, DualPart.BDParam.match_of_cut, DualPart.BDParam.match_of_inner_cut, DualPart.BDMatch.quasi}
+  \lean{DualPart.BDMatch.recover, DualPart.bd_recover, DualPart.bdCycle_injective}
+  \leanok
+  \uses{def:ac_gap, lem:ac_common_mark, thm:tail_recovery, lem:twist_obstruction, thm:bd_map, thm:det_cancel, lem:quasi_bd_inj}
+  Under Definition~\ref{def:ac_gap}, the integral marked cycle
+  determines the special painting and the primitive selection in
+  $B,D$. It also determines the determinant bit whenever present.
+  The statement compares both terminal labels of $B$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Cancel the determinant bit first. For equal full cycles the
+  tail bits agree, and Theorem~\ref{thm:tail_recovery} recovers
+  the two tail weights. Keep these data and a complete family with
+  a common first mark as induction hypothesis. At a strict step,
+  Lemma~\ref{lem:ac_common_mark} recovers the twisted inner cycles.
+  Determinant cancellation now recovers the primitive bit and the
+  full inner cycle.
+
+  At a tie $r_2=r_3>0$ the primitive bit is zero. The common
+  family gives a nonempty common inner truncation. A surviving
+  negative truncation forces the inner bit to be zero. For a
+  positive truncation, the row condition gives $r_3>r_5$.
+  If either inner bit is zero, the corresponding inner cycle
+  has a term with both first marks strictly positive. Its positive
+  truncation preserves the positive second coordinate. The matching
+  term on the other side therefore has a surviving negative
+  truncation too. This proves equality of the bits in both cases.
+  Apply Theorem~\ref{thm:tail_recovery} to the inner partition
+  and repeat.
+
+  The bases with at most two rows are quasi-distinguished. There a
+  common nonempty family gives equality of the two singleton cycles.
+  In ascending the recursion, the tail bit and weights recover the
+  multiset of tail symbols. The double-descent inverse recovers the
+  painting, and prepending the recovered bit restores the selection.
+\end{proof}
+
+\begin{theorem}[The first pair in $C,M$]
+  \label{thm:ac_injection_cm}
+  \lean{ACResult.split_perm, DualPart.cm_recover, DualPart.cmCycle_injective}
+  \leanok
+  \uses{thm:ac_injection_bd, thm:cm_inverse, lem:split_signs, thm:cm_recover, thm:orthogonal_nonzero}
+  The integral marked cycle also determines the extended parameter
+  in $C,M$ under Definition~\ref{def:ac_gap}. In particular one
+  need not impose any additional test at $i=1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Recover the primitive bit and the descended signature $(p,q)$.
+  At a strict first pair recover the entire descended cycle.
+  At a tie both summands are available in the symplectic or
+  metaplectic formula, with the negative summand possibly empty.
+  The naive descent signatures $(p-1,q)$ and $(p,q-1)$ separate
+  them. Undoing the common character and diagonal augmentation
+  gives equality of each truncation. The negative one detects
+  the orthogonal tail bit by its nonvanishing. The positive one is
+  always nonzero, so it supplies the complete family needed in the
+  orthogonal induction. Finally invert the first descent.
+\end{proof}
+
+\begin{corollary}[Fixed and varying real forms]
+  \label{thm:ac_injection_labels}
+  \lean{BMSZ.Construction.standardCycle_injective, BMSZ.Construction.ordinaryCycle_injective, BMSZ.Construction.ordinaryCycle_injective_of_noFour}
+  \lean{BMSZ.Construction.SimpleSupport.signature, BMSZ.Construction.allOrdinaryCycles, BMSZ.Construction.allOrdinaryCycles_injective, BMSZ.Construction.allOrdinaryCycles_injective_of_noFour, BMSZ.Construction.Howe.ac_injective_of_gap}
+  \leanok
+  \uses{thm:ac_injection_bd, thm:ac_injection_cm, thm:fixed_form, thm:packet_ac, thm:exhaustion}
+  Under the same row condition, taking the marked associated cycle
+  is injective on the ordinary labels for any signature and on
+  their disjoint union over all signatures. This proves in particular
+  the assertion for partitions with no four equal consecutive rows.
+  For the abstract representation packet the same conclusion at a
+  fixed real form holds under the inputs of the exhaustion theorem.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Transport the two injections by the equivalences of parameter
+  sets, using only one label for empty $D$. Each cycle is nonzero
+  and each term has the prescribed signature, so one term determines
+  the signature. For the abstract packet compose with the inverse
+  of the exhaustive parametrization and use its cycle identity.
+\end{proof}
+
+\begin{theorem}[Collisions after restoring all preceding rows]
+  \label{thm:ac_collision}
+  \lean{DualPart.ACCollision, DualPart.ACCollision.base, DualPart.ACCollision.lift}
+  \lean{DualPart.ACCollision.of_rows, DualPart.ACCollision.of_not_gap, DualPart.ACCollision.cm}
+  \lean{DualPart.bd_injective_pairGap, DualPart.cm_injective_pairGap}
+  \leanok
+  \uses{thm:suffix_collision, thm:cut_boundary, thm:bd_map, thm:cm_inverse, lem:actual_two_steps}
+  Let $r_i$ be the rows of a good-parity dual partition. Suppose
+  $r_i=r_{i+3}>0$ at one of the following indices, with $j\geq 0$.
+  \[
+    i=\begin{cases}
+        2j+2 & \text{in types } B,D,\\
+        2j+3 & \text{in types } C,M.
+      \end{cases}
+  \]
+  There are distinct paintings of the same signature with empty
+  selections whose full cycle lists agree term by term. In $B,D$
+  both have $x_\tau\in\{r,c\}$, and one can fix the extra bit in
+  (11.22) to zero on both sides. In particular, injectivity of the
+  corresponding integral cycle map excludes every such block.
+\end{theorem}
+\begin{proof}
+  \leanok
+  First take $B,D$ and remove the first $2j$ rows. The positive
+  witnesses of Theorem~\ref{thm:suffix_collision} on this suffix
+  have bit one and positive first tail weight by
+  Theorem~\ref{thm:cut_boundary}. Thus both belong to class $r,c$.
+
+  Restore two rows $x\ge y$ at a time. Write $m=(x-y)/2$ and choose
+  the same new tail $r^m c$ on both sides, of weight $(2m+1,1)$.
+  Its $c$ satisfies the image condition of
+  Theorem~\ref{thm:bd_map} even if $y$ equals the next row.
+  Double descent returns the two distinct inputs. Their new total
+  signatures coincide by the two-step signature formula, since the
+  shapes, the added weights and the old signatures agree. At the
+  intermediate $C,M$ step the signature depends only on the partition,
+  and the selection is empty. Thus the cycle recursion gives identical
+  lists there and again at the outer step, where the new bits agree.
+  The new tails are still in class $r,c$, so this argument iterates.
+
+  In $C,M$ first remove one row and apply the preceding construction.
+  Neither resulting tail has $x_\tau=s$, so Theorem~\ref{thm:cm_inverse}
+  supplies both lifts even at equality of the first two rows. They
+  have distinct descents and again give identical lists.
+\end{proof}
+
+\begin{theorem}[Uniform injectivity over ordered signatures]
+  \label{thm:ac_injection_iff}
+  \lean{DualPart.bdCycle_empty_D, DualPart.bdCycle_injective_iff, DualPart.cmCycle_injective_iff}
+  \lean{BMSZ.Construction.ordinaryCycle_collision, BMSZ.Construction.ordinaryCycle_injective_iff, BMSZ.Construction.ordinaryCycle_injective_iff_rows}
+  \leanok
+  \uses{thm:ac_collision, thm:ac_injection_bd, thm:ac_injection_cm, thm:ac_injection_labels}
+  For an ordinary good-parity dual partition, the integral cycle map
+  on the labels of Theorem~3.16 is injective for every ordered
+  signature if and only if
+  \[
+    r_i>0\quad\Longrightarrow\quad r_i>r_{i+3}
+    \qquad
+    \begin{cases}
+       i=2j+2 & (B,D),\\
+       i=2j+3 & (C,M),
+    \end{cases}
+    \qquad j\geq 0.
+  \]
+  For the map in (11.22) with two determinant choices at every rank,
+  empty $D$ is an additional exception.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:ac_injection_labels} gives sufficiency. If a
+  comparison fails, Theorem~\ref{thm:ac_collision} gives two distinct
+  parameters of a common signature. Transfer both through the same
+  equivalence with the label set at that signature, taking determinant
+  exponent zero. This gives the converse on labels. The same witnesses
+  apply directly to the maps of Theorems~\ref{thm:ac_injection_bd}
+  and~\ref{thm:ac_injection_cm}. For empty $D$ both determinant
+  choices fix the empty diagram, while the label set retains only
+  the identity twist.
+\end{proof}
+
+\section{A criterion for all six good-parity types}
+
+\begin{definition}[Cycle values and ordered real forms]
+  \label{def:ac_uniform}
+  \lean{BMSZ.Construction.CycleValue, BMSZ.Construction.CycleCriterion, BMSZ.Construction.cycleCriterion_iff_rows, BMSZ.Construction.FormIndex}
+  \lean{BMSZ.Construction.labelCycle, BMSZ.Construction.labelCycle_ordinary, BMSZ.Construction.labelCycle_star, BMSZ.Construction.allLabelCycles}
+  \leanok
+  \uses{def:full_labels, def:ac_gap, thm:packet_ac, cor:qreal}
+  Fix a good-parity dual partition $\lambda$ and a type $s$.
+  Let $\mathcal L_z$ denote the full labels of ordered signature
+  $z=(p,q)$. Write $F$ for the signatures satisfying the dimension
+  and real-form conditions. Evaluate a label by the ordinary marked
+  cycle in $B,C,D,M$ and by the quaternionic signed cycle in
+  $C^*,D^*$. Use the disjoint sum of these two cycle groups as a set
+  of values. The output carries no separate signature index.
+
+  Denote by $P_s(\lambda)$ the condition that $s$ is quaternionic
+  or the row comparisons of Definition~\ref{def:ac_gap} hold.
+\end{definition}
+
+\begin{theorem}[Injectivity on labels]
+  \label{thm:ac_uniform_labels}
+  \lean{BMSZ.Construction.starFibre_signature, BMSZ.Construction.labelCycle_signature, BMSZ.Construction.form_of_label}
+  \lean{BMSZ.Construction.labelCycle_injective_iff, BMSZ.Construction.labelCycle_forms_iff, BMSZ.Construction.allLabelCycles_injective_iff}
+  \leanok
+  \uses{def:ac_uniform, thm:ac_injection_iff, thm:ac_injection_labels, cor:qreal}
+  The following conditions are equivalent.
+  \begin{enumerate}
+    \item $P_s(\lambda)$ holds.
+    \item The cycle map is injective on every $\mathcal L_z$ for $z\in F$.
+    \item It is injective on $\coprod_z\mathcal L_z$, with $z$ ranging
+      over all ordered pairs of nonnegative integers.
+  \end{enumerate}
+  These assertions on labels require no packet multiplicity or
+  Howe correspondence input.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the ordinary types use Theorem~\ref{thm:ac_injection_iff}.
+  Any term of a label cycle gives a diagram of its signature and BV
+  shape, which verifies the dimension and real-form conditions.
+  In the quaternionic types use the equivalence onto signed diagrams
+  in each fibre. A diagram determines its signature, also when
+  represented with terminal zero pairs. Thus no label lies outside
+  $F$, and equality of two cycles determines a common signature.
+  This identifies the criterion on the disjoint union with the
+  simultaneous criterion on the fibres.
+\end{proof}
+
+\begin{definition}[A realization with its cycle map]
+  \label{def:ac_uniform_model}
+  \lean{BMSZ.Construction.CycleModel, BMSZ.Construction.CycleModel.realized, BMSZ.Construction.CycleModel.exists_iff, BMSZ.Construction.CycleModel.correct}
+  \lean{BMSZ.Construction.packetCycles, BMSZ.Construction.constructed}
+  \leanok
+  \uses{def:ac_uniform, def:howe_input, lem:howe_inj}
+  For $z\in F$ take a candidate packet $U_z$ and a map
+  $f_z\colon\mathcal L_z\to U_z$ with the realization data of
+  Definition~\ref{def:howe_input}. In the ordinary case retain the
+  cycle map of the Howe model composed with the given map from
+  $U_z$ to the ambient isomorphism classes. In the quaternionic case
+  retain the signed cycle map from the lift identity. Call the
+  resulting map $c_z$. Specifying such a compatible map and then
+  quantifying it existentially recovers exactly the original
+  realization hypothesis. The cycle identity gives
+  $c_z(f_z(t))$ equal to the label cycle of $t$.
+\end{definition}
+
+\begin{theorem}[The constructed image and the full packet]
+  \label{thm:ac_uniform_packet}
+  \lean{BMSZ.Construction.CycleModel.injOn_iff, BMSZ.Construction.CycleModel.injective_iff}
+  \lean{BMSZ.Construction.packetCycles_image_iff, BMSZ.Construction.criterion_of_packetCycles_injective, BMSZ.Construction.packetCycles_injective_iff}
+  \lean{BMSZ.Construction.Howe.allAC_image_iff, BMSZ.Construction.Howe.allAC_injective_iff, BMSZ.Construction.allStarAC_injective}
+  \leanok
+  \uses{def:ac_uniform_model, thm:ac_uniform_labels, thm:exhaustion}
+  With these realization data, the cycle map is injective on
+  $\coprod_{z\in F} f_z(\mathcal L_z)$ if and only if $P_s(\lambda)$
+  holds. In particular the condition is necessary for injectivity
+  on the whole packet, without an upper bound.
+
+  Suppose further that each $U_z$ is finite and satisfies the
+  multiplicity and Clifford inputs of Theorem~\ref{thm:exhaustion}.
+  Then the cycle map on $\coprod_{z\in F}U_z$ is injective if and
+  only if $P_s(\lambda)$ holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The lift argument gives injectivity of each $f_z$.
+  Compose with $c_z$ and apply Theorem~\ref{thm:ac_uniform_labels}
+  to obtain the equivalence on the constructed image. Under the
+  additional counting hypotheses Theorem~\ref{thm:exhaustion}
+  gives surjectivity of each $f_z$. This identifies the constructed
+  image with the entire disjoint union.
+\end{proof}
+
+\begin{corollary}[When the image consists of all single diagrams]
+  \label{cor:ac_uniform_image}
+  \lean{BMSZ.Construction.singleCycleFibre, BMSZ.Construction.labelCycle_range_star, BMSZ.Construction.labelCycle_range_iff}
+  \lean{BMSZ.Construction.CycleModel.range_eq, BMSZ.Construction.packet_range_iff}
+  \leanok
+  \uses{thm:ac_uniform_packet, cor:quasi_criterion, thm:packet_ac}
+  For every $z\in F$ require equality of the image with the
+  single-diagram fibre of Theorem~\ref{thm:packet_ac}.
+  On labels this simultaneous requirement is equivalent to
+  $s$ being quaternionic or $\lambda$ being quasi-distinguished.
+  Under the full packet inputs the same equivalence holds for the
+  packet images.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The quaternionic equivalence already has this image. In the
+  ordinary case apply Corollary~\ref{cor:quasi_criterion} to the
+  family of images. Surjectivity of $f_z$ transfers each range to
+  the corresponding packet.
+\end{proof}
+
+The good-parity hypothesis enters in the evaluation of the labels
+and in the row-by-row recovery. For mixed parity,
+Theorem~\ref{thm:full_induction} introduces an additional general
+linear parameter and a residual good-parity parameter. A bijection
+of these inducing parameters with the full packet gives no formula
+for their marked associated cycles. Applying the row test to the
+residual partition alone would also require control of how induction
+acts on the cycles and distinguishes the general linear choices.
+
+\subsection{Testing one ordered signature}
+
+\begin{lemma}[A complete list at a fixed signature]
+  \label{lem:fixed_ac_list}
+  \lean{BMSZ.Construction.FixedAC.raw, BMSZ.Construction.FixedAC.nodup_raw, BMSZ.Construction.FixedAC.mem_raw}
+  \lean{BMSZ.Construction.FixedAC.fibre, BMSZ.Construction.FixedAC.mem_fibre, BMSZ.Construction.FixedAC.indexEquiv, BMSZ.Construction.FixedAC.parameterEquiv}
+  \lean{BMSZ.Construction.FixedAC.labels, BMSZ.Construction.FixedAC.nodup_labels, BMSZ.Construction.FixedAC.mem_labels, BMSZ.Construction.FixedAC.length_labels}
+  \lean{BMSZ.Construction.FixedAC.terms, BMSZ.Construction.FixedAC.realize_terms, BMSZ.Construction.FixedAC.terms_unit, BMSZ.Construction.FixedAC.terms_width, BMSZ.Construction.FixedAC.eq_iff_perm}
+  \leanok
+  \uses{def:full_labels, thm:integral_cycle, thm:det_cancel}
+  Fix an ordinary type $s$, a good-parity dual partition $x$ and
+  an ordered signature $z$. The algorithm enumerates the full label
+  set $P(x,s,z)$ once each. For labels $a,b$ let $T(a),T(b)$ be the
+  computed lists of marked terms after applying the determinant twists.
+  Then
+  \[
+    L_a=L_b\quad\Longleftrightarrow\quad
+    T(a)\ \text{is a permutation of}\ T(b).
+  \]
+  Equality on the left is in the free abelian group on marked diagrams.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Filter the list of extended special paintings by $z$. In type $B$
+  concatenate the two lists for $B^+$ and $B^-$ before filtering.
+  These are disjoint by their terminal labels. The equivalence with
+  the indices in the recursion preserves both the painting and its
+  primitive subset. Take the product with the list of legal determinant
+  exponents. This gives a complete list without repetitions, of the
+  cardinality in Definition~\ref{def:full_labels}.
+
+  By Theorem~\ref{thm:integral_cycle} all summands have coefficient
+  one and the width fixed by the dual partition and the ordinary type.
+  Both properties survive the determinant twist. At this common width
+  the marked point determines its list of rows, including trailing
+  zero marks. Therefore equality of the integral cycles is equivalent
+  to matching the terms with their multiplicities in arbitrary order.
+\end{proof}
+
+\begin{theorem}[Decision and witnesses on one real form]
+  \label{thm:fixed_ac}
+  \lean{BMSZ.Construction.FixedAC.collision?, BMSZ.Construction.FixedAC.collision?_spec, BMSZ.Construction.FixedAC.of_collision?, BMSZ.Construction.FixedAC.collision?_eq_none_iff, BMSZ.Construction.FixedAC.collision?_exists_iff}
+  \lean{BMSZ.Construction.FixedAC.injective, BMSZ.Construction.FixedAC.injective_iff}
+  \lean{BMSZ.Construction.FixedAC.Painting, BMSZ.Construction.FixedAC.painting, BMSZ.Construction.FixedAC.painting_injective, BMSZ.Construction.FixedAC.Parameter, BMSZ.Construction.FixedAC.describe, BMSZ.Construction.FixedAC.describe_injective}
+  \lean{BMSZ.Construction.FixedAC.Report, BMSZ.Construction.FixedAC.run, BMSZ.Construction.FixedAC.run_invalid_iff, BMSZ.Construction.FixedAC.run_injective_iff, BMSZ.Construction.FixedAC.run_collision, BMSZ.Construction.FixedAC.run_collision_iff}
+  \lean{BMSZ.Construction.FixedAC.run_small, BMSZ.Construction.FixedAC.run_nonform, BMSZ.Construction.FixedAC.run_iff_labelCycle, BMSZ.Construction.FixedAC.run_all_forms_iff}
+  \leanok
+  \uses{lem:fixed_ac_list, thm:ac_injection_iff}
+  The executable function $\texttt{FixedAC.run}(x,s,z)$ rejects
+  inputs outside the ordinary good-parity domain. Within this domain
+  its answer is $\texttt{injective}$ precisely when $a\mapsto L_a$
+  on $P(x,s,z)$ is injective. Otherwise it returns two distinct
+  parameters and a list representing their common integral cycle.
+  Empty and singleton fibres pass the test. The row condition of
+  Theorem~\ref{thm:ac_injection_iff} is equivalent to passing for
+  every real form of this rank.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compute the list of terms once per label. Compare the first entry
+  with all later entries using Lemma~\ref{lem:fixed_ac_list}.
+  A match produces two distinct labels because the enumeration is
+  free of duplicates. Otherwise continue with the remaining entries.
+  Induction on this list proves both outcomes, including the empty
+  case. Each printed parameter retains its terminal label, every
+  cell with its coordinates and symbol, the primitive subset and the
+  determinant exponent. These records determine the two labels uniquely.
+  Finally, a label forces its ordered signature to be a real form
+  of the stated rank, so restricting the universal test to such
+  signatures leaves the criterion unchanged.
+\end{proof}
+
+\begin{corollary}[Transfer of the fixed-signature test]
+  \label{cor:fixed_ac_model}
+  \lean{BMSZ.Construction.FixedAC.run_iff_image, BMSZ.Construction.FixedAC.run_collision_image, BMSZ.Construction.FixedAC.run_iff_packet}
+  \leanok
+  \uses{thm:fixed_ac, lem:howe_inj, thm:exhaustion}
+  Under a compatible realization of the labels, the test decides
+  injectivity on the constructed image. A collision gives two
+  distinct elements there without any upper bound on the packet.
+  Under the finiteness and upper-bound hypotheses of
+  Theorem~\ref{thm:exhaustion} the test decides injectivity on the
+  whole packet.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The realization is injective and identifies the two cycle maps.
+  Transfer both outcomes to its image and then use exhaustion for the
+  final assertion.
+\end{proof}
+
+\begin{corollary}[One signature in types C and M]
+  \label{cor:fixed_ac_cm}
+  \lean{BMSZ.Construction.FixedAC.unique_balanced, BMSZ.Construction.FixedAC.run_balanced, BMSZ.Construction.FixedAC.CMGap, BMSZ.Construction.FixedAC.run_cm}
+  \lean{BMSZ.Construction.FixedAC.collision_cm, BMSZ.Construction.FixedAC.labels_cm, BMSZ.Construction.FixedAC.image_cm, BMSZ.Construction.FixedAC.packet_cm}
+  \leanok
+  \uses{thm:fixed_ac, cor:fixed_ac_model, thm:ac_injection_iff}
+  Let $x$ be a good-parity input of type $C$ or $\widetilde C$.
+  At a fixed ordered signature $z$ the program reports a collision
+  if and only if $z$ is a form of the prescribed dimension and
+  \[
+    r_{2j+3}(x)=r_{2j+6}(x)>0
+    \qquad\text{for some } j\geq0.
+  \]
+  Thus the absence of these blocks is necessary and sufficient at
+  the prescribed form. Under the respective hypotheses of
+  Corollary~\ref{cor:fixed_ac_model}, the same criterion holds on
+  the constructed image and on the packet.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The two coordinates are equal and their sum is prescribed.
+  Any two admissible signatures therefore coincide. For the unique
+  form the test is equivalent to the universal test of
+  Theorem~\ref{thm:fixed_ac}. For any other signature the label
+  set is empty. Negating the row condition gives the stated result.
+\end{proof}
+
+\subsection{Recovering the primitive subset from a marked term}
+
+In this subsection $M$ denotes $\widetilde C$. Fix an ordinary
+good-parity dual partition $x$, a special painting $\tau$ including
+its terminal label, and a primitive subset $w$. The determinant
+exponent $e$ varies in $\{0,1\}$ for $B$ and nonempty $D$ and equals
+zero otherwise. Write $L_\tau$ for the ordered list computed with
+$w=\varnothing$ and $e=0$. The following comparison works when
+$L_\tau$ has several summands.
+
+\begin{lemma}[Moving a change of marks through a lift]
+  \label{lem:choice_flip}
+  \lean{ILS.flipRow, ILS.flipFrom, ILS.flipFrom_cons, ILS.flipFrom_zero, ILS.flipFrom_markedRows}
+  \lean{ILS.flipFrom_unmark, ILS.flipFrom_twist, ILS.flipFrom_T, ILS.flipFrom_sign, ILS.flipFrom_first}
+  \lean{ILS.flipFrom_terms, ILS.flipFrom_lift}
+  \lean{ACResult.flipFrom, ACResult.forgetMarks_flipFrom, ACResult.flipFrom_twist, ACResult.flipFrom_lift, ACResult.flipFrom_step, ACResult.flipFrom_cm}
+  \leanok
+  \uses{thm:cycle_total, thm:linear_branches}
+  For $k\geq0$ let $F_k$ negate both coordinates at lengths
+  $k+1,k+3,\ldots$. Thus $F_0$ is the determinant twist.
+  If $k>0$, applying $F_k$ before a lift has the same effect as
+  applying $F_{k+1}$ afterwards, term by term.
+  At a strict symplectic or metaplectic step the same assertion
+  holds for the pre-twist $F_0$ and the resulting $F_1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two signatures used to calculate the augmentation depend
+  only on absolute values. Each twist acts diagonally and commutes
+  with $F_k$. In a split step the tests and both truncations use
+  only the entries at length one, which $F_k$ fixes for $k>0$.
+  Each surviving branch prepends one pair, moving all changed
+  entries one place. In a strict step there is no truncation and
+  the same reasoning includes $k=0$.
+\end{proof}
+
+\begin{theorem}[The marks for an arbitrary primitive subset]
+  \label{thm:choice_marks}
+  \lean{DualPart.selection_subset, DualPart.selection_change, DualPart.pairStart_pos, DualPart.cycle_insert}
+  \lean{DualPart.Choice.reaches, DualPart.Choice.through, DualPart.Choice.act, DualPart.Choice.change, DualPart.Choice.act_succ, DualPart.Choice.change_insert}
+  \lean{DualPart.Choice.change_empty, DualPart.Choice.change_rows, DualPart.Choice.change_unmark, DualPart.Choice.cycle_eq, DualPart.Choice.pre_eq, DualPart.Choice.forget}
+  \leanok
+  \uses{lem:choice_flip, lem:primitive_pairs, thm:algorithm_inputs}
+  Write $i_j$ for the initial row of primitive pair $j$, counting
+  rows from one. On inserting $j$ into a selection omitting it,
+  the ordered cycle changes by $F_{i_j}$. In particular the list
+  at $(\tau,w,e)$ is $T_{w,e}L_\tau$ with the original coefficients
+  and order, where the action on a term $E$ is
+  \[
+    (T_{w,e}E)(l)=(-1)^{e\,\mathbf{1}_{l\ {\rm odd}}+
+       \#\{j\in w:i_j<l,\ l-i_j\ {\rm odd}\}}\,E(l).
+  \]
+  All these lists agree after forgetting the marks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on the dual rows. If the current painting is empty,
+  no entry has length greater than one. At the first primitive
+  symplectic or metaplectic pair the two source selections agree
+  and their pre-twists differ by $F_0$. Strictness of the pair
+  allows the final assertion of Lemma~\ref{lem:choice_flip}.
+  Any later pair descends to a pair starting one row earlier
+  and leaves the current choice bit unchanged. The induction
+  hypothesis and that lemma now give $F_{i_j}$.
+  Insert the selected indices one at a time and count the
+  changes reaching each length. Taking absolute values discards
+  all these changes, including the final determinant twist.
+\end{proof}
+
+\begin{lemma}[Nonzero rows for the primitive and determinant choices]
+  \label{lem:choice_pivot}
+  \lean{DualPart.choice_pivot, DualPart.IsDiagram.choice_nonzero, DualPart.IsDiagram.det_nonzero}
+  \leanok
+  \uses{lem:primitive_pairs, thm:bv_diagram, thm:bv_descent}
+  Let \(E\) be any marked diagram of the BV shape of an ordinary
+  good-parity dual partition. If \((i,i+1)\) is primitive, then
+  \(E(i+1)\ne(0,0)\). In type \(B\) and in nonempty type \(D\)
+  one also has \(E(1)\ne(0,0)\). Here the argument of \(E\) is
+  the positive row length.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write \(x=r_i>y=r_{i+1}\). Removing preceding pairs and,
+  in the orthogonal case, the initial column, the pair contributes
+  BV columns \(x-1,y+1\). All subsequent columns have height at
+  most \(y\). For a missing second row, primitivity forces \(x\)
+  even and the same rule gives \(x-1,1\). Thus \(c_{i+1}>c_{i+2}\).
+  For the determinant assertion the first column has height
+  \(r_1+1\), strictly greater than \(c_2\), including the empty
+  dual partition in type \(B\). Each column difference counts
+  the rows of that length, hence equals the sum of the absolute
+  values of the two corresponding marks.
+\end{proof}
+
+\begin{theorem}[The group of changes of marks]
+  \label{thm:choice_group}
+  \lean{DualPart.Choice.transform, DualPart.Choice.through_symmDiff, DualPart.Choice.change_comp, DualPart.Choice.change_pre, DualPart.Choice.transform_empty}
+  \lean{DualPart.Choice.transform_comp, DualPart.Choice.transform_comm, DualPart.Choice.transform_involutive, DualPart.Choice.transform_eq_iff, DualPart.Choice.transform_unmark}
+  \lean{DualPart.Choice.transformRow, DualPart.Choice.transform_rows, DualPart.Choice.point, DualPart.Choice.point_marked, DualPart.Choice.point_empty}
+  \lean{DualPart.Choice.point_comp, DualPart.Choice.point_involutive, DualPart.Choice.point_eq_iff, DualPart.Choice.transform_marked_iff, DualPart.Choice.transform_marked_eq_iff}
+  \lean{DualPart.Choice.point_forget, DualPart.Choice.onList, DualPart.Choice.onList_empty, DualPart.Choice.onList_comp, DualPart.Choice.onList_comm}
+  \lean{DualPart.Choice.onList_involutive, DualPart.Choice.onList_eq_iff, DualPart.Choice.onList_perm_iff, DualPart.Choice.onList_forget, DualPart.Choice.linear}
+  \lean{DualPart.Choice.linear_single, DualPart.Choice.linear_generator, DualPart.Choice.linear_empty, DualPart.Choice.linear_comp, DualPart.Choice.linear_apply}
+  \lean{DualPart.Choice.linear_comm, DualPart.Choice.linear_involutive, DualPart.Choice.linear_eq_iff, DualPart.Choice.linear_coeff, DualPart.Choice.linear_support}
+  \lean{DualPart.Choice.linear_forget, DualPart.Choice.realize, DualPart.Choice.realize_eq_iff, DualPart.Choice.point_comm, DualPart.Choice.Parameter}
+  \lean{DualPart.Choice.Parameter.add_self, DualPart.Choice.rowAction, DualPart.Choice.pointAction, DualPart.Choice.listAction, DualPart.Choice.cycleAction}
+  \leanok
+  \uses{thm:choice_marks}
+  Fix the type $\gamma$. Let $w,v$ be finite subsets of the
+  nonnegative integers, and let $e,f\in\mathbb Z/2\mathbb Z$.
+  Denote by $T_{w,e}$ the change of marks in
+  Theorem~\ref{thm:choice_marks} followed by the determinant twist
+  with bit $e$. On finite row lists and on marked points modulo
+  trailing zeros these maps satisfy
+  \[
+    T_{\varnothing,0}=1,\qquad
+    T_{w,e}T_{v,f}=T_{w\mathbin{\triangle}v,e+f}
+                 =T_{v,f}T_{w,e},\qquad T_{w,e}^2=1.
+  \]
+  They preserve the underlying signed diagrams. Acting term by term
+  gives the same action on ordered lists with integer coefficients.
+  On integral marked cycles the action is the linear extension on
+  basis points. It commutes with realization of lists and leaves the
+  image under the forgetful map unchanged. In particular, every
+  basis coefficient at a marked point is transported unchanged to
+  its image, and the resulting support is the image of the original
+  support. In each of these spaces
+  \[
+       T_{w,e}X=T_{v,f}Y
+       \quad\Longleftrightarrow\quad
+       X=T_{w\mathbin{\triangle}v,e+f}Y .
+  \]
+  The criterion also applies to permutation of ordered lists and
+  to equality after realizing both lists. No
+  assumption on multiplicities or on the signs of coefficients is
+  necessary.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At a fixed row, intersect each mask with the set of pairs reaching
+  that row. The filtered symmetric difference has cardinality equal
+  to the sum of the two filtered cardinalities minus twice the size
+  of their intersection. The signs in the two changes therefore
+  multiply to the sign for the symmetric difference. Each elementary
+  change commutes with the determinant twist. Applying the twist
+  twice restores the original list.
+
+  The formula works at every row of the zero extension, including
+  rows past the end of the list. It thus descends to marked points,
+  and involutivity gives reflection of equality. Taking absolute
+  values removes every change of sign. The linear action sends
+  $c[X]$ to $c[T_{w,e}X]$. Summing gives compatibility with
+  realization and the linear forgetful map. Finally, applying
+  $T_{w,e}$ to both sides gives the stated equivalence.
+\end{proof}
+
+\begin{theorem}[Decoding the choices from one marked term]
+  \label{thm:choice_decode}
+  \lean{DualPart.Choice.readDet, DualPart.Choice.readAt, DualPart.Choice.previous, DualPart.Choice.decode}
+  \lean{DualPart.Choice.decode_congr, DualPart.Choice.decode_valid, DualPart.Choice.readDet_transform, DualPart.Choice.readAt_transform}
+  \lean{DualPart.Choice.decode_transform, DualPart.Choice.decode_of_marked, DualPart.Choice.transform_row_iff, DualPart.Choice.decode_invariant, DualPart.Choice.decode_difference}
+  \lean{DualPart.Choice.sameRows, DualPart.Choice.sameRows_iff, DualPart.Choice.decode?, DualPart.Choice.decode?_congr, DualPart.Choice.decode?_iff}
+  \leanok
+  \uses{lem:choice_pivot, thm:choice_marks, thm:choice_group}
+  Fix an ordinary good-parity dual partition and a marked diagram
+  \(E\) of its BV shape. Write \(P\) for the set of primitive pair
+  indices \(j\geq 0\), with pair \((i_j,i_j+1)\) starting at
+  \(i_j=2j+1\) in types \(C,M\) and \(i_j=2j+2\) in types \(B,D\).
+  For a second diagram \(F\), compare marks at positive row lengths.
+  Take \(b_*=\mathbf{1}_{E(1)\ne F(1)}\) in type \(B\) and in
+  nonempty type \(D\), and take \(b_*=0\) otherwise. Put
+  \(b_j=\mathbf{1}_{E(i_j+1)\ne F(i_j+1)}\) for \(j\in P\).
+  Write \(j^-\) for the largest element of \(P\) below \(j\), or
+  \(*\) if no such element exists. Then
+  \[
+    \operatorname{decode}(E,F)=
+    \bigl(\{j\in P\mid b_j\ne b_{j^-}\}, b_*\bigr)
+  \]
+  always gives a legal choice. It recovers \((w,e)\) whenever
+  \(F\) has the same marked rows as the transform of \(E\) by
+  a legal \((w,e)\). For arbitrary \(F\), transforming \(E\) once
+  by the decoded pair and comparing all marked rows decides
+  whether such a pair exists. Comparing two transforms of the
+  same original term by \((w,e)\) and \((v,f)\) directly yields
+  \((w\mathbin{\triangle} v,e+f)\), with addition modulo two.
+\end{theorem}
+\begin{proof}
+  \leanok
+  No primitive choice acts at length one. Whenever the determinant
+  bit is available, that row is nonzero, so \(b_*=e\).
+  At length \(i_j+1\) the primitive choices acting there are
+  precisely the selected indices at most \(j\). This row too is
+  nonzero and detects simultaneous negation of its two entries.
+  The determinant acts there whenever available. Hence
+  \[
+    b_j\equiv e+|w\cap[0,j]|,\qquad
+    b_{j^-}\equiv e+|w\cap[0,j)|\pmod 2.
+  \]
+  The second congruence uses \(w\subseteq P\), so gaps between
+  primitive indices contribute nothing. The readings differ
+  exactly when \(j\in w\). This proves recovery and the uniqueness
+  needed for the final comparison. Both the decoder and the
+  comparison ignore trailing zero pairs. The comparison need
+  only inspect indices below the larger of the two list lengths.
+  A common transform preserves every row comparison, as its
+  row action is an involution. Applying the first transform to
+  both arguments therefore gives the relative formula by the
+  group law.
+\end{proof}
+
+\begin{theorem}[Disjoint supports at a fixed painting]
+  \label{thm:choice_support}
+  \lean{DualPart.Choice.Allowed, DualPart.Choice.onList_cycle, DualPart.Choice.source_of_mem, DualPart.Choice.same_source}
+  \lean{DualPart.Choice.recover, DualPart.Choice.support_nonempty, DualPart.Choice.disjoint_iff, DualPart.Choice.equal_iff}
+  \leanok
+  \uses{thm:choice_decode, thm:choice_group, thm:paperSimple, thm:algorithm_orbit}
+  Fix $\tau$. For any two allowed choices $(w,e),(v,f)$ the
+  marked supports are disjoint if and only if $(w,e)\ne(v,f)$.
+  Equality of their integral cycles is equivalent to equality
+  of their choices. No four-row hypothesis is needed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A shared marked point has one source term in each copy of
+  $L_\tau$. The two source terms have the same signed diagram,
+  since $T$ preserves this diagram. Theorem~\ref{thm:paperSimple}
+  gives the same marked point in $L_\tau$. The decoder applied
+  to this point and the shared point now recovers both choices
+  and gives the same result. Conversely each list is nonempty
+  with unit coefficients, so identical choices share a point.
+\end{proof}
+
+\begin{lemma}[One possible relative choice]
+  \label{lem:choice_candidate}
+  \lean{DualPart.Choice.candidate, DualPart.Choice.related, DualPart.Choice.candidate_valid, DualPart.Choice.candidate_eq, DualPart.Choice.related_iff}
+  \lean{DualPart.Choice.choice_congr, DualPart.Choice.allowed_congr, DualPart.Choice.allowed_add, DualPart.Choice.relative, DualPart.Choice.related_cycle_iff}
+  \leanok
+  \uses{thm:choice_support, thm:choice_group, thm:integral_cycle}
+  For two special paintings $\sigma,\tau$ of the same ordinary
+  type, test whether the integral cycles in their two families
+  can coincide. Take the first term $E$ of $L_\tau$ and look
+  for the term $F$ in $L_\sigma$ with the same signed diagram.
+  When it exists, put $(w,e)=\operatorname{decode}(E,F)$.
+  The test succeeds precisely if the two lists
+  $L_\sigma$ and $T_{w,e}L_\tau$ agree up to permutation.
+  If there is no match the test fails.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel the choices on the $\sigma$ side by
+  Theorem~\ref{thm:choice_group}. The remaining subset is the
+  symmetric difference and the bit is the sum modulo two.
+  Both $B$ labels use the same primitive indices and the same
+  changes. The common width and unit coefficients allow comparison
+  by permutation. Equality forces the image of $E$ to occur in
+  $L_\sigma$. The unique signed match therefore determines the
+  relative choice. Conversely the decoder always returns a legal
+  choice and the permutation check verifies its entire cycle.
+  A default empty word in a failed lookup cannot pass this check.
+\end{proof}
+
+\begin{theorem}[Fixed-form criterion using special paintings]
+  \label{thm:choice_fixed}
+  \lean{BMSZ.Construction.FixedAC.bases, BMSZ.Construction.FixedAC.specials, BMSZ.Construction.FixedAC.nodup_specials, BMSZ.Construction.FixedAC.mem_specials, BMSZ.Construction.FixedAC.allowed_iff}
+  \lean{BMSZ.Construction.FixedAC.zero_lt_twists, BMSZ.Construction.FixedAC.base_of_node, BMSZ.Construction.FixedAC.base_valid, BMSZ.Construction.FixedAC.ordinary_inj_iff, BMSZ.Construction.FixedAC.specials_iff}
+  \leanok
+  \uses{lem:choice_candidate, thm:choice_support, lem:fixed_ac_list}
+  On one ordered signature the full marked cycle is injective
+  on the ordinary labels if and only if no two distinct special
+  paintings pass the test of Lemma~\ref{lem:choice_candidate}.
+  In type $B$ include both terminal labels with the prescribed
+  signature before comparing paintings.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The special paintings of the given signature, with all primitive
+  choices and allowed determinant bits, index the full domain.
+  By Theorem~\ref{thm:choice_support}, a collision of distinct
+  labels must have different special paintings. Conversely a
+  successful test constructs a collision with empty subset and
+  determinant exponent zero at the first painting.
+\end{proof}
+
+\begin{corollary}[An executable test with witnesses]
+  \label{cor:choice_search}
+  \lean{BMSZ.Construction.FixedAC.Cached, BMSZ.Construction.FixedAC.Hit, BMSZ.Construction.FixedAC.storeBase, BMSZ.Construction.FixedAC.seek, BMSZ.Construction.FixedAC.reduced, BMSZ.Construction.FixedAC.Tests, BMSZ.Construction.FixedAC.Found, BMSZ.Construction.FixedAC.seek_spec}
+  \lean{BMSZ.Construction.FixedAC.reduced_spec, BMSZ.Construction.FixedAC.reduced_none_iff, BMSZ.Construction.FixedAC.reduced_image, BMSZ.Construction.FixedAC.reduced_packet}
+  \lean{BMSZ.Construction.FixedAC.admissible, BMSZ.Construction.FixedAC.admissible_iff, BMSZ.Construction.FixedAC.record, BMSZ.Construction.FixedAC.record_eq, BMSZ.Construction.FixedAC.runReduced}
+  \lean{BMSZ.Construction.FixedAC.reduced_invalid, BMSZ.Construction.FixedAC.reduced_injective, BMSZ.Construction.FixedAC.reduced_collision, BMSZ.Construction.FixedAC.reduced_collision_iff}
+  \leanok
+  \uses{thm:choice_fixed, thm:fixed_ac, cor:fixed_ac_model}
+  The function $\texttt{FixedAC.runReduced}$ has the same invalid
+  and injective cases as $\texttt{FixedAC.run}$. In the remaining
+  case it returns two distinct legal records and a list for their
+  common cycle. The first record has empty selection and zero twist.
+  The conclusions on the constructed image and the packet hold
+  under the hypotheses of Corollary~\ref{cor:fixed_ac_model}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Store the unselected cycle of each special painting and compare
+  each entry to the following ones. The relative test is symmetric
+  by the group law. A first match gives a certificate. Otherwise
+  induction on the remaining list rules out every pair. The input
+  guard checks the same parity and ordering conditions as the full
+  test and excludes the quaternionic types.
+\end{proof}
+
+\begin{theorem}[Fibre sizes before and after forgetting marks]
+  \label{thm:choice_counts}
+  \lean{BMSZ.Construction.ChoiceCounts.Parameters, BMSZ.Construction.ChoiceCounts.factor, BMSZ.Construction.ChoiceCounts.card_parameters, BMSZ.Construction.ChoiceCounts.card_parameters_labels, BMSZ.Construction.ChoiceCounts.initial}
+  \lean{BMSZ.Construction.ChoiceCounts.pack, BMSZ.Construction.ChoiceCounts.painting, BMSZ.Construction.ChoiceCounts.node_painting, BMSZ.Construction.ChoiceCounts.weak, BMSZ.Construction.ChoiceCounts.base}
+  \lean{BMSZ.Construction.ChoiceCounts.weak_eq, BMSZ.Construction.ChoiceCounts.Fibre, BMSZ.Construction.ChoiceCounts.fixedEquiv, BMSZ.Construction.ChoiceCounts.fixed_card, BMSZ.Construction.ChoiceCounts.weakEquiv}
+  \lean{BMSZ.Construction.ChoiceCounts.weak_card, BMSZ.Construction.ChoiceCounts.weak_dvd, BMSZ.Construction.ChoiceCounts.factor_pos, BMSZ.Construction.ChoiceCounts.factor_one_iff, BMSZ.Construction.ChoiceCounts.labels_exist_iff}
+  \lean{BMSZ.Construction.ChoiceCounts.weak_injective_iff, BMSZ.Construction.ChoiceCounts.weak_not_injective, BMSZ.Construction.ChoiceCounts.weak_collision_iff, BMSZ.Construction.ChoiceCounts.strong_same, BMSZ.Construction.ChoiceCounts.strongEmbedding}
+  \lean{BMSZ.Construction.ChoiceCounts.strong_card_le_base, BMSZ.Construction.ChoiceCounts.strong_card_le, BMSZ.Construction.ChoiceCounts.strong_mul_le_weak, BMSZ.Construction.ChoiceCounts.fixed_weak_card, BMSZ.Construction.ChoiceCounts.strong_fixed_injective}
+  \lean{BMSZ.Construction.ChoiceCounts.strong_fixed_card}
+  \leanok
+  \uses{def:full_labels, thm:choice_group, thm:choice_support, thm:choice_fixed}
+  Fix a good dual partition $x$ of ordinary type $s\in\{B,C,D,M\}$
+  and an ordered signature $z$. Let $S$ be the special paintings at
+  this signature, retaining the two terminal labels in type $B$.
+  Put $m=|\operatorname{PP}_s(x)|$ and $k=d(x,s)2^m$, with $d$ as
+  in Definition~\ref{def:full_labels}. On the full label set
+  $P(x,s,z)$ let $A$ be the integral marked cycle map and let
+  $W=U\circ A$, where $U$ forgets the marks and adds the integer
+  coefficients over each signed diagram. On $S$ let $W_0$ denote
+  the weak cycle with empty primitive selection and determinant bit zero.
+
+  For every integral signed cycle $c$ there is a bijection
+  \[
+    W^{-1}(c)\simeq W_0^{-1}(c)\times
+      \mathcal P(\operatorname{PP}_s(x))\times\{0,\ldots,d(x,s)-1\}.
+  \]
+  Thus $|W^{-1}(c)|=k|W_0^{-1}(c)|$. A single special painting
+  contributes exactly $k$ labels if its weak value is $c$ and zero
+  otherwise. Its $k$ marked cycles are distinct. For any integral
+  marked cycle $b$ we have
+  \[
+    |A^{-1}(b)|\leq |W_0^{-1}(U b)|\leq |S|,
+    \qquad k\,|A^{-1}(b)|\leq |W^{-1}(U b)|.
+  \]
+  The weak map is injective precisely when $W_0$ is injective and
+  either $S$ is empty or $k=1$. The latter equality means that there
+  are no primitive pairs and no determinant choice. In particular,
+  if a label exists, any primitive pair or determinant choice forces
+  a weak collision.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The equivalence from the product labels to construction nodes
+  retains the underlying painting in each ordinary type, including
+  each of the two summands in type $B$. By
+  Theorem~\ref{thm:choice_group}, realizing the transformed list and
+  applying $U$ gives the same integral cycle as at the empty selection
+  with bit zero. Regrouping each label by its painting gives the
+  displayed bijection. Its last two factors have $k$ elements and
+  always contain the empty choice with bit zero. This also gives the
+  injectivity criterion, including the case of an empty label set.
+
+  By Theorem~\ref{thm:choice_support}, equality of marked values at
+  the same painting forces equality of the selection and of the
+  allowed determinant bit. Thus projection to the special painting
+  embeds the marked fibre at $b$ in the special weak fibre at $U b$.
+  Counting this inclusion and applying the first formula proves the bounds.
+\end{proof}
+
+\subsection{Mixed parity and the limits of the row criterion}
+
+For mixed parity the strong associated cycle still takes values in
+the sum of the Grothendieck groups of equivariant bundles on the
+top-dimensional orbits. Its weak cycle records their ranks. We use
+the wavefront interpretation of the weak cycle and the induction
+theorems of the papers as external representation-theoretic inputs.
+
+\begin{theorem}[Recovering the residual orbit]
+  \label{thm:mixed_ac_flag}
+  \lean{BMSZ.Construction.MixedAC.mid_real, BMSZ.Construction.MixedAC.middleCycle, BMSZ.Construction.MixedAC.Matrices, BMSZ.Construction.MixedAC.FromResidual}
+  \lean{BMSZ.Construction.MixedAC.recover, BMSZ.Construction.MixedAC.fromResidual_iff, BMSZ.Construction.MixedAC.recover_mem, BMSZ.Construction.MixedAC.disjoint}
+  \leanok
+  \uses{thm:levi_211}
+  Let $T$ be a real matrix of the full BV shape. In any real
+  inducing flag $P$ with the two prescribed Jordan types in
+  Counting (2.11), the induced operator on $P^\perp/P$ determines
+  the same signed orbit, of good BV shape and reduced signature.
+  Consequently the sets of such $T$ arising from distinct residual
+  signed orbits are disjoint. There is no bound on the second
+  column and the general linear orbit may be nonzero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In Witt coordinates the middle operator agrees with $T$ modulo
+  $P$. Its commutator with the real structure therefore has image
+  both in $P$ and in its complementary middle summand, hence is
+  zero. Theorem~\ref{thm:levi_211} identifies $P$ pointwise with
+  the canonical flag of $T$. Read the signed diagram of the middle
+  operator at the length of the good BV column list. The ranks on
+  the quotient and the Witt signature give the two required
+  invariants. The signed label is now a function of $T$.
+\end{proof}
+
+\begin{theorem}[Quaternionic packets of arbitrary parity]
+  \label{thm:mixed_ac_star}
+  \lean{BMSZ.Construction.MixedAC.star_gl, BMSZ.Construction.MixedAC.residualEmbedding, BMSZ.Construction.MixedAC.locus}
+  \lean{BMSZ.Construction.MixedAC.locus_disjoint, BMSZ.Construction.MixedAC.support_injective, BMSZ.Construction.MixedAC.star_packet}
+  \leanok
+  \uses{thm:mixed_ac_flag, thm:full_induction, thm:ac_uniform_labels}
+  For $C^*,D^*$ assign to every inducing parameter any nonempty
+  set of real BV matrices arising from its residual orbit. The
+  resulting sets distinguish the parameters, without a row
+  restriction. Suppose the parameters cover a packet, the top
+  wavefront support is such a set for each parameter and equal
+  associated cycles give equal top supports. Then both the top
+  support and the associated cycle are injective on the packet.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The quaternionic general linear parameter is unique. Thus the
+  good signed orbit already distinguishes inducing parameters by
+  the good-parity correspondence. Nonempty subsets of the disjoint
+  loci of Theorem~\ref{thm:mixed_ac_flag} are distinct.
+  Surjectivity transfers this conclusion to the packet.
+\end{proof}
+
+For the application to representations, Construction Theorem 2.3,
+Theorem 5.3 and its following remark give the parametrization and
+the residual orbit. Counting Theorem 2.12 and Lemma 9.2 give the
+single quaternionic general linear choice. Its wavefront orbit
+has the transpose of the half bad partition, by induction from
+trivial characters. In Construction Definitions A.1--A.2 and
+Theorem A.3 each induced top orbit meets the inducing orbit plus
+the nilradical. Conjugating the flag gives the required flag at
+every point of this orbit. The complex shape is Counting (2.11),
+since the maximal rank conditions hold on a dense open subset
+of the real slice. The support is nonempty, and Schmid--Vilonen
+identifies it from the weak cycle. For the very even $D^*$ case
+one uses the relevant orientation as in Construction \S12.1.
+
+\begin{theorem}[Mixed rectangles in all four ordinary types]
+  \label{thm:mixed_ac_rectangles}
+  \lean{BMSZ.Construction.MixedAC.Family, BMSZ.Construction.MixedAC.Family.kind, BMSZ.Construction.MixedAC.Family.dual, BMSZ.Construction.MixedAC.Family.residual, BMSZ.Construction.MixedAC.Family.Valid}
+  \lean{BMSZ.Construction.MixedAC.Family.orbit, BMSZ.Construction.MixedAC.Family.parts, BMSZ.Construction.MixedAC.Family.good_input, BMSZ.Construction.MixedAC.Family.no_four, BMSZ.Construction.MixedAC.Family.quasi}
+  \lean{BMSZ.Construction.MixedAC.Family.source, BMSZ.Construction.MixedAC.Family.target, BMSZ.Construction.MixedAC.Family.source_bv, BMSZ.Construction.MixedAC.Family.full_bv, BMSZ.Construction.MixedAC.Family.real_form}
+  \lean{BMSZ.Construction.MixedAC.Family.permitted, BMSZ.Construction.MixedAC.Family.weak_image}
+  \leanok
+  \uses{thm:levi_211, thm:orbit_map}
+  Take $n\ge4$, odd for $B,M$ and even for $C,D$. In each row of
+  the following table the half bad partition is $(n)$. Here $z$
+  is the ordered signature in the full group.
+  \[
+  \begin{array}{c|c|c|c|c}
+     &\check O&\check O_g&d&z\\ \hline
+    B&(n,n,n-1)&(n-1)&1&(2n,n)\\
+    D&(n,n,n-1,1)&(n-1,1)&1&(2n,n)\\
+    C&(n+1,n,n,n-1,1)&(n+1,n-1,1)&2&(2n,2n)\\
+    M&(n+1,n,n,n-1)&(n+1,n-1)&2&(2n,2n)
+  \end{array}
+  \]
+  The full dual orbit has no four equal positive rows, and the
+  good part is quasi-distinguished. The good and full BV shapes
+  are $(d^n)$ and $((d+2)^n)$. Let $E,F$ have the unique nonzero
+  pair $(n,0)$ at lengths $d,d+2$, respectively. The signed
+  induction of $[E]$ is exactly $[F]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separate the parities and apply Definition 4.5 to the good
+  rows. In the full BV list the two inserted columns have the
+  same height $n$ as all existing columns. The signature increases
+  by $(n,n)$. In (9.34)--(9.37) we have
+  $\kappa=n=c_1\ge c_2$ and $\delta_0=0$. There is one allowed
+  split, the zero pair, with coefficient one.
+\end{proof}
+
+\begin{theorem}[A collision for the strong cycle]
+  \label{thm:mixed_ac_collision}
+  \lean{BMSZ.Construction.MixedAC.Family.Lines, BMSZ.Construction.MixedAC.Family.source_card, BMSZ.Construction.MixedAC.Family.target_card, BMSZ.Construction.MixedAC.Family.gl_card}
+  \lean{BMSZ.Construction.MixedAC.Family.Inputs, BMSZ.Construction.MixedAC.Family.four, BMSZ.Construction.MixedAC.Family.collision, BMSZ.Construction.MixedAC.Family.packet_collision}
+  \leanok
+  \uses{thm:mixed_ac_rectangles, thm:full_induction}
+  In each row of the table there are four inducing choices over
+  $E$ and two possible lines over $F$. Every assignment of these
+  choices to such lines has a collision.
+
+  Suppose the source lines are realized by distinct residual
+  representations of weak cycle $[E]$, the inducing map with the
+  two general linear choices is injective, weak cycles obey
+  (9.38), and every strong cycle of weak cycle $[F]$ is represented
+  by one of the indicated lines. Then the strong associated cycle
+  on this fixed real form fails to be injective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both diagrams have precisely one nonzero coordinate at a free
+  length, hence exactly two markings each. The one-row general
+  linear partition has two paintings. The four distinct inputs
+  give a common weak cycle by Theorem~\ref{thm:mixed_ac_rectangles}.
+  Assigning any line representing the strong cycle to each input
+  gives a map from four elements to two. It cannot be injective.
+\end{proof}
+
+Here are the external inputs for this last application. By
+Construction \S9.3 the stabilizer Levi at both signed diagrams is
+$\mathrm O(n,\mathbb C)$, with its inverse image in the cover for
+$M$. The unipotent radical has no algebraic characters. The
+semisimple Levi Lie algebra forces all character differentials to
+vanish, including that of the top exterior power in Definition 4.2.
+The two source characters are therefore admissible. In type $M$
+multiply by the genuine square root in (4.7). The ratio of any
+two genuine characters descends to the ordinary group.
+Theorem 5.3(b) supplies the two residual representations.
+
+Counting (2.4) and Theorem 2.12 give the trivial and sign characters
+on $\mathrm{GL}_n(\mathbb R)$. In type $M$ use their pullbacks
+times the fixed genuine character of Construction (2.6), so the
+external product descends to the central product. Theorem 2.3
+separates the four representations. These one-dimensional general
+linear factors give the extensions in Proposition 9.5. Finally,
+the positive bundle construction in \S8.1 forces a cycle of weak
+cycle $[F]$ to consist of one equivariant line. Genuineness
+persists on taking the associated graded. The target stabilizer
+therefore allows at most the two stated lines. This argument uses
+no conjectural formula for induction of marks and imposes no
+admissibility assumption on general mixed packets.
+
+\subsection{Twists and the mixed orthogonal boundary}
+
+\begin{theorem}[Testing a weak fibre by twists]
+  \label{thm:mixed_ac_stabilizer}
+  \lean{BMSZ.Construction.MixedAC.stabilizer_necessary, BMSZ.Construction.MixedAC.stabilizer_iff}
+  \leanok
+  For an equivariant strong cycle map $c$, injectivity requires every
+  twist fixing $c(\pi)$ to fix $\pi$. This suffices if any two
+  members of each weak fibre differ by a twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Necessity follows by equivariance. Two members with equal strong
+  cycles have equal weak cycles. A twist taking one to the other
+  fixes their common strong cycle, hence fixes the first member.
+\end{proof}
+
+A twist with nontrivial restriction to the stabilizer of a
+multiplicity-one term changes the line on this orbit. A twist
+trivial on all stabilizers in the support fixes every bundle there.
+These facts follow from tensoring the actual bundles in Construction
+\S8.1. For fibres with several twist orbits the test above by itself
+does not compare members of different twist orbits.
+
+\begin{theorem}[One bad pair over a compact residual group]
+  \label{thm:mixed_ac_compact}
+  \lean{BMSZ.Construction.MixedAC.Compact.dual, BMSZ.Construction.MixedAC.Compact.dual_spec, BMSZ.Construction.MixedAC.Compact.dual_no_four, BMSZ.Construction.MixedAC.Compact.shape}
+  \lean{BMSZ.Construction.MixedAC.Compact.target, BMSZ.Construction.MixedAC.Compact.weak_image, BMSZ.Construction.MixedAC.Compact.levi, BMSZ.Construction.MixedAC.Compact.levi_bijective}
+  \lean{BMSZ.Construction.MixedAC.Compact.sign, BMSZ.Construction.MixedAC.Compact.marked, BMSZ.Construction.MixedAC.Compact.unmark, BMSZ.Construction.MixedAC.Compact.twist, BMSZ.Construction.MixedAC.Compact.orbit, BMSZ.Construction.MixedAC.Compact.orbit_eq, BMSZ.Construction.MixedAC.Compact.orbit_injective_iff, BMSZ.Construction.MixedAC.Compact.packet_iff}
+  \leanok
+  \uses{thm:mixed_ac_rectangles, thm:mixed_ac_stabilizer}
+  Keep $n$ and the good rows of type $B,D$ from
+  Theorem~\ref{thm:mixed_ac_rectangles}. Insert two rows $k,k$
+  with $k>0$ and $k\equiv n\pmod2$ in decreasing order. The dual
+  partition has no four equal rows. At signature $(n+k,k)$ the
+  orbit map of the two twists on the positive target marking is
+  injective exactly for $k<n$. This criterion transfers to a packet
+  indexed bijectively by the two Levi bits when the orbit of the
+  initial line respects these twists and different restrictions
+  give different lines.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Merge the columns $[n]$ and $[k,k]$. Formula (9.36) gives one
+  term of multiplicity one with ordered pairs
+  \[
+    ((n-k)_+,0),\qquad ((k-n)_+/2,(k-n)_+/2),\qquad
+    (\min(n,k),0)
+  \]
+  at lengths one to three, where $x_+=\max(x,0)$. The component
+  exponents $(a,b)$ yield the Levi exponents $(a+b,a)$ modulo
+  two, a bijection. Formula (9.17) acts by $(-1)^a$ at length one
+  and by $(-1)^b$ at length three. Both are detected precisely when
+  $k<n$. Transport along the labelling and line assignment proves
+  the last assertion.
+\end{proof}
+
+For the application to $O(n+k,k)$, Construction Theorems 2.3,
+5.3(b) and Counting Theorem 2.12 give two characters each on
+$\mathrm{GL}_k(\mathbb R)$ and $O(n)$. The component characters
+restrict to $(\operatorname{sgn}\det,\det)$ and
+$(\operatorname{sgn}\det,1)$, as seen on the maximal compact
+subgroup of the Levi. By Proposition 9.5 and positivity in \S8.1
+the initial cycle is an actual line. Its twists are tensor products
+with the restricted characters. When $k<n$, the two orthogonal
+factors of sizes $n-k$ and $k$ detect the two signs independently.
+When $k=n$ only the second remains. For $k>n$ the positive even
+defect adds a length-two factor
+$\mathrm{GL}_{(k-n)/2}(\mathbb C)$ in the stabilizer Levi.
+Both twists are trivial there by connectedness. The initial line
+may have an arbitrary character on this factor, unchanged
+throughout the twist orbit. No marked induction formula is needed.
+
+\subsection{A mixed metaplectic family distinguished by a central value}
+
+\begin{theorem}[Recovering a balanced parameter from the signed support]
+  \label{thm:mixed_ac_m_residual}
+  \lean{BMSZ.Construction.MixedAC.weak_support, BMSZ.Construction.MixedAC.weak_descent, BMSZ.Construction.MixedAC.weak_over}
+  \lean{BMSZ.Construction.MixedAC.balanced_weak_injective}
+  \lean{BMSZ.Construction.MixedAC.Metaplectic.weak, BMSZ.Construction.MixedAC.Metaplectic.over, BMSZ.Construction.MixedAC.Metaplectic.support_injective, BMSZ.Construction.MixedAC.Metaplectic.weak_injective, BMSZ.Construction.MixedAC.Metaplectic.weak_two}
+  \leanok
+  \uses{cor:cm_integral_recovery, thm:cm_inverse, thm:bd_signed_first, thm:sharp_cycle_size, thm:ac_uniform_labels}
+  In type \(C\) or \(\widetilde C\), assume that the first pair is
+  balanced and the BV diagram after descent has width one. The set
+  of signed orbits supporting the cycle determines the extended
+  parameter. In particular, for \(d>0\) even, the weak cycle map
+  \(w\) on the metaplectic labels for \((d,d)\) at signature
+  \((d,d)\) is injective. Some \(w(t)\) has two support points.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Unit coefficients prevent cancellation on forgetting the marks.
+  The signed support therefore determines the naive descent
+  signatures in (11.33). These recover the descended signature and
+  tell whether its tail symbol is \(\mathtt d\), hence also recover its
+  epsilon bit. Theorem~\ref{thm:bd_signed_first} now recovers the
+  descended painting and subset from the signed first pair, using
+  determinant exponent zero. The first pair was balanced, so the
+  original subset has first bit zero. Invert the subset shift and
+  use Theorem~\ref{thm:cm_inverse} for the painting.
+
+  For \((d,d)\) in type \(\widetilde C\) the descended partition
+  \((d)\) has one BV column. There is one possible ordered signature
+  and no independent determinant. Theorem~\ref{thm:sharp_cycle_size}
+  gives the attained maximum \(2\), unchanged on forgetting marks.
+\end{proof}
+
+\begin{theorem}[An odd bad pair and a central value]
+  \label{thm:mixed_ac_m}
+  \lean{BMSZ.Construction.MixedAC.induce_inj}
+  \lean{BMSZ.Construction.MixedAC.Metaplectic.Valid, BMSZ.Construction.MixedAC.Metaplectic.dual, BMSZ.Construction.MixedAC.Metaplectic.Valid.orbit, BMSZ.Construction.MixedAC.Metaplectic.Valid.parts, BMSZ.Construction.MixedAC.Metaplectic.Valid.good}
+  \lean{BMSZ.Construction.MixedAC.Metaplectic.Valid.no_four, BMSZ.Construction.MixedAC.Metaplectic.Valid.form, BMSZ.Construction.MixedAC.Metaplectic.GLParam, BMSZ.Construction.MixedAC.Metaplectic.Residual, BMSZ.Construction.MixedAC.Metaplectic.parameters}
+  \lean{BMSZ.Construction.MixedAC.Metaplectic.glBit, BMSZ.Construction.MixedAC.Metaplectic.glBit_injective, BMSZ.Construction.MixedAC.Metaplectic.gl_card, BMSZ.Construction.MixedAC.Metaplectic.glBit_bijective}
+  \lean{BMSZ.Construction.MixedAC.Metaplectic.atMinusOne, BMSZ.Construction.MixedAC.Metaplectic.atMinusOne_injective, BMSZ.Construction.MixedAC.Metaplectic.invariants}
+  \lean{BMSZ.Construction.MixedAC.Metaplectic.invariants_injective, BMSZ.Construction.MixedAC.Metaplectic.mixed_injective, BMSZ.Construction.MixedAC.Metaplectic.weak_collision, BMSZ.Construction.MixedAC.Metaplectic.packet}
+  \leanok
+  \uses{thm:mixed_ac_m_residual, thm:induction_cycle, thm:block_parameter, cor:full_count}
+  Take \(d>0\) even and \(k\) odd. Sort \(d,d,k,k\) in decreasing
+  order. This dual partition has no four equal rows. At signature
+  \((d+k,d+k)\) its inducing parameters consist of a general linear
+  painting \(a\) with bit \(b(a)\) and a residual label \(t\) for
+  \((d,d)\). If \(d\leq k\) and each \(c(t)\in\mathbb C^\times\),
+  the pair
+  \[
+    \left(\operatorname{Ind}_k w(t),\
+                       c(t)(-1)^{k b(a)}\right)
+  \]
+  determines \((a,t)\). The first entry alone loses the bit,
+  even for some residual label with two signed support points.
+  Suppose these labels surject onto a packet, the first entry is
+  the weak cycle, the second is the scalar at a fixed lift of
+  \(-I\), and equal strong cycles give equal scalars there.
+  Then the strong cycle is injective on the packet.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separate even and odd rows. The general linear diagram has a
+  single column of height \(k\), so the bottom bit bijects its two
+  paintings with the two character choices. The residual BV columns
+  are \((d,d)\). The bound in (9.34) is precisely \(d\leq k\).
+  By Theorem~\ref{thm:induction_cycle}, the difference of two
+  distinct integral signed cycles over one fixed fibre has nonzero
+  induction. Thus the first entry recovers \(w(t)\), hence \(t\).
+  Divide the second entry by \(c(t)\). Since \(k\) is odd, this
+  recovers \(b(a)\). Surjectivity transfers the assertion.
+\end{proof}
+
+\begin{corollary}[A support version without the column bound]
+  \label{cor:mixed_ac_m_flags}
+  \lean{BMSZ.Construction.MixedAC.Covers, BMSZ.Construction.MixedAC.Covers.recover_support}
+  \lean{BMSZ.Construction.MixedAC.Metaplectic.support_recover, BMSZ.Construction.MixedAC.Metaplectic.packet_of_flags}
+  \leanok
+  \uses{thm:mixed_ac_m, thm:mixed_ac_flag}
+  For any odd \(k>0\) retain the parametrization and central
+  hypotheses of Theorem~\ref{thm:mixed_ac_m}. Replace the weak
+  cycle formula by the following support assumptions. Equal
+  strong cycles have equal top wavefront supports. Each matrix
+  in that support has a real inducing flag from a signed orbit
+  of \(w(t)\), and each such residual orbit occurs at some matrix
+  of the support. Then the strong cycle is injective.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:mixed_ac_flag} reads a unique residual signed
+  orbit from each matrix. The two support assumptions make the
+  set of readings exactly the support of \(w(t)\). Apply
+  Theorem~\ref{thm:mixed_ac_m_residual} and then the same central
+  calculation.
+\end{proof}
+
+The packet applications use external representation theory. The
+parametrization is that of Construction Theorems 2.3 and 5.2. The
+fixed genuine character in (2.6) and the residual central value are
+absorbed into \(c(t)\). The two general linear characters differ
+by the determinant sign, with ratio \((-1)^k\) on \(-I_k\).
+A central lift acting by a scalar acts by that same scalar on the
+associated graded and on each nonzero top bundle in \S8.1.
+Use (9.38) only under its column bound. For the support argument,
+Appendix A, Definitions A.1--A.2 and Theorem A.3 supply the
+induction framework, with nonempty contributions of positive
+multiplicity required for every source orbit. Mere containment in
+a union of inducing loci would not recover a multiorbit source.

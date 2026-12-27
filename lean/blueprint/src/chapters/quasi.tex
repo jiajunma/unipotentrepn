@@ -31,9 +31,11 @@ is an input when passing from diagrams to admissible orbit data.
   Quasi-distinction passes to the tail. Starting with $B,D$ and
   at least two rows, a primitive selection amounts to a selection
   after two descents and a bit for $(r_2,r_3)$. The bit can be one
-  precisely in type $B$ or when a positive third row exists.
-  In type $C,M$ use one descent and the pair $(r_1,r_2)$, with $M$
-  in place of $B$.
+  precisely when $r_2>r_3$ and either the type is $B$ or $r_3>0$.
+  For $C,M$ with at least one row use one descent and the pair
+  $(r_1,r_2)$. The bit can be one precisely when $r_1>r_2$ and
+  either the type is $M$ or $r_2>0$. Quasi-distinction guarantees
+  the strict drops in these ranges.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -107,7 +109,8 @@ is an input when passing from diagrams to admissible orbit data.
   \lean{ILS.mark_unsigned, DualPart.bd_mark_size, DualPart.bd_mark_choice, DualPart.unstitch, DualPart.bd_preimage_step, DualPart.lemma_11_14}
   \leanok
   \uses{lem:quasi_bd_inj, thm:algorithm_signed_column_D, thm:bd_map, thm:bd_coefficients}
-  Each $E\in\MYD_\star(\mathcal O)$ has the form
+  For quasi-distinguished input in $B,D$ each
+  $E\in\MYD_\star(\mathcal O)$ has the form
   $\Delta^e L_{\widehat\tau}$, with $e=0$ for the empty $D$ input.
 \end{lemma}
 \begin{proof}
@@ -136,7 +139,8 @@ is an input when passing from diagrams to admissible orbit data.
   \lean{DualPart.bdCycle, DualPart.prop_11_15}
   \leanok
   \uses{thm:det_cancel, lem:quasi_bd_inj, lem:quasi_bd_onto, thm:integral_cycle}
-  Except for empty $D$, the map
+  For a quasi-distinguished input of type $B$ or nonempty
+  type $D$, the map
   $(\widehat\tau,e)\mapsto\Delta^e L_{\widehat\tau}$ is injective
   and its image is exactly $\MYD_\star(\mathcal O)$ inside the
   free abelian group.
@@ -154,7 +158,8 @@ is an input when passing from diagrams to admissible orbit data.
   \lean{DualPart.cm_bd_param, DualPart.cm_zero_selection, DualPart.cm_quasi_injective, DualPart.cm_preimage_step, DualPart.zeroM_mem, DualPart.cmCycle, DualPart.prop_11_17_c}
   \leanok
   \uses{thm:cm_inverse, thm:cm_recover, lem:quasi_bd_inj, lem:quasi_bd_onto, lem:quasi_single}
-  In types $C,M$ the map $\widehat\tau\mapsto L_{\widehat\tau}$
+  For a quasi-distinguished input in $C,M$ the map
+  $\widehat\tau\mapsto L_{\widehat\tau}$
   is injective and its image is exactly $\MYD_\star(\mathcal O)$.
 \end{theorem}
 \begin{proof}
@@ -300,4 +305,273 @@ is an input when passing from diagrams to admissible orbit data.
   occur on the right. That lemma applies to the twice-descended
   partition precisely by $r_3>r_5$. Interchanging left and right
   finishes the proof.
+\end{proof}
+
+\section{Exactly what a truncation determines}
+
+\begin{theorem}[The only possible unequal tails in Lemma 11.10]
+  \label{thm:cut_boundary}
+  \lean{PBP.crossing_weights, DualPart.SameCut, DualPart.SameCut.symm, DualPart.SameCut.epsilon}
+  \lean{DualPart.SameCut.nonempty, DualPart.no_tailGap_iff, DualPart.BoundaryPair}
+  \lean{DualPart.BDParam.boundary, DualPart.classify_cut}
+  \leanok
+  \uses{thm:tail_recovery, lem:cut_support, lem:actual_two_steps}
+  Take two parameters of the same good-parity $B$ or nonempty $D$
+  orbit, allowing different primitive selections. Assume either
+  $L_1^+=L_2^+$ with equal $\varepsilon$, or $L_1^-=L_2^-\ne0$.
+  Write $a=r_1-r_2$. If the two tail signatures differ then
+  $r_2=r_3=r_4=r_5>0$. After interchanging the two parameters if
+  necessary, the only possibilities are
+  \[
+    \begin{array}{c|c|c|c|c}
+       \text{cut}&\varepsilon& (p_1,q_1)&(p_2,q_2)&\text{condition}\\ \hline
+       +&1&(a+2,0)&(a+1,1)&a\ge 0\\
+       -&0&(a+1,1)&(a,2)&a>0 .
+    \end{array}
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Failure of the row hypothesis in Theorem~\ref{thm:tail_recovery}
+  forces the four equal positive rows. The common weight sum is $a+2$,
+  so we may take $p_1>p_2$. A vanishing positive cut would give two
+  zero first weights. Hence the common cut survives in either case.
+  By Lemma~\ref{lem:cut_support}, every surviving term comes from the
+  minus branch on the left and the plus branch on the right. Comparison
+  of first marks gives $p_1-1=p_2$.
+
+  The inner positive truncation on the left is nonempty. In the
+  positive comparison we have $p_1-1>0$. If $q_1\ge1$, a term of the
+  left plus branch would also survive. Thus $q_1=0$ and $\varepsilon=1$.
+  In the negative comparison survival forces $\varepsilon=0$ and
+  $q_1\ge1$. If $q_1\ge2$ the left plus branch survives again.
+  Consequently $q_1=1$. The right tail contains $d$, so $p_2\ge1$.
+  The weight sum gives all remaining entries.
+\end{proof}
+
+\begin{theorem}[An exact test without a row hypothesis]
+  \label{thm:tail_c}
+  \lean{DualPart.BoundaryPair.letters, DualPart.lemma_11_10_iff, DualPart.sameCut_perm_iff}
+  \lean{DualPart.lemma_11_10_plus_d, DualPart.lemma_11_10_minus}
+  \leanok
+  \uses{thm:cut_boundary, lem:tail_counts}
+  Under either comparison in Theorem~\ref{thm:cut_boundary}, the
+  following conditions are equivalent. The tail signatures agree,
+  the tail multisets agree, and the two tails agree on membership of
+  $c$. In each unequal case in the table, the second multiset is
+  obtained from the first by changing one $r$ to $c$.
+  Positive truncation suffices whenever both $\varepsilon$ are zero.
+  For negative truncation it suffices to exclude $r_1>r_2=r_5>0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two $\varepsilon$ agree even in the negative case, where both
+  are zero. Lemma~\ref{lem:tail_counts} recovers all multiplicities
+  from the signature and this bit. In the table, presence of $d$ is
+  prescribed by the bit, and each of $c,d$ occurs at most once.
+  Substitution in $p=2\#r+\#c+\#d$, $q=2\#s+\#c+\#d$ forces the
+  first tail to have no $c$ and the second to have one. The counts
+  of $s,d$ agree and the first tail has one more $r$.
+\end{proof}
+
+\begin{proposition}[Both exceptional patterns occur in both types]
+  \label{prop:repeated_rows}
+  \lean{DualPart.RepeatedRows.baseRows, DualPart.RepeatedRows.rows, DualPart.RepeatedRows.input}
+  \lean{DualPart.RepeatedRows.no_gap, DualPart.RepeatedRows.common}
+  \lean{DualPart.RepeatedRows.positive, DualPart.RepeatedRows.negative}
+  \leanok
+  \uses{thm:cut_boundary, thm:bd_signed_first, thm:bd_map, lem:actual_two_steps}
+  For $m\ge0$ and $y>0$ use the dual partitions
+  \[
+    (y+2m,y,y,y,y)\quad(B,\ y\text{ even}),\qquad
+    (y+2m,y,y,y,y,1)\quad(D,\ y\text{ odd}).
+  \]
+  Let $K(t,y)$ consist of one term of coefficient one with marks
+  $((t,0),(0,0),(0,0),(0,0),(y,0))$. Both parameters can be taken
+  with empty selection and the same total signature. The positive
+  line of the table occurs with both full cycles equal to $K(2m+1,y)$
+  and a nonzero positive truncation. For $m>0$ the negative line
+  occurs with both negative truncations equal to $K(2m,y)\ne0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the remaining partition $(y)$ in type $B$ or $(y,1)$ in type
+  $D$, Theorem~\ref{thm:bd_signed_first} gives a painting with cycle
+  $((y,1))$ and tail ending in $d$. Restore two equal rows using
+  Theorem~\ref{thm:bd_map}. The tails $d$ and $r$ give inner cycles
+  $A,B'$ respectively. The two-step formula gives
+  \[
+     A^-=(B')^+=\bigl((0,0),(0,0),(y,0)\bigr),\qquad (B')^-=0
+  \]
+  with coefficient one on the displayed diagram. Now restore
+  $(y+2m,y)$. Use the tails $r^{m+1},r^mc$ in the positive case
+  and $r^md,r^{m-1}cd$ in the negative case. Each second tail
+  contains the $c$ required by the inner $r$. The left minus and
+  right plus branches yield the displayed common term after applying
+  the twists. In the positive case the left plus branch is absent.
+  In the negative case it is killed by truncation. The surviving
+  common term determines the same total signature on both sides.
+\end{proof}
+
+\section{The sharp row criterion with arbitrary lower rows}
+
+\begin{lemma}[Four relative twists]
+  \label{lem:suffix_signs}
+  \lean{DualPart.RepeatedSuffix.sign, DualPart.RepeatedSuffix.rot, DualPart.RepeatedSuffix.far, DualPart.RepeatedSuffix.near}
+  \lean{DualPart.RepeatedSuffix.sign_twice, DualPart.RepeatedSuffix.sign_comm, DualPart.RepeatedSuffix.shift, DualPart.RepeatedSuffix.sign_cons}
+  \lean{DualPart.RepeatedSuffix.rot_cons, DualPart.RepeatedSuffix.rot_zero, DualPart.RepeatedSuffix.rot_add, DualPart.RepeatedSuffix.rot_sign}
+  \lean{DualPart.RepeatedSuffix.near_shift, DualPart.RepeatedSuffix.far_shift, DualPart.RepeatedSuffix.signs_near, DualPart.RepeatedSuffix.signs_far, DualPart.RepeatedSuffix.sign_far_comm}
+  \lean{DualPart.RepeatedSuffix.pad, DualPart.RepeatedSuffix.Phase, DualPart.RepeatedSuffix.Phase.act, DualPart.RepeatedSuffix.Phase.next}
+  \lean{DualPart.RepeatedSuffix.Phase.step, DualPart.RepeatedSuffix.Phase.first_fixed, DualPart.RepeatedSuffix.Phase.second_fixed}
+  \leanok
+  \uses{lem:T_squared}
+  Write $A,B$ for the twists by $(1,-1)$ and $(-1,1)$ respectively.
+  Let $C,D$ negate both marks at lengths congruent to $1,3$ respectively
+  modulo four. Let $J$ prepend two zero marks, each $(0,0)$.
+  In the cyclic list
+  \[
+      f_0=C,\qquad f_1=BD,\qquad f_2=D,\qquad f_3=BC
+  \]
+  one has $AJf_{i+1}=f_iJ$ with indices modulo four.
+  If $AE=E$, then $f_1E=CE$ and $f_3E=DE$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the four residue classes of the row length.
+  All signs commute and square to the identity. Shifting by two
+  interchanges $A,B$ and also $C,D$. Since $AC=BD$ and $AD=BC$,
+  the formulas follow. The intermediate twist $T^j$ applied after
+  prepending one mark leaves that mark fixed and acts by $C^j$
+  on the original list.
+\end{proof}
+
+\begin{lemma}[Single surviving terms on a suffix]
+  \label{lem:suffix_supply}
+  \lean{DualPart.RepeatedSuffix.Neg, DualPart.RepeatedSuffix.Pos, DualPart.RepeatedSuffix.Supply, DualPart.RepeatedSuffix.Ready}
+  \lean{DualPart.RepeatedSuffix.Full, DualPart.RepeatedSuffix.Active, DualPart.RepeatedSuffix.positive_cycle}
+  \lean{DualPart.RepeatedSuffix.Ready.full, DualPart.RepeatedSuffix.Ready.active, DualPart.RepeatedSuffix.Supply.finish}
+  \lean{DualPart.RepeatedSuffix.epsilon, DualPart.RepeatedSuffix.lift, DualPart.RepeatedSuffix.balanced, DualPart.RepeatedSuffix.body}
+  \lean{DualPart.RepeatedSuffix.supply_of_lifts, DualPart.RepeatedSuffix.single_family, DualPart.RepeatedSuffix.supply_balanced}
+  \lean{DualPart.RepeatedSuffix.supply_plain, DualPart.RepeatedSuffix.supply_column, DualPart.RepeatedSuffix.Triple, DualPart.RepeatedSuffix.supply}
+  \leanok
+  \uses{lem:suffix_signs, thm:bd_signed_first, thm:bd_map, lem:actual_two_steps}
+  Work with a nonempty good-parity dual partition in type $B$ or $D$.
+  Use the empty selection throughout. Write $N(E)$ if some $d$-ending
+  painting has negative truncation consisting of the single diagram $E$
+  with coefficient one. Write $P(E)$ if some $r,c$-class painting has
+  positive truncation $E$ with coefficient one and zero negative truncation.
+
+  For either $U=A$ or $U=B$ one can obtain a singleton full cycle fixed
+  by $U$, and also $P(E)$ for some $E$ fixed by $U$.
+  Unless the first three rows are equal, there exists $E$ such that
+  \[
+       N(E),\qquad AE=E,\qquad P(DE).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $z:F$ for prepending one mark. For a prescribed $U$ construct
+  $n>0$ and lists $F_i$ for which $U$ fixes all marks after the first
+  in $z:F_i$ and $D(z:F_i)=z:F_{i+1}$. For each $i+j=n$ with
+  $i,j\ge0$ realize the singleton $A((i,j):F_i)$ in class $r,c$ whenever
+  $i>0$. When $n\ge2$ also realize
+  $N((n-1,0):F_{n-1})$.
+
+  Induct by deleting the first two rows. For a single BV column take
+  $n$ equal to its size and $F_i$ empty, using
+  Theorem~\ref{thm:bd_signed_first}. The marks are $(i,-j)$ and,
+  for the negative case, $(n-1,1)$ before truncation.
+  The empty $D$ suffix supplies the singleton empty diagram.
+
+  In a two-row lift put $d=(r_1-r_2)/2+1$ and set $\delta=1$ if
+  $r_2=r_3>0$, otherwise $\delta=0$. Take $n=2d-\delta$.
+  For $\delta=0$ start with a singleton full cycle $H$ fixed by
+  the opposite twist. For $\delta=1$ use $P(H)$ fixed by the
+  opposite twist. In this case only the plus branch contributes.
+  Use outer weight $(i,j+\delta)$, with the additional $d$-class
+  choice $i=n-1,j=1$ when $n\ge2$. In the balanced case
+  $j+\delta\ge1$ and the $d$-class choice gives $j+\delta=2$,
+  exactly as required by Theorem~\ref{thm:bd_map}.
+  The two-step formula gives $F_i=(k,k):C^{i-d}H$, with $k$ the
+  intermediate parameter and $k=0$ in the balanced case.
+  Lemma~\ref{lem:suffix_signs} verifies both requirements on $F_i$.
+
+  To obtain the full singleton take $i=n$ for $A$ and $i=0$ for $B$.
+  For its positive-truncation counterpart take $i=n$ for $A$ and
+  $i=1$ for $B$. This closes the induction. On a nonempty partition,
+  $n=1$ requires three equal initial rows. Otherwise choose $U=A$.
+  The negative case gives $E=(n-1,0):F_{n-1}$ and the choice $i=n$
+  gives $P((n-1,0):F_n)$, as required.
+\end{proof}
+
+\begin{lemma}[Crossing a block of equal rows]
+  \label{lem:suffix_pair}
+  \lean{DualPart.RepeatedSuffix.Pair, DualPart.RepeatedSuffix.neg_lift, DualPart.RepeatedSuffix.pos_lift, DualPart.RepeatedSuffix.turn}
+  \lean{DualPart.RepeatedSuffix.extend, DualPart.RepeatedSuffix.start, DualPart.RepeatedSuffix.pair}
+  \leanok
+  \uses{lem:suffix_supply, lem:suffix_signs}
+  Whenever the first three rows coincide, each $f_i$ admits
+  a pair $N(E),P(f_iE)$ for some $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Delete the first two rows. Restoring them with the one-letter tails
+  $d,c,r$ gives respectively
+  \[
+     N(E)\Longrightarrow N(JE),\qquad
+     P(F)\Longrightarrow P(AJF),\qquad
+     N(E)\Longrightarrow P(AJCE).
+  \]
+  Indeed $d$ contributes to the negative cut only through the
+  minus branch. For $c$ the inner negative cut vanishes and for $r$
+  the outer plus branch vanishes. The exponent of $T$ is one for $r$
+  and zero for $c,d$.
+
+  If the shorter partition still starts with three equal rows, apply
+  induction to $f_{i+1}$ and use $AJf_{i+1}=f_iJ$. Otherwise take
+  $N(E),P(DE)$ from Lemma~\ref{lem:suffix_supply}. Since $AE=E$,
+  $f_{i+1}E$ equals $CE$ or $DE$. The last two implications above
+  realize both possibilities.
+\end{proof}
+
+\begin{theorem}[Exact failure range of Lemma 11.10]
+  \label{thm:suffix_collision}
+  \lean{DualPart.RepeatedSuffix.result, DualPart.RepeatedSuffix.Witness, DualPart.RepeatedSuffix.witness, DualPart.RepeatedSuffix.witness_of_rows}
+  \lean{DualPart.CutCollision, DualPart.CycleTailCollision, DualPart.cut_collision_iff}
+  \lean{DualPart.cycle_tail_collision_iff, DualPart.cycle_tail_recovery_iff}
+  \leanok
+  \uses{lem:suffix_pair, thm:cut_boundary, thm:det_cancel, thm:bd_map, lem:actual_two_steps}
+  In type $B$ or nonempty type $D$, the positive alternative of
+  Lemma~11.10 admits unequal tail signatures exactly when
+  \[
+       r_2=r_3=r_4=r_5>0.
+  \]
+  The negative alternative admits them exactly when in addition
+  $r_1>r_2$. Both witnesses have equal total signatures and empty
+  selections. The common truncation consists of one term with
+  coefficient one. For the positive alternative even the full cycles
+  agree. Thus the full integral cycle determines the tail signature
+  for all parameters of a given partition exactly under the row gap of
+  Theorem~\ref{thm:tail_recovery}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Necessity follows from Theorem~\ref{thm:cut_boundary}. Equality of
+  full integral cycles implies equality of the two lists up to
+  permutation at their common width, and also equality of the two
+  bits by Theorem~\ref{thm:det_cancel}. It therefore implies the
+  positive alternative.
+
+  For sufficiency delete the first two rows and take $N(E),P(CE)$
+  from Lemma~\ref{lem:suffix_pair}. Write $m=(r_1-r_2)/2$.
+  For the positive cut use outer tails $r^{m+1}$ and $r^mc$.
+  For the negative cut use $r^md$ and $r^{m-1}cd$, where $m>0$.
+  The second tail in each pair contains the required $c$.
+  The two intermediate exponents differ by one, so the twist on
+  the right cancels the factor $C$. The left minus and right plus
+  branches now coincide, with first mark $(2m+1,0)$ or $(2m,1)$
+  respectively. The right minus branch is empty. The left plus
+  branch is empty in the positive case and dies under the negative
+  cut in the other case. The shared term before truncation fixes the
+  same total signature for both inputs.
 \end{proof}
