@@ -745,3 +745,10 @@ import CombUnipotent.Cartans.StarCharts
 import CombUnipotent.Cartans.Selected
 import CombUnipotent.Cartans.Sources
 import CombUnipotent.Cartans.SourceLayout
+import CombUnipotent.Cartans.Monomial
+import CombUnipotent.Cartans.SourceLines
+import CombUnipotent.Cartans.Faithful
+import CombUnipotent.Cartans.LocalRows
+import CombUnipotent.Cartans.ModelRows
+import CombUnipotent.Cartans.CosetMatch
+import CombUnipotent.Cartans.RealOrbits
