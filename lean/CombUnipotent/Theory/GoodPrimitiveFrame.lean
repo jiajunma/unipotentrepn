@@ -35,17 +35,17 @@ variable {D : LocalData} [LocalAssumptions D]
 include hd e in
 theorem primitive (hc : HasColumns (0 : Module.End ℂ S.V) (frame d).orbit)
     (P : Central.Parameters D S) (ho : OrbitInput S.rows (root S.sig.kind))
-    (ha : S.ideal = P.left) : (frame d).PrimitiveTheory where
-  bk := by
-    intro X _ _ _ t v δ h hn _ c hi
+    (ha : S.ideal = P.left) : (frame d).PrimitiveTheory := by
+  apply (frame d).of_good ho
+  constructor
+  · intro X _ _ _ t v δ h hn _ c hi
     rw [e] at h
     have := h.1.2.1.group
     have := h.1.2.1.poly
     have := h.1.2.1.separated
     have := Moment.separating (X := X)
     exact bk d hd c P ho ha hi
-  vogan := by
-    intro X _ _ _ t v δ h hn hi _ _
+  · intro X _ _ _ t v δ h hn hi _ _
     rw [e] at h
     have := h.1.2.1.group
     have := h.1.2.1.poly

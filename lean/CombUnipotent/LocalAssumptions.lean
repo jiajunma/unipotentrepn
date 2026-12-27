@@ -81,7 +81,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   primitive : ∀ {S} (u : OrbitFrame S), u ∈ D.orbitFrames S → u.PrimitiveTheory
   normalizedCenter : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.CenterFormula
   inducedSupport : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.SupportInduction
-  cycleDomain : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.CycleDomain
   przebinda : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
     r ∈ D.fullLifts t → r.Transfer
   jointHowe : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
@@ -149,13 +148,15 @@ theorem characterLaw {S : Stage} (h : S ∈ D.cycleStages) : CharacterLaw S :=
   LocalAssumptions.characterAction S h
 
 noncomputable def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : u ∈ D.orbitFrames S)
-    (hw : u.Reads) : Analysis.SectionTen.InductionStep.Category S :=
-  u.category (LocalAssumptions.primitive u h) hw
+    (ho : DualPart.OrbitInput S.rows (Counting.root S.sig.kind)) (hw : u.Reads) :
+    Analysis.SectionTen.InductionStep.Category S :=
+  u.category (LocalAssumptions.primitive u h) ho hw
 
 noncomputable def RowFrame.scopedTheory {S A : Stage} {x} {X : Smooth A} {t : Theta S X x}
     (r : RowFrame t) (hr : r ∈ D.fullLifts t) (hu : r.tests ∈ D.orbitFrames S)
+    (ho : DualPart.OrbitInput S.rows (Counting.root S.sig.kind))
     (hw : r.tests.Reads) (hg : r.Filtered) : t.Theory :=
-  r.theory (LocalAssumptions.primitive _ hu) hw (LocalAssumptions.przebinda r hr)
+  r.theory (LocalAssumptions.primitive _ hu) ho hw (LocalAssumptions.przebinda r hr)
     hg (LocalAssumptions.jointHowe r hr)
 
 theorem ParabolicModel.comparisons {J : ParabolicModel} (h : J ∈ D.parabolics) :

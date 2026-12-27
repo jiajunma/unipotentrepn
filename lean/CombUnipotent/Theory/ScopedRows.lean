@@ -28,8 +28,10 @@ structure ScalarModel (D : LocalData) (S : Stage) where
   read : ∀ {Y : Smooth S} (v : Line Y), v.Correct →
     S.cycles.has Y.π (originCycle S.sig.kind S.signs)
 
-def ScalarModel.origin [LocalAssumptions D] (d : ScalarModel D S) : Origin S :=
-  ⟨d.tests.scopedCategory d.registered (d.tests.reading d.assigned.choose d.assigned.choose_spec),
+def ScalarModel.origin [LocalAssumptions D] (d : ScalarModel D S)
+    (ho : OrbitInput S.rows (root S.sig.kind)) : Origin S :=
+  ⟨d.tests.scopedCategory d.registered ho
+    (d.tests.reading d.assigned.choose d.assigned.choose_spec),
     d.scalar,d.read⟩
 
 /-- Only a choice of a model and membership of its two parts in the
@@ -39,10 +41,11 @@ def RegisteredRow (D : LocalData) (t : Theta S X x) : Prop :=
   ∃ r : RowFrame t, r ∈ D.fullLifts t ∧ r.tests ∈ D.orbitFrames S
 
 theorem RegisteredRow.theory [LocalAssumptions D] {t : Theta S X x}
-    (h : RegisteredRow D t) (w : ∀ u : OrbitFrame S, u.Reads)
+    (h : RegisteredRow D t) (ho : OrbitInput S.rows (root S.sig.kind))
+    (w : ∀ u : OrbitFrame S, u.Reads)
     (f : ∀ r : RowFrame t, r.Filtered) : Nonempty t.Theory := by
   obtain ⟨r,hr,hu⟩ := h
-  exact ⟨r.scopedTheory hr hu (w r.tests) (f r)⟩
+  exact ⟨r.scopedTheory hr hu ho (w r.tests) (f r)⟩
 
 theorem characterLaw_reset [LocalAssumptions D] (h : background S ∈ D.cycleStages) :
     CharacterLaw S := by
@@ -95,13 +98,14 @@ theorem ModelRow.data [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes
     (prev : Series p.tail X) : t.RowData s a := by
   refine t.row s a d.characters (fun h ↦ ?_) (fun hn ↦ ?_)
   · obtain ⟨u,v,⟨k⟩⟩ := d.small h
-    exact ⟨u,v,⟨k.origin⟩⟩
+    exact ⟨u,v,⟨k.origin (GoodParameter.stageInput s)⟩⟩
   · obtain ⟨ht,hr,k,e⟩ := d.large hn
     have hw (u : OrbitFrame S) : u.Reads := by
       rw [SquareRoot.orbit_target s a hn,u.paint s] at e
       exact u.reading k e
     exact ⟨characterLaw_reset ha,characterLaw_reset hs,
-      ht.theory hw (LocalAssumptions.goodFiltration d hn hs ha prev),hr⟩
+      ht.theory (GoodParameter.stageInput s) hw
+        (LocalAssumptions.goodFiltration d hn hs ha prev),hr⟩
 
 /-- This version of the row input requires no separate theorem fields
 for Howe, transfer, primitive ideals or admissibility. -/
@@ -117,7 +121,7 @@ def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan
   toStages := L
   seed p := by
     obtain ⟨Y,⟨d⟩,hv⟩ := h.seed p
-    exact ⟨Y,⟨d.origin⟩,hv⟩
+    exact ⟨Y,⟨d.origin (GoodParameter.stageInput (L.labels p))⟩,hv⟩
   step p Y hy :=
     ⟨(h.step p Y hy).choose,
       (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail) hy⟩

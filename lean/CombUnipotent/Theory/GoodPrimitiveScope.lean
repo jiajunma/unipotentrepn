@@ -63,7 +63,8 @@ theorem tests (t : Paint xs) (h : (b.stages.obj t).sig.dim ≤ 1) :
   have hP := primitive (S := b.stage k) (b.realForm k).cover h (b.cycles t)
     hc
     (b.point k (E := D) q) (b.input k) (b.chosen k (E := D) q)
-  exact ⟨hP.bk,hP.vogan⟩
+  have hA := hP.good (b.input k)
+  exact (frame (b.covers t)).of_good (b.input k) ⟨hA.bk,hA.vogan⟩
 
 theorem covered (t : Paint xs) (h : ((catalog b).stages.obj t).sig.dim ≤ 1) :
     ((expanded D).orbitFrames ((catalog b).stages.obj t)).Nonempty :=

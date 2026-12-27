@@ -46,11 +46,34 @@ def Reads : Prop :=
     {t : S.G →* (X →L[ℂ] X)} {v}, S.cycles.has t v →
     ∀ F : Layers S.V X, Layers.Good u.P S.native.K.subtype t F → u.ranks.reads F.Gr (forget v)
 
-def PrimitiveTheory : Prop :=
-  PolynomialImage.Annihilators S u.P u.ranks
+/-- The annihilator test for an irreducible genuine constituent of a
+mixed induction. The action is smooth on a complete Fréchet space. -/
+def BoundedBK (S : Stage) : Prop :=
+  ∀ (X : Smooth S), @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSpace _) →
+    Genuine S.native.defining X.π → (∃ v, S.cycles.has X.π v) → Nontrivial X.E →
+    Analysis.Positive.Irreducible (fun g ↦ (X.π g).toLinearMap) →
+    Infinitesimal X.d S.center.incl (S.center.character S.rows) →
+    algebraicAnn S.native.K.subtype X.π X.d = S.ideal
 
-def category (h : u.PrimitiveTheory) (hr : u.Reads) : Category S :=
-  { J := _, P := u.P, orbit := u.orbit, ranks := u.ranks, primitive := ⟨hr,h.bk,h.vogan⟩ }
+/-- Only the good-parity recursion uses the open-support theorem. -/
+structure PrimitiveTheory : Prop where
+  good : OrbitInput S.rows (root S.sig.kind) → PolynomialImage.Annihilators S u.P u.ranks
+  mixed : ¬OrbitInput S.rows (root S.sig.kind) → BoundedBK S
+
+theorem of_good (ho : OrbitInput S.rows (root S.sig.kind))
+    (h : PolynomialImage.Annihilators S u.P u.ranks) : u.PrimitiveTheory :=
+  ⟨fun _ ↦ h,fun hn ↦ (hn ho).elim⟩
+
+theorem PrimitiveTheory.bk {u : OrbitFrame S} (h : u.PrimitiveTheory) : BoundedBK S := by
+  by_cases ho : OrbitInput S.rows (root S.sig.kind)
+  · rintro X _ _ ⟨_,hv⟩ ht hi hz
+    exact (h.good ho).bk hv ht hi X.compat hz
+  · exact h.mixed ho
+
+def category (h : u.PrimitiveTheory) (ho : OrbitInput S.rows (root S.sig.kind))
+    (hr : u.Reads) : Category S :=
+  { J := _, P := u.P, orbit := u.orbit, ranks := u.ranks,
+    primitive := ⟨hr,(h.good ho).bk,(h.good ho).vogan⟩ }
 
 end OrbitFrame
 
@@ -87,10 +110,11 @@ def Quotients (t : Theta S X x) : Prop :=
   Nontrivial X.E → Analysis.Positive.Irreducible (fun g ↦ (t.input g).toLinearMap) →
     Genuine A.native.defining t.input → JointHowe t.Ω t.input
 
-def theory (hp : r.tests.PrimitiveTheory) (hr : r.tests.Reads) (hc : r.Transfer)
+def theory (hp : r.tests.PrimitiveTheory) (ho : DualPart.OrbitInput S.rows (Counting.root S.sig.kind))
+    (hr : r.tests.Reads) (hc : r.Transfer)
     (hg : r.Filtered) (hh : Quotients t) : t.Theory where
   central := ⟨r.w,r.w',r.left,r.right,r.op,r.transpose,hc.some⟩
-  cat := r.tests.category hp hr
+  cat := r.tests.category hp ho hr
   filtration := hg.choose
   good := hg.choose_spec
   howe := hh

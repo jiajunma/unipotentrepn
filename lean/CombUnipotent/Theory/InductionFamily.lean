@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.InductionSections
+import CombUnipotent.Theory.InductionCycleDomain
 
 /-! # Test the registered parabolic family without assuming support, central character or the deck action on its output -/
 
@@ -30,6 +31,9 @@ structure ParabolicFamily (D : LocalData) (C : Charts T)
   rows : S.rows = xs
   pos : Position C S s z
   block : pos.SmoothBlock D
+  cover : S.toClassicalGroup.CoverData
+  cycles : S.cycles = Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.assignment
+    cover block.tests.orbit
   P : Submodule ℂ S.V
   iso : Isotropic S.space P
   dim : Module.finrank ℂ P = L.rows.sum
@@ -107,12 +111,17 @@ theorem residual : b.iso.adapted.space.gradingSignature = reduced xs s z := by
   refine Eq.trans ?_ (congrArg (reduced xs s) hsig)
   simp [reduced,TypeA.residual,nb]
 
+omit [LocalAssumptions D] in
+theorem cycleDomain (a : L.model.U × C.Residual xs s z) : (b.frame a).CycleDomain :=
+  (b.frame a).cycleDomain b.cover b.cycles (b.block.reg _ (b.cw a)).complete
+    (b.sections a).realize.2
+
 theorem tested (d : b.Registered) : b.ambient.Tested := by
   have hz := b.valid
   intro a
   refine ⟨(b.sections a).realize.2,b.ambient.central (b.center d) a,?_⟩
   refine (b.frame a).bounded ?_ ?_ (LocalAssumptions.inducedSupport _ (d a))
-    (LocalAssumptions.cycleDomain _ (d a)) ?_ ?_ ?_
+    (b.cycleDomain a) ?_ ?_ ?_
   · rwa [b.rows,b.pos.kind]
   · rwa [b.rows,b.pos.kind,b.pos.sign]
   · rw [b.rows,b.pos.kind]; rfl
