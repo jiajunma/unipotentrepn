@@ -1,0 +1,175 @@
+\chapter{Real representatives for the six integral Weyl groups}
+\label{chap:integral_cartans}
+
+We compare the real parameters in Counting Theorem 4.5 with the
+inducing terms of Propositions 8.1 and 8.2. Restriction to the
+integral group can split an orbit. We keep each such orbit together
+with its stabilizer character. The number of orbits in an inducing
+term is distinct from the multiplicity of a given irreducible in it.
+
+\section{The two factors}
+
+\begin{lemma}[Products of signed orbits]
+  \label{lem:coset_factors}
+  \lean{BMSZ.Counting.Cartans.Line.same_pair, BMSZ.Counting.Cartans.Line.splitPoints, BMSZ.Counting.Cartans.Line.split_mk, BMSZ.Counting.Cartans.Line.split_move, BMSZ.Counting.Cartans.Line.split_weight}
+  \lean{BMSZ.Counting.Cartans.paired, BMSZ.Counting.Cartans.CosetMatch.spread, BMSZ.Counting.Cartans.CosetMatch.productPoints, BMSZ.Counting.Cartans.CosetMatch.split_product, BMSZ.Counting.Cartans.CosetMatch.product, BMSZ.Counting.Cartans.Matched.product}
+  \lean{BMSZ.Counting.Cartans.Refinement, BMSZ.Counting.Cartans.Refinement.empty, BMSZ.Counting.Cartans.Refinement.single, BMSZ.Counting.Cartans.Refinement.unchanged, BMSZ.Counting.Cartans.Refinement.product, BMSZ.Counting.Cartans.Refinement.size, BMSZ.Counting.Cartans.Refinement.size_product, BMSZ.Counting.Cartans.Refinement.size_unchanged, BMSZ.Counting.Cartans.Refinement.character}
+  \leanok
+  \uses{lem:cartan_fixed}
+  The points in a product of two coset spaces have product
+  stabilizer signs. If each factor is written as a disjoint
+  union of signed orbits, their products give a disjoint
+  decomposition of the product term. An absent factor gives an
+  empty list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two representatives determine the same coset of $K_1\times K_2$
+  exactly when their projections determine the same cosets of
+  $K_1$ and $K_2$. This identifies the two actions. At a fixed
+  point one may evaluate the sign on the two projections of the
+  representative, by independence of the representative. At a moved
+  point at least one coordinate contributes zero.
+\end{proof}
+
+\begin{proposition}[Ordinary integral orbits]
+  \label{prop:ordinary_integral_orbits}
+  \lean{BMSZ.Counting.Cartans.EvenSources.Preserves, BMSZ.Counting.Cartans.EvenSources.initial, BMSZ.Counting.Cartans.EvenSources.symmetric, BMSZ.Counting.Cartans.EvenSources.badC, BMSZ.Counting.Cartans.EvenSources.badD, BMSZ.Counting.Cartans.EvenSources.goodM, BMSZ.Counting.Cartans.EvenSources.underlying, BMSZ.Counting.Cartans.EvenSources.positive, BMSZ.Counting.Cartans.EvenSources.zero}
+  \lean{BMSZ.Counting.Cartans.EvenSources.count, BMSZ.Counting.Cartans.EvenSources.certified, BMSZ.Counting.Cartans.EvenSources.decompose, BMSZ.Counting.Cartans.EvenReal.refineMatrix, BMSZ.Counting.Cartans.EvenReal.size_refineMatrix}
+  \lean{BMSZ.Counting.Cartans.IntegralTerms.symplectic, BMSZ.Counting.Cartans.IntegralTerms.metaplectic, BMSZ.Counting.Cartans.IntegralTerms.orthogonal, BMSZ.Counting.Cartans.IntegralTerms.size_unchanged, BMSZ.Counting.Cartans.IntegralTerms.size_symplectic, BMSZ.Counting.Cartans.IntegralTerms.size_metaplectic, BMSZ.Counting.Cartans.IntegralTerms.size_orthogonal, BMSZ.Counting.Cartans.IntegralTerms.size_B}
+  \leanok
+  \uses{def:orbit_lists,thm:matrix_list}
+  At the prescribed ranks put $b(n)=1$ for $n=0$ and $b(n)=2$ for
+  $n>0$. Count each discrete choice separately, including the
+  extra label in type $B$. The numbers of integral orbits in
+  one term are
+  \[
+  \begin{array}{c|cccc}
+    & B & C & \widetilde C & D\\ \hline
+    \text{number} & 1 & b(n_b) & b(n_g) & b(n_b)d_g .
+  \end{array}
+  \]
+  Here $d_g=2$ exactly when the good factor has positive rank and
+  only paired coordinates. Otherwise $d_g=1$. A term of the wrong
+  rank has no orbit.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{prop:cartan_dc_orient,lem:coset_factors}
+  Both the paired group and each ordinary symmetric group have
+  positive sign product on the letters. This accounts for the
+  entire bad stabilizer in types $C,D$ and the good stabilizer
+  in $\widetilde C$. In positive rank one sign change represents
+  the second orbit. In rank zero the two Weyl groups coincide.
+  Apply Theorem~\ref{thm:matrix_list} on the good factor in type
+  $D$, keeping its two ordered compact sizes. Multiply the two lists.
+\end{proof}
+
+\begin{proposition}[The quaternionic indices of Proposition 6.13]
+  \label{prop:star_integral_orbits}
+  \lean{BMSZ.Counting.Cartans.Extension.entry, BMSZ.Counting.Cartans.Extension.split, BMSZ.Counting.Cartans.Extension.one, BMSZ.Counting.Cartans.Extension.first, BMSZ.Counting.Cartans.Extension.first_double, BMSZ.Counting.Cartans.Extension.first_surjective}
+  \lean{BMSZ.Counting.Cartans.IntegralTerms.symplecticStarData, BMSZ.Counting.Cartans.IntegralTerms.symplecticStar, BMSZ.Counting.Cartans.IntegralTerms.orthogonalStarData, BMSZ.Counting.Cartans.IntegralTerms.orthogonalStar, BMSZ.Counting.Cartans.IntegralTerms.size_Cstar, BMSZ.Counting.Cartans.IntegralTerms.size_Dstar}
+  \leanok
+  \uses{def:orbit_lists,prop:cartan_dc_orient}
+  At the prescribed ranks a term splits into two integral orbits
+  for $C^*$ if $n_b>0$, and for $D^*$ if $n_b n_g>0$. In all
+  other rank-compatible cases there is just one orbit.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In $C^*$ take the sign product on the first factor. In $D^*$
+  the sign products agree on the intermediate group, so the
+  nonidentity coset requires a sign change on both factors.
+  In both cases the inducing subgroup is contained in the kernel.
+  When the necessary letters are present use the indicated changes
+  as representatives. Otherwise the inclusion is onto.
+\end{proof}
+
+\begin{theorem}[The signed list before any cell calculation]
+  \label{thm:integral_orbit_list}
+  \lean{BMSZ.Counting.Cartans.Refinement.InCoordinates, BMSZ.Counting.Cartans.Refinement.inCoordinates_empty, BMSZ.Counting.Cartans.Refinement.inCoordinates_single, BMSZ.Counting.Cartans.Refinement.InCoordinates.product, BMSZ.Counting.Cartans.Refinement.full_source, BMSZ.Counting.Cartans.Refinement.together}
+  \lean{BMSZ.Counting.Cartans.Extension.split_coordinates, BMSZ.Counting.Cartans.Extension.one_coordinates, BMSZ.Counting.Cartans.EvenSources.inCoordinates, BMSZ.Counting.Cartans.EvenReal.matrix_coordinates, BMSZ.Counting.Cartans.IntegralTerms.list, BMSZ.Counting.Cartans.IntegralTerms.contribution, BMSZ.Counting.Cartans.IntegralTerms.coordinates}
+  \leanok
+  \uses{prop:ordinary_integral_orbits,prop:star_integral_orbits}
+  On every listed orbit the integral group maps isomorphically to
+  the ambient group of that orbit. The sum of the induced
+  characters on the list equals the prescribed term at every
+  integral Weyl element.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{prop:cartan_parameters,lem:coset_factors}
+  Each coordinate map is a relabelling of signed letters, the
+  same relabelling on an even subgroup, or a bijection onto the
+  image of a faithful embedding. Products preserve bijectivity.
+  Sum the fixed point contributions in each decomposition.
+\end{proof}
+\section{What the real classification must supply}
+
+\begin{definition}[Representatives in a real orbit]
+  \label{def:real_reps}
+  \lean{BMSZ.Counting.Cartans.PointsOf, BMSZ.Counting.Cartans.PointsOf.move, BMSZ.Counting.Cartans.PointsOf.weight, BMSZ.Counting.Cartans.PointsOf.collect, BMSZ.Counting.Cartans.RealCharts, BMSZ.Counting.Cartans.OrbitTable.Representatives, BMSZ.Theory.Packet.CartanRepresentatives}
+  \leanok
+  \uses{def:orbit_table,lem:cartan_dc,thm:integral_orbit_list}
+  Group the real Weyl orbits by the discrete data of
+  Definition~\ref{def:orbit_lists}. Within each such group assign
+  each integral term to a real orbit. In a real orbit $W_\Lambda/K$
+  the assigned representatives must cover the double cosets once
+  each. At each representative identify the intersection subgroup
+  and its sign as in Lemma~\ref{lem:cartan_dc}. For a signature
+  excluded by the rank test require the real parameter set to be empty.
+\end{definition}
+
+\begin{lemma}[Expansion from representatives]
+  \label{lem:real_expansion}
+  \lean{BMSZ.Counting.Cartans.RealCharts.equiv, BMSZ.Counting.Cartans.RealCharts.action, BMSZ.Counting.Cartans.RealCharts.value, BMSZ.Counting.Cartans.RealCharts.inverse, BMSZ.Counting.Cartans.RealCharts.inverse_value, BMSZ.Counting.Cartans.RealCharts.compare, BMSZ.Counting.Cartans.RealCharts.transport, BMSZ.Counting.Cartans.OrbitTable.Representatives.parameters}
+  \leanok
+  \uses{def:real_reps}
+  The representative data give a signed equivariant matching
+  of all the parameters with the inducing term.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:cartan_dc,thm:integral_orbit_list}
+  Expand each representative by the cosets of its intersection
+  subgroup. Reindex the disjoint union by real orbits. The inverse
+  of the resulting bijection followed by the signed list comparison
+  has the required action and weights.
+\end{proof}
+
+\begin{lemma}[Recovery of the representatives]
+  \label{lem:real_inverse}
+  \lean{BMSZ.Counting.Cartans.Line.origin, BMSZ.Counting.Cartans.Line.move_origin, BMSZ.Counting.Cartans.Line.fixed_origin, BMSZ.Counting.Cartans.Line.origin_weight, BMSZ.Counting.Cartans.Line.return_at_base, BMSZ.Counting.Cartans.Line.ofPoint, BMSZ.Counting.Cartans.Line.ofPoint_value}
+  \lean{BMSZ.Counting.Cartans.SignedChange, BMSZ.Counting.Cartans.CosetMatch.move_equiv, BMSZ.Counting.Cartans.CosetMatch.weight_equiv, BMSZ.Counting.Cartans.CosetMatch.compare, BMSZ.Counting.Cartans.SignedChange.start, BMSZ.Counting.Cartans.SignedChange.owner, BMSZ.Counting.Cartans.SignedChange.base, BMSZ.Counting.Cartans.SignedChange.move_base, BMSZ.Counting.Cartans.SignedChange.fixed_base}
+  \lean{BMSZ.Counting.Cartans.SignedChange.recover, BMSZ.Counting.Cartans.SignedChange.square, BMSZ.Counting.Cartans.SignedChange.representative, BMSZ.Counting.Cartans.SignedChange.partition, BMSZ.Counting.Cartans.SignedChange.charts, BMSZ.Counting.Cartans.Refinement.recover, BMSZ.Counting.Cartans.OrbitTable.Parameters.representatives}
+  \leanok
+  \uses{def:real_reps,prop:cartan_parameters}
+  Conversely, a signed equivariant matching supplies all the
+  representatives in Definition~\ref{def:real_reps}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:integral_orbit_list}
+  Transport the identity coset in each integral orbit. Its
+  stabilizer is the inducing subgroup and its weight on this
+  subgroup is the original character. The coordinate isomorphism
+  determines the entire map on this orbit. Injectivity separates
+  distinct double cosets and surjectivity proves coverage. If
+  the term is absent both parameter sets are empty.
+\end{proof}
+
+\begin{theorem}[Equivalent real Cartan inputs]
+  \label{thm:cartan_reps}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.representatives_iff, BMSZ.Theory.Packet.representatives_iff, BMSZ.LocalAssumptions.cartanRepresentatives, BMSZ.LocalAssumptions.cartanParameters}
+  \leanok
+  \uses{lem:real_expansion,lem:real_inverse}
+  In all six series the real Cartan input is equivalent to
+  Definition~\ref{def:real_reps}. In particular the local
+  hypothesis requires no character sum, cell multiplicity
+  or final count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two lemmas in every fibre. In an excluded signature
+  the two emptiness requirements coincide.
+\end{proof}
