@@ -6,6 +6,7 @@ import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
 import CombUnipotent.Theory.TypeAProof
 import CombUnipotent.Theory.GeneralLinearUnitaryModels
+import CombUnipotent.Theory.GoodUnitaryFairModels
 import CombUnipotent.Theory.SplitCartan
 import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Fock.CovariantRealization
@@ -56,7 +57,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   unitarySum : ∀ M ∈ D.unitarySystems, M.StandardSum
   unitaryOrigin : ∀ C ∈ D.unitaryLifts, C.Origin
   unitaryPrimitive : ∀ C ∈ D.unitaryLifts, C.PrimitiveInput
-  unitaryStandard : ∀ C ∈ D.unitaryLifts ∪ D.unitaryPackets, C.StandardUnitarity
+  unitaryFair : ∀ C ∈ D.unitaryLifts ∪ D.unitaryPackets, Nonempty (GoodUnitary.Fair.Models C)
   unitaryDuality : ∀ C ∈ D.unitaryLifts, C.Duality
   unitaryTheta : ∀ C ∈ D.unitaryLifts, C.Theta
   splitVogan : ∀ {s n} (M : SplitX s n), M ∈ D.splitCartans s n → M.Vogan
@@ -106,6 +107,10 @@ class LocalAssumptions (D : LocalData) : Prop where
 theorem LocalAssumptions.unitaryFock {D : LocalData} [LocalAssumptions D]
     (M : UnitaryFock.System) (h : M ∈ D.unitarySystems) : M.StandardFock :=
   (LocalAssumptions.unitaryJacobi _ h).standard
+
+theorem LocalAssumptions.unitaryStandard {D : LocalData} [LocalAssumptions D]
+    (C : UnitaryLift.Data) (h : C ∈ D.unitaryLifts ∪ D.unitaryPackets) : C.StandardUnitarity :=
+  (LocalAssumptions.unitaryFair _ h).elim fun M ↦ M.standard
 
 theorem LocalAssumptions.unitaryClassical {D : LocalData} [LocalAssumptions D]
     (C : UnitaryLift.Data) (h : C ∈ D.unitaryLifts) : C.Classical :=
