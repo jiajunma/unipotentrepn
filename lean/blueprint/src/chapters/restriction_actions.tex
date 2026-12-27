@@ -1,0 +1,163 @@
+\chapter{Restriction multiplicities on the actual actions}
+\label{chap:restriction_actions}
+
+The ordinary character argument in Chapter~\ref{chap:distribution_character}
+uses the restriction of each irreducible before a multiplicity
+of any induced representation is known. Here we derive this input
+from a single nonzero direct summand, the action on its label,
+and finite multiplicity of one type.
+
+\begin{lemma}[A finite multiplicity form of Schur's lemma]
+  \label{lem:ra_schur}
+  \lean{BMSZ.Theory.Action.FiniteType, BMSZ.Theory.Action.FiniteType.Hom, BMSZ.Theory.Action.FiniteType.endo, BMSZ.Theory.Action.FiniteType.eigen, BMSZ.Theory.Action.FiniteType.scalar}
+  \leanok
+  Let $X$ be topologically irreducible. Suppose a finite-dimensional
+  representation $E$ of a subgroup $K$ has
+  $0<\dim\operatorname{Hom}_K(E,X)<\infty$. Every continuous
+  equivariant endomorphism $F$ of $X$ is scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Postcomposition by $F$ on this Hom space has an eigenvalue
+  $\lambda$ since the scalar field is complex. Take a nonzero
+  eigenmap and evaluate it at a vector with nonzero image. That
+  image belongs to the kernel of $F-\lambda$. Continuity makes
+  this a closed invariant subspace, so it is the whole space.
+\end{proof}
+
+\begin{lemma}[Conjugate projections]
+  \label{lem:ra_projections}
+  \lean{BMSZ.Theory.Orthogonal.Piece.P, BMSZ.Theory.Orthogonal.Piece.fixed, BMSZ.Theory.Orthogonal.Piece.stable, BMSZ.Theory.Orthogonal.Piece.fixed_other, BMSZ.Theory.Orthogonal.Piece.z_scalar, BMSZ.Theory.Orthogonal.Piece.complement}
+  \leanok
+  \uses{lem:ra_schur,lem:orthogonal_average,def:orthogonal_piece}
+  Let $X$ satisfy Lemma~\ref{lem:ra_schur} and let $P$ project
+  onto a nonzero direct summand for the determinant kernel $H$.
+  If $P\ne1$ and $\det t=-1$, then
+  $P+X(t)PX(t)^{-1}=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $Q=X(t)PX(t)^{-1}$. The sum $P+Q$ is equivariant for
+  the full group by averaging, hence equals $c$ times the
+  identity. The case $c=0$ is impossible since $Q$ is idempotent
+  and would act by $-1$ on the nonzero image of $P$. Choose
+  $v$ with $Pv\ne v$. Then $Pv-v$ is a nonzero vector on
+  which $Q$ acts by $c$. Thus $c^2=c$ and $c=1$.
+\end{proof}
+
+\begin{proposition}[Fixed and moving constituents]
+  \label{prop:ra_piece}
+  \lean{BMSZ.Theory.Action.Match.refl, BMSZ.Theory.Action.Match.symm, BMSZ.Theory.Action.Match.trans, BMSZ.Theory.Orthogonal.outer, BMSZ.Theory.Orthogonal.outer_apply, BMSZ.Theory.Orthogonal.outer_onto, BMSZ.Theory.Orthogonal.outer_position}
+  \lean{BMSZ.Theory.Orthogonal.Piece.openProjection, BMSZ.Theory.Orthogonal.Piece.whole, BMSZ.Theory.Orthogonal.Piece.next, BMSZ.Theory.Orthogonal.Piece.next_P, BMSZ.Theory.Orthogonal.Piece.proper, BMSZ.Theory.Orthogonal.Piece.exhaust, BMSZ.Theory.Orthogonal.Piece.kernel, BMSZ.Theory.Orthogonal.Piece.split}
+  \lean{BMSZ.Theory.Orthogonal.Piece.zero_second, BMSZ.Theory.Orthogonal.Piece.cross, BMSZ.Theory.Orthogonal.Piece.cross_even, BMSZ.Theory.Orthogonal.Piece.total}
+  \leanok
+  \uses{lem:ra_projections}
+  Let $Y$ be the given summand of $X|_H$ and let
+  $\alpha(h)=tht^{-1}$. Under the hypotheses on $X$ above,
+  if $Y\simeq\alpha^*Y$ then $X|_H\simeq Y$. Otherwise there is
+  a strict exact sequence
+  \[
+       0\longrightarrow\alpha^*Y\longrightarrow
+       X|_H\longrightarrow Y\longrightarrow 0.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $e,p$ for inclusion and projection, so $pe=1$ and
+  $ep=P$. The other pair is $e'=X(t^{-1})e$, $p'=pX(t)$.
+  They intertwine the conjugate action and satisfy $p'e'=1$.
+  If $P=1$, both pairs give isomorphisms. If $P\ne1$,
+  Lemma~\ref{lem:ra_projections} applied to $t^{-1}$ gives
+  $P+e'p'=1$. It follows that $pe'=0$ and every $x$ killed by
+  $p$ equals $e'p'x$. The first map has a continuous left
+  inverse. The last map is open, since through each $x$ there
+  is a continuous section $v\mapsto x+e(v-px)$.
+
+  It remains to exclude $P\ne1$ if $m:Y\to\alpha^*Y$ is an
+  isomorphism. The operator $F=e'mp$ commutes with $H$. Thus
+  $F+X(t)FX(t)^{-1}=c$ is scalar. Evaluate on $ev$. The second
+  term vanishes since $X(t)^{-1}ev=e'v$ and $pe'=0$. This gives
+  $e'mv=cev$. Projecting by $p$ gives $c=0$, since $Y\ne0$.
+  Injectivity of $e'm$ gives a contradiction.
+\end{proof}
+
+\begin{proposition}[The three restriction rules]
+  \label{prop:ra_branches}
+  \lean{BMSZ.Theory.CharacterSpace.Branching, BMSZ.Theory.CharacterSpace.atom, BMSZ.Theory.CharacterSpace.pair, BMSZ.Theory.CharacterSpace.both, BMSZ.Theory.CharacterSpace.first}
+  \lean{BMSZ.Theory.Langlands.BlockData, BMSZ.Theory.Langlands.BlockData.read, BMSZ.Theory.Langlands.BlockData.branch, BMSZ.Theory.Langlands.BlockData.plain, BMSZ.Theory.Langlands.BlockData.Summands, BMSZ.Theory.Langlands.BlockData.double}
+  \lean{BMSZ.Theory.Langlands.BlockData.Selected, BMSZ.Theory.Langlands.BlockData.Selected.lift, BMSZ.Theory.Langlands.BlockData.Selected.disjoint, BMSZ.Theory.Langlands.BlockData.selected}
+  \leanok
+  \uses{prop:ra_piece,lem:ve_project,prop:ve_separate,lem:distribution_coordinates}
+  Take the ordinary blocks and their embeddings of the labels
+  in Proposition~\ref{prop:distribution_wall}. For each full
+  class $x$, the distribution obtained by the appropriate
+  restriction and projection has coefficient
+  \[
+        [\,\exists y\text{ below }x\text{ with }\iota(y)=i\,]
+  \]
+  at every ordinary coordinate $i$. In the direct case one
+  needs an isomorphism at the designated simple label. In the
+  orthogonal cases one needs a single special summand of the
+  actual action as above. Use the conjugation action on labels
+  for the double case. For the oriented case require the
+  summand in the chosen infinitesimal block and the central
+  character data of Proposition~\ref{prop:ve_separate}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the direct case expand the single character. In the double
+  case choose one label $y$ below $x$. By Clifford theory
+  the only possible labels are $y$ and its conjugate.
+  If they coincide, use the first assertion of
+  Proposition~\ref{prop:ra_piece}. Otherwise the ordinary labels
+  are distinct by injectivity of $\iota$. Separation in the
+  irreducible block excludes an isomorphism. Additivity on the
+  strict sequence gives one copy of each character. In the
+  oriented case the conjugate lies outside the selected block by
+  Proposition~\ref{prop:ve_separate}. Use the same sequence and
+  apply $P_B$ of Lemma~\ref{lem:ve_project}. Exactly one label
+  below $x$ has the chosen orientation. The expansions in these
+  three computations also give zero at every other coordinate.
+\end{proof}
+
+\begin{theorem}[JAMS Theorems 2.3 and 2.1 from ordinary induction models]
+  \label{thm:ra_paper}
+  \lean{BMSZ.Theory.Langlands.BlockData.Ordinary, BMSZ.Theory.Langlands.BlockData.Direct, BMSZ.Theory.Langlands.BlockData.Direct.cases, BMSZ.Theory.Langlands.BlockData.Double, BMSZ.Theory.Langlands.BlockData.Double.residual, BMSZ.Theory.Langlands.BlockData.Double.cases}
+  \lean{BMSZ.Theory.Langlands.BlockData.fullDet, BMSZ.Theory.Langlands.BlockData.fullDet_apply, BMSZ.Theory.Langlands.BlockData.HalfFlag, BMSZ.Theory.Langlands.BlockData.HalfFlag.sections, BMSZ.Theory.Langlands.BlockData.HalfFlag.cases}
+  \lean{BMSZ.Theory.Langlands.BlockData.Models, BMSZ.Theory.Langlands.BlockData.Models.cases, BMSZ.Theory.Langlands.BlockData.Family, BMSZ.Theory.Langlands.BlockData.Family.input, BMSZ.Theory.Langlands.BlockData.Models.comparison, BMSZ.Theory.Langlands.BlockData.Models.theorem_2_3}
+  \lean{BMSZ.Theory.Langlands.BlockData.Family.row, BMSZ.Theory.Langlands.BlockData.Family.classification, BMSZ.Theory.Langlands.BlockData.Family.theorem_2_1}
+  \leanok
+  \uses{prop:ra_branches,prop:ss_iso,cor:ps_twist,thm:ve_oriented,thm:par_same,thm:paper_2_1}
+  In the six rows outside type A, take the registered models
+  of normalized induction with the ordinary standard-family
+  tests, source character identifications, connected counts
+  and the simple actions of Proposition~\ref{prop:ra_branches}.
+  Use full normalized sections at the given flags for the
+  orthogonal comparisons. With the good-parity construction,
+  the mixed induction gives the class bijection of Theorem 2.3,
+  with the same map for the cycle calculation. With the outside
+  and pure counts, the central chart and the atlas of smooth
+  actions of Definition~\ref{def:paper_row}, the isomorphism
+  classes satisfying (2.2) have the predicted finite cardinality
+  and every such action admits a continuous positive definite
+  invariant Hermitian form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Proposition~\ref{prop:ra_branches} for all simple full
+  classes. The comparison on induced classes in the direct case
+  is invariance of the trace under the given isomorphism.
+  In the double case the residual determinant is free at the
+  step where the comparison is used. Thus each residual special
+  label equals its conjugate. Apply Proposition~\ref{prop:ra_piece}
+  to the residual action and Proposition~\ref{prop:ss_iso} to
+  the two inductions. Use Corollary~\ref{cor:ps_twist} on the
+  full group. In the oriented case apply
+  Theorem~\ref{thm:ve_oriented} at the same block and the same
+  odd element that were used for the simple classes. This
+  supplies the ambient comparison in all three cases.
+  Theorem~\ref{thm:par_same} gives the claimed bijection with
+  its cycle identity. These data furnish the parabolic input
+  for Definition~\ref{def:paper_row}. The count and the form
+  now follow from Theorem~\ref{thm:paper_2_1}.
+\end{proof}

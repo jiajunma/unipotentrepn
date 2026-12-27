@@ -1,0 +1,137 @@
+\chapter{Regularity and the parabolic comparison on a row}
+\label{chap:family_charts}
+
+We explain how to use the classical input of
+Theorem~\ref{thm:family_parabolic_support} on the actual section
+spaces of Theorem~7.5. The only representation supplied by the
+induction hypothesis is the one attached to the preceding row.
+
+\begin{lemma}[Weak derivatives of scalar coefficients]
+  \label{lem:family_charts_regular}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.along, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.product, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.strong}
+  \leanok
+  Let $\rho$ be an action by continuous linear maps on a complex
+  Fréchet space $E$. Suppose that for every continuous one-parameter
+  subgroup $d$, every $x\in E$ and every $\ell\in E'$ the function
+  $t\mapsto\ell(\rho(d(t))x)$ is twice continuously differentiable.
+  Then each of these functions is smooth. If the group admits local
+  product coordinates with a smooth inverse in matrix coordinates
+  at the identity, then $\rho$ is strongly continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The weak second-derivative test gives a continuous linear
+  derivative $D$ of the action along $d$ at zero. Translation gives
+  \[
+    \frac{d}{dt}\ell(\rho(d(t))x)=\ell(\rho(d(t))Dx).
+  \]
+  Induction on the order gives smoothness. Weak smoothness of a
+  vector-valued curve gives its continuity.
+
+  For a finite product of such curves use induction on the number
+  of factors. If $T_n$ tends pointwise to $T$ and $x_n\to x$,
+  Banach--Steinhaus gives equicontinuity of the $T_n$, hence
+  $T_nx_n\to Tx$. Apply this observation to a sequence in the
+  product chart, taking the last factor on $x$ and the preceding
+  factors as the operators. The inverse chart gives continuity
+  at the identity. Translation gives continuity on every component.
+\end{proof}
+
+\begin{proposition}[The scalar and induced actions]
+  \label{prop:family_charts_induced}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.separated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.regular, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.restrict}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.controlled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.induced}
+  \leanok
+  \uses{lem:family_charts_regular,thm:family_sections}
+  Use the geometric and character data of
+  Theorem~\ref{thm:family_sections}. Assume the weak second-derivative
+  test on the two ambient scalar actions and the two scalar actions
+  of the target group. The restriction to each compact subgroup
+  is strongly continuous, and the four actions have the directional
+  regularity used in Theorem~7.5. For the induced action on the
+  fixed sections, strong continuity follows from these data and
+  continuity of the auxiliary diagonal action in the section model.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compact restriction separates the ambient sections by the
+  decomposition into the inducing subgroup and a maximal compact
+  subgroup. Thus the opposite section space is also Hausdorff.
+  Apply Lemma~\ref{lem:family_charts_regular} to the compact
+  product chart of the ambient group and to the full product chart
+  of the target group. Restrict along the continuous embedding of
+  the target group, which takes each one-parameter subgroup to
+  a one-parameter subgroup.
+
+  The inducing character is trivial on the lifted diagonal.
+  Its value on the deck transformation agrees with the central
+  action of the preceding row. The formula for the modular
+  character on the small parabolic therefore identifies the
+  restriction of the ambient scalar with the normalized target
+  scalar, including the square root of the modular character.
+  This gives the determinant power and the compatibility on the
+  intersection used by the extension map. The map from the completed
+  tensor product of the preceding representation and the scalar
+  section space onto the fixed sections intertwines the action on
+  the second factor with the target action. Lift a vector through
+  this surjection and use strong continuity on that factor.
+\end{proof}
+
+\begin{lemma}[Compact covariance of the differential]
+  \label{lem:family_charts_adjoint}
+  \lean{BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.adjoint_line, BMSZ.Analysis.Positive.ClassicalRoots.Native.Extension.covariance}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.adjoint}
+  \leanok
+  For a strongly continuous representation on a Hausdorff locally
+  convex space, every weak differential on the defining noncompact axes
+  is covariant under the compact subgroup, with the dual action
+  on the coordinate functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate a lifted one-parameter subgroup by a compact element.
+  In the local coordinates given by the ordered product of the
+  lifted axes followed by the reverse product, the conjugated
+  curve has a derivative at zero. Differentiating in the defining
+  matrices gives its coefficients in the real noncompact basis.
+  Weak differentiation on the representation gives the same
+  linear combination of the original derivatives. The trace
+  pairing intertwines conjugation on the basis with pullback by
+  the inverse on coordinates. Scalar factors in the compact cover
+  cancel in the conjugation.
+\end{proof}
+
+\begin{theorem}[From the parabolic chart to the doubled family]
+  \label{thm:family_charts_series}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSections.row, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSeries, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSeries.compact}
+  \lean{BMSZ.Theory.chart_sections, BMSZ.Theory.parabolic_principal, BMSZ.Theory.row_of_parabolic, BMSZ.Theory.GoodTower.Doubled.of_parabolic}
+  \leanok
+  \uses{prop:family_charts_induced,lem:family_charts_adjoint,thm:family_parabolic_support,thm:family_recognition_row,thm:family_completion_actual,prop:gt_summands}
+  Fix the oscillator diagrams and the selected signature. Use
+  the preceding row, the two normalized section models with their
+  differential seminorms, the character data, the weak derivatives
+  and the diagonal actions of
+  Proposition~\ref{prop:family_charts_induced}.
+  Assume the real group comparison of
+  Theorem~\ref{thm:family_parabolic_support}. Retain the compact
+  topology, principal series and lower Howe inputs of
+  Theorem~\ref{thm:family_completion_actual}. These data suffice
+  for the principal series comparison in the doubled family.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding row supplies the actual marked cycle on the
+  descended orbit and the bounds for its graded support.
+  Theorem~\ref{thm:family_parabolic_support} supplies the two
+  bounded rank readings. Proposition~\ref{prop:family_charts_induced}
+  supplies strong continuity on the target. Apply
+  Lemma~\ref{lem:family_charts_adjoint} on the source and target
+  and then Theorem~\ref{thm:family_recognition_row} to obtain the
+  wavefront comparison for the induced sections. This supplies
+  the chart for each direct summand in Lemma~7.9 and for the
+  middle term of its residual sequence. Use
+  Theorem~\ref{thm:family_completion_actual} in these respective
+  branches and then Proposition~\ref{prop:gt_summands}.
+  The support argument precedes the conclusion of Theorem~10.9
+  for the current row.
+\end{proof}

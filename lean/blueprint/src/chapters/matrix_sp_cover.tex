@@ -1,0 +1,111 @@
+\chapter{The metaplectic character on a real Cartan}
+\label{chap:matrix_sp_cover}
+
+Consider a symplectic Cartan $T$ with $t$ complex pairs, $k$
+compact axes and split axes indexed by $A$. We work in the
+chart $\rho$ of Theorem~\ref{thm:matrix_sp_charts}.
+Write $z_j$ for its compact coordinates and $\sigma_a$ for
+the sign of the $a$-th split coordinate. Put
+\[
+  F(z)=\prod_{a\in A}\sigma_a\prod_{j=1}^{k}z_j .
+\]
+The input from covering group theory is the standard realization
+over the maximal compact group by the square root of the
+determinant on $V_{L=i}$, with the canonical lift over the positive
+real vector factor. We calculate this determinant and the
+consequences for character families.
+
+\begin{proposition}[Determinant on the original space]
+  \label{prop:matrix_sp_det}
+  \lean{BMSZ.Counting.CartanSp.Meta.active, BMSZ.Counting.CartanSp.Meta.onPositive, BMSZ.Counting.CartanSp.Meta.active_L, BMSZ.Counting.CartanSp.Meta.active_other, BMSZ.Counting.CartanSp.Meta.active_last, BMSZ.Counting.CartanSp.Meta.active_injective, BMSZ.Counting.CartanSp.Meta.active_dimension, BMSZ.Counting.CartanSp.Meta.coordinates}
+  \lean{BMSZ.Counting.CartanSp.Meta.compact_unit, BMSZ.Counting.CartanSp.Meta.compact_split, BMSZ.Counting.CartanSp.Meta.det_of_coordinates, BMSZ.Counting.CartanSp.Meta.pair_prod, BMSZ.Counting.CartanSp.Meta.active_prod, BMSZ.Counting.CartanSp.Meta.actual_factor}
+  \lean{BMSZ.Counting.CartanSp.Meta.compact_iff, BMSZ.Counting.CartanSp.Meta.signs_compact, BMSZ.Counting.CartanSp.Meta.projected, BMSZ.Counting.CartanSp.Meta.polar, BMSZ.Counting.CartanSp.Meta.radial_real, BMSZ.Counting.CartanSp.Meta.projected_compact, BMSZ.Counting.CartanSp.Meta.compact_determinant}
+  \leanok
+  \uses{thm:matrix_sp_charts}
+  Let $x\in T$. Its polar decomposition takes place inside $T$.
+  For its compact component $x_c$,
+  \[
+     \det(x_c|V_{L=i})=F(\rho x).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Coordinates on $V_{L=i}$ consist of the two reciprocal entries
+  of the first axis in every complex pair and the first entry
+  of every remaining axis. Indeed, the equation $Lv=iv$
+  propagates vanishing to the line paired with the conjugate
+  line. On compact axes the second entry vanishes. This proves
+  injectivity, and the dimension gives bijectivity.
+  For a compact element each complex pair therefore contributes
+  $1$, each split line contributes its sign and each compact
+  line contributes its first coordinate. This proves the
+  determinant formula for compact elements.
+
+  In general write the coordinates as split signs times
+  $\exp v$. Split $v$ into its imaginary and real parts
+  entry by entry. The signs times the first exponential have
+  unit norm in all coordinates, hence are compact. The real
+  part vanishes on compact axes and its exponential has positive
+  split components. It contributes $1$ to $F$.
+\end{proof}
+
+\begin{lemma}[The twofold Cartan and normalizer]
+  \label{lem:matrix_sp_cover}
+  \lean{BMSZ.Counting.CartanSp.Meta.factor, BMSZ.Counting.CartanSp.Meta.cover, BMSZ.Counting.CartanSp.Meta.Torus, BMSZ.Counting.CartanSp.Meta.project, BMSZ.Counting.CartanSp.Meta.phase, BMSZ.Counting.CartanSp.Meta.deck, BMSZ.Counting.CartanSp.Meta.fiber, BMSZ.Counting.CartanSp.Meta.surjective, BMSZ.Counting.CartanSp.Meta.above, BMSZ.Counting.CartanSp.Meta.compact_model, BMSZ.Counting.CartanSp.Meta.aboveEquiv}
+  \lean{BMSZ.Counting.CartanSp.Meta.signsUp, BMSZ.Counting.CartanSp.Meta.up, BMSZ.Counting.CartanSp.Meta.up_add, BMSZ.Counting.CartanSp.Meta.decomposition, BMSZ.Counting.CartanSp.Meta.unit}
+  \lean{BMSZ.Counting.CartanSp.Meta.onBase, BMSZ.Counting.CartanSp.Meta.factor_pull, BMSZ.Counting.CartanSp.Meta.pullUp, BMSZ.Counting.CartanSp.Meta.pullUp_sign, BMSZ.Counting.CartanSp.Meta.pullUp_exp, BMSZ.Counting.CartanSp.Meta.unique_lift, BMSZ.Counting.CartanSp.Meta.compact_rep, BMSZ.Counting.CartanSp.Meta.pullAbove, BMSZ.Counting.CartanSp.Meta.transport}
+  \leanok
+  \uses{prop:matrix_sp_det,thm:matrix_sp_quotient,lem:sp_cover}
+  In the determinant model the covering Cartan has coordinates
+  \[
+    \widetilde T=\{(z,u)\mid u^2=F(z)\}.
+  \]
+  Its elements are products of lifted split signs and
+  \[
+    E(v)=\left(\exp v,\exp\bigl(\tfrac12\sum_j v_j\bigr)\right),
+  \]
+  where $j$ runs over compact axes. For a real Weyl element
+  $w$ the pullback on this model sends
+  $(z,u)$ to $(z\circ w,u)$, using $w$ on all weight lines.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The square-root equation gives two choices over each point.
+  Lift the split signs and logarithm separately, absorbing
+  any extra central sign into the first lift.
+  The monomial representative of $w$ preserves the Hermitian
+  metric, so it transports the compact parts by conjugation.
+  In the compact square-root group this preserves the phase,
+  in particular on the split signs. The factor $F$ is invariant
+  since the split signs and the compact axes are each
+  permuted. Any lift with this action on the split signs must
+  also preserve the phase on $E(v)$ because $E(v)=E(v/2)^2$.
+  This proves uniqueness and the stated formula.
+\end{proof}
+
+\begin{theorem}[Descent of ordinary and genuine families]
+  \label{thm:matrix_sp_cover}
+  \lean{BMSZ.Counting.CartanSp.Meta.Differential, BMSZ.Counting.CartanSp.Meta.differential_iff, BMSZ.Counting.CartanSp.Meta.central, BMSZ.Counting.CartanSp.Meta.extend, BMSZ.Counting.CartanSp.Meta.correction, BMSZ.Counting.CartanSp.Meta.pairing_normalize, BMSZ.Counting.CartanSp.Meta.phase_up, BMSZ.Counting.CartanSp.Meta.descend, BMSZ.Counting.CartanSp.Meta.extend_descend}
+  \lean{BMSZ.Counting.CartanSp.Meta.extend_injective, BMSZ.Counting.CartanSp.Meta.extend_differential, BMSZ.Counting.CartanSp.Meta.extend_translate, BMSZ.Counting.CartanSp.Meta.extend_pull, BMSZ.Counting.CartanSp.Meta.classify, BMSZ.Counting.CartanSp.Meta.Family, BMSZ.Counting.CartanSp.Meta.Family.normalize, BMSZ.Counting.CartanSp.Meta.Family.actual}
+  \leanok
+  \uses{lem:matrix_sp_cover}
+  Write $m=0$ in type $C$ and $m=1$ in type $M$.
+  For a doubled differential $b$ and translation lattice $\xi$,
+  families on $\widetilde T$ of central sign $(-1)^m$ are in
+  bijection with ordinary families on $T$ of doubled differential
+  $b-m\mathbf{1}_{\mathrm{compact}}$ and lattice $\xi$.
+  At every translated weight the lifted character is
+  \[
+      \widetilde\gamma_\nu(z,u)=u^m\gamma_\nu(z).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Dividing by $u^m$ makes the character constant on both
+  elements of each fiber. Its logarithmic differential on
+  $E(v)$ decreases by $m\sum_j v_j/2$. Conversely multiplying
+  by $u^m$ restores the differential and central sign.
+  Translation by an integral character acts through $T$,
+  and real Weyl pullback leaves the phase unchanged. Thus
+  both operations commute with descent throughout the family.
+\end{proof}

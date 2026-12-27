@@ -1,0 +1,166 @@
+\chapter{Real normalizers for the symplectic and quaternionic groups}
+\label{chap:matrix_sp_weyl}
+
+We use the Cartan subgroups of
+Definition~\ref{def:matrix_cartan_algebra} and the coordinates of
+Proposition~\ref{prop:matrix_sp_models}. Let $G$ denote the real
+matrix group. For $M$ this chapter works on the base symplectic
+group. The character on the inverse image of the Cartan in the
+twofold cover has an additional genuine condition.
+
+\section{From the full Lie algebra centralizer to the torus}
+
+\begin{theorem}[Cartan charts on the original space]
+  \label{thm:matrix_sp_charts}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Chart, BMSZ.Counting.RealMatrix.Standard.Position, BMSZ.Counting.RealMatrix.Standard.cartan_iff, BMSZ.Counting.RealMatrix.Standard.special}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Data.diagonal_iff}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Chart.realSympl, BMSZ.Counting.RealMatrix.Standard.Chart.quatSympl, BMSZ.Counting.RealMatrix.Standard.Chart.quatOrth, BMSZ.Counting.RealMatrix.Standard.Chart.real_iff, BMSZ.Counting.RealMatrix.Standard.Chart.realize, BMSZ.Counting.RealMatrix.Standard.Chart.central, BMSZ.Counting.RealMatrix.Standard.Chart.skew, BMSZ.Counting.RealMatrix.Standard.Chart.real, BMSZ.Counting.RealMatrix.Standard.Chart.stable, BMSZ.Counting.RealMatrix.Standard.Chart.family, BMSZ.Counting.RealMatrix.Standard.Chart.centralizer_iff, BMSZ.Counting.RealMatrix.Standard.Chart.pullGroup, BMSZ.Counting.RealMatrix.Standard.Chart.pullPosition, BMSZ.Counting.RealMatrix.Standard.Chart.pull_cartan, BMSZ.Counting.RealMatrix.Standard.Chart.occurs}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.Layout.chart, BMSZ.Counting.RealMatrix.Regular.Element.Layout.value, BMSZ.Counting.RealMatrix.Regular.Element.Layout.diagonal, BMSZ.Counting.RealMatrix.Regular.Element.Layout.commutes, BMSZ.Counting.RealMatrix.Regular.Element.Layout.position}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Position.read, BMSZ.Counting.RealMatrix.Standard.Position.torus, BMSZ.Counting.RealMatrix.Standard.Position.torus_apply, BMSZ.Counting.RealMatrix.Standard.Position.member, BMSZ.Counting.RealMatrix.Standard.Position.pull, BMSZ.Counting.RealMatrix.Standard.Position.isCartan, BMSZ.Counting.RealMatrix.Standard.Position.signature}
+  \leanok
+  \uses{thm:matrix_sp_frame,lem:matrix_infinitesimal,def:matrix_cartan_algebra}
+  Let $V$ be an even-dimensional defining space of one of the
+  types under consideration. Every Cartan subgroup $T$ has an
+  isometric chart in which it is the entire group
+  \[
+    T_0=\{z\mid z_i z_{Pi}=1,\quad z_{\sigma i}=\overline{z_i}
+        \text{ for all }i\}.
+  \]
+  Conversely every chart with the prescribed grading signature
+  occurs on $V$. The chart defines a group isomorphism
+  $\rho:T\longrightarrow T_0$ by reading the eigenvalues on
+  the coordinate lines.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a generic element of the given toral family with the
+  same centralizer. In the basis of Theorem~\ref{thm:matrix_sp_frame}
+  every commuting matrix is diagonal by simplicity. Preserving
+  $B$ and commuting with $J$ give the displayed relations. The
+  nonzero coefficients of $B$ and $J$ cancel on the two sides.
+  Every such matrix has determinant one since its entries occur
+  in reciprocal pairs.
+
+  Conversely, the logarithmic coordinates of
+  Lemma~\ref{lem:matrix_infinitesimal} act by the same diagonal
+  endomorphisms in these models. The Lie algebra equations are
+  $v_{Pi}=-v_i$ and $v_{\sigma i}=\overline{v_i}$. The Cartan
+  involution acts by $v\mapsto-\overline v$, independently of
+  the phases. The family has full rank, so its generic member
+  has simple spectrum and its centralizer is exactly $T_0$.
+  An isometry to the model exists precisely for the indicated
+  grading signature. Pull back the family by this isometry.
+\end{proof}
+
+\begin{proposition}[The invariants of a Cartan subgroup]
+  \label{prop:matrix_sp_unique}
+  \lean{BMSZ.Counting.RealMatrix.Standard.RealMap}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Position.through, BMSZ.Counting.RealMatrix.Standard.Position.moves, BMSZ.Counting.RealMatrix.Standard.Position.through_real, BMSZ.Counting.RealMatrix.Standard.Position.lines, BMSZ.Counting.RealMatrix.Standard.Position.counts, BMSZ.Counting.RealMatrix.Standard.Position.no_split, BMSZ.Counting.RealMatrix.Standard.Position.single_color, BMSZ.Counting.RealMatrix.Standard.Position.compact_signature, BMSZ.Counting.RealMatrix.Standard.Position.unique_shape}
+  \lean{BMSZ.Counting.RealMatrix.Standard.RealMap.bar, BMSZ.Counting.RealMatrix.Standard.RealMap.pair}
+  \leanok
+  \uses{thm:matrix_sp_charts}
+  Real conjugacy determines $t,s,r,a$. This includes the case
+  of distinct charts for the same Cartan.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The diagonal family separates its coordinate lines. A conjugating
+  map permutes them and intertwines $P$ and $\sigma$, by
+  nondegeneracy of the pairing and commutation with $J$.
+  Counting fixed points of $\sigma$ and $P\sigma$ gives $2a$
+  and $2(s+r)$. The dimension determines $t$. For $d=-1$ one
+  has $r=0$. For $d=1$ the two entries of the grading signature
+  determine $s$ and $r$ separately.
+\end{proof}
+
+\section{The lift of a signed permutation}
+
+\begin{proposition}[The precise lifting condition]
+  \label{prop:matrix_sp_lift}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Allowed, BMSZ.Counting.RealMatrix.Standard.Lift, BMSZ.Counting.RealMatrix.Standard.Carries, BMSZ.Counting.RealMatrix.Standard.Carries.transport}
+  \lean{BMSZ.Counting.RealMatrix.Standard.RealMap.bar_scalar, BMSZ.Counting.RealMatrix.Standard.RealMap.pair_scalar, BMSZ.Counting.RealMatrix.Standard.RealMap.compact_scalar, BMSZ.Counting.RealMatrix.Standard.RealMap.signed_phase, BMSZ.Counting.RealMatrix.Standard.RealMap.allowed}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Lift.map, BMSZ.Counting.RealMatrix.Standard.Lift.lines, BMSZ.Counting.RealMatrix.Standard.Lift.hermitian, BMSZ.Counting.RealMatrix.Standard.Lift.iso, BMSZ.Counting.RealMatrix.Standard.Lift.realMap}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Allowed.j_bar, BMSZ.Counting.RealMatrix.Standard.Allowed.j_pair}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Chart.initial, BMSZ.Counting.RealMatrix.Standard.Chart.scalar, BMSZ.Counting.RealMatrix.Standard.Chart.scalar_pair, BMSZ.Counting.RealMatrix.Standard.Chart.real_split, BMSZ.Counting.RealMatrix.Standard.Chart.real_compact, BMSZ.Counting.RealMatrix.Standard.Chart.real_complex, BMSZ.Counting.RealMatrix.Standard.Chart.real_at, BMSZ.Counting.RealMatrix.Standard.Chart.lift, BMSZ.Counting.RealMatrix.Standard.Chart.normalizer}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Position.move, BMSZ.Counting.RealMatrix.Standard.Position.through_move, BMSZ.Counting.RealMatrix.Standard.Position.sends, BMSZ.Counting.RealMatrix.Standard.Position.carries_sends, BMSZ.Counting.RealMatrix.Standard.Position.allowed, BMSZ.Counting.RealMatrix.Standard.Position.orbit, BMSZ.Counting.RealMatrix.Standard.Position.normalizer, BMSZ.Counting.RealMatrix.Standard.Position.conjugate}
+  \leanok
+  \uses{prop:matrix_sp_unique}
+  A permutation $e$ of the weight lines is realized by a real
+  element between two occurrences of the same chart if and only
+  if it commutes with $P,\sigma$ and
+  \[
+    j_i k_i=j_{e i}k_{e i}\qquad(\sigma i=Pi).
+  \]
+  In particular two occurrences are conjugate.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write the monomial transformation as $e_i\mapsto c_i e_{e i}$.
+  The $B$ and $J$ equations are
+  \[
+    c_i c_{Pi} k_{e i}=k_i,\qquad
+    j_i c_{\sigma i}=\overline{c_i} j_{e i}.
+  \]
+  Thus on a compact line $j_i k_i=|c_i|^2j_{e i}k_{e i}$.
+  Both phases have absolute value one, so the phases agree.
+
+  For the converse take $c_i=1$ on the first line of a chosen
+  axis in each block. On the second axis of a complex pair, whose
+  first line is $h=P\sigma i$, set
+  $c_h=\overline{j_{e i}}k_{e h}$. Extend by
+  $c_{Pi}=k_i\overline{c_i}k_{e i}$. These coefficients have
+  absolute value one. They give the required $J$ equation on
+  the first line of each complex pair, on a split line since
+  both $j$ coefficients equal one, and on a compact line by
+  the phase condition. The identities of
+  Lemma~\ref{lem:matrix_sp_data} propagate the equation under
+  $P$ and $\sigma$. The monomial map therefore preserves $J,K,h$
+  and hence is an isometry. It carries the full diagonal group
+  onto itself. Pull it back by the two charts, taking $e=1$
+  for the final assertion.
+\end{proof}
+
+\begin{theorem}[The real normalizer quotient and its action]
+  \label{thm:matrix_sp_quotient}
+  \lean{BMSZ.Counting.RealMatrix.Standard.normalizer, BMSZ.Counting.RealMatrix.Standard.sends_iff}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Chart.compact_phase, BMSZ.Counting.RealMatrix.Standard.Chart.phase_flag, BMSZ.Counting.RealMatrix.Standard.Chart.flags, BMSZ.Counting.RealMatrix.Standard.Chart.allowed_iff, BMSZ.Counting.RealMatrix.Standard.Chart.full_image, BMSZ.Counting.RealMatrix.Standard.Chart.restricted_image, BMSZ.Counting.RealMatrix.Standard.Chart.symplectic_image}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Q.pad, BMSZ.Counting.RealMatrix.Standard.Q.toggle, BMSZ.Counting.RealMatrix.Standard.Q.embed, BMSZ.Counting.RealMatrix.Standard.Q.relabel, BMSZ.Counting.RealMatrix.Standard.Q.c_map, BMSZ.Counting.RealMatrix.Standard.Q.d_map, BMSZ.Counting.RealMatrix.Standard.Q.c_image, BMSZ.Counting.RealMatrix.Standard.Q.d_image}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Position.transport_iff, BMSZ.Counting.RealMatrix.Standard.Position.action, BMSZ.Counting.RealMatrix.Standard.Position.range, BMSZ.Counting.RealMatrix.Standard.Position.kernel, BMSZ.Counting.RealMatrix.Standard.Position.quotient}
+  \lean{BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.sp, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.qsp, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.qso, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.quotient, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.project, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.project_eq, BMSZ.Counting.RealMatrix.Standard.FiniteWeyl.transport}
+  \leanok
+  \uses{prop:matrix_sp_lift}
+  In the coordinates of the finite counting tables the groups
+  $N_G(T)/T$ are
+  \[
+    \begin{array}{c|c}
+      C,M & H_t\times W_a\times S_s\\
+      C^* & H_t\times W_s\times W_r\\
+      D^* & H_t\times S_s .
+    \end{array}
+  \]
+  Let $e$ denote the permutation on all weight lines induced
+  by $g\in N_G(T)$. The action on the actual Cartan satisfies
+  \[
+    gxg^{-1}=y\quad\Longleftrightarrow\quad
+    \rho(x)_i=\rho(y)_{e i}\quad\text{for every }i .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The phase on the compact axis is $\lambda d^u$. Thus for
+  $d=-1$ an inversion of such an axis is impossible. For $d=1$
+  the positive and negative compact blocks are preserved and
+  all their inversions are allowed. Complex pairs contribute
+  $H_t$ and split axes contribute the full signed group. For
+  the two quaternionic tables, invert the second coordinate of
+  every complex pair and remove the empty summands. Conjugation
+  by this signed coordinate change implements the difference
+  convention in Theorem~\ref{thm:quat_stabilizer}.
+
+  The kernel of the action on lines consists precisely of the
+  diagonal matrices of Theorem~\ref{thm:matrix_sp_charts}.
+  Proposition~\ref{prop:matrix_sp_lift} gives surjectivity.
+  Apply the first isomorphism theorem. On a weight vector both
+  sides of $gx=yg$ contain the same nonzero factor $c_i$,
+  giving the stated transport rule.
+\end{proof}

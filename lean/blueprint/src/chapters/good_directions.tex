@@ -1,0 +1,81 @@
+\chapter{Real directions in the enveloping algebra}
+\label{chap:good_directions}
+
+\begin{lemma}[The tangent of a continuous one-parameter subgroup]
+  \label{lem:gr_tangent}
+  \lean{BMSZ.Theory.GoodDirections.tangent, BMSZ.Theory.GoodDirections.exp_derivative, BMSZ.Theory.GoodDirections.exponential}
+  \leanok
+  \uses{lem:open_parameter_direction,lem:cartan_lie_exp}
+  Let $\rho$ be the defining representation of a real
+  classical group or of its standard cover. If
+  $d\colon\mathbb R\to G$ is a continuous one-parameter
+  subgroup then $\rho(d(t))=\exp(tX)$, where
+  \[
+    B(Xu,v)+B(u,Xv)=0,\qquad JX=XJ.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:open_parameter_direction} gives the
+  matrix exponential and hence the derivative $X$ at
+  zero. The difference $\rho(d(t))-\rho(d(-t))$ belongs
+  to the real space cut out by the two equations by
+  Lemma~\ref{lem:cartan_lie_exp}. This space is closed.
+  Differentiation at zero puts $2X$ in it.
+\end{proof}
+
+\begin{proposition}[Every real Lie direction lifts uniquely]
+  \label{prop:gr_axis}
+  \lean{BMSZ.Theory.GoodDirections.involution, BMSZ.Theory.GoodDirections.square, BMSZ.Theory.GoodDirections.unique, BMSZ.Theory.GoodDirections.line, BMSZ.Theory.GoodDirections.line_matrix, BMSZ.Theory.GoodDirections.lift, BMSZ.Theory.GoodDirections.axis, BMSZ.Theory.GoodDirections.direction, BMSZ.Theory.GoodDirections.matrix, BMSZ.Theory.GoodDirections.velocity, BMSZ.Theory.GoodDirections.injective, BMSZ.Theory.GoodDirections.existsUnique_axis}
+  \leanok
+  \uses{lem:gr_tangent,lem:cartan_lie_exp,def:gp_form}
+  Each $X$ satisfying the preceding equations determines
+  a unique one-parameter subgroup with matrix
+  $\exp(tX)$. This construction parametrizes all
+  continuous one-parameter subgroups, including the
+  constant subgroup. Uniqueness of the lift also
+  holds among abstract homomorphisms.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Matrix exponentiation preserves $B$ and commutes with
+  $J$. Lift the resulting subgroup from $\mathbb R$
+  through the finite cover, starting at the identity.
+  The covering kernel is central of order at most two.
+  Elements with equal projection have equal squares.
+  Evaluating at $t/2$ and squaring proves uniqueness at
+  $t$. The derivative of the projected path recovers
+  $X$, and Lemma~\ref{lem:gr_tangent} proves surjectivity.
+\end{proof}
+
+\begin{theorem}[A choice of generators for the weak derivative tests]
+  \label{thm:gr_all}
+  \lean{BMSZ.Theory.GoodDirections.Full, BMSZ.Theory.GoodDirections.Generators, BMSZ.Theory.GoodDirections.Generators.dirs, BMSZ.Theory.GoodDirections.Generators.curve, BMSZ.Theory.GoodDirections.Generators.add, BMSZ.Theory.GoodDirections.Generators.neg, BMSZ.Theory.GoodDirections.Generators.full}
+  \lean{BMSZ.Theory.GoodDirections.continuous, BMSZ.Theory.GoodDirections.eq_axis, BMSZ.Theory.GoodDirections.exponentials, BMSZ.Theory.GoodDirections.Canonical, BMSZ.Theory.GoodDirections.Velocities, BMSZ.Theory.GoodDirections.Canonical.velocities, BMSZ.Theory.GoodDirections.Velocities.painted, BMSZ.Theory.GoodDirections.Velocities.stage}
+  \leanok
+  \uses{prop:gr_axis,lem:family_dual_directions,lem:gp_chart}
+  Choose the generators of the complex enveloping algebra
+  to be the image of the whole real Lie algebra and take
+  the corresponding curves from Proposition~\ref{prop:gr_axis}.
+  The direction hypothesis of Lemma~\ref{lem:family_dual_directions}
+  then holds for every step, with no new hypothesis on
+  the represented space. It also holds for any choice of
+  one-parameter generators realizing every real Lie
+  velocity at zero in the defining matrices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The construction uses an injective generating map from
+  the real Lie algebra. Its curves obey the addition and
+  inversion rules, with the specified matrix velocities.
+  For arbitrary such curves, the derivative at zero
+  gives continuity of the projection there. Translation
+  gives continuity everywhere in the matrix model.
+  The exponential formula identifies the entire projection
+  by its velocity. The squaring argument of
+  Proposition~\ref{prop:gr_axis} gives equality upstairs.
+  Each real form uses the same curves for its ordinary
+  and marked stages. This choice matters because an
+  arbitrary set of algebra generators need not contain
+  all real velocities.
+\end{proof}

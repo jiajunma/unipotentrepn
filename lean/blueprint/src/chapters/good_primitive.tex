@@ -1,0 +1,123 @@
+\chapter{Primitive ideals at the initial stages}
+\label{chap:good_primitive}
+
+\begin{lemma}[Finite groups and constant curves]
+  \label{lem:gm_curves}
+  \lean{BMSZ.Theory.GoodPrimitive.injective, BMSZ.Theory.GoodPrimitive.finite, BMSZ.Theory.GoodPrimitive.square, BMSZ.Theory.GoodPrimitive.curve, BMSZ.Theory.GoodPrimitive.path, BMSZ.Theory.GoodPrimitive.compactFinite, BMSZ.Theory.GoodPrimitive.ann, BMSZ.Theory.GoodPrimitive.generator, BMSZ.Theory.GoodPrimitive.scalar, BMSZ.Theory.GoodPrimitive.derivative, BMSZ.Theory.GoodPrimitive.covariance}
+  \leanok
+  \uses{lem:gp_zero,lem:reflection_tiny}
+  For a defining space of dimension at most one the
+  group is finite and every element squares to one.
+  Every vector is compact finite. On a representation
+  with separating continuous dual all infinitesimal
+  generators act by zero, so every element of the
+  enveloping algebra acts by a scalar. The differential
+  of the native paths satisfies compact covariance.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In dimension one the type is B. A linear operator on
+  a line is its determinant times the identity. The
+  covering projection is injective and the determinant
+  takes values in $\{1,-1\}$. In dimension zero the
+  covering kernel is finite. In the metaplectic case
+  the genuine sign separates this kernel and its
+  square is trivial. The orbit of any vector is
+  therefore finite. Each one-parameter curve is the
+  square of its value at half the parameter, hence
+  constant. Differentiate the matrix coefficients and
+  use separation by continuous functionals. The
+  assertion for the enveloping algebra follows by
+  induction over its algebra generators. The same
+  argument for the native paths gives zero operators
+  on both sides of the covariance identity.
+\end{proof}
+
+\begin{proposition}[The annihilator at rank zero]
+  \label{prop:gm_ideal}
+  \lean{BMSZ.Theory.GoodPrimitive.maximal, BMSZ.Theory.GoodPrimitive.radical, BMSZ.Theory.GoodPrimitive.annihilator, BMSZ.Theory.GoodPrimitive.bk}
+  \leanok
+  \uses{lem:gm_curves,prop:gp_ideal,lem:gp_pfaffian}
+  On any nonzero such module at the specified invariant
+  central character, the algebraic annihilator is the
+  chosen Duflo ideal.
+\end{proposition}
+\begin{proof}
+  \leanok
+  All vectors are compact finite. A two-sided ideal
+  strictly above the kernel contains an element acting
+  by a nonzero scalar. Subtract its difference from
+  that scalar, which belongs to the kernel. Multiplying
+  by the inverse scalar gives the unit. This proves
+  maximality. Every square-zero operator is also a
+  scalar and vanishes. Apply this to the Pfaffian,
+  whose square vanishes at the given invariant
+  character. The full central equations now follow.
+  Uniqueness in the registered Duflo theorem identifies
+  the kernel.
+\end{proof}
+
+\begin{lemma}[A point in the support]
+  \label{lem:gm_support}
+  \lean{BMSZ.Theory.GoodPrimitive.orbitSpan, BMSZ.Theory.GoodPrimitive.filtration, BMSZ.Theory.GoodPrimitive.support, BMSZ.Theory.GoodPrimitive.vogan}
+  \leanok
+  \uses{lem:gm_curves,lem:go_filter,lem:gf_point}
+  A nonzero irreducible representation in the
+  geometric domain admits a good filtration whose
+  graded module has support meeting the zero orbit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The span of the orbit of a nonzero vector is finite
+  dimensional, hence closed, and is invariant. By
+  irreducibility it is the whole representation.
+  The one-step filtration is good by vanishing of
+  the infinitesimal operators. Its graded module is
+  nonzero, and the annihilator of any nonzero
+  homogeneous vector lies in the ideal of the origin
+  by the polynomial evaluation formula.
+\end{proof}
+
+\begin{proposition}[The canonical primitive tests]
+  \label{prop:gm_frame}
+  \lean{BMSZ.Theory.GoodPrimitive.frame, BMSZ.Theory.GoodPrimitive.weak, BMSZ.Theory.GoodPrimitive.primitive}
+  \leanok
+  \uses{lem:gm_curves,prop:gm_ideal,lem:gm_support,lem:family_recognition_kernel,prop:ten_primitive_read}
+  For the native paths and the dual orbit of each
+  small painted stage, the geometric assignment
+  satisfies all three primitive tests.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Its domain gives the separated locally convex
+  structure and compact averages. Apply the comparison
+  of good filtrations with the actual compact cover and
+  the covariance of Lemma~\ref{lem:gm_curves}. Forgetting
+  the signs gives the required rank reading on every
+  good filtration. Proposition~\ref{prop:gm_ideal}
+  identifies the annihilator and Lemma~\ref{lem:gm_support}
+  gives the asserted point of support.
+\end{proof}
+
+\begin{theorem}[No local tests at small stages]
+  \label{thm:gm_rows}
+  \lean{BMSZ.Theory.GoodPrimitive.expanded, BMSZ.Theory.GoodPrimitive.expandedAssumptions, BMSZ.Theory.GoodPrimitive.catalog, BMSZ.Theory.GoodPrimitive.registered, BMSZ.Theory.GoodPrimitive.smoothness, BMSZ.Theory.GoodPrimitive.family, BMSZ.Theory.GoodPrimitive.tests, BMSZ.Theory.GoodPrimitive.covered}
+  \lean{BMSZ.Theory.GoodPrimitive.Data, BMSZ.Theory.GoodPrimitive.Data.rows, BMSZ.Theory.GoodPrimitive.Data.scope, BMSZ.Theory.GoodPrimitive.Data.row, BMSZ.Theory.GoodPrimitive.Data.label, BMSZ.Theory.GoodPrimitive.Data.member, BMSZ.Theory.GoodPrimitive.Data.classification}
+  \leanok
+  \uses{prop:gm_frame,thm:gf_rows}
+  In Theorem~\ref{thm:gf_rows} one may remove all
+  separate registrations of primitive tests in
+  defining dimensions zero and one. Above these
+  dimensions the doubled families remain inputs.
+  The classification still concerns the original
+  representations and the same wall.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Enlarge the scope by orbit tests with proved
+  primitive laws. Proposition~\ref{prop:gm_frame}
+  supplies the tests for the original real forms and
+  Duflo ideals. The larger scope retains every
+  registered doubled family unchanged. Apply
+  Theorem~\ref{thm:gf_rows}.
+\end{proof}

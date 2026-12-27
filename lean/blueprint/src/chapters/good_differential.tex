@@ -1,0 +1,109 @@
+\chapter{Differentiating the full theta lift}
+\label{chap:good_differential}
+
+\begin{lemma}[Continuity of the enveloping action]
+  \label{lem:gd_generator}
+  \lean{BMSZ.Theory.GoodDifferential.translated, BMSZ.Theory.GoodDifferential.smooth, BMSZ.Theory.GoodDifferential.generator, BMSZ.Theory.GoodDifferential.continuous}
+  \leanok
+  \uses{lem:open_closure_differentiation}
+  Let $U$ be a complex Fr\'echet representation of a
+  stage, with a compatible infinitesimal action $w$
+  on the given one-parameter subgroups. Every $w(a)$
+  is a continuous operator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $\gamma$ for a one-parameter subgroup with
+  generator $a$. Testing the derivative at zero
+  against $L\circ\pi(\gamma(r))$ gives
+  \[
+    \frac{d}{dr}L\bigl(\pi(\gamma(r))y\bigr)
+        =L\bigl(\pi(\gamma(r))w(a)y\bigr).
+  \]
+  Repeating this argument with $w(a)y$ proves smoothness
+  of every scalar coefficient. The weak differentiation
+  theorem for Fr\'echet spaces gives a continuous linear
+  derivative at zero. Continuous functionals separate
+  points and identify it with $w(a)$. Induction on
+  algebra generators extends continuity to the full
+  enveloping algebra.
+\end{proof}
+
+\begin{proposition}[The completed tensor]
+  \label{prop:gd_tensor}
+  \lean{BMSZ.Theory.GoodDifferential.operator, BMSZ.Theory.GoodDifferential.onTensor, BMSZ.Theory.GoodDifferential.pure, BMSZ.Theory.GoodDifferential.one, BMSZ.Theory.GoodDifferential.zero, BMSZ.Theory.GoodDifferential.add, BMSZ.Theory.GoodDifferential.mul, BMSZ.Theory.GoodDifferential.scalars, BMSZ.Theory.GoodDifferential.tensor, BMSZ.Theory.GoodDifferential.derivative}
+  \leanok
+  \uses{lem:gd_generator,lem:open_closure_differentiation}
+  If $E$ is a locally convex source, the operators
+  $1\otimes w(a)$ on the completed projective tensor
+  product $E\widehat\otimes U$ define an action of the
+  enveloping algebra compatible with the target group.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Extend each operator by continuity using
+  Lemma~\ref{lem:gd_generator}. Check addition,
+  multiplication and scalar multiplication on pure
+  tensors and use density. The derivative theorem on
+  the second tensor factor extends the weak derivative
+  equation to every vector of the completed product.
+\end{proof}
+
+\begin{proposition}[Descent to the Hausdorff coinvariants]
+  \label{prop:gd_lift}
+  \lean{BMSZ.Theory.GoodDifferential.stable, BMSZ.Theory.GoodDifferential.induced, BMSZ.Theory.GoodDifferential.quotient, BMSZ.Theory.GoodDifferential.product, BMSZ.Theory.GoodDifferential.lift, BMSZ.Theory.GoodDifferential.compatible, BMSZ.Theory.GoodDifferential.on_class, BMSZ.Theory.GoodDifferential.unique}
+  \leanok
+  \uses{prop:gd_tensor,lem:ten_action}
+  For the target oscillator action $w$ and any source
+  representation $\pi$ in the stated locally convex
+  category the full lift has a unique compatible
+  infinitesimal action. It satisfies
+  \[
+     d(a)[x\otimes y]=[x\otimes w(a)y].
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The closure of the source relations is stable under
+  the target action by commutation. Differentiation
+  preserves closed invariant subspaces. The descended
+  operators therefore act on the quotient and obey
+  the algebra identities by surjectivity. Compose a
+  continuous functional on the quotient with the
+  projection and apply Proposition~\ref{prop:gd_tensor}.
+  This proves the derivative equation, and the same
+  projection gives the displayed formula. The continuous
+  dual of the Hausdorff quotient separates points, so
+  uniqueness on generators implies uniqueness on the
+  enveloping algebra.
+\end{proof}
+
+\begin{theorem}[The full row from the oscillator actions]
+  \label{thm:gd_family}
+  \lean{BMSZ.Theory.GoodDifferential.OscillatorAction, BMSZ.Theory.GoodDifferential.OscillatorAction.differential, BMSZ.Theory.GoodDifferential.OscillatorAction.canonical}
+  \lean{BMSZ.Theory.GoodDifferential.theta, BMSZ.Theory.GoodDifferential.frame, BMSZ.Theory.GoodDifferential.Registered, BMSZ.Theory.GoodDifferential.registered_iff, BMSZ.Theory.GoodDifferential.Family, BMSZ.Theory.GoodDifferential.Family.doubled, BMSZ.Theory.GoodDifferential.Family.recover, BMSZ.Theory.GoodDifferential.Family.exists_iff}
+  \lean{BMSZ.Theory.GoodDifferential.Groups, BMSZ.Theory.GoodDifferential.Groups.Families, BMSZ.Theory.GoodDifferential.Groups.rows, BMSZ.Theory.GoodDifferential.Groups.row, BMSZ.Theory.GoodDifferential.Groups.unitary}
+  \leanok
+  \uses{prop:gd_lift,thm:gm_rows}
+  In Theorem~\ref{thm:gm_rows} one can use the
+  infinitesimal actions on the oscillator already
+  present in the central transfer input. No separate
+  differential on each full lift is needed. The two
+  formulations of registration are equivalent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The target oscillator action gives the quotient
+  differential by Proposition~\ref{prop:gd_lift},
+  with the incoming character twist on the source.
+  Keep the original orbit tests and the two
+  oscillator actions, including the source antipode.
+  Conversely any registered row supplies these inputs.
+  Uniqueness identifies the original differential with
+  the constructed one. This leaves the oscillator
+  realization, ambient tests, cycle readings and
+  principal series conditions unchanged. The resulting
+  families enter Theorem~\ref{thm:gm_rows} and give
+  unitarity for every smooth realization passing the
+  original central and geometric tests.
+\end{proof}
