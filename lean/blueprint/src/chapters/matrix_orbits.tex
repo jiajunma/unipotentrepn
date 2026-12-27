@@ -1,0 +1,107 @@
+\chapter{The signed orbits in the orthogonal Cartan formula}
+\label{chap:matrix_orbits}
+
+This chapter computes the good type $D$ factor of Counting
+Proposition 8.2 on page 53, in the coordinates of the counting algorithm.
+We use the matrix tori of Chapter~\ref{chap:branching}. The identification
+of all real Cartan parameters with these tori, component characters and
+orientations is a separate input.
+
+\section{Double cosets with a sign}
+
+\begin{lemma}[Comparison at a representative]
+  \label{lem:cartan_dc}
+  \lean{BMSZ.Counting.Cartans.Line.same, BMSZ.Counting.Cartans.Line.sign_independent, BMSZ.Counting.Cartans.Line.Chart, BMSZ.Counting.Cartans.Line.Chart.point, BMSZ.Counting.Cartans.Line.Chart.eq, BMSZ.Counting.Cartans.Line.Chart.onPoints, BMSZ.Counting.Cartans.Line.Chart.apply_mk, BMSZ.Counting.Cartans.Line.Chart.inj, BMSZ.Counting.Cartans.Line.Chart.equivariant, BMSZ.Counting.Cartans.Line.Chart.sign_eq}
+  \lean{BMSZ.Counting.Cartans.DoubleCosets, BMSZ.Counting.Cartans.DoubleCosets.join, BMSZ.Counting.Cartans.DoubleCosets.bijective, BMSZ.Counting.Cartans.DoubleCosets.matching, BMSZ.Counting.Cartans.DoubleCosets.character}
+  \leanok
+  \uses{lem:cartan_fixed}
+  Let $\eta$ be a character of $K\subset W$. For a homomorphism
+  $f:V\to W$ and $b\in W$, take the subgroup
+  $L=f^{-1}(bKb^{-1})$ and the character
+  $l\mapsto\eta(b^{-1}f(l)b)$. The map
+  $vL\mapsto f(v)bK$ preserves stabilizer signs. A disjoint and
+  exhaustive set of such images gives a matching of signed cosets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The formula for $L$ gives well-definedness and injectivity.
+  If $gx=xk$ and $gy=yl$ with $y=xh$, $h\in K$, then $hl=kh$,
+  hence $\eta(k)=\eta(l)$. This proves the assertion at every fixed
+  coset from the assertion at the representative. Take the disjoint
+  union and apply Lemma~\ref{lem:cartan_fixed}.
+\end{proof}
+
+\begin{proposition}[Orientations at index two]
+  \label{prop:cartan_dc_orient}
+  \lean{BMSZ.Counting.Cartans.Line.conjugate, BMSZ.Counting.Cartans.Line.conjugate_apply, BMSZ.Counting.Cartans.Line.atBase, BMSZ.Counting.Cartans.Line.chart, BMSZ.Counting.Cartans.Line.row, BMSZ.Counting.Cartans.Line.orbit, BMSZ.Counting.Cartans.Line.oneOrbit, BMSZ.Counting.Cartans.Line.axis, BMSZ.Counting.Cartans.Line.twoOrbits, BMSZ.Counting.Cartans.Line.trace_one, BMSZ.Counting.Cartans.Line.trace_two}
+  \lean{BMSZ.Counting.Cartans.Line.conjugate_mem, BMSZ.Counting.Cartans.Line.oriented, BMSZ.Counting.Cartans.Line.orientation, BMSZ.Counting.Cartans.Line.inducedOrbit, BMSZ.Counting.Cartans.Line.oneStabilizer, BMSZ.Counting.Cartans.Line.twoStabilizers}
+  \leanok
+  \uses{lem:cartan_dc}
+  Suppose $J$ is the kernel of a nontrivial quadratic character of
+  $W$. Restrict the action above to $J$. There is one orbit if
+  $K\not\subset J$, and otherwise two. For either orientation one
+  may present the stabilizer by any group identified with $K\cap J$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If $k\in K$ is odd, each odd $w$ has $wk^{-1}\in J$.
+  Otherwise choose an odd $a\in W$. The representatives $1,a$
+  have disjoint images by parity, covering both parities. Normality
+  identifies the intersection at $a$ with $K\cap J$ by conjugation.
+\end{proof}
+
+\section{The matrix quotient and the list of blocks}
+
+\begin{proposition}[The inducing lines on the real matrix quotients]
+  \label{prop:matrix_lines}
+  \lean{BMSZ.Counting.Cartans.EvenReal.MatStab, BMSZ.Counting.Cartans.EvenReal.source, BMSZ.Counting.Cartans.EvenReal.full, BMSZ.Counting.Cartans.EvenReal.real, BMSZ.Counting.Cartans.EvenReal.projection_mk, BMSZ.Counting.Cartans.EvenReal.incl_mk, BMSZ.Counting.Cartans.EvenReal.sign_mk}
+  \lean{BMSZ.Counting.Cartans.EvenReal.nonempty, BMSZ.Counting.Cartans.EvenReal.unpaired, BMSZ.Counting.Cartans.EvenReal.pairedOnly, BMSZ.Counting.Cartans.EvenReal.empty, BMSZ.Counting.Cartans.EvenReal.ordinary_trace, BMSZ.Counting.Cartans.EvenReal.paired_trace, BMSZ.Counting.Cartans.EvenReal.empty_trace}
+  \leanok
+  \uses{prop:cartan_matrix_action,lem:direct_split,prop:cartan_dc_orient}
+  Put $n=2t+s+r+c+d$. On the matrix normalizer preserving the
+  component character, divide by the diagonal centralizer.
+  For a class represented by $x$ with signed permutation $p(x)$,
+  the map at orientation $b$ is $x\mapsto bp(x)b^{-1}$ and the
+  character is the product of the direction signs on the positive
+  imaginary roots. Its signed cosets recover the restriction to
+  $W'_n$ of the induction from
+  \[
+     H_t\times W_s\times W_r\times W_c\times W_d
+       \ \subset\ W_n
+  \]
+  with the paired sign and the two compact permutation signs,
+  on taking both orientations exactly when $0<2t=n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the stabilizer isomorphism of Proposition~\ref{prop:cartan_matrix_action}.
+  Projection of a class in the quotient recovers its row permutation.
+  Lemma~\ref{lem:direct_split} gives its sign. Each unpaired block
+  of positive size contains a single sign change. The paired group
+  is even. In rank zero $W'_0=W_0$ and there is just one coset.
+\end{proof}
+
+\begin{theorem}[The good orthogonal row before testing a simple]
+  \label{thm:matrix_list}
+  \lean{BMSZ.Counting.Cartans.Line.Reindex, BMSZ.Counting.Cartans.Line.Chart.reindex, BMSZ.Counting.Cartans.DoubleCosets.reindex, BMSZ.Counting.Cartans.DoubleCosets.restrict, BMSZ.Counting.Cartans.DoubleCosets.changeGroups}
+  \lean{BMSZ.Counting.Cartans.EvenReal.sizesD, BMSZ.Counting.Cartans.EvenReal.listSource, BMSZ.Counting.Cartans.EvenReal.rank, BMSZ.Counting.Cartans.EvenReal.signature, BMSZ.Counting.Cartans.EvenReal.letters, BMSZ.Counting.Cartans.EvenReal.factors, BMSZ.Counting.Cartans.EvenReal.letters_embed, BMSZ.Counting.Cartans.EvenReal.factors_sign, BMSZ.Counting.Cartans.EvenReal.toList}
+  \lean{BMSZ.Counting.Cartans.EvenReal.toMatrix, BMSZ.Counting.Cartans.EvenReal.listed, BMSZ.Counting.Cartans.EvenReal.commutes, BMSZ.Counting.Cartans.EvenReal.transfer, BMSZ.Counting.Cartans.EvenReal.row_eq, BMSZ.Counting.Cartans.EvenReal.number, BMSZ.Counting.Cartans.EvenReal.Family, BMSZ.Counting.Cartans.EvenReal.family, BMSZ.Counting.Cartans.EvenReal.Family.row, BMSZ.Counting.Cartans.EvenReal.Family.character}
+  \leanok
+  \uses{prop:matrix_lines,prop:cartan_parameters}
+  For the ordered signature
+  $(2t+c+d+2r,2t+c+d+2s)$, the signed sets of the matrix
+  quotients above match exactly the corresponding good row in
+  the type $D$ list. Both sets are empty in the wrong rank.
+  Their character identity holds on every element of the
+  integral factor, before any choice of primitive pairs or branch.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reassociate the coordinate sets and the five factors in the
+  inducing subgroup in the order used to append the symbols
+  $s,r,c,d$. This intertwines the signed permutations and carries
+  the two compact signs to the two column factors. Transport each
+  double coset and its sign, and then restrict in the coordinates
+  of the integral group. Lemma~\ref{lem:cartan_fixed} gives the
+  character identity.
+\end{proof}
