@@ -71,11 +71,68 @@ $Q(T^{j+1}u,v)=R(Bv,N^j Bu)$。因此在 $N$ 处读到的图正好删去一列�
 按原约定，在深度模四为二或三处交换幂型的两项。
 [精确判据](../lean/CombUnipotent/Unitary/TowerDefect.lean) 给出路径何时存在。
 例如行长至少为三、两种符号重数不等的矩形图均无此路径。
-这是一条轨道结论。只有三盒例子在上面另行给出了表示为零的论证。
+到这里为止是轨道计算。三盒例子有上面的独立 Fock 证明。下面说明在一般情形下如何从路径判定商是否为零。
+
+## 从矩阵到光滑商
+
+在固定的 Hermitian 空间上，[共轭分类](../lean/CombUnipotent/Unitary/NilpotentClass.lean)
+给出有相同签名图的两个自伴幂零算子之间的等距同构。
+所以相邻两步可以在中间群用[同一个矩阵](../lean/CombUnipotent/Unitary/MatrixPath.lean)。
+设 $Q,R$ 分别为大端和小端的型，在第一变量线性。取小端签名基下的共轭 $j$，
+在 Hom 模型用大端型 $-iQ$ 和小端型 $R$。令 $F=Aj$，则 $F^*=ijB$，并且
+
+$$
+FF^*=iT,\qquad F^*F=j(-iN)j,\qquad
+\operatorname{tr}_{\mathbb R}(F_z^* F_w)=2\operatorname{Im}_{\mathbb R}(Q\otimes R)(z,w).
+$$
+
+这里虚部取实坐标。Heisenberg 群律中的半迹因此正好给出第 91 页的中心项。
+小群作用经 $h\mapsto jhj$ 传到 Hom 模型。见
+[坐标](../lean/CombUnipotent/Unitary/HomCoordinates.lean)、
+[实迹](../lean/CombUnipotent/Unitary/RealTrace.lean)、
+[等变性](../lean/CombUnipotent/Unitary/HomEquivalence.lean) 和
+[满秩判据](../lean/CombUnipotent/Unitary/MaximalIff.lean)。
+
+把实际张量进去的小群表示记为 $Y$。在同型商记号中输入为 $Y^\vee$。
+按 [Gómez–Zhu, Theorem 1.1](https://arxiv.org/pdf/1302.3744#page=4)，
+全提升在 $iT$ 处的广义 Whittaker 模型对应于 $Y$ 在 $-iN$ 处的模型。
+修订式中 $Y=\pi_{\tau'}^\vee$。下层酉性和两个共轭线性同构将
+$\pi_{\tau'}$ 在 $iN$ 处的非零检验送到所需的检验，由此推出上层非零。
+这里没有假设实群 Whittaker 模型的维数等于关联循环重数。
+
+重数另用 [Zhu, Proposition 4.4 及 Remark 4.9](https://arxiv.org/pdf/1802.01774#page=21)
+的关联特征上界。这里还用到光滑全提升的有限向量构成代数提升的商。以 Jordan 串的生成端标记行，
+写 $\sigma$ 为偶数长度行换号，$\partial$ 为删列。大端紧群轨道 $F$
+至多由小端的 $\sigma\partial F$ 贡献，[紧群矩映射](../lean/CombUnipotent/Unitary/CompactMoment.lean)
+中的转置即给出这个 $\sigma$。取逆表示时又有一个转置，二者抵消。
+下层的重数一因此给出指定单轨道的上界。用无穷小特征转移和轨道闭包界，
+每个不可约成分在顶层都有贡献。加性和非零性遂给出不可约性及准确的循环。
+最后应用极大本原理想判据和第 90 页独立引用的好宇称酉性定理，完成递推。
+
+所有表示论输入列在 [LiftInputs.lean](../lean/CombUnipotent/Unitary/LiftInputs.lean)，
+通过上述假设类统一调用。其中包括从零维出发的初始情形，以及光滑商的有限向量和代数提升的比较。
+[递推](../lean/CombUnipotent/Unitary/Recursion.lean) 得到的顶层循环区分涂色。
+在 Counting 和 Construction 取同一表示包的条件下，Counting (7.11) 给出满射，
+见 [Theorem 12.5](../lean/CombUnipotent/Unitary/Construction.lean)。
+
+## 原式的适用范围
+
+记 $E_i$ 为长 $i+1$ 的行的正负重数对，$s_i(E)$ 为删去 $i$ 列后的签名，
+$\bar p$ 表示交换两个分量。给定上述表示论输入，原式的商非零当且仅当
+
+$$
+\overline{s_{i+2}(E)}\ \le\ E_i+s_{i+2}(E)\qquad(i\ge0)
+$$
+
+逐分量成立。非零商迫使下层非零。由上界和路径唯一性，每层都有唯一顶层轨道且重数为一。
+反过来，若有原式的路径，设小端路径矩阵为 $N$，则普通张量给出的矩阵对为 $T,-N$。
+此时转移所需的正是原式小端在 $iN$ 处的非零检验。
+详见 [必要性](../lean/CombUnipotent/Unitary/PrintedRank.lean)、
+[充分性](../lean/CombUnipotent/Unitary/PrintedTest.lean) 和
+[双射判据](../lean/CombUnipotent/Unitary/PrintedBijection.lean)。
 
 ## 结论的范围
 
 三盒例子影响第 92 页具体递推映射的良定义性。它没有给出 Counting 的计数、
-抽象表示的酉性或其他类型主定理的反例。对所有输入，仍须将实际光滑全提升
-与所计算的轨道联系起来，并证明其不可约性、属于指定包和酉性。
-仅由签名图双射与三盒非零性尚不能得出这些结论。
+抽象表示的酉性或其他类型主定理的反例。上述一般结论是对明确列出的经典结果的归约。
+尤其酉性直接使用第 90 页的独立结果，不能把这条证明当作该结果的新证明。
