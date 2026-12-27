@@ -720,3 +720,6 @@ import CombUnipotent.Unitary.GradedOrbits
 import CombUnipotent.Unitary.GradedMoments
 import CombUnipotent.Unitary.OrbitBound
 import CombUnipotent.CountingProof.BlockSignsInduction
+import CombUnipotent.Theory.SplitCartan
+import CombUnipotent.Theory.SplitMap
+import CombUnipotent.Theory.BadFactor
