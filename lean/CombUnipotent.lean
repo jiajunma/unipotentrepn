@@ -1011,3 +1011,4 @@ import CombUnipotent.Cartans.EvenRefinement
 import CombUnipotent.Cartans.OrdinaryTerms
 import CombUnipotent.Cartans.DoubleEntry
 import CombUnipotent.Cartans.QuaternionicTerms
+import CombUnipotent.Cartans.IntegralList
