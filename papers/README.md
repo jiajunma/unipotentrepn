@@ -1,0 +1,15 @@
+# Paper versions and corrections
+
+| Work | Edition used for all references |
+|---|---|
+| Construction and unitarity | [JAMS, DOI 10.1090/jams/1082](https://doi.org/10.1090/jams/1082), published online 21 September 2026. Page numbers start at 1. |
+| Counting and reduction | [arXiv 2205.05266v4](BMSZ_counting_reduction_v4.pdf) |
+
+Use the [combined corrections](BMSZ_correction.pdf) for the changes to the papers.
+The [combinatorial notes](BMSZ_combinatorial_corrections.md) give examples and links to the Lean proofs.
+The [integral estimates](BMSZ_integral_correction.pdf) can be read separately.
+The [note on Theorem 12.5](BMSZ_unitary_12_5.md) records the conventions and assumptions for the proposed change in the unitary case.
+
+The local filename `BMSZ_construction_unitarity.pdf` is reserved for the journal copy.
+The [archived preprint](BMSZ_construction_unitarity_v6.pdf) has different page and equation numbers.
+Use the journal edition when checking a proposed correction, including the signs in Section 4 and the statements in Section 11.
