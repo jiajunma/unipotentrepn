@@ -1336,3 +1336,14 @@ import CombUnipotent.Cartans.EvenSubgroups
 import CombUnipotent.Cartans.EvenRegroup
 import CombUnipotent.Cartans.EvenTable
 import CombUnipotent.Theory.MainTheorem
+import CombUnipotent.Cartans.EvenOrientation
+import CombUnipotent.Cartans.EvenCutSize
+import CombUnipotent.Cartans.EvenOdd
+import CombUnipotent.Cartans.EvenDirections
+import CombUnipotent.Analysis.IntegralCycleReflectionCurve
+import CombUnipotent.Analysis.IntegralCycleReflectionVacuum
+import CombUnipotent.Analysis.IntegralCycleReflectionOutput
+import CombUnipotent.Fock.CovariantPowers
+import CombUnipotent.Fock.CovariantHeisenberg
+import CombUnipotent.Fock.CovariantCartan
+import CombUnipotent.Fock.CovariantCommon
