@@ -1,0 +1,121 @@
+\chapter{Characters of the real diagonal Cartan}
+\label{chap:real_characters}
+
+This chapter treats the actual diagonal group of
+Chapter~\ref{chap:branching}. It supplies the character calculation
+used in Definition~4.2 for the orthogonal groups. Write $T$ for the
+number of complex pairs, $s,r$ for the numbers of negative and
+positive compact planes, and $A$ for the finite set of split axes.
+The complex pair uses the sum-root convention of [BMSZb, \S8.2].
+We put the second eigenvalue of each axis equal to the inverse
+of the first and denote the first eigenvalue by $z_i$.
+
+\section{Exponential coordinates}
+
+\begin{proposition}[Factorization of a real diagonal matrix]
+  \label{prop:real_torus_factor}
+  \lean{BMSZ.Counting.RealTorus.diagonal, BMSZ.Counting.RealTorus.isometry, BMSZ.Counting.RealTorus.diagonal_ext, BMSZ.Counting.RealTorus.eval_ne, BMSZ.Counting.RealTorus.eval_pair, BMSZ.Counting.RealTorus.eval_compact, BMSZ.Counting.RealTorus.eval_split}
+  \lean{BMSZ.Counting.RealTorus.tangent, BMSZ.Counting.RealTorus.signed_real, BMSZ.Counting.RealTorus.exponential, BMSZ.Counting.RealTorus.exp_add, BMSZ.Counting.RealTorus.signs, BMSZ.Counting.RealTorus.component, BMSZ.Counting.RealTorus.component_form}
+  \lean{BMSZ.Counting.RealTorus.coordinateLog, BMSZ.Counting.RealTorus.lift, BMSZ.Counting.RealTorus.decomposition, BMSZ.Counting.RealTorus.unique_component, BMSZ.Counting.RealTorus.exponential_orbit, BMSZ.Counting.RealTorus.component_mul}
+  \leanok
+  \uses{prop:cartan_conjugation,lem:cartan_real_coordinates}
+  Let $H$ be the real diagonal Cartan. Every $z\in H$ has the form
+  \[
+     z=\sigma(x)\exp(v),\qquad x\in\{\pm1\}^{A},
+  \]
+  where $\sigma(x)$ acts on both weight lines of a split axis by
+  the corresponding sign. On a complex pair $v_2=-\overline{v_1}$,
+  on a compact plane $v_i$ is purely imaginary, and on a split
+  axis $v_i$ is real. The sign vector $x$ is unique and
+  multiplicative in $z$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Commutation with the real structure and preservation of the
+  Gram matrix give $z_2=\overline{z_1}^{-1}$ on a complex pair,
+  $z_i\overline{z_i}=1$ on a compact plane and $z_i\in\mathbb R^\times$
+  on a split axis. Take a complex logarithm on the first member
+  of each pair and on each compact plane. On a split axis take
+  $\log |z_i|$. This produces the factorization. Real exponentials
+  are positive, so the split signs are forced. Multiplying two
+  such factorizations gives the product rule.
+\end{proof}
+
+\begin{lemma}[All periods]
+  \label{lem:real_torus_periods}
+  \lean{BMSZ.Counting.RealTorus.loop, BMSZ.Counting.RealTorus.exp_loop, BMSZ.Counting.RealTorus.kernel, BMSZ.Counting.RealTorus.same_log, BMSZ.Counting.RealTorus.pairing, BMSZ.Counting.RealTorus.circleWeight, BMSZ.Counting.RealTorus.pairing_loop, BMSZ.Counting.RealTorus.Periodic, BMSZ.Counting.RealTorus.periodic_iff, BMSZ.Counting.RealTorus.Periodic.independent}
+  \leanok
+  \uses{prop:real_torus_factor}
+  For integral $w$ put $L_w(v)=\sum_i w_i v_i/2$.
+  The value $\exp L_w(v)$ depends only on $\exp v$ exactly when
+  $w_1+w_2$ is even on every complex pair and $w_i$ is even on
+  every compact plane.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the kernel of the exponential each entry belongs to
+  $2\pi\mathrm{i}\mathbb Z$. Both members of a complex pair
+  have equal winding, compact axes have independent windings,
+  and split entries vanish. Thus $L_w$ evaluates on the kernel
+  as $\pi\mathrm{i}$ times an integral linear combination of
+  the indicated sums and entries. Taking one turn at a time
+  proves necessity. Subtracting two logarithms proves sufficiency.
+\end{proof}
+
+\section{The differential and the translation law}
+
+\begin{theorem}[Characters with prescribed differential]
+  \label{thm:real_torus_characters}
+  \lean{BMSZ.Counting.RealTorus.exp_curve, BMSZ.Counting.RealTorus.one_parameter, BMSZ.Counting.RealTorus.pairing_smul, BMSZ.Counting.RealTorus.Differential, BMSZ.Counting.RealTorus.differential_iff, BMSZ.Counting.RealTorus.Differential.periodic}
+  \lean{BMSZ.Counting.RealTorus.character, BMSZ.Counting.RealTorus.character_exp, BMSZ.Counting.RealTorus.character_signs, BMSZ.Counting.RealTorus.character_diff, BMSZ.Counting.RealTorus.Differential.unique, BMSZ.Counting.RealTorus.characters, BMSZ.Counting.RealTorus.exists_character}
+  \leanok
+  \uses{lem:real_torus_periods,lem:split_components}
+  Impose on a multiplicative character $\chi$ of $H$ the
+  differential condition
+  \[
+    \left.\frac{d}{dt}\right|_{t=0}\chi(\exp(tv))=L_w(v)
+    \quad\text{for every real Cartan direction }v.
+  \]
+  Such characters exist exactly under the period conditions above.
+  When they exist, restriction to $\sigma(\{\pm1\}^A)$ is a
+  bijection onto the characters of the split signs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Set $f(t)=\chi(\exp(tv))$. The identity $f(t+h)=f(t)f(h)$
+  implies $f'(t)=f(t)L_w(v)$. Hence $f(t)\exp(-tL_w(v))$
+  has zero derivative everywhere and equals its value one at
+  zero. At $t=1$ this gives necessity of the periods and determines
+  the character on exponentials. Conversely, for a character
+  $\kappa$ of the split signs set
+  \[
+    \chi(\sigma(x)\exp v)=\kappa(x)\exp L_w(v).
+  \]
+  The two preceding results give independence of the factorization
+  and multiplicativity. Differentiation on each real ray gives
+  the required differential.
+\end{proof}
+
+\begin{corollary}[The entire lattice coset]
+  \label{cor:real_character_family}
+  \lean{BMSZ.Counting.RealTorus.algebraic, BMSZ.Counting.RealTorus.algebraic_add, BMSZ.Counting.RealTorus.algebraic_signs, BMSZ.Counting.RealTorus.algebraic_diff, BMSZ.Counting.RealTorus.Differential.mul, BMSZ.Counting.RealTorus.Differential.translate}
+  \lean{BMSZ.Counting.RealTorus.Gamma, BMSZ.Counting.RealTorus.Gamma.translate_base, BMSZ.Counting.RealTorus.Gamma.base, BMSZ.Counting.RealTorus.Gamma.components, BMSZ.Counting.RealTorus.Gamma.nonempty, BMSZ.Counting.RealTorus.displacement_eq, BMSZ.Counting.RealTorus.Gamma.twist}
+  \leanok
+  \uses{thm:real_torus_characters}
+  Fix an identification $\xi$ and a base weight $\nu_0$.
+  The two conditions in Definition~4.2 on the entire family
+  $\Gamma$ are equivalent to prescribing its character at
+  $\nu_0$ with differential $\xi\nu_0+\delta(\xi)$.
+  If two base characters differ by an integral character $\beta$
+  and their lattice maps are $\xi,\xi'$, the tensor correction at
+  $\nu_0+\lambda$ is $\beta+\xi'\lambda-\xi\lambda$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The integral character corresponding to $a$ is
+  $\prod_i z_i^{a_i}$ and has doubled differential $2a$.
+  Thus $\Gamma_{\nu_0+\lambda}=\Gamma_{\nu_0}\otimes\xi(\lambda)$
+  has the prescribed differential. This extension is forced by
+  the translation law. Comparing the two extensions gives the
+  displayed correction at every weight.
+\end{proof}
