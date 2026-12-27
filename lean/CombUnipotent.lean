@@ -1020,3 +1020,13 @@ import CombUnipotent.Cartans.BasePoint
 import CombUnipotent.Cartans.SignedChange
 import CombUnipotent.Cartans.RecoveredCharts
 import CombUnipotent.Cartans.RepresentativeIff
+import CombUnipotent.Moment.Space
+import CombUnipotent.Moment.Grades
+import CombUnipotent.Moment.Congruence
+import CombUnipotent.Moment.OrthogonalSum
+import CombUnipotent.Moment.Complement
+import CombUnipotent.Moment.Image
+import CombUnipotent.Moment.Projection
+import CombUnipotent.Moment.Fibres
+import CombUnipotent.Moment.Orbit
+import CombUnipotent.Moment.Stabilizers
