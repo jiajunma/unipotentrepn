@@ -33,9 +33,9 @@ structure Family (D : LocalData) (W : Tensors T) (b : GoodTower.Coordinates C L)
   oscillator : W.Realization (b.out p) (b.src p) (place F _ same).Ω
   tests : AmbientTests F
   readings : FixedReadings F
-  scope : ∀ X : Smooth (L.obj p.tail), Result X →
+  scope : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     Registered (L.labels p) (L.labels p.tail) hd F same tests (d.last c (L.labels p) (b.out p)) X D
-  principal : ∀ X : Smooth (L.obj p.tail), Result X →
+  principal : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     PrincipalAt (L.labels p) (L.labels p.tail) hd F X
 
 variable {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}

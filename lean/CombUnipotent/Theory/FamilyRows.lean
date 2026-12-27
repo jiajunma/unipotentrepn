@@ -39,7 +39,7 @@ structure FamilyPlan (D : LocalData) (L : Stages) : Prop where
   seed : ∀ p : Paint [], ∃ X : Smooth (L.obj p), Nonempty (ScalarModel D (L.obj p)) ∧
     ∃ v : Line X, v.Correct
   step : ∀ {ys : DualPart} {y : ℕ} (p : Paint (y :: ys))
-    (X : Smooth (L.obj p.tail)), Result X →
+    (X : Smooth (L.obj p.tail)), Series p.tail X →
     ∃ t : Theta (L.obj p) X y, FamilyRow D (L.labels p) (L.labels p.tail) t
 
 theorem FamilyPlan.register (h : FamilyPlan D L) : RegisteredPlan D L where
@@ -47,7 +47,7 @@ theorem FamilyPlan.register (h : FamilyPlan D L) : RegisteredPlan D L where
   seed := h.seed
   step p X r := by
     obtain ⟨t,k⟩ := h.step p X r
-    exact ⟨t,k.model (h.covers p.tail) (h.cycles p.tail) r⟩
+    exact ⟨t,k.model (h.covers p.tail) (h.cycles p.tail) r.theorem_10_9.1⟩
 
 namespace FamilyPlan
 variable [LocalAssumptions D] (h : FamilyPlan D L) {T : Tower} {C : Charts T}

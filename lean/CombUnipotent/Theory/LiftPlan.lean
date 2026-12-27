@@ -21,8 +21,8 @@ structure Stages where
   obj : ∀ {xs : DualPart}, Paint xs → Stage
   labels : ∀ {xs : DualPart} (p : Paint xs), p.Realizes (obj p)
 
-/-- Local data of the construction. At a nonempty row they concern an
-input already satisfying the induction hypothesis. No nonvanishing,
+/-- Local data of the construction. At a nonempty row they concern a
+source already constructed by the preceding sequence of rows. No nonvanishing,
 cycle formula or irreducibility for the output is required here.
 The selected nonempty row is part of the data so that its oscillator
 is the one used in the subsequent comparison of smooth actions. -/
@@ -30,7 +30,7 @@ structure LiftPlan extends Stages where
   seed : ∀ p : Paint [], ∃ X : Smooth (obj p), Nonempty (Origin (obj p)) ∧
     ∃ L : Line X, L.Correct
   step : ∀ {xs : DualPart} {x : ℕ} (p : Paint (x :: xs))
-    (X : Smooth (obj p.tail)), Result X →
+    (X : Smooth (obj p.tail)), Series p.tail X →
     {T : Theta (obj p) X x // T.RowData (labels p) (labels p.tail)}
 
 namespace LiftPlan
@@ -45,7 +45,7 @@ def build : {ys : DualPart} → (p : Paint ys) → {X : Smooth (M.obj p) // Seri
     ⟨X,.empty (M.labels p) h.1.some h.2.choose h.2.choose_spec⟩
   | _ :: _, p =>
     let a := build p.tail
-    let t := M.step p a.val a.property.theorem_10_9.1
+    let t := M.step p a.val a.property
     ⟨t.val.rep,.next (M.labels p) (M.labels p.tail) t.val t.property a.property⟩
 
 def rep (p : Paint xs) : Smooth (M.obj p) := (M.build p).val
@@ -55,10 +55,10 @@ theorem series (p : Paint xs) : Series p (M.rep p) := (M.build p).property
 theorem result (p : Paint xs) : Result (M.rep p) := (M.series p).theorem_10_9.1
 
 def next (p : Paint (x :: xs)) : Theta (M.obj p) (M.rep p.tail) x :=
-  (M.step p _ (M.result p.tail)).val
+  (M.step p _ (M.series p.tail)).val
 
 theorem row (p : Paint (x :: xs)) : (M.next p).RowData (M.labels p) (M.labels p.tail) :=
-  (M.step p _ (M.result p.tail)).property
+  (M.step p _ (M.series p.tail)).property
 
 theorem recursion (p : Paint (x :: xs)) : M.rep p = (M.next p).rep := by
   unfold rep

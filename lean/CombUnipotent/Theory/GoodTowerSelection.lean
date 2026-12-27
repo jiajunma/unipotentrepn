@@ -16,7 +16,7 @@ variable {D : LocalData} [LocalAssumptions D] {L : Stages}
 
 theorem selected :
     ModelRow D (L.labels p) (L.labels p.tail) (r.plan.next p) :=
-  (r.step p (r.plan.rep p.tail) (r.plan.result p.tail)).choose_spec
+  (r.step p (r.plan.rep p.tail) (r.plan.series p.tail)).choose_spec
 
 theorem registered (hd : 2 ≤ (L.obj p).sig.dim) :
     RegisteredRow D (r.plan.next p) :=

@@ -70,7 +70,7 @@ theorem NativePlan.summands (m : NativePlan D L) : SummandPlan D L where
   seed := m.seed
   small := m.small
   large p hd X r := by
-    obtain ⟨z⟩ := m.large p hd X r
+    obtain ⟨z⟩ := m.large p hd X r.theorem_10_9.1
     exact ⟨z.summand (m.covers p.tail) (m.cycles p.tail)⟩
 
 theorem NativePlan.register (m : NativePlan D L) : RegisteredPlan D L :=

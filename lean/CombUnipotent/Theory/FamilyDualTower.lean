@@ -50,9 +50,10 @@ def Doubled.of_series : Doubled D W b c p hd where
   oscillator := oscillator
   tests := Z.tests
   readings := Z.readings
-  differential := differential
-  scope := scope
-  principal X r := FamilyBounds.principal _ _ _ Z.family a e r
-    (series_sections (L.labels p) (L.labels p.tail) hd Z a e r hexp (hc X r) (hz X r))
+  differential X r := differential X r.theorem_10_9.1
+  scope X r := scope X r.theorem_10_9.1
+  principal X r := FamilyBounds.principal _ _ _ Z.family a e r.theorem_10_9.1
+    (series_sections (L.labels p) (L.labels p.tail) hd Z a e r.theorem_10_9.1 hexp
+      (hc X r.theorem_10_9.1) (hz X r.theorem_10_9.1))
 
 end BMSZ.Theory.GoodTower

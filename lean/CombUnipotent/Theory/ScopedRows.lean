@@ -69,7 +69,7 @@ structure RegisteredPlan (D : LocalData) (L : Stages) : Prop where
   seed : ∀ p : Paint [], ∃ X : Smooth (L.obj p), Nonempty (ScalarModel D (L.obj p)) ∧
     ∃ v : Line X, v.Correct
   step : ∀ {ys : DualPart} {y : ℕ} (p : Paint (y :: ys))
-    (X : Smooth (L.obj p.tail)), Result X →
+    (X : Smooth (L.obj p.tail)), Series p.tail X →
     ∃ t : Theta (L.obj p) X y, ModelRow D (L.labels p) (L.labels p.tail) t
 
 def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan where

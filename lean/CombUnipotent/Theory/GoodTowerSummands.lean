@@ -50,18 +50,18 @@ structure Doubled (D : LocalData) (W : Tensors T) (b : Coordinates C L)
   oscillator : W.Realization (b.out p) (b.src p) (place F _ same).Ω
   tests : AmbientTests F
   readings : FixedReadings F
-  differential : ∀ X : Smooth (L.obj p.tail), Result X →
+  differential : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     Differential (S := L.obj p) (place F _ same) (incoming (L.labels p) (L.labels p.tail) hd F) X
-  scope : ∀ (X : Smooth (L.obj p.tail)) (r : Result X),
+  scope : ∀ (X : Smooth (L.obj p.tail)) (r : Series p.tail X),
     RegisteredRow D (make (L.labels p) (L.labels p.tail) hd F X same (differential X r) tests
       (d.last c (L.labels p) (b.out p)))
-  principal : ∀ X : Smooth (L.obj p.tail), Result X →
+  principal : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     PrincipalAt (L.labels p) (L.labels p.tail) hd F X
 
 variable {b : Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
   {p : Paint (x :: xs)} {hd : 2 ≤ (L.obj p).sig.dim}
 
-def Doubled.summand (m : Doubled D W b c p hd) (X : Smooth (L.obj p.tail)) (r : Result X) :
+def Doubled.summand (m : Doubled D W b c p hd) (X : Smooth (L.obj p.tail)) (r : Series p.tail X) :
     Summand (W.bind C D) (L.labels p) (L.labels p.tail) hd X where
   U := m.U
   R := m.R
@@ -77,7 +77,7 @@ def Doubled.summand (m : Doubled D W b c p hd) (X : Smooth (L.obj p.tail)) (r : 
 /-- The strict margins at the actual exponents discharge the condition of
 the principal-series input, giving a single witness for this family. -/
 theorem Doubled.principal_data (m : Doubled D W b c p hd)
-    (X : Smooth (L.obj p.tail)) (r : Result X) :
+    (X : Smooth (L.obj p.tail)) (r : Series p.tail X) :
     ∃ w : Witness X, m.F.PrincipalData X.π w.pair (L.obj p.tail).cycle :=
   m.principal X r (FamilyBounds.margins _ _ _ m.F (L.predecessor p.tail)).2
 
