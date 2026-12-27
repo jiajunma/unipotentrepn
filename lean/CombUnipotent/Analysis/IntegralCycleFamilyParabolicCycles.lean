@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.IntegralCycleFamilyParabolicSupport
+import CombUnipotent.Analysis.IntegralCycleFamilyParabolicVariety
 
 /-! # The separate support and coefficient inputs in Proposition 9.5 -/
 
@@ -23,7 +23,7 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
 
 /-- The classical support inclusion for normalized parabolic induction,
 Schmid--Vilonen on the open components, and Barbasch on the real cycles.
-No designated support bound occurs on either side. -/
+The support statement is made before choosing either filtration. -/
 structure ParabolicCycles (π : A.G →* (X →L[ℂ] X)) (ρ : U.G →* (Y →L[ℂ] Y)) where
   source : real_source u
   target : real_target u
@@ -31,7 +31,7 @@ structure ParabolicCycles (π : A.G →* (X →L[ℂ] X)) (ρ : U.G →* (Y →L
   M : Layers U.V Y
   left : Layers.Good (A.native.paths (Z.phase k).source.finite) A.native.K.subtype π L
   right : Layers.Good (U.native.paths (Z.phase i).target.finite) U.native.K.subtype ρ M
-  included : parabolic_support (A := A) (U := U) (finrank ℂ u.split.flag) L M
+  included : induction_inclusion u (Z.phase k).source (Z.phase i).target π ρ
   source_sv : ∀ j ∈ (orbitRanks A.space (DualPart.momentDescent xs (q.1+q.2))).points,
     RealClasses.encode source j = multiplicity
       (orbitRanks A.space (DualPart.momentDescent xs (q.1+q.2))) L.Gr j
@@ -52,7 +52,7 @@ def ParabolicCycles.realCycles (h : Setup s xs q) {v : MarkedCycle}
     ⟨w.L,w.left,rank_support (d := (Z.phase k).source) w.left
       (bounded_source _ ha w.left),w.source_sv⟩
     ⟨w.M,w.right,induced_support u h (Z.phase k).source (Z.phase i).target
-      ha w.left w.right w.included,w.target_sv⟩ w.induced
+      ha w.left w.right (support_of_induction u ha w.left w.right w.included),w.target_sv⟩ w.induced
 
 end Weak
 
