@@ -37,7 +37,7 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   [AddCommGroup Y] [Module ℂ Y] [TopologicalSpace Y]
 
 /-- The two Schmid--Vilonen identities for an actual pair of wavefront
-cycles, and the Barbasch--Vogan induction formula on their support.
+cycles, and Barbasch's induction formula on their support.
 Neither marked classes nor values of a weak assignment enter this input. -/
 structure RealCycles (π : A.G →* (X →L[ℂ] X)) (ρ : U.G →* (Y →L[ℂ] Y)) where
   source : real_source u
