@@ -1037,3 +1037,7 @@ import CombUnipotent.Moment.Pair
 import CombUnipotent.Moment.Lemma43
 import CombUnipotent.Moment.Parity
 import CombUnipotent.Moment.Embedding
+import CombUnipotent.Moment.Quotients
+import CombUnipotent.Moment.Attainment
+import CombUnipotent.Moment.Powers
+import CombUnipotent.Moment.Lemma44
