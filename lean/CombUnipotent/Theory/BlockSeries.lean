@@ -1,6 +1,7 @@
 import CombUnipotent.Theory.BlockRelabel
+import CombUnipotent.Theory.DistributionTransport
 
-/-! # Obtain composition series in the ordinary block from finite length -/
+/-! # Obtain composition series in the ordinary block from smooth finite length -/
 
 noncomputable section
 
@@ -20,45 +21,31 @@ variable {D : LocalData} [LocalAssumptions D] {T : Tower} {s : Kind} {z : Signs}
     {G : Type} [Group G] {A : CharacterSpace G} {I : Type} {b : A.Block I}
     {X Y : Action G} {f : G →* T.G s z} {u : Action (T.G s z)} {J : Set I} {a : T.A}
 
-/-- A smooth block can be presented on a tower. Its objects are cut out
-inside the smooth category. Stability is required only for closed kernels
-and quotients, before taking a nilpotent orbit bound. -/
-structure Block.Chart (D : LocalData) (b : A.Block I) (f : G →* T.G s z) where
-  tower : T ∈ D.towers
-  closed : A.ClosedUnderSubobjects
+
+/-- The full infinitesimal block in the given smooth category, before
+the nilpotent support bound. Use actual objects even for the special
+orthogonal subgroup, where there is no choice of an oscillator tower. -/
+structure Block.Chart (D : LocalData) (b : A.Block I) where
+  finite : A.category ∈ D.smoothCategories
   objects : Set (Action G)
   cw : objects ⊆ A.cw
   exact : ∀ {U V W : Action G}, ShortExact U V W → V ∈ objects → U ∈ objects ∧ W ∈ objects
-  present : ∀ X ∈ objects, ∃ a ∈ T.cw s z,
-    Nonempty (Action.Match (pull f (T.rep s z a)) X)
-  label : ∀ a, T.Irr s z a → pull f (T.rep s z a) ∈ objects →
-    ∃ i, Nonempty (Action.Match (pull f (T.rep s z a)) (b.π i))
+  label : ∀ V ∈ objects, V.Simple → ∃ i, Nonempty (Action.Match V (b.π i))
 
 namespace Block.Chart
-variable (c : b.Chart D f)
-
-omit [LocalAssumptions D] in
-theorem occurs {n : T.A →₀ ℕ} (h : T.Factors s z u n) (m : Action.Match (pull f u) X)
-    (hx : X ∈ c.objects) (a : T.A) (ha : a ∈ n.support) :
-    pull f (T.rep s z a) ∈ c.objects := by
-  induction h generalizing X with
-  | zero => simp at ha
-  | @step x v w i hi e _ ih =>
-    obtain ⟨hu,hv⟩ := c.exact ((pullExact f e).across m (.refl _)) hx
-    by_cases he : i = a
-    · exact he ▸ hv
-    apply ih (.refl _) hu
-    simpa [PacketWeight.atom,Finsupp.mem_support_iff,he] using ha
+variable (c : b.Chart D)
 
 theorem filtration (hx : X ∈ c.objects) : ∃ w, A.Filtration b.π X w := by
-  obtain ⟨a,ha,⟨m⟩⟩ := c.present _ hx
-  obtain ⟨n,hn⟩ := Tower.factors_of_series (LocalAssumptions.finiteLength T c.tower s z a ha)
-  have h (i : T.A) (hi : T.Irr s z i) (hn' : i ∈ n.support) :
-      ∃ j ∈ (Set.univ : Set I), Nonempty (Action.Match (pull f (T.rep s z i)) (b.π j)) := by
-    obtain ⟨j,hj⟩ := c.label _ hi (c.occurs hn m hx i hn')
-    exact ⟨j,Set.mem_univ _,hj⟩
-  obtain ⟨w,hw,_⟩ := Block.relabel hn c.closed h m (c.cw hx)
-  exact ⟨w,hw⟩
+  have h := LocalAssumptions.smoothFinite _ c.finite X (c.cw hx)
+  refine GoodCoinvariant.Length.rec (C := A.category)
+    (motive := fun V _ ↦ V ∈ c.objects → ∃ w, A.Filtration b.π V w)
+    ?_ ?_ h hx
+  · exact fun {_} hz hv ↦ ⟨_,.zero (c.cw hv) hz⟩
+  · intro U V W _ _ _ e hs _ ih hx
+    obtain ⟨hu,hw⟩ := c.exact e hx
+    obtain ⟨i,⟨j⟩⟩ := c.label W hw hs
+    obtain ⟨_,h⟩ := ih hu
+    exact ⟨_,.step i h (c.cw hx) (b.member i) (e.across (.refl _) j)⟩
 
 end Block.Chart
 end CharacterSpace

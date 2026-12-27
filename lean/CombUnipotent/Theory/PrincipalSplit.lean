@@ -49,11 +49,7 @@ end Principal
 made on the full principal series, before the parabolic quotient. -/
 structure SplitSeries (D : LocalData) (b : A.Block I) (r : FineExterior.Family A)
     (h : DualOrbit xs (root s)) (a : Bad.PAP (badDiagram h) s) (X : Action G) where
-  T : Tower
-  family : Kind
-  signature : Signs
-  map : G →* T.G family signature
-  chart : b.Chart D map
+  chart : b.Chart D
   full : Action G
   inBlock : full ∈ chart.objects
   picture : FineExterior.Model full r

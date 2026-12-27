@@ -23,11 +23,11 @@ variable {D : LocalData} [LocalAssumptions D] {T : Tower} {s : Kind} {z : Signs}
 variable {r : FineExterior.Family A}
 
 namespace Block.Chart
-variable (c : b.Chart D f) (hx : X ∈ c.objects)
+variable (c : b.Chart D) (hx : X ∈ c.objects)
     (m : FineExterior.Model X r) (h : X.Quotient Y)
 
 /-- No filtration or information about the kernel is required as input. -/
-def compare (c : b.Chart D f) (hx : X ∈ c.objects) (m : FineExterior.Model X r)
+def compare (c : b.Chart D) (hx : X ∈ c.objects) (m : FineExterior.Model X r)
     (h : X.Quotient Y) : Principal r b Y :=
   let U := h.sequence.choose
   let e := h.sequence.choose_spec.some
