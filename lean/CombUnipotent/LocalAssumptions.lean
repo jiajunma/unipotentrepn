@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.Howe
+import CombUnipotent.Theory.CentralDuflo
 import CombUnipotent.Theory.InductionFrame
 import CombUnipotent.Cartans.FamilyPacket
 import CombUnipotent.Theory.RealGroup
@@ -30,6 +31,7 @@ open Theory
 open Analysis.SectionTen.InductionStep (Stage Smooth Theta CharacterLaw)
 
 structure LocalData where
+  enveloping : ∀ (R : Type) [Ring R] [Algebra ℂ R], Prop := fun _ _ _ ↦ False
   unitarySystems : Set UnitaryFock.System := ∅
   unitaryLifts : Set UnitaryLift.Data := ∅
   unitaryPackets : Set UnitaryLift.Data := ∅
@@ -51,6 +53,7 @@ structure LocalData where
 /-- Only external theorems. Recursion (3.16), cycle comparison, packet
 membership and the combinatorial calculations are separate obligations. -/
 class LocalAssumptions (D : LocalData) : Prop where
+  duflo : ∀ (R : Type) [Ring R] [Algebra ℂ R], D.enveloping R → TypeAPacket.Duflo R
   unitaryTensors : ∀ M ∈ D.unitarySystems, M.Completions
   unitaryDuals : ∀ M ∈ D.unitarySystems, M.Separates
   unitaryJacobi : ∀ M ∈ D.unitarySystems, UnitaryFock.Covariant.JacobiModel M
