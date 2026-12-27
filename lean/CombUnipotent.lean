@@ -774,3 +774,7 @@ import CombUnipotent.Cartans.TwoOrbits
 import CombUnipotent.Cartans.StabilizerCharts
 import CombUnipotent.Cartans.MatrixLines
 import CombUnipotent.Cartans.MatrixOrbits
+import CombUnipotent.Cartans.Reindex
+import CombUnipotent.Cartans.MatrixList
+import CombUnipotent.Cartans.MatrixTransfer
+import CombUnipotent.Cartans.MatrixFamily
