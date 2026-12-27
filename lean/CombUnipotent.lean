@@ -1453,3 +1453,8 @@ import CombUnipotent.Fock.OppositionCount
 import CombUnipotent.Fock.OppositionDual
 import CombUnipotent.Fock.OppositionRecursion
 import CombUnipotent.Theory.InductionFamily
+import CombUnipotent.Analysis.IntegralCycleReflectionModel
+import CombUnipotent.Theory.GoodUnitaryFairBlocks
+import CombUnipotent.Theory.GoodUnitaryFairWeights
+import CombUnipotent.Theory.ParabolicConclusion
+import CombUnipotent.Theory.ParabolicTable
