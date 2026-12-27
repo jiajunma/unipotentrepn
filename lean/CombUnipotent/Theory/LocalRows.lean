@@ -3,6 +3,7 @@ import CombUnipotent.Analysis.IntegralFockNative
 import CombUnipotent.Analysis.IntegralCycleOrbitRanks
 import CombUnipotent.Analysis.IntegralCompactPrimitive
 import CombUnipotent.CountingProof.FixedCount
+import CombUnipotent.Orbit.BVFull
 
 /-! # Classical inputs attached to one oscillator row, before the induction -/
 
@@ -21,8 +22,22 @@ namespace OrbitFrame
 variable {S : Stage} (u : OrbitFrame S)
 
 abbrev P := S.native.paths u.finite
-open DualPart Orbit Counting in
-abbrev orbit (_u : OrbitFrame S) := bvCols S.rows (root S.sig.kind)
+open DualPart Orbit Counting
+
+/-- The full dual partition includes bad-parity rows. Taking the column
+lengths of its diagram removes possible terminal zeros after collapse. -/
+abbrev orbit (_u : OrbitFrame S) :=
+  (diagram (bvFull S.rows (root S.sig.kind))
+    (bvFull_sorted _ (List.sortedGE_iff_pairwise.mpr S.sorted) _)).colLens
+
+theorem orbit_column (j : ℕ) :
+    u.orbit.getD j 0 = (bvFull S.rows (root S.sig.kind)).getD j 0 := by
+  rw [orbit,YoungDiagram.colLens_getD,column_diagram]
+
+theorem orbit_good (h : OrbitInput S.rows (root S.sig.kind)) :
+    u.orbit = bvCols S.rows (root S.sig.kind) := by
+  rw [orbit,bvFull_good h,bvDiagram_columns]
+
 abbrev ranks := Cycle.orbitRanks S.space u.orbit
 
 open Orbit.MYD in

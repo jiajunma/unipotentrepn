@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.LocalRows
 import CombUnipotent.Analysis.IntegralCycleFamilyAdjoint
+import CombUnipotent.CountingProof.OrthogonalLists
 
 /-! # The weak cycle on the prescribed open points of a registered stage -/
 
@@ -22,9 +23,20 @@ theorem GoodParameter.targetOrbit (p : Paint xs) :
     cases τ.γ <;> rfl
   | symp | orth => rfl
 
+theorem GoodParameter.paintedInput (p : Paint xs) : OrbitInput xs (root p.kind) := by
+  cases p with
+  | plain τ w h _ =>
+    refine h.of_ordinary ?_
+    change ordinary τ.γ = ordinary (root (ordinary τ.γ))
+    cases τ.γ <;> rfl
+  | symp h _ | orth h _ => exact h
+
 theorem OrbitFrame.paint (u : OrbitFrame S) {p : Paint xs} (s : p.Realizes S) :
     SquareRoot.orbit p = u.orbit := by
-  rw [GoodParameter.targetOrbit,OrbitFrame.orbit,s.rows,s.kind]
+  have h : OrbitInput S.rows (root S.sig.kind) := by
+    rw [s.rows,s.kind]
+    exact GoodParameter.paintedInput p
+  rw [GoodParameter.targetOrbit,u.orbit_good h,s.rows,s.kind]
 
 attribute [local instance] ClassicalGroup.dk_compact ClassicalGroup.dk_count
   ClassicalGroup.dk_right ClassicalGroup.dk_inv ClassicalGroup.dk_finite ClassicalGroup.dk_open

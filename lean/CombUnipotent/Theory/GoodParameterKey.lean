@@ -18,14 +18,6 @@ open Orbit.SYD Orbit.MYD _root_.Quaternionic
 
 variable {xs : DualPart}
 
-theorem paintedInput (p : Paint xs) : OrbitInput xs (root p.kind) := by
-  cases p with
-  | plain τ w h _ =>
-    refine h.of_ordinary ?_
-    change ordinary τ.γ = ordinary (root (ordinary τ.γ))
-    cases τ.γ <;> rfl
-  | symp h _ | orth h _ => exact h
-
 theorem paintedForm (p : Paint xs) : Counting.Form xs p.kind p.sign := by
   cases p with
   | plain τ w h ht =>
