@@ -10,7 +10,7 @@ import CombUnipotent.Theory.PacketProof
 import CombUnipotent.Theory.TypeAProof
 import CombUnipotent.Theory.GeneralLinearUnitaryModels
 import CombUnipotent.Theory.GoodUnitaryFairModels
-import CombUnipotent.Theory.SplitCartan
+import CombUnipotent.Theory.SplitVogan
 import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
@@ -37,7 +37,7 @@ structure LocalData where
   unitarySystems : Set UnitaryFock.System := ∅
   unitaryLifts : Set UnitaryLift.Data := ∅
   unitaryPackets : Set UnitaryLift.Data := ∅
-  splitCartans : ∀ s n, Set (SplitX s n) := fun _ _ ↦ ∅
+  splitModels : ∀ s n, Set (SplitVogan.System s n) := fun _ _ ↦ ∅
   towers : Set Tower := ∅
   cycleStages : Set Stage := ∅
   orbitFrames : ∀ S, Set (OrbitFrame S) := fun _ ↦ ∅
@@ -58,6 +58,17 @@ structure LocalData where
   traceModels : ∀ (M G : Type) [Group M] [Group G], Set (CharacterSpace.Parabolic M G) :=
     fun _ _ _ _ ↦ ∅
 
+/-- Only the actual continuous characters modulo the real Weyl group
+are used to separate split parameters. -/
+noncomputable def LocalData.splitCartans (_ : LocalData) (s : Analysis.Kind) (n : ℕ) :
+    Set (SplitX s n) := {SplitVogan.cartan s n}
+
+theorem LocalAssumptions.splitVogan {D : LocalData} {s n} (M : SplitX s n)
+    (h : M ∈ D.splitCartans s n) : M.Vogan := by
+  change M = SplitVogan.cartan s n at h
+  subst M
+  exact SplitVogan.injective s n
+
 /-- Only external theorems. Recursion (3.16), cycle comparison, packet
 membership and the combinatorial calculations are separate obligations. -/
 class LocalAssumptions (D : LocalData) : Prop where
@@ -71,7 +82,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   unitaryFair : ∀ C ∈ D.unitaryLifts ∪ D.unitaryPackets, Nonempty (GoodUnitary.Fair.Models C)
   unitaryDuality : ∀ C ∈ D.unitaryLifts, C.Duality
   unitaryTheta : ∀ C ∈ D.unitaryLifts, C.Theta
-  splitVogan : ∀ {s n} (M : SplitX s n), M ∈ D.splitCartans s n → M.Vogan
+  splitSeparation : ∀ {s n} (M : SplitVogan.System s n), M ∈ D.splitModels s n → M.Separates
   howeCW : ∀ T ∈ D.towers, T.HoweCW
   howeDuality : ∀ T ∈ D.towers, T.HoweDuality
   howeMultiplicity : ∀ T ∈ D.towers, T.HoweMultiplicity
