@@ -58,7 +58,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   weakDuals : ∀ P ∈ D.packets, P.WeakDuals
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
   standard : ∀ P ∈ D.packets, P.Standard
-  cartanCharts : ∀ P ∈ D.packets, P.CartanCharts
+  cartanSources : ∀ P ∈ D.packets, P.CartanSources
   aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
   aFiltration : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Filtration P
   aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
@@ -114,7 +114,10 @@ theorem geometricCut (h : P ∈ D.packets) : P.GeometricCut := LocalAssumptions.
 
 theorem standard (h : P ∈ D.packets) : P.Standard := LocalAssumptions.standard P h
 
-theorem cartanCharts (h : P ∈ D.packets) : P.CartanCharts := LocalAssumptions.cartanCharts P h
+theorem cartanSources (h : P ∈ D.packets) : P.CartanSources := LocalAssumptions.cartanSources P h
+
+theorem cartanCharts (h : P ∈ D.packets) : P.CartanCharts :=
+  P.charts_of_sources (cartanSources h)
 
 /-- The equation for the number of irreducible classes is derived here. -/
 theorem count_eq (h : P ∈ D.packets) :

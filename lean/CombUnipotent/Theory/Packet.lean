@@ -1,5 +1,4 @@
-import CombUnipotent.Cartans.OrbitMatch
-import CombUnipotent.Continuation.Labeling
+import CombUnipotent.Cartans.SourceLayout
 
 /-! # Classical input statements for one coherent continuation problem -/
 
@@ -134,8 +133,14 @@ def GeometricCut : Prop :=
 /-- Theorem 4.5 restricted to the integral subgroup. -/
 def Standard : Prop := P.table.Standard (realize P.whole)
 
-/-- Identification of the real Cartans and their character data. -/
+/-- Group the real Cartan orbits by inducing data before selecting a simple. -/
+def CartanSources : Prop := P.table.Sources P.coordinates.ambient P.orbit P.i P.z
+
+/-- The resulting comparison with the labelled charts. -/
 def CartanCharts : Prop := P.table.Layout P.res P.code P.orbit P.i P.z
+
+theorem charts_of_sources (hs : P.CartanSources) : P.CartanCharts :=
+  Cartans.OrbitTable.Sources.layout P.orbit P.i P.res (D := P.coordinates) hs
 
 end Packet
 
