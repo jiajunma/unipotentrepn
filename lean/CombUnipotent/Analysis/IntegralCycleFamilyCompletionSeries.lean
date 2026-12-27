@@ -1,5 +1,6 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyCompletionFiltered
 import CombUnipotent.Analysis.IntegralCycleFamilyDualSeries
+import CombUnipotent.Analysis.IntegralCycleFamilyLowerFirst
 
 /-! # The filtered principal series comparison for the actual preceding row -/
 
@@ -32,7 +33,7 @@ variable {A : Stage} {UG RG : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Si
 
 attribute [local instance] StarExact.full_smul rowUniform conjugateUniform rowGroup
 
-/-- The native section, Rallis and Howe inputs for the two cases of
+/-- The native section and Rallis inputs for the two cases of
 Lemma 7.9. The residual sequence only uses the original continuous arrows. -/
 inductive CompactSeries (X : Smooth A) : Prop
   | direct
@@ -51,7 +52,6 @@ inductive CompactSeries (X : Smooth A) : Prop
     (hi : Function.Injective f) (hf : ∀ g u, f (piAct T.family.action g u) = L.τ g (f u))
     (hsurj : Function.Surjective p) (hk : p.ker = f.range)
     (he : ∀ g w, p (L.τ g w) = Z.action g (p w))
-    (hl : ∀ r, FamilyBounds.Lower.Howe Z X.π r)
 
 set_option maxHeartbeats 1400000 in
 /-- In part (d) the compact finite vectors of the closed image suffice.
@@ -76,7 +76,8 @@ theorem CompactSeries.principal
   cases z with
   | direct _ p e he =>
     exact T.family.principal_direct (characters_card s) (fun j ↦ induce (p j)) e he
-  | residual hC Z _ sectionData hi hf hsurj hk he hl =>
+  | residual hC Z _ sectionData hi hf hsurj hk he =>
+    have hl := FamilyBounds.Lower.first Z hsetup hC i ha r.complete
     exact T.family.principal_filtered Z hC (induce sectionData) hi hf hsurj
       (FamilyBounds.Lower.open_projection Z _ hsurj) hk he (T.filtered xs)
       (fun r ↦ FamilyBounds.Lower.smaller Z X.π hC (T.phase i).target r (hl r))

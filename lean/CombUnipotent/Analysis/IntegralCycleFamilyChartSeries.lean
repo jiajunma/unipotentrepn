@@ -51,7 +51,6 @@ inductive ParabolicSeries (X : Smooth A) : Prop
     (hi : Function.Injective f) (hf : ∀ g u, f (piAct T.family.action g u) = L.τ g (f u))
     (hsurj : Function.Surjective p) (hk : p.ker = f.range)
     (he : ∀ g w, p (L.τ g w) = Z.action g (p w))
-    (hl : ∀ r, FamilyBounds.Lower.Howe Z X.π r)
 
 set_option maxHeartbeats 1200000 in
 /-- Deduce the comparison for the compact finite modules from the
@@ -65,8 +64,8 @@ theorem ParabolicSeries.compact
   cases z with
   | direct hs p e he =>
     exact .direct hs (fun j ↦ (p j).row T hsetup ht a ha r) e he
-  | residual hC Z signs h hi hf hsurj hk he hl =>
-    exact .residual hC Z signs (h.row T hsetup ht a ha r) hi hf hsurj hk he hl
+  | residual hC Z signs h hi hf hsurj hk he =>
+    exact .residual hC Z signs (h.row T hsetup ht a ha r) hi hf hsurj hk he
 
 end Family
 end ClassicalGroup
