@@ -1,0 +1,151 @@
+\chapter{Elimination in the second parameter}
+\label{chap:klv_recur}
+
+An upper standard vector can occur only in a sum of two
+standard vectors produced by an ascent. This chapter gives
+a second test that works without a generation hypothesis.
+We follow the two orders of induction of Lusztig and Vogan,
+\emph{Quasisplit Hecke algebras and symmetric spaces},
+\S8.5. We require the indicated recursion on the root data
+of each block.
+
+\begin{lemma}[Equation for the difference]
+  \label{lem:kr_diff}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Matched, BMSZ.Counting.CrossAction.Canonical.act_sub, BMSZ.Counting.CrossAction.Canonical.diff, BMSZ.Counting.CrossAction.Canonical.diff_seed, BMSZ.Counting.CrossAction.Canonical.diff_add, BMSZ.Counting.CrossAction.Canonical.diff_smul, BMSZ.Counting.CrossAction.Canonical.diff_sub, BMSZ.Counting.CrossAction.Canonical.Matched.move, BMSZ.Counting.CrossAction.Canonical.Matched.on_span, BMSZ.Counting.CrossAction.Canonical.Matched.eigen}
+  \leanok
+  \uses{prop:klv_moves,lem:ks_columns}
+  Suppose the standard generators $H_s,K_s$ commute with
+  their respective bars $D,D'$ and match under extension
+  by zero $E$. Put $F=ED-D'E$. Fix an initial set $U$ on which
+  $Fe_a=0$. If $(H_s-c)e_i$ can be generated from $U$, then
+  \[
+                 K_sFe_i=\overline c\,Fe_i .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference is semilinear and $FH_s=K_sF$. Its kernel
+  is closed under the generation rules, since a nonzero
+  Laurent factor remains nonzero after inversion and cancels
+  in every coordinate. Apply $F$ to $(H_s-c)e_i$.
+\end{proof}
+
+\begin{theorem}[Recursion on two labels]
+  \label{thm:kr_recursion}
+  \lean{BMSZ.Counting.CrossAction.Canonical.clear_row, BMSZ.Counting.CrossAction.Canonical.Above, BMSZ.Counting.CrossAction.Canonical.Above.zero, BMSZ.Counting.CrossAction.Canonical.Cleared, BMSZ.Counting.CrossAction.Canonical.Cleared.zero, BMSZ.Counting.CrossAction.Canonical.Recursive, BMSZ.Counting.CrossAction.Canonical.Recursive.preserves, BMSZ.Counting.CrossAction.Canonical.Recursive.moves}
+  \leanok
+  \uses{lem:kr_diff}
+  Give the source labels any nonnegative integer degree $d$.
+  For every $i$ let $U$ consist of the labels of strictly smaller
+  degree. Either generate $e_i$ from $U$ or process all target
+  labels $j$ by the following rules.
+  \begin{enumerate}
+  \item Accept $j$ if its length is at least the length of $m(i)$
+    and any preimage of $j$ has length at least that of $i$.
+  \item Use a generator and scalar satisfying
+    Lemma~\ref{lem:kr_diff}. Require
+    $K_s(j,j)\ne\overline c$ and that each $l\ne j$ with
+    $K_s(l,j)\ne0$ has already been processed.
+  \end{enumerate}
+  If these tests succeed then $ED=D'E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on $d(i)$. The assertion follows on generated vectors
+  from Lemma~\ref{lem:kr_diff}. For the other case put $x=Fe_i$.
+  The first rule gives $x_j=0$ by triangularity, including when
+  $j$ has no preimage. At $m(i)$ the two diagonal ones cancel.
+  In the second rule the equation in coordinate $j$ reduces to
+  $(K_s(j,j)-\overline c)x_j=0$. This forces $x_j=0$ over the
+  Laurent ring. Induction over the finite derivation of each
+  entry proves $x=0$.
+\end{proof}
+
+\begin{definition}[Ordinary local table]
+  \label{def:kr_local}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Simple, BMSZ.Counting.CrossAction.Canonical.Simple.v, BMSZ.Counting.CrossAction.Canonical.Simple.w, BMSZ.Counting.CrossAction.Canonical.Simple.eigenvalue, BMSZ.Counting.CrossAction.Canonical.Simple.vw, BMSZ.Counting.CrossAction.Canonical.Simple.invert_v, BMSZ.Counting.CrossAction.Canonical.Simple.invert_w, BMSZ.Counting.CrossAction.Canonical.Simple.invert_eigenvalue, BMSZ.Counting.CrossAction.Canonical.Simple.column, BMSZ.Counting.CrossAction.Canonical.Simple.map, BMSZ.Counting.CrossAction.Canonical.Simple.mapped, BMSZ.Counting.CrossAction.Canonical.Simple.matrix}
+  \leanok
+  \uses{lem:ks_columns}
+  Write $w=v^{-1}$ and $a=v+w$. Use $e_i=v^{-\ell(i)}L_i$
+  and $H_s=v^{-1}(T_s+1)$, with $u=v^2$ in the ordinary
+  table of Lusztig and Vogan, \S7.5. The columns become
+  \[
+  \begin{array}{ll}
+   \text{type at }i & H_s e_i\\ \hline
+   \text{complex ascent}  & w e_i+e_x\\
+   \text{complex descent} & v e_i+e_x\\
+   \text{imaginary noncompact I}  & w(e_i+e_x)+e_y\\
+   \text{real I}        & (v-w)e_i+(1-w^2)(e_x+e_y)\\
+   \text{imaginary noncompact II} & 2w e_i+e_x+e_y\\
+   \text{real II}       & v e_i-w e_x+(1-w^2)e_y\\
+   \text{imaginary compact} & a e_i\\
+   \text{real nonparity} & 0 .
+  \end{array}
+  \]
+  In the two cases with both a distinct cross action and
+  a single Cayley neighbor, $x$ is the cross action. A pair
+  of Cayley neighbors can be written in either order. The
+  table does not assert that these are the correct operators
+  for an arbitrary cover.
+\end{definition}
+
+\begin{lemma}[Ordinary ascents and descents]
+  \label{lem:kr_step}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Simple.move_column, BMSZ.Counting.CrossAction.Canonical.Simple.complex_descent, BMSZ.Counting.CrossAction.Canonical.Simple.realI_descent, BMSZ.Counting.CrossAction.Canonical.Simple.realII_sum, BMSZ.Counting.CrossAction.Canonical.Simple.realII_descent, BMSZ.Counting.CrossAction.Canonical.Simple.compact_descent, BMSZ.Counting.CrossAction.Canonical.Simple.nonparity_ascent}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Simple.w_ne_zero, BMSZ.Counting.CrossAction.Canonical.Simple.w_ne_value, BMSZ.Counting.CrossAction.Canonical.Simple.twice_ne_zero, BMSZ.Counting.CrossAction.Canonical.Simple.twice_ne_value, BMSZ.Counting.CrossAction.Canonical.Simple.value_ne_zero, BMSZ.Counting.CrossAction.Canonical.Simple.Ascent, BMSZ.Counting.CrossAction.Canonical.Simple.Ascent.pivot, BMSZ.Counting.CrossAction.Canonical.Simple.compact_pivot, BMSZ.Counting.CrossAction.Canonical.Simple.nonparity_pivot}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Simple.Near, BMSZ.Counting.CrossAction.Canonical.Simple.support, BMSZ.Counting.CrossAction.Canonical.Simple.Reciprocal, BMSZ.Counting.CrossAction.Canonical.Simple.Reciprocal.flip, BMSZ.Counting.CrossAction.Canonical.Simple.row, BMSZ.Counting.CrossAction.Canonical.Simple.ScalarAt, BMSZ.Counting.CrossAction.Canonical.Simple.Pivot, BMSZ.Counting.CrossAction.Canonical.Simple.Pivot.ne, BMSZ.Counting.CrossAction.Canonical.Simple.ScalarAt.relation, BMSZ.Counting.CrossAction.Canonical.Simple.step}
+  \leanok
+  \uses{def:kr_local,thm:kr_recursion}
+  Suppose the cross actions and the Cayley transforms on each
+  rank-one piece have their reciprocal values. A complex descent
+  or a real descent of type I gives generation when all its lower
+  neighbors are in $U$. For a real descent of type II it suffices
+  to have the inverse Cayley neighbor in $U$ to obtain the scalar
+  $a$ in Lemma~\ref{lem:kr_diff}. Compact and nonparity give
+  the scalars $a$ and $0$, respectively.
+  Against either scalar an ordinary proper ascent at the target
+  gives a pivot. Compact against zero and nonparity against $a$
+  give pivots as well.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract the lower terms of the complex or imaginary type I
+  ascent to obtain the leading vector. For real type II let $x$
+  be the other upper label and $y$ the lower one. Then
+  \[
+        (H_s-a)e_i=(1-w^2)e_y-w(e_i+e_x),\qquad
+        e_i+e_x=H_s e_y-2w e_y .
+  \]
+  Both terms on the right of the first equality have thus been
+  generated. The three proper ascent diagonals are $w,w,2w$.
+  Each differs from both $0$ and $a$, as seen in degrees $1$
+  and $-1$. The scalar cases follow by substitution.
+  An off-diagonal term entering a row belongs to one of the
+  indicated neighbors by applying reciprocity in reverse.
+  Hence only those neighbors need be checked in the second
+  rule of Theorem~\ref{thm:kr_recursion}.
+\end{proof}
+
+\begin{corollary}[Ordinary comparison from root data]
+  \label{cor:kr_product}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Simple.first, BMSZ.Counting.CrossAction.Canonical.Simple.second, BMSZ.Counting.CrossAction.Canonical.Simple.product, BMSZ.Counting.CrossAction.Canonical.Simple.place_first, BMSZ.Counting.CrossAction.Canonical.Simple.place_second, BMSZ.Counting.CrossAction.Canonical.Simple.matrix_product, BMSZ.Counting.CrossAction.Canonical.Simple.matched, BMSZ.Counting.CrossAction.Canonical.Simple.test}
+  \leanok
+  \uses{lem:kr_step,prop:ks_factors}
+  Suppose the two factor tables and the target table have
+  self-dual operators of the form in Definition~\ref{def:kr_local}.
+  Under the matching, each simple root in one factor has the
+  same type and transforms in the target, keeping the second
+  factor fixed. Assume the two-label recursion succeeds, with
+  the individual character and specialization hypotheses of
+  Proposition~\ref{prop:ks_factors}. Then the standard comparison,
+  the basal comparison and the wall injection follow.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Each of the eight formulas commutes with relabeling by an
+  injection and extension by zero. In the product, keeping one
+  parameter fixed just tensors the column with that standard
+  vector. These two identities give the standard generator test.
+  Theorem~\ref{thm:kr_recursion} supplies the comparison of bars.
+  Finish as in Theorem~\ref{thm:klv_transfer}.
+\end{proof}

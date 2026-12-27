@@ -1,0 +1,85 @@
+\chapter{Which simple reflections contribute a minus sign?}
+\label{chap:matrix_simple_sign}
+
+\begin{lemma}[A terminal sign change]
+  \label{lem:matrix_terminal}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.slot_injective, BMSZ.Counting.CartanB.Langlands.Chamber.slot_iff, BMSZ.Counting.CartanB.Langlands.Chamber.flip_before, BMSZ.Counting.CartanB.Langlands.Chamber.flip_unit_char, BMSZ.Counting.CartanB.Langlands.Chamber.flip_long, BMSZ.Counting.CartanB.Langlands.Chamber.flip_axis, BMSZ.Counting.CartanB.Langlands.Chamber.endAxis, BMSZ.Counting.CartanB.Langlands.Chamber.flip_early, BMSZ.Counting.CartanB.Langlands.Chamber.flip_pair, BMSZ.Counting.CartanB.Langlands.Chamber.flip_orientation, BMSZ.Counting.CartanB.Langlands.Chamber.axis_comparison}
+  \leanok
+  \uses{lem:matrix_directions_count,lem:odd_root_lists}
+  Suppose the ambient system has axial roots. A sign change on
+  the final source letter contributes $-1$ if its image lies
+  on a compact axis and $+1$ otherwise. Equivalently, the
+  contribution is $-1$ precisely for an imaginary root.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ordering of the compact planes is unchanged. The final
+  letter can never determine the direction of a sum root on
+  a complex pair. Hence the only possible change comes from
+  an axial root. Doubling the root does not affect its
+  direction.
+\end{proof}
+
+\begin{theorem}[A simple root of the full chamber]
+  \label{thm:matrix_simple_sign}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.adjacent, BMSZ.Counting.CartanB.Langlands.Chamber.lastPair, BMSZ.Counting.CartanB.Langlands.Chamber.simpleSwap, BMSZ.Counting.CartanB.Langlands.Chamber.simple_perm, BMSZ.Counting.CartanB.Langlands.Chamber.simple_preimage, BMSZ.Counting.CartanB.Langlands.Chamber.Opposite, BMSZ.Counting.CartanB.Langlands.Chamber.adjacent_ne, BMSZ.Counting.CartanB.Langlands.Chamber.swap_order, BMSZ.Counting.CartanB.Langlands.Chamber.compare_order, BMSZ.Counting.CartanB.Langlands.Chamber.new_sign}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.opposite_symm, BMSZ.Counting.CartanB.Langlands.Chamber.early_unchanged, BMSZ.Counting.CartanB.Langlands.Chamber.sum_unchanged, BMSZ.Counting.CartanB.Langlands.Chamber.rootCoefficient, BMSZ.Counting.CartanB.Langlands.Chamber.coefficient_sq, BMSZ.Counting.CartanB.Langlands.Chamber.sum_changed, BMSZ.Counting.CartanB.Langlands.Chamber.exchanges, BMSZ.Counting.CartanB.Langlands.Chamber.exchange_iff, BMSZ.Counting.CartanB.Langlands.Chamber.exchange_unique, BMSZ.Counting.CartanB.Langlands.Chamber.pair_change, BMSZ.Counting.CartanB.Langlands.Chamber.adjacent_pair_product}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.slot_order, BMSZ.Counting.CartanB.Langlands.Chamber.compact_both, BMSZ.Counting.CartanB.Langlands.Chamber.compact_other, BMSZ.Counting.CartanB.Langlands.Chamber.adjacent_long, BMSZ.Counting.CartanB.Langlands.Chamber.no_compact_pair, BMSZ.Counting.CartanB.Langlands.Chamber.axialProduct, BMSZ.Counting.CartanB.Langlands.Chamber.adjacent_axis, BMSZ.Counting.CartanB.Langlands.Chamber.root_comparison}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.ChamberModel.AxesOf, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.chart_change, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.comparison, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.compare_axis, BMSZ.Counting.Cartans.OrbitTable.ChamberModel.compare_pair}
+  \leanok
+  \uses{lem:matrix_terminal,lem:matrix_chamber_compact,lem:odd_root_lists,thm:matrix_chamber_lifts}
+  Take $\alpha=e_a+\delta e_b$ in the source chamber, with
+  $a,b$ consecutive in that order. Take $\delta=-1$ or,
+  in the absence of axial roots, take $\delta=1$ on the
+  final two letters. Then
+  \[
+      (-1)^{N(s_\alpha,x)}=
+      \begin{cases}
+       -1&\text{if the image of $\alpha$ is imaginary},\\
+        1&\text{otherwise}.
+      \end{cases}
+  \]
+  The statement concerns a reflection simple in the full
+  chamber. In the notation of Theorem~\ref{thm:matrix_chamber_lifts}
+  its signed action on the right must be the stated reflection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $i=q\cdot a$, $j=q\cdot b$ for the unsigned target
+  letters, and $z=\delta\epsilon_a(q)\epsilon_b(q)$. The
+  transported root is proportional to $e_i+ze_j$.
+  Interchanging adjacent letters reverses only their mutual
+  order. For the terminal sum the two sign changes cannot
+  affect a root whose earlier letter is outside the pair.
+  The sign from the compact ordering is negative exactly
+  when both target letters are compact. The complex pair
+  product changes by $-z$ if $i,j$ form a complex pair and
+  is unchanged otherwise. The two cases are disjoint and
+  the imaginary-root test gives precisely the stated sign.
+\end{proof}
+
+\begin{proposition}[Terminal sum with axial roots still present]
+  \label{prop:matrix_root_axis_extra}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.swap_axis, BMSZ.Counting.CartanB.Langlands.Chamber.extraAxis, BMSZ.Counting.CartanB.Langlands.Chamber.double_axis, BMSZ.Counting.CartanB.Langlands.Chamber.double_comparison}
+  \leanok
+  \uses{thm:matrix_simple_sign,lem:matrix_terminal}
+  Let $a,b$ be the last two letters of the full source order.
+  When the ambient system has axial roots, the sign for
+  $e_a+e_b$ is the answer in the preceding theorem multiplied
+  by $(-1)^c$, where $c$ is the number of compact axes
+  among the two images.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Factor the reflection into a transposition and the two
+  sign changes. A transposition preserves the product of
+  axial directions. Each sign change contributes $-1$
+  exactly when its target is compact. All remaining factors
+  are the same as in the calculation without axial roots.
+\end{proof}
+
+In particular, a terminal sum for an integral $D$ factor
+inside an ambient $C$ system need not be simple in the
+ambient system. For an arbitrary source order the direction
+count of Lemma~\ref{lem:matrix_directions_count} always
+applies.

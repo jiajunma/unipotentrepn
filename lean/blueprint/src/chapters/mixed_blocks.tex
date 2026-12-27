@@ -1,0 +1,258 @@
+\chapter{The two matrix blocks of the real parabolic}
+\label{chap:mixed_blocks}
+
+Let $V$ have the form $B$, the antilinear operator $J$ and the
+Cartan operator $L$ of Chapter~\ref{chap:forms}. Fix an isotropic
+$J$-stable subspace $P$ with $\dim_{\mathbb C}P=n_b$. Write
+\[
+  P'=LP,\qquad W=(P+P')^\perp,\qquad
+  Q_0=\operatorname{Stab}_{G(V)}(P).
+\]
+Here $G(V)$ is the group of complex linear $B$-isometries commuting
+with $J$. We write $Q$ for the preimage of $Q_0$ in the group
+of the catalog, as in Lemma~\ref{lem:mf_subgroup}. We compute the
+matrix maps used for both the linear group and its double cover.
+
+\section{The intrinsic blocks}
+
+\begin{lemma}[Restriction and passage to the quotient]
+  \label{lem:mb_restrict}
+  \lean{BMSZ.Theory.MixedParameter.Flag.stable, BMSZ.Theory.MixedParameter.Flag.perp, BMSZ.Theory.MixedParameter.Flag.restriction, BMSZ.Theory.MixedParameter.Flag.restriction_apply}
+  \lean{BMSZ.Theory.MixedParameter.Flag.coreMap, BMSZ.Theory.MixedParameter.Flag.core_map, BMSZ.Theory.MixedParameter.Flag.mod_flag, BMSZ.Theory.MixedParameter.Flag.core_unique}
+  \leanok
+  \uses{lem:mf_subgroup,prop:witt_coordinates,lem:three_blocks}
+  For $g\in Q_0$, the restriction $a(g)$ to $P$ is invertible
+  and commutes with $J_P$. The map on $P^\perp/P$, transported to
+  $W$ by the natural isomorphism, is the unique linear operator
+  $m(g)$ satisfying
+  \[
+     gx-m(g)x\in P\qquad (x\in W).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both $g$ and $g^{-1}$ preserve $P$. The form identity shows
+  that $g$ preserves $P^\perp$. Conjugate the induced quotient
+  operator by $W\to P^\perp/P$. The difference in the displayed
+  formula has zero class. Uniqueness follows from $P\cap W=0$.
+\end{proof}
+
+\begin{lemma}[The middle group and its determinant]
+  \label{lem:mb_middle}
+  \lean{BMSZ.Theory.MixedParameter.Flag.core_one, BMSZ.Theory.MixedParameter.Flag.core_mul, BMSZ.Theory.MixedParameter.Flag.core_real, BMSZ.Theory.MixedParameter.Flag.core_form, BMSZ.Theory.MixedParameter.Flag.coreAction, BMSZ.Theory.MixedParameter.Flag.core_det}
+  \leanok
+  \uses{lem:mb_restrict,lem:cartan_opposite,lem:ps_det}
+  The assignment $g\mapsto m(g)$ is a homomorphism into $G(W)$.
+  Its complex determinant equals that of $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the uniqueness assertion of Lemma~\ref{lem:mb_restrict}
+  to the identity and then to a product, using $gP=P$.
+  It gives $m(g^{-1})=m(g)^{-1}$. Since $J$ preserves $P$ and $W$,
+  the same argument applied to $Jx$ gives commutation with $J_W$.
+  Replacing $gx,gy$ by $m(g)x,m(g)y$ does not change their pairing,
+  because the differences belong to $P$ and all vectors belong to
+  $P^\perp$. Finally the outer determinants on the flag
+  $P\subset P^\perp\subset V$ cancel by duality. Conjugation
+  preserves the determinant of the middle operator.
+\end{proof}
+
+\begin{proposition}[Surjectivity of the two blocks]
+  \label{prop:mb_blocks}
+  \lean{BMSZ.Theory.MixedParameter.Flag.surjective_J, BMSZ.Theory.MixedParameter.Flag.pair_J, BMSZ.Theory.MixedParameter.Flag.partner_real, BMSZ.Theory.MixedParameter.Flag.diagonal, BMSZ.Theory.MixedParameter.Flag.blocks, BMSZ.Theory.MixedParameter.Flag.onto}
+  \leanok
+  \uses{lem:mb_restrict,lem:mb_middle,prop:witt_coordinates}
+  There is a surjective homomorphism
+  \[
+    Q_0\longrightarrow Z_{\mathrm{GL}_{\mathbb C}(P)}(J_P)
+       \times G(W),\qquad g\longmapsto (a(g),m(g)).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  For a prescribed pair $a,m$, use the perfect pairing of $P$ and
+  $P'$ to define $a'$ by $B(ax,a'y)=B(x,y)$. It commutes with
+  $J_{P'}$. Indeed, pair $J_{P'}a'y$ and $a'J_{P'}y$ with
+  $aJ_Px$. Both pairings equal $\overline{B(x,y)}$, and the
+  vectors $aJ_Px$ exhaust $P$ because $J_P^2=\pm 1$.
+  The direct sum of $a,m,a'$ in the Witt coordinates preserves
+  the form and commutes with $J$. Its two blocks are the prescribed
+  operators.
+\end{proof}
+
+\section{The linear factor}
+
+\begin{lemma}[Matrices commuting with a given real structure]
+  \label{lem:mb_scalar}
+  \lean{BMSZ.Theory.MixedParameter.Scalar, BMSZ.Theory.MixedParameter.Scalar.space, BMSZ.Theory.MixedParameter.Scalar.square, BMSZ.Theory.MixedParameter.Scalar.matrix, BMSZ.Theory.MixedParameter.Scalar.apply, BMSZ.Theory.MixedParameter.Scalar.one, BMSZ.Theory.MixedParameter.Scalar.mul, BMSZ.Theory.MixedParameter.Scalar.intertwines}
+  \lean{BMSZ.Theory.MixedParameter.Scalar.entry, BMSZ.Theory.MixedParameter.Scalar.entry_apply, BMSZ.Theory.MixedParameter.Scalar.entry_matrix, BMSZ.Theory.MixedParameter.Scalar.faithful_matrix, BMSZ.Theory.MixedParameter.Scalar.entry_commutes, BMSZ.Theory.MixedParameter.Scalar.exhaustive_matrix}
+  \lean{BMSZ.Theory.MixedParameter.Scalar.action, BMSZ.Theory.MixedParameter.Scalar.action_apply, BMSZ.Theory.MixedParameter.Scalar.bijective, BMSZ.Theory.MixedParameter.Scalar.group}
+  \leanok
+  Let $U$ be a complex vector space and let $A$ be an antilinear
+  map on it. Suppose the complex endomorphisms commuting with $A$
+  are precisely the image of a faithful ring map
+  $\rho\colon D\to\operatorname{End}_{\mathbb C}(U)$ from a
+  division ring. For any finite set $I$, the centralizer of the
+  coordinatewise operator on $U^I$ in the complex linear group is
+  isomorphic to $\mathrm{GL}_I(D)$, with the action
+  \[
+      (g x)_i=\sum_j\rho(g_{ij})x_j.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Distribute the finite sums to check multiplication and the
+  identity. For a commuting endomorphism $f$, compose the inclusion
+  in column $j$, the map $f$, and projection to row $i$.
+  This commutes with $A$ and therefore gives a unique scalar.
+  The resulting matrix acts by $f$, since every vector is a finite
+  sum of its coordinate inclusions. Apply the same procedure to
+  the inverse of an invertible $f$. Faithfulness on the entries
+  proves the two matrices are inverse.
+\end{proof}
+
+\begin{lemma}[The two model lines]
+  \label{lem:mb_lines}
+  \lean{BMSZ.Theory.MixedParameter.Scalar.realJ, BMSZ.Theory.MixedParameter.Scalar.real_square, BMSZ.Theory.MixedParameter.Scalar.real}
+  \lean{BMSZ.Theory.MixedParameter.Scalar.quaternionJ, BMSZ.Theory.MixedParameter.Scalar.quaternion_square, BMSZ.Theory.MixedParameter.Scalar.first, BMSZ.Theory.MixedParameter.Scalar.second, BMSZ.Theory.MixedParameter.Scalar.first_mul, BMSZ.Theory.MixedParameter.Scalar.second_mul}
+  \lean{BMSZ.Theory.MixedParameter.Scalar.left, BMSZ.Theory.MixedParameter.Scalar.left_apply, BMSZ.Theory.MixedParameter.Scalar.left_commutes, BMSZ.Theory.MixedParameter.Scalar.quaternionAction, BMSZ.Theory.MixedParameter.Scalar.two_columns, BMSZ.Theory.MixedParameter.Scalar.quaternion}
+  \leanok
+  \uses{lem:mb_scalar}
+  Complex conjugation on $\mathbb C$ gives the scalar ring
+  $\mathbb R$. On $\mathbb C^2$, the operator
+  \[
+     A(x,y)=(-\overline y,\overline x)
+  \]
+  has square $-1$ and gives the scalar ring $\mathbb H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the real case a commuting map is multiplication by its
+  value at $1$, which must be real. Write a quaternion as
+  $z+w\mathbf j$ with $z,w\in\mathbb C$. Its complex matrix is
+  \[
+     \begin{pmatrix}
+       z&-w\\
+       \overline w&\overline z
+     \end{pmatrix}.
+  \]
+  Direct multiplication gives the quaternion product, and the
+  displayed operator commutes with $A$. Conversely the value of
+  a commuting endomorphism at $(1,0)$ determines its value at
+  $(0,1)=A(1,0)$. The first column determines $z$ and $w$
+  uniquely. This gives exactly the matrices displayed above.
+\end{proof}
+
+\begin{proposition}[The real or quaternionic rank]
+  \label{prop:mb_rank}
+  \lean{BMSZ.Theory.MixedParameter.Scalar.inverse, BMSZ.Theory.MixedParameter.Scalar.move, BMSZ.Theory.MixedParameter.Scalar.back, BMSZ.Theory.MixedParameter.Scalar.transfer, BMSZ.Theory.MixedParameter.Scalar.toGL, BMSZ.Theory.MixedParameter.Scalar.toGL_apply}
+  \lean{BMSZ.Theory.MixedParameter.Scalar.real_basis, BMSZ.Theory.MixedParameter.Scalar.quaternion_basis, BMSZ.Theory.MixedParameter.Scalar.realMatrix, BMSZ.Theory.MixedParameter.Scalar.quaternionMatrix}
+  \lean{BMSZ.Theory.MixedParameter.Flag.field_sign, BMSZ.Theory.MixedParameter.Flag.halved, BMSZ.Theory.MixedParameter.Flag.linearCoordinates, BMSZ.Theory.MixedParameter.Flag.linearBlock, BMSZ.Theory.MixedParameter.Flag.linearBlock_eq}
+  \leanok
+  \uses{lem:mb_scalar,lem:mb_lines,lem:mb_restrict,thm:real_flags,def:arp_segments,lem:real_extension,lem:glu_character}
+  For a sequence $b$ of linear block sizes with $\sum b_i=n_b$,
+  the centralizer on $P$ is identified in the segment coordinates
+  with $\mathrm{GL}_{n_b}(\mathbb R)$ if $J_P^2=1$, and with
+  $\mathrm{GL}_{n_b/2}(\mathbb H)$ if $J_P^2=-1$. The inverse
+  coordinate map takes the first matrix block to $g|_P$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The row type determines $J_P^2$. In the quaternionic case
+  $n_b$ is even by isotropy and $J$-stability. The type A index
+  set has cardinality $n_b$ in the real case and $n_b/2$ in the
+  quaternionic case. In the latter case the individual block
+  sizes are halved when all are even. For an empty segment packet
+  with an odd row the group can still be named using a single
+  block of size $n_b/2$.
+  The direct sum of model lines thus has the same complex dimension
+  and the same antilinear square as $P$. Choose a complex linear
+  isomorphism intertwining the antilinear operators. Conjugate
+  by this isomorphism and apply the two preceding lemmas. In its
+  coordinates the matrix acts by the formula of
+  Lemma~\ref{lem:mb_scalar}.
+\end{proof}
+
+\section{The residual group and the cover}
+
+\begin{proposition}[The second factor in the chosen coordinates]
+  \label{prop:mb_quotient}
+  \lean{BMSZ.Theory.MixedParameter.Flag.change, BMSZ.Theory.MixedParameter.Flag.change_back, BMSZ.Theory.MixedParameter.Flag.groupEquiv, BMSZ.Theory.MixedParameter.Flag.group_apply, BMSZ.Theory.MixedParameter.Flag.group_det}
+  \lean{BMSZ.Theory.MixedParameter.Flag.match_middle, BMSZ.Theory.MixedParameter.Flag.remainderBasis, BMSZ.Theory.MixedParameter.Flag.remainder_iso, BMSZ.Theory.MixedParameter.Flag.remainderCoordinates, BMSZ.Theory.MixedParameter.Flag.remainder}
+  \lean{BMSZ.Theory.MixedParameter.Flag.quotientBasis, BMSZ.Theory.MixedParameter.Flag.quotient_action, BMSZ.Theory.MixedParameter.Flag.remainder_det}
+  \leanok
+  \uses{lem:mb_middle,lem:mf_flag,thm:cartan_classification}
+  Let $R$ be the residual defining space of the same type and of
+  signature $z-(n_b,n_b)$. There is an identification
+  $P^\perp/P\simeq R$ under which the action descends to $G(R)$.
+  Its determinant equals that of the original element.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The middle space $W$ has the same signature and row type as
+  $R$, so both form signs agree. By
+  Theorem~\ref{thm:cartan_classification} there is an isomorphism
+  $W\simeq R$ preserving $B,J,L$. Conjugation by this isomorphism
+  identifies the two real groups. Compose with the inverse
+  of $W\to P^\perp/P$. Lemmas~\ref{lem:mb_restrict}
+  and~\ref{lem:mb_middle} now give the asserted operator and its
+  determinant.
+\end{proof}
+
+\begin{theorem}[The ordinary Levi map]
+  \label{thm:mb_plain}
+  \lean{BMSZ.Theory.MixedParameter.Flag.matrixLevi, BMSZ.Theory.MixedParameter.Flag.matrix_onto, BMSZ.Theory.MixedParameter.Flag.projection_onto, BMSZ.Theory.MixedParameter.Flag.matrixEquiv, BMSZ.Theory.MixedParameter.Flag.projected, BMSZ.Theory.MixedParameter.Flag.projected_onto}
+  \lean{BMSZ.Theory.MixedParameter.Flag.plainLevi, BMSZ.Theory.MixedParameter.Flag.plain_onto, BMSZ.Theory.MixedParameter.Flag.plain_axis, BMSZ.Theory.MixedParameter.Flag.plain_residual, BMSZ.Theory.MixedParameter.Flag.plain_det}
+  \leanok
+  \uses{prop:mb_rank,prop:mb_blocks,prop:mb_quotient,lem:mf_subgroup}
+  The map $Q_0\to G_b\times G(R)$ given by the preceding two
+  propositions is onto. Here $G_b$ is the linear group of the
+  segment family. Outside type $M$, this gives a surjective
+  homomorphism from $Q$ to $G_b$ times the residual packet group.
+  Its first entry acts on $P$ by restriction and its second entry
+  acts on $P^\perp/P$. The determinant on the defining space factors
+  through this second entry.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compose the intrinsic surjection with the two coordinate
+  isomorphisms. The defining projection is onto and its restriction
+  to the preimage of $Q_0$ is onto $Q_0$. For a linear residual
+  group the defining projection is also faithful, so its inverse
+  recovers the second entry in the catalog. The two formulas and
+  the determinant identity follow by undoing the coordinate maps.
+\end{proof}
+
+\begin{theorem}[The metaplectic parabolic]
+  \label{thm:mb_cover}
+  \lean{BMSZ.Theory.MixedParameter.Flag.metaplectic, BMSZ.Theory.MixedParameter.Flag.metaplectic_onto, BMSZ.Theory.MixedParameter.Flag.sign, BMSZ.Theory.MixedParameter.Flag.sign_projects, BMSZ.Theory.MixedParameter.Flag.flag_kernel, BMSZ.Theory.MixedParameter.Flag.CoverLift}
+  \lean{BMSZ.Theory.MixedParameter.Flag.CoverLift.separate, BMSZ.Theory.MixedParameter.Flag.CoverLift.pair, BMSZ.Theory.MixedParameter.Flag.CoverLift.surjective}
+  \leanok
+  \uses{thm:mb_plain,lem:mp_levi_stage,lem:mp_levi_diagonal,prop:mp_levi_matrix}
+  In type $M$ write $\ell$ for the computed matrix map from $Q_0$
+  and $\widetilde H$ for the quotient of the product of the two
+  covering factors by their simultaneous sign. Let $p$ be the
+  forgetful map from $\widetilde H$ to the matrix Levi and let
+  $\epsilon$ be the surviving sign.
+  Assume the geometric covering theorem in the following form.
+  There is a homomorphism $\widetilde\ell\colon Q\to\widetilde H$
+  with $p\widetilde\ell=\ell\pi$ that takes the deck involution
+  $\delta$ of the ambient group to $\epsilon$. Then
+  \[
+     q\longmapsto(\pi q,\widetilde\ell q)
+  \]
+  is a bijection onto the pairs $(g,y)$ satisfying
+  $p(y)=\ell(g)$. In particular $\widetilde\ell$ is onto.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The kernel of $\pi$ on $Q$ consists of $1,\delta$.
+  The image of $\delta$ under $\widetilde\ell$ is nonidentity.
+  This proves injectivity of the displayed map. For a compatible
+  pair choose $q$ over $g$. The two possible lifts of $\ell(g)$
+  are $\widetilde\ell(q)$ and $\epsilon\widetilde\ell(q)$ by
+  Proposition~\ref{prop:mp_levi_matrix}. Use $q$ or $\delta q$
+  accordingly. Surjectivity of $\ell$ proves the last assertion.
+  This argument includes a residual symplectic group of rank zero.
+\end{proof}

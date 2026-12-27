@@ -1,0 +1,71 @@
+\chapter{Annihilators in the proof of Counting Lemma 4.8}
+\label{chap:matrix_annihilator}
+
+The same algebra $R$ acts on all modules in this argument. In the application
+it is $U(\mathfrak g)$. We use the order of the composition factors in
+the tensor product. We impose no commutativity on $R$.
+
+\begin{lemma}[Primality and separation]
+  \label{lem:matrix_wall_prime}
+  \lean{BMSZ.Counting.Continuation.Wall.Fibre, BMSZ.Counting.Continuation.Wall.Fibre.ann, BMSZ.Counting.Continuation.Wall.Fibre.Simple, BMSZ.Counting.Continuation.Wall.Fibre.block_stable, BMSZ.Counting.Continuation.Wall.Fibre.prime_step, BMSZ.Counting.Continuation.Wall.product, BMSZ.Counting.Continuation.Wall.prime_product, BMSZ.Counting.Continuation.Wall.exclude_other, BMSZ.Counting.Continuation.Wall.Separated, BMSZ.Counting.Continuation.Wall.Separated.exclude}
+  \leanok
+  \uses{lem:primitive_blocks}
+  If $Y$ is a simple module and
+  $I_1\cdots I_m\subseteq\operatorname{Ann}(Y)$, then some $I_j$
+  annihilates $Y$. A factor of the form $\operatorname{Ann}(X)$
+  cannot serve if some central operator has different eigenvalues
+  on $X$ and $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every two-sided ideal $I$ the common kernel $Y[I]$ is stable
+  under $R$. If it vanishes for $I=I_1$, then every product from
+  the remaining ideals maps $Y$ into zero. Otherwise $I_1$
+  annihilates $Y$. Induct on $m$, using $1Y\ne 0$. If $z$ acts by
+  $a$ on $X$ and $b$ on $Y$, apply $z-a$ to a nonzero vector of $Y$.
+\end{proof}
+
+\begin{lemma}[The tensor action]
+  \label{lem:matrix_wall_tensor}
+  \lean{BMSZ.Counting.Continuation.Wall.Fibre.Tensor, BMSZ.Counting.Continuation.Wall.Fibre.Tensor.entries, BMSZ.Counting.Continuation.Wall.Fibre.Tensor.same}
+  \leanok
+  Fix a finite-dimensional tensor factor $F$. Suppose its action on
+  tensor products is given in a basis of $F$ by a common algebra map
+  $\Delta_F:R\to M_{\dim F}(R)$. If two modules have equal annihilators,
+  their tensor products with $F$ also have equal annihilators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a module $M$, the element $r$ kills $M\otimes F$ if and only if
+  every entry of $\Delta_F(r)$ kills $M$. For necessity insert one
+  vector in the $j$-th component and read off the $i$-th component.
+  Sufficiency follows by summing over $j$.
+\end{proof}
+
+\begin{lemma}[Transfer through the projection in (4.10)]
+  \label{lem:matrix_wall_transfer}
+  \lean{BMSZ.Counting.Continuation.Wall.Layers, BMSZ.Counting.Continuation.Wall.Layers.kills, BMSZ.Counting.Continuation.Wall.Layers.ann, BMSZ.Counting.Continuation.Wall.Factor, BMSZ.Counting.Continuation.Wall.Factor.ann, BMSZ.Counting.Continuation.Wall.Factor.kills, BMSZ.Counting.Continuation.Wall.Series, BMSZ.Counting.Continuation.Wall.Series.layers, BMSZ.Counting.Continuation.Wall.Series.lower, BMSZ.Counting.Continuation.Wall.Series.upper, BMSZ.Counting.Continuation.Wall.project, BMSZ.Counting.Continuation.Wall.mem_project, BMSZ.Counting.Continuation.Wall.tensor_transfer}
+  \leanok
+  \uses{lem:matrix_wall_prime,lem:matrix_wall_tensor}
+  Suppose $\operatorname{Ann}(X)=\operatorname{Ann}(Y)$.
+  Give both tensor products with $F$ finite filtrations and retain
+  the factors at infinitesimal character $\mu$. Suppose a retained
+  factor $A$ of $X\otimes F$ has the annihilator of a simple module
+  $B$ at $\mu$. Assume that a central operator separates each discarded
+  factor of $Y\otimes F$ from $B$. Then some retained factor $B'$
+  of $Y\otimes F$ satisfies
+  $\operatorname{Ann}(B')\subseteq\operatorname{Ann}(B)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A surjective equivariant map from a submodule to $A$ gives
+  $\operatorname{Ann}(X\otimes F)\subseteq\operatorname{Ann}(A)$.
+  Transfer the tensor kernel. In the second filtration multiply the
+  annihilators of the layers in order from bottom to top. The last
+  annihilator acts first, sending the top term into its predecessor.
+  Induction shows that this product annihilates $Y\otimes F$.
+  Primality yields a factor, and separation excludes the discarded
+  factors. In particular the filtration need not be reordered by
+  infinitesimal character. Only the highest weight module $B$ is
+  required to be simple as an $R$-module.
+\end{proof}

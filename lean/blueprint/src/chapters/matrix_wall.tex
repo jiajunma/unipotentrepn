@@ -1,0 +1,143 @@
+\chapter{Wall crossing and Cartan characters in Counting}
+\label{chap:matrix_wall}
+
+\section{From the two Vogan formulas to double cells}
+
+\begin{definition}[Wall data]
+  \label{def:matrix_wall_data}
+  \lean{BMSZ.Counting.Continuation.Wall.Vogan, BMSZ.Counting.Continuation.Wall.Cross, BMSZ.Counting.Continuation.Wall.AtWall, BMSZ.Counting.Continuation.Wall.AtWall.Closed, BMSZ.Counting.Continuation.Wall.System, BMSZ.Counting.Continuation.Wall.System.Closed}
+  \leanok
+  \uses{lem:matrix_wall_transfer}
+  Write $b_i$ for the real basal families and $c_k$ for the
+  highest weight families. The label $a(i)$ specifies a highest
+  weight family with the same annihilator. Each simple generator
+  may use a different regular dominant point $\mu$ and translate
+  $\nu$ on its wall.
+
+  We use agreement of annihilators at the two points, simplicity
+  of the regular highest weight modules and the translation
+  formulas of Vog81, Theorem 7.3.16 and Corollary 7.3.18.
+  A zero singular value gives $s b_i=-b_i$. At nonzero values
+  the inputs include the finite length tensor products with the
+  same finite-dimensional tensor action. Formulas (4.9) and
+  (4.11) take the form
+  \[
+    s b_i=\sum_{j\in L} b_j-b_i,\qquad
+    s c_{a(i)}=\sum_{k\in K} c_k-c_{a(i)}.
+  \]
+  Here $L,K$ are the lists of composition factors retained in
+  (4.10), with the distinguished index occurring twice in each.
+  The existence of the translations and these character identities
+  are representation-theoretic inputs.
+\end{definition}
+
+\begin{lemma}[Positive expansion and support]
+  \label{lem:matrix_wall_positive}
+  \lean{BMSZ.Counting.Continuation.Wall.counted, BMSZ.Counting.Continuation.Wall.Vogan.original, BMSZ.Counting.Continuation.Wall.Vogan.positive, BMSZ.Counting.Continuation.Wall.Vogan.coefficient, BMSZ.Counting.Continuation.Wall.Vogan.own, BMSZ.Counting.Continuation.Wall.Vogan.support, BMSZ.Counting.Continuation.Wall.Vogan.last, BMSZ.Counting.Continuation.Wall.nonzero_of_ann, BMSZ.Counting.Continuation.Wall.AtWall.transfer, BMSZ.Counting.Continuation.Wall.AtWall.closed}
+  \leanok
+  \uses{def:matrix_wall_data,lem:matrix_wall_transfer}
+  At a nonzero singular value the support of each reflection column
+  is exactly its projected list with repetitions ignored. In (4.12)
+  the distinguished summand can be placed last. If $b_j$ occurs in
+  $s b_i$ with $j\ne i$, some $c_k$ occurs in $s c_{a(i)}$ with
+  $\operatorname{Ann}(c_k(\mu))\subseteq
+    \operatorname{Ann}(c_{a(j)}(\mu))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Erase one occurrence of the distinguished term. Its multiplicity
+  drops to one and all other multiplicities are unchanged. These
+  counts are nonzero in $\mathbb C$ precisely when positive.
+  Equality of annihilators at $\nu$ implies simultaneous
+  nonvanishing since $1$ kills only the zero module. Apply
+  Lemma~\ref{lem:matrix_wall_transfer} to $b_j(\mu)$ and its matched
+  highest weight module. Read the resulting factor in the second
+  column by the same support calculation.
+\end{proof}
+
+\begin{lemma}[Counting Lemmas 4.8 and 4.12]
+  \label{lem:matrix_wall_cells}
+  \lean{BMSZ.Counting.Continuation.Wall.basal, BMSZ.Counting.Continuation.Wall.in_basal, BMSZ.Counting.Continuation.Wall.basic, BMSZ.Counting.Continuation.Wall.basis_stable, BMSZ.Counting.Continuation.Wall.System.lemma_4_8, BMSZ.Counting.Continuation.Wall.System.coefficient, BMSZ.Counting.Continuation.Wall.edge, BMSZ.Counting.Continuation.Wall.reach, BMSZ.Counting.Continuation.Wall.both, BMSZ.Counting.Continuation.Wall.cell, BMSZ.Counting.Continuation.Wall.double, BMSZ.Counting.Continuation.Wall.double_eq, BMSZ.Counting.Continuation.Wall.left_both, BMSZ.Counting.Continuation.Wall.left_double, BMSZ.Counting.Continuation.Wall.generated, BMSZ.Counting.Continuation.Wall.minimal, BMSZ.Counting.Continuation.Wall.System.PrimitiveOrder, BMSZ.Counting.Continuation.Wall.System.both_closed, BMSZ.Counting.Continuation.Wall.System.transport, BMSZ.Counting.Continuation.Wall.System.lemma_4_12}
+  \leanok
+  \uses{lem:matrix_wall_positive}
+  Let $S$ be closed under the left and right actions on the highest
+  weight basis, in the sense of containing every basis index with
+  nonzero coefficient. Assume the primitive ideal order of BV83a,
+  Proposition 2.9, at the regular points. The span of the $b_i$
+  with $a(i)\in S$ is an integral Weyl subrepresentation.
+  Each real cell has a unique double cell containing all its matched
+  left cells.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Draw an arrow for a nonzero matrix entry. Reachability from a
+  vertex indexes its smallest stable basal span. The left group is
+  the ambient Weyl group and the right group is the integral one.
+  The preceding lemma gives a right arrow followed by left
+  reachability, since inclusion of primitive ideals gives exactly
+  the latter. Thus the required span is stable on generators.
+  Extend to all products using finiteness of the Weyl group.
+  For the second assertion take $S$ to be the vertices reachable
+  by either kind of arrow from $a(i)$. Reverse the roles of the
+  vertices for another real basis vector in the same cell.
+  Mutual reachability identifies their double cells. Any double
+  cell containing the matched left cell contains $a(i)$, proving
+  uniqueness.
+\end{proof}
+
+\section{A correction before (4.13)}
+
+\begin{lemma}[Translation of the Borel parameter]
+  \label{lem:matrix_borel_weight}
+  \lean{BMSZ.Counting.Continuation.Wall.Borel, BMSZ.Counting.Continuation.Wall.Borel.weight, BMSZ.Counting.Continuation.Wall.Borel.difference, BMSZ.Counting.Continuation.Wall.Borel.forced, BMSZ.Counting.Continuation.Wall.Borel.printed, BMSZ.Counting.Continuation.Wall.Borel.Rules, BMSZ.Counting.Continuation.Wall.Borel.extend, BMSZ.Counting.Continuation.Wall.Borel.extend_zero, BMSZ.Counting.Continuation.Wall.Borel.extend_rules, BMSZ.Counting.Continuation.Wall.Borel.determines, BMSZ.Counting.Continuation.Wall.Borel.seeds, BMSZ.Counting.Continuation.Wall.Borel.rankOne, BMSZ.Counting.Continuation.Wall.Borel.printed_fails, BMSZ.Counting.Continuation.Wall.Borel.corrected_exists}
+  \leanok
+  In Counting v4, page 32, Section 4.3, the first condition on
+  $(w,\Gamma)$ immediately before (4.13) should read
+  \[
+    \Gamma_{\nu+\beta}=\Gamma_\nu\otimes \xi_{\mathfrak b'}(w\beta).
+  \]
+  Keep the second condition, (4.13), (4.14) and Definition 4.2.
+  The corrected families are in bijection with the possible values
+  at any chosen origin of the coset.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract $d\Gamma_\nu=\xi_{\mathfrak b'}(w\nu-\rho)$ from the
+  equation at $\nu+\beta$. The difference is
+  $\xi_{\mathfrak b'}(w\beta)$, forcing the translation since the
+  lattice embeds in the weight space. The printed rule would force
+  $w\beta=\beta$ throughout the lattice. In type $A_1$ take integral
+  weights, $\rho=1$, origin $0$ and the reflection $w=-1$.
+  The printed condition gives $-1=1$ at $\beta=1$. The corrected
+  rule gives $\Gamma_\nu=-1-\nu$ in additive notation. In general,
+  extend a value at the origin by tensoring with the characters
+  of $w\beta$. The group law gives consistency and the differential
+  calculation verifies the second condition.
+\end{proof}
+
+\begin{lemma}[Forgetting the Cartan in Counting Lemma 4.9]
+  \label{lem:matrix_borel_forget}
+  \lean{BMSZ.Counting.Continuation.Wall.Borel.Label, BMSZ.Counting.Continuation.Wall.Borel.orbit, BMSZ.Counting.Continuation.Wall.Borel.orbit_all, BMSZ.Counting.Continuation.Wall.Borel.distinct, BMSZ.Counting.Continuation.Wall.Borel.orbit_injective, BMSZ.Counting.Continuation.Wall.select, BMSZ.Counting.Continuation.Wall.select_basis, BMSZ.Counting.Continuation.Wall.select_coord, BMSZ.Counting.Continuation.Wall.Preserves, BMSZ.Counting.Continuation.Wall.selector, BMSZ.Counting.Continuation.Wall.selector_basis, BMSZ.Counting.Continuation.Wall.Forget, BMSZ.Counting.Continuation.Wall.Forget.part, BMSZ.Counting.Continuation.Wall.Forget.value_part, BMSZ.Counting.Continuation.Wall.Forget.coordinate, BMSZ.Counting.Continuation.Wall.Forget.maps, BMSZ.Counting.Continuation.Wall.Forget.copies, BMSZ.Counting.Continuation.Wall.Borel.lemma_4_9, BMSZ.Counting.Continuation.Wall.Borel.restricted, BMSZ.Counting.Continuation.Wall.Copies, BMSZ.Counting.Continuation.Wall.Copies.power, BMSZ.Counting.Continuation.Wall.Copies.embed, BMSZ.Counting.Continuation.Wall.Copies.injective, BMSZ.Counting.Continuation.Wall.Copies.sub, BMSZ.Counting.Continuation.Wall.Copies.comp}
+  \leanok
+  \uses{lem:matrix_borel_weight,lem:matrix_wall_cells}
+  Suppose the $Q$-orbit decomposition is stable under coherent
+  continuation and the forgetful intertwiner sends a regular
+  simple with Cartan type $\Gamma$ to $\dim(\Gamma)$ copies of its
+  highest weight simple. Projection onto the occurring orbits and
+  then forgetting embeds the module in finitely many copies of the
+  highest weight module. These maps carry the span of the inverse
+  image of any basal index set into its basal span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Along each family the Cartan types lie in one $Q$-orbit. Within
+  an orbit, equality of differentials implies equality of types,
+  because a lattice translate preserving the differential is zero.
+  Hence the pair consisting of the orbit and $w$ determines the
+  family. Coordinate projection onto an orbit commutes with the
+  action by stability. After forgetting, its $w$-coordinate recovers
+  the original coefficient times a positive integer. These maps
+  have zero common kernel, and the set of occurring orbits is the
+  image of the finite index set. Restrict the intertwiners to the
+  indicated stable spans for the assertion of Lemma 4.9.
+\end{proof}

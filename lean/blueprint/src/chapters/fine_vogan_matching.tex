@@ -1,0 +1,142 @@
+\section{Matching the full series and its fine subquotient}
+\label{sec:vv_matching}
+
+\begin{lemma}[Inflation to the refined flag]
+  \label{lem:vv_inflate}
+  \lean{BMSZ.Theory.FineVogan.coordinates, BMSZ.Theory.FineVogan.coordinates_apply, BMSZ.Theory.FineVogan.coordinates_continuous, BMSZ.Theory.FineVogan.diagonalBlocks, BMSZ.Theory.FineVogan.coordinates_diagonal, BMSZ.Theory.FineVogan.coordinates_surjective, BMSZ.Theory.FineVogan.product, BMSZ.Theory.FineVogan.read, BMSZ.Theory.FineVogan.ordered, BMSZ.Theory.FineVogan.inflated, BMSZ.Theory.FineVogan.refined, BMSZ.Theory.FineVogan.genuine, BMSZ.Theory.FineVogan.cancel}
+  \leanok
+  \uses{lem:sv_tests,prop:fr_minimal,thm:fr_model}
+  For each real painting $a$ on the bad blocks, write $x_a$ for
+  the ordered parameter on p.~62 of Counting. The character on the
+  product of the upper triangular groups is $\chi_{x_a}$ applied
+  to the ordered diagonal entries. On the refined parabolic use
+  the block projection followed by the same map. In the metaplectic
+  case multiply by the fixed genuine character of the covering Levi.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reading the diagonal entries is continuous and multiplicative.
+  On the product of triangular groups it has a section given by
+  diagonal matrices. Reindexing the product in
+  Lemma~\ref{lem:sv_tests} therefore recovers the whole character.
+  Pull it back along the nested Levi projections. The fixed genuine
+  factor is a nonzero complex number at every group element and
+  cancels when comparing two paintings at that element.
+\end{proof}
+
+\begin{proposition}[The matching index in both models]
+  \label{prop:vv_index}
+  \lean{BMSZ.Theory.FineVogan.trivial_sum, BMSZ.Theory.FineVogan.bound, BMSZ.Theory.FineVogan.slot, BMSZ.Theory.FineVogan.singleton_sum, BMSZ.Theory.FineVogan.full_sum, BMSZ.Theory.FineVogan.bottom_sum, BMSZ.Theory.FineVogan.aligned, BMSZ.Theory.FineVogan.numberingOf, BMSZ.Theory.FineVogan.geometry, BMSZ.Theory.FineVogan.order, BMSZ.Theory.FineVogan.ranks, BMSZ.Theory.FineVogan.fineType}
+  \leanok
+  \uses{lem:vv_inflate,thm:fe_mass,thm:fu_models,prop:fp_models}
+  Put $\ell(a)=\sum_{\epsilon_j=0}n_j$ with $n_j$ the block
+  lengths and $\epsilon_j$ their sign bits. Let $I_a$ denote the
+  full principal series and $Y_a$ the parabolically induced quotient.
+  In the common family of compact types, indexed by the number of
+  trivial coordinates, one has
+  \[
+    \dim\operatorname{Hom}_K(\lambda_l,I_a)
+      =\dim\operatorname{Hom}_K(\lambda_l,Y_a)
+      =\begin{cases}1& l=\ell(a),\\0& l\ne\ell(a).\end{cases}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the compact projection calculation twice to the aligned
+  stages. The complete flag has singleton blocks and precisely the
+  first $\ell(a)$ signs are trivial. The partial flag has the given
+  blocks, so its sum over the trivial blocks is again $\ell(a)$.
+  The exterior degree in both models is $n-\ell(a)$. For the
+  genuine family use the conjugate standard matrix with the same
+  half-determinant on the compact intersection and on the type.
+\end{proof}
+
+\begin{lemma}[A common constituent gives a common fine type]
+  \label{lem:vv_common}
+  \lean{BMSZ.Theory.FineVogan.subquotient, BMSZ.Theory.FineVogan.rank_le, BMSZ.Theory.FineVogan.positive, BMSZ.Theory.FineVogan.system, BMSZ.Theory.FineVogan.Occurs, BMSZ.Theory.FineVogan.matching, BMSZ.Theory.FineVogan.same}
+  \leanok
+  \uses{lem:fine_exact,prop:vv_index,def:sv_models}
+  Suppose a fixed simple block representative $U$ occurs in
+  filtrations of $I_a$ and $I_b$ and has positive total fine
+  multiplicity. Then it is a closed-subspace quotient in both
+  models, and there is a single $\lambda_l$ occurring in all three
+  representations. With the separation input of
+  Definition~\ref{def:sv_models} for the matching triples,
+  $[\chi_{x_a}]=[\chi_{x_b}]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the last factor take the quotient of the whole space.
+  For an earlier factor compose its closed embedding with the
+  embedding at the next step. Select a nonzero compact Hom space
+  in $U$. Along either filtration compact exactness bounds its
+  dimension by the corresponding dimension in the full series.
+  Both upper bounds are one. Thus $l=\ell(a)=\ell(b)$ and the
+  classical implication applies to the same $U$ and $\lambda_l$.
+\end{proof}
+\begin{proposition}[The label is independent of the filtration]
+  \label{prop:vv_label}
+  \lean{BMSZ.Theory.FineVogan.view, BMSZ.Theory.FineVogan.view_eq, BMSZ.Theory.FineVogan.principal, BMSZ.Theory.FineVogan.label, BMSZ.Theory.FineVogan.vogan, BMSZ.Theory.FineVogan.recover, BMSZ.Theory.FineVogan.geometric, BMSZ.Theory.FineVogan.principal_eq, BMSZ.Theory.FineVogan.geometricLabel, BMSZ.Theory.FineVogan.geometric_vogan}
+  \leanok
+  \uses{lem:vv_common,prop:sv_orbit,prop:sr_inj}
+  The geometric triples
+  $(\chi_{x_a},I_a,\lambda_{\ell(a)})$ suffice to label each
+  positively weighted factor in every filtration by the real Weyl
+  orbit of its parameter. Any two paintings giving a common such
+  factor coincide.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:vv_index} identifies the set of these triples
+  with the set obtained by the multiplicity-one test. For any block
+  representative with a fine occurrence choose one occurrence
+  and take its parameter orbit. On the unused complement take
+  the orbit of the identity character. Lemma~\ref{lem:vv_common}
+  makes the label independent of the choice. Recover the painting
+  by Propositions~\ref{prop:sv_orbit} and~\ref{prop:sr_inj}.
+\end{proof}
+
+\begin{theorem}[The split input to Counting Proposition 9.3]
+  \label{thm:vv_pure}
+  \lean{BMSZ.Theory.FineVogan.Registered, BMSZ.Theory.FineVogan.Registered.data, BMSZ.Theory.FineVogan.Registered.sections, BMSZ.Theory.FineVogan.Registered.unique, BMSZ.Theory.FineVogan.Registered.prop_9_3}
+  \leanok
+  \uses{prop:vv_label,thm:fp_sections,prop:ss_character}
+  Keep the normalized sections, common chart and packet data of
+  Theorem~\ref{thm:fp_sections}. Register only the geometric triples
+  above for the separation input. With the direct or two-flag
+  restriction comparison, the induced representations are simple,
+  the transfer sends their source basis vectors to irreducible
+  basis vectors, and this assignment is bijective onto the packet.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:vv_label} supplies both the label on the
+  block and its value on all fine factors. In particular the
+  selected factors distinguish the source paintings before
+  irreducibility is used. Apply the pure section comparison and
+  the counting argument of Theorem~\ref{thm:fine_pure}.
+\end{proof}
+
+\begin{proposition}[Why the joint character matters]
+  \label{prop:vv_collision}
+  \lean{BMSZ.Theory.FineVogan.Collision.rows, BMSZ.Theory.FineVogan.Collision.valid, BMSZ.Theory.FineVogan.Collision.lengths, BMSZ.Theory.FineVogan.Collision.left, BMSZ.Theory.FineVogan.Collision.right, BMSZ.Theory.FineVogan.Collision.first, BMSZ.Theory.FineVogan.Collision.second, BMSZ.Theory.FineVogan.Collision.sign_left, BMSZ.Theory.FineVogan.Collision.sign_right, BMSZ.Theory.FineVogan.Collision.same_index, BMSZ.Theory.FineVogan.Collision.same_sign, BMSZ.Theory.FineVogan.Collision.same_exponents, BMSZ.Theory.FineVogan.Collision.distinct, BMSZ.Theory.FineVogan.Collision.separated, BMSZ.Theory.FineVogan.Collision.same_type}
+  \leanok
+  \uses{prop:vv_index,prop:sv_orbit,prop:sr_inj}
+  In type $D$ with dual rows $(4,4,2,2,2,2)$ there are distinct
+  paintings with the same ordered compact sign, the same matching
+  $K$-type and permutation-equivalent lists of split exponents.
+  Their joint characters are in different real Weyl orbits.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The GL blocks have lengths $(4,2,2)$. Use the two erasures
+  with remaining column lengths $(3,2,2)$ and $(4,1,1)$.
+  These put the determinant sign on the length-four block and
+  on the two length-two blocks respectively. Both have four
+  trivial coordinates, hence the identical ordered sign and
+  matching type. Reindexing the same block strings permutes
+  their exponents. The sign on the first block distinguishes
+  the paintings, so their joint orbits differ by injectivity.
+  In particular an argument retaining only the infinitesimal
+  weight orbit and compact type would lose information.
+\end{proof}
