@@ -1047,3 +1047,10 @@ import CombUnipotent.Moment.ReadRanks
 import CombUnipotent.Moment.Transport
 import CombUnipotent.Moment.Lemma92
 import CombUnipotent.Moment.Extract
+import CombUnipotent.Moment.Heads
+import CombUnipotent.Moment.HeadForm
+import CombUnipotent.Moment.HeadEnd
+import CombUnipotent.Moment.HeadIso
+import CombUnipotent.Moment.RowTypes
+import CombUnipotent.Moment.Matching
+import CombUnipotent.Moment.Uniqueness
