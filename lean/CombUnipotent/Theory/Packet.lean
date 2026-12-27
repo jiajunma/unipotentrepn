@@ -1,4 +1,5 @@
 import CombUnipotent.Cartans.OrbitMatch
+import CombUnipotent.Continuation.Labeling
 
 /-! # Classical input statements for one coherent continuation problem -/
 
@@ -26,11 +27,10 @@ structure Packet where
   [fg : Finite G]
   [fh : Finite H]
   φ : H →* G
-  incl : Function.Injective φ
+  coordinates : Coordinates φ xs s
   L : Type
   [labels : Fintype L]
   res : Resolution G L
-  code : L → Symbols.Labels
   allowed : L → Prop
   whole : FDRep ℂ G
   cut : FDRep ℂ G
@@ -56,6 +56,17 @@ attribute [instance] Packet.group Packet.stab Packet.fg Packet.fh
 
 namespace Packet
 variable (P : Packet)
+
+theorem incl : Function.Injective P.φ := by
+  intro k l h
+  have he := congrArg P.coordinates.ambient h
+  rw [P.coordinates.square,P.coordinates.square] at he
+  exact P.coordinates.stabilizer.injective
+    (Prod.ext (Subgroup.inclusion_injective (subgroup_le _) (Prod.mk.inj he).1)
+      (Subgroup.inclusion_injective (subgroup_le _) (Prod.mk.inj he).2))
+
+/-- Computed from the resolution in the specified root coordinates. -/
+def code : P.L → Symbols.Labels := P.coordinates.code P.res P.i
 
 /-- Translation and the basal rule of Lemma 4.7. -/
 def Translation : Prop :=
@@ -111,6 +122,9 @@ def WeakDuals : Prop :=
 /-- Restriction in the specified coordinates. -/
 def Labeling : Prop :=
   ∃ T : Catalogue P.res P.φ P.orbit P.i, T.code = P.code
+
+theorem labeling : P.Labeling :=
+  ⟨P.coordinates.catalogue P.res P.orbit P.i,rfl⟩
 
 /-- The geometric part of Proposition 3.33, with the symbol cutoff. -/
 def GeometricCut : Prop :=

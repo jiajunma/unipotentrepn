@@ -56,7 +56,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   filtration : ∀ P ∈ D.packets, P.Filtration
   familyOrder : ∀ P ∈ D.packets, P.FamilyOrder
   weakDuals : ∀ P ∈ D.packets, P.WeakDuals
-  labeling : ∀ P ∈ D.packets, P.Labeling
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
   standard : ∀ P ∈ D.packets, P.Standard
   cartanCharts : ∀ P ∈ D.packets, P.CartanCharts
@@ -111,8 +110,6 @@ theorem familyOrder (h : P ∈ D.packets) : P.FamilyOrder := LocalAssumptions.fa
 
 theorem weakDuals (h : P ∈ D.packets) : P.WeakDuals := LocalAssumptions.weakDuals P h
 
-theorem labeling (h : P ∈ D.packets) : P.Labeling := LocalAssumptions.labeling P h
-
 theorem geometricCut (h : P ∈ D.packets) : P.GeometricCut := LocalAssumptions.geometricCut P h
 
 theorem standard (h : P ∈ D.packets) : P.Standard := LocalAssumptions.standard P h
@@ -123,7 +120,7 @@ theorem cartanCharts (h : P ∈ D.packets) : P.CartanCharts := LocalAssumptions.
 theorem count_eq (h : P ∈ D.packets) :
     Nat.card P.U = Counting.count P.xs P.s P.z P.i :=
   reduce_count (translation h) (filtration h) (familyOrder h) (weakDuals h)
-    (labeling h) (geometricCut h) (standard h) (cartanCharts h)
+    (geometricCut h) (standard h) (cartanCharts h)
 
 theorem validated (h : P ∈ D.packets) :
     Counting.count? P.xs P.s P.z P.i = some (Nat.card P.U) := by

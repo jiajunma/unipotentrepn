@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.Packet
 
-/-! # Derivation of the packet count from the eight classical inputs -/
+/-! # Derivation of the packet count from the seven classical inputs -/
 
 noncomputable section
 
@@ -32,13 +32,13 @@ theorem WeakDuals.paired (h : P.WeakDuals)
 /-- No packet cardinality, sum over the cell, or Cartan multiplicity
 is used as a hypothesis. -/
 theorem reduce_count (ht : P.Translation) (hf : P.Filtration) (ho : P.FamilyOrder)
-    (hv : P.WeakDuals) (hl : P.Labeling) (hg : P.GeometricCut)
+    (hv : P.WeakDuals) (hg : P.GeometricCut)
     (hs : P.Standard) (hc : P.CartanCharts) :
     Nat.card P.U = count P.xs P.s P.z P.i := by
   obtain ⟨e,_⟩ := ht
   obtain ⟨⟨total⟩,⟨slice⟩⟩ := hf
   obtain ⟨⟨F,he,ha⟩,hmono⟩ := ho
-  obtain ⟨T,hT⟩ := hl
+  obtain ⟨T,hT⟩ := P.labeling
   have order : ∀ a b, F.family a ≤ F.family b → P.allowed a → P.allowed b := by
     rw [he]
     exact hmono
