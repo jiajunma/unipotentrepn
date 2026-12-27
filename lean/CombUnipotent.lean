@@ -642,3 +642,6 @@ import CombUnipotent.Unitary.Antilinear
 import CombUnipotent.Unitary.Moment
 import CombUnipotent.Unitary.Contraction
 import CombUnipotent.Unitary.MomentTrace
+import CombUnipotent.Unitary.Opposition
+import CombUnipotent.Unitary.Negate
+import CombUnipotent.Unitary.FullColumn
