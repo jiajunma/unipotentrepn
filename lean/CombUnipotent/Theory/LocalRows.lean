@@ -1,5 +1,8 @@
 import CombUnipotent.Analysis.IntegralTenRealForms
 import CombUnipotent.Analysis.IntegralFockNative
+import CombUnipotent.Analysis.IntegralCycleOrbitRanks
+import CombUnipotent.Analysis.IntegralCompactPrimitive
+import CombUnipotent.CountingProof.FixedCount
 
 /-! # Classical inputs attached to one oscillator row, before the induction -/
 
@@ -9,24 +12,30 @@ namespace BMSZ.Theory
 open Analysis.SectionTen Analysis.SectionTen.InductionStep Analysis.SectionTen.Moment
   Analysis.QuotientDual Analysis.Symplectic
 
-/-- The actual finite cover and the open-orbit tests.
-The matrix directions fix the paths used to read every filtration. -/
-structure OrbitFrame (S : Stage) where
+/-- Use the actual finite cover, with its lifted matrix directions
+and the open points of the Barbasch--Vogan dual of the stage. -/
+structure OrbitFrame (S : Stage) : Type where
   finite : (S.native.cover.proj.ker : Set S.G).Finite
-  orbit : DualPart
-  ranks : OrbitRanks S.V orbit
 
 namespace OrbitFrame
 variable {S : Stage} (u : OrbitFrame S)
 
 abbrev P := S.native.paths u.finite
+open DualPart Orbit Counting in
+abbrev orbit (_u : OrbitFrame S) := bvCols S.rows (root S.sig.kind)
+abbrev ranks := Cycle.orbitRanks S.space u.orbit
+
+open Orbit.MYD in
+def Reads : Prop :=
+  ∀ {X : Type} [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]
+    {t : S.G →* (X →L[ℂ] X)} {v}, S.cycles.has t v →
+    ∀ F : Layers S.V X, Layers.Good u.P S.native.K.subtype t F → u.ranks.reads F.Gr (forget v)
 
 def PrimitiveTheory : Prop :=
-  Primitive S.cycles S.dirs S.native.K.subtype S.center.incl (S.center.character S.rows)
-    S.ideal u.P u.ranks
+  PolynomialImage.Annihilators S u.P u.ranks
 
-def category (h : u.PrimitiveTheory) : Category S :=
-  { J := _, P := u.P, orbit := u.orbit, ranks := u.ranks, primitive := h }
+def category (h : u.PrimitiveTheory) (hr : u.Reads) : Category S :=
+  { J := _, P := u.P, orbit := u.orbit, ranks := u.ranks, primitive := ⟨hr,h.bk,h.vogan⟩ }
 
 end OrbitFrame
 
@@ -63,10 +72,10 @@ def Quotients (t : Theta S X x) : Prop :=
   Nontrivial X.E → Analysis.Positive.Irreducible (fun g ↦ (t.input g).toLinearMap) →
     Genuine A.native.defining t.input → JointHowe t.Ω t.input
 
-def theory (hp : r.tests.PrimitiveTheory) (hc : r.Transfer)
+def theory (hp : r.tests.PrimitiveTheory) (hr : r.tests.Reads) (hc : r.Transfer)
     (hg : r.Filtered) (hh : Quotients t) : t.Theory where
   central := ⟨r.w,r.w',r.left,r.right,r.op,r.transpose,hc.some⟩
-  cat := r.tests.category hp
+  cat := r.tests.category hp hr
   filtration := hg.choose
   good := hg.choose_spec
   howe := hh

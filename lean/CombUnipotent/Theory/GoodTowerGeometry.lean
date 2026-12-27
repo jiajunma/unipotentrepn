@@ -44,7 +44,7 @@ theorem summands : SummandPlan (W.bind C D) L where
   stages p := hc (b.models p)
   scalar p h := by
     obtain ⟨t⟩ := m.scalar p h
-    exact ⟨⟨t.tests,t.registered,t.scalar,t.read⟩⟩
+    exact ⟨⟨t.tests,t.registered,t.assigned,t.scalar,t.read⟩⟩
   seed := m.seed
   small p h X r := by
     obtain ⟨t⟩ := m.small p h X r

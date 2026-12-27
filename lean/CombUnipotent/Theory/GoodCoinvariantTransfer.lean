@@ -27,7 +27,7 @@ theorem transfer_families (m : Families D W b c) : Families (verified D) W b c w
   cycles := m.cycles
   scalar p h := by
     obtain ⟨k⟩ := m.scalar p h
-    exact ⟨⟨k.tests,k.registered,k.scalar,k.read⟩⟩
+    exact ⟨⟨k.tests,k.registered,k.assigned,k.scalar,k.read⟩⟩
   seed := m.seed
   small := m.small
   large p h := ⟨transfer_row (m.large p h).some⟩

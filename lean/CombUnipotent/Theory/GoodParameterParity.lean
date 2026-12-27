@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.GoodCoinvariantClassification
+import CombUnipotent.Theory.OrbitFrameReading
 import CombUnipotent.MYD.FixedFormCount
 
 /-! # The good-parity central character has a single lift -/
@@ -24,16 +25,6 @@ theorem retained : good xs s = xs :=
 
 include o in
 theorem no_exception : ¬Exceptional xs s := fun e ↦ e.2.1 ((retained o).symm.trans e.2.2)
-
-/-- In type B the choice of the last sign does not change the dual
-nilpotent orbit. This includes the two empty paintings. -/
-theorem targetOrbit (p : Paint xs) :
-    SquareRoot.orbit p = bvCols xs (root p.kind) := by
-  cases p with
-  | plain τ _ _ _ =>
-    change bvCols xs τ.γ = bvCols xs (root (ordinary τ.γ))
-    cases τ.γ <;> rfl
-  | symp | orth => rfl
 
 variable (P : Central.Parameters D S) (h : OrbitInput S.rows (root S.sig.kind))
 

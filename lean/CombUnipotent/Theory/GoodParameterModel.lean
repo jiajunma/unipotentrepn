@@ -57,7 +57,9 @@ theorem families : Families D (M.tensors r.stable) (b.coordinates r p) (a.contin
   cycles t := b.cycles t
   scalar t h := by
     obtain ⟨u⟩ := l.origin t h
-    exact ⟨⟨u.tests,u.registered,b.scalar l.constants t h,u.read⟩⟩
+    refine ⟨⟨u.tests,u.registered,⟨b.covers t,?_⟩,b.scalar l.constants t h,u.read⟩⟩
+    rw [← u.tests.paint (b.stages.labels t)]
+    exact b.cycles t
   seed := b.seed r a
   small := l.tiny
   large := l.doubled

@@ -147,14 +147,14 @@ variable {D : LocalData} [LocalAssumptions D]
 theorem characterLaw {S : Stage} (h : S ∈ D.cycleStages) : CharacterLaw S :=
   LocalAssumptions.characterAction S h
 
-noncomputable def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : u ∈ D.orbitFrames S) :
-    Analysis.SectionTen.InductionStep.Category S :=
-  u.category (LocalAssumptions.primitive u h)
+noncomputable def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : u ∈ D.orbitFrames S)
+    (hw : u.Reads) : Analysis.SectionTen.InductionStep.Category S :=
+  u.category (LocalAssumptions.primitive u h) hw
 
 noncomputable def RowFrame.scopedTheory {S A : Stage} {x} {X : Smooth A} {t : Theta S X x}
     (r : RowFrame t) (hr : r ∈ D.fullLifts t) (hu : r.tests ∈ D.orbitFrames S)
-    (hg : r.Filtered) : t.Theory :=
-  r.theory (LocalAssumptions.primitive _ hu) (LocalAssumptions.przebinda r hr)
+    (hw : r.tests.Reads) (hg : r.Filtered) : t.Theory :=
+  r.theory (LocalAssumptions.primitive _ hu) hw (LocalAssumptions.przebinda r hr)
     hg (LocalAssumptions.jointHowe r hr)
 
 theorem ParabolicModel.comparisons {J : ParabolicModel} (h : J ∈ D.parabolics) :

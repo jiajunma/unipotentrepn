@@ -90,10 +90,11 @@ theorem BoundedClass.belongs {q : u.Regular a} (h : u.BoundedClass q)
   have hs : ∀ x, Continuous fun k : S.native.K ↦ u.action a (S.native.K.subtype k)⁻¹ x :=
     fun x ↦ (q.strong x).comp continuous_subtypeVal.inv
   obtain ⟨v,hv⟩ := h.bounded
-  have hi := (r.scopedCategory hr).primitive.lemma_10_8
-    (dk := (Measure.haar (G := S.native.K)).inv) q.complete hs S.native.separates
-    hv ha.2.1 (simple (u := u) ha) q.derived h.central
-  exact ⟨S,q.smooth,rfl,u.kind,u.sign,q.presents ha.1,ha.2.1,simple (u := u) ha,h.genuine,hi.1⟩
+  have hi := (LocalAssumptions.primitive r hr).bk hv ha.2.1
+    (simple (u := u) ha) q.derived h.central
+  rw [q.derived.derived.smooth (dk := (Measure.haar (G := S.native.K)).inv)
+    q.complete hs S.native.separates] at hi
+  exact ⟨S,q.smooth,rfl,u.kind,u.sign,q.presents ha.1,ha.2.1,simple (u := u) ha,h.genuine,hi⟩
 
 end Position
 

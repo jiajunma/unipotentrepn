@@ -55,16 +55,18 @@ def family (m : Doubled D W c η p hd) : Doubled (expanded D) W c η p hd :=
 variable [LocalAssumptions D] (b : Catalog D M)
 
 theorem tests (t : Paint xs) (h : (b.stages.obj t).sig.dim ≤ 1) :
-    (frame (b.covers t) (SquareRoot.orbit t)).PrimitiveTheory := by
+    (frame (b.covers t)).PrimitiveTheory := by
   let k := parameter t
   let q := (b.realForm k).registered
   have hc := GoodOrigin.columns (b.stages.labels t) h
-  exact primitive (S := b.stage k) (b.realForm k).cover h (b.cycles t)
+  rw [(frame (b.covers t)).paint (b.stages.labels t)] at hc
+  have hP := primitive (S := b.stage k) (b.realForm k).cover h (b.cycles t)
     hc
     (b.point k (E := D) q) (b.input k) (b.chosen k (E := D) q)
+  exact ⟨hP.bk,hP.vogan⟩
 
 theorem covered (t : Paint xs) (h : ((catalog b).stages.obj t).sig.dim ≤ 1) :
     ((expanded D).orbitFrames ((catalog b).stages.obj t)).Nonempty :=
-  ⟨frame ((catalog b).covers t) (SquareRoot.orbit t),Or.inr (tests b t h)⟩
+  ⟨frame ((catalog b).covers t),Or.inr (tests b t h)⟩
 
 end BMSZ.Theory.GoodPrimitive
