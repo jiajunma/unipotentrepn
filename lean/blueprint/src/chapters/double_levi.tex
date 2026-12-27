@@ -1,0 +1,139 @@
+\chapter{The genuine character and the lifted Levi subgroup}
+\label{chap:double_levi}
+
+We now give the group on which (4.7) and (9.16) are evaluated.
+Write $K$ for the complex matrix group of the linear form $[s]$,
+and $V_\pm$ for the two grades of $S$. Write
+$\delta(g)=\det(g|_{V_+})$.
+
+\section{The group in (4.7)}
+
+\begin{lemma}[Paired grades]
+  \label{lem:half_grades}
+  \lean{BMSZ.Cayley.Levi.Lift.Plus, BMSZ.Cayley.Levi.Lift.Minus, BMSZ.Cayley.Levi.Lift.plus, BMSZ.Cayley.Levi.Lift.minus, BMSZ.Cayley.Levi.Lift.decompose, BMSZ.Cayley.Levi.Lift.sumEquiv, BMSZ.Cayley.Levi.Lift.pair, BMSZ.Cayley.Levi.Lift.plus_L, BMSZ.Cayley.Levi.Lift.perfect, BMSZ.Cayley.Levi.Lift.duality}
+  \lean{BMSZ.Cayley.Levi.Lift.AutPlus, BMSZ.Cayley.Levi.Lift.positive, BMSZ.Cayley.Levi.Lift.positive_apply, BMSZ.Cayley.Levi.Lift.positive_det, BMSZ.Cayley.Levi.Lift.negative, BMSZ.Cayley.Levi.Lift.extend, BMSZ.Cayley.Levi.Lift.preserve_pair, BMSZ.Cayley.Levi.Lift.extend_apply, BMSZ.Cayley.Levi.Lift.extend_compact, BMSZ.Cayley.Levi.Lift.positive_bijective, BMSZ.Cayley.Levi.Lift.generalLinear}
+  \leanok
+  If $d=-1$, then $V_+=\ker(L-i)$ and $B$ identifies
+  $V_-$ with $V_+^*$. Restriction induces an isomorphism
+  $K\to\operatorname{GL}(V_+)$. Its determinant is $\delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By the normalization $L=iS$. Both grades are totally
+  isotropic. Nondegeneracy gives injectivity on $V_-$.
+  Extend a functional on $V_+$ to $V$, write it as
+  $B(v,-)$ and discard the component of $v$ in $V_+$.
+  This proves surjectivity. For any invertible map on $V_+$
+  use the dual of its inverse on $V_-$. These two actions
+  preserve $B$ and commute with $L$. Conversely the first
+  action determines the second by the perfect pairing.
+\end{proof}
+
+\begin{theorem}[Two sheets and the genuine square root]
+  \label{thm:half_47}
+  \lean{BMSZ.Cayley.Levi.Lift.roots, BMSZ.Cayley.Levi.Lift.in_roots, BMSZ.Cayley.Levi.Lift.first, BMSZ.Cayley.Levi.Lift.half, BMSZ.Cayley.Levi.Lift.onto, BMSZ.Cayley.Levi.Lift.double, BMSZ.Cayley.Levi.Lift.deck, BMSZ.Cayley.Levi.Lift.genuine, BMSZ.Cayley.Levi.Lift.half_sq, BMSZ.Cayley.Levi.Lift.opposite, BMSZ.Cayley.Levi.Lift.different, BMSZ.Cayley.Levi.Lift.two, BMSZ.Cayley.Levi.Lift.matrix_root, BMSZ.Cayley.Levi.Lift.equation_4_7}
+  \leanok
+  \uses{lem:half_grades}
+  Let $\widehat K$ be the subgroup
+  \[
+        \{(g,z)\in K\times\mathbb C^\times:z^2=\delta(g)\}.
+  \]
+  The projection $p$ has two points over every $g$. If
+  $d=-1$, the only character $\eta$ with $\eta^2=\delta\circ p$
+  and $\eta(1,-1)=-1$ is $\eta(g,z)=z$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A nonzero complex scalar has two distinct square roots.
+  Every element $g\in K$ has a square root $a\in K$ by
+  Lemma~\ref{lem:half_grades} and the polynomial square root
+  of an invertible complex matrix. Choose either lift
+  $\widehat a$. The points above $g$ are $\widehat a^2$ and
+  $(1,-1)\widehat a^2$. The two character conditions determine
+  the value on both. The coordinate $z$ realizes these values
+  and is algebraic.
+\end{proof}
+
+\section{The stabilizer on the cover}
+
+\begin{proposition}[The lifted projection]
+  \label{prop:half_proj}
+  \lean{BMSZ.Cayley.Levi.Lift.Standard, BMSZ.Cayley.Levi.Lift.Standard.ext, BMSZ.Cayley.Levi.Lift.above, BMSZ.Cayley.Levi.Lift.projected_det, BMSZ.Cayley.Levi.Lift.linear, BMSZ.Cayley.Levi.Lift.linear_standard, BMSZ.Cayley.Levi.Lift.double_standard}
+  \lean{BMSZ.Cayley.Levi.Lift.point, BMSZ.Cayley.Levi.Lift.triple, BMSZ.Cayley.Levi.Lift.forget, BMSZ.Cayley.Levi.Lift.restrict, BMSZ.Cayley.Levi.Lift.embed, BMSZ.Cayley.Levi.Lift.forget_surjective, BMSZ.Cayley.Levi.Lift.prescribed, BMSZ.Cayley.Levi.Lift.pair_ext, BMSZ.Cayley.Levi.Lift.project, BMSZ.Cayley.Levi.Lift.square, BMSZ.Cayley.Levi.Lift.preserving, BMSZ.Cayley.Levi.Lift.split}
+  \leanok
+  \uses{thm:half_47,prop:row_retract,thm:hom_char}
+  In the linear case take $p$ to be the identity and
+  $\eta=1$. In either case set $\widehat P=p^{-1}(P)$ and
+  $\widehat H=p^{-1}(H)$ with the notation of
+  Chapter~\ref{chap:row_group}. There is a unique retraction
+  $\widehat\pi:\widehat P\to\widehat H$ satisfying
+  \[
+        p\widehat\pi=\pi p,\qquad
+        \eta\widehat\pi=\eta|_{\widehat P}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The determinant on $V_+$ factors into determinants on
+  the successive graded pieces of the strings. These
+  determinants agree for $g$ and $\pi(g)$ by
+  Theorem~\ref{thm:hom_char}. Therefore
+  $\delta(g)=\delta(\pi(g))$, so the same square root
+  works on both sides. The matrix and scalar determine
+  a point uniquely, proving multiplicativity and the
+  retraction property.
+\end{proof}
+
+\begin{theorem}[The Levi factor of the covering group on page 63]
+  \label{thm:half_levi}
+  \lean{BMSZ.Cayley.Levi.Lift.radical, BMSZ.Cayley.Levi.Lift.mem_radical, BMSZ.Cayley.Levi.Lift.descend, BMSZ.Cayley.Levi.Lift.descend_bijective, BMSZ.Cayley.Levi.Lift.equivalence, BMSZ.Cayley.Levi.Lift.UnipotentSubgroup, BMSZ.Cayley.Levi.Lift.greatest}
+  \lean{BMSZ.Cayley.Levi.Lift.conjugation, BMSZ.Cayley.Levi.Lift.product, BMSZ.Cayley.Levi.Lift.multiply, BMSZ.Cayley.Levi.Lift.multiply_eq, BMSZ.Cayley.Levi.Lift.right, BMSZ.Cayley.Levi.Lift.unique, BMSZ.Cayley.Levi.Lift.semidirect}
+  \lean{BMSZ.Cayley.Levi.Lift.representation, BMSZ.Cayley.Levi.Lift.evaluating, BMSZ.Cayley.Levi.Lift.faithful, BMSZ.Cayley.Levi.Lift.power, BMSZ.Cayley.Levi.Lift.unipotent_iff, BMSZ.Cayley.Levi.Lift.unipotent_radical}
+  \leanok
+  \uses{prop:half_proj,thm:row_radical}
+  The kernel $\widehat U$ of $\widehat\pi$ maps isomorphically
+  onto $U=\ker\pi$. It is the greatest normal subgroup of
+  unipotent elements in the faithful representation on
+  $V\oplus\mathbb C$ given by $p\oplus\eta$. Multiplication
+  gives an isomorphism $\widehat U\rtimes\widehat H\simeq
+  \widehat P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Membership in the kernel is equivalent to $p(g)\in U$ and
+  $\eta(g)=1$. Given any lift of an element of $U$, divide by
+  its image under $\widehat\pi$ to obtain the unique lift in
+  $\widehat U$. In the displayed representation unipotence is
+  equivalent to unipotence of the matrix and triviality of the
+  scalar. Every normal subgroup with these properties projects
+  into $U$ by Theorem~\ref{thm:row_radical}. Conversely all
+  elements of $\widehat U$ satisfy both conditions. The two
+  factors of $g$ are $g\widehat\pi(g)^{-1}$ and
+  $\widehat\pi(g)$.
+\end{proof}
+
+\begin{corollary}[The inverse half determinant in (9.16)]
+  \label{cor:half_mark}
+  \lean{BMSZ.Cayley.Levi.Lift.linear_correction, BMSZ.Cayley.Levi.Lift.double_correction, BMSZ.Cayley.Levi.Lift.toCompact, BMSZ.Cayley.Levi.Lift.normalized, BMSZ.Cayley.Levi.Lift.normalized_apply, BMSZ.Cayley.Levi.Lift.descent, BMSZ.Cayley.Levi.Lift.matrix_independent, BMSZ.Cayley.Levi.Lift.matrix, BMSZ.Cayley.Levi.Lift.normalized_trivial, BMSZ.Cayley.Levi.Lift.normalized_factors, BMSZ.Cayley.Levi.Lift.descended_action}
+  \lean{BMSZ.Cayley.Levi.Lift.central_one, BMSZ.Cayley.Levi.Lift.action_above_one, BMSZ.Cayley.Levi.Lift.sign_on_fibre, BMSZ.Cayley.Levi.Lift.on_radical, BMSZ.Cayley.Levi.Lift.linear_markings, BMSZ.Cayley.Levi.Lift.double_markings}
+  \leanok
+  \uses{thm:hom_916,thm:half_levi}
+  Take $\omega=\delta^m\eta^{-1}$ on either group, where
+  the matrix determinant is pulled back by $p$. The line
+  character $\chi$ restricts to $\eta$ on $\ker p$ and
+  is trivial on $\widehat U$. In particular it is genuine
+  on the double cover. The character $\chi/\eta$ descends
+  to $P$ and factors through $H$. Its restrictions give the
+  markings of Theorem~\ref{thm:hom_916}, with the same
+  nonemptiness condition for the bijection.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Let $A$ be the algebraic character of $P$ obtained by
+  twisting by $\omega$. Then $\chi/\eta$ is the pullback
+  of $A\delta^{-m}$. This proves both independence of
+  the lift and the assertion on $\ker p$. The descended
+  character is trivial on $U$ because $A$ is algebraic
+  and $\delta=\delta\circ\pi$ there. Now apply
+  Theorem~\ref{thm:half_levi} and the determinant formula.
+\end{proof}
