@@ -1,7 +1,7 @@
 /-
 # Painted Bipartition (PBP)
 
-Reference: [BMSZb] Definition 2.24–2.25; [BMSZ] Definition 3.1.
+Reference: [BMSZb] Definitions 2.8 and 2.24, [BMSZ] Definition 3.1.
 
 A painted bipartition (PBP) τ = (ι, P) × (j, Q) × γ consists of:
 - Two Young diagrams ι and j (the shapes, forming a bipartition)
@@ -9,8 +9,8 @@ A painted bipartition (PBP) τ = (ι, P) × (j, Q) × γ consists of:
 - A root type γ ∈ {B⁺, B⁻, C, D, M}
 
 The painting must satisfy five constraints:
-1. Symbol sets are type-dependent ([BMSZb] Def 2.25)
-2. P and Q have the same •-sub-diagram ([BMSZb] Def 2.3)
+1. Symbol sets are type-dependent ([BMSZb] Def 2.24 (2)–(3))
+2. P and Q have the same •-sub-diagram ([BMSZb] Def 2.24 (1))
 3. Layer monotonicity ↔ layer stripping ([BMSZ] Def 3.1 (1))
 4. Row uniqueness for s, r ([BMSZ] Def 3.1 (2))
 5. Column uniqueness for c, d ([BMSZ] Def 3.1 (3))
@@ -69,13 +69,13 @@ structure PBP where
   /-- Right painted diagram Q (shape = j). -/
   Q : PaintedYoungDiagram
 
-  -- (1) Symbol constraints: [BMSZb] Definition 2.25
+  -- (1) Symbol constraints in [BMSZb] Definition 2.24 (2)–(3)
   /-- Every cell of P is painted with a symbol allowed for (γ, left). -/
   sym_P : ∀ i j, (i, j) ∈ P.shape → (P.paint i j).allowed γ .L
   /-- Every cell of Q is painted with a symbol allowed for (γ, right). -/
   sym_Q : ∀ i j, (i, j) ∈ Q.shape → (Q.paint i j).allowed γ .R
 
-  -- (2) Dot matching: [BMSZb] Definition 2.3 (1)
+  -- (2) Dot matching in [BMSZb] Definition 2.24 (1)
   /-- P and Q have identical •-sub-diagrams: a cell is a •-cell of P
       (i.e., in P.shape and painted •) iff it is a •-cell of Q.
 

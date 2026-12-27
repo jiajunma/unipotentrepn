@@ -2257,17 +2257,11 @@ theorem card_PBPSet_B_primitive_step (r₁ r₂ : ℕ) (rest : DualPart)
   rw [Finset.sum_const, Finset.card_univ]
   rfl
 
-/-! ## α-Class Count Identities
+/-! ## The three classes for B
 
-Reference: `lean/docs/blueprints/B_balanced_fiber_structure.md`.
-
-For B-type PBPs on dp shape, `countPBP_B(dp) = (dd_α, rc_α, ss_α)` where:
-- `dd_α = |{σ ∈ B⁺ ∪ B⁻ : Q_bot σ = d}|`
-- `rc_α = |{σ ∈ B⁺ : Q_bot σ ≠ d}| + |{σ ∈ B⁻ : Q_bot σ = r}|`
-- `ss_α = |{σ ∈ B⁻ : (Q_bot σ).layerOrd ≤ 1}|`  (i.e., Q_bot ∈ {•, s})
-
-These identities (A1, A2, A3 below) are admitted; numerically verified for dp up to size 24.
-See `tools/verify_countB_components.py`. -/
+The combined induction in `card_B_combined` computes the total, the number with
+bottom right letter d, and the number on the B⁻ side with bottom right letter
+a dot or s. The remaining class is obtained by subtraction. -/
 
 /-! ### γ-swap symmetries for Q_bot predicates
 
@@ -3218,31 +3212,13 @@ private theorem card_Bplus_SS_eq_Bminus_SS (μP μQ : YoungDiagram) :
       · simp [PBP.swapBplusBminus]
   }
 
-/-! ### Per-class fiber sizes for balanced step
+/-! ### Fiber sizes at a balanced pair
 
-In the balanced case (r₂ ≤ r₃), each sub-PBP σ at rest level has a fiber at the new
-level whose size depends on `σ.Q_bot` (the top entry of Q col 0):
-
-| σ.Q_bot class     | fiber size |
-|-------------------|------------|
-| .d (layerOrd 4)   | 4k         |
-| .r (layerOrd 2)   | 4k - 2     |
-| .lo ≤ 1 ({•, s})  | 2k - 1     |
-
-where k = (r₁ - r₂) / 2 + 1. These are empirically verified for all tested dp cases
-(`tools/verify_all_B_lemmas.py`, 82 cases). See blueprint
-`lean/docs/blueprints/B_balanced_fiber_structure.md`.
-
-Building each per-class fiber lemma requires a `ValidCol0_B_balanced` refinement
-of the primitive case's `ValidCol0_B`, parameterized by the boundary Q_bot value.
-The primitive case's infrastructure (lines 885-1930) is ~700 lines; the balanced
-refinement would be of comparable size.
-
-**Status**: Per-class fiber lemmas admitted as focused axioms
-(`fiber_card_B_bal_Qd`, `fiber_card_B_bal_Qr`, `fiber_card_B_bal_Qlow`).
-The Phase 3 aggregate theorem `card_B_bal_grouped_fiber` is DERIVED from these
-three fiber lemmas via combinatorial decomposition (Finset.sum split by Q_bot class).
--/
+Write k = (r₁ - r₂) / 2 + 1. The bottom cell of the new first right column
+after double descent determines how many pairs of columns can be restored.
+The proofs are `fiber_card_B_bal_Qd` (4k), `fiber_card_B_bal_Qr` (4k - 2)
+and `fiber_card_B_bal_Qlow` (2k - 1). See
+`lean/docs/blueprints/B_balanced_fiber_structure.md`. -/
 
 /-- **γ-swap for Q_bot = r**: B⁺ and B⁻ have the same count of PBPs with `Q_bot = r`.
     Mirrors `card_Bplus_Qbot_d_eq_Bminus_Qbot_d`; proof is identical modulo the
@@ -3284,48 +3260,11 @@ private theorem card_Bplus_Qbot_r_eq_Bminus_Qbot_r (μP μQ : YoungDiagram) :
       · simp [PBP.swapBplusBminus]
   }
 
-/-! ### Balanced case fiber closure path
+/-! ### Restoring the first columns
 
-In balanced (r₂ ≤ r₃), the primitive lemma `fiber_card_B_primitive` does NOT apply:
-its hypothesis `hprimQ : ∀ j ≥ 1, μQ.colLen j ≤ μP.colLen 0 - 1` is FALSE because
-μQ.shiftLeft.colLen 0 = r₃/2 ≥ r₂/2 = μP.colLen 0.
-
-The closure path for each Qd/Qr/Qlow lemma requires:
-
-**Step 1**: Define `ValidCol0_B_bal (σ) (Q_bot)` = a subtype of `ValidCol0_B hP hQ`
-  (where hP = μP.colLen 0 = r₂/2, hQ = μQ.colLen 0 = r₁/2), whose elements `v`
-  also satisfy mono_Q against σ's col 0 in the overlap region:
-    ∀ i < min(hP, σ.Q.colLen 0), (liftCol0Q_B hP hQ v i).layerOrd ≤ σ.Q.paint i 0.layerOrd
-
-**Step 2**: Prove fiber ≤ ValidCol0_B_bal via col-0 extraction + mono_Q on τ.
-  Requires showing that for any τ ∈ fiber(σ), the extracted v satisfies the
-  balanced admissibility (from τ.mono_Q applied to new col 0 vs col 1 = σ.col 0).
-
-**Step 3**: Prove ValidCol0_B_bal ≤ fiber via a balanced lift construction
-  `liftPBP_B_bal σ v (h_adm : admissible)`. Parallel to `liftPBP_B` but uses
-  h_adm to handle mono_Q between col 0 and col 1. Also needs row_s, row_r
-  handling: in balanced case, non-dot rows in Q col 0 CAN overlap with col ≥ 1,
-  so `row_s` (equal non-dot rows must have equal j's) may fire. Requires
-  additional constraints: if σ.Q(i, 0) = .s, then v's col 0 at row i must NOT be .s
-  (since v.Q(i, 0) = σ.Q(i, 0) = .s would contradict row_s). Similarly for .r.
-  These row_s/row_r constraints further restrict ValidCol0_B_bal.
-
-**Step 4**: Count |ValidCol0_B_bal (σ) (Q_bot)| by Q_bot trichotomy:
-  - Q_bot = d: max layerOrd cap, row_s/row_r trivially satisfied (no s/r below d
-    row by mono). Count = 4k. Admissibility vacuous for rows below d.
-  - Q_bot = r: cap layerOrd at 2 for overlap rows. Count = 4k - 2 (2 exclusions:
-    d and c at the boundary row).
-  - Q_bot ∈ {•, s}: heavy cap (layerOrd ≤ 1). Count = 2k - 1.
-
-The DSeq enumeration machinery at lines ~2150-2500 (`DSeq_sr`, `DSeq_srd`, `DSeq_last_s_eq`,
-etc.) would be extended with `DSeq_bal_{d,r,low}` variants tracking admissibility.
-
-Each lemma requires ~500 lines; full Phase 3 infrastructure ~1500 lines total.
-Parallels the primitive case's ~650-line infrastructure at lines 880-1930.
-
-Status: all three lemmas admitted as focused sorries. Numerically verified for
-all 82 dp cases up to size 24 via `tools/verify_all_B_lemmas.py`.
--/
+The boundary restrictions come from monotonicity and the prohibition of
+two letters r or two letters s in the same row. The following constructions
+give inverses on each of the three fibers. -/
 
 /-! ### Qd balanced case: key helper lemmas
 
@@ -7851,31 +7790,10 @@ private theorem fiber_alpha_topSym_lo_le_one_count_bal_Qlow {r₁ r₂ : ℕ} {r
     exact Subtype.ext
       (liftPBP_B_bal_Qlow_injective σ hle hP_pos h_hQσ_eq h_weak hlift)
 
-/-! ### Target: balanced double descent theorem
+/-! ### Summing the three fibers
 
-The theorem below is the **structural target** that, once proven, closes the three
-`fiber_card_B_bal_*` lemmas uniformly. It mirrors `card_PBPSet_Bplus_primitive_step_top_Q`
-at line ~2040.
-
-**Differences from primitive**:
-1. `hprimQ` is replaced by the balanced-case shape constraint h_bal.
-2. The RHS is a **sum over σ** (not a product), because the fiber size varies by σ.
-3. A per-σ `ValidCol0_B_bal σ sym` subtype replaces the uniform `ValidCol0_B` with topSym.
-
-**Numerical uniformity**: 82 dp cases verify that for any σ₁, σ₂ with the same
-`Q_bot.layerOrd`-class, `|ValidCol0_B_bal σ₁ sym| = |ValidCol0_B_bal σ₂ sym|`. So the
-per-σ sum collapses to (q_d_comb · 4k + q_r_comb · (4k-2) + q_low_comb · (2k-1)) style.
-
-**Infrastructure needed**:
-- `ValidCol0_B_bal σ sym` type (~50 lines, subtype of ValidCol0_B with admissibility).
-- `liftPBP_B_bal σ v h_adm` construction (~400 lines, balanced version of liftPBP_B).
-- Round-trip + injectivity (~300 lines).
-- Per-class card (~300 lines, three instances).
-
-See `lean/docs/blueprints/balanced_double_descent_theorem.md` for full outline.
-
-**Status**: Not yet implemented. The three fiber sorries above (`fiber_card_B_bal_Qd`,
-`fiber_card_B_bal_Qr`, `fiber_card_B_bal_Qlow`) stand in for this theorem. -/
+Group the smaller paintings by their bottom right letter and then restore
+the two labels. The sizes need only be constant within each class. -/
 
 /-- **Balanced fiber identity**: in balanced case, the total count of
     new B⁺ ∪ B⁻ PBPs decomposes as a sum over sub-PBPs grouped by their Q_bot:
@@ -9442,10 +9360,7 @@ private theorem card_B_combined (dp : DualPart)
 /-- **α-class DD count**: combined B⁺ ∪ B⁻ PBPs with Q column 0 bottom = d
     equals `countPBP_B(dp).1`.
 
-    Previously had a scoped sorry for the balanced case. Now closed by delegating
-    to `card_B_combined` which proves Total + A1 + A3 jointly via structural
-    induction. The `h_total` parameter is kept for backward compatibility with
-    existing callers but is now unused (Total is derived internally). -/
+    The simultaneous induction in `card_B_combined` also supplies the total. -/
 private theorem card_B_DD_alpha_eq_countB_dd (dp : DualPart)
     {μP μQ : YoungDiagram}
     (hP : μP.colLens = dpartColLensP_B dp)
@@ -9470,8 +9385,7 @@ private theorem card_B_DD_alpha_eq_countB_dd (dp : DualPart)
     This is the "tail-s ⟹ γ=B⁻" identity.
     Used by Prop10_8_M.lean's `card_Bminus_bottom_lo_le_one_eq_ss` for M balanced.
 
-    Previously had a scoped sorry for the inductive case. Now closed by delegating
-    to `card_B_combined`. -/
+    Apply the SS component of `card_B_combined`. -/
 theorem card_B_SS_alpha_eq_countB_ss (dp : DualPart)
     {μP μQ : YoungDiagram}
     (hP : μP.colLens = dpartColLensP_B dp)
@@ -9485,16 +9399,9 @@ theorem card_B_SS_alpha_eq_countB_ss (dp : DualPart)
       (countPBP_B dp).2.2 :=
   ((card_B_combined dp hP hQ hsort heven hpos).2 hQ_pos).2
 
-/-- **Proposition 10.11 for B type:**
-    card(PBPSet .Bplus μP μQ) + card(PBPSet .Bminus μP μQ) = tripleSum(countPBP_B dp).
-
-    Proved by structural induction on `dp`.
-    - Empty base case: trivial.
-    - Singleton `[r₁]`: via `card_PBPSet_B_singleton`.
-    - `r₁ :: r₂ :: rest`:
-      - Primitive (r₂ > rest.head?.getD 0): via `card_PBPSet_B_primitive_step`.
-      - Balanced (r₂ ≤ rest.head?.getD 0): **admitted** — requires per-tail-class
-        fiber analysis with corrected α-dependent tail classes (Prop 10.9(b)). -/
+/-- Counting Proposition 10.11 at (1,1) for the two B labels together.
+    In the balanced branch use the DD and SS counts of the shorter diagram
+    to recover the RC count and apply the class-dependent fibre formulas. -/
 theorem card_PBPSet_B_eq_tripleSum_countPBP_B (dp : DualPart) (μP μQ : YoungDiagram)
     (hP : μP.colLens = dpartColLensP_B dp)
     (hQ : μQ.colLens = dpartColLensQ_B dp)

@@ -256,13 +256,11 @@ lemma sorted_tail₂ {r₁ r₂ : ℕ} {rest : DualPart}
   have h1 : (r₂ :: rest).Pairwise (· ≥ ·) := (List.pairwise_cons.mp hp).2
   exact ((List.pairwise_cons.mp h1).2).sortedGE
 
-/-! ## Triple-valued per-tc step theorems (with sorry for gaps)
+/-! ## Recursion by tail class
 
-The triple `(dd, rc, ss)` from `countPBP_D` matches `(card(PBPSet_tc DD), card(PBPSet_tc RC),
-card(PBPSet_tc SS))` at each recursive step. -/
+The three entries count paintings in the classes DD, RC and SS. -/
 
-/-- **Gap 1 (technical)**: Primitive per-tc step.
-    Proved from `card_PBPSet_D_primitive_step` + IH on total. -/
+/-- At a primitive step every inner diagram admits all three tail classes. -/
 theorem card_PBPSet_D_primitive_tripleSum {μP μQ : YoungDiagram}
     (hQP : μQ.colLen 0 ≤ μP.colLen 0) (hk_pos : 1 ≤ μP.colLen 0 - μQ.colLen 0)
     (h_prim : μQ.colLen 0 ≥ (YoungDiagram.shiftLeft μP).colLen 0) :
@@ -272,9 +270,8 @@ theorem card_PBPSet_D_primitive_tripleSum {μP μQ : YoungDiagram}
   rw [tripleSum]
   exact card_PBPSet_D_primitive_step _ h_prim rfl hQP hk_pos
 
-/-- **Gap 2 (main technical gap)**: Balanced per-tc step.
-    Needs: `card(PBPSet_tc DD shifted) = dd'` and `card(PBPSet_tc RC shifted) = rc'`
-    from the inductive triple. This requires per-tc fiber analysis for RC_sub σ. -/
+/-- At a balanced step the inner DD and RC counts multiply different tail sums.
+    No inner diagram of class SS contributes. -/
 theorem card_PBPSet_D_balanced_tripleSum {μP μQ : YoungDiagram}
     (hQP : μQ.colLen 0 ≤ μP.colLen 0) (hk_pos : 1 ≤ μP.colLen 0 - μQ.colLen 0)
     (h_bal : μP.shiftLeft.colLen 0 = μQ.colLen 0 + 1)
@@ -294,10 +291,10 @@ theorem card_PBPSet_D_balanced_tripleSum {μP μQ : YoungDiagram}
 
 /-! ## Main theorem: dp → card matching -/
 
-/-! Main theorem: For sorted dp with all entries ≥ 3,
-    `card(PBPSet .D μP μQ) = tripleSum(countPBP_D dp)`.
+/-! ## Base cases for the type D recurrence
 
-    Sorries: singleton (arithmetic), pair step (balanced triple match). -/
+The induction in `card_PBPSet_D_combined` proves the total and the
+three class counts together, including rows of length one. -/
 
 /-- Base case: dp = []. -/
 theorem card_PBPSet_D_eq_tripleSum_nil {μP μQ : YoungDiagram}

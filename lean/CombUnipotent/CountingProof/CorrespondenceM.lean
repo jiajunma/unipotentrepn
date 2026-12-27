@@ -800,32 +800,17 @@ theorem descentMB_injective (μP μQ : YoungDiagram) :
     (PaintedYoungDiagram.ext' (τ₁.prop.2.2.trans τ₂.prop.2.2.symm)
       (funext fun i => funext fun j => hQ i j)))
 
-/-! ## M→B descent image characterization -/
+/-! ## M→B descent image
+
+The inverse and the inductive counts appear in `Prop10_8_M.lean`.
+In the strict case `descent_bijective_primitive` covers all paintings on the
+target shapes. At a tie `descent_image_balanced` excludes exactly the SS class. -/
 
 /-- M→B descent target: B⁺ or B⁻ type PBP with shifted shapes.
     The target type (B⁺ vs B⁻) depends on whether c appears in P col 0.
     Uses descentType_M from Descent.lean. -/
 noncomputable def descentMB_targetType (τ : PBP) (hγ : τ.γ = .M) : RootType :=
   PBP.descentType_M τ hγ
-
-/-! ## M→B descent image characterization
-
-The following properties of M→B descent are USED by the inductive step
-(card_PBPSet_M_inductive_step) but are subsumed by that admitted theorem.
-The mathematical arguments are:
-
-- **Primitive (r₁ > r₂):** Every B-type PBP on the target shapes has an M
-  preimage via the lift construction (mirrors liftCD_PBP).
-  Reference: [BMSZb] Proposition 10.8(a).
-
-- **Balanced (r₁ = r₂):** The descent image is exactly {τ' | tailClass_B ≠ SS}.
-  No M-type PBP descends to a B PBP with tail symbol s.
-  Reference: [BMSZb] Proposition 10.8(b).
-
-- **Lift construction** (liftMB_PBP): The partial inverse of descent, building
-  an M-type PBP from a B-type PBP by prepending a column to P and refilling Q
-  with dots. This is a ~200 line construction with 12 proof obligations,
-  analogous to liftCD_PBP in CorrespondenceC.lean. -/
 
 /-! ## Base case: M-type singleton
 
@@ -1542,9 +1527,8 @@ private lemma liftPaintP_BM_ne_d (σ : PBP) (hγ : σ.γ = .Bplus ∨ σ.γ = .B
         (rcases hsym with h | h <;> rw [h] <;> decide)
     · rw [σ.P.paint_outside i j' hmem]; decide
 
-/-- Raw PBP for B→M lift. Several PBP proof obligations admitted.
-    Mirrors liftCD_raw in CorrespondenceC.lean.
-    Computationally verified for dual partitions up to size 24. -/
+/-- Lift a B painting to the metaplectic shape under the cross-column
+    and bottom-cell conditions of the descent image. -/
 noncomputable def liftMB_raw (σ : PBP) (hγ : σ.γ = .Bplus ∨ σ.γ = .Bminus)
     (μP μQ : YoungDiagram) (hPsh : σ.P.shape = YoungDiagram.shiftLeft μP)
     (hQsh : σ.Q.shape = μQ)

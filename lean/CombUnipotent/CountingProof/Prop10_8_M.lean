@@ -1635,9 +1635,8 @@ private theorem card_M_eq_card_B_target (μP μQ : YoungDiagram)
   descent_bijective_primitive h_sub h_QleP h_prim
 
 
-/-- The B⁺/B⁻ PBP count on target shapes equals tripleSum(countPBP_B(r₂::rest)).
-    Admitted: requires connecting non-standard B shapes with countPBP_B formula.
-    Computationally verified for dual partitions up to size 24. -/
+/-- Identify the target shapes with those for the B count on `r₂ :: rest`.
+    The two labels together give the sum of its three tail counts. -/
 private theorem card_B_target_eq_tripleSum (r₁ r₂ : ℕ) (rest : DualPart)
     (μP μQ : YoungDiagram)
     (hP : μP.colLens = dpartColLensP_M (r₁ :: r₂ :: rest))
@@ -1741,8 +1740,7 @@ private lemma shiftLeft_P_le_Q_of_M (r₁ : ℕ) (dp : DualPart)
 /-- B-type P ≤ Q: for a sorted even positive dual partition dp,
     the Young diagram with column lengths dpartColLensP_B dp is contained
     in the Young diagram with column lengths dpartColLensQ_B dp.
-    This is because P takes the smaller even-indexed rows and Q takes the larger odd-indexed rows.
-    Admitted: standard B-type shape inequality. Computationally verified up to size 24. -/
+    The even-indexed rows for P are bounded by the preceding odd-indexed rows for Q. -/
 private lemma yd_PB_le_QB (dp : DualPart)
     (hsort : dp.SortedGE)
     (heven : ∀ r ∈ dp, Even r)
@@ -2028,12 +2026,8 @@ theorem card_PBPSet_M_balanced_step (r₁ r₂ : ℕ) (rest : DualPart)
       dd + rc :=
   liftBM_card_balanced r₁ r₂ rest μP μQ hP hQ hsort heven hpos h_bal
 
-/-- **M-type inductive step.**
-    Reduces to primitive or balanced case, then applies the corresponding
-    admitted theorem and algebraic identity from `countPBP_M`.
-
-    Computationally verified for all dual partitions up to size 24 (test_verify_drc.py).
-    Reference: [BMSZb] Proposition 10.8 + 10.12. -/
+/-- Counting Propositions 10.8 and 10.12 for the metaplectic recurrence.
+    The primitive case takes the full B count and the balanced case keeps DD and RC. -/
 theorem card_PBPSet_M_inductive_step (r₁ r₂ : ℕ) (rest : DualPart)
     (μP μQ : YoungDiagram)
     (hP : μP.colLens = dpartColLensP_M (r₁ :: r₂ :: rest))

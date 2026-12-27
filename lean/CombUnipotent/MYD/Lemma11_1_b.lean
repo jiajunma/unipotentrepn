@@ -1,38 +1,15 @@
 /-
-# Lemma 11.1(b): Concrete PBPExt at r₁(Ǒ) = 1 with cardinality match
+# Counting type D paintings for an all-ones dual partition
 
-Reference: [BMSZ] Lemma 11.1(b) — bijection between
-`PBP^ext_★(Ǒ) × ℤ/2ℤ` and `{(a, b) ∈ ℤ × ℤ : |a| + |b| = |O|}` when `r₁(Ǒ) ≤ 1`.
+For Ǒ = (1^(2m+2)) the BV columns are (2,1^(2m)). The first row of O
+therefore has length 2m+1. Only m = 0 is a one-column orbit.
 
-This file constructs the **PBP side** at the meaningful stratum `r₁(Ǒ) = 1`
-for `★ = D` (the case where the cardinality match is non-trivial), and shows
-the cardinality matches `SignTargetSet N` so that
-`lemma_11_1_b_bijection_concrete` can be applied.
-
-## Setup
-
-For `★ = D` with `r₁(Ǒ) = 1`, the dual partition `Ǒ` is the all-ones list
-`List.replicate (2*m+2) 1` (length `2(m+1) ≥ 2`, all entries `= 1`).
-The orbit `O = BV-dual(Ǒ)` is a single column of height `N = 2(m+1)`.
-
-`PBP^ext_D(Ǒ) = PBPSet .D μP μQ` where `μP, μQ` are the column-length-derived
-Young diagrams from `Ǒ` (no PP fanout, since the all-ones dp has no admissible
-primitive pairs at the descent level: tail symbols are only `s` or `dot`).
-
-## Main results
-
-- `countPBP_D_replicate_2_succ_succ`: the recursive formula evaluates to
-  `(1, 2m+2, 2m+1)` on `List.replicate (2m+2) 1`.
-- `tripleSum_countPBP_D_replicate_2_succ_succ`: total count is `4m + 4 = 4(m+1)`.
-- `PBPExt_at_r1_eq_1_D_card`: `Fintype.card (PBPSet .D μP μQ) = 4m + 4`.
-- `PBPExt_at_r1_eq_1_D_card_match_concrete`: the form
-  `card (PBPSet .D μP μQ × Fin 2) = if N = 0 then 1 else 4*N` for `N = 2(m+1)`.
-  This is exactly the cardinality hypothesis `lemma_11_1_b_bijection_concrete`
-  consumes.
-
-For `★ ∈ {B+, B-}` at `r₁(Ǒ) = 1`: the constraint forces `Ǒ = []` (since
-B-type requires all even parts), so the bijection is trivial / degenerate.
-Only the D-type case carries content here.
+This file proves cardinality identities. The names with r₁ = 1 refer
+to the *dual partition* Ǒ. Construction, Lemma 11.1 instead imposes
+r₁(O) ≤ 1. See MYD/OrthogonalBase.lean for the actual B and D
+bijections and the proof that the first mark on this all-ones family
+misses the target for m > 0. The conditional finite-set theorem below
+does not construct the paper's map.
 -/
 import CombUnipotent.MYD
 import CombUnipotent.CountingProof.Correspondence
