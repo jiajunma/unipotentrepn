@@ -1,0 +1,83 @@
+\chapter{Determinant twists on the geometric cycles}
+\label{chap:good_character}
+
+\begin{proposition}[The two signs on a filtered representation]
+  \label{prop:gg_twist}
+  \lean{BMSZ.Theory.GoodCharacter.orbit, BMSZ.Theory.GoodCharacter.twist, BMSZ.Theory.GoodCharacter.law}
+  \leanok
+  \uses{prop:family_lines,thm:reflection_det_source,lem:mark_quadratic}
+  Use the cycle assignment by stabilizer lines on an
+  orthogonal stage. Suppose a unitary character $\chi$
+  restricts on the maximal compact subgroup to
+  $\det_{+}^{\,a}\det_{-}^{\,b}$, where $a,b\geq 0$.
+  If this assignment reads $v$ on $X$, it reads
+  \[
+    \operatorname{Tw}_{(-1)^a,(-1)^b}(v)
+    \qquad\text{on }\chi\otimes X.
+  \]
+  In particular the full determinant changes both signs and
+  the negative block determinant changes the second sign.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The character is quadratic by Lemma~\ref{lem:mark_quadratic}.
+  Keep the filtration witnessing the reading on $X$. The
+  path doubling identity and Theorem~\ref{thm:reflection_det_source}
+  give a good filtration for the twist with the displayed
+  change on the compact stabilizer. Multiplicity one is
+  preserved since both factors are signs. Strong continuity
+  follows by scalar multiplication. For the compact averages
+  multiply the original continuous averaging function by
+  $k\mapsto\chi(k^{-1})$. This supplies both domain
+  conditions of Proposition~\ref{prop:family_lines}, which
+  gives the asserted reading. Take $(a,b)=(1,1)$ and $(0,1)$.
+\end{proof}
+
+\begin{lemma}[The scope of the character laws]
+  \label{lem:gg_scope}
+  \lean{BMSZ.Theory.GoodCharacter.Geometric, BMSZ.Theory.GoodCharacter.expanded, BMSZ.Theory.GoodCharacter.expandedAssumptions, BMSZ.Theory.GoodCharacter.catalog, BMSZ.Theory.GoodCharacter.registered, BMSZ.Theory.GoodCharacter.stage, BMSZ.Theory.GoodCharacter.covered, BMSZ.Theory.GoodCharacter.smoothness, BMSZ.Theory.GoodCharacter.special}
+  \leanok
+  \uses{prop:gg_twist,lem:gp_chart}
+  One can enlarge the scope of the character laws to every
+  stage whose cycle assignment is given by stabilizer lines.
+  This includes every good-parity parameter of the catalog.
+  It preserves the smooth categories, dual pairs and the
+  predicate of special unipotence in (2.2).
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the old scope keep the given law. For each additional
+  stage apply Proposition~\ref{prop:gg_twist} in the
+  orthogonal cases, the only ones in which the law has
+  content. The stage of Lemma~\ref{lem:gp_chart} uses
+  precisely the line assignment for the dual orbit.
+  The enlarged scope keeps the same real form and
+  enveloping algebra with the same Duflo ideal.
+\end{proof}
+
+\begin{theorem}[The good-parity rows with geometric character actions]
+  \label{thm:gg_rows}
+  \lean{BMSZ.Theory.GoodCharacter.family, BMSZ.Theory.GoodCharacter.Data, BMSZ.Theory.GoodCharacter.Data.rows, BMSZ.Theory.GoodCharacter.Data.label, BMSZ.Theory.GoodCharacter.Data.member, BMSZ.Theory.GoodCharacter.Data.row, BMSZ.Theory.GoodCharacter.Data.bijective, BMSZ.Theory.GoodCharacter.Data.unitary}
+  \leanok
+  \uses{lem:gg_scope,thm:gs_reduced,prop:gp_actual}
+  In Theorem~\ref{thm:gs_reduced} one may drop registration
+  of the determinant laws. Each computed label is special
+  unipotent, has the predicted cycle and admits a positive
+  invariant Hermitian form. With the original translation
+  and restriction data at the wall, the labels give a
+  bijection onto the isomorphism classes and the invariant
+  central equations and associated-variety test imply
+  unitarizability.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Retain the origin tests and their line reading. In
+  positive dimension at least two retain the doubled
+  families, including the specified oscillator, differential
+  and principal series data. The scope extension of
+  Lemma~\ref{lem:gg_scope} leaves each of these unchanged.
+  Apply Theorem~\ref{thm:gs_reduced}. The wall still tests
+  the same differentiated actions and two-sided ideals.
+  Proposition~\ref{prop:gp_actual} therefore applies on the
+  original representatives.
+\end{proof}

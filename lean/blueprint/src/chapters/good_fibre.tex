@@ -1,0 +1,70 @@
+\chapter{The coefficient of the zero orbit}
+\label{chap:good_fibre}
+
+\begin{lemma}[The unique signed point]
+  \label{lem:gf_point}
+  \lean{BMSZ.Theory.GoodFibre.width, BMSZ.Theory.GoodFibre.value, BMSZ.Theory.GoodFibre.fits, BMSZ.Theory.GoodFibre.typed, BMSZ.Theory.GoodFibre.zero, BMSZ.Theory.GoodFibre.representative, BMSZ.Theory.GoodFibre.unique}
+  \leanok
+  \uses{prop:go_reduced}
+  In defining dimension at most one suppose that $0$
+  has the required columns. The set of signed points
+  consists of the single point underlying $E_0$. This
+  mark has the required type and fits the zero matrix.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ranks of first powers force every representative
+  to vanish. At zero the kernel-end pieces of length one
+  are precisely the two grading eigenspaces, and all
+  longer pieces vanish. Thus the only nonzero row that
+  can occur has widths $(p,q)$. This is the unmarked
+  diagram of $E_0$ in both signatures of type B. In
+  dimension zero it is empty. Equality of these widths
+  at every row is equality of signed points, including
+  the convention on trailing zero rows.
+\end{proof}
+
+\begin{proposition}[The normalized fibre]
+  \label{prop:gf_coefficient}
+  \lean{BMSZ.Theory.GoodFibre.multiple_zero, BMSZ.Theory.GoodFibre.line, BMSZ.Theory.GoodFibre.reading, BMSZ.Theory.GoodFibre.term, BMSZ.Theory.GoodFibre.sum, BMSZ.Theory.GoodFibre.reduced}
+  \leanok
+  \uses{lem:gf_point,prop:go_valid,thm:cycle_formula}
+  The reduced cycle of the initial graded module is
+  $[E_0]$ with coefficient one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  By polynomial evaluation at zero the maximal ideal
+  there annihilates the whole graded module. Its fibre
+  is the original line. Its stabilizer character is
+  $\eta$ because the quotient map intertwines the
+  scalar actions. Dividing by $\eta$ leaves the product
+  of determinants with empty support. This gives the
+  positive signs of $E_0$. The formula for a
+  one-dimensional fibre gives the term $[E_0]$.
+  Lemma~\ref{lem:gf_point} reduces the sum to this term.
+  The first power of the orbit ideal kills the module,
+  so the thickened assignment agrees with this sum.
+\end{proof}
+
+\begin{theorem}[Initial cycle for every painting]
+  \label{thm:gf_rows}
+  \lean{BMSZ.Theory.GoodFibre.computed, BMSZ.Theory.GoodFibre.origin, BMSZ.Theory.GoodFibre.Data, BMSZ.Theory.GoodFibre.Data.rows, BMSZ.Theory.GoodFibre.Data.row, BMSZ.Theory.GoodFibre.Data.classification}
+  \leanok
+  \uses{prop:gf_coefficient,prop:go_reduced,thm:gg_rows}
+  For a painted stage of dimension at most one each
+  correct initial line has its prescribed cycle in
+  the actual assignment by stabilizer lines. The
+  good-parity classification of Theorem~\ref{thm:gg_rows}
+  consequently requires only the registered primitive
+  ideal tests at these stages. The doubled families
+  in higher dimensions and the translation and
+  restriction problems remain inputs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:gf_coefficient} supplies the
+  reduced value in Proposition~\ref{prop:go_reduced}.
+  The resulting reading and the orbit tests give the
+  initial row used by Theorem~\ref{thm:gg_rows}.
+\end{proof}

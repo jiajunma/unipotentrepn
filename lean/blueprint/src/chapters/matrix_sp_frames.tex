@@ -1,0 +1,118 @@
+\chapter{Symplectic and quaternionic weight bases}
+\label{chap:matrix_sp_frames}
+
+Write $K=JL$. It is antilinear and satisfies $K^2=\epsilon$.
+The two actions on a weight of a real infinitesimal element
+are multiplication by $-1$ for $K$ and complex conjugation for
+$J$. The following construction keeps track of their coefficients
+as well as the underlying permutations.
+
+\begin{lemma}[A model from two commuting involutions]
+  \label{lem:matrix_sp_data}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Data, BMSZ.Counting.RealMatrix.Standard.Frame, BMSZ.Counting.RealMatrix.Standard.recover, BMSZ.Counting.RealMatrix.Standard.carries_B, BMSZ.Counting.RealMatrix.Standard.isometry_iff, BMSZ.Counting.RealMatrix.Standard.Frame.coords_J, BMSZ.Counting.RealMatrix.Standard.Frame.coords_K, BMSZ.Counting.RealMatrix.Standard.Frame.coords_h, BMSZ.Counting.RealMatrix.Standard.Frame.iso, BMSZ.Counting.RealMatrix.Standard.Frame.signature}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Data.J, BMSZ.Counting.RealMatrix.Standard.Data.K, BMSZ.Counting.RealMatrix.Standard.Data.L, BMSZ.Counting.RealMatrix.Standard.Data.J_sq, BMSZ.Counting.RealMatrix.Standard.Data.K_sq, BMSZ.Counting.RealMatrix.Standard.Data.JK, BMSZ.Counting.RealMatrix.Standard.Data.L_sq, BMSZ.Counting.RealMatrix.Standard.Data.JL, BMSZ.Counting.RealMatrix.Standard.Data.LJ, BMSZ.Counting.RealMatrix.Standard.Data.B, BMSZ.Counting.RealMatrix.Standard.Data.B_swap, BMSZ.Counting.RealMatrix.Standard.Data.B_J, BMSZ.Counting.RealMatrix.Standard.Data.B_K, BMSZ.Counting.RealMatrix.Standard.Data.B_L, BMSZ.Counting.RealMatrix.Standard.Data.hermitian, BMSZ.Counting.RealMatrix.Standard.Data.space, BMSZ.Counting.RealMatrix.Standard.Data.K_eq, BMSZ.Counting.RealMatrix.Standard.Data.J_letter, BMSZ.Counting.RealMatrix.Standard.Data.K_letter, BMSZ.Counting.RealMatrix.Standard.Data.L_letter, BMSZ.Counting.RealMatrix.Standard.Data.unit}
+  \leanok
+  Let $P,\sigma$ be commuting involutions of a finite set.
+  Choose signs $k_i$ and phases $j_i$ of absolute value one with
+  \[
+    k_{Pi}=\epsilon k_i,\qquad j_{\sigma i}=\epsilon d j_i,
+    \qquad k_i j_{Pi}=\overline{j_i} k_{\sigma i}.
+  \]
+  In the coordinate basis put
+  \[
+    K e_i=k_i e_{Pi},\qquad J e_i=j_i e_{\sigma i},\qquad
+    L=\epsilon d JK,\qquad
+    B(x,y)=d\sum_i k_i x_i y_{Pi}.
+  \]
+  These data give a classical space with the usual positive
+  Hermitian form. An orthonormal basis of another space with
+  the same signs and these $J,K$ tables gives an isometry.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The three relations imply $K^2=\epsilon$, $J^2=\epsilon d$
+  and $JK=KJ$. Thus $JL=K$ and $L^2=d$. Changing indices by
+  $P$ gives the symmetry of $B$. Compatibility with $J$ follows
+  from $k_{\sigma i}j_i j_{Pi}=k_i$. Substitution gives
+  $B(Lx,Jy)=\sum_i x_i\overline{y_i}$. In every such space,
+  $B(x,Ky)=d h(x,y)$. Since $K$ is surjective, preservation of
+  $h$ and $K$ implies preservation of $B$.
+\end{proof}
+
+\begin{proposition}[The block tables]
+  \label{prop:matrix_sp_models}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Signs.sp, BMSZ.Counting.RealMatrix.Standard.Signs.qsp, BMSZ.Counting.RealMatrix.Standard.Signs.qso, BMSZ.Counting.RealMatrix.Standard.Signs.phase, BMSZ.Counting.RealMatrix.Standard.Signs.j, BMSZ.Counting.RealMatrix.Standard.Signs.k, BMSZ.Counting.RealMatrix.Standard.Signs.model, BMSZ.Counting.RealMatrix.Standard.Signs.realSympl, BMSZ.Counting.RealMatrix.Standard.Signs.quatSympl, BMSZ.Counting.RealMatrix.Standard.Signs.quatOrth, BMSZ.Counting.RealMatrix.Standard.Signs.sp_signature, BMSZ.Counting.RealMatrix.Standard.Signs.qsp_signature, BMSZ.Counting.RealMatrix.Standard.Signs.qso_signature}
+  \lean{BMSZ.Counting.RealMatrix.Standard.Data.balanced, BMSZ.Counting.RealMatrix.Standard.Data.difference, BMSZ.Counting.RealMatrix.Standard.Data.signature_eq}
+  \leanok
+  \uses{lem:matrix_sp_data}
+  Use $t$ complex pairs, $s+r$ compact axes and $a$ split axes.
+  The side of a weight on its axis is $u=0,1$. On a complex
+  pair let $b=0,1$ distinguish the two axes. The involution $P$
+  changes $u$. The involution $\sigma$ changes both $b,u$ on a
+  complex pair, changes $u$ on a compact axis, and fixes the
+  split axes pointwise. In the sum convention the coefficients are
+  \[
+    k_i=\epsilon^u,\qquad j_i=
+      \begin{cases}
+        d^b\epsilon^u & \text{on a complex pair},\\
+        \lambda(\epsilon d)^u & \text{on a compact axis},\\
+        1 & \text{on a split axis}.
+      \end{cases}
+  \]
+  If $d=1$, take $\lambda=-1$ on the first $s$ compact axes
+  and $\lambda=1$ on the last $r$. If $d=-1$, take
+  $\lambda=\sqrt{-1}$ and $r=0$. Split axes require $\epsilon d=1$.
+  With $n=2t+s+r+a$ the grading signatures are
+  \[
+  \begin{array}{c|c|c|c}
+    &(\epsilon,d)&\text{range}&\text{signature}\\ \hline
+    C,M &(-1,-1)& r=0 &(n,n)\\
+    C^* &(-1,1)& a=0 &(2t+2r,2t+2s)\\
+    D^* &(1,-1)& r=a=0 &(n,n).
+  \end{array}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Check the three relations on each block. For $d=-1$ the
+  grading spaces are exchanged by $J$. For $d=1$ the trace of
+  $L$ receives contributions only from compact axes. Each
+  contributes $2\lambda$, so the difference is $2r-2s$.
+\end{proof}
+
+\begin{theorem}[Adapted coordinates on the original space]
+  \label{thm:matrix_sp_frame}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.hasPhase, BMSZ.Counting.RealMatrix.Regular.Element.phase_partner, BMSZ.Counting.RealMatrix.Regular.Element.color, BMSZ.Counting.RealMatrix.Regular.Element.orbitIndex, BMSZ.Counting.RealMatrix.Regular.Element.forward, BMSZ.Counting.RealMatrix.Regular.Element.color_phase, BMSZ.Counting.RealMatrix.Regular.Element.Layout, BMSZ.Counting.RealMatrix.Regular.Element.layout}
+  \lean{BMSZ.Counting.RealMatrix.Regular.Element.Layout.data, BMSZ.Counting.RealMatrix.Regular.Element.Layout.seed, BMSZ.Counting.RealMatrix.Regular.Element.Layout.seed_eigen, BMSZ.Counting.RealMatrix.Regular.Element.Layout.v, BMSZ.Counting.RealMatrix.Regular.Element.Layout.eigen, BMSZ.Counting.RealMatrix.Regular.Element.Layout.orthogonal, BMSZ.Counting.RealMatrix.Regular.Element.Layout.partner, BMSZ.Counting.RealMatrix.Regular.Element.Layout.basis, BMSZ.Counting.RealMatrix.Regular.Element.Layout.conjugate_plane, BMSZ.Counting.RealMatrix.Regular.Element.Layout.conjugate_split, BMSZ.Counting.RealMatrix.Regular.Element.Layout.conjugate, BMSZ.Counting.RealMatrix.Regular.Element.Layout.frame, BMSZ.Counting.RealMatrix.Regular.Element.Layout.iso, BMSZ.Counting.RealMatrix.Regular.Element.Layout.signature, BMSZ.Counting.RealMatrix.Regular.Element.Layout.eigen_letter}
+  \leanok
+  \uses{prop:matrix_sp_models,thm:matrix_lie_cartan}
+  Suppose the defining space has even dimension. Let $X$ be
+  a real Lie algebra element commuting with its Cartan transform
+  and having simple spectrum. There is an isometry to a model
+  of Proposition~\ref{prop:matrix_sp_models} taking the weight
+  lines of $X$ to the coordinate lines.
+\end{theorem}
+\begin{proof}
+  \leanok
+  One can choose $X$ generically in a full rank toral family as
+  in Theorem~\ref{thm:matrix_lie_cartan}. Negation has no fixed
+  point on the simple spectrum by parity. Group the weights by
+  negation and conjugation. A real weight requires $J^2=1$,
+  since an antilinear map on a complex line squares to a
+  nonnegative scalar. Choose a real unit vector on one of its
+  two lines. On a purely imaginary weight line $L$ has an
+  eigenvalue $\lambda$ satisfying $\lambda^2=d$. On the partner
+  the eigenvalue is $\overline{\lambda}$ by commutation with
+  $K$. When $d=-1$ this gives exactly one line with eigenvalue
+  $\sqrt{-1}$, which we choose first. When $d=1$ both lines
+  have the same sign and we sort the pairs accordingly.
+
+  Choose a unit vector $v$ on the first line of a compact axis
+  or a complex pair. On a complex pair use $dLv$ as first
+  vector of the second axis. Apply $K$ to all first vectors to
+  obtain their partners. The identities $K(dLv)=Jv$ and
+  $J(dLv)=dKv$ give the complex row of the table. On a
+  compact axis $Jv=\lambda Kv$. All these vectors are unit
+  vectors on distinct eigenspaces. They are an orthonormal basis
+  by normality. Lemma~\ref{lem:matrix_sp_data} now applies.
+\end{proof}

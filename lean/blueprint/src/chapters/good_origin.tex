@@ -1,0 +1,104 @@
+\chapter{The initial lines and the zero orbit}
+\label{chap:good_origin}
+
+\begin{lemma}[The one-step filtration]
+  \label{lem:go_filter}
+  \lean{BMSZ.Theory.GoodOrigin.layers, BMSZ.Theory.GoodOrigin.projection, BMSZ.Theory.GoodOrigin.kernel, BMSZ.Theory.GoodOrigin.onto, BMSZ.Theory.GoodOrigin.identification, BMSZ.Theory.GoodOrigin.evaluate, BMSZ.Theory.GoodOrigin.tower, BMSZ.Theory.GoodOrigin.finite, BMSZ.Theory.GoodOrigin.symbol}
+  \lean{BMSZ.Theory.GoodOrigin.scalar, BMSZ.Theory.GoodOrigin.action, BMSZ.Theory.GoodOrigin.constant, BMSZ.Theory.GoodOrigin.good, BMSZ.Theory.GoodOrigin.compact_action}
+  \leanok
+  Let $Y$ be a smooth line with quadratic character $\chi$.
+  Use $F_0=0$ and $F_n=Y$ for $n\geq 1$. This is a good
+  filtration. Its graded module is canonically $Y$, the
+  compact action is multiplication by $\chi|_K$, and a
+  polynomial $p$ in the matrix coordinates acts by $p(0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Along a one-parameter subgroup a value at $t$ is the
+  square of the value at $t/2$. It acts trivially, so all
+  infinitesimal operators vanish. Evaluating a filtered
+  sequence at degree one is onto. Its kernel consists
+  exactly of the sequences of lower degree, giving the
+  graded identification and its compact action. Each
+  principal symbol vanishes. Polynomial induction now
+  gives the evaluation formula. Finite generation over
+  the polynomial ring follows from finite dimension over
+  $\mathbb C$.
+\end{proof}
+
+\begin{proposition}[The common cover at the origin]
+  \label{prop:go_valid}
+  \lean{BMSZ.Theory.GoodOrigin.lifted, BMSZ.Theory.GoodOrigin.lift_scalar, BMSZ.Theory.GoodOrigin.compatible, BMSZ.Theory.GoodOrigin.algebraic, BMSZ.Theory.GoodOrigin.noetherian, BMSZ.Theory.GoodOrigin.annihilation}
+  \lean{BMSZ.Theory.GoodOrigin.Base, BMSZ.Theory.GoodOrigin.zero_dim, BMSZ.Theory.GoodOrigin.odd_dim, BMSZ.Theory.GoodOrigin.Base.square, BMSZ.Theory.GoodOrigin.Base.compact, BMSZ.Theory.GoodOrigin.Base.valid, BMSZ.Theory.GoodOrigin.root_square}
+  \leanok
+  \uses{lem:go_filter,lem:gp_zero}
+  Suppose that the defining space has dimension at most
+  one. On the linear groups take the trivial character.
+  On the metaplectic cover take the genuine character.
+  The compact action on the graded module extends to
+  the common complexified cover by the square root
+  $\eta$. If the orbit closure contains $0$, this module
+  is in the domain of the geometric cycle map.
+\end{proposition}
+\begin{proof}
+  \leanok
+  By parity only type B can have dimension one. For type M
+  the defining space vanishes. Lemma~\ref{lem:gp_zero}
+  identifies the genuine sign with the compact root, whose
+  square is one. In every linear case the root on the
+  common cover is one. Multiplication by $\eta$ intertwines
+  the polynomial action because conjugation fixes zero.
+  After multiplication by the inverse vacuum factor the
+  action is constant, hence algebraic. The module is
+  Noetherian by Lemma~\ref{lem:go_filter}, and the first
+  power of the orbit ideal kills it.
+\end{proof}
+
+\begin{lemma}[The negative odd initial character]
+  \label{lem:go_sign}
+  \lean{BMSZ.Theory.GoodOrigin.unsigned, BMSZ.Theory.GoodOrigin.untwisted, BMSZ.Theory.GoodOrigin.negative, BMSZ.Theory.GoodOrigin.of_unsigned}
+  \leanok
+  \uses{prop:gg_twist,prop:go_valid}
+  For the initial lines of Proposition~\ref{prop:go_valid},
+  let $E_0$ be empty in dimension zero. In dimension one
+  take $[(1,0)]$ or $[(0,1)]$ according to the signature.
+  If the initial lines have cycle $[E_0]$, then all the
+  correct initial characters of Section~3.4 have their
+  prescribed cycles.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The only further case is the determinant of the
+  negative one-dimensional orthogonal group. Replace its
+  action by the trivial action on the same line. The
+  differential remains compatible by the doubling
+  identity. Apply Proposition~\ref{prop:gg_twist} to
+  restore the determinant. The sign change sends
+  $[(0,1)]$ to $[(0,-1)]$.
+\end{proof}
+
+\begin{proposition}[Reduction to a single graded coefficient]
+  \label{prop:go_reduced}
+  \lean{BMSZ.Theory.GoodOrigin.Reduced, BMSZ.Theory.GoodOrigin.read, BMSZ.Theory.GoodOrigin.single, BMSZ.Theory.GoodOrigin.columns, BMSZ.Theory.GoodOrigin.origin}
+  \leanok
+  \uses{prop:go_valid,lem:go_sign,prop:family_lines,lem:reflection_tiny,thm:reflection_realized}
+  At each painted stage of dimension at most one the
+  zero matrix has the prescribed dual columns. For the
+  geometric reading of all initial lines, it suffices to
+  compute the reduced marked cycle of the explicit graded
+  module in Proposition~\ref{prop:go_valid} and obtain
+  $[E_0]$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The column sum is the dimension of the real form.
+  Positivity and the dimension bound force all tails
+  after the first column to vanish. These are exactly
+  the ranks of the positive powers of zero.
+  Proposition~\ref{prop:go_valid} applies. The small
+  dimension comparison pairs the full stabilizer class
+  with its reduced cycle. The latter is multiplicity free
+  if it equals $[E_0]$. A line admits the compact averages,
+  so Proposition~\ref{prop:family_lines} gives the
+  geometric reading. Apply Lemma~\ref{lem:go_sign}.
+\end{proof}

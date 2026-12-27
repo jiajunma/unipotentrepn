@@ -1,0 +1,188 @@
+\chapter{The weak cycle of the induced sections}
+\label{chap:family_recognition}
+
+We return to Proposition~9.5 and (9.38). The two classical inputs
+are the Schmid--Vilonen comparison, including the finite cover case
+as in the remark after Proposition~9.5, and Barbasch's formula for
+parabolic induction in Theorem~A.3. We spell out how these inputs
+apply to the same sections that enter Theorem~7.5.
+
+\begin{lemma}[The compact covering group]
+  \label{lem:family_recognition_kernel}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.real_shared, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.kernel_cancel, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.factors}
+  \leanok
+  \uses{lem:compact_extension,prop:family_weak_actual}
+  Take a genuine representation of a group in the doubled family,
+  with the compact cover of Proposition~\ref{prop:family_weak_actual}.
+  Its action twisted by the common vacuum character factors through
+  the defining compact matrices. This character is continuous on
+  the compact group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a linear group the character is trivial and the defining
+  representation is faithful. On the metaplectic group it is the
+  inverse of the square root of the compact determinant.
+  Continuity follows by pulling back to the compact surjection
+  $(z,k)\mapsto zk^2$, where $z$ belongs to the finite kernel.
+  On this product the square root is the product of the kernel
+  character and the determinant of $k$.
+  The nontrivial kernel element acts by $-1$ both in the
+  representation and on the vacuum line. Thus the twisted action
+  is the identity on the kernel. Apply this to $l^{-1}k$ when
+  $k$ and $l$ have the same defining matrix.
+\end{proof}
+
+\begin{proposition}[Recognition by the ranks of one filtration]
+  \label{prop:family_recognition}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.covariance, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.rank_of_actual, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.actual_of_rank, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.compact_admits, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.actual_iff_ranked, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.ranks_unique}
+  \leanok
+  \uses{lem:family_recognition_kernel,lem:reflection_rank_read,prop:compact_forget,prop:family_weak_actual}
+  Let $\pi$ be a genuine strongly continuous representation
+  on a Fréchet space. Assume the differential transforms under
+  $K$ by the adjoint action. A signed cycle belongs to the
+  bounded weak assignment at $\mathcal O$ if and only if some
+  good filtration has a graded module killed by a power of the
+  orbit ideal and gives that cycle by the rank formula of
+  Proposition~\ref{prop:compact_forget}. The cycle is independent
+  of the good filtration used to compute it.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Forgetting the marks of the assigned class gives the rank
+  formula. Conversely, take the indicated good filtration.
+  Compact averaging is available by completeness and strong
+  continuity. The graded module is Noetherian. The preceding
+  lemma and covariance permit algebraic continuation of its
+  twisted compact action by Lemma~\ref{lem:compact_extension}.
+  The annihilating power now places the module in the domain
+  of the marked assignment. Its forgetful image agrees with
+  the prescribed ranks by Lemma~\ref{lem:reflection_rank_read},
+  even when the two computations use different annihilating
+  powers. For two such filtrations apply invariance of the weak
+  assignment under the identity intertwiner.
+\end{proof}
+
+\begin{lemma}[The inducing character on the kernel]
+  \label{lem:family_recognition_sign}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.scalar_involution, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.deck_right, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.deck_small, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.deck_sign, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.genuine_target}
+  \leanok
+  \uses{thm:open_ten_native}
+  Impose the type $B$ kernel condition on the large inducing
+  character $\psi$ as in Theorem~\ref{thm:open_ten_native}.
+  The action by right translation on the induced target sections
+  is genuine.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The assertion only requires a calculation for a metaplectic
+  target. Its dual partner is then of type $B$. Let $z\ne1$ lie
+  over the identity of the target matrix group. The block
+  embedding is injective and sends $z$ to a nontrivial element
+  over the identity of the doubled matrix group. The element
+  $z$ lies in the small Levi subgroup since its matrix is the
+  identity. It is central and has square one. Hence the positive
+  modular character takes value one on $z$, and the normalized
+  inducing scalar has value $-1$. For a section $f$ the small
+  parabolic law gives $-f(z^{-1}y)=f(y)$. Since $z^{-1}y=yz$,
+  this is exactly the required right action. This argument
+  also covers a zero-dimensional source.
+\end{proof}
+
+\begin{lemma}[Support and powers]
+  \label{lem:family_recognition_power}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.finite_subideal, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.same_powers, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.nilpotent_of_support}
+  \leanok
+  Let $M$ be a Noetherian module over a commutative ring $R$.
+  If $\operatorname{Supp}(M)\subseteq V(I)$, then $I^r M=0$
+  for some $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a maximal member $JM$ among the submodules obtained
+  from finitely generated ideals $J\subseteq I$. Such a member
+  exists by the ascending chain condition. For $a\in I$, the
+  ideal $J+(a)$ is another such ideal. Hence $aM\subseteq JM$
+  and $IM=JM$. Commutativity gives
+  $I^{n+1}M=I^nJM=JI^nM$, so $I^nM=J^nM$ by induction.
+  Since $M$ is finite over $R$, its support is
+  $V(\operatorname{Ann}M)$. Thus $J\subseteq
+  \sqrt{\operatorname{Ann}M}$ and finite generation gives
+  $J^r\subseteq\operatorname{Ann}M$.
+\end{proof}
+
+This formulation applies to the polynomial ring in the Lean model.
+It has a variable for every linear functional on the matrix space.
+The good filtration and linearity of the symbols ensure that its
+graded module is Noetherian.
+
+\begin{proposition}[The two compact orbit tables]
+  \label{prop:family_recognition_tables}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.multiplicity, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.truncate, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.reads_of_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.table_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.source_table, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.target_table}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.comparison, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.comparison.ranked, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.RealCycles, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.RealCycles.of_comparison}
+  \leanok
+  \uses{lem:family_recognition_power,prop:family_induction}
+  Fix cycles $m,n$ of real matrix classes on the middle quotient
+  and on the target. Suppose the actual source and target each
+  have a good filtration with the following two properties.
+  The graded module $M$ has support in the designated orbit
+  closure with ideal $I$. For every open representative $x_j$
+  the coefficient of the corresponding signed label is
+  \[
+     \sum_{a\geq 0}\dim_{\mathbb C}
+      \left(I^aM/I^{a+1}M\right)\big|_{x_j}.
+  \]
+  Suppose also that $n$ is the sum of the real induced cycles
+  with multiplicities given by $m$ as in Theorem~A.3. Then the two
+  rank readings and the real induction identity hold for this pair.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In both tables the signed labels of the real cycles occur among
+  the chosen representatives. Indeed their row type, shape and
+  signature give precisely the criterion for a table index.
+  For the source we use the signature of the middle quotient.
+  For the target we use the dimension of the null flag to identify
+  the induced columns with the doubled orbit. By
+  Lemma~\ref{lem:family_recognition_power} a common $r$ kills
+  the graded module and all layers with $a\ge r$ vanish. The
+  remaining layers are finite modules by the Noetherian property.
+  Summing the individual coefficient identities over the table
+  gives the full rank reading. We keep the real induction identity
+  on the finite support of $m$.
+\end{proof}
+
+\begin{theorem}[The comparison used by the section chart]
+  \label{thm:family_recognition_row}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.RealCycles.transfer}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.transfer_of_row}
+  \leanok
+  \uses{prop:family_recognition,lem:family_recognition_sign,prop:family_recognition_tables,thm:family_wavefront}
+  Use the actual source action on a preceding row and the fixed
+  space of induced sections. Assume the two rank readings and
+  real induction of Proposition~\ref{prop:family_recognition_tables},
+  covariance of the differentials and strong continuity of the
+  target action. With the character and section laws of
+  Lemma~\ref{lem:family_recognition_sign}, these data give the
+  wavefront comparison required in Theorem~\ref{thm:family_sections}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding row supplies genuineness, completeness and
+  continuity of its action. The fixed space of the target is
+  closed, hence complete. Lemma~\ref{lem:family_recognition_sign}
+  gives genuineness there. By Proposition~\ref{prop:family_recognition}
+  every source rank reading yields the same signed cycle.
+  The encoding of real classes is injective, so the real source
+  cycle in Theorem~\ref{thm:family_wavefront} must be $m$.
+  Use the induction identity at $m$ and apply
+  Proposition~\ref{prop:family_recognition} to the target reading.
+  This produces membership in the actual bounded weak assignment
+  with value the encoding of $n$.
+\end{proof}
+
+The geometric support condition in
+Proposition~\ref{prop:family_recognition_tables} is explicit.
+The coefficient comparison alone only tests the indicated open
+orbits. The real group inputs must also control the whole support,
+including lower-dimensional components.

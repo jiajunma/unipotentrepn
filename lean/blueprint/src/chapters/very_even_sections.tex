@@ -1,0 +1,176 @@
+\chapter{The two open orbits at a very even parameter}
+\label{chap:very_even_sections}
+
+In the type D argument on JAMS pp.~89--90 consider first a
+nonempty diagram with empty good part. Write $G$ for the full
+orthogonal group and $i:H\hookrightarrow G$ for the special
+subgroup. Here $Q$ stabilizes an isotropic subspace of half the
+dimension. In the notation of Chapter~\ref{chap:special_restriction}
+one has $Q\subset i(H)$. In particular restriction to a single
+open orbit loses information. We compute its kernel and the
+projection to the required infinitesimal character.
+
+\begin{lemma}[Extension by zero]
+  \label{lem:ve_zero}
+  \lean{BMSZ.Theory.SmoothInduction.order_left, BMSZ.Theory.SmoothInduction.order_zero, BMSZ.Theory.SmoothInduction.Kernel.even, BMSZ.Theory.SmoothInduction.Kernel.split, BMSZ.Theory.SmoothInduction.Kernel.extend_smooth}
+  \lean{BMSZ.Theory.SmoothInduction.Fibre.localMap, BMSZ.Theory.SmoothInduction.Fibre.here, BMSZ.Theory.SmoothInduction.Fibre.away, BMSZ.Theory.SmoothInduction.Fibre.compatible, BMSZ.Theory.SmoothInduction.Fibre.extension}
+  \lean{BMSZ.Theory.SmoothInduction.OrbitMaps, BMSZ.Theory.SmoothInduction.Fibre.maps, BMSZ.Theory.SmoothInduction.OrbitMaps.left, BMSZ.Theory.SmoothInduction.OrbitMaps.proj, BMSZ.Theory.SmoothInduction.OrbitMaps.sec, BMSZ.Theory.SmoothInduction.OrbitMaps.zero_iff}
+  \leanok
+  \uses{lem:ps_point,lem:ss_smooth,lem:ss_directions}
+  Let $i$ identify $H$ with the kernel of a continuous quadratic
+  character $\delta$, and suppose $\delta|_Q=1$. Take full models
+  $Y$ and $W$ with matching normalized fibres under $E$. The map
+  $T:Y|_H\to W$ given by $(TF)(x)=E(F(i(x)))$ is a split
+  continuous equivariant surjection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction gives a continuous map as in
+  Proposition~\ref{prop:ss_iso}. For $w\in W$ define $Jw$ on
+  $i(H)$ by $(Jw)(i(x))=E^{-1}(w(x))$ and off $i(H)$ by zero.
+  Left multiplication by $Q$ preserves each set, so covariance
+  holds everywhere. For $b\in G$ the function $x\mapsto (Jw)(bi(x))$
+  is either zero or a left translate of $E^{-1}w$. Left translation
+  preserves each derivative condition, since $(ax)d(t)=a(xd(t))$.
+  Use Lemma~\ref{lem:ss_smooth} with all left translates to obtain
+  smoothness. Point evaluations are continuous linear in $w$.
+  Lemma~\ref{lem:ps_point} gives continuity of $J$. Right translation
+  by $i(H)$ preserves each set too, hence $J$ intertwines.
+  Evaluation gives $TJ=1$.
+\end{proof}
+
+\begin{proposition}[The other orbit]
+  \label{prop:ve_sequence}
+  \lean{BMSZ.Theory.SmoothInduction.Kernel.conj_even, BMSZ.Theory.SmoothInduction.Kernel.conjugate, BMSZ.Theory.SmoothInduction.Kernel.conjugate_apply, BMSZ.Theory.SmoothInduction.Kernel.conj_onto, BMSZ.Theory.SmoothInduction.Kernel.conj_eq}
+  \lean{BMSZ.Theory.SmoothInduction.OrbitMaps.atOther, BMSZ.Theory.SmoothInduction.OrbitMaps.extendOther, BMSZ.Theory.SmoothInduction.OrbitMaps.insert, BMSZ.Theory.SmoothInduction.OrbitMaps.left_other, BMSZ.Theory.SmoothInduction.OrbitMaps.off, BMSZ.Theory.SmoothInduction.OrbitMaps.fill, BMSZ.Theory.SmoothInduction.OrbitMaps.exact}
+  \lean{BMSZ.Theory.SmoothInduction.Restricted.Half, BMSZ.Theory.SmoothInduction.Restricted.half_det, BMSZ.Theory.SmoothInduction.Restricted.sequence}
+  \leanok
+  \uses{lem:ve_zero,lem:ps_det}
+  In the half-dimensional case take $\delta=\det$, $\delta(t)=-1$
+  and let $\alpha$ be given by $i(\alpha(x))=ti(x)t^{-1}$.
+  With the full and restricted normalized models on the same
+  Levi, the following sequence of $H$-actions is strict exact.
+  \[
+       0\longrightarrow \alpha^*W
+       \xrightarrow{\,Y(t^{-1})J\,}Y|_H
+       \xrightarrow{\,T\,}W\longrightarrow 0.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The middle quotient of the flag is zero, so
+  $\delta|_Q=1$ by Lemma~\ref{lem:ps_det}. The two moduli
+  and the Levi actions agree on the intersection by the fibre
+  hypotheses. Apply Lemma~\ref{lem:ve_zero}. Conjugation preserves
+  $i(H)$ and conjugation by $t^{-1}$ gives the inverse.
+  The first map intertwines since $t^{-1}i(\alpha(x))=i(x)t^{-1}$.
+  It has continuous left inverse $TY(t)$, hence is a closed
+  embedding. Its image vanishes on $i(H)$. Conversely, if
+  $TF=0$ then $Y(t^{-1})JTY(t)F=F$ by evaluation on $i(H)$
+  and on $i(H)t$. Finally $T$ is open by the open mapping
+  theorem.
+\end{proof}
+
+\begin{lemma}[Selecting a block by characters]
+  \label{lem:ve_project}
+  \lean{BMSZ.Theory.CharacterSpace.simple_match, BMSZ.Theory.CharacterSpace.Spectrum, BMSZ.Theory.CharacterSpace.spectrum, BMSZ.Theory.CharacterSpace.ClosedUnderSubobjects, BMSZ.Theory.CharacterSpace.linearize, BMSZ.Theory.CharacterSpace.linearize_simple}
+  \lean{BMSZ.Theory.CharacterSpace.projector, BMSZ.Theory.CharacterSpace.projector_fixed, BMSZ.Theory.CharacterSpace.projector_zero, BMSZ.Theory.CharacterSpace.category, BMSZ.Theory.CharacterSpace.transport, BMSZ.Theory.CharacterSpace.matchPull, BMSZ.Theory.CharacterSpace.simplePull, BMSZ.Theory.CharacterSpace.transport_simple, BMSZ.Theory.CharacterSpace.transport_finite, BMSZ.Theory.CharacterSpace.transport_trace}
+  \lean{BMSZ.Theory.CharacterSpace.Block.fixed, BMSZ.Theory.CharacterSpace.Block.DisjointPull, BMSZ.Theory.CharacterSpace.Block.kill, BMSZ.Theory.CharacterSpace.Block.select}
+  \leanok
+  \uses{def:distribution_hc,lem:distribution_coordinates,prop:ve_sequence}
+  Work in a registered finite length category closed under
+  subobjects and pullback by $\alpha$. Let $B$ be a block of
+  irreducibles. There is a linear operation $P_B$ on distributions
+  fixing the irreducible characters in $B$ and killing every other
+  irreducible character. If $B$ and $\alpha^*B$ are disjoint and
+  $\Theta_W$ is in the span of $B$, then in
+  Proposition~\ref{prop:ve_sequence}
+  \[
+        P_B\Theta_{Y|_H}=\Theta_W .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two irreducibles with equal characters are isomorphic, since
+  otherwise that pair violates independence. Conversely an
+  isomorphism preserves the character by additivity with zero
+  kernel. Thus one can index all irreducibles by their character
+  distributions and choose one representative of each. The map
+  taking a finite sum of symbols to its character is injective.
+  Choose a linear left inverse. Applying it and then retaining
+  only the symbols in $B$ defines $P_B$ after expansion.
+  Sending every symbol to the character of the pullback of its
+  representative instead gives a second linear operation $A$.
+  On every simple action $U$ it satisfies
+  $A\Theta_U=\Theta_{\alpha^*U}$ by transport of isomorphisms.
+  Pullback preserves strict exact sequences with the same maps,
+  so induction on a composition series proves the identity for
+  all the actions under consideration. Since $\alpha$ is onto,
+  pullback preserves simplicity. Hence $P_B A$ vanishes on the
+  span of $B$. Apply $P_B$ to
+  $\Theta_{Y|_H}=A\Theta_W+\Theta_W$. All choices outside the
+  span of the irreducible characters disappear.
+\end{proof}
+
+\begin{proposition}[The two signs of the Pfaffian]
+  \label{prop:ve_separate}
+  \lean{BMSZ.Theory.CharacterSpace.Differential, BMSZ.Theory.CharacterSpace.Differential.generators, BMSZ.Theory.CharacterSpace.Differential.intertwine, BMSZ.Theory.CharacterSpace.PfaffianBlock, BMSZ.Theory.CharacterSpace.PfaffianBlock.separate}
+  \lean{BMSZ.Theory.Langlands.OrientedSections.inclusion, BMSZ.Theory.Langlands.OrientedSections.nonzero, BMSZ.Theory.Langlands.OrientedSections.lift, BMSZ.Theory.Langlands.OrientedSections.disjoint}
+  \leanok
+  \uses{lem:central_pfaffian,prop:central_real,lem:ss_directions}
+  Take the infinitesimal block of ordinary connected-group
+  coordinates with the central character of the chosen orientation.
+  Assume its differentiated actions on the given one-parameter
+  subgroups, separating duals and the adjoint action with the
+  Pfaffian rule. At a nonempty very even parameter this block is
+  disjoint from its outer conjugate.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $w$ for the Pfaffian central element. Its coordinate
+  $\lambda$ is nonzero by Lemma~\ref{lem:central_pfaffian}, since
+  there is no odd part. Every generating one-parameter subgroup
+  lifts to $H$ by the half-argument of
+  Lemma~\ref{lem:ss_directions}. Let $m$ intertwine $U$ and
+  $\alpha^*V$ for two members of the block. For a generator $r$
+  differentiate along its lift, composing a continuous linear
+  functional with $m$ on the source side. The conjugate curve
+  is the curve of $\operatorname{Ad}(t)r$. Uniqueness of scalar
+  derivatives and separation by the dual give
+  \[
+       m\,dU(r)=dV(\operatorname{Ad}(t)r)m .
+  \]
+  The relation is preserved by sums, products and scalars,
+  hence holds throughout the enveloping algebra. At $w$ it
+  reads $\lambda m=-\lambda m$, since $\operatorname{Ad}(t)w=-w$.
+  Thus $m=0$, which excludes an isomorphism.
+\end{proof}
+
+\begin{theorem}[The first summand in JAMS, p.~89]
+  \label{thm:ve_oriented}
+  \lean{BMSZ.Theory.Langlands.OrientedSections, BMSZ.Theory.Langlands.OrientedSections.model, BMSZ.Theory.Langlands.OrientedSections.cases, BMSZ.Theory.Langlands.OrientedSections.oriented}
+  \leanok
+  \uses{prop:ve_sequence,lem:ve_project,prop:ve_separate,prop:distribution_wall,cor:ss_input}
+  In the nonempty very even case take normalized section
+  models at the half-dimensional flag, the ordinary connected
+  induction with the chosen source character, and the
+  infinitesimal coordinates and tests of
+  Proposition~\ref{prop:distribution_wall}. Read the restriction
+  by the projector of Lemma~\ref{lem:ve_project}. Under the
+  hypotheses of that lemma and Proposition~\ref{prop:ve_separate},
+  the projected character equals the character of the ordinary
+  connected induction. Together with the stated connected counts
+  and branching on individual irreducibles this supplies the
+  oriented comparison of Corollary~\ref{cor:ss_input}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The normalized constant term formula and the standard-family
+  tests put $\Theta_W$ in the span of $B$, before any condition
+  on the associated variety is imposed. Apply
+  Proposition~\ref{prop:ve_sequence}. The conjugate block is
+  disjoint by Proposition~\ref{prop:ve_separate}. Thus
+  Lemma~\ref{lem:ve_project} gives exactly the character of
+  the ordinary induction, including its multiplicities. Now
+  apply Proposition~\ref{prop:distribution_wall}.
+\end{proof}

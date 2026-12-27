@@ -1,0 +1,140 @@
+\chapter{The support bound for parabolic induction}
+\label{chap:family_parabolic}
+
+This chapter supplies both support bounds of
+Proposition~\ref{prop:family_recognition_tables}. The classical
+input is the support inclusion for parabolic induction. The
+calculation applies also to the smaller components of the
+associated variety.
+
+\begin{lemma}[Ranks at a scalar block]
+  \label{lem:family_parabolic_ranks}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag.vanish, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag.first_bounds, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag.second_bounds, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag.higher, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag.nilpotent}
+  \leanok
+  \uses{prop:levi_bound}
+  Let $T\in\mathfrak g(V)$ kill a null plane $P$ of dimension
+  $k$. Suppose that on $P^\perp/P$ the power ranks are bounded
+  by those of the column list $\lambda=(c_1,c_2,\ldots)$.
+  Put $d=\sum c_i$, $r_j=\sum_{i>j} c_i$ and
+  $R_j=\operatorname{rank}(T^j)$. Then
+  \[
+    R_1\leq\min(d+k,r_1+2k),\qquad
+    R_2\leq\min(d,r_1+k),\qquad R_{j+2}\leq r_j .
+  \]
+  In particular $T$ is nilpotent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In Proposition~\ref{prop:levi_bound} distribute one step
+  as $(1,0,0)$ and $(0,1,0)$ and two steps as $(1,0,1)$ and
+  $(1,1,0)$. On either outer block a positive power has
+  rank zero, while the zeroth power has rank $k$.
+  For the last inequality distribute $j+2$ as $(1,j,1)$.
+  Taking $j$ equal to the length of the column list gives
+  the nilpotence assertion.
+\end{proof}
+
+\begin{proposition}[The whole induced locus]
+  \label{prop:family_parabolic_bound}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag.raw, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.InducingFlag.below, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.scalar_locus, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.below_closure, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.below_scalar}
+  \leanok
+  \uses{lem:family_parabolic_ranks,def:orbit_collapse}
+  Assume $\dim V=d+2k$, $k>0$, and the classical parity
+  condition on $\lambda$. In the range $c_2\le k$ every
+  such matrix $T$ satisfies the rank inequalities for the
+  classical induction of $\lambda$. The same inequalities
+  hold on the Zariski closure of the union over flags.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Inserting two columns of length $k$ gives first three
+  heights $\max(k,c_1), k,\min(k,c_1)$, with zeros allowed
+  for the empty diagram. The preceding inequalities are
+  exactly the power rank bounds of this list. The Jordan
+  partition of $T$ has the required parity by skew symmetry
+  with respect to the defining form. Maximality of classical
+  collapse gives the result. For each power a nonvanishing
+  minor detects rank at least a prescribed integer on a
+  Zariski open set. The upper bounds therefore pass to the
+  closure.
+\end{proof}
+
+\begin{lemma}[Matrix points detect the graded support]
+  \label{lem:family_parabolic_points}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.expansion, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.expansion_eval, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.expansion_action, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.matrix_of_zero, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.vanishing_radical, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.support_of_matrices}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.coefficients_zero, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.coordinate_annihilates, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.supported_in_p, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.rank_support}
+  \leanok
+  \uses{lem:family_recognition_power}
+  Let $M$ be the graded module of a good filtration for
+  the canonical noncompact directions. All its complex matrix
+  points lie in $\mathfrak p$. If every such point satisfies
+  the power rank bounds of $\lambda$, then the whole support
+  lies in the zero locus of the rank ideal of $\lambda$ in
+  $\mathfrak p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A functional vanishing on $\mathfrak p$ has zero coefficients
+  in the chosen noncompact directions. Its differential and
+  symbol vanish. Hence every supported matrix point belongs
+  to the double annihilator of $\mathfrak p$.
+
+  To handle all primes of the symbol ring $R$, take a basis
+  $b_i$ of the matrix space and denote the ordinary polynomial
+  ring in the corresponding coordinates by $S$. Send the
+  variable of $R$ labelled by $a$ to $\sum_i a(b_i)X_i$
+  in $S$. Write $u$ for this map and $v:S\to R$ for the
+  inclusion using the dual basis. Linearity of symbols gives
+  $v(u(f))m=fm$ for all $f\in R$ and $m\in M$.
+  Every zero $z$ of $v^{-1}(\operatorname{Ann}M)$ yields
+  the supported matrix point $\sum_i z_i b_i$. Thus for
+  $f$ in the rank ideal, $u(f)$ vanishes at every such $z$.
+  The Nullstellensatz in the finite variable ring $S$ gives
+  $v(u(f)^r)\in\operatorname{Ann}M$ for some $r$. It follows
+  that $f^r M=0$. This proves the support inclusion.
+\end{proof}
+
+\begin{theorem}[The support step in Proposition 9.5]
+  \label{thm:family_parabolic_support}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.matrices, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.parabolic_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.bounded_source, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.dimensions, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.induced_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.ParabolicCycles, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.ParabolicCycles.realCycles}
+  \leanok
+  \uses{prop:family_parabolic_bound,lem:family_parabolic_points,lem:family_weak_visible,prop:family_recognition_tables,thm:family_recognition_row}
+  Fix the group, source and target of Proposition~9.5 at
+  the induction step. Let the preceding row belong to the
+  bounded marked assignment at the descended orbit.
+  Assume the following classical support inclusion for
+  normalized parabolic induction with scalar general linear
+  factor. The target matrix support lies in the Zariski
+  closure of the locus obtained by varying the null flag
+  and taking middle operators with the same power ranks as
+  matrices in the source support.
+
+  Then both graded supports satisfy the required orbit bounds.
+  With Schmid--Vilonen on the open components and Barbasch's
+  induction identity these are the inputs for the comparison
+  in Theorem~\ref{thm:family_recognition_row}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the filtration of the preceding row. A power of the
+  descended rank ideal annihilates its graded module.
+  Equality of support for good filtrations transfers the
+  vanishing to the source filtration in the comparison.
+  At each matrix point the minors of every power now give
+  the descended rank bounds.
+
+  Goodness gives the parity of the descended partition,
+  $0<\kappa$ and $c_2\le\kappa$. The middle dimension is
+  its size and the target dimension is larger by $2\kappa$.
+  Apply Proposition~\ref{prop:family_parabolic_bound} with
+  $k=\kappa$ to the locus in the support inclusion. The
+  collapsed diagram is precisely the doubled orbit of
+  Section~10. Lemma~\ref{lem:family_parabolic_points} converts
+  the matrix bounds on both sides to the full support bounds.
+  Apply Proposition~\ref{prop:family_recognition_tables}.
+\end{proof}
+
+Here the support inclusion is used separately from the identity
+of leading multiplicities. It involves the actual two graded
+modules and the scalar induction flag. Its statement is
+independent of the doubled diagram and of the current theta lift.
