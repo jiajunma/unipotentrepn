@@ -1030,3 +1030,10 @@ import CombUnipotent.Moment.Projection
 import CombUnipotent.Moment.Fibres
 import CombUnipotent.Moment.Orbit
 import CombUnipotent.Moment.Stabilizers
+import CombUnipotent.Moment.Regular
+import CombUnipotent.Moment.Coordinates
+import CombUnipotent.Moment.Single
+import CombUnipotent.Moment.Pair
+import CombUnipotent.Moment.Lemma43
+import CombUnipotent.Moment.Parity
+import CombUnipotent.Moment.Embedding
