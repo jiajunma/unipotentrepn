@@ -51,9 +51,9 @@ theorem printed_step_live (ht : t.shape.colLens ≠ []) (p : D.Survives t.descen
   have hr := H.classical.top t
   obtain ⟨F,hF⟩ := hr.detect hc ⟨hμ,hb⟩ hn
   obtain ⟨E,hE,hd⟩ := p.orbit
-  have hpath := path_of_rank ht hu hd.1 hE hF
+  have hpath := path_of_rank ht hu.upper hd.1 hE hF
   obtain ⟨hs,h₁⟩ := hr.irreducible hc ⟨hμ,hb⟩ hn (F := F) (fun L hL ↦ by
-    obtain ⟨hl,hm⟩ := path_of_rank ht hu hd.1 hE hL
+    obtain ⟨hl,hm⟩ := path_of_rank ht hu.upper hd.1 hE hL
     exact ⟨hl.unique hpath.1,hm⟩)
   exact ⟨⟨hf',hs⟩,⟨hμ,hb⟩,F,hpath.1,h₁⟩
 

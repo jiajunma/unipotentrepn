@@ -718,3 +718,4 @@ import CombUnipotent.Unitary.GradedRealization
 import CombUnipotent.Unitary.GradedFixed
 import CombUnipotent.Unitary.GradedOrbits
 import CombUnipotent.Unitary.GradedMoments
+import CombUnipotent.Unitary.OrbitBound

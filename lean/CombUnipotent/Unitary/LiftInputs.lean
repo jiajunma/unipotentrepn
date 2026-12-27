@@ -1,4 +1,5 @@
 import CombUnipotent.Unitary.LiftData
+import CombUnipotent.Unitary.OrbitBound
 
 /-! # Precise one-step classical inputs for the proof of the unitary recursion -/
 
@@ -64,7 +65,7 @@ structure Theta : Prop where
     D.M.Full t.group t.descend.group y → D.bounded t.descend.group t.descend.shape.colLens y →
     let x := D.M.lift t.group t.descend.group y
     D.bounded t.group t.shape.colLens x ∧
-      Upper t (D.cycle t.group t.shape.colLens x)
+      Compact.Estimate t (D.cycle t.group t.shape.colLens x)
         (D.cycle t.descend.group t.descend.shape.colLens y)
   whittaker : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
     D.M.Full t.group t.descend.group y →

@@ -36,7 +36,7 @@ theorem step (ht : t.shape.colLens ≠ []) (p : D.Result t.descend x) :
   have hc := H.theta.character t ht _ hy hf _ hμ
   rw [theta_parameter t ht] at hc
   exact D.finish H (H.theta.finite t ht _ hy hf) ⟨hc,bl⟩
-    (upper_step hu hd p.top.1) (D.transfer H ht p)
+    (upper_step hu.upper hd p.top.1) (D.transfer H ht p)
 
 /-- The inductive part of Construction, Theorem 12.5, with the smooth
 contragredient in the tensor product at every nonempty step. -/
