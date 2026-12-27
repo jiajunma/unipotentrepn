@@ -1041,3 +1041,9 @@ import CombUnipotent.Moment.Quotients
 import CombUnipotent.Moment.Attainment
 import CombUnipotent.Moment.Powers
 import CombUnipotent.Moment.Lemma44
+import CombUnipotent.Moment.GradePower
+import CombUnipotent.Moment.Profiles
+import CombUnipotent.Moment.ReadRanks
+import CombUnipotent.Moment.Transport
+import CombUnipotent.Moment.Lemma92
+import CombUnipotent.Moment.Extract
