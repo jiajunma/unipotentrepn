@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.OpenCellCompactConjugateOperators
+import CombUnipotent.Analysis.OpenCellCompactViewBound
 
 /-! # Restriction of the open-orbit theorem to the actual doubling family -/
 
@@ -19,7 +19,7 @@ open UniformSpace Cutoff OpenCell.Closure OpenCell.Induction.Packing OpenCell.Ke
 open Diagonal.Forms
 
 attribute [local instance] dk_compact dk_count dk_right dk_left dk_finite dk_open dk_inv
-  locally σfinite inv
+  locally σfinite inv NativePlane.locally_small NativePlane.locally_large
 
 namespace Family
 variable {AG UG RG : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
@@ -53,22 +53,17 @@ variable {F' V' : Type}
   [AddCommGroup V'] [Module ℂ V'] [UniformSpace V'] [IsUniformAddGroup V']
   [PolynormableSpace ℂ V'] [FirstCountableTopology V'] [CompleteSpace V']
   [FirstCountableTopology E]
-  {S' : AG.G → Pairing F' V'}
+  {l₁ : F' →L[ℂ] C(RG.native.K,ℂ)} {l₂ : V' →L[ℂ] C(RG.native.K,ℂ)}
 
-variable {W₁ : View RG.dk S'} {P₁ : Set (ℝ → AG.native.K)}
+variable {P₁ : Set (ℝ → AG.native.K)}
 open scoped InnerProductSpace
 variable [FirstCountableTopology U]
-  {S₀ : Type*} [Group S₀] [TopologicalSpace S₀] [IsTopologicalGroup S₀]
-  [LocallyCompactSpace S₀] [SecondCountableTopology S₀] [T2Space S₀]
-  [MeasurableSpace S₀] [BorelSpace S₀]
-  {ds : Measure S₀} [ds.IsHaarMeasure]
-  {η : S₀ →* UG.G} {m : AG.G →* UG.G}
+  {m : AG.G →* UG.G}
   {U₀ D₀ Z₀ : Type*}
   [NormedAddCommGroup U₀] [InnerProductSpace ℝ U₀] [FiniteDimensional ℝ U₀]
   [NormedAddCommGroup D₀] [InnerProductSpace ℝ D₀] [FiniteDimensional ℝ D₀]
   [NormedAddCommGroup Z₀] [InnerProductSpace ℝ Z₀] [FiniteDimensional ℝ Z₀]
   {A₀ : AG.G →* (U₀ →L[ℝ] U₀)} {B₀ : UG.G →* (D₀ →L[ℝ] D₀)}
-  {Q₀ : Gram.Parabolic m η UG.native.K.subtype} {Y : Gram.Witt Q₀ A₀ B₀ Z₀}
   {I J₀ I₀ X₀ Y₀ T : Type*}
   [TopologicalSpace X₀] [CompactSpace X₀] [TopologicalSpace Y₀] [T2Space Y₀]
   [NormedAddCommGroup T] [NormedSpace ℝ T] {r₀ : J₀ → T → UG.G}
@@ -79,49 +74,49 @@ variable [FirstCountableTopology U]
   [ContinuousSMul ℂ F₀] [CompleteSpace F₀] [FirstCountableTopology F₀]
 
 variable {π₀ : RG.G →* (F' →L[ℂ] F')} {σ₀ : RG.G →* (V' →L[ℂ] V')}
-  {P₀ : Subgroup RG.G} {T₁ : RG.G →* ((U₀ × D₀) →L[ℝ] (U₀ × D₀))} {I₁ : Type*}
+  {T₁ : RG.G →* ((U₀ × D₀) →L[ℝ] (U₀ × D₀))}
   {f : F' → UG.G → ℂ} {f' : V' → UG.G → ℂ}
 
 set_option maxHeartbeats 4000000 in
-/-- Native version of Theorem 7.5 for Theorem 10.2. The scalar character
-on the middle group is trivial; the remaining target character is
-exactly the small restriction of the inducing character. -/
+/-- Native version of Theorem 7.5 for Theorem 10.2. A null flag and a
+middle summand in the defining coordinates determine both parabolics,
+the underlying complex plane, and the subgroup for the target sections.
+The scalar character on the middle group is trivial. The target character
+is exactly the small restriction of the inducing character. -/
 theorem native_7_5
     (k : Cases s xs) (hsetup : Setup s xs q)
     (ht : t ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
     (C₀ : MatrixCoordinates AG A₀) (C₂ : MatrixCoordinates UG B₀)
     (C₃ : MatrixCoordinates RG T₁) (hmet : AG.sig.kind = .M → Function.Injective m)
-    (D₁ : Diagonal.Forms Y T₁ I₁) (W₀ : Hyperbolic.Space D₁.b)
-    (hd₀ : ∀ x y, D₁.d x y = W₀.form x y)
-    (a : Fₘ.SplitCoordinates C₀ C₂ C₃ D₁ k)
-    (hP₀' : ∀ t, t ∈ P₀ ↔ ∀ u z, ∃ u' z', T₁ t (plane Y u z) = plane Y u' z')
-    (hflag : ∀ h, (∀ z, ∃ w, B₀ h (Y.l z) = Y.l w) → h ∈ Q₀.P)
-    (ψ : P₀ →* ℂ) (hψ : Continuous ψ)
-    (R : TargetSections K Y ds (targetScalar (ψ.comp (smallLift (a.diagonal hP₀')))) r₀ C F₀ I₀ X₀ Z₁)
-    (R' : TargetSections L Y ds (targetScalar (fun x ↦ ((ψ.comp (smallLift (a.diagonal hP₀'))) x)⁻¹)) r₀ C'₁ F₀ I₀ X₀ Z₁)
-    (hη : Continuous η) (hf : IsCompact (η.ker : Set S₀))
+    (p : NativePlane C₀ C₂ C₃ Fₘ k m Z₀)
+    {ds : Measure p.W.small} [ds.IsHaarMeasure]
+    (ψ : p.large →* ℂ) (hψ : Continuous ψ)
+    (R : TargetSections K p.Y ds (targetScalar (ψ.comp (smallLift p.diagonal))) r₀ C F₀ I₀ X₀ Z₁)
+    (R' : TargetSections L p.Y ds (targetScalar (fun x ↦ ((ψ.comp (smallLift p.diagonal)) x)⁻¹)) r₀ C'₁ F₀ I₀ X₀ Z₁)
     (hpr : Continuous pr)
-    (dp : Measure P₀) [dp.IsHaarMeasure]
-    (hcentral : ∀ h, B₀ h = 1 → h ∈ Q₀.R)
-    (hz : Module.finrank ℝ Z₀ = 2 * kappa s xs.sum (q.1+q.2))
-    (L₁ : Values P₀ RG.native.K.subtype Fₘ.ι W₁.left f) (L₂ : Values P₀ RG.native.K.subtype Fₘ.ι W₁.dual f')
-    {X' : Type*} [AddCommGroup X'] [Module ℂ X'] (E' : (D₁.planeDatum W₀ (a.middle W₀ hd₀)).Paper X')
-    (hsign : s = .Cstar ∨ s = .Dstar → E'.s = -1)
-    (hpow : D₁.CharacterPower W₀ (a.middle W₀ hd₀) (a.diagonal hP₀') E' ψ s)
-    (hN : FaithfulRadical Q₀ B₀)
+    (L₁ : Values p.large RG.native.K.subtype Fₘ.ι l₁ f)
+    (L₂ : Values p.large RG.native.K.subtype Fₘ.ι l₂ f')
+    (hpow : p.forms.CharacterPower p.space (p.splitCoordinates.middle p.space p.form)
+      p.diagonal p.paper ψ s)
     (hgen : InductionStep.Genuine AG.native.defining ρ)
-    (hdeck : s = .B → ∀ t : P₀, T₁ t = 1 → t ≠ 1 → ψ t = -1)
+    (hdeck : s = .B → ∀ t : p.large, T₁ t = 1 → t ≠ 1 → ψ t = -1)
     (hπ₀ : ∀ g x t, L₁.value (π₀ g x) t = L₁.value x (t*g))
     (hσ₀ : ∀ g x t, L₂.value (σ₀ g x) t = L₂.value x (t*g))
     (hl : Function.Injective L₁.value) (hr' : Function.Injective L₂.value)
-    (hc₁' : ∀ t : P₀, L₁.scalar t = (D₁.induce W₀ (a.middle W₀ hd₀) (a.diagonal hP₀') ψ) t)
-    (hc₂' : ∀ t : P₀, L₂.scalar t = (D₁.induce W₀ (a.middle W₀ hd₀) (a.diagonal hP₀') (reciprocal ψ)) t)
-    (hs₁ : FullScalar W₁.left (P₀.comap RG.native.K.subtype) (Extension.restriction RG.native.K.subtype (D₁.induce W₀ (a.middle W₀ hd₀) (a.diagonal hP₀') ψ)) (Extension.smooth {d | Direction d}))
-    (hs₂ : FullScalar W₁.dual (P₀.comap RG.native.K.subtype) (Extension.restriction RG.native.K.subtype (D₁.induce W₀ (a.middle W₀ hd₀) (a.diagonal hP₀') (reciprocal ψ))) (Extension.smooth {d | Direction d}))
+    (hc₁' : ∀ t : p.large, L₁.scalar t =
+      (p.char ψ) t)
+    (hc₂' : ∀ t : p.large, L₂.scalar t =
+      (p.char (reciprocal ψ)) t)
+    (hs₁ : FullScalar l₁ (p.large.comap RG.native.K.subtype)
+      (Extension.restriction RG.native.K.subtype
+        (p.char ψ))
+      (Extension.smooth {d | Direction d}))
+    (hs₂ : FullScalar l₂ (p.large.comap RG.native.K.subtype)
+      (Extension.restriction RG.native.K.subtype
+        (p.char (reciprocal ψ)))
+      (Extension.smooth {d | Direction d}))
     (hL : ∀ x, Continuous fun k ↦ π₀ (RG.native.K.subtype k) x)
     (hR : ∀ y, Continuous fun k ↦ σ₀ (RG.native.K.subtype k) y)
-    (hmove : ∀ g k, RG.native.K.subtype k * Fₘ.j g * (RG.native.K.subtype ((W₁.action g).move k))⁻¹ ∈ P₀)
-    (hw₀ : ∀ g k, W₁.ρ g k = L₁.scalar (RG.native.K.subtype k * Fₘ.j g * (RG.native.K.subtype ((W₁.action g).move k))⁻¹))
     (hd : ∀ w, Continuous fun g ↦ M.δ g w) (hd' : ∀ w, Continuous fun g ↦ N.δ g w)
     (hinv : ∀ g x y, B (ρ g x) (σ g y) = B x y)
     (hU : Admissible AG.dk AG.native.K.subtype σ)
@@ -138,11 +133,27 @@ theorem native_7_5
     (hσ : Regular UG.native.K.subtype {d | Direction d} M.L) (hπ : Regular UG.native.K.subtype {d | Direction d} N.L)
     (hτ : Regular UG.native.K.subtype {d | Direction d} (π₀ ∘ Fₘ.ι)) (hτ' : ∀ d, Direction d → OpenCell.Closure.Smooth ((σ₀ ∘ Fₘ.ι) ∘ d))
     (hr : ∀ x, Continuous fun g ↦ ρ g x)
-    (Λ : AmbientBound W₁ s Fₘ.j)
+    (hwal : p.Wallach ψ)
     (h : QuotientDual.Bounded AG.native.geometry AG.sig.kind.mult β AG.native.profile ρ B)
     (hβ : -(kappa s xs.sum (q.1+q.2) : ℝ) - 1 < β)
     (hcycle : Fₘ.W.has M.target (InducedWeak s xs q t)) :
     Fₘ.SectionInduction ρ B t ⟨F',π₀⟩ (Sections.induced UG M.δ M.target) := by
+  let D₁ := p.forms
+  let W₀ := p.space
+  have hd₀ := p.form
+  have a := p.splitCoordinates
+  have hP₀' := p.large_iff
+  have hflag := p.hflag
+  have hcentral := p.central
+  have hz := p.flag_rank hsetup ht
+  have hN := p.radical
+  let E' := p.paper
+  have hsign := p.quaternionic
+  have hη : Continuous p.W.small.subtype := continuous_subtypeVal
+  have hf := p.small_ker
+  let : SecondCountableTopology p.W.small :=
+    inferInstanceAs (SecondCountableTopology (p.W.small : Set UG.G))
+  let dp : Measure p.large := Measure.haar
   have hM := a.diagonal hP₀'
   have hY := a.stabilizers hflag
   have hor := a.isometry W₀ hd₀
@@ -156,14 +167,22 @@ theorem native_7_5
   have C₁ := a.frame W₀ hM hd₀ hY hsize hcentral
   have ch := a.chart W₀ hM hd₀
   have g := MatrixAdjoint.conjugation hι hP (a.compact_coordinates W₀ hM hd₀)
-  have hT₁' : R.Differential (SplitCoordinates.directions (A := AG) (U := UG) m η) := by
+  have hT₁' : R.Differential (SplitCoordinates.directions (A := AG) (U := UG) m p.W.small.subtype) := by
     intro i
     obtain ⟨n,h⟩ := hT₁ i
     exact ⟨n,a.operators W₀ hM hd₀ hY hsize hcentral (ρ := M.L) hσ h⟩
-  have hT₂' : R'.Differential (SplitCoordinates.directions (A := AG) (U := UG) m η) := by
+  have hT₂' : R'.Differential (SplitCoordinates.directions (A := AG) (U := UG) m p.W.small.subtype) := by
     intro i
     obtain ⟨n,h⟩ := hT₂ i
     exact ⟨n,a.operators W₀ hM hd₀ hY hsize hcentral (ρ := N.L) hπ h⟩
+  let W₁ := p.view hψ L₁ hc₁' hπ₀ l₂
+  let Λ := p.ambientBound hψ L₁ hc₁' hπ₀ l₂ hc₁ hwal
+  have hmove (g : AG.G) (z : RG.native.K) :
+      RG.native.K.subtype z * Fₘ.j g * (RG.native.K.subtype ((W₁.action g).move z))⁻¹ ∈ p.large :=
+    p.shift.relation (Fₘ.j g) z
+  have hw₀ (g : AG.G) (z : RG.native.K) : W₁.ρ g z =
+      L₁.scalar (RG.native.K.subtype z * Fₘ.j g * (RG.native.K.subtype ((W₁.action g).move z))⁻¹) :=
+    (hc₁' (p.shift.factor (Fₘ.j g) z)).symm
   have h₂ (y : U) : σ 1 y = y := by
     apply right_nondegenerate B j v hB hdj hv
     intro x
@@ -182,7 +201,7 @@ theorem native_7_5
   have hβ' := (parameter_gap (Fₘ.split hsetup ht k).src _ _).mpr hβ
   rw [Fₘ.kind] at hβ'
   obtain ⟨_,_,h₁,h₂',h₃⟩ :=
-    defining_7_5 (A := Symplectic.coefficients ρ B) (ψ.comp (smallLift hM)) R R' hY hdef hker horth
+    defining_7_5 (W₁ := W₁) (A := Symplectic.coefficients ρ B) (ψ.comp (smallLift hM)) R R' hY hdef hker horth
       Subtype.val_injective hη hf hm continuous_subtypeVal hpr continuous_subtypeVal
       dp RG.dg UG.dg hcentral hM continuous_subtypeVal hc₁ Fₘ.cont D₁ W₀ hd₀ hsize hor hmiddle
       hI hT hK L₁ L₂ E' ψ hψ hν rfl rfl (fun _ _ ↦ rfl) hN hgen' hχ hπ₀ hσ₀ hl hr' hc₁' hc₂'

@@ -1418,33 +1418,247 @@ Write $N',N,N''$ for the first three dimensions, respectively.
   the order bound. The reverse inclusion is immediate.
 \end{proof}
 
+\begin{lemma}[Compact transport without a maximality condition]
+  \label{lem:open_arbitrary_plane}
+  \lean{BMSZ.Analysis.OpenCell.Compact.CompactFlags.choose_scalar, BMSZ.Analysis.OpenCell.Compact.CompactFlags.extension, BMSZ.Analysis.OpenCell.Compact.CompactFlags.polar, BMSZ.Analysis.OpenCell.Compact.CompactFlags.transportPartial_op, BMSZ.Analysis.OpenCell.Compact.CompactFlags.orthogonal_transport, BMSZ.Analysis.OpenCell.Compact.CompactFlags.take_arbitrary}
+  \leanok
+  \uses{lem:open_polar_plane}
+  For a form $\langle R y,x\rangle$ with $R$ orthogonal, two
+  injective isotropic embeddings with the same auxiliary operators
+  have images related by an orthogonal isometry commuting with $R$
+  and all those operators. One embedding is taken isometric in the
+  auxiliary metric. No dimension restriction on the isotropic space
+  is needed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Normalize the second embedding by Lemma~\ref{lem:open_polar_plane}.
+  Pair the columns of each embedding with their $R$-translates.
+  Transport one set of columns to the other and extend by zero on
+  the orthogonal complement. This gives partial isometries $F$ and
+  $G=F^{\mathsf t}$ in the two directions, commuting with the
+  specified operators. Choose $t\ne0$ outside the spectrum of $F$
+  with $t^{-1}$ outside the spectrum of $G$. Put
+  \[
+    L=F+(1-FG)(1-tG)^{-1}(1-GF).
+  \]
+  If $Lx=0$, applying $G$ gives $GFx=0$, hence $Fx=0$.
+  Then $y=(1-tG)^{-1}x$ satisfies $FGy=y$, so $Fy=ty$
+  and $x=y=0$. This invertible extension agrees with $F$ on
+  the initial columns. Its Gram operator fixes that space pointwise,
+  hence commutes with projection onto the original isotropic plane.
+  The positive square root commutes with this projection and with
+  the auxiliary operators. Orthogonalizing $L$ therefore gives the
+  asserted transport.
+\end{proof}
+
+\begin{lemma}[The unipotent radical in a double cover]
+  \label{lem:open_cover_squares}
+  \lean{BMSZ.Analysis.OpenCell.Compact.RadicalCover.Data, BMSZ.Analysis.OpenCell.Compact.RadicalCover.corrected, BMSZ.Analysis.OpenCell.Compact.RadicalCover.mul_four, BMSZ.Analysis.OpenCell.Compact.RadicalCover.lift, BMSZ.Analysis.OpenCell.Compact.RadicalCover.normalize, BMSZ.Analysis.OpenCell.Compact.RadicalCover.faithful, BMSZ.Analysis.OpenCell.Compact.RadicalCover.image}
+  \lean{BMSZ.Analysis.OpenCell.Compact.RadicalCover.square, BMSZ.Analysis.OpenCell.Compact.RadicalCover.root_preserves, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.cube, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.commutator, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.data, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.radicalGroup}
+  \leanok
+  \uses{lem:open_witt_completion}
+  Let the defining kernel have at most two elements. In the full
+  preimage $N_0$ of the unipotent radical of the flag stabilizer,
+  the set of squares is a subgroup $N$. It maps bijectively to
+  the matrix radical and is preserved by every normalizer of $N_0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $Z$ for the isotropic space. The radical acts trivially
+  on the graded pieces of $0\subset Z\subset Z^\perp\subset D$.
+  Thus each matrix $1+X$ has $X^3=0$, and commutators are central
+  in the matrix radical. This radical has no elements of order two.
+  The polynomial $1+X/2-X^2/8$ squares to $1+X$ and preserves
+  the form, since the adjoint of $X$ for the form is $X^2-X$.
+  It also commutes with the auxiliary operators, so it lifts.
+
+  The defining kernel is central and two lifts of the same matrix
+  have equal squares. Thus each square is a fourth power.
+  For $a,b\in N_0$ put $c=aba^{-1}b^{-1}$ and
+  $z=c(bcb^{-1})$. The image of $c$ is central and the image
+  of $z$ equals that of $c^2$. Hence $z$ is central in $N_0$.
+  From $ab^2=zb^2a$ one obtains $a^4b^4=(a^2b^2z)^2$.
+  Squares are also closed under inversion and invariant under
+  conjugation by normalizers. The polynomial root gives surjectivity,
+  and absence of matrix elements of order two gives injectivity.
+\end{proof}
+
+\begin{theorem}[The target parabolic from its defining coordinates]
+  \label{thm:open_target_parabolic}
+  \lean{BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.Middle, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.decompose, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.small_factor, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.Middle.factor, BMSZ.Analysis.OpenCell.Compact.RadicalCover.commute_connected, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.Middle.commute}
+  \lean{BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.parabolic, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.witt, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.faithful, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.kernel_levi, BMSZ.Analysis.OpenCell.Compact.WittParabolic.Coordinates.closed_small}
+  \leanok
+  \uses{lem:open_arbitrary_plane, lem:open_cover_squares, lem:open_witt_completion, lem:open_gram_native}
+  Take an isometric middle summand and an orthogonal isotropic
+  summand of complementary half-dimension, with the form, metric
+  and auxiliary operators in the stated coordinates. Use the full
+  matrix images and compact subgroup, with defining kernel of order
+  at most two. Assume either a faithful target action or a closed
+  defining map and preconnected source matrix image. Then the flag
+  stabilizer $P$ and its small subgroup give the parabolic and Witt
+  data, including compact factorization, commuting Levi factors,
+  the kernel inclusion and faithful lifted radical. The small
+  subgroup is closed for a continuous defining map.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:open_arbitrary_plane} to the given flag
+  embedding and its translate by the inverse of the element to be
+  factored. This gives $P K$.
+  The action on $Z^\perp/Z$ preserves the middle form and
+  auxiliary operators, so it lifts to the source group. Its kernel
+  in $P$ is the small subgroup. Complete the two summands by the
+  dual columns of Lemma~\ref{lem:open_witt_completion}. The diagonal
+  blocks of an element of the small subgroup preserve the form,
+  since the two outer blocks pair against each other. Lift these
+  blocks using the full image. The remaining element lies in $N_0$,
+  so Lemma~\ref{lem:open_cover_squares} gives a product of a defining
+  kernel element and a member of $N$. The former belongs to the
+  small Levi.
+
+  The two Levi actions commute on matrices. In the cover their
+  commutator is constant on each defining fibre by centrality of
+  the kernel. Its possible values cut the middle matrix image into
+  disjoint closed sets by closedness of the defining map.
+  Preconnectedness forces the identity value everywhere.
+  Finally the flag and quotient conditions defining the small
+  subgroup are closed linear conditions on the matrices.
+\end{proof}
+
+
+\begin{lemma}[The two stabilizers in the defining module]
+  \label{lem:open_native_plane}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.MatrixCoordinates.realForm_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.MatrixCoordinates.space, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.middle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.W}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.covering, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.par, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.Y, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.radical, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.splitCoordinates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.large_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.diagonal}
+  \leanok
+  \uses{thm:open_target_parabolic, lem:open_defining_coordinates, lem:open_native_embeddings}
+  Choose defining real coordinates compatible with the orthogonal
+  sum and the positive metrics. In the target take a middle embedding
+  $j$ preserving the metric and the form, and an isometric null flag
+  embedding $\ell$ orthogonal to $j$ for the metric. Require
+  $\dim_{\mathbb R}D'=\dim_{\mathbb R}D+2\dim_{\mathbb R}Z$.
+  The middle embedding intertwines $i,J$ and the flag is stable
+  under them. Fix a middle group map inducing the given action
+  on the middle space and the identity on its metric complement.
+  These data determine the target and ambient parabolics, their
+  closedness conditions and the required diagonal identities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $R$ for the operator of the classical grading before phase
+  normalization. In the positive real metric,
+  $\langle R y,x\rangle=\operatorname{Re}B(x,Jy)$.
+  Comparing the inner product and the two squared norms of $R'jx$
+  and $jRx$ gives $R'j=jR$. Both $i,J$ are real isometries.
+  Their restrictions to the finite dimensional flag are injective,
+  hence surjective. This supplies the two adjoint operators as well.
+  Lemma~\ref{lem:open_defining_coordinates} gives the full target
+  matrix image and compact image. For the metaplectic target the
+  matrix image is closed and the defining kernel is finite, so the
+  defining map is proper. The source matrix image is symplectic and
+  connected. For all other targets the defining map is faithful.
+  Apply Theorem~\ref{thm:open_target_parabolic}.
+
+  The ambient subgroup stabilizes the plane
+  $(x,jx+\ell z)$. Inclusion of its image in the plane suffices
+  since the induced map is injective in finite dimension. The
+  orthogonal sum gives the difference of the forms, the sum of
+  the metrics and the simultaneous actions of $i,J$. The two
+  matrix embeddings therefore give the diagonal action on this
+  plane. The flag, quotient and plane stabilizer conditions are
+  closed in defining coordinates.
+\end{proof}
+
+\begin{lemma}[The complex structure of the induction plane]
+  \label{lem:open_native_paper}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.X, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.E, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.J, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.conj_square, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.paper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.quaternionic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.flag_rank}
+  \leanok
+  \uses{lem:open_native_plane}
+  The plane has the complex structure and conjugate-linear
+  operator required by the determinant in (7.21). Its induced
+  conjugate-linear operator squares to $-1$ in both starred
+  cases. On the Section 10 input the flag has real dimension
+  $2\kappa$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull the plane back to the ambient complex module. Stability
+  under $i$ makes this a complex subspace and stability under $J$
+  gives the conjugate-linear operator there. Its square on both
+  summands is $\varepsilon d$ since the two signatures have the
+  same type. This sign is negative in the starred cases. Thus
+  $i^{-1}=-i$ and $J^{-1}=\varepsilon d J$ give the two additional
+  operators in the span used in the determinant calculation.
+  The rank claim follows from the two native ranks and the
+  dimension identity of Lemma~\ref{lem:open_native_plane}.
+\end{proof}
+
+\begin{lemma}[A simultaneous choice of compact representatives]
+  \label{lem:open_native_view}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Iwasawa.Flag.borel_shift, BMSZ.Analysis.OpenCell.Compact.Shift.factorization, BMSZ.Analysis.OpenCell.Compact.Shift.measurable, BMSZ.Analysis.OpenCell.Compact.Shift.integrable, BMSZ.Analysis.OpenCell.Compact.Shift.view}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.haar, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.shift_exists, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.weight_pk, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.kak, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.profile_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativePlane.ambientBound}
+  \leanok
+  \uses{lem:open_native_paper, lem:open_iwasawa_change, thm:open_polar_iwasawa, thm:open_siegel_modular}
+  The normalized character $c=\delta_P^{1/2}\psi$ and the two
+  spaces of sections determine a compact model with jointly
+  measurable changes of variables and multipliers. Its spherical
+  majorant at $g$ is
+  \[
+    \int_K w(k a(t))\,dk,\qquad
+    t=\operatorname{Cartan}(g),\qquad w(pk)=|c(p)|.
+  \]
+  Here $P$ is the ambient stabilizer, and $a(t)$ is any fixed lift
+  of the positive torus representative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use a single Borel section $s:P\backslash G\to K$ in
+  Lemma~\ref{lem:open_iwasawa_change}. The compact representative
+  $m(g,k)=k s(Pk)^{-1}s(Pkg)$ is jointly measurable, and for
+  each $g$ the exact Jacobian identity holds. The ambient
+  modular formula supplies the density. The multiplier
+  $c(kg\,m(g,k)^{-1})$ is measurable and bounded for fixed $g$
+  by compactness of $P\cap KgK$. Parabolic covariance gives the
+  formula on sections. The norm of the multiplier is $w(kg)$
+  since $|c|$ is trivial on $P\cap K$. Lift the two compact
+  factors in the matrix Cartan decomposition, absorbing any kernel
+  discrepancy into the first factor. Right invariance of $w$ and
+  Haar invariance now give the integral above.
+\end{proof}
+
 \begin{theorem}[The native open orbit in the proof of Theorem 10.2]
   \label{thm:open_ten_native}
   \lean{BMSZ.Analysis.StarExact.CompactSource.unscale, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.MatrixCoordinates.small, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.defining, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.diagonal_type, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.embeddings, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.overlap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.openGrowth}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.induced, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.induces_fixed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SectionInduction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.native_7_5}
   \leanok
-  \uses{lem:open_native_frame, lem:open_native_embeddings, thm:open_ten_restrictions, thm:open_defining_7_5, thm:sharp_embedding, def:ten_native_principal}
-  For the real forms in Section 10 take the split coordinates of
-  Lemma~\ref{lem:open_defining_coordinates}, the indicated flag
-  stabilizers and the powers in (7.21). Retain the small parabolic
-  kernel, radical, section and representation hypotheses of
-  Theorem~\ref{thm:open_defining_7_5}. Use all continuous
+  \uses{lem:open_native_view, lem:open_native_frame, lem:open_native_embeddings, thm:open_ten_restrictions, thm:open_defining_7_5, thm:sharp_embedding, def:ten_native_principal}
+  For the real forms in Section 10 take the two embeddings in
+  Lemma~\ref{lem:open_native_plane} and a continuous character
+  with the powers in (7.21) for the plane of
+  Lemma~\ref{lem:open_native_paper}. Retain the section and
+  representation hypotheses of Theorem~\ref{thm:open_defining_7_5}.
+  Use all continuous
   one-parameter subgroups in the section tests. The differential
   frames and compact box estimate follow from the coordinates.
   Require the middle embedding to be
   injective on the metaplectic group and the inducing factors to be
-  genuine there. Given the ambient spherical estimate and measurable
-  compact change of variables, the bound of order $\beta>-\kappa-1$
+  genuine there. Given the spherical estimate on the
+  ordered ambient chamber, the bound of order $\beta>-\kappa-1$
   and the weak cycle formula for ordinary parabolic induction, one
   obtains both compact pairings and the integral presentation required
   by Definition~\ref{def:ten_native_principal} on the given sections.
 \end{theorem}
 \begin{proof}
   \leanok
-  The compact square-root model shows that the defining kernel has
-  at most two elements. Lemmas~\ref{lem:open_defining_coordinates}
-  and~\ref{lem:open_native_embeddings} supply the matrix and compact
-  conditions from the diagram. Lemma~\ref{lem:open_native_frame}
+  The compact square-root model bounds the defining kernel by
+  two elements. Lemma~\ref{lem:open_native_plane} constructs both
+  stabilizers and the faithful radical. Take the closed small subgroup
+  itself with its inclusion, and use any Haar measure on the ambient
+  stabilizer. Lemma~\ref{lem:open_native_paper} identifies the
+  conjugation sign and flag rank. Lemma~\ref{lem:open_native_view}
+  supplies the compact picture and reduces its majorant to the
+  ordered chamber. Lemma~\ref{lem:open_native_frame}
   gives both adjoint changes of coordinates and converts each
   test to the three kinds of axes without increasing differential
   order. The phase data give the overlap
