@@ -685,3 +685,10 @@ import CombUnipotent.Unitary.RealTrace
 import CombUnipotent.Unitary.HomEquivalence
 import CombUnipotent.Unitary.FullRank
 import CombUnipotent.Unitary.MaximalIff
+import CombUnipotent.Unitary.Projectors
+import CombUnipotent.Unitary.GradedRanks
+import CombUnipotent.Unitary.GradedRead
+import CombUnipotent.Unitary.GradedTranspose
+import CombUnipotent.Unitary.GradedEdge
+import CombUnipotent.Unitary.GradedDescent
+import CombUnipotent.Unitary.CompactMoment
