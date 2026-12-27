@@ -29,7 +29,7 @@ variable {S : Stage} (d : S.toClassicalGroup.CoverData) (hd : S.sig.dim ≤ 1)
 
 /-- The same native paths and the same orbit as in the cycle assignment. -/
 def frame (ys : DualPart) : OrbitFrame S :=
-  ⟨_,S.native.paths d.finite,ys,Cycle.orbitRanks S.space ys⟩
+  ⟨d.finite,ys,Cycle.orbitRanks S.space ys⟩
 
 include hd e in
 theorem weak {X : Type} [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]

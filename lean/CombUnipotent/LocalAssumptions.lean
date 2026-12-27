@@ -84,8 +84,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   cycleDomain : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.CycleDomain
   przebinda : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
     r ∈ D.fullLifts t → r.Transfer
-  goodFiltration : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
-    r ∈ D.fullLifts t → r.Filtered
   jointHowe : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
     r ∈ D.fullLifts t → RowFrame.Quotients t
   cartan : ∀ R ∈ D.groups, R.CartanFormula
@@ -123,12 +121,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   normalizedTrace : ∀ {M G : Type} [Group M] [Group G] (p : CharacterSpace.Parabolic M G),
     p ∈ D.traceModels M G → p.Formula
 
-/-- Finite multiplicity follows from the registered full lift filtration. -/
-theorem LocalAssumptions.finiteTypes {D : LocalData} [LocalAssumptions D]
-    {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t)
-    (hr : r ∈ D.fullLifts t) : RowFrame.FiniteTypes t :=
-  (LocalAssumptions.goodFiltration r hr).finiteTypes
-
 theorem LocalAssumptions.unitaryFock {D : LocalData} [LocalAssumptions D]
     (M : UnitaryFock.System) (h : M ∈ D.unitarySystems) : M.StandardFock :=
   (LocalAssumptions.unitaryJacobi _ h).standard
@@ -155,14 +147,15 @@ variable {D : LocalData} [LocalAssumptions D]
 theorem characterLaw {S : Stage} (h : S ∈ D.cycleStages) : CharacterLaw S :=
   LocalAssumptions.characterAction S h
 
-def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : u ∈ D.orbitFrames S) :
+noncomputable def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : u ∈ D.orbitFrames S) :
     Analysis.SectionTen.InductionStep.Category S :=
   u.category (LocalAssumptions.primitive u h)
 
 noncomputable def RowFrame.scopedTheory {S A : Stage} {x} {X : Smooth A} {t : Theta S X x}
-    (r : RowFrame t) (hr : r ∈ D.fullLifts t) (hu : r.tests ∈ D.orbitFrames S) : t.Theory :=
+    (r : RowFrame t) (hr : r ∈ D.fullLifts t) (hu : r.tests ∈ D.orbitFrames S)
+    (hg : r.Filtered) : t.Theory :=
   r.theory (LocalAssumptions.primitive _ hu) (LocalAssumptions.przebinda r hr)
-    (LocalAssumptions.goodFiltration r hr) (LocalAssumptions.jointHowe r hr)
+    hg (LocalAssumptions.jointHowe r hr)
 
 theorem ParabolicModel.comparisons {J : ParabolicModel} (h : J ∈ D.parabolics) :
     J.SchmidVilonen ∧ J.Barbasch :=

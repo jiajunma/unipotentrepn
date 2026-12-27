@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.TowerPlan
+import CombUnipotent.Analysis.IntegralCycleFamilySubquotient
 
 /-! # From individually scoped classical theorems to the analytic recursion -/
 
@@ -11,6 +12,7 @@ open scoped Classical
 
 open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
+open Analysis.SectionTen.Moment.Cycle.Stabilizer
 open scoped ComplexConjugate
 
 variable {S A : Stage} {D : LocalData} {L : Stages}
@@ -35,9 +37,9 @@ def RegisteredRow (D : LocalData) (t : Theta S X x) : Prop :=
   ∃ r : RowFrame t, r ∈ D.fullLifts t ∧ r.tests ∈ D.orbitFrames S
 
 theorem RegisteredRow.theory [LocalAssumptions D] {t : Theta S X x}
-    (h : RegisteredRow D t) : Nonempty t.Theory := by
+    (h : RegisteredRow D t) (f : ∀ r : RowFrame t, r.Filtered) : Nonempty t.Theory := by
   obtain ⟨r,hr,hu⟩ := h
-  exact ⟨r.scopedTheory hr hu⟩
+  exact ⟨r.scopedTheory hr hu (f r)⟩
 
 theorem characterLaw_reset [LocalAssumptions D] (h : background S ∈ D.cycleStages) :
     CharacterLaw S := by
@@ -50,17 +52,50 @@ structure ModelRow (D : LocalData) {p : Paint (x :: xs)} (s : p.Realizes S)
     (a : p.tail.Realizes A) (t : Theta S X x) : Prop where
   characters : t.Characters p
   small : S.sig.dim ≤ 1 → A.linear ∧ S.linear ∧ Nonempty (ScalarModel D S)
-  large : ∀ hn : 2 ≤ S.sig.dim, RegisteredRow D t ∧ t.RealForms (p.program s a hn)
+  large : ∀ hn : 2 ≤ S.sig.dim, RegisteredRow D t ∧ t.RealForms (p.program s a hn) ∧
+    ∃ d : S.toClassicalGroup.CoverData, S.cycles = FamilyBounds.lines d (p.program s a hn).orbit
+
+section
+attribute [local instance] Two.model_poly Analysis.CompletedTensor.polynormable
+  Analysis.QuotientDual.polynormable_quotient
+
+variable [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes S}
+  {a : p.tail.Realizes A} {t : Theta S X x} (row : ModelRow D s a t)
+  (hn : 2 ≤ S.sig.dim) (hs : background S ∈ D.cycleStages)
+  (ha : background A ∈ D.cycleStages) (prev : Series p.tail X)
+
+include row hn hs ha prev
+
+/-- The preceding row supplies the witness for the real-form comparison.
+The cycle reading on its selected full lift supplies the filtration
+before applying the induction step at the current row. -/
+theorem _root_.BMSZ.LocalAssumptions.goodFiltration (r : RowFrame t) : r.Filtered := by
+  obtain ⟨_,hp,hx⟩ := prev.verified.1.induction
+  obtain ⟨b⟩ := hx.unitary
+  have c := row.characters.actions s a hn (characterLaw_reset ha) (characterLaw_reset hs)
+  obtain ⟨_,f,d,e⟩ := row.large hn
+  obtain ⟨_,⟨m⟩⟩ := t.comparison _ f ⟨b,t.source_data _ b c hp hx⟩
+  have h := c.output m.full
+  rw [e] at h
+  obtain ⟨_,L,g,_⟩ := h.2
+  exact ⟨L,g⟩
+
+theorem _root_.BMSZ.LocalAssumptions.finiteTypes : RowFrame.FiniteTypes t := by
+  obtain ⟨⟨r,_⟩,_⟩ := row.large hn
+  exact (LocalAssumptions.goodFiltration row hn hs ha prev r).finiteTypes
+
+end
 
 theorem ModelRow.data [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes S}
     {a : p.tail.Realizes A} {t : Theta S X x} (d : ModelRow D s a t)
-    (hs : background S ∈ D.cycleStages) (ha : background A ∈ D.cycleStages) :
-    t.RowData s a := by
+    (hs : background S ∈ D.cycleStages) (ha : background A ∈ D.cycleStages)
+    (prev : Series p.tail X) : t.RowData s a := by
   refine t.row s a d.characters (fun h ↦ ?_) (fun hn ↦ ?_)
   · obtain ⟨u,v,⟨k⟩⟩ := d.small h
     exact ⟨u,v,⟨k.origin⟩⟩
-  · obtain ⟨ht,hr⟩ := d.large hn
-    exact ⟨characterLaw_reset ha,characterLaw_reset hs,ht.theory,hr⟩
+  · obtain ⟨ht,hr,_⟩ := d.large hn
+    exact ⟨characterLaw_reset ha,characterLaw_reset hs,
+      ht.theory (LocalAssumptions.goodFiltration d hn hs ha prev),hr⟩
 
 /-- This version of the row input requires no separate theorem fields
 for Howe, transfer, primitive ideals or admissibility. -/
@@ -79,6 +114,6 @@ def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan
     exact ⟨Y,⟨d.origin⟩,hv⟩
   step p Y hy :=
     ⟨(h.step p Y hy).choose,
-      (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail)⟩
+      (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail) hy⟩
 
 end BMSZ.Theory

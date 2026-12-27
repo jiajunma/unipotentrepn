@@ -23,11 +23,14 @@ structure FamilyRow (D : LocalData) {p : Paint (x :: xs)} (s : p.Realizes S)
 
 theorem FamilyRow.model {p : Paint (x :: xs)} {s : p.Realizes S} {u : p.tail.Realizes A}
     {t : Theta S X x} (row : FamilyRow D s u t) (d : A.toClassicalGroup.CoverData)
-    (e : A.cycles = FamilyBounds.lines d (SquareRoot.orbit p.tail)) (r : Result X) :
+    (e : A.cycles = FamilyBounds.lines d (SquareRoot.orbit p.tail))
+    (a : S.toClassicalGroup.CoverData) (v : S.cycles = FamilyBounds.lines a (SquareRoot.orbit p))
+    (r : Result X) :
     ModelRow D s u t := by
   refine ⟨row.characters,row.small,fun h ↦ ?_⟩
   obtain ⟨ht,hf⟩ := row.large h
-  exact ⟨ht,FamilyBounds.real_forms s u d t h e r (FamilyBounds.principal_rows t hf)⟩
+  refine ⟨ht,FamilyBounds.real_forms s u d t h e r (FamilyBounds.principal_rows t hf),a,?_⟩
+  rwa [SquareRoot.orbit_target s u h]
 
 /-- The choice of the partial cycle theory is made before any representation
 is constructed. No upper bound or comparison is a field of a large row. -/
@@ -47,7 +50,8 @@ theorem FamilyPlan.register (h : FamilyPlan D L) : RegisteredPlan D L where
   seed := h.seed
   step p X r := by
     obtain ⟨t,k⟩ := h.step p X r
-    exact ⟨t,k.model (h.covers p.tail) (h.cycles p.tail) r.theorem_10_9.1⟩
+    exact ⟨t,k.model (h.covers p.tail) (h.cycles p.tail) (h.covers p) (h.cycles p)
+      r.theorem_10_9.1⟩
 
 namespace FamilyPlan
 variable [LocalAssumptions D] (h : FamilyPlan D L) {T : Tower} {C : Charts T}

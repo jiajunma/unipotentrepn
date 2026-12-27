@@ -51,7 +51,7 @@ theorem row_type (S : Stage) : RowType S.space S.sig.kind 0 := by
   have h := S.native.matched
   constructor <;> simp only [h.d,h.eps,pow_zero,mul_one]
   · cases e : S.sig.kind <;> norm_num [grading,e,oddFree]
-  · cases e : S.sig.kind <;> norm_num [grading,sign,diagonal,e,quaternionic]
+  · cases e : S.sig.kind <;> norm_num [grading,sign,Analysis.Polar.Lie.diagonal,e,quaternionic]
 
 theorem bounded (h : DualOrbit S.rows (root S.sig.kind))
     (hz : Form S.rows S.sig.kind S.signs)

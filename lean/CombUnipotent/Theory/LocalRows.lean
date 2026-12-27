@@ -1,4 +1,5 @@
 import CombUnipotent.Analysis.IntegralTenRealForms
+import CombUnipotent.Analysis.IntegralFockNative
 
 /-! # Classical inputs attached to one oscillator row, before the induction -/
 
@@ -8,26 +9,24 @@ namespace BMSZ.Theory
 open Analysis.SectionTen Analysis.SectionTen.InductionStep Analysis.SectionTen.Moment
   Analysis.QuotientDual Analysis.Symplectic
 
-/-- Infinitesimal coordinates and open-orbit tests. No statement about
-any representation belongs to the choice of tests. -/
+/-- The actual finite cover and the open-orbit tests.
+The matrix directions fix the paths used to read every filtration. -/
 structure OrbitFrame (S : Stage) where
-  J : Type
-  [fintype : Fintype J]
-  P : Paths S.V S.G J
+  finite : (S.native.cover.proj.ker : Set S.G).Finite
   orbit : DualPart
   ranks : OrbitRanks S.V orbit
 
-attribute [instance] OrbitFrame.fintype
-
 namespace OrbitFrame
 variable {S : Stage} (u : OrbitFrame S)
+
+abbrev P := S.native.paths u.finite
 
 def PrimitiveTheory : Prop :=
   Primitive S.cycles S.dirs S.native.K.subtype S.center.incl (S.center.character S.rows)
     S.ideal u.P u.ranks
 
 def category (h : u.PrimitiveTheory) : Category S :=
-  { J := u.J, P := u.P, orbit := u.orbit, ranks := u.ranks, primitive := h }
+  { J := _, P := u.P, orbit := u.orbit, ranks := u.ranks, primitive := h }
 
 end OrbitFrame
 
