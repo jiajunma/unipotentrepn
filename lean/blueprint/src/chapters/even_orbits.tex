@@ -1,0 +1,179 @@
+\chapter{The cross action in even orthogonal signature}
+\label{chap:even_orbits}
+
+For the group $\mathrm{SO}(p,q)$ with $p+q=2n$ we fill in the
+type D calculation in [BMSZb, \S8.1]. This uses the corrected
+induction of Proposition~\ref{prop:printed_split}. We take as input
+the classification of real Cartan subgroups in the full orthogonal
+group, the description of their components and circle generators,
+and the identification of the admissible signed frames in
+Definition~4.2. We also use the passage to coherent continuation
+in Theorem~4.5. The matrix normalizer and its action on the split
+components have been computed in
+Theorem~\ref{thm:cartan_matrix_quotient} and
+Proposition~\ref{prop:cartan_matrix_action}.
+
+\section{Orientation and admissibility}
+
+\begin{lemma}[Periods when axial roots are absent]
+  \label{lem:even_periods}
+  \lean{BMSZ.Counting.CartanD.deltaD, BMSZ.Counting.CartanD.delta_congr, BMSZ.Counting.CartanD.deltaD_split, BMSZ.Counting.CartanD.periods_D}
+  \leanok
+  \uses{lem:sp_periods,lem:odd_root_lists}
+  A complex pair must have equal residues modulo $\mathbb Z$,
+  the compact coordinates must be integral and the split
+  coordinates have no circle condition.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The roots in two coordinates are the same as in type C. On
+  deleting the roots $\pm 2e_i$ one changes the doubled shift by
+  an even integer on every compact generator. The value on every
+  split coordinate is still zero. Thus the periods agree with
+  those for $m=0$ in Lemma~\ref{lem:sp_periods}.
+\end{proof}
+
+Write $H_T$ for the paired group of (8.1), $A$ for the number of
+split axes, and $s,r$ for the numbers of negative and positive
+compact planes. For now allow the enlarged real normalizer
+\[
+    N=H_T\times W_A\times W_s\times W_r
+\]
+and the enlarged group of changes of frame $W=W_{n_b}\times W_{n_g}$.
+Let $\epsilon$ denote the product of the coordinate signs. The
+actual cross-action group and the integral group are, respectively,
+\[
+   J=\{(u,v)\in W:\epsilon(u)\epsilon(v)=1\},
+   \qquad W'_{n_b}\times W'_{n_g}\subseteq J .
+\]
+
+\begin{proposition}[Real normalizer and the orientation of a frame]
+  \label{prop:even_frames}
+  \lean{BMSZ.Counting.CartanD.compactMap, BMSZ.Counting.CartanD.incl_injective, BMSZ.Counting.CartanD.det_incl, BMSZ.Counting.CartanD.proper_iff, BMSZ.Counting.CartanD.matrixProper}
+  \lean{BMSZ.Counting.CartanD.Packet, BMSZ.Counting.CartanD.Packet.commuting, BMSZ.Counting.CartanD.Packet.character_change, BMSZ.Counting.CartanD.on_signs, BMSZ.Counting.CartanD.Packet.orientation_change}
+  \lean{BMSZ.Counting.CartanD.orientation_cross, BMSZ.Counting.CartanD.proper_point, BMSZ.Counting.CartanD.proper_action, BMSZ.Counting.CartanD.Packet.proper_conjugate}
+  \leanok
+  \uses{lem:even_periods,thm:cartan_matrix_quotient,prop:cartan_matrix_action,prop:sp_actions}
+  The real matrix normalizer modulo its Cartan equals
+  $N^+=N\cap W'_n$. On signed frames only this subgroup preserves
+  orientation. Two frames of equal orientation give the same
+  $N$-class precisely when related by $N^+$. On the other side
+  the orientation-preserving subgroup is $J$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Combine the compact coordinates by the disjoint union of the
+  negative and positive blocks. This preserves $\epsilon$. The
+  sign character on the split components transforms by the
+  permutation induced from the matrix action. On the right use
+  (4.5) from Proposition~\ref{prop:sp_actions} for $m=0$. The
+  product of the signs of the frame changes by $\epsilon$ of the
+  acting element on either side. Equating the two changes also
+  gives the parity condition on corresponding stabilizer elements.
+\end{proof}
+
+\section{The enlarged orbits}
+
+\begin{theorem}[Orbits with the simultaneous parity cut postponed]
+  \label{thm:even_enlarged}
+  \lean{BMSZ.Counting.CartanD.Shape, BMSZ.Counting.CartanD.Label, BMSZ.Counting.CartanD.Packet.fiber, BMSZ.Counting.CartanD.Packet.same, BMSZ.Counting.CartanD.Packet.same_entry}
+  \lean{BMSZ.Counting.CartanD.read_shape, BMSZ.Counting.CartanD.allOrbits, BMSZ.Counting.CartanD.excluded, BMSZ.Counting.CartanD.indices}
+  \leanok
+  \uses{prop:even_frames,thm:sp_orbits}
+  The $W$-orbits of frames modulo $N$ are in bijection with the
+  seven nonnegative integers $t,u,c,d,l,s,r$ satisfying
+  \[
+    2u+l=n_b,\qquad 2t+c+d+s+r=n_g,\qquad
+    2t+c+d+2r=p-n_b,\qquad 2t+c+d+2s=q-n_b .
+  \]
+  There are no parameters when one residual signature is negative.
+\end{theorem}
+\begin{proof}
+  \leanok
+  As in Theorem~\ref{thm:sp_orbits}, $T=t+u$ and $A=c+d+l$.
+  The two compact factors have no effect on the residue assignment
+  or the normalized split characters. Thus the same orbit
+  calculation applies, with two compact signatures prescribed.
+  The original signature is $(2T+A+2r,2T+A+2s)$. Removing the
+  bad rank gives exactly the indicated equalities. Conversely,
+  use blocks of the given sizes to realize the assignments.
+\end{proof}
+
+\begin{proposition}[The enlarged inducing line]
+  \label{prop:even_line}
+  \lean{BMSZ.Counting.CartanD.signD, BMSZ.Counting.CartanD.signD_eq, BMSZ.Counting.CartanD.sign_D, BMSZ.Counting.CartanD.sign_sq, BMSZ.Counting.CartanD.Packet.orbitLine}
+  \lean{BMSZ.Counting.CartanD.Standard.stabilizer, BMSZ.Counting.CartanD.Standard.character, BMSZ.Counting.CartanD.factorsD, BMSZ.Counting.CartanD.sign_source, BMSZ.Counting.CartanD.embed_D, BMSZ.Counting.CartanD.orderedD}
+  \lean{BMSZ.Counting.CartanD.move_sign, BMSZ.Counting.CartanD.Packet.match_square, BMSZ.Counting.CartanD.Packet.orbit_character, BMSZ.Counting.CartanD.compare, BMSZ.Counting.CartanD.frame_D, BMSZ.Counting.CartanD.full_table}
+  \leanok
+  \uses{thm:even_enlarged,lem:direct_split}
+  The enlarged stabilizer, written in bad and good order, is
+  \[
+    (H_u\times S_l)\times
+    (H_t\times W_s\times W_r\times W_c\times W_d).
+  \]
+  The two paired groups contribute $\eta$, the compact blocks
+  contribute the signs of their underlying permutations, and all
+  remaining factors contribute the trivial character. At each
+  integral Weyl element its induced character is the product of
+  the two prescribed source characters.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A sign change on a half-integral axis toggles the normalized
+  component bit. Only permutations of such axes preserve the
+  standard assignment. Integral split axes of either colour allow
+  arbitrary sign changes, and so do the compact planes of each
+  signature. Apply the imaginary root product of
+  Lemma~\ref{lem:direct_split}. The block embeddings identify the
+  stabilizer and its line with the product of the two source
+  lines. A change of frame conjugates the stabilizer and preserves
+  the imaginary character. Thus the calculation holds for arbitrary
+  frames. Induction in the product group gives the character identity.
+\end{proof}
+
+\section{The simultaneous orientation cut}
+
+\begin{theorem}[The determinant-one table]
+  \label{thm:even_table}
+  \lean{BMSZ.Counting.CartanD.Restriction.Piece, BMSZ.Counting.CartanD.Restriction.little, BMSZ.Counting.CartanD.Restriction.lift_eq, BMSZ.Counting.CartanD.Restriction.partition, BMSZ.Counting.CartanD.Restriction.character, BMSZ.Counting.CartanD.Restriction.sources}
+  \lean{BMSZ.Counting.CartanD.piece_eq, BMSZ.Counting.CartanD.physical_stabilizer, BMSZ.Counting.CartanD.physical_lift, BMSZ.Counting.CartanD.integral_mem, BMSZ.Counting.CartanD.orbitTable, BMSZ.Counting.CartanD.table_D}
+  \leanok
+  \uses{prop:even_frames,prop:even_line}
+  For each enlarged orbit with stabilizer $K$ the actual orbits
+  have index set $J\backslash W/K$. At the coset represented by
+  $a$ the stabilizer is $J\cap aKa^{-1}$, with character pulled
+  back by $x\mapsto a^{-1}xa$. The sum over these terms agrees
+  on the integral group with the enlarged character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $y$ in the enlarged orbit write $K=W_y$. Two points $ay,by$
+  are related by $J$ exactly when $b=jak$ for $j\in J,k\in K$.
+  This partitions $W/K$ into the indicated homogeneous spaces.
+  The stabilizer condition is $a^{-1}xa\in K$, and
+  Proposition~\ref{prop:even_frames} gives a determinant-one real
+  normalizer element over it. The imaginary root sign is the
+  pullback under the same map. Restrict the action on the induced
+  lines over $W/K$ and sum the traces on this partition. The
+  integral subgroup is contained in $J$, so grouping by source
+  index gives the asserted identity there as well.
+\end{proof}
+
+\begin{corollary}[When two orientations contribute]
+  \label{cor:even_orientation_count}
+  \lean{BMSZ.Counting.CartanD.single, BMSZ.Counting.CartanD.two, BMSZ.Counting.CartanD.good_odd, BMSZ.Counting.CartanD.standard_odd, BMSZ.Counting.CartanD.Packet.reverse_iff, BMSZ.Counting.CartanD.Packet.reverses, BMSZ.Counting.CartanD.table_size}
+  \leanok
+  \uses{thm:even_table,prop:cartan_orientations}
+  At positive total rank there are two orbits exactly when
+  $s+r+c+d=0$. Otherwise there is one orbit, including at rank zero.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The determinant character of $W$ is nontrivial at positive rank.
+  If any of the four signed blocks is nonempty, a single coordinate
+  inversion in that block lies in $K$ and interchanges the two
+  cosets of $J$. If all four blocks are empty, both $H$ factors
+  and $S_l$ are even, so $K\subseteq J$. An arbitrary change of
+  frame preserves the determinant character. At rank zero all
+  groups are trivial.
+\end{proof}
