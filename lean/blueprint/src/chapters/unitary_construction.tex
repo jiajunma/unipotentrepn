@@ -1,0 +1,115 @@
+\chapter{Construction, Theorem 12.5}
+\label{chap:unitary_construction}
+
+Throughout this chapter use the ordinary tensor action $g\otimes h$
+on p.~91 of the published article. The only proposed change to the
+definition on p.~92 is the smooth dual in the nonempty branch,
+\[
+       \pi_\tau =
+       (\omega_{\tau,\tau'}\widehat\otimes
+              \pi_{\tau'}^\vee)_{G_{\tau'}}.
+\]
+The empty branches and the descent of paintings stay as printed.
+
+\begin{theorem}[Induction on the number of columns]
+  \label{thm:ul_run}
+  \lean{BMSZ.Theory.UnitaryLift.Data.Result, BMSZ.Theory.UnitaryLift.Data.Result.in_packet, BMSZ.Theory.UnitaryLift.Data.model_nonzero, BMSZ.Theory.UnitaryLift.Data.finish, BMSZ.Theory.UnitaryLift.Data.base, BMSZ.Theory.UnitaryLift.Data.transfer, BMSZ.Theory.UnitaryLift.Data.step, BMSZ.Theory.UnitaryLift.Data.run}
+  \leanok
+  \uses{def:ut_inputs, thm:uh_max, lem:ut_parameter, prop:uk_bound, lem:ut_test, thm:ut_length}
+  Under Definition~\ref{def:ut_inputs} the dualized recursion yields
+  an irreducible unitary packet member with top cycle a single copy
+  of the prescribed label. It has a nonzero test at every matrix
+  with that label.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At the empty shape every matrix is zero. Apply the initial
+  conditions and the length criterion. At a nonempty shape fix a
+  large representative $T$ and choose a small representative $N$
+  by Proposition~\ref{prop:uc_fixed}. The Hom criterion gives the
+  required maximal orbit pair. The lower test at $iN$ is nonzero
+  by induction. Lemma~\ref{lem:ut_test} gives the test at $-iN$
+  for the smooth dual, and the transfer gives the test at $iT$.
+  In particular the full quotient is nonzero.
+
+  Duality and character transfer give the required parameter by
+  Lemma~\ref{lem:ut_parameter}. The character estimate gives the
+  orbit bound and Proposition~\ref{prop:uk_bound} gives the unit
+  upper bound. Theorem~\ref{thm:ut_length} gives irreducibility and
+  the exact cycle. Apply the primitive ideal criterion, then the
+  independent unitarity theorem to continue the induction.
+\end{proof}
+
+\begin{theorem}[The dualized parametrization]
+  \label{thm:ul_bijective}
+  \lean{BMSZ.Theory.UnitaryLift.Data.fixed, BMSZ.Theory.UnitaryLift.Data.construct, BMSZ.Theory.UnitaryLift.Data.injective, BMSZ.Theory.UnitaryLift.Data.packet_count, BMSZ.Theory.UnitaryLift.Data.thm_12_5, BMSZ.Theory.UnitaryLift.Data.cycle_bijection}
+  \leanok
+  \uses{thm:ul_run, thm:a_signed, def:ap_scope, thm:ap_unitary}
+  For fixed good-parity data and fixed signature suppose the
+  hypotheses of Theorem~\ref{thm:ul_run} and the scoped hypotheses
+  of Counting (7.11) hold for the same packet. The map in
+  Theorem 12.5 with the indicated correction is a bijection onto
+  the packet. All its members are unitarizable. Taking the label
+  of the top cycle is a bijection to the signed diagrams.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equal output classes have equal top labels. At fixed shape and
+  signature the latter determine the paintings. Thus the actual
+  recursion is injective. Counting (7.11) gives equal finite
+  cardinalities, hence surjectivity. Compose the inverse with
+  the signed diagram bijection to recover the cycle map.
+\end{proof}
+
+\section{Extent of the obstruction}
+
+\begin{theorem}[When the printed quotient vanishes]
+  \label{thm:ul_vanishing}
+  \lean{BMSZ.Theory.UnitaryLift.lower_nontrivial, BMSZ.Theory.UnitaryLift.path_of_rank, BMSZ.Theory.UnitaryLift.Data.Survives, BMSZ.Theory.UnitaryLift.Data.printed_step_live, BMSZ.Theory.UnitaryLift.Data.printed_live, BMSZ.Theory.UnitaryLift.Data.printed_test, BMSZ.Theory.UnitaryLift.Data.printed_iff, BMSZ.Theory.UnitaryLift.Data.zero_iff, BMSZ.Theory.UnitaryLift.Data.rectangles}
+  \leanok
+  \uses{def:ut_inputs, thm:uc_graph, thm:uh_max, prop:uk_bound, thm:ut_length, prop:up_printed, cor:up_rectangles}
+  Under Definition~\ref{def:ut_inputs} the printed quotient for $E$
+  is nonzero precisely when for every $i$
+  \[
+       \overline{s_{i+2}(E)}\le E_i+s_{i+2}(E).
+  \]
+  If nonzero it is irreducible with a single top label given by the
+  printed path. All rectangles of length at least three with
+  unequal sign multiplicities fail the test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A nonzero quotient forces a nonzero lower factor by density of
+  pure tensors. Inductively the latter is simple with a single
+  label. Any positive coefficient upstairs extends the lower path
+  by Proposition~\ref{prop:uk_bound}. At least one exists by finite
+  length and visibility. Paths are unique, and the bound gives
+  coefficient at most one. Apply Theorem~\ref{thm:ut_length}.
+
+  Conversely realize any printed path by matrices. When $N$
+  denotes the lower matrix on that path, the ordinary tensor
+  gives the pair $T,-N$. Hence transfer uses the test at $iN$
+  on the lower representation itself. From the initial test one
+  obtains a nonzero test at every step. Apply the path criterion
+  and its rectangular specialization.
+\end{proof}
+
+\begin{corollary}[Comparison on the common domain]
+  \label{cor:ul_graph}
+  \lean{BMSZ.Theory.UnitaryLift.Data.printed_fixed, BMSZ.Theory.UnitaryLift.Data.printed_graph, BMSZ.Theory.UnitaryLift.Data.printed_bijective_iff, BMSZ.Theory.UnitaryLift.Data.printed_same}
+  \leanok
+  \uses{thm:ul_vanishing, thm:ul_bijective, lem:up_period}
+  Under the joint hypotheses the printed value at $E$ equals the
+  corrected value at $F$ exactly when $F$ starts the printed path
+  for $E$. The printed map is a bijection at fixed data exactly
+  when every painting passes the test. The two values at one
+  painting coincide precisely when the signatures at depths
+  $2,3$ modulo four have equal components.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the cycle bijection and the nonzero criterion. Swapping
+  coordinates at the indicated depths is an involution on power
+  signatures. Thus wherever defined the comparison is injective,
+  and totality suffices by the finite count.
+\end{proof}

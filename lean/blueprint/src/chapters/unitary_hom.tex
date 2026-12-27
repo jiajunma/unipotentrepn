@@ -1,0 +1,72 @@
+\chapter{Passing from the ordinary tensor to the Hom model}
+\label{chap:unitary_hom}
+
+\begin{proposition}[Forms and group actions]
+  \label{prop:uh_hom}
+  \lean{BMSZ.TypeA.Induction.HomModel.RealBasis, BMSZ.TypeA.Induction.HomModel.model, BMSZ.TypeA.Induction.HomModel.RealBasis.transport, BMSZ.TypeA.Induction.HomModel.exists_real_basis, BMSZ.TypeA.Induction.HomModel.arrow, BMSZ.TypeA.Induction.HomModel.adj, BMSZ.TypeA.Induction.HomModel.adjoint, BMSZ.TypeA.Induction.HomModel.linear, BMSZ.TypeA.Induction.HomModel.onto, BMSZ.TypeA.Induction.HomModel.bijective, BMSZ.TypeA.Induction.HomModel.twist, BMSZ.TypeA.Induction.HomModel.twistEquiv, BMSZ.TypeA.Induction.HomModel.untwist, BMSZ.TypeA.Induction.HomModel.twist_unitary, BMSZ.TypeA.Induction.HomModel.equivariant}
+  \leanok
+  \uses{lem:uc_regular, prop:um_trace}
+  Use Hermitian forms $Q,R$, linear in the first argument, on
+  $V,W$ respectively. Choose an antilinear involution $j$ of $W$
+  preserving $R$ up to conjugation. Write $A_z,B_z$ for the two
+  antilinear contractions of $z\in V\otimes W$, with $A_z$ taking
+  values in $V$. With forms $R$ on the source and $-iQ$ on the
+  target, the linear identification with $\operatorname{Hom}(W,V)$
+  and its adjoint are
+  \[
+       F_z=A_zj,\qquad F_z^*=i j B_z.
+  \]
+  For unitary $g,h$ the action is
+  $F_{(g\otimes h)z}=g F_z(jhj)^{-1}$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport coordinate conjugation from a signed orthonormal basis.
+  Use $R(jx,jy)=\overline{R(x,y)}$ in the contraction formulas to
+  obtain $-iQ(F_z y,x)=R(y,F_z^*x)$. Pure tensors give all rank
+  one maps by regularity. Compare dimensions for bijectivity. Moving
+  $h$ across $R$ and then across $j$ gives the indicated small action.
+\end{proof}
+
+\begin{proposition}[The two moment maps and the central coordinate]
+  \label{prop:uh_signs}
+  \lean{BMSZ.TypeA.Induction.HomModel.composite, BMSZ.TypeA.Induction.HomModel.target, BMSZ.TypeA.Induction.HomModel.source, BMSZ.TypeA.Induction.HomModel.real_rank_one, BMSZ.TypeA.Induction.HomModel.real_trace, BMSZ.TypeA.Induction.HomModel.symplectic}
+  \leanok
+  \uses{prop:uh_hom, prop:um_trace}
+  Put $T=A_zB_z$ and $N=B_zA_z$. In the Hom coordinates,
+  \[
+    F_z F_z^*=iT,\qquad F_z^* F_z=j(-iN)j,\qquad
+    \operatorname{tr}_{\mathbb R}(F_z^*F_w)
+      =2\operatorname{Im}_{\mathbb R}(Q\otimes R)(z,w).
+  \]
+  Here $\operatorname{Im}_{\mathbb R}$ is real valued. Thus the
+  half trace in the Heisenberg law gives the central coordinate on
+  p.~91 upon sending $a$ to $ia$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compose the formulas of Proposition~\ref{prop:uh_hom}, using
+  antilinearity of $j$ for the scalar $i$. Apply cyclicity and
+  the tensor trace calculation to the mixed product, and take
+  twice the real part of the complex trace.
+\end{proof}
+
+\begin{theorem}[Maximal Hom incidence]
+  \label{thm:uh_max}
+  \lean{BMSZ.TypeA.Induction.HomModel.Maximal, BMSZ.TypeA.Induction.HomModel.injective, BMSZ.TypeA.Induction.HomModel.maximal, BMSZ.TypeA.Induction.HomModel.Maximal.hit, BMSZ.TypeA.Induction.HomModel.maximal_iff, BMSZ.TypeA.Induction.HomModel.tower}
+  \leanok
+  \uses{prop:uh_signs, thm:uc_graph}
+  For self-adjoint nilpotents $T,N$ with column lists $(a,x)$ and
+  $x$, the two moment equations in Proposition~\ref{prop:uh_signs}
+  have an injective solution $F$ exactly when the diagram of $N$
+  is the tail of the diagram of $T$. Every consecutive pair of
+  correctly labelled representatives in a dualized tower satisfies
+  this condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The rank of $T$ is $\dim W$, which forces injectivity of $F$.
+  Inverting the linear identification and using uniqueness of
+  the adjoint recovers the ordinary tensor equations. Apply
+  Theorem~\ref{thm:uc_graph}.
+\end{proof}

@@ -1,0 +1,83 @@
+\chapter{The compact moment calculation}
+\label{chap:unitary_compact}
+
+\section{Reading the graded matrix}
+
+\begin{lemma}[Power ranks at the generating ends]
+  \label{lem:uk_read}
+  \lean{BMSZ.TypeA.Induction.Graded.Sides, BMSZ.TypeA.Induction.Graded.Reverses, BMSZ.TypeA.Induction.Graded.move, BMSZ.TypeA.Induction.Graded.move_succ, BMSZ.TypeA.Induction.Graded.move_flip, BMSZ.TypeA.Induction.Graded.move_twice, BMSZ.TypeA.Induction.Graded.Reverses.powers, BMSZ.TypeA.Induction.Graded.image, BMSZ.TypeA.Induction.Graded.Reverses.image_eq, BMSZ.TypeA.Induction.Graded.ranks, BMSZ.TypeA.Induction.Graded.signature, BMSZ.TypeA.Induction.Graded.ranks_zero, BMSZ.TypeA.Induction.Graded.Sides.fixed, BMSZ.TypeA.Induction.Graded.Sides.disjoint, BMSZ.TypeA.Induction.Graded.Reverses.disjoint, BMSZ.TypeA.Induction.Graded.sum_image, BMSZ.TypeA.Induction.Graded.ends, BMSZ.TypeA.Induction.Graded.end_le, BMSZ.TypeA.Induction.Graded.Reverses.total, BMSZ.TypeA.Induction.Graded.step, BMSZ.TypeA.Induction.Graded.Reverses.column, BMSZ.TypeA.Induction.Graded.Reverses.bound, BMSZ.TypeA.Induction.Graded.Reverses.admissible, BMSZ.TypeA.Induction.Graded.Label, BMSZ.TypeA.Induction.Graded.Label.sig, BMSZ.TypeA.Induction.Graded.Label.unique, BMSZ.TypeA.Induction.Graded.read}
+  \leanok
+  \uses{prop:up_inverse}
+  Suppose $V=V_+\oplus V_-$ and $T$ interchanges the two grades.
+  For nilpotent $T$ of a given partition shape, there is a unique
+  signed diagram $F$ of this shape whose $i$-th signature $s_i(F)$
+  equals the pair of dimensions of $T^i V_+$ and $T^i V_-$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two images are disjoint and sum to the entire image. Write
+  $Z_{i,b}=T^i V_b\cap\ker T$. Its dimension is the drop of the
+  $b$ component at the next power. The sum of the two drops is
+  $c_i$, the column length. Since $Z_{i+1,-b}\subset Z_{i,b}$,
+  the inequalities of Proposition~\ref{prop:up_inverse} follow by
+  adding drops. The sum condition is the ordinary rank formula.
+\end{proof}
+
+\begin{lemma}[Transpose]
+  \label{lem:uk_transpose}
+  \lean{BMSZ.TypeA.Induction.Graded.Sides.dual, BMSZ.TypeA.Induction.Graded.Reverses.dual, BMSZ.TypeA.Induction.Graded.dual_pow, BMSZ.TypeA.Induction.Graded.projected_dual, BMSZ.TypeA.Induction.Graded.ranks_dual, BMSZ.TypeA.Induction.Graded.Label.dual}
+  \leanok
+  \uses{lem:uk_read, lem:um_opposite}
+  If $T$ has label $F$, the dual operator has label $\sigma F$,
+  where $\sigma$ interchanges the two signs on even rows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Moving a projection across $T^i$ interchanges grades exactly
+  for odd $i$. Transposition preserves rank. Thus the odd power
+  signatures are swapped, as for $\sigma F$.
+\end{proof}
+
+\section{One term in the character bound}
+
+\begin{proposition}[Compact descent]
+  \label{prop:uk_descent}
+  \lean{BMSZ.TypeA.Induction.Graded.Edge, BMSZ.TypeA.Induction.Graded.Edge.odd_left, BMSZ.TypeA.Induction.Graded.Edge.odd_right, BMSZ.TypeA.Induction.Graded.Edge.maximal, BMSZ.TypeA.Induction.Graded.Edge.shift, BMSZ.TypeA.Induction.Graded.Edge.projected, BMSZ.TypeA.Induction.Graded.Edge.rank, BMSZ.TypeA.Induction.Graded.Edge.ranks_step, BMSZ.TypeA.Induction.Graded.Edge.descend, BMSZ.TypeA.Induction.Graded.Edge.transpose_source, BMSZ.TypeA.Induction.Graded.Edge.input_signature, BMSZ.TypeA.Induction.Graded.Edge.forced, BMSZ.TypeA.Induction.Graded.Edge.corrected, BMSZ.TypeA.Induction.Graded.sourceProj, BMSZ.TypeA.Induction.Graded.sourceSides, BMSZ.TypeA.Induction.Graded.factor, BMSZ.TypeA.Induction.Graded.Incidence, BMSZ.TypeA.Induction.Graded.Incidence.forced, BMSZ.TypeA.Induction.Graded.Incidence.corrected, BMSZ.TypeA.Induction.Graded.Incidence.unique, BMSZ.TypeA.Induction.Graded.incidence_of_label}
+  \leanok
+  \uses{lem:uk_transpose}
+  Write $W$ for the small dual space. In the ordinary tensor
+  polarization take $B:V\to W$ preserving the grades and
+  $A:W\to V$ exchanging them. Assume $\operatorname{rank} AB=\dim W$.
+  If $AB$ has label $F$, then $BA$ has label $\partial F$ and
+  the transpose on $W^*$ has label $\sigma\partial F$. Here
+  $\partial$ removes the first column. Every such labelled $T$
+  has a factorization of this kind.
+\end{proposition}
+\begin{proof}
+  \leanok
+  $B$ is onto and $A$ is injective. The identity
+  $(AB)^{i+1}=A(BA)^i B$ gives the shifted ranks on each grade.
+  Apply Lemma~\ref{lem:uk_transpose}. Conversely use $\operatorname{im} T$
+  with reversed grading for $W$, take the inclusion for $A$ and
+  the restriction of the codomain of $T$ for $B$.
+\end{proof}
+
+\begin{proposition}[Rank bound for a single step]
+  \label{prop:uk_bound}
+  \lean{BMSZ.Theory.UnitaryLift.AtMost, BMSZ.Theory.UnitaryLift.Single, BMSZ.Theory.UnitaryLift.single_unique, BMSZ.Theory.UnitaryLift.Upper, BMSZ.Theory.UnitaryLift.collapse, BMSZ.Theory.UnitaryLift.upper_step, BMSZ.Theory.UnitaryLift.printed_step}
+  \leanok
+  \uses{prop:uk_descent, prop:up_inverse}
+  Suppose a positive top coefficient $u(F)$ has the prescribed
+  shape and signature and is bounded by the sum of the small
+  coefficients $d(E)$ over a finite set of incident labels.
+  Then $u(F)\le d(\sigma\partial F)$. If $d(\sigma E)=w(E)$ and
+  $w$ is bounded by a single copy of the prescribed smaller orbit,
+  then $u$ is bounded by a single copy of the prescribed larger orbit.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:uk_descent} forces the entire indexing set
+  into $\{\sigma\partial F\}$. In the dualized case the two
+  applications of $\sigma$ cancel. The tail and the ambient
+  signature determine all power signatures, hence the larger label.
+\end{proof}

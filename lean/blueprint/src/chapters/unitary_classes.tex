@@ -1,0 +1,102 @@
+\chapter{Unitary conjugacy on a fixed space}
+\label{chap:unitary_classes}
+
+\section{From primitive forms to conjugacy}
+
+\begin{lemma}[Classification of regular Hermitian spaces]
+  \label{lem:uc_regular}
+  \lean{BMSZ.TypeA.Induction.Isometry.Regular, BMSZ.TypeA.Induction.Isometry.Regular.rad, BMSZ.TypeA.Induction.Isometry.core, BMSZ.TypeA.Induction.Isometry.definite, BMSZ.TypeA.Induction.Isometry.Splitting, BMSZ.TypeA.Induction.Isometry.split, BMSZ.TypeA.Induction.Isometry.Splitting.assemble, BMSZ.TypeA.Induction.Isometry.Splitting.form, BMSZ.TypeA.Induction.Isometry.Preserves, BMSZ.TypeA.Induction.Isometry.Preserves.symm, BMSZ.TypeA.Induction.Isometry.Preserves.trans, BMSZ.TypeA.Induction.Isometry.Preserves.indices, BMSZ.TypeA.Induction.Isometry.classify}
+  \leanok
+  Two finite dimensional complex spaces with nondegenerate Hermitian
+  forms are isometric exactly when their positive and negative indices
+  agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A maximal positive subspace is nonsingular. Split off its
+  orthogonal complement, which is negative definite by maximality
+  and regularity. Match definite parts by orthonormal bases, changing
+  the sign on both negative parts. Conversely an isometry preserves
+  definite subspaces of either sign and their dimensions.
+\end{proof}
+
+\begin{lemma}[Simultaneous matching of the primitive forms]
+  \label{lem:uc_primitive}
+  \lean{BMSZ.TypeA.Induction.Isometry.onSub, BMSZ.TypeA.Induction.Isometry.primitive_rad, BMSZ.TypeA.Induction.Isometry.in_lower, BMSZ.TypeA.Induction.Isometry.head_regular, BMSZ.TypeA.Induction.Isometry.head_indices, BMSZ.TypeA.Induction.Isometry.Primitive, BMSZ.TypeA.Induction.Isometry.extend, BMSZ.TypeA.Induction.Isometry.of_read}
+  \leanok
+  \uses{lem:uc_regular, lem:ui_primitive, cor:ui_read}
+  Suppose $T,N$ are self-adjoint nilpotents for $Q,R$ with the same
+  signed diagram. There is a linear isomorphism $f$ intertwining
+  them and matching the primitive forms on all the Jordan heads.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At length $i+1$ take a complement in $\ker T^{i+1}$ to
+  $\ker T^i+T(\ker T^{i+2})$. The latter is the radical of
+  $Q(T^i\,\cdot,\cdot)$ on $\ker T^{i+1}$. The restricted form
+  on the complement is regular with indices given by row
+  multiplicities. Do the same for $N$. Match the resulting spaces
+  by Lemma~\ref{lem:uc_regular} and extend down the Jordan strings.
+\end{proof}
+
+\begin{theorem}[Isometry classification]
+  \label{thm:uc_classification}
+  \lean{BMSZ.TypeA.Induction.Isometry.Related, BMSZ.TypeA.Induction.Isometry.ext_left, BMSZ.TypeA.Induction.Isometry.Compares, BMSZ.TypeA.Induction.Isometry.compares, BMSZ.TypeA.Induction.Isometry.Compares.adjoint, BMSZ.TypeA.Induction.Isometry.Compares.injective, BMSZ.TypeA.Induction.Isometry.Compares.commute, BMSZ.TypeA.Induction.Isometry.difference, BMSZ.TypeA.Induction.Isometry.decreases, BMSZ.TypeA.Induction.Isometry.unipotent, BMSZ.TypeA.Induction.Isometry.eval_real, BMSZ.TypeA.Induction.Isometry.root, BMSZ.TypeA.Induction.Isometry.adjust, BMSZ.TypeA.Induction.Isometry.Preserves.powers, BMSZ.TypeA.Induction.Isometry.Related.pair, BMSZ.TypeA.Induction.Isometry.Related.read, BMSZ.TypeA.Induction.Isometry.nilpotent_iff, BMSZ.TypeA.Induction.Isometry.classified}
+  \leanok
+  \uses{lem:uc_primitive}
+  There is an isometry intertwining two self-adjoint nilpotents if
+  and only if the diagrams read from their primitive forms agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An intertwining isometry preserves all power forms and kernels.
+  Conversely take $f$ from Lemma~\ref{lem:uc_primitive} and write
+  $Q(Lx,y)=R(fx,fy)$. The invertible self-adjoint operator $L$
+  commutes with $T$. The operator $L-1$ sends each head into the
+  radical just computed, so it acts trivially on every primitive
+  quotient. The Jordan filtration gives $(L-1)^{m^2}=0$ for
+  $T^m=0$. Take a real polynomial square root $A$ of $L$ by
+  truncation at this exponent. It is self-adjoint and commutes
+  with $T$. Now $Q(Ax,Ay)=R(fx,fy)$, so $fA^{-1}$ works.
+\end{proof}
+
+\section{Compatibility along an entire tower}
+
+\begin{proposition}[Representatives on prescribed spaces]
+  \label{prop:uc_fixed}
+  \lean{BMSZ.TypeA.Induction.Isometry.Preserves.transfer, BMSZ.TypeA.Induction.Isometry.Preserves.related, BMSZ.TypeA.Induction.Isometry.read_signature, BMSZ.TypeA.Induction.Isometry.realize, BMSZ.TypeA.Induction.Representative, BMSZ.TypeA.Induction.Representative.conjugacy, BMSZ.TypeA.Induction.Representative.Orbits, BMSZ.TypeA.Induction.Representative.orbit, BMSZ.TypeA.Induction.Representative.label, BMSZ.TypeA.Induction.Representative.relation, BMSZ.TypeA.Induction.Representative.read, BMSZ.TypeA.Induction.Representative.read_orbit, BMSZ.TypeA.Induction.Representative.bijective, BMSZ.TypeA.Induction.Representative.classifyOrbits, BMSZ.TypeA.Induction.Representative.fromPaintings, BMSZ.TypeA.Induction.Representative.graph, BMSZ.TypeA.Induction.Family, BMSZ.TypeA.Induction.Family.standard, BMSZ.TypeA.Induction.Family.space, BMSZ.TypeA.Induction.Family.Mat, BMSZ.TypeA.Induction.Family.read, BMSZ.TypeA.Induction.Family.any, BMSZ.TypeA.Induction.Family.matrix, BMSZ.TypeA.Induction.Family.realizes}
+  \leanok
+  \uses{thm:uc_classification, lem:um_strings, thm:a_signed}
+  On each fixed nonsingular Hermitian space the actual unitary
+  conjugacy classes of self-adjoint nilpotents of a prescribed
+  shape correspond bijectively to the signed diagrams with that
+  shape and signature.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Realize the diagram by signed strings. Transport to the prescribed
+  space by its signature. Theorem~\ref{thm:uc_classification} identifies
+  exactly the fibres of the reading map with conjugacy classes.
+\end{proof}
+
+\begin{theorem}[The graph of the matrix correspondence]
+  \label{thm:uc_graph}
+  \lean{BMSZ.TypeA.Induction.Moment.Hit, BMSZ.TypeA.Induction.Moment.change_small, BMSZ.TypeA.Induction.Moment.fixed, BMSZ.TypeA.Induction.Moment.hit_iff, BMSZ.TypeA.Induction.Family.adjacent, BMSZ.TypeA.Induction.Family.Chain, BMSZ.TypeA.Induction.Family.Chain.path, BMSZ.TypeA.Induction.Family.chain_of_path, BMSZ.TypeA.Induction.Family.chain_iff, BMSZ.TypeA.Induction.Family.corrected, BMSZ.TypeA.Induction.Family.exists_chain, BMSZ.TypeA.Induction.Family.same_class, BMSZ.TypeA.Induction.Family.printed, BMSZ.TypeA.Induction.Family.relabel, BMSZ.TypeA.Induction.Family.label_relabel, BMSZ.TypeA.Induction.Family.signedOrbits, BMSZ.TypeA.Induction.Family.correspondence, BMSZ.TypeA.Induction.Family.graph, BMSZ.TypeA.Induction.Family.count}
+  \leanok
+  \uses{prop:uc_fixed, thm:um_incidence, thm:up_corrected, prop:up_printed}
+  Fix one space per signature. Either path rule can be realized
+  by tensors using a single matrix at each intermediate space.
+  Every representative of the initial class can be used. For
+  the dualized rule the resulting relation on paintings and
+  initial conjugacy classes is the graph of a bijection. Its
+  cardinality equals the good-parity unitary count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Factor the first given matrix. The small matrix obtained has the
+  prescribed signed diagram, with the prescribed sign adjustment.
+  Use an intertwining isometry to change the small tensor factor so
+  the second given matrix occurs exactly. Iterate from this very
+  matrix. Conversely, reading any chain gives a path. Apply the
+  uniqueness and counting theorems for signed diagrams.
+\end{proof}

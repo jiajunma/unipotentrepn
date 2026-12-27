@@ -1,0 +1,110 @@
+\chapter{Whittaker tests and length}
+\label{chap:unitary_tests}
+
+\begin{lemma}[Infinitesimal characters]
+  \label{lem:ut_parameter}
+  \lean{BMSZ.Theory.UnitaryLift.row, BMSZ.Theory.UnitaryLift.parameter, BMSZ.Theory.UnitaryLift.row_neg, BMSZ.Theory.UnitaryLift.dual_parameter, BMSZ.Theory.UnitaryLift.row_length, BMSZ.Theory.UnitaryLift.size, BMSZ.Theory.UnitaryLift.theta_parameter}
+  \leanok
+  \uses{prop:a_tower}
+  Double the special infinitesimal character. For each column
+  length $a$ use the multiset $a-1,a-3,\ldots,1-a$. Negating
+  this parameter preserves it. From the smaller parameter, negate
+  and add the string of length equal to the difference of the
+  dimensions. This gives the larger parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reverse the index in each string and separate the first column
+  of the large shape. Its length is the difference of dimensions.
+\end{proof}
+
+\begin{lemma}[Conjugating both factors]
+  \label{lem:ut_test}
+  \lean{BMSZ.Theory.UnitaryLift.Unitarizable, BMSZ.Theory.UnitaryLift.Conjugates, BMSZ.Theory.UnitaryLift.Conjugates.back, BMSZ.Theory.UnitaryLift.Test, BMSZ.Theory.UnitaryLift.Test.space, BMSZ.Theory.UnitaryLift.Test.nonzero, BMSZ.Theory.UnitaryLift.Test.dual}
+  \leanok
+  Given a homomorphism $U\to G$ and two actions $\rho_+,\rho_-$
+  of $U$, write $\mathcal W_b(X)$ for the space of continuous
+  linear $U$-maps $X\to\rho_b$. A nonzero such space detects a
+  nonzero source. If $X,Y$ and $\rho_+,\rho_-$ are respectively
+  intertwined by continuous conjugate-linear isomorphisms with
+  continuous inverses, $\mathcal W_+(X)\ne0$ implies
+  $\mathcal W_-(Y)\ne0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For isomorphisms $e:X\to Y$ and $k:\rho_+\to\rho_-$, send a
+  nonzero map $f$ to $k f e^{-1}$. This is linear, continuous and
+  equivariant and is nonzero by bijectivity of $e,k$.
+\end{proof}
+
+\begin{theorem}[A nonzero representation of top rank at most one]
+  \label{thm:ut_length}
+  \lean{BMSZ.Theory.UnitaryLift.ShortExact, BMSZ.Theory.UnitaryLift.ShortExact.injective, BMSZ.Theory.UnitaryLift.ShortExact.simple, BMSZ.Theory.UnitaryLift.Series, BMSZ.Theory.UnitaryLift.TopTheory, BMSZ.Theory.UnitaryLift.TopTheory.detect, BMSZ.Theory.UnitaryLift.TopTheory.irreducible}
+  \leanok
+  \uses{prop:uk_bound}
+  Let a finite length smooth representation have a bound inherited
+  by subquotients and nonnegative top ranks additive in short exact
+  sequences. Assume each irreducible satisfying the bound has at
+  least one positive top rank. If the representation is nonzero and
+  its ranks are bounded by a single copy of one label, it is
+  irreducible and that label has coefficient one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the last irreducible quotient of a composition series. Its
+  positive top coefficient exhausts the allowance. A nonzero kernel
+  would already have a positive coefficient by the same argument.
+  An open continuous quotient with zero kernel transfers
+  irreducibility back to the source.
+\end{proof}
+
+\section{External theorems at one step}
+
+\begin{definition}[Unitary inputs in the local scope]
+  \label{def:ut_inputs}
+  \lean{BMSZ.Theory.UnitaryLift.Data, BMSZ.Theory.UnitaryLift.Data.Simple, BMSZ.Theory.UnitaryLift.Data.Packet, BMSZ.Theory.UnitaryLift.Data.Bound, BMSZ.Theory.UnitaryLift.Data.ModelAt, BMSZ.Theory.UnitaryLift.Data.Origin, BMSZ.Theory.UnitaryLift.Data.Classical, BMSZ.Theory.UnitaryLift.Data.Duality, BMSZ.Theory.UnitaryLift.Data.Theta, BMSZ.Theory.UnitaryLift.Data.Inputs, BMSZ.Theory.UnitaryLift.Data.inputs, BMSZ.LocalData.unitaryLifts, BMSZ.LocalAssumptions.unitaryOrigin, BMSZ.LocalAssumptions.unitaryClassical, BMSZ.LocalAssumptions.unitaryDuality, BMSZ.LocalAssumptions.unitaryTheta, BMSZ.LocalAssumptions.unitaryTensors}
+  \leanok
+  \uses{def:fk_system, prop:uh_signs, thm:uh_max, prop:uk_bound, lem:ut_parameter, lem:ut_test, thm:ut_length}
+  Work with classes of smooth representations including zero, and
+  chosen models. The packet consists of irreducible classes with
+  the prescribed maximal primitive ideal. Impose genuineness in
+  the covered case. The local hypotheses are as follows.
+  \begin{itemize}
+    \item The completed tensors and Hausdorff quotients exist.
+      The two initial characters lie in the smooth category, have
+      the required bounds, rank at most one at zero and a nonzero
+      test there.
+    \item Use finite length, the subquotient, additivity and
+      visibility statements of Theorem~\ref{thm:ut_length} at the
+      special character and orbit closure, and the primitive ideal
+      criterion for a simple object with these bounds. Use the
+      independent good-parity unitarity theorem cited on p.~90
+      (Barbasch--Vogan, Section 4, and Trapa, Section 2).
+    \item Smooth duality preserves irreducibility, negates the
+      parameter and transposes the cycle. On unitary classes it
+      is realized by conjugation. The two Whittaker targets at
+      $iN,-iN$ are conjugate.
+    \item For an irreducible small factor $Y$ in the tensor product,
+      use Howe finiteness, infinitesimal character transfer, and
+      the upper bound of Proposition~\ref{prop:uk_bound}. For
+      the latter use the algebraic estimate in
+      \href{https://arxiv.org/abs/1802.01774}{Zhu, Proposition 4.4}
+      and the comparison of the smooth quotient on finite vectors
+      with the algebraic lift. This comparison is included in the
+      hypothesis.
+    \item Use the maximal Hom transfer of
+      \href{https://arxiv.org/abs/1302.3744}{G\'omez--Zhu, Theorem 1.1}.
+      For a pair as in Proposition~\ref{prop:uh_signs}, the large
+      test at $iT$ on the full quotient is isomorphic to the
+      small test at $-iN$ on $Y$. Indeed the isotypic input is
+      $Y^\vee$ and the Hom coordinates conjugate the small action.
+      This statement includes the elementary step out of dimension
+      zero. It is used only for nonvanishing.
+  \end{itemize}
+\end{definition}
+
+The formal mark on this definition refers to the statements of
+the inputs. The analytic results, the identifications of the
+oscillator models and the comparison of associated characters are
+external hypotheses. No equality between real Whittaker dimensions
+and top cycle coefficients is required.
