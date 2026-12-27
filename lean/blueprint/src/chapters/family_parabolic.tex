@@ -94,20 +94,62 @@ associated variety.
   that $f^r M=0$. This proves the support inclusion.
 \end{proof}
 
+\begin{lemma}[The fixed parabolic and the moving flag]
+  \label{lem:family_parabolic_fixed}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.saturation, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.saturation_eq, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.middle_skew, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.middle_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.classical_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.classical_support_iff}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.variety, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.variety_eq, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.induction_inclusion, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.induction_inclusion_iff, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.support_of_induction}
+  \leanok
+  \uses{lem:family_middle,lem:levi_affine,prop:complex_transitive,thm:nilpotent_isometry,thm:cm_geometric,lem:family_weak_visible,lem:family_parabolic_points}
+  Fix the null plane $P$ of the normalized section model and identify
+  its middle space with the defining space of the source by
+  Lemma~\ref{lem:family_middle}. Write $G$ and $H$ for the full
+  complex isometry groups of the target and middle spaces, and
+  $\mathfrak n_P$ for the strictly lowering operators of the
+  isotropic filtration. Let $D$ be the matrix associated variety
+  of a preceding row. Put
+  \[
+       \mathcal S_P(D)
+       =G\cdot\bigl((\{0\}\times H\cdot D)+\mathfrak n_P\bigr),
+  \]
+  using the diagonal Levi embedding.
+  This is precisely the set of skew operators killing some null
+  plane of dimension $\dim P$ whose middle quotient has the
+  power ranks of some $Y\in D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By equality of supports of good filtrations, the matrix
+  associated variety can be read on any one such filtration.
+  Its points lie in the noncompact summand. The preceding
+  assignment bounds the ranks by the descended diagram, hence
+  a high power of each matrix vanishes. The middle isometry
+  preserves skew symmetry.
+
+  For each such nilpotent $Y$, the zero outer block has the
+  single column $\dim P$. Translation by $\mathfrak n_P$
+  preserves both diagonal blocks. Conjugation by an element
+  of $G$ transports their ranks to the moved flag.
+  Conversely, carry the given null plane to $P$ by an isometry.
+  Its outer operator is zero, and the middle operator is in
+  the full isometry orbit of $Y$ since all power ranks agree.
+  The difference from the diagonal operator strictly lowers
+  the flag by Lemma~\ref{lem:levi_affine}. This proves both
+  inclusions, including the case of a zero middle space.
+\end{proof}
+
 \begin{theorem}[The support step in Proposition 9.5]
   \label{thm:family_parabolic_support}
   \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.matrices, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.parabolic_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.bounded_source, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.dimensions, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.induced_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.ParabolicCycles, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Weak.ParabolicCycles.realCycles}
   \leanok
-  \uses{prop:family_parabolic_bound,lem:family_parabolic_points,lem:family_weak_visible,prop:family_recognition_tables,thm:family_recognition_row}
+  \uses{prop:family_parabolic_bound,lem:family_parabolic_points,lem:family_parabolic_fixed,lem:family_weak_visible,prop:family_recognition_tables,thm:family_recognition_row}
   Fix the group, source and target of Proposition~9.5 at
   the induction step. Let the preceding row belong to the
   bounded marked assignment at the descended orbit.
   Assume the following classical support inclusion for
   normalized parabolic induction with scalar general linear
-  factor. The target matrix support lies in the Zariski
-  closure of the locus obtained by varying the null flag
-  and taking middle operators with the same power ranks as
-  matrices in the source support.
+  factor. If $D$ is the matrix associated variety of the
+  source, the associated variety of the induced representation
+  lies in the Zariski closure of $\mathcal S_P(D)$.
 
   Then both graded supports satisfy the required orbit bounds.
   With Schmid--Vilonen on the open components and Barbasch's
@@ -121,7 +163,9 @@ associated variety.
   Equality of support for good filtrations transfers the
   vanishing to the source filtration in the comparison.
   At each matrix point the minors of every power now give
-  the descended rank bounds.
+  the descended rank bounds. Lemma~\ref{lem:family_parabolic_fixed}
+  identifies the fixed parabolic saturation with the moving
+  flag locus, before taking the closure.
 
   Goodness gives the parity of the descended partition,
   $0<\kappa$ and $c_2\le\kappa$. The middle dimension is
@@ -135,6 +179,6 @@ associated variety.
 \end{proof}
 
 Here the support inclusion is used separately from the identity
-of leading multiplicities. It involves the actual two graded
-modules and the scalar induction flag. Its statement is
+of leading multiplicities. It is a statement on the two
+representations and the fixed scalar induction flag. It is
 independent of the doubled diagram and of the current theta lift.

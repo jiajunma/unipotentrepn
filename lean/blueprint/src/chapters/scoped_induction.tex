@@ -8,11 +8,12 @@ the actual actions, including the twist on the shorter tower.
 
 \begin{definition}[Tests at an orbit]
   \label{def:scoped_orbit}
-  \lean{BMSZ.Theory.OrbitFrame, BMSZ.Theory.OrbitFrame.PrimitiveTheory, BMSZ.Theory.OrbitFrame.category}
+  \lean{BMSZ.Theory.OrbitFrame, BMSZ.Theory.OrbitFrame.P, BMSZ.Theory.OrbitFrame.PrimitiveTheory, BMSZ.Theory.OrbitFrame.category}
   \leanok
   \uses{def:ten_stage,def:ten_associated}
-  Fix a stage $S$. Choose infinitesimal paths, a finite set of
-  directions and the open-orbit points with their rank tests.
+  Fix a stage $S$. Use the one-parameter groups obtained by
+  lifting the standard matrix directions to its finite cover.
+  Choose the open-orbit points with their rank tests.
   The primitive-ideal hypothesis for these tests has three parts.
   A good filtration reads the weak cycle at the specified points.
   In the associated category the infinitesimal character of
@@ -30,33 +31,46 @@ the actual actions, including the twist on the shorter tower.
   For a row with oscillator $\omega$, fix its two infinitesimal
   actions, the antipode on the source side and its action on the
   centre. Register this choice for this particular row and register
-  its orbit tests for the target. The classical inputs are the
-  central transfer identity, a good filtration of the full output,
-  finite multiplicities of irreducible compact types and the joint
-  Howe theorem on the input. The last applies when the twisted
-  source is nonzero, irreducible and genuine.
+  its orbit tests for the target. The two oscillator inputs are
+  the central transfer identity and the joint Howe theorem. The
+  latter applies when the twisted source is nonzero, irreducible
+  and genuine.
 \end{definition}
 
 \begin{lemma}[Using the classical hypotheses]
   \label{lem:scoped_theory}
   \lean{BMSZ.Theory.RowFrame.theory, BMSZ.Theory.OrbitFrame.scopedCategory, BMSZ.Theory.RowFrame.scopedTheory, BMSZ.Theory.RegisteredRow.theory, BMSZ.Theory.characterLaw, BMSZ.Theory.characterLaw_reset}
+  \lean{BMSZ.Theory.RowFrame.Filtered.finiteTypes, BMSZ.LocalAssumptions.goodFiltration, BMSZ.LocalAssumptions.finiteTypes}
   \leanok
-  \uses{def:scoped_row}
-  With the indicated registrations in \texttt{LocalAssumptions},
-  the hypotheses on infinitesimal actions, types and quotients in
-  the analytic step hold. Character equivariance of the cycle
-  operation at the same stage with prediction zero implies its
-  equivariance with any prediction.
+  \uses{def:scoped_row,lem:ten_full_types,cor:ten_native_selected,prop:family_lines}
+  Suppose the target has dimension at least two. Use the cycle
+  assignment of Proposition~\ref{prop:family_lines} on its prescribed
+  orbit. Assume the registrations of Definition~\ref{def:scoped_row},
+  the character rules and the real-form data of
+  Corollary~\ref{cor:ten_native_selected}. For every source obtained
+  from the shorter sequence, the full output has a good filtration
+  and finite compact multiplicities. Together with the registered
+  theorems these give the hypotheses of the analytic induction step.
 \end{lemma}
 \begin{proof}
   \leanok
-  Apply the primitive-ideal hypothesis to the orbit tests. Apply
-  the four row hypotheses to the registered oscillator, choosing
-  the transfer witness and a filtration. The transpose used for
-  central transfer is the one fixed with the oscillator actions.
-  For equivariance, the determinant and grading laws involve
-  the associated-cycle operation and the actions only. These
-  data agree before and after resetting the prediction.
+  The determinant and grading laws depend only on the actions
+  and the cycle assignment, so they persist when the predicted
+  cycle changes. The shorter sequence supplies the predecessor
+  condition, a unitary form and the coefficient bounds. The
+  predecessor condition gives both strict margins. Apply the
+  first character rule to the twisted source. The real-form
+  comparison now gives a
+  reading for the selected full lift. Apply the second character
+  rule to read the action on the full output of (3.16).
+
+  By Proposition~\ref{prop:family_lines} this reading includes a
+  good filtration for the same lifted matrix paths as the orbit
+  tests. Lemma~\ref{lem:ten_full_types} gives finite multiplicities.
+  This argument uses the induction conclusion only at the shorter
+  sequence. Apply the primitive-ideal hypothesis to the chosen
+  tests and the transfer identity to the two oscillator actions.
+  The twisted input meets the conditions for joint Howe duality.
 \end{proof}
 
 \begin{proposition}[Local data sufficient for the induction]
@@ -70,8 +84,9 @@ the actual actions, including the twist on the shorter tower.
   at most one supply the linear groups, the scalar central
   action and the cycle reading for a line. At a larger target,
   given a source constructed by the preceding rows, supply a
-  registered row with the prescribed characters and the
-  real-form data of Corollary~\ref{cor:ten_native_selected}.
+  registered row with the prescribed characters, the cycle
+  assignment on stabilizer lines and the real-form data of
+  Corollary~\ref{cor:ten_native_selected}.
   These conditions give a lift plan. At dimension at least two
   the full lift used by the recursion has the stated registration.
 \end{proposition}
@@ -80,13 +95,11 @@ the actual actions, including the twist on the shorter tower.
   At the origin, combine the scalar action and the line reading
   with the category of Definition~\ref{def:scoped_orbit}.
   This also treats a small target. Otherwise both the target and
-  the shorter stage have registered character actions. Use
-  Lemma~\ref{lem:scoped_theory} on the chosen row. Once a source
-  witness exists, the real-form data choose a witness and a
-  family containing the desired first quotient. Their geometric
-  upper bounds and principal-series comparison give the doubled
-  comparison by Corollary~\ref{cor:ten_native_selected}. These
-  choices provide the required step for every nonempty painting.
+  the shorter stage have registered character actions.
+  Lemma~\ref{lem:scoped_theory} provides the category and oscillator
+  data for the chosen row. The same real-form data give the
+  doubled comparison by Corollary~\ref{cor:ten_native_selected}.
+  These choices provide the step for every nonempty painting.
   Keep the chosen full lift together with the proof of its row
   properties. Taking its first projection in the recursion recovers
   that same lift, so the original registration applies to it.

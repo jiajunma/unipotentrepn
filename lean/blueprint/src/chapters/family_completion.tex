@@ -60,18 +60,52 @@ assignment of Proposition~\ref{prop:family_weak_actual}.
   Lemma~\ref{lem:family_weak_visible}.
 \end{proof}
 
+\begin{lemma}[The preceding row supplies every lower filtration]
+  \label{lem:family_completion_first}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.room, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Lower.first}
+  \leanok
+  \uses{thm:family_nil_bound,thm:family_lower,thm:family_parameters}
+  In the residual case of Lemma~7.9(d), let $n$ and $k$ denote
+  the defining dimensions of the source and intermediate
+  groups. Suppose the preceding representation is complete and
+  has the assigned marked class. Then $n\leq k-2$. For every
+  lower signature in that lemma the first full lift $M$ has
+  a good filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The good descent gives $\kappa>0$. The split signature in
+  type $C^*$ gives $\kappa=k-n$ even, so $k-n\geq2$.
+  The preceding assignment records the ordinary good filtration
+  and the algebraic compact action. Change to the vacuum character
+  of the first oscillator. Its defining matrices are unchanged,
+  and the character correction gives algebraic continuation
+  for this normalization. Completeness and exhaustion by the
+  finite-dimensional filtration steps give finite compact
+  multiplicities by the Baire argument.
+
+  Apply Theorem~\ref{thm:family_nil_bound} with the auxiliary
+  list $(k-2-n,1^n)$. The Fock construction in
+  Theorem~\ref{thm:family_lower}, now from dimension $n$ to
+  dimension $k-2$, produces a good filtration on $M$. If
+  $k-2=n$, the first entry is zero. The descent still deletes
+  exactly this entry, and the dimension identity and the
+  polarization chart remain valid. This includes $n=0$, $k=2$.
+\end{proof}
+
 \begin{theorem}[The comparison on the actual real forms]
   \label{thm:family_completion_actual}
   \lean{BMSZ.Analysis.SectionTen.WeakAC.Filtered.on_closure, BMSZ.Analysis.StarExact.IntegralTests.Presents.exact_closure, BMSZ.Analysis.SectionTen.Tests.total_d_graded}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.CompactSeries, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.CompactSeries.principal}
   \lean{BMSZ.Theory.compact_principal, BMSZ.Theory.Summand.of_compact, BMSZ.Theory.row_of_compact, BMSZ.Theory.GoodTower.Doubled.of_compact}
   \leanok
-  \uses{prop:family_completion_domain,thm:star_exact_closure,thm:star_graded_step,thm:family_dual_series,thm:family_lower,thm:family_parameters}
+  \uses{prop:family_completion_domain,lem:family_completion_first,thm:star_exact_closure,thm:star_graded_step,thm:family_dual_series,thm:family_lower,thm:family_parameters}
   Keep the inputs of Theorem~\ref{thm:family_dual_series}
   except for Schwartz generation on closed invariant subspaces.
+  All lower filtrations follow from the preceding row as above.
   In the residual case write $d:X\to Y$ for the first arrow
   of Theorem~7.12(d), $S=\overline{d(X)}$, and $k$ for the
-  dimension of the intermediate group. The cycle of $S$ equals
+  defining dimension of the intermediate group. The cycle of $S$ equals
   the cycle of $X$ after forgetting the markings. At the doubled
   orbit this also equals the weak cycle of $Y$. These data suffice
   for the fixed family in Proposition~\ref{prop:gt_summands}.
@@ -90,7 +124,9 @@ assignment of Proposition~\ref{prop:family_weak_actual}.
        \longrightarrow 0
   \]
   computes the difference of the two weak classes. The last
-  quotient comes from the smaller full lifts. Their rank bound
+  quotient comes from the smaller full lifts.
+  Lemma~\ref{lem:family_completion_first} supplies their first
+  filtrations from the preceding row. The resulting rank bound
   $k-2$ excludes the doubled orbit by Theorem~\ref{thm:family_lower},
   including $k=2$. Hence this difference vanishes at that orbit.
   The direct sum cases are unchanged. Use the same source form,

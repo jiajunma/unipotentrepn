@@ -757,12 +757,40 @@ the one used to bound the double integral.
   assertion, with nonzero scalar by positive definiteness.
 \end{proof}
 
+\begin{lemma}[Compact multiplicities before cycle comparison]
+  \label{lem:ten_full_types}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.Theta.complete, BMSZ.Analysis.SectionTen.InductionStep.Theta.filtered_finite, BMSZ.Analysis.SectionTen.InductionStep.Theta.Theory.finite}
+  \lean{BMSZ.Analysis.QuotientDual.CountableTypes.finite_tuple, BMSZ.Analysis.SectionTen.Moment.Layers.Good.countableTypes, BMSZ.Analysis.SectionTen.Moment.Layers.Good.multiplicity}
+  \leanok
+  \uses{def:ten_stage,def:ten_associated}
+  The full lift $Y$ of a row of (3.16) is complete. If its
+  $K$-finite vectors admit a good filtration, each irreducible
+  $K$-type has finite multiplicity in $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The completed tensor product is complete and metrizable.
+  Passing to the quotient by the closed span of the coinvariant
+  relations preserves completeness for the additive uniformity.
+  The outer character twist leaves this topology unchanged.
+
+  Fix a basis of a finite-dimensional $K$-type $E$. The space
+  $\operatorname{Hom}_K(E,Y)$ is a closed subspace of
+  $Y^{\dim E}$ by the intertwining equations, hence a Baire
+  space. For each basis vector, evaluation takes values in the
+  union of the finite-dimensional filtration steps. Their
+  inverse images form a countable closed cover. One has interior,
+  so this linear subspace is the whole space of intertwiners.
+  Evaluation at the basis thus embeds it in a finite product of
+  finite-dimensional spaces.
+\end{proof}
+
 \begin{proposition}[One comparison suffices for all dual realizations]
   \label{prop:ten_metrics}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.Metric.proportionalSpace, BMSZ.Analysis.SectionTen.InductionStep.Metric.closed, BMSZ.Analysis.SectionTen.InductionStep.Metric.stable, BMSZ.Analysis.SectionTen.InductionStep.Metric.proportional, BMSZ.Analysis.SectionTen.InductionStep.Metric.extend, BMSZ.Analysis.SectionTen.InductionStep.Metric.kernels}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.UniqueMetric, BMSZ.Analysis.SectionTen.InductionStep.Line.unique, BMSZ.Analysis.SectionTen.InductionStep.compact_right, BMSZ.Analysis.SectionTen.InductionStep.Theta.Theory.unique, BMSZ.Analysis.SectionTen.InductionStep.Theta.Integral.ker_eq, BMSZ.Analysis.SectionTen.InductionStep.Theta.Integral.change_pair, BMSZ.Analysis.SectionTen.InductionStep.Theta.Ambient.change}
   \leanok
-  \uses{lem:ten_blocks,lem:ten_canonical}
+  \uses{lem:ten_blocks,lem:ten_canonical,lem:ten_full_types}
   For an irreducible source with the compact hypotheses of
   Lemma~\ref{lem:ten_blocks}, any two dual realizations of its invariant
   positive forms give the same left radical in the completed tensor
@@ -779,9 +807,10 @@ the one used to bound the double integral.
   images identifies the original left kernels with the radicals of the
   two realized pairings. Multiplication by $z$ leaves those radicals
   unchanged. On a line the ratio is obtained by evaluation on a
-  nonzero vector. On a full lift, finite compact multiplicities and
-  the completeness recorded at that stage give admissibility. The compact Haar measure is also
-  right invariant because right translations preserve its total mass.
+  nonzero vector. On a full lift Lemma~\ref{lem:ten_full_types}
+  supplies the finite multiplicities and completeness needed for
+  admissibility. The compact Haar measure is also right invariant
+  because right translations preserve its total mass.
 \end{proof}
 
 \begin{proposition}[Induction across an actual row]
@@ -789,7 +818,7 @@ the one used to bound the double integral.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.Category, BMSZ.Analysis.SectionTen.InductionStep.Category.separates, BMSZ.Analysis.SectionTen.InductionStep.Theta.Theory, BMSZ.Analysis.SectionTen.InductionStep.Theta.Matching, BMSZ.Analysis.SectionTen.InductionStep.Theta.Identifies, BMSZ.Analysis.SectionTen.InductionStep.Theta.induction_step}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.Theta.Ambient.advance, BMSZ.Analysis.SectionTen.InductionStep.Theta.Source, BMSZ.Analysis.SectionTen.InductionStep.Theta.source_data, BMSZ.Analysis.SectionTen.InductionStep.Theta.ComparisonData, BMSZ.Analysis.SectionTen.InductionStep.Theta.comparison_step}
   \leanok
-  \uses{lem:ten_mpg,lem:ten_propagate,lem:ten_read,cor:ten_oscillator,thm:positive_separates,prop:ten_metrics}
+  \uses{lem:ten_mpg,lem:ten_propagate,lem:ten_read,cor:ten_oscillator,thm:positive_separates,prop:ten_metrics,lem:ten_full_types}
   Suppose the source satisfies the induction conclusions and the next
   row has its oscillator, infinitesimal, category and Howe inputs.
   Given the two character rules and the ambient comparison data for
@@ -802,15 +831,16 @@ the one used to bound the double integral.
   The hypotheses for the comparison follow from the previous
   stage, including both strict margins and the integral with the
   prescribed first character. The compact subgroup separates points
-  by the native compact representation theorem. With the two cycles
-  identified, apply Corollary~\ref{cor:ten_oscillator}. It gives
-  irreducibility, equality of annihilators, the dense conjugate-linear
-  map and the new bound on the full lift. The completed tensor
-  space is complete and metrizable. We divide by the closed span of
-  the differences specifying the coinvariants, so the quotient is
-  again complete for its additive uniformity. Proposition~\ref{prop:ten_metrics} permits a change
-  of realization. Descent through the
-  specified projection identifies the class of every tensor.
+  by the native compact representation theorem. Apply
+  Lemma~\ref{lem:ten_full_types} to the good filtration of the
+  full lift before using the cycle identities. This supplies
+  completeness and the compact multiplicities required in the
+  comparison. With the two cycles identified, apply
+  Corollary~\ref{cor:ten_oscillator}. It gives irreducibility,
+  equality of annihilators, the dense conjugate-linear map and
+  the new bound on the full lift. Proposition~\ref{prop:ten_metrics}
+  permits a change of realization. Descent through the specified
+  projection identifies the class of every tensor.
 \end{proof}
 
 \begin{theorem}[Theorems 10.9 and 5.1 for the specified construction]

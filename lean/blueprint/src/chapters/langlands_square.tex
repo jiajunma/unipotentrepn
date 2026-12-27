@@ -79,7 +79,7 @@ at a singular weight may be virtual or zero.
   No orbit bound was used.
 \end{proof}
 
-\begin{lemma}[The multiplicity-one step of Counting, Proposition 9.3]
+\begin{lemma}[A criterion under a single-orbit hypothesis]
   \label{lem:langlands_pure}
   \lean{BMSZ.Theory.Langlands.pure_atom}
   \leanok
@@ -96,31 +96,43 @@ at a singular weight may be virtual or zero.
   Substitute the resulting unit mass back into the cycle equality.
 \end{proof}
 
+The hypothesis on the sum of the cycles fails in general in
+\emph{Counting}, Proposition 9.3, pp.~61--62. See
+Proposition~\ref{prop:fine_two}. The following argument first
+counts constituents detected by compact types.
+
 \begin{proposition}[The first irreducible label]
   \label{prop:langlands_label}
+  \lean{BMSZ.Theory.Langlands.FinePacket, BMSZ.Theory.Langlands.FinePacket.exists_hit, BMSZ.Theory.Langlands.FinePacket.hit, BMSZ.Theory.Langlands.FinePacket.hit_spec, BMSZ.Theory.Langlands.FinePacket.factors, BMSZ.Theory.Langlands.FinePacket.bijective, BMSZ.Theory.Langlands.FinePacket.positive, BMSZ.Theory.Langlands.FinePacket.single, BMSZ.Theory.Langlands.FinePacket.degree_one}
   \lean{BMSZ.Theory.Langlands.Pure, BMSZ.Theory.Langlands.Pure.single, BMSZ.Theory.Langlands.Pure.label, BMSZ.Theory.Langlands.Pure.multiplicity, BMSZ.Theory.Langlands.Pure.image, BMSZ.Theory.Langlands.Pure.factor, BMSZ.Theory.Langlands.Pure.injective}
   \leanok
-  \uses{lem:langlands_pure,thm:sr_all}
-  Use the finite-length expansion of the pure induction. Assume
-  its top wavefront cycle is one orbit with multiplicity one and
-  each constituent contributes to that dimension. In the real
-  linear case suppose that a constituent realizes the prescribed
-  fine $K$-type subquotient label. Then the induced class is a
-  single irreducible basis vector and its label determines the
-  linear input.
+  \uses{thm:sr_all,thm:block_parameter}
+  Let $w_x(i)$ be the multiplicity of the constituent $i$ for
+  the linear input $x$. Suppose all constituents belong to a
+  finite packet $U_b$ of cardinality at most the number of
+  linear inputs. Let $d$ be a nonnegative integer function on
+  constituents such that
+  \[
+                 \sum_i w_x(i)d(i)=1
+  \]
+  for every $x$. In the real linear case assume that each
+  contributing $i$ with $d(i)>0$ has the fine label prescribed
+  by $x$ in the split Cartan model. Then $w_x$ is supported
+  at a single point, with value one, and the resulting map
+  to $U_b$ is bijective.
 \end{proposition}
 \begin{proof}
   \leanok
-  Apply Lemma~\ref{lem:langlands_pure} to the character
-  multiplicities and their additive top cycles. In the real case
-  the constituent detecting the fine label must be the unique
-  one just found. Hence the parameter factors through the first
-  label. Use the split Cartan injection of Theorem~\ref{thm:sr_all}.
-  In the quaternionic case the linear source has at most one
-  member.
+  For every $x$ select $i_x$ with $w_x(i_x)d(i_x)>0$.
+  Theorem~\ref{thm:sr_all} distinguishes the selected labels
+  in the real case. In the quaternionic case the linear packet
+  has at most one element. Thus $x\mapsto i_x$ is injective,
+  and the upper bound makes it surjective. In particular $d(i)>0$
+  everywhere on $U_b$. Hence
+  \[
+       1\leq \sum_i w_x(i)\leq \sum_i w_x(i)d(i)=1.
+  \]
+  This also gives $d(i_x)=1$. In the ordinary character formula
+  substitute the unit vector at $i_x$ for the expansion of the
+  induced character. This is the label used in (9.5).
 \end{proof}
-
-Here the nonvanishing at the top dimension is a separate
-geometric input. A shorter constituent of smaller associated
-variety would be invisible to the top cycle. The argument
-does not infer its absence from multiplicity one alone.

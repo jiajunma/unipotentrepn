@@ -1,0 +1,87 @@
+\chapter{Exactness of the compact multiplicity calculation}
+\label{chap:fine_multiplicity}
+
+Let $i:K\to G$ be a homomorphism with $K$ second countable
+and compact, and normalize its Haar measure to have mass one.
+All Hom spaces below consist of continuous complex linear
+intertwiners. The actions can be infinite dimensional.
+
+\begin{lemma}[The compact lifting argument]
+  \label{lem:fine_exact}
+  \lean{BMSZ.Theory.FineExterior.post, BMSZ.Theory.FineExterior.injective, BMSZ.Theory.FineExterior.preimage, BMSZ.Theory.FineExterior.exact}
+  \lean{BMSZ.Theory.FineExterior.Regular, BMSZ.Theory.FineExterior.shifted, BMSZ.Theory.FineExterior.hasAverage, BMSZ.Theory.FineExterior.linearAverage, BMSZ.Theory.FineExterior.shift, BMSZ.Theory.FineExterior.intertwines, BMSZ.Theory.FineExterior.sameProjection, BMSZ.Theory.FineExterior.surjective, BMSZ.Theory.FineExterior.rank_add}
+  \leanok
+  For a strict short exact sequence $0\to U\to X\to Y\to0$
+  of Fr\'echet representations with continuous compact actions
+  and a finite dimensional continuous representation $T$ of
+  $K$, applying $\operatorname{Hom}_K(T,-)$ gives a short
+  exact sequence. When the middle Hom space is finite dimensional
+  its dimension is the sum of the outer two dimensions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The closed embedding identifies $U$ topologically with the
+  kernel. Thus a map into $X$ with zero composite into $Y$ factors
+  uniquely and continuously through $U$. Given $u:T\to Y$, lift
+  a basis of $T$ to obtain a continuous linear lift $f:T\to X$.
+  For $v\in T$ put
+  \[
+       a(v)=\int_K X(i(k))f(T(k^{-1})v)\,dk.
+  \]
+  The integrand is continuous on a compact set and $X$ is
+  complete. Testing the resulting integral against continuous
+  linear functionals proves linearity. Left translation gives
+  equivariance, and its projection has constant integrand $u(v)$.
+  This proves surjectivity. Apply the dimension formula for a
+  linear map to the last arrow.
+\end{proof}
+
+\begin{proposition}[Total multiplicity along a filtration]
+  \label{prop:fine_mass}
+  \lean{BMSZ.Theory.FineExterior.zero_mass, BMSZ.Theory.FineExterior.additive, BMSZ.Theory.FineExterior.decomposition}
+  \lean{BMSZ.Theory.FineExterior.Family, BMSZ.Theory.FineExterior.Family.degree, BMSZ.Theory.FineExterior.Family.Admissible, BMSZ.Theory.FineExterior.Family.formula, BMSZ.Theory.FineExterior.Family.submodule, BMSZ.Theory.FineExterior.Family.split}
+  \leanok
+  \uses{lem:fine_exact,lem:st_filtration}
+  Fix a finite family $(T_j)_j$ and write
+  $d(X)=\sum_j\dim\operatorname{Hom}_K(T_j,X)$.
+  Let $X$ have a finite filtration with factors $\pi_i$ of
+  multiplicities $m_i$. If all the Hom spaces for $X$ are
+  finite dimensional, then
+  \[
+                       d(X)=\sum_i m_i d(\pi_i).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  An injection into $X$ gives finite multiplicities on its
+  submodule. At the last quotient use Lemma~\ref{lem:fine_exact}
+  for each $j$ and sum. Induct on the filtration of the submodule,
+  starting with the zero space.
+\end{proof}
+
+\begin{lemma}[A constituent of the full principal series]
+  \label{lem:fine_transfer}
+  \lean{BMSZ.Theory.CharacterSpace.Filtration.null_of_zero, BMSZ.Theory.CharacterSpace.Filtration.matched, BMSZ.Theory.CharacterSpace.Filtration.extension}
+  \lean{BMSZ.Theory.CharacterSpace.Principal, BMSZ.Theory.CharacterSpace.Principal.carries, BMSZ.Theory.CharacterSpace.Principal.unique, BMSZ.Theory.CharacterSpace.Principal.quotient_carries}
+  \leanok
+  \uses{prop:fine_mass,lem:st_filtration}
+  Let $X$ be a quotient of the full principal series $F$, and
+  take filtrations of $F$, its kernel and $X$ in one character
+  block. Assume additivity and independence of characters there.
+  If $d(F)=1$ with finite multiplicities, each constituent of
+  $X$ of positive degree is the unique such constituent of $F$.
+  If a filtration has multiplicity vector the unit vector at $i$,
+  it gives a topological equivariant isomorphism with $\pi_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The character of the full series is the sum of the kernel
+  and quotient characters. Expand all three against the same
+  independent characters and read off the equality of their
+  multiplicity vectors. Thus every constituent of $X$ occurs
+  in $F$. In the sum for $d(F)$ two distinct positive terms
+  would contribute at least two. For the last assertion inspect
+  the final quotient of the filtration. Its index must be $i$,
+  so the preceding filtration has zero vector and its space
+  vanishes. The strict quotient is therefore an isomorphism.
+\end{proof}

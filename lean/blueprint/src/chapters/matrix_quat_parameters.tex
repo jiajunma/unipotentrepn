@@ -1,0 +1,161 @@
+\chapter{Quaternionic Cartans and the full character family}
+\label{chap:matrix_quat_parameters}
+
+Throughout this chapter $t$ counts all the complex pairs.
+It can include both bad and good pairs. A compact plane
+is indexed by one of $s+r$ letters in $C^*$ and by one
+of $s$ letters in $D^*$. We start with the sum coordinates
+of the matrix torus and then return to the difference
+coordinates of Chapter~\ref{chap:quat_orbits}.
+
+\section{The imaginary shift and the periods}
+
+\begin{proposition}[The compact sum on root spaces]
+  \label{prop:matrix_quat_delta}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Chamber.compactC, BMSZ.Counting.CartanQ.Langlands.Chamber.roots, BMSZ.Counting.CartanQ.Langlands.Chamber.doubled_C, BMSZ.Counting.CartanQ.Langlands.Chamber.compact_C_left, BMSZ.Counting.CartanQ.Langlands.Chamber.doubled_C_left, BMSZ.Counting.CartanQ.Langlands.Chamber.paired_covariant, BMSZ.Counting.CartanQ.Langlands.Chamber.covariant_C}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Chamber.doubled_D, BMSZ.Counting.CartanQ.Langlands.Chamber.doubled_D_left, BMSZ.Counting.CartanQ.Langlands.Chamber.covariant_D, BMSZ.Counting.CartanQ.Langlands.pairSum, BMSZ.Counting.CartanQ.Langlands.compactSum, BMSZ.Counting.CartanQ.Langlands.pairSum_eq, BMSZ.Counting.CartanQ.Langlands.compact_C, BMSZ.Counting.CartanQ.Langlands.compact_D, BMSZ.Counting.CartanQ.Langlands.fromSpace, BMSZ.Counting.CartanQ.Langlands.fromSpace_C, BMSZ.Counting.CartanQ.Langlands.fromSpace_D, BMSZ.Counting.CartanQ.Langlands.covariant_C, BMSZ.Counting.CartanQ.Langlands.covariant_D}
+  \leanok
+  \uses{prop:matrix_sp_root_test,thm:matrix_sp_quotient}
+  The compact roots contributing to the subtraction in
+  Counting (4.2), p.~29, are as follows.
+  \begin{enumerate}
+    \item For a complex pair the imaginary root is compact
+      in both types.
+    \item On compact axes of $C^*$ the axial roots
+      $2e_i$ and the two roots $e_i\pm e_j$ for planes
+      in the same signature block are compact.
+    \item On compact axes of $D^*$ only the differences
+      $e_i-e_j$ are compact.
+  \end{enumerate}
+  Here a root and its negative have the same grade.
+  For either type, multiplying the chart on the left
+  by a real normalizer element carries twice the shift
+  to its signed permutation.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Select the compact terms by testing membership of each
+  root generator in $\mathfrak k$. The root test of
+  Proposition~\ref{prop:matrix_sp_root_test} gives the
+  displayed list. The pair contribution to twice the
+  shift is the negative of the positive root, since
+  that root occurs once in the total sum and twice
+  in the subtraction. On compact axes of $C^*$ the
+  two roots involving another plane contribute twice
+  the signed coefficient of the earlier letter and
+  zero at the later one. Real normalizer permutations
+  preserve equality of signature blocks. In $D^*$ the
+  compact permutations preserve the difference sum,
+  and no axial root occurs. These calculations give
+  equivariance in both cases.
+\end{proof}
+
+\begin{theorem}[Family at a prescribed chart]
+  \label{thm:matrix_quat_gamma}
+  \lean{BMSZ.Counting.CartanQ.Langlands.I, BMSZ.Counting.CartanQ.Langlands.Roots, BMSZ.Counting.CartanQ.Langlands.delta, BMSZ.Counting.CartanQ.Langlands.baseWeight, BMSZ.Counting.CartanQ.Langlands.compact_delta, BMSZ.Counting.CartanQ.Langlands.weight_parity, BMSZ.Counting.CartanQ.Langlands.admissible, BMSZ.Counting.CartanQ.Langlands.Param, BMSZ.Counting.CartanQ.Langlands.trivial_sign, BMSZ.Counting.CartanQ.Langlands.sign_unique, BMSZ.Counting.CartanQ.Langlands.Param.valid, BMSZ.Counting.CartanQ.Langlands.Param.ext, BMSZ.Counting.CartanQ.Langlands.realize}
+  \lean{BMSZ.Counting.CartanQ.Langlands.residue_cross, BMSZ.Counting.CartanQ.Langlands.delta_parity, BMSZ.Counting.CartanQ.Langlands.differentialAt, BMSZ.Counting.CartanQ.Langlands.Cross, BMSZ.Counting.CartanQ.Langlands.cross_iff, BMSZ.Counting.CartanQ.Langlands.cross_unique, BMSZ.Counting.CartanQ.Langlands.Covariant, BMSZ.Counting.CartanQ.Langlands.residue_left, BMSZ.Counting.CartanQ.Langlands.base_left, BMSZ.Counting.CartanQ.Langlands.conjugate_zero, BMSZ.Counting.CartanQ.Langlands.conjugate}
+  \leanok
+  \uses{prop:matrix_quat_delta,thm:real_torus_characters,lem:quat_periods}
+  Take a signed chart $\xi$ on the matrix torus, with
+  half-integral bad coordinates and integral good ones.
+  It admits a character family $\Gamma$ as in Definition~4.2
+  of Counting precisely when each complex pair is
+  monochromatic and each compact plane is good.
+  Such a family is unique. The rule of (4.5), p.~30, on
+  every lattice translate is determined by precomposition
+  of the chart with the inverse Weyl element. On the left
+  a real normalizer element acts by pulling back all
+  characters along the corresponding torus map.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Twice the shift is even on each compact plane. Its
+  two coefficients on a complex pair agree, so their
+  sum is even. The circle tests on the base differential
+  give the stated conditions. The split index set is
+  empty, hence its component character is trivial.
+  Theorem~\ref{thm:real_torus_characters} and algebraic
+  translation produce the unique family. A change of
+  signed chart on the right preserving the two blocks
+  preserves the parity of every doubled coefficient.
+  Half the difference therefore defines an integral
+  character. Tensoring with this character gives the new
+  family at the base weight, and translating gives the
+  tensor identity for every weight. On the left, apply
+  equivariance of the doubled shift and uniqueness at
+  the base weight. Pullback commutes with algebraic
+  translation.
+\end{proof}
+
+\section{From the subgroup to the signed charts}
+
+\begin{lemma}[The coordinate change]
+  \label{lem:matrix_quat_coordinates}
+  \lean{BMSZ.Counting.CartanQ.Langlands.pad, BMSZ.Counting.CartanQ.Langlands.turn, BMSZ.Counting.CartanQ.Langlands.chart, BMSZ.Counting.CartanQ.Langlands.chart_apply, BMSZ.Counting.CartanQ.Langlands.chart_letter, BMSZ.Counting.CartanQ.Langlands.residue_eq, BMSZ.Counting.CartanQ.Langlands.pair_color, BMSZ.Counting.CartanQ.Langlands.admissible_iff, BMSZ.Counting.CartanQ.Langlands.chart_block}
+  \lean{BMSZ.Counting.CartanQ.Langlands.move_alternate, BMSZ.Counting.CartanQ.Langlands.move_reorder, BMSZ.Counting.CartanQ.Langlands.move, BMSZ.Counting.CartanQ.Langlands.move_real, BMSZ.Counting.CartanQ.Langlands.move_sign, BMSZ.Counting.CartanQ.Langlands.toggle_eq, BMSZ.Counting.CartanQ.Langlands.chart_real, BMSZ.Counting.CartanQ.Langlands.returns_iff}
+  \leanok
+  \uses{thm:matrix_quat_gamma,lem:quat_toggle}
+  Identify the paired and compact index sets with the ones
+  on the matrix torus by bijections $a,b$. Write $d$ for
+  the resulting bijection of all axes and $c$ for reversal
+  of the second axis on every complex pair. A signed chart
+  $v$ in difference coordinates gives the matrix chart
+  $c\,d v d^{-1}$. This is a bijection preserving the
+  color test, commuting with the right block action and
+  intertwining the real normalizer on the left. The real
+  imaginary-root sign is preserved.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sign change has trivial underlying permutation.
+  It leaves all colors in place. The map $a$ of pair
+  indices leaves the bit within each pair unchanged,
+  so reindexing commutes with reversal of the second
+  axes. Conjugation by $c$ removes the reversal in the
+  abstract real embedding of Chapter~\ref{chap:quat_orbits}.
+  Reindex the factors in the product for $\eta$ by $a$.
+  The compact block is unchanged.
+\end{proof}
+
+\begin{theorem}[A transporter on the original classical space]
+  \label{thm:matrix_quat_transporter}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Model, BMSZ.Counting.CartanQ.Langlands.modelC, BMSZ.Counting.CartanQ.Langlands.modelD, BMSZ.Counting.CartanQ.Langlands.Model.source, BMSZ.Counting.CartanQ.Langlands.Model.roots, BMSZ.Counting.CartanQ.Langlands.Model.family, BMSZ.Counting.CartanQ.Langlands.Model.lines, BMSZ.Counting.CartanQ.Langlands.Model.transport}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Marked, BMSZ.Counting.CartanQ.Langlands.Marked.read, BMSZ.Counting.CartanQ.Langlands.Marked.chart_read, BMSZ.Counting.CartanQ.Langlands.Marked.good, BMSZ.Counting.CartanQ.Langlands.Marked.character, BMSZ.Counting.CartanQ.Langlands.Marked.make, BMSZ.Counting.CartanQ.Langlands.Marked.read_make, BMSZ.Counting.CartanQ.Langlands.Marked.full, BMSZ.Counting.CartanQ.Langlands.Marked.preferred, BMSZ.Counting.CartanQ.Langlands.Marked.flag_vector, BMSZ.Counting.CartanQ.Langlands.Marked.preferred_iff}
+  \lean{BMSZ.Counting.CartanQ.Langlands.Marked.Via, BMSZ.Counting.CartanQ.Langlands.Marked.via_iff, BMSZ.Counting.CartanQ.Langlands.Marked.Related, BMSZ.Counting.CartanQ.Langlands.Marked.read_via, BMSZ.Counting.CartanQ.Langlands.Marked.compact_via, BMSZ.Counting.CartanQ.Langlands.Marked.related_iff, BMSZ.Counting.CartanQ.Langlands.Marked.criterion, BMSZ.Counting.CartanQ.Langlands.Marked.transitive, BMSZ.Counting.CartanQ.Langlands.Marked.tensor_rule, BMSZ.Counting.CartanQ.Langlands.Marked.unique_return, BMSZ.Counting.CartanQ.Langlands.Marked.returned}
+  \leanok
+  \uses{lem:matrix_quat_coordinates,prop:matrix_quat_flag,thm:matrix_sp_quotient}
+  A marking consists of a subgroup of the real isometry
+  group, a position of that subgroup in the chosen matrix
+  model, and a chart with its character family. Fix a
+  shape and an order of the letters. Write $v,w$ for
+  the difference charts of two markings. In $D^*$ the
+  orientation requirement on each marking is precisely
+  even sign parity in these coordinates.
+
+  For a block Weyl element $u$ denote its action on axes
+  by $[u]$. The cross translate of the first marking by
+  $u$ is really conjugate to the second if and only if
+  \[
+        w[u]=\iota(g)v
+  \]
+  for some real Weyl element $g$, where $\iota$ is the
+  difference-coordinate embedding. One may take a compact
+  isometry for this conjugation. Every returning isometry
+  induces the same $g$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The ordered flag vectors differ from the actual weight
+  vectors by the prescribed dual signs. Renaming axes
+  preserves parity, so Proposition~\ref{prop:matrix_quat_flag}
+  gives the orientation test. After crossing, the first
+  chart is $v[u]^{-1}$. Reading the action on the weight
+  lines of a real transporter gives the displayed equation.
+  Conversely lift the indicated $g$ by a compact isometry.
+  Its action on the labelled lines is the required one.
+  Transport on the torus is precomposition by this same
+  line permutation. Theorem~\ref{thm:matrix_quat_gamma}
+  now gives equality of every transported character on
+  the original subgroup. Faithfulness of the finite Weyl
+  action forces the same $g$ for any two transporters.
+\end{proof}

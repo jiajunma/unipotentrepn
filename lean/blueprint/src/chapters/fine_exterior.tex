@@ -1,0 +1,270 @@
+\chapter{Compact multiplicities for Counting, Proposition 9.3}
+\label{chap:fine_exterior}
+
+The calculation on pages 61--62 of \emph{Counting} uses the
+integer $l$ for the number of trivial coordinates of $\delta_l$.
+Thus the exterior degree is $n-l$, where $n=n_b$. We compute the
+total multiplicity of these compact types in the induced object
+before deciding whether it is irreducible. The calculation is
+independent of the number of real wavefront orbits.
+
+\section{Compact Frobenius reciprocity}
+
+\begin{definition}[Scalar compact picture]
+  \label{def:fe_picture}
+  \lean{BMSZ.Theory.FineExterior.Hom, BMSZ.Theory.FineExterior.mem, BMSZ.Theory.FineExterior.mass, BMSZ.Theory.FineExterior.Weight, BMSZ.Theory.FineExterior.RightFinite, BMSZ.Theory.FineExterior.Picture}
+  \leanok
+  Fix group homomorphisms $H\xrightarrow{r}K\xrightarrow{i}G$,
+  a scalar character $\eta$ on $H$, and an action $X$ of $G$.
+  Write $E_x(v)$ for evaluation of a section at $x\in K$. Require
+  these linear evaluations to separate vectors and to satisfy
+  \[
+    E_x(X(i(k))v)=E_{xk}(v),\qquad
+    E_{r(h)x}(v)=\eta(h) E_x(v).
+  \]
+  Require also that every continuous function on $K$ satisfying
+  this second law and having finite-dimensional span of right
+  translates occurs as a section. For a finite family $(T_j)$
+  of compact types put
+  \[
+    m(X)=\sum_j \dim_{\mathbb C}\operatorname{Hom}_K(T_j,X),
+  \]
+  using continuous linear intertwiners.
+\end{definition}
+
+\begin{lemma}[Normalized induction]
+  \label{lem:fe_normalized}
+  \lean{BMSZ.Theory.FineExterior.modulus, BMSZ.Theory.FineExterior.Extends, BMSZ.Theory.FineExterior.normalized, BMSZ.Theory.FineExterior.trivialSections}
+  \leanok
+  \uses{def:fe_picture,def:glu_model,prop:induced_sections}
+  Use the normalized scalar section model of
+  Definition~\ref{def:glu_model}. Suppose the image of $K$ contains
+  the compact group of the parabolic decomposition and the image
+  of the compact group $H$ lies in the parabolic. Suppose the
+  modulus is continuous on $H$, and $\eta$ is the restriction of
+  the inducing character. Given the extension condition in
+  Definition~\ref{def:fe_picture}, the compact picture follows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The positive modulus is bounded on $H$. Taking powers of $h$
+  and $h^{-1}$ proves that its value is one. The square root in
+  normalized covariance therefore disappears. The parabolic
+  decomposition proves separation by compact evaluations.
+\end{proof}
+
+\begin{proposition}[Evaluation at the identity]
+  \label{prop:fe_reciprocity}
+  \lean{BMSZ.Theory.FineExterior.Picture.atOne, BMSZ.Theory.FineExterior.Picture.atOne_injective, BMSZ.Theory.FineExterior.Picture.finite, BMSZ.Theory.FineExterior.Picture.atOne_surjective, BMSZ.Theory.FineExterior.Picture.reciprocity}
+  \leanok
+  \uses{def:fe_picture}
+  For a finite-dimensional complex representation $T$ with
+  continuous orbit maps, evaluation at $1$ gives a linear
+  isomorphism of finite-dimensional spaces
+  \[
+    \operatorname{Hom}_K(T,X)
+      \simeq\{f\in T^*\mid f(T(r(h))v)=\eta(h)f(v)\}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  An intertwiner with value $f$ at $1$ has values
+  $f(T(x)v)$ at $x$. These functions are continuous and their
+  right translates lie in the image of the finite-dimensional
+  coefficient map $v\mapsto(x\mapsto f(T(x)v))$. The extension
+  condition supplies a vector for every $v$. Separation proves
+  linearity and equivariance. Continuity follows from finite
+  dimensionality of the domain.
+\end{proof}
+
+\section{The determinant calculation}
+
+\begin{lemma}[Exterior powers and minors]
+  \label{lem:fe_minor}
+  \lean{BMSZ.Theory.FineExterior.Coords, BMSZ.Theory.FineExterior.coordinates, BMSZ.Theory.FineExterior.coordinates_single, BMSZ.Theory.FineExterior.twisted, BMSZ.Theory.FineExterior.fine, BMSZ.Theory.FineExterior.fineFinite, BMSZ.Theory.FineExterior.minor, BMSZ.Theory.FineExterior.coords_sum, BMSZ.Theory.FineExterior.fine_continuous}
+  \leanok
+  Let $\rho$ be a continuous matrix representation on the
+  $n$ coordinates of a finite ordered set $I$. Let $\chi$ be
+  a continuous scalar character. In the wedge basis indexed by
+  $d$-element subsets the representation
+  $T_d=\chi\otimes\bigwedge^d\rho$ has continuous orbit maps and
+  entries
+  \[
+    (T_d(k))_{S,T}=\chi(k)\det(\rho(k)_{S,T}).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the exterior power of the linear map to the
+  coordinates of the exterior basis. Pairing a decomposable
+  wedge with a dual basis vector gives the minor. Expanding an
+  arbitrary vector in this basis reduces continuity to continuity
+  of a finite sum of determinants.
+\end{proof}
+
+\begin{lemma}[The selected line]
+  \label{lem:fe_selected}
+  \lean{BMSZ.Theory.FineExterior.selected, BMSZ.Theory.FineExterior.selected_card, BMSZ.Theory.FineExterior.blockSign, BMSZ.Theory.FineExterior.Block, BMSZ.Theory.FineExterior.selected_minor, BMSZ.Theory.FineExterior.selected_row, BMSZ.Theory.FineExterior.selected_column, BMSZ.Theory.FineExterior.selected_vector}
+  \leanok
+  \uses{lem:fe_minor}
+  Let $a:I\to J$ label the blocks and let $\epsilon_j$ be the
+  sign choice for block $j$. Put
+  \[
+    S=\{u\in I\mid\epsilon_{a(u)}=1\},\qquad
+    D(M)=\prod_{\epsilon_j=1}\det(M_{jj}).
+  \]
+  For a block diagonal matrix $M$, the principal minor on $S$
+  equals $D(M)$. All other minors of size $|S|$ with row set or
+  column set $S$ vanish. Thus both the basis vector $e_S$ and
+  the map taking the coefficient at $S$ transform by the
+  prescribed scalar, with the common twist $\chi$ included.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each selected fiber appears in the principal minor in full.
+  Reindexing a diagonal block simultaneously in rows and
+  columns preserves its determinant. A different set of the
+  same size includes a coordinate in an unselected block,
+  giving a zero row or column. The empty determinant is one.
+\end{proof}
+
+\begin{proposition}[All compact Levi multiplicities]
+  \label{prop:fe_weights}
+  \lean{BMSZ.Theory.FineExterior.flip, BMSZ.Theory.FineExterior.flip_minor, BMSZ.Theory.FineExterior.flip_vector, BMSZ.Theory.FineExterior.flip_block, BMSZ.Theory.FineExterior.flip_blockSign, BMSZ.Theory.FineExterior.Levi, BMSZ.Theory.FineExterior.inducing, BMSZ.Theory.FineExterior.Levi.vanishes, BMSZ.Theory.FineExterior.Levi.coefficient, BMSZ.Theory.FineExterior.Levi.evaluation, BMSZ.Theory.FineExterior.Levi.weight_rank}
+  \leanok
+  \uses{lem:fe_selected}
+  Assume every $\rho(r(h))$ is block diagonal and every
+  single-coordinate sign reversal lifts to $H$. For
+  $\eta(h)=\chi(r(h))D(\rho(r(h)))$ one has
+  \[
+    \dim\operatorname{Hom}_H(T_d,\eta)
+      =\begin{cases}1&d=|S|,\\0&d\ne |S|.\end{cases}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  A reversal at $u$ acts on $e_T$ by the twist times $-1$
+  when $u\in T$, and by the twist times $1$ otherwise.
+  The same test on $D$ uses $S$ in place of $T$.
+  The twist cancels because it is nonzero. A coordinate
+  in the symmetric difference forces $f(e_T)=0$.
+  When $d=|S|$, evaluation at $e_S$ is an isomorphism onto
+  the scalars by Lemma~\ref{lem:fe_selected}.
+\end{proof}
+
+\section{The actual GL characters}
+
+\begin{lemma}[Restriction of (2.4)]
+  \label{lem:fe_real}
+  \lean{BMSZ.Theory.FineExterior.label, BMSZ.Theory.FineExterior.fiber, BMSZ.Theory.FineExterior.label_position, BMSZ.Theory.FineExterior.Orth, BMSZ.Theory.FineExterior.Orth.off, BMSZ.Theory.FineExterior.Orth.character, BMSZ.Theory.FineExterior.projected, BMSZ.Theory.FineExterior.Orth.diagonal, BMSZ.Theory.FineExterior.Orth.sign, BMSZ.Theory.FineExterior.reflection, BMSZ.Theory.FineExterior.Projection, BMSZ.Theory.FineExterior.Projection.levi, BMSZ.Theory.FineExterior.Projection.restriction}
+  \leanok
+  \uses{lem:glu_blocks,lem:glu_character,prop:fe_weights}
+  Label the $n$ coordinates by the slots of the standard
+  parabolic of $\operatorname{GL}_n(\mathbb R)$ of block sizes
+  $n_1,\ldots,n_k$. Suppose the compact Levi projects onto
+  the orthogonal part of this parabolic and its standard
+  action is the complexification of the projected matrix.
+  For a painting $p$, set $\epsilon_j=1$ precisely when column
+  $j$ ends in $d$. The restriction of the character of (2.4)
+  is $D$ and the hypotheses of Proposition~\ref{prop:fe_weights}
+  hold.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An orthogonal upper block triangular matrix has upper block
+  triangular inverse, equal to its transpose. Hence it is block
+  diagonal. On every diagonal block the real determinant is
+  $\pm1$ and equals its own sign. Each single-coordinate
+  reflection is an orthogonal element of this parabolic.
+  These arguments use the full orthogonal group of each block.
+\end{proof}
+
+\begin{lemma}[Genuine compact character]
+  \label{lem:fe_cover}
+  \lean{BMSZ.Theory.FineExterior.Orth.full_sign, BMSZ.Theory.FineExterior.Half, BMSZ.Theory.FineExterior.Projection.square, BMSZ.Theory.FineExterior.Projection.lift, BMSZ.Theory.FineExterior.Projection.project_lift, BMSZ.Theory.FineExterior.Projection.chi_lift, BMSZ.Theory.FineExterior.Projection.deck_lift, BMSZ.Theory.FineExterior.Projection.onto_cover}
+  \leanok
+  \uses{lem:fe_real,lem:glu_cover}
+  In the metaplectic case take the positive half determinant
+  $\chi$ on the compact cover, so that $\chi^2=\det\rho$ for the
+  standard unitary projection. If $q:H\to P'$ is the orthogonal
+  projection to the real parabolic, then
+  \[
+    h\longmapsto(q(h),\chi(r(h)))
+  \]
+  takes values in the GL cover of \emph{Construction} (2.6).
+  Its second coordinate is the genuine character used in the
+  induction. If $H$ contains an element projecting to the identity
+  with character $-1$, the map covers both sheets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the real orthogonal image the determinant is its sign.
+  This proves the equation of the cover. Multiplication by
+  the deck element exchanges the two lifts of a projected matrix.
+\end{proof}
+
+\begin{lemma}[Choice of genuine fine weights]
+  \label{lem:fe_genuine}
+  \lean{BMSZ.Theory.FineExterior.conjugate, BMSZ.Theory.FineExterior.conjugate_continuous, BMSZ.Theory.FineExterior.Projection.conjugate, BMSZ.Theory.FineExterior.deck_type, BMSZ.Theory.FineExterior.circle, BMSZ.Theory.FineExterior.circle_det, BMSZ.Theory.FineExterior.genuine_weight}
+  \leanok
+  \uses{lem:fe_cover,lem:fe_minor}
+  With the positive half determinant use
+  $\chi\otimes\bigwedge^d\overline{\rho}$. Its deck action
+  is $-1$. The compact torus weights are $-1/2$ at the coordinates
+  of the exterior subset and $1/2$ elsewhere. The same real Levi
+  calculation applies.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation fixes the projected real matrices. For an element
+  over the diagonal matrix having $u$ in one position and $1$
+  elsewhere, $\chi^2=u$. If that position is selected, the
+  scalar is $\chi\overline u=\chi^{-1}$ since $|u|=1$.
+  Otherwise it is $\chi$. Over the identity matrix the scalar
+  is just the character of the lift.
+\end{proof}
+
+\begin{theorem}[Degree one in the compact picture]
+  \label{thm:fe_mass}
+  \lean{BMSZ.Theory.FineExterior.types, BMSZ.Theory.FineExterior.typesFinite, BMSZ.Theory.FineExterior.position, BMSZ.Theory.FineExterior.position_eq, BMSZ.Theory.FineExterior.Picture.types_finite, BMSZ.Theory.FineExterior.Picture.types_rank, BMSZ.Theory.FineExterior.Picture.types_mass, BMSZ.Theory.FineExterior.Projection.multiplicity, BMSZ.Theory.FineExterior.spherical, BMSZ.Theory.FineExterior.sphericalFinite, BMSZ.Theory.FineExterior.Picture.spherical_finite, BMSZ.Theory.FineExterior.Picture.spherical_rank, BMSZ.Theory.FineExterior.Picture.spherical_mass, BMSZ.Theory.FineExterior.Compact, BMSZ.Theory.FineExterior.Compact.exterior, BMSZ.Theory.FineExterior.Compact.spherical, BMSZ.Theory.FineExterior.Compact.exterior_one, BMSZ.Theory.FineExterior.Compact.ordinary_one, BMSZ.Theory.FineExterior.Compact.spherical_one, BMSZ.Theory.FineExterior.Compact.genuine_one}
+  \leanok
+  \uses{prop:fe_reciprocity,lem:fe_normalized,prop:fe_weights,lem:fe_real,lem:fe_genuine}
+  After induction in stages, use the scalar compact picture for
+  the inducing blocks of (2.4). For the original labels $B,C,D$,
+  use the projection onto the first orthogonal factor of the
+  maximal compact subgroup of $G_b$. Indeed, by (6.19), $G_b$
+  is $\operatorname{SO}(n,n+1)$ for $B$ and
+  $\operatorname{SO}(n,n)$ for both $C$ and $D$.
+  In type $\widetilde C$ use
+  Lemma~\ref{lem:fe_genuine}. For the corresponding exterior
+  types $\lambda_l$ of degree $n-l$ the spaces of intertwiners
+  into the induced object $X$ are finite dimensional and
+  \[
+    \dim\operatorname{Hom}_K(\lambda_l,X)=
+      \begin{cases}
+      1 & l=\displaystyle\sum_{\epsilon_j=0} n_j,\\
+      0 & \text{otherwise}.
+      \end{cases}
+    \qquad m(X)=1.
+  \]
+  For $C^*,D^*$ use just the trivial compact type, again
+  obtaining $m(X)=1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the real case, compact Frobenius and
+  Proposition~\ref{prop:fe_weights} select exactly degree
+  $|S|=\sum_{\epsilon_j=1} n_j$. This also applies to the
+  genuine induction with its common twist. In the quaternionic
+  case the compact inducing character is trivial and the dual
+  of the trivial line has dimension one.
+\end{proof}
+
+The model inputs here are the identification after induction
+in stages, the ordinary geometry of the compact Levi, and
+extension of continuous right finite sections in the compact
+picture. The assertions about distinguished irreducible
+subquotients in the split Cartan argument are separate inputs.
+Degree one alone counts constituents containing a chosen compact
+type. To rule out further constituents one must also use the
+packet bound.

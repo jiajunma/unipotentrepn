@@ -1,0 +1,94 @@
+\chapter{Pure induction in Counting, Proposition 9.3}
+\label{chap:fine_pure}
+
+\section{The orbit bound and the error in the proof}
+
+\begin{proposition}[Two real orbits already occur in small rank]
+  \label{prop:fine_two}
+  \lean{BMSZ.Theory.Langlands.RankOne.metaplectic, BMSZ.Theory.Langlands.RankOne.splits_M, BMSZ.Theory.Langlands.RankOne.splits_Dstar, BMSZ.Theory.Langlands.RankOne.two, BMSZ.Theory.Langlands.RankOne.two_M, BMSZ.Theory.Langlands.RankOne.two_Dstar, BMSZ.Theory.Langlands.RankOne.counterexample, BMSZ.Theory.Langlands.RankOne.encode_card, BMSZ.Theory.Langlands.RankOne.wf}
+  \leanok
+  \uses{thm:wi_induce,thm:wi_938}
+  Start at the empty signed diagram. In the metaplectic case
+  take $\kappa=1$, and in type $D^*$ take $\kappa=2$.
+  The induced signed cycle in Construction (9.37) has two
+  distinct terms, each of multiplicity one. In the registered
+  real parabolic model with the wavefront comparisons, unit
+  source cycle and these block sizes, the support of the
+  induced wavefront cycle has cardinality two.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The metaplectic dual partition $(1,1)$ has a single linear
+  block of size one. For positive defect the two possible
+  splits in (9.37) are $(1,0),(0,1)$. For $\mathrm{SO}^*(4)$
+  the parity condition leaves $(2,0),(0,2)$. In each case the
+  split determines a distinct signed diagram. The coefficient
+  formula at the empty diagram gives one for each. The real
+  orbit encoding is injective, so pushing the cycle forward
+  preserves the cardinality of its support. Apply the
+  wavefront comparison for normalized induction.
+\end{proof}
+
+The complex orbit bound used for membership in the packet
+does not distinguish these real orbits. Keep this bound in the
+proof on pp.~61--62 of \emph{Counting}. For irreducibility use
+the following argument instead.
+
+\begin{lemma}[The required bound at the bad factor]
+  \label{lem:fine_bound}
+  \lean{BMSZ.Theory.Langlands.BadGroup.kind, BMSZ.Theory.Langlands.BadGroup.rows, BMSZ.Theory.Langlands.BadGroup.sign, BMSZ.Theory.Langlands.BadGroup.doubled, BMSZ.Theory.Langlands.BadGroup.orbit, BMSZ.Theory.Langlands.BadGroup.blocks, BMSZ.Theory.Langlands.BadGroup.form, BMSZ.Theory.Langlands.BadGroup.relevant, BMSZ.Theory.Langlands.BadGroup.reduced_sign, BMSZ.Theory.Langlands.BadGroup.paintings, BMSZ.Theory.Langlands.BadGroup.upper}
+  \leanok
+  \uses{prop:sr_bad,cor:connected_boxes}
+  For the connected packet at the bad factor of (6.19) the
+  number of classes is at most the number of linear inputs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace $C,C^*$ by $D,D^*$ respectively. The multiplicity
+  of each linear part is doubled. The residual partition is
+  empty, with signature $(0,1)$ in type $B$ and $(0,0)$ otherwise.
+  Its contribution is one. Use Corollary 8.7 and Counting
+  Lemma 9.2 as in Proposition~\ref{prop:sr_bad}. Changing to an
+  irrelevant branch can only decrease the count.
+\end{proof}
+
+\section{Count the fine constituents first}
+
+\begin{theorem}[Counting, Proposition 9.3, with its model hypotheses]
+  \label{thm:fine_pure}
+  \lean{BMSZ.Theory.FineExterior.Model, BMSZ.Theory.FineExterior.Model.one, BMSZ.Theory.CharacterSpace.Principal.finite, BMSZ.Theory.CharacterSpace.Principal.one, BMSZ.Theory.Langlands.PureInduction.multiplicity}
+  \lean{BMSZ.Theory.Langlands.PureInduction, BMSZ.Theory.Langlands.PureInduction.occ, BMSZ.Theory.Langlands.PureInduction.filtration, BMSZ.Theory.Langlands.PureInduction.detector, BMSZ.Theory.Langlands.PureInduction.coordinates, BMSZ.Theory.Langlands.PureInduction.pure}
+  \lean{BMSZ.Theory.Langlands.PureInduction.classes, BMSZ.Theory.Langlands.PureInduction.identified, BMSZ.Theory.Langlands.PureInduction.irreducible, BMSZ.Theory.Langlands.PureInduction.prop_9_3, BMSZ.Theory.Langlands.PureInduction.located}
+  \leanok
+  \uses{lem:fine_bound,prop:langlands_label,lem:fine_transfer,thm:fe_mass,prop:fe_simple,thm:st_wall}
+  Use the ordinary parabolic models for the bad factor. Assume
+  that their composition factors lie in the connected packet
+  and use the compact section models of Theorem~\ref{thm:fe_mass}. In the real linear case
+  take the full principal series, its quotient comparison, and
+  Vogan's identification of the fine constituent there with
+  $\mathsf X\circ\mathsf P$. Then each normalized induction
+  is irreducible. Their isomorphism classes exhaust the packet
+  without repetitions, and their classes in (9.5) are the
+  corresponding irreducible basis vectors.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the sum of the compact multiplicities for $d$. By
+  Theorem~\ref{thm:fe_mass} and Proposition~\ref{prop:fine_mass}
+  its value on each induced character expansion is one. A constituent
+  contributing to this sum also occurs in the full principal
+  series in the split case. Lemma~\ref{lem:fine_transfer} forces
+  its label to be the one supplied by the fine constituent
+  theorem. For quaternionic linear groups the single spherical
+  type suffices. Now Lemma~\ref{lem:fine_bound} gives the bound
+  for Proposition~\ref{prop:langlands_label}. The resulting
+  unit multiplicity vector identifies the actual representation
+  by the last assertion of Lemma~\ref{lem:fine_transfer}.
+  Compare its trace with normalized induction and use independent
+  irreducible characters to recover the required basis vector.
+\end{proof}
+
+This argument requires a support bound on all the simple
+factors, with no individual lower bound on the dimension of
+their associated varieties. A smaller constituent would still
+belong to the same packet and contribute to the sum.

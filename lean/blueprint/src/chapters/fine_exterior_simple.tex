@@ -1,0 +1,47 @@
+\chapter{Irreducibility of the exterior compact types}
+\label{chap:fine_exterior_simple}
+
+\begin{lemma}[Isolation of an exterior coordinate]
+  \label{lem:fe_isolation}
+  \lean{BMSZ.Theory.FineExterior.flip_coordinate, BMSZ.Theory.FineExterior.coordinate_mem, BMSZ.Theory.FineExterior.permuting}
+  \leanok
+  \uses{lem:fe_minor,prop:fe_weights}
+  Suppose the compact matrix projection contains every
+  single-coordinate reflection. If a vector in an invariant
+  subspace of a twisted exterior power has nonzero coefficient
+  at $S$, the subspace contains $e_S$. A lift of a permutation
+  $\sigma$ sends $e_S$ to a nonzero multiple of $e_{\sigma S}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each other subset $T$ of the same size choose a coordinate
+  in $S\setminus T$ and lift its reflection to $k$. Acting by
+  $\chi(k)-T_d(k)$ kills the coefficient at $T$ and multiplies
+  the one at $S$ by $2\chi(k)$. Previously vanishing coefficients
+  stay zero. For a permutation, each minor with column set $S$
+  and row set different from $\sigma S$ has a zero row.
+  Invertibility ensures that the remaining coefficient is
+  nonzero.
+\end{proof}
+
+\begin{proposition}[Simple and distinct compact types]
+  \label{prop:fe_simple}
+  \lean{BMSZ.Theory.FineExterior.Signed, BMSZ.Theory.FineExterior.ContainsO, BMSZ.Theory.FineExterior.ContainsO.conjugate, BMSZ.Theory.FineExterior.ContainsO.signed, BMSZ.Theory.FineExterior.Signed.simple, BMSZ.Theory.FineExterior.ContainsO.types_simple, BMSZ.Theory.FineExterior.Signed.distinct}
+  \leanok
+  \uses{lem:fe_isolation,lem:fe_genuine}
+  Suppose the image of the standard projection contains the real
+  orthogonal matrices. Then the twisted exterior powers of degrees
+  $0,\ldots,n$ are irreducible and pairwise inequivalent.
+  This also applies to the conjugate projection used in
+  Lemma~\ref{lem:fe_genuine}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Real reflection and permutation matrices are orthogonal and
+  fixed by conjugation. A nonzero invariant subspace contains a
+  coordinate line. Permutations take its index to every subset
+  of the same size, so all basis vectors lie in the subspace.
+  An injective intertwiner must preserve the eigenvalues of
+  every lifted reflection. Equality of all membership tests
+  forces equality of the two exterior degrees.
+\end{proof}

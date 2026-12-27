@@ -1,0 +1,150 @@
+\chapter{The two orientations in type \(D^*\)}
+\label{chap:matrix_quat_orientation}
+
+We relate the sign in Counting (8.4), p.~55, to the actual
+orientations of (6.5) and (6.7), pp.~41--42. We use the corrected
+top pairing of Proposition~\ref{prop:top_pairing}. In the very
+even case the dimension is divisible by four, and that pairing
+agrees with the printed determinant. The distinction between
+the two branches is visible in the top wedge before squaring.
+
+\section{A preferred flag in the difference coordinates}
+
+\begin{lemma}[The two orders of the basis]
+  \label{lem:matrix_quat_order}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.adjacentOrder, BMSZ.Counting.RealMatrix.QuaternionOrientation.nestedOrder, BMSZ.Counting.RealMatrix.QuaternionOrientation.inversion, BMSZ.Counting.RealMatrix.QuaternionOrientation.sign_formula, BMSZ.Counting.RealMatrix.QuaternionOrientation.reorder_sign}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.jointList, BMSZ.Counting.RealMatrix.QuaternionOrientation.interlaced, BMSZ.Counting.RealMatrix.QuaternionOrientation.interlaced_J, BMSZ.Counting.RealMatrix.QuaternionOrientation.interlaced_intertwines, BMSZ.Counting.RealMatrix.QuaternionOrientation.unique}
+  \leanok
+  \uses{lem:quaternionic_det,prop:preferred_orientation}
+  Place $n$ pairs of vectors in adjacent slots. Putting the
+  first vectors first and the partners last in reverse order
+  preserves the top wedge. For $\epsilon=1,d=-1$, all lists
+  of the form
+  \[
+    (i u_1,J u_1,\ldots,i u_n,J u_n)
+  \]
+  of unit top norm determine the same wedge, for any $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every two distinct pairs, the partner of the earlier
+  pair crosses two slots. No slots cross within a pair.
+  The isomorphism carrying one quaternionic list to another
+  commutes with $J$, hence has positive real determinant.
+  The two unit norms force this determinant to be $1$.
+\end{proof}
+
+\begin{proposition}[Orientation of an ordered signed chart]
+  \label{prop:matrix_quat_flag}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.turn, BMSZ.Counting.RealMatrix.QuaternionOrientation.polar, BMSZ.Counting.RealMatrix.QuaternionOrientation.polar_gram, BMSZ.Counting.RealMatrix.QuaternionOrientation.cycle, BMSZ.Counting.RealMatrix.QuaternionOrientation.rotate_sign, BMSZ.Counting.RealMatrix.QuaternionOrientation.multiplier_prod, BMSZ.Counting.RealMatrix.QuaternionOrientation.initial, BMSZ.Counting.RealMatrix.QuaternionOrientation.j_initial, BMSZ.Counting.RealMatrix.QuaternionOrientation.joint_apply}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.motion_sign, BMSZ.Counting.RealMatrix.QuaternionOrientation.flag, BMSZ.Counting.RealMatrix.QuaternionOrientation.presentation, BMSZ.Counting.RealMatrix.QuaternionOrientation.wedge, BMSZ.Counting.RealMatrix.QuaternionOrientation.flag_gram, BMSZ.Counting.RealMatrix.QuaternionOrientation.normalized, BMSZ.Counting.RealMatrix.QuaternionOrientation.sign, BMSZ.Counting.RealMatrix.QuaternionOrientation.Compatible, BMSZ.Counting.RealMatrix.QuaternionOrientation.preferred, BMSZ.Counting.RealMatrix.QuaternionOrientation.compatible_iff}
+  \leanok
+  \uses{lem:matrix_quat_order,thm:matrix_sp_charts}
+  Take a Cartan with $t$ complex pairs and $k$ compact axes
+  in the original quaternionic orthogonal space.
+  Reverse the second axis of each complex pair to obtain
+  difference coordinates. Relative to these coordinates, a
+  signed chart $q$ has top wedge
+  \[
+    \left(\prod_j\epsilon_q(j)\right)\omega_V.
+  \]
+  Thus a flag is compatible precisely when the number of
+  coordinate inversions is even.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $(v_i,w_i)$ for the paired vectors in difference
+  coordinates, with the sign on $w_i$ fixed by
+  $B(v_i,w_i)=1$. For a complex pair $i,j$ take
+  $u_i=v_i$ and $u_j=w_j$. Formula (6.5) gives
+  \[
+    (i v_i,v_j,i w_j,-w_i)
+  \]
+  on these four slots. Compared with
+  $(v_i,w_i,v_j,w_j)$ this is a three-cycle with scalar
+  product $1$. A compact pair gives $(i v_i,-i w_i)$,
+  again with product $1$. The lemma takes care of the order
+  in (6.7). Permuting the axes moves slots in pairs.
+  Reversing one axis interchanges its two slots and changes
+  the sign.
+\end{proof}
+
+\section{The real component and the Pfaffian}
+
+\begin{theorem}[The sign of the real family]
+  \label{thm:matrix_quat_real}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.first, BMSZ.Counting.RealMatrix.QuaternionOrientation.lagrangian, BMSZ.Counting.RealMatrix.QuaternionOrientation.lagrangian_dim, BMSZ.Counting.RealMatrix.QuaternionOrientation.full, BMSZ.Counting.RealMatrix.QuaternionOrientation.lagrangian_null, BMSZ.Counting.RealMatrix.QuaternionOrientation.move, BMSZ.Counting.RealMatrix.QuaternionOrientation.special_iff, BMSZ.Counting.RealMatrix.QuaternionOrientation.j_first, BMSZ.Counting.RealMatrix.QuaternionOrientation.j_second, BMSZ.Counting.RealMatrix.QuaternionOrientation.real_flag, BMSZ.Counting.RealMatrix.QuaternionOrientation.real_iff}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.turn_parity, BMSZ.Counting.RealMatrix.QuaternionOrientation.signed, BMSZ.Counting.RealMatrix.QuaternionOrientation.signed_parity, BMSZ.Counting.RealMatrix.QuaternionOrientation.real_branch, BMSZ.Counting.RealMatrix.QuaternionOrientation.count_real}
+  \leanok
+  \uses{prop:matrix_quat_flag,thm:flag_classes,lem:quat_toggle}
+  Take the pure bad block in type $D^*$ with $n_b=2t>0$.
+  In the original sum coordinates let $x$ denote twice
+  the chosen weight, and $m$ the number of its negative
+  entries. The maximal isotropic space obtained by selecting
+  the weight lines with these signs belongs to the family
+  admitting a $J$-stable representative if and only if
+  \[
+    m\equiv t\pmod 2.
+  \]
+  This is type I in Counting (8.4). In the exceptional case
+  the counting function is its indicator.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In difference coordinates the span of the $v_i$ is
+  $J$-stable. A signed change of coordinates taking it to
+  another coordinate polarization is an isometry, with
+  determinant equal to the parity of the signs. All
+  isometries stabilizing the first span have determinant $1$.
+  Thus Theorem~\ref{thm:flag_classes} tests precisely this
+  parity. The change from sum to difference coordinates
+  contributes $(-1)^t$, and the signs of $x$ contribute
+  $(-1)^m$. Their product is the branch sign of (8.4).
+  The exceptional counting formula now gives the assertion.
+\end{proof}
+
+\begin{proposition}[How to order the two extensions]
+  \label{prop:matrix_quat_pfaffian}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.product, BMSZ.Counting.RealMatrix.QuaternionOrientation.positiveProduct, BMSZ.Counting.RealMatrix.QuaternionOrientation.product_sign, BMSZ.Counting.RealMatrix.QuaternionOrientation.weight_product, BMSZ.Counting.RealMatrix.QuaternionOrientation.accounting, BMSZ.Counting.RealMatrix.QuaternionOrientation.pfaffian_iff, BMSZ.Counting.RealMatrix.QuaternionOrientation.abs_match, BMSZ.Counting.RealMatrix.QuaternionOrientation.branch_move, BMSZ.Counting.RealMatrix.QuaternionOrientation.switch_iff}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.Weights, BMSZ.Counting.RealMatrix.QuaternionOrientation.Weights.unsigned, BMSZ.Counting.RealMatrix.QuaternionOrientation.Weights.nonzero, BMSZ.Counting.RealMatrix.QuaternionOrientation.exchange, BMSZ.Counting.RealMatrix.QuaternionOrientation.exchange_value, BMSZ.Counting.RealMatrix.QuaternionOrientation.target, BMSZ.Counting.RealMatrix.QuaternionOrientation.register, BMSZ.Counting.RealMatrix.QuaternionOrientation.register_value, BMSZ.Counting.RealMatrix.QuaternionOrientation.target_eq, BMSZ.Counting.RealMatrix.QuaternionOrientation.realize_character, BMSZ.Counting.RealMatrix.QuaternionOrientation.register_iff}
+  \lean{BMSZ.Counting.RealMatrix.QuaternionOrientation.exchange_left, BMSZ.Counting.RealMatrix.QuaternionOrientation.exchange_right, BMSZ.Counting.RealMatrix.QuaternionOrientation.exchange_core, BMSZ.Counting.RealMatrix.QuaternionOrientation.register_core, BMSZ.Counting.RealMatrix.QuaternionOrientation.register_crossed}
+  \leanok
+  \uses{thm:matrix_quat_real,lem:central_pfaffian,thm:central_core}
+  Let $\check{\mathcal O}$ have a nonempty very even
+  diagram of size $4t$. Take the absolute entries of $x$
+  with the multiplicities of the neutral element and put
+  $v=\prod_i(|x_i|/2)$. Normalize the Pfaffian to be the
+  coordinate product in sum coordinates. Its value at the
+  half-neutral point is $(-1)^t v$ on I and
+  $(-1)^{t+1}v$ on II. A signed change of coordinates
+  exchanges the labels precisely when its sign product is
+  $-1$. To list the real family first, exchange the two
+  extensions precisely if the first Pfaffian value differs
+  from $(-1)^t v$. In particular, an initial order with
+  positive value first needs reversal exactly when
+  $4t\equiv4\pmod 8$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Very evenness implies $v\ne0$. The product of the
+  coordinates is $(-1)^m v$. Apply the theorem. Under a
+  signed change of coordinates the absolute product stays
+  fixed and the signed product acquires the sign product.
+  The two extensions have the same square of the Pfaffian
+  and opposite values. Interchanging them exchanges the
+  corresponding maximal ideals and leaves their intersection
+  unchanged.
+\end{proof}
+
+The published Construction and Unitarity, (2.1)--(2.2),
+pp.~4--5, uses the full invariant algebra. Its group
+$\mathrm{GL}_{n_b/2}(\mathbb H)$ in (2.5), p.~7, comes
+from a $J$-stable polarization on the pure bad block.
+This selects the real family without ordering the two
+extensions of the invariant character. Formula (12.2),
+p.~88, concerns type $D$ and is symmetric in its two ideals.
+Neither use requires the all-positive coordinates to define
+type I. The test above fixes an order if one is needed.
+Identifying the geometric induction datum with a particular
+dual orbit under duality still requires the corresponding
+duality theorem.
