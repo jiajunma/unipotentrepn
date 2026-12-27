@@ -3,6 +3,7 @@ import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
 import CombUnipotent.Theory.TypeAProof
+import CombUnipotent.Fock.Scope
 
 /-!
 # The local ledger of external theorems
@@ -20,6 +21,7 @@ namespace BMSZ
 open Theory
 
 structure LocalData where
+  unitarySystems : Set UnitaryFock.System := ∅
   towers : Set Tower := ∅
   groups : Set RealGroup := ∅
   restrictions : Set IndexTwo := ∅
@@ -30,6 +32,10 @@ structure LocalData where
 /-- Only external theorems. Recursion (3.16), cycle comparison, packet
 membership and the combinatorial calculations are separate obligations. -/
 class LocalAssumptions (D : LocalData) : Prop where
+  unitaryTensors : ∀ M ∈ D.unitarySystems, M.Completions
+  unitaryDuals : ∀ M ∈ D.unitarySystems, M.Separates
+  unitaryFock : ∀ M ∈ D.unitarySystems, M.StandardFock
+  unitarySum : ∀ M ∈ D.unitarySystems, M.StandardSum
   howeCW : ∀ T ∈ D.towers, T.HoweCW
   howeDuality : ∀ T ∈ D.towers, T.HoweDuality
   howeMultiplicity : ∀ T ∈ D.towers, T.HoweMultiplicity
@@ -110,4 +116,16 @@ theorem validated (h : P ∈ D.packets) :
 
 end Packet
 end Theory
+
+namespace UnitaryFock.System
+variable {D : LocalData} [LocalAssumptions D] {M : System}
+
+theorem three_box_test (h : M ∈ D.unitarySystems) :
+    Subsingleton (M.rep painting.group (M.run false painting)).V ∧
+    Nontrivial (M.rep painting.group (M.run true painting)).V ∧
+    M.run true painting ≠ M.run false painting :=
+  test_both (LocalAssumptions.unitaryTensors _ h) (LocalAssumptions.unitaryDuals _ h)
+    (LocalAssumptions.unitaryFock _ h) (LocalAssumptions.unitarySum _ h)
+
+end UnitaryFock.System
 end BMSZ

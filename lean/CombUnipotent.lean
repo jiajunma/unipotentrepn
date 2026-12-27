@@ -663,3 +663,4 @@ import CombUnipotent.Fock.Seed
 import CombUnipotent.Fock.Vacuum
 import CombUnipotent.Fock.Projective
 import CombUnipotent.Fock.Survival
+import CombUnipotent.Fock.Scope
