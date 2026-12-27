@@ -427,12 +427,15 @@ $\mathrm{Mp}_2(\mathbb R)$，两个正则实轨道的系数各为 1。
 的计数，这些次商已经穷尽目标包。于是包内每个表示都含测试类型。
 由紧类型重数的可加性，任何一个诱导表示的合成长度至多为 1，且不为零。
 
-[极小主系列到商](../lean/CombUnipotent/Theory/FinePrincipal.lean)、
-[实际坏因子的计数](../lean/CombUnipotent/Theory/BadGroupCount.lean)、
-[合成列与重数](../lean/CombUnipotent/Theory/FineLabels.lean)
-和[命题 9.3](../lean/CombUnipotent/Theory/FineTheorem.lean)
-给出了此论证。表示模型须满足标准主系列的商映射、轨道界与参数识别，
-对应输入列在 [PureInduction](../lean/CombUnipotent/Theory/FineInduction.lean) 中。
+Lean 从[分阶段诱导的截面](../lean/CombUnipotent/Theory/SectionSplitData.lean)构造商映射。
+同一组截面给出[主系列和商的紧群模型](../lean/CombUnipotent/Theory/FineStage.lean)。
+把全群上的轨道界传给特殊群时，须说明如何取出需要的分支。只有一个陪集时使用
+[限制同构](../lean/CombUnipotent/Theory/PrincipalDirect.lean)。若有两个极大旗轨道，
+则由 [Pfaffian 中心元的两个相反特征值](../lean/CombUnipotent/Theory/PrincipalHalf.lean)
+分开两项。对每个包外坐标取系数，就得到[所需的支撑结论](../lean/CombUnipotent/Theory/PrincipalSupport.lean)。
+在这些模型、相应的标准模公式和 Vogan 参数识别下，
+[命题 9.3](../lean/CombUnipotent/Theory/PrincipalChoice.lean)给出实际的不可约表示及双射。
+这段说明列出证明中用到的比较，勘误正文只需替换单轨道论证。
 
 在命题 9.3 的有限模型中，给长度 $n$、符号 $\epsilon$ 的 GL 块配置弦
 $(\epsilon,n-1-2j)$，$0\le j<n$。
@@ -680,3 +683,13 @@ Construction 的定理 2.1 断言可酉化。标记变换保留底层图、各�
 单行时源群紧，直接使用单变量估计。关于实际表示的比较还需要
 [定理 10.9 所列的输入](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ten_10_9)。
 目前没有得到分类、穷尽性或可酉性主陈述的反例。
+
+两篇文章在混合情形的衔接可以直接检查。先由
+[标准模的两次诱导](../lean/CombUnipotent/Theory/StandardSections.lean)和 Counting (9.5)
+算出整个普通块上的角色。由[块外总重数非负](../lean/CombUnipotent/Theory/DistributionPositive.lean)
+推出[实际诱导的不可约性和互异性](../lean/CombUnipotent/Theory/StandardLabels.lean)。
+再处理[三个限制分支](../lean/CombUnipotent/Theory/StandardModels.lean)，回到全群。
+对于已给定的几何模型、标准模比较、好宇称构造及极大稳定理想识别，
+[商集上的分类](../lean/CombUnipotent/Theory/StandardApplication.lean)证明参数
+$(x,y)$ 对应的正是原始正规化诱导表示在 JAMS (2.2) 中的拓扑同构类。
+这些输入在实际群上的构造和经典定理的使用范围见[蓝图](../lean/blueprint/src/chapters/status.tex)。
