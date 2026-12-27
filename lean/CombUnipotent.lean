@@ -1271,3 +1271,16 @@ import CombUnipotent.Cartans.SpLift
 import CombUnipotent.Cartans.SpPeriods
 import CombUnipotent.Cartans.SpWeyl
 import CombUnipotent.Analysis.IntegralCycleReflectionIntegral
+import CombUnipotent.Cartans.SpFrames
+import CombUnipotent.Cartans.SpParameters
+import CombUnipotent.Cartans.SpTranslation
+import CombUnipotent.Cartans.SpCounts
+import CombUnipotent.Cartans.SpOrbits
+import CombUnipotent.Cartans.SpStabilizer
+import CombUnipotent.Cartans.SpLetters
+import CombUnipotent.Analysis.IntegralCycleReflectionSource
+import CombUnipotent.Analysis.IntegralCycleReflectionTrace
+import CombUnipotent.Analysis.IntegralCycleReflectionAdmissible
+import CombUnipotent.Theory.ScopedRows
+import CombUnipotent.Theory.ScopedGood
+import CombUnipotent.Theory.GoodUnitaryDirect
