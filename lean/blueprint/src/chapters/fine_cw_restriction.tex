@@ -1,0 +1,64 @@
+\section{Compact regularity from the smooth category}
+\label{sec:fw_cw}
+
+\begin{lemma}[Regularity under compact restriction]
+  \label{lem:fw_regular}
+  \lean{BMSZ.Theory.FineCW.regular, BMSZ.Theory.FineCW.closed, BMSZ.Theory.FineCW.summand, BMSZ.Theory.FineCW.pull, BMSZ.Theory.FineCW.matched, BMSZ.Theory.FineCW.representative, BMSZ.Theory.FineCW.category, BMSZ.Theory.FineCW.native, BMSZ.Theory.FineCW.piece}
+  \leanok
+  \uses{lem:open_compact_jets,prop:gt_smooth}
+  On a compact group a strongly continuous action on a Fréchet
+  space satisfies the regularity condition for averaging in
+  Lemma~\ref{lem:fine_exact}. This property passes to closed
+  subrepresentations and to the actual representatives in a
+  smooth chart.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The additive uniformity is countably generated. Each orbit is
+  compact, hence bounded. Banach--Steinhaus gives equicontinuity,
+  which together with orbit continuity gives joint continuity.
+  A closed linear embedding induces the additive uniformity and
+  has complete image. The topology and joint continuity therefore
+  descend. Apply this to the chart intertwiner or the inclusion
+  of a direct summand on restriction.
+\end{proof}
+
+\begin{lemma}[The determinant-one summand]
+  \label{lem:fw_cosets}
+  \lean{BMSZ.Theory.FineCW.Index, BMSZ.Theory.FineCW.origin, BMSZ.Theory.FineCW.finite, BMSZ.Theory.FineCW.sectionAt, BMSZ.Theory.FineCW.section_origin, BMSZ.Theory.FineCW.section_value, BMSZ.Theory.FineCW.shift, BMSZ.Theory.FineCW.shift_one, BMSZ.Theory.FineCW.shift_mul, BMSZ.Theory.FineCW.shift_even, BMSZ.Theory.FineCW.cocycle, BMSZ.Theory.FineCW.cocycle_one, BMSZ.Theory.FineCW.cocycle_mul, BMSZ.Theory.FineCW.cocycle_even, BMSZ.Theory.FineCW.induced, BMSZ.Theory.FineCW.includeOrigin, BMSZ.Theory.FineCW.readOrigin, BMSZ.Theory.FineCW.left, BMSZ.Theory.FineCW.intertwines, BMSZ.Theory.FineCW.finite_index}
+  \leanok
+  Let $\delta$ be the determinant in the defining representation
+  and $H=\ker\delta$. For any action $Y$ of $H$, the restriction
+  of its finite-index induction contains $Y$ as a split coordinate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the copies of $Y$ by the image of $\delta$, a subset of
+  $\{1,-1\}$. Choose representatives $s(c)$ with $s(1)=1$.
+  At $c$ the action of $g$ reads the coordinate $d=\delta(g^{-1})c$
+  and applies $Y(s(c)^{-1}g s(d))$. Multiplication of the two
+  successive factors cancels the intermediate representatives.
+  For $g\in H$ the coordinate is unchanged and the factor at
+  the identity is $g$. Inclusion by zero extension and evaluation
+  at that coordinate are continuous and split each other.
+\end{proof}
+
+\begin{proposition}[Using the ambient CW representatives]
+  \label{prop:fw_setup}
+  \lean{BMSZ.Theory.FineCW.inChart, BMSZ.Theory.FineCW.recover, BMSZ.Theory.FineCW.atlas, BMSZ.Theory.FineCW.extension, BMSZ.Theory.FineCW.restricted, BMSZ.Theory.FineCW.full_regular, BMSZ.Theory.FineCW.special_regular, BMSZ.Theory.FineCW.ordinary, BMSZ.Theory.FineCW.genuine}
+  \leanok
+  \uses{lem:fw_regular,lem:fw_cosets,def:gt_atlas,thm:fh_phase,thm:fq_sections}
+  In the full group rows it suffices that the actions in the
+  character model belong, in the stage coordinates, to the given
+  Casselman--Wallach category. On the determinant kernel it suffices
+  that the finite-index induced actions belong to that category.
+  These conditions supply compact regularity for the ordinary,
+  genuine and spherical constructions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compare with a representative of the ambient category and use
+  the Fréchet action of the smooth block. For the determinant kernel
+  apply the two lemmas to the identity coordinate. This argument
+  includes reducible smooth objects.
+\end{proof}

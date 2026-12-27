@@ -1,0 +1,89 @@
+\chapter{The local sign in the continuation comparison}
+\label{chap:matrix_directions}
+
+\begin{lemma}[Counting changed imaginary roots]
+  \label{lem:matrix_directions_count}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.change, BMSZ.Counting.CartanB.Langlands.Chamber.change_sign, BMSZ.Counting.CartanB.Langlands.Chamber.axisChanges, BMSZ.Counting.CartanB.Langlands.Chamber.pairChanges, BMSZ.Counting.CartanB.Langlands.Chamber.bothChanges, BMSZ.Counting.CartanB.Langlands.Chamber.longChanges, BMSZ.Counting.CartanB.Langlands.Chamber.changes, BMSZ.Counting.CartanB.Langlands.Chamber.axis_changes, BMSZ.Counting.CartanB.Langlands.Chamber.pair_changes, BMSZ.Counting.CartanB.Langlands.Chamber.both_changes, BMSZ.Counting.CartanB.Langlands.Chamber.long_changes, BMSZ.Counting.CartanB.Langlands.Chamber.changes_eq}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.turns, BMSZ.Counting.Cartans.OrbitTable.mark, BMSZ.Counting.Cartans.OrbitTable.mark_sq, BMSZ.Counting.Cartans.OrbitTable.turns_eq, BMSZ.Counting.Cartans.OrbitTable.representative, BMSZ.Counting.Cartans.OrbitTable.turns_scalar, BMSZ.Counting.Cartans.OrbitTable.turns_return}
+  \leanok
+  \uses{thm:matrix_chamber_lifts,lem:matrix_continuation_scalar}
+  For a matrix parameter $x=uS$ with representative $u$,
+  count the imaginary root directions that differ between
+  $q\iota(u^{-1})$ and $q\iota((wu)^{-1})$. Include one sum
+  root for each complex pair, both $e_i+e_j$ and $e_i-e_j$
+  for each pair of compact planes $i<j$, and the axial roots
+  when present. Write $N(w,x)$ for the count computed using
+  the chosen representative $\dot x$. Its parity is independent
+  of the representative. With $m(x)=p(\dot x)$ one has
+  \[
+    (-1)^{N(w,x)}=d(w,x)m(wx)m(x).
+  \]
+  At a fixed parameter this is the value of the stabilizer
+  character on the returning element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The product of the two signs of a root is $-1$ exactly
+  when its direction changes. Multiply over the roots and
+  apply Theorem~\ref{thm:matrix_chamber_lifts}. For the
+  stated identity write $w\dot x=\dot{(wx)}k$ and use
+  $p(\dot{(wx)}k)=\eta(k)p(\dot{(wx)})$. At a fixed point
+  the two marks cancel.
+\end{proof}
+
+\begin{theorem}[The standard comparison in root directions]
+  \label{thm:matrix_directions_test}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.rescale, BMSZ.Counting.Cartans.OrbitTable.rescale_apply, BMSZ.Counting.Cartans.OrbitTable.rescale_twice, BMSZ.Counting.Cartans.OrbitTable.rescale_lower, BMSZ.Counting.Cartans.OrbitTable.DirectionStep, BMSZ.Counting.Cartans.OrbitTable.adjustment, BMSZ.Counting.Cartans.OrbitTable.normalize, BMSZ.Counting.Cartans.OrbitTable.denormalize}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.CompareAt, BMSZ.Counting.Cartans.OrbitTable.values_lower, BMSZ.Counting.Cartans.OrbitTable.normalized_values, BMSZ.Counting.Cartans.OrbitTable.decomposition_from_directions}
+  \lean{BMSZ.Theory.Packet.standard_iff_directions, BMSZ.Theory.Packet.reduce_on_directions, BMSZ.Theory.Packet.full_on_directions}
+  \leanok
+  \uses{lem:matrix_directions_count,thm:matrix_simple_count,thm:matrix_steps_count}
+  The standard character identity is equivalent to existence
+  of a basis satisfying, on each simple integral reflection,
+  \[
+      \rho(s)b_x-(-1)^{N(s,x)}b_{sx}\in V_{<r(x)} .
+  \]
+  These comparisons on a single regular adjoint block give
+  the packet count with the other packet inputs. For the full
+  decomposition of Counting, Theorem~4.5, it suffices to impose
+  the same signed comparisons of coherent values on the full
+  generating set of Theorem~\ref{thm:matrix_steps_parity}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Scale every basis vector by $m(x)$. This operation is an
+  involution and leaves the lower spans unchanged. Multiplying
+  the displayed difference by $m(x)$ gives precisely the
+  comparison with coefficient $d(s,x)$ in the scaled basis.
+  Apply Theorem~\ref{thm:matrix_simple_count}. For the full
+  group, evaluation preserves the equality of lower spans
+  and the same calculation applies to the tests in
+  Corollary~\ref{thm:matrix_steps_count}.
+\end{proof}
+
+\begin{corollary}[Direct character test]
+  \label{cor:matrix_directions_trace}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.signedFixed, BMSZ.Counting.Cartans.OrbitTable.signed_fixed, BMSZ.Counting.Cartans.OrbitTable.standard_iff_fixed, BMSZ.Counting.Cartans.OrbitTable.decomposition_iff_fixed}
+  \lean{BMSZ.Theory.Packet.standard_iff_signed_fixed, BMSZ.Theory.Packet.reduce_on_fixed}
+  \leanok
+  \uses{lem:matrix_directions_count,lem:matrix_block_action}
+  The character of the full induced sum at $w$ is
+  \[
+      \sum_{x\,:\,wx=x}(-1)^{N(w,x)} .
+  \]
+  For a finite-dimensional full module its equality with this
+  character is equivalent to the full decomposition. Equality
+  for the whole packet module on the integral subgroup suffices
+  for the count.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Take the trace in the coset basis. Only fixed parameters
+  contribute. Substitute the fixed-point formula of
+  Lemma~\ref{lem:matrix_directions_count}, then use character
+  theory for finite groups.
+\end{proof}
+
+These identities compute the finite signs from the chosen
+positive systems. The comparisons for actual Langlands
+standard modules still require representation theory.

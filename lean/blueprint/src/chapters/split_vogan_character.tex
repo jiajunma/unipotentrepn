@@ -1,0 +1,76 @@
+\section{Characters of the split Cartan in Counting, p.~62}
+\label{sec:sv_character}
+
+\begin{definition}[The real Weyl action]
+  \label{def:sv_weyl}
+  \lean{BMSZ.Theory.SplitVogan.Torus, BMSZ.Theory.SplitVogan.Character, BMSZ.Theory.SplitVogan.pull, BMSZ.Theory.SplitVogan.pull_apply, BMSZ.Theory.SplitVogan.pull_continuous, BMSZ.Theory.SplitVogan.pull_one, BMSZ.Theory.SplitVogan.pull_mul, BMSZ.Theory.SplitVogan.relation}
+  \leanok
+  \uses{def:sr_blocks}
+  Put $H=(\mathbb R^\times)^n$. For a signed permutation
+  $g=(\pi,\epsilon)$ put $(p_g a)_i=a_{\pi(i)}^{\epsilon_i}$.
+  Each $p_g$ is continuous and $p_{gh}=p_h p_g$.
+  We identify two multiplicative functions on $H$ if one is the
+  pullback of the other by $p_g$ for $g\in W_H$. For the split
+  even orthogonal group this restricts the number of inversions
+  to be even. In the genuine case we work after extracting the
+  common twist on the cover of the minimal Levi.
+\end{definition}
+
+\begin{lemma}[Two real tests for each coordinate]
+  \label{lem:sv_tests}
+  \lean{BMSZ.Theory.SplitVogan.character, BMSZ.Theory.SplitVogan.continuous, BMSZ.Theory.SplitVogan.entry, BMSZ.Theory.SplitVogan.bit, BMSZ.Theory.SplitVogan.scale, BMSZ.Theory.SplitVogan.exponent, BMSZ.Theory.SplitVogan.faithful}
+  \leanok
+  \uses{def:sv_weyl}
+  To $x=(\delta,m)$ with $m=2\nu\in\mathbb Z^n$ attach the
+  continuous character
+  \[
+    \chi_x(a)=\prod_i \operatorname{sgn}(a_i)^{\delta_i}
+                         |a_i|^{m_i/2}.
+  \]
+  Its values determine $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On each coordinate $\operatorname{sgn}(t)=t/|t|$ is continuous
+  since $t\ne0$. Real powers of $|t|$ are continuous there.
+  Set all other coordinates to one. The values at $-1$ and $e^2$
+  are $(-1)^{\delta_i}$ and $e^{m_i}$. The real exponential is
+  injective.
+\end{proof}
+
+\begin{proposition}[Equality of the two orbit tests]
+  \label{prop:sv_orbit}
+  \lean{BMSZ.Theory.SplitVogan.moved, BMSZ.Theory.SplitVogan.carries, BMSZ.Theory.SplitVogan.term_move, BMSZ.Theory.SplitVogan.action, BMSZ.Theory.SplitVogan.carries_iff_pull, BMSZ.Theory.SplitVogan.cartan, BMSZ.Theory.SplitVogan.cartan_eval, BMSZ.Theory.SplitVogan.injective}
+  \leanok
+  \uses{lem:sv_tests,prop:sr_inj}
+  The canonical map $[x]\mapsto[\chi_x]$ from the finite-coordinate
+  parameter quotient to the character quotient is injective.
+  It gives a concrete target for the labelling in
+  Definition~\ref{def:sr_x}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Inversion preserves the sign of a nonzero real number and
+  negates the exponent of its absolute value. Reordering the
+  product gives $\chi_{gx}=\chi_x\circ p_g$. Thus
+  $\chi_y=\chi_x\circ p_g$ implies $y=gx$ by the two tests.
+  The very same $g$ witnesses the relation in the two quotients.
+\end{proof}
+
+\begin{definition}[Separation for a common fine subquotient]
+  \label{def:sv_models}
+  \lean{BMSZ.Theory.SplitVogan.Subquotient, BMSZ.Theory.SplitVogan.System, BMSZ.Theory.SplitVogan.System.Separates}
+  \leanok
+  \uses{prop:sv_orbit}
+  Register triples $(\chi,I(\chi),\lambda)$ consisting of a
+  continuous split character, its normalized full principal
+  series, and a matching fine compact type. A subquotient is
+  an open equivariant quotient of a closed invariant subspace.
+  We use the following implication of Vogan's Theorem~4.4.8,
+  cited on p.~62 of Counting. Suppose that the same irreducible
+  $U$ is a subquotient of $I(\chi)$ and $I(\psi)$, that both
+  triples have compact type $\lambda$ and that
+  $\operatorname{Hom}_K(\lambda,U)\ne0$. Then
+  $[\chi]=[\psi]$ in the real Weyl quotient. This implication
+  remains a classical input for the registered models.
+\end{definition}

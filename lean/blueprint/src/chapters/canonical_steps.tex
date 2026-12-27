@@ -1,0 +1,87 @@
+\chapter{The two sets of simple generators}
+\label{chap:klv_steps}
+
+The two integral Weyl groups in (6.19) need not exhaust the
+integral Weyl group of the large group. We compare the action
+of their product only. Write $e_i$ for a standard vector and
+$H_s(i,j)$ for the coefficient at $j$ of $H_se_i$.
+
+\begin{lemma}[Columns on a product]
+  \label{lem:ks_columns}
+  \lean{BMSZ.Counting.CrossAction.Canonical.pair_seed, BMSZ.Counting.CrossAction.Canonical.kronecker, BMSZ.Counting.CrossAction.Canonical.act_seed, BMSZ.Counting.CrossAction.Canonical.act_pair, BMSZ.Counting.CrossAction.Canonical.steps, BMSZ.Counting.CrossAction.Canonical.step_left, BMSZ.Counting.CrossAction.Canonical.step_right}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Table.SelfDual, BMSZ.Counting.CrossAction.Canonical.Table.bar_act, BMSZ.Counting.CrossAction.Canonical.Table.act_bar, BMSZ.Counting.CrossAction.Canonical.Table.SelfDual.commutes, BMSZ.Counting.CrossAction.Canonical.Table.SelfDual.tensor, BMSZ.Counting.CrossAction.Canonical.Table.selfDual_seed, BMSZ.Counting.CrossAction.Canonical.Table.selfDual_steps, BMSZ.Counting.CrossAction.Canonical.Table.bottom}
+  \leanok
+  \uses{prop:klv_moves}
+  An operator $H$ commutes with the bar $D$ if it does so on
+  every $e_i$. The actions $H\otimes 1$ and $1\otimes K$
+  commute with the product bar whenever $H,K$ commute with
+  the respective bars. Every vector $e_i$ of length zero
+  is fixed by its bar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $x=\sum_i x_i e_i$. In $DHx$ and $HDx$ the coefficients
+  of $DHe_i$ and $HDe_i$ are both $\overline{x_i}$.
+  Kronecker multiplication and the product bar each send a pure
+  tensor to the tensor of the two images, so apply this test to
+  $e_i\otimes e_j$. The last assertion uses the strict length
+  decrease of all off-diagonal terms.
+\end{proof}
+
+\begin{lemma}[Sufficient descent tests]
+  \label{lem:ks_descent}
+  \lean{BMSZ.Counting.CrossAction.Canonical.act_on_seed, BMSZ.Counting.CrossAction.Canonical.Reached.sub, BMSZ.Counting.CrossAction.Canonical.Reached.sum, BMSZ.Counting.CrossAction.Canonical.Reached.span, BMSZ.Counting.CrossAction.Canonical.Reached.isolate, BMSZ.Counting.CrossAction.Canonical.Reached.separate, BMSZ.Counting.CrossAction.Canonical.Descends, BMSZ.Counting.CrossAction.Canonical.Descends.reached, BMSZ.Counting.CrossAction.Canonical.Generation, BMSZ.Counting.CrossAction.Canonical.Generation.ofDescent}
+  \leanok
+  \uses{lem:ks_columns}
+  Fix initial labels and a nonnegative integer degree $d$.
+  For every other $i$ suppose either of the following holds.
+  \begin{enumerate}
+  \item A generator applied to a vector of lower degree has nonzero
+    coefficient at $i$ and all other terms of strictly lower degree.
+  \item Two generators applied to vectors of lower degree give
+    columns $x,y$ supported below $d(i)$ except at $i,j$, with
+    $y_j x_i-x_j y_i\ne 0$.
+  \end{enumerate}
+  Then the initial vectors generate under the rules of
+  Proposition~\ref{prop:klv_moves}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on $d(i)$. Any vector supported on earlier labels lies
+  in the generated set by its standard expansion. In the first
+  case subtract the lower part and cancel the leading coefficient.
+  In the second case first form $y_j x-x_j y$. This cancels the
+  coefficient at $j$ and leaves the nonzero determinant at $i$.
+  A single Cayley transform with two terms need not separate
+  the two parameters.
+\end{proof}
+
+\begin{proposition}[Separate standard actions]
+  \label{prop:ks_factors}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Reached.second, BMSZ.Counting.CrossAction.Canonical.Reached.product, BMSZ.Counting.CrossAction.Canonical.reached_seed, BMSZ.Counting.CrossAction.Canonical.Moves.ofFactors}
+  \lean{BMSZ.Counting.CrossAction.Canonical.productGenerators, BMSZ.Counting.CrossAction.Canonical.generate_product, BMSZ.Counting.CrossAction.Canonical.repr_seed, BMSZ.Counting.CrossAction.Canonical.outer_on, BMSZ.Counting.CrossAction.Canonical.Specializes.product, BMSZ.Counting.CrossAction.Canonical.Test.ofFactors}
+  \leanok
+  \uses{lem:ks_descent,thm:klv_transfer}
+  Assume each factor separately satisfies the generation and
+  self-duality tests, with initial vectors fixed by the bar.
+  Suppose their pairings are fixed on the target and each
+  generator's standard columns agree there after extension by
+  zero. Assume the character formulas on the three modules, the
+  self-duality of the target operators, and a common specialization
+  on the generators in each comparison. Then
+  Theorem~\ref{thm:klv_transfer} applies to the product action.
+\end{proposition}
+\begin{proof}
+  \leanok
+  First hold an initial vector of the first factor fixed and
+  tensor it with a generation sequence in the second. Now hold
+  the resulting second vector fixed and repeat in the first.
+  Every rule is respected, including cancellation by a nonzero
+  Laurent factor. The two sets of generators generate both
+  coordinate subgroups and hence the whole product.
+  For $(s,1)$ the coefficient in the tensor basis is the
+  coefficient for $s$ multiplied by a Kronecker delta in the
+  second factor. Thus both the Hecke term and the identity term
+  have exactly the required specialization. The same calculation
+  applies to $(1,t)$. The affine changes for $s$ and $t$ may differ.
+\end{proof}

@@ -1,0 +1,303 @@
+\chapter{Induction at a fixed isotropic subspace}
+\label{chap:mixed_flags}
+
+Let $k=(\lambda,s,z)$ be a parameter with nonempty bad part.
+We use the real forms and the action predicate of
+Chapter~\ref{chap:mixed_classes}. Put $n_b=|\lambda_b|$, where
+$\lambda_b$ contains one row of each pair in the bad part, and put
+$z_g=z-(n_b,n_b)$. The dimension used here is complex dimension,
+including on a quaternionic real form. We keep the given smooth
+section action throughout the argument.
+
+\section{The parabolic and its preimage}
+
+\begin{lemma}[The real flag]
+  \label{lem:mf_flag}
+  \lean{BMSZ.Theory.MixedParameter.Flag, BMSZ.Theory.MixedParameter.signature, BMSZ.Theory.MixedParameter.row_type, BMSZ.Theory.MixedParameter.flag_iff, BMSZ.Theory.MixedParameter.Flag.choose, BMSZ.Theory.MixedParameter.Flag.fits, BMSZ.Theory.MixedParameter.Flag.middle, BMSZ.Theory.MixedParameter.Flag.row}
+  \leanok
+  \uses{lem:mx_key,prop:mx_stage,thm:real_flags,lem:cartan_opposite}
+  On the specified real form there is an isotropic subspace $P$ of
+  dimension $n_b$ of the required type if and only if both entries
+  of $z$ are at least $n_b$. For every such choice the middle space
+  in the adapted decomposition has type $s$ and signature $z_g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature of the defining space is $z$ by the matching of
+  the real group with its chart. Its form has row type $(s,0)$.
+  Apply Theorem~\ref{thm:real_flags} with this form. The adapted
+  decomposition removes $P$ and its Cartan partner, so it preserves
+  the row type and removes $n_b$ from each graded dimension.
+\end{proof}
+
+\begin{lemma}[The subgroup in the given coordinates]
+  \label{lem:mf_subgroup}
+  \lean{BMSZ.Theory.MixedParameter.Flag.stabilizer, BMSZ.Theory.MixedParameter.Flag.projection, BMSZ.Theory.MixedParameter.Flag.parabolic, BMSZ.Theory.MixedParameter.Flag.mem, BMSZ.Theory.MixedParameter.Flag.kernel, BMSZ.Theory.MixedParameter.Flag.deck}
+  \leanok
+  \uses{lem:mf_flag,lem:mp_levi_stage}
+  In the coordinates $G$ of the catalog, let $\pi$ be the defining
+  action after the inverse group chart. Put
+  \[
+     Q=\pi^{-1}(\operatorname{Stab}(P)).
+  \]
+  Then $g\in Q$ precisely when $\pi(g)v\in P$ is equivalent to
+  $v\in P$ for all $v$. In particular $Q$ contains the kernel of
+  $\pi$, including the deck involution in type $M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two implications in the membership test are preserved by
+  composition and exchanged by passage to the inverse. This gives
+  the matrix stabilizer as a subgroup. Pull it back by $\pi$.
+  The kernel acts identically, and the distinguished deck element
+  projects to the identity.
+\end{proof}
+
+\begin{definition}[Sections on this subgroup]
+  \label{def:mf_sections}
+  \lean{BMSZ.Theory.MixedParameter.Flag.AboveFlag, BMSZ.Theory.MixedParameter.Flag.AtFlag}
+  \leanok
+  \uses{lem:mf_subgroup,prop:par_sections,thm:metaplectic_levi}
+  Fix a linear factor and a good representative of signature $z_g$.
+  Supply a smooth action $Z$ on $G$ and normalized sections on
+  precisely $Q$ with the compact decomposition, covariance,
+  translation, separation and prescribed elementary values of
+  Proposition~\ref{prop:par_sections}. In type $M$ the residual
+  chart has rows $\lambda_g$. The covered Levi coordinates on $Q$
+  must lie above the linear coordinates on the displayed matrix
+  stabilizer, and the pair consisting of projection and covered
+  Levi coordinates must be injective. These coordinates are
+  geometric inputs. The section hypothesis only prescribes values
+  on elementary tensors at the identity.
+\end{definition}
+
+\begin{lemma}[Choosing representatives]
+  \label{lem:mf_transport}
+  \lean{BMSZ.Theory.MixedParameter.Flag.ordinary, BMSZ.Theory.MixedParameter.Flag.ordinary_group, BMSZ.Theory.MixedParameter.Flag.covered, BMSZ.Theory.MixedParameter.Flag.covered_group}
+  \lean{BMSZ.Theory.MixedParameter.Flag.AboveFlag.transport, BMSZ.Theory.MixedParameter.Flag.AboveFlag.deck_acts, BMSZ.Theory.MixedParameter.Flag.AtFlag.transfer}
+  \leanok
+  \uses{def:mf_sections,lem:par_deck,prop:par_sections}
+  An equivariant topological isomorphism $Z'\to Z$ transports the
+  section data to $Z'$ with the same subgroup $Q$. In type $M$
+  the transported action of the deck involution is $-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the section map with the isomorphism. Injectivity
+  gives separation and surjectivity provides a preimage of every
+  section chosen to prescribe an elementary value. The compact
+  decomposition and both Levi maps are unchanged. The deck
+  element belongs to $Q$ by Lemma~\ref{lem:mf_subgroup}. Its
+  image in the covered Levi is the surviving central sign, which
+  acts by $-1$ by Lemma~\ref{lem:par_deck}.
+\end{proof}
+
+\section{The two inducing factors}
+
+\begin{lemma}[Preservation of the good labels]
+  \label{lem:mf_scope}
+  \lean{BMSZ.Theory.MixedParameter.Verified.catalog, BMSZ.Theory.MixedParameter.Verified.registration, BMSZ.Theory.MixedParameter.Verified.categories, BMSZ.Theory.MixedParameter.Verified.family, BMSZ.Theory.MixedParameter.Verified.rows, BMSZ.Theory.MixedParameter.Verified.realized, BMSZ.Theory.MixedParameter.Verified.unchanged}
+  \lean{BMSZ.Theory.MixedParameter.Verified.representation, BMSZ.Theory.MixedParameter.Verified.lift, BMSZ.Theory.MixedParameter.Verified.same_label}
+  \leanok
+  \uses{prop:arp_scope,thm:gp_realized,lem:mc_intrinsic}
+  Enlarge the local data by the verified type A entries. The real
+  forms, the predicate of (2.2) and the good tower labels of the
+  original construction are unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The enlargement retains the real groups, the smooth categories,
+  the oscillator pairs and the zero-dimensional and doubled
+  models. The ideal and differentiated representation use only
+  these original coordinates. To compare the labels, first compare
+  any two tower plans with the same initial labels and character
+  actions. At each nonempty row use equality at the tail, followed
+  by the same determinant action, lift and negative character.
+  This proves equality by induction on the number of rows.
+  The quaternionic parameter selects the same painting. The other
+  parameter selects the same ordinary painting and applies the
+  same final determinant. The two plans at hand agree on the
+  initial labels and characters by construction.
+\end{proof}
+
+\begin{definition}[The section family]
+  \label{def:mf_bundle}
+  \lean{BMSZ.Theory.MixedParameter.Bundle, BMSZ.Theory.MixedParameter.Bundle.linear, BMSZ.Theory.MixedParameter.Bundle.label, BMSZ.Theory.MixedParameter.Bundle.valid, BMSZ.Theory.MixedParameter.Bundle.identifies, BMSZ.Theory.MixedParameter.Bundle.data}
+  \leanok
+  \uses{thm:arp_linear_table,def:arp_segments,lem:mf_scope,lem:mf_transport,def:gt_atlas}
+  Use a real or quaternionic segment family for $\lambda_b$ with
+  the hypotheses of Theorem~\ref{thm:arp_linear_table}, including
+  the coherent filtration, type A families and Cartan data.
+  Let $F$ denote its packet of representatives. Let $U_g$ be the
+  good packet on the residual group. For every $(a,y)\in F\times U_g$
+  supply a Casselman--Wallach action $Z(a,y)$ and sections as in
+  Definition~\ref{def:mf_sections}, all at the same $P$.
+  Its smooth atlas gives a label $i(a,y)$ and an isomorphism
+  $Z(a,y)\simeq\pi_{i(a,y)}$.
+\end{definition}
+
+\begin{proposition}[The family and the induction frames]
+  \label{prop:mf_frames}
+  \lean{BMSZ.Theory.MixedParameter.Bundle.prepared, BMSZ.Theory.MixedParameter.Bundle.family, BMSZ.Theory.MixedParameter.Bundle.flag, BMSZ.Theory.MixedParameter.Bundle.frame, BMSZ.Theory.MixedParameter.Bundle.action_label, BMSZ.Theory.MixedParameter.Bundle.residual_label, BMSZ.Theory.MixedParameter.Bundle.residual_cycle}
+  \leanok
+  \uses{def:mf_bundle,lem:mf_scope,lem:mc_orientation,prop:mx_cut,def:par_frame,thm:mc_paints}
+  Assume the bounded annihilator theorem and the second chart
+  condition in the exceptional quaternionic case, as in
+  Proposition~\ref{prop:mx_cut}. The data of
+  Definition~\ref{def:mf_bundle} give a parabolic family whose
+  induction frames all use $P$. Its labels are the $i(a,y)$
+  under the identification of residual packets. The residual label
+  and cycle at a painting are the original lift label and the
+  prediction of the good construction.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The segment calculation registers the linear problem and its
+  section models in the enlarged scope. Transfer the given sections
+  to the atlas representatives by Lemma~\ref{lem:mf_transport}.
+  Apply Proposition~\ref{prop:mx_cut} to supply the primitive
+  ideal test. The resulting induction frames take their subspace
+  from this same family. Their label map uses only the change of
+  coordinates on $U_g$. Lemma~\ref{lem:mf_scope} identifies the
+  residual lift, and the good construction gives its cycle.
+\end{proof}
+
+\section{The class of the given action}
+
+\begin{lemma}[Returning to the section action]
+  \label{lem:mf_action}
+  \lean{BMSZ.Theory.MixedParameter.actual_intrinsic, BMSZ.Theory.MixedParameter.Bundle.equality, BMSZ.Theory.MixedParameter.Bundle.normalized}
+  \leanok
+  \uses{lem:mc_intrinsic,def:mf_bundle,prop:par_sections}
+  If $\pi_{i(a,y)}$ satisfies (2.2), then $Z(a,y)$ satisfies
+  (2.2) and gives the same class. The action $Z(a,y)$ has the
+  normalized model for its two inducing factors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $u$ be the atlas isomorphism. It transports simplicity and
+  the deck sign. Both actions are in the smooth category, so both
+  have compatible differentiated actions. Differentiation of the
+  intertwining equation gives $u\,d_Z(t)=d_\pi(t)\,u$ for every
+  enveloping algebra element $t$. Injectivity of $u$ transfers
+  annihilation by the stable ideal. The inverse isomorphism gives
+  equality in the quotient. Pull back the normalized model along
+  $u$ to obtain the model for $Z(a,y)$.
+\end{proof}
+
+\begin{theorem}[Theorem 2.3 on the section actions]
+  \label{thm:mf_classes}
+  \lean{BMSZ.Theory.MixedParameter.Bundle.theorem_2_3, BMSZ.Theory.MixedParameter.Bundle.conclusions}
+  \leanok
+  \uses{prop:mf_frames,lem:mf_action,thm:mc_levi,prop:mc_output,prop:par_tests,thm:par_same}
+  Retain the hypotheses of Proposition~\ref{prop:mf_frames}.
+  Assume the normalized center and induced support inputs of
+  Definition~\ref{def:par_frame} for the resulting frames, and the
+  block comparison data of Theorem~\ref{thm:par_same}. Then
+  \[
+      ([\pi_a],[\pi_y])\longmapsto [Z(a,y)]
+  \]
+  gives a bijection from the product of the two inducing packets
+  of (2.2) to the target packet of (2.2). The latter is finite,
+  has the construction count, and every action in it is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Theorem~\ref{thm:mc_levi} for the family of
+  Proposition~\ref{prop:mf_frames}. Its linear representatives
+  are exactly those of the segment family. Apply
+  Lemma~\ref{lem:mf_action} to replace the output of that map by
+  the class of the supplied action. The count and the invariant
+  positive form follow from Proposition~\ref{prop:mc_output} and
+  Lemma~\ref{lem:mf_scope}.
+\end{proof}
+
+\begin{lemma}[The source before comparison]
+  \label{lem:mf_source}
+  \lean{BMSZ.Theory.MixedParameter.Bundle.paint, BMSZ.Theory.MixedParameter.Bundle.segment, BMSZ.Theory.MixedParameter.Bundle.source, BMSZ.Theory.MixedParameter.Bundle.source_label, BMSZ.Theory.MixedParameter.Bundle.segment_match, BMSZ.Theory.MixedParameter.Bundle.same_source}
+  \leanok
+  \uses{thm:arp_segments,prop:mf_frames,lem:mf_scope}
+  For a bad painting $p$ and good label $t$ the input to the
+  family is the label of the segment $X_p$ and the original
+  lift label at $t$. This pair is defined before applying the
+  comparison on the ambient group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the bad painting with its type A painting by the
+  partition and ground field equalities. Applying the inverse
+  linear parameter equivalence gives exactly the atlas label
+  chosen for $X_p$. Its comparison is the original segment
+  intertwiner. The second coordinate agrees by
+  Lemma~\ref{lem:mf_scope}.
+\end{proof}
+
+\begin{lemma}[Changing the linear factor]
+  \label{lem:mf_linear}
+  \lean{BMSZ.Theory.MixedParameter.Flag.changeTensor, BMSZ.Theory.MixedParameter.Flag.changeLinear, BMSZ.Theory.MixedParameter.Flag.twisted, BMSZ.Theory.MixedParameter.induces, BMSZ.Theory.MixedParameter.Bundle.from_segment}
+  \leanok
+  \uses{lem:mf_source,lem:mf_action,lem:langlands_pull,prop:mp_levi_tensor}
+  The normalized model for $Z(a,y)$ at the pair of
+  Lemma~\ref{lem:mf_source} can be taken with the segment
+  $X_p$ itself as first factor. In type $M$ this means its
+  genuine twist by (2.6).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Tensor the segment intertwiner with the identity on the good
+  factor, using the completed projective tensor product. In
+  type $M$ first pull back the intertwiner to the linear cover
+  and twist by the same character on both sides. Postcompose
+  every compact evaluation with the resulting isomorphism.
+  It preserves joint continuity, separation and density of
+  evaluation at the chosen point. The intertwining equation
+  gives the translated section formula with the same Levi
+  coordinates, scalar and Jacobian.
+\end{proof}
+
+\begin{theorem}[The formula on the original inducing factors]
+  \label{thm:mf_paints}
+  \lean{BMSZ.Theory.MixedParameter.Bundle.on_paints}
+  \leanok
+  \uses{thm:mf_classes,thm:mc_paints,lem:mf_source,lem:mf_linear}
+  Under the hypotheses of Theorem~\ref{thm:mf_classes}, the class
+  of the given section action at the pair of
+  Lemma~\ref{lem:mf_source} defines a bijection on paintings.
+  It is represented by a unitarizable normalized model with first
+  factor as in Lemma~\ref{lem:mf_linear} and second factor the
+  representative of the good lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the bijection of Theorem~\ref{thm:mc_paints}. Its source
+  pair agrees by Lemma~\ref{lem:mf_source}. Replace the atlas
+  representative by the given action using
+  Lemma~\ref{lem:mf_action}. Lemma~\ref{lem:mf_linear} supplies
+  the normalized model, and Theorem~\ref{thm:mf_classes} supplies
+  unitarizability.
+\end{proof}
+
+\begin{corollary}[Arbitrary inducing representatives]
+  \label{cor:mf_arbitrary}
+  \lean{BMSZ.Theory.MixedParameter.Flag.rightProduct, BMSZ.Theory.MixedParameter.induces.matching, BMSZ.Theory.MixedParameter.Bundle.on_actions}
+  \leanok
+  \uses{thm:mf_classes,lem:mf_linear,lem:paper_quotient}
+  For any two actions $X,Y$ satisfying the two inducing conditions
+  of (2.2), the image of $([X],[Y])$ under
+  Theorem~\ref{thm:mf_classes} has a representative among the
+  supplied section actions. This representative has a normalized
+  model with factors $X,Y$, using the genuine twist of $X$ when
+  $s=M$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The two packet equivalences give representatives $\pi_a,\pi_y$
+  with classes $[X],[Y]$. Equality in each quotient supplies an
+  equivariant topological isomorphism. As in
+  Lemma~\ref{lem:mf_linear}, change first the linear factor and
+  then the good factor. On elementary tensors the second change
+  acts by the identity on the first entry and the isomorphism on
+  the second. The intertwining identity extends by continuity
+  and density. These changes preserve the target action $Z(a,y)$,
+  whose class and form are given by Theorem~\ref{thm:mf_classes}.
+\end{proof}
