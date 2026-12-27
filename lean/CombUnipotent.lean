@@ -759,3 +759,13 @@ import CombUnipotent.Specht.CartanStabilizerD
 import CombUnipotent.Specht.CartanSignD
 import CombUnipotent.Specht.CartanMultiplicityD
 import CombUnipotent.Specht.CartanRestrictionD
+import CombUnipotent.Specht.CartanCoordinates
+import CombUnipotent.Specht.CartanCoordinatesReal
+import CombUnipotent.Specht.CartanCoordinatesConjugation
+import CombUnipotent.Specht.CartanCoordinatesTorus
+import CombUnipotent.Specht.CartanCoordinatesNormalizer
+import CombUnipotent.Specht.CartanCoordinatesGroup
+import CombUnipotent.Specht.CartanCoordinatesQuotient
+import CombUnipotent.Specht.CartanCoordinatesAction
+import CombUnipotent.Cartans.DoubleCoset
+import CombUnipotent.Cartans.DoubleCosets
