@@ -638,3 +638,7 @@ import CombUnipotent.Fock.Invariant
 import CombUnipotent.Fock.Tensor
 import CombUnipotent.Fock.Example
 import CombUnipotent.Fock.Recursion
+import CombUnipotent.Unitary.Antilinear
+import CombUnipotent.Unitary.Moment
+import CombUnipotent.Unitary.Contraction
+import CombUnipotent.Unitary.MomentTrace
