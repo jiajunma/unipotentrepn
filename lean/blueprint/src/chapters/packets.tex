@@ -162,13 +162,60 @@ and for the two orientations in type $D$.
   attached to the packet code by Theorem~\ref{thm:resolved_labels}.
 \end{proof}
 
+\section{Real parameters and signs}
+
+\begin{lemma}[Fixed cosets]
+  \label{lem:cartan_fixed}
+  \lean{BMSZ.Counting.Cartans.Line, BMSZ.Counting.Cartans.Line.Points, BMSZ.Counting.Cartans.Line.representatives, BMSZ.Counting.Cartans.Line.induced, BMSZ.Counting.Cartans.Line.move, BMSZ.Counting.Cartans.Line.Returns, BMSZ.Counting.Cartans.Line.fixed, BMSZ.Counting.Cartans.Line.weight, BMSZ.Counting.Cartans.Line.weight_fixed, BMSZ.Counting.Cartans.Line.weight_moved, BMSZ.Counting.Cartans.Line.fixed_formula}
+  \lean{BMSZ.Counting.Cartans.Line.prod, BMSZ.Counting.Cartans.Line.along, BMSZ.Counting.Cartans.Line.prod_char, BMSZ.Counting.Cartans.Line.along_char, BMSZ.Counting.Cartans.Line.through_product, BMSZ.Counting.Cartans.Row, BMSZ.Counting.Cartans.Row.trace, BMSZ.Counting.Cartans.Row.prod, BMSZ.Counting.Cartans.Row.trace_prod, BMSZ.Counting.Cartans.Row.pull, BMSZ.Counting.Cartans.OrbitTable.row, BMSZ.Counting.Cartans.OrbitTable.row_trace}
+  \lean{BMSZ.Counting.Cartans.CosetMatch, BMSZ.Counting.Cartans.CosetMatch.fixed, BMSZ.Counting.Cartans.CosetMatch.local_eq, BMSZ.Counting.Cartans.CosetMatch.trace_eq, BMSZ.Counting.Cartans.Matched, BMSZ.Counting.Cartans.Matched.trace}
+  \leanok
+  \uses{def:orbit_table}
+  A row consists of an action through $W_\Lambda$ on a coset space
+  $W_\Lambda/K$ and a line of character $\eta$ over the identity
+  coset. Suppose a disjoint union of rows is equivariantly bijective
+  with another row for the integral group. If the signs agree on
+  stabilizers of corresponding points, the sum of the restricted
+  induced characters equals the character of the latter row.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A coset $xK$ contributes zero unless $gx=xk$ for some $k\in K$.
+  At a fixed coset its contribution is $\eta(k)$. Sum over the
+  bijection. An empty union also gives the zero character.
+\end{proof}
+
+\begin{proposition}[From parameters to characters]
+  \label{prop:cartan_parameters}
+  \lean{BMSZ.Counting.Cartans.prod_inj, BMSZ.Counting.Cartans.join_inj, BMSZ.Counting.Cartans.paired_inj, BMSZ.Counting.Cartans.append_inj, BMSZ.Counting.Cartans.ordinary_inj, BMSZ.Counting.Cartans.attach_inj, BMSZ.Counting.Cartans.inducing_inj, BMSZ.Counting.Cartans.bSource_inj, BMSZ.Counting.Cartans.star_inj, BMSZ.Counting.Cartans.dMap_inj, BMSZ.Counting.Cartans.lineOf, BMSZ.Counting.Cartans.starLine, BMSZ.Counting.Cartans.dLine}
+  \lean{BMSZ.Counting.Cartans.rowTrace, BMSZ.Counting.Cartans.pairRows, BMSZ.Counting.Cartans.pairRows_trace, BMSZ.Counting.Cartans.rowOf, BMSZ.Counting.Cartans.rowOf_trace, BMSZ.Counting.Cartans.symplecticRow, BMSZ.Counting.Cartans.symplecticRow_trace, BMSZ.Counting.Cartans.orthogonalRow, BMSZ.Counting.Cartans.orthogonalRow_trace, BMSZ.Counting.Cartans.Presentation, BMSZ.Counting.Cartans.ordinaryRows, BMSZ.Counting.Cartans.presentation, BMSZ.Counting.Cartans.modelRow, BMSZ.Counting.Cartans.modelRow_trace}
+  \lean{BMSZ.Counting.Cartans.OrbitTable.Parameters, BMSZ.Counting.Cartans.OrbitTable.Parameters.sources, BMSZ.Counting.Cartans.OrbitTable.Parameters.layout, BMSZ.Theory.Packet.CartanParameters, BMSZ.Theory.Packet.sources_of_parameters, BMSZ.Theory.Packet.cartanParameters}
+  \leanok
+  \uses{def:orbit_lists,def:orbit_table}
+  For each set of discrete Cartan data use the cosets of the listed
+  inducing subgroup with its sign. Omit the row in the wrong rank.
+  Suppose the real parameters over these data match the resulting
+  row as in Lemma~\ref{lem:cartan_fixed}. For excluded signatures
+  suppose there are no real parameters. Then the grouped character
+  identities of Proposition~\ref{prop:cartan_sources} hold.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{lem:cartan_fixed,prop:cartan_sources}
+  Each inducing map is injective. Products of lines give products
+  of induced characters. Transitivity of induction handles the
+  intermediate subgroup in the quaternionic series. Apply the
+  fixed coset formula to each row and sum over the corresponding
+  fibre of real orbits.
+\end{proof}
+
 \section{Local hypotheses and their consequences}
 
 \begin{definition}[A specified problem]
   \label{def:packet}
   \lean{BMSZ.Theory.Packet, BMSZ.Theory.Packet.Translation, BMSZ.Theory.Packet.Filtration, BMSZ.Theory.Packet.FamilyOrder, BMSZ.Theory.Packet.CellData, BMSZ.Theory.Packet.Associated, BMSZ.Theory.Packet.WeakDuals, BMSZ.Theory.Packet.Labeling, BMSZ.Theory.Packet.GeometricCut, BMSZ.Theory.Packet.Standard, BMSZ.Theory.Packet.CartanCharts}
   \leanok
-  \uses{def:orbit_table,def:cc_catalogue,thm:resolved_labels,prop:cartan_sources}
+  \uses{def:orbit_table,def:cc_catalogue,thm:resolved_labels,prop:cartan_parameters}
   Fix the dual partition, real form, branch, $W$, weight stabilizer,
   coherent modules before and after the associated-variety cutoff,
   evaluation map, cell representations, family indices and orbit
@@ -180,7 +227,8 @@ and for the two orientations in type $D$.
   two cell filtrations, the ordered families with monotone cutoff, the
   cell data with weak duals,
   the geometric cutoff in these labels, the standard character formula
-  and the grouped Cartan sources. The cell data include the reflection graphs,
+  and the real Cartan parameters with their stabilizer signs.
+  The cell data include the reflection graphs,
   the Goldie polynomials, their descent sets and the connectivity
   hypothesis.
 \end{definition}
@@ -195,7 +243,7 @@ and for the two orientations in type $D$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{prop:cc_edges,thm:cc_families,thm:cc_equation,thm:orbit_comparison,prop:cartan_sources,cor:cell_main}
+  \uses{prop:cc_edges,thm:cc_families,thm:cc_equation,thm:orbit_comparison,prop:cartan_parameters,prop:cartan_sources,cor:cell_main}
   Apply the descent calculation to the cell and its weak dual.
   The resulting two family bounds put all constituents in the
   attached family. Apply the cutoff to the two filtrations and
