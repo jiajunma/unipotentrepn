@@ -1176,3 +1176,14 @@ import CombUnipotent.Cayley.ConjugateReading
 import CombUnipotent.Cayley.ConjugateSquare
 import CombUnipotent.Cayley.ConjugateDatum
 import CombUnipotent.Cayley.MarkedOrbits
+import CombUnipotent.Cayley.LiftCover
+import CombUnipotent.Cayley.LiftProjection
+import CombUnipotent.Cayley.LiftKernel
+import CombUnipotent.Cayley.LiftLevi
+import CombUnipotent.Cayley.LiftFaithful
+import CombUnipotent.Cayley.DeterminantCover
+import CombUnipotent.Cayley.DualGrades
+import CombUnipotent.Cayley.PairedAction
+import CombUnipotent.Cayley.GenuineHalf
+import CombUnipotent.Cayley.LiftCharacters
+import CombUnipotent.Cayley.LiftMarkings
