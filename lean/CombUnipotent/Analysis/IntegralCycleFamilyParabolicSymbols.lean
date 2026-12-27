@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.IntegralCycleFamilyRecognitionComparison
+import CombUnipotent.Analysis.IntegralCycleFamilyLower
 
 /-! # Finite polynomial coordinates for linearly labelled symbols -/
 

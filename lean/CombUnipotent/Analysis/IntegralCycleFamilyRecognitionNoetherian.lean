@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.IntegralCycleFamilyRecognitionRow
+import CombUnipotent.Analysis.IntegralCycleFamilyLower
 
 /-! # Nilpotence on Noetherian modules over unrestricted coefficient rings -/
 

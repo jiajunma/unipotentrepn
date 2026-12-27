@@ -57,12 +57,11 @@ theorem covariance (i : I) : PolynomialImage.Covariant (src UG (Z.H i))
   exact (Z.H i).native.covariance (Z.phase i).middle.finite D
     (full_strong π (Z.d i).first continuous_id) k z x
 
-/-- The two ordinary Harish-Chandra properties of the unmodified full
-lifts. No nilpotent orbit, rank cutoff or nonvanishing assertion occurs. -/
+/-- The first full lift admits an ordinary good filtration. The
+second full lift requires no separate Harish-Chandra hypothesis. -/
 structure Howe (π : AG.G →* (E →L[ℂ] E)) (i : I) : Prop where
   good : ∃ L, Layers.Good ((Z.H i).native.paths (Z.phase i).middle.finite)
     (Z.H i).native.K.subtype (⇑(Symplectic.full (Z.d i).first π)) L
-  finite : IrreducibleMultiplicity UG.native.K.subtype (Z.lifts π i)
 
 set_option maxHeartbeats 1400000 in
 /-- The smaller lifts in Lemma 7.9(d) have the actual graded presentation
@@ -76,10 +75,16 @@ theorem smaller (hC : s = .Cstar) (a : UG.CoverData) (i : I) (h : Howe Z π i) :
   rw [hC] at hs
   have ha := admits (S := Z.H i) (Z.d i).first π
   obtain ⟨L,g⟩ := h.good
+  have := ha.separated
+  have hc : @CompleteSpace (Lift (Z.d i).first π) (IsTopologicalAddGroup.rightUniformSpace _) :=
+    QuotientAddGroup.completeSpace_right _
+      (Positive.Target.rel π (Symplectic.source (Z.d i).first)).toAddSubgroup
+  have hm := InductionStep.admissible (dk := (Z.H i).dk) (i := (Z.H i).native.K.subtype)
+    (t := Symplectic.full (Z.d i).first π) hc ha.strong (g.countableTypes.irreducible hc)
   exact groups (Z.phase i).target (Z.phase i).middle (Z.d i).D'
     ((Z.phase i).second.normalized (Z.phase i).target.standard
       (Z.phase i).middle.standard (.inl hd)) (size hs (Z.size i)) ha g
-    (extension (Z.phase i).middle UG (Z.kind i) ha g (covariance Z π i)) h.finite (Z.size i)
+    (extension (Z.phase i).middle UG (Z.kind i) ha g (covariance Z π i)) hm (Z.size i)
 
 end Lower
 

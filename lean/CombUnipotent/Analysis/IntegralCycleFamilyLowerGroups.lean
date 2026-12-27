@@ -1,4 +1,5 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
+import CombUnipotent.Analysis.IntegralCycleFamilyNilRanks
 
 /-! # The native second lift for the smaller quaternionic signatures -/
 
@@ -25,14 +26,14 @@ variable {S A : ClassicalGroup} (a : S.CoverData) (d : A.CoverData)
   (hn : Two.Normalized Ω a.standard.line d.standard.line)
 
 include D hn in
-/-- The auxiliary pair of integers only records the dimensions needed
-by the polarization chart. No orbit or support on the first full lift
-is prescribed. -/
+/-- Prepend the dimension difference to the maximal nilpotent partition
+of the source. The polarization chart then gives both the compact
+multiplicity bound and the graded presentation of the second lift. -/
 theorem groups (hs : A.sig.dim ≤ S.sig.dim)
     (hu : Layers.Admits A.dk A.native.K.subtype r)
     {F : Layers A.V X} (g : Layers.Good (A.native.paths d.finite) A.native.K.subtype (⇑r) F)
     (hext : Cycle.Extends (src S A) (compact d.standard.line) g.compact)
-    (hm : IrreducibleMultiplicity S.native.K.subtype (Symplectic.full Ω r))
+    (hm : QuotientDual.Admissible A.dk A.native.K.subtype r)
     {k : ℕ} (hnk : A.sig.dim + 2 = k) :
     Smaller.{_,_,_,_,_,0,0,0,0} (S.native.paths a.finite) S.native.K.subtype k
       (Symplectic.full Ω r) := by
@@ -51,7 +52,7 @@ theorem groups (hs : A.sig.dim ≤ S.sig.dim)
       Submodule.range_subtype]
   have hk : LinearMap.ker b = ⊥ :=
     LinearMap.ker_eq_bot.mpr (W.subtype_injective.comp f.injective)
-  let ns : DualPart := [S.sig.dim - A.sig.dim,A.sig.dim]
+  let ns : DualPart := (S.sig.dim - A.sig.dim) :: List.replicate A.sig.dim 1
   have hd : DualPart.RegularDescent ns (finrank ℂ A.V) := by
     left
     simp [A.rank,ns]
@@ -59,9 +60,11 @@ theorem groups (hs : A.sig.dim ≤ S.sig.dim)
     simp [S.rank,ns,Nat.sub_add_cancel hs]
   have c : Polarized S.space A.space ns u b := ⟨D.howe,hb,hk,fun _ ↦ rfl,hd,ht,rfl,rfl⟩
   have := hu.separated
-  exact fock a.finite Ω d.finite (src_covers d.standard.line S)
+  obtain ⟨m,hm'⟩ := NilSupport.annihilates d g hu hm hext (S.sig.dim - A.sig.dim)
+  exact fock (t := tgt S A) a.finite Ω d.finite (src_covers d.standard.line S)
+    (tgt_covers a.standard.line A)
     (agreement a.standard.line d.standard.line hn) D (Native.actions c (src S A) (tgt S A))
-    c hu g hext hm hnk
+    c hu g hext hm' hnk
 
 /-- The last ambient signature is large enough for every lower
 quaternionic summand, including the zero-dimensional one. -/

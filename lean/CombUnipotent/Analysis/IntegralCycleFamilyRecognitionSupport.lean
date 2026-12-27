@@ -1,4 +1,5 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyRecognitionNoetherian
+import CombUnipotent.Analysis.IntegralCycleFamilyRecognitionRow
 
 /-! # Open multiplicities and the support of the graded module -/
 

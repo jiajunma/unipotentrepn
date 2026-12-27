@@ -1,5 +1,6 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyParabolicGraded
 import CombUnipotent.Analysis.IntegralCycleFamilyParabolicLocus
+import CombUnipotent.Analysis.IntegralCycleFamilyRecognitionComparison
 
 /-! # Both graded support bounds in Proposition 9.5 -/
 

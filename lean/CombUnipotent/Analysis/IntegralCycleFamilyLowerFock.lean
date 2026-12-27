@@ -24,7 +24,7 @@ variable {G H : Type} [Group G] [Group H] {S A : ClassicalGroup} {xs : DualPart}
 variable [IsTopologicalAddGroup X] [PolynormableSpace ℂ X] [FirstCountableTopology X]
   {r : A.G →* (X →L[ℂ] X)} {l : ℕ} (Ω : Oscillator (S.G × A.G) l)
   (fA : (A.native.cover.proj.ker : Set A.G).Finite)
-  {ρ : A.native.K → G} (hρ : Covers s ρ)
+  {ρ : A.native.K → G} (hρ : Covers s ρ) (hτ : Covers t τ)
   (hK : PolynomialActions.CompactAgreement Ω s t S.native.defining.data.rep
     A.native.defining.data.rep A.native.K.subtype S.native.K.subtype ρ τ)
   (D : Symplectic.DualPair S.native.defining A.native.defining Ω)
@@ -38,14 +38,14 @@ variable [IsTopologicalAddGroup X] [PolynormableSpace ℂ X] [FirstCountableTopo
   {α : (ι → ℂ) →ₗ[ℂ] (A.V →ₗ[ℂ] S.V)} {β : (ι → ℂ) →ₗ[ℂ] (S.V →ₗ[ℂ] A.V)}
   (U : PolynomialActions s t β aa bb) (c : Polarized S.space A.space xs α β)
 
-include D hK hρ U c in
+include D hK hρ hτ U c in
 /-- The second full lift has the smaller presentation. The input is an
-ordinary algebraic compact extension of a good filtration. The only
-target hypothesis is finite compact multiplicity in the Howe lift. -/
+ordinary algebraic compact extension of a good filtration and a bound
+on its support. Finite compact multiplicity follows for the target. -/
 theorem fock [T2Space X] (hu : Layers.Admits A.dk A.native.K.subtype r)
     {F : Layers A.V X} (g : Layers.Good (A.native.paths fA) A.native.K.subtype (⇑r) F)
     (hext : Cycle.Extends s ρ g.compact)
-    (hm : IrreducibleMultiplicity S.native.K.subtype (Symplectic.full Ω r))
+    {m : ℕ} (hm : power F.Gr (Polarized.input A.space xs) m = ⊥)
     {k : ℕ} (hk : A.sig.dim + 2 = k) :
     Smaller.{_,_,_,_,_,0,0,0,0} (S.native.paths fS) S.native.K.subtype k
       (Symplectic.full Ω r) := by
@@ -61,10 +61,12 @@ theorem fock [T2Space X] (hu : Layers.Admits A.dk A.native.K.subtype r)
       M c.injective c.onto D.implements (A.native.axes fA))
     (Fock.Schrodinger.WeylAlong.target_axes (P := S.space) (σ := S.native.defining.data.rep)
       M c.injective c.onto D.implements (S.native.axes fS))
+  have hd := InductionStep.multiplicity_of_fock (dk := A.dk) (dl := S.dk) Ω U c ha ρ hρ g
+    (fun k ↦ congrFun he k) R hm τ hτ hφ hu.strong hu.average continuous_subtypeVal
   obtain ⟨_,_,_,_,hg,p,hp,_⟩ := U.lemma_8_4 d ha (PolynomialActions.chart c)
     c.source_map c.target_map ρ hρ g (fun k ↦ congrFun he k) R
   obtain ⟨L,l,q,hq,_⟩ := hφ.graded (dl := S.dk) α β c.source_map c.target_map
-    continuous_subtypeVal (Fock.dense_alg g hu.strong hu.average) hm hg
+    continuous_subtypeVal (Fock.dense_alg g hu.strong hu.average) hd hg
   exact .mk L l (by rw [A.rank]; exact hk)
     (graded (q.comp p) c.target_map (hq.comp hp))
 
