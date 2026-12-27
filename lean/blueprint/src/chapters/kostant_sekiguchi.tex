@@ -1,0 +1,218 @@
+\chapter{Kostant--Sekiguchi for the classical spaces}
+\label{chap:ks}
+
+We verify (9.5) in the JAMS edition of Construction, including
+existence and compact conjugacy of the compatible homomorphism.
+Write $G$ for the full real isometry group, $K$ for its subgroup
+commuting with $L$, and $K_{\mathbb C}$ for the complex isometries
+commuting with $L$. The two labels of
+Theorem~\ref{thm:gc_labels} will be compared on the very same
+homomorphism. All vector spaces in the argument are finite dimensional.
+
+\section{The two matrices on page 60}
+
+\begin{definition}[Compatibility]
+  \label{def:ks_normal}
+  \lean{BMSZ.Cayley.Sl, BMSZ.Cayley.Sl.mat, BMSZ.Cayley.Sl.H, BMSZ.Cayley.Sl.E, BMSZ.Cayley.Sl.F, BMSZ.Cayley.Sl.X, BMSZ.Cayley.Sl.e, BMSZ.Cayley.Sl.expansion, BMSZ.Cayley.Sl.bracket, BMSZ.Cayley.Sl.bar, BMSZ.Cayley.Sl.theta, BMSZ.Cayley.Compatible, BMSZ.Cayley.Normal, BMSZ.Cayley.Normal.X, BMSZ.Cayley.Normal.hom, BMSZ.Cayley.Normal.map_X, BMSZ.Cayley.Normal.map_e, BMSZ.Cayley.Compatible.triple, BMSZ.Cayley.Compatible.recover, BMSZ.Cayley.normalEquiv}
+  \leanok
+  For $\mathfrak{sl}_2(\mathbb C)$ use the standard generators
+  $H,E,F$ and the two elements
+  \[
+      X=H+i(E+F)=\begin{pmatrix}1&i\\i&-1\end{pmatrix},
+       \qquad e=iE=\begin{pmatrix}0&i\\0&0\end{pmatrix}.
+  \]
+  A compatible Lie homomorphism $\rho$ has image skew for $B$
+  and satisfies
+  \[
+    J\rho(a)=\rho(\overline a)J,\qquad
+    L\rho(a)=\rho(-a^{\mathsf t})L .
+  \]
+  Equivalently, take a real triple, denoted by the same letters
+  $H,E,F$, satisfying the bracket relations, $LH=-HL$ and
+  $LE=-FL$. These conditions also give $LF=-EL$.
+\end{definition}
+
+\begin{lemma}[Cayley change of basis]
+  \label{lem:ks_change}
+  \lean{BMSZ.Cayley.weight_pow, BMSZ.Cayley.weight_nilpotent, BMSZ.Cayley.bracket, BMSZ.Cayley.right_nil, BMSZ.Cayley.left_right, BMSZ.Cayley.nilpotent_bracket, BMSZ.Cayley.conjugation, BMSZ.Cayley.exponential, BMSZ.Cayley.exp_inverse, BMSZ.Cayley.change, BMSZ.Cayley.odd, BMSZ.Cayley.imaginary, BMSZ.Cayley.ad_step, BMSZ.Cayley.ad_step_two, BMSZ.Cayley.ad_stop, BMSZ.Cayley.ad_exp, BMSZ.Cayley.intertwine, BMSZ.Cayley.change_conj, BMSZ.Cayley.Normal.minus, BMSZ.Cayley.Normal.adjoint, BMSZ.Cayley.Normal.raising, BMSZ.Cayley.Normal.lowering, BMSZ.Cayley.Normal.similar, BMSZ.Cayley.Normal.nilpotent}
+  \leanok
+  \uses{def:ks_normal}
+  The elements $E,F$ are nilpotent. Moreover $X$ lies in the
+  minus space and
+  \[
+         \exp(iF)\,(iE)\,\exp(-iF)=X .
+  \]
+  In particular the two nilpotents have the same complex shape.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If no power of $E$ vanished, the eigenvalues $2n$ of
+  $\mathrm{ad}\,H$ on $E^n$ would form an infinite set.
+  Apply the same argument to $F$. The exponentials are finite
+  sums. Left and right multiplication by $iF$ commute, so
+  conjugation is the exponential of their difference.
+  The successive brackets with $iF$ starting at $iE$ are
+  $H,2iF,0$. The identities with $L$ show that $LX=-XL$.
+\end{proof}
+
+\section{Simultaneous realization}
+
+\begin{lemma}[One string in divided powers]
+  \label{lem:ks_string}
+  \lean{BMSZ.Cayley.Block.ratio, BMSZ.Cayley.Block.positive, BMSZ.Cayley.Block.reciprocal, BMSZ.Cayley.Block.next, BMSZ.Cayley.Block.coef, BMSZ.Cayley.Block.coef_prod, BMSZ.Cayley.Block.coef_succ, BMSZ.Cayley.Block.L, BMSZ.Cayley.Block.paired, BMSZ.Cayley.Block.pos, BMSZ.Cayley.Block.metric, BMSZ.Cayley.Block.antineutral, BMSZ.Cayley.Block.exchange, BMSZ.Cayley.Block.exchange', BMSZ.Cayley.Block.standard}
+  \leanok
+  \uses{def:ks_normal,lem:string_space}
+  On a string of length $n+1$ take $H$ of weights $n-2j$,
+  $E$ the unit shift toward slot zero, and $F$ the opposite
+  shift with coefficient $(j+1)(n-j)$ from slot $j$.
+  Retain the real string pairing and the slotwise $J_M$. With
+  $w_j=(-1)^{\lfloor n/2\rfloor+j}$ put
+  \[
+       r_j=\frac{j!}{(n-j)!},\qquad
+       (Lx)_j=w_j r_j L_M x_{n-j}.
+  \]
+  This gives a compatible triple on a classical space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identities $r_jr_{n-j}=1$ and $w_jw_{n-j}=(-1)^n$
+  give the square of $L$ and preservation of the pairing.
+  The Hermitian form is a sum of positive multiples of the
+  forms on the slots. The quotient $r_{j+1}/r_j=(j+1)(n-j)$
+  and the alternating signs give $LE=-FL$.
+\end{proof}
+
+\begin{proposition}[Realization of a prescribed pair of orbits]
+  \label{prop:ks_realize}
+  \lean{BMSZ.Cayley.Block.lowerI, BMSZ.Cayley.Block.alpha, BMSZ.Cayley.Block.diagonal, BMSZ.Cayley.Block.crest, BMSZ.Cayley.Block.coords, BMSZ.Cayley.Block.phase_relation, BMSZ.Cayley.Block.phase_crest, BMSZ.Cayley.Block.power, BMSZ.Cayley.Block.killed, BMSZ.Cayley.Block.belongs, BMSZ.Cayley.Block.injective, BMSZ.Cayley.Blocks.total, BMSZ.Cayley.Blocks.triple, BMSZ.Cayley.Blocks.read, BMSZ.Cayley.Blocks.level, BMSZ.Cayley.Blocks.independent, BMSZ.Cayley.Blocks.peak, BMSZ.Cayley.Blocks.rows, BMSZ.Cayley.Blocks.signature, BMSZ.Cayley.Normal.transport, BMSZ.Cayley.Normal.transport_reads, BMSZ.Cayley.realize, BMSZ.Cayley.exists_hom, BMSZ.Cayley.simultaneous}
+  \leanok
+  \uses{lem:ks_change,lem:ks_string,prop:gc_realize,thm:gc_labels,thm:cartan_classification}
+  Every admissible diagram for the given space is the list of
+  primitive signatures of $E$ and of graded row multiplicities
+  of $X$ for a single compatible triple on that space.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The image under $\exp(iF)$ of $x$ in slot zero has coordinates
+  $c_j x$ with $c_j=i^j n!/(n-j)!$. Put $\phi(1)=1$ and
+  $\phi(-1)=i$. Then
+  \[
+        w_jr_j c_{n-j}=\phi((-1)^n)c_j .
+  \]
+  Thus the end of the $X$ string carries the same normalized
+  grade as in Lemma~\ref{lem:gc_eigen}. The direct sum and
+  dimension argument of Proposition~\ref{prop:gc_realize}
+  gives every multiplicity. The primitive forms for $E$ give
+  the original multiplicity spaces. Equality of signatures
+  permits transport preserving $B,J,L$ to the given space.
+\end{proof}
+
+\section{Compact uniqueness}
+
+\begin{lemma}[Projection to the invariant part]
+  \label{lem:ks_projection}
+  \lean{BMSZ.Cayley.Action, BMSZ.Cayley.Action.flip, BMSZ.Cayley.Action.move, BMSZ.Cayley.Action.nil, BMSZ.Cayley.Action.lower_weight, BMSZ.Cayley.Action.descend, BMSZ.Cayley.Action.extend, BMSZ.Cayley.Action.invariant, BMSZ.Cayley.Action.trivial, BMSZ.Cayley.Action.weight, BMSZ.Cayley.Action.in_range, BMSZ.Cayley.Action.disjoint, BMSZ.Cayley.Action.decompose, BMSZ.Cayley.Action.project, BMSZ.Cayley.Action.unique}
+  \leanok
+  \uses{lem:ks_change}
+  In any finite-dimensional $\mathfrak{sl}_2$ action, every
+  $v\in\ker E$ differs from a unique invariant vector by an
+  element of $\mathrm{im}\,E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bracket relations give
+  \[
+      E^{k+1}Fx=FE^{k+1}x+(k+1)(H-k)E^kx .
+  \]
+  Suppose $Ev=Hv=0$. Using the identity with $E,F$ exchanged
+  and $H$ negated, descend from $F^m v=0$ to $Fv=0$.
+  If $v=E^k x$ for $k>0$, the displayed identity gives
+  $E^{k+1}Fx=-k(k+1)v$. Repetition and nilpotence imply $v=0$.
+  On $\ker E$ the image of $H$ lies in $\mathrm{im}\,E$.
+  It is therefore disjoint from the kernel of the restriction of
+  $H$ and complements it by rank and nullity. This proves both
+  assertions.
+\end{proof}
+
+\begin{lemma}[Preservation of a bilinear isometry]
+  \label{lem:ks_isometry}
+  \lean{BMSZ.Cayley.delta, BMSZ.Cayley.delta_comp, BMSZ.Cayley.delta_bracket, BMSZ.Cayley.compose_left, BMSZ.Cayley.compose_right, BMSZ.Cayley.Action.hom, BMSZ.Cayley.Frame, BMSZ.Cayley.Frame.Links, BMSZ.Cayley.Frame.Links.comp, BMSZ.Cayley.Frame.project, BMSZ.Cayley.Frame.Links.unique, BMSZ.Cayley.Frame.adjoint_delta, BMSZ.Cayley.Frame.Links.adjoint, BMSZ.Cayley.Frame.Links.isometry}
+  \leanok
+  \uses{lem:ks_projection}
+  For two triples skew for $B$, let $u$ be a $B$-isometry
+  intertwining their raising operators. There is a unique
+  intertwiner $v$ of the triples with
+  $u-v\in\mathrm{im}\,\Delta_E$, where
+  $\Delta_a(w)=a_2w-wa_1$. The map $v$ is a $B$-isometry.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the action $\Delta$ on the space of linear maps in
+  Lemma~\ref{lem:ks_projection}. Bilinear adjunction exchanges the
+  two triples in the formula for $\Delta$. Composition on either
+  side by a map intertwining $E$ carries the image of $\Delta_E$
+  into the corresponding image. Consequently $v^*v-1$ lies in
+  that image, since $u^*u=1$. Both $v^*v$ and $1$ are invariant.
+  The uniqueness assertion gives equality.
+\end{proof}
+
+\begin{proposition}[One compact conjugacy class]
+  \label{prop:ks_compact}
+  \lean{BMSZ.Cayley.Sl.Z, BMSZ.Cayley.Sl.Y, BMSZ.Cayley.Sl.coordinates, BMSZ.Cayley.Normal.basic, BMSZ.Cayley.Normal.rotated, BMSZ.Cayley.Normal.Matches, BMSZ.Cayley.Normal.matches_iff, BMSZ.Cayley.Normal.rotated_iff, BMSZ.Cayley.Reflection.j, BMSZ.Cayley.Reflection.l, BMSZ.Cayley.Reflection.commute, BMSZ.Cayley.Normal.Matches.j_map, BMSZ.Cayley.Normal.Matches.l_map, BMSZ.Cayley.Normal.j_range, BMSZ.Cayley.Normal.l_range, BMSZ.Cayley.Normal.match_real, BMSZ.Cayley.Normal.match_graded, BMSZ.Cayley.Normal.positive_add, BMSZ.Cayley.Normal.average, BMSZ.Cayley.Polar.eigenbasis, BMSZ.Cayley.Polar.root, BMSZ.Cayley.Polar.form, BMSZ.Cayley.Polar.j, BMSZ.Cayley.Polar.l, BMSZ.Cayley.Polar.existence, BMSZ.Cayley.Polar.adjust, BMSZ.Cayley.Normal.Equivalent, BMSZ.Cayley.Normal.compact, BMSZ.Cayley.Normal.equivalent_real, BMSZ.Cayley.Normal.equivalent_graded, BMSZ.Cayley.Normal.orbit_iff, BMSZ.Cayley.unique_hom}
+  \leanok
+  \uses{def:ks_normal,lem:ks_isometry}
+  For two compatible triples, the following are equivalent.
+  Their real raising operators are $G$-conjugate, their images
+  of $X$ are $K_{\mathbb C}$-conjugate, or the homomorphisms
+  are $K$-conjugate.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the real case apply Lemma~\ref{lem:ks_isometry} in the
+  original basis. In the graded case take
+  \[
+      Z=-i(E-F),\qquad X=H+i(E+F),\qquad
+      Y=(H-i(E+F))/4
+  \]
+  as neutral, raising and lowering operators. They form another
+  basis with the same bracket relations. Conjugating a map by
+  $J$ in the first case, or by $L$ in the second, preserves
+  intertwiners and the relevant image of $\Delta$. Uniqueness
+  makes the projected isometry commute with that operator.
+
+  Add the conjugate under the other operator. The two involutions
+  on linear maps commute. The sum is still an intertwiner, now
+  commuting with both $J$ and $L$. Its two summands $a,b$ in
+  the appropriate order satisfy $h(ax,bx)=h(x,x)$ for the
+  positive Hermitian form $h(x,y)=B(Lx,Jy)$. This proves
+  injectivity. Write $f=a+b$. The ratio of $B(f\,\cdot,f\,\cdot)$
+  to $B$ is positive self-adjoint for $h$. It commutes with the
+  triple, $J$ and $L$. Interpolate the positive square root on
+  its finite spectrum. The values are real, so the resulting
+  endomorphism also commutes with the antilinear $J$. Dividing
+  $f$ on the right by this square root gives the compact isometry.
+  A compact conjugacy plainly gives both original conjugacies.
+\end{proof}
+
+\begin{theorem}[Construction, (9.5) and (9.8)]
+  \label{thm:ks_bijection}
+  \lean{BMSZ.Cayley.Normal.reads, BMSZ.Cayley.Normal.multiplicities, BMSZ.Cayley.Normal.locus, BMSZ.Cayley.Normal.fixed_shape, BMSZ.Cayley.KS.orbit, BMSZ.Cayley.KS.equal, BMSZ.Cayley.KS.imaginaryOrbits, BMSZ.Cayley.KS.imaginary_iff, BMSZ.Cayley.KS.graded, BMSZ.Cayley.KS.real, BMSZ.Cayley.KS.same, BMSZ.Cayley.KS.graded_onto, BMSZ.Cayley.KS.real_onto, BMSZ.Cayley.KS.correspondence, BMSZ.Cayley.KS.on_triple, BMSZ.Cayley.KS.on_hom, BMSZ.Cayley.KS.graph, BMSZ.Cayley.KS.includeGraded, BMSZ.Cayley.KS.includeReal, BMSZ.Cayley.KS.includeReal_injective, BMSZ.Cayley.KS.includeReal_matrix, BMSZ.Cayley.KS.fixed_agrees, BMSZ.Cayley.KS.fixed_iff}
+  \leanok
+  \uses{prop:ks_realize,prop:ks_compact,thm:gc_labels}
+  The relation between a nilpotent $K_{\mathbb C}$-orbit in
+  $\mathfrak p$ and a $G$-orbit in $i\mathfrak g_{\mathbb R}$
+  defined by a compatible $\rho$ with $\rho(X)$ and $\rho(e)$
+  in the respective orbits is the graph of a bijection.
+  At fixed complex shape its inverse is precisely the matching
+  by row functions of Theorem~\ref{thm:gc_labels}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:ks_realize} supplies a common triple for
+  each label. Proposition~\ref{prop:ks_compact} identifies the
+  fibres of both projections. Applying the real classification
+  to any given triple and conjugating the simultaneous model
+  gives equality of each graded multiplicity with the corresponding
+  primitive signature. Multiplication by $i$ preserves and reflects
+  real conjugacy.
+\end{proof}
