@@ -1136,3 +1136,9 @@ import CombUnipotent.Theory.ParabolicCycles
 import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Theory.ParabolicScoped
 import CombUnipotent.Theory.ParabolicActions
+import CombUnipotent.Cayley.Scalar
+import CombUnipotent.Cayley.Monomial
+import CombUnipotent.Cayley.Invariant
+import CombUnipotent.Cayley.Irreducible
+import CombUnipotent.Cayley.Intertwiners
+import CombUnipotent.Cayley.Evaluation
