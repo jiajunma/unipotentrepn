@@ -1,0 +1,83 @@
+import CombUnipotent.Unitary.LiftData
+
+/-! # Precise one-step classical inputs for the proof of the unitary recursion -/
+
+noncomputable section
+
+namespace BMSZ.Theory.UnitaryLift
+open BMSZ.Orbit BMSZ.TypeA BMSZ.TypeA.Induction BMSZ.UnitaryFock
+open Module LinearMap
+
+namespace Data
+variable (D : Data)
+
+/-- At the zero-dimensional group these facts concern the trivial line
+or the genuine line. The top cycle consists of the zero orbit. -/
+structure Origin : Prop where
+  member : ∀ b, D.M.seed b ∈ D.cw (b,(0,0))
+  parameter : ∀ b, D.Bound (b,(0,0)) [] (D.M.seed b)
+  rank : ∀ b, AtMost (D.cycle (b,(0,0)) [] (D.M.seed b)) []
+  trivialTest : ∀ b, D.ModelAt (b,(0,0)) (D.M.seed b) 0 true
+
+/-- The standard length, primitive ideal and associated cycle results.
+The good-parity unitarity assertion is the independent theorem cited
+on p. 90 of Construction. No conclusion about a lift occurs here. -/
+structure Classical : Prop where
+  series : ∀ g x, x ∈ D.cw g → Series (D.M.rep g) (D.cw g) x
+  top : ∀ t : PUP, TopTheory (D.M.rep t.group) (D.cw t.group)
+    (D.Bound t.group t.shape.colLens) (D.cycle t.group t.shape.colLens)
+  primitive : ∀ (t : PUP) x, D.Simple t.group x → D.Bound t.group t.shape.colLens x →
+    D.annihilated t.group t.shape.colLens x
+  goodUnitary : ∀ (t : PUP) (x : D.Packet t.group t.shape.colLens),
+    Unitarizable (D.M.rep t.group x.val)
+
+/-- Contragredients, conjugate Heisenberg models and the transpose
+action on ranks of associated characters. -/
+structure Duality : Prop where
+  admissible : ∀ g x, D.Simple g x → D.Simple g (D.M.dual g x)
+  conjugate : ∀ g x, D.Simple g x → Unitarizable (D.M.rep g x) →
+    Nonempty (Conjugates (D.M.rep g x) (D.M.rep g (D.M.dual g x)))
+  signs : ∀ (t : PUP) (N : D.A.Mat t),
+    Nonempty (Conjugates ((D.test t.group N.op).osc true) ((D.test t.group N.op).osc false))
+  transpose : ∀ (t : PUP) x, D.Simple t.group x → D.bounded t.group t.shape.colLens x →
+    D.bounded t.group t.shape.colLens (D.M.dual t.group x) ∧
+      ∀ F, D.cycle t.group t.shape.colLens (D.M.dual t.group x) (oppose F) =
+        D.cycle t.group t.shape.colLens x F
+
+/-- Howe finiteness, transfer of infinitesimal characters, the upper
+bound on associated characters, and Gómez–Zhu for a full rank Hom map.
+The first three statements use the representation actually tensored in
+the coinvariants. The last uses the isotypic quotient convention. -/
+structure Theta : Prop where
+  finite : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
+    D.M.Full t.group t.descend.group y →
+    D.M.lift t.group t.descend.group y ∈ D.cw t.group
+  character : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ x, D.Simple t.descend.group x →
+    D.M.Full t.group t.descend.group (D.M.dual t.descend.group x) →
+    ∀ μ, D.central t.descend.group μ x → μ.map Neg.neg = μ →
+    D.central t.group (row (t.shape.card - t.descend.shape.card) + μ)
+      (D.M.step t.group t.descend.group x)
+  upper : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
+    D.M.Full t.group t.descend.group y → D.bounded t.descend.group t.descend.shape.colLens y →
+    let x := D.M.lift t.group t.descend.group y
+    D.bounded t.group t.shape.colLens x ∧
+      Upper t (D.cycle t.group t.shape.colLens x)
+        (D.cycle t.descend.group t.descend.shape.colLens y)
+  whittaker : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ x, D.Simple t.descend.group x →
+    D.M.Full t.group t.descend.group (D.M.dual t.descend.group x) →
+    ∀ (T : D.A.Mat t) (N : D.A.Mat t.descend),
+    HomModel.Maximal (D.A.space t) (D.A.space t.descend) T.op N.op →
+    Nonempty (((D.test t.descend.group N.op).space
+      (D.M.rep t.descend.group (D.M.dual t.descend.group x)) false) ≃ₗ[ℂ]
+      ((D.test t.group T.op).space (D.M.rep t.group (D.M.step t.group t.descend.group x)) true))
+
+structure Inputs : Prop where
+  completions : D.M.Completions
+  origin : D.Origin
+  classical : D.Classical
+  duality : D.Duality
+  theta : D.Theta
+
+end Data
+
+end BMSZ.Theory.UnitaryLift
