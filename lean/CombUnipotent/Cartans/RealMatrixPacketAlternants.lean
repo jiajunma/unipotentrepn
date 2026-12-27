@@ -22,7 +22,7 @@ structure Numerator (M : T.Chambers) (U : Type) [AddCommGroup U] [Module ℂ U] 
   normal (i : T.C) : N i → Langlands.N (M i).t (M i).s (M i).r (M i).A
   move (i : T.C) : T.stab i → Equiv.Perm (N i)
   square (i : T.C) (k : T.stab i) (z : N i) :
-    normal i (move i k z) = normal i z * (M i).lift k
+    normal i (move i k z) = normal i z * (M i).lift k⁻¹
   numerator (i : T.C) : N i → T.ambient → U
   change (i : T.C) (k : T.stab i) (z : N i) (w : T.ambient) :
     numerator i z (w*k.val) = numerator i (move i k z) w
@@ -43,7 +43,13 @@ theorem weight_sq (i : T.C) (z : A.N i) : A.weight i z * A.weight i z = 1 :=
 
 theorem move_weight (i : T.C) (k : T.stab i) (z : A.N i) :
     A.weight i (A.move i k z) = A.weight i z * T.sign i k := by
-  rw [weight,A.square,map_mul,(M i).value]
+  have hs : T.sign i k * T.sign i k = 1 := by
+    rw [← (M i).value]
+    exact CartanD.sign_sq _ _
+  have hi : T.sign i k⁻¹ = T.sign i k := by
+    apply mul_right_cancel₀ (IsUnit.ne_zero ((Group.isUnit k).map (T.sign i)))
+    rw [← map_mul, inv_mul_cancel, map_one, hs]
+  rw [weight,A.square,map_mul,(M i).value,hi]
   rfl
 
 def alternating (i : T.C) (w : T.ambient) := ∑ z, A.weight i z • A.numerator i z w
