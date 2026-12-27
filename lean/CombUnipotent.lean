@@ -651,3 +651,8 @@ import CombUnipotent.Unitary.TowerDefect
 import CombUnipotent.Unitary.StringForm
 import CombUnipotent.Unitary.StringIndex
 import CombUnipotent.Unitary.StringRealization
+import CombUnipotent.Unitary.MomentSource
+import CombUnipotent.Unitary.TensorLift
+import CombUnipotent.Unitary.IncidenceCriterion
+import CombUnipotent.Unitary.TowerPath
+import CombUnipotent.Unitary.Rectangles
