@@ -2033,3 +2033,5 @@ import CombUnipotent.Theory.ParabolicDouble
 import CombUnipotent.Theory.ParabolicHalf
 import CombUnipotent.Theory.ParabolicPaper
 import CombUnipotent.Theory.PieceOuter
+import CombUnipotent.Cartans.RealParameterSpConjugator
+import CombUnipotent.Theory.InductionSmallEvaluation
