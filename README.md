@@ -6,6 +6,7 @@
 [Download the blueprint](docs/blueprint.pdf) ·
 [Corrections to both papers](papers/BMSZ_correction.pdf) ·
 [Integral correction](papers/BMSZ_integral_correction.pdf) ·
+[Proofs and sharpness](papers/BMSZ_estimate_proofs.pdf) ·
 [Signs and combinatorial corrections](papers/BMSZ_combinatorial_corrections.md) ·
 [Proof scope](lean/blueprint/src/chapters/status.tex) ·
 [Combinatorial proof index](lean/docs/blueprints/INDEX.md) ·
