@@ -1561,3 +1561,14 @@ import CombUnipotent.Theory.TypeAPacketLinear
 import CombUnipotent.Theory.TypeAPacketMatch
 import CombUnipotent.Theory.TypeAPacketSegments
 import CombUnipotent.Theory.TypeAPacketUnitary
+import CombUnipotent.Cartans.RealMatrixBlocks
+import CombUnipotent.Cartans.RealMatrixDetActive
+import CombUnipotent.Cartans.RealMatrixDetLine
+import CombUnipotent.Cartans.RealMatrixDetReflection
+import CombUnipotent.Cartans.RealMatrixOrbits
+import CombUnipotent.Cartans.RealMatrixSpectrum
+import CombUnipotent.Theory.CentralInvariant
+import CombUnipotent.Theory.CentralPfaffian
+import CombUnipotent.Theory.CentralPoint
+import CombUnipotent.Theory.TypeAPacketPlace
+import CombUnipotent.Theory.TypeAPacketReindex
