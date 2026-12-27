@@ -1,3 +1,4 @@
+import CombUnipotent.CountingProof.IntegralWeyl
 import CombUnipotent.CountingProof.BlockSignsInduction
 
 /-! # The split Cartan parameter in Counting Proposition 9.3 on the real Weyl quotient -/
@@ -9,17 +10,19 @@ open Analysis (Kind)
 open DualPart Orbit Counting Counting.BlockSigns
 open scoped Classical
 
-/-- The split special orthogonal group in even dimension has type D.
-The three other ordinary real cases have all signed permutations. -/
+/-- Use the type of the bad factor in (6.19), as calculated in (6.20).
+In particular the bad factor for C is split special orthogonal. -/
 def splitWeyl (s : Kind) (n : ℕ) : Subgroup (SignedPerm (Fin n)) :=
-  if s = .D then SignedPerm.even _ else ⊤
+  Roots.weyl (Fin n) (Roots.badType (.classical s))
 
 theorem split_permutations (s : Kind) (n : ℕ) (e : Equiv.Perm (Fin n)) :
-    SignedPerm.permute e ∈ splitWeyl s n := by
-  unfold splitWeyl
-  split
-  · exact SignedPerm.mem_even.mpr (SignedPerm.parity_permute e)
-  · trivial
+    SignedPerm.permute e ∈ splitWeyl s n :=
+  Roots.perm_mem _ _
+
+theorem split_cases (n : ℕ) :
+    splitWeyl .B n = ⊤ ∧ splitWeyl .C n = SignedPerm.even _ ∧
+    splitWeyl .M n = ⊤ ∧ splitWeyl .D n = SignedPerm.even _ :=
+  ⟨rfl,rfl,rfl,rfl⟩
 
 /-- Vogan's map X restricted to the half-integral characters used
 in the induction. The group determines the allowed changes of signs. -/
