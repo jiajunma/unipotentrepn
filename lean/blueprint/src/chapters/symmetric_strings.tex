@@ -1,0 +1,217 @@
+\chapter{Binary forms and the normalization of the standard module}
+\label{chap:symmetric_strings}
+
+Construction, Section~9.1, pages 59--60, uses
+$\mathrm{St}_{n+1}=\operatorname{Sym}^n(\mathbb C^2)$ for $n\geq 0$.
+Here we identify the coordinates of Definition~\ref{def:hom_std}
+with homogeneous polynomials and check (9.1) in this model.
+The two variables $X,Y$ stand for the two basis vectors of $\mathbb C^2$.
+
+\section{From coordinates to polynomials}
+
+\begin{definition}[Binary forms]
+  \label{def:binary_space}
+  \lean{BMSZ.Cayley.St.Binary.Pol, BMSZ.Cayley.St.Binary.Forms, BMSZ.Cayley.St.Binary.powers, BMSZ.Cayley.St.Binary.first, BMSZ.Cayley.St.Binary.last, BMSZ.Cayley.St.Binary.degree, BMSZ.Cayley.St.Binary.injective, BMSZ.Cayley.St.Binary.exhaustive, BMSZ.Cayley.St.Binary.term, BMSZ.Cayley.St.Binary.term_eq, BMSZ.Cayley.St.Binary.read}
+  \leanok
+  Write $P_n=\mathbb C[X,Y]_n$ and $m_j=X^{n-j}Y^j$
+  for $0\leq j\leq n$. For $p\in P_n$, let $p_j$ be its coefficient
+  at the exponent $(n-j,j)$. Define $R_n(p)=(j!\,p_j)_{0\leq j\leq n}$.
+\end{definition}
+
+\begin{lemma}[Divided monomials]
+  \label{lem:binary_identify}
+  \lean{BMSZ.Cayley.St.Binary.read_term, BMSZ.Cayley.St.Binary.read_injective, BMSZ.Cayley.St.Binary.divided, BMSZ.Cayley.St.Binary.read_surjective, BMSZ.Cayley.St.Binary.identify, BMSZ.Cayley.St.Binary.identify_term, BMSZ.Cayley.St.Binary.identify_bin, BMSZ.Cayley.St.Binary.identify_coeff, BMSZ.Cayley.St.Binary.on_terms, BMSZ.Cayley.St.Binary.dimension}
+  \leanok
+  \uses{def:binary_space,def:hom_std}
+  The inverse of $R_n$ is the linear isomorphism
+  $\iota_n:S_n\to P_n$ defined by $\iota_n(b_j)=m_j/j!$.
+  In particular, $\dim P_n=n+1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every exponent of total degree $n$ is uniquely $(n-j,j)$.
+  Coefficients at all other exponents vanish by homogeneity.
+  Thus $R_n$ is injective. Each $b_j$ is the image of $m_j/j!$.
+  This gives surjectivity and the asserted inverse.
+\end{proof}
+
+\begin{proposition}[Action by substitution]
+  \label{prop:binary_action}
+  \lean{BMSZ.Cayley.St.Binary.Mat, BMSZ.Cayley.St.Binary.SLTwo, BMSZ.Cayley.St.Binary.column, BMSZ.Cayley.St.Binary.column_degree, BMSZ.Cayley.St.Binary.substitution, BMSZ.Cayley.St.Binary.substitution_X, BMSZ.Cayley.St.Binary.substitution_one, BMSZ.Cayley.St.Binary.substitution_mul, BMSZ.Cayley.St.Binary.substitution_degree, BMSZ.Cayley.St.Binary.action, BMSZ.Cayley.St.Binary.sym, BMSZ.Cayley.St.Binary.action_apply, BMSZ.Cayley.St.Binary.action_term, BMSZ.Cayley.St.Binary.sym_term, BMSZ.Cayley.St.Binary.turn, BMSZ.Cayley.St.Binary.turn_X, BMSZ.Cayley.St.Binary.turn_Y, BMSZ.Cayley.St.Binary.turn_term, BMSZ.Cayley.St.Binary.cartan}
+  \leanok
+  \uses{lem:binary_identify}
+  A matrix $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+  acts by
+  \[
+    \sigma_n(A)p=p(aX+cY,bX+dY).
+  \]
+  This defines the symmetric power representation on restriction to
+  $\mathrm{SL}_2(\mathbb C)$. With
+  $w=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+  the operator on page 59 satisfies
+  \[
+    \iota_n L_n=(-1)^{\lfloor n/2\rfloor}\sigma_n(w)\iota_n.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Substitution of linear forms preserves degree. On the two generators
+  composition of substitutions multiplies their matrices in the displayed
+  order. The columns of $w$ send $X$ to $-Y$ and $Y$ to $X$.
+  Thus $\sigma_n(w)m_j=(-1)^{n-j}m_{n-j}$.
+  Multiplication by the prescribed sign gives the action of $L_n$
+  on each monomial in Definition~\ref{def:hom_std}.
+\end{proof}
+
+\begin{lemma}[Real structure]
+  \label{lem:binary_real}
+  \lean{BMSZ.Cayley.St.Binary.RealForms, BMSZ.Cayley.St.Binary.extendReal, BMSZ.Cayley.St.Binary.conjugate, BMSZ.Cayley.St.Binary.conjugate_coeff, BMSZ.Cayley.St.Binary.fixed_iff, BMSZ.Cayley.St.Binary.real_structure, BMSZ.Cayley.St.Binary.real_form, BMSZ.Cayley.St.Binary.conjugate_action, BMSZ.Cayley.St.Binary.real_action}
+  \leanok
+  \uses{prop:binary_action}
+  Under $\iota_n$ the operator $J_n$ becomes conjugation of coefficients.
+  Its fixed vectors form precisely the image of $\mathbb R[X,Y]_n$.
+  Conjugation satisfies
+  $\overline{\sigma_n(A)p}=\sigma_n(\overline A)\overline p$,
+  so real matrices preserve this real form.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation commutes with multiplication by $j!$ in $R_n$.
+  The coefficients of a fixed polynomial are real, and extension of
+  scalars preserves and reflects homogeneity. The substitution identity
+  follows on constants and the two variables and extends by addition
+  and multiplication.
+\end{proof}
+
+\section{The differential}
+
+\begin{lemma}[Tangent directions]
+  \label{lem:binary_curves}
+  \lean{BMSZ.Cayley.St.Binary.Tangent, BMSZ.Cayley.St.Binary.Tangent.mul, BMSZ.Cayley.St.Binary.Tangent.trace, BMSZ.Cayley.St.Binary.tangent_line, BMSZ.Cayley.St.Binary.sl_line, BMSZ.Cayley.St.Binary.sl_curve, BMSZ.Cayley.St.Binary.sl_tangent_iff}
+  \leanok
+  \uses{prop:binary_action}
+  The derivatives at zero of complex differentiable matrix curves through
+  the identity in $\mathrm{SL}_2(\mathbb C)$ are precisely the traceless
+  matrices. Differentiability at zero suffices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the determinant to obtain the trace condition. Conversely,
+  write
+  \[
+    \begin{pmatrix}a&b\\ c&-a\end{pmatrix}
+    =
+    \begin{pmatrix}a&a\\-a&-a\end{pmatrix}
+    +\begin{pmatrix}0&b-a\\0&0\end{pmatrix}
+    +\begin{pmatrix}0&0\\c+a&0\end{pmatrix}.
+  \]
+  For each summand $N$ the matrix $1+tN$ has determinant one.
+  The derivative at zero of the product of these three curves is the sum.
+\end{proof}
+
+\begin{proposition}[Differentiating the symmetric power]
+  \label{prop:binary_differential}
+  \lean{BMSZ.Cayley.St.Binary.H_term, BMSZ.Cayley.St.Binary.E_term, BMSZ.Cayley.St.Binary.F_last, BMSZ.Cayley.St.Binary.F_term, BMSZ.Cayley.St.Binary.vectorField, BMSZ.Cayley.St.Binary.vectorField_apply, BMSZ.Cayley.St.Binary.vectorField_X, BMSZ.Cayley.St.Binary.vectorField_mul, BMSZ.Cayley.St.Binary.infinitesimal_term, BMSZ.Cayley.St.Binary.infinitesimal, BMSZ.Cayley.St.Binary.CoeffDeriv, BMSZ.Cayley.St.Binary.CoeffDeriv.add, BMSZ.Cayley.St.Binary.CoeffDeriv.mul, BMSZ.Cayley.St.Binary.Tangent.column, BMSZ.Cayley.St.Binary.Tangent.polynomial, BMSZ.Cayley.St.Binary.differential, BMSZ.Cayley.St.Binary.sym_deriv, BMSZ.Cayley.St.Binary.lie, BMSZ.Cayley.St.Binary.lie_apply, BMSZ.Cayley.St.Binary.lie_polynomial, BMSZ.Cayley.St.Binary.lie_identify}
+  \leanok
+  \uses{lem:binary_curves,lem:binary_identify}
+  For $\gamma(0)=1$ and
+  $\gamma'(0)=A=\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)$,
+  the derivative of $\sigma_n(\gamma(t))p$ at zero is
+  \[
+     D_Ap=(aX+cY)\partial_Xp+(bX-aY)\partial_Yp.
+  \]
+  The resulting Lie algebra representation is intertwined by $\iota_n$
+  with the triple acting on $S_n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The derivative formula holds for constants and both variables. For a
+  product, each coefficient is a finite sum over pairs of exponents
+  having the given sum. The ordinary product rule in each summand proves
+  the Leibniz rule coefficient by coefficient. Applying $R_n$ now gives
+  the derivative in the finite dimensional space $S_n$.
+  On $m_j$ the operators $X\partial_X-Y\partial_Y$, $X\partial_Y$,
+  $Y\partial_X$ have coefficients $n-2j$, $j$, $n-j$ in slots $j$,
+  $j-1$, $j+1$, respectively, with zero at each missing slot.
+  These are precisely $H,E,F$ in Definition~\ref{def:hom_std}.
+\end{proof}
+
+\begin{corollary}[Irreducibility]
+  \label{cor:binary_irreducible}
+  \lean{BMSZ.Cayley.St.Binary.lie_irreducible, BMSZ.Cayley.St.Binary.stable_deriv, BMSZ.Cayley.St.Binary.sym_implies_lie, BMSZ.Cayley.St.Binary.sym_irreducible}
+  \leanok
+  \uses{prop:binary_differential,lem:hom_highest}
+  The space $P_n$ is irreducible under both $\mathfrak{sl}_2(\mathbb C)$
+  and $\mathrm{SL}_2(\mathbb C)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:hom_highest} to the inverse image under $\iota_n$.
+  A group invariant subspace is also Lie algebra invariant. Indeed the
+  difference quotients along the curves of Lemma~\ref{lem:binary_curves}
+  lie in the subspace, which is closed in finite dimension.
+\end{proof}
+
+\section{The sentence after (9.1)}
+
+\begin{proposition}[The normalized bilinear form]
+  \label{prop:binary_metric}
+  \lean{BMSZ.Cayley.St.Binary.metric, BMSZ.Cayley.St.Binary.isometry, BMSZ.Cayley.St.Binary.metric_J, BMSZ.Cayley.St.Binary.metric_L, BMSZ.Cayley.St.Binary.metric_L_sq, BMSZ.Cayley.St.Binary.metric_signature, BMSZ.Cayley.St.Binary.metric_B, BMSZ.Cayley.St.Binary.metric_h_term, BMSZ.Cayley.St.Binary.IsInvariant, BMSZ.Cayley.St.Binary.metric_invariant, BMSZ.Cayley.St.Binary.IsInvariant.pullback, BMSZ.Cayley.St.Binary.IsInvariant.scalar, BMSZ.Cayley.St.Binary.metric_h}
+  \leanok
+  \uses{prop:binary_differential,lem:binary_real,lem:hom_positive}
+  For $w_j=(-1)^{\lfloor n/2\rfloor+j}$ the normalized invariant form is
+  \[
+    B_n(p,q)=\sum_{j=0}^n w_j j!(n-j)!\,p_j q_{n-j}.
+  \]
+  The map $\iota_n$ is an isometry preserving $J_n,L_n$. In particular
+  $L_n^2=(-1)^n$ and the classical signature is unchanged.
+  Formula (9.1) becomes
+  \[
+    B_n(L_np,J_nq)=\sum_{j=0}^n j!(n-j)!\,p_j\overline{q_j}.
+  \]
+  All $\mathfrak{sl}_2$-invariant bilinear forms are complex multiples of $B_n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pull the coordinate pairing back by $R_n$. The two factors $j!$ and
+  $(n-j)!$ come from the two coordinates on the antidiagonal.
+  Substituting $L_nm_j=w_{n-j}m_{n-j}$ and conjugating the second
+  argument replaces the two signs by $w_{n-j}^2=1$. Invariance and
+  uniqueness up to scalar follow by transport through $\iota_n$
+  from Lemma~\ref{lem:hom_positive}.
+\end{proof}
+
+\begin{theorem}[Reality and positivity in (9.1)]
+  \label{thm:binary_hermitian}
+  \lean{BMSZ.Cayley.St.Binary.Pairing, BMSZ.Cayley.St.Binary.candidate, BMSZ.Cayley.St.Binary.Hermitian, BMSZ.Cayley.St.Binary.RealPairing, BMSZ.Cayley.St.Binary.Positive, BMSZ.Cayley.St.Binary.candidate_scalar, BMSZ.Cayley.St.Binary.candidate_first, BMSZ.Cayley.St.Binary.real_term, BMSZ.Cayley.St.Binary.first_ne_zero, BMSZ.Cayley.St.Binary.IsInvariant.scalar_of_first, BMSZ.Cayley.St.Binary.IsInvariant.hermitian_iff, BMSZ.Cayley.St.Binary.IsInvariant.hermitian_iff_first, BMSZ.Cayley.St.Binary.IsInvariant.hermitian_iff_real, BMSZ.Cayley.St.Binary.IsInvariant.hermitian_iff_real_values, BMSZ.Cayley.St.Binary.IsInvariant.positive_iff, BMSZ.Cayley.St.Binary.IsInvariant.positive_iff_first, BMSZ.Cayley.St.Binary.phase_counterexample}
+  \leanok
+  \uses{prop:binary_metric}
+  Let $B$ be $\mathfrak{sl}_2$-invariant and put $h_B(p,q)=B(L_np,J_nq)$.
+  The following conditions are equivalent.
+  \begin{enumerate}
+    \item $h_B$ is Hermitian.
+    \item $B$ is a real multiple of $B_n$.
+    \item $B(J_np,J_nq)=\overline{B(p,q)}$ for every $p,q$.
+    \item $B$ is real valued on $\mathbb R[X,Y]_n$.
+    \item $h_B(X^n,X^n)$ is real.
+  \end{enumerate}
+  Moreover $h_B$ is positive definite exactly when $h_B(X^n,X^n)$
+  is positive real, equivalently when $B$ is a positive real multiple of $B_n$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $B=cB_n$. Then $h_B(X^n,X^n)=c\,n!$, which determines
+  the scalar $c$. A real scalar gives the conjugation identity and
+  a Hermitian form. The conjugation identity implies reality on the
+  real subspace. Both $X^n$ and $L_nX^n$ belong to that subspace, so
+  reality there forces $c$ to be real. A Hermitian form also has a
+  real diagonal. The positive diagonal formula in
+  Proposition~\ref{prop:binary_metric} proves the positivity criterion.
+\end{proof}
+
+For the published text on page 60, delete the sentence immediately
+following (9.1) that deduces Hermitian symmetry from the first three
+conditions. Indeed $i B_n$ is nondegenerate and invariant and gives
+$h_{i B_n}(X^n,X^n)=i\,n!$. The fourth condition already requires
+a positive definite Hermitian form. No sign or normalization in
+Section~9.1 changes.

@@ -1,0 +1,250 @@
+\chapter{From the matrix coefficient integral to the good packet}
+\label{chap:good_packet}
+
+This chapter joins Theorems 5.1, 5.2 and 3.16 of the published
+\emph{Construction and unitarity}. Fix one of
+$B,C,D,\widetilde C,C^*,D^*$, a dual partition $\lambda$ of good
+parity and an ordered real signature $z$. The goal is to enumerate
+classes in the packet defined by an annihilator condition. There are
+two distinct computations of a cycle. The geometry of a representation
+gives one, and the painting gives the other. We keep these computations
+separate until Theorem~\ref{thm:good_ordinary_cycles}.
+
+\section{One representation in two models}
+
+\begin{definition}[Choice of models]
+  \label{def:good_charts}
+  \lean{BMSZ.Theory.background, BMSZ.Theory.Charts, BMSZ.Theory.Charts.action, BMSZ.Theory.Presentation, BMSZ.Theory.Charts.Presents, BMSZ.Theory.FinalTwist.Special, BMSZ.Theory.FinalTwist.Unitary, BMSZ.Theory.Charts.Belongs, BMSZ.Theory.Charts.Unip, BMSZ.Theory.Charts.Has, BMSZ.Theory.Charts.ac}
+  \leanok
+  At each $(\lambda,\star,z)$ used in the construction choose a
+  group, a coordinate isomorphism with the group in the Howe tower,
+  the infinitesimal action conventions, the primitive ideal
+  $I_{\check{\mathcal O}}$ and the associated-cycle theory.
+  Erasing the predicted cycle of any individual stage must leave
+  this one fixed model. A smooth realization $X$ presents a class $a$
+  if $a$ belongs to the chosen Casselman--Wallach category and there
+  is a continuous linear isomorphism $j:X\to V_a$ with continuous
+  inverse, intertwining via the chosen group coordinates.
+
+  Define $U_{\lambda,\star,z}$ to consist of classes admitting such a
+  realization which is nonzero, irreducible, genuine when required,
+  and has annihilator $I_{\check{\mathcal O}}$. On the fixed
+  representative $V_a$ read the associated cycle using the chosen
+  theory. A zero value outside its domain makes this a total function
+  $A(a)$. We only apply it with a proof that the cycle exists.
+\end{definition}
+
+\begin{lemma}[Transport across a presentation]
+  \label{lem:good_presentation}
+  \lean{BMSZ.Theory.Presentation.inverse, BMSZ.Theory.Presentation.simple, BMSZ.Theory.Presentation.hermitian, BMSZ.Theory.Presentation.unitary, BMSZ.Theory.Presentation.conclusion, BMSZ.Theory.Charts.Has.unique, BMSZ.Theory.Charts.Has.read, BMSZ.Theory.Charts.Presents.has, BMSZ.Theory.Charts.Presents.irr, BMSZ.Theory.Charts.Presents.unitary, BMSZ.Theory.Charts.Belongs.irr}
+  \leanok
+  \uses{def:good_charts}
+  Irreducibility, unitarizability and the associated cycle of $X$
+  pass to $V_a$. In particular the function $A$ agrees with the
+  cycle in every presentation of the class.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A closed invariant subspace of $V_a$ pulls back to a closed
+  invariant subspace of $X$. Both alternatives for its pullback
+  descend by surjectivity. If $B$ is the positive form from the
+  integral, conjugate linear in its first argument, use
+  \[
+      Q(v,w)=B(j^{-1}w,j^{-1}v).
+  \]
+  This is linear in the first argument as in Section~4.1.
+  Continuity follows by composition, positivity by injectivity of
+  $j^{-1}$ and invariance by surjectivity of the group isomorphism.
+
+  Apply additivity of the cycle to the open surjection $j$. Its
+  kernel is zero, hence its contribution is zero. Uniqueness of
+  the cycle of the fixed representative gives the last assertion,
+  including independence of the choice of $X$.
+\end{proof}
+
+\section{The actual recursion}
+
+\begin{definition}[Local data for each row]
+  \label{def:good_plan}
+  \lean{BMSZ.Theory.Stages, BMSZ.Theory.LiftPlan}
+  \leanok
+  \uses{thm:ten_series}
+  For each extended painting $p$ choose its stage with the prescribed
+  rows, type, signature and predicted cycle. At the empty partition
+  supply the origin data and a line with the prescribed character.
+  At a nonempty partition use the actual tail $p'$ of (3.16).
+  For an input on its stage satisfying the induction hypothesis,
+  supply the dual pair and its full quotient, including the two
+  characters, with the row data of Theorem~\ref{thm:ten_series}.
+  These data include the small-dimensional origin rule or, in
+  dimension at least two, the character laws, bounded category,
+  Howe input and comparisons of the two lifts.
+\end{definition}
+
+\begin{proposition}[Choosing the full quotients]
+  \label{prop:good_series}
+  \lean{BMSZ.Theory.LiftPlan.build, BMSZ.Theory.LiftPlan.rep, BMSZ.Theory.LiftPlan.series, BMSZ.Theory.LiftPlan.result, BMSZ.Theory.LiftPlan.next, BMSZ.Theory.LiftPlan.row, BMSZ.Theory.LiftPlan.recursion, BMSZ.Theory.LiftPlan.integral}
+  \leanok
+  \uses{def:good_plan,cor:estimate_induction,cor:open_ten_series}
+  These data define a representation $X_p$ for every painting in
+  the six families. It has all conclusions of Theorem~10.9. At each
+  nonempty step the integral exists for every witness on $X_{p'}$
+  and identifies its quotient with the chosen full lift.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Induct on the number of dual rows, choosing the representation
+  and a proof of its recursive construction together. Start with
+  the given line. Theorem~\ref{thm:ten_series} for the shorter
+  series supplies the induction hypothesis required to construct
+  the next row. Take the full quotient of that row. Its two
+  characters are exactly the ones in the row data. Append the row
+  to the shorter series and apply the same theorem. For the integral
+  use Corollary~\ref{cor:open_ten_series} on the shorter series
+  and this very row. This order of construction avoids any appeal
+  to nonvanishing of the output in order to choose the input.
+\end{proof}
+
+\begin{lemma}[The last determinant in Theorem 3.16]
+  \label{lem:good_twist}
+  \lean{BMSZ.Theory.FinalTwist.square, BMSZ.Theory.FinalTwist.continuous_det, BMSZ.Theory.FinalTwist.determinant, BMSZ.Theory.FinalTwist.twist, BMSZ.Theory.FinalTwist.byBit, BMSZ.Theory.FinalTwist.zero, BMSZ.Theory.FinalTwist.one, BMSZ.Theory.FinalTwist.special_twist, BMSZ.Theory.FinalTwist.special, BMSZ.Theory.FinalTwist.unitary, BMSZ.Theory.FinalTwist.cycle, BMSZ.Theory.LiftPlan.output, BMSZ.Theory.LiftPlan.cycle}
+  \leanok
+  \uses{prop:good_series,def:full_labels}
+  For every allowed final bit $e$, $X_p\otimes\det^e$ is irreducible,
+  unitarizable, genuine when required, and has the required
+  annihilator. Assuming the usual character action on cycles for
+  the orthogonal group, its marked associated cycle is
+  $D_e\operatorname{AC}(p)$, where $D_0=1$ and $D_1$ twists the
+  two marks by $(-1,-1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back the determinant of the defining matrix. It is continuous
+  by the matrix formula and has square one by the isometry identity.
+  Its value on a one-parameter subgroup at $t$ is the square of
+  its value at $t/2$, hence is one. The differentiated action
+  and the annihilator are unchanged. The character is also trivial
+  on the kernel of the defining action. The invariant subspaces
+  are unchanged since the character values are invertible scalars,
+  and their modulus one preserves the positive form. For $e=0$
+  the assertion about cycles is immediate. For $e=1$ the label
+  condition forces type $B$ or nonempty type $D$. The compact
+  restriction is the product of both determinants, giving $D_1$.
+\end{proof}
+
+\section{The map of Theorem 3.16}
+
+\begin{definition}[Matching the representations]
+  \label{def:good_series_models}
+  \lean{BMSZ.Theory.Charts.Entry, BMSZ.Theory.ordinaryPaint, BMSZ.Theory.OrdinarySeries, BMSZ.Theory.StarInput, BMSZ.Theory.starInput, BMSZ.Theory.StarSeries, BMSZ.Theory.GoodPacket, BMSZ.Theory.GoodPacket.lift, BMSZ.Theory.GoodPacket.prediction}
+  \leanok
+  \uses{def:good_plan,def:good_charts,def:howe_input}
+  For the four ordinary types match the recursive classes of (3.16)
+  to the smooth representations via presentations. Require that
+  the determinant operation on classes presents the determinant
+  twist of the smooth realization, and impose the character law
+  of Lemma~\ref{lem:good_twist} on the bounded category.
+  For the two quaternionic types choose the class presented by
+  each series. Use the same local row data in both cases.
+  Denote the resulting class at a label $t$ by $f(t)$ and the
+  marked cycle computed from $t$ by $v(t)$.
+\end{definition}
+
+\begin{theorem}[The analytic input to ordinary exhaustion]
+  \label{thm:good_ordinary_cycles}
+  \lean{BMSZ.Theory.Charts.Presents.entry, BMSZ.Theory.Charts.entry, BMSZ.Theory.Charts.fromSeries, BMSZ.Theory.ordinary_cycle, BMSZ.Theory.ordinary_tail, BMSZ.Theory.OrdinarySeries.theorem_5_1, BMSZ.Theory.OrdinarySeries.presents, BMSZ.Theory.OrdinarySeries.entry, BMSZ.Theory.OrdinarySeries.cycles, BMSZ.Theory.OrdinarySeries.prediction, BMSZ.Theory.OrdinarySeries.entry_at, BMSZ.Theory.OrdinarySeries.lift, BMSZ.Theory.OrdinarySeries.formula}
+  \leanok
+  \uses{def:good_series_models,lem:good_presentation,lem:good_twist}
+  For an ordinary label $(p,e)$, the class $f(p,e)$ lies in
+  $U_{\lambda,\star,z}$, is unitarizable and satisfies
+  \[
+    A(f(p,e))=D_e\operatorname{AC}(p)=v(p,e).
+  \]
+  In particular the two hypotheses about representations in the
+  Howe descent argument hold at every node.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An ordinary node gives the plain painting with the same selection.
+  Its tail is definitionally the node obtained by the descent rule.
+  For $e=0$ the class operation is the identity. Apply
+  Proposition~\ref{prop:good_series}, followed by
+  Lemma~\ref{lem:good_presentation}. For $e=1$ use the
+  determinant presentation and Lemma~\ref{lem:good_twist}.
+  Realizing the list after twisting each entry gives precisely the
+  linear operator $D_e$ on the sum, so both descriptions of the
+  marked cycle agree. Finally use the ordered signature and the
+  type recorded by the fixed-form equivalence to put the class
+  in the prescribed packet. This proves the two descent hypotheses
+  before the counting upper bound is used.
+\end{proof}
+
+\begin{proposition}[The two quaternionic families]
+  \label{prop:good_star}
+  \lean{BMSZ.Theory.StarSeries.parameter, BMSZ.Theory.StarSeries.entry, BMSZ.Theory.StarSeries.lift, BMSZ.Theory.StarSeries.weak, BMSZ.Theory.StarSeries.diagram, BMSZ.Theory.StarSeries.theorem_3_16}
+  \leanok
+  \uses{def:good_series_models,thm:packet_exhaust}
+  For $C^*,D^*$ the class $f(t)$ lies in the prescribed packet and
+  is unitarizable. Its marked cycle equals the positive marking
+  of the signed diagram of $t$. Given the counting packet
+  identification, the weak cycle map on the packet is injective
+  and has image the full signed-diagram fibre over $z$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The selection is empty on every nonempty parameter space and
+  the final bit is zero. Undo the fixed-signature equivalence to
+  obtain the extended $C^*$ or $D^*$ painting. Its marked cycle
+  is the positive marking of the basis element defined by its
+  rows. Apply Proposition~\ref{prop:good_series} and
+  Lemma~\ref{lem:good_presentation}. Forgetting the marking
+  is a left inverse on the entire group of unmarked cycles,
+  so the resulting weak cycle is the specific basis element in
+  Proposition 4.11. Apply the quaternionic case of
+  Theorem~\ref{thm:packet_exhaust}. This includes the case in
+  which the fibre is empty.
+\end{proof}
+
+\begin{theorem}[Good parity, Theorems 2.4 and 3.16]
+  \label{thm:good_classification}
+  \lean{BMSZ.Theory.Charts.Unitarity, BMSZ.Theory.Charts.Classification, BMSZ.Theory.Charts.classify, BMSZ.Theory.OrdinarySeries.theorem_3_16, BMSZ.Theory.GoodPacket.theorem_3_16_a, BMSZ.Theory.GoodPacket.theorem_3_16, BMSZ.Theory.GoodPacket.theorem_2_1_good}
+  \leanok
+  \uses{thm:good_ordinary_cycles,prop:good_star,thm:packet_exhaust}
+  With the models above, every constructed representation is
+  irreducible, unitarizable and special unipotent, with
+  $A(f(t))=v(t)$. Suppose further that the given tower is in the
+  scope of the Howe theorems and the packet defined by the
+  annihilator has the connected or index-two identification of
+  Theorem~\ref{thm:packet_exhaust}. Under the local assumptions,
+  \[
+    f:\operatorname{PBP}^{\rm ext}_G(\check{\mathcal O})
+        \times E \longrightarrow U_{\lambda,\star,z}
+  \]
+  is bijective. Here $E=\mathbb Z/2$ for $B$ and for $D$ with
+  $\lambda\ne\varnothing$, and $E=\{0\}$ otherwise. The validated
+  count returns the cardinality of the packet, and every class in
+  the packet is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For ordinary groups Theorem~\ref{thm:good_ordinary_cycles}
+  constructs the map to the packet by pairing the actual class
+  with its membership proof. Forgetting that proof leaves exactly
+  the determinant twist of the recursive class. Thus the descent
+  argument of Lemma~\ref{lem:howe_inj} gives injectivity, and
+  Theorem~\ref{thm:packet_exhaust} gives surjectivity and the
+  count. For the other groups apply Proposition~\ref{prop:good_star}.
+  Given an arbitrary packet member, choose a preimage and apply
+  the positive form already obtained for that preimage.
+\end{proof}
+
+\begin{remark}
+  The primitive ideal, the real group coordinates and the action
+  of characters on the geometric cycle theory belong to the
+  specified models. The last theorem requires the comparison
+  data in Definition~\ref{def:good_plan}, the change of models
+  in Definition~\ref{def:good_series_models} and the identification
+  with a counting packet. Only the second part uses the counting
+  packet. The conclusion concerns good parity. Passing to a general
+  dual orbit also requires the normalized induction of Theorem 2.3.
+\end{remark}
