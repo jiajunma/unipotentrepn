@@ -4,6 +4,7 @@ import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
 import CombUnipotent.Theory.TypeAProof
 import CombUnipotent.Fock.Scope
+import CombUnipotent.Unitary.LiftInputs
 
 /-!
 # The local ledger of external theorems
@@ -22,6 +23,7 @@ open Theory
 
 structure LocalData where
   unitarySystems : Set UnitaryFock.System := ∅
+  unitaryLifts : Set UnitaryLift.Data := ∅
   towers : Set Tower := ∅
   groups : Set RealGroup := ∅
   restrictions : Set IndexTwo := ∅
@@ -36,6 +38,10 @@ class LocalAssumptions (D : LocalData) : Prop where
   unitaryDuals : ∀ M ∈ D.unitarySystems, M.Separates
   unitaryFock : ∀ M ∈ D.unitarySystems, M.StandardFock
   unitarySum : ∀ M ∈ D.unitarySystems, M.StandardSum
+  unitaryOrigin : ∀ C ∈ D.unitaryLifts, C.Origin
+  unitaryClassical : ∀ C ∈ D.unitaryLifts, C.Classical
+  unitaryDuality : ∀ C ∈ D.unitaryLifts, C.Duality
+  unitaryTheta : ∀ C ∈ D.unitaryLifts, C.Theta
   howeCW : ∀ T ∈ D.towers, T.HoweCW
   howeDuality : ∀ T ∈ D.towers, T.HoweDuality
   howeMultiplicity : ∀ T ∈ D.towers, T.HoweMultiplicity
@@ -63,6 +69,12 @@ class LocalAssumptions (D : LocalData) : Prop where
 
 namespace Theory
 variable {D : LocalData} [LocalAssumptions D]
+
+theorem UnitaryLift.Data.inputs {C : UnitaryLift.Data} (h : C ∈ D.unitaryLifts)
+    (hM : C.M ∈ D.unitarySystems) : C.Inputs :=
+  ⟨LocalAssumptions.unitaryTensors _ hM, LocalAssumptions.unitaryOrigin _ h,
+    LocalAssumptions.unitaryClassical _ h, LocalAssumptions.unitaryDuality _ h,
+    LocalAssumptions.unitaryTheta _ h⟩
 
 theorem Tower.howeCW {T : Tower} (h : T ∈ D.towers) : T.HoweCW :=
   LocalAssumptions.howeCW T h
