@@ -9,7 +9,6 @@
   code { background: #f4f4f4; padding: 0.1em 0.4em; border-radius: 3px; }
   .note { color: #666; font-size: 0.9em; }
   a.btn { display: inline-block; margin-right: 1em; padding: 0.5em 1em; background: #0366d6; color: #fff; text-decoration: none; border-radius: 4px; }
-  a.btn.secondary { background: #586069; }
   .file-info { margin: 1em 0; padding: 0.8em 1em; background: #f6f8fa; border-left: 3px solid #0366d6; border-radius: 3px; }
 </style>
 </head>
@@ -25,44 +24,64 @@ source file and line on GitHub.
 </p>
 
 <script>
-  const repo = 'jiajunma/unipotentrepn';
-  const branch = 'main';
-  const hash = window.location.hash;
-  const m = hash.match(/^#doc\/(.+)$/);
-  const status = document.getElementById('status');
+  const repo = 'https://github.com/jiajunma/unipotentrepn';
+  const statusBox = document.getElementById('status');
   const fileBox = document.getElementById('file-box');
   const links = document.getElementById('links');
   const note = document.getElementById('note');
 
-  if (!m) {
-    status.innerHTML = 'No declaration name in URL. Expected <code>#doc/&lt;name&gt;</code>.';
-    note.style.display = 'block';
-  } else {
-    const name = decodeURIComponent(m[1]);
-    status.innerHTML = 'Looking up <code>' + name + '</code>…';
-    fetch('./lean_decls.json')
-      .then(r => r.ok ? r.json() : Promise.reject(r.statusText))
-      .then(data => {
-        const decl = data.decls[name];
-        if (decl) {
-          const url = 'https://github.com/' + repo + '/blob/' + branch + '/' + decl.file + '#L' + decl.line;
-          status.innerHTML = 'Found <code>' + name + '</code> — redirecting to source…';
-          fileBox.innerHTML = '<div class="file-info"><strong>File:</strong> <code>' + decl.file + '</code> &nbsp;·&nbsp; <strong>Line:</strong> ' + decl.line + '</div>';
-          links.innerHTML = '<p><a class="btn" href="' + url + '">Open in GitHub</a></p>';
-          setTimeout(() => { window.location.replace(url); }, 400);
-        } else {
-          status.innerHTML = 'Declaration <code>' + name + '</code> not found in lookup table.';
-          const searchUrl = 'https://github.com/' + repo + '/search?q=' + encodeURIComponent('"' + name + '"') + '&type=code';
-          links.innerHTML = '<p><a class="btn" href="' + searchUrl + '">Search in repo</a></p>';
-          note.style.display = 'block';
-        }
-      })
-      .catch(err => {
-        status.innerHTML = 'Could not load lookup table: ' + err + '. Falling back to GitHub search.';
-        const searchUrl = 'https://github.com/' + repo + '/search?q=' + encodeURIComponent('"' + name + '"') + '&type=code';
-        links.innerHTML = '<p><a class="btn" href="' + searchUrl + '">Search in repo</a></p>';
-      });
+  function addLink(label, url) {
+    const anchor = document.createElement('a');
+    anchor.className = 'btn';
+    anchor.textContent = label;
+    anchor.href = url;
+    links.replaceChildren(anchor);
   }
+
+  function lookup(decls, name) {
+    if (Object.hasOwn(decls, name)) return decls[name];
+    // Older links used short names. Only redirect an unambiguous suffix.
+    const matches = Object.keys(decls).filter(key => key.endsWith('.' + name));
+    return matches.length === 1 ? decls[matches[0]] : null;
+  }
+
+  async function redirect() {
+    const match = window.location.hash.match(/^#doc\/(.+)$/);
+    let name;
+    try {
+      name = match && decodeURIComponent(match[1]);
+    } catch {
+      name = null;
+    }
+    if (!name) {
+      statusBox.textContent = 'Use a declaration link of the form #doc/<name>.';
+      note.style.display = 'block';
+      return;
+    }
+    statusBox.textContent = 'Looking up ' + name + '…';
+    try {
+      const response = await fetch('./lean_decls.json');
+      if (!response.ok) throw new Error(response.statusText);
+      const {decls} = await response.json();
+      const decl = lookup(decls, name);
+      if (decl) {
+        const url = decl.url || repo + '/blob/main/' + decl.file + '#L' + decl.line;
+        statusBox.textContent = 'Opening ' + decl.name + ' on GitHub…';
+        fileBox.className = 'file-info';
+        fileBox.textContent = decl.file + ' · line ' + decl.line;
+        addLink('Open in GitHub', url);
+        setTimeout(() => window.location.replace(url), 400);
+        return;
+      }
+      statusBox.textContent = 'No unique match for ' + name + ' in the blueprint.';
+    } catch {
+      statusBox.textContent = 'Could not load the declaration index.';
+    }
+    addLink('Search in repo', repo + '/search?q=' + encodeURIComponent('"' + name + '"') + '&type=code');
+    note.style.display = 'block';
+  }
+
+  redirect();
 </script>
 </body>
 </html>
