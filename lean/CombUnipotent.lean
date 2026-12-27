@@ -1898,3 +1898,7 @@ import CombUnipotent.Theory.GoodCharacterRows
 import CombUnipotent.Theory.GoodCharacterScope
 import CombUnipotent.Theory.SectionCosets
 import CombUnipotent.Theory.SectionZero
+import CombUnipotent.Cartans.RealMatrixSpAdapted
+import CombUnipotent.Cartans.RealMatrixSpBasis
+import CombUnipotent.Cartans.RealMatrixSpConjugation
+import CombUnipotent.Cartans.RealMatrixSpSeeds
