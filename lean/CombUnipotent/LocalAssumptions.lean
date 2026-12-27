@@ -29,6 +29,7 @@ open Analysis.SectionTen.InductionStep (Stage Smooth Theta CharacterLaw)
 structure LocalData where
   unitarySystems : Set UnitaryFock.System := ∅
   unitaryLifts : Set UnitaryLift.Data := ∅
+  unitaryPackets : Set UnitaryLift.Data := ∅
   splitCartans : ∀ s n, Set (SplitX s n) := fun _ _ ↦ ∅
   towers : Set Tower := ∅
   cycleStages : Set Stage := ∅
@@ -51,7 +52,8 @@ class LocalAssumptions (D : LocalData) : Prop where
   unitaryFock : ∀ M ∈ D.unitarySystems, M.StandardFock
   unitarySum : ∀ M ∈ D.unitarySystems, M.StandardSum
   unitaryOrigin : ∀ C ∈ D.unitaryLifts, C.Origin
-  unitaryClassical : ∀ C ∈ D.unitaryLifts, C.Classical
+  unitaryPrimitive : ∀ C ∈ D.unitaryLifts, C.PrimitiveInput
+  unitaryStandard : ∀ C ∈ D.unitaryLifts ∪ D.unitaryPackets, C.StandardUnitarity
   unitaryDuality : ∀ C ∈ D.unitaryLifts, C.Duality
   unitaryTheta : ∀ C ∈ D.unitaryLifts, C.Theta
   splitVogan : ∀ {s n} (M : SplitX s n), M ∈ D.splitCartans s n → M.Vogan
@@ -92,6 +94,10 @@ class LocalAssumptions (D : LocalData) : Prop where
   barbasch : ∀ J ∈ D.reductions, J.Barbasch
   schmidVilonen : ∀ J ∈ D.parabolics, J.SchmidVilonen
   wavefrontInduction : ∀ J ∈ D.parabolics, J.Barbasch
+
+theorem LocalAssumptions.unitaryClassical {D : LocalData} [LocalAssumptions D]
+    (C : UnitaryLift.Data) (h : C ∈ D.unitaryLifts) : C.Classical :=
+  ⟨LocalAssumptions.unitaryPrimitive _ h,LocalAssumptions.unitaryStandard _ (Or.inl h)⟩
 
 theorem LocalAssumptions.cartanParameters {D : LocalData} [LocalAssumptions D]
     (P : Packet) (h : P ∈ D.packets) : P.CartanParameters :=

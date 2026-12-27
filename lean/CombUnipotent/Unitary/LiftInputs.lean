@@ -20,17 +20,22 @@ structure Origin : Prop where
   rank : ∀ b, AtMost (D.cycle (b,(0,0)) [] (D.M.seed b)) []
   trivialTest : ∀ b, D.ModelAt (b,(0,0)) (D.M.seed b) 0 true
 
-/-- The standard length, primitive ideal and associated cycle results.
-The good-parity unitarity assertion is the independent theorem cited
-on p. 90 of Construction. No conclusion about a lift occurs here. -/
-structure Classical : Prop where
+/-- The length, primitive ideal and associated cycle results used by
+the construction in §12.2. -/
+structure PrimitiveInput : Prop where
   series : ∀ g x, x ∈ D.cw g → Series (D.M.rep g) (D.cw g) x
   top : ∀ t : PUP, TopTheory (D.M.rep t.group) (D.cw t.group)
     (D.Bound t.group t.shape.colLens) (D.cycle t.group t.shape.colLens)
   primitive : ∀ (t : PUP) x, D.Simple t.group x → D.Bound t.group t.shape.colLens x →
     D.annihilated t.group t.shape.colLens x
-  goodUnitary : ∀ (t : PUP) (x : D.Packet t.group t.shape.colLens),
+/-- The independent good-parity theorem cited on p. 90 of Construction.
+It is available without registering a system of theta lifts. -/
+def StandardUnitarity : Prop :=
+  ∀ (t : PUP) (x : D.Packet t.group t.shape.colLens),
     Unitarizable (D.M.rep t.group x.val)
+
+structure Classical : Prop extends PrimitiveInput D where
+  goodUnitary : D.StandardUnitarity
 
 /-- Contragredients, conjugate Heisenberg models and the transpose
 action on ranks of associated characters. -/
