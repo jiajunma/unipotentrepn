@@ -797,3 +797,15 @@ import CombUnipotent.CountingProof.QuaternionicSupportUnitary
 import CombUnipotent.CountingProof.QuaternionicDescent
 import CombUnipotent.CountingProof.QuaternionicCoefficients
 import CombUnipotent.CountingProof.QuaternionicBase
+import CombUnipotent.CountingProof.StringParity
+import CombUnipotent.CountingProof.AConditions
+import CombUnipotent.CountingProof.AConditionsRank
+import CombUnipotent.CountingProof.AConditionsCount
+import CombUnipotent.CountingProof.PaperPainting
+import CombUnipotent.CountingProof.APaper
+import CombUnipotent.CountingProof.APaperComplex
+import CombUnipotent.CountingProof.APaperCount
+import CombUnipotent.CountingProof.ATowerPaper
+import CombUnipotent.CountingProof.ATowerPaperRead
+import CombUnipotent.CountingProof.ATowerPaperBuild
+import CombUnipotent.CountingProof.ATowerPaperCount
