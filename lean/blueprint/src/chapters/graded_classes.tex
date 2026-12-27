@@ -1,0 +1,149 @@
+\chapter{Signed diagrams on the minus space}
+\label{chap:graded_classes}
+
+In Construction, pp.~60--62, a signed diagram labels both a real
+orbit and an orbit of the complexified maximal compact group.
+We first classify the latter using only the bilinear form $B$ and
+the involution $S$. Write $\epsilon$ for the symmetry of $B$ and
+$d$ for its multiplier under $S$. Thus $B(Sx,Sy)=dB(x,y)$.
+An element $T$ of the minus space is skew for $B$ and satisfies
+$TS=-ST$. We use the full group of isometries commuting with $S$.
+
+\section{Recovering the multiplicity spaces}
+
+\begin{lemma}[Homogeneous string heads]
+  \label{lem:gc_heads}
+  \lean{BMSZ.Moment.Signed.anti_pow, BMSZ.Moment.Signed.stable_kernel, BMSZ.Moment.Signed.stable_lower, BMSZ.Moment.Signed.Homogeneous, BMSZ.Moment.Signed.heads, BMSZ.Moment.Signed.Homogeneous.involution, BMSZ.Moment.Signed.Homogeneous.intertwine, BMSZ.Moment.Signed.Homogeneous.toEnd, BMSZ.Moment.Signed.Homogeneous.toPiece, BMSZ.Moment.Signed.Homogeneous.toPiece_injective, BMSZ.Moment.Signed.Homogeneous.representative_grade, BMSZ.Moment.Signed.Homogeneous.toPiece_surjective, BMSZ.Moment.Signed.Homogeneous.gradeEquiv, BMSZ.Moment.Signed.Homogeneous.dimensions}
+  \leanok
+  \uses{def:mf_rows}
+  Write $K_n=\ker T\cap\mathrm{im}\,T^n$. Choose a complement
+  $P_n$ of $(T^n)^{-1}K_{n+1}$ in $\ker T^{n+1}$ stable under $S$.
+  Such a choice exists, and $T^n$ induces a graded isomorphism
+  \[
+    (P_n,(-1)^n S)\ \simeq\ (K_n/K_{n+1}, S).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two spaces to be split are stable since
+  $T^nS=(-1)^nST^n$. Average a retraction onto the smaller one
+  with its conjugate under $S$. Its kernel inside $\ker T^{n+1}$
+  is the desired complement. Every end vector has a preimage in
+  $\ker T^{n+1}$. Its component in the complement is uniquely
+  determined by the class of the end vector. The same identity
+  with $S$ gives the assertion on each eigenspace.
+\end{proof}
+
+\begin{proposition}[The six row conditions of Definition 9.1]
+  \label{prop:gc_rows}
+  \lean{BMSZ.Moment.Signed.Homogeneous.pairing, BMSZ.Moment.Signed.Homogeneous.symmetry, BMSZ.Moment.Signed.Homogeneous.multiplier, BMSZ.Moment.Signed.Homogeneous.radical, BMSZ.Moment.Signed.Homogeneous.nondegenerate, BMSZ.Moment.Signed.Homogeneous.space, BMSZ.Moment.Signed.row_type, BMSZ.Moment.Signed.typed_of_rows, BMSZ.Moment.Signed.Reads.typed, BMSZ.Moment.Signed.extracted_spec}
+  \leanok
+  \uses{lem:gc_heads,prop:mf_ranks}
+  The primitive form $B_n(x,y)=B(T^nx,y)$ on $P_n$ is nondegenerate.
+  Its symmetry and grade multiplier are $\epsilon(-1)^n$ and
+  $d(-1)^n$. The row pairs read from any nilpotent $T$ satisfy
+  the prescribed conditions at all lengths, have the original
+  signature and recover the columns of $T$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Moving $T^n$ to the other argument gives the symmetry.
+  The multiplier follows by commuting $S$ through the power.
+  The orthogonal of $\ker T^{n+1}$ is $\mathrm{im}\,T^{n+1}$,
+  so the radical before restriction is precisely the smaller
+  space in Lemma~\ref{lem:gc_heads}. When the multiplier is $-1$,
+  the two grades pair perfectly with one another. When it is
+  $1$, each grade is nondegenerate, hence has even dimension
+  in the alternating case. Apply Proposition~\ref{prop:mf_ranks}
+  to the two totals.
+\end{proof}
+
+\begin{theorem}[Conjugacy from equality of the rows]
+  \label{thm:gc_orbit}
+  \lean{BMSZ.Moment.Signed.graded_match, BMSZ.Moment.Signed.ratio_commutes, BMSZ.Moment.Signed.conjugate, BMSZ.Moment.Signed.orbit_iff, BMSZ.Moment.Signed.orbit_eq}
+  \leanok
+  \uses{lem:gc_heads,lem:jordan_match,lem:commuting_root,prop:mf_ranks}
+  Two nilpotent elements in the minus space are conjugate by a
+  graded isometry if and only if their row functions agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Match homogeneous heads grade by grade and extend along the
+  strings to a graded linear intertwiner $f$. The ratio $A$ of
+  $f^*B$ to $B$ commutes with $S$. Moving either nilpotent to
+  the other argument of its form shows that $A$ also commutes
+  with the source nilpotent. Adjust $f$ by a polynomial inverse
+  square root of $A$. Conversely an isometry carries the two
+  graded kernel quotients to the corresponding quotients.
+\end{proof}
+
+\section{Realizing the rows}
+
+\begin{lemma}[An eigenbasis for the Cartan operator]
+  \label{lem:gc_eigen}
+  \lean{BMSZ.Moment.Strings.eigen, BMSZ.Moment.Strings.conjugation, BMSZ.Moment.Strings.phase_prod, BMSZ.Moment.Strings.phase_square, BMSZ.Moment.Strings.conjugation_square, BMSZ.Moment.Strings.eigen_square, BMSZ.Moment.Strings.real_square, BMSZ.Moment.Strings.commutes, BMSZ.Moment.Strings.form_real, BMSZ.Moment.Strings.form_eigen, BMSZ.Moment.Strings.positive, BMSZ.Moment.Strings.model, BMSZ.Moment.Strings.shift_odd, BMSZ.Moment.Strings.high_phase, BMSZ.Moment.Strings.orientation, BMSZ.Moment.Strings.orientation_spec, BMSZ.Moment.Strings.on_first, BMSZ.Moment.Strings.grade_choice}
+  \leanok
+  \uses{lem:string_space}
+  Let $M$ be the multiplicity space for rows of length $n+1$,
+  with operators $J_M,L_M$ and $L_M^2=d_M$. In slots
+  $0\le j\le n$ put $w_j=(-1)^{\lfloor n/2\rfloor+j}$ and take
+  \[
+    B(x,y)=\sum_j w_j B_M(x_j,y_{n-j}),\quad
+    (Jx)_j=(-i)^n J_Mx_{n-j},\quad
+    (Lx)_j=i^n w_j L_Mx_j .
+  \]
+  These data define a classical space. The shift toward slot zero
+  belongs to its minus space. The two grade dimensions in slot
+  zero are those of $M$, in the given order.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $w_{n-j}=(-1)^n w_j$ and $w_{j+1}=-w_j$. The squared
+  Hermitian norm is the sum of the squared norms on the slots. For the first slot,
+  $i^n(-1)^{\lfloor n/2\rfloor}$ is $1$ for even $n$ and $i$
+  for odd $n$. Normalizing $L$ to an involution reverses the
+  grade on this slot precisely when $d_M=-1$ and $n$ is odd.
+  In that case the two dimensions of $M$ are equal.
+\end{proof}
+
+\begin{proposition}[Realization on the given space]
+  \label{prop:gc_realize}
+  \lean{BMSZ.Moment.Strings.Peak, BMSZ.Moment.Strings.Peak.of_L, BMSZ.Moment.Strings.Peak.bound, BMSZ.Moment.Strings.Peak.dominates, BMSZ.Moment.Strings.dimension, BMSZ.Moment.Strings.compare_of_le, BMSZ.Moment.Strings.compare, BMSZ.Moment.Strings.combined, BMSZ.Moment.Strings.odd, BMSZ.Moment.Strings.topMap, BMSZ.Moment.Strings.end_of_string, BMSZ.Moment.Strings.no_room, BMSZ.Moment.Strings.independent, BMSZ.Moment.Strings.peaks, BMSZ.Moment.Strings.same_rows, BMSZ.Moment.Strings.signature, BMSZ.Moment.Strings.minus_transport, BMSZ.Moment.Strings.realize}
+  \leanok
+  \uses{lem:gc_eigen,thm:signed_exists,lem:gc_heads,lem:mf_embedding}
+  Every admissible signed diagram of the prescribed signature
+  occurs in the minus space. For the family of strings with
+  those multiplicities the list read on the graded side equals
+  the list read by primitive forms on the real side.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the direct sum of the preceding models the first slot for
+  length $n+1$ injects into $K_n/K_{n+1}$. Indeed $T^{n+1}$
+  is zero in that summand. These injections give lower bounds
+  in both grades. The sum of all proposed dimensions weighted
+  by the string lengths already equals the dimension of the
+  full space. The Jordan dimension formula forces equality
+  throughout. Transport the resulting graded operator by a graded
+  isometry, which exists by equality of signatures.
+\end{proof}
+
+\begin{theorem}[The two orbit labels at fixed columns]
+  \label{thm:gc_labels}
+  \lean{BMSZ.Moment.Signed.points, BMSZ.Moment.Signed.orbits, BMSZ.Moment.Signed.locus, BMSZ.Moment.Signed.locus_point, BMSZ.Moment.Signed.locus_eq, BMSZ.Moment.Signed.locus_injective, BMSZ.Moment.Signed.orbits_nonempty, BMSZ.Moment.Signed.bijective, BMSZ.Moment.Signed.classification, BMSZ.Moment.Signed.classification_mem, BMSZ.Moment.Signed.atShape, BMSZ.Moment.Signed.atShape_sub, BMSZ.Moment.Signed.fixed_bijective, BMSZ.Moment.Signed.fixed, BMSZ.Moment.Signed.ofReal, BMSZ.Moment.Signed.ofReal_eq, BMSZ.Moment.Signed.ofReal_mem}
+  \leanok
+  \uses{thm:gc_orbit,prop:gc_rows,prop:gc_realize,thm:real_nilpotent}
+  Sending a graded orbit to its row function is a bijection onto
+  admissible diagrams of the given signature. It restricts to a
+  bijection at each prescribed list of columns. Matching the
+  labels gives a bijection from real classes to graded orbits at
+  those columns, even when the two sets are empty.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the entire locus of a row function as the inverse map.
+  Theorem~\ref{thm:gc_orbit} identifies that locus with a single
+  orbit whenever it is nonempty. Proposition~\ref{prop:gc_realize}
+  gives nonemptiness, and Proposition~\ref{prop:gc_rows} proves
+  the shape test. Compose with the real classification.
+\end{proof}
