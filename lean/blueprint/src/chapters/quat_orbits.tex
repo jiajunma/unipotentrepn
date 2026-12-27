@@ -1,0 +1,158 @@
+\chapter{Quaternionic Cartans and their cross actions}
+\label{chap:quat_orbits}
+
+We use the real Cartan classification for
+$\mathrm{Sp}(p/2,q/2)$ and $\mathrm{SO}^*(2n)$. Here $p,q$ are
+complex dimensions. A Cartan consists of $T$ complex factors and
+compact planes, with no real split factor. The compact planes have
+negative and positive multiplicities $s,r$ in type $C^*$, and form
+a single block of size $k$ in type $D^*$. The real normalizer on
+the complex factors is $H_T$. Its compact part is $W_s\times W_r$
+in type $C^*$ and $S_k$ in type $D^*$. We use this classification,
+the connected Cartan character criterion by circle periods and the
+signed frame interpretation of Definition~4.2 as real group inputs.
+We use the coordinates of Lemma~\ref{lem:paired_torus}, in which
+the imaginary root on a pair is the difference.
+
+\section{Admissibility and transitivity}
+
+\begin{lemma}[Circle periods and the number of pairs]
+  \label{lem:quat_periods}
+  \lean{BMSZ.Counting.CartanQ.shift, BMSZ.Counting.CartanQ.compact_even, BMSZ.Counting.CartanQ.pair_even, BMSZ.Counting.CartanQ.generators, BMSZ.Counting.CartanQ.periods}
+  \lean{BMSZ.Counting.CartanQ.colors, BMSZ.Counting.CartanQ.sizes, BMSZ.Counting.CartanQ.coords_good, BMSZ.Counting.CartanQ.admissible_iff, BMSZ.Counting.CartanQ.twice_half}
+  \leanok
+  \uses{lem:paired_torus,lem:sp_periods,lem:even_periods}
+  Both entries of each pair have the same residue and all compact
+  axes are integral. If $n_b=2u$ and $n_g$ is the good rank, a
+  Cartan with $T$ complex pairs and $a$ compact axes admits a
+  parameter exactly when
+  \[
+      T=u+t,\qquad n_g=2t+a
+  \]
+  for some $t\geq0$. Thus $u$ counts half-integral pairs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test (4.2) on the difference circle for each complex pair and
+  on the individual compact circles. Twice the imaginary shift
+  gives even entries on these generators in both root systems.
+  All other circles follow by integral linearity. Counting the
+  letters of each residue gives the two equations. Conversely
+  order the axes in two groups of pairs followed by the compact
+  coordinates and use the identity frame.
+\end{proof}
+
+\begin{proposition}[One orbit for each admissible Cartan]
+  \label{prop:quat_transitive}
+  \lean{BMSZ.Counting.CartanQ.pair_match, BMSZ.Counting.CartanQ.pairMove_even, BMSZ.Counting.CartanQ.relabel, BMSZ.Counting.CartanQ.transitive, BMSZ.Counting.CartanQ.transitive_D}
+  \lean{BMSZ.Counting.CartanQ.CShape, BMSZ.Counting.CartanQ.CShape.sizes, BMSZ.Counting.CartanQ.CShape.indices, BMSZ.Counting.CartanQ.CShape.frame}
+  \lean{BMSZ.Counting.CartanQ.DShape, BMSZ.Counting.CartanQ.DShape.sizes, BMSZ.Counting.CartanQ.DShape.indices, BMSZ.Counting.CartanQ.DShape.frame}
+  \leanok
+  \uses{lem:quat_periods}
+  In type $C^*$ the group of changes of frame is
+  $W_{n_b}\times W_{n_g}$. In type $D^*$ it is the subgroup $J$
+  with total sign one, acting on frames of the chosen orientation.
+  In both cases the action modulo the real normalizer is transitive
+  for each admissible Cartan. The residual signatures are respectively
+  $(2(t+r),2(t+s))$ and $(2t+k,2t+k)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two subsets of pairs with each residue have prescribed sizes.
+  Match them by a permutation of pairs, lifted to $H_T$. The
+  remaining signed change of coordinates preserves each residue
+  block. In type $D^*$ it lies in $J$, since the pair move is even
+  and the two frames have the same orientation. Connectedness
+  leaves no additional split character. In type $C^*$ subtract
+  $2u$ from $p=2(T+r)$ and $q=2(T+s)$. In type $D^*$ use
+  $n=2T+k$.
+\end{proof}
+
+\section{The paired embeddings}
+
+\begin{theorem}[Stabilizer and imaginary line]
+  \label{thm:quat_stabilizer}
+  \lean{BMSZ.Counting.CartanQ.realMap, BMSZ.Counting.CartanQ.real_inj, BMSZ.Counting.CartanQ.glue_eq, BMSZ.Counting.CartanQ.preserving, BMSZ.Counting.CartanQ.returns, BMSZ.Counting.CartanQ.stabilizer}
+  \lean{BMSZ.Counting.CartanQ.pair_sign, BMSZ.Counting.CartanQ.sign_join, BMSZ.Counting.CartanQ.from_roots, BMSZ.Counting.CartanQ.sign_merge, BMSZ.Counting.CartanQ.compact_C, BMSZ.Counting.CartanQ.compact_D}
+  \lean{BMSZ.Counting.CartanQ.Physical.subgroup, BMSZ.Counting.CartanQ.Physical.return_sign, BMSZ.Counting.CartanQ.Physical.transport, BMSZ.Counting.CartanQ.paired_compact}
+  \lean{BMSZ.Counting.CartanQ.CShape.stabilizer, BMSZ.Counting.CartanQ.CShape.sign, BMSZ.Counting.CartanQ.DShape.stabilizer, BMSZ.Counting.CartanQ.DShape.sign}
+  \leanok
+  \uses{prop:quat_transitive,prop:paired_sign}
+  With the bad paired coordinates first, the two stabilizers are
+  \[
+  \begin{array}{c|c|c}
+    &\text{bad}&\text{good}\\ \hline
+    C^*&H_u&H_t\times W_s\times W_r\\
+    D^*&H_u&H_t\times S_k .
+  \end{array}
+  \]
+  On the abstract paired factors the character is $\eta$ of
+  (8.2). On each signed compact block in $C^*$ it is the sign of
+  the permutation times the product of coordinate signs. On the
+  compact permutation block in $D^*$ it is the ordinary sign.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A real Weyl element returns the standard parameter precisely when
+  its permutation of pairs preserves the bad and good sets.
+  Separate the two paired groups. Conjugation by one inversion
+  per pair changes the sum convention of (8.2) to the difference
+  convention of Proposition~\ref{prop:paired_sign}. It pulls the
+  direction product back to $\eta$. On the compact part the
+  roots involving two coordinates give the ordinary permutation
+  sign. The axial roots in type $C^*$ supply the additional
+  coordinate signs. In particular the good paired block in $C^*$
+  can be put back into the sum convention by conjugation in its
+  full signed group.
+\end{proof}
+
+\begin{lemma}[The orientation of the bad block]
+  \label{lem:quat_toggle}
+  \lean{BMSZ.Counting.CartanQ.changed_iff, BMSZ.Counting.CartanQ.toggle_eq, BMSZ.Counting.CartanQ.relative_even, BMSZ.Counting.CartanQ.oriented_sign}
+  \leanok
+  \uses{thm:cartan_split_label}
+  If $m$ of the $2u$ bad letters have negative weight, the change
+  of coordinates from the all-positive convention is even when
+  $m$ is even, and odd when $m$ is odd. With the paired change of
+  coordinates included the sign is $(-1)^{u+m}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compare (8.4) for $m$ and for zero. Reversing the first letter
+  when the two labels differ gives the same parity as reversing
+  all negative entries. These operations therefore differ by an
+  element of the even signed group. The paired embedding adds $u$
+  reversals. At rank zero the only coordinate change is the identity.
+\end{proof}
+
+\section{Comparison with Propositions 8.1 and 8.2}
+
+\begin{theorem}[The quaternionic parameter tables]
+  \label{thm:quat_tables}
+  \lean{BMSZ.Counting.CartanQ.physicalC, BMSZ.Counting.CartanQ.physicalD, BMSZ.Counting.CartanQ.induced_C, BMSZ.Counting.CartanQ.induced_D}
+  \lean{BMSZ.Counting.CartanQ.CShape.model_eq, BMSZ.Counting.CartanQ.DShape.model_eq, BMSZ.Counting.CartanQ.CShape.alignment, BMSZ.Counting.CartanQ.DShape.alignment}
+  \lean{BMSZ.Counting.CartanQ.CShape.parameters, BMSZ.Counting.CartanQ.DShape.parameters, BMSZ.Counting.CartanQ.CShape.representatives, BMSZ.Counting.CartanQ.DShape.representatives, BMSZ.Counting.CartanQ.CShape.sources, BMSZ.Counting.CartanQ.DShape.sources}
+  \leanok
+  \uses{thm:quat_stabilizer,lem:quat_toggle}
+  Each source row agrees with the corresponding Cartan orbit as
+  a signed set for the integral Weyl group. If $p<2u$ or $q<2u$ in
+  type $C^*$, the Cartan table is empty. The comparison gives the
+  representatives, stabilizers and signs required for the two
+  inductions, including $u=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Relabel the two residue blocks by the paired and compact
+  coordinates of the stabilizer calculation. The bad block uses
+  the orientation of Lemma~\ref{lem:quat_toggle}. In type $C^*$
+  first induce the two lines to $W'_{2u}$ and $W_{2t+s+r}$, take
+  the external product, and induce to $W_{2u}\times W_{2t+s+r}$.
+  In type $D^*$ the intermediate groups are $W'_{2u}$ and
+  $W'_{2t+k}$, and the external product induces to $J$.
+  Here $W'_j$ denotes the kernel of the product of coordinate
+  signs. The final action in each case is restricted along the
+  integral embedding. The subgroup and sign comparisons commute
+  with that embedding, hence identify the cosets and the signs at
+  their fixed points. The admissibility equations exhaust the rows
+  without repetitions and rule out the excluded signatures.
+\end{proof}
