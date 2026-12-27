@@ -1863,3 +1863,6 @@ import CombUnipotent.Theory.SectionPiece
 import CombUnipotent.Theory.SectionReflection
 import CombUnipotent.Theory.SectionRestrict
 import CombUnipotent.Theory.SectionWeight
+import CombUnipotent.Theory.SectionDouble
+import CombUnipotent.Theory.SectionSO
+import CombUnipotent.Theory.SectionTrace
