@@ -2117,3 +2117,17 @@ import CombUnipotent.Theory.FineExact
 import CombUnipotent.Theory.FineKernel
 import CombUnipotent.Theory.FineLabels
 import CombUnipotent.Theory.InductionTwoClasses
+import CombUnipotent.Analysis.IntegralCycleFamilyParabolicClassical
+import CombUnipotent.Analysis.IntegralCycleFamilyParabolicSaturation
+import CombUnipotent.Analysis.IntegralCycleFamilyParabolicVariety
+import CombUnipotent.Cartans.RealMatrixQCentral
+import CombUnipotent.Cartans.RealMatrixQIdeals
+import CombUnipotent.Cartans.RealMatrixQNeutral
+import CombUnipotent.Cartans.RealMatrixQRegister
+import CombUnipotent.Theory.BadGroupCount
+import CombUnipotent.Theory.BadGroupOrbit
+import CombUnipotent.Theory.FineExteriorAction
+import CombUnipotent.Theory.FineExteriorBlocks
+import CombUnipotent.Theory.FineExteriorFlips
+import CombUnipotent.Theory.FineExteriorFrobenius
+import CombUnipotent.Theory.FineMass
