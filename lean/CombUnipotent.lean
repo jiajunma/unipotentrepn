@@ -1142,3 +1142,10 @@ import CombUnipotent.Cayley.Invariant
 import CombUnipotent.Cayley.Irreducible
 import CombUnipotent.Cayley.Intertwiners
 import CombUnipotent.Cayley.Evaluation
+import CombUnipotent.Cayley.Components
+import CombUnipotent.Cayley.TransportHom
+import CombUnipotent.Cayley.Multiplicities
+import CombUnipotent.Cayley.RowFactors
+import CombUnipotent.Cayley.Tensor
+import CombUnipotent.Cayley.Canonical
+import CombUnipotent.Cayley.Isotypic
