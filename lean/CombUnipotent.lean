@@ -1156,3 +1156,9 @@ import CombUnipotent.Cayley.ComplexHom
 import CombUnipotent.Cayley.Rows
 import CombUnipotent.Cayley.ComplexOrbits
 import CombUnipotent.Cayley.ComplexBijection
+import CombUnipotent.Cayley.Summation
+import CombUnipotent.Cayley.IsometricAction
+import CombUnipotent.Cayley.GroupProduct
+import CombUnipotent.Cayley.Projection
+import CombUnipotent.Cayley.Commutator
+import CombUnipotent.Cayley.Splitting
