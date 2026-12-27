@@ -4,7 +4,7 @@ import CombUnipotent.Theory.DistributionCharacter
 import CombUnipotent.Theory.CentralDuflo
 import CombUnipotent.Theory.InductionFrame
 import CombUnipotent.Cartans.RealMatrixPacketCount
-import CombUnipotent.Cartans.RealMatrixPacketCharacterInput
+import CombUnipotent.Cartans.RealMatrixPacketRegularCharacters
 import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
@@ -101,7 +101,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   jacobian : ∀ R ∈ D.groups, R.JacobianBound
   harishChandra : ∀ R ∈ D.groups, R.HarishChandra
   clifford : ∀ P ∈ D.restrictions, P.CliffordTheory
-  characterInput : ∀ P ∈ D.packets, P.CharacterInput
+  regularCharacters : ∀ P ∈ D.packets, P.RegularCharacters
   familyOrder : ∀ P ∈ D.packets, P.FamilyOrder
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
   aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
@@ -127,6 +127,10 @@ class LocalAssumptions (D : LocalData) : Prop where
     X.Additive
   normalizedTrace : ∀ {M G : Type} [Group M] [Group G] (p : CharacterSpace.Parabolic M G),
     p ∈ D.traceModels M G → p.Formula
+
+theorem LocalAssumptions.characterInput {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.CharacterInput :=
+  (LocalAssumptions.regularCharacters P h).characterInput
 
 theorem LocalAssumptions.fullCellTheory {D : LocalData} [LocalAssumptions D]
     (P : Packet) (h : P ∈ D.packets) : P.FullCellTheory :=
