@@ -4,6 +4,7 @@ import CombUnipotent.Theory.DistributionCharacter
 import CombUnipotent.Theory.CentralDuflo
 import CombUnipotent.Theory.InductionFrame
 import CombUnipotent.Cartans.RealMatrixPacketCount
+import CombUnipotent.Cartans.RealMatrixPacketCharacterInput
 import CombUnipotent.Theory.RealGroup
 import CombUnipotent.Theory.IndexTwo
 import CombUnipotent.Theory.PacketProof
@@ -100,12 +101,9 @@ class LocalAssumptions (D : LocalData) : Prop where
   jacobian : ∀ R ∈ D.groups, R.JacobianBound
   harishChandra : ∀ R ∈ D.groups, R.HarishChandra
   clifford : ∀ P ∈ D.restrictions, P.CliffordTheory
-  translation : ∀ P ∈ D.packets, P.Translation
-  filtration : ∀ P ∈ D.packets, P.Filtration
+  characterInput : ∀ P ∈ D.packets, P.CharacterInput
   familyOrder : ∀ P ∈ D.packets, P.FamilyOrder
-  weakDuals : ∀ P ∈ D.packets, P.WeakDuals
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
-  standard : ∀ P ∈ D.packets, P.matrixCartans.Standard
   aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
   aFiltration : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Filtration P
   aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
@@ -129,6 +127,30 @@ class LocalAssumptions (D : LocalData) : Prop where
     X.Additive
   normalizedTrace : ∀ {M G : Type} [Group M] [Group G] (p : CharacterSpace.Parabolic M G),
     p ∈ D.traceModels M G → p.Formula
+
+theorem LocalAssumptions.fullCellTheory {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.FullCellTheory :=
+  (LocalAssumptions.characterInput P h).fullCellTheory
+
+theorem LocalAssumptions.standard {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.matrixCartans.Standard :=
+  (LocalAssumptions.characterInput P h).standard
+
+theorem LocalAssumptions.cellTheory {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.CellTheory :=
+  (LocalAssumptions.fullCellTheory P h).cellTheory
+
+theorem LocalAssumptions.translation {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.Translation :=
+  (LocalAssumptions.cellTheory P h).translation
+
+theorem LocalAssumptions.filtration {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.Filtration :=
+  (LocalAssumptions.cellTheory P h).filtration
+
+theorem LocalAssumptions.weakDuals {D : LocalData} [LocalAssumptions D]
+    (P : Packet) (h : P ∈ D.packets) : P.WeakDuals :=
+  (LocalAssumptions.cellTheory P h).weakDuals
 
 theorem LocalAssumptions.unitaryFock {D : LocalData} [LocalAssumptions D]
     (M : UnitaryFock.System) (h : M ∈ D.unitarySystems) : M.StandardFock :=

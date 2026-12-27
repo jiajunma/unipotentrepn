@@ -1,4 +1,5 @@
-import CombUnipotent.Theory.PacketDet
+import CombUnipotent.Theory.Packet
+import CombUnipotent.Analysis.IntegralTenCharacter
 import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 /-! # The ideal in (2.2), the two-sided annihilator and the two summands for (12.2) -/
@@ -6,16 +7,8 @@ import Mathlib.RingTheory.TwoSidedIdeal.Operations
 noncomputable section
 
 namespace BMSZ.Theory
-open Analysis (Kind)
-open DualPart Orbit Counting Counting.BlockSigns
 open scoped Classical
-
-open Construction
-open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
-open scoped ComplexConjugate
-
-open Analysis.SectionTen
-open Filter Topology
+open Analysis.SectionTen.InductionStep
 
 namespace Annihilator
 

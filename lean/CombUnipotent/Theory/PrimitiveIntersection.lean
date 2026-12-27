@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.PrimitiveKernel
+import CombUnipotent.Theory.PacketDet
 
 /-! # Continuity and irreducibility turn an intersection condition into a union of packets -/
 

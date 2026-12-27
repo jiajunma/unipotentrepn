@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.CentralDuflo
 import CombUnipotent.Theory.PrimitiveKernel
+import CombUnipotent.Theory.PacketDet
 import CombUnipotent.Unitary.Infinitesimal
 
 /-! # The central kernel and the ideal in JAMS (2.2) for type A -/
