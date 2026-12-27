@@ -1,5 +1,6 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyChartInduced
 import CombUnipotent.Analysis.IntegralCycleFamilyDualRow
+import CombUnipotent.Analysis.IntegralCycleFamilyAdjoint
 
 /-! # The principal-series section chart from the parabolic comparison -/
 
@@ -103,8 +104,6 @@ inductive ParabolicSections (X : Smooth A) : Sections RG → Sections UG → Pro
     (hT₂ : R'.Differential {d | Direction d})
     (hσ : WeakOn M.L {d | Direction d}) (hπ : WeakOn N.L {d | Direction d})
     (hτ : WeakOn π₀ {d | Direction d}) (hτ' : WeakOn σ₀ {d | Direction d})
-    (c : Weak.covariance (Z.phase k).source X.π)
-    (c' : Weak.covariance (Z.phase i).target M.target)
     (w : Weak.ParabolicCycles Z u X.π M.target) :
     ParabolicSections X ⟨F',π₀⟩ (Sections.induced UG M.δ M.target)
 
@@ -120,11 +119,12 @@ theorem ParabolicSections.row {L : Sections RG} {Y : Sections UG}
   have : CompleteSpace X.E := r.complete
   cases z with
   | chart k u ψ hψ R R' hpr L₁ L₂ hpow hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
-      hd hd' hT₁ hT₂ hσ hπ hτ hτ' c c' w =>
+      hd hd' hT₁ hT₂ hσ hπ hτ hτ' w =>
     have := Chart.separated u L₂ hr'
     obtain ⟨d,hc⟩ := Chart.controlled u hsetup ht r.genuine Measure.haar ψ hψ hpow hdeck
     have hs := Chart.induced u R hpr hc hd hσ
-    have wave := transfer_of_row Z u r ψ hdeck R.right R.equivariance c c' hs
+    have wave := transfer_of_row Z u r ψ hdeck R.right R.equivariance
+      (Weak.adjoint (Z.phase k).source X.strong) (Weak.adjoint (Z.phase i).target hs) hs
       (Weak.ParabolicCycles.realCycles Z u hsetup ha w)
     exact .chart k u ψ hψ R R' hpr L₁ L₂ hpow hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
       (Chart.compact u hτ) (Chart.compact u hτ') hd hd' hT₁ hT₂
