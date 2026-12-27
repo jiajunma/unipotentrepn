@@ -35,11 +35,48 @@
   the height from the first column and add one in $B$.
 \end{proof}
 
-\begin{lemma}[Failure of the printed cut]
+\begin{theorem}[Exact error in the printed tail of Section 10.5]
+  \label{thm:printed_tail}
+  \lean{PBP.printedTail, PBP.endpointTail_length, PBP.endpointTail_two_c, PBP.endpointTail_perm_iff}
+  \lean{DualPart.printed_tie_D, DualPart.cutExcess, DualPart.cutExcess_zero, DualPart.printedTail_length_B, DualPart.printedTail_length_D}
+  \lean{DualPart.printedTail_length_iff, DualPart.printedTail_B_iff, DualPart.printedTail_D_iff}
+  \leanok
+  \uses{lem:selected_length, lem:d_interval, lem:weyl_columns}
+  For either $B$ label or type $D$, let $U$ be the multiset printed
+  below (10.7) and $V$ the corrected one. Then
+  \[
+    |U|-|V|=
+    \begin{cases}
+      (r_2-r_3)/2 & (2,3)\in\wp,\\
+      0 & (2,3)\notin\wp.
+    \end{cases}
+  \]
+  In $B$, the multisets agree exactly when $(2,3)\notin\wp$.
+  In $D$, agreement also requires that whenever the printed
+  endpoint test succeeds, the excess in the first left column
+  contains no $c$. If this last condition fails, $U$ contains
+  exactly two copies of $c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A selected pair has positive even difference. In $B$ the printed
+  height is then $r_3/2$ and the correct height is $r_2/2$.
+  In $D$ both paired rows are positive and odd, so the respective
+  heights are $(r_3-1)/2$ and $(r_2-1)/2$. Without the exchange
+  the heights agree. The column test $c_2(\iota)=c_1(\jmath)+1$
+  is equivalent to $r_2=r_3>0$, so the endpoint discrepancy can
+  occur only when the heights agree. Both rules replace at most
+  the first excess letter, an $r$. By Lemma~\ref{lem:d_interval}
+  the printed rule alone replaces it when a $c$ already occurs.
+  The column condition allows exactly one such old $c$. The
+  empty $D$ convention gives the single letter $d$ on both sides.
+\end{proof}
+
+\begin{lemma}[Two instances of the height discrepancy]
   \label{lem:selected_witness}
   \lean{DualPart.CutExample.selected_B, DualPart.CutExample.selected_D}
   \leanok
-  \uses{lem:selected_length}
+  \uses{thm:printed_tail}
   In $B^+$ take $(2,2)$ and the single row $sr$ in $Q$.
   In $D$ take $(3,3,1,1)$ and two rows $sr$ in $P$.
   In each case select $(2,3)$. The printed cut gives two
@@ -369,6 +406,38 @@ its painting side for good parity.
   only term is in $\{d\}$.
 \end{proof}
 
+\begin{corollary}[The primitive test and ordered coefficients of Proposition 10.11]
+  \label{cor:primitive_coeff}
+  \lean{DualPart.step_primitive, DualPart.prop_10_11_primitive, DualPart.prop_10_11_expanded, DualPart.prop_10_11_coefficient}
+  \lean{SignatureCounts.nuSum, SignatureCounts.nuSum_succ, SignatureCounts.evaluate_nuTerms, SignatureCounts.evaluate_shift, SignatureCounts.evaluate_append, SignatureCounts.tailFactor, SignatureCounts.blockedFactor, SignatureCounts.singleFactor, SignatureCounts.evaluate_tailD, SignatureCounts.evaluate_blocked, SignatureCounts.evaluate_singleB}
+  \lean{SignatureCounts.tailInterval, SignatureCounts.tailTerms, SignatureCounts.tailTerms_nodup, SignatureCounts.mem_tailTerms, SignatureCounts.tailSum, SignatureCounts.coeff_tail_product}
+  \leanok
+  \uses{thm:all_recurrences}
+  Let $x,y$ be the first two rows of a good-parity input of type
+  $B$ or $D$, $k=(x-y)/2+1$ and $z=y-1$.
+  The two branches use membership of $(2,3)$ in the primitive set.
+  In tail class $d$, $\{r,c\}$ or $s$, respectively, let the index $i$
+  range over
+  \[
+    [1,2k-1-e],\qquad [1,2k-e],\qquad \{0\}.
+  \]
+  For the requested signature $(p,q)$, sum the inner coefficients at
+  $(p-z-i,q-z-2k+i)$, omitting negative coordinates.
+  In the primitive branch take all inner classes with $e=0$.
+  In the other branch add class $d$ with $e=0$ and class
+  $\{r,c\}$ with $e=1$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The strict inequality at the second row detects the primitive pair
+  except at the last two rows in type $D$. There the inner triple
+  is $(1,0,0)$, so both rules coincide. Each tail is a disjoint union
+  of shifted geometric sums. Each first exponent in the displayed
+  interval occurs once and determines the second by total degree $2k$.
+  Multiplication by the common factor shifts both indices by $z$.
+  The polynomial identities hold over any commutative semiring.
+\end{proof}
+
 \begin{theorem}[All signatures of the zero dual orbit in type D]
   \label{thm:zero_distribution}
   \lean{BMSZ.Counting.SplitZero.multiplicity, BMSZ.Counting.SplitZero.coefficient, BMSZ.Counting.SplitZero.distribution, BMSZ.Counting.count?_zero_D}
@@ -386,4 +455,92 @@ its painting side for good parity.
   $S_n=nu^{n-1}+(n-1)u^n$. Matching every coefficient with the
   list of signatures proves equality up to permutation, including
   all repeated signatures.
+\end{proof}
+
+\section{Which shifts reproduce the ordered signatures?}
+
+\begin{lemma}[Support of each tail class]
+  \label{lem:tail_class_positive}
+  \lean{SignatureCounts.Triple.seriesAt, DualPart.recurse_tail_positive, DualPart.byTail_positive, DualPart.byTail_degree, DualPart.orderedPaintings, DualPart.byTail_card}
+  \leanok
+  \uses{cor:primitive_coeff, lem:selected_class, def:sc_step}
+  Fix a nonempty good-parity dual partition $\lambda$ of type
+  $B$ or $D$ and an admissible selection $\wp$. In type $B$ take
+  both labels together. Each class $\{d\},\{r,c\},\{s\}$ has a
+  nonzero signature polynomial, homogeneous of degree
+  $N=|\lambda|+1$ in type $B$ and $N=|\lambda|$ in type $D$.
+  Each coefficient counts the distinct paintings of that class
+  and ordered signature on the selected shapes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature formula gives the degree of each painting.
+  Filtering the list of paintings, which has no repetitions,
+  gives the coefficient as a cardinality. For positivity use
+  the recurrence with the strict inequality test and induct by
+  deleting two rows. A single positive $B$ row has even length
+  at least two, so all three initial polynomials are nonzero.
+  An admissible $D$ partition cannot have just one row.
+  For a pair the three unrestricted tail factors $T_k$ are
+  nonzero since $k\ge 1$. If deletion leaves the empty diagram,
+  the strict inequality holds and the inner total is positive.
+  Otherwise the inner $d$ class is already nonempty by induction,
+  so its contribution suffices in either branch.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the shift in Proposition 10.11]
+  \label{thm:shift_rigidity}
+  \lean{SignatureCounts.seriesAt_shift, DualPart.proposedSeries, DualPart.proposed_correct, DualPart.proposed_shift, DualPart.proposed_mass, DualPart.proposed_degree}
+  \lean{DualPart.proposed_coefficient, DualPart.proposed_failure, DualPart.shift_iff_dimension, DualPart.shift_iff}
+  \leanok
+  \uses{lem:tail_class_positive, cor:primitive_coeff}
+  Assume $r_2(\lambda)>0$. Take one of the three classes or
+  their sum, and denote the corresponding polynomial by $F$.
+  Let $F_z$ be the right hand side of Proposition~10.11 with
+  exponent $z\in\mathbb N$, testing $(2,3)$ in the primitive set
+  and using the actual inner counts at $\check\nabla^2(\wp)$.
+  All coefficients agree with those of $F$ if and only if
+  $z=r_2(\lambda)-1$. The criterion is unchanged if we compare
+  only signatures $(p,q)$ with $p+q=N$. For every other shift
+  all coefficients of $F_z$ at those signatures vanish.
+  For every $z$ one has $F_z(1,1)=F(1,1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $a=r_2(\lambda)-1$. Corollary~\ref{cor:primitive_coeff}
+  gives $F_a=F$. Changing the common exponent simply translates
+  each occurrence of a monomial, preserving its multiplicity.
+  Thus every exponent pair $(p,q)$ in $F_z$ satisfies
+  $p+q+2a=N+2z$. If $z\ne a$, the two supports are disjoint.
+  Lemma~\ref{lem:tail_class_positive} supplies a positive
+  coefficient of $F$ in degree $N$ even for a single class.
+\end{proof}
+
+\begin{corollary}[Exact range of the two printed formulas]
+  \label{cor:printed_shift_range}
+  \lean{DualPart.dualFirstColumn, DualPart.dualFirstColumn_eq, DualPart.printedExponent, DualPart.printedExponent_eq_iff}
+  \lean{DualPart.printed_recurrence_iff, DualPart.printed_signature_iff, DualPart.printed_recurrence_D_iff}
+  \leanok
+  \uses{thm:shift_rigidity}
+  Let $m=c_1(\lambda)$ be the number of positive rows.
+  The printed formula in [BMSZb, v4, pp.~72--73] gives
+  the correct counts at all signatures precisely when
+  \[
+    r_2(\lambda)=
+    \begin{cases}
+      m+1 & \text{if $(2,3)$ is primitive},\\
+      m & \text{otherwise}.
+    \end{cases}
+  \]
+  Outside this range it agrees at an individual signature of
+  dimension $N$ exactly when the corresponding set of paintings
+  is empty. In type $D$ only the first case can give agreement
+  at all signatures.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The printed exponents are $m$ and $m-1$ respectively.
+  Equate each with $r_2(\lambda)-1$ and apply
+  Theorem~\ref{thm:shift_rigidity}. In type $D$ the row count
+  $m$ is even and $r_2(\lambda)$ is odd.
 \end{proof}

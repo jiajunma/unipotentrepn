@@ -58,6 +58,432 @@
   so class $\{s\}$ is equivalent to $x_{\tau'}=s$.
 \end{proof}
 
+\section{The primitive pair and the fibres in Proposition 10.12}
+
+\begin{theorem}[The two branches of Proposition 10.12]
+  \label{thm:cm_primitive}
+  \lean{DualPart.cm_primitive_iff, DualPart.byTail_s_empty_iff, DualPart.byTail_class_iff, DualPart.prop_10_12_expanded, DualPart.prop_10_12_branch_iff, DualPart.prop_10_12_strict}
+  \lean{DualPart.prop_10_12_positive, DualPart.cm_signature_positive_iff}
+  \leanok
+  \uses{thm:all_recurrences, lem:tail_class_positive}
+  Let $(a,\lambda)$ be a nonempty good-parity input of type $C$ or
+  $\widetilde C$, with any selection $\wp$. Let $F_d,F_{rc},F_s$ be
+  the three polynomials for $\lambda$ with the descended selection,
+  of type $D$ or $B$ respectively. Write $F=F_d+F_{rc}+F_s$ and let
+  $P$ mean that $(1,2)$ belongs to the primitive set of $(a,\lambda)$.
+  The number of source paintings is
+  \[
+    M=\begin{cases}
+      F(1,1)&\text{if }P,\\
+      F_{rc}(1,1)+F_d(1,1)&\text{otherwise}.
+    \end{cases}
+  \]
+  It is positive and occurs entirely at the diagonal signature
+  given by the size of the bipartition. Choosing the opposite
+  branch gives the same count exactly for a single row of type $C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $r_1(\varnothing)=0$. The primitive test is $a>r_1(\lambda)$
+  together with $\lambda\ne\varnothing$ or type $\widetilde C$.
+  Indeed, a drop to zero has even size only in $\widetilde C$.
+  Theorem~\ref{thm:all_recurrences} gives the stated evaluations.
+  Their difference is $F_s(1,1)$. All classes occur for nonempty
+  $\lambda$. At the empty $D$ diagram only $d$ occurs, and at the
+  empty $B$ diagram precisely $rc$ and $s$ occur. Thus the test
+  $a>r_1(\lambda)$ always gives the correct number, including the
+  single odd row where the tests differ.
+\end{proof}
+
+\begin{theorem}[Counts at each descended signature]
+  \label{thm:cm_primitive_fibre}
+  \lean{DualPart.Counting.cmDescend_primitive, DualPart.Counting.cmFibre, DualPart.Counting.cmFibre_card, DualPart.Counting.cmFibre_coeff, DualPart.Counting.cmFibre_independent}
+  \lean{DualPart.Counting.cmFibre_nonempty_iff, DualPart.Counting.cmFibre_s_iff}
+  \leanok
+  \uses{thm:cm_primitive, thm:counting_cm_image, lem:tail_class_positive}
+  For $c\in\{d,rc,s\}$ let $M_c(i,j)$ count the source paintings
+  whose descent has class $c$ and ordered signature $(i,j)$. Then
+  \[
+    M_c(i,j)=\begin{cases}
+      [p^iq^j]F_c & \text{if }P\text{ or }c\ne s,\\
+      0 & \text{otherwise}.
+    \end{cases}
+  \]
+  These numbers are independent of $\wp$. In particular the image
+  contains a painting of class $s$ if and only if $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:counting_cm_image} descent is injective and
+  excludes $s$ at a tie. The extra exclusion prescribed by $P$ for
+  the last odd row is vacuous. Restrict the injection to the two
+  specified statistics. Its image consists of all paintings counted
+  by the displayed coefficient in an allowed class and is empty
+  otherwise. Selection independence follows from the classwise
+  recurrence. The terminal supports in Theorem~\ref{thm:cm_primitive}
+  account for both empty diagrams.
+\end{proof}
+
+\begin{corollary}[Summing over real forms]
+  \label{cor:cm_signature_sum}
+  \lean{SignatureCounts.classSum, SignatureCounts.readCM_classSum, SignatureCounts.degreeSum, SignatureCounts.degreeSum_eq}
+  \lean{DualPart.byTail_degreeSum, DualPart.sum_orderedPaintings, DualPart.prop_10_12_signature_sum, DualPart.Counting.sum_cmFibre}
+  \leanok
+  \uses{thm:cm_primitive_fibre}
+  Write $N$ for the dimension of the descended orthogonal space and put
+  $L_N(G)=\sum_{i=0}^N[p^iq^{N-i}]G$. Then $L_N(F_c)=F_c(1,1)$
+  for every class. Summing over the allowed classes gives $M$,
+  equivalently $\sum_c\sum_{i=0}^N M_c(i,N-i)=M$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Homogeneity places the entire support in the indicated finite
+  range. Each painting contributes once, even at the endpoints
+  where one coordinate vanishes.
+\end{proof}
+
+\begin{corollary}[One substitution of Proposition 10.11]
+  \label{cor:cm_substitution}
+  \lean{DualPart.proposed_degreeSum, DualPart.cmAfterStep, DualPart.cmAfterStep_one, DualPart.cmAfterStep_degreeSum, DualPart.cmAfterStep_iff, DualPart.cmAfterStep_printed_iff}
+  \leanok
+  \uses{cor:cm_signature_sum, thm:shift_rigidity, cor:printed_shift_range}
+  Suppose $\lambda$ has two or more rows. Substitute the right hand
+  side of Proposition 10.11 with common shift $z$ for each $F_c$,
+  taking the actual inner polynomials. Evaluation at $(1,1)$ still
+  gives $M$ for every $z$. Summing with $L_N$ gives $M$ precisely
+  when $z=r_2(\lambda)-1$, and otherwise gives zero.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:shift_rigidity} in each retained class.
+  The two outcomes are distinct since $M>0$. For the printed
+  shift use Corollary~\ref{cor:printed_shift_range} on $\lambda$.
+\end{proof}
+
+\subsection{The metaplectic label in (10.5) and (10.6)}
+
+\begin{lemma}[The first-column test]
+  \label{lem:selected_tag}
+  \lean{DualPart.Counting.firstHas, DualPart.Counting.naiveM_tag, DualPart.Counting.undoCM_M_first}
+  \lean{DualPart.Counting.cmDescend_M_selected, DualPart.Counting.cmDescend_M_absent, DualPart.Counting.cmDescend_M_tag_eq_naive_iff}
+  \leanok
+  \uses{def:counting_cm, prop:pair_shift_first}
+  Let $\tau$ be a painting of a good-parity $\widetilde C$ input
+  with selection $\wp$. Write $P_1,Q_1$ for the first columns of
+  its two paintings. The label $\gamma'$ of $\tau'=\nabla\tau$
+  in (10.6) satisfies
+  \[
+    \gamma'=B^-\quad\Longleftrightarrow\quad
+    \begin{cases}
+      d\in Q_1 &\text{if }(1,2)\in\wp,\\
+      c\in P_1 &\text{if }(1,2)\notin\wp .
+    \end{cases}
+  \]
+  In the complementary cases $\gamma'=B^+$. With $(1,2)$ selected,
+  reading (10.5) directly on $\tau$ gives the correct label exactly
+  when $c\in P_1\Longleftrightarrow d\in Q_1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply (10.5) to the argument of naive descent in (10.6).
+  Selecting $(1,2)$ requires the inverse of (10.3)--(10.4) first.
+  This exchanges the two first columns, translates $d$ into $c$
+  and $c$ into $d$, and leaves every later column in place.
+  With $(1,2)$ absent the argument is $\tau$ itself.
+\end{proof}
+
+\begin{theorem}[The unshifted test and the tail in (10.7)]
+  \label{thm:selected_tag_pairs}
+  \lean{DualPart.Counting.naiveM_first_d, DualPart.Counting.cmDescend_M_original_c, DualPart.Counting.firstHas_B_iff, DualPart.Counting.cmDescend_M_original_tail}
+  \lean{DualPart.Counting.cmDescend_M_tag_pairs, DualPart.Counting.cmDescend_M_tag_failures, DualPart.Counting.cmDescend_M_tag_all_iff, DualPart.Counting.cmDescend_M_unshifted_injective_iff}
+  \leanok
+  \uses{lem:selected_tag, lem:selected_class, thm:counting_cm_image, thm:cm_primitive, thm:cm_primitive_fibre}
+  Fix a nonempty good-parity $\widetilde C$ input and an admissible
+  $\wp$. Let $\widehat\gamma$ be the label obtained by reading (10.5)
+  on the original painting $\tau$, and keep the two painted diagrams
+  $P',Q'$ of (10.6). If $(1,2)\in\wp$, then
+  \[
+    \widehat\gamma=B^- \quad\Longleftrightarrow\quad
+    x_{\tau'}=d,\qquad
+    2\,\#\{\tau:\widehat\gamma\ne\gamma'\}
+    =\#\operatorname{PBP}_{\widetilde C}(\check{\mathcal O},\wp).
+  \]
+  The map $\tau\mapsto(P',Q',\widehat\gamma)$ is injective
+  exactly when $(1,2)\notin\wp$. This is also the precise condition
+  for $\widehat\gamma=\gamma'$ throughout the family.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Suppose $(1,2)\in\wp$. The inverse change translates the
+  original $c$ test into a $d$ test on the right. Naive descent
+  preserves all right-hand $d$ entries and creates none.
+  By Lemma~\ref{lem:selected_class}, the first column of $Q'$
+  contains $d$ exactly when the corrected tail ends in $d$.
+
+  Selection implies primitivity, so the first row is strictly
+  longer than the second. Descent gives a
+  bijection onto the entire smaller $B$ family by
+  Theorem~\ref{thm:counting_cm_image}. Exchange $B^+$ and $B^-$
+  at fixed $P',Q'$ and lift back. This pairs the sources without
+  fixed points. Within each pair $\widehat\gamma$ is constant
+  and $\gamma'$ takes both values, so exactly one label is wrong
+  and the two displayed outputs coincide. The source is nonempty
+  by Theorem~\ref{thm:cm_primitive}. With $(1,2)$ absent the labels
+  agree by Lemma~\ref{lem:selected_tag} and injectivity follows
+  from Theorem~\ref{thm:counting_cm_image}.
+\end{proof}
+
+\section{The accumulated shift in a full expansion}
+
+\begin{theorem}[Repeated substitution in Proposition 10.11]
+  \label{thm:iterated_shift}
+  \lean{DualPart.Iteration.expand, DualPart.Iteration.total, DualPart.Iteration.required, DualPart.Iteration.expand_shift, DualPart.Iteration.expand_required, DualPart.Iteration.expand_actual}
+  \lean{DualPart.Iteration.expand_one, DualPart.Iteration.expand_degree, DualPart.Iteration.expand_degreeSum, DualPart.Iteration.expand_iff}
+  \leanok
+  \uses{cor:primitive_coeff, lem:tail_class_positive, cor:cm_signature_sum}
+  For a good-parity $B$ or $D$ partition $\lambda$ of length $m$,
+  put $h=\lfloor m/2\rfloor$. Expand down to the empty or one-row
+  initial value, making the primitive test at each step. Prescribe
+  any common shift for each successive diagram. Write $Z$ for their
+  sum and $A=\sum_{j=1}^h(r_{2j}(\lambda)-1)$. For each class and
+  for their sum, the expansion gives every ordered coefficient
+  correctly if and only if $Z=A$. Its value at $(1,1)$ is always
+  correct. Its sum in the prescribed degree is zero if $Z\ne A$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both branches are linear in the inner polynomials. A common factor
+  $(pq)^d$ on them combines with the current factor $(pq)^z$ to give
+  $(pq)^{z+d}$. Induction therefore identifies the expansion with
+  $(pq)^Z$ times the expansion with all shifts zero. The corrected
+  expansion uses $(pq)^A$ and gives the actual polynomials for every
+  selection. Every term of the proposed expansion has degree
+  $N+2(Z-A)$. For a nonempty input each actual class is nonzero,
+  and for the empty input both sums of shifts vanish.
+\end{proof}
+
+\begin{corollary}[Closed criterion for the printed shifts at every step]
+  \label{cor:iterated_printed}
+  \lean{DualPart.Iteration.primitive_card_step, DualPart.Iteration.printed, DualPart.Iteration.evenRowSum, DualPart.Iteration.total_required, DualPart.Iteration.total_printed, DualPart.Iteration.total_printed_iff, DualPart.Iteration.expand_printed_iff}
+  \lean{DualPart.Iteration.readExpansion, DualPart.Iteration.readExpansion_one, DualPart.Iteration.readExpansion_degreeSum, DualPart.Iteration.readExpansion_iff, DualPart.Iteration.readExpansion_printed_iff}
+  \leanok
+  \uses{thm:iterated_shift, thm:cm_primitive}
+  Let $I$ denote the primitive set of $\lambda$ in its orthogonal
+  type. The fully expanded printed formulas give all coefficients
+  correctly exactly when
+  \[
+    \sum_{j=1}^h r_{2j}(\lambda)=h(m-h+1)+|I|.
+  \]
+  The same criterion applies to computing $M$ by summing the full
+  expansion over the real forms of $\lambda$. Evaluation at $(1,1)$
+  always computes $M$, for any shifts.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Deleting two rows removes just the first potential primitive pair
+  and renumbers every surviving pair. The printed shifts sum to
+  $\sum_{j=0}^{h-1}(m-2j-1)+|I|=h(m-h)+|I|$.
+  Equate this with $A$ in Theorem~\ref{thm:iterated_shift}.
+  For a symplectic or metaplectic source $(a,\lambda)$ apply the
+  theorem to the retained classes and use $M>0$.
+\end{proof}
+
+\section{Which ordered signatures occur?}
+
+Fix an admissible good-parity partition $\lambda$ of type $B$ or $D$
+and any primitive selection. Write $N$ for the dimension of the real
+orthogonal space. The two labels in type $B$ are initially taken together.
+All intervals below are integer intervals in the first coordinate $i$
+of an ordered signature $(i,N-i)$. An interval whose endpoints are
+reversed is empty.
+
+\begin{lemma}[Intervals in the polynomial recurrence]
+  \label{lem:signature_bands}
+  \lean{SignatureCounts.Band, SignatureCounts.Band.mem_product, SignatureCounts.Band.mul, SignatureCounts.Bands, SignatureCounts.Bands.all, SignatureCounts.Bands.single, SignatureCounts.bands_strict, SignatureCounts.bands_tied}
+  \leanok
+  \uses{cor:primitive_coeff}
+  Write $[a,b]_n$ for all exponent pairs of degree $n$ with first
+  coordinate at least $a$ and second coordinate at least $b$.
+  Suppose the supports in classes $d,rc,s$ are respectively
+  \[
+     [t+1,t+1]_n,\qquad [t+1,t]_n,\qquad [t,t+e]_n,
+     \qquad 2t+e\le n.
+  \]
+  Their union is $[t,t]_n$. A single $B$ row of length $2k$ starts
+  with $(n,t,e)=(2k+1,0,2k+1)$, also covering the empty $B$ diagram
+  at $k=0$. For tail parameter $k\ge1$ and shift $z$, the new
+  degree is $2z+2k+n$, and the new pair of bounds is
+  \[
+     (t',e')=\begin{cases}
+        (t+z,2k)&\text{at a strict drop},\\
+        (t+z+1,2k-1)&\text{at a tie, provided }2t+2\le n.
+     \end{cases}
+  \]
+  At a strict drop only the old union is needed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Nonempty intervals multiply by adding the two lower bounds and
+  the degrees. In the first coordinate this is the sum of two
+  integer intervals. The shift adds $z$ to each bound.
+  Apply this rule to the three unrestricted and restricted tails of
+  Corollary~\ref{cor:primitive_coeff}. At a tie the unrestricted
+  product with the inner $d$ class already fills the new $d$
+  interval, even if the restricted $d$ factor is empty. For $rc$
+  and $s$ the restricted product with the inner $rc$ class
+  supplies the smaller lower bound on the second coordinate.
+\end{proof}
+
+\begin{theorem}[Exact support for every selection]
+  \label{thm:signature_bands}
+  \lean{DualPart.signatureMin, DualPart.sGap, DualPart.recurse_bands, DualPart.recurse_all_band, DualPart.signatureMin_eq, DualPart.signatureBounds}
+  \lean{DualPart.byTail_band, DualPart.ordered_nonempty_iff, DualPart.bd_signature_iff, BMSZ.Counting.bdCount_positive_iff}
+  \leanok
+  \uses{lem:signature_bands, lem:tail_class_positive, thm:iterated_shift, cor:iterated_printed}
+  Extend the row sequence by zeros. Put $I=\mathrm{PP}_\star(\lambda)$
+  and define
+  \[
+     L=\sum_{j\ge1}r_{2j}-|I|-
+       \mathbf{1}_{\{\star=D,\ \lambda\ne\varnothing\}},\qquad
+     U=N-L,\qquad
+     g=r_1-r_2+1+\mathbf{1}_{\{r_2>r_3\}}.
+  \]
+  The actual paintings at the given ordered signature form a
+  nonempty set exactly on the following intervals.
+  \[
+    \begin{array}{c|cccc}
+       &\text{all}&d&rc&s\\ \hline
+      i &[L,U]&[L+1,U-1]&[L+1,U]&[L,U-g]
+    \end{array}
+  \]
+  For empty $D$, the only painting has signature $(0,0)$ and class $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Delete the first two rows, adding $r_2-1$ to the inner minimum at
+  a strict drop $r_2>r_3$ and $r_2$ otherwise. This follows from
+  Lemma~\ref{lem:signature_bands} with $2k=r_1-r_2+2$ and $z=r_2-1$.
+  At a tie the inner diagram is nonempty, hence its $d$ interval
+  is nonempty and $2t+2\le n$. A final $D$ pair uses the strict
+  rule with inner union $[0,0]_0$. By good parity the strict drops
+  at even indices are exactly the primitive pairs, with the extra
+  drop to zero for nonempty $D$. Summing the increments gives $L$.
+  The coefficient identities give the same support for every
+  selection and identify each coefficient with the actual cardinality.
+\end{proof}
+
+\section{Resolving the two labels in type B}
+
+\begin{lemma}[A polynomial identity]
+  \label{lem:signature_adjacent}
+  \lean{SignatureCounts.Adjacent, SignatureCounts.Adjacent.congr, SignatureCounts.Adjacent.add, SignatureCounts.Adjacent.mul_right, SignatureCounts.Adjacent.mul_left, SignatureCounts.Adjacent.left_zero, SignatureCounts.Adjacent.right_zero, SignatureCounts.Adjacent.next, SignatureCounts.Adjacent.mem_next, SignatureCounts.Adjacent.unique}
+  \lean{SignatureCounts.adjacent_single, SignatureCounts.adjacent_tail, SignatureCounts.adjacent_blocked, SignatureCounts.adjacent_step, DualPart.byTail_adjacent}
+  \leanok
+  \uses{cor:primitive_coeff, thm:all_recurrences}
+  For every $B$ diagram and every nonempty $D$ diagram,
+  \[
+     qF_{rc}=p(F_d+F_s).
+  \]
+  More generally a pair of polynomials $(P,Q)$ satisfying $qP=pQ$
+  is uniquely determined by its sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Separate the first term of each geometric sum in the single-row
+  and both two-row tail formulas. This gives the identity in all
+  three cases. Addition and multiplication by any common polynomial
+  preserve it. For uniqueness, $P$ has zero coefficient at first
+  exponent zero, and $[p^{i+1}q^j]P=[p^iq^{j+1}]Q$. Knowing $P+Q$
+  therefore determines both polynomials by induction on $i$.
+\end{proof}
+
+\begin{corollary}[The label totals]
+  \label{cor:signature_labels}
+  \lean{DualPart.flipB, DualPart.flipB_signature, DualPart.flipB_d, DualPart.label_adjacent, DualPart.label_d_adjacent, DualPart.label_split, DualPart.label_plus_iff, DualPart.label_minus_iff}
+  \leanok
+  \uses{lem:signature_adjacent, thm:signature_bands}
+  In type $B$ the total polynomial for label $+$ is $F_{rc}$ and that
+  for label $-$ is $F_d+F_s$. Their respective supports are
+  $[L+1,U]$ and $[L,U-1]$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Interchanging the label preserves the paintings of the two diagrams.
+  It sends $(i+1,j)$ to $(i,j+1)$ and preserves membership in class $d$.
+  Thus the two label polynomials satisfy the relation of
+  Lemma~\ref{lem:signature_adjacent} and have the required sum.
+\end{proof}
+
+\begin{theorem}[Fixed label and fixed class]
+  \label{thm:signature_labels}
+  \lean{SignatureCounts.split_d_strict, SignatureCounts.split_d_tied, SignatureCounts.split_d_single, DualPart.Labels.terms, DualPart.Labels.oddRectangle, DualPart.Labels.d_adjacent}
+  \lean{DualPart.Labels.plus_d_iff, DualPart.Labels.plus_s_empty, DualPart.Labels.minus_s_iff, DualPart.Labels.minus_d_iff, DualPart.Labels.minus_cr_eq_plus_d, DualPart.Labels.minus_cr_iff}
+  \lean{DualPart.Labels.plus_cr_relation, DualPart.Labels.plus_cr_iff, DualPart.Labels.plus_cr_support, DualPart.Labels.fibre_nonempty_iff}
+  \leanok
+  \uses{cor:signature_labels}
+  The intervals for the two labels are
+  \[
+    \begin{array}{c|ccc}
+       &d&rc&s\\ \hline
+      + &[L+2,U-1]&[L+1,U]&\varnothing\\
+      - &[L+1,U-2]&[L+2,U-1]&[L,U-g].
+    \end{array}
+  \]
+  Impose the following additional restrictions. For a rectangle with
+  an odd number of rows, $i$ is even in $(+,d)$ and $(-,rc)$ and
+  odd in $(-,d)$. For one row, $i$ is odd in $(+,rc)$.
+  The polynomials for $(+,d)$ and $(-,rc)$ are equal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $d$ split the two-row formula into the two summands related
+  by $qP=pQ$. At a strict drop, the plus summand is the unrestricted
+  $d$ factor times the inner $rc$ polynomial with the common shift.
+  At a tie it is the unrestricted $d$ factor times the inner plus
+  $d$ polynomial, together with the $p^2q^2\nu_{k-2}$ term times
+  the inner $rc$ polynomial, again shifted.
+  If $k\ge2$, the first product fills all its allowed indices.
+  Indeed choose an inner $d$ term with tail exponent between $2$
+  and $2k-1$. If the inner label is minus, change it to plus and
+  lower the first tail exponent by one. At a tie with $k=1$ the
+  formula merely translates the inner plus $d$ interval by the
+  even row length. Thus the parity restriction of the initial
+  single row survives exactly for an odd number of equal rows.
+  Label change gives the minus $d$ statement.
+
+  The extra symbol for label plus is larger than $s$, so all $s$
+  terms have label minus. Subtracting the plus $rc$ terms from the
+  label identity yields $F_{-,rc}=F_{+,d}$. Finally
+  $qF_{+,rc}=p(F_{+,d}+F_s)$. For at least two rows the $s$ interval
+  contains two consecutive indices. For a rectangle with at least
+  three rows, $g=1$ and the shifted $s$ interval fills the entire
+  required range. For one row the shifted $s$ term supplies $i=1$
+  and the shifted plus $d$ terms supply the remaining odd indices.
+\end{proof}
+
+\begin{corollary}[All valid mixed-parity orthogonal inputs]
+  \label{cor:signature_mixed}
+  \lean{BMSZ.Counting.orthogonalMin, BMSZ.Counting.count_orthogonal_positive, BMSZ.Counting.coherent_orthogonal_nonempty, BMSZ.Counting.count?_orthogonal_positive}
+  \leanok
+  \uses{thm:signature_bands, thm:validated_count}
+  Let $\lambda_g$ be the good part and $n_b$ half the size of the bad
+  part. For a valid orthogonal dual orbit and ordered real form $(i,j)$,
+  the combinatorial index set of Corollary 8.7 is nonempty exactly when
+  \[
+      \min(i,j)\ \ge\ n_b+L(\lambda_g).
+  \]
+  The validated count returns a positive value precisely for valid
+  inputs satisfying this inequality, independently of the branch.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The two general linear contributions to the coordinates are both
+  $n_b$. If either coordinate is too small there is no relevant
+  index. Otherwise both the general linear count and the decoration
+  factor are positive. Apply Theorem~\ref{thm:signature_bands} to
+  $(i-n_b,j-n_b)$ on $\lambda_g$.
+\end{proof}
+
 \section{Two rows in the orthogonal types}
 
 \begin{lemma}[Removing just the first decision]
@@ -77,6 +503,32 @@
   exchange at index zero. For $B$ use the equivalence separately
   at the two labels and take their disjoint union. For $D$
   use the inverse of the two-column change at that index.
+\end{proof}
+
+\begin{theorem}[Existence and uniqueness of the column in (10.7)]
+  \label{thm:tail_legality}
+  \lean{DualPart.Counting.TailColumn, DualPart.Counting.FitsTail, DualPart.Counting.FitsTail.length, DualPart.Counting.FitsTail.count_c, DualPart.Counting.FitsTail.unique}
+  \lean{DualPart.Counting.selectedTail_fits, DualPart.Counting.selectedTail_unique, DualPart.Counting.printedTail_test, DualPart.Counting.printedTail_fits_iff}
+  \leanok
+  \uses{lem:counting_bd_erase, thm:printed_tail, thm:bd_map}
+  On each good-parity $B,D$ shape with any primitive selection, the
+  corrected multiset determines exactly one legal $D$ column of length
+  $k$. The printed multiset gives a legal column of this length if and
+  only if it has $k$ letters and contains at most one $c$. Whenever
+  it does, it gives the same column as the corrected rule.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Erasing the first decision preserves the corrected word exactly.
+  The resulting word is a tail from Section 11.2 of [BMSZ], except
+  for empty $D$, where the formal letter $d$ is legal. Sort its letters
+  by layer as in Theorem~\ref{thm:bd_map}. The column conditions give
+  existence and the order determines every cell. This also applies
+  when the input has fewer than two rows.
+
+  Every legal column passes the two tests. Conversely the length test
+  excludes the exchanged cut and the count of $c$ excludes precisely
+  the remaining endpoint error, by Theorem~\ref{thm:printed_tail}.
 \end{proof}
 
 \begin{definition}[Descent by a change of shape]
@@ -248,4 +700,151 @@
   two-cell correction replaces $cd$ by $rr$ or $rc$, respectively.
   The right dot counts agree on the retained rows by the
   interlacing inequalities, so the right painting is naive.
+\end{proof}
+
+\section{Exact support for a fixed real form}
+
+\begin{lemma}[Every even coordinate in the cut interval occurs]
+  \label{lem:q_cut_interval}
+  \lean{Quaternionic.positive_range}
+  \leanok
+  \uses{def:qsplits}
+  Suppose $a_i\le b_i$ for all $i$. A choice of cuts
+  $0\le u_i\le b_i-a_i$ with $\sum_i 2(a_i+u_i)=p$ exists exactly when
+  \[
+    p\equiv 0\pmod 2,\qquad 2\sum_i a_i\le p\le 2\sum_i b_i.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Necessity follows by summing the bounds on each cut. Start with
+  $p/2-\sum_i a_i$ units to distribute. Put as many as possible into
+  the first cut, up to $b_0-a_0$. The remaining amount is nonnegative
+  and at most the sum of the remaining capacities. Induct on the number
+  of cuts, starting from the empty sum.
+\end{proof}
+
+\begin{theorem}[Product and support in type $C^*$]
+  \label{thm:q_C_support}
+  \lean{Quaternionic.lowerC, Quaternionic.rowProduct, Quaternionic.series_product, Quaternionic.countC_product}
+  \lean{Quaternionic.card_ExtC, Quaternionic.countC_positive_iff, Quaternionic.fibre_C_nonempty}
+  \leanok
+  \uses{lem:q_cut_interval, thm:qseries, lem:qinput, cor:qreal, lem:dense_signatures}
+  Let $r=(r_1,\ldots,r_{2d+1})$ be a good dual partition of type
+  $C^*$. Write $N=|r|-1$, and put
+  \[
+    L_*(r)=\sum_{j=1}^d(r_{2j}+1),\qquad
+    P(r)=\frac{r_{2d+1}+1}{2}
+          \prod_{j=1}^d \frac{r_{2j-1}-r_{2j}}2 .
+  \]
+  If a complete pair is equal the entire polynomial vanishes.
+  Otherwise, writing $c_r(p,q)$ for the fixed-form count, one has
+  \[
+    \sum_{p=0}^{N} c_r(p,N-p)x^py^{N-p}
+    =(xy)^{L_*(r)}\nu_{(r_{2d+1}-1)/2}
+      \prod_{j=1}^d\nu_{(r_{2j-1}-r_{2j})/2-1}.
+  \]
+  The total count is $P(r)$. A fixed-form count is positive, or
+  equivalently its fibre of signed diagrams is nonempty, exactly when
+  every complete pair is strict and
+  \[
+    p+q=N,\qquad p,q\text{ even},\qquad L_*(r)\le\min(p,q).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The heights in a complete pair are
+  $a=(r_{2j}+1)/2$, $b=(r_{2j-1}-1)/2$. In the last pair $a=0$
+  and $b=(r_{2d+1}-1)/2$. An equal pair gives $a=b+1$ and has
+  no cut. Iterate Theorem~\ref{thm:qseries} on the other pairs.
+  Grouping by first coordinate recovers the fixed-form counts.
+  The number of cuts per pair is $b+1-a$.
+  Since $2\sum a=L_*(r)$ and $2\sum(a+b)=N$, the claimed support
+  follows from Lemma~\ref{lem:q_cut_interval}. Apply
+  Corollary~\ref{cor:qreal} to the finite set of paintings.
+\end{proof}
+
+\begin{corollary}[Product and support in type $D^*$]
+  \label{cor:q_D_support}
+  \lean{Quaternionic.card_ExtD, Quaternionic.countD_product, Quaternionic.countD_positive_iff, Quaternionic.fibre_D_nonempty}
+  \leanok
+  \uses{thm:q_C_support, thm:qseries, cor:qreal}
+  For a good dual partition $r$ of type $D^*$ delete the first row
+  to form $r'$. Set $P(\varnothing)=1$. The only possible signature
+  is $(|r|/2,|r|/2)$ and its count is $P(r')$. At this signature the
+  painted and signed fibres are nonempty exactly when the complete
+  pairs of $r'$ are strict. This includes the empty partition.
+\end{corollary}
+\begin{proof}
+  \leanok
+  In the nonempty case the leading height $(r_1+1)/2$ adds to
+  $(|r'|-1)/2$ on both sides. Descent preserves the number of
+  choices and gives all cuts of $r'$. For empty input the product
+  has no factors.
+\end{proof}
+
+\begin{theorem}[Support after mixed-parity reduction]
+  \label{thm:q_all_support}
+  \lean{BMSZ.Counting.count_Cstar_positive, BMSZ.Counting.count_Cstar_product, BMSZ.Counting.count_Dstar_product, BMSZ.Counting.count_Dstar_positive}
+  \lean{BMSZ.Counting.count_balanced_positive, BMSZ.Counting.Supported, BMSZ.Counting.count_positive_iff, BMSZ.Counting.coherent_nonempty_iff, BMSZ.Counting.count?_positive_iff}
+  \leanok
+  \uses{thm:q_C_support, cor:q_D_support, cor:signature_mixed, thm:cm_primitive_fibre, thm:validated_count}
+  Let $g$ be the good part, $m$ half the size of the bad part and
+  $(p,q)$ a valid ordered signature. The combinatorial index set is
+  nonempty exactly under the following conditions.
+  \begin{itemize}
+    \item In types $B,D$ use Corollary~\ref{cor:signature_mixed}.
+    \item In types $C,M$ every valid input has a nonempty set.
+    \item In type $C^*$ the complete pairs of $g$ must be strict
+      and $\min(p,q)\ge m+L_*(g)$. The signature polynomial is
+      $(xy)^m$ times the polynomial of $g$.
+    \item In type $D^*$ the complete pairs of $g'$ must be strict.
+      If the original partition is nonempty and $g$ is empty, only
+      branch I contributes. The count is $P(g')$ on the allowed
+      branches and zero otherwise.
+  \end{itemize}
+  The validated counter returns a positive integer exactly when the
+  partition and real form are valid and the corresponding test holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two coordinates each lose $m$ in the general linear reduction.
+  In the quaternionic cases the general linear and decoration counts
+  are one, and $m$ is even. For $C^*$, reindex by the translated
+  first coordinate and discard the zero terms outside the image.
+  For $D^*$, balance is automatic and the orientation test is retained.
+  For $C,M$ the general linear and decoration factors are positive,
+  and Theorem~\ref{thm:cm_primitive_fibre} gives positivity for the
+  balanced good part. The empty metaplectic good part has one choice.
+  Apply Theorem~\ref{thm:validated_count} and finiteness.
+\end{proof}
+
+\begin{corollary}[Unitary signatures, including the cover]
+  \label{cor:q_unitary_support}
+  \lean{BMSZ.TypeA.unitaryCount_positive, BMSZ.TypeA.unitaryCount_positive_iff}
+  \leanok
+  \uses{lem:a_split, thm:a_count, thm:a_signed}
+  Let $\lambda$ be a partition and let $e$ be the required parity
+  of Lemma~\ref{lem:a_split}. The unitary count at $(p,q)$ is
+  positive if and only if every row length of the other parity
+  occurs with even multiplicity and, writing
+  $\lambda=g\sqcup_r b\sqcup_r b$ as in that lemma,
+  \[
+    p+q=|\lambda|,\qquad
+    \min(p,q)\ge |b|+\sum_{j\ge1}g_{2j}.
+  \]
+  For the real and quaternionic general linear groups the complete
+  tests are already given in Proposition~\ref{prop:a_gl}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The split translates each coordinate by $|b|$. On the signed
+  diagrams of $g$, removing the first two columns $x\ge y$ removes
+  $y$ boxes of each sign and $x-y$ boxes with arbitrary initial
+  signs. In the reverse construction, allocate as many of the
+  surplus positive signs as possible to these $x-y$ boxes. The
+  remaining pair satisfies the same inequalities for the tail.
+  An empty shape has signature $(0,0)$ and a single column allows
+  every split. The fixed list in Theorem~\ref{thm:a_count} contains
+  exactly the diagrams constructed with the required signature.
 \end{proof}
