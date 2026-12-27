@@ -71,7 +71,7 @@ theorem Presents.exact_closure
   obtain ⟨F,hF⟩ := hA.filtration hx
   obtain ⟨_,hr⟩ := hA.filtration hy
   obtain ⟨D',_⟩ := hr.differential
-  obtain ⟨m,hm'⟩ := WeakAC.Graded.on_closure hA.graded hx hF D' c ha hi hd'
+  obtain ⟨m,hm'⟩ := hA.on_closure hx hy hF D' c ha hi hd'
   let S := d.range.topologicalClosure
   let e := S.subtypeL
   have em : ∀ k x, e (restricted t' S m k x) = t' k (e x) := fun _ _ ↦ rfl

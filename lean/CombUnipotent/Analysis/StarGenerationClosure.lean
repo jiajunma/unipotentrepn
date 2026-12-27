@@ -20,14 +20,34 @@ variable {V K D I : Type*} [AddCommGroup V] [Module ℂ V]
 
 namespace WeakAC
 
-/-- Existence of a good filtration on representations in the domain of
-the weak cycle, with the rank description of the cycle from Section 8.1. -/
+/-- On a bounded analytic domain one can transport the compact finite
+module into a closed subrepresentation of an action already in the domain.
+No condition on the closure of the intertwiner's range occurs here. -/
+def Restricts (A : WeakAC.{u} D) (i : K →* D) : Prop :=
+  ∀ {X Y : Type u} [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]
+    [AddCommGroup Y] [Module ℂ Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
+    {t : D → X →L[ℂ] X} {r : D →* (Y →L[ℂ] Y)} {a b},
+    A.has t a → A.has r b →
+    ∀ {S : Submodule ℂ Y}, IsClosed (S : Set Y) →
+    ∀ (hs : ∀ g y, y ∈ S → r g y ∈ S) {p : X →L[ℂ] S},
+    Function.Injective p → (∀ g x, p (t g x) = restricted r S hs g (p x)) →
+    (∀ y, FiniteOrbit i (restricted r S hs) y → y ∈ Set.range p) →
+    A.has (restricted r S hs) a
+
+/-- The full rank criterion of Section 8.1 suffices. For an assignment
+defined only on bounded analytic actions one may instead prove visibility
+and transport on compact finite vectors within the domain. -/
 structure Filtered (A : WeakAC.{u} D) (P : Paths V D I) (i : K →* D)
     (O : OrbitRanks V xs) : Prop where
-  graded : A.Graded P i O
+  criterion : A.Graded P i O ∨ (A.Visible P i xs ∧ A.Restricts i)
   filtration : ∀ {X : Type u} [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]
     [IsTopologicalAddGroup X] [PolynormableSpace ℂ X] [T2Space X]
     {t : D → X →L[ℂ] X} {a}, A.has t a → ∃ F, Layers.Good P i t F
+
+theorem Filtered.visible (h : A.Filtered P i O) : A.Visible P i xs := by
+  rcases h.criterion with h | ⟨h,_⟩
+  · exact h.visible
+  · exact h
 
 variable [TopologicalSpace K] [MeasurableSpace K] [CompactSpace K] [OpensMeasurableSpace K]
   [MeasurableInv K] [ContinuousInv K] {dk : Measure K}
@@ -35,8 +55,12 @@ variable [TopologicalSpace K] [MeasurableSpace K] [CompactSpace K] [OpensMeasura
   {Z : Type*} [AddCommGroup Z] [Module ℂ Z] [TopologicalSpace Z]
   {ρ : D → Z →L[ℂ] Z} {M : Pairing Y Z}
 
-theorem Graded.on_closure (h : A.Graded P i O)
-    {a} (hx : A.has t a) {F} (hf : Layers.Good P i t F) (b : Differential P r)
+private theorem on_closure_of_transfer {a}
+    (transfer : ∀ {S : Submodule ℂ Y}, IsClosed (S : Set Y) →
+      ∀ (hs : ∀ g y, y ∈ S → r g y ∈ S) [SeparatingDual ℂ S] {p : X →L[ℂ] S},
+      Function.Injective p → (∀ g x, p (t g x) = restricted r S hs g (p x)) →
+      (∀ y, FiniteOrbit i (restricted r S hs) y → y ∈ Set.range p) →
+      A.has (restricted r S hs) a)
     (c : CompactSource dk i r ρ M)
     (hk : Accepts dk (fun k ↦ (i k)⁻¹) t {κ | Continuous κ})
     (hd : Function.Injective d) (he : ∀ g x, d (t g x) = r g (d x)) :
@@ -57,7 +81,7 @@ theorem Graded.on_closure (h : A.Graded P i O)
       (show y.val ≠ 0 from fun hz ↦ hy (Subtype.ext hz))
     exact ⟨L.comp S.subtypeL,hL⟩
   let p := d.codRestrict S fun x ↦ d.range.le_topologicalClosure ⟨x,rfl⟩
-  refine ⟨hs,h.transfer hx hf (b.subspace hc hs) (p := p)
+  refine ⟨hs,transfer hc hs (p := p)
     (fun _ _ h ↦ hd (congrArg Subtype.val h)) (fun g x ↦ Subtype.ext (he g x)) ?_⟩
   intro y hy
   have hf' : FiniteOrbit i r y.val :=
@@ -67,6 +91,31 @@ theorem Graded.on_closure (h : A.Graded P i O)
   obtain ⟨x,hx⟩ := reproduced_mem_range c.paired c.finite hk c.weak he y.prop
     (reproduced_inverse (finite_reproduced dk i r y.val hcont hf'))
   exact ⟨x,Subtype.ext hx⟩
+
+theorem Graded.on_closure (h : A.Graded P i O)
+    {a} (hx : A.has t a) {F} (hf : Layers.Good P i t F) (b : Differential P r)
+    (c : CompactSource dk i r ρ M)
+    (hk : Accepts dk (fun k ↦ (i k)⁻¹) t {κ | Continuous κ})
+    (hd : Function.Injective d) (he : ∀ g x, d (t g x) = r g (d x)) :
+    ∃ hs : ∀ g y, y ∈ d.range.topologicalClosure → r g y ∈ d.range.topologicalClosure,
+      A.has (restricted r d.range.topologicalClosure hs) a := by
+  apply on_closure_of_transfer _ c hk hd he
+  intro S hc hs _ p hp e hfin
+  exact h.transfer hx hf (b.subspace hc hs) hp e hfin
+
+theorem Filtered.on_closure (h : A.Filtered P i O)
+    {a b} (hx : A.has t a) (hy : A.has r b)
+    {F} (hf : Layers.Good P i t F) (B : Differential P r)
+    (c : CompactSource dk i r ρ M)
+    (hk : Accepts dk (fun k ↦ (i k)⁻¹) t {κ | Continuous κ})
+    (hd : Function.Injective d) (he : ∀ g x, d (t g x) = r g (d x)) :
+    ∃ hs : ∀ g y, y ∈ d.range.topologicalClosure → r g y ∈ d.range.topologicalClosure,
+      A.has (restricted r d.range.topologicalClosure hs) a := by
+  rcases h.criterion with h | ⟨_,h⟩
+  · exact h.on_closure hx hf B c hk hd he
+  apply on_closure_of_transfer _ c hk hd he
+  intro S hc hs _ p hp e hfin
+  exact h hx hy hc hs hp e hfin
 
 end WeakAC
 

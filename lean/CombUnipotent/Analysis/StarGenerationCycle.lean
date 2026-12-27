@@ -98,7 +98,7 @@ theorem Tests.total_d_graded (h : Setup s xs q) (hC : s = .Cstar)
   have hh : doubleFactor s = 1 := by rw [hC]; rfl
   unfold Total
   rw [hh,one_smul]
-  exact WeakAC.exact (dk := dk') h hC (WeakAC.Graded.visible hA.graded) hl
+  exact WeakAC.exact (dk := dk') h hC hA.visible hl
     (fun j ↦ Two.smaller_strong π (B j) (C j) hcont)
     (fun j ↦ Two.smaller_accepts π (B j) (C j) hcont)
     (fun j ↦ Two.smaller_dual π (B j) (C j))
