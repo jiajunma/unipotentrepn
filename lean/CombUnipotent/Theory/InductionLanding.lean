@@ -66,13 +66,13 @@ theorem lands (x : L.model.U) (y : R) (hxy : ∃ v, d.Agrees x v y) :
   obtain ⟨v,hv⟩ := hxy
   let k := d.model.join (d.left x,d.right y)
   by_contra hn
-  have he := d.χ.outside (b.series e (x,v)) k (fun a ↦ by
+  have he := d.χ.outside (b.series e (x,v)) (d.χ.cw (b.cw _)) k (fun a ↦ by
     rw [d.irreducible,ite_eq_right]
     rintro ⟨u,_,hu⟩
     exact hn ⟨u,hu⟩)
   have hi := hv k
   rw [he,d.delta,Finsupp.single_eq_same] at hi
-  exact one_ne_zero (hi.trans (Nat.cast_zero))
+  exact one_ne_zero hi
 
 def cut (e : b.Tested) (H : d.Covers) : ReductionWall b.bad R S where
   model := d.model
@@ -88,10 +88,11 @@ theorem incidence (H : d.Covers) {x : L.model.U} {v : C.Residual xs s z} {y : R}
     (hxy : d.Agrees x v y) (u : S) :
     (b.multiplicity e (x,v)).sum (fun a n ↦ if rel a u then n else 0) =
       if u = (d.cut e H).lower (x,y) then 1 else 0 := by
-  have hχ := d.χ.incidence (b.series e (x,v)) (d.view u) (fun a ↦ rel a u) (by
+  have hχ := d.χ.incidence (b.series e (x,v)) (d.χ.cw (b.cw _)) (d.view u) (fun a ↦ rel a u) (by
     intro a
     rw [d.irreducible]
     simp [d.view.injective.eq_iff])
+  apply Nat.cast_injective (R := ℂ)
   rw [← hχ]
   have hi := hxy (d.view u)
   have hv : d.value x y = Finsupp.single (d.view ((d.cut e H).lower (x,y))) 1 :=
@@ -100,9 +101,9 @@ theorem incidence (H : d.Covers) {x : L.model.U} {v : C.Residual xs s z} {y : R}
   rw [hv,Finsupp.single_apply,d.view.injective.eq_iff,eq_comm] at hi
   split <;> rename_i hu
   · rw [ite_eq_left hu] at hi
-    exact_mod_cast hi
+    simpa using hi
   · rw [ite_eq_right hu] at hi
-    exact_mod_cast hi
+    simpa using hi
 
 end CharacterWall
 

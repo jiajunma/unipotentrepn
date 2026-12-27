@@ -39,7 +39,7 @@ theorem single (d : CharacterWall b (R := C.Residual xs s z) Eq)
   refine ⟨d.cut e H,?_⟩
   intro x y u
   change d.value x y (d.view u) = _
-  rw [k x y,d.χ.coefficient (b.series e (x,y)) (d.view u) u (by
+  rw [k x y,d.χ.coefficient (b.series e (x,y)) (d.χ.cw (b.cw _)) (d.view u) u (by
     intro a
     rw [d.irreducible]
     simp [d.view.injective.eq_iff])]
@@ -80,10 +80,10 @@ theorem twist (x : L.model.U) (v : C.Residual xs s z) :
   ext i
   obtain ⟨i,rfl⟩ := p.system.det_involutive.surjective i
   have h := d.induce x v i
-  rw [d.χ.coefficient (b.series e _) _ _ (fun a ↦ d.basis a _),
-    d.χ.coefficient (b.series e _) _ _ (fun a ↦ d.basis a _)] at h
+  rw [d.χ.coefficient (b.series e _) (d.χ.cw (b.cw _)) _ _ (fun a ↦ d.basis a _),
+    d.χ.coefficient (b.series e _) (d.χ.cw (b.cw _)) _ _ (fun a ↦ d.basis a _)] at h
   rw [push,Finsupp.mapDomain_apply_of_injective p.system.det_involutive.injective]
-  exact h
+  exact_mod_cast h
 
 end DeterminantIdentity
 

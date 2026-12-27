@@ -1733,3 +1733,9 @@ import CombUnipotent.Theory.GoodCoinvariantScoped
 import CombUnipotent.Theory.GoodCoinvariantTower
 import CombUnipotent.Theory.GoodCoinvariantTransfer
 import CombUnipotent.Theory.GoodCoinvariantVerified
+import CombUnipotent.Cartans.RealMatrixDerivative
+import CombUnipotent.Cartans.RealMatrixDiagonalLie
+import CombUnipotent.Cartans.RealMatrixInfinitesimal
+import CombUnipotent.Cartans.RealMatrixStandardCartan
+import CombUnipotent.Cartans.RealTorusDimension
+import CombUnipotent.Theory.DistributionTests
