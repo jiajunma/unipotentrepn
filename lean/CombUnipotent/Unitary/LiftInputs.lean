@@ -35,6 +35,8 @@ structure Classical : Prop where
 action on ranks of associated characters. -/
 structure Duality : Prop where
   admissible : ∀ g x, D.Simple g x → D.Simple g (D.M.dual g x)
+  central : ∀ g x, D.Simple g x → ∀ μ, D.central g μ x →
+    D.central g (μ.map Neg.neg) (D.M.dual g x)
   conjugate : ∀ g x, D.Simple g x → Unitarizable (D.M.rep g x) →
     Nonempty (Conjugates (D.M.rep g x) (D.M.rep g (D.M.dual g x)))
   signs : ∀ (t : PUP) (N : D.A.Mat t),
@@ -52,11 +54,10 @@ structure Theta : Prop where
   finite : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
     D.M.Full t.group t.descend.group y →
     D.M.lift t.group t.descend.group y ∈ D.cw t.group
-  character : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ x, D.Simple t.descend.group x →
-    D.M.Full t.group t.descend.group (D.M.dual t.descend.group x) →
-    ∀ μ, D.central t.descend.group μ x → μ.map Neg.neg = μ →
-    D.central t.group (row (t.shape.card - t.descend.shape.card) + μ)
-      (D.M.step t.group t.descend.group x)
+  character : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
+    D.M.Full t.group t.descend.group y → ∀ μ, D.central t.descend.group μ y →
+    D.central t.group (row (t.shape.card - t.descend.shape.card) + μ.map Neg.neg)
+      (D.M.lift t.group t.descend.group y)
   upper : ∀ (t : PUP), t.shape.colLens ≠ [] → ∀ y, D.Simple t.descend.group y →
     D.M.Full t.group t.descend.group y → D.bounded t.descend.group t.descend.shape.colLens y →
     let x := D.M.lift t.group t.descend.group y

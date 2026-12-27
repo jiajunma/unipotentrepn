@@ -30,10 +30,10 @@ theorem step (ht : t.shape.colLens ≠ []) (p : D.Result t.descend x) :
   have hy := H.duality.admissible _ _ p.simple
   obtain ⟨bd,hd⟩ := H.duality.transpose t.descend x p.simple p.bound.2
   obtain ⟨bl,hu⟩ := H.theta.upper t ht _ hy hf bd
-  have hc := H.theta.character t ht x p.simple hf _ p.bound.1 (dual_parameter _)
-  have he := theta_parameter t ht
-  rw [dual_parameter] at he
-  rw [he] at hc
+  have hμ := H.duality.central _ _ p.simple _ p.bound.1
+  rw [dual_parameter] at hμ
+  have hc := H.theta.character t ht _ hy hf _ hμ
+  rw [theta_parameter t ht] at hc
   exact D.finish H (H.theta.finite t ht _ hy hf) ⟨hc,bl⟩
     (upper_step hu hd p.top.1) (D.transfer H ht p)
 
