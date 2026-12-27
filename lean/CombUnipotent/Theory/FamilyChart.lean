@@ -26,23 +26,24 @@ variable {p : Paint (x :: xs)} (s : p.Realizes S) (u : p.tail.Realizes A)
   (a : A.toClassicalGroup.CoverData) (hA : A.cycles = lines a (SquareRoot.orbit p.tail))
   (r : Result X) (hexp : Bar.Exponentials A)
   (hc : ∃ b : Witness X, Bar.Sobolev b)
+  (hg : RadialGrowth.Uniform (RadialGrowth.weight A.native.coord) X.π)
   (z : ClassicalGroup.Family.ParabolicSeries T X)
 
-include hA r z in
+include hA r hg z in
 /-- Read the partition, support and cycle from the immediately preceding
 row of the same painting program. -/
 theorem chart_sections : ClassicalGroup.Family.CompactSeries T X :=
-  z.compact T (p.program s u hd).setup (p.program s u hd).member a (preceding s u hd a hA r) r
+  z.compact T (p.program s u hd).setup (p.program s u hd).member a (preceding s u hd a hA r) r hg
 
-include hA r hexp hc z in
+include hA r hexp hc hg z in
 theorem parabolic_principal : PrincipalAt s u hd T.family X :=
-  compact_principal s u hd T a hA r hexp hc (chart_sections s u hd T a hA r z)
+  compact_principal s u hd T a hA r hexp hc (chart_sections s u hd T a hA r hg z)
 
-include scope hA r hexp hc z in
+include scope hA r hexp hc hg z in
 theorem row_of_parabolic
     (b : S.toClassicalGroup.CoverData) (hS : S.cycles = lines b (SquareRoot.orbit p))
     (hp : Predecessor A) : ∃ t : Theta S X x, FamilyRow D s u t :=
-  row_of_compact s u hd T same last d scope a hA r hexp hc (chart_sections s u hd T a hA r z)
+  row_of_compact s u hd T same last d scope a hA r hexp hc (chart_sections s u hd T a hA r hg z)
     b hS hp
 
 end BMSZ.Theory

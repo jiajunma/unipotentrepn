@@ -1,3 +1,4 @@
+import CombUnipotent.Analysis.IntegralCycleFamilyHeightGrowth
 import CombUnipotent.Analysis.IntegralCycleFamilyChartInduced
 import CombUnipotent.Analysis.IntegralCycleFamilyDualRow
 import CombUnipotent.Analysis.IntegralCycleFamilyAdjoint
@@ -73,9 +74,9 @@ inductive ParabolicSections (X : Smooth A) : Sections RG → Sections UG → Pro
     (u : Z.family.Coordinates k)
     {ds : Measure u.frame.native.W.small} [ds.IsHaarMeasure]
     (ψ : u.frame.native.large →* ℂ) (hψ : Continuous ψ)
-    (R : TargetSections K u.frame.native.Y ds
+    (R : GeometricSections K u.frame.native.Y ds
       (targetScalar (ψ.comp (smallLift u.frame.native.diagonal))) r₀ C F₀ I₀ X₀ Z₁)
-    (R' : TargetSections L u.frame.native.Y ds
+    (R' : GeometricSections L u.frame.native.Y ds
       (targetScalar (fun x ↦ ((ψ.comp (smallLift u.frame.native.diagonal)) x)⁻¹)) r₀ C'₁ F₀ I₀ X₀ Z₁)
     (hpr : Continuous pr)
     (L₁ : Values u.frame.native.large RG.native.K.subtype Z.family.ι l₁ f)
@@ -115,11 +116,15 @@ theorem ParabolicSections.row {L : Sections RG} {Y : Sections UG}
     (ht : A.cycle ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
     (a : A.toClassicalGroup.CoverData)
     (ha : (assignment a (DualPart.momentDescent xs (q.1+q.2))).has X.π A.cycle)
-    (r : Result X) (z : ParabolicSections Z X L Y) : Z.family.RowSections X L Y := by
+    (r : Result X) (hg : RadialGrowth.Uniform (RadialGrowth.weight A.native.coord) X.π)
+    (z : ParabolicSections Z X L Y) : Z.family.RowSections X L Y := by
   have : CompleteSpace X.E := r.complete
   cases z with
-  | chart k u ψ hψ R R' hpr L₁ L₂ hpow hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
+  | chart k u ψ hψ V₁ V₂ hpr L₁ L₂ hpow hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
       hd hd' hT₁ hT₂ hσ hπ hτ hτ' w =>
+    let R := TargetSections.mk V₁ (NativeCoordinates.in_matrix u.first hg)
+    let R' := TargetSections.mk V₂
+      (NativeCoordinates.in_matrix u.first (NativeCoordinates.conjugate hg))
     have := Chart.separated u L₂ hr'
     obtain ⟨d,hc⟩ := Chart.controlled u hsetup ht r.genuine Measure.haar ψ hψ hpow hdeck
     have hs := Chart.induced u R hpr hc hd hσ

@@ -38,7 +38,7 @@ theorem principal (X : Smooth (L.obj p.tail)) (h : Series p.tail X) :
     PrincipalAt (L.labels p) (L.labels p.tail) hd m.Z.family X := by
   have he := GoodDirections.exponentials _ a hv
   exact parabolic_principal _ _ _ m.Z a e h.theorem_10_9.1 he
-    (GoodGrowth.sobolev h he hc) (m.comparison X h)
+    (GoodGrowth.sobolev h he hc) (GoodGrowth.series h) (m.comparison X h)
 
 def family : GoodDifferential.Family D W b c p hd where
   U := m.U

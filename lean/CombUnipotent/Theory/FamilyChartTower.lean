@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodGrowthSeries
 import CombUnipotent.Theory.FamilyCompletionTower
 import CombUnipotent.Theory.FamilyChart
 
@@ -41,8 +42,18 @@ variable {U R : ClassicalGroup}
 set_option maxHeartbeats 1000000 in
 /-- The classical comparison on each smaller row suffices for the
 principal series part of the doubled family. -/
-def Doubled.of_parabolic : Doubled D W b c p hd :=
-  .of_compact Z same oscillator differential scope a e hexp hc
-    (fun X r ↦ chart_sections (L.labels p) (L.labels p.tail) hd Z a e r (hz X r))
+def Doubled.of_parabolic : Doubled D W b c p hd where
+  U := U
+  R := R
+  F := Z.family
+  same := same
+  oscillator := oscillator
+  tests := Z.tests
+  readings := Z.readings
+  differential X r := differential X r.theorem_10_9.1
+  scope X r := scope X r.theorem_10_9.1
+  principal X r := parabolic_principal (L.labels p) (L.labels p.tail) hd
+    Z a e r.theorem_10_9.1 hexp (hc X r.theorem_10_9.1) (GoodGrowth.series r)
+      (hz X r.theorem_10_9.1)
 
 end BMSZ.Theory.GoodTower

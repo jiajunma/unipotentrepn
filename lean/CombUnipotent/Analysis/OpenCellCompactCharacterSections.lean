@@ -52,16 +52,14 @@ variable [WeaklyLocallyCompactSpace S] [SigmaCompactSpace S]
   {Q₀ : Gram.Parabolic ι η κ} {Y : Gram.Witt Q₀ A B Z₀}
   {K : Picture M X} {pr : H → Y₀} {P : Bundle pr I V}
 
-/-- Chart, section and smooth topology data without the normalization,
-determinant power and compatibility proofs carried by `MatrixData`. -/
-structure TargetSections (K : Picture M X) (Y : Gram.Witt Q₀ A B Z₀)
+/-- Smooth sections in the chosen charts, before bounding the source action. -/
+structure GeometricSections (K : Picture M X) (Y : Gram.Witt Q₀ A B Z₀)
     (ds : Measure S) (θ : S → ℂ) (q : J₀ → T → H) (P : Bundle pr I V)
     (L I₀ X₀ : Type*) (Z : Type) [AddCommGroup L] [Module ℂ L] [UniformSpace L]
     [TopologicalSpace X₀] where
   source : Source L B η ds θ q M.value
   cosets : Cosets P η θ
   charts : SmoothCharts P B q
-  moderate : Moderate A ρ
   left : ∀ g y, M.a g y = ι g⁻¹ * y
   right : ∀ h y, M.b h y = y * h
   base : ∀ k, K.base k = κ k
@@ -72,6 +70,21 @@ structure TargetSections (K : Picture M X) (Y : Gram.Witt Q₀ A B Z₀)
     ContDiff ℝ ∞ (fun x ↦ L (M.fib.ev (P.lift i x) w.val))
   equivariance : ∀ (w : fixed M.δ) s y,
     θ s • M.fib.ev (η s⁻¹ * y) w.val = M.fib.ev y w.val
+
+namespace GeometricSections
+variable (R : GeometricSections K Y ds θ q P L I₀ X₀ Z)
+
+def Differential (P₁ : Set (ℝ → H)) : Prop :=
+  ∀ i, ∃ n, Order (generators M.L P₁) n (R.tests i).L
+
+end GeometricSections
+
+/-- Sections together with the matrix estimate used in the open orbit integral. -/
+structure TargetSections (K : Picture M X) (Y : Gram.Witt Q₀ A B Z₀)
+    (ds : Measure S) (θ : S → ℂ) (q : J₀ → T → H) (P : Bundle pr I V)
+    (L I₀ X₀ : Type*) (Z : Type) [AddCommGroup L] [Module ℂ L] [UniformSpace L]
+    [TopologicalSpace X₀] extends GeometricSections K Y ds θ q P L I₀ X₀ Z where
+  moderate : Moderate A ρ
 
 namespace TargetSections
 variable (R : TargetSections K Y ds θ q P L I₀ X₀ Z)

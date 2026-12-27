@@ -60,12 +60,13 @@ theorem ParabolicSeries.compact
     (ht : A.cycle ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
     (a : A.toClassicalGroup.CoverData)
     (ha : (FamilyBounds.assignment a (DualPart.momentDescent xs (q.1+q.2))).has X.π A.cycle)
-    (r : Result X) (z : ParabolicSeries T X) : CompactSeries T X := by
+    (r : Result X) (hg : RadialGrowth.Uniform (RadialGrowth.weight A.native.coord) X.π)
+    (z : ParabolicSeries T X) : CompactSeries T X := by
   cases z with
   | direct hs p e he =>
-    exact .direct hs (fun j ↦ (p j).row T hsetup ht a ha r) e he
+    exact .direct hs (fun j ↦ (p j).row T hsetup ht a ha r hg) e he
   | residual hC Z signs h hi hf hsurj hk he =>
-    exact .residual hC Z signs (h.row T hsetup ht a ha r) hi hf hsurj hk he
+    exact .residual hC Z signs (h.row T hsetup ht a ha r hg) hi hf hsurj hk he
 
 end Family
 end ClassicalGroup
