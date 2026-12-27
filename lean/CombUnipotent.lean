@@ -1392,3 +1392,16 @@ import CombUnipotent.Theory.InductionFactors
 import CombUnipotent.Theory.InductionLanding
 import CombUnipotent.Theory.InductionMain
 import CombUnipotent.Theory.InductionSingle
+import CombUnipotent.Analysis.IntegralCycleReflectionStage
+import CombUnipotent.Cartans.FamilyBLines
+import CombUnipotent.Cartans.FamilyEvenLines
+import CombUnipotent.Cartans.FamilyLines
+import CombUnipotent.Cartans.FamilySpLines
+import CombUnipotent.Cartans.FamilySpTable
+import CombUnipotent.Cartans.QuatGeometric
+import CombUnipotent.Cartans.QuatOrientation
+import CombUnipotent.Fock.CovariantConvention
+import CombUnipotent.Fock.CovariantInvolution
+import CombUnipotent.Fock.CovariantSignature
+import CombUnipotent.Fock.CovariantTransfer
+import CombUnipotent.Theory.InductionExceptional
