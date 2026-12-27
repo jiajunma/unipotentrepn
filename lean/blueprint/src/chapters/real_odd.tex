@@ -1,0 +1,189 @@
+\chapter{Odd orthogonal matrices and Langlands parameters}
+\label{chap:real_odd}
+
+In this chapter $T,s,r,A$ have the meaning fixed in
+Chapter~\ref{chap:real_characters}. Write $I$ for the $2T+s+r+|A|$
+paired axes. Let $B\sqcup G\simeq I$ be the chosen order of the bad
+and good coordinates. A signed permutation $q$ acts on the doubled
+set of weight lines. With row vectors the matrix representing $q$
+sends the line indexed by $i$ to the one indexed by $q i$.
+Conjugating a diagonal matrix acts on its entries by pullback along
+$q$. The order of matrix multiplication is reversed when reading
+off the permutation of the lines.
+
+\section{The two normalizers}
+
+\begin{lemma}[The unpaired real line]
+  \label{lem:real_odd_line}
+  \lean{BMSZ.Counting.RealMatrix.augment, BMSZ.Counting.RealMatrix.augment_eq, BMSZ.Counting.RealMatrix.augment_det, BMSZ.Counting.RealMatrix.special, BMSZ.Counting.RealMatrix.special_iff, BMSZ.Counting.RealMatrix.torus_odd}
+  \lean{BMSZ.Counting.RealMatrix.separates_one, BMSZ.Counting.RealMatrix.preserve_axis, BMSZ.Counting.RealMatrix.normalizes_iff, BMSZ.Counting.RealMatrix.ComplexWeyl.preserve_axis, BMSZ.Counting.RealMatrix.ComplexWeyl.monomial}
+  \leanok
+  \uses{lem:cartan_torus_separates,prop:cartan_conjugation}
+  Adjoin a real line with Gram entry $\varepsilon=\pm1$, extending
+  the real structure by complex conjugation on it and the torus by
+  the constant character one. Every normalizer of this torus in
+  the real or complex group preserves the line and the span of the
+  other weight spaces separately.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The test element for each paired line has value different from one
+  there, since its value on the partner is reciprocal and different.
+  Apply the intertwining equation and its converse to these tests.
+  They force the two off-diagonal blocks to vanish. The same tests
+  separate the columns of the remaining block. Invertibility then
+  gives exactly one nonzero entry per row and column.
+\end{proof}
+
+\begin{proposition}[The complex and real normalizers]
+  \label{prop:real_odd_normalizers}
+  \lean{BMSZ.Counting.RealMatrix.ComplexWeyl.special, BMSZ.Counting.RealMatrix.ComplexWeyl.representative_special, BMSZ.Counting.RealMatrix.ComplexWeyl.representative_normalizes, BMSZ.Counting.RealMatrix.ComplexWeyl.complex_normalizer}
+  \lean{BMSZ.Counting.RealMatrix.representative, BMSZ.Counting.RealMatrix.representative_special, BMSZ.Counting.RealMatrix.representative_normalizes, BMSZ.Counting.RealMatrix.torus_action, BMSZ.Counting.RealMatrix.odd_normalizer}
+  \leanok
+  \uses{lem:real_odd_line,lem:cartan_real_coordinates}
+  In the complex special orthogonal group the diagonal multiplier
+  and an arbitrary signed permutation of $I$ determine the normalizer
+  element uniquely. In the real special orthogonal group the multiplier
+  belongs to the real torus and the permutation belongs to
+  \[
+     N=H_T\times W_A\times W_s\times W_r .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Preservation of the Gram matrix forces the support permutation
+  to respect partners and the diagonal multiplier to be reciprocal.
+  Its determinant on the paired space is the product of the signs
+  of the permutation. The scalar on the extra line is that same
+  product, so that the total determinant is one. In the real case
+  the support commutes with conjugation and preserves the compact
+  colours. The two assertions follow from the classification of real
+  line permutations and the compatibility equation for the multiplier.
+  Conversely each displayed choice intertwines both diagonal actions.
+\end{proof}
+
+\begin{lemma}[The full group preserving the coset]
+  \label{lem:real_odd_coset}
+  \lean{BMSZ.Counting.CartanB.Langlands.doubledAt, BMSZ.Counting.CartanB.Langlands.parameterize, BMSZ.Counting.CartanB.Langlands.signed_even, BMSZ.Counting.CartanB.Langlands.full_integral}
+  \lean{BMSZ.Counting.RealMatrix.ComplexWeyl.transports_iff, BMSZ.Counting.RealMatrix.ComplexWeyl.integral_normalizer}
+  \leanok
+  \uses{prop:real_odd_normalizers}
+  Write $\nu_0=(0_B,\tfrac12_G)$. The doubled weights in
+  $2\Lambda$ are exactly the integer vectors even on $B$ and odd
+  on $G$. The subgroup $W_\Lambda$ preserving the coset consists
+  of the two signed blocks $W_B\times W_G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $2(\nu_0+\lambda)$ the inverse map takes each coordinate to
+  its floor after division by two. A change of sign preserves parity.
+  Testing on $2\nu_0$ already forces preservation of both blocks.
+  Conversely any such permutation preserves the parity condition
+  in both directions.
+\end{proof}
+
+\section{The two actions on character families}
+
+\begin{lemma}[The chamber shift]
+  \label{lem:real_odd_delta}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.before, BMSZ.Counting.CartanB.Langlands.Chamber.direction, BMSZ.Counting.CartanB.Langlands.Chamber.paired_left, BMSZ.Counting.CartanB.Langlands.Chamber.two_eq, BMSZ.Counting.CartanB.Langlands.Chamber.roots}
+  \lean{BMSZ.Counting.CartanB.Langlands.Chamber.compact_left, BMSZ.Counting.CartanB.Langlands.Chamber.doubled, BMSZ.Counting.CartanB.Langlands.Chamber.covariant, BMSZ.Counting.CartanB.Langlands.base_left}
+  \leanok
+  \uses{lem:odd_root_lists}
+  Order the source letters and transport the standard positive
+  system by $q$. In the compact part of the imaginary root sum
+  count the long roots between compact planes of equal signature
+  and the short roots on planes of the sign of the unpaired line.
+  The sum root on each complex pair lies in the noncompact part.
+  With these lists the shift in (4.2) obeys
+  $\delta(gq)=g\delta(q)$ for $g\in N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Determine the sign of a root by the coefficient at the earlier
+  source letter. On a complex pair both letters acquire the same
+  sign under $g$ and either may come first. On two compact axes the
+  positive choices of the sum and difference contribute twice the
+  transported sign at the earlier axis and zero at the later one.
+  The permutation of compact planes preserves each signature block,
+  so the same calculation works in the compact subsum.
+\end{proof}
+
+\begin{proposition}[Character families in Definition 4.2]
+  \label{prop:real_odd_family}
+  \lean{BMSZ.Counting.CartanB.Langlands.Parameter, BMSZ.Counting.CartanB.Langlands.differential_formula, BMSZ.Counting.CartanB.Langlands.periods, BMSZ.Counting.CartanB.Langlands.admissible, BMSZ.Counting.CartanB.Langlands.identify, BMSZ.Counting.CartanB.Langlands.realize, BMSZ.Counting.CartanB.Langlands.realize_split}
+  \leanok
+  \uses{cor:real_character_family,lem:real_odd_coset,lem:odd_periods,def:odd_frame}
+  Before conjugacy, pairs $(q,\Gamma)$ with the translation
+  condition and differential $q(\nu_0+\lambda)+\delta(q)$ on the
+  real torus are in bijection with the signed frames.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The differential formula holds for every $\lambda$.
+  Its base periods give exactly the frame colour conditions.
+  The remaining choice is the component character at $\nu_0$.
+  Extend this character uniquely by the prescribed differential
+  and then by all lattice translations.
+\end{proof}
+
+\begin{theorem}[Conjugacy and the cross action]
+  \label{thm:real_odd_actions}
+  \lean{BMSZ.Counting.CartanB.Langlands.Conjugate, BMSZ.Counting.CartanB.Langlands.conjugate_iff, BMSZ.Counting.RealMatrix.transports_iff, BMSZ.Counting.RealMatrix.intertwines_iff, BMSZ.Counting.RealMatrix.related, BMSZ.Counting.RealMatrix.matrix_conjugacy}
+  \lean{BMSZ.Counting.CartanB.Langlands.shift_eq, BMSZ.Counting.CartanB.Langlands.split_shift, BMSZ.Counting.CartanB.Langlands.Cross, BMSZ.Counting.CartanB.Langlands.cross_iff, BMSZ.Counting.CartanB.Langlands.commuting, BMSZ.Counting.CartanB.Langlands.onPoints, BMSZ.Counting.CartanB.Langlands.onPoints_action}
+  \leanok
+  \uses{prop:real_odd_normalizers,lem:real_odd_delta,prop:real_odd_family,prop:odd_translation}
+  The bijection descends to real matrix conjugacy classes on the
+  chosen Cartan and is equivariant for (4.5).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Require the same matrix to transport the weight lines and
+  intertwine every torus character at every weight. Its support
+  is the real permutation $g$ and the torus action is pullback.
+  The chamber shift transforms covariantly. The differential and
+  the restriction to the split signs therefore determine the
+  pullback at $\nu_0$ and translation gives it on the entire coset.
+
+  Under $u\in W_\Lambda$ the chart changes from $q$ to $qu^{-1}$.
+  The difference of the two doubled differentials is even in every
+  coordinate. Its half on the split axes is the exponent in the
+  finite translation rule. The tensor identity of
+  Corollary~\ref{cor:real_character_family} gives (4.5) on the whole
+  torus. This determines the new family uniquely. The two actions
+  commute by the corresponding property of frames.
+\end{proof}
+
+\section{The table used in the counting formula}
+
+\begin{theorem}[The real table of the standard odd Cartans]
+  \label{thm:real_odd_table}
+  \lean{BMSZ.Counting.CartanB.Langlands.returns, BMSZ.Counting.CartanB.Langlands.conjugator, BMSZ.Counting.CartanB.Langlands.conjugator_eq, BMSZ.Counting.CartanB.Langlands.actual_change, BMSZ.Counting.CartanB.Langlands.move_returns, BMSZ.Counting.CartanB.Langlands.select}
+  \lean{BMSZ.Counting.CartanB.Langlands.onOrbits, BMSZ.Counting.CartanB.Langlands.chosen, BMSZ.Counting.CartanB.Langlands.table, BMSZ.Counting.CartanB.Langlands.geometry, BMSZ.Counting.CartanB.Langlands.choices_covariant, BMSZ.Counting.CartanB.Langlands.realTable, BMSZ.Counting.CartanB.Langlands.real_geometry}
+  \lean{BMSZ.Theory.Packet.withOddTori, BMSZ.Theory.Packet.odd_frames, BMSZ.Theory.Packet.odd_representatives, BMSZ.Theory.Packet.frames_of_odd_tori}
+  \leanok
+  \uses{thm:real_odd_actions,prop:odd_stabilizer,thm:odd_all_frames,def:cartan_frame_input,lem:cartan_geometry}
+  Choose representatives independently in the orbits of actual
+  character families for the Cartans indexed by (8.3).
+  Their signed table satisfies the frame comparison and hence
+  recovers the representatives used in the counting formula.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $u$ fixes the conjugacy class of $(q,\Gamma)$, there is a
+  returning real permutation. The equation on the chart forces
+  this permutation to be $quq^{-1}$, as in (4.6).
+  Changing an orbit representative conjugates the returning element
+  by a real permutation and leaves its imaginary sign unchanged.
+  The equivariant bijection of the preceding theorem now identifies
+  the two tables, including their signs on every stabilizer.
+\end{proof}
+
+\begin{remark}
+  The theorem gives the character and normalizer calculation on
+  the displayed Cartans. To apply it to a separately specified
+  packet one must still identify its Cartans and parameters with
+  this model, including the sign convention on imaginary roots.
+  In particular exhaustiveness of the real Cartan list and the
+  coherent continuation theorem are separate structural inputs.
+\end{remark}

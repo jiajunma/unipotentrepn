@@ -1,0 +1,113 @@
+\chapter{The two upper bounds before doubling}
+\label{chap:family_bounds}
+
+The hypotheses in Proposition~\ref{prop:ten_native_two} call for
+an upper bound on each of two smooth lifts. At the second step
+the source is the particular integral quotient selected by the test.
+It may be zero. We establish the bounds without any equality of cycles
+at the current step of Theorem 10.9.
+
+\section{A bound on the full class}
+
+\begin{definition}[Filtrations and their markings]
+  \label{def:family_bound}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Dominated, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Marked}
+  \leanok
+  \uses{def:reflection_effective,prop:reflection_pair,prop:reflection_multiplicity}
+  For a smooth action $V$ fix the real matrix paths, a lift of the
+  compact group, a vacuum, and the representatives of a complex orbit.
+  Write $c(F)$ for the full stabilizer class of a good filtration $F$
+  whose graded module lies in the bounded category. Write $V\preceq w$
+  if $w$ is multiplicity free on underlying orbits and there exist
+  such an $F$ and a pair $(Y,w)$ of admissible class and marking with
+  $c(F)\preceq Y$. Write $V\sim w$ if $w$ is multiplicity free and
+  $(c(F),w)$ itself is such a pair for some $F$.
+\end{definition}
+
+\begin{proposition}[The two projections separately]
+  \label{prop:family_projection}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.smooth, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.project}
+  \leanok
+  \uses{def:family_bound,thm:reflection_bounds,thm:reflection_integral,cor:reflection_paired_prediction}
+  Fix a polarized chart, its implementing oscillator and compatible
+  compact lifts on the finite covers. Let the source admit compact
+  averages and a good filtration with an algebraic extension and a
+  power of the input ideal killing its graded module. Suppose the full
+  geometric prediction is paired with a multiplicity free marking $w$.
+  Then the smooth full lift satisfies $\Theta(V)\preceq w$.
+  For every convergent coefficient integral $I$ on this same input
+  the corresponding quotient satisfies $\Theta_I(V)\preceq w$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the real matrix paths to realize the polynomial oscillator.
+  The compact multiplicity argument of
+  Theorem~\ref{thm:reflection_integral} supplies the graded
+  surjection from the algebraic lift to the smooth lift. Apply
+  Theorem 8.17 to the algebraic lift and then subtract the
+  effective class of the kernel. This proves the first assertion
+  before choosing $I$. For the second, give the integral quotient
+  the image filtration and apply the same subtraction to its
+  graded projection. Both operations preserve the bounded category.
+\end{proof}
+
+\begin{lemma}[Reading a surviving marking]
+  \label{lem:family_read}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.kind, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.valid, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.submark, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Marked.change}
+  \leanok
+  \uses{prop:family_projection,thm:reflection_predecessor,thm:reflection_change_pair}
+  If $V\preceq w$ there is a marking $z\le w$ with $V\sim z$.
+  This latter relation persists upon changing the vacuum on the
+  same matrix cover with the same normalizing character, whenever
+  both vacuum corrections satisfy Lemma~\ref{lem:reflection_change}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The matrix model gives the required grading and signature.
+  Since the weak rank of $Y$ is at most one on every orbit,
+  Theorem~\ref{thm:reflection_predecessor} gives admissible lines
+  on every layer of the actual filtration. Their marking $z$ is
+  effective and bounded by $w$, hence multiplicity free.
+  Apply Theorem~\ref{thm:reflection_change_pair} to the actual
+  class with itself as upper bound. Uniqueness of the marking
+  identifies its two readings.
+\end{proof}
+
+\begin{definition}[Compatibility with the cycle assignment]
+  \label{def:family_reads}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Reads, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.computed}
+  \leanok
+  \uses{def:family_bound,def:ten_associated}
+  Say a cycle theory reads these filtrations if it assigns $z$ to
+  each strongly continuous action $V$ admitting compact averages in
+  the given topological category whenever $V\sim z$.
+  The concrete theory uses the graded marked assignment on the
+  native paths and restricts to strongly continuous actions.
+\end{definition}
+
+\begin{proposition}[The two readings used by the test]
+  \label{prop:family_upper}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.reads_computed, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Reads.change, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.full_domain, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.quotient_domain}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.upper, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.quotient_marked}
+  \leanok
+  \uses{lem:family_read,def:family_reads,lem:ten_quotient_reading}
+  The concrete theory reads these filtrations. Compatibility is
+  preserved by the change of vacuum in Lemma~\ref{lem:family_read}.
+  In any such theory the smooth lift of
+  Proposition~\ref{prop:family_projection} has marked cycle at most
+  $w$. If the first integral quotient has cycle $r$ in that theory,
+  then $\Theta_I(V)\sim r$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the chosen filtration the complete class determines the marking
+  by Theorem~\ref{thm:reflection_recover}. This gives the required
+  reading for the concrete theory. Apply the change of vacuum to
+  transport compatibility in the reverse direction.
+  Both lifts are Hausdorff quotients of the completed tensor product,
+  with strong target action and compact averages. Apply
+  Lemma~\ref{lem:family_read} separately to the two projections.
+  The smooth bound follows by transitivity. On the integral quotient
+  uniqueness of the assignment identifies the surviving marking with
+  $r$. This argument allows a strict loss of multiplicity.
+\end{proof}

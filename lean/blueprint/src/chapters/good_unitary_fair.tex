@@ -1,0 +1,487 @@
+\chapter{The good-parity unitary packet from weakly fair induction}
+\label{chap:good_unitary_fair}
+
+Construction, p.~90, cites [BV83, Section 4] and [Tra04, Section 2]
+for a realization by derived functor modules. We separate that
+realization from the assertion of unitarity. On ordinary unitary
+groups we use the weakly fair theorem for one-dimensional inducing
+data. A global phase accounts for the determinant cover. These
+arguments supply the unitarity needed in Section 12.2 before the
+recursion in Theorem~12.5.
+
+\section{Columns and the ordinary Levi subgroup}
+
+\begin{definition}[Ordered blocks]
+  \label{def:fair-blocks}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.columns, BMSZ.Theory.GoodUnitary.Fair.dimension, BMSZ.Theory.GoodUnitary.Fair.Blocks, BMSZ.Theory.GoodUnitary.Fair.Blocks.Index, BMSZ.Theory.GoodUnitary.Fair.Blocks.part, BMSZ.Theory.GoodUnitary.Fair.Blocks.d, BMSZ.Theory.GoodUnitary.Fair.Blocks.lengths, BMSZ.Theory.GoodUnitary.Fair.Blocks.ofSigned, BMSZ.Theory.GoodUnitary.Fair.ofPUP}
+  \leanok
+  \uses{prop:a_tower}
+  Fix an ordered list of signatures $(p_i,q_i)$ summing to $(p,q)$,
+  with positive sizes $d_i=p_i+q_i$. For a signed diagram use the
+  signatures of the successive columns, read from the left. For a
+  painted partition first take its signed diagram. The empty list is
+  allowed for $(p,q)=(0,0)$.
+\end{definition}
+
+\begin{lemma}[Column totals]
+  \label{lem:fair-sizes}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.column_sizes, BMSZ.Theory.GoodUnitary.Fair.column_sum, BMSZ.Theory.GoodUnitary.Fair.Blocks.lengths_eq, BMSZ.Theory.GoodUnitary.Fair.Blocks.mem_lengths, BMSZ.Theory.GoodUnitary.Fair.Blocks.d_pos, BMSZ.Theory.GoodUnitary.Fair.Blocks.sum_lengths, BMSZ.Theory.GoodUnitary.Fair.Blocks.sum_d, BMSZ.Theory.GoodUnitary.Fair.Blocks.lengths_ofSigned, BMSZ.Theory.GoodUnitary.Fair.lengths_positive, BMSZ.Theory.GoodUnitary.Fair.pup_lengths, BMSZ.Theory.GoodUnitary.Fair.pup_good}
+  \leanok
+  \uses{def:fair-blocks}
+  The column construction has the prescribed signature. The list
+  of sizes is the dual partition, of sum $n=p+q$. For an admissible
+  painting the sizes satisfy the parity condition of Definition~12.2.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Deleting the first column drops the first pair of row
+  multiplicities. Add the first column signature to the signature
+  of the remaining diagram and use induction. The two components
+  of each column sum to its height. The final claim is the parity
+  condition on paintings.
+\end{proof}
+
+\begin{definition}[Unitary Levi]
+  \label{def:fair-levi}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.tag, BMSZ.Theory.GoodUnitary.Fair.Blocks.AxisAt, BMSZ.Theory.GoodUnitary.Fair.Blocks.Levi, BMSZ.Theory.GoodUnitary.Fair.Blocks.entry, BMSZ.Theory.GoodUnitary.Fair.Blocks.detAt, BMSZ.Theory.GoodUnitary.Fair.Blocks.determinant, BMSZ.Theory.GoodUnitary.Fair.Blocks.Axes, BMSZ.Theory.GoodUnitary.Fair.Blocks.Full, BMSZ.Theory.GoodUnitary.Fair.Blocks.order, BMSZ.Theory.GoodUnitary.Fair.Blocks.restriction}
+  \leanok
+  \uses{def:fair-blocks,def:cov-signature}
+  Write $V_i$ for the signed coordinate space of signature $(p_i,q_i)$.
+  The ordinary Levi is $L=\prod_i U(V_i)$. Write $A_i$ for the $i$th
+  component of $x\in L$, $D_i(x)=\det A_i$ and $D=\prod_i D_i$.
+  Reorder the basis of $\bigoplus_i V_i$ by grouping its positive
+  and negative vectors separately.
+\end{definition}
+
+\begin{lemma}[Determinants of block sums]
+  \label{lem:fair-sigma}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.fiber, BMSZ.Theory.GoodUnitary.Fair.block_entry_det, BMSZ.Theory.GoodUnitary.Fair.sigma_det}
+  \leanok
+  For any finite family of square matrices with arbitrary finite
+  index sets, the determinant of the block sum is the product of the
+  individual determinants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Order the blocks and apply the block triangular determinant formula.
+  The row and column index set of each diagonal block is the fiber
+  of the projection to the block index. Reindexing both by the same
+  bijection preserves determinant.
+\end{proof}
+
+\begin{lemma}[Isometric embedding]
+  \label{lem:fair-diagonal}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.axis_size, BMSZ.Theory.GoodUnitary.Fair.Blocks.entry_det, BMSZ.Theory.GoodUnitary.Fair.Blocks.unit_det, BMSZ.Theory.GoodUnitary.Fair.Blocks.determinant_apply, BMSZ.Theory.GoodUnitary.Fair.Blocks.sum_parts, BMSZ.Theory.GoodUnitary.Fair.Blocks.size_pos, BMSZ.Theory.GoodUnitary.Fair.Blocks.size_neg, BMSZ.Theory.GoodUnitary.Fair.Blocks.order_sign, BMSZ.Theory.GoodUnitary.Fair.Blocks.form_sum, BMSZ.Theory.GoodUnitary.Fair.Blocks.matrix, BMSZ.Theory.GoodUnitary.Fair.Blocks.matrix_one, BMSZ.Theory.GoodUnitary.Fair.Blocks.matrix_mul, BMSZ.Theory.GoodUnitary.Fair.Blocks.restricted_action, BMSZ.Theory.GoodUnitary.Fair.Blocks.matrix_preserves, BMSZ.Theory.GoodUnitary.Fair.Blocks.matrix_det, BMSZ.Theory.GoodUnitary.Fair.Blocks.includeLevi, BMSZ.Theory.GoodUnitary.Fair.Blocks.include_matrix, BMSZ.Theory.GoodUnitary.Fair.Blocks.include_injective}
+  \leanok
+  \uses{def:fair-levi,lem:fair-sigma,lem:op-phase}
+  The block diagonal map embeds $L$ into $U(p,q)$ with determinant $D$.
+  Each $D_i$ takes values on the unit circle.
+\end{lemma}
+\begin{proof}
+  \leanok
+  There are $p$ positive and $q$ negative coordinates by summing
+  the two components of the signature list. In the reordered basis
+  the form is the sum of the block forms. Restricting the action to
+  each block reads off $A_i$, proving preservation of the form and
+  injectivity. Apply Lemmas~\ref{lem:fair-sigma} and~\ref{lem:op-phase}.
+\end{proof}
+
+\begin{lemma}[Integral weights]
+  \label{lem:fair-weights}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.character, BMSZ.Theory.GoodUnitary.Fair.Blocks.character_apply, BMSZ.Theory.GoodUnitary.Fair.Blocks.character_unit, BMSZ.Theory.GoodUnitary.Fair.Blocks.character_add, BMSZ.Theory.GoodUnitary.Fair.Blocks.character_power, BMSZ.Theory.GoodUnitary.Fair.Blocks.character_line, BMSZ.Theory.GoodUnitary.Fair.circle, BMSZ.Theory.GoodUnitary.Fair.Blocks.rotation, BMSZ.Theory.GoodUnitary.Fair.Blocks.rotate_det, BMSZ.Theory.GoodUnitary.Fair.Blocks.detect, BMSZ.Theory.GoodUnitary.Fair.Blocks.faithful}
+  \leanok
+  \uses{lem:fair-diagonal,lem:glu_twist}
+  The characters $D^\ell=\prod_i D_i^{\ell_i}$, for
+  $\ell\in\mathbb Z^r$, give unitary lines. They multiply by addition
+  of weights, and distinct weights give distinct characters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiplication and the norm assertion follow factor by factor.
+  Evaluate on the element $z I_{d_i}$ on block $i$ and the identity
+  elsewhere, for $|z|=1$. Equality of the two characters implies
+  $z^{d_i(\ell_i-\ell_i')}=1$ for every such $z$. A nonzero exponent
+  $m$ is excluded by $z=\exp(\pi\sqrt{-1}/m)$. Since $d_i>0$, the
+  weights agree in every coordinate.
+\end{proof}
+
+\section{The nilradical and its trace dual}
+
+\begin{lemma}[Cartan-stable parabolic]
+  \label{lem:fair-parabolic}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.Endomorphisms, BMSZ.Theory.GoodUnitary.Fair.Blocks.band, BMSZ.Theory.GoodUnitary.Fair.Blocks.band_mem, BMSZ.Theory.GoodUnitary.Fair.Blocks.upper_iff, BMSZ.Theory.GoodUnitary.Fair.Blocks.radical_iff, BMSZ.Theory.GoodUnitary.Fair.Blocks.band_mul, BMSZ.Theory.GoodUnitary.Fair.Blocks.radical_ideal, BMSZ.Theory.GoodUnitary.Fair.Blocks.radical_power, BMSZ.Theory.GoodUnitary.Fair.Blocks.nilpotent, BMSZ.Theory.GoodUnitary.Fair.Blocks.metric, BMSZ.Theory.GoodUnitary.Fair.Blocks.metric_sq, BMSZ.Theory.GoodUnitary.Fair.Blocks.cartan, BMSZ.Theory.GoodUnitary.Fair.Blocks.cartan_apply, BMSZ.Theory.GoodUnitary.Fair.Blocks.cartan_twice, BMSZ.Theory.GoodUnitary.Fair.Blocks.cartan_mul, BMSZ.Theory.GoodUnitary.Fair.Blocks.stable, BMSZ.Theory.GoodUnitary.Fair.Blocks.stable_iff}
+  \leanok
+  \uses{def:fair-levi}
+  Let $F^a$ consist of matrices supported in blocks $(i,j)$ with
+  $j-i\geq a$. Then $\mathfrak q=F^0$ is the upper block
+  parabolic with nilpotent ideal $\mathfrak u=F^1$.
+  The complexified Cartan involution $\vartheta(X)=JXJ$, where
+  $J$ is the diagonal signature matrix in block order, preserves
+  every $F^a$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A term in block $(i,j)$ of $F^a F^b$ requires an intermediate
+  $k$ with $k-i\geq a$ and $j-k\geq b$. Hence $F^a F^b$ is
+  contained in $F^{a+b}$. In particular $X^r=0$ for $X\in F^1$
+  and $r$ blocks. Since $J^2=1$, conjugation is multiplicative
+  and involutive. It multiplies each entry by the product of the
+  two coordinate signs.
+\end{proof}
+
+\begin{lemma}[Trace pairing]
+  \label{lem:fair-pairing}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.Pairs, BMSZ.Theory.GoodUnitary.Fair.Blocks.DualSlots, BMSZ.Theory.GoodUnitary.Fair.Blocks.DualAxes, BMSZ.Theory.GoodUnitary.Fair.Blocks.piece, BMSZ.Theory.GoodUnitary.Fair.Blocks.unpack, BMSZ.Theory.GoodUnitary.Fair.Blocks.unpack_mem, BMSZ.Theory.GoodUnitary.Fair.Blocks.vector, BMSZ.Theory.GoodUnitary.Fair.Blocks.vector_piece, BMSZ.Theory.GoodUnitary.Fair.Blocks.pairing, BMSZ.Theory.GoodUnitary.Fair.Blocks.pairing_apply, BMSZ.Theory.GoodUnitary.Fair.Blocks.lower, BMSZ.Theory.GoodUnitary.Fair.Blocks.pairing_trace}
+  \leanok
+  \uses{lem:fair-parabolic}
+  There is a linear isomorphism
+  \[
+    \bigoplus_{i<j} \operatorname{Hom}(V_i,V_j)
+      \longrightarrow \mathfrak u^*,\qquad
+    Z\longmapsto \left(X\longmapsto
+       \sum_{i<j}\operatorname{tr}(X_{ij} Z_{ji})\right).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reading all upper blocks is invertible by filling the remaining
+  entries with zero. Use the transpose of each upper block for
+  vectorization. The coordinate dot product with the vectorized
+  lower block is precisely the displayed trace. The dot product
+  identifies the finite coordinate space with its algebraic dual.
+\end{proof}
+
+\begin{lemma}[Cohomological degree]
+  \label{lem:fair-degree}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.compact, BMSZ.Theory.GoodUnitary.Fair.Blocks.Roots, BMSZ.Theory.GoodUnitary.Fair.Blocks.degree, BMSZ.Theory.GoodUnitary.Fair.Blocks.mixed, BMSZ.Theory.GoodUnitary.Fair.Blocks.roots_card, BMSZ.Theory.GoodUnitary.Fair.Blocks.eigenspace, BMSZ.Theory.GoodUnitary.Fair.Blocks.eigenEquiv, BMSZ.Theory.GoodUnitary.Fair.Blocks.eigen_dimension, BMSZ.Theory.GoodUnitary.Fair.Blocks.eigen_coordinate, BMSZ.Theory.GoodUnitary.Fair.Blocks.eigen_iff}
+  \leanok
+  \uses{lem:fair-pairing,lem:fair-parabolic}
+  The dimensions of the $+1$ and $-1$ eigenspaces of $\vartheta$
+  on $\mathfrak u$ are
+  \[
+    S=\sum_{i<j}(p_i p_j+q_i q_j),\qquad
+    T=\sum_{i<j}(p_i q_j+q_i p_j).
+  \]
+  Thus $S=\dim(\mathfrak u\cap\mathfrak k)$ is the degree used
+  for the derived functor module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An eigenvector of eigenvalue $+1$ has zero entries between
+  opposite signs. An eigenvector of eigenvalue $-1$ has zero
+  entries between like signs. Restricting to the allowed coordinates
+  is a linear isomorphism with inverse extension by zero. Count
+  those coordinates for each pair of blocks.
+\end{proof}
+
+\begin{lemma}[Contragredient action]
+  \label{lem:fair-action}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.pairAction, BMSZ.Theory.GoodUnitary.Fair.Blocks.pair_vec, BMSZ.Theory.GoodUnitary.Fair.Blocks.dualAction, BMSZ.Theory.GoodUnitary.Fair.Blocks.blockMatrix, BMSZ.Theory.GoodUnitary.Fair.Blocks.block_upper, BMSZ.Theory.GoodUnitary.Fair.Blocks.block_left, BMSZ.Theory.GoodUnitary.Fair.Blocks.block_right, BMSZ.Theory.GoodUnitary.Fair.Blocks.adjoint, BMSZ.Theory.GoodUnitary.Fair.Blocks.piece_adjoint, BMSZ.Theory.GoodUnitary.Fair.Blocks.pair_transpose, BMSZ.Theory.GoodUnitary.Fair.Blocks.dual_matrix, BMSZ.Theory.GoodUnitary.Fair.Blocks.contragredient}
+  \leanok
+  \uses{lem:fair-pairing,lem:fair-diagonal}
+  On the $(j,i)$ block of $\mathfrak u^*$ the Levi acts by
+  $Z_{ji}\mapsto A_j Z_{ji} A_i^{-1}$. Its matrix in the
+  vectorized basis is $(A_i^{-1})^t\otimes A_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Writing $A=\operatorname{diag}(A_i)$, the $(i,j)$ block of
+  $A^{-1}XA$ is $A_i^{-1}X_{ij}A_j$. Its transpose vectorizes
+  by the transpose of the asserted Kronecker matrix. Taking the
+  direct sum and using the dot product proves
+  $\langle x Z,X\rangle=\langle Z,A^{-1}XA\rangle$.
+\end{proof}
+
+\begin{proposition}[Top exterior character]
+  \label{prop:fair-top}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.before, BMSZ.Theory.GoodUnitary.Fair.Blocks.after, BMSZ.Theory.GoodUnitary.Fair.Blocks.total_at, BMSZ.Theory.GoodUnitary.Fair.Blocks.exponent, BMSZ.Theory.GoodUnitary.Fair.Blocks.exponent_formula, BMSZ.Theory.GoodUnitary.Fair.Blocks.pairWeight, BMSZ.Theory.GoodUnitary.Fair.Blocks.pair_det, BMSZ.Theory.GoodUnitary.Fair.Blocks.dualAction_det, BMSZ.Theory.GoodUnitary.Fair.Blocks.triangular_prod, BMSZ.Theory.GoodUnitary.Fair.Blocks.pair_product, BMSZ.Theory.GoodUnitary.Fair.Blocks.top_det}
+  \leanok
+  \uses{lem:fair-action,lem:fair-sigma,lem:fair-weights}
+  Put $b_i=\sum_{j<i}d_j$ and $a_i=\sum_{j>i}d_j$. The character
+  on the highest exterior power of $\mathfrak u^*$ is
+  \[
+     \eta=D^m,\qquad m_i=b_i-a_i=2b_i+d_i-n.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The Kronecker determinant for $i<j$ is
+  $D_i^{-d_j}D_j^{d_i}$. Multiply over all pairs, grouping
+  first by the left index and then by the right. The exponent of
+  $D_i$ is $-a_i+b_i$. The last formula uses $b_i+d_i+a_i=n$.
+\end{proof}
+
+\section{Square roots, parity and the weakly fair range}
+
+\begin{definition}[The lifted Levi]
+  \label{def:fair-lifted}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.lifted, BMSZ.Theory.GoodUnitary.Fair.Blocks.ordinary, BMSZ.Theory.GoodUnitary.Fair.Blocks.ambient, BMSZ.Theory.GoodUnitary.Fair.Blocks.phase, BMSZ.Theory.GoodUnitary.Fair.Blocks.inducing, BMSZ.Theory.GoodUnitary.Fair.Blocks.inducing_apply, BMSZ.Theory.GoodUnitary.Fair.Blocks.SquareRoot}
+  \leanok
+  \uses{lem:fair-diagonal,lem:op-forget,prop:fair-top}
+  Write $\epsilon=0$ for $U(p,q)$ and $\epsilon=1$ for its
+  determinant cover. Pull back the group along $L\hookrightarrow
+  U(p,q)$. Write $p_L$ for the projection of the resulting Levi
+  onto $L$ and $\chi$ for the restriction of the ambient phase.
+  For $\ell\in\mathbb Z^r$ put
+  \[
+    \tau_\ell=\chi\,(D^\ell\circ p_L).
+  \]
+  The square-root condition is
+  $\tau_\ell^2=\eta\circ p_L$.
+\end{definition}
+
+\begin{lemma}[Phase of an inducing line]
+  \label{lem:fair-phase}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.ordinary_onto, BMSZ.Theory.GoodUnitary.Fair.Blocks.ambient_injective, BMSZ.Theory.GoodUnitary.Fair.Blocks.ambient_matrix, BMSZ.Theory.GoodUnitary.Fair.Blocks.phase_unit, BMSZ.Theory.GoodUnitary.Fair.Blocks.phase_square, BMSZ.Theory.GoodUnitary.Fair.Blocks.inducing_unit, BMSZ.Theory.GoodUnitary.Fair.Blocks.inducing_kernel, BMSZ.Theory.GoodUnitary.Fair.Blocks.inducing_line, BMSZ.Theory.GoodUnitary.Fair.Blocks.square_formula}
+  \leanok
+  \uses{def:fair-lifted,lem:op-phase,lem:fair-weights}
+  The lifted Levi embeds in the ambient group and maps onto $L$.
+  The line $\tau_\ell$ is unitary, with restriction $\chi$ to
+  the kernel, and
+  \[
+    \chi^2=D^\epsilon\circ p_L,\qquad
+    \tau_\ell^2=\left(\prod_i D_i^{2\ell_i+\epsilon}\right)\circ p_L.
+  \]
+  Here $D$ alone denotes the full determinant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Injectivity follows from the ordinary block embedding, and
+  surjectivity follows from the ambient projection. Use
+  $\chi=1$ in the linear case and $\chi^2=\det$ in the genuine
+  case. Apply Lemma~\ref{lem:fair-weights}.
+\end{proof}
+
+\begin{theorem}[The parity test for the square root]
+  \label{thm:fair-root}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.exponent_parity_iff, BMSZ.Theory.GoodUnitary.Fair.Blocks.weight, BMSZ.Theory.GoodUnitary.Fair.Blocks.double_weight, BMSZ.Theory.GoodUnitary.Fair.Blocks.integral_iff, BMSZ.Theory.GoodUnitary.Fair.Blocks.root_iff, BMSZ.Theory.GoodUnitary.Fair.Blocks.unique_root, BMSZ.Theory.GoodUnitary.Fair.Blocks.exists_root, BMSZ.Theory.GoodUnitary.Fair.Blocks.canonical, BMSZ.Theory.GoodUnitary.Fair.pup_root}
+  \leanok
+  \uses{lem:fair-phase,prop:fair-top,lem:fair-weights,lem:fair-sizes}
+  Among the characters $\tau_\ell$, a square root exists precisely
+  when $d_i\equiv n+\epsilon\pmod 2$ for all $i$. It is unique in
+  that family and
+  \[
+      \ell_i=\frac{m_i-\epsilon}{2}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Surjectivity of $p_L$ and detection of the weights in
+  Lemma~\ref{lem:fair-weights} turn the character identity into
+  $2\ell_i+\epsilon=m_i$. Substitute $m_i=2b_i+d_i-n$.
+  This is exactly the good-parity criterion in Definition~12.2,
+  including the empty diagram.
+\end{proof}
+
+\begin{lemma}[All restricted root pairings vanish]
+  \label{lem:fair-wall}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.shifted, BMSZ.Theory.GoodUnitary.Fair.Blocks.WeaklyFair, BMSZ.Theory.GoodUnitary.Fair.Blocks.shifted_weight, BMSZ.Theory.GoodUnitary.Fair.Blocks.wall, BMSZ.Theory.GoodUnitary.Fair.Blocks.weaklyFair, BMSZ.Theory.GoodUnitary.Fair.Blocks.fair_of_root, BMSZ.Theory.GoodUnitary.Fair.pup_fair}
+  \leanok
+  \uses{thm:fair-root,prop:fair-top}
+  On the ordinary group put $s_i=2\ell_i-m_i$. Weak fairness for
+  a determinant character means $s_i-s_j\geq 0$ for $i<j$.
+  Every square root above gives $s_i=-\epsilon$ on all blocks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Twice $\rho(\mathfrak u)$ has coefficient $a_i-b_i=-m_i$
+  on block $i$, since the character calculated in
+  Proposition~\ref{prop:fair-top} uses the dual. Thus $s_i$ is
+  twice the shifted weight. Apply Theorem~\ref{thm:fair-root}.
+  Every root in $\mathfrak u$ pairs with a difference of two
+  such entries.
+\end{proof}
+
+\begin{lemma}[Restoring the central parameter]
+  \label{lem:fair-parameter}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.translate, BMSZ.Theory.GoodUnitary.Fair.translate_inverse, BMSZ.Theory.GoodUnitary.Fair.parameter_sum, BMSZ.Theory.GoodUnitary.Fair.Blocks.strings, BMSZ.Theory.GoodUnitary.Fair.Blocks.infinitesimal, BMSZ.Theory.GoodUnitary.Fair.Blocks.ordinary_parameter, BMSZ.Theory.GoodUnitary.Fair.Blocks.genuine_parameter, BMSZ.Theory.GoodUnitary.Fair.pup_parameter}
+  \leanok
+  \uses{lem:fair-wall,lem:ut_parameter}
+  In doubled coordinates, the normalized ordinary parameter has
+  strings
+  \[
+     (d_i-1,d_i-3,\ldots,1-d_i)+s_i .
+  \]
+  Adding $\epsilon$ to every entry, as required by the global phase,
+  gives exactly the parameter of the dual partition.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ordinary parameter is defined by the displayed multiset sum.
+  Translation commutes with that sum. By Lemma~\ref{lem:fair-wall}
+  its common displacement is $-\epsilon$. The two translations
+  cancel and the unshifted row strings give the parameter.
+\end{proof}
+
+\begin{corollary}[First three boxes]
+  \label{cor:fair-three}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.record, BMSZ.Theory.GoodUnitary.Fair.record_congr, BMSZ.Theory.GoodUnitary.Fair.firstThree, BMSZ.Theory.GoodUnitary.Fair.middleTwo, BMSZ.Theory.GoodUnitary.Fair.three, BMSZ.Theory.GoodUnitary.Fair.middle, BMSZ.Theory.GoodUnitary.Fair.middle_requires_cover}
+  \leanok
+  \uses{thm:fair-root,lem:fair-degree,prop:fk_index}
+  For the painting $\bullet\bullet r$ of $U(2,1)$ the successive
+  column signs are $+,-,+$. Then $m=(-2,0,2)$,
+  $\ell=(-1,0,1)$ and $(S,T)=(1,2)$. After one descent the
+  two columns have signs $-,+$ on $\widetilde U(1,1)$.
+  Now $m=(-1,1)$, $\ell=(-1,0)$ and $(S,T)=(0,1)$.
+  The middle square root requires the genuine phase in this family.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Read the signed diagram and its tail. Evaluate the sums in
+  Proposition~\ref{prop:fair-top} and Lemma~\ref{lem:fair-degree}.
+  The two odd middle exponents exclude integral powers with
+  $\epsilon=0$.
+\end{proof}
+
+\section{External theorems and the implication for unitarity}
+
+\begin{lemma}[Nonzero maps suffice]
+  \label{lem:fair-map}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Occurs, BMSZ.Theory.GoodUnitary.Fair.injective, BMSZ.Theory.GoodUnitary.Fair.Occurs.source, BMSZ.Theory.GoodUnitary.Fair.Occurs.unitarizable, BMSZ.Theory.GoodUnitary.Fair.retwist, BMSZ.Theory.GoodUnitary.Fair.retwist_unitary, BMSZ.Theory.GoodUnitary.Fair.Occurs.genuine, BMSZ.Theory.GoodUnitary.Fair.descent_iff}
+  \leanok
+  \uses{lem:induced_hilbert,lem:glu_twist,def:op-twist,prop:op-down}
+  Write $X\rightsquigarrow Y$ for the existence of a nonzero
+  continuous intertwining map from $X$ to $Y$. Such a map has
+  nonzero source. If $X$ is irreducible the map is injective, and
+  $X$ is unitarizable whenever $Y$ is. For an ordinary action $A$
+  put $A^+=\chi\otimes(A\circ p)$ with $p$ the ambient projection.
+  Then $A^+$ is unitarizable precisely when $A$ is. If $X$ is
+  irreducible and $X\rightsquigarrow A^+$, the kernel of $p$ acts
+  on $X$ by $\chi$. Given this kernel condition one has
+  \[
+    X\rightsquigarrow A^+
+      \quad\Longleftrightarrow\quad
+    (X\otimes\chi^{-1})_{\mathrm{desc}}\rightsquigarrow A .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel of the map is closed and invariant, hence zero for an
+  irreducible source. Compose with an injective map to the Hilbert
+  completion of the target. The resulting pullback form is
+  continuous and positive definite. Surjectivity of $p$ and
+  $|\chi|=1$ show the assertion about $A^+$. Detecting the kernel
+  action in the target is valid by injectivity. Finally the two
+  intertwining identities differ by cancellation of $\chi$.
+\end{proof}
+
+\begin{definition}[Classical inputs]
+  \label{def:fair-data}
+  \lean{BMSZ.LocalAssumptions.unitaryFair}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Derived, BMSZ.Theory.GoodUnitary.Fair.Vogan, BMSZ.Theory.GoodUnitary.Fair.Realized, BMSZ.Theory.GoodUnitary.Fair.Classification, BMSZ.Theory.GoodUnitary.Fair.Models}
+  \leanok
+  \uses{def:fair-lifted,lem:fair-degree,lem:fair-map,lem:fair-wall}
+  Take as external data the smooth normalized derived functor
+  modules $A_{\mathfrak q}(\ell)$ on ordinary $U(p,q)$, indexed by
+  all ordered block signatures and integral determinant powers.
+  They are indexed by $\mathfrak q$ in the sense of
+  Lemma~\ref{lem:fair-parabolic}, in degree $S$. We use the
+  following two statements.
+  \begin{enumerate}
+    \item Vogan's weakly fair theorem for unitary inducing lines.
+      For any such blocks and weights, if $D^\ell$ is unitary
+      and $s_i\geq s_j$ for $i<j$, then $A_{\mathfrak q}(\ell)$
+      is unitarizable.
+    \item The derived functor realization used on p.~90. For each
+      member $X$ of a good-parity packet indexed by an admissible
+      shape and signature, there are blocks of the prescribed column
+      sizes and an integral $\ell$ satisfying the square-root
+      condition, with $X\rightsquigarrow A_{\mathfrak q}(\ell)^+$.
+  \end{enumerate}
+  The Lean family consists of actions. Constructing the functors and
+  proving the two classical inputs remain external. The second
+  statement includes the genuine comparison by the phase, which
+  must be specified separately when applying an ordinary-group
+  realization.
+\end{definition}
+
+The normalization uses [Tra04, Section 2, formula (3)] for the
+ordinary derived functor description. The weakly fair result is
+the one-dimensional case of D.~Vogan, \emph{Unitarizability of
+certain series of representations}, Annals of Mathematics
+120 (1984), 141--187. The realization input for a cover records
+the ordinary integral parameter after removing $\chi$.
+
+\begin{theorem}[Good-parity unitarity]
+  \label{thm:fair-good}
+  \lean{BMSZ.LocalAssumptions.unitaryStandard}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Realized.canonical, BMSZ.Theory.GoodUnitary.Fair.Realized.genuine, BMSZ.Theory.GoodUnitary.Fair.Realized.unitary, BMSZ.Theory.GoodUnitary.Fair.Models.standard}
+  \leanok
+  \uses{def:fair-data,lem:fair-weights,lem:fair-wall,lem:fair-parameter,lem:fair-map}
+  Under these inputs all members of the specified good-parity
+  packets are unitarizable. The conclusion supplies the
+  good-parity assertion on p.~90 independently of the recursion
+  in Theorem~12.5.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The square-root condition fixes the weight by
+  Theorem~\ref{thm:fair-root}. The ordinary line is unitary, its
+  parameter is weakly fair and the twisted parameter has the
+  prescribed strings. Apply the first input and then
+  Lemma~\ref{lem:fair-map} to the map in the second. Packet
+  membership supplies irreducibility of the source.
+\end{proof}
+
+\section{Obtaining the realization from a count}
+
+\begin{definition}[Column witnesses]
+  \label{def:fair-witness}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Labels, BMSZ.Theory.GoodUnitary.Fair.ordered, BMSZ.Theory.GoodUnitary.Fair.Upper, BMSZ.Theory.GoodUnitary.Fair.Support, BMSZ.Theory.GoodUnitary.Fair.Column, BMSZ.Theory.GoodUnitary.Fair.ByColumns, BMSZ.Theory.GoodUnitary.Fair.Witness}
+  \leanok
+  \uses{def:fair-data,def:fair-blocks,thm:ut_length}
+  Fix the shape, group and cover. For each signed diagram $E$
+  with these data use its ordered columns and the weight of
+  Theorem~\ref{thm:fair-root}. A packet witness is a member
+  $X_E$ mapping nontrivially to the resulting
+  $A_{\mathfrak q}(\ell)^+$, whose top cycle has positive support
+  exactly $\{E\}$.
+
+  A geometric witness may instead be an object of the given
+  smooth category with the same map, the central parameter of
+  Lemma~\ref{lem:fair-parameter} and the orbit bound. Require
+  either irreducibility with that support, or just an upper bound
+  of one at $E$ and zero elsewhere.
+\end{definition}
+
+\begin{lemma}[From geometric witnesses to packet witnesses]
+  \label{lem:fair-witness}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.ordered_lengths, BMSZ.Theory.GoodUnitary.Fair.ordered_good, BMSZ.Theory.GoodUnitary.Fair.support_of_single, BMSZ.Theory.GoodUnitary.Fair.byColumns}
+  \leanok
+  \uses{def:fair-witness,thm:ut_length,lem:fair-parameter,lem:fair-map}
+  Assume the finite-length, top-cycle and primitive-ideal inputs
+  of Section 12.2. A geometric witness gives a packet witness.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signed columns have the prescribed sizes and good parity,
+  so the central parameter is the one required by the primitive
+  ideal criterion. The map ensures that the smooth object is
+  nonzero. In the upper-bound case the length argument of
+  Theorem~\ref{thm:ut_length} gives irreducibility and the single
+  cycle. In either case the primitive ideal criterion now puts
+  the witness in the packet.
+\end{proof}
+
+\begin{proposition}[A one-sided packet bound suffices]
+  \label{prop:fair-count}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.signed_count, BMSZ.Theory.GoodUnitary.Fair.support_unique, BMSZ.Theory.GoodUnitary.Fair.classify, BMSZ.Theory.GoodUnitary.Fair.classify_all, BMSZ.Theory.GoodUnitary.Fair.fromWitnesses}
+  \leanok
+  \uses{lem:fair-witness,prop:a_tower,def:fair-data}
+  Suppose the packet is finite and its size is at most the
+  combinatorial count. A packet witness for each signed diagram
+  gives a bijection onto the packet and implies the realization
+  input of Definition~\ref{def:fair-data}. With geometric witnesses
+  one may first apply Lemma~\ref{lem:fair-witness}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose one witness for every signed diagram. A common image
+  would force identical positive supports, hence identical
+  diagrams. The number of diagrams equals the combinatorial count
+  by the equivalence with fixed-signature paintings and the
+  good-parity formula. The injection therefore exhausts the packet.
+  Each selected map uses the canonical weight, which satisfies
+  the square-root condition. This proof uses no assertion about
+  the class obtained from an oscillator quotient.
+\end{proof}

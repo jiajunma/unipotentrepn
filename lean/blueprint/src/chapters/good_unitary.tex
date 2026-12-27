@@ -2,11 +2,10 @@
 \label{chap:good_unitary}
 
 We treat $U(p,q)$ and its double cover in Construction, Theorems 2.1
-and 2.3. The good-parity input on p.~90 is the classical unitarity
-theorem cited there from [BV83, Section 4] and [Tra04, Section 2].
-The corrected parametrization on p.~92 determines which representation
-enters an induction. Unitarity of the good-parity packet is an
-independent input to that parametrization.
+and 2.3. Theorem~\ref{thm:fair-good} derives the good-parity
+result cited on p.~90 from the weakly fair theorem and the
+realization of the packet in derived functor modules.
+This argument is independent of the recursion on p.~92.
 
 \section{The dual at a nonempty step}
 
@@ -177,8 +176,8 @@ independent input to that parametrization.
   \label{lem:gu_positive}
   \lean{BMSZ.Theory.GoodUnitary.of_positive}
   \leanok
-  \uses{prop:a_tower}
-  Suppose the classical good-parity theorem on p.~90 holds at the
+  \uses{prop:a_tower,thm:fair-good}
+  Use the good-parity result of Theorem~\ref{thm:fair-good} at the
   shape and group of every painted index. If a good-parity parameter
   has positive combinatorial count, that theorem applies to every
   representation in the specified packet.
@@ -188,7 +187,7 @@ independent input to that parametrization.
   The count is the cardinality of the set of paintings with the
   specified signature. Choose any one. Its shape has the given
   column lengths and its group has the given cover and signature.
-  Substitute these two equalities in the classical theorem.
+  Substitute these two equalities in Theorem~\ref{thm:fair-good}.
   This argument never forms the representation attached to a painting.
 \end{proof}
 
@@ -197,7 +196,7 @@ independent input to that parametrization.
   \lean{BMSZ.Theory.GoodUnitary.Mixed.direct, BMSZ.Theory.GoodUnitary.direct, BMSZ.Theory.GoodUnitary.independent}
   \leanok
   \uses{lem:gu_positive,thm:a_count,thm:ap_reduction,lem:gu_gl,thm:induced_unitarity}
-  Assume the classical input of Lemma~\ref{lem:gu_positive} and
+  Assume the inputs of Lemma~\ref{lem:gu_positive} and
   that a nonempty packet has positive combinatorial count.
   In the mixed case assume the comparison of section models and
   surjectivity of the induction relation whenever the signature
