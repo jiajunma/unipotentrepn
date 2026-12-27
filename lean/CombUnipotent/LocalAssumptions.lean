@@ -58,7 +58,7 @@ class LocalAssumptions (D : LocalData) : Prop where
   weakDuals : ∀ P ∈ D.packets, P.WeakDuals
   geometricCut : ∀ P ∈ D.packets, P.GeometricCut
   standard : ∀ P ∈ D.packets, P.Standard
-  cartanSources : ∀ P ∈ D.packets, P.CartanSources
+  cartanParameters : ∀ P ∈ D.packets, P.CartanParameters
   aTranslation : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Translation P
   aFiltration : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.Filtration P
   aFamilies : ∀ P ∈ D.typeA, A.Problem.OnModel A.Model.FamiliesA P
@@ -114,7 +114,11 @@ theorem geometricCut (h : P ∈ D.packets) : P.GeometricCut := LocalAssumptions.
 
 theorem standard (h : P ∈ D.packets) : P.Standard := LocalAssumptions.standard P h
 
-theorem cartanSources (h : P ∈ D.packets) : P.CartanSources := LocalAssumptions.cartanSources P h
+theorem cartanParameters (h : P ∈ D.packets) : P.CartanParameters :=
+  LocalAssumptions.cartanParameters P h
+
+theorem cartanSources (h : P ∈ D.packets) : P.CartanSources :=
+  P.sources_of_parameters (cartanParameters h)
 
 theorem cartanCharts (h : P ∈ D.packets) : P.CartanCharts :=
   P.charts_of_sources (cartanSources h)

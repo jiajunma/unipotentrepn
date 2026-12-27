@@ -1,4 +1,4 @@
-import CombUnipotent.Cartans.SourceLayout
+import CombUnipotent.Cartans.RealOrbits
 
 /-! # Classical input statements for one coherent continuation problem -/
 
@@ -133,8 +133,14 @@ def GeometricCut : Prop :=
 /-- Theorem 4.5 restricted to the integral subgroup. -/
 def Standard : Prop := P.table.Standard (realize P.whole)
 
+/-- The real parameter lists as signed sets for the integral Weyl group. -/
+def CartanParameters : Prop := P.table.Parameters P.coordinates.ambient P.orbit P.i P.z
+
 /-- Group the real Cartan orbits by inducing data before selecting a simple. -/
 def CartanSources : Prop := P.table.Sources P.coordinates.ambient P.orbit P.i P.z
+
+theorem sources_of_parameters (hp : P.CartanParameters) : P.CartanSources :=
+  Cartans.OrbitTable.Parameters.sources hp
 
 /-- The resulting comparison with the labelled charts. -/
 def CartanCharts : Prop := P.table.Layout P.res P.code P.orbit P.i P.z
