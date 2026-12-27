@@ -1,0 +1,134 @@
+\chapter{Testing all steps of a unitary descent}
+\label{chap:unitary_paths}
+
+\section{Recovering rows from a sequence of signatures}
+
+\begin{proposition}[An inverse formula with an existence test]
+  \label{prop:up_inverse}
+  \lean{BMSZ.TypeA.Induction.Profile.signature_cons, BMSZ.TypeA.Induction.Profile.SameSize, BMSZ.TypeA.Induction.Profile.Admissible, BMSZ.TypeA.Induction.Profile.read, BMSZ.TypeA.Induction.Profile.of_powers, BMSZ.TypeA.Induction.Profile.SameSize.tail, BMSZ.TypeA.Induction.Profile.Admissible.tail, BMSZ.TypeA.Induction.Profile.read_spec, BMSZ.TypeA.Induction.Profile.of_match, BMSZ.TypeA.Induction.Profile.recognition}
+  \leanok
+  \uses{def:ui_power, prop:ui_recognition}
+  Fix a signed diagram $E$ with column lengths $c_0,c_1,\ldots$
+  indexed from zero and extended by zeros. Write $E_i$ for the
+  multiplicity pair of length $i+1$. Given pairs $p_i$ of
+  nonnegative integers, there is a unique $F$ of the same shape
+  with $s_i(F)=p_i$ if and only if
+  \[
+    |p_i|=\sum_{j\ge i}c_j,\qquad
+    (c_{i+1},c_{i+1})+p_{i+2}\le p_i
+    \quad\text{for every }i.
+  \]
+  The inequality is componentwise and $|p|$ is the sum of both
+  coordinates.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the diagram shortened by $i$ columns, rows of length at
+  least two contribute one sign of each kind in the next two
+  columns. Thus
+  \[
+     F_i=p_i-(c_{i+1},c_{i+1})-p_{i+2}.
+  \]
+  The inequalities give nonnegative coordinates and the size
+  equalities give $|F_i|=c_i-c_{i+1}$. Recursion on the tail
+  recovers both the prescribed shape and all power signatures.
+\end{proof}
+
+\begin{definition}[A path of moment incidences]
+  \label{def:up_path}
+  \lean{BMSZ.TypeA.Induction.Path, BMSZ.TypeA.Induction.empty_iff, BMSZ.TypeA.Induction.Profile.observed, BMSZ.TypeA.Induction.Profile.Tracks, BMSZ.TypeA.Induction.Profile.Tracks.signature, BMSZ.TypeA.Induction.Profile.Tracks.down, BMSZ.TypeA.Induction.Profile.tracks_step, BMSZ.TypeA.Induction.Path.tracks, BMSZ.TypeA.Induction.of_tracks, BMSZ.TypeA.Induction.path_iff}
+  \leanok
+  \uses{prop:a_tower, thm:um_incidence}
+  Fix a good-parity painted diagram $\tau$ with signed diagram
+  $E$. A path starting at $F$ realizes the partition and group
+  signature at each level of the descent of $\tau$. At each step
+  the two consecutive signed diagrams must be realized on a common
+  tensor as in Theorem~\ref{thm:um_incidence}. The lower prescription
+  is at $N$ for the dualized recursion and at $-N$ for the printed
+  recursion. The last diagram is empty.
+\end{definition}
+
+\begin{lemma}[Period four]
+  \label{lem:up_period}
+  \lean{BMSZ.TypeA.Induction.Profile.adjust, BMSZ.TypeA.Induction.Profile.adjust_twice, BMSZ.TypeA.Induction.Profile.adjust_step, BMSZ.TypeA.Induction.Profile.observed_eq, BMSZ.TypeA.Induction.Profile.target, BMSZ.TypeA.Induction.Profile.tracks_iff, BMSZ.TypeA.Induction.Profile.target_size, BMSZ.TypeA.Induction.Profile.exists_tracks, BMSZ.TypeA.Induction.Profile.Tracks.symm, BMSZ.TypeA.Induction.Profile.Tracks.unique, BMSZ.TypeA.Induction.Profile.tracks_decoded, BMSZ.TypeA.Induction.Path.unique}
+  \leanok
+  \uses{def:up_path, prop:up_inverse, lem:um_opposite}
+  There is at most one possible $F$ for either rule. Write
+  $\bar p=(p^-,p^+)$ for a swap of coordinates. In the dualized
+  rule the signature at depth $i$ of a path starting at $F$ is
+  $s_i(F)$. In the printed rule it is $s_i(F)$ for $i\equiv0,1$
+  modulo four and $\overline{s_i(F)}$ for $i\equiv2,3$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each step removes the first column. In the printed rule it
+  additionally applies $\sigma$. On the next power signature of
+  degree $j$ this contributes a swap exactly at odd $j$.
+  After $i$ steps the number of swaps has the parity of
+  $\lfloor i/2\rfloor$. The swap is its own inverse, so matching
+  the signatures of $\tau$ prescribes all $s_i(F)$. Use
+  Proposition~\ref{prop:up_inverse}.
+\end{proof}
+
+\section{The resulting bijection and the obstruction}
+
+\begin{theorem}[The signed diagram part of the proposed Theorem 12.5]
+  \label{thm:up_corrected}
+  \lean{BMSZ.TypeA.Induction.Profile.corrected_iff, BMSZ.TypeA.Induction.corrected_path, BMSZ.TypeA.Induction.corrected_graph, BMSZ.TypeA.Induction.signed_bijection}
+  \leanok
+  \uses{lem:up_period, thm:a_signed}
+  At fixed signature, cover and good-parity partition, the dualized
+  path relation is the graph of the bijection from unitary paintings
+  to signed diagrams used in Counting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  With no swaps the prescribed signatures are precisely $s_i(E)$.
+  They determine $F=E$, and the one-step incidence theorem supplies
+  each tensor. Use the signed diagram bijection at fixed signature.
+\end{proof}
+
+\begin{proposition}[Exact obstruction for the printed rule]
+  \label{prop:up_printed}
+  \lean{BMSZ.TypeA.Induction.Profile.add_swap, BMSZ.TypeA.Induction.Profile.printed_step, BMSZ.TypeA.Induction.Profile.head_value, BMSZ.TypeA.Induction.Profile.Room, BMSZ.TypeA.Induction.Profile.room_iff, BMSZ.TypeA.Induction.Profile.printed_iff, BMSZ.TypeA.Induction.Profile.same_iff, BMSZ.TypeA.Induction.Profile.no_room, BMSZ.TypeA.Induction.printed_path, BMSZ.TypeA.Induction.same_path}
+  \leanok
+  \uses{lem:up_period, prop:up_inverse}
+  A printed path exists precisely when
+  \[
+      \overline{s_{i+2}(E)}\ \le\ E_i+s_{i+2}(E)
+      \qquad\text{for every }i.
+  \]
+  Its initial diagram equals $E$ exactly when $s_i(E)$ has equal
+  coordinates for every $i\equiv2,3$ modulo four.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The adjustments of $p_i$ and $p_{i+2}$ differ by a swap.
+  Apply the adjustment at $i$ to both sides of the inequality in
+  Proposition~\ref{prop:up_inverse}. Cancel the common pair
+  $(c_{i+1},c_{i+1})$ using the ordinary formula for $E_i$.
+  The equality criterion follows from Lemma~\ref{lem:up_period}.
+\end{proof}
+
+\begin{corollary}[Rectangles]
+  \label{cor:up_rectangles}
+  \lean{BMSZ.TypeA.Induction.Profile.rectangle, BMSZ.TypeA.Induction.Profile.rectangle_no_room, BMSZ.TypeA.Induction.Profile.rectangle_cols, BMSZ.TypeA.Induction.rectangular_parity, BMSZ.TypeA.Induction.rectangular_input, BMSZ.TypeA.Induction.rectangular_failure, BMSZ.TypeA.Induction.dot_dot_r}
+  \leanok
+  \uses{prop:up_printed, thm:up_corrected, prop:fk_index}
+  For any common row length $l\ge3$ and unequal row multiplicities
+  $(u,v)$ at that length there is a good-parity painting admitting
+  a dualized path and no printed path. This includes the painting
+  $\bullet\bullet r$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The column list consists of $l$ copies of $u+v$. Choose the
+  covering label to match that parity and apply the inverse
+  painting bijection. At $i=l-3$ one has $E_i=(0,0)$ and
+  $s_{i+2}(E)=(u,v)$, which violates the criterion.
+\end{proof}
+
+Absence of such a path rules out the prescribed sequence of moment
+incidences. Vanishing of a representation is a stronger assertion.
+Theorem~\ref{thm:fs_three} proves it for the printed three-box
+example using independent oscillator computations.
