@@ -41,13 +41,18 @@ structure PureInduction (b : BadModel D h L) (r : SmallStandards D q J M G) wher
   series : ∀ x, ∃ m, r.p.target.Filtration r.bad.π (ind x) m ∧
     ∀ i ∈ m.support, i ∈ packet
   compact : FineExterior.Family r.p.target
-  multiplicity : ∀ x, compact.Admissible (ind x) ∧ compact.degree (ind x) = 1
+  pictures : ∀ x, FineExterior.Model (ind x) compact
   principal : quaternionic s ∨ ∃ B : SplitX s (nb xs s), B ∈ D.splitCartans _ _ ∧
     ∃ view : P.U → B.target, ∀ t, ∃ v : Principal compact r.bad (ind (L.parameter t)),
       ∃ j, v.carries j ∧ view j = B.X (SplitX.parameter h (Equiv.cast b.source t))
 
 namespace PureInduction
 variable (a : PureInduction b r)
+
+omit [LocalAssumptions D] in
+theorem multiplicity (x : L.model.U) :
+    a.compact.Admissible (a.ind x) ∧ a.compact.degree (a.ind x) = 1 :=
+  (a.pictures x).one
 
 def occ (x : L.model.U) := (a.series x).choose
 

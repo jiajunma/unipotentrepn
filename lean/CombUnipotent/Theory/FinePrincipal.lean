@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.FineSubquotient
+import CombUnipotent.Theory.FineConcrete
 
 /-! # Identify the fine constituent using the full minimal principal series -/
 
@@ -32,12 +33,17 @@ structure Principal (c : FineExterior.Family X) (r : X.Block I) (A : Action G) w
   complement : I →₀ ℕ
   principal : X.Filtration r.π full total
   rest : X.Filtration r.π kernel complement
-  finite : c.Admissible full
-  one : c.degree full = 1
+  picture : FineExterior.Model full c
 
 namespace Principal
 
 variable (p : Principal c r A)
+
+omit [LocalAssumptions D] in
+theorem finite : c.Admissible p.full := p.picture.one.1
+
+omit [LocalAssumptions D] in
+theorem one : c.degree p.full = 1 := p.picture.one.2
 
 def carries (j : I) : Prop := j ∈ p.total.support ∧ 0 < c.degree (r.π j)
 
