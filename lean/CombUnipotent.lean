@@ -1916,3 +1916,16 @@ import CombUnipotent.Theory.GoodOriginSigns
 import CombUnipotent.Theory.SectionOther
 import CombUnipotent.Theory.SectionPairing
 import CombUnipotent.Theory.SectionSequence
+import CombUnipotent.Cartans.RealMatrixSpCartan
+import CombUnipotent.Cartans.RealMatrixSpCentralizer
+import CombUnipotent.Cartans.RealMatrixSpChart
+import CombUnipotent.Cartans.RealMatrixSpDiagonal
+import CombUnipotent.Cartans.RealMatrixSpPresentation
+import CombUnipotent.Cartans.RealMatrixSpRead
+import CombUnipotent.Cartans.RealMatrixSpToral
+import CombUnipotent.Theory.DistributionLinear
+import CombUnipotent.Theory.DistributionProject
+import CombUnipotent.Theory.DistributionSimple
+import CombUnipotent.Theory.DistributionTransport
+import CombUnipotent.Theory.SectionMaximal
+import CombUnipotent.Theory.SectionOriented
