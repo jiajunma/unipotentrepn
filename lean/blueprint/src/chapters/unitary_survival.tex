@@ -1,0 +1,143 @@
+\chapter{A nonzero lift after taking the smooth dual}
+\label{chap:unitary_survival}
+
+We keep the ordinary tensor action and the central character on
+pp.~91--92 of Construction. In the nonempty case of the recursion
+put
+\[
+  \pi_\tau=(\omega_{\tau,\tau'}\widehat\otimes
+        \pi_{\tau'}^\vee)_{G_{\tau'}} .
+\]
+Here $\vee$ denotes the smooth contragredient. The two zero-dimensional
+seeds stay the same. We test this change at the index in
+Proposition~\ref{prop:fk_index}.
+
+\section{Detecting the quotient}
+
+\begin{lemma}[A nonzero functional]
+  \label{lem:fs_functional}
+  \lean{BMSZ.UnitaryFock.Tensor.Extends, BMSZ.UnitaryFock.kills_relations, BMSZ.UnitaryFock.Tensor.extend_invariant, BMSZ.UnitaryFock.Tensor.nonzero, BMSZ.UnitaryFock.Tensor.some_survives, BMSZ.UnitaryFock.System.Projective, BMSZ.UnitaryFock.System.Projective.full}
+  \leanok
+  \uses{def:fk_system}
+  Let $X$ be a $G\times H$ module and $P$ an $H$ module.
+  Suppose continuous scalar bilinear maps extend to continuous
+  linear functionals on $X\widehat\otimes P$. A nonzero such map
+  invariant under diagonal $H$ implies
+  $(X\widehat\otimes P)_H\ne0$. Conversely any nonzero full
+  quotient has a nonzero image of a pure tensor.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The extension is invariant on pure tensors, hence by linearity
+  and continuity everywhere. Its closed kernel contains the
+  differences and hence their closed span. A pure tensor on which
+  the functional is nonzero survives in the quotient. For the last
+  assertion use the density of the span and surjectivity.
+\end{proof}
+
+\begin{lemma}[Passing a nonzero vector through a dualized step]
+  \label{lem:fs_transfer}
+  \lean{BMSZ.UnitaryFock.DualPair, BMSZ.UnitaryFock.RestrictQuotient, BMSZ.UnitaryFock.RestrictQuotient.survival}
+  \leanok
+  \uses{lem:fs_functional}
+  Let $Y$ be an $H\times K$ module. Suppose there is a continuous
+  surjective $H$-map $B:X\to Y$ on restriction, and
+  $r:Y\widehat\otimes S\to P$ is the full quotient for $K$.
+  If $P\ne0$ and $P^\vee$ pairs continuously and invariantly with
+  $P$ and separates its vectors, then
+  $(X\widehat\otimes P^\vee)_H\ne0$, assuming the extension property.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $y,z$ with $r(y\otimes z)\ne0$, lift $y$ through $B$ and
+  choose $d$ detecting the image. For this fixed $z$ the map
+  \[
+     (x,d')\longmapsto \langle r(Bx\otimes z),d'\rangle
+  \]
+  is nonzero and $H$-invariant. Apply Lemma~\ref{lem:fs_functional}.
+\end{proof}
+
+\begin{lemma}[Restriction along an orthogonal sum]
+  \label{lem:fs_contract}
+  \lean{BMSZ.UnitaryFock.SumModel, BMSZ.UnitaryFock.contract, BMSZ.UnitaryFock.SumModel.quotient}
+  \leanok
+  \uses{lem:fs_transfer}
+  Suppose on restriction $X$ is the completed triple tensor of
+  $Y,U,U'$ with the diagonal $H$ action. Suppose $U\ne0$ and there
+  is an invariant continuous bilinear pairing $e$ of $U,U'$ separating
+  $U$. Assume pure triples span densely and continuous trilinear
+  maps into $Y$ extend continuously. Then a map $B$ as in
+  Lemma~\ref{lem:fs_transfer} exists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend $y\otimes u\otimes v\mapsto e(u,v)y$. Equivariance on
+  pure triples extends by density. Choose $u,v$ with $e(u,v)\ne0$
+  and divide $y$ by this scalar to obtain a preimage.
+\end{proof}
+
+\section{The three steps}
+
+\begin{lemma}[Zero space and the compact circle]
+  \label{lem:fs_vacuum}
+  \lean{BMSZ.UnitaryFock.Cancel, BMSZ.UnitaryFock.Cancel.nonzero, BMSZ.UnitaryFock.Tensor.fixed, BMSZ.UnitaryFock.DualPair.fixed_functional, BMSZ.UnitaryFock.CircleModel, BMSZ.UnitaryFock.CircleModel.vacuum, BMSZ.UnitaryFock.CircleModel.cancel}
+  \leanok
+  \uses{lem:fs_functional, prop:fk_index}
+  Suppose the two scalar characters at the zero space cancel and
+  $U(1,0)$ acts trivially there. The first full quotient is nonzero
+  with trivial circle action. Suppose the second oscillator has
+  dense polynomials in two variables, whose circle weights are
+  opposite, with continuous constant coefficient. The second
+  dualized quotient is then nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At zero the product of the two character coefficients gives the
+  required functional. The first action is trivial on pure tensors
+  and hence on the quotient. Evaluation at a nonzero fixed vector
+  gives an invariant nonzero functional on the first smooth dual.
+  On a monomial $x^a y^b$ the circle acts by $z^{a-b}$ in one choice
+  of parameter. Its constant coefficient is unchanged. Use density
+  and multiply the two functionals to apply Lemma~\ref{lem:fs_functional}
+  again.
+\end{proof}
+
+\begin{definition}[External input for the two tests]
+  \label{def:fs_inputs}
+  \lean{BMSZ.UnitaryFock.zeroGroup, BMSZ.UnitaryFock.circle, BMSZ.UnitaryFock.middle, BMSZ.UnitaryFock.upper, BMSZ.UnitaryFock.four_groups, BMSZ.UnitaryFock.System.step, BMSZ.UnitaryFock.System.first, BMSZ.UnitaryFock.System.second, BMSZ.UnitaryFock.System.third, BMSZ.UnitaryFock.System.run_three, BMSZ.UnitaryFock.System.ProjectiveSteps, BMSZ.UnitaryFock.System.StandardSum, BMSZ.UnitaryFock.System.Completions, BMSZ.UnitaryFock.System.Separates, BMSZ.UnitaryFock.System.Completions.printed, BMSZ.UnitaryFock.System.Completions.three}
+  \lean{BMSZ.LocalData.unitarySystems, BMSZ.LocalAssumptions.unitaryTensors, BMSZ.LocalAssumptions.unitaryDuals, BMSZ.LocalAssumptions.unitaryFock, BMSZ.LocalAssumptions.unitarySum}
+  \leanok
+  \uses{def:fk_model, lem:fs_contract, lem:fs_vacuum}
+  For a specified system in the scope of the local assumptions use
+  the completed projective tensor and full quotient at adjacent
+  groups, the separating smooth dual, the infinitesimal formulas
+  of Definition~\ref{def:fk_model}, and the following oscillator
+  models. At the first two steps take the models in
+  Lemma~\ref{lem:fs_vacuum}. At the third step restrict to
+  $\widetilde U(1,1)$. The positive, positive and negative summands
+  give the second oscillator and a pair of mutually conjugate
+  oscillators as in Lemma~\ref{lem:fs_contract}. The invariant
+  pairing on the last two comes from their unitary realization.
+\end{definition}
+
+\begin{theorem}[Two different answers at the same index]
+  \label{thm:fs_three}
+  \lean{BMSZ.UnitaryFock.System.first_survives, BMSZ.UnitaryFock.System.second_survives, BMSZ.UnitaryFock.System.corrected_survives, BMSZ.UnitaryFock.System.distinct_runs, BMSZ.UnitaryFock.System.test_both, BMSZ.UnitaryFock.System.three_box_test}
+  \leanok
+  \uses{thm:fk_obstruction, def:fs_inputs}
+  With these inputs the value at $\bullet\bullet r$ is zero in
+  the printed recursion and nonzero in the dualized one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The printed case is Theorem~\ref{thm:fk_obstruction}. Unfold the
+  three nonempty steps of the dualized recursion, ending at the
+  genuine character. Lemma~\ref{lem:fs_vacuum} supplies the nonzero
+  second quotient. Lemma~\ref{lem:fs_contract} gives the required
+  surjection. Lemma~\ref{lem:fs_transfer} gives nonvanishing at
+  $U(2,1)$.
+\end{proof}
+
+This test establishes nonvanishing for this particular input.
+Irreducibility and identification of the general full lift are
+separate questions.
