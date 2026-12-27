@@ -1262,3 +1262,12 @@ import CombUnipotent.Theory.ClassPosition
 import CombUnipotent.Theory.RowCharacters
 import CombUnipotent.Theory.OscillatorModel
 import CombUnipotent.Theory.TowerPlan
+import CombUnipotent.Theory.LocalRows
+import CombUnipotent.Theory.GoodUnitaryOpposition
+import CombUnipotent.Theory.GoodUnitaryThree
+import CombUnipotent.Theory.GoodUnitaryPacket
+import CombUnipotent.Cartans.SpCover
+import CombUnipotent.Cartans.SpLift
+import CombUnipotent.Cartans.SpPeriods
+import CombUnipotent.Cartans.SpWeyl
+import CombUnipotent.Analysis.IntegralCycleReflectionIntegral
