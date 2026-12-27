@@ -703,3 +703,7 @@ import CombUnipotent.Unitary.Finish
 import CombUnipotent.Unitary.Recursion
 import CombUnipotent.Unitary.FixedPacket
 import CombUnipotent.Unitary.Construction
+import CombUnipotent.Unitary.PrintedRank
+import CombUnipotent.Unitary.PrintedTest
+import CombUnipotent.Unitary.PrintedGraph
+import CombUnipotent.Unitary.PrintedBijection
