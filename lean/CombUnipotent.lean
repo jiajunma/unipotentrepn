@@ -1207,3 +1207,15 @@ import CombUnipotent.Theory.Presentation
 import CombUnipotent.Theory.PacketDet
 import CombUnipotent.Theory.LiftPlan
 import CombUnipotent.Theory.PacketCharts
+import CombUnipotent.Cayley.SymPowerMetric
+import CombUnipotent.Cayley.SymPowerHermitian
+import CombUnipotent.Cartans.BFrames
+import CombUnipotent.Cartans.BTranslation
+import CombUnipotent.Cartans.BCross
+import CombUnipotent.Cartans.BInducing
+import CombUnipotent.Cartans.BCharacter
+import CombUnipotent.Analysis.IntegralCycleReflectionRank
+import CombUnipotent.Theory.OrdinarySeries
+import CombUnipotent.Theory.OrdinaryExhaust
+import CombUnipotent.Theory.StarSeries
+import CombUnipotent.Theory.GoodPacket
