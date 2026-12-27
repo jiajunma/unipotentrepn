@@ -1,5 +1,6 @@
 import CombUnipotent.Specht.DStarLift
 import CombUnipotent.Specht.BBlocks
+import CombUnipotent.Specht.CartanRestrictionD
 
 /-! # Counting Proposition 8.6 before the restriction and induction reductions -/
 
@@ -89,5 +90,17 @@ theorem cartan_count (h : DualOrbit xs (root s)) (z : Signs) (i : Branch) :
 theorem cartan_eval (h : DualOrbit xs (root s)) {z : Signs} (hz : Form xs s z) (i : Branch) :
     count? xs s z i = some (Nat.card (CartanSum h z i)) := by
   rw [count?,ite_eq_left ⟨h,hz⟩,cartan_count]
+
+/-- At the zero dual orbit the six-type Cartan formula agrees with the direct
+stabilizer calculation in the even group, for every positive split rank. -/
+theorem cartan_split_zero {n : ℕ} (hn : 0 < n)
+    (h : DualOrbit (List.replicate (2*n) 1) (root .D)) (i : Branch) (copies : ℕ) :
+    Nat.card (CartanSum (s := .D) h (n,n) i) = TypeD.orbitTotal copies n := by
+  rw [cartan_count]
+  have he := (TypeD.zero_comparison hn copies i).1
+  unfold count? at he
+  split at he
+  · exact Option.some.inj he
+  · contradiction
 
 end BMSZ.Counting.Wreath

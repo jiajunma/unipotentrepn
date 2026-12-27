@@ -752,3 +752,10 @@ import CombUnipotent.Cartans.LocalRows
 import CombUnipotent.Cartans.ModelRows
 import CombUnipotent.Cartans.CosetMatch
 import CombUnipotent.Cartans.RealOrbits
+import CombUnipotent.CountingProof.SplitZero
+import CombUnipotent.Specht.SplitCharacters
+import CombUnipotent.Specht.SplitDimension
+import CombUnipotent.Specht.CartanStabilizerD
+import CombUnipotent.Specht.CartanSignD
+import CombUnipotent.Specht.CartanMultiplicityD
+import CombUnipotent.Specht.CartanRestrictionD
