@@ -679,3 +679,9 @@ import CombUnipotent.Unitary.UnitaryClasses
 import CombUnipotent.Unitary.UnitaryFamily
 import CombUnipotent.Unitary.MatrixPath
 import CombUnipotent.Unitary.MatrixBijection
+import CombUnipotent.Unitary.Conjugation
+import CombUnipotent.Unitary.HomCoordinates
+import CombUnipotent.Unitary.RealTrace
+import CombUnipotent.Unitary.HomEquivalence
+import CombUnipotent.Unitary.FullRank
+import CombUnipotent.Unitary.MaximalIff
