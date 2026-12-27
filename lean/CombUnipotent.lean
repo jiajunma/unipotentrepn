@@ -778,3 +778,12 @@ import CombUnipotent.Cartans.Reindex
 import CombUnipotent.Cartans.MatrixList
 import CombUnipotent.Cartans.MatrixTransfer
 import CombUnipotent.Cartans.MatrixFamily
+import CombUnipotent.CountingProof.PrintedTail
+import CombUnipotent.CountingProof.PrintedRecurrence
+import CombUnipotent.CountingProof.ShiftRigidity
+import CombUnipotent.CountingProof.CMPrimitive
+import CombUnipotent.CountingProof.CMPrimitiveIteration
+import CombUnipotent.CountingProof.SelectedTag
+import CombUnipotent.CountingProof.SelectedTagPairs
+import CombUnipotent.CountingProof.TailLegality
+import CombUnipotent.CountingProof.QuaternionicShiftUnique
