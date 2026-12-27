@@ -111,3 +111,242 @@ at the current step of Theorem 10.9.
   uniqueness of the assignment identifies the surviving marking with
   $r$. This argument allows a strict loss of multiplicity.
 \end{proof}
+
+\section{Pairing the two legs}
+
+\begin{proposition}[The same bound for either member of a dual pair]
+  \label{prop:family_geometric}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Law, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Law.left, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Law.right, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.chart, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.geometric}
+  \leanok
+  \uses{prop:family_projection,thm:reflection_transport,thm:reflection_model}
+  Let $A,S$ be the source and target groups, with respective
+  signatures $q,p$ and types $s^\vee,s$. Fix a target partition $x$
+  with regular descent to $\dim A$, where dimensions here refer to
+  the defining spaces. Use the ordinary or quaternionic vacuum
+  formulas and the compact agreement of the oscillator. Suppose the
+  source admits compact averages and $V\sim z$ on the descended
+  orbit. Then
+  \[
+    \Theta_{S,A}(V)\preceq \vartheta_{s,x,q,p}(z),
+  \]
+  where $\vartheta_{s,x,q,p}$ denotes the marked formula of
+  Theorem~\ref{thm:reflection_prediction}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The source good filtration supplies an algebraic extension, with
+  a power of the descended rank ideal killing the graded module.
+  Apply Theorem~\ref{thm:reflection_transport} with the source
+  class as its own upper bound. It gives the required fibre data
+  on every layer. The marked geometric prediction is multiplicity
+  free. Use a basis of the polarized space and the bilinear adjoint
+  for the two moment maps. Proposition~\ref{prop:family_projection}
+  now applies. This argument needs no painted label for $S$.
+\end{proof}
+
+\begin{lemma}[One normalization on each real group]
+  \label{lem:family_cover}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.GroupOf, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.matrix, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.factor, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.delta_eq, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.compact, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.compact_eq, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.covers, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.compact_line, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.src, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.tgt, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.src_covers, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.tgt_covers, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.agreement}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.signedDifference, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.odd_balance, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.ordinary_vacuum, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.star_vacuum, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.law, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.shared, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.shared_normal, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.shared_correction, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.shared_covers}
+  \leanok
+  \uses{lem:reflection_real_lift,prop:reflection_law,lem:family_read}
+  For the real forms in the doubling diagram, both compact actions
+  on the middle group lift to the same square-root cover. The
+  corresponding vacua agree with the prescribed oscillator phases.
+  The inverse of the root character provides a common auxiliary
+  vacuum on each group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the matrix projection together with the genuine compact
+  character in metaplectic type and the constant $1$ otherwise.
+  The compact lift is independent of the choice of compact line by
+  uniqueness on the identity embedding. The signed difference of
+  multiplicities is odd on the odd orthogonal partner.
+  Substituting the two exponents of
+  Proposition~\ref{prop:reflection_law} in the normalized oscillator
+  gives the required source and target factors. The auxiliary
+  vacuum times the root character is $1$, so its correction
+  exponent is zero. Lemma~\ref{lem:family_read} applies on both legs.
+\end{proof}
+
+\begin{proposition}[The common cycle theory]
+  \label{prop:family_leg}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.index, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.onOrbit, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.interpretation, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.assignment, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.interpreted}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.srcIndex, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.tgtIndex, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.target_reads, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bound, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.bound, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bound.upper, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bound.input}
+  \leanok
+  \uses{prop:family_upper,prop:family_geometric,lem:family_cover}
+  The marked theory computed with the auxiliary vacuum reads the
+  filtration on either side. In any compatible theory the bound in
+  Proposition~\ref{prop:family_geometric} gives the required marked
+  upper bound on the smooth lift. If $r$ is the assigned cycle on
+  its integral quotient, that quotient satisfies $\Theta_I(V)\sim r$
+  in the common normalization.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transfer the source pair to the input vacuum, apply the geometric
+  bound, and transfer compatibility of the target reading to the
+  output vacuum. Proposition~\ref{prop:family_upper} identifies the
+  quotient marking. Change the quotient vacuum back to the common
+  one.
+\end{proof}
+
+\begin{lemma}[A single column at the intermediate stage]
+  \label{lem:family_padding}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.padded, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.same_ideal, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.same_points, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.same_matrix, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.same_reduced, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.same_value, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.same_admissible, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.reindex}
+  \leanok
+  \uses{def:family_bound,thm:reflection_predecessor,prop:reflection_pair}
+  Suppose $x,y$ have identical tail sums $\sum_{j>i}x_j$ and
+  $\sum_{j>i}y_j$ for every $i\ge0$. Then $V\sim r$ on $x$
+  implies $V\sim r$ on $y$ with the same good filtration.
+  In particular the assertion holds for $x=(m)$ and $y=(m,0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Tail sums specify the ranks of all powers and the inequalities
+  defining the closure. Hence the two rank ideals coincide.
+  The predicates selecting the signed orbits and their matrix
+  representatives coincide as well. On each layer of the common
+  ideal filtration, the row tests give the same marked sum.
+  Add over the layers. Admissibility transfers at the common
+  representatives, so the simultaneous reading of the class
+  and marking gives the required pair.
+\end{proof}
+
+\begin{theorem}[The two upper bounds in a diagram]
+  \label{thm:family_diagram}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.dimension, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.doubled_dimension, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.diagram}
+  \leanok
+  \uses{prop:family_leg,lem:family_padding,thm:orbit_doubling}
+  In a diagram of Section 10.2 take the given compatible oscillator
+  phases, the prescribed signatures and a good initial descent.
+  Assume both target theories read the common normalization.
+  For the source including its input twist, assume compact
+  averages and $V\sim z$. At the first and second targets the
+  required upper bounds hold for any input pairing and order,
+  with the second bound evaluated on the actual first integral
+  cycle $r$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:family_leg} to the first normalized
+  oscillator. For each test integral, its first quotient has compact
+  averages and is paired with $r$. The doubled orbit $y$ has size
+  $\dim A+2\kappa$ by Lemma 10.3. Its descent to the middle
+  dimension is $(x_1,x_2,x_3,\ldots)$ with the second column
+  displayed even when zero. Lemma~\ref{lem:family_padding} therefore
+  puts this very quotient on the descended orbit. Apply the same
+  proposition to the second oscillator with input $r$ and target
+  signature $q+(\kappa,\kappa)$. The convergence needed to construct
+  the test is separate from this implication for each given test.
+\end{proof}
+
+\section{The family and the selected painting}
+
+\begin{lemma}[The characters in Proposition 10.5]
+  \label{lem:family_characters}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.choice, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.choice_square, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.block, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.restrict_left, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.restrict_right, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.from_compact, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.switched, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.twist}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Tests, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.AmbientTests, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.tests_of_ambient, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.output_test}
+  \leanok
+  \uses{thm:reflection_det_source,prop:family_leg,lem:ten_native_diagram}
+  Write the test index as $(p,\delta)$, with
+  $\delta\in\{0,1\}$. For either block of the ambient group the
+  character $\det^\delta$ restricts to $\det^\delta$ on that block.
+  It suffices to prescribe it on the ambient compact group.
+  For the first lift alone it suffices to prescribe this restriction
+  directly on the compact source. The twist then changes $V\sim w$
+  into $V\otimes\det^\delta\sim w^\delta$, where $w^1$ twists
+  both orthogonal signs and $w^0=w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation by the block decomposition gives the product of
+  determinants, independent of the reversed grading on the first
+  summand. The product of the given character and $\det^\delta$
+  is trivial on the compact subgroup, so it is trivial by the polar
+  decomposition on the covering group. The determinant is quadratic.
+  A test with $\delta=1$ occurs only for types $C$ and $\widetilde C$,
+  so the source is orthogonal. Its good filtration twists by the
+  two compact determinants as in
+  Theorem~\ref{thm:reflection_det_source}.
+\end{proof}
+
+\begin{theorem}[All the upper bounds for one fixed source]
+  \label{thm:family_estimates}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Readings, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.readings_of_assignment, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.family}
+  \leanok
+  \uses{lem:family_characters,thm:family_diagram}
+  Assume the actual characters have the indicated compact source
+  restrictions. For every test let its middle cycle theory and the
+  common final cycle theory read the corresponding filtrations.
+  This holds for the assignments of Proposition~\ref{prop:family_leg}.
+  If the untwisted source admits compact averages and is paired with
+  $w$ on the descended orbit, then the entire family satisfies the
+  upper bounds in Theorem~\ref{thm:ten_native_family}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each index apply Lemma~\ref{lem:family_characters}. Compact
+  averages are preserved under a continuous character twist.
+  The signature of the chosen intermediate group has total size
+  $|x|$, so Theorem~\ref{thm:family_diagram} applies separately at
+  every index with $z=w^\delta$.
+\end{proof}
+
+\begin{proposition}[Returning the selected smooth lift to the induction]
+  \label{prop:family_return}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Transfer, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bound.output, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.entry, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.PrincipalRows, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Ready, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.ready_along, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.input, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.forms, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.paired_output}
+  \leanok
+  \uses{thm:family_estimates,thm:ten_native_combined,cor:ten_native_selected,prop:reflection_rows,thm:reflection_actual_row}
+  Suppose the preceding row has been constructed with its complete
+  stabilizer class and the specified marking. For a current row
+  of dimension at least two assume the usual character actions and,
+  given a source witness, a matching family for some such witness
+  with the preceding character and reading conditions and the
+  principal series data of Definition~\ref{def:ten_native_principal}.
+  This supplies the comparison in the selected entry and pairs the
+  new smooth representation with its prescribed marking.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Identify the first descended orbit by Lemma 10.10. The preceding
+  construction supplies the compact averages. Apply
+  Theorem~\ref{thm:family_estimates} and the principal series
+  comparison to this same source witness. Equality after the sum of
+  tests identifies the selected smooth marked cycle with its
+  prediction. By Proposition~\ref{prop:family_upper} its actual
+  graded module already has a paired marking. Uniqueness identifies
+  that marking. Transport it along the equality of the chosen entry
+  with the oscillator of (3.16), then apply the output character.
+  The only preceding use of Theorem 10.9 concerns the smaller row.
+\end{proof}
+
+\begin{theorem}[Induction without supplied geometric bounds]
+  \label{thm:family_series}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Row, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Row.complete, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.advance, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Verified, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Verified.ready}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Verified.theorem_10_9, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Verified.cycle, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Verified.theorem_5_1}
+  \leanok
+  \uses{prop:family_return,thm:ten_series,prop:reflection_initial,thm:reflection_decode}
+  Start at the prescribed line on the empty painting. Use the
+  origin category and the computed assignment for dimensions at
+  most one. In higher dimension assume the character laws, the
+  representation theory of the step, and the matching principal
+  series inputs of Proposition~\ref{prop:family_return}.
+  Then the induction proves the representation and associated
+  cycle conclusions of Theorems 10.9 and 5.1 in this model.
+  The full stabilizer class is the decoding of the computed
+  marking. It is nonzero and has rank at most one on every open
+  orbit.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Carry both the construction of Theorem~\ref{thm:ten_series}
+  and the paired filtration by induction. For the small steps
+  use the line computed at the origin. For each other step apply
+  Proposition~\ref{prop:family_return} first to construct the
+  comparison data, then to recover the paired output for the next
+  step. Decode the last pair by Theorem~\ref{thm:reflection_decode}.
+  Its marking is nonzero by the painting calculation, and forgetting
+  the marking gives the asserted ranks.
+\end{proof}

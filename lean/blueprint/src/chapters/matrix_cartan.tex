@@ -1,0 +1,164 @@
+\chapter{Classical spaces for the orthogonal Cartans}
+\label{chap:matrix_cartan}
+
+We construct the orthogonal Cartans of Chapters~\ref{chap:odd_orbits}
+and~\ref{chap:real_odd} in the convention of
+Definition~\ref{def:classicalSpace}. This also gives the compact
+imaginary root lists directly from the Cartan decomposition.
+
+\section{The paired basis}
+
+\begin{proposition}[The form and its two operators]
+  \label{prop:matrix_space}
+  \lean{BMSZ.Counting.RealMatrix.FormData, BMSZ.Counting.RealMatrix.FormData.B, BMSZ.Counting.RealMatrix.FormData.J, BMSZ.Counting.RealMatrix.FormData.L, BMSZ.Counting.RealMatrix.FormData.J_sq, BMSZ.Counting.RealMatrix.FormData.L_sq, BMSZ.Counting.RealMatrix.FormData.JL}
+  \lean{BMSZ.Counting.RealMatrix.FormData.B_J, BMSZ.Counting.RealMatrix.FormData.B_L, BMSZ.Counting.RealMatrix.FormData.hermitian, BMSZ.Counting.RealMatrix.FormData.space, BMSZ.Counting.RealMatrix.FormData.space_S, BMSZ.Counting.RealMatrix.paired, BMSZ.Counting.RealMatrix.odd}
+  \leanok
+  \uses{def:classicalSpace,prop:cartan_conjugation}
+  On the set of lines let $a$ be the partner involution, $c$ the
+  permutation underlying real conjugation, and $b_i,j_i\in\{\pm1\}$
+  their coefficients. The permutations commute and the coefficients
+  are constant on their joint orbits. Then
+  \[
+    B(x,y)=\sum_i b_i x_i y_{a i},\qquad
+    (Jx)_i=j_i\overline{x_{c i}},\qquad
+    (Lx)_i=b_i j_i x_{a c i}
+  \]
+  give an orthogonal classical space with $\epsilon=d=1$ and $S=L$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Reindexing by $a$ proves symmetry. Each involution squares to one
+  since the two corresponding coefficients multiply to one.
+  Reindexing by $c$ and by $ac$ gives the identities for $B$ under
+  $J$ and $L$. Finally
+  \[
+    B(Lx,Jy)=\sum_i x_i\overline{y_i}
+  \]
+  is positive definite. The paired lines use $b_i=1$. On a negative
+  compact plane $j_i=-1$ and on all other paired lines $j_i=1$.
+  On the unpaired real line both permutations fix the index,
+  $j_i=1$, and $b_i$ is the sign of the line.
+\end{proof}
+
+\begin{lemma}[Checking the signature]
+  \label{lem:matrix_signature}
+  \lean{BMSZ.Counting.RealMatrix.grading_trace, BMSZ.Counting.RealMatrix.FormData.signature_difference, BMSZ.Counting.RealMatrix.FormData.signature_eq, BMSZ.Counting.RealMatrix.FormData.adjoin_trace, BMSZ.Counting.RealMatrix.paired_fixed}
+  \lean{BMSZ.Counting.RealMatrix.paired_trace, BMSZ.Counting.RealMatrix.paired_signature, BMSZ.Counting.RealMatrix.odd_signature, BMSZ.Counting.CartanB.Langlands.standard_signature, BMSZ.Counting.CartanB.Langlands.signature, BMSZ.Counting.CartanD.signature}
+  \leanok
+  \uses{prop:matrix_space,lem:models}
+  With $T$ complex factors, $a_0$ split factors and $s,r$ compact
+  planes of negative and positive sign, the paired space has signature
+  \[
+     (2T+a_0+2r,\ 2T+a_0+2s).
+  \]
+  Adjoining the real axis increases the component of its sign by one.
+  Thus every type B Cartan in (8.3) and every type D label has the
+  required signature $(p,q)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any classical space the trace of $S$ is the difference of the
+  dimensions of the positive and negative eigenspaces. This follows
+  by conjugating to the direct sum of the two scalar actions.
+  In the present basis $ac$ fixes precisely the compact lines and
+  the extra real line, if present. Their contribution is $2r-2s$
+  plus the sign of that extra line. The sum of the dimensions is
+  the number of basis vectors. Solve the two equations.
+\end{proof}
+
+\begin{proposition}[Real conjugacy as a condition on linear isometries]
+  \label{prop:matrix_real_action}
+  \lean{BMSZ.Counting.RealMatrix.FormData.B_dot, BMSZ.Counting.RealMatrix.FormData.J_row, BMSZ.Counting.RealMatrix.FormData.preserves, BMSZ.Counting.RealMatrix.FormData.conjugates, BMSZ.Counting.RealMatrix.FormData.real_group, BMSZ.Counting.RealMatrix.paired_group, BMSZ.Counting.RealMatrix.odd_group}
+  \lean{BMSZ.Counting.RealMatrix.FormData.matrixOf, BMSZ.Counting.RealMatrix.FormData.matrixOf_det, BMSZ.Counting.RealMatrix.FormData.matrixOf_action, BMSZ.Counting.RealMatrix.FormData.action_matrixOf, BMSZ.Counting.RealMatrix.SO, BMSZ.Counting.RealMatrix.so_iff}
+  \lean{BMSZ.Counting.RealMatrix.maps_iff, BMSZ.Counting.RealMatrix.normal_iff, BMSZ.Counting.RealMatrix.mapsLines_iff, BMSZ.Counting.RealMatrix.equivalent, BMSZ.Counting.RealMatrix.point_iff}
+  \leanok
+  \uses{prop:matrix_space,thm:real_odd_actions}
+  The orthogonal matrix equations give exactly the determinant-one
+  elements of the real isometry group of this classical space.
+  In odd dimension two families on the chosen Cartan represent the
+  same point precisely when such an isometry normalizes the torus,
+  carries each indicated weight line onto its counterpart, and
+  transports all the characters.
+\end{proposition}
+\begin{proof}
+  \leanok
+  With row vectors write the isometry as $x\mapsto xM$ and the real
+  structure as $x\mapsto\overline{x}J_0$. Preservation of the form and
+  commutation with $J$ are respectively
+  \[
+     M B_0 M^{\mathsf T}=B_0,\qquad J_0 M=\overline M J_0.
+  \]
+  Taking the transpose of the coordinate matrix recovers $M$
+  and preserves its determinant. The intertwining equation on
+  operators is the matrix equation on diagonal elements. In a
+  normalizer each row has a single nonzero entry, so the condition
+  on weight lines agrees with its support permutation.
+\end{proof}
+
+\section{The imaginary root spaces}
+
+\begin{lemma}[Generators and their eigencharacters]
+  \label{lem:matrix_wedge}
+  \lean{BMSZ.Counting.RealMatrix.FormData.wedge, BMSZ.Counting.RealMatrix.FormData.wedge_mem, BMSZ.Counting.RealMatrix.FormData.wedge_theta, BMSZ.Counting.RealMatrix.FormData.root, BMSZ.Counting.RealMatrix.FormData.root_ne, BMSZ.Counting.RealMatrix.FormData.root_theta, BMSZ.Counting.RealMatrix.FormData.root_weight, BMSZ.Counting.RealMatrix.Imaginary.weight}
+  \leanok
+  \uses{prop:matrix_space,thm:cartan}
+  For distinct weight lines $i,j$ with basis vectors $e_i,e_j$, set
+  \[
+     X_{ij}v=B(e_i,v)e_j-B(e_j,v)e_i .
+  \]
+  This nonzero element of the orthogonal Lie algebra has torus
+  eigencharacter $z_i z_j$ and satisfies
+  \[
+     \theta X_{ij}=b_i j_i b_j j_j X_{ac i,ac j}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Symmetry gives the skew identity for $B$. Apply the generator
+  to the partner of $e_i$ and read the $j$-coordinate to see it
+  is nonzero. The eigencharacter follows from $z_i z_{a i}=1$.
+  Conjugation by $S$ acts on the two entries of the exterior
+  product, giving the claimed formula.
+\end{proof}
+
+\begin{proposition}[Compactness of imaginary roots]
+  \label{prop:matrix_imaginary}
+  \lean{BMSZ.Counting.RealMatrix.FormData.compact_of_grade, BMSZ.Counting.RealMatrix.FormData.noncompact_of_grade, BMSZ.Counting.RealMatrix.FormData.noncompact_of_swap, BMSZ.Counting.RealMatrix.Imaginary.grade_test}
+  \lean{BMSZ.Counting.RealMatrix.Imaginary.long_even, BMSZ.Counting.RealMatrix.Imaginary.pair_even, BMSZ.Counting.RealMatrix.Imaginary.long, BMSZ.Counting.RealMatrix.Imaginary.pair, BMSZ.Counting.RealMatrix.Imaginary.short}
+  \leanok
+  \uses{lem:matrix_wedge,lem:odd_root_lists}
+  The sum root of a complex pair is noncompact. A long imaginary
+  root between two compact planes is compact exactly when the
+  signs of the planes agree. In type B a short imaginary root
+  is compact exactly when the plane and the unpaired real line
+  have the same sign. These tests hold for either orientation.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For a complex pair $ac$ interchanges the two indices, producing
+  the minus sign of the exterior product. The other indices are
+  fixed and the eigenvalue is the product of their two signs.
+  The $+1$ and $-1$ eigenspaces are disjoint and every generator
+  in the statement is nonzero.
+\end{proof}
+
+\begin{corollary}[Computing the table from the Cartan decomposition]
+  \label{cor:matrix_table}
+  \lean{BMSZ.Counting.RealMatrix.Imaginary.compactOnPair_eq, BMSZ.Counting.RealMatrix.Imaginary.compactOnPlane_eq, BMSZ.Counting.RealMatrix.Imaginary.fromSpace_eq, BMSZ.Counting.RealMatrix.Imaginary.fromSpace_covariant}
+  \lean{BMSZ.Counting.CartanB.Langlands.standard_classes, BMSZ.Counting.CartanB.Langlands.standard_cross, BMSZ.Counting.CartanB.Langlands.standard_fixed, BMSZ.Counting.CartanB.Langlands.space_table, BMSZ.Counting.CartanB.Langlands.computed}
+  \leanok
+  \uses{lem:matrix_signature,prop:matrix_real_action,prop:matrix_imaginary,lem:real_odd_delta,thm:real_odd_table}
+  Computing the compact subsum in (4.2) by testing membership
+  of the generators in $\mathfrak k$ gives the shift and table
+  of Chapter~\ref{chap:real_odd}. On this model the stabilizer
+  condition is exactly the existence of a family obtained by
+  (4.5) and conjugate under the real special orthogonal group.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply the three compactness tests term by term, omitting the
+  diagonal in the sum over distinct planes. Restoring that term in
+  the chamber formula contributes zero. The two shifts hence agree
+  for every chart. Apply the conjugacy and cross-action equivalences
+  to the resulting family.
+\end{proof}
