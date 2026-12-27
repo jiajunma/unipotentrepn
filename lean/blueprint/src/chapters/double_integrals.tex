@@ -1,0 +1,477 @@
+\chapter{Double lifts on completed tensor products}
+\label{chap:double_integrals}
+
+\section{Reassociation and quotient maps}
+
+\subsection{Reassociating the three completed factors in Proposition 7.4}
+
+\begin{lemma}[Testing continuity on projective tensors and completions]
+  \label{lem:tensor_assoc_gauge}
+  \lean{BMSZ.Analysis.Projective.product_bound, BMSZ.Analysis.Projective.completed_product_bound, BMSZ.Analysis.continuous_into_completion}
+  \leanok
+  \uses{lem:tensor_gauge,thm:form_completion,def:projective_space}
+  For every continuous seminorm $s$ on $E\otimes_\pi F$ or its
+  Hausdorff completion there are continuous seminorms $p,q$ on the
+  two factors such that $s(x\otimes y)\le p(x)q(y)$.
+  If the topology of $X$ is given by a family of seminorms, continuity
+  of a linear map into $\widehat X$ can be checked by composing with
+  the extensions of all continuous seminorms of $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each generating projective seminorm has the stated bound. The class
+  of bounds is stable under domination, nonnegative rescaling and
+  finite sums, since $pq+uv\le(p+u)(q+v)$. The seminorm basis of
+  the projective topology gives the assertion, and restriction to
+  the original tensor product gives it on the completion.
+  For the continuity test let $U$ be a closed neighborhood of zero
+  in $\widehat X$. Its inverse image in $X$ contains a ball
+  $r(x)<\varepsilon$ for a finite supremum $r$ of defining seminorms.
+  The closed set $U\cup\{\widehat r\ge\varepsilon\}$ contains the
+  dense image of $X$. Thus $U$ contains the corresponding open
+  ball in the completion. Pulling back such balls proves continuity
+  at zero and hence everywhere.
+\end{proof}
+
+\begin{lemma}[Extension in one factor before completing the tensor]
+  \label{lem:tensor_assoc_lift}
+  \lean{BMSZ.Analysis.lift_completed_left}
+  \leanok
+  \uses{lem:tensor_assoc_gauge,lem:tensor_gauge,thm:form_completion}
+  Let $A:P\times J\to X$ be bilinear, with the topology of $X$
+  given by seminorms. Suppose every continuous seminorm $r$ on $X$
+  admits a bound $r(A(u,z))\le p(u)q(z)$ by continuous seminorms.
+  With the additive uniformities on $P,X$ and uniformly continuous
+  scalar multiplications by constants, the rule
+  $\widehat u\otimes z\mapsto\widehat{A(u,z)}$ on the original
+  vectors extends to a continuous linear map
+  $\widehat P\widehat\otimes_\pi J\to\widehat X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each fixed $z$, the estimate gives a continuous linear map
+  $P\to X$. Extend it to the two completions. Density preserves
+  linearity in $z$ and the inequality
+  $\widehat r(A(v,z))\le\widehat p(v)q(z)$ for $v\in\widehat P$.
+  On the algebraic tensor product, the seminorm obtained by
+  composition with $\widehat r$ is consequently bounded by the
+  projective seminorm for $(\widehat p,q)$. The preceding continuity
+  test applies. Extend this continuous linear map once more to the
+  completed tensor product.
+\end{proof}
+
+\begin{theorem}[Associativity of completed projective tensor products]
+  \label{thm:tensor_assoc}
+  \lean{BMSZ.Analysis.CompletedTensor.exists_shift, BMSZ.Analysis.CompletedTensor.shift, BMSZ.Analysis.CompletedTensor.shift_pure, BMSZ.Analysis.CompletedTensor.unshift, BMSZ.Analysis.CompletedTensor.unshift_pure}
+  \lean{BMSZ.Analysis.CompletedTensor.fixedRight, BMSZ.Analysis.CompletedTensor.fixedRight_apply, BMSZ.Analysis.CompletedTensor.fixedLeft, BMSZ.Analysis.CompletedTensor.fixedLeft_apply, BMSZ.Analysis.CompletedTensor.ext_left, BMSZ.Analysis.CompletedTensor.ext_right}
+  \lean{BMSZ.Analysis.CompletedTensor.unshift_shift, BMSZ.Analysis.CompletedTensor.shift_unshift, BMSZ.Analysis.CompletedTensor.assoc, BMSZ.Analysis.CompletedTensor.assoc_pure, BMSZ.Analysis.CompletedTensor.assoc_symm_pure, BMSZ.Analysis.CompletedTensor.assoc_map, BMSZ.Analysis.CompletedTensor.assoc_symm_map}
+  \leanok
+  \uses{lem:tensor_assoc_gauge,lem:tensor_assoc_lift,lem:tensor_map}
+  For the projective construction of Definition~\ref{def:projective_space}
+  there is a continuous complex linear isomorphism
+  \[
+  (E\widehat\otimes_\pi F)\widehat\otimes_\pi J
+       \ \simeq\ E\widehat\otimes_\pi(F\widehat\otimes_\pi J),
+  \qquad (x\otimes y)\otimes z\longmapsto x\otimes(y\otimes z).
+  \]
+  Both directions intertwine the three continuous linear operators
+  induced from the factors.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $P=E\otimes_\pi F$ and
+  $X=E\otimes_\pi(F\widehat\otimes_\pi J)$ in
+  Lemma~\ref{lem:tensor_assoc_lift}. For a continuous seminorm of
+  $X$, two applications of Lemma~\ref{lem:tensor_assoc_gauge} bound
+  the trilinear rule by $p(x)q(y)r(z)$. At fixed $z$, the maximal
+  property of the projective seminorm gives the bound
+  $(p\otimes_\pi q)(u)r(z)$ for arbitrary $u\in P$, including
+  the case $r(z)=0$. This constructs the forward map.
+  Reverse the three factors by the tensor swaps, use the same
+  construction and reverse again to obtain the backward map.
+  On either bracketing two continuous linear maps into a Hausdorff
+  target agree if they agree on pure triples. Indeed insertion of
+  a fixed outside vector is continuous by the defining seminorms,
+  so density applies first to the inside tensor and then to the
+  outside one. Checking pure triples proves both inverse identities
+  and naturality with respect to the three operators.
+\end{proof}
+
+\subsection{Open surjections on completed projective tensor products}
+
+\begin{lemma}[Quotient seminorms on tensor products]
+  \label{lem:tensor_quotient_gauge}
+  \lean{BMSZ.Analysis.TensorQuotient.push, BMSZ.Analysis.TensorQuotient.push_apply, BMSZ.Analysis.TensorQuotient.push_le, BMSZ.Analysis.TensorQuotient.push_ball}
+  \lean{BMSZ.Analysis.TensorQuotient.continuous_push, BMSZ.Analysis.TensorQuotient.open_of_basis}
+  \lean{BMSZ.Analysis.Projective.op_elementary, BMSZ.Analysis.Projective.op_surjective, BMSZ.Analysis.Projective.le_gauge, BMSZ.Analysis.Projective.le_mul_push, BMSZ.Analysis.Projective.push_gauge}
+  \leanok
+  \uses{lem:tensor_gauge, def:projective_space, lem:tensor_map}
+  For surjective linear maps $A:E\to U$, $B:F\to V$ and seminorms
+  $p$ on $E$, $q$ on $F$, put
+  \[
+     A_*p(u)=\inf_{Ax=u}p(x).
+  \]
+  The image of each open ball about zero for $p$ is the corresponding
+  open ball for $A_*p$. The algebraic map $A\otimes B$ is surjective
+  and its quotient seminorm on the projective tensor product satisfies
+  \[
+     (A\otimes B)_*(p\otimes_\pi q)=(A_*p)\otimes_\pi(B_*q).
+  \]
+  These statements apply in particular to the continuous linear maps
+  used to define the completed tensor operation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The fibers are nonempty and the costs nonnegative. Apply the
+  triangle inequality to any two lifts and take infima successively.
+  Scaling lifts gives homogeneity. The strict ball assertion follows
+  from the infimum property. Surjectivity follows by lifting each
+  elementary tensor and then adding lifts. For the forward inequality
+  estimate the left seminorm on $Ax\otimes By$ by $p(x)q(y)$.
+  Take the two infima, treating a zero multiplier separately, and
+  use the maximality of the projective seminorm. For the reverse
+  inequality pull the right seminorm back along $A\otimes B$.
+  On elementary tensors it is bounded by $p(x)q(y)$, hence it
+  is bounded by $p\otimes_\pi q$ on every lift.
+\end{proof}
+
+\begin{lemma}[Countability and locally convex topology]
+  \label{lem:tensor_quotient_space}
+  \lean{BMSZ.Analysis.Projective.le_gauge_of_unit, BMSZ.Analysis.Projective.hasBasis_gauge, BMSZ.Analysis.Projective.index_basis, BMSZ.Analysis.Projective.first_countable}
+  \lean{BMSZ.Analysis.TensorQuotient.first_countable_completion, BMSZ.Analysis.TensorQuotient.polynormable_completion}
+  \lean{BMSZ.Analysis.CompletedTensor.first_countable, BMSZ.Analysis.CompletedTensor.polynormable}
+  \leanok
+  \uses{lem:tensor_quotient_gauge, thm:form_completion, def:projective_space}
+  Let $E,F$ be complex topological vector spaces whose topologies
+  are generated by continuous seminorms. Given bases of neighborhoods
+  of zero consisting of unit balls for $p_i$ and $q_j$, the balls of
+  $p_i\otimes_\pi q_j$ form a basis for the projective topology.
+  In particular, if $E,F$ are first countable, the separated completion
+  $E\widehat\otimes_\pi F$ is first countable, Hausdorff, complete
+  and has a topology generated by continuous seminorms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any continuous seminorm $s$ on the tensor product, continuity
+  of the elementary tensor map supplies $i,j$ with $s(x\otimes y)<1$
+  on the product of the two open unit balls. Divide the vectors by
+  $p_i(x)+\varepsilon$ and $q_j(y)+\varepsilon$, and let
+  $\varepsilon\downarrow0$. This bounds $s$ by $p_i\otimes_\pi q_j$.
+  Choose countable bases when available. The resulting countably
+  generated uniformity is pseudometrizable and the completion is
+  metrizable. For local convexity take a closed neighborhood inside
+  any given neighborhood of zero in the completion. Its pullback
+  contains a unit ball of a continuous seminorm $p$. The extended
+  unit ball is contained in the closed neighborhood by density,
+  since the union of that neighborhood and $\{\widehat p\ge1\}$
+  is closed and contains the dense image.
+\end{proof}
+
+\begin{lemma}[Completing an open surjection]
+  \label{lem:tensor_quotient_completion}
+  \lean{BMSZ.Analysis.TensorQuotient.open_surjective_of_lift, BMSZ.Analysis.TensorQuotient.dense_completion, BMSZ.Analysis.TensorQuotient.completion_open_surjective}
+  \leanok
+  \uses{lem:tensor_quotient_space}
+  Let $Q:S\to T$ be a continuous linear open surjection between
+  complex topological vector spaces with their additive uniformities.
+  If $S$ is first countable then
+  $\widehat Q:\widehat S\to\widehat T$ is an open surjection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $N=\ker\widehat Q$. The quotient $W=\widehat S/N$ is Hausdorff
+  since $N$ is closed and complete by the completeness theorem for
+  quotients of first countable complete additive groups. The map
+  $Qx\mapsto[x]$ from $T$ to $W$ is well defined and continuous
+  by openness of $Q$. It is uniformly continuous by additivity
+  and extends to $L:\widehat T\to W$. By density,
+  $L(\widehat Qx)=[x]$ on $\widehat S$. The induced continuous map
+  $W\to\widehat T$ composed with $L$ is the identity on the dense
+  range of $\widehat Q$, hence everywhere. Thus $\widehat Q$ is
+  surjective, and the image of an open set is the inverse image under
+  $L$ of its open image in $W$.
+\end{proof}
+
+\begin{theorem}[The tensor map in Construction, Proposition 7.4]
+  \label{thm:tensor_quotient}
+  \lean{BMSZ.Analysis.CompletedTensor.map_denseRange, BMSZ.Analysis.CompletedTensor.map_denseRange_of_denseRange, BMSZ.Analysis.Projective.op_open, BMSZ.Analysis.CompletedTensor.map_open_surjective}
+  \leanok
+  \uses{lem:tensor_map, lem:tensor_quotient_gauge, lem:tensor_quotient_space, lem:tensor_quotient_completion}
+  Let $A:E\to U$ and $B:F\to V$ be continuous linear maps between
+  complex topological vector spaces. If both maps have dense range,
+  so does the continuous map
+  \[
+       A\widehat\otimes B:
+       E\widehat\otimes_\pi F\longrightarrow U\widehat\otimes_\pi V .
+  \]
+  If both maps are open surjections and $E,F$ are first countable
+  and locally convex, the completed tensor map is an open surjection.
+  In particular this applies to Fréchet spaces.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By continuity of the elementary tensor map the closure of the range
+  contains all pure tensors when the factor ranges are dense.
+  It is closed under addition and hence is the entire completion.
+  For open surjections the two quotient seminorms are continuous by
+  the open-ball identity. Consequently every basic projective ball
+  maps to a neighborhood of zero by the tensor seminorm identity.
+  Translation proves openness on the algebraic tensor product.
+  Apply Lemma~\ref{lem:tensor_quotient_completion} using the first
+  countability from Lemma~\ref{lem:tensor_quotient_space}.
+\end{proof}
+
+\section{Integrating one variable and keeping the other}
+
+Let $G=G_{s'}$, $H=G_s$ with Haar measures $dg,dh$,
+and abbreviate the three coefficient families by
+$A_g$, $B_{h,g}$, $C_h$ on the pairs $(E,U)$, $(F,V)$, $(J,Z)$.
+Thus $E$ is the original representation, $F$ and $J$ are the two
+oscillators. Each scalar coefficient is measurable. The majorants
+$a(g),b(h,g),d(h)$ below include the dependence on the groups.
+The seminorm factors in the vectors are understood to be fixed
+and continuous. We assume $s$-finite measures when using Fubini.
+
+\begin{lemma}[Every slice and the product]
+  \label{lem:double_bounds}
+  \lean{BMSZ.Analysis.DoubleBounds, BMSZ.Analysis.DoubleBounds.swapped, BMSZ.Analysis.mixed_le_right, BMSZ.Analysis.joint_measurable, BMSZ.Analysis.single_measurable}
+  \lean{BMSZ.Analysis.haar_reverse_slice, BMSZ.Analysis.double_bounds}
+  \leanok
+  \uses{thm:double_fubini,lem:haar_tests,thm:haar_lift}
+  Write $t=t(h)$ and $r=r(g)$ for measurable Cartan projections.
+  Let $a(g)=W(r)$ be the nonnegative measurable source bound, and set
+  \[
+   b(h,g)=\exp\!\left(-\tfrac c2(N'T+NR)
+       +c^2\sum_{i,j}\min(|t_i|,|r_j|)\right),\qquad
+   d(h)=e^{-cN''T/2}.
+  \]
+  If $D=\mu+N-\nu'>0$, $E_0=N'+N''-2\nu>0$ and
+  $D+E_0>2c$, then $ab$ is integrable in $g$ for every $h$,
+  $bd$ is integrable in $h$ for every $g$, and $abd$ is integrable
+  on the product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first and third assertions follow from the two Haar estimates
+  applied to scalar majorants. For fixed $r$, if $n$ is the rank of
+  $H$, the mixed sum is at most $nR$. Thus $bd$ is bounded by a
+  constant depending on $r$ times $e^{-c(N'+N'')T/2}$. Apply the
+  single-group test with input exponent $-\nu$. The separate slice
+  proofs include the two identity slices, which can have measure zero.
+\end{proof}
+
+\begin{lemma}[Measurability and covariance in the remaining variable]
+  \label{lem:averaged_family}
+  \lean{BMSZ.Analysis.Controlled, BMSZ.Analysis.Controlled.along, BMSZ.Analysis.Move, BMSZ.Analysis.Move.const, BMSZ.Analysis.Averages, BMSZ.Analysis.Averages.exists_of_slices, BMSZ.Analysis.Averages.form}
+  \lean{BMSZ.Analysis.Averages.formula, BMSZ.Analysis.Averages.continuous, BMSZ.Analysis.Averages.estimate, BMSZ.Analysis.Averages.measurable, BMSZ.Analysis.Averages.translate_left, BMSZ.Analysis.Averages.translate_right}
+  \leanok
+  \uses{lem:double_bounds,thm:matrix_integral,thm:integral_coinvariants}
+  The first inner integral $I_h$ of $A_g B_{h,g}$ is defined
+  on the completed products and measurable in $h$ up to null sets.
+  If translation of the first variable of $B$ can be written in
+  either vector slot as
+  \[
+   B_{h,g}(y,v)=B_{1,g}(L_h y,v)=B_{1,g}(y,R_h v),
+  \]
+  then $I_h$ is obtained by acting with $1\widehat\otimes L_h$
+  or $1\widehat\otimes R_h$ in the corresponding slot of $I_1$.
+  Both factors can be translated. The same conclusions hold in the
+  other order for $B_{h,g}C_h$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:matrix_integral} to each slice.
+  For general vectors extend the joint integrand before integrating.
+  It agrees with each separate extension by uniqueness on elementary
+  tensors. Parameter measurability follows by integration. The
+  translation identities first hold on pure tensors and extend by
+  continuity.
+\end{proof}
+
+\begin{lemma}[Uniform descent of the translated pairings]
+  \label{lem:averaged_quotient}
+  \lean{BMSZ.Analysis.Averages.Left, BMSZ.Analysis.Averages.Right, BMSZ.Analysis.Averages.proj, BMSZ.Analysis.Averages.projDual, BMSZ.Analysis.Averages.left_ker, BMSZ.Analysis.Averages.right_ker}
+  \lean{BMSZ.Analysis.Averages.reduced, BMSZ.Analysis.Averages.reduced_mk, BMSZ.Analysis.Averages.reduced_formula, BMSZ.Analysis.Averages.adjoint, BMSZ.Analysis.Averages.reduced_is_translate}
+  \lean{BMSZ.Analysis.Averages.leftGauge, BMSZ.Analysis.Averages.rightGauge, BMSZ.Analysis.Averages.continuous_left, BMSZ.Analysis.Averages.continuous_right}
+  \lean{BMSZ.Analysis.Averages.marginal, BMSZ.Analysis.Averages.nonneg, BMSZ.Analysis.Averages.reduced_bound, BMSZ.Analysis.Averages.reduced_measurable, BMSZ.Analysis.Averages.marginal_integrable}
+  \leanok
+  \uses{lem:averaged_family,lem:form_quotient}
+  All $I_h$ descend to the same two quotients by the radicals of
+  $I_1$. Their descents are translates of $\bar I_1$, measurable
+  in $h$ on all vector pairs, with the two fixed quotient seminorms
+  and scalar bound $m(h)=\int a(g)b(h,g)\,dg$. The product $md$ is
+  integrable in $h$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use translation in the opposite slot to preserve each radical.
+  Then the quotient estimate of Lemma~\ref{lem:form_quotient}
+  applies. For each pair of quotient vectors take fixed representatives
+  to see measurability. The absolute product bound gives integrability
+  of the marginal times $d$ by Fubini.
+\end{proof}
+
+\begin{theorem}[Both iterated pairings in (7.7)]
+  \label{thm:iterations}
+  \lean{BMSZ.Analysis.Averages.OuterLeft, BMSZ.Analysis.Averages.OuterRight, BMSZ.Analysis.Averages.outer_left_exists, BMSZ.Analysis.Averages.outer_right_exists}
+  \lean{BMSZ.Analysis.Averages.outer_left_formula, BMSZ.Analysis.Averages.outer_right_formula, BMSZ.Analysis.Iterations, BMSZ.Analysis.Iterations.exists_of_bounds, BMSZ.Analysis.Iterations.left_formula, BMSZ.Analysis.Iterations.right_formula}
+  \leanok
+  \uses{lem:averaged_quotient,lem:double_bounds,thm:matrix_integral}
+  Form the first quotients on $E\widehat\otimes F$ and
+  $F\widehat\otimes J$ with maps $q$ and $p$, and similarly
+  $q^\vee,p^\vee$ on the paired factors. The two outer integrals
+  $I_L,I_R$ are absolutely convergent and jointly continuous.
+  In the left order their value at
+  $q(x\otimes y)\otimes j,q^\vee(u\otimes v)\otimes z$ is
+  \[
+   \int_H\int_G A_g(x,u)B_{h,g}(y,v)C_h(j,z)\,dg\,dh.
+  \]
+  The right order gives the reversed integral at the corresponding
+  $x\otimes p(y\otimes j),u\otimes p^\vee(v\otimes z)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:averaged_quotient} to each order. Its
+  marginal bound is exactly the integrable majorant needed by
+  Theorem~\ref{thm:matrix_integral}. Pull constant scalar factors
+  inside the respective inner integral.
+\end{proof}
+
+\section{The common quotient and the intertwiner}
+
+\begin{theorem}[Equation (7.8) on the full completion]
+  \label{thm:triple_integral}
+  \lean{BMSZ.Analysis.Triple, BMSZ.Analysis.triple, BMSZ.Analysis.DoubleIntegral, BMSZ.Analysis.DoubleIntegral.exists_of_bounds, BMSZ.Analysis.DoubleIntegral.form, BMSZ.Analysis.DoubleIntegral.formula, BMSZ.Analysis.DoubleIntegral.integrable, BMSZ.Analysis.DoubleIntegral.orders}
+  \lean{BMSZ.Analysis.triple_ext, BMSZ.Analysis.Iterations.fromLeft, BMSZ.Analysis.Iterations.fromLeftDual, BMSZ.Analysis.Iterations.fromRight, BMSZ.Analysis.Iterations.fromRightDual, BMSZ.Analysis.Iterations.fromLeft_pair, BMSZ.Analysis.Iterations.fromRight_pair}
+  \leanok
+  \uses{lem:double_bounds,thm:matrix_integral,thm:iterations,thm:tensor_assoc}
+  On $X=(E\widehat\otimes F)\widehat\otimes J$ and
+  $Y=(U\widehat\otimes V)\widehat\otimes Z$ there is a continuous
+  bilinear form $\Omega$ given by the absolutely convergent integral
+  of the three coefficient factors. Both iterated integrals equal
+  $\Omega$ for every pair in $X\times Y$. If
+  $\ell=q\widehat\otimes 1$ and $\rho=(1\widehat\otimes p)\circ\alpha$
+  with associator $\alpha$, then
+  \[
+   \Omega(x,y)=I_L(\ell x,\ell^\vee y)=I_R(\rho x,\rho^\vee y).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  First extend $A_g B_{h,g}$ on the first two factors with scalar
+  bound $ab$. Tensor this extension with $C_h$. Apply the absolute
+  product bound and Fubini to the resulting completed integrand.
+  For the second identity, the formula of Theorem~\ref{thm:iterations}
+  gives agreement on elementary triples in both slots. Extend by
+  linearity and continuity in each argument.
+\end{proof}
+
+\begin{theorem}[Identifying the two radical quotients]
+  \label{thm:common_radical}
+  \lean{BMSZ.Analysis.pulled_radical, BMSZ.Analysis.pulled_quotient, BMSZ.Analysis.Iterations.dense_left_dual, BMSZ.Analysis.Iterations.dense_right_dual, BMSZ.Analysis.Iterations.radicals}
+  \lean{BMSZ.Analysis.Iterations.LeftLift, BMSZ.Analysis.Iterations.RightLift, BMSZ.Analysis.Iterations.identify, BMSZ.Analysis.Iterations.equivariant}
+  \lean{BMSZ.Analysis.Iterations.open_left, BMSZ.Analysis.Iterations.open_right, BMSZ.Analysis.Iterations.exists_equiv}
+  \leanok
+  \uses{thm:triple_integral,thm:tensor_quotient,lem:form_quotient}
+  Assume the three original factors $E,F,J$ have locally convex
+  topologies generated by seminorms and are first countable.
+  Let $q_L,q_R$ be the two outer left quotient maps. Then
+  \[
+   \ker(q_L\ell)=\operatorname{rad}_L\Omega=\ker(q_R\rho).
+  \]
+  Both maps are open surjections. There is a unique topological
+  linear isomorphism $\Phi$ between their targets taking
+  $q_L\ell x$ to $q_R\rho x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The dual maps $\ell^\vee,\rho^\vee$ have dense range. For example,
+  if $\Omega(x,-)=0$, continuity shows $I_L(\ell x,-)=0$ everywhere
+  by vanishing on this dense image. This proves the kernel identity
+  in each order. Theorem~\ref{thm:tensor_quotient} gives openness
+  and surjectivity of $\ell$ and $\rho$. Each outer quotient
+  is thus canonically homeomorphic to $X/\operatorname{rad}_L\Omega$.
+  Surjectivity determines $\Phi$ uniquely.
+\end{proof}
+
+\begin{lemma}[The remaining group action]
+  \label{lem:double_actions}
+  \lean{BMSZ.Analysis.Paired, BMSZ.Analysis.Paired.preserves, BMSZ.Analysis.Paired.last, BMSZ.Analysis.Paired.descend, BMSZ.Analysis.Paired.descend_fst, BMSZ.Analysis.Paired.descend_snd, BMSZ.Analysis.Paired.integrated}
+  \lean{BMSZ.Analysis.Iterations.before_right, BMSZ.Analysis.Iterations.middle, BMSZ.Analysis.Iterations.after_right, BMSZ.Analysis.Iterations.actionLeft, BMSZ.Analysis.Iterations.actionRight}
+  \lean{BMSZ.Analysis.Iterations.actionLeft_mk, BMSZ.Analysis.Iterations.actionRight_mk, BMSZ.Analysis.Iterations.intertwines}
+  \leanok
+  \uses{thm:common_radical,lem:averaged_quotient,thm:integral_coinvariants}
+  Suppose $T$ on $J$ and $S$ on $Z$ are continuous linear maps
+  such that $C_h(Tj,z)=C_h(j,Sz)$ for every $h$. The actions
+  induced by $T$ on both final quotients are intertwined by $\Phi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pass adjointness through the integral, first on elementary tensors
+  and then by continuity. In the right order this must be done both
+  before and after taking the inner quotient. The resulting operators
+  on the two lifts are induced by the same $1\widehat\otimes T$
+  on $X$. Apply the formula for $\Phi$ to any representative.
+\end{proof}
+
+\begin{theorem}[Proposition 7.4 with the mixed condition]
+  \label{thm:double_model}
+  \lean{BMSZ.Analysis.OscillatorChart.restricted, BMSZ.Analysis.proposition_7_4}
+  \leanok
+  \uses{thm:lift_model,lem:double_bounds,thm:common_radical,lem:double_actions}
+  Use the two oscillator charts for $B,C$ with their compact actions
+  and the translation identities of Lemma~\ref{lem:averaged_family}.
+  Assume the structural hypotheses of Definition~\ref{def:cartan_inputs},
+  measurable Cartan projections and the source majorant. Under
+  \[
+         D>0,\qquad E_0>0,\qquad D+E_0>2c,
+  \]
+  the construction yields the four pairings of the two iterations,
+  the common pairing (7.8), and an isomorphism (7.7) intertwining the
+  remaining group action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The complex seminorm construction of Theorem~\ref{thm:oscillator_complex}
+  gives the two coefficient bounds. For $C$ the other Cartan parameter
+  is zero. Lemma~\ref{lem:double_bounds} now supplies all three
+  integrability tests. Apply Theorem~\ref{thm:common_radical} and
+  Lemma~\ref{lem:double_actions} to the paired operators arising from
+  each group element.
+\end{proof}
+
+\begin{theorem}[Growth on the full ambient group and Definition 7.2]
+  \label{thm:double_ambient}
+  \lean{BMSZ.Analysis.trivial_lift, BMSZ.Analysis.DirectSumModel, BMSZ.Analysis.Iterations.direct_sum_coeff, BMSZ.Analysis.Iterations.direct_sum_pair}
+  \lean{BMSZ.Analysis.Iterations.ambient_bound, BMSZ.Analysis.Iterations.source_bound, BMSZ.Analysis.Iterations.both_growth}
+  \leanok
+  \uses{thm:double_model,thm:lift_growth,thm:haar_lift,thm:double_fubini}
+  Let $j:G\to G_{\dot s}$ be the embedding in (7.2) and use the
+  oscillator direct sum of the paper on the original tensor space.
+  The only required restriction identity for its coefficient $O$ is
+  \[
+   O_{j(g),h}(y\otimes j_0,v\otimes z)=B_{h,g}(y,v)C_h(j_0,z).
+  \]
+  Assume its oscillator chart and translation formula on the full
+  ambient group, with $\nu_{\dot s}=\nu'+N''$. Then the two inner
+  lifts of Theorem~\ref{thm:double_model} are bounded respectively by
+  \[
+   \eta_L=N'-\nu-L(D),\qquad
+   \eta_R=N-(\nu'+N'')-L(E_0).
+  \]
+  Their coefficients, restricted on the right along $j$, are precisely
+  the families integrated in the two outer pairings. The four strict
+  inequalities of Proposition 7.4 hold with these witnesses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The restriction identity extends to the completion by continuity.
+  For $O$ use $\mu=-\nu$ and coefficient $1$, so the margin is $E_0$.
+  Integrate the translates on the whole ambient group and descend
+  their uniform bounds by the quotient seminorms. The restriction
+  identity identifies the pairing at the identity and then all
+  its translates. The source bound on the other inner quotient is
+  Theorem~\ref{thm:lift_growth}. Finally
+  $E_0>L(D)$ gives $\eta_L>\nu-N''$,
+  and $D>L(E_0)$ gives $\mu+\eta_R>-N''$.
+\end{proof}

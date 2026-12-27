@@ -1,0 +1,511 @@
+\chapter{Optimality of the joint integral estimate}
+\label{chap:sharp_threshold}
+
+\section{The common first Cartan coordinate}
+
+Write $S$ for the intermediate group, $A$ for the source and $U$ for the
+last group, in the order $A\to S\to U$. Their defining dimensions are
+$N,N',N''$ respectively. Put $\nu=\nu_S$, $\nu'=\nu_A$,
+$a=c/2$, $b=c^2$ and $\delta=b/a=2c$, where $c=2$ for the quaternionic
+pairs and $c=1$ otherwise. For a source order $\mu$ put
+\[
+ D=\mu+N-\nu', \qquad E=N'+N''-2\nu .
+\]
+We will also allow a real parameter $W$ in place of $N''$.
+For Cartesian coordinates indexed from zero let $m(t)=\sum_i |t_i|$,
+$p(t)=\sum_i i|t_i|$ and $M(t,r)=\sum_{i,j}\min(|t_i|,|r_j|)$.
+
+\begin{lemma}[Monotonicity of the normalized Jacobian]
+  \label{lem:sharp_jac}
+  \lean{BMSZ.Analysis.Sharp.factor, BMSZ.Analysis.Sharp.factor_eq, BMSZ.Analysis.Sharp.factor_mono, BMSZ.Analysis.Sharp.jac, BMSZ.Analysis.Sharp.jac_eq, BMSZ.Analysis.Sharp.jac_measurable, BMSZ.Analysis.Sharp.jac_nonneg, BMSZ.Analysis.Sharp.jac_le}
+  \lean{BMSZ.Analysis.Sharp.ordered_add, BMSZ.Analysis.Sharp.root_nonneg, BMSZ.Analysis.Sharp.jac_add, BMSZ.Analysis.Sharp.jac_pos, BMSZ.Analysis.Sharp.jac_zero}
+  \leanok
+  \uses{thm:cartan_section_formula}
+  For each signature, extend the Cartan density by zero off its ordered
+  nonnegative chamber. It equals $C e^{2\rho(t)} j(t)$ with $C>0$ and
+  $\rho(t)=a\nu m(t)-bp(t)$. On the chamber $0\le j\le1$,
+  $j$ is strictly positive off the walls, and $j(t+u)\ge j(t)$
+  for every chamber displacement $u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each positive root $x$ contributes
+  $\sinh(x)e^{-x}=(1-e^{-2x})/2$ to $j$ with its multiplicity.
+  Every root value increases weakly under the displacement.
+\end{proof}
+
+\begin{definition}[Active strict inequalities]
+  \label{def:sharp_margins}
+  \lean{BMSZ.Analysis.Sharp.Pair, BMSZ.Analysis.Sharp.logRate, BMSZ.Analysis.Sharp.kernel, BMSZ.Analysis.Sharp.Margins, BMSZ.Analysis.Sharp.strip, BMSZ.Analysis.Sharp.thin, BMSZ.Analysis.Sharp.Narrow, BMSZ.Analysis.Sharp.weighted}
+  \leanok
+  \uses{lem:sharp_jac}
+  The kernel extended by zero is
+  \[
+   K(t,r)=j_S(t)j_A(r)
+   \exp\{-aE m(t)-2bp(t)-aD m(r)-bp(r)+b M(t,r)\}.
+  \]
+  The active inequalities are $D>0$ if $A$ has positive real rank,
+  $E>0$ if $S$ has positive real rank and $a(D+E)>b$ if both do.
+  For $\varepsilon>0$ the thin region is cut out by
+  $p(t),p(r)<\varepsilon$. It allows both first coordinates to grow.
+\end{definition}
+
+\begin{lemma}[Strictness even on the thin region]
+  \label{lem:sharp_translate}
+  \lean{BMSZ.Analysis.Sharp.translated, BMSZ.Analysis.Sharp.cone, BMSZ.Analysis.Sharp.thin_open, BMSZ.Analysis.Sharp.thin_small, BMSZ.Analysis.Sharp.escapes}
+  \lean{BMSZ.Analysis.Sharp.mass_add, BMSZ.Analysis.Sharp.moment_add, BMSZ.Analysis.Sharp.mixed_add, BMSZ.Analysis.Sharp.axis, BMSZ.Analysis.Sharp.axis_ordered, BMSZ.Analysis.Sharp.moment_axis, BMSZ.Analysis.Sharp.mass_axis, BMSZ.Analysis.Sharp.mixed_axis}
+  \lean{BMSZ.Analysis.Sharp.kernel_measurable, BMSZ.Analysis.Sharp.kernel_nonneg, BMSZ.Analysis.Sharp.kernel_pos, BMSZ.Analysis.Sharp.kernel_zero, BMSZ.Analysis.Sharp.rate_add, BMSZ.Analysis.Sharp.kernel_shift, BMSZ.Analysis.Sharp.strict_rate, BMSZ.Analysis.Sharp.strict_axes, BMSZ.Analysis.Sharp.necessary_strip, BMSZ.Analysis.Sharp.necessary}
+  \leanok
+  \uses{def:sharp_margins}
+  Suppose $a>0$, $b\ge0$. Finiteness of the integral of $K$ on any
+  thin region implies all active strict inequalities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translate the two first coordinates by $u,v\ge0$, using a zero shift
+  in every missing coordinate. The moments $p$ stay fixed and $M$ grows
+  by at least $\min(u,v)$. If $a(Eu+Dv)\le b\min(u,v)$, the restricted
+  kernel increases weakly everywhere. For a nonzero translation there is
+  an open set of strict increase. Indeed, choose a regular point close
+  enough to the origin that subtracting the translation leaves the chamber.
+  Finiteness would force almost everywhere equality by translation
+  invariance. Use the two unit shifts separately and then together.
+  This also excludes equality on the diagonal.
+\end{proof}
+
+\begin{theorem}[Exact integrability criterion]
+  \label{thm:sharp_kernel}
+  \lean{BMSZ.Analysis.Sharp.mixed_left, BMSZ.Analysis.Sharp.mixed_right, BMSZ.Analysis.Sharp.mixed_min, BMSZ.Analysis.Sharp.gap, BMSZ.Analysis.Sharp.active, BMSZ.Analysis.Sharp.active_mass, BMSZ.Analysis.Sharp.Margins.rates, BMSZ.Analysis.Sharp.Margins.decay, BMSZ.Analysis.Sharp.kernel_le}
+  \lean{BMSZ.Analysis.Sharp.Margins.integrable, BMSZ.Analysis.Sharp.weighted_ge, BMSZ.Analysis.Sharp.weighted_iff, BMSZ.Analysis.Sharp.kernel_iff}
+  \leanok
+  \uses{lem:sharp_translate,lem:mixed_weights,lem:radial_integral}
+  For $a>0$, $b\ge0$ and arbitrary nonnegative integers $k,l$,
+  $(1+m(t))^k(1+m(r))^l K(t,r)$ is integrable exactly when the active
+  strict inequalities hold.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Necessity follows by domination of $K$. In the other direction use
+  $M(t,r)\le p(t)+p(r)+\min(m(t),m(r))$.
+  If both ranks are positive, take
+  $\varepsilon=\min(aD,aE,(aD+aE-b)/2)>0$. The exponent is at most
+  $-\varepsilon(m(t)+m(r))$. For a missing axis its mass vanishes,
+  so its rate can be chosen arbitrarily large. Integrate the two
+  polynomial factors against the resulting exponential decay.
+\end{proof}
+
+
+\section{Vacuum coefficients on the actual groups}
+
+\begin{theorem}[The product Haar test]
+  \label{thm:sharp_haar}
+  \lean{BMSZ.Analysis.Sharp.polar, BMSZ.Analysis.Sharp.product_formula, BMSZ.Analysis.Sharp.integrable_product_iff, BMSZ.Analysis.Sharp.full_chamber}
+  \lean{BMSZ.Analysis.Sharp.last, BMSZ.Analysis.Sharp.model, BMSZ.Analysis.Sharp.model_density, BMSZ.Analysis.Sharp.profile, BMSZ.Analysis.Sharp.haar_profile, BMSZ.Analysis.Sharp.coords, BMSZ.Analysis.Sharp.classical_profile, BMSZ.Analysis.Sharp.classical}
+  \leanok
+  \uses{thm:sharp_kernel,thm:cartan_jacobian,thm:general_joint}
+  Let $t,r$ be the Cartan coordinates on $S,A$. The product
+  \[
+   \exp(-aN'm(t)-aNm(r)+bM(t,r))\,
+   \exp(-a\mu m(r)-\rho_A(r))\,\exp(-aWm(t))
+  \]
+  with arbitrary nonnegative powers of $1+m(t)$ and $1+m(r)$ is
+  integrable for product Haar measure exactly under the active inequalities
+  with $E=N'+W-2\nu$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two Cartan formulas to nonnegative measurable functions.
+  The actual chambers fill the ordered regions. Multiplication by
+  the two densities gives $K$ times the normalizing constants and the
+  indicated polynomial factors.
+\end{proof}
+
+\begin{definition}[A coefficient attaining its order]
+  \label{def:sharp_order}
+  \lean{BMSZ.Analysis.Sharp.reference, BMSZ.Analysis.Sharp.Upper, BMSZ.Analysis.Sharp.Attains, BMSZ.Analysis.Sharp.damping, BMSZ.Analysis.Sharp.Last, BMSZ.Analysis.Sharp.integrand}
+  \leanok
+  \uses{thm:sharp_haar}
+  Write $R_{A,\mu}(r)=\exp(-a\mu m(r)-\rho_A(r))$.
+  An upper bound of order $\mu$ on $\phi$ means
+  $|\phi|\le C(1+m)^k R_{A,\mu}$. It attains this order for our test
+  if $R_{A,\mu}\le C'|\phi|$ whenever $p(r)<\varepsilon$ for some
+  $\varepsilon>0$. Only this thin region is used in the lower bound.
+  Let $B(g,x)$ and $C(u,g)$ be the joint vacuum coefficients.
+\end{definition}
+
+\begin{theorem}[Necessary and sufficient conditions for absolute Fubini]
+  \label{thm:sharp_joint}
+  \lean{BMSZ.Analysis.Sharp.oscillator, BMSZ.Analysis.Sharp.rate, BMSZ.Analysis.Sharp.vacuum_bound, BMSZ.Analysis.Sharp.last_rate, BMSZ.Analysis.Sharp.Last.vacuum, BMSZ.Analysis.Sharp.Last.real}
+  \lean{BMSZ.Analysis.Sharp.localModel, BMSZ.Analysis.Sharp.local_necessary, BMSZ.Analysis.Sharp.local_lower, BMSZ.Analysis.Sharp.attains_of_lower, BMSZ.Analysis.Sharp.trivial, BMSZ.Analysis.Sharp.upper_of_bounded}
+  \lean{BMSZ.Analysis.Sharp.integrand_measurable, BMSZ.Analysis.Sharp.joint_necessary, BMSZ.Analysis.Sharp.joint_sufficient, BMSZ.Analysis.Sharp.joint_iff, BMSZ.Analysis.Sharp.vacuum_iff, BMSZ.Analysis.Sharp.trivial_iff, BMSZ.Analysis.Sharp.both}
+  \leanok
+  \uses{def:sharp_order,lem:sharp_translate,thm:general_joint}
+  Let $\phi$ be measurable with both bounds at order $\mu$. Then
+  \[
+   \int_{S\times A}|B(g,x)\phi(x)C(1,g)|\,dg\,dx<\infty
+   \quad\Longleftrightarrow\quad\text{all active inequalities hold}.
+  \]
+  The same holds for any measurable last factor bounded above and below
+  by positive multiples of $\exp(-aW m(t))$, using $W$ in $E$.
+  For the trivial source one can take $\mu=-\nu'$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The hyperbolic cosine formula bounds each vacuum modulus above and
+  below by its exponential model up to positive constants. The bound on
+  $\phi$ gives sufficiency on the full chamber. The lower estimate implies
+  finiteness on a thin region, so the translation argument applies. For
+  $\phi=1$ the reference function at $-\nu'$ is $\exp(bp(r))$.
+\end{proof}
+
+\begin{theorem}[Classification of the failed Fubini assertion]
+  \label{thm:sharp_failure}
+  \lean{BMSZ.Analysis.Sharp.failure_iff, BMSZ.Analysis.Sharp.split_iff, BMSZ.Analysis.Sharp.unitOrder, BMSZ.Analysis.Sharp.even_initial, BMSZ.Analysis.Sharp.Exceptional, BMSZ.Analysis.Sharp.exceptional, BMSZ.Analysis.Sharp.exceptional_split}
+  \lean{BMSZ.Analysis.Sharp.PrintedFailure, BMSZ.Analysis.Sharp.printed_failure_iff, BMSZ.Analysis.Sharp.printed_split_iff, BMSZ.Analysis.Sharp.failed_endpoint}
+  \leanok
+  \uses{thm:sharp_joint,thm:actual_split}
+  Suppose $D,E>0$ and both ranks are positive. For coefficients attaining
+  the order in the previous theorem, absolute convergence fails exactly
+  in types $\mathrm C^*,\mathrm D^*$ with $E=2$ and $D\le2$.
+  For the trivial source the complete list of failures under the printed
+  numerical assumptions consists of the positive-rank cases
+  \[
+   \begin{array}{c|cc}
+    S & \text{first dimension relation}& \text{second dimension relation}\\ \hline
+    \mathrm C^* & N+4=2N' & N''+8=3N'\\
+    \mathrm D^* & N=2N' & N''+4=3N'.
+   \end{array}
+  \]
+  In the split setup of Lemma 7.11 the trivial-source list reduces to
+  $\mathrm C^*$ with $N=2\kappa+4$ and $\mu=-\kappa-1$.
+  For any source satisfying the two bounds and positive ranks in that
+  setup the integral is absolutely convergent exactly for $\mu>-\kappa-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The only possible missing inequality is $D+E>\delta$. The dimension
+  and parity relations give $E=2$ and $\delta=4$ in the exceptional
+  cases. For a trivial source $D=N-2\nu'$ is then even and hence equals
+  $2$. Solve $D=E=2$ and impose the split dimension relations for the
+  last assertion. An absent axis removes the diagonal test.
+\end{proof}
+
+
+\section{Largest possible order of the integral quotient}
+
+\begin{lemma}[A scalar bound forces the loss]
+  \label{lem:sharp_forward}
+  \lean{BMSZ.Analysis.Sharp.Upper.test, BMSZ.Analysis.Sharp.slice, BMSZ.Analysis.Sharp.absolute, BMSZ.Analysis.Sharp.average, BMSZ.Analysis.Sharp.test_forward, BMSZ.Analysis.Sharp.forced, BMSZ.Analysis.Sharp.optimal, BMSZ.Analysis.Sharp.Aligned, BMSZ.Analysis.Sharp.Aligned.absolute_eq, BMSZ.Analysis.Sharp.aligned_optimal}
+  \leanok
+  \uses{thm:sharp_joint}
+  Suppose both ranks are positive, $\phi$ is measurable and satisfies
+  the lower estimate at $\mu$, and every slice in $x$ is integrable.
+  If $g\mapsto\int_A |B(g,x)\phi(x)|\,dx$ has an upper bound of order
+  $\eta$, then
+  \[
+   \eta\le L=N'-\nu-\max(\delta-D,0).
+  \]
+  The same bound holds for the modulus of the integral when the phase
+  of the integrand is independent of $x$ for each $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $\eta>L$, multiply by $\exp(-aWm(t))$ with $W=\nu-L$.
+  The upper bound and $\eta+W>\nu$ give an integrable product.
+  The necessary inequalities would give $E>\max(\delta-D,0)$,
+  whereas $E=N'+W-2\nu=\max(\delta-D,0)$. A fixed unit phase can be
+  taken outside the integral.
+\end{proof}
+
+\begin{theorem}[Optimality for a specified matrix integral]
+  \label{thm:sharp_greatest}
+  \lean{BMSZ.Analysis.Sharp.slice_eq, BMSZ.Analysis.Sharp.slice_integrable, BMSZ.Analysis.Sharp.coefficient, BMSZ.Analysis.Sharp.upper_quotient, BMSZ.Analysis.Sharp.quotient_optimal, BMSZ.Analysis.Sharp.greatest, BMSZ.Analysis.Sharp.next_iff, BMSZ.Analysis.Sharp.lemma_7_11_iff}
+  \leanok
+  \uses{lem:sharp_forward,thm:ten_native_single}
+  Let $D>0$, both ranks be positive, and the continuous source
+  representation be bounded by $\mu$. Assume one coefficient attains
+  this order and its product with the joint vacuum coefficient has
+  constant phase in the integration variable. On the integral quotient
+  $L$ is the greatest boundedness exponent. In the split case ordinary
+  convergence at the next step is equivalent to $\mu>-\kappa-1$.
+  Overconvergence is equivalent to $\mu>-\kappa$ in types
+  $\mathrm B,\mathrm C^*$ and to $\mu>-\kappa-1$ otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the classes of the source vectors tensored with the two vacuum
+  vectors. Their coefficient is the integral in the previous lemma.
+  The corrected one-step estimate attains the bound. Substitute $L$ in
+  the two strict inequalities defining convergence and overconvergence.
+\end{proof}
+
+\begin{lemma}[Phase on both linear and metaplectic covers]
+  \label{lem:sharp_phase}
+  \lean{BMSZ.Analysis.Sharp.square_fibre, BMSZ.Analysis.Sharp.AxisFactor, BMSZ.Analysis.Sharp.axis_factor, BMSZ.Analysis.Sharp.Rotates, BMSZ.Analysis.Sharp.vacuum_inverse, BMSZ.Analysis.Sharp.Rotates.norm, BMSZ.Analysis.Sharp.Rotates.conjugate}
+  \lean{BMSZ.Analysis.Sharp.pair_positive, BMSZ.Analysis.Sharp.reverses, BMSZ.Analysis.Sharp.polar_pair, BMSZ.Analysis.Sharp.square, BMSZ.Analysis.Sharp.rotates, BMSZ.Analysis.Sharp.positive_square, BMSZ.Analysis.Sharp.phase}
+  \leanok
+  \uses{lem:general_axis,thm:compact_vacuum}
+  In polar factorizations $g=u t^2$ and $x=v r^2$ with compact
+  $u,v$ and the lifted positive factors chosen below,
+  $B(g,x)=\zeta(u,v)|B(g,x)|$, where $\zeta$ is the compact vacuum
+  character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift a positive fourth root of the polar part and square it to form
+  $t$ or $r$. Two lifts of the same matrix have the same square.
+  The compact element interchanging opposite weights therefore conjugates
+  these factors to their inverses on the cover. Unitarity and the compact
+  line imply the vacuum value on $(t,r)$ is real. The positive symplectic
+  axis formula makes the value on its square strictly positive. The
+  compact factors give the stated character.
+\end{proof}
+
+\begin{corollary}[Failure of the second convergence conclusion]
+  \label{cor:sharp_second}
+  \lean{BMSZ.Analysis.Sharp.Inactive, BMSZ.Analysis.Sharp.inactive, BMSZ.Analysis.Sharp.aligned, BMSZ.Analysis.Sharp.aligned_unit, BMSZ.Analysis.Sharp.aligned_standard}
+  \lean{BMSZ.Analysis.Sharp.unitRep, BMSZ.Analysis.Sharp.unit_bounded, BMSZ.Analysis.Sharp.unit_continuous, BMSZ.Analysis.Sharp.unit_value, BMSZ.Analysis.Sharp.unit_greatest, BMSZ.Analysis.Sharp.unit_endpoint, BMSZ.Analysis.Sharp.second_failure}
+  \leanok
+  \uses{thm:sharp_failure,thm:sharp_greatest,lem:sharp_phase}
+  For each exceptional trivial-source case assume standard compact
+  normalization and either a balanced signature of $S$ or an inactive
+  compact character on $A$. In particular this includes balanced $S$
+  in type $\mathrm C^*$ and every $S$ in type $\mathrm D^*$.
+  The first integral quotient exists, with largest exponent
+  $\nu-N''$. It fails the next convergence assertion of Proposition 7.4.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The phase formula supplies alignment because the exponent of the
+  compact line on $A$ vanishes. Use the unit vector and its dual
+  in the trivial representation. With $D=E=2$ and $\delta=4$ the
+  optimal exponent is precisely the excluded endpoint.
+\end{proof}
+
+\section{Integration in the other order}
+
+Here $R$ is the ambient group on the orthogonal sum of the reversed
+defining space of $A$ and the defining space of $U$. Write
+$j:A\to R$ for its first block and $\nu_R=\nu'+N''$.
+Definition 7.2 tests the second representation on $R$ itself.
+
+\begin{lemma}[An upper bound after integrating over the middle group]
+  \label{lem:sharp_reverse}
+  \lean{BMSZ.Analysis.Sharp.Upper.pair, BMSZ.Analysis.Sharp.weight, BMSZ.Analysis.Sharp.weight_measurable, BMSZ.Analysis.Sharp.norm_weight, BMSZ.Analysis.Sharp.weight_bounds}
+  \lean{BMSZ.Analysis.Sharp.reverseSlice, BMSZ.Analysis.Sharp.reverseAbsolute, BMSZ.Analysis.Sharp.reverseAverage, BMSZ.Analysis.Sharp.reverseOrder, BMSZ.Analysis.Sharp.test_reverse, BMSZ.Analysis.Sharp.reverse_optimal}
+  \leanok
+  \uses{thm:sharp_joint}
+  Assume $S,A$ have positive real rank and the slices are integrable.
+  If $x\mapsto\int_S|B(g,x)C(1,g)|\,dg$ has an upper bound of order
+  $\eta$ on $A$, then $\eta\le L'=N-\nu'-\max(\delta-E,0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two upper estimates on $A$ with exponents of positive sum give an
+  integrable product. In the radial integral the two factors involving
+  $\rho_A$ cancel the exponential part of the density. If $\eta>L'$,
+  use the positive test function $R_{A,-L'}$. It attains order $-L'$.
+  Integrating the slices would give absolute convergence with
+  $D=\max(\delta-E,0)$, contradicting the strict inequalities.
+\end{proof}
+
+\begin{lemma}[Cancellation of the two middle characters]
+  \label{lem:sharp_matching}
+  \lean{BMSZ.Analysis.Sharp.Matches, BMSZ.Analysis.Sharp.matches_ambient, BMSZ.Analysis.Sharp.reverse_zeta, BMSZ.Analysis.Sharp.ReverseAligned, BMSZ.Analysis.Sharp.reverse_aligned, BMSZ.Analysis.Sharp.ReverseAligned.absolute_eq}
+  \leanok
+  \uses{lem:sharp_phase}
+  If the two compact characters on the middle group have equal
+  exponents before taking the inverse in the first oscillator, the
+  phase of $B(g,x)C(1,g)$ is independent of $g$. The equality holds
+  when $R$ is balanced or the middle character is inactive.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The exponent for the direct sum is the second exponent minus the
+  first. The polar formula cancels the middle powers, leaving two
+  compact factors of modulus one depending only on the outside variables.
+\end{proof}
+
+\begin{theorem}[Restriction in the native Cartan coordinates]
+  \label{thm:sharp_embedding}
+  \lean{BMSZ.Analysis.Sharp.gram, BMSZ.Analysis.Sharp.gram_pow, BMSZ.Analysis.Sharp.gram_trace, BMSZ.Analysis.Sharp.embed_moments, BMSZ.Analysis.Sharp.ambient_moments, BMSZ.Analysis.Sharp.coord_moments, BMSZ.Analysis.Sharp.coord_embed, BMSZ.Analysis.Sharp.Upper.restrict}
+  \leanok
+  \uses{thm:cartan_jacobian}
+  The ordered nonnegative coordinate of $j(x)$ is that of $x$ padded
+  with zeros. An ambient upper estimate of order $\eta$ restricts to an
+  upper estimate of order $\eta+N''$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Conjugate the positive Gram operator by the orthogonal sum
+  isomorphism. Its two blocks are the Gram operator of $x$ and the
+  identity. All power traces therefore increase by $N''$.
+  The padded coordinates have exactly these traces, including
+  multiplicities of weight zero. Uniqueness of the ordered tuple proves
+  the coordinate assertion. Both $m$ and $p$ are unchanged, while the
+  parameter of $\rho$ increases by $N''$.
+\end{proof}
+
+\begin{theorem}[Greatest exponent of the lift on the ambient group]
+  \label{thm:sharp_ambient}
+  \lean{BMSZ.Analysis.Sharp.cover_quotient, BMSZ.Analysis.Sharp.reverse_mult, BMSZ.Analysis.Sharp.reverse_gap, BMSZ.Analysis.Sharp.reverse_shift, BMSZ.Analysis.Sharp.tensor_of_middle, BMSZ.Analysis.Sharp.reverse_phase}
+  \lean{BMSZ.Analysis.Sharp.pairVector, BMSZ.Analysis.Sharp.reverse_slice_eq, BMSZ.Analysis.Sharp.reverse_slice_integrable, BMSZ.Analysis.Sharp.reverse_coefficient, BMSZ.Analysis.Sharp.reverse_restrict}
+  \lean{BMSZ.Analysis.Sharp.ambientOrder, BMSZ.Analysis.Sharp.ambient_integral, BMSZ.Analysis.Sharp.ambient_bound, BMSZ.Analysis.Sharp.ambient_greatest}
+  \leanok
+  \uses{lem:sharp_reverse,lem:sharp_matching,thm:sharp_embedding,thm:general_tensor,thm:ten_native_single}
+  Assume $E>0$, standard compact normalization, positive ranks for
+  $S,A$ and an ambient balanced signature or an inactive middle
+  character. The integral lifting the trivial representation of $S$
+  exists and its greatest exponent on $R$ is
+  \[
+   L'-N''=N-\nu_R-\max(\delta-E,0).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the one-step estimate only the equality of multiplicities is
+  needed. This allows a pullback of a linear action to the cover.
+  The first margin for this lift is $E$. The tensor identification uses
+  no source coefficient and one can choose an auxiliary order with
+  arbitrarily large first margin to obtain it. Test the quotient on the
+  images of the two vacua and the corresponding dual tensor. Restriction
+  to $j(A)$ gives exactly the reverse average. Its phase is constant in
+  the integrated variable, so the reverse test bounds every ambient
+  exponent by $L'-N''$.
+\end{proof}
+
+\begin{theorem}[Definition 7.2 with both exponents free]
+  \label{thm:sharp_pair}
+  \lean{BMSZ.Analysis.Sharp.pair_forces_integrable, BMSZ.Analysis.Sharp.pair_of_margin, BMSZ.Analysis.Sharp.pair_iff, BMSZ.Analysis.Sharp.lemma_7_11_pair_iff, BMSZ.Analysis.Sharp.fourth_failure, BMSZ.Analysis.Sharp.balanced_split, BMSZ.Analysis.Sharp.split_pair_failure_iff}
+  \leanok
+  \uses{thm:sharp_ambient,thm:sharp_failure}
+  Under the previous hypotheses let the source be bounded by $\mu$ with
+  one measurable coefficient attaining this order. The pair in the
+  fourth bullet of Proposition 7.4 is convergent exactly when $D>0$
+  and $D+E>\delta$. In the split case this is equivalent to
+  $\mu>-\kappa-1$. For a trivial source satisfying the printed split
+  hypotheses, failure is equivalent to type $\mathrm C^*$ with
+  $N=2\kappa+4$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Any witnesses $\alpha,\beta$ to Definition 7.2 satisfy
+  $\alpha+\beta+N''>0$. Restriction of the pure tensor coefficient
+  to $j(A)$ and constancy of its phase force the original double
+  integral to converge absolutely, regardless of which witnesses were
+  chosen. The lower test gives necessity. Conversely use $\mu$ and the
+  proved ambient exponent. In the exceptional trivial-source families
+  the latter is $\nu'-N''$, exactly the excluded endpoint.
+\end{proof}
+
+\section{A continuous interval at the bound used before (10.4)}
+
+The following family distinguishes ordinary convergence from
+overconvergence without relying on a specific rank. The group data are
+the native matrix models and their compact extensions. The sections
+constructed directly below are continuous. For any other realization
+the comparison specifies the maps to the compact picture and the
+coefficient identity needed to apply the same tests.
+
+\begin{lemma}[Compact action and complementary parameters]
+  \label{lem:sharp_power}
+  \lean{BMSZ.Analysis.Sharp.multiplier, BMSZ.Analysis.Sharp.multiplier_mul, BMSZ.Analysis.Sharp.complementary, BMSZ.Analysis.Sharp.transform, BMSZ.Analysis.Sharp.transform_mul, BMSZ.Analysis.Sharp.transform_continuous, BMSZ.Analysis.Sharp.action}
+  \lean{BMSZ.Analysis.Sharp.product, BMSZ.Analysis.Sharp.invariant, BMSZ.Analysis.Sharp.paired}
+  \leanok
+  \uses{thm:spherical_iwasawa}
+  For the Iwasawa projection $k(x)$ and half-modulus $j(x)>0$ let
+  \[
+   (T_s(g)f)(u)=j(ug)^s f(k(ug)),\qquad u\in K .
+  \]
+  This is a strongly continuous action on $C(K,\mathbb C)$.
+  The bilinear compact integral pairs $T_s$ and $T_{2-s}$ continuously
+  and nondegenerately.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two cocycle identities give multiplication. The two weights
+  multiply to $j(ug)^2$, exactly the Jacobian in the compact integral.
+  Pairing a nonzero function with its complex conjugate detects it.
+\end{proof}
+
+\begin{lemma}[Restriction to compact Levi invariants]
+  \label{lem:sharp_levi}
+  \lean{BMSZ.Analysis.Sharp.levi, BMSZ.Analysis.Sharp.transport, BMSZ.Analysis.Sharp.levi_decomposition, BMSZ.Analysis.Sharp.levi_κ, BMSZ.Analysis.Sharp.levi_j, BMSZ.Analysis.Sharp.levi_stable}
+  \lean{BMSZ.Analysis.Sharp.compactLevi, BMSZ.Analysis.Sharp.fixed, BMSZ.Analysis.Sharp.fixed_stable, BMSZ.Analysis.Sharp.induced, BMSZ.Analysis.Sharp.inducedPairing, BMSZ.Analysis.Sharp.induced_paired}
+  \leanok
+  \uses{lem:sharp_power,thm:spherical_charts}
+  In the native matrix group the compact centralizer $M$ of the
+  regular ray normalizes the triangular factor. Left $M$-invariant
+  sections form a stable subspace, and the restricted actions at
+  complementary parameters are still paired.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation by $M$ is a topological automorphism of the triangular
+  group, hence preserves its modular character. Thus $k(mx)=mk(x)$
+  and $j(mx)=j(x)$. The subspace is closed under complex conjugation.
+\end{proof}
+
+\begin{theorem}[The spherical coefficient attains its order]
+  \label{thm:sharp_power}
+  \lean{BMSZ.Analysis.Sharp.picture, BMSZ.Analysis.Sharp.picture_lower, BMSZ.Analysis.Sharp.picture_right, BMSZ.Analysis.Sharp.compactPart, BMSZ.Analysis.Sharp.haarK, BMSZ.Analysis.Sharp.nativePicture, BMSZ.Analysis.Sharp.xi_native, BMSZ.Analysis.Sharp.native_lower}
+  \lean{BMSZ.Analysis.Sharp.order, BMSZ.Analysis.Sharp.cost, BMSZ.Analysis.Sharp.majorant, BMSZ.Analysis.Sharp.multiplierAt, BMSZ.Analysis.Sharp.log_lower, BMSZ.Analysis.Sharp.multiplier_lower, BMSZ.Analysis.Sharp.multiplier_upper, BMSZ.Analysis.Sharp.majorant_bounded}
+  \lean{BMSZ.Analysis.Sharp.Sections, BMSZ.Analysis.Sharp.principal, BMSZ.Analysis.Sharp.dualPairing, BMSZ.Analysis.Sharp.principal_continuous, BMSZ.Analysis.Sharp.principal_paired, BMSZ.Analysis.Sharp.sphericalCoeff, BMSZ.Analysis.Sharp.spherical_eq, BMSZ.Analysis.Sharp.spherical_positive, BMSZ.Analysis.Sharp.spherical_attains, BMSZ.Analysis.Sharp.principal_majorant, BMSZ.Analysis.Sharp.principal_bounded}
+  \leanok
+  \uses{lem:sharp_levi,thm:spherical_lower,def:sharp_order}
+  For $0\le s\le1$ put $\mu=(s-1)\nu'$. The representation is
+  bounded by $\mu$ in Definition 6.5 with the two supremum norms.
+  The coefficient of the constant sections is nonnegative and attains
+  this order.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The adjoint volume bound before averaging gives
+  $\log j(ux)\ge-\rho_A(r)\ge-a\nu'm(r)$ for every $u$.
+  Consequently
+  \[
+   e^{-a(\nu'+\mu)m(r)}\le j(ux)^s
+         \le j(ux)e^{-a\mu m(r)} .
+  \]
+  The upper integral contains precisely the spherical function.
+  On $p(r)<\varepsilon$ the lower integral differs from the needed
+  reference bound by a factor at most $e^{b\varepsilon}$.
+\end{proof}
+
+\begin{theorem}[Three equivalent tests and a separate overconvergence test]
+  \label{thm:sharp_window}
+  \lean{BMSZ.Analysis.Sharp.SphericalModel, BMSZ.Analysis.Sharp.SphericalModel.bounded, BMSZ.Analysis.Sharp.SphericalModel.witness, BMSZ.Analysis.Sharp.continuousModel, BMSZ.Analysis.Sharp.inducedModel, BMSZ.Analysis.Sharp.spherical_greatest}
+  \lean{BMSZ.Analysis.Sharp.parameter, BMSZ.Analysis.Sharp.parameter_bounds, BMSZ.Analysis.Sharp.split_exponents, BMSZ.Analysis.Sharp.split_order, BMSZ.Analysis.Sharp.split_range, BMSZ.Analysis.Sharp.LiftInterval, BMSZ.Analysis.Sharp.interval, BMSZ.Analysis.Sharp.BothOrders, BMSZ.Analysis.Sharp.both_orders, BMSZ.Analysis.Sharp.induced_window}
+  \leanok
+  \uses{thm:sharp_power,thm:sharp_greatest,thm:sharp_pair}
+  Use the split signatures with balanced intermediate group of type
+  $\mathrm C^*$, positive ranks of $S,A$, standard oscillator data and
+  $\nu'>0$. Suppose $0\le\tau<3$ and $\kappa+\tau\le\nu'$. Take
+  \[
+   s=1-\frac{\kappa+\tau}{\nu'},\qquad \mu=-\kappa-\tau .
+  \]
+  The greatest exponent of the first integral quotient is
+  $\nu+1-\tau-N''$. The printed exponent in Proposition 6.12 is too
+  large. The following three tests are each equivalent to $\tau<1$.
+  \begin{itemize}
+  \item Ordinary convergence of the second lift.
+  \item Absolute convergence of the joint integral on the two constant
+  sections and vacuum vectors.
+  \item Convergence in Definition 7.2 against the ambient lift of the
+  trivial representation.
+  \end{itemize}
+  Overconvergence fails on the entire interval. These conclusions apply
+  to the constructed compact model and to any strongly continuous
+  realization admitting continuous coefficient maps to that picture and
+  containing both constant sections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The margins are $D=3-\tau$ and $E=2$. The source is convergent,
+  and the first lift loses exactly $1+\tau$ by alignment and attainment.
+  Comparison with $\nu-N''$ gives the first test. The other two follow
+  from $D+E>4$. The stricter comparison with $\nu+1-N''$ always fails.
+  In particular, $0\le\tau<1$ lies within the numerical hypotheses of
+  Theorems 7.12 and 10.2. The proof of (10.4) uses ordinary convergence
+  and the quotient map for the cycle upper bound.
+\end{proof}

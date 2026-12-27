@@ -1,0 +1,672 @@
+\chapter{Passing the Rallis decomposition through the integral}
+\label{chap:star_functor}
+
+We use $G$ for the first group, $D$ for the final group and
+$L$ for the ambient group. The maps $j:G\to L$ and $\iota:D\to L$
+have commuting images. The coefficient of the input representation
+is $A(g)(x,y)$, with $x\in E$. Write $E\widehat\otimes U$ for the
+completed projective tensor product. Throughout, an open surjection
+between the representation spaces is continuous and linear.
+
+\section{Comparing the two realizations}
+
+\begin{lemma}[Enough common tests]
+  \label{lem:tests_compare}
+  \lean{BMSZ.Analysis.StarExact.Match, BMSZ.Analysis.StarExact.Exhausts, BMSZ.Analysis.StarExact.weak, BMSZ.Analysis.StarExact.match_integrals, BMSZ.Analysis.StarExact.match_left, BMSZ.Analysis.StarExact.match_right, BMSZ.Analysis.StarExact.exhausts}
+  \lean{BMSZ.Analysis.StarExact.CompactPair, BMSZ.Analysis.StarExact.CompactSource, BMSZ.Analysis.StarExact.CompactPair.of_complete, BMSZ.Analysis.StarExact.CompactSource.compare}
+  \leanok
+  \uses{lem:quotient_dual_finite,thm:open_kernel_average}
+  Suppose $B:U\times V\to\mathbb C$ and $C:W\times Z\to\mathbb C$
+  are continuous nondegenerate invariant pairings for $L$. Let
+  $f:U\to W$ be an equivariant continuous injection. Call $(v,z)$
+  a match if $B(u,v)=C(fu,z)$ for every $u$. Fix a compact group
+  mapping to $L$, with positive finite Haar measure. Assume that
+  finite matrix coefficients separate its points, the two dual
+  actions are strongly continuous there and admit weak compact
+  averages, and compact convolution by finite kernels on $U$ has
+  finite rank. On each of $V$ and $Z$ a continuous linear form
+  that kills all matched tests vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a continuous kernel $\kappa$ with finite translation span.
+  The average using the inverse action on $U$ lands in a finite
+  space $S$. For any $z$, interpolate $u\mapsto C(fu,z)$ on $S$
+  by an element of $V$. In the other direction, use injectivity
+  on $S$ to transport $u\mapsto B(u,v)$ to $fS$, extend algebraically
+  and interpolate there. Averaging the two tests against $\kappa$
+  now gives a match on all of $U$. A form annihilating these averages
+  kills the continuous matrix coefficient at the identity by the
+  compact kernel theorem. This argument uses no extension of a
+  functional to a smooth contragredient.
+\end{proof}
+
+\begin{definition}[A presentation of an integral quotient]
+  \label{def:tests_present}
+  \lean{BMSZ.Analysis.StarExact.IntegralTests.matrix, BMSZ.Analysis.StarExact.IntegralTests.transport, BMSZ.Analysis.StarExact.IntegralTests.shift, BMSZ.Analysis.StarExact.IntegralTests.Tracks, BMSZ.Analysis.StarExact.IntegralTests.Presents, BMSZ.Analysis.StarExact.IntegralTests.Presents.of_target}
+  \leanok
+  \uses{thm:open_compact_differential}
+  A presentation of the action $t$ on $X$ consists of an open
+  surjection $p:E\widehat\otimes U\to X$ and scalar tests
+  $T(z,y,v)$ linear and continuous in $z$ and in $v$ separately.
+  The kernel of $p$ is the common kernel of the tests. On pure tensors
+  the formula is
+  \[
+   T(x\otimes u,y,v)=\int_G A(g)(x,y)B(a(g)u,v)\,dg
+  \]
+  with absolute convergence. The action $s$ of $D$ on $U$ and $t$
+  satisfy $p(1\otimes s(k))=t(k)p$. For a matrix integral one uses
+  the pure tensors on the dual side. An equivariant identification
+  of the quotient, including the open orbit isomorphism, transports
+  this presentation.
+\end{definition}
+
+\begin{lemma}[Functoriality on the actual radicals]
+  \label{lem:tests_functor}
+  \lean{BMSZ.Analysis.StarExact.IntegralTests.entry_eq, BMSZ.Analysis.StarExact.IntegralTests.radical, BMSZ.Analysis.StarExact.IntegralTests.inject, BMSZ.Analysis.StarExact.IntegralTests.intertwines, BMSZ.Analysis.StarExact.IntegralTests.injection, BMSZ.Analysis.StarExact.IntegralTests.iso, BMSZ.Analysis.StarExact.IntegralTests.Presents.equiv}
+  \leanok
+  \uses{lem:tests_compare,def:tests_present}
+  Given two presentations using $A$, suppose the injection $f$
+  intertwines the input and residual actions and the two families of
+  tests satisfy the conclusion of Lemma~\ref{lem:tests_compare}.
+  Then $1\otimes f$ induces a continuous equivariant injection
+  $X\to Y$. If $f$ is an equivariant topological isomorphism,
+  the induced map is an equivariant topological isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each matched pair the pure tensor integrals agree, hence
+  their scalar tests agree on the completion. Apply the assertion
+  about annihilating forms in the second dual variable in both
+  directions. Thus the inverse image of the second radical equals
+  the first. The two quotient maps are open. This proves continuity,
+  and openness in the isomorphism case. Check equivariance before
+  passing to the surjective quotient.
+\end{proof}
+
+\begin{lemma}[Finite direct sums]
+  \label{lem:tests_sum}
+  \lean{BMSZ.Analysis.StarExact.IntegralTests.sumPair, BMSZ.Analysis.StarExact.IntegralTests.piAct, BMSZ.Analysis.StarExact.IntegralTests.component, BMSZ.Analysis.StarExact.IntegralTests.together, BMSZ.Analysis.StarExact.IntegralTests.open_quotient, BMSZ.Analysis.StarExact.IntegralTests.joined}
+  \lean{BMSZ.Analysis.StarExact.IntegralTests.Tracks.together, BMSZ.Analysis.StarExact.IntegralTests.Presents.sum, BMSZ.Analysis.StarExact.IntegralTests.paired_sum, BMSZ.Analysis.StarExact.IntegralTests.strong_sum, BMSZ.Analysis.StarExact.IntegralTests.weak_sum, BMSZ.Analysis.StarExact.IntegralTests.accepts_sum, BMSZ.Analysis.StarExact.IntegralTests.admissible_sum}
+  \lean{BMSZ.Analysis.StarExact.CompactPair.sum, BMSZ.Analysis.StarExact.CompactSource.sum}
+  \leanok
+  \uses{def:tests_present,lem:tests_compare,thm:star_finite}
+  The presentations, separation hypotheses, existence of compact
+  averages and compact admissibility pass to finite direct sums.
+  The identity remains valid for an empty sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The coordinate maps split the tensor product topologically.
+  Sum the scalar tests and isolate a single dual coordinate to
+  identify their common kernel. The finite sum of the component
+  averages is the weak average, as seen by testing a continuous
+  linear form on each coordinate injection. Its range lies in the
+  image of the product of the finite-dimensional range spaces.
+\end{proof}
+
+\begin{theorem}[Every Rallis term with its two twists]
+  \label{thm:tests_rallis}
+  \lean{BMSZ.Analysis.Symplectic.Two.Averages.reverse_coefficient, BMSZ.Analysis.Symplectic.Two.Averages.reverse_integral, BMSZ.Analysis.Symplectic.Two.trivialAction, BMSZ.Analysis.Symplectic.Two.Averages.full_integral}
+  \lean{BMSZ.Analysis.StarExact.weighted, BMSZ.Analysis.StarExact.weightedDual, BMSZ.Analysis.StarExact.weighted_paired, BMSZ.Analysis.StarExact.IntegralTests.Presents.weighted, BMSZ.Analysis.StarExact.IntegralTests.Presents.change, BMSZ.Analysis.StarExact.IntegralTests.Presents.twist}
+  \lean{BMSZ.Analysis.Symplectic.Two.Normalization.term}
+  \leanok
+  \uses{thm:general_member,def:tests_present}
+  For every term in Theorem~\ref{thm:general_member}, let $\chi$
+  be a character of $L$ whose restriction to $G$ is unitary.
+  With the trivial full lift twisted by $\chi$ on the ambient side,
+  the resulting presentation on the final side is the iterated
+  integral lift of $\pi\otimes(\chi\circ j)$, twisted at the end
+  by $\chi\circ\iota$. Both stages have their canonical equivariant
+  projections from the respective full lifts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On representatives the reverse coefficient equals the reduced
+  pairing evaluated on the ambient action. Transfer its tests along
+  the two-order comparison, then precompose at the input with
+  the isomorphism of Lemma 7.10. Multiplication by $\chi(j(g))$
+  can be moved between the two scalar factors in the integrand.
+  The dual action is multiplied by the inverse character.
+\end{proof}
+
+\begin{theorem}[The isomorphisms in Theorem 7.12]
+  \label{thm:tests_abc}
+  \lean{BMSZ.Analysis.StarExact.theorem_7_12_abc_compact}
+  \leanok
+  \uses{thm:tests_rallis,lem:tests_functor,lem:tests_sum}
+  Assume the ambient isomorphism of Lemma 7.9 and the compact
+  hypotheses of Lemma~\ref{lem:tests_compare} on the individual
+  terms. Given presentations of the Rallis and principal series
+  terms, their output sums are topologically $D$-isomorphic.
+  In (a) the principal side has two characters. In (b) the Rallis
+  side has the trivial character and the determinant. In (c) both
+  sides have one summand.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Form the two sum presentations, restrict the ambient
+  isomorphism to $j(G)$ and $\iota(D)$ and apply
+  Lemma~\ref{lem:tests_functor}. For the determinant term the two
+  restrictions are exactly the input and output twists in (b).
+\end{proof}
+
+\section{The exact sequence in the quaternionic case}
+
+\begin{lemma}[Finite vectors in the closure]
+  \label{lem:tests_closed}
+  \lean{BMSZ.Analysis.StarExact.inverse_kernel, BMSZ.Analysis.StarExact.reproduced_inverse, BMSZ.Analysis.StarExact.reproduced_mem_range}
+  \leanok
+  \uses{lem:quotient_dual_finite,lem:tests_compare}
+  Let $d:X\to Y$ intertwine the final group actions. Suppose
+  $Y$ has a continuous nondegenerate invariant pairing, compact
+  convolution on $Y$ has finite rank for finite kernels, and compact
+  averages exist on $X$ and the paired dual of $Y$. Every compact
+  finite vector in the closure of $d(X)$ belongs to $d(X)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reproduce the vector by a finite kernel using the inverse
+  action. Inversion preserves finite translation rank by evaluating
+  on the dual of the original translation span. Let $S$ be the
+  finite range space of the averaging operator. Interpolate the
+  restriction to $S$ of any algebraic form annihilating $d(X)$ by
+  pairing with a dual vector. Average that vector on the dual side.
+  The resulting continuous form kills $d(X)$ because one can
+  average on $X$ before applying $d$. It therefore kills its closure.
+  Reproduction shows that the original algebraic form vanishes on
+  the vector. Algebraic separation finishes the proof.
+\end{proof}
+
+\begin{theorem}[Closed embeddings for the first arrow]
+  \label{thm:tests_closed}
+  \lean{BMSZ.Analysis.StarExact.GeneratesClosed, BMSZ.Analysis.StarExact.restricted, BMSZ.Analysis.StarExact.GeneratesClosed.of_subrepresentations, BMSZ.Analysis.StarExact.closed_of_finite, BMSZ.Analysis.StarExact.closed_images, BMSZ.Analysis.StarExact.closed_images_of_moderate, BMSZ.Analysis.StarExact.strict_of_closed}
+  \leanok
+  \uses{lem:tests_closed,thm:quotient_dual_generated}
+  In the preceding situation let the spaces be Fréchet, let the
+  source have moderate growth and let every closed invariant
+  subspace of the target be Schwartz generated by its compact
+  finite vectors. Then the image of $d$ is closed. An injective
+  $d$ is a closed embedding.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply generation in the closure of the image. The finite
+  vectors used there have preimages by Lemma~\ref{lem:tests_closed}.
+  Convolve the preimages in the source. Existence of these weak
+  integrals follows from moderate growth and completeness.
+  Testing the sum against the paired dual shows that its image
+  is the prescribed vector. Use the Fréchet open mapping theorem
+  onto this closed range.
+\end{proof}
+
+\begin{theorem}[Descent to the actual cokernel]
+  \label{thm:tests_third}
+  \lean{BMSZ.Analysis.StarExact.IntegralTests.invariant, BMSZ.Analysis.StarExact.Cokernel, BMSZ.Analysis.StarExact.cokAction, BMSZ.Analysis.StarExact.cokAction_mk, BMSZ.Analysis.StarExact.cokAction_exact, BMSZ.Analysis.StarExact.cokernel_descends, BMSZ.Analysis.StarExact.cokernel_equivariant_of_descent}
+  \lean{BMSZ.Analysis.StarExact.ThirdQuotient, BMSZ.Analysis.StarExact.ThirdQuotient.change, BMSZ.Analysis.StarExact.IntegralTests.Presents.exact}
+  \leanok
+  \uses{thm:tests_closed,lem:tests_functor,lem:star_closure_kernel}
+  Let $0\to U\xrightarrow{f} W\xrightarrow{p} T\to0$ be
+  an ambient exact sequence with $p$ open. Assume the two
+  presentations on $U,W$ and the hypotheses above. If $d:X\to Y$
+  is the induced injection, put $J=Y/d(X)$. There is an
+  equivariant open surjection
+  \[
+   (E\widehat\otimes T)_G\longrightarrow J .
+  \]
+  Here coinvariants are Hausdorff. The sequence
+  $0\to X\to Y\to J\to0$ is topologically exact.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Right invariance of Haar measure gives coinvariance on pure
+  tensors and then on the completion by continuity of the tests.
+  The open quotient map from $E\widehat\otimes W$ to $J$ kills
+  the image of $1\otimes f$. Its kernel is closed and hence contains
+  the kernel of $1\otimes p$ by the completed tensor kernel lemma.
+  Factor first through the open map $1\otimes p$, then through the
+  closed span of the $G$-differences. Verify the final action on
+  pure tensors. This argument does not require a closed image
+  theorem for the preceding completed tensor map.
+\end{proof}
+
+\begin{theorem}[The smaller Rallis sum with both group actions]
+  \label{thm:tests_full}
+  \lean{BMSZ.Analysis.StarExact.full_congr, BMSZ.Analysis.StarExact.split_equivariant, BMSZ.Analysis.StarExact.full_exchange_sum}
+  \lean{BMSZ.Analysis.Symplectic.Two.reversed, BMSZ.Analysis.Symplectic.Two.split_source, BMSZ.Analysis.Symplectic.Two.split_left, BMSZ.Analysis.Symplectic.Two.split_right, BMSZ.Analysis.Symplectic.Two.full_presentation}
+  \lean{BMSZ.Analysis.Symplectic.Two.fullBlock, BMSZ.Analysis.Symplectic.Two.block_commutes, BMSZ.Analysis.Symplectic.Two.iteratedFull, BMSZ.Analysis.Symplectic.Two.iterated_action, BMSZ.Analysis.Symplectic.Two.smaller_full}
+  \leanok
+  \uses{thm:star_closure_full,thm:general_tensor}
+  Take for $T$ the full ambient lifts at size $k-2$ in
+  Lemma 7.9(d). The source in Theorem~\ref{thm:tests_third} is
+  equivariantly and topologically isomorphic to the sum over those
+  signatures of the two successive full theta lifts of $\pi$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The normalized tensor identification intertwines the defining
+  action of the intermediate group, and also $j(G)$ on the first
+  factor and $\iota(D)$ on the second. Pass to the quotient by the
+  intermediate group. Distribute over the finite sum, exchange the
+  two Hausdorff coinvariants on each triple tensor, and track the
+  operator on the final oscillator through both quotients. The
+  resulting operators are the defining full lift actions.
+\end{proof}
+
+\begin{theorem}[Theorem 7.12(d) under its representation inputs]
+  \label{thm:tests_d}
+  \lean{BMSZ.Analysis.Symplectic.Two.theorem_7_12_d_of_closed, BMSZ.Analysis.Symplectic.Two.theorem_7_12_d}
+  \leanok
+  \uses{thm:tests_rallis,lem:tests_sum,thm:tests_full,thm:tests_third}
+  Assume the exact sequence of Lemma 7.9(d), the Rallis and open
+  orbit presentations, and the compact and Schwartz generation
+  hypotheses above. Then the sum of the iterated integral lifts at
+  size $k$ embeds as a closed subrepresentation of the induced
+  representation. Its Hausdorff cokernel is a quotient of the
+  sum of the iterated full lifts at size $k-2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The common threshold in Theorem~\ref{thm:general_member}
+  applies to the required integral terms. Use the ambient
+  injection to produce matched tests on the sum, then apply
+  Theorem~\ref{thm:tests_third}. Change the source of its final
+  open surjection by Theorem~\ref{thm:tests_full}. The argument
+  asserts no injectivity of this last arrow.
+\end{proof}
+
+\section{Deriving compact admissibility and growth}
+
+\begin{lemma}[Passing admissibility back through the ambient injection]
+  \label{lem:tests_inject}
+  \lean{BMSZ.Analysis.StarExact.CompactAverages, BMSZ.Analysis.StarExact.CompactAverages.sum, BMSZ.Analysis.StarExact.CompactAverages.of_injection}
+  \lean{BMSZ.Analysis.Symplectic.Two.trivial_strong, BMSZ.Analysis.Symplectic.Two.ambient_right_strong, BMSZ.Analysis.Symplectic.Two.compact_of_ambient}
+  \leanok
+  \uses{lem:tests_compare,lem:tests_sum,thm:tests_rallis}
+  Suppose the principal series on $L$ has finite multiplicities
+  for its compact subgroup. Its equivariant continuous injection
+  from the Rallis sum in Lemma~7.9 implies the same finiteness for the sum,
+  including a continuous character on each summand.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both members of the integrated pairing have continuous compact
+  orbits by passage through quotient maps. The dual action uses
+  the inverse character. Both averages exist by completeness and
+  pass through a finite sum. For a compact kernel with finite orbit,
+  let $W$ be a finite dimensional space containing the range of the
+  principal series average. Averaging commutes with the injection $f$
+  by testing against continuous linear forms. All averages in the
+  source belong to $f^{-1}W$, a finite dimensional space since $f$
+  is injective.
+\end{proof}
+
+\begin{lemma}[Schwartz seminorms under a diagonal element]
+  \label{lem:tests_dilate}
+  \lean{BMSZ.Analysis.Symplectic.RadialGrowth.dilation_norm, BMSZ.Analysis.Symplectic.RadialGrowth.position, BMSZ.Analysis.Symplectic.RadialGrowth.scale_bound, BMSZ.Analysis.Symplectic.RadialGrowth.scale_control, BMSZ.Analysis.Symplectic.RadialGrowth.compact_control}
+  \leanok
+  \uses{thm:general_joint}
+  For $w_i\geq0$ let $S_w$ be the positive Schrödinger dilation
+  and $p_{a,b}$ the Schwartz seminorm of position order $a$ and
+  derivative order $b$. Then
+  \[
+   p_{a,b}(S_w u)\leq \exp(a\textstyle\sum_i w_i)p_{a,b}(u).
+  \]
+  For each continuous seminorm $p$ there are a fixed order $a$
+  and a continuous seminorm $q$ giving the analogous estimate.
+  For compact frame rotations one may take $a=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The coordinate map contracts by factors $e^{-w_i}$ and its inverse
+  has norm at most $\exp(\sum_i w_i)$. Pull back the iterated Fréchet
+  derivative through the contraction. The half-density factor is at
+  most one. Dominate $p$ by a constant times a finite maximum of the
+  Schwartz seminorms. For rotations the supremum is finite on each
+  vector by compactness and continuous by the uniform boundedness principle.
+\end{proof}
+
+\begin{theorem}[A common target weight]
+  \label{thm:tests_osc_growth}
+  \lean{BMSZ.Analysis.Symplectic.RadialGrowth.Uniform, BMSZ.Analysis.Symplectic.RadialGrowth.weight, BMSZ.Analysis.Symplectic.RadialGrowth.weight_one, BMSZ.Analysis.Symplectic.RadialGrowth.frame_control, BMSZ.Analysis.Symplectic.RadialGrowth.oscillator}
+  \leanok
+  \uses{lem:tests_dilate,thm:general_joint}
+  Write $R(g)=\exp(\sum_i|t_i(g)|)$ for the Cartan weight of the
+  target group. For each continuous seminorm $p$ there are a continuous
+  seminorm $q$ and a natural number $n$ with
+  \[
+   p(\omega(g,1)x)\leq R(g)^n q(x)
+  \]
+  for all $g,x$. All six types have the same assertion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Undo the outer compact rotation using its inverse. Apply the
+  diagonal bound and then the uniform estimate for the inner rotation.
+  The phase has modulus one. On the one-factor axis the total positive
+  symplectic weight is $cN'\sum_i |t_i(g)|$ for opposite dimension $N'$
+  and multiplicity $c$. Thus the exponent may depend on the opposite
+  space but the weight depends only on the target.
+\end{proof}
+
+\begin{theorem}[Growth of the actual lifts and their finite sums]
+  \label{thm:tests_growth}
+  \lean{BMSZ.Analysis.Symplectic.RadialGrowth.Uniform.right_tensor, BMSZ.Analysis.Symplectic.RadialGrowth.Uniform.transfer, BMSZ.Analysis.Symplectic.RadialGrowth.on_full, BMSZ.Analysis.Symplectic.RadialGrowth.on_integral, BMSZ.Analysis.Symplectic.RadialGrowth.twist, BMSZ.Analysis.Symplectic.RadialGrowth.sum}
+  \leanok
+  \uses{thm:tests_osc_growth,thm:tests_closed}
+  The uniform estimate passes to the tensor action on
+  $E\widehat\otimes\omega$. The full and integral lifts have
+  moderate growth with weight $R$. The same holds for unitary
+  twists and arbitrary finite sums of these lifts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take unit balls for two seminorms whose pure tensors map into
+  the unit ball of a given seminorm. Replace the second seminorm
+  by the one controlling the oscillator orbit and divide each operator
+  by $R(g)^n$. The projective seminorm bound on the algebraic tensor
+  passes to the completion by closedness. Lift a given vector to a
+  representative and pull back the seminorm along the quotient.
+  For a finite sum apply the estimate to each coordinate inclusion,
+  then use $R(g)\geq1$ and the maximum exponent.
+\end{proof}
+
+\subsection{The residual comparison on compact finite vectors}
+
+\begin{lemma}[Change of completion in the rank formula]
+  \label{lem:star_rank_transfer}
+  \lean{BMSZ.Analysis.SectionTen.OrbitRanks.power_map, BMSZ.Analysis.SectionTen.OrbitRanks.modEquiv, BMSZ.Analysis.SectionTen.OrbitRanks.layersEquiv, BMSZ.Analysis.SectionTen.OrbitRanks.weak_eq}
+  \lean{BMSZ.Analysis.SectionTen.OrbitRanks.reads_transport, BMSZ.Analysis.SectionTen.Moment.Layers.injective_image, BMSZ.Analysis.SectionTen.finiteOrbit_reflect, BMSZ.Analysis.SectionTen.WeakAC.Graded.transfer}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Differential.stable, BMSZ.Analysis.SectionTen.Moment.Differential.subspace}
+  \leanok
+  \uses{lem:moment_maps,thm:moment_good,lem:graded_fibre,thm:graded_weak}
+  Let $d:X\to Y$ be an injective continuous intertwiner inducing a
+  surjection on compact finite vectors. Suppose $X$ carries a good
+  filtration and $Y$ admits the indicated infinitesimal derivatives.
+  If the weak cycle is read by the ranks in Section~8.1 for every
+  good filtration, the weak cycle of $X$ also describes $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport each filtered piece by $d$. Its dimension is finite and
+  the new filtration exhausts the compact finite vectors since $d$
+  reflects finite dimensionality on every orbit span. Uniqueness of
+  scalar derivatives intertwines the infinitesimal operators.
+  The induced symbol map is onto by construction. If every image term
+  lies in the preceding piece, injectivity of $d$ puts the original
+  terms in the preceding pieces. This proves injectivity on symbols.
+  The resulting polynomial module isomorphism identifies all ideal
+  powers, successive layers and point fibres. The rank sums agree.
+  On a closed invariant subspace the derivatives used here restrict
+  by separating the quotient with continuous linear functionals.
+  Hahn--Banach extends each functional on the subspace to verify the
+  derivative identity there.
+\end{proof}
+
+\begin{theorem}[The closed subrepresentation in part (d)]
+  \label{thm:star_exact_closure}
+  \lean{BMSZ.Analysis.SectionTen.WeakAC.Filtered, BMSZ.Analysis.SectionTen.WeakAC.Graded.on_closure, BMSZ.Analysis.StarExact.IntegralTests.Presents.exact_closure}
+  \leanok
+  \uses{lem:star_rank_transfer,lem:tests_closed,lem:tests_functor,thm:tests_third}
+  In the integral comparison in Theorem~7.12(d), let $d:X\to Y$ be
+  the first induced arrow and $S=\overline{d(X)}$. Assume compact
+  convolution on $X$, the admissible paired compact action on $Y$,
+  and the usual good filtrations and rank description of the weak
+  cycles. Then $d$ is injective, $S$ has the weak cycle of $X$, and
+  the strict sequence
+  \[
+     0\longrightarrow S\longrightarrow Y\longrightarrow Y/S
+       \longrightarrow 0
+  \]
+  has a final term which is an open equivariant quotient of the
+  third full lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Comparing the two test families gives the continuous injection.
+  Reproduce each compact finite vector of $S$ by a finite kernel.
+  The resulting operator has finite rank on $Y$ and, by the paired
+  compact convolution formula, takes the closure of $d(X)$ into
+  $d(X)$. The previous lemma applies to $X\to S$. For the descent
+  to full coinvariants, replace the first projection $p$ by $dp$
+  with codomain $S$. The commuting square then has the closed
+  inclusion of $S$ as its bottom arrow. The tensor kernel argument
+  and descent through the open maps give the claimed quotient.
+  This argument allows $d(X)$ to be dense in $S$ without proving
+  the strict sequence with $X$ as first term.
+\end{proof}
+
+\begin{theorem}[Residual induction without Schwartz generation]
+  \label{thm:star_graded_step}
+  \lean{BMSZ.Analysis.SectionTen.Tests.total_d_graded, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.PrincipalData.filtered, BMSZ.Analysis.SectionTen.InductionStep.Construction.unique}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.Theta.graded_matching, BMSZ.Analysis.SectionTen.InductionStep.Theta.graded_extend}
+  \leanok
+  \uses{thm:star_exact_closure,thm:moment_boundary,thm:moment_test,thm:tests_full,thm:ten_native_family,def:ten_native_principal,thm:ten_native_combined,prop:ten_metrics,lem:ten_read,lem:ten_propagate}
+  The residual branch for $C^*$ gives Lemma~10.6 and Theorem~10.2
+  under the preceding filtration hypotheses and the original bounds
+  for the two lifts and smaller full lifts. This version of the
+  induction step requires no Schwartz generation of invariant
+  subspaces. It identifies the full lift with the quotient for every
+  realization of the input pairing.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply weak-cycle additivity to $S\hookrightarrow Y$. The smaller
+  lifts bound the rank on $Y/S$ by $k-2$, excluding the doubled orbit.
+  Its weak cycle at that orbit vanishes, giving the required total
+  since $S$ and $X$ have the same cycle. The simultaneous comparison
+  yields both equalities at every test. Select the prescribed
+  signature and transport the quotient to any input pairing by
+  uniqueness of the invariant form. The established induction step
+  now applies to that very integral. The good filtrations on objects
+  carrying weak cycles and the rank description for them remain
+  representation-theoretic inputs.
+\end{proof}
+
+\subsection{Scalar tests for the strict comparison in Theorem 7.12(d)}
+
+Here the strict comparison means the statement with a closed image for
+the first arrow. The cycle calculation in
+Theorem~\ref{thm:star_graded_step} can also use the closure directly.
+Let $K$ be a compact subgroup of $G$ and take Haar measures $dk,dg$,
+with $dg$ left invariant. The groups are Hausdorff and second countable.
+For a continuous weight $w\geq1$, write $\mathcal R_w$ for continuous
+functions $f$ with $\int_G |f|w^j\,dg<\infty$ for every integer $j\geq0$.
+Generation means finite sums of weak convolutions by these kernels
+applied to $K$-finite vectors, as in Theorem~\ref{thm:tests_closed}.
+No estimates on derivatives of the kernels are required.
+
+\begin{lemma}[Reduction to irreducible layers]
+  \label{lem:star_simple_series}
+  \lean{BMSZ.Analysis.StarExact.CompactSource.ann, BMSZ.Analysis.StarExact.CompactSource.mem_ann, BMSZ.Analysis.StarExact.CompactSource.represent, BMSZ.Analysis.StarExact.CompactSource.separates}
+  \lean{BMSZ.Analysis.StarExact.CompactSource.strict_anti, BMSZ.Analysis.StarExact.CompactSource.artinian, BMSZ.Analysis.StarExact.CompactSource.artinian_of_good, BMSZ.Analysis.QuotientDual.seminorm_extension_bound}
+  \lean{BMSZ.Analysis.QuotientDual.Moderate.restricted, BMSZ.Analysis.QuotientDual.Generated.extension, BMSZ.Analysis.StarExact.SimpleGeneration, BMSZ.Analysis.StarExact.generated_step}
+  \lean{BMSZ.Analysis.StarExact.generated_of_simple, BMSZ.Analysis.StarExact.CompactSource.subrepresentations}
+  \leanok
+  \uses{lem:ten_stable,lem:ten_ann,lem:quotient_dual_finite,thm:positive_separates,thm:quotient_dual_generated}
+  Let $X$ be a strongly continuous Fréchet representation of moderate
+  growth for $w$, paired with a Hausdorff locally convex representation
+  $Y$ as in the admissible compact averaging hypotheses of
+  Lemma~\ref{lem:tests_closed}. Assume good filtrations on both
+  $K$-finite modules. If every topologically irreducible layer
+  $M/S$ of closed invariant subspaces of $X$ is generated, then every
+  closed invariant subspace of $X$ is generated.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The annihilator of $S$ in $Y$ is closed and invariant. To separate
+  $x\notin S$ from $S$, start with a separating functional on $X/S$.
+  Average its pullback with a finite kernel on $K$ which leaves its
+  value on $x$ nonzero. Such a kernel exists by compact coefficient
+  density. Admissibility makes the averaging operator on $X$ have
+  finite rank, so interpolate the pullback on its image by a vector
+  of $Y$. The corresponding average of this vector represents the
+  averaged functional. Thus the annihilator reverses strict inclusion.
+  The two ascending chain conditions from the good filtrations now
+  give both chain conditions on $X$.
+
+  Induct on proper closed invariant subspaces of $M$. For $M\ne0$
+  take a maximal proper $S\subset M$. Lift the finitely many
+  $K$-finite generators occurring in the expansion of a given class
+  in $M/S$ by compact averaging. The rapid convolutions exist in
+  $M$ by completeness and moderate growth, which passes to a
+  subspace by domination of continuous seminorms. The remaining
+  error belongs to $S$ and admits an expansion by induction.
+\end{proof}
+
+\begin{lemma}[Controlled sums and a scalar polar bound]
+  \label{lem:star_rapid_limit}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight, BMSZ.Analysis.StarExact.Decay.Weight.pos, BMSZ.Analysis.StarExact.Decay.Weight.size, BMSZ.Analysis.StarExact.Decay.Weight.size_pos}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.size_le, BMSZ.Analysis.StarExact.Decay.Weight.continuous_size, BMSZ.Analysis.StarExact.Decay.Weight.size_bound, BMSZ.Analysis.StarExact.Decay.Weight.norm_bound}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.sum_norm, BMSZ.Analysis.StarExact.Decay.Weight.weighted, BMSZ.Analysis.StarExact.Decay.Weight.rapid, BMSZ.Analysis.StarExact.Decay.Weight.sum_coeff}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.phase, BMSZ.Analysis.StarExact.Decay.Weight.phase_pos, BMSZ.Analysis.StarExact.Decay.Weight.phase_cont, BMSZ.Analysis.StarExact.Decay.Weight.phase_le}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.phase_mul, BMSZ.Analysis.StarExact.Decay.Weight.cut, BMSZ.Analysis.StarExact.Decay.Weight.cut_nonneg, BMSZ.Analysis.StarExact.Decay.Weight.test}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.test_cont, BMSZ.Analysis.StarExact.Decay.Weight.test_le, BMSZ.Analysis.StarExact.Decay.Weight.test_rapid, BMSZ.Analysis.StarExact.Decay.Weight.test_nonneg}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.eventual, BMSZ.Analysis.StarExact.Decay.fatou_nonneg, BMSZ.Analysis.StarExact.Decay.Weight.polar}
+  \leanok
+  \uses{thm:quotient_dual_generated}
+  Suppose $w^{-m}\in L^1(dg)$ for some integer $m\geq0$. Put
+  $s_n=w^{-(m+n)}$. If $f_n\in\mathcal R_w$ and
+  $|f_n|\leq b_n s_n$ with $\sum_n b_n<\infty$ and $b_n\geq0$,
+  then $\sum_n f_n\in\mathcal R_w$ and the sum can be integrated
+  termwise against continuous functions of moderate growth.
+  For continuous $a:G\to\mathbb C$, a bound
+  $\operatorname{Re}\int_G fa\,dg\leq t$ for all $f\in\mathcal R_w$
+  with $|f|\leq s_n$, with absolute convergence, implies that
+  $s_n|a|$ is integrable and $\int_G s_n|a|\,dg\leq t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The series converges uniformly. After multiplication by $w^j$,
+  the terms with $n\geq j$ are bounded by $b_n w^{-m}$.
+  For the polar bound take the continuous tests
+  \[
+    s_n\min(1,\max(0,j+1-w))
+    \frac{\overline a}{\max((j+1)^{-1},|a|)}.
+  \]
+  Each is supported where $w\leq j+1$ and has every required
+  moment. The products with $a$ are nonnegative and eventually
+  equal $s_n|a|$ at each point. Apply Fatou's lemma.
+\end{proof}
+
+\begin{theorem}[Generation by a single orbit]
+  \label{thm:star_scalar_generation}
+  \lean{BMSZ.Analysis.StarExact.Decay.Represents, BMSZ.Analysis.StarExact.Decay.rapid_linear, BMSZ.Analysis.StarExact.Decay.Represents.linear, BMSZ.Analysis.StarExact.Decay.Weight.Lower}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.ball, BMSZ.Analysis.StarExact.Decay.Weight.zero_ball, BMSZ.Analysis.StarExact.Decay.Weight.convex_ball, BMSZ.Analysis.StarExact.Decay.Weight.controlled}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.approx, BMSZ.Analysis.StarExact.Decay.Weight.series, BMSZ.Analysis.StarExact.Decay.Weight.reproduce, BMSZ.Analysis.StarExact.Decay.Weight.generated}
+  \lean{BMSZ.Analysis.StarExact.SimpleLower, BMSZ.Analysis.StarExact.SimpleLower.generated, BMSZ.Analysis.StarExact.CompactSource.generated, BMSZ.Analysis.StarExact.CompactSource.closed}
+  \leanok
+  \uses{lem:star_rapid_limit,lem:star_simple_series,thm:tests_closed}
+  On a strongly continuous Fréchet representation $(T,X)$ of
+  moderate growth, fix $v\in X$. For each $n\geq0$, suppose a
+  continuous seminorm $p_n$ satisfies
+  \begin{equation}\label{eq:star_scalar_lower}
+    |L(x)|\leq p_n(x)q_n(L),\qquad
+    q_n(L)=\int_G s_n(g)|L(T(g)v)|\,dg
+  \end{equation}
+  for every $x\in X$ and every continuous linear functional $L$
+  for which the integral is finite. Then every $x$ is the weak
+  integral $\int_G f(g)T(g)v\,dg$ for one $f\in\mathcal R_w$.
+  It suffices to have such a $K$-finite $v$ on each irreducible
+  layer in Lemma~\ref{lem:star_simple_series} to obtain the
+  closed-image conclusion of Theorem~\ref{thm:tests_closed}
+  with its other assumptions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $B_n$ be the convex set of integrals with $f\in\mathcal R_w$
+  and $|f|\leq s_n$. They exist by moderate growth. Its closure
+  contains $\{p_n\leq1\}$. Indeed a strict separator at $x$ in the
+  latter set would give
+  $\operatorname{Re} L(B_n)\leq t<\operatorname{Re}L(x)$.
+  The polar bound gives $q_n(L)\leq t$, contradicting
+  \eqref{eq:star_scalar_lower}.
+
+  Set $y_0=x$, $b_n=(1+p_0(x))2^{-n}$. When
+  $p_n(y_n)\leq b_n$, approximate $y_n$ by a point in $b_n B_n$
+  so that the error $y_{n+1}$ lies in the $n$th member of a
+  decreasing neighbourhood basis at $0$ and satisfies
+  $p_{n+1}(y_{n+1})\leq b_{n+1}$. The kernels representing the
+  differences $y_n-y_{n+1}$ sum to a rapid kernel by
+  Lemma~\ref{lem:star_rapid_limit}. Each scalar integral telescopes
+  to $L(x)$. Apply Lemma~\ref{lem:star_simple_series} to pass from
+  the irreducible layers to the closed subspaces.
+\end{proof}
+
+\begin{lemma}[Restriction to compact finite tests]
+  \label{lem:star_finite_dual}
+  \lean{BMSZ.Analysis.StarExact.Decay.positive_kernel, BMSZ.Analysis.StarExact.Decay.CompactFunctional, BMSZ.Analysis.StarExact.Decay.finite_functional, BMSZ.Analysis.StarExact.Decay.finite_separation}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.FiniteLower, BMSZ.Analysis.StarExact.Decay.Weight.stable, BMSZ.Analysis.StarExact.Decay.Weight.finite_controlled, BMSZ.Analysis.StarExact.Decay.Weight.seminorm_le}
+  \lean{BMSZ.Analysis.StarExact.Decay.Weight.lower_of_controlled, BMSZ.Analysis.StarExact.Decay.Weight.comparison, BMSZ.Analysis.StarExact.Decay.Weight.Pointwise, BMSZ.Analysis.StarExact.Decay.Weight.uniformize}
+  \lean{BMSZ.Analysis.StarExact.Decay.finiteSpace, BMSZ.Analysis.StarExact.Decay.finite_dense, BMSZ.Analysis.StarExact.Decay.Weight.Algebraic, BMSZ.Analysis.StarExact.Decay.Weight.of_algebraic}
+  \leanok
+  \uses{thm:star_scalar_generation,thm:positive_separates,lem:quotient_dual_graph,lem:tests_closed}
+  Assume $w$ is left $K$-invariant. In
+  \eqref{eq:star_scalar_lower} one may restrict $L$ to continuous
+  functionals with finite-dimensional $K$-span and use either of
+  the following tests.
+  \begin{enumerate}
+    \item Use a continuous seminorm $p_n$ and test only $K$-finite $x$.
+    \item Test all $x$ and allow any constant $C_{n,x}$ in place of $p_n(x)$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact averaging and compact coefficient density imply that
+  the $K$-finite vectors are dense. This proves the extension in
+  $x$ for the first test. For the second test the closed sets
+  defined by $|L(x)|\leq j q_n(L)$ for all the indicated $L$
+  cover $X$ as $j$ ranges over the natural numbers. Baire's
+  theorem gives interior to one such set. Taking differences
+  and rescaling gives the continuous seminorm estimate.
+
+  The set $B_n$ is $K$-stable by left invariance. If a functional
+  separates $x$ as in the preceding proof, its strict inequality
+  persists on a neighbourhood of $1$ in $K$. Write
+  $a(k)=\operatorname{Re} L(T(k)x)-t$. Approximate
+  $\max(0,a)$ uniformly by a finite kernel $u$ so that
+  $\int_K |u|^2a\,dk>0$. Averaging the functional against $|u|^2$
+  preserves strict separation, with threshold $t\int_K|u|^2\,dk$.
+  Continuity follows by the closed graph theorem for
+  $z\mapsto(k\mapsto L(T(k)z))$ into $C(K)$. Right translation
+  of the kernel gives finite-dimensional $K$-span of the average.
+  Thus the compact finite tests suffice to prove the same closure
+  inclusion. Integrating absolute values on $B_n$ and rescaling
+  recovers \eqref{eq:star_scalar_lower} for all functionals with
+  finite $q_n$.
+\end{proof}
+
+\begin{theorem}[Principal-series criterion for the strict arrow]
+  \label{thm:star_principal_generation}
+  \lean{BMSZ.Analysis.Cartan.decayWeight, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decayWeight, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Principal.generated, BMSZ.Analysis.StarExact.SimpleCoefficients}
+  \lean{BMSZ.Analysis.StarExact.SimpleCoefficients.lower, BMSZ.Analysis.StarExact.CompactSource.dualHom, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Principal.generated_finite}
+  \leanok
+  \uses{def:ten_native_principal,lem:star_finite_dual,thm:star_scalar_generation,thm:cartan_lie_formula,prop:root_density}
+  For the six classical group models of
+  Definition~\ref{def:ten_native_principal} use
+  $w(g)=\exp(\sum_i |t_i(g)|)$ in Cartan coordinates.
+  Assume strong continuity and moderate growth of the principal
+  series, a Hausdorff locally convex paired dual, and good
+  filtrations of the two $K$-finite modules. Suppose each
+  irreducible layer admits a $K$-finite $v$ satisfying one of the
+  tests in Lemma~\ref{lem:star_finite_dual}. Then every closed
+  invariant subspace satisfies the generation hypothesis for the
+  strict comparison in Theorem~7.12(d).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The pairing and its nondegeneracy give the group law on the
+  dual. Cartan bi-invariance gives left $K$-invariance of $w$.
+  From the root density bound and the Cartan integral formula,
+  any integer $m>2\alpha\nu$ gives integrable $w^{-m}$, since the
+  remaining exponential decay has positive rate $m-2\alpha\nu$.
+  Apply the compact finite test on each complete quotient $M/S$,
+  where continuity and moderate growth pass through the quotient
+  map. Theorem~\ref{thm:star_scalar_generation} and
+  Lemma~\ref{lem:star_simple_series} finish the proof.
+\end{proof}
+
+The scalar lower estimate on irreducible layers is a separate
+representation-theoretic input to this strict comparison.
+Theorem~\ref{thm:star_graded_step} avoids this estimate for the
+associated-cycle conclusion.

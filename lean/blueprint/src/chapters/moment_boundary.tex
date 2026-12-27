@@ -1,0 +1,3288 @@
+\chapter{The boundary term in Lemma 10.6 and the equality in Theorem 10.2}
+\label{chap:moment_boundary}
+
+Let $s$ denote the family in Theorem 10.2, $k$ the size of the first
+target and $V$ the defining complex space of the final group $D$.
+The sum over the real forms and source twists in (10.5) is finite.
+The new issue in part (d) of (7.12) is to compute the weak cycle of
+the actual cokernel. We first exclude all points of the doubled orbit
+from its graded support.
+
+\section{Annihilators from rank}
+
+\begin{lemma}[Separating minors]
+  \label{lem:moment_minor}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Poly, BMSZ.Analysis.SectionTen.Moment.ev, BMSZ.Analysis.SectionTen.Moment.minor, BMSZ.Analysis.SectionTen.Moment.minor_zero, BMSZ.Analysis.SectionTen.Moment.section_on_range, BMSZ.Analysis.SectionTen.Moment.separate}
+  \leanok
+  Let $P$ be the polynomial algebra on formal generators indexed by all
+  linear coordinates on $\operatorname{End}_{\mathbb C}(V)$. For any
+  endomorphism $x$ of rank $r$, some $F\in P$ has $F(x)=1$ and vanishes
+  on all endomorphisms of rank less than $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $U=\operatorname{im}x$, a linear projection $p:V\to U$ and a
+  section $q:U\to V$ of $x$ with codomain restricted to $U$. The
+  polynomial $\det(pXq)$ has the required value. A smaller rank
+  makes $pXq$ singular. This description also works for rank zero.
+  Evaluation sends the redundant formal generators to their actual
+  linear functions.
+\end{proof}
+
+\begin{lemma}[The quaternionic rank gap]
+  \label{lem:moment_rank}
+  \lean{BMSZ.Analysis.SectionTen.Moment.doubled_rank, BMSZ.Analysis.SectionTen.Moment.rank_through, BMSZ.Analysis.SectionTen.Moment.no_smaller_lift}
+  \leanok
+  \uses{lem:moment_minor}
+  Under the partition and good descent hypotheses, the doubled
+  quaternionic orbit has rank $k$. Every composite
+  $V\longrightarrow W\longrightarrow V$ with $\dim W+2=k$
+  has strictly smaller rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the rank of the first power from the column conditions for the
+  doubled orbit. Good descent in quaternionic type agrees with naive
+  descent here, so this rank is the sum of the original columns.
+  The image of the composite is contained in the image of the
+  second arrow.
+\end{proof}
+
+\begin{theorem}[A support bound for further graded quotients]
+  \label{thm:moment_cut}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Graded, BMSZ.Analysis.SectionTen.Moment.Graded.zero, BMSZ.Analysis.SectionTen.Moment.point, BMSZ.Analysis.SectionTen.Moment.outside, BMSZ.Analysis.SectionTen.Moment.Graded.rank_bound}
+  \lean{BMSZ.Analysis.SectionTen.Moment.CutOff, BMSZ.Analysis.SectionTen.Moment.Graded.cutOff, BMSZ.Analysis.SectionTen.Moment.CutOff.quotient, BMSZ.Analysis.SectionTen.Moment.CutOff.sum, BMSZ.Analysis.SectionTen.Moment.CutOff.rank, BMSZ.Analysis.SectionTen.Moment.boundary}
+  \leanok
+  \uses{lem:moment_rank}
+  Suppose $C$ is a space of polynomial functions on $\Phi$ with the
+  $P$-action by pullback along $z\mapsto b(z)a(z)$ through $W$,
+  and $M$ is an equivariant quotient of $C\otimes_{\mathbb C} U$.
+  Here $U$ can be any complex space. The ideal of polynomials vanishing
+  in ranks at most $\dim W$ annihilates $M$. This property passes to
+  finite sums and quotients. No point of greater rank is in the module
+  support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate on $\Phi$, then use injectivity of the realization as
+  functions and surjectivity from the tensor product. Further balancing
+  relations do not change annihilation. For a point of larger rank use
+  Lemma~\ref{lem:moment_minor} to find an annihilator outside its
+  evaluation prime. This forces the localization to vanish.
+\end{proof}
+
+\section{Good filtrations and compact vectors}
+
+\begin{definition}[The graded module used for the support test]
+  \label{def:moment_layers}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Coordinate, BMSZ.Analysis.SectionTen.Moment.Symbol.comm, BMSZ.Analysis.SectionTen.Moment.Symbol.algebra, BMSZ.Analysis.SectionTen.Moment.Symbol.linear, BMSZ.Analysis.SectionTen.Moment.Symbol.scalar, BMSZ.Analysis.SectionTen.Moment.Symbol.intertwine}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers, BMSZ.Analysis.SectionTen.Moment.Layers.sections, BMSZ.Analysis.SectionTen.Moment.Layers.lower, BMSZ.Analysis.SectionTen.Moment.Layers.Gr, BMSZ.Analysis.SectionTen.Moment.Layers.move, BMSZ.Analysis.SectionTen.Moment.Layers.shift, BMSZ.Analysis.SectionTen.Moment.Layers.degree_zero, BMSZ.Analysis.SectionTen.Moment.Layers.stable, BMSZ.Analysis.SectionTen.Moment.Layers.symbol, BMSZ.Analysis.SectionTen.Moment.Layers.symbol_mk, BMSZ.Analysis.SectionTen.Moment.Layers.commute, BMSZ.Analysis.SectionTen.Moment.Layers.smul_eq, BMSZ.Analysis.SectionTen.Moment.Layers.X_smul}
+  \leanok
+  \uses{lem:moment_minor}
+  Let $F_0=0$ and $F_i\subseteq F_{i+1}$ be a filtration of a space of
+  vectors. Each operator $A_\lambda$ indexed by a linear coordinate raises
+  the filtration by at most one, as does every commutator
+  $[A_\lambda,A_\mu]$. The graded space is the quotient of finite
+  sequences $x_i\in F_i$ by sequences with $x_{i+1}\in F_i$.
+  Shifting up one degree and applying $A_\lambda$ defines a symbol.
+  The commutator condition gives commuting symbols, hence a $P$-module.
+\end{definition}
+
+\begin{lemma}[Quotients and finite sums of filtered modules]
+  \label{lem:moment_maps}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.Maps, BMSZ.Analysis.SectionTen.Moment.Layers.Maps.sections, BMSZ.Analysis.SectionTen.Moment.Layers.Maps.linear, BMSZ.Analysis.SectionTen.Moment.Layers.Maps.linear_mk, BMSZ.Analysis.SectionTen.Moment.Layers.Maps.symbols, BMSZ.Analysis.SectionTen.Moment.Layers.Maps.induced, BMSZ.Analysis.SectionTen.Moment.Layers.Maps.induced_mk, BMSZ.Analysis.SectionTen.Moment.Layers.Maps.onto}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.image, BMSZ.Analysis.SectionTen.Moment.Layers.maps, BMSZ.Analysis.SectionTen.Moment.Layers.onto_image, BMSZ.Analysis.SectionTen.Moment.Layers.image_finite, BMSZ.Analysis.SectionTen.Moment.Layers.product, BMSZ.Analysis.SectionTen.Moment.Layers.mem_product, BMSZ.Analysis.SectionTen.Moment.Layers.projection, BMSZ.Analysis.SectionTen.Moment.Layers.split, BMSZ.Analysis.SectionTen.Moment.Layers.split_injective, BMSZ.Analysis.SectionTen.Moment.Layers.split_surjective, BMSZ.Analysis.SectionTen.Moment.Layers.splitEquiv, BMSZ.Analysis.SectionTen.Moment.Layers.product_finite, BMSZ.Analysis.SectionTen.Moment.Layers.product_cutOff}
+  \leanok
+  \uses{def:moment_layers,thm:moment_cut}
+  An intertwiner induces a $P$-linear graded map whenever it preserves
+  each filtration level. For the image filtration this map is surjective.
+  The graded module of a finite direct sum identifies with the sum of
+  the graded modules. Finite generation passes through both operations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map each component of a representative sequence. For surjectivity
+  lift the finitely many terms and put zero above the bound. For sums
+  use coordinate projections and take a common upper bound for the
+  finitely many degrees. These operations commute with the degree shift.
+\end{proof}
+
+\begin{lemma}[Lifting a compact finite vector]
+  \label{lem:moment_compact}
+  \lean{BMSZ.Analysis.SectionTen.Moment.orbit_of_average, BMSZ.Analysis.SectionTen.Moment.finite_lift, BMSZ.Analysis.SectionTen.Moment.separating, BMSZ.Analysis.SectionTen.Moment.separating_quotient, BMSZ.Analysis.SectionTen.Moment.separating_sum, BMSZ.Analysis.SectionTen.Moment.accepts_quotient}
+  \leanok
+  \uses{lem:tests_compare}
+  Let $q:X\to Y$ be a continuous surjective intertwiner. Assume the
+  compact subgroup has continuous orbits and its compact averages exist
+  on $X$, with continuous duals separating points. Every compact finite
+  vector of $Y$ has a compact finite lift. The averaging and separation
+  conditions hold for the Hausdorff Fréchet quotients used here.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a finite translate kernel reproducing the given vector and
+  average any lift against this kernel. Finite dimensionality of the
+  translate span bounds the span of the averaged orbit by right Haar
+  invariance. Testing after composition with $q$ proves the identity.
+  Use the quotient uniformity for completeness and Hahn--Banach for
+  separation.
+\end{proof}
+
+\begin{theorem}[Descent of good filtrations for the differentiated actions]
+  \label{thm:moment_good}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Paths, BMSZ.Analysis.SectionTen.Moment.Differential, BMSZ.Analysis.SectionTen.Moment.Differential.act, BMSZ.Analysis.SectionTen.Moment.Differential.act_apply, BMSZ.Analysis.SectionTen.Moment.Differential.descend_deriv, BMSZ.Analysis.SectionTen.Moment.Differential.intertwines, BMSZ.Analysis.SectionTen.Moment.Differential.intertwines_act, BMSZ.Analysis.SectionTen.Moment.Differential.exists_quotient}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.Good, BMSZ.Analysis.SectionTen.Moment.Layers.Good.hom, BMSZ.Analysis.SectionTen.Moment.Layers.Good.exhausts, BMSZ.Analysis.SectionTen.Moment.Layers.Good.image, BMSZ.Analysis.SectionTen.Moment.Differential.product, BMSZ.Analysis.SectionTen.Moment.Differential.product_apply, BMSZ.Analysis.SectionTen.Moment.Layers.Good.sum}
+  \leanok
+  \uses{lem:moment_compact,lem:moment_maps}
+  Use real paths through the identity and complex linear combinations
+  of their derivatives. The derivatives are required to give the
+  ordinary scalar derivative after every continuous linear functional.
+  A good filtration has these operators, compact stable finite
+  dimensional pieces exhausting the compact finite vectors and a
+  finitely generated graded module. Image filtrations under equivariant
+  surjections as above and finite product filtrations are good.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Composing a test functional with an intertwiner proves the
+  derivative identity on representatives. Uniqueness of scalar
+  derivatives and separation give the intertwining relation and
+  independence of lifts. Lemma~\ref{lem:moment_compact} gives
+  exhaustion on the quotient. Apply Lemma~\ref{lem:moment_maps} for
+  the finite generation assertion. For products use the finite sum
+  of the evaluations on the coordinate inclusions.
+\end{proof}
+
+\section{The same two-step lift in both comparisons}
+
+\begin{definition}[The weak cycle on bounded representations]
+  \label{def:moment_cycle}
+  \lean{BMSZ.Analysis.SectionTen.WeakAC, BMSZ.Analysis.SectionTen.WeakAC.sum_equiv, BMSZ.Analysis.SectionTen.WeakAC.Visible, BMSZ.Analysis.SectionTen.Cases, BMSZ.Analysis.SectionTen.InducedWeak, BMSZ.Analysis.SectionTen.Total, BMSZ.Analysis.SectionTen.WeakAC.test_sum}
+  \leanok
+  \uses{thm:moment_good}
+  Fix the doubled orbit. A weak cycle relation on representations
+  of $D$ records the cycle where defined. Require invariance under
+  equivariant topological isomorphisms, additivity on finite sums and
+  the difference formula on the cokernel of a closed embedding.
+  The support hypothesis says that a nonzero weak cycle requires a
+  point of the doubled orbit in the support of the associated graded
+  module for any good filtration. Write $I(v)$ for the weak induction
+  of the source cycle with its marking forgotten and $b_i$ for the
+  second integral cycle. The desired total in Lemma 10.6 is
+  \[
+         \sum_i \operatorname{forget}(b_i)=d_s I(v),
+  \]
+  where $d_s$ counts the inducing characters in Lemma~7.9.
+\end{definition}
+
+\begin{theorem}[The residual weak cycle is zero]
+  \label{thm:moment_boundary}
+  \lean{BMSZ.Analysis.SectionTen.Smaller, BMSZ.Analysis.SectionTen.Smaller.grade, BMSZ.Analysis.SectionTen.WeakAC.boundary, BMSZ.Analysis.SectionTen.WeakAC.exact}
+  \lean{BMSZ.Analysis.Symplectic.full_strong, BMSZ.Analysis.Symplectic.Two.smaller_strong, BMSZ.Analysis.Symplectic.Two.smaller_dual, BMSZ.Analysis.Symplectic.Two.smaller_accepts}
+  \lean{BMSZ.Analysis.SectionTen.WeakAC.lemma_10_6_d}
+  \leanok
+  \uses{def:moment_cycle,thm:moment_cut,thm:moment_good,thm:tests_d}
+  In type $C^*$ suppose each smaller iterated full lift in (7.12)(d)
+  has a good filtration and the graded quotient presentation of
+  Theorem~\ref{thm:moment_cut} with $\dim W+2=k$. Assume the support
+  hypothesis of Definition~\ref{def:moment_cycle}. Then the weak cycle
+  of the actual cokernel is zero. In particular the total in Lemma 10.6
+  follows if the principal term has weak cycle $I(v)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use strong continuity on the oscillator and the completed tensor
+  to verify the compact orbit and averaging conditions on the smaller
+  full lifts. The sum maps onto the cokernel by Theorem~\ref{thm:tests_d}.
+  Give the latter the image filtration. Its graded module is a quotient
+  of the direct sum, so its support contains no point of rank $k$.
+  Apply Lemma~\ref{lem:moment_rank} to exclude the doubled orbit.
+  Subtract the cycles of the two terms defining the cokernel. This
+  argument does not assert that the cokernel itself vanishes.
+\end{proof}
+
+\begin{theorem}[Simultaneous test for an actual summand]
+  \label{thm:moment_test}
+  \lean{BMSZ.Analysis.SectionTen.Tested, BMSZ.Analysis.SectionTen.Tested.of_quotient, BMSZ.Analysis.SectionTen.Tests, BMSZ.Analysis.SectionTen.Tests.assemble}
+  \lean{BMSZ.Analysis.Symplectic.integral_strong, BMSZ.Analysis.Symplectic.weighted_strong, BMSZ.Analysis.Symplectic.Two.Normalization.tested_growth, BMSZ.Analysis.Symplectic.Two.Normalization.tested}
+  \leanok
+  \uses{thm:general_member,thm:tests_rallis,lem:tests_inject,thm:tests_growth,def:moment_cycle}
+  Assume the two geometric upper comparisons and the weak cycle
+  identification for the second lift whenever the defining integrals
+  converge. Under $\mu>-\kappa-1$ and the hypotheses of
+  Theorem~\ref{thm:general_member}, there is one concrete realization
+  with all of the following properties. Its two cycles satisfy the
+  upper comparisons, its final action has the stated weak cycle and
+  it is presented by the corresponding twisted Rallis pairing.
+  For a twist of modulus one on $D$ the final action is moderate
+  with the common target weight.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the actual two-step average in both comparisons. The two
+  equivariant projections give the first inequalities in the cycle
+  chains. Transfer the reverse integral to the full Rallis space
+  and restrict the ambient character to each subgroup. Apply
+  Lemma~\ref{lem:tests_inject} for the compact averages and
+  Theorem~\ref{thm:tests_growth} for growth. Choose the simultaneous
+  realizations before taking their direct sum.
+\end{proof}
+
+\begin{theorem}[Theorem 10.2 from Lemma~7.9(a)--(c)]
+  \label{thm:moment_abc}
+  \lean{BMSZ.Analysis.SectionTen.Equalities, BMSZ.Analysis.SectionTen.Tests.conclude, BMSZ.Analysis.SectionTen.WeakAC.lemma_10_6_abc, BMSZ.Analysis.SectionTen.Tests.total_abc, BMSZ.Analysis.SectionTen.Tests.theorem_10_2_abc}
+  \leanok
+  \uses{thm:moment_test,thm:tests_abc,thm:general_cycle,cor:open_compact_presents}
+  Assume the simultaneous tests, the ambient isomorphism in
+  Lemma~7.9(a)--(c), separation by compact kernels, the principal series
+  presentations and weak cycle $I(v)$ on each induced representation.
+  Under the orbit and source hypotheses of Theorem 10.2, the integral,
+  full smooth and algebraic cycles all agree with the predicted cycle
+  at both steps for every tested form and twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:tests_inject} on the whole sum. The ambient
+  isomorphism descends to the integral quotients as in
+  Theorem~\ref{thm:tests_abc}. The weak cycle of the direct sum gives
+  the total, with the multiplicity from the number of principal
+  terms. Apply the positive cycle comparison in
+  Theorem~\ref{thm:general_cycle} to these same summands.
+\end{proof}
+
+\begin{theorem}[Theorem 10.2 from Lemma~7.9(d)]
+  \label{thm:moment_d}
+  \lean{BMSZ.Analysis.SectionTen.Tests.third, BMSZ.Analysis.SectionTen.Tests.total_d, BMSZ.Analysis.SectionTen.Tests.theorem_10_2_d}
+  \leanok
+  \uses{thm:moment_test,thm:moment_boundary,thm:tests_closed,thm:moment_abc}
+  In type $C^*$ replace the ambient isomorphism by the ambient
+  sequence in Lemma~7.9(d), with the actual smaller tensor splittings.
+  Use the target compact admissibility and Schwartz generation
+  hypotheses for closed images. With the smaller graded presentations
+  and support condition of Theorem~\ref{thm:moment_boundary} the same
+  two cycle equalities hold.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The moderate growth part of the closed image argument comes from
+  Theorem~\ref{thm:moment_test}. Descend the injection and quotient
+  as in Theorem~\ref{thm:tests_d}. Theorem~\ref{thm:moment_boundary}
+  gives the total with $d_s=1$, so the final comparison is unchanged.
+\end{proof}
+
+\section{Ideal layers, determinant twists and Proposition 9.5}
+
+\begin{lemma}
+  \label{lem:good_generated}
+\lean{BMSZ.Analysis.SectionTen.Moment.Layers.term_zero, BMSZ.Analysis.SectionTen.Moment.Layers.term_act, BMSZ.Analysis.SectionTen.Moment.Layers.expand, BMSZ.Analysis.SectionTen.Moment.Layers.Generated.finite, BMSZ.Analysis.SectionTen.Moment.Layers.Generated.good}
+\leanok
+\uses{def:moment_layers, thm:moment_good}
+For an increasing filtration $F$ starting at $F_0=0$, take the homogeneous
+classes in $F_{n+1}/F_n$.  Suppose the spaces are finite dimensional and
+for $n\ge N$ the space $F_{n+1}$ is generated by $F_n$ and the images of
+$F_n$ under the Lie operators giving the coordinate symbols.  Then the
+associated graded module is finitely generated over the polynomial ring.
+This supplies the finite generation clause of a good filtration from the
+eventual step condition in (8.1), allowing degree-preserving directions.
+\end{lemma}
+\begin{proof}
+  \leanok
+Place a vector in a single degree of the finite sequence model.
+A vector in the preceding space gives zero in that degree, and the class
+of an operator image is the corresponding variable times the original
+class.  These identities show inductively that the first $N$ degrees
+generate every homogeneous class.  Each graded element is a finite sum
+of such classes.  Take a finite complex spanning set for the sum of the
+initial images.  Its polynomial span therefore equals the full module.
+The quotient order here follows the increasing filtration, correcting the
+reversed order in the display immediately after (8.1).
+\end{proof}
+
+\begin{lemma}
+  \label{lem:graded_twist}
+\lean{BMSZ.Analysis.SectionTen.Moment.Layers.Good.character, BMSZ.Analysis.SectionTen.Moment.Layers.Good.determinant}
+\leanok
+\uses{thm:moment_good, lem:compact_vacuum_inactive}
+A twist by a character $\chi$ with $\chi^2=1$ preserves the underlying
+good filtration and polynomial module when each line $a$ used in the
+differential satisfies $a(2u)=a(u)^2$.  This applies to the determinant
+of the defining matrix after projection from a covering group.
+\end{lemma}
+\begin{proof}
+  \leanok
+The character is one on each line by writing $u$ as twice $u/2$.
+Thus every tested derivative stays unchanged.  The translated vectors
+at compact elements differ by nonzero scalars, so their spans agree
+and stability and exhaustiveness are preserved.  For the concrete
+matrix determinant the preserved nondegenerate bilinear form gives the
+square identity.  The compact action on the graded module may still change.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:graded_fibre}
+\lean{BMSZ.Analysis.SectionTen.Moment.multiple_mem, BMSZ.Analysis.SectionTen.Moment.layer_killed, BMSZ.Analysis.SectionTen.Moment.layerFibre, BMSZ.Analysis.SectionTen.Moment.finite_fibre, BMSZ.Analysis.SectionTen.Moment.layer_rank_zero}
+\leanok
+\uses{lem:moment_rank, lem:good_generated}
+For a polynomial module $M$, put $M_i=I^iM$.  If $I\subseteq\mathfrak m_x$
+at a point $x$, then $I$ kills $M_i/M_{i+1}$ and its point fibre is
+canonically isomorphic to $M_i/\mathfrak m_xM_i$.  Fibres of finitely
+generated modules are finite dimensional over $\mathbb C$.  Each layer
+has zero rank at a point outside the support of $M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Use $M_{i+1}=IM_i$ and quotient twice, first by $IM_i$ and then by
+the image of $\mathfrak m_xM_i$.  Polynomial scalars on a fibre act
+by evaluation, so a finite generating set gives a complex spanning set.
+Outside the support every $y\in M_i$ is killed by some $f$ with $f(x)\ne0$.
+Since $1-f/f(x)$ is in $\mathfrak m_x$ and acts as the identity on $y$,
+the entire fibre vanishes.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:graded_weak}
+\lean{BMSZ.Analysis.SectionTen.OrbitRanks.weak, BMSZ.Analysis.SectionTen.OrbitRanks.reads, BMSZ.Analysis.SectionTen.OrbitRanks.visible, BMSZ.Analysis.SectionTen.WeakAC.Graded.visible, BMSZ.Analysis.SectionTen.WeakAC.Graded.character, BMSZ.Analysis.SectionTen.WeakAC.Graded.determinant}
+\leanok
+\uses{def:moment_cycle, lem:graded_fibre, lem:graded_twist}
+Assume the identification of the weak associated cycle in Section 8.1
+for every good filtration.  More explicitly, take one point $x_j$ in
+each open orbit of the prescribed column shape, an ideal $I$ vanishing
+there, $I^nM=0$ for the graded module and finitely generated ideal layers.
+The coefficient of $j$ is
+\[
+ \sum_{i=0}^{n-1}\dim_{\mathbb C}
+       \big((M_i/M_{i+1})/\mathfrak m_{x_j}(M_i/M_{i+1})\big).
+\]
+Then visibility in Lemma 10.6 follows, and the weak cycle and its
+domain are unchanged by the determinant twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+If the support misses every representative, all displayed terms vanish.
+For the twisted representation the very same filtration and polynomial
+module compute the formula.  The identification with these ranks, including
+independence of the good filtration, is a representation-theoretic input.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:induced_weak}
+\lean{BMSZ.Analysis.SectionTen.WavefrontInduction.proposition_9_5, BMSZ.Analysis.SectionTen.WavefrontInduction.rank, BMSZ.Analysis.SectionTen.WavefrontInduction.induced, BMSZ.Analysis.SectionTen.WavefrontInduction.twist, BMSZ.Analysis.SectionTen.WavefrontInduction.family}
+\leanok
+\uses{cor:open_map, thm:double_formula, cor:twist_forget, thm:graded_weak}
+Take the two signatures of Section 10 and the actual real isotropic
+subspace $P$ defining the parabolic in the target.  Assume the
+Schmid--Vilonen identification on source and target and the Barbasch
+wavefront induction rule by open intersections and centralizer indices.
+For each induced summand with these data the weak associated cycle is
+\[
+ \operatorname{Ind}_{s^\vee,\kappa}\bigl(\operatorname{forget}(v)\bigr),
+\]
+where $v$ is the original source cycle.  This gives precisely the common
+induced value in both cases of Lemma 10.6.  The source may also be
+twisted by its determinant, under the rank identification above.
+\end{theorem}
+\begin{proof}
+  \leanok
+Write the source wavefront cycle in actual matrix conjugacy classes.
+The difference of the two grading signatures is
+$(\dim_{\mathbb C}P,\dim_{\mathbb C}P)$, forcing this dimension to be
+$\kappa$.  The good descent conditions give $\kappa>0$ and the second
+column bound (9.34).  The geometric formula for each supported matrix
+class now identifies the Barbasch sum with the real induction map,
+whose encoding is the signed diagram map of (9.38).  Apply the target
+identification.  The twist follows from the preceding theorem.  Also,
+at the level of virtual marked cycles, forgetting either sign twist of
+(9.23) leaves the same unmarked cycle.
+\end{proof}
+
+\section{The commutative lift and the bound in Section 8.5}
+
+Write $V$ for the smaller defining space and $W$ for the target,
+with source coordinate ring $R$ and target coordinate ring $S$.
+Both act on the joint coordinate ring $A$.  The two compact actions
+on $A$ include their factors of the character $\zeta$.
+
+\begin{lemma}
+  \label{lem:theta_layers}
+\lean{BMSZ.Analysis.SectionTen.Moment.diagonal, BMSZ.Analysis.SectionTen.Moment.Theta, BMSZ.Analysis.SectionTen.Moment.ThetaQuotient.of_map, BMSZ.Analysis.SectionTen.Moment.Image.start, BMSZ.Analysis.SectionTen.Moment.Image.step, BMSZ.Analysis.SectionTen.Moment.Image.finish, BMSZ.Analysis.SectionTen.Moment.Image.push_onto, BMSZ.Analysis.SectionTen.Moment.ThetaQuotient.project_onto}
+\leanok
+\uses{lem:graded_fibre}
+Put $\mathcal T(M)=(A\otimes_R M)_{K'}$, using the source compact action.
+Let $I$ be an invariant source ideal and $I^mM=0$.  For every $S$-linear
+surjection $\mathcal T(M)\to N$, the images $N_i$ of
+$A\otimes_R I^iM$ give a decreasing filtration of $N$ from $N_0=N$ to
+$N_m=0$.  There are canonical $S$-linear surjections
+\[
+ \mathcal T(I^iM/I^{i+1}M)\longrightarrow N_i/N_{i+1}.
+\]
+\end{lemma}
+\begin{proof}
+  \leanok
+Use the tensor product over $R$ and then quotient by the $S$-span of
+$k'a\otimes k'y-a\otimes y$.  On the $i$th source power first map to
+$N_i$, and then reduce modulo $N_{i+1}$.  This composite kills all
+$a\otimes y$ with $y\in I^{i+1}M$.  The tensor quotient equivalence
+factors the map through the tensor product with the layer.  Scalar
+multiplication from $S$ is checked on pure tensors, so this argument
+does not require $N$ to carry an $R$-action.  The resulting map kills
+the diagonal differences by the original coinvariant relation.
+Each of these factorizations preserves surjectivity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:theta_action}
+\lean{BMSZ.Analysis.SectionTen.Moment.Preserves.powers, BMSZ.Analysis.SectionTen.Moment.TargetMove.action_tmul, BMSZ.Analysis.SectionTen.Moment.TargetMove.project_equivariant, BMSZ.Analysis.SectionTen.Moment.Layers.Good.compact_mul, BMSZ.Analysis.SectionTen.Moment.Layers.Good.semilinear, BMSZ.Analysis.SectionTen.Moment.Layers.Good.preserves}
+\leanok
+\uses{lem:theta_layers, thm:moment_good}
+The surjections of Lemma~\ref{lem:theta_layers} are equivariant for the
+target compact group $K$ if the original surjection is equivariant.
+The action of $K$ on $A$ is $R$-linear, semilinear over $S$ and commutes
+with $K'$.  On a good filtration the compact action descends to the
+graded space.  Covariance of the Lie operators under compact conjugation
+gives the required semilinearity for the symbols.
+\end{lemma}
+\begin{proof}
+  \leanok
+The source action preserves each ideal power by induction on products.
+The target action on the left tensor factor preserves the span of
+diagonal differences by commutation and semilinearity.  Check the induced
+intertwining identity on a tensor with the class of a vector in the
+source power.  Both sides give the class of the tensor with its left
+factor translated.  On the graded module act term by term on a finite
+sequence.  The lower sequences are stable.  The covariance identity
+for an operator gives the identity for its degree shift and induction on
+polynomials extends it to the full scalar action.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:theta_rank_regular}
+\lean{BMSZ.Analysis.SectionTen.Moment.transfer_rank, BMSZ.Analysis.SectionTen.Moment.Below.transfer, BMSZ.Analysis.SectionTen.Moment.rankIdeal, BMSZ.Analysis.SectionTen.Moment.below_of_zero, BMSZ.Analysis.SectionTen.Moment.moment_vanish, BMSZ.Analysis.SectionTen.Moment.rankIdeal_stable}
+\leanok
+\uses{def:good_orbit, lem:jordan_ranks, lem:rank_open}
+For a column list $c$ of size $\dim W$ regular for descent to $V$
+as in Definition 8.6, let $c'$ denote its descent.
+Suppose $a\colon V\to W$ and $b\colon W\to V$ are linear.
+If $ba$ satisfies every rank bound of $c'$, then $ab$ satisfies every
+rank bound of $c$.  The same implication holds for vanishing of the
+rank ideals on prescribed Lie slices when $ab$ lies in the target slice.
+These ideals are stable under conjugations preserving the slices.
+\end{lemma}
+\begin{proof}
+  \leanok
+The identity $(ab)^{j+1}=a(ba)^j b$ proves
+$\operatorname{rank}((ab)^{j+1})\le\operatorname{rank}((ba)^j)$.
+For $j\ge1$ the allowable bounds coincide, since the extra boxes in
+the descent can only be in the first column.  In naive descent
+$\dim V=\sum_{i>1}c_i$ supplies the first-power estimate.
+In the remaining regular case $c_1=c_2$.  Put $r_j=\operatorname{rank}((ab)^j)$.
+The decreasing Jordan columns imply $2r_1\le r_0+r_2$.  The second-power
+bound then gives $r_1\le\dim W-c_1$ as required.  Each failed power bound
+would be detected by a polynomial minor nonzero at that matrix and zero
+on the entire source rank locus.  Write the minor in the coordinate
+polynomial algebra to exclude this possibility.  Conjugation preserves
+the power ranks and evaluating a renamed polynomial evaluates the original
+at the conjugate.  This proves the inclusion needed from Lemma 8.7 in
+the rank model.  Only this direction is used.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:theta_transport}
+\lean{BMSZ.Analysis.SectionTen.Moment.quadratic_eval, BMSZ.Analysis.SectionTen.Moment.pullback_eval, BMSZ.Analysis.SectionTen.Moment.regular_radical, BMSZ.Analysis.SectionTen.Moment.Transport.of_radical, BMSZ.Analysis.SectionTen.Moment.regular_transport, BMSZ.Analysis.SectionTen.Moment.Image.power_le_part, BMSZ.Analysis.SectionTen.Moment.Image.bounded}
+\leanok
+\uses{lem:theta_rank_regular, lem:theta_layers}
+Let $a(z),b(z)$ vary linearly on a finite-dimensional complex joint space.
+Use the pullbacks by $b(z)a(z)$ and $a(z)b(z)$ on its polynomial algebra $A$.
+For the rank ideals $I,J$ on source and target as above, there is a
+single $\ell$ such that $J^\ell A\subseteq IA$.  In particular
+$J^{\ell i}N\subseteq N_i$ for every quotient in
+Lemma~\ref{lem:theta_layers}, hence $J^{\ell m}N=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+In a basis, the pullback of a linear coordinate $u$ on the source is
+$\sum_{i,j}z_i z_j u(b_i a_j)$, and exchanging the factors gives the
+target pullback.  Evaluation on all polynomials follows by induction.
+The preceding lemma shows that the pullback of each target equation
+vanishes on the common zero set of the pulled back source equations.
+Hilbert's Nullstellensatz gives $JA\subseteq\sqrt{IA}$.  The polynomial
+ring of the joint space has finitely many variables, so $JA$ is finitely
+generated even if the presentation of $S$ uses redundant variables.
+Take a common power.  Balancing a tensor over $R$ moves one factor of
+$I$ from $A$ to $I^iM$, proving $J^\ell N_i\subseteq N_{i+1}$.
+Iterate, including the case $m=0$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:theta_upper}
+\lean{BMSZ.Analysis.SectionTen.Moment.Associated.of_surjection, BMSZ.Analysis.SectionTen.Moment.Associated.filtration, BMSZ.Analysis.SectionTen.Moment.Associated.powers, BMSZ.Analysis.SectionTen.Moment.ThetaQuotient.upper, BMSZ.Analysis.SectionTen.Moment.proposition_8_16}
+\leanok
+\uses{lem:theta_layers, lem:theta_action, lem:theta_transport}
+Assume positive additive cycle assignments on the relevant equivariant
+modules, closed under subquotients.  Suppose the identity
+$\operatorname{AC}(\mathcal T(F))=\vartheta(\operatorname{AC}(F))$
+of Proposition 8.12 holds on modules killed by $I$, with $\vartheta$
+additive.  Then for every bounded $M$ and every equivariant quotient
+$N$ of $\mathcal T(M)$ in the domain,
+\[
+ \operatorname{AC}(N)\le \vartheta(\operatorname{AC}(M)).
+\]
+This includes Proposition 8.16 by the identity quotient.
+\end{proposition}
+\begin{proof}
+  \leanok
+For any surjection subtract the effective class of its stable kernel.
+Apply this to the equivariant maps in Lemma~\ref{lem:theta_layers}.
+Every source layer is killed by $I$, so Proposition 8.12 applies to
+that layer.  Sum over the finite range.  Additivity telescopes on
+the image filtration on the left and on the actual ideal powers on
+the right.  No exactness at the left end of the lifted sequence is used.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:regular_theta}
+\lean{BMSZ.Analysis.SectionTen.Moment.theorem_8_17, BMSZ.Analysis.SectionTen.Moment.theorem_8_17_regular}
+\leanok
+\uses{prop:theta_upper, lem:theta_transport, lem:theta_action}
+Use a good source filtration, its actual compact action, the algebraic
+target filtration with its compact action, and the equivariant graded
+surjection (8.3).  Under regular descent, the target graded module is
+bounded and satisfies the inequality in Theorem 8.17.
+\end{theorem}
+\begin{proof}
+  \leanok
+The rank ideal is preserved under the compact action on the source
+by covariance of the Lie operators.  Compose the tensor quotient with
+(8.3).  Lemma~\ref{lem:theta_transport} gives boundedness before applying
+Proposition~\ref{prop:theta_upper} to this composite.  The input on the
+target category only needs to admit the graded module once boundedness
+has been proved.  The regular version uses no globalization of the
+algebraic theta lift.  The external identifications are the standard rank
+description of the chosen orbit closures on the Lie slices, the
+graded interpretation of boundedness and cycles, the reduced-module
+calculation of Proposition 8.12, and the existence of the filtrations
+and surjection in Lemma 8.4.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:theta_geometry}
+\lean{BMSZ.Analysis.SectionTen.Moment.Layers.Maps.equivariant, BMSZ.Analysis.SectionTen.Moment.Layers.Good.equivariant_image, BMSZ.Analysis.SectionTen.Moment.Associated.quotient_marked, BMSZ.Analysis.Symplectic.Geometry.of_regular}
+\leanok
+\uses{thm:regular_theta, thm:moment_good, thm:general_cycle}
+Suppose the algebraic to smooth full lift has an equivariant graded
+surjection onto a good filtration of the full quotient.  Use the analytic
+projection from the full quotient to the integral quotient, with compact
+averages lifting finite vectors.  Under the identifications of graded
+cycles with the three recorded marked cycles by a positive additive
+map, all four conditions of the one-step geometric comparison hold.
+\end{theorem}
+\begin{proof}
+  \leanok
+Apply Theorem~\ref{thm:regular_theta} to the algebraic lift.  The graded
+surjection to the full lift gives the next inequality by positivity of
+the kernel.  For the actual analytic projection use the image filtration.
+The resulting graded map is compact equivariant, as follows degree by
+degree on representatives.  It is surjective and the image filtration
+is good by compact finite-vector lifting.  Thus the integral cycle is
+effective and its difference from the full cycle is the negative of an
+effective kernel class.  The identities use the given graded-cycle
+interpretation, including independence of the image filtration.
+\end{proof}
+
+\section{The reduced fibre computation in Proposition 8.12}
+
+Use the notation of Theorem~\ref{thm:regular_theta}.  Write $G$ for
+the source compact complexification and $\phi$ for a joint point
+over the target point $x$ and the source point $y$.  Write $L$ for the
+stabilizer of $\phi$ in $G$.  The character on the vacuum line is
+included in the action on the joint polynomial factor.
+
+\begin{lemma}
+  \label{lem:orbit_reductive}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Reductive.finite_diff, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Reductive.separate, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Reductive.decompose, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Reductive.equivalence}
+\leanok
+\uses{lem:theta_action}
+Suppose every vector of a complex representation $U$ lies in a
+finite-dimensional invariant subspace, and each such subspace is
+completely reducible.  The natural map $U^G\to U_G$ is a linear
+isomorphism, also for infinite-dimensional $U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Write $D(T)$ for the span of the differences $gv-v$ for $v\in T$.
+Each element of $D(U)$ belongs to some $D(T)$ with $T$ finite
+dimensional and invariant, by induction on the span and finite sums
+of invariant subspaces.  A stable complement of $T^G$ in $T$ contains
+$D(T)$, proving injectivity.  Conversely $D(T)$ is invariant and
+any invariant complement to $D(T)$ in $T$ consists of fixed vectors,
+since a difference lies in both summands.  This proves surjectivity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:orbit_eval}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Sections.evaluateEquiv, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Sections.coinv, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Sections.coinv_natural}
+\leanok
+\uses{lem:orbit_reductive}
+Under the algebraic-section realization on the homogeneous space
+in Lemma 8.14, evaluation is an isomorphism $U^G\simeq F^L$ with $F$
+the basepoint fibre.  Under the preceding reductivity conditions on
+both actions this gives $U_G\simeq F_L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+The section realization identifies $u$ with the regular covariant
+function $g\mapsto\operatorname{ev}(gu)$.  For a fixed vector the
+function is constant, so evaluation is injective.  Conversely the constant
+function of an $L$-fixed vector is regular and covariant.  The section
+representing it is fixed by uniqueness and right translation.
+Use the natural maps of Lemma~\ref{lem:orbit_reductive} on both sides.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:orbit_tensor}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.project_kernel, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.baseChange, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Above.evaluate_mk, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.at_joint, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Transitive.fibreEquiv}
+\leanok
+\uses{lem:orbit_eval, lem:graded_fibre, lem:theta_layers}
+Let $U=(A\otimes_R M)/\mathfrak m_x(A\otimes_R M)$ with the diagonal
+source action.  Taking its coinvariants gives the point fibre of
+$\mathcal T(M)$.  Evaluation at $\phi$ is the actual linear map
+\[
+ [z\otimes m]\longmapsto z(\phi)[m]\in F=M/\mathfrak m_y M.
+\]
+Thus when $U$ has the homogeneous-space realization for this evaluation,
+and the two actions are locally finite and semisimple, there is a
+canonical isomorphism $\mathcal T(M)_x\simeq F_L$.
+Here a point subscript denotes a residue fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+The projection to $\mathcal T(M)$ maps exactly the multiples of
+$\mathfrak m_x$ onto the corresponding multiples.  After reducing at
+$x$ the kernel is precisely the complex span of diagonal differences,
+because target polynomial scalars now act by evaluation.  For the
+evaluation formula, balancing over $R$ follows from the source moment
+identity and the point-scalar rule.  The target moment identity kills
+all $\mathfrak m_x$ multiples.  Apply Lemma~\ref{lem:orbit_eval}
+to this actual map, then compose with the inverse of the base change
+isomorphism.  The evaluation identities themselves follow by substitution
+in the two quadratic pullbacks.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:orbit_partner}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Fixes.project_target, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Fixes.joint_commute, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Partner.evaluates, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Partner.intertwines, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Partner.independent}
+\leanok
+\uses{lem:orbit_tensor}
+The fibre isomorphism intertwines the target stabilizer action.  For
+a target stabilizer element $k$, choose a source partner $g$ such that
+$(k,g)$ fixes $\phi$.  On $F_L$ the resulting action of $k$ is induced
+by $[m]\mapsto\zeta(k,g)[gm]$, independently of the choice of $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+The target action preserves the maximal-ideal multiples in the tensor
+and in the lift and commutes with the source action.  Normalization of
+$L$ preserves its differences.  On a pure tensor the evaluation of
+the translated polynomial is $\zeta(k,g)z(\phi)$.  This gives precisely
+the stated source action upon evaluation.  Each target fibre class has
+a source-fixed representative in $U$, on which $g$ can be inserted
+without changing the class.  Intertwining follows, and surjectivity of
+the fibre isomorphism gives independence.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:orbit_open}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.empty_joint, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.empty_fibre, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.RadicalOff.clear, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.local_power, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.higher_fibre}
+\leanok
+\uses{lem:theta_transport, lem:graded_fibre}
+Suppose $IM=0$.  A missing joint fibre gives zero target fibre.
+For each target open point $x$ assume the source ideal extended to
+$A$ is radical on a principal neighbourhood $D(d)$ with $d(x)\ne0$,
+as in Proposition 8.10.  Then the positive ideal layers of the
+commutative lift have zero fibre at $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+If no joint point over $x$ satisfies the source rank bounds, then
+$IA+\mathfrak m_xA$ has empty zero set.  Indeed linear coordinates
+separate the target matrices and the source vanishing equations force
+the rank bounds.  The Nullstellensatz gives the unit ideal.  In a
+pure tensor move $I$ onto $M$ and reduce $\mathfrak m_x$ to zero.
+For the higher layers take $f\in J$.  Its pullback lies in
+$\sqrt{IA}$, hence in the localized ideal by reducedness.  Clearing
+denominators gives $d^n f\in IA$ after pullback.  Thus each element of
+$J\mathcal T(M)$ is killed by some power of $d$, also for finite sums
+by adding exponents.  All positive powers are contained in this module.
+At $x$ that power of $d$ is invertible, giving the asserted vanishing
+by Lemma~\ref{lem:graded_fibre}.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:orbit_reduced}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Term.compute, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.proposition_8_12, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.regular_reduced}
+\leanok
+\uses{lem:orbit_partner, lem:orbit_open, thm:regular_theta}
+The orbitwise geometric data above supply the reduced calculation of
+Proposition 8.12 and hence the reduced-module input for Theorem 8.17.
+\end{proposition}
+\begin{proof}
+  \leanok
+First use transport to prove boundedness.  In the definition by ideal
+layers only the initial fibre contributes, by Lemma~\ref{lem:orbit_open}.
+For every open orbit compare the associated stabilizer class with the
+geometric one, using the zero fibre in the missing case and the
+intertwining isomorphism in the other case.  Then sum.  The two class
+assignments still require their independent definitions by the orbit
+fibres.  The geometric inputs include the open reducedness, the
+transitive-section realization at nonempty fibres, the stabilizer
+partners, and local finite-dimensional complete reducibility.
+The proof supplies the comparison of those definitions.
+\end{proof}
+
+\section{Exactness at the regular moment locus}
+
+Write $V$ for the target space and $W$ for the source space, of opposite
+bilinear signs.  For $f,b:V\to W$ put $X=f^*f$, $Y=ff^*$ and
+$D_f b=bf^*+fb^*$.  This is the differential for the source moment
+map.  The infinitesimal action is $(p,q)\mapsto qf-fp$.
+
+\begin{lemma}
+  \label{lem:moment_extension}
+\lean{BMSZ.ClassicalSpace.MomentTangent.extend,BMSZ.ClassicalSpace.MomentTangent.tangent_of_partner,BMSZ.ClassicalSpace.MomentTangent.correction,BMSZ.ClassicalSpace.MomentTangent.tangent_extra}
+\leanok
+\uses{lem:moment_maps}
+Suppose $D_fb=0$. If $q\in\mathfrak g_W$ centralizes $Y$ and
+$b^*+f^*q$ vanishes on $\ker f^*$, then $b=qf-fp$ for some
+$p\in\mathfrak g_V$.  Such a $q$ always exists when
+$\ker f=\ker X\subseteq\operatorname{im} X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Set $m=f^*$, $l=b^*+f^*q$.  The differential equation and the hypotheses
+on $q$ give $B_V(ly,mz)+B_V(my,lz)=0$. Take an inner inverse $s$ of
+$m$ and set $P=ms$, $T=ls$.  The operator $T-T^*-P^*T$ is skew and
+takes $m$ to $l$, since $P^*T+T^*P=0$. Taking adjoints gives the claim.
+This extension works even when the restricted form is degenerate.
+
+Under the extra kernel hypothesis the image of $f$ is nondegenerate.
+Let $L$ project to $\ker f^*$ along $\operatorname{im}f$ and take an
+inner inverse $u$ of $X$. Then $b^*\ker f^*\subseteq\ker f
+\subseteq\operatorname{im}X$. Put $r=-fub^*L$. One has $rY=Yr=0$,
+$r^*\ker f^*=0$ and $f^*r=-b^*$ on $\ker f^*$. Hence $q=r-r^*$ works.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:moment_full_exact}
+\lean{BMSZ.ClassicalSpace.MomentTangent.source_columns,BMSZ.ClassicalSpace.MomentTangent.rank_kernel,BMSZ.ClassicalSpace.MomentTangent.kernel_le,BMSZ.ClassicalSpace.MomentTangent.naive_injective,BMSZ.ClassicalSpace.MomentTangent.derivative_onto,BMSZ.ClassicalSpace.MomentTangent.lemma_8_19,BMSZ.ClassicalSpace.MomentTangent.lemma_8_20,BMSZ.ClassicalSpace.MomentTangent.full_exact}
+\leanok
+\uses{lem:moment_extension,lem:theta_rank_regular,lem:jordan_ranks}
+Suppose $X$ has columns $\lambda$, the descent to dimension $\dim W$
+is regular, and $Y$ satisfies the power rank bounds of the descended
+partition. Then $Y$ has exactly the descended columns and
+\[
+ \ker D_f=\{qf-fp:p\in\mathfrak g_V,\ q\in\mathfrak g_W,\ [q,Y]=0\}.
+\]
+In the naive case $D_f$ maps onto $\mathfrak g_W$.
+These are the linear assertions of Lemmas 8.19 and 8.20.
+\end{lemma}
+\begin{proof}
+  \leanok
+Transfer rank from $Y^j$ to $X^{j+1}=f^*Y^jf$ to force equality
+for $j\geq1$. At $j=0$ the descended dimension gives equality.
+In the naive case $\operatorname{rank}X=\dim W$ forces $f^*$ injective,
+so $q=0$ suffices in the extension lemma. A left inverse $s$ of $f^*$
+lifts a skew element $e$ to $\tfrac12 es$.
+In the remaining case $\lambda_1=\lambda_2$.
+Sylvester's inequality gives $2\operatorname{rank}f\leq
+\dim V+\operatorname{rank}Y=2\operatorname{rank}X$, so
+$\ker f=\ker X$. Equality of the first columns gives
+$\ker X\subseteq\operatorname{im} X$. The extension lemma applies.
+Conversely $D_f(qf-fp)=[q,Y]$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:moment_polar_exact}
+\lean{BMSZ.ClassicalSpace.MomentTangent.quadratic,BMSZ.ClassicalSpace.MomentTangent.derivative_mem,BMSZ.ClassicalSpace.MomentTangent.lemma_8_21,BMSZ.ClassicalSpace.MomentTangent.variation_mem,BMSZ.ClassicalSpace.MomentTangent.orbit_derivative,BMSZ.ClassicalSpace.MomentTangent.orbit_exact,BMSZ.ClassicalSpace.MomentTangent.open_ranks}
+\leanok
+\uses{lem:moment_full_exact,lem:theta_rank_regular}
+For polarized $f,b$ the preceding exactness still holds with $\mathfrak k$
+in both factors, as in Lemma 8.21. Moreover
+\[
+ D_fb\in[\mathfrak k_W,Y]\quad\Longleftrightarrow\quad
+ b\in\mathfrak k_W f+f\mathfrak k_V .
+\]
+For every $X$ with the required columns there is a polynomial $d$ with
+$d(X)=1$ whose nonvanishing forces all ranks to be exact among points
+satisfying the rank bounds.
+\end{lemma}
+\begin{proof}
+  \leanok
+Expand $M_W(f+tb)=Y+tD_fb+t^2M_W(b)$. The linear term belongs to
+$\mathfrak p_W$. Average $p,q$ with their Cartan involutions.
+The polarized variation is unchanged, and centralization of $Y$ persists
+since the involution negates $Y$. Subtracting $qf$ handles a differential
+equal to $[q,Y]$. For the last assertion multiply normalized minor
+witnesses for all powers below the length of the partition. The remaining
+ranks are forced to vanish.
+\end{proof}
+
+\section{A reducedness criterion using lifts of tangent vectors}
+
+\begin{lemma}
+  \label{lem:jacobian_euler}
+\lean{BMSZ.Analysis.SectionTen.Moment.Jacobian.Stable.radical,BMSZ.Analysis.SectionTen.Moment.Jacobian.Euler.weight,BMSZ.Analysis.SectionTen.Moment.Jacobian.Euler.all_orders,BMSZ.Analysis.SectionTen.Moment.Jacobian.Euler.local}
+\leanok
+\uses{lem:orbit_open}
+Let $R$ be a Noetherian complex algebra and $I,\mathfrak m$ ideals with
+$\sqrt I\subseteq\mathfrak m$. Derivations preserving $I$ also preserve
+$\sqrt I$. Suppose a derivation $E$ satisfies
+\[
+ f-Ef\in I+\mathfrak m^2\quad(f\in\mathfrak m),\qquad
+ E(\sqrt I)\subseteq\mathfrak m\sqrt I.
+\]
+Then every $f\in\sqrt I$ has $(1-r)f\in I$ for some $r\in\mathfrak m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+For the first assertion let $D$ preserve $I$ and $f\in\sqrt I$.
+Induct on $n$ to show that $f^ng\in I$ implies $(Df)g\in\sqrt I$.
+Differentiate $f^{n+1}g$ and apply the induction hypothesis to
+$f^n((n+1)(Df)g+fDg)$. Remove the multiple of $f$, divide by $n+1$
+and multiply by $g$ to obtain $((Df)g)^2\in\sqrt I$.
+Take $g=1$.
+
+Leibniz gives $nu-Eu\in I+\mathfrak m^{n+1}$ for $u\in\mathfrak m^n$
+and $n\geq1$. Starting from $\sqrt I\subseteq\mathfrak m$, assume
+$\sqrt I\subseteq I+\mathfrak m^n$. For $f\in\sqrt I$ write $f=i+u$
+with $i\in I$ and $u\in\mathfrak m^n$. Then $Eu\in\mathfrak m\sqrt I
+\subseteq I+\mathfrak m^{n+1}$. Divide by $n$ to improve the inclusion
+by one order. The Krull intersection theorem for $R/I$ now gives $r$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:jacobian_lifts}
+\lean{BMSZ.Analysis.SectionTen.Moment.Jacobian.Lifts,BMSZ.Analysis.SectionTen.Moment.Jacobian.ann_separate,BMSZ.Analysis.SectionTen.Moment.Jacobian.Lifts.frame,BMSZ.Analysis.SectionTen.Moment.Jacobian.Lifts.euler,BMSZ.Analysis.SectionTen.Moment.Jacobian.Lifts.local,BMSZ.Analysis.SectionTen.Moment.Jacobian.reduced}
+\leanok
+\uses{lem:jacobian_euler,lem:orbit_open}
+Let $I$ be any ideal of $\mathbb C[X_1,\ldots,X_n]$ and $d$ a polynomial.
+Assume that at every $x\in V(I)$ with $d(x)\ne0$ each tangent vector
+extends to a polynomial vector field preserving $I$.
+Then $I$ becomes radical upon inverting $d$.
+\end{proposition}
+\begin{proof}
+  \leanok
+At $x$ put $\mathfrak m=\ker\operatorname{ev}_x$. Tangent vectors are
+the values $v_i=L(X_i-x_i)$ for linear functionals $L$ killing
+$I+\mathfrak m^2$. The functional $p\mapsto L(p-p(x))$ obeys Leibniz at
+$x$. Project the ambient coordinate space onto the space of such $v$.
+Lift the images of its coordinate basis to vector fields $D_i$ as in the
+hypothesis. Since the projection fixes $v$, induction on polynomials gives
+$\sum_i v_i(D_ip)(x)=L(p-p(x))$.
+Thus $E=\sum_i(X_i-x_i)D_i$ has $L(Ep)=L(p)$ on $\mathfrak m$.
+Dual separation gives the first Euler congruence, and preservation of
+radicals gives the second. For $f\in\sqrt I$ the preceding lemma produces
+a member of $(I:f)$ taking value $1$ at $x$. Consequently $d$ vanishes
+on $V(I:f)$. The Nullstellensatz yields $d^nf\in I$ for some $n$,
+as required.
+\end{proof}
+
+\section{The two moment fibres in Propositions 8.10 and 8.12}
+
+We apply the preceding affine criterion directly, including the fixed-point
+fibres of Section 8.7. The proof uses the vanishing ideals of power rank
+loci and avoids a separate smoothness or generic-flatness assumption.
+
+\begin{lemma}
+  \label{lem:moment_rank_jet}
+\lean{BMSZ.Analysis.SectionTen.Moment.Infinitesimal.Jet.det,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.power_entry,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.rank_test,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.tangent}
+\leanok
+\uses{lem:theta_rank_regular,lem:jordan_ranks}
+Let $Y$ have columns $\mu$. Suppose a first-order evaluation at $Y$ in
+direction $B$ annihilates the vanishing ideal of the corresponding
+rank locus, possibly restricted to a slice. Write $D_n$ for the first
+variation of $Y^n$. Then $D_n(\ker Y^n)\subseteq\operatorname{im}Y^n$
+for every $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Define $D_0=0$ and $D_{n+1}=BY^n+YD_n$. By expanding in a basis,
+each coefficient $\ell(Y^nv)$ has a polynomial representative whose
+first variation is $\ell(D_nv)$. Choose $v\in\ker Y^n$ and a functional
+$\ell$ killing $\operatorname{im}Y^n$. Use $v$ and $\ell$ as the first
+column and row probes of an enlarged minor. For the other columns
+lift a basis of $\operatorname{im}Y^n$ to the domain. For the other
+rows extend its dual basis. The resulting matrix at $Y$ is
+$\operatorname{diag}(0,1,\ldots,1)$. The determinant vanishes on the
+rank locus. In the permutation expansion, every term except the
+identity has two zero factors at $Y$, and the identity term has
+variation $\ell(D_nv)$. Dual separation in the cokernel proves the
+claim, also when $\operatorname{rank}Y^n=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:moment_jet_commutator}
+\lean{BMSZ.Analysis.SectionTen.Moment.Infinitesimal.Tangent.lift,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.Lift.split,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.Tangent.commutator,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.skew_commutator,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.compact_commutator,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.source_tangent}
+\leanok
+\uses{lem:moment_rank_jet,lem:orbit_jordan,lem:moment_extension}
+Under the same assumptions $B=[q,Y]$ for some endomorphism $q$.
+When $Y,B\in\mathfrak p_W$ one may take $q\in\mathfrak k_W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Consider $(v,w)\mapsto(Yv,Bv+Yw)$. For a Jordan head $v$ of length
+$n+1$ choose $w$ linearly so that $D_{n+1}v+Y^{n+1}w=0$, possible
+by the preceding lemma. Generate strings from the resulting pairs.
+Their span is invariant, projects onto $W$ by the generation theorem
+for heads, and has dimension at most $\dim W$ by the sum of the string
+lengths. Hence it is the graph of $q$, with $qY=B+Yq$. Replace $q$
+by $(q-q^*)/2$ and then by its compact part. Each replacement preserves
+the commutator since $Y,B$ are skew for the bilinear form and negated
+by the Cartan involution.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:moment_rank_fields}
+\lean{BMSZ.Analysis.SectionTen.Moment.Infinitesimal.direction_arc,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.below_sandwich,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.rank_one,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.orbital,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.field_stable,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.pullback_commutes,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.stable_map}
+\leanok
+\uses{lem:theta_rank_regular,prop:jacobian_lifts}
+The polynomial derivation $Y\mapsto[q,Y]$ preserves the vanishing
+ideal of the full rank locus. A related linear field on the joint space
+preserves the ideal generated by its quadratic pullback.
+\end{lemma}
+\begin{proof}
+  \leanok
+By additivity in $q$ and expansion in a basis, it suffices to treat
+$q^2=cq$. Put $a=1+tq$ and $b=1+t(c-q)$. Then $ba=(1+tc)1$ and
+\[
+ (aYb)^{n+1}=(1+tc)^n aY^{n+1}b .
+\]
+Hence the entire polynomial arc lies in the rank locus, including
+singular parameter values. Its derivative at zero is $[q,Y]+cY$.
+Subtract the case $q=0$ with the same $c$. The differential identity
+for the pullback follows on linear generators by expanding the two
+matrix factors in coordinates. The product rule extends it to every
+polynomial, and ideal-span induction gives stability.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:actual_reduced}
+\lean{BMSZ.Analysis.SectionTen.Moment.Infinitesimal.point_motion,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.lift_at_point,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.polar_reduced,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.open_locus,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.proposition_8_10}
+\leanok
+\uses{lem:moment_polar_exact,lem:moment_jet_commutator,lem:moment_rank_fields,prop:jacobian_lifts}
+Let $b$ be any linear coordinate isomorphism onto the polarized space
+and let $a(z)=b(z)^*$. Put $X(z)=a(z)b(z)$ and $Y(z)=b(z)a(z)$.
+Suppose $\lambda$ descends regularly to $\mu$. For every target
+$T$ of columns $\lambda$ there exists a polynomial $d$ with
+$d(T)\ne0$ such that the pullback along $Y$ of the source rank
+ideal in $\mathfrak p_W$ is radical after inverting $d(X)$.
+This is the principal-open form of Proposition 8.10.
+\end{proposition}
+\begin{proof}
+  \leanok
+Choose the minor product at $T$. At a zero of the source equations
+with $d(X)\ne0$, rank transfer and the minor test force the exact
+columns of $X$, hence also of $Y$. First use the full source rank
+locus. A tangent vector to its pullback gives a first-order evaluation
+at $Y$, thus a commutator by Lemma~\ref{lem:moment_jet_commutator}.
+Lemma~\ref{lem:moment_polar_exact} expresses the joint variation as
+$qf-fp$. Using these same $p,q$ at every joint point gives a linear
+field on the polarization which preserves the pullback ideal.
+Apply Proposition~\ref{prop:jacobian_lifts}. Finally, the pullback
+ideal for the slice contains the full one and lies in its radical
+by the Nullstellensatz, since all $Y(z)$ lie in the slice.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:actual_fibre}
+\lean{BMSZ.Analysis.SectionTen.Moment.Infinitesimal.stratum_reduced,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.fixed_source,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.both_fixed,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.lemma_8_11_radical,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.joint_locus,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.joint_ideal,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.residue_field,BMSZ.Analysis.SectionTen.Moment.Infinitesimal.lemma_8_11}
+\leanok
+\uses{prop:actual_reduced,prop:jacobian_lifts}
+Fixing a source point satisfying the rank bounds still gives a reduced
+fibre on the above open set. Fixing $X=T$ gives a globally reduced
+fibre, with either the source rank equations or a fixed source point.
+In the former case let $A$ be the joint polynomial ring, $R,S$ the
+source and target polynomial rings, and $I$ the source rank ideal
+in its slice. Then the coordinate ring of
+$\{z:X(z)=T,\ Y(z)\text{ has columns }\mu\}$ is canonically
+\[
+ (S/\mathfrak m_T)\otimes_S (A\otimes_R R/I).
+\]
+Here $S/\mathfrak m_T\simeq\mathbb C$ via evaluation, as in Lemma 8.11.
+\end{lemma}
+\begin{proof}
+  \leanok
+The field $qf-fp$ induces the two commutator fields simultaneously.
+For a fixed-point constraint, tangency of the given vector says exactly
+that the corresponding field annihilates the point ideal modulo that
+ideal. It therefore preserves it, and stability passes to the sum of
+the two extended ideals. With fixed target the exact columns hold
+everywhere, so the criterion applies with $d=1$. The Nullstellensatz
+identifies the sum with the vanishing ideal of the stated set.
+Two quotient base changes send the class of $p$ to $1\otimes(p\otimes1)$.
+This includes an empty fibre, with zero coordinate ring.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:actual_representatives}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.above,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.no_point,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.reduced_at,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Contribution.term,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Representatives.toAtOrbits,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.reduced}
+\leanok
+\uses{lem:actual_fibre,prop:actual_reduced,prop:orbit_reduced}
+For the actual polarized coordinate spaces the data for
+Proposition~\ref{prop:orbit_reduced} may use representatives in the
+target slice with the prescribed columns. Each geometric term either
+has empty joint point set or is taken at a specified point of this set.
+\end{proposition}
+\begin{proof}
+  \leanok
+The moment maps evaluate by substitution at the chosen point. The empty
+case gives the unit ideal by Lemma~\ref{lem:actual_fibre}. The target
+ideal vanishes at every representative and the required localized
+reducedness follows from Proposition~\ref{prop:actual_reduced}. Insert
+these facts in the orbitwise computation. The hypotheses still include
+the orbit-section and reductivity data, stabilizer partners, coherence,
+and the two cycle assignments by their fibres.
+\end{proof}
+
+\section{Orbits and stabilizer partners in the polarized space}
+
+\begin{lemma}
+  \label{lem:polar_extension}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.grade_dim,BMSZ.ClassicalSpace.PolarOrbit.linear_extension,BMSZ.ClassicalSpace.PolarOrbit.root_fixes,BMSZ.ClassicalSpace.PolarOrbit.adjust,BMSZ.ClassicalSpace.PolarOrbit.transitive}
+\leanok
+\uses{lem:moment_extension,lem:moment_maps,lem:orbit_jordan}
+Let $f,g:V\to W$ be polarized with $f^*f=g^*g=X$ and
+$\ker f=\ker g=\ker X$. Then a grading-preserving isometry of $W$
+carries $f$ to $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Both image spaces are nondegenerate. On each image use $V/\ker X$ as
+coordinates, and on its orthogonal complement use the two eigenspaces
+of the grading. The dimensions of the latter agree for $f$ and $g$
+by the graded descent formula. Match their bases to obtain a graded
+linear automorphism $e$ with $ef=g$ and $g^*e=f^*$. The ratio $A$ of
+the pulled-back form to the original one commutes with the grading and
+is the identity on $\operatorname{im} f$. Choose a polynomial square
+root of $A$ fixing that image by including the additional factor
+$X-1$ in an annihilating polynomial with nonzero constant term and
+choosing the sign at $1$. The inverse of this self-adjoint square root
+followed by $e$ is the desired isometry.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:polar_transitivity}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.full_image,BMSZ.ClassicalSpace.PolarOrbit.regular_transitive,BMSZ.ClassicalSpace.PolarOrbit.partner,BMSZ.ClassicalSpace.PolarOrbit.Cover.exists_match,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.one_orbit,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.partner_exists}
+\leanok
+\uses{lem:polar_extension,lem:moment_full_exact,lem:actual_fibre}
+For regular descent the source complex compact group acts transitively
+on each nonempty fixed-target joint fibre. Every element of the target
+stabilizer of $X$ has a source partner fixing the joint point with it.
+The statements hold for groups mapping onto the corresponding matrix
+groups, including covers.
+\end{lemma}
+\begin{proof}
+  \leanok
+The rank calculation of Lemma~\ref{lem:moment_full_exact} forces the
+kernel equalities. For a target stabilizer element $k$, replace $f$ by
+$f k^{-1}$, which has the same two moment values. Transitivity provides
+$i$ with $i f k^{-1}=f$. Equivariance gives $iYi^{-1}=Y$ at $Y=ff^*$.
+Lift $i$ through the given surjection.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:polar_partner}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Cover.Matches.normalizes,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Compatible.joint,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Compatible.partner,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.fixes,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.covariant,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.contribution}
+\leanok
+\uses{lem:polar_transitivity,lem:orbit_partner,prop:actual_representatives}
+Assume the polynomial actions are inverse pullbacks with the two
+vacuum characters and $M$ is an equivariant module for the source
+polynomial algebra. Then the target stabilizer preserves its fibre
+relations. On $M/\mathfrak m_Y M$ the joint stabilizer in the source
+acts by the source vacuum twist. Evaluation intertwines this action
+with the tensor action. A partner for every target stabilizer element
+is obtained from the matrix groups.
+\end{proposition}
+\begin{proof}
+  \leanok
+An element fixing $Y$ preserves the source point ideal by conjugation,
+hence acts on the quotient. The same argument on the target gives
+the required semilinearity at $X$. If $if=fk$, conjugation by $i$
+preserves the subgroup fixing $f$. On the source fibre the operator is
+$[m]\mapsto\zeta_T(k)\zeta_S(i)[im]$. Its normalization property
+follows from the group law and conjugation invariance of the character.
+On joint polynomials the two substitutions cancel at $f$ and leave
+exactly the same scalar. Checking pure tensors proves covariance.
+Apply Lemma~\ref{lem:polar_transitivity} and then
+Lemma~\ref{lem:orbit_partner} for the induced term and its independence.
+\end{proof}
+
+\section{Algebraic sections on a regular descent fibre}
+
+Fix a nonempty joint fibre $Z$ over $X$ in
+Lemma~\ref{lem:actual_fibre}, with basepoint $f$ over $Y$ on the source.
+Write $G$ for the covering group on the source and $L$ for its subgroup
+fixing $f$. Put $A=\mathbb C[\mathcal X]$ for the polarized polynomial
+algebra and $R$ for the source polynomial algebra. Let $M$ be a finite
+$R$-module annihilated by the input rank ideal. Assume the two actions
+of Proposition~\ref{prop:polar_partner}, with the vacuum-twisted source
+action $D$ on $M$ algebraic in the underlying matrix. This means that
+each vector has an orbit map given by a finite sum of polynomial matrix
+coefficients times fixed vectors. Put
+\[
+ T=(A\otimes_R M)/\mathfrak m_X(A\otimes_R M),
+ \qquad F=M/\mathfrak m_Y M .
+\]
+The map $\epsilon:T\to F$ is evaluation at $f$.
+
+\begin{lemma}
+  \label{lem:polar_chart}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Reflect.center,BMSZ.ClassicalSpace.PolarOrbit.Reflect.Valid.solution,BMSZ.ClassicalSpace.PolarOrbit.Reflect.Valid.isometry,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.numerator_regular,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.local_section}
+\leanok
+\uses{lem:polar_transitivity,lem:moment_full_exact}
+Near each $f_0\in Z$ there is a section of the orbit map $G\to Z$
+whose projected matrix is regular.
+\end{lemma}
+\begin{proof}
+  \leanok
+Choose a matrix carrying $f$ to $f_0$ and an inner inverse $u$ of
+$X=f_0^*f_0$. For $h\in Z$ put
+$R_0=f_0+h$, $B=1+uh^*f_0$. At $h=f_0$, applying $X$ to a vector in
+the kernel of $1+uX$ gives twice its image under $X$, so $B$ is
+invertible there. Where $\det B\ne0$ define
+\[
+ S=R_0 B^{-1}uR_0^*-1 .
+\]
+Since $\ker f_0=\ker h=\ker X$, the image of $R_0^*$ lies in the
+image of $X$. Thus $Sy=R_0 v-y$ where $R_0^* f_0 v=R_0^*y$ by
+$XB=R_0^*f_0$. The value of $R_0v$ is independent of the solution
+since $B$ preserves $\ker X$ pointwise. This gives $Sf_0=h$ and
+commutation with the grading. Expand the bilinear form on two such
+expressions and use $f_0^* f_0=h^* h$ to see that $S$ is an isometry.
+Compose with the initial matrix and lift arbitrarily to the cover.
+Choosing any orbit lifts outside this open set, multiplication by
+$(\det B)^2$ gives one polynomial numerator valid everywhere on $Z$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:polar_relations}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.Local.glue,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.Presents.unique,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.Relation.glue,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.variable_kernel,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.transfer_local,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.local_kernel}
+\leanok
+\uses{lem:actual_fibre,lem:polar_chart,lem:orbit_tensor}
+Polynomial maps $Z\to M$ present elements of $T$ and equal maps give
+the same element. A polynomial map represents zero if it locally
+represents zero after clearing denominators. For any local section
+$k$ as above and $n\in\mathfrak m_Y M$, the map $h\mapsto D(k(h))n$
+locally represents zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+Expand a representative in a basis of $M$. Only finitely many
+coordinates occur. By the joint ideal formula each coefficient
+vanishing on $Z$ acts by zero on $T$. For a map on $Z$ the
+denominators making it equal to a polynomial representative of zero
+form an ideal, since $A$ acts on $T$. If local denominators exist,
+this ideal has no common zero on $Z$. It also contains the vanishing
+ideal of $Z$, so the Nullstellensatz gives the denominator $1$.
+For $n=p m$, $p(Y)=0$, transport $p$ by conjugation using the section.
+The transported polynomial vanishes at the source point over $h$.
+Its coefficients are locally regular since matrix inversion here is
+bilinear adjunction. Linear coordinates on the endomorphism space can
+be expanded in a finite basis before transporting them, since the
+input ideal annihilates all identities among the redundant coordinates.
+Tensor balancing now kills this expression. The calculation extends
+to sums and to locally regular families of vectors in
+$\mathfrak m_Y M$ by projecting their polynomial numerators linearly
+onto this subspace.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:polar_sections}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.evaluate_translated,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.separates,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.local_lift,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.lifts_top,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.realize,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.sections,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.transitive}
+\leanok
+\uses{lem:polar_relations,prop:polar_partner,lem:orbit_eval,lem:graded_fibre}
+Suppose $\rho$ acts on $T$ by the diagonal rule on pure tensors.
+The evaluations $w\mapsto\epsilon(\rho(g)w)$ separate $T$.
+Every $F$-valued function $U$ on $G$ whose scalar components are
+polynomial in the underlying matrix and which satisfies
+$U(lg)=D(l)U(g)$ for $l\in L$ occurs as these evaluations.
+Thus the section hypotheses used for Lemma 8.14 hold.
+\end{proposition}
+\begin{proof}
+  \leanok
+For a polynomial representative $P$ of $w$ the evaluation is
+$[D(g)P(g^{-1}f)]$. If it vanishes identically, then
+$D(k(h)^{-1})P(h)$ lies in $\mathfrak m_Y M$ and is locally regular
+on a chart as above. Apply $D(k(h))$ and the preceding lemma to
+obtain $w=0$.
+
+For existence take a vector space lift $j:F\to M$. The fibre $F$ is
+finite dimensional by finite generation, so
+$h\mapsto D(k(h))j(U(k(h)^{-1}))$ has a polynomial numerator after
+multiplication by a local denominator $e$. For $h=g^{-1}f$ the
+element $gk(h)$ lies in $L$, so covariance gives the evaluation
+$e(h)U(g)$ of this numerator. The set of all denominators allowing
+these evaluations for every $g$ is an ideal containing the vanishing
+ideal of $Z$. The local computation and the Nullstellensatz give
+$e=1$. No equivariant lift of the fibre quotient is needed.
+\end{proof}
+
+\subsubsection{Fock filtrations and the two algebraic lifts}
+
+Write \(V\) for the source and \(W\) for the target.  We use polynomial
+rings \(R_V,R_W\) on the two endomorphism spaces.  The coordinates are all
+linear functionals, with the evaluation relations imposed by the actions.
+In the classical realization evaluations on the two Cartan summands give
+the corresponding coordinate rings.  Let \(A=\mathbb C[z_i]\) on the
+finite-dimensional polarization.  For linear matrix families
+\(\alpha(z):V\to W\) and \(\beta(z):W\to V\), write \(Q_u,Q_v\) for
+the quadratics obtained by evaluating \(u\) on \(\beta\alpha\) and \(v\)
+on \(\alpha\beta\), respectively.  The vacuum character belongs to the
+action on the polynomial \emph{module}.  It is omitted in the multiplication
+law of the polynomial \emph{ring}.
+
+\begin{lemma}[Balancing the symbols]
+  \label{lem:fock_tensor}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Balanced, BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.balance, BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.linear, BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.add}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.add_tmul, BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.tensor, BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.tensor_tmul, BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.descend}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.descend_tmul, BMSZ.Analysis.SectionTen.Moment.Fock.Balanced.equivariant, BMSZ.Analysis.SectionTen.Moment.Fock.Pol, BMSZ.Analysis.SectionTen.Moment.Fock.Slot}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.part, BMSZ.Analysis.SectionTen.Moment.Fock.decompose, BMSZ.Analysis.SectionTen.Moment.Fock.degree_le, BMSZ.Analysis.SectionTen.Moment.Fock.slot_degree}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.finite_components, BMSZ.Analysis.SectionTen.Moment.Fock.combine, BMSZ.Analysis.SectionTen.Moment.Fock.combine_slot, BMSZ.Analysis.SectionTen.Moment.Fock.homogeneous_ext}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.term_ext, BMSZ.Analysis.SectionTen.Moment.Fock.quadratic_degree, BMSZ.Analysis.SectionTen.Moment.Fock.MomentAction, BMSZ.Analysis.SectionTen.Moment.Fock.of_pullback}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.MomentAction.scalar_smul, BMSZ.Analysis.SectionTen.Moment.Fock.MomentAction.shift}
+  \leanok
+  \uses{lem:theta_action,lem:theta_layers}
+  A complex bilinear pairing of \(A\) and \(\operatorname{Gr}F\) that
+  balances the source linear symbols and intertwines the target linear
+  symbols induces an \(R_W\)-linear map from
+  \(A\otimes_{R_V}\operatorname{Gr}F\). Source invariance gives a map on
+  coinvariants, equivariant if the pairing intertwines the target action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the two matrix products in a basis. The pullbacks are homogeneous
+  of degree two and preserve scalar constants. Polynomial induction extends
+  the two symbol identities to arbitrary polynomials. Apply the balanced
+  tensor universal property and then kill the span of the diagonal
+  differences. Linear identities can be tested on homogeneous components
+  and one-term graded classes by their finite expansions.
+\end{proof}
+
+\begin{lemma}[The quotient filtration]
+  \label{lem:fock_levels}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.level, BMSZ.Analysis.SectionTen.Moment.Fock.start, BMSZ.Analysis.SectionTen.Moment.Fock.mono, BMSZ.Analysis.SectionTen.Moment.Fock.slot_mem}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.mem, BMSZ.Analysis.SectionTen.Moment.Fock.finite, BMSZ.Analysis.SectionTen.Moment.Fock.exhaustive, BMSZ.Analysis.SectionTen.Moment.Fock.stable}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Raising, BMSZ.Analysis.SectionTen.Moment.Fock.raiseSlot, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.step, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.twice}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Raising.bracket, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.layers, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.sequence, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.shift}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Raising.lower, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.onSlot, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.pair, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.pure}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Raising.pair_term, BMSZ.Analysis.SectionTen.Moment.Fock.by_terms, BMSZ.Analysis.SectionTen.Moment.Fock.congr_term, BMSZ.Analysis.SectionTen.Moment.Fock.Source}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Raising.target, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.source, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.balanced, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.term_mem}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Raising.span, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.onto, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.finite_gr}
+  \leanok
+  \uses{lem:fock_tensor}
+  Let \(q(p,x)\) be the image of a polynomial and a filtered vector in
+  a quotient they span. Put
+  \[
+    T_n=\sum_{\lfloor d/2\rfloor+m\le n}q(A_d,F_m).
+  \]
+  These spaces are finite dimensional and exhaustive for finite
+  dimensional levels of the source. Suppose that for \(p\in A_d\),
+  \(x\in F_m\) and \(n=\lfloor d/2\rfloor+m\),
+  \[
+    D_v q(p,x)-q(Q_vp,x)\in T_n,\qquad
+    q(Q_up,x)-q(p,D_u x)\in T_n.
+  \]
+  Then \(T\) has commuting graded symbols. The pairing
+  \(p,[x]_m\mapsto[q(p,x)]_n\) is balanced and spans the target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each level is spanned by the images of finitely many finite dimensional
+  tensors. A target operator raises the level by at most one. In two
+  successive steps the top term is multiplication by the product of the
+  two quadratics in either order. Shift a source sequence by \(\lfloor
+  d/2\rfloor\), apply \(q(p,-)\), and descend modulo sequences one level
+  lower. Sum over the homogeneous components of \(p\). The two formulas
+  give the required symbol identities since raising \(d\) by two raises
+  its cost by one. In the quotient of level \(n\) all generators of
+  smaller cost vanish, and each remaining generator is a pairing value.
+\end{proof}
+
+\begin{lemma}[Compact actions on both sides]
+  \label{lem:fock_compact}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Degree, BMSZ.Analysis.SectionTen.Moment.Fock.adapted, BMSZ.Analysis.SectionTen.Moment.Fock.move, BMSZ.Analysis.SectionTen.Moment.Fock.move_term}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Raising.invariant, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.target_move, BMSZ.Analysis.SectionTen.Moment.Fock.Raising.equivariant, BMSZ.Analysis.SectionTen.Moment.Fock.compact_eq}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Compact, BMSZ.Analysis.SectionTen.Moment.Fock.Compact.invariant, BMSZ.Analysis.SectionTen.Moment.Fock.Compact.action, BMSZ.Analysis.SectionTen.Moment.Fock.Compact.projection}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Compact.onto, BMSZ.Analysis.SectionTen.Moment.Fock.Compact.equivariant, BMSZ.Analysis.SectionTen.Moment.Fock.Compact.formula, BMSZ.Analysis.SectionTen.Moment.Fock.Compact.stable}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Compact.finite}
+  \leanok
+  \uses{lem:fock_levels}
+  Suppose that the source and target actions on polynomials preserve
+  degree, that the source acts diagonally trivially after \(q\), and
+  that the target action descends through \(q\). Then the filtration is
+  stable under the target and the pairing induces an equivariant
+  surjection on coinvariants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A filtration-preserving operator acts on the sequence model term by
+  term. On each homogeneous input the corresponding formula for a
+  one-term source class is precisely the assumed relation for \(q\).
+  Apply Lemma~\ref{lem:fock_tensor} and the spanning result above.
+\end{proof}
+
+\begin{lemma}[Infinitesimal coinvariants in the polynomial model]
+  \label{lem:fock_weyl}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.alg, BMSZ.Analysis.SectionTen.Moment.Fock.mem_alg, BMSZ.Analysis.SectionTen.Moment.Fock.algebraic, BMSZ.Analysis.SectionTen.Moment.Fock.projection}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.projection_val, BMSZ.Analysis.SectionTen.Moment.Fock.Joint, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.relations, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.Lift}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Joint.value, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.value_apply, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.value_alg, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.lie}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Joint.invariant, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.spans, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.Central, BMSZ.Analysis.SectionTen.Moment.Fock.Joint.Central.induced}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Joint.Central.apply, BMSZ.Analysis.SectionTen.Moment.Fock.Tail, BMSZ.Analysis.SectionTen.Moment.Fock.Tail.apply, BMSZ.Analysis.SectionTen.Moment.Fock.Tail.op}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Tail.mixed_degree, BMSZ.Analysis.SectionTen.Moment.Fock.Tail.degree, BMSZ.Analysis.SectionTen.Moment.Fock.Tail.op_apply, BMSZ.Analysis.SectionTen.Moment.Fock.coeffOp}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.creation, BMSZ.Analysis.SectionTen.Moment.Fock.Representation, BMSZ.Analysis.SectionTen.Moment.Fock.Representation.source_symbol, BMSZ.Analysis.SectionTen.Moment.Fock.Representation.raising}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Representation.central, BMSZ.Analysis.SectionTen.Moment.Fock.Representation.compactData, BMSZ.Analysis.SectionTen.Moment.Fock.variablePull, BMSZ.Analysis.SectionTen.Moment.Fock.variable_degree}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.variable_eval, BMSZ.Analysis.SectionTen.Moment.Fock.pull_eval, BMSZ.Analysis.SectionTen.Moment.Fock.pull_formula, BMSZ.Analysis.SectionTen.Moment.Fock.degree_of_pull}
+  \leanok
+  \uses{lem:fock_compact}
+  Form the quotient of \(A\otimes_{\mathbb C}\bigcup_m F_m\) by the
+  span of the source infinitesimal sums and compact differences. Assume
+  the source operators on \(A\) are \(-Q_u+E_u\), the target operators
+  are \(Q_v+E_v\), and each remainder has the form
+  \[
+    c+\sum_{i,j}(a_{ij}z_i\partial_j+b_{ij}\partial_i\partial_j).
+  \]
+  Assume the joint source action restricts to the given operators on the
+  filtered vectors, and the target operators commute with the source
+  operators and compact action. Then the symbol relations of
+  Lemma~\ref{lem:fock_levels} hold. Vacuum-twisted linear pullbacks
+  preserve degree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A projection onto the union of the source levels extends the bilinear
+  quotient map to the ambient space. On every filtered input it acts
+  as the identity. A commuting operator preserves the relations and
+  descends. Differentiation and multiplication in the indicated order
+  never raise degree in the remainder. The source coinvariant sum moves
+  the negative creation term to the other side with positive sign.
+  For compact operators, substitute linear forms in each variable and
+  multiply by the vacuum scalar.
+\end{proof}
+
+\begin{theorem}[The graded map of Lemma 8.4]
+  \label{thm:fock_graded}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Representation.layers, BMSZ.Analysis.SectionTen.Moment.Fock.Representation.action, BMSZ.Analysis.SectionTen.Moment.Fock.Representation.graded, BMSZ.Analysis.SectionTen.Moment.Fock.Representation.lemma_8_4}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Representation.filtration, BMSZ.Analysis.SectionTen.Moment.theorem_8_17_fock}
+  \leanok
+  \uses{lem:fock_weyl,thm:regular_theta}
+  Given the source good filtration and the polynomial oscillator data
+  above, the constructed map
+  \[
+      (A\otimes_{R_V}\operatorname{Gr}F)_{K'}
+        \longrightarrow\operatorname{Gr}T
+  \]
+  is surjective, \(R_W\)-linear and equivariant for the specified target
+  operators. If the domain is finite over \(R_W\), so is the target.
+  In the regular descent bound this supplies the map, its surjectivity
+  and its equivariance.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the three preceding lemmas to the quotient map. Finite
+  generation passes through a surjection. Substitute this map in
+  Theorem~\ref{thm:regular_theta}, retaining its hypotheses on the
+  associated cycle functions, the source bound and the reduced case.
+\end{proof}
+The oscillator realization, in particular the two signed leading
+coefficients for the chosen trace coordinates, and the source good
+filtration are representation-theoretic inputs to this construction.
+At this stage the source coinvariants use the group acting on the
+filtered vectors. Passage to a complexified group requires extending
+the action and checking the same relations there.
+
+\begin{lemma}[A bounded-degree criterion for polynomial invariants]
+  \label{lem:fock_hilbert}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.positive, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.hilbert, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.homogeneous}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.component_fixed, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.piece, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.cutoff, BMSZ.Analysis.SectionTen.Moment.Fock.nullIdeal}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Null, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.radical, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.bounded_degrees, BMSZ.Analysis.SectionTen.Moment.Fock.Reynolds.finite}
+  \leanok
+  \uses{lem:fock_tensor}
+  Let a homogeneous Reynolds projection on \(A\) fix the target
+  quadratics. Suppose that for each common zero \(z\) of the quadratics
+  and each \(d>0\), there is a scalar \(c\) with \(c^d\ne1\) such that
+  every invariant has the same value at \(z\) and at \(cz\).
+  All invariants then lie in the \(R_W\)-span of a finite set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let \(I\) be the ideal generated by homogeneous positive-degree
+  invariants. Choose a finite homogeneous generating subset of these
+  invariants with degrees at most \(M\). Taking the homogeneous part of
+  any expression in the ideal and applying the projection gives invariant
+  complementary coefficients. Induction shows that an invariant of
+  homogeneous degree \(d>nM\) lies in \(I^n\). At a common zero each
+  positive-degree invariant vanishes by the scalar condition.
+  By the Nullstellensatz some power \(I^n\) lies in the ideal generated
+  by target quadratics. Apply the same projection argument using these
+  quadratics, reducing degree by two until it is at most \(nM\). The
+  bounded-degree polynomial space is finite dimensional.
+\end{proof}
+
+\begin{lemma}[Algebraic averaging]
+  \label{lem:fock_average}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.FiniteMap, BMSZ.Analysis.SectionTen.Moment.Fock.dual_ext, BMSZ.Analysis.SectionTen.Moment.Fock.FiniteMap.add, BMSZ.Analysis.SectionTen.Moment.Fock.FiniteMap.bilinear}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.FiniteMap.scalar, BMSZ.Analysis.SectionTen.Moment.Fock.FiniteMap.of_finite, BMSZ.Analysis.SectionTen.Moment.Fock.FiniteMap.exists_integral, BMSZ.Analysis.SectionTen.Moment.Fock.mean}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.mean_formula, BMSZ.Analysis.SectionTen.Moment.Fock.mean_fixed, BMSZ.Analysis.SectionTen.Moment.Fock.mean_mem, BMSZ.Analysis.SectionTen.Moment.Fock.mean_invariant}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.mean_map, BMSZ.Analysis.SectionTen.Moment.Fock.Motion, BMSZ.Analysis.SectionTen.Moment.Fock.Motion.factor, BMSZ.Analysis.SectionTen.Moment.Fock.Motion.fixed}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.reynolds, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.fixed, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.mean_smul}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.finite_span}
+  \leanok
+  \uses{lem:fock_hilbert}
+  Assume a compact group acts on \(A\) preserving grading and products,
+  and on a finite \(A\)-module \(N\) semilinearly. Suppose each orbit
+  map is a finite sum of fixed vectors with continuous scalar
+  coefficients. If the polynomial invariants satisfy the preceding
+  criterion, all averages in \(N\) lie in a finite \(R_W\)-submodule.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the finite scalar expansions against probability Haar.
+  Testing against the algebraic dual proves uniqueness, invariance and
+  functoriality of the mean. On the polynomial ring this gives the
+  Reynolds projection. By Noetherianity, finitely many invariant vectors
+  generate the \(A\)-span of the invariant vectors. Express an average
+  using these vectors and average again. The coefficients become
+  invariant polynomials, so the preceding lemma gives the assertion.
+\end{proof}
+
+\begin{theorem}[Finite generation in Lemma 8.3]
+  \label{thm:fock_generation}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.pureTensor, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.onPure, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.onAdd}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.onAdd_tmul, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.tensor, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.semi_tensor, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.modulo}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.Rotates, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.lemma_8_3}
+  \leanok
+  \uses{lem:fock_average}
+  Suppose \(M\) is finite over \(R_V\). Use a compact group mapping into
+  the group defining the coinvariants. Assume locally finite continuous
+  actions on \(M\), the ring \(A\), and its vacuum twist, with compatible
+  scalar actions on \(R_V\). If the target quadratics are invariant and
+  the compact action on the null fibre realizes the scalar changes above,
+  then the commutative lift is finite over \(R_W\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The tensor \(N=A\otimes_{R_V} M\) is finite over \(A\).
+  Compatibility descends the diagonal action to this tensor and the
+  vacuum twist preserves semilinearity. Its orbit maps have finite scalar
+  expansions by bilinearity. Every element has the same image in the
+  coinvariant quotient as its average. Thus the finite submodule in
+  Lemma~\ref{lem:fock_average} maps onto the quotient.
+\end{proof}
+
+\begin{lemma}[Compact rotations in all six families]
+  \label{lem:fock_rotation}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Projector, BMSZ.Analysis.SectionTen.Moment.Fock.Projector.exists_projector, BMSZ.Analysis.SectionTen.Moment.Fock.Projector.unique, BMSZ.Analysis.SectionTen.Moment.Fock.Projector.fixes}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Projector.kills, BMSZ.Analysis.SectionTen.Moment.Fock.Projector.grade, BMSZ.Analysis.SectionTen.Moment.Fock.Projector.real, BMSZ.Analysis.SectionTen.Moment.Fock.Projector.phase}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Projector.phase_apply, BMSZ.Analysis.SectionTen.Moment.Fock.Projector.phase_unitary, BMSZ.Analysis.SectionTen.Moment.Fock.rotate, BMSZ.Analysis.SectionTen.Moment.Fock.phase_nontrivial}
+  \leanok
+  \uses{lem:cartan_conjugacy_intertwiner}
+  For an \(L\)-stable totally isotropic complex subspace \(U\) of a
+  classical space, each unit scalar \(c\) acts on \(U\) by the restriction
+  of an element of the real compact group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The spaces \(U\) and \(JU\) are orthogonal for the positive form
+  \(h(x,y)=B(Lx,Jy)\). Their orthogonal projections commute with \(L\)
+  and are interchanged by \(J\). Use \(c\) on \(U\), \(\bar c\) on
+  \(JU\) and the identity on their orthogonal complement. The resulting
+  unitary map commutes with \(L,J\), hence preserves \(B\) as well.
+\end{proof}
+
+\begin{theorem}[The classical null fibre]
+  \label{thm:fock_classical}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Chart, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.eval_creation, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.rotates, BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.untwist}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Covariant.lemma_8_3_classical}
+  \leanok
+  \uses{lem:fock_rotation,thm:fock_generation}
+  Let \(\beta\) be an injective linear chart taking values in the
+  polarization and \(\alpha=\beta^*\) the bilinear adjoint. Suppose the
+  twisted source action is linear pullback by source isometries with a
+  nonzero scalar factor and those isometries cover the real compact
+  group. With the module assumptions of Theorem~\ref{thm:fock_generation}
+  the commutative lift is finite over \(R_W\) in every dimension.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Set the second factor of the semilinearity identity equal to \(1\)
+  and cancel the vacuum scalar to recover the ring action.
+  The target product \(\beta^*\beta\) is unchanged by source isometries.
+  If its coordinates vanish, linear functionals separate points and
+  \(\beta^*\beta=0\), so \(U=\operatorname{im}\beta\) is totally
+  isotropic. Polarization makes it \(L\)-stable. Apply the preceding
+  lemma with \(c=\exp(\pi i/d)\), lift the rotation and use injectivity
+  of the chart to obtain the required change \(z\mapsto cz\).
+\end{proof}
+
+\subsubsection{Real compact averaging and complex coinvariants}
+
+\begin{theorem}[Density for all six classical compact forms]
+  \label{thm:fock_dense}
+  \lean{BMSZ.ClassicalSpace.compact_of_unitary, BMSZ.ClassicalSpace.PolarPath.factor, BMSZ.ClassicalSpace.PolarPath.cancels, BMSZ.ClassicalSpace.PolarPath.normal}
+  \lean{BMSZ.ClassicalSpace.PolarPath.gram_real, BMSZ.ClassicalSpace.PolarPath.gram_iso, BMSZ.ClassicalSpace.PolarPath.gram_grade, BMSZ.ClassicalSpace.PolarPath.power}
+  \lean{BMSZ.ClassicalSpace.PolarPath.basis, BMSZ.ClassicalSpace.PolarPath.endpoint, BMSZ.ClassicalSpace.PolarPath.grade, BMSZ.ClassicalSpace.PolarPath.isometry}
+  \lean{BMSZ.ClassicalSpace.CompactCurve, BMSZ.ClassicalSpace.PolarPath.unitary, BMSZ.ClassicalSpace.PolarPath.path, BMSZ.ClassicalSpace.PolarPath.path_apply}
+  \lean{BMSZ.ClassicalSpace.PolarPath.path_end, BMSZ.ClassicalSpace.PolarPath.curve, BMSZ.ClassicalSpace.compact_curve, BMSZ.ClassicalSpace.compact_dense}
+  \lean{BMSZ.ClassicalSpace.CompactCurve.inverse, BMSZ.ClassicalSpace.CompactCurve.diff_end, BMSZ.ClassicalSpace.CompactCurve.diff_poly, BMSZ.ClassicalSpace.compact_poly}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.Expression.compact_eq, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.Expression.compact_mem}
+  \leanok
+  \uses{lem:cartan_conjugacy_intertwiner}
+  A scalar coefficient holomorphic along every entire matrix curve in
+  the complex compact group with real axis in the compact form is
+  determined by its restriction to that form. In particular, equality
+  to a fixed vector and membership in a fixed linear subspace extend
+  from the compact form for every vector-valued polynomial expression.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For \(g\in K_{\mathbb C}\) use the positive spectral decomposition of
+  \(D=g^\dagger g\) for \(h\). The relations defining \(K_{\mathbb C}\)
+  give \(gJD=Jg\) and \(DL=LD\). Thus \(D\) preserves \(B\), and two
+  eigenvectors can pair nontrivially for \(B\) only at reciprocal
+  eigenvalues. Define
+  \[
+    p(z)=gD^{(iz-1)/2}
+  \]
+  by scalar exponentials on the positive eigenvalues. Its factors on
+  reciprocal eigenvalues cancel, hence \(p(z)\) belongs to
+  \(K_{\mathbb C}\). For real \(z\) the squared modulus of the factor
+  at \(d\) is \(1/d\), so \(p(z)\) preserves \(h\) and lies in the real
+  compact group. Each matrix entry is entire, as is each inverse entry
+  by the bilinear form. Apply the identity theorem at \(z=-i\), where
+  \(p(-i)=g\). This works in each component. Test a vector expression
+  with the algebraic dual, passing first to a quotient for the subspace
+  assertion.
+\end{proof}
+
+\begin{lemma}[The compact form as a topological group]
+  \label{lem:fock_topology}
+  \lean{BMSZ.ClassicalSpace.compact_topology}
+  \leanok
+  \uses{thm:fock_dense}
+  The compact matrix group has a compact Hausdorff group topology
+  making every linear matrix coordinate continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the operator norm for the positive form \(h\). The simultaneous
+  preservation equations for \(B,h,L\) are closed. Every solution is
+  injective by positivity, hence invertible, and has norm at most one.
+  Compactness follows in finite dimension. Composition is continuous
+  and inversion on the group equals the bilinear adjoint.
+\end{proof}
+
+\begin{lemma}[The vacuum character on the complex cover]
+  \label{lem:fock_polynomial}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.linear, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.add, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.one, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.mul}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.semi, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.variable_expr, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.polynomial, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Regular.Expression.continuous_orbit}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain_apply, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain_cancel, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain_mul}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain_eval, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain_prod, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain_degree, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.plain_polynomial}
+  \leanok
+  \uses{lem:fock_weyl,prop:polar_partner}
+  Write \(s\) for the source covering map, \(\zeta\) for its vacuum
+  character and \(a_g\) for the vacuum-twisted pullback. Then
+  \(a_g\) is a linear action semilinear over the source polynomial
+  ring, with the inverse source matrix acting on the coordinates.
+  Each \(\zeta(g)^{-1}a_gp\) is polynomial in the entries of \(s(g)\).
+  On the compact form such expressions have finite continuous scalar
+  expansions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The linear pullback formula and injectivity of \(\beta\) give the
+  group law. Equivariance of \(\beta\alpha\) gives semilinearity. Choose
+  a linear left inverse to \(\beta\). After cancelling the vacuum scalar
+  each variable is sent to a linear combination of variables whose
+  coefficients are linear in \(s(g)^{-1}\), hence linear in \(s(g)\)
+  by the bilinear adjoint. Extend by polynomial induction. Finite
+  expansions follow by evaluating each scalar polynomial in continuous
+  coordinates.
+\end{proof}
+
+\begin{theorem}[Lemma 8.3 for algebraic source modules]
+  \label{thm:fock_algebraic}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.underlying, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.twisted, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.from_matrix, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.averaging}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.tensor_twist, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.shift, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.lemma_8_3}
+  \leanok
+  \uses{lem:fock_topology,lem:fock_polynomial,thm:fock_classical}
+  Let a finitely generated source module have the compatible semilinear
+  action \(u\) of the complex cover. Suppose that after the twist
+  \(m\mapsto\zeta(g)u_gm\) each vector has a polynomial expression in
+  the underlying matrix. For a polarized chart as in
+  Theorem~\ref{thm:fock_classical}, with the prescribed two moment
+  pullbacks and vacuum-twisted polynomial actions, the complex
+  coinvariant lift is finite over the target ring.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transfer the character from \(A\) to the module by the tensor
+  balancing identity. The diagonal relation space is unchanged.
+  Choose any lift of each real compact matrix to the complex cover.
+  Both resulting actions are independent of the lift by the polynomial
+  formulas. This proves their multiplication laws without choosing a
+  multiplicative section. The preceding two lemmas supply continuous
+  finite expansions on a compact group. The source coordinate changes
+  on the two factors agree, so Theorem~\ref{thm:fock_classical} applies.
+\end{proof}
+
+\begin{theorem}[Complex form of Lemma 8.4]
+  \label{thm:fock_complex}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.orbit, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.diagonal_eq, BMSZ.Analysis.SectionTen.Moment.TargetMove.along, BMSZ.Analysis.SectionTen.Moment.TargetMove.along_action}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.lemma_8_4}
+  \leanok
+  \uses{thm:fock_graded,thm:fock_dense,thm:fock_algebraic}
+  Assume the source graded action extends to a compatible complex cover
+  action with the vacuum-twisted polynomial property above, and the
+  real source group maps onto the compact form. The diagonal relation
+  submodules in \(A\otimes_{R_V}\operatorname{Gr}F\) for the real and
+  complex source groups coincide. With the oscillator hypotheses of
+  Theorem~\ref{thm:fock_graded} the map from the complex commutative lift
+  to the graded algebraic lift is surjective, \(R_W\)-linear and
+  equivariant for the specified complex target action. Both modules
+  are finite over \(R_W\) and the filtration has finite dimensional
+  stable levels exhausting the algebraic quotient.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transfer the vacuum character as above. Each transformed pure tensor
+  is now a polynomial expression on the underlying source matrix.
+  Its difference from the original tensor belongs to the real relation
+  submodule on every compact matrix, hence everywhere by
+  Theorem~\ref{thm:fock_dense}. The reverse inclusion follows from
+  restriction. The identity on tensors therefore gives an equivariant
+  identification of the quotients. Compose with the graded map and
+  apply Theorem~\ref{thm:fock_algebraic} to the source graded module.
+\end{proof}
+
+\begin{theorem}[Regular polarized bound in Theorem 8.17]
+  \label{thm:fock_bound}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.theorem_8_17}
+  \leanok
+  \uses{thm:fock_complex,lem:theta_rank_regular,lem:theta_transport,prop:theta_upper}
+  In regular descent keep the hypotheses on the associated cycle
+  functions, the source ideal-power bound, and the calculation for
+  modules annihilated by the source ideal. Then the graded algebraic
+  lift above is killed by a power of the target rank ideal and its
+  cycle is bounded by the geometric transfer of the source cycle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Polarization puts the target moment map in the correct Cartan
+  summand. Semilinearity and conjugation stability preserve the source
+  rank ideal. Transport its power bound through the regular radical
+  containment and apply Proposition~\ref{prop:theta_upper} to the
+  equivariant quotient just constructed.
+\end{proof}
+
+\section{Complete reducibility on the regular joint fibre}
+
+\begin{lemma}
+  \label{lem:polar_reynolds}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.MatrixMap.translates,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.MatrixMap.reynolds,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.MatrixMap.average,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.MatrixMap.span_finite}
+\leanok
+\uses{lem:fock_topology,lem:fock_average,thm:fock_dense}
+Let $G$ map onto the complex compact group of a classical space.
+There is a normalized left invariant average on functions polynomial
+in the underlying matrix. For such a function $f:G\to E$ with values
+in a complex vector space, the average belongs to the affine span of
+the values of $f$. If $f(gh)=A f(h)$ for all $h$ and a fixed $g$
+and linear operator $A$, the average is fixed by $A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+In the scalar case integrate on the compact real form with probability
+Haar measure. Arbitrary lifts give the same values on matrix
+polynomials. Extend the resulting linear functional to all scalar
+functions by a vector space splitting. Only its restriction to matrix
+polynomials will be used. The map $g\mapsto(h\mapsto f(gh))$ is
+polynomial with values in the space of functions of $h$, by bilinearity
+of matrix multiplication and expansion in a finite basis. Consequently
+its scalar average in $h$ is polynomial in $g$. It is constant on the
+compact real form by Haar invariance, hence constant everywhere by
+Theorem~\ref{thm:fock_dense}. For a finite sum of polynomial
+coefficients times vectors, average the coefficients and apply each
+linear functional. All affine linear equations on the values are
+preserved, and left invariance gives the stated covariance property.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:polar_projectable}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.projectable,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Projectable.split,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Algebraic.contains,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Projectable.reductive,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Algebraic.reductive}
+\leanok
+\uses{lem:polar_reynolds}
+Let $i:L\to G$ be a homomorphism. Suppose that for every finite
+dimensional polynomial representation $D$ of $G$ and every
+$L$-invariant subspace $U$ there is a polynomial family of projections
+onto $U$ with
+\[
+ P(i(l)g)=D(i(l))P(g)D(i(l))^{-1}.
+\]
+Then every $L$-equivariant quotient of a polynomial $G$-module
+satisfies the two hypotheses of Lemma~\ref{lem:orbit_reductive}.
+The projection condition holds for $i=\mathrm{id}_G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Average the family. The image condition and restriction to the identity
+on $U$ are affine linear equations. The average commutes with $L$,
+hence its kernel is an invariant complement. For $L=G$ conjugate
+any projection onto $U$ by $D(g)$, observing that matrix inversion is
+bilinear adjunction on the group. In a polynomial module every orbit
+spans a finite dimensional subspace. Given nested finite dimensional
+invariant subspaces $U\subset T$ in a quotient, lift generators of
+$T$ into a finite dimensional $G$-submodule. Split the preimage of
+$U$ there. The image of the complement intersected with $T$ gives
+the required complement in $T$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:polar_stabilizer}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.retractions_top,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.stabilizer_projectable,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.joint_reductive}
+\leanok
+\uses{lem:polar_projectable,lem:polar_chart,lem:actual_fibre}
+The projection condition holds for the joint stabilizer $L$ of $f$
+in $G$. In particular the twisted source fibre $F$ satisfies both
+reductivity hypotheses.
+\end{lemma}
+\begin{proof}
+  \leanok
+For a finite dimensional polynomial $G$-module choose any projection
+$p$ onto the $L$-submodule $U$. On a chart with section $k$ put
+$Q(y)=D(k(y))pD(k(y))^{-1}$. For $y=g^{-1}f$ one has $gk(y)\in L$,
+so $D(g)Q(y)D(g)^{-1}$ is a projection onto $U$. Denominators
+$d$ admitting a polynomial numerator $R(y)$ such that
+$D(g)R(y)D(g)^{-1}$ maps into $U$ and restricts to $d(y)$ times the
+identity on $U$ form an ideal. The local formula gives denominators
+nonvanishing at every point of the joint fibre. Outside that closed
+fibre use its own ideal with zero numerator. The Nullstellensatz gives
+$d=1$. Hence $P(g)=D(g)R(g^{-1}f)D(g)^{-1}$ is a polynomial family
+with the required covariance. Apply Lemma~\ref{lem:polar_projectable}
+to the point quotient of $M$. This argument requires no choice of a
+real form of $L$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:polar_actual}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.action_exists,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.diagonal_algebraic,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.algebraicInduction,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.induction_translate,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.inductionEquiv,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.lemma_8_14,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.pointEquiv}
+\leanok
+\uses{lem:fock_polynomial,lem:polar_stabilizer,prop:polar_sections,lem:orbit_tensor}
+In the regular joint fibre setting above the source acts algebraically
+on $T$. Evaluation gives the algebraic induction isomorphism
+$T\simeq\operatorname{Ind}^{G,\mathrm{alg}}_L F$ and
+$T^G\simeq F^L$ of Lemma 8.14 in this application. The fibre of the
+algebraic theta lift at $X$ is isomorphic to $F_L$.
+\end{proposition}
+\begin{proof}
+  \leanok
+The two factors of the tensor transform by the same conjugation of
+source scalars, while the target scalars are fixed. This constructs
+the diagonal action on the fibre. Move the vacuum scalar to the
+module factor to obtain polynomiality by bilinearity. Thus the
+evaluations in Proposition~\ref{prop:polar_sections} are regular,
+and the group law carries the action to right translation of the
+covariant functions. Restrict to constants for the isomorphism on
+invariants. Apply the preceding lemmas and the base change to
+coinvariants in Lemma~\ref{lem:orbit_tensor}.
+\end{proof}
+
+\subsubsection{Constructing the oscillator operators in the polynomial model}
+
+\begin{lemma}[Normal ordering from coordinate commutators]
+  \label{lem:fock_normal}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.constant_of_deriv, BMSZ.Analysis.SectionTen.Moment.Fock.OffDiagonal, BMSZ.Analysis.SectionTen.Moment.Fock.OffDiagonal.symmetric, BMSZ.Analysis.SectionTen.Moment.Fock.correction}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.correction_apply, BMSZ.Analysis.SectionTen.Moment.Fock.correction_step, BMSZ.Analysis.SectionTen.Moment.Fock.OffDiagonal.normal}
+  \leanok
+  \uses{lem:fock_weyl}
+  Let \(D\) be a complex linear operator on \(A\) such that
+  \([D,z_i]=\sum_j b_{ij}\partial_j\).
+  If \(\partial_i(D1)=\partial_i q\) for each \(i\), then
+  \[
+    Dp=qp+cp+\tfrac12\sum_{i,j}b_{ij}\partial_i\partial_jp
+  \]
+  for some scalar \(c\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute \(D(z_i z_j)\) in both orders to see \(b_{ij}=b_{ji}\).
+  Each positive-degree coefficient of \(D1-q\) vanishes by testing
+  a partial derivative. The displayed operator agrees on \(1\) and
+  has the specified commutators by the product rule. Induct on
+  polynomials.
+\end{proof}
+
+\begin{lemma}[The two trace signs]
+  \label{lem:fock_hamiltonian}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.lie, BMSZ.Analysis.SectionTen.Moment.Fock.lie_apply, BMSZ.Analysis.SectionTen.Moment.Fock.lie_grade, BMSZ.Analysis.SectionTen.Moment.Fock.pairing}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.pairing_nondegenerate, BMSZ.Analysis.SectionTen.Moment.Fock.traceDirection, BMSZ.Analysis.SectionTen.Moment.Fock.trace_direction, BMSZ.Analysis.SectionTen.Moment.Fock.hamiltonian}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.lie_symmetric_g, BMSZ.Analysis.SectionTen.Moment.Fock.lie_symmetric, BMSZ.Analysis.SectionTen.Moment.Fock.partial_derivative, BMSZ.Analysis.SectionTen.Moment.Fock.Principal}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Principal.deriv, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.src_principal, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.tgt_principal}
+  \leanok
+  \uses{lem:fock_tensor,thm:fock_classical}
+  Put \(d=L_W^2\) as a scalar and use the corrected form
+  \(\Omega(f,g)=d\operatorname{tr}(f^*g)\). Let
+  \(Tf=Yf-fX\) for \(X\in\mathfrak p_W,\ Y\in\mathfrak p_V\).
+  Then
+  \[
+   -d\Omega(f,Tf)=
+   \operatorname{tr}(X f^* f)-\operatorname{tr}(Y f f^*).
+  \]
+  Each coordinate on a Cartan summand is represented by a unique trace
+  direction there. On \(f=\beta z\), the derivative of the displayed
+  polynomial in direction \(e_i\) is
+  \(-2d\Omega(\beta z,T\beta e_i)\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Nondegeneracy of trace on the minus summand follows by pairing with
+  the Cartan involution of the real conjugate. Cyclicity gives the trace
+  identity since \(d^2=1\). The infinitesimal action is symplectic by the
+  defining skew-adjoint equations, so \(\Omega(f,Tg)\) is symmetric.
+  Expand along a coordinate line and use polynomial differentiation.
+\end{proof}
+
+\begin{lemma}[The polynomial Heisenberg operators]
+  \label{lem:fock_generators}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.scale_exists, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.scale_commutator, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.scale_ne}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.lower_basis, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.coordinate, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.derivatives, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.multiplier}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.derivatives_apply, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.multiplier_apply, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.multiplier_eval, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.exists_oscillator}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.upper_eq, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.multiplier_deriv, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.lower_lower, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.upper_upper}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.lower_upper, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.bracket}
+  \leanok
+  \uses{lem:fock_hamiltonian}
+  For a linear isomorphism \(\beta\) onto the annihilation polarization,
+  choose \(\lambda^2=id\). There are linear operators satisfying
+  \[
+   \rho(\beta x)=\lambda\sum_j x_j\partial_j,\qquad
+   \rho(y)p(z)=2\lambda d\,\Omega(\beta z,y)p(z)
+  \]
+  for creation vectors \(y\).
+  They obey \([\rho(v),\rho(w)]=2i\Omega(v,w)\operatorname{Id}\)
+  and every coordinate multiplier occurs as a creation operator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Glue the two formulas along the complementary polarizations.
+  Extend each coordinate functional to the full space, represent it
+  by the nondegenerate form and discard the annihilation component of
+  the representing vector. Rescale by \((2\lambda d)^{-1}\).
+  The same-side commutators vanish. The opposite commutator is the
+  derivative of a linear form, with constant \(2\lambda^2 d=2i\).
+\end{proof}
+
+\begin{lemma}[Weyl symbols from covariance]
+  \label{lem:fock_covariance}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.Intertwines, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.Intertwines.deriv, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.Intertwines.off, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.Intertwines.normal}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.source, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.target, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.InfinitesimalData, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.InfinitesimalData.representation}
+  \leanok
+  \uses{lem:fock_normal,lem:fock_hamiltonian,lem:fock_generators,thm:fock_complex}
+  For \(T\) as above, suppose \([D,\rho(v)]=\rho(Tv)\). Then \(D\)
+  has the normal form of Lemma~\ref{lem:fock_normal} with
+  \(q(z)=-d\Omega(\beta z,T\beta z)\). This gives the negative source
+  and positive target leading symbols.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The minus directions interchange the two polarizations. The creation
+  commutators therefore give constant linear combinations of partials.
+  Apply the annihilation commutator to \(1\) and cancel \(\lambda\) to
+  get the derivatives in Lemma~\ref{lem:fock_hamiltonian}. Normal
+  ordering now gives both symbols with their degree bounds.
+\end{proof}
+
+\begin{lemma}[The quadratic construction]
+  \label{lem:fock_quantization}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.base, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.mate, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.extract, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.expand}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.mate_change, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.contraction, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.axes, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.tangent}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.block, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.block_apply, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.quantize, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.CCR}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.CCR.block_commutator, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.CCR.covariance, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.CCR.commute, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.conjugate}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.lie_mem, BMSZ.Analysis.SectionTen.Moment.Fock.lie_commute, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.derived, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.ccr}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.derived_covariance, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.derived_commute}
+  \leanok
+  \uses{lem:fock_generators,lem:fock_hamiltonian}
+  For a basis \(e_i\) of the full symplectic space let
+  \(\Omega(e^i,e_j)=\delta_{ij}\). Define
+  \[
+      D_T=(4i)^{-1}\sum_j \rho(Te_j)\rho(e^j).
+  \]
+  This operator satisfies infinitesimal covariance and the two Lie
+  actions commute. An implementer of a symplectic matrix commuting
+  with \(T\) commutes with \(D_T\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the contraction of a bilinear map against these two bases,
+  an operator on the first leg can be moved to the second by the
+  bilinear adjoint. This proves invariance under simultaneous
+  symplectic changes of basis. The two terms of the Heisenberg
+  commutator each give \(2i\rho(Tv)\). For commuting infinitesimal
+  symplectic operators the two terms in the commutator with the
+  contracted expression cancel by skew-adjointness. Apply this to
+  left and right matrix actions on Hom.
+\end{proof}
+
+\begin{theorem}[The polynomial realization of Lemma 8.4 and Theorem 8.17]
+  \label{thm:fock_realization}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.direction_eval, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.lower_deriv, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.lower_translated, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.upper_translated}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.action, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.linearAction, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.left, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.right}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.algebraicCompact, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.joint, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.infinitesimal, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.realization}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.classical_surjection, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.chart, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.classical_bound}
+  \leanok
+  \uses{lem:fock_quantization,lem:fock_covariance,thm:fock_complex,thm:fock_bound}
+  For a complete polarization chart the polynomial oscillator data of
+  Theorem~\ref{thm:fock_complex} can be constructed from the two
+  vacuum-twisted compact pullbacks and the action of the full source
+  Lie algebra on the source filtered vectors. The latter must agree
+  with the filtration operators on the trace directions. The
+  equivariant graded surjection and the regular bound then hold for
+  the quotient by all source Lie relations and real compact differences.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a linear pullback, differentiation along a line intertwines
+  annihilators and preservation of the form intertwines creators.
+  The vacuum scalar occurs on both sides. Consequently the preceding
+  lemma gives commutation between a compact action and the other
+  infinitesimal action. Use the constructed polynomial differential on
+  the first factor and the supplied source action on the second factor.
+  Restrict the source compact representation to the union of filtration
+  levels. These data satisfy the hypotheses of the symbol and descent
+  lemmas. Apply Theorems~\ref{thm:fock_complex} and \ref{thm:fock_bound}.
+\end{proof}
+The construction gives the algebraic quotient in these polynomial
+coordinates. Identifying it with the smooth oscillator's algebraic
+vectors requires the corresponding realization of the oscillator.
+The source good filtration, the algebraic extension of the twisted
+graded action, the cycle axioms and the reduced geometric calculation
+retain their roles.
+
+\section{An explicit geometric upper bound before taking integral quotients}
+
+Use the inverse pullback and vacuum actions of
+Proposition~\ref{prop:polar_partner}. Denote the input and output
+rank ideals by $I$ and $J$, and write $\mathcal T$ for the lift of
+polynomial modules. The source action is compatible with the module
+structure and becomes polynomial in the underlying group after the
+source vacuum twist.
+
+\begin{lemma}
+  \label{lem:polar_noetherian}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.noetherian_of_symbols,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.finite_selection,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.graded_noetherian,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.theta_noetherian}
+\leanok
+\uses{thm:moment_good,lem:theta_rank_regular}
+The associated graded module of a good filtration is Noetherian.
+A finitely generated lifted module is Noetherian for the target
+polynomial ring, even with the redundant coordinates used in Lean.
+\end{lemma}
+\begin{proof}
+  \leanok
+Here the polynomial ring has one variable for each linear functional
+on the endomorphism space. The operators on a good filtration are
+given by a finite family of differentiations, so choose finitely many
+coordinate labels spanning their coefficient vectors. Linear relations
+among the operators pass to the degree shifts, hence to the symbols.
+On a lift, linear relations among the labels already hold after the
+target moment pullback. Thus in either case each polynomial acts by
+a polynomial in a fixed finite set of variables. The same generators
+work over the smaller polynomial ring. Apply the Hilbert basis theorem
+there and then restrict the resulting chain condition to submodules
+for the larger ring.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:polar_modules}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.target_compatible,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.target_algebraic,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.target_finite,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Compatible.Algebraic.layer,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.preserves,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.target_bound}
+\leanok
+\uses{lem:fock_polynomial,thm:fock_algebraic,lem:theta_transport}
+The target action is compatible and becomes polynomial after twisting
+by the inverse target vacuum character. Finite generation and
+boundedness pass to the lift. On either side the same equivariance
+and algebraicity properties pass to the ideal layers.
+\end{lemma}
+\begin{proof}
+  \leanok
+The target inverse pullback transforms the moment coordinates by
+conjugation. Its scalar is cancelled by the inverse character, leaving
+a polynomial substitution in the target matrix. This proves the
+assertions first on monomials, then on pure tensors and their
+quotient. Use Theorem~\ref{thm:fock_algebraic} for finite generation
+and radical transport for boundedness. Stability of powers follows
+from invariance of the rank conditions. Polynomial orbit maps pass to
+stable subspaces by linear projection and to quotients by composition.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:polar_formula}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.OrbitTable.Formula.collapse,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.geometric_term,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.geometric_eq,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.point_intertwines,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.higher_zero,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.proposition_8_12}
+\leanok
+\uses{lem:polar_noetherian,lem:polar_modules,prop:polar_actual,lem:orbit_partner,lem:orbit_open,lem:graded_fibre}
+Choose target representatives $X_j$ of the prescribed shape in the
+symmetric space and maps reading the classes of their stabilizer
+modules. Assume the target cycle assignment is positive and additive,
+includes the bounded Noetherian equivariant modules with algebraic
+action, and on modules annihilated by $J$ is the sum of the classes
+of their point fibres. The Noetherian condition matters here because
+the polynomial presentation uses one variable for every linear
+functional. Finite generation over that ring alone need not give
+finite generation of the successive $J$-layers.
+For $M$ finite with $IM=0$, Proposition 8.12 takes the form
+\[
+ \operatorname{AC}(\mathcal T(M))=\sum_j B_j(M).
+\]
+Here $B_j=0$ for an empty joint fibre. Otherwise $B_j$ is the class of
+the twisted source fibre modulo the differences of the joint
+stabilizer. For each target stabilizer element use any source partner
+and both vacuum characters to act on this quotient.
+\end{proposition}
+\begin{proof}
+  \leanok
+The lifted module is Noetherian by Lemma~\ref{lem:polar_noetherian},
+so the cycle assignment applies to it and its layers.
+All positive target ideal layers have zero fibre on these representatives
+by open reducedness. The initial layer has the same point fibre as the
+whole module, equivariantly, by the double quotient formula.
+Apply the cycle definition on each layer and add. Now use
+Proposition~\ref{prop:polar_actual} at each nonempty fibre. Its
+isomorphism intertwines the partner action with the target stabilizer
+by Lemma~\ref{lem:orbit_partner}. Hence the classes agree for any
+choice of joint point and of partners. The empty case follows by
+Lemma~\ref{lem:orbit_open}.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:polar_bound}
+\lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.proposition_8_16,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.quotient_upper,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.upper_eq,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.theorem_8_17,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.theorem_8_17_cycle}
+\leanok
+\uses{prop:polar_formula,prop:theta_upper,thm:fock_complex,lem:polar_noetherian}
+If $M$ is Noetherian and $I^rM=0$, then every equivariant quotient
+$N$ of $\mathcal T(M)$ is finite and bounded and satisfies
+\[
+ \operatorname{AC}(N)\le
+ \sum_{0\le a<r}\sum_j B_j(I^aM/I^{a+1}M).
+\]
+This applies to the actual graded quotient in Theorem 8.17 under
+the hypotheses of Theorem~\ref{thm:fock_complex}. When the geometric
+cycle map is specified on the individual source layers by their
+stabilizer sums, the right side is its value on the source cycle.
+\end{theorem}
+\begin{proof}
+  \leanok
+Filter the lift by the images of the tensor products with $I^aM$.
+The lift of each source layer surjects onto the corresponding image
+layer. Apply Proposition~\ref{prop:polar_formula} term by term.
+Use positivity on the kernel of a further quotient and additivity
+for the inequality. For the graded lift the required Noetherian
+property was proved in Lemma~\ref{lem:polar_noetherian}. Finally use
+the equivariant graded surjection from Theorem~\ref{thm:fock_complex}
+and, when specified, add the source cycle identities.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:polar_upper}
+\lean{BMSZ.Analysis.SectionTen.Moment.Associated.via,BMSZ.Analysis.SectionTen.InductionStep.Upper.of_polarized}
+\leanok
+\uses{thm:polar_bound,lem:ten_quotient_reading}
+Suppose the graded algebraic lift maps equivariantly onto the graded
+full smooth lift after restriction to the real compact group. Assume
+that the cycle of the latter represents the full cycle under the given
+monotone class map. The full lift and the algebraic lift then satisfy
+both upper inequalities of the one-step argument with the explicit
+bound of Theorem~\ref{thm:polar_bound}.
+\end{theorem}
+\begin{proof}
+  \leanok
+Precompose the target cycle assignment with restriction along the
+compact embedding. Apply the preceding bound, then use the graded
+surjection and positivity on its kernel. Take the two resulting marked
+cycles as witnesses before taking an integral quotient.
+\end{proof}
+
+\subsection{From the polynomial model to the Hausdorff lift}
+
+\begin{lemma}[Cauchy integrals tested by evaluations]
+  \label{lem:fock_cauchy}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Cauchy.weak, BMSZ.Analysis.SectionTen.Moment.Fock.Cauchy.one_mem, BMSZ.Analysis.SectionTen.Moment.Fock.Cauchy.value, BMSZ.Analysis.SectionTen.Moment.Fock.Cauchy.moment}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Cauchy.annihilate}
+  \leanok
+  \uses{thm:open_frechet_integral}
+  Let $A:\mathbb C\to X$ be continuous into a Fréchet space. Suppose
+  a separating family of continuous linear functionals $D_i$ has
+  $D_i A(z)=f_i\exp(u_i z)$. If $D_i v_n=f_i u_i^n$ for every $i,n$,
+  then every continuous linear functional killing all $v_n$ also kills
+  $A(1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $|z|=2$ form the contour integrals of $w(z)A(z)$ as Fréchet
+  integrals in the angular variable. Testing against $D_i$ gives
+  the scalar Cauchy formula. For $w=(z-1)^{-1}$ the result is
+  $2\pi i A(1)$ and for $w=z^{-n-1}$ it is $2\pi i v_n/n!$.
+  For any other continuous functional the expansion of the first
+  kernel in the second kernels gives the claim.
+\end{proof}
+
+\begin{theorem}[Density of polynomial Gaussian vectors]
+  \label{thm:fock_schwartz}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Packets.factor, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.linear, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.rotate, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.rotate_one}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Packets.linear_rotate, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.gaussian_eq, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.shift_eq, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.curve}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Packets.curve_cont, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.curve_eval, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.multiply, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.powers}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Packets.vanishing, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.dense, BMSZ.Analysis.SectionTen.Moment.Fock.Packets.dense_range}
+  \leanok
+  \uses{lem:fock_cauchy,lem:schwartz_synthesis,thm:schwartz_frame,thm:heisenberg_model,lem:schwartz_complete}
+  In the real Schrödinger frame, any complex linear subspace
+  containing the vacuum $g$ and stable under the momentum operators
+  $i\sqrt{2}\langle p,x\rangle$ is dense in the Schwartz topology.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Euclidean coordinates with the same Lebesgue measure.
+  For $(a,b)$ in real phase space let
+  $u(x)=\langle a,x\rangle+2\pi i\langle b,x\rangle$.
+  Along $z=s+it$ write $a_z=sa-2\pi tb$ and
+  $b_z=sb+ta/(2\pi)$. Then
+  \[
+    e^{\|a_z\|^2/2}e^{2\pi i\langle b_z,x\rangle}g(x-a_z)
+      =g(x)e^{u(x)z}.
+  \]
+  The left side varies continuously in the Schwartz topology by
+  the packet estimates. The subspace contains $g u^n$ by induction.
+  Apply Lemma~\ref{lem:fock_cauchy} with point evaluations to see that
+  every continuous annihilator kills every translated and modulated
+  Gaussian. Packet reconstruction now gives zero on all Schwartz
+  functions. Separate in the quotient by the closed span.
+\end{proof}
+
+\begin{lemma}[A dense algebraic image and its filtration]
+  \label{lem:fock_orbit}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.dense_alg, BMSZ.Analysis.SectionTen.Moment.Fock.finite_mem_of_dense, BMSZ.Analysis.SectionTen.Moment.Fock.filtered_image, BMSZ.Analysis.SectionTen.Moment.Fock.Relations}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Relations.proj, BMSZ.Analysis.SectionTen.Moment.Fock.Relations.proj_value, BMSZ.Analysis.SectionTen.Moment.Fock.Relations.induction, BMSZ.Analysis.SectionTen.Moment.Fock.Relations.intertwines}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Relations.filtered}
+  \leanok
+  \uses{lem:star_finite_dual,lem:moment_compact,lem:moment_maps,lem:tests_closed,thm:fock_graded}
+  In an admissible strongly continuous Fréchet representation,
+  any dense, compact-stable subspace of compact finite vectors
+  contains all compact finite vectors. Here stability is for the
+  specified compact group. Consequently a dense equivariant map
+  from the algebraic lift, intertwining the target infinitesimal
+  operators, gives a good image filtration and a surjective
+  equivariant map on associated graded modules when the algebraic
+  filtration has finite levels and finitely generated graded module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a compact finite vector $y$ choose a finite kernel reproducing
+  it. The averaging operator has image in a finite-dimensional space
+  $S$. It preserves the dense subspace $R$ because the average on
+  each finite orbit belongs to the closed span of that orbit.
+  Every continuous functional killing $S\cap R$ kills the averaged
+  image of $R$, hence also $y$ by continuity of the scalar average.
+  Thus $y\in S\cap R$. The argument puts no topology on the
+  algebraic domain. Take the images of the finite levels. They are
+  stable, and exhaust the compact finite part by what was just
+  proved. Lifting a finite sequence level by level gives the graded
+  surjection. The intertwining identities pass to these sequences
+  and their quotients.
+\end{proof}
+
+\begin{lemma}[The polynomial tensor map]
+  \label{lem:fock_analytic_source}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.Lift, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.pure, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.pure_eq, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.source_eq}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.source_inv, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.target_eq, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.continuous_pure, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.polynomial}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.dense_pure, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.dense, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.directions, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.separating_lift}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.derivative_cancel, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.SourceMatch, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.SourceMatch.relations, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.SmoothAlong}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.tensor_derivatives, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.full_derivatives}
+  \leanok
+  \uses{lem:fock_orbit,lem:tensor_map,lem:open_closure_differentiation,lem:fock_weyl}
+  Write $A$ for the oscillator, $r$ for the source representation
+  on $X$, $\phi$ for a linear realization of the polynomial model
+  in Schwartz space, and $[x\otimes v]$ for the class in the full
+  Hausdorff lift. Suppose $\phi$ intertwines the source compact
+  action. Require each pair of source infinitesimal actions on
+  $(\phi(p),x)$ to lie in the complex span of pairs
+  \[
+     \left(\left.\tfrac{d}{ds}\right|_0 A(1,h(s))\phi(p),
+       -\left.\tfrac{d}{ds}\right|_0 r(h(s)^{-1})x\right)
+  \]
+  along curves starting at the identity, with the derivatives
+  tested weakly. Then $(p,x)\mapsto[x\otimes\phi(p)]$ descends
+  through the joint Lie and compact relations. Its range is dense
+  if $\phi$ has dense range and the source compact finite vectors
+  are dense. Weak smoothness of the target oscillator along the
+  chosen real lines gives a differential on the full quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the quotient $[x\otimes A(1,h)v]=[r(h^{-1})x\otimes v]$.
+  Differentiate the two sides separately and extend by linearity.
+  The compact relations already vanish by the group identity.
+  Density follows by continuity on pure tensors and completion.
+  For the target, differentiate the second tensor factor using
+  Lemma~\ref{lem:open_closure_differentiation}. Descend through the
+  surjective quotient projection, where uniqueness of scalar
+  derivatives gives the required action on pure representatives.
+\end{proof}
+
+\begin{theorem}[The two graded projections and the geometric bound]
+  \label{thm:fock_analytic}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.Match, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.Match.target_lie, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.Match.graded, BMSZ.Analysis.SectionTen.InductionStep.Upper.of_fock}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.integral_graded}
+  \leanok
+  \uses{lem:fock_analytic_source,thm:fock_schwartz,thm:fock_complex,thm:polar_upper,thm:moment_good,lem:ten_quotient_reading}
+  In Theorem~\ref{thm:polar_upper}, use the source good filtration,
+  strong compact continuity and compact averaging. Suppose the
+  full lift has finite multiplicities for its compact group.
+  Assume the preceding realization conditions with dense range,
+  target compact equivariance, and equality of the polynomial
+  infinitesimal actions with the prescribed linear combinations of
+  target oscillator derivatives on $\phi(p)$. The graded algebraic
+  lift then surjects equivariantly onto the associated graded of
+  a good filtration of the full lift. The upper bound follows
+  under the cycle reading of Theorem~\ref{thm:polar_upper}. For a
+  matrix integral with right invariant Haar measure and the
+  prescribed coefficient pairing, the projection onto its
+  integral quotient gives a second good filtration and graded
+  equivariant surjection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compact averaging and density of compact coefficients give
+  density on the source. Finite compact multiplicities give
+  admissibility on the full lift. The first projection follows
+  from the two preceding lemmas and the finite generation in
+  Theorem~\ref{thm:fock_complex}. Apply
+  Theorem~\ref{thm:polar_upper} with this image filtration.
+  For the second projection apply the quotient filtration
+  theorem to the real Haar projection on the completed tensor
+  product. Its compact averages exist by completeness and strong
+  continuity. This leaves the oscillator realization, compact
+  multiplicities and the geometric cycle interpretation as
+  distinct inputs.
+\end{proof}
+
+\section{From the stabilizer action to the signs in Proposition 9.4}
+
+Use a target space $V$, a source space $W$, and the corrected polarized
+map $f:V\to W$. Write $X=f^*f$, $Y=ff^*$, and assume $\ker f=\ker X$.
+The regular descent hypotheses imply this equality by
+Lemma~\ref{lem:polar_transitivity}. Write $S$ for the normalized grading
+on either space. Indices $n\geq0$ denote rows of length $n+1$. A column
+$a=\pm1$ records the $S$-eigenvalue at the kernel end. We first work
+without any restriction on the classical types.
+
+\begin{lemma}
+  \label{lem:mark_transfer}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.detOn_exact,BMSZ.ClassicalSpace.PolarOrbit.Central.det_primitive,BMSZ.ClassicalSpace.PolarOrbit.Cover.Matches.row_shift,BMSZ.ClassicalSpace.PolarOrbit.Cover.Matches.grade_shift,BMSZ.ClassicalSpace.PolarOrbit.Cover.Matches.plain_partner,BMSZ.ClassicalSpace.PolarOrbit.deleted_rows}
+\leanok
+\uses{lem:gradedDescent,lem:flag_stabilizer,prop:polar_partner}
+For a graded centralizer element $u$, let $r_{n,a}(u)$ be its determinant
+on the grade $a$ part of the primitive space
+$(\ker X\cap\operatorname{im}X^n)/(\ker X\cap\operatorname{im}X^{n+1})$,
+and define $r'_{n,a}$ similarly at $Y$. Put $A=\ker f^*$ and
+$A_a=A\cap W_a$. For every matching pair $gf=fk$,
+\[
+ r'_{n,a}(g)=r_{n+1,a}(k)
+ \begin{cases}\det(g|A_a)& n=0,\\ 1& n>0,\end{cases}
+ \qquad
+ \det(g|W_a)=\det(k|V_a\cap\operatorname{im} X)\det(g|A_a).
+\]
+Every $k$ in the target stabilizer has a matching $g$ fixing $A$
+pointwise. These statements also apply to the projected elements of the
+covering groups.
+\end{lemma}
+\begin{proof}
+  \leanok
+A determinant on a subquotient is the quotient of the two restriction
+determinants by the exact sequence formula. The adjoint $f^*$ intertwines
+the pair. On $\operatorname{im}f$ it maps each kernel filtration term
+isomorphically to the term one deeper on the target, preserving the
+grade. The orthogonal summand $A$ contributes only at depth zero.
+To choose a partner, extend the prescribed action on $\operatorname{im}f$
+by the identity on $A$. The two summands are graded and nondegenerate,
+so this is a complex compact-group element and lifts through the cover.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mark_probe}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.primitive_witness,BMSZ.ClassicalSpace.PolarOrbit.StringHead.kernel,BMSZ.ClassicalSpace.PolarOrbit.StringHead.isCompl,BMSZ.ClassicalSpace.PolarOrbit.Reflection.det,BMSZ.ClassicalSpace.PolarOrbit.probe_exists,BMSZ.ClassicalSpace.PolarOrbit.joint_probe,BMSZ.ClassicalSpace.PolarOrbit.deleted_probe}
+\leanok
+\uses{lem:mark_transfer}
+Suppose $X$ is nilpotent in the negative Cartan summand. Whenever
+$d=\epsilon=(-1)^m$ and the primitive space at $(m,b)$ is nonzero,
+there exists a graded isometry centralizing $X$ whose primitive
+determinants are all $1$ except for $-1$ at $(m,b)$. On an orthogonal
+source with $d'=\epsilon'=1$, a nonzero $A_b$ also admits a test
+of this kind at $(0,b)$ fixing $\operatorname{im}f$ pointwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+Take a nonzero primitive class with bottom vector $u=X^m v$ in grade
+$b$. Since $u\notin\operatorname{im} X^{m+1}$, some $w\in\ker X^{m+1}$
+pairs nontrivially with $u$. Project $v,w$ to grade $(-1)^m b$.
+The resulting pairing $B(w,X^m v)$ is nonzero and the form
+$(x,y)\mapsto B(x,X^m y)$ is symmetric. Polarization gives a generator
+$v$ with $B(v,X^m v)\ne0$. Its cyclic space $P$ has one-dimensional
+kernel since $P=\mathbb C v+XP$. A vector in the radical generates
+a string whose bottom vector also lies in the radical, contradicting
+the pairing with $v$. Reflect by $-1$ on $P$ and by $1$ on its
+orthogonal complement. The determinant on any invariant subspace $U$
+is $(-1)^{\dim(U\cap P)}$. At the kernel filtration this intersection
+is a line precisely in grade $b$ and depths at most $m$. Successive
+quotients give the required signs. On $A_b$ the restricted form is
+nondegenerate and symmetric. Reflecting in an anisotropic line there
+gives the last assertion.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mark_grade}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Central.sheet_step,BMSZ.ClassicalSpace.PolarOrbit.Probe.even_tail,BMSZ.ClassicalSpace.PolarOrbit.Probe.even_grade,BMSZ.ClassicalSpace.PolarOrbit.Probe.odd_image,BMSZ.ClassicalSpace.PolarOrbit.Cover.Matches.pure_grade,BMSZ.ClassicalSpace.PolarOrbit.Vacuum.bd,BMSZ.ClassicalSpace.PolarOrbit.Vacuum.cm}
+\leanok
+\uses{lem:mark_probe}
+For an even-length test ($m$ odd), the determinant on $V_+$ is
+$(-1)^{(m+1)/2}$. For an odd-length test ($m$ even), the determinant
+on $\operatorname{im}X\cap V_+$, hence on $W_+$ for the partner fixing
+$A$, is $(-1)^{m/2}$. Write $\eta,\nu$ for the source and target
+half-determinants respectively, trivial on a linear group. Under the
+algebraic vacuum formulas of Section 4.3 with the corrected target sign,
+the factors left after the genuine normalization of (9.16) are
+\[
+ \zeta_W\eta=\det_{W_+}^{\,j_B},\quad
+ j_B=\frac{p-q+\mathbf 1_{B}}2\quad(B,D),
+ \qquad
+ \zeta_V/\nu=\det_{V_+}^{-j_C},\quad
+ j_C=\frac{p'-q'+\mathbf 1_M}2\quad(C,M).
+\]
+Both signatures are taken before truncation.
+\end{lemma}
+\begin{proof}
+  \leanok
+The map $X$ sends $\operatorname{im}X^n\cap V_a$ onto
+$\operatorname{im}X^{n+1}\cap V_{-a}$. Its kernel is the graded kernel
+filtration term. Iterating the resulting determinant identity in pairs
+of steps gives one factor $-1$ per pair through the test depth. On the
+metaplectic source the exponent of $\eta$ is $p-q+1$. On the
+metaplectic target the exponent of $\nu$ is $-(p'-q')-1$.
+Square the half-determinants and use the odd signature differences
+to obtain the asserted powers.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mark_deletion}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.survives_cm,BMSZ.ClassicalSpace.PolarOrbit.deleted_character,BMSZ.ClassicalSpace.PolarOrbit.survives_bd,BMSZ.ClassicalSpace.PolarOrbit.Line.survives_iff,BMSZ.ClassicalSpace.PolarOrbit.Line.outputEquiv,BMSZ.ClassicalSpace.PolarOrbit.action_partner,BMSZ.ClassicalSpace.PolarOrbit.independent}
+\leanok
+\uses{lem:mark_transfer,lem:mark_probe,lem:mark_grade,prop:polar_actual}
+Take a source fibre line of character $\chi$. As in the Levi description
+of Section 9.3, assume $\chi/\eta$ is a finite product of primitive
+determinants with exponents $u_{n,a}$. On the orthogonal factors their
+parities give the signs of the marked diagram $E$. The actual
+coinvariant is zero or a line. For a $C,M$ target it survives exactly
+when each column with $\dim A_a>0$ has nonnegative source entry at
+length one. For a $B,D$ target its kernel character is
+\[
+ (\zeta_W\chi)(g)=\det(g|W_+)^{j_B+u_{0,+}-u_{0,-}}
+ \qquad(gf=f).
+\]
+\end{lemma}
+\begin{proof}
+  \leanok
+The quotient kills all differences between an element and its
+translates. A nontrivial scalar kills the whole line, while if all
+scalars are trivial the quotient is the original line. Only the two
+determinants on $A$ can contribute in the kernel. On the orthogonal
+source they are signs and each nonempty factor can be tested separately
+by Lemma~\ref{lem:mark_probe}. On the other source the two eigenspaces
+are complementary maximal isotropic spaces, so their determinants
+are reciprocal. This proves the character formula. Two partners
+differ by a kernel element and act identically on the quotient.
+The action is precisely the descended partner operator used for the
+actual polynomial fibre.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:mark_test}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Fits.compatible,BMSZ.ClassicalSpace.PolarOrbit.signed_descent,BMSZ.ClassicalSpace.PolarOrbit.probeSigns_iff,BMSZ.ClassicalSpace.PolarOrbit.Line.hasMark_iff,BMSZ.ClassicalSpace.PolarOrbit.output_iff,BMSZ.ClassicalSpace.PolarOrbit.output_bd,BMSZ.ClassicalSpace.PolarOrbit.output_cm}
+\leanok
+\uses{lem:mark_deletion,thm:theta_ordinary_coeff,thm:theta_partial_inverse}
+Let $E,F$ be typed source and target diagrams of the ordinary dual pair,
+with absolute entries the graded primitive dimensions at $Y,X$.
+For $B,D$ assume that $j_B+u_{0,+}-u_{0,-}=0$ whenever $A_+\ne0$.
+Then the coefficient of $F$ at input $E$ in corrected (9.31) or
+(9.32), on the prescribed shapes, is one exactly when the actual
+coinvariant survives and all its normalized orthogonal determinant
+tests have the signs of $F$. In all other cases it is zero.
+\end{proposition}
+\begin{proof}
+  \leanok
+The graded dimension formula gives signed descent, including the
+deleted pair $(\dim A_+,\dim A_-)$. For each nonzero orthogonal target
+entry choose a test and a partner fixing $A$. A new length-one factor
+has trivial corresponding source action on all primitive determinants.
+Every other test shifts to the unique source factor one length
+shorter. Lemma~\ref{lem:mark_grade} multiplies its sign by $-1$ exactly
+when the relevant exponent is odd and the even string length is
+$2\bmod 4$. For $B,D$ this acts on the tail after removing the target
+head. For $C,M$ it acts before removing that head. In particular the
+target exponent $-j_C$ has the parity of $j_C$ even for $M$.
+The test on the deleted pair and equality of signs on surviving
+entries are equivalent to equality of the negative parts of the
+first pair and equality of the marked tails. Nonorthogonal entries
+are forced by their sizes. Applying the two coefficient formulas
+gives the claim.
+\end{proof}
+
+\section{The infinitesimal determinant in (8.14) and the deleted weight}
+
+We keep $X,Y,f,A$ and the row indexing of
+Lemma~\ref{lem:mark_transfer}. Let $p,q$ be elements of the target
+and source compact Lie algebras with $qf=fp$. They centralize $X,Y$
+respectively. Write $\tau(U)$ for the trace on an invariant space
+$U$ of the action of $(p,q)$. A top exterior power corresponds to
+this trace at the Lie algebra level.
+
+\begin{lemma}
+  \label{lem:mark_perfect}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.trace_exact,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.trace_ad,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.compact_perfect,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.trace_derivative,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.image_perfect,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.deleted_perfect}
+\leanok
+\uses{lem:moment_polar_exact,thm:cartan,lem:mark_transfer}
+The trace pairing is nondegenerate on the compact Lie algebra
+$\mathfrak k$, on the compact source subalgebra
+$\mathfrak l=\{q:qf=0\}$, and on the image of the differential
+$d_f$ of the polarized source moment map. Each restricted adjoint
+action preserving one of these spaces has trace zero there.
+\end{lemma}
+\begin{proof}
+  \leanok
+Use the Cartan conjugate to test nondegeneracy on $\mathfrak k$.
+For $\mathfrak l$ compress a compact test endomorphism by the
+orthogonal projection onto $A$ on both sides. This preserves its
+trace pairing with every element of $\mathfrak l$. For $T$ in the
+radical on the differential image, the identity
+\[
+ d\,\operatorname{tr}(d_f(b)T)=2B_{\rm Hom}(b,Tf)
+\]
+puts $Tf$ in the polarized space by Lagrangian orthogonality.
+But $Tf$ preserves the grading and a polarized map reverses it.
+Thus $Tf=0$. Skewness gives $\operatorname{im}T\subset A$, while
+$T=d_f(b_0)$ maps $A$ into $\operatorname{im}f$. The orthogonal
+splitting now gives $T=0$. On each of these spaces the infinitesimal
+action is skew for a nondegenerate form and so has trace zero.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mark_trace}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.joint_lift,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.Joint.trace_joint,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.Joint.trace_kernel,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.Joint.lemma_8_22}
+\leanok
+\uses{lem:mark_perfect,lem:moment_polar_exact}
+Under regular descent, Lemma 8.22 holds as an identity of Lie
+algebra characters,
+\[
+ \tau(\mathfrak k_X)+\tau(\mathcal X)=\tau(\mathfrak k'_Y).
+\]
+\end{lemma}
+\begin{proof}
+  \leanok
+For $u\in\mathfrak k_X$, the map $fv\mapsto fuv$ is well defined
+and skew for the form on the image. Extend it to a skew
+endomorphism and take its compact part. This proves surjectivity
+of the joint Lie algebra projection onto $\mathfrak k_X$, with
+kernel $\mathfrak l$. The joint algebra is also the kernel of
+$(u,v)\mapsto vf-fu$ on $\mathfrak k\oplus\mathfrak k'_Y$.
+By Lemma 8.21 the image is $\ker d_f$. Taking traces in these two
+sequences and in the sequence of $d_f$ gives the identity by
+Lemma~\ref{lem:mark_perfect}. Trace additivity follows by choosing
+a linear section and cyclically permuting rectangular compositions.
+This argument concerns the Lie algebra and does not assert a
+character identity on disconnected stabilizers.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mark_admissible}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.trace_primitive,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.Joint.vacuum,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.Joint.lemma_8_23,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.deck,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.lemma_8_23}
+\leanok
+\uses{lem:mark_trace,lem:mark_deletion,thm:vacuum}
+Take a line and the Levi exponents of Lemma~\ref{lem:mark_deletion}.
+Impose the square condition of Definition 4.2 by equating twice
+the source differential, including its genuine factor, with
+$\tau(\mathfrak k'_Y)$. Then the output is zero or a line of the
+target half-character. In the metaplectic target the deck group
+acts by the specified genuine half-determinant.
+\end{lemma}
+\begin{proof}
+  \leanok
+A primitive determinant differentiates to the trace on the
+corresponding quotient. The sum of these traces weighted by the
+Levi exponents gives the differential after removing the
+half-determinant. Twice the vacuum differential on the two sides is
+\[
+ (q'-p')\operatorname{tr}_{V_+}p+(p_0-q_0)\operatorname{tr}_{W_+}q
+   =-\tau(\mathcal X),
+\]
+where $(p_0,q_0)$ and $(p',q')$ are the respective signatures.
+Thus twice the resulting differential equals
+$\tau(\mathfrak k_X)$ for every lift, independently of the lift.
+For a deck element use the identity source partner and evaluate
+the genuine vacuum using the odd source signature difference.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:mark_ordinary}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.scale_trace,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.deleted_cancellation,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.signature_eq,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.shape_of_fit,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.defect_even,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.proposition_9_4_ordinary,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.proposition_9_4_bd,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.proposition_9_4_cm}
+\leanok
+\uses{lem:mark_admissible,prop:mark_test,lem:gradedDescent}
+For the ordinary types the coefficient comparison in
+Proposition~\ref{prop:mark_test} holds on every regular geometric
+summand without a separate deleted-weight hypothesis. The remaining
+inputs are the orbit and its polarized representative, the line
+and Levi data of Section 9.3 satisfying Definition 4.2, the
+covering characters of Section 4.3 with the corrected sign, and
+typed diagrams recording the actual graded primitive dimensions.
+\end{theorem}
+\begin{proof}
+  \leanok
+For a $B,D$ target use the infinitesimal source operator equal to
+the grading on $A$ and zero on $\operatorname{im}f$. It is compact
+and matches the zero target operator. Its only nonzero primitive
+traces can occur at length one and are $\dim A_+$ and $-\dim A_+$.
+Lemma~\ref{lem:mark_admissible} therefore gives
+\[
+ \bigl(p_0-q_0+\mathbf 1_B+2(u_{0,+}-u_{0,-})\bigr)\dim A_+=0.
+\]
+If the positive part is empty the determinant itself is trivial.
+Otherwise this cancels the entire exponent in
+Lemma~\ref{lem:mark_deletion}. For either direction recover the
+signatures and partitions by the rank recursion on the two graded
+images of successive powers. The resulting shape and typed
+signature difference force even defect for $B,D$. Apply
+Proposition~\ref{prop:mark_test} with these actual parameters.
+\end{proof}
+
+\section{The quaternionic summands of Proposition 9.4}
+
+\begin{lemma}
+  \label{lem:mark_alternating}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.transvection,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.skew_involution,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.alternating_det,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.removed_alternating}
+\leanok
+\uses{thm:parabolic_columns,lem:mark_deletion}
+An isometry of a nondegenerate alternating form over $\mathbb C$
+has determinant one. In particular the determinants of the two
+deleted factors on a $C^*$ source are one.
+\end{lemma}
+\begin{proof}
+  \leanok
+If $B(gv,v)\ne0$, put $u=v-gv$. The transvection
+$x\mapsto x+B(u,x)u/B(u,gv)$ has determinant one. Its product
+with $g$ fixes the original fixed space pointwise and fixes the
+additional vector $v$. Induct on the codimension of the fixed
+space. In the remaining case polarization gives self-adjointness,
+hence $g^2=1$. The negative eigenspace is nondegenerate alternating
+and has even dimension. For the two deleted factors use the
+orthogonal decomposition of the source and its two grades.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:mark_star}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.survives_star,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.star_line,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.star_even,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.proposition_9_4_cStar,BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.proposition_9_4_dStar}
+\leanok
+\uses{lem:mark_alternating,thm:mark_ordinary,thm:star_theta_coeff}
+For either quaternionic type, under the linear form of the source
+admissibility condition, the geometric summand at a matching pair is
+a line of the target half-character. With the two actual signatures
+and the actual defect, its coefficient is one in the corrected
+quaternionic rule.
+\end{theorem}
+\begin{proof}
+  \leanok
+For $C^*$ target the kernel computation is the general linear one
+of Theorem~\ref{thm:mark_ordinary}, with no genuine factor. For
+$D^*$ target every kernel determinant is one by
+Lemma~\ref{lem:mark_alternating}. In both cases the source line
+survives. The residual signed pair has equal entries for a $D^*$
+source and two even entries for a $C^*$ source. Its total, equal
+to the defect, is even. The markings are forced by the absolute
+entries. Apply the quaternionic coefficient formulas.
+\end{proof}
+
+\section{From signed incidence to the full coefficient test}
+
+\begin{lemma}
+  \label{lem:mark_orbit}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Graded.graded_head,BMSZ.ClassicalSpace.PolarOrbit.Graded.GradedHead.equiv,BMSZ.ClassicalSpace.PolarOrbit.Graded.graded_equiv,BMSZ.ClassicalSpace.PolarOrbit.Graded.isometry,BMSZ.ClassicalSpace.PolarOrbit.Graded.same_iff,BMSZ.ClassicalSpace.PolarOrbit.Graded.orbit_iff}
+\leanok
+\uses{lem:orbit_jordan,lem:jordan_match,lem:gradedDescent}
+Two nilpotents in $\mathfrak p$ are conjugate by the actual complex
+compact group precisely when their two graded primitive dimensions
+agree in every length. Equivalently their signed diagrams agree as
+functions, so final zero rows do not matter.
+\end{lemma}
+\begin{proof}
+  \leanok
+Average a projection onto the lower subspace of each Jordan head
+with its conjugate by the grading $S$. This gives graded complements.
+For length $n+1$, the map $X^n$ from such a head identifies grade $c$
+with grade $(-1)^n c$ in the bottom quotient. Choose linear
+isomorphisms of both head grades and extend them along the strings.
+The resulting intertwiner respects $S$. Its ratio of bilinear forms
+is invertible, self-adjoint and commutes with both $S$ and $X$.
+Correct the intertwiner by the inverse of a polynomial square root
+of the ratio. Conversely a graded intertwiner carries each graded
+kernel intersection onto the corresponding intersection and therefore
+preserves the dimensions of the quotients.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mark_incidence}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Graded.source_fit,BMSZ.ClassicalSpace.PolarOrbit.Graded.size_quotient,BMSZ.ClassicalSpace.PolarOrbit.Graded.isometry_to,BMSZ.ClassicalSpace.PolarOrbit.Graded.embed,BMSZ.ClassicalSpace.PolarOrbit.Graded.left_lift,BMSZ.ClassicalSpace.PolarOrbit.Graded.incidence,BMSZ.ClassicalSpace.PolarOrbit.Graded.regular_incidence}
+\leanok
+\uses{lem:mark_orbit,lem:gradedDescent,lem:polar_transitivity,thm:mark_ordinary}
+Fix two nilpotents $X,Y$ in the respective noncompact summands for
+any of the six dual pairs. Assume their signed diagrams $F,E$ satisfy
+the row conditions. A polarized map $f$ with $f^* f=X$, $f f^*=Y$
+and nondegenerate image exists if and only if $F$ descends to $E$.
+For the regular pair of shapes the last condition on the image is automatic.
+\end{lemma}
+\begin{proof}
+  \leanok
+The direct implication follows from graded descent. Conversely the
+form $B(v,Xw)$ on $V/\ker X$ is nondegenerate, with the source
+symmetry and grading signs, using the negative quotient grading.
+Its two graded dimensions are the signature of the tail of $F$.
+The difference from the source signature satisfies the source row
+conditions. Choose a complementary classical space of exactly that
+signature, allowing zero in either coordinate. The orthogonal sum is
+graded linearly isomorphic to the source. Correct the form by the
+polynomial square root argument on the source, which requires no real
+structure on the auxiliary quotient. Restrict to the quotient and
+precompose with the quotient map. This gives the left moment $X$.
+The graded formula for the right moment recovers $E$ in every length,
+including the extra pair in length one. Conjugate on the source by
+Lemma~\ref{lem:mark_orbit} to reach the specified $Y$. The regular
+rank bound forces $\ker f=\ker X$ for every matching map.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:mark_global}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Graded.even_defect,BMSZ.ClassicalSpace.PolarOrbit.Graded.global_bd,BMSZ.ClassicalSpace.PolarOrbit.Graded.global_cm,BMSZ.ClassicalSpace.PolarOrbit.Graded.global_cStar,BMSZ.ClassicalSpace.PolarOrbit.Graded.global_dStar}
+\leanok
+\uses{lem:mark_incidence,thm:mark_ordinary,thm:mark_star,thm:theta_ordinary_coeff,thm:star_theta_coeff}
+Fix the two real forms, the regular shapes and a source line with
+the vacuum, determinant and admissibility data of
+Theorems~\ref{thm:mark_ordinary} and~\ref{thm:mark_star}.
+For any source and target matrices of these shapes, the coefficient
+in corrected (9.31) or (9.32) is one precisely if there exists a
+polarized matching map whose geometric coinvariant is nonzero and
+has the prescribed target mark. It is zero otherwise.
+For the quaternionic types the marked test reduces to nonvanishing.
+\end{theorem}
+\begin{proof}
+  \leanok
+In the four cases with a half-defect, the source signature and the
+signature of the target tail each have even total, whether or not
+there is incidence. When signed descent fails, the coefficient
+formulas give zero. Otherwise Lemma~\ref{lem:mark_incidence} produces a
+matching map. On every such map the local calculation gives the same
+coefficient. Hence the existential test is independent of the choice
+of matching map and contributes one summand, with no count of maps.
+\end{proof}
+
+\section{All signed diagrams on a fixed classical space}
+
+\begin{lemma}
+  \label{lem:mark_strings}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Graded.signature_sum,BMSZ.ClassicalSpace.PolarOrbit.Graded.diag_shift,BMSZ.ClassicalSpace.PolarOrbit.Graded.grading_form,BMSZ.ClassicalSpace.PolarOrbit.Graded.grading_size,BMSZ.ClassicalSpace.PolarOrbit.Graded.row_next,BMSZ.ClassicalSpace.PolarOrbit.Graded.Frame.piece,BMSZ.ClassicalSpace.PolarOrbit.Graded.matrix,BMSZ.ClassicalSpace.PolarOrbit.Graded.columns}
+\leanok
+\uses{thm:signed_exists,lem:mark_incidence}
+Every signed diagram of the prescribed type and signature occurs as
+the graded primitive dimensions of a nilpotent in the specified
+$\mathfrak p$, with precisely the prescribed complex columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+Use the row models for the specified signs in every length $n+1$.
+On each string use the skew shift towards position zero and the
+diagonal grading acting on position $j$ as $(-1)^j S_n$, with $S_n$
+the grading of the row model. This grading anticommutes with the shift.
+The opposite positions $j,n-j$ contribute the product $(-1)^n$,
+giving exactly the multiplier $d$ of the ambient form. Summing the
+alternating grade dimensions gives the signature of the diagram.
+The graded isometry of Lemma~\ref{lem:mark_incidence} transports the
+model onto the given space. At the kernel of the shift, membership
+in the image of its $n$th power means exactly that all positions
+belonging to strings shorter than $n+1$ vanish. Projection to the
+zero position of the length $n+1$ string is onto its multiplicity
+space in each grade, with kernel the next intersection. This includes
+absent lengths and the empty family. The rank formula gives the columns.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:mark_classification}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Graded.head_nondegenerate,BMSZ.ClassicalSpace.PolarOrbit.Graded.grade_nondegenerate,BMSZ.ClassicalSpace.PolarOrbit.Graded.paired,BMSZ.ClassicalSpace.PolarOrbit.Graded.even_dim,BMSZ.ClassicalSpace.PolarOrbit.Graded.row_ok,BMSZ.ClassicalSpace.PolarOrbit.Graded.matrix_iff,BMSZ.ClassicalSpace.PolarOrbit.Graded.classify}
+\leanok
+\uses{lem:mark_strings,lem:mark_orbit,lem:mark_alternating}
+The signed diagrams of Definition 9.1, with the specified signature
+and columns, classify all complex compact orbits of nilpotents in
+$\mathfrak p$ with those columns.
+\end{theorem}
+\begin{proof}
+  \leanok
+On a graded head of length $n+1$ use $B(u,X^n v)$. A vector
+orthogonal to all heads in this length pairs trivially with the
+whole kernel of $X^{n+1}$, since the lower subspace already pairs
+trivially. Orthogonality to that kernel places $X^n v$ in the next
+image and hence $v$ in the lower subspace. Thus the form is
+nondegenerate. Its grading multiplier is $d(-1)^n$. For multiplier
+$-1$ the two grades pair perfectly. For multiplier $1$ the restrictions
+are nondegenerate and, when $\epsilon(-1)^n=-1$, alternating. In the
+latter case the determinant of minus the identity is one on each
+grade by Lemma~\ref{lem:mark_alternating}, giving even dimensions.
+These are all the row conditions. Reading through any vanishing
+power produces the signed diagram, with zero entries thereafter.
+Apply Lemmas~\ref{lem:mark_strings} and~\ref{lem:mark_orbit} for
+existence and uniqueness up to conjugacy.
+\end{proof}
+
+\section{Determinant character twists on the graded modules}
+
+\begin{lemma}
+  \label{lem:mark_characters}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Characters.sheet_product,BMSZ.ClassicalSpace.PolarOrbit.Characters.factor_product,BMSZ.ClassicalSpace.PolarOrbit.Characters.character,BMSZ.ClassicalSpace.PolarOrbit.Characters.reading}
+\leanok
+\uses{lem:mark_transfer,lem:mark_grade,thm:mark_classification}
+In the orthogonal case let $p,q\geq0$. Multiplying any source
+character with primitive determinant data by
+$\det(g|_{V_+})^p\det(g|_{V_-})^q$ changes its label by (9.17) with
+signs $((-1)^p,(-1)^q)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+Iterate the determinant identity for each consecutive pair of power
+images down to any vanishing power. A primitive determinant in grade
+$+$ and length $n+1$ occurs with exponent
+$p\lfloor(n+2)/2\rfloor+q\lfloor(n+1)/2\rfloor$.
+In grade $-$ interchange $p,q$. Empty factors have determinant one
+and their exponents may be set to zero. Add these exponents to the
+original determinant expression on the whole centralizer. For even
+$n$ their parities give exactly the two entries of (9.17).
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mark_quadratic}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Characters.native_det,BMSZ.ClassicalSpace.PolarOrbit.Characters.native_grade,BMSZ.ClassicalSpace.PolarOrbit.Characters.quadratic}
+\leanok
+\uses{lem:mark_characters}
+The choices $(1,1)$ and $(0,1)$ are the full and negative-block
+determinant on the actual compact group. Any character of the real
+cover with either prescribed compact restriction has square one on
+the full group.
+\end{lemma}
+\begin{proof}
+  \leanok
+Decompose the defining space into the two eigenspaces. For the second
+character extend the negative block by the identity on the positive
+block. The form is nondegenerate on each grade, so the compact
+character has square one and is trivial on the covering kernel.
+In a matrix polar decomposition the positive factor is conjugate
+to its inverse by the compact Cartan element. Lifting this equality
+changes it by a kernel element, which has character one. Hence the
+character of the positive lift has square one as well.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:mark_character_laws}
+\lean{BMSZ.ClassicalSpace.PolarOrbit.Characters.filtered,BMSZ.ClassicalSpace.PolarOrbit.Characters.GradedLaw,BMSZ.ClassicalSpace.PolarOrbit.Characters.Realization,BMSZ.ClassicalSpace.PolarOrbit.Characters.characterLaw}
+\leanok
+\uses{lem:mark_quadratic,lem:graded_twist,thm:typed_twist}
+Assume the cycle of a filtered representation is read on a good
+filtration, the remaining domain conditions are stable under
+quadratic unitary twists, and the defining paths satisfy the
+doubling law. If the graded cycle assignment obeys the two compact
+twist laws, both character laws of the induction hold.
+\end{theorem}
+\begin{proof}
+  \leanok
+The characters are quadratic by Lemma~\ref{lem:mark_quadratic}.
+Reuse the same good filtration by Lemma~\ref{lem:graded_twist}.
+On representatives of graded elements the new compact action is
+the old action multiplied by the scalar character. Apply the graded
+cycle rule for each of the two compact restrictions.
+\end{proof}
+
+\subsection{A dense equivariant Fock embedding}
+
+\begin{lemma}[Fock map from a vacuum vector]
+  \label{lem:fock_universal}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.realize, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.realize_injective, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.realize_derived, BMSZ.Analysis.SectionTen.Moment.Fock.Oscillator.realize_action}
+  \leanok
+  \uses{lem:fock_generators,lem:fock_quantization}
+  Let $E=\operatorname{Hom}_{\mathbb C}(W,V)$ have its Howe form $B$,
+  and let $\beta$ identify $\mathbb C^\iota$ with the annihilation
+  subspace. Write $R$ for the polynomial Heisenberg operators.
+  For a complex module $Z$ with linear operators $\rho(w)$ satisfying
+  $[\rho(w),\rho(u)]=2i B(w,u)\operatorname{id}$ and a vector $v$
+  killed by $\rho(\beta z)$ for every $z$, there is a linear map
+  \[
+     \phi:\mathbb C[X_i:i\in\iota]\to Z,\qquad
+     \phi(1)=v,\qquad \phi(R(w)p)=\rho(w)\phi(p).
+  \]
+  If $v\ne0$ the map is injective. It intertwines symmetric quadratic
+  quantizations. Two covariant actions covering the same linear
+  transformation intertwine through $\phi$ if they agree through
+  $\phi$ on $1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose creation vectors $y_i$ with $R(y_i)p=X_i p$.
+  They span the creation space. Indeed, the coefficients of $R(y)1$
+  give the desired expansion for a creation vector $y$, since the
+  difference pairs trivially with the annihilation space and the two
+  summands are complementary Lagrangians. Evaluate $p$ at the commuting
+  $\rho(y_i)$ and apply the result to $v$. The expansion proves
+  intertwining on $1$. Commuting one generator past a coordinate
+  proves it on all monomials. The kernel is closed under every partial
+  derivative, so a nonzero kernel contains a nonzero constant.
+  In Lean the induction uses a strict upper bound on the degrees in
+  the support and the coefficient formula for partial derivatives.
+  The quadratic assertion follows term by term in the dual-basis
+  formula. For the group assertion use covariance and the same
+  induction on coordinate multipliers.
+\end{proof}
+
+\begin{theorem}[The real Schrödinger realization of the polynomial module]
+  \label{thm:fock_schrodinger}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.realOp, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.complexOp, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.op, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.op_vec}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.split_vec, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.symp_vec, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.symp_dot, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.kills}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.first, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.mixed, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.last, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.commutator}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.ccr, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.momentum_axis, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.covariance, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.embedding}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.linearize, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.linearize_source, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.linearize_target}
+  \leanok
+  \uses{lem:fock_universal,thm:fock_schwartz,thm:heisenberg_vacuum,lem:heisenberg_rotation,prop:symplectic_frame,thm:fock_realization}
+  In a real adapted frame $D$ there is an injective Fock map into
+  $\mathcal S(\mathbb R^\ell)$ with dense range in its Schwartz topology.
+  It sends $1$ to the normalized Gaussian. For a dual-pair action
+  implementing the Heisenberg transformations it intertwines each
+  compact action with the polynomial pullback twisted by the
+  corresponding vacuum character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On a real vector $x=(q,p)$ take
+  $d(x)=\sqrt2\,\partial_q+i\sqrt2\,p\cdot u$ in the variable $u$,
+  and extend complex linearly via $D$. The adapted metric and the
+  reality of $B$ on fixed vectors give
+  $B(Dx,Dy)=\langle(-p,q),y\rangle$. The position operators commute
+  by symmetry of the second Fréchet derivative. The momentum
+  operators commute by pointwise multiplication. The product rule
+  gives $[\sqrt2\,\partial_q,i\sqrt2\,p\cdot u]=2i\,p\cdot q$,
+  proving the bracket on the real phase space and hence on its
+  complexification. The Gaussian satisfies
+  $(d(x)-i d(-p,q))v=0$. Since $D(-p,q)=-L Dx$, every vector in
+  the $-i$ eigenspace acts by zero on $v$. Apply the preceding lemma.
+  The image is stable under all momentum operators, giving Schwartz
+  density by Theorem~\ref{thm:fock_schwartz}. Differentiating
+  implementer covariance on real Heisenberg lines and extending
+  complex linearly gives the required covariance on the Schwartz
+  side. On the polynomial side it is the pullback calculation.
+  The common compact projection and vacuum scalar now imply
+  intertwining.
+\end{proof}
+
+\begin{theorem}[The upper bound from real path data]
+  \label{thm:fock_real_upper}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.smooth_action, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.WeylAlong, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.WeylAlong.diff, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.WeylAlong.act}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.WeylAlong.combine, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.WeylAlong.source, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.noncompact, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.traceJoint}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.traceData, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.InfinitesimalData.target_eq, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.CompactAgreement, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.witness}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.Upper.of_schrodinger}
+  \leanok
+  \uses{thm:fock_schrodinger,thm:fock_analytic,lem:fock_covariance,thm:fock_realization}
+  In the setting of Theorem~\ref{thm:fock_analytic} the witnesses
+  for the algebraic lift, its comparison map and all the equivariance
+  tests can be constructed from the following real representation
+  data. Use an adapted dual-pair frame and Heisenberg covariance,
+  with matching compact projections and vacuum scalars. On each
+  side take one-parameter subgroups with phase matrices $Z_k$.
+  Their prescribed complex combinations must give the action of
+  the trace directions on $E$. Assume the Weyl normalization
+  \[
+    \left.\frac{d}{dt}\right|_{t=0}\lambda(S(\gamma_k(t))u)
+       =\lambda\left((4i)^{-1}
+        \sum_j \rho(Z_k e_j)\rho(e^j)u\right)
+  \]
+  for Schwartz vectors $u$ and continuous linear tests $\lambda$,
+  in the dual-basis convention of Lemma~\ref{lem:fock_quantization}.
+  These hypotheses suffice for the graded upper bound with the same
+  source filtration, geometric, multiplicity and cycle hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Index the algebraic relations by the full compact action and the
+  noncompact trace directions. The latter preserve the algebraic
+  union of the source filtration since they raise degree by at most
+  one. Linearity of quantization identifies their combinations on
+  the oscillator. For a source curve the inverse is the curve at
+  $-t$, so its derivative contributes the negative of the source
+  derivative in the coinvariant calculation. Summing the derivative
+  pairs gives the required relation. On the target the group law
+  translates each derivative at zero to any $t$. Iteration on the
+  resulting Schwartz vector gives weak smoothness in all orders.
+  The quadratic intertwining formula and normal ordering identify
+  the derivative with the target operator. Thus the actual dense
+  embedding gives the comparison of Theorem~\ref{thm:fock_analytic}.
+  The proof requires no hypothesis of a surjection on associated
+  graded modules. The compact character identification and the
+  Weyl normalization concern the chosen lift of the real group
+  action and remain explicit inputs.
+\end{proof}
+
+\subsection{Infinitesimal action from the real matrix group}
+
+\begin{lemma}[Propagation of one scalar test]
+  \label{lem:fock_path}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.op_continuous, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.opCLM, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.adjoint, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.quad}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.quad_continuous, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.quadCLM, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.quad_bracket, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pairCLM}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pairCLM_apply, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.shift, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.variation}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Derives, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.translate, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.dual_vacuum, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Normalized}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.slopeWave, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.slope_bounded, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.slope_iff, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.weak_closure}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.derives_smul, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.derives_add, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.derives_vacuum, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.dense_derives}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.move_pair, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.orbit_derivative, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.orbit_integral, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.integral}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.test, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.normalized_test}
+  \leanok
+  \uses{thm:fock_schrodinger,lem:fock_quantization,lem:schwartz_complete,thm:open_frechet_integral}
+  Suppose a strongly continuous one-parameter group of unitary Schwartz
+  implementers $T_t$ covers real symplectic matrices $g_t$, with
+  $g_0=1$ and matrix derivative $Z$ at zero. Let $Q$ be the quadratic
+  operator for $Z$ from Theorem~\ref{thm:fock_real_upper}, let $v$ be
+  the normalized vacuum and put $a(t)=\langle T_t v,v\rangle$, using
+  the pairing linear in the first variable. Assume
+  \[
+    a'(0)=\langle Qv,v\rangle,\qquad
+    2(1-\operatorname{Re}a(t))\le M^2 t^2
+  \]
+  near zero. Then for every Schwartz vector $u$ and every continuous
+  linear functional $\lambda$ on the Schwartz space,
+  $\left.\frac{d}{dt}\right|_{0}\lambda(T_t u)=\lambda(Qu)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The infinitesimal Heisenberg operators $\rho(x)$ and $Q$ are
+  continuous on the Schwartz space. Differentiating unitarity along
+  the real Heisenberg lines gives $\rho(x)^*=-\rho(Jx)$ after
+  complexification. Covariance gives the identity
+  \[
+    T_t\rho(x)u-\rho(x)T_tu=\rho((g_t-1)x)T_tu .
+  \]
+  Its right side has weak derivative $\rho(Zx)u$ at zero by a
+  finite basis expansion and continuity. Also
+  $[Q,\rho(x)]=\rho(Zx)$. If $x$ is a creation vector then
+  $\rho(Jx)v=0$. Moving $\rho(x)$ across the pairing therefore gives
+  the predicted derivative of $\langle T_t v,\rho(x)w\rangle$ for
+  every $w$. The scalar test supplies the constant polynomial.
+  The polynomial image is dense and
+  $\|(T_t v-v)/t\|_2\le |M|$, so approximation gives the derivative
+  against every Schwartz test vector. The same covariance identity
+  propagates the derivative to all polynomials in the first variable.
+
+  Translate by the group law and integrate the derivative on a
+  compact interval. For each Schwartz test vector $w$ this gives
+  \[
+    \langle T_t u-u,w\rangle
+       =\int_0^t\langle T_s Qu,w\rangle\,ds .
+  \]
+  Both sides are continuous in $u$, since one may move $T_s$ across
+  the pairing as $T_{-s}$. Thus the identity holds on the full
+  Schwartz space. The right side is a pairing with the Fréchet
+  integral of the continuous orbit. Nondegeneracy gives the vector
+  identity. Apply $\lambda$ and differentiate the scalar integral.
+\end{proof}
+
+\begin{lemma}[The scalar tests on a reversible path]
+  \label{lem:fock_reflection}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.op_quarter, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.quad_orthogonal, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.odd}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.reverses, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.polar, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.scalar, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.real}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.scalar_zero, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.scalar_cont, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.near, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.tangent}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.firstMatrix, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.quotientMatrix, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.op_limit, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.uniform}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.coordinates, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.modulus_bound, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.scalar_le, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.stationary}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.normalized, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Line.Reflection.test}
+  \leanok
+  \uses{lem:fock_path,lem:symplectic_diagonal,lem:symplectic_cover,lem:heisenberg_commutant,lem:heisenberg_rotation,lem:vacuum_cartan}
+  Suppose $g_{s+t}=g_sg_t$, $g_tL=Lg_{-t}$, and a compact
+  implementer conjugates $T_t$ to $T_{-t}$. Then both scalar
+  conditions of Lemma~\ref{lem:fock_path} hold.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiation gives $ZL=-LZ$. On the vacuum,
+  $\rho(Lx)v=i\rho(x)v$. Use the adjoint formula to see that
+  replacing both dual-basis vectors by their $L$-images negates
+  each summand of $\langle Qv,v\rangle$. Since this simultaneous
+  replacement preserves the contraction, $\langle Qv,v\rangle=0$.
+
+  The compact implementer preserves the vacuum line. Thus
+  $a(t)=a(-t)=\overline{a(t)}$, and $a(t)=|a(t)|$ near zero.
+  In the real frame the phase matrix is self-adjoint by reversal,
+  and positive since it is the square of the self-adjoint invertible
+  matrix at time $t/2$. Orthogonal symplectic diagonalization gives
+  reciprocal pairs $e^{\pm w_j}$ with $w_j\ge0$. Uniqueness up to a
+  scalar phase of the implementing operator gives
+  \[
+    |a(t)|=\exp\left(-\tfrac12\sum_j\log\cosh w_j\right).
+  \]
+  The finite-dimensional derivative yields
+  $\|g_t-1\|_{\mathrm{op}}\le B|t|$ locally in the real frame.
+  Apply this to the expanding eigenvectors. Since
+  $\log\cosh w\le\cosh w-1\le(e^w-1)^2$ for $w\ge0$,
+  \[
+    2(1-|a(t)|)\le\sum_j\log\cosh w_j\le \ell B^2 t^2 .
+  \]
+  This proves the required bound and $a'(0)=0$, also in rank zero.
+\end{proof}
+
+\begin{theorem}[The upper bound from defining matrix derivatives]
+  \label{thm:fock_axes}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis.inverse, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis.matrix, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis.matrix_zero}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis.matrix_add, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis.matrix_reflect, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis.reverse, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axis.conjugate}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pushSource, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pushTarget, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pushSource_eq, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pushTarget_eq}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.sourceLine, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.targetLine, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.compact_unitary, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.compact_L}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.sourceReflection, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.targetReflection, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.Axes, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.WeylAlong.source_axes}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.WeylAlong.target_axes, BMSZ.Analysis.SectionTen.InductionStep.Upper.of_axes}
+  \leanok
+  \uses{lem:fock_reflection,thm:fock_real_upper,prop:symplectic_frame}
+  For each defining group assume a Hausdorff topological group
+  mapping to the real matrix group with finite kernel and with a
+  preimage of its Cartan element $L$. Choose continuous one-parameter
+  subgroups whose defining matrices have derivatives $X_j$ in the
+  noncompact Cartan summand. Their specified linear combinations
+  must give the trace directions of the filtration. Under these
+  assumptions the Weyl differentiation hypotheses in
+  Theorem~\ref{thm:fock_real_upper} follow from Heisenberg covariance.
+  The remaining compact projection and vacuum character comparisons,
+  and the source, multiplicity and geometric inputs of that theorem,
+  are retained.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a defining matrix path $b(t)$ and $X=b'(0)$ we have
+  $XL+LX=0$. Thus $b(t)Lb(t)$ has zero derivative at zero and,
+  by the one-parameter group law on both sides, at every $t$.
+  It equals $L$. If $\gamma(t)$ is the original path and $k$ lifts
+  $L$, then $\gamma(t)k\gamma(t)k^{-1}$ is a continuous path in the
+  finite kernel starting at $1$, hence is constant. This proves
+  exact reversal in the covering group.
+
+  On $E=\operatorname{Hom}(W,V)$ the two matrix actions are
+  $f\mapsto b(t)f$ and $f\mapsto f b(-t)$. Their derivatives are
+  $f\mapsto Xf$ and $f\mapsto-fX$, respectively. The Howe complex
+  structure uses the Cartan elements on both defining spaces, so
+  both phase actions satisfy reversal. The lift of $k$ acts by a
+  compact implementer. Apply the two previous lemmas and take the
+  specified linear combinations. This gives the Weyl test on the
+  entire Schwartz space in both directions and proves the upper
+  bound.
+\end{proof}
+
+\section{Construction of the additive graded assignment from reduced fibres}
+
+\begin{lemma}
+  \label{lem:cycle_thickening}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Data.total_add,BMSZ.Analysis.SectionTen.Moment.Cycle.Data.total_compare,BMSZ.Analysis.SectionTen.Moment.Cycle.Data.associated,BMSZ.Analysis.SectionTen.Moment.Cycle.Data.thin}
+  \leanok
+  \uses{def:moment_cycle,lem:theta_layers}
+  Let $I$ be an ideal of a commutative ring $S$. Consider a class of
+  modules with additive operators closed under equivariant subquotients,
+  with $IM$ stable and $I^nM=0$ for some $n$ depending on $M$.
+  A positive additive reading $r$ on objects killed by $I$, vanishing
+  on zero objects, extends to an additive assignment on this class.
+  Its value is the sum of $r$ on successive $I$-adic layers.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $v_0=0$ and $v_{n+1}(M)=r(M/IM)+v_n(IM)$.
+  In a short exact sequence with middle term $M$, subobject $L$ and
+  quotient $N$, put $U=L\cap IM$. The sequences on $IM$ and $M/IM$
+  have left terms $U$ and $L/U$, respectively. Compare these to the
+  sequences $IL\subset U$ and $U/IL\subset L/IL$. The correction term
+  $U/IL$ is killed by $I$, so its two readings cancel. This proves
+  additivity by induction on the annihilating exponent of $M$.
+  A second induction proves independence of the exponent. Positivity
+  follows layer by layer.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:cycle_extension}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.intertwine,BMSZ.Analysis.SectionTen.Moment.Cycle.extends_stable,BMSZ.Analysis.SectionTen.Moment.Cycle.valid_iff,BMSZ.Analysis.SectionTen.Moment.Cycle.valid_short,BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.read_eq}
+  \leanok
+  \uses{thm:fock_dense,lem:polar_modules}
+  Suppose the compact lifts cover the real compact group. The domain
+  of Noetherian polynomial modules killed by a power of the orbit ideal
+  and admitting an algebraic extension after the specified vacuum twist
+  is closed under compact-equivariant subquotients. The extension is unique.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference on a vector between the two composites of a compact
+  intertwiner and the twisted actions is a vector-valued polynomial.
+  It vanishes on the real compact group, hence on the complex group.
+  Cancel the common nonzero vacuum factor, and take the identity map
+  for uniqueness. The same argument modulo a stable submodule shows
+  that stability extends. Restrict and pass to the quotient, transporting
+  the polynomial actions along the inclusion and projection isomorphisms.
+  Noetherianity and the annihilator bound pass to both end terms.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:cycle_formula}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.associated,BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.domain,BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.thin,BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.formula}
+  \leanok
+  \uses{lem:cycle_thickening,lem:cycle_extension,prop:polar_formula}
+  A positive additive reading on the reduced algebraic modules of
+  the preceding lemma defines the graded cycle assignment on exactly
+  that domain. If the reading agrees with the sum over the specified
+  point fibres, the resulting assignment satisfies the orbit formula
+  used for the target of the theta bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the reading using the unique extension. Compact exact sequences
+  become equivariant exact sequences for the complex group. Apply
+  Lemma~\ref{lem:cycle_thickening}. The criterion for validity is the domain
+  just given, and on the first layer the assignment agrees with the original
+  reading. These give the two clauses of the orbit formula.
+\end{proof}
+
+\section{Exact fibres on the open orbits}
+
+\begin{lemma}
+  \label{lem:cycle_open}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.layer_minor,BMSZ.Analysis.SectionTen.Moment.Cycle.rows_of_layers,BMSZ.Analysis.SectionTen.Moment.Cycle.orbit_open}
+  \leanok
+  \uses{lem:moment_rank,thm:mark_classification}
+  For $x\in\mathfrak p$ with prescribed Jordan columns there is a polynomial
+  $f$ with $f(x)=1$ such that every point $y\in\mathfrak p$ satisfying the
+  same upper rank bounds and $f(y)\ne0$ belongs to $K_{\mathbb C}x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $n$ strictly below the column count and each grading sign $a$,
+  project $y^n$ to the $a$-eigenspace. The image is exactly the intersection
+  of the eigenspace with $\operatorname{im} y^n$. Choose inputs and dual
+  coordinates giving the identity matrix on a basis of this image at $x$.
+  Take $f$ to be the product of the corresponding minors. On its nonvanishing
+  locus the two graded ranks are at least those at $x$. Their sum is bounded
+  above by its value at $x$, so both agree. Higher ranks vanish.
+  Subtracting successive ranks recovers the dimensions of the two graded
+  kernel pieces and then of their primitive quotients. Apply the graded
+  orbit classification.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:cycle_fibre}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.constant,BMSZ.Analysis.SectionTen.Moment.Cycle.basis_lift,BMSZ.Analysis.SectionTen.Moment.Cycle.basis_independent,BMSZ.Analysis.SectionTen.Moment.Cycle.lifts,BMSZ.Analysis.SectionTen.Moment.Cycle.Seq.clear,BMSZ.Analysis.SectionTen.Moment.Cycle.Seq.fibre_pre,BMSZ.Analysis.SectionTen.Moment.Cycle.Seq.fibre}
+  \leanok
+  \uses{lem:cycle_open,lem:graded_fibre,lem:polar_modules}
+  Let $0\to L\xrightarrow{j}M\xrightarrow{q}N\to0$ be a short exact
+  sequence of equivariant polynomial modules, with $N$ finitely generated
+  and $M$ annihilated by the reduced orbit ideal. At every point $x$
+  of the prescribed Jordan shape its fibre sequence is exact, equivariantly
+  for every family of stabilizer elements.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $\mathfrak m$ for the point ideal. Lift a basis of $N_x$ to
+  $b_i\in N$. The determinant trick applied to their span gives a polynomial
+  $a$ with $a(x)=1$ such that $aN\subseteq\sum_i S b_i$, where $S$ is the
+  polynomial ring. At all points of the rank locus where $fa$ is nonzero,
+  Lemma~\ref{lem:cycle_open} and transport of fibres give the same dimension.
+  Thus the $b_i$ remain a basis there. For every relation $\sum_i r_i b_i=0$,
+  each $fa r_i$ vanishes on the entire rank locus, hence annihilates $M$.
+  Lift the $b_i$ to $M$ and call their span $T$. We have
+  $aM\subseteq T+\ker q$ and $fa(T\cap\ker q)=0$. If $j(z)\in\mathfrak m M$,
+  then $a j(z)$ belongs to $(T\cap\ker q)+\mathfrak m\ker q$. Therefore
+  $fa^2z\in\mathfrak m L$, and $z\in\mathfrak m L$ because $fa^2(x)=1$.
+  This proves injectivity. The remaining assertions follow from
+  $q(\mathfrak mM)=\mathfrak mN$ and equivariance on representatives.
+\end{proof}
+
+\section{A marked-cycle reading on the full graded domain}
+
+\begin{lemma}
+  \label{lem:cycle_probes}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.StringHead.project,BMSZ.ClassicalSpace.PolarOrbit.Joint.select,BMSZ.ClassicalSpace.PolarOrbit.joint_exists,BMSZ.ClassicalSpace.PolarOrbit.row_tests}
+  \leanok
+  \uses{lem:mark_probe,lem:mark_strings}
+  For a fixed nilpotent $x\in\mathfrak p$, the nonempty graded primitive
+  factors with $d=\epsilon=(-1)^n$ admit simultaneous commuting determinant
+  tests of order two in the stabilizer. Here $n$ is one less than the
+  string length. Their lifts to a cover need only satisfy these relations
+  after projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use one reflection on a nondegenerate string for each factor. Given
+  a new anisotropic primitive witness $w$ in degree $(m,b)$ and an
+  earlier reflection $g$ in a different degree, replace $w$ by $w+gw$.
+  The difference $(1-g)x^m w$ belongs to the earlier string and the
+  graded kernel end in degree $(m,b)$. The kernel in the earlier string
+  is its bottom line. If the difference is nonzero, the bottom line has
+  grade $b$ and lies in the image of $x^{m+1}$ because the two degrees
+  differ. Consequently the difference pairs to zero with $w$. The
+  pairing of the new witness with its $m$th image is four times the
+  original pairing. Project successively for all earlier reflections.
+  Their commutativity preserves the fixed vectors already obtained.
+  The resulting string is fixed pointwise by every earlier reflection,
+  so its reflection commutes with them all. Nilpotence bounds the list
+  of degrees. Choose lifts by surjectivity of the cover.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:cycle_signs}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.system,BMSZ.Analysis.SectionTen.Moment.Cycle.System.dimension,BMSZ.Analysis.SectionTen.Moment.Cycle.Seq.multiplicity,BMSZ.Analysis.SectionTen.Moment.Cycle.diagram_bit,BMSZ.Analysis.SectionTen.Moment.Cycle.signs_forget,BMSZ.Analysis.SectionTen.Moment.Cycle.signs_add}
+  \leanok
+  \uses{lem:cycle_probes,lem:polar_modules}
+  Write $\eta$ for the character divided out of the stabilizer action
+  in Section 9.3. Assume $\eta(g^{-1})$ equals the vacuum factor on the
+  kernel of the cover. On an algebraic fibre the normalized probes act
+  by commuting involutions. The joint sign multiplicities are additive
+  and sum to the dimension of the fibre. Marking the tested rows by these
+  signs and keeping other rows positive gives an integral positive cycle.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the kernel the vacuum-twisted action is the identity by polynomial
+  dependence on the underlying matrix. The normalized action therefore
+  descends. For one more probe $T$ and prescribed sign $c$, apply
+  $(1+cT)/2$ to a lift of a joint eigenvector. This preserves earlier
+  eigenconditions and the given image, proving surjectivity on the joint
+  eigenspace. The kernel is the corresponding joint eigenspace of the
+  submodule. The two signs split the preceding space as a direct sum.
+  Summing over all signs proves the dimension assertion, including the
+  empty family. The absolute values of the marked entries recover the
+  original widths. The construction respects isomorphisms by transport
+  of simultaneous eigenspaces.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:cycle_assignment}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Placed.index,BMSZ.Analysis.SectionTen.Moment.Cycle.Indexed.term_add,BMSZ.Analysis.SectionTen.Moment.Cycle.Indexed.reduced,BMSZ.Analysis.SectionTen.Moment.Cycle.Indexed.forgets,BMSZ.Analysis.SectionTen.Moment.Cycle.Indexed.table,BMSZ.Analysis.SectionTen.Moment.Cycle.Indexed.formula}
+  \leanok
+  \uses{thm:cycle_formula,thm:cycle_fibre,lem:cycle_signs}
+  For a list of orbit representatives in $\mathfrak p$ of the given
+  Jordan shape indexed by their signed rows, take the reduced orbit
+  ideal and the normalized character above. This gives a positive
+  additive marked assignment with the stated orbit formula. Forgetting
+  the marks on reduced modules gives precisely the signed cycle weighted
+  by fibre dimensions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sum the simultaneous sign readings over the given points. Apply
+  Theorem~\ref{thm:cycle_fibre} and Lemma~\ref{lem:cycle_signs} to each
+  summand, then extend to thickenings by Theorem~\ref{thm:cycle_formula}.
+  The two sums for the weak and orbit formulae use the same representatives
+  by a finite reindexing. On arbitrary stabilizer representations this
+  is a positive reading through a finite subgroup. No injectivity on the
+  entire Grothendieck group is asserted.
+\end{proof}

@@ -30,8 +30,8 @@ chapter derives the estimates, including the endpoint in the induction.
    e & 1 & 0 & 0 & 0 & 1 & 1
   \end{array}
   \]
-  Put $a=c/2$, $b=c^2$, $\delta=b/a=2c$. For Cartan coordinates
-  $t_0\ge\cdots\ge t_{n-1}\ge0$, indexed from zero, put
+  Put $a=c/2$, $b=c^2$, $\delta=b/a=2c$. For absolute Cartan coordinates
+  $|t_0|\ge\cdots\ge |t_{n-1}|$, indexed from zero, put
   \[
     T=\sum_i |t_i|,\qquad I(t)=\sum_i i|t_i|,\qquad
     \rho_s(t)=a\nu T-bI(t).
@@ -47,16 +47,105 @@ chapter derives the estimates, including the endpoint in the induction.
   \uses{def:cartan_exponents}
   Assume the usual Cartan integration formula for nonnegative radial
   functions, with the Haar normalization and the chamber indicator in
-  $J_s$. Assume the restricted root formula above and the bounds
+  $J_s$. The group-specific inputs are the restricted root table,
+  the Jacobian product formula and the Harish-Chandra bounds.
+  The scalar estimates below use
   \[
     0\le J_s(t)\ll e^{2\rho_s(t)},\qquad
     e^{-\rho_s(t)}\ll\Xi_s(t)\ll (1+T)^k e^{-\rho_s(t)}.
   \]
   In Lean the integration formula is an equality of nonnegative
-  integrals, allowed to be infinite. Outside the chamber one may set
+  integrals, allowed to be infinite. The Jacobian bound follows from
+  Proposition~\ref{prop:root_density}. Outside the chamber one may set
   $J_s=0$ and extend $\Xi_s$ by $e^{-\rho_s}$. A radial majorant for
   the input coefficient is taken measurable, as in Definition 6.5.
 \end{definition}
+
+\subsection{The half-sum and the Cartan density}
+
+\begin{lemma}[Restricted root multiplicities and dimensions]
+  \label{lem:root_multiplicities}
+  \lean{BMSZ.Analysis.RootDensity.Valid, BMSZ.Analysis.RootDensity.Signature, BMSZ.Analysis.RootDensity.Signature.dim, BMSZ.Analysis.RootDensity.Signature.rank, BMSZ.Analysis.RootDensity.Signature.pair, BMSZ.Analysis.RootDensity.Signature.short, BMSZ.Analysis.RootDensity.Signature.long}
+  \lean{BMSZ.Analysis.RootDensity.Signature.copies, BMSZ.Analysis.RootDensity.Signature.zeroWeights, BMSZ.Analysis.RootDensity.Signature.copies_eq, BMSZ.Analysis.RootDensity.Signature.weight_bound, BMSZ.Analysis.RootDensity.Signature.rank_bound, BMSZ.Analysis.RootDensity.Signature.multiplicities, BMSZ.Analysis.RootDensity.Signature.pair_eq, BMSZ.Analysis.RootDensity.Signature.offset}
+  \leanok
+  \uses{def:cartan_exponents}
+  The restricted root classification is a structural input. In complex
+  grading dimensions $(p,q)$ it gives the following table of real ranks
+  $n$ and multiplicities $m,u,v$ of $e_i\pm e_j$ for $i<j$, $e_i$
+  and $2e_i$, respectively. Multiplicity zero omits a root.
+  \[
+  \begin{array}{c|cccc}
+   s & n & m & u & v\\ \hline
+   B,D & \min(p,q)&1&|p-q|&0\\
+   C,\widetilde C & p=q&1&0&1\\
+   C^* & \min(p/2,q/2)&4&4|p/2-q/2|&3\\
+   D^* & \lfloor p/2\rfloor,\ p=q&4&4(p\bmod 2)&1
+  \end{array}
+  \]
+  In $C^*$ both $p$ and $q$ are even. Put $N=p+q$ and use $c$
+  from Definition~\ref{def:cartan_exponents}. Then $2cn\le N$,
+  $m=c^2$, $u=c(N-2cn)$ and
+  \[
+    2m(n-1)+u+2v=c\nu_s .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the six ranks. In $D^*$ the identity
+  $p=2\lfloor p/2\rfloor+(p\bmod 2)$ accounts for the short roots.
+  For the equal-weight pairs $v=\binom c2$ in the orthogonal cases
+  and $v=\binom{c+1}2$ in the symplectic cases, in agreement with
+  the exterior and symmetric squares. Substitution of (6.4) gives
+  the displayed identity in each case.
+\end{proof}
+
+\begin{lemma}[The positive root sum, including the split orthogonal chamber]
+  \label{lem:root_sum}
+  \lean{BMSZ.Analysis.RootDensity.Signature.chamber, BMSZ.Analysis.RootDensity.Signature.rootSum, BMSZ.Analysis.RootDensity.Signature.row, BMSZ.Analysis.RootDensity.Signature.negative_coeff, BMSZ.Analysis.RootDensity.Signature.sum_eq}
+  \leanok
+  \uses{lem:root_multiplicities}
+  Require $t_i\ge |t_j|$ for every $i<j$ and $t_i\ge0$ unless
+  $s=D$ and $p=q$. On this closed chamber the weighted positive root
+  sum is $2\rho_s(t)=c\nu_s\sum_i|t_i|-2c^2\sum_i i|t_i|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each pair contributes $m((t_i+t_j)+(t_i-t_j))=2mt_i$.
+  With indices starting at zero the coefficient of $t_i$ is
+  $2m(n-1-i)+u+2v=c\nu_s-2c^2i$. A negative coordinate can only
+  occur at $i=n-1$ for split $D$, where $u=v=0$ and the coefficient
+  vanishes. Thus the replacement by absolute values is exact.
+\end{proof}
+
+\begin{proposition}[The density in the Cartan formula]
+  \label{prop:root_density}
+  \lean{BMSZ.Analysis.RootDensity.Signature.rootProd, BMSZ.Analysis.RootDensity.Signature.exp_product, BMSZ.Analysis.RootDensity.Signature.product_bound, BMSZ.Analysis.RootDensity.Signature.closed, BMSZ.Analysis.RootDensity.Signature.jacobian, BMSZ.Analysis.RootDensity.Signature.measurable, BMSZ.Analysis.RootDensity.Signature.density, BMSZ.Analysis.RootDensity.Signature.density_of_eq, BMSZ.Analysis.RootDensity.Signature.zero_rank}
+  \lean{BMSZ.Analysis.RootDensity.Signature.restricted, BMSZ.Analysis.RootDensity.Signature.restricted_eq, BMSZ.Analysis.RootDensity.Signature.restrictedDensity, BMSZ.Analysis.RootDensity.Signature.cartan, BMSZ.Analysis.RootDensity.Signature.input}
+  \leanok
+  \uses{lem:root_sum, def:cartan_inputs}
+  Take a measurable subchamber $S$ of the preceding chamber and a Haar
+  normalization $C>0$. The raw root product
+  \[
+    J(t)=C\mathbf 1_S(t)
+    \prod_{\alpha>0}\sinh(\alpha(t))^{m_\alpha}
+  \]
+  is measurable and satisfies $0\le J(t)\le C e^{2\rho_s(t)}$.
+  It therefore supplies the density used by the Cartan estimates.
+  The radial Haar integration formula with this product and the
+  Harish-Chandra estimates on $\Xi_s$ remain external inputs.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The chamber is closed by its defining inequalities. The raw product
+  is continuous before restriction. Every root of positive multiplicity
+  is nonnegative on the chamber, so $0\le\sinh x\le e^x$ applies
+  factor by factor, including on walls. The exponential product equals
+  the exponential of the weighted sum from Lemma~\ref{lem:root_sum}.
+  Restriction to $S$ preserves both bounds and permits the nonnegative
+  half chamber for the disconnected split orthogonal group.
+  At rank zero the full chamber is the entire coordinate space, the
+  root product is one and the root sum is zero.
+\end{proof}
 
 \begin{lemma}[Comparison for arbitrary real exponents]
   \label{lem:psi_comparison}
@@ -143,6 +232,106 @@ chapter derives the estimates, including the endpoint in the induction.
   in the sum in Definition~\ref{def:schrodinger}. The multiples of
   $mT$ and $nR$ cancel the corresponding zero-weight corrections.
   The resulting $-\sum_\ell w_\ell/2$ equals $K(t,r)$.
+\end{proof}
+
+\begin{lemma}[The defining spectrum and the power of $\Psi$]
+  \label{lem:oscillator_spectrum}
+  \lean{BMSZ.Analysis.Weights.Axes, BMSZ.Analysis.Weights.pm, BMSZ.Analysis.Weights.axis, BMSZ.Analysis.Weights.axes_card}
+  \lean{BMSZ.Analysis.Weights.Spectrum, BMSZ.Analysis.Weights.Spectrum.dim, BMSZ.Analysis.Weights.Spectrum.positive, BMSZ.Analysis.Weights.reverseAxes}
+  \lean{BMSZ.Analysis.Weights.axis_reverse, BMSZ.Analysis.Weights.Spectrum.dual, BMSZ.Analysis.Weights.sum_axes, BMSZ.Analysis.Weights.prod_axes}
+  \lean{BMSZ.Analysis.Weights.factor, BMSZ.Analysis.Weights.eigenPsi, BMSZ.Analysis.Weights.factor_pair, BMSZ.Analysis.Weights.Spectrum.psi_eq}
+  \lean{BMSZ.Analysis.Weights.copies, BMSZ.Analysis.Weights.copies_eq, BMSZ.Analysis.Weights.copies_dual, BMSZ.Analysis.Weights.Spectrum.empty_iff}
+  \lean{BMSZ.Analysis.Weights.Spectrum.psi_zero, BMSZ.Analysis.Weights.Spectrum.psi_quaternionic}
+  \leanok
+  \uses{def:cartan_exponents}
+  Suppose the defining eigenvalues $a_i$ are indexed, with
+  multiplicity, by $c$ copies of each $e^{t_j},e^{-t_j}$ and $z$
+  copies of $1$. Then $N=2cn+z$, and the reciprocal eigenvalues have
+  the same multiplicities. The product on page~34 is
+  \[
+    \Psi_s=\prod_i\left(\frac{1+a_i}{2}\right)^{-1/2}
+       =\prod_j\cosh(t_j/2)^{-c}.
+  \]
+  In particular the exponent is $-2$ for $C^*,D^*$.
+  At $t=0$ the product is $1$, including the empty product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the signed weights by triples consisting of a coordinate,
+  a copy and a sign. Reverse the sign for dualization, leaving all
+  additional zero log weights fixed. For each pair use
+  $(1+e^{x})/2=e^{x/2}\cosh(x/2)$. The two positive factors to
+  the power $-1/2$ multiply to $\cosh(x/2)^{-1}$.
+  The same indexing counts the dimension even when some $t_i$
+  vanish. Both members of a dual pair have the same $c$.
+\end{proof}
+
+\begin{theorem}[Symplectic parameters from the tensor spectrum]
+  \label{thm:oscillator_weights}
+  \lean{BMSZ.Analysis.Weights.tensor_mass, BMSZ.Analysis.Weights.Symplectic, BMSZ.Analysis.Weights.Symplectic.dim, BMSZ.Analysis.Weights.Symplectic.dim_explicit}
+  \lean{BMSZ.Analysis.Weights.Symplectic.log_weight, BMSZ.Analysis.Weights.Symplectic.full_mass, BMSZ.Analysis.Weights.Symplectic.weightSum_eq, BMSZ.Analysis.Weights.Symplectic.weightSum_dim}
+  \lean{BMSZ.Analysis.Weights.Symplectic.empty_iff, BMSZ.Analysis.Weights.Symplectic.exponent, BMSZ.Analysis.Weights.Symplectic.quaternionic, BMSZ.Analysis.Weights.Symplectic.right_zero}
+  \lean{BMSZ.Analysis.Weights.Symplectic.left_zero, BMSZ.Analysis.Weights.Realization, BMSZ.Analysis.Weights.Realization.toModel, BMSZ.Analysis.Weights.Realization.homModel}
+  \lean{BMSZ.Analysis.Weights.bound}
+  \leanok
+  \uses{lem:oscillator_spectrum, def:schrodinger, lem:compact_uniform, thm:oscillator_joint}
+  Let the second defining spectrum have coordinates $r$ and
+  $z'=N'-2cm$ additional zero log weights. Suppose the full list
+  $a_i b_j$ is matched bijectively to the eigenlines with eigenvalues
+  $e^{w_k},e^{-w_k}$, where $w_k\ge0$. For the Hom realization use
+  $a_i/b_j$. Then $2\ell=NN'$ and
+  \[
+    \sum_{k=1}^{\ell}w_k
+     =c^2\sum_{i,j}(|t_i+r_j|+|t_i-r_j|)+cz'T+czR .
+  \]
+  This supplies the numerical hypothesis in the Schrödinger normal
+  form and hence the uniform coefficient bound. When $c=2$, the
+  exponent $-\sum_k w_k/2$ is
+  $-N'T-NR+4\sum_{i,j}\min(|t_i|,|r_j|)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Count all lines in the matching and sum the absolute logarithms.
+  The symplectic side is $2\sum_k w_k$. Each pair of nonzero
+  coordinate blocks on the tensor side gives all four choices of
+  signs, each with multiplicity $c^2$. Their absolute logarithms sum
+  to $2c^2(|t_i+r_j|+|t_i-r_j|)$. Pairing a signed block with the
+  additional zero weights gives $2cz'T$ or $2czR$. Dividing by two
+  gives the formula. Reversing signs on the second block deals with
+  the reciprocal eigenvalues. At $r=0$ the sum is $cN'T$, and at
+  $t=0$ it is $cNR$. The model has $\ell=0$ precisely when one
+  defining dimension vanishes. Apply Theorem~\ref{thm:oscillator_joint}
+  to the resulting normal form. The existence of the two defining
+  spectra and of the symplectic matching, and the realization of the
+  action by the stated dilation and phase, remain structural inputs.
+\end{proof}
+
+\begin{theorem}[Complex seminorms for the oscillator coefficients]
+  \label{thm:oscillator_complex}
+  \lean{BMSZ.Analysis.complex_majorant, BMSZ.Analysis.oscillator_coeffBound}
+  \leanok
+  \uses{lem:compact_uniform, thm:oscillator_weights}
+  Suppose the two vectors in the model are obtained by continuous
+  real-linear maps $u:E\to\mathcal S$ and $v:U\to\mathcal S$ on
+  complex topological vector spaces, with the compact family of
+  operators as in Lemma~\ref{lem:compact_uniform}. There are
+  continuous complex seminorms $p,q$ independent of the family of
+  bilinear coefficients and the Cartan ranks such that whenever
+  $B_g(x,y)$ is in this normal form,
+  \[
+      |B_g(x,y)|\le p(x)q(y)\exp K(t(g),r(g)).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull the two compact-uniform real seminorms back by $u$ and $v$.
+  For each such seminorm $p_0$ take
+  $p(x)=\sup_{|\zeta|\le1}p_0(\zeta x)$.
+  This is continuous by compactness of the disk and dominates $p_0$.
+  Subadditivity is pointwise. For nonzero $z$, the change
+  $\zeta\mapsto\zeta z/|z|$ preserves the disk, so real homogeneity
+  gives complex homogeneity. Apply the dilation bound with these
+  enlarged seminorms.
 \end{proof}
 
 \section{The first integral}
@@ -298,6 +487,113 @@ positivity theorem used in Theorem 6.15 are separate inputs.
   parameter of the larger group is $\nu'+N''$. Substitute in
   Lemma~\ref{lem:psi_comparison} and apply the second test in
   Lemma~\ref{lem:haar_tests} with $M=0$.
+\end{proof}
+
+\section{Polynomial functions on the tangent space}
+
+\begin{lemma}[Lemma 6.3, including rank zero]
+  \label{lem:radial_6_3}
+  \lean{BMSZ.Analysis.RadialPolynomial.lemma_6_3, BMSZ.Analysis.RadialPolynomial.rank_zero_of_negative_nu, BMSZ.Analysis.RadialPolynomial.rank_zero_psi}
+  \leanok
+  \uses{def:cartan_exponents,lem:psi_comparison}
+  Under the lower Harish-Chandra estimate, there is $A>0$ such that
+  $\Psi_s(t)^{\nu_s}\le A\Xi_s(t)$ for all radial coordinates $t$.
+  The comparison holds for any real value of the parameter. For the
+  six classical kinds, the dimension bound $2cn\le N$ implies
+  $\nu_s<0\Rightarrow n=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:psi_comparison} bounds the power by a constant times
+  $\exp(-a\nu_s T)$. Since $bI(t)\ge0$, this is at most a constant
+  times $\exp(-\rho_s(t))$. Apply the lower estimate. If $n\ge1$ then
+  $N\ge2c$ and each entry of the table gives $\nu_s\ge0$.
+  For $n=0$ the product defining $\Psi_s$ is empty and every power is one.
+\end{proof}
+
+\begin{lemma}[Arbitrary multivariate polynomials on the Cartan]
+  \label{lem:radial_poly_bound}
+  \lean{BMSZ.Analysis.RadialPolynomial.pull, BMSZ.Analysis.RadialPolynomial.eval_pull, BMSZ.Analysis.RadialPolynomial.continuous_eval}
+  \lean{BMSZ.Analysis.RadialPolynomial.eval_bound, BMSZ.Analysis.RadialPolynomial.invariant_bound, BMSZ.Analysis.RadialPolynomial.isBounded_iff_polynomial}
+  \leanok
+  \uses{lem:psi_comparison}
+  A real polynomial restricts to a polynomial along any linear map
+  from the split Cartan. For each polynomial $P$ in the $n$ Cartan
+  coordinates there exist $A>0$ and $k\in\mathbb N$ such that
+  \[
+       |P(t)|\le A\left(1+\sum_i t_i^2\right)^k .
+  \]
+  Thus in the full coordinate definition of $\mu$-boundedness one
+  can equivalently use an arbitrary strictly positive polynomial witness.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the coordinate linear polynomials into the original
+  multivariate polynomial. Induction by constants, addition and
+  multiplication by a variable proves continuity and a bound
+  $B(1+T)^l$. For the last step use $|t_i|\le T$.
+  Apply the polynomial comparison of Lemma~\ref{lem:psi_comparison}.
+  Conversely the displayed majorant is itself a positive polynomial.
+\end{proof}
+
+\begin{proposition}[Definition 6.5 on the group]
+  \label{prop:radial_6_5}
+  \lean{BMSZ.Analysis.RadialPolynomial.Geometry, BMSZ.Analysis.RadialPolynomial.entry, BMSZ.Analysis.RadialPolynomial.eval_entry, BMSZ.Analysis.RadialPolynomial.Geometry.ofTrace}
+  \lean{BMSZ.Analysis.RadialPolynomial.Radial, BMSZ.Analysis.RadialPolynomial.PolynomialOn, BMSZ.Analysis.RadialPolynomial.PolynomialOn.restrict, BMSZ.Analysis.RadialPolynomial.Geometry.invariant_poly, BMSZ.Analysis.RadialPolynomial.definition_6_5}
+  \leanok
+  \uses{lem:radial_poly_bound,def:cartan_inputs}
+  Write $t(g)$ for the Cartan coordinates of the compact double coset,
+  $V$ for the real tangent space in coordinates and $L$ for the linear
+  inclusion of the split Cartan in $V$. Take as geometric input
+  $t(\exp L(t(g)))=t(g)$ and a quadratic polynomial
+  $Q(z)=\sum_i t_i(\exp z)^2$. The latter can be obtained from a real
+  linear matrix model $A(z)$ with $\mathrm{tr}(A(z)^2)=r Q(z)$ for
+  a nonzero constant $r$.
+  For any $F$ on $G$, the existence of a positive bi-invariant
+  polynomial witness $f$ in the sense of Definition 6.5, with
+  bi-invariance taken under $K_s$ on both sides, is equivalent to
+  \[
+     F(g)\le U(t(g))\quad\text{for some }\mu\text{-bounded radial }U
+  \]
+  with the invariant polynomial witness used in Lean. Here the
+  requirement on $f$ is that $z\mapsto f(\exp z)$ be a polynomial on
+  all of $V$ and that $F(g)\le f(g)\Psi_s(g)^\mu\Xi_s(g)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The trace expression gives the polynomial
+  $r^{-1}\sum_{i,j}A_{ij}(z)A_{ji}(z)$ by writing each linear entry
+  as a polynomial. By radiality, $f(g)=f(\exp L(t(g)))$.
+  Restrict its tangent polynomial to the Cartan and use
+  Lemma~\ref{lem:radial_poly_bound}. The converse takes the witness
+  $A(1+\sum_i t_i(g)^2)^k$, whose pullback is $A(1+Q(z))^k$.
+  This argument requires the coordinate identities only on the image
+  of the Cartan map and never assumes that this image is all of
+  $\mathbb R^n$.
+\end{proof}
+
+\begin{lemma}[Lemma 6.4 for arbitrary polynomial weights]
+  \label{lem:radial_6_4}
+  \lean{BMSZ.Analysis.RadialPolynomial.polynomial_bounded, BMSZ.Analysis.RadialPolynomial.polynomial_integrable, BMSZ.Analysis.RadialPolynomial.lemma_6_4}
+  \leanok
+  \uses{lem:haar_tests,prop:radial_6_5}
+  Assume the Cartan and Harish-Chandra hypotheses, measurability of
+  $g\mapsto t(g)$ and $g\mapsto\Xi_s(g)$, and the above geometric
+  description of the tangent space. For any bi-$K_s$-invariant function
+  $f$ whose pullback to the full tangent space is polynomial, and
+  every $\mu>0$,
+  \[
+       g\longmapsto f(g)\Psi_s(g)^\mu\Xi_s(g)^2
+  \]
+  is Haar integrable, including signed $f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $f(g)=P(t(g))$ by restriction. Polynomial continuity gives
+  measurability. Apply the two-factor Haar criterion to
+  $|P|\Psi_s^\mu\Xi_s$ and $\Xi_s$. The first is $\mu$-bounded by
+  Lemma~\ref{lem:radial_poly_bound}, and the second is $0$-bounded.
+  The sum of the exponents is strictly positive.
 \end{proof}
 
 \section{Both orders of integration}

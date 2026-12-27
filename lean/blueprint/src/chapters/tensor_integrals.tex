@@ -1,0 +1,270 @@
+\chapter{Completed projective tensors and integration}
+\label{chap:tensor_integrals}
+
+Throughout, $E,F,U,V$ are complex topological vector spaces. In (6.7)
+the first two slots are in $E,F$, the dual slots in $U,V$.
+No identification with the full continuous dual is necessary.
+We work with bilinear pairings on a representation and its smooth
+contragredient. The sesquilinear form used for unitarity will enter
+separately. Write $\widehat\otimes$ for the Hausdorff completion
+in the projective topology.
+
+\section{Seminorms, pairings and completion}
+
+\begin{lemma}[The projective seminorm]
+  \label{lem:tensor_gauge}
+  \lean{BMSZ.Analysis.Generators, BMSZ.Analysis.Generators.Allowed, BMSZ.Analysis.Generators.gauge, BMSZ.Analysis.Generators.gauge_vec, BMSZ.Analysis.Generators.le_gauge}
+  \lean{BMSZ.Analysis.Generators.bound, BMSZ.Analysis.Generators.bilinear, BMSZ.Analysis.tensorGenerators, BMSZ.Analysis.projective, BMSZ.Analysis.projective_tmul}
+  \leanok
+  Suppose the vectors $x_i$ generate a space by finite sums and
+  have costs $c_i\ge0$. There is a largest seminorm $p$ with
+  $p(x_i)\le c_i$. For two such systems a bound
+  $|B(x_i,y_j)|\le C c_i d_j$ with $C\ge0$ extends to
+  $|B(x,y)|\le Cp(x)q(y)$. The choice of generators
+  $x\otimes y$ with costs $p_0(x)q_0(y)$ gives $p_0\otimes_\pi q_0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The allowed seminorms include zero. Their pointwise supremum is
+  finite by induction on a sum of generators. For a linear functional
+  bounded by $C c_i$, divide its absolute value by $C$ if $C>0$
+  and use generation directly if $C=0$. Apply this successively to
+  each slot of $B$.
+\end{proof}
+
+\begin{theorem}[Completion of a bounded pairing]
+  \label{thm:form_completion}
+  \lean{BMSZ.Analysis.Pairing, BMSZ.Analysis.pairing_continuous, BMSZ.Analysis.completedGauge, BMSZ.Analysis.completedGauge_coe, BMSZ.Analysis.continuous_completedGauge}
+  \lean{BMSZ.Analysis.extend_right, BMSZ.Analysis.extend_pairing}
+  \leanok
+  Continuous seminorms $p,q$ extend to the Hausdorff completions.
+  A bilinear form $B$ with $|B(x,y)|\le Cp(x)q(y)$ is jointly
+  continuous and has a jointly continuous bilinear extension with
+  the same bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The reverse triangle inequality makes a continuous seminorm
+  uniformly continuous. Extend it to the completion and check the
+  seminorm identities by density. For fixed $x$ extend the continuous
+  linear map $B(x,-)$ to the second completion. Its bound is closed
+  and linearity in $x$ follows by density. Repeat on the first side.
+  At $(x_0,y_0)$ use the two error terms from
+  $B(x-x_0,y)+B(x_0,y-y_0)$ to obtain joint continuity.
+\end{proof}
+
+\begin{definition}[The two tensor spaces]
+  \label{def:projective_space}
+  \lean{BMSZ.Analysis.Projective, BMSZ.Analysis.Projective.elementary, BMSZ.Analysis.Projective.Index, BMSZ.Analysis.Projective.family, BMSZ.Analysis.Projective.topology, BMSZ.Analysis.Projective.gauge}
+  \lean{BMSZ.Analysis.Projective.continuous_projective, BMSZ.Analysis.Projective.continuous_elementary, BMSZ.Analysis.CompletedTensor, BMSZ.Analysis.pureTensor, BMSZ.Analysis.continuous_pureTensor}
+  \leanok
+  \uses{lem:tensor_gauge}
+  Give the algebraic tensor product the topology of all
+  $p\otimes_\pi q$, where $p,q$ range over the continuous seminorms.
+  Use its additive uniformity for the completion. The elementary
+  tensor map into either space is continuous by the generator bound
+  and the two-term expansion of a difference of elementary tensors.
+\end{definition}
+
+\begin{lemma}[Extension of product coefficients]
+  \label{lem:tensor_pair}
+  \lean{BMSZ.Analysis.tensorPair, BMSZ.Analysis.tensorPair_elementary, BMSZ.Analysis.Projective.induct, BMSZ.Analysis.tensor_bound}
+  \lean{BMSZ.Analysis.tensorGauge, BMSZ.Analysis.continuous_tensorGauge, BMSZ.Analysis.tensorGauge_pure, BMSZ.Analysis.extend_tensor_pair}
+  \leanok
+  \uses{lem:tensor_gauge,thm:form_completion,def:projective_space}
+  The rule
+  \[
+   (x\otimes y,u\otimes v)\longmapsto A(x,u)B(y,v)
+  \]
+  is bilinear in the two tensor arguments. If its modulus is at most
+  $Cp(x)q(y)r(u)s(v)$, it extends continuously with the bound
+  $C(p\otimes_\pi q)(z)(r\otimes_\pi s)(w)$ on the completions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the universal property of the algebraic tensor product twice.
+  Apply Lemma~\ref{lem:tensor_gauge} to the two systems of elementary
+  tensors and then Theorem~\ref{thm:form_completion}.
+\end{proof}
+
+\begin{lemma}[Maps on both factors]
+  \label{lem:tensor_map}
+  \lean{BMSZ.Analysis.Projective.continuous_of_elementary, BMSZ.Analysis.Projective.op, BMSZ.Analysis.Projective.swap, BMSZ.Analysis.CompletedTensor.induct, BMSZ.Analysis.CompletedTensor.pure, BMSZ.Analysis.CompletedTensor.ext}
+  \lean{BMSZ.Analysis.CompletedTensor.map, BMSZ.Analysis.CompletedTensor.map_pure, BMSZ.Analysis.CompletedTensor.map_id, BMSZ.Analysis.CompletedTensor.map_comp}
+  \lean{BMSZ.Analysis.CompletedTensor.swap, BMSZ.Analysis.CompletedTensor.swap_pure, BMSZ.Analysis.CompletedTensor.swap_swap, BMSZ.Analysis.CompletedTensor.comm}
+  \leanok
+  \uses{def:projective_space,lem:tensor_pair}
+  Tensor products of continuous linear maps extend to continuous
+  linear maps on completions. The construction preserves identities
+  and composition, and the flip is a continuous linear equivalence.
+  Two continuous linear maps into a Hausdorff space agreeing on all
+  elementary tensors are equal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back the two test seminorms. The resulting projective seminorm
+  controls the algebraic map, which therefore extends to the completion.
+  Each identity holds on simple tensors, then on finite sums by linearity,
+  and finally by density.
+\end{proof}
+
+\section{The integral and its quotient}
+
+\begin{lemma}[Measurability after completion]
+  \label{lem:form_integral}
+  \lean{BMSZ.Analysis.integratePair, BMSZ.Analysis.integratePair_apply, BMSZ.Analysis.pairing_measurable, BMSZ.Analysis.integrate_dominated}
+  \lean{BMSZ.Analysis.tensor_measurable, BMSZ.Analysis.tensor_ext, BMSZ.Analysis.extend_integrand, BMSZ.Analysis.tensor_integral}
+  \leanok
+  \uses{thm:form_completion,lem:tensor_pair}
+  Suppose $|B_g(x,y)|\le M(g)p(x)q(y)$ with $M\ge0$ and
+  continuous seminorms. Strong measurability up to null sets on a
+  dense product suffices for the same assertion on all pairs. If $M$
+  is integrable, then
+  \[
+   \left|\int B_g(x,y)\,dg\right|\le \int |B_g(x,y)|\,dg
+   \le p(x)q(y)\int M(g)\,dg .
+  \]
+  In the tensor setting it suffices to test measurability on elementary
+  tensors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For fixed $x,y$ choose pairs $(x_n,y_n)$ from the dense product
+  with $p(x_n-x)q(y_n)+p(x)q(y_n-y)<1/(n+1)$. The resulting errors
+  tend to zero pointwise after multiplication by $M(g)$. This argument
+  works without metrizability of the ambient spaces. For tensors,
+  first pass to finite sums, then to the two completions. Integrate
+  the linearity identities using the common bound.
+\end{proof}
+
+\begin{theorem}[Integrals (6.7), (6.8), (7.3) and (7.4)]
+  \label{thm:matrix_integral}
+  \lean{BMSZ.Analysis.CoeffBound, BMSZ.Analysis.CoeffBound.mul, BMSZ.Analysis.MatrixIntegral, BMSZ.Analysis.MatrixIntegral.form, BMSZ.Analysis.MatrixIntegral.formula, BMSZ.Analysis.MatrixIntegral.integrable}
+  \lean{BMSZ.Analysis.MatrixIntegral.estimate, BMSZ.Analysis.MatrixIntegral.continuous_form, BMSZ.Analysis.MatrixIntegral.unique, BMSZ.Analysis.MatrixIntegral.continuous_four}
+  \lean{BMSZ.Analysis.fourLinear, BMSZ.Analysis.MatrixIntegral.fourLinear_formula, BMSZ.Analysis.matrix_integral, BMSZ.Analysis.matrix_integral_of_integrable}
+  \lean{BMSZ.Analysis.translated_integrals, BMSZ.Analysis.lemma_6_11, BMSZ.Analysis.lemma_7_3}
+  \leanok
+  \uses{lem:form_integral,thm:haar_lift,lem:restricted_integral}
+  Let measurable products of coefficients have bounds
+  $|A_g(x,u)|\le p(x)r(u)a(g)$ and $|B_g(y,v)|\le q(y)s(v)b(g)$.
+  Suppose $ab\ge0$ and every measurable scalar coefficient dominated by
+  $k\,ab$ is integrable with absolute integral at most $kC$, for $k\ge0$.
+  There is a unique continuous pairing on the completed products with
+  \[
+   I(x\otimes y,u\otimes v)=\int A_g(x,u) B_g(y,v)\,dg .
+  \]
+  The underlying integral converges absolutely for all completed
+  vectors, with bound $C(p\otimes_\pi q)(z)(r\otimes_\pi s)(w)$.
+  It is continuous multilinear in the four original arguments.
+  This applies in Lemma 6.11 for $\mu>\nu'-N$ and in Lemma 7.3 for
+  the sum of the exponents greater than $-N''$, using the radial
+  majorants of Chapter~\ref{chap:integration}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:form_integral} gives the measurable extensions.
+  Apply the assumed scalar integral estimate with $k$ equal to the
+  product of the two projective seminorms. When $ab$ is integrable
+  take $C=\int ab$. Otherwise the direct Haar estimates suffice.
+  Uniqueness follows by density in both slots. Compose with the two
+  continuous elementary tensor maps for the last continuity assertion.
+\end{proof}
+
+\begin{lemma}[The left and right radicals in (6.9) and (7.5)]
+  \label{lem:form_quotient}
+  \lean{BMSZ.Analysis.quotientGenerators, BMSZ.Analysis.quotientGauge, BMSZ.Analysis.quotientGauge_mk, BMSZ.Analysis.continuous_quotientGauge, BMSZ.Analysis.quotient_bound}
+  \lean{BMSZ.Analysis.Pairing.reduce, BMSZ.Analysis.Pairing.reduce_mk, BMSZ.Analysis.Pairing.reduce_left, BMSZ.Analysis.Pairing.reduce_right, BMSZ.Analysis.Pairing.closed_kernel, BMSZ.Analysis.Pairing.continuous_reduce}
+  \lean{BMSZ.Analysis.Pairing.Adjoint, BMSZ.Analysis.Pairing.Adjoint.stable, BMSZ.Analysis.Pairing.Adjoint.action, BMSZ.Analysis.Pairing.Adjoint.action_mk, BMSZ.Analysis.Pairing.Adjoint.bound, BMSZ.Analysis.Pairing.Adjoint.continuous_action}
+  \leanok
+  \uses{lem:tensor_gauge,thm:matrix_integral}
+  Write $I:X\times Y\to\mathbb C$ and let $L,R$ be the left and
+  right radicals. They are closed. The induced pairing $\bar I$ on
+  $X/L\times Y/R$ is continuous and nondegenerate in both variables.
+  An adjoint pair $I(Ax,y)=I(x,By)$ descends to the quotients.
+  If $|I(Ax,y)|\le Cp(x)q(y)$ for $C\ge0$, the same estimate holds
+  there with continuous quotient seminorms independent of $A,B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each radical is an intersection of closed kernels. Use both quotient
+  maps, whose product is open and surjective, for continuity.
+  Nondegeneracy follows from the definition of the radicals. Adjointness
+  makes each radical stable. In Lemma~\ref{lem:tensor_gauge} take
+  all representatives as generators, assigning $[x]$ the cost $p(x)$
+  for each representative. Pulling the resulting seminorm back bounds
+  it by $p$, which gives continuity by the quotient topology.
+\end{proof}
+
+\begin{theorem}[The open quotient from Hausdorff coinvariants]
+  \label{thm:integral_coinvariants}
+  \lean{BMSZ.Analysis.Pairing.pull, BMSZ.Analysis.Pairing.continuous_pull, BMSZ.Analysis.tensor_transport, BMSZ.Analysis.tensor_adjoint}
+  \lean{BMSZ.Analysis.quotient_projection, BMSZ.Analysis.relations, BMSZ.Analysis.coinvariant_kernel}
+  \lean{BMSZ.Analysis.MatrixIntegral.left_invariant, BMSZ.Analysis.MatrixIntegral.right_invariant, BMSZ.Analysis.MatrixIntegral.coinvariant_quotient}
+  \leanok
+  \uses{lem:tensor_map,lem:form_quotient}
+  Assume the representation and contragredient translation identities
+  for the two coefficients of $I$, and Haar measure invariant on both
+  sides. The integrated pairing is invariant under the diagonal action
+  on either slot separately. If $\rho$ is the diagonal action on $X$,
+  \[
+   X/\overline{\operatorname{span}}\{\rho(g)x-x\}
+        \longrightarrow X/L
+  \]
+  is a continuous open surjection. This is the quotient map from the
+  full theta lift in Proposition 6.12.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a fixed group element translate the Haar integral on elementary
+  tensors on the right for the first variable and on the left by the
+  inverse for the dual variable. Extend both identities by continuity.
+  The left radical contains all differences and is closed. For nested
+  subspaces $D\subset L$ the map $X/D\to X/L$ is continuous by the
+  quotient topology and open since both projections are open.
+\end{proof}
+
+\begin{theorem}[The corrected growth bound on the actual quotient]
+  \label{thm:lift_growth}
+  \lean{BMSZ.Analysis.ReducedBound, BMSZ.Analysis.ReducedBound.act_one, BMSZ.Analysis.ReducedBound.act_mul, BMSZ.Analysis.MatrixIntegral.translated_eq, BMSZ.Analysis.MatrixIntegral.proposition_6_12}
+  \leanok
+  \uses{thm:matrix_integral,lem:form_quotient,thm:haar_lift}
+  For $D=\mu+N-\nu'>0$ set $L(D)=(\delta-D)_+$. Suppose the
+  source coefficients are controlled as in Theorem~\ref{thm:haar_lift}
+  and the oscillator translates obey the joint bound, with the usual
+  contragredient identity. The action on the target of the quotient
+  in Theorem~\ref{thm:integral_coinvariants} satisfies
+  \[
+   |\bar I(hz,w)|\le P(z)Q(w)U(t(h)),\qquad
+   U\text{ is }(N'-\nu-L(D))\text{-bounded}.
+  \]
+  Here $P,Q$ are continuous seminorms on the two quotient spaces.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $h$ apply the translated integral estimate with the same
+  two seminorms on each side. On elementary tensors the new form is
+  exactly $I((1\widehat\otimes h)z,w)$. Density gives this identity
+  on all vectors. The corresponding dual translation gives adjointness,
+  so Lemma~\ref{lem:form_quotient} gives the asserted seminorms. Group
+  identities descend by surjectivity.
+\end{proof}
+
+\begin{theorem}[From the oscillator chart to the first lift]
+  \label{thm:lift_model}
+  \lean{BMSZ.Analysis.OscillatorChart, BMSZ.Analysis.OscillatorChart.controlled, BMSZ.Analysis.OscillatorChart.first_lift}
+  \leanok
+  \uses{thm:oscillator_complex,thm:lift_growth,thm:matrix_integral}
+  Suppose the translated coefficients admit the compact action and
+  Schr\"odinger realization of Chapter~\ref{chap:integration} through
+  two continuous real-linear maps. Measurability of the coefficient
+  products and the translation identities suffice for the conclusions
+  of Lemma 6.11 and the corrected Proposition 6.12 on a common pairing.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:oscillator_complex} supplies two complex seminorms
+  uniform in all Cartan parameters. At the identity the joint exponent
+  reduces to $-aNR$. This constructs $I$ by Theorem~\ref{thm:matrix_integral}.
+  Retain the same seminorms for all translates in
+  Theorem~\ref{thm:lift_growth}.
+\end{proof}

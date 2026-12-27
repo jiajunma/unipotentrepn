@@ -1,0 +1,335 @@
+\chapter{From integral inequalities to individual equalities}
+\label{chap:integral_equality}
+
+\section{Equality in the two cycle estimates}
+\begin{lemma}[Detecting missing constituents by total degree]
+  \label{lem:cycle_gap}
+  \lean{BMSZ.Analysis.IntegralCycle.degree, BMSZ.Analysis.IntegralCycle.degree_basis, BMSZ.Analysis.IntegralCycle.image, BMSZ.Analysis.IntegralCycle.image_nil, BMSZ.Analysis.IntegralCycle.image_cons, BMSZ.Analysis.IntegralCycle.image_append, BMSZ.Analysis.IntegralCycle.image_flat, BMSZ.Analysis.IntegralCycle.image_eq}
+  \lean{BMSZ.Analysis.IntegralCycle.positive, BMSZ.Analysis.IntegralCycle.compare_sublist, BMSZ.Analysis.IntegralCycle.compare, BMSZ.Analysis.IntegralCycle.two_steps}
+  \leanok
+  \uses{lem:second_nonzero}
+  Let first and second cycles be represented by finite lists,
+  repeating a label with its multiplicity. Assume each actual first
+  list is a submultiset of the predicted first list and each actual
+  second list is a submultiset of the lift of the actual first one.
+  Suppose every predicted first constituent lifts to a nonempty list.
+  Send each final constituent to a weak cycle of strictly positive
+  total degree. Equality of the sums of these weak cycles over the
+  whole test set, actual and predicted, forces both inclusions to
+  be equalities at every test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A proper inclusion loses positive degree. This applies to the first
+  inclusion after lifting by the nonvanishing assumption. Sum the two
+  degree inequalities over the tests. Equality forces every difference
+  to vanish and gives equality up to permutation at both stages. No
+  injectivity of the operation forgetting the labels is needed.
+\end{proof}
+
+\begin{theorem}[Ordinary and quaternionic multiplicities]
+  \label{thm:cycle_lists}
+  \lean{BMSZ.Analysis.IntegralCycle.expand, BMSZ.Analysis.IntegralCycle.OverSource, BMSZ.Analysis.IntegralCycle.predicted, BMSZ.Analysis.IntegralCycle.next, BMSZ.Analysis.IntegralCycle.next_ne, BMSZ.Analysis.IntegralCycle.weak_positive, BMSZ.Analysis.IntegralCycle.twice_eq, BMSZ.Analysis.IntegralCycle.next_eq, BMSZ.Analysis.IntegralCycle.orthogonal, BMSZ.Analysis.IntegralCycle.twist, BMSZ.Analysis.IntegralCycle.predictedPair, BMSZ.Analysis.IntegralCycle.symplectic}
+  \lean{BMSZ.Analysis.IntegralCycle.starForms, BMSZ.Analysis.IntegralCycle.starStep, BMSZ.Analysis.IntegralCycle.starStep_image, BMSZ.Analysis.IntegralCycle.starNext, BMSZ.Analysis.IntegralCycle.starPredicted, BMSZ.Analysis.IntegralCycle.StarSource, BMSZ.Analysis.IntegralCycle.starForms_size, BMSZ.Analysis.IntegralCycle.starNext_ne, BMSZ.Analysis.IntegralCycle.star_total, BMSZ.Analysis.IntegralCycle.quaternionic_equality}
+  \leanok
+  \uses{lem:cycle_gap,thm:double_matching,lem:second_nonzero}
+  For lists in a valid descent fibre, let the predictions be the
+  actual signed lift rules of Chapter~\ref{chap:matching}.
+  Assume the two constituent bounds and the weak induction identity
+  for the sum of the second cycles. The two actual lists then agree
+  with the predictions with all multiplicities.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $B,D$ sum over signatures, and for $C,M$ take the original
+  source and its determinant translate at the balanced target.
+  The weak induction cycle has factor two in either calculation.
+  For $C^*,D^*$ the factor is one and one uses respectively the
+  allowed even signatures and the balanced signature.
+  Expand the sum one source label at a time. Nonvanishing of the
+  second lift and Proposition 10.5 give the hypotheses of
+  Lemma~\ref{lem:cycle_gap}.
+\end{proof}
+
+\begin{theorem}[The two equalities on the marked cycle group]
+  \label{thm:integral_marked}
+  \lean{BMSZ.Analysis.SectionTen.total, BMSZ.Analysis.SectionTen.total_pos, BMSZ.Analysis.SectionTen.total_strict, BMSZ.Analysis.SectionTen.secondMap, BMSZ.Analysis.SectionTen.Bounds, BMSZ.Analysis.SectionTen.Bounds.compare}
+  \lean{BMSZ.Analysis.SectionTen.tests, BMSZ.Analysis.SectionTen.source, BMSZ.Analysis.SectionTen.target, BMSZ.Analysis.SectionTen.sum_target, BMSZ.Analysis.SectionTen.test_data, BMSZ.Analysis.SectionTen.equality}
+  \leanok
+  \uses{thm:positive_formula,thm:double_formula}
+  Let $v$ lie in the marked span of the source fibre.
+  Write $P_i$ for the predicted first cycle including the twist when
+  required, and $S_i$ for the second lift. Suppose
+  $0\le A_i\le P_i$ and $B_i\le S_i A_i$. If the sum of the
+  unmarked $B_i$ equals the weak induction expression in Proposition
+  10.5, then $A_i=P_i$ and $B_i=S_i A_i$ for every test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The total degree after forgetting marks is strictly increasing
+  on comparable cycles. A nonzero effective difference $P_i-A_i$
+  remains nonzero after the second lift by
+  Theorem~\ref{thm:positive_formula}. Theorem~\ref{thm:double_formula}
+  computes the total for $S_iP_i$, so equality of totals rules out
+  each strict inequality.
+\end{proof}
+
+\section{Exactly the convergence needed in Section 10}
+\begin{lemma}[From the orbit data to the two integral quotients]
+  \label{lem:integral_margins}
+  \lean{BMSZ.Analysis.SectionTen.Setup, BMSZ.Analysis.SectionTen.valid_iff, BMSZ.Analysis.SectionTen.Setup.star_even, BMSZ.Analysis.SectionTen.Setup.row, BMSZ.Analysis.SectionTen.Setup.last_valid, BMSZ.Analysis.SectionTen.Setup.split, BMSZ.Analysis.SectionTen.Setup.convergence}
+  \leanok
+  \uses{thm:actual_split,cor:standard_growth}
+  Suppose the descent of Section 10.1 is good, $N\ge2$, its
+  partition has the prescribed type and parity, and the source
+  signature is valid. For each permitted intermediate form the
+  doubled signature and the integer $\kappa$ satisfy (7.20).
+  If $\mu>-\kappa-1$, then
+  \[
+    D>0,\qquad E>0,\qquad D+E>\delta,\qquad
+    \nu-N''<N'-\nu-L(D).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the actual signature conditions at the first and last
+  stages, including the even coordinates in the quaternionic cases.
+  Apply the corrected split estimate of Theorem~\ref{thm:actual_split}
+  and substitute the sizes of the signatures.
+\end{proof}
+
+\begin{theorem}[The comparison argument in Theorem 10.2]
+  \label{thm:integral_10_2}
+  \lean{BMSZ.Analysis.SectionTen.Comparison, BMSZ.Analysis.SectionTen.Comparison.le, BMSZ.Analysis.SectionTen.Comparison.exact, BMSZ.Analysis.SectionTen.projection_step}
+  \lean{BMSZ.Analysis.SectionTen.Three, BMSZ.Analysis.SectionTen.Three.bounded, BMSZ.Analysis.SectionTen.Three.agree, BMSZ.Analysis.SectionTen.theorem_10_2}
+  \leanok
+  \uses{lem:integral_margins,thm:integral_marked,thm:integral_coinvariants,thm:smaller_boundary}
+  Assume the hypotheses of Lemma~\ref{lem:integral_margins} and take a
+  marked source cycle in the required fibre. At each of the two
+  ordinary convergence steps assume the effective cycle comparisons
+  \[
+    0\le \text{integral}\le \text{full smooth}
+    \le \text{algebraic}\le\text{predicted}.
+  \]
+  At the second step use the actual first integral cycle as input.
+  Assume the weak induction identity for the sum of the second integral
+  cycles. Then all three cycles at both steps equal their predictions
+  for every test, including the determinant translate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Ordinary convergence constructs the continuous open equivariant
+  surjection from the full lift. Additivity with effective kernel
+  cycle gives the first comparison. The last two comparisons require
+  the geometric and algebraic bounds in the paper. The double
+  induction identity still requires the principal series and
+  associated cycle inputs of Lemma 10.6, including the support
+  information on its smaller term. Apply
+  Theorem~\ref{thm:integral_marked} and squeeze each intermediate
+  cycle. No overconvergence of the second step enters this proof.
+\end{proof}
+
+\begin{theorem}[Unitary growth step of Theorem 10.9]
+  \label{thm:geometric_induction}
+  \lean{BMSZ.Analysis.rank_zero_bound, BMSZ.Analysis.GrowthStep, BMSZ.Analysis.GrowthStep.margins, BMSZ.Analysis.GrowthStep.adjusted, BMSZ.Analysis.GrowthStep.growth}
+  \lean{BMSZ.Analysis.GrowthStep.data, BMSZ.Analysis.GrowthStep.weight_zero, BMSZ.Analysis.GrowthStep.analytic_10_9, BMSZ.Analysis.GrowthStep.geometric_10_9}
+  \leanok
+  \uses{cor:actual_rows,thm:geometric_unitary,thm:lift_model}
+  Let the input come from the preceding row deletion with its
+  inductive exponent, or from the last nonempty row with exponent
+  zero. Assume the smooth splitting, geometric hypotheses on the
+  source and conjugate dualities of Theorem~\ref{thm:geometric_unitary}.
+  Give the translated oscillator coefficients by the same joint
+  normal form throughout. Suppose the target has the asserted
+  Harish-Chandra estimates. Then the radical quotient carries a
+  positive definite invariant Hermitian form, and the very same
+  target action has the coefficient bound with exponent $N'-\nu$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For two rows $D=R_1-R_2+\delta\ge\delta$, including equal rows.
+  For a single row the source has rank zero. Its Cartan mass
+  vanishes identically, so we may strengthen its estimate until
+  $D\ge\delta$. In either case the loss in the corrected Proposition
+  6.12 vanishes. Setting the target parameter to zero in the
+  translated model gives the unshifted model by the weight identity.
+  Apply Theorem~\ref{thm:geometric_unitary} to this matrix integral
+  and descend the translated bound through its own left kernel.
+  The two actions agree by construction.
+\end{proof}
+
+\section{Removing the compact finiteness assumption}
+
+\begin{theorem}[Positivity after arbitrary continuous compact averaging]
+  \label{thm:weak_smooth}
+  \lean{BMSZ.Analysis.Positive.WeakRegular.approx_kernel, BMSZ.Analysis.Positive.nonnegative_dominated, BMSZ.Analysis.Positive.XiFormula.hls_family, BMSZ.Analysis.Positive.XiFormula.hls_smooth}
+  \leanok
+  \uses{lem:xi_average, thm:regular_smooth, cor:regular_packet, thm:weak_regular_approx, thm:hls_11}
+  Let $G$ be a second countable locally compact Hausdorff group with
+  inversion-invariant left Haar measure and $K$ a compact subgroup
+  with Borel probability measure. Suppose $\Xi$ satisfies the positive
+  spherical function hypotheses and $\pi,\tau$ are strongly continuous
+  unitary actions, with $\tau$ weakly contained in the regular
+  representation in the simultaneous compact approximation sense.
+  Put $a_{ij}(g)=\langle u_i,\pi(g)u_j\rangle$ and
+  $c_{ij}(g)=\langle v_i,\tau(g)v_j\rangle$. Assume
+  $a_{ij}\Xi\in L^1(G)$ for all pairs. For arbitrary
+  $\kappa_i\in C(K,\mathbb C)$ the function
+  \[
+      g\longmapsto\sum_{i,j} a_{ij}(g)
+                A_{\kappa_i,\kappa_j} c_{ij}(g)
+  \]
+  is integrable and its integral is real and nonnegative. This includes
+  the case of one common continuous kernel on both sides.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix the kernels and choose regular packets approximating the whole
+  matrix, with bounded diagonal entries at the identity. Smooth the
+  packets with these kernels. Convergence is pointwise by uniform
+  approximation on each compact $KgK$ and
+  Theorem~\ref{thm:regular_smooth}. Lemma~\ref{lem:xi_average} and the
+  energy bounds at the identity control each smoothed entry by
+  $B_{ij}\Xi(g)$ independently of the packet. Dominate the summed
+  products by $\sum_{i,j}B_{ij}|a_{ij}\Xi|$. The limit is almost everywhere measurable
+  as a pointwise limit. Apply dominated convergence and closedness of
+  the nonnegative real ray to Corollary~\ref{cor:regular_packet}.
+  The usual $K$-finite statement follows by taking reproducing kernels.
+\end{proof}
+
+\begin{lemma}[Positive kernels concentrating at the identity]
+  \label{lem:weak_kernel}
+  \lean{BMSZ.Analysis.Positive.Kernel, BMSZ.Analysis.Positive.Kernel.density_mass, BMSZ.Analysis.Positive.Kernel.bound, BMSZ.Analysis.Positive.Kernel.sub_const, BMSZ.Analysis.Positive.Kernel.supported, BMSZ.Analysis.Positive.Kernel.approximation}
+  \lean{BMSZ.Analysis.Positive.Kernel.average_eq, BMSZ.Analysis.Positive.Kernel.majorize, BMSZ.Analysis.Positive.Kernel.limit}
+  \leanok
+  \uses{thm:regular_smooth}
+  Suppose the measure on $K$ has full support. There exist nonnegative
+  real continuous $\kappa_n$ of integral one, independent of $g$ and
+  $c$, such that for every continuous $c:G\to\mathbb C$
+  \[
+     A_{\kappa_n,\kappa_n}c(g)\longrightarrow c(g).
+  \]
+  If $|z\,c(k^{-1}gl)|\le b$ for all $k,l\in K$, then
+  $|z\,A_{\kappa_n,\kappa_n}c(g)|\le b$ for all $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a decreasing countable neighborhood basis of the identity.
+  In each neighborhood take a nonnegative continuous function equal
+  to one at the identity and vanishing outside the neighborhood.
+  Its integral is positive by full support. Normalize and use the
+  product density $\kappa_n(k)\kappa_n(l)$ on $K^2$, again of mass
+  one. The bound follows by the triangle inequality. Given a continuous
+  function on $K^2$, its oscillation relative to its value at $(1,1)$
+  is arbitrarily small wherever this density is positive for all
+  large $n$. Apply this to $(k,l)\mapsto c(k^{-1}gl)$.
+\end{proof}
+
+\begin{theorem}[Unaveraged positivity under double-coset bounds]
+  \label{thm:weak_unaveraged}
+  \lean{BMSZ.Analysis.Positive.XiFormula.hls_unaveraged, BMSZ.Analysis.Positive.cosetSup, BMSZ.Analysis.Positive.continuous_cosetSup, BMSZ.Analysis.Positive.le_cosetSup}
+  \lean{BMSZ.Analysis.Positive.Data.coset_last, BMSZ.Analysis.Positive.Data.product_coset, BMSZ.Analysis.Positive.Data.hls_of_mass, BMSZ.Analysis.Positive.Data.hls_of_cartan}
+  \leanok
+  \uses{thm:weak_smooth, lem:weak_kernel, lem:positive_split}
+  In the preceding setting assume for each pair there exists an
+  integrable $b_{ij}$ on $G$ such that
+  \[
+       |a_{ij}(g)c_{ij}(k^{-1}gl)|\le b_{ij}(g)
+          \qquad(g\in G,\ k,l\in K).
+  \]
+  Then $\sum_{i,j} a_{ij}c_{ij}$ is integrable with real nonnegative
+  integral, without a $K$-finiteness assumption.
+  In the split of Lemma~\ref{lem:positive_split} it suffices that the
+  first and last coefficient estimates hold pairwise, the spherical
+  function is the one in the Cartan data, and the mass of the Cartan
+  parameter is constant on $KgK$. In particular invariance of the
+  whole Cartan parameter suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:weak_smooth} with the common kernel of
+  Lemma~\ref{lem:weak_kernel}. The summed products are bounded by
+  $\sum_{i,j} b_{ij}$ independently of the kernel. Dominated convergence
+  gives the assertion.
+  For the split data set $m_{ij}(g)=\sup_{k,l\in K}|c_{ij}(k^{-1}gl)|$.
+  This is continuous by compactness and satisfies the last coefficient
+  estimate by mass invariance. Apply the split product estimate to
+  $a_{ij}$ and $m_{ij}$ to get the integrable majorant
+  $b_{ij}=|a_{ij}m_{ij}|$. The first coefficient estimate also gives
+  integrability of $a_{ij}\Xi$. This argument requires no additional
+  measurability assumption on the Cartan coordinate map.
+\end{proof}
+
+\begin{lemma}[Spherical domination of the second oscillator]
+  \label{lem:weak_last_xi}
+  \lean{BMSZ.Analysis.Positive.Data.last_xi, BMSZ.Analysis.Positive.XiFormula.double_coset, BMSZ.Analysis.Positive.XiFormula.hls_bounded, BMSZ.Analysis.Positive.Data.hls}
+  \leanok
+  \uses{thm:weak_unaveraged, lem:positive_split}
+  In the split setting the two coefficient estimates suffice without
+  invariance of the Cartan selector. In fact the last estimate implies
+  $|c_{ij}(g)|\le C_{ij}\Xi(g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $\alpha$ be half the multiplicity parameter and $m$ the
+  oscillator cut. Since $m\ge\nu$ and the indexed moment is nonnegative,
+  \[
+      \rho(t)=\alpha\nu\sum_i |t_i|-\beta\sum_{i\ge0}i|t_i|
+        \le\alpha m\sum_i |t_i|.
+  \]
+  Thus the exponential in the last estimate is at most $e^{-\rho(t)}$,
+  bounded by a constant times $\Xi(t)$ by the Harish-Chandra lower
+  bound. Left invariance under $K$ and invariance under inversion
+  imply right invariance of $\Xi$. Consequently
+  $C_{ij}|a_{ij}\Xi|$ is an integrable double-coset majorant.
+\end{proof}
+
+\begin{theorem}[Geometric unitarity without a $K$-finite dense subspace]
+  \label{thm:weak_geometric}
+  \lean{BMSZ.Analysis.Positive.SmoothFamily, BMSZ.Analysis.Positive.SmoothSplit.forgetFinite, BMSZ.Analysis.Positive.SmoothFamily.algebraic, BMSZ.Analysis.Positive.SmoothFamily.forget_algebraic, BMSZ.Analysis.Positive.SmoothFamily.positive}
+  \lean{BMSZ.Analysis.theorem_6_15_smooth, BMSZ.Analysis.GrowthStep.geometric_10_9_smooth}
+  \leanok
+  \uses{lem:weak_last_xi, thm:geometric_unitary, thm:geometric_induction}
+  The conclusions of Theorems~\ref{thm:geometric_unitary}
+  and~\ref{thm:geometric_induction} hold when the dense subspace in
+  the second oscillator is arbitrary subject to the same factorization,
+  density and coefficient bounds. Its vectors need not be $K$-finite.
+  In particular the invariant positive definite form and the growth
+  estimate concern the same quotient and target action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The pure tensor expansion and the density argument are independent
+  of the compact subgroup. To reuse them the formalization records
+  the algebraic data with the trivial subgroup, whose orbit of each
+  vector consists of a single point. For the actual compact subgroup
+  use the Iwasawa formula and the weak containment theorem as in
+  Theorem~\ref{thm:geometric_unitary}. Apply Lemma~\ref{lem:weak_last_xi}
+  to each finite sum and extend by continuity. Density of the
+  conjugate maps identifies the radical with the original bilinear
+  kernel. The invariant form descends to this quotient. At the
+  identity the translated oscillator gives the same full model, so
+  the existing growth argument applies to the resulting integral.
+\end{proof}
+
+\begin{theorem}[Using only ordinary convergence in both cycle comparisons]
+  \label{thm:general_cycle}
+  \lean{BMSZ.Analysis.Symplectic.Geometry, BMSZ.Analysis.Symplectic.Geometry.bounded, BMSZ.Analysis.Symplectic.Two.Summand, BMSZ.Analysis.Symplectic.Two.Summand.compare, BMSZ.Analysis.Symplectic.Two.Realized, BMSZ.Analysis.Symplectic.Two.theorem_10_2}
+  \leanok
+  \uses{cor:general_split_double,thm:integral_10_2}
+  Take the data of Theorem 10.2. For each tested real form and
+  character, supply the defining spaces, Cartan formulas, spherical
+  bounds, compatible oscillator decomposition and original coefficient
+  bound. Assume effectiveness, additivity on equivariant quotients,
+  the passage to the algebraic cycle, the geometric upper bound and
+  the weak induction identity. The three cycles agree at both steps.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each real form determines signatures satisfying the split conditions.
+  Apply the general comparison with the given twist. Both open
+  equivariant projections allow the additivity assertion to be applied.
+  The strict test at the second step uses $\epsilon=0$. Sum the
+  resulting inequalities and use the weak identity and the marked
+  cycle comparison to deduce the two equalities term by term.
+\end{proof}

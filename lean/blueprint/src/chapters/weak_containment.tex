@@ -1,0 +1,1429 @@
+\chapter{Weak containment and the integral of a Gram matrix}
+\label{chap:weak_containment}
+
+\section{Positivity for regular coefficients}
+
+\begin{lemma}[Continuity and compact support]
+  \label{lem:regular_coeff}
+  \lean{BMSZ.Analysis.Positive.regCoeff, BMSZ.Analysis.Positive.regCoeff_continuous, BMSZ.Analysis.Positive.regCoeff_support}
+  \lean{BMSZ.Analysis.Positive.regular_integrable, BMSZ.Analysis.Positive.regular_pair_integrable}
+  \leanok
+  \uses{lem:positive_gram}
+  For a left Haar measure and $f,h\in C_c(G)$, write
+  \[
+    R(f,h)(g)=\int_G\overline{f(x)}h(g^{-1}x)\,dx .
+  \]
+  This is a continuous compactly supported function.
+  For a strongly continuous unitary action $\pi$, the product with
+  $\langle u,\pi(g)v\rangle$ is integrable. In the second countable
+  setting the corresponding two-variable integrand is integrable on
+  $G\times G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $x$-integrand depends continuously on $g$ and vanishes outside
+  the fixed compact support of $f$. The full integrand vanishes outside
+  the compact image of $\operatorname{supp}(f)\times\operatorname{supp}(h)$
+  under $(x,y)\mapsto(xy^{-1},x)$. Its projection to the first
+  coordinate bounds the support of $R(f,h)$.
+\end{proof}
+
+\begin{theorem}[The regular Gram integral is a squared norm]
+  \label{thm:regular_gram}
+  \lean{BMSZ.Analysis.Positive.regular_identity, BMSZ.Analysis.Positive.regular_vector_integrable, BMSZ.Analysis.Positive.regular_inner_left}
+  \lean{BMSZ.Analysis.Positive.regular_pair, BMSZ.Analysis.Positive.regular_gram_eq, BMSZ.Analysis.Positive.regular_gram}
+  \leanok
+  \uses{lem:regular_coeff}
+  Suppose $G$ is locally compact and second countable, the left Haar
+  measure is inversion invariant, and $\pi$ acts strongly continuously
+  by unitary operators on a complex Hilbert space. For any finite
+  family $u_i$ in this space and $f_i\in C_c(G)$,
+  \[
+  \int_G \sum_{i,j}\langle u_i,\pi(g)u_j\rangle R(f_i,f_j)(g)\,dg
+    = \left\|\sum_i\int_G f_i(x)\pi(x^{-1})u_i\,dx\right\|^2 .
+  \]
+  In particular the complex integral is real and nonnegative.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:regular_coeff} to reverse integration for each
+  pair. At fixed $x$ set $g=xy^{-1}$, using inversion invariance and
+  left translation. Unitarity identifies the integrand with
+  \[
+     \left\langle f_i(x)\pi(x^{-1})u_i,\,
+                     f_j(y)\pi(y^{-1})u_j\right\rangle .
+  \]
+  Each vector-valued function is continuous and compactly supported.
+  Integrate the inner product in each variable, using conjugation
+  in the first slot. Finite summation gives the displayed identity.
+\end{proof}
+
+\begin{corollary}[Finite sums of regular coefficients]
+  \label{cor:regular_packet}
+  \lean{BMSZ.Analysis.Positive.Packet, BMSZ.Analysis.Positive.Packet.entry, BMSZ.Analysis.Positive.Packet.energy}
+  \lean{BMSZ.Analysis.Positive.regCoeff_sum_continuous, BMSZ.Analysis.Positive.regular_sum_integrable, BMSZ.Analysis.Positive.regular_sum_gram_eq, BMSZ.Analysis.Positive.regular_sum_gram}
+  \lean{BMSZ.Analysis.Positive.energy_eq_regCoeff, BMSZ.Analysis.Positive.Packet.energy_eq, BMSZ.Analysis.Positive.Packet.energy_nonneg, BMSZ.Analysis.Positive.Packet.entry_continuous}
+  \lean{BMSZ.Analysis.Positive.Packet.integrable, BMSZ.Analysis.Positive.Packet.gram_eq, BMSZ.Analysis.Positive.Packet.gram}
+  \leanok
+  \uses{thm:regular_gram}
+  For a finite family $f_{ai}\in C_c(G)$ define
+  \[
+     R_{ij}(g)=\sum_a R(f_{ai},f_{aj})(g),\qquad
+     E_i=\sum_a\int_G |f_{ai}(x)|^2\,dx .
+  \]
+  The entries are continuous, $R_{ii}(1)=E_i\ge0$, and each
+  $\langle u_i,\pi(g)u_j\rangle R_{ij}(g)$ is integrable.
+  The integral of their sum over $i,j$ is
+  \[
+     \sum_a\left\|\sum_i\int_G f_{ai}(x)\pi(x^{-1})u_i\,dx\right\|^2 .
+  \]
+  In particular this integral is real and nonnegative, with no bound
+  required on the number of regular summands.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Evaluate the diagonal coefficient at the identity and use
+  $\overline{z}z=|z|^2$. Continuity and integrability are preserved
+  by finite sums. Regroup the terms by $a$, commute integration with
+  finite sums and apply Theorem~\ref{thm:regular_gram} to each family.
+\end{proof}
+
+\begin{lemma}[One reproducing kernel for finitely many $K$-finite vectors]
+  \label{lem:reproduce}
+  \lean{BMSZ.Analysis.Positive.reproduce_at, BMSZ.Analysis.Positive.reproduce_common, BMSZ.Analysis.Positive.reproduce}
+  \leanok
+  \uses{lem:positive_gram}
+  Let $\tau$ be a strongly continuous unitary action on a complex
+  Hilbert space and let $K$ be a compact subgroup with Haar probability
+  $dk$. For any finite family of $K$-finite vectors $(v_i)$, there is
+  a single $\kappa\in C(K,\mathbb C)$ such that
+  \[
+       \int_K \kappa(k)\tau(k)v_i\,dk=v_i
+       \qquad\text{for all }i.
+  \]
+  The conclusion also holds for any Borel probability measure
+  positive on every nonempty open set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $f:X\to E$ be continuous on a compact space carrying a finite
+  measure $\mu$ of full support, with $E$ a finite-dimensional complex
+  normed space. Put $T\kappa=\int_X\kappa(t)f(t)\,d\mu(t)$.
+  If a linear functional $\lambda$ annihilates the image of $T$, it
+  is continuous by finite dimensionality. Testing with the continuous
+  function $\overline{\lambda\circ f}$ gives
+  $\int_X|\lambda(f(t))|^2\,d\mu(t)=0$.
+  By continuity and full support, $\lambda$ vanishes on every $f(x)$.
+  Thus $f(x)$ belongs to the double annihilator of the image of $T$,
+  which equals the image itself.
+  Take $X=K$, $E=\prod_i\operatorname{span}_{\mathbb C}(\tau(K)v_i)$,
+  $f(k)=(\tau(k)v_i)_i$, and $x=1$. Apply the coordinate projections
+  followed by the inclusions of the orbit spans into the Hilbert space
+  to the resulting integral identity.
+\end{proof}
+
+\section{A uniform spherical majorant}
+
+Throughout the argument $G$ is a second countable locally compact
+Hausdorff group with an inversion-invariant Haar measure, $K$ a compact
+subgroup with probability Haar measure. Representations are strongly
+continuous and unitary on complex Hilbert spaces. We follow the convention
+of Lemma~\ref{lem:positive_gram} for the inner product.
+
+\begin{lemma}[Two compact averages of a regular coefficient]
+  \label{lem:xi_average}
+  \lean{BMSZ.Analysis.Positive.XiFormula, BMSZ.Analysis.Positive.energy, BMSZ.Analysis.Positive.energy_nonneg, BMSZ.Analysis.Positive.kAverage}
+  \lean{BMSZ.Analysis.Positive.XiFormula.weight, BMSZ.Analysis.Positive.XiFormula.cost, BMSZ.Analysis.Positive.XiFormula.integrable, BMSZ.Analysis.Positive.XiFormula.product_integrable, BMSZ.Analysis.Positive.XiFormula.mean, BMSZ.Analysis.Positive.XiFormula.cost_left}
+  \lean{BMSZ.Analysis.Positive.XiFormula.young, BMSZ.Analysis.Positive.XiFormula.regCoeff_le, BMSZ.Analysis.Positive.XiFormula.norm_average, BMSZ.Analysis.Positive.XiFormula.cost_pair, BMSZ.Analysis.Positive.XiFormula.average, BMSZ.Analysis.Positive.kAverage_le, BMSZ.Analysis.Positive.XiFormula.matrix}
+  \leanok
+  \uses{lem:regular_coeff}
+  Let $\Xi$ be continuous, strictly positive, left $K$-invariant, invariant
+  under inversion and satisfy the product identity
+  $\int_K\Xi(gkx)\,dk=\Xi(g)\Xi(x)$.
+  For $\kappa,\eta\in C(K)$ put
+  \[
+    T_{\kappa,\eta}c(g)=
+      \int_K\int_K\overline{\kappa(k)}\eta(l)c(k^{-1}gl)\,dl\,dk .
+  \]
+  If $f,h\in C_c(G)$ and $c(g)=\langle f,\lambda(g)h\rangle$, then
+  \[
+   |T_{\kappa,\eta}c(g)|\le
+   \|\kappa\|_\infty\|\eta\|_\infty
+   \frac{\|f\|_2^2+\|h\|_2^2}{2}\,\Xi(g).
+  \]
+  For a finite direct sum the bound uses total squared norms and is
+  independent of the number of summands.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $J(f,g)=\int |f(x)|^2\Xi(gx)/\Xi(x)\,dx$.
+  On the support of $f$ the continuous denominator is bounded away
+  from zero. The product formula and Fubini give
+  $\int_K J(f,gk)\,dk=\|f\|_2^2\Xi(g)$.
+  Apply $2ab\le a^2+b^2$ to $|f(x)|$ and $|h(g^{-1}x)|$ weighted by
+  the square roots of $\Xi(g^{-1}x)/\Xi(x)$ and its reciprocal.
+  This gives $2|c(g)|\le J(f,g^{-1})+J(h,g)$.
+  With $g$ replaced by $k^{-1}gl$, left $K$-invariance leaves
+  $J(f,g^{-1}k)+J(h,gl)$. Take both averages and sum over the finite
+  multiplicity space.
+\end{proof}
+
+\begin{theorem}[Two-sided compact averaging]
+  \label{thm:regular_smooth}
+  \lean{BMSZ.Analysis.Positive.smoothK, BMSZ.Analysis.Positive.smoothK_continuous, BMSZ.Analysis.Positive.smoothK_compact}
+  \lean{BMSZ.Analysis.Positive.regCoeff_smoothK_left, BMSZ.Analysis.Positive.regCoeff_smoothK_right, BMSZ.Analysis.Positive.regCoeff_smoothK}
+  \lean{BMSZ.Analysis.Positive.integrable_smoothK, BMSZ.Analysis.Positive.coeff_translate, BMSZ.Analysis.Positive.coeff_averageK, BMSZ.Analysis.Positive.coeff_smoothK}
+  \lean{BMSZ.Analysis.Positive.kAverage_prod, BMSZ.Analysis.Positive.kAverage_sub, BMSZ.Analysis.Positive.kAverage_sum, BMSZ.Analysis.Positive.Packet.smooth, BMSZ.Analysis.Positive.Packet.entry_smooth}
+  \leanok
+  \uses{thm:regular_gram, lem:reproduce, lem:xi_average}
+  Let $G$ be second countable, locally compact and Hausdorff with
+  left Haar measure, and let $K$ be a compact subgroup with finite
+  Borel measure $dk$. For $\kappa,\eta\in C(K,\mathbb C)$ put
+  \[
+    S_\kappa f(x)=\int_K \kappa(k)f(k^{-1}x)\,dk,\qquad
+    A_{\kappa,\eta}F(g)=\int_K\int_K
+       \overline{\kappa(k)}\eta(l)F(k^{-1}gl)\,dl\,dk .
+  \]
+  Then $S_\kappa$ preserves $C_c(G)$ and the regular coefficients satisfy
+  \[
+     c_{S_\kappa f,S_\eta h}(g)=A_{\kappa,\eta}c_{f,h}(g).
+  \]
+  For a finite packet $R=(f_{ai})$ put
+  $R^\kappa=(S_{\kappa_i}f_{ai})$. Its $(i,j)$ entry equals
+  $A_{\kappa_i,\kappa_j}R_{ij}$. The operator $A_{\kappa,\eta}$
+  also commutes with subtraction of continuous functions.
+
+  For a strongly continuous unitary action $\tau$ on a Hilbert
+  space put $T_\kappa v=\int_K\kappa(k)\tau(k)v\,dk$. Then
+  \[
+      \langle T_\kappa v,\tau(g)T_\eta w\rangle
+      =A_{\kappa,\eta}\bigl(t\mapsto\langle v,\tau(t)w\rangle\bigr)(g).
+  \]
+  In particular, if both vectors are reproduced by their respective
+  averages, this averaging leaves their coefficient unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Continuity follows by integration of a continuous function over
+  a compact parameter space. The support is contained in the compact
+  set $K\,\operatorname{supp}f$. Expand the first average inside the
+  regular coefficient. For fixed $g$, the unsmoothed second function
+  restricts $x$ to $g\,\operatorname{supp}h$, so Fubini applies.
+  Substituting $x=ky$ gives the argument $k^{-1}g$ by left invariance.
+  For the second average the first function restricts $x$ to its
+  compact support and $l^{-1}g^{-1}x=(gl)^{-1}x$. These two identities
+  give the stated order of the translations. On $K\times K$ every
+  continuous integrand is integrable, so finite sums and differences
+  pass under both integrals, including the sum defining an entry.
+
+  For $\tau$ move the integrals through the inner product using
+  conjugate linearity in the first variable and linearity in the
+  second. Unitarity gives
+  $\langle\tau(k)v,\tau(g)\tau(l)w\rangle
+  =\langle v,\tau(k^{-1}gl)w\rangle$. With the kernels of
+  Lemma~\ref{lem:reproduce} this applies simultaneously to a finite
+  family of $K$-finite vectors.
+\end{proof}
+
+\begin{theorem}[Simultaneous approximation with a uniform bound]
+  \label{thm:weak_regular_approx}
+  \lean{BMSZ.Analysis.Positive.WeakRegular, BMSZ.Analysis.Positive.WeakRegular.packets, BMSZ.Analysis.Positive.compact_coset, BMSZ.Analysis.Positive.WeakRegular.approx}
+  \leanok
+  \uses{cor:regular_packet,lem:xi_average,lem:reproduce,thm:regular_smooth}
+  Use the following formulation of weak containment of $\tau$ in $\lambda$.
+  For any finite list of vectors $v_i$ the full matrix of their coefficients
+  can be approximated uniformly on any given compact set by
+  \[
+   c_{ij}(g)=\sum_a\langle f_{ai},\lambda(g)f_{aj}\rangle,
+   \qquad f_{ai}\in C_c(G).
+  \]
+  If all $v_i$ are $K$-finite and $\Xi$ satisfies the preceding hypotheses,
+  there is a sequence of such matrices converging entrywise at every $g$,
+  with $|c_{ij}^{(n)}(g)|\le B_{ij}\Xi(g)$ for fixed $B_{ij}\ge 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Adjoin the identity to every member of a compact exhaustion and ask for
+  errors at most $1/(n+1)$. Evaluating its $i$th diagonal entry at $1$
+  bounds the total energy of the $i$th column by $\|v_i\|^2+1$.
+  Fix reproducing kernels $\kappa_i$ for all the target vectors, and
+  smooth each column with its own kernel. Lemma~\ref{lem:xi_average}
+  gives the asserted majorant. For each fixed $g$ the compact set $KgK$
+  is eventually in the exhaustion. Smoothing multiplies the error there
+  by at most $\|\kappa_i\|_\infty\|\kappa_j\|_\infty$ and leaves the
+  target coefficient unchanged.
+\end{proof}
+
+\begin{theorem}[Lemma 6.16 in the setting of Construction]
+  \label{thm:hls_11}
+  \lean{BMSZ.Analysis.Positive.nonnegative_limit, BMSZ.Analysis.Positive.XiFormula.hls}
+  \leanok
+  \uses{thm:weak_regular_approx,thm:regular_gram}
+  Let $\tau$ be weakly contained in the regular representation in the
+  above sense and let $v_1,\ldots,v_r$ be $K$-finite.
+  For arbitrary $u_i$ in a second representation $\pi$, suppose that
+  $b_{ij}\Xi$ is integrable for every
+  $b_{ij}(g)=\langle u_i,\pi(g)u_j\rangle$. Then
+  \[
+    \sum_{i,j} b_{ij}(g)\langle v_i,\tau(g)v_j\rangle
+  \]
+  is absolutely integrable and its integral is a nonnegative real number.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the same approximating family for all entries. The finite Gram
+  integrals are sums of squared norms by Theorem~\ref{thm:regular_gram}.
+  The integrable function $\sum_{i,j} B_{ij}|b_{ij}\Xi|$ dominates the
+  approximants and their pointwise limit. Apply dominated convergence
+  and closedness of the nonnegative real ray in $\mathbb C$.
+\end{proof}
+
+\section{The compact realization of the spherical function}
+
+\begin{lemma}[The spherical product from the fixed line]
+  \label{lem:spherical_vector}
+  \lean{BMSZ.Analysis.Positive.SphericalVector, BMSZ.Analysis.Positive.SphericalVector.cont, BMSZ.Analysis.Positive.SphericalVector.left, BMSZ.Analysis.Positive.SphericalVector.right, BMSZ.Analysis.Positive.SphericalVector.inv}
+  \lean{BMSZ.Analysis.Positive.SphericalVector.integrable, BMSZ.Analysis.Positive.SphericalVector.projection, BMSZ.Analysis.Positive.SphericalVector.product, BMSZ.Analysis.Positive.SphericalVector.formula}
+  \leanok
+  \uses{lem:xi_average}
+  Let $\tau$ be a strongly continuous unitary action on a complex
+  Hilbert space, $K$ a compact subgroup with Haar probability $dk$,
+  and $v$ a unit vector spanning its fixed subspace.
+  If $\Xi(x)=\langle v,\tau(x)v\rangle$ is real and strictly positive,
+  it satisfies all the conditions of Lemma~\ref{lem:xi_average},
+  in particular
+  \[
+     \int_K\Xi(gkx)\,dk=\Xi(g)\Xi(x).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use inner products linear in the second variable.
+  The integral $P y=\int_K\tau(k)y\,dk$ is fixed by left invariance
+  of $dk$. Its pairing with $v$ gives $P y=\langle v,y\rangle v$.
+  Apply $\langle v,\tau(g)\,\cdot\,\rangle$ at $y=\tau(x)v$.
+  Strong continuity, $K$-invariance on both sides and the identity
+  $\Xi(x^{-1})=\overline{\Xi(x)}$ give the other properties.
+\end{proof}
+
+\begin{lemma}[Normalized induction in the compact picture]
+  \label{lem:spherical_picture}
+  \lean{BMSZ.Analysis.Positive.Iwasawa, BMSZ.Analysis.Positive.Iwasawa.xi, BMSZ.Analysis.Positive.Iwasawa.act, BMSZ.Analysis.Positive.Iwasawa.act_apply, BMSZ.Analysis.Positive.Iwasawa.act_K}
+  \lean{BMSZ.Analysis.Positive.Iwasawa.act_one, BMSZ.Analysis.Positive.Iwasawa.act_mul, BMSZ.Analysis.Positive.Iwasawa.act_cont, BMSZ.Analysis.Positive.Iwasawa.action, BMSZ.Analysis.Positive.Iwasawa.xi_pos}
+  \lean{BMSZ.Analysis.Positive.Iwasawa.energy, BMSZ.Analysis.Positive.Iwasawa.average}
+  \lean{BMSZ.Analysis.Positive.Iwasawa.Space, BMSZ.Analysis.Positive.Iwasawa.embed, BMSZ.Analysis.Positive.Iwasawa.inner_embed, BMSZ.Analysis.Positive.Iwasawa.norm_embed, BMSZ.Analysis.Positive.Iwasawa.unit}
+  \lean{BMSZ.Analysis.Positive.Iwasawa.linear_form, BMSZ.Analysis.Positive.Iwasawa.dense, BMSZ.Analysis.Positive.Iwasawa.op, BMSZ.Analysis.Positive.Iwasawa.op_embed, BMSZ.Analysis.Positive.Iwasawa.representation}
+  \lean{BMSZ.Analysis.Positive.Iwasawa.representation_embed, BMSZ.Analysis.Positive.Iwasawa.strong, BMSZ.Analysis.Positive.Iwasawa.fixed, BMSZ.Analysis.Positive.Iwasawa.value, BMSZ.Analysis.Positive.Iwasawa.projection}
+  \lean{BMSZ.Analysis.Positive.Iwasawa.line, BMSZ.Analysis.Positive.Iwasawa.spherical, BMSZ.Analysis.Positive.Iwasawa.formula}
+  \leanok
+  \uses{lem:spherical_vector}
+  Let $G$ be a Hausdorff topological group and $K$ a compact subgroup
+  with regular Haar probability $dk$. Let $\kappa:G\to K$ and
+  $j:G\to\mathbb R_{>0}$ be continuous, with $\kappa(k)=k$, $j(k)=1$
+  on $K$. Suppose
+  \[
+    \kappa(xy)=\kappa(\kappa(x)y),\qquad
+    j(xy)=j(x)j(\kappa(x)y),\qquad
+    \int_K j(kg)^2 F(\kappa(kg))\,dk=\int_K F(k)\,dk
+  \]
+  for continuous real $F$. Then
+  $(T_g u)(k)=j(kg)u(\kappa(kg))$ on continuous functions extends
+  to a strongly continuous unitary action on $L^2(K,dk)$.
+  Its $K$-fixed space consists of the constants and
+  $\Xi(g)=\int_K j(kg)\,dk$ satisfies the spherical product formula.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two cocycle identities give $T_{gh}=T_gT_h$.
+  Use the integral identity with $F=|u|^2$ and extend the isometries
+  and their inverses from the dense continuous functions.
+  Joint continuity gives continuity of $g\mapsto T_g u$ in the
+  supremum norm for each continuous $u$. Density and the isometry
+  property imply strong continuity on $L^2$.
+  On $K$ the action is right translation. Evaluating the average
+  at each point gives the constant $\int_K u\,dk$.
+  Pairing with any fixed vector and using density proves the
+  uniqueness of the fixed line in $L^2$. The constant function $1$
+  has norm one and its coefficient is the displayed positive integral.
+  Apply Lemma~\ref{lem:spherical_vector}.
+\end{proof}
+
+\begin{theorem}[Iwasawa factorization and the compact Jacobian]
+  \label{thm:spherical_iwasawa}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates, BMSZ.Analysis.Positive.ANCoordinates.β, BMSZ.Analysis.Positive.ANCoordinates.κ, BMSZ.Analysis.Positive.ANCoordinates.cont_β, BMSZ.Analysis.Positive.ANCoordinates.cont_κ}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.reconstruct, BMSZ.Analysis.Positive.ANCoordinates.read, BMSZ.Analysis.Positive.ANCoordinates.read_β, BMSZ.Analysis.Positive.ANCoordinates.read_κ, BMSZ.Analysis.Positive.ANCoordinates.translate}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.invariant, BMSZ.Analysis.Positive.ANCoordinates.haar, BMSZ.Analysis.Positive.ANCoordinates.inverse_mean, BMSZ.Analysis.Positive.ANCoordinates.integral}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.shifted, BMSZ.Analysis.Positive.ANCoordinates.shift_continuous, BMSZ.Analysis.Positive.ANCoordinates.modular_continuous, BMSZ.Analysis.Positive.ANCoordinates.left_β, BMSZ.Analysis.Positive.ANCoordinates.left_κ}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.β_mul, BMSZ.Analysis.Positive.ANCoordinates.κ_mul, BMSZ.Analysis.Positive.ANCoordinates.weight, BMSZ.Analysis.Positive.ANCoordinates.weight_pos, BMSZ.Analysis.Positive.ANCoordinates.weight_sq}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.weight_mul, BMSZ.Analysis.Positive.ANCoordinates.weight_K}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.test, BMSZ.Analysis.Positive.ANCoordinates.test_cont, BMSZ.Analysis.Positive.ANCoordinates.test_support, BMSZ.Analysis.Positive.ANCoordinates.jacobian, BMSZ.Analysis.Positive.ANCoordinates.picture}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.sphericalFunction, BMSZ.Analysis.Positive.ANCoordinates.formula}
+  \leanok
+  \uses{lem:spherical_picture}
+  Let $G$ be a Hausdorff group with bi-invariant Haar measure $dg$.
+  Assume the map $B\times K\to G$, $(b,k)\mapsto bk$, is a
+  homeomorphism, with $B$ locally compact, $K$ compact and both
+  second countable. Use Borel left Haar measures $db,dk$ with
+  $dk(K)=1$. Write $x=\beta(x)\kappa(x)$ and fix the convention
+  \[
+    \int_B u(yb)\,dy=\delta_B(b)\int_B u(y)\,dy
+       \qquad(u\in C_c(B,\mathbb R)).
+  \]
+  Then $j(x)=\delta_B(\beta(x))^{1/2}$ and $\kappa$ satisfy all the
+  hypotheses of Lemma~\ref{lem:spherical_picture}. Hence
+  \[
+    \Xi(g)=\int_K\delta_B(\beta(kg))^{1/2}\,dk
+  \]
+  satisfies Lemma~\ref{lem:xi_average}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport $dg$ by the inverse of $(k,b)\mapsto bk^{-1}$.
+  This turns left $B$ and right $K$ translations into the left
+  action of $K\times B$. By Haar uniqueness, the transported measure
+  integrates compact continuous tests as $c\,dk\,db$ with $c>0$.
+  Inversion preserves the compact mean, as follows by integrating
+  $u(k^{-1}t)$ in both orders. Consequently
+  \[
+     \int_G H(x)\,dx=c\int_K\int_B H(bk)\,db\,dk
+       \qquad(H\in C_c(G,\mathbb R)).
+  \]
+  The definition of the modular character by the translated left
+  Haar measure gives the stated convention. To prove continuity
+  use one nonnegative compact continuous test with positive integral.
+  In a compact neighborhood of any $b$, the translates of its support
+  lie in a common compact set, so the integral ratio is continuous.
+  Uniqueness of the factorization gives the cocycles.
+
+  Apply the coordinate integral identity to
+  $H(x)=u(\beta(x))F(\kappa(x))$ and $H(xg)$.
+  Their integrals agree by right invariance. Since
+  $bkg=b\beta(kg)\kappa(kg)$, translating the $B$ variable yields
+  exactly $\delta_B(\beta(kg))$. Cancel $c\int_Bu>0$ to get the
+  compact Jacobian. For the standard spherical function the external
+  structural input here is the Iwasawa homeomorphism with $B=AN$
+  and unimodularity of $G$. The computation uses the full $L^2(K)$
+  model induced from $AN$ and its constant vector.
+\end{proof}
+
+\begin{corollary}[Lemma 6.16 with the Iwasawa spherical function]
+  \label{cor:spherical_hls}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.hls, BMSZ.Analysis.Positive.ANCoordinates.hls_data}
+  \leanok
+  \uses{thm:spherical_iwasawa,thm:hls_11}
+  In the setting of Theorem~\ref{thm:hls_11}, take $G$ locally
+  compact, Hausdorff and second countable with inversion-invariant
+  left Haar measure. Use the global factorization above.
+  The conclusion of Lemma~6.16 for strongly continuous unitary
+  actions follows with the specified regular approximation hypothesis
+  and the Iwasawa spherical function. For the radial data of Theorem
+  6.15 it suffices to identify $\Xi(T(g))$ with this integral.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Inversion invariance gives right invariance of $dg$.
+  The two subgroups inherit second countability.
+  Apply Theorem~\ref{thm:hls_11} with the spherical identities of
+  Theorem~\ref{thm:spherical_iwasawa} and substitute the identification
+  of coefficients.
+\end{proof}
+
+\begin{lemma}[Ordered minors and expanding diagonal entries]
+  \label{lem:spherical_gram}
+  \lean{BMSZ.Analysis.Positive.VolumeFrame.minor, BMSZ.Analysis.Positive.VolumeFrame.expand, BMSZ.Analysis.Positive.VolumeFrame.permute_minor, BMSZ.Analysis.Positive.VolumeFrame.binet, BMSZ.Analysis.Positive.VolumeFrame.energy}
+  \lean{BMSZ.Analysis.Positive.VolumeFrame.gram, BMSZ.Analysis.Positive.VolumeFrame.ortho, BMSZ.Analysis.Positive.VolumeFrame.isometry, BMSZ.Analysis.Positive.VolumeFrame.change, BMSZ.Analysis.Positive.VolumeFrame.minor_repeated}
+  \lean{BMSZ.Analysis.Positive.VolumeFrame.diagonal_minor, BMSZ.Analysis.Positive.VolumeFrame.selected_bound, BMSZ.Analysis.Positive.VolumeFrame.diagonal_bound}
+  \leanok
+  \uses{thm:spherical_iwasawa}
+  For a real matrix $U$ with $d$ columns let $U_p$ consist of its rows
+  selected by an ordered $d$-tuple $p$ of row indices, with repetitions
+  permitted. Put $E(U)=\sum_p\det(U_p)^2$. Then
+  \[
+    E(U)=d!\det(U^{\mathsf T}U),\qquad
+    E(LU)\le\left(\prod_i\max(1,w_i)\right)^2 E(U),
+       \qquad L=\operatorname{diag}(w_i),\quad w_i\ge0 .
+  \]
+  In particular $E(kU)=E(U)$ for orthogonal $k$ and
+  $E(UN)=|\det N|^2E(U)$ for square $N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expanding the determinant gives
+  \[
+    \det(U^{\mathsf T}V)=\sum_p\det(U_p)\prod_i V_{p_i,i}.
+  \]
+  Expand $\det(V_p)$ in $\sum_p\det(U_p)\det(V_p)$ and reindex
+  $p$ by each permutation. Its sign cancels the change of sign of
+  $\det(U_p)$, giving $d!$ copies of $\det(U^{\mathsf T}V)$.
+  Take $V=U$ and use multiplicativity of the determinant.
+  For the diagonal bound discard tuples with repeated indices,
+  whose determinants vanish. Each remaining determinant picks up
+  the factor $\prod_i w_{p_i}\le \prod_j\max(1,w_j)$.
+  These identities include $d=0$.
+\end{proof}
+
+\begin{theorem}[The lower Harish-Chandra estimate in all six types]
+  \label{thm:spherical_lower}
+  \lean{BMSZ.Analysis.Positive.AdjointTable, BMSZ.Analysis.Positive.expansion, BMSZ.Analysis.Positive.expansion_pair, BMSZ.Analysis.Positive.expansion_power, BMSZ.Analysis.Positive.expansion_prod}
+  \lean{BMSZ.Analysis.Positive.Adjoint, BMSZ.Analysis.Positive.Adjoint.inverse, BMSZ.Analysis.Positive.Adjoint.energy_bound}
+  \lean{BMSZ.Analysis.Positive.Adjoint.compact, BMSZ.Analysis.Positive.Adjoint.energy_left, BMSZ.Analysis.Positive.Adjoint.energy_right, BMSZ.Analysis.Positive.Adjoint.reciprocal, BMSZ.Analysis.Positive.Adjoint.weight_lower}
+  \lean{BMSZ.Analysis.Positive.Adjoint.lower}
+  \lean{BMSZ.Analysis.Positive.ANCoordinates.profile, BMSZ.Analysis.Positive.ANCoordinates.profile_mem, BMSZ.Analysis.Positive.Adjoint.profile_lower, BMSZ.Analysis.Positive.Adjoint.hc, BMSZ.Analysis.Positive.ANCoordinates.profile_coord}
+  \leanok
+  \uses{lem:spherical_gram,lem:root_sum,thm:spherical_iwasawa,def:cartan_inputs}
+  In the Iwasawa coordinates $x=\beta(x)\kappa(x)$ use the following
+  structural Lie group data. The real adjoint matrices $R(g)$ are
+  orthogonal for $g\in K$. In an orthonormal weight basis $R(a_t)$
+  has diagonal entries $e^{\lambda_i(t)}$. Its nonzero weights are
+  the restricted roots, with both signs and the multiplicities of
+  Lemma~\ref{lem:root_multiplicities}. An orthonormal frame $U$ of
+  the nilradical satisfies $R(b)U=U N(b)$ for $b\in B=AN$, with
+  $|\det N(b)|=\delta_B(b)$.
+  For every $t$ in the closed chamber of Lemma~\ref{lem:root_sum},
+  \[
+      j(ka_t)\ge e^{-\rho(t)}\quad(k\in K),\qquad
+      \Xi(a_t)\ge e^{-\rho(t)} .
+  \]
+  The first estimate requires no averaging. For the second, any
+  Borel probability on $K$ suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the weight table to $x\mapsto\max(1,e^{-x})$.
+  Each opposite pair contributes $e^{\alpha(t)}$ for the positive
+  root $\alpha$. Coordinates allowed to be negative in split type
+  $D$ have no short or long root contributions. Thus the expanding
+  product for $R(a_t^{-1})$ is $e^{2\rho(t)}$.
+  With $x=ka_t$, compute $E(R(x^{-1})U)$ in two orders.
+  First $x^{-1}=\kappa(x)^{-1}\beta(x)^{-1}$ gives
+  $\delta_B(\beta(x))^{-2} E(U)=j(x)^{-4}E(U)$, with the right
+  translation convention of Theorem~\ref{thm:spherical_iwasawa}.
+  Next $x^{-1}=a_t^{-1} k^{-1}$ gives the upper bound
+  $e^{4\rho(t)}E(U)$ by Lemma~\ref{lem:spherical_gram}.
+  Since $E(U)=d!>0$, comparison and integration give the assertions.
+
+  On any chosen subchamber take this radial integral and elsewhere
+  use $e^{-\rho(t)}$. An upper estimate on the subchamber with
+  constant $C$ now suffices for the full record of
+  Definition~\ref{def:cartan_inputs}, with constant $\max(C,1)$.
+  Under a Cartan factorization $g=k_1a_{T(g)}k_2$ in the subchamber,
+  bi-invariance gives the group coefficient at every $g$.
+\end{proof}
+
+\subsection{The upper bound by successive rank-one integrals}
+
+\begin{lemma}[Rank-one coordinates and the geometric series]
+  \label{lem:spherical_shell}
+  \lean{BMSZ.Analysis.Positive.Shell.Space, BMSZ.Analysis.Positive.Shell.size, BMSZ.Analysis.Positive.Shell.height, BMSZ.Analysis.Positive.Shell.one_le_size, BMSZ.Analysis.Positive.Shell.height_nonneg}
+  \lean{BMSZ.Analysis.Positive.Shell.height_cont, BMSZ.Analysis.Positive.Shell.two_height, BMSZ.Analysis.Positive.Shell.cube, BMSZ.Analysis.Positive.Shell.box, BMSZ.Analysis.Positive.Shell.in_cube}
+  \lean{BMSZ.Analysis.Positive.Shell.in_box, BMSZ.Analysis.Positive.Shell.cube_volume, BMSZ.Analysis.Positive.Shell.dim, BMSZ.Analysis.Positive.Shell.box_volume, BMSZ.Analysis.Positive.Shell.kernel}
+  \lean{BMSZ.Analysis.Positive.Shell.layer, BMSZ.Analysis.Positive.Shell.box_compact, BMSZ.Analysis.Positive.Shell.layer_meas, BMSZ.Analysis.Positive.Shell.kernel_le, BMSZ.Analysis.Positive.Shell.scale}
+  \lean{BMSZ.Analysis.Positive.Shell.layer_integral, BMSZ.Analysis.Positive.Shell.kernel_integral, BMSZ.Analysis.Positive.Shell.geometric, BMSZ.Analysis.Positive.Shell.estimate}
+  \leanok
+  \uses{lem:root_multiplicities}
+  Take two Euclidean coordinate blocks $z=(X,Y)$ of dimensions
+  $m,n$ with Lebesgue measure. Put $d=m+2n$ and
+  \[
+     h(z)=\tfrac14\log\big((1+\|X\|^2)^2+\|Y\|^2\big).
+  \]
+  For $c>0$ and $0<\varepsilon\le1$,
+  \[
+     \int e^{-(d+c\varepsilon)h(z)}\,dz
+        \le 2^{m+n}e^d\,\frac{1+c}{c\varepsilon}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The height is nonnegative. On $i\le h(z)<i+1$, each first
+  coordinate is bounded in absolute value by $e^{i+1}$ and each
+  second coordinate by $e^{2(i+1)}$. The resulting rectangle has
+  volume $2^{m+n}e^{d(i+1)}$. The integral over the layer is at most
+  $2^{m+n}e^d e^{-ic\varepsilon}$. Sum over nonnegative integers
+  and use $(1-e^{-u})^{-1}\le (1+u)/u$ for $u>0$.
+\end{proof}
+
+\begin{lemma}[A simple reflection and its iterates]
+  \label{lem:spherical_chain}
+  \lean{BMSZ.Analysis.Positive.Shell.shrink, BMSZ.Analysis.Positive.Shell.shrink_cont, BMSZ.Analysis.Positive.Shell.shrink_volume, BMSZ.Analysis.Positive.Bruhat.Seed, BMSZ.Analysis.Positive.Bruhat.Seed.sectionValue}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Seed.section_cont, BMSZ.Analysis.Positive.Bruhat.Seed.weight, BMSZ.Analysis.Positive.Bruhat.Seed.on_K, BMSZ.Analysis.Positive.Bruhat.Root, BMSZ.Analysis.Positive.Bruhat.Root.transform}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Root.factor, BMSZ.Analysis.Positive.Bruhat.Root.factor_cont, BMSZ.Analysis.Positive.Bruhat.Root.change, BMSZ.Analysis.Positive.Bruhat.Root.change_meas, BMSZ.Analysis.Positive.Bruhat.Root.jac}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Root.chart, BMSZ.Analysis.Positive.Bruhat.Root.pointwise}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Root.cost, BMSZ.Analysis.Positive.Bruhat.Root.cost_pos, BMSZ.Analysis.Positive.Bruhat.Root.integrate, BMSZ.Analysis.Positive.Bruhat.chain, BMSZ.Analysis.Positive.Bruhat.regular}
+  \lean{BMSZ.Analysis.Positive.Bruhat.sfinite, BMSZ.Analysis.Positive.Bruhat.step, BMSZ.Analysis.Positive.Bruhat.estimate}
+  \leanok
+  \uses{lem:spherical_shell,thm:spherical_iwasawa,thm:heisenberg_model}
+  Let $B=AN$ have continuous additive logarithmic projection
+  $H:B\to\mathfrak a$ and linear form $r$ with
+  $\delta_B(b)=e^{2r(H(b))}$. Put
+  \[
+     F_{\xi,\varepsilon}(x)=
+       \exp((r+\varepsilon\xi)(H(\beta(x)))).
+  \]
+  Supply the following root coordinates for each simple reflection.
+  A coroot $v$ and root $\alpha$ satisfy $\alpha(v)=2$, $r(v)=d$,
+  with $d=m+2n$ as in Lemma~\ref{lem:spherical_shell}.
+  For $w\in K$ and a continuous chart $u(z)\in B$, write $p(z)=wu(z)$.
+  The rank-one input and the root group multiplication law are
+  \[
+     H(\beta(p(z)))=-h(z)v,\qquad
+     p(z)b=b' p(T_b z),\qquad
+     H(b')=H(b)-\alpha(H(b))v .
+  \]
+  Here $T_b$ is $(X,Y)\mapsto(e^{-s}X,e^{-2s}Y)$, followed by a
+  measure-preserving translation, with $s=\alpha(H(b))$.
+  For $\xi'=\xi-\xi(v)\alpha$ one has
+  \[
+     \int F_{\xi,\varepsilon}(p(z)x)\,dz=
+       \left(\int e^{-(d+\varepsilon\xi(v))h(z)}\,dz\right)
+       F_{\xi',\varepsilon}(x)
+  \]
+  as nonnegative integrals. For a word of length $\ell$ define $\nu$
+  as the image of product Lebesgue measure and a terminal probability
+  supported on $K$ by $(z_1,\ldots,z_\ell,k)\mapsto
+  p_1(z_1)\cdots p_\ell(z_\ell)k$.
+  Starting at $\xi=r$, require the current $\xi(v)>0$ at each step.
+  Then
+  \[
+       \int_G j(x)^{1+\varepsilon}\,d\nu(x)
+           \le C\varepsilon^{-\ell}
+           \qquad(0<\varepsilon\le1).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $x=b\kappa(x)$. The move across $b$ and the rank-one
+  coordinate give the factorization
+  \[
+     F_{\xi,\varepsilon}(p(z)x)
+        =e^{-(d+\varepsilon\xi(v))h(T_b z)}
+           e^{-ds} F_{\xi',\varepsilon}(x).
+  \]
+  The image of Lebesgue measure under $T_b$ is $e^{ds}$ times
+  Lebesgue measure by the two diagonal changes of variables, so the
+  scalar cancels. Tonelli gives the identity for each successive
+  pushforward. Lemma~\ref{lem:spherical_shell} gives one factor
+  $O(\varepsilon^{-1})$ per step. On the terminal compact factor
+  every section is one. Finally $F_{r,\varepsilon}=j^{1+\varepsilon}$
+  by the modular convention.
+\end{proof}
+
+\begin{lemma}[Compact mean in open-cell coordinates]
+  \label{lem:spherical_open}
+  \lean{BMSZ.Analysis.Positive.OpenHaar, BMSZ.Analysis.Positive.ANCoordinates.compact_mean}
+  \leanok
+  \uses{thm:spherical_iwasawa,lem:spherical_chain}
+  Assume the open-cell Haar formula
+  $dg=c'\operatorname{mul}_*(d\nu(x)\,db)$, where
+  $\operatorname{mul}(x,b)=bx$ and $c'>0$.
+  Then for some $C_0>0$ and every continuous real $f$ on $K$,
+  \[
+     \int_K f(k)\,dk=C_0\int_G j(x)^2 f(\kappa(x))\,d\nu(x).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate $u(\beta(g))f(\kappa(g))$ for one nonnegative compact
+  continuous $u$ on $B$ of positive integral. The global formula
+  of Theorem~\ref{thm:spherical_iwasawa} gives
+  $c\int_Bu\,db\int_K f\,dk$.
+  In the open chart $bx=b\beta(x)\kappa(x)$ and the right shift
+  contributes $\delta_B(\beta(x))=j(x)^2$. Cancel the common integral
+  to obtain $C_0=c'/c$.
+\end{proof}
+
+\begin{theorem}[The upper Harish-Chandra bound in the closed chamber]
+  \label{thm:spherical_upper}
+  \lean{BMSZ.Analysis.Positive.VolumeFrame.projected, BMSZ.Analysis.Positive.Adjoint.flag, BMSZ.Analysis.Positive.Adjoint.weight_le_one, BMSZ.Analysis.Positive.Adjoint.PositiveRoots, BMSZ.Analysis.Positive.Adjoint.cartan_weight}
+  \lean{BMSZ.Analysis.Positive.Adjoint.left_scale, BMSZ.Analysis.Positive.Adjoint.reciprocal_K, BMSZ.Analysis.Positive.Adjoint.inverse_weight, BMSZ.Analysis.Positive.Adjoint.cell_weight}
+  \lean{BMSZ.Analysis.Positive.Bruhat.slope, BMSZ.Analysis.Positive.Bruhat.one_le_slope, BMSZ.Analysis.Positive.Bruhat.perturb, BMSZ.Analysis.Positive.Bruhat.perturb_pos, BMSZ.Analysis.Positive.Bruhat.perturb_le}
+  \lean{BMSZ.Analysis.Positive.Bruhat.perturb_rho, BMSZ.Analysis.Positive.Bruhat.interpolate, BMSZ.Analysis.Positive.Bruhat.cell_bound, BMSZ.Analysis.Positive.Bruhat.mellin}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Cell, BMSZ.Analysis.Positive.Bruhat.Cell.upper, BMSZ.Analysis.Positive.Bruhat.Cell.hc}
+  \leanok
+  \uses{thm:spherical_lower,lem:spherical_chain,lem:spherical_open}
+  Retain the hypotheses of the preceding lemmas and
+  Theorem~\ref{thm:spherical_lower}. Assume $a_t\in B$ acts on the
+  nilradical frame $U$ by the positive root weights.
+  Assume $\nu$ is supported on a set stable under conjugation by
+  $a_t$, where $|\det(U^{\mathsf T}R(x^{-1})U)|=1$.
+  Then for every $t$ in the closed chamber,
+  \[
+     \Xi(a_t)\le C(1+\textstyle\sum_i|t_i|)^\ell e^{-\rho(t)}.
+  \]
+  Combined with Theorem~\ref{thm:spherical_lower} this constructs
+  both estimates in the radial Harish-Chandra record.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the ordered minors identity and Cauchy--Schwarz,
+  $E(U)\le E(R(x^{-1})U)$ on the indicated set, so $j(x)\le1$.
+  The positive root table gives $j(a_t)=e^{\rho(t)}$.
+  Put $u=j(\kappa(x)a_t^{-1})$ and $q=\rho(t)$.
+  The cocycle in the two orders gives
+  \[
+    j(x)u=j(xa_t^{-1})=e^{-q}j(a_t x a_t^{-1})\le e^{-q}.
+  \]
+  Also $j(ka_t^{-1})j(\kappa(ka_t^{-1})a_t)=1$, so the
+  pointwise lower bound of Theorem~\ref{thm:spherical_lower}
+  gives $u\le e^q$. For $0<\varepsilon\le1$ with $2\varepsilon q\le1$,
+  \[
+     j(x)^2u=j(x)^{1+\varepsilon}(j(x)u)^{1-\varepsilon}
+                                  u^\varepsilon
+       \le e\,e^{-q} F_{r,\varepsilon}(x).
+  \]
+  Use $\Xi(a_t)=\Xi(a_t^{-1})$ and apply
+  Lemmas~\ref{lem:spherical_open} and~\ref{lem:spherical_chain}.
+  In the notation $\rho(t)=a\nu_s\sum_i|t_i|-b\sum_i i|t_i|$ take
+  $\varepsilon^{-1}=(1+2|a\nu_s|)(1+\sum_i|t_i|)$.
+  Since $b\ge0$ this satisfies both restrictions and gives the
+  asserted polynomial. Empty root lists give the degree zero case.
+\end{proof}
+
+The group-specific inputs to this argument are the Iwasawa and
+adjoint data, the displayed rank-one coordinate identities and
+the reduced word with positive successive coroot evaluations,
+and the open-cell Haar coordinates and projected minor condition.
+For the longest word the intended terminal distribution is Haar
+probability on the coset $w_0^{-1}M$, giving the opposite root
+groups followed by $M$. The formal estimate uses no prior
+Harish-Chandra bound or evaluation of a $c$-function.
+
+\begin{proposition}[The open orbit and the projected minor]
+  \label{prop:spherical_structure}
+  \lean{BMSZ.Analysis.Positive.Orbit.coordinate, BMSZ.Analysis.Positive.Orbit.equivariant, BMSZ.Analysis.Positive.Orbit.full, BMSZ.Analysis.Positive.Orbit.invariant, BMSZ.Analysis.Positive.Orbit.haar}
+  \lean{BMSZ.Analysis.Positive.Orbit.open_haar}
+  \lean{BMSZ.Analysis.Positive.Adjoint.projected, BMSZ.Analysis.Positive.Adjoint.compact_block, BMSZ.Analysis.Positive.Adjoint.projected_det, BMSZ.Analysis.Positive.Bruhat.Coordinates, BMSZ.Analysis.Positive.Bruhat.Coordinates.cell}
+  \leanok
+  \uses{thm:spherical_upper,lem:spherical_gram}
+  Let $L$ be a second countable locally compact Hausdorff group,
+  with left Haar measure $dl$ and continuous homomorphism $i:L\to G$.
+  Assume $(l,b)\mapsto b\,i(l)^{-1}$ is an open embedding with
+  conull image and the ordered root measure is the image of $dl$
+  by $l\mapsto i(l)^{-1}$. Then the open-cell Haar formula of
+  Lemma~\ref{lem:spherical_open} holds.
+  Suppose $i(L)$ is stable under Cartan conjugation and each of its
+  elements factors as $xk$ with $k\in K$, $R(k)U=UV$ and
+  $U^{\mathsf T}R(x)U$ upper triangular with diagonal entries one.
+  This supplies the support, stability and projected minor hypotheses
+  of Theorem~\ref{thm:spherical_upper}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pull back $dg$ to $L\times B$ along the open embedding.
+  Left translation by $(l,b)$ there corresponds to left translation
+  by $b$ and right translation by $i(l)^{-1}$ on $G$.
+  The pullback is finite on compact sets and positive on nonempty
+  open sets. Its image recovers $dg$ by conullity.
+  Haar uniqueness therefore identifies it with a positive multiple
+  of $dl\,db$. For the minor, $E(R(k)U)=E(U)=|\det V|^2 E(U)$
+  implies $|\det V|=1$. Multiplication by the triangular block
+  preserves this absolute determinant. Apply this to each inverse
+  in $i(L)$.
+\end{proof}
+
+In the application $L=\bar N M$. The remaining Lie group inputs
+include the open embedding with conull image, the identification
+of the ordered root coordinates with right Haar measure on $L$,
+the indicated factorization with triangular action and the
+simple-root coordinate identities. These are separate from the
+analytic bounds.
+
+\begin{corollary}[Radial data for single and double integrals]
+  \label{cor:spherical_data}
+  \lean{BMSZ.Analysis.Positive.Adjoint.reflected, BMSZ.Analysis.Positive.Adjoint.forward, BMSZ.Analysis.Positive.Adjoint.weight_upper, BMSZ.Analysis.Positive.Bruhat.Cell.target, BMSZ.Analysis.Positive.Bruhat.Cell.source}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Cell.source_exp, BMSZ.Analysis.Positive.ANCoordinates.profile_eq, BMSZ.Analysis.Positive.Bruhat.Cell.data, BMSZ.Analysis.Positive.Bruhat.Cell.data_hls}
+  \leanok
+  \uses{prop:spherical_structure,prop:root_density,cor:spherical_hls}
+  The preceding structural hypotheses provide the target
+  Harish-Chandra record and the source density and growth records
+  used in Propositions 6.12 and 7.4. A nonnegative source majorant
+  satisfying the exponential form of Definition 6.5 suffices.
+  With the Cartan factorization and integral formula, these data
+  also supply the spherical weight for the positivity argument.
+  In addition the pointwise bounds are two-sided:
+  \[
+         e^{-\rho(t)}\le j(ka_t)\le e^{\rho(t)} .
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  Combine the radial record with the raw root density.
+  The Cartan decomposition and bi-invariance identify the radial
+  function on $G$ with the continuous spherical coefficient, giving
+  measurability and the identification in
+  Corollary~\ref{cor:spherical_hls}.
+  For the pointwise upper estimate apply the ordered minor estimate
+  to $R(a_t)$ itself. Its expanding product is unchanged by
+  negating the weights, by the opposite root pairs. Write
+  $\beta(ka_t)=ka_t\kappa(ka_t)^{-1}$. Orthogonality eliminates
+  the compact matrices and gives $\delta_B(\beta(ka_t))\le
+  e^{2\rho(t)}$.
+\end{proof}
+
+\begin{corollary}[Quaternionic profiles at the two boundaries]
+  \label{cor:spherical_boundary}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Cell.outsideHC, BMSZ.Analysis.Positive.Bruhat.Cell.outsideInput, BMSZ.Analysis.Positive.Bruhat.Cell.middleHC, BMSZ.Analysis.Positive.Bruhat.Cell.middleInput, BMSZ.Analysis.Positive.Bruhat.Cell.doubledHC}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Cell.principalMiddleHC, BMSZ.Analysis.Positive.Bruhat.Cell.fold, BMSZ.Analysis.Positive.Bruhat.Cell.fold_mem, BMSZ.Analysis.Positive.Bruhat.Cell.rho_fold, BMSZ.Analysis.Positive.Bruhat.Cell.projection}
+  \lean{BMSZ.Analysis.Positive.Bruhat.Cell.projection_xi, BMSZ.Analysis.Positive.Bruhat.Cell.projection_measurable, BMSZ.Analysis.Positive.Bruhat.Cell.projectionHC, BMSZ.Analysis.Positive.Bruhat.Cell.projectionInput}
+  \leanok
+  \uses{cor:spherical_data,lem:principal_compact,thm:principal_endpoint}
+  For the signatures $(D^*,2,2)$, $(C^*,2,2)$, $(D^*,4,4)$ and
+  $(C^*,4,4)$ the constructed profiles have parameters
+  $(a,b)=(1,4)$ and $\nu=1,3,5,7$ respectively.
+  These supply the radial hypotheses for the quaternionic tests.
+  For $(D^*,3,3)$ the compact projection of
+  Lemma~\ref{lem:principal_compact} can be taken with
+  \[
+        h(r,k)=\tfrac13\log j(ka_{|r|}).
+  \]
+  Both its inverse bounds and the Harish-Chandra estimates for
+  its spherical function follow from the preceding data.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Substitute the four signatures. For the principal-series source
+  $\rho(|r|)=3|r|$, so Corollary~\ref{cor:spherical_data} gives
+  $-|r|\le h(r,k)\le |r|$. If $t\mapsto a_t$ is continuous the
+  height is jointly measurable. As $e^{3h}=j(ka_{|r|})$, the
+  spherical integral agrees with the folded radial function.
+  Folding preserves the polynomial and the exponent in rank one.
+  The compact-picture realization of the induced representation
+  and its coefficient formula are still separate group-model inputs.
+\end{proof}
+
+\section{Compact matrix tests}
+
+We next prove the implication from almost square-integrability
+used in Lemma 6.13. This part uses only left Haar measure on a locally
+compact Hausdorff group. The dense submodule need not be invariant.
+For a compact set $D=D^{-1}$ and an integer $r\ge0$ write
+$\mathcal T_D=M_r(C(D,\mathbb C))$, with the maximum of the entry
+norms. Put $M^\ast_{ij}(g)=\overline{M_{ji}(g^{-1})}$ and call a
+complex-linear functional $L$ Hermitian when
+$L(M^\ast)=\overline{L(M)}$.
+
+\begin{lemma}[Separation of full matrices]
+  \label{lem:chh_matrix}
+  \lean{BMSZ.Analysis.Positive.CHH.Test, BMSZ.Analysis.Positive.CHH.DualTest, BMSZ.Analysis.Positive.CHH.Hermitian, BMSZ.Analysis.Positive.CHH.Good, BMSZ.Analysis.Positive.CHH.regular, BMSZ.Analysis.Positive.CHH.matrix, BMSZ.Analysis.Positive.CHH.packet, BMSZ.Analysis.Positive.CHH.Symmetric, BMSZ.Analysis.Positive.CHH.coeff_star, BMSZ.Analysis.Positive.CHH.reg_star}
+  \lean{BMSZ.Analysis.Positive.CHH.packet_add, BMSZ.Analysis.Positive.CHH.packet_smul, BMSZ.Analysis.Positive.CHH.convex_packet, BMSZ.Analysis.Positive.CHH.packet_single, BMSZ.Analysis.Positive.CHH.packet_zero}
+  \lean{BMSZ.Analysis.Positive.CHH.adjointTest, BMSZ.Analysis.Positive.CHH.adjoint_eq, BMSZ.Analysis.Positive.CHH.symmetrize, BMSZ.Analysis.Positive.CHH.symmetrize_hermitian, BMSZ.Analysis.Positive.CHH.symmetrize_self, BMSZ.Analysis.Positive.CHH.Nonpositive, BMSZ.Analysis.Positive.CHH.separate, BMSZ.Analysis.Positive.CHH.weak_of_test}
+  \leanok
+  \uses{cor:regular_packet,thm:weak_regular_approx}
+  For a strongly continuous unitary representation $\tau$ write
+  $M_\tau(u,v)_{ij}(g)=\langle u_i,\tau(g)v_j\rangle$ on $D$,
+  and define $M_\lambda$ similarly with $C_c(G)$ vectors.
+  If simultaneous approximation fails, there are $D,r,u$ and a
+  continuous Hermitian $L$ on $\mathcal T_D$ with
+  \[
+    \Re L(M_\lambda(f,f))\le0\quad \text{for all } f,\qquad
+    \Re L(M_\tau(u,u))>0 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Enlarge the compact set by its inverse. The packet matrices form a
+  convex cone. Concatenate the lists for addition and multiply the
+  vectors by $\sqrt t$ for scaling by $t\ge0$. Hahn--Banach separates
+  the target from its closure. Scaling shows that the separating
+  functional has nonpositive real part on the cone. Replace the
+  functional $L_0$ by
+  $M\mapsto L_0(M)+\overline{L_0(M^\ast)}$.
+  Each diagonal matrix of coefficients is self-adjoint in this sense,
+  so this doubles the real parts.
+\end{proof}
+
+\section{Diagonal coefficients and smoothing in the matrix criterion}
+
+\begin{lemma}[Mixed coefficients of the dense submodule]
+  \label{lem:chh_mixed}
+  \lean{BMSZ.Analysis.Positive.CHH.mixed}
+  \leanok
+  \uses{lem:chh_matrix}
+  Suppose $\tau$ is a strongly continuous unitary action and $S$ is
+  a complex linear subspace. If the diagonal coefficients of all
+  $z\in S$ belong to $L^p$ for every $p>2$, then all mixed
+  coefficients of $x,y\in S$ belong to the same spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $d(z)(g)=\langle z,\tau(g)z\rangle$. At each $g$ use the
+  complex polarization identity
+  \[
+    4\langle x,\tau(g)y\rangle =
+       d(x+y)(g)-d(x-y)(g)-i\big(d(x+iy)(g)-d(x-iy)(g)\big).
+  \]
+  It holds for a sesquilinear form without any Hermitian symmetry
+  at fixed $g$. Use linearity of the space of $L^p$ functions.
+\end{proof}
+
+\begin{lemma}[Extension of the matrix test from smoothed vectors]
+  \label{lem:chh_dense}
+  \lean{BMSZ.Analysis.Positive.CHH.joint, BMSZ.Analysis.Positive.CHH.matrix_continuous, BMSZ.Analysis.Positive.CHH.approximate_one, BMSZ.Analysis.Positive.CHH.dense}
+  \leanok
+  \uses{lem:chh_matrix}
+  Suppose $S$ is dense in the Hilbert space of $\tau$. Fix a compact
+  test set $D$ and a continuous complex linear functional $L$ on
+  matrices of continuous functions there. If
+  $\operatorname{Re}L((\langle w_i,\tau(\,\cdot\,)w_j\rangle)_{ij})\le0$
+  for all families
+  \[
+     w_i=\sum_b\int_G f_{ib}(g)\tau(g)v_b\,dg,\qquad
+     f_{ib}\in C_c(G),\quad v_b\in S,
+  \]
+  then the inequality holds for arbitrary Hilbert vectors.
+  Invariance of $S$ is unnecessary.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Isometry and strong continuity give joint continuity, so the
+  restricted coefficient matrix varies continuously with the vectors.
+  For a given vector $v$ and $\delta>0$, take a continuous compactly
+  supported nonnegative function equal to one at the identity and
+  vanishing where $\|\tau(g)v-v\|\ge\delta$. Its Haar integral is
+  strictly positive. Divide by that integral. The corresponding
+  average differs from $v$ by at most $\delta$. First approximate
+  each vector by one in $S$, then use these normalized functions on
+  the diagonal of $(f_{ib})$ with zero off the diagonal. The
+  half-space inequality is closed and hence holds on all families.
+\end{proof}
+
+\begin{lemma}[The support exponent for mixed coefficients]
+  \label{lem:chh_holder}
+  \lean{BMSZ.Analysis.Positive.compact_memLp, BMSZ.Analysis.Positive.chh_local, BMSZ.Analysis.Positive.chh_scalar}
+  \lean{BMSZ.Analysis.Positive.chh_translate, BMSZ.Analysis.Positive.chh_integrable, BMSZ.Analysis.Positive.chh_inner, BMSZ.Analysis.Positive.chh_holder}
+  \leanok
+  \uses{lem:regular_coeff}
+  Let $G$ be a locally compact Hausdorff group with left Haar
+  measure $\mu$, let $p>2$, and let $c\in C(G)\cap L^p(G)$.
+  If $D\subseteq G$ is compact and $f$ continuous and zero off $D$,
+  then uniformly in $y\in G$,
+  \[
+     \left|\int_G f(x)c(y^{-1}x)\,d\mu(x)\right|
+       \le \sqrt{\mathcal E(f)}\,\mu(D)^{1/2-1/p}\|c\|_p,
+     \qquad \mathcal E(f)=\int_G |f(x)|^2\,d\mu(x).
+  \]
+  For a strongly continuous unitary action $\tau$ on a Hilbert space
+  put $\tau(f)v=\int_G f(x)\tau(x)v\,d\mu(x)$. If
+  $c(x)=\langle u,\tau(x)v\rangle$ and $F\in C_c(G)$ is fixed, then
+  \[
+     |\langle\tau(F)u,\tau(f)v\rangle|
+       \le A \sqrt{\mathcal E(f)}\,\mu(D)^{1/2-1/p},
+       \qquad A=\|F\|_1\|c\|_p .
+  \]
+  In particular $A\ge0$ is independent of $D$ and $f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Hölder on $D$ to $1$ and $|c(y^{-1}x)|^2$ with exponents
+  $p/(p-2)$ and $p/2$. The $p$-th power integrates over $D$ to at
+  most its integral over $G$ by nonnegativity and left invariance.
+  Taking square roots gives the local $L^2$ bound with exponent
+  $1/2-1/p$, without division by $\mu(D)$. Cauchy--Schwarz on $D$
+  proves the scalar inequality. The vector integrands are continuous
+  with compact support. Move both integrals through the inner product
+  and use $\langle\tau(y)u,\tau(x)v\rangle=c(y^{-1}x)$. The scalar
+  estimate followed by integration against $|F(y)|$ gives the result.
+\end{proof}
+
+\begin{definition}[Finite families of integrated vectors]
+  \label{def:chh_sum}
+  \lean{BMSZ.Analysis.Positive.CHH.total, BMSZ.Analysis.Positive.CHH.dot}
+  \leanok
+  \uses{lem:chh_matrix}
+  For a unitary action $\tau$, vectors $v_1,\ldots,v_r$, and an
+  $r\times r$ matrix $f$ of test functions, write
+  \[
+      T_v(f)_i=\sum_b\int_G f_{ib}(x)\tau(x)v_b\,d\mu(x),
+      \qquad [u,w]=\sum_i\langle u_i,w_i\rangle .
+  \]
+\end{definition}
+
+\begin{lemma}[The mixed coefficient estimate for a finite family]
+  \label{lem:chh_holder_sum}
+  \lean{BMSZ.Analysis.Positive.CHH.bound_total}
+  \leanok
+  \uses{def:chh_sum, lem:chh_holder}
+  In the setting of Lemma~\ref{lem:chh_holder} assume each
+  $x\mapsto\langle v_j,\tau(x)v_k\rangle$ lies in $L^p(G)$ for a
+  fixed $p>2$. Fix a matrix $F$ of continuous compactly supported
+  functions. There exists $A\ge0$ such that for every compact $S$ and
+  every matrix $f$ of continuous functions supported in $S$ with
+  $\sqrt{\mathcal E(f_{ik})}\le B$ for all $i,k$ and $B\ge0$,
+  \[
+     |[T_v(F),T_v(f)]|\le A B\,\mu(S)^{1/2-1/p}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the inner products in both columns. For row $i$ and columns
+  $j,k$ use Lemma~\ref{lem:chh_holder} with $F_{ij}, f_{ik},v_j,v_k$.
+  Sum the nonnegative constants over $i,j,k$ and use the triangle
+  inequality. The empty family gives the empty sum.
+\end{proof}
+
+\begin{lemma}[Growth of the compact supports]
+  \label{lem:chh_support}
+  \lean{BMSZ.Analysis.Positive.chh_cover, BMSZ.Analysis.Positive.chh_support}
+  \leanok
+  \uses{lem:chh_holder}
+  For compact sets $S,D$ in the group of Lemma~\ref{lem:chh_holder}
+  there exist compact sets $L_n$ and real $A,B\ge1$ such that
+  \[
+     D\subseteq L_0,\qquad L_n\cup S L_n\subseteq L_{n+1},
+     \qquad \mu(L_n)\le AB^n\quad(n\ge0).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Adjoin $S\cup D$ to a compact neighborhood of $1$ to obtain $T$.
+  Take $L_n=T^{n+1}$. Compactness gives a cover of $T^2$ by
+  $m$ left translates of the interior of $T$. Multiply the cover
+  on the right by $T^n$ to cover $L_{n+1}$ by $m$ left translates of
+  $L_n$. Left invariance gives $\mu(L_{n+1})\le m\mu(L_n)$.
+  Take $A=\max(1,\mu(T))$ and $B=\max(1,m)$.
+\end{proof}
+
+\begin{lemma}[Dyadic lower bounds and the support exponent]
+  \label{lem:chh_sequence}
+  \lean{BMSZ.Analysis.Positive.chh_dyadic, BMSZ.Analysis.Positive.chh_geometric, BMSZ.Analysis.Positive.chh_sequence}
+  \leanok
+  \uses{lem:chh_support, lem:chh_holder}
+  Let $A,B\ge1$, $e\ge0$, $t>0$, and let $(f_n)$ be a real sequence
+  with $f_0>0$, $f_1\ge t f_0$ and $f_n^2\le f_0 f_{2n}$.
+  Suppose that for every $p>2$ there exists $C_p\ge0$ such that
+  \[
+     |f_n|\le C_p e^n(AB^n)^{1/2-1/p}\qquad(n\ge0).
+  \]
+  Then $t\le e$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction by squaring gives $f_{2^k}\ge f_0 t^{2^k}$.
+  Fix $p$ and write $\alpha=1/2-1/p$.
+  If $eB^\alpha<t$, the upper bound implies
+  $0<f_0\le C_p A^\alpha (eB^\alpha/t)^{2^k}\to0$.
+  Hence $t\le eB^\alpha$ for each $p>2$. Take the right limit at
+  $2$. The proof allows $C_p$ to grow without bound as $p$ decreases.
+\end{proof}
+
+\begin{lemma}[The shifted regular form]
+  \label{lem:chh_contract}
+  \lean{BMSZ.Analysis.Positive.CHH.regCoeff_energy, BMSZ.Analysis.Positive.CHH.regular_norm, BMSZ.Analysis.Positive.CHH.regular_test_bound}
+  \lean{BMSZ.Analysis.Positive.CHH.Contract.good_sub, BMSZ.Analysis.Positive.CHH.Contract.reg_sub, BMSZ.Analysis.Positive.CHH.Contract.regular_sub, BMSZ.Analysis.Positive.CHH.Contract.shift, BMSZ.Analysis.Positive.CHH.Contract.shift_sub, BMSZ.Analysis.Positive.CHH.Contract.shift_diag, BMSZ.Analysis.Positive.CHH.Contract.shift_symm}
+  \lean{BMSZ.Analysis.Positive.CHH.contract}
+  \leanok
+  \uses{lem:chh_matrix, lem:regular_coeff}
+  On a compact test set $D$, write $R(w,f)$ for the matrix of
+  regular coefficients $c_{w_i,f_j}|_D$ of finite families of
+  continuous compactly supported functions. Write
+  $(w,f)=\sum_i c_{w_i,f_i}(1)$ and $E(f)=(f,f)$, viewed as a real
+  number. Let $L$ be a continuous complex linear functional on the
+  matrix test space with the supremum norm. Suppose $L$ is Hermitian
+  for inversion and conjugate transpose, and
+  $\operatorname{Re}L(R(f,f))\le0$ for all $f$.
+  There exists $e>0$ such that for any two families $f,a$ satisfying
+  \[
+       (w,a)=L(R(w,f))+e(w,f)\qquad\text{for all }w,
+  \]
+  one has $E(a)\le e^2 E(f)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate $2|w(x)f(g^{-1}x)|\le |w(x)|^2+|f(g^{-1}x)|^2$
+  and use left invariance. Thus $\|R(f,f)\|_\infty\le E(f)$.
+  Take $e=1+\|L\|$. The real form
+  \[
+       P(w,f)=\operatorname{Re}\bigl(L(R(w,f))+e(w,f)\bigr)
+  \]
+  is symmetric by the regular coefficient inversion identity.
+  The norm bound and the sign hypothesis give
+  $0\le P(w,w)\le eE(w)$. Testing with $w=a$ gives $P(a,f)=E(a)$.
+  The family $ef-a$ is still continuous with compact support.
+  Expanding in both variables gives
+  \[
+       0\le P(ef-a,ef-a)
+       =e^2P(f,f)-2eE(a)+P(a,a)\le e^3 E(f)-eE(a).
+  \]
+  Divide by $e$. This calculation only assumes the displayed test
+  identity for the proposed image $a$.
+\end{proof}
+
+\section{Compactly supported convolution and iteration}
+
+\begin{lemma}[A matrix convolution without a kernel hypothesis]
+  \label{lem:chh_translate}
+  \lean{BMSZ.Analysis.Positive.CHH.row, BMSZ.Analysis.Positive.CHH.row_continuous, BMSZ.Analysis.Positive.CHH.row_support, BMSZ.Analysis.Positive.CHH.Good.compact, BMSZ.Analysis.Positive.CHH.row_compact, BMSZ.Analysis.Positive.CHH.op, BMSZ.Analysis.Positive.CHH.op_support, BMSZ.Analysis.Positive.CHH.op_good, BMSZ.Analysis.Positive.CHH.shift, BMSZ.Analysis.Positive.CHH.shift_support, BMSZ.Analysis.Positive.CHH.shift_good}
+  \lean{BMSZ.Analysis.Positive.CHH.evaluate, BMSZ.Analysis.Positive.CHH.pairing_op, BMSZ.Analysis.Positive.CHH.regular_op, BMSZ.Analysis.Positive.CHH.regular_shift}
+  \lean{BMSZ.Analysis.Positive.CHH.column, BMSZ.Analysis.Positive.CHH.column_coeff, BMSZ.Analysis.Positive.CHH.column_op, BMSZ.Analysis.Positive.CHH.column_shift}
+  \lean{BMSZ.Analysis.Positive.CHH.GoodMatrix, BMSZ.Analysis.Positive.CHH.applyMatrix, BMSZ.Analysis.Positive.CHH.matrix_good, BMSZ.Analysis.Positive.CHH.GoodMatrix.byRow, BMSZ.Analysis.Positive.CHH.GoodMatrix.support, BMSZ.Analysis.Positive.CHH.matrix_sum, BMSZ.Analysis.Positive.CHH.dot_sum, BMSZ.Analysis.Positive.CHH.total_shift}
+  \leanok
+  \uses{lem:chh_matrix,def:chh_sum}
+  There is an operator $T_L$ taking finite columns $f$ of
+  $C_c(G)$ functions supported in $S$ to columns supported in $DS$.
+  For any real $e$ put $T=eI+T_L$. Then
+  \[
+   \langle w,Tf\rangle=L(M_\lambda(w,f))+e\langle w,f\rangle .
+  \]
+  For a matrix $F$ apply $T$ column by column. Let
+  $U(F)_i=\sum_b\int_G F_{ib}(x)\tau(x)v_b\,dx$. Then
+  \[
+   \langle u,U(TF)\rangle=L(M_\tau(u,U(F)))+e\langle u,U(F)\rangle
+  \]
+  for every $u$ in the Hilbert direct sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Define $(T_L f)_i(x)$ by applying $L$ to the matrix with only row
+  $i$ nonzero, that row having entries $g\mapsto f_j(g^{-1}x)$ on
+  $D$. Continuity follows by currying and compactness. If $x\notin DS$
+  this matrix vanishes. For continuous $c_i$ multiply each row by
+  $c_i(x)$, integrate and sum. Continuous linear functionals commute
+  with this Bochner integral, including every matrix evaluation.
+  Taking $c_i(x)=\overline{w_i(x)}$ gives the first identity.
+  Taking $c_i(x)=\langle u_i,\tau(x)v_b\rangle$ and changing variables
+  $x=gy$ gives the second after summing over $b$.
+\end{proof}
+
+\begin{lemma}[Propagation and simultaneous energy bounds]
+  \label{lem:chh_iteration}
+  \lean{BMSZ.Analysis.Positive.CHH.iterate, BMSZ.Analysis.Positive.CHH.propagation, BMSZ.Analysis.Positive.CHH.contraction}
+  \leanok
+  \uses{lem:chh_contract,lem:chh_support,lem:chh_translate}
+  If $L$ satisfies the regular inequality of Lemma~\ref{lem:chh_matrix},
+  choose the shift $e>0$ of Lemma~\ref{lem:chh_contract}.
+  For $F_n=T^nF$ all entries are supported in compact sets $S_n$
+  of volume at most $AB^n$, $A,B\ge1$, and
+  $\|(F_n)_{ij}\|_2\le C e^n$ for a constant $C\ge0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the initial support to contain the union of the individual
+  supports. Enlarge it at each step to contain both $S_n$ and $DS_n$.
+  Use the exponential volume bound. For each column the sum of the
+  squared norms increases by at most the factor $e^2$ by the first
+  pairing identity. Take square roots, iterate, and sum the initial
+  column norms to get one constant for all entries.
+\end{proof}
+
+\begin{lemma}[The Hermitian moment estimate]
+  \label{lem:chh_moment}
+  \lean{BMSZ.Analysis.Positive.CHH.Moment.self, BMSZ.Analysis.Positive.CHH.Moment.swap, BMSZ.Analysis.Positive.CHH.Moment.cauchy, BMSZ.Analysis.Positive.CHH.Moment.even, BMSZ.Analysis.Positive.CHH.moment}
+  \leanok
+  \uses{def:chh_sum, lem:chh_matrix, lem:chh_sequence}
+  Write $M(w,v)_{ij}(g)=\langle w_i,\tau(g)v_j\rangle$ on the
+  compact test set. Let $L$ be Hermitian, $e>0$, $A,B\ge1$, and
+  let $u_n$ be finite families of vectors such that for every $w$
+  \[
+     [w,u_{n+1}]=L(M(w,u_n))+e[w,u_n].
+  \]
+  Suppose that for every $p>2$ there is a constant $C_p\ge0$ with
+  \[
+     |[u_0,u_n]|\le C_p e^n (AB^n)^{1/2-1/p}\quad(n\ge0).
+  \]
+  Then $\operatorname{Re}L(M(u_0,u_0))\le0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Hermitian symmetry and the coefficient inversion identity give
+  $[u_{k+1},u_m]=[u_k,u_{m+1}]$. Iteration yields
+  $[u_0,u_{2n}]=[u_n,u_n]$. Write $f_n=\operatorname{Re}[u_0,u_n]$.
+  Cauchy--Schwarz on the fibers and finite index set gives
+  $f_n^2\le f_0 f_{2n}$. A strictly positive test value would force
+  $f_1>ef_0\ge0$ and thus $f_0>0$ by the inequality for $n=1$.
+  Taking $t=f_1/f_0$ in Lemma~\ref{lem:chh_sequence} yields $t\le e$,
+  a contradiction.
+\end{proof}
+
+\begin{theorem}[The almost square-integrable criterion of CHH88]
+  \label{thm:chh}
+  \lean{BMSZ.Analysis.Positive.CHH.integrated, BMSZ.Analysis.Positive.CHH.weak}
+  \leanok
+  \uses{lem:chh_matrix,lem:chh_mixed,lem:chh_dense,lem:chh_holder_sum,lem:chh_iteration,lem:chh_moment}
+  Suppose $\tau$ is a strongly continuous unitary representation
+  and $\langle v,\tau(\cdot)v\rangle\in L^p(G)$ for all $p>2$ and
+  all $v$ in a dense complex submodule. Then $\tau$ is weakly
+  contained in the regular representation in the simultaneous
+  compact approximation sense of Theorem~\ref{thm:weak_regular_approx}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a separating $L$. By the density lemma it suffices to show
+  $\Re L(M_\tau(u_0,u_0))\le0$ for $u_0=U(F)$ with all $v_i$ in the
+  given dense submodule. Put $u_n=U(F_n)$. The second pairing identity
+  gives the hypothesis of the moment lemma. For all $p>2$ the mixed
+  coefficients are in $L^p$, so the integrated H\"older estimate and
+  the two bounds of Lemma~\ref{lem:chh_iteration} give
+  \[
+   |\langle u_0,u_n\rangle|\le C_p e^n(AB^n)^{1/2-1/p}.
+  \]
+  The moment lemma now gives the desired nonpositivity. This contradicts
+  strict separation. The argument covers the zero vector and the empty
+  matrix as well.
+\end{proof}
+
+\section{Weak containment on the split plane}
+
+\begin{lemma}[Uniform compression of regular coefficients]
+  \label{lem:regular_compress}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.packet, BMSZ.Analysis.Positive.RegularPlane.compress, BMSZ.Analysis.Positive.RegularPlane.error, BMSZ.Analysis.Positive.RegularPlane.approximate}
+  \leanok
+  \uses{cor:regular_packet,thm:weak_regular_approx}
+  Let $w_i:G\to Q$ be finitely many continuous functions into a
+  complex inner product space supported on a common compact set $K$.
+  The matrix with entries
+  $\int_G\langle w_i(x),w_j(g^{-1}x)\rangle\,dx$
+  is uniformly approximable on the whole group by finite sums of
+  regular coefficients of continuous compactly supported functions,
+  with the same multiplicity space for all entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The union of the images of $K$ is compact. Project orthogonally
+  onto the span of a finite $\delta$-net in that union. For the
+  projection $P$ one has
+  $|\langle Pu,Pv\rangle-\langle u,v\rangle|\le\|u-Pu\|\|v\|$.
+  Thus the integrated error is at most
+  $\delta\,\sup_{i,x}\|w_i(x)\|\,\operatorname{vol}(K)$ uniformly in
+  $g$. Expand projected vectors in an orthonormal basis.
+\end{proof}
+
+\begin{lemma}[Linear volume growth]
+  \label{lem:regular_cutoff}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Length, BMSZ.Analysis.Positive.RegularPlane.Length.change, BMSZ.Analysis.Positive.RegularPlane.Length.upper, BMSZ.Analysis.Positive.RegularPlane.Length.lower}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Length.difference, BMSZ.Analysis.Positive.RegularPlane.Length.approximation, BMSZ.Analysis.Positive.RegularPlane.translate, BMSZ.Analysis.Positive.RegularPlane.weak_of_cutoffs, BMSZ.Analysis.Positive.RegularPlane.Length.weak}
+  \leanok
+  \uses{lem:regular_compress}
+  Suppose $\ell$ is continuous and nonnegative, the balls
+  $B_R=\{x:\ell(x)\le R\}$ are compact,
+  $|\ell(g^{-1}x)-\ell(x)|\le\ell(g)$ and, for $R>0$,
+  $cR\le\operatorname{vol}(B_R)\le 2cR$ with $c>0$.
+  Every strongly continuous unitary action $\tau$ admits the
+  simultaneous compact approximation of weak containment.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $t_R(x)=(R-\ell(x))_+$,
+  $\int t_R\le2cR^2$ and $\int t_R^2\ge cR^3/8$ by the balls of
+  radii $R$ and $R/2$. Divide $t_R$ by its actual $L^2$ norm to
+  obtain $\phi_R$. The difference of its overlap with a left
+  translate from one is bounded in absolute value by
+  $\ell(g)\int t_R/\int t_R^2\le16\ell(g)/R$.
+  For $w_i(x)=\phi_R(x)\tau(x^{-1})v_i$ the matrix of
+  Lemma~\ref{lem:regular_compress} equals that overlap times
+  $\langle v_i,\tau(g)v_j\rangle$. Choose $R$ uniformly on the given
+  compact set and use compression for the rest of the error.
+\end{proof}
+
+\begin{theorem}[The missing endpoint of Lemma 6.13]
+  \label{thm:regular_plane}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.ball, BMSZ.Analysis.Positive.RegularPlane.bounds, BMSZ.Analysis.Positive.RegularPlane.Geometric, BMSZ.Analysis.Positive.RegularPlane.length}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.full, BMSZ.Analysis.Positive.RegularPlane.restricted, BMSZ.Analysis.Positive.RegularPlane.split, BMSZ.Analysis.Positive.RegularPlane.lemma_6_13}
+  \leanok
+  \uses{lem:regular_cutoff,prop:actual_plane,lem:actual_weak}
+  On the split plane suppose the Cartan mass is a continuous proper
+  symmetric subadditive length. For the full Cartan formula or its
+  restriction to a set containing the positive half-axis, every
+  strongly continuous unitary action is weakly contained in the regular
+  representation in the stated matrix sense. Hence the argument for
+  Lemma 6.13 needs no separate weak containment input at the endpoint.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the Cartan formula to a ball indicator. In rank one the
+  interval $[-R,R]$ has length $2R$, and its positive half has length
+  $R$. The Jacobian is bounded above by $c$ and equals $c$ on the
+  positive half by Proposition~\ref{prop:actual_plane}. Thus the
+  required volume inequalities hold for both conventions. Symmetry
+  and subadditivity give the two directions of the length estimate.
+  Apply Lemma~\ref{lem:regular_cutoff} and use
+  Lemma~\ref{lem:actual_weak} at the other signatures.
+\end{proof}
+
+\section{Obtaining the split-plane length directly from the group}
+
+\begin{lemma}[A signed coordinate determines the Haar growth]
+  \label{lem:regular_axis}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Axis, BMSZ.Analysis.Positive.RegularPlane.Axis.haar, BMSZ.Analysis.Positive.RegularPlane.Axis.volume}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Axis.toLength, BMSZ.Analysis.Positive.RegularPlane.Axis.weak}
+  \leanok
+  \uses{lem:regular_cutoff}
+  Let $t:G\to\mathbb R$ be continuous and proper.
+  Assume $|t(g^{-1}x)|=|t(x)-t(g)|$ and that every real translation
+  on the coordinate is induced by some left translation on $G$.
+  For every left Haar measure $dg$ there is a constant $c>0$ such that
+  \[
+    t_*dg=c\,dt,\qquad
+    \operatorname{vol}\{x:|t(x)|\le R\}=2cR\quad(R>0).
+  \]
+  Thus every strongly continuous unitary action of $G$ is weakly
+  contained in its regular representation in the matrix sense.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Properness gives finiteness on compact sets. The translation
+  condition implies surjectivity, positivity on nonempty open sets
+  and translation invariance of the pushforward. Apply uniqueness of
+  additive Haar measure on the real line and measure the interval
+  $[-R,R]$. The reverse triangle inequality for the coordinate gives
+  the translation bound in Lemma~\ref{lem:regular_cutoff}.
+\end{proof}
+
+\begin{lemma}[Obtaining continuity from a compact factorization]
+  \label{lem:regular_decomp}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Decomposition, BMSZ.Analysis.Positive.RegularPlane.Decomposition.ofLeft, BMSZ.Analysis.Positive.RegularPlane.Decomposition.separated_of_abs, BMSZ.Analysis.Positive.RegularPlane.Decomposition.separated_of_abs_left}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Decomposition.coordinate, BMSZ.Analysis.Positive.RegularPlane.Decomposition.shift, BMSZ.Analysis.Positive.RegularPlane.Decomposition.distance}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Decomposition.proper, BMSZ.Analysis.Positive.RegularPlane.Decomposition.continuous, BMSZ.Analysis.Positive.RegularPlane.Decomposition.axis}
+  \leanok
+  \uses{lem:regular_axis}
+  Suppose the Hausdorff Baire group $G$ is the product of a compact
+  subgroup $K$ and a continuous one-parameter group $a(t)$ in either
+  order. Suppose each $k\in K$ conjugates $a(t)$ to $a(t)$ or $a(-t)$,
+  and the absolute parameter is unique. Then $x=a(t(x))k_x$ defines
+  a signed coordinate as in Lemma~\ref{lem:regular_axis}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move $K$ to the right. Uniqueness of the absolute parameter implies
+  $a(t)\in K$ only for $t=0$, so subtraction gives uniqueness of the
+  signed parameter in this order. Left multiplication by $a(r)$ adds
+  $r$. Factoring $g^{-1}x$ gives the absolute difference identity.
+  The preimage of each compact interval is the compact image of
+  its product with $K$. Cover $G$ by the closed strips
+  $|t(x)-q|\le\varepsilon/4$ indexed by $q\in\mathbb Q$. One has an
+  interior point $z$ by the Baire theorem. For $y$ sufficiently near
+  $x$, the element $zx^{-1}y$ belongs to that strip. Consequently
+  $|t(y)-t(x)|=|t(zx^{-1}y)-t(z)|<\varepsilon$.
+\end{proof}
+
+\begin{lemma}[Compact-kernel covers]
+  \label{lem:regular_cover}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.compact_preimage, BMSZ.Analysis.Positive.RegularPlane.Axis.pull, BMSZ.Analysis.Positive.RegularPlane.weak_cover}
+  \leanok
+  \uses{lem:regular_axis}
+  Given a continuous surjective homomorphism from a $\sigma$-compact
+  Hausdorff group to a Hausdorff Baire group with a signed coordinate,
+  a compact kernel suffices to pull back the coordinate. In particular
+  the weak containment assertion holds for all strongly continuous
+  unitary actions of a finite central cover, including those with
+  nontrivial central character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cover the base by images of countably many compact sets upstairs.
+  Some image has nonempty interior. Finitely many translates of that
+  interior cover any given compact set downstairs. The preimage
+  lies in the corresponding finite union of compact translates
+  multiplied by the compact kernel, and is closed there. This proves
+  properness. Lift each translation separately and pull back the
+  absolute difference identity.
+\end{proof}
+
+\begin{theorem}[The real orthogonal plane in the usual matrix coordinates]
+  \label{thm:regular_lorentz}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.nullCoordinates_form, BMSZ.Analysis.Positive.RegularPlane.null_boost, BMSZ.Analysis.Positive.RegularPlane.Lorentz.witt, BMSZ.Analysis.Positive.RegularPlane.Lorentz.axis}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Witt.alternatives, BMSZ.Analysis.Positive.RegularPlane.Witt.dist, BMSZ.Analysis.Positive.RegularPlane.Witt.shift, BMSZ.Analysis.Positive.RegularPlane.Witt.finite_zero, BMSZ.Analysis.Positive.RegularPlane.Witt.proper}
+  \lean{BMSZ.Analysis.Positive.RegularPlane.Witt.weak, BMSZ.Analysis.Positive.RegularPlane.Witt.weak_finite_cover, BMSZ.Analysis.Positive.RegularPlane.Axis.infinite, BMSZ.Analysis.Positive.RegularPlane.Axis.line, BMSZ.Analysis.Positive.RegularPlane.axial_lemma_6_13}
+  \leanok
+  \uses{lem:regular_axis,lem:regular_cover,lem:actual_weak,prop:actual_plane}
+  Let $G$ act faithfully and continuously by real linear maps preserving
+  $x^2-y^2$. Assume it contains the usual continuous one-parameter
+  matrices with diagonal entries $\cosh r$ and off-diagonal entries
+  $\sinh r$. This applies in particular to the defining action of
+  $\mathrm O(1,1)$. The coordinate and its Haar growth follow directly
+  from these data. On $G$ and on the covers in
+  Lemma~\ref{lem:regular_cover} every unitary line is weakly contained
+  in the regular representation although no dense subspace satisfies
+  the diagonal integrability test. This replaces the geometric Cartan
+  hypotheses in the exceptional branch of Lemma~\ref{lem:actual_weak}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Change to $X=x+y$, $Y=x-y$. The form becomes $XY$ and the matrices
+  act by $(e^rX,e^{-r}Y)$. The two null lines must be permuted.
+  A linear transformation preserving $XY$ therefore acts as
+  $(uX,u^{-1}Y)$ or $(uY,u^{-1}X)$ for a nonzero real $u$, obtained
+  as the first coordinate of the image of $(1,1)$. In either case
+  $t(g)=\log|u|$ is continuous and satisfies the translation and
+  absolute difference identities. The zero fiber has at most four
+  elements by faithfulness. Translating it by the one-parameter
+  matrices proves properness. Lemma~\ref{lem:regular_axis} gives
+  both weak containment and infinite total Haar volume. The diagonal
+  coefficient on a line has constant modulus at every nonzero vector.
+\end{proof}
+
+\begin{remark}[Scope of the endpoint correction to Construction, Lemma 6.13]
+  \label{rem:regular_plane_note}
+  In the published text the convention in Section 2.1, p.~4,
+  explicitly includes zero in $\mathbb N$. Table 2.1 assigns
+  $\mathrm O(p,q)$ to type D for even $p+q$. Section 3.3, p.~17,
+  pairs C with D. The classical signature conditions of Section 4.1
+  and the standing assumption at the start of Section 6 therefore
+  permit $s=(C,0,0)$ and $s'=(D,1,1)$. Formula (6.4) gives
+  $|s|=\nu_{s'}=0$, within the stated weak inequality.
+
+  By Section 4.2 the oscillator space starts with
+  $W_{s,s'}=\operatorname{Hom}_{\mathbb C}(V_s,V_{s'})=0$.
+  In Section 6.1 the Heisenberg group is then its own center and the
+  annihilation space in Lemma 6.1 is the whole representation.
+  Its one-dimensionality and the unitary extension of Lemma 6.2 give
+  a unitary line on the acting group. No choice of its character can
+  change the modulus of a diagonal coefficient.
+
+  The proof on p.~37 invokes Lemmas 6.3 and 6.8 for almost square
+  integrability on a dense subspace and then [CHH88, Theorem 1].
+  It does not separate the split plane. The parity observation
+  immediately following the proof concerns B, $\mathrm C^*$ and
+  $\mathrm D^*$. The separate case $\nu_{s'}^+<0$ on p.~38 concerns
+  zero-dimensional $s'$, whereas here $|s'|=2$ and $\nu_{s'}^+=0$.
+  Thus the dense-subspace step fails as written at this endpoint.
+  The weak containment conclusion of Lemma 6.13 holds there by
+  Theorem~\ref{thm:regular_lorentz}. This correction does not supply a
+  counterexample to that conclusion or to Theorem 6.15.
+\end{remark}
+
+\section{Application to the positive quotient}
+\begin{theorem}[Lemma 6.13 with a separate endpoint argument]
+  \label{thm:verified_weak}
+  \lean{BMSZ.Analysis.Positive.weak_6_13, BMSZ.Analysis.Positive.PlaneGeometry, BMSZ.Analysis.Positive.PlaneGeometry.weak}
+  \leanok
+  \uses{thm:chh,thm:regular_plane,lem:actual_weak}
+  Suppose $N\ge\nu'$ and the one-group oscillator coefficients have
+  the indicated normal form on a dense submodule. For the zero partner
+  of the split plane suppose that the Cartan length is proper,
+  continuous, symmetric and subadditive and the Jacobian satisfies
+  the bounds of Theorem~\ref{thm:regular_plane}.
+  Then the oscillator representation restricted to the source group
+  is weakly contained in the regular representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For every other signature apply the power estimate and
+  Theorem~\ref{thm:chh}. Use the normalized tent functions at the
+  exceptional plane. More generally any proper length with the two
+  linear volume bounds suffices there.
+\end{proof}
+
+\begin{theorem}[Theorem 6.15 from the structural group data]
+  \label{thm:geometric_unitary}
+  \lean{BMSZ.Analysis.theorem_6_15}
+  \leanok
+  \uses{thm:verified_weak,cor:spherical_hls,thm:actual_positive}
+  In the situation of Theorem~\ref{thm:actual_positive} suppose the
+  source Haar measure is inversion-invariant, the group is second
+  countable locally compact Hausdorff, the two Hilbert space actions
+  are strongly continuous and the profile of $\Xi$ is the Iwasawa
+  integral for the given $AN\cdot K$ coordinates. In signature
+  $\mathrm O(1,1)$ assume the length and volume bounds above.
+  Then the completed matrix integral exists, its left radical agrees
+  with the null space of the realized Hermitian form, and the form
+  on the quotient is positive definite and invariant.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the implication proved in Theorem~\ref{thm:chh}, the length
+  argument and Corollary~\ref{cor:spherical_hls} in the proof of
+  Theorem~\ref{thm:actual_positive}. These discharge the two criteria
+  called CHH88 and HLS11 and the exceptional weak containment hypothesis.
+  The input still specifies the smooth oscillator splitting, the two
+  conjugate-linear duality maps, the model for the translated
+  coefficients and the Cartan estimates.
+\end{proof}

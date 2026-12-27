@@ -1,0 +1,965 @@
+\chapter{Sharpness and the quaternionic boundary}
+\label{chap:integral_boundary}
+
+\section{Critical exponents and Haar measure}
+
+\subsection{The sharp scalar threshold in rank one}
+
+\begin{theorem}[Three necessary and sufficient scalar margins]
+  \label{thm:double_threshold}
+  \lean{BMSZ.Analysis.DoubleThreshold.kernel, BMSZ.Analysis.DoubleThreshold.quadrant, BMSZ.Analysis.DoubleThreshold.upper, BMSZ.Analysis.DoubleThreshold.ray, BMSZ.Analysis.DoubleThreshold.rectangle, BMSZ.Analysis.DoubleThreshold.shear_preimage, BMSZ.Analysis.DoubleThreshold.shear_on, BMSZ.Analysis.DoubleThreshold.upper_iff, BMSZ.Analysis.DoubleThreshold.quadrant_eq, BMSZ.Analysis.DoubleThreshold.swap, BMSZ.Analysis.DoubleThreshold.integrable_iff}
+  \lean{BMSZ.Analysis.DoubleThreshold.upper_integral, BMSZ.Analysis.DoubleThreshold.upper_disjoint, BMSZ.Analysis.DoubleThreshold.integral_eq}
+  \leanok
+  \uses{def:cartan_exponents}
+  For $a>0$, $R\ge0$, consider on $[R,\infty)^2$ the scalar kernel
+  \[
+    K(t,r)=\exp(-aDr-aEt+a\delta\min(t,r)).
+  \]
+  Its integral is finite exactly when $D>0$, $E>0$, $D+E>\delta$.
+  In that case put $H=D+E-\delta$. The integral equals
+  \[
+     \frac{\exp(-aHR)}{aH}
+       \left(\frac1{aD}+\frac1{aE}\right).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  On $r\ge t$ use the measure-preserving shear $r=t+y$.
+  The product $e^{-aHt}e^{-aDy}$ is integrable exactly when both
+  factors are integrable on their rays, by taking almost all sections
+  in both directions. A zero or negative decay parameter gives a
+  factor at least one on an infinite ray. Interchanging the variables
+  handles $t\ge r$. The common diagonal has measure zero, so adding
+  the two products of ray integrals gives the formula.
+\end{proof}
+
+\begin{corollary}[Two-sided comparison, including polynomial losses]
+  \label{cor:double_threshold}
+  \lean{BMSZ.Analysis.DoubleThreshold.measurable_quadrant, BMSZ.Analysis.DoubleThreshold.continuous, BMSZ.Analysis.DoubleThreshold.positive, BMSZ.Analysis.DoubleThreshold.necessary, BMSZ.Analysis.DoubleThreshold.sufficient, BMSZ.Analysis.DoubleThreshold.comparison_iff, BMSZ.Analysis.DoubleThreshold.separate, BMSZ.Analysis.DoubleThreshold.polynomial_iff}
+  \leanok
+  \uses{thm:double_threshold, lem:radial_integral}
+  The same criterion holds for a strongly measurable kernel whose
+  norm is bounded below by $cK$ on a tail quadrant and above by
+  $C(1+t)^k(1+r)^lK$ on the full nonnegative quadrant, with $c,C>0$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Necessity follows on the tail. Under the strict conditions take
+  $b=a\min(D,E,(D+E-\delta)/2)>0$. On either triangle one has
+  $K\le e^{-bt}e^{-br}$. Each polynomial times its exponential
+  is integrable on the corresponding ray.
+\end{proof}
+
+\begin{proposition}[Gaussian realization of the scalar test]
+  \label{prop:double_threshold_gaussian}
+  \lean{BMSZ.Analysis.DoubleThreshold.gaussian, BMSZ.Analysis.DoubleThreshold.gaussian_eq, BMSZ.Analysis.DoubleThreshold.gaussian_continuous, BMSZ.Analysis.DoubleThreshold.gaussian_nonneg, BMSZ.Analysis.DoubleThreshold.gaussian_lower, BMSZ.Analysis.DoubleThreshold.gaussian_upper, BMSZ.Analysis.DoubleThreshold.weighted_gaussian_iff, BMSZ.Analysis.DoubleThreshold.gaussian_iff, BMSZ.Analysis.DoubleThreshold.equality_diverges}
+  \leanok
+  \uses{cor:double_threshold, prop:gaussian_test}
+  Write $L(t,r)$ for the two-variable normalized Gaussian overlap
+  of Proposition~\ref{prop:gaussian_test}. For $\lambda\ge0$,
+  $m\in\mathbb N$ the product
+  \[
+    e^{bt}\cosh(\lambda r)L(t,r)L(t,0)^m\sinh(2t)
+  \]
+  on the nonnegative quadrant is integrable exactly when
+  $\lambda<1$ and $1+b+\lambda<m$. At $b=0$ this is the
+  unweighted Gaussian product. The extra scalar weight at
+  $b=m-1-\lambda$, $0<\lambda<1$, realizes equality of the
+  sum condition with both individual margins positive.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The Gaussian bounds compare $L(t,r)$ to $e^{-\max(t,r)}$.
+  Compare $\cosh(\lambda r)$ to $e^{\lambda r}$ and $\sinh(2t)$
+  to $e^{2t}$, using $t\ge1$ for the lower bound on the latter.
+  This gives the preceding comparison with $a=1/2$, $\delta=2$,
+  $D=2-2\lambda$ and $E=2m-2-2b$. This necessity statement is
+  confined to the indicated scalar models.
+\end{proof}
+
+\subsection{The quaternionic boundary of Proposition 7.4}
+
+\begin{proposition}[A rank-one boundary in the printed range]
+  \label{prop:quat_boundary_radial}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.middle, BMSZ.Analysis.QuaternionicBoundary.outside, BMSZ.Analysis.QuaternionicBoundary.parameters, BMSZ.Analysis.QuaternionicBoundary.trivial_input, BMSZ.Analysis.QuaternionicBoundary.line, BMSZ.Analysis.QuaternionicBoundary.line_measurable}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.middle_jacobian, BMSZ.Analysis.QuaternionicBoundary.outside_jacobian, BMSZ.Analysis.QuaternionicBoundary.profile, BMSZ.Analysis.QuaternionicBoundary.kernel_continuous, BMSZ.Analysis.QuaternionicBoundary.kernel_pos, BMSZ.Analysis.QuaternionicBoundary.profile_continuous, BMSZ.Analysis.QuaternionicBoundary.profile_pos}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.radial, BMSZ.Analysis.QuaternionicBoundary.radial_measurable, BMSZ.Analysis.QuaternionicBoundary.radial_nonneg, BMSZ.Analysis.QuaternionicBoundary.threshold_eq, BMSZ.Analysis.QuaternionicBoundary.radial_lower, BMSZ.Analysis.QuaternionicBoundary.radial_upper, BMSZ.Analysis.QuaternionicBoundary.radial_diverges}
+  \leanok
+  \uses{prop:root_density, lem:haar_tests, prop:gaussian_test, cor:double_threshold}
+  Take $s=(C^*,2,2)$ and $s'=s''=(D^*,2,2)$. These are the
+  signatures of $\mathrm{Sp}(1,1)$ and $\mathrm{SO}^*(4)$.
+  The trivial source coefficient has exponent $\mu=-1$.
+  The dimensions and margins satisfy
+  \[
+    N=N'=N''=4,\qquad \nu=3,\quad\nu'=1,\qquad
+    2\nu<8,\quad \mu>\nu'-N,\qquad D=E=2,\quad\delta=4.
+  \]
+  Thus the numerical assumptions of Proposition 7.4 hold.
+  Let $L(t,r)$ denote the normalized Gaussian kernel from
+  Proposition~\ref{prop:gaussian_test}. For any $C,B>0$ the product
+  \[
+    J(t)J'(r)P(t,r),\quad J(t)=C\sinh(2t)^3,\quad J'(r)=B\sinh(2r),
+    \quad P(t,r)=L(t,r)^4L(t,0)^4
+  \]
+  has infinite integral over the nonnegative quadrant.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two signatures give rank one and double-root multiplicities
+  $3$ and $1$, with no short roots. Use the trivial coefficient
+  bound and substitute the dimensions in (6.4).
+  Since $e^{-\max(t,r)}\le L(t,r)\le2e^{-\max(t,r)}$ and
+  $e^{2t}/4\le\sinh(2t)\le e^{2t}$ for $t\ge1$, on $t,r\ge1$ we get
+  \[
+    \frac{CB}{4^4}e^{-2|t-r|}
+      \le J(t)J'(r)P(t,r)
+      \le 2^8CB e^{-2|t-r|}.
+  \]
+  The upper bound holds right up to both axes. The exponential
+  is the kernel of Theorem~\ref{thm:double_threshold} with
+  $a=1$, $D=E=2$, $\delta=4$. Equality in the sum condition
+  proves divergence even on the tail.
+\end{proof}
+
+\begin{theorem}[The double Haar integral in (7.8)]
+  \label{thm:quat_boundary_haar}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.radialMeasure, BMSZ.Analysis.QuaternionicBoundary.line_preserving, BMSZ.Analysis.QuaternionicBoundary.radial_top, BMSZ.Analysis.QuaternionicBoundary.haar_top, BMSZ.Analysis.QuaternionicBoundary.haar_diverges, BMSZ.Analysis.QuaternionicBoundary.double_phase}
+  \leanok
+  \uses{prop:quat_boundary_radial, def:cartan_inputs}
+  Use the two Cartan integration formulas with measurable rank-one
+  coordinates $t=t(g)$, $r=r(y)$, positive normalizations $C,B$
+  and $s$-finite Haar measures. If the modulus of a coefficient
+  on $G_s\times G_{s'}$ is $P(t,r)$, then the integral of its
+  norm is infinite. In particular this applies to a product
+  $F(g,y)H(g)$ when $|F(g,y)|=L(t,r)^4$ and $|H(g)|=L(t,0)^4$.
+  The identification of the oscillator model and the compact
+  factors acting on its vacuum line are representation-theoretic
+  inputs. Arbitrary unit phases are allowed in this assertion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Test the two Cartan formulas on indicators of measurable sets
+  in $\mathbb R$, identifying the single-coordinate space with
+  $\mathbb R$ by a volume-preserving evaluation. This computes
+  the two pushforward measures with densities $J,J'$ extended
+  by zero outside the chamber. Their product has density $JJ'$.
+  Integrate the measurable nonnegative profile against this product
+  and use Proposition~\ref{prop:quat_boundary_radial}.
+  The calculation uses nonnegative integrals throughout and thus
+  never presupposes the absolute convergence claimed for (7.8).
+\end{proof}
+
+\begin{theorem}[Failure of the second convergence condition]
+  \label{thm:quat_boundary_lift}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.firstTerm, BMSZ.Analysis.QuaternionicBoundary.secondTerm, BMSZ.Analysis.QuaternionicBoundary.firstLift, BMSZ.Analysis.QuaternionicBoundary.outer, BMSZ.Analysis.QuaternionicBoundary.first_pos, BMSZ.Analysis.QuaternionicBoundary.second_pos, BMSZ.Analysis.QuaternionicBoundary.first_bound, BMSZ.Analysis.QuaternionicBoundary.second_bound}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.first_measurable, BMSZ.Analysis.QuaternionicBoundary.second_measurable, BMSZ.Analysis.QuaternionicBoundary.outside_density, BMSZ.Analysis.QuaternionicBoundary.middle_density, BMSZ.Analysis.QuaternionicBoundary.first_integrable, BMSZ.Analysis.QuaternionicBoundary.firstLift_pos, BMSZ.Analysis.QuaternionicBoundary.firstLift_measurable, BMSZ.Analysis.QuaternionicBoundary.outer_measurable, BMSZ.Analysis.QuaternionicBoundary.outer_nonneg}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.second_diverges, BMSZ.Analysis.QuaternionicBoundary.no_growth, BMSZ.Analysis.QuaternionicBoundary.first_phase, BMSZ.Analysis.QuaternionicBoundary.first_phase_norm, BMSZ.Analysis.QuaternionicBoundary.second_phase, BMSZ.Analysis.QuaternionicBoundary.no_growth_phase}
+  \leanok
+  \uses{thm:quat_boundary_haar, lem:haar_tests}
+  In addition, suppose the first coefficient is
+  $F(g,y)=\xi(g)L(t,r)^4$ with $|\xi(g)|=1$, independent of $y$
+  in its phase. Then $\int F(g,y)\,dy$ converges absolutely for
+  every $g$ and equals $\xi(g)A(t)$, where
+  \[
+       A(t)=\int_{G_{s'}} L(t,r(y))^4\,dy>0 .
+  \]
+  Multiplying this integral by $H(g)$ as above gives a function
+  that is not Haar integrable. With the Harish-Chandra bounds on
+  $G_s$, no majorant of exponent $\eta>\nu-N''=-1$ controls $A$,
+  even up to a constant. If the first integral is the indicated
+  matrix coefficient of the first lift under (6.8)--(6.9),
+  this rules out the second bullet of Proposition 7.4.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The fourth power of $L(t,r)$ is bounded by $16e^{-4|r|}$,
+  whereas $J'(r)\le Be^{2|r|}$. Thus the first integral exists
+  and positivity follows from its full support and nonzero Haar
+  measure. If $A(t)L(t,0)^4$ were integrable, the criterion for
+  integrability on a product by its sections would imply
+  integrability of $P(t,r)$ for the two Haar measures, contradicting
+  Theorem~\ref{thm:quat_boundary_haar}. The assumed independence
+  of the inner phase ensures exactly the same modulus after the
+  first integration. Finally $L(t,0)^4\le16e^{-4|t|}$, so any
+  bound of exponent $\eta>-1$ would give integrability by
+  Lemma~\ref{lem:haar_tests} since $\eta+4>3$.
+  These conclusions concern the convergence statements and the
+  absolute Fubini argument. They do not decide an independently
+  defined isomorphism in (7.7).
+\end{proof}
+
+\section{The normalized Schr\"odinger vacuum}
+
+\begin{lemma}[A unit Schwartz vector in arbitrary dimension]
+  \label{lem:vacuum_schwartz}
+  \lean{BMSZ.Analysis.Vacuum.decay_exp, BMSZ.Analysis.Vacuum.exponent, BMSZ.Analysis.Vacuum.tempered, BMSZ.Analysis.Vacuum.exponent_le, BMSZ.Analysis.Vacuum.bell, BMSZ.Analysis.Vacuum.normal, BMSZ.Analysis.Vacuum.vector, BMSZ.Analysis.Vacuum.vector_apply}
+  \lean{BMSZ.Analysis.Vacuum.atom, BMSZ.Analysis.Vacuum.integral_atom, BMSZ.Analysis.Vacuum.normal_sq, BMSZ.Analysis.Vacuum.factorization, BMSZ.Analysis.Vacuum.gaussian_integral, BMSZ.Analysis.Vacuum.overlap_pos, BMSZ.Analysis.Vacuum.gaussian_abs, BMSZ.Analysis.Vacuum.overlap_zero, BMSZ.Analysis.Vacuum.unit_vector}
+  \leanok
+  \uses{def:schrodinger,prop:gaussian_test}
+  For any dimension $l$, including zero, the function
+  $v_l(x)=\pi^{-l/4}\exp(-\sum_{i=1}^l x_i^2/2)$ is a Schwartz vector
+  of norm one in the Hilbert model. Its overlap with the dilation
+  of parameters $w$ and phase $\zeta$ is
+  \[
+          \zeta\prod_{i=1}^l(\cosh w_i)^{-1/2}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $f=-\sum_i x_i^2/2$ one has
+  $1+\|x\|_\infty+f(x)\le3/2$ and every derivative has polynomial
+  growth. The exponential series controls any polynomial times $e^f$.
+  Induct on the derivative order, applying Leibniz to $e^f Df$ and
+  increasing the polynomial degree in the induction hypothesis.
+  Factor the normalized integrand into one-dimensional Gaussians and
+  use the product integral. At $w=0$ every factor is one.
+\end{proof}
+
+\begin{lemma}[Eigenvalue multiplicities and the exact overlap]
+  \label{lem:vacuum_cartan}
+  \lean{BMSZ.Analysis.Vacuum.overlap_neg, BMSZ.Analysis.Vacuum.row, BMSZ.Analysis.Vacuum.row_eq, BMSZ.Analysis.Vacuum.row_neg, BMSZ.Analysis.Vacuum.coefficient, BMSZ.Analysis.Vacuum.coefficient_pos, BMSZ.Analysis.Vacuum.spectral_product, BMSZ.Analysis.Vacuum.gaussian_spectrum, BMSZ.Analysis.Vacuum.rank_one}
+  \lean{BMSZ.Analysis.Vacuum.CartanValue, BMSZ.Analysis.Vacuum.phase_integral, BMSZ.Analysis.Vacuum.CartanValue.eval, BMSZ.Analysis.Vacuum.CartanValue.abs, BMSZ.Analysis.Vacuum.CartanValue.rank_one, BMSZ.Analysis.Vacuum.CartanValue.rank_one_abs, BMSZ.Analysis.Vacuum.balanced_character}
+  \lean{BMSZ.Analysis.Vacuum.Lines, BMSZ.Analysis.Vacuum.dilation, BMSZ.Analysis.Vacuum.matching, BMSZ.Analysis.Vacuum.realized}
+  \leanok
+  \uses{lem:vacuum_schwartz,thm:oscillator_weights}
+  Write $u(t)=(\cosh t)^{-1/2}$ and $L(t,r)=u(t+r)u(t-r)$.
+  Suppose the defining spectra have nonzero coordinates with
+  multiplicity $c$ in each sign and $z,z'$ remaining zero weights.
+  The vacuum coefficient in a Cartan normal form with unit phases
+  has modulus
+  \[
+   \prod_{i,j} L(t_i,r_j)^{c^2}
+   \prod_i u(t_i)^{cz'}\prod_j u(r_j)^{cz}.
+  \]
+  In rank one with $z=z'=0$ a matching can be constructed
+  using exactly $2c^2$ dilation coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the product of $u$ over all weights on the Hom space.
+  Inverting the second spectrum just permutes it. By the evenness
+  of $u$ the product on all weights is the square of the product
+  on one member of each opposite pair. Multiply row by row and
+  use strict positivity to recover the positive square root.
+  In rank one match the two signs by simultaneous reversal.
+  Each pair of multiplicity indices contributes the absolute values
+  of $t+r$ and $t-r$. The two compact scalar factors and the
+  dilation phase multiply as $\alpha\beta\overline\gamma$.
+\end{proof}
+
+\begin{theorem}[Failure of the second convergence test on the integral quotient]
+  \label{thm:vacuum_boundary}
+  \lean{BMSZ.Analysis.Vacuum.double_diverges, BMSZ.Analysis.Vacuum.radial, BMSZ.Analysis.Vacuum.radial_eq, BMSZ.Analysis.Vacuum.inner_strict, BMSZ.Analysis.Vacuum.radial_boundary, BMSZ.Analysis.Vacuum.survives, BMSZ.Analysis.Vacuum.no_second_bound}
+  \leanok
+  \uses{lem:vacuum_cartan,thm:quat_boundary_lift,thm:matrix_integral,thm:lift_growth}
+  At the signatures of Proposition~\ref{prop:quat_boundary_radial},
+  the explicit Schr\"odinger integrals with the rank-one matchings
+  above give a divergent absolute product integral and a divergent
+  second integral. Nonzero first Haar measure gives a strictly
+  positive first vacuum pairing. Both of its vectors survive in
+  the corresponding radical quotients of (6.9). For oscillator
+  coefficients of this form with first phase depending only on the
+  intermediate group, no uniform growth bound with $\eta>-1$
+  is possible on the first lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:vacuum_cartan} the radial coefficient is
+  $L(t,r)^4$ for the phase-one dilation. Its first absolute integral
+  exists for every $t$ and is positive. Evaluation at $t=0$ proves
+  nonvanishing in the two quotients. A unit phase factors out of
+  the first integral when it is independent of $r$ and the source
+  compact variables. Evaluate a putative quotient estimate at the
+  two vacuum classes using its action on representatives. This
+  contradicts Theorem~\ref{thm:quat_boundary_lift}. For divergence
+  of the product integral alone even independent phases are unnecessary
+  because the absolute value is taken before integration.
+\end{proof}
+
+\begin{theorem}[Schr\"odinger action and diagonal covariance]
+  \label{thm:heisenberg_model}
+  \lean{BMSZ.Analysis.Heisenberg.dot, BMSZ.Analysis.Heisenberg.dot_comm, BMSZ.Analysis.Heisenberg.dot_zero, BMSZ.Analysis.Heisenberg.zero_dot, BMSZ.Analysis.Heisenberg.dot_add, BMSZ.Analysis.Heisenberg.add_dot}
+  \lean{BMSZ.Analysis.Heisenberg.dot_smul, BMSZ.Analysis.Heisenberg.smul_dot, BMSZ.Analysis.Heisenberg.Point, BMSZ.Analysis.Heisenberg.Point.mul_def, BMSZ.Analysis.Heisenberg.phase, BMSZ.Analysis.Heisenberg.chi}
+  \lean{BMSZ.Analysis.Heisenberg.chi_zero, BMSZ.Analysis.Heisenberg.chi_add, BMSZ.Analysis.Heisenberg.norm_chi, BMSZ.Analysis.Heisenberg.chi_star, BMSZ.Analysis.Heisenberg.phase_mul, BMSZ.Analysis.Heisenberg.phase_tempered}
+  \lean{BMSZ.Analysis.Heisenberg.rho, BMSZ.Analysis.Heisenberg.rho_apply, BMSZ.Analysis.Heisenberg.rho_one, BMSZ.Analysis.Heisenberg.rho_mul, BMSZ.Analysis.Heisenberg.rho_center, BMSZ.Analysis.Heisenberg.action}
+  \lean{BMSZ.Analysis.Heisenberg.dilate_add, BMSZ.Analysis.Heisenberg.dilate_zero, BMSZ.Analysis.Heisenberg.dilate_pair, BMSZ.Analysis.Heisenberg.coordEquiv, BMSZ.Analysis.Heisenberg.dilate_vec_add, BMSZ.Analysis.Heisenberg.dilate_smul}
+  \lean{BMSZ.Analysis.Heisenberg.diagonal, BMSZ.Analysis.Heisenberg.factor, BMSZ.Analysis.Heisenberg.scale, BMSZ.Analysis.Heisenberg.scale_apply, BMSZ.Analysis.Heisenberg.scale_zero, BMSZ.Analysis.Heisenberg.scale_add}
+  \lean{BMSZ.Analysis.Heisenberg.intertwiner, BMSZ.Analysis.Heisenberg.phase_covariance, BMSZ.Analysis.Heisenberg.covariance, BMSZ.Analysis.Heisenberg.schrodinger_eq}
+  \lean{BMSZ.Analysis.Heisenberg.pairing, BMSZ.Analysis.Heisenberg.rho_unitary, BMSZ.Analysis.Heisenberg.dilate_volume, BMSZ.Analysis.Heisenberg.integral_dilate, BMSZ.Analysis.Heisenberg.factor_sq, BMSZ.Analysis.Heisenberg.scale_unitary}
+  \lean{BMSZ.Analysis.Heisenberg.scale_coefficient, BMSZ.Analysis.Heisenberg.vacuum_coefficient, BMSZ.Analysis.Heisenberg.inner_eq, BMSZ.Analysis.Heisenberg.unit}
+  \lean{BMSZ.Analysis.Heisenberg.Hilbert, BMSZ.Analysis.Heisenberg.wave, BMSZ.Analysis.Heisenberg.wave_dense, BMSZ.Analysis.Heisenberg.wave_norm, BMSZ.Analysis.Heisenberg.wave_unit, BMSZ.Analysis.Heisenberg.wave_isometry}
+  \lean{BMSZ.Analysis.Heisenberg.unitaryRho, BMSZ.Analysis.Heisenberg.unitaryScale, BMSZ.Analysis.Heisenberg.unitaryRho_wave, BMSZ.Analysis.Heisenberg.unitaryScale_wave, BMSZ.Analysis.Heisenberg.unitary_mul, BMSZ.Analysis.Heisenberg.unitary_center}
+  \lean{BMSZ.Analysis.Heisenberg.unitary_add, BMSZ.Analysis.Heisenberg.unitary_covariance, BMSZ.Analysis.Heisenberg.hilbert_coefficient}
+  \lean{BMSZ.Analysis.Heisenberg.bound, BMSZ.Analysis.Heisenberg.rho_bound, BMSZ.Analysis.Heisenberg.test_continuous, BMSZ.Analysis.Heisenberg.rho_test, BMSZ.Analysis.Heisenberg.scale_test, BMSZ.Analysis.Heisenberg.wave_continuous}
+  \lean{BMSZ.Analysis.Heisenberg.dense_continuous, BMSZ.Analysis.Heisenberg.strong_rho, BMSZ.Analysis.Heisenberg.strong_scale}
+  \leanok
+  \uses{def:schrodinger,lem:vacuum_schwartz}
+  For $q,p\in\mathbb R^l$ and $z\in\mathbb R$, use the group law
+  \[
+    (q,p,z)(q',p',z')=
+    (q+q',p+p',z+z'+p'\cdot q-p\cdot q').
+  \]
+  The following operators preserve the Schwartz space and extend
+  to strongly continuous unitary actions on $L^2(\mathbb R^l)$:
+  \begin{align*}
+    \rho(q,p,z)u(x)&=
+       e^{i(z+\sqrt2\,p\cdot x+p\cdot q)}u(x+\sqrt2\,q),\\
+    S_w u(x)&=e^{-\sum_j w_j/2}u(e^{-w}x)
+        \qquad(w\in\mathbb R^l).
+  \end{align*}
+  The center acts by $e^{iz}$. With componentwise exponential
+  multipliers one has
+  \[
+    S_w\rho(q,p,z)=\rho(e^w q,e^{-w}p,z)S_w .
+  \]
+  The coefficient of $\zeta S_w$ between two Schwartz vectors
+  is the integral of Definition~\ref{def:schrodinger}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The alternating bilinear term satisfies the cocycle identity.
+  In the product of two actions, translating the second phase adds
+  $2p'\cdot q$, giving exactly the displayed group law.
+  The multipliers have derivatives of polynomial growth and the
+  changes of variables preserve the Schwartz space. Reciprocal
+  scaling preserves the dot pairing, giving covariance.
+  The phase has absolute value one, and the square of the positive
+  scaling factor cancels the Jacobian of $x=e^w y$.
+  Extend both isometries and their inverses by density.
+  Against a Schwartz test vector $v$, the integrands are bounded
+  locally in the parameters by a constant times $|v(x)|$.
+  Dominated convergence gives continuity of these pairings.
+  Constant norms then give norm continuity on Schwartz vectors,
+  and approximation by such vectors proves strong continuity.
+\end{proof}
+
+\begin{theorem}[The sign and dimension of the vacuum line]
+  \label{thm:heisenberg_vacuum}
+  \lean{BMSZ.Analysis.Heisenberg.position, BMSZ.Analysis.Heisenberg.momentum, BMSZ.Analysis.Heisenberg.annihilator, BMSZ.Analysis.Heisenberg.dot_tempered, BMSZ.Analysis.Heisenberg.position_apply, BMSZ.Analysis.Heisenberg.momentum_apply}
+  \lean{BMSZ.Analysis.Heisenberg.annihilator_apply, BMSZ.Analysis.Heisenberg.qline, BMSZ.Analysis.Heisenberg.pline, BMSZ.Analysis.Heisenberg.qline_zero, BMSZ.Analysis.Heisenberg.pline_zero, BMSZ.Analysis.Heisenberg.qline_add}
+  \lean{BMSZ.Analysis.Heisenberg.pline_add, BMSZ.Analysis.Heisenberg.qline_apply, BMSZ.Analysis.Heisenberg.pline_apply, BMSZ.Analysis.Heisenberg.position_deriv, BMSZ.Analysis.Heisenberg.momentum_deriv, BMSZ.Analysis.Heisenberg.infinitesimal}
+  \lean{BMSZ.Analysis.Heisenberg.ray, BMSZ.Analysis.Heisenberg.along, BMSZ.Analysis.Heisenberg.exponent_eq, BMSZ.Analysis.Heisenberg.exponent_ray, BMSZ.Analysis.Heisenberg.vector_derivative, BMSZ.Analysis.Heisenberg.determined}
+  \lean{BMSZ.Analysis.Heisenberg.normal_pos, BMSZ.Analysis.Heisenberg.vector_nonzero, BMSZ.Analysis.Heisenberg.proportional}
+  \lean{BMSZ.Analysis.Heisenberg.vacuum_killed, BMSZ.Analysis.Heisenberg.killed_iff, BMSZ.Analysis.Heisenberg.axis, BMSZ.Analysis.Heisenberg.axis_dot, BMSZ.Analysis.Heisenberg.frame, BMSZ.Analysis.Heisenberg.kernel_iff}
+  \lean{BMSZ.Analysis.Heisenberg.vacuumLine, BMSZ.Analysis.Heisenberg.vacuumLine_eq, BMSZ.Analysis.Heisenberg.vacuumLine_finrank, BMSZ.Analysis.Heisenberg.unique_phase}
+  \lean{BMSZ.Analysis.Heisenberg.test_derivative, BMSZ.Analysis.Heisenberg.strong_derivative, BMSZ.Analysis.Heisenberg.position_strong, BMSZ.Analysis.Heisenberg.momentum_strong, BMSZ.Analysis.Heisenberg.infinitesimal_strong}
+  \lean{BMSZ.Analysis.Heisenberg.creation, BMSZ.Analysis.Heisenberg.creation_apply, BMSZ.Analysis.Heisenberg.creation_strong, BMSZ.Analysis.Heisenberg.creation_injective, BMSZ.Analysis.Heisenberg.opposite_kernel, BMSZ.Analysis.Heisenberg.unitary_vacuum}
+  \leanok
+  \uses{thm:heisenberg_model,lem:vacuum_schwartz}
+  In the position and momentum coordinate directions $e_j,f_j$,
+  the strong derivatives on Schwartz vectors give
+  \[
+     d\rho(e_j-i f_j)=\sqrt2(\partial_j+x_j),\qquad
+     d\rho(e_j+i f_j)=\sqrt2(\partial_j-x_j).
+  \]
+  For the first sign the common Schwartz kernel is the complex
+  line generated by the unit vector
+  \[
+    v_l(x)=\pi^{-l/4}\exp(-\sum_j x_j^2/2).
+  \]
+  This includes $l=0$.
+  For $l>0$ the opposite sign has zero kernel even in a single
+  coordinate direction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Differentiate the two one-parameter actions pointwise.
+  The derivatives are translates or modulations of the corresponding
+  Schwartz derivatives $\sqrt2\,\partial_j u$ and $i\sqrt2\, x_j u$.
+  Against a Schwartz test vector the same integrable majorant as in
+  Theorem~\ref{thm:heisenberg_model} justifies differentiation.
+  The proposed derivatives are continuous in $L^2$.
+  Integrate them over an interval and test against the dense
+  Schwartz space. The scalar fundamental theorem of calculus
+  identifies this integral with the increment of the original
+  orbit, giving the strong derivatives.
+
+  The Gaussian solves every first equation. Conversely, for any
+  solution $u$, all directional derivatives of
+  $e^{\sum_j x_j^2/2}u(x)$ vanish by linearity in the direction.
+  Restriction to lines through zero gives the claimed scalar multiple,
+  and Lemma~\ref{lem:vacuum_schwartz} fixes its norm.
+  For the opposite sign, $e^{-\sum_j x_j^2/2}u(x)$ is constant
+  along the chosen axis. Boundedness of $u$ forces that constant
+  to vanish on each parallel line.
+\end{proof}
+
+These calculations take place in a specified symplectic frame.
+Identifying the oscillator of \S6.1 with this model and comparing
+arbitrary unitary intertwiners up to phase still use the
+representation-theoretic realization and irreducibility.
+
+\section{Two quaternionic tests for the quotient exponents}
+
+\begin{lemma}[The normalized vacuum has positive phase]
+  \label{lem:principal_phase}
+  \lean{BMSZ.Analysis.Vacuum.Spherical, BMSZ.Analysis.Vacuum.Spherical.real, BMSZ.Analysis.Vacuum.Spherical.positive, BMSZ.Analysis.Vacuum.Spherical.norm_eq}
+  \lean{BMSZ.Analysis.Vacuum.Spherical.cartanValue, BMSZ.Analysis.Vacuum.CartanValue.modulus, BMSZ.Analysis.Vacuum.Spherical.cartanPair}
+  \leanok
+  \uses{lem:vacuum_cartan}
+  Let $a$ be a normalized coefficient, bi-invariant under a subgroup $K$,
+  with $a(g^{-1})=\overline{a(g)}$. Suppose every $g$ has the form
+  $k b(1) k'$ for $k,k'\in K$ and $b(0)=1$, with $a\circ b$
+  continuous and $L b(1)L^{-1}=b(1)^{-1}$ for $L\in K$.
+  If $a$ has a vacuum normal form with any unit phase at each point,
+  the same normal form holds with phase one. For a product of two vacuum
+  factors, the spherical hypotheses on their product suffice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invariance gives $a(g^{-1})=a(g)$, so $a$ is real.
+  The computed modulus is strictly positive. The intermediate value
+  theorem on $b$ excludes a sign change from $a(1)=1$. In the product
+  case take the modulus of each factor and keep its spectra.
+\end{proof}
+
+\begin{remark}
+  In the applications the external inputs include the two group models,
+  normalized Schr\"odinger action, compact vacuum characters in
+  \S4.3 and Lemma~6.2, and the Cartan, Haar and Harish-Chandra data.
+  Use the corrected $\Omega(f,g)=\dot\epsilon_\star\operatorname{tr}(f^*g)$,
+  $\mathcal X=\ker(L_W+i)$ and central character $e^{iz}$.
+  In (4.4) neither quaternionic member is a metaplectic double cover.
+  The $C^*$ member is balanced in the tests below, so both compact
+  characters are trivial in either order. Take $b(u)=\exp(uX)$ and
+  $L$ the pair of operators of Lemma~4.1.
+  For interpreting the reduced coefficients on Casselman--Wallach
+  representations, the contragredient identification of the two
+  radical quotients in (6.8) is a separate input.
+\end{remark}
+
+\begin{lemma}[The opposite order in Proposition 7.4]
+  \label{lem:principal_opposite}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.oppositeTerm, BMSZ.Analysis.QuaternionicBoundary.oppositeLift, BMSZ.Analysis.QuaternionicBoundary.opposite_measurable, BMSZ.Analysis.QuaternionicBoundary.opposite_nonneg}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.opposite_inner, BMSZ.Analysis.QuaternionicBoundary.opposite_diverges, BMSZ.Analysis.QuaternionicBoundary.opposite_no_pair, BMSZ.Analysis.QuaternionicBoundary.opposite_quotient, BMSZ.Analysis.QuaternionicBoundary.opposite_no_convergence}
+  \leanok
+  \uses{thm:quat_boundary_haar, lem:restricted_integral, thm:lift_growth}
+  Take $s=(C^*,2,2)$, $s'=s''=(D^*,2,2)$ and $\dot s=(D^*,4,4)$.
+  Write $P(t,r)=L(t,r)^4L(t,0)^4$ as in the Haar divergence test.
+  Then $B(y)=\int_{G_s}P(t(g),r(y))\,dg$ exists for every $y$ but
+  is not integrable on $G_{s'}$. For the lift of the trivial representation
+  to $G_{\dot s}$ suppose that the restriction pads $r$ by one zero and
+  the translated oscillator coefficient has the two vacuum factors with a
+  unit phase depending only on $y$. No pair of exponents in Definition~7.2
+  can control the trivial representation and this lift.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inner integrand is at most $256e^{-8t}$ and the density
+  is $O(e^{6t})$. Integrability of $B$ would imply that of $P$
+  by the product criterion. The integral formula on pure tensors of
+  the quotient identifies $B$ with the modulus of the restricted
+  matrix coefficient. Any two bounds of exponents $\mu,\eta$ with
+  $\mu+\eta>-4$ imply integrability by Lemma~\ref{lem:restricted_integral}.
+\end{proof}
+
+\begin{theorem}[The optimal exponents in the two orders]
+  \label{thm:principal_endpoint}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.doubled, BMSZ.Analysis.QuaternionicBoundary.zero, BMSZ.Analysis.QuaternionicBoundary.split_parameters}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.forward_sharp, BMSZ.Analysis.QuaternionicBoundary.opposite_sharp}
+  \leanok
+  \uses{lem:principal_phase, lem:principal_opposite, thm:vacuum_boundary, thm:lift_model, lem:positive_real_rallis}
+  In the preceding setting use the trivial input, the eight-variable
+  oscillator chart for the first lift and the sixteen-variable chart
+  for the opposite lift. Assume the spherical vacuum models and in the
+  opposite order the product realization from (6.3) and the tensor
+  product identity following (7.8). The greatest quotient exponents are
+  $-1$ for the lift to $G_s$ and $-3$ for the lift to $G_{\dot s}$.
+  Thus the second and fourth assertions of Proposition~7.4 fail in
+  this model. The input also satisfies Lemma~7.11 with $k=4$,
+  $s_1=s$, $\kappa=0$ and $\gamma'=1$, where the second lift would
+  require exponent strictly greater than zero for overconvergence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the first lift construction separately with the two trivial
+  inputs. The forward margin is $D=2$ and the opposite margin is $E=2$.
+  The attained exponents are $4-3-2$ and $4-5-2$.
+  Lemma~\ref{lem:principal_phase} removes both possible phase
+  ambiguities. The forward obstruction excludes $\eta>-1$.
+  In the opposite order $\eta>-3$ would admit the trivial exponent
+  $\mu=-1$, excluded by Lemma~\ref{lem:principal_opposite}.
+  The split signature $s_0=(D^*,0,0)$ is permitted in \S7.2.
+  The inequality $-1>-3$ in Lemma~7.11 holds. Theorem~7.12
+  requires $\mu>-1$, which together with the attained opposite
+  exponent $-3$ would contradict the same restriction test. These convergence obstructions do not
+  decide a separate interpretation of (7.7).
+\end{proof}
+
+\begin{proposition}[The data before (10.4)]
+  \label{prop:principal_orbits}
+  \lean{BMSZ.Analysis.Principal.source, BMSZ.Analysis.Principal.middle, BMSZ.Analysis.Principal.target, BMSZ.Analysis.Principal.ambient, BMSZ.Analysis.Principal.remainder, BMSZ.Analysis.Principal.signatures, BMSZ.Analysis.Principal.parameters}
+  \lean{BMSZ.Analysis.Principal.zeroCols, BMSZ.Analysis.Principal.sourceCols, BMSZ.Analysis.Principal.middleCols, BMSZ.Analysis.Principal.targetCols, BMSZ.Analysis.Principal.partitions, BMSZ.Analysis.Principal.orbits}
+  \leanok
+  \uses{prop:double_split, thm:orbit_doubling}
+  Take $s'=(D^*,3,3)$, $s=(C^*,4,4)$ and $s''=(D^*,5,5)$.
+  The doubled signature is $(D^*,8,8)$, $\kappa=2$ and
+  $\nu'=3,\nu=7$. In row notation the orbit $(4,4)$ has good
+  descent to $(3,3)$, induced from the zero orbit $(1,1)$ with
+  a Levi block of size two. Its further induction gives $(5,5)$
+  with good descent to $(4,4)$. For $\mu=-2$ one has
+  $\mu>-\kappa-1$, $D=3$, $E=2$ and $D+E>4$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The four diagrams have respectively one, three, four and five
+  columns of height two in increasing order of size. Both inductions
+  insert two columns of height two with $\delta_0=0$, and both
+  descents simply delete the first column. Substitute the dimensions
+  $6,8,10$ into (6.4), (7.20) and (10.1).
+\end{proof}
+
+\begin{lemma}[Compact picture of the source]
+  \label{lem:principal_compact}
+  \lean{BMSZ.Analysis.Principal.Projection, BMSZ.Analysis.Principal.Projection.range, BMSZ.Analysis.Principal.Projection.weight, BMSZ.Analysis.Principal.Projection.weight_eq, BMSZ.Analysis.Principal.Projection.phi, BMSZ.Analysis.Principal.Projection.xi}
+  \lean{BMSZ.Analysis.Principal.Projection.integrable, BMSZ.Analysis.Principal.Projection.lower, BMSZ.Analysis.Principal.Projection.upper, BMSZ.Analysis.Principal.Projection.bounded, BMSZ.Analysis.Principal.Projection.coefficient, BMSZ.Analysis.Principal.Projection.compact_bound, BMSZ.Analysis.Principal.Projection.spherical}
+  \lean{BMSZ.Analysis.Principal.source_density, BMSZ.Analysis.Principal.Projection.input, BMSZ.Analysis.Principal.Projection.measurable_phi}
+  \leanok
+  \uses{prop:principal_orbits, lem:psi_comparison, prop:root_density}
+  Use the normalized smooth principal series of $\mathrm O^*(6)$
+  from $\mathrm O^*(2)\times\mathrm{GL}_1(\mathbb H)$ with character
+  $1\otimes|\det_{\mathbb C}|^{-1}$. In its compact picture let
+  $h=h(k'a_r)$ be the Iwasawa height with $e^{-r}\le e^{-h}\le e^r$
+  for $r\ge0$. Use probability measure on $K'$ and
+  $\Xi'(r)=\int_{K'}e^{3h}\,dk'$. The coefficient of the two
+  constant sections satisfies
+  \[
+     e^{-r}\le\phi(r)=\int_{K'}e^{3h}e^{-2h}\,dk'
+        \le e^{2r}\Xi'(r).
+  \]
+  Every coefficient is bounded by $\phi$ times the two compact suprema.
+  This gives exponent $-2$ in Definition~6.5.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The root multiplicities $4,1$ give the half modulus $e^{3h}$.
+  In $k'a_r=m a_h n k''$ the inverse sends a unit vector of the
+  invariant isotropic quaternionic line to a vector of norm $e^{-h}$.
+  The singular values give the stated inequalities. Thus
+  $e^{3h}e^{-2h}=e^h\ge e^{-r}$ and $e^{-2h}\le e^{2r}$.
+  Apply the integral norm inequality and Lemma~\ref{lem:psi_comparison}.
+  Joint measurability gives a measurable majorant.
+\end{proof}
+
+\begin{remark}
+  The compact-picture coefficient formula, the singular value input,
+  the identification of $\Xi'$ and the Harish-Chandra estimates are
+  external. The minimal principal series here does not require the
+  split hypothesis of Lemma~6.7. Its $(3,3)$-bound in row notation
+  uses the representation-theoretic statement of Proposition~9.5
+  with the induction computed above.
+\end{remark}
+
+\begin{lemma}[One wall of the intermediate chamber]
+  \label{lem:principal_wall}
+  \lean{BMSZ.Analysis.Principal.wall, BMSZ.Analysis.Principal.wall_mass, BMSZ.Analysis.Principal.wall_moment, BMSZ.Analysis.Principal.jacobian, BMSZ.Analysis.Principal.jacobian_lower, BMSZ.Analysis.Principal.wall_vacuum}
+  \lean{BMSZ.Analysis.Principal.vacuum_lower, BMSZ.Analysis.Principal.integrand_lower, BMSZ.Analysis.Principal.wall_lower, BMSZ.Analysis.Principal.lower_complex, BMSZ.Analysis.Principal.wall_growth}
+  \leanok
+  \uses{lem:principal_compact, lem:vacuum_cartan, thm:quat_boundary_haar}
+  At $(t,0)$ of $\mathrm{Sp}(2,2)$ the first vacuum coefficient is
+  $L(t,r)^4\cosh(t)^{-2}\cosh(r)^{-4}$.
+  If the source Jacobian is $B\sinh(r)^4\sinh(2r)$ with $B>0$,
+  the integral against $\phi$ is at least
+  $(B/4^5)e^{-11}e^{-5t}$ for $t\ge1$.
+  No majorant of exponent $\eta>-2$ can hold on this wall.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use two zero weights on the source and the zero second coordinate
+  of the intermediate group in the Gaussian product. On $[t,t+1]$
+  its value is at least $e^{-10r}$. With the source coefficient
+  this gives $e^{-11(t+1)}$. The density there is at least
+  $(B/4^5)e^{6t}$ by $\sinh r\ge e^r/4$ for $r\ge1$.
+  Apply the Cartan formula to this interval indicator.
+  As $\rho_s(t,0)=7t$, the proposed upper bound would be at most
+  $C(1+t)^j e^{-(7+\eta)t}$. This contradicts exponential domination
+  of every polynomial when $\eta>-2$.
+\end{proof}
+
+\begin{theorem}[Ordinary convergence without overconvergence before (10.4)]
+  \label{thm:principal_sharp}
+  \lean{BMSZ.Analysis.Principal.quotient_lower, BMSZ.Analysis.Principal.no_overconvergence, BMSZ.Analysis.Principal.attained, BMSZ.Analysis.Principal.sharp}
+  \leanok
+  \uses{lem:principal_phase, prop:principal_orbits, lem:principal_wall, thm:lift_model, thm:oscillator_complex}
+  Under the preceding model hypotheses and the twenty-four-variable
+  oscillator chart, the greatest quotient exponent of the first
+  lift is $-2$. Thus the input to (10.4) satisfies ordinary convergence
+  and fails overconvergence, even under the hypothesis of Theorem~10.2.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the pairing on completed tensors using the compact
+  estimate and the oscillator chart. Its quotient has exponent
+  $N'-\nu-L(D)=6-7-1=-2$. On the same quotient evaluate translated
+  pure tensors of the spherical sections and vacua and apply
+  Lemmas~\ref{lem:principal_phase} and~\ref{lem:principal_wall}.
+  The positive lower bound already ensures that these test classes
+  survive the radicals. Ordinary convergence needs $\eta>7-10=-3$
+  and overconvergence needs $\eta>8-10=-2$. The conclusion concerns
+  the sentence before (10.4). Ordinary convergence suffices for the
+  quotient used in (10.4) itself.
+\end{proof}
+
+\subsection{Matrix and compact induction data for the example before (10.4)}
+
+\begin{lemma}[The quaternionic Witt cell]
+  \label{lem:principal_witt}
+  \lean{BMSZ.Analysis.Principal.Model.Quat, BMSZ.Analysis.Principal.Model.Space, BMSZ.Analysis.Principal.Model.diagonal, BMSZ.Analysis.Principal.Model.Witt.mul, BMSZ.Analysis.Principal.Model.Witt.adj, BMSZ.Analysis.Principal.Model.Witt.skew, BMSZ.Analysis.Principal.Model.Witt.shear, BMSZ.Analysis.Principal.Model.Witt.upper, BMSZ.Analysis.Principal.Model.Witt.form, BMSZ.Analysis.Principal.Model.Witt.n}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.skew_flip, BMSZ.Analysis.Principal.Model.Witt.upper_add, BMSZ.Analysis.Principal.Model.Witt.adj_upper, BMSZ.Analysis.Principal.Model.Witt.preserves_diag, BMSZ.Analysis.Principal.Model.Witt.preserves_n, BMSZ.Analysis.Principal.Model.Witt.product, BMSZ.Analysis.Principal.Model.Witt.conjugate, BMSZ.Analysis.Principal.Model.Witt.multiply}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.isometric, BMSZ.Analysis.Principal.Model.Witt.Data, BMSZ.Analysis.Principal.Model.Witt.Data.intersection, BMSZ.Analysis.Principal.Model.Witt.Data.bijective, BMSZ.Analysis.Principal.Model.Witt.Data.closed_map, BMSZ.Analysis.Principal.Model.Witt.Data.matrices}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.read, BMSZ.Analysis.Principal.Model.Witt.recover, BMSZ.Analysis.Principal.Model.Witt.Matrices, BMSZ.Analysis.Principal.Model.Witt.Matrices.chart, BMSZ.Analysis.Principal.Model.Witt.Matrices.product, BMSZ.Analysis.Principal.Model.Witt.Matrices.preserves, BMSZ.Analysis.Principal.Model.Witt.Matrices.frame, BMSZ.Analysis.Principal.Model.Witt.Matrices.roots}
+  \leanok
+  \uses{thm:spherical_iwasawa}
+  Write a quaternion as $(a,b)\in\mathbb C^2$, with complex matrix
+  $\left(\begin{smallmatrix}a&b\\-\bar b&\bar a\end{smallmatrix}\right)$.
+  On $\mathbb H^3$ use the skew-Hermitian form
+  $\bar u_1v_3+\bar u_2 i v_2-\bar u_3v_1$ and the Euclidean norm.
+  Put $P(x,y)=\bar x i y$ and
+  \[
+    a_t=\operatorname{diag}(e^t,1,e^{-t}),\qquad
+    n(x,z)=
+    \begin{pmatrix}
+       1&\bar x i& z+\tfrac12 P(x,x)\\
+       0&1&x\\0&0&1
+    \end{pmatrix}
+    \quad(x\in\mathbb H,\ z\in\mathbb R).
+  \]
+  Both matrices preserve the form. Suppose a topological group $H$
+  acts linearly, $K$ is compact and isometric, $B$ is closed,
+  $H=BK$, and $B$ acts faithfully with continuous surjective
+  parametrization by $a_t n(x,z)$ and continuous orbit map at $e_3$.
+  Then the parametrization and the factorization $B\times K\to H$
+  are homeomorphisms. In coordinates on $B$ the product is
+  \[
+   (t,x,z)(s,y,w)=
+    (t+s,e^{-s}x+y,e^{-2s}z+\operatorname{Re}P(e^{-s}x,y)+w).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identity $P(y,x)=-\overline{P(x,y)}$ gives the central cross
+  term and cancels the mixed terms in the form. Conjugating by
+  $a_s^{-1}$ scales the two coordinates of $n$ by $e^{-s},e^{-2s}$.
+  For $v=a_t n(x,z)e_3$ recover the parameters as
+  $(-\log\operatorname{Re}v_3,v_2,\operatorname{Re}v_3\operatorname{Re}v_1)$.
+  If this matrix is isometric, its values on $e_1,e_3$ first force
+  $t=0$ and then $x=z=0$. This proves uniqueness in $BK$.
+  The image of a closed subset of $K\times B$ under $(k,b)\mapsto bk^{-1}$
+  is the projection to $H$ of its preimage under
+  $(k,g)\mapsto(k,gk)$ in $K\times H$. This projection is closed
+  by compactness of $K$.
+\end{proof}
+
+\begin{lemma}[Modular character and height]
+  \label{lem:principal_roots}
+  \lean{BMSZ.Analysis.Principal.Model.Roots, BMSZ.Analysis.Principal.Model.Roots.left_preserving, BMSZ.Analysis.Principal.Model.Roots.haar, BMSZ.Analysis.Principal.Model.Roots.isHaar, BMSZ.Analysis.Principal.Model.Roots.integral, BMSZ.Analysis.Principal.Model.Roots.dimensions, BMSZ.Analysis.Principal.Model.Roots.root_integral, BMSZ.Analysis.Principal.Model.Roots.right, BMSZ.Analysis.Principal.Model.Roots.modulus, BMSZ.Analysis.Principal.Model.Roots.half}
+  \lean{BMSZ.Analysis.Principal.Model.det, BMSZ.Analysis.Principal.Model.det_eq, BMSZ.Analysis.Principal.Model.det_unit, BMSZ.Analysis.Principal.Model.Roots.normalization, BMSZ.Analysis.Principal.Model.Frame.Levi.characters}
+  \lean{BMSZ.Analysis.Principal.Model.energy, BMSZ.Analysis.Principal.Model.diagonal_bounds, BMSZ.Analysis.Principal.Model.Frame, BMSZ.Analysis.Principal.Model.Frame.u_mul, BMSZ.Analysis.Principal.Model.Frame.height, BMSZ.Analysis.Principal.Model.Frame.cont_height, BMSZ.Analysis.Principal.Model.Frame.height_mul, BMSZ.Analysis.Principal.Model.Frame.height_right, BMSZ.Analysis.Principal.Model.Frame.inverse, BMSZ.Analysis.Principal.Model.Frame.bounds, BMSZ.Analysis.Principal.Model.Frame.projection, BMSZ.Analysis.Principal.Model.Frame.measurable, BMSZ.Analysis.Principal.Model.Roots.xi}
+  \leanok
+  \uses{lem:principal_witt, lem:principal_compact, thm:spherical_iwasawa}
+  Write $g=\beta(g)\kappa(g)$ and $h(g)=t(\beta(g))$.
+  With the right-translation convention for left Haar integration,
+  the modular factor at $(s,y,w)$ is $e^{6s}$. For the line factor
+  $\mathrm{GL}_1(\mathbb H)$ of the Levi the two normalized weights
+  for $|\det_{\mathbb C}|^{\mp1}$ are $e^{h},e^{5h}$.
+  The function $(r,k)\mapsto h(ka_r)$ is jointly measurable,
+  $|h(ka_r)|\le |r|$, and $\Xi'(a_r)=\int_K e^{3h(ka_r)}\,dk$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Successive translations preserve $dt\,dx\,dz$ under left
+  multiplication. For right multiplication integrate in $z$ and
+  $x$ first. Translation removes the shear, and the two dilations
+  give factors $e^{2s}$ and $e^{4s}$. Applying this identity to a
+  compactly supported continuous function of positive integral
+  determines the modular character. Its square root gives the
+  spherical integrand. A compact Levi element preserving the line
+  sends $e_1$ to a unit quaternion on it. The determinant of the
+  complex matrix of a quaternion is its squared length, so the
+  inducing characters contribute $e^{\mp2h}$.
+  Finally $e^{-2h(g)}=\|g^{-1}e_1\|^2$. For $g=ka_r$ this is a sum
+  of the three squared coordinate lengths of $k^{-1}e_1$ with
+  factors $e^{-2r},1,e^{2r}$. Their unweighted sum is one.
+  Continuity of the inverse charts gives joint measurability.
+\end{proof}
+
+\begin{lemma}[Induced sections and invariant dual pairing]
+  \label{lem:principal_sections}
+  \lean{BMSZ.Analysis.Principal.Model.Frame.Levi, BMSZ.Analysis.Principal.Model.Frame.Levi.commutes, BMSZ.Analysis.Principal.Model.Frame.sections, BMSZ.Analysis.Principal.Model.Frame.extend, BMSZ.Analysis.Principal.Model.Frame.Induced, BMSZ.Analysis.Principal.Model.Frame.on_K, BMSZ.Analysis.Principal.Model.Frame.Levi.induced, BMSZ.Analysis.Principal.Model.Frame.restrict, BMSZ.Analysis.Principal.Model.Frame.translate, BMSZ.Analysis.Principal.Model.Frame.translate_mem, BMSZ.Analysis.Principal.Model.Frame.extend_translate, BMSZ.Analysis.Principal.Model.Frame.translate_one, BMSZ.Analysis.Principal.Model.Frame.translate_mul, BMSZ.Analysis.Principal.Model.Frame.action, BMSZ.Analysis.Principal.Model.Frame.joint_sections}
+  \lean{BMSZ.Analysis.Principal.Model.Frame.pair, BMSZ.Analysis.Principal.Model.Frame.pair_continuous, BMSZ.Analysis.Principal.Model.Frame.detects, BMSZ.Analysis.Principal.Model.Frame.dual_mem, BMSZ.Analysis.Principal.Model.Roots.invariant_pair, BMSZ.Analysis.Principal.Model.Roots.dual}
+  \leanok
+  \uses{lem:principal_roots, thm:spherical_iwasawa}
+  Let $M\subset K$ normalize $B$ and preserve the first line.
+  For any $d\in\mathbb R$, restriction identifies the continuous
+  functions satisfying $F(mbg)=e^{d t(b)}F(g)$ with $C(M\backslash K)$.
+  The induced action is jointly continuous and is given by
+  \[
+     (\pi_d(g)f)(k)=e^{d h(kg)}f(\kappa(kg)).
+  \]
+  Under the unimodularity and topological hypotheses of
+  Theorem~\ref{thm:spherical_iwasawa}, the continuous bilinear pairing
+  $\int_K f(k)u(k)\,dk$ is nondegenerate and invariant for
+  $\pi_d,\pi_{6-d}$. In particular the partner of $\pi_1$ is $\pi_5$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Normalization of $B$ by $M$ preserves the line dilation, as seen
+  by applying both factorizations of $mb$ to $e_1$. Extend $f$ by
+  $e^{d h(g)}f(\kappa(g))$. The cocycle for $h$ identifies right
+  translation with the displayed formula. Continuous evaluation on
+  the compact domain gives joint continuity. Conjugation preserves
+  left $M$-invariance, and pairing a nonzero $f$ with $\bar f$
+  gives a positive integral. The two translated weights multiply to
+  $e^{6h(kg)}$, exactly the compact Jacobian of
+  Theorem~\ref{thm:spherical_iwasawa}. Apply that identity separately
+  to the real and imaginary parts.
+\end{proof}
+
+\begin{theorem}[The endpoint from the source matrices]
+  \label{thm:principal_model}
+  \lean{BMSZ.Analysis.Principal.Model.Frame.coefficient, BMSZ.Analysis.Principal.Model.Frame.coefficient_eq, BMSZ.Analysis.Principal.Model.Frame.coefficient_continuous, BMSZ.Analysis.Principal.Model.Frame.supNorm, BMSZ.Analysis.Principal.Model.Frame.supNorm_continuous, BMSZ.Analysis.Principal.Model.Frame.cartan, BMSZ.Analysis.Principal.Model.Frame.radial, BMSZ.Analysis.Principal.Model.Frame.constant, BMSZ.Analysis.Principal.Model.Frame.sharp, BMSZ.Analysis.Principal.Model.Witt.Data.sharp}
+  \leanok
+  \uses{lem:principal_witt, lem:principal_roots, lem:principal_sections, thm:principal_sharp}
+  Keep the Cartan integration formula, Harish-Chandra estimates and
+  oscillator hypotheses of Theorem~\ref{thm:principal_sharp}. Assume
+  the matrix data of Lemma~\ref{lem:principal_witt} with
+  $g=k_1 a_{r(g)} k_2$ for the given Cartan coordinate.
+  Use $A(g)(x,u)=\int_K(\pi_1(g)i(x))(k)\,j(u)(k)\,dk$, where $i,j$
+  are continuous linear restriction maps into $C(K)$ whose images
+  contain the constant function one. The greatest quotient exponent
+  is $-2$. This holds in particular for the two full spaces of
+  continuous left $M$-invariant sections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull back the uniform norms by $i,j$ to obtain continuous seminorms.
+  The coefficient is continuous in $g$. Right invariance of Haar
+  probability gives, for $g=k_1a_rk_2$,
+  \[
+    A(g)(x,u)=\int_K e^{h(ta_r)}i(x)(\kappa(ta_r k_2))
+                          j(u)(t k_1^{-1})\,dt.
+  \]
+  The two compact arguments are controlled by the pulled-back
+  seminorms, and the constant sections give $\phi(r)$ identically.
+  These are the two coefficient hypotheses of
+  Theorem~\ref{thm:principal_sharp}. The height bounds and the
+  identification of its spherical function follow from
+  Lemma~\ref{lem:principal_roots}.
+\end{proof}
+
+The geometric application to $\mathrm O^*(6)$ still uses existence
+of the indicated closed $AN$, compact $K$, the two group
+factorizations and the Cartan integration formula. The argument
+for the smooth principal series uses its realization by smooth
+sections, continuity of restriction to $K$, and the occurrence
+of the constant sections. The identification of the smooth
+contragredient, the orbit bound from Proposition~9.5, the
+Harish-Chandra estimates and the oscillator inputs are separate
+from this compact calculation.
+
+\subsection{Rank-one estimates and Haar integrals from the matrices}
+
+\begin{lemma}[A discrete comparison of the compact Jacobian]
+  \label{lem:principal_profile}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Profile, BMSZ.Analysis.Principal.Model.Witt.Profile.range, BMSZ.Analysis.Principal.Model.Witt.balance, BMSZ.Analysis.Principal.Model.Witt.balance_signed, BMSZ.Analysis.Principal.Model.Witt.Profile.pointwise, BMSZ.Analysis.Principal.Model.Witt.lower, BMSZ.Analysis.Principal.Model.Witt.upper_bound, BMSZ.Analysis.Principal.Model.Witt.profileHC}
+  \leanok
+  \uses{lem:principal_roots}
+  Let $h_s$ be continuous on a compact probability space for every
+  $s\in\mathbb R$. Assume that for some $\nu\ge0$ one has
+  $\int e^{2\nu h_s}=1$. Suppose pointwise
+  \[
+      e^{-2h_s}=e^{-2s}A+B+e^{2s}C,\qquad
+      A,B,C\ge0,\quad A+B+C=1,\quad B^2\le4AC,
+  \]
+  with $A,B,C$ independent of $s$. Then
+  \[
+      e^{-\nu |r|}\ \le\ \int e^{\nu h_r}\
+      \le\ e^{4\nu}(1+|r|)e^{-\nu |r|}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The convex combination gives $|h_r|\le |r|$ and the lower
+  estimate. For $r\ge0$ put $n=\lfloor(r+h_r)/2\rfloor$.
+  Then $0\le n\le\lfloor r\rfloor$ and
+  \[
+    C\le e^{-2(r+h_r)},\qquad B\le2e^{-r-h_r},\qquad
+    e^{-2h_n}\le(e^2+3)e^{-r-h_r}\le e^{4-r-h_r}.
+  \]
+  Hence $e^{\nu h_r}$ is bounded by $e^{4\nu-\nu r}$ times the
+  sum of $e^{2\nu h_j}$ over $0\le j\le\lfloor r\rfloor$.
+  Integrate the finite sum. For $r<0$ exchange $A$ and $C$ and
+  use negative integer radii.
+\end{proof}
+
+\begin{theorem}[The source estimate in the example before (10.4)]
+  \label{thm:principal_witt_hc}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.size_mul, BMSZ.Analysis.Principal.Model.Witt.null_bound, BMSZ.Analysis.Principal.Model.Witt.NullOrbit, BMSZ.Analysis.Principal.Model.Witt.nullOrbit, BMSZ.Analysis.Principal.Model.Witt.radial_energy, BMSZ.Analysis.Principal.Model.Witt.profile, BMSZ.Analysis.Principal.Model.Witt.mass, BMSZ.Analysis.Principal.Model.Witt.projectionHC, BMSZ.Analysis.Principal.Model.Witt.sourceHC, BMSZ.Analysis.Principal.Model.Witt.Data.hc}
+  \leanok
+  \uses{lem:principal_profile, lem:principal_witt, thm:spherical_iwasawa, thm:principal_model}
+  In the Witt model for $\mathrm O^*(6)$ suppose $K$ preserves
+  the skew-Hermitian form. For the unimodular Haar and compact
+  probability measures of Theorem~\ref{thm:spherical_iwasawa}, the
+  source Harish-Chandra hypothesis of Theorem~\ref{thm:principal_model}
+  follows from the matrices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $v=k^{-1}e_1$ write $A,B,C$ for the squared lengths of its
+  coordinates. With $q=\bar v_1v_3$, isotropy gives
+  $\bar v_2 i v_2=\bar q-q$ and $B^2\le4AC$. The norm of
+  $a_{-s}v$ gives the three-term formula.
+  The integral of the compact Jacobian $e^{6h_s}$ is one, so
+  Lemma~\ref{lem:principal_profile} applies with $\nu=3$ on both
+  half-lines. This step requires no information on a Bruhat cell.
+\end{proof}
+
+\begin{lemma}[Radial integration for a single doubled root]
+  \label{lem:principal_double_root}
+  \lean{BMSZ.Analysis.Principal.Model.Polar.ball_volume, BMSZ.Analysis.Principal.Model.Polar.primitive, BMSZ.Analysis.Principal.Model.Polar.ray_map, BMSZ.Analysis.Principal.Model.Polar.radial, BMSZ.Analysis.Principal.Model.Polar.split, BMSZ.Analysis.Principal.Model.Polar.average}
+  \lean{BMSZ.Analysis.Principal.Model.Polar.chord, BMSZ.Analysis.Principal.Model.Polar.radius, BMSZ.Analysis.Principal.Model.Polar.substitute, BMSZ.Analysis.Principal.Model.Polar.substitute_pos, BMSZ.Analysis.Principal.Model.Polar.scaled, BMSZ.Analysis.Principal.Model.Polar.shift_pair, BMSZ.Analysis.Principal.Model.Polar.reduced, BMSZ.Analysis.Principal.Model.Polar.distance, BMSZ.Analysis.Principal.Model.Polar.factor_pos, BMSZ.Analysis.Principal.Model.Polar.jacobian, BMSZ.Analysis.Principal.Model.Polar.formula}
+  \leanok
+  \uses{prop:quat_boundary_radial}
+  Let $d\in\{1,3\}$ and define $r\ge0$ on $\mathbb R\times\mathbb R^d$
+  by $4\sinh^2r=4\sinh^2t+e^{2t}|z|^2$. For every nonnegative
+  measurable $F$, with infinite integrals allowed,
+  \[
+    \int_{\mathbb R}\int_{\mathbb R^d} F(r)\,dz\,dt
+      =(d+1)\operatorname{vol}(\mathbb B^{d+1})
+       \int_0^\infty \sinh(2r)^d F(r)\,dr,
+  \]
+  where $\mathbb B^{d+1}$ is the Euclidean unit ball.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First put $w=e^t z$, then pair $t$ and $-t$. With $s=2\sinh t$ the
+  new weight is $\cosh(dt)/(2\cosh t)$, equal to $1/2$ for $d=1$
+  and $(1+s^2)/2$ for $d=3$. Symmetry among the $d+1$ coordinates
+  replaces $s^2$ by $(s^2+|w|^2)/(d+1)$ in the integral.
+  The measure of a ball scales as the $(d+1)$-st power of its
+  radius. This determines the entire radial measure by intervals.
+  Substituting the Euclidean radius $2\sinh r$ now gives the formula.
+  Every symmetrization is an addition of nonnegative integrals.
+\end{proof}
+
+\begin{theorem}[Lorentz coordinates and Cartan integration]
+  \label{thm:principal_plane}
+  \lean{BMSZ.Analysis.Principal.Model.Plane.Data, BMSZ.Analysis.Principal.Model.Plane.point_read, BMSZ.Analysis.Principal.Model.Plane.Data.product, BMSZ.Analysis.Principal.Model.Plane.Data.chart, BMSZ.Analysis.Principal.Model.Plane.Data.iwasawa, BMSZ.Analysis.Principal.Model.Plane.Data.radial, BMSZ.Analysis.Principal.Model.Plane.Data.trace_radial, BMSZ.Analysis.Principal.Model.Plane.Data.trace_inverse, BMSZ.Analysis.Principal.Model.Plane.Data.light_action}
+  \lean{BMSZ.Analysis.Principal.Model.Plane.Data.isHaar, BMSZ.Analysis.Principal.Model.Plane.Data.modulus, BMSZ.Analysis.Principal.Model.Plane.Data.scale_pos, BMSZ.Analysis.Principal.Model.Plane.Data.push_AN, BMSZ.Analysis.Principal.Model.Plane.Data.push, BMSZ.Analysis.Principal.Model.Plane.Data.cartan, BMSZ.Analysis.Principal.Model.Plane.Data.outer, BMSZ.Analysis.Principal.Model.Plane.Data.inner}
+  \lean{BMSZ.Analysis.Principal.Model.Plane.Data.profile, BMSZ.Analysis.Principal.Model.Plane.Data.jac, BMSZ.Analysis.Principal.Model.Plane.Data.hc, BMSZ.Analysis.Principal.Model.Plane.Data.outsideHC, BMSZ.Analysis.Principal.Model.Plane.Data.middleHC, BMSZ.Analysis.Principal.Model.Plane.Data.moves, BMSZ.Analysis.Principal.Model.Plane.Data.transitive, BMSZ.Analysis.Principal.Model.Plane.Data.kak}
+  \leanok
+  \uses{lem:principal_double_root, lem:principal_profile, thm:spherical_iwasawa}
+  Let a second countable topological group act linearly on
+  $(x,y,z)\in\mathbb R^2\oplus\mathbb R^d$, preserving $xy-|z|^2$,
+  with continuous orbit of $o=(1,1,0)$ in $y>0$ and compact stabilizer
+  $K$. Suppose a subgroup $B$ has a continuous surjective parametrization
+  $b(t,u)$ whose action on the last two coordinates is
+  $(y,z)\mapsto(e^{-2t}y,yu+z)$. For a two-sided Haar measure and
+  $d=1,3$ one obtains the Iwasawa and Cartan decompositions,
+  the Cartan densities $c\sinh(2r)^d$ on $r\ge0$ with $c>0$,
+  and the two spherical estimates with $\nu=d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The point $b(t,u)o$ is $(e^{2t}(1+|u|^2),e^{-2t},u)$.
+  Its last coordinates recover $t,u$, yielding the global $BK$
+  coordinates. The product in $B$ has parameters
+  $(t+s,e^{-2s}u+v)$. Hence $dt\,du$ is left Haar with modular
+  factor $e^{2ds}$ at $b(s,v)$. In $BK$ coordinates Haar
+  uniqueness gives a positive multiple of $dt\,du\,dk$.
+  By polarization $K$ preserves the trace $x+y$. Its value at
+  $go$ is $2+4\sinh^2 r$, giving exactly the radius of
+  Lemma~\ref{lem:principal_double_root}.
+
+  The trace of $g^{-1}(1,0,0)$ equals $e^{-2h(g)}$. Thus
+  Lemma~\ref{lem:principal_profile} applies with the middle term zero.
+  If $K$ fixed the first light ray, trace preservation would force
+  it to fix the first light vector. The compact Jacobian of $a_1$
+  would then be the constant $e^{2d}$, contradicting its mean one.
+  Translations by $b(0,u)$ move a second light ray to every ray
+  with $y\ne0$. Applying the $BK$ factorization to the inverse
+  shows that $K$ is transitive on the normalized light rays.
+  Finally $go-e^{-2r}o$ is null. Its trace is $e^{2r}-e^{-2r}$,
+  so $go=k a_r o$ for some $k\in K$. This gives $KAK$.
+\end{proof}
+
+\begin{lemma}[Quaternionic congruence and the actual two groups]
+  \label{lem:principal_plane_matrix}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.Mat, BMSZ.Analysis.Principal.Model.QMat.prod, BMSZ.Analysis.Principal.Model.QMat.starM, BMSZ.Analysis.Principal.Model.QMat.Axis, BMSZ.Analysis.Principal.Model.QMat.realAxis, BMSZ.Analysis.Principal.Model.QMat.imagAxis, BMSZ.Analysis.Principal.Model.QMat.Axis.embed, BMSZ.Analysis.Principal.Model.QMat.Axis.J, BMSZ.Analysis.Principal.Model.QMat.Axis.value}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.Preserves, BMSZ.Analysis.Principal.Model.QMat.Preserves.conjugate, BMSZ.Analysis.Principal.Model.QMat.Preserves.positive, BMSZ.Analysis.Principal.Model.QMat.Preserves.stable, BMSZ.Analysis.Principal.Model.QMat.Preserves.norm_eq, BMSZ.Analysis.Principal.Model.QMat.Axis.action_upper, BMSZ.Analysis.Principal.Model.QMat.Matrices.plane}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.Form, BMSZ.Analysis.Principal.Model.QMat.Form.reverse, BMSZ.Analysis.Principal.Model.QMat.Iso, BMSZ.Analysis.Principal.Model.QMat.closed_iso, BMSZ.Analysis.Principal.Model.QMat.K, BMSZ.Analysis.Principal.Model.QMat.norm_le, BMSZ.Analysis.Principal.Model.QMat.closed_K, BMSZ.Analysis.Principal.Model.QMat.Axis.upper_iso, BMSZ.Analysis.Principal.Model.QMat.B, BMSZ.Analysis.Principal.Model.QMat.matrices}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.weyl, BMSZ.Analysis.Principal.Model.QMat.commute, BMSZ.Analysis.Principal.Model.QMat.kak, BMSZ.Analysis.Principal.Model.QMat.modulus_a, BMSZ.Analysis.Principal.Model.QMat.modulus_K, BMSZ.Analysis.Principal.Model.QMat.modulus, BMSZ.Analysis.Principal.Model.QMat.right}
+  \leanok
+  \uses{lem:principal_witt, thm:principal_plane}
+  For $\sigma=\pm1$ set
+  \[
+    J_\sigma=\begin{pmatrix}0&1\\\sigma&0\end{pmatrix},
+    \qquad Q=\begin{pmatrix}x&z\\\bar z&y\end{pmatrix},
+    \qquad x,y\in\mathbb R,\quad\bar z=-\sigma z .
+  \]
+  Use the group of quaternionic matrices with $g^*J_\sigma g=J_\sigma$
+  and $gJ_\sigma g^*=J_\sigma$. The negative sign gives
+  $\mathrm O^*(4)$ with real $z$, and the positive sign gives
+  $\mathrm{Sp}(1,1)$ with pure imaginary $z$. The action
+  $Q\mapsto gQg^*$ realizes the hypotheses of
+  Theorem~\ref{thm:principal_plane} in dimensions $d=1,3$ respectively.
+  These groups are unimodular.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse is $\sigma J_\sigma g^*J_\sigma$, and both defining
+  equations are closed. Compute $QJ_\sigma Q=(xy-|z|^2)J_\sigma$.
+  This identity is preserved under congruence. A self-adjoint matrix
+  satisfying it has $\bar z=-\sigma z$ if $y\ne0$, by its lower
+  right entry. For $gIg^*$ the last diagonal entry is the positive
+  squared length of the last row of $g$. When the image of $Q$ has
+  $y=0$, apply the argument to the images of $Q+I$ and $I$, then
+  subtract. Thus the action preserves the prescribed real space and
+  its quadratic form.
+
+  The stabilizer of $I$ is the closed subgroup $gg^*=I$.
+  Its entries have norm at most one, proving compactness. The upper
+  subgroup consists of the products of
+  $\operatorname{diag}(e^t,e^{-t})$ and
+  $\left(\begin{smallmatrix}1&u\\0&1\end{smallmatrix}\right)$
+  with $\bar u=-\sigma u$. Their action gives the last two
+  coordinates of Theorem~\ref{thm:principal_plane}.
+  Here $J_\sigma$ itself belongs to $K$ and exchanges the light rays,
+  so the proof of $KAK$ can use this element directly, before invoking
+  Haar theory. The modular character is trivial on $K$ by compactness.
+  Conjugation by $J_\sigma$ takes $a_t$ to $a_{-t}$, forcing that
+  positive character to be one on $A$ too. Apply $KAK$.
+\end{proof}
+
+\begin{theorem}[The two iterated integrals on the matrix groups]
+  \label{thm:principal_witt}
+  \lean{BMSZ.Analysis.Principal.Model.Plane.diverges, BMSZ.Analysis.Principal.Model.Plane.both_orders, BMSZ.Analysis.Principal.Model.Plane.forward}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.Sp, BMSZ.Analysis.Principal.Model.QMat.Ostar, BMSZ.Analysis.Principal.Model.QMat.ds, BMSZ.Analysis.Principal.Model.QMat.dh, BMSZ.Analysis.Principal.Model.QMat.spCoord, BMSZ.Analysis.Principal.Model.QMat.orthCoord, BMSZ.Analysis.Principal.Model.QMat.spHC, BMSZ.Analysis.Principal.Model.QMat.orthHC}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.top, BMSZ.Analysis.Principal.Model.QMat.diverges, BMSZ.Analysis.Principal.Model.QMat.both_orders, BMSZ.Analysis.Principal.Model.QMat.no_growth}
+  \leanok
+  \uses{lem:principal_plane_matrix, thm:quat_boundary_haar, thm:quat_boundary_lift, lem:principal_opposite, thm:principal_endpoint}
+  On $\mathrm{Sp}(1,1)\times\mathrm O^*(4)$ let $t,r$ be the
+  nonnegative coordinates obtained from the matrices. The nonnegative
+  function
+  \[
+      (\cosh(t+r)\cosh(t-r))^{-2}\cosh(t)^{-4}
+  \]
+  has infinite product integral. In either order each inner integral
+  is finite, and the outer integral diverges. This assertion uses
+  explicit groups and Haar measures and has no geometric hypotheses.
+  For an arbitrary coefficient with this modulus, absolute
+  integrability fails. The first averaged radial coefficient admits
+  no Definition~6.5 bound with exponent greater than $-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute the constructed Cartan maps, their measurable
+  coordinates, positive normalization constants and the spherical
+  estimates in Theorems~\ref{thm:quat_boundary_haar}
+  and~\ref{thm:quat_boundary_lift} and
+  Lemma~\ref{lem:principal_opposite}. The forward lift has greatest
+  quotient exponent $-1$ under the additional oscillator hypotheses
+  of Theorem~\ref{thm:principal_endpoint}, by the same substitution.
+  The matrix calculation of the integrals is independent of the
+  identification of the oscillator coefficient.
+\end{proof}

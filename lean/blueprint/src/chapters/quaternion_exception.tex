@@ -1,0 +1,571 @@
+\chapter{The quaternionic obstruction in Sections 6 and 7}
+\label{chap:quaternion_exception}
+
+\section{Changing the polarization}
+
+\begin{lemma}[The two polarizations of the matrix space]
+  \label{lem:quaternion_axes}
+  \lean{BMSZ.Analysis.QuaternionAxes.pack, BMSZ.Analysis.QuaternionAxes.pack_volume, BMSZ.Analysis.QuaternionAxes.bar, BMSZ.Analysis.QuaternionAxes.bar_inner, BMSZ.Analysis.QuaternionAxes.bar_volume, BMSZ.Analysis.QuaternionAxes.pack_dot}
+  \lean{BMSZ.Analysis.QuaternionAxes.axis, BMSZ.Analysis.QuaternionAxes.axis_surj, BMSZ.Analysis.QuaternionAxes.axis_mul, BMSZ.Analysis.QuaternionAxes.change, BMSZ.Analysis.QuaternionAxes.change_axis}
+  \leanok
+  \uses{thm:heisenberg_model,lem:principal_plane_matrix}
+  Write $V=\mathbb H^2$ with its real inner product and identify
+  $V$ with $\mathbb R^8$ in the order of the two quaternionic blocks.
+  The identification is isometric for the Euclidean forms and carries
+  product Lebesgue measure to product Lebesgue measure. The map
+  \[
+   U(q,p,z)=((\bar q_1,\bar p_2),(\bar p_1,-\bar q_2),z)
+  \]
+  is a Heisenberg automorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Concatenate the two lists of four coordinates, splitting the sum
+  defining the dot product at the fourth coordinate. Conjugation is
+  orthogonal. On the second block the additional quarter turn
+  interchanges the two alternating terms with opposite signs. Undo
+  this turn and conjugate again to get the inverse.
+\end{proof}
+
+\begin{lemma}[A change of polarization on Schwartz vectors]
+  \label{lem:heisenberg_turn}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.trans, BMSZ.Analysis.Heisenberg.Implementer.undo, BMSZ.Analysis.Heisenberg.Fourier.forget, BMSZ.Analysis.Heisenberg.Fourier.volume_forget, BMSZ.Analysis.Heisenberg.Fourier.lift, BMSZ.Analysis.Heisenberg.Fourier.raw_pair, BMSZ.Analysis.Heisenberg.Fourier.transform, BMSZ.Analysis.Heisenberg.Fourier.transform_apply, BMSZ.Analysis.Heisenberg.Fourier.iso}
+  \lean{BMSZ.Analysis.Heisenberg.Fourier.quarter, BMSZ.Analysis.Heisenberg.Fourier.rotate_phase, BMSZ.Analysis.Heisenberg.Fourier.cov, BMSZ.Analysis.Heisenberg.Fourier.liftQuarter, BMSZ.Analysis.Heisenberg.Shear.shift, BMSZ.Analysis.Heisenberg.Shear.quadratic, BMSZ.Analysis.Heisenberg.Shear.tempered, BMSZ.Analysis.Heisenberg.Shear.mult_apply, BMSZ.Analysis.Heisenberg.Shear.op, BMSZ.Analysis.Heisenberg.Shear.iso, BMSZ.Analysis.Heisenberg.Shear.phase_eq, BMSZ.Analysis.Heisenberg.Shear.cov, BMSZ.Analysis.Heisenberg.Shear.lift}
+  \lean{BMSZ.Analysis.Heisenberg.Partial.rot, BMSZ.Analysis.Heisenberg.Partial.rot_q, BMSZ.Analysis.Heisenberg.Partial.rot_p, BMSZ.Analysis.Heisenberg.Partial.rot_z, BMSZ.Analysis.Heisenberg.Partial.unitary, BMSZ.Analysis.Heisenberg.Partial.reflection, BMSZ.Analysis.Heisenberg.Partial.refl_q, BMSZ.Analysis.Heisenberg.Partial.refl_p}
+  \lean{BMSZ.Analysis.QuaternionAxes.turn, BMSZ.Analysis.QuaternionAxes.turn_axis, BMSZ.Analysis.QuaternionAxes.turn_unitary, BMSZ.Analysis.QuaternionAxes.conjugate, BMSZ.Analysis.QuaternionAxes.conjugate_axis, BMSZ.Analysis.QuaternionAxes.realization, BMSZ.Analysis.QuaternionAxes.switch, BMSZ.Analysis.QuaternionAxes.switch_sym, BMSZ.Analysis.QuaternionAxes.unitary_change, BMSZ.Analysis.QuaternionAxes.switch_unitary}
+  \leanok
+  \uses{lem:quaternion_axes,lem:heisenberg_rotation}
+  There is a unitary topological automorphism of the complex Schwartz
+  space implementing $U$. It preserves the vacuum line. The construction
+  of a partial quarter turn works in every dimension and for every
+  subset of the position coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For central character $e^{iz}$ rescale the ordinary Fourier transform
+  on $\mathbb R^\ell$ by using frequency $x/(2\pi)$ and prefactor
+  $(2\pi)^{-\ell/2}$. Plancherel and the Jacobian give an isometry.
+  Translation in the integral proves covariance for
+  $J(q,p)=(-p,q)$, including the phase $p\cdot q$. For the diagonal
+  projection $P$ on the selected coordinates the phase multiplier
+  $e^{i(Px)\cdot x/2}$ implements $S(q,p)=(q,p-Pq)$. Its derivatives
+  have polynomial growth, and negating $P$ gives the inverse.
+  The product $S J^{-1} S J S$ sends $(q_i,p_i)$ to $(p_i,-q_i)$
+  on the selected coordinates and acts identically elsewhere. Its
+  square changes both signs. Conjugate the imaginary quaternionic
+  coordinates by these sign changes and use the partial turn on the
+  second block to realize $U$. The resulting frame is complex linear
+  for the compatible complex structure. Apply the vacuum-line lemma.
+\end{proof}
+
+\begin{lemma}[Removing projective scalars]
+  \label{lem:heisenberg_phase}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.projective, BMSZ.Analysis.Heisenberg.Implementer.transport, BMSZ.Analysis.Heisenberg.Implementer.transport_sym, BMSZ.Analysis.Heisenberg.Implementer.transport_op}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.transport_fixed, BMSZ.Analysis.Heisenberg.Implementer.transport_vacuum, BMSZ.Analysis.Heisenberg.Implementer.commute_of_fixed, BMSZ.Analysis.Heisenberg.Implementer.positive_diagonal}
+  \leanok
+  \uses{lem:heisenberg_commutant,lem:heisenberg_rotation}
+  Conjugating by an implementer which preserves the vacuum line
+  preserves the vacuum coefficient and the property of fixing the
+  vacuum vector. Two implementers of commuting automorphisms commute
+  if one fixes the vacuum and the other has nonzero vacuum coefficient.
+  An implementer of a diagonal dilation with positive real vacuum
+  coefficient is the normalized dilation itself.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After conjugation the two phases of the vacuum cancel in the
+  sesquilinear pairing. Two lifts of the same automorphism differ by
+  a commuting operator, hence by a unit scalar. For the two products
+  in opposite orders the vacuum coefficients agree and are nonzero,
+  so the scalar is one. For the last assertion compare with the
+  normalized dilation whose Gaussian integral is positive.
+\end{proof}
+
+\section{The quaternionic plane groups}
+
+\begin{theorem}[Quaternionic columns and phase space]
+  \label{thm:principal_column}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.pack, BMSZ.Analysis.Principal.Model.QMat.applyM, BMSZ.Analysis.Principal.Model.QMat.act, BMSZ.Analysis.Principal.Model.QMat.act_mul, BMSZ.Analysis.Principal.Model.QMat.act_cont, BMSZ.Analysis.Principal.Model.QMat.act_a}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.adjointM, BMSZ.Analysis.Principal.Model.QMat.momentum, BMSZ.Analysis.Principal.Model.QMat.dot_invariant, BMSZ.Analysis.Principal.Model.QMat.dot_compact, BMSZ.Analysis.Principal.Model.QMat.act_volume}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.sym_axis, BMSZ.Analysis.Principal.Model.QMat.matrix_action, BMSZ.Analysis.Principal.Model.QMat.matrix_change, BMSZ.Analysis.Principal.Model.QMat.matrix_right, BMSZ.Analysis.Principal.Model.QMat.sym_commute}
+  \leanok
+  \uses{lem:principal_plane_matrix, lem:quaternion_axes}
+  Identify each block of four real coordinates with the quaternion
+  $(x_0+i x_1,x_2+i x_3)$ in the two-complex-coordinate model.
+  For either matrix group of Lemma~\ref{lem:principal_plane_matrix},
+  the action $A_g$ on columns in $\mathbb H^2$ is real linear,
+  jointly continuous and preserves Lebesgue measure. Its adjoint for
+  the real Euclidean form is $A_{g^*}$. Its cotangent action is
+  \[
+    (q,p,z)\longmapsto (A_g q,A_{J_\sigma g J_\sigma^{-1}}p,z).
+  \]
+  This defines an automorphism of the Heisenberg group.
+  In the first polarization set
+  $M(q,p)=\left(\begin{smallmatrix}q_1&p_2\\q_2&p_1\end{smallmatrix}\right)$.
+  The symplectic member acts by $M\mapsto gM$. Conjugating the
+  orthogonal action by the change of polarization $U$ of
+  Lemma~\ref{lem:quaternion_axes} gives $M\mapsto Mh^*$.
+  In particular the phase actions commute.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The scalar product on a block is $\operatorname{Re}(\bar x y)$.
+  Associativity and reversal under conjugation give the adjoint,
+  and $g^*J_\sigma g=J_\sigma$ identifies the inverse adjoint.
+  Hence the alternating form in the Heisenberg group law is invariant.
+  The compact subgroup preserves the sum of the squared block norms.
+  Its pushforward of Lebesgue measure is a constant multiple of
+  Lebesgue measure by additive Haar uniqueness. Evaluation on the
+  invariant closed unit ball fixes that constant, since the ball has
+  positive finite measure. On the axis the two real four-dimensional
+  dilations have factors $e^t,e^{-t}$. Their Jacobians cancel.
+  Apply $KAK$.
+  In the second polarization use the matrix with columns
+  $q$ and $(-p_2,p_1)^{\mathsf T}$. The matrix of $U(q,p,z)$
+  in this convention is $M(q,p)^*$. Taking adjoints after left
+  multiplication proves the right action. Associativity gives
+  commutation because the matrix and the center recover the point.
+\end{proof}
+
+\begin{theorem}[Schrödinger actions for the two individual groups]
+  \label{thm:principal_osc}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.Pullback.deriv_formula, BMSZ.Analysis.Principal.Model.QMat.Pullback.rapid_bound, BMSZ.Analysis.Principal.Model.QMat.Pullback.deriv_continuous, BMSZ.Analysis.Principal.Model.QMat.Pullback.strong_of_pointwise}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.position_volume, BMSZ.Analysis.Principal.Model.QMat.op_apply, BMSZ.Analysis.Principal.Model.QMat.op_iso, BMSZ.Analysis.Principal.Model.QMat.op_cov, BMSZ.Analysis.Principal.Model.QMat.op_strong, BMSZ.Analysis.Principal.Model.QMat.lift, BMSZ.Analysis.Principal.Model.QMat.osc}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.op_compact, BMSZ.Analysis.Principal.Model.QMat.sym_a, BMSZ.Analysis.Principal.Model.QMat.lift_compact_frame, BMSZ.Analysis.Principal.Model.QMat.op_a, BMSZ.Analysis.Principal.Model.QMat.vacuum_radial}
+  \leanok
+  \uses{thm:principal_column, thm:heisenberg_model, thm:heisenberg_vacuum}
+  In the respective real polarizations the two groups act on
+  $\mathcal S(\mathbb R^8)$ by $u(x)\mapsto u(A_{g^{-1}}x)$.
+  These are strongly continuous representations in the Schwartz
+  topology. They preserve the $L^2$ pairing and implement the phase
+  actions of Theorem~\ref{thm:principal_column}.
+  The compact operators fix the normalized Gaussian and implement
+  unitary frames. The axis has position exponents $(t,t,t,t,-t,-t,-t,-t)$
+  and opposite momentum exponents. In either group the vacuum
+  coefficient at radius $r$ is $\cosh(r)^{-4}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any continuous family of invertible real linear maps $L$
+  with continuously varying inverses in finite dimension, the chain
+  rule gives
+  \[
+    |x|^k\|D^n(u\circ L)(x)\|
+    \le \|L^{-1}\|^k\|L\|^n\, p_{k,n}(u),\qquad
+    p_{k,n}(u)=\sup_x |x|^k\|D^nu(x)\|.
+  \]
+  Here continuity on individual vectors suffices by finite
+  dimensionality. The derivatives depend jointly continuously on
+  the parameter and $x$. On a closed ball compactness gives uniform
+  convergence of the weighted differences. Outside it the estimate
+  for $k+1$ gives a locally uniform bound of order $|x|^{-1}$ for
+  those differences. This proves continuity for each seminorm.
+  Measure preservation gives the isometry. The inverse adjoint
+  formula identifies both the phase and the translation in the
+  covariance identity. On the compact group the two blocks of
+  phase space transform by the same orthogonal map. On the axis the
+  dilation prefactor is one, and the eight overlaps each equal
+  $\exp(-\log(\cosh t)/2)$. Use $KAK$ and the fixed Gaussian.
+\end{proof}
+
+\begin{theorem}[Failure of the two iterated vacuum integrals]
+  \label{thm:principal_failure}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.Frames, BMSZ.Analysis.Principal.Model.QMat.absolute_failure, BMSZ.Analysis.Principal.Model.QMat.product_exact, BMSZ.Analysis.Principal.Model.QMat.fubini_failure}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.direct, BMSZ.Analysis.Principal.Model.QMat.geometry, BMSZ.Analysis.Principal.Model.QMat.direct_paper}
+  \leanok
+  \uses{thm:principal_witt, lem:principal_phase, thm:principal_endpoint, cor:quotient_dual_sharp}
+  Put $G=\mathrm{Sp}(1,1)$, $H=\mathrm O^*(4)$.
+  Suppose that a joint oscillator $W$ on $\mathcal S(\mathbb R^8)$
+  has the indicated compact Cartan frames of multiplicity two with
+  no zero blocks. Write $v(g,h)$ for its normalized vacuum coefficient.
+  The product $v(g,h)v(g,1)$ is never absolutely integrable over
+  $G\times H$. If $v$ is spherical in the sense of
+  Lemma~\ref{lem:principal_phase}, then each fiber integral exists
+  in either order, and each resulting function fails to be integrable.
+  The quotient for the first integration over $H$ has greatest
+  exponent $-1$ on $G$. The same conclusion holds for the polynomial
+  formulation of Definition~6.5 and for every contragredient satisfying
+  the stated comparison hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The frames determine the modulus of the product. Sphericity
+  removes its phase, so the integrand itself equals the nonnegative
+  function of Theorem~\ref{thm:principal_witt}. That theorem gives
+  the fiber and outer assertions. Apply the first quotient calculation
+  of Theorem~\ref{thm:principal_endpoint}. For the polynomial
+  comparison take the one-dimensional exponential $t\mapsto a_t$
+  and the polynomial $t^2$. Conjugation by $J_\sigma$ shows
+  that the radius of $a_t$ is $|t|$ for either sign of $t$.
+\end{proof}
+
+\begin{theorem}[The reverse quotient and any extension to the doubled group]
+  \label{thm:principal_reverse}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.swapChart, BMSZ.Analysis.Principal.Model.QMat.decay_input, BMSZ.Analysis.Principal.Model.QMat.source_control, BMSZ.Analysis.Principal.Model.QMat.reverse_bound, BMSZ.Analysis.Principal.Model.QMat.quotient_coefficient}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.no_native, BMSZ.Analysis.Principal.Model.QMat.reverse_native, BMSZ.Analysis.Principal.Model.QMat.embedded_iff, BMSZ.Analysis.Principal.Model.QMat.reverse_ambient, BMSZ.Analysis.Principal.Model.QMat.reverse_full}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.doubledAxis, BMSZ.Analysis.Principal.Model.QMat.reverse_paper}
+  \leanok
+  \uses{thm:principal_failure, thm:principal_endpoint, cor:quotient_dual_sharp}
+  Under the spherical hypotheses above, integrate over $G$ on the
+  completed projective tensor product of two copies of the Schwartz
+  model, using $W(g,1)$ on both copies and $W(1,h)$ on the second.
+  In the intrinsic coordinates on $H$ the quotient has greatest
+  exponent $1$. On the same restricted group using the ambient
+  Cartan coordinates $(r,0)$ and any ambient spherical function
+  satisfying the stated estimates with $\nu=5$, the greatest
+  exponent is $-3$. No two growth exponents for the trivial
+  coefficient and this quotient can have sum greater than $-4$
+  in ambient normalization.
+  The same ambient conclusions hold for every extension with the
+  full sixteen-variable frames, the specified coordinate restriction
+  and the same restricted vacuum product.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The rank-one weight sum is symmetric in the two axes, so reversing
+  their order gives another chart. At $h=1$ the source estimate
+  is $e^{-4|t|}$, an exponent-$1$ control for $G$ where $\nu=3$.
+  The corrected first lift bound gives $4-1-\max(4-2,0)=1$ on $H$.
+  On the tensor of the two vacua the reduced coefficient is exactly
+  the reverse inner integral, since the integral pairing descends
+  to both radical quotients. A pair of intrinsic exponents with
+  positive sum would make it integrable by the two-factor estimate,
+  contradicting Theorem~\ref{thm:principal_failure}. The trivial
+  coefficient admits exponent $-1$, proving optimality.
+  For the padded coordinate, mass and moment are unchanged and the
+  half-sum parameter increases by four. Thus an ambient upper bound
+  at exponent $\eta$ restricts to an intrinsic upper bound at
+  $\eta+4$. Conversely, extend the intrinsic polynomial times
+  exponential majorant to two coordinates at exponent $\eta$.
+  Its restriction has exactly the old values. The trace polynomial
+  on the restricted axis remains $r^2$. For the full extension
+  use Theorem~\ref{thm:principal_endpoint} with the restricted
+  vacuum identity. This step requires only that identity, without
+  a choice of extension of all test vectors.
+\end{proof}
+
+\subsection{Cartan frames for the two Witt planes}
+
+\begin{lemma}[Signed and positive parameters]
+  \label{lem:quaternion_weights}
+  \lean{BMSZ.Analysis.QuaternionFrames.weights, BMSZ.Analysis.QuaternionFrames.weights_left, BMSZ.Analysis.QuaternionFrames.weights_right, BMSZ.Analysis.QuaternionFrames.matching}
+  \lean{BMSZ.Analysis.QuaternionFrames.signed_axis, BMSZ.Analysis.QuaternionFrames.positive_axis, BMSZ.Analysis.QuaternionFrames.switch}
+  \lean{BMSZ.Analysis.QuaternionFrames.signed_turn, BMSZ.Analysis.QuaternionFrames.all_signs}
+  \leanok
+  \uses{lem:vacuum_cartan,thm:heisenberg_model,lem:heisenberg_rotation}
+  In the fixed polarization write
+  $w(t,r)=((t+r)^{[4]},(-t+r)^{[4]})$, with brackets denoting
+  repetitions. For arbitrary real $t,r$ the sixteen log weights of
+  the Hom space, with their full multiplicities, are
+  $\pm |w_i(t,r)|$. For $t,r\ge0$ write $D_w$ for the simultaneous
+  dilations of position and momentum by $e^w$ and $e^{-w}$.
+  Let $J_2$ act on the second block by $(q_2,p_2)\mapsto(p_2,-q_2)$
+  and fix the first block and center. Then
+  \[
+       J_2^\epsilon D_{w(t,r)}=D_{|w(t,r)|}J_2^\epsilon,
+       \qquad \epsilon=\mathbf1_{\{r<t\}} .
+  \]
+  More generally any real list $w$ can be replaced by $|w|$ by a
+  finite choice of partial quarter turns, including the signed
+  parameters outside both chambers.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the opposite-line matching of Lemma~\ref{lem:vacuum_cartan}.
+  Each pair of multiplicity indices from $\{0,1\}^2$ indexes
+  one line of the first block and one of the second. Their parameters
+  are $|t+r|$ and $|t-r|=|-t+r|$. The resulting bijection retains
+  both signs even when a weight vanishes. On the chamber the first
+  block is nonnegative. A quarter turn interchanges the two reciprocal
+  factors of the second block precisely when that block is negative.
+  For the general case use the partial quarter turn on the subset
+  $\{i:w_i<0\}$. It interchanges $q_i$ and $p_i$ with one sign
+  and preserves the central coordinate, so the same calculation
+  applies to each selected coordinate.
+\end{proof}
+
+\begin{lemma}[Products and inverses of unitary frames]
+  \label{lem:quaternion_rotations}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.ray_add, BMSZ.Analysis.Heisenberg.Implementer.UnitaryFrame.rays, BMSZ.Analysis.Heisenberg.Implementer.UnitaryFrame.trans, BMSZ.Analysis.Heisenberg.Implementer.UnitaryFrame.undo}
+  \leanok
+  \uses{thm:heisenberg_model,lem:heisenberg_rotation}
+  The unitary-frame condition in Lemma~\ref{lem:heisenberg_rotation}
+  is closed under products and inverses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $R_v(t)=(tv,0)$ for a ray with zero central coordinate and
+  $J(q,p)=(-p,q)$. The Heisenberg law gives
+  $R_{v+w}(t)=R_v(t/2)R_w(t)R_v(t/2)$. Thus preimages of pairs
+  $R_v,R_{Jv}$ for position vectors extend to preimages for all
+  $v$, proving the product assertion.
+  For inversion take a position vector $v$, and let $w$ be the two
+  noncentral coordinates of $S R_v(1)$. Choose $x$ with
+  $S R_x(t)=R_w(t)$ and $S R_{Jx}(t)=R_{Jw}(t)$.
+  The image of $R_v(1)R_x(1)^{-1}$ is central. Its preimage is
+  central as well, hence $x=v$ by commuting with all pure position
+  and momentum vectors. The two ray identities give the claim.
+\end{proof}
+
+\begin{theorem}[A compact chart with two choices of frame]
+  \label{thm:quaternion_frames}
+  \lean{BMSZ.Analysis.QuaternionFrames.Pair, BMSZ.Analysis.QuaternionFrames.Compact, BMSZ.Analysis.QuaternionFrames.incl, BMSZ.Analysis.QuaternionFrames.radial, BMSZ.Analysis.QuaternionFrames.decomposition}
+  \lean{BMSZ.Analysis.QuaternionFrames.rot, BMSZ.Analysis.QuaternionFrames.rot_unitary, BMSZ.Analysis.QuaternionFrames.rot_continuous, BMSZ.Analysis.QuaternionFrames.split, BMSZ.Analysis.QuaternionFrames.frames, BMSZ.Analysis.QuaternionFrames.compact_joint, BMSZ.Analysis.QuaternionFrames.strong_frames}
+  \leanok
+  \uses{thm:principal_witt,lem:principal_plane_matrix,lem:quaternion_weights,lem:quaternion_rotations,lem:heisenberg_chart,lem:symplectic_cover}
+  Let $W$ be a strongly continuous oscillator action on
+  $\mathcal S(\mathbb R^8)$ for the concrete plane pair
+  $\mathrm{Sp}(1,1)\times\mathrm{O}^*(4)$, and let $K$ be the
+  product of the two compact subgroups. Assume its Heisenberg
+  automorphisms are multiplicative, those of $K$ are unitary
+  frames, and the two radial elements together act by $D_{w(t,r)}$.
+  Given a unitary implementer of $J_2$, there is a Cartan frame
+  family on $K\times\{0,1\}$ with parameters $c=2$, $z=z'=0$
+  and the two radial coordinates of Theorem~\ref{thm:principal_witt}.
+  It gives the oscillator chart of Lemma~\ref{lem:heisenberg_chart}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $g=k\,a(t,r)\,j$ by the two matrix Cartan decompositions.
+  Use $J_2^\epsilon W(k^{-1})$ on the output and $J_2^\epsilon W(j)$
+  on the input. The intertwining identity of
+  Lemma~\ref{lem:quaternion_weights} gives the required positive
+  diagonal. These frames are unitary by Lemma~\ref{lem:quaternion_rotations}.
+  Strong continuity on $K$ gives joint continuity by
+  Lemma~\ref{lem:symplectic_cover}. The Boolean choice gives two
+  clopen pieces, so both frames belong to a single continuous
+  compact family.
+\end{proof}
+
+\begin{theorem}[The phase on the two planes]
+  \label{thm:quaternion_vacuum}
+  \lean{BMSZ.Analysis.QuaternionFrames.overlap, BMSZ.Analysis.QuaternionFrames.vacuum, BMSZ.Analysis.QuaternionFrames.positive, BMSZ.Analysis.QuaternionFrames.value, BMSZ.Analysis.QuaternionFrames.kernel}
+  \leanok
+  \uses{thm:quaternion_frames,lem:vacuum_cartan,thm:heisenberg_vacuum}
+  Suppose $K$ fixes the Gaussian vector and the radial operators
+  are the normalized positive dilations for $w(t,r)$. Then the
+  vacuum coefficient of the two planes at $g$ is $L(t,r)^4>0$.
+  It has the Cartan realization with phase $1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Remove the compact factors using isometry and the fixed-vector
+  condition. The signed dilation has Gaussian integral
+  $\prod_i\cosh(w_i)^{-1/2}$. Each factor is even. Apply the
+  spectral product formula to $|w|$ and use the rank-one
+  realization of Lemma~\ref{lem:vacuum_cartan}. This computation
+  is independent of the phase chosen for the quarter turn.
+\end{proof}
+
+\begin{theorem}[A genuine product action in the plane pair]
+  \label{thm:quaternion_oscillator}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.sym_mul, BMSZ.Analysis.Principal.Model.QMat.rightLift, BMSZ.Analysis.Principal.Model.QMat.right_sym, BMSZ.Analysis.Principal.Model.QMat.right_op, BMSZ.Analysis.Principal.Model.QMat.right_mul, BMSZ.Analysis.Principal.Model.QMat.right_one, BMSZ.Analysis.Principal.Model.QMat.right_fixed, BMSZ.Analysis.Principal.Model.QMat.op_vacuum, BMSZ.Analysis.Principal.Model.QMat.right_vacuum}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.pair_sym_commute, BMSZ.Analysis.Principal.Model.QMat.left_compact_commute, BMSZ.Analysis.Principal.Model.QMat.right_compact_commute, BMSZ.Analysis.Principal.Model.QMat.right_diagonal, BMSZ.Analysis.Principal.Model.QMat.right_scale, BMSZ.Analysis.Principal.Model.QMat.axis_scale, BMSZ.Analysis.Principal.Model.QMat.axis_commute, BMSZ.Analysis.Principal.Model.QMat.pair_commute}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.local_joint, BMSZ.Analysis.Principal.Model.QMat.pairLift, BMSZ.Analysis.Principal.Model.QMat.pairLift_op, BMSZ.Analysis.Principal.Model.QMat.pairLift_sym, BMSZ.Analysis.Principal.Model.QMat.pairLift_mul, BMSZ.Analysis.Principal.Model.QMat.pair_strong, BMSZ.Analysis.Principal.Model.QMat.pairOsc, BMSZ.Analysis.Principal.Model.QMat.pairLift_fixed, BMSZ.Analysis.Principal.Model.QMat.pairLift_axis}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.pairCompact, BMSZ.Analysis.Principal.Model.QMat.weylPair, BMSZ.Analysis.Principal.Model.QMat.inverted_axis, BMSZ.Analysis.Principal.Model.QMat.pairBalanced, BMSZ.Analysis.Principal.Model.QMat.pairSpherical, BMSZ.Analysis.Principal.Model.QMat.pairLift_compact, BMSZ.Analysis.Principal.Model.QMat.pairFrames, BMSZ.Analysis.Principal.Model.QMat.pair_vacuum, BMSZ.Analysis.Principal.Model.QMat.pair_positive}
+  \leanok
+  \uses{thm:principal_osc,lem:heisenberg_phase,lem:heisenberg_turn,lem:schwartz_complete}
+  For $G=\mathrm{Sp}(1,1)$ and $H=\mathrm O^*(4)$ there is a strongly
+  continuous action of $G\times H$ on $\mathcal S(\mathbb R^8)$
+  by unitary Heisenberg implementers of the left and right matrix
+  actions. The product of the two compact groups fixes the Gaussian.
+  In the signed coordinates of the two Witt tori, the restriction to
+  $(a_t,a_r)$ is precisely the normalized dilation with weights
+  \[
+   (t+r,t+r,t+r,t+r,-t+r,-t+r,-t+r,-t+r).
+  \]
+  The compact Cartan frames and the spherical vacuum condition hold.
+  In particular the coefficient $v(g,h)$ is positive and equals
+  $(\cosh(t+r)\cosh(t-r))^{-2}$ for the two radial parameters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the linear pullback for $G$ and conjugate the linear pullback
+  for $H$ by the operator implementing $U$. The two automorphisms
+  commute by the matrix model. Every single-group vacuum coefficient
+  is positive, so Lemma~\ref{lem:heisenberg_phase} proves strict
+  commutation when either group element is compact. On the two tori
+  the first weights are $t,-t$ on the two blocks. The second weights
+  are $r,r$ after changing polarization. Positivity removes the
+  remaining dilation scalars. Diagonal operators commute, so the two
+  $KAK$ decompositions prove commutation everywhere. For joint
+  continuity use uniform boundedness on compact neighborhoods in the
+  Schwartz space argument. The two Witt exchanges invert both tori.
+  This supplies the simultaneous radial path and the fixed-vector
+  conditions. Theorems~\ref{thm:quaternion_frames}
+  and~\ref{thm:quaternion_vacuum} give the frames and coefficient.
+\end{proof}
+
+\begin{theorem}[The counterexample with both plane groups fixed]
+  \label{thm:quaternion_exception}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.no_uniform, BMSZ.Analysis.Principal.Model.QMat.no_separated, BMSZ.Analysis.Principal.Model.QMat.integrand, BMSZ.Analysis.Principal.Model.QMat.integrand_eq, BMSZ.Analysis.Principal.Model.QMat.no_fubini}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.first_sharp, BMSZ.Analysis.Principal.Model.QMat.opposite_sharp, BMSZ.Analysis.Principal.Model.QMat.opposite_failure}
+  \leanok
+  \uses{thm:quaternion_oscillator,thm:principal_failure,thm:principal_reverse,thm:heisenberg_compact}
+  With the given matrix groups, Haar measures and action, the product
+  estimate of Lemma~6.8 fails. Put $P(g,h)=v(g,h)v(g,1)$.
+  Both inner integrals exist for every fixed outer variable. Neither
+  outer integral exists absolutely and $P$ is not integrable on the
+  product. In the reduced pairing the greatest first-lift exponent
+  is $-1$ in Definition~6.5. The reverse restricted exponent is $1$
+  intrinsically and $-3$ in the padded coordinates with any ambient
+  spherical function satisfying the usual two-sided estimates.
+  No exponents for the final convergence test can satisfy the
+  strict inequality.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The Cartan rays have unbounded radial coordinates, so the
+  separation criterion applies. Substitute the constructed action,
+  its compact frames and its spherical vacuum into the preceding
+  endpoint results. All data for the first exponent and the integrals
+  are now specified. The assertion for the padded axis follows from
+  the exponent shift by four.
+\end{proof}
+
+\subsection{A compact flag estimate on the rank-two walls}
+
+\begin{lemma}[Two Gram volumes at a single wall]
+  \label{lem:wall_gram}
+  \lean{BMSZ.Analysis.WallHC.Flag, BMSZ.Analysis.WallHC.Flag.lengthSq, BMSZ.Analysis.WallHC.Flag.volumeSq, BMSZ.Analysis.WallHC.Flag.gram, BMSZ.Analysis.WallHC.Flag.length_lower, BMSZ.Analysis.WallHC.Flag.volume_lower}
+  \lean{BMSZ.Analysis.WallHC.shift, BMSZ.Analysis.WallHC.shift_pos, BMSZ.Analysis.WallHC.shift_le, BMSZ.Analysis.WallHC.growthFactor, BMSZ.Analysis.WallHC.majorant, BMSZ.Analysis.WallHC.growthFactor_pos, BMSZ.Analysis.WallHC.majorant_pos}
+  \lean{BMSZ.Analysis.WallHC.Flag.shifted_length, BMSZ.Analysis.WallHC.Flag.shifted_volume, BMSZ.Analysis.WallHC.Flag.Diagonal, BMSZ.Analysis.WallHC.Flag.Diagonal.upper}
+  \leanok
+  \uses{lem:root_multiplicities,thm:spherical_iwasawa}
+  Take an ordered isotropic two-frame over $\mathbb H$. At $(t,0)$
+  the inverse Cartan element expands one row by $e^t$ and contracts
+  one row by $e^{-t}$. Write $p_i,m_i$ for the squared moduli of
+  the entries of these rows, $i=0,1$, and $c$ for the real mixed
+  term of the two off-diagonal Gram entries.
+  Assume $m_0\ge0$, $p_0+m_0\le1$, and
+  \[
+    p_0+p_1=s/2,\quad m_0+m_1=1-s/2,\quad
+    p_0=sb/2,\quad p_0m_0+p_1m_1+2c=r^2/4,
+    \qquad (s,b,r)\in[0,2]\times[0,1]^2 .
+  \]
+  Put $u=e^{2t}-1$, $v=e^{-2t}-1$. Suppose the first length $x$
+  and the area $xy$ are positive and given by the Gram formulas
+  \[
+    E=x^2=1+up_0+vm_0,\qquad
+    V^2=(xy)^2=E(1+up_1+vm_1)-u^2p_0p_1-v^2m_0m_1-2uvc .
+  \]
+  Then $V^2=(e^{-t}+s\sinh t)^2+(r\sinh t)^2$.
+  For $t\ge0$, $d\in\mathbb N$ and $w>0$ satisfying
+  $x^{2(4+d)}y^{2d}w^2=1$, put $h=e^{-4t}$. Then
+  \[
+    w\le M_d(t,s,b,r):=
+      \frac{36\cdot4^d e^{-(4+d)t}}{(s+h)^2(b+h)^2(r+h)^d}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Collect the terms of $V^2$ as
+  $(1+us/2)(1+v(1-s/2))-uvr^2/4$ and substitute
+  $u=2e^t\sinh t$, $v=-2e^{-t}\sinh t$.
+  The three nonnegative contributions to $E$ give
+  $E\ge e^{-2t}$ and $E\ge e^{2t}sb/2$.
+  Thus $e^{2t}(s+h)(b+h)\le 6E$ since $s+b+h\le4$.
+  Also $V\ge e^{-t}$ and $V\ge r\sinh t$, hence
+  $e^t(r+h)\le 4V$. Use $E^2V^d w=1$.
+\end{proof}
+
+\begin{lemma}[The three logarithms]
+  \label{lem:wall_integral}
+  \lean{BMSZ.Analysis.WallHC.Variables, BMSZ.Analysis.WallHC.box, BMSZ.Analysis.WallHC.box_compact, BMSZ.Analysis.WallHC.density, BMSZ.Analysis.WallHC.test, BMSZ.Analysis.WallHC.test_cont}
+  \lean{BMSZ.Analysis.WallHC.kernel, BMSZ.Analysis.WallHC.density_test, BMSZ.Analysis.WallHC.kernel_cont, BMSZ.Analysis.WallHC.kernel_integral, BMSZ.Analysis.WallHC.integral_test}
+  \lean{BMSZ.Analysis.WallHC.Flag.coords, BMSZ.Analysis.WallHC.Law, BMSZ.Analysis.WallHC.Law.constant, BMSZ.Analysis.WallHC.Law.constant_pos, BMSZ.Analysis.WallHC.Law.integrable, BMSZ.Analysis.WallHC.Law.upper}
+  \leanok
+  \uses{lem:wall_gram}
+  Let $d\ge1$. Suppose the measurable coordinates of the compact
+  frame have law on $[0,2]\times[0,1]^2$ given on continuous tests by
+  \[
+     N\,D_d(s,b,r)\,ds\,db\,dr,\qquad
+     D_d=(2s-s^2-r^2)_+\,b(1-b)r^{d-1},\qquad N>0 .
+  \]
+  Then the mean of the weight in Lemma~\ref{lem:wall_gram} is at
+  most $C_d(1+t)^3e^{-(4+d)t}$ for $t\ge0$, with
+  $C_d=2N\cdot36\cdot4^d\cdot4^3$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The majorant is continuous on the compact box for each $t$.
+  In $D_d M_d$, bound the three numerator factors by
+  $2(s+h)$, $b+h$, $(r+h)^{d-1}$ respectively. Fubini leaves three
+  integrals of the form
+  $\int_0^a (q+h)^{-1}\,dq=\log(a+h)+4t\le4(1+t)$
+  for $0\le a\le2$.
+\end{proof}
+
+\begin{theorem}[Wall bounds for the Iwasawa spherical functions]
+  \label{thm:wall_hc}
+  \lean{BMSZ.Analysis.WallHC.rootProduct, BMSZ.Analysis.WallHC.rootProduct_eq, BMSZ.Analysis.WallHC.Wall, BMSZ.Analysis.WallHC.Wall.upper, BMSZ.Analysis.WallHC.Wall.sp, BMSZ.Analysis.WallHC.Wall.ostar}
+  \leanok
+  \uses{lem:wall_integral,thm:spherical_iwasawa,lem:root_multiplicities}
+  Use the compact mean of Theorem~\ref{thm:spherical_iwasawa}.
+  Assume the flag law of Lemma~\ref{lem:wall_integral}, the two
+  Gram formulas of Lemma~\ref{lem:wall_gram} for the diagonal
+  of $\beta(ka_{(t,0)})^{-1}$ and its root-space modulus
+  \[
+    \delta_B\bigl(\beta(ka_{(t,0)})^{-1}\bigr)
+        =(x/y)^4(xy)^4(x^2)^d(y^2)^d .
+  \]
+  Then for every $t\ge0$,
+  \[
+    \Xi_{\mathrm{Sp}(2,2)}(a_{(t,0)})\le C_3(1+t)^3e^{-7t},
+    \qquad
+    \Xi_{\mathrm{O}^*(8)}(a_{(t,0)})\le C_1(1+t)^3e^{-5t}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The product is $x^{2(4+d)}y^{2d}$ with $d=3,1$ respectively.
+  The square of $j(ka_{(t,0)})$ is its reciprocal by multiplicativity
+  of the modular character. Apply Lemma~\ref{lem:wall_integral}.
+\end{proof}
+
+\begin{remark}
+  The compact flag description and the identification of the
+  inverse Iwasawa volumes and modulus are external geometric inputs.
+  Here is the intended compact model. For $\mathrm{Sp}(2,2)$
+  use the graph of a Haar element of $\mathrm{Sp}(2)$ and its first
+  quaternionic entry $z$. For $\mathrm{O}^*(8)$ use a unitary
+  skew-symmetric matrix in $\mathrm U(4)/\mathrm{Sp}(2)$ and the
+  entry $z$ in position $(1,2)$ with the corresponding sign convention.
+  The relevant row is uniform on $S^7\subset\mathbb H^2$ or
+  $S^5\subset\mathbb C^3$ after omitting the forced zero.
+  Projection to $z$ gives density proportional to $1-|z|^2$ on
+  the unit ball. Put $s=1+\operatorname{Re}z$ and
+  $r=|\operatorname{Im}z|$. Polar integration of the imaginary
+  coordinates gives $r^{d-1}$. The independent choice of an ordered
+  quaternionic frame in the plane gives the squared first directional
+  coordinate $b$ with density proportional to $b(1-b)$.
+  At $s=0$ a measurable convention for $b$ suffices.
+\end{remark}
+
+\begin{theorem}[The sharp first-lift exponent from one wall]
+  \label{thm:wall_sharp}
+  \lean{BMSZ.Analysis.WallHC.Upper, BMSZ.Analysis.WallHC.Lower, BMSZ.Analysis.WallHC.reference, BMSZ.Analysis.WallHC.referenceHC, BMSZ.Analysis.WallHC.Upper.wall_growth, BMSZ.Analysis.WallHC.Wall.upper_profile, BMSZ.Analysis.WallHC.Upper.no_overconvergence}
+  \lean{BMSZ.Analysis.WallHC.in_chamber, BMSZ.Analysis.WallHC.Wall.profile, BMSZ.Analysis.WallHC.lower_profile, BMSZ.Analysis.WallHC.transfer, BMSZ.Analysis.WallHC.sharp}
+  \leanok
+  \uses{thm:wall_hc,thm:spherical_lower,lem:principal_wall,thm:principal_sharp}
+  In Theorem~\ref{thm:principal_sharp} one may replace the middle
+  group's two global Harish-Chandra bounds by the upper bound of
+  Theorem~\ref{thm:wall_hc} for $t\ge1$ and the lower bound
+  $\Xi\ge e^{-\rho}$ of Theorem~\ref{thm:spherical_lower}.
+  The wall bound alone excludes every exponent $\eta>-2$ for the
+  given pairing with the indicated spherical test vectors.
+  The source estimates and the oscillator hypotheses are unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The explicit comparison functions
+  $R_k(x)=(1+\sum_i|x_i|)^k e^{-\rho(x)}$ satisfy both global bounds.
+  For attainment, apply Theorem~\ref{thm:principal_sharp} with $R_0$
+  and increase the majorant from $R_0$ to $\Xi$ on the same quotient.
+  For exclusion, on the ray $(t,0)$ every proposed bound is at most
+  the corresponding bound with a constant times $R_3$. This
+  contradicts the lower estimate of Lemma~\ref{lem:principal_wall}
+  on the translated pure tensors. The ray belongs to the closed
+  chamber, so the compact formula and the extended spherical profile
+  agree there. No upper estimate away from this ray is needed.
+\end{proof}

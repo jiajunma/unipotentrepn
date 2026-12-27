@@ -1,0 +1,143 @@
+\chapter{Weak associated cycles and induction}
+\label{chap:weak_induction}
+
+The formula at the top of p.~69 of Construction has two ingredients.
+One concerns the integral cycles of orbits. The other identifies
+these cycles for a representation. We distinguish the two steps
+so that the calculation of the centralizer indices can be checked
+without a hypothesis on wavefront cycles.
+
+\section{Taking ranks}
+
+\begin{definition}[A presentation by equivariant bundles]
+  \label{def:wi_generators}
+  \lean{BMSZ.Cayley.KS.Fibres, BMSZ.Cayley.KS.Fibres.relations, BMSZ.Cayley.KS.Fibres.K, BMSZ.Cayley.KS.Fibres.bundle, BMSZ.Cayley.KS.Fibres.onGenerators}
+  \leanok
+  \uses{thm:gc_labels}
+  Fix a complex shape and let $\mathcal S$ denote its set of
+  graded orbits for the given real form. For each bundle generator
+  $i$ specify its orbit $O_i\in\mathcal S$ and its fibre $V_i$
+  at the chosen point. Use the free abelian group on the generators
+  modulo relations $[j]=[i]+[k]$ coming from the chosen short exact
+  sequences on a common orbit. For each such relation the data
+  include a short exact sequence of the three vector spaces.
+  The presentation is a parameter of the formal statement.
+\end{definition}
+
+\begin{proposition}[Weak classes on page 68 and the map (9.27)]
+  \label{prop:wi_weak}
+  \lean{BMSZ.Cayley.KS.Fibres.rank_add, BMSZ.Cayley.KS.Fibres.on_single, BMSZ.Cayley.KS.Fibres.relations_le, BMSZ.Cayley.KS.Fibres.weak, BMSZ.Cayley.KS.Fibres.weak_mk, BMSZ.Cayley.KS.Fibres.weak_bundle, BMSZ.Cayley.KS.Fibres.bundle_add, BMSZ.Cayley.KS.weak_single, BMSZ.Cayley.KS.Lines, BMSZ.Cayley.KS.Lines.marked, BMSZ.Cayley.KS.Lines.realized, BMSZ.Cayley.KS.Lines.forget, BMSZ.Cayley.KS.Lines.forget_apply}
+  \leanok
+  \uses{def:wi_generators}
+  The assignment $[i]\mapsto\dim(V_i)[O_i]$ descends to a
+  homomorphism to $\mathbb Z[\mathcal S]$. For any family of
+  line bundles whose marks have underlying diagrams $O_i$, the
+  weak class in diagram coordinates is obtained by erasing the
+  marks in the integral sum.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For a short exact sequence use rank and nullity on the
+  surjection and the injection to identify the kernel dimension.
+  Every defining relation maps to zero. On each line the rank
+  is one. The two maps therefore agree on generators and hence
+  on virtual sums, including coincident and cancelling terms.
+\end{proof}
+
+\section{Integral cycles}
+
+\begin{lemma}[Transport of multiplicities]
+  \label{lem:wi_transport}
+  \lean{BMSZ.Cayley.KS.GradedCycle, BMSZ.Cayley.KS.cycles, BMSZ.Cayley.KS.cycles_at, BMSZ.Cayley.KS.cycles_iff, BMSZ.Cayley.KS.cycles_single, BMSZ.Cayley.KS.diagrams, BMSZ.Cayley.KS.diagrams_at, BMSZ.Cayley.KS.diagrams_injective, BMSZ.Cayley.KS.diagrams_cycles, BMSZ.Cayley.KS.encode_symm, BMSZ.Cayley.KS.diagrams_over}
+  \leanok
+  \uses{thm:ks_bijection,thm:gc_labels}
+  Write $C$ for transport of an integral cycle of real orbits
+  to graded orbits by the inverse of (9.5). Then $Cm=b$ exactly
+  when the multiplicities of $m$ and $b$ agree on each matched
+  pair. In diagram coordinates the two cycles are equal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An equivalence of bases gives an integral linear equivalence
+  of finitely supported functions. By Theorem~\ref{thm:ks_bijection}
+  both coordinate maps send a matched pair to the same row
+  function.
+\end{proof}
+
+\begin{theorem}[The orbit calculation in (9.38)]
+  \label{thm:wi_induce}
+  \lean{BMSZ.Cayley.KS.induce, BMSZ.Cayley.KS.induce_cycles, BMSZ.Cayley.KS.induce_injective, BMSZ.Cayley.KS.diagrams_induce, BMSZ.Cayley.KS.geometric_induce, BMSZ.Cayley.KS.sum_938}
+  \leanok
+  \uses{lem:wi_transport,cor:open_map,thm:induction_cycle}
+  Let $P$ be a real isotropic subspace of complex dimension
+  $\kappa>0$ in the sense of Chapter~\ref{chap:flags}.
+  Suppose $\kappa\ge c_2(\mathcal O_1)$ as in (9.34).
+  If $I$ is real orbit induction by Definitions A.1 and A.2,
+  then $C_2 I C_1^{-1}$ is injective. On signed diagrams it
+  acts by the corrected (9.36)--(9.37). More explicitly, if
+  $a_R$ is the sum of the open real orbits with their centralizer
+  indices for each $R$ in the support of $m$, then
+  \[
+      (C_2 I C_1^{-1})(C_1m)
+        = \sum_{R\in\mathrm{supp}\,m} m_R C_2a_R .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Corollary~\ref{cor:open_map} identifies the real map, including
+  the weights at each open orbit. Apply Lemma~\ref{lem:wi_transport}
+  to the source and target and use linearity. Both changes of basis
+  are invertible and the real map is injective.
+\end{proof}
+
+\section{The representation inputs}
+
+\begin{definition}[The two comparisons in Proposition 9.5]
+  \label{def:wi_inputs}
+  \lean{BMSZ.Theory.CycleData, BMSZ.Theory.CycleData.weak, BMSZ.Theory.CycleData.SchmidVilonen, BMSZ.Theory.CycleData.compare, BMSZ.Theory.ParabolicModel, BMSZ.Theory.ParabolicModel.SchmidVilonen, BMSZ.Theory.ParabolicModel.Barbasch, BMSZ.LocalData.parabolics, BMSZ.LocalAssumptions.schmidVilonen, BMSZ.LocalAssumptions.wavefrontInduction, BMSZ.Theory.ParabolicModel.comparisons}
+  \leanok
+  \uses{prop:wi_weak,lem:wi_transport,def:open_cycle}
+  A local model specifies the two sets of Casselman--Wallach
+  classes, their orbit bounds, associated classes, wavefront
+  cycles, the Levi extensions and the restriction and normalized
+  induction of each extension. The two local assumptions are as
+  follows.
+  \begin{itemize}
+    \item Schmid--Vilonen identifies the rank multiplicity at
+      each graded orbit with the wavefront coefficient at its
+      partner in (9.5), on both groups.
+    \item The induced representation has the stated orbit bound
+      and its wavefront cycle is obtained by the real induction
+      rule of Theorem A.3, using relatively open intersections and
+      the indices in Definition A.2.
+  \end{itemize}
+  These fields of \texttt{LocalAssumptions} apply only to the
+  selected models. Their mathematical content is external.
+\end{definition}
+
+\begin{theorem}[Construction, Proposition 9.5]
+  \label{thm:wi_938}
+  \lean{BMSZ.Theory.ParabolicModel.weak_induction, BMSZ.Theory.ParabolicModel.eq_938, BMSZ.Theory.ParabolicModel.weak_eq_iff, BMSZ.Theory.ParabolicModel.prop_9_5, BMSZ.Theory.ParabolicModel.marked_source}
+  \leanok
+  \uses{def:wi_inputs,thm:wi_induce,prop:wi_weak}
+  Under Definition~\ref{def:wi_inputs} and the hypotheses of
+  Theorem~\ref{thm:wi_induce}, let $\pi$ be a Levi extension
+  with $\mathcal O_1$-bounded restriction. Its normalized
+  induction is $\mathcal O_2$-bounded and
+  \[
+     \mathrm{AC}_{\mathcal O_2}(\mathrm{Ind}\,\pi)^{\mathrm{weak}}
+      =\mathrm{Ind}_{s_1}^{s_2}
+       \bigl(\mathrm{AC}_{\mathcal O_1}(\pi)^{\mathrm{weak}}\bigr).
+  \]
+  Two such induced weak cycles agree exactly when the source
+  weak cycles agree. For a sum of marked line bundles on the
+  source the input on the right is (9.27).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the first comparison in the source, the second one for
+  the unique real map of Corollary~\ref{cor:open_map}, then the
+  first comparison in the target. Theorem~\ref{thm:wi_induce}
+  computes the resulting map and shows that it reflects equality.
+  Use Proposition~\ref{prop:wi_weak} for the line bundles.
+\end{proof}

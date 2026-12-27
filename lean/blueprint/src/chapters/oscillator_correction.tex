@@ -1,0 +1,706 @@
+\chapter{The oscillator action and sharpness of the correction}
+\label{chap:oscillator_correction}
+
+\section{Obtaining the matrix coefficients from the Heisenberg action}
+
+The estimates above were first proved for a coefficient in a specified
+Schr\"odinger normal form. Here the input consists of a representation
+on Schwartz vectors, its covariance, and data on the finite-dimensional
+symplectic space. In particular the action of a dilation on the
+Schwartz space and the action on the vacuum line can be recovered.
+\begin{lemma}[Pointwise modulus and uniqueness]
+  \label{lem:heisenberg_commutant}
+  \lean{BMSZ.Analysis.Heisenberg.frequency, BMSZ.Analysis.Heisenberg.intensity_char, BMSZ.Analysis.Heisenberg.modulus}
+  \lean{BMSZ.Analysis.Heisenberg.commutant, BMSZ.Analysis.Heisenberg.diagonal_unique}
+  \leanok
+  \uses{thm:heisenberg_model}
+  If two Schwartz vectors have identical diagonal coefficients on
+  the Heisenberg group, their pointwise moduli coincide. Every
+  complex-linear isometry of the Schwartz model for the $L^2$ pairing
+  which is continuous in the Schwartz topology and commutes with the
+  Heisenberg action is a scalar of modulus one. In particular, any
+  isometric implementer of the diagonal change of phase coordinates
+  with logarithms $w_j$ acts by
+  \[
+   u(x)\longmapsto \zeta e^{-\sum_j w_j/2}u(e^{-w}x),
+   \qquad |\zeta|=1.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The modulation coefficients are the characteristic functions of
+  the finite measures $|u(x)|^2\,dx$. Momentum parameters realize every
+  real linear functional, including the factor $\sqrt2$ in the
+  chosen Heisenberg action. Uniqueness of the measures gives equality of
+  the densities almost everywhere and then everywhere by continuity.
+  An isometry in the commutant therefore preserves the kernel of
+  evaluation at zero. Evaluating on the Gaussian gives a single
+  phase, which works at all other points by translation. Compose a
+  diagonal implementer with the inverse explicit dilation to apply
+  this result.
+\end{proof}
+
+\begin{lemma}[Unitary changes of phase coordinates]
+  \label{lem:heisenberg_rotation}
+  \lean{BMSZ.Analysis.Heisenberg.rayPoint_deriv, BMSZ.Analysis.Heisenberg.generator_vacuum}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.derived, BMSZ.Analysis.Heisenberg.Implementer.vacuum}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.Frame.operator, BMSZ.Analysis.Heisenberg.Implementer.Frame.normal}
+  \leanok
+  \uses{thm:heisenberg_vacuum,lem:heisenberg_commutant}
+  Write $J(q,p)=(-p,q)$ on the real phase space. An isometric
+  implementer of a linear change of coordinates commuting with $J$
+  preserves the normalized vacuum up to a scalar of modulus one.
+  If the symplectic action of $g$ between two such frames is diagonal,
+  the matrix coefficient of $g$ has the normal form used in
+  Lemma~6.8.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the Heisenberg action along $(tq,tp,0)$ in the
+  $L^2$ pairing. The two generators attached to $(q,p)$ and $J(q,p)$
+  combine to annihilate the Gaussian. Covariance transports these
+  equations to the new vector. The first-order equations along
+  each ray determine a multiple of the Gaussian, and its norm is one.
+  Compose the three operators in the frame identity and use uniqueness
+  of the dilation.
+\end{proof}
+
+\begin{lemma}[The bilinear model and the balanced vacuum]
+  \label{lem:heisenberg_chart}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.Frame.model, BMSZ.Analysis.Heisenberg.Implementer.Frame.vacuum}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.coeff_continuous, BMSZ.Analysis.Heisenberg.Oscillator.move}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.CartanFrames.chart, BMSZ.Analysis.Heisenberg.Oscillator.CartanFrames.value}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.Balanced.spherical, BMSZ.Analysis.Heisenberg.Oscillator.CartanFrames.positive}
+  \leanok
+  \uses{lem:heisenberg_rotation,thm:oscillator_weights,lem:principal_phase}
+  Consider a strongly continuous oscillator action on Schwartz space
+  with a compact family of frame changes acting jointly continuously.
+  The frame decompositions produce the coefficient chart, the
+  action on both entries of the pairing, and the vacuum coefficient
+  up to phase. If the compact subgroup fixes the vacuum and the
+  Cartan path is conjugate to its inverse at its endpoint by a compact
+  element, the coefficient equals the positive product of the
+  rank-one overlaps.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate the second argument to produce a complex bilinear coefficient.
+  Apply unitarity to transport the group action between the two arguments.
+  The compact phase changes drop out of the modulus. Under the additional
+  hypotheses the coefficient is bi-invariant and real. Its continuous
+  restriction along the Cartan path cannot vanish, and starts at one.
+\end{proof}
+
+\begin{theorem}[The exact uniform bound replacing Lemma 6.8]
+  \label{thm:heisenberg_estimate}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.vacuum_lower, BMSZ.Analysis.Heisenberg.Oscillator.lemma_6_8}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.bound_iff}
+  \leanok
+  \uses{lem:heisenberg_chart,thm:oscillator_complex,lem:vacuum_cartan}
+  Put $N=2cn+z$, $N'=2cm+z'$, $a=c/2$, $b=c^2$ and write
+  \[
+   B(g)=\exp(-aN'T-aNR+bM(t,r)),\qquad
+   M(t,r)=\sum_{i,j}\min(|t_i|,|r_j|).
+  \]
+  There are continuous complex seminorms $p,q$ such that
+  \[
+   |\langle\omega(g)u,v\rangle|\le B(g)\,p(u)q(v),
+   \qquad
+   B(g)\le|\langle\omega(g)v_0,v_0\rangle|
+  \]
+  for the same normalized vacuum $v_0$ at every $g$. A function
+  $B_1$ can replace $B$ in the upper estimate for some pair
+  of continuous seminorms exactly when $B\le C B_1$ for a
+  nonnegative constant $C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the chart estimate for the upper bound. Each vacuum overlap
+  $(\cosh w_j)^{-1/2}$ is at least $e^{-w_j/2}$ by nonnegativity
+  of the symplectic parameters. The tensor weight identity gives
+  the lower bound. Evaluate any proposed upper estimate on the
+  fixed vector, or absorb the comparison constant in one seminorm.
+\end{proof}
+
+\begin{theorem}[When the printed product is valid]
+  \label{thm:heisenberg_compact}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.log_gap, BMSZ.Analysis.Heisenberg.Oscillator.printed_iff}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.mixed_iff, BMSZ.Analysis.Heisenberg.Oscillator.uniform_iff}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.compact_iff, BMSZ.Analysis.Heisenberg.Oscillator.product_fails}
+  \leanok
+  \uses{thm:heisenberg_estimate,lem:psi_comparison}
+  For $c>0$ the product $\Psi_s^{N'}\Psi_{s'}^N$ is a uniform bound
+  in the above sense exactly when $M(t,r)$ is bounded on the
+  parameter set. On the full product of two groups with continuous
+  Cartan masses and compact mass sublevel sets this is equivalent
+  to compactness of at least one group. For the two quaternionic
+  planes with every nonnegative coordinate attained, even arbitrary
+  seminorms fail.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The logarithm of the quotient of $B$ by the printed product
+  differs from $bM$ by a bounded term. If neither family of
+  coordinates is uniformly bounded, choose a coordinate on each
+  side larger in modulus than a prescribed bound. Independence of
+  the arguments allows these two entries in the same sum. A uniform
+  coordinate bound on one side conversely bounds every minimum.
+  A bounded mass puts the entire group in a compact sublevel set,
+  and compactness bounds the continuous mass. For the two planes
+  the same vacuum along equal parameters suffices.
+\end{proof}
+
+
+\section{The two tests as oscillator averages}
+\begin{proposition}[Both iterated integrals and all three exponents]
+  \label{prop:heisenberg_failure}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.no_absolute, BMSZ.Analysis.QuaternionicBoundary.both_fail}
+  \lean{BMSZ.Analysis.Vacuum.coefficient_pad, BMSZ.Analysis.Vacuum.factors}
+  \lean{BMSZ.Analysis.QuaternionicBoundary.direct_exponent, BMSZ.Analysis.QuaternionicBoundary.reverse_exponent}
+  \lean{BMSZ.Analysis.Principal.Model.Frame.exact_exponent}
+  \leanok
+  \uses{lem:heisenberg_chart,thm:principal_endpoint,thm:principal_model,thm:vacuum_boundary}
+  Under the Cartan and Haar hypotheses of the previous chapter,
+  the two plane vacuum coefficients violate absolute integrability
+  independently of their phases. For a balanced action the two
+  inner integrals exist for every fixed outer variable and neither
+  outer integral is integrable. With the stated bounds for the
+  spherical functions the greatest growth exponents of the radical
+  quotients are $-1$ and $-3$ in the two directions. For the compact
+  realization of the principal series, with both spaces containing
+  the constant section, the greatest exponent is $-2$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the positive vacuum identity to identify the actual integrands.
+  In the reversed order, padding the parameter with zero gives the
+  product of the rank-one two-variable and one-variable coefficients.
+  For the wall in the principal series use the compact section estimate.
+  Insert these identities into the upper and lower integral bounds of
+  the previous chapter. Each conclusion about the greatest exponent
+  includes attainment.
+\end{proof}
+
+\subsection{The compact character and the positive Cartan path}
+
+\begin{lemma}[The derived vacuum action in Sections 4.3 and 6.2]
+  \label{lem:balanced_weyl}
+  \lean{BMSZ.Analysis.Heisenberg.created, BMSZ.Analysis.Heisenberg.created_deriv, BMSZ.Analysis.Heisenberg.kill_created, BMSZ.Analysis.Heisenberg.weyl, BMSZ.Analysis.Heisenberg.weyl_vacuum, BMSZ.Analysis.Heisenberg.weyl_trace, BMSZ.Analysis.Heisenberg.Oscillator.compactMatrix, BMSZ.Analysis.Heisenberg.Oscillator.compact_trace, BMSZ.Analysis.Heisenberg.Oscillator.compact_vacuum}
+  \leanok
+  \uses{thm:heisenberg_vacuum,thm:vacuum}
+  Write $a_i=\sqrt2(\partial_i+x_i)$ and
+  $c_j=\sqrt2(\partial_j-x_j)$ in the Schrödinger chart.
+  For a matrix $M$ on the annihilation polarization let
+  \[
+    W(M)=\tfrac18\sum_{i,j}M_{ij}(a_i c_j+c_j a_i).
+  \]
+  On the normalized Gaussian $v$ this operator acts by
+  $-\mathrm{tr}(M)/2$. For the action $f\mapsto Yf-fX$ the scalar is
+  $-(p'-q')t(X)/2+(p-q)t'(Y)/2$ with the notation of
+  Theorem~\ref{thm:vacuum}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the identity $c_jv=-2\sqrt2\,x_jv$ along each
+  coordinate. The derivative of $v$ cancels the multiplication
+  term in $a_i$, leaving $a_i c_jv=-4\delta_{ij}v$.
+  The terms $c_j a_iv$ vanish. Sum and apply the two trace formulas
+  on the polarization $\ker(L_W+i)$.
+\end{proof}
+
+\begin{lemma}[Integration on the compact subgroup]
+  \label{lem:balanced_fixed}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.Generator, BMSZ.Analysis.Heisenberg.Oscillator.Generator.of_strong, BMSZ.Analysis.Heisenberg.Oscillator.Generator.translate, BMSZ.Analysis.Heisenberg.Oscillator.Generator.fixed, BMSZ.Analysis.Heisenberg.Oscillator.stabilizer, BMSZ.Analysis.Heisenberg.Oscillator.generated, BMSZ.Analysis.Heisenberg.Oscillator.generated_dense, BMSZ.Analysis.Heisenberg.Oscillator.CompactGenerators, BMSZ.Analysis.Heisenberg.Oscillator.CompactGenerators.fixed}
+  \leanok
+  \uses{lem:balanced_weyl,lem:heisenberg_chart}
+  Assume the compact subgroup lies in the closure of the subgroup
+  generated by elements $p(1)$ of one-parameter groups. For each
+  such $p$, the representation-theoretic input is the Weyl formula
+  at the identity on Schwartz vectors
+  \[
+    \left.\frac{d}{ds}\right|_{s=0}
+      \langle\omega(p(s))u,w\rangle=\langle W(M)u,w\rangle ,
+  \]
+  with $M$ the matrix of the corresponding compact infinitesimal
+  action on $\mathcal X$ in the chosen frame. A strong $L^2$
+  derivative implies this hypothesis. If $p=q$ and $p'=q'$ in
+  the two signatures, the compact subgroup fixes $v$ pointwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At time $t$ move $\omega(p(t))$ to the test vector by unitarity
+  and apply the hypothesis to $s-t$. The derivative becomes
+  $\langle\omega(p(t))W(M)u,w\rangle$. For $u=v$ this is zero
+  by the previous lemma. Each coefficient is constant, so the
+  vectors agree by separation. Strong continuity makes their
+  stabilizer a closed subgroup.
+\end{proof}
+
+\begin{lemma}[The positive Gram operator in the real group]
+  \label{lem:balanced_polar}
+  \lean{BMSZ.ClassicalSpace.inverter, BMSZ.ClassicalSpace.inverter_compact, BMSZ.ClassicalSpace.inverter_conj, BMSZ.ClassicalSpace.polarGram, BMSZ.ClassicalSpace.polarGram_h, BMSZ.ClassicalSpace.polarGram_symmetric, BMSZ.ClassicalSpace.polarInner, BMSZ.ClassicalSpace.polar_spectrum}
+  \leanok
+  \uses{thm:cartan,lem:formSign}
+  In the real group of $(B,J)$ put $A=L^{-1}g^{-1}Lg$.
+  Then $h(Ax,y)=h(gx,gy)$, $A$ has a basis of eigenvectors of
+  strictly positive real eigenvalues, and $LAL^{-1}=A^{-1}$.
+  The element $L$ belongs to the compact group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $L^2=d$, the isometry of $B$ and commutation with $J$.
+  For any real $h$-symmetric isometry $a$ of $B$ we have
+  $B(aLa x,Jy)=B(Lax,J a^{-1}y)=B(Lx,Jy)$.
+  Nondegeneracy gives $aLa=L$. The finite-dimensional spectral theorem
+  applied with inner product $h(y,x)$ gives a real diagonalization of
+  $A$. On each eigenvector $x$ the eigenvalue is positive because
+  $h(gx,gx)$ and $h(x,x)$ are positive.
+\end{proof}
+
+\begin{theorem}[Polar decomposition inside the real classical group]
+  \label{thm:balanced_geometry}
+  \lean{BMSZ.ClassicalSpace.PositiveDiagonal, BMSZ.ClassicalSpace.PositiveDiagonal.scale, BMSZ.ClassicalSpace.PositiveDiagonal.scale_basis, BMSZ.ClassicalSpace.PositiveDiagonal.scale_zero, BMSZ.ClassicalSpace.PositiveDiagonal.scale_add, BMSZ.ClassicalSpace.PositiveDiagonal.scale_eigen, BMSZ.ClassicalSpace.PositiveDiagonal.scale_real, BMSZ.ClassicalSpace.PositiveDiagonal.scale_isometry, BMSZ.ClassicalSpace.PositiveDiagonal.power, BMSZ.ClassicalSpace.PositiveDiagonal.power_zero, BMSZ.ClassicalSpace.PositiveDiagonal.power_square, BMSZ.ClassicalSpace.PositiveDiagonal.power_continuous, BMSZ.ClassicalSpace.PositiveDiagonal.power_conj, BMSZ.ClassicalSpace.PositiveDiagonal.diagonal, BMSZ.ClassicalSpace.compact_of_square, BMSZ.ClassicalSpace.polar_decomposition, BMSZ.ClassicalSpace.MatrixModel, BMSZ.ClassicalSpace.MatrixModel.compact, BMSZ.ClassicalSpace.MatrixModel.mem_compact, BMSZ.ClassicalSpace.MatrixModel.L, BMSZ.ClassicalSpace.MatrixModel.rep_L, BMSZ.ClassicalSpace.MatrixModel.radial}
+  \leanok
+  \uses{lem:balanced_polar}
+  Every $g$ has a decomposition $k b(1)$ with $k$ compact,
+  $b(0)=1$, $Lb(t)L^{-1}=b(t)^{-1}$, and $b(t)$ diagonalizable
+  with positive real eigenvalues. The path has continuous matrix
+  entries. For an abstract model we require a group identification
+  with the full real isometry group and that continuity of matrix
+  entries implies continuity of curves.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Set $b(t)=A^{t/2}$ using the spectral basis. A power acts by the
+  same scalar on an entire eigenspace, hence commutes with the
+  conjugate-linear $J$ since the eigenvalues are real. Two eigenvectors
+  pair nontrivially under $B$ only if the product of their eigenvalues
+  is one. Their powered eigenvalues retain this product. Thus each
+  power is a real isometry. The element $L$ exchanges the eigenspaces
+  of reciprocal eigenvalues, which proves inversion for all powers.
+  Now $Lg=gL b(1)^2$ implies $g b(1)^{-1}$ commutes with $L$.
+  Continuity follows by expanding each matrix entry in the spectral
+  basis as a finite sum of continuous functions.
+\end{proof}
+
+\begin{theorem}[Balanced quaternionic pairs in either order]
+  \label{thm:balanced_vacuum}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.quaternionic_dual, BMSZ.Analysis.Heisenberg.Oscillator.quaternionic_balanced, BMSZ.Analysis.Heisenberg.Oscillator.CompactGenerators.balanced, BMSZ.Analysis.Heisenberg.Oscillator.quaternionic_CD, BMSZ.Analysis.Heisenberg.Oscillator.quaternionic_DC, BMSZ.Analysis.Heisenberg.Oscillator.CompactGenerators.value}
+  \leanok
+  \uses{lem:models,lem:balanced_fixed,thm:balanced_geometry,thm:heisenberg_compact}
+  For $\mathrm{Sp}(a,a)$ and $\mathrm O^*(2n)$ in either order,
+  the matrix models and the compact generator hypotheses above supply
+  the balanced oscillator data. Given the Cartan frames, the vacuum
+  coefficient equals the positive Cartan product, including its phase.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The signatures are $(2a,2a)$ and $(n,n)$, so both infinitesimal
+  contributions vanish. Apply the compact result and pair the two
+  positive paths, taking the second compact factor equal to the
+  identity. The spherical vacuum formula now applies. This argument
+  uses the action on the indicated linear groups. A disconnected
+  extra cover or a separate scalar twist requires its own check of the
+  generator and differential hypotheses.
+\end{proof}
+
+\subsection{Generation of the quaternionic compact subgroups}
+
+\begin{lemma}[A compact quaternionic line rotation]
+  \label{lem:balanced_rotation}
+  \lean{BMSZ.ClassicalSpace.Rotor, BMSZ.ClassicalSpace.Rotor.h_add, BMSZ.ClassicalSpace.Rotor.h_add', BMSZ.ClassicalSpace.Rotor.h_smul, BMSZ.ClassicalSpace.Rotor.h_smul', BMSZ.ClassicalSpace.Rotor.h_J, BMSZ.ClassicalSpace.Rotor.h_L, BMSZ.ClassicalSpace.Rotor.h_ne, BMSZ.ClassicalSpace.Rotor.h_J_self, BMSZ.ClassicalSpace.Rotor.project, BMSZ.ClassicalSpace.Rotor.project_self, BMSZ.ClassicalSpace.Rotor.project_zero, BMSZ.ClassicalSpace.Rotor.project_adjoint, BMSZ.ClassicalSpace.Rotor.project_J, BMSZ.ClassicalSpace.Rotor.project_scale, BMSZ.ClassicalSpace.Rotor.project_L, BMSZ.ClassicalSpace.Rotor.partner_ne, BMSZ.ClassicalSpace.Rotor.partner_eigen, BMSZ.ClassicalSpace.Rotor.partner_project, BMSZ.ClassicalSpace.Rotor.turn, BMSZ.ClassicalSpace.Rotor.turn_apply, BMSZ.ClassicalSpace.Rotor.turn_self, BMSZ.ClassicalSpace.Rotor.turn_partner, BMSZ.ClassicalSpace.Rotor.turn_J, BMSZ.ClassicalSpace.Rotor.turn_L, BMSZ.ClassicalSpace.Rotor.turn_adjoint, BMSZ.ClassicalSpace.Rotor.turn_one, BMSZ.ClassicalSpace.Rotor.turn_mul, BMSZ.ClassicalSpace.Rotor.turn_h, BMSZ.ClassicalSpace.Rotor.turn_B, BMSZ.ClassicalSpace.Rotor.point, BMSZ.ClassicalSpace.Rotor.point_compact}
+  \leanok
+  \uses{thm:cartan,lem:formSign}
+  Assume $J^2=-1$. For a nonzero $L$-eigenvector $x$ let
+  $P_x u=h(u,x)x/h(x,x)$. Then
+  \[
+    U_x(z)=1+(z-1)P_x+(\bar z-1)P_{Jx}
+  \]
+  is multiplicative in $z$ and belongs to the compact group for
+  $|z|=1$. It acts by $z$ on $x$ and by $\bar z$ on $Jx$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The antiunitary $J$ makes $x,Jx$ orthogonal since $J^2=-1$.
+  The projections are self-adjoint, have zero product, commute with
+  $L$ and are exchanged by $J$. Thus $U_x(z)$ commutes with both
+  $J,L$, and $U_x(z)^*=U_x(\bar z)$. On the unit circle this gives
+  preservation of $h$, hence also of $B$ by surjectivity of $J,L$.
+\end{proof}
+
+\begin{lemma}[The infinitesimal rotation]
+  \label{lem:balanced_curve}
+  \lean{BMSZ.ClassicalSpace.Rotor.phaseAt, BMSZ.ClassicalSpace.Rotor.conj_phaseAt, BMSZ.ClassicalSpace.Rotor.phaseAt_unit, BMSZ.ClassicalSpace.Rotor.phaseAt_one, BMSZ.ClassicalSpace.Rotor.path, BMSZ.ClassicalSpace.Rotor.path_zero, BMSZ.ClassicalSpace.Rotor.path_add, BMSZ.ClassicalSpace.Rotor.velocity, BMSZ.ClassicalSpace.Rotor.velocity_real, BMSZ.ClassicalSpace.Rotor.velocity_L, BMSZ.ClassicalSpace.Rotor.velocity_skew, BMSZ.ClassicalSpace.Rotor.velocity_compact, BMSZ.ClassicalSpace.Rotor.phaseAt_derivative, BMSZ.ClassicalSpace.Rotor.path_derivative, BMSZ.ClassicalSpace.MatrixModel.Curve, BMSZ.ClassicalSpace.MatrixModel.curve_zero, BMSZ.ClassicalSpace.MatrixModel.curve_line}
+  \leanok
+  \uses{lem:balanced_rotation,thm:balanced_geometry}
+  The compact one-parameter group $t\mapsto U_x(e^{it\theta})$
+  has derivative $X=i\theta(P_x-P_{Jx})$ at zero. This derivative
+  belongs to the real compact Lie algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the two exponentials against arbitrary linear
+  functionals. The difference of projections commutes with $L$ and
+  anticommutes with $J$, so $X$ commutes with both. It is skew for
+  $h$, and the same calculation as for $U_x(z)$ gives skewness for
+  $B$. Every matrix entry of the curve is continuous.
+\end{proof}
+
+\begin{theorem}[Generation by these one-parameter groups]
+  \label{thm:balanced_generation}
+  \lean{BMSZ.ClassicalSpace.Rotor.fixedSpace, BMSZ.ClassicalSpace.Rotor.mem_fixed, BMSZ.ClassicalSpace.Rotor.move_perp, BMSZ.ClassicalSpace.Rotor.moved_eigenvector, BMSZ.ClassicalSpace.Rotor.moved_rotor, BMSZ.ClassicalSpace.Rotor.fixed_of_eigen, BMSZ.ClassicalSpace.Rotor.strictly_larger, BMSZ.ClassicalSpace.Rotor.generate, BMSZ.ClassicalSpace.MatrixModel.curve_generate, BMSZ.ClassicalSpace.MatrixModel.curve_prod}
+  \leanok
+  \uses{lem:balanced_curve}
+  For either quaternionic type the line rotations generate the entire
+  compact subgroup algebraically. The products of compact curves
+  generate the compact subgroup of the product.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $k\ne1$, the nonzero invariant subspace $\mathrm{im}(k-1)$
+  is orthogonal to the fixed vectors of $k$. Its restriction of $k$
+  has an eigenvector with eigenvalue $z\ne1$ of modulus one. Since
+  $k$ commutes with $L$, projection to a nonzero grade yields a
+  common eigenvector $x$. The partner $Jx$ has eigenvalue $\bar z$.
+  Both vectors are orthogonal to the fixed space. Multiplication by
+  $U_x(z)^{-1}$ preserves all old fixed vectors and adds $x$.
+  Induct on the codimension of the fixed space. Taking
+  $\theta=\arg z$ includes $z=-1$. In the product, apply this
+  separately in each factor with a constant curve in the other.
+\end{proof}
+
+\begin{theorem}[The balanced vacuum from the derived action]
+  \label{thm:balanced_differential}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.Differential, BMSZ.Analysis.Heisenberg.Oscillator.Differential.of_strong, BMSZ.Analysis.Heisenberg.Oscillator.Differential.generators, BMSZ.Analysis.Heisenberg.Oscillator.Differential.balanced, BMSZ.Analysis.Heisenberg.Oscillator.Differential.balanced_CD, BMSZ.Analysis.Heisenberg.Oscillator.Differential.balanced_DC}
+  \leanok
+  \uses{thm:balanced_generation,thm:balanced_vacuum}
+  For the linear quaternionic groups in either order, the matrix
+  models and the Weyl differential of Lemma~\ref{lem:balanced_fixed}
+  for compact one-parameter groups suffice to give the balanced
+  oscillator data whenever both signatures are balanced. The
+  differential may be supplied in the strong $L^2$ sense.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take as generators the values at one of the products of compact
+  curves. The generation theorem verifies the required inclusion
+  before taking closure. The derivative on Schwartz vectors supplies
+  the infinitesimal formula. Apply Theorem~\ref{thm:balanced_vacuum}.
+  This leaves the normalization of the derived oscillator action as
+  an explicit representation-theoretic input.
+\end{proof}
+
+\section{The smooth dual of the matrix integral quotient}
+
+\begin{lemma}[Comparison by a closed graph]
+  \label{lem:quotient_dual_graph}
+  \lean{BMSZ.Analysis.QuotientDual.closure_nhds, BMSZ.Analysis.QuotientDual.approximate, BMSZ.Analysis.QuotientDual.continuous_of_graph}
+  \lean{BMSZ.Analysis.QuotientDual.baire_of_complete, BMSZ.Analysis.QuotientDual.first_quotient, BMSZ.Analysis.QuotientDual.Paired.continuous_map}
+  \leanok
+  \uses{lem:form_quotient,lem:tensor_quotient_space}
+  Let $B$ on $V\times U$ and $C$ on $V\times W$ be continuous
+  nondegenerate complex bilinear pairings. If $U,W$ are Fr\'echet
+  spaces, every linear $j:U\to W$ with $C(x,ju)=B(x,u)$ is continuous.
+  This applies to a quotient of a completed projective tensor product of
+  Fr\'echet spaces by the closed right radical.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $u_i\to u$ and $ju_i\to w$, continuity gives
+  $C(x,w)=B(x,u)=C(x,ju)$ for all $x$. Thus $w=ju$.
+  For completeness, let $T$ be a linear map with this closed graph
+  property. Baire's theorem applied to scalar dilates of preimages
+  of small neighborhoods shows that $\overline{T^{-1}(A)}$ is a
+  neighborhood of zero for every zero neighborhood $A$.
+  Choose a decreasing countable basis $A_i$ with
+  $A_{i+1}+A_{i+1}\subset A_i$. Starting in
+  $\overline{T^{-1}(A_{i+1})}$, approximate $x$ by a sequence
+  $x_n\to x$ with $x_0=0$ and $T(x_{n+1}-x_n)\in A_{i+n+1}$.
+  The successive sums are Cauchy in the target and stay in $A_i$.
+  Completeness and the closed graph place $Tx$ in $\overline{A_i}$.
+  Shrinking $A_i$ proves continuity. First countability descends by
+  openness of the quotient map, and completeness by the theorem for
+  quotients of complete metrizable groups.
+\end{proof}
+
+\begin{theorem}[Recognition of the right quotient in Proposition 6.12]
+  \label{thm:quotient_dual}
+  \lean{BMSZ.Analysis.QuotientDual.Paired, BMSZ.Analysis.QuotientDual.Paired.compare, BMSZ.Analysis.QuotientDual.Paired.injective, BMSZ.Analysis.QuotientDual.Paired.equivariant}
+  \lean{BMSZ.Analysis.QuotientDual.Paired.dense, BMSZ.Analysis.QuotientDual.inverse_factor, BMSZ.Analysis.QuotientDual.ClosedImages, BMSZ.Analysis.QuotientDual.Paired.identify}
+  \lean{BMSZ.Analysis.QuotientDual.CW, BMSZ.Analysis.QuotientDual.CW.identify, BMSZ.Analysis.QuotientDual.paired}
+  \leanok
+  \uses{lem:quotient_dual_graph,def:open_smoothing,lem:positive_real_actions}
+  Let $V,U$ be the two radical quotients of (6.8) with reduced
+  pairing $B$, and let $C$ pair $V$ with its given smooth
+  contragredient $W$. Write $\pi,\sigma,\rho$ for their actions.
+  Both pairings are continuous, nondegenerate and invariant.
+  Assume the following inputs from the Casselman--Wallach category:
+  Dixmier--Malliavin factorization on $U,W$, smoothing for the
+  canonical pairing $C$ in both directions, and closed image of
+  continuous intertwiners $U\to W$. The factorization on $W$
+  uses inverse translations, equivalently ordinary translations
+  for inversion-invariant Haar measure and test functions stable
+  under inversion. Then there is an equivariant continuous linear
+  isomorphism $j:U\to W$ with continuous inverse, characterized by
+  $C(x,ju)=B(x,u)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $u=\sum_i\sigma(f_i)u_i$ weakly. Move $\sigma(g)$ across
+  $B$ and smooth $x\mapsto B(x,u_i)$ with $f_i$. The resulting sum
+  represents $B(\,\cdot\,,u)$ in $W$. Nondegeneracy gives linearity,
+  equivariance, uniqueness and injectivity. Apply
+  Lemma~\ref{lem:quotient_dual_graph}.
+  If a continuous functional $\lambda$ on $W$ annihilates the image,
+  smoothing it against $f$ gives $x_f\in V$ with
+  \[
+    B(x_f,u)=C(x_f,ju)=\int f(g)\lambda(\rho(g^{-1})ju)\,dg=0 .
+  \]
+  Thus $x_f=0$, and factorization on $W$ gives $\lambda=0$.
+  Hahn--Banach yields density, and the closed image input gives
+  surjectivity. The same graph argument applies to the inverse.
+  No smoothing property of the reduced pairing is assumed.
+\end{proof}
+
+\begin{theorem}[All smooth coefficients in Definition 6.5]
+  \label{thm:quotient_dual_bound}
+  \lean{BMSZ.Analysis.QuotientDual.Bounded, BMSZ.Analysis.QuotientDual.Bounded.control, BMSZ.Analysis.QuotientDual.Bounded.reduced, BMSZ.Analysis.QuotientDual.of_reduced}
+  \lean{BMSZ.Analysis.QuotientDual.bounded_iff, BMSZ.Analysis.QuotientDual.CW.bounded_iff, BMSZ.Analysis.QuotientDual.CW.greatest_iff}
+  \lean{BMSZ.Analysis.Move.Laws, BMSZ.Analysis.Move.target, BMSZ.Analysis.Heisenberg.Oscillator.move_laws, BMSZ.Analysis.QuotientDual.quotient_bound_iff}
+  \leanok
+  \uses{thm:quotient_dual,prop:radial_6_5,thm:lift_growth,thm:heisenberg_model}
+  Suppose $\Xi>0$ and use the Cartan data of
+  Proposition~\ref{prop:radial_6_5}. With the preceding recognition
+  hypotheses, the lift has a bound at exponent $\eta$ in
+  Definition 6.5 if and only if its reduced pairing satisfies
+  the uniform estimate at $\eta$ with a positive radial majorant
+  and continuous quotient seminorms.
+  The shift identities for a family of coefficients require the
+  identity and product laws on the primal oscillator to construct
+  the target representation. These laws hold for the oscillator
+  action of Theorem~\ref{thm:heisenberg_model}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A positive majorant on the group can be enlarged to the radial
+  expression from the polynomial bound with the same exponent.
+  Pull the second seminorm back by $j$. This implication only needs
+  a continuous comparison map. Conversely compose the right
+  quotient seminorm with $j^{-1}$ and use the radial majorant on
+  the group. The left action agrees on every representative.
+  On the right the shift at $g^{-1}$ supplies the dual action.
+  The group laws there follow by separation on the reduced pairing.
+\end{proof}
+
+\begin{corollary}[The three greatest exponents]
+  \label{cor:quotient_dual_sharp}
+  \lean{BMSZ.Analysis.QuotientDual.Sharp, BMSZ.Analysis.QuotientDual.sharp_iff, BMSZ.Analysis.QuotientDual.Convergent, BMSZ.Analysis.QuotientDual.convergent_iff, BMSZ.Analysis.QuotientDual.ConvergentPair}
+  \lean{BMSZ.Analysis.Principal.sharp_paper, BMSZ.Analysis.QuaternionicBoundary.forward_sharp_paper, BMSZ.Analysis.QuaternionicBoundary.opposite_sharp_paper}
+  \leanok
+  \uses{thm:quotient_dual_bound,thm:principal_sharp,thm:principal_endpoint}
+  Under the respective model, group action, Cartan and recognition
+  hypotheses the greatest exponents in Definition 6.5 are $-2$ for
+  the principal example and $-1,-3$ for the two quaternionic orders.
+  If $\eta$ is the greatest exponent, Definition 6.9 is equivalent
+  to $\nu_{\rm source}-N_{\rm target}<\eta$.
+  The quaternionic opposite order fails Definition 7.2.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:quotient_dual_bound} identifies the sets of
+  exponents. An attained maximum tests a strict lower threshold
+  directly. In the opposite order an admissible pair of exponents
+  would remain admissible upon replacing the ambient exponent by
+  $-3$. Test the trivial factor at the scalar vectors $1,1$,
+  contradicting the scalar obstruction in
+  Theorem~\ref{thm:principal_endpoint}.
+\end{proof}
+
+\begin{lemma}[Two restrictions of the oscillator direct sum]
+  \label{lem:quotient_dual_tensor}
+  \lean{BMSZ.Analysis.Heisenberg.TensorIdentification.dual, BMSZ.Analysis.Heisenberg.TensorIdentification.product_pairing, BMSZ.Analysis.Heisenberg.TensorIdentification.coeff}
+  \lean{BMSZ.Analysis.Heisenberg.TensorIdentification.move, BMSZ.Analysis.Heisenberg.TensorIdentification.laws, BMSZ.Analysis.Heisenberg.TensorIdentification.chart, BMSZ.Analysis.Heisenberg.TensorIdentification.continuous}
+  \lean{BMSZ.Analysis.Heisenberg.TensorIdentification.volume_join, BMSZ.Analysis.Heisenberg.TensorIdentification.product_norm, BMSZ.Analysis.Heisenberg.TensorIdentification.splits_of_action}
+  \lean{BMSZ.Analysis.Heisenberg.TensorIdentification.Splits.mixed, BMSZ.Analysis.Heisenberg.TensorIdentification.Splits.first, BMSZ.Analysis.Heisenberg.TensorIdentification.Splits.second, BMSZ.Analysis.SecondRestriction}
+  \leanok
+  \uses{thm:heisenberg_model,thm:double_ambient,lem:positive_real_actions}
+  Write $G,H,K$ for the first outside, middle and second outside
+  groups, with embeddings $j,\iota$ into the ambient group.
+  The tensor factorization invoked after (7.8) is used in the following
+  explicit form. Assume a topological complex linear isomorphism
+  $e$ from the completed tensor of two Schwartz models onto the
+  ambient model, and the pointwise action formula
+  \[
+    [A(j(g)\iota(k),h)e(x\otimes y)](s,t)
+       =[B(h,g)x](s)\,[C(k,h)y](t)
+  \]
+  after a coordinate permutation. Then the mixed ambient coefficient
+  on pure vectors is the product of the two coefficients. In particular
+  one obtains both the restriction used in the reverse integral
+  and that of the second outside action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At the identities the formula gives the product of the functions.
+  Concatenation and relabeling preserve volume, so Fubini gives the
+  product of the $L^2$ norms. Polarize first in one variable and
+  then in the other. The dual map is complex conjugation composed
+  with $e$ and the tensor of the two conjugations. This transports
+  the chart and both translations. Apply the pairing identity to
+  the translated vectors and specialize first $k=1$, then $g=1$.
+\end{proof}
+
+\begin{theorem}[Full convergence predicates and the action in (7.7)]
+  \label{thm:quotient_dual_double}
+  \lean{BMSZ.Analysis.QuotientDual.Ambient, BMSZ.Analysis.QuotientDual.Ambient.paired, BMSZ.Analysis.QuotientDual.Ambient.coefficient, BMSZ.Analysis.Iterations.ambient}
+  \lean{BMSZ.Analysis.Iterations.four_convergences, BMSZ.Analysis.Iterations.reverseTarget, BMSZ.Analysis.Iterations.intertwines_target, BMSZ.Analysis.Iterations.proposition_7_4_target}
+  \lean{BMSZ.Analysis.Iterations.second_coeff, BMSZ.Analysis.Iterations.reverse_eq, BMSZ.Analysis.Iterations.reverse_dual_eq, BMSZ.Analysis.Iterations.intertwines_ambient}
+  \leanok
+  \uses{cor:standard_growth,thm:quotient_dual_bound,lem:quotient_dual_tensor,lem:double_actions}
+  Use the corrected hypotheses of Corollary~\ref{cor:standard_growth}
+  and the actual actions and smooth duals as above, writing the first
+  outside group in the coordinates of (7.2). All four convergence
+  conclusions of Proposition 7.4 hold in Definitions 6.9 and 7.2.
+  The isomorphism from the iterated lift to the star quotient and
+  its inverse intertwine the actions of the second outside group.
+  To identify the action on the star side with the restriction of
+  the ambient group use the second restriction formula.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The first and reverse inner forms give the bounds of
+  Corollary~\ref{cor:standard_growth}. Apply the smooth dual
+  comparison separately to each, retaining the full ambient group
+  in the reverse estimate. Use the input exponent and $-\nu$ for
+  the trivial factor. This proves the four strict tests.
+  The action on the last factor preserves each translated inner
+  form. It therefore descends on both sides, and both actions
+  arise from the same operator on the original triple tensor.
+  This proves equivariance in both directions. Extend the second
+  restriction formula by continuity to completed tensors, integrate,
+  and use nondegeneracy to identify the ambient action on the inner
+  quotient. The inverse adjoint identity identifies its dual.
+\end{proof}
+
+\begin{remark}
+  The external representation theory in Proposition 6.12 includes
+  the assertion that the appropriate Hausdorff coinvariant quotients
+  are Casselman--Wallach modules. It supplies the smooth
+  contragredient, factorization, smoothing and closed image inputs.
+  The geometric identifications of (7.1)--(7.2), the Schwartz tensor
+  isomorphism and the restriction of the oscillator action after
+  (7.8) are also external. The first restriction of the ambient
+  coefficients alone does not specify the second embedding.
+\end{remark}
+
+\section{A second criterion using admissibility and Schwartz generation}
+
+\begin{lemma}[Compact types and finite rank]
+  \label{lem:quotient_dual_finite}
+  \lean{BMSZ.Analysis.QuotientDual.FiniteOrbit, BMSZ.Analysis.QuotientDual.FiniteKernel, BMSZ.Analysis.QuotientDual.kernel_for, BMSZ.Analysis.QuotientDual.finite_reproduced}
+  \lean{BMSZ.Analysis.QuotientDual.complement, BMSZ.Analysis.QuotientDual.homSpace, BMSZ.Analysis.QuotientDual.IrreducibleMultiplicity, BMSZ.Analysis.QuotientDual.finiteMultiplicity_iff}
+  \lean{BMSZ.Analysis.QuotientDual.finite_rank, BMSZ.Analysis.QuotientDual.Admissible, BMSZ.Analysis.QuotientDual.admissible_of_irreducible}
+  \leanok
+  \uses{lem:open_frechet_convolution,lem:quotient_dual_graph}
+  Use a compact subgroup $K$ with finite right Haar measure of full
+  support. Each $K$-finite vector in a strongly continuous representation
+  is reproduced by a continuous kernel $\kappa$ whose right translates
+  span a finite-dimensional space. Suppose $V$ is a Fr\'echet
+  representation in a continuous separating duality. If
+  $\operatorname{Hom}_K(S,V)$ is finite-dimensional for each irreducible
+  finite-dimensional right translation submodule $S\subset C(K)$,
+  then
+  \[
+    P_\kappa x=\int_K\kappa(k)\pi(k^{-1})x\,dk
+  \]
+  has finite rank for every such kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The orbit of a $K$-finite vector spans a finite-dimensional space.
+  Its scalar coefficients also span a finite-dimensional space. On that
+  space the Haar pairing is nondegenerate by full support, so evaluation
+  at the identity is integration against the conjugate of a coefficient.
+  Right translation of this kernel only varies the vector in its finite
+  orbit span. In a finite-dimensional right translation module, the Haar
+  orthogonal complement of an invariant subspace is invariant. Restrict
+  intertwiners to the two summands and induct on dimension to pass from
+  irreducible to arbitrary finite $S$.
+  For $S$ the right translate span of $\kappa$,
+  $f\mapsto P_f x$ belongs to $\operatorname{Hom}_K(S,V)$ by right
+  invariance. Evaluate at $\kappa$ to obtain the finite rank bound.
+\end{proof}
+
+\begin{theorem}[Recognition by generation from compact types]
+  \label{thm:quotient_dual_generated}
+  \lean{BMSZ.Analysis.QuotientDual.Paired.interpolate, BMSZ.Analysis.QuotientDual.Paired.match_seed, BMSZ.Analysis.QuotientDual.Paired.match_generated}
+  \lean{BMSZ.Analysis.QuotientDual.Rapid, BMSZ.Analysis.QuotientDual.Moderate, BMSZ.Analysis.QuotientDual.rapid_summable, BMSZ.Analysis.QuotientDual.accepts_rapid, BMSZ.Analysis.QuotientDual.accepts_compact}
+  \lean{BMSZ.Analysis.QuotientDual.SchwartzGenerated, BMSZ.Analysis.QuotientDual.match_all, BMSZ.Analysis.QuotientDual.identify_admissible, BMSZ.Analysis.QuotientDual.identify_generated}
+  \leanok
+  \uses{lem:quotient_dual_finite,thm:open_frechet_integral,lem:quotient_dual_graph}
+  Let $V$ pair continuously, invariantly and nondegenerately with
+  $U$ and $W$ as in Theorem~\ref{thm:quotient_dual}. Assume the finite
+  rank condition of Lemma~\ref{lem:quotient_dual_finite} on $V$.
+  Assume $U,W$ are strongly continuous Fr\'echet representations
+  of moderate growth, each generated by $K$-finite vectors under
+  finite sums of convolutions. For a common growth weight $r$,
+  continuous kernels $f$ with $|f|r^n\in L^1(G)$ for every
+  nonnegative integer $n$ suffice. The groups are second countable
+  and the group measure is $\sigma$-finite.
+  Then the two spaces are equivariantly and topologically isomorphic
+  through their pairings with $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a $K$-finite vector $w\in W$ choose the reproducing kernel
+  of the preceding lemma. On the finite-dimensional range of
+  $P_\kappa$ the functionals from $U$ separate points, hence exhaust
+  the dual. Pick $u\in U$ matching $w$ there. Move the inverse compact
+  translations across both pairings. The average of $u$ against
+  $\kappa$ now matches $w$ on all of $V$.
+  Each seminorm of $f(g)\sigma(g)u$ is bounded by
+  $C|f(g)|r(g)^n$ for some $C,n$. Thus the vector integrals exist by
+  Theorem~\ref{thm:open_frechet_integral}. Integrating the matched
+  coefficients gives the same assertion for arbitrary vectors by
+  generation. Repeat in the other direction. Separation forces the
+  two comparison maps to be equivariant and inverse to one another.
+  Apply Lemma~\ref{lem:quotient_dual_graph} in both directions.
+\end{proof}
+
+\begin{corollary}[Passing to the actual lifts]
+  \label{cor:quotient_dual_generated}
+  \lean{BMSZ.Analysis.MatrixIntegral.right_coinvariant_quotient, BMSZ.Analysis.QuotientDual.polynormable_quotient, BMSZ.Analysis.QuotientDual.descend_quotient}
+  \lean{BMSZ.Analysis.QuotientDual.Admissible.descend, BMSZ.Analysis.QuotientDual.SchwartzGenerated.descend, BMSZ.Analysis.QuotientDual.GeneratedCriterion.of_coinvariants}
+  \lean{BMSZ.Analysis.QuotientDual.GeneratedCriterion.identify, BMSZ.Analysis.QuotientDual.GeneratedCriterion.bounded_iff, BMSZ.Analysis.QuotientDual.GeneratedCriterion.greatest_iff}
+  \lean{BMSZ.Analysis.QuotientDual.Sharp.generated, BMSZ.Analysis.Iterations.four_convergences_of_duals, BMSZ.Analysis.Iterations.four_convergences_generated}
+  \leanok
+  \uses{thm:quotient_dual_generated,thm:integral_coinvariants,cor:quotient_dual_sharp,thm:quotient_dual_double}
+  The finite rank and generation hypotheses can be verified on the
+  corresponding Hausdorff coinvariant lifts. This supplies an alternative
+  to the closed image, smoothing and Dixmier--Malliavin hypotheses for
+  the three sharp exponents and the four convergence tests.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Invariance in each slot gives an open surjection from the respective
+  Hausdorff coinvariants to the radical quotient. Both maps intertwine
+  the actions descending from the same tensor operators.
+  Compact convolution and finite sums of rapidly decreasing
+  convolutions pass through continuous equivariant surjections.
+  Finite orbit spans remain finite under these maps, and seminorms
+  pull back continuously. The quotient topology is generated by the
+  pushforwards of continuous seminorms. Apply the preceding theorem
+  and transport the right seminorm in each direction.
+\end{proof}
+
+\begin{remark}
+  The general category inputs in this criterion are admissibility,
+  moderate growth, the existence of the smooth dual pairing and
+  Schwartz generation by $K$-finite vectors. Generation is used as
+  an external assertion of finite sums, with no assertion of a
+  topological closure in its place. The model inputs are the
+  identification of the two smooth coinvariant representations
+  in Proposition 6.12, the group actions and the restriction data
+  specified after (7.8). Neither criterion constructs the real groups
+  or proves the globalization theorem.
+\end{remark}

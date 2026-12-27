@@ -1,0 +1,821 @@
+\chapter{The general integral correction in the oscillator model}
+\label{chap:general_correction}
+
+\section{Implementing a real symplectic change of coordinates}
+Write $X=\mathbb R^\ell$ with the coordinate dot product and
+$\omega((q,p),(r,s))=s\cdot q-p\cdot r$. All operators act on
+$\mathcal S(X)$ and the Hilbert pairing is linear in its first entry.
+
+\begin{lemma}[Generators and their Jacobians]
+  \label{lem:canonical_generators}
+  \lean{BMSZ.Analysis.Heisenberg.Siegel.SelfAdj, BMSZ.Analysis.Heisenberg.Siegel.shift, BMSZ.Analysis.Heisenberg.Siegel.tempered, BMSZ.Analysis.Heisenberg.Siegel.mult_inv, BMSZ.Analysis.Heisenberg.Siegel.phase_eq, BMSZ.Analysis.Heisenberg.Siegel.iso, BMSZ.Analysis.Heisenberg.Siegel.cov, BMSZ.Analysis.Heisenberg.Siegel.lift, BMSZ.Analysis.Heisenberg.Siegel.horizontal, BMSZ.Analysis.Heisenberg.Siegel.horizontal_sym, BMSZ.Analysis.Heisenberg.HalfDensity.jac, BMSZ.Analysis.Heisenberg.HalfDensity.scalar, BMSZ.Analysis.Heisenberg.HalfDensity.op, BMSZ.Analysis.Heisenberg.HalfDensity.integral, BMSZ.Analysis.Heisenberg.HalfDensity.scalar_sq, BMSZ.Analysis.Heisenberg.HalfDensity.iso, BMSZ.Analysis.Heisenberg.HalfDensity.cov}
+  \leanok
+  \uses{lem:heisenberg_turn,lem:heisenberg_phase}
+  For a symmetric real operator $L$ the shear
+  $(q,p)\mapsto(q,p-Lq)$ is implemented by
+  $u(x)\mapsto\exp(i(Lx\cdot x)/2)u(x)$. Conjugation by the quarter
+  turn implements $(q,p)\mapsto(q+Lp,p)$. For $A\in\mathrm{GL}(X)$
+  the operator on functions is
+  \[
+      u(x)\longmapsto |\det A^{-1}|^{1/2}u(A^{-1}x).
+  \]
+  It implements $(q,p)\mapsto(Aq,A^{-t}p)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The quadratic phase has temperate growth with all derivatives.
+  Expand it at $x+\sqrt{2}\,q$ to obtain the Weyl identity.
+  The pushforward of Lebesgue measure by $A^{-1}$ is
+  $|\det A|$ times that measure, cancelling the square of the
+  half-density. Test the transformed momentum against every $Aq$.
+\end{proof}
+
+\begin{theorem}[Existence for all symplectic matrices]
+  \label{thm:canonical_exists}
+  \lean{BMSZ.Analysis.Heisenberg.PhaseSpace, BMSZ.Analysis.Heisenberg.alternating, BMSZ.Analysis.Heisenberg.Canonical, BMSZ.Analysis.Heisenberg.Canonical.injective, BMSZ.Analysis.Heisenberg.Canonical.sym, BMSZ.Analysis.Heisenberg.Canonical.ac, BMSZ.Analysis.Heisenberg.Canonical.bd, BMSZ.Analysis.Heisenberg.Canonical.da, BMSZ.Analysis.Heisenberg.Canonical.Implements, BMSZ.Analysis.Heisenberg.Canonical.upper_adj, BMSZ.Analysis.Heisenberg.Canonical.lower_adj, BMSZ.Analysis.Heisenberg.Canonical.diagonal_adj, BMSZ.Analysis.Heisenberg.Canonical.factors_iso, BMSZ.Analysis.Heisenberg.Canonical.factors_cov, BMSZ.Analysis.Heisenberg.Canonical.openLift, BMSZ.Analysis.Heisenberg.Canonical.rankOne, BMSZ.Analysis.Heisenberg.Canonical.turn, BMSZ.Analysis.Heisenberg.Canonical.turn_lift, BMSZ.Analysis.Heisenberg.Canonical.reduce, BMSZ.Analysis.Heisenberg.Canonical.exists_implementer, BMSZ.Analysis.Heisenberg.Implementer.projective}
+  \leanok
+  \uses{lem:canonical_generators,lem:heisenberg_commutant}
+  Every linear endomorphism $S$ of $X\oplus X$ preserving $\omega$
+  has a unitary implementer on the Schwartz model, unique up to a
+  unit scalar. Its action on the centre is the identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $S$ in blocks $A,B,C,D$. If $A$ is invertible, multiply
+  the three matrices
+  \[
+   \begin{pmatrix}1&0\\ CA^{-1}&1\end{pmatrix}
+   \begin{pmatrix}A&0\\0&A^{-t}\end{pmatrix}
+   \begin{pmatrix}1&A^{-1}B\\0&1\end{pmatrix}.
+  \]
+  Preservation of the alternating form gives symmetry of both
+  off-diagonal operators and $D-CA^{-1}B=A^{-t}$.
+  Otherwise take $0\ne x\in\ker A$ and $v=Cx$. Injectivity gives
+  $v\ne0$, and $v$ is perpendicular to the image of $A$. After a
+  horizontal shear the first block is $A+vv^t C$. Its kernel lies
+  inside $\ker A$ by orthogonality, and no longer contains $x$.
+  Induct on the kernel dimension and undo the shear. The commutant
+  theorem gives uniqueness.
+\end{proof}
+
+\begin{lemma}[Local continuity and positive normalization]
+  \label{lem:canonical_cont}
+  \lean{BMSZ.Analysis.Heisenberg.Siegel.inverse_cont, BMSZ.Analysis.Heisenberg.Siegel.half_strong, BMSZ.Analysis.Heisenberg.Siegel.pull_cont, BMSZ.Analysis.Heisenberg.Siegel.along_cont, BMSZ.Analysis.Heisenberg.Siegel.along_apply, BMSZ.Analysis.Heisenberg.Siegel.mult_cont, BMSZ.Analysis.Heisenberg.Canonical.factor_action, BMSZ.Analysis.Heisenberg.Canonical.open_strong, BMSZ.Analysis.Heisenberg.Canonical.local_lift}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.value, BMSZ.Analysis.Heisenberg.Implementer.Positive, BMSZ.Analysis.Heisenberg.Implementer.normalize_eq, BMSZ.Analysis.Heisenberg.Implementer.unique_pos, BMSZ.Analysis.Heisenberg.Canonical.Action, BMSZ.Analysis.Heisenberg.Canonical.Action.lift, BMSZ.Analysis.Heisenberg.Canonical.Action.strong}
+  \leanok
+  \uses{thm:canonical_exists,lem:heisenberg_rotation}
+  The unitary implementers have local sections that are strongly
+  continuous on the Schwartz space. On the part admitting a positive
+  vacuum coefficient the normalized choice is unique and strongly continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Near the identity the first block is invertible. For a varying
+  symmetric $C$ write the quadratic form as a quarter of the difference
+  of the forms associated with $(1+C)^t(1+C)$ and $(1-C)^t(1-C)$.
+  Both changes of variables are invertible near zero. At other points
+  translate the local section by a fixed implementer. Divide the
+  nonzero vacuum coefficient by its absolute value to remove its phase.
+\end{proof}
+
+\begin{proposition}[When the positive normalization is multiplicative]
+  \label{prop:canonical_reality}
+  \lean{BMSZ.Analysis.Heisenberg.Implementer.flipP, BMSZ.Analysis.Heisenberg.Implementer.reflect, BMSZ.Analysis.Heisenberg.Implementer.reflect_value, BMSZ.Analysis.Heisenberg.Implementer.reflect_eq, BMSZ.Analysis.Heisenberg.Implementer.reflect_trans, BMSZ.Analysis.Heisenberg.Canonical.Action.Reality, BMSZ.Analysis.Heisenberg.Canonical.Action.product_real, BMSZ.Analysis.Heisenberg.Canonical.Action.product_positive, BMSZ.Analysis.Heisenberg.Canonical.Action.lift_mul, BMSZ.Analysis.Heisenberg.Canonical.Action.oscillator}
+  \lean{BMSZ.Analysis.Heisenberg.Canonical.Orthogonal, BMSZ.Analysis.Heisenberg.Canonical.commutes, BMSZ.Analysis.Heisenberg.Canonical.unitary, BMSZ.Analysis.Heisenberg.Canonical.fixed, BMSZ.Analysis.Heisenberg.Canonical.positive_of_factors}
+  \leanok
+  \uses{lem:canonical_cont}
+  Suppose a continuous symplectic action of a locally compact group
+  admits positive implementers. Suppose it commutes with an anti-symplectic
+  symmetry of the form momentum reversal after a unitary change of frame,
+  and each element is joined to a unitary frame by a path.
+  The positive implementers form a representation. For an orthogonal
+  symplectic action the vacuum can always be fixed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Reflection and complex conjugation preserve the normalized lifts by
+  uniqueness. The vacuum coefficient of a product is therefore real.
+  Its modulus is nonzero by comparison with the positive lift of the
+  product. Along the path its sign is constant and the value at a
+  unitary frame is positive. For a compact rotation the annihilators
+  characterize the vacuum line, and fixing the vector gives multiplicativity.
+\end{proof}
+
+\begin{theorem}[Compact frame operators in arbitrary rank]
+  \label{thm:universal_cover}
+  \lean{BMSZ.Analysis.Symplectic.CompactFrame.good, BMSZ.Analysis.Symplectic.CompactFrame.good_closed, BMSZ.Analysis.Symplectic.CompactFrame.good_bijective, BMSZ.Analysis.Symplectic.CompactFrame.good_compact, BMSZ.Analysis.Symplectic.CompactFrame.K, BMSZ.Analysis.Symplectic.CompactFrame.onto, BMSZ.Analysis.Symplectic.CompactFrame.cont}
+  \lean{BMSZ.Analysis.Symplectic.CompactFrame.canonical, BMSZ.Analysis.Symplectic.CompactFrame.orthogonal, BMSZ.Analysis.Symplectic.CompactFrame.action_fixed, BMSZ.Analysis.Symplectic.CompactFrame.oscillator, BMSZ.Analysis.Symplectic.CompactFrame.rotations, BMSZ.Analysis.Symplectic.CompactFrame.extend, BMSZ.Analysis.Symplectic.CompactFrame.rep, BMSZ.Analysis.Symplectic.CompactFrame.cover}
+  \leanok
+  \uses{prop:canonical_reality,prop:symplectic_frame,lem:symplectic_cover}
+  Every adapted real frame has a compact group of changes of frame
+  with a strongly continuous action on the Schwartz space. All compact
+  isometries of the Howe space lift to this group. The construction is
+  independent of the ranks and signatures of the two defining spaces.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the real isometries commuting with the quarter turn. Their
+  operators form a closed bounded set, and injectivity implies
+  invertibility, including in dimension zero. Use the normalized action
+  above and transport each operator by the given frame. Agreement on the
+  real form implies agreement after complexification.
+\end{proof}
+
+\section{The joint estimate and one integral}
+Here $S$ denotes the middle signature, $T$ the initial signature and
+$U$ the final one. Write $N,N',N''$ for their sizes and
+$\nu,\nu'$ for the first two root parameters. With multiplicity $c$
+put $a=c/2$, $b=c^2$, $\delta=2c$,
+\[
+  D=\mu+N-\nu',\qquad E=N'+N''-2\nu,\qquad
+  L(D)=\max(\delta-D,0).
+\]
+The parameter $\mu$ is any supplied exponent for the initial representation.
+
+\begin{theorem}[A two-sided estimate in all six types]
+  \label{thm:general_joint}
+  \lean{BMSZ.Analysis.Symplectic.Defining, BMSZ.Analysis.Symplectic.Defining.ofMatrix, BMSZ.Analysis.Symplectic.Defining.ofProjection, BMSZ.Analysis.Symplectic.DualPair, BMSZ.Analysis.Symplectic.DualPair.frames, BMSZ.Analysis.Symplectic.DualPair.equalFrames, BMSZ.Analysis.Symplectic.DualPair.estimate, BMSZ.Analysis.Symplectic.DualPair.separated_iff}
+  \leanok
+  \uses{thm:universal_cover,thm:symplectic_estimate,thm:heisenberg_compact}
+  Given the defining spaces, their Cartan coordinates and a
+  Schr\"odinger oscillator acting on the Heisenberg group by the Howe action,
+  a joint bound with two continuous seminorms holds with weight
+  \[
+   B(t,r)=\exp\!\left(-aN'\sum_i|t_i|-aN\sum_j|r_j|
+                   +b\sum_{i,j}\min(|t_i|,|r_j|)\right).
+  \]
+  The vacuum coefficient dominates $B$ in modulus. Dropping the last
+  term gives a valid bound exactly when at least one of the two
+  coordinate maps has bounded mass.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding compact group to obtain the required Cartan
+  frames. The real multiplicities of the reciprocal weights determine
+  the singular values. The joint estimate applies with the same constants
+  to signed coordinates and to pullbacks to covers. The vacuum lower bound
+  detects unbounded mixed mass.
+\end{proof}
+
+\begin{theorem}[The corrected Proposition 6.12 and the next strict test]
+  \label{thm:general_single}
+  \lean{BMSZ.Analysis.Symplectic.commutes, BMSZ.Analysis.Symplectic.full, BMSZ.Analysis.Symplectic.Projects, BMSZ.Analysis.Symplectic.project, BMSZ.Analysis.Symplectic.project_input, BMSZ.Analysis.Symplectic.DualPair.quotient, BMSZ.Analysis.Symplectic.second_iff, BMSZ.Analysis.Symplectic.next_convergent}
+  \leanok
+  \uses{thm:general_joint,thm:symplectic_integral,thm:quotient_dual_bound}
+  For $D>0$ and the two spherical estimates, integrating the
+  coefficient product with the source Haar measure yields an open
+  equivariant quotient of the full lift, a nondegenerate dual pairing
+  and a bound with exponent $\eta=N'-\nu-L(D)$. For any real $\epsilon$,
+  \[
+     \eta>\nu+\epsilon-N''\quad\Longleftrightarrow\quad
+     E>\epsilon\ \text{ and }\ D+E>\delta+\epsilon .
+  \]
+  The equivalence tests this exponent. It allows for stronger bounds
+  on a given representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the joint bound and the source Cartan formula, keeping
+  the diagonal loss $L(D)$. The identities of the two actions imply
+  right-translation invariance of the integrated form. Pass to the
+  quotient by the closed span of the differences and then by the
+  radical. The equivalence follows by comparing both entries of the maximum.
+\end{proof}
+
+\begin{corollary}[The two conclusions of Lemma 7.11]
+  \label{cor:general_split}
+  \lean{BMSZ.Analysis.Symplectic.UnitaryCharacter, BMSZ.Analysis.Symplectic.UnitaryCharacter.twist, BMSZ.Analysis.Symplectic.UnitaryCharacter.strong, BMSZ.Analysis.Symplectic.UnitaryCharacter.norm_eq, BMSZ.Analysis.Symplectic.UnitaryCharacter.bounded, BMSZ.Analysis.Symplectic.UnitaryCharacter.convergent, BMSZ.Analysis.Symplectic.strictExtra, BMSZ.Analysis.Symplectic.DualPair.lemma_7_11}
+  \leanok
+  \uses{thm:general_single,thm:actual_split}
+  After any continuous unitary character twist the first integral
+  requires only $D>0$. Under the split hypotheses it has the same
+  exponent $\eta$. The next step converges if $\mu>-\kappa-1$.
+  For overconvergence take $\mu>-\kappa$ in $B,C^*$ and
+  $\mu>-\kappa-1$ in the other types.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Every twisted coefficient has the same norm as the original one.
+  Apply the strict test with $\epsilon=0$ and then with
+  $\epsilon=\nu^+_s-\nu_s$, using the split dimensions.
+\end{proof}
+
+\section{The smooth tensor identification}
+Let $X,Y$ be finite-dimensional real Euclidean spaces with their
+Lebesgue measures. Write $w(x)=1+\|x\|$ and
+$p_{k,n}(f)=\sup_x\|x\|^k\|D^nf(x)\|$. Use the Fourier transform
+with kernel $\exp(-2\pi i\langle x,\xi\rangle)$ in this section.
+
+\begin{lemma}[The exterior product]
+  \label{lem:schwartz_product}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.weight, BMSZ.Analysis.Heisenberg.Kernel.weight_cont, BMSZ.Analysis.Heisenberg.Kernel.weight_bound, BMSZ.Analysis.Heisenberg.Kernel.deriv_pull, BMSZ.Analysis.Heisenberg.Kernel.exterior_bound, BMSZ.Analysis.Heisenberg.Kernel.exterior, BMSZ.Analysis.Heisenberg.Kernel.exterior_apply, BMSZ.Analysis.Heisenberg.Kernel.bilinear, BMSZ.Analysis.Heisenberg.Kernel.bilinear_bound, BMSZ.Analysis.Heisenberg.Kernel.onProjective, BMSZ.Analysis.Heisenberg.Kernel.expand, BMSZ.Analysis.Heisenberg.Kernel.expand_pure, BMSZ.Analysis.Heisenberg.Kernel.exteriorLeft}
+  \leanok
+  \uses{lem:schwartz_complete,lem:tensor_assoc_gauge}
+  The exterior product extends to a continuous linear map
+  \[
+    \mathcal S(X)\widehat\otimes_\pi\mathcal S(Y)
+    \longrightarrow\mathcal S(X\times Y),\qquad
+    f\otimes g\longmapsto ((x,y)\mapsto f(x)g(y)).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back derivatives by the two projections of norm at most one.
+  The product rule bounds the $(k,n)$ seminorm by $2^n$ times the
+  product of two continuous seminorms controlling
+  $w(x)^k\|D^i f(x)\|$ for $i\le n$ and similarly for $g$.
+  Apply the definition of the projective seminorm, then completeness.
+\end{proof}
+
+\begin{lemma}[Decay in both center and frequency]
+  \label{lem:schwartz_window}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.window, BMSZ.Analysis.Heisenberg.Kernel.window_apply, BMSZ.Analysis.Heisenberg.Kernel.continuous_window, BMSZ.Analysis.Heisenberg.Kernel.deriv_window, BMSZ.Analysis.Heisenberg.Kernel.window_bound, BMSZ.Analysis.Heisenberg.Kernel.window_estimate, BMSZ.Analysis.Heisenberg.Kernel.amplitude, BMSZ.Analysis.Heisenberg.Kernel.amplitude_cont, BMSZ.Analysis.Heisenberg.Kernel.amplitude_bound, BMSZ.Analysis.Heisenberg.Kernel.packet, BMSZ.Analysis.Heisenberg.Kernel.packet_apply, BMSZ.Analysis.Heisenberg.Kernel.Polynomial, BMSZ.Analysis.Heisenberg.Kernel.packet_poly, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.precomp, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.image, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.product}
+  \leanok
+  \uses{lem:schwartz_product,lem:open_kernel_fourier}
+  For fixed $g\in\mathcal S(X)$ define
+  \[
+     a_{g,f}(z,\xi)=\mathcal F\!\left(f(\cdot)g(\cdot-z)\right)(\xi),
+     \qquad b_g(z,\xi)(x)=e^{2\pi i\langle\xi,x\rangle}g(x-z).
+  \]
+  For each $k$, $w(z,\xi)^k|a_{g,f}(z,\xi)|$ is bounded by a continuous
+  seminorm of $f$, uniformly in $z,\xi$. The Schwartz-valued map
+  $b_g$ is continuous with polynomial growth in every continuous seminorm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the exterior product to the affine diagonal $(x,x-z)$.
+  The derivative of its linear part has norm one in the maximum norm,
+  and $w(z)\le 2w(x,x-z)$. This gives arbitrary powers of decay in $z$
+  in every Schwartz seminorm. Use continuity of the Fourier transform
+  for the frequency estimate. Modulation is translation on the Fourier
+  side, so both operations on $g$ have polynomial seminorm bounds.
+\end{proof}
+
+\begin{lemma}[Integration in a complete space of vectors]
+  \label{lem:schwartz_synthesis}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.Polynomial.envelope, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.integrable, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.value, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.applied, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.dual_ext, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.sumLinear, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.synthesis, BMSZ.Analysis.Heisenberg.Kernel.recover_frequency, BMSZ.Analysis.Heisenberg.Kernel.reproduce, BMSZ.Analysis.Heisenberg.Kernel.recover_linear}
+  \leanok
+  \uses{lem:schwartz_window,thm:open_frechet_integral}
+  Let $A$ be a continuous map on $X\times X$ into a complex Fr\'echet
+  space $F$, of polynomial growth in each seminorm. Then
+  \[
+               f\longmapsto\int a_{g,f}(z,\xi)A(z,\xi)\,dz\,d\xi
+  \]
+  is a continuous linear map to $F$. For $A=b_g$ and
+  $\int g(x)^2\,dx=1$ this map is the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each seminorm choose a power exceeding the growth order by an
+  integrable power of $w^{-1}$. The integral estimate gives continuity.
+  Apply evaluation at $x$ to the integral with $A=b_g$. Fourier inversion
+  in $\xi$ gives $f(x)g(x-z)^2$. Integrating in $z$ proves the assertion.
+\end{proof}
+
+\begin{theorem}[The kernel theorem in Euclidean coordinates]
+  \label{thm:schwartz_kernel}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.forward, BMSZ.Analysis.Heisenberg.Kernel.box, BMSZ.Analysis.Heisenberg.Kernel.split_integral, BMSZ.Analysis.Heisenberg.Kernel.box_unit, BMSZ.Analysis.Heisenberg.Kernel.phase_box, BMSZ.Analysis.Heisenberg.Kernel.packet_box, BMSZ.Analysis.Heisenberg.Kernel.fourier_box, BMSZ.Analysis.Heisenberg.Kernel.amplitude_box, BMSZ.Analysis.Heisenberg.Kernel.switch_three, BMSZ.Analysis.Heisenberg.Kernel.switch_four, BMSZ.Analysis.Heisenberg.Kernel.groupPhase, BMSZ.Analysis.Heisenberg.Kernel.group_volume, BMSZ.Analysis.Heisenberg.Kernel.phase_integral}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.pieces, BMSZ.Analysis.Heisenberg.Kernel.poly_pieces, BMSZ.Analysis.Heisenberg.Kernel.reconstruct, BMSZ.Analysis.Heisenberg.Kernel.expand_reconstruct, BMSZ.Analysis.Heisenberg.Kernel.reconstruct_box, BMSZ.Analysis.Heisenberg.Kernel.reconstruct_expand, BMSZ.Analysis.Heisenberg.Kernel.kernelEquiv}
+  \leanok
+  \uses{lem:schwartz_synthesis}
+  For normalized windows on $X,Y$ the exterior product gives a
+  topological isomorphism onto $\mathcal S(X\oplus Y)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the product window $g\boxtimes h$ on $X\oplus Y$ and the family
+  $b_g(z,\xi)\otimes b_h(t,\eta)$ in the completed tensor product.
+  The preceding lemma constructs a continuous inverse candidate.
+  Applying the forward map gives the identity by reconstruction.
+  In the other order, on a pure tensor, the coefficient factors.
+  Regroup $(z,t,\xi,\eta)$ as $(z,\xi,t,\eta)$ by measure-preserving maps.
+  Test by an arbitrary continuous linear functional and reconstruct
+  twice. The pure tensors generate a dense subspace.
+\end{proof}
+
+\begin{theorem}[The normalized oscillator tensor product]
+  \label{thm:schwartz_frame}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.gaussian, BMSZ.Analysis.Heisenberg.Kernel.gaussian_unit, BMSZ.Analysis.Heisenberg.Kernel.Orth, BMSZ.Analysis.Heisenberg.Kernel.standard, BMSZ.Analysis.Heisenberg.Kernel.dimension, BMSZ.Analysis.Heisenberg.Kernel.count, BMSZ.Analysis.Heisenberg.Kernel.coordinates, BMSZ.Analysis.Heisenberg.Kernel.identify, BMSZ.Analysis.Heisenberg.Kernel.identify_apply, BMSZ.Analysis.Heisenberg.Kernel.dot_split, BMSZ.Analysis.Heisenberg.Kernel.coordinates_volume, BMSZ.Analysis.Heisenberg.Kernel.coordinates_integral, BMSZ.Analysis.Heisenberg.Kernel.identify_pair, BMSZ.Analysis.Heisenberg.Kernel.identify_norm, BMSZ.Analysis.Heisenberg.Kernel.identify_vacuum, BMSZ.Analysis.Heisenberg.Kernel.first, BMSZ.Analysis.Heisenberg.Kernel.last, BMSZ.Analysis.Heisenberg.Kernel.phase_split, BMSZ.Analysis.Heisenberg.Kernel.identify_rho}
+  \leanok
+  \uses{thm:schwartz_kernel,lem:quotient_dual_tensor}
+  For every orthogonal decomposition of $\mathbb R^n$ into dimensions
+  $\ell,m$ there is an isomorphism $J$ of Schwartz spaces sending
+  $f\otimes g$ to the pointwise product in those coordinates. The norm
+  of its image in $L^2$ is $\|f\|_2\|g\|_2$. It sends the tensor of
+  the two unit vacua to the unit vacuum and separates the Heisenberg
+  action, with the center assigned to the first factor.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the real unit Gaussians as windows. The product of the
+  coordinate Lebesgue measures is the Euclidean volume. Orthogonality
+  splits the norms, the Gaussian exponent and the phase in the
+  Schr\"odinger action. The two normalization constants multiply.
+\end{proof}
+
+\begin{theorem}[Restriction from the compact characters]
+  \label{thm:schwartz_motion}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.Motion, BMSZ.Analysis.Heisenberg.Kernel.act, BMSZ.Analysis.Heisenberg.Kernel.act_apply, BMSZ.Analysis.Heisenberg.Kernel.act_iso, BMSZ.Analysis.Heisenberg.Kernel.Motion.cov, BMSZ.Analysis.Heisenberg.Kernel.Motion.implementer, BMSZ.Analysis.Heisenberg.Kernel.Motion.scalar, BMSZ.Analysis.Heisenberg.Kernel.Determines, BMSZ.Analysis.Heisenberg.Kernel.Determines.prod, BMSZ.Analysis.Heisenberg.Kernel.compact, BMSZ.Analysis.Heisenberg.Kernel.determines_of_surjective}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.Same, BMSZ.Analysis.Heisenberg.Kernel.Same.unique, BMSZ.Analysis.Heisenberg.Kernel.Same.mul, BMSZ.Analysis.Heisenberg.Kernel.scalar_character, BMSZ.Analysis.Heisenberg.Kernel.restriction, BMSZ.Analysis.Heisenberg.Kernel.Same.vacuum, BMSZ.Analysis.Heisenberg.Kernel.restriction_scalar, BMSZ.Analysis.Heisenberg.Kernel.embed, BMSZ.Analysis.Heisenberg.Kernel.tensor_restriction}
+  \leanok
+  \uses{thm:schwartz_frame,lem:heisenberg_commutant,lem:balanced_polar}
+  Suppose the finite-dimensional Heisenberg motions split under
+  the coordinate decomposition. For groups mapping onto the classical
+  real isometry groups it suffices to match the nonzero vacuum
+  coefficients over their compact subgroups to obtain the full
+  oscillator restriction identity. This includes covering groups.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the tensor of the two implementers by $J$. On pure
+  tensors it preserves the Hilbert pairing and implements the same
+  motion. Extend both identities by continuity. The commutant theorem
+  gives a scalar of modulus one, which is multiplicative by uniqueness.
+  Its restriction above the compact subgroups is trivial by the vacuum
+  comparison. For $g=kb$ in the polar decomposition, write $b=c^2$
+  with the grading $L$ conjugating $c$ to $c^{-1}$. Lift $c,L$
+  arbitrarily. The product $\widetilde L\widetilde c\widetilde L^{-1}
+  \widetilde c$ projects to the identity, forcing the character of
+  $\widetilde c^2$ to be one. This determines it on every component.
+\end{proof}
+
+\section{Restriction to the orthogonal sum}
+
+\begin{lemma}[Adjoint, direct sum and change of frame]
+  \label{lem:general_sum}
+  \lean{BMSZ.Analysis.Symplectic.OrthogonalSum.combine, BMSZ.Analysis.Symplectic.OrthogonalSum.apply, BMSZ.Analysis.Symplectic.OrthogonalSum.real_combine, BMSZ.Analysis.Symplectic.OrthogonalSum.quarter_combine, BMSZ.Analysis.Symplectic.OrthogonalSum.back, BMSZ.Analysis.Symplectic.OrthogonalSum.adjoint, BMSZ.Analysis.Symplectic.OrthogonalSum.form_combine, BMSZ.Analysis.Symplectic.OrthogonalSum.metric_combine, BMSZ.Analysis.Symplectic.OrthogonalSum.Diagonal, BMSZ.Analysis.Symplectic.OrthogonalSum.Diagonal.inverse, BMSZ.Analysis.Symplectic.OrthogonalSum.equivariant}
+  \lean{BMSZ.Analysis.Symplectic.OrthogonalSum.part, BMSZ.Analysis.Symplectic.OrthogonalSum.leftPart, BMSZ.Analysis.Symplectic.OrthogonalSum.rightPart, BMSZ.Analysis.Symplectic.OrthogonalSum.left_turn, BMSZ.Analysis.Symplectic.OrthogonalSum.right_turn, BMSZ.Analysis.Symplectic.OrthogonalSum.part_metric, BMSZ.Analysis.Symplectic.OrthogonalSum.dimension, BMSZ.Analysis.Symplectic.OrthogonalSum.vectors, BMSZ.Analysis.Symplectic.OrthogonalSum.alignment, BMSZ.Analysis.Symplectic.OrthogonalSum.alignment_vec, BMSZ.Analysis.Symplectic.OrthogonalSum.alignment_metric, BMSZ.Analysis.Symplectic.OrthogonalSum.alignment_turn, BMSZ.Analysis.Symplectic.OrthogonalSum.rotation}
+  \lean{BMSZ.Analysis.Symplectic.OrthogonalSum.injective, BMSZ.Analysis.Symplectic.OrthogonalSum.Aligned, BMSZ.Analysis.Symplectic.OrthogonalSum.parts, BMSZ.Analysis.Symplectic.OrthogonalSum.rotate, BMSZ.Analysis.Symplectic.OrthogonalSum.changed, BMSZ.Analysis.Symplectic.OrthogonalSum.motion}
+  \leanok
+  \uses{thm:schwartz_frame,thm:canonical_exists}
+  Write $P,Q,T$ for the defining spaces of the middle, first and last
+  groups and $W=Q^-\oplus T$. In the coordinates of (6.1) the map
+  \[
+    \operatorname{Hom}(P,Q)\oplus\operatorname{Hom}(T,P)\longrightarrow
+       \operatorname{Hom}(W,P),\qquad
+    (f,g)\longmapsto [(u,v)\mapsto f^*u+gv]
+  \]
+  identifies the real symplectic spaces, their positive metrics
+  and their quarter turns. It intertwines the block action.
+  For arbitrary adapted frames the two identifications differ by
+  a unitary rotation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the adjoint by restricting to the two orthogonal
+  summands, with the negative bilinear form and negative grading
+  on the first. Cross terms vanish. The adjoint on the first
+  summand cancels the sign from the reversed form. The two
+  coordinate projections are jointly injective. The dimension
+  formula gives surjectivity, and the resulting real isometry
+  commutes with the quarter turn.
+\end{proof}
+
+\begin{lemma}[The determinant of the reversed grade]
+  \label{lem:general_blockdet}
+  \lean{BMSZ.Analysis.Symplectic.OrthogonalSum.plus, BMSZ.Analysis.Symplectic.OrthogonalSum.minus, BMSZ.Analysis.Symplectic.OrthogonalSum.plus_add_minus, BMSZ.Analysis.Symplectic.OrthogonalSum.S_plus, BMSZ.Analysis.Symplectic.OrthogonalSum.S_minus, BMSZ.Analysis.Symplectic.OrthogonalSum.positive, BMSZ.Analysis.Symplectic.OrthogonalSum.negative, BMSZ.Analysis.Symplectic.OrthogonalSum.isotropic_plus, BMSZ.Analysis.Symplectic.OrthogonalSum.isotropic_minus, BMSZ.Analysis.Symplectic.OrthogonalSum.complementary, BMSZ.Analysis.Symplectic.OrthogonalSum.complementary_det, BMSZ.Analysis.Symplectic.OrthogonalSum.opposite_det}
+  \lean{BMSZ.Analysis.Symplectic.OrthogonalSum.grade, BMSZ.Analysis.Symplectic.OrthogonalSum.grades, BMSZ.Analysis.Symplectic.OrthogonalSum.det_grade, BMSZ.Analysis.Symplectic.OrthogonalSum.diagonal_compact, BMSZ.Analysis.Symplectic.OrthogonalSum.block_S, BMSZ.Analysis.Symplectic.OrthogonalSum.block_plus, BMSZ.Analysis.Symplectic.OrthogonalSum.block_minus, BMSZ.Analysis.Symplectic.OrthogonalSum.block_det}
+  \leanok
+  \uses{lem:general_sum,thm:vacuum}
+  For $d=-1$, write $D_V$ for the determinant on $V_+$.
+  At a compact block element one has
+  \[
+     D_W(g^-\oplus y)=D_Q(g)^{-1}D_T(y).
+  \]
+  This includes zero dimensional blocks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projections $(1\pm S)/2$ resolve the identity. Extend the
+  action on either grade by the identity on the other. The two
+  extended operators preserve the bilinear pairing when applied
+  on opposite sides, because each grade is isotropic. Taking
+  determinants in the Gram matrix identity proves reciprocity.
+  Block conjugation then gives the formula.
+\end{proof}
+
+\begin{lemma}[Squares in the compact matrix group]
+  \label{lem:general_square}
+  \lean{BMSZ.Analysis.Symplectic.OrthogonalSum.unitary_square, BMSZ.Analysis.Symplectic.OrthogonalSum.grade_square, BMSZ.Analysis.Symplectic.OrthogonalSum.grade_eigen, BMSZ.Analysis.Symplectic.OrthogonalSum.conjugate_eigen, BMSZ.Analysis.Symplectic.OrthogonalSum.grade_decomposition, BMSZ.Analysis.Symplectic.OrthogonalSum.extendPart, BMSZ.Analysis.Symplectic.OrthogonalSum.extend, BMSZ.Analysis.Symplectic.OrthogonalSum.extend_pos, BMSZ.Analysis.Symplectic.OrthogonalSum.extend_neg, BMSZ.Analysis.Symplectic.OrthogonalSum.extend_J, BMSZ.Analysis.Symplectic.OrthogonalSum.extend_S, BMSZ.Analysis.Symplectic.OrthogonalSum.grade_pair, BMSZ.Analysis.Symplectic.OrthogonalSum.extend_B, BMSZ.Analysis.Symplectic.OrthogonalSum.extend_square, BMSZ.Analysis.Symplectic.OrthogonalSum.compact_square}
+  \leanok
+  \uses{lem:general_blockdet}
+  For $d=-1$ every element of the compact matrix group has a
+  square root in the same compact group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose square roots on the finite spectrum of the positive
+  grade action. The restriction of this function to the spectrum
+  is continuous and has modulus one. Unitary functional calculus
+  gives a unitary square root $v$. Extend by $x+Jy\mapsto
+  vx+Jvy$ for $x,y\in V_+$. The two summands are complementary
+  and isotropic. Preservation of the Hermitian metric on $V_+$
+  gives the mixed bilinear identity. The extension commutes with
+  $J$ and $S$, and squares to the given transformation.
+\end{proof}
+
+\begin{theorem}[Restriction of the compact character]
+  \label{thm:general_zeta}
+  \lean{BMSZ.Analysis.Symplectic.Two.unitaryGrade, BMSZ.Analysis.Symplectic.Two.imbalance, BMSZ.Analysis.Symplectic.Two.exponent, BMSZ.Analysis.Symplectic.Two.gradeDet, BMSZ.Analysis.Symplectic.Two.CompactLine, BMSZ.Analysis.Symplectic.Two.CompactLine.ne, BMSZ.Analysis.Symplectic.Two.CompactLine.deck, BMSZ.Analysis.Symplectic.Two.CompactLine.square_deck, BMSZ.Analysis.Symplectic.Two.CompactLine.lift}
+  \lean{BMSZ.Analysis.Symplectic.Two.Blocks, BMSZ.Analysis.Symplectic.Two.Blocks.compact, BMSZ.Analysis.Symplectic.Two.Blocks.ker, BMSZ.Analysis.Symplectic.Two.Blocks.det, BMSZ.Analysis.Symplectic.Two.Blocks.line, BMSZ.Analysis.Symplectic.Two.CompactLine.deck_eq, BMSZ.Analysis.Symplectic.Two.CompactLine.central, BMSZ.Analysis.Symplectic.Two.CompactLine.involution, BMSZ.Analysis.Symplectic.Two.CompactLine.commute_sq, BMSZ.Analysis.Symplectic.Two.Blocks.proj_commute, BMSZ.Analysis.Symplectic.Two.Blocks.commute}
+  \lean{BMSZ.Analysis.Symplectic.Two.zeta, BMSZ.Analysis.Symplectic.Two.exponent_zero, BMSZ.Analysis.Symplectic.Two.exponent_balanced, BMSZ.Analysis.Symplectic.Two.imbalance_ambient, BMSZ.Analysis.Symplectic.Two.exponent_ambient, BMSZ.Analysis.Symplectic.Two.ambient_kind, BMSZ.Analysis.Symplectic.Two.ambient_inactive, BMSZ.Analysis.Symplectic.Two.zeta_product, BMSZ.Analysis.Symplectic.Two.zeta_one_balanced}
+  \leanok
+  \uses{lem:general_square,lem:balanced_polar}
+  Use the genuine square root of $D_V$ in type $\widetilde C$,
+  and $D_V$ in types $C,D^*$. Denote these lines by $d_V$ and
+  put $\Delta(V)=p_V-q_V$. Write $m_V(a)=a$ for $\widetilde C$,
+  $a/2$ for $C,D^*$ and zero in the remaining types.
+  With the corrected target sign in Section 4.3,
+  \[
+   \zeta_{P,Q}(h,g)=d_P(h)^{-m_P(\Delta(Q))}
+                     d_Q(g)^{m_Q(\Delta(P))}.
+  \]
+  The two block embeddings commute and on compact elements
+  \[
+   \zeta_{W,P}(j(g)\iota(y),h)=
+        \zeta_{P,Q}(h,g)\zeta_{T,P}(y,h).
+  \]
+  Use surjective projections for the two smaller groups, faithful
+  matrix action for the linear ambient group and injective block
+  inclusions for the metaplectic ambient group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the covering case factor a compact lift as a kernel
+  element times a square. The determinant identity handles the
+  square. The unique nonidentity kernel element has character
+  $-1$ and both inclusions preserve that sign by injectivity.
+  For arbitrary elements the commutator of the lifts comes from
+  the central kernel of exponent two, so squares commute with the
+  opposite block. Polar decomposition reduces the claim to compact
+  elements. Finally use $\Delta(W)=\Delta(T)-\Delta(Q)$.
+  The signature parities give additivity of the half exponents
+  where needed. In the doubled orthogonal group paired with
+  $\widetilde C$ the exponent is even.
+\end{proof}
+
+\begin{theorem}[The oscillator identity used in (7.8)]
+  \label{thm:general_tensor}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.change, BMSZ.Analysis.Heisenberg.Kernel.change_vacuum, BMSZ.Analysis.Heisenberg.Kernel.undo_change}
+  \lean{BMSZ.Analysis.Symplectic.OrthogonalSum, BMSZ.Analysis.Symplectic.Two.Normalized, BMSZ.Analysis.Symplectic.Two.Normalized.value, BMSZ.Analysis.Symplectic.Two.Normalization, BMSZ.Analysis.Symplectic.Two.Normalization.data, BMSZ.Analysis.Symplectic.Two.SumData.tensor, BMSZ.Analysis.Symplectic.Two.Normalization.tensor}
+  \leanok
+  \uses{thm:general_zeta,thm:schwartz_motion,lem:general_sum,thm:general_joint}
+  Assume the individual normalizations of Lemma 6.2 for the
+  three Schr\"odinger realizations, with the corrected characters.
+  Under the defining space hypotheses above and surjectivity
+  for the middle group the tensor identification used in
+  Proposition 7.4 can be constructed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Rotate the adapted frame of the doubled oscillator.
+  The rotation fixes the Gaussian and preserves the vacuum
+  coefficient. The block identity gives the Heisenberg motion and
+  the preceding theorem identifies the compact scalar. The lower
+  vacuum estimate permits cancellation. Apply the tensor
+  restriction result and undo the rotation.
+\end{proof}
+
+\section{The corrected comparison for two successive lifts}
+
+\begin{definition}[Inputs of the comparison]
+  \label{def:general_data}
+  \lean{BMSZ.Analysis.Symplectic.Two.Realization, BMSZ.Analysis.Symplectic.Two.SumData, BMSZ.Analysis.Symplectic.Two.Averages.Tests, BMSZ.Analysis.Symplectic.Two.Averages.Matching, BMSZ.Analysis.Symplectic.Two.Conclusions, BMSZ.Analysis.Symplectic.Two.Corrected}
+  \leanok
+  \uses{thm:general_tensor,thm:two_construction,thm:cartan_jacobian,thm:spherical_roots}
+  Use three defining pairs for the two lifts and the doubled
+  group, the spherical bounds on the source, intermediate and ambient
+  groups, and the two Cartan integration formulas. The doubled space
+  has signature as in Section 7.1. In the metaplectic case use equality
+  of the multiplicities of the two defining weight lists, so that the
+  linear projection in (7.6) is allowed.
+  Supply the orthogonal sum, the defining block actions, the
+  projections to the matrix groups and the individual compact
+  normalizations from Lemma 6.2. The preceding construction gives
+  the common tensor identification.
+\end{definition}
+
+\begin{theorem}[Proposition 7.4 on one completed triple tensor product]
+  \label{thm:general_double}
+  \lean{BMSZ.Analysis.Symplectic.Two.Averages.first_projection, BMSZ.Analysis.Symplectic.Two.Averages.coefficient, BMSZ.Analysis.Symplectic.Two.Averages.second_projection, BMSZ.Analysis.Symplectic.Two.Averages.first_bound, BMSZ.Analysis.Symplectic.Two.Averages.first_test, BMSZ.Analysis.Symplectic.Two.Averages.conclusions, BMSZ.Analysis.Symplectic.Two.Realization.proposition_7_4, BMSZ.Analysis.Symplectic.Two.SumData.tensor, BMSZ.Analysis.Symplectic.Two.SumData.proposition_7_4, BMSZ.Analysis.Symplectic.Two.Normalization.proposition_7_4}
+  \leanok
+  \uses{def:general_data,thm:general_single,thm:two_convergence,thm:common_radical}
+  Let the original pairing be continuous, its representation strongly
+  continuous and $\mu$-bounded. If
+  \[
+                 D>0,\qquad E>0,\qquad D+E>\delta ,
+  \]
+  all four convergence claims hold. The two full lifts map openly and
+  equivariantly to the corresponding integral lifts. Equation (7.8)
+  is absolutely convergent on the completed tensor spaces. Both orders
+  give the same pairing there and (7.7) is a topological intertwining
+  isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the compact frames and apply the joint estimate to all
+  three pairs. The first and reverse losses are respectively $L(D)$
+  and $L(E)$, and $E>L(D)$ and $D>L(E)$. The scalar restriction
+  criterion supplies the tensor identification. Apply Fubini on the
+  triple product. The two quotient presentations have the same pulled
+  back radical. Checking one representative in each class proves both
+  action identities and the two projections.
+\end{proof}
+
+\begin{corollary}[The analytic terms of Theorem 7.12]
+  \label{cor:general_split_double}
+  \lean{BMSZ.Analysis.Symplectic.Two.Realization.split, BMSZ.Analysis.Symplectic.Two.SumData.split, BMSZ.Analysis.Symplectic.Two.Normalization.split, BMSZ.Analysis.Symplectic.Two.Realization.smaller}
+  \leanok
+  \uses{thm:general_double,thm:actual_split,cor:actual_residual}
+  For all unitary twists the hypothesis $\mu>-\kappa-1$ in
+  Theorem 7.12 gives the preceding comparison. In the smaller $C^*$
+  family the second lift even satisfies the overconvergence test.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Substitute the sizes from (7.20) in the three margins. For the
+  smaller family replace them by $D-2$ and $6$. Apply the strict tests.
+  The smaller family still enters (d) by full coinvariants.
+\end{proof}
+
+\section{The reverse inner integral and Lemma 7.10}
+
+\begin{lemma}[Positivity without a choice of lifted paths]
+  \label{lem:general_axis}
+  \lean{BMSZ.Analysis.Symplectic.Axis.conjugated, BMSZ.Analysis.Symplectic.Axis.real_square, BMSZ.Analysis.Symplectic.Axis.of_polar, BMSZ.Analysis.Symplectic.Axis.positive_eigen, BMSZ.Analysis.Symplectic.Axis.right_polar, BMSZ.Analysis.Symplectic.Axis.inv_compact, BMSZ.Analysis.Symplectic.Axis.on_fibre, BMSZ.Analysis.Symplectic.Axis.real_value, BMSZ.Analysis.Symplectic.Axis.vacuum_positive}
+  \leanok
+  \uses{thm:general_tensor,thm:heisenberg_vacuum,lem:balanced_polar}
+  Let $v$ be the unit Gaussian in the doubled realization.
+  Assume that the inverse image of the middle compact group
+  fixes $v$. For every lift $h$ the coefficient
+  $\langle\omega(1,h)v,v\rangle$ is strictly positive.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the matrix image as $kc^2$ by polar decomposition.
+  Take any lift $u$ of $c$. Compact invariance makes the
+  coefficient constant on fibres and permits replacing $h$ by
+  $u^2$. The compact grading conjugates $c$ to $c^{-1}$, so
+  unitarity makes the coefficient at $u$ real. On the Howe
+  space postcomposition by $c$ is positive, since an eigenmap
+  can be evaluated at a point with nonzero image. Diagonalize by
+  one rotation fixing $v$. The operator is a dilation times a
+  unit scalar. Its real coefficient at $u$ forces the square
+  of this scalar to be one. Hence the coefficient at $u^2$ is
+  a product of positive Gaussian integrals.
+\end{proof}
+
+\begin{theorem}[The reverse integral on the same tensor product]
+  \label{thm:general_rallis}
+  \lean{BMSZ.Analysis.StarExact.residual, BMSZ.Analysis.StarExact.stage_of_irreducible, BMSZ.Analysis.StarExact.Stage.iso}
+  \lean{BMSZ.Analysis.Symplectic.trivialFull, BMSZ.Analysis.Symplectic.Rallis.projection, BMSZ.Analysis.Symplectic.Rallis.formula, BMSZ.Analysis.Symplectic.Rallis.nonzero, BMSZ.Analysis.Symplectic.Rallis.translated, BMSZ.Analysis.Symplectic.Rallis.stage}
+  \lean{BMSZ.Analysis.Symplectic.Two.Normalization.fixed, BMSZ.Analysis.Symplectic.Two.Normalization.positive, BMSZ.Analysis.Symplectic.Two.Normalization.on_fibre, BMSZ.Analysis.Symplectic.Two.Averages.vacuum_integrable, BMSZ.Analysis.Symplectic.Two.Realization.trivial, BMSZ.Analysis.Symplectic.Two.Identified, BMSZ.Analysis.Symplectic.Two.lemma_7_10}
+  \leanok
+  \uses{lem:general_axis,lem:positive_rallis,thm:general_double}
+  In the split setting of Lemma 7.9, take a nonzero Haar
+  measure and assume irreducibility of the corresponding full
+  lift in part (e). For the trivial input there is overconvergence.
+  Writing $X$ for the oscillator tensor identification and $P$
+  for the reverse inner pairing in (7.8), the map
+  \[
+     z\longmapsto [X^{-1}z]\quad\text{in}\quad
+     (\mathcal S_1\widehat\otimes\mathcal S_2)/\ker P
+  \]
+  induces an equivariant topological isomorphism from the
+  Hausdorff coinvariants of the doubled oscillator. The action
+  of the middle group on this oscillator is constant on fibres
+  of the projection to the linear group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The balanced ambient signature makes the compact character
+  on the middle group trivial. Positivity fixes the scalar of
+  every implementer along each fibre. The third convergence test
+  has the extra margin of Lemma 7.10. Apply the absolute integral
+  formula to $X^{-1}v$ and its dual counterpart. The integral is
+  strictly positive. Right translation kills the closed span of
+  differences. The remaining kernel is closed and invariant,
+  hence zero by irreducibility and nonvanishing. Openness of the
+  projection gives continuity of the inverse.
+\end{proof}
+
+\begin{theorem}[The two families entering Theorem 7.12]
+  \label{thm:general_member}
+  \lean{BMSZ.Analysis.Symplectic.Two.Appears, BMSZ.Analysis.Symplectic.Two.Appears.member, BMSZ.Analysis.Symplectic.Two.Appears.ambient, BMSZ.Analysis.Symplectic.Two.Appears.margins, BMSZ.Analysis.Symplectic.Two.Appears.over_test, BMSZ.Analysis.Symplectic.Two.Normalization.summand}
+  \leanok
+  \uses{thm:general_rallis,cor:general_split_double}
+  Under the unchanged threshold $\mu>-\kappa-1$, each
+  unitary twist at size $k$ and each smaller term at size
+  $k-2$ in part (d) admits one common construction of (7.7)
+  and the preceding identification of its inner integral.
+  The second lift is convergent in both rows. In the smaller
+  row it is overconvergent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitution of the two signatures gives a balanced ambient
+  space of the prescribed dimension in either row. Apply the
+  two preceding results to the same integral witnesses. For the
+  second lift, the additional margin is automatic in the smaller
+  row. In the main row it follows from $\mu>-\kappa$ in types
+  $B,C^*$ and from the original threshold in the other types.
+\end{proof}
+
+\section{Recovering the compact vacuum character from Weyl evolution}
+
+The order of the factors is $V,W$, and the action on
+$\operatorname{Hom}(V,W)$ is $f\mapsto g f h^{-1}$. We use the
+annihilation space $X$ of eigenvalue $-i$ as in Theorem~\ref{thm:heisenberg_vacuum}.
+The correction of the first exponent in Section~4.3 is the one in
+Theorem~\ref{thm:general_zeta}. The purpose of this section is to specify
+the external lift convention separately from the value on the vacuum.
+
+\begin{proposition}
+  \label{prop:compact_vacuum_lines}
+  \lean{BMSZ.Analysis.Symplectic.Two.CompactLine.cover, BMSZ.Analysis.Symplectic.Two.CompactLine.Metaplectic, BMSZ.Analysis.Symplectic.Two.CompactLine.canonical, BMSZ.Analysis.Symplectic.Two.CompactLine.unique, BMSZ.Analysis.Symplectic.Two.Standard, BMSZ.Analysis.Symplectic.Two.Standard.matrix, BMSZ.Analysis.Symplectic.Two.Standard.projection, BMSZ.Analysis.Symplectic.Two.Fock.positive_grade}
+  \leanok
+  \uses{def:cartan_match, lem:general_blockdet, lem:general_square}
+  Write $D_V(h)$ for the determinant on the positive grade.
+  On the three types $C,\widetilde C,D^*$ this is the $+i$
+  eigenspace of $L$. A standard defining projection is onto, faithful
+  in the linear cases, with the two signs and dimensions matched
+  to the signature. In type $\widetilde C$ use the usual compact
+  metaplectic model over the matrix group,
+  \[
+    \{(h,u)\in K_{\rm mat}\times\mathbb C^\times : u^2=D_V(h)\}.
+  \]
+  These data construct the compact line. Its character is uniquely
+  determined on the three indicated types.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The positive extension of $h$ by the identity on the other grade
+  respects products. The determinant therefore defines a character.
+  Take the second coordinate in the displayed group in type $\widetilde C$,
+  the determinant in $C,D^*$ and the trivial line elsewhere.
+  The pullback coordinate is faithful over the identity.
+  Any two genuine choices agree on the kernel and on squares.
+  By Lemma~\ref{lem:general_square} these generate the compact preimage.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:compact_vacuum_det}
+  \lean{BMSZ.Analysis.Symplectic.Two.Fock.det_homEnd, BMSZ.Analysis.Symplectic.Two.Fock.split, BMSZ.Analysis.Symplectic.Two.Fock.inverse, BMSZ.Analysis.Symplectic.Two.Fock.inverse_det, BMSZ.Analysis.Symplectic.Two.Fock.coordinates, BMSZ.Analysis.Symplectic.Two.Fock.det_coordinates, BMSZ.Analysis.Symplectic.Two.Fock.squareValue, BMSZ.Analysis.Symplectic.Two.Fock.zeta_square}
+  \leanok
+  \uses{prop:compact_vacuum_lines, thm:general_zeta, prop:symplectic_frame}
+  Put $\delta(h)=\det_V h$ and $\delta(g)=\det_W g$. For signatures
+  $(p,q),(p',q')$ and compact $h,g$ let $R(h,g)$ be the inverse
+  action $f\mapsto g^{-1}fh$ on $X$. Then
+  \[
+    X=\operatorname{Hom}(V_+,W_-)\oplus\operatorname{Hom}(V_-,W_+),
+    \qquad
+    \zeta(h,g)^2=\det R(h,g)\,\delta(h)^{p'}\delta(g)^p.
+  \]
+  The formula covers dual types and the pair $D,\widetilde C$ in
+  either order. In the latter case the deck character is trivial.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In an adapted frame the directions $(z,-iz)$ are exactly the
+  $-i$ eigenspace. Restrict an element of $X$ to the two grades and
+  recombine it using the grading projectors. On a Hom space the
+  determinant of precomposition is the determinant of the domain
+  operator raised to the target dimension, by taking rows in the
+  dual basis. Columns give the corresponding rule for postcomposition.
+  Multiplying on both blocks shows that the first unitary factor
+  contributes $D_V(h)^{q'-p'}$ and the second contributes
+  $D_W(g)^{p-q}$. The opposite grade determinant is the inverse
+  in each case. On an orthogonal or quaternionic symplectic factor
+  the opposite signature is balanced. Its contribution is the
+  indicated power of the full determinant, which squares to one by
+  the invariant bilinear form. The two full determinant factors
+  cancel these contributions in the ordinary splitting.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:compact_vacuum_evolution}
+  \lean{BMSZ.Analysis.Symplectic.Two.Fock.annihilate_create, BMSZ.Analysis.Symplectic.Two.Fock.weyl, BMSZ.Analysis.Symplectic.Two.Fock.weyl_vacuum, BMSZ.Analysis.Symplectic.Two.Fock.jacobi_one, BMSZ.Analysis.Symplectic.Two.Fock.jacobi, BMSZ.Analysis.Symplectic.Two.Fock.Evolution, BMSZ.Analysis.Symplectic.Two.Fock.Evolution.pointwise, BMSZ.Analysis.Symplectic.Two.Fock.Evolution.eigenvalue}
+  \leanok
+  \uses{thm:heisenberg_vacuum, lem:compact_vacuum_det}
+  In the real Schwartz model write
+  $a_i=\sqrt2(\partial_i+x_i)$, $c_i=\sqrt2(\partial_i-x_i)$.
+  An evolution consists of invertible matrices $M(t)$ and linear
+  operators $U(t)$ on Schwartz vectors starting at the identity, with
+  \[
+    M'=A M,\qquad U'=U\,\mathcal W(A),\qquad
+    \mathcal W(A)=-\tfrac18\sum_{i,j} A_{ij}(a_i c_j+c_j a_i).
+  \]
+  The operator equation is required only pointwise on vectors
+  and position variables. For the Gaussian vacuum $v$,
+  $(U(t)v)(x)^2=v(x)^2\det M(t)$. In particular every vacuum
+  eigenvalue at the endpoint squares to $\det M(1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiating the Gaussian gives $a_i v=0$ and
+  $a_i c_j v=-4\delta_{ij}v$. Thus $\mathcal W(A)v=(\operatorname{tr} A)v/2$.
+  In the Leibniz formula for the determinant at the identity a
+  nonidentity permutation moves at least two indices, so its first
+  derivative vanishes. The identity permutation contributes the
+  trace. At any other parameter $s$ apply this calculation to
+  $M(t)M(s)^{-1}$ at $s$ to get
+  $(\det M)'=(\operatorname{tr}A)\det M$.
+  The derivative of $(U(t)v)(x)^2/\det M(t)$ therefore vanishes
+  everywhere. Evaluate at zero, then choose any point where $v$ is nonzero.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:compact_vacuum_inactive}
+  \lean{BMSZ.Analysis.Symplectic.Two.Inactive.square, BMSZ.Analysis.Symplectic.Two.Inactive.smaller, BMSZ.Analysis.Symplectic.Two.Inactive.remove_pair, BMSZ.Analysis.Symplectic.Two.Inactive.RealUnit.rotate, BMSZ.Analysis.Symplectic.Two.Inactive.generate, BMSZ.Analysis.Symplectic.Two.Fock.odd_involution, BMSZ.Analysis.Symplectic.Two.Fock.extend_from_even, BMSZ.Analysis.Symplectic.Two.Fock.inactive}
+  \leanok
+  \uses{thm:cartan_conjugacy, prop:compact_vacuum_lines}
+  For $d=1$ the compact matrix group is generated by squares and,
+  in the real orthogonal case, reflections in real homogeneous lines.
+  Such reflections within a grade are conjugate. If the determinant
+  takes the value $-1$, some compact involution has that determinant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a compact $k$ put $p=1+k$. When $p$ is invertible, the unitary
+  normalization $p(p^*p)^{-1/2}$ is compact and squares to $k$ because
+  $k p^*p=p^2$. Otherwise choose a homogeneous line in $\ker p$.
+  In the real case one can take a real unit vector $x$ there and
+  reflect in its line. In the quaternionic case $x,Jx$ are orthogonal.
+  Apply opposite phases $i,-i$ on their lines, and use the square of
+  this compact operation. In both cases the resulting correction $r$
+  satisfies $\operatorname{im}(r-1)\subset\ker p$ and $rx=-x$.
+  If $(1+rk)y=0$ then $py\in\ker p$. The image of $p$ is orthogonal
+  to this kernel, so $py=0$. The new kernel excludes $x$ and induction
+  on the dimension proves generation. The reflection in the difference
+  of two distinct real unit vectors in the same grade exchanges them.
+  Finally the determinant is one on all squares, proving the last
+  assertion by generation.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:compact_vacuum_square}
+  \lean{BMSZ.Analysis.Symplectic.Two.Fock.vacuum_line, BMSZ.Analysis.Symplectic.Two.Fock.vacuum_mul, BMSZ.Analysis.Symplectic.Two.Fock.Lift, BMSZ.Analysis.Symplectic.Two.Fock.Lift.square, BMSZ.Analysis.Symplectic.Two.Fock.Weyl, BMSZ.Analysis.Symplectic.Two.Fock.Weyl.square}
+  \leanok
+  \uses{lem:heisenberg_rotation, lem:compact_vacuum_evolution, lem:compact_vacuum_det, lem:compact_vacuum_inactive}
+  For a covariant dual pair the vacuum is a compact eigenline.
+  Denote its scalar by $\chi(h,g)$. For each individual compact
+  factor with full determinant one assume the metaplectic realization
+  by a Weyl evolution, with endpoint $M(1)$ representing $R$ in
+  the adapted coordinates and $U(1)$ equal up to sign to the given
+  operator on all Schwartz vectors. Then on the entire compact group
+  \[
+    \chi(h,g)^2=\det R(h,g)\,\delta(h)^{p'}\delta(g)^p.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The compact transformation commutes with the quarter turn.
+  Covariance and the vacuum kernel theorem give a scalar of modulus
+  one, multiplicative on the compact group. The evolution calculation
+  gives the square on each determinant-one factor.
+  For a determinant-minus element choose the involution from
+  Lemma~\ref{lem:compact_vacuum_inactive}. Its lift still squares to
+  the identity since that group is linear. Multiplication by it
+  reduces the assertion to determinant one. The required square
+  is one on this side by the balanced opposite signature.
+  Multiply the two identities.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:compact_vacuum}
+  \lean{BMSZ.Analysis.Symplectic.Two.Fock.deck_involution, BMSZ.Analysis.Symplectic.Two.Fock.force_deck, BMSZ.Analysis.Symplectic.Two.Fock.metaplectic_sign, BMSZ.Analysis.Symplectic.Two.Fock.Data, BMSZ.Analysis.Symplectic.Two.Fock.normalized_iff, BMSZ.Analysis.Symplectic.Two.Fock.OscillatorInput, BMSZ.Analysis.Symplectic.Two.Fock.OscillatorInput.normalized, BMSZ.Analysis.Symplectic.Two.Fock.matching_ambient, BMSZ.Analysis.Symplectic.Two.Normalization.ofOscillator, BMSZ.Analysis.Symplectic.Two.Fock.oscillator_tensor}
+  \leanok
+  \uses{prop:compact_vacuum_square, lem:compact_vacuum_inactive, lem:general_square, thm:general_tensor}
+  Assume the Weyl realization of Proposition~\ref{prop:compact_vacuum_square}.
+  In each nonempty real orthogonal grade use the ordinary splitting on
+  one reflection, meaning an orthogonal change of position coordinates
+  in a compact frame. In metaplectic rank zero let the deck element
+  act by $(-1)^{\dim(\mathrm{other})}$. These conventions imply the
+  corrected normalization in Lemma~6.2,
+  \[
+          \chi(h,g)=d_V(h)^{-m_V(p'-q')}\,d_W(g)^{m_W(p-q)}.
+  \]
+  In particular the three oscillator inputs and the block embeddings
+  suffice for the tensor identity of Section~7.1. The external inputs
+  concern the realization of the oscillators and their splittings.
+  Existence of those realizations for all dual pairs is not asserted here.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An orthogonal substitution fixes the Gaussian, and a compact
+  frame change preserves its line. The square and reflection
+  values therefore determine the character on the nonunitary
+  grades by Lemma~\ref{lem:compact_vacuum_inactive}. On a unitary
+  grade a compact lift is a kernel element times a square.
+  In positive metaplectic rank reverse one unitary coordinate on
+  the positive grade and extend by conjugation. This involution
+  has positive-grade determinant $-1$. Its lift squares to the deck
+  element, whose scalar is thereby forced. It is $-1$ against an
+  odd orthogonal space and $+1$ against an even one. This explains
+  why the ambient pair after adding two odd orthogonal spaces uses
+  the latter sign despite the shared metaplectic group.
+  The remaining rank-zero sign is the stated convention.
+  Conversely the displayed formula recovers the square, reflection
+  values and zero-rank sign exactly. Apply the resulting three
+  normalizations to Theorem~\ref{thm:general_tensor}.
+\end{proof}

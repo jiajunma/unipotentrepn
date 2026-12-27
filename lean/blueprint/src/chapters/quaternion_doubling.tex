@@ -1,0 +1,1060 @@
+\chapter{The enlarged lift and the principal series}
+\label{chap:quaternion_doubling}
+
+\section{The two orthogonal dimensions}
+
+\begin{lemma}[Maximal singular vectors for a skew form]
+  \label{lem:witt_datum}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Datum, BMSZ.Analysis.Principal.Model.Witt.Datum.G, BMSZ.Analysis.Principal.Model.Witt.Datum.K, BMSZ.Analysis.Principal.Model.Witt.Datum.closed_G, BMSZ.Analysis.Principal.Model.Witt.Datum.closed_K}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Datum.unit_compact, BMSZ.Analysis.Principal.Model.Witt.Datum.compact_bound, BMSZ.Analysis.Principal.Model.Witt.Datum.compact_J, BMSZ.Analysis.Principal.Model.Witt.Datum.principal, BMSZ.Analysis.Principal.Model.Witt.Datum.eigen, BMSZ.Analysis.Principal.Model.Witt.Datum.singular, BMSZ.Analysis.Principal.Model.Witt.Datum.singular_J, BMSZ.Analysis.Principal.Model.Witt.Datum.singular_null}
+  \leanok
+  \uses{lem:principal_witt}
+  Let $X$ be a nonzero finite dimensional real vector space with positive
+  inner product, orthogonal $J$ satisfying $J^2=-1$, and real linear
+  operators $R_q$ indexed by quaternions. Let $G$ preserve
+  $(x,Jy)$ and commute with the $R_q$, and let $K$ be its subgroup
+  preserving $(x,y)$. Then $G$ is locally compact and $K$ is compact.
+  Each $g\in G$ has a unit vector $x$ and a real $r\geq 0$ with
+  \[
+      (gx,gy)=e^{2r}(x,y),\qquad
+      (gy,gy)\leq e^{2r}(y,y),\qquad
+      gJx=e^{-2r}Jgx.
+  \]
+  For $r=0$ one has $g\in K$. For $r>0$ and $R_qJ=JR_q$
+  one has $(x,R_qJx)=0$ for every $q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Realize the group by closed equations on pairs of inverse linear maps.
+  Equivalence of norms bounds both coordinates of its orthogonal subgroup.
+  Maximize the squared length of $gx$ on the unit sphere.
+  Expanding the maximality inequality on $y+tx$ for all real $t$
+  gives the first equality by cancelling the quadratic term. The inequality
+  $2(y,y)\leq(gy,gy)+(gJy,gJy)$ follows by squaring $gy+JgJy$.
+  It gives the lower bound $1$ for the maximum and forces equality
+  for all $y$ when that maximum is $1$. Write the maximum as $e^{2r}$.
+  Pairing with arbitrary $gy$ gives the formula for $gJx$ by skew
+  invariance. Apply the first equality to $R_qJx$ and use skew
+  invariance again. The two factors $e^{-2r}$ and $e^{2r}$ are distinct
+  for $r>0$.
+\end{proof}
+
+\subsection{The doubled skew space and its two Cartan coordinates}
+
+\begin{lemma}[Unit null vectors over the quaternions]
+  \label{lem:quaternion_transitive}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian, BMSZ.Analysis.Principal.Model.Witt.Hermitian.size_zero, BMSZ.Analysis.Principal.Model.Witt.Hermitian.test, BMSZ.Analysis.Principal.Model.Witt.Hermitian.null}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.self, BMSZ.Analysis.Principal.Model.Witt.Hermitian.left, BMSZ.Analysis.Principal.Model.Witt.Hermitian.left_add, BMSZ.Analysis.Principal.Model.Witt.Hermitian.neg}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.left_neg, BMSZ.Analysis.Principal.Model.Witt.Hermitian.sub, BMSZ.Analysis.Principal.Model.Witt.Hermitian.left_sub, BMSZ.Analysis.Principal.Model.Witt.Hermitian.zero}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.zero_left, BMSZ.Analysis.Principal.Model.Witt.Hermitian.positive, BMSZ.Analysis.Principal.Model.Witt.Hermitian.ext, BMSZ.Analysis.Principal.Model.Witt.Hermitian.skew}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.R_e, BMSZ.Analysis.Principal.Model.Witt.Hermitian.R_zero, BMSZ.Analysis.Principal.Model.Witt.Hermitian.R_add, BMSZ.Analysis.Principal.Model.Witt.Hermitian.R_scale}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.R_neg, BMSZ.Analysis.Principal.Model.Witt.Hermitian.R_mul, BMSZ.Analysis.Principal.Model.Witt.Hermitian.R_J, BMSZ.Analysis.Principal.Model.Witt.Hermitian.compact}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.ii, BMSZ.Analysis.Principal.Model.Witt.Hermitian.jj, BMSZ.Analysis.Principal.Model.Witt.Hermitian.ii_square, BMSZ.Analysis.Principal.Model.Witt.Hermitian.jj_square}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.adj_ii, BMSZ.Analysis.Principal.Model.Witt.Hermitian.adj_jj, BMSZ.Analysis.Principal.Model.Witt.Hermitian.ij, BMSZ.Analysis.Principal.Model.Witt.Hermitian.inverse}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.Plus, BMSZ.Analysis.Principal.Model.Witt.Hermitian.commute, BMSZ.Analysis.Principal.Model.Witt.Hermitian.invariance, BMSZ.Analysis.Principal.Model.Witt.Hermitian.retract}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.retract_eq, BMSZ.Analysis.Principal.Model.Witt.Hermitian.retract_right, BMSZ.Analysis.Principal.Model.Witt.Hermitian.retract_J, BMSZ.Analysis.Principal.Model.Witt.Hermitian.retract_inner}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.reflection, BMSZ.Analysis.Principal.Model.Witt.Hermitian.reflection_eq, BMSZ.Analysis.Principal.Model.Witt.Hermitian.reflection_iso, BMSZ.Analysis.Principal.Model.Witt.Hermitian.lift}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.lift_apply, BMSZ.Analysis.Principal.Model.Witt.Hermitian.difference, BMSZ.Analysis.Principal.Model.Witt.Hermitian.correction, BMSZ.Analysis.Principal.Model.Witt.Hermitian.inverse_comm}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.move_plus, BMSZ.Analysis.Principal.Model.Witt.Hermitian.unit_ii, BMSZ.Analysis.Principal.Model.Witt.Hermitian.first, BMSZ.Analysis.Principal.Model.Witt.Hermitian.second}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.first_plus, BMSZ.Analysis.Principal.Model.Witt.Hermitian.second_plus, BMSZ.Analysis.Principal.Model.Witt.Hermitian.orthogonal, BMSZ.Analysis.Principal.Model.Witt.Hermitian.recover}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.transitive, BMSZ.Analysis.Principal.Model.Witt.Hermitian.scale_null, BMSZ.Analysis.Principal.Model.Witt.Hermitian.normalize_pair}
+  \leanok
+  \uses{lem:witt_datum,lem:principal_plane_matrix}
+  Equip the real space of Lemma~\ref{lem:witt_datum} with a quaternionic
+  Hermitian product $h$ having the given real part, linear in the second
+  variable for right scalar multiplication. Assume $J$ preserves $h$.
+  Then the compact subgroup acts transitively on the vectors $x$ with
+  $h(x,x)=1$, $h(x,Jx)=0$. Given a principal singular vector $x$ with
+  stretch $e^t>1$ and a fixed unit null vector $e$, there exist
+  $k,l\in K$ with
+  \[
+    kgl(e)=e^t e,\qquad kgl(Je)=e^{-t}Je .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equality of the real parts of $p u$ and $q u$ for all quaternions
+  $u$ implies $p=q$ by taking $u=\overline{p-q}$. This shows that the
+  real form invariance and right linearity imply skew-Hermitian form
+  invariance. Nondegeneracy gives the right scalar identities and
+  $J(xq)=(Jx)q$.
+
+  On the subspace $Jx=xi$ let $x,y$ have the same length.
+  For $p=x-y\ne0$ set $d=h(p,x)$, so $d+\bar d=h(p,p)>0$ and
+  $d$ commutes with $i$. Write $q=d^{-1}$. The map
+  $T(v)=v-pq\,h(p,v)$ carries $x$ to $y$ and fixes vectors
+  perpendicular to both. It commutes with $J$ since
+  $h(p,Jv)=i h(p,v)$. Expanding $h(Tv,Tw)$ gives $h(v,w)$
+  by $\bar q h(p,p)q=q+\bar q$. Take the identity for $x=y$.
+
+  A unit null vector $x$ gives the ordered pair
+  $x-(Jx)i,\ (x+(Jx)i)j$ in this subspace. Its two entries are
+  orthogonal of squared norm two. Subtracting the second entry
+  multiplied on the right by $j$ from the first recovers $2x$.
+  Move the first entries and then the second entries, fixing the
+  matched first entry. Finally apply transitivity to $x$ and to
+  $e^{-t}gx$, both unit null vectors by the paired singular-vector
+  identities. The same identities give the action on $Je$.
+\end{proof}
+
+\begin{lemma}[The two standard plane inclusions]
+  \label{lem:quaternion_four_group}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Space, BMSZ.Analysis.Principal.Model.QFour.J₂, BMSZ.Analysis.Principal.Model.QFour.J, BMSZ.Analysis.Principal.Model.QFour.dot}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.right₂, BMSZ.Analysis.Principal.Model.QFour.right, BMSZ.Analysis.Principal.Model.QFour.positive, BMSZ.Analysis.Principal.Model.QFour.datum}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.G, BMSZ.Analysis.Principal.Model.QFour.K, BMSZ.Analysis.Principal.Model.QFour.act, BMSZ.Analysis.Principal.Model.QFour.act_one}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.act_mul, BMSZ.Analysis.Principal.Model.QFour.act_inv, BMSZ.Analysis.Principal.Model.QFour.act_cont, BMSZ.Analysis.Principal.Model.QFour.act_right}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.preserves, BMSZ.Analysis.Principal.Model.QFour.dot_compact, BMSZ.Analysis.Principal.Model.QFour.act_ext, BMSZ.Analysis.Principal.Model.QFour.J₂_eq}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.plane_skew, BMSZ.Analysis.Principal.Model.QFour.plane_comm, BMSZ.Analysis.Principal.Model.QFour.blockOp, BMSZ.Analysis.Principal.Model.QFour.blockOp_apply}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.plane_cont, BMSZ.Analysis.Principal.Model.QFour.blockOp_cont, BMSZ.Analysis.Principal.Model.QFour.block, BMSZ.Analysis.Principal.Model.QFour.act_block}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.block_one, BMSZ.Analysis.Principal.Model.QFour.block_mul, BMSZ.Analysis.Principal.Model.QFour.blockHom, BMSZ.Analysis.Principal.Model.QFour.block_cont}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.block_compact, BMSZ.Analysis.Principal.Model.QFour.a, BMSZ.Analysis.Principal.Model.QFour.act_a, BMSZ.Analysis.Principal.Model.QFour.a_zero}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.a_cont, BMSZ.Analysis.Principal.Model.QFour.pair, BMSZ.Analysis.Principal.Model.QFour.form, BMSZ.Analysis.Principal.Model.QFour.pair_real}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.pair_flip, BMSZ.Analysis.Principal.Model.QFour.pair_J, BMSZ.Analysis.Principal.Model.QFour.spaceForm, BMSZ.Analysis.Principal.Model.QFour.fstVec}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.sndVec, BMSZ.Analysis.Principal.Model.QFour.E, BMSZ.Analysis.Principal.Model.QFour.F, BMSZ.Analysis.Principal.Model.QFour.J_E}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.J_F, BMSZ.Analysis.Principal.Model.QFour.form_E, BMSZ.Analysis.Principal.Model.QFour.form_F, BMSZ.Analysis.Principal.Model.QFour.dot_E}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.null_E, BMSZ.Analysis.Principal.Model.QFour.plane_expand, BMSZ.Analysis.Principal.Model.QFour.right₂_zero, BMSZ.Analysis.Principal.Model.QFour.first_expand}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.second_expand, BMSZ.Analysis.Principal.Model.QFour.read, BMSZ.Analysis.Principal.Model.QFour.read_apply, BMSZ.Analysis.Principal.Model.QFour.read_columns}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.mat_ext, BMSZ.Analysis.Principal.Model.QFour.block_injective}
+  \leanok
+  \uses{lem:witt_datum,lem:quaternion_transitive,lem:principal_plane_matrix,thm:principal_witt}
+  On $X=\mathbb H^2\oplus\mathbb H^2$ set
+  $J=J_2\oplus J_2$, $J_2(u,v)=(v,-u)$.
+  Let $G=\mathrm O^*(8)$ consist of the invertible real linear
+  maps commuting with right quaternionic multiplication and
+  preserving $\operatorname{Re}h(x,Jy)$ for the standard product.
+  The equivalent quaternionic matrix condition is preservation
+  of $h(x,Jy)$. The group is locally compact in the topology of
+  the operator and its inverse. The subgroup $K$ preserving
+  $\operatorname{Re}h(x,y)$ is compact. The block action gives a
+  continuous injective homomorphism
+  $\mathrm O^*(4)\times\mathrm O^*(4)\to G$ preserving the compact
+  subgroups. The split axis $a(t)$ acts diagonally with entries
+  $e^{t_0},e^{-t_0},e^{t_1},e^{-t_1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum of the real Euclidean scalar products is the real part
+  of the sum of the two quaternionic Hermitian products.
+  Apply Lemmas~\ref{lem:witt_datum} and~\ref{lem:quaternion_transitive}.
+  The inner product with each standard basis vector recovers its
+  coordinate. Every vector is the sum of the four right scalar
+  multiples of these basis vectors, so the four images determine
+  the full right-linear matrix. On each block the formula for
+  $J_2$ is the skew matrix of Lemma~\ref{lem:principal_plane_matrix}.
+  The two columns recover a block uniquely and multiplication
+  acts by composition. Continuity follows by evaluating the
+  finite-dimensional linear maps on each vector.
+\end{proof}
+
+\begin{theorem}[Cartan decomposition of the doubled group]
+  \label{thm:quaternion_four_kak}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.plane_separate, BMSZ.Analysis.Principal.Model.QFour.J₂_sq, BMSZ.Analysis.Principal.Model.QFour.plane_preserves, BMSZ.Analysis.Principal.Model.QFour.corner}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.second_corner, BMSZ.Analysis.Principal.Model.QFour.second_zero, BMSZ.Analysis.Principal.Model.QFour.first_axis, BMSZ.Analysis.Principal.Model.QFour.split_axis}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.remove_axis, BMSZ.Analysis.Principal.Model.QFour.Sorted, BMSZ.Analysis.Principal.Model.QFour.Double, BMSZ.Analysis.Principal.Model.QFour.Bounded}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Double.compact, BMSZ.Analysis.Principal.Model.QFour.Double.strip, BMSZ.Analysis.Principal.Model.QFour.Bounded.strip, BMSZ.Analysis.Principal.Model.QFour.Double.bound}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.block_double, BMSZ.Analysis.Principal.Model.QFour.second_growth, BMSZ.Analysis.Principal.Model.QFour.decompose, BMSZ.Analysis.Principal.Model.QFour.coord}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.sorted, BMSZ.Analysis.Principal.Model.QFour.kak, BMSZ.Analysis.Principal.Model.QFour.coord_nonneg, BMSZ.Analysis.Principal.Model.QFour.coord_order}
+  \leanok
+  \uses{lem:quaternion_four_group,lem:quaternion_transitive,thm:principal_witt}
+  Every $g\in G$ has a decomposition $g=k\,a(t)\,l$ with $k,l\in K$
+  and $t_0\ge t_1\ge0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a principal singular vector of $g$ and let its stretch
+  be $e^{t_0}\ge1$. At equality $g$ is compact. Otherwise use
+  Lemma~\ref{lem:quaternion_transitive} with $e$ the first basis
+  vector. Right linearity gives the required action on the first
+  Witt plane. Pairing against $e$ and $Je$ shows that the second
+  plane is invariant. Read the resulting $2$ by $2$ matrix $M$
+  from its two columns. The restriction is surjective and preserves
+  the skew form, hence $M^*J_2M=J_2$. Evaluating on the range of
+  $J_2M$ gives $MJ_2M^*=J_2$ as well.
+  Apply the plane Cartan decomposition of Theorem~\ref{thm:principal_witt}
+  to $M$. Its expanding vector has stretch $e^{t_1}$, bounded above
+  by the original principal stretch.
+\end{proof}
+
+\begin{theorem}[Canonical coordinates and restriction to either plane]
+  \label{thm:quaternion_four_coord}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.energy, BMSZ.Analysis.Principal.Model.QFour.energy_axis, BMSZ.Analysis.Principal.Model.QFour.exp_sq, BMSZ.Analysis.Principal.Model.QFour.bound_axis}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.bound_second, BMSZ.Analysis.Principal.Model.QFour.matches_first, BMSZ.Analysis.Principal.Model.QFour.planePlus, BMSZ.Analysis.Principal.Model.QFour.planePlus_inj}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.plane_lower, BMSZ.Analysis.Principal.Model.QFour.intersection, BMSZ.Analysis.Principal.Model.QFour.matches_second, BMSZ.Analysis.Principal.Model.QFour.Double.compare}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Double.unique, BMSZ.Analysis.Principal.Model.QFour.Double.coord_eq, BMSZ.Analysis.Principal.Model.QFour.coord_one, BMSZ.Analysis.Principal.Model.QFour.coord_a}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.coord_compact, BMSZ.Analysis.Principal.Model.QFour.coord_block, BMSZ.Analysis.Principal.Model.QFour.exchangeOp, BMSZ.Analysis.Principal.Model.QFour.exchange}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.act_exchange, BMSZ.Analysis.Principal.Model.QFour.exchange_block, BMSZ.Analysis.Principal.Model.QFour.coord_exchange, BMSZ.Analysis.Principal.Model.QFour.coord_second}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.coord_pair, BMSZ.Analysis.Principal.Model.QFour.axis_abs, BMSZ.Analysis.Principal.Model.QFour.coord_axis, BMSZ.Analysis.Principal.Model.QFour.coord_idem}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.radial_sq, BMSZ.Analysis.Principal.Model.QFour.sorted_closed, BMSZ.Analysis.Principal.Model.QFour.compact_preimage, BMSZ.Analysis.Principal.Model.QFour.test}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.test_cont, BMSZ.Analysis.Principal.Model.QFour.test_max, BMSZ.Analysis.Principal.Model.QFour.coord_bound, BMSZ.Analysis.Principal.Model.QFour.coord_cont}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.coord_proper}
+  \leanok
+  \uses{thm:quaternion_four_kak,thm:principal_witt}
+  The two parameters are unique and give a continuous proper
+  $K$-bi-invariant map $T:G\to\mathbb R^2$ with $T(1)=0$.
+  On a block element $T$ sorts the two plane coordinates in
+  decreasing order. In particular either embedding of $h$ has
+  parameter $(r(h),0)$. For every $u\in\mathbb R^2$, $T(a(u))$
+  is the decreasing rearrangement of $|u_0|,|u_1|$, so it preserves
+  the sum of their squares and $T(a(T(g)))=T(g)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $a(t)=k a(r)l$, the largest stretch gives $t_0=r_0$.
+  On the two expanding axes of $a(t)$ find a nonzero vector whose
+  image by $l$ has first component zero. This follows by comparing
+  real dimensions eight and four. Its stretch under $a(t)$ is at
+  least $e^{t_1}$ and at most $e^{r_1}$. Reverse the roles to obtain
+  equality. Exchanging the two blocks is compact, and each plane
+  has its own sign-reversing Weyl element. This gives all of the
+  formulas on the split axis and the block subgroup.
+
+  The preimage of a compact set is the continuous image of its
+  closed chamber part times two copies of $K$. Conversely, on
+  a compact set of group elements the quantities $\|gk e\|^2$
+  are uniformly bounded for $k\in K$. Some $k$ realizes
+  $e^{2T(g)_0}$, so both coordinates remain in a compact box.
+  Intersect a closed test set with this box and apply compactness
+  of the preimage to obtain continuity on a compact neighborhood
+  of each point.
+\end{proof}
+
+\section{The full oscillator in the reverse order}
+
+\begin{lemma}[A polarization preserved by the group]
+  \label{lem:polarized_action}
+  \lean{BMSZ.Analysis.Heisenberg.Cotangent, BMSZ.Analysis.Heisenberg.Cotangent.sym, BMSZ.Analysis.Heisenberg.Cotangent.op, BMSZ.Analysis.Heisenberg.Cotangent.iso, BMSZ.Analysis.Heisenberg.Cotangent.cov, BMSZ.Analysis.Heisenberg.Cotangent.lift, BMSZ.Analysis.Heisenberg.Cotangent.lift_fixed, BMSZ.Analysis.Heisenberg.Cotangent.lift_unitary, BMSZ.Analysis.Heisenberg.Cotangent.strong}
+  \lean{BMSZ.Analysis.Heisenberg.volume_form, BMSZ.Analysis.Heisenberg.volume_orthogonal, BMSZ.Analysis.Heisenberg.gaussian_positive, BMSZ.Analysis.Heisenberg.Cotangent.positive, BMSZ.Analysis.Heisenberg.Polarized, BMSZ.Analysis.Heisenberg.Polarized.fiber_mul, BMSZ.Analysis.Heisenberg.Polarized.inverse, BMSZ.Analysis.Heisenberg.Polarized.oscillator, BMSZ.Analysis.Heisenberg.Polarized.sym_mul, BMSZ.Analysis.Heisenberg.Polarized.vacuum_positive, BMSZ.Analysis.Heisenberg.Polarized.orthogonal}
+  \leanok
+  \uses{thm:principal_osc,lem:heisenberg_phase}
+  Let $A$ be a continuous linear representation on $\mathbb R^\ell$
+  preserving Lebesgue measure. On the cotangent space let its second
+  action be the inverse transpose. Pullback by the inverse is a
+  strongly continuous Heisenberg lift, with strictly positive Gaussian
+  coefficient. Orthogonal elements fix the Gaussian. Preserving any
+  nondegenerate real bilinear form suffices for the measure condition.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the form as $x^{\mathsf T}Jy$. Testing the invariance on
+  coordinate vectors gives $A^{\mathsf T}JA=J$ and hence
+  $|\det A|=1$. The dot product determines the inverse transpose
+  uniquely and gives the phase equality. Apply the Schwartz
+  pullback estimates to $A^{-1}$ and the Haar change of variables
+  to the pairing. The integrand for the vacuum coefficient is the
+  product of two strictly positive Gaussians, integrable by
+  Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}[The two commuting symplectic actions]
+  \label{lem:four_actions}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.join_vol, BMSZ.Analysis.Principal.Model.Doubled.pack, BMSZ.Analysis.Principal.Model.Doubled.pack_vol, BMSZ.Analysis.Principal.Model.Doubled.pack_dot, BMSZ.Analysis.Principal.Model.Doubled.point, BMSZ.Analysis.Principal.Model.Doubled.surj, BMSZ.Analysis.Principal.Model.Doubled.slice, BMSZ.Analysis.Principal.Model.Doubled.slice_ext, BMSZ.Analysis.Principal.Model.Doubled.Duplicates, BMSZ.Analysis.Principal.Model.Doubled.Duplicates.trans, BMSZ.Analysis.Principal.Model.Doubled.double_turn}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.realize, BMSZ.Analysis.Principal.Model.Doubled.polar, BMSZ.Analysis.Principal.Model.Doubled.polar_unitary, BMSZ.Analysis.Principal.Model.Doubled.polar_point, BMSZ.Analysis.Principal.Model.Doubled.Motion, BMSZ.Analysis.Principal.Model.Doubled.Motion.action, BMSZ.Analysis.Principal.Model.Doubled.Motion.sym_point, BMSZ.Analysis.Principal.Model.Doubled.Motion.isometry, BMSZ.Analysis.Principal.Model.Doubled.symplectic, BMSZ.Analysis.Principal.Model.Doubled.left_compact, BMSZ.Analysis.Principal.Model.Doubled.left_slice}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.skew, BMSZ.Analysis.Principal.Model.Doubled.full_volume, BMSZ.Analysis.Principal.Model.Doubled.orthogonal, BMSZ.Analysis.Principal.Model.Doubled.orth_compact, BMSZ.Analysis.Principal.Model.Doubled.adjoint_action, BMSZ.Analysis.Principal.Model.Doubled.block_dual, BMSZ.Analysis.Principal.Model.Doubled.columns, BMSZ.Analysis.Principal.Model.Doubled.columns_left, BMSZ.Analysis.Principal.Model.Doubled.columns_right, BMSZ.Analysis.Principal.Model.Doubled.columns_ext, BMSZ.Analysis.Principal.Model.Doubled.rows_cols, BMSZ.Analysis.Principal.Model.Doubled.phase_commutation}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.block₁, BMSZ.Analysis.Principal.Model.Doubled.block₂, BMSZ.Analysis.Principal.Model.Doubled.pairWeight, BMSZ.Analysis.Principal.Model.Doubled.left_diag, BMSZ.Analysis.Principal.Model.Doubled.right_diag}
+  \leanok
+  \uses{lem:polarized_action,lem:quaternion_four_group,lem:heisenberg_turn,thm:quaternion_oscillator}
+  Take the sixteen position variables from two copies of the
+  previous plane. There is a simultaneous polarization change
+  restricting on each copy to $U$. It realizes the actions of
+  $G=\mathrm{Sp}(1,1)$ and $\dot H=\mathrm O^*(8)$ in the same
+  Heisenberg space. These automorphisms commute for all elements
+  of $\dot H$, including those mixing the two planes. Restriction
+  to either diagonal block recovers the plane action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Concatenate the two coordinate lists. In the construction by
+  quadratic phases repeat the coordinate masks on the two halves.
+  The two projections together with the center detect equality of
+  points. After changing polarization the two columns are
+  $(q,J^{-1}p)$, with each a quaternionic four-vector.
+  The inverse-transpose equation gives the same $\dot H$-action on
+  both columns. The symplectic group acts by quaternionic matrix
+  multiplication on the right. Right linearity of the four-vector
+  action proves commutation. The identity on a block follows by
+  restricting both the position map and the inverse transpose.
+\end{proof}
+
+\begin{theorem}[The enlarged oscillator and its restriction to the two planes]
+  \label{thm:four_oscillator}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.left_pos, BMSZ.Analysis.Principal.Model.Doubled.right_pos, BMSZ.Analysis.Principal.Model.Doubled.right_compact, BMSZ.Analysis.Principal.Model.Doubled.left_K, BMSZ.Analysis.Principal.Model.Doubled.right_K, BMSZ.Analysis.Principal.Model.Doubled.left_scale, BMSZ.Analysis.Principal.Model.Doubled.right_scale, BMSZ.Analysis.Principal.Model.Doubled.axis_commute, BMSZ.Analysis.Principal.Model.Doubled.commute, BMSZ.Analysis.Principal.Model.Doubled.joint, BMSZ.Analysis.Principal.Model.Doubled.joint_mul, BMSZ.Analysis.Principal.Model.Doubled.strong, BMSZ.Analysis.Principal.Model.Doubled.osc, BMSZ.Analysis.Principal.Model.Doubled.compact_fixed}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.plane_match, BMSZ.Analysis.Principal.Model.Doubled.parts, BMSZ.Analysis.Principal.Model.Doubled.slot, BMSZ.Analysis.Principal.Model.Doubled.axis_match, BMSZ.Analysis.Principal.Model.Doubled.matching, BMSZ.Analysis.Principal.Model.Doubled.weight_add, BMSZ.Analysis.Principal.Model.Doubled.radial_op, BMSZ.Analysis.Principal.Model.Doubled.radial_sym, BMSZ.Analysis.Principal.Model.Doubled.vacuum_product}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.value_plane, BMSZ.Analysis.Principal.Model.Doubled.restrict, BMSZ.Analysis.Principal.Model.Doubled.embed, BMSZ.Analysis.Principal.Model.Doubled.restriction, BMSZ.Analysis.Principal.Model.Doubled.divergent, BMSZ.Analysis.Principal.Model.Doubled.frame_continuous, BMSZ.Analysis.Principal.Model.Doubled.rectify, BMSZ.Analysis.Principal.Model.Doubled.split, BMSZ.Analysis.Principal.Model.Doubled.frames, BMSZ.Analysis.Principal.Model.Doubled.geometry, BMSZ.Analysis.Principal.Model.Doubled.coord_embed, BMSZ.Analysis.Principal.Model.Doubled.embedding, BMSZ.Analysis.Principal.Model.Doubled.continuous_embed}
+  \leanok
+  \uses{lem:four_actions,thm:quaternion_four_kak,thm:quaternion_four_coord,thm:quaternion_exception,thm:quaternion_vacuum}
+  The full product $\dot H\times G$ acts by unitary Heisenberg
+  implementers on $\mathcal S(\mathbb R^{16})$. The signed dilation
+  weights are $r_i+t$ and $r_i-t$, each with multiplicity four,
+  for $i=1,2$. The model has compact Cartan frames including on
+  the walls. For both block subgroups the exact identity is
+  \[
+   \dot v(\operatorname{diag}(h,j),g)=v(g,h)v(g,j).
+  \]
+  In particular $\dot v(\operatorname{diag}(h,1),g)$ is not integrable
+  over $G\times H$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The single-group Gaussian coefficients are positive. Apply the
+  phase lemma first to the compact groups, then to the commuting
+  dilations and use both Cartan decompositions. Compact changes of
+  frame and the finite family of partial quarter turns allow arbitrary
+  weight signs. Split the defining weight list of $\dot H$ into its
+  two plane lists and relabel their common symplectic weight list.
+  This matches all thirty-two weights with multiplicities, with no
+  choice of strict chamber. The Gaussian integral is the product
+  over the two blocks. The ordering of the two radii has no effect
+  on this product. Now set $j=1$ and apply the plane divergence result.
+\end{proof}
+
+\begin{theorem}[The exact growth test on the enlarged quotient]
+  \label{thm:four_failure}
+  \lean{BMSZ.Analysis.Principal.Model.Doubled.full, BMSZ.Analysis.Principal.Model.Doubled.Lower, BMSZ.Analysis.Principal.Model.Doubled.Upper, BMSZ.Analysis.Principal.Model.Doubled.refWeight, BMSZ.Analysis.Principal.Model.Doubled.refHC, BMSZ.Analysis.Principal.Model.Doubled.embedded_wall, BMSZ.Analysis.Principal.Model.Doubled.Lower.pos, BMSZ.Analysis.Principal.Model.Doubled.Lower.control, BMSZ.Analysis.Principal.Model.Doubled.Upper.control, BMSZ.Analysis.Principal.Model.Doubled.seed_value, BMSZ.Analysis.Principal.Model.Doubled.incompatible, BMSZ.Analysis.Principal.Model.Doubled.full_wall}
+  \leanok
+  \uses{thm:four_oscillator,thm:principal_reverse,cor:quotient_dual_sharp}
+  Suppose the spherical control $\Xi$ has the standard two-sided
+  bounds of the enlarged group, or just the following two estimates
+  \[
+   e^{-\rho(x)}\le\Xi(x),\qquad
+   \Xi(r,0)\le C(1+r)^3e^{-5r}\quad(r\ge0).
+  \]
+  Then the reverse lift defined on all sixteen variables has greatest
+  exponent $-3$ in Definition~6.5 and fails the convergence condition
+  of Definition~7.2 against the trivial source.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For existence and the lower inclusion of the endpoint use
+  $e^{-\rho}$ as the auxiliary weight in the corrected estimate.
+  For necessity evaluate the reduced pairing on the images of the
+  two vacua. On the embedded group it is exactly the integral of
+  the product on the two planes. Any putative estimate there would
+  give a bound with the weight
+  $(1+\sum |x_i|)^3e^{-\rho(x)}$ using only the wall upper bound.
+  That weight has the two standard bounds. The remaining integral
+  would be absolutely convergent, contrary to the reverse-order
+  divergence. With exponent $-1$ on the trivial source this excludes
+  every exponent above $-3$. The same argument excludes all
+  exponent pairs of Definition~7.2.
+\end{proof}
+
+\subsection{A direct compact integral on the first wall in dimension eight}
+
+\begin{lemma}[Flag weight of a compact translate]
+  \label{lem:four_gram}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.U, BMSZ.Analysis.Principal.Model.QFour.wall, BMSZ.Analysis.Principal.Model.QFour.pack_size, BMSZ.Analysis.Principal.Model.QFour.size_scalar}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.form_U, BMSZ.Analysis.Principal.Model.QFour.form_adj, BMSZ.Analysis.Principal.Model.QFour.form_act, BMSZ.Analysis.Principal.Model.QFour.act_J}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.row_one, BMSZ.Analysis.Principal.Model.QFour.row_two, BMSZ.Analysis.Principal.Model.QFour.cross, BMSZ.Analysis.Principal.Model.QFour.cross_J}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.real_pair_le, BMSZ.Analysis.Principal.Model.QFour.cross_le, BMSZ.Analysis.Principal.Model.QFour.cross_real, BMSZ.Analysis.Principal.Model.QFour.cross_size}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.compactRow, BMSZ.Analysis.Principal.Model.QFour.row_unit, BMSZ.Analysis.Principal.Model.QFour.row_null, BMSZ.Analysis.Principal.Model.QFour.wall_form}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.wall_length, BMSZ.Analysis.Principal.Model.QFour.mixed_re, BMSZ.Analysis.Principal.Model.QFour.size_add, BMSZ.Analysis.Principal.Model.QFour.mixed_size}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.mixed, BMSZ.Analysis.Principal.Model.QFour.cross_expand, BMSZ.Analysis.Principal.Model.QFour.firstSq, BMSZ.Analysis.Principal.Model.QFour.secondSq}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.areaSq, BMSZ.Analysis.Principal.Model.QFour.first_wall, BMSZ.Analysis.Principal.Model.QFour.second_wall, BMSZ.Analysis.Principal.Model.QFour.cross_wall}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.flag, BMSZ.Analysis.Principal.Model.QFour.wall_gram, BMSZ.Analysis.Principal.Model.QFour.weight, BMSZ.Analysis.Principal.Model.QFour.scalar}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.kernel, BMSZ.Analysis.Principal.Model.QFour.kernel_pos, BMSZ.Analysis.Principal.Model.QFour.kernel_cont, BMSZ.Analysis.Principal.Model.QFour.flag_pos}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.wall_positive, BMSZ.Analysis.Principal.Model.QFour.wall_cont, BMSZ.Analysis.Principal.Model.QFour.wall_upper, BMSZ.Analysis.Principal.Model.QFour.wall_lower}
+  \leanok
+  \uses{lem:quaternion_four_group,lem:wall_gram}
+  In the two Witt planes let $E,U$ be the first vectors of the two
+  standard pairs. Put
+  \[
+    L(g)=\|gE\|,\quad
+    V(g)^2=L(g)^2\|gU\|^2-|\langle gE,gU\rangle_{\mathbb H}|^2,\quad
+    w(g)=\frac1{L(g)^4V(g)}.
+  \]
+  For $x=(a,b,c,d)\in\mathbb H^4$ set $q(x)=\bar a b+\bar c d$,
+  $h=e^{-4t}$ and
+  $F_t(x)=(|a|^2+h)^{-2}(|\operatorname{Re}q(x)|+h)^{-1}$.
+  Write $A_t=A(t,0)$. If $x=k^{-1}E$ with $k\in K$, then $q(x)$
+  is real and
+  \[
+    V(A_t k)^2=
+      (e^{-t}+2(|a|^2+|c|^2)\sinh t)^2+4|q(x)|^2\sinh^2 t.
+  \]
+  In particular $w(A_t k)\le16e^{-5t}F_t(x)$ for $t\ge0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact elements preserve the Hermitian form and commute with $J$.
+  The identity $\langle x,Jx\rangle_{\mathbb H}=q(x)-\overline{q(x)}$
+  gives reality. The expanding and contracting rows restricted to
+  $(E,U)$ are obtained from $x$ and $Jx$. Expanding the Gram determinant
+  gives the two-row identity of Lemma~\ref{lem:wall_gram} with
+  $s=2(|a|^2+|c|^2)$ and $r=2|q(x)|$. Here
+  $2L^2\ge e^{2t}(|a|^2+h)$ follows by adding the two bounds
+  $L^2\ge e^{2t}|a|^2$ and $L^2\ge e^{-2t}$. The area identity
+  gives $4V\ge e^t(|q(x)|+h)$. Multiply the three estimates.
+\end{proof}
+
+\begin{lemma}[Lower bound on the full chamber]
+  \label{lem:four_lower}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.area, BMSZ.Analysis.Principal.Model.Witt.Hermitian.area_le, BMSZ.Analysis.Principal.Model.Witt.Hermitian.area_swap, BMSZ.Analysis.Principal.Model.Witt.Hermitian.area_orth}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.area_shear, BMSZ.Analysis.Principal.Model.Witt.Hermitian.perpendicular, BMSZ.Analysis.Principal.Model.Witt.Hermitian.area_pos, BMSZ.Analysis.Principal.Model.QFour.dot_U}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.area_EU, BMSZ.Analysis.Principal.Model.QFour.area_positive, BMSZ.Analysis.Principal.Model.QFour.first_positive, BMSZ.Analysis.Principal.Model.QFour.weight_cont}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.weight_pos, BMSZ.Analysis.Principal.Model.QFour.area_axis_bound, BMSZ.Analysis.Principal.Model.QFour.compact_area, BMSZ.Analysis.Principal.Model.QFour.area_bound}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.chamber_lower, BMSZ.Analysis.Principal.Model.QFour.dk, BMSZ.Analysis.Principal.Model.QFour.spherical, BMSZ.Analysis.Principal.Model.QFour.xi}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.xi_eq, BMSZ.Analysis.Principal.Model.QFour.xi_coord, BMSZ.Analysis.Principal.Model.QFour.rho_eq, BMSZ.Analysis.Principal.Model.QFour.xi_lower}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.weight_left, BMSZ.Analysis.Principal.Model.QFour.spherical_compact, BMSZ.Analysis.Principal.Model.QFour.spherical_eq, BMSZ.Analysis.Principal.Model.QFour.spherical_inv}
+  \leanok
+  \uses{lem:four_gram,thm:quaternion_four_coord}
+  The positive continuous weight $w$ gives a bi-invariant compact
+  average $\Phi(g)=\int_K w(gk)\,dk$ for probability Haar measure,
+  where invariance is under $K$ on each side. It satisfies
+  $\Phi(g^{-1})=\Phi(g)=\Xi_4(\operatorname{coord}g)$.
+  Here $\Xi_4(t)=\Phi(A(t))$ on $t_0\ge t_1\ge0$ and
+  $\Xi_4(t)=e^{-\rho(t)}$ elsewhere. On all of $\mathbb R^2$,
+  $\Xi_4(t)\ge e^{-\rho(t)}$, with $\rho(t)=5t_0+t_1$ on the chamber.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Quaternionic column addition preserves the Gram determinant,
+  also after an invertible right-linear transformation. Orthogonalizing
+  the two columns proves positivity. On the chamber, shear the second
+  column of $(kE,kU)$ to have first coordinate zero, interchanging
+  columns if needed. Orthogonalize the first column against the second.
+  Their lengths now have product one and their stretches are bounded
+  by $e^{t_0}$ and $e^{t_1}$ respectively. Thus $V\le e^{t_0+t_1}$.
+  Since $L\le e^{t_0}$ the lower bound follows before integration.
+  Left invariance follows from the Gram formula and right invariance
+  from Haar measure. Inversion negates both axis parameters without
+  changing their ordered absolute values.
+\end{proof}
+
+\begin{lemma}[Averaging over an invariant tube]
+  \label{lem:four_tube}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.dev, BMSZ.Analysis.Principal.Model.QFour.dev_nonneg, BMSZ.Analysis.Principal.Model.QFour.dev_eq, BMSZ.Analysis.Principal.Model.QFour.dev_zero}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.cross_cont, BMSZ.Analysis.Principal.Model.QFour.dev_cont, BMSZ.Analysis.Principal.Model.QFour.tube, BMSZ.Analysis.Principal.Model.QFour.tube_compact}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.tube_compact_preimage, BMSZ.Analysis.Principal.Model.QFour.tube_volume, BMSZ.Analysis.Principal.Model.QFour.dev_null, BMSZ.Analysis.Principal.Model.QFour.tube_zero}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.kernel_radial, BMSZ.Analysis.Principal.Model.QFour.mean, BMSZ.Analysis.Principal.Model.QFour.mean_kernel_cont, BMSZ.Analysis.Principal.Model.QFour.mean_cont}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.mean_integrable, BMSZ.Analysis.Principal.Model.QFour.mean_pos, BMSZ.Analysis.Principal.Model.QFour.mean_compact, BMSZ.Analysis.Principal.Model.QFour.mean_zero}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.mean_lower, BMSZ.Analysis.Principal.Model.QFour.mean_integral, BMSZ.Analysis.Principal.Model.QFour.tube_estimate, BMSZ.Analysis.Principal.Model.QFour.mean_wall}
+  \leanok
+  \uses{lem:four_lower,lem:quaternion_transitive,lem:four_actions}
+  Write $T_\varepsilon$ for the part of the closed unit ball where
+  each imaginary coordinate of $q(x)$ has modulus at most $\varepsilon$.
+  Put $m_t(x)=\int_K F_t(k^{-1}x)\,dk$. For every $t\ge0$ there
+  exists $0<\varepsilon\le1/16$ such that
+  \[
+    \Xi_4(t,0)\le16e^{-5t}m_t(E),\qquad
+    \tfrac12m_t(E)\operatorname{vol}(T_\varepsilon)
+        \le\int_{T_\varepsilon} F_t(x)\,dx .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each tube is compact and invariant because the skew form and norm
+  are preserved. The zero tube consists of the vectors $u kE$
+  with $0\le u\le1$, by compact transitivity on the unit null vectors.
+  The two nonconstant factors in the denominator of $F_t$ decrease
+  under radial contraction. Hence $m_t(x)\ge m_t(E)>0$ on the
+  zero tube. The compact set in $T_{1/16}$ where the continuous
+  mean is at most $m_t(E)/2$ misses some smaller tube.
+  Fubini and invariance of real volume under the compact action give
+  the integral inequality. Integrating Lemma~\ref{lem:four_gram}
+  gives the first assertion.
+\end{proof}
+
+\begin{lemma}[Transverse coordinates and logarithmic integrals]
+  \label{lem:four_jacobian}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.prod, BMSZ.Analysis.Principal.Model.QFour.Tube.shiftRow, BMSZ.Analysis.Principal.Model.QFour.Tube.prod_norm, BMSZ.Analysis.Principal.Model.QFour.Tube.rotate}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.rotation, BMSZ.Analysis.Principal.Model.QFour.Tube.rotate_prod, BMSZ.Analysis.Principal.Model.QFour.Tube.prod_map, BMSZ.Analysis.Principal.Model.QFour.Tube.shift_integral}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.shift_cross, BMSZ.Analysis.Principal.Model.QFour.Tube.shift_flip, BMSZ.Analysis.Principal.Model.QFour.Tube.shift_scalar, BMSZ.Analysis.Principal.Model.QFour.Tube.scalar_flip}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.shift_dev, BMSZ.Analysis.Principal.Model.QFour.Tube.cube, BMSZ.Analysis.Principal.Model.QFour.Tube.cube_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.cube_volume}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.slab, BMSZ.Analysis.Principal.Model.QFour.Tube.slab_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.split, BMSZ.Analysis.Principal.Model.QFour.Tube.split_vol}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.slab_iff, BMSZ.Analysis.Principal.Model.QFour.Tube.slice, BMSZ.Analysis.Principal.Model.QFour.Tube.slice_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.slice_integral}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.small, BMSZ.Analysis.Principal.Model.QFour.Tube.small_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.small_integral, BMSZ.Analysis.Principal.Model.QFour.Tube.half}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.half_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.half_bound, BMSZ.Analysis.Principal.Model.QFour.Tube.both, BMSZ.Analysis.Principal.Model.QFour.Tube.both_meas}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.both_bound, BMSZ.Analysis.Principal.Model.QFour.Tube.both_lower, BMSZ.Analysis.Principal.Model.QFour.Tube.cutoff, BMSZ.Analysis.Principal.Model.QFour.Tube.clipped}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.radial, BMSZ.Analysis.Principal.Model.QFour.Tube.clipped_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.radial_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.density_bound}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.norm_eq, BMSZ.Analysis.Principal.Model.QFour.Tube.radialConstant, BMSZ.Analysis.Principal.Model.QFour.Tube.radial_pos, BMSZ.Analysis.Principal.Model.QFour.Tube.radial_bound}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.shifted_pair}
+  \leanok
+  \uses{lem:four_tube,lem:wall_integral,lem:principal_double_root}
+  For $a\ne0$ and fixed $a,c,d$, changing $b$ to $q$ gives
+  $db=|a|^{-4}\,dq$. The three imaginary coordinates in the tube
+  give the factor $(2\varepsilon)^3$ after the ball constraint is
+  dropped. Uniformly for $t\ge0$,
+  \[
+    \int_{-1}^1\frac{du}{|u|+h}\ll1+t,\qquad
+    \int_{|z|\le1,\ z\in\mathbb H}\frac{dz}{|z|^2(|z|^2+h)}
+       \ll1+t .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left multiplication by $\bar a$ is a similarity of real dimension
+  four. Translation by $\bar c d$ has determinant one, and splitting
+  the real coordinate from the imaginary cube preserves volume.
+  Reflection and the one-dimensional logarithmic integral give the
+  first estimate. Polar integration in four dimensions reduces the
+  second to the same bound using
+  $4r^3/(r^2(r^2+h))\le8/(r+h)$ for $0<r\le1$.
+\end{proof}
+
+\begin{theorem}[Wall estimate on the doubled quaternionic skew space]
+  \label{thm:four_hc}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.iterate, BMSZ.Analysis.Principal.Model.QFour.Tube.cap, BMSZ.Analysis.Principal.Model.QFour.Tube.cap_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.test}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.test_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.kernel_swap, BMSZ.Analysis.Principal.Model.QFour.Tube.flip_tube, BMSZ.Analysis.Principal.Model.QFour.Tube.split_integral}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.unit, BMSZ.Analysis.Principal.Model.QFour.Tube.unit_meas, BMSZ.Analysis.Principal.Model.QFour.Tube.unit_integral, BMSZ.Analysis.Principal.Model.QFour.Tube.test_point}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.cap_coords, BMSZ.Analysis.Principal.Model.QFour.Tube.test_fibre, BMSZ.Analysis.Principal.Model.QFour.Tube.majorize, BMSZ.Analysis.Principal.Model.QFour.Tube.band}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.disc, BMSZ.Analysis.Principal.Model.QFour.Tube.band_open, BMSZ.Analysis.Principal.Model.QFour.Tube.disc_open, BMSZ.Analysis.Principal.Model.QFour.Tube.band_pos}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.disc_pos, BMSZ.Analysis.Principal.Model.QFour.Tube.radius, BMSZ.Analysis.Principal.Model.QFour.Tube.included, BMSZ.Analysis.Principal.Model.QFour.Tube.fibre_volume}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.base, BMSZ.Analysis.Principal.Model.QFour.Tube.base_pos, BMSZ.Analysis.Principal.Model.QFour.Tube.base_finite, BMSZ.Analysis.Principal.Model.QFour.Tube.tube_volume_lower}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.Tube.mean_bound, BMSZ.Analysis.Principal.Model.QFour.xi_wall}
+  \leanok
+  \uses{lem:four_tube,lem:four_jacobian}
+  For the actual compact integral of Lemma~\ref{lem:four_lower} there
+  is a constant $C>0$ such that
+  \[
+    e^{-5t}\le \Xi_4(t,0)\le C(1+t)^3 e^{-5t}
+    \qquad(t\ge0).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split the tube at $|a|=|c|$ and exchange the two Witt planes in the
+  second piece. On $|a|\ge|c|$, replacing $(|a|^2+h)^{-2}$ by
+  $(|c|^2+h)^{-2}$ majorizes both contributions. The substitution of
+  Lemma~\ref{lem:four_jacobian} gives, away from null sets,
+  \[
+    \frac{|a|^{-4}}{(|c|^2+h)^2}
+      \le\frac1{|a|^2(|a|^2+h)|c|^2(|c|^2+h)}.
+  \]
+  The unit ball bounds $|\operatorname{Re}q|\le1$.
+  Integrate in $q,d,c,a$, retaining only the separate unit balls for
+  $d,c,a$ and the indicated box for $q$. The resulting upper bound is
+  $O((2\varepsilon)^3(1+t)^3)$.
+  Conversely, impose $1/2<|a|<2/3$, $|c|,|d|<1/8$ and
+  $|\operatorname{Re}q|\le1/16$ together with the imaginary cube.
+  Then $|q|\le1/8$ and $|b|\le1/2$, so the entire region is inside
+  $T_\varepsilon$. The Jacobian is at least one, yielding
+  $\operatorname{vol}(T_\varepsilon)\gg(2\varepsilon)^3$.
+  Cancel this positive common factor for the tube supplied by
+  Lemma~\ref{lem:four_tube}. No uniform choice of its radius is needed.
+  The lower bound is Lemma~\ref{lem:four_lower}.
+\end{proof}
+
+\begin{theorem}[The four clauses on one input]
+  \label{thm:four_actual}
+  \lean{BMSZ.Analysis.Principal.Model.QMat.first_failure, BMSZ.Analysis.Principal.Model.Doubled.second_failure, BMSZ.Analysis.Principal.Model.Doubled.source_greatest, BMSZ.Analysis.Principal.Model.Doubled.printed_input}
+  \leanok
+  \uses{thm:quaternion_exception,thm:four_failure,thm:four_hc,prop:actual_margins}
+  Take the trivial representation of $\mathrm O^*(4)$, the intermediate
+  group $\mathrm{Sp}(1,1)$, and a second $\mathrm O^*(4)$ on the outside.
+  For the actual compact spherical integrals the four convergence
+  assertions of Proposition~7.4 have truth values
+  \[
+    \mathrm{true},\quad\mathrm{false},\quad\mathrm{true},\quad\mathrm{false}.
+  \]
+  The source and the direct lift each have largest exponent $-1$ and
+  the reverse lift to $\mathrm O^*(8)$ has largest exponent $-3$.
+  Here $k=4$, $\kappa=0$. The hypothesis $\mu>-3$ in the first part
+  of Lemma~7.11 holds. The strict hypothesis $\mu>-1$ of
+  Theorem~7.12 cannot hold for this source.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Insert the two flag estimates in the reverse obstruction.
+  The largest direct exponent equals $3-4$, so the strict second
+  test fails. For the source use the constant coefficient and the
+  rank-one lower bound for $\Xi$. Any improvement on $-1$ would
+  combine with the reverse exponent $-3$ to give a sum strictly
+  larger than $-4$, contradicting the fourth test's failure.
+  The same constant-coefficient argument with exponent $-3>3-8$
+  proves the third assertion. The dimensions give the split
+  signature and $2\cdot3<4+4$.
+\end{proof}
+
+\section{The source of the second quaternionic obstruction}
+
+\subsection{The actual rank-one source group in the example before (10.4)}
+
+\begin{lemma}[Folding the six real coordinates of $AN$]
+  \label{lem:principal_six}
+  \lean{BMSZ.Analysis.Principal.Model.Polar.moment_speed, BMSZ.Analysis.Principal.Model.Polar.fold_moment, BMSZ.Analysis.Principal.Model.Polar.horizontal_integral, BMSZ.Analysis.Principal.Model.Polar.fifth, BMSZ.Analysis.Principal.Model.Polar.combined_six}
+  \lean{BMSZ.Analysis.Principal.Model.Polar.sourceDistance_sq, BMSZ.Analysis.Principal.Model.Polar.sourceFactor_pos, BMSZ.Analysis.Principal.Model.Polar.source_jacobian, BMSZ.Analysis.Principal.Model.Polar.source_formula, BMSZ.Analysis.Principal.Model.Witt.range_push, BMSZ.Analysis.Principal.Model.Roots.push, BMSZ.Analysis.Principal.Model.Roots.cartan}
+  \leanok
+  \uses{lem:principal_roots, lem:principal_double_root}
+  Write $c(t)=2\sinh t$, $v(t)=2\cosh t$.
+  For $(t,x,z)\in\mathbb R\times\mathbb R^4\times\mathbb R$
+  define $r\geq0$ by
+  \[
+    v(r)^2=\left(v(t)+e^t|x|^2/2\right)^2+(e^t z)^2.
+  \]
+  Lebesgue measure in these six coordinates pushes forward to
+  $C\sinh^4 r\,\sinh(2r)\,dr$ on the positive half-line.
+  With $b_j$ the Euclidean unit ball volume in dimension $j$,
+  $C=(8b_4/12)(192 b_6)/(5b_5)>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Tonelli to a nonnegative measurable test function. Replace
+  $(x,z)$ by $(e^{t/2}x,e^tz)$, writing $q$ for the new horizontal
+  radius and $w$ for the new central coordinate. The Jacobian contributes
+  $e^{-3t}$. Set $V=v(t)+q^2/2$, so $q^3\,dq=2(V-v(t))\,dV$.
+  At fixed $V=v(T)$, $T\geq0$, integrate over $|t|\leq T$:
+  \[
+    \int_{-T}^T e^{-3t}(V-v(t))\,dt
+       =\left[-Ve^{-3t}/3+e^{-2t}/2+e^{-4t}/4\right]_{-T}^T
+       =v(T)c(T)^3/12.
+  \]
+  Thus $u=c(T)$ yields $u^4\,du/12$. This is a constant times
+  radial measure in dimension five. Adding $w$ gives dimension six
+  since $c(r)^2=u^2+w^2$. Finally $6 c(r)^5v(r)=192\sinh^4r\,\sinh(2r)$.
+  The quaternionic coordinate and the choice of Haar measure introduce
+  their own positive scale factors in the group formula.
+\end{proof}
+
+\begin{lemma}[Recognizing the Cartan parameter]
+  \label{lem:principal_frobenius}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.frobenius, BMSZ.Analysis.Principal.Model.Witt.frobenius_inverse, BMSZ.Analysis.Principal.Model.Witt.frobenius_an, BMSZ.Analysis.Principal.Model.Witt.Matrices.right_trace, BMSZ.Analysis.Principal.Model.Witt.Matrices.trace_radial, BMSZ.Analysis.Principal.Model.Witt.Matrices.radial_of_kak}
+  \leanok
+  \uses{lem:principal_witt, lem:principal_six}
+  For the Witt cell of Lemma~\ref{lem:principal_witt} with compact
+  subgroup preserving the Witt form, the sum of the squared lengths
+  of the three columns of $a_t n(x,z)$ is $3+c(r)^2$. It is unchanged
+  by either compact factor. Consequently the radial parameter of
+  Lemma~\ref{lem:principal_six} agrees with every nonnegative Cartan
+  parameter in a factorization $g=k a_r l$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The column sum is $\sum_{i,j}|[g e_i,e_j]|^2$ for the quaternionic
+  skew form $[\ ,\ ]$. Moving $g$ to the other side and interchanging
+  the two indices gives the column sum for $g^{-1}$. Thus left invariance
+  implies right invariance. Direct substitution gives
+  \[
+    e^{2t}+1+e^{-2t}+(1+e^{2t})|x|^2+
+    e^{2t}(z^2+|x|^4/4)=3+c(r)^2 .
+  \]
+  The function $c$ is nonnegative and strictly increasing on the positive
+  half-line.
+\end{proof}
+
+\begin{theorem}[The group $\mathrm O^*(6)$ and its Haar measure]
+  \label{thm:principal_source}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.datum, BMSZ.Analysis.Principal.Model.Witt.Three.hermitian, BMSZ.Analysis.Principal.Model.Witt.Three.preserves, BMSZ.Analysis.Principal.Model.Witt.Three.param, BMSZ.Analysis.Principal.Model.Witt.Three.B, BMSZ.Analysis.Principal.Model.Witt.Three.axis, BMSZ.Analysis.Principal.Model.Witt.Three.compact_from_pair}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.kak, BMSZ.Analysis.Principal.Model.Witt.Three.decompose_unipotent, BMSZ.Analysis.Principal.Model.Witt.Three.factor, BMSZ.Analysis.Principal.Model.Witt.Three.closed_B, BMSZ.Analysis.Principal.Model.Witt.Three.data, BMSZ.Analysis.Principal.Model.Witt.Three.decomposition}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.modulus, BMSZ.Analysis.Principal.Model.Witt.Three.scale_pos, BMSZ.Analysis.Principal.Model.Witt.Three.cartan, BMSZ.Analysis.Principal.Model.Witt.Three.cartan_meas, BMSZ.Analysis.Principal.Model.Witt.Three.cartan_kak, BMSZ.Analysis.Principal.Model.Witt.Three.hc, BMSZ.Analysis.Principal.Model.Witt.Three.cartan_axis}
+  \leanok
+  \uses{lem:witt_datum, lem:quaternion_transitive, lem:principal_frobenius, thm:principal_witt_hc}
+  On $\mathbb H^3$ put $J(x_1,x_2,x_3)=(x_3,i x_2,-x_1)$ and
+  use the standard Hermitian form $h$. Let $G$ be the full group of
+  right quaternionic linear maps preserving $h(x,Jy)$ and let
+  $K=G\cap\mathrm{Sp}(3)$. Put $B=AN$ in the Witt coordinates above.
+  Then $B$ is closed, $G=BK=KA^+K$, and Haar measure is unimodular
+  with radial density a positive multiple of $\sinh^4r\,\sinh(2r)$.
+  The compact integral defining $\Xi$ satisfies the rank-one
+  Harish-Chandra bounds with $\rho=3$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Right linearity upgrades preservation of the real part of $h(x,Jy)$
+  to preservation of its quaternionic value by testing all right
+  multiples. For $r>0$ use the unit null vectors from
+  Lemma~\ref{lem:witt_datum} and the compact rotations of
+  Lemma~\ref{lem:quaternion_transitive} to arrange that the first and
+  last columns are $e^r e_1,e^{-r}e_3$. The remaining column on the
+  middle line has norm one by the skew form. This gives $KA^+K$,
+  including $r=0$ by compactness of the isometry subgroup.
+
+  For $BK$, rotate $g^{-1}e_1$ to a positive multiple of $e_1$ and
+  remove the dilation. An element fixing $e_1$ takes $e_3$ to
+  $(a,x,1)$. Nullity forces $a$ to be the upper entry of $n(x,z)$
+  for a real $z$. Removing this unipotent leaves a compact element.
+  The parameters of $B$ are recovered continuously from the first
+  and last columns. Thus $B$ is the equalizer of the identity and a
+  continuous reconstruction map. The modular character is trivial
+  on $K$ by compactness and on $A$ by conjugacy to the inverse under
+  the Weyl element. The $AN$ Haar computation, the preceding trace
+  identity and Lemma~\ref{lem:principal_six} now give the Cartan
+  formula. Apply Theorem~\ref{thm:principal_witt_hc} to these matrices.
+\end{proof}
+
+\begin{theorem}[The line stabilizer and its dual compact realizations]
+  \label{thm:principal_parabolic}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.M, BMSZ.Analysis.Principal.Model.Witt.Three.upper, BMSZ.Analysis.Principal.Model.Witt.Three.conjugate_upper, BMSZ.Analysis.Principal.Model.Witt.Three.levi, BMSZ.Analysis.Principal.Model.Witt.Three.stabilizer, BMSZ.Analysis.Principal.Model.Witt.Three.inducing, BMSZ.Analysis.Principal.Model.Witt.Three.dual, BMSZ.Analysis.Principal.Model.Witt.Three.jointly}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.ExponentAt, BMSZ.Analysis.Principal.Model.Witt.Three.PaperAt, BMSZ.Analysis.Principal.Model.Witt.Three.exact_exponent, BMSZ.Analysis.Principal.Model.Witt.Three.exact_exponent_paper, BMSZ.Analysis.Principal.Model.Witt.Three.continuousPicture, BMSZ.Analysis.Principal.Model.Witt.Three.sharp, BMSZ.Analysis.Principal.Model.Witt.Three.sharp_paper}
+  \leanok
+  \uses{thm:principal_source, lem:principal_sections, thm:principal_model, cor:quotient_dual_sharp}
+  The stabilizer of the first quaternionic line is $BM$, where
+  $M\subset K$ stabilizes that line and normalizes $B$.
+  On left $M$-invariant continuous functions on $K$, the normalized
+  characters $\lvert\det q\rvert^{-1}$ and $\lvert\det q\rvert$ give
+  jointly continuous actions with factors $e^t$ and $e^{5t}$, dual for
+  compact integration. Here $q$ is the multiplier on the first line
+  and $t$ is the $A$ coordinate.
+
+  Suppose a target has a coordinate map $T$ taking the identity to zero
+  and attaining the wall $(s,0)$ for $s\geq1$, and a comparison
+  function satisfying the target Harish-Chandra bounds. Given a
+  $24$-coordinate oscillator for the product with Cartan frames of
+  parameters $(2,0,2)$ and spherical vacuum, the greatest exponent
+  of the resulting integral quotient is $-2$. This holds for the
+  continuous compact picture and for any two continuous linear maps
+  into $C(K)$ containing the constant section in each image. In the
+  presence of radial polynomial geometry it also holds for the
+  quotient-dual formulation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An element of $B$ acts by a positive scalar on the first vector and
+  trivially on the middle quotient of its perpendicular. Conversely
+  remove that scalar and the unipotent determined by the last column.
+  The two fixed end vectors and the middle condition force the identity.
+  Conjugation by $M$ preserves both conditions. The $BK$ factorization
+  now identifies the full stabilizer. Since the first multiplier of a
+  compact element has norm one, $\lvert\det q\rvert=e^{2t}$. Combine
+  either power with the normalization $e^{3t}$ and apply compact
+  duality. Theorem~\ref{thm:principal_source} supplies the source inputs
+  of Theorem~\ref{thm:principal_model}. Insert the two vacuum vectors
+  and obtain the two sharp assertions using
+  Corollary~\ref{cor:quotient_dual_sharp}.
+\end{proof}
+
+\begin{theorem}[The entire split torus times $\mathrm O^*(6)$]
+  \label{thm:principal_split}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.Split.pack, BMSZ.Analysis.Principal.Model.Witt.Three.Split.pack_dot, BMSZ.Analysis.Principal.Model.Witt.Three.Split.pack_index, BMSZ.Analysis.Principal.Model.Witt.Three.Split.base_pack, BMSZ.Analysis.Principal.Model.Witt.Three.Split.motion, BMSZ.Analysis.Principal.Model.Witt.Three.Split.sourceOsc, BMSZ.Analysis.Principal.Model.Witt.Three.Split.source_sym, BMSZ.Analysis.Principal.Model.Witt.Three.Split.compact_unitary}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.Split.torus_dilate, BMSZ.Analysis.Principal.Model.Witt.Three.Split.commute_op, BMSZ.Analysis.Principal.Model.Witt.Three.Split.liftA_strong, BMSZ.Analysis.Principal.Model.Witt.Three.Split.osc, BMSZ.Analysis.Principal.Model.Witt.Three.Split.enumerate, BMSZ.Analysis.Principal.Model.Witt.Three.Split.matching, BMSZ.Analysis.Principal.Model.Witt.Three.Split.split_sym, BMSZ.Analysis.Principal.Model.Witt.Three.Split.vacuum_signed}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.Split.frames, BMSZ.Analysis.Principal.Model.Witt.Three.Split.value, BMSZ.Analysis.Principal.Model.Witt.Three.Split.coefficient, BMSZ.Analysis.Principal.Model.Witt.Three.exact_positive, BMSZ.Analysis.Principal.Model.Witt.Three.exact_wall, BMSZ.Analysis.Principal.Model.Witt.Three.Split.restricted, BMSZ.Analysis.Principal.Model.Witt.Three.Split.sharp, BMSZ.Analysis.Principal.Model.Witt.Three.Split.reference_sharp, BMSZ.Analysis.Principal.Model.Witt.Three.Split.sharp_wall}
+  \leanok
+  \uses{thm:principal_parabolic, thm:principal_osc, lem:quaternion_rotations, thm:wall_sharp}
+  On positions $(Q_1,Q_2)\in\mathbb H^3\oplus\mathbb H^3$ take the
+  joint action of $t\in\mathbb R^2$ and $g\in\mathrm O^*(6)$ by
+  $(e^{t_1}gQ_1,e^{t_2}gQ_2)$. Its cotangent action has a genuine
+  strongly continuous Schr\"odinger lift. If $r$ is the source Cartan
+  coordinate, the signed parameters are
+  \[
+       t_a+r,\quad t_a,\quad t_a-r\qquad(a=1,2),
+  \]
+  each repeated four times. The vacuum coefficient is the positive
+  product of the corresponding one-dimensional Gaussian overlaps.
+  The greatest exponent of the integral quotient restricted to this
+  torus, measured against the target reference $e^{-\rho}$ with
+  $(\alpha,\beta,\nu)=(1,4,7)$, is $-2$. The conclusion holds for
+  comparison functions satisfying the full target estimates, or just
+  the lower and one-wall upper estimates of
+  Theorem~\ref{thm:wall_sharp}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Flatten the two quaternionic columns in order. Since $g$ preserves
+  the nondegenerate skew form, it preserves Lebesgue measure and the
+  momentum action is $JgJ^{-1}$. The two scalar dilations commute
+  with linear pullback. Strong continuity on Schwartz space follows
+  from continuity of the linear substitutions and their inverses.
+  Both compact factors of the source fix the Gaussian. The source
+  diagonal has the positive scalar normalization by positivity of the
+  Gaussian pairing. Thus its composition with the two dilations has
+  positive vacuum coefficient even before moving to a chamber.
+
+  To enumerate the $48$ real phase coordinates, use the column,
+  row, quaternion component and a sign. Split the quaternion component
+  into two indices of size two. Reversing the row order on the negative
+  sign matches the opposite source weight, including both copies of
+  zero. Partial quarter turns on the negative axes replace the signed
+  parameters by their absolute values, yielding a compact family of
+  Cartan frames. The frame formula and positivity fix the phase to one.
+  The wall $(s,0)$ belongs to this torus. The upper bound for the
+  quotient and the wall obstruction therefore apply directly with
+  this positive coefficient. For the weaker hypotheses first obtain
+  the attained exponent against $e^{-\rho}$, transfer that bound
+  by the global lower estimate and use only the upper estimate on the
+  wall for the obstruction. This statement concerns the restricted
+  action. Extending it to a full target group requires a compatible
+  representation of that group.
+\end{proof}
+
+\begin{lemma}[The hyperbolic quaternionic group of signature $(2,2)$]
+  \label{lem:sp_four_group}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.J, BMSZ.Analysis.Principal.Model.SpFour.datum, BMSZ.Analysis.Principal.Model.SpFour.good_iff, BMSZ.Analysis.Principal.Model.SpFour.act, BMSZ.Analysis.Principal.Model.SpFour.act_cont, BMSZ.Analysis.Principal.Model.SpFour.form_act, BMSZ.Analysis.Principal.Model.SpFour.block, BMSZ.Analysis.Principal.Model.SpFour.act_a}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.rotate, BMSZ.Analysis.Principal.Model.SpFour.orthogonal, BMSZ.Analysis.Principal.Model.SpFour.transitive, BMSZ.Analysis.Principal.Model.SpFour.partner, BMSZ.Analysis.Principal.Model.SpFour.null, BMSZ.Analysis.Principal.Model.SpFour.normalize_pair}
+  \leanok
+  \uses{lem:witt_datum, lem:quaternion_transitive, lem:quaternion_four_group}
+  On $\mathbb H^4$ put $J(a,b,c,d)=(b,a,d,c)$ and let $h$ be
+  the standard positive quaternionic Hermitian form. The full right
+  quaternionic linear group preserving $h(x,Jy)$ is locally compact,
+  with compact isometry subgroup $K$ for $h$. This group is
+  $\mathrm{Sp}(2,2)$ in paired hyperbolic coordinates.
+  The subgroup $K$ acts transitively on unit isotropic vectors.
+  For a positive maximal log singular value $r$, left and right
+  multiplication by $K$ can normalize the action on the first
+  hyperbolic pair to $\operatorname{diag}(e^r,e^{-r})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose $J$ with right multiplication by $i$ to obtain an orthogonal
+  real operator of square $-1$. Since all the group elements commute
+  with right multiplications, preservation of the resulting real
+  skew form is equivalent to preservation of $\operatorname{Re}h(x,Jy)$.
+  Testing all right multiples recovers the full quaternionic form.
+  Thus Lemma~\ref{lem:witt_datum} applies. Cancelling the right
+  multiplication by $i$ gives $gJx=e^{-2r}Jgx$ for a maximal
+  singular vector $x$. For $r>0$ this forces isotropy.
+
+  The two components $x+Jx$ and $x-Jx$ of any unit isotropic
+  vector have squared length two. They belong to the mutually
+  orthogonal eigenspaces of $J$. In each eigenspace carry one such
+  component to another using the quaternionic reflection construction
+  of Lemma~\ref{lem:quaternion_transitive}. Its difference vector
+  is an eigenvector, so the reflection commutes with $J$ and fixes
+  the other eigenspace. Combining the two rotations gives transitivity.
+  Apply this twice, to $x$ and $e^{-r}gx$, to normalize the pair.
+\end{proof}
+
+\begin{theorem}[Ordered Cartan parameters on $\mathrm{Sp}(2,2)$]
+  \label{thm:sp_four_kak}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.plane_preserves, BMSZ.Analysis.Principal.Model.SpFour.remove_axis, BMSZ.Analysis.Principal.Model.SpFour.block_double, BMSZ.Analysis.Principal.Model.SpFour.decompose, BMSZ.Analysis.Principal.Model.SpFour.kak, BMSZ.Analysis.Principal.Model.SpFour.sorted}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.axis_eq, BMSZ.Analysis.Principal.Model.SpFour.intersection, BMSZ.Analysis.Principal.Model.SpFour.Double.unique, BMSZ.Analysis.Principal.Model.SpFour.coord_a, BMSZ.Analysis.Principal.Model.SpFour.coord_axis, BMSZ.Analysis.Principal.Model.SpFour.coord_cont, BMSZ.Analysis.Principal.Model.SpFour.coord_proper}
+  \leanok
+  \uses{lem:sp_four_group, thm:principal_witt, thm:quaternion_four_coord}
+  Every $g$ factors as $k a_t l$, $k,l\in K$, with
+  $a_t=\operatorname{diag}(e^{t_1},e^{-t_1},e^{t_2},e^{-t_2})$
+  and $t_1\geq t_2\geq0$. This $t$ is unique and depends
+  continuously and properly on $g$. The Cartan image of an arbitrary
+  split element sorts its two absolute parameters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  After normalizing the first pair, preservation of the form forces
+  the second plane to remain invariant. Read the residual two columns
+  as an invertible quaternionic matrix preserving the hyperbolic form.
+  Apply the rank-one factorization of Theorem~\ref{thm:principal_witt}.
+  The maximal singular value bounds the second parameter and determines
+  the first. To compare two second parameters intersect the expanding
+  quaternionic two-plane for one factorization with the kernel of the
+  first coordinate for the other. The real dimensions eight and four
+  ensure a nonzero vector. The diagonal bounds from
+  Theorem~\ref{thm:quaternion_four_coord} apply since the two diagonal
+  actions coincide. Comparing both ways proves uniqueness.
+  Swapping planes and reversing each axis gives the assertion for
+  arbitrary split elements. Compact preimages are compact images of
+  $K$ times a closed bounded chamber section times $K$. Locally the
+  first coordinate is bounded by the maximum of $|gke_1|^2$ over $K$.
+  Hence the same compact image argument gives continuity on every
+  compact neighborhood.
+\end{proof}
+
+\begin{lemma}[The target flag and the lower estimate]
+  \label{lem:sp_four_lower}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.compact_form, BMSZ.Analysis.Principal.Model.SpFour.compactRow, BMSZ.Analysis.Principal.Model.SpFour.cross_J, BMSZ.Analysis.Principal.Model.SpFour.cross_le, BMSZ.Analysis.Principal.Model.SpFour.flag, BMSZ.Analysis.Principal.Model.SpFour.wall_gram}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.weight, BMSZ.Analysis.Principal.Model.SpFour.wall_upper, BMSZ.Analysis.Principal.Model.SpFour.area_positive, BMSZ.Analysis.Principal.Model.SpFour.weight_cont, BMSZ.Analysis.Principal.Model.SpFour.area_bound, BMSZ.Analysis.Principal.Model.SpFour.chamber_lower}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.spherical, BMSZ.Analysis.Principal.Model.SpFour.xi, BMSZ.Analysis.Principal.Model.SpFour.spherical_eq, BMSZ.Analysis.Principal.Model.SpFour.spherical_inv, BMSZ.Analysis.Principal.Model.SpFour.xi_lower}
+  \leanok
+  \uses{thm:sp_four_kak, lem:four_gram, lem:four_lower, lem:wall_gram}
+  Use the isotropic flag generated by $E=e_1$ and $U=e_3$.
+  Put $L(g)=|gE|$ and $V(g)^2=|gE|^2|gU|^2-|h(gE,gU)|^2$.
+  The weight $L^{-4}V^{-3}$ is positive and continuous.
+  Its right compact average is bi-invariant under $K$ and invariant
+  under inversion. Define $\Xi(t)$ by this average at $a_t$ on
+  $t_1\ge t_2\ge0$ and by $e^{-\rho(t)}$ elsewhere.
+  Then $\Xi\geq e^{-\rho}$, with $\rho(t)=7t_1+3t_2$ on this chamber.
+
+  For $x=k^{-1}E=(a,b,c,d)$ in quaternionic coordinates put
+  $q(x)=\bar a b+\bar c d$, $\delta=e^{-4s}$ and
+  \[
+    F_s(x)=\frac{1}{(|a|^2+\delta)^2(|q(x)|+\delta)^3}.
+  \]
+  For $s\geq0$ the flag weight of $a_{(s,0)}k$ is at most
+  $256e^{-7s}F_s(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Quaternionic Gram area is invariant under adding a right multiple
+  of one column to the other. Use this to arrange that the first
+  entry of one column vanishes. Orthogonal projection then bounds
+  $V(a_t k)$ by $e^{t_1+t_2}$ using the two diagonal norm bounds,
+  while $L(a_t k)\le e^{t_1}$. These imply the lower estimate.
+  Compact invariance follows from invariance of the Hermitian form
+  and normalized Haar measure. The sorted Cartan coordinates of an
+  inverse are unchanged.
+
+  On the first wall the compact row gives the two changing entries
+  in each column by conjugation. Expanding the Gram determinant as
+  in Lemma~\ref{lem:four_gram} gives the flag parameters
+  $2(|a|^2+|c|^2)$ and $2|q(x)|$. The latter is at most one by
+  the norm triangle inequality. The shifted length and volume bounds
+  give $e^{2s}(|a|^2+\delta)\le2L^2$ and
+  $e^s(|q(x)|+\delta)\le4V$. Square the first inequality and cube
+  the second.
+\end{proof}
+
+\begin{theorem}[A one-wall estimate for the $\mathrm{Sp}(2,2)$ flag integral]
+  \label{thm:sp_four_hc}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.full_volume, BMSZ.Analysis.Principal.Model.SpFour.dot_J, BMSZ.Analysis.Principal.Model.SpFour.tube_volume, BMSZ.Analysis.Principal.Model.SpFour.tube_zero, BMSZ.Analysis.Principal.Model.SpFour.kernel_radial, BMSZ.Analysis.Principal.Model.SpFour.tube_estimate, BMSZ.Analysis.Principal.Model.SpFour.mean_wall}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.Tube.slice_integral, BMSZ.Analysis.Principal.Model.SpFour.Tube.clip_bound, BMSZ.Analysis.Principal.Model.SpFour.Tube.clip_lower, BMSZ.Analysis.Principal.Model.SpFour.Tube.split_integral, BMSZ.Analysis.Principal.Model.SpFour.Tube.test_fibre, BMSZ.Analysis.Principal.Model.SpFour.Tube.majorize, BMSZ.Analysis.Principal.Model.SpFour.Tube.tube_volume_lower}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.Tube.mean_bound, BMSZ.Analysis.Principal.Model.SpFour.xi_wall, BMSZ.Analysis.Principal.Model.SpFour.xi_upper, BMSZ.Analysis.Principal.Model.SpFour.xi_positive}
+  \leanok
+  \uses{lem:sp_four_lower, lem:four_tube, lem:four_jacobian}
+  There is a constant $C>0$ such that
+  $\Xi(s,0)\leq C(1+s)^3e^{-7s}$ for all $s\geq0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The null row equation in this model is
+  $2\operatorname{Re} q(x)=0$. Use the invariant compact tube
+  $T_\varepsilon=\{x:|x|\leq1,\ |\operatorname{Re}q(x)|\leq\varepsilon\}$.
+  Write $m_s(x)$ for the compact average of $F_s(k^{-1}x)$.
+  Transitivity on unit null vectors and radial monotonicity imply
+  $m_s(x)\geq m_s(E)$ on $T_0$. Compactness and continuity give an
+  $\varepsilon\in(0,1/16]$ for which the lower bound $m_s(E)/2$
+  holds on $T_\varepsilon$. Invariance of Lebesgue measure identifies
+  the tube integrals of $m_s$ and $F_s$.
+
+  Exchange the two pairs as needed to integrate on $|c|\leq|a|$,
+  bounding the first denominator from below by $(|c|^2+\delta)^2$.
+  Substitute $q=\bar a b+\bar c d$ for $b$. The Jacobian and the
+  first denominator are controlled by
+  \[
+    |a|^{-4}(|c|^2+\delta)^{-2}
+    \leq \frac{1}{|a|^2(|a|^2+\delta)\,|c|^2(|c|^2+\delta)}
+  \]
+  off the null coordinate planes. Each four-dimensional radial
+  integral contributes $O(1+s)$. The real coordinate of $q$ contributes
+  $2\varepsilon$, and its three imaginary coordinates contribute
+  $O(1+s)$ by $\int_0^1 r^2(r+\delta)^{-3}\,dr\leq\int_0^1(r+\delta)^{-1}\,dr$.
+  Conversely, take $1/2<|a|<2/3$, $|c|,|d|<1/8$ and each imaginary
+  coordinate of $q$ in $[-1/16,1/16]$. The reconstructed $b$ has
+  norm at most $1/2$, so the same substitution gives
+  $\operatorname{vol}(T_\varepsilon)\gg\varepsilon$ uniformly.
+  Cancelling this factor bounds $m_s(E)$ by $O((1+s)^3)$ and proves
+  the claim.
+\end{proof}
+
+\begin{theorem}[The concrete split-axis obstruction]
+  \label{thm:principal_actual}
+  \lean{BMSZ.Analysis.Principal.Model.SpFour.geometry, BMSZ.Analysis.Principal.Model.SpFour.reaches, BMSZ.Analysis.Principal.Model.Witt.Three.Split.geometry, BMSZ.Analysis.Principal.Model.Witt.Three.flag_paper, BMSZ.Analysis.Principal.Model.Witt.Three.restricted_sharp, BMSZ.Analysis.Principal.Model.Witt.Three.restricted_sharp_paper}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Three.full_exponent, BMSZ.Analysis.Principal.Model.Witt.Three.full_sharp, BMSZ.Analysis.Principal.Model.Witt.Three.full_sharp_paper}
+  \leanok
+  \uses{thm:sp_four_hc, thm:principal_split, cor:quotient_dual_sharp}
+  For the compact picture of Theorem~\ref{thm:principal_parabolic}
+  and the split torus action of Theorem~\ref{thm:principal_split},
+  use the preceding flag integral as target comparison on the chamber.
+  The greatest exponent is $-2$, also with polynomial control and the
+  continuous dual of the quotient. The same conclusions hold on the
+  full target for any product oscillator with the prescribed Cartan
+  frames and phase-one vacuum formula.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the one-wall result to the explicit flag estimates. In the
+  full group the ordered Cartan map reaches the wall at $a_{(s,0)}$.
+  Sorting absolute coordinates preserves their sum of squares, which
+  supplies the quadratic polynomial in either formulation. Apply
+  the quotient-dual equivalence with the strictly positive comparison.
+\end{proof}
+
+\subsection{Triangular coordinates and the modular character}
+
+\begin{lemma}[Haar measure in triangular coordinates]
+  \label{lem:root_chart}
+  \lean{BMSZ.Analysis.Positive.RootChart, BMSZ.Analysis.Positive.RootChart.iterate, BMSZ.Analysis.Positive.RootChart.translate, BMSZ.Analysis.Positive.RootChart.invSplit}
+  \lean{BMSZ.Analysis.Positive.RootChart.db, BMSZ.Analysis.Positive.RootChart.modular, BMSZ.Analysis.Positive.RootChart.prod_map, BMSZ.Analysis.Positive.RootChart.exp_map}
+  \lean{BMSZ.Analysis.Positive.RootChart.id_map, BMSZ.Analysis.Positive.RootChart.conjugate_square}
+  \leanok
+  \uses{thm:spherical_iwasawa}
+  Suppose a locally compact second-countable Hausdorff group $B$ has
+  a homeomorphism $c:A\times P\times Z\to B$ from three real vector
+  spaces, and right translation by each $b\in B$ takes the form
+  \[
+    (a,p,z)\longmapsto(a+a_0,p+p_0(a),z+z_0(a,p)).
+  \]
+  The image of product volume under $c$ followed by inversion is a
+  left Haar measure. If $b^{-1}c(x)b=c(f(x))$ with
+  $f_*(dx)=u\,dx$, then $\Delta_B(b)=u$ in the convention
+  $\int_B F(yb)\,dy=\Delta_B(b)\int_B F(y)\,dy$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a nonnegative integral undo the translations from right to
+  left. At each step the previous coordinates are fixed. Hence
+  product volume gives right Haar, and inversion gives left Haar.
+  Conjugation acts on left Haar by the scalar for right translation
+  by $b$. Compare on a compact neighborhood to identify the scalar.
+  The map $v\mapsto e^{-s}v$ contributes $e^{s\dim V}$ on a real
+  block $V$. A group element conjugate to its square has modular
+  character one by multiplicativity and positivity.
+\end{proof}
+
+\begin{lemma}[Iwasawa splitting of the doubled skew group]
+  \label{lem:four_an}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.orth_components, BMSZ.Analysis.Principal.Model.Witt.Hermitian.transitive_fix, BMSZ.Analysis.Principal.Model.Witt.Hermitian.scale_left, BMSZ.Analysis.Principal.Model.Witt.Hermitian.normal}
+  \lean{BMSZ.Analysis.Principal.Model.Witt.Hermitian.reduce_pair, BMSZ.Analysis.Principal.Model.QFour.AN.V, BMSZ.Analysis.Principal.Model.QFour.AN.J_U, BMSZ.Analysis.Principal.Model.QFour.AN.J_V}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.orth, BMSZ.Analysis.Principal.Model.QFour.AN.null_U, BMSZ.Analysis.Principal.Model.QFour.AN.basis_ext, BMSZ.Analysis.Principal.Model.QFour.AN.Shape}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.Shape.one, BMSZ.Analysis.Principal.Model.QFour.AN.Shape.mul, BMSZ.Analysis.Principal.Model.QFour.AN.Shape.inv, BMSZ.Analysis.Principal.Model.QFour.AN.B}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.reduce, BMSZ.Analysis.Principal.Model.QFour.AN.Shape.firstSq_eq, BMSZ.Analysis.Principal.Model.QFour.AN.Shape.areaSq_eq, BMSZ.Analysis.Principal.Model.QFour.AN.first}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.second, BMSZ.Analysis.Principal.Model.QFour.AN.extra, BMSZ.Analysis.Principal.Model.QFour.AN.Shape.read, BMSZ.Analysis.Principal.Model.QFour.AN.Shape.unique}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.shape, BMSZ.Analysis.Principal.Model.QFour.AN.compact_trivial, BMSZ.Analysis.Principal.Model.QFour.AN.first_pos, BMSZ.Analysis.Principal.Model.QFour.AN.second_pos}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.eval_cont, BMSZ.Analysis.Principal.Model.QFour.AN.first_cont, BMSZ.Analysis.Principal.Model.QFour.AN.second_cont, BMSZ.Analysis.Principal.Model.QFour.AN.extra_cont}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.closed, BMSZ.Analysis.Principal.Model.QFour.AN.product, BMSZ.Analysis.Principal.Model.QFour.AN.product_cont, BMSZ.Analysis.Principal.Model.QFour.AN.product_bijective}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.product_closed, BMSZ.Analysis.Principal.Model.QFour.AN.coordinates}
+  \leanok
+  \uses{lem:quaternion_transitive,lem:four_lower,thm:spherical_iwasawa}
+  In the doubled skew group take $B$ to consist of those elements
+  satisfying $bE=rE$, $bU=Eq+sU$ for $r,s>0$ and $q\in\mathbb H$.
+  This is a closed subgroup and $(k,b)\mapsto bk^{-1}$ is a
+  homeomorphism $K\times B\to G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract a quaternionic multiple of $gE$ from $gU$ to orthogonalize
+  the two columns. The pair is still totally isotropic and independent.
+  Send the first normalized column to $E$ by compact transitivity.
+  Apply the same two reflections to the second normalized column
+  and $U$. Their defining vectors are orthogonal to $E$, so the
+  reflections fix $E$. This puts $g$ in $KB$ and inversion gives
+  $BK$. The parameters are recovered continuously by
+  $r=L(b)$, $s=V(b)/L(b)$, $q=\langle E,bU\rangle_{\mathbb H}$.
+  Both lengths are positive throughout $G$, which proves closedness.
+  A compact element in $B$ fixes $E,U$ and their images under $J$,
+  hence is the identity. Finally the continuous product bijection
+  is closed by compactness of $K$ and closedness of $B$.
+\end{proof}
+
+\begin{theorem}[Root coordinates for the doubled skew group]
+  \label{thm:four_an_modular}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.left, BMSZ.Analysis.Principal.Model.QFour.AN.left_cont, BMSZ.Analysis.Principal.Model.QFour.AN.adj_cont, BMSZ.Analysis.Principal.Model.QFour.AN.left_adj}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.left_add, BMSZ.Analysis.Principal.Model.QFour.AN.add_left, BMSZ.Analysis.Principal.Model.QFour.AN.left_smul, BMSZ.Analysis.Principal.Model.QFour.AN.smul_left}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.zero_left, BMSZ.Analysis.Principal.Model.QFour.AN.left_zero, BMSZ.Analysis.Principal.Model.QFour.AN.left_e, BMSZ.Analysis.Principal.Model.QFour.AN.shearOp}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.shearOp_apply, BMSZ.Analysis.Principal.Model.QFour.AN.shearOp_add, BMSZ.Analysis.Principal.Model.QFour.AN.shearOp_zero, BMSZ.Analysis.Principal.Model.QFour.AN.shear}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.act_shear, BMSZ.Analysis.Principal.Model.QFour.AN.shear_add, BMSZ.Analysis.Principal.Model.QFour.AN.shear_zero, BMSZ.Analysis.Principal.Model.QFour.AN.shear_shape}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.shear_cont, BMSZ.Analysis.Principal.Model.QFour.AN.Herm, BMSZ.Analysis.Principal.Model.QFour.AN.shiftOp, BMSZ.Analysis.Principal.Model.QFour.AN.shiftOp_apply}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.shiftOp_add, BMSZ.Analysis.Principal.Model.QFour.AN.shiftOp_zero, BMSZ.Analysis.Principal.Model.QFour.AN.shift, BMSZ.Analysis.Principal.Model.QFour.AN.act_shift}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.shift_add, BMSZ.Analysis.Principal.Model.QFour.AN.shift_zero, BMSZ.Analysis.Principal.Model.QFour.AN.shift_shape, BMSZ.Analysis.Principal.Model.QFour.AN.shift_cont}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.readHerm, BMSZ.Analysis.Principal.Model.QFour.AN.readHerm_cont, BMSZ.Analysis.Principal.Model.QFour.AN.readHerm_shift, BMSZ.Analysis.Principal.Model.QFour.AN.shift_injective}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.bottom, BMSZ.Analysis.Principal.Model.QFour.AN.diag_read, BMSZ.Analysis.Principal.Model.QFour.AN.skew_read, BMSZ.Analysis.Principal.Model.QFour.AN.kernel_eq}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.Axis, BMSZ.Analysis.Principal.Model.QFour.AN.torus, BMSZ.Analysis.Principal.Model.QFour.AN.torus_cont, BMSZ.Analysis.Principal.Model.QFour.AN.torus_add}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.torus_zero, BMSZ.Analysis.Principal.Model.QFour.AN.torus_inv, BMSZ.Analysis.Principal.Model.QFour.AN.torus_shape, BMSZ.Analysis.Principal.Model.QFour.AN.upper}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.upper_shape, BMSZ.Analysis.Principal.Model.QFour.AN.axisRead, BMSZ.Analysis.Principal.Model.QFour.AN.shearRead, BMSZ.Analysis.Principal.Model.QFour.AN.shiftRead}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.axisRead_cont, BMSZ.Analysis.Principal.Model.QFour.AN.shearRead_cont, BMSZ.Analysis.Principal.Model.QFour.AN.shiftRead_cont, BMSZ.Analysis.Principal.Model.QFour.AN.normal_shape}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.read_eq, BMSZ.Analysis.Principal.Model.QFour.AN.same_shape, BMSZ.Analysis.Principal.Model.QFour.AN.reconstruct, BMSZ.Analysis.Principal.Model.QFour.AN.read_upper}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.read_mul, BMSZ.Analysis.Principal.Model.QFour.AN.params, BMSZ.Analysis.Principal.Model.QFour.AN.params_val, BMSZ.Analysis.Principal.Model.QFour.AN.chart}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.A, BMSZ.Analysis.Principal.Model.QFour.AN.N, BMSZ.Analysis.Principal.Model.QFour.AN.Z, BMSZ.Analysis.Principal.Model.QFour.AN.shearScale}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.shiftScale, BMSZ.Analysis.Principal.Model.QFour.AN.torus_shear, BMSZ.Analysis.Principal.Model.QFour.AN.torus_shift, BMSZ.Analysis.Principal.Model.QFour.AN.dilation}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.conjugate, BMSZ.Analysis.Principal.Model.QFour.AN.shear_modular, BMSZ.Analysis.Principal.Model.QFour.AN.shift_modular, BMSZ.Analysis.Principal.Model.QFour.AN.dilation_cont}
+  \lean{BMSZ.Analysis.Principal.Model.QFour.AN.dim_quat, BMSZ.Analysis.Principal.Model.QFour.AN.dilation_volume, BMSZ.Analysis.Principal.Model.QFour.AN.torus_modular, BMSZ.Analysis.Principal.Model.QFour.AN.modular}
+  \leanok
+  \uses{lem:four_an,lem:root_chart}
+  Put $r=e^t,s=e^u$. The modular character of the preceding $B$
+  is $e^{10t+2u}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reorder the two Witt planes as $(X,Y)$ with $X$ the coordinates
+  along $E,U$. Write the positive triangular element as
+  $Z_H N_p A(t,u)$, where
+  $Z_H(X,Y)=(X+HY,Y)$ for a quaternionic Hermitian matrix $H$
+  and $N_p(X,Y)=(PX,(P^*)^{-1}Y)$ for
+  $P=\left(\begin{smallmatrix}1&p\\0&1\end{smallmatrix}\right)$.
+  The first two columns determine $t,u,p$. Removing the corresponding
+  factor leaves a map fixing $E,U$. Its lower block is the identity
+  by skew invariance, and testing the other two columns forces
+  Hermitian symmetry of the upper block. This gives continuous
+  coordinates. Right translation is triangular since the two diagonal
+  logs add, $p$ changes by $e^{t-u}p'$ and the remaining Hermitian
+  translations add. The shear and Hermitian subgroups each admit
+  dilation by two through diagonal conjugation. On these blocks
+  conjugation by $A(t,u)^{-1}$ has logarithmic weights
+  $-(t-u),-2t,-2u,-(t+u)$ of dimensions $4,1,1,4$. Applying
+  Lemma~\ref{lem:root_chart} gives the claimed exponent.
+\end{proof}

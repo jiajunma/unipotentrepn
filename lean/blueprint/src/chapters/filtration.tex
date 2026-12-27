@@ -1,0 +1,309 @@
+\chapter{Changing good filtrations and computing cycles}
+\label{chap:filtration}
+
+\section{Comparison by opposite filtrations}
+
+Let $K$ be the compact subgroup.  Write $R$ for the polynomial
+symbol algebra and $M_F$ for the graded module of a good filtration
+$F$ of the $K$-finite vectors.  Index the levels so that $F_0=0$
+and extend by zero to negative integers.  A class in $M_F$ has a
+representative $(z_i)$ of finite support with $z_i\in F_i$.  Two
+representatives agree modulo sequences in $F_{i-1}$.
+
+\begin{definition}[A common representative]
+  \label{def:compare_relation}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.level, BMSZ.Analysis.SectionTen.Moment.Layers.readZ, BMSZ.Analysis.SectionTen.Moment.Layers.Fits, BMSZ.Analysis.SectionTen.Moment.Layers.Related, BMSZ.Analysis.SectionTen.Moment.Layers.compare}
+  \leanok
+  \uses{def:moment_layers,thm:moment_good}
+  For two such filtrations $F,G$, write $x\sim_k y$ if representatives
+  $z,w$ of $x\in M_F$ and $y\in M_G$ satisfy $z_i=w_{i+k}$ at every
+  integer $i$.  Define
+  \[
+    P_k=\{x\mid \exists y,\ x\sim_k y\},\qquad
+    Q_j=\{y\mid \exists x,\ x\sim_{-j} y\}.
+  \]
+  Thus a representative of a member of $P_k$ can be chosen in
+  $F_i\cap G_{i+k}$ at every index.
+\end{definition}
+
+\begin{lemma}[The two filtrations]
+  \label{lem:compare_basic}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.readZ_shift, BMSZ.Analysis.SectionTen.Moment.Layers.Fits.lift, BMSZ.Analysis.SectionTen.Moment.Layers.Related.swap, BMSZ.Analysis.SectionTen.Moment.Layers.related_some, BMSZ.Analysis.SectionTen.Moment.Layers.related_zero_iff, BMSZ.Analysis.SectionTen.Moment.Layers.Related.add, BMSZ.Analysis.SectionTen.Moment.Layers.Related.sub, BMSZ.Analysis.SectionTen.Moment.Layers.Related.poly, BMSZ.Analysis.SectionTen.Moment.Layers.Related.compact, BMSZ.Analysis.SectionTen.Moment.Layers.compare_stable, BMSZ.Analysis.SectionTen.Moment.Layers.compare_mono, BMSZ.Analysis.SectionTen.Moment.Layers.Good.act_eq}
+  \leanok
+  \uses{def:compare_relation}
+  The relation is $R$-linear and $K$-stable.  Both families increase
+  with the index.  Its left and right kernels are $P_{k-1}$ and
+  $Q_{-k-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identity intertwiner equates the two systems of differential
+  operators by uniqueness of scalar derivatives and separation by the
+  continuous dual.  The action of a generator shifts both sequences by
+  one, so the shift relating them stays fixed.  Use polynomial induction
+  and the degreewise compact action.  Increasing $k$ relaxes the
+  intersection condition.  A representative zero on the right lies in
+  $G_{i+k-1}$, precisely the restriction defining $P_{k-1}$.  Conversely,
+  each representative meeting this condition can be shifted to become
+  a lower representative on the right.  Interchange $F,G$ and negate
+  the shift for the second kernel.
+\end{proof}
+
+\begin{lemma}[Uniform comparison]
+  \label{lem:compare_ends}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.bounded_sequence, BMSZ.Analysis.SectionTen.Moment.Layers.exists_fits, BMSZ.Analysis.SectionTen.Moment.Layers.compare_exhausts, BMSZ.Analysis.SectionTen.Moment.Layers.compare_top, BMSZ.Analysis.SectionTen.Moment.Layers.single_section, BMSZ.Analysis.SectionTen.Moment.Layers.compare_nat, BMSZ.Analysis.SectionTen.Moment.Layers.compare_level, BMSZ.Analysis.SectionTen.Moment.Layers.compare_bottom}
+  \leanok
+  \uses{lem:compare_basic}
+  For some $k$ we have $P_k=M_F$.  For each such $k$,
+  $F_i\subseteq G_{i+k}$ at every integer and $Q_{-k-1}=0$.
+  The reversed statement holds as well.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each finite sequence has a common upper bound on the $G$-levels
+  of its entries.  The $P_k$ therefore exhaust $M_F$, which is finitely
+  generated over $R$.  Once $P_k=M_F$, take the class represented by
+  $x\in F_i$ in degree $i$ only.  A common representative gives
+  $x=x'+e$ with $x'\in G_{i+k}$ and $e\in F_{i-1}$.  Induction from
+  level zero handles $e$.  A sequence representing a member of
+  $Q_{-k-1}$ can now be chosen in $F_{i-k-1}\subseteq G_{i-1}$
+  at every index and hence represents zero.
+\end{proof}
+
+\begin{theorem}[Independence of a good filtration]
+  \label{thm:compare_values}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.prior, BMSZ.Analysis.SectionTen.Moment.Layers.partner, BMSZ.Analysis.SectionTen.Moment.Layers.partner_related, BMSZ.Analysis.SectionTen.Moment.Layers.partner_eq, BMSZ.Analysis.SectionTen.Moment.Layers.opposite, BMSZ.Analysis.SectionTen.Moment.Layers.opposite_onto, BMSZ.Analysis.SectionTen.Moment.Layers.opposite_kernel, BMSZ.Analysis.SectionTen.Moment.Layers.opposite_exact, BMSZ.Analysis.SectionTen.Moment.Layers.opposite_compact, BMSZ.Analysis.SectionTen.Moment.Layers.portion, BMSZ.Analysis.SectionTen.Moment.Layers.balance, BMSZ.Analysis.SectionTen.Moment.Layers.balance_step, BMSZ.Analysis.SectionTen.Moment.Layers.balance_const, BMSZ.Analysis.SectionTen.Moment.Layers.portion_zero, BMSZ.Analysis.SectionTen.Moment.Layers.portion_full, BMSZ.Analysis.SectionTen.Moment.Layers.value_eq, BMSZ.Analysis.SectionTen.Moment.Layers.Good.independent}
+  \leanok
+  \uses{lem:compare_ends,lem:theta_action}
+  Let $c$ take values in an abelian group, vanish on zero modules
+  and be additive on equivariant short exact sequences.  Its domain
+  may be a class closed under equivariant subquotients.  If $M_F,M_G$
+  both belong to this class, then $c(M_F)=c(M_G)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Send $x\in P_k$ to the class of any $y$ with $x\sim_k y$.
+  Subtracting two choices gives a member of $Q_{-k-1}$.  The two
+  kernel formulas and the symmetry of the relation give a $K$-equivariant
+  short exact sequence of $R$-modules
+  \[
+    0\longrightarrow P_{k-1}\longrightarrow P_k
+     \longrightarrow Q_{-k}/Q_{-k-1}\longrightarrow 0.
+  \]
+  Apply additivity to this sequence and to the ordinary quotient
+  sequence for $Q_{-k}$.  Their common last term shows that
+  $c(P_k)+c(Q_{-k-1})$ is unchanged when $k$ decreases by one.
+  Induction on the integers makes this expression constant.
+  Lemma~\ref{lem:compare_ends} evaluates it at the two ends.
+\end{proof}
+
+\begin{theorem}[Independence of the support bound]
+  \label{thm:compare_power}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.compare_drop, BMSZ.Analysis.SectionTen.Moment.Layers.compare_repeat, BMSZ.Analysis.SectionTen.Moment.Layers.compare_nilpotent}
+  \leanok
+  \uses{lem:compare_ends}
+  Let $I\subseteq R$ be any ideal.  If a power of $I$ kills $M_G$,
+  then a power also kills $M_F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Suppose $I^nM_G=0$.  For $p\in I^n$ the relation $x\sim_j y$
+  implies $px\sim_j 0$.  Thus $I^nP_j\subseteq P_{j-1}$.  If
+  $P_k=M_F$ and $Q_l=M_G$, choose $m=\max(0,k+l+1)$.
+  Iteration gives $I^{nm}M_F\subseteq P_{k-m}\subseteq P_{-l-1}=0$.
+  This argument also works if either graded module is zero.
+\end{proof}
+
+\section{Passing from graded modules to representations}
+
+\begin{proposition}[Exactness before the cycle computation]
+  \label{prop:compare_exact}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.cut, BMSZ.Analysis.SectionTen.Moment.Layers.cut_maps, BMSZ.Analysis.SectionTen.Moment.Layers.cut_injective, BMSZ.Analysis.SectionTen.Moment.Layers.cut_finite, BMSZ.Analysis.SectionTen.Moment.Layers.cut_degree, BMSZ.Analysis.SectionTen.Moment.Layers.preserves_ker, BMSZ.Analysis.SectionTen.Moment.Layers.lift_lower, BMSZ.Analysis.SectionTen.Moment.Layers.cut_image, BMSZ.Analysis.SectionTen.Moment.Layers.graded_exact, BMSZ.Analysis.SectionTen.Moment.Layers.orbit_of_sub, BMSZ.Analysis.SectionTen.Moment.Layers.Good.cut_good}
+  \leanok
+  \uses{lem:moment_maps,thm:moment_good,lem:polar_noetherian}
+  Let $q:X\to Y$ be an equivariant continuous linear surjection.
+  Equip $\ker q$ with the intersection filtration and $Y$ with the
+  image filtration.  The resulting sequence of graded modules is exact.
+  For Hausdorff locally convex representations with the compact averages
+  of Theorem~\ref{thm:moment_good}, goodness on $X$ implies goodness on
+  the two ends.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The intersection filtration detects lower representatives exactly.
+  Every lower sequence in the image filtration lifts to a lower sequence
+  by choosing lifts one degree earlier and setting the tail to zero.
+  Subtract this lift from a representative in the kernel on graded
+  modules.  Each remaining entry belongs to $\ker q$.  This proves
+  exactness in the middle.  Surjectivity follows by lifting each entry.
+
+  On a closed invariant subspace the weak differentials restrict by
+  Hahn--Banach.  A finite-dimensional orbit span still has finite
+  dimension under the inclusion.  The graded module of the subspace is
+  a submodule of the Noetherian middle term, so it is finitely generated.
+  For the image, compact averaging lifts finite vectors through $q$.
+\end{proof}
+
+\begin{theorem}[A cycle theory on representations]
+  \label{thm:compare_theory}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.Admits, BMSZ.Analysis.SectionTen.Moment.Layers.image_topology, BMSZ.Analysis.SectionTen.Moment.Layers.Admits.image, BMSZ.Analysis.SectionTen.Moment.Layers.Admits.dual, BMSZ.Analysis.SectionTen.Moment.Layers.Admits.subspace, BMSZ.Analysis.SectionTen.Moment.Layers.Computes, BMSZ.Analysis.SectionTen.Moment.Layers.Computes.read, BMSZ.Analysis.SectionTen.Moment.Layers.Computes.unique, BMSZ.Analysis.SectionTen.Moment.Layers.Computes.positive, BMSZ.Analysis.SectionTen.Moment.Layers.Computes.zero, BMSZ.Analysis.SectionTen.Moment.Layers.Computes.exact, BMSZ.Analysis.SectionTen.Moment.Layers.theory}
+  \leanok
+  \uses{prop:compare_exact,thm:compare_values}
+  Start with an effective additive marked cycle on a subquotient-closed
+  domain of equivariant graded modules.  A Hausdorff locally convex
+  representation with continuous compact orbits and weak averages for
+  continuous kernels has cycle $v$ when some good filtration belongs to
+  the domain and gives $v$.  This relation is single valued, effective,
+  zero on the zero representation and additive on equivariant open
+  surjections, with both ends in its domain.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For an open surjection, the product map is again an open surjection,
+  so addition descends continuously.  The pushed seminorms generate
+  the target topology by the image formula for their balls.  A weak
+  average descends by composing a dual functional with the projection.
+  On a closed subspace the quotient dual annihilates the ambient
+  average.  Then Hahn--Banach identifies its value against every
+  functional of the subspace.  Thus all the topological conditions
+  persist.  Apply Proposition~\ref{prop:compare_exact} and the graded
+  cycle rules.  Theorem~\ref{thm:compare_values} removes the choice
+  of filtration.  The construction leaves the calculation of the
+  graded invariant as a separate geometric problem.
+\end{proof}
+
+\section{Polynomial continuation on a compact cover}
+
+Here $s$ maps a covering group $G$ onto the complex group $K_{\mathbb C}$
+of the classical space.  The homomorphism $\rho:K\to G$ maps onto
+the compact real form after composition with $s$.  The matrix entries
+and vacuum character $\zeta$ are continuous on $K$.  The coordinate
+map $a$ records all linear functions of the matrix $s(\rho(k))$.
+
+\begin{lemma}[Exact polynomial kernels on a matrix image]
+  \label{lem:compact_polynomial}
+  \lean{BMSZ.Analysis.SectionTen.Moment.PolynomialImage.RealMatrix, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.coords, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.conjugateCoord, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.real_coords, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.conjugate, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.algebra, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.separates, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.continuous_scalar, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.coords_eq, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.detect, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.continuous_eval, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.pairing, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.kernel}
+  \leanok
+  \uses{lem:polar_reynolds}
+  Let $S$ be a finite-dimensional space of continuous scalar functions
+  on $K$ that are constant on the fibres of $a$.  For any functional
+  $L$ on $S$ there is a polynomial $p$ such that
+  \[
+    L(f)=\int_K p(a(k)) f(k)\,dk\qquad(f\in S).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the compact form the antilinear involution on endomorphisms,
+  $T\mapsto JTJ^{-1}$, fixes the defining matrix.  Thus conjugates
+  of its linear coordinates are again linear coordinates.  The
+  polynomials on the compact image form a self-adjoint algebra
+  separating points.  A function $f\in S$ annihilated by all polynomial
+  kernels descends continuously through the quotient onto the image.
+  Approximate its conjugate there by Stone--Weierstrass and use continuity
+  of the integral pairing to obtain $\int_K |f|^2=0$.  Open positivity
+  of Haar measure gives $f=0$.  The annihilator of the image in $S^*$
+  is therefore zero.  Finite-dimensional duality proves surjectivity.
+\end{proof}
+
+\begin{theorem}[Continuation of finite matrix coefficients]
+  \label{thm:compact_continuation}
+  \lean{BMSZ.Analysis.SectionTen.Moment.PolynomialImage.functional, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.moment_kernel, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.scalar_extension, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.Extends, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.Extends.post, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.sum, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.vector, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.continuation, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.right, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.action}
+  \leanok
+  \uses{lem:compact_polynomial,lem:cycle_extension}
+  A continuous scalar function constant on matrix fibres whose right
+  translates span a finite-dimensional space is the pullback of a
+  polynomial matrix coefficient on $G$.  The extension is unique
+  as a function.  These extensions also continue linear actions with
+  polynomially extendible orbits to group actions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the preceding lemma take evaluation at the identity on the span
+  of right translates.  Right invariance gives
+  \[
+    f(l)=\int_K p(a(k)) f(kl)\,dk
+        =\int_K p(a(kl^{-1})) f(k)\,dk.
+  \]
+  Inversion of an isometry is given by the bilinear adjoint.  Translates
+  of the polynomial kernel thus vary polynomially in the matrix of $l$.
+  Integrating the other variable is a linear operation on this space
+  of functions.  For vector coefficients use a basis on the finite
+  orbit space.  Polynomial identities on the compact form extend
+  to the complex group.  This gives linearity pointwise.  Apply
+  continuation in one variable at a time to the multiplication law.
+\end{proof}
+
+\begin{lemma}[Symbols, the covering kernel and the vacuum character]
+  \label{lem:compact_extension}
+  \lean{BMSZ.Analysis.SectionTen.Moment.PolynomialImage.conjugation_matrix, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.extend_semi, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.scaled, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.extend_graded, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.onTerm, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.onAll, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.on_term, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.scaled_term, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.Factors, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.ambient, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.term_lower, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.fixed_difference, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.fixed_on_finite, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.factors_of_extension, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.term_continuous, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.term_continues, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.graded_continues}
+  \leanok
+  \uses{thm:compact_continuation}
+  If one good filtration has a compatible algebraic action after
+  the prescribed vacuum twist, the twisted $K$-action on all compact
+  finite vectors factors through the compact matrices.  The twisted
+  graded action for any good filtration extends polynomially.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An element in the kernel of the matrix projection acts trivially
+  on the twisted graded space of the first filtration.  Induct on
+  the filtration degree.  The difference $y=kx-x$ has lower degree,
+  so $ky=y$.  This would give $k^n x=x+ny$.  Continuous scalar
+  functionals are bounded on compact orbits and separate vectors,
+  so $y=0$.  Passing to $k^{-1}l$ gives equality on every matrix fibre.
+
+  Now use Theorem~\ref{thm:compact_continuation} on each finite
+  filtration space of the second filtration.  The term maps intertwine
+  the two compact actions and each graded class is a finite sum of
+  terms.  Linear postcomposition and addition preserve the extensions.
+\end{proof}
+
+\begin{theorem}[Validity for all good filtrations]
+  \label{thm:compact_domain}
+  \lean{BMSZ.Analysis.SectionTen.Moment.PolynomialImage.LinearPaths, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.act_linear, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.symbol_linear, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.Covariant, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.graded_extension, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.valid_transfer, BMSZ.Analysis.SectionTen.Moment.PolynomialImage.read_all}
+  \leanok
+  \uses{lem:compact_extension,thm:compare_power,thm:cycle_formula,thm:compare_values}
+  Suppose the path coefficients depend linearly on the coordinate
+  and the differential transforms by the conjugation action under $K$.
+  Assume the geometric domain from Theorem~\ref{thm:cycle_formula}.
+  If any good filtration gives a valid graded module, then every good
+  filtration does, and the marked values coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The symbol in a linear coordinate is a linear operator-valued function
+  of that coordinate.  The coordinate transformed by conjugation
+  depends polynomially on the group matrix and its inverse.
+  For any polynomial $p$ and polynomial vector function $f(g)$,
+  polynomial induction shows that $(g\cdot p) f(g)$ is polynomial.
+  Hence the compatibility of the compact action with scalar multiplication
+  over the symbol ring extends to the whole group.  Remove the vacuum
+  twist.  This gives the required compatible action.  The power condition
+  transfers by Theorem~\ref{thm:compare_power}, and a good graded module
+  is Noetherian even in the redundant coordinate presentation.  Finally
+  apply Theorem~\ref{thm:compare_values}.
+\end{proof}
+
+\begin{proposition}[Rank formula through all powers of the ideal]
+  \label{prop:compact_forget}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.Forgets, BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.Forgets.layer, BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.weak_expand, BMSZ.Analysis.SectionTen.Moment.Cycle.Reduced.Forgets.reads}
+  \leanok
+  \uses{thm:cycle_formula,lem:graded_fibre}
+  Suppose forgetting the marking of a reduced fibre gives its
+  dimension on each listed open orbit.  For any object $M$ of
+  the resulting graded category and any $n$ with $I^n M=0$, the
+  unmarked coefficient at the representative $x_j$ is
+  \[
+     \sum_{k=0}^{n-1}\dim_{\mathbb C}
+     \big((I^k M/I^{k+1}M)\otimes_R\mathbb C_{x_j}\big).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the unique polynomial extension and restrict it to the successive
+  layers.  Each layer is annihilated by $I$, carries the induced
+  algebraic action and is finitely generated.  Additivity along the
+  powers of $I$ computes the marked cycle by these reduced layers.
+  Apply the linear forgetful map and interchange two finite sums.
+\end{proof}

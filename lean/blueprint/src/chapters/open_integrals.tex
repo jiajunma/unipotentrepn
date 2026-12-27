@@ -1,0 +1,1760 @@
+\chapter{The open orbit, positivity and induction}
+\label{chap:open_integrals}
+
+\section{Unitarity of the integral quotient}
+
+\subsection{The positive form and the Rallis quotient}
+
+\begin{lemma}[The split and the two coefficient tests]
+  \label{lem:positive_split}
+  \lean{BMSZ.Analysis.Positive.cut, BMSZ.Analysis.Positive.cut_eq, BMSZ.Analysis.Positive.cut_ge, BMSZ.Analysis.Positive.rank_zero, BMSZ.Analysis.Positive.exceptional, BMSZ.Analysis.Positive.Data}
+  \lean{BMSZ.Analysis.Positive.Data.mult_pos, BMSZ.Analysis.Positive.Data.residual_nonneg, BMSZ.Analysis.Positive.Data.adjusted, BMSZ.Analysis.Positive.Data.First, BMSZ.Analysis.Positive.Data.Last, BMSZ.Analysis.Positive.Data.xi, BMSZ.Analysis.Positive.Data.weighted, BMSZ.Analysis.Positive.Data.product, BMSZ.Analysis.Positive.Data.powers}
+  \lean{BMSZ.Analysis.Positive.normal, BMSZ.Analysis.Positive.Data.first_model, BMSZ.Analysis.Positive.Data.last_model}
+  \leanok
+  \uses{thm:oscillator_joint, lem:haar_tests}
+  Write $d$ for the source dimension, $N$ for the target dimension,
+  $s$ for the source type, and $M=\max(0,\nu_s^+)$.
+  In the order $B,C,D,\widetilde C,C^*,D^*$ its values are
+  \[
+    (d-1)_+,\quad d,\quad (d-2)_+,\quad d,\quad d,\quad (d-2)_+ .
+  \]
+  Suppose $N\ge\nu_s^+$ and $\mu>\nu_s^+-N$.
+  Split the oscillator into factors of dimensions $N-M$ and $M$.
+  Let $f$ be an input coefficient of exponent $\mu$ times a coefficient
+  of the first factor, and $h$ a coefficient of the second.
+  Under the Cartan and oscillator normal forms, $f\Xi_s$ and $fh$
+  are absolutely integrable. Also $h\in L^p$ for every $p>2$ unless
+  $M=\nu_s=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sizes follow from (6.4) and (6.10). We have $M\ge\nu_s$ and
+  $N-M\ge0$. Setting the other Cartan tuple to zero in the joint
+  normal form gives bounds by constant multiples of
+  $e^{-a(N-M)T}U$ and $e^{-aMT}$, respectively.
+  If $\nu_s^+<0$, then $d<2$ and the rank bound $2n\le d$ gives
+  $n=0$. In this case $T=0$ and one can replace $\mu$ by any
+  exponent greater than $M-N$. Otherwise $\mu>M-N$ already.
+  Apply Lemma~\ref{lem:haar_tests} to the weighted coefficient,
+  the product and the $p$-th power, respectively. The equality
+  $M=\nu_s=0$ requires $d=0$ in types $C,\widetilde C$ or $d=2$
+  in type $D$.
+\end{proof}
+
+\begin{lemma}[Finite sums in Lemma 6.16]
+  \label{lem:positive_gram}
+  \lean{BMSZ.Analysis.Positive.Action, BMSZ.Analysis.Positive.coeff, BMSZ.Analysis.Positive.KFinite, BMSZ.Analysis.Positive.gram, BMSZ.Analysis.Positive.CHH88, BMSZ.Analysis.Positive.HLS11, BMSZ.Analysis.Positive.weak}
+  \lean{BMSZ.Analysis.Positive.Split, BMSZ.Analysis.Positive.Split.expand, BMSZ.Analysis.Positive.Split.finite_positive}
+  \leanok
+  \uses{lem:positive_split}
+  Let $\pi_1$ be the unitary completion of the input tensored with
+  the residual oscillator, and $\pi_2$ the second unitary oscillator
+  on the source group, with the relevant pullback understood.
+  Use the two criteria of CHH88, Theorem 1, and HLS11,
+  Theorem A.5 as specialized in Lemma 6.16. In the exceptional
+  cases of Lemma~\ref{lem:positive_split} use weak containment
+  for amenable groups. Suppose the smooth tensor splitting supplies
+  a dense subspace of $K$-finite vectors on the second side.
+  On a finite sum of the corresponding pure tensors,
+  the diagonal of (6.8) is a nonnegative real number.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $L^p$ test on the dense subspace gives weak containment by
+  CHH88 away from the exceptional cases. The exceptional groups are
+  compact or virtually abelian. In the convention conjugate linear
+  on the left the diagonal for $\sum_i u_i\otimes v_i$ is
+  \[
+    \int_G \sum_{i,j}
+        \langle u_i,\pi_1(g)u_j\rangle
+        \langle v_i,\pi_2(g)v_j\rangle\,dg .
+  \]
+  Indeed (6.7) gives each mixed entry, and the product test gives
+  absolute integrability of every entry before moving the sums.
+  Lemma~\ref{lem:positive_split} verifies every $\Xi$ test for
+  HLS11. Theorem~\ref{thm:hls_11} below proves this positivity
+  criterion for the simultaneous form of weak containment.
+\end{proof}
+
+\begin{theorem}[Theorem 6.15 on the left-kernel quotient]
+  \label{thm:positive_quotient}
+  \lean{BMSZ.Analysis.Positive.Nonnegative, BMSZ.Analysis.Positive.Form, BMSZ.Analysis.Positive.extend, BMSZ.Analysis.Positive.hermitian, BMSZ.Analysis.Positive.preInner, BMSZ.Analysis.Positive.null_iff, BMSZ.Analysis.Positive.ker_flip}
+  \lean{BMSZ.Analysis.Positive.descended, BMSZ.Analysis.Positive.descended_mk, BMSZ.Analysis.Positive.quotientCore, BMSZ.Analysis.Positive.descended_pos, BMSZ.Analysis.Positive.UnitaryForm, BMSZ.Analysis.Positive.unitary, BMSZ.Analysis.Positive.Split.positive, BMSZ.Analysis.Positive.Split.theorem_6_15}
+  \leanok
+  \uses{lem:positive_gram}
+  Under the preceding inputs, assume the finite tensor sums are dense
+  in the smooth tensor product $E$. Use the continuous sesquilinear
+  realization $A$ of (6.8) from the invariant input inner products,
+  with target invariance and equivariance of the projection in (6.9).
+  Then $E/\ker A$ has a continuous invariant positive definite
+  Hermitian form inducing $A$ on representatives.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The set where $\operatorname{Re}A(x,x)\ge0$ and
+  $\operatorname{Im}A(x,x)=0$ is closed, so it contains all of $E$.
+  Polarize at $x+y$ and $x+iy$ to obtain Hermitian symmetry.
+  Cauchy--Schwarz gives $\operatorname{Re}A(x,x)=0$ exactly on the
+  left kernel, which also lies in the right kernel. Thus $A$
+  descends in both variables and is positive definite on the quotient.
+  The product of the two quotient projections is an open quotient
+  map. Continuity therefore holds in the original quotient topology,
+  and invariance follows on representatives.
+\end{proof}
+
+\begin{lemma}[Lemma 7.10, including the smaller family in Lemma 7.9(d)]
+  \label{lem:positive_rallis}
+  \lean{BMSZ.Analysis.Positive.source, BMSZ.Analysis.Positive.Member, BMSZ.Analysis.Positive.margin, BMSZ.Analysis.Positive.bump, BMSZ.Analysis.Positive.test, BMSZ.Analysis.Positive.test_zero, BMSZ.Analysis.Positive.diagonal, BMSZ.Analysis.Positive.test_positive, BMSZ.Analysis.Positive.integral_positive, BMSZ.Analysis.Positive.diagonal_model}
+  \lean{BMSZ.Analysis.Positive.Rallis, BMSZ.Analysis.Positive.Rallis.overconvergent, BMSZ.Analysis.Positive.Rallis.integrable, BMSZ.Analysis.Positive.Rallis.positive, BMSZ.Analysis.Positive.Rallis.nonzero_form}
+  \lean{BMSZ.Analysis.Positive.closed_zero, BMSZ.Analysis.Positive.Irreducible, BMSZ.Analysis.Positive.quotient_equiv, BMSZ.Analysis.Positive.Rallis.lemma_7_10}
+  \leanok
+  \uses{lem:positive_split, lem:haar_tests, prop:double_split}
+  For each source in Lemma 7.9 the trivial input is overconvergent.
+  Assume the pullback action in the Schrödinger model, its Cartan
+  normal form, and the continuous integral pairing (6.8).
+  Given the equivariant quotient map from Proposition 6.12 and the
+  topological irreducibility from Lemma 7.9(e), the map from the
+  full lift to the integral quotient is a continuous linear
+  equivariant isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the linear symplectic source in Lemma 7.9(b) also for the
+  metaplectic intermediate type. For dimension $d=k$, or $d=k-2$
+  in the additional $C^*$ family, (7.20) gives
+  $-\nu>\nu^+-|\dot s|$. The trivial coefficient has exponent
+  $-\nu$. The one-group oscillator estimate and the Haar test
+  give absolute convergence.
+  Choose a real nonnegative smooth compactly supported function
+  $\phi$ equal to one at zero. This is a Schwartz vector. For every
+  $g$, the integrand $\phi(g^{-1}x)\phi(x)$ is continuous,
+  compactly supported and equal to one at the origin, so its integral
+  is positive. The resulting measurable coefficient has full support
+  and a strictly positive integral against nonzero Haar measure.
+  This proves that the left-kernel quotient is nonzero. Its zero
+  singleton is closed by continuity of the original form.
+  Thus the kernel of the given quotient map is a proper closed
+  invariant submodule, hence zero. The quotient topology gives
+  continuity of the inverse.
+\end{proof}
+
+\section{Compact induction and the two cutoff limits}
+
+\begin{lemma}[Compact pairing in Section 6.2]
+  \label{lem:compact_pairing}
+  \lean{BMSZ.Analysis.Cutoff.Change, BMSZ.Analysis.Cutoff.Change.quasi, BMSZ.Analysis.Cutoff.translate, BMSZ.Analysis.Cutoff.pairing, BMSZ.Analysis.Cutoff.pairing_invariant}
+  \lean{BMSZ.Analysis.Cutoff.form, BMSZ.Analysis.Cutoff.form_apply, BMSZ.Analysis.Cutoff.form_symm, BMSZ.Analysis.Cutoff.conj_pairing_ne_zero, BMSZ.Analysis.Cutoff.form_nondegenerate, BMSZ.Analysis.Cutoff.form_nondegenerate_right}
+  \leanok
+  \uses{def:cartan_inputs}
+  On a compact space $K$ with finite measure $dk$ positive on nonempty
+  open sets, the pairing on $C(K,\mathbb C)$
+  \[
+     [u,v]_K=\int_K u(k)v(k)\,dk
+  \]
+  is complex bilinear, symmetric and nondegenerate. For the two induced
+  actions take as input the compact model
+  $u\mapsto r_g\cdot (u\circ a_g)$, $v\mapsto r'_g\cdot (v\circ a_g)$.
+  Suppose $a_g$ and $J_g$ are measurable, $J_g>0$,
+  $(a_g)_*(J_g\,dk)=dk$ and $r_g r'_g=J_g$. Then $a_g$ pulls null
+  sets back to null sets and simultaneous translation preserves the pairing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compactness gives integrability of the products. Testing against
+  $\overline u$ gives the integral of $|u|^2$, strictly positive when
+  $u\ne0$. The change of variables gives invariance directly, since the
+  character and its inverse cancel. The positive density gives the same
+  null sets as $dk$. The compact model, its Jacobian and the identification
+  of the two induced representations as contragredients are external.
+\end{proof}
+
+\begin{lemma}[The bound (6.6) in Lemma 6.7]
+  \label{lem:lemma_6_7}
+  \lean{BMSZ.Analysis.Cutoff.spherical, BMSZ.Analysis.Cutoff.spherical_pairing, BMSZ.Analysis.Cutoff.spherical_pos, BMSZ.Analysis.Cutoff.compact_bound, BMSZ.Analysis.Cutoff.compact_sup_bound}
+  \lean{BMSZ.Analysis.Cutoff.exponent, BMSZ.Analysis.Cutoff.lemma_6_7}
+  \leanok
+  \uses{lem:compact_pairing,lem:psi_comparison}
+  For the split ambient group of dimension parameter $L$ put
+  $\lambda=c-2|\nu_\chi|-L/2$ with $c$ as in (6.4).
+  Let $r_g$ be an integrable nowhere vanishing compact multiplier and set
+  $\Psi(g)=\int_K|r_g(k)|\,dk$. Assume that the positive spherical section
+  has multiplier $|r_g|$. With the radial exponential estimate of
+  [Wal88, Lemma 3.6.7] as input, $\Psi$ is positive and
+  $\lambda$-bounded, and
+  \[
+     |[g\cdot u,v]_K|
+       \le \Psi(g)\|u\|_\infty\|v\|_\infty .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The translated unit section paired with the unit section gives exactly
+  $\Psi$. Bound each of $|u(a_g k)|$ and $|v(k)|$ by its supremum and
+  integrate. The nonzero compact measure and strict positivity give
+  $\Psi>0$. Apply the comparison of Lemma~\ref{lem:psi_comparison} to
+  the external bound $C(1+T)^d \exp(-a\lambda T-\rho(t))$ on the compact
+  integral in radial coordinates. The spherical function identification
+  and this estimate are the representation-theoretic input.
+\end{proof}
+
+\begin{lemma}[Restriction in Theorem 7.5]
+  \label{lem:cutoff_growth}
+  \lean{BMSZ.Analysis.Cutoff.ambient_nu, BMSZ.Analysis.Cutoff.margin, BMSZ.Analysis.Cutoff.Radial, BMSZ.Analysis.Cutoff.Radial.integrable}
+  \leanok
+  \uses{lem:restricted_integral,lem:lemma_6_7}
+  In this section write $N=|s'|$, $M=|s_0|$ and $L=2N+M$.
+  For the input group $G$ take a nonnegative measurable coefficient
+  majorant $U$ bounded above by a $\mu$-bounded radial function.
+  Assume the two sets of Cartan and Harish-Chandra estimates and that
+  restricting the spherical integral to $G$ appends zero coordinates.
+  If $(g,k)\mapsto r_g(k)$ is measurable and
+  \[
+     2|\nu_\chi|-M/2-c<\mu ,
+  \]
+  then $g\mapsto U(g)\Psi(g)$ is Haar integrable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two values of $\nu_s$ differ by $N+M$.
+  The displayed condition is equivalent to $-(N+M)<\mu+\lambda$.
+  Use Lemma~\ref{lem:restricted_integral} with the radial majorant and
+  the spherical function. Measurability of the latter after restriction
+  follows by integration of the norm in the compact variable.
+\end{proof}
+
+\begin{lemma}[Dominated convergence in both variables]
+  \label{lem:cutoff_limit}
+  \lean{BMSZ.Analysis.Cutoff.Dominates, BMSZ.Analysis.Cutoff.average, BMSZ.Analysis.Cutoff.Dominates.integrable_at, BMSZ.Analysis.Cutoff.Dominates.inner_bound, BMSZ.Analysis.Cutoff.Dominates.integrable_outer, BMSZ.Analysis.Cutoff.Dominates.integrable_prod}
+  \lean{BMSZ.Analysis.Cutoff.Exhaustion, BMSZ.Analysis.Cutoff.Exhaustion.eventually_one, BMSZ.Analysis.Cutoff.Exhaustion.support_cut, BMSZ.Analysis.Cutoff.Dominates.cut, BMSZ.Analysis.Cutoff.Dominates.compact_limit, BMSZ.Analysis.Cutoff.Dominates.limit, BMSZ.Analysis.Cutoff.Dominates.zero}
+  \leanok
+  \uses{lem:compact_pairing}
+  Suppose the inverse image $\Omega\subset K$ of the open cell has
+  null complement. Let $\eta_j$ have closed support inside $\Omega$,
+  $0\le\eta_j\le\eta_{j+1}\le1$ and
+  $\Omega=\bigcup_j\eta_j^{-1}(1)$. Let $b_g$ pull null sets back to
+  null sets. Suppose $F$ and $F_j(g,k)=\eta_j(b_g k)F(g,k)$ are jointly
+  measurable, $|F(g,k)|\le\phi(g,k)$, each $\phi(g,\cdot)$ is integrable,
+  and $g\mapsto\int_K\phi(g,k)\,dk$ is integrable.
+  Then $F$ and $F_j$ are absolutely integrable and
+  \[
+      \int_G\int_K F_j(g,k)\,dk\,dg\longrightarrow
+      \int_G\int_K F(g,k)\,dk\,dg.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each fixed $g$, almost every $b_g k$ lies in $\Omega$.
+  At such a point the increasing cutoffs eventually equal one.
+  Apply dominated convergence on $K$ using $\phi(g,\cdot)$, then on
+  $G$ using its integral. The same bounds on the absolute values give
+  product integrability.
+\end{proof}
+
+\begin{theorem}[The two kernels in Lemma 7.7 and (7.18)]
+  \label{lem:lemma_7_7}
+  \lean{BMSZ.Analysis.Cutoff.CompactModel, BMSZ.Analysis.Cutoff.CompactModel.kernel, BMSZ.Analysis.Cutoff.CompactModel.pair, BMSZ.Analysis.Cutoff.Exhaustion.trim, BMSZ.Analysis.Cutoff.Sections, BMSZ.Analysis.Cutoff.Sections.test, BMSZ.Analysis.Cutoff.Sections.bounded}
+  \lean{BMSZ.Analysis.Cutoff.CompactModel.cut_left, BMSZ.Analysis.Cutoff.CompactModel.cut_right, BMSZ.Analysis.Cutoff.CompactModel.dominates, BMSZ.Analysis.Cutoff.Realized, BMSZ.Analysis.Cutoff.Realized.majorant, BMSZ.Analysis.Cutoff.Realized.absolute}
+  \lean{BMSZ.Analysis.Cutoff.Realized.right_limit, BMSZ.Analysis.Cutoff.Realized.left_limit, BMSZ.Analysis.Cutoff.lemma_7_7, BMSZ.Analysis.Cutoff.lemma_7_7_dual, BMSZ.Analysis.Cutoff.test_kernels}
+  \leanok
+  \uses{lem:cutoff_growth,lem:cutoff_limit}
+  Realize the completed tensors as vector-valued compact sections
+  $x\in X$, $y\in Y$, with test subspaces $X_0,Y_0$ for the open cell.
+  The section realization and the coefficient formula
+  \[
+     P(x,y)=\int_G\int_K r_g(k)
+         B_g\big(x(a_g k),y(k)\big)\,dk\,dg
+  \]
+  are inputs. Assume the integrands are measurable,
+  $|B_g(v,w)|\le U(g)p(v)q(w)$ for two seminorms, and
+  $p\circ x,q\circ y$ are continuous on $K$. Assume the geometric
+  hypotheses of Lemma~\ref{lem:cutoff_limit}, closure of both section
+  spaces under the cutoffs, and membership in the test subspaces for
+  sections supported inside $\Omega$.
+  Under the bound of Lemma~\ref{lem:cutoff_growth}, $P$ is absolutely
+  convergent. For every $x\in X$ and $y\in Y$,
+  \[
+     P(x,Y_0)=0\iff P(x,Y)=0,\qquad
+     P(X_0,y)=0\iff P(X,y)=0.
+  \]
+  In particular the kernels on the test product are the intersections
+  of the full kernels with $X_0$ and $Y_0$, respectively.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose constants $A,B$ bounding the two continuous seminorm values
+  on the compact base. The common majorant is $AB\,U(g)|r_g(k)|$.
+  Integrating it over $K$ gives $AB\,U(g)\Psi(g)$. Multiplication by a
+  cutoff gives test sections since their support lies inside its support.
+  Bilinearity gives the factor $\eta_j(k)$ in the right slot and
+  $\eta_j(a_g k)$ in the left. Apply Lemma~\ref{lem:cutoff_limit} with
+  $b_g$ equal to the identity and to $a_g$, respectively.
+  The vanishing of the cut integrals passes to the limit in each case.
+\end{proof}
+
+\begin{corollary}[Continuous form in (7.14)]
+  \label{cor:cutoff_form}
+  \lean{BMSZ.Analysis.Cutoff.CompactModel.pointwise, BMSZ.Analysis.Cutoff.Realized.continuous_pair}
+  \leanok
+  \uses{lem:lemma_7_7,lem:form_integral}
+  For linear parametrizations $i,j$ of sections in $X,Y$ by topological
+  vector spaces, suppose continuous seminorms $p_1,q_1$ dominate
+  $p(i(v)(k)),q(j(w)(k))$ uniformly in $k$. The form $(v,w)\mapsto
+  P(i(v),j(w))$ is continuous bilinear and has absolute value bounded by
+  \[
+       \left(\int_G U(g)\Psi(g)\,dg\right) p_1(v)q_1(w).
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  Integrate first over $K$. The resulting forms have
+  the bound $U(g)\Psi(g)p_1(v)q_1(w)$ and are measurable in $g$.
+  Apply Lemma~\ref{lem:form_integral} to the second integration.
+\end{proof}
+
+\section{The open cell and smoothing in Construction, pp.~42--44}
+
+\begin{definition}[The two averaging variables]
+  \label{def:open_cell}
+  \lean{BMSZ.Analysis.OpenCell.changeVars, BMSZ.Analysis.OpenCell.scalar, BMSZ.Analysis.OpenCell.paired, BMSZ.Analysis.OpenCell.original}
+  \lean{BMSZ.Analysis.OpenCell.WeakAverage, BMSZ.Analysis.OpenCell.sectionPair, BMSZ.Analysis.OpenCell.Chart}
+  \leanok
+  Write $G=G_{s_1}$ and $X=K_{s_2}$. Take an $s$-finite left-invariant
+  measure $\mu$ on $G$ invariant under inversion, and a finite measure
+  $\nu$ on $X$. We write $\chi$ for the quadratic character $\chi_1$
+  of (7.13). For the two section functions set
+  \[
+     a_f(x,y)=\chi(y)f(y^{-1},x),\qquad
+     P(g)=\int_X\int_G\chi(g)f(g^{-1}h,x)f'(h,x)\,dh\,dx .
+  \]
+  Here $f(h,x)$ denotes evaluation at $hx$. Let $B$ pair two spaces,
+  with orbit maps $u,v$ satisfying
+  $B(u(hg),v(h))=B(u(g),v(1))$.
+  A weak average $\xi(x)$ of $u$ is defined by
+  \[
+      B(\xi(x),w)=\int_G a_f(x,y)B(u(y),w)\,dy
+  \]
+  with absolute convergence for each $w$. Use the reversed pairing
+  to define $\xi'(x)$ for $v,f'$. Denote the product kernel by
+  $k(x,y,z)=a_f(x,y)a_{f'}(x,z)B(u(y),v(z))$.
+\end{definition}
+
+\begin{lemma}[Open-cell disintegration]
+  \label{lem:open_measure}
+  \lean{BMSZ.Analysis.OpenCell.Chart.pull, BMSZ.Analysis.OpenCell.Chart.sections, BMSZ.Analysis.OpenCell.Chart.compact_sections}
+  \leanok
+  \uses{def:open_cell}
+  Let $\rho$ be the measure in the compact picture on $Y$. Suppose
+  $j:X\times G\to Y$ pushes $w\,d\nu\,d\mu$ to the restriction of
+  $\rho$ to a conull cell, for a nonnegative measurable $w$.
+  Suppose $w=ab$ and the two trivializations satisfy
+  \[
+    a(x,h)F_g(j(x,h))=\chi(g)f(g^{-1}h,x),\qquad
+    b(x,h)F'(j(x,h))=f'(h,x).
+  \]
+  If $F_g F'$ is integrable on $Y$, the integral defining $P(g)$
+  is absolutely convergent and equals $\int_Y F_g F'\,d\rho$.
+  Continuous sections on a compact space with finite measure suffice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Discard the null complement. Pull back the product and its
+  absolute integrability through $j$ and then change the density.
+  Multiply the two transformation laws and apply Fubini.
+  The geometric identification (7.15), the modulus comparison (7.16)
+  and the matching measure normalization are inputs to this model.
+\end{proof}
+
+\begin{lemma}[Three-variable change of variables in Lemma 7.6]
+  \label{lem:open_change}
+  \lean{BMSZ.Analysis.OpenCell.preserves, BMSZ.Analysis.OpenCell.integrable_change, BMSZ.Analysis.OpenCell.integral_change, BMSZ.Analysis.OpenCell.three}
+  \lean{BMSZ.Analysis.OpenCell.iterated_integrable, BMSZ.Analysis.OpenCell.integrable_majorant, BMSZ.Analysis.OpenCell.original_eq, BMSZ.Analysis.OpenCell.original_integrable}
+  \leanok
+  \uses{def:open_cell}
+  The transformation
+  \[
+       (g,x,h)\longmapsto (x,h^{-1}g,h^{-1})
+  \]
+  preserves the corresponding product measures. Suppose $k$ is
+  measurable and $|k(x,y,z)|\le A(y)C(z)$ for two integrable
+  nonnegative functions on $G$. Then $k$ and its pullback are
+  integrable, their integrals agree, and their iterated integrals
+  have integrable outer coefficients.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reassociate the product and transpose factors. The shear
+  $(g,h)\mapsto(h,h^{-1}g)$ preserves product measure by left
+  invariance. Apply inversion in the first coordinate and transpose.
+  The product bound integrates since $\nu$ is finite. Consequently
+  Fubini applies twice in either order. The pullback has the formula
+  \[
+     B(u(g),v(1))\chi(g)f(g^{-1}h,x)f'(h,x)
+  \]
+  by invariance of $B$ and $\chi(h^{-1})^2=1$.
+\end{proof}
+
+\begin{theorem}[The weak integral identity of Lemma 7.6]
+  \label{thm:open_weak}
+  \lean{BMSZ.Analysis.OpenCell.weak_evaluation, BMSZ.Analysis.OpenCell.weak_pairing, BMSZ.Analysis.OpenCell.weak_pairing_of_bound, BMSZ.Analysis.OpenCell.Pure}
+  \lean{BMSZ.Analysis.OpenCell.Pure.majorant, BMSZ.Analysis.OpenCell.Pure.integrals}
+  \leanok
+  \uses{lem:open_measure, lem:open_change}
+  Suppose the two weak averages exist. If $k$ is integrable, then
+  \[
+     \int_G B(u(g),v(1))P(g)\,dg
+        = \int_X B(\xi(x),\xi'(x))\,dx
+  \]
+  with absolute convergence on both sides. It suffices that $k$
+  be measurable and $|B(u(y),v(z))|\le e(y)e'(z)$ with nonnegative
+  factors such that $|f(y^{-1},x)|e(y)$ and $|f'(z^{-1},x)|e'(z)$
+  admit integrable majorants uniform in $x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $|\chi|=1$, the hypotheses give the bound of
+  Lemma~\ref{lem:open_change}. Integrate the pullback first in $h$
+  and then in $x$. On the target side, evaluate the weak average
+  defining $\xi$ against $\xi'(x)$, and then evaluate $\xi'$ against
+  $u(y)$. This gives the iterated integral of $k$ in $z$ and $y$.
+  The change of variables identifies the two outer integrals.
+\end{proof}
+
+\begin{lemma}[Absolute convergence of the vector averages]
+  \label{lem:open_vector}
+  \lean{BMSZ.Analysis.OpenCell.vector, BMSZ.Analysis.OpenCell.xi, BMSZ.Analysis.OpenCell.norm_chi, BMSZ.Analysis.OpenCell.norm_vector}
+  \lean{BMSZ.Analysis.OpenCell.Controlled, BMSZ.Analysis.OpenCell.Controlled.integrable, BMSZ.Analysis.OpenCell.controlled_of_bound, BMSZ.Analysis.OpenCell.xi_weak}
+  \lean{BMSZ.Analysis.OpenCell.paired_eq, BMSZ.Analysis.OpenCell.paired_integrable, BMSZ.Analysis.OpenCell.xi_pairing}
+  \leanok
+  \uses{thm:open_weak}
+  For Banach spaces with a continuous bilinear pairing use
+  $\xi(x)=\int_G a_f(x,y)u(y)\,dy$ and the analogous formula for
+  $\xi'$. Suppose the vector integrands and $k$ are measurable.
+  Uniform integrable bounds for $|f(y^{-1},x)|\,\|u(y)\|$ and
+  $|f'(z^{-1},x)|\,\|v(z)\|$ give Bochner integrals and the identity
+  of Theorem~\ref{thm:open_weak}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The absolute values of the scalar factors lose the quadratic twist.
+  Pass bounded linear functionals through both integrals to get the
+  weak averages. The operator norm of the pairing times the two
+  bounds dominates $k$.
+\end{proof}
+
+\begin{lemma}[Compact support and rapid decay]
+  \label{lem:open_estimates}
+  \lean{BMSZ.Analysis.OpenCell.controlled_of_decay, BMSZ.Analysis.OpenCell.vector_continuous, BMSZ.Analysis.OpenCell.controlled_of_supported, BMSZ.Analysis.OpenCell.controlled_of_proper}
+  \leanok
+  \uses{lem:open_vector}
+  Suppose $X$ is compact, the sections, character and orbit maps are
+  continuous and the group measure is finite on compact sets.
+  A common compact support in $G$ gives a uniform integrable bound.
+  This support condition follows if $j_0:G\to Y_0$ is proper and
+  $f(g,x)\ne0$ implies $j_0(g)x$ lies in a fixed compact set,
+  with the inverse translations depending continuously on $(y,x)$.
+  Alternatively take a positive height $d$ and integers $m,k\ge0$
+  such that $d^{-k}$ is integrable and
+  \[
+       \|u(g)\|\le C d(g)^m,\qquad
+       |f(g^{-1},x)|\le A d(g)^{-m-k}.
+  \]
+  The second criterion needs only measurability of the vector integrands.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inverse translates of the compact set lie in a compact image
+  of its product with $X$. Pull this back by $j_0$ and apply inversion.
+  On the resulting compact set times $X$ the vector integrand has
+  bounded norm, and it vanishes off this set. In the second case
+  the product is bounded by $ACd^{-k}$. The passage from the
+  geometric Schwartz induction to the required seminorm decay and
+  volume estimate is an external input for general sections.
+\end{proof}
+
+\begin{theorem}[The quotient in Lemma 7.6]
+  \label{thm:open_quotient}
+  \lean{BMSZ.Analysis.OpenCell.extend_pairing, BMSZ.Analysis.OpenCell.left_kernel, BMSZ.Analysis.OpenCell.quotient_exact, BMSZ.Analysis.OpenCell.quotient_of_generators}
+  \lean{BMSZ.Analysis.OpenCell.open_cell_quotient}
+  \leanok
+  \uses{thm:open_weak}
+  Let $L:U\to A$ and $R:V\to D$ be continuous linear surjections,
+  with $L$ open. Let $P_0$ and $Q$ be continuous bilinear forms on
+  $U\times V$ and $A\times D$, with $Q$ left nondegenerate. Suppose
+  on two sets of generators with dense spans that $P_0$ is the source
+  integral and $Q(L\,\cdot,R\,\cdot)$ is the target integral of
+  Theorem~\ref{thm:open_weak}, under its one-group bounds.
+  Then $\ker_{\rm left}P_0=\ker L$ and $L$ induces a topological
+  linear isomorphism $U/\ker_{\rm left}P_0\simeq A$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The integral calculation gives the identity on generators. Extend
+  first in one variable and then in the other by density. The kernel
+  follows from surjectivity of $R$ and nondegeneracy. For the inverse
+  of the quotient map use that $L$ is an open surjection.
+  For this lemma the construction and equivariance of the maps on
+  completed spaces, the geometric bounds for the sections,
+  Schwartz-induction surjectivity, and openness are hypotheses.
+  Theorem~\ref{thm:open_induction_quotient} derives the mapping
+  properties under explicit geometric hypotheses.
+\end{proof}
+
+\begin{definition}[Analytic inputs for Lemma 7.8]
+  \label{def:open_smoothing}
+  \lean{BMSZ.Analysis.OpenCell.Factorization, BMSZ.Analysis.OpenCell.Smoothing}
+  \leanok
+  Fix a class of compactly supported continuous test functions on $H$,
+  taken to be smooth in the paper. Write $U=\widetilde\pi$,
+  $A=\pi$, $D=\pi^\vee$ and $b$ for the natural pairing of $A,D$.
+  Assume the weak Dixmier--Malliavin formula
+  $\ell(u)=\sum_i\int_H f_i(h)\ell(h u_i)\,dh$ for all continuous
+  linear functionals $\ell$ with one finite decomposition for each $u$.
+  The second input, from [SZ11, Lemma 3.5], gives for each test function
+  $f$ and continuous functional $\lambda$ on $D$ an $a\in A$ with
+  $b(a,d)=\int_H f(h)\lambda(h^{-1}d)\,dh$ for every $d$.
+\end{definition}
+
+\begin{theorem}[Smoothing and surjectivity in Lemma 7.8]
+  \label{thm:open_smoothing}
+  \lean{BMSZ.Analysis.OpenCell.compact_product, BMSZ.Analysis.OpenCell.convolution, BMSZ.Analysis.OpenCell.surjective_of_smoothing, BMSZ.Analysis.OpenCell.smoothing_equiv}
+  \leanok
+  \uses{def:open_smoothing}
+  Suppose $\phi:A\to U$ is a continuous linear injection and
+  $P_1:U\times D\to\mathbb C$ a continuous left nondegenerate
+  invariant pairing extending $b$ along $\phi$. With continuous orbit
+  maps and Haar measure finite on compact sets, the two analytic
+  inputs imply $\phi$ is onto. The open mapping theorem for these
+  spaces then makes $\phi$ a topological linear isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each product $f_i(h)P_1(h u_i,d)$ is continuous with compact
+  support, hence integrable. By invariance, apply smoothing to
+  $\lambda=P_1(u_i,\cdot)$ to obtain $a_i$. Evaluate the finite
+  decomposition against $P_1(\cdot,d)$ to get
+  $P_1(u,d)=b(\sum_i a_i,d)$. Thus $u=\phi(\sum_i a_i)$ by left
+  nondegeneracy. The inverse is continuous by openness.
+\end{proof}
+
+\subsection{Fréchet averages in Construction, Lemmas 7.6 and 7.8}
+
+\begin{lemma}[Approximation by finite vector sums]
+  \label{lem:open_frechet_simple}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.finiteSum, BMSZ.Analysis.OpenCell.Frechet.finiteSum_apply, BMSZ.Analysis.OpenCell.Frechet.simple_approx}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.SummableIn, BMSZ.Analysis.OpenCell.Frechet.testNorm, BMSZ.Analysis.OpenCell.Frechet.testNorm_apply, BMSZ.Analysis.OpenCell.Frechet.testNorm_continuous, BMSZ.Analysis.OpenCell.Frechet.SummableIn.scalar}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.norming, BMSZ.Analysis.OpenCell.Frechet.SummableIn.finite_approx, BMSZ.Analysis.OpenCell.Frechet.Index, BMSZ.Analysis.OpenCell.Frechet.SummableIn.net}
+  \leanok
+  \uses{def:open_cell}
+  Let $\mu$ be $\sigma$-finite, and let $E$ be a complex vector space
+  with topology defined by continuous seminorms. Suppose $w:G\to E$
+  is strongly measurable and $p(w)$ is integrable for every continuous
+  seminorm $p$. Then there is a net of simple functions $s_i$ with
+  finite sums
+  \[
+     T_i=\sum_{y\in\operatorname{range}(s_i)}
+             \mu(s_i^{-1}\{y\})y
+  \]
+  where the zero term is omitted. For every $p$,
+  $\ell(T_i)\to\int_G \ell(w)\,d\mu$ uniformly over continuous complex
+  linear forms with $|\ell|\le p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take simple functions $t_n$ converging pointwise to $w$ and an
+  increasing finite-measure exhaustion $D_n$. Retain $t_n$ where
+  $g\in D_n$ and $p(t_n(g)-w(g))\le p(w(g))$, setting it to zero
+  elsewhere. The error in $p$ is bounded by $p(w)$ and tends to zero,
+  including on the kernel of $p$ where it is identically zero.
+  Dominated convergence makes its integral arbitrarily small.
+  For the retained simple functions the scalar integral of $\ell$
+  equals evaluation on the finite sum by integration over fibers.
+  The integrated error controls all forms with $|\ell|\le p$.
+  Direct the choices by finite families of continuous seminorms and
+  integers $n$, applying this argument to the maximum of the family
+  with accuracy $1/(n+1)$.
+\end{proof}
+
+\begin{theorem}[The integral in the original complete space]
+  \label{thm:open_frechet_integral}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.Represents, BMSZ.Analysis.OpenCell.Frechet.Represents.bound, BMSZ.Analysis.OpenCell.Frechet.Represents.unique}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.SummableIn.converges, BMSZ.Analysis.OpenCell.Frechet.SummableIn.integral, BMSZ.Analysis.OpenCell.Frechet.SummableIn.represents, BMSZ.Analysis.OpenCell.Frechet.SummableIn.integral_le}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.SummableIn.of_bound, BMSZ.Analysis.OpenCell.Frechet.SummableIn.of_compact, BMSZ.Analysis.OpenCell.Frechet.exists_unique, BMSZ.Analysis.OpenCell.Frechet.exists_unique_compact}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.Represents.map, BMSZ.Analysis.OpenCell.Frechet.SummableIn.map, BMSZ.Analysis.OpenCell.Frechet.SummableIn.map_integral}
+  \leanok
+  \uses{lem:open_frechet_simple}
+  If $E$ is complete and Hausdorff, the finite sums converge in $E$
+  to a unique vector $I(w)$ with
+  \[
+    \ell(I(w))=\int_G\ell(w(g))\,dg,\qquad
+    p(I(w))\le\int_G p(w(g))\,dg .
+  \]
+  Every continuous complex linear map to another such space commutes
+  with this integral. In particular, for a Fréchet space and a second
+  countable domain with measurable open sets, continuous functions
+  with an integrable majorant for each seminorm qualify. This includes
+  continuous functions of compact support when $\mu$ is finite on
+  compact sets.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $z\ne0$ extend $az\mapsto a p(z)$ by complex Hahn--Banach
+  to obtain $\ell$ with $|\ell|\le p$ and $|\ell(z)|=p(z)$.
+  Use the zero form for $z=0$. Applying this to $T_i-T_j$ gives the
+  Cauchy condition in every seminorm by the preceding uniform estimate.
+  Completeness supplies a limit in $E$. Continuity gives the scalar
+  identities, and a norming form for the limit gives the bound.
+  The seminorms separate points, which gives uniqueness. Composition
+  of linear forms and seminorms with a continuous linear map proves
+  compatibility. For the continuous case use strong measurability
+  and integrate the scalar seminorms.
+\end{proof}
+
+\begin{lemma}[Continuity in the compact variable]
+  \label{lem:open_frechet_dominated}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.Dominated, BMSZ.Analysis.OpenCell.Frechet.Dominated.summable, BMSZ.Analysis.OpenCell.Frechet.Dominated.average, BMSZ.Analysis.OpenCell.Frechet.Dominated.continuous}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.sub_le, BMSZ.Analysis.OpenCell.Frechet.SummableIn.sub, BMSZ.Analysis.OpenCell.Frechet.Represents.sub}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.weighted, BMSZ.Analysis.OpenCell.Frechet.seminorm_weighted, BMSZ.Analysis.OpenCell.Frechet.weighted_continuous, BMSZ.Analysis.OpenCell.Frechet.dominated_of_decay, BMSZ.Analysis.OpenCell.Frechet.dominated_of_supported, BMSZ.Analysis.OpenCell.Frechet.dominated_of_proper}
+  \leanok
+  \uses{thm:open_frechet_integral, lem:open_estimates}
+  Let $X$ be first countable. Suppose $w(x,g)$ is continuous in
+  $x$, strongly measurable in $g$, and for every continuous seminorm
+  $p$ there is an integrable $A_p$ with $p(w(x,g))\le A_p(g)$
+  for all $x,g$. Then $x\mapsto I(w(x,\cdot))$ is continuous.
+  For $w(x,g)=a_f(x,g)u(g)$, the common compact support and properness
+  criteria of Lemma~\ref{lem:open_estimates} give such majorants for
+  continuous data on a second countable Hausdorff group with measurable
+  open sets and a Fréchet target. Alternatively assume a positive height
+  $d$ with $d^{-k}$ integrable, polynomial growth $p(u(g))\le C_p d(g)^{m_p}$
+  and bounds $|f(g^{-1},x)|\le A_n d(g)^{-n}$ for every $n\ge0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference of the two integrals represents the integral of
+  the difference. Its seminorm is bounded by the integral of
+  $p(w(x,g)-w(x_0,g))$, which tends to zero by dominated convergence
+  with majorant $2A_p$. In the compact case bound each continuous
+  seminorm on the common compact set times $X$. In the growth case
+  take $n=m_p+k$ and use $|\chi(g)|=1$ to get the majorant
+  $A_{m_p+k}C_p d^{-k}$.
+\end{proof}
+
+\begin{theorem}[Lemma 7.6 with constructed averages]
+  \label{thm:open_frechet_pairing}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.pairing_of_unit, BMSZ.Analysis.OpenCell.Frechet.pairing_seminorms, BMSZ.Analysis.OpenCell.Frechet.paired_eq, BMSZ.Analysis.OpenCell.Frechet.Dominated.weak}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.toPure, BMSZ.Analysis.OpenCell.Frechet.xi_pairing, BMSZ.Analysis.OpenCell.Frechet.continuous_pairing}
+  \leanok
+  \uses{lem:open_frechet_dominated, thm:open_weak, thm:open_quotient}
+  In the setting of Theorem~\ref{thm:open_weak}, take a $\sigma$-finite
+  group measure, second countable $G,X$ with measurable open sets,
+  continuous section functions, character and orbit maps, and a continuous
+  bilinear pairing of two Fréchet spaces. Assume the uniform seminorm
+  bounds of Lemma~\ref{lem:open_frechet_dominated} on both sides.
+  Then the two averages exist and are continuous, the original
+  three-variable integrand is absolutely integrable, and
+  \[
+     \int_G B(u(g),v(1))P(g)\,dg
+      = \int_X B(\xi(x),\xi'(x))\,dx
+  \]
+  with absolute convergence on both sides. These data supply the
+  pure tensors in Theorem~\ref{thm:open_quotient}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Continuity gives seminorms $p,q$ such that $|B(e,z)|<1$ on the
+  product of their open unit balls. Scale by $1/(p(e)+\varepsilon)$
+  and $1/(q(z)+\varepsilon)$ and let $\varepsilon$ decrease to zero.
+  Thus $|B(e,z)|\le p(e)q(z)$ even on the kernels. The two majorants
+  for these seminorms control the product kernel, whose measurability
+  follows from continuity. Evaluation against one fixed vector is
+  a continuous linear form, so both weak identities follow from
+  Theorem~\ref{thm:open_frechet_integral}. Apply the change of variables
+  in Theorem~\ref{thm:open_weak}. The geometric measure and growth
+  inputs and the construction of the equivariant maps on the completed
+  spaces are treated separately in Theorem~\ref{thm:open_induction_quotient}.
+\end{proof}
+
+\begin{lemma}[Vector convolutions in Lemma 7.8]
+  \label{lem:open_frechet_convolution}
+  \lean{BMSZ.Analysis.OpenCell.Frechet.compact_summable, BMSZ.Analysis.OpenCell.Frechet.convolve, BMSZ.Analysis.OpenCell.Frechet.convolve_apply, BMSZ.Analysis.OpenCell.Frechet.factorization_iff}
+  \leanok
+  \uses{thm:open_frechet_integral, def:open_smoothing}
+  For a Fréchet space $U$, continuous orbit maps and continuous
+  compactly supported test functions on a second countable group
+  with $\sigma$-finite Borel measure finite on compact sets, put
+  $f*v=I(h\mapsto f(h)hv)$. The weak factorization in
+  Definition~\ref{def:open_smoothing} is equivalent to the existence
+  for each $u$ of a finite decomposition $u=\sum_i f_i*v_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each integrand is continuous with compact support. Continuous linear
+  forms commute with its integral and with finite sums. Conversely,
+  their evaluations determine the vector by separation. This comparison
+  leaves the Dixmier--Malliavin theorem and the smoothing result for
+  arbitrary functionals on the contragredient as external inputs.
+\end{proof}
+
+\section{The completed open-cell map in Construction, Lemma 7.6}
+
+\begin{lemma}[Seminorm bounds on the completed product]
+  \label{lem:open_induction_bound}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Control, BMSZ.Analysis.OpenCell.Induction.Control.summable, BMSZ.Analysis.OpenCell.Induction.Control.average, BMSZ.Analysis.OpenCell.Induction.Control.represents}
+  \lean{BMSZ.Analysis.OpenCell.Induction.extend, BMSZ.Analysis.OpenCell.Induction.control_of_pure, BMSZ.Analysis.OpenCell.Induction.Rapid, BMSZ.Analysis.OpenCell.Induction.Rapid.bound, BMSZ.Analysis.OpenCell.Induction.Rapid.extension, BMSZ.Analysis.OpenCell.Induction.Rapid.controlled}
+  \leanok
+  \uses{lem:tensor_gauge, def:projective_space, thm:open_frechet_integral}
+  Let $G$ be second countable with a $\sigma$-finite Borel measure $\mu$.
+  Let $W$ be a complex Fréchet space, $\delta$ a representation on $W$
+  with continuous orbit maps, and $M:E\times F\to W$ bilinear, with
+  $E,F$ Fréchet. Let $h>0$ on $G$ with $h^{-k}$ integrable for some
+  $k\in\mathbb N$. For each continuous seminorm $r$ on $W$ assume
+  \[
+    r(\delta(g)M(v,f))\le p(v)h(g)^m b(g,f),\qquad
+    b(g,f)\le q_n(f)h(g)^{-n}\quad(n\in\mathbb N)
+  \]
+  for continuous seminorms $p,q_n$ and some $m\in\mathbb N$.
+  Then $M$ extends to a continuous linear map
+  $\iota:E\widehat\otimes F\to W$. For each $r$ there is a continuous
+  seminorm $s$ on this product with
+  $r(\delta(g)\iota z)\le h(g)^{-k}s(z)$. Integration of this orbit
+  gives a continuous linear map to $W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $n=m+k$. At $g=1$ the projective seminorm of $p,q_n$ proves
+  continuity on algebraic tensors. Extend by completeness. At each
+  $g$ use the same projective seminorm on the algebraic product,
+  then pass to the closure. Continuous orbit maps give strong
+  measurability. Theorem~\ref{thm:open_frechet_integral} supplies the
+  integrals, their linearity and the bound by $\|h^{-k}\|_1 s$.
+\end{proof}
+
+\begin{theorem}[Equivariance and the section formula]
+  \label{thm:open_induction_map}
+  \lean{BMSZ.Analysis.OpenCell.Induction.fixed, BMSZ.Analysis.OpenCell.Induction.fixed_closed, BMSZ.Analysis.OpenCell.Induction.invariant, BMSZ.Analysis.OpenCell.Induction.xi, BMSZ.Analysis.OpenCell.Induction.xi_equivariant}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Fibers, BMSZ.Analysis.OpenCell.Induction.Model, BMSZ.Analysis.OpenCell.Induction.Model.commuting, BMSZ.Analysis.OpenCell.Induction.Model.intertwine}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Extension, BMSZ.Analysis.OpenCell.Induction.extension_of_rapid, BMSZ.Analysis.OpenCell.Induction.Extension.map, BMSZ.Analysis.OpenCell.Induction.Extension.equivariant, BMSZ.Analysis.OpenCell.Induction.Extension.formula}
+  \leanok
+  \uses{lem:open_induction_bound, lem:tensor_map, def:open_cell}
+  Take left Haar measure. Realize $W$ as a space of sections already
+  satisfying the stabilizer transformation law. Assume continuous
+  evaluations separating sections and
+  \[
+    (\delta(g)w)(y)=\chi(g)\rho(g)w(g^{-1}y),\qquad
+    M(v,f)(y)=f(y)v .
+  \]
+  Suppose the right actions of $H=G_{s_2}$ on $F,W$ are by right
+  translation commuting with the left translation on the base.
+  Under Lemma~\ref{lem:open_induction_bound} there is a continuous
+  $H$-equivariant map $\xi:E\widehat\otimes F\to W^\delta$ into the
+  closed subspace of fixed sections. On pure tensors
+  \[
+    \xi(v\otimes f)(y)=
+        \int_G\chi(g) f(g^{-1}y)\rho(g)v\,d\mu(g).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Translate the integral by a fixed element of $G$ and use left
+  invariance against each continuous linear functional. The two actions
+  commute by evaluation. Compatibility with the action on the source
+  holds first on pure tensors and then by continuity on the completion.
+  Continuous evaluations commute with the integral.
+\end{proof}
+
+\begin{lemma}[Normalized cutoff and continuous right inverse]
+  \label{lem:open_induction_cutoff}
+  \lean{BMSZ.Analysis.OpenCell.Induction.volumeAt, BMSZ.Analysis.OpenCell.Induction.cutoff, BMSZ.Analysis.OpenCell.Induction.volume_invariant, BMSZ.Analysis.OpenCell.Induction.volume_pos, BMSZ.Analysis.OpenCell.Induction.normalize, BMSZ.Analysis.OpenCell.Induction.cutoff_continuous}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Schwartz, BMSZ.Analysis.OpenCell.Induction.Multiplier.right_inverse, BMSZ.Analysis.OpenCell.Induction.open_of_section, BMSZ.Analysis.OpenCell.Induction.Extension.open_surjective, BMSZ.Analysis.OpenCell.Induction.Extension.open_of_normalization}
+  \leanok
+  \uses{thm:open_induction_map}
+  On a locally compact first countable Hausdorff quotient $Y_0$
+  assume a proper action with proper orbit maps. Take continuous
+  compactly supported $b\ge0$ positive somewhere on each orbit. Then
+  \[
+    V(y)=\int_G b(g^{-1}y)\,d\mu(g)>0,\qquad
+    \kappa(y)=b(y)/V(y),\qquad
+    \int_G\kappa(g^{-1}y)\,d\mu(g)=1 .
+  \]
+  The cutoff is continuous and compactly supported on $Y_0$.
+  Pull it back along the equivariant projection to $Y_0$.
+  Assume the vector-valued Schwartz kernel isomorphism
+  $E\widehat\otimes F\simeq P$, a continuous inclusion of sections
+  $P\to W$ agreeing with $M$ on pure tensors, and continuous
+  multiplication by this cutoff from $W^\delta$ into $P$.
+  Then $\xi$ is an open surjection with a continuous linear section.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Properness of each orbit map gives compact support on $G$ and
+  positivity follows from positivity of Haar measure on nonempty
+  opens. Properness of the action gives a uniform compact support
+  for $g$ when $y$ varies in a compact neighborhood. Dominated
+  convergence proves continuity, and left translation shows $V$ is
+  constant on each orbit. Transport $\kappa w$ back through the kernel
+  isomorphism. The average of this lift evaluates to $w(y)$ by the
+  fixed-section law and normalization. This gives a right inverse,
+  and translating that inverse near each point proves openness.
+  Smoothness and continuity of the cutoff multiplication into the
+  Schwartz model remain geometric hypotheses.
+\end{proof}
+
+\begin{lemma}[The compact section pairing]
+  \label{lem:open_induction_pair}
+  \lean{BMSZ.Analysis.OpenCell.Induction.compact_family, BMSZ.Analysis.OpenCell.Induction.Picture, BMSZ.Analysis.OpenCell.Induction.Picture.continuous_weighted, BMSZ.Analysis.OpenCell.Induction.Picture.dominated, BMSZ.Analysis.OpenCell.Induction.Picture.average_eq}
+  \lean{BMSZ.Analysis.OpenCell.Induction.CompactPair.form, BMSZ.Analysis.OpenCell.Induction.CompactPair.continuous_form, BMSZ.Analysis.OpenCell.Induction.CompactPair.nondegenerate}
+  \leanok
+  \uses{thm:open_induction_map, lem:open_frechet_dominated}
+  On a compact picture $X$ with finite Borel measure $\nu$ of full
+  support, suppose evaluation is jointly continuous in each section
+  and the point. For a continuous bilinear fiber pairing $B$,
+  \[
+     Q(z,w)=\int_X B(z(x),w(x))\,d\nu(x)
+  \]
+  is continuous. Assume $B$ is left nondegenerate, evaluations on $X$
+  separate left fixed sections, and right fixed sections have dense
+  evaluations in each fiber and are closed under
+  $w\mapsto\overline{B(z(\cdot),w(\cdot))}\,w$. Then $Q$ is left
+  nondegenerate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The supremum over the compact picture of each evaluation seminorm
+  is a continuous seminorm. This proves continuity by factoring the
+  bound for $B$, and gives domination uniform in $X$ for the pure
+  averages. Uniqueness of weak integrals identifies those averages
+  with restriction of $\xi$. If $Q(z,\cdot)=0$, multiply the test
+  section as above. The integral of $|B(z(x),w(x))|^2$ vanishes,
+  so continuity and full support imply pointwise vanishing.
+  Fiberwise density and separation finish the proof.
+\end{proof}
+
+\begin{theorem}[Completed quotient in Lemma 7.6]
+  \label{thm:open_induction_quotient}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Comparison, BMSZ.Analysis.OpenCell.Induction.Comparison.pure, BMSZ.Analysis.OpenCell.Induction.Comparison.completed}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Realizes, BMSZ.Analysis.OpenCell.Induction.realizes_of_dense, BMSZ.Analysis.OpenCell.Induction.Comparison.quotient}
+  \leanok
+  \uses{lem:open_induction_pair, lem:open_induction_cutoff, lem:open_measure, thm:open_frechet_pairing, thm:matrix_integral, thm:open_quotient}
+  Apply these constructions on both sides. Assume inversion preserves
+  $\mu$, $\chi^2=1$, and the fiber pairing has the invariance of
+  Definition~\ref{def:open_cell}. Take the matrix integral $I$ with
+  first coefficient $B(\rho(g)v,\rho'(1)v')$ and section coefficient
+  given almost everywhere by Lemma~\ref{lem:open_measure}.
+  On the entire completed products one has
+  \[
+     I(z,w)=Q(\xi z,\xi'w),\quad
+     \ker_{\rm left}I=\ker\xi,\qquad
+     (E\widehat\otimes F)/\ker_{\rm left}I\simeq W^\delta
+  \]
+  by a topological linear $H$-equivariant isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Joint continuity of the evaluated orbit maps gives measurability.
+  Theorem~\ref{thm:open_frechet_pairing} gives the identity on pure
+  tensors. Continuity and uniqueness of the completed matrix integral
+  give the first equality. Right density suffices for the kernel
+  equality by continuity of $Q$. Apply the open quotient construction
+  to $\xi$ and check equivariance on representatives. The identification
+  of the fixed-section model with the paper's geometric normalized
+  induction, the Schwartz bounds and the geometric measure and
+  section laws are the inputs to this comparison.
+\end{proof}
+
+\section{Maps of integral quotients in Theorems 7.5 and 7.12}
+
+\begin{lemma}[Functoriality of (7.5)]
+  \label{lem:star_maps}
+  \lean{BMSZ.Analysis.StarExact.Star, BMSZ.Analysis.StarExact.mem_radical, BMSZ.Analysis.StarExact.Carries, BMSZ.Analysis.StarExact.Carries.map, BMSZ.Analysis.StarExact.Carries.map_mk, BMSZ.Analysis.StarExact.map_id, BMSZ.Analysis.StarExact.Carries.map_comp}
+  \lean{BMSZ.Analysis.StarExact.Carries.map_injective_iff, BMSZ.Analysis.StarExact.Carries.map_surjective, BMSZ.Analysis.StarExact.Carries.continuous, BMSZ.Analysis.StarExact.Carries.equivariant}
+  \lean{BMSZ.Analysis.StarExact.DualMap, BMSZ.Analysis.StarExact.DualMap.carries, BMSZ.Analysis.StarExact.DualMap.injective, BMSZ.Analysis.StarExact.DualMap.injective_of_dense}
+  \leanok
+  \uses{lem:form_quotient}
+  For a bilinear form $A$ write $K_A$ for the left radical and
+  $S_A$ for the quotient by $K_A$. If $i(K_A)\subset K_B$, the map
+  $i$ induces $\bar i:S_A\to S_B$, preserving identities, compositions,
+  continuity, surjectivity and equivariance under compatible actions.
+  It is injective exactly when $i^{-1}K_B=K_A$.
+  In particular the identity
+  \[
+       B(ix,v)=A(x,rv)
+  \]
+  suffices for descent. Surjectivity of $r$ suffices for injectivity
+  of $\bar i$, as does dense range if $A(x,\cdot)$ is continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the maps on quotient representatives. A class maps to zero
+  exactly when its representative lies in $i^{-1}K_B$. With the displayed
+  identity this tests $A(x,\cdot)$ on the range of $r$.
+\end{proof}
+
+\begin{theorem}[From the open cell to Theorem 7.5]
+  \label{thm:star_open}
+  \lean{BMSZ.Analysis.StarExact.Tests, BMSZ.Analysis.StarExact.from_cutoffs, BMSZ.Analysis.StarExact.Tests.flip, BMSZ.Analysis.StarExact.Tests.carries, BMSZ.Analysis.StarExact.Tests.injective}
+  \lean{BMSZ.Analysis.StarExact.Tests.mixed, BMSZ.Analysis.StarExact.Tests.mixed_mk, BMSZ.Analysis.StarExact.Tests.mixed_agrees, BMSZ.Analysis.StarExact.Tests.mixed_left, BMSZ.Analysis.StarExact.Tests.mixed_right, BMSZ.Analysis.StarExact.Tests.continuous_mixed}
+  \lean{BMSZ.Analysis.StarExact.Tests.inclusion, BMSZ.Analysis.StarExact.theorem_7_5}
+  \leanok
+  \uses{lem:star_maps,lem:lemma_7_7,thm:open_smoothing,thm:open_quotient}
+  Let $i,j$ include the test tensors in the full tensors on the two
+  sides, and let $A,B$ be their respective integral forms with
+  $B(ix,jy)=A(x,y)$. Under the compact realization and cutoff hypotheses
+  of Lemma~\ref{lem:lemma_7_7}, the natural map $S_A\to S_B$ is injective.
+  For continuous inclusions and continuous $B$, the mixed form
+  \[
+       S_B\times S_{A^{\rm t}}\longrightarrow\mathbb C,\qquad
+       ([u],[y])\longmapsto B(u,jy)
+  \]
+  is continuous and nondegenerate and restricts to the reduced pairing
+  of $A$. With the action, factorization, smoothing and open mapping
+  hypotheses of Theorem~\ref{thm:open_smoothing}, the natural map is
+  a topological isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two test spaces are realized by sections in the corresponding
+  full spaces, with the test sections covered by the two inclusions.
+  By (7.18) annihilation of either test space implies annihilation of
+  its full space. This gives both radical pullback equalities.
+  Compose the second argument of the reduced form of $B$ with the
+  induced test inclusion. The first annihilator vanishes by (7.18)
+  and the second by restriction to the reduced form of $A$.
+  Invariance on representatives gives mixed invariance. Apply
+  Theorem~\ref{thm:open_smoothing}. The open-cell identification with
+  parabolic induction comes separately from Theorem~\ref{thm:open_quotient}
+  with its representation-theoretic inputs.
+\end{proof}
+
+\begin{theorem}[The short exact sequence in Theorem 7.12(d)]
+  \label{thm:star_exact}
+  \lean{BMSZ.Analysis.StarExact.integral_dual, BMSZ.Analysis.StarExact.integral_injective, BMSZ.Analysis.StarExact.Carries.Cok, BMSZ.Analysis.StarExact.Carries.raw, BMSZ.Analysis.StarExact.Carries.raw_zero, BMSZ.Analysis.StarExact.Carries.short_exact}
+  \lean{BMSZ.Analysis.StarExact.through_open, BMSZ.Analysis.StarExact.Carries.third_tensor, BMSZ.Analysis.StarExact.Carries.closed_iff, BMSZ.Analysis.StarExact.Carries.relations_le}
+  \lean{BMSZ.Analysis.StarExact.theorem_7_12_d, BMSZ.Analysis.StarExact.matrix_7_12_d, BMSZ.Analysis.StarExact.cokernel_equivariant}
+  \leanok
+  \uses{lem:star_maps,thm:matrix_integral,thm:integral_coinvariants}
+  In Lemma 7.9(d) put $E_j=\pi'^{-}\widehat\otimes I_j$.
+  Let $A,B$ be the Haar forms for $E_1,E_2$ and let $H=G_{s'^{-}}$.
+  Use the external sequence of Lemma 7.9(d) and exactness of the
+  nuclear tensor product, so $E_1\xrightarrow{i}E_2\xrightarrow{q}E_3$
+  is exact with $q$ a continuous open surjection. Assume restriction
+  on the smooth contragredients of $I_2,I_1$ is onto and intertwines
+  the matrix coefficients. Retain the actions and Haar invariance
+  of (7.4). Then $\bar i$ is a continuous injection, and with
+  $J=S_B/\bar i(S_A)$ one has
+  \[
+      0\longrightarrow S_A\xrightarrow{\bar i} S_B
+        \longrightarrow J\longrightarrow0.
+  \]
+  If $\bar i(S_A)$ is closed, there is a continuous open surjection
+  \[
+      D:(E_3)_H\longrightarrow J,\qquad
+      D([qu])=[[u]],\qquad
+      \ker D=q(K_B)/R_H(E_3),
+  \]
+  where $R_H$ denotes the closed span of $hw-w$.
+  In particular $D$ is injective exactly when $q(K_B)=R_H(E_3)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On pure tensors the two coefficient products agree by restriction.
+  Integrate and extend by continuity. To test $K_A$ it suffices to use
+  pure dual tensors, since their span is dense. Each has a preimage by
+  restriction on the second factor alone. This proves injectivity without
+  a splitting of the dual tensor map.
+
+  A vector $u\in E_2$ represents zero in $J$ precisely if
+  $u-ix\in K_B$ for some $x$. The composite $E_2\to J$ thus factors
+  through $q$ as an open surjection with kernel $q(K_B)$.
+  Pulling back by the two quotient maps proves that $q(K_B)$ is closed
+  exactly when $\bar i(S_A)$ is closed. In the application the closed
+  image theorem for morphisms of Casselman--Wallach representations
+  supplies this input after the identifications of $S_A,S_B$.
+  Haar invariance kills the differences and closedness kills their
+  closed span. The displayed kernel and openness follow by passage
+  to the quotient. Equivariance follows by testing on the original
+  tensor representatives. This gives the arrow directions on pp.~46--47.
+\end{proof}
+
+\begin{lemma}[The source indexed by $k-2$]
+  \label{lem:star_source}
+  \lean{BMSZ.Analysis.StarExact.relations_closed, BMSZ.Analysis.StarExact.relations_le_ker, BMSZ.Analysis.StarExact.Stage, BMSZ.Analysis.StarExact.Stage.factor, BMSZ.Analysis.StarExact.exchange}
+  \lean{BMSZ.Analysis.StarExact.quotient_split, BMSZ.Analysis.StarExact.map_relations, BMSZ.Analysis.StarExact.coinvariant_split, BMSZ.Analysis.StarExact.source_k_minus_two}
+  \leanok
+  \uses{thm:star_exact}
+  Suppose $E_3$ is the finite direct sum of the tensors with the Rallis
+  quotients indexed by $s_2\in S_{C^*,k-2}$, compatibly with $H$.
+  In each summand take a common tensor space with actions of $H$ and
+  $G_{s_2}$. Assume the two first-stage maps are continuous open
+  surjections with kernels the respective closed spans of differences
+  and intertwine the remaining action. Then the two orders of
+  Hausdorff coinvariants are canonically topologically isomorphic.
+  In the oscillator realization this identifies the source of $D$ as
+  \[
+     \bigoplus_{s_2\in S_{C^*,k-2}}
+        \check\Theta_{s_2}^{s''}
+        \bigl(\check\Theta_{s'}^{s_2}(\pi')\bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map to either final quotient kills the other first-stage
+  differences and their closure. Factor through the opposite first
+  quotient and repeat for the remaining action. The two resulting
+  maps are inverse on representatives of the common tensor space.
+  For a finite decomposition the projections preserve the closed
+  relation spaces. Conversely the coordinate inclusions preserve them,
+  and every vector is the sum of its coordinate inclusions. The product
+  of the open quotient maps now gives the direct sum identification.
+  The oscillator tensor identifications and first-stage exactness
+  are external. Both lifts displayed here use full coinvariants.
+\end{proof}
+
+\begin{theorem}[Finite comparisons in Theorem 7.12(a)--(c)]
+  \label{thm:star_finite}
+  \lean{BMSZ.Analysis.StarExact.star_split, BMSZ.Analysis.StarExact.integral_split, BMSZ.Analysis.StarExact.theorem_7_12_abc, BMSZ.Analysis.StarExact.comparison_equivariant}
+  \lean{BMSZ.Analysis.StarExact.transfer_twist, BMSZ.Analysis.StarExact.twist_action}
+  \leanok
+  \uses{lem:star_source,thm:matrix_integral,thm:star_open}
+  Suppose one coefficient before integration admits two finite
+  orthogonal block decompositions, with topological direct sums on
+  the left and onto projections to the dual direct sums. If each
+  block is integrable, the corresponding sums of star quotients are
+  topologically isomorphic, intertwining every compatible operator.
+  In case (b) the input determinant can be transferred to the first
+  coefficient of (7.3). The output determinant acts on the quotient.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Integrate the finite sums. A dual vector supported in a single
+  coordinate detects the corresponding radical, so the total radical
+  is the sum of the individual radicals. Apply the open quotient
+  comparison to each decomposition. The resulting isomorphism is
+  determined on representatives, which gives equivariance.
+  For (b), $a(g)(\chi(g)b(g))=(\chi(g)a(g))b(g)$ on pure tensors,
+  hence the two continuous integral forms agree. Scalar multiplication
+  of an operator descends to scalar multiplication on its quotient.
+  The block data here come from Lemma 7.9 and its dual. For (a) these
+  compare the two principal series with the signature sum, for (b)
+  one principal series with the two determinant-related blocks, and
+  for (c) one block on each side. The identification of the blocks
+  uses Theorem 7.5, Lemma 7.10 and Proposition 7.4 with their respective
+  convergence hypotheses.
+\end{proof}
+
+\section{Weaker exactness inputs for Theorem 7.12(d)}
+
+\begin{lemma}[Kernel after completion]
+  \label{lem:star_closure_kernel}
+  \lean{BMSZ.Analysis.StarClosure.kernel_le, BMSZ.Analysis.StarClosure.tensor_kernel}
+  \leanok
+  \uses{thm:tensor_quotient}
+  Let $U\xrightarrow{i}W\xrightarrow{p}T$ be exact at $W$ with
+  $p$ an open continuous linear surjection. For first countable
+  polynormable complex spaces $E,W$ and the completed projective tensor
+  product one has
+  \[
+     \ker(1_E\widehat\otimes p)=
+     \overline{\operatorname{im}(1_E\widehat\otimes i)}.
+  \]
+  This uses only right exactness up to closure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $q$ be the algebraic projective tensor map induced by $p$.
+  It is open and onto. For any closed subspace $N$ of the completed
+  source containing the original kernel, the projection modulo $N$
+  on the original tensor product factors continuously through $q$.
+  The quotient by $N$ is complete by first countability. Extend the
+  factorization to the completion. It follows that $\ker\widehat q$
+  is contained in $N$. Algebraic right exactness permits $N$ to be
+  the displayed closed image. The reverse inclusion follows on pure
+  tensors and then by continuity.
+\end{proof}
+
+\begin{theorem}[The cokernel from the original short exact sequence]
+  \label{thm:star_closure}
+  \lean{BMSZ.Analysis.StarExact.Carries.raw_closed, BMSZ.Analysis.StarExact.Carries.projected_iff, BMSZ.Analysis.StarExact.theorem_7_12_d_closure}
+  \lean{BMSZ.Analysis.StarExact.integral_injective_dense, BMSZ.Analysis.StarExact.matrix_7_12_d_factors}
+  \leanok
+  \uses{lem:star_closure_kernel,thm:star_exact}
+  For the integral quotients of Theorem~\ref{thm:star_exact}, assume
+  the exact pair and open surjection of Lemma~\ref{lem:star_closure_kernel}
+  on the original factors $I_1,I_2,I_3$, with their indicated
+  equivariance. The dual intertwiner need only have dense range.
+  Retain closedness of the image on the middle integral quotient.
+  Then the first map on integral quotients is injective, the sequence
+  with its cokernel $J$ is exact, and the map from the third Hausdorff
+  coinvariants onto $J$ is open. Its kernel consists of the classes
+  represented by the projection of the middle integral radical.
+  No exactness of the sequence of completed tensors needs to be assumed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Density of the dual restriction persists on completed tensors and
+  detects the left radical by continuity. Write $q=1\widehat\otimes p$.
+  The projection to $J$ has closed kernel by the closed-image
+  hypothesis. It vanishes on the preceding tensor image and hence on
+  $\ker q$ by Lemma~\ref{lem:star_closure_kernel}. An element maps to
+  zero in $J$ exactly when it differs from an actual preceding image by
+  an element of the middle radical. Thus the projected radical is closed
+  by openness of $q$. Invariance puts all differences and their closure
+  in it. Factor through the two open projections and apply the same
+  kernel test on representatives.
+\end{proof}
+
+\begin{lemma}[Tensoring Hausdorff coinvariants]
+  \label{lem:star_closure_stage}
+  \lean{BMSZ.Analysis.StarExact.Stage.invariant, BMSZ.Analysis.StarExact.Stage.precompose, BMSZ.Analysis.StarExact.Stage.postcompose, BMSZ.Analysis.StarExact.Stage.tensor}
+  \lean{BMSZ.Analysis.StarExact.comm_map, BMSZ.Analysis.StarExact.tensor_exchange}
+  \leanok
+  \uses{lem:star_closure_kernel,lem:star_source,thm:tensor_assoc}
+  Tensoring a Hausdorff coinvariant quotient with a first countable
+  polynormable factor carrying the trivial action of the group being
+  removed gives the Hausdorff coinvariant quotient of the completed
+  tensor product. Here the original space being divided out also has
+  the first countability and polynormability hypotheses.
+  Any commuting action on the original presentation and the additional
+  factor passes through this identification.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel is the closed image of the tensor with the closed span
+  of differences. For each fixed vector in the extra factor, its pure
+  tensor map takes differences to differences and preserves inclusion
+  in the closed span by continuity. Density gives the inclusion for the
+  completed tensor, and invariance gives its reverse. The associator
+  and flip identify the two orders on one three-factor space.
+  Apply the exchange of Lemma~\ref{lem:star_source}.
+\end{proof}
+
+\begin{theorem}[The full double lifts at $k-2$ from the unextended factors]
+  \label{thm:star_closure_full}
+  \lean{BMSZ.Analysis.StarExact.tensor_pi, BMSZ.Analysis.StarExact.tensor_coinvariant_split, BMSZ.Analysis.StarExact.canonical_stage}
+  \lean{BMSZ.Analysis.StarExact.full_exchange, BMSZ.Analysis.StarExact.source_k_minus_two_factors, BMSZ.Analysis.StarExact.full_exchange_equivariant}
+  \leanok
+  \uses{lem:star_closure_stage,thm:star_closure}
+  Suppose the third factor $I_3$ decomposes equivariantly as a finite
+  sum of $(F_i\widehat\otimes J_i)_{H_i}$, with $G$ acting on $F_i$
+  and commuting there with $H_i$. For first countable polynormable
+  spaces $E,F_i,J_i$, one obtains
+  \[
+    (E\widehat\otimes I_3)_G \ \simeq\
+    \bigoplus_i \big((E\widehat\otimes F_i)_G
+                       \widehat\otimes J_i\big)_{H_i}.
+  \]
+  All subscripts denote Hausdorff coinvariants. In the oscillator
+  application this is the source of the open surjection to $J$,
+  indexed by $S_{C^*,k-2}$. In each summand the exchange intertwines
+  operators on $J_i$ commuting with $H_i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The tensor with a finite sum decomposes by tensoring projections and
+  summing the corresponding inclusions. Both composites are identities
+  on pure tensors and thus on the completions. On each summand, take
+  the quotient by the closed span of differences on each relevant pair
+  of factors. Commutation induces the remaining action. Apply
+  Lemma~\ref{lem:star_closure_stage} and the exchange formula.
+  Both sides send a pure tensor $x,y,z$ to the same class after
+  applying a commuting operator to $z$. Density on both successive
+  quotients proves intertwining. The empty finite sum is included.
+\end{proof}
+
+\section{The discrete conditions for actual signatures}
+
+\begin{proposition}[Where the mixed condition of Proposition 7.4 is extra]
+  \label{prop:actual_margins}
+  \lean{BMSZ.Analysis.ActualMargins.first, BMSZ.Analysis.ActualMargins.second, BMSZ.Analysis.ActualMargins.rank_zero, BMSZ.Analysis.ActualMargins.dim_parity, BMSZ.Analysis.ActualMargins.parity_extra}
+  \lean{BMSZ.Analysis.ActualMargins.even_sum, BMSZ.Analysis.ActualMargins.nu_integral, BMSZ.Analysis.ActualMargins.positive_even, BMSZ.Analysis.ActualMargins.gap, BMSZ.Analysis.ActualMargins.proposition_7_4}
+  \leanok
+  \uses{lem:root_multiplicities,lem:radial_6_3,thm:double_fubini}
+  Let $s$ be the intermediate signature and $s',s''$ of its Howe-dual
+  kind. Put $N=|s|$, $N'=|s'|$, $N''=|s''|$, $\nu=\nu_s$,
+  $\nu'=\nu_{s'}$, $D=\mu+N-\nu'$ and $E=N'+N''-2\nu$.
+  For actual signatures, $\nu<0$ forces rank zero, and
+  $\nu'\le N$ is equivalent to $\nu_{s'}^+\le N$.
+  Under the two printed conditions $D,E>0$, $E$ is a positive even
+  integer. The additional test $\delta<D+E$ fails precisely when
+  \[
+      \star\in\{C^*,D^*\},\qquad E=2,\qquad 0<D\le2 .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the weight count $2cn\le N$ and the table of $\nu_s$.
+  The dimension is odd exactly in type $B$. Whenever
+  $\nu_{s'}^+=\nu'+1$, the two integers $\nu'$ and $N$ have opposite
+  parity. The two outside dimensions have the same parity, so
+  $E=2$ or $E\ge4$. For the ordinary kinds $\delta=2$, while for
+  quaternionic kinds $\delta=4$.
+\end{proof}
+
+\begin{theorem}[Thresholds of Lemma 7.11 and Theorem 7.12]
+  \label{thm:actual_split}
+  \lean{BMSZ.Analysis.ActualMargins.half, BMSZ.Analysis.ActualMargins.Split, BMSZ.Analysis.ActualMargins.Split.target, BMSZ.Analysis.ActualMargins.Split.total, BMSZ.Analysis.ActualMargins.Split.kappa, BMSZ.Analysis.ActualMargins.Split.kappa_even}
+  \lean{BMSZ.Analysis.ActualMargins.Split.ambient_gap, BMSZ.Analysis.ActualMargins.Split.first_gap, BMSZ.Analysis.ActualMargins.exponent, BMSZ.Analysis.ActualMargins.Split.lemma_7_11_first, BMSZ.Analysis.ActualMargins.Split.lemma_7_11_second, BMSZ.Analysis.ActualMargins.Split.theorem_7_12}
+  \leanok
+  \uses{prop:actual_margins,prop:double_split}
+  Impose (7.9) and (7.20) with $k=N\ge2$, so the two coordinates
+  of $s''$ exceed the corresponding coordinates of $s'$ by
+  $\kappa=|s_0|/2$. Write $L(D)=\max(\delta-D,0)$.
+  The table gives the strict lower bounds on $\mu$ for $D>0$,
+  for the second convergence test and for its overconvergence version,
+  respectively. The latter two columns use the proved first-lift
+  exponent $N'-\nu-L(D)$ and require $D>0$.
+  \[
+  \begin{array}{c|ccc}
+    \star & D>0 & N'-\nu-L(D)>\nu-N'' &
+                        N'-\nu-L(D)>\nu_s^+-N''\\ \hline
+    B   &-\kappa-1&-\kappa-1&-\kappa\\
+    C,D,M,D^* &-\kappa-1&-\kappa-1&-\kappa-1\\
+    C^* &-\kappa-3&-\kappa-1&-\kappa
+  \end{array}
+  \]
+  Thus the bound in Theorem 7.12 guarantees both orders of ordinary
+  convergence. The stronger test used in the sentence before (10.4)
+  need not follow from that numerical bound. The table concerns the
+  guaranteed exponent. A specific representation can admit a better one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The actual dimensions give $N''=N'+2\kappa$ and
+  $N'+N''=2(N'+\kappa)$. By (7.20), $E=6$ for $D^*$ and $2$ otherwise.
+  Also $D=\mu+\kappa+1$ except in type $C^*$, where
+  $D=\mu+\kappa+3$. Substitution in $L(D)<E$ and $L(D)+e<E$
+  gives the two strict tests. Equality at the lower endpoint does
+  not satisfy the corresponding strict inequality.
+\end{proof}
+
+\begin{corollary}[Residual signatures and the $k-2$ index set]
+  \label{cor:actual_residual}
+  \lean{BMSZ.Analysis.ActualMargins.ambientKind, BMSZ.Analysis.ActualMargins.kappa_relation, BMSZ.Analysis.ActualMargins.residual_even, BMSZ.Analysis.ActualMargins.signatures_10_2}
+  \lean{BMSZ.Analysis.ActualMargins.Split.principal_series, BMSZ.Analysis.ActualMargins.Split.smaller_exists, BMSZ.Analysis.ActualMargins.Split.smaller}
+  \leanok
+  \uses{thm:actual_split,lem:cutoff_growth}
+  Given $N\ge2$ and a nonnegative integer $\kappa$ as in (10.1), the
+  three signatures after Theorem 10.2 are valid. For input type $B$
+  the split ambient and residual signatures have type $D$.
+  In both quaternionic kinds $\kappa$ is even. Given the character
+  modulus $2|\nu_{\dot\chi}|=c-1$ from (7.21), the bound of
+  Theorem 7.5 becomes $\mu>-\kappa-1$.
+  In case (7.12d) the $C^*$ signatures of size $k-2$ exist even for
+  $k=2$. With the original outside signatures fixed they have
+  $D_{\rm small}=D-2>0$ and $E_{\rm small}=6$ under the hypothesis of
+  Theorem 7.12. Both ordinary and strong second tests hold there.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The defining formula for $\kappa$ gives $N'+\kappa$ equal to the
+  half-dimension in (7.20). In quaternionic kinds $N,N'$ are even,
+  hence so is $\kappa$. Add $\kappa$ to each input coordinate to
+  construct $s''$, then use the equal coordinates $N'+\kappa$ and
+  $\kappa$ for the two split signatures. Their multiplicity is $c$.
+  In case (d), $k-2$ is even, so $(C^*,k-2,0)$ is valid. Decreasing
+  the intermediate dimension by two reduces $D$ by two and increases
+  $E$ by four. Here $L(D_{\rm small})+1<6$. These estimates do not
+  replace the full coinvariants in the source of the map to $J$.
+\end{proof}
+
+\begin{corollary}[Row deletion in Theorem 10.9]
+  \label{cor:actual_rows}
+  \lean{BMSZ.Analysis.ActualMargins.Rows, BMSZ.Analysis.ActualMargins.Rows.margin, BMSZ.Analysis.ActualMargins.Rows.kappa_pos, BMSZ.Analysis.ActualMargins.Rows.theorem_10_9, BMSZ.Analysis.ActualMargins.one_row}
+  \leanok
+  \uses{thm:induction_margin,thm:actual_split}
+  Take the actual signatures of two successive deletions, with the
+  dimension shifts of Theorem~\ref{thm:induction_margin}. For row lengths
+  $x\ge y>0$, the induction exponent gives $D=x-y+\delta$. The loss
+  is zero even at $x=y$. The unitarity, doubling and second
+  overconvergence inequalities all hold. Positivity of $\kappa$ follows
+  with the extra condition $x>y$ in type $C^*$, provided there by
+  quasi-distinguishedness. If only one row is present, the source rank
+  is zero and exponent zero meets the unitarity and doubling thresholds.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Substitute the three list sums and apply the induction identities.
+  For the single row the source dimension is its type shift and is at
+  most one. The rank bound forces rank zero. Insert this dimension
+  and the positive row length in the six rows of the parameter table.
+\end{proof}
+
+\section{Cartan coordinates for orthogonal sums}
+
+\begin{lemma}[Extension across the signed wall]
+  \label{lem:actual_chamber}
+  \lean{BMSZ.Analysis.ActualExtension.unsigned, BMSZ.Analysis.ActualExtension.extend, BMSZ.Analysis.ActualExtension.embed}
+  \lean{BMSZ.Analysis.ActualExtension.embed_chamber, BMSZ.Analysis.ActualExtension.extend_chamber_iff, BMSZ.Analysis.ActualExtension.extend_chamber}
+  \lean{BMSZ.Analysis.ActualExtension.mass_embed, BMSZ.Analysis.ActualExtension.moment_embed, BMSZ.Analysis.ActualExtension.psi_embed, BMSZ.Analysis.ActualExtension.poly_embed, BMSZ.Analysis.ActualExtension.continuous_embed}
+  \leanok
+  \uses{lem:root_multiplicities,prop:root_density}
+  Suppose $t$ belongs to the smaller chamber. If the rank increases,
+  appending zeros puts $t$ in the larger chamber exactly when all
+  coordinates were nonnegative. At equal rank a signed last coordinate
+  is also allowed when the target is split type D. The continuous map
+  $e(t)=(|t_1|,\ldots,|t_n|,0,\ldots,0)$ always lands in the larger
+  chamber. It preserves mass, moment, $\Psi$ at fixed multiplicity and
+  the polynomial $(1+\sum_i t_i^2)^k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A new final zero forces every preceding coordinate to be
+  nonnegative by the chamber inequalities. Taking absolute values
+  preserves the order and leaves the hyperbolic cosines unchanged.
+  The added zeros contribute zero to the sums and one to the product.
+\end{proof}
+
+\begin{lemma}[The restriction estimate of Lemma 7.1]
+  \label{lem:actual_restriction}
+  \lean{BMSZ.Analysis.ActualExtension.Ambient, BMSZ.Analysis.ActualExtension.Ambient.dim, BMSZ.Analysis.ActualExtension.Ambient.rank, BMSZ.Analysis.ActualExtension.Ambient.extend_iff}
+  \lean{BMSZ.Analysis.ActualExtension.Ambient.mult, BMSZ.Analysis.ActualExtension.Ambient.beta, BMSZ.Analysis.ActualExtension.Ambient.nu, BMSZ.Analysis.ActualExtension.Ambient.psi}
+  \lean{BMSZ.Analysis.ActualExtension.Ambient.restrict, BMSZ.Analysis.ActualExtension.lemma_7_1}
+  \leanok
+  \uses{lem:actual_chamber,lem:restricted_integral}
+  Let $o=a^{-}\oplus b$ denote the signature conditions of Section 7,
+  allowing the three orthogonal types to be B or D independently.
+  The rank of $o$ is at least that of $a$, the multiplicity is unchanged
+  and $\nu_o=\nu_a+|b|$. For $t$ in the chamber of $a$, plain padding
+  lies in the chamber of $o$ precisely if either all coordinates of $t$
+  are nonnegative or $|b|=0$.
+  Using $e$, a bound of exponent $\eta$ for $o$ restricts to a bound
+  of exponent $\eta+|b|$ for $a$. In particular $\Xi_o\circ e$ has
+  exponent $|b|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute $p_o=q_a+p_b$ and $q_o=p_a+q_b$ in the six rank
+  formulas. A negative coordinate forces $p_a=q_a$ in type D.
+  The conditions $p_o=q_o$ and equal ranks then force $p_b=q_b=0$.
+  The reverse implication uses the parity of the orthogonal types.
+  Apply Lemma~\ref{lem:actual_chamber} to the two radial growth
+  estimates. The change of $\nu$ supplies the additional exponent.
+\end{proof}
+
+\begin{lemma}[Regularization of a radial weight]
+  \label{lem:actual_regularize}
+  \lean{BMSZ.Analysis.ActualExtension.regularize, BMSZ.Analysis.ActualExtension.invariant_envelope}
+  \leanok
+  \uses{lem:psi_comparison}
+  Every radial weight with a bound of exponent $\mu$ is dominated
+  by a continuous strictly positive weight with the same exponent.
+  The majorant can be chosen invariant under all coordinate signs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $T=\sum_i |t_i|$. Choose the exponential majorant
+  $A(1+T)^k\exp(-c\mu T/2-\rho(t))$ with $A>0$.
+  The reverse comparison places it in the same class.
+\end{proof}
+
+\begin{theorem}[Lemma 7.3 for arbitrary signed representatives]
+  \label{thm:actual_restriction_integral}
+  \lean{BMSZ.Analysis.ActualExtension.Ambient.product, BMSZ.Analysis.ActualExtension.lemma_7_3, BMSZ.Analysis.ActualExtension.lemma_7_3_signed}
+  \leanok
+  \uses{lem:actual_regularize,lem:actual_restriction,lem:haar_tests,thm:matrix_integral}
+  With the Cartan integration formula and the two spherical bounds,
+  assume the ambient coordinates $R(g)$ satisfy $|R(g)|=e(t(g))$
+  coordinatewise. This geometric identification is an input.
+  Let the two coefficient families admit continuous seminorm estimates
+  with weights of exponents $\mu,\eta$. If $\mu+\eta>-|b|$,
+  the integrals converge absolutely and induce a continuous bilinear
+  form on the completed tensor products. Here $t$ is measurable and
+  pure products are almost everywhere strongly measurable. Neither
+  original weight needs to be measurable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Replace the ambient weight by a sign-invariant envelope before
+  restricting. The new sum of exponents on the small group is
+  $\mu+\eta+|b|>0$. After taking continuous majorants the Haar
+  product criterion gives an integrable scalar bound.
+  The completed pairing follows from Theorem~\ref{thm:matrix_integral}.
+\end{proof}
+
+\begin{lemma}[The compact-model restriction]
+  \label{lem:actual_cutoff}
+  \lean{BMSZ.Analysis.ActualExtension.ambient_split, BMSZ.Analysis.ActualExtension.hc_unsigned, BMSZ.Analysis.ActualExtension.radial_of_embedding, BMSZ.Analysis.ActualExtension.radial_of_ambient}
+  \leanok
+  \uses{lem:actual_restriction,lem:cutoff_growth,thm:actual_split}
+  When $|b|=|a|+2\kappa$, the radial data for the cutoff argument
+  may use the compact spherical identity at $e(t(g))$.
+  The resulting exponent uses ambient dimension $2|a|+2\kappa$,
+  including the even orthogonal ambient group when $a$ has type B.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the ambient auxiliary functions by coordinatewise
+  absolute value. Mass and moment are unchanged. Evaluation after
+  ordinary zero extension now uses $e(t(g))$, so only the spherical
+  identity at the specified chamber point is required.
+\end{proof}
+
+\subsection{The actual bilinear quotient in Theorem 6.15 and Lemma 7.10}
+
+\begin{lemma}[The two kernels and the two quotient spaces]
+  \label{lem:positive_real_kernels}
+  \lean{BMSZ.Analysis.Positive.realize, BMSZ.Analysis.Positive.realize_apply, BMSZ.Analysis.Positive.realize_continuous, BMSZ.Analysis.Positive.realize_flip_ker, BMSZ.Analysis.Positive.realize_ker, BMSZ.Analysis.Positive.null_realize_iff}
+  \lean{BMSZ.Analysis.Positive.onBilinearQuotient, BMSZ.Analysis.Positive.onBilinearQuotient_mk, BMSZ.Analysis.Positive.bilinearCore, BMSZ.Analysis.Positive.unitary_on_bilinear}
+  \lean{BMSZ.Analysis.Positive.dual_comap, BMSZ.Analysis.Positive.quotientConj, BMSZ.Analysis.Positive.quotientConj_mk, BMSZ.Analysis.Positive.quotientConj_injective, BMSZ.Analysis.Positive.quotientConj_dense, BMSZ.Analysis.Positive.quotientConj_surjective, BMSZ.Analysis.Positive.quotientConj_open, BMSZ.Analysis.Positive.reduced_realization}
+  \leanok
+  \uses{thm:positive_quotient, lem:form_quotient}
+  Let $\mathcal B:S\times T\to\mathbb C$ be a continuous bilinear
+  pairing of complex topological vector spaces. Suppose
+  $J:S\to T$ is continuous, conjugate linear and has dense range.
+  Define $\mathcal A(x,y)=\mathcal B(y,Jx)$. Then
+  $\ker_{\mathrm R}\mathcal A=\ker_{\mathrm L}\mathcal B$.
+  If the diagonal of $\mathcal A$ is real and nonnegative, then
+  \[
+    \ker_{\mathrm L}\mathcal A
+      =\ker_{\mathrm L}\mathcal B
+      =J^{-1}(\ker_{\mathrm R}\mathcal B)
+      =\{x:\operatorname{Re}\mathcal B(x,Jx)=0\}.
+  \]
+  Thus $\mathcal A$ defines a continuous positive definite Hermitian
+  form on $S/\ker_{\mathrm L}\mathcal B$. The induced conjugate-linear
+  map $\overline J$ to $T/\ker_{\mathrm R}\mathcal B$ is continuous
+  and injective with dense range, and
+  \[
+    \overline{\mathcal A}([x],[y])
+       =\overline{\mathcal B}([y],\overline J[x]).
+  \]
+  It is surjective if $J$ is surjective, and open if $J$ is open.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A vector $y$ is in the right kernel of $\mathcal A$ precisely
+  when $\mathcal B(y,\cdot)$ vanishes on $J(S)$. Continuity and
+  density give the first equality. The left kernel of $\mathcal A$
+  is the displayed inverse image by definition. Polarization and
+  Cauchy--Schwarz as in Theorem~\ref{thm:positive_quotient} identify
+  its two kernels and its null cone. Pass to the two quotient
+  projections. The inverse-image identity gives injectivity of
+  $\overline J$, while continuity and surjectivity of the second
+  projection give density. The two optional assertions follow by
+  lifting representatives and using the open quotient projections.
+\end{proof}
+
+\begin{lemma}[Conjugation and the target actions]
+  \label{lem:positive_real_actions}
+  \lean{BMSZ.Analysis.Projective.conjOp, BMSZ.Analysis.CompletedTensor.conjMap, BMSZ.Analysis.CompletedTensor.conjMap_pure, BMSZ.Analysis.CompletedTensor.conjMap_dense, BMSZ.Analysis.CompletedTensor.conjMap_intertwine}
+  \lean{BMSZ.Analysis.Positive.Target, BMSZ.Analysis.Positive.Target.onTensor, BMSZ.Analysis.Positive.Target.onTensor_pure, BMSZ.Analysis.Positive.Target.adjoint_coeff, BMSZ.Analysis.Positive.Target.adjoint, BMSZ.Analysis.Positive.Target.invariant, BMSZ.Analysis.Positive.Target.onQuotient, BMSZ.Analysis.Positive.Target.onQuotient_mk, BMSZ.Analysis.Positive.Target.realize_invariant}
+  \lean{BMSZ.Analysis.Positive.Target.right_adjoint, BMSZ.Analysis.Positive.Target.rightOp, BMSZ.Analysis.Positive.Target.reduced_adjoint, BMSZ.Analysis.Positive.Target.onRight, BMSZ.Analysis.Positive.Target.onRight_mk, BMSZ.Analysis.Positive.Target.reduced_invariant, BMSZ.Analysis.Positive.Target.conjugate_equivariant}
+  \leanok
+  \uses{lem:positive_real_kernels, lem:tensor_map, thm:matrix_integral}
+  For (6.8) let $S=E\widehat\otimes_\pi F$,
+  $T=U\widehat\otimes_\pi V$, where $F,V$ are the oscillator
+  and its dual. Write $A_g,B_g$ for the two coefficient pairings
+  and $\mathcal B$ for their integrated pairing.
+  Continuous conjugate-linear maps $j:E\to U$, $l:F\to V$
+  with dense ranges induce a continuous conjugate-linear map
+  $J:S\to T$ with dense range. Let the target group act on $F$
+  through $\sigma_h$, with continuous linear operators $\tau_h$ on
+  $V$ satisfying
+  \[
+      B_g(\sigma_h y,\tau_h v)=B_g(y,v),\qquad
+      l(\sigma_h y)=\tau_h l(y).
+  \]
+  The operators $1\otimes\sigma_h$, $1\otimes\tau_h$ induce
+  representations by continuous linear maps on the two radical
+  quotients. Their reduced pairing is invariant. If $\mathcal A$
+  has nonnegative diagonal, $\overline J$ intertwines these actions
+  and the resulting inner product is invariant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation preserves absolute values of scalars, so pullback of
+  each continuous seminorm is again a continuous complex seminorm.
+  The projective estimate on elementary tensors gives continuity
+  and hence the extension to the completions. Density follows by
+  approximating the two factors of a pure tensor separately and
+  taking finite sums.
+  Integrating the coefficient equality on elementary tensors and
+  extending by continuity gives invariance of $\mathcal B$.
+  Moving $\sigma_h$ to the other slot gives $\tau_{h^{-1}}$.
+  Both radicals are therefore stable. The action laws on the
+  right quotient also follow from adjointness and nondegeneracy of
+  the reduced pairing. Intertwining holds first on elementary
+  tensors, then by continuity and finally on quotient classes.
+\end{proof}
+
+\begin{lemma}[Constructing the split in the smooth topology]
+  \label{lem:positive_real_split}
+  \lean{BMSZ.Analysis.Positive.finiteSums, BMSZ.Analysis.Positive.mem_finiteSums, BMSZ.Analysis.Positive.dense_tensor_image, BMSZ.Analysis.Positive.dense_nested}
+  \lean{BMSZ.Analysis.Positive.SmoothSplit, BMSZ.Analysis.Positive.SmoothSplit.pure_formula, BMSZ.Analysis.Positive.SmoothSplit.split, BMSZ.Analysis.Positive.SmoothSplit.positive}
+  \lean{BMSZ.Analysis.Positive.measurable_coeff, BMSZ.Analysis.Positive.dense_hilbert, BMSZ.Analysis.Positive.SmoothSplit.ofModel}
+  \leanok
+  \uses{lem:positive_split, lem:positive_gram, lem:positive_real_actions}
+  Suppose the smooth splitting gives a continuous linear map
+  $F_0\widehat\otimes_\pi F_1\to F$ with dense range. Use dense
+  test vectors in $E,F_0$ and a common set of $K$-finite vectors
+  dense in $F_1$, identified with a subspace of the second Hilbert
+  space by its continuous dense smooth inclusion.
+  Write $u(x)$ for the input vectors and $w(z,y)$ for the images
+  of the split oscillator tensors. Suppose the unitary coefficient
+  identifications, with residual coefficient $R_g$, are
+  \[
+  \begin{aligned}
+   \langle a(x,z),\pi_1(g)a(x',z')\rangle
+     &= A_g(u(x'),ju(x))R_g(z,z'),\\
+   B_g(w(z',y'),l w(z,y))
+     &=R_g(z,z')\langle y,\pi_2(g)y'\rangle .
+  \end{aligned}
+  \]
+  Strong continuity of the two unitary actions, the input coefficient
+  bound and the two oscillator normal forms from
+  Lemma~\ref{lem:positive_split} supply the split used in
+  Lemma~\ref{lem:positive_gram}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The closure of the finite sums of the $w(z,y)$ contains the
+  image of each elementary tensor by continuity. It contains
+  the image of the completion by additivity and closedness, hence
+  all of $F$. Repeat with $u(x)\otimes w(z,y)$ to get density
+  in $S$. The chosen vectors in $F_1$ also have dense Hilbert
+  image by composition. Strong continuity gives measurability of
+  the coefficients. Apply the normal-form bounds separately to
+  $R_g$ and the second coefficient. Multiplying the two displayed
+  identities in the grouping of (6.7) gives precisely the pure
+  formula for $\mathcal A$ after integration.
+\end{proof}
+
+\begin{theorem}[Theorem 6.15 on the bilinear quotient (6.9)]
+  \label{thm:positive_real}
+  \lean{BMSZ.Analysis.Positive.Data.matrix, BMSZ.Analysis.Positive.Data.matrix_of_model}
+  \lean{BMSZ.Analysis.Positive.SmoothSplit.ker_eq, BMSZ.Analysis.Positive.SmoothSplit.diagonal_zero_iff, BMSZ.Analysis.Positive.SmoothSplit.theorem_6_15, BMSZ.Analysis.Positive.SmoothSplit.from_model_6_15}
+  \leanok
+  \uses{lem:positive_real_kernels, lem:positive_real_actions, lem:positive_real_split, lem:actual_regularize, thm:oscillator_complex, thm:matrix_integral}
+  Under the preceding hypotheses, the Cartan estimates, the size
+  and overconvergence conditions of Lemma~\ref{lem:positive_split},
+  and the external weak containment and positivity inputs of
+  Lemma~\ref{lem:positive_gram}, the pairing on (6.9) is given by
+  \[
+     \langle[x\otimes y],[a\otimes b]\rangle
+        =\int_G A_g(a,jx) B_g(b,ly)\,dg.
+  \]
+  It is continuous in the quotient topology, positive definite
+  and invariant under the target group. The full oscillator normal
+  form and the measurability of the pure integrands suffice to
+  construct $\mathcal B$ here.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Overconvergence implies the ordinary strict margin. Enlarge the
+  input control to a continuous positive control and apply the full
+  oscillator estimate with zero target Cartan parameter.
+  The resulting bound constructs (6.8) by Theorem~\ref{thm:matrix_integral}.
+  The smooth split gives positivity on finite sums by Lemma~\ref{lem:positive_gram},
+  then everywhere by continuity. Use Lemmas~\ref{lem:positive_real_kernels}
+  and~\ref{lem:positive_real_actions} on this actual form. This argument
+  assumes the smooth representation identifications and density in
+  the smooth topologies. It does not infer smooth density from
+  Hilbert-space density.
+\end{proof}
+
+\begin{lemma}[The actual Rallis projection in Lemma 7.10]
+  \label{lem:positive_real_rallis}
+  \lean{BMSZ.Analysis.Positive.Target.rel, BMSZ.Analysis.Positive.Target.commuting, BMSZ.Analysis.Positive.Target.stable, BMSZ.Analysis.Positive.Target.onFull, BMSZ.Analysis.Positive.Target.onFull_mk, BMSZ.Analysis.Positive.Target.projection}
+  \lean{BMSZ.Analysis.Positive.closed_zero_bilinear, BMSZ.Analysis.Positive.Target.equiv_of_nonzero, BMSZ.Analysis.Positive.Rallis.matrix_nonzero, BMSZ.Analysis.Positive.Rallis.matrix_7_10}
+  \lean{BMSZ.Analysis.Positive.Rallis.trivialCoeff, BMSZ.Analysis.Positive.Rallis.trivial_bound, BMSZ.Analysis.Positive.Rallis.trivial_matrix, BMSZ.Analysis.Positive.Rallis.trivial_7_10}
+  \leanok
+  \uses{lem:positive_rallis, thm:integral_coinvariants, lem:positive_real_actions, lem:star_source, thm:oscillator_complex}
+  For the trivial input in Lemma~\ref{lem:positive_rallis}, use
+  right-invariant nonzero Haar measure and the full oscillator
+  model with measurable coefficients. Assume the source action
+  translates its coefficients on the right, commutes with the
+  target action, and has the stated Schrödinger realization on
+  the single bump test. Suppose the Hausdorff coinvariant lift
+  is topologically irreducible as in Lemma 7.9(e).
+  Then its subspace of relations equals $\ker_{\mathrm L}\mathcal B$
+  and the canonical projection to (6.9) is an equivariant
+  topological linear isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The strict margin of Lemma~\ref{lem:positive_rallis} and the
+  trivial coefficient bound construct the integral pairing.
+  Commutation preserves the closed span of the source differences.
+  Consequently the projection from Theorem~\ref{thm:integral_coinvariants}
+  intertwines the target actions. For the scalar inputs $1,1$,
+  one oscillator entry equals the strictly positive bump coefficient.
+  Its integrability follows directly from (6.7). Hence the bilinear
+  form has a nonzero mixed entry. The projection has a proper closed
+  invariant kernel and topological irreducibility forces this kernel
+  to vanish. Equality of the relation subspaces follows on representatives,
+  and the quotient topology gives continuity of the inverse.
+  This argument uses neither Hermitian positivity nor a choice of
+  conjugate-linear identification.
+\end{proof}
+
+\section{The endpoint of Lemma 6.13 and the split in Theorem 6.15}
+
+\begin{lemma}[The unique positive-rank endpoint]
+  \label{lem:actual_weak}
+  \lean{BMSZ.Analysis.ActualExtension.SplitPlane, BMSZ.Analysis.ActualExtension.endpoint_iff, BMSZ.Analysis.ActualExtension.powers}
+  \lean{BMSZ.Analysis.ActualExtension.weak, BMSZ.Analysis.ActualExtension.lemma_6_13}
+  \leanok
+  \uses{lem:haar_tests,prop:actual_margins,lem:positive_gram}
+  Assume $|s|\ge\nu_a$. For the unitary oscillator on $G_a$, use the
+  compact Schr\"odinger formula for diagonal coefficients on a dense
+  subspace, measurable coefficients, the Cartan formula and the root
+  density estimate. For each $p>2$ the diagonal coefficients there
+  lie in $L^p$ except possibly when $|s|=0$ and $a=(D,1,1)$.
+  With the criterion of [CHH88], weak containment follows once it is
+  supplied separately in that single case.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The exponent gap $p|s|-2\nu_a$ is positive unless $|s|=\nu_a=0$.
+  At rank zero the mass vanishes, so raising the dimension in the
+  bound by one leaves it unchanged. Among positive ranks the parity
+  and rank formulas force $a=(D,1,1)$ when $\nu_a=0$.
+  The separate weak containment input can be obtained from amenability
+  of the virtually abelian orthogonal plane group.
+\end{proof}
+
+\begin{proposition}[Why the printed dense-subspace argument needs an exception]
+  \label{prop:actual_plane}
+  \lean{BMSZ.Analysis.ActualExtension.SplitPlane.chamber, BMSZ.Analysis.ActualExtension.SplitPlane.rootProd, BMSZ.Analysis.ActualExtension.SplitPlane.jacobian}
+  \lean{BMSZ.Analysis.ActualExtension.SplitPlane.infinite, BMSZ.Analysis.ActualExtension.SplitPlane.infinite_full, BMSZ.Analysis.ActualExtension.SplitPlane.infinite_restricted}
+  \lean{BMSZ.Analysis.ActualExtension.constant_diverges, BMSZ.Analysis.ActualExtension.scalar_norm, BMSZ.Analysis.ActualExtension.SplitPlane.no_dense}
+  \leanok
+  \uses{lem:actual_weak,prop:root_density}
+  At this endpoint the Haar volume is infinite for the Cartan formula
+  on the full chamber or a chamber containing the positive half-axis.
+  For every one-dimensional unitary representation and every real $p$,
+  no dense linear subspace has integrable $p$-th powers of all
+  diagonal coefficient moduli. The application to the zero oscillator
+  uses its one-dimensionality. This affects the argument for
+  Lemma 6.13 and leaves its weak containment conclusion available
+  by the separate amenability argument.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Rank is one, all root multiplicities present in the product are
+  zero, and the radial density on the positive half-axis is a positive
+  constant. Integrate one in the Cartan formula. A unitary action
+  on a complex line is scalar, so the diagonal coefficient at a
+  nonzero vector $v$ has constant modulus $\|v\|^2$. Every dense
+  subspace contains such a vector.
+\end{proof}
+
+\begin{lemma}[The two actual signatures used in Theorem 6.15]
+  \label{lem:actual_pieces}
+  \lean{BMSZ.Analysis.ActualExtension.size, BMSZ.Analysis.ActualExtension.size_cast, BMSZ.Analysis.ActualExtension.size_even, BMSZ.Analysis.ActualExtension.size_le}
+  \lean{BMSZ.Analysis.ActualExtension.split_valid, BMSZ.Analysis.ActualExtension.Pieces, BMSZ.Analysis.ActualExtension.pieces, BMSZ.Analysis.ActualExtension.Pieces.dimensions, BMSZ.Analysis.ActualExtension.Pieces.kinds}
+  \lean{BMSZ.Analysis.ActualExtension.linearSource_invariants, BMSZ.Analysis.ActualExtension.Pieces.source, BMSZ.Analysis.ActualExtension.Pieces.models, BMSZ.Analysis.ActualExtension.Pieces.exceptional}
+  \leanok
+  \uses{prop:actual_margins,lem:positive_split}
+  Let the type of $a$ be dual to the type of $s$ and let
+  $\nu_a\le |s|$. Set $m=\max(0,\nu_a^+)$. There exist valid
+  signatures $x,y$ whose coordinates add to those of $s$, with
+  $|x|=|s|-m$ and $|y|=m$. The first has the type of $s$.
+  The second has that same type except that B gives D.
+  The natural source for $y$ changes metaplectic to linear symplectic
+  in this case, preserving dimension, rank, multiplicity and $\nu$.
+  The two model exponents coincide with those of the positivity split.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The integer $m$ is even by parity and lies between zero and $|s|$.
+  In balanced types take $(m/2,m/2)$ for $y$.
+  In the other types take $p_y=\min(p_s,m)$ and $q_y=m-p_y$.
+  Subtraction preserves both nonnegativity and the required parities.
+  Check the dual types and growth parameters from their definitions.
+\end{proof}
+
+\begin{theorem}[The completed integral quotient for genuine signatures]
+  \label{thm:actual_positive}
+  \lean{BMSZ.Analysis.ActualExtension.Pieces.weak, BMSZ.Analysis.ActualExtension.weak_piece, BMSZ.Analysis.ActualExtension.theorem_6_15}
+  \leanok
+  \uses{lem:actual_weak,lem:actual_pieces,thm:positive_real}
+  In Theorem~\ref{thm:positive_real}, use the actual ranks, dimensions
+  and dual types. The only exceptional weak containment hypothesis
+  needed is for $a=(D,1,1)$. With the smooth factorization, the
+  external [CHH88] and [HLS11] inputs, the full oscillator model,
+  duality and equivariance as there, the integral quotient has a
+  continuous invariant positive definite form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use $y$ from Lemma~\ref{lem:actual_pieces}. The last coefficient
+  estimate has dimension $|y|$ and $\nu_a\le |y|$. Apply
+  Lemma~\ref{lem:actual_weak} to the action on the original source
+  after any required pullback. The resulting weak containment
+  supplies the positivity argument on the same integral quotient.
+\end{proof}
+
+\section{Using a weight on the original group}
+
+\begin{theorem}[Measurable replacement at the same exponent]
+  \label{thm:standard_control}
+  \lean{BMSZ.Analysis.RadialPolynomial.BoundedOn, BMSZ.Analysis.RadialPolynomial.standard_iff, BMSZ.Analysis.RadialPolynomial.BoundedOn.standard}
+  \lean{BMSZ.Analysis.Input.regularize, BMSZ.Analysis.Controlled.mono}
+  \leanok
+  \uses{prop:radial_6_5,lem:actual_regularize}
+  With the tangent and Cartan data of Proposition~\ref{prop:radial_6_5},
+  the growth bound of Definition 6.5 for a function $f$ on the group
+  is equivalent to $f(g)\le U(t(g))$ for some continuous, strictly
+  positive radial weight $U$ satisfying the same exponent bound.
+  The function $U\circ t$ itself meets Definition 6.5 and is measurable
+  whenever the Cartan coordinates are measurable. The original $f$
+  need be neither measurable nor radial. A coefficient bound with $f$
+  then holds with $U\circ t$ and the same two seminorms.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the polynomial witness to the Cartan, use the polynomial
+  comparison, then replace the resulting weight by the continuous
+  envelope of Lemma~\ref{lem:actual_regularize}. For the converse apply
+  the tangent-space characterization to $U$ directly. Compose with
+  $t$ for measurability. Multiplication by two seminorms preserves
+  the pointwise inequality.
+\end{proof}
+
+\begin{theorem}[One and two lifts without a measurable input weight]
+  \label{thm:standard_lift}
+  \lean{BMSZ.Analysis.OscillatorChart.first_lift_standard, BMSZ.Analysis.OscillatorChart.first_lift_paper}
+  \lean{BMSZ.Analysis.LiftComparison, BMSZ.Analysis.proposition_7_4_standard, BMSZ.Analysis.proposition_7_4_paper}
+  \leanok
+  \uses{thm:standard_control,thm:lift_model,thm:double_model}
+  The oscillator estimates and the quotient comparison in
+  Theorems~\ref{thm:lift_model} and~\ref{thm:double_model} hold for any
+  nonnegative control of Definition 6.5 on the original group. The
+  matrix coefficients retain their measurability hypotheses. In the
+  two-lift comparison one obtains a continuous radial weight, both
+  orders of integration, the common form and the intertwining quotient
+  isomorphism. The margin conditions are unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:standard_control} inside the construction of
+  each integral. This changes a scalar upper bound and its integral,
+  leaving the coefficient functions being paired unchanged. The
+  first lift needs measurability only of the new weight on the Cartan.
+  In the double lift use the measurable coordinate maps as well.
+\end{proof}
+
+\begin{corollary}[Both growth estimates for the comparison just constructed]
+  \label{cor:standard_growth}
+  \lean{BMSZ.Analysis.proposition_7_4_growth}
+  \leanok
+  \uses{thm:standard_lift,thm:double_ambient}
+  Assume also the ambient oscillator chart, the restriction identity
+  on pure tensors, the compatible moves and the ambient spherical
+  estimates of Theorem~\ref{thm:double_ambient}. Put
+  $D=\mu+N-\nu'$ and $E=N'+N''-2\nu$. If $D,E>0$ and $D+E>2c$,
+  the two intermediate quotients of the same comparison have bounds
+  of exponents
+  \[
+    N'-\nu-(2c-D)_+,\qquad N-(\nu'+N'')-(2c-E)_+ .
+  \]
+  Their actions agree with the reduced coefficients, the ambient
+  slices are integrable, and all four numerical convergence conditions
+  hold for these exponents.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Retain the weight, the two iterated integrals and the isomorphism
+  from Theorem~\ref{thm:standard_lift}. The new weight is positive,
+  measurable and bounded at $\mu$, so it supplies the input to
+  Theorem~\ref{thm:double_ambient} for those exact integrals.
+\end{proof}

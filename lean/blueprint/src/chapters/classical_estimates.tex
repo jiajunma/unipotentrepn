@@ -1,0 +1,3018 @@
+\chapter{Classical groups and the corrected lifting theorem}
+\label{chap:classical_estimates}
+
+\section{From the defining representations to the real phase space}
+
+\subsection{The defining spectrum from the real isometry group}
+
+\begin{lemma}[Reciprocity, parity and the expanding dimension]
+  \label{lem:defining_multiplicity}
+  \lean{BMSZ.ClassicalSpace.PositiveDiagonal.coord_eigen, BMSZ.ClassicalSpace.PositiveDiagonal.multiplicity, BMSZ.ClassicalSpace.PositiveDiagonal.reciprocal, BMSZ.ClassicalSpace.PositiveDiagonal.paired, BMSZ.ClassicalSpace.PositiveDiagonal.quaternionic, BMSZ.ClassicalSpace.PositiveDiagonal.expanding_coord, BMSZ.ClassicalSpace.PositiveDiagonal.grade_bound, BMSZ.ClassicalSpace.PositiveDiagonal.expanding_bound}
+  \leanok
+  \uses{thm:balanced_geometry,lem:formSign}
+  Let $a$ be a real isometry with a positive diagonalization
+  $(\lambda_i,b_i)$ and $LaL^{-1}=a^{-1}$. Eigenvalues $\lambda$
+  and $\lambda^{-1}$ have equal multiplicity. If $J^2=-1$, every
+  real eigenvalue has even complex multiplicity, including $1$.
+  The number of $\lambda_i>1$ is at most $\min(p,q)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the basis coordinates to each eigenspace. They vanish
+  off its index set and give an isomorphism onto the remaining
+  coordinate space. The map $L$ exchanges reciprocal eigenspaces.
+  For $J^2=-1$ the form $B(Lx,y)$ is alternating, and each real
+  eigenspace is stable under $J$. Pairing a nonzero $x$ with $Jx$
+  proves nondegeneracy on that eigenspace. Transposing its matrix
+  and taking determinants forces even dimension. For either
+  $\sigma=\pm1$ the vectors $b_i+\sigma S b_i$ with $\lambda_i>1$
+  lie in grade $\sigma$. Their expanding coordinates are the
+  corresponding coordinate vectors, since $S b_i$ belongs to a
+  contracting eigenspace. Thus they are linearly independent in each
+  grade separately.
+\end{proof}
+
+\begin{lemma}[Listing the signed logarithms with all multiplicities]
+  \label{lem:defining_slots}
+  \lean{BMSZ.Analysis.Weights.Slots, BMSZ.Analysis.Weights.slots_of_pairs, BMSZ.Analysis.Weights.Slots.le_expanding, BMSZ.Analysis.Weights.Spectrum.permute, BMSZ.Analysis.Weights.Slots.pad, BMSZ.Analysis.Weights.Slots.ordered}
+  \leanok
+  \uses{lem:oscillator_spectrum}
+  Suppose a positive diagonal has reciprocal multiplicities and every
+  multiplicity is divisible by $c>0$. Group the entries different
+  from $1$ into blocks of $c$ copies of $\exp(t_i)$ and $c$ copies
+  of $\exp(-t_i)$, with $t_i>0$. If the number of blocks is at most
+  $m$ and the dimension is $2cm+z$, the diagonal admits the defining
+  spectrum with $m$ nonnegative decreasing coordinates and $z$
+  additional unit eigenvalues.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the distinct pairs by the values
+  $r=\max(\lambda_i,\lambda_i^{-1})>1$. Enumerate the fiber of $r$
+  and the fiber of $r^{-1}$ separately by the same product of a
+  block index with $c$ positions, assigning $\log r$ to each block.
+  Positivity of $\log r$ separates the signs. This gives an injection
+  whose complement has only eigenvalue $1$. Complete the list to
+  length $m$ by zero coordinates, using the remaining indices for
+  these coordinates and the $z$ structural zeros. Sort the coordinates
+  and transport the indexing by the inverse permutation.
+\end{proof}
+
+\begin{theorem}[A defining spectrum in the closed chamber]
+  \label{thm:defining_spectrum}
+  \lean{BMSZ.Analysis.RootDensity.Signature.Fits, BMSZ.Analysis.RootDensity.Signature.rank_eq_div, BMSZ.Analysis.RootDensity.Signature.copies_cases, BMSZ.Analysis.RootDensity.Signature.fits_orthogonal, BMSZ.Analysis.RootDensity.Signature.fits_symplectic, BMSZ.Analysis.RootDensity.Signature.fits_Cstar, BMSZ.Analysis.RootDensity.Signature.fits_Dstar, BMSZ.ClassicalSpace.PositiveDiagonal.dimension, BMSZ.ClassicalSpace.PositiveDiagonal.ordered, BMSZ.ClassicalSpace.PositiveDiagonal.spectrum, BMSZ.ClassicalSpace.MatrixModel.chamber}
+  \leanok
+  \uses{lem:defining_multiplicity,lem:defining_slots,prop:root_density,lem:models}
+  For each of the six signature types, take $c=2$ for $C^*,D^*$
+  and $c=1$ otherwise. Set
+  \[
+    m=\lfloor\min(p,q)/c\rfloor,\qquad z=p+q-2cm.
+  \]
+  Every positive diagonalization satisfying the reversal condition
+  has a defining spectrum at some parameter in the closed chamber.
+  This applies to the positive factor of each group element in the
+  matrix model. For the metaplectic type this statement concerns the
+  defining action on the symplectic base.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Check the grading dimensions in the coordinate models and the
+  quaternionic sign when $c=2$. The expanding bound limits the
+  number of paired blocks to $m$. The signature dimension formula
+  gives exactly $z$ additional zeros. Apply the enumeration lemma.
+  The resulting nonnegative decreasing parameter belongs to the
+  stated chamber, including the split orthogonal case where the
+  last coordinate may have either sign. This construction proves
+  existence of a parameter for the spectrum. It does not assert
+  uniqueness of a signed Cartan representative or a Haar integration
+  formula.
+\end{proof}
+
+\subsection{Intrinsic coordinates, continuity and properness}
+
+\begin{lemma}[Recovering a tuple from power traces]
+  \label{lem:defining_moments}
+  \lean{BMSZ.Analysis.Weights.moments, BMSZ.Analysis.Weights.tests, BMSZ.Analysis.Weights.moments_fiber, BMSZ.Analysis.Weights.moments_injective, BMSZ.Analysis.Weights.moments_abs, BMSZ.Analysis.Weights.continuous_moments, BMSZ.Analysis.Weights.le_moment, BMSZ.Analysis.Weights.continuous_of_moments}
+  \leanok
+  \uses{lem:oscillator_spectrum}
+  For fixed $c>0$ and $z$, write
+  \[
+    P_k(t)=\sum_{\alpha}\exp(2\alpha(t))^k,\qquad k=0,1,\ldots
+  \]
+  with the defining weights counted with multiplicity. All $P_k$
+  are continuous. They determine a nonnegative decreasing tuple
+  uniquely and continuously. They are unchanged on replacing each
+  coordinate by its absolute value.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equality of all power sums implies equality of the sums against
+  every polynomial. Indeed, adjoining a factor $X-y$ subtracts
+  $y$ times the old sum from the next one. To isolate one value
+  $x$, take the product of these factors over every other value
+  in the two finite lists and divide by the value at $x$. Consequently
+  all test sums agree. Testing $|\log r|/2=u$ counts $2c$ times
+  the multiplicity of $u$ and an additional $z$ when $u=0$.
+  The ordered tuples therefore agree. For continuity, each coordinate
+  is at most $P_1(t)$, by its expanding weight. Near any point the
+  tuple lies in a compact box cut out by the closed order inequalities.
+  On this box the continuous injection into the product of moment
+  coordinates is a topological embedding.
+\end{proof}
+
+\begin{theorem}[Intrinsic Cartan coordinates]
+  \label{thm:defining_coordinates}
+  \lean{BMSZ.ClassicalSpace.polarGram_of_compact, BMSZ.ClassicalSpace.PositiveDiagonal.gram_trace, BMSZ.ClassicalSpace.PositiveDiagonal.gram_moments, BMSZ.ClassicalSpace.MatrixModel.Singular, BMSZ.ClassicalSpace.MatrixModel.exists_ordered, BMSZ.ClassicalSpace.MatrixModel.coord, BMSZ.ClassicalSpace.MatrixModel.coord_ordered, BMSZ.ClassicalSpace.MatrixModel.coord_singular, BMSZ.ClassicalSpace.MatrixModel.coord_chamber, BMSZ.ClassicalSpace.MatrixModel.Singular.moments, BMSZ.ClassicalSpace.MatrixModel.Singular.ordered_eq, BMSZ.ClassicalSpace.MatrixModel.Singular.chamber_eq_abs}
+  \leanok
+  \uses{thm:defining_spectrum,lem:defining_moments}
+  The spectrum of a positive square root of $A=g^*g$ determines
+  a unique nonnegative decreasing tuple $t(g)$ in the chamber.
+  Any chamber tuple giving the same singular values has absolute
+  values $t(g)$, allowing for a signed final coordinate in split
+  type $D$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $g=kb$ with $k$ compact and $LbL^{-1}=b^{-1}$ one has
+  $A=b^2$. The polar path supplies such a $b$ with a positive
+  diagonalization. Taking traces in that basis gives
+  $\mathrm{Re}\,\mathrm{tr}(A^k)=P_k(t)$, so the preceding
+  uniqueness applies independently of the choices. The chamber
+  inequalities imply that the absolute coordinates are decreasing.
+\end{proof}
+
+\begin{theorem}[Continuity and properness in the matrix topology]
+  \label{thm:defining_proper}
+  \lean{BMSZ.ClassicalSpace.polarBasis, BMSZ.ClassicalSpace.polarBasis_repr, BMSZ.ClassicalSpace.h_sum, BMSZ.ClassicalSpace.MatrixModel.matrix, BMSZ.ClassicalSpace.MatrixModel.Native, BMSZ.ClassicalSpace.MatrixModel.matrix_injective, BMSZ.ClassicalSpace.MatrixModel.gram_matrix, BMSZ.ClassicalSpace.MatrixModel.trace_moments, BMSZ.ClassicalSpace.MatrixModel.frobenius, BMSZ.ClassicalSpace.MatrixModel.Native.continuous_coord, BMSZ.ClassicalSpace.MatrixModel.endomorphism_mem, BMSZ.ClassicalSpace.MatrixModel.closed_range, BMSZ.ClassicalSpace.MatrixModel.Native.embedding, BMSZ.ClassicalSpace.MatrixModel.Native.compact_of_bound, BMSZ.ClassicalSpace.MatrixModel.entry_bound, BMSZ.ClassicalSpace.MatrixModel.Native.proper_coord, BMSZ.ClassicalSpace.MatrixModel.Native.continuous_mass, BMSZ.ClassicalSpace.MatrixModel.Native.compact_mass, BMSZ.ClassicalSpace.MatrixModel.Native.proper_mass}
+  \leanok
+  \uses{thm:defining_coordinates,thm:balanced_geometry}
+  Equip the real isometry group with the topology induced by the
+  matrix entries in an $h$-orthonormal basis. Then $t(g)$ and
+  $\sum_i|t_i(g)|$ are continuous proper maps. Every mass sublevel
+  is compact.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The matrix $M$ of $g$ gives $A=M^*M$ in these coordinates.
+  The moments are continuous matrix expressions, and the first
+  is $\sum_{i,j}|M_{ij}|^2$. The image of the group is closed
+  because preservation of $B$ and commutation with $J$ are closed
+  equations. The first already implies injectivity and hence
+  invertibility. On the inverse image of a compact coordinate set,
+  the first moment bounds every entry in a compact disk. The inverse
+  image is closed in that compact box. Bounding the mass places all
+  coordinates in a compact interval, giving the remaining claims.
+\end{proof}
+
+\begin{lemma}[Invariance and the zero fiber]
+  \label{lem:defining_invariance}
+  \lean{BMSZ.ClassicalSpace.PositiveDiagonal.transport, BMSZ.ClassicalSpace.PositiveDiagonal.inv, BMSZ.ClassicalSpace.MatrixModel.coord_compact, BMSZ.ClassicalSpace.MatrixModel.coord_inv, BMSZ.ClassicalSpace.MatrixModel.coord_zero, BMSZ.ClassicalSpace.MatrixModel.Native.compact}
+  \leanok
+  \uses{thm:defining_coordinates,thm:defining_proper}
+  The tuple is bi-invariant under the compact subgroup and invariant
+  under inversion. Its zero fiber is exactly the centralizer of $L$
+  in the real group, which is compact in the matrix topology.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left compact multiplication preserves $A$, and right compact
+  multiplication conjugates it. For $g^{-1}$ the new operator is
+  $g A^{-1}g^{-1}$. Transport the basis, exchanging reciprocal
+  weights in the last case. Finally all singular values are one
+  exactly when $A=1$, equivalent to commuting with $L$.
+  Apply properness to the singleton.
+\end{proof}
+
+\subsection{Diagonalizing the real phase space}
+\begin{lemma}[Reciprocal orthonormal pairs]
+  \label{lem:symplectic_diagonal}
+  \lean{BMSZ.Analysis.Symplectic.Polar.expanding, BMSZ.Analysis.Symplectic.Family.invariant}
+  \lean{BMSZ.Analysis.Symplectic.Family.extend, BMSZ.Analysis.Symplectic.Polar.family, BMSZ.Analysis.Symplectic.Polar.diagonal}
+  \leanok
+  \uses{thm:defining_spectrum}
+  Let $E$ be a real inner product space of dimension $2l$, $J$ skew
+  with $J^2=-1$, and $A$ self-adjoint with positive spectrum and
+  $AJA=J$. There is an orthonormal basis $(e_i,Je_i)_{i<l}$ in
+  which $A$ acts by $e^{w_i},e^{-w_i}$ with $w_i\ge0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The orthogonal complement of every family already chosen is stable
+  under $A$ by symmetry and under $J$ by skew symmetry. When it is
+  nonzero choose a unit eigenvector. Its $J$-partner is perpendicular
+  to it, has the same norm and has reciprocal eigenvalue. If the first
+  eigenvalue is smaller than one, start the pair at the partner.
+  The procedure works unchanged at eigenvalue one. Induct on the
+  number of pairs and use the dimension at the last step.
+\end{proof}
+
+\begin{proposition}[Existence and the sign of the frame]
+  \label{prop:symplectic_frame}
+  \lean{BMSZ.Analysis.Symplectic.Fixed.vanishing, BMSZ.Analysis.Symplectic.Fixed.onto, BMSZ.Analysis.Symplectic.Fixed.rank}
+  \lean{BMSZ.Analysis.Symplectic.Fixed.linear_bijective, BMSZ.Analysis.Symplectic.Fixed.adapted, BMSZ.Analysis.Symplectic.Fixed.howe}
+  \lean{BMSZ.Analysis.Symplectic.Adapted.act_vec, BMSZ.Analysis.Symplectic.Adapted.polar}
+  \leanok
+  \uses{lem:symplectic_diagonal,lem:formSign}
+  In a Howe space $W$ of complex dimension $2l$, the fixed points
+  of $J_W$ admit a real orthonormal symplectic frame in which
+  $-L_W$ is $J(q,p)=(-p,q)$. Its complexification is an isomorphism
+  onto $W$. Every real isometry of the alternating form acts in this
+  frame. An element with positive spectrum inverted by $L_W$ acts
+  by a real symmetric operator satisfying the preceding lemma.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The sum map $(x,y)\mapsto x+iy$ on two copies of the fixed
+  space is a real linear bijection. Its inverse uses the half-sum and
+  the difference divided by $2i$. Restrict the positive Hermitian
+  form to the fixed space. The isometry $-L_W$ squares to $-1$,
+  so is skew. Apply the lemma with the identity operator.
+  For $f_i=-L_W e_i$ one has $\Omega(e_i,f_j)=\delta_{ij}$.
+  The conjugation relation $A L_W A=L_W$ together with invariance
+  of $\Omega$ gives self-adjointness for $\Omega(L_W\cdot,\cdot)$.
+\end{proof}
+
+\begin{theorem}[From the Hom action to the full list of symplectic weights]
+  \label{thm:symplectic_hom}
+  \lean{BMSZ.Analysis.Weights.transversal, BMSZ.Analysis.Weights.match_diagonal, BMSZ.Analysis.Weights.readHom_action}
+  \lean{BMSZ.Analysis.Weights.symplectic_of_hom, BMSZ.Analysis.Symplectic.pair_reverse, BMSZ.Analysis.Symplectic.pair_positive}
+  \lean{BMSZ.Analysis.Symplectic.pair_polar, BMSZ.Analysis.Symplectic.Adapted.diagonal, BMSZ.Analysis.Symplectic.spectrum}
+  \leanok
+  \uses{prop:symplectic_frame,thm:defining_spectrum,lem:oscillator_spectrum}
+  Suppose the positive factors of two real isometries have defining
+  eigenvalue lists $(a_i)$ and $(b_j)$, including multiplicities.
+  For the actual action $X\mapsto hXg^{-1}$ the multiset
+  $\{b_j/a_i\}_{i,j}$ agrees with the reciprocal pairs
+  $\{e^{w_p},e^{-w_p}\}_{p<l}$ of a real orthonormal symplectic frame.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the two defining eigenbases the action multiplies the
+  $(j,i)$ matrix entry by $b_j/a_i$. Any eigenvector has a nonzero
+  entry, which proves positivity. The two conjugation identities imply
+  the corresponding identity on Hom. Complexify the real change of
+  orthonormal frame by acting separately on real and imaginary parts.
+  The resulting intertwiner between the two diagonal actions has
+  nonzero determinant. In its determinant expansion some permutation
+  has all selected entries nonzero. Along each such entry the two
+  diagonal values agree. This gives a bijection even at a singular
+  Cartan element.
+\end{proof}
+
+\subsection{Recovering all compact changes of frame}
+
+\begin{lemma}[Completeness of the Schwartz model]
+  \label{lem:schwartz_complete}
+  \lean{BMSZ.Analysis.SchwartzComplete.tail_bound, BMSZ.Analysis.SchwartzComplete.weighted_zero, BMSZ.Analysis.SchwartzComplete.uniform}
+  \lean{BMSZ.Analysis.SchwartzComplete.cauchy_derivative, BMSZ.Analysis.SchwartzComplete.derivative_limit, BMSZ.Analysis.SchwartzComplete.smooth_and_weighted}
+  \lean{BMSZ.Analysis.SchwartzComplete.uniform_derivatives, BMSZ.Analysis.SchwartzComplete.weighted_decay, BMSZ.Analysis.SchwartzComplete.converges, BMSZ.Analysis.SchwartzComplete.completeSpace}
+  \leanok
+  \uses{lem:compact_uniform}
+  The Schwartz model used for the compact operators of
+  Lemma~\ref{lem:compact_uniform} is complete for its Schwartz
+  seminorms. More generally let $E$ be a real normed space and
+  $F$ a real Banach space in the same universe. Each Cauchy
+  sequence of Schwartz maps $E\to F$ converges in all seminorms
+  \[
+    p_{k,n}(f)=\sup_x \|x\|^k\|D^nf(x)\|.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The seminorm $p_{0,0}$ gives pointwise Cauchy sequences with a
+  uniform tail bound. Their limits therefore define a uniform
+  limit $f$. The continuous linear derivative map sends Cauchy
+  sequences to Cauchy sequences in the operator-valued Schwartz
+  space. Apply the uniform derivative limit theorem to identify
+  their limit with $Df$. Induct on $n$, allowing the target
+  Banach space to vary. At order zero pass the bound
+  $\|x\|^k\|f_i(x)-f_j(x)\|<\varepsilon$ to the limit in $j$.
+  At the induction step use the equality of the norms of
+  $D^n(Du)$ and $D^{n+1}u$ for $u=f_i-f$. This proves smoothness
+  and uniform convergence at every weighted derivative order.
+  Bounding $f$ by one sequence term and its error gives rapid
+  decrease. The countably generated uniformity then gives completeness.
+\end{proof}
+
+\begin{lemma}[Realizing the compact factors]
+  \label{lem:symplectic_cover}
+  \lean{BMSZ.Analysis.Symplectic.Adapted.lift_orth, BMSZ.Analysis.Symplectic.Adapted.lift_compact}
+  \lean{BMSZ.Analysis.Symplectic.Cover.onto_rotation, BMSZ.Analysis.Symplectic.joint, BMSZ.Analysis.Symplectic.Cover.rotations}
+  \lean{BMSZ.Analysis.Symplectic.Rotations.unitary, BMSZ.Analysis.Symplectic.Rotations.split}
+  \leanok
+  \uses{prop:symplectic_frame,lem:schwartz_complete}
+  A compact cover of the compact subgroup of the ambient real
+  symplectic group realizes every orthogonal transformation commuting
+  with $J$. For a strongly continuous oscillator action on the Schwartz
+  space implementing this cover, its frame operators act jointly
+  continuously, and the diagonalization gives the asserted relation of
+  the automorphisms of the Heisenberg group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend an orthogonal map commuting with $J$ by complex linearity.
+  It commutes with conjugation and $L_W$. On real vectors the inner
+  product and $J$ recover the alternating form, so the extension
+  lies in the compact group. Conversely the compact group preserves
+  the inner product and commutes with $J$. Each orbit of the compact
+  cover is bounded. Apply Banach--Steinhaus to the complete metrizable
+  Schwartz space and use equicontinuity together with continuity on
+  each vector. Compose the diagonalizing frame with the inverse compact
+  factor on the output side.
+\end{proof}
+
+\begin{theorem}[Lemma 6.8 for the classical matrix groups]
+  \label{thm:symplectic_estimate}
+  \lean{BMSZ.Analysis.Symplectic.normal, BMSZ.Analysis.Symplectic.factor, BMSZ.Analysis.Symplectic.has_frames}
+  \lean{BMSZ.Analysis.Symplectic.axis_abs, BMSZ.Analysis.Symplectic.signed_factor, BMSZ.Analysis.Symplectic.canonical}
+  \lean{BMSZ.Analysis.Symplectic.matrixFrames, BMSZ.Analysis.Symplectic.lemma_6_8, BMSZ.Analysis.Symplectic.printed_iff}
+  \lean{BMSZ.Analysis.Symplectic.Coordinates.project, BMSZ.Analysis.Symplectic.cartanFrames, BMSZ.Analysis.Symplectic.chart}
+  \leanok
+  \uses{thm:symplectic_hom,lem:symplectic_cover,thm:defining_proper,thm:heisenberg_compact}
+  For the classical matrix models of compatible defining signatures
+  and the given oscillator representations, the normal form, joint
+  bound, vacuum lower bound and compactness criterion all hold.
+  The representation inputs are the strongly continuous actions on
+  Schwartz space implementing the action on Hom and that of the
+  ambient compact cover. The estimate also pulls back to covers of
+  the dual pair.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the polar factorization and the defining spectrum to diagonalize
+  the positive factor on Hom. The two unitary frame operators belong
+  to the compact family in the lemma. This supplies the finite-dimensional
+  data of Lemma~\ref{lem:heisenberg_chart}. The properness theorem for
+  the native matrix topology gives the compactness criterion. In the
+  split $D$ chamber replace a negative last entry by its absolute
+  value for the singular value computation, then interchange the
+  corresponding positive and negative weight labels.
+\end{proof}
+
+\section{Integral quotients for the matrix groups}
+\begin{theorem}[The corrected Proposition 6.12 on one and the same quotient]
+  \label{thm:symplectic_integral}
+  \lean{BMSZ.Analysis.Symplectic.Formula.cartan, BMSZ.Analysis.Symplectic.restrictedChart, BMSZ.Analysis.Symplectic.proposition_6_12}
+  \lean{BMSZ.Analysis.Symplectic.quotient}
+  \leanok
+  \uses{thm:symplectic_estimate,thm:integral_coinvariants,thm:lift_model,thm:quotient_dual_bound}
+  Take the radial Haar integration formula with the restricted root
+  product on the source and the two spherical estimates. Let $\pi'$ be
+  $\mu$-bounded in the sense of Definition~6.5 for its given pairing,
+  with continuous matrix coefficients obtained from a strongly continuous
+  action and a continuous pairing. If $D=\mu+N-\nu'>0$, the matrix
+  integral exists on the completed projective tensor products. Its
+  left quotient is an open quotient of the Hausdorff coinvariants,
+  and its pairing with the right quotient is
+  \[
+   N'-\nu-\max(2c-D,0)\text{-bounded}
+  \]
+  in Definition~6.5. The result applies to the usual contragredient
+  whenever the duality criterion of the previous chapter holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The group action gives both translation laws and the matrix
+  coefficient chart. Replace the possibly nonradial bound by its
+  continuous radial majorant, integrate using the root density and
+  descend the estimate to the two quotients. Use right invariance of
+  the source measure on the original tensor product to factor the
+  same projection through the closed coinvariant relations.
+\end{proof}
+
+\section{The two integrations in Sections 7 and 10}
+
+\begin{lemma}[The corrected range of Construction, Proposition 7.4]
+  \label{lem:two_margins}
+  \lean{BMSZ.Analysis.Symplectic.Two.Margins, BMSZ.Analysis.Symplectic.Two.Margins.last, BMSZ.Analysis.Symplectic.Two.Margins.mult}
+  \lean{BMSZ.Analysis.Symplectic.Two.Margins.iff, BMSZ.Analysis.Symplectic.Two.Margins.of_split, BMSZ.Analysis.Symplectic.Two.Margins.smaller}
+  \leanok
+  \uses{thm:symplectic_integral,cor:standard_growth}
+  For the three signatures of the two lifts write
+  \[
+   D=\mu+N-\nu',\qquad E=N'+N''-2\nu,\qquad \delta=2c .
+  \]
+  Under the two printed strict inequalities $D,E>0$, the additional
+  inequality $D+E>\delta$ is equivalent to requiring $D>2$ whenever
+  the signatures are quaternionic and $E=2$. A splitting as in
+  Theorem~7.12 and $\mu>-\kappa-1$ imply all three strict inequalities.
+  The same conclusion, with the smaller middle signature in part~(d),
+  includes the strict overconvergence bound for the first lift.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the dimension congruences in the admissible signatures.
+  Only a quaternionic margin $E=2$ can be positive and strictly
+  less than $\delta$. In the last assertion reducing the middle
+  dimension by two replaces $(D,E)$ by $(D-2,6)$.
+\end{proof}
+
+\begin{theorem}[Both integration orders on the same spaces]
+  \label{thm:two_construction}
+  \lean{BMSZ.Analysis.Symplectic.Two.Averages, BMSZ.Analysis.Symplectic.Two.construct}
+  \lean{BMSZ.Analysis.Symplectic.Two.Averages.input, BMSZ.Analysis.Symplectic.Two.Averages.agreement}
+  \leanok
+  \uses{lem:two_margins,thm:symplectic_estimate,thm:symplectic_integral,thm:quotient_dual_double}
+  Take the two oscillator actions and their compact Cartan frames, the
+  two polar integration formulae and spherical estimates, and a
+  $\mu$-bounded input pairing as above. Under the corrected inequalities,
+  the doubly integrated form on the completed threefold tensor
+  product is absolutely convergent. It is the pullback of each
+  successive quotient pairing, in both orders. There is an equivariant
+  topological isomorphism of the resulting left quotients uniquely
+  specified by the images of the original tensors. The inverse also
+  intertwines the target action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Replace the first control by a continuous radial majorant. For
+  the second oscillator restrict one argument to the identity and
+  use the single-group estimate. Apply the joint estimate to the
+  first oscillator before integrating. This constructs both the
+  absolute double integral and the four single integrals, with
+  common seminorm bounds on the original factors. Fubini identifies
+  the pulled-back pairings. Surjectivity of the quotient tensor
+  maps and the two radical identities transport the action and give
+  continuous inverse maps. The target action on a generating tensor
+  is the action on its last factor, which also fixes the comparison
+  uniquely.
+\end{proof}
+
+\begin{theorem}[All four assertions on the same quotients]
+  \label{thm:two_convergence}
+  \lean{BMSZ.Analysis.Symplectic.Two.ambient_copies, BMSZ.Analysis.Symplectic.Two.ambient_HC, BMSZ.Analysis.Symplectic.Two.ambientRate, BMSZ.Analysis.Symplectic.Two.ambient_control}
+  \lean{BMSZ.Analysis.Symplectic.Two.Averages.four, BMSZ.Analysis.Symplectic.Two.Averages.comparison}
+  \leanok
+  \uses{thm:two_construction,lem:defining_invariance,thm:quotient_dual_double}
+  Take also the oscillator for the extended signature, the corresponding
+  Cartan frames and spherical estimate, polynomial Cartan coordinates
+  for all three groups and a Schwartz direct-sum identification
+  intertwining the two restrictions. Then the preceding isomorphism
+  intertwines the second embedded group as in (7.7). Both single
+  steps, the lift of the trivial representation and the final pair
+  satisfy the respective convergence conditions of Definitions~6.9
+  and~7.2 with the reduced pairings on the very same quotients.
+  The result includes an extension from odd to even orthogonal type.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Check the dimension and root constants of the extended signature
+  directly. Pull its seminorm estimate back through the Schwartz
+  identification. The first embedding supplies the restriction needed
+  for convergence of the pair. On the second embedding, the induced
+  operator is exactly the reverse target action, by the second
+  intertwining equation on simple tensors and density. Substitute
+  these bounds and the original signature margins in the four
+  strict inequalities. Both postcomposition identities refer to
+  the same isomorphism constructed using Fubini.
+\end{proof}
+
+\subsection{The Weyl normalization in real phase coordinates}
+
+\begin{lemma}[The annihilation basis in an adapted frame]
+  \label{lem:balanced_frame}
+  \lean{BMSZ.Analysis.Symplectic.unitAxis, BMSZ.Analysis.Symplectic.unitAxis_apply, BMSZ.Analysis.Symplectic.turn_axis, BMSZ.Analysis.Symplectic.cturn, BMSZ.Analysis.Symplectic.cturn_inc, BMSZ.Analysis.Symplectic.minusLine, BMSZ.Analysis.Symplectic.cturn_eigen, BMSZ.Analysis.Symplectic.Adapted.cturn_frame, BMSZ.Analysis.Symplectic.Adapted.mem_iff, BMSZ.Analysis.Symplectic.Adapted.polarEquiv, BMSZ.Analysis.Symplectic.Adapted.annihilationBasis, BMSZ.Analysis.Symplectic.Adapted.annihilation_vector, BMSZ.Analysis.Symplectic.Adapted.annihilation_repr}
+  \leanok
+  \uses{prop:symplectic_frame,thm:polar}
+  In an adapted real symplectic frame $e_j,f_j$ the vectors
+  $e_j-i f_j$ form a complex basis of $\mathcal X$. Its coordinates
+  are the position entries of the complexified frame.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The complexification of the quarter turn $(q,p)\mapsto(-p,q)$
+  represents $-L_W$. Its $i$-eigenspace has $p=-iq$. Projection
+  onto $q$ is a linear equivalence with inverse $q\mapsto(q,-iq)$.
+  Transport the standard basis by this inverse.
+\end{proof}
+
+\begin{lemma}[The phase velocity in the two frames]
+  \label{lem:balanced_velocity}
+  \lean{BMSZ.Analysis.Symplectic.path_inverse, BMSZ.Analysis.Symplectic.tangent_inverse, BMSZ.Analysis.Symplectic.pathVelocity, BMSZ.Analysis.Symplectic.tangent_apply, BMSZ.Analysis.Symplectic.tangent_pair, BMSZ.Analysis.Symplectic.Adapted.infinitesimal, BMSZ.Analysis.Symplectic.Adapted.tangent, BMSZ.Analysis.Symplectic.PhaseMatrix, BMSZ.Analysis.Symplectic.CompactBlocks, BMSZ.Analysis.Symplectic.firstBlock, BMSZ.Analysis.Symplectic.Adapted.phaseMatrix, BMSZ.Analysis.Symplectic.Adapted.compact_entry, BMSZ.Analysis.Symplectic.Adapted.phase_skew, BMSZ.Analysis.Symplectic.Adapted.phase_blocks, BMSZ.Analysis.Symplectic.Adapted.compact_phase}
+  \leanok
+  \uses{lem:balanced_frame,lem:balanced_curve}
+  If the two compact curves have tangents $X,Y$, the velocity of
+  $u\mapsto h(t)u g(t)^{-1}$ is $u\mapsto Yu-uX$. Its matrix in the
+  real frame and its restriction to $\mathcal X$ satisfy
+  \[
+    T=\begin{pmatrix}A&-B\\B&A\end{pmatrix},\qquad
+    A^{\mathsf T}=-A,\quad B^{\mathsf T}=B,\qquad M=A+iB .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $g(t)^{-1}=g(-t)$. Expand in a finite basis of the defining
+  space and differentiate products of scalar matrix entries, first
+  on a vector and then against any functional on Hom. In real phase
+  coordinates the action is orthogonal, so its entry $(i,j)$ at
+  $t$ equals entry $(j,i)$ at $-t$. Differentiate this identity and
+  commutation with the quarter turn. The block relations follow.
+  Read the position components on the preceding complex basis.
+\end{proof}
+
+\begin{theorem}[Balanced vacuum from the real Weyl formula]
+  \label{thm:balanced_weyl_real}
+  \lean{BMSZ.Analysis.Symplectic.symmetricProduct, BMSZ.Analysis.Symplectic.realEntry, BMSZ.Analysis.Symplectic.realWeyl, BMSZ.Analysis.Symplectic.CompactBlocks.realWeyl_eq, BMSZ.Analysis.Symplectic.readPoint, BMSZ.Analysis.Symplectic.read_point, BMSZ.Analysis.Symplectic.WeylNormalization, BMSZ.Analysis.Symplectic.WeylNormalization.of_strong, BMSZ.Analysis.Symplectic.Implements.differential, BMSZ.Analysis.Symplectic.Implements.balanced, BMSZ.Analysis.Symplectic.Implements.balanced_CD, BMSZ.Analysis.Symplectic.Implements.balanced_DC}
+  \leanok
+  \uses{lem:balanced_velocity,thm:balanced_differential,thm:symplectic_estimate}
+  Assume the given oscillator implements the phase action of the pair.
+  Write $Q_j=d\rho(e_j)$, $P_j=d\rho(f_j)$ and
+  $\{U,V\}=UV+VU$. The remaining representation-theoretic
+  normalization on a one-parameter group with real phase velocity $T$
+  is the symmetric Weyl differential
+  \[
+    W_{\mathbb R}(T)=
+      \frac{i}{8}\sum_j\bigl(\{d\rho(Te_j),P_j\}
+                         -\{d\rho(Tf_j),Q_j\}\bigr).
+  \]
+  We require this derivative at zero on Schwartz vectors, weakly
+  against Schwartz tests or strongly in $L^2$. The input uses the
+  images of the real Heisenberg axes and contains no vacuum or
+  polarization data. For $\mathrm{Sp}(a,a)$ paired with
+  $\mathrm O^*(2n)$ in either order it gives the balanced oscillator.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substituting the real blocks and pairing entries $(i,j)$ and
+  $(j,i)$ gives
+  \[
+    W_{\mathbb R}(T)=
+    \tfrac18\sum_{i,j}(A+iB)_{ij}\{Q_i-iP_i,Q_j+iP_j\}.
+  \]
+  The symmetric parts cancel against $A$, and the alternating parts
+  against $B$. By covariance the velocities in the real formula
+  agree with those of the Hom action just computed. The right side
+  gives precisely the differential of
+  Theorem~\ref{thm:balanced_differential}. Covariance by itself
+  leaves room for scalar unitary characters of the acting group,
+  which explains the separate normalization.
+\end{proof}
+
+\section{The matrix height and the quotient in Construction, Lemma 7.6}
+
+Write $G=G_{s_1}$, $H=G_{s_2}$, $Y_0=(R_{s_0}\ltimes N_{s_2,s_0})\backslash H$,
+and $a_g y=g^{-1}y$. Use the normalized section models of
+Theorem~\ref{thm:open_induction_map}. The following criteria isolate the
+quantitative estimates needed in addition to the proper orbit map in the paper.
+
+\begin{lemma}[An integrable inverse power]
+  \label{lem:open_geometry_height}
+  \lean{BMSZ.Analysis.OpenCell.Induction.height, BMSZ.Analysis.OpenCell.Induction.height_pos, BMSZ.Analysis.OpenCell.Induction.Expands, BMSZ.Analysis.OpenCell.Induction.expands_of_cartan, BMSZ.Analysis.OpenCell.Induction.Expands.mass_le, BMSZ.Analysis.OpenCell.Induction.Expands.volume}
+  \leanok
+  \uses{def:cartan_inputs, lem:radial_integral}
+  Let $A(g)$ be the defining matrix in a normed real space and let
+  $h(g)=1+\|A(g)\|$ be measurable. For every Cartan coordinate $t_i(g)$
+  assume that some unit vector has image of length $e^{|t_i(g)|}$.
+  This follows from isometric outer factors and expanding diagonal eigenvectors.
+  Use the Cartan formula of rank $n$ with
+  $J(t)\le C\exp(2a\nu T-2bM)$, where $T=\sum_i|t_i|$,
+  $M$ is the nonnegative moment and $b\ge0$.
+  For $k\in\mathbb N$ with $k\ge 2a\nu+1$ one has
+  $h^{-nk}\in L^1(G)$, including rank zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The operator norm gives $e^T\le h^n$. Thus $h^{-nk}\le e^{-kT}$.
+  Multiplication of the radial majorant by $J$ leaves at most $C e^{-T}$.
+  Apply Cartan integration to the majorant. In rank zero the product is empty.
+\end{proof}
+
+\begin{lemma}[Compact factors and right differentiation]
+  \label{lem:open_geometry_jets}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Moderate, BMSZ.Analysis.OpenCell.Induction.Expands.moderate, BMSZ.Analysis.OpenCell.Induction.Expands.moderate_of_diagonal}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Matched, BMSZ.Analysis.OpenCell.Induction.Matched.right, BMSZ.Analysis.OpenCell.Induction.Matched.derivative, BMSZ.Analysis.OpenCell.Induction.Matched.comp, BMSZ.Analysis.OpenCell.Induction.Matched.eval, BMSZ.Analysis.OpenCell.Induction.Schwartz.continuous_elementary}
+  \leanok
+  \uses{lem:open_geometry_height, lem:open_induction_pair, lem:open_induction_cutoff}
+  Assume $g=k_1 d(t(g))k_2$, with compact factors acting jointly continuously
+  on the vector model $E$. For each continuous seminorm $p$ assume
+  $p(\rho(d(t))v)\le q(v)e^{cT}$ for a continuous seminorm $q$ and a real $c$.
+  Then $p(\rho(g)v)\le q'(v)h(g)^m$ for some $m$ and $q'$.
+  If $f\mapsto M(v,f)$ is continuous for fixed $v$, the scalar and vector
+  versions $L,R$ of a right differential word satisfy
+  \[
+    (R\delta(g)M(v,f))(y)=\chi_1(g)(Lf)(a_g y)\rho(g)v.
+  \]
+  Here first derivatives are continuous linear operators given by the
+  strong limits of the corresponding translation difference quotients.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bound each compact action uniformly in the given seminorm, first on the
+  output and then on the input of the diagonal operator. Take an integer
+  $l>c$ and $m=nl$. For the second assertion, right translations commute
+  with $\delta(g)$ and carry pure sections to pure sections. Pass to the two
+  pointwise limits by continuity and compose the resulting identities.
+  The Schwartz model in Lemma~\ref{lem:open_induction_cutoff} supplies
+  the indicated continuity by the pure tensor formula.
+\end{proof}
+
+\begin{theorem}[From scalar Schwartz charts to the completed integral]
+  \label{thm:open_geometry_rapid}
+  \lean{BMSZ.Analysis.OpenCell.Induction.weight, BMSZ.Analysis.OpenCell.Induction.restriction_bound, BMSZ.Analysis.OpenCell.Induction.JetChart, BMSZ.Analysis.OpenCell.Induction.JetChart.test, BMSZ.Analysis.OpenCell.Induction.JetChart.test_le, BMSZ.Analysis.OpenCell.Induction.JetChart.scalar_decay}
+  \lean{BMSZ.Analysis.OpenCell.Induction.rapid_of_geometry, BMSZ.Analysis.OpenCell.Induction.quadratic_unitary, BMSZ.Analysis.OpenCell.Induction.extension_of_geometry}
+  \leanok
+  \uses{lem:open_geometry_jets, lem:tensor_quotient_gauge, lem:open_induction_bound, thm:open_induction_map}
+  Use the preceding bounds and the Fréchet spaces of the completed section
+  model. Suppose the topology of $W$ is generated by compact tests
+  $\sup_{x\in X}p_i((R_i w)(y_i(x)))$, with $X$ compact and continuous
+  evaluations in $x$. Assume paired operators $L_i,R_i$ as above and a
+  continuous open linear surjection $q:P\to F$ of scalar models. Suppose
+  \[
+     (L_i(qf))(a_g y_i(x))=(D_i f)(A(g),z_i(g,x)),
+  \]
+  where $D_i$ maps continuously and linearly into ordinary complex Schwartz
+  functions in the matrix and auxiliary coordinates. The latter may distinguish
+  sheets of a cover. Then for $|\chi_1|=1$ the estimates of
+  Lemma~\ref{lem:open_induction_bound} hold. With continuous orbit maps and
+  the quadratic character (7.13), both completed integral constructions
+  follow on applying the criterion separately to the two models.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the ambient Schwartz space
+  $(1+\|z\|)^N|f(z)|\le 2^N(p_{0,0}+p_{N,0})(f)$.
+  Take the maximum of the finitely many pullback seminorms and use the
+  quotient seminorm along $q$. Its continuity follows from openness.
+  Every target seminorm is controlled by a constant times finitely many
+  generating tests. Apply the growth estimate to the maximum of their
+  fiber seminorms. The supremum of the absolute scalar values together with
+  zero is bounded by $q_N(f)h(g)^{-N}$ for every $N$. Taking $N=m+nk$
+  gives the required integrable power. The scalar chart condition is a
+  restriction hypothesis on the induced bundle and its derivatives.
+\end{proof}
+
+\begin{lemma}[A single smooth profile on the quotient]
+  \label{lem:open_geometry_slice}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Expands.proper, BMSZ.Analysis.OpenCell.Induction.radius, BMSZ.Analysis.OpenCell.Induction.continuous_radius, BMSZ.Analysis.OpenCell.Induction.smooth_radius, BMSZ.Analysis.OpenCell.Induction.norm_le_radius, BMSZ.Analysis.OpenCell.Induction.radius_left, BMSZ.Analysis.OpenCell.Induction.Expands.proper_radius}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Slice, BMSZ.Analysis.OpenCell.Induction.Slice.descend, BMSZ.Analysis.OpenCell.Induction.Slice.proper_descend, BMSZ.Analysis.OpenCell.Induction.Slice.profile}
+  \leanok
+  \uses{lem:open_geometry_height, lem:open_induction_cutoff}
+  Suppose $G$ is parametrized continuously by compact factors and Cartan
+  coordinates, with each $g$ attained at its given coordinates. Let the continuous matrix family $A$
+  act on a Euclidean defining space with orthonormal basis $(e_i)$.
+  Then $t(g)=\sum_i(1+\|A(g)e_i\|^2)$ is proper and given by a smooth function of the matrix.
+  Suppose $X$ is compact and $(g,x)\mapsto a_g y(x)$ is a quotient map
+  onto the Hausdorff space $Y_0$, with $t$ constant on fibers. Left
+  multiplication of $A(g)$ by an isometry preserves $t$. Then
+  $t(g)=r(a_g y(x))$ for a proper continuous $r$.
+  For left Haar measure there is a nonnegative $b\in C_c^\infty(\mathbb R)$
+  for which $b\circ r$ has compact support and
+  $\int_G b(r(a_g u))\,dg=1$ at every $u\in Y_0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand a vector in the orthonormal basis to obtain $\|A(g)\|\le t(g)$.
+  Bounded $t$ bounds every Cartan coordinate by the expanding directions,
+  giving compactness of closed sublevels by the compact parametrization.
+  On the quotient compact preimages are images of compact sets times $X$.
+  Start with a nonnegative smooth bump equal to one at $t(1)$. Its pullback
+  to $G$ has positive finite integral. Divide by this one constant.
+  For $u=a_h y(x)$ the argument of the bump is $t(hg)$, so left invariance
+  normalizes every fiber without differentiating a variable denominator.
+\end{proof}
+
+\begin{lemma}[Openness from pointwise membership]
+  \label{lem:open_geometry_open}
+  \lean{BMSZ.Analysis.OpenCell.frechet_baire, BMSZ.Analysis.OpenCell.open_of_surjective}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Extension.surjective_of_products, BMSZ.Analysis.OpenCell.Induction.Extension.open_of_onto, BMSZ.Analysis.OpenCell.Induction.Extension.open_of_slice}
+  \leanok
+  \uses{lem:open_geometry_slice, thm:open_geometry_rapid, lem:quotient_dual_graph, lem:tensor_quotient_completion}
+  Let $\operatorname{pr}:Y\to Y_0$ respect the left translations. Assume
+  that for the descended radius and every smooth compactly supported
+  profile $b$, each fixed section $w$ multiplied by $b(r(\operatorname{pr} y))$
+  belongs to the image of $\iota:E\widehat\otimes F\to W$.
+  Then $\xi$ is an open surjection. Only individual lifts of these products
+  are required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the normalized profile the integrand at $y$ equals
+  $b(r(a_g\operatorname{pr} y))w(y)$. Its integral is $w(y)$.
+  For openness, a continuous linear surjection between Fréchet spaces
+  induces a bijection from the complete quotient by the kernel.
+  Its inverse has closed graph, hence is continuous. The fixed subspace is
+  closed and the completed tensor is first countable, so this argument
+  applies to $\xi$.
+\end{proof}
+
+\begin{theorem}[Disintegration and the compact flag tests]
+  \label{thm:open_geometry_quotient}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Picture.scalar_bound, BMSZ.Analysis.OpenCell.Induction.Picture.scalar_integrable, BMSZ.Analysis.OpenCell.Induction.cell_formula, BMSZ.Analysis.OpenCell.Induction.comparison_of_measure}
+  \lean{BMSZ.Analysis.OpenCell.Induction.picture_of_slice, BMSZ.Analysis.OpenCell.Induction.Picture.dense_of_one, BMSZ.Analysis.OpenCell.Induction.separate_smooth, BMSZ.Analysis.OpenCell.Induction.Comparison.quotient_of_flag}
+  \leanok
+  \uses{lem:open_geometry_open, lem:open_induction_pair, thm:open_induction_quotient}
+  Use the completed comparison setting with finite full-support compact
+  measure, inversion-invariant Haar measure on $G$, and the zero-order
+  scalar charts on the compact picture. Assume measurable restrictions.
+  Suppose the quotient measure in the scalar pairing is the pushforward
+  from $(x,h)$ with product measure $dx\,dh$, and the measurable density
+  for any two scalar sections pulls back to $f(hx)f'(hx)$ almost everywhere.
+  Use $(T_g f)(y)=\chi_1(g)f(a_g y)$ for the translated section.
+  Then the scalar pairing is absolutely convergent and is
+  \[
+      \int_X\int_G \chi_1(g)f(g^{-1}hx)f'(hx)\,dh\,dx .
+  \]
+  With the invariant vector pairing, this gives the comparison of completed
+  forms. Assume an open surjective left average and dense right average,
+  separation on the left in each vector fiber, and dense evaluation of
+  the right induced sections at one point reached by right translation
+  from every compact representative. Suppose the compact paired coefficients
+  are constant on fibers of a continuous flag coordinate $z:X\to Z$
+  into a Euclidean space, and the right sections allow multiplication by
+  $b\circ z$ for $b\in C_c^\infty(Z)$. Then $\xi$ realizes the equivariant
+  quotient by the left kernel of (7.17).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the scalar chart bound at degrees $nk$ and zero for the two factors,
+  using inversion invariance. The pullback is integrable. Use the pushforward
+  identity and Fubini, then the translation formula. Vanishing of a section
+  descends through the stabilizer by the bundle transformation law. For
+  fixed sections this and the compact slice show that compact restriction
+  detects zero. Right translation propagates dense evaluation.
+  If a continuous coefficient $c$ is nonzero at $x$, the compact image
+  under $z$ of the locus $\operatorname{Re}(c\overline{c(x)})\le0$
+  misses $z(x)$. A nonnegative smooth bump near $z(x)$ makes the integral
+  of this real part strictly positive, contradicting annihilation of every
+  right test section. Thus the compact pairing separates the left side.
+  The completed comparison and dense right image identify the kernel.
+\end{proof}
+
+The group-specific geometry still includes the open orbit (7.15), the
+modulus law (7.16), and the product-measure normalization with its bundle
+trivialization. The compact slice, its radius compatibility, smooth scalar
+restriction charts, and membership of compactly supported vector products
+must be supplied in the given section models. A smooth profile on the line
+gives smooth pullback in bundle charts when the descended radius is smooth
+there. The quotient argument itself proves continuity and properness of
+that radius. It allows nonunique representatives, including cover fibers.
+
+\section{Two criteria for Construction, Lemma 7.8}
+
+\begin{theorem}[The smoothing argument for Fréchet spaces]
+  \label{thm:open_geometry_smoothing}
+  \lean{BMSZ.Analysis.OpenCell.paired_equiv, BMSZ.Analysis.OpenCell.frechet_smoothing}
+  \leanok
+  \uses{lem:open_geometry_open, thm:open_smoothing, thm:quotient_dual}
+  Let $A,U$ be the small and large Fréchet representations, and let
+  $B:D\times A\to\mathbb C$ and $C:D\times U\to\mathbb C$ be continuous
+  invariant nondegenerate bilinear pairings with a common contragredient
+  variable. Assume $C(d,\phi a)=B(d,a)$ for a continuous linear map $\phi$.
+  Factorization on $U$ and smoothing of continuous functionals on $D$ into
+  $A$, as in Definition~\ref{def:open_smoothing}, imply that $\phi$ is
+  an equivariant topological isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Factorization and smoothing represent $C(\cdot,u)$ by $B(\cdot,a)$.
+  Separation gives $\phi a=u$, injectivity, and equivariance.
+  Apply the Fréchet open mapping argument. This route retains the
+  Dixmier--Malliavin and Sun--Zhu inputs of the paper.
+\end{proof}
+
+\begin{lemma}[Detection by finite translation kernels]
+  \label{lem:open_geometry_dense}
+  \lean{BMSZ.Analysis.OpenCell.Kernels.span, BMSZ.Analysis.OpenCell.Kernels.of_finite, BMSZ.Analysis.OpenCell.Kernels.constant, BMSZ.Analysis.OpenCell.Kernels.add, BMSZ.Analysis.OpenCell.Kernels.mul, BMSZ.Analysis.OpenCell.Kernels.conjugate, BMSZ.Analysis.OpenCell.Kernels.algebra}
+  \lean{BMSZ.Analysis.OpenCell.Kernels.separates, BMSZ.Analysis.OpenCell.Kernels.continuous_pair, BMSZ.Analysis.OpenCell.Kernels.detect, BMSZ.Analysis.OpenCell.finite_average, BMSZ.Analysis.OpenCell.dense_of_admissible}
+  \leanok
+  \uses{lem:quotient_dual_finite, thm:quotient_dual_generated, thm:open_frechet_integral}
+  In the paired setting suppose a compact second countable group $K$
+  acts through the given group, with continuous orbit maps and finite
+  full-support measure. Assume its continuous functions with finite-dimensional
+  right translation span separate points, as follows from one faithful
+  continuous finite-dimensional complex representation. Suppose averaging
+  inverse translates on $D$ by any such kernel has finite-dimensional image.
+  This is the admissibility consequence of Lemma~\ref{lem:quotient_dual_finite}
+  and Theorem~\ref{thm:quotient_dual_generated}. Then $\phi(A)$ is dense in $U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The finite kernels form a self-adjoint algebra, by taking sums, products
+  and conjugates of their finite spans. Matrix coefficients of a faithful
+  representation separate points. Stone--Weierstrass gives uniform density.
+  A continuous scalar function annihilated by integration against these kernels
+  therefore has zero integral against its conjugate and vanishes everywhere.
+  For each $u\in U$ and finite kernel, interpolate $C(\cdot,u)$ by
+  $B(\cdot,a)$ on the finite-dimensional averaged image in $D$.
+  Invariance and separation identify the average of $u$ with the image of
+  the average of $a$. If a continuous functional annihilates $\phi(A)$,
+  apply scalar detection to its values on the $K$-orbit of $u$ and evaluate
+  at the identity. Hahn--Banach gives density.
+\end{proof}
+
+\begin{theorem}[A sufficient derivative estimate for closed image]
+  \label{thm:open_geometry_sobolev}
+  \lean{BMSZ.Analysis.OpenCell.intertwine_derivative, BMSZ.Analysis.OpenCell.Sobolev, BMSZ.Analysis.OpenCell.sobolev_of_derivatives, BMSZ.Analysis.OpenCell.Sobolev.bound, BMSZ.Analysis.OpenCell.Sobolev.uniform, BMSZ.Analysis.OpenCell.Sobolev.equiv}
+  \leanok
+  \uses{lem:open_geometry_dense, thm:open_geometry_smoothing, lem:open_frechet_dominated}
+  In the preceding setting with locally convex $D$, assume a continuous
+  conjugate-linear $j:A\to D$. For each continuous seminorm $p$ on $A$
+  suppose there are continuous linear operators $L,R$ on $A,U$ with
+  $\phi L=R\phi$ and $p(a)^2\le |B(ja,La)|$. Then $\phi$ is an equivariant
+  topological isomorphism without a factorization or smoothing hypothesis.
+  The estimate holds if the topology on $A$ is generated by $q(T_i a)$
+  with $q(a)^2=\operatorname{Re} B(ja,a)$, and the operators $T_i$
+  and their formal adjoints for $B(j\cdot,\cdot)$ have intertwining
+  counterparts on $U$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the derivative case use a scaled finite sum of $T_i^* T_i$.
+  Intertwining passes from the group to strong difference quotient limits.
+  Choose seminorms $r,s$ such that $|C(d,u)|\le r(d)s(u)$.
+  Apply the hypothesis to $t=p+r\circ j$. Then
+  \[
+       t(a)^2\le |C(ja,R\phi a)|\le t(a)s(R\phi a).
+  \]
+  This bounds $p(a)$ by $s(R\phi a)$, including when $t(a)=0$.
+  The embedding is uniform, so its image is complete and closed.
+  Use the preceding density lemma and the open mapping argument.
+  The derivative criterion is an additional model hypothesis. No automatic
+  Hilbert realization of a general Casselman--Wallach pairing is asserted.
+\end{proof}
+
+\section{Lifting sections in Construction, Lemma 7.6}
+
+Continue with $Y_0=(R_{s_0}\ltimes N_{s_2,s_0})\backslash H$.
+Write $F$ for the scalar Schwartz induction, $W$ for the smooth
+$E$-valued section model and $W^G$ for its fixed vectors with the
+twisted action $\delta$. The next results establish the tensor
+membership needed in Lemma~\ref{lem:open_geometry_open}.
+
+\begin{lemma}[A localized Fourier integral]
+  \label{lem:open_kernel_fourier}
+  \lean{BMSZ.Analysis.OpenCell.Kernel.shift_bound, BMSZ.Analysis.OpenCell.Kernel.continuous_shift_joint, BMSZ.Analysis.OpenCell.Kernel.modulate_apply, BMSZ.Analysis.OpenCell.Kernel.modulate_continuous, BMSZ.Analysis.OpenCell.Kernel.modulate_bound}
+  \lean{BMSZ.Analysis.OpenCell.Kernel.weak_bound, BMSZ.Analysis.OpenCell.Kernel.weak_smooth_continuous, BMSZ.Analysis.OpenCell.Kernel.Rapid.of_supported, BMSZ.Analysis.OpenCell.Kernel.Rapid.weighted, BMSZ.Analysis.OpenCell.Kernel.Rapid.transform_rapid, BMSZ.Analysis.OpenCell.Kernel.Rapid.inversion}
+  \lean{BMSZ.Analysis.OpenCell.Kernel.Rapid.tensor_integrable, BMSZ.Analysis.OpenCell.Kernel.Rapid.tensor, BMSZ.Analysis.OpenCell.Kernel.Rapid.tensor_eval, BMSZ.Analysis.OpenCell.Kernel.plateau, BMSZ.Analysis.OpenCell.Kernel.local_lift}
+  \leanok
+  \uses{lem:schwartz_complete, lem:open_frechet_dominated, lem:tensor_quotient_space, lem:tensor_map}
+  For Euclidean $V$, a complex Fréchet space $E$ and compactly supported
+  $u:V\to E$ with all scalarizations smooth, the tensor
+  \[
+    \int_V \widehat u(\xi)\otimes
+    \bigl(x\mapsto e^{2\pi i\langle \xi,x\rangle}b(x)\bigr)\,d\xi
+    \ \in E\widehat\otimes\mathcal S(V)
+  \]
+  has value $b(x)u(x)$ at each $x$, for every $b\in\mathcal S(V)$.
+  In particular choose $b=1$ on the support of $u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply uniform boundedness on the Banach dual of each seminorm quotient.
+  Applied to difference quotients on compact balls this gives continuity
+  of $u$. Applied to polynomial multiples of weakly Schwartz maps it gives
+  rapid decay in every seminorm. Thus the Fourier integral defining
+  $\widehat u$ exists, and scalar Fourier transformation shows it is again
+  weakly Schwartz. Translation of scalar Schwartz functions is jointly
+  continuous, with polynomial growth in each seminorm by the translated
+  derivative formula. Conjugating by Fourier transformation gives the same
+  estimates for modulation. Product seminorm bounds now give integrability
+  in the completed tensor product. Test with each continuous functional on
+  $E$ and use scalar Fourier inversion.
+\end{proof}
+
+\begin{lemma}[Compact sections in a line bundle]
+  \label{lem:open_kernel_bundle}
+  \lean{BMSZ.Analysis.OpenCell.Kernel.point, BMSZ.Analysis.OpenCell.Kernel.chart_map, BMSZ.Analysis.OpenCell.Kernel.Atlas.patch, BMSZ.Analysis.OpenCell.Kernel.Atlas.finite, BMSZ.Analysis.OpenCell.Kernel.Atlas.compact_lift}
+  \lean{BMSZ.Analysis.OpenCell.Kernel.Bundle, BMSZ.Analysis.OpenCell.Kernel.Bundle.smooth_extension, BMSZ.Analysis.OpenCell.Kernel.Bundle.Contains, BMSZ.Analysis.OpenCell.Kernel.Bundle.atlas, BMSZ.Analysis.OpenCell.Kernel.Bundle.transition_eval}
+  \leanok
+  \uses{lem:open_kernel_fourier, lem:quotient_dual_graph}
+  Suppose the Hausdorff base $Y_0$ has open charts with lifts from $V$,
+  smooth coordinate changes and smooth scalar transitions. Assume that
+  point evaluations on the Fréchet space $F$ are continuous and separating,
+  and that it contains the smooth sections compactly supported over $Y_0$.
+  If an $E$-valued section $w$ has the same transition law and is weakly
+  smooth in the lifted charts, then for every $r\in C_c^\infty(Y_0)$ there
+  is a tensor in $E\widehat\otimes F$ with point values $rw$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply in one chart by a compactly supported bump $\beta$ and extend by
+  zero with the given transition. Its support projects into a compact subset
+  of the chart, so the extension is smooth. This defines a continuous
+  linear map $\mathcal S(V)\to F$ by the closed graph theorem and the point
+  evaluations. Use it on the second factor of the preceding integral for
+  $\beta rw$. This lifts $\beta^2rw$. Choose finitely many bumps equal to
+  one on open sets covering the support of $r$. Successively apply the
+  construction to the remainder, which after the last step is
+  $rw\prod_i(1-\beta_i^2)=0$.
+\end{proof}
+
+\begin{lemma}[From individual restrictions to simultaneous estimates]
+  \label{lem:open_kernel_restrictions}
+  \lean{BMSZ.Analysis.OpenCell.Kernel.family.onto, BMSZ.Analysis.OpenCell.Kernel.family.open_project, BMSZ.Analysis.OpenCell.Kernel.family.open_of_closed, BMSZ.Analysis.OpenCell.Induction.MatrixTest.Restricts, BMSZ.Analysis.OpenCell.Induction.MatrixTest.rapid, BMSZ.Analysis.OpenCell.Induction.Model.continuous_elementary}
+  \leanok
+  \uses{thm:open_geometry_rapid, lem:schwartz_complete, lem:quotient_dual_graph}
+  In the scalar chart criterion it suffices that for each test $i$ and
+  each $f\in F$ there exists a Schwartz function $u$ with
+  $f(a_g y_i(x))=u(A(g),z_i(g,x))$. No dependence on $f$ is prescribed.
+  Continuity of $f\mapsto M(v,f)$ follows from continuous evaluations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $i$ impose the displayed identities on $(f,u)$ with $L_i f$
+  in place of $f$. This is a closed linear relation by continuous
+  evaluations, projecting openly onto $F$ by the Fréchet open mapping
+  theorem. In the simultaneous relation a basic neighborhood restricts only
+  finitely many coordinates, so the projection is still open and onto.
+  Coordinate projections supply the required charts. The last assertion
+  follows from the closed graph theorem and separation of vector sections.
+\end{proof}
+
+\begin{theorem}[The two averaging maps of Lemma 7.6]
+  \label{thm:open_kernel_average}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Orbit.relative, BMSZ.Analysis.OpenCell.Induction.Orbit.quotient, BMSZ.Analysis.OpenCell.Induction.Orbit.slice, BMSZ.Analysis.OpenCell.Induction.Extension.open_of_atlas, BMSZ.Analysis.OpenCell.Induction.geometric_average, BMSZ.Analysis.OpenCell.Induction.bundle_average}
+  \leanok
+  \uses{lem:open_kernel_bundle, lem:open_kernel_restrictions, lem:open_geometry_slice, lem:open_geometry_open}
+  Use the Cartan estimates, matched right derivatives and continuous actions
+  above, with the scalar restrictions of Lemma~\ref{lem:open_kernel_restrictions}.
+  Assume the bundle hypotheses for sections in $W^G$. Let the commuting
+  continuous inverse left $G$ and right compact $K_2$ actions cover the
+  Baire base by $g^{-1}o k$. Suppose $A$ is multiplicative and $A(g)$ is
+  isometric when $g^{-1}o=o k$. On each chart assume a decomposition
+  $g(z)^{-1}o k(z)$ with $A(g(z))$ smooth. Then the completed averaging
+  map onto $W^G$ is open and surjective. Apply separately with the two
+  inducing characters and vector models in Lemma 7.6.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The transitive action of the $\sigma$-compact group $G\times K_2$
+  gives an open orbit map. Equal images of $(g,k)$ and $(h,l)$ imply
+  $(gh^{-1})^{-1}o=o l k^{-1}$, so the matrix radius descends.
+  Its normalized compact profile is smooth in the stated charts.
+  Multiply each fixed vector by this profile, lift by
+  Lemma~\ref{lem:open_kernel_bundle} and average. This recovers the vector
+  pointwise. Use the Fréchet open mapping theorem. The group and bundle
+  realizations remain geometric inputs, as do the measure and pairing
+  identifications for Theorem~\ref{thm:open_geometry_quotient}.
+\end{proof}
+
+\section{Using scalar Schwartz induction directly in Lemma 7.6}
+
+Put $S=R_{s_0}\ltimes N_{s_2,s_0}$. Write $\eta:S\to H$ and
+$\iota:G\to H$ for the subgroup maps. We give a second route to
+Theorem~\ref{thm:open_kernel_average}, using neither ambient extension
+of scalar sections nor a Cartan integration formula.
+
+\begin{lemma}[Volume bound for proper matrix representations]
+  \label{lem:open_schwartz_volume}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Packing.relative_near, BMSZ.Analysis.OpenCell.Induction.Packing.measure_near, BMSZ.Analysis.OpenCell.Induction.Packing.tube_integrable, BMSZ.Analysis.OpenCell.Induction.Packing.tube_lower}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Packing.inverse_power, BMSZ.Analysis.OpenCell.Induction.Packing.relative_graph, BMSZ.Analysis.OpenCell.Induction.Packing.size_integrable, BMSZ.Analysis.OpenCell.Induction.Packing.subgroup}
+  \leanok
+  \uses{lem:open_geometry_height}
+  For a finite-dimensional matrix representation $B$ with proper graph
+  $F(h)=(B(h),B(h^{-1}))$, write $R(h)=1+\|F(h)\|$ using the maximum
+  norm. Some $R^{-k}$ is integrable for left Haar measure. This holds also
+  after composition with any proper subgroup map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the ambient normed space let $w(x)=1+\|x\|$. For fixed $x$ the set
+  $\|F(h)-x\|\le w(x)^{-1}$ has uniformly bounded Haar measure.
+  Indeed for any two points $g,h$ in this set the product norm estimate gives
+  $\|F(g^{-1}h)\|\le 1+(\|F(g)\|+\|F(h)\|)\|F(g)-F(h)\|\le 5$.
+  Use properness and left invariance. Multiply the tube indicator by
+  $w(x)^{-m}$ with $m$ large enough for ambient integrability.
+  At fixed $h$ the tube contains the closed ball about $F(h)$ of radius
+  $(2R(h))^{-1}$, on which $w(x)\le 2R(h)$. Its integral in $x$ thus
+  dominates a positive constant times $R(h)^{-m-d}$ for ambient dimension $d$.
+  Apply Fubini.
+\end{proof}
+
+\begin{lemma}[Decay under the subgroup average]
+  \label{lem:open_schwartz_decay}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Packing.Blocks, BMSZ.Analysis.OpenCell.Induction.Packing.Blocks.compact_bound, BMSZ.Analysis.OpenCell.Induction.Packing.Blocks.proper, BMSZ.Analysis.OpenCell.Induction.Packing.Blocks.volume}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Packing.polynomial_det, BMSZ.Analysis.OpenCell.Induction.Packing.Blocks.majorant, BMSZ.Analysis.OpenCell.Induction.Packing.Blocks.average_bound, BMSZ.Analysis.OpenCell.Induction.Packing.simultaneous, BMSZ.Analysis.OpenCell.Induction.MatrixTest.decay_of_induced, BMSZ.Analysis.OpenCell.Induction.rapid_of_induced}
+  \leanok
+  \uses{lem:open_schwartz_volume, lem:open_geometry_jets}
+  Assume proper $\eta,\iota,F$, a splitting $pj=1$ with
+  $B(\iota g)=jA(g)p+1-jp$, $pB(\eta s)j=1$, and $A(g^{-1})$
+  a fixed linear function of $A(g)$. Let $\theta$ be continuous with
+  $|\theta(s)|\le C R(\eta s)^d$. For continuous $u$ with $R^m u$
+  bounded for every $m$, put
+  \[
+    f(y)=\int_S\theta(s)u(\eta(s)^{-1}y)\,ds.
+  \]
+  This integral converges absolutely, and $h(g)^n f(\iota(g)^{-1}y)$ is
+  bounded for each $n$ and $y$ varying in a compact set, where
+  $h(g)=1+\|A(g)\|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $z=(\iota(g)\eta(s))^{-1}y$. Compression of $B(\iota(g)\eta(s))$
+  gives $A(g)$. Thus $h(g)\le C_1 R(z)$ on the given compact family.
+  The block formula gives $R(\iota g)\le C_2 h(g)$ and then
+  $R(\eta s)\le C_3 R(z)^2$. Use exponent $m=n+2(d+k)$ with $k$ from
+  Lemma~\ref{lem:open_schwartz_volume} for $S$. The same lemma for $G$
+  gives an integrable inverse power of $h$. For a determinant modulus
+  to any real exponent the character estimate follows from homogeneity
+  and compactness of the matrix unit ball, provided the determinant is
+  taken on a representation block linear in $B(\eta s)$. Use $s^{-1}$
+  for negative exponents. On a Fréchet section space with continuous
+  evaluations, boundedness for each section gives continuous weighted
+  supremum seminorms by uniform boundedness. Apply this to the finitely
+  many scalar right derivatives needed in each vector seminorm estimate.
+\end{proof}
+
+\begin{lemma}[Passing from the source to its quotient]
+  \label{lem:open_schwartz_source}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Packing.Source, BMSZ.Analysis.OpenCell.Induction.Packing.Source.average_eq, BMSZ.Analysis.OpenCell.Induction.Packing.Source.inverse_decay, BMSZ.Analysis.OpenCell.Induction.Packing.Source.weighted, BMSZ.Analysis.OpenCell.Induction.Packing.continuous_integral, BMSZ.Analysis.OpenCell.Induction.Packing.Source.points, BMSZ.Analysis.OpenCell.Induction.Packing.Source.induced, BMSZ.Analysis.OpenCell.Induction.Packing.Source.compactImage}
+  \leanok
+  \uses{lem:open_schwartz_decay, lem:open_geometry_open}
+  Use Chen--Sun, arXiv:1901.00730, \emph{Schwartz homologies of representations
+  of almost linear Nash groups}, \S6.2, (43). Take a Fréchet source of
+  continuous functions $\phi$ on $H$ with continuous evaluations and
+  all the preceding zeroth-order bounds. Include smooth compact tests
+  in inverse charts. Assume the scalar model is its Fréchet quotient
+  with values $\int_S\theta(s)\phi(y^{-1}\eta(s))\,ds$ separating points.
+  Then its evaluations are continuous linear, and the preceding average
+  formula holds with $u(y)=\phi(y^{-1})$. Here $\theta$ includes the
+  normalizing twist in (7.16).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invert the function argument only and retain left Haar measure on $S$.
+  For fixed $y$, multiply the scalar integrands by $R(\eta s)^k$.
+  Submultiplicativity and the Schwartz bounds give pointwise boundedness
+  on the source. Uniform boundedness gives a continuous seminorm, so
+  the original family is dominated by this seminorm times $R(\eta s)^{-k}$.
+  Integrate and pass through the open quotient map.
+\end{proof}
+
+\begin{lemma}[Lifting compact scalar sections to the source]
+  \label{lem:open_schwartz_contains}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Packing.proper_radial, BMSZ.Analysis.OpenCell.Induction.Packing.normalized, BMSZ.Analysis.OpenCell.Induction.Packing.Cosets.support_patch, BMSZ.Analysis.OpenCell.Induction.Packing.Cosets.recover, BMSZ.Analysis.OpenCell.Induction.Packing.SmoothCharts.patch, BMSZ.Analysis.OpenCell.Induction.Packing.Realizes.contains, BMSZ.Analysis.OpenCell.Induction.Packing.CompactImage.contains}
+  \leanok
+  \uses{lem:open_schwartz_source, lem:open_kernel_bundle}
+  Use the scalar line bundle on $S\backslash H$ with the usual
+  $\theta$-equivariance. Assume smooth matrix entries and inverse entries
+  along the lifted charts and ambient charts, and smooth local coordinates
+  and transition factors. Every compactly supported smooth scalar section
+  belongs to the scalar model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the proper radius $t$ on $H$ given by the sum of the two matrix
+  radii for $B(h)$ and $B(h^{-1})$. Normalize a smooth compact profile
+  $b$ so that $\int_S b(t(\eta(s^{-1}r)))\,ds=1$ for all $r\in S$.
+  Left invariance suffices, including for nonunimodular $S$.
+  In a chart with lift $\ell(z)$ multiply the compact section by
+  $b(t(y\ell(z)^{-1}))$. This is smooth after extension by zero, with
+  support in the product of two compact sets. Averaging recovers the
+  section by equivariance. Use finitely many bumps as in
+  Lemma~\ref{lem:open_kernel_bundle}.
+\end{proof}
+
+\begin{theorem}[The open-cell average from the scalar source]
+  \label{thm:open_schwartz_induction}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Packing.Cosets.projection_open, BMSZ.Analysis.OpenCell.Induction.Packing.Cosets.orbit, BMSZ.Analysis.OpenCell.Induction.Packing.Cosets.stabilizer, BMSZ.Analysis.OpenCell.Induction.Packing.Cosets.transition}
+  \lean{BMSZ.Analysis.OpenCell.Induction.induced_average, BMSZ.Analysis.OpenCell.Induction.schwartz_average, BMSZ.Analysis.OpenCell.Induction.source_average}
+  \leanok
+  \uses{lem:open_schwartz_contains, thm:open_kernel_average, thm:open_geometry_quotient}
+  Under the preceding hypotheses suppose $\iota(G)$ normalizes $\eta(S)$,
+  the maps $p,j$ and the matrices of $K_2$ are contractions, and the lifted
+  charts admit the local decompositions in Theorem~\ref{thm:open_kernel_average}.
+  Use the section model with compact-open matched jets, continuous twisted
+  orbit maps, quadratic $\chi_1$, moderate growth in $h(g)$, and weakly
+  smooth $\theta$-equivariant fixed sections. Then the integral $\xi$ of
+  Lemma 7.6 on the completed tensor product is continuous, equivariant,
+  open and onto. The criterion applies to $\xi'$ with its own dual data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Local lifts give openness of the coset projection. Normalization and
+  right translation descend to commuting actions, transitive together
+  by the local decompositions. If $\iota(g)^{-1}=\eta(s)k$, compression
+  of $B(k^{-1})$ gives $A(g)$, a contraction. Apply this also to $g^{-1}$
+  to obtain an isometry. The radius is proper by the block bound.
+  The preceding volume and decay bounds give the completed integral.
+  Use the compact scalar lifts and the localized Fourier construction for
+  surjectivity. This proves the averaging step from the specified model
+  data. The actual classical groups, smooth section models and normalized
+  pairings and measures in Theorem~\ref{thm:open_geometry_quotient} remain
+  inputs.
+\end{proof}
+
+\section{The radius in the Witt decomposition of (7.9)}
+
+Use the realifications $U=V_{s_1}$, $D=V_{s_2}$ and $Z=X_{s_0}$.
+All norms and orthogonal projections in this section use the positive
+definite polar metric. The term isotropic refers to the original
+classical form.
+
+\begin{lemma}[Proper matrix graphs including covers]
+  \label{lem:open_gram_native}
+  \lean{BMSZ.ClassicalSpace.MatrixModel.realMatrix, BMSZ.ClassicalSpace.MatrixModel.Native.proper_realMatrix, BMSZ.ClassicalSpace.MatrixModel.Native.proper_graph, BMSZ.ClassicalSpace.MatrixModel.Native.cover_graph}
+  \lean{BMSZ.ClassicalSpace.MatrixModel.realMatrix_form, BMSZ.ClassicalSpace.MatrixModel.Native.realization, BMSZ.Analysis.OpenCell.Induction.Gram.proper_cover, BMSZ.Analysis.OpenCell.Induction.Gram.proper_range}
+  \leanok
+  \uses{lem:balanced_polar, thm:defining_proper, lem:open_schwartz_volume}
+  For the full classical group with its native matrix topology, the
+  realified defining representation $A$ has proper graph, preserves
+  $\langle x,Ly\rangle_{\mathbb R}$ and acts isometrically on the
+  compact subgroup. These assertions pull back along a continuous
+  surjective homomorphism from a locally compact $\sigma$-compact
+  group with compact kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Realification of the complex matrix space is a closed linear embedding
+  into the real endomorphisms. Use the closed matrix image and continuity
+  of inversion. The form identity follows from $L^2=d$ and preservation
+  of $B$ and $J$ in the classical-space notation. Compact elements
+  commute with $L$. The covering homomorphism is open. The inverse
+  image of a compact set is closed in a finite union of products of
+  compact neighborhoods with the kernel, hence compact.
+\end{proof}
+
+\begin{lemma}[Smoothness without smooth choices of factors]
+  \label{lem:open_gram_radius}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Gram.invertible, BMSZ.Analysis.OpenCell.Induction.Gram.residual_eq, BMSZ.Analysis.OpenCell.Induction.Gram.smooth, BMSZ.Analysis.OpenCell.Induction.Gram.Flag}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Gram.Flag.translate_subspace, BMSZ.Analysis.OpenCell.Induction.Gram.Flag.translate_middle, BMSZ.Analysis.OpenCell.Induction.Gram.Flag.metric, BMSZ.Analysis.OpenCell.Induction.Gram.Flag.smooth_radius, BMSZ.Analysis.OpenCell.Induction.flag_average}
+  \leanok
+  \uses{thm:open_schwartz_induction, lem:open_geometry_slice}
+  In the middle-block model let $j:U\to D$, $\ell:Z\to D$ be orthogonal
+  isometric inclusions. The subgroup $S$ preserves $\ell Z$ and acts
+  trivially on $(jU+\ell Z)/\ell Z$. Write $h=\eta(s)\iota(g)^{-1}k$,
+  with $k$ acting isometrically. Set $T=B(h^{-1})\ell$. Then
+  \[
+    \|A(g)u\|^2
+      =\bigl\|(1-T(T^*T)^{-1}T^*)B(h^{-1})ju\bigr\|^2 .
+  \]
+  In particular, smooth matrix charts suffice in
+  Theorem~\ref{thm:open_schwartz_induction} even if only a set-theoretic
+  decomposition is given.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The range of $T$ is $B(k^{-1})\ell Z$. Modulo this range,
+  $B(h^{-1})ju$ equals $B(k^{-1})jA(g)u$, which is perpendicular to it.
+  The displayed projection recovers this representative.
+  Injectivity of $T$ makes the Gram operator invertible, including for
+  $Z=0$. Inversion is smooth on invertible operators. Sum the displayed
+  identity on the defining orthonormal basis to obtain the smooth radius.
+\end{proof}
+
+\begin{theorem}[Applying (7.9)--(7.11) to Lemma 7.6]
+  \label{thm:open_gram_model}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Gram.Parabolic, BMSZ.Analysis.OpenCell.Induction.Gram.Parabolic.normalize, BMSZ.Analysis.OpenCell.Induction.Gram.Parabolic.factor, BMSZ.Analysis.OpenCell.Induction.Gram.inverse_eq, BMSZ.Analysis.OpenCell.Induction.Gram.Witt}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Gram.Witt.blocks, BMSZ.Analysis.OpenCell.Induction.Gram.Witt.flag, BMSZ.Analysis.OpenCell.Induction.Gram.Witt.polynomial, BMSZ.Analysis.OpenCell.Induction.Gram.proper_small, BMSZ.Analysis.OpenCell.Induction.Gram.proper_middle, BMSZ.Analysis.OpenCell.Induction.witt_average, BMSZ.Analysis.OpenCell.Induction.matrix_average}
+  \leanok
+  \uses{lem:open_gram_native, lem:open_gram_radius, lem:open_schwartz_decay}
+  Keep the scalar quotient, bundle charts and representation hypotheses of
+  Theorem~\ref{thm:open_schwartz_induction}. Use the two proper defining
+  graphs, the Witt splitting and $H=PK_2$, with
+  $P=\iota(G)R_{s_0}N_{s_2,s_0}$ and $\eta(S)=R_{s_0}N_{s_2,s_0}$.
+  Assume commuting Levi images, normalization of the radical by $G$,
+  the indicated block actions on $U,Z$, and continuous subgroup maps
+  with compact kernel for $\eta$. The small group is locally compact
+  and $\sigma$-compact. For a continuous normalized character whose
+  absolute value is any real power of the absolute real determinant on
+  $Z$, the open surjectivity assertion holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Conjugate the radical past the $G$ factor to write $H=\eta(S)\iota(G)K_2$.
+  Only surjectivity in (7.11) is used. On the orthogonal complement of
+  $U$, $G$ acts trivially. Projection by $j^*$ gives the block formulas.
+  The inverse defining matrix depends linearly on the matrix by the
+  invariant form. The small Levi fixes $U$ and preserves $Z$. The radical
+  fixes $Z$ and changes vectors in $U$ only by vectors in $Z$.
+  Thus $\ell^* B(\eta s)\ell$ represents the action on $Z$, so the
+  determinant estimate applies. The coset projection exhibits $\eta(S)$
+  as closed. Compression of the two matrix entries proves properness
+  of $\iota$. Apply the preceding lemma. The group decompositions,
+  character formula and section models are inputs, separately for the
+  two data sets of Lemma 7.6.
+\end{proof}
+
+\section{A compact Hilbert criterion for Lemma 7.8}
+
+\begin{lemma}[Weak derivatives and completed tensors]
+  \label{lem:open_closure_differentiation}
+  \lean{BMSZ.Analysis.OpenCell.Closure.scalar_estimate, BMSZ.Analysis.OpenCell.Closure.delta_cauchy, BMSZ.Analysis.OpenCell.Closure.operator, BMSZ.Analysis.OpenCell.Closure.Weak.derivative}
+  \lean{BMSZ.Analysis.OpenCell.Closure.right_uniform, BMSZ.Analysis.OpenCell.Closure.right_limit, BMSZ.Analysis.OpenCell.Closure.right_weak, BMSZ.Analysis.OpenCell.Closure.right_continuous}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Smooth.differential, BMSZ.Analysis.OpenCell.Closure.right_derivative, BMSZ.Analysis.OpenCell.Closure.Smooth.tensor, BMSZ.Analysis.OpenCell.Closure.Regular.quotient}
+  \leanok
+  \uses{lem:open_kernel_fourier, lem:tensor_map, lem:open_geometry_open}
+  For a curve $T$ of continuous linear maps on a complex Fréchet space,
+  suppose $t\mapsto L(T(t)x)$ is $C^2$ for every vector $x$ and
+  continuous functional $L$. The difference quotients at zero with
+  steps $h_n=1/(n+1)$ converge on every vector to a continuous linear
+  operator. Weak $C^\infty$ regularity passes from $T$ to
+  $1\widehat\otimes T$ and to equivariant quotient spaces. Continuity
+  of compact group orbits also passes to both.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar Taylor estimate bounds the difference of two quotients
+  divided by $h_n+h_m$. Weak boundedness gives the same bound for every
+  seminorm. Completeness gives the limits and uniform boundedness gives
+  continuity of the limit operator. For a weakly pointwise bounded
+  sequence $T_n$ the seminorm $\sup_n q(T_n x)$ is continuous. Applying
+  the projective seminorm estimate thus controls the tensor operators
+  uniformly, so weak or strong convergence on pure tensors passes to the
+  completion. Apply this to each sequence of slopes at an arbitrary
+  point, identify the derivative by scalar evaluation and iterate.
+  For a quotient, pull the functional back and lift the vector.
+\end{proof}
+
+\begin{lemma}[Matching representatives on a dense subspace]
+  \label{lem:open_closure_match}
+  \lean{BMSZ.Analysis.OpenCell.Closure.MetricPair, BMSZ.Analysis.OpenCell.Closure.MetricPair.match_iff, BMSZ.Analysis.OpenCell.Closure.MetricPair.translate}
+  \lean{BMSZ.Analysis.OpenCell.Closure.MetricPair.finite_match, BMSZ.Analysis.OpenCell.Closure.MetricPair.dense_matched}
+  \leanok
+  \uses{lem:open_geometry_dense, thm:open_frechet_integral}
+  Write $A,D$ for the small representation and its paired dual.
+  Suppose $B(d,a)=\langle vd,ja\rangle$ in a complex inner product space,
+  with continuous linear $j$ of dense range and continuous antilinear $v$.
+  Assume the compact group $K$ acts isometrically on $jA$, and the
+  hypotheses on compact orbits, kernels and admissibility of $D$ in
+  Lemma~\ref{lem:open_geometry_dense}. Then
+  $\{a\in A:ja\in vD\}$ is dense in $A$ and matching is $K$-equivariant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $S\subset D$ be the finite-dimensional range space for the average
+  of inverse translates with kernel $\kappa$. If $y$ annihilates $S$,
+  the direct average of $y$ with kernel $\kappa$ vanishes by duality.
+  Hence for the inverse average $w$ of $a$ with kernel
+  $\overline{\kappa}$, the functional $\langle jw,j\,\cdot\,\rangle$
+  vanishes on the same annihilator. Finite-dimensional double
+  annihilation puts it in $B(S,\cdot)$ and density of $jA$ gives
+  $jw=vd$. Hahn--Banach and detection by all finite kernels give
+  density. Compact adjointness gives equivariance.
+\end{proof}
+
+\begin{theorem}[Closed image and surjectivity]
+  \label{thm:open_closure_equiv}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Word, BMSZ.Analysis.OpenCell.Closure.SmoothTopology, BMSZ.Analysis.OpenCell.Closure.smoothTopology_of_generators, BMSZ.Analysis.OpenCell.Closure.Word.transfer, BMSZ.Analysis.OpenCell.Closure.Word.dual}
+  \lean{BMSZ.Analysis.OpenCell.Closure.MetricPair.match_bound, BMSZ.Analysis.OpenCell.Closure.SmoothTopology.uniform, BMSZ.Analysis.OpenCell.Closure.Small, BMSZ.Analysis.OpenCell.Closure.Small.of_regular, BMSZ.Analysis.OpenCell.Closure.Small.uniform, BMSZ.Analysis.OpenCell.Closure.Small.equiv}
+  \leanok
+  \uses{lem:open_closure_differentiation, lem:open_closure_match, lem:quotient_dual_finite}
+  Let $B$ on $D\times A$ and $C$ on $D\times U$ be continuous,
+  invariant and nondegenerate. Suppose $C(d,\phi a)=B(d,a)$ for a
+  continuous linear $\phi$. Use the preceding lemma and assume the
+  topology of $D$ is generated by $\|vT d\|$ for compact differential
+  words $T$, and that of $A$ by $\|jR a\|$ for group differential
+  words $R$. Require continuous compact orbits and weak $C^2$ orbits
+  on $A,U$ along the chosen group curves, including the compact curves
+  and their inverses. Then $\phi$ is an equivariant topological
+  isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pairing invariance forces equivariance. Choose continuous seminorms
+  $r,s$ with $|C(d,u)|\le r(d)s(u)$, increasing $r$ by $\|vd\|$.
+  Bound $r(d)$ by $c\max_T\|vTd\|$ using finitely many words.
+  For $vd=ja$, pass matching through the differences. This gives
+  $vTd=ja_T$ and $\phi a_T=S_T\phi a$. Passing the differences through
+  $C$ gives $C(Td,u)=C(d,R_Tu)$ with reversed order and inverse
+  curves. Thus
+  \[
+    \|vTd\|^2=|C(d,R_TS_T\phi a)|\le r(d)s(R_TS_T\phi a).
+  \]
+  Squaring the bound on $r$ and cancelling when $r(d)>0$ yields
+  $\|ja\|\le c^2\max_T s(R_TS_T\phi a)$, also valid at $r(d)=0$.
+  Extend by density. Transfer arbitrary group words through $\phi$ to
+  control each seminorm of $A$ by one on $U$. The image is complete,
+  hence closed, and dense by Lemma~\ref{lem:open_geometry_dense}.
+\end{proof}
+
+\begin{theorem}[The full radical quotient in Theorem 7.5]
+  \label{thm:open_closure_comparison}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Invariant.action, BMSZ.Analysis.OpenCell.Closure.Invariant.weak, BMSZ.Analysis.OpenCell.Closure.Invariant.paired, BMSZ.Analysis.OpenCell.Closure.Invariant.pairing}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Small.of_realizes, BMSZ.Analysis.OpenCell.Closure.Small.of_average, BMSZ.Analysis.OpenCell.Closure.Small.of_tensor, BMSZ.Analysis.OpenCell.Closure.invariant_of_formula, BMSZ.Analysis.OpenCell.Closure.induced, BMSZ.Analysis.OpenCell.Closure.theorem_7_5}
+  \leanok
+  \uses{thm:open_closure_equiv, thm:open_gram_model, thm:open_induction_quotient, lem:lemma_7_7, thm:star_open}
+  Take the two open surjective averages $\xi,\xi'$ and the completed
+  comparison of Lemma 7.6, the two test-kernel implications of Lemma
+  7.7 and agreement of the two matrix integrals on tests. Assume
+  adjointness of the second-factor coefficients on tests and between
+  the full and dual test spaces. Use the small-model metric and
+  differential topology above, with injective dense realizations,
+  finite compact multiplicities on $D$ and separating finite kernels.
+  It suffices to have weak smoothness on the right test and full
+  inducing factors on the primal side, continuous compact orbits there
+  and on the dual test factor. Then $A$ is equivariantly topologically
+  isomorphic to the full left radical quotient. The isomorphism sends
+  $\xi z$ to the class of the included tensor $z$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The completed comparison identifies both test radicals with the
+  kernels of the averages. Transfer the mixed form by the inverse dual
+  identification. The cutoff implications give nondegeneracy and
+  covariance descends from pure tensors. The full radical is closed by
+  continuity, and its quotient is Fréchet. Apply the preceding theorem,
+  obtaining regularity from Lemma~\ref{lem:open_closure_differentiation}
+  and finite rank from Lemma~\ref{lem:quotient_dual_finite}.
+  This route avoids factorization and smoothing theorems on the large
+  space. The small-model Hilbert and differential topology conditions
+  are explicit extra inputs. No classification of Casselman--Wallach
+  globalizations is used here.
+\end{proof}
+
+\section{Compact pictures in Theorem 7.5}
+
+\begin{lemma}[Scalar cutoff test for (7.18)]
+  \label{lem:open_compact_cut}
+  \lean{BMSZ.Analysis.OpenCell.Compact.tensor_limit, BMSZ.Analysis.OpenCell.Compact.Approximate.kernel, BMSZ.Analysis.OpenCell.Compact.tests, BMSZ.Analysis.OpenCell.Compact.View.limit, BMSZ.Analysis.OpenCell.Compact.View.pair}
+  \lean{BMSZ.Analysis.OpenCell.Compact.View.test_kernel, BMSZ.Analysis.OpenCell.Compact.exhaust, BMSZ.Analysis.OpenCell.Compact.testsOn_of_equation, BMSZ.Analysis.OpenCell.Compact.Data.of_radial, BMSZ.Analysis.OpenCell.Compact.Data.integrals, BMSZ.Analysis.OpenCell.Compact.Data.tests, BMSZ.Analysis.OpenCell.Compact.comparison}
+  \leanok
+  \uses{lem:cutoff_growth, lem:lemma_7_7, thm:matrix_integral, thm:open_closure_comparison}
+  Use the scalar compact picture of the full inducing representation.
+  Assume the first coefficient has a continuous seminorm bound with
+  majorant $u$, and $u$ times the spherical majorant is integrable,
+  for instance under the restricted Cartan hypotheses and strict
+  margin of Theorem 7.5. Assume measurable coefficients, compact
+  restriction maps continuous into the uniform norm, and agreement
+  on included scalar tests. Both completed integrals exist. To obtain
+  the two radical implications it suffices that on each side every
+  scalar section admits test approximants converging almost everywhere
+  with uniform norms bounded by the original norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A defining function $\delta$ of the exceptional set, continuous and
+  nonzero almost everywhere, gives cutoffs by a smooth step applied to
+  $n\delta^2-1$. They work when smooth profiles vanishing near zero
+  give included tests. For a left cutoff pull the exceptional set back
+  under the compact change of argument. Apply dominated convergence
+  first in the compact variable, then against the spherical majorant.
+  With one elementary tensor fixed, the resulting functionals on the
+  opposite side are uniformly bounded by a single projective seminorm.
+  Approximate that side by finite sums, and use continuity to test the
+  other side on elementary tensors. This proves the two implications
+  for the entire completion without a vector-valued restriction theorem.
+\end{proof}
+
+\begin{lemma}[Multiplicity from one compact fibre]
+  \label{lem:open_compact_finite}
+  \lean{BMSZ.Analysis.OpenCell.Compact.weak_of_coordinates, BMSZ.Analysis.OpenCell.Compact.restrict_kernel, BMSZ.Analysis.OpenCell.Compact.FiberLaw.finite_values, BMSZ.Analysis.OpenCell.Compact.FiberLaw.finite, BMSZ.Analysis.OpenCell.Compact.twist, BMSZ.Analysis.OpenCell.Compact.compact_induction}
+  \leanok
+  \uses{lem:quotient_dual_finite, thm:open_induction_map}
+  Suppose the dual fibre is admissible for the smaller compact group
+  $K_1$. Let evaluation at the base flag intertwine its twist by
+  $\chi_1$ with restriction along $K_1\to K_2$, with the character
+  continuous there. If translates of this evaluation separate sections,
+  the induced space has finite $K_2$ multiplicities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a finite right translation space $S$ on $K_2$, restrict the
+  translates of a fixed vector to $K_1$. Its coefficient space is
+  finite-dimensional, with continuity detected by point evaluations.
+  Reproduce evaluation at the identity on this space by a single finite
+  kernel. Applying an intertwiner and evaluating the section at the
+  base flag puts every such image in one finite-dimensional subspace
+  of the fibre, since multiplying a finite kernel by a character
+  preserves finiteness. Repeat on a basis of $S$. The resulting map
+  on intertwiners is injective by separation. In the induction model
+  the required intertwining follows from the left fixed-vector law.
+\end{proof}
+
+\begin{lemma}[Common metric from the fibre]
+  \label{lem:open_compact_metric}
+  \lean{BMSZ.Analysis.OpenCell.Compact.uniform_patch, BMSZ.Analysis.OpenCell.Compact.sections, BMSZ.Analysis.OpenCell.Compact.FlagSection.closure, BMSZ.Analysis.OpenCell.Compact.image_injective, BMSZ.Analysis.OpenCell.Compact.image_pair, BMSZ.Analysis.OpenCell.Compact.image_compact}
+  \lean{BMSZ.Analysis.OpenCell.Compact.common, BMSZ.Analysis.OpenCell.Compact.metric}
+  \leanok
+  \uses{lem:open_induction_pair, thm:open_geometry_quotient, lem:open_closure_match}
+  Suppose the two fibres embed densely in the same inner product
+  space, linearly and antilinearly, realizing the fibre pairing.
+  Assume dense evaluation images, smooth scalar flag multipliers,
+  and that the distance between values of opposite sections depends
+  only on the flag. Then the two compact models embed densely in a
+  common closed subspace of the vector-valued $L^2(K_2)$ space.
+  Their pairing is the inner product and right translation is unitary.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a fixed section approximate its value at each flag by an opposite
+  section. The approximation holds on an entire neighbourhood of that
+  flag by compactness and the distance hypothesis. Use smooth bumps
+  equal to one on a finite cover, replacing the current approximation
+  by its convex interpolation with the next local one. This proves
+  uniform approximation both ways. Pass to $L^2$ and take the common
+  closure. Full support of Haar measure gives injectivity and its right
+  invariance gives compact adjointness.
+\end{proof}
+
+\begin{lemma}[Sobolev bound on the compact group]
+  \label{lem:open_compact_box}
+  \lean{BMSZ.Analysis.OpenCell.Compact.endpoint, BMSZ.Analysis.OpenCell.Compact.endpoint_vector, BMSZ.Analysis.OpenCell.Compact.direction_derivative, BMSZ.Analysis.OpenCell.Compact.real_direction, BMSZ.Analysis.OpenCell.Compact.line, BMSZ.Analysis.OpenCell.Compact.iterate_box}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Chart, BMSZ.Analysis.OpenCell.Compact.Chart.sup_bound, BMSZ.Analysis.OpenCell.Compact.change_norm, BMSZ.Analysis.OpenCell.Compact.Chart.topology, BMSZ.Analysis.OpenCell.Compact.larger_group}
+  \leanok
+  \uses{lem:open_closure_differentiation, thm:open_closure_equiv, lem:open_compact_metric}
+  Let $p_1,\ldots,p_d$ be compact one-parameter subgroups such that the
+  product map on $[0,1]^d$ sends Lebesgue measure to a measure bounded
+  by $C$ times Haar measure. Suppose $j$ intertwines the action with
+  right translation of continuous inner-product-space-valued functions,
+  linearly or antilinearly. Assume weak $C^2$ regularity on these axes.
+  Then for a finite list of differential words $T$,
+  \[
+     \|j a\|_\infty^2 \le 3^d C\max_T\|j(Ta)\|_2^2.
+  \]
+  Consequently a topology controlled by sup norms of compact differential
+  words is controlled by the corresponding Hilbert seminorms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the derivative of $(t-1)f(t)^2$ for a real scalar function.
+  Taking the real component along the initial vector gives
+  $\|F(0)\|^2\le\int_0^1(2\|F\|^2+\|F'\|^2)$ using only weak derivatives.
+  Along a one-parameter subgroup the derivative translates the derivative
+  at zero. Iterate the positive interval averages and apply the given
+  measure bound after left translation. No commutativity of the axes is
+  needed.
+\end{proof}
+
+\begin{lemma}[Compact derivatives of induced sections]
+  \label{lem:open_compact_jets}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Transfer, BMSZ.Analysis.OpenCell.Compact.Transfer.comp, BMSZ.Analysis.OpenCell.Compact.transfer_words, BMSZ.Analysis.OpenCell.Compact.jets_of_generators, BMSZ.Analysis.OpenCell.Compact.Jets.uniform}
+  \lean{BMSZ.Analysis.OpenCell.Compact.jointly, BMSZ.Analysis.OpenCell.Compact.axis_chain, BMSZ.Analysis.OpenCell.Compact.Built.expansion, BMSZ.Analysis.OpenCell.Compact.Conjugation.transfer, BMSZ.Analysis.OpenCell.Compact.Levi.curve, BMSZ.Analysis.OpenCell.Compact.Levi.topology}
+  \leanok
+  \uses{lem:open_compact_box, lem:open_closure_differentiation}
+  Suppose the fibre topology is controlled by the Hilbert norms of
+  differential words for $K_1$. Give the induced sections the compact
+  smooth topology controlled by suprema of continuous fibre seminorms
+  of right derivatives. Assume continuous compact orbits and weak
+  $C^2$ regularity on the chosen $K_2$ axes. In addition to the volume
+  hypothesis above, assume each small axis $p$ admits local coordinates
+  \[
+     k^{-1}\iota(p(t))k=\prod_i p_i(a_i(k,t))
+  \]
+  near $t=0$, with each $p_i$ a chosen large axis, $a_i(k,0)=0$,
+  $a_i(k,\cdot)$ of class $C^2$ and $\partial_t a_i(k,0)$ continuous
+  in $k$. Then the compact Hilbert smooth topology controls the
+  induced section topology on both sides.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The quadratic character on a one-parameter subgroup is trivial by
+  halving the parameter. Thus the fixed-vector transformation law
+  identifies the fibre action on evaluation at $k$ with evaluation
+  at $k$ after the conjugate right translation. Scalar differentiation
+  and separation identify the strong derivative on each reparametrized
+  axis. Compactness and uniform boundedness on the Fréchet space give
+  joint continuity, so the product derivative is a sum of axis
+  derivatives with uniformly bounded coefficients. Composing these
+  identities at fixed $k$ controls every fibre differential word.
+  Apply the fibre topology estimate first and the compact Sobolev
+  bound last.
+\end{proof}
+
+\begin{theorem}[Comparison from the compact pictures]
+  \label{thm:open_compact_comparison}
+  \lean{BMSZ.Analysis.OpenCell.Compact.theorem_7_5}
+  \leanok
+  \uses{lem:open_compact_cut, lem:open_compact_finite, lem:open_compact_metric, lem:open_compact_jets, thm:open_closure_comparison}
+  In the setting of Theorem 7.5, assume the two open-cell averages
+  are open surjections and the coefficient and measure identities
+  of Lemma 7.6 hold. Impose the scalar bounds and cutoff tests above.
+  Assume the metric and compact derivative hypotheses on the fibres
+  and compact models, admissibility of the dual fibre, separation by
+  finite translation kernels on $K_2$, and the smooth action and
+  adjoint identities on the scalar section spaces. Then the induced
+  space is equivariantly and topologically isomorphic to the quotient
+  by the left radical of (7.14). On the open-cell average the
+  isomorphism is induced by extension of the scalar test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The scalar estimates construct (7.17). Surjectivity transfers weak
+  smoothness on the chosen curves from the two test representations
+  to the induced spaces. Apply the preceding results to obtain the
+  common Hilbert model, its topology estimates and finite compact
+  multiplicities. The two cutoff implications on the completed spaces
+  now give the comparison by Theorem~\ref{thm:open_closure_comparison}.
+\end{proof}
+
+\section{The normalized Levi factors in (7.11)--(7.17)}
+
+\begin{lemma}[Evaluation across the common kernel]
+  \label{lem:open_matrix_cover}
+  \lean{BMSZ.Analysis.OpenCell.Compact.integral_small, BMSZ.Analysis.OpenCell.Compact.peak_dense, BMSZ.Analysis.OpenCell.Compact.localProper, BMSZ.Analysis.OpenCell.Compact.LocalProper.bump, BMSZ.Analysis.OpenCell.Compact.localized, BMSZ.Analysis.OpenCell.Compact.Compatible, BMSZ.Analysis.OpenCell.Compact.covered_dense}
+  \leanok
+  \uses{lem:open_schwartz_contains, lem:open_gram_radius, thm:open_induction_map}
+  Write $G=G_{s^1}$, $H=G_{s^2}$, $S=R_{s^0}\ltimes N_{s^2,s^0}$
+  and let $\iota,\eta$ be the maps into $H$. Use $\theta$ for the
+  normalized scalar character on $S$. Assume the matrix and chart
+  hypotheses for averaging and the descent condition
+  \[
+    \iota(g)=\eta(s)\quad\Longrightarrow\quad
+    \chi_1(g)\pi(g)x=\theta(s)x .
+  \]
+  Then evaluation of the induced smooth vectors at the identity has
+  dense range. This includes the possible two-fold cover in (7.11).
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a compact portion of a chart of $S\backslash H$ the inverse
+  image under $g\mapsto S\iota(g^{-1})$ is compact. Indeed, compressing
+  the inverse of a lifted matrix to the middle block recovers $A(g)$,
+  and its fixed adjoint recovers $A(g^{-1})$. Apply properness of the
+  matrix graph. Normalize a compact scalar section to have value one
+  at the identity. Its twisted product with $\pi(g)x$ equals $x$
+  on the entire inverse image of the base point by the descent
+  condition. Compactness allows a smooth nonnegative bump on the
+  quotient chart to confine this product to a prescribed seminorm
+  neighbourhood of $x$. Divide by the positive integral of the pulled
+  back bump and apply the seminorm estimate for the average. This
+  procedure needs no choice of a single sheet.
+\end{proof}
+
+\begin{lemma}[The image consists of all smooth induced sections]
+  \label{lem:open_matrix_all}
+  \lean{BMSZ.Analysis.OpenCell.Compact.prescribed, BMSZ.Analysis.OpenCell.Compact.prescribe, BMSZ.Analysis.OpenCell.Compact.InducedSection, BMSZ.Analysis.OpenCell.Compact.Saturated, BMSZ.Analysis.OpenCell.Compact.Saturated.open_surjective, BMSZ.Analysis.OpenCell.Compact.Saturated.flag}
+  \lean{BMSZ.Analysis.OpenCell.Compact.saturated_of_extension, BMSZ.Analysis.OpenCell.Compact.MatrixData, BMSZ.Analysis.OpenCell.Compact.MatrixData.produce}
+  \leanok
+  \uses{thm:open_gram_model, lem:open_kernel_bundle, lem:open_matrix_cover}
+  For a matrix presentation of Lemma 7.6, the image of $\xi$ consists
+  exactly of functions $u:H\to E$ weakly smooth on the quotient charts
+  satisfying
+  \[
+    \theta(s)u(\eta(s^{-1})h)=u(h),\qquad
+    \chi_1(g)\pi(g)u(\iota(g^{-1})h)=u(h).
+  \]
+  In particular smooth scalar multipliers from the flag space preserve
+  the image. The same conclusion holds for the opposite character and
+  contragredient fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  One inclusion is the transformation and smoothness of the model
+  evaluations, with the second identity supplied by fixedness. In the
+  other direction start with the specified function $u$ and multiply
+  by a compactly supported profile of the quotient radius whose
+  integral along each orbit is one. The chart tensor construction
+  applies by weak smoothness and the first identity. Averaging the
+  tensor recovers $u$ pointwise by the second identity. This argument
+  does not require prior membership of $u$ in the vector-valued
+  ambient space. The multiplier assertion follows directly from the
+  two identities and the product rule.
+\end{proof}
+
+\begin{lemma}[The compact flag distance]
+  \label{lem:open_matrix_flag}
+  \lean{BMSZ.Analysis.OpenCell.Compact.determinant, BMSZ.Analysis.OpenCell.Compact.opposite, BMSZ.Analysis.OpenCell.Compact.normal_eq, BMSZ.Analysis.OpenCell.Compact.flag, BMSZ.Analysis.OpenCell.Compact.flag_smooth, BMSZ.Analysis.OpenCell.Compact.flag_stable}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Stabilizers, BMSZ.Analysis.OpenCell.Compact.flags, BMSZ.Analysis.OpenCell.Compact.fibre_distance, BMSZ.Analysis.OpenCell.Compact.representative_distance, BMSZ.Analysis.OpenCell.Compact.MatrixData.flagSection}
+  \leanok
+  \uses{lem:open_gram_radius, lem:open_matrix_all, lem:open_compact_metric}
+  Use the matrix of the orthogonal projection off $B(h^{-1})X_{s^0}$
+  in the auxiliary positive metric as the flag coordinate. Suppose
+  the parabolic contains the stabilizer of $X_{s^0}$, the compact
+  subgroup of $G$ contains the isometries of the middle block and
+  embeds compatibly in the larger compact subgroup. Assume the two
+  scalar characters have determinant-power moduli and their product
+  is a real absolute determinant power. If both fibre norms are
+  compact invariant and the pairing is realized in the common metric,
+  then the distance of two opposite section values depends only on
+  the flag.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Gram inverse gives smooth projection coordinates. Equality of
+  projections gives equality of kernels. Decompose the resulting
+  stabilizer element by (7.10)--(7.11). Compression and the contraction
+  of the compact action in both directions show that the middle factor
+  is compact. The residual factor is also compact. All positive and
+  negative powers of its determinant stay bounded, so its absolute
+  determinant is one. The two character values are therefore conjugate
+  and unitary. Use the conjugate-linear embedding on the second side
+  and expand the squared distance using the invariant pairing.
+\end{proof}
+
+\begin{theorem}[The two open-cell averages in Theorem 7.5]
+  \label{thm:open_matrix_comparison}
+  \lean{BMSZ.Analysis.OpenCell.Compact.matrix_7_5}
+  \leanok
+  \uses{thm:open_compact_comparison, lem:open_matrix_cover, lem:open_matrix_all, lem:open_matrix_flag}
+  Under the preceding matrix, chart, character and stabilizer
+  hypotheses, the two open-cell averages and the isomorphism of
+  Theorem 7.5 follow from the compact comparison inputs on the
+  fibres and the scalar representations. The remaining topology
+  assumptions include smooth compact jet control of the fixed
+  sections, compact coordinate hypotheses, fibre smooth topology
+  and dual admissibility. The coefficient and measure identity,
+  coefficient bounds, scalar regularity and the two cutoff tests
+  are still inputs at this stage.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the two averages using the same middle and outer
+  matrices. Apply the three lemmas to supply dense evaluation,
+  smooth flag multiplication, the common distance condition and
+  open surjectivity. Base point identities follow from the commuting
+  translations and compatibility of the compact inclusions.
+  Apply Theorem~\ref{thm:open_compact_comparison}.
+\end{proof}
+
+\section{The comparison from scalar principal series}
+
+\begin{lemma}[Scalar approximation in Lemma 7.7]
+  \label{lem:open_principal_test}
+  \lean{BMSZ.Analysis.OpenCell.Compact.profile_cover, BMSZ.Analysis.OpenCell.Compact.Restriction.product, BMSZ.Analysis.OpenCell.Compact.Restriction.tests, BMSZ.Analysis.OpenCell.Compact.MatrixData.testsOn}
+  \leanok
+  \uses{lem:open_schwartz_contains, lem:open_compact_cut}
+  Suppose the values of the large principal series along $H$ are smooth
+  sections for the normalized bundle on $S\backslash H$, and the
+  included scalar sections agree with their given values there. If
+  almost every compact representative is a scalar multiple of an
+  evaluation on $H$, then both scalar cutoff tests hold. In particular
+  no regular choice of representatives is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Properness of the matrix graph gives a countable compact exhaustion
+  of $H$ and hence of its quotient. Cover each compact by interiors
+  of the sets on which a chart bump equals one. For a finite subcover
+  use $1-\prod_i(1-b_i)$, with $0\le b_i\le 1$. The resulting
+  compactly supported smooth multipliers eventually equal one at each
+  point. After multiplication, the section belongs to the image of
+  Schwartz induction by the compact section theorem. On the large
+  compact group the absolute value inequality holds almost everywhere,
+  hence everywhere by continuity and full support. The eventual local
+  equality gives the required almost-everywhere convergence.
+\end{proof}
+
+\begin{lemma}[The scalar change of variables]
+  \label{lem:open_principal_orbit}
+  \lean{BMSZ.Analysis.OpenCell.Compact.DensityChart.integral, BMSZ.Analysis.OpenCell.Compact.OpenOrbit, BMSZ.Analysis.OpenCell.Compact.OpenOrbit.chart, BMSZ.Analysis.OpenCell.Compact.OpenOrbit.representatives, BMSZ.Analysis.OpenCell.Compact.scalar_cell}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Principal.equivariant, BMSZ.Analysis.OpenCell.Compact.Principal.commute, BMSZ.Analysis.OpenCell.Compact.adjoint_full}
+  \leanok
+  \uses{lem:open_measure, lem:open_induction_pair}
+  Let $q:\dot K\to\Omega$ be the compact quotient onto the large flag
+  manifold and $p:K_2\times G\to\Omega$ the open orbit parametrization,
+  with point in $H$ given by $\iota(g)k$. Assume
+  \[
+      q_*d\dot k=p_*\bigl(w(k,g)\,dk\,dg\bigr),\qquad w>0 .
+  \]
+  Assume the product of compact section values is constant on
+  $q$-fibres. For $q(\dot k)=p(k,g)$ assume the two transition factors
+  taking compact values to values at $\iota(g)k$ multiply to $w(k,g)$.
+  Then almost every compact point admits an open representative, and
+  the compact pairing equals the iterated integral on $K_2\times G$.
+  The translated pairing has exactly the arguments of Lemma 7.6.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $p$ is open, and its complement has zero measure by the
+  push-forward formula. The product descends continuously along $q$.
+  Transfer its integral and integrability by the measure equality,
+  cancel the density by the transition identity and apply Fubini.
+  The smaller action on full sections evaluates at $y$ as
+  $\chi_1(g)f(\iota(g^{-1})y)$. Thus the first open argument becomes
+  $g^{-1}h$ in the inner $G$ integral. Equality on $H$ detects a full
+  section by continuity on the compact model. This proves that inclusion
+  commutes with the larger right translations and that they commute with
+  the smaller action. The ordinary compact adjoint identity gives the
+  translated adjoint identity.
+\end{proof}
+
+\begin{theorem}[Theorem 7.5 with Definition 6.5]
+  \label{thm:open_principal_actual}
+  \lean{BMSZ.Analysis.OpenCell.Compact.full_7_5, BMSZ.Analysis.OpenCell.Compact.GrowthInput, BMSZ.Analysis.OpenCell.Compact.GrowthInput.data, BMSZ.Analysis.OpenCell.Compact.actual_7_5}
+  \leanok
+  \uses{thm:open_matrix_comparison, lem:open_principal_test, lem:open_principal_orbit, lem:actual_cutoff, lem:actual_regularize, thm:quotient_dual_bound}
+  In the preceding setting write $|s^2|=|s^1|+2\kappa$ and assume
+  $\pi^1$ is $\beta$-bounded in the sense of Definition 6.5, with
+  \[
+          2|\nu_{\dot\chi}|-\kappa-c<\beta,
+  \]
+  where $c=1$ in the real orthogonal and symplectic cases and $c=2$
+  in the quaternionic cases. Under the radial Cartan, Harish-Chandra
+  and spherical estimates, the completed integral (7.14) exists
+  and the induced representation is equivariantly and topologically
+  isomorphic to its quotient by the left radical.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Replace the group majorant by a radial majorant and regularize it
+  upwards. Use the actual rank embedding, including absolute values
+  in split type D, in the restricted spherical estimate. The strict
+  margin yields integrability of the product of majorants. Apply
+  the two lemmas and Theorem~\ref{thm:open_matrix_comparison}.
+  The remaining geometric input includes the group presentations
+  and charts, the push-forward equality with its normalization and
+  transition laws, and the continuous scalar inclusion maps. The
+  representation input includes the dual fibre and compact smooth
+  topologies, compact multiplicities for the fibre, scalar action
+  regularity, and the specified Cartan and spherical bounds.
+\end{proof}
+
+\begin{lemma}[Compact derivatives of all orders]
+  \label{lem:open_compact_orders}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Frame, BMSZ.Analysis.OpenCell.Compact.Derivative.Coordinates.change, BMSZ.Analysis.OpenCell.Compact.Derivative.Change.commute, BMSZ.Analysis.OpenCell.Compact.Derivative.Change.first, BMSZ.Analysis.OpenCell.Compact.Derivative.Order.commutator, BMSZ.Analysis.OpenCell.Compact.Derivative.First.all, BMSZ.Analysis.OpenCell.Compact.MatrixData.vertical}
+  \leanok
+  \uses{lem:open_compact_jets, lem:open_closure_differentiation}
+  Take compact, middle and stabilizer axes for the larger group.
+  Suppose each conjugate by $k\in K_2$ factors near parameter zero
+  into a fixed product of axes with $C^2$ parameters vanishing at zero.
+  Their first Taylor coefficients are continuous in $k$ and
+  differentiable along the compact axes at the identity. Assume the
+  analogous statement within $K_2$. With weak $C^2$ actions on the
+  selected axes, every ambient differential operator on induced
+  sections is controlled on $K_2$ by finitely many compact derivatives
+  in a continuous fibre seminorm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Banach--Steinhaus gives strong differentiation of products on the
+  Fréchet space. Differentiating the factorizations yields
+  $\sigma(k)A=\sum_i c_i(k)A_i\sigma(k)$ for every generator $A$.
+  Differentiating again in a compact direction $T$ gives
+  $[T,A]=\sum_i (Tc_i)(1)A_i$. At the identity a middle derivative
+  acts on the fibre by the differentiated inducing action, since
+  the quadratic character is trivial on one-parameter groups.
+  A stabilizer derivative acts by a scalar. To see this, apply one
+  functional nonzero on some fibre value to the convergent
+  difference quotients. If all values vanish there is nothing to
+  prove. For compact derivatives use the compact change of axes at
+  $k^{-1}$. Boundedness of the coefficient sums on $K_2$ proves
+  first-order control. For an operator $D$ of order at most $n$,
+  $[T,D]$ has order at most $n$ by the product rule. In estimating
+  $AD$, replace $TD$ by $DT+[T,D]$ and induct on the order.
+\end{proof}
+
+\begin{theorem}[Theorem 7.5 from scalar differential tests]
+  \label{thm:open_compact_differential}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Derivative.matched_operator, BMSZ.Analysis.OpenCell.Compact.uniform_multiplier, BMSZ.Analysis.OpenCell.Compact.MatrixData.compact_bound, BMSZ.Analysis.OpenCell.Compact.MatrixData.Differential, BMSZ.Analysis.OpenCell.Compact.MatrixData.jets, BMSZ.Analysis.OpenCell.Compact.MatrixData.compact_jets, BMSZ.Analysis.OpenCell.Compact.differential_7_5}
+  \leanok
+  \uses{lem:open_compact_orders, lem:open_matrix_all, thm:open_principal_actual}
+  In Theorem~\ref{thm:open_principal_actual} the two compact derivative
+  estimates for induced sections follow from the preceding group
+  coordinates, weak $C^2$ regularity of the two inducing actions on
+  the middle axes, and scalar right differential tests in the
+  ambient section topology. The ambient axes must be among the
+  curves of scalar action regularity. Fibre smooth topology and
+  the compact Haar chart hypotheses remain in force.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For fixed $x$, the map $f\mapsto \xi(x\otimes f)$ intertwines
+  right translations. Differentiate and compose to transfer each
+  scalar differential operator, with the same order, to the induced
+  space. The matching identities commute its vector counterpart
+  through the average on pure tensors. Continuity, density and
+  surjectivity of $\xi$ identify the two operators on all sections.
+  For $h=\eta(s)m(g^{-1})i(k)$ in a compact set, compress
+  $i(k)h^{-1}$ to recover the middle matrix and its adjoint.
+  Properness bounds $g$ in a compact set, then
+  $\eta(s)=hi(k)^{-1}m(g)$ bounds $s$ by properness of $\eta$.
+  Moderate growth and continuity of the stabilizer character thus
+  reduce every ambient seminorm test to a fibre test on $K_2$.
+  Apply Lemma~\ref{lem:open_compact_orders} and combine the finitely
+  many tests controlling a given continuous seminorm. Apply this
+  argument to both averages and use Theorem~\ref{thm:open_principal_actual}.
+\end{proof}
+
+\begin{lemma}[The two compact sources]
+  \label{lem:open_compact_sources}
+  \lean{BMSZ.Analysis.OpenCell.Compact.admissible_opposite, BMSZ.Analysis.OpenCell.Compact.dual_source, BMSZ.Analysis.OpenCell.Compact.target_source, BMSZ.Analysis.OpenCell.Compact.FullScalar.opposite, BMSZ.Analysis.OpenCell.Compact.scalar_paired, BMSZ.Analysis.OpenCell.Compact.scalar_finite, BMSZ.Analysis.OpenCell.Compact.scalar_source, BMSZ.Analysis.OpenCell.Compact.AmbientAction.adjoint}
+  \leanok
+  \uses{lem:compact_pairing, lem:open_compact_finite, lem:open_compact_metric, thm:open_compact_differential}
+  In the compact models of Theorem~\ref{thm:open_compact_differential}
+  the pairing of the two induced targets gives a compact source for
+  $G_{s^2}$. Take also the two scalar principal series of the full
+  ambient group with strongly continuous compact actions. Assume
+  compact right translation, uniform approximation of conjugates
+  by the opposite model in both directions, and the compact changes
+  of variable whose Jacobians are the products of the two multipliers.
+  Their compact integral pairing gives a compact source for that group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the induced pair, invariance follows on the two open surjections
+  by the completed integral identity. Nondegeneracy follows from the
+  common Hilbert model. The dual is admissible by compact induction.
+  Inversion of a compact kernel transposes its convolution under the
+  pairing. If the dual image is contained in a finite-dimensional
+  space $S$, the primal image injects into the image of $S^*$ in
+  functions on the dual via this transposed convolution.
+  For scalar sections, the common compact smoothness class and
+  conjugate stabilizer characters suffice for conjugate approximation.
+  Test against these conjugates to obtain nondegeneracy by integrating
+  the norm square. The multiplier identity gives invariance.
+  Evaluation at the identity injects intertwiners from a finite compact
+  type into its dual, proving finite multiplicity. Compact integration
+  on the Fréchet spaces supplies the averages in both cases.
+\end{proof}
+
+\begin{corollary}[The presentation used in Theorem 7.12]
+  \label{cor:open_compact_presents}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Principal.action, BMSZ.Analysis.OpenCell.Compact.presents_7_5, BMSZ.Analysis.OpenCell.Compact.presents_of_action, BMSZ.Analysis.OpenCell.Compact.present_target_7_5, BMSZ.Analysis.OpenCell.Compact.ambient_7_5}
+  \leanok
+  \uses{lem:open_compact_sources, thm:open_compact_differential, thm:star_open}
+  Let $\Pi$ be the full ambient action, $m_1$ the embedding of
+  the integrating group and $m_2$ that of $G_{s^2}$. Under the preceding
+  hypotheses, the two compact sources are connected by the integral
+  presentation with pairing $S'(1)$, integrating action $\Pi\circ m_1$,
+  surviving action $\Pi\circ m_2$, and output the induced right action.
+  Here $S'(g)$ is the compact pairing after translation by $m_1(g)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Compact point values give linearity and a closed graph for each
+  smaller-group operator. The open mapping theorem gives continuity.
+  The open-orbit point values detect sections, hence prove the group
+  law. In particular $S'(1)$ is the unshifted compact pairing.
+  Transport the integral quotient along the isomorphism of
+  Theorem~\ref{thm:open_compact_differential} and use its equivariance
+  on representatives. The full ambient compact source uses the
+  ambient action before either restriction.
+\end{proof}
+
+\begin{lemma}[The stabilizer and its multipliers in (7.15)]
+  \label{lem:open_orbit_stabilizer}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.diagonal, BMSZ.Analysis.OpenCell.Compact.Diagonal.stabilizer, BMSZ.Analysis.OpenCell.Compact.Diagonal.compact, BMSZ.Analysis.OpenCell.Compact.middle_det, BMSZ.Analysis.OpenCell.Compact.double_of_modulus, BMSZ.Analysis.OpenCell.Compact.Diagonal.small_det, BMSZ.Analysis.OpenCell.Compact.Diagonal.small_product}
+  \leanok
+  \uses{lem:open_matrix_flag, lem:open_gram_radius}
+  Write $G=G_{s^1}$, $H=G_{s^2}$ and $J=G_{\dot s}$, with commuting
+  lifts $a:G\to J$, $b:H\to J$, middle map $m:G\to H$, and
+  $\eta:S\to H$ for the smaller factor times the unipotent radical.
+  Work on realifications with the given parabolic and Levi decompositions.
+  Let $P$ stabilize the plane
+  $\{(u,ju+\ell z)\}$ of (7.9).
+  Then $a(g)b(m(g))\in P$, and $b^{-1}(P)=\eta(S)$ provided
+  $m(\ker A)\subseteq\eta(S)$ for the defining action $A$.
+  For $i_2:K_2\to H$ the stabilizer at $P$ under
+  $d(k,g)=a(g^{-1})b(i_2(k))$ is contained in a compact set.
+  On the plane the diagonal element has absolute determinant one.
+  The absolute determinant of $b(\eta(s))$ is the one on $\ell Z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the diagonal the two blocks act by the same middle matrix.
+  An element of $H$ preserving the plane preserves $\ell Z$.
+  In its Levi decomposition projection back along $j$ gives the
+  identity on the middle block. The kernel hypothesis handles lifts
+  acting trivially in this block. For $d(k,g)\in P$, the middle block
+  is a compression of a compact isometry, and the same argument applies
+  to its inverse. Thus $g$ belongs to the compact subgroup.
+  The adjoint formula for $A(g)^{-1}$ gives $|\det A(g)|=1$.
+  The action of $b(\eta(s))$ on the plane is block triangular with
+  identity and the smaller restriction on the diagonal. This computes
+  the restriction of the determinant power in (7.16), with the ambient
+  modulus formula as input.
+\end{proof}
+
+\begin{lemma}[A conull criterion for compact matrix coefficients]
+  \label{lem:open_orbit_zeros}
+  \lean{BMSZ.Analysis.OpenCell.Compact.ZeroSet.maximal, BMSZ.Analysis.OpenCell.Compact.ZeroSet.eventually_translated, BMSZ.Analysis.OpenCell.Compact.ZeroSet.component, BMSZ.Analysis.OpenCell.Compact.ZeroSet.conull}
+  \leanok
+  \uses{lem:open_compact_finite}
+  Let $f$ be continuous on a compact second countable Hausdorff group
+  $K$, with finite-dimensional span of right translates. If $f$ has
+  a nonzero value on each component, then $f(k^{-1})\ne0$ almost
+  everywhere for Haar measure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose the zero set at inverse arguments has positive measure.
+  Choose a maximal-dimensional subspace $V$ of the translate span
+  containing $f$ with common inverse zero set $Z$ of positive measure.
+  Compactness of $Z$ and continuity of translation in measure give
+  positive measure to $Z\cap tZ$ for all $t$ near $1$. Thus each
+  translate $x\mapsto v(xt)$, $v\in V$, can be adjoined to $V$ without
+  losing the positive-measure property. Maximality and inversion give
+  an open stabilizer of $V$, containing the identity component.
+  For $k\in Z$ this forces $f$ to vanish on $k^{-1}K^\circ$.
+\end{proof}
+
+\begin{lemma}[The open orbit in the compact flag]
+  \label{lem:open_orbit_minor}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.normalize, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.align, BMSZ.Analysis.OpenCell.Compact.Diagonal.transverse, BMSZ.Analysis.OpenCell.Compact.Diagonal.open_cell, BMSZ.Analysis.OpenCell.Compact.Diagonal.finite_minor, BMSZ.Analysis.OpenCell.Compact.Diagonal.Components.connected, BMSZ.Analysis.OpenCell.Compact.Diagonal.conull}
+  \leanok
+  \uses{lem:open_orbit_stabilizer, lem:open_orbit_zeros}
+  Take the compact flag projection $p:J\to P\backslash J$ with
+  compact representatives $i:K\to J$. Assume Witt extension in the
+  second space for the plane $U\oplus Z$ with the form pulled
+  back from $U$, respecting the extra real operators.
+  Assume each component
+  of $K$ has a representative preserving the second summand. For
+  connected $K$ the identity suffices.
+  Then $p(b(H))=p(d(K_2\times G))$ is open and its preimage in $K$
+  has full measure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $(e(x),f(x))=T(t)(u,ju+\ell z)$ for $x=(u,z)$.
+  If $u\mapsto e(u,0)$ is invertible, the embeddings
+  $x\mapsto je(x)+\ell z$ and $x\mapsto f(x)$ have equal Gram forms
+  by isotropy. The first is injective by orthogonal projection. If
+  $f(x)=0$, nondegeneracy on the first space and surjectivity of
+  $e$ give $e(x)=0$ and then $x=0$. Precompose both embeddings
+  by the inverse of $(u,z)\mapsto(e(u,z),z)$, an equivariant
+  isomorphism by the minor condition. The common form is now
+  the pullback of the form on $U$. Witt extension gives
+  $b(h)^{-1}t\in P$ and hence $p(t^{-1})\in p(b(H))$.
+  The determinant is one at the identity. Translate the resulting
+  open neighborhood and use the quotient map from $K$.
+  Parabolic factorization gives the asserted equality of images.
+  The determinant is a finite sum of products of matrix coefficients
+  and is nonzero on any representative preserving the second summand,
+  by projecting its inverse. Apply Lemma~\ref{lem:open_orbit_zeros}.
+\end{proof}
+
+\begin{lemma}[Determining the open-cell measure]
+  \label{lem:open_orbit_mass}
+  \lean{BMSZ.Analysis.OpenCell.Compact.cell_constant, BMSZ.Analysis.OpenCell.Compact.transported, BMSZ.Analysis.OpenCell.Compact.OrbitTransport.tonelli, BMSZ.Analysis.OpenCell.Compact.OrbitTransport.finite, BMSZ.Analysis.OpenCell.Compact.orbit_normalization, BMSZ.Analysis.OpenCell.Compact.Values.normalized, BMSZ.Analysis.OpenCell.Compact.Diagonal.open_orbit}
+  \leanok
+  \uses{lem:open_orbit_minor, lem:open_orbit_stabilizer, lem:open_principal_orbit}
+  Given the ordinary compact flag Jacobian $\delta(i(k)t)$ under
+  right translation by $t$, write $dk$ for compact Haar measure,
+  $dz=d\nu\,d\mu$ for product Haar measure on $K_2\times G$, and
+  $w(p(d(z)))=\delta(d(z))$. For some $c>0$ one has
+  $(p i)_*dk=(p d)_*(c(w\circ p d)\,dz)$. One can use $c=1$ if
+  the two total masses already agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The multiplier is trivial on the stabilizer by compact containment
+  of positive and negative powers. Hence $w$ is well defined.
+  Extend it by zero. Its positive closed superlevel sets are countable
+  unions of compact images, proving measurability. For nonnegative
+  measurable $F$, put $x=p(i(k))$. Integrate $w(xd(z))F(x)$ over both
+  variables. Translation of $z$ preserves Haar measure, using the
+  opposite law on $G$. The flag Jacobian is $w(xd(z))/w(x)$ on
+  the conull orbit. Changing $k$, inverting $z$ and applying Tonelli
+  gives
+  \[
+    \int F(x)\,dk\ \int w(p(d(z)))\,dz
+      = dk(K)\int (wF)(p(d(z)))\,dz .
+  \]
+  Take $F$ equal to $1/w$ on the image of a compact neighborhood
+  of the identity and zero outside it. The preimage has positive
+  finite measure by compact containment of the stabilizer.
+  Thus the mass in the second factor on the left is positive and
+  finite, giving the claimed normalization. Scalar covariance gives
+  the individual transition factors and their product $w$.
+\end{proof}
+
+\begin{corollary}[Block criterion for the presentation in Theorem 7.5]
+  \label{cor:open_orbit_actual}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Values.ambient, BMSZ.Analysis.OpenCell.Compact.Values.middle, BMSZ.Analysis.OpenCell.Compact.Values.principal, BMSZ.Analysis.OpenCell.Compact.Chart.smul, BMSZ.Analysis.OpenCell.Compact.orbit_7_5}
+  \leanok
+  \uses{lem:open_orbit_mass, cor:open_compact_presents}
+  In Corollary~\ref{cor:open_compact_presents} one may construct
+  the open-orbit comparison and the full ambient adjoint relation
+  from the preceding inputs and the two normalized scalar models on
+  $J$. The target compact measure is $c\nu$. Assume the two scalar
+  multipliers have product $\delta$, restrict on the smaller factor
+  to the given normalized characters, and have the same restriction
+  $\chi_1$ on the diagonal. Retain the scalar extensions, chart
+  smoothness, compact topology and representation hypotheses of the
+  compact comparison.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Parabolic covariance identifies each scalar translate in compact
+  coordinates. The product identity gives the ambient adjoint formula.
+  On the diagonal it gives $\chi_1^2=1$, and on the smaller factor
+  the block determinant gives the required product. The coordinate
+  integral estimate persists on replacing $\nu$ by $c\nu$, after
+  dividing its constant by $c$. Apply the compact presentation.
+\end{proof}
+
+\begin{lemma}[Haar comparison in the compact flag]
+  \label{lem:open_iwasawa_quotient}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Iwasawa.Modulus, BMSZ.Analysis.OpenCell.Compact.Iwasawa.comparison, BMSZ.Analysis.OpenCell.Compact.Iwasawa.right, BMSZ.Analysis.OpenCell.Compact.Iwasawa.quotient}
+  \leanok
+  \uses{lem:open_orbit_stabilizer}
+  Suppose $J=Pi(K)$ is unimodular and second countable locally
+  compact Hausdorff. Let $dp$ be left Haar measure on $P$, with
+  $\int f(ut)\,dp(u)=\delta(t)\int f\,dp$.
+  Take a continuous positive extension $\delta$ to $J$ satisfying
+  $\delta(ui(k))=\delta(u)$. For the compact flag projection $p$
+  and any nonnegative Borel function $F$ on its target,
+  \[
+    \int_K \delta(i(k)g)F(p(i(k)g))\,dk
+      =\int_K F(p(i(k)))\,dk .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $A_z x=u x i(k)$ for $z=(u,k)$ and $dz=dp\,dk$.
+  Parabolic factorization and the modulus formula give
+  $\int f(A_z x)\,dz=\delta(x)\int f(A_z1)\,dz$.
+  The integral of $C(A_z^{-1}x)$ over $z$ is independent of $x$,
+  by left translation of $u$ and right translation of $k$.
+  Apply Tonelli to $C(x)f(A_zx)$ with Haar measure on $J$.
+  Changing $x$ by $A_z$ gives
+  \[
+    \int_J C\delta\,dx\ \int f(A_z1)\,dz
+       =\int_J f\,dx\ \int C(A_z^{-1}1)\,dz .
+  \]
+  Taking $C$ to be the indicator of a compact neighborhood divided
+  by $\delta$ proves right invariance of the product integral.
+  Apply it to $f=1_D(F\circ p)$, where $D$ is a compact neighborhood
+  multiplied on the right by $i(K)$. Integration over $P$ at $x$
+  gives $dp(P\cap D)\delta(x)F(p(x))$. The first factor is positive
+  and finite.
+\end{proof}
+
+\begin{lemma}[Lifting to the entire compact group]
+  \label{lem:open_iwasawa_change}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Iwasawa.section_exists, BMSZ.Analysis.OpenCell.Compact.Iwasawa.move_comp, BMSZ.Analysis.OpenCell.Compact.Iwasawa.lifted, BMSZ.Analysis.OpenCell.Compact.Iwasawa.change, BMSZ.Analysis.OpenCell.Compact.Iwasawa.Flag.model}
+  \leanok
+  \uses{lem:open_iwasawa_quotient, lem:open_orbit_mass}
+  The preceding assumptions give the compact changes of variables
+  used in Corollary~\ref{cor:open_orbit_actual}, for a second countable
+  compact Hausdorff group $K$ and Hausdorff flag space with their
+  Borel structures.
+\end{lemma}
+\begin{proof}
+  \leanok
+  To construct a Borel section $s$ of $pi$, start with a compact
+  fibre, and remove each successive member of a countable open basis
+  whenever the remainder is nonempty. The nested compact sets have
+  singleton intersection. Meeting a given closed set is a Borel
+  condition at every stage, hence also at the limit.
+  Put $r(k)=k s(p(i(k)))^{-1}$. Then $i(r(k))\in P$ and the lift
+  $b_g(k)=r(k)s(p(i(k)g))$ commutes with left multiplication by
+  $i^{-1}(P)$. Apply the preceding lemma to
+  $F(x)=\int_K f(r(l)^{-1}s(x))\,dl$. Left translation of $l$
+  replaces $s(p(i(k)g))$ by $b_g(k)$ inside this average.
+  A further left translation in $k$ removes $r(l)^{-1}$, preserving
+  the multiplier. Cancel the positive finite mass of $K$. This gives
+  $(b_g)_*(\delta(i(k)g)\,dk)=dk$ for all $g\in J$.
+\end{proof}
+
+\begin{lemma}[Restriction of the actual modulus in (7.16)]
+  \label{lem:open_modulus_restriction}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Modulus.choose, BMSZ.Analysis.OpenCell.Compact.Modulus.right, BMSZ.Analysis.OpenCell.Compact.Modulus.test, BMSZ.Analysis.OpenCell.Compact.Modulus.weighted_left, BMSZ.Analysis.OpenCell.Compact.Modulus.Chart.modulus, BMSZ.Analysis.OpenCell.Compact.OrbitModel.modulus, BMSZ.Analysis.OpenCell.Compact.Diagonal.restriction_7_16}
+  \leanok
+  \uses{lem:open_orbit_stabilizer, lem:open_orbit_minor, lem:open_iwasawa_change}
+  Keep the stabilizer hypothesis for the covering kernel. Let
+  $S$ and $H$ be second countable locally compact groups, with
+  $H$ unimodular Hausdorff and $\eta:S\to H$ continuous with compact
+  kernel. For left Haar measure $ds$, every $a\in S$ and nonnegative
+  Borel $F$ on $S$,
+  \[
+    \int_S F(ta)\,ds(t)=\delta(b(\eta(a)))\int_S F(t)\,ds(t).
+  \]
+  Thus the smaller modulus itself is the restriction of the ambient
+  modulus. The preceding determinant computation identifies its power
+  on the smaller block.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $q(h)=p(b(h))$ and $D(h)=\delta(b(h))$. The compact section
+  construction on a countable compact cover, using the first applicable
+  set, gives a measurable representative $r(x)$ with $q(r(x))=x$
+  on the conull orbit. Define
+  \[
+    I(f)=\int_K\!\int_S
+      \frac{f(\eta(t^{-1})r(x))}{D(\eta(t^{-1})r(x))}\,ds(t)\,dk,
+      \qquad x=p(i(k)).
+  \]
+  The inner integral is independent of the representative by left
+  translation of $t$. Under $h\mapsto hg$ the flag Jacobian is
+  $D(hg)/D(h)$. Parabolic covariance cancels this ratio against the
+  denominator, proving right invariance of $I$.
+  For Haar measure $dh$ on $H$, apply Tonelli to $f(h)C(hy)$ with
+  $I$ in $h$ and $dh$ in $y$. Right translation in $I$ gives
+  $I(f)\int C\,dh=I(C)\int f(y^{-1})\,dh(y)$.
+  A positive finite Haar patch for $C$ gives left invariance of $I$.
+  There is a test $f=D1_E$ with $0<I(f)<\infty$. Some compact $E$
+  gives positivity by countable exhaustion. Finiteness follows because
+  each nonempty fibre in the $t$ integral lies in a left translate of
+  $\eta^{-1}(EE^{-1})$, compact by properness of $\eta$.
+  Here its image is closed by the stabilizer equation.
+  Finally Haar uniqueness on $S$ gives a scalar for translation by
+  $a$ on the right. Apply left invariance of $I$ with $\eta(a^{-1})$
+  to the test above. The scalar times $D(\eta(a^{-1}))$ is one,
+  proving the formula.
+\end{proof}
+
+\begin{lemma}[Continuity of scalar extension by zero]
+  \label{lem:open_extension_continuous}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Extension.inside, BMSZ.Analysis.OpenCell.Compact.Extension.section_of_compatible, BMSZ.Analysis.OpenCell.Compact.Extension.Atlas.tail, BMSZ.Analysis.OpenCell.Compact.Extension.Atlas.continuous, BMSZ.Analysis.OpenCell.Compact.Extension.scalar_polynomial, BMSZ.Analysis.OpenCell.Compact.Extension.atlas, BMSZ.Analysis.OpenCell.Compact.Extension.covariance, BMSZ.Analysis.OpenCell.Compact.Extension.average_fast, BMSZ.Analysis.OpenCell.Compact.Extension.average_continuous}
+  \leanok
+  \uses{lem:open_orbit_minor, lem:open_orbit_stabilizer, lem:open_modulus_restriction, lem:open_gram_radius}
+  Suppose $c$ is a continuous character on $P$, its absolute value
+  a real power of the absolute determinant on the isotropic plane.
+  Let $f$ on $H$ be the Schwartz average for the restriction of $c$.
+  The function $u(tb(h))=c(t)f(h)$ on $Pb(H)$, extended by zero, is
+  well defined. Its restriction to the compact group is continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left invariance of the averaging measure gives covariance, and the
+  stabilizer formula gives independence of the factorization.
+  On the open orbit the orbit map from $P\times H$, acting by left
+  and inverse right multiplication, is open by the Baire open mapping
+  theorem. The average is continuous by local dominated convergence.
+  Use representatives $h=m(g^{-1})i_2(k)$ and weight
+  $w=1+\max(\|B(m(g))\|,\|B(m(g)^{-1})\|)$.
+  Its sublevel sets in $K_2\times G$ are compact by properness.
+  The earlier averaging estimates bound $w^n|f(h)|$ for all $n$.
+  The plane action is obtained by applying a fixed linear projection
+  to the ambient matrix. Estimating its determinant and that of the
+  inverse bounds $|c(t)|$ by a fixed power of $w$ times a constant
+  when $tb(h)$ is compact. Consequently $\{|u|\ge\epsilon\}$ on
+  the compact group lies in the image of representatives with bounded
+  weight. This image is compact by the closed parabolic condition and
+  avoids the boundary, proving continuity there.
+\end{proof}
+
+\begin{lemma}[All derivatives at the boundary]
+  \label{lem:open_extension_derivatives}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Extension.across, BMSZ.Analysis.OpenCell.Compact.Extension.Jet.fast, BMSZ.Analysis.OpenCell.Compact.Extension.Jet.derive, BMSZ.Analysis.OpenCell.Compact.Extension.Splitting.toFirst, BMSZ.Analysis.OpenCell.Compact.Extension.First.step_jet, BMSZ.Analysis.OpenCell.Compact.Extension.Frame.derivative, BMSZ.Analysis.OpenCell.Compact.Extension.Frame.smooth, BMSZ.Analysis.OpenCell.Compact.Extension.frame}
+  \leanok
+  \uses{lem:open_extension_continuous}
+  Assume a local factorization at the identity into $P$ and $b(H)$
+  with first derivatives of the scalar character and the two defining
+  matrices on $H$ given by linear maps on ambient velocities.
+  Assume the first differential of right translation acts on the
+  space of averaged sections. Along the given compact one-parameter
+  directions with differentiable defining matrices, the extension has
+  continuous iterated derivatives of every order, all zero off the
+  open orbit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate a compact curve with velocity $Y$ by $b(h)$ before
+  applying the local factorization. Its tangent is
+  $T(b(h))YT(b(h))^{-1}$. Thus the derivatives of the character
+  and of the two matrix blocks are polynomial in the entries of
+  $B(h),B(h^{-1})$. If $N$ is the projected velocity on $H$, the
+  right Lie algebra action on the section uses $B(h^{-1})NB(h)$.
+  Expansion in a finite basis and the product rule keep each derivative
+  in the module generated by the original sections over these
+  polynomials. All its elements still decay to every order.
+  Extend the next derivative by zero. The preceding lemma gives
+  continuity. For a line through a boundary point let $f,g$ denote
+  the two successive extensions, with $f(0)=g(0)=0$.
+  For small $t$ follow $s\mapsto(1-s)t$ to the first zero of $f$.
+  The mean value bound on this segment gives
+  $|f(t)|\le |t|\sup_{|x|\le |t|}|g(x)|=o(|t|)$.
+  This proves the derivative statement even at accumulation points
+  of boundary components and permits induction.
+\end{proof}
+
+\begin{theorem}[The two Schwartz extensions in Theorem 7.5]
+  \label{thm:open_extension_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Extension.Frame.linear, BMSZ.Analysis.OpenCell.Compact.Extension.Frame.actual, BMSZ.Analysis.OpenCell.Compact.Extension.extend, BMSZ.Analysis.OpenCell.Compact.Extension.opposite, BMSZ.Analysis.OpenCell.Compact.schwartz_7_5}
+  \leanok
+  \uses{lem:open_extension_derivatives, lem:open_iwasawa_change, cor:open_orbit_actual}
+  Use the full compact scalar realizations, given by the smoothness
+  class tested by the compact directions above and the appropriate
+  compact stabilizer characters. Then the scalar inclusions required
+  in Corollary~\ref{cor:open_orbit_actual} exist on both sides as
+  continuous linear extensions by zero. The compact conjugation
+  conditions also follow. With the remaining representation, chart
+  and growth inputs of that corollary, one obtains the two compact
+  sources and integral presentation directly from these data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding derivatives and compact covariance put the extension
+  in the full compact model. Compact evaluation gives linearity
+  and a closed graph because point evaluations on the Schwartz
+  quotient are continuous. The Fréchet closed graph theorem gives
+  continuity of the extension map. Ambient covariance recovers its
+  values on all of $J$. This proves the inclusion required here
+  without using a closed-image assertion for this map.
+  Compact characters have norm one by taking powers, and their product
+  is one on the compact stabilizer. Conjugation commutes with all
+  real directional derivatives, so the two compact classes are
+  conjugate. Apply Lemma~\ref{lem:open_iwasawa_change} and the block
+  criterion on these two extensions.
+\end{proof}
+
+\begin{lemma}[First derivatives in a product of one-parameter subgroups]
+  \label{lem:open_matrix_product}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Extension.line_variation, BMSZ.Analysis.OpenCell.Compact.Extension.line_step, BMSZ.Analysis.OpenCell.Compact.Extension.Product.derivative, BMSZ.Analysis.OpenCell.Compact.Extension.MatrixFrame.inverse, BMSZ.Analysis.OpenCell.Compact.Extension.Product.derived, BMSZ.Analysis.OpenCell.Compact.Extension.from_product}
+  \leanok
+  \uses{lem:open_closure_differentiation, lem:open_extension_continuous}
+  Suppose $u(z)=\prod_i d_i(a_i z)$ in $H$ with $a_i$ real linear
+  and $d_i$ among the one-parameter groups on which the right action
+  on the Schwartz quotient is weakly smooth. Assume that a linear
+  projection $p$ of the matrix entries makes $pB$ locally injective
+  near $1$ and $pB u$ strictly differentiable with invertible derivative
+  at $0$. Then the differential of right translation required by
+  Lemma~\ref{lem:open_extension_derivatives} exists on this quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse function theorem supplies coordinates
+  $(pB u)^{-1}\circ pB$ near $1$. Local injectivity makes this
+  a right inverse of $u$ there. For a section $f$ and a single
+  direction $d$, weak differentiation in the complete space and
+  application of continuous point evaluations give a section $g$
+  with $\frac{d}{ds} f(hd(s))=g(hd(s))$.
+  Hence $f(hd(s))=f(h)+s\int_0^1g(hd(ts))\,dt$. This last integral is
+  continuous jointly in $(h,s)$ and equals $g(h)$ when $s=0$.
+  Applying the identity one factor at a time differentiates the
+  product along any curve through the origin. The derivative is a sum
+  of sections with coefficients linear in the matrix velocity.
+\end{proof}
+
+\begin{theorem}[Theorem 7.5 in transverse coordinates]
+  \label{thm:open_transverse_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Extension.matrix_inverse, BMSZ.Analysis.OpenCell.Compact.Extension.Transverse.splitting, BMSZ.Analysis.OpenCell.Compact.transverse_7_5}
+  \leanok
+  \uses{lem:open_matrix_product, thm:open_extension_7_5}
+  Replace the two local splitting and two section differential inputs
+  in Theorem~\ref{thm:open_extension_7_5} by the preceding product frame
+  and one transverse frame $z\mapsto l(z)b(r(z))$, where $l,r$ are
+  continuous at $0$ with values $1$ there in $P,H$ respectively.
+  Require the same projected rank and local injectivity conditions
+  for this frame in the ambient matrix of $J$, and differentiability
+  at zero of $Br$ and both characters evaluated on $l$.
+  The conclusions of that theorem follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The inverse function theorem applied to the transverse frame gives
+  common local factors for the two characters. The chain rule gives
+  their first derivatives. For the inverse matrix use
+  $M^{-1}-1=-(M-1)M^{-1}$ at the identity.
+  Apply Lemma~\ref{lem:open_matrix_product} on each side using the
+  weak smoothness already required in the compact comparison.
+  This leaves the rank and local injectivity tests as geometric inputs
+  for the chosen matrix groups.
+\end{proof}
+
+\begin{lemma}[Ordinary coordinates for the scalar compact picture]
+  \label{lem:open_extension_ordinary}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Extension.Product.first, BMSZ.Analysis.OpenCell.Compact.Extension.MatrixFrame.retract, BMSZ.Analysis.OpenCell.Compact.Extension.Product.regularity, BMSZ.Analysis.OpenCell.Compact.Extension.ordinary_in_matrix, BMSZ.Analysis.OpenCell.Compact.Extension.ordinary_order, BMSZ.Analysis.OpenCell.Compact.Extension.smooth_eq_ordinary}
+  \leanok
+  \uses{lem:open_matrix_product, lem:open_extension_derivatives}
+  Let $u$ be a product frame as in Lemma~\ref{lem:open_matrix_product}
+  for the ambient compact group $K$, with defining matrix $R$.
+  Suppose each chosen direction is a continuous one-parameter group
+  whose matrix is smooth. A continuous function $f$ has continuous
+  invariant derivatives of all orders in those directions if and only
+  if $z\mapsto f(yu(z))$ is smooth in the ordinary real coordinates
+  for every $y\in K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Smooth inversion of the projected chart gives a smooth map $v$
+  near the identity matrix with $v(1)=0$ and $u(v(Rk))=k$ locally.
+  The line integral formula in Lemma~\ref{lem:open_matrix_product} gives
+  the Fréchet derivative $L(y)$ of $f(yu(z))$ at $0$, as a sum of
+  fixed linear forms times the invariant derivatives evaluated at $y$.
+  Indeed the remainder in each summand is a linear form times a
+  function tending to zero. For a continuous map $x$ from a real
+  normed space to $K$ with smooth $Rx$ and $R(x^{-1})$, translation
+  gives
+  \[
+    D(f\circ x)_t(w)=L(x(t))\,Dv_1
+       \big(R(x(t)^{-1})D(R\circ x)_t(w)\big).
+  \]
+  Induction on the order yields ordinary smoothness, in particular
+  for $x(z)=yu(z)$. Conversely the smooth inverse coordinates show
+  that $f\circ x$ is smooth whenever $x$ is continuous with smooth
+  matrix. Apply this to $x(z,t)=yu(z)d(t)$ and differentiate at
+  $t=0$. The result is again smooth in the product coordinates and
+  therefore continuous on the group. Iterate.
+\end{proof}
+
+\begin{corollary}[Theorem 7.5 with ordinary smooth compact pictures]
+  \label{cor:open_coordinates_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.coordinates_7_5}
+  \leanok
+  \uses{lem:open_extension_ordinary, thm:open_transverse_7_5}
+  With the preceding frame on $K$, the two full compact scalar
+  realizations in Theorem~\ref{thm:open_transverse_7_5} can be specified
+  using ordinary smoothness on translates of the product chart.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the same equality of smoothness classes on both sides.
+  Smoothness of the matrices of the one-parameter groups also
+  supplies their initial velocities.
+\end{proof}
+
+\begin{lemma}[Equivariant completion of the isotropic radical]
+  \label{lem:open_witt_completion}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Hyperbolic.Space.raw_pair, BMSZ.Analysis.OpenCell.Compact.Hyperbolic.Space.dual_isotropic, BMSZ.Analysis.OpenCell.Compact.Hyperbolic.Space.formula, BMSZ.Analysis.OpenCell.Compact.Hyperbolic.Space.complete_commute, BMSZ.Analysis.OpenCell.Compact.Hyperbolic.Space.extend}
+  \leanok
+  \uses{lem:open_orbit_minor}
+  Write $d(x,y)=\langle R y,x\rangle$ on the real space $D$, with
+  $R$ invertible and $d$ symmetric or alternating. Let the extra
+  operators $b_i$ be closed under Euclidean transposes and form
+  adjoints, with the latter indexed by an involution $i\mapsto i^*$.
+  Suppose $\dim D=\dim U+2\dim Z$. Two equivariant injections
+  $e,f:U\oplus Z\to D$ inducing the same form with $Z$ in its radical
+  are related by an isometry of $D$ commuting with all $b_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $e$ let $q:Z\to D$ be uniquely determined by $Rqz\in\operatorname{im}e$
+  and $d(ex,qz)=\langle z,x_2\rangle$. Indeed $Rq$ is the Euclidean
+  adjoint of the second coordinate of $e^{-1}$ on its image.
+  Put $l=-\tfrac12(Rq)^\dagger q$ and $wz=qz+e(0,lz)$.
+  Each of the two cross terms in $d(wz,wt)$ cancels half of
+  $d(qz,qt)$, and $d(ex,wz)=\langle z,x_2\rangle$.
+  Thus $(x,z)\mapsto ex+wz$ is injective by pairing with $e(0,Z)$,
+  hence bijective by dimension. Its Gram form is independent of
+  the injection. If $c_i$ acts on $Z$, then $b_i q=q c_{i^*}^\dagger$:
+  the range condition follows from transpose closure and the pairing
+  identity from the form adjoint. The same relation for $w$ follows
+  from $l c_{i^*}^\dagger=c_i l$. The change of the two completed
+  frames therefore has all claimed properties.
+\end{proof}
+
+\begin{corollary}[The matrix-group input for the open orbit]
+  \label{cor:open_witt_group}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.Full, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.extends_of_full}
+  \leanok
+  \uses{lem:open_witt_completion, lem:open_orbit_minor}
+  The extension input in Lemma~\ref{lem:open_orbit_minor}, and hence
+  in the subsequent open-cell criteria, follows from these dimension
+  and form data if $B(H)$ contains all isometries commuting with the
+  extra operators. For a covering group this uses only surjectivity
+  onto the corresponding matrix group.
+\end{corollary}
+\begin{proof}
+  \leanok
+  In the normalized coordinates of Lemma~\ref{lem:open_orbit_minor},
+  both injections induce the pullback of the form on $U$ and respect
+  the extra operators. Apply the preceding completion and lift its
+  isometry through $B$.
+\end{proof}
+
+\begin{lemma}[Canonical flag and character extension]
+  \label{lem:open_canonical_flag}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Iwasawa.hausdorff, BMSZ.Analysis.OpenCell.Compact.Iwasawa.factor_closed, BMSZ.Analysis.OpenCell.Compact.Iwasawa.norm_unique, BMSZ.Analysis.OpenCell.Compact.Iwasawa.canonical, BMSZ.Analysis.OpenCell.Compact.Diagonal.closed, BMSZ.Analysis.OpenCell.Compact.Diagonal.det_ne, BMSZ.Analysis.OpenCell.Compact.Diagonal.canonical}
+  \leanok
+  \uses{lem:open_iwasawa_quotient, lem:open_orbit_stabilizer}
+  Assume $J=Pi(K)$ with $K$ compact and $P$ the stabilizer of the
+  diagonal plane. For the continuous normalized characters $c_1,c_2$
+  suppose $c_1c_2$ takes positive real values and $|c_j|$ is the
+  $d_j$ power of the absolute determinant on the plane. Then the
+  Hausdorff quotient $P\backslash J$ and continuous multiplier
+  $\delta(ti(k))=|c_1(t)c_2(t)|$ satisfy the flag conditions.
+  On $P$ the exponent for $\delta$ is $d_1+d_2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Preservation of a finite-dimensional subspace is closed. Model the
+  projection by $x\mapsto x^{-1}P$ and check Hausdorffness by pulling
+  back the diagonal along the open quotient. Multiplication on
+  $P\times K$ is closed: first embed this product as a closed subset
+  of $J\times K$, then apply the homeomorphism
+  $(x,k)\mapsto(xi(k),k)$ and project away the compact factor.
+  Each character has absolute value one on the compact overlap,
+  so $\delta$ is well defined and descends continuously. The plane
+  action is invertible, which permits adding its determinant exponents.
+\end{proof}
+
+\begin{theorem}[Theorem 7.5 with the canonical flag]
+  \label{thm:open_canonical_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Values.continuous, BMSZ.Analysis.OpenCell.Compact.Values.at_point, BMSZ.Analysis.OpenCell.Compact.Values.order, BMSZ.Analysis.OpenCell.Compact.Values.coordinate, BMSZ.Analysis.OpenCell.Compact.canonical_7_5}
+  \leanok
+  \uses{lem:open_canonical_flag, cor:open_witt_group, cor:open_coordinates_7_5, lem:open_extension_ordinary}
+  Use the preceding flag and matrix-group criteria. The parabolic
+  Haar input is right translation of left Haar measure by $t\in P$
+  with integration factor $|c_1(t)c_2(t)|$. Assume smooth matrices
+  along the selected $H$ directions and weak smoothness of the
+  right action on the dual scalar principal series along them,
+  in addition to the original action. Then the compact-source and
+  integral presentation conclusions of Corollary~\ref{cor:open_coordinates_7_5}
+  hold without separate smoothness hypotheses on the two restrictions
+  to local sections of $H$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The closed quotient in the preceding lemma proves continuity of
+  ambient scalar sections by parabolic covariance. A point evaluation
+  is a constant times a continuous compact evaluation. Hence weak
+  differentiation by difference quotients in the complete spaces
+  produces all continuous invariant jets of their restrictions.
+  The coordinate argument of Lemma~\ref{lem:open_extension_ordinary}
+  applies to the smooth matrix and inverse matrix of each local
+  section. Insert these two restrictions, the computed multiplier
+  and the equivariant completion of Corollary~\ref{cor:open_witt_group}
+  into Corollary~\ref{cor:open_coordinates_7_5}.
+\end{proof}
+
+\begin{lemma}[Equivariant polar normalization]
+  \label{lem:open_polar_plane}
+  \lean{BMSZ.Analysis.OpenCell.Compact.CompactFlags.diagonal_on_eigenspace, BMSZ.Analysis.OpenCell.Compact.CompactFlags.gram_equiv, BMSZ.Analysis.OpenCell.Compact.CompactFlags.normalize, BMSZ.Analysis.OpenCell.Compact.CompactFlags.transport, BMSZ.Analysis.OpenCell.Compact.CompactFlags.take_plane}
+  \leanok
+  \uses{lem:open_witt_completion}
+  In the notation of Lemma~\ref{lem:open_witt_completion}, assume
+  $R$ is orthogonal. A maximal isotropic plane of half the ambient
+  dimension, invariant under the extra operators, can be moved to
+  any isometric translate respecting those operators by an orthogonal
+  transformation commuting with $R$ and all the operators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $l$ be the Euclidean inclusion of the plane, and $u$ the
+  translated inclusion. Since the operators are closed under
+  transpose, the Gram operator $u^\dagger u$ commutes with their
+  restrictions. Its positive square root $A$ acts by the square root
+  of the eigenvalue on each whole eigenspace. It too commutes with the
+  restrictions and is invertible by injectivity of $u$. Thus
+  $w=uA^{-1}$ is an equivariant Euclidean isometry onto the translate.
+  Both $(l,Rl)$ and $(w,Rw)$ are orthogonal frames of the full space
+  by isotropy and the dimension identity. The change of frames
+  commutes with $R$ since $R^2$ is scalar. The form adjoints and
+  transposes give for each $i$ an index $j$ with $b_iR=Rb_j$,
+  giving equivariance also on the complementary columns.
+\end{proof}
+
+\begin{theorem}[Compact representatives from the ambient matrix group]
+  \label{thm:open_polar_iwasawa}
+  \lean{BMSZ.Analysis.OpenCell.Compact.CompactFlags.decompose, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.ambient, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.ambient_form, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.hilbertPlane_dim, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.iwasawa, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.Image.full, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.Image.compactFull}
+  \leanok
+  \uses{lem:open_polar_plane, thm:open_canonical_7_5}
+  Suppose the form operator on $D$ is orthogonal and preserves $j(U)$.
+  In the matrix model of Theorem~\ref{thm:open_canonical_7_5} take
+  the full ambient isometry group with its extra structures, with
+  the compact subgroup covering the orthogonal matrices in this group
+  and the second subgroup covering the matrices fixing $U$ pointwise.
+  Then both $J=Pi(K)$ and the required full matrix image of $H$
+  follow. All three image conditions allow covering kernels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The negative restriction of the form operator to $j(U)$ together
+  with the original operator on $D$ represents the ambient form on
+  the Euclidean direct sum. The plane $(u,ju+\ell z)$ is isotropic,
+  invariant under the auxiliary structures and of half the total
+  dimension. Apply Lemma~\ref{lem:open_polar_plane} to its translate
+  by $t^{-1}$, and lift the orthogonal transporter to $k\in K$.
+  Then $ti(k)\in P$. For the other assertion extend a matrix on $D$
+  by the identity on $U$ and use the two image conditions for the
+  ambient group and its pointwise stabilizer.
+\end{proof}
+
+\begin{lemma}[Haar measure in a possibly noninjective matrix chart]
+  \label{lem:open_scale_ratio}
+  \lean{BMSZ.Analysis.OpenCell.Compact.ParabolicScale.Chart.compare, BMSZ.Analysis.OpenCell.Compact.ParabolicScale.Chart.weight_right, BMSZ.Analysis.OpenCell.Compact.ParabolicScale.Chart.ratio_local, BMSZ.Analysis.OpenCell.Compact.ParabolicScale.Blocks.chart, BMSZ.Analysis.OpenCell.Compact.ParabolicScale.Blocks.modular}
+  \leanok
+  \uses{lem:open_iwasawa_change}
+  Use the convention $\int_P f(up)\,du=\Delta_P(p)\int_P f(u)\,du$
+  with left Haar measure. Let $q:P\to X$ be continuous and equivariant
+  for left and right translations $L_p,R_p$ on its image, of full
+  measure for a locally finite reference measure $\mu$. Suppose these
+  measurable translations have pushforward factors $c(p),d(p)$,
+  with $c$ a positive measurable character. A compact neighbourhood
+  of $q(1)$ of positive measure with compact preimage suffices for
+  $d(p)=c(p)\Delta_P(p)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For nonnegative measurable $f,g$ put
+  $W_g(x)=\int_P c(u^{-1})g(L_u x)\,du$. Left invariance, Tonelli
+  and a change of variables give
+  \[
+    \int_P f(q(u^{-1}))\,du\int_X g\,d\mu
+      =\int_X f(x)W_g(x)\,d\mu(x).
+  \]
+  Indeed the first integral is unchanged on replacing $q(u^{-1})$
+  by $L_{u^{-1}}x$ for $x$ in the image. At $x=q(v)$ the substitution
+  $u\mapsto uvpv^{-1}$ gives
+  $W_{g\circ R_p}(x)=c(p)\Delta_P(p)W_g(x)$.
+  Compare the identities for $g$ and $g\circ R_p$, taking both tests
+  to be the indicator of the stated neighbourhood to permit cancellation.
+  For the open block chart $q(n(Y)m(A))=(A,Y)$ with vector radical
+  and linear action $C_A$, the product Lebesgue pushforward factors
+  are $|\det L_A|^{-1}|\det C_A|^{-1}$ and $|\det R_A|^{-1}$.
+  Here $L_A,R_A$ denote multiplication on the Levi algebra. Right
+  translation adds an $A$-dependent shear to the radical variable,
+  which preserves each fibre measure. Equal Levi determinants thus
+  give $\Delta_P=|\det C_A|$.
+\end{proof}
+
+\begin{theorem}[The Siegel stabilizer in paired coordinates]
+  \label{thm:open_siegel_modular}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Siegel.balanced, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.assembled, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.shear_mul, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.range_coord, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.proper_local, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.right_shift}
+  \leanok
+  \uses{lem:open_scale_ratio}
+  Consider the hyperbolic form
+  $\langle y_1,x_2\rangle+\epsilon\langle y_2,x_1\rangle$
+  with extra operators $(a_i,a_{\tau i}^{\dagger})$, where the
+  family $(a_i)$ is closed under transpose. Let $P$ map properly
+  onto the group preserving these structures and the first summand.
+  If $A$ is the action on the first summand, then
+  \[
+    \Delta_P=|\det_{\mathfrak n}(Y\mapsto AYA^\dagger)|,\qquad
+    \mathfrak n=\{Y:Ya_{\tau i}^{\dagger}=a_iY,\quad
+                      Y+\epsilon Y^\dagger=0\}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  In an upper triangular element, pairing with the first summand
+  forces the lower diagonal block to be $B=(A^{-1})^\dagger$.
+  Write the off-diagonal block as $YB$. The remaining equations are
+  precisely $Y\in\mathfrak n$ and $A$ in the units of the commutant
+  of $(a_i)$. Conversely all these blocks assemble to elements of the
+  image. Thus the chart is open, and its reconstruction is continuous,
+  giving a compact preimage for a small compact neighbourhood.
+  Multiplication sends the radical coordinates $Y,Z$ to $Y+AZA^\dagger$.
+  On the commutant the trace pairing is nondegenerate, by testing
+  against the transpose. It identifies right multiplication with the
+  dual of left multiplication, so the two determinants agree. Apply
+  Lemma~\ref{lem:open_scale_ratio}.
+\end{proof}
+
+\begin{lemma}[Image and properness for the doubled matrix diagram]
+  \label{lem:open_siegel_image}
+  \lean{BMSZ.Analysis.OpenCell.Compact.CompactFlags.columns_form, BMSZ.Analysis.OpenCell.Compact.CompactFlags.columns_extra, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.basis_onto, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.siegel_block, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.normalized_haar, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.proper_ambient, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.middle_iff, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.heights}
+  \leanok
+  \uses{thm:open_siegel_modular, thm:open_polar_iwasawa}
+  Under the matrix hypotheses of Theorem~\ref{thm:open_polar_iwasawa},
+  take continuous actions of locally compact second countable groups
+  with compact kernels on the ambient space and on $D$. Use the
+  compact stabilizer and Levi decomposition hypotheses of
+  Theorem~\ref{thm:open_canonical_7_5}. The ambient action and both
+  defining matrix graphs are proper. The right-translation factor
+  for the stabilizer of the actual plane $(u,ju+\ell z)$ is the
+  determinant in Theorem~\ref{thm:open_siegel_modular} with $A$
+  the induced action on this plane.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the orthogonal columns $(l,Rl)$ the form and extra structures
+  become the paired ones by the form adjoint identity. Preserving
+  this form forces invertibility. Thus the full ambient image
+  supplies every admissible block matrix and the first diagonal
+  block is exactly the restriction to the plane.
+  The ambient matrix image is closed by its defining equations,
+  so the open mapping theorem for locally compact groups and the
+  compact kernel imply properness. Conjugate the restriction to
+  the closed stabilizer and apply Theorem~\ref{thm:open_siegel_modular}.
+
+  The image on $D$ is the preimage of the ambient image under
+  $f\mapsto 1\oplus f$. For the middle factor, extend $f$ on $U$
+  by the identity on $j(U)^\perp$. Its extension belongs to the image
+  on $D$ exactly when $f$ belongs to the image on $U$. Indeed the
+  extension fixes $\ell(Z)$, hence lies in the target parabolic image.
+  Compress the Levi decomposition to $j(U)$. The radical correction
+  in $\ell(Z)$ disappears. Both images are therefore closed. The
+  middle kernel is a closed subset of the image of the compact
+  stabilizer. Apply the same properness criterion, then adjoin the
+  continuous inverse matrix as the second graph coordinate.
+\end{proof}
+
+\begin{corollary}[Theorem 7.5 with normalized matrix induction]
+  \label{cor:open_siegel_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.siegel_7_5}
+  \leanok
+  \uses{thm:open_canonical_7_5, lem:open_siegel_image}
+  In Theorem~\ref{thm:open_canonical_7_5} the matrix hypotheses
+  above and $c_1c_2=|\det_{\mathfrak n}(Y\mapsto AYA^\dagger)|$
+  suffice in place of the two proper graph hypotheses, the image
+  condition on $H$, the decomposition $J=Pi(K)$ and the parabolic
+  integration law. The separate determinant powers bounding the two
+  characters, the source and target smooth models, and the transverse
+  and radial estimates remain inputs.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:open_polar_iwasawa} and
+  Lemma~\ref{lem:open_siegel_image}. The normalization makes the
+  product of the two inducing characters real and nonnegative,
+  so its absolute value gives exactly the required integration factor.
+\end{proof}
+
+\begin{lemma}[Multiplicative analytic functions on the Levi algebra]
+  \label{lem:open_character_unique}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.traces_bijective, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.cyclic_zero, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.deriv_cyclic, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.deriv_zero, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.character_unique}
+  \leanok
+  \uses{thm:open_siegel_modular}
+  Let $\mathcal A$ be the transpose-stable real Levi algebra in
+  Theorem~\ref{thm:open_siegel_modular}, with real scalar centre.
+  Two multiplicative real analytic functions on $\mathcal A$
+  taking value $1$ at the identity and agreeing on scalar matrices
+  agree everywhere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Near the identity both functions are nonzero. For their ratio
+  $r$ one has $dr_A(AX)=r(A)dr_1(X)=dr_A(XA)$. Applying these
+  equations to $AXA$ shows $dr_1(AX)=dr_1(XA)$ for $A$ near $1$,
+  hence for every $A$ by linearity. The trace pairing on $\mathcal A$
+  is nondegenerate since it pairs each nonzero matrix positively
+  with its transpose. Thus $dr_1(X)=\operatorname{tr}(ZX)$ for a
+  central $Z$, which is scalar. Differentiating on scalar matrices
+  gives $dr_1(1)=0$, forcing $dr_1=0$. Left multiplication by every
+  nearby matrix is invertible on $\mathcal A$, so $dr$ vanishes
+  throughout a ball about $1$. The two original functions coincide
+  there and the analytic identity theorem extends the equality to
+  the whole vector space.
+\end{proof}
+
+\begin{lemma}[Real and quaternionic normalization on the complex plane]
+  \label{lem:open_character_power}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.power_identity, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.det_rpow, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.central_projection, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.central_conjugation, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Paper.central, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Paper.det_power, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.modulus_eq}
+  \leanok
+  \uses{lem:open_character_unique, lem:open_siegel_image}
+  Let the plane have real dimension $n$ and the radical real
+  dimension $r$. Use the realification of the complex plane in
+  Construction, with extra operators $i,J$, where $J$ is conjugate
+  linear of square $\pm1$. Further operators in the real span of
+  $1,i,J,iJ$ are allowed. For $e=2r/n$ (zero on the zero space)
+  one has
+  \[
+    \Delta_P(p)=|\det_{\mathbb R}A|^e,\qquad
+    |\det_{\mathbb C}A|^\nu=|\det_{\mathbb R}A|^{\nu/2}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $J^2=s$ and average by the unnormalized projection
+  $P(X)=X-iXi+sJXJ-siJXJi$. It lands in the simultaneous
+  commutant. For fixed real vectors $u,y$ let
+  $B_yv=P(v\langle u,\cdot\rangle)y$. Expanding gives
+  $P(B_y)=4\langle u,y\rangle\,1$. If $Z$ is central in the
+  commutant, then $ZB_u=B_{Zu}$ and $P(ZB_u)=ZP(B_u)$.
+  For $u\ne0$ this makes $Z$ scalar. Now the two polynomials
+  $\det(Y\mapsto AYA^\dagger)^n$ and $(\det_{\mathbb R}A)^{2r}$
+  are multiplicative and agree on scalar matrices. Apply
+  Lemma~\ref{lem:open_character_unique} and take absolute values
+  and $n$th roots. On the zero space both determinants are one.
+  Restriction of scalars gives
+  $\det_{\mathbb R} A=|\det_{\mathbb C} A|^2$.
+\end{proof}
+
+\begin{corollary}[Theorem 7.5 using (6.5)]
+  \label{cor:open_character_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.induce_apply, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.induce_product, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.HasExponent.induced, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.induce_diagonal, BMSZ.Analysis.OpenCell.Compact.character_7_5}
+  \leanok
+  \uses{cor:open_siegel_7_5, lem:open_character_power}
+  In the geometric and smooth models of
+  Corollary~\ref{cor:open_siegel_7_5}, take one continuous inducing
+  character $\psi$ with $|\psi|=|\det_{\mathbb C} A|^\nu$ as in
+  (6.5). Assume the diagonal restriction is the quadratic character
+  of (7.13). Use the normalized inducing characters
+  $\Delta_P^{1/2}\psi$ and $\Delta_P^{1/2}\psi^{-1}$.
+  The two separate determinant powers, continuity, equality of
+  diagonal restrictions and product normalization then follow.
+  The transverse differentiability, the target character restrictions
+  and the original coefficient bounds remain hypotheses.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:open_character_power} gives the two real determinant
+  powers $(e+\nu)/2$ and $(e-\nu)/2$. The determinant of the plane
+  action agrees with the determinant in the original plane coordinates
+  by conjugation. Its absolute value is one on the diagonal subgroup,
+  so the two normalized characters there have mutually inverse,
+  hence equal, quadratic values. Their product on the full parabolic
+  is $\Delta_P$. Apply Corollary~\ref{cor:open_siegel_7_5}.
+\end{proof}
+
+\begin{lemma}[Intrinsic normalization on the small subgroup]
+  \label{lem:open_small_normalized}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.small_law, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.small_modular, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.small_pair, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.target_powers}
+  \leanok
+  \uses{lem:open_modulus_restriction, cor:open_character_7_5}
+  Write $S=R_{s^0}\ltimes N_{s^2,s^0}$ for the small subgroup
+  of (7.15), allowing a map $\eta:S\to H$ with compact kernel.
+  Assume the character $\chi_0$ agrees with the inducing character
+  $\psi$ on the Levi as in (7.12), and every radical element admits
+  a lift where both characters are trivial. Then
+  $\Delta_S(s)=\Delta_P(b(\eta(s)))$. The two normalized characters
+  on $P$ restrict to $\Delta_S^{1/2}\chi_0$ and
+  $\Delta_S^{1/2}\chi_0^{-1}$. Their absolute values on $S$ are
+  the powers $(e\pm\nu)/2$ of the absolute real determinant on
+  the small isotropic summand.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the radical factor first. Dividing by this lift leaves a
+  Levi element, so the bare character equality holds on all of $S$.
+  Apply Lemma~\ref{lem:open_modulus_restriction} with the canonical
+  flag for the ambient determinant character. Compare its translation
+  law with that of left Haar measure on $S$ on a compact neighbourhood
+  of the identity. Its finite positive measure cancels, giving the
+  identity of modular characters. The diagonal blocks of the plane
+  action are the identity and the action on the small isotropic
+  summand, giving the asserted powers.
+\end{proof}
+
+\begin{theorem}[Theorem 7.5 with normalized target sections]
+  \label{thm:open_normalized_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.overlap_trivial, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.small_compatible, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.Genuine.linear, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.Genuine.dual, BMSZ.Analysis.OpenCell.Compact.TargetSections.matrix, BMSZ.Analysis.OpenCell.Compact.normalized_7_5}
+  \leanok
+  \uses{cor:open_character_7_5, lem:open_small_normalized}
+  Use the hypotheses of the preceding lemma, inversion-invariant
+  Haar measures on $J,H$, and the normalized target sections for
+  $\chi_0$ and $\chi_0^{-1}$. On the kernel of the middle matrix
+  action require $\psi(a(g))\rho(g)=1$. This condition is automatic
+  for a faithful action and expresses cancellation of the two
+  central actions in the covering case. Then the conclusions of
+  Corollary~\ref{cor:open_character_7_5} hold without separate
+  scalar continuity, determinant growth or compatibility assumptions
+  on either target model. The geometric charts, section spaces,
+  smooth topology, local differential and representation hypotheses
+  of that corollary are retained.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $m(g)=\eta(s)$, compression to the middle summand shows that
+  $g$ acts trivially in the defining matrix representation. The
+  radical acts trivially on the small isotropic summand here, so
+  the normalization on this overlap equals one. Factor the diagonal
+  lift as $b(\eta(s))a(g)$ and cancel the central action. This gives
+  $\chi(g)\rho(g)=\Delta_S(s)^{1/2}\chi_0(s)$ on the overlap.
+  The invariant nondegenerate pairing gives the inverse central
+  character on the dual side, and $\chi$ is quadratic. Continuity
+  follows by restriction. Insert these identities and the powers
+  of Lemma~\ref{lem:open_small_normalized} into the two section models,
+  and apply Corollary~\ref{cor:open_character_7_5}.
+\end{proof}
+
+\begin{lemma}[Characters and lifts of the unipotent radical]
+  \label{lem:open_radical_lift}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.torus_lift, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.opposite_translate, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.dilation_identity, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.radical_lift, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.lift_central_kernel, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.radical_input}
+  \leanok
+  \uses{thm:open_normalized_7_5, lem:open_witt_completion}
+  The radical lift condition of Theorem~\ref{thm:open_normalized_7_5}
+  follows if the small Levi normalizes the target unipotent radical
+  $N$ and the defining matrix action is faithful on $N$.
+  In fact every $n\in N$ has a lift killed by every scalar character
+  of $S$. The separate condition lifting elements of the middle
+  matrix kernel follows when the target matrix kernel lies in the
+  small Levi.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Complete $j(U)+\ell(Z)$ by the dual columns of
+  Lemma~\ref{lem:open_witt_completion}. For $t\ne0$ the weights
+  $1,t,t^{-1}$ on these three summands define an isometry commuting
+  with the extra structures. It is realized in $H$, and its image
+  stabilizes the doubled plane, so it lifts to $S$.
+  For any lift $x$ of $n$, let $x_t$ be its conjugate by this
+  dilation lift. The radical fixes $\ell(Z)$ pointwise and shifts
+  $j(U)$ into $\ell(Z)$. Pairing with $\ell(Z)$ shows that the
+  opposite columns change only by elements of $j(U)+\ell(Z)$.
+  Thus conjugation scales the two adjacent off-diagonal blocks by
+  $t$ and the remaining block by $t^2$. Multiplying these triangular
+  matrices gives
+  \[
+       B\eta(x_2^3)=B\eta(x_3 x^3).
+  \]
+  Both elements of $H$ belong to $N$ by normality, so they are equal.
+  Hence $x x_2^3(x_3x^3)^{-1}$ maps to $n$ and all its scalar
+  character values equal one. Finally the embedded middle action
+  extends by the identity on $j(U)^\perp$, so a kernel element of
+  the middle action maps to the target matrix kernel.
+\end{proof}
+
+\begin{lemma}[Characters on the Siegel block]
+  \label{lem:open_quadratic_block}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Siegel.Rays.neighborhood, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.local_pair, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.scalar_connected, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.scalar_square, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.shear_trivial, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Paper.det_sign, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.quadratic, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.component}
+  \leanok
+  \uses{lem:open_character_power, lem:open_character_unique}
+  Use the Siegel model of Lemma~\ref{lem:open_character_power}.
+  Let $\psi$ be any character trivial on the kernel of the matrix
+  action. If the Levi block $A$ of $p$ satisfies $|\det_{\mathbb R}A|=1$,
+  then $\psi(p)^2=1$. If $A$ lies in the identity component of
+  the group of invertible Levi blocks, then $\psi(p)=1$.
+  The complex determinant of $A$ is a sign.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the last assertion, a basis and its image under $J$ give
+  conjugate matrices for $A$. The determinant is real and its square
+  equals the real determinant. For the character, retain both values
+  $\phi=(\psi,|\det_{\mathbb R}A|)$ and write $X\sim Y$ when
+  $X=cA(p)$, $Y=A(q)$ for $c>0$ and $\phi(p)=\phi(q)$.
+  This relation is closed under componentwise products. Its straight
+  lines through $(1,1)$ include the directions $(1,0)$, $(X,X)$
+  and $(AX,XA)$ for invertible $A$, by conjugacy. A linear functional
+  vanishing on these directions is a difference of two copies of a
+  cyclic functional vanishing on $1$. Here cyclicity extends by
+  linearity from the open set of units. The trace argument of
+  Lemma~\ref{lem:open_character_unique} makes it zero. The directions
+  therefore span. Multiplying the lines with the corresponding
+  coordinate parameters gives a map with identity derivative, so
+  the inverse function theorem gives a neighbourhood of $(1,1)$.
+
+  Thus positive multiples of blocks from $\ker\phi$ contain a
+  neighbourhood of $1$. They form an open subgroup, hence contain
+  the identity component and every square. Indeed the path may be
+  taken in the family
+  $(1-zX)(1-\bar zX)$ with $X=1-A$. Its real coefficients keep it
+  in the Levi algebra, and the excluded $z$ form a finite set by
+  the complex spectrum. The remaining plane connects $0$ to $1$.
+  At determinant of absolute value one the positive scalar drops out,
+  also on the zero space. Finally every shear of parameter $Y$ is the
+  commutator of dilation by $2$ and the shear of parameter $Y/3$
+  modulo the matrix kernel. This removes the ambiguity of lifting
+  the Levi block.
+\end{proof}
+
+\begin{lemma}[Connectedness of the symplectic matrix image]
+  \label{lem:open_quadratic_symplectic}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Symplectic.direction, BMSZ.Analysis.OpenCell.Compact.Symplectic.increase, BMSZ.Analysis.OpenCell.Compact.Symplectic.connected, BMSZ.Analysis.OpenCell.Compact.Symplectic.complexify_lift, BMSZ.Analysis.OpenCell.Compact.Symplectic.matrix_preconnected}
+  \leanok
+  \uses{prop:symplectic_frame, lem:symplectic_cover}
+  In the symplectic case $\epsilon=\dot\epsilon=-1$ of (4.3),
+  the defining matrix image of any group mapping onto the real
+  isometry group is connected.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Work first on the real phase space with alternating form $F$.
+  Each transvection $y\mapsto y+cF(v,y)v$ is joined to $1$ by varying
+  $c$. Suppose $Ax\ne x$. If $F(x,Ax)\ne0$, a transvection in
+  direction $x-Ax$ takes $Ax$ to $x$ while fixing every old fixed
+  vector. Otherwise choose $y$ with $F(Ax-x,y)\ne0$. Both $v=Ay-y$
+  and $A^{-1}v$ are perpendicular to the fixed space. Among them and
+  their sum there is a direction pairing nontrivially with both $x$
+  and $Ax$. One preliminary transvection now reduces to the first
+  case. Induction on the codimension of the fixed space proves path
+  connectedness. In an adapted frame the real alternating form is
+  $\langle \mathrm{turn}(x),y\rangle$. Complexifying gives exactly
+  the isometries commuting with $J$, since a real symplectic matrix
+  preserves the complex form by bilinearity and each real isometry
+  is determined by its values on the frame. Realification in the
+  chosen defining coordinates is continuous.
+\end{proof}
+
+\begin{corollary}[Quadraticity in (7.13)]
+  \label{cor:open_quadratic_7_13}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.quadratic_linear, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.quadratic_cover, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.quadratic_faithful, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.quadratic_metaplectic}
+  \leanok
+  \uses{lem:open_quadratic_block, lem:open_quadratic_symplectic, thm:open_normalized_7_5}
+  In Theorem~\ref{thm:open_normalized_7_5}, set
+  $\chi(g)=\psi(g^\square)$ as in (7.13). The quadraticity hypothesis
+  follows for faithful ambient matrix actions. It also follows for an
+  ambient double cover when the middle action is the defining action
+  from a surjection onto the symplectic group of (4.3).
+\end{corollary}
+\begin{proof}
+  \leanok
+  The plane block of the diagonal element acts by the middle matrix
+  and the identity on the two summands. Its determinant has absolute
+  value one. In the faithful case apply Lemma~\ref{lem:open_quadratic_block}.
+  For a double cover apply its identity-component assertion to
+  $\psi^2$, which kills the matrix kernel. The block image is connected
+  by Lemma~\ref{lem:open_quadratic_symplectic}. This requires no choice
+  of continuous lifts. Genuineness of the two inducing factors still
+  enters the separate overlap condition in Theorem~\ref{thm:open_normalized_7_5}.
+\end{proof}
+
+\begin{lemma}[Projected Cayley charts for finite matrix covers]
+  \label{lem:open_cayley_frame}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Cayley.derivative, BMSZ.Analysis.OpenCell.Compact.Cayley.proj_inj, BMSZ.Analysis.OpenCell.Compact.Cayley.germ, BMSZ.Analysis.OpenCell.Compact.Cayley.skew_forward, BMSZ.Analysis.OpenCell.Compact.Cayley.group_back, BMSZ.Analysis.OpenCell.Compact.Cayley.stable, BMSZ.Analysis.OpenCell.Compact.Cayley.curve, BMSZ.Analysis.OpenCell.Compact.Cayley.frame_of_lie}
+  \leanok
+  \uses{lem:open_matrix_product}
+  Suppose a Hausdorff group maps continuously and properly, with
+  finite kernel, to the matrix algebra of a finite-dimensional real
+  vector space. For an image preserving a bilinear form and commuting
+  with extra linear operators, let $\mathfrak l$ be the corresponding
+  space of skew operators commuting with those operators. A linear
+  projection onto $\mathfrak l$ separates group elements near $1$.
+  If the full matrix group is covered, linear families of tangent
+  vectors lift to continuous germs whose matrices have the given
+  strict derivative. This also holds for a covered subspace stabilizer
+  with tangent vectors preserving that subspace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Cayley map $C(X)=(1+X/2)(1-X/2)^{-1}$ has derivative $1$
+  at $0$, and inverse $2(g-1)(g+1)^{-1}$ near $1$. Expanding the
+  form on the two factors proves skewness and preservation in the
+  two directions. Invertible operators preserving a subspace restrict
+  to isomorphisms there. Project $C(X)$ onto $\mathfrak l$ and
+  apply the inverse function theorem. The finite kernel gives local
+  injectivity upstairs. Properness makes the matrix map closed,
+  so the saturation of an open identity neighbourhood by the kernel
+  has open image relative to the matrix image. Choosing a lift inside
+  an injectivity neighbourhood therefore gives continuity at the
+  base point.
+\end{proof}
+
+\begin{lemma}[Transverse factorization from the defining form]
+  \label{lem:open_cayley_transverse}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.graph_pair_left, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.graph_pair_right, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.compressed_mem, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.residual_flag, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.transverse}
+  \leanok
+  \uses{lem:open_cayley_frame, lem:open_siegel_image}
+  In the matrix models of Theorem~\ref{thm:open_normalized_7_5}
+  with finite kernels the tangent map of $P\times H\to J$ has a
+  linear right inverse. The transverse chart of
+  Theorem~\ref{thm:open_transverse_7_5} can be chosen so that both
+  factor matrices are strictly differentiable at zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the isometric middle inclusion $j:U\to D$ set
+  $k(v)=(j^\dagger v,v)$ and $r(u,v)=v-ju$. Stability of $j(U)$
+  under the form operator and transpose stability of the extra
+  operators show that $k,r$ intertwine the extra actions and are
+  adjoint for the defining forms on $D$ and $U^-\oplus D$.
+  Thus $Z=rXk$ is an infinitesimal isometry of $D$. On the plane
+  vectors $(u,ju+\ell z)$ one has $k(ju+\ell z)=(u,ju+\ell z)$.
+  Consequently $X-\operatorname{diag}(0,Z)$ takes the plane into
+  the middle diagonal. Lift these two families by the preceding
+  lemma. The product derivative is the inclusion of the full tangent
+  space, so the projected chart has invertible derivative.
+\end{proof}
+
+\begin{corollary}[Automatic character derivatives in Theorem 7.5]
+  \label{cor:open_cayley_input}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Cayley.smooth_add, BMSZ.Analysis.OpenCell.Compact.Cayley.smooth_root, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.axis_cont, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.near_axis, BMSZ.Analysis.OpenCell.Compact.Siegel.Datum.Parabolic.matrix_derivative, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.smooth_at_matrix, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.transverse_input}
+  \leanok
+  \uses{lem:open_quadratic_block, lem:open_cayley_transverse, thm:open_normalized_7_5}
+  With finite defining kernels, the common transverse chart and
+  differentiability of both normalized inducing characters on its
+  left factor follow from the other matrix and continuity hypotheses
+  of Theorem~\ref{thm:open_normalized_7_5}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Raise a continuous character to the order of the matrix kernel.
+  The resulting character is trivial on the kernel. Near $1$ it
+  agrees, by the open subgroup in Lemma~\ref{lem:open_quadratic_block},
+  with its restriction $\beta$ to the scalar block $e^t I$ at
+  $t=\log|\det_{\mathbb R} A|/\dim_{\mathbb R}U_P$, where $U_P$ is
+  the induction plane. In dimension zero take $t=0$.
+  Properness gives continuity of $\beta$ independently of the
+  lifts of scalar matrices. Write $F(x)=\int_0^x\beta(t)\,dt$.
+  Since $F'(0)=1$, some $F(r)\ne0$, and
+  $\beta(x)=(F(x+r)-F(x))/F(r)$ proves differentiability.
+  The local inverse of the power map at $1$ gives the desired
+  assertion for the original character.
+\end{proof}
+
+\begin{lemma}[One-parameter groups on finite matrix covers]
+  \label{lem:open_parameter_direction}
+  \lean{BMSZ.Analysis.OpenCell.Compact.OneParam.stabilize, BMSZ.Analysis.OpenCell.Compact.OneParam.global, BMSZ.Analysis.OpenCell.Compact.OneParam.lift, BMSZ.Analysis.OpenCell.Compact.OneParam.differentiable, BMSZ.Analysis.OpenCell.Compact.OneParam.exponential, BMSZ.Analysis.OpenCell.Compact.OneParam.smooth}
+  \leanok
+  \uses{lem:open_cayley_frame}
+  Every continuous one-parameter subgroup in the image of a proper
+  finite-kernel matrix representation of a Hausdorff group lifts to a
+  continuous one-parameter subgroup. The matrix of any continuous
+  one-parameter subgroup is an exponential.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the germ through $1$ by Lemma~\ref{lem:open_cayley_frame}.
+  Local injectivity gives the addition law for small arguments.
+  For this lift $v$, the sequence $v(t/2^n)^{2^n}$ stabilizes,
+  and its eventual value agrees locally with $v$. Taking $n$ large
+  enough for both arguments gives the addition law everywhere since
+  the two small lifts commute. For any continuous matrix subgroup
+  $\beta$ let $F(t)=\int_0^t\beta(s)\,ds$. Since $F'(0)=1$, the
+  matrix $F(r)/r$ is invertible for small nonzero $r$. The formula
+  $\beta(t)=(F(t+r)-F(t))F(r)^{-1}$ proves differentiability.
+  Putting $X=\beta'(0)$ gives $\beta'=\beta X$, so
+  $\beta(t)\exp(-tX)$ has zero derivative and equals the identity.
+\end{proof}
+
+\begin{lemma}[Products of lifted exponentials]
+  \label{lem:open_parameter_frame}
+  \lean{BMSZ.Analysis.OpenCell.Compact.OneParam.exp_preserves, BMSZ.Analysis.OpenCell.Compact.OneParam.word_sum, BMSZ.Analysis.OpenCell.Compact.OneParam.word, BMSZ.Analysis.OpenCell.Compact.OneParam.full_chart, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.target_chart, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.compact_chart}
+  \leanok
+  \uses{lem:open_parameter_direction, lem:open_matrix_product, lem:open_cayley_frame}
+  For the full target matrix group $H$ and the compact subgroup of
+  the larger group $J$ covering precisely its orthogonal matrices,
+  the product coordinates and smooth matrix retractions used in
+  extension by zero exist for the set of all continuous one-parameter
+  subgroups, provided the defining kernels are finite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the space of skew operators commuting with the extra actions,
+  intersected in the compact case with the skew operators for the
+  positive definite inner product. The exponentials of these
+  operators preserve the required forms by differentiation and
+  commute with the extra actions. Lift the exponentials of a basis.
+  The product with the corresponding linear coordinates as parameters
+  has strict derivative the inclusion of the skew space at zero.
+  Composing with the projected Cayley chart and applying local
+  inversion supplies the smooth retraction.
+\end{proof}
+
+\begin{theorem}[Theorem 7.5 with the defining matrix data]
+  \label{thm:open_defining_7_5}
+  \lean{BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.DefiningType, BMSZ.Analysis.OpenCell.Compact.Diagonal.Forms.quadratic_type, BMSZ.Analysis.OpenCell.Compact.defining_7_5}
+  \leanok
+  \uses{lem:open_parameter_frame, lem:open_extension_ordinary, cor:open_cayley_input, lem:open_radical_lift, cor:open_quadratic_7_13, thm:open_normalized_7_5}
+  In Theorem~\ref{thm:open_normalized_7_5} assume the indicated
+  faithful or metaplectic defining data, a finite defining kernel
+  in $H$ contained in the small parabolic, and a faithful compact
+  inclusion covering the orthogonal matrices in $J$. Assume the
+  radical acts faithfully as specified there. The product charts for
+  $H$ and the ambient compact group, their matrix smoothness,
+  transverse coordinates, character derivatives, radical lift and
+  quadratic identity then follow from these data. The remaining
+  compact-picture, representation and growth hypotheses still
+  apply. The conclusions give the two ambient pairings and the
+  integral presentation of the induced target.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:open_parameter_frame} for both products and
+  Lemma~\ref{lem:open_extension_ordinary} to express the scalar
+  smooth-vector condition in these coordinates. Continuous
+  homomorphisms and pointwise inversion carry one-parameter
+  subgroups to one-parameter subgroups. Use
+  Corollary~\ref{cor:open_cayley_input} for both characters,
+  Lemma~\ref{lem:open_radical_lift} for the small parabolic, and
+  Corollary~\ref{cor:open_quadratic_7_13} for the diagonal character.
+  Apply Theorem~\ref{thm:open_normalized_7_5}.
+\end{proof}
