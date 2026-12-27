@@ -1,0 +1,66 @@
+import CombUnipotent.Theory.StandardOnto
+
+/-! # Recover the full-group section comparison and read its target label -/
+
+noncomputable section
+
+namespace BMSZ.Theory
+open Analysis (Kind)
+open DualPart Orbit Counting Counting.BlockSigns
+open scoped Classical
+
+open Construction
+open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
+open scoped ComplexConjugate
+
+open Counting.Continuation Module CharacterSpace
+open scoped TensorProduct
+namespace Langlands
+variable {D : LocalData} [LocalAssumptions D]
+    {P : WallProduct} {q : Standards P}
+    {G M J N : Type} [Group G] [Group M] [Group N]
+    {r : SmallStandards D q J M G}
+variable {xs : DualPart} {s : Kind} {z : Signs} {h : DualOrbit xs (root s)}
+    {T T' : Tower} {C : Charts T} {C' : Charts T'} {L : A.Linear}
+    {u : AmbientInduction D C h z L} {a : PureSections C' u.bad r}
+    {X : CharacterSpace (T.G s (reduced xs s z))} {B : X.Block P.R}
+    {m : OrdinaryStandards r N (T.G s z)}
+
+namespace OrdinaryStandards
+namespace Family
+variable (v : Family u a m B)
+
+variable (e : u.Tested) (hf : Fits xs s z)
+    (hc : Connected D (C.Unip xs s z) xs s z .I)
+    (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
+
+def realized : Realized u a m B where
+  method := v.method
+  atlas := v.atlas
+  right := v.right
+  whole := v.whole e hf hc hr
+  ind := v.ind
+  member := v.member
+  ordinary := v.ordinary
+  iso := v.iso
+
+include v e hf hc hr in
+theorem models (ht : twists (good xs s) s = 1) : StandardSections.Models u :=
+  (v.realized e hf hc hr).models ht hc hr
+
+/-- The character-theoretic target and the class obtained by cutting
+the actual induction have the same label in the entire block. -/
+theorem read (t : L.model.U × C.Residual xs s z) :
+    (v.whole e hf hc hr).index (v.atlas s z) (v.output e t) = v.label t :=
+  ((v.whole e hf hc hr).index_iff _ _ _).mpr ⟨v.identifies t⟩
+
+theorem graph (t : L.model.U × C.Residual xs s z) (b : C.Unip xs s z) :
+    (v.whole e hf hc hr).index (v.atlas s z) b = v.label t ↔ b.val = u.ind t := by
+  rw [← v.read e hf hc hr,((v.whole e hf hc hr).index (v.atlas s z)).injective.eq_iff]
+  exact Subtype.ext_iff
+
+end Family
+end OrdinaryStandards
+end Langlands
+
+end BMSZ.Theory
