@@ -37,7 +37,7 @@ theorem kernelEnd_succ_le (e : Module.End ℂ V) (n : ℕ) (a : ℂ) :
   intro x hx
   rw [C.mem_kernelEnd] at hx ⊢
   obtain ⟨he, hs, u, hu⟩ := hx
-  exact ⟨he, hs, e u, by rwa [pow_succ, Module.End.mul_apply] at hu⟩
+  exact ⟨he, hs, e u, by rwa [pow_succ, mul_apply_eq_comp] at hu⟩
 
 /-- Grade a of the quotient P_{n+1}(e). Index zero counts length-one chains. -/
 abbrev kernelEndPiece (e : Module.End ℂ V) (n : ℕ) (a : ℂ) :=
@@ -144,7 +144,7 @@ theorem bilAdjoint_intertwine_pow (n : ℕ) (y : W) :
       (C.momentLeft D f ^ n) (C.bilAdjoint D f y) := by
   induction n with
   | zero => simp
-  | succ n ih => rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply,
+  | succ n ih => rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp,
       C.bilAdjoint_intertwine, ih]
 
 theorem momentRight_pow_apply (n : ℕ) (x : V) :
@@ -152,7 +152,7 @@ theorem momentRight_pow_apply (n : ℕ) (x : V) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, ih]
+    rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, ih]
     rfl
 
 /-- The two moments are simultaneously nilpotent, even for degenerate image. -/
@@ -162,13 +162,13 @@ theorem isNilpotent_momentLeft_iff :
   · rintro ⟨n, hn⟩
     refine ⟨n + 1, ?_⟩
     ext y
-    rw [pow_succ, Module.End.mul_apply]
+    rw [pow_succ, mul_apply_eq_comp]
     change (C.momentRight D f ^ n) (f (C.bilAdjoint D f y)) = 0
     rw [C.momentRight_pow_apply, hn, LinearMap.zero_apply, map_zero]
   · rintro ⟨n, hn⟩
     refine ⟨n + 1, ?_⟩
     ext x
-    rw [pow_succ, Module.End.mul_apply]
+    rw [pow_succ, mul_apply_eq_comp]
     change (C.momentLeft D f ^ n) (C.bilAdjoint D f (f x)) = 0
     rw [← C.bilAdjoint_intertwine_pow, hn, LinearMap.zero_apply, map_zero]
 
@@ -242,11 +242,11 @@ theorem mem_kernelEnd_succ_iff (hd : C.IsHoweDual D) (hf : f ∈ C.polarization 
       ((range f).smul_mem a hy) (hs.trans (map_smul _ _ _).symm), f x, ?_⟩
     rw [C.momentRight_pow_apply]
     apply hi ⟨_, rfl⟩ hy
-    rwa [pow_succ', Module.End.mul_apply] at hx
+    rwa [pow_succ', mul_apply_eq_comp] at hx
   · rintro ⟨he, hs, z, hz⟩
     obtain ⟨x, hx⟩ := C.exists_range_projection D f hk z
     refine ⟨by rw [he, map_zero], by rw [hs, map_smul], x, ?_⟩
-    rw [pow_succ, Module.End.mul_apply, ← hz, C.bilAdjoint_intertwine_pow, ← hx]
+    rw [pow_succ, mul_apply_eq_comp, ← hz, C.bilAdjoint_intertwine_pow, ← hx]
     rfl
 
 /-- Any kernel end of positive depth is already in the image of f. -/
@@ -254,7 +254,7 @@ theorem kernelEnd_succ_le_range (n : ℕ) (a : ℂ) :
     D.kernelEnd (C.momentRight D f) (n + 1) a ≤ range f := by
   intro y hy
   obtain ⟨_, _, z, rfl⟩ := (D.mem_kernelEnd _ _ _ _).mp hy
-  rw [pow_succ', Module.End.mul_apply]
+  rw [pow_succ', mul_apply_eq_comp]
   exact C.momentRight_mem_range D f _
 
 /-- The complete graded kernel filtration in the image of f. -/
@@ -266,7 +266,7 @@ def kernelEndEquiv (hd : C.IsHoweDual D) (hf : f ∈ C.polarization D)
     (fun _ hy ↦ C.mem_kernelEnd_succ_iff D f hd hf hk n a hy)
   intro y hy
   obtain ⟨_, _, x, hx⟩ := (C.mem_kernelEnd _ _ _ _).mp hy
-  rw [pow_succ', Module.End.mul_apply] at hx
+  rw [pow_succ', mul_apply_eq_comp] at hx
   exact ⟨_, hx⟩
 
 theorem kernelEndEquiv_apply (hd : C.IsHoweDual D) (hf : f ∈ C.polarization D)
@@ -371,10 +371,10 @@ theorem descent_multiplicity (hd : C.IsHoweDual D) (hf : f ∈ C.polarization D)
   have hk := (C.range_nondegenerate_iff D f).mp hn
   cases n with
   | zero =>
-    rw [if_pos rfl, C.descent_grade_finrank D f hd hf hk, Nat.add_sub_cancel_left]
+    rw [ite_eq_left rfl, C.descent_grade_finrank D f hd hf hk, Nat.add_sub_cancel_left]
     exact C.kernelEndPiece_zero_finrank D f hd hf hk a
   | succ n =>
-    rw [if_neg (Nat.succ_ne_zero _), add_zero]
+    rw [ite_eq_right (Nat.succ_ne_zero _), add_zero]
     exact C.kernelEndPiece_finrank D f hd hf hk n a
 
 end FirstRow
@@ -383,11 +383,11 @@ end Forward
 
 section Quotient
 
-variable {e : Module.End ℂ V} (he : e ∈ C.p)
+variable {e : Module.End ℂ V} (hg : e ∈ C.g)
 
 /-- The form on V/ker e used to reconstruct a map with left moment e.
 Skew-adjointness makes the first variable well defined modulo the kernel. -/
-def descentForm : LinearMap.BilinForm ℂ (V ⧸ ker e) := by
+def quotientForm : LinearMap.BilinForm ℂ (V ⧸ ker e) := by
   let E := (range e).subtype.comp e.quotKerEquivRange.toLinearMap
   let F := (LinearMap.comp (LinearMap.flip C.B) E).flip
   refine (ker e).liftQ F ?_
@@ -397,27 +397,42 @@ def descentForm : LinearMap.BilinForm ℂ (V ⧸ ker e) := by
   intro y
   obtain ⟨u, rfl⟩ := (ker e).mkQ_surjective y
   change C.B x (e u) = 0
-  simpa only [mem_ker.mp hx, BilinForm.zero_left, zero_add] using he.1 x u
+  simpa only [mem_ker.mp hx, BilinForm.zero_left, zero_add] using hg x u
 
-theorem descentForm_apply (x y : V) :
-    C.descentForm he ((ker e).mkQ x) ((ker e).mkQ y) = C.B x (e y) := rfl
+theorem quotientForm_apply (x y : V) :
+    C.quotientForm hg ((ker e).mkQ x) ((ker e).mkQ y) = C.B x (e y) := rfl
 
-theorem descentForm_swap (x y : V ⧸ ker e) :
-    C.descentForm he y x = -C.ε * C.descentForm he x y := by
+theorem quotientForm_swap (x y : V ⧸ ker e) :
+    C.quotientForm hg y x = -C.ε * C.quotientForm hg x y := by
   obtain ⟨u, rfl⟩ := (ker e).mkQ_surjective x
   obtain ⟨v, rfl⟩ := (ker e).mkQ_surjective y
-  rw [C.descentForm_apply, C.descentForm_apply, C.B_swap (e u),
-    add_eq_zero_iff_eq_neg.mp (he.1 u v), mul_neg, neg_mul]
+  rw [C.quotientForm_apply, C.quotientForm_apply, C.B_swap (e u),
+    add_eq_zero_iff_eq_neg.mp (hg u v), mul_neg, neg_mul]
 
-theorem descentForm_nondegenerate : (C.descentForm he).Nondegenerate := by
-  have hr : ∀ y, (∀ x, C.descentForm he x y = 0) → y = 0 := by
+theorem quotientForm_nondegenerate : (C.quotientForm hg).Nondegenerate := by
+  have hr : ∀ y, (∀ x, C.quotientForm hg x y = 0) → y = 0 := by
     intro y hy
     obtain ⟨u, rfl⟩ := (ker e).mkQ_surjective y
     apply (Submodule.Quotient.mk_eq_zero _).mpr
     rw [mem_ker]
     exact C.nondegenerate.2 _ (fun x ↦ hy ((ker e).mkQ x))
   refine ⟨fun x hx ↦ hr x fun y ↦ ?_, hr⟩
-  rw [C.descentForm_swap he x y, hx y, mul_zero]
+  rw [C.quotientForm_swap hg x y, hx y, mul_zero]
+
+variable {e : Module.End ℂ V} (he : e ∈ C.p)
+
+/-- The graded case uses the same bilinear form as the full moment map. -/
+def descentForm : LinearMap.BilinForm ℂ (V ⧸ ker e) := C.quotientForm he.1
+
+theorem descentForm_apply (x y : V) :
+    C.descentForm he ((ker e).mkQ x) ((ker e).mkQ y) = C.B x (e y) := rfl
+
+theorem descentForm_swap (x y : V ⧸ ker e) :
+    C.descentForm he y x = -C.ε * C.descentForm he x y :=
+  C.quotientForm_swap he.1 x y
+
+theorem descentForm_nondegenerate : (C.descentForm he).Nondegenerate :=
+  C.quotientForm_nondegenerate he.1
 
 /-- The grading on V/ker e is the negative of the original grading. -/
 def descentGrading : Module.End ℂ (V ⧸ ker e) := by
