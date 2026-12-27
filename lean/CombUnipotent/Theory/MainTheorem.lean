@@ -95,6 +95,12 @@ inductive Table21 (D : LocalData) [LocalAssumptions D] : UnipotentPacket → Opt
       {h : DualOrbit xs (root s)} (g : ConstructionModel D C) (e : PacketInput D C h z) :
       Table21 D (.other C xs s z) (Construction.count? xs s z)
 
+/-- The verification target, using the definition of unitarizability.
+Keep it separate from the expanded conclusion below. -/
+def Table21.UnitarityStatement : Prop :=
+  ∀ {D : LocalData} [LocalAssumptions D] {P : UnipotentPacket} {n : Option ℕ},
+    Table21 D P n → ∀ a : P.U, UnitaryLift.Unitarizable (P.rep a)
+
 variable {D : LocalData} [LocalAssumptions D] {P : UnipotentPacket} {n : Option ℕ}
   (d : Table21 D P n)
 include d
@@ -112,5 +118,8 @@ theorem theorem_2_1 (a : P.U) :
     ∃ Q : Hermitian (P.rep a).V, Continuous (fun u : (P.rep a).V × (P.rep a).V ↦ Q.B u.1 u.2) ∧
       Q.Definite 1 ⊤ ∧ ∀ (g : P.G) x y, Q.B ((P.rep a).act g x) ((P.rep a).act g y) = Q.B x y :=
   d.count_and_form.2 a
+
+
+example : Table21.UnitarityStatement := @theorem_2_1
 
 end BMSZ.Theory
