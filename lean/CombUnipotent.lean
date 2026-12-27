@@ -645,3 +645,9 @@ import CombUnipotent.Unitary.MomentTrace
 import CombUnipotent.Unitary.Opposition
 import CombUnipotent.Unitary.Negate
 import CombUnipotent.Unitary.FullColumn
+import CombUnipotent.Unitary.InverseProfile
+import CombUnipotent.Unitary.TowerSigns
+import CombUnipotent.Unitary.TowerDefect
+import CombUnipotent.Unitary.StringForm
+import CombUnipotent.Unitary.StringIndex
+import CombUnipotent.Unitary.StringRealization
