@@ -1080,3 +1080,9 @@ import CombUnipotent.Cayley.Sum
 import CombUnipotent.Cayley.Coincidence
 import CombUnipotent.Cayley.Transport
 import CombUnipotent.Cayley.Realize
+import CombUnipotent.Cayley.Action
+import CombUnipotent.Cayley.Primitive
+import CombUnipotent.Cayley.Project
+import CombUnipotent.Cayley.Difference
+import CombUnipotent.Cayley.Frame
+import CombUnipotent.Cayley.Isometry
