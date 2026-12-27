@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.InductionSmallEvaluation
-import CombUnipotent.Theory.DistributionVirtual
+import CombUnipotent.Theory.ConstantTermStandards
 
 /-! # Construct the bad factor on the wall by a normalized constant term -/
 
@@ -34,7 +34,7 @@ structure SmallStandards (D : LocalData) (s : Standards P) (J M G : Type)
   tgt : p.target ∈ D.characters G
   linear : p.source.Block J
   bad : p.target.Block P.U
-  models : ∀ i, p.Virtual linear.π bad.π (ev (s.linear i))
+  models : ∀ i, p.Presentation D linear.π bad.π (ev (s.linear i))
     (P.b.irr.repr (P.b.ev (s.small i)))
 
 namespace SmallStandards
