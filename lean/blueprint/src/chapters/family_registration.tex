@@ -2,9 +2,9 @@
 \label{chap:family_registration}
 
 The step in Proposition~\ref{prop:scoped_plan} uses the registered
-history of the tail. In this chapter the data are given for every
-series, so they apply in particular to that history. Keeping the
-series supplies the actual topology of the source, including
+history of the tail. The input may be given on every series or
+just on the histories in the specified scope. In either case the
+underlying series supplies the topology of the source, including
 the moderate growth proved in Proposition~\ref{prop:gw_growth}.
 We fix a partial cycle invariant at each stage
 before choosing a representation. The restriction concerns the
@@ -65,6 +65,7 @@ allowed stabilizer fibres and does not prescribe their support.
 
 \begin{corollary}[Registration of the rows]
   \label{cor:family_register}
+  \lean{BMSZ.Theory.LiftDomain, BMSZ.Theory.LiftDomain.Accepts, BMSZ.Theory.LiftDomain.Accepts.series, BMSZ.Theory.LiftDomain.Accepts.of_history, BMSZ.Theory.LiftDomain.Registered, BMSZ.Theory.Stages.History.mono}
   \lean{BMSZ.Theory.FamilyRow, BMSZ.Theory.FamilyRow.model, BMSZ.Theory.FamilyPlan, BMSZ.Theory.FamilyPlan.register, BMSZ.Theory.FamilyPlan.model}
   \leanok
   \uses{thm:family_fixed,lem:scoped_theory,prop:scoped_plan,thm:scoped_good}
@@ -77,7 +78,10 @@ allowed stabilizer fibres and does not prescribe their support.
 \end{corollary}
 \begin{proof}
   \leanok
-  Obtain the preceding result from the shorter sequence. Apply
+  A registered history supplies both possible inputs. Enlarging
+  the scope preserves the history by induction on its length,
+  since each recorded registration is still valid. Obtain the
+  preceding result from the underlying series. Apply
   Theorem~\ref{thm:family_fixed} on the large rows. The target
   orbit of the selected summand is the orbit of the current
   painting, so the fixed assignment on that stage is exactly

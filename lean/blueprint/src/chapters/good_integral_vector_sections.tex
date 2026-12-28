@@ -1,0 +1,66 @@
+\chapter{Construction of the smaller open-cell models}
+\label{chap:good_integral_vector_sections}
+
+\begin{lemma}[Scalarization on compact sets]
+  \label{lem:gi_vector_local}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.VectorGraph.bundle, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.localizes, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.scalar_values}
+  \leanok
+  \uses{thm:gi_vector_full,cor:gi_average_bundle,thm:gi_sw_space}
+  Use the Witt stabilizer $S$ and a normalized character
+  $\theta$ with its polynomial bound. Suppose the quotient
+  projection is continuous and the bundle trivializations have
+  smooth matrix lifts and normalized transitions.
+  Let $z$ be a vector section in the graph and $\ell$ a
+  continuous linear functional on the coefficient space.
+  On each compact subset of $H$ the scalar function
+  $\ell(z_\varnothing)$ agrees with a member of the
+  quotient of the full Schwartz space by the kernel of averaging.
+  Every member of this scalar quotient is smooth on products
+  of one-parameter subgroups and satisfies the $S$-law.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a lifted chart the scalarization is smooth by
+  Theorem~\ref{thm:gi_vector_full}. If $x=sy$, apply
+  $\ell$ to $\theta(s^{-1})z_\varnothing(x)=z_\varnothing(y)$.
+  Multiplying by the normalized transition factor gives
+  the scalar transition law. Now apply
+  Corollary~\ref{cor:gi_average_bundle}.
+  For a member of the quotient, smoothness follows by
+  differentiation of the average, and equivariance follows
+  by left invariance of the Haar measure of $S$.
+\end{proof}
+
+\begin{theorem}[Simultaneous realization]
+  \label{thm:gi_vector_sections}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.VectorGraph.reindex, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.Index, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.zeroIndex, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.source, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.sections, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.conjugate}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.small_sections}
+  \leanok
+  \uses{lem:gi_vector_local,lem:gi_vector_probe,thm:gi_vector_model,thm:gi_source,lem:gi_small}
+  For a complete predecessor space $E$ and a natural inducing
+  character $\psi$, take the quotient projection and bundle
+  charts of the preceding lemma for both $\psi$ and
+  $\psi^{-1}$ with the same underlying charts. Then the
+  two smaller models of Lemma~\ref{lem:gi_small} exist.
+  Their source is a single full Schwartz space. The
+  representation on the fixed sections of the first model
+  is the one supplied to the open-cell comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:gi_vector_model} to $E$ and to
+  its conjugate with the respective normalized characters.
+  Use one Haar measure, one compact exhaustion, and one
+  finite set of detecting directions. For each model take
+  as scalar space the quotient by its own averaging kernel.
+  The point values and the local scalar representatives
+  come from Lemma~\ref{lem:gi_vector_local}. The graph
+  seminorms agree with the required suprema by
+  Lemma~\ref{lem:gi_vector_probe}. Index the two families
+  by their product, pulling each back by its projection.
+  Both projections are surjective, since the zero seminorm
+  is available on either coefficient space. This leaves
+  the two topologies unchanged. Apply Theorem~\ref{thm:gi_source}
+  to the resulting section spaces. For a preceding series,
+  completeness is part of the preceding induction conclusion.
+\end{proof}

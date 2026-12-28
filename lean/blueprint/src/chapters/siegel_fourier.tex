@@ -1,0 +1,138 @@
+\chapter{The determinant on the rank-one compact picture}
+\label{chap:siegel_fourier}
+
+We continue the $C^*$ case of JAMS Lemma~7.9(d) at $k=2$.
+We verify the trigonometric-polynomial description used in
+Theorem~\ref{thm:sg_empty_rallis} for the given smooth scalar sections.
+Write $K$ for the maximal compact subgroup of the doubled group,
+$X$ for the chosen null plane, and $P$ for its stabilizer. Let
+$D(a)$ be the determinant of $a\in K$ on the $+i$ eigenspace $V^+$
+of $L$.
+
+\begin{lemma}[The compact stabilizer]
+  \label{lem:sg_fourier_kernel}
+  \lean{BMSZ.Theory.SiegelFourier.transforms}
+  \lean{BMSZ.Theory.SiegelFourier.form, BMSZ.Theory.SiegelFourier.form_apply, BMSZ.Theory.SiegelFourier.form_plus, BMSZ.Theory.SiegelFourier.alternating, BMSZ.Theory.SiegelFourier.form_witness, BMSZ.Theory.SiegelFourier.L_plus, BMSZ.Theory.SiegelFourier.L_proj}
+  \lean{BMSZ.Theory.SiegelFourier.minus_ext, BMSZ.Theory.SiegelFourier.commutes, BMSZ.Theory.SiegelFourier.stabilizer}
+  \lean{BMSZ.Theory.SiegelFourier.symmetric, BMSZ.Theory.SiegelFourier.frame, BMSZ.Theory.SiegelFourier.kernel}
+  \uses{lem:sg_circle_grade}
+  \leanok
+  The equality $K\cap P=\ker D$ holds for every such plane.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project onto $X$ along $LX$ by $p$. On the two-dimensional complex
+  space $V^+$ define $A(u,v)=B(pu,v)$. The map $x\mapsto x-iLx$
+  identifies $X$ with $V^+$, and in these coordinates $A(x,y)$ is
+  $-i B(x,Ly)$. Symmetry of $B$ and $L^2=-1$ make this form
+  alternating. Its value on $x,Jx$ is nonzero for $x\ne 0$ by
+  positivity of the Hermitian form. Expanding in a basis gives
+  $A(au,av)=D(a)A(u,v)$.
+  Elements of $K\cap P$ commute with $p$, hence preserve $A$.
+  Conversely, if $D(a)=1$, the difference $p(au)-a(pu)$ belongs
+  to the $-i$ eigenspace of $L$ and pairs to zero with all of $V^+$.
+  Pairing the difference with its $J$-image proves that it vanishes.
+  Since $p(V^+)=X$, the element $a$ preserves $X$.
+\end{proof}
+
+\begin{lemma}[Scalar characters on the flag]
+  \label{lem:sg_fourier_powers}
+  \lean{BMSZ.Theory.SiegelFourier.vacuum, BMSZ.Theory.SiegelFourier.character, BMSZ.Theory.SiegelFourier.continuous, BMSZ.Theory.SiegelFourier.unitary}
+  \lean{BMSZ.Theory.SiegelFourier.power, BMSZ.Theory.SiegelFourier.nonzero, BMSZ.Theory.SiegelFourier.cont, BMSZ.Theory.SiegelFourier.order, BMSZ.Theory.SiegelFourier.smooth}
+  \lean{BMSZ.Theory.SiegelFourier.inducing, BMSZ.Theory.SiegelFourier.translate, BMSZ.Theory.SiegelFourier.eigenfunction, BMSZ.Theory.SiegelFourier.exists_weight}
+  \lean{BMSZ.Theory.SiegelFourier.fibres, BMSZ.Theory.SiegelFourier.factors}
+  \uses{lem:sg_fourier_kernel,lem:sg_rank_one_signs}
+  \leanok
+  The determinant $D$ is a continuous unitary character.
+  For every natural inducing character, the compact picture contains
+  $D^m$ for each $m\in\mathbb Z$. Both the scalar functions and
+  the orbit maps of all sections are constant on fibres of $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $(0,2)$ vacuum realizes $D$, giving continuity, multiplicativity
+  and norm one. The normalized inducing character is positive real
+  and has norm one on the compact stabilizer, hence is trivial there.
+  All powers $D^m$ satisfy the left transformation law. A continuous
+  character restricted to a one-parameter subgroup is differentiable.
+  Successive right derivatives are constant multiples of the
+  character, so these functions satisfy the smoothness requirement
+  at every order. Evaluation at $1$ detects their nonvanishing.
+  Finally $D(a)=D(b)$ gives $ab^{-1}\in K\cap P$. Apply the left
+  transformation law first at $a,b$, then at $ra,rb$ for every
+  $r\in K$.
+\end{proof}
+
+\begin{lemma}[Uniqueness on the compact image]
+  \label{lem:sg_fourier_unique}
+  \lean{BMSZ.Theory.SiegelFourier.mode, BMSZ.Theory.SiegelFourier.moments, BMSZ.Theory.SiegelFourier.mem_moments, BMSZ.Theory.SiegelFourier.shift, BMSZ.Theory.SiegelFourier.bounded, BMSZ.Theory.SiegelFourier.closed}
+  \lean{BMSZ.Theory.SiegelFourier.onto, BMSZ.Theory.SiegelFourier.stable, BMSZ.Theory.SiegelFourier.unique}
+  \leanok
+  Let $\chi$ be a continuous unitary character of a compact group
+  with finite Haar measure. A continuous function $f$ constant on
+  fibres of $\chi$ is zero if $\int_K\chi^m f=0$ for every integer $m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The common kernel of these functionals on $C(K)$ is closed by
+  the uniform bound on the compact pairing. Shifting $m$ shows
+  stability under multiplication by $\chi$ and $\overline{\chi}$.
+  By complex Stone--Weierstrass on the compact set $\chi(K)$,
+  multiplication by any continuous function pulled back from that
+  set preserves the kernel. The map onto $\chi(K)$ is a quotient
+  map, so $\overline f$ is such a pullback. The zeroth moment of
+  $|f|^2$ is zero, which implies the claim by positivity of Haar
+  measure on nonempty open sets.
+\end{proof}
+
+\begin{proposition}[Compact-finite vectors]
+  \label{prop:sg_fourier_circle}
+  \lean{BMSZ.Theory.SiegelFourier.twisted, BMSZ.Theory.SiegelFourier.projection, BMSZ.Theory.SiegelFourier.exhaustive}
+  \lean{BMSZ.Theory.SiegelFourier.finite_map, BMSZ.Theory.SiegelFourier.orbit}
+  \lean{BMSZ.Theory.SiegelFourier.circle}
+  \uses{lem:sg_fourier_unique,lem:sg_fourier_powers}
+  \leanok
+  The compact-finite sections are precisely the finite sums of
+  determinant powers.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the finite-dimensional span of the orbit of $v$, the injective
+  map to $C(K)$ is a topological embedding. Continuity of translation
+  in $C(K)$ then gives continuity of every coordinate of the orbit.
+  Thus the coordinate integrals define an actual vector
+  \[
+    v_m=\int_K D(a)^m\,\tau(a)v\,da
+  \]
+  in this span. Left invariance gives it weight $-m$.
+  If a subspace contains every weight vector, any linear functional
+  on the quotient kills all $v_m$. The resulting scalar orbit
+  coefficient is continuous, factors through $D$, and has all moments
+  zero. Evaluate at the identity after applying
+  Lemma~\ref{lem:sg_fourier_unique}. Algebraic duality shows that
+  $v$ lies in the subspace. Each weight vector gives a multiple
+  of its determinant power by evaluation at the identity.
+\end{proof}
+
+\begin{theorem}[The rank-one comparison from Harish-Chandra theory]
+  \label{thm:sg_fourier_rallis}
+  \lean{BMSZ.Theory.SiegelFourier.HC, BMSZ.Theory.SiegelFourier.HC.data, BMSZ.Theory.SiegelFourier.HC.upper, BMSZ.Theory.SiegelFourier.HC.rallis}
+  \uses{prop:sg_fourier_circle,thm:sg_empty_rallis}
+  \leanok
+  For the given oscillator family with simple upper quotients, the
+  following Harish-Chandra inputs suffice for the exact sequence
+  of Lemma~7.9(d) at $k=2$. Use the dense compact-finite modules
+  with their normalized root actions as in
+  Lemma~\ref{lem:sg_rank_one_globalization}. Assume realization of
+  submodules of the two upper modules and the globalization facts
+  of that lemma.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:sg_fourier_circle} supplies the full
+  compact-finite decomposition of the scalar target, including the
+  two nonzero weights $1$ and $-1$. This verifies the remaining
+  compact-picture hypothesis of Theorem~\ref{thm:sg_empty_rallis}.
+  Its two upper images together give exactly the zero-mean space,
+  and the lower quotient is the explicitly constructed trivial line.
+\end{proof}

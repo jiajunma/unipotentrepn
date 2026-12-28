@@ -1,0 +1,143 @@
+\chapter{One predecessor for the geometric comparison}
+\label{chap:wavefront_fixed}
+
+Fix the real groups, covers, component characters and tensor
+models of the tower. We explain how to use one wavefront
+representative per natural character at each doubled row,
+through the integral attached to a Pieri label. The row
+chosen by the recursion can use a different realization of
+the oscillator.
+
+\begin{lemma}[The history used by the principal series]
+  \label{lem:wfx_history}
+  \lean{BMSZ.Theory.WavefrontRow.Prefix.of_earlier, BMSZ.Theory.WavefrontRow.Prefix.of_registered, BMSZ.Theory.WavefrontRow.Once.full, BMSZ.Theory.WavefrontRow.Once.sections}
+  \lean{BMSZ.Theory.WavefrontRow.Once.summand, BMSZ.Theory.WavefrontRow.Once.model}
+  \leanok
+  \uses{prop:scoped_plan,prop:gt_summands,prop:wfc_prefix,lem:wfc_once,thm:wfc_step,cor:family_register}
+  Let $p'$ be the tail of a painting $p$ of target dimension
+  at least two. A registered history for $p'$ on this tower
+  is a prefix in the sense of Proposition~\ref{prop:wfc_prefix}.
+  Under the wavefront hypothesis of Lemma~\ref{lem:wfc_once},
+  analytic charts for such histories give the geometric
+  comparisons at every required source. With the local inputs
+  of Theorem~\ref{thm:wfc_step} they yield a registered model
+  for the next row.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Forget the registrations except for the identification of
+  each large oscillator with the fixed tensor model. Induct on
+  the number of rows. At the empty painting retain the given
+  line. At each nonempty painting retain the series and, when
+  required, use the recorded characters, the preceding prefix
+  and the identity map of the recorded quotient. This gives
+  the prefix before any comparison at $p$. Thus the existence
+  condition in Lemma~\ref{lem:wfc_once} holds. Transfer the
+  geometric comparisons to this source and its analytic charts.
+  Apply Theorem~\ref{thm:wfc_step} at the prescribed powers.
+  The fixed readings and the result at $p'$ now give a row by
+  Corollary~\ref{cor:family_register}. No conclusion at $p$ has
+  entered the comparison.
+\end{proof}
+
+\begin{proposition}[Changing the list of characters]
+  \label{prop:wfx_flag}
+  \lean{BMSZ.Theory.GoodIntegral.FixedCells, BMSZ.Theory.GoodIntegral.OpenCells.fixed, BMSZ.Theory.GoodIntegral.FixedCells.transfer, BMSZ.Theory.GoodIntegral.FixedCells.charts}
+  \lean{BMSZ.Theory.GoodIntegral.each_character, BMSZ.Theory.GoodIntegral.transfer_once, BMSZ.Theory.GoodIntegral.Compared.fixed_sections, BMSZ.Theory.GoodIntegral.Compared.fixed_chart}
+  \leanok
+  \uses{lem:wfx_history,lem:gi_small,prop:gi_same_flag,prop:sg_indexed,prop:sg_comparison}
+  Fix a flag with a registered Siegel decomposition.
+  For every history in the fixed tower and every natural
+  character of this flag supply the smaller section models
+  of Lemma~\ref{lem:gi_small}. Assume the wavefront hypothesis
+  for the list of characters of the constructed scalar models.
+  The registered decomposition and the constructed models then
+  both give the required comparisons on those histories.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each natural character occurs in the constructed list by
+  Proposition~\ref{prop:sg_indexed}. Read the representative
+  at this character. Since the two flags agree, this works for
+  each entry of the registered list in its own order. The
+  source chosen for the whole list stays fixed. Pair the
+  smaller sections with the corresponding normalized scalar
+  models by Lemma~\ref{lem:gi_small}. Lemma~\ref{lem:wfx_history}
+  gives the charts on the registered list. On the constructed
+  spaces use Proposition~\ref{prop:gi_same_flag} to transfer
+  the decomposition itself.
+\end{proof}
+
+\begin{theorem}[The readings along the registered plan]
+  \label{thm:wfx_rows}
+  \lean{BMSZ.Theory.GoodIntegral.FixedData, BMSZ.Theory.GoodIntegral.OpenData.fixed, BMSZ.Theory.GoodIntegral.FixedData.oscillator, BMSZ.Theory.GoodIntegral.FixedData.siegel, BMSZ.Theory.GoodIntegral.FixedData.integrals}
+  \lean{BMSZ.Theory.GoodIntegral.ReadingsAt, BMSZ.Theory.GoodIntegral.FixedCells.readings, BMSZ.Theory.GoodIntegral.FixedFlags, BMSZ.Theory.GoodIntegral.FixedData.all_flags}
+  \leanok
+  \uses{prop:wfx_flag,thm:go_siegel,prop:sg_integrals,prop:imc_same,thm:imc_main,prop:wfv_analytic,cor:wfsg_det,thm:wfm_chart,thm:gi_open_packet}
+  In the group and oscillator catalog of Theorem~\ref{thm:go_siegel}
+  use the hypotheses of Proposition~\ref{prop:wfx_flag} on
+  each large row. The resulting plan $R_0$ gives the single
+  quotient integrations on every noninitial row and the
+  doubled comparisons in defining dimension at least two.
+  At its actual predecessor each permitted smaller section
+  space has the prescribed induced open multiplicities, for
+  all natural characters and all good filtrations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  First use the registered lists in Proposition~\ref{prop:wfx_flag}
+  to form the plan by Theorem~\ref{thm:go_siegel}. Use
+  Proposition~\ref{prop:sg_integrals} and
+  Theorem~\ref{thm:imc_main} for its quotients and signed
+  cycles. Its shorter histories lie in the fixed tower, so
+  the same flag also works with the constructed scalar
+  models. Proposition~\ref{prop:imc_same} compares both
+  integrations with the chosen metric. For any permitted
+  smaller model, Proposition~\ref{prop:wfv_analytic} identifies
+  its vector sections. Corollary~\ref{cor:wfsg_det} transports
+  the registered comparison, allowing the source determinant
+  twist. Apply the source and target reading argument of
+  Theorem~\ref{thm:wfm_chart}. In particular, data given on
+  every series as in Theorem~\ref{thm:gi_open_packet} can also
+  be used here.
+\end{proof}
+
+\begin{corollary}[The plan inside the integral of a Pieri label]
+  \label{cor:wfx_pieri}
+  \lean{BMSZ.Theory.GoodIntegral.IntegralAt, BMSZ.Theory.GoodIntegral.integral_at_iff, BMSZ.Theory.GoodIntegral.FixedData.on_plan, BMSZ.Theory.GoodIntegral.FixedData.packet, BMSZ.Theory.GoodIntegral.FixedData.theorem_2_1}
+  \leanok
+  \uses{thm:wfx_rows,def:sr_row,thm:ic_action,thm:mi_action,prop:sr_graph,thm:sr_ideal}
+  Fix a row of Definition~\ref{def:sr_row} and a valid real
+  form. Write $R(i,V)$ for its realization relation and
+  $R_L(i,V)$ for the same assertion with lift plan $L$
+  specified in the quotient integral. Then
+  \[
+    R_L(i,V)\quad\Longleftrightarrow\quad
+      L=R_0\ \text{ and }\ R(i,V).
+  \]
+  In particular the count, the classification by Pieri labels
+  with their allowed twist, and unitarity in
+  Theorem~\ref{thm:sr_ideal} hold with $R_{R_0}$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  In good parity the verification of the cycle identifies the
+  quotient plan with $R_0$ by Theorem~\ref{thm:ic_action}.
+  In mixed parity apply this equality to the residual factor
+  in Theorem~\ref{thm:mi_action}. Retain its very same metric
+  in the outer Haar integral, together with the intertwiner
+  and the identity of Hermitian forms. In the excluded case
+  both relations are empty. Conversely, for $L=R_0$ the
+  original witness in either nonempty case carries the
+  required equality. Substitute the resulting identity of
+  realization relations into Proposition~\ref{prop:sr_graph}
+  and Theorem~\ref{thm:sr_ideal}.
+\end{proof}
+
+The equality of plans is relative to the chosen catalog. The
+Howe and infinitesimal transfer registrations still apply to
+the source series in the catalog. Smooth globalization, the
+Siegel decomposition, the geometric comparison at the chosen
+predecessor, and the hypotheses of the chosen classification
+row remain inputs. The reduction concerns the sources on
+which one has to compare the induced cycles.

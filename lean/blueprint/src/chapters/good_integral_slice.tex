@@ -1,0 +1,90 @@
+\chapter{A transverse section for the small Witt subgroup}
+\label{chap:gi_slice}
+
+Write $B$ for the real matrix action of the smaller group $G$.
+Denote the isotropic summand of the Witt decomposition by $L$ and
+the middle space by $M$. We take left cosets of the subgroup $S$
+that preserves $L$ and acts trivially on $(M+L)/L$.
+
+\begin{lemma}[Equations of the subgroup]
+  \label{lem:gi_slice_subgroup}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.Model, BMSZ.Theory.GoodIntegral.Directional.Slice.Affine, BMSZ.Theory.GoodIntegral.Directional.Slice.Affine.back, BMSZ.Theory.GoodIntegral.Directional.Slice.Affine.exp_sub, BMSZ.Theory.GoodIntegral.Directional.Slice.Model.subgroup, BMSZ.Theory.GoodIntegral.Directional.Slice.upper, BMSZ.Theory.GoodIntegral.Directional.Slice.upper_affine, BMSZ.Theory.GoodIntegral.Directional.Slice.ambient, BMSZ.Theory.GoodIntegral.Directional.Slice.native, BMSZ.Theory.GoodIntegral.Directional.Slice.stabilizer}
+  \leanok
+  \uses{thm:gi_sw_space}
+  Let $V$ be the tangent space of the ambient matrix group at
+  the identity. Put $P=\{X:X(M+L)\subseteq L\}$. Then
+  \[
+     g\in S\quad\Longleftrightarrow\quad B(g)-1\in P.
+  \]
+  The Cayley and exponential coordinates for $S$ use $T=V\cap P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the matrix equation separately on $L$ and $M$.
+  The linear subspace $P$ is closed under multiplication.
+  For $g\in S$, right multiplication by $B(g)+1$ preserves $P$.
+  When this matrix is invertible its restriction to $P$ is
+  bijective by finite dimensionality. Thus
+  $2(B(g)-1)(B(g)+1)^{-1}$ belongs to $P$ near $1$.
+  Conversely, for $X\in T$ all terms of positive degree of
+  $\exp(tX)$ lie in $P$, which is closed. Every group lift
+  of this exponential belongs to $S$. Properness and the finite
+  kernel property restrict to this closed subgroup.
+\end{proof}
+
+\begin{proposition}[Product in the order of parabolic averaging]
+  \label{prop:gi_slice_product}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.Model.chart, BMSZ.Theory.GoodIntegral.Directional.Slice.Model.character, BMSZ.Theory.GoodIntegral.Directional.Slice.analytic_line, BMSZ.Theory.GoodIntegral.Directional.Slice.analytic_word, BMSZ.Theory.GoodIntegral.Directional.Slice.analytic_inverse, BMSZ.Theory.GoodIntegral.Directional.Slice.Coordinates, BMSZ.Theory.GoodIntegral.Directional.Slice.complement, BMSZ.Theory.GoodIntegral.Directional.Slice.derivative, BMSZ.Theory.GoodIntegral.Directional.Slice.Model.frame, BMSZ.Theory.GoodIntegral.Directional.Slice.Factorization, BMSZ.Theory.GoodIntegral.Directional.Slice.Model.factorization}
+  \leanok
+  \uses{lem:gi_slice_subgroup}
+  Split $V$ as $T\oplus E$, using Euclidean coordinates on the
+  complement. There are words $q$ in $S$ and $u$ in $G$ such that
+  $(x,y)\mapsto q(x)u(y)$ has a local inverse at $1$, analytic
+  in the entries of $B$. Each continuous complex character of
+  $S$ has a smooth local expression in these entries near any
+  specified group element.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take exponential words with differential the inclusion for
+  $T$ and $V$, and restrict the second word to $E$. Both words
+  have analytic matrix entries by the exponential formula.
+  At zero the product has differential the sum of the two
+  inclusions. Project ambient matrices onto $V$ and then use the
+  fixed splitting. The resulting derivative is the identity.
+  The projection distinguishes nearby group elements by the
+  Cayley coordinates and local injectivity of $B$. Hence the
+  analytic inverse function theorem gives both inverse identities.
+  For the character, use the subgroup word alone. Its pullback
+  is a product of exponentials. Compose with the matrix inverse
+  coordinates and translate from $1$ to the chosen lift.
+\end{proof}
+
+\begin{theorem}[Local representatives with full parameter domain]
+  \label{thm:gi_slice}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.Factorization.small, BMSZ.Theory.GoodIntegral.Directional.Slice.Factorization.separate, BMSZ.Theory.GoodIntegral.Directional.Slice.Factorization.transverse, BMSZ.Theory.GoodIntegral.Directional.Slice.Factorization.germ, BMSZ.Theory.GoodIntegral.Directional.Slice.ball, BMSZ.Theory.GoodIntegral.Directional.Slice.Section, BMSZ.Theory.GoodIntegral.Directional.Slice.Factorization.section_exists, BMSZ.Theory.GoodIntegral.Directional.Slice.Model.section_exists, BMSZ.Theory.GoodIntegral.Directional.Slice.Model.affine_section}
+  \leanok
+  \uses{prop:gi_slice_product}
+  There is a continuous $\sigma:E\to G$ with smooth matrix
+  and inverse matrix, meeting the identity and taking distinct
+  parameters to distinct left cosets. For a map $z$ on matrices
+  smooth at each $B(\sigma(y))$,
+  \[
+   z(B(\sigma(y)))=y,\qquad
+   g\,\sigma(z(B(g)))^{-1}\in S
+   \quad\text{for all }g\text{ sufficiently near }\sigma(y).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Suppose $u(y)u(y')^{-1}$ belongs to $S$ for small $y,y'$.
+  It then equals $q(x)$ for small $x$. Comparing
+  $q(0)u(y)$ and $q(x)u(y')$ in the local inverse yields $y=y'$.
+  Its second coordinate gives the required function near the
+  identity. Choose a ball of radius $r>0$ where all these
+  conclusions hold. Parametrize the ball by
+  $x\mapsto rx/\sqrt{1+\|x\|^2}$ with inverse
+  $y\mapsto y/\sqrt{r^2-\|y\|^2}$. Composing the representative
+  and its coordinate with these two maps gives the assertion,
+  also when $E$ is zero dimensional.
+\end{proof}

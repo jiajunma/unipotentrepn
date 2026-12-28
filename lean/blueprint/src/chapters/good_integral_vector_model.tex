@@ -1,0 +1,95 @@
+\chapter{The actions and seminorms on vector sections}
+\label{chap:good_integral_vector_model}
+
+\begin{lemma}[Conjugation of the inducing character]
+  \label{lem:gi_vector_character}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.VectorGraph.Preserves, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.Preserves.shift, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.diagonal_character, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.preserved, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.preserved_dual}
+  \leanok
+  \uses{def:gi_vector_graph}
+  Let $\iota:G\to H$ be the embedding in the parabolic
+  model of the open orbit, and $S$ its smaller stabilizer.
+  For the normalized character $\theta$ obtained from
+  the inducing character $\psi$ of the large stabilizer
+  one has
+  \[
+     \iota(g)s=t\iota(g)\quad\Longrightarrow\quad
+     \theta(s)=\theta(t).
+  \]
+  This holds also when $\psi$ is replaced by $\psi^{-1}$
+  before normalization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $a,b$ for the two commuting maps to the doubled
+  group. The elements $a(g)b(\iota(g))$, $b(s)$ and
+  $b(t)$ lie in the large stabilizer. There
+  \[
+     a(g)b(\iota(g))b(s)=b(t)a(g)b(\iota(g)).
+  \]
+  Apply the normalized inducing character and cancel its
+  nonzero value on the diagonal element. The comparison
+  of modular characters identifies the restriction on
+  $b(S)$ with $\theta$. Apply the same argument to the
+  reciprocal character.
+\end{proof}
+
+\begin{theorem}[Actions and compact realization]
+  \label{thm:gi_vector_model}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.VectorGraph.read, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.operator, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.right, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.left, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.ScalarValues, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.elementary, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.picture, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.model}
+  \leanok
+  \uses{lem:gi_vector_character,thm:gi_vector_full,thm:gi_average_image}
+  Let $\rho$ act on $E$ by continuous linear operators.
+  On the graph of vector sections the operators
+  \[
+    (R(h)z)(y)=z(yh),\qquad
+    (\delta(g)z)(y)=\rho(g)z(\iota(g)^{-1}y)
+  \]
+  are commuting actions by continuous linear operators.
+  Together with the scalar quotient in
+  Theorem~\ref{thm:gi_average_image} and the elementary
+  tensors $(x,f)\mapsto(y\mapsto f(y)x)$, they give
+  the induction model. The restriction of its $\delta$-fixed
+  space to the compact subgroup is injective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two formulas preserve weak smoothness in matrix
+  coordinates. The second preserves equivariance by
+  Lemma~\ref{lem:gi_vector_character}. Apply
+  Theorem~\ref{thm:gi_vector_full} to recover the jets
+  of the transformed section. Continuity of evaluation
+  implies closedness of the graph of each operator, hence
+  its continuity by the closed graph theorem.
+  The product of a smooth scalar section with a fixed
+  vector also lies in the graph. Evaluation determines
+  sections, so the action laws and bilinearity follow
+  from the formulas. If a fixed section vanishes on the
+  compact subgroup, invertibility of $\rho(g)$ propagates
+  vanishing to $\iota(g)^{-1}k$. The transformation law
+  propagates it to $s\iota(g)^{-1}k$, exhausting $H$.
+\end{proof}
+
+\begin{lemma}[The scalar derivative seminorms]
+  \label{lem:gi_vector_probe}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.VectorGraph.axes, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.scalar_jet, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.probes, BMSZ.Theory.GoodIntegral.Directional.VectorGraph.probe_topology}
+  \leanok
+  \uses{lem:gi_vector_complete,thm:gi_vector_model}
+  For each word $w$, compact parameter $b_n$ and
+  continuous seminorm $p$ on $E$ one has
+  \[
+     \sup_k p(z_w(b_n(k)))
+     =\sup_{k,\,\ell\in B_p}
+        \left|D_w\bigl(\ell\circ z_\varnothing\bigr)(b_n(k))\right|,
+     \qquad B_p=\{\ell\in E^*:|\ell|\le p\}.
+  \]
+  In particular the scalar derivative seminorms used in the
+  open-cell calculation give precisely the topology of the graph.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar derivative equals $\ell(z_w)$ by induction
+  on $w$ and the defining relations of the graph. Bound
+  its norm by $p$ and take suprema. For the reverse
+  inequality choose a norming functional for each vector
+  by Hahn--Banach. Apply Lemma~\ref{lem:gi_vector_complete}.
+\end{proof}
