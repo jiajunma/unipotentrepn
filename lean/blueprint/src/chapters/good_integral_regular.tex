@@ -1,0 +1,85 @@
+\chapter{The integral theorem from ordinary characters}
+\label{chap:gi_regular}
+
+\begin{lemma}[Characters on the chosen flags]
+  \label{lem:gi_regular}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.CharacterTests, BMSZ.Theory.GoodIntegral.Actual.charactersAt, BMSZ.Theory.GoodIntegral.Actual.charactersAt_eq, BMSZ.Theory.GoodIntegral.Actual.forget_characters, BMSZ.Theory.GoodIntegral.Actual.regularList, BMSZ.Theory.GoodIntegral.Actual.regular_iff, BMSZ.Theory.GoodIntegral.Actual.regular_to_hc, BMSZ.Theory.GoodIntegral.Actual.regular_recover}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalAt, BMSZ.Theory.GoodIntegral.Actual.ordinaryTests, BMSZ.Theory.GoodIntegral.Actual.ordinaryList}
+  \lean{BMSZ.LocalData.regularModels, BMSZ.LocalAssumptions.regularTrace}
+  \leanok
+  \uses{lem:gi_germs,lem:gi_trace_list,thm:wf_regular_formula,cor:wf_tests_formula}
+  Remove the top induction requests from the combined list.
+  Add the ordinary local expansions on the selected flags and
+  the single-group character rules on their two projections.
+  This is precisely the regular list. With the ordinary test
+  spaces, the data needed to specify the tests are the two
+  character theories and the radical Haar measure on each flag.
+  The list implies the assumptions of Theorem~\ref{thm:gi_single}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Form both sets of entries by quantifying over the preliminary
+  proofs that make the chosen flags available. Proof irrelevance
+  identifies these sets with the entries on the fixed flags as
+  soon as the preliminary lists hold. Forgetting the topologies
+  gives exactly the projections of Lemma~\ref{lem:gi_trace_list}.
+  Decompose the two unions of requests to see the equivalence.
+  Now use Theorem~\ref{thm:wf_regular_formula} with the test
+  convention, automatic by Corollary~\ref{cor:wf_tests_formula}
+  in the ordinary case. This gives each required normalized trace.
+  With the expansions, Lemma~\ref{lem:gi_germs} restores the
+  induction statements.
+\end{proof}
+
+\begin{corollary}[Good parity]
+  \label{cor:gi_good_regular}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_regular, BMSZ.Theory.GoodIntegral.Actual.GoodRows.regularInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.regular_domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.recoverRegular}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_regular, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_regular_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.classicalInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.emptyOuter, BMSZ.Theory.GoodIntegral.Actual.GoodRows.empty_extra, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_classical}
+  \leanok
+  \uses{lem:gi_regular,thm:gi_good_application,prop:gi_edges,cor:pt_list}
+  At a specified good parameter take its wall and the ordinary
+  tests. The good integral classification holds with the list
+  of Lemma~\ref{lem:gi_regular}. Its requests for nuclear traces,
+  kernel expansions, normalized induction traces, top induction
+  formulas, Siegel comparisons and outer parabolic frames are
+  all empty. The wall entries are unchanged.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The displayed domains follow by evaluating the definitions on
+  the single wall. In particular Corollary~\ref{cor:pt_list}
+  adds no entries. Apply Lemma~\ref{lem:gi_regular} and
+  Theorem~\ref{thm:gi_good_application}. One may also apply
+  Proposition~\ref{prop:gi_edges} before recovering the list.
+\end{proof}
+
+\begin{theorem}[Ordinary characters at a fixed parameter]
+  \label{thm:gi_groups}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed_regular, BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed_regular_transitions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_regular, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_regular_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.groupList, BMSZ.Theory.GoodIntegral.Actual.groupList_domains, BMSZ.Theory.GoodIntegral.Actual.group_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_mixed_groups, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_groups, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_groups_transitions}
+  \leanok
+  \uses{lem:gi_regular,cor:gi_good_regular,cor:pt_list,thm:gi_parameter,prop:gi_edges}
+  In Theorem~\ref{thm:gi_parameter} use the ordinary tests
+  of Lemma~\ref{lem:gi_regular}. For every remaining ambient
+  parabolic provide the Haar chart, admissible section model
+  and test space of Definition~\ref{def:pt_model}. Replace its
+  trace formula by the two ordinary character rules.
+  Then the measured integral and classification statements hold
+  at the original orbit and signature. The domains for normalized
+  trace formulas and top induction formulas are empty.
+  No new nuclear trace or kernel hypotheses are introduced.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Corollary~\ref{cor:pt_list} to the remaining parabolics.
+  It gives the regular list without changing its flag indices.
+  Apply Lemma~\ref{lem:gi_regular} and then
+  Theorem~\ref{thm:gi_parameter}. In the mixed case the
+  residual upper and lower integrals still refer to the same
+  plan. The outer pair now uses Theorem~\ref{thm:pt_formula}
+  on its own section space. The hypotheses on counting,
+  ordinary expansions and identifications of the chosen
+  actions are retained. Proposition~\ref{prop:gi_edges}
+  gives the version with compact transitions.
+\end{proof}

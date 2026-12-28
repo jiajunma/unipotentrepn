@@ -1,0 +1,114 @@
+\chapter{The canonical smooth test space}
+\label{chap:wavefront_tests}
+
+Here we verify the test convention in
+Definition~\ref{def:wf_regular_inputs} and the mapping property of
+the constant term in Proposition~\ref{prop:wf_germ_const}.
+The group and the embedded Levi carry their actual topologies.
+The character distributions are still the ones supplied by
+single-group character theory.
+
+\begin{definition}[Compact smooth tests]
+  \label{def:wf_tests}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets.continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets.const, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets.mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets.restrict, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets.character, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.testFunctions, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.ClassicalTests, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.ClassicalTests.space}
+  \leanok
+  Write $\mathcal D(G)$ for the space of compactly supported complex
+  functions with continuous invariant derivatives of all orders.
+  At order zero require continuity. At order $n+1$ require continuity
+  and, for every continuous one-parameter subgroup $d$, an order
+  $n$ function giving the derivative at zero of $t\mapsto f(xd(t))$
+  at every $x$. The product rule gives a vector space closed under
+  multiplication. The derivative condition pulls back along arbitrary
+  continuous homomorphisms by composition with $d$.
+  For a continuous character $\chi$, the differentiability of
+  $\chi\circ d$ and the identity
+  \[
+    D_d\chi(x)=\chi(x)(\chi\circ d)'(0)
+  \]
+  give every derivative by induction.
+\end{definition}
+
+\begin{lemma}[Compact averaging]
+  \label{lem:wf_tests_compact}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.jets_iff_ordinary, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.chart_word, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets.inverse, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.integrate_parameter, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Jets.average, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.blend_member, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.ClassicalTests.convention, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.native_convention, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.native_average}
+  \leanok
+  \uses{def:wf_tests,lem:open_extension_ordinary,lem:open_parameter_frame,lem:gi_support_regular}
+  On the target group let $f$ have all continuous invariant
+  derivatives. Let $P$ be compact with finite Borel measure, and let
+  $a,b:P\to G$ and $\kappa:P\to\mathbb C$ be continuous. Then
+  $g\mapsto f(g^{-1})$ and
+  \[
+    g\longmapsto \int_P \kappa(p)f(a(p)g b(p))\,dp
+  \]
+  have all these derivatives. For $f\in\mathcal D(G)$ the averages
+  over the two compact translations belong to $\mathcal D(G)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the product chart $u$ of Lemma~\ref{lem:open_parameter_frame}.
+  By Lemma~\ref{lem:open_extension_ordinary} the derivative condition
+  is equivalent to ordinary smoothness of $x\mapsto f(yu(x))$
+  for each $y$. In these coordinates both $(yu(x))^{-1}$ and
+  $a(p)yu(x)b(p)$ are products of one-parameter factors and
+  continuous factors in the compact parameter. The inverse uses
+  reversed order and the negatives of the line parameters.
+  Lemma~\ref{lem:gi_support_regular} gives smooth dependence on $x$
+  in the uniform norm on $P$. Composition with the continuous
+  functional $h\mapsto\int_P\kappa h$ proves the assertion.
+  For $P=K\times K$ the common support is contained in the compact
+  set $K\,\operatorname{supp}(f)\,K$.
+\end{proof}
+
+\begin{proposition}[The normalized constant term]
+  \label{prop:wf_tests_constant}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.delta_continuous_native, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.half_modulus_jets, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.compact_restriction, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.restrict_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.radical_jets, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.test_term, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.canonicalTests, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.radicalHaar}
+  \leanok
+  \uses{lem:wf_tests_compact,lem:wf_regular_bound,lem:wf_haar_blocks,prop:wf_germ_const}
+  For the actual parabolic $LN$, any Haar measure on $N$ and any
+  $f\in\mathcal D(G)$,
+  \[
+    f_P(l)=\delta(l)^{1/2}
+      \int_K\int_N f(k^{-1}lnk)\,dn\,dk
+    \quad\text{belongs to }\mathcal D(L).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The block product map onto $L$ is a continuous open surjection
+  by closedness of $L$ and the open mapping theorem for locally
+  compact groups. Pulling back the modular character gives the
+  continuous block modulus. Thus its positive square root is a
+  continuous character with all invariant derivatives.
+  By the compact window of Lemma~\ref{lem:wf_regular_bound} there
+  are compact sets $L_0\subset L$, $N_0\subset N$ such that
+  $k^{-1}lnk\in\operatorname{supp}(f)$ implies
+  $(l,n)\in L_0\times N_0$ for all $k\in K$.
+  Hence $f_P$ vanishes off $L_0$. The inner integral agrees at
+  every $l,k$ with integration over the compact subtype $N_0$.
+  Its restricted measure is finite. Apply
+  Lemma~\ref{lem:wf_tests_compact} on $K\times N_0$ with
+  $a(k,n)=k^{-1}$, $b(k,n)=nk$ and $\kappa=1$, then restrict
+  to $L$. The continuous integrand on this compact product is
+  absolutely integrable, so Fubini gives the displayed order.
+  Multiply by the half modulus.
+\end{proof}
+
+\begin{corollary}[Character tests on the selected flags]
+  \label{cor:wf_tests_formula}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.ClassicalSystem, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.ClassicalSystem.tests, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.ClassicalSystem.convention}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalSystems, BMSZ.Theory.GoodIntegral.Actual.ClassicalSystems.tests, BMSZ.Theory.GoodIntegral.Actual.ClassicalSystems.convention, BMSZ.Theory.GoodIntegral.Actual.ClassicalSystems.formula}
+  \leanok
+  \uses{prop:wf_tests_constant,thm:wf_regular_formula}
+  Choose the two single-group character theories on $\mathcal D(L)$
+  and $\mathcal D(G)$ at each available flag, with a Haar measure
+  on the radical. The single-group local integrability and finite
+  trace conditions of Definition~\ref{def:wf_regular_inputs} imply
+  the full normalized induction identity on every registered flag.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:wf_tests_constant} supplies the source test
+  for each target test. Lemma~\ref{lem:wf_tests_compact} supplies
+  both parts of the test convention. Substitute them in
+  Theorem~\ref{thm:wf_regular_formula}.
+\end{proof}

@@ -1,0 +1,77 @@
+\chapter{The defining compact group and the section space}
+\label{chap:siegel_proper}
+
+Let $H$ consist of matrices $Y$ satisfying $Y^*Y=1$ and
+$Y^\sharp=Y^*$. In the orthogonal row impose also $\det Y=1$.
+Thus in a paired basis the groups are the compact forms of
+$\mathrm{SO}(2n+1)$ and $\mathrm{Sp}(n)$, respectively, the
+latter in its complex representation of degree $2n$.
+
+\begin{lemma}[Compact quotient]
+  \label{lem:sg_proper_quotient}
+  \lean{BMSZ.Theory.SiegelProper.H, BMSZ.Theory.SiegelProper.group, BMSZ.Theory.SiegelProper.mul_val, BMSZ.Theory.SiegelProper.one_val, BMSZ.Theory.SiegelProper.inv_val, BMSZ.Theory.SiegelProper.topological}
+  \lean{BMSZ.Theory.SiegelProper.Sheet, BMSZ.Theory.SiegelProper.First, BMSZ.Theory.SiegelProper.lift, BMSZ.Theory.SiegelProper.image, BMSZ.Theory.SiegelProper.Sheet.test, BMSZ.Theory.SiegelProper.Sheet.inside, BMSZ.Theory.SiegelProper.Sheet.graph, BMSZ.Theory.SiegelProper.Sheet.representative, BMSZ.Theory.SiegelProper.Sheet.inverse, BMSZ.Theory.SiegelProper.Sheet.onto}
+  \lean{BMSZ.Theory.SiegelProper.continuous, BMSZ.Theory.SiegelProper.Sheet.compact, BMSZ.Theory.SiegelProper.Sheet.graph_continuous, BMSZ.Theory.SiegelProper.Sheet.quotient, BMSZ.Theory.SiegelProper.Sheet.space}
+  \uses{lem:sg_rotation_right,lem:sg_translate_det,lem:sg_compact_mult}
+  \leanok
+  The matrix group $H$ is a topological group. On
+  $K_1=\ker\chi$ the graph coordinate $Z$ is a continuous
+  quotient map onto $H$, which is compact.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inversion is conjugate transpose. Continuity of all the
+  entries of $Z$ follows by taking matrix units in the compact
+  multiplier formula. In the ordinary rows $\chi=\det Z$ and
+  in the quaternionic row $\chi=1$. Thus $K_1$ is compact.
+  The right rotation gives a representative for each $Y$.
+  The continuous surjection from a compact space to the
+  Hausdorff matrix group is closed, hence a quotient map.
+\end{proof}
+
+\begin{lemma}[The two translations on the primary space]
+  \label{lem:sg_proper_action}
+  \lean{BMSZ.Theory.SiegelProper.Sheet.factors, BMSZ.Theory.SiegelProper.Sheet.pair}
+  \lean{BMSZ.Theory.SiegelProper.restrict, BMSZ.Theory.SiegelProper.portion, BMSZ.Theory.SiegelProper.Domain, BMSZ.Theory.SiegelProper.Domain.values, BMSZ.Theory.SiegelProper.Domain.continuous, BMSZ.Theory.SiegelProper.Domain.injective, BMSZ.Theory.SiegelProper.Domain.recover}
+  \lean{BMSZ.Theory.SiegelProper.Domain.transport, BMSZ.Theory.SiegelProper.Domain.left, BMSZ.Theory.SiegelProper.Domain.right, BMSZ.Theory.SiegelProper.Domain.both, BMSZ.Theory.SiegelProper.Domain.primary, BMSZ.Theory.SiegelProper.Domain.preimage}
+  \uses{lem:sg_proper_quotient,lem:sg_rotation_fiber,lem:sg_translate_action,prop:sg_translate_orbit}
+  \leanok
+  Restricting a primary section to the defining group gives
+  an injective map to continuous functions. Its $K_1$ actions
+  are exactly the operators $f(T)\mapsto f(XTY)$, $X,Y\in H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sections are constant on graph fibers. The quotient property
+  therefore gives continuity, with no continuity requirement
+  on a choice of representative. Support in $K_1$ gives
+  injectivity. The two compact blocks act by
+  $Z(ak)=U(k)Z(a)V(k)^*$. In the orthogonal case both blocks
+  may have determinant $-1$. Simultaneous negation then makes
+  both determinants one because the degree is odd, and fixes
+  the action on $Z$. Conversely choose compact blocks $X,Y^*$
+  to obtain each prescribed pair of translations.
+\end{proof}
+
+\begin{proposition}[Comparison of simple spaces]
+  \label{prop:sg_proper_full}
+  \lean{BMSZ.Theory.SiegelProper.Domain.pull, BMSZ.Theory.SiegelProper.Domain.onto, BMSZ.Theory.SiegelProper.Domain.back, BMSZ.Theory.SiegelProper.Domain.nonzero, BMSZ.Theory.SiegelProper.Domain.finite}
+  \lean{BMSZ.Theory.SiegelProper.Domain.full, BMSZ.Theory.SiegelProper.Domain.simple}
+  \lean{BMSZ.Theory.SiegelProper.ordinary, BMSZ.Theory.SiegelProper.quaternion}
+  \uses{lem:sg_proper_action,cor:sg_regular_list}
+  \leanok
+  For $C,\widetilde C,D^*$ a subspace of the primary space
+  is a simple finite-dimensional $K_1$-type if and only if
+  its image on $H$ is a simple finite-dimensional space
+  under the two translations.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Given a subspace of functions on $H$, pull it back by
+  restriction and intersect with the primary space. For
+  subspaces of the image this inverts restriction, preserves
+  inclusions and detects nonzero subspaces.
+  Lemma~\ref{lem:sg_proper_action} identifies stability in
+  both directions. Injectivity preserves dimension, and the
+  assertion follows by comparing stable subspaces.
+\end{proof}

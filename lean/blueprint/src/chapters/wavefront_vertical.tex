@@ -1,0 +1,122 @@
+\chapter{Haar measure and projection in the vertical variables}
+\label{chap:wavefront_vertical}
+
+We now construct the measure of Definition~\ref{def:wf_germ_coordinates}
+and verify its estimates. All matrix norms below are in the same
+fixed Euclidean coordinates. Write $P$ for the isotropic subspace,
+$\mathfrak u$ for the real strictly upper triangular Lie algebra of
+the corresponding flag, and $K$ for the compact group defined by
+$B,J,L$.
+
+\begin{lemma}[The matrix compact group]
+  \label{lem:wf_vertical_compact}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.matrix_bounds, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugation_lower, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixMul, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixMul_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixMul_continuous}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compactMatrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.adjointMatrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactMatrix_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactMatrix_inv, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactTopology, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_embedding, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactTopologicalGroup}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.realCentralizers, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_range, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_range_closed, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_range_compact, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactSpace, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactT2, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactCountable, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactMeasurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactBorel, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactHaar}
+  \leanok
+  \uses{def:classicalSpace,thm:cartan}
+  The matrix topology makes $K$ a compact, Hausdorff,
+  second countable topological group. There is $A\geq 0$ such that
+  \[
+    \|T\|\leq A\|\operatorname{Ad}(k)T\| \qquad(k\in K)
+  \]
+  for every complex endomorphism $T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commuting with $J$ and $L$ cuts out a real linear subspace.
+  If $g^\sharp$ denotes the transpose for $B$, impose also the
+  equation $g^\sharp g=1$. This gives a left inverse, hence an
+  inverse in finite dimension, and the equation is equivalent
+  to preserving $B$. Multiplication is bilinear and $g^\sharp$
+  linear in the entries. The resulting set is closed, with
+  continuous multiplication and inversion.
+  Each $k$ preserves the positive Hermitian form of the Cartan
+  operator. Both $k$ and $k^{-1}$ have operator norm at most one
+  in that metric. Equivalence of the two norms gives boundedness
+  of the closed matrix set. Apply the two change-of-norm bounds
+  to $T=k^{-1}(\operatorname{Ad}(k)T)k$ for the asserted inequality.
+  Take the Borel Haar measure normalized to total mass one.
+\end{proof}
+
+\begin{proposition}[Product measure and the real scaling degree]
+  \label{prop:wf_vertical_volume}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.realRadical, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalDimension, BMSZ.Theory.WavefrontRow.Incidence.Germs.radial_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.product_scale, BMSZ.Theory.WavefrontRow.Incidence.Germs.assembleVertical, BMSZ.Theory.WavefrontRow.Incidence.Germs.flattenVertical, BMSZ.Theory.WavefrontRow.Incidence.Germs.measurable_vertical, BMSZ.Theory.WavefrontRow.Incidence.Germs.productVariables, BMSZ.Theory.WavefrontRow.Incidence.Germs.dilate_product}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.act_coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.measurable_act, BMSZ.Theory.WavefrontRow.Incidence.Germs.verticalMeasure, BMSZ.Theory.WavefrontRow.Incidence.Germs.vertical_decay, BMSZ.Theory.WavefrontRow.Incidence.Germs.vertical_scale, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugation_comparison, BMSZ.Theory.WavefrontRow.Incidence.Germs.vertical_proper, BMSZ.Theory.WavefrontRow.Incidence.Germs.vertical_haar, BMSZ.Theory.WavefrontRow.Incidence.Germs.verticalVolume, BMSZ.Theory.WavefrontRow.Incidence.Germs.volume_haar}
+  \leanok
+  \uses{def:wf_germ_coordinates,lem:wf_vertical_compact}
+  Let $b=\dim_{\mathbb R}\mathfrak u$ and use any additive Haar
+  measure $dR$ on $\mathfrak u$. Then $d\nu=dk\,dR$ satisfies
+  all the Haar conditions of Definition~\ref{def:wf_germ_coordinates}.
+  In particular
+  \[
+    \int F(k,t^{-1}R)\,d\nu=t^b\int F\,d\nu\quad (t>0),
+    \qquad \int (1+\|R\|)^{-b-1}\,d\nu<\infty.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Intersect the strictly triangular subspace with the real
+  equations $J R=R J$ in matrix coordinates. The resulting
+  real vector space has its induced norm. The product with $K$
+  is measurably isomorphic to the variables of
+  Definition~\ref{def:wf_local_sheet} by recording the two
+  matrices. The inverse is measurable since the compact group
+  is closed in matrix coordinates.
+  Push the product measure through this isomorphism.
+  Dilation acts trivially on the first factor and pushes $dR$
+  to $t^b dR$ on the second, including $b=0$.
+  The standard integrability theorem for $(1+\|R\|)^{-r}$ on
+  a real normed space applies with $r=b+1$. The other factor
+  has finite mass.
+  Finally $w(Y,k,R)=\operatorname{Ad}(k)(Y+R)$ is measurable
+  by the matrix formulas above and
+  $\|R\|\leq A\|w(Y,k,R)\|+\|Y\|$ for every fixed $Y$.
+\end{proof}
+
+\begin{lemma}[Uniform control of both blocks]
+  \label{lem:wf_vertical_projection}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.blockPart, BMSZ.Theory.WavefrontRow.Incidence.Germs.keepBlocks, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_diagonal, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_strict, BMSZ.Theory.WavefrontRow.Incidence.Germs.offDiagonal, BMSZ.Theory.WavefrontRow.Incidence.Germs.offDiagonal_block, BMSZ.Theory.WavefrontRow.Incidence.Germs.vertical_projection, BMSZ.Theory.WavefrontRow.Incidence.Germs.coordinates_projection, BMSZ.Theory.WavefrontRow.Incidence.Germs.diagonal_projection, BMSZ.Theory.WavefrontRow.Incidence.Germs.common_cutoff, BMSZ.Theory.WavefrontRow.Incidence.Germs.diagonal_scalar, BMSZ.Theory.WavefrontRow.Incidence.Germs.Block.scale}
+  \leanok
+  \uses{lem:levi_affine,lem:wf_vertical_compact}
+  There exists $D>0$ such that for every real block diagonal
+  matrix $Y$ and every $v=(k,R)$,
+  \[
+    \|R\|,\ \|Y\| \ \leq D\|w(Y,v)\|.
+  \]
+  Thus any ambient cutoff $c$ equal to one near zero satisfies
+  $c(w(Y,v))=c(Y)$ for all sufficiently small $\|w(Y,v)\|$,
+  uniformly in both variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the fixed Witt splitting let $Q$ retain the three diagonal
+  blocks. The strict equations say that $R$ kills $P$, carries
+  $P^\perp$ into $P$ and has image in $P^\perp$. Thus $QR=0$,
+  whereas $QY=Y$. The continuous linear projection $1-Q$ recovers
+  $R$ from $Y+R$. Apply Lemma~\ref{lem:wf_vertical_compact} and
+  the triangle inequality for $Y$. If $c=1$ on the ball of
+  radius $r$, take $\|w\|<\min(r,r/D)$.
+\end{proof}
+
+\begin{corollary}[One ambient cutoff]
+  \label{cor:wf_vertical_coordinates}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.CommonChart, BMSZ.Theory.WavefrontRow.Incidence.Germs.CommonChart.coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.Context.of_common}
+  \leanok
+  \uses{prop:wf_vertical_volume,lem:wf_vertical_projection,def:wf_germ_coordinates}
+  The local data of Definition~\ref{def:wf_germ_coordinates} can
+  use one continuous cutoff $c$ of modulus at most one, identically
+  one near zero, and $d(l)=c(\log_L l)$. For this construction the
+  Haar, projection and cutoff separation conditions follow from
+  the preceding results.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The diagonal real block condition is preserved by real dilation.
+  Use the preceding lemma with $Y=\log_L l$, and take the product
+  measure of Proposition~\ref{prop:wf_vertical_volume}. The local
+  exponential change of variables, the bounded Jacobian factor,
+  the Fourier identities and the orbital chart data remain inputs
+  to this construction. The additive Haar normalization must agree
+  with those identities.
+\end{proof}

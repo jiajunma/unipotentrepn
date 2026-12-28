@@ -1,0 +1,53 @@
+\chapter{Compact Laurent polynomials in one orientation}
+\label{chap:gi_tube_regular}
+
+\begin{lemma}[Clearing the denominator of conjugate entries]
+  \label{lem:gi_tube_adjugate}
+  \uses{lem:gi_tube_shift,lem:gi_tube_isometry,prop:gi_tube_faithful}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.algebra, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.constant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.entries_polynomial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.pfaffian_nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.det_polynomial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.polynomial_det, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.polynomial_adjugate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.graph_det, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.graph_adjugate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.graph_det_ne, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.conjugate_entries}
+  \leanok
+  Let $\mathcal A$ denote the algebra of evaluations of skew
+  polynomials at $Z(x)/2$. It contains $\chi=\det_+$ and all
+  functions $\chi^2\overline{Z_{ij}}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:gi_tube_shift}, the full Pfaffian evaluates
+  to a constant times $\chi$. The constant is nonzero by
+  Proposition~\ref{prop:gi_tube_faithful}. Each entry of $Z$ is
+  a skew difference at half coordinates. Hence $\mathcal A$
+  contains all entries of its adjugate. The identities
+  \[
+    \det Z(x)=\chi(x)^2\det Z(1),\qquad
+    \operatorname{adj}(Z(x))=\det Z(x)\,Z(x)^*
+  \]
+  follow from unitary congruence and unitarity of $Z(x)$.
+  Since $\det Z(1)\ne 0$, the assertion follows.
+\end{proof}
+
+\begin{proposition}[A single polynomial realization after a character shift]
+  \label{prop:gi_tube_laurent}
+  \uses{lem:gi_tube_adjugate,prop:gi_tube_section,lem:gi_tube_rotation,lem:gi_tube_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Laurent.algebra, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Laurent.base, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Laurent.powers, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Laurent.substitute, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.polynomial_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.entry_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.point_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.power_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.value_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.regular_section, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.realize_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.one_orientation}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.regular_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.regular_translate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.conjugate_point, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.conjugate_polynomial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.regular_star, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.regular_orbit}
+  \leanok
+  Every compact section $\sigma_{b,a}(p)$ agrees with some
+  $\sigma_{0,d}(q)$ for a skew polynomial $q$. The functions so
+  obtained form the algebra $\mathcal A[\chi^{-1}]$. They are
+  continuous and right finite. This algebra is stable under right
+  translations and complex conjugation.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The functions $f$ such that $\chi^m f\in\mathcal A$ for some
+  $m\ge 0$ form an algebra. By Lemma~\ref{lem:gi_tube_adjugate}
+  it contains both sets of graph coordinates. It contains every
+  power of the nonvanishing unitary character $\chi$ and therefore
+  every specified compact coefficient. Conversely, write
+  $\chi^m f=q(Z/2)$ and take $d=m-n$ in the compact evaluation
+  formula. Compact restriction is injective, so the equality
+  extends to the sections. Translation follows from
+  Lemma~\ref{lem:gi_tube_rotation}. Conjugating the polynomial
+  coefficients and using the other orientation proves stability
+  under conjugation.
+\end{proof}

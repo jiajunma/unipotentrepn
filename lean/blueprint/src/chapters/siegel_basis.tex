@@ -1,0 +1,83 @@
+\chapter{Constructing the paired basis on the isotropic plane}
+\label{chap:siegel_basis}
+
+We remove the basis choice in Theorem~\ref{thm:sg_columns_rows}.
+The sign $\epsilon$ in this chapter belongs to the doubled space.
+
+\begin{lemma}[A standard compact form]
+  \label{lem:sg_basis_model}
+  \lean{BMSZ.Theory.SiegelBasis.degree, BMSZ.Theory.SiegelBasis.phase, BMSZ.Theory.SiegelBasis.fixed, BMSZ.Theory.SiegelBasis.square, BMSZ.Theory.SiegelBasis.reversed, BMSZ.Theory.SiegelBasis.matrix, BMSZ.Theory.SiegelBasis.evaluate, BMSZ.Theory.SiegelBasis.dual}
+  \lean{BMSZ.Theory.SiegelBasis.symmetric, BMSZ.Theory.SiegelBasis.unitary, BMSZ.Theory.SiegelBasis.form, BMSZ.Theory.SiegelBasis.paired, BMSZ.Theory.SiegelBasis.conjugate, BMSZ.Theory.SiegelBasis.apply, BMSZ.Theory.SiegelBasis.conjugate_sq}
+  \lean{BMSZ.Theory.SiegelBasis.Coord, BMSZ.Theory.SiegelBasis.bilinear, BMSZ.Theory.SiegelBasis.value, BMSZ.Theory.SiegelBasis.metric, BMSZ.Theory.SiegelBasis.reality, BMSZ.Theory.SiegelBasis.symmetry, BMSZ.Theory.SiegelBasis.positive}
+  \lean{BMSZ.Theory.SiegelBasis.model, BMSZ.Theory.SiegelBasis.model_pair, BMSZ.Theory.SiegelBasis.model_metric, BMSZ.Theory.SiegelBasis.model_signature}
+  \leanok
+  For $\epsilon=1$ put $m=2n+1$, and for $\epsilon=-1$ put
+  $m=2n$. Set $\bar i=m-1-i$ and
+  \[
+    s_i=\begin{cases}1&i<\bar i,\\ \epsilon&i\ge\bar i.\end{cases}
+    \qquad A_{ij}=s_i{\bf 1}_{j=\bar i}.
+  \]
+  On $\mathbb C^m$ take
+  \[
+    B_0(x,y)=2x^t A y,\quad (J_0x)_i=s_{\bar i}\overline{x_{\bar i}},
+    \quad L_0=1 .
+  \]
+  This is a classical space with signs $(\epsilon,1)$, metric
+  $2x^t\bar y$ and signature $(m,0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  We have $s_{\bar i}=\epsilon s_i$ since fixed points of
+  the reversal can occur only in odd dimension. Hence
+  $A^t=\epsilon A$, $A^t A=1$ and $J_0^2=\epsilon$.
+  Reversing the summation index gives the symmetry and
+  reality identities. The equality $A J_0 y=\bar y$ gives
+  the metric and its positive definiteness.
+\end{proof}
+
+\begin{proposition}[Transport to the actual plane]
+  \label{prop:sg_basis_actual}
+  \lean{BMSZ.Theory.SiegelBasis.plane}
+  \lean{BMSZ.Theory.SiegelBasis.signs, BMSZ.Theory.SiegelBasis.dimension, BMSZ.Theory.SiegelBasis.standard, BMSZ.Theory.SiegelBasis.exists_basis}
+  \uses{lem:sg_basis_model,thm:cartan_classification}
+  \leanok
+  Take $n=\lfloor k/2\rfloor$ with $k$ the sum of the current
+  partition. For $C,\widetilde C$ use $\epsilon=1$ and for
+  $D^*$ use $\epsilon=-1$. There is a basis $e$ of the actual
+  isotropic plane $X$ for which
+  \[
+    B(Lex,ey)=2x^t A y,\qquad h(ex,ey)=2x^t\bar y .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The dual pair signs give $(\epsilon,1)$ on the doubled
+  space. Its dimension is $2(k+1)$ in the orthogonal rows
+  and $2k$ in the quaternionic row. By parity and maximality,
+  $\dim_{\mathbb C}X=m$. Replace $B$ by $B(L\,\cdot,\cdot)$
+  and the Cartan operator by the identity, preserving $J$
+  and the positive metric. This compact form restricts to
+  the $J$-stable plane $X$, with the same signs and signature
+  as in Lemma~\ref{lem:sg_basis_model}.
+  Apply Theorem~\ref{thm:cartan_classification} to the two
+  compact spaces. Its isomorphism preserves both forms.
+\end{proof}
+
+\begin{theorem}[Uniform compact input]
+  \label{thm:sg_basis_rows}
+  \lean{BMSZ.Theory.SiegelBasis.HighestWeights, BMSZ.Theory.SiegelBasis.columns, BMSZ.Theory.SiegelBasis.transitions, BMSZ.Theory.SiegelBasis.bounds, BMSZ.Theory.SiegelBasis.rallis, BMSZ.Theory.SiegelBasis.exact_length}
+  \uses{prop:sg_basis_actual,def:sg_columns_classification,thm:sg_columns_rows}
+  \leanok
+  For each of these three rows the one-sided highest-weight
+  classification of Definition~\ref{def:sg_columns_classification}
+  for the explicit matrix $A$ gives the transition and length
+  bounds at the required rank. Together with closed images
+  this yields the exact lengths and Rallis comparisons.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:sg_basis_actual} supplies the required
+  normalized paired basis in Theorem~\ref{thm:sg_columns_rows}.
+  The remaining compact classification input depends only on
+  the rank and the choice of orthogonal or quaternionic matrix.
+\end{proof}

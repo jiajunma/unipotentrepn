@@ -1,0 +1,89 @@
+\chapter{From the compact highest-weight list to actual sections}
+\label{chap:siegel_columns}
+
+\begin{definition}[One-sided compact input]
+  \label{def:sg_columns_classification}
+  \lean{BMSZ.Theory.SiegelColumns.Rows, BMSZ.Theory.SiegelColumns.Dominant, BMSZ.Theory.SiegelColumns.extend, BMSZ.Theory.SiegelColumns.coefficient, BMSZ.Theory.SiegelColumns.space, BMSZ.Theory.SiegelColumns.Classification, BMSZ.Theory.SiegelColumns.tail, BMSZ.Theory.SiegelColumns.span}
+  \uses{lem:sg_proper_quotient,cor:sg_regular_list}
+  \leanok
+  On the single matrix group $H$ of Chapter~\ref{chap:siegel_proper}
+  and for a dominant integral $x$, let $B_x$ be the span of
+  \[
+    Y\longmapsto\prod_{j<N}
+    \det\big(Y_{r_j(i),k}\big)_{0\le i,k<h_j},\qquad
+    h_j=\#\{i:x_i>j\}.
+  \]
+  The row lists $r_j$ vary independently and the columns are
+  the initial ones. This space is independent of
+  $N\ge\max_i x_i$, since all additional determinants are empty.
+  The compact input says that these are simple finite-dimensional
+  left modules and every simple finite-dimensional left module
+  of continuous functions on $H$ contains a copy of some $B_x$.
+\end{definition}
+
+\begin{lemma}[Occurrence in the induced space]
+  \label{lem:sg_columns_occurrence}
+  \lean{BMSZ.Theory.SiegelColumns.sphere, BMSZ.Theory.SiegelColumns.square, BMSZ.Theory.SiegelColumns.project, BMSZ.Theory.SiegelColumns.constant}
+  \lean{BMSZ.Theory.SiegelColumns.Acts, BMSZ.Theory.SiegelColumns.Acts.const, BMSZ.Theory.SiegelColumns.Acts.mul, BMSZ.Theory.SiegelColumns.Acts.sum, BMSZ.Theory.SiegelColumns.Acts.prod, BMSZ.Theory.SiegelColumns.Acts.det, BMSZ.Theory.SiegelColumns.Acts.word}
+  \lean{BMSZ.Theory.SiegelColumns.entry, BMSZ.Theory.SiegelColumns.column, BMSZ.Theory.SiegelColumns.occurrence, BMSZ.Theory.SiegelColumns.realize, BMSZ.Theory.SiegelColumns.classify}
+  \uses{lem:sg_compact_mult,lem:sg_rotation_fiber,prop:sg_proper_full,cor:sg_regular_list,def:sg_columns_classification}
+  \leanok
+  The restriction of the primary section space contains
+  $\mathcal C(B_x)$ for every $x$. Under the compact input the
+  simple primary types have exactly these images.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The constant function on $K$ satisfies compact covariance
+  because the normalized character equals one on the compact
+  stabilizer. Fullness of compact restriction gives a section,
+  and the component projector gives a primary section whose
+  restriction to $H$ is one. The multiplier for a matrix unit
+  preserves support, so multiplication by every defining
+  coordinate preserves the restricted primary space. Expanding
+  determinants and products now puts $B_x$ in the image.
+  Stability under both actions gives the entire coefficient space.
+  Apply Corollary~\ref{cor:sg_regular_list} and pull back the
+  resulting simple spaces by Proposition~\ref{prop:sg_proper_full}.
+\end{proof}
+
+\begin{lemma}[Exact translated spans]
+  \label{lem:sg_columns_shape}
+  \lean{BMSZ.Theory.SiegelColumns.insertZero, BMSZ.Theory.SiegelColumns.function, BMSZ.Theory.SiegelColumns.values}
+  \lean{BMSZ.Theory.SiegelColumns.coordinate}
+  \lean{BMSZ.Theory.SiegelColumns.shape, BMSZ.Theory.SiegelColumns.spectrum}
+  \uses{lem:sg_columns_occurrence,lem:sg_proper_action,prop:sg_translate_orbit}
+  \leanok
+  The compact restriction of the type with image
+  $\mathcal C(B_x)$ equals the span of the translated,
+  projected words of Definition~\ref{def:sg_minor_pw}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the functions on $H$ to $K$ by composing with $Z$
+  on $K_1$ and setting them equal to zero elsewhere. This
+  recovers each primary section on $K$. Each right translate
+  of a word on $H$ is induced by a compact translation on $K_1$.
+  Conversely, Lemma~\ref{lem:sg_proper_action} realizes every
+  compact translate as a pair of translations, which stays in
+  $\mathcal C(B_x)$. The support condition is unchanged by
+  these translations.
+\end{proof}
+
+\begin{theorem}[Three group rows from one-sided classification]
+  \label{thm:sg_columns_rows}
+  \lean{BMSZ.Theory.SiegelColumns.Data, BMSZ.Theory.SiegelColumns.principal, BMSZ.Theory.SiegelColumns.transitions, BMSZ.Theory.SiegelColumns.bounds, BMSZ.Theory.SiegelColumns.rallis, BMSZ.Theory.SiegelColumns.exact_length}
+  \uses{lem:sg_columns_shape,thm:sg_principal_rows}
+  \leanok
+  For $C,\widetilde C,D^*$, a normalized paired basis and
+  Definition~\ref{def:sg_columns_classification} give the
+  transition and length bounds. With closed images these
+  give the exact lengths and the Rallis comparisons.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding two lemmas supply the whole compact type list
+  required by Theorem~\ref{thm:sg_principal_rows}. The compact
+  input refers only to functions on a single compact group.
+  All passages to the actual section model are included here.
+\end{proof}

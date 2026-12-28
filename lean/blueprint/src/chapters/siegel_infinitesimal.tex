@@ -1,0 +1,53 @@
+\chapter{Differentiation in the regular representation}
+\label{chap:siegel_infinitesimal}
+
+\begin{lemma}[Independence of the extension]
+  \label{lem:sg_infinitesimal_axis}
+  \lean{BMSZ.Theory.SiegelInfinitesimal.Real, BMSZ.Theory.SiegelInfinitesimal.Real.exp_add, BMSZ.Theory.SiegelInfinitesimal.Real.det, BMSZ.Theory.SiegelInfinitesimal.Real.curve, BMSZ.Theory.SiegelInfinitesimal.Real.zero, BMSZ.Theory.SiegelInfinitesimal.Real.add, BMSZ.Theory.SiegelInfinitesimal.Real.tangent}
+  \lean{BMSZ.Theory.SiegelInfinitesimal.path, BMSZ.Theory.SiegelInfinitesimal.path_zero, BMSZ.Theory.SiegelInfinitesimal.tangent, BMSZ.Theory.SiegelInfinitesimal.derivative}
+  \lean{BMSZ.Theory.SiegelInfinitesimal.add, BMSZ.Theory.SiegelInfinitesimal.smul, BMSZ.Theory.SiegelInfinitesimal.intrinsic, BMSZ.Theory.SiegelInfinitesimal.smooth_lift, BMSZ.Theory.SiegelInfinitesimal.D, BMSZ.Theory.SiegelInfinitesimal.applies, BMSZ.Theory.SiegelInfinitesimal.holomorphic}
+  \uses{lem:sg_polynomial_lift,lem:sg_jet_right}
+  \leanok
+  Suppose $J^*=J^{-1}$ and $X^\sharp=-X$. For an
+  extendible function $f=P|_H$ define
+  \[
+    D_r(X)f(Y)=dP_Y(YX),\qquad D_l(X)f(Y)=dP_Y(XY).
+  \]
+  These are extendible functions and are independent
+  of the choice of $P$. Both operations are complex bilinear.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First suppose $X^\sharp=X^*$. Then $\exp(tX)\in H$
+  for every real $t$. The determinant condition follows
+  by squaring $\exp(tX/2)$. The ordinary derivative along
+  this curve computes either displayed expression on
+  translating the curve to $Y$. Thus two extensions give
+  the same answer. Write a general skew element as
+  $X_1+iX_2$ for two such real generators and use
+  complex linearity. Differentiation of the holomorphic
+  extension gives another holomorphic extension.
+\end{proof}
+
+\begin{proposition}[Brackets and stable subspaces]
+  \label{prop:sg_infinitesimal_relations}
+  \lean{BMSZ.Theory.SiegelInfinitesimal.motion, BMSZ.Theory.SiegelInfinitesimal.δ, BMSZ.Theory.SiegelInfinitesimal.regular, BMSZ.Theory.SiegelInfinitesimal.second, BMSZ.Theory.SiegelInfinitesimal.cancel, BMSZ.Theory.SiegelInfinitesimal.bracket, BMSZ.Theory.SiegelInfinitesimal.lie, BMSZ.Theory.SiegelInfinitesimal.commute}
+  \lean{BMSZ.Theory.SiegelInfinitesimal.standard, BMSZ.Theory.SiegelInfinitesimal.skew, BMSZ.Theory.SiegelInfinitesimal.D.bracket, BMSZ.Theory.SiegelInfinitesimal.D.commute, BMSZ.Theory.SiegelInfinitesimal.D.identity, BMSZ.Theory.SiegelInfinitesimal.D.derivative}
+  \lean{BMSZ.Theory.SiegelInfinitesimal.shift, BMSZ.Theory.SiegelInfinitesimal.Invariant, BMSZ.Theory.SiegelInfinitesimal.shifts, BMSZ.Theory.SiegelInfinitesimal.tangent_real, BMSZ.Theory.SiegelInfinitesimal.Invariant.real, BMSZ.Theory.SiegelInfinitesimal.Differential, BMSZ.Theory.SiegelInfinitesimal.Invariant.differential, BMSZ.Theory.SiegelInfinitesimal.Invariant.both}
+  \uses{lem:sg_infinitesimal_axis}
+  \leanok
+  The right operators preserve brackets and the left
+  operators reverse them. Left and right commute, and
+  their evaluations at one agree. A finite-dimensional
+  translation-invariant space of extendible functions
+  is stable under the derivatives on the same side.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The second derivatives cancel by symmetry and the
+  remaining terms give the matrix commutators with
+  the indicated signs. For stability, the real
+  difference quotients lie in the given subspace,
+  which is closed in the topology of pointwise
+  convergence. Finally complexify the real generators.
+\end{proof}

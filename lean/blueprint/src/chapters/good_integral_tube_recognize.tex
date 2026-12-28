@@ -1,0 +1,71 @@
+\chapter{Finding a compact label in a polynomial subspace}
+\label{chap:gi_tube_recognize}
+
+\begin{lemma}[A highest vector by two minima]
+  \label{lem:gi_tube_highest}
+  \uses{lem:gi_skew_leading,lem:gi_compact_project}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.JointWeight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.select, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.height, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.height_add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.height_single, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.JointWeight.height_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.JointWeight.descent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Lowest, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.JointWeight.raising, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.highest_in}
+  \leanok
+  Every nonzero subspace of skew polynomials stable under all
+  row fields contains a nonzero joint diagonal eigenvector
+  killed by every row field replacing a later pair by an earlier one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Give each variable with pair indices $i,j$ height $i+j$
+  and extend additively to monomials. Choose a monomial of
+  least height occurring in the subspace, then a polynomial
+  containing it with the fewest nonzero coefficients. If
+  another monomial had different degree in some row, subtract
+  its degree times the polynomial from the corresponding
+  diagonal row derivative. This removes that monomial and
+  preserves the chosen one, contradicting minimality.
+  Hence the polynomial is a simultaneous eigenvector. All
+  its monomials have the chosen height. Replacing a later
+  pair by an earlier pair strictly decreases it in every
+  nonzero term. Minimality forces the result to vanish.
+\end{proof}
+
+\begin{lemma}[Weights are repeated and dominant]
+  \label{lem:gi_tube_paired}
+  \uses{lem:gi_tube_highest,lem:gi_fischer_adj,lem:gi_skew_leading,lem:gi_paired_value}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.read_mate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.repeated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.norm_commutator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.dominant}
+  \leanok
+  The weight of such a highest vector $p$ is
+  $(w_1,w_1,\dots,w_n,w_n)$ with $w_1\ge\dots\ge w_n\ge 0$
+  integral.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the leading monomial from Lemma~\ref{lem:gi_skew_leading}
+  only the distinguished paired variables occur. The two row
+  degrees in a pair therefore agree and are nonnegative integers.
+  For $i$ in an earlier pair than $j$, the bracket identity and
+  Fischer adjoint formula give
+  \[
+    \|E_{ji}p\|^2
+    =\langle [E_{ij},E_{ji}]p,p\rangle
+    =(w_{\mathrm{pair}(i)}-w_{\mathrm{pair}(j)})\|p\|^2.
+  \]
+  Positivity gives the claimed inequalities.
+\end{proof}
+
+\begin{proposition}[Recognition from a single Laurent polynomial]
+  \label{prop:gi_tube_recognize}
+  \uses{lem:gi_tube_highest,lem:gi_tube_paired,prop:gi_tube_laurent,prop:gi_tube_mirror,prop:gi_motion_rows}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.recognizes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.compact_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.of_regular}
+  \leanok
+  A simple compact space containing a nonzero Laurent polynomial
+  section equals one of the ordinary compact spaces of
+  Proposition~\ref{prop:gi_tube_label}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a shift $a$ realizing that section in ordinary polynomial
+  coordinates. Intersect the inverse image of the compact space
+  with the skew polynomials. This gives a nonzero row-stable
+  subspace. By the two lemmas it contains a highest vector of
+  weight $w$. Its image is nonzero by faithfulness and belongs
+  to the ordinary space of label $w-a$. The compact span of this
+  common vector is nonzero. Simplicity identifies both spaces.
+\end{proof}

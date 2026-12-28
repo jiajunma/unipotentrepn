@@ -1,0 +1,160 @@
+\chapter{The character formula on all smooth tests}
+\label{chap:wavefront_regular}
+
+We extend Theorem~\ref{thm:wf_bifinite} to all smooth compactly
+supported tests. The good filtration already supplies the compact
+admissibility needed there. Thus the representation theory inputs
+for the character formula are two ordinary facts on each single
+group, local integrability of the character and the finite trace
+convention of Definition~\ref{def:wf_bifinite}.
+
+\begin{lemma}[Admissibility before the comparison]
+  \label{lem:wf_regular_admissible}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.orbit, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.coefficients}
+  \lean{BMSZ.Theory.GoodIntegral.row_admissible, BMSZ.Theory.GoodIntegral.filtered_bifinite}
+  \leanok
+  \uses{lem:wf_sampling,lem:ten_full_types,thm:wgen_all,thm:wf_bifinite}
+  A good filtration on the chosen section action implies the
+  compact admissibility of Definition~\ref{def:wf_bifinite}.
+  In particular the bifinite formula holds at each registered flag
+  under just the two finite trace conventions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a finite-dimensional space $V$ of functions on $K$ consider
+  the vectors $y$ such that $k\mapsto L(\rho(k)y)$ belongs to $V$
+  for every continuous linear form $L$. They form a closed subspace,
+  since $V$ is closed for pointwise convergence. Apply the sampling
+  formula on $V$ and use separation by continuous linear forms.
+  It expresses every $\rho(k)y$ in the span of finitely many
+  translates of $y$. The good filtration therefore covers the
+  closed subspace by countably many finite-dimensional spaces.
+  By completeness and the Baire argument of
+  Lemma~\ref{lem:ten_full_types} the subspace is finite-dimensional.
+  This argument uses the filtration before any wavefront comparison.
+\end{proof}
+
+\begin{definition}[Single-group data]
+  \label{def:wf_regular_inputs}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Regular, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.CharacterModel, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.CharacterModel.Valid, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.move, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.blend, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.TestConvention}
+  \leanok
+  \uses{def:wf_bifinite}
+  The regular character input for a group $H$ with a specified
+  action, measure and test space is a locally integrable function
+  $\theta$ giving
+  $\Theta(f)=\int_H f(x)\theta(x)\,dx$ on the tests, with integrable
+  product. A character model records this requirement together with
+  the finite trace convention. It includes the topology of $H$.
+
+  The test convention on $G$ asks that $x\mapsto f(x^{-1})$ have
+  continuous invariant derivatives of every order and that for
+  every continuous $\kappa$ on $K\times K$ with finite-dimensional
+  span of right translates the function
+  \[
+    f_\kappa(g)=\int_{K\times K}\kappa(z) f(z_1 g z_2^{-1})\,dz
+  \]
+  again belong to the test space. Here $dz=dk\,dk$.
+  In the ordinary $C_c^\infty$ model these are the stability under
+  inversion and differentiation under compact averages.
+\end{definition}
+
+\begin{lemma}[Control on one compact set]
+  \label{lem:wf_regular_bound}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.OrderZero, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Regular.bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.OrderZero.sub, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.delta_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.weight_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.support_window, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.term_window, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.constant_order}
+  \leanok
+  \uses{def:wf_regular_inputs,lem:wf_haar_product,prop:wf_germ_const}
+  Fix a compact set $S\subset G$. The difference
+  $T(f)=\Theta_\rho(f)-\Theta_\sigma(f_P)$ satisfies
+  $|T(f)|\leq C_S\|f\|_\infty$ on tests supported in $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The target character is bounded by the integral of $|\theta|$
+  over $S$ times $\|f\|_\infty$. By properness of multiplication
+  $L\times N\to G$, the inverse image of
+  $\{kgk^{-1}:k\in K,\ g\in S\}$ is compact. Denote its projections
+  by $S_L,S_N$. The normalized constant term is supported in $S_L$.
+  Its scalar weight $\delta^{1/2}$ is continuous, as follows by
+  pulling back to the Levi cover and using continuity of the
+  modular character there. If $M$ bounds this weight on $S_L$,
+  \[
+      \|f_P\|_\infty
+        \leq M\,\operatorname{vol}(K)\operatorname{vol}(S_N)
+                \|f\|_\infty .
+  \]
+  The case of empty $S_L$ gives the zero function. Integrate
+  the absolute value of the source character on $S_L$ and add
+  the two estimates.
+\end{proof}
+
+\begin{lemma}[Compact double averages]
+  \label{lem:wf_regular_average}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.move_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.move_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.move_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.common_support, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.translate_profiles, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.of_samples, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.blend_profiles, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.blend_bifinite}
+  \leanok
+  \uses{lem:wf_sampling,def:wf_regular_inputs}
+  Every $f_\kappa$ in the test convention is $K$-bifinite.
+  All these averages and $f$ are supported in one compact set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $H=K\times K$ and $z\cdot g=z_1gz_2^{-1}$. The set
+  $H\cdot\operatorname{supp} f$ is compact. Right invariance
+  gives
+  \[
+    f_\kappa(r\cdot g)=\int_H\kappa(zr^{-1}) f(z\cdot g)\,dz.
+  \]
+  Apply finite sampling to the functions $z\mapsto\kappa(zr^{-1})$.
+  The right hand side is a linear combination of the finitely many
+  functions $r\mapsto\kappa(s_jr^{-1})$, with coefficients
+  depending on $g$. Restrict to $r=(k^{-1},1)$ and $r=(1,k^{-1})$.
+\end{proof}
+
+\begin{lemma}[Passage from finite tests to all tests]
+  \label{lem:wf_regular_extension}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.detect, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.zeroSpace, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.OrderZero.closure, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.extend}
+  \leanok
+  \uses{lem:wf_regular_bound,lem:wf_regular_average,lem:open_geometry_dense,thm:positive_separates}
+  If a functional of order zero on the test space vanishes on the
+  $K$-bifinite tests, then it vanishes everywhere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use a common compact support $S$ as above. Let $Z\subset C(S)$
+  be the restrictions of tests supported in $S$ on which the
+  functional vanishes. The continuous function
+  $F:H\to C(S)$ given by $F(z)(g)=f(z\cdot g)$ satisfies
+  $\int_H\kappa(z)F(z)\,dz\in Z$ for every finite kernel $\kappa$.
+  If $F(1)$ were outside $\overline Z$, a continuous linear form
+  on $C(S)/\overline Z$ would separate its class from zero.
+  Pairing the preceding integral with this form gives a continuous
+  scalar function on $H$ annihilated by all finite kernels.
+  Theorem~\ref{thm:positive_separates} and
+  Lemma~\ref{lem:open_geometry_dense} force that function to vanish
+  at $1$, a contradiction. Thus $f|_S\in\overline Z$ and the
+  order-zero bound gives the result.
+\end{proof}
+
+\begin{theorem}[The induced character identity on the registered flags]
+  \label{thm:wf_regular_formula}
+  \lean{BMSZ.Theory.GoodIntegral.sourceCharacter, BMSZ.Theory.GoodIntegral.targetCharacter, BMSZ.Theory.GoodIntegral.source_valid, BMSZ.Theory.GoodIntegral.target_valid, BMSZ.Theory.GoodIntegral.row_regular, BMSZ.Theory.GoodIntegral.regular_formula}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.testConvention, BMSZ.Theory.GoodIntegral.Actual.characterSet, BMSZ.Theory.GoodIntegral.Actual.character_image, BMSZ.Theory.GoodIntegral.Actual.formula_of_regular}
+  \leanok
+  \uses{lem:wf_regular_admissible,lem:wf_regular_extension,cor:wf_haar_lists}
+  Under the single-group conditions and test convention of
+  Definition~\ref{def:wf_regular_inputs}, the normalized induction
+  character formula holds on every registered flag. This derivation
+  uses neither the separated expansion for arbitrary smooth kernels
+  nor a nuclear trace theorem.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:wf_regular_extension} for the difference
+  in Lemma~\ref{lem:wf_regular_bound}. Its vanishing on bifinite
+  tests follows from Lemma~\ref{lem:wf_regular_admissible}.
+  At each available flag take the target topology and the subspace
+  topology of the embedded Levi, with the fixed measures of
+  Theorem~\ref{thm:wf_haar_exact}. Forgetting the topologies gives
+  exactly the two single-group models already listed in
+  Corollary~\ref{cor:wf_haar_lists}. The proof uses no assertion
+  about the induced wavefront cycle.
+\end{proof}

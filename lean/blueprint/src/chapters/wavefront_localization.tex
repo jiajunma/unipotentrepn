@@ -1,0 +1,76 @@
+\chapter{A common compact set for the character germs}
+\label{chap:wavefront_localization}
+
+The two leading terms in Theorem~\ref{thm:wf_germ_equation}
+involve an ordinary character of the Levi and one of the target.
+We use the same locally integrable character as in
+Corollary~\ref{cor:wf_tests_formula} to estimate the error on
+the Levi. This explains why the two steps require only one
+regularity theorem per group.
+
+\begin{lemma}[A uniform Levi window]
+  \label{lem:wf_germ_window}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.test_at_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.Tests.amplitude, BMSZ.Theory.WavefrontRow.Incidence.Germs.Window, BMSZ.Theory.WavefrontRow.Incidence.Germs.test_window}
+  \leanok
+  \uses{def:wf_germ_coordinates,prop:wf_tests_constant}
+  For the actual normalized tests let $A$ and $B$ be the two
+  amplitudes. There exists a compact $S\subset L$ such that
+  $A(l)=B(k^{-1}lnk)=0$ whenever $l\notin S$, simultaneously
+  for every $k\in K$ and $n\in N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a smooth compactly supported bump with value one at
+  the origin as the Schwartz test. At parameter zero the
+  contracted test in Lean equals the amplitude, by the
+  convention $0^{-1}=0$ in the field. This step uses only
+  membership of the test function. All limiting arguments
+  still take place at positive parameters. In particular both
+  amplitudes have compact support. Take the union of the support
+  of $A$ with the compact Levi projection supplied by
+  Proposition~\ref{prop:wf_tests_constant} for $B$.
+\end{proof}
+
+\begin{lemma}[Localization of the Jacobian factor]
+  \label{lem:wf_germ_localization}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates.cut, BMSZ.Theory.WavefrontRow.Incidence.Germs.Context.cut, BMSZ.Theory.WavefrontRow.Incidence.Germs.Context.cut_support, BMSZ.Theory.WavefrontRow.Incidence.Germs.regular_on_compact, BMSZ.Theory.WavefrontRow.Incidence.Germs.Context.SourceExpansion, BMSZ.Theory.WavefrontRow.Incidence.Germs.Context.source_of_cut}
+  \leanok
+  \uses{lem:wf_germ_window,lem:wf_germ_trace}
+  One may replace the factor $J$ in the local change of variables
+  by $1_S J$ with the same two tests. A locally integrable
+  representative of the Levi character then suffices for the
+  estimate of Lemma~\ref{lem:wf_germ_trace}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both amplitude identities are unchanged on $S$.
+  Off $S$ the left sides vanish by Lemma~\ref{lem:wf_germ_window}
+  and the new right sides vanish by construction.
+  The bound on $J$ and the cutoff condition on its nonzero locus
+  persist. If $\Theta$ represents the ordinary Levi character,
+  then $1_S\Theta$ is integrable and gives its trace on every test
+  supported where $1_S J$ is nonzero. Neither orbital measures
+  nor the leading terms are changed.
+\end{proof}
+
+\begin{corollary}[The regularity input is shared]
+  \label{cor:wf_germ_shared}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.Expansions, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.ordinary_of_expansions}
+  \lean{BMSZ.Theory.GoodIntegral.ordinary_of_source_character, BMSZ.Theory.GoodIntegral.Actual.ClassicalSystems.ordinary, BMSZ.Theory.GoodIntegral.Actual.ClassicalSystems.family}
+  \leanok
+  \uses{lem:wf_germ_localization,cor:wf_tests_formula,thm:wf_germ_actual}
+  On the classical test systems, the single-group regularity
+  and finite trace inputs, together with Schmid--Vilonen and the
+  two ordinary leading-term expansions with their geometric data,
+  supply the family of wavefront comparisons.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use one window for all the characters at a fixed parabolic.
+  Lemma~\ref{lem:wf_germ_localization} supplies the local trace
+  bound from the same registered source density that enters
+  Corollary~\ref{cor:wf_tests_formula}. Apply that corollary for
+  the normalized trace identity and Theorem~\ref{thm:wf_germ_actual}
+  for the comparison. No induced wavefront equality occurs among
+  the hypotheses.
+\end{proof}

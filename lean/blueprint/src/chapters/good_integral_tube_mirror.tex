@@ -1,0 +1,76 @@
+\chapter{The reversed label in conjugate coordinates}
+\label{chap:gi_tube_mirror}
+
+\begin{lemma}[Opposite row derivatives]
+  \label{lem:gi_tube_derivatives}
+  \uses{lem:gi_motion_algebraic,lem:gi_motion_unitary,lem:gi_tube_rotation,lem:gi_tube_shift}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.test, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.Agreement, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.Agreement.skewHermitian, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.switch, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.difference, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.switch_basic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.Agreement.zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.Agreement.complex, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.Agreement.row}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.matching, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.power, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.at_power, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.off_power, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.weight_power, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.derivatives}
+  \leanok
+  Set $z=Z/2$, write $E_{ij}$ for simultaneous row and
+  column replacement and let $t$ be a power of the full Pfaffian
+  normalized to have value one at the identity compact point.
+  If $f(z)=t(z)p(\bar z)$ at every compact point, then
+  \[
+    (E_{ij}f)(z)=(E_{ij}t)(z)p(\bar z)-t(z)(E_{ji}p)(\bar z).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identity holds after any simultaneous unitary congruence
+  on $z$ and the conjugate congruence on $\bar z$. Differentiate
+  along the exponential of a skew-Hermitian matrix $H$.
+  On the conjugate factor the derivative involves
+  $\bar H=-H^{\mathsf t}$. With this substitution both sides
+  are complex-linear in $H$. They therefore agree on the complex
+  span of the skew-Hermitian matrices, in particular on each
+  matrix unit.
+\end{proof}
+
+\begin{lemma}[The reversed highest vector]
+  \label{lem:gi_tube_reverse}
+  \uses{lem:gi_tube_derivatives,prop:gi_tube_laurent,prop:gi_tube_faithful,prop:gi_skew_line,lem:gi_compact_pair}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.perm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.perm_unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.transport, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.transport_X, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.transport_partial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.transport_field, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.backwards, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.positive_weight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.canonical}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.denominator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.opposite_raise, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.opposite_weight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.reversePairs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.twice_reverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.reversed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.reversed_row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.reverse_highest, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.opposite_section, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.highest_member, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.stable_reverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.unreversed}
+  \leanok
+  Suppose $p$ has highest weight $x+a$ repeated on each pair.
+  For some $d\ge0$ there is a skew polynomial $f$ with
+  $f(z)=\chi^d p(\bar z)$. Put $b=d-a-2n$ and
+  $x^\vee_i=2n-x_{n+1-i}$ in one-based notation.
+  Then $\sigma_{0,b}(f)=\sigma_{1,a}(p)$ and reversing the
+  pairs in $f$ gives a highest vector of repeated weight $x^\vee+b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:gi_tube_laurent} supplies the denominator.
+  Use Lemma~\ref{lem:gi_tube_derivatives} with $t(z)=\chi^d$.
+  Its off-diagonal row derivatives vanish and each diagonal
+  derivative is $d\,t$. Thus $f$ is killed by the opposite
+  raising operators and has weight $d-x_i-a$ on pair $i$.
+  Faithfulness makes these polynomial identities.
+  The permutation reversing the pair order changes this to
+  the stated highest weight. Finally
+  $\chi^{-b-n}\chi^d=\bar\chi^{-a-n}$ gives the section equality.
+\end{proof}
+
+\begin{proposition}[Identification of the two orientations]
+  \label{prop:gi_tube_mirror}
+  \uses{lem:gi_tube_reverse,prop:gi_tube_label,def:gi_tube_picture}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.opposite_member, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.mirror_label, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.vector, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.Exhaustive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.types}
+  \leanok
+  The compact space with label $x$ in conjugate coordinates
+  equals the space with label $x^\vee$ in ordinary coordinates.
+  To construct the compact classification of Definition~\ref{def:gi_tube_picture}
+  it suffices to show that every simple compact space occurs
+  among the ordinary labels.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The nonzero reversed vector in Lemma~\ref{lem:gi_tube_reverse}
+  belongs to the ordinary compact space by uniqueness of the
+  highest line. Pair reversal is itself a unitary congruence.
+  Reversing back gives a nonzero vector common to the two
+  simple spaces of Proposition~\ref{prop:gi_tube_label}. Thus
+  the spaces coincide. These spaces and their highest vectors
+  now supply all the classification data except exhaustiveness.
+\end{proof}

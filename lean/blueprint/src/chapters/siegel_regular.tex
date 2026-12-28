@@ -1,0 +1,82 @@
+\chapter{The two regular actions from one-sided classification}
+\label{chap:siegel_regular}
+
+For any group $H$ set
+$L_g f(a)=f(ga)$ and $R_g f(a)=f(ag)$.
+For a finite-dimensional simple space $U$ of functions stable
+under all $L_g$, write
+\[
+   \mathcal C(U)=\sum_{k\in H}R_k U .
+\]
+Only the final classification statement uses a topology on $H$.
+
+\begin{lemma}[Span of the coefficients]
+  \label{lem:sg_regular_coefficients}
+  \lean{BMSZ.Theory.SiegelRegular.left, BMSZ.Theory.SiegelRegular.right, BMSZ.Theory.SiegelRegular.left_apply, BMSZ.Theory.SiegelRegular.right_apply, BMSZ.Theory.SiegelRegular.commute, BMSZ.Theory.SiegelRegular.Stable, BMSZ.Theory.SiegelRegular.Both, BMSZ.Theory.SiegelRegular.Simple, BMSZ.Theory.SiegelRegular.Full, BMSZ.Theory.SiegelRegular.orbit, BMSZ.Theory.SiegelRegular.translated, BMSZ.Theory.SiegelRegular.within, BMSZ.Theory.SiegelRegular.generates}
+  \lean{BMSZ.Theory.SiegelRegular.test, BMSZ.Theory.SiegelRegular.Stable.both, BMSZ.Theory.SiegelRegular.Stable.act, BMSZ.Theory.SiegelRegular.Stable.coefficients, BMSZ.Theory.SiegelRegular.Stable.finite}
+  \lean{BMSZ.Theory.SiegelRegular.Copy, BMSZ.Theory.SiegelRegular.Copy.eval, BMSZ.Theory.SiegelRegular.Copy.dual, BMSZ.Theory.SiegelRegular.Copy.coefficients}
+  \leanok
+  $\mathcal C(U)$ is finite-dimensional and stable under both
+  translations. If a space $W$ stable under both translations
+  contains a left-equivariant copy of $U$, then
+  $\mathcal C(U)\subset W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two translations commute. The functions
+  $a\mapsto\phi(L_a|_U)$, for $\phi\in\operatorname{End}(U)^*$,
+  contain all $R_k u$, since $(R_k u)(a)=(L_a u)(k)$.
+  This proves finite dimensionality.
+  Let $e:U\to W$ be a left-equivariant injection.
+  The functionals $\lambda_k(u)=(eu)(k)$ span $U^*$
+  as they separate vectors. For each such functional the
+  coefficient $a\mapsto\lambda_k(L_a u)$ equals $R_k(eu)$
+  and lies in $W$. Now take the functional of evaluation
+  at one to see $U\subset W$.
+\end{proof}
+
+\begin{proposition}[Simplicity under the two translations]
+  \label{prop:sg_regular_simple}
+  \lean{BMSZ.Theory.SiegelRegular.Stable.sup, BMSZ.Theory.SiegelRegular.Simple.transfer, BMSZ.Theory.SiegelRegular.Summand, BMSZ.Theory.SiegelRegular.Summand.unique, BMSZ.Theory.SiegelRegular.Summand.separate, BMSZ.Theory.SiegelRegular.Summand.project}
+  \lean{BMSZ.Theory.SiegelRegular.Summand.copy, BMSZ.Theory.SiegelRegular.Stable.subsum}
+  \lean{BMSZ.Theory.SiegelRegular.Simple.copy, BMSZ.Theory.SiegelRegular.Simple.full, BMSZ.Theory.SiegelRegular.Simple.identifies}
+  \uses{lem:sg_regular_coefficients}
+  \leanok
+  The space $\mathcal C(U)$ is simple for the two translations.
+  Any simple two-sided space containing a left-equivariant copy
+  of $U$ equals $\mathcal C(U)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Suppose $W\subset\mathcal C(U)$ is nonzero and stable under
+  both translations. Choose a finite sum of translates meeting
+  $W$ nontrivially. At the first such step write the sum as
+  $V+R_gU$ with $V\cap W=0$.
+  The elements $u$ with $R_gu\in W+V$ form a nonzero
+  left-stable subspace of $U$, hence all of $U$.
+  For each $u$ there is therefore a unique $w\in W$ with
+  $R_g u-w\in V$. The assignment $u\mapsto w$ is linear,
+  left-equivariant and nonzero. It is injective by simplicity.
+  Lemma~\ref{lem:sg_regular_coefficients} now gives equality.
+  The same inclusion proves the second statement by simplicity
+  of the containing space.
+\end{proof}
+
+\begin{corollary}[Reduction to a one-sided list]
+  \label{cor:sg_regular_list}
+  \lean{BMSZ.Theory.SiegelRegular.orbit_span, BMSZ.Theory.SiegelRegular.Full.restrict, BMSZ.Theory.SiegelRegular.ListOf, BMSZ.Theory.SiegelRegular.ListOf.classification, BMSZ.Theory.SiegelRegular.ListOf.occurs}
+  \uses{prop:sg_regular_simple}
+  \leanok
+  Let $B_i$ be simple left modules of functions on $H$, and
+  suppose every simple finite-dimensional left module of
+  continuous functions contains a copy of some $B_i$.
+  Then the spaces $\mathcal C(B_i)$ are simple under both
+  translations and exhaust the finite-dimensional simple
+  two-sided spaces of continuous functions.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Choose a nonzero left-stable subspace of least dimension.
+  Apply the assumed list to this subspace and use
+  Proposition~\ref{prop:sg_regular_simple}.
+\end{proof}

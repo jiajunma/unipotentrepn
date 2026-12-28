@@ -1,0 +1,73 @@
+\chapter{Recovering compact functions from a single fibre}
+\label{chap:gi_tube_recover}
+
+Let $K$ be a compact group with finite positive Haar measure.
+Call a continuous function right finite if its right translates
+span a finite-dimensional complex space.
+
+\begin{lemma}[Convolution tested by an algebraic functional]
+  \label{lem:gi_tube_convolution}
+  \uses{lem:fs_finite,lem:fock_average}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.translates, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.Expansion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.expansion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.weighted, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.convolution}
+  \leanok
+  For right finite $p,f$ and any algebraic complex-linear
+  functional $\ell$ on the function space,
+  \[
+    \int_K p(t)\ell(x\mapsto f(t^{-1}x))\,dt
+    =\int_K f(t^{-1})\ell(x\mapsto p(xt))\,dt .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  A basis of the right translation space gives a finite expansion
+  $f(xy)=\sum_i l_i(x)r_i(y)$ with continuous coefficients on
+  both sides. Thus each vector-valued integrand is a finite sum
+  of fixed functions times continuous scalars. Algebraic
+  averaging commutes with every linear functional. At each $x$
+  the two averages agree by left translation of Haar measure.
+\end{proof}
+
+\begin{lemma}[The fibre test]
+  \label{lem:gi_tube_fibre}
+  \uses{lem:sg_fourier_unique}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.nullspace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.mem_nullspace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.closed_nullspace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.polynomial_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.continuous_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.real_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.peak, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.at_fibre}
+  \leanok
+  Let $\mathcal A$ be a unital subalgebra of continuous complex
+  functions on $K$ and suppose $z,\bar z\in\mathcal A$. If a
+  continuous function $h$ is constant on the nonempty fibre
+  $z^{-1}(0)$ and $\int_K p h=0$ for all $p\in\mathcal A$,
+  then $h$ vanishes on that fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The common nullspace of these moments is closed for uniform
+  convergence and stable under multiplication by $z$ and $\bar z$.
+  By Stone--Weierstrass on the compact range of $z$, every
+  continuous function of $z$ preserves this nullspace.
+  If the fibre value is $c\ne0$, then $\Re(\bar c h)>0$
+  on a neighbourhood of the fibre. Compactness gives $\delta>0$
+  such that this holds whenever $|z|<\delta$. Multiplication by
+  $\max(\delta-|z|,0)$ now gives a function with nonnegative
+  real part, positive at every point of the fibre. Its integral
+  cannot vanish since every nonempty open set has positive measure.
+\end{proof}
+
+\begin{proposition}[Exact recovery]
+  \label{prop:gi_tube_recover}
+  \uses{lem:gi_tube_fibre,lem:gi_tube_convolution}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.recover}
+  \leanok
+  Suppose $\mathcal A$ is right translation invariant, consists
+  of right finite functions and contains $z,\bar z$ with $z(1)=0$.
+  If $f$ is right finite and $f(t^{-1}x)=f(x)$ whenever $z(t)=0$,
+  then $f\in\mathcal A$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take any algebraic linear functional vanishing on $\mathcal A$.
+  The continuous function $h(t)=\ell(x\mapsto f(t^{-1}x))$ has
+  zero moments against $\mathcal A$ by Lemma~\ref{lem:gi_tube_convolution}.
+  On the fibre it is constant with value $\ell(f)$. By
+  Lemma~\ref{lem:gi_tube_fibre} this value is zero.
+  Apply separation by the algebraic dual of the quotient.
+\end{proof}

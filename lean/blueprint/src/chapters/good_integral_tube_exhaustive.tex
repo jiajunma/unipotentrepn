@@ -1,0 +1,88 @@
+\chapter{The scalar length bound on every $\mathrm C^*$ row}
+\label{chap:gi_tube_exhaustive}
+
+Fix the actual parabolic $P$ stabilizing the inducing plane $X$,
+a grading basis and the resulting skew graph $Z(x)$ of $x^{-1}X$
+for $x\in K$. We use the Laurent algebra of
+Proposition~\ref{prop:gi_tube_laurent}.
+
+\begin{lemma}[A function cutting out the compact stabilizer]
+  \label{lem:gi_tube_stabilizer}
+  \uses{prop:gi_tube_basis,prop:gi_tube_laurent,lem:gi_tube_rotation}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.discrepancy, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.distance, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.distance_one, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.base_of_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.in_regular}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.equal_translation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.fixes_plane, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.distance_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.fixed_base}
+  \leanok
+  The function
+  \[
+     z(x)=\sum_{a,b}|Z(x)_{ab}-Z(1)_{ab}|^2
+  \]
+  lies in the Laurent algebra and has zero set $K\cap P$.
+  Every compact restriction $f$ of the normalized scalar series
+  satisfies $f(y^{-1}x)=f(x)$ whenever $z(y)=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The algebra contains each graph entry and its conjugate.
+  The sum vanishes exactly when the two graph matrices coincide.
+  Their vectors with the same lower coordinate then agree by
+  injectivity of the two projections taken together, so
+  $x^{-1}$ preserves $X$. Conversely an element preserving $X$
+  leaves its graph unchanged. The inducing character is trivial
+  on the compact stabilizer by the quaternionic determinant formula.
+\end{proof}
+
+\begin{proposition}[Exhaustion by polynomial compact types]
+  \label{prop:gi_tube_exhaustive}
+  \uses{lem:gi_tube_stabilizer,prop:gi_tube_recover,prop:gi_tube_recognize,prop:gi_tube_mirror}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.right_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.exhaustive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.compactTypes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.classification}
+  \leanok
+  Every right finite compact restriction belongs to the Laurent
+  algebra. The polynomial construction gives all simple compact
+  subspaces of the specified scalar series.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:gi_tube_recover} with the actual Haar
+  measure and the function of Lemma~\ref{lem:gi_tube_stabilizer}.
+  The Laurent algebra is stable under right translations, consists
+  of right finite functions and contains $\bar z$. Recognize the
+  highest line by Proposition~\ref{prop:gi_tube_recognize} and use
+  Proposition~\ref{prop:gi_tube_mirror} for the opposite orientation.
+\end{proof}
+
+\begin{theorem}[The upper bound, including $k=2$]
+  \label{thm:gi_tube_complete}
+  \uses{prop:gi_tube_exhaustive,cor:gi_tube_classified,thm:gi_tube_series,prop:sg_tube_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.complete_transitions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.complete_length, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.complete_bounds}
+  \leanok
+  For every $\mathrm C^*$ Siegel problem with $k=2n$ the normalized
+  scalar principal series on the large group has length at most
+  $k+1$. No additional spectrum, derivative, length or oscillator
+  comparison hypothesis is required for this bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the grading basis by Proposition~\ref{prop:gi_tube_basis}
+  and supply the classification of
+  Proposition~\ref{prop:gi_tube_exhaustive} to
+  Corollary~\ref{cor:gi_tube_classified}. The resulting compact
+  model proves the transitions of Definition~\ref{def:sg_tube_input}
+  on the given series. Apply Proposition~\ref{prop:sg_tube_bound}.
+\end{proof}
+
+\begin{corollary}[From the upper bound to the comparison]
+  \label{cor:gi_tube_complete_rallis}
+  \uses{thm:gi_tube_complete,thm:gi_cw_actual_rallis,thm:sg_tube_exact}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.complete_rallis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.complete_exact}
+  \leanok
+  With the smaller lift tests, fullness on the ambient group
+  yields the Rallis comparison. With the smaller lift tests and
+  the closed-range hypothesis of Theorem~\ref{thm:sg_tube_exact},
+  the length is exactly $k+1$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:gi_cw_actual_rallis} with the established
+  bound for the first assertion. For the second assertion use the
+  residual chain of Theorem~\ref{thm:sg_tube_exact}.
+\end{proof}

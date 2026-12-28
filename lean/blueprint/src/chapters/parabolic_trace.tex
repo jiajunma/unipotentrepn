@@ -1,0 +1,145 @@
+\chapter{The outer parabolic trace}
+\label{chap:pt_trace}
+
+For a mixed parameter the residual flag and the final parabolic
+belong to different groups. We prove the trace identity for the
+latter with independent Haar measures. The same proof applies to
+the smaller parabolics used to compare standard presentations.
+
+\begin{definition}[Measures and smooth sections]
+  \label{def:pt_model}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Measures, BMSZ.Theory.CharacterSpace.Parabolic.same_integral, BMSZ.Theory.CharacterSpace.Parabolic.test, BMSZ.Theory.CharacterSpace.Parabolic.Measures.constant, BMSZ.Theory.CharacterSpace.Parabolic.Chart}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Normalized, BMSZ.Theory.CharacterSpace.Parabolic.Normalized.compactEval, BMSZ.Theory.CharacterSpace.Parabolic.Normalized.kernel, BMSZ.Theory.CharacterSpace.Parabolic.SmoothPair, BMSZ.Theory.CharacterSpace.Parabolic.MatrixTests, BMSZ.Theory.CharacterSpace.Parabolic.Realization}
+  \leanok
+  \uses{def:wf_bifinite,def:wf_tests}
+  Write $P=MN$, $G=PK$, with $P,N$ closed and $K$ compact.
+  Use the subspace Borel structures on $K,N$.
+  Assume multiplication $M\times N\to G$ is proper and choose
+  left Haar measures satisfying, on continuous functions of
+  compact support,
+  \[
+    \int_P u(a)\,da=\int_M\int_N u(mn)\,dn\,dm,\qquad
+    \int_G v(g)\,dg=\int_K\int_P v(at)\,da\,dt.
+  \]
+  Put $w(m)=\delta_P(m)^{1/2}$, the positive square root.
+  For an action $X$ of $M$ take $W(mn)=w(m)X(m)$.
+  Realize $Y$ by right translation of smooth sections
+  $y(ag)=W(a)y(g)$ with jointly continuous evaluation.
+  The evaluations separate points and every smooth covariant
+  function occurs. Assume the two spaces are Fréchet, the orbit
+  maps are continuous, and $Y$ is $K$-admissible.
+  Use a matrix chart as in Definition~\ref{def:wf_tests}
+  for the target group.
+\end{definition}
+
+\begin{lemma}[Common compact supports]
+  \label{lem:pt_window}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Chart.weight, BMSZ.Theory.CharacterSpace.Parabolic.Chart.support, BMSZ.Theory.CharacterSpace.Parabolic.Chart.window, BMSZ.Theory.CharacterSpace.Parabolic.Chart.order_zero}
+  \leanok
+  \uses{def:pt_model,lem:wf_regular_bound}
+  The normalized constant term
+  \[
+    Cf(m)=w(m)\int_K\int_N f(k^{-1}mnk)\,dn\,dk
+  \]
+  sends tests supported in a fixed compact $S$ into functions
+  supported in a common compact $L\subset M$, with
+  $\|Cf\|_\infty\le C_S\|f\|_\infty$. Hence it pulls an
+  order-zero bound on $M$ back to one on $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse image of $KSK^{-1}$ under multiplication is
+  compact. Let $L$ and $B$ be its two compact projections.
+  If $f(k^{-1}mnt)\ne0$ then $m\in L$ and $n\in B$,
+  uniformly in $k,t\in K$. The weight is continuous.
+  Multiply any nonnegative bound for it on $L$ by
+  $\operatorname{vol}(B)\operatorname{vol}(K)$.
+  The bound on the pullback follows by composition.
+\end{proof}
+
+\begin{lemma}[The same kernel in the two integrals]
+  \label{lem:pt_integrals}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Normalized.target_integral, BMSZ.Theory.CharacterSpace.Parabolic.Normalized.split_kernel, BMSZ.Theory.CharacterSpace.Parabolic.Normalized.source_integral}
+  \leanok
+  \uses{lem:pt_window}
+  For $x\in X$, $\ell\in X'$ put
+  \[
+    H(k,t,x,\ell)=\int_P f(k^{-1}at)\ell(W(a)x)\,da .
+  \]
+  Then
+  \begin{align*}
+    \int_G f(g)\ell((Y(g)y)(k))\,dg
+       &=\int_K H(k,t,y(t),\ell)\,dt,\\
+    \int_M Cf(m)\ell(X(m)x)\,dm
+       &=\int_K H(k,k,x,\ell)\,dk .
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the first integral substitute $kg=at$ and use covariance.
+  The function of $kg$ is continuous and supported in $kS$.
+  For fixed $k,t$, the map $a\mapsto k^{-1}at$ on $P$ is
+  proper since $P$ is closed. We may therefore split the
+  parabolic integral and substitute $W(mn)=w(m)X(m)$.
+  For the diagonal, the product of the test with
+  $w(m)\ell(X(m)x)$ is continuous in $(m,k,n)$ and supported
+  in $L\times K\times B$ from Lemma~\ref{lem:pt_window}.
+  Absolute integrability gives Fubini in $m,k$ after integrating
+  in $n$. The resulting factor is exactly $Cf$.
+\end{proof}
+
+\begin{theorem}[Normalized character identity]
+  \label{thm:pt_formula}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Normalized.finite, BMSZ.Theory.CharacterSpace.Parabolic.Normalized.bifinite, BMSZ.Theory.CharacterSpace.Parabolic.Chart.sourceModel, BMSZ.Theory.CharacterSpace.Parabolic.Chart.targetModel, BMSZ.Theory.CharacterSpace.Parabolic.SmoothPair.regular}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.MatrixTests.member, BMSZ.Theory.CharacterSpace.Parabolic.MatrixTests.convention, BMSZ.Theory.CharacterSpace.Parabolic.Chart.characters, BMSZ.Theory.CharacterSpace.Parabolic.Chart.formula, BMSZ.Theory.CharacterSpace.Parabolic.Realization.characters, BMSZ.Theory.CharacterSpace.Parabolic.Realization.formula}
+  \leanok
+  \uses{lem:pt_integrals,prop:wf_bifinite_kernel,thm:wf_bifinite,lem:wf_tests_compact,lem:wf_regular_extension}
+  Assume Definition~\ref{def:pt_model} and the single-group
+  character rules of Definition~\ref{def:wf_regular_inputs}
+  for $X$ and $Y$. Then for every $f\in\mathcal D(G)$,
+  \[
+                    \Theta_Y(f)=\Theta_X(Cf).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  First suppose $f$ is $K$-bifinite. Integrate the
+  $X$-valued columns over $P$. They are smooth by
+  differentiation under the integral and covariant by left Haar
+  invariance. Fullness gives sections $T_t x$.
+  Evaluations on $K$ separate them since $G=PK$.
+  Apply the finite translation argument of
+  Proposition~\ref{prop:wf_bifinite_kernel} to obtain
+  $T_t x=\sum_i b_i(t)d_i(x)y_i$.
+  Lemma~\ref{lem:pt_integrals} and the finite trace rule give,
+  on the two groups respectively,
+  \[
+    \sum_i\int_K b_i(t)d_i(y_i(t))\,dt,\qquad
+    \sum_i d_i\left(\int_K b_i(t)y_i(t)\,dt\right).
+  \]
+  Continuity of $d_i$ identifies the two expressions.
+  By local integrability and Lemma~\ref{lem:pt_window} the
+  difference has order zero on each compact set.
+  Lemma~\ref{lem:wf_tests_compact} allows compact averages on
+  the full test space. Lemma~\ref{lem:wf_regular_extension}
+  extends vanishing to all tests.
+\end{proof}
+
+\begin{corollary}[Replacing a list of induction formulas]
+  \label{cor:pt_list}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Realizations, BMSZ.Theory.CharacterSpace.Parabolic.Used, BMSZ.Theory.CharacterSpace.Parabolic.erase, BMSZ.Theory.CharacterSpace.Parabolic.onGroups, BMSZ.Theory.CharacterSpace.Parabolic.no_trace, BMSZ.Theory.CharacterSpace.Parabolic.onGroups_iff, BMSZ.Theory.CharacterSpace.Parabolic.recover, BMSZ.Theory.CharacterSpace.Parabolic.unchanged}
+  \leanok
+  \uses{thm:pt_formula}
+  Given a realization for every registered parabolic,
+  delete its normalized trace request and add the
+  single-group rules on exactly the two projections of
+  its registered pairs. The resulting assumptions imply the old
+  ones. If there are no requests the character list is unchanged.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Membership in the enlarged list is the disjunction of old
+  membership and occurrence on a projection. Restrict to both
+  projections of a pair and apply Theorem~\ref{thm:pt_formula}.
+  In the empty case neither projection occurs.
+\end{proof}

@@ -1,0 +1,88 @@
+\chapter{Leading minors and the compact eigenvalue}
+\label{chap:siegel_principal_word}
+
+Write $Z_r$ for the leading $r$ by $r$ corner of a matrix.
+For a dominant integral weight $x_0\ge\cdots\ge x_{n-1}\ge0$
+and $N\ge\max_i x_i$ put
+\[
+   h_j=\#\{i:x_i>j\},\qquad
+   P_x(Z)=\prod_{0\le j<N}\det Z_{h_j}.
+\]
+The empty determinant is one.
+
+\begin{lemma}[Derivative at an arbitrary matrix]
+  \label{lem:sg_principal_derivative}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.corner, BMSZ.Theory.SiegelPrincipalWord.Upper, BMSZ.Theory.SiegelPrincipalWord.one, BMSZ.Theory.SiegelPrincipalWord.product, BMSZ.Theory.SiegelPrincipalWord.perturb, BMSZ.Theory.SiegelPrincipalWord.constant}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.bound, BMSZ.Theory.SiegelPrincipalWord.polynomial, BMSZ.Theory.SiegelPrincipalWord.identity, BMSZ.Theory.SiegelPrincipalWord.finite, BMSZ.Theory.SiegelPrincipalWord.analytic, BMSZ.Theory.SiegelPrincipalWord.smooth}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.traceSum, BMSZ.Theory.SiegelPrincipalWord.factor, BMSZ.Theory.SiegelPrincipalWord.variation, BMSZ.Theory.SiegelPrincipalWord.derivative}
+  \uses{lem:sg_jet_right}
+  \leanok
+  $P_x$ is a holomorphic polynomial on the whole matrix space,
+  with $P_x(1)=1$. For upper triangular $X$,
+  \[
+     R_X P_x(Z)=\left(\sum_{j<N}\operatorname{tr} X_{h_j}\right) P_x(Z).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the determinants into finite sums of products of entries.
+  Since $X$ preserves every initial coordinate space, we have
+  $(Z+tZX)_r=Z_r(1+tX_r)$. Evaluate the polynomial along this
+  real affine line and factor out $P_x(Z)$. Jacobi's formula
+  at the identity gives derivative $\operatorname{tr}X_r$
+  for each remaining determinant at zero. The argument applies
+  also when some $Z_r$ are singular.
+\end{proof}
+
+\begin{proposition}[The leading word is a highest vector]
+  \label{prop:sg_principal_vector}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.column, BMSZ.Theory.SiegelPrincipalWord.diagonalCount}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.single, BMSZ.Theory.SiegelPrincipalWord.diagonal}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.zero, BMSZ.Theory.SiegelPrincipalWord.upper, BMSZ.Theory.SiegelPrincipalWord.drop, BMSZ.Theory.SiegelPrincipalWord.raising, BMSZ.Theory.SiegelPrincipalWord.torus}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.rows, BMSZ.Theory.SiegelPrincipalWord.leading, BMSZ.Theory.SiegelPrincipalWord.word, BMSZ.Theory.SiegelPrincipalWord.realize}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.eigen, BMSZ.Theory.SiegelPrincipalWord.weight}
+  \uses{lem:sg_principal_derivative,lem:sg_highest_bracket,prop:sg_highest_vector,prop:sg_jet_restrict,prop:sg_translate_orbit}
+  \leanok
+  In a paired weight basis, every compact type with the prescribed
+  coefficient space contains a nonzero eigenvector of $C$ with
+  eigenvalue
+  \[
+       \sum_{i<n}x_i(x_i+2(n-i)-1+\delta).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose the identity translation and the first $h_j$ rows of
+  the $j$th minor in the coefficient description. This gives
+  a section represented by $P_x$ with the component projector.
+  At the identity its value is one. The formula for $\sharp$
+  in Lemma~\ref{lem:sg_highest_bracket} shows that $X_{ij}$
+  is strictly upper triangular for $i<j$, and
+  $X_{ii}=E_{ii}-E_{\bar i,\bar i}$. The sum of the traces of
+  the corners of $E_{ii}$ is $x_i$ with zero padding, since
+  $i<h_j$ if and only if $j<x_i$ for $i<n$. Thus the
+  preceding lemma gives the highest weight and annihilation
+  identities. Apply Proposition~\ref{prop:sg_jet_restrict}
+  followed by Proposition~\ref{prop:sg_highest_vector}.
+\end{proof}
+
+\begin{theorem}[Reduction to a compact type classification]
+  \label{thm:sg_principal_rows}
+  \lean{BMSZ.Theory.SiegelPrincipalWord.ordinary, BMSZ.Theory.SiegelPrincipalWord.quaternion, BMSZ.Theory.SiegelPrincipalWord.Data, BMSZ.Theory.SiegelPrincipalWord.dimension, BMSZ.Theory.SiegelPrincipalWord.spectrum, BMSZ.Theory.SiegelPrincipalWord.transitions, BMSZ.Theory.SiegelPrincipalWord.bounds, BMSZ.Theory.SiegelPrincipalWord.rallis, BMSZ.Theory.SiegelPrincipalWord.exact_length}
+  \uses{prop:sg_principal_vector,thm:sg_one_rows}
+  \leanok
+  For $C,\widetilde C,D^*$, given the normalized paired basis
+  and the classification and occurrence of the compact types
+  in terms of their matrix coefficient spaces, the transition
+  and length bounds follow. With closed images one obtains
+  exact lengths and the Rallis comparisons.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Positivity of the ambient dimension makes the defining
+  matrix size positive. The component character in the first
+  two rows is the defining determinant, in the last row it
+  is one. Thus Proposition~\ref{prop:sg_principal_vector}
+  supplies the remaining eigenvector input of
+  Theorem~\ref{thm:sg_one_rows}.
+\end{proof}
