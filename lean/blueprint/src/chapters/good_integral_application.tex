@@ -1,0 +1,84 @@
+\chapter{The Haar formula on a given special representation}
+\label{chap:good_integral_application}
+
+\begin{lemma}[Comparison with the chart of the input real form]
+  \label{lem:good_integral_coordinates}
+  \lean{BMSZ.Theory.GoodIntegral.transition, BMSZ.Theory.GoodIntegral.transition_eq, BMSZ.Theory.GoodIntegral.same, BMSZ.Theory.GoodIntegral.unmarked, BMSZ.Theory.GoodIntegral.unmarked_group, BMSZ.Theory.GoodIntegral.diagonal, BMSZ.Theory.GoodIntegral.haar, BMSZ.Theory.GoodIntegral.coordinate_homeomorphism, BMSZ.Theory.GoodIntegral.det, BMSZ.Theory.GoodIntegral.order_eq, BMSZ.Theory.GoodIntegral.Controlled, BMSZ.Theory.GoodIntegral.controlled}
+  \leanok
+  \uses{lem:gp_chart,def:tower_tensor}
+  Let $S$ be the input stage and $A$ the stage of a painting
+  with the same partition, type and signature. Let $j_S,j_A$
+  be their group coordinates in a common chart. Then
+  $d=j_A^{-1}j_S$ is a topological group isomorphism. It preserves
+  the chosen Haar measure and the determinant of the defining
+  representation. The Cartan bound and its order transfer under
+  $d$ with no change of seminorms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Forget the predicted cycle on each stage. The coordinate maps
+  are unchanged. The chart has one background stage for these
+  three indices, so the two underlying classical groups, with
+  all their analytic data, agree. After this identification $d$
+  is the identity. This also proves equality of the Haar measures
+  with the actual normalization in the chart.
+\end{proof}
+
+\begin{proposition}[Presenting another smooth realization]
+  \label{prop:good_integral_action}
+  \lean{BMSZ.Theory.GoodIntegral.Transport.trans, BMSZ.Theory.GoodIntegral.Actual, BMSZ.Theory.GoodIntegral.Actual.of_label, BMSZ.Theory.GoodIntegral.Actual.data, BMSZ.Theory.GoodIntegral.Actual.form, BMSZ.Theory.GoodIntegral.Actual.invariant, BMSZ.Theory.GoodIntegral.Actual.continuous, BMSZ.Theory.GoodIntegral.Actual.definite, BMSZ.Theory.GoodIntegral.Actual.unitary, BMSZ.Theory.GoodIntegral.Actual.rows, BMSZ.Theory.GoodIntegral.Actual.move, BMSZ.Theory.GoodIntegral.Actual.group, BMSZ.Theory.GoodIntegral.Actual.matrix, BMSZ.Theory.GoodIntegral.Actual.growth, BMSZ.Theory.GoodIntegral.Actual.normalization, BMSZ.Theory.GoodIntegral.Actual.prescribed, BMSZ.Theory.GoodIntegral.Actual.positive}
+  \lean{BMSZ.Theory.GoodIntegral.Gives, BMSZ.Theory.GoodIntegral.Gives.transport, BMSZ.Theory.GoodIntegral.Gives.representative, BMSZ.Theory.GoodIntegral.Gives.realizes, BMSZ.Theory.GoodIntegral.Computed, BMSZ.Theory.GoodIntegral.Actual.computed, BMSZ.Theory.GoodIntegral.unique_computed}
+  \leanok
+  \uses{lem:good_integral_coordinates,thm:good_integral_label,thm:good_integral_gram}
+  Suppose $Y$ is continuously and equivariantly isomorphic to
+  the representative of a label $t$. Write $i$ for the composite
+  vector isomorphism from the recursive smooth quotient to $Y$.
+  There is a continuous invariant positive definite form $Q$ on
+  $Y$ such that every elementary expansion of the painted pair
+  $x,y$ satisfies
+  \[
+      Q\big(Y(j_S(g))iy,ix\big)
+         = \det_S(g)^{e(t)} F_{x,y}(d(g)).
+  \]
+  The coefficients for all smooth vectors have the order of
+  Theorem~10.9 on $S$. Some elementary diagonal integral has
+  positive real part and gives a nonzero vector of $Y$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compose the isomorphism with the presentation of
+  Theorem~\ref{thm:good_integral_label}. Lemma~\ref{lem:good_integral_coordinates}
+  identifies both the determinant and the argument of the coefficient.
+  Apply Theorem~\ref{thm:good_integral_gram} and transport the two
+  continuous seminorms by $i^{-1}$. Injectivity preserves the
+  nonzero test. If the labels give a bijection onto isomorphism
+  classes, the label is unique. The argument fixes no preferred
+  normalization of the isomorphism to $Y$.
+\end{proof}
+
+\begin{theorem}[The integral form of the good-parity assertion in Theorem 2.1]
+  \label{thm:good_integral_application}
+  \lean{BMSZ.Theory.GoodIntegral.singleton, BMSZ.Theory.GoodIntegral.character, BMSZ.Theory.GoodIntegral.primitive, BMSZ.Theory.GoodIntegral.label, BMSZ.Theory.GoodIntegral.catalogue, BMSZ.Theory.GoodIntegral.labelled, BMSZ.Theory.GoodIntegral.special, BMSZ.Theory.GoodIntegral.computed_special, BMSZ.Theory.GoodIntegral.theorem_2_1}
+  \leanok
+  \uses{prop:good_integral_action,thm:gq_all,lem:gp_wall}
+  Use the parabolic data, real forms and translation problems of
+  Theorem~\ref{thm:gq_all}. Let $Y$ in the prescribed smooth
+  category be irreducible and genuine. Suppose its differential
+  action is compatible, its invariant infinitesimal character is
+  the prescribed character, and its annihilator passes the
+  associated-variety test. Then exactly one label gives $Y$,
+  with the integral formula, positivity, Cartan bound, Haar
+  normalization and cycle of the preceding results.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The registered rows produce one lift plan for all the labels.
+  The successive changes of the local hypotheses keep its
+  labeling map. In particular no extra packet or comparison of
+  charts is required. Lemma~\ref{lem:gp_wall} puts $Y$ in the
+  specified special class. Surjectivity in Theorem~\ref{thm:gq_all}
+  gives a label and an equality in the quotient of smooth
+  actions. This equality supplies an equivariant isomorphism.
+  Apply Proposition~\ref{prop:good_integral_action}. Injectivity
+  gives uniqueness of the label.
+\end{proof}

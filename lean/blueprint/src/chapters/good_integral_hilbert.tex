@@ -1,0 +1,89 @@
+\chapter{The Hilbert action given by successive integrals}
+\label{chap:good_integral_hilbert}
+
+\begin{proposition}[Density of the elementary vectors after completion]
+  \label{prop:good_integral_hilbert}
+  \lean{BMSZ.Theory.GoodIntegral.Transport.embed, BMSZ.Theory.GoodIntegral.Transport.inner, BMSZ.Theory.GoodIntegral.Transport.embed_continuous, BMSZ.Theory.GoodIntegral.Transport.embed_injective, BMSZ.Theory.GoodIntegral.Transport.embed_dense, BMSZ.Theory.GoodIntegral.Transport.strong, BMSZ.Theory.GoodIntegral.Transport.operators, BMSZ.Theory.GoodIntegral.Transport.bridge, BMSZ.Theory.GoodIntegral.Transport.act, BMSZ.Theory.GoodIntegral.Transport.completion}
+  \lean{BMSZ.Theory.GoodIntegral.Representative.H, BMSZ.Theory.GoodIntegral.Representative.unitaryAction, BMSZ.Theory.GoodIntegral.Representative.embed, BMSZ.Theory.GoodIntegral.Representative.strong, BMSZ.Theory.GoodIntegral.Representative.injective, BMSZ.Theory.GoodIntegral.Representative.equivariant, BMSZ.Theory.GoodIntegral.Representative.completed, BMSZ.Theory.GoodIntegral.Representative.tests, BMSZ.Theory.GoodIntegral.Representative.dense}
+  \leanok
+  \uses{lem:positive_hilbert_bridge,thm:good_integral_label,cor:good_integral_positive}
+  Let $i$ and $j$ be the presentation and group coordinates of
+  Theorem~\ref{thm:good_integral_label}. The fixed smooth model $Y$
+  embeds continuously and densely in the Hilbert completion $H$
+  of the recursive integral metric. In the given real-group
+  coordinates its action extends to a strongly continuous unitary
+  representation $U$. The images of elementary vectors, with one
+  oscillator vector per row, span a dense subspace of $H$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compose $i^{-1}$ with the inclusion of the smooth lift in $H$.
+  The transported form identifies the inner product, hence gives
+  injectivity. The orbits in the smooth model are continuous by
+  the intertwining identity and continuity of the determinant.
+  Lemma~\ref{lem:positive_hilbert_bridge} gives the extension and
+  strong continuity. Pull the closed span of the tests back to
+  the smooth lift. It is closed under addition and contains all
+  elementary classes. At each row the elementary tensors generate
+  the completed tensor product by sums and limits, so induction
+  and passage to the quotient put every smooth vector in this
+  pullback. The smooth image is dense.
+\end{proof}
+
+\begin{theorem}[Finite Gram identities]
+  \label{thm:good_integral_gram}
+  \lean{BMSZ.Theory.GoodIntegral.factor, BMSZ.Theory.GoodIntegral.Expansion, BMSZ.Theory.GoodIntegral.expansion, BMSZ.Theory.GoodIntegral.Expansion.sound, BMSZ.Theory.GoodIntegral.Expansion.unique, BMSZ.Theory.GoodIntegral.gram, BMSZ.Theory.GoodIntegral.Representative.sum, BMSZ.Theory.GoodIntegral.Representative.value, BMSZ.Theory.GoodIntegral.Representative.gram, BMSZ.Theory.GoodIntegral.Representative.gram_nonnegative, BMSZ.Theory.GoodIntegral.Representative.gram_strict}
+  \leanok
+  \uses{prop:good_integral_hilbert,cor:good_integral_fixed}
+  For two elementary classes define $F_{x,y}$ recursively,
+  starting with the scalar coefficient. For a new row use
+  \[
+    F_{[x,a],[y,b]}(h)=
+    \beta(h)\int_{G'}\alpha(g)F_{x,y}(g)
+       \langle\omega(h,g)b,\overline a\rangle\,dg.
+  \]
+  Each step is absolutely convergent. For a finite family of such
+  classes $x_i$ write $w_i$ for their images in $H$. Given group
+  elements $g_i$ and scalars $c_i$, put $h_{ij}=g_i^{-1}g_j$. Then
+  \[
+    \sum_{i,j}\overline{c_i}c_j\det(h_{ij})^e
+      F_{x_i,x_j}(h_{ij})=
+       \Big\|\sum_i c_i U(g_i)w_i\Big\|^2 .
+  \]
+  In particular strict positivity is equivalent to nonvanishing
+  of this vector sum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:good_integral_rows} at each step. It gives
+  existence of the expansion and identifies every expansion of a
+  pair of classes with their smooth coefficient. The final twist
+  supplies the factor $\det^e$. Now expand the squared norm.
+  Invariance gives
+  $\langle U(g_i)w_i,U(g_j)w_j\rangle
+    =\langle w_i,U(h_{ij})w_j\rangle$.
+\end{proof}
+
+\begin{corollary}[Uniform approximation on the group]
+  \label{cor:good_integral_uniform}
+  \lean{BMSZ.Theory.GoodIntegral.variation, BMSZ.Theory.GoodIntegral.matrices, BMSZ.Theory.GoodIntegral.finite, BMSZ.Theory.GoodIntegral.approximate, BMSZ.Theory.GoodIntegral.Representative.recursive, BMSZ.Theory.GoodIntegral.Representative.recursive_iff, BMSZ.Theory.GoodIntegral.Representative.approximate, BMSZ.Theory.GoodIntegral.Representative.positive_coefficient}
+  \leanok
+  \uses{prop:good_integral_hilbert,thm:good_integral_gram}
+  The functions $\det^e F_{x,y}$ include a diagonal coefficient
+  that is positive at the identity. Their linear span approximates
+  every Hilbert coefficient uniformly on the group.
+\end{corollary}
+\begin{proof}
+  \leanok
+  There is a nonzero elementary class, and its image remains
+  nonzero by injectivity. For arbitrary $x,y\in H$, approximate
+  them by $u,v$ in the span of the elementary images. Uniformly
+  in $g$, Cauchy--Schwarz gives
+  \[
+    |\langle x,U(g)y\rangle-\langle u,U(g)v\rangle|
+     \leq \|x-u\|\|y\|+\|u\|\|y-v\|.
+  \]
+  Expand by sesquilinearity in $u,v$. This estimate concerns the
+  ordinary supremum norm. The stronger Cartan estimate of
+  Corollary~\ref{cor:good_integral_fixed} uses smooth seminorms.
+\end{proof}

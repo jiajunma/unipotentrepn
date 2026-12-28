@@ -1,0 +1,140 @@
+\chapter{Exponential tails for the two orders of integration}
+\label{chap:good_double_moments}
+
+In JAMS (7.8) let $g$ run over the source and $h$ over the
+intermediate group. Set $R(g)=\sum|r_i(g)|$,
+$T(h)=\sum|t_i(h)|$, $\alpha=c/2$ and $\delta=2c$.
+Write $N',N,N''$ for the defining dimensions of the source,
+intermediate and final groups respectively. Put
+\[
+ D=\mu+N-\nu_{s'},\qquad E=N'+N''-2\nu_s .
+\]
+The two exponents below account separately for the source
+and the intermediate group.
+
+\begin{lemma}[A bound on every slice]
+  \label{lem:dm_slice}
+  \lean{BMSZ.Theory.GoodDoubleMoment.along, BMSZ.Theory.GoodDoubleMoment.Weighted, BMSZ.Theory.GoodDoubleMoment.weighted, BMSZ.Theory.GoodDoubleMoment.slice, BMSZ.Theory.GoodDoubleMoment.All, BMSZ.Theory.GoodDoubleMoment.all, BMSZ.Theory.GoodDoubleMoment.orders}
+  \leanok
+  \uses{thm:triple_integral,prop:ga_tails}
+  Suppose that the three scalar majorants
+  $a(g),b(h,g),d(h)$ of the three coefficient pairings
+  satisfy the double bound of Lemma~\ref{lem:double_bounds}
+  with $e^{v(h,g)}b(h,g)$ in place of $b(h,g)$, for a real
+  measurable $v$. Then the integral of the weighted
+  coefficient on the completed triple tensor pair is
+  absolutely convergent and continuous. The same assertions
+  hold at every fixed $g$ and every fixed $h$. For the product
+  of the two Haar measures the orders of integration agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back the coefficient estimates along a measurable map
+  into the product. Apply the tensor extension twice. Equality
+  on the elementary triples and continuity identify the result
+  pointwise with the chosen integrand. This gives measurability
+  and a pair of continuous gauges after restriction to each
+  slice. Multiply the scalar bound by $e^v$, apply dominated
+  integration, then use Fubini on the product.
+\end{proof}
+
+\begin{theorem}[Weighted form of Proposition 7.4]
+  \label{thm:dm_native}
+  \lean{BMSZ.Theory.GoodDoubleMoment.exponent, BMSZ.Theory.GoodDoubleMoment.continuous_exponent, BMSZ.Theory.GoodDoubleMoment.adjust, BMSZ.Theory.GoodDoubleMoment.Window, BMSZ.Theory.GoodDoubleMoment.native}
+  \leanok
+  \uses{lem:dm_slice,lem:double_bounds,thm:double_model}
+  Suppose the ordinary margins of the corrected proposition
+  hold. Given
+  \[
+    \theta<D,\qquad \phi<E,\qquad
+    \theta+\phi<D+E-\delta,
+  \]
+  the conclusions of Lemma~\ref{lem:dm_slice} hold for the
+  actual coefficient of (7.8) with
+  $v(h,g)=\alpha(\theta R(g)+\phi T(h))$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $K(N,N')$ denotes the joint oscillator exponent, the
+  mixed term is independent of the two dimension parameters.
+  Thus $K(N-\theta,N'-\phi)=K(N,N')+v$. Use this identity
+  only in the scalar majorant. The three tests for the
+  shifted bound are exactly the displayed inequalities.
+  The oscillator, the Haar measures, the completed spaces and
+  the other two majorants stay fixed.
+\end{proof}
+\begin{corollary}[Simultaneous rectangular truncation]
+  \label{cor:dm_box}
+  \lean{BMSZ.Theory.GoodDoubleMoment.cutoff, BMSZ.Theory.GoodDoubleMoment.box, BMSZ.Theory.GoodDoubleMoment.measurable_box, BMSZ.Theory.GoodDoubleMoment.outside, BMSZ.Theory.GoodDoubleMoment.rectangular, BMSZ.Theory.GoodDoubleMoment.quotient, BMSZ.Theory.GoodDoubleMoment.escape, BMSZ.Theory.GoodDoubleMoment.exhaust}
+  \leanok
+  \uses{thm:dm_native,thm:common_radical}
+  Take $\theta,\phi>0$ in Theorem~\ref{thm:dm_native}.
+  Restrict the original integral to $R(g)<r$ and $T(h)<t$.
+  For either pairing in (7.7), pulled back to the common
+  triple tensor spaces, the difference from this truncated
+  integral has absolute value at most
+  \[
+       e^{-\min(\alpha\theta r,\alpha\phi t)} C P(x)Q(y)
+  \]
+  for continuous seminorms $P,Q$. The truncations converge
+  as the two cut-offs tend to infinity at arbitrary rates.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The exponent $v$ on the complement of the rectangle is
+  at least the minimum in the formula. Apply the weighted
+  estimate there and use equality of the two pullbacks with
+  the full integral. The minimum tends to infinity.
+\end{proof}
+
+\begin{proposition}[The split signatures]
+  \label{prop:dm_budget}
+  \lean{BMSZ.Theory.GoodDoubleMoment.Budget, BMSZ.Theory.GoodDoubleMoment.Budget.ordinary, BMSZ.Theory.GoodDoubleMoment.positive, BMSZ.Theory.GoodDoubleMoment.main_window, BMSZ.Theory.GoodDoubleMoment.smaller_window, BMSZ.Theory.GoodDoubleMoment.Applies, BMSZ.Theory.GoodDoubleMoment.applies, BMSZ.Theory.GoodDoubleMoment.split_model, BMSZ.Theory.GoodDoubleMoment.smaller_model}
+  \leanok
+  \uses{thm:dm_native,lem:two_margins}
+  Put $q=\mu+\kappa+1$ in the split family of Theorem~7.12.
+  Whenever $q>0$ there are positive $\theta,\phi$ with
+  $\phi<2$ and $\theta+\phi<q$. Every such pair works
+  for the full family and for every smaller middle group
+  in the $C^*$ exact sequence. The construction also applies
+  to a unitary twist of the source.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the ordinary real cases $(D,E,\delta)=(q,2,2)$.
+  For $C^*$ the triple is $(q+2,2,4)$, and for the smaller
+  middle group it is $(q,6,4)$. For $D^*$ it is also
+  $(q,6,4)$. Substitute these values in
+  Theorem~\ref{thm:dm_native}. One may take
+  $\theta=\phi=\min(1,q/3)$. The ordinary inequalities first
+  give existence from the two oscillator models. Apply the
+  weighted result to any resulting realization. In the
+  residual term this estimate leaves the full coinvariants
+  of the exact sequence unchanged.
+\end{proof}
+\begin{theorem}[One rate for the comparison in Theorem 10.9]
+  \label{thm:dm_step}
+  \lean{BMSZ.Theory.GoodDoubleMoment.amount, BMSZ.Theory.GoodDoubleMoment.half_budget, BMSZ.Theory.GoodDoubleMoment.common, BMSZ.Theory.GoodDoubleMoment.Uniform, BMSZ.Theory.GoodDoubleMoment.uniform, BMSZ.Theory.GoodDoubleMoment.square, BMSZ.Theory.GoodDoubleMoment.comparison}
+  \leanok
+  \uses{prop:dm_budget,cor:dm_box,thm:ga_selected}
+  At every large row and for the same witness as the actual
+  principal-series comparison one can take
+  $\theta=\phi=1/2$ simultaneously in all real forms, with
+  both determinant choices when present, and in the smaller
+  $C^*$ terms. At equal nonnegative cut-offs $L$, the error
+  for either quotient is bounded by
+  $e^{-L/4} C P(x)Q(y)$. The seminorms may depend on the
+  coefficient spaces.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For successive rows $x\ge y$, the first margin is
+  $x-y+2c$. Subtract $2$ to find $q$ in $C^*$ and use
+  $q=D$ in the other types. Thus $q\ge2$. On the last
+  row use $\mu=0$, the empty source dimension and
+  $N\ge2$ in the formula for $\kappa$. This again gives
+  $q\ge2$. The program fixes $\kappa$ independently of
+  the real form. Apply Proposition~\ref{prop:dm_budget}
+  to the preceding pairing of Theorem~\ref{thm:ga_selected}
+  and use $\alpha\ge1/2$ in Corollary~\ref{cor:dm_box}.
+\end{proof}

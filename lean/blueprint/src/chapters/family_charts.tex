@@ -42,15 +42,17 @@ induction hypothesis is the one attached to the preceding row.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.separated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.regular, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.restrict}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.controlled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.induced}
   \leanok
-  \uses{lem:family_charts_regular,thm:family_sections}
+  \uses{lem:family_charts_regular,thm:family_sections,lem:height_sections,lem:height_elementary,prop:height_extension}
   Use the geometric and character data of
-  Theorem~\ref{thm:family_sections}. Assume the weak second-derivative
+  Theorem~\ref{thm:family_sections}. Assume the preceding
+  representation is strongly continuous, has a separating invariant
+  pairing with its dual and satisfies the Cartan growth bound of
+  Lemma~\ref{lem:height_sections}. Assume the weak second-derivative
   test on the two ambient scalar actions and the two scalar actions
   of the target group. The restriction to each compact subgroup
   is strongly continuous, and the four actions have the directional
   regularity used in Theorem~7.5. For the induced action on the
-  fixed sections, strong continuity follows from these data and
-  continuity of the auxiliary diagonal action in the section model.
+  fixed sections, strong continuity follows from these data.
 \end{proposition}
 \begin{proof}
   \leanok
@@ -70,7 +72,18 @@ induction hypothesis is the one attached to the preceding row.
   restriction of the ambient scalar with the normalized target
   scalar, including the square root of the modular character.
   This gives the determinant power and the compatibility on the
-  intersection used by the extension map. The map from the completed
+  intersection used by the extension map. On the dual side,
+  invariance of the separating pairing transfers the kernel
+  action with the reciprocal character. The determinant power of
+  the inducing character changes sign. The half modular factor
+  remains the same.
+
+  Lemma~\ref{lem:height_sections} supplies polynomial growth on
+  both sides in the very matrix norm used by the open orbit
+  estimates. Apply Lemma~\ref{lem:height_elementary} to the scalar
+  right translations and to the preceding representation and
+  its conjugate. Proposition~\ref{prop:height_extension} supplies
+  both integrals. The map from the completed
   tensor product of the preceding representation and the scalar
   section space onto the fixed sections intertwines the action on
   the second factor with the target action. Lift a vector through
@@ -106,11 +119,11 @@ induction hypothesis is the one attached to the preceding row.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSections.row, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSeries, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicSeries.compact}
   \lean{BMSZ.Theory.chart_sections, BMSZ.Theory.parabolic_principal, BMSZ.Theory.row_of_parabolic, BMSZ.Theory.GoodTower.Doubled.of_parabolic}
   \leanok
-  \uses{prop:family_charts_induced,lem:family_charts_adjoint,thm:family_parabolic_support,thm:family_recognition_row,thm:family_completion_actual,prop:gt_summands}
+  \uses{prop:family_charts_induced,lem:family_charts_adjoint,thm:family_parabolic_support,thm:family_recognition_row,thm:family_completion_actual,prop:gt_summands,prop:gw_growth}
   Fix the oscillator diagrams and the selected signature. Use
   the preceding row, the two normalized section models with their
   differential seminorms, the character data, the weak derivatives
-  and the diagonal actions of
+  and the preceding representation of
   Proposition~\ref{prop:family_charts_induced}.
   Assume the real group comparison of
   Theorem~\ref{thm:family_parabolic_support}. Retain the compact
@@ -122,6 +135,8 @@ induction hypothesis is the one attached to the preceding row.
   \leanok
   The preceding row supplies the actual marked cycle on the
   descended orbit and the bounds for its graded support.
+  For a row of the actual recursion Proposition~\ref{prop:gw_growth}
+  gives the required Cartan growth bound.
   Theorem~\ref{thm:family_parabolic_support} supplies the two
   bounded rank readings. Proposition~\ref{prop:family_charts_induced}
   supplies strong continuity on the target. Apply

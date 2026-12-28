@@ -1,0 +1,88 @@
+\chapter{Integral forms on the fixed packet representatives}
+\label{chap:good_integral_outputs}
+
+\begin{lemma}[Transport with the final determinant]
+  \label{lem:good_integral_transport}
+  \lean{BMSZ.Theory.GoodIntegral.Transport, BMSZ.Theory.GoodIntegral.Transport.ofPresentation, BMSZ.Theory.GoodIntegral.Transport.ofPresentation_group, BMSZ.Theory.GoodIntegral.Transport.form, BMSZ.Theory.GoodIntegral.Transport.form_apply, BMSZ.Theory.GoodIntegral.Transport.coefficient_eq, BMSZ.Theory.GoodIntegral.Transport.det_norm, BMSZ.Theory.GoodIntegral.Transport.invariant, BMSZ.Theory.GoodIntegral.Transport.positive, BMSZ.Theory.GoodIntegral.Transport.continuous, BMSZ.Theory.GoodIntegral.Transport.unitary, BMSZ.Theory.GoodIntegral.Transport.growth}
+  \leanok
+  \uses{thm:good_integral_rows,lem:good_presentation,lem:good_twist}
+  Let $X$ carry a metric $B$ from the induction. Fix a presentation
+  of $X\otimes\det^e$ by an action $Y$ of the tower, with group
+  coordinates $j$ and vector isomorphism $i$. In the convention of
+  the packet, linear in the first variable, put
+  \[
+       Q(iy,ix)= B(x,y).
+  \]
+  This form is continuous, invariant and positive definite. Its
+  coefficient at $j(h)$ is
+  \[
+    Q(Y(j(h))iy,ix)=\det(h)^e c_X(h;x,y).
+  \]
+  The same Cartan majorant applies to this coefficient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In both cases $e=0,1$, the intertwining relation becomes
+  $Y(j(h))iy=\det(h)^ei(\pi_X(h)y)$ with the original $j$.
+  This gives the formula. The scalar has modulus one, so the
+  two scalar factors cancel in the invariance identity.
+  Transport the two continuous seminorms by $i^{-1}$.
+\end{proof}
+
+\begin{theorem}[The label and the group coordinates]
+  \label{thm:good_integral_label}
+  \lean{BMSZ.Theory.GoodIntegral.Representative, BMSZ.Theory.GoodIntegral.Representative.exists_of_presents, BMSZ.Theory.GoodIntegral.Representative.form, BMSZ.Theory.GoodIntegral.Representative.invariant, BMSZ.Theory.GoodIntegral.Representative.continuous, BMSZ.Theory.GoodIntegral.Representative.definite, BMSZ.Theory.GoodIntegral.Representative.unitary, BMSZ.Theory.GoodIntegral.Representative.matrix}
+  \lean{BMSZ.Theory.GoodIntegral.source, BMSZ.Theory.GoodIntegral.twist, BMSZ.Theory.GoodIntegral.star_twist, BMSZ.Theory.GoodIntegral.Matched, BMSZ.Theory.GoodIntegral.at_label, BMSZ.Theory.GoodIntegral.at_cycle, BMSZ.Theory.GoodIntegral.at_class}
+  \leanok
+  \uses{lem:good_integral_transport,def:tower_tensor,thm:good_ordinary_cycles,prop:good_star,thm:good_classification}
+  For each label in Theorem~3.16 the fixed representative in the
+  tower admits this integral form. The painting and the exponent
+  $e$ are those of the given label. The coordinates $j$ are those
+  fixed by the chart at the given real form. The same painting
+  and exponent give its marked associated cycle. Under the
+  exhaustion hypotheses of Theorem~\ref{thm:good_classification},
+  this holds for every class in the specified good-parity packet.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In types $B,C,D,M$ take the node attached to the first component
+  of the label and use its second component for the determinant.
+  The presentation of this twist and the cycle are supplied by
+  Theorem~\ref{thm:good_ordinary_cycles}. In types $C^*,D^*$ the
+  set of allowed exponents consists of $0$. Use the given star
+  painting and Proposition~\ref{prop:good_star}. In both cases
+  the signature identities put the presentation in the chart of
+  the specified real form. Apply Lemma~\ref{lem:good_integral_transport}
+  and read the cycle there. The final assertion uses surjectivity
+  of the labeling map. No count enters the assertion for a given label.
+\end{proof}
+
+\begin{corollary}[The coefficient at a fixed class]
+  \label{cor:good_integral_fixed}
+  \lean{BMSZ.Theory.GoodIntegral.order_at, BMSZ.Theory.GoodIntegral.formula_at, BMSZ.Theory.GoodIntegral.strict_at, BMSZ.Theory.GoodIntegral.Representative.seed, BMSZ.Theory.GoodIntegral.Representative.tensor, BMSZ.Theory.GoodIntegral.Representative.formula, BMSZ.Theory.GoodIntegral.Representative.order, BMSZ.Theory.GoodIntegral.Representative.strict, BMSZ.Theory.GoodIntegral.Representative.positive}
+  \leanok
+  \uses{thm:good_integral_label,thm:good_integral_rows,cor:good_integral_positive}
+  Keep the notation of Theorem~\ref{thm:good_integral_rows} for a
+  nonempty painting and put $[u,v]_i=i([u,v])$. With $Y$ now
+  denoting the fixed representative, one has
+  \[
+    Q(Y(j(h))[u,v]_i,[x,y]_i)=
+    \det(h)^e\beta(h)\int_{G'}\alpha(g)c_X(g;x,u)
+        \langle\omega(h,g)v,\overline y\rangle\,dg .
+  \]
+  The integral is absolutely convergent. The order bound
+  $|s'|-\nu_s$ holds for all vectors of $Y$.
+  At $h=1$ the diagonal integral has strictly positive real part
+  precisely when $[x,y]_i$ is nonzero. Such an elementary test
+  exists with $x$ itself supplied by the preceding row recursion.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Start with the scalar character multiplied by the final
+  determinant if the painting is empty. In positive length
+  substitute the row formula into the transported coefficient.
+  The group coordinates agree by Theorem~\ref{thm:good_integral_label}.
+  The transported seminorm estimate gives the asserted order.
+  Injectivity of $i$ preserves the test for a vector to survive,
+  so Corollary~\ref{cor:good_integral_positive} applies.
+\end{proof}

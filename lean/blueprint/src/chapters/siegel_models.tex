@@ -1,0 +1,99 @@
+\chapter{One Siegel decomposition for all preceding representations}
+\label{chap:siegel_models}
+
+We fix the groups and oscillator diagrams of a doubled row.
+The representation of the preceding group will enter only after
+we have compared the scalar models.
+
+\begin{definition}[Normalized scalar model]
+  \label{def:sg_model}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ScalarSection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicChart}
+  \leanok
+  Fix the Siegel parabolic $P$ of the doubled ambient group $R$,
+  a maximal compact subgroup $K$ and an inducing character $\psi$.
+  Write $\lambda_\psi$ for the character including the half modular
+  factor. A realization on a Fréchet representation $(L,\tau)$ has a
+  continuous linear injection $j:L\to C(K,\mathbb C)$ with image
+  the smooth functions satisfying
+  $f(sk)=\lambda_\psi(s) f(k)$ for $s\in P\cap K$. Require
+  \[
+       j(\tau(pk)x)(1)=\lambda_\psi(p)j(x)(k)
+       \quad(p\in P,\ k\in K).
+  \]
+  The family has two distinct characters in types $B,D$ and one
+  in each other type. Every character satisfies (7.21), including
+  the kernel condition in type $B$.
+\end{definition}
+
+\begin{lemma}[Changing the realization]
+  \label{lem:sg_model}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ScalarSection.translate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ScalarSection.range, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ScalarSection.match_compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ScalarSection.identify}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.all_single, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.two, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ParabolicChart.scalar}
+  \leanok
+  \uses{def:sg_model}
+  The geometric chart at a specified character supplies a
+  normalized scalar model. Any two models at this character are
+  uniquely isomorphic by an equivariant topological isomorphism
+  preserving compact restrictions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the chart the values of a section on $K$ determine its
+  values on $R=PK$. The chart gives the required image, and
+  evaluation of the right translate at $1$ gives the formula
+  of Definition~\ref{def:sg_model}. For two models the equation
+  $j'(Tx)=j(x)$ defines a unique linear bijection. If $x_n\to x$
+  and $Tx_n\to y$, continuity gives $j'(y)=j(x)$, hence $y=Tx$.
+  The closed graph theorem applies in both directions.
+  To test equivariance at $k\in K$ write $kg=pb$ with $b\in K$.
+  Both restrictions give $\lambda_\psi(p)j(x)(b)$.
+\end{proof}
+
+\begin{definition}[External decomposition in Lemma~7.9(a)--(d)]
+  \label{def:sg_rallis}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelProblem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelProblem.Rallis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.Decomposition, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.first}
+  \lean{BMSZ.LocalData.siegel, BMSZ.LocalAssumptions.rallis, BMSZ.LocalAssumptions.decomposition}
+  \leanok
+  \uses{def:sg_model,def:family_rallis}
+  Denote by $V$ the finite sum of the full lifts of the trivial
+  representation at the signatures of the row, with the determinant
+  twists of Definition~\ref{def:family_rallis}. The registered
+  input in cases (a)--(c) is a continuous equivariant linear
+  bijection $V\to\bigoplus_i L_i$. In case (d) the input is an
+  exact sequence of continuous equivariant maps
+  \[
+      0\longrightarrow V\xrightarrow{f} L
+      \xrightarrow{p} V_-\longrightarrow 0,
+  \]
+  where $V_-$ uses all even signatures of total dimension $k-2$.
+  Here $k$ is the dimension in (7.19). At $k=2$ this includes the
+  zero signature. The input is restricted to registered problems
+  and concerns only the original representations of $R$.
+\end{definition}
+
+\begin{proposition}[The comparison on a varying source]
+  \label{prop:sg_comparison}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.open_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.residual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.Charts, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.parabolic, BMSZ.Theory.GoodParabolic.Base, BMSZ.Theory.GoodParabolic.Base.problem, BMSZ.Theory.GoodParabolic.Base.Sections, BMSZ.Theory.GoodParabolic.Base.chart}
+  \leanok
+  \uses{lem:sg_model,def:sg_rallis,thm:family_charts_series}
+  Fix one registered decomposition for the row. For each
+  preceding representation suppose the geometric charts are
+  given at its specified parabolic and characters. They yield
+  the two branches of the comparison in
+  Theorem~\ref{thm:family_charts_series}, with the same ambient
+  decomposition throughout.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The full lifts in $V$ are quotients by closed relation spaces.
+  Completeness passes to each quotient and to the finite product.
+  In the direct case the open mapping theorem supplies continuity
+  of the inverse. Compose with the product of the isomorphisms
+  of Lemma~\ref{lem:sg_model}. In the residual case use $Tf$ and
+  $pT^{-1}$. They intertwine the actions, retain injectivity and
+  surjectivity respectively, and
+  $\ker(pT^{-1})=T(\ker p)=\operatorname{im}(Tf)$.
+  In particular the quotient still uses all the same lower signatures.
+  Apply the construction to the preceding row of the painting.
+\end{proof}

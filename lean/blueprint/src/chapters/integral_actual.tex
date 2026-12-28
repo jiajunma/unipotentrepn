@@ -1,0 +1,305 @@
+\chapter{Both averages in the induction comparison}
+\label{chap:integral_actual}
+
+Fix a doubled family as in Theorem~\ref{thm:ten_native_family}.
+Write $A$ for the source group, $S_i$ for the intermediate group,
+$U$ for the final group, and $R$ for the ambient group. Put
+$i=(p,\epsilon)$, where $p$ is the signature of $S_i$ and
+$\epsilon$ records the input twist. The embeddings
+$j:A\to R$ and $\iota:U\to R$ are common to the family.
+All measures and oscillator actions below belong to these groups.
+The pairing $J$ is bilinear, with the conjugate space used on the
+right in a unitary realization.
+
+\section{The signed kernel}
+
+\begin{definition}[Test at a real form]
+  \label{def:ta_kernel}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.one_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.two_kernel}
+  \leanok
+  Let $B_i(h,g)$ and $C_i(1,h)$ denote the two oscillator pairings
+  evaluated on fixed test vectors and dual vectors. Put
+  $\Delta_H^0=1$, $\Delta_H^1=\det_H$ on the defining space of $H$.
+  For $g\in A$, $h\in S_i$ set
+  \[
+    L_i(h,g)=\Delta_A^\epsilon(g)\,J(\pi(g)x,u)B_i(h,g),
+    \qquad
+    K_i(h,g)=L_i(h,g)C_i(1,h).
+  \]
+  The indices include every signature prescribed by the doubling
+  decomposition. For $C,\widetilde C$ the single intermediate
+  signature occurs with both values of $\epsilon$. In the other
+  types $\epsilon=0$.
+\end{definition}
+
+\begin{lemma}[The four tests and the last coefficient bound]
+  \label{lem:ta_tests}
+  \uses{lem:estimate_one,prop:estimate_two,lem:estimate_summands,thm:ten_native_single}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.Verified, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.all_integrals, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.Estimates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.estimates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.specified_evaluations, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.second_margin, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.second_bound}
+  \leanok
+  Assume strong continuity, the coefficient bound of order $\mu$
+  on $A$, and the normalized oscillators. Let $D,E$ be the two
+  margins of Proposition~\ref{prop:estimate_two}. Suppose
+  $D>0$, $E>0$ and $D+E>\delta$. The averages exist. Every choice
+  of the seminorm estimates gives the four ordinary convergence
+  tests, both quotient maps and the comparison (7.7).
+  If $H_{Y,X}(\lambda)$ denotes the corrected order in
+  Proposition 6.12 from $X$ to $Y$, the two integral quotients
+  have bounds of orders
+  \[
+       H_{S_i,A}(\mu), \qquad H_{U,S_i}(H_{S_i,A}(\mu)).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Twist the source by the chosen unitary character. The absolute
+  input bound is unchanged. Use the normalized direct sum and apply
+  Proposition~\ref{prop:estimate_two} to the chosen averages.
+  The strict test for the second integral at the first corrected
+  order is equivalent to $E>0$ and $D+E>\delta$. The coefficient on
+  the intermediate quotient is exactly the reduced inner pairing
+  with the first action translated by $h$. Apply the single
+  integral estimate to this coefficient. Equality first on pure
+  tensors and then by continuity gives the estimate on the specified
+  outer pairing.
+\end{proof}
+
+\begin{proposition}[The values in (7.8)]
+  \label{prop:ta_signed}
+  \uses{def:ta_kernel,lem:ta_tests,lem:family_characters}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.coefficient_at, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.kernels_at, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.kernel_norm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.absolute, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.kernel_formula, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.slices, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.orders}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.left_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.right_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.single_signed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.double_signed}
+  \leanok
+  Assume also the compact ambient character test of
+  Lemma~\ref{lem:family_characters}. At every index and for all
+  six test vectors, $L_i(h,\cdot)$ is integrable for every $h$,
+  $K_i$ is absolutely integrable on $S_i\times A$, and both
+  families of slices are integrable at every fixed argument.
+  The translated first form has value $\int_A L_i(h,g)\,dg$.
+  The form on the triple tensor and both iterated forms on the
+  projected representatives have the same value
+  \[
+    \int_{S_i\times A}K_i
+     =\int_{S_i}\int_A K_i(h,g)\,dg\,dh
+     =\int_A\int_{S_i}K_i(h,g)\,dh\,dg .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two blocks restrict the ambient determinant to the two
+  defining determinants. Pull the source scalar out of $J$.
+  Its modulus is one, so the absolute value is exactly the product
+  of the three untwisted absolute coefficients. For fixed $h$ use
+  the translated first integral. For fixed $g$ use the reverse
+  inner integral. These arguments give all slices, including any
+  exceptional set left by Fubini. The joint estimate gives absolute
+  integrability. Apply Fubini and the two quotient formulas.
+\end{proof}
+
+\section{Independence of estimates}
+
+\begin{lemma}[Comparison through a common radical]
+  \label{lem:ta_radical}
+  \uses{prop:ta_signed,prop:ten_native_two}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.same_integrand, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.same_form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.act_left, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.compare_left}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.Associated.via, BMSZ.Analysis.SectionTen.InductionStep.Associated.via_radical, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.transfer_first, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.transfer_second}
+  \leanok
+  For fixed actions, pairing, Haar measures and character,
+  the first and second integral cycles are independent of the
+  seminorms chosen in the estimates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At the first stage the matrix integrals agree on elementary
+  tensors. Continuity gives identical forms and radicals.
+  The quotient actions agree on representatives. At the second
+  stage the first quotient spaces can be presented differently.
+  Both pullbacks to the completed triple tensor have the same
+  integrand by density and hence the same form $M$.
+  For either choice, the map from the left triple tensor to the
+  iterated quotient is an open surjection. Its kernel is
+  $\operatorname{rad}_{\mathrm L}M$, since the dual projection has
+  dense range. Thus both iterated quotients are canonically the
+  quotient by this radical. On representatives the last group
+  acts on the last tensor factor alone, so the identification
+  intertwines its actions. Exactness applied to an isomorphism
+  transfers the cycle, since the kernel has zero cycle.
+\end{proof}
+
+\begin{lemma}[The two readings at a common test]
+  \label{lem:ta_measured}
+  \uses{thm:ten_native_family,def:ten_native_principal,thm:ten_native_combined,lem:ta_tests}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Measurements, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Measurements.first, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.measure_case, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.measure_all}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Measured, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Measured.combined, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.measure}
+  \leanok
+  In the good descent range assume the signature and partition
+  conditions, a source cycle $v$ in the prescribed marked span,
+  $\mu>-\kappa-1$, the two full-lift bounds and the principal
+  series data of Definition~\ref{def:ten_native_principal}.
+  The comparison may be made simultaneously with both integral
+  readings at every index, the second using exactly the quotient
+  of the first.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $i$ choose the normalized splitting and the iterated
+  averages. Apply the first geometric bound and project to the
+  first integral. Use that cycle and the ordinary convergence
+  test on that quotient to apply the second geometric bound.
+  Project again. These two readings and the doubled test use the
+  same iterated integral. Form the finite product of the tests.
+  Apply the direct or residual comparison of
+  Theorem~\ref{thm:ten_native_combined}, retaining both readings.
+\end{proof}
+
+\begin{proposition}[The two cycles on the specified quotients]
+  \label{prop:ta_outputs}
+  \uses{lem:ta_measured,lem:ta_radical,thm:estimate_cycles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.Exact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.achieve, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Outputs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Measured.outputs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.actual}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:ta_measured} put
+  \[
+    P_i=\vartheta_i(\det^{\epsilon}v),\qquad
+    Q_i=\vartheta_i^{\,\prime\prime}(P_i),
+  \]
+  where the two maps are the marked combinatorial lift formulas.
+  For every choice of averages at every test, the full and
+  integral cycle readings at the first stage equal $P_i$ and
+  those at the second stage equal $Q_i$. The intermediate
+  class in each comparison also equals the prediction.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:estimate_cycles} to the simultaneous
+  comparison. In the two determinant cases this uses both
+  summands before taking the individual equality. By
+  Lemma~\ref{lem:ta_radical}, transfer the two integral cycles
+  to the chosen realizations. Project from the first full
+  lift and use uniqueness and the inequalities to force the
+  whole first comparison to equality. Now apply the second
+  bound to this first quotient. Its ordinary convergence is part
+  of Lemma~\ref{lem:ta_tests}. Uniqueness of the second integral
+  cycle and the same inequalities give the second assertion.
+\end{proof}
+
+\begin{remark}
+  The middle class in the abstract upper bound is a marked class
+  between the full cycle and its prediction. Its identification
+  with the cycle of a specified algebraic representation requires
+  that interpretation of the geometric bound. The two integral
+  and the two full actions are specified literally.
+\end{remark}
+
+\begin{corollary}[Smaller quaternionic summands]
+  \label{cor:ta_small}
+  \uses{lem:ta_tests,lem:estimate_summands}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Residue.averages}
+  \leanok
+  In case (d) at size $k-2$ the margins are $D-2$ and $6$.
+  The four tests hold and the second lift meets the stronger
+  convergence test as well.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply the smaller-size calculation in
+  Lemma~\ref{lem:estimate_summands} to the same source exponent.
+  It gives both strict margins, the joint inequality and the
+  stronger strict test at the first corrected order.
+  Apply Lemma~\ref{lem:ta_tests}. The residual exact sequence
+  continues to use the full coinvariants.
+\end{proof}
+
+\section{Returning to the full trivial lift}
+
+\begin{lemma}[The reverse coefficient on the full lift]
+  \label{lem:ta_trace}
+  \uses{lem:ta_tests,lem:estimate_summands}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.Trace.traced, BMSZ.Analysis.SectionTen.InductionStep.Trace.Represented, BMSZ.Analysis.SectionTen.InductionStep.Trace.assemble, BMSZ.Analysis.SectionTen.InductionStep.Trace.represented}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.present, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Outputs.present}
+  \leanok
+  Assume the hypotheses of Lemma~\ref{lem:ta_measured}.
+  Write $X$ for the splitting isomorphism from the tensor of
+  oscillator models to the ambient oscillator. Let $[Xa]$ be the
+  class in the full trivial lift and $[b]^\vee$ the class in the
+  right quotient of the reverse inner form. There is a pairing
+  $P$ giving the compact averages and the doubled integral
+  presentation on this particular second quotient. If $\sigma_i$
+  denotes the twisted action on the full trivial lift and $M_g$
+  the reverse inner form at $g$, then
+  \[
+     P(\sigma_i(jg)[Xa],[b]^\vee)=\gamma_i(g)M_g(a,b),
+     \qquad \gamma_i=\chi_i\circ j .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lemma 7.10 to the chosen inner form. Its isomorphism
+  sends $[Xa]$ to the class of $a$. Pull the reduced pairing back
+  by this isomorphism. The translated reduced pairing on
+  representatives is the reverse inner form by the direct sum
+  formula. Equivariance transports the presentation of the
+  reverse integral to the full lift. Twisting by $\chi_i$ gives
+  the indicated factor on the first block and $\chi_i\circ\iota$
+  on the output.
+\end{proof}
+
+\begin{proposition}[The doubled integral on representatives]
+  \label{prop:ta_double}
+  \uses{prop:ta_signed,prop:ta_outputs,lem:ta_trace,lem:family_characters}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ambient_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ambient_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.ambient_value}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Doubled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Outputs.doubled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Outputs.weak}
+  \leanok
+  Assume the compact ambient character test. For elementary
+  oscillator tensors $a,b$ the coefficient integrated over $A$
+  in the doubled presentation is, for every $g$,
+  \[
+    J(\pi(g)x,u)P(\sigma_i(jg)[Xa],[b]^\vee)
+     =\int_{S_i} K_i(h,g)\,dh.
+  \]
+  This coefficient is integrable, its integral equals the common
+  form of Proposition~\ref{prop:ta_signed}, and the second quotient
+  twisted by $\Delta_U^\epsilon$ has weak cycle obtained by
+  forgetting the marking of $Q_i$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Substitute the reverse inner pairing from
+  Lemma~\ref{lem:ta_trace}. Its elementary kernel is the product
+  of the two oscillator coefficients. Move the input character
+  and $J(\pi(g)x,u)$ under the inner integral. The character
+  is $\Delta_A^\epsilon$ by restriction to the first block.
+  Fubini gives the integral and its absolute convergence.
+  Restrict the same ambient character to the second block and
+  apply the family's weak cycle rule to the second quotient.
+\end{proof}
+
+\begin{theorem}[The selected step of Theorem 10.9]
+  \label{thm:ta_step}
+  \uses{prop:ta_outputs,cor:ten_native_selected,cor:estimate_induction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.Theta.actual_ambient, BMSZ.Analysis.SectionTen.InductionStep.Theta.actual_step, BMSZ.Analysis.SectionTen.InductionStep.Theta.actual_real_forms}
+  \leanok
+  At a large row assume the preceding result, uniqueness of the
+  source metric up to scalar, the two character laws, the theory
+  of the selected full lift and the real-form data of
+  Corollary~\ref{cor:ten_native_selected}. The selected family
+  realizes both cycle formulas of Proposition~\ref{prop:ta_outputs}
+  for its source witness. The new row satisfies the induction
+  conclusion. For every source witness the selected integral
+  exists and the map induced by the identity on representatives
+  identifies the full lift with every such integral quotient.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding row supplies the input order and the two strict
+  inequalities. The selected entry identifies the doubling
+  threshold with $-\kappa-1$. Apply the common comparison of
+  Lemma~\ref{lem:ta_measured} once. Its two readings give
+  Proposition~\ref{prop:ta_outputs}. Its first reading at the
+  selected entry gives the matching required by
+  Corollary~\ref{cor:estimate_induction}. Apply that argument and
+  transport the integral comparison by the scalar change of
+  source metric. Only the preceding row is used as an induction
+  hypothesis.
+\end{proof}

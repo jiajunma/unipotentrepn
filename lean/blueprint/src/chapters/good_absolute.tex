@@ -1,0 +1,156 @@
+\chapter{Absolute estimates for the selected lift}
+\label{chap:good_absolute}
+
+In JAMS (6.7) put $N=|s|$ and $N'=|s'|$, with $s'$ the
+source. Let $c$ be the multiplicity of a positive Cartan
+eigenvalue in the defining representation, $\alpha=c/2$
+and $T(g)=\sum_i|t_i(g)|$. We use the strict margin
+$D=\mu+N-\nu_{s'}$ of Definition~6.9. The exponential
+weight below measures how much of this margin can be spent
+before taking the integral.
+
+\begin{theorem}[The weighted form of Lemma 6.11]
+  \label{thm:ga_converges}
+  \lean{BMSZ.Theory.GoodAbsolute.weight, BMSZ.Theory.GoodAbsolute.absorb, BMSZ.Theory.GoodAbsolute.weighted_measurable, BMSZ.Theory.GoodAbsolute.weighted_matrix, BMSZ.Theory.GoodAbsolute.radius, BMSZ.Theory.GoodAbsolute.radius_continuous, BMSZ.Theory.GoodAbsolute.control, BMSZ.Theory.GoodAbsolute.weighted, BMSZ.Theory.GoodAbsolute.convergence}
+  \leanok
+  \uses{thm:oscillator_complex,thm:matrix_integral}
+  Suppose the source action is strongly continuous and its
+  coefficients for the given pairing $J$ are $\mu$-bounded.
+  On the actual oscillator model of the dual pair and for
+  every $\theta<D$, the integral
+  \[
+    \int_{G_{s'}} J(\pi(g)x,u)
+       \exp(\alpha\theta T(g))\,
+       \langle\omega(1,g)y,v\rangle\,dg
+  \]
+  is absolutely convergent and jointly continuous in the four
+  vectors. It extends to the two completed projective tensor
+  products. Taking $\theta=0$ gives (6.7) and (6.8) whenever
+  $D>0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the positive spherical profile in the input bound to
+  obtain a continuous majorant on the Cartan coordinates. The
+  bound at the identity gives joint continuity of $J$. At
+  the identity of the target, the oscillator estimate supplies
+  the factor $\exp(-\alpha NT(g))$. Multiplying by the weight
+  replaces $N$ by the real parameter $N-\theta$ in this
+  scalar bound. The product is measurable since the Cartan
+  radius and the two coefficients are continuous. The
+  remaining margin is $D-\theta>0$, so apply the Haar
+  integral estimate with the actual chamber density and the
+  two projective tensor gauges. This uses neither positivity
+  of the integral form nor unitarity of the source.
+\end{proof}
+
+\begin{proposition}[Uniform tails on the completed spaces]
+  \label{prop:ga_tails}
+  \lean{BMSZ.Theory.GoodAbsolute.Estimate, BMSZ.Theory.GoodAbsolute.Estimate.tail, BMSZ.Theory.GoodAbsolute.eq_weight, BMSZ.Theory.GoodAbsolute.weighted_norm, BMSZ.Theory.GoodAbsolute.estimate, BMSZ.Theory.GoodAbsolute.specified, BMSZ.Theory.GoodAbsolute.uniform_tail}
+  \leanok
+  \uses{thm:ga_converges}
+  Write $K_g(z,w)$ for the integrand of any chosen realization
+  of (6.8). For $0\leq\theta<D$ there are continuous seminorms
+  $P,Q$ and $C>0$ such that
+  \[
+  \begin{aligned}
+   \int \exp(\alpha\theta T(g)) |K_g(z,w)|\,dg
+       &\leq C P(z) Q(w),\\
+   \int_{T(g)\geq R}|K_g(z,w)|\,dg
+       &\leq e^{-\alpha\theta R} C P(z) Q(w).
+  \end{aligned}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  At fixed $g$ the weighted integrand of
+  Theorem~\ref{thm:ga_converges} is
+  $e^{\alpha\theta T(g)}K_g$ on elementary tensors. Density
+  and continuity give the identity on the completions.
+  Take absolute values before integrating. The second inequality
+  follows by restricting to $T(g)\geq R$.
+\end{proof}
+\begin{lemma}[Row deletions and the smaller middle group]
+  \label{lem:ga_rows}
+  \lean{BMSZ.Theory.GoodAbsolute.Admissible, BMSZ.Theory.GoodAbsolute.margin, BMSZ.Theory.GoodAbsolute.last, BMSZ.Theory.GoodAbsolute.below, BMSZ.Theory.GoodAbsolute.strict, BMSZ.Theory.GoodAbsolute.zero, BMSZ.Theory.GoodAbsolute.shifted_strict, BMSZ.Theory.GoodAbsolute.Moments, BMSZ.Theory.GoodAbsolute.moments, BMSZ.Theory.GoodAbsolute.row}
+  \leanok
+  \uses{prop:ga_tails,thm:induction_margin}
+  Let $x,y$ be consecutive dual rows, $x\geq y$, and let
+  $e=0$ in the usual comparison or $e=2$ for the smaller
+  middle group in the $C^*$ exact sequence. At the preceding
+  row's exponent $\mu$, the available margin is
+  \[
+     D-e=x-y+2c-e.
+  \]
+  In particular every $\theta$ with $\theta+e<2c$ is
+  permitted, including at $x=y$. If the deletion leaves the
+  empty partition, all weights are permitted.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the nonempty case substitute the dimension shifts for
+  the original partition and its two tails into
+  $\mu+N-e-\nu_{s'}$. For $e=2$ one has $c=2$, so the
+  shifted margin is still positive. On the last row the
+  source has rank zero and hence $T=0$. The ordinary strict
+  inequality holds there too. In the smaller $C^*$ family
+  the empty source would have dimension zero and
+  $\nu_{D^*}=-3$, so even its ordinary test is strict.
+\end{proof}
+
+\begin{proposition}[The coefficients in the real-form comparison]
+  \label{prop:ga_family}
+  \lean{BMSZ.Theory.GoodAbsolute.twist_norm, BMSZ.Theory.GoodAbsolute.twist, BMSZ.Theory.GoodAbsolute.same_norm, BMSZ.Theory.GoodAbsolute.twistEstimate, BMSZ.Theory.GoodAbsolute.step, BMSZ.Theory.GoodAbsolute.selected, BMSZ.Theory.GoodAbsolute.before, BMSZ.Theory.GoodAbsolute.bm, BMSZ.Theory.GoodAbsolute.cstar, BMSZ.Theory.GoodAbsolute.Controlled, BMSZ.Theory.GoodAbsolute.controlled, BMSZ.Theory.GoodAbsolute.family, BMSZ.Theory.GoodAbsolute.residual}
+  \leanok
+  \uses{lem:ga_rows,prop:family_make}
+  The estimates hold for every real form in (10.4), with
+  the incoming unitary character of that summand. At a fixed
+  oscillator the two absolute gauges and the constant can
+  be taken unchanged for all such characters. Writing the
+  weight as $e^{\eta T}$, the uniform ranges include
+  $\eta<1$ in $B\to M$, $\eta<4$ for target $C^*$, and
+  $\eta<2$ on the smaller $C^*$ terms.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A unitary twist multiplies the integrand at $g$ by
+  $\chi(g)$. The identity extends from elementary tensors
+  to all vectors. Its norm gives the same bound. The test
+  index fixes the dimension of every middle group to the
+  sum of the orbit columns, reduced by two on the residual
+  terms. Apply Lemma~\ref{lem:ga_rows} with
+  $\eta=\alpha\theta$.
+\end{proof}
+\begin{theorem}[The same integral as in the induction]
+  \label{thm:ga_selected}
+  \lean{BMSZ.Theory.GoodAbsolute.pickedTheta, BMSZ.Theory.GoodAbsolute.OnFamily, BMSZ.Theory.GoodAbsolute.onFamily, BMSZ.Theory.GoodAbsolute.marked, BMSZ.Theory.GoodAbsolute.ambient, BMSZ.Theory.GoodAbsolute.scoped_step}
+  \leanok
+  \uses{prop:ga_family,thm:family_parameters,thm:ten_10_9}
+  For a registered large row with the preceding series,
+  fixed covers, prescribed cycle assignments and doubled
+  summand of Theorem~\ref{thm:family_parameters}, choose
+  the source pairing used in the principal-series comparison.
+  The first integral selected by that comparison satisfies
+  Proposition~\ref{prop:ga_tails} in the stated row range.
+  Its radical quotient identifies with the prescribed lift.
+  The output has the nonzero marked cycle of the painting
+  and satisfies Theorem~10.9.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two strict tests to the preceding order. Choose
+  the source pairing once, then apply
+  Proposition~\ref{prop:ga_family} on every summand. The
+  registered character laws give the prescribed action of the
+  input determinant on the source cycle. In particular the
+  twist for $B\to M$ is read from (9.32). The augmentation
+  in (9.31) concerns targets $B,D,C^*$. These are operations
+  on marked cycles and do not alter the absolute estimates.
+  Recover the two geometric upper bounds from the preceding
+  result and use the doubled comparison at the selected
+  index. Its own matrix integral is among the realizations
+  controlled above. Apply the registered row theory to the
+  resulting cycle equalities. The final identification uses
+  the existing positivity and representation-theoretic
+  inputs of Theorem~\ref{thm:ten_10_9}.
+\end{proof}

@@ -1,0 +1,76 @@
+\chapter{Normalizing the integral across oscillator models}
+\label{chap:good_integral_isometry}
+
+\begin{lemma}[Positive normalization]
+  \label{lem:good_integral_isometry}
+  \lean{BMSZ.Theory.GoodIntegral.pull, BMSZ.Theory.GoodIntegral.diagonal_real, BMSZ.Theory.GoodIntegral.proportional, BMSZ.Theory.GoodIntegral.scalar_normalization, BMSZ.Theory.GoodIntegral.rescale, BMSZ.Theory.GoodIntegral.rescale_apply, BMSZ.Theory.GoodIntegral.isometry}
+  \lean{BMSZ.Theory.GoodIntegral.rescale_intertwines, BMSZ.Theory.GoodIntegral.rescale_tensor, BMSZ.Theory.GoodIntegral.Isometric, BMSZ.Theory.GoodIntegral.normalize, BMSZ.Theory.GoodIntegral.Isometric.matching, BMSZ.Theory.GoodIntegral.Isometric.apply_vector, BMSZ.Theory.GoodIntegral.Isometric.coefficient_eq}
+  \leanok
+  \uses{prop:ten_metrics,lem:ir_model}
+  Let two oscillator realizations over the same source give
+  the quotient isomorphism $f$ in Lemma~\ref{lem:ir_model},
+  induced by $1\widehat\otimes i$. Suppose that the first
+  quotient is nonzero and its invariant metrics are unique
+  up to scalar. Given a positive invariant metric on each
+  quotient, one may rescale $i$ so that the map induced on
+  quotients is an isometry.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull the second pairing back by $f$, including the dense
+  conjugate map and growth bound. The ratio $r$ of the two
+  metrics on the first quotient is real and strictly positive
+  by evaluation on a nonzero vector. Multiply $i$ and $f$ by
+  $1/\sqrt r$. The identity
+  $1\widehat\otimes(ci)=c(1\widehat\otimes i)$ holds on
+  pure tensors and extends by continuity. Thus the rescaled
+  maps still agree on representatives. Sesquilinearity gives
+  the isometry.
+\end{proof}
+
+\begin{theorem}[Equality of normalized integrals]
+  \label{thm:good_integral_isometry}
+  \lean{BMSZ.Theory.GoodIntegral.Isometric.completed, BMSZ.Theory.GoodIntegral.Isometric.absolute_integral, BMSZ.Theory.GoodIntegral.Isometric.integral_matches, BMSZ.Theory.GoodIntegral.Aligned, BMSZ.Theory.GoodIntegral.Aligned.completed, BMSZ.Theory.GoodIntegral.Aligned.integral_matches, BMSZ.Theory.GoodIntegral.Aligned.translated}
+  \lean{BMSZ.Theory.GoodIntegral.normalized_on_plan, BMSZ.Theory.GoodIntegral.PacketComparison, BMSZ.Theory.GoodIntegral.packet_comparison, BMSZ.Theory.GoodIntegral.packet_chart}
+  \leanok
+  \uses{lem:good_integral_isometry,thm:good_integral_bar,thm:good_integral_rows,thm:ir_plan,cor:ir_packet}
+  Consider a large step in the registered realization of a
+  packet label. Write $X$ for the preceding representation,
+  $B$ for its recursively constructed metric, and $t,q$ for
+  the registered lift and a lift given by a parabolic chart.
+  Such a chart exists. For every such chart there is one
+  choice of oscillator intertwiner $i$ for which the following
+  identities hold. Write $D=1\widehat\otimes i$. On completed
+  tensors the Hermitian forms obtained by Haar integration
+  satisfy
+  \[
+        H_q(Dx,Dy)=H_t(x,y).
+  \]
+  The chart may use the smooth conjugate of $X$ throughout
+  the doubled comparison. For every target element $h$,
+  source vectors $x,u$ and oscillator vectors $y,z$ for $t$,
+  the following absolutely convergent integrals agree.
+  \[
+    \int \chi(g)B(x,\pi(g)u)
+      \langle i y,\omega_q(h,g)i z\rangle_q\,dg
+    =
+    \int \chi(g)B(x,\pi(g)u)
+      \langle y,\omega_t(h,g)z\rangle_t\,dg ,
+  \]
+  where $\chi$ is the common source twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:good_integral_bar} with the metric
+  of the preceding row. Both integral forms descend to their
+  respective full lifts. The registered lift is nonzero and
+  satisfies the uniqueness in Proposition~\ref{prop:ten_metrics}.
+  Apply Lemma~\ref{lem:good_integral_isometry} to the comparison
+  of Theorem~\ref{thm:ir_plan}. Pulling the resulting isometry
+  back gives the completed tensor identity. Apply equivariance
+  to the coefficient of the two pure tensor classes. Each
+  coefficient has the absolutely convergent formula of
+  Theorem~\ref{thm:good_integral_rows}. Cancel the common
+  nonzero target character. This comparison requires no
+  pointwise identification of the two oscillator kernels.
+\end{proof}

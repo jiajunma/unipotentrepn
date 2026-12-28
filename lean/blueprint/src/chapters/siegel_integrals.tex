@@ -1,0 +1,84 @@
+\chapter{The actual sequence of integrals for a good-parity label}
+\label{chap:siegel_integrals}
+
+\begin{definition}[Registered inputs at the real groups]
+  \label{def:sg_input}
+  \lean{BMSZ.LocalData.globalizations, BMSZ.LocalAssumptions.smoothVectors, BMSZ.LocalAssumptions.globalization, BMSZ.Theory.GoodSobolev.Globalization, BMSZ.Theory.GoodSobolev.Vectors, BMSZ.Theory.GoodSiegel.Data}
+  \leanok
+  \uses{def:sg_rallis,thm:gw_regular,thm:gv_sobolev}
+  Use the real groups and smooth categories of the catalog,
+  including the covering data and infinitesimal directions.
+  For each stage register the following smooth-vector statement.
+  Take an irreducible nonzero complete smooth source of moderate
+  growth with its specified infinitesimal character and one of
+  its invariant unitary completions. For a finite family of
+  compact one-parameter subgroups, a Hilbert vector admitting
+  strong derivatives of all words in these generators belongs
+  to the image of the smooth source. The statement asserts the
+  existence of such a family.
+
+  For each row of defining dimension at least two take the
+  oscillator and orbit data of the parabolic construction,
+  a registered problem of Definition~\ref{def:sg_rallis} and
+  geometric charts for the preceding representations.
+  The decomposition concerns the whole doubled family.
+  Its maps do not depend on a preceding representation.
+\end{definition}
+
+\begin{proposition}[The integrals of the registered construction]
+  \label{prop:sg_integrals}
+  \lean{BMSZ.Theory.GoodSiegel.Data.sobolev, BMSZ.Theory.GoodSiegel.Data.parabolic, BMSZ.Theory.GoodSiegel.Data.row, BMSZ.Theory.GoodSiegel.Data.Doubled, BMSZ.Theory.GoodSiegel.Data.doubled, BMSZ.Theory.GoodSiegel.Data.every_row, BMSZ.Theory.GoodSiegel.Data.Integrals, BMSZ.Theory.GoodSiegel.Data.integrals}
+  \leanok
+  \uses{def:sg_input,prop:sg_comparison,thm:gv_sobolev,thm:good_integral_isometry,thm:good_integral_bar,cor:ir_packet}
+  Use Definition~\ref{def:sg_input} and the registered classical
+  inputs. At every noninitial row the coefficient integral exists
+  for each witness on the preceding representation and gives the
+  full lift by the natural quotient. In defining dimension at least
+  two one can use the same preceding form in a registered doubled
+  comparison. After isometric normalization, the two lifted forms
+  agree on completed tensors and give equal translated Haar integrals.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:sg_comparison} to each large row.
+  Theorem~\ref{thm:gv_sobolev} upgrades the smooth-vector statement
+  to the topology comparison. This gives the parabolic data and
+  hence the plan used in Corollary~\ref{cor:ir_packet}. Its
+  integral quotient assertion applies also to the small rows.
+  For a large row take the chart constructed from the
+  registered Siegel factors. Theorem~\ref{thm:good_integral_bar}
+  uses the preceding metric along the plan.
+  Theorem~\ref{thm:good_integral_isometry} identifies the two
+  forms on completed tensors by a normalized intertwiner.
+\end{proof}
+
+\begin{theorem}[Theorem~2.1 for the good-parity catalog]
+  \label{thm:sg_unitary}
+  \lean{BMSZ.Theory.GoodSiegel.Data.representative, BMSZ.Theory.GoodSiegel.Data.fixed, BMSZ.Theory.GoodSiegel.Data.theorem_2_1}
+  \leanok
+  \uses{prop:sg_integrals,thm:gq_all,thm:good_integral_application}
+  Assume the inputs of Proposition~\ref{prop:sg_integrals}, the
+  geometric identification of the annihilator condition and the
+  counting problems of Theorem~\ref{thm:gq_all}. Fix a good-parity
+  parameter and a genuine irreducible representation in the given
+  smooth category with compatible differential, the prescribed
+  infinitesimal character and the required annihilator condition.
+  There is a unique label realizing its class. The representation
+  is unitarizable. The continuous positive definite invariant
+  form, the cycle and the determinant exponent are realized using
+  exactly the sequence of lifts of Proposition~\ref{prop:sg_integrals}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The geometric identification puts the representation in the
+  special set. Use the counting comparison to obtain its label and
+  an intertwining isomorphism. For this label take the representative
+  from the packet of the registered construction itself. Its source
+  painting, determinant exponent and predicted cycle are the ones
+  used by the classification. Transport along the isomorphism.
+  Theorem~\ref{thm:good_integral_application} gives the Haar
+  coefficient formula and positivity. The plan in this witness
+  agrees by construction with the plan of
+  Proposition~\ref{prop:sg_integrals}. Any second such witness
+  realizes the same class, hence has the same label.
+\end{proof}

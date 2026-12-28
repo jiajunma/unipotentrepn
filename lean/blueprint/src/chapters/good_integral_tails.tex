@@ -1,0 +1,55 @@
+\chapter{Successive convergence in the integral formula}
+\label{chap:good_integral_tails}
+
+\begin{proposition}[Uniform majorant on a compact set of target elements]
+  \label{prop:good_integral_tails}
+  \lean{BMSZ.Theory.GoodIntegral.ball, BMSZ.Theory.GoodIntegral.compact_ball, BMSZ.Theory.GoodIntegral.measurable_ball, BMSZ.Theory.GoodIntegral.cut, BMSZ.Theory.GoodIntegral.remainder, BMSZ.Theory.GoodIntegral.actual, BMSZ.Theory.GoodIntegral.target_continuous, BMSZ.Theory.GoodIntegral.tails}
+  \lean{BMSZ.Theory.GoodIntegral.finiteRow, BMSZ.Theory.GoodIntegral.factor_continuous, BMSZ.Theory.GoodIntegral.finite_continuous, BMSZ.Theory.GoodIntegral.factor_integrable, BMSZ.Theory.GoodIntegral.tendsto_exp, BMSZ.Theory.GoodIntegral.coefficient_continuous, BMSZ.Theory.GoodIntegral.compact_limit}
+  \leanok
+  \uses{prop:ga_tails,lem:ga_rows,prop:ga_family,thm:good_integral_rows}
+  In a row from $G'$ to $G$, take the four smooth test vectors
+  of Theorem~\ref{thm:good_integral_rows} and a compact $K\subset G$.
+  Let $B_R\subset G'$ be the closed Cartan ball of radius $R$
+  for the sum of absolute coordinates. For every admissible
+  $\theta>0$ of Lemma~\ref{lem:ga_rows}, the error in replacing
+  the Haar integral by its integral over $B_R$ is bounded on $K$
+  by $C_K\exp(-\alpha_{s'}\theta R)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The matrix Cartan ball is compact, and the quotient map from
+  the covering group is proper. The integrand in the absolute
+  estimate is evaluated on
+  $u\otimes\omega(h,1)v$ and $\overline x\otimes\overline y$.
+  The first of these vectors varies continuously with $h$.
+  The continuous seminorm factor therefore has a common bound
+  on $K$. The discarded domain is contained in the tail from
+  Proposition~\ref{prop:ga_tails}. The output character has
+  modulus one. Joint continuity gives continuity of the integral
+  over each compact ball.
+\end{proof}
+
+\begin{corollary}[The order of limiting operations]
+  \label{cor:good_integral_successive}
+  \lean{BMSZ.Theory.GoodIntegral.propagation, BMSZ.Theory.GoodIntegral.propagation_nonneg, BMSZ.Theory.GoodIntegral.factor_difference, BMSZ.Theory.GoodIntegral.stability, BMSZ.Theory.GoodIntegral.stages, BMSZ.Theory.GoodIntegral.next_stage, BMSZ.Theory.GoodIntegral.stages_nonempty, BMSZ.Theory.GoodIntegral.valid_radii, BMSZ.Theory.GoodIntegral.allowance, BMSZ.Theory.GoodIntegral.finiteNext, BMSZ.Theory.GoodIntegral.Process, BMSZ.Theory.GoodIntegral.Expansion.process, BMSZ.Theory.GoodIntegral.Process.continuous, BMSZ.Theory.GoodIntegral.Process.limit}
+  \leanok
+  \uses{prop:good_integral_tails,thm:good_integral_gram}
+  For every expansion in Theorem~\ref{thm:good_integral_gram},
+  use the same oscillator vectors, restricting the integral at
+  each row to a Cartan ball. Let the radii tend successively to
+  infinity, from the innermost integral to the outermost.
+  The resulting coefficients converge uniformly on compact
+  subsets of the final group.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Choose an outer radius sufficiently large for half the
+  prescribed error. With this radius fixed, a uniform error
+  $\delta$ in the source coefficient on $B_R$ introduces error
+  at most $\delta\,\operatorname{vol}(B_R)\|y\|\|v\|$ by
+  oscillator unitarity, using the Hilbert norms. Apply induction
+  to this compact set with a sufficiently small $\delta$.
+  The Lean filter chooses the outer radius first and then
+  allows the inner thresholds to depend on it. This gives
+  successive limits without a joint integrability hypothesis.
+\end{proof}

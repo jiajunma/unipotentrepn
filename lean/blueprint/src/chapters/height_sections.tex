@@ -1,0 +1,94 @@
+\chapter{Bounds and measurability for the two open orbit integrals}
+\label{chap:height_sections}
+
+For the comparison in Theorem~7.5 we explain which estimates
+come from the preceding row. We keep the geometric model of the
+sections and its topology fixed throughout.
+
+\begin{lemma}[Matrix height in a defining representation]
+  \label{lem:height_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.expanding_slot, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.compact_norm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.expanding, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.expands}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.in_matrix, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.conjugate}
+  \leanok
+  Write $A(g)$ for the defining real matrix in the metric of the
+  chart and $t_1,\ldots,t_r$ for the Cartan coordinates of $g$.
+  Put $h(g)=1+\|A(g)\|$. Then
+  \[
+     \exp\Big(\sum_i |t_i|\Big)\le h(g)^r.
+  \]
+  A bound $p(\pi(g)v)\le \exp(k\sum_i|t_i|)q(v)$ thus gives
+  a polynomial bound in $h$ of degree $rk$. This implication holds
+  also for the conjugate representation, with transported seminorms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the polar decomposition the compact factor preserves the
+  norm by the defining metric identity. For each $i$ the positive
+  factor has a nonzero eigenvector of eigenvalue $\exp(|t_i|)$.
+  Indeed both signs occur with positive multiplicity. Choose the
+  sign according to $t_i$, including when the last coordinate in
+  type $D$ is negative. Transport the eigenvector to the real
+  model and divide by its norm. The norm of its image is bounded
+  by $\|A(g)\|$. Multiply the $r$ inequalities with upper bound $h(g)$.
+  The empty product gives the rank zero case. Pullback along
+  conjugation preserves continuous seminorms since conjugation
+  preserves absolute values. Apply the original bound to the
+  pullback and transfer the resulting $q$ back.
+\end{proof}
+
+\begin{lemma}[Continuity on elementary sections]
+  \label{lem:height_elementary}
+  \lean{BMSZ.Analysis.OpenCell.Compact.GeometricSections, BMSZ.Analysis.OpenCell.Compact.GeometricSections.Differential, BMSZ.Analysis.OpenCell.Induction.Model.PureContinuous}
+  \lean{BMSZ.Analysis.OpenCell.Induction.MatrixTest.compact_control, BMSZ.Analysis.OpenCell.Induction.MatrixTest.continuous, BMSZ.Analysis.OpenCell.Induction.Model.elementary_orbits, BMSZ.Analysis.OpenCell.Compact.MatrixData.elementary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.elementary}
+  \leanok
+  Use the matrix tests of the geometric section model. Suppose
+  the scalar right translations and $\pi$ have continuous orbit
+  maps and the character $\chi$ is continuous. For $M(v,f)(y)=f(y)v$
+  the map $g\mapsto\delta(g)M(v,f)$ is continuous in the section
+  topology.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the normalized parabolic chart the determinant power and
+  continuity of the character give continuous point evaluations
+  on the scalar source. Evaluating the right translate at $1$
+  gives continuity of each scalar section. In a test with base
+  $b:X\to H$, compact $X$ and matching scalar operator $L$, the
+  vector to be tested at $x$ is
+  \[
+      \chi(g)(Lf)(\iota(g)^{-1}b(x))\,\pi(g)v.
+  \]
+  Here $\iota:G\to H$ is the source embedding. The expression
+  is jointly continuous in $(g,x)$. Subtract the value for $g_0$
+  before applying the test seminorm. Its supremum over $X$ is
+  continuous in $g$ and vanishes at $g_0$. This holds for every
+  defining test, as required.
+\end{proof}
+
+\begin{proposition}[Integration on the completion]
+  \label{prop:height_extension}
+  \lean{BMSZ.Analysis.OpenCell.Induction.Model.PureContinuous.measurable, BMSZ.Analysis.OpenCell.Induction.extension_of_elementary, BMSZ.Analysis.OpenCell.Compact.MatrixData.produce}
+  \leanok
+  \uses{lem:height_elementary,lem:open_induction_bound,thm:open_induction_map}
+  In the open orbit model of Theorem~\ref{thm:open_induction_map}
+  assume the rapid bounds of Lemma~\ref{lem:open_induction_bound}
+  and continuity only on elementary sections as in
+  Lemma~\ref{lem:height_elementary}. For each completed tensor $z$,
+  $g\mapsto\delta(g)\iota_M(z)$ is strongly measurable, where
+  $\iota_M$ is the continuous linear extension of $M$.
+  The equivariant integral into the fixed sections is defined on
+  the entire completed product.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Finite sums of pure tensors have the assertion by continuity
+  and second countability of the group. The completed projective
+  product is first countable. Take a sequence of these sums tending
+  to $z$. At every $g$ the images converge since both $\iota_M$
+  and the individual operator $\delta(g)$ are continuous.
+  Strong measurability passes to the pointwise limit.
+  The integrable majorant in each seminorm follows by extending
+  the pure tensor bound with the projective seminorm as in
+  Lemma~\ref{lem:open_induction_bound}. The proof of
+  Theorem~\ref{thm:open_induction_map} now applies.
+\end{proof}

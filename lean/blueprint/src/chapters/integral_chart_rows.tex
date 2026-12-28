@@ -1,0 +1,157 @@
+\chapter{Integral realizations of the registered rows}
+\label{chap:integral_chart_rows}
+
+Let $P$ be a nonempty painting, $P^-$ its tail, $A$ the stage
+at $P^-$, and $S$ the stage at $P$. Assume $\dim S\geq 2$,
+where the dimension is that of the defining space.
+The earlier rows supply a representation $X$ at $A$.
+The comparison will apply to the actual $X$ computed by the
+recursion, even when the model chosen by the recursion differs
+from the oscillator displayed on the parabolic chart.
+
+\section{The input to the induction}
+
+\begin{definition}[Integral readings of a row]
+  \label{def:ir_readings}
+  \uses{prop:ta_double,prop:ta_outputs}
+  \lean{BMSZ.Theory.IntegralReadings, BMSZ.Theory.IntegralStep, BMSZ.Theory.readings_of_outputs}
+  \leanok
+  Fix a doubled family and an invariant metric on $X$. Its
+  integral readings consist of the two marked cycles,
+  the kernel realization of Proposition~\ref{prop:ta_double}
+  and the weak cycle of the weighted final quotient, for
+  every signature and allowed determinant twist. A step
+  selects one entry, gives the readings for some source metric,
+  advances the series and establishes the induction conclusion.
+  For every source metric it supplies an integral quotient and
+  identifies every such quotient with the selected full lift.
+\end{definition}
+
+\begin{proposition}[The filtration precedes the induction conclusion]
+  \label{prop:ir_induction}
+  \uses{def:ir_readings,thm:ta_step,lem:scoped_theory}
+  \lean{BMSZ.Theory.actual_uppers, BMSZ.Theory.actual_theory, BMSZ.Theory.actual_row}
+  \lean{BMSZ.Theory.Summand.lift, BMSZ.Theory.Summand.integrals, BMSZ.Theory.SummandPlan.integrals}
+  \leanok
+  Assume the registered row inputs, the two line assignments on
+  the square-root covers, the prescribed twists, the ambient
+  character tests, the fixed orbit readings and the comparison
+  with the degenerate principal series for one source metric.
+  If $X$ comes from the series of $P^-$ then the selected
+  lift has the integral readings of Definition~\ref{def:ir_readings}
+  and advances the series. The assertion applies in particular
+  to every supplied doubled summand.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the induction hypothesis at $P^-$. Its cycle and
+  filtration give the geometric upper bounds for the two lifts.
+  Use its strict order inequalities and the principal series
+  comparison to obtain the two marked cycles. At the selected
+  entry apply the output twist to the first full cycle. The line
+  assignment on $S$ exhibits a good filtration of that full lift.
+  This supplies the remaining filtration premise of
+  Lemma~\ref{lem:scoped_theory}. Invoke the registered theory of
+  the row and finish as in Theorem~\ref{thm:ta_step}. This order
+  of proof uses no irreducibility or metric assertion for the new
+  row in computing its filtration.
+\end{proof}
+
+\begin{corollary}[The row of a parabolic chart]
+  \label{cor:ir_chart}
+  \uses{prop:ir_induction,prop:gq_chart}
+  \lean{BMSZ.Theory.GoodParabolic.Chart.selectedLift, BMSZ.Theory.GoodParabolic.Chart.selected_registered}
+  \lean{BMSZ.Theory.GoodParabolic.Chart.integrals, BMSZ.Theory.GoodParabolic.Chart.characters}
+  \leanok
+  A parabolic chart as in Proposition~\ref{prop:gq_chart} gives
+  this step on its own oscillator. The source and target need
+  the two line assignments. The source also needs the full
+  infinitesimal directions and compact topology used in the
+  Sobolev comparison.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Differentiate the supplied oscillator and use its specified
+  tensor realization to register the selected lift. Apply the
+  open-chart comparison at $X$ to get the required principal
+  series data. The chart supplies the character tests and fixed
+  readings. Use Proposition~\ref{prop:ir_induction}.
+\end{proof}
+
+\section{Changing the oscillator model}
+
+\begin{lemma}[Intertwining the two quotient constructions]
+  \label{lem:ir_model}
+  \lean{BMSZ.Theory.IntegralChange.same_characters, BMSZ.Theory.IntegralChange.Intertwines, BMSZ.Theory.IntegralChange.common}
+  \lean{BMSZ.Theory.IntegralChange.onTensor, BMSZ.Theory.IntegralChange.source_tensor, BMSZ.Theory.IntegralChange.target_tensor}
+  \lean{BMSZ.Theory.IntegralChange.Matches, BMSZ.Theory.IntegralChange.lift_change}
+  \lean{BMSZ.Theory.IntegralChange.IntegralMatches, BMSZ.Theory.IntegralChange.Matches.integral}
+  \leanok
+  Let two lifts of $X$ realize the same tensor model at the same
+  positions and have the characters of $P$. There is an oscillator
+  intertwiner $i$ for which $1\widehat\otimes i$ induces a
+  continuous equivariant isomorphism of the full lifts. Whenever
+  each full lift is identified on representatives with an integral
+  quotient, the same map on representatives induces a continuous
+  equivariant isomorphism of those quotients.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the first model map with the inverse of the second.
+  The input characters agree on the source group.
+  The output characters agree on the maximal compact subgroup.
+  Their product is quadratic and trivial there, hence trivial
+  on the whole group by the Cartan decomposition. Thus the
+  output characters agree. Check both actions on pure tensors
+  and extend by continuity. The tensor isomorphism carries the
+  closed span of source differences onto its counterpart.
+  Descend to the quotient and compose with the two given
+  identifications. This compares quotient maps and actions
+  without choosing a common normalization of the two metrics.
+\end{proof}
+
+\begin{theorem}[Comparison with the registered recursion]
+  \label{thm:ir_plan}
+  \uses{cor:ir_chart,lem:ir_model,thm:ta_step}
+  \lean{BMSZ.Theory.RegisteredPlan.actual, BMSZ.Theory.GoodParabolic.Chart.OnPlan, BMSZ.Theory.GoodParabolic.Chart.on_plan}
+  \leanok
+  At a large row of a registered plan, a selected family realizes
+  both cycle formulas for the preceding object of the plan.
+  For each parabolic chart at this row with the same tensor
+  assignments, the chart gives all the readings of
+  Definition~\ref{def:ir_readings} on this very source. The
+  selected lift of that chart and the next lift of the plan
+  agree up to the isomorphisms of Lemma~\ref{lem:ir_model},
+  for every pair of source metrics and integral realizations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:ta_step} to the row selected by the
+  plan. Apply Corollary~\ref{cor:ir_chart} independently to
+  the specified chart and the series of $P^-$. Registration
+  places both oscillators at the same two positions. Their
+  full and integral quotients are identified on representatives,
+  so Lemma~\ref{lem:ir_model} applies.
+\end{proof}
+
+\begin{corollary}[The plan defining the good-parity labels]
+  \label{cor:ir_packet}
+  \uses{thm:ir_plan,thm:gq_all}
+  \lean{BMSZ.Theory.GoodParabolic.Data.packetModel, BMSZ.Theory.GoodParabolic.Data.packet_stages, BMSZ.Theory.GoodParabolic.Data.packet_label}
+  \lean{BMSZ.Theory.GoodParabolic.Data.registered, BMSZ.Theory.GoodParabolic.Data.packet_plan, BMSZ.Theory.GoodParabolic.Data.DoubledChart}
+  \lean{BMSZ.Theory.GoodParabolic.Data.all_charts, BMSZ.Theory.GoodParabolic.Data.chart_exists}
+  \leanok
+  Under the parabolic data of Theorem~\ref{thm:gq_all} the
+  registered recursion defining its labels admits the preceding
+  comparison at every large row. It holds for every chart
+  of the prescribed type, and such a chart exists.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Unfold the label map down to its construction model and
+  take that model's registered plan. Its stages are those of
+  the given catalogue. Supply the cover assignments, directions
+  and compact topology from the catalogue and the parabolic
+  data, then apply Theorem~\ref{thm:ir_plan}. Existence is the
+  chart hypothesis of the parabolic data.
+\end{proof}

@@ -1,0 +1,63 @@
+\chapter{One source metric in the parabolic comparison}
+\label{chap:good_integral_bar}
+
+\begin{lemma}[Changing to the smooth conjugate]
+  \label{lem:good_integral_bar}
+  \lean{BMSZ.Theory.GoodIntegral.bar_metric, BMSZ.Theory.GoodIntegral.bar_coefficient, BMSZ.Theory.GoodIntegral.compare_dense, BMSZ.Theory.GoodIntegral.barMap, BMSZ.Theory.GoodIntegral.bar_dense, BMSZ.Theory.GoodIntegral.bar_conj, BMSZ.Theory.GoodIntegral.bar_integrand, BMSZ.Theory.GoodIntegral.bar_form}
+  \lean{BMSZ.Theory.GoodIntegral.bar_hermitian, BMSZ.Theory.GoodIntegral.bar_kernel, BMSZ.Theory.GoodIntegral.bar_descends, BMSZ.Theory.GoodIntegral.bar_cycle, BMSZ.Theory.GoodIntegral.bar_matching, BMSZ.Theory.GoodIntegral.Agrees, BMSZ.Theory.GoodIntegral.agrees}
+  \leanok
+  \uses{lem:family_bar,prop:good_integral_metric,prop:ga_family}
+  Fix the witness of a source representation $X$, with dual
+  $V$ and antilinear map $J:X\to V$. The map
+  \[
+      D\colon\overline X\widehat\otimes\omega
+          \longrightarrow V\widehat\otimes\omega,\qquad
+      \bar x\otimes y\longmapsto Jx\otimes y
+  \]
+  has dense range. For any two completed integrals $I,I'$
+  using respectively $V$ and $\overline X$ as in
+  Lemma~\ref{lem:family_bar}, their kernels satisfy
+  $K'_g(z,t)=K_g(z,Dt)$ pointwise. The integrated pairings
+  satisfy the same identity. The resulting Hermitian forms
+  on the common tensor space coincide and the two left
+  radicals agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The range assertion follows from density of $JX$ and the
+  projective tensor construction. The kernel identity holds
+  on pure tensors by definition of the conjugate pairing.
+  Extend it by continuity in both variables and integrate.
+  The map $D$ commutes with the two conjugations. Their dense
+  images detect both left radicals. Consequently either
+  integral gives the same quotient action, cycle and descended
+  form, with the absolute estimates available for each.
+\end{proof}
+
+\begin{theorem}[The preceding metric in all doubled tests]
+  \label{thm:good_integral_bar}
+  \lean{BMSZ.Theory.GoodIntegral.principal, BMSZ.Theory.GoodIntegral.prescribed_principal, BMSZ.Theory.GoodIntegral.bar_step, BMSZ.Theory.GoodIntegral.Prepared, BMSZ.Theory.GoodIntegral.prepare, BMSZ.Theory.GoodIntegral.prepared, BMSZ.Theory.GoodIntegral.along}
+  \leanok
+  \uses{lem:good_integral_bar,cor:ir_chart,prop:gq_chart,thm:good_integral_rows}
+  In the parabolic chart, prescribe any source witness $w$ for
+  the preceding series. The principal series comparisons and
+  all the two-average identities of Definition~\ref{def:ir_readings}
+  hold for the smooth conjugate defined by $w$. The selected
+  lift carries a single form that descends both from this
+  integral and from every realization of the original integral
+  for $w$. In particular one can prescribe the preceding
+  integral metric of the registered sequence of rows.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the compact Sobolev theorem to the prescribed witness.
+  The preceding representation supplies regularity and the
+  strict margins. The compact principal series comparison
+  applies directly to its conjugate pairing, including the
+  residual case. Use this one pairing for the doubled family.
+  Lemma~\ref{lem:good_integral_bar} transports the cycle back
+  to every original integral for $w$. The induction step
+  identifies the quotient and gives the asserted common form.
+  No comparison of two unrelated invariant metrics is needed
+  for this transport.
+\end{proof}

@@ -1,0 +1,117 @@
+\chapter{The integral form on each constructed representation}
+\label{chap:good_integral_metrics}
+
+The integral on p.~74 of the published \emph{Construction and unitarity}
+uses the unitary form obtained at the preceding row. We work with the
+smooth representations of Proposition~\ref{prop:good_series}, retaining
+its hypotheses on the origin, the oscillator and Howe theory, and the
+comparison of cycles. The nonzero cycle in Theorem~5.1 gives strict
+positivity for some test vectors. The analytic argument uses
+Sections~6, 7 and 10. Section~11.3 concerns the combinatorial cycles.
+
+\begin{proposition}[The form on the completed tensors]
+  \label{prop:good_integral_metric}
+  \lean{BMSZ.Theory.GoodIntegral.metric, BMSZ.Theory.GoodIntegral.project, BMSZ.Theory.GoodIntegral.Descends, BMSZ.Theory.GoodIntegral.kernel, BMSZ.Theory.GoodIntegral.descends, BMSZ.Theory.GoodIntegral.Descends.change, BMSZ.Theory.GoodIntegral.Descends.unique}
+  \leanok
+  \uses{cor:estimate_induction,cor:ten_all,prop:good_series}
+  At one step write $X$ for the source, $Y$ for the full lift,
+  $\omega$ for the oscillator, $q:X\widehat\otimes\omega\to Y$
+  for the projection and $I$ for the completed Haar pairing of
+  (6.7). Its left radical is the closed space of coinvariant
+  relations. For the given source conjugation $j$ into the
+  dual space there is a unique continuous invariant positive
+  definite form on $Y$ satisfying
+  \[
+    B_Y(qz,qt)=I\bigl(t,(j\widehat\otimes\mathrm{bar})z\bigr).
+  \]
+  This form comes with a pairing and a dense conjugation
+  admissible as input to the next step.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The natural isomorphism in Corollary~\ref{cor:ten_all}
+  identifies the two projections on every completed tensor.
+  Apply injectivity to their kernels. Theorem~6.15 and
+  Corollary~\ref{cor:estimate_induction} provide the positive form
+  and the bound on this integral quotient. Pull back the reduced
+  pairing in its first variable and compose the conjugation with
+  the same isomorphism. Twist the second action by the inverse
+  output character. The quotient formula for the conjugation gives
+  the displayed identity. Surjectivity proves uniqueness. The
+  completed pairing is determined by its values on elementary
+  tensors, independently of the seminorms in its estimate.
+\end{proof}
+
+\begin{theorem}[Coefficients in the row recursion]
+  \label{thm:good_integral_rows}
+  \lean{BMSZ.Theory.GoodIntegral.coefficient, BMSZ.Theory.GoodIntegral.vector, BMSZ.Theory.GoodIntegral.integrand, BMSZ.Theory.GoodIntegral.integrand_eq, BMSZ.Theory.GoodIntegral.action, BMSZ.Theory.GoodIntegral.absolute, BMSZ.Theory.GoodIntegral.Descends.formula, BMSZ.Theory.GoodIntegral.Descends.matrix}
+  \lean{BMSZ.Theory.GoodIntegral.seed, BMSZ.Theory.GoodIntegral.row, BMSZ.Theory.GoodIntegral.chain, BMSZ.Theory.GoodIntegral.initial, BMSZ.Theory.GoodIntegral.step, BMSZ.Theory.GoodIntegral.scalar, BMSZ.Theory.GoodIntegral.formula, BMSZ.Theory.GoodIntegral.growth, BMSZ.Theory.GoodIntegral.order}
+  \leanok
+  \uses{prop:good_integral_metric,thm:induction_margin}
+  Put $c_X(g;x,u)=B_X(x,\pi_X(g)u)$ and
+  $[x,y]=q(x\otimes y)$. Write $\alpha,\beta$ for the input
+  and output characters in (3.16). The scalar line initializes
+  a family of forms for all the paintings in a fixed lift plan.
+  They satisfy
+  \[
+    c_Y(h;[x,y],[u,v])
+     = \beta(h)\int_{G'}
+      \alpha(g)c_X(g;x,u)\,
+      \langle\omega(h,g)v,\overline y\rangle\,dg .
+  \]
+  Here the oscillator brackets are the bilinear pairing.
+  Each row integral is absolutely convergent. The output
+  coefficients have order $|s'|-\nu_s$ as in Theorem~10.9,
+  with one pair of continuous seminorms independent of $h$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the scalar line with coordinate $L$ the coefficient is
+  $\chi(g)L(u)\overline{L(x)}$. Induct on the number of rows,
+  using the preceding form as the input at the next step.
+  The target acts on the oscillator vector $v$ and contributes
+  the scalar $\beta(h)$. Combine the two commuting oscillator
+  actions and apply the completed integral formula. Absolute
+  integrability follows on taking the translated target vector.
+  In the bound for the reduced pairing, compose its second seminorm
+  with the conjugation and use the order identity of the descent.
+  This argument gives successive integrals. It requires no
+  interchange of the integrals for an arbitrary number of rows.
+\end{proof}
+
+\begin{corollary}[Strictly positive elementary tests]
+  \label{cor:good_integral_positive}
+  \lean{BMSZ.Theory.GoodIntegral.induction, BMSZ.Theory.GoodIntegral.survives, BMSZ.Theory.GoodIntegral.Descends.strict, BMSZ.Theory.GoodIntegral.Descends.positive, BMSZ.Theory.GoodIntegral.Elementary, BMSZ.Theory.GoodIntegral.extend, BMSZ.Theory.GoodIntegral.nonzero, BMSZ.Theory.GoodIntegral.integral, BMSZ.Theory.GoodIntegral.positive}
+  \leanok
+  \uses{thm:good_integral_rows,thm:ten_series}
+  The diagonal integral at $h=1$ has positive real part exactly
+  when $[x,y]\ne0$. Such a pair exists with $x$ itself obtained
+  by taking one oscillator vector at every preceding step.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The integral is $B_Y([x,y],[x,y])$. Closed additive conditions
+  on a completed tensor follow from their values on elementary
+  tensors. Apply this first to the last quotient. With the last
+  oscillator vector fixed, pull back the condition along
+  $x\mapsto [x,y]$ and induct on the preceding rows. If every
+  elementary class vanished, the entire representation would
+  vanish, contrary to Theorem~\ref{thm:ten_series}.
+\end{proof}
+
+\begin{corollary}[Independence of auxiliary choices]
+  \label{cor:good_integral_normalization}
+  \lean{BMSZ.Theory.GoodIntegral.same_metric, BMSZ.Theory.GoodIntegral.Normalization, BMSZ.Theory.GoodIntegral.canonical, BMSZ.Theory.GoodIntegral.Normalization.unique}
+  \leanok
+  \uses{thm:good_integral_rows}
+  For fixed oscillator actions, Haar measures and initial
+  normalization the resulting forms agree for any two choices
+  of the auxiliary dual spaces and seminorms at every row.
+\end{corollary}
+\begin{proof}
+  \leanok
+  If the source forms agree, the two integrands giving the
+  target form on elementary tensors agree pointwise. Extend by
+  continuity in both completed tensor variables and descend by
+  surjectivity. Induct from the scalar line.
+\end{proof}
