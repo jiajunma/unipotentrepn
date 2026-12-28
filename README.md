@@ -98,7 +98,7 @@ The [last use of the estimate in Theorem 10.9](https://jiajunma.github.io/unipot
 has zero loss. The [comparison of lifts](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ten_10_9)
 retains explicit representation-theoretic hypotheses.
 
-The [single-parameter integral theorem](lean/CombUnipotent/Theory/GoodIntegralActualSmoothApplication.lean)
+The [single-parameter integral theorem](lean/CombUnipotent/Theory/GoodIntegralActualOrdinary.lean)
 takes a dual orbit, a real form and the
 [data for that branch](lean/CombUnipotent/Theory/GoodIntegralActualCases.lean)
 in the six non-type-A families. The
@@ -110,13 +110,19 @@ All residual integrations can then be approximated with independent
 cutoff radii and a common error tolerance. The mixed branch still
 uses its own normalized induction and block data.
 
-For [good parity](lean/CombUnipotent/Theory/GoodIntegralActualGoodTraces.lean)
-the normalized induction trace and top wavefront induction lists
-are empty. The [local hypotheses](https://jiajunma.github.io/unipotentrepn/reader.html#lem:gi_trace_list)
-include the ordinary character expansions, the single-group trace
-rules, the kernel expansion and the Schmid–Vilonen comparison.
-The [Haar disintegration](https://jiajunma.github.io/unipotentrepn/reader.html#thm:wf_haar_exact)
-and the normalized trace comparison on those flags are proved.
+In the [ordinary character formulation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:gi_groups)
+the normalized induction trace and top wavefront induction lists are
+empty for both good and mixed parity. The
+[outer trace proof](https://jiajunma.github.io/unipotentrepn/reader.html#thm:pt_formula)
+compares finite-rank operators and extends the equality to all smooth
+compactly supported tests by local integrability. It uses the actual
+section realizations and the single-group character rules. Ordinary
+germ expansions and the Schmid–Vilonen comparison remain explicit.
+For [good parity](https://jiajunma.github.io/unipotentrepn/reader.html#cor:gi_good_regular)
+the proof also supplies the [Haar disintegration](https://jiajunma.github.io/unipotentrepn/reader.html#thm:wf_haar_exact)
+and needs no outer flag or smoothing-kernel expansion.
+The [quaternionic scalar length bound](https://jiajunma.github.io/unipotentrepn/reader.html#thm:gi_tube_complete)
+is proved at every rank.
 
 ### Counting a dual partition
 
