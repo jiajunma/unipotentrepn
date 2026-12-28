@@ -1,0 +1,94 @@
+\chapter{First derivatives for the four scalar actions}
+\label{chap:good_integral_directional}
+
+\begin{lemma}[Differentiation before parabolic averaging]
+  \label{lem:good_integral_directions}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InfinitesimalAction, BMSZ.Theory.GoodIntegral.Directional.InfinitesimalAction.all, BMSZ.Theory.GoodIntegral.Directional.InfinitesimalAction.regular, BMSZ.Theory.GoodIntegral.Directional.InfinitesimalAction.weak, BMSZ.Theory.GoodIntegral.Directional.Translations, BMSZ.Theory.GoodIntegral.Directional.averaged}
+  \leanok
+  \uses{def:sg_model}
+  For a representation $\rho$ by continuous linear operators,
+  suppose that along every real one-parameter subgroup $d$
+  each vector $x$ has a vector $y$ such that
+  \[
+    \left.\frac{d}{dt}\right|_{0} H(\rho(d(t))x)=H(y)
+  \]
+  for all continuous linear functionals $H$. Then the scalar
+  coefficients along $d$ have continuous derivatives of all
+  orders. For right translation on the scalar sections obtained
+  by parabolic averaging, it suffices to have this derivative
+  test on local left translates in the source of the average.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace $H$ by $H\circ\rho(d(t))$. The derivative at time
+  $t$ is the coefficient of $y$ at time $t$. Induction now
+  gives every order. For the averaging assertion let $u$ be
+  a scalar test function and put
+  \[
+    (Qu)(a)=\int_S\theta(s)u(a^{-1}\eta(s))\,ds .
+  \]
+  A local translate $u_t(g)=u(d(t)^{-1}g)$ satisfies
+  $(Qu_t)(a)=(Qu)(a d(t))$. The section values separate
+  vectors, so this identity holds in the section space.
+  Surjectivity of $Q$ and the derivative test for
+  $H\circ Q$ give the assertion.
+\end{proof}
+
+\begin{lemma}[The opposite parameter]
+  \label{lem:good_integral_reciprocal}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.opposite, BMSZ.Theory.GoodIntegral.Directional.opposite_weak, BMSZ.Theory.GoodIntegral.Directional.transport, BMSZ.Theory.GoodIntegral.Directional.unitary_parameter, BMSZ.Theory.GoodIntegral.Directional.character_norm, BMSZ.Theory.GoodIntegral.Directional.conjugate_character}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.conjugateMap, BMSZ.Theory.GoodIntegral.Directional.conjugate_full, BMSZ.Theory.GoodIntegral.Directional.reciprocalSection, BMSZ.Theory.GoodIntegral.Directional.reciprocal_weak, BMSZ.Theory.GoodIntegral.Directional.ScalarTests, BMSZ.Theory.GoodIntegral.Directional.scalar_tests, BMSZ.Theory.GoodIntegral.Directional.ScalarTests.regular, BMSZ.Theory.GoodIntegral.Directional.sectionOfValues}
+  \leanok
+  \uses{lem:sg_model,lem:good_integral_directions}
+  The first-derivative test on one scalar realization of a
+  Siegel character gives weak $C^2$ regularity on all its
+  normalized scalar realizations. For $B,C,D,M$ it gives
+  the same conclusion for the reciprocal character. For
+  $C^*,D^*$ we keep a separate test for the reciprocal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Recover the compact scalar model by restriction.
+  Iwasawa decomposition gives its injectivity. Transfer
+  scalar coefficients by the continuous intertwiner of
+  Lemma~\ref{lem:sg_model}. In the four indicated types
+  equation (7.21) gives $|\psi|=1$. The positive modular
+  factor is real, so the conjugate inducing scalar is
+  precisely the normalized scalar for $\psi^{-1}$. Complex
+  conjugation preserves every directional derivative test
+  defining the compact smooth functions. Thus the conjugate
+  space realizes this second scalar model. Its coefficients
+  are complex conjugates of the original coefficients.
+\end{proof}
+
+\begin{proposition}[The scalar inputs to the registered comparison]
+  \label{prop:good_integral_sections}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SectionGeometry, BMSZ.Theory.GoodIntegral.Directional.SectionGeometry.chart_of_tests, BMSZ.Theory.GoodIntegral.Directional.ParameterTests, BMSZ.Theory.GoodIntegral.Directional.Geometries, BMSZ.Theory.GoodIntegral.Directional.parameters, BMSZ.Theory.GoodIntegral.Directional.ParameterTests.scalar, BMSZ.Theory.GoodIntegral.Directional.ParameterTests.charts}
+  \lean{BMSZ.Theory.GoodIntegral.LocalSections, BMSZ.Theory.GoodIntegral.LocalSections.sections, BMSZ.Theory.GoodIntegral.LocalSections.chart, BMSZ.Theory.GoodIntegral.SectionData, BMSZ.Theory.GoodIntegral.SectionData.siegel, BMSZ.Theory.GoodIntegral.SectionData.row}
+  \leanok
+  \uses{lem:good_integral_reciprocal,prop:sg_comparison,def:sg_input}
+  In the model of Definition~\ref{def:sg_input}, one may
+  replace the weak $C^2$ tests on the four actions in each
+  section chart by the following conditions.
+  \begin{enumerate}
+    \item For each fixed Siegel character test one registered
+      scalar realization at the identity. Include a realization
+      of its reciprocal in the two quaternionic types.
+    \item In the two scalar averages for the target, use local
+      left translates of the corresponding Schwartz tests as
+      in Lemma~\ref{lem:good_integral_directions}.
+  \end{enumerate}
+  The Siegel tests are independent of the preceding smooth
+  representation. The same group data and counting hypotheses
+  then give the good-parity row.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:good_integral_reciprocal} to the two
+  ambient actions. Apply Lemma~\ref{lem:good_integral_directions}
+  separately to the target action and its opposite. This
+  supplies all four conditions in the chart. Use the
+  registered decomposition as in Proposition~\ref{prop:sg_comparison}.
+  The orbit frame, topologies and cycle comparison of the
+  geometric section spaces remain inputs.
+\end{proof}

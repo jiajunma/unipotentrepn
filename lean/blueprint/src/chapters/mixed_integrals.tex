@@ -1,0 +1,155 @@
+\chapter{The positive integral on a mixed parameter}
+\label{chap:mixed_integrals}
+
+Fix a dual orbit and a real form at which the bad part is
+nonempty. For the moment assume there is a flag of the dimension
+specified in Theorem 2.3 of Construction. We use the matrix models of
+Chapter~\ref{chap:mixed_direct}. The action on the general linear
+factor is denoted by $X$, the residual action by $Y$, and the
+induced action by $Z$. Forms in this chapter are linear in the
+first variable. Both compact measures below are the chosen Haar
+measures on the indicated matrix groups.
+
+\section{The two forms on the Levi subgroup}
+
+\begin{lemma}[The residual parameter]
+  \label{lem:mi_residual}
+  \lean{BMSZ.Theory.GoodParameter.Catalog.Realized.ofZero, BMSZ.Theory.GoodSiegel.Data.enlarged, BMSZ.Theory.GoodSiegel.Data.registration, BMSZ.Theory.GoodSiegel.Data.realized}
+  \lean{BMSZ.Theory.GoodSiegel.Data.same_model, BMSZ.Theory.GoodSiegel.Data.same_label, BMSZ.Theory.GoodSiegel.Data.same_plan, BMSZ.Theory.GoodSiegel.Data.same_ideal}
+  \lean{BMSZ.Theory.GoodSiegel.Data.ResidualIntegral, BMSZ.Theory.GoodSiegel.Data.residualMetric, BMSZ.Theory.GoodSiegel.Data.residual_integral}
+  \leanok
+  \uses{prop:gs_line,prop:sg_integrals,thm:imc_main,lem:mc_intrinsic}
+  Use the Siegel data of Definition~\ref{def:sg_input}.
+  For every residual label $t$, the action denoted by $Y_t$ in
+  the matrix sections has the positive form $B_t$ given by the
+  successive Haar integrals. The same recursion computes the
+  signed cycle of this action, with its final determinant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a pair of zero spaces which occurs in the catalog,
+  Proposition~\ref{prop:gs_line} gives the required line.
+  The extensions by the small primitive tests and the character
+  calculations use the same group coordinates, tests at the
+  stable ideal and action on each label. Unfolding the residual
+  model gives the registered sequence of lifts itself. Apply the
+  integral and cycle calculation of Theorem~\ref{thm:imc_main}
+  with the identity isomorphism of the resulting representative.
+\end{proof}
+
+\begin{lemma}[The linear parameter]
+  \label{lem:mi_linear}
+  \lean{BMSZ.Theory.MixedIntegral.one, BMSZ.Theory.MixedIntegral.line, BMSZ.Theory.MixedParameter.Segment.Scalar.metric, BMSZ.Theory.MixedParameter.Segment.Scalar.formula_metric}
+  \leanok
+  \uses{prop:md_scalar,prop:induced_sections}
+  Write $s_a$ for the normalized scalar section representing
+  $a\in X_p$ and $K_L$ for the compact subgroup of the real or
+  quaternionic general linear group. The form
+  \[
+    A_p(a,a')=\int_{K_L}s_a(l)\overline{s_{a'}(l)}\,dl
+  \]
+  is continuous, positive definite and invariant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Give the inducing line the form $u\overline v$.
+  The component character has modulus one. Its contribution
+  cancels in the pairing. The half-density squared is precisely
+  the factor in the compact change of variables. Compact
+  restriction separates sections and Haar measure is positive
+  on nonempty open sets.
+\end{proof}
+
+\section{The compact integral}
+
+\begin{lemma}[Pairing in the completed fibre]
+  \label{lem:mi_fibre}
+  \lean{BMSZ.Theory.MixedIntegral.Metric, BMSZ.Theory.MixedIntegral.Metric.unitary, BMSZ.Theory.MixedIntegral.Metric.reversedForm, BMSZ.Theory.MixedIntegral.Metric.hilbert, BMSZ.Theory.MixedIntegral.Metric.inner, BMSZ.Theory.MixedIntegral.Metric.nonzero}
+  \lean{BMSZ.Theory.MixedIntegral.Metric.product, BMSZ.Theory.MixedIntegral.Metric.pure, BMSZ.Theory.MixedIntegral.tensor_ext, BMSZ.Theory.MixedIntegral.forget, BMSZ.Theory.MixedIntegral.Metric.covered, BMSZ.Theory.MixedIntegral.Metric.same_product}
+  \leanok
+  \uses{lem:induced_hilbert,prop:induced_product,lem:mi_residual,lem:mi_linear}
+  On $X_p\widehat\otimes_\pi Y_t$ there is a unique continuous
+  Hermitian pairing $C_{p,t}$ satisfying
+  \[
+    C_{p,t}(a\otimes b,a'\otimes b')= A_p(a,a') B_t(b,b').
+  \]
+  It is positive semidefinite. In type $M$ the genuine twist of
+  the first factor gives the same pairing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the two prescribed forms to complete the factors. Pull back
+  the Hilbert tensor product pairing along the canonical continuous
+  map. Reversing the arguments of the Hilbert inner product gives
+  the displayed convention. For uniqueness first fix an elementary
+  tensor in one slot and use additivity and continuity in the other.
+  Repeat with the roles exchanged. The scalar of the genuine twist
+  has norm one, so this argument also compares the two pairings in
+  type $M$. Descent through the diagonal central subgroup still uses
+  both deck signs.
+\end{proof}
+
+\begin{proposition}[Restriction of the original matrix sections]
+  \label{prop:mi_outer}
+  \lean{BMSZ.Theory.MixedIntegral.detects, BMSZ.Theory.MixedIntegral.outer, BMSZ.Theory.MixedIntegral.integral, BMSZ.Theory.MixedIntegral.Metric.along}
+  \lean{BMSZ.Theory.MixedParameter.Flag.AtMatrix.values, BMSZ.Theory.MixedParameter.Flag.AtMatrix.integrand, BMSZ.Theory.MixedParameter.Flag.AtMatrix.compact_integral}
+  \lean{BMSZ.Theory.MixedParameter.Direct.display, BMSZ.Theory.MixedParameter.Direct.pair, BMSZ.Theory.MixedParameter.Direct.pair_eq, BMSZ.Theory.MixedParameter.Direct.at_label, BMSZ.Theory.MixedParameter.Direct.linearMetric, BMSZ.Theory.MixedParameter.Direct.target, BMSZ.Theory.MixedParameter.Direct.LeviAction, BMSZ.Theory.MixedParameter.Direct.integrand, BMSZ.Theory.MixedParameter.Direct.haar}
+  \leanok
+  \uses{lem:mi_fibre,lem:induced_detect,prop:induced_change,prop:md_induces}
+  Suppose $Z_{p,t}$ is irreducible. For an isomorphism
+  $e\colon V\to Z_{p,t}$ let $f_{ev}$ denote the given inducing
+  section of $ev$. On the original real group with compact
+  subgroup $K$ the following absolutely convergent integral
+  defines a continuous positive definite invariant form on $V$,
+  \[
+    Q_e(v,w)=\int_K C_{p,t}\bigl(f_{ev}(k),f_{ew}(k)\bigr)\,dk .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluate the specified sections on $K$. For the metaplectic
+  Levi choose any lift of a quotient element when applying
+  covariance. The two signs cancel on the diagonal, hence the
+  translated section is independent of this choice.
+  Lemma~\ref{lem:mi_fibre} and the compact change of variables
+  give invariance. Joint continuity gives both integrability and
+  continuity of the integral in the vectors.
+
+  Map each restricted section to the Hilbert tensor product
+  pointwise. The resulting continuous map of the representation
+  into the space of continuous functions has a closed invariant
+  kernel. At the identity a prescribed nonzero elementary tensor
+  has nonzero image. Such a tensor exists since restriction
+  separates sections and $Z_{p,t}$ is nonzero. Simplicity forces
+  the kernel to vanish. A nonzero image has positive squared norm
+  on a nonempty open subset of $K$, which gives strict positivity.
+  This proof works even if the map on the entire completed fibre
+  has kernel. Finally pull back along $e$.
+\end{proof}
+
+\begin{theorem}[Theorem 2.1 on the mixed row with a flag]
+  \label{thm:mi_action}
+  \lean{BMSZ.Theory.GoodSiegel.Data.induced_integral, BMSZ.Theory.GoodSiegel.Data.InducedHaar, BMSZ.Theory.GoodSiegel.Data.induced_iff, BMSZ.Theory.GoodSiegel.Data.from_haar}
+  \lean{BMSZ.Theory.GoodSiegel.Data.theorem_2_1_mixed, BMSZ.Theory.GoodSiegel.Data.integral_classes}
+  \leanok
+  \uses{thm:md_exact,prop:mi_outer,lem:mi_residual}
+  Assume the matrix and block comparisons of
+  Theorem~\ref{thm:md_exact} and the Siegel data of
+  Lemma~\ref{lem:mi_residual}. Every irreducible action $V$
+  satisfying (2.2) has a unique pair $(p,t)$ realizing its class.
+  For that pair the integral in Proposition~\ref{prop:mi_outer}
+  gives a unitarization. Each pair occurs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The class comparison gives the unique pair and an isomorphism.
+  The linear painting and the residual class in the matrix model
+  are obtained by an equivalence and its inverse. Cancelling
+  these identifies them with the actual inputs. Use
+  Lemma~\ref{lem:mi_residual} for the second form in the fibre,
+  then apply Proposition~\ref{prop:mi_outer}. Conversely, a
+  realization by this construction includes the isomorphism of
+  actions, so the class comparison proves uniqueness of the pair.
+  Applying the same argument to each $Z_{p,t}$ gives the assertion
+  about occurrence. No uniqueness of the intertwiner is needed.
+\end{proof}

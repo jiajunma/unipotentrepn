@@ -1,0 +1,449 @@
+\chapter{Differentiating the oscillator on every real direction}
+\label{chap:good_oscillator}
+
+For JAMS (3.16) and the comparison of the Haar integrals in
+Sections 9 and 10, fix the actual oscillator of the doubled
+family. We derive its two enveloping actions from Heisenberg
+covariance. A scalar derivative can occur in an arbitrary
+one-parameter group. Keeping it throughout also covers compact
+directions. On the noncompact reflected axes,
+Lemma~\ref{lem:fock_reflection} gives the stronger normalized
+formula used for the associated cycle.
+
+\section{Recovering the phase derivative}
+
+\begin{lemma}[A uniform estimate perpendicular to the Gaussian]
+  \label{lem:go_overlap}
+  \lean{BMSZ.Theory.GoodOscillator.Diagonal, BMSZ.Theory.GoodOscillator.rotations, BMSZ.Theory.GoodOscillator.stretch}
+  \lean{BMSZ.Theory.GoodOscillator.overlap, BMSZ.Theory.GoodOscillator.modulus}
+  \lean{BMSZ.Theory.GoodOscillator.residual, BMSZ.Theory.GoodOscillator.diff, BMSZ.Theory.GoodOscillator.residual_zero, BMSZ.Theory.GoodOscillator.residual_sq, BMSZ.Theory.GoodOscillator.bounded, BMSZ.Theory.GoodOscillator.derivative_iff}
+  \leanok
+  \uses{lem:fock_path,lem:vacuum_cartan,prop:symplectic_frame}
+  Let $U_t$ be either restriction of the oscillator to a
+  continuous one-parameter subgroup. Write $v$ for its unit
+  Gaussian, with pairing linear in the first variable. Set
+  \[
+     a(t)=\langle U_t v,v\rangle,\qquad
+     r(t)=U_t v-a(t)v.
+  \]
+  Then $r(0)=0$ and $\|r(t)\|\le M|t|$ in the Hilbert norm
+  near zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real symplectic path $g_t$ satisfies
+  $\|g_t-I\|\le C|t|$ by its matrix derivative.
+  In its Cartan decomposition choose the two orthogonal
+  symplectic factors separately for each $t$. Testing on each
+  expanding axis gives $0\le e^{w_i}-1\le C|t|$ for the
+  nonnegative exponents $w_i$. The Gaussian formula and
+  $2e^w(\cosh w-1)=(e^w-1)^2$ give
+  \[
+    \|r(t)\|^2=1-|a(t)|^2
+      =1-\exp\left(-\sum_i\log\cosh w_i\right)
+      \le\sum_i(e^{w_i}-1)^2 .
+  \]
+  The estimate includes the empty set of exponents.
+\end{proof}
+
+\begin{lemma}[One averaged test detects the scalar phase]
+  \label{lem:go_phase}
+  \lean{BMSZ.Theory.GoodOscillator.center, BMSZ.Theory.GoodOscillator.projection, BMSZ.Theory.GoodOscillator.perpendicular, BMSZ.Theory.GoodOscillator.vac, BMSZ.Theory.GoodOscillator.projected}
+  \lean{BMSZ.Theory.GoodOscillator.integrate, BMSZ.Theory.GoodOscillator.test_mean, BMSZ.Theory.GoodOscillator.test_regular, BMSZ.Theory.GoodOscillator.scalar_derivative}
+  \leanok
+  \uses{lem:go_overlap,lem:fock_path,thm:fock_schrodinger}
+  Write $Q$ for the quadratic Weyl operator of the infinitesimal
+  phase action and $q=\langle Qv,v\rangle$. For every Schwartz
+  test $y$,
+  \[
+    \left.\frac{d}{dt}\right|_{0}\langle r(t),y\rangle
+       =\langle Qv-qv,y\rangle .
+  \]
+  Furthermore $a'(0)$ exists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Gaussian test gives zero on both sides. A
+  positive-degree monomial in the embedded Fock space is the
+  image of a creation operator. Its adjoint kills $v$, so
+  the differentiated Heisenberg covariance gives the displayed
+  identity on that test, with the scalar term vanishing.
+  The Fock vectors are dense. The uniform bound on $r(t)/t$
+  from Lemma~\ref{lem:go_overlap} extends the identity by weak
+  closure.
+
+  Let $A(x)=\int_0^x a(s)\,ds$. Since $A'(0)=1$, choose
+  $b$ with $A(b)\ne0$. The oriented integral
+  $y=\int_0^b U_{-s}v\,ds$ exists in Schwartz space, using
+  compact interval bounds for each continuous seminorm.
+  Testing against continuous functionals gives
+  \[
+    \langle U_t v,y\rangle
+       =\int_0^b a(s+t)\,ds=A(t+b)-A(t),\qquad
+    \langle v,y\rangle=A(b).
+  \]
+  Subtract $\langle r(t),y\rangle$ and divide by $A(b)$.
+  Both terms in the numerator are differentiable at zero.
+\end{proof}
+
+\begin{proposition}[Weak derivative on the Schwartz model]
+  \label{prop:go_schwartz}
+  \lean{BMSZ.Theory.GoodOscillator.generator, BMSZ.Theory.GoodOscillator.generator_apply, BMSZ.Theory.GoodOscillator.generator_cont, BMSZ.Theory.GoodOscillator.Derives, BMSZ.Theory.GoodOscillator.translate, BMSZ.Theory.GoodOscillator.on_vacuum, BMSZ.Theory.GoodOscillator.dense}
+  \lean{BMSZ.Theory.GoodOscillator.orbit_integral, BMSZ.Theory.GoodOscillator.integral, BMSZ.Theory.GoodOscillator.test, BMSZ.Theory.GoodOscillator.weak}
+  \lean{BMSZ.Theory.GoodOscillator.in_polarization, BMSZ.Theory.GoodOscillator.real_tangent}
+  \lean{BMSZ.Theory.GoodOscillator.source_generator, BMSZ.Theory.GoodOscillator.target_generator}
+  \leanok
+  \uses{lem:go_phase,lem:gr_tangent,lem:fock_quantization,thm:fock_schrodinger}
+  For both factors of the given dual pair and every continuous
+  one-parameter subgroup there is a continuous complex-linear
+  Schwartz operator $D$ such that
+  \[
+     \left.\frac{d}{dt}\right|_0 L(U_t x)=L(Dx)
+     \quad\text{for all Schwartz }x\text{ and continuous linear }L .
+  \]
+  In the notation above $D=Q+(a'(0)-q)I$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:go_phase} gives this identity on $v$ for
+  Hilbert pairings. The scalar commutes with every Heisenberg
+  operator. The commutator formula for $Q$ and covariance
+  therefore propagate the identity to the Fock polynomials.
+  Translate the derivative to arbitrary $t$ and integrate.
+  The identity
+  \[
+    \langle U_t x-x,y\rangle
+    =\int_0^t\langle U_sDx,y\rangle\,ds
+  \]
+  extends to all Schwartz vectors by continuity in $x$.
+  Integration in Schwartz space and separation by the pairings
+  give $U_t x-x=\int_0^t U_sDx\,ds$. Apply $L$ and differentiate.
+
+  For the embedding choose coordinates from any basis of the
+  polarization. On $\operatorname{Hom}(W,V)$ the two tangent
+  operators are $f\mapsto Yf$ and $f\mapsto-fX$. The second sign
+  comes from precomposition by the inverse. Both defining
+  velocities exist by Lemma~\ref{lem:gr_tangent}.
+\end{proof}
+
+\section{The Lie algebra on the covering group}
+
+\begin{lemma}[A first derivative in matrix coordinates]
+  \label{lem:go_coordinates}
+  \lean{BMSZ.Theory.GoodOscillator.Exponentials, BMSZ.Theory.GoodOscillator.word}
+  \lean{BMSZ.Theory.GoodOscillator.skew, BMSZ.Theory.GoodOscillator.skew_one, BMSZ.Theory.GoodOscillator.skew_derivative, BMSZ.Theory.GoodOscillator.skew_injective, BMSZ.Theory.GoodOscillator.skew_formula, BMSZ.Theory.GoodOscillator.skew_frame}
+  \lean{BMSZ.Theory.GoodOscillator.Tangents, BMSZ.Theory.GoodOscillator.tangents}
+  \lean{BMSZ.Theory.GoodOscillator.tangentSpace, BMSZ.Theory.GoodOscillator.lifts, BMSZ.Theory.GoodOscillator.motion, BMSZ.Theory.GoodOscillator.direction, BMSZ.Theory.GoodOscillator.velocity, BMSZ.Theory.GoodOscillator.difference_mem, BMSZ.Theory.GoodOscillator.native_tangents}
+  \leanok
+  \uses{prop:gr_axis,lem:open_parameter_frame,lem:open_cayley_frame}
+  Let $T$ denote the defining matrix representation of the real
+  group or its standard cover, and let $\mathfrak g_0$ be the
+  real space of skew endomorphisms commuting with the real
+  structure. Suppose a continuous scalar function $f$ has a
+  continuous right derivative along each one-parameter subgroup.
+  There is a real-linear functional $L$ on the matrix space
+  such that
+  \[
+     (f\circ d)'(0)=L\big((T\circ d)'(0)\big)
+  \]
+  for any curve $d$ through $1$ continuous there with a
+  differentiable matrix curve at zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the ordered product $u(X)$ of the lifted exponential
+  curves in a real basis, using the coordinates of $X$ as their
+  parameters. The strict differential of $T\circ u$ at zero is
+  the inclusion of $\mathfrak g_0$. The map
+  $A\mapsto (A-A^{-1})/2$ has strict differential the identity
+  at $I$, and takes $T(G)$ into $\mathfrak g_0$. The finite
+  kernel of $T$ gives local injectivity at $1$.
+  Thus a linear projection to $\mathfrak g_0$ after taking
+  this skew part gives a local inverse chart for the product,
+  by the inverse function theorem.
+  In the product coordinates, successive use of the
+  one-dimensional fundamental theorem of calculus gives
+  the ordinary first differential of $f\circ u$.
+  Apply the chain rule in the inverse chart.
+\end{proof}
+
+\begin{proposition}[Lie relations on the given action]
+  \label{prop:go_bracket}
+  \lean{BMSZ.Theory.GoodOscillator.conjugate_direction, BMSZ.Theory.GoodOscillator.conjugate_velocity, BMSZ.Theory.GoodOscillator.conjugate_mem, BMSZ.Theory.GoodOscillator.adjointMotion, BMSZ.Theory.GoodOscillator.adjoint_one, BMSZ.Theory.GoodOscillator.adjoint_derivative, BMSZ.Theory.GoodOscillator.bracket_mem, BMSZ.Theory.GoodOscillator.realLie, BMSZ.Theory.GoodOscillator.commutator, BMSZ.Theory.GoodOscillator.adjoint_derivative_in}
+  \lean{BMSZ.Theory.GoodOscillator.WeakAction, BMSZ.Theory.GoodOscillator.WeakAction.operator, BMSZ.Theory.GoodOscillator.WeakAction.operator_test, BMSZ.Theory.GoodOscillator.WeakAction.coefficient, BMSZ.Theory.GoodOscillator.WeakAction.matrix_coefficient, BMSZ.Theory.GoodOscillator.WeakAction.along_test, BMSZ.Theory.GoodOscillator.WeakAction.conjugate, BMSZ.Theory.GoodOscillator.WeakAction.differential}
+  \lean{BMSZ.Theory.GoodOscillator.differentiating_apply, BMSZ.Theory.GoodOscillator.WeakAction.bracket}
+  \leanok
+  \uses{lem:go_coordinates,prop:gr_axis}
+  Suppose a strongly continuous representation $\pi$ on a
+  Hausdorff locally convex complex space has continuous
+  operators $D_X$ giving the weak derivatives along all
+  lifted exponential curves. Then $X\mapsto D_X$ is
+  real-linear and
+  \[
+    D_{\operatorname{Ad}(g)Y}\pi(g)=\pi(g)D_Y,\qquad
+    D_{[X,Y]}=D_X D_Y-D_Y D_X .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:go_coordinates} to
+  $g\mapsto L(\pi(g)x)$. Its right derivatives are the
+  continuous functions $g\mapsto L(\pi(g)D_X x)$.
+  Separation by $L$ proves linearity. Conjugate the curve for
+  $Y$ by $g$ and use its defining matrix velocity for the
+  first equality. For $g=\exp(tX)$ the matrix derivative of
+  $\operatorname{Ad}(g)Y$ is $XY-YX$, which belongs to the
+  closed real tangent space. Expand the varying Lie element
+  in a finite real basis and differentiate the scalar
+  coefficients of the first equality. The derivative of
+  $\pi(g)x$ contributes $D_Y D_X x$ on the left, giving the
+  second equality.
+\end{proof}
+
+\begin{proposition}[The complex enveloping algebra and reversal]
+  \label{prop:go_enveloping}
+  \lean{BMSZ.Theory.GoodOscillator.Envelope, BMSZ.Theory.GoodOscillator.inclusion, BMSZ.Theory.GoodOscillator.extend, BMSZ.Theory.GoodOscillator.extend_inclusion, BMSZ.Theory.GoodOscillator.negative, BMSZ.Theory.GoodOscillator.reversal, BMSZ.Theory.GoodOscillator.reversal_one, BMSZ.Theory.GoodOscillator.reversal_mul, BMSZ.Theory.GoodOscillator.reversal_inclusion}
+  \lean{BMSZ.Theory.GoodOscillator.WeakAction.lie, BMSZ.Theory.GoodOscillator.WeakAction.enveloping, BMSZ.Theory.GoodOscillator.WeakAction.generator_test}
+  \lean{BMSZ.Theory.GoodOscillator.maps_ext, BMSZ.Theory.GoodOscillator.generators_span, BMSZ.Theory.GoodOscillator.inclusion_injective, BMSZ.Theory.GoodOscillator.tangentMatrix, BMSZ.Theory.GoodOscillator.generators}
+  \lean{BMSZ.Theory.GoodOscillator.Realization, BMSZ.Theory.GoodOscillator.directions, BMSZ.Theory.GoodOscillator.standard, BMSZ.Theory.GoodOscillator.full, BMSZ.Theory.GoodOscillator.Realization.antipode, BMSZ.Theory.GoodOscillator.Realization.direction_of_add, BMSZ.Theory.GoodOscillator.Realization.action, BMSZ.Theory.GoodOscillator.Realization.compatible}
+  \lean{BMSZ.Theory.GoodOscillator.mapped, BMSZ.Theory.GoodOscillator.mappedRealization}
+  \leanok
+  \uses{prop:go_bracket,thm:gr_all}
+  Put $U=\mathbb C\otimes_{\mathbb R} U_{\mathbb R}(\mathfrak g_0)$
+  and $j(X)=1\otimes X$. The map $j$ is injective, its image
+  generates $U$ as a complex algebra, and there is a unique
+  compatible action of $U$ for each action of
+  Proposition~\ref{prop:go_bracket}. There is also a principal
+  antiautomorphism $\tau$ with $\tau(j(X))=-j(X)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Extend a real Lie homomorphism by the universal property of
+  the real enveloping algebra, then by extension of scalars.
+  The defining matrices detect $j(X)$, giving injectivity.
+  Applying the same construction to the subalgebra generated by
+  the image gives a right inverse to its inclusion, by uniqueness
+  on generators. For $\tau$, lift $X\mapsto-j(X)$ to the
+  opposite algebra. Squaring and checking on generators gives
+  the identity. The construction transports through any algebra
+  isomorphism identifying the specified Lie generators by
+  their matrix velocities. Uniqueness of weak derivatives and
+  generation then give uniqueness of the action.
+\end{proof}
+
+\section{The Harish-Chandra calculation}
+
+\begin{lemma}[Uniqueness of an opposite triangular evaluation]
+  \label{lem:go_triangular}
+  \lean{BMSZ.Theory.GoodOscillator.Realization.element, BMSZ.Theory.GoodOscillator.Realization.element_lie, BMSZ.Theory.GoodOscillator.Realization.element_negative, BMSZ.Theory.GoodOscillator.Realization.tangent, BMSZ.Theory.GoodOscillator.Realization.generator_mem, BMSZ.Theory.GoodOscillator.Realization.skew_tangent, BMSZ.Theory.GoodOscillator.Realization.tangent_bracket, BMSZ.Theory.GoodOscillator.Realization.tangent_generates}
+  \lean{BMSZ.Theory.GoodOscillator.prod, BMSZ.Theory.GoodOscillator.prod_nil, BMSZ.Theory.GoodOscillator.prod_cons, BMSZ.Theory.GoodOscillator.prod_append, BMSZ.Theory.GoodOscillator.commute_through, BMSZ.Theory.GoodOscillator.zero_of_words}
+  \lean{BMSZ.Theory.GoodOscillator.Triangle, BMSZ.Theory.GoodOscillator.Triangle.vanishing, BMSZ.Theory.GoodOscillator.Triangle.weight, BMSZ.Theory.GoodOscillator.Triangle.weight_neg, BMSZ.Theory.GoodOscillator.Triangle.Evaluations}
+  \leanok
+  \uses{prop:go_enveloping}
+  Let $\mathfrak g$ be the complex span of the real Lie
+  generators in $U$ and use a triangular decomposition
+  $\mathfrak g=\mathfrak n^++\mathfrak n^-+\mathfrak h$.
+  A linear functional $\ell$ vanishes on $U$ if
+  \[
+  \begin{split}
+     &\ell(1)=0,\qquad
+       \ell(\mathfrak n^+U)=\ell(U\mathfrak n^-)=0,\\
+     &\ell(y)=0\ \Longrightarrow\
+       \ell(Hy)=0\quad(H\in\mathfrak h).
+  \end{split}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Lie bracket preserves $\mathfrak g$ by bilinearity and
+  the bracket formula on real generators. Induct on word length.
+  Split the first letter in the three summands above. The positive
+  and Cartan terms vanish immediately. Move a negative letter
+  successively to the right. Each commutator replaces two
+  adjacent letters by one and gives zero by induction.
+  The term at the right edge vanishes by hypothesis. Products
+  of Lie generators span $U$ since they generate it as an algebra.
+\end{proof}
+
+\begin{proposition}[Central transpose in the two Borel coordinates]
+  \label{prop:go_transpose}
+  \lean{BMSZ.Theory.GoodOscillator.op_scalar, BMSZ.Theory.GoodOscillator.op_unique, BMSZ.Theory.GoodOscillator.involutive, BMSZ.Theory.GoodOscillator.Realization.commute, BMSZ.Theory.GoodOscillator.Realization.FullCenter, BMSZ.Theory.GoodOscillator.Realization.stable}
+  \lean{BMSZ.Theory.GoodOscillator.Realization.opposite, BMSZ.Theory.GoodOscillator.Realization.HarishChandra, BMSZ.Theory.GoodOscillator.Realization.HarishChandra.transpose, BMSZ.Theory.GoodOscillator.Realization.HarishChandra.fixed}
+  \leanok
+  \uses{lem:go_triangular,prop:go_enveloping,def:gp_form}
+  Use the ordinary Harish-Chandra projections for opposite
+  Borels and the same positive half sum $\rho$. At parameter
+  $\lambda$, write $P$ for the normalized evaluation with weight
+  $\lambda-\rho$, killing $U\mathfrak n^++\mathfrak n^-U$.
+  Write $P'$ for the opposite evaluation with weight
+  $-\lambda+\rho$, killing $\mathfrak n^+U+U\mathfrak n^-$.
+  The Cartan equations used here are
+  \[
+     P(xH)=(\lambda-\rho)(H)P(x),\qquad
+     P'(Hx)=(-\lambda+\rho)(H)P'(x).
+  \]
+  Then $P(\tau x)=P'(x)$ for all $x$. On a full center
+  described by the squared Harish-Chandra parameters and
+  fixed by the specified diagram automorphisms,
+  $\tau$ fixes each central coordinate.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Reversal is negative on $\mathfrak g$. Apply
+  Lemma~\ref{lem:go_triangular} to $P\circ\tau-P'$.
+  For the Cartan term the two eigenvalues agree after
+  negating $\lambda-\rho$. The nilradical terms interchange
+  sides. Reversal preserves the center and commutes with
+  every specified automorphism preserving the Lie subspace,
+  by checking on generators. Thus the central value of the
+  reversed element at $\lambda$ is that of the original
+  element at $-\lambda$. The squared coordinates coincide,
+  and the full-center evaluations separate points.
+\end{proof}
+
+\begin{proposition}[The group data for the catalog]
+  \label{prop:go_catalog}
+  \lean{BMSZ.Theory.GoodOscillator.invariant, BMSZ.Theory.GoodOscillator.split_center, BMSZ.Theory.GoodOscillator.invariant_fixed, BMSZ.Theory.GoodOscillator.fixed_invariant, BMSZ.Theory.GoodOscillator.full_center}
+  \lean{BMSZ.Theory.GoodOscillator.AtGroup, BMSZ.Theory.GoodOscillator.AtGroup.realization, BMSZ.Theory.GoodOscillator.AtGroup.harishChandra, BMSZ.Theory.GoodOscillator.LieModels, BMSZ.Theory.GoodOscillator.LieModels.canonical, BMSZ.Theory.GoodOscillator.LieModels.velocities, BMSZ.Theory.GoodOscillator.LieModels.model, BMSZ.Theory.GoodOscillator.LieModels.hc}
+  \leanok
+  \uses{prop:go_transpose,lem:central_pfaffian,thm:gr_all}
+  Identify each catalog algebra with $U$ and take its
+  directions from the real generators. Suppose the listed
+  invariant coordinates index the invariant subalgebra,
+  the specified diagram automorphism preserves the Lie
+  subspace, and the two triangular projections above read
+  the catalog characters at $\lambda$ and $-\lambda$ on
+  those coordinates. These group data give all direction
+  and central transpose formulas at every painted stage.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the existing central extension let $w$ be the Pfaffian
+  generator, allowing $w=0$. Write $A$ for the subalgebra
+  generated by the invariant coordinates. Since $w^2\in A$,
+  induction on the algebra generators writes every central
+  element as $a+bw$ with $a,b\in A$. The diagram involution
+  sends $w$ to $-w$ and fixes $A$, so a fixed element has
+  $bw=0$. This identifies the full center and permits the
+  use of Proposition~\ref{prop:go_transpose}. The group,
+  directions and coordinates persist when the partition
+  and marked cycle change.
+\end{proof}
+
+\section{Application to the full lift}
+
+\begin{proposition}[The unique row of infinitesimal operators]
+  \label{prop:go_row}
+  \lean{BMSZ.Theory.GoodOscillator.separates, BMSZ.Theory.GoodOscillator.left_weak, BMSZ.Theory.GoodOscillator.right_weak, BMSZ.Theory.GoodOscillator.ModelAt, BMSZ.Theory.GoodOscillator.action, BMSZ.Theory.GoodOscillator.action_unique, BMSZ.Theory.GoodOscillator.orbitFrame, BMSZ.Theory.GoodOscillator.tests_unique}
+  \lean{BMSZ.Theory.GoodOscillator.dual_type, BMSZ.Theory.GoodOscillator.rowAction, BMSZ.Theory.GoodOscillator.differential, BMSZ.Theory.GoodOscillator.scope_iff}
+  \lean{BMSZ.Theory.GoodOscillator.Row, BMSZ.Theory.GoodOscillator.Row.derived, BMSZ.Theory.GoodOscillator.Row.Scoped, BMSZ.Theory.GoodOscillator.Row.base, BMSZ.Theory.GoodOscillator.Row.ofBase, BMSZ.Theory.GoodOscillator.Row.ofBase_scoped, BMSZ.Theory.GoodOscillator.Row.recovered}
+  \leanok
+  \uses{prop:go_schwartz,prop:go_catalog,prop:gd_lift,thm:gd_family}
+  Fix the doubled family, its identification with the target
+  real form, and its oscillator realization. The compatible
+  actions of both enveloping algebras on the oscillator, the
+  source reversal, and the induced differential on the full
+  lift are uniquely determined. Testing membership of the
+  resulting row in the local scope is equivalent to the earlier
+  registration with a choice of differential.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The painted labels identify the two kinds as dual. Apply
+  Proposition~\ref{prop:go_schwartz} to each restriction of
+  the same oscillator, then extend by
+  Proposition~\ref{prop:go_enveloping}. The Schwartz pairings
+  separate points. Hence the operators, and the reversal,
+  agree with any compatible choices. The orbit test records
+  only finiteness of the cover. Proposition~\ref{prop:gd_lift}
+  identifies the quotient differential. Substitution gives both
+  directions of the registration equivalence and recovers the
+  entire original parabolic base.
+\end{proof}
+
+\begin{lemma}[The ordinary smooth category]
+  \label{lem:go_ordinary}
+  \lean{BMSZ.Theory.GoodOscillator.of_weak, BMSZ.Theory.GoodOscillator.WeakCategory, BMSZ.Theory.GoodOscillator.WeakCategory.weak, BMSZ.Theory.GoodOscillator.WeakCategory.category, BMSZ.Theory.GoodOscillator.Conditions, BMSZ.Theory.GoodOscillator.Conditions.groups}
+  \lean{BMSZ.Theory.GoodOscillator.regular, BMSZ.Theory.GoodOscillator.AtGroup.covers, BMSZ.Theory.GoodOscillator.category_iff, BMSZ.Theory.GoodOscillator.conditions_iff}
+  \leanok
+  \uses{prop:go_enveloping,lem:open_closure_differentiation,prop:gr_axis}
+  On the given Fr\'echet representations with continuous orbits,
+  existence of the compatible enveloping action is equivalent
+  to the scalar $C^2$ condition
+  \[
+    t\longmapsto L(\pi(d(t))x)\in C^2(\mathbb R,\mathbb C)
+  \]
+  for all continuous one-parameter subgroups, vectors and
+  continuous linear tests. Here the directions in the catalog
+  are the full real generating family.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The weak differentiation theorem on Fr\'echet spaces gives
+  a continuous operator on each direction from the scalar tests.
+  Apply Proposition~\ref{prop:go_bracket} and extend to $U$.
+  Conversely, every such subgroup occurs among the generators
+  by Proposition~\ref{prop:gr_axis}. Translate the given weak
+  derivative to each point on the line and iterate on its image.
+  This gives the scalar derivatives of every finite order.
+\end{proof}
+
+\begin{theorem}[The real input of the Siegel comparison]
+  \label{thm:go_siegel}
+  \lean{BMSZ.Theory.GoodOscillator.Data, BMSZ.Theory.GoodOscillator.Data.siegel, BMSZ.Theory.GoodOscillator.Data.equivalent, BMSZ.Theory.GoodOscillator.Data.row}
+  \lean{BMSZ.Theory.GoodOscillator.Row.Geometry, BMSZ.Theory.GoodOscillator.Row.localSections, BMSZ.Theory.GoodOscillator.Geometric, BMSZ.Theory.GoodOscillator.Geometric.sections, BMSZ.Theory.GoodOscillator.Geometric.siegel, BMSZ.Theory.GoodOscillator.Geometric.parabolic, BMSZ.Theory.GoodOscillator.Geometric.row, BMSZ.Theory.GoodOscillator.Geometric.integrals}
+  \leanok
+  \uses{prop:go_row,lem:go_ordinary,def:sg_input,prop:sg_comparison,prop:sg_integrals}
+  Assume the catalog models of Proposition~\ref{prop:go_catalog},
+  the ordinary category and group conditions, and the
+  smooth-vector registrations of Definition~\ref{def:sg_input}.
+  At each large row take the doubled family and oscillator
+  realization of Proposition~\ref{prop:go_row} and register
+  its computed orbit test and full lifts. Take the registered
+  Siegel factors with their parameter tests and local section
+  geometries on the preceding representations. These inputs
+  suffice for the complete sequence of integral comparisons
+  in Proposition~\ref{prop:sg_integrals}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The group models supply the velocities. The computed
+  actions and registration give the parabolic base.
+  Its section data refer to exactly the input family,
+  so the directional tests and local geometries give
+  the section comparison on that base. Apply the
+  registered Siegel comparison to this single choice
+  of factors across all preceding representations.
+  This also gives the original row of the classification
+  whenever its separate counting and geometry inputs hold.
+\end{proof}
+
+\begin{theorem}[The differential used in JAMS (2.2)]
+  \label{thm:go_packet}
+  \lean{BMSZ.Theory.GoodOscillator.Geometric.ordinary, BMSZ.Theory.GoodOscillator.Geometric.input, BMSZ.Theory.GoodOscillator.Geometric.compatible, BMSZ.Theory.GoodOscillator.Geometric.input_unique, BMSZ.Theory.GoodOscillator.Geometric.theorem_2_1}
+  \leanok
+  \uses{thm:go_siegel,lem:go_ordinary,thm:sg_unitary}
+  Under the hypotheses of Theorem~\ref{thm:go_siegel},
+  fix the same ideal criterion and geometric and counting
+  hypotheses as in Theorem~\ref{thm:sg_unitary}. For an
+  irreducible genuine object of the ordinary category,
+  compute $d\pi$ on its given space by the weak derivatives
+  of Lemma~\ref{lem:go_ordinary}. If its central values and
+  annihilator satisfy the prescribed conditions of (2.2),
+  it has a unique good-parity label, with the continuous
+  positive form and the Haar integrals on the same lift plan.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The group chart used by the stage agrees with the ordinary
+  chart of the catalog. Hence the computed action is compatible
+  there and agrees with any other compatible differential.
+  Apply Theorem~\ref{thm:sg_unitary} with this action and the
+  data supplied by Theorem~\ref{thm:go_siegel}.
+\end{proof}
+
+The ordinary Harish-Chandra projections, the geometric
+section data, and the registrations in the classical
+theorems remain explicit inputs. The argument computes
+the infinitesimal actions on the actual spaces on which
+those results are used.

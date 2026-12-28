@@ -1,0 +1,95 @@
+\chapter{The cycle comparison with the recursive metric}
+\label{chap:integral_metric_cycles}
+
+In Theorem~\ref{thm:ic_chart} the doubled family uses a
+source metric provided by the principal series comparison.
+We now use the metric of the actual recursion at every row.
+This identifies the specific matrix integral that occurs in
+both the cycle computation and the positive form.
+
+\begin{lemma}[The same intertwiner on both quotients]
+  \label{lem:imc_conjugate}
+  \uses{thm:good_integral_bar,thm:good_integral_isometry}
+  \lean{BMSZ.Theory.GoodIntegral.identifies_of_kernel, BMSZ.Theory.GoodIntegral.Aligned.conjugate_integral}
+  \lean{BMSZ.Theory.GoodIntegral.Aligned.Compares, BMSZ.Theory.GoodIntegral.Aligned.compares}
+  \leanok
+  Let $b$ be the preceding metric and $\bar b$ its realization
+  using the conjugate space. Fix the normalized oscillator
+  intertwiner $i$ of Theorem~\ref{thm:good_integral_isometry}.
+  Take any presentation $I$ of the integral in the recursion
+  at $b$, and any presentation $J$ of the chart integral at
+  $\bar b$. Then $1\widehat\otimes i$ induces the equivariant
+  isomorphism of these integral quotients on representatives.
+  Their Hermitian forms agree on all completed tensors under
+  this map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the chart choose a presentation at $b$.
+  By Theorem~\ref{thm:good_integral_bar} its kernel equals
+  that of $J$. The former equals the closed span of source
+  differences. Hence the identity on tensors identifies the
+  full lift with the quotient for $J$, including the output
+  character. The form descends to the same metric by the
+  conjugate pairing formula. Compose the two full-to-integral
+  identifications with the normalized intertwiner on the full
+  lifts. Pulling back the two descended metrics proves the
+  equality on completed tensors.
+\end{proof}
+
+\begin{proposition}[The two averages at the given metric]
+  \label{prop:imc_same}
+  \uses{lem:imc_conjugate,prop:ic_both,thm:ic_chart,prop:sg_integrals}
+  \lean{BMSZ.Theory.GoodIntegral.chain_cycle, BMSZ.Theory.GoodIntegral.chain_classes, BMSZ.Theory.GoodIntegral.Joint, BMSZ.Theory.GoodIntegral.joint}
+  \lean{BMSZ.Theory.GoodSiegel.Data.OnChart, BMSZ.Theory.GoodSiegel.Data.on_chart, BMSZ.Theory.GoodSiegel.Data.DoubledCycles, BMSZ.Theory.GoodSiegel.Data.doubled_cycles}
+  \leanok
+  At every row of defining dimension at least two use the
+  registered Siegel comparison of Proposition~\ref{prop:sg_integrals}.
+  For the conjugate realization of the preceding metric,
+  the full and integral stabilizer classes at each test are
+  $D_{S_i}(P_i)$ and $D_U(Q_i)$ on the respective groups.
+  For every presentation of the two averages at the selected
+  test, its first integral serves as $J$ in
+  Lemma~\ref{lem:imc_conjugate}. For each allowed final exponent
+  the two quotients there, after the prescribed twists, have
+  stabilizer class decoded from the same signed cycle of the
+  painting.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the preceding metric in the registered comparison and
+  apply Proposition~\ref{prop:ic_both} to its integral readings.
+  The selected entry transports the first matrix integral with
+  its original seminorms to the chart lift. This gives $J$ and
+  identifies its action before the output character with the
+  source of the second lift. Apply Lemma~\ref{lem:imc_conjugate}
+  to this $J$ and any $I$. The recursive cycle formula computes
+  the signed class for $I$. The intertwiner of the lemma remains
+  equivariant after the final twist, so the class for $J$ is
+  identical.
+\end{proof}
+
+\begin{theorem}[The common construction in good parity]
+  \label{thm:imc_main}
+  \uses{prop:imc_same,thm:sg_unitary,thm:ic_action}
+  \lean{BMSZ.Theory.GoodSiegel.Data.IntegralCycles, BMSZ.Theory.GoodSiegel.Data.integral_cycles, BMSZ.Theory.GoodSiegel.Data.theorem_2_1_cycles}
+  \leanok
+  Under the hypotheses of Theorem~\ref{thm:sg_unitary}, the
+  unique label realizes the given action with a continuous
+  positive definite invariant form. The same construction
+  computes its stabilizer class on the dual orbit. Each
+  noninitial row has the signed single integral cycle, and
+  in defining dimension at least two it also has the two
+  averages of Proposition~\ref{prop:imc_same}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the witness of Theorem~\ref{thm:ic_action}. Its plan is
+  the registered plan of Theorem~\ref{thm:sg_unitary}. At each
+  noninitial row use the full-to-integral identification for
+  the preceding metric. When the dimension permits, apply
+  Proposition~\ref{prop:imc_same} to the registered Siegel
+  chart. This adds the cycle statements without changing
+  the witness. Uniqueness follows from the original uniqueness
+  of the label.
+\end{proof}

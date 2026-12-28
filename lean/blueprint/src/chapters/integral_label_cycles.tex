@@ -1,0 +1,155 @@
+\chapter{The integral cycles of a labelled representation}
+\label{chap:integral_label_cycles}
+
+Use the real forms $A,S_i,U$ and the indices $i$ of
+Definition~\ref{def:ta_kernel}. Denote by $P_i$ the predicted
+marked cycle at $S_i$ and by $Q_i$ its predicted image at $U$,
+as in Proposition~\ref{prop:ta_outputs}. Write $D_H$ for decoding
+a marking at the group $H$ on its prescribed orbit, using the
+shared cover of Lemma~\ref{lem:family_cover}.
+
+\section{The two stabilizer classes}
+
+\begin{lemma}[Reading the full class]
+  \label{lem:ic_decode}
+  \uses{thm:reflection_decode,prop:family_lines}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.decoded, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Realized, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.realized, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Realized.value, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Realized.ranks}
+  \leanok
+  If the line assignment reads $v$ on an action of $H$, its
+  stabilizer class is $D_H(v)$. It is paired with $v$, the
+  marking is multiplicity free and the rank cycle of $D_H(v)$
+  is the image of $v$ under forgetting the marks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the good filtration in the line assignment. Its genuine
+  stabilizer class and $v$ form a paired element. Apply the decoder
+  of Theorem~\ref{thm:reflection_decode} to this pair.
+  Independence of the good filtration identifies any other
+  computed class with this one. Taking ranks of the paired element
+  proves the last assertion.
+\end{proof}
+
+\begin{proposition}[Full and integral lifts in (10.4)--(10.6)]
+  \label{prop:ic_both}
+  \uses{lem:ic_decode,prop:ta_outputs,thm:family_fixed,prop:family_leg,lem:family_padding}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Bound.evaluations, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.intermediate, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.second_dominated, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.second_classes}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.Classes, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.classes}
+  \leanok
+  Assume the fixed cycle assignments and the two cycle readings of
+  Proposition~\ref{prop:ta_outputs}. For each test $i$ and every
+  realization of its integrals, let $X_i$ be the actual first
+  integral quotient. The first full lift and $X_i$ have stabilizer
+  class $D_{S_i}(P_i)$. The second full lift of $X_i$ and the
+  second integral quotient have class $D_U(Q_i)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The first two assertions follow from the line assignment.
+  In the second step the fixed assignment is defined on the
+  entire bounded category. To recover a paired element there,
+  reindex the first quotient by the descent of the doubled orbit.
+  The two sequences agree after padding with zeroes. Apply the
+  polar bound of Proposition~\ref{prop:family_leg} with $X_i$
+  as source. This puts the full class below a paired class of
+  weak multiplicity at most one. The bound descends to the
+  integral quotient, since its input coefficient is the pairing
+  of $X_i$ evaluated on its translated vectors. Thus both
+  actions have paired readings. Uniqueness identifies their
+  markings with $Q_i$. Now apply Lemma~\ref{lem:ic_decode}.
+  This argument is performed before taking the sum over $i$.
+\end{proof}
+
+\section{The action belonging to the label}
+
+\begin{lemma}[The final determinant]
+  \label{lem:ic_final}
+  \uses{lem:ir_model,lem:good_twist,thm:good_integral_label,lem:ic_decode}
+  \lean{BMSZ.Theory.IntegralLabel.signed, BMSZ.Theory.IntegralLabel.signed_intertwine, BMSZ.Theory.IntegralLabel.on_integral, BMSZ.Theory.IntegralLabel.on_other}
+  \lean{BMSZ.Theory.IntegralLabel.prediction, BMSZ.Theory.IntegralLabel.has, BMSZ.Theory.IntegralLabel.quotient, BMSZ.Theory.IntegralLabel.chart_quotient}
+  \leanok
+  Write $p$ for the painting of a label, $e$ for its final
+  determinant exponent and $v$ for its marked cycle. Every
+  integral quotient of the last step, including its output
+  character and then twisted by $\det^e$, has the stabilizer
+  class decoded from $v$. This holds in both models of
+  Lemma~\ref{lem:ir_model}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The chosen painting and exponent give the labelled
+  representative and the marked cycle of its final twist.
+  The full-to-integral identification remains equivariant after
+  multiplying both actions by $\det^e$. Use additivity on this
+  isomorphism, whose kernel has zero class. Apply the same
+  argument to the change of oscillator, and then use
+  Lemma~\ref{lem:ic_decode}.
+\end{proof}
+
+\begin{theorem}[The selected matrix integral]
+  \label{thm:ic_chart}
+  \uses{prop:ic_both,lem:ic_final,cor:ir_packet,thm:ir_plan}
+  \lean{BMSZ.Theory.IntegralLabel.same_matrix, BMSZ.Theory.IntegralLabel.selected_matrix, BMSZ.Theory.IntegralLabel.Linked, BMSZ.Theory.IntegralLabel.Compared, BMSZ.Theory.IntegralLabel.compare}
+  \lean{BMSZ.Theory.GoodParabolic.Data.ChartCycles, BMSZ.Theory.GoodParabolic.Data.chart_cycles}
+  \lean{BMSZ.Theory.GoodParabolic.Data.FinalCycles, BMSZ.Theory.GoodParabolic.Data.final_cycles, BMSZ.Theory.GoodParabolic.Data.label_cycles}
+  \leanok
+  In the parabolic construction, take the painting and exponent
+  of Theorem~\ref{thm:good_integral_label}. At any large final row,
+  each chart gives a source metric for which
+  Proposition~\ref{prop:ic_both} holds in every test. At the
+  selected index $i$ the first matrix integral is the one
+  presenting $X_i$ as input to the second lift. If $b$ is the
+  output bit of (3.16), the labelled cycle is
+  \[
+     v=\det^e\cdot\bigl(\det_{-}^{\,b}\cdot P_i\bigr).
+  \]
+  Here $\det_{-}$ denotes the negative-grade determinant on the
+  compact subgroup. At a small nonempty row the single quotient
+  still has the labelled class. The empty painting gives the
+  initial line with its prescribed final twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:ir_plan} to the registered plan of
+  Corollary~\ref{cor:ir_packet}. The equality of the selected
+  entries identifies the group, oscillator and input character.
+  Transport the seminorms and the matrix integral along this
+  equality. The quotient action before the output twist is then
+  precisely the action of $X_i$. The row recursion gives
+  $\det_{-}^{\,b}\cdot P_i$ as the cycle of the painting.
+  Lemma~\ref{lem:ic_final} gives the displayed formula and the
+  assertions on all integral quotients. For the empty painting
+  read the initial action directly. No count is used.
+\end{proof}
+
+\begin{theorem}[The positive form and cycle on the given action]
+  \label{thm:ic_action}
+  \uses{thm:ic_chart,thm:good_integral_application,thm:gq_all}
+  \lean{BMSZ.Theory.IntegralLabel.representative, BMSZ.Theory.IntegralLabel.actual, BMSZ.Theory.IntegralLabel.on_action}
+  \lean{BMSZ.Theory.GoodParabolic.Data.VerifiedCycles, BMSZ.Theory.GoodParabolic.Data.matched_cycles}
+  \lean{BMSZ.Theory.GoodParabolic.Data.classification_cycles, BMSZ.Theory.GoodParabolic.Data.theorem_2_1_cycles}
+  \leanok
+  Under the hypotheses of Theorem~\ref{thm:good_integral_application}
+  in good parity, there is a unique packet label of the given
+  representation $Y$. A single registered plan for this label
+  supplies the positive invariant form of that theorem and the
+  integral cycles of Theorem~\ref{thm:ic_chart}. In the original
+  real-form coordinates the stabilizer class of $Y$ on the
+  Barbasch--Vogan dual orbit is the decoding of the predicted
+  cycle of the label.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The classification gives a unique label and an equivariant
+  isomorphism from its representative to $Y$. Use the registered
+  plan defining that representative for both the coefficient
+  calculation and the cycle calculation. In fixed group
+  coordinates the same orbit and signature specify a unique
+  underlying stage. Pull back the two actions to this stage
+  and transport the cycle across the equivariant isomorphism.
+  Its kernel contributes zero by exactness. The line assignment
+  on the original orbit and Lemma~\ref{lem:ic_decode} give the
+  claimed class. The hypotheses in terms of the infinitesimal
+  character and annihilator enter via the same recognition and
+  count comparison as in Theorem~\ref{thm:good_integral_application}.
+\end{proof}
