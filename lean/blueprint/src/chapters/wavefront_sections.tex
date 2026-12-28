@@ -1,0 +1,76 @@
+\chapter{Registered wavefront cycles on the native section chart}
+\label{chap:wavefront_sections}
+
+\begin{lemma}[Recovering the scalar tests]
+  \label{lem:wfr_sections}
+  \lean{BMSZ.Theory.WavefrontRow.FilteredSections, BMSZ.Theory.WavefrontRow.FilteredSections.plane, BMSZ.Theory.WavefrontRow.FilteredSections.sections, BMSZ.Theory.WavefrontRow.FilteredSections.rows}
+  \leanok
+  \uses{def:wfr_model,prop:wfr_support,cor:good_integral_native,thm:good_integral_multiplication}
+  Fix the base of a doubling step and its Siegel factors.
+  For every series $X$ on the strict predecessor and every inducing
+  character, suppose the local section geometry is supplied with its
+  registered filtered pair as in Definition~\ref{def:wfr_model}.
+  Then the parabolic charts required for the step exist for every
+  such $X$. If one such $X$ is given, the common scalar tests of
+  Lemma~\ref{lem:wfr_ranks} also follow.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $X$ and apply Proposition~\ref{prop:wfr_support} on the
+  supplied sections. This gives the required conditional comparison
+  of cycles for each character.
+  Use the multiplication chart on the given plane to obtain the
+  scalar tests for the character and its reciprocal, and hence
+  the parabolic charts by Corollary~\ref{cor:good_integral_native}.
+  The scalar tests concern the fixed Siegel factors alone.
+  They can therefore be taken from a single predecessor.
+\end{proof}
+
+\begin{theorem}[The recursive plan without prescribed scalar tests]
+  \label{thm:wfr_plane}
+  \lean{BMSZ.Theory.WavefrontRow.Plane, BMSZ.Theory.WavefrontRow.Plane.planeData, BMSZ.Theory.WavefrontRow.Plane.registered, BMSZ.Theory.WavefrontRow.Plane.equivalent}
+  \leanok
+  \uses{lem:wfr_sections,thm:go_siegel,thm:wfr_rows}
+  Fix the group Lie models. The data of Theorem~\ref{thm:wfr_rows}
+  are equivalent to the same registered groups, stages and Siegel
+  problems with the oscillator rows of Theorem~\ref{thm:go_siegel}
+  and the filtered sections of Lemma~\ref{lem:wfr_sections}.
+  This includes the quaternionic rows.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct each family of charts pointwise in the preceding
+  series by the first assertion of Lemma~\ref{lem:wfr_sections}.
+  These charts suffice to define the recursive plan.
+  Take its series on the strict predecessor in the second assertion
+  of the lemma to recover the uniform scalar tests. Thus no instance
+  of the classification on the current row is used to obtain its
+  charts. In the converse direction take the oscillator row of the
+  given base and forget the tests. Reconstructing its base with
+  the fixed Lie models recovers the original base, hence the same
+  sections and registration.
+\end{proof}
+
+\begin{corollary}[Comparison on the chosen oscillator]
+  \label{cor:wfr_selected}
+  \lean{BMSZ.Theory.WavefrontRow.Plane.selected, BMSZ.Theory.WavefrontRow.Plane.plan_eq, BMSZ.Theory.WavefrontRow.Plane.integral_rows}
+  \leanok
+  \uses{thm:wfr_plane,thm:imc_main,lem:wfr_ranks}
+  For any supplied oscillator row and its registered Siegel problem
+  as in Theorem~\ref{thm:wfr_plane}, the integral comparison holds on
+  that chart. For each character the induced multiplicities of
+  Lemma~\ref{lem:wfr_ranks} hold on the same target section action.
+  The plans before and after recovering the tests agree.
+  Consequently the integral and cycle assertions of
+  Theorem~\ref{thm:wfr_rows} apply to this plan.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply the comparison of Theorem~\ref{thm:imc_main} on the supplied
+  chart. For the strict predecessor of the plan, use the recovered
+  tests on those sections in Lemma~\ref{lem:wfr_ranks}.
+  Both constructions use the same recursive action by definition.
+  Hence the integral identities and the marked cycles accompany the
+  same label and invariant form. The local translation conditions
+  and the registered geometric comparisons remain hypotheses.
+\end{proof}

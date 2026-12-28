@@ -1,0 +1,83 @@
+\chapter{Schwartz functions before parabolic averaging}
+\label{chap:good_integral_schwartz}
+
+Use the smaller group $G$ of the doubled construction. In the
+open-cell model put $r(g)=1+\|(B(g),B(g^{-1}))\|$, with $B$ the
+defining real matrix action. Only the weight passes through this
+matrix action. In particular the argument of a function still
+distinguishes the points of a finite covering group.
+
+\begin{definition}[Uniform Schwartz bounds along products of exponentials]
+  \label{def:gi_sw}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.Word, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Word.change, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Word.continuous, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.shift, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.continuous, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.decays, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full}
+  \leanok
+  \uses{lem:open_schwartz_source}
+  Let $E$ be a finite-dimensional real normed space and $K$ a
+  compact parameter space. A word $w(x,k)$ is a finite product of
+  continuous functions of $k$ with values in $G$ and factors
+  $d(\ell x)$, where $d$ is a continuous one-parameter subgroup and
+  $\ell$ is real linear. For every word and $n\geq0$ require
+  \[
+      x\longmapsto\bigl[g\longmapsto
+      [k\longmapsto r(g)^n f(w(x,k)g)]\bigr]
+      \quad\text{to be smooth into } C_b(G,C(K,\mathbb C)).
+  \]
+  Here both function spaces carry their uniform norms. A full
+  realization is a Fr\'echet space $L$ with continuous point
+  evaluations identifying its elements with exactly these functions.
+  We require no continuity of the action on $L$ in this definition.
+  The constant word gives the zeroth-order estimates used in
+  Lemma~\ref{lem:open_schwartz_source}.
+\end{definition}
+
+\begin{lemma}[Derivatives and compact parameter integrals]
+  \label{lem:gi_sw_path}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.point, BMSZ.Theory.GoodIntegral.Directional.Schwartz.point_deriv, BMSZ.Theory.GoodIntegral.Directional.Schwartz.first, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.derivative, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.derivative_at, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.first}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.split, BMSZ.Theory.GoodIntegral.Directional.Schwartz.contract, BMSZ.Theory.GoodIntegral.Directional.Schwartz.path, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.pair}
+  \leanok
+  \uses{def:gi_sw}
+  The scalar class of Definition~\ref{def:gi_sw} is stable under
+  $D_df(g)=\left.\frac{d}{dt}\right|_{0} f(d(t)g)$ and under
+  $f\mapsto[g\mapsto H(t\mapsto f(d(t)g))]$ for any continuous
+  linear functional $H$ on $C([-1,1],\mathbb C)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the first assertion use the word $d(t)w(x,k)$ on
+  $\mathbb R\times E$ and take the partial derivative in the
+  Banach space at $(0,x)$. Point evaluations are continuous
+  linear, so its values are the desired scalar derivatives with
+  unchanged weight. For the second assertion use the same word
+  with $t$ in the compact parameter set $K\times[-1,1]$.
+  The map that applies $H$ in the last variable has operator
+  norm at most $\|H\|$ uniformly in $g,k$. It therefore commutes
+  with the smooth dependence on $x$.
+\end{proof}
+
+\begin{theorem}[Differentiation in the source of the two averages]
+  \label{thm:gi_sw_translate}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.recover, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.lifted, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.at_zero, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.continuous, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.trajectory, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.translations}
+  \leanok
+  \uses{lem:gi_sw_path,prop:good_integral_strong,lem:good_integral_pointwise,lem:good_integral_directions}
+  In a full realization every curve $t\mapsto f(d(t)g)$ lifts to
+  a continuous curve in $L$. Its derivative, tested by any
+  continuous linear functional on $L$, is represented by the
+  curve $t\mapsto D_df(d(t)g)$. In the left-translation convention
+  of the Schwartz source this applies with $d(t)^{-1}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:gi_sw_path}, applying any $H$ to
+  $t\mapsto D_df(d(t)g)$ yields a function in $L$. Since the
+  point evaluations separate vectors, this defines a linear
+  map from the Banach dual of $C([-1,1],\mathbb C)$ to $L$.
+  Its graph is closed by evaluation at each $g$, hence the map
+  is continuous. Apply it to the functional
+  $\phi\mapsto\int_0^t\phi(s)\,ds$, whose norm tends to zero.
+  The fundamental theorem of calculus gives the difference of
+  the translates at $t$ and $0$. Translation of the initial
+  function gives continuity at every time. Apply this also to
+  $D_df$ and use Lemma~\ref{lem:good_integral_pointwise} to pass
+  from pointwise derivatives to all continuous linear functionals.
+  The inverse curve is again a one-parameter subgroup.
+\end{proof}

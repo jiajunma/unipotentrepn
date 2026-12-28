@@ -1,0 +1,65 @@
+\chapter{The two lifts of a Siegel reflection}
+\label{chap:siegel_lifts}
+
+We determine the square of the genuine characters in JAMS (7.21).
+Continue with the notation of Chapter~\ref{chap:siegel_characters}.
+
+\begin{lemma}[Reflection in the specified plane]
+  \label{lem:sg_reflection}
+  \lean{BMSZ.Theory.SiegelLift.phase_L, BMSZ.Theory.SiegelLift.phase_twice, BMSZ.Theory.SiegelLift.reflect, BMSZ.Theory.SiegelLift.reflect_twice, BMSZ.Theory.SiegelLift.compact_reflection}
+  \lean{BMSZ.Theory.SiegelLift.grade_vector, BMSZ.Theory.SiegelLift.grade_inner, BMSZ.Theory.SiegelLift.grade_reflect, BMSZ.Theory.SiegelLift.grade_minus}
+  \lean{BMSZ.Theory.SiegelLift.fixed_vector, BMSZ.Theory.SiegelLift.fixed_unit, BMSZ.Theory.SiegelLift.real_isotropic, BMSZ.Theory.SiegelLift.perpendicular}
+  \lean{BMSZ.Theory.SiegelLift.stabilizes, BMSZ.Theory.SiegelLift.metaplectic, BMSZ.Theory.SiegelLift.reflection, BMSZ.Theory.SiegelLift.deck}
+  \leanok
+  \uses{def:sg_model}
+  In type $B$ with positive ambient dimension, the actual Siegel
+  parabolic contains an element $t$ whose square is the nonidentity
+  element of the covering kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The doubled group is metaplectic. In the plane $X$ take a
+  $J$-fixed unit vector $x$ for $h$. Indeed, for $v\ne 0$ in $X$
+  take $Jv+v$ if it is nonzero, and $iv$ otherwise, and normalize.
+  For $v,w\in X$ the defining real coordinates give
+  $\operatorname{Re} B(v,Jw)=0$. Applying the same identity to
+  $iv$ gives $B(v,Jw)=0$. Thus $h(v,Lw)=0$.
+
+  Write $r_x(v)=v-2h(v,x)x$. Since $L^2=-1$ and $L$ is an
+  isometry, $r_xr_{Lx}$ is an involution preserving $h$,
+  commuting with $J,L$, and preserving $X$. On the $i$-eigenspace
+  of $L$ its action is
+  \[
+        v\longmapsto v-2h(v,x)(x-iLx).
+  \]
+  The rank-one determinant formula gives determinant $-1$ on
+  this eigenspace. Take a lift $t$ to the compact subgroup.
+  The compact line character has square $-1$ at $t$ by the
+  defining metaplectic normalization. Consequently $t^2$
+  lies over the identity and is nontrivial.
+\end{proof}
+
+\begin{proposition}[Signs and duality]
+  \label{prop:sg_dual_pair}
+  \lean{BMSZ.Theory.SiegelLift.square, BMSZ.Theory.SiegelLift.reciprocal_sign, BMSZ.Theory.SiegelLift.negative_values, BMSZ.Theory.SiegelLift.positive_values}
+  \lean{BMSZ.Theory.SiegelLift.rank_pos, BMSZ.Theory.SiegelLift.type_B, BMSZ.Theory.SiegelLift.odd_signs, BMSZ.Theory.SiegelLift.self_dual}
+  \lean{BMSZ.Theory.SiegelLift.across, BMSZ.Theory.SiegelLift.dual_pair}
+  \leanok
+  \uses{lem:sg_reflection,prop:sg_indexed,prop:sg_average}
+  In type $B$ each of the two characters satisfies
+  $\psi^2=\epsilon$. On either lift of a negative determinant
+  block the two values are $i$ and $-i$, in some order.
+  The invariant bilinear compact pairing is between the two
+  different factors. In type $D$ each factor pairs with itself.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two distinct characters force positive plane dimension.
+  The square of a genuine character descends, and its value at
+  the element from Lemma~\ref{lem:sg_reflection} is $-1$.
+  Lemma~\ref{lem:sg_orientation} forces this square to be
+  $\epsilon$. Hence the other character $\psi\epsilon$ is
+  $\psi^{-1}$. In type $D$, (7.21) already gives
+  $\psi=\psi^{-1}$. Apply the compact pairing formula to the
+  corresponding two normalized sections.
+\end{proof}

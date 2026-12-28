@@ -1,0 +1,174 @@
+\chapter{Characters of the Siegel parabolic and the last residual line}
+\label{chap:siegel_characters}
+
+We check the normalization in JAMS, pp.~44--45, (7.19)--(7.21).
+Write $R$ for the doubled ambient group, $P$ for its Siegel
+parabolic, $X$ for the chosen isotropic plane and $d(p)$ for the
+complex determinant of the action on $X$.
+We use the compact model of Definition~\ref{def:sg_model}.
+
+\begin{lemma}[Orientation on the real block]
+  \label{lem:sg_orientation}
+  \lean{BMSZ.Theory.SiegelCharacter.axis, BMSZ.Theory.SiegelCharacter.axis_det, BMSZ.Theory.SiegelCharacter.sign_axis, BMSZ.Theory.SiegelCharacter.axis_equal}
+  \lean{BMSZ.Theory.SiegelCharacter.positive_axis, BMSZ.Theory.SiegelCharacter.axis_ext, BMSZ.Theory.SiegelCharacter.real_cases}
+  \lean{BMSZ.Theory.SiegelCharacter.block, BMSZ.Theory.SiegelCharacter.block_action, BMSZ.Theory.SiegelCharacter.block_eq, BMSZ.Theory.SiegelCharacter.block_onto, BMSZ.Theory.SiegelCharacter.factor}
+  \lean{BMSZ.Theory.SiegelCharacter.real_det, BMSZ.Theory.SiegelCharacter.coordinates}
+  \lean{BMSZ.Theory.SiegelCharacter.orientation, BMSZ.Theory.SiegelCharacter.orientation_continuous, BMSZ.Theory.SiegelCharacter.orientation_det, BMSZ.Theory.SiegelCharacter.orientation_value, BMSZ.Theory.SiegelCharacter.orientation_sq, BMSZ.Theory.SiegelCharacter.orientation_kernel}
+  \lean{BMSZ.Theory.SiegelCharacter.real_block, BMSZ.Theory.SiegelCharacter.ordinary_cases, BMSZ.Theory.SiegelCharacter.negative}
+  \leanok
+  For a real structure on $X$ with $J^2=1$, a character of $P$
+  with fourth power one and trivial on the kernel of the defining
+  representation is either trivial or
+  $\epsilon(p)=d(p)/|d(p)|$. In positive plane dimension there
+  exists $p$ with $\epsilon(p)=-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The upper left block maps $P$ onto the invertible complex-linear
+  operators commuting with $J$. Characters trivial on the defining
+  kernel are trivial on the shears, so they factor through the block.
+  Choose real coordinates for $J$. The block group becomes
+  $\mathrm{GL}_m(\mathbb R)$ and its complex determinant is the
+  image of its real determinant in $\mathbb C$. Here the real matrix
+  has size $m=\dim_{\mathbb C} X$. Restriction of scalars on the whole
+  complex space would square the absolute determinant and lose its sign.
+
+  Transvections are fourth powers, as are the diagonal generators
+  with positive entry. All the diagonal generators with a single
+  $-1$ are conjugate and their common character value squares to one.
+  The generators give precisely the stated possibilities. In positive
+  dimension a diagonal reflection lifts to $P$.
+\end{proof}
+
+\begin{proposition}[Both summands in Lemma~7.9(a)]
+  \label{prop:sg_indexed}
+  \lean{BMSZ.Theory.SiegelCharacter.involution, BMSZ.Theory.SiegelCharacter.native_kernel, BMSZ.Theory.SiegelCharacter.sign, BMSZ.Theory.SiegelCharacter.natural_twist}
+  \lean{BMSZ.Theory.SiegelCharacter.fourth, BMSZ.Theory.SiegelCharacter.kernel_value, BMSZ.Theory.SiegelCharacter.alternatives, BMSZ.Theory.SiegelCharacter.different}
+  \lean{BMSZ.Theory.SiegelCharacter.other, BMSZ.Theory.SiegelCharacter.complete, BMSZ.Theory.SiegelCharacter.indexed, BMSZ.Theory.SiegelCharacter.sign_exists, BMSZ.Theory.SiegelCharacter.type_D}
+  \lean{BMSZ.Theory.SiegelCharacter.Seed, BMSZ.Theory.SiegelCharacter.initial, BMSZ.Theory.SiegelCharacter.indexedCharacter, BMSZ.Theory.SiegelCharacter.indexed_natural, BMSZ.Theory.SiegelCharacter.indexed_injective, BMSZ.Theory.SiegelCharacter.fromSections}
+  \leanok
+  \uses{lem:sg_orientation,def:sg_model}
+  In types $B,D$ the other character is $\psi\epsilon$.
+  In type $D$ the pair is $\{1,\epsilon\}$.
+  Each character in (7.21) occurs at exactly one index of any
+  given family. Conversely, in positive ambient dimension the
+  family can be built from scalar models for the permissible
+  characters and, in type $B$, the existence of one continuous
+  genuine character of fourth power one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The plane has real structure in both cases. In type $B$ the two
+  genuine characters agree on the deck group. Their ratio has fourth
+  power one and descends. In type $D$ the defining representation is
+  faithful. Apply Lemma~\ref{lem:sg_orientation} to the ratio.
+  Twisting by $\epsilon$ preserves (7.21) and changes the value at
+  a lift of a reflection. In the remaining types the single character
+  is uniquely determined by the conditions on the block.
+\end{proof}
+
+\begin{lemma}[The normalized exponents]
+  \label{lem:sg_normalized_power}
+  \lean{BMSZ.Theory.SiegelCharacter.ambient, BMSZ.Theory.SiegelCharacter.normalized, BMSZ.Theory.SiegelCharacter.reciprocal_power, BMSZ.Theory.SiegelCharacter.ambient_positive}
+  \lean{BMSZ.Theory.SiegelCharacter.determinant, BMSZ.Theory.SiegelCharacter.weight, BMSZ.Theory.SiegelCharacter.dual_weight, BMSZ.Theory.SiegelCharacter.twist, BMSZ.Theory.SiegelCharacter.scalar_is_real, BMSZ.Theory.SiegelCharacter.scalar_inverse_is_real}
+  \lean{BMSZ.Theory.SiegelCharacter.quaternion_root, BMSZ.Theory.SiegelCharacter.quaternion_inverse, BMSZ.Theory.SiegelCharacter.quaternion_real, BMSZ.Theory.SiegelCharacter.quaternion_char, BMSZ.Theory.SiegelCharacter.quaternion_dual, BMSZ.Theory.SiegelCharacter.boundary}
+  \leanok
+  \uses{def:sg_model}
+  Let the row satisfy the descent conditions and let $k$ be the
+  total dimension in (7.19). Put $a=1/2$ in type $C^*$,
+  $a=-1/2$ in type $D^*$ and $a=0$ otherwise. The characters
+  including the half modular factor satisfy
+  \[
+    |\lambda_\psi|=|d|^{k/2},\qquad
+    |\lambda_{\psi^{-1}}|=|d|^{k/2-2a}.
+  \]
+  Both characters are positive in the two quaternionic cases.
+  For $C^*$ at $k=2$ one has $\lambda_\psi=d$ and
+  $\lambda_{\psi^{-1}}=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two signatures in the doubling give (7.20), with positive
+  ambient dimension. Substitution in the half modular exponent
+  gives $k/2-a$. The exponent of $\psi$ is $a$, and replacing
+  $\psi$ by $\psi^{-1}$ changes only this term. In the quaternionic
+  cases the action on the opposite plane has inverse determinant.
+  The determinant on $X$ is positive and the unique two roots
+  used in the respective rows are $d^{1/2}$ and $d^{-1/2}$.
+\end{proof}
+
+\begin{proposition}[The compact pairing and the quotient at $k=2$]
+  \label{prop:sg_average}
+  \lean{BMSZ.Theory.SiegelCharacter.product, BMSZ.Theory.SiegelCharacter.jacobian}
+  \lean{BMSZ.Theory.SiegelCharacter.compact_translate, BMSZ.Theory.SiegelCharacter.pairing_invariant, BMSZ.Theory.SiegelCharacter.adjoint, BMSZ.Theory.SiegelCharacter.constant_smooth, BMSZ.Theory.SiegelCharacter.compact_constant, BMSZ.Theory.SiegelCharacter.fixed_constant}
+  \lean{BMSZ.Theory.SiegelCharacter.average, BMSZ.Theory.SiegelCharacter.average_apply, BMSZ.Theory.SiegelCharacter.average_invariant, BMSZ.Theory.SiegelCharacter.average_onto, BMSZ.Theory.SiegelCharacter.quotient}
+  \lean{BMSZ.Theory.SiegelCharacter.average_represents, BMSZ.Theory.SiegelCharacter.average_zero, BMSZ.Theory.SiegelCharacter.kernel}
+  \leanok
+  \uses{lem:sg_normalized_power,lem:sg_model}
+  The integral of the product of the compact restrictions pairs
+  the representations for $\psi$ and $\psi^{-1}$ invariantly.
+  In type $C^*$ at $k=2$ the constant function $1$ belongs to
+  the second model and is $R$-fixed. The map on the first model
+  \[
+       A(x)=\int_K j(x)(u)\,du
+  \]
+  is a continuous surjection onto the trivial representation.
+  If the action of $K$ is strongly continuous, every nonzero
+  continuous $K$-invariant linear map into a Hausdorff locally
+  convex space has kernel $\ker A$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For $g\in R$, decompose $ug=t(u)b(u)$ with $t(u)\in P$
+  and $b(u)\in K$. The two section multipliers at $t(u)$
+  have product equal to the positive Jacobian for the same
+  change $u\mapsto b(u)$. The compact change of variables
+  gives invariance. At the stated endpoint the dual multiplier
+  is one. A positive character on the compact group $P\cap K$
+  is trivial, so the smooth constant functions belong to both
+  compact models. Averaging the constant $1$ gives the positive
+  finite volume of $K$.
+
+  Integrating the $K$-orbit of $x$ in the Fréchet model gives
+  the section with constant restriction $A(x)$. Thus $A(x)=0$
+  forces every such invariant map to vanish at $x$, by separating
+  its values by continuous functionals. A nonzero map then has
+  exactly this kernel since $A$ is scalar-valued.
+\end{proof}
+
+\begin{proposition}[What remains of Lemma~7.9(d) in dimension two]
+  \label{prop:sg_residual_line}
+  \lean{BMSZ.Theory.SiegelCharacter.zero_signature, BMSZ.Theory.SiegelCharacter.endpoint, BMSZ.Theory.SiegelCharacter.lower_dim, BMSZ.Theory.SiegelCharacter.lower_space, BMSZ.Theory.SiegelCharacter.lower_group, BMSZ.Theory.SiegelCharacter.lower_modes, BMSZ.Theory.SiegelCharacter.lower_relations, BMSZ.Theory.SiegelCharacter.lower_line}
+  \lean{BMSZ.Theory.SiegelCharacter.vacuum_fixed, BMSZ.Theory.SiegelCharacter.compact_fixed, BMSZ.Theory.SiegelCharacter.lower_compact, BMSZ.Theory.SiegelCharacter.lower_irr}
+  \lean{BMSZ.Theory.SiegelCharacter.of_compact, BMSZ.Theory.SiegelCharacter.lower_trivial, BMSZ.Theory.SiegelCharacter.lower_action}
+  \lean{BMSZ.Theory.SiegelCharacter.residualLine, BMSZ.Theory.SiegelCharacter.residual_signs, BMSZ.Theory.SiegelCharacter.residual_kernel}
+  \lean{BMSZ.Theory.SiegelCharacter.Upper, BMSZ.Theory.SiegelCharacter.of_upper, BMSZ.Theory.SiegelCharacter.endpoint_iff}
+  \leanok
+  \uses{prop:sg_average,def:sg_rallis}
+  In type $C^*$ at $k=2$, assume the scalar model has the
+  weak regularity along the specified one-parameter subgroups
+  supplied by the section chart. Given the lower oscillator
+  diagram, the exact sequence of Definition~\ref{def:sg_rallis}
+  is equivalent to a continuous equivariant injection
+  $V\to L$ with image $\ker A$. The map onto the lower lift
+  and its equivariance require no separate input.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The only lower signature is $(0,0)$. Its group is trivial,
+  the three oscillator mode counts vanish, and the relation space
+  is zero. The vacuum spans the full lift. The compact phase in
+  the doubled model is one by the balanced signature. Thus $K$
+  acts trivially on the line. The group factorization by a
+  compact element and a conjugate of the compact Cartan inverter
+  times its inverse gives triviality on all of $R$.
+
+  Identify the lower sum with $\mathbb C$. From an injection
+  as in the statement take $A$ followed by the inverse of this
+  identification as the last arrow. Conversely, weak regularity
+  gives continuous compact orbits. Any surjective arrow to the
+  lower lift is nonzero and $K$-invariant, hence has kernel
+  $\ker A$ by Proposition~\ref{prop:sg_average}.
+  The identification of the upper image is still a representation
+  theoretic input.
+\end{proof}

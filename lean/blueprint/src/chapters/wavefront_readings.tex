@@ -1,0 +1,122 @@
+\chapter{Open multiplicities in every realization of a section}
+\label{chap:wavefront_readings}
+
+In the setting of Chapter~\ref{chap:wavefront_rows}, registration
+uses one pair of good filtrations. We explain why the support test
+and the induced ranks then hold on every good filtration, including
+those chosen after changing the section model.
+
+\begin{lemma}[Change of realization and quadratic twists]
+  \label{lem:wfr_pictures}
+  \lean{BMSZ.Theory.WavefrontRow.marked, BMSZ.Theory.WavefrontRow.transfer, BMSZ.Theory.WavefrontRow.read_marked, BMSZ.Theory.WavefrontRow.read, BMSZ.Theory.WavefrontRow.read_twisted}
+  \lean{BMSZ.Theory.WavefrontRow.ReadsAll, BMSZ.Theory.WavefrontRow.reads_all, BMSZ.Theory.WavefrontRow.ReadsAll.equiv, BMSZ.Theory.WavefrontRow.ReadsAll.determinant}
+  \leanok
+  \uses{prop:family_weak_actual,prop:ten_primitive_read,lem:ta_radical,lem:graded_twist}
+  Suppose the weak assignment of Proposition~\ref{prop:family_weak_actual}
+  gives $c$ on $\pi$. Let $e$ be a topological linear isomorphism
+  to a second representation $\tau$ on a Hausdorff space with
+  continuous scalar multiplication. Suppose
+  \[
+     e\pi(g)=\chi(g)\tau(g)e,\qquad \chi^2=1,
+  \]
+  with $\chi$ a continuous unitary character.
+  Every good filtration of $\tau$ reads the weak cycle $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a marked class mapping to $c$. Transport it to
+  $\chi\otimes\tau$ by exactness for the open surjection $e$,
+  whose kernel is zero. By Lemma~\ref{lem:graded_twist} the
+  chosen filtration of $\tau$ remains good after the twist, with
+  the same underlying graded polynomial module. Apply
+  Proposition~\ref{prop:ten_primitive_read} to the transported
+  class. The equality concerns ranks. The representation of
+  a stabilizer on a fibre may change under the twist.
+\end{proof}
+
+\begin{lemma}[Detecting an open support point]
+  \label{lem:wfr_detect}
+  \lean{BMSZ.Theory.WavefrontRow.read_bounded, BMSZ.Theory.WavefrontRow.read_coefficient, BMSZ.Theory.WavefrontRow.open_support, BMSZ.Theory.WavefrontRow.point_of_reads, BMSZ.Theory.WavefrontRow.ReadsAll.open_points}
+  \leanok
+  \uses{lem:wfr_fibres,lem:wfr_pictures,lem:ten_visible}
+  For a good filtration as in Lemma~\ref{lem:wfr_pictures}
+  write $E$ for its graded module. Then
+  $\operatorname{Supp}E\subset V(I)$, and for each open label $j$
+  \[
+    c_j=\sum_{k\geq 0}
+       \dim_{\mathbb C}\bigl((I^k E/I^{k+1}E)
+          \otimes\mathbb C_{x_j}\bigr),\qquad
+    x_j\in\operatorname{Supp}E\ \Longleftrightarrow\ c_j>0.
+  \]
+  If $c$ encodes a real cycle $m$, this calculation proves the
+  coefficient comparison with $m$ on the given filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The rank reading gives $I^nE=0$, so every prime in the support
+  contains $I$. Evaluate the reading at $j$ and extend the finite
+  sum by zeros. A point in the support gives a positive coefficient
+  by Lemma~\ref{lem:ten_visible}. Off the support all the localized
+  layers vanish. Finally, each graded orbit has a signed label in the
+  table. Apply the formula at that label and use the identification
+  of real and graded orbits in Lemma~\ref{lem:wfr_fibres}.
+\end{proof}
+
+\begin{proposition}[The real cycles determined by the preceding class]
+  \label{prop:wfr_canonical}
+  \lean{BMSZ.Theory.WavefrontRow.outputCycle, BMSZ.Theory.WavefrontRow.canonical, BMSZ.Theory.WavefrontRow.output_eq, BMSZ.Theory.WavefrontRow.pair_eq, BMSZ.Theory.WavefrontRow.canonical_registered}
+  \lean{BMSZ.Theory.WavefrontRow.canonical_comparisons, BMSZ.Theory.WavefrontRow.change_comparisons}
+  \leanok
+  \uses{lem:wfr_detect,lem:wfr_ranks,prop:wfr_support,cor:open_map}
+  Let $v$ be the preceding marked class. On the original
+  registered filtrations the two real cycles necessarily equal
+  \[
+    m=\operatorname{decode}(\operatorname{forget}v),
+    \qquad n=\operatorname{Ind}_{P}(m),
+  \]
+  where the induction uses the open intersections at the fixed
+  flag $P$. Suppose the weak assignments on both actions give the
+  encodings of $m,n$. For realizations as in
+  Lemma~\ref{lem:wfr_pictures}, with independent determinant
+  twists on the two sides, the coefficient comparisons, support
+  bound and real orbit formula hold with these same $m,n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:wfr_ranks} determines $m$. The real induction
+  rule of Proposition~\ref{prop:wfr_support} determines $n$.
+  Substituting these values leaves the original registered pair
+  unchanged. For the new filtrations apply Lemma~\ref{lem:wfr_detect}
+  on both sides. This proves boundedness and the coefficient
+  comparisons. The geometric rule at $P$ is unique by
+  Corollary~\ref{cor:open_map}, so it still sends $m$ to $n$.
+  These conclusions concern the two cycles. No identification of
+  the twisted inducing maps is required, and no further membership
+  in the registered family is assumed.
+\end{proof}
+
+\begin{theorem}[All filtrations in the Siegel comparison]
+  \label{thm:wfr_all}
+  \lean{BMSZ.Theory.WavefrontRow.weak_row, BMSZ.Theory.WavefrontRow.weak_chart, BMSZ.Theory.WavefrontRow.source_readings, BMSZ.Theory.WavefrontRow.chart_readings, BMSZ.Theory.WavefrontRow.Plane.all_filtrations}
+  \leanok
+  \uses{cor:wfr_selected,prop:wfr_canonical,thm:family_charts_series}
+  In Corollary~\ref{cor:wfr_selected}, the weak assignments
+  required in Proposition~\ref{prop:wfr_canonical} hold on
+  the strict predecessor and separately on each normalized
+  section representation. Therefore the support and rank formulas
+  of Lemma~\ref{lem:wfr_detect} hold on all these realizations
+  in the same chart as the integral identities.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The strict predecessor supplies its marked reading, genuineness,
+  complete topology and the moderate growth estimate. Forget the
+  marks to obtain the source assignment. Apply the parabolic
+  chart comparison of Theorem~\ref{thm:family_charts_series}
+  to each character before summing the factors or taking the
+  residual quaternionic quotient. Its real transfer applied
+  to the source reading gives the actual weak assignment on
+  the target. In particular the induced cycle is the image of
+  a marked class on those sections. Apply
+  Proposition~\ref{prop:wfr_canonical} to the resulting pair.
+\end{proof}
