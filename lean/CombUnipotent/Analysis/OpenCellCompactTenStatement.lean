@@ -108,7 +108,7 @@ theorem native_7_5
       (Extension.smooth {d | Direction d}))
     (hL : ∀ x, Continuous fun k ↦ π₀ (RG.native.K.subtype k) x)
     (hR : ∀ y, Continuous fun k ↦ σ₀ (RG.native.K.subtype k) y)
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w) (hd' : ∀ w, Continuous fun g ↦ N.δ g w)
+    (hd : M.PureContinuous) (hd' : N.PureContinuous)
     (hinv : ∀ g x y, B (ρ g x) (σ g y) = B x y)
     (hU : Admissible AG.dk AG.native.K.subtype σ)
     (hB : ∀ x y, B x y = ⟪v y,j x⟫_ℂ)

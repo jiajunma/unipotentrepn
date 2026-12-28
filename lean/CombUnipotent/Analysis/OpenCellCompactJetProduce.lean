@@ -67,7 +67,7 @@ theorem compact_jets (μ : Measure G) [μ.IsMulLeftInvariant] [SigmaFinite μ]
     (hA : IsProperMap (graph A)) (hB : IsProperMap (graph B))
     (he : Continuous η) (hf : IsCompact (η.ker : Set S))
     (hi : Continuous ι) (hk : Continuous κ) (hpr : Continuous pr)
-    (hχ : ∀ g, χ g * χ g = 1) (hδ : ∀ w, Continuous (fun g ↦ M.δ g w))
+    (hχ : ∀ g, χ g * χ g = 1) (hδ : M.PureContinuous)
     (C : Frame ι η κ P₀ P₁ P₂) (hρ : WeakOn ρ P₂)
     (ht : R.Differential P₁) (hs : P₁ ⊆ Z₁) (hp : ∀ p ∈ P₀, κ ∘ p ∈ Z₁)
     (hσ : Regular κ Z₁ M.L) : Jets (K.ev 1) (M.target.comp κ) P₀ := by

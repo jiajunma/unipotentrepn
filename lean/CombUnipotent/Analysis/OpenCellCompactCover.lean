@@ -39,7 +39,7 @@ omit [IsTopologicalGroup H] [T2Space H] in
 set_option maxHeartbeats 800000 in
 theorem covered_dense (d : Extension μ M)
     (ha : ∀ g y, M.a g y = ι g⁻¹ * y)
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w)
+    (hd : M.PureContinuous)
     (Q : Cosets P η θ) (h : P.Contains ev) (hv : ∀ y f, ev y f = M.value f y)
     (hc : Continuous pr) (hi : Continuous ι) (hp : LocalProper P (fun g ↦ pr (ι g⁻¹)))
     (he : Compatible ι η θ χ ρ) :
@@ -54,7 +54,7 @@ theorem covered_dense (d : Extension μ M)
   obtain ⟨i,h₀⟩ := P.cover (pr 1)
   obtain ⟨f,_,hf,hf'⟩ := localized Q h i h₀
   let T (g : G) := M.fib.ev 1 (M.δ g (M.elementary x f))
-  have ht : Continuous T := (M.fib.ev _).continuous.comp (hd _)
+  have ht : Continuous T := (M.fib.ev _).continuous.comp (hd x f)
   have hT (g : G) : T g = ev (ι g⁻¹) f • χ g • ρ g x := by
     unfold T
     rw [M.elementary_eval,ha,mul_one,hv,smul_smul,mul_comm]

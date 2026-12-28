@@ -161,7 +161,7 @@ theorem character_7_5
     (hR : ∀ y, Continuous fun k ↦ σ₀ (i₀ k) y)
     (hmove : ∀ g k, i₀ k * m₁ g * (i₀ ((W₁.action g).move k))⁻¹ ∈ P₀)
     (hw₀ : ∀ g k, W₁.ρ g k = L₁.scalar (i₀ k * m₁ g * (i₀ ((W₁.action g).move k))⁻¹))
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w) (hd' : ∀ w, Continuous fun g ↦ N.δ g w)
+    (hd : M.PureContinuous) (hd' : N.PureContinuous)
     (hρ : ∀ g h x, ρ (g*h) x = ρ g (ρ h x))
     (hinv : ∀ g x y, B (ρ g x) (σ g y) = B x y)
     (hA' : ∀ g x y, A g x y = B (ρ g x) y)

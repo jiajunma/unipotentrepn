@@ -34,8 +34,8 @@ structure Comparison (K : Picture M X) (L : Picture N X) (μ : Measure G) (ν : 
     (B : Pairing E U) (A : G → Pairing E U) (S : G → Pairing F V) : Prop where
   quadratic : ∀ g, χ g * χ g = 1
   cont : Continuous fun z : E × U ↦ B z.1 z.2
-  left : ∀ w, Continuous fun g ↦ M.δ g w
-  right : ∀ w, Continuous fun g ↦ N.δ g w
+  left : M.PureContinuous
+  right : N.PureContinuous
   invariant : ∀ x y h g, B (ρ (h * g) x) (σ h y) = B (ρ g x) (σ 1 y)
   coeff : ∀ g x y, A g x y = B (ρ g x) (σ 1 y)
   cell : ∀ f v, ∀ᵐ g ∂μ, S g f v = sectionPair χ (K.restrict f) (L.restrict v) μ ν g

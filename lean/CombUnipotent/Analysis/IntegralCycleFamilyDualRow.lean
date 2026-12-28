@@ -102,7 +102,7 @@ inductive RowSections (X : Smooth A) : Sections RG → Sections UG → Prop
       (Extension.smooth {d | Direction d}))
     (hL : ∀ x, Continuous fun k ↦ π₀ (RG.native.K.subtype k) x)
     (hR : ∀ y, Continuous fun k ↦ σ₀ (RG.native.K.subtype k) y)
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w) (hd' : ∀ w, Continuous fun g ↦ N.δ g w)
+    (hd : M.PureContinuous) (hd' : N.PureContinuous)
     (hT₁ : R.Differential {d | Direction d})
     (hT₂ : R'.Differential {d | Direction d})
     (hσ : Regular UG.native.K.subtype {d | Direction d} M.L)

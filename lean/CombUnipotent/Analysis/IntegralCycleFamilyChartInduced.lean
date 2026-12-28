@@ -54,7 +54,7 @@ continuity of the scalar action. No prior bound on the induced cycle
 or irreducibility of the sections enters here. -/
 theorem induced (L : TargetSections K u.frame.native.Y ds θ r₀ C F₀ I₀ X₀ Z₁)
     (hpr : Continuous pr) {d : ℝ} (hc : Diagonal.Forms.Controlled u.frame.native.Y θ 1 (⇑ρ) d)
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w)
+    (hd : M.PureContinuous)
     (hσ : WeakOn M.L {g | Direction g}) (y : fixed M.δ) :
     Continuous fun b ↦ M.target b y := by
   let p := u.frame.native

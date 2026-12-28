@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.OpenCellInductionMap
+import CombUnipotent.Analysis.OpenCellInductionMeasured
 
 /-!
 # Restricting the completed averaging operator to the compact picture
@@ -65,11 +65,11 @@ theorem weighted_eq (v : E) (f : F) (x : X) (g : G) :
   rw [d.pure,M.elementary_eval,weighted,scalar,restrict,inv_inv]
 
 omit [MeasurableSpace G] in
-theorem continuous_weighted [TopologicalSpace G] (hc : ∀ w, Continuous (fun g ↦ M.δ g w))
+theorem continuous_weighted [TopologicalSpace G] (hc : M.PureContinuous)
     (v : E) (f : F) :
     Continuous (fun z : G × X ↦ weighted χ (K.restrict f) (fun g ↦ ρ g v) z.2 z.1) := by
   simp only [weighted,scalar,restrict,inv_inv]
-  have h := K.eval.comp ((hc (M.elementary v f)).comp continuous_fst |>.prodMk
+  have h := K.eval.comp ((hc v f).comp continuous_fst |>.prodMk
     (continuous_snd (X := G) (Y := X)))
   simpa only [Function.comp_def,M.elementary_eval] using h
 

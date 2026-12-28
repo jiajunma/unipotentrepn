@@ -1,5 +1,6 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyHeightGrowth
 import CombUnipotent.Analysis.IntegralCycleFamilyChartInduced
+import CombUnipotent.Analysis.IntegralCycleFamilyChartElementary
 import CombUnipotent.Analysis.IntegralCycleFamilyDualRow
 import CombUnipotent.Analysis.IntegralCycleFamilyAdjoint
 
@@ -100,7 +101,6 @@ inductive ParabolicSections (X : Smooth A) : Sections RG → Sections UG → Pro
       (Extension.restriction RG.native.K.subtype
         (u.frame.native.char (reciprocal ψ)))
       (Extension.smooth {d | Direction d}))
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w) (hd' : ∀ w, Continuous fun g ↦ N.δ g w)
     (hT₁ : R.Differential {d | Direction d})
     (hT₂ : R'.Differential {d | Direction d})
     (hσ : WeakOn M.L {d | Direction d}) (hπ : WeakOn N.L {d | Direction d})
@@ -119,14 +119,20 @@ theorem ParabolicSections.row {L : Sections RG} {Y : Sections UG}
     (r : Result X) (hg : RadialGrowth.Uniform (RadialGrowth.weight A.native.coord) X.π)
     (z : ParabolicSections Z X L Y) : Z.family.RowSections X L Y := by
   have : CompleteSpace X.E := r.complete
+  have : IsUniformAddGroup (Bar X.E) := isUniformAddGroup_of_addCommGroup
   cases z with
   | chart k u ψ hψ V₁ V₂ hpr L₁ L₂ hpow hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
-      hd hd' hT₁ hT₂ hσ hπ hτ hτ' w =>
+      hT₁ hT₂ hσ hπ hτ hτ' w =>
     let R := TargetSections.mk V₁ (NativeCoordinates.in_matrix u.first hg)
     let R' := TargetSections.mk V₂
       (NativeCoordinates.in_matrix u.first (NativeCoordinates.conjugate hg))
     have := Chart.separated u L₂ hr'
-    obtain ⟨d,hc⟩ := Chart.controlled u hsetup ht r.genuine Measure.haar ψ hψ hpow hdeck
+    obtain ⟨b⟩ := r.unitary
+    obtain ⟨⟨_,hc⟩,⟨_,hc'⟩⟩ :=
+      Chart.controlled u hsetup ht r.genuine (Bar.paired b) Measure.haar ψ hψ hpow hdeck
+    have hd := Chart.elementary u R hpr hc X.strong hσ
+    have hd' := Chart.elementary u R' hpr hc'
+      (fun x ↦ Bar.toBar.continuous.comp (X.strong (Bar.ofBar x))) hπ
     have hs := Chart.induced u R hpr hc hd hσ
     have wave := transfer_of_row Z u r ψ hdeck R.right R.equivariance
       (Weak.adjoint (Z.phase k).source X.strong) (Weak.adjoint (Z.phase i).target hs) hs

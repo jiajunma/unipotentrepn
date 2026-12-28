@@ -36,10 +36,12 @@ variable {E : Type} [AddCommGroup E] [Module ℂ E] [UniformSpace E] [IsUniformA
 set_option maxHeartbeats 1800000 in
 /-- In the target section chart the scalar really is the restriction of
 the normalized inducing character. The same diagonal splitting gives
-compatibility on the overlap of the two subgroups. -/
+compatibility on the overlap on both sides of a separating invariant pairing. -/
 theorem controlled {v : MarkedCycle} (hsetup : Setup s xs q)
     (ht : v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
     (hgen : InductionStep.Genuine A.native.defining ρ)
+    {V : Type} [AddCommGroup V] [Module ℂ V] [UniformSpace V] [IsUniformAddGroup V]
+    {σ : A.G → V →L[ℂ] V} {B : Pairing E V} (hp : QuotientDual.Paired (⇑ρ) σ B)
     (ds : Measure u.frame.native.W.small) [ds.IsHaarMeasure]
     (ψ : u.frame.native.large →* ℂ) (hψ : Continuous ψ)
     (hpow : u.frame.native.forms.CharacterPower u.frame.native.space
@@ -47,8 +49,10 @@ theorem controlled {v : MarkedCycle} (hsetup : Setup s xs q)
       u.frame.native.diagonal u.frame.native.paper ψ s)
     (hdeck : s = .B → ∀ t : u.frame.native.large, R.native.defining.data.rep t.val = 1 →
       t ≠ 1 → ψ t = -1) :
+    (∃ d, Diagonal.Forms.Controlled u.frame.native.Y
+      (targetScalar (ψ.comp (smallLift u.frame.native.diagonal))) 1 (⇑ρ) d) ∧
     ∃ d, Diagonal.Forms.Controlled u.frame.native.Y
-      (targetScalar (ψ.comp (smallLift u.frame.native.diagonal))) 1 (⇑ρ) d := by
+      (targetScalar (fun x ↦ ((ψ.comp (smallLift u.frame.native.diagonal)) x)⁻¹)) 1 σ d := by
   let p := u.frame.native
   have a := p.splitCoordinates
   have hη : Continuous p.W.small.subtype := continuous_subtypeVal
@@ -74,10 +78,25 @@ theorem controlled {v : MarkedCycle} (hsetup : Setup s xs q)
   have hm' := p.forms.small_modular p.space hor hj p.form hsize R.dk dp R.dg ds U.dg
     p.diagonal a.image u.C₃.cont hdef.finite.isCompact continuous_subtypeVal
     (a.components p.space p.form) hY hker F.cont hη p.small_ker p.paper
-  refine ⟨_,p.forms.controlled p.space hj u.C₃.cont F.cont hη hν ?_ hψ hχ hg⟩
-  intro t
-  rw [p.forms.induce_apply p.space hj p.diagonal p.paper,targetScalar,hm']
-  rfl
+  have hinv (g : A.G) (x : E) (y : V) : B (ρ g x) (σ g y) = B x y := by
+    rw [hp.adjoint]
+    change B ((ρ g⁻¹ * ρ g) x) y = _
+    rw [← map_mul,inv_mul_cancel,map_one]
+    rfl
+  constructor
+  · refine ⟨_,p.forms.controlled p.space hj u.C₃.cont F.cont hη hν ?_ hψ hχ hg⟩
+    intro t
+    rw [p.forms.induce_apply p.space hj p.diagonal p.paper,targetScalar,hm']
+    rfl
+  · refine ⟨_,p.forms.controlled p.space hj u.C₃.cont F.cont hη
+      (hν.reciprocal p.forms p.space hj p.diagonal) ?_ (hψ.comp continuous_inv) ?_
+      (hg.dual B hinv (fun _ _ ↦ hp.ext))⟩
+    · intro t
+      rw [p.forms.induce_apply p.space hj p.diagonal p.paper,targetScalar,hm',reciprocal_apply]
+      rfl
+    · intro g
+      rw [reciprocal_apply,hχ,inv_one]
+      rfl
 
 end Chart
 

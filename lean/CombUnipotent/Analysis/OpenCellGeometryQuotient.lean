@@ -46,7 +46,7 @@ theorem comparison_of_measure [IsFiniteMeasure ν] [SigmaFinite μ]
     (hinv : ∀ g x y, B (ρ g x) (σ g y) = B x y)
     (hA : ∀ g x y, A g x y = B (ρ g x) y) :
     Comparison K L μ ν B A S := by
-  refine ⟨hχ,hc,hl,hr,fun x y h g ↦ ?_,fun g x y ↦ ?_,fun f v ↦ ?_⟩
+  refine ⟨hχ,hc,fun _ _ ↦ hl _,fun _ _ ↦ hr _,fun x y h g ↦ ?_,fun g x y ↦ ?_,fun f v ↦ ?_⟩
   · rw [hρ,hinv,hσ]
   · rw [hA,hσ]
   · filter_upwards with g

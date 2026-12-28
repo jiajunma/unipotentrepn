@@ -119,7 +119,7 @@ theorem ambient_7_5
     (hT : ∀ g x k, W₁.left (π₀ (m₁ g) x) k = W₁.ρ g k * W₁.left x ((W₁.action g).move k))
     (ht : ∀ g x y, R₁.value (π₀ (m₁ g) x) y = χ g * R₁.value x (m g⁻¹ * y))
     (hχ : ∀ g, χ g * χ g = 1)
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w) (hd' : ∀ w, Continuous fun g ↦ N.δ g w)
+    (hd : M.PureContinuous) (hd' : N.PureContinuous)
     (hρ : ∀ g h x, ρ (g*h) x = ρ g (ρ h x))
     (hinv : ∀ g x y, B (ρ g x) (σ g y) = B x y)
     (hA' : ∀ g x y, A g x y = B (ρ g x) y)

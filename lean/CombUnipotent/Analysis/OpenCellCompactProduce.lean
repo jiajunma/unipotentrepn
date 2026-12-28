@@ -61,7 +61,7 @@ theorem produce
     (hA : IsProperMap (graph A)) (hB : IsProperMap (graph B))
     (he : Continuous η) (hf : IsCompact (η.ker : Set S))
     (hi : Continuous ι) (hk : Continuous κ) (hpr : Continuous pr)
-    (hχ : ∀ g, χ g * χ g = 1) (hδ : ∀ w, Continuous (fun g ↦ M.δ g w)) :
+    (hχ : ∀ g, χ g * χ g = 1) (hδ : M.PureContinuous) :
     ∃ d : Extension μ M, Saturated d P η θ ∧ DenseRange (K.ev 1) := by
   have := Packing.locallyCompact hB
   have hη := Gram.proper_small R.cosets hpr he hf
@@ -78,7 +78,7 @@ theorem produce
   let : PseudoMetricSpace W := UniformSpace.pseudoMetricSpace W
   have : UniformContinuousConstSMul ℂ W :=
     ⟨fun c ↦ (c • ContinuousLinearMap.id ℂ W).uniformContinuous⟩
-  obtain ⟨d⟩ := extension_of_rapid T hδ
+  obtain ⟨d⟩ := extension_of_elementary T hδ
   refine ⟨d,saturated_of_extension d Y.blocks hB hι R.left ev hv sep pr hpr P R.cosets hin
     R.charts.lift hk Q₀.normalize Y.compact (Gram.short_adjoint Y.j)
     (fun u ↦ (Y.j.norm_map u).le) R.smooth R.equivariance Y.flag Q₀.factor,?_⟩

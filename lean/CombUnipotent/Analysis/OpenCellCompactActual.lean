@@ -112,7 +112,7 @@ theorem actual_7_5
     (ha : ∀ h x y, (∫ k, W₁.left (τ h x) k * W₁.dual y k ∂dk₁) =
       ∫ k, W₁.left x k * W₁.dual (τ' h⁻¹ y) k ∂dk₁)
     (hχ : ∀ g, χ g * χ g = 1)
-    (hd : ∀ w, Continuous fun g ↦ M.δ g w) (hd' : ∀ w, Continuous fun g ↦ N.δ g w)
+    (hd : M.PureContinuous) (hd' : N.PureContinuous)
     (hρ : ∀ g h x, ρ (g*h) x = ρ g (ρ h x))
     (hinv : ∀ g x y, B (ρ g x) (σ g y) = B x y)
     (hA' : ∀ g x y, A g x y = B (ρ g x) y)
