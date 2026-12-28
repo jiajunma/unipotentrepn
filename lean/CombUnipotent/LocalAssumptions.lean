@@ -15,6 +15,7 @@ import CombUnipotent.Theory.SplitVogan
 import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Theory.WavefrontGermScope
 import CombUnipotent.Theory.WavefrontGermTraceScope
+import CombUnipotent.Theory.WavefrontColumnModel
 import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
 import CombUnipotent.Unitary.Series
@@ -75,6 +76,7 @@ structure LocalData where
   germs : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
   nuclearModels : Set WavefrontRow.Incidence.Germs.NuclearModel := ∅
   kernelProblems : Set WavefrontRow.Incidence.Germs.KernelProblem := ∅
+  regularModels : Set WavefrontRow.Incidence.Germs.Column.CharacterModel := ∅
   scalarSeries : Set SiegelProblem := ∅
 
 /-- Only the actual continuous characters modulo the real Weyl group
@@ -166,6 +168,8 @@ class LocalAssumptions (D : LocalData) : Prop where
   nuclearTrace : ∀ P ∈ D.nuclearModels, P.Valid
   /-- Separable expansion of a smooth kernel in the compact realization. -/
   kernelExpansion : ∀ P ∈ D.kernelProblems, P.Expanded
+  /-- Locally integrable character and finite rank trace in a single representation. -/
+  regularTrace : ∀ P ∈ D.regularModels, P.Valid
 
 theorem LocalAssumptions.globalization {D : LocalData} [LocalAssumptions D]
     (S : Stage) (h : S ∈ D.globalizations) : GoodSobolev.Globalization S :=

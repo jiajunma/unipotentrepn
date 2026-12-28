@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.GoodIntegralActualAmbient
+import CombUnipotent.Theory.GoodIntegralOscillatorTubeComplete
 import CombUnipotent.Theory.SiegelLengthOnGroup
 import CombUnipotent.Theory.GoodIntegralOscillatorSmallDRallis
 
@@ -27,14 +28,22 @@ on the actual matrices. No length theorem is required there. -/
 def linearEndpoint (P : ClassicalGroup.Family.SiegelProblem) : Prop :=
   (P.s = .Cstar ∨ P.s = .D) ∧ P.xs.sum = 2
 
-/-- Closed ranges are used on the ambient groups. Only flags outside
-the two linear endpoints require a scalar length bound. -/
+/-- The quaternionic tube computation applies at all ranks.
+The elementary even orthogonal row uses the matrix calculation. -/
+def NeedsLength (P : ClassicalGroup.Family.SiegelProblem) : Prop :=
+  P.s ≠ .Cstar ∧ ¬ linearEndpoint P
+
+/-- Closed ranges are used on the ambient groups. Scalar length
+bounds are confined to the remaining individual inductions. -/
 def principalList : LocalData where
   principalGroups := {R | ∃ i, (actualChoices b i).problem.R = R}
-  scalarSeries := {P | (∃ i, (actualChoices b i).problem = P) ∧ ¬ linearEndpoint P}
+  scalarSeries := {P | (∃ i, (actualChoices b i).problem = P) ∧ NeedsLength P}
 
 theorem no_linear_length {P : ClassicalGroup.Family.SiegelProblem} (e : linearEndpoint P) :
-    P ∉ (principalList b).scalarSeries := fun h ↦ h.2 e
+    P ∉ (principalList b).scalarSeries := fun h ↦ h.2.2 e
+
+theorem no_tube_length {P : ClassicalGroup.Family.SiegelProblem} (e : P.s = .Cstar) :
+    P ∉ (principalList b).scalarSeries := fun h ↦ h.2.1 e
 
 theorem no_endpoint_length {P : ClassicalGroup.Family.SiegelProblem} (e : endpoint P) :
     P ∉ (principalList b).scalarSeries := no_linear_length b ⟨.inl e.1,e.2⟩
@@ -42,7 +51,7 @@ theorem no_endpoint_length {P : ClassicalGroup.Family.SiegelProblem} (e : endpoi
 theorem principal_iff :
     LocalAssumptions (principalList b) ↔ ∀ i,
       let P := (actualChoices b i).problem
-      ClosedAt P.R ∧ (¬ linearEndpoint P → SiegelLength.Bounds P) := by
+      ClosedAt P.R ∧ (NeedsLength P → SiegelLength.Bounds P) := by
   constructor
   · intro a i
     exact ⟨a.closedRange _ ⟨i,rfl⟩,fun e ↦ a.principalLength _ ⟨⟨i,rfl⟩,e⟩⟩
@@ -62,7 +71,12 @@ variable [p : LocalAssumptions (principalList b)]
 include p
 theorem verified_group (i : Index (forms b).stages) :
     let P := (actualChoices b i).problem
-    ClosedAt P.R ∧ (¬ linearEndpoint P → SiegelLength.Bounds P) := (principal_iff b).mp p i
+    ClosedAt P.R ∧ (¬ linearEndpoint P → SiegelLength.Bounds P) := by
+  obtain ⟨c,h⟩ := (principal_iff b).mp p i
+  refine ⟨c,fun e ↦ ?_⟩
+  by_cases hc : (actualChoices b i).problem.s = .Cstar
+  · exact OscillatorChoice.Rallis.Tube.complete_bounds _ hc
+  exact h ⟨hc,e⟩
 
 theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Rallis := by
   obtain ⟨c,v⟩ := verified_group b i

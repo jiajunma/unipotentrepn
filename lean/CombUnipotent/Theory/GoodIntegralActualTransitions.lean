@@ -48,7 +48,7 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 theorem edges_iff [LocalAssumptions (core b)] [LocalAssumptions (testList b)] :
     Edges (combinedList b t h c) ↔ ∀ i,
       let P := (actualChoices b i).problem
-      ¬ linearEndpoint P → SiegelTube.AllRows.Data P := by
+      NeedsLength P → SiegelTube.AllRows.Data P := by
   rw [combined_eq]
   refine ⟨fun d i e ↦ d _ ⟨⟨i,rfl⟩,e⟩,?_⟩
   rintro d _ ⟨⟨i,rfl⟩,e⟩
@@ -57,14 +57,19 @@ theorem edges_iff [LocalAssumptions (core b)] [LocalAssumptions (testList b)] :
 theorem excludes_linear {P : SiegelProblem} (e : linearEndpoint P) :
     P ∉ (combinedList b t h c).scalarSeries := by
   rintro ⟨_,_,hp⟩
-  exact hp.2 e
+  exact hp.2.2 e
+
+theorem excludes_tube {P : SiegelProblem} (e : P.s = .Cstar) :
+    P ∉ (combinedList b t h c).scalarSeries := by
+  rintro ⟨_,_,hp⟩
+  exact hp.2.1 e
 
 theorem no_length_or_comparison :
     (omitLengths (combinedList b t h c)).scalarSeries = ∅ ∧
       (omitLengths (combinedList b t h c)).siegel = ∅ := ⟨rfl,rfl⟩
 
 /-- The single-instance theorem with length bounds replaced by local
-compact type and transition data on the non-elementary rows. -/
+compact type and transition data on the rows still requiring a scalar bound. -/
 theorem theorem_2_1_transitions
     [a : LocalAssumptions (omitLengths (combinedList b t h c))]
     (d : Edges (combinedList b t h c)) :
