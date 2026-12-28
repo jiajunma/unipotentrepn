@@ -48,8 +48,9 @@ variable {t : LieModels b} (v : FixedData b r t)
 set_option maxHeartbeats 2600000 in
 theorem all_flags : FixedFlags v.siegel := by
   intro x xs p hd
-  obtain ⟨m,h,k,u,e,g,a⟩ := v.charts p hd
+  obtain ⟨m,h,k,u,e,a⟩ := v.charts p hd
   let w := m.base (t.model p) (t.model p.tail) (t.hc p.tail) h
+  have g := fixed_cells w u
   refine ⟨w,k,u,e,g,a,v.siegel.on_chart p hd _,?_⟩
   apply FixedCells.readings w u g a (fun p ↦ b.covers p) (b.cycles p.tail)
   exact Tensors.earlier (D := verified (GoodCharacter.expanded (GoodPrimitive.expanded D)))

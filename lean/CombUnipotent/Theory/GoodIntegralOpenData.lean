@@ -1,6 +1,6 @@
-import CombUnipotent.Theory.GoodIntegralOpenCells
+import CombUnipotent.Theory.GoodIntegralSliceOpenCells
 
-/-! # The integral comparison from the native flags, using only small-group sections -/
+/-! # The integral comparison from the native flags, with the small sections constructed -/
 
 noncomputable section
 
@@ -26,8 +26,8 @@ open GoodCoinvariant GoodParameter GoodOscillator
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
   (r : M.Registered D) (u : LieModels B)
 
-/-- Catalog input without an ambient scalar action or a reciprocal
-model. No paired values or differential-order operators are supplied. -/
+/-- Choose the flags and register the two classical comparisons.
+The open-cell sections are constructed on the small quotient. -/
 structure OpenData : Prop where
   groups : Groups B
   stages : ∀ {xs : DualPart} (p : Paint xs), B.stages.obj p ∈ D.globalizations
@@ -37,7 +37,7 @@ structure OpenData : Prop where
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (k : _) (v : m.Z.family.Coordinates k),
       let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-      Compared q v ∧ OpenCells q v ∧ Representatives q (nativeFactors q v)
+      Compared q v ∧ Representatives q (nativeFactors q v)
 
 namespace OpenData
 variable {B r u} (v : OpenData B r u)
@@ -46,9 +46,9 @@ include v
 theorem comparison : PlaneData B r u := by
   refine Realizations.catalog B r u v.groups v.stages ?_
   intro xs x p hd
-  obtain ⟨m,h,k,a,e,g,t⟩ := v.charts p hd
+  obtain ⟨m,h,k,a,e,t⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨m,h,Sources.registered q a e (OpenCells.native q a g t)⟩
+  exact ⟨m,h,Sources.registered q a e (OpenCells.native q a (open_cells q a) t)⟩
 
 theorem siegel : GoodSiegel.Data B r := v.comparison.siegel
 

@@ -48,8 +48,9 @@ variable {t : LieModels b} (v : OpenData b r t)
 
 theorem all_flags : AllFlags v.siegel := by
   intro x xs p hd
-  obtain ⟨m,h,k,u,e,g,a⟩ := v.charts p hd
+  obtain ⟨m,h,k,u,e,a⟩ := v.charts p hd
   let w := m.base (t.model p) (t.model p.tail) (t.hc p.tail) h
+  have g := open_cells w u
   exact ⟨w,k,u,e,g,a,Compared.on_chart v.siegel p hd w u e g a⟩
 
 open GoodSiegel

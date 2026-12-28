@@ -38,14 +38,14 @@ structure FixedData : Prop where
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (k : _) (v : m.Z.family.Coordinates k),
       let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-      Compared q v ∧ FixedCells q v ∧ Once q (nativeFactors q v)
+      Compared q v ∧ Once q (nativeFactors q v)
 
 theorem OpenData.fixed (v : OpenData B r u) : FixedData B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,k,a,e,g,t⟩ := v.charts p hd
+  obtain ⟨m,h,k,a,e,t⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨m,h,k,a,e,g.fixed q a,Once.full q (nativeFactors q a)
+  exact ⟨m,h,k,a,e,Once.full q (nativeFactors q a)
     (Representatives.signed q (nativeFactors q a) t)⟩
 
 namespace FixedData
@@ -55,9 +55,9 @@ include v
 theorem oscillator : GoodOscillator.Data B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,k,a,e,g,t⟩ := v.charts p hd
+  obtain ⟨m,h,k,a,e,t⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  obtain ⟨P,hr,hP⟩ := Compared.fixed_sections q a e g t (fun p ↦ B.covers p)
+  obtain ⟨P,hr,hP⟩ := Compared.fixed_sections q a e (fixed_cells q a) t (fun p ↦ B.covers p)
   exact ⟨m,h,P,hr,hP⟩
 
 theorem siegel : GoodSiegel.Data B r := v.oscillator.siegel

@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.SiegelRegisteredStages
 
-/-! # Open-cell data without any exceptional Rallis comparison -/
+/-! # Flag data without an exceptional Rallis or open-cell input -/
 
 noncomputable section
 
@@ -31,7 +31,7 @@ structure Data : Prop where
         ((Catalog.category r geometry.smooth).continuous_neg (Catalog.components r geometry.smooth)))
       (k : _) (u : m.Z.family.Coordinates k),
       let q := m.base (t.model p) (t.model p.tail) (t.hc p.tail) h
-      Input q u ∧ OpenCells q u ∧ Representatives q (nativeFactors q u)
+      Input q u ∧ Representatives q (nativeFactors q u)
 
 namespace Data
 variable {D b r t} (v : Data D b r t)
@@ -40,9 +40,9 @@ include v
 theorem openData : OpenData b r t := by
   refine ⟨v.geometry,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,k,u,e,a,g⟩ := v.flags p hd
+  obtain ⟨m,h,k,u,e,g⟩ := v.flags p hd
   let q := m.base (t.model p) (t.model p.tail) (t.hc p.tail) h
-  exact ⟨m,h,k,u,(compared q u).mpr e,a,g⟩
+  exact ⟨m,h,k,u,(compared q u).mpr e,g⟩
 
 theorem integrals : v.openData.siegel.Integrals v.openData.siegel.parabolic.registered.plan :=
   v.openData.integrals
