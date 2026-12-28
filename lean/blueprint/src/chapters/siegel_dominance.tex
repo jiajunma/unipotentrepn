@@ -1,0 +1,63 @@
+\chapter{Dominance and integrality for the defining compact groups}
+\label{chap:siegel_dominance}
+
+\begin{lemma}[The end of a string]
+  \label{lem:sg_dominance_difference}
+  \lean{BMSZ.Theory.SiegelDominance.spacing, BMSZ.Theory.SiegelDominance.chain_weight, BMSZ.Theory.SiegelDominance.chain_step}
+  \lean{BMSZ.Theory.SiegelDominance.coeff, BMSZ.Theory.SiegelDominance.next_coeff, BMSZ.Theory.SiegelDominance.equation, BMSZ.Theory.SiegelDominance.difference}
+  \lean{BMSZ.Theory.SiegelDominance.spacing_nonneg, BMSZ.Theory.SiegelDominance.root_ne, BMSZ.Theory.SiegelDominance.reverse, BMSZ.Theory.SiegelDominance.middle, BMSZ.Theory.SiegelDominance.decrease}
+  \lean{BMSZ.Theory.SiegelDominance.nonnegative, BMSZ.Theory.SiegelDominance.antitone}
+  \uses{lem:sg_ladder_last,lem:sg_ladder_score}
+  \leanok
+  Let $f$ be a highest vector as in
+  Proposition~\ref{prop:sg_ladder_peak} with weight $\mu$.
+  Put $d=(w_i(i)-w_i(j))-(w_j(i)-w_j(j))$ for $i<j$.
+  If $a_{ij}\ne0$ and $r$ is the last nonzero string index,
+  then $\mu_i-\mu_j=rd/2$. In the odd orthogonal and
+  symplectic cases the first $n$ coordinates have nonnegative
+  decreasing real parts.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The commutators in Lemma~\ref{lem:sg_ladder_score}
+  give by induction
+  \[
+    A_{ij}A_{ji}^{r+1}f =
+      a_{ij}(r+1)(\mu_i-\mu_j-rd/2)A_{ji}^r f.
+  \]
+  At the end of the string the left side vanishes.
+  We have $d\ge0$ and $\mu_{\bar i}=-\mu_i$. For
+  $i<j<n$ one has $a_{ij}=1$. In odd dimension compare
+  $i<n$ with the middle weight, which is zero. In even
+  symplectic dimension compare with $\bar i$, where
+  $a_{i,\bar i}=2$.
+\end{proof}
+
+\begin{proposition}[A partition from the actual functions]
+  \label{prop:sg_dominance_partition}
+  \lean{BMSZ.Theory.SiegelDominance.Pure, BMSZ.Theory.SiegelDominance.Pieces, BMSZ.Theory.SiegelDominance.mul_single, BMSZ.Theory.SiegelDominance.value, BMSZ.Theory.SiegelDominance.Pure.coordinate, BMSZ.Theory.SiegelDominance.Pure.constant}
+  \lean{BMSZ.Theory.SiegelDominance.product, BMSZ.Theory.SiegelDominance.leibniz, BMSZ.Theory.SiegelDominance.Pure.mul, BMSZ.Theory.SiegelDominance.Pieces.mul, BMSZ.Theory.SiegelDominance.split}
+  \lean{BMSZ.Theory.SiegelDominance.integer, BMSZ.Theory.SiegelDominance.natural, BMSZ.Theory.SiegelDominance.half, BMSZ.Theory.SiegelDominance.extend}
+  \lean{BMSZ.Theory.SiegelDominance.dominant, BMSZ.Theory.SiegelDominance.extracted}
+  \uses{lem:sg_dominance_difference,lem:sg_polynomial_entry,prop:sg_ladder_peak}
+  \leanok
+  In every nonzero finite-dimensional two-sided
+  translation-invariant space of polynomial functions
+  on the defining compact group there is a right highest
+  function of weight $(x,0,-x^{\mathrm{rev}})$ in the
+  odd orthogonal case or $(x,-x^{\mathrm{rev}})$ in the
+  symplectic case, annihilated also by the positive left
+  root operators. Here $x$ is a partition of length at
+  most $n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a matrix entry $Y_{ij}$ the right diagonal generator
+  $A_{kk}$ acts by $w_k(j)\in\mathbb Z$. The product rule
+  proves by induction that every polynomial is a sum of
+  integral eigenfunctions for this generator. Independence
+  of distinct eigenspaces excludes any other eigenvalue.
+  Thus even for the odd orthogonal group a half-integral
+  spin weight cannot occur. Apply the preceding lemma
+  to the vector obtained by simultaneous extraction.
+\end{proof}

@@ -1,0 +1,80 @@
+\chapter{Strict positivity on the full quotient}
+\label{chap:gi_ladder_full}
+
+\begin{lemma}[The image in the compact finite vectors]
+  \label{lem:gi_ladder_image}
+  \uses{lem:gi_ladder_number,lem:fock_orbit}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.creation_generator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.creation_unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.lift_word, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.rotate_grade, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.unitary_mem}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.target, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.target_compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.target_quotient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.target_cutoff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.classes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.classes_dense, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.classes_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.classes_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.classes_eq}
+  \leanok
+  Every compact symplectic change of coordinates preserves the
+  individual creation grades. In particular the compact group
+  of the residual member preserves the image of each finite
+  cutoff in the full quotient. If this quotient is admissible,
+  the image of all finite creation words is exactly its compact
+  finite part.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $T$ be a compact implementer. The vacuum transforms by a
+  scalar of absolute value one. If $(q,p)$ and $(-p,q)$ are the
+  inverse images of the two coordinate directions for $v$, then
+  \[
+     C(v)Tu=T\big(C(q)u-iC(p)u\big).
+  \]
+  This follows by differentiating Heisenberg covariance.
+  Thus each creation word of degree $r$ is the image of an
+  element of $H_r$. Finite dimensionality gives equality.
+  The residual compact action in the aligned chart is of this
+  kind and descends through the quotient map. The image of the
+  finite words is dense by continuity and surjectivity and
+  locally finite by the cutoff calculation. Apply
+  Lemma~\ref{lem:fock_orbit}.
+\end{proof}
+
+\begin{proposition}[Strictness and full irreducibility]
+  \label{prop:gi_ladder_full}
+  \uses{lem:gi_ladder_image,prop:gi_ladder_integral,prop:gi_rallis_spectrum,lem:gi_rallis_residual}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.full_spectrum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.genuine_form, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.genuine_simple}
+  \leanok
+  Under the real matrix hypotheses of
+  Proposition~\ref{prop:gi_ladder_integral}, admissibility implies
+  that the actual averaged pairing is positive definite on the
+  full quotient. If the finite length and uniqueness conditions
+  of Lemma~\ref{lem:gi_rallis_residual} also hold, the full
+  quotient is irreducible.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The preceding lemma identifies all compact finite vectors with
+  algebraic classes, so the strict estimate applies to them.
+  The radical of the invariant Hermitian form is closed and
+  invariant. Its compact finite part is zero, hence the radical
+  is zero by Proposition~\ref{prop:gi_rallis_spectrum}. Apply
+  the Howe argument of Lemma~\ref{lem:gi_rallis_residual}.
+\end{proof}
+
+\begin{lemma}[Polar factors in the real chart]
+  \label{lem:gi_ladder_polar}
+  \uses{lem:gi_orbital_motion}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.coord, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.read_row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.row_dot, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.column, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.column_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.column_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.column_form, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.move_column, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.inverse_column, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.identity}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.basis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.row_matrix, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.source_compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.source_self, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.source_eigen}
+  \leanok
+  The aligned position chart gives an injective real linear map
+  $x\mapsto X(x)$ into the Howe space. Its pullback matrices obey
+  \[
+    X(P_gx)=\rho_S(g^{-1})X(x),\qquad
+    \operatorname{Re}h(X(x),X(y))=\langle x,y\rangle.
+  \]
+  Thus compact factors give orthogonal $P_g$ and positive polar
+  factors give self-adjoint $P_g$ with strictly positive spectrum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The source preserves both summands of the Schrödinger chart.
+  Restrict the actual symplectic action to the first summand
+  and invert to obtain the pullback formula. The metric identity
+  follows by evaluating the adapted frame on $(x,0)$ and $(y,0)$.
+  The compact and positive factors on the ambient Howe space
+  restrict to these invariant position coordinates.
+\end{proof}

@@ -1,0 +1,92 @@
+\chapter{The actual radial path and the lower lifts in Lemma 7.9(e)}
+\label{chap:gi_ladder_actual}
+
+\begin{lemma}[The required motion lies in the source group]
+  \label{lem:gi_ladder_actual}
+  \uses{lem:gi_ladder_polar,lem:gi_ladder_flow,lem:gi_ladder_pull}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Euclid, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.forget, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.metric, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.axes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.spectral, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.weight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.weight_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.weight_add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.weight_pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.formula, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.subgroup, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.derivative_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.derivative}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.on_basis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.at_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.product, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.scalar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.conjugation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.preserves, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.element, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.element_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.element_add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Radial.entries}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.lift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.transfer, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.polar_decomposition, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.factors, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.verified}
+  \leanok
+  For every aligned position chart the matrix hypotheses of
+  Proposition~\ref{prop:gi_ladder_integral} hold. In particular
+  the velocity required by the harmonic recurrence comes from
+  an actual one-parameter subgroup on the finite cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $\rho_S(g^{-1})=kA$ with $k$ compact and $A$ positive.
+  Lift $A$ to $x$ and use $g=x^{-1}(xg)$. By
+  Lemma~\ref{lem:gi_ladder_polar} the second factor in this product
+  acts orthogonally on the position coordinates, and the first
+  has an orthonormal eigenbasis with positive eigenvalues $a_i$.
+
+  On the defining space of $S$, use the real spectral function
+  \[
+    w_s(a)=\exp\left(s\,\frac{a^2-1}{a^2+1}\right).
+  \]
+  Its values are real. Hence $w_s(A)$ commutes with the real
+  or quaternionic structure $J$, which preserves each real
+  eigenspace. Two eigenspaces of $A$ can pair nontrivially for
+  the defining bilinear form only if their eigenvalues multiply
+  to one. Since $w_s(a^{-1})w_s(a)=1$, the new operator preserves
+  that form as well. This gives a continuous one-parameter
+  subgroup of the matrix group. Lift the path from the identity
+  and invert it to account for the pullback convention.
+
+  The column formula of Lemma~\ref{lem:gi_ladder_polar} shows
+  that a position eigenvector with eigenvalue $a_i$ goes to a
+  Howe map taking values in the $a_i$-eigenspace of $A$.
+  The lifted pullback therefore has eigenvalue $w_s(a_i)$ on
+  this vector. Differentiating the orthonormal expansion gives
+  velocity $(a_i^2-1)/(a_i^2+1)$ on that axis. The group law
+  transports the derivative from zero to every time.
+\end{proof}
+
+\begin{theorem}[The actual invariant Haar metric]
+  \label{thm:gi_ladder_metric}
+  \uses{lem:gi_ladder_actual,prop:gi_ladder_full,thm:gi_orbital_positive}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.strict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.irreducible, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.haar_unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.haar_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.exact_kernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.model_of_finite}
+  \leanok
+  Suppose the pair appears in the stated range, the oscillator
+  phases are normalized, and the doubled space has its split
+  frame. If the full lift of the trivial source is admissible,
+  the averaged pairing descends to an invariant positive definite
+  Hermitian form. Its kernel on the Schwartz model equals the
+  closed space of source relations. If the usual Howe finiteness
+  and uniqueness conditions hold, the full lift is irreducible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose an aligned chart and apply
+  Proposition~\ref{prop:gi_ladder_full} with
+  Lemma~\ref{lem:gi_ladder_actual}. A Schwartz vector pairs to
+  zero with all test vectors exactly when its diagonal average
+  vanishes. Strictness identifies this with vanishing in the
+  Hausdorff quotient. For irreducibility use finite compact
+  multiplicities to obtain admissibility and then apply the
+  second assertion of Proposition~\ref{prop:gi_ladder_full}.
+\end{proof}
+
+\begin{corollary}[The lower family for the quaternionic source]
+  \label{cor:gi_ladder_lower}
+  \uses{thm:gi_ladder_metric,prop:gi_orbital_tests,cor:gi_orbital_rallis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.Ordinary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.ordinary_of_tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.tests_of_ordinary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.tests_iff_ordinary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.simple_of_ordinary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.of_ordinary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.of_ordinary_full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.exact_of_ordinary}
+  \leanok
+  For $C^*$ and $k>2$ the lower-family tests are equivalent to
+  finite length, finite compact multiplicities and uniqueness of
+  the maximal proper closed submodule for each actual lower
+  quotient. At $k=2$ no such input is required. Together with
+  the ambient closed-image theorem, these ordinary hypotheses
+  imply the Rallis comparison.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The actual lower diagrams carry the required split frame and
+  phases. The theorem supplies their invariant metric, so the
+  diagrams themselves give all the lower-family tests.
+  Conversely the tests imply full irreducibility, and the flag
+  functional of Proposition~\ref{prop:gi_orbital_tests} gives
+  finite multiplicities. Use Corollary~\ref{cor:gi_orbital_rallis}
+  for the comparison and the scalar length.
+\end{proof}

@@ -1,0 +1,52 @@
+\chapter{Principal minors on the symmetric matrix space}
+\label{chap:siegel_jacobi}
+
+\begin{lemma}[An algebraic Jacobi formula]
+  \label{lem:sg_jacobi_trace}
+  \lean{BMSZ.Theory.SiegelJacobi.cramer_sum, BMSZ.Theory.SiegelJacobi.replace, BMSZ.Theory.SiegelJacobi.derivative, BMSZ.Theory.SiegelJacobi.partial_det, BMSZ.Theory.SiegelJacobi.first, BMSZ.Theory.SiegelJacobi.congruence}
+  \leanok
+  For any square polynomial matrix $A$ and additive derivation $D$
+  put $B_{ij}=D(A_{ij})$. Then
+  \[
+    D(\det A)=\operatorname{tr}(\operatorname{adj}(A)B).
+  \]
+  In particular $B=L A+A L^t$ gives
+  $D(\det A)=2\operatorname{tr}(L)\det A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the determinant and apply Leibniz to each product.
+  Grouping terms according to the column differentiated gives
+  the sum of the determinants with a single column replaced.
+  Cramer's identity gives the trace, and cyclicity with the
+  two adjugate identities gives the congruence formula.
+  This works also for singular $A$.
+\end{proof}
+
+\begin{proposition}[A nonzero Fischer coefficient for adjacent minors]
+  \label{prop:sg_jacobi_minor}
+  \lean{BMSZ.Theory.SiegelJacobi.entry, BMSZ.Theory.SiegelJacobi.entry_swap, BMSZ.Theory.SiegelJacobi.entry_diag, BMSZ.Theory.SiegelJacobi.entry_sym, BMSZ.Theory.SiegelJacobi.entry_zero, BMSZ.Theory.SiegelJacobi.row_X, BMSZ.Theory.SiegelJacobi.row_entry}
+  \lean{BMSZ.Theory.SiegelJacobi.initial, BMSZ.Theory.SiegelJacobi.minor, BMSZ.Theory.SiegelJacobi.minor_eq, BMSZ.Theory.SiegelJacobi.minor_sym, BMSZ.Theory.SiegelJacobi.minor_support, BMSZ.Theory.SiegelJacobi.value, BMSZ.Theory.SiegelJacobi.value_entry, BMSZ.Theory.SiegelJacobi.minor_ne}
+  \lean{BMSZ.Theory.SiegelJacobi.row_block, BMSZ.Theory.SiegelJacobi.row_minor, BMSZ.Theory.SiegelJacobi.minors}
+  \lean{BMSZ.Theory.SiegelJacobi.trace_pick, BMSZ.Theory.SiegelJacobi.diagonal_change, BMSZ.Theory.SiegelJacobi.partial_minor, BMSZ.Theory.SiegelJacobi.positive}
+  \uses{lem:sg_jacobi_trace,prop:sg_symmetric_fischer}
+  \leanok
+  For the orthogonal source rows $B,D$, take the polynomial
+  coordinates $Z_{ij}=(X_{ij}+X_{ji})/2$. Put $\Delta_j$ equal
+  to the upper left minor of $Z$ of size $j$, with $\Delta_0=1$.
+  For each $0\le i<n$ and each product $p$ of these minors,
+  \[
+    \Re\langle\partial_{ii}(\Delta_{i+1}p),\Delta_i p\rangle_F>0 .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluation at the identity gives $\Delta_j=1$.
+  Each $\Delta_j$ is symmetric in the differential sense and
+  only involves indices below $j$. On that block, the row and
+  column replacements give $LZ+ZL^t$ with $L$ a matrix unit.
+  Lemma~\ref{lem:sg_jacobi_trace} gives relative weight two.
+  At the final diagonal slot of $\Delta_{i+1}$ the derivative
+  picks out the cofactor $\Delta_i$ with positive sign.
+  Proposition~\ref{prop:sg_symmetric_fischer} now applies.
+\end{proof}

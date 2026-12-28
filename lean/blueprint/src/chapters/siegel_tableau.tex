@@ -1,0 +1,50 @@
+\chapter{Column spaces of the compact group}
+\label{chap:siegel_tableau}
+
+\begin{lemma}[Left translation of a product of minors]
+  \label{lem:sg_tableau_expand}
+  \lean{BMSZ.Theory.SiegelTableau.Pattern, BMSZ.Theory.SiegelTableau.read, BMSZ.Theory.SiegelTableau.rows, BMSZ.Theory.SiegelTableau.restore, BMSZ.Theory.SiegelTableau.sub, BMSZ.Theory.SiegelTableau.tableau, BMSZ.Theory.SiegelTableau.as_tableau, BMSZ.Theory.SiegelTableau.span, BMSZ.Theory.SiegelTableau.finite}
+  \lean{BMSZ.Theory.SiegelTableau.row_decomposition, BMSZ.Theory.SiegelTableau.coeff, BMSZ.Theory.SiegelTableau.minor_expansion, BMSZ.Theory.SiegelTableau.weight, BMSZ.Theory.SiegelTableau.expansion, BMSZ.Theory.SiegelTableau.stable}
+  \uses{def:sg_columns_classification}
+  \leanok
+  Suppose $m>0$. The space $B_x$ of products of minors
+  with the first columns prescribed by $x$ and arbitrary
+  rows is finite-dimensional and stable under left
+  translations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the finite row choices indexed by the boxes of
+  the column diagram. Extend such a choice off the
+  diagram using any fixed row. For a left multiplier
+  $L$, the row of index $i$ in $LY$ is a sum of rows
+  $j$ in $Y$ with coefficients $L_{ij}$. Apply
+  multilinearity to each determinant and distribute
+  the product of the resulting sums. The coefficient
+  for a second row choice is the product of these
+  entries of $L$ over the boxes.
+\end{proof}
+
+\begin{proposition}[Highest functions with arbitrary rows]
+  \label{prop:sg_tableau_highest}
+  \lean{BMSZ.Theory.SiegelTableau.select, BMSZ.Theory.SiegelTableau.select_mul, BMSZ.Theory.SiegelTableau.select_one, BMSZ.Theory.SiegelTableau.block, BMSZ.Theory.SiegelTableau.lifted, BMSZ.Theory.SiegelTableau.smooth, BMSZ.Theory.SiegelTableau.extends_coeff}
+  \lean{BMSZ.Theory.SiegelTableau.factor, BMSZ.Theory.SiegelTableau.derivative, BMSZ.Theory.SiegelTableau.eigen}
+  \lean{BMSZ.Theory.SiegelTableau.peak, BMSZ.Theory.SiegelTableau.highest, BMSZ.Theory.SiegelTableau.leading, BMSZ.Theory.SiegelTableau.nonzero}
+  \uses{lem:sg_tableau_expand,lem:sg_principal_derivative,lem:sg_infinitesimal_axis}
+  \leanok
+  For $0<m$ and $n\le m$ in the paired unitary basis,
+  $B_x$ is nonzero and consists of right highest
+  functions of weight $\operatorname{weight}(x)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For each column, selecting rows commutes with right
+  multiplication by arbitrary matrices. Use the leading
+  corner formula on each selected matrix separately.
+  The triangular derivative factors through the trace
+  of the same leading corner of the acting matrix,
+  irrespective of the selected rows. Summing these
+  traces recovers the weights and the strict upper
+  derivatives vanish. Selecting the first rows gives
+  value one at the identity.
+\end{proof}

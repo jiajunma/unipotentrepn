@@ -1,0 +1,93 @@
+\chapter{The transverse Fourier integral}
+\label{chap:wavefront_transverse}
+
+We use the plus sign of Proposition~\ref{prop:wf_fourier_real}.
+The normalization below uses additive Haar measures on the
+two real summands and the Euclidean volume on one further copy
+of the nilradical.
+
+\begin{lemma}[Partial Fourier evaluation]
+  \label{lem:wf_fourier_partial}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.modulated, BMSZ.Theory.WavefrontRow.Incidence.Germs.norm_weight_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.product_uniform, BMSZ.Theory.WavefrontRow.Incidence.Germs.phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.phase_add, BMSZ.Theory.WavefrontRow.Incidence.Germs.phase_norm, BMSZ.Theory.WavefrontRow.Incidence.Germs.phase_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.integrable_phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.schwartz_phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.subTest, BMSZ.Theory.WavefrontRow.Incidence.Germs.partial_schwartz, BMSZ.Theory.WavefrontRow.Incidence.Germs.partial_transform}
+  \leanok
+  \uses{lem:wf_fourier_affine}
+  Let $E$ be a finite-dimensional real Euclidean space,
+  $P$ a finite-dimensional real normed space with additive
+  Haar measure $\mu$, $\Phi\in\mathcal S(E\times P)$ and
+  $g:P\to\mathbb R$ continuous. Then
+  \[
+    G(z)=\int_P\Phi(z,p)e^{ig(p)}\,d\mu(p)
+  \]
+  belongs to $\mathcal S(E)$. Its inverse Euclidean Fourier
+  transform at $v$ equals the integral of
+  $\Phi(z,p)\exp(i(g(p)+2\pi\langle z,v\rangle))$
+  over $E\times P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:wf_fourier_affine} to the two summands
+  of $(z,p)=(z,0)+(0,p)$ in the maximum norm, with
+  $w=1+\|p\|$ and $d=1+\dim_{\mathbb R}P$.
+  The factor $e^{ig(p)}$ multiplies every $z$ derivative
+  by the same scalar of absolute value one. The integral in
+  $(z,p)$ is absolutely convergent by Schwartz decay, so Fubini
+  gives the formula.
+\end{proof}
+
+\begin{lemma}[Transverse normalization]
+  \label{lem:wf_fourier_normalize}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.frequencyMass, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_map, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_nonzero, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.transverseMeasure, BMSZ.Theory.WavefrontRow.Incidence.Germs.transverse_inversion}
+  \leanok
+  \uses{lem:wf_fourier_partial,lem:wf_fourier_bilinear}
+  Suppose $B(z,y)=2\pi\langle z,Uy\rangle$ with $U$ invertible.
+  For additive Haar measure $\nu$ on $E$ write
+  $U_*\nu=c\,dv$, where $dv$ is Euclidean volume and $c>0$.
+  With the data of Lemma~\ref{lem:wf_fourier_partial} one has
+  \[
+    \int_E\left(\int_{E\times P}
+       \Phi(z,p)e^{i(g(p)+B(z,y))}
+       c^{-1}\,dz\,d\mu(p)\right)d\nu(y)=G(0).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inner integral is $c^{-1}\mathcal F^{-1}G(Uy)$.
+  The change of variable $v=Uy$ cancels the constant.
+  The remaining integral is the Fourier transform of
+  $\mathcal F^{-1}G$ at zero. In particular the proof only
+  exchanges the $z$ and $p$ integrals, before integrating
+  in $y$.
+\end{proof}
+
+\begin{proposition}[The slice before compact averaging]
+  \label{prop:wf_fourier_bare}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.transversal, BMSZ.Theory.WavefrontRow.Incidence.Germs.transversal_eval, BMSZ.Theory.WavefrontRow.Incidence.Germs.transversal_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.transversal_phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalizedHaar, BMSZ.Theory.WavefrontRow.Incidence.Germs.complexTransform, BMSZ.Theory.WavefrontRow.Incidence.Germs.fourier_complex, BMSZ.Theory.WavefrontRow.Incidence.Germs.bare_slice}
+  \leanok
+  \uses{lem:wf_fourier_normalize,prop:wf_fourier_witt}
+  Choose additive Haar measures $dY,dR$ on the actual real
+  spaces $\mathfrak l,\mathfrak u$. Write $B(X,Y)=
+  \operatorname{Re}\operatorname{tr}(XY)$. Use $dR$ on
+  $\mathfrak u$ and the phase $B(\theta Z,N)$ to define
+  $c$ as in Lemma~\ref{lem:wf_fourier_normalize}.
+  Define $dT$ by transporting $c^{-1}\,dZ\,dY\,dR$
+  under $(Z,Y,R)\mapsto T=Y+R+\theta Z$, with $dZ$ Euclidean.
+  Then $dT$ is additive Haar on $\mathfrak g_{\mathbb R}$.
+  For $X\in\mathfrak l$ and an ambient Schwartz function $\phi$,
+  \[
+    \int_{\mathfrak u}\left(\int_{\mathfrak g_{\mathbb R}}
+         \phi(T)e^{iB(T,X+N)}\,dT\right)dN
+      =\int_{\mathfrak l\times\mathfrak u}
+         \phi(Y+R)e^{iB(Y,X)}\,dY\,dR ,
+    \qquad dN=dR.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Restriction to a real subspace and pullback by an invertible
+  real linear map preserve the Schwartz space. The change of
+  variables of Proposition~\ref{prop:wf_fourier_witt} is a
+  linear homeomorphism, and it splits the phase as
+  $B(Y,X)+B(\theta Z,N)$. Apply the preceding lemma with
+  $P=\mathfrak l\times\mathfrak u$ and $g(Y,R)=B(Y,X)$.
+  At $Z=0$ the first argument of $\phi$ reduces to $Y+R$.
+\end{proof}

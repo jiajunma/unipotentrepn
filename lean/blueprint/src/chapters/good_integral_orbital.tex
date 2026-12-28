@@ -1,0 +1,116 @@
+\chapter{Positivity of the Haar pairing before irreducibility}
+\label{chap:gi_orbital}
+
+We work with the source average in JAMS, \S7, for the upper
+and lower terms of Lemma~7.9. We first prove a scalar identity
+which avoids choosing representatives of orbits.
+
+\begin{lemma}[A weighted square on the original space]
+  \label{lem:gi_orbital}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.Motion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.Motion.one, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.normalized, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.bounded, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.measurable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.phase_eq}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.absolute, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.raw_integrable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.left_integrable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.right_integrable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.exchange}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.square, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.square_nonneg, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.integrate_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.integrate_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.disintegrate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.nonnegative}
+  \leanok
+  Let $G$ have unimodular Haar measure, let $(X,dx)$ be
+  $\sigma$-finite and suppose $p_g$ preserves integration on $X$.
+  Let the jointly measurable complex function $f(g,x)$ satisfy
+  $f(t,p_g x)=f(gt,x)$. Put
+  \[
+    u(x)=f(1,x),\qquad
+    m(x)=\int_G |f(g,x)|\,dg,\qquad
+    c(x)=\frac{\int_G f(g,x)\,dg}{m(x)}.
+  \]
+  Set $c=0$ if the mass vanishes or is infinite. If
+  $|f(g,x)|\,|u(x)|$ is integrable on $G\times X$, then
+  \[
+    \int_G\int_X f(g,x)\overline{u(x)}\,dx\,dg
+       =\int_X |c(x)|^2 |u(x)|m(x)\,dx\ \geq 0.
+  \]
+  The right integrand is zero when $u$ vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left invariance gives $c(p_g x)=c(x)$ and $|c|\leq1$.
+  The mass is finite almost everywhere on $\{u\ne0\}$.
+  In the integral over $G$ at fixed $x$ replace $f(g,x)$
+  by $c(x)|f(g,x)|$. The integral against $\overline u$
+  is unchanged. Substitute $p_{g^{-1}}x$ and invert $g$.
+  The new integrand is $c(x)|u(x)|\overline{f(g,x)}$.
+  All three integrands are bounded in modulus by the given
+  integrable function. Integrating over $G$ gives the formula.
+\end{proof}
+
+\begin{lemma}[Positive majorants in the aligned model]
+  \label{lem:gi_orbital_motion}
+  \uses{lem:sg_dist_coordinates,lem:sg_dist_source,thm:fock_schwartz,lem:sg_absolute}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.dominated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.vacuum_dominated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.momentum_dominated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.dense, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.rotated_dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.rotated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.rotated_one, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.rotated_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.rotated_continuous, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.values, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.jointly, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.kept, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.transport, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.preserves, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.pullback, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.motion}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.coefficient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.measurable_norm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.absolute_positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.absolute_dominated}
+  \leanok
+  In the aligned Schrödinger coordinates for an appearing diagram,
+  the source operators are pullbacks by volume-preserving linear maps.
+  There is a dense subspace of Schwartz functions $u$ for which
+  the product $|u(p_g x)|\,|u(x)|$ is integrable on the product
+  of the source group with the coordinate space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The source preserves both coordinate axes. Its half-density is
+  one by the determinant computation of
+  Lemma~\ref{lem:sg_dist_source}. Positivity of the vacuum coefficient
+  removes the phase. Joint measurability follows from strong continuity
+  of the oscillator and continuous evaluation in the space of bounded
+  continuous functions.
+
+  Take the subspace of $u$ majorized by a real nonnegative Schwartz
+  function $v$. It contains the vacuum and is stable under momentum
+  multiplication by $i\sqrt2\,\ell(x)$, since the new majorant can be
+  taken to be $(1+2\ell^2)v$. Apply Theorem~\ref{thm:fock_schwartz}.
+  The integral in $x$ of $v(p_g x)v(x)$ is the actual matrix
+  coefficient of the inverse rotation of $v$. It is integrable in
+  $g$ by Lemma~\ref{lem:sg_absolute}. Each product at fixed $g$
+  is integrable by Cauchy--Schwarz, so Fubini gives the assertion.
+\end{proof}
+
+\begin{theorem}[Semipositivity on the actual quotient]
+  \label{thm:gi_orbital_positive}
+  \uses{lem:gi_orbital,lem:gi_orbital_motion,prop:gi_rallis_haar}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.averaged, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.positive_form, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.haar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.zero_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.strict_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.strict_of_kernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.strict_of_simple}
+  \leanok
+  The Haar form on the full lift of the trivial representation
+  is positive semidefinite for every appearing diagram equipped
+  with a split frame and the indicated phases. Its zero-norm
+  Schwartz vectors are precisely the kernel of the averaged
+  bilinear pairing. If this kernel equals the closed span of
+  the source relations, the Haar form is a positive definite
+  invariant Hermitian form on the full lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the weighted square formula on the dense subspace of
+  Lemma~\ref{lem:gi_orbital_motion}, undo the compact rotation and
+  extend by continuity. The form already descends to the full
+  lift by source invariance. Cauchy--Schwarz identifies the
+  zero-norm space with its radical. Conjugation of the second
+  test vector and Hermitian symmetry identify this radical
+  with the kernel of the bilinear pairing.
+\end{proof}
+
+\begin{corollary}[Both rows of Lemma~7.9(d)]
+  \label{cor:gi_orbital_rows}
+  \uses{thm:gi_orbital_positive,prop:sg_vacuum}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.lower_strict}
+  \leanok
+  For every Siegel problem the Haar form on each upper lift is
+  positive definite. On each smaller quaternionic lift it is
+  positive semidefinite and becomes positive definite
+  if that full lift is irreducible.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the frame of the given parabolic. Irreducibility, which
+  is included in the upper family data, implies the kernel
+  identity by the nonvanishing vacuum argument of
+  Proposition~\ref{prop:sg_vacuum}. Apply
+  Theorem~\ref{thm:gi_orbital_positive} to both rows.
+\end{proof}

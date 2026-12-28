@@ -1,0 +1,137 @@
+\chapter{The Haar normalization of the outer induction}
+\label{chap:pt_haar}
+
+In Theorem 2.3 the same induction appears in the invariant form
+and in the character calculation. We give the relation between the
+two normalizations. All groups in this chapter are locally compact
+second countable Hausdorff groups with their Borel structures.
+
+\begin{proposition}[Fixing the Levi measure]
+  \label{prop:pt_normalize}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors, BMSZ.Theory.CharacterSpace.Parabolic.FactorModel, BMSZ.Theory.CharacterSpace.Parabolic.FactorModel.realization, BMSZ.Theory.CharacterSpace.Parabolic.FactorModel.formula}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors.pair, BMSZ.Theory.CharacterSpace.Parabolic.Factors.staged, BMSZ.Theory.CharacterSpace.Parabolic.Factors.continuous, BMSZ.Theory.CharacterSpace.Parabolic.Factors.openMap, BMSZ.Theory.CharacterSpace.Parabolic.Factors.homeo, BMSZ.Theory.CharacterSpace.Parabolic.Factors.proper, BMSZ.Theory.CharacterSpace.Parabolic.Factors.parabolic_haar, BMSZ.Theory.CharacterSpace.Parabolic.Factors.scale, BMSZ.Theory.CharacterSpace.Parabolic.Factors.normalized}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors.split_integral, BMSZ.Theory.CharacterSpace.Parabolic.Factors.decompose, BMSZ.Theory.CharacterSpace.Parabolic.Factors.dm, BMSZ.Theory.CharacterSpace.Parabolic.Factors.dm_haar, BMSZ.Theory.CharacterSpace.Parabolic.Factors.dm_normalized, BMSZ.Theory.CharacterSpace.Parabolic.Factors.chart, BMSZ.Theory.CharacterSpace.Parabolic.Factors.chart_measures, BMSZ.Theory.CharacterSpace.Parabolic.Factors.unique_measure}
+  \leanok
+  \uses{def:pt_model,lem:wf_haar_product,lem:wf_haar_factor}
+  Suppose $G$ is unimodular, $P,N$ are closed, $K$ is compact,
+  $G=PK$, and $M\times N\to P$ is a continuous bijection
+  $(m,n)\mapsto mn$ with $M$ normalizing $N$. Fix Haar measures
+  $dg,dk,dn$. There is a unique left Haar measure $dm$ on $M$
+  for which
+  \[
+    \int_G f(g)\,dg=\int_K\int_M\int_N f(mnk)\,dn\,dm\,dk
+    \qquad (f\in C_c(G)).
+  \]
+  Both Haar identities of Definition~\ref{def:pt_model} then
+  hold with $dp$ the image of $dm\,dn$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The open mapping argument of Lemma~\ref{lem:wf_haar_product}
+  makes multiplication a homeomorphism onto $P$, hence a proper
+  map into $G$. Start with any left Haar measure on $M$.
+  Left multiplication by $rt$ sends $(m,n)$ to
+  $(rm,(m^{-1}tm)n)$. Integrate first in $n$ and then in $m$.
+  This proves left invariance of the image on $P$.
+  Lemma~\ref{lem:wf_haar_factor} gives a positive scalar times
+  $dg$ for the second image. Divide the original Levi measure
+  by that scalar. Properness and compact support justify the
+  iterated integrals. Scaling $dm$ scales the image by exactly
+  the same constant. Testing on a nonnegative continuous bump
+  positive at the identity proves uniqueness.
+\end{proof}
+
+\begin{lemma}[A common choice of compact representatives]
+  \label{lem:pt_transversal}
+  \lean{BMSZ.Theory.InducedUnitary.Transversal.orbit, BMSZ.Theory.InducedUnitary.Transversal.same, BMSZ.Theory.InducedUnitary.Transversal.inhabited, BMSZ.Theory.InducedUnitary.Transversal.base, BMSZ.Theory.InducedUnitary.Transversal.invariant, BMSZ.Theory.InducedUnitary.Transversal.part, BMSZ.Theory.InducedUnitary.Transversal.factor, BMSZ.Theory.InducedUnitary.Transversal.translate}
+  \lean{BMSZ.Theory.InducedUnitary.Transversal.integral, BMSZ.Theory.InducedUnitary.Transversal.transport, BMSZ.Theory.InducedUnitary.Transversal.κ, BMSZ.Theory.InducedUnitary.Transversal.formula, BMSZ.Theory.InducedUnitary.Transversal.projection, BMSZ.Theory.InducedUnitary.Transversal.q, BMSZ.Theory.InducedUnitary.Transversal.split, BMSZ.Theory.InducedUnitary.Transversal.density, BMSZ.Theory.InducedUnitary.Transversal.weight, BMSZ.Theory.InducedUnitary.Transversal.jacobian, BMSZ.Theory.InducedUnitary.Transversal.decompose, BMSZ.Theory.InducedUnitary.Transversal.modulus}
+  \lean{BMSZ.Theory.InducedUnitary.scalar_unique, BMSZ.Theory.InducedUnitary.modulus_eq, BMSZ.Theory.InducedUnitary.haar_exists, BMSZ.Theory.InducedUnitary.ofHaar, BMSZ.Theory.InducedUnitary.ofHaar_modulus}
+  \leanok
+  \uses{lem:open_canonical_flag,lem:open_iwasawa_change,lem:wf_haar_factor,prop:induced_sections}
+  Under the hypotheses on $G,P,K$ above, put
+  $(R_a)_*dp=\delta_P(a)\,dp$ for $R_a(x)=xa$.
+  There are maps $q:G\to P$ and $\kappa:G\to K$ with
+  $q(x)\kappa(x)=x$ such that for all $g\in G$ and continuous
+  $f:K\to\mathbb R$,
+  \[
+    \int_K \delta_P(q(kg)) f(\kappa(kg))\,dk=\int_K f(k)\,dk.
+  \]
+  No Levi splitting is needed here.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the modulus by right $K$-invariance to a weight
+  $\delta$ on $G$. Its restriction to $P$ is fixed by the
+  right translate of $dp$, as one sees on a compact neighborhood
+  of positive finite measure. For each $r\in G$,
+  Lemma~\ref{lem:open_iwasawa_change} gives a measurable map
+  $b_r:K\to K$ with $P b_r(t)=P t r$ and
+  $(b_r)_*(\delta(tr)\,dt)=dk$.
+
+  Choose $r(x)$ once on each orbit $Kx$ and write
+  $x=t(x)r(x)$. Then $r(kg)=r(g)$ and $t(kg)=kt(g)$.
+  Put
+  \[
+     \kappa(x)=b_{r(x)}(t(x)),\qquad q(x)=x\kappa(x)^{-1}.
+  \]
+  The flag identity gives $q(x)\in P$ and
+  $\delta_P(q(x))=\delta(x)$. For fixed $g$, the change
+  $t=kt(g)$ preserves $dk$. Apply the pushforward identity
+  for $b_{r(g)}$ to finish. Only measurability on each
+  $K$-orbit enters the integral. We claim no regularity of
+  the auxiliary transversal on the whole of $G$.
+\end{proof}
+
+\begin{lemma}[The sign of the exponent]
+  \label{lem:pt_conjugation}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors.pair_mul, BMSZ.Theory.CharacterSpace.Parabolic.Factors.leviPart, BMSZ.Theory.CharacterSpace.Parabolic.Factors.levi_pair, BMSZ.Theory.CharacterSpace.Parabolic.Factors.levi, BMSZ.Theory.CharacterSpace.Parabolic.Factors.levi_continuous, BMSZ.Theory.CharacterSpace.Parabolic.Factors.project}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors.ambient_right, BMSZ.Theory.CharacterSpace.Parabolic.Factors.integration, BMSZ.Theory.CharacterSpace.Parabolic.Factors.integration_apply, BMSZ.Theory.CharacterSpace.Parabolic.Factors.twist, BMSZ.Theory.CharacterSpace.Parabolic.Factors.Scales, BMSZ.Theory.CharacterSpace.Parabolic.Factors.twist_continuous, BMSZ.Theory.CharacterSpace.Parabolic.Factors.twist_right, BMSZ.Theory.CharacterSpace.Parabolic.Factors.pair_right, BMSZ.Theory.CharacterSpace.Parabolic.Factors.density_pair}
+  \leanok
+  \uses{prop:pt_normalize,lem:pt_transversal}
+  Suppose $dm$ and $dn$ are also right invariant. If
+  $(n\mapsto m^{-1}nm)_*dn=\Delta(m)\,dn$,
+  then $\delta_P(mn)=\Delta(m)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the coordinates of Proposition~\ref{prop:pt_normalize}
+  the right translation by $mn$ sends $(l,r)$ to
+  $(lm,(m^{-1}rm)n)$. Its pushforward scales $dp$ by
+  $\Delta(m)$, proving the assertion. In particular the
+  character appearing in left covariance has positive
+  square root $\Delta(m)^{1/2}$ with this pushforward convention.
+\end{proof}
+
+\begin{theorem}[One representation in the two integrals]
+  \label{thm:pt_unitary_trace}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors.rho, BMSZ.Theory.CharacterSpace.Parabolic.Factors.rho_apply, BMSZ.Theory.CharacterSpace.Parabolic.Factors.rho_strong, BMSZ.Theory.CharacterSpace.Parabolic.Factors.rho_pair, BMSZ.Theory.CharacterSpace.Parabolic.Factors.Identifies, BMSZ.Theory.CharacterSpace.Parabolic.Factors.by_descent}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors.Identifies.eval, BMSZ.Theory.CharacterSpace.Parabolic.Factors.Identifies.eval_apply, BMSZ.Theory.CharacterSpace.Parabolic.Factors.Identifies.transport, BMSZ.Theory.CharacterSpace.Parabolic.Factors.Identifies.pull_section, BMSZ.Theory.CharacterSpace.Parabolic.Factors.Identifies.normalized, BMSZ.Theory.CharacterSpace.Parabolic.Factors.Identifies.smoothPair}
+  \lean{BMSZ.Theory.CharacterSpace.Parabolic.Factors.section_weight, BMSZ.Theory.CharacterSpace.Parabolic.Factors.picture, BMSZ.Theory.CharacterSpace.Parabolic.Factors.unitarizable, BMSZ.Theory.CharacterSpace.Parabolic.Factors.unitary_trace}
+  \leanok
+  \uses{lem:pt_conjugation,def:ps_full,prop:induced_change,thm:pt_formula}
+  Take a smooth pair $(X,Y)$ as in Definition~\ref{def:pt_model}
+  with the modulus of Lemma~\ref{lem:pt_conjugation}.
+  Assume the ordinary character rules of Theorem~\ref{thm:pt_formula}
+  on $X,Y$. If $X$ is unitarizable then $Y$ is unitarizable
+  and $\Theta_Y(f)=\Theta_X(f_P)$ for every test $f$.
+  A model given on a covering product can be used when its
+  fibre is continuously linearly identified with $X$ and its
+  action on the fibre descends to the indicated Levi action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The first projection $mn\mapsto m$ is a continuous homomorphism
+  by the product law. Transport the evaluations along the fibre
+  isomorphism. The half-density intertwines by
+  Lemma~\ref{lem:pt_conjugation}. Pulling any smooth covariant
+  function back along the inverse isomorphism proves fullness.
+  This uses only equality of the actions of representatives.
+
+  For an invariant positive definite form $B$ on $X$ take
+  $\int_K B(y(k),z(k))\,dk$. Compact evaluations separate
+  points by covariance. The two square roots give exactly
+  the multiplier of Lemma~\ref{lem:pt_transversal}. Apply
+  Proposition~\ref{prop:induced_change} for invariance and
+  Theorem~\ref{thm:pt_formula} to the same evaluation maps for
+  the character identity.
+\end{proof}

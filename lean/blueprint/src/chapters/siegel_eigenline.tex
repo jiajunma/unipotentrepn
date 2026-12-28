@@ -1,0 +1,52 @@
+\chapter{Nonfixed isotropic eigenlines}
+\label{chap:siegel_eigenline}
+
+\begin{lemma}[A nonfixed line and a reflection]
+  \label{lem:sg_eigenline_reflection}
+  \lean{BMSZ.Theory.SiegelEigenline.norm_ne, BMSZ.Theory.SiegelEigenline.unitary, BMSZ.Theory.SiegelEigenline.fixed, BMSZ.Theory.SiegelEigenline.orthogonal, BMSZ.Theory.SiegelEigenline.norm_mul, BMSZ.Theory.SiegelEigenline.line}
+  \lean{BMSZ.Theory.SiegelEigenline.projector, BMSZ.Theory.SiegelEigenline.self, BMSZ.Theory.SiegelEigenline.square, BMSZ.Theory.SiegelEigenline.apply, BMSZ.Theory.SiegelEigenline.fixes, BMSZ.Theory.SiegelEigenline.kills, BMSZ.Theory.SiegelEigenline.eigen, BMSZ.Theory.SiegelEigenline.rank_one_det, BMSZ.Theory.SiegelEigenline.det}
+  \lean{BMSZ.Theory.SiegelEigenline.reflection, BMSZ.Theory.SiegelEigenline.involutive, BMSZ.Theory.SiegelEigenline.adjoint, BMSZ.Theory.SiegelEigenline.det_reflection, BMSZ.Theory.SiegelEigenline.reflected, BMSZ.Theory.SiegelEigenline.remains, BMSZ.Theory.SiegelEigenline.second}
+  \leanok
+  Every nonidentity unitary matrix $Y$ has an eigenvector
+  $v$ of eigenvalue $z\ne1$. If $\det Y=1$ and $z=-1$,
+  there is another nonfixed eigenvector orthogonal to $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The nonzero image of $Y-I$ is stable and orthogonal to
+  all fixed vectors. Choose an eigenvector there. For the
+  second assertion set $P=vv^*/(v^*v)$. The reflection
+  $I-2P$ has determinant $-1$ by the rank-one determinant
+  identity. Thus $Y(I-2P)$ is a nonidentity unitary matrix
+  fixing $v$. A nonfixed eigenvector of this product is
+  orthogonal to $v$ and hence also an eigenvector of $Y$.
+\end{proof}
+
+\begin{proposition}[Paired projections]
+  \label{prop:sg_eigenline_pair}
+  \lean{BMSZ.Theory.SiegelEigenline.null, BMSZ.Theory.SiegelEigenline.quadratic, BMSZ.Theory.SiegelEigenline.null_vector, BMSZ.Theory.SiegelEigenline.nonzero, BMSZ.Theory.SiegelEigenline.alternating}
+  \lean{BMSZ.Theory.SiegelEigenline.negative, BMSZ.Theory.SiegelEigenline.choose}
+  \lean{BMSZ.Theory.SiegelEigenline.dual_self, BMSZ.Theory.SiegelEigenline.dual_square, BMSZ.Theory.SiegelEigenline.separated, BMSZ.Theory.SiegelEigenline.separated', BMSZ.Theory.SiegelEigenline.adjoint_eigen, BMSZ.Theory.SiegelEigenline.dual_eigen, BMSZ.Theory.SiegelEigenline.dual_kills}
+  \uses{lem:sg_eigenline_reflection,lem:sg_proper_quotient,lem:sg_witt_compact}
+  \leanok
+  Every nonidentity $Y\in H$ has a nonfixed eigenvector
+  $v$ satisfying $v^tJv=0$. If $J^*=J^{-1}$, the
+  projections $P$ and $P^\sharp$ are orthogonal
+  Hermitian idempotents satisfying
+  $YP=zP$ and $YP^\sharp=\overline zP^\sharp$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the alternating case every vector is isotropic.
+  Otherwise preservation of the bilinear form forces
+  a nonfixed eigenvector of nonzero square to have
+  eigenvalue $-1$. Take a second nonfixed orthogonal
+  eigenvector. If both have nonzero square, the
+  quadratic equation for an isotropic combination
+  has a complex root. This combination is nonzero
+  by Hermitian orthogonality and still has eigenvalue
+  $-1$. Finally $P^\sharp P=0$ follows by substituting
+  the rank-one formula. Apply the Hermitian adjoint
+  and then $\sharp$ to $YP=zP$ for the second
+  eigenprojection equation.
+\end{proof}

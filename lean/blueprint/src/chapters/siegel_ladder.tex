@@ -1,0 +1,70 @@
+\chapter{Existence of highest vectors on the compact group}
+\label{chap:siegel_ladder}
+
+\begin{lemma}[Paired weights]
+  \label{lem:sg_ladder_score}
+  \lean{BMSZ.Theory.SiegelLadder.w, BMSZ.Theory.SiegelLadder.on_left, BMSZ.Theory.SiegelLadder.on_right, BMSZ.Theory.SiegelLadder.action, BMSZ.Theory.SiegelLadder.projection, BMSZ.Theory.SiegelLadder.bracket_weight}
+  \lean{BMSZ.Theory.SiegelLadder.cartan_matrix, BMSZ.Theory.SiegelLadder.cartan, BMSZ.Theory.SiegelLadder.commute, BMSZ.Theory.SiegelLadder.pair_matrix, BMSZ.Theory.SiegelLadder.opposite}
+  \lean{BMSZ.Theory.SiegelLadder.level, BMSZ.Theory.SiegelLadder.sum_w, BMSZ.Theory.SiegelLadder.gain, BMSZ.Theory.SiegelLadder.gain_value, BMSZ.Theory.SiegelLadder.gain_positive, BMSZ.Theory.SiegelLadder.level_mem, BMSZ.Theory.SiegelLadder.level_comm, BMSZ.Theory.SiegelLadder.level_shift, BMSZ.Theory.SiegelLadder.level_diag}
+  \uses{lem:sg_propagation_lower,lem:sg_highest_bracket,prop:sg_infinitesimal_relations}
+  \leanok
+  Use a paired basis with $J^*=J^{-1}$ and write
+  $\bar k=m-1-k$, with indices starting at zero.
+  On either side set $w_k(i)=\delta_{ki}-\delta_{\bar k i}$
+  and $L=\sum_k\bar k A_{kk}$. Then
+  \[
+     [A_{kk},A_{ij}]=(w_k(i)-w_k(j))A_{ij},\qquad
+     [L,A_{ij}]=2(j-i)A_{ij}.
+  \]
+  For $i<j$ one also has
+  $[A_{ij},A_{ji}]=a_{ij}(A_{ii}-A_{jj})$
+  with $a_{ij}=1-\operatorname{sign}(b)\delta_{j,\bar i}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate on matrix units and apply $X\mapsto X-X^\sharp$.
+  On the left the reversed indices cancel the reversed
+  bracket. Sum the diagonal relations and use
+  $\sum_k\bar k w_k(i)=\bar i-i$.
+\end{proof}
+
+\begin{proposition}[Simultaneous extraction]
+  \label{prop:sg_ladder_peak}
+  \lean{BMSZ.Theory.SiegelLadder.spectrum, BMSZ.Theory.SiegelLadder.listed, BMSZ.Theory.SiegelLadder.finite, BMSZ.Theory.SiegelLadder.nonempty, BMSZ.Theory.SiegelLadder.maximum}
+  \lean{BMSZ.Theory.SiegelLadder.Diagonal, BMSZ.Theory.SiegelLadder.joint, BMSZ.Theory.SiegelLadder.simultaneous}
+  \lean{BMSZ.Theory.SiegelLadder.top}
+  \lean{BMSZ.Theory.SiegelLadder.fixed, BMSZ.Theory.SiegelLadder.cross, BMSZ.Theory.SiegelLadder.both, BMSZ.Theory.SiegelLadder.extract}
+  \uses{lem:sg_ladder_score}
+  \leanok
+  Every nonzero finite-dimensional space of extendible
+  functions stable under the derivatives on one side
+  contains a highest vector on that side. If both sides
+  act, the vector may be chosen highest on both.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take an eigenspace of $L$ with maximal real part of
+  the eigenvalue. The commuting diagonal operators
+  preserve it. Successively restricting to their
+  eigenspaces gives a common eigenvector. Each strict
+  raising operator annihilates the entire selected
+  eigenspace because it increases the real part of the
+  score. By commutation the right highest space of fixed
+  weight is stable for all left derivatives. Repeat the
+  argument on the left.
+\end{proof}
+
+\begin{lemma}[Termination of a lowering string]
+  \label{lem:sg_ladder_last}
+  \lean{BMSZ.Theory.SiegelLadder.chain, BMSZ.Theory.SiegelLadder.score, BMSZ.Theory.SiegelLadder.scored, BMSZ.Theory.SiegelLadder.chain_mem, BMSZ.Theory.SiegelLadder.chain_score, BMSZ.Theory.SiegelLadder.gain_ne, BMSZ.Theory.SiegelLadder.last}
+  \uses{prop:sg_ladder_peak}
+  \leanok
+  Let $f$ be a nonzero weight vector as above. For $i<j$
+  there is a last nonzero $A_{ji}^r f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The score of $A_{ji}^r f$, whenever nonzero, is that
+  of $f$ plus $2r(i-j)$. A finite-dimensional operator
+  has only finitely many eigenvalues.
+\end{proof}

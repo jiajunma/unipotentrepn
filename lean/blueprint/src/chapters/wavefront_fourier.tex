@@ -1,0 +1,115 @@
+\chapter{The averaged Fourier identity in parabolic descent}
+\label{chap:wavefront_fourier}
+
+We finish the linear argument of Appendix A with the measures
+of Proposition~\ref{prop:wf_fourier_bare}. The three independent
+integration variables on the descending side are the diagonal
+block $Y$, $k\in K$ and $R\in\mathfrak u$.
+
+\begin{lemma}[Invariance of the ambient measure]
+  \label{lem:wf_fourier_invariant}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.invariant_domain, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_haar_map, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.realConj, BMSZ.Theory.WavefrontRow.Incidence.Germs.realConj_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.realConj_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.realConj_haar, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_transform}
+  \leanok
+  \uses{prop:wf_fourier_real,prop:wf_fourier_related}
+  For any additive Haar measure on $\mathfrak g_{\mathbb R}$
+  the complex transform
+  \[
+    T\phi(X)=\int_{\mathfrak g_{\mathbb R}}
+       \phi(Y)e^{iB(Y,X)}\,dY
+  \]
+  satisfies $T\phi(\operatorname{Ad}(k)X)
+     =T(\phi\circ\operatorname{Ad}(k))(X)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact conjugation preserves the real Lie algebra.
+  In any continuous linear action of a compact group, the union
+  of the translates of the closed unit ball is compact, invariant
+  and contains an open ball. The pushforward of additive Haar
+  along each group element is a scalar multiple of Haar. Evaluating
+  on this set, of finite positive measure, gives scalar one.
+  Apply the resulting change of variables and invariance of $B$.
+\end{proof}
+
+\begin{lemma}[Absolute integration in the averaged identity]
+  \label{lem:wf_fourier_absolute}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.trace_frequency, BMSZ.Theory.WavefrontRow.Incidence.Germs.transform_in_coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.transform_extension, BMSZ.Theory.WavefrontRow.Incidence.Germs.transform_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.real_average}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.weight_majorant, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.joint, BMSZ.Theory.WavefrontRow.Incidence.Germs.switchFactors, BMSZ.Theory.WavefrontRow.Incidence.Germs.switch_preserving, BMSZ.Theory.WavefrontRow.Incidence.Germs.switch_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.fullSlice, BMSZ.Theory.WavefrontRow.Incidence.Germs.fullSlice_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.fullSlice_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.slice_transform}
+  \leanok
+  \uses{prop:wf_fourier_real,prop:wf_fourier_related}
+  On the descending side the integral of
+  $\phi(\operatorname{Ad}(k)(Y+R))e^{iB(Y,X)}$
+  is absolutely convergent over $\mathfrak l\times K\times\mathfrak u$.
+  For each $X\in\mathfrak l$, the integral of
+  $T\phi(\operatorname{Ad}(k)(X+N))$ is absolutely convergent over
+  $K\times\mathfrak u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $d=1+\dim_{\mathbb R}\mathfrak l$. If $b,c$ are the
+  majorants of Lemma~\ref{lem:wf_fourier_uniform} for the values
+  and the values times $\|Y\|^d$, respectively, then
+  \[
+    \big|\phi(\operatorname{Ad}(k)(Y+R))\big|
+    \le 2^d(1+\|Y\|)^{-d}\big(b(k,R)+c(k,R)\big).
+  \]
+  Separate $\|Y\|\le 1$ and $\|Y\|\ge 1$ to see this.
+  The right side is integrable. For the second assertion,
+  $T\phi$ restricted to the real Lie algebra is Schwartz
+  by the frequency change of Lemma~\ref{lem:wf_fourier_bilinear}.
+  Extend it to an ambient Schwartz function. Its values on the
+  real arguments in the second integral agree with those of
+  $T\phi$, and Proposition~\ref{prop:wf_fourier_related} applies.
+\end{proof}
+
+\begin{theorem}[Normalized Fourier restriction]
+  \label{thm:wf_fourier_slice}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.normalized_restriction, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalized_slice, BMSZ.Theory.WavefrontRow.Incidence.Germs.Fourier.actual, BMSZ.Theory.WavefrontRow.Incidence.Germs.Fourier.canonical}
+  \leanok
+  \uses{lem:wf_fourier_invariant,lem:wf_fourier_absolute,prop:wf_fourier_bare,prop:wf_fourier_related}
+  For any finite Borel measure $dk$ and the matched additive
+  measures, put $\psi(Y)=\int_{K\times\mathfrak u}
+       \phi(\operatorname{Ad}(k)(Y+R))\,dk\,dR$ on $\mathfrak l$.
+  Write $\widehat\phi=\operatorname{Re} T\phi$ and similarly
+  for $\psi$ on $\mathfrak l$. For every $X\in\mathfrak l$,
+  \[
+     \widehat\psi(X)
+       = \int_{K\times\mathfrak u}
+         \widehat\phi(\operatorname{Ad}(k)(X+N))\,dk\,dN .
+  \]
+  This supplies all the Fourier data of parabolic descent,
+  in particular for the normalized compact Haar measure of
+  Proposition~\ref{prop:wf_vertical_volume}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Insert $\psi$ into the complex transform on
+  $\mathfrak l$ and move the compact integral to the outside.
+  For each $k$ apply Proposition~\ref{prop:wf_fourier_bare}
+  to $\phi\circ\operatorname{Ad}(k)$. The first lemma identifies
+  the integrand and the second justifies both changes of order
+  and passage to the real part. Combine the result with inversion
+  and the two support statements of Proposition~\ref{prop:wf_fourier_real}.
+\end{proof}
+
+\begin{corollary}[The two expansion hypotheses]
+  \label{cor:wf_fourier_rates}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.expansions_of_normalized}
+  \leanok
+  \uses{thm:wf_fourier_slice,cor:wf_germ_shared,cor:wf_vertical_coordinates}
+  In a registered parabolic family, fix the same orbital measures,
+  local orbital charts, test maps and ordinary group change of
+  variables as in the germ argument. It suffices to give the
+  two independent single-group asymptotic expansions with the
+  matched real additive measures above and exponents $a$ and
+  $a+\dim_{\mathbb R}\mathfrak u$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use normalized compact Haar and the chosen additive Haar on
+  $\mathfrak u$. Proposition~\ref{prop:wf_vertical_volume}
+  gives the dilation degree. Theorem~\ref{thm:wf_fourier_slice}
+  supplies the linear Fourier data with precisely the two
+  additive measures occurring in the limits. The resulting
+  context is shared by all members of the family.
+\end{proof}

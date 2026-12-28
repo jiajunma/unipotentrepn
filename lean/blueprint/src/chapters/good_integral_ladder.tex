@@ -1,0 +1,124 @@
+\chapter{Harmonic representatives and the Haar radical}
+\label{chap:gi_ladder}
+
+The weighted square identity of Lemma~\ref{lem:gi_orbital}
+gives semipositivity. To prove strictness on a class it suffices
+to find a nonzero representative whose diagonal oscillator
+coefficient is nonnegative everywhere. This chapter gives a
+criterion on the source operators for doing this on a dense sum
+of finite-dimensional spaces.
+
+\begin{lemma}[Real creation words]
+  \label{lem:gi_ladder_number}
+  \uses{thm:heisenberg_model,thm:heisenberg_vacuum,thm:fock_schwartz}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.up, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.down, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.up_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.raise, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.raise_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.lower_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.up_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.down_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.up_down, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.down_vacuum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.up_comm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.down_comm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.commute}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.position_adj, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.momentum_adj, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.adjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.mirror, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.adjoint_down, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.separates}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.word, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.grade, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.grade_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.word_mem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.vacuum_mem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.grade_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.down_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.axis_up, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Frame, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.standard, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.sum_up, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.up_mem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.down_mem}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.number, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.number_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.step, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.word_number, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.euler, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.cutoff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.cutoff_step, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.cutoff_mono, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.grade_le, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.cutoff_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.algebraic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.from_grade, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.from_cutoff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.exists_cutoff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.down_algebraic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.momentum_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.dense}
+  \leanok
+  On the Schrödinger model set
+  \[
+     C(v)=\sqrt{2}\,(\langle v,x\rangle-\partial_v),\qquad
+     D(v)=\sqrt{2}\,(\langle v,x\rangle+\partial_v).
+  \]
+  These are adjoints and $[D(v),C(w)]=4\langle v,w\rangle$.
+  The spaces $H_r$ spanned by words of $r$ creations on the
+  vacuum are finite-dimensional and have dense sum. For a real
+  orthonormal frame $(e_i)$ and $u\in H_r$,
+  \[
+     \sum_i C(e_i)D(e_i)u=4r u .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the unitary translation and modulation
+  identities for the adjoints. The product rule gives the
+  commutator. It suffices to use coordinate axes in the words,
+  and each annihilation lowers the degree by one. The sum of
+  the spaces is stable under momentum multiplication, so
+  Theorem~\ref{thm:fock_schwartz} gives density. Commuting the
+  displayed operator through a creation adds four times that
+  creation by completeness of the frame.
+\end{proof}
+
+\begin{lemma}[Harmonic coefficient recurrence]
+  \label{lem:gi_ladder_step}
+  \uses{lem:gi_ladder_number}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.quadratic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.quadratic_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Harmonic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.harmonic_down, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.quadratic_up, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.quadratic_down, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.quadratic_adjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.harmonic_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step.lowerAt, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step.good, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step.descend, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step.number_image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step.recurrence, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.nonnegative_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.nonnegative_sum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Step.mixed}
+  \leanok
+  Write $C_i=C(e_i)$ and $D_i=D(e_i)$. Suppose $T$ has
+  nonnegative vacuum coefficient and
+  $TC_i=s_i C_iT+t_i TD_i$ with $s_i\geq0$ and $t_i$ real.
+  Call $u$ harmonic for this frame and these parameters if
+  $\sum_i t_iD_i^2u=0$. For harmonic $u\in H_r$,
+  \[
+     4r\langle Tu,v\rangle
+       =\sum_i s_i\langle T D_i u,D_i v\rangle .
+  \]
+  In particular $\langle Tu,u\rangle\geq0$ and
+  $\langle Tu,v\rangle=0$ for $v$ of lower degree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply $T$ to the number operator formula. The terms with
+  $t_i$ add up to zero and the remaining creations move to
+  the other argument by adjointness. Each $D_i u$ is still
+  harmonic since the annihilations commute. Induct on the
+  degree starting with the vacuum for the first assertion
+  and the annihilation of the vacuum for the second.
+\end{proof}
+
+\begin{lemma}[Minimal representatives]
+  \label{lem:gi_ladder_minimal}
+  \uses{lem:gi_ladder_step}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.component, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.smaller, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.lost, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.lost_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Minimal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.representative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.minimal_unique, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.minimal_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.representative_sum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Minimal.fixed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Minimal.harmonic}
+  \leanok
+  Let $N$ be any complex subspace of the Schwartz space.
+  Call $u\in H_r$ minimal if it is orthogonal to
+  $H_r\cap(N+\sum_{j<r}H_j)$. Every algebraic class modulo $N$
+  is a finite sum of classes of minimal vectors. A unitary operator
+  preserving the grades and acting trivially modulo $N$ fixes
+  each minimal vector. If
+  \[
+     \sum_i t_i C_i^2 H_m \subset N+\sum_{j<m+2}H_j
+     \qquad(m\geq0),
+  \]
+  every minimal vector is harmonic for these parameters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the top degree subtract the orthogonal projection to the
+  indicated intersection, which is finite-dimensional. Modulo
+  $N$ its contribution has smaller degree, so iterate.
+  A unitary translate of a minimal vector differs from it by
+  an element of the intersection. Orthogonality and equality of
+  norms make this difference zero. For $r\geq2$ use
+  $m=r-2$ and take adjoints. The resulting contraction of $u$
+  lies in $H_m$ and is orthogonal to $H_m$. For $r<2$ it
+  vanishes directly.
+\end{proof}
+
+\begin{proposition}[A simultaneous choice of test vector]
+  \label{prop:gi_ladder}
+  \uses{lem:gi_ladder_minimal,lem:gi_ladder_step}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Rotates, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Rotates.fixed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Factors, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Factors.remove, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Factors.good, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Factors.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Factors.mixed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.off_diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.nonnegative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.witness}
+  \leanok
+  For each algebraic class modulo $N$ there is a single
+  representative $v$ such that $\langle Tv,v\rangle\geq0$
+  whenever $T,T^{-1}$ both admit the following factorization.
+  The two outside factors are unitary, preserve the grades and
+  act trivially modulo $N$. The middle factor satisfies the
+  recurrence hypotheses of Lemma~\ref{lem:gi_ladder_step} and
+  its parameters satisfy the quadratic inclusion of
+  Lemma~\ref{lem:gi_ladder_minimal}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $v$ as a sum of minimal vectors of distinct degrees.
+  These are fixed by the outside factors. In the pairing of
+  two distinct degrees use Lemma~\ref{lem:gi_ladder_step}
+  in descending order, passing to the inverse and conjugating
+  if necessary. Only the nonnegative diagonal terms remain.
+\end{proof}

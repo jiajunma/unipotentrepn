@@ -1,0 +1,61 @@
+\chapter{Generation of the compact group and the three length bounds}
+\label{chap:siegel_generation}
+
+\begin{lemma}[A rotation of one eigenpair]
+  \label{lem:sg_generation_log}
+  \lean{BMSZ.Theory.SiegelGeneration.exp_mul, BMSZ.Theory.SiegelGeneration.imaginary}
+  \lean{BMSZ.Theory.SiegelGeneration.exp_vector, BMSZ.Theory.SiegelGeneration.logarithm, BMSZ.Theory.SiegelGeneration.real, BMSZ.Theory.SiegelGeneration.maps, BMSZ.Theory.SiegelGeneration.annihilates, BMSZ.Theory.SiegelGeneration.preserves}
+  \uses{prop:sg_eigenline_pair,lem:sg_infinitesimal_axis}
+  \leanok
+  With the notation of Proposition~\ref{prop:sg_eigenline_pair},
+  set $X=\log(z)(P-P^\sharp)$. Then $X^\sharp=X^*=-X$.
+  The rotation $\exp X$ agrees with $Y$ on the line of
+  $v$ and fixes every vector fixed by $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The eigenvalue has modulus one, so the principal logarithm
+  is purely imaginary, including at $z=-1$. For $XT=aT$,
+  differentiation shows that $e^{(1-t)a}\exp(tX)T$ is
+  constant. Apply this identity to rank-one projections.
+  Both projections annihilate the fixed subspace by the
+  adjoints of the eigenprojection equations.
+\end{proof}
+
+\begin{proposition}[Products of compact exponentials]
+  \label{prop:sg_generation}
+  \lean{BMSZ.Theory.SiegelGeneration.fix, BMSZ.Theory.SiegelGeneration.fix_iff, BMSZ.Theory.SiegelGeneration.divide, BMSZ.Theory.SiegelGeneration.enlarge, BMSZ.Theory.SiegelGeneration.defect, BMSZ.Theory.SiegelGeneration.decrease, BMSZ.Theory.SiegelGeneration.generated, BMSZ.Theory.SiegelGeneration.standard}
+  \uses{lem:sg_generation_log,prop:sg_eigenline_pair}
+  \leanok
+  Every element of the defining group $H$ with
+  $J^*=J^{-1}$ is a finite product of real compact
+  exponentials.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If $Y\ne1$ choose a nonfixed isotropic eigenline and
+  the rotation $R$ of Lemma~\ref{lem:sg_generation_log}.
+  The fixed subspace of $R^{-1}Y$ contains that of $Y$
+  and also the chosen line, so its codimension is strictly
+  smaller. Induct on the codimension.
+\end{proof}
+
+\begin{theorem}[The three compact branches of Lemma 7.9]
+  \label{thm:sg_generation_rows}
+  \lean{BMSZ.Theory.SiegelGeneration.highest, BMSZ.Theory.SiegelGeneration.row, BMSZ.Theory.SiegelGeneration.transitions, BMSZ.Theory.SiegelGeneration.bounds, BMSZ.Theory.SiegelGeneration.rallis, BMSZ.Theory.SiegelGeneration.exact_length}
+  \uses{prop:sg_generation,thm:sg_orthogonal_rows}
+  \leanok
+  For every Siegel problem of type $C,M,D^*$
+  the transition graph and the single-series length
+  bounds follow from the defining data. With the
+  Casselman--Wallach closed-range input the Rallis
+  identification and the exact lengths follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:sg_generation} supplies the
+  generation condition in Theorem~\ref{thm:sg_orthogonal_rows}.
+  This discharges the compact highest-weight list in
+  Theorem~\ref{thm:sg_basis_rows} and all the transition
+  hypotheses in these three branches.
+\end{proof}

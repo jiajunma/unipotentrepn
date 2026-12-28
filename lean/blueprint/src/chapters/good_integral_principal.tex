@@ -33,16 +33,17 @@
 \begin{proposition}[Exact scope of the remaining principal series theorems]
   \label{prop:gi_principal_groups}
   \lean{BMSZ.Theory.GoodIntegral.Actual.NeedsLength, BMSZ.Theory.GoodIntegral.Actual.no_tube_length}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.orthogonal_only, BMSZ.Theory.GoodIntegral.Actual.nonorthogonal_bounds}
   \lean{BMSZ.Theory.GoodIntegral.Actual.linearEndpoint, BMSZ.Theory.GoodIntegral.Actual.no_linear_length}
   \lean{BMSZ.LocalData.principalGroups, BMSZ.LocalData.scalarSeries, BMSZ.LocalAssumptions.closedRange, BMSZ.LocalAssumptions.principalLength}
   \lean{BMSZ.Theory.GoodIntegral.Actual.principalList, BMSZ.Theory.GoodIntegral.Actual.principal_iff, BMSZ.Theory.GoodIntegral.Actual.verified_group, BMSZ.Theory.GoodIntegral.Actual.from_group, BMSZ.Theory.GoodIntegral.Actual.endpoint_group, BMSZ.Theory.GoodIntegral.Actual.group_comparison, BMSZ.Theory.GoodIntegral.Actual.by_groups, BMSZ.Theory.GoodIntegral.Actual.empty_comparisons, BMSZ.Theory.GoodIntegral.Actual.no_other_groups}
   \lean{BMSZ.Theory.GoodIntegral.Actual.no_other_lengths, BMSZ.Theory.GoodIntegral.Actual.no_endpoint_length, BMSZ.Theory.GoodIntegral.Actual.of_groups}
   \leanok
-  \uses{prop:gi_principal,prop:gi_pair_list,lem:sg_registered_scope,thm:gi_circle_rallis,thm:gi_small_D_rallis,thm:gi_tube_complete,prop:sg_scope_local}
+  \uses{prop:gi_principal,prop:gi_pair_list,lem:sg_registered_scope,thm:gi_circle_rallis,thm:gi_small_D_rallis,thm:gi_tube_complete,thm:sg_generation_rows,prop:sg_scope_local}
   For the normalized flags $Q_i$ with ambient groups $R_i$ let
   \[
      \mathcal R=\{R_i\mid i\text{ is a flag index}\},\qquad
-     \mathcal S=\{Q_i\mid \star_i\ne C^*,\quad
+     \mathcal S=\{Q_i\mid \star_i\in\{B,D\},\quad
         (\star_i,k_i)\ne(D,2)\}.
   \]
   The principal series list requests precisely closed images for
@@ -60,7 +61,9 @@
   Theorem~\ref{thm:gi_circle_rallis} on the actual upper map.
   For $D$ use Theorem~\ref{thm:gi_small_D_rallis}.
   At all larger $C^*$ ranks obtain the scalar bound directly
-  from Theorem~\ref{thm:gi_tube_complete}. On each remaining
+  from Theorem~\ref{thm:gi_tube_complete}. In types $C,M,D^*$
+  apply Theorem~\ref{thm:sg_generation_rows} to the actual
+  compact group. On each remaining
   flag apply the length argument of
   Proposition~\ref{prop:gi_principal} to its displayed scalar
   factors as in Proposition~\ref{prop:sg_scope_local}. Use the

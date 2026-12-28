@@ -1,0 +1,91 @@
+\chapter{Real diagonal motion and harmonic tests}
+\label{chap:gi_ladder_axis}
+
+\begin{lemma}[Pullback in a principal frame]
+  \label{lem:gi_ladder_pull}
+  \uses{lem:gi_ladder_number,lem:gi_ladder_step}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Pullback, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Pullback.derivative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Pullback.ground, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Pullback.fixed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Pullback.rotate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Pullback.rotate_word, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Pullback.rotates}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.sech, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.tanh, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.first_identity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.second_identity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Axis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Axis.move, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Axis.step}
+  \leanok
+  Suppose $T$ acts by pullback along a real linear isomorphism $P$.
+  If $P$ is orthogonal, $T$ preserves the grades.
+  If $P$ is symmetric with $Pe_i=a_i e_i$ in an orthonormal
+  frame, $a_i>0$, then $T$ satisfies the recurrence hypothesis of
+  Lemma~\ref{lem:gi_ladder_step} with
+  \[
+     s_i=\frac{2a_i}{1+a_i^2},\qquad
+     t_i=\frac{a_i^2-1}{1+a_i^2}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the orthogonal case the Gaussian is fixed, and the chain
+  rule gives $T C(v)=C(P^{-1}v)T$. In the symmetric case it gives
+  $T C(e_i)=s_i C(e_i)T+t_i T D(e_i)$ by
+  $s_i+a_it_i=a_i$ and $a_i s_i-t_i=1$.
+  The vacuum coefficient integrates a product of two real
+  Gaussians with equal normalizing constants.
+\end{proof}
+
+\begin{lemma}[The tangent relation in a closed quotient]
+  \label{lem:gi_ladder_flow}
+  \uses{lem:gi_ladder_number,lem:gi_ladder_minimal}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.coordinate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.coordinate_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.difference, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.velocity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.drift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.drift_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.relation}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Flow, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Flow.at_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Flow.weak, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Flow.vanishes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Flow.top, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Ladder.Axis.factors}
+  \leanok
+  Let $N$ be a closed subspace of the Schwartz space and set
+  $Vx=\sum_i t_i\langle e_i,x\rangle e_i$. Suppose $p_0=1$,
+  $\partial_s p_s x=V p_s x$, and the pullbacks by $p_s$ are
+  strongly continuous and act as the identity modulo $N$.
+  Then $\sum_i t_i C_i^2 H_m\subset N+\sum_{j<m+2} H_j$.
+  Consequently the middle factor of the previous lemma and
+  orthogonal outside factors acting as the identity modulo $N$
+  give a factorization as in Proposition~\ref{prop:gi_ladder}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the whole Schwartz space the commutator formula gives
+  \[
+     C_i^2-D_i^2=-8\langle e_i,x\rangle\partial_{e_i}-4 .
+  \]
+  For each point evaluation the derivative of the pullback of $u$
+  equals the pullback of $x\mapsto du_x(Vx)$. This last curve is
+  continuous. The fundamental theorem of calculus against point
+  evaluations gives the derivative against all continuous linear
+  forms. Those from the quotient have zero derivative, so
+  $x\mapsto du_x(Vx)$ belongs to $N$ by dual separation.
+  Multiply the formula by $t_i$ and sum. The trace term stays in
+  $H_m$ and the double annihilations give lower degrees.
+\end{proof}
+
+\begin{proposition}[Strict positivity on the algebraic classes]
+  \label{prop:gi_ladder_integral}
+  \uses{prop:gi_ladder,lem:gi_ladder_flow,lem:gi_ladder_pull,lem:gi_orbital_motion}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.quotient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.nullSpace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.quotient_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.relation_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.operator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.congruent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.inverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.Decomposes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.diagonal_cont, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.diagonal_value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.diagonal_one, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.norm_integrable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.haar_formula, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.strict_test, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.strict_algebraic}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.matrix, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.from_source, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.traced, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.RealFactors, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.decompose}
+  \leanok
+  Use the actual oscillator for an appearing pair, with its fixed
+  phase and a Schrödinger chart aligned with the doubled space.
+  Write $P_g$ for the real position matrix giving the pullback
+  by $g$ in the source group. Suppose each $g$ is a product $lcr$
+  where $P_l,P_r$ are orthogonal, $P_c$ is symmetric positive and
+  the motion of Lemma~\ref{lem:gi_ladder_flow}, with parameters from
+  $P_c$, comes from a continuous path in the source.
+  The averaged form on the full quotient is strictly positive on
+  every nonzero class represented by a finite sum of creation words
+  in this chart.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take $N$ to be the kernel of the actual quotient map after
+  undoing the change of chart. Each source operator acts trivially
+  modulo $N$ by definition. Its action in the chart is pullback
+  with no extra scalar. The previous lemmas and
+  Proposition~\ref{prop:gi_ladder} give a common representative
+  $v$ with nonnegative diagonal coefficient on the entire source.
+  Its coefficient is continuous, absolutely integrable by the
+  oscillator estimate, and has value $\|v\|_2^2>0$ at the identity.
+  The Haar measure is positive on every nonempty open set, so the
+  descended form is positive on this class.
+\end{proof}

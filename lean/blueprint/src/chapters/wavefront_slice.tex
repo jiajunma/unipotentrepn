@@ -1,0 +1,82 @@
+\chapter{Schwartz descent to the real Levi subalgebra}
+\label{chap:wavefront_slice}
+
+We retain the notation of Proposition~\ref{prop:wf_fourier_witt}.
+In particular, $\mathfrak l$ denotes the actual real diagonal
+blocks, viewed as a subspace of the ambient matrix space $E$.
+
+\begin{lemma}[Uniform differentiation]
+  \label{lem:wf_fourier_uniform}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.jet, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.value}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.derivative_under, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.derivative, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.iterated, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.mean, BMSZ.Theory.WavefrontRow.Incidence.Germs.UniformFamily.mean_apply}
+  \leanok
+  Let $F_p$ be smooth functions on a finite-dimensional real
+  normed space, with measurable derivatives in the parameter $p$.
+  Suppose each $\|x\|^k\|D^n F_p(x)\|$ is bounded uniformly in
+  $x$ by an integrable function of $p$. Then the integral of
+  $F_p$ is Schwartz and its derivatives are obtained under
+  the integral.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply dominated differentiation to $D^n F_p$, using the
+  bound of order $n+1$ and exponent zero. The isometry
+  which separates the first argument of a multilinear map
+  commutes with integration. Induction identifies all iterated
+  derivatives. The integral of each weighted majorant gives
+  the required Schwartz bound.
+\end{proof}
+
+\begin{lemma}[Variable affine restrictions]
+  \label{lem:wf_fourier_affine}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.affinePull, BMSZ.Theory.WavefrontRow.Incidence.Germs.affine_jet, BMSZ.Theory.WavefrontRow.Incidence.Germs.affine_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.weight_jet, BMSZ.Theory.WavefrontRow.Incidence.Germs.weight_arithmetic, BMSZ.Theory.WavefrontRow.Incidence.Germs.affine_uniform}
+  \leanok
+  \uses{lem:wf_fourier_uniform}
+  Let $A_p$ and $b_p$ depend continuously on $p$ in a
+  second-countable parameter space with a Borel measure.
+  Assume $\|A_p\|\le M$. Put $z=A_p x+b_p$ and suppose
+  \[
+    \|x\|\le D(1+\|z\|),\qquad
+    0<w(p)\le B(1+\|z\|),\qquad w^{-d}\in L^1.
+  \]
+  If $\phi$ is Schwartz then $F_p(x)=\phi(z)$ satisfies
+  the hypotheses of Lemma~\ref{lem:wf_fourier_uniform}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The derivative $D^n\phi(z)$ composed in each slot with $A_p$
+  is continuous in $p$ and has norm at most
+  $M^n\|D^n\phi(z)\|$. Multiply the estimate by
+  $\|x\|^k w(p)^d$. The result is bounded by
+  $D^k B^d M^n\sup_z (1+\|z\|)^{k+d}\|D^n\phi(z)\|$.
+\end{proof}
+
+\begin{proposition}[The slice test function]
+  \label{prop:wf_fourier_related}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_act, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_matrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_prod}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.leviConj, BMSZ.Theory.WavefrontRow.Incidence.Germs.strictConj, BMSZ.Theory.WavefrontRow.Incidence.Germs.leviConj_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.strictConj_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.bounded_action, BMSZ.Theory.WavefrontRow.Incidence.Germs.leviConj_bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.slice_add, BMSZ.Theory.WavefrontRow.Incidence.Germs.slice_uniform, BMSZ.Theory.WavefrontRow.Incidence.Germs.slice_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.slice_related}
+  \leanok
+  \uses{lem:wf_fourier_affine,lem:wf_fourier_extension,prop:wf_vertical_volume,lem:wf_vertical_projection}
+  For every $\phi\in\mathcal S(E)$ there is a
+  $\psi\in\mathcal S(E)$ such that on $\mathfrak l$
+  \[
+    \psi(X)=\int_{K\times\mathfrak u}
+      \phi(\operatorname{Ad}(k)(X+R))\,dk\,dR .
+  \]
+  The integral is absolute for any finite Borel measure
+  $dk$ on $K$ and any additive Haar measure on $\mathfrak u$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take $p=(k,R)$ and $z=\operatorname{Ad}(k)(X+R)$.
+  Conjugation is continuous in operator norm by the matrix
+  product formula, so its restriction to the diagonal blocks
+  has uniformly bounded norm by compactness. The two block
+  estimates of Lemma~\ref{lem:wf_vertical_projection} bound
+  both $\|X\|$ and $\|R\|$ by constants times $\|z\|$.
+  Take $w=1+\|R\|$ and $d=1+\dim_{\mathbb R}\mathfrak u$.
+  The radial estimate of Proposition~\ref{prop:wf_vertical_volume}
+  supplies integrability. Apply Lemma~\ref{lem:wf_fourier_affine}
+  and extend the resulting Schwartz function from $\mathfrak l$
+  using Lemma~\ref{lem:wf_fourier_extension}.
+\end{proof}

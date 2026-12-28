@@ -1,0 +1,82 @@
+\chapter{Fourier inversion in the real trace pairing}
+\label{chap:wavefront_inversion}
+
+In the convention of JAMS, Appendix A, p.~93, (A.1), take
+$B(X,Y)=\operatorname{Re}\operatorname{tr}(XY)$.
+The dual coordinate of $Y$ is $X\mapsto i B(X,Y)$.
+We keep the positive sign in $\exp(iB(X,Y))$, and the two
+additive Haar measures remain free to satisfy the subsequent
+slice normalization.
+
+\begin{lemma}[Extension from a real subspace]
+  \label{lem:wf_fourier_extension}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.decay_along, BMSZ.Theory.WavefrontRow.Incidence.Germs.firstFactor, BMSZ.Theory.WavefrontRow.Incidence.Germs.secondFactor, BMSZ.Theory.WavefrontRow.Incidence.Germs.product_decay, BMSZ.Theory.WavefrontRow.Incidence.Germs.exterior, BMSZ.Theory.WavefrontRow.Incidence.Germs.exterior_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.schwartz_extension}
+  \leanok
+  A complex Schwartz function on a real subspace $S$ of a
+  finite-dimensional Euclidean space $E$ extends to a Schwartz
+  function on $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For Schwartz functions $f,g$, the product
+  $(x,y)\mapsto f(x)g(y)$ is Schwartz in the maximum norm.
+  The iterated derivative bound for a pullback by a linear map
+  $L$ multiplies the bound at $Lx$ by at most $\|L\|^n$.
+  Apply this to the two projections. In each term of Leibniz's
+  formula use the weighted derivative bound with exponent $k$
+  on the factor whose argument has larger norm, and exponent
+  zero on the other factor. Sum the finitely many bounds.
+  Choose a linear complement of $S$ and a smooth compact bump
+  on it with value one at zero. Pull this product back by the
+  linear splitting of $E$.
+\end{proof}
+
+\begin{lemma}[Bilinear inversion and normalization]
+  \label{lem:wf_fourier_bilinear}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency, BMSZ.Theory.WavefrontRow.Incidence.Germs.phase_inversion, BMSZ.Theory.WavefrontRow.Incidence.Germs.haar_inversion, BMSZ.Theory.WavefrontRow.Incidence.Germs.subspace_inversion}
+  \leanok
+  \uses{lem:wf_fourier_extension}
+  Suppose $B$ is a real bilinear form on $E$ whose restriction
+  to $S$ has zero right kernel. For any additive Haar measure
+  $\mu$ on $S$ and $f\in C_c^\infty(E,\mathbb R)$ there exists
+  an ambient complex Schwartz function $\phi$ with
+  \[
+    \int_S\phi(X)e^{iB(X,Y)}\,d\mu(X)=f(Y)\quad (Y\in S).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Riesz duality there is a linear $U:S\to S$ with
+  $2\pi\langle X,UY\rangle=B(X,Y)$. The kernel hypothesis and
+  finite dimension make $U$ invertible. Apply the usual Fourier
+  transform on $S$ to $f|_S\circ U^{-1}$. Inversion at $UY$ gives
+  the displayed identity for Euclidean volume. Write $\mu$ as
+  $c$ times that volume, with $c>0$, and divide the transformed
+  function by $c$. Lemma~\ref{lem:wf_fourier_extension} supplies
+  an ambient extension.
+\end{proof}
+
+\begin{proposition}[Ambient transforms on the real Lie algebra]
+  \label{prop:wf_fourier_real}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.realLie, BMSZ.Theory.WavefrontRow.Incidence.Germs.tracePhase, BMSZ.Theory.WavefrontRow.Incidence.Germs.tracePhase_right, BMSZ.Theory.WavefrontRow.Incidence.Germs.pairing_symmetric, BMSZ.Theory.WavefrontRow.Incidence.Germs.pairing_invariant, BMSZ.Theory.WavefrontRow.Incidence.Germs.ambientHaar, BMSZ.Theory.WavefrontRow.Incidence.Germs.ambient_supported, BMSZ.Theory.WavefrontRow.Incidence.Germs.real_inversion}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.diagonal_add, BMSZ.Theory.WavefrontRow.Incidence.Germs.diagonal_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.realBlocks, BMSZ.Theory.WavefrontRow.Incidence.Germs.blocks_supported, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrix_supported, BMSZ.Theory.WavefrontRow.Incidence.Germs.SliceFormula, BMSZ.Theory.WavefrontRow.Incidence.Germs.Fourier.of_slice}
+  \leanok
+  \uses{thm:cartan,lem:wf_fourier_bilinear,prop:wf_vertical_volume,prop:wf_germ_tests}
+  The trace phase is symmetric and invariant. It has zero
+  right kernel on the real Lie algebra. For the measures pushed
+  into the matrix space from that real Lie algebra and the real
+  block subalgebra, both support assertions and the inversion
+  assertion in the Fourier data follow. Only the slice formula
+  remains as a Fourier input at this stage.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Symmetry and invariance follow by cyclicity of trace and
+  invariance under conjugation. For a nonzero real $Y$ the real
+  element $\theta Y$ satisfies $B(\theta Y,Y)<0$ by the Cartan
+  trace inequality. Apply Lemma~\ref{lem:wf_fourier_bilinear}
+  to the real Lie subspace. The real diagonal blocks form a
+  real subspace by linearity of the dual block and compatibility
+  with the real structure. Pushing the two measures forward
+  along the inclusions gives the asserted supports.
+\end{proof}

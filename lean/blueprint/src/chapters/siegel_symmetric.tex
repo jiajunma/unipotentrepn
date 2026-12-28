@@ -1,0 +1,60 @@
+\chapter{Symmetric matrix fields and the Fischer test}
+\label{chap:siegel_symmetric}
+
+\begin{lemma}[The leading diagonal monomial]
+  \label{lem:sg_symmetric_pivot}
+  \lean{BMSZ.Theory.SiegelSymmetric.Slot, BMSZ.Theory.SiegelSymmetric.Exponents, BMSZ.Theory.SiegelSymmetric.diagonal, BMSZ.Theory.SiegelSymmetric.Pivot, BMSZ.Theory.SiegelSymmetric.Symmetric, BMSZ.Theory.SiegelSymmetric.difference, BMSZ.Theory.SiegelSymmetric.opposite_difference, BMSZ.Theory.SiegelSymmetric.field_difference, BMSZ.Theory.SiegelSymmetric.symmetric}
+  \lean{BMSZ.Theory.SiegelSymmetric.pivot, BMSZ.Theory.SiegelSymmetric.excludes}
+  \lean{BMSZ.Theory.SiegelSymmetric.Highest, BMSZ.Theory.SiegelSymmetric.Pure, BMSZ.Theory.SiegelSymmetric.pure, BMSZ.Theory.SiegelSymmetric.read_degree, BMSZ.Theory.SiegelSymmetric.same_lead, BMSZ.Theory.SiegelSymmetric.subtract, BMSZ.Theory.SiegelSymmetric.unique}
+  \uses{lem:gi_skew_leading}
+  \leanok
+  For the symplectic targets, use a full matrix of
+  polynomial variables $X_{ij}$ and the subspace
+  $\partial_{ij}p=\partial_{ji}p$. Let $D_{ij}$ denote
+  simultaneous row and column replacement. A nonzero polynomial
+  in this subspace annihilated by $D_{ij}$ for $i<j$
+  and of prescribed diagonal weight is unique up to
+  scalar. All its diagonal weights are even.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a monomial of maximal total degree in diagonal
+  variables. Replacing an occurrence of $X_{ij}$,
+  $i<j$, with $X_{ii}$ would increase that degree.
+  The two possible diagonal contributions from
+  $D_{ij}$ are equal, by symmetry of the partial
+  derivatives. All other contributions vanish by the
+  maximality argument of Lemma~\ref{lem:gi_skew_leading}.
+  Thus all variables of this monomial are diagonal.
+  Their exponents are half the corresponding weights.
+  Subtract a multiple matching the leading coefficient
+  and apply the same argument again.
+\end{proof}
+
+\begin{proposition}[The symmetric relative line]
+  \label{prop:sg_symmetric_fischer}
+  \lean{BMSZ.Theory.SiegelSymmetric.Supported, BMSZ.Theory.SiegelSymmetric.Relative, BMSZ.Theory.SiegelSymmetric.outside, BMSZ.Theory.SiegelSymmetric.support, BMSZ.Theory.SiegelSymmetric.Relative.highest}
+  \lean{BMSZ.Theory.SiegelSymmetric.inherited, BMSZ.Theory.SiegelSymmetric.principal_line}
+  \lean{BMSZ.Theory.SiegelSymmetric.highest_one, BMSZ.Theory.SiegelSymmetric.highest_mul, BMSZ.Theory.SiegelSymmetric.supported_mul, BMSZ.Theory.SiegelSymmetric.head, BMSZ.Theory.SiegelSymmetric.lower, BMSZ.Theory.SiegelSymmetric.Minors, BMSZ.Theory.SiegelSymmetric.Minors.highest, BMSZ.Theory.SiegelSymmetric.Minors.principal, BMSZ.Theory.SiegelSymmetric.Minors.positive}
+  \uses{lem:sg_symmetric_pivot,prop:gi_fischer_test}
+  \leanok
+  Suppose $\phi_j$ are nonzero symmetric relative
+  invariants of the initial $j$ rows, of diagonal
+  weight two there. If
+  $\partial_{ii}\phi_{i+1}=\phi_i$, then for every
+  product $p$ of the nested invariants
+  \[
+    \Re\langle\partial_{ii}(\phi_{i+1}p),\phi_i p\rangle_F>0.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The self-adjoint fields
+  $(X_{ij}-X_{ji})(\partial_{ij}-\partial_{ji})$
+  ensure that the joint Fischer eigenspace remains in the
+  symmetric subspace. Restrict to the active initial rows.
+  Raising operators kill the relative invariant and
+  the diagonal fields act with eigenvalue two. Hence
+  the joint eigenspace is the highest line from the
+  preceding lemma. Apply Proposition~\ref{prop:gi_fischer_test}.
+\end{proof}

@@ -1,0 +1,97 @@
+\chapter{The real Witt coordinates of the Fourier slice}
+\label{chap:wavefront_witt}
+
+We use the actual isotropic subspace and the Cartan involution
+$\theta$ of the given real form. Let $\mathfrak l$ denote the real
+diagonal blocks and let $\mathfrak u$ have the meaning of
+Proposition~\ref{prop:wf_vertical_volume}.
+
+\begin{lemma}[Three block projections]
+  \label{lem:wf_fourier_axes}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.firstAxis, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleAxis, BMSZ.Theory.WavefrontRow.Incidence.Germs.lastAxis, BMSZ.Theory.WavefrontRow.Incidence.Germs.firstAxis_coord, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleAxis_coord, BMSZ.Theory.WavefrontRow.Incidence.Germs.lastAxis_coord, BMSZ.Theory.WavefrontRow.Incidence.Germs.axes_sum, BMSZ.Theory.WavefrontRow.Incidence.Germs.firstAxis_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleAxis_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.lastAxis_real}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.adjoint_first, BMSZ.Theory.WavefrontRow.Incidence.Germs.adjoint_middle, BMSZ.Theory.WavefrontRow.Incidence.Germs.adjoint_last, BMSZ.Theory.WavefrontRow.Incidence.Germs.axis_L, BMSZ.Theory.WavefrontRow.Incidence.Germs.L_onto, BMSZ.Theory.WavefrontRow.Incidence.Germs.theta_first, BMSZ.Theory.WavefrontRow.Incidence.Germs.theta_middle, BMSZ.Theory.WavefrontRow.Incidence.Germs.theta_last}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.upperPart, BMSZ.Theory.WavefrontRow.Incidence.Germs.upper_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.upper_skew, BMSZ.Theory.WavefrontRow.Incidence.Germs.upper_strict, BMSZ.Theory.WavefrontRow.Incidence.Germs.upper_member, BMSZ.Theory.WavefrontRow.Incidence.Germs.diagonal_axes, BMSZ.Theory.WavefrontRow.Incidence.Germs.split_end, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_eq_sub, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_skew}
+  \leanok
+  \uses{lem:levi_affine,lem:wf_vertical_projection}
+  In the Witt splitting let $E_0,E_1,E_2$ be the three
+  projections. For a real skew matrix $T$ put
+  \[
+    U(T)=E_0 T E_1+E_0 T E_2+E_1 T E_2.
+  \]
+  Then $U(T)\in\mathfrak u$ and
+  \[
+    T=Q(T)+U(T)+\theta U(\theta T),\qquad
+    Q(T)=\sum_i E_i T E_i .
+  \]
+  The diagonal part is again real and skew.
+\end{lemma}
+\begin{proof}
+  \leanok
+  All three projections commute with $J$. The adjoint of $E_i$
+  for the original bilinear form is $E_{2-i}$ by the Witt
+  pairing. Thus the adjoint exchanges the first and third terms
+  of $U(T)$ with a minus sign and negates the middle term.
+  The image conditions on the isotropic filtration follow by
+  applying these three terms to the summands. Since $L$ interchanges
+  the outer spaces and preserves the middle one, $\theta E_i=E_{2-i}$.
+  Expand $T=(\sum E_i)T(\sum E_i)$. The two off-diagonal parts
+  are real and skew, hence so is their complement.
+\end{proof}
+
+\begin{lemma}[The two transverse spaces]
+  \label{lem:wf_fourier_transverse}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.symm_first, BMSZ.Theory.WavefrontRow.Incidence.Germs.symm_middle, BMSZ.Theory.WavefrontRow.Incidence.Germs.symm_last, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_twice, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_first, BMSZ.Theory.WavefrontRow.Incidence.Germs.diagonal_of_fixed, BMSZ.Theory.WavefrontRow.Incidence.Germs.keep_member, BMSZ.Theory.WavefrontRow.Incidence.Germs.split_real}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.trace_zero_of_flag, BMSZ.Theory.WavefrontRow.Incidence.Germs.trace_zero_block, BMSZ.Theory.WavefrontRow.Incidence.Germs.trace_zero_radical, BMSZ.Theory.WavefrontRow.Incidence.Germs.cartanOnChart, BMSZ.Theory.WavefrontRow.Incidence.Germs.cartan_chart, BMSZ.Theory.WavefrontRow.Incidence.Germs.cartan_sq, BMSZ.Theory.WavefrontRow.Incidence.Germs.cartan_trace, BMSZ.Theory.WavefrontRow.Incidence.Germs.cartan_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.cartan_negative, BMSZ.Theory.WavefrontRow.Incidence.Germs.cartan_block}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_lie, BMSZ.Theory.WavefrontRow.Incidence.Germs.transverse_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.two_blocks_zero}
+  \leanok
+  \uses{lem:wf_fourier_axes,prop:wf_fourier_real}
+  The diagonal part belongs to the embedded $\mathfrak l$.
+  The trace pairing $B$ vanishes on
+  $(\mathfrak l+\mathfrak u)\times\mathfrak u$ and is negative
+  definite in the form $B(\theta Z,Z)$ on $\mathfrak u$.
+  The three summands $\mathfrak l,\mathfrak u,\theta\mathfrak u$
+  have direct sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a skew diagonal matrix, subtract the embedded matrix
+  determined by its first block and the induced middle block.
+  The difference is strictly triangular by Lemma~\ref{lem:levi_affine}
+  and fixed by $Q$, hence zero. A parabolic matrix preserves the
+  isotropic filtration and multiplication by a strictly upper matrix
+  strictly lowers it. The cube of the product is zero and its trace
+  vanishes. The trace inequality of
+  Proposition~\ref{prop:wf_fourier_real} applies to the entire
+  real Lie algebra. Given $Y+R+\theta Z=0$, pair with $Z$ to
+  obtain $Z=0$. Pair the remaining equality with $\theta Y$,
+  which is diagonal, to obtain $Y=0$ and then $R=0$.
+\end{proof}
+
+\begin{proposition}[Real coordinates and trace phase]
+  \label{prop:wf_fourier_witt}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.WittVariables, BMSZ.Theory.WavefrontRow.Incidence.Germs.wittSum, BMSZ.Theory.WavefrontRow.Incidence.Germs.wittSum_injective, BMSZ.Theory.WavefrontRow.Incidence.Germs.wittSum_surjective, BMSZ.Theory.WavefrontRow.Incidence.Germs.wittEquiv, BMSZ.Theory.WavefrontRow.Incidence.Germs.wittEquiv_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.witt_rank, BMSZ.Theory.WavefrontRow.Incidence.Germs.witt_phase}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.restrictPhase, BMSZ.Theory.WavefrontRow.Incidence.Germs.leviPhase, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalPhase, BMSZ.Theory.WavefrontRow.Incidence.Germs.leviPhase_right, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalPhase_right, BMSZ.Theory.WavefrontRow.Incidence.Germs.levi_frequency, BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_frequency}
+  \leanok
+  \uses{lem:wf_fourier_transverse,lem:wf_fourier_bilinear}
+  The map $(Y,R,Z)\mapsto Y+R+\theta Z$ defines a real linear
+  homeomorphism from $\mathfrak l\times\mathfrak u\times\mathfrak u$
+  onto $\mathfrak g_{\mathbb R}$. With $b=\dim_{\mathbb R}\mathfrak u$
+  we have
+  \[
+    \dim_{\mathbb R}\mathfrak g_{\mathbb R}
+      =\dim_{\mathbb R}\mathfrak l+2b,\qquad
+    B(Y+R+\theta Z,X+N)= B(Y,X)+B(\theta Z,N)
+  \]
+  for $X\in\mathfrak l$, $N\in\mathfrak u$.
+  Both phases on the right are nondegenerate.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The preceding lemmas give a linear bijection. Continuity of
+  the two maps and the dimension identity follow by finite
+  dimensionality. The trace orthogonality and stability of
+  $\mathfrak l$ under $\theta$ give the phase identity. The
+  negative Cartan pairing detects nonzero vectors on both spaces,
+  so each admits the frequency change in
+  Lemma~\ref{lem:wf_fourier_bilinear}.
+\end{proof}

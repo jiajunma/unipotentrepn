@@ -1,0 +1,68 @@
+\chapter{The remaining condition on the smaller full lifts}
+\label{chap:gi_orbital_tests}
+
+\begin{lemma}[Compact multiplicity from the actual flag]
+  \label{lem:gi_orbital_finite}
+  \uses{prop:gi_rallis_test,lem:sg_bound_lower}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.functional, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.covariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.separated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.proper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.finite_length, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.unique, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.finite_howe}
+  \leanok
+  Suppose the full lift of the trivial representation is
+  irreducible. A scalar distribution on the oscillator which
+  detects the vacuum, is source invariant and transforms by a
+  character of a parabolic $P$ with $G=PK$ gives finite compact
+  multiplicities. The full lift has the finiteness and uniqueness
+  properties used in the compact criterion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the translated distribution on $K$. Its kernel on
+  the full lift is closed and invariant by the decomposition
+  $G=PK$ and the transformation law. The vacuum test makes
+  the evaluation nonzero and irreducibility gives injectivity.
+  For a fixed compact type the map evaluating a compact
+  intertwiner at the identity is now injective into the dual of
+  the type. The remaining properties follow since every proper
+  closed invariant subspace is zero.
+\end{proof}
+
+\begin{proposition}[Equivalence of the lower tests and irreducibility]
+  \label{prop:gi_orbital_tests}
+  \uses{lem:gi_orbital_finite,cor:gi_orbital_rows,thm:gi_lower_tests,prop:gi_rallis_spectrum}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.spectrum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Orbital.model}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.tests_of_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.tests_iff}
+  \leanok
+  For every $\mathrm C^*$ Siegel problem the lower tests of
+  Theorem~\ref{thm:gi_lower_tests} are equivalent to irreducibility
+  of the individual full lifts for its specified family of even
+  signatures of size $k-2$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  One direction is Theorem~\ref{thm:gi_lower_tests}. For the
+  converse take the actual oscillator in each smaller diagram.
+  The phases supply the normalized cover characters and
+  Lemma~\ref{lem:sg_bound_lower} supplies the distribution.
+  Apply Lemma~\ref{lem:gi_orbital_finite} and the strictly
+  positive Haar form of Corollary~\ref{cor:gi_orbital_rows}.
+  Restrict the latter to compact finite vectors. When $k=2$
+  the test list is empty and the lower lift is a line.
+\end{proof}
+
+\begin{corollary}[Comparison on one ambient group]
+  \label{cor:gi_orbital_rallis}
+  \uses{prop:gi_orbital_tests,thm:gi_tube_complete,cor:gi_tube_complete_rallis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.of_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.of_simple_full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.exact_of_simple}
+  \leanok
+  Assume irreducibility of these smaller full lifts.
+  The closed-range input on the single ambient group, or
+  fullness there, gives the residual exact sequence.
+  With the general closed-range input the length is exactly
+  $k+1$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Substitute Proposition~\ref{prop:gi_orbital_tests} into the
+  comparison theorem on the ambient group and use the bound
+  of Theorem~\ref{thm:gi_tube_complete}. The exact length
+  follows from Corollary~\ref{cor:gi_tube_complete_rallis}.
+\end{proof}
