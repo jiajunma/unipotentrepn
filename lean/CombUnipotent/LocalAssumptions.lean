@@ -16,6 +16,7 @@ import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
 import CombUnipotent.Unitary.Series
+import CombUnipotent.Analysis.OpenCellRallisSequence
 
 /-!
 # The local ledger of external theorems
@@ -32,6 +33,7 @@ replace the accessor's body. The applications retain their statements.
 namespace BMSZ
 open Theory
 open Analysis.SectionTen.InductionStep (Stage Smooth Theta CharacterLaw)
+open Analysis.SectionTen.InductionStep.ClassicalGroup.Family (SiegelProblem)
 
 structure LocalData where
   enveloping : ∀ (R : Type) [Ring R] [Algebra ℂ R], Prop := fun _ _ _ ↦ False
@@ -58,6 +60,7 @@ structure LocalData where
   characters : ∀ (G : Type) [Group G], Set (CharacterSpace G) := fun _ _ ↦ ∅
   traceModels : ∀ (M G : Type) [Group M] [Group G], Set (CharacterSpace.Parabolic M G) :=
     fun _ _ _ _ ↦ ∅
+  siegel : Set SiegelProblem := ∅
 
 /-- Only the actual continuous characters modulo the real Weyl group
 are used to separate split parameters. -/
@@ -127,6 +130,12 @@ class LocalAssumptions (D : LocalData) : Prop where
     X.Additive
   normalizedTrace : ∀ {M G : Type} [Group M] [Group G] (p : CharacterSpace.Parabolic M G),
     p ∈ D.traceModels M G → p.Formula
+  /-- Lemma 7.9(a)--(d) on the specified family of degenerate principal series. -/
+  rallis : ∀ P ∈ D.siegel, P.Rallis
+
+theorem LocalAssumptions.decomposition {D : LocalData} [LocalAssumptions D]
+    (P : SiegelProblem) (h : P ∈ D.siegel) : P.factors.Decomposition :=
+  LocalAssumptions.rallis P h
 
 theorem LocalAssumptions.characterInput {D : LocalData} [LocalAssumptions D]
     (P : Packet) (h : P ∈ D.packets) : P.CharacterInput :=
