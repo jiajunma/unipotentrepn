@@ -2,7 +2,7 @@ import CombUnipotent.Theory.WavefrontPairTransport
 import CombUnipotent.Theory.WavefrontInputs
 import CombUnipotent.Analysis.OpenCellCompactTenInduction
 
-/-! # One registration for a pair of realizations -/
+/-! # Transport from one comparison between two realizations -/
 
 noncomputable section
 namespace BMSZ.Theory
@@ -21,24 +21,35 @@ variable {A U R : InductionStep.ClassicalGroup} {s : Kind} {xs : DualPart} {q : 
 
 open InductionStep.ClassicalGroup
 
-/-- Only one representative at the fixed flag needs to belong to the
-registered family. Both representations may be in different pictures
-on the integral side. -/
+/-- At one flag the two comparisons may come from an existing registration
+or from proofs on the given pair of actions. -/
+inductive Provenance (D : LocalData) (J : ParabolicModel) : Prop where
+  | registered (reg : J ∈ D.parabolics)
+  | proved (sv : J.SchmidVilonen) (ind : J.Barbasch)
+
+theorem Provenance.comparisons {D : LocalData} [LocalAssumptions D] {J : ParabolicModel}
+    (t : Provenance D J) : J.SchmidVilonen ∧ J.Barbasch := by
+  cases t with
+  | registered reg => exact ParabolicModel.comparisons reg
+  | proved sv ind => exact ⟨sv,ind⟩
+
+/-- One representative suffices. Both actions may be realized
+in different spaces on the integral side. -/
 def Represented (D : LocalData) (π : A.G →* (X →L[ℂ] X)) (ρ : U.G →* (Y →L[ℂ] Y)) : Prop :=
   ∃ (S : Sections A) (T : Sections U) (p : Pair Z u S.τ T.τ),
-    model Z u p ∈ D.parabolics ∧ Quadratic S.τ π ∧ Quadratic T.τ ρ
+    Provenance D (model Z u p) ∧ Quadratic S.τ π ∧ Quadratic T.τ ρ
 
 variable {π : A.G →* (X →L[ℂ] X)} {ρ : U.G →* (Y →L[ℂ] Y)} {D : LocalData}
 
 theorem Represented.self {S : Sections A} {T : Sections U}
     (p : Pair Z u S.τ T.τ) (reg : model Z u p ∈ D.parabolics) :
     Represented Z u D S.τ T.τ :=
-  ⟨S,T,p,reg,.refl _,.refl _⟩
+  ⟨S,T,p,.registered reg,.refl _,.refl _⟩
 
 theorem Represented.comparisons [LocalAssumptions D] (q : Represented Z u D π ρ) :
     ∃ p : Pair Z u π ρ, (model Z u p).SchmidVilonen ∧ (model Z u p).Barbasch := by
   obtain ⟨S,T,p,reg,a,b⟩ := q
-  obtain ⟨sv,hi⟩ := ParabolicModel.comparisons reg
+  obtain ⟨sv,hi⟩ := reg.comparisons
   obtain ⟨p',_,_,hv,hj⟩ := transfer_comparisons Z u p a b sv hi
   exact ⟨p',hv,hj⟩
 

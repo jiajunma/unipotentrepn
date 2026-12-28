@@ -40,7 +40,7 @@ theorem OriginPairs.signed (r : OriginPairs m P h) : SignedRepresentatives m P :
   intro X hX j
   obtain ⟨Y,a,ha,hv⟩ := r j
   obtain ⟨e,he⟩ := origin_series (m.Z.phase P.k).source h hX
-  exact ⟨origin (m.Z.phase P.k).source h,Y,a,ha,hv,originSign _,e,he⟩
+  exact ⟨origin (m.Z.phase P.k).source h,Y,a,.registered ha,hv,originSign _,e,he⟩
 
 theorem OriginPairs.realizations (r : OriginPairs m P h) (a : AnalyticRows m P) :
     Realizations m P :=

@@ -40,7 +40,7 @@ theorem Representative.represented (a : Representative Z u D X ψ) (v : VectorSe
     Represented Z u D X.π Y.τ := by
   obtain ⟨S,T,p,reg,⟨s⟩,e,he⟩ := a
   obtain ⟨f,_,hf⟩ := s.identify v e he
-  exact ⟨S,T,p,reg,.of_equiv e he,.of_equiv f hf⟩
+  exact ⟨S,T,p,.registered reg,.of_equiv e he,.of_equiv f hf⟩
 
 theorem Representative.of_model (r : Result X) (p : Pair Z u X.π Y.τ)
     (h : model Z u p ∈ D.parabolics) (v : VectorSection u ψ X.π Y) :

@@ -33,13 +33,13 @@ def RepresentativeSign (Z : Weak.Diagrams A.toClassicalGroup UG RG s xs q i)
     (u : Z.family.Coordinates k) (D : LocalData) (X : Smooth A)
     (ψ : u.frame.native.large →* ℂ) : Prop :=
   ∃ (S : Sections A.toClassicalGroup) (T : Sections UG) (p : Pair Z u S.τ T.τ),
-    model Z u p ∈ D.parabolics ∧ Nonempty (VectorSection u ψ S.τ T) ∧
+    Provenance D (model Z u p) ∧ Nonempty (VectorSection u ψ S.τ T) ∧
       ∃ (δ : Bool) (e : S.X ≃L[ℂ] X.E), ∀ g x,
         e (S.τ g x) = choice A.toClassicalGroup δ g • X.π g (e x)
 
 theorem Representative.sign (a : Representative Z u D X ψ) : RepresentativeSign Z u D X ψ := by
   obtain ⟨S,T,p,h,v,e,he⟩ := a
-  exact ⟨S,T,p,h,v,false,e,fun g x ↦ (he g x).trans (one_smul ℂ _).symm⟩
+  exact ⟨S,T,p,.registered h,v,false,e,fun g x ↦ (he g x).trans (one_smul ℂ _).symm⟩
 
 theorem RepresentativeSign.represented (a : RepresentativeSign Z u D X ψ)
     (v : VectorSection u ψ X.π Y) : Represented Z u D X.π Y.τ := by
