@@ -23,14 +23,21 @@ The characters, stages, full quotient and seed have all been fixed. -/
 structure Realized : Prop where
   smooth : b.Categories
   pairs : Pairs M
-  zero : Zero M
+  spaces : (M.tensors r.stable).ZeroSpace (b.charts r)
   rows : b.Local r pairs (category r smooth) (components r smooth)
 
 namespace Realized
 variable {b r} (v : b.Realized r)
 
+/-- Earlier callers can supply a line on all zero pairs. The mixed
+construction only uses pairs with both coordinates present in the catalog. -/
+theorem ofZero (smooth : b.Categories) (pairs : Pairs M) (zero : Zero M)
+    (rows : b.Local r pairs (category r smooth) (components r smooth)) :
+    b.Realized r :=
+  ⟨smooth,pairs,b.zeroSpace r zero,rows⟩
+
 def label : Labels k.xs k.s k.z → M.A :=
-  v.rows.label k (b.zeroSpace r v.zero)
+  v.rows.label k v.spaces
 
 include v
 
@@ -42,14 +49,14 @@ theorem member (t : Labels k.xs k.s k.z) :
     (b.charts r).ac k.xs k.s k.z (v.label k t) = GoodPacket.prediction k.orbit k.z t := by
   have a := category r v.smooth
   obtain ⟨x,hy,_⟩ := (transfer_families v.rows.families).entry a v.rows.scope
-    (r.tower r.stable) (b.zeroSpace r v.zero) k.orbit (transfer_ideal (b.ideal r k)) t
+    (r.tower r.stable) v.spaces k.orbit (transfer_ideal (b.ideal r k)) t
   exact ⟨hy,x.unitary,x.cycle⟩
 
 variable (w : b.Wall r k)
 include w
 
 theorem row : Paper.Row (b.scopeData r) (b.Special r k) (Construction.count k.xs k.s k.z) :=
-  v.rows.evaluated k (b.zeroSpace r v.zero) w
+  v.rows.evaluated k v.spaces w
 
 theorem classification :
     ∃ e : Labels k.xs k.s k.z ≃ Paper.Classes (b.Special r k),
@@ -59,7 +66,7 @@ theorem classification :
                 e t = Quotient.mk (Paper.iso _) ⟨M.rep k.s k.z y,h⟩) ∧
       Construction.count? k.xs k.s k.z = some (Nat.card (Paper.Classes (b.Special r k))) ∧
       ∀ X, b.Special r k X → UnitaryLift.Unitarizable X :=
-  v.rows.labelled k (b.zeroSpace r v.zero) w
+  v.rows.labelled k v.spaces w
 
 end Realized
 

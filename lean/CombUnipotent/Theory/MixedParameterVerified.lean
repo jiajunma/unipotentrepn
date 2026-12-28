@@ -50,7 +50,7 @@ theorem rows (l : b.Local r u a d) : (catalog b).Local (registration r) u a d wh
 theorem realized (v : b.Realized r) : (catalog b).Realized (registration r) where
   smooth := categories v.smooth
   pairs := v.pairs
-  zero := v.zero
+  spaces := v.spaces
   rows := rows v.rows
 
 theorem unchanged (k : Key) : intrinsic (catalog b) k = intrinsic b k := rfl

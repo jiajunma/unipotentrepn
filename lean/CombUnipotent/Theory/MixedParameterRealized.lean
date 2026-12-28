@@ -15,7 +15,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
   {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
 
 abbrev originalModel (v : b.Realized r) :=
-  v.rows.model (b.zeroSpace r v.zero)
+  v.rows.model v.spaces
 
 abbrev originalCategory (v : b.Realized r) :=
   Catalog.category r v.smooth
