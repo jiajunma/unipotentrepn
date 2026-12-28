@@ -1,0 +1,76 @@
+\chapter{The smallest linear symplectic diagram}
+\label{chap:gi_small_D_diagram}
+
+\begin{lemma}[The Lee--Zhu data in one coordinate]
+  \label{lem:gi_small_D_spectrum}
+  \uses{def:sg_barrier_input,lem:gi_small_D_modes,prop:gi_small_D_coefficients,lem:sg_fourier_unique,lem:gi_circle_kernel}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.stable_first, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.isolate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.label, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.spans, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.one_le, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.one_ne, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.line_eq}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.isolate_mode, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.classify, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.incompatible, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.separate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.canonical, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.edge, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.spectrum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.transitions}
+  \leanok
+  In type $D$ with $k=2$, both normalized scalar series have the
+  compact labels and first-order transitions of
+  Definition~\ref{def:sg_barrier_input}. The shifted label of $e_m$
+  is $x=m+1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inside a nonzero irreducible compact submodule, some Fourier
+  projection is nonzero by uniqueness. The submodule is finite
+  dimensional and hence closed, so the projected vector belongs to it.
+  Its line is invariant and therefore equals the whole submodule.
+  Lemma~\ref{lem:gi_small_D_modes} gives all labels with the prescribed
+  parity.
+
+  The span of first derivatives is compact invariant by conjugating
+  the differentiating paths. Choose a compact element with
+  $\chi^2=i$. It acts by distinct scalars on $e_{m+2}$ and
+  $e_{m-2}$. Taking the two linear combinations of the derivative
+  of Proposition~\ref{prop:gi_small_D_coefficients} and its translate
+  isolates each term. Multiplication by $-2$ gives the coefficients
+  $-x$ in the increasing direction and $x-2$ in the decreasing
+  direction, including their zeros.
+\end{proof}
+
+\begin{lemma}[Coordinate projections in all even orthogonal cases]
+  \label{lem:gi_even_sign}
+  \uses{prop:sg_indexed,lem:sg_orientation,prop:sg_length_model}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.odd, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.minus, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.sign, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.central}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.scalar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.opposite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.split, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.EvenSign.coordinate}
+  \leanok
+  For type $D$ and every admissible $k$, the two coordinate images
+  of a closed invariant subspace of the direct sum of scalar series
+  are closed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The central element $-1$ acts on the induction plane of dimension
+  $k-1$ by negative identity, whose determinant is $-1$.
+  The two normalized characters thus take opposite nonzero values.
+  If one value is $c$, the corresponding projection followed by
+  inclusion equals $(\pi(-1)+c)/(2c)$. This preserves each invariant
+  subspace. Its coordinate image is therefore the inverse image
+  under the continuous inclusion and is closed.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma~7.9(a) at $k=2$]
+  \label{thm:gi_small_D_rallis}
+  \uses{lem:gi_small_D_spectrum,prop:sg_barrier_bound,lem:gi_even_sign,lem:sg_length_add,prop:sg_criterion_length,prop:sg_powers,cor:gi_cw_principal,thm:gi_circle_rallis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.bounds, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.of_bounds, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.SmallD.rallis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.linear_endpoints, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.linear_endpoints, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedAt.linear_endpoints}
+  \leanok
+  In type $D$ with $k=2$ the lengths of the two individual
+  normalized series are at most one and two, respectively.
+  Closedness of the upper intertwining maps suffices for the
+  Rallis comparison. Thus both this comparison and the $C^*$
+  endpoint follow from the extension principle on the given
+  group alone.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shifted lattice is odd for the trivial inducing character
+  and even for the orientation character. Its two counts give the
+  stated bounds. Lemma~\ref{lem:gi_even_sign} allows the bounds to
+  be added. The sum is three, the number of upper signatures.
+  Compact separation and the closed upper maps therefore exhaust
+  the two scalar factors. For $C^*$ use Theorem~\ref{thm:gi_circle_rallis}.
+\end{proof}

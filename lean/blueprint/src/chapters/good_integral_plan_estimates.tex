@@ -1,0 +1,160 @@
+\chapter{Absolute estimates on the integral plan of Theorem 2.1}
+\label{chap:gi_plan_estimates}
+
+Fix the actions in the good parity recursion. The single
+integral uses the tensor of the preceding action with the
+oscillator. The simultaneous integral uses its completed
+tensor product with the second oscillator, in the order of
+(7.8). All bounded subsets below are bounded in the locally
+convex topologies of the indicated complete tensor products.
+
+\begin{lemma}[Exhaustion on bounded sets]
+  \label{lem:gi_plan_exhaust}
+  \lean{BMSZ.Theory.GoodAbsolute.Estimate.bounded, BMSZ.Theory.GoodAbsolute.Estimate.error, BMSZ.Theory.GoodAbsolute.Estimate.exhaust, BMSZ.Theory.GoodAbsolute.UniformLimit, BMSZ.Theory.GoodAbsolute.uniform_limit}
+  \leanok
+  \uses{prop:ga_tails,thm:ga_selected}
+  Let $K(g;x,y)$ be a pairing with an absolute exponential
+  estimate of weight $\eta>0$ in a measurable function $t(g)$,
+  \[
+    \int e^{\eta t(g)}|K(g;x,y)|\,dg \le C P(x)Q(y),
+  \]
+  where $P,Q$ are continuous seminorms. Suppose the unweighted
+  integral is absolutely convergent. On each product of
+  bounded sets, integration over any measurable set containing
+  $\{t<r\}$ approximates the unweighted integral with error
+  at most $C'e^{-\eta r}$. In particular any such exhaustion
+  with $r\longrightarrow\infty$ gives uniform convergence.
+  This applies to every realization of the single lift.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the complement of the cutoff set, the norm of the integral
+  is bounded by the integral of the absolute value and
+  $1\le e^{-\eta r}e^{\eta t(g)}$. Each continuous seminorm is
+  bounded on the corresponding bounded set, which gives $C'$.
+  The uniform limit follows by letting $r$ tend to infinity.
+  On a single row apply Theorem~\ref{thm:ga_selected} to the
+  matrix integral in question with $\theta=\delta/2$ and
+  $\eta=\alpha\theta$. The last row admits this choice as well.
+\end{proof}
+
+\begin{proposition}[A common range for both orders in (7.8)]
+  \label{prop:gi_plan_region}
+  \lean{BMSZ.Theory.GoodDoubleMoment.Region, BMSZ.Theory.GoodDoubleMoment.OnRegion, BMSZ.Theory.GoodDoubleMoment.BothOrders, BMSZ.Theory.GoodDoubleMoment.OnRegion.orders}
+  \lean{BMSZ.Theory.GoodDoubleMoment.UniformLimit, BMSZ.Theory.GoodDoubleMoment.OnRegion.uniform_limit, BMSZ.Theory.GoodDoubleMoment.ControlledDiagram, BMSZ.Theory.GoodDoubleMoment.diagram_of_weights}
+  \lean{BMSZ.Theory.GoodDoubleMoment.region_budget, BMSZ.Theory.GoodDoubleMoment.Every, BMSZ.Theory.GoodDoubleMoment.every}
+  \leanok
+  \uses{lem:gi_plan_exhaust,thm:dm_step,prop:dm_budget,cor:dm_box}
+  Let $A,S$ be the source and intermediate groups. Write
+  $r_A(g),r_S(h)$ for the respective Cartan radii. In the
+  doubled family at any row of defining dimension at least two,
+  for every signature, every unitary twist of the source and
+  every smaller term in type $C^*$, one may insert the weight
+  \[
+     e^{\alpha(\theta r_A(g)+\phi r_S(h))},
+     \qquad \theta,\phi\ge0,\quad\theta+\phi<2.
+  \]
+  The weighted integrals are absolutely convergent jointly
+  and on every slice in either variable. The two unweighted
+  iterated integrals equal the forms on the respective quotients
+  evaluated on the images of the original completed tensors.
+  Integration over measurable sets eventually containing
+  $\{r_A<R,\ r_S<T\}$ converges to these forms, uniformly
+  on products of bounded sets, as both $R,T$ tend to infinity
+  independently.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The successive-row argument of Theorem~\ref{thm:dm_step}
+  gives $\mu+\kappa+1\ge2$. Thus
+  $\phi<2$ and $\theta+\phi<\mu+\kappa+1$. The strict
+  inequalities in Proposition~\ref{prop:dm_budget} hold with
+  these parameters, including at zero weights. The construction
+  gives at least one simultaneous integral on each diagram.
+  Applied to any realization, the same estimates give the
+  weighted bounds. Set both weights to zero for the unweighted
+  slices and use Fubini with the quotient identities in
+  Corollary~\ref{cor:dm_box}. For the limit use
+  $\theta=\phi=1/2$. Outside the rectangle the exponent is at
+  least $\min(\alpha R/2,\alpha T/2)$. This lower bound tends to
+  infinity, so Lemma~\ref{lem:gi_plan_exhaust} applies.
+\end{proof}
+
+\begin{theorem}[The estimates and the classification use the same charts]
+  \label{thm:gi_plan_estimates}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.MeasuredSteps, BMSZ.Theory.GoodIntegral.Actual.measured_steps, BMSZ.Theory.GoodIntegral.Actual.MeasuredFlag, BMSZ.Theory.GoodIntegral.Actual.measured_flag}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.on_registry, BMSZ.Theory.GoodIntegral.Actual.on_registry_history, BMSZ.Theory.GoodIntegral.Actual.Assembly.chart, BMSZ.Theory.GoodIntegral.Actual.Assembly.Measured, BMSZ.Theory.GoodIntegral.Actual.Assembly.measured}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_integrals}
+  \leanok
+  \uses{thm:gi_by_family,prop:gi_plan_region,thm:gi_joint,thm:good_integral_isometry}
+  Under the hypotheses of Theorem~\ref{thm:gi_by_family},
+  retain all its conclusions. At each nonempty row of the
+  classification plan, for every preceding witness, a single
+  matrix integral exists. Every such integral gives the
+  specified quotient and satisfies the exponential estimates
+  and uniform limit in Lemma~\ref{lem:gi_plan_exhaust}.
+  At every comparison flag the doubled integral with the
+  conjugate witness from this plan satisfies
+  Proposition~\ref{prop:gi_plan_region}. The simultaneous
+  quotient and cycle comparisons hold on the prescribed
+  chart, including the readings for every natural character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the plan of Theorem~\ref{thm:gi_by_family}. Apply
+  Lemma~\ref{lem:gi_plan_exhaust} to each integral defining
+  a step. For a comparison flag use the character comparison
+  on its vector sections and the normalized scalar sections
+  to form the chart on that flag. Changing the list of local
+  theorems preserves the tensor data and the preceding history.
+  Thus the same chart admits the isometric comparison of
+  Theorem~\ref{thm:good_integral_isometry} and the simultaneous
+  cycle comparison of Theorem~\ref{thm:gi_joint}. Its source
+  pairing is exactly the conjugate witness used there.
+  Proposition~\ref{prop:gi_plan_region} applies to this pairing.
+  The fixed history gives the readings on every other
+  realization of the same vector sections. This argument
+  keeps the original plan also for the residual metric in
+  the mixed parity induction.
+\end{proof}
+
+
+\begin{theorem}[The local hypotheses for the integral argument]
+  \label{thm:gi_single}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.CycleDataAt, BMSZ.Theory.GoodIntegral.Actual.onFlags, BMSZ.Theory.GoodIntegral.Actual.appears, BMSZ.Theory.GoodIntegral.Actual.combinedList, BMSZ.Theory.GoodIntegral.Actual.combined_core, BMSZ.Theory.GoodIntegral.Actual.combined_tests, BMSZ.Theory.GoodIntegral.Actual.appears_iff, BMSZ.Theory.GoodIntegral.Actual.tests_iff_mem, BMSZ.Theory.GoodIntegral.Actual.combined_eq, BMSZ.Theory.GoodIntegral.Actual.no_comparison}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.without_factors, BMSZ.Theory.GoodIntegral.Actual.at_series, BMSZ.Theory.GoodIntegral.Actual.at_characters, BMSZ.Theory.GoodIntegral.Actual.on_flags_iff, BMSZ.Theory.GoodIntegral.Actual.single_iff, BMSZ.Theory.GoodIntegral.Actual.results_on_flags, BMSZ.Theory.GoodIntegral.Actual.selected_lists, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_local}
+  \leanok
+  \uses{thm:gi_plan_estimates,thm:gi_by_family}
+  Fix the real form catalog, Lie models, weak categories and the
+  real character cycles for the histories of
+  Theorem~\ref{thm:gi_by_family}. One instance of
+  \texttt{LocalAssumptions} suffices for
+  Theorem~\ref{thm:gi_plan_estimates}. It is equivalent to the
+  conjunction of the five successive lists, with the later
+  lists taken on the flags obtained from the first two.
+  The list of Siegel comparisons is empty.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Begin with the basic list for the catalog, retaining any
+  background entries of that list. The oscillator tests range
+  over the covering pairs obtained from a proof of the basic
+  list. For each subsequent entry, require that it occur on
+  the flags selected by some proofs of the basic list and the
+  oscillator tests. This defines the domains before applying
+  any theorem to an entry. It also explains why the real
+  character cycles are specified for the available histories.
+
+  Restriction to the basic entries gives the first list.
+  Using that proof in the oscillator entries gives the second.
+  With both proofs fixed, proof irrelevance identifies the
+  above domains with the domains on the chosen flags.
+  Restriction now gives the three remaining lists, for the
+  lift and globalization theorems, the scalar series and the
+  character identities. Conversely the five lists assign
+  every required entry by this same identification. The
+  background lists for full parabolic comparisons and general
+  induction frames may be empty. The Siegel comparison is
+  derived in Proposition~\ref{prop:gi_principal_groups}.
+  Apply Theorem~\ref{thm:gi_plan_estimates} to these lists.
+\end{proof}

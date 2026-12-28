@@ -1,0 +1,126 @@
+\chapter{Compact groups in the Siegel compact picture}
+\label{chap:siegel_steps}
+
+In JAMS Lemma~7.9(b),(c) the compact picture is a space of
+functions on a compact group. We derive the lengths from
+one-step transitions. This gives another route to the bounds
+of Definition~\ref{def:sg_length_input}.
+
+\begin{lemma}[Parameters of the three rows]
+  \label{lem:sg_steps_axis}
+  \lean{BMSZ.Theory.SiegelSteps.determinant, BMSZ.Theory.SiegelSteps.determinant_square, BMSZ.Theory.SiegelSteps.parameters, BMSZ.Theory.SiegelSteps.orthogonal, BMSZ.Theory.SiegelSteps.value, BMSZ.Theory.SiegelSteps.sahi, BMSZ.Theory.SiegelSteps.normalization}
+  \uses{prop:sg_length_model,lem:sg_scope_character}
+  \leanok
+  Write $k=2q$ with $q\geq 1$. For $C,\widetilde C$ the target is
+  $\mathrm O(2q+1,2q+1)$ and the normalized inducing character is
+  trivial. For $D^*$ the target is $\mathrm{Sp}(q,q)$ and the
+  character is $|D|^{-1/2}$ for the complex determinant on the
+  isotropic plane. In all three cases the full left covariance
+  is $|D|^q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The values follow from the signature, (7.21) and the positive
+  roots of Lemma~\ref{lem:sg_scope_character}. In the convention
+  of Sahi, \emph{Jordan algebras and degenerate principal series},
+  pp.~3--5 and Appendix, case C(c), take the stabilizer of our
+  plane as $\overline P$. Its modular square root is
+  $\nu^{-(2q+1)}$ for $\nu=|D|^{-1/2}$. Left covariance
+  $\nu^{t-(2q+1)}$ is $|D|^q$ at $t=1$.
+\end{proof}
+
+\begin{lemma}[The two components of the orthogonal compact picture]
+  \label{lem:sg_steps_sign}
+  \lean{BMSZ.Theory.SiegelSteps.StableUnder, BMSZ.Theory.SiegelSteps.TypeOf, BMSZ.Theory.SiegelSteps.restrict_type, BMSZ.Theory.SiegelSteps.locate_type, BMSZ.Theory.SiegelSteps.enter_type}
+  \lean{BMSZ.Theory.SiegelSteps.OnLine, BMSZ.Theory.SiegelSteps.translate, BMSZ.Theory.SiegelSteps.signs, BMSZ.Theory.SiegelSteps.new_line, BMSZ.Theory.SiegelSteps.lines, BMSZ.Theory.SiegelSteps.strict_lines}
+  \uses{lem:sg_barrier_locate,lem:sg_types_line,def:sg_barrier_input}
+  \leanok
+  Let $\chi$ be the full determinant on $K$ in the orthogonal
+  cases and $1$ otherwise, and set $H=\ker\chi$. At each strict
+  step $M\subsetneq N$ there is a finite-dimensional irreducible
+  $H$-subspace of $N$ outside $M$. If such a subspace is
+  $H$-fixed, the step contains a new $K$-character among
+  $\{1,\chi\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the irreducible $K$-subspace from
+  Lemma~\ref{lem:sg_barrier_locate}. Its intersection with $M$
+  is zero. Restrict it to $H$ and choose a nonzero invariant
+  subspace of least dimension. For a fixed vector
+  $v\in N\setminus M$ and $a\in K$ with $\chi(a)=-1$,
+  the two vectors $v+\pi(a)v$ and $v-\pi(a)v$ transform by
+  $1$ and $\chi$. At least one lies outside $M$ since their
+  sum is $2v$. If $\chi=1$, use $v$ itself. Multiplicity one
+  from Lemma~\ref{lem:sg_types_line} makes this a new character.
+\end{proof}
+
+\begin{definition}[Compact transitions]
+  \label{def:sg_steps_local}
+  \lean{BMSZ.Theory.SiegelSteps.Local, BMSZ.Theory.SiegelSteps.Transitions, BMSZ.Theory.SiegelSteps.cases_of, BMSZ.Theory.SiegelSteps.single}
+  \uses{lem:sg_steps_axis,lem:sg_steps_sign,def:sg_barrier_input}
+  \leanok
+  The external input labels each irreducible $H$-subspace by
+  a tuple $m_1\geq\cdots\geq m_q\geq0$ of integers. Label
+  zero means $H$-fixed. For each dominant $m-e_j$ with
+  $m_j>0$, put $a=m_j+q-j$. Given a subspace of label $m$,
+  the input supplies a neighbour of label $m-e_j$ and
+  first-order coefficients in the sense of
+  Definition~\ref{def:sg_barrier_input}. In one-based indices
+  the coefficients, up to nonzero factors, are
+  \[
+    \begin{array}{c|cc}
+    & m\longrightarrow m-e_j & m-e_j\longrightarrow m\\ \hline
+    C,\widetilde C & -a & a\\
+    D^* & a+1 & a
+    \end{array}
+  \]
+\end{definition}
+
+For $D^*$ these are the coefficients in Sahi, Theorem~1, with
+$r_j=q-j+1$ and $t=1$, evaluated at the lower endpoint.
+For $C,\widetilde C$ the calculation on a connected component
+is that of M\"ollers--Schwarz, \emph{Structure of the degenerate
+principal series on symmetric $R$-spaces and small representations},
+Proposition~1.1, Corollary~2.3 and Proposition~2.4, at parameter
+zero. Their Table~3 gives $p=2q$, $d=2$ in type D.1 for
+$q>1$. At $q=1$ the real isomorphism $D_3=A_3$ gives type A.1
+with $p=2$ and one coordinate. The two connected components
+of $\mathrm O(2q+1)$ are exchanged by multiplication by $-1$.
+The element $(-I,I)$ centralizes the compact subgroup and
+negates the noncompact Lie directions. Thus for a diagonal
+copy of a compact type in the two components the neighbour
+has the second coefficient negated, and a return step
+restores the original relative sign. The common central
+$(-I,-I)$ acts trivially. The passage to this compact
+decomposition and the local coefficient inclusions on the actual
+space are part of the stated classical input.
+
+\begin{theorem}[Lengths in Lemma 7.9(b),(c)]
+  \label{thm:sg_steps_length}
+  \lean{BMSZ.Theory.SiegelSteps.down, BMSZ.Theory.SiegelSteps.returnRate, BMSZ.Theory.SiegelSteps.lowerRate, BMSZ.Theory.SiegelSteps.rates, BMSZ.Theory.SiegelSteps.decrease}
+  \lean{BMSZ.Theory.SiegelSteps.Local.descend, BMSZ.Theory.SiegelSteps.Local.strict, BMSZ.Theory.SiegelSteps.Local.filtration, BMSZ.Theory.SiegelSteps.Local.length}
+  \lean{BMSZ.Theory.SiegelSteps.bounds, BMSZ.Theory.SiegelSteps.rallis, BMSZ.Theory.SiegelSteps.exact_length}
+  \uses{def:sg_steps_local,lem:sg_steps_sign,prop:sg_barrier_bound,thm:sg_length_rallis,thm:sg_barrier_sharp}
+  \leanok
+  Under the compact transition hypothesis the length is at
+  most two for $C,\widetilde C$ and at most one for $D^*$.
+  With the Casselman--Wallach closed-image theorem these
+  lengths are exact and the Rallis comparisons follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $m\ne0$, subtract one from its last positive coordinate.
+  The new label remains dominant. Both coefficients are
+  nonzero because $a\geq1$. As in
+  Proposition~\ref{prop:sg_barrier_bound}, a closed invariant
+  subspace containing one of the types contains the other.
+  The sum of the coordinates decreases strictly. Thus at a
+  strict step we reach an $H$-fixed type outside the smaller
+  subspace. Lemma~\ref{lem:sg_steps_sign} bounds the length
+  by the cardinality of $\{1,\chi\}$. Apply
+  Theorem~\ref{thm:sg_length_rallis}. The upper oscillator
+  summands provide a strict filtration attaining the bound
+  by the same image argument as in
+  Theorem~\ref{thm:sg_barrier_sharp}.
+\end{proof}

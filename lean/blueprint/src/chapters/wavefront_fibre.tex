@@ -1,0 +1,126 @@
+\chapter{Counting actual flags over a real matrix}
+\label{chap:wavefront_fibre}
+
+In Definitions~A.1 and A.2 on page~92 of the journal the
+multiplicity is an index. To compute the pushforward of a density
+one needs the number of flags over a given matrix. We identify
+these two numbers for the induction used in (9.38), including
+the two cases where a fibre can have two points.
+
+Keep the notation of Lemma~\ref{lem:wfs_lower}. Write
+$k=\dim_{\mathbb C}P>0$, $|\lambda_1|=\dim_{\mathbb C} M$, and
+suppose the second column of $\lambda_1$ is at most $k$.
+Let $\lambda_2$ be the collapsed induced shape. For a real
+nilpotent $N$ on $M$ let $\mathcal F_N$ consist of the real
+matrices killing $P$ and inducing a conjugate of $N$ on $M$.
+Use the real isometry group $G$ of the given form.
+
+\begin{definition}[The fibre]
+  \label{def:wf_flags}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.flags, BMSZ.Theory.WavefrontRow.Incidence.Over}
+  \leanok
+  \uses{def:open_cycle}
+  For a real matrix $T$ put
+  \[
+    \mathcal I_N(T)=\{gP\mid g\in G,\ g^{-1}Tg\in\mathcal F_N\}.
+  \]
+  These are subspaces. Different choices of basis in the same
+  subspace give a single point.
+\end{definition}
+
+\begin{lemma}[Transitivity in the slice]
+  \label{lem:wf_align}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.middle_onto, BMSZ.Theory.WavefrontRow.Incidence.AtLevel, BMSZ.Theory.WavefrontRow.Incidence.at_zero, BMSZ.Theory.WavefrontRow.Incidence.at_one, BMSZ.Theory.WavefrontRow.Incidence.at_level}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.single, BMSZ.Theory.WavefrontRow.Incidence.reflection, BMSZ.Theory.WavefrontRow.Incidence.orthogonal_case, BMSZ.Theory.WavefrontRow.Incidence.symplectic_case, BMSZ.Theory.WavefrontRow.Incidence.align}
+  \leanok
+  \uses{def:wf_flags,def:orbit_collapse,thm:parabolic_index}
+  Suppose $N$ has shape $\lambda_1$ and two matrices
+  $X,Y\in\mathcal F_N$ of shape $\lambda_2$ are conjugate by $G$.
+  They are conjugate by an element preserving $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $L_i(Y)=\ker Y\cap\operatorname{im}Y^i$ and $u=\dim\ker N$.
+  In $L_i(Y)$ use the pairing on $Y^iv,Y^iw$ given by
+  $B(Y^iv,w)$. This is well defined by skewness. For $u\le k$
+  take $i=0$, so $P$ is isotropic in $L_0(Y)$.
+
+  For $u>k$ take $i=1$. Here $\dim\ker Y=u$. In a Witt
+  decomposition write $A$ for the middle block and $W$ for the
+  copy of $\ker A$ in the middle summand. Then $YW\subset P$,
+  and $P\oplus(W\cap\ker Y)\subset\ker Y$. Hence
+  $\dim YW\ge k$ and $YW=P$. If $Yv,Yw\in P$, choose $w'\in W$
+  with $Yw'=Yw$. Skewness gives $B(Yv,w-w')=0$, while
+  $w'\in P^\perp$ gives $B(Yv,w')=0$. Thus $P$ is isotropic
+  in $L_1(Y)$. The same argument applies to $X$.
+
+  Let $g$ conjugate $X$ to $Y$. The collapse gives either
+  $\dim L_i(Y)=k$ or $\dim L_i(Y)=k+1$. In the first case
+  $gP=L_i(Y)=P$. In the second case the pairing is symmetric
+  and $\dim L_{i+1}(Y)=k-1$. The real reflection constructed
+  in Theorem~\ref{thm:parabolic_index} lifts to a centralizing
+  isometry $a$ of $Y$, using a line when $i=0$ and a symplectic
+  plane when $i=1$. Every isotropic vector in $L_i(Y)$ belongs
+  to $P$ or $a^{-1}P$. The space $gP$ cannot be covered by two
+  proper linear subspaces. Consequently $g$ or $ag$ carries
+  $P$ onto $P$.
+\end{proof}
+
+\begin{proposition}[The degree of the real fibre]
+  \label{prop:wf_degree}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.map_eq, BMSZ.Theory.WavefrontRow.Incidence.flag, BMSZ.Theory.WavefrontRow.Incidence.flag_eq, BMSZ.Theory.WavefrontRow.Incidence.flag_surjective, BMSZ.Theory.WavefrontRow.Incidence.degree}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.open_of_shape, BMSZ.Theory.WavefrontRow.Incidence.intersection, BMSZ.Theory.WavefrontRow.Incidence.finite}
+  \leanok
+  \uses{lem:wf_align,lem:wfs_lower,thm:real_open,thm:open_cycle}
+  Suppose $N$ has the rank bound for $\lambda_1$ and $T$ has
+  shape $\lambda_2$. If $\mathcal I_N(T)$ is nonempty then
+  $N$ has shape $\lambda_1$. For $T=gXg^{-1}$ with
+  $X\in\mathcal F_N$ the real orbit of $X$ meets the slice
+  in a relatively open subset, and
+  \[
+      \#\mathcal I_N(T)
+        =[Z_G(X):Z_G(X)\cap\operatorname{Stab}_G(P)]\le 2.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Conjugation preserves every power rank. Apply
+  Lemma~\ref{lem:wfs_lower} to $X$ and use the shape criterion
+  in Theorem~\ref{thm:real_open}. For another point $g'P$ put
+  $Y=(g')^{-1}Tg'$. By Lemma~\ref{lem:wf_align} there is a
+  conjugator $f$ from $Y$ to $X$ preserving $P$. Hence
+  $a=g^{-1}g'f^{-1}$ centralizes $X$ and $gaP=g'P$.
+  Two such flags $gaP,gbP$ coincide exactly when $a^{-1}b$
+  preserves $P$. This identifies the fibre with the indicated
+  coset space. Its index is positive and at most two by
+  Theorem~\ref{thm:open_cycle}.
+\end{proof}
+
+\begin{theorem}[Evaluation on a real matrix class]
+  \label{thm:wf_flags}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.projected_card, BMSZ.Theory.WavefrontRow.Incidence.orbitMap_card, BMSZ.Theory.WavefrontRow.Incidence.top_card}
+  \leanok
+  \uses{prop:wf_degree,prop:wfs_projection,cor:open_map}
+  Let $w=\sum_j c_j[N_j]$ satisfy the source rank bound,
+  with integer coefficients. At any real $T$ of shape
+  $\lambda_2$, the geometric induction of the restriction of
+  $w$ to $\lambda_1$ has coefficient
+  \[
+    \sum_j c_j\,\#\mathcal I_{N_j}(T).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a nonempty fibre use Proposition~\ref{prop:wf_degree}
+  and the weight in Definition~A.2. For an empty fibre any
+  term in the projected support would give a representative
+  $X$ in the slice and a conjugator from $X$ to $T$. Its image
+  of $P$ would be a point of that fibre. This proves the basis
+  assertion. Sum by linearity.
+\end{proof}
+
+The last identity computes a geometric homomorphism. Its proof
+uses the construction of the projected basis contributions from
+Proposition~\ref{prop:wfs_projection}. It does not use the
+character identity of Theorem~A.3 or any instance of the
+representation-theoretic induction step.

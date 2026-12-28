@@ -5,24 +5,21 @@
   \label{lem:gi_family_good}
   \lean{BMSZ.Theory.GoodIntegral.NativeFiltration, BMSZ.Theory.GoodIntegral.NativeFiltration.direct, BMSZ.Theory.GoodIntegral.NativeFiltration.support}
   \lean{BMSZ.Theory.GoodIntegral.characterFamily, BMSZ.Theory.GoodIntegral.character_vector, BMSZ.Theory.GoodIntegral.characterProblem, BMSZ.Theory.GoodIntegral.CharacterInputs.of_problem}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodAt, BMSZ.Theory.GoodIntegral.Actual.ResidualGood, BMSZ.Theory.GoodIntegral.Actual.all_good}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodAt, BMSZ.Theory.GoodIntegral.Actual.all_good}
   \leanok
-  \uses{thm:wind_chosen,thm:wq_direct,thm:wres_all,prop:gi_principal_groups}
+  \uses{thm:wind_chosen,thm:wgen_all,thm:wres_all,prop:gi_principal_groups}
   For each flag with a preceding history fix one such history
   and use the vector sections of Theorem~\ref{thm:wind_chosen}
   for every natural character. Under the four local hypotheses of
   Proposition~\ref{prop:gi_principal_groups}, good filtrations
-  exist on all the direct rows. If they exist on the $C^*$ rows
-  as well, every induced member satisfies the required support
-  bound. This extra condition on the residual rows asks only for
-  good filtrations.
+  exist on every member of this family and its support satisfies
+  the rank bounds required by the cycle calculation.
 \end{lemma}
 \begin{proof}
   \leanok
-  Use Theorem~\ref{thm:wq_direct} on the direct section spaces
-  and retain its good filtration. In type $C^*$ apply the
-  residual argument of Theorem~\ref{thm:wres_all} with the given
-  filtration. Index the family by the natural characters
+  Apply Theorem~\ref{thm:wgen_all}. On the residual row use
+  the resulting filtration for the support calculation of
+  Theorem~\ref{thm:wres_all}. Index the family by the natural characters
   themselves. Use the fixed vector sections, choosing one
   filtration for each of them, and supply the source and
   target real cycles separately. Every natural character is
@@ -36,8 +33,7 @@
   \leanok
   \uses{lem:gi_family_good,thm:gi_by_group}
   Retain the group data and four local lists in
-  Theorem~\ref{thm:gi_by_group}. Assume the residual good
-  filtration condition of Lemma~\ref{lem:gi_family_good}.
+  Theorem~\ref{thm:gi_by_group}.
   Supply the real character cycles on the preceding actions and
   on their normalized inductions. Add a fifth list consisting
   exactly of the corresponding problems on the constructed

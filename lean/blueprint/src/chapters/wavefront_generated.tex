@@ -1,0 +1,146 @@
+\chapter{Good filtrations on the actual section spaces}
+\label{chap:wavefront_generated}
+
+Theorem~\ref{thm:wres_all} uses a good filtration on each
+residual member. We construct it here from the integral
+quotient and the weak derivatives of its action. At this
+stage the character identities are still unused.
+
+\begin{lemma}[Generators in an extension]
+  \label{lem:wgen_start}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.Stable, BMSZ.Theory.GoodIntegral.Generation.start}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.FiniteGeneration, BMSZ.Theory.GoodIntegral.Generation.from_good, BMSZ.Theory.GoodIntegral.Generation.sub}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.extension}
+  \leanok
+  \uses{def:moment_layers,thm:moment_good,lem:wres_ker}
+  Suppose \(T\xrightarrow{J}Y\xrightarrow{q}Z\) consists of
+  representations with equivariant continuous maps. Assume
+  the compact averages and separating duals used in
+  Lemma~\ref{lem:wres_ker}, a surjection \(q\), and a preimage
+  in \(T\) for each \(K\)-finite element of \(\ker q\).
+  Let \(T,Z\) have good filtrations and \(Y\) have the
+  weak derivatives for the same paths. There is a finite
+  set of \(K\)-finite vectors in \(Y\) such that any
+  subspace of \(K\)-finite vectors containing that set and
+  stable under the coordinate derivatives contains every
+  \(K\)-finite vector of \(Y\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  First consider a good filtration \(F\). Represent finitely
+  many generators of its graded module by finite sequences of
+  vectors, and choose \(N\) so that every entry belongs to
+  \(F_N\). If a subspace contains \(F_N\) and is stable under
+  the coordinate derivatives, its leading terms form a
+  polynomial submodule containing all the generators. It
+  thus contains every leading term. Subtracting a representative
+  from the subspace lowers the degree and proves the assertion
+  for \(F\) by induction. One can therefore use a basis of
+  \(F_N\) as generators.
+
+  Take the images of such generators from \(T\) and lift
+  the generators of \(Z\) to \(K\)-finite vectors by compact
+  averaging. For a subspace \(L\) as in the statement,
+  differentiation of the two equivariant maps shows that
+  \(J^{-1}L\) and \(qL\) are stable under the coordinate
+  derivatives. Both contain the respective generators, hence
+  every \(K\)-finite vector. For \(K\)-finite \(y\in Y\),
+  subtract \(w\in L\) with \(q w=q y\). The difference is a
+  \(K\)-finite vector in the kernel. Apply compact averaging to
+  a preimage under \(J\) to find a \(K\)-finite preimage. It
+  belongs to \(J^{-1}L\), so \(y\in L\).
+\end{proof}
+
+\begin{lemma}[The filtration by derivatives]
+  \label{lem:wgen_layers}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.Preserves, BMSZ.Theory.GoodIntegral.Generation.in_finite, BMSZ.Theory.GoodIntegral.Generation.compact_span}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.rise, BMSZ.Theory.GoodIntegral.Generation.mem_rise, BMSZ.Theory.GoodIntegral.Generation.rise_le, BMSZ.Theory.GoodIntegral.Generation.finite_rise}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.Relations, BMSZ.Theory.GoodIntegral.Generation.spaces, BMSZ.Theory.GoodIntegral.Generation.spaces_mono, BMSZ.Theory.GoodIntegral.Generation.spaces_step}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.step_data, BMSZ.Theory.GoodIntegral.Generation.filtration, BMSZ.Theory.GoodIntegral.Generation.good}
+  \leanok
+  \uses{lem:wgen_start,lem:good_generated}
+  Write \(D_a\) for the coordinate derivatives and
+  \(R(B)=B+\sum_a D_a B\). Suppose that for any finite
+  dimensional \(K\)-stable subspace \(B\), the space \(R(B)\)
+  is \(K\)-stable and \([D_a,D_b] B\subseteq R(B)\).
+  Under the hypotheses of Lemma~\ref{lem:wgen_start}, the
+  middle term has a good filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take \(F_0=0\), let \(F_1\) be the compact span of the
+  generators in the preceding lemma, and put
+  \(F_{n+1}=R(F_n)\) for \(n\ge1\). Finitely many path
+  derivatives span all the \(D_a\), so each step is finite
+  dimensional. The two assumptions give compact stability
+  and commuting symbols on the graded module. The union
+  consists of \(K\)-finite vectors and is stable under
+  the coordinate derivatives, hence exhausts the \(K\)-finite
+  vectors by the preceding lemma. Finite generation now
+  follows from Lemma~\ref{lem:good_generated}.
+\end{proof}
+
+\begin{proposition}[Cartan decomposition and degree]
+  \label{prop:wgen_cartan}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.coefficients_onto, BMSZ.Theory.GoodIntegral.Generation.line_coordinate}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.toTangent, BMSZ.Theory.GoodIntegral.Generation.part, BMSZ.Theory.GoodIntegral.Generation.axis, BMSZ.Theory.GoodIntegral.Generation.derivative, BMSZ.Theory.GoodIntegral.Generation.part_basis}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.in_compact, BMSZ.Theory.GoodIntegral.Generation.compact_operator, BMSZ.Theory.GoodIntegral.Generation.noncompact_operator}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.tangent_operator, BMSZ.Theory.GoodIntegral.Generation.relations}
+  \leanok
+  \uses{prop:go_bracket,lem:fock_path,lem:wind_action}
+  The weak action on the actual section space satisfies
+  both conditions of Lemma~\ref{lem:wgen_layers}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Let \(B\) be a finite dimensional \(K\)-stable space.
+  The chosen real noncompact directions form a basis of
+  \(\mathfrak p_{\mathbb R}\). The trace pairing on
+  \(\mathfrak p\) is nondegenerate and each linear functional
+  on it extends to the endomorphism space. Thus every basis
+  direction occurs as a coordinate derivative. By real
+  linearity each noncompact infinitesimal operator maps
+  \(B\) into \(R(B)\).
+
+  For a real \(X\) fixed by the Cartan involution
+  \(\theta\), the projection of its lifted exponential is
+  compact, so the lift belongs to the inverse image \(K\).
+  Its derivative preserves \(B\). Indeed, project to the
+  quotient by the closed subspace \(B\) and differentiate
+  its zero matrix coefficients. For arbitrary real \(X\)
+  use \(2X=(X+\theta X)+(X-\theta X)\) to obtain
+  \(d\pi(X)B\subseteq R(B)\). This applies in particular
+  to the adjoint translates and the brackets of the
+  chosen directions. Conjugating and commuting the actual
+  operators by Proposition~\ref{prop:go_bracket}, and then
+  taking complex linear combinations, gives precisely
+  the required conditions.
+\end{proof}
+
+\begin{theorem}[Good filtrations in every row]
+  \label{thm:wgen_all}
+  \lean{BMSZ.Theory.GoodIntegral.Generation.from_closed, BMSZ.Theory.GoodIntegral.Generation.residual_good, BMSZ.Theory.GoodIntegral.Generation.natural}
+  \lean{BMSZ.Theory.GoodIntegral.NativeFiltration.residual, BMSZ.Theory.GoodIntegral.NativeFiltration.all}
+  \leanok
+  \uses{lem:wgen_layers,prop:wgen_cartan,lem:wres_lower,lem:wres_ker,prop:wres_quot,thm:wq_direct}
+  Fix a flag and one history for the strict predecessor.
+  Given its compact topology, Lie directions, preceding
+  marked reading and the comparison of Siegel sections,
+  all chosen vector section representations on the flag
+  admit good filtrations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The direct rows follow from Theorem~\ref{thm:wq_direct}.
+  For \(C^*\), use the maps of Proposition~\ref{prop:wres_quot}
+  up to the construction of \(Z\). The incoming sum has a
+  good filtration from the full lifts, and \(Z\) has one by
+  Lemma~\ref{lem:wres_lower}. The compact reproduction
+  argument of Lemma~\ref{lem:wres_ker} supplies a preimage
+  of each \(K\)-finite vector in the kernel. It uses the
+  compact pairing from the integral rule and the incoming
+  averages alone. Apply Lemma~\ref{lem:wgen_layers} with
+  Proposition~\ref{prop:wgen_cartan}. This gives the desired
+  filtration before either its support or any wavefront
+  coefficient on the target has been computed.
+\end{proof}

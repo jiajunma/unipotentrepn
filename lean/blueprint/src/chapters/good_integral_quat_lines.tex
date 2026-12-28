@@ -1,0 +1,68 @@
+\chapter{Determinant lines in arbitrary quaternionic rank}
+\label{chap:gi_quat_lines}
+
+\begin{lemma}[The scalar lines in the compact picture]
+  \label{lem:gi_quat_lines}
+  \uses{lem:sg_tube_axis,lem:sg_fourier_powers,lem:gi_circle_block}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.det, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.continuous, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.trivial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.modes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.dimension, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.acts, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.simple}
+  \leanok
+  For $C^*$ and $k=2r$, the actual normalized series on
+  $\mathrm{SO}^*(4r)$ contains every compact line
+  $e_m=\chi^m$, where $m\in\mathbb Z$ and $\chi$ is the determinant
+  on the positive grade. On a grading rotation $k_z$, $|z|=1$,
+  we have $e_m(k_z)=z^{2rm}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The dimensions in the ambient splitting give complex dimension
+  $2r$ for both the positive grade and the induction plane $X$.
+  The compact stabilizer of $X$ acts on these two spaces through
+  isomorphic representations. Its determinant is positive by the
+  quaternionic structure on $X$, and has absolute value one by
+  compactness. The inducing character also restricts trivially.
+  Each power of the continuous determinant character is smooth on
+  compact one-parameter subgroups, so belongs to the compact
+  picture. Evaluation at the identity gives a nonzero vector,
+  and compact right translation acts on its span by $\chi^m$.
+\end{proof}
+
+\begin{proposition}[Radial coefficients in the first derivatives]
+  \label{prop:gi_quat_derivative}
+  \uses{lem:gi_quat_lines,lem:gi_circle_block,lem:gi_small_D_spectrum,thm:good_integral_product}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.factor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.radial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.radial_diff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.at_rotation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.coefficient}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.traces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.scalar_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.wave, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.different, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.separate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.frequency, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.first_hits, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Quat.registered}
+  \leanok
+  With $a_t$ as in Lemma~\ref{lem:gi_circle_block}, the derivative of
+  $e_m(k_z a_t)$ at zero equals
+  \[
+      r(m+r)(z^2)^{rm+1}+r(r-m)(z^2)^{rm-1}.
+  \]
+  Each nonzero term occurs separately on the circle as the
+  restriction of a vector in the span of the first derivatives
+  of this compact line.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Put $\lambda=e^{-t}\Re z+i e^t\Im z$. The actions on $X$ and
+  the positive grade give
+  \[
+     e_m(k_z a_t)=
+       (\lambda/\overline\lambda)^{rm}
+       (\lambda\overline\lambda)^{-r^2}.
+  \]
+  Indeed the parabolic factor acts on $X$ by $|\lambda|^{-1}$,
+  so its complex determinant is $|\lambda|^{-2r}$ and the
+  normalized character raises that value to the power $r$.
+  Differentiate using $\lambda(0)=z$ and
+  $\lambda'(0)=-\overline z$. Weak differentiability in the
+  section topology gives a vector with the displayed restriction.
+  The derivative span is compact invariant by conjugation of
+  paths. Right translation by $k_w$ with $w^2=i$ multiplies the
+  two terms by $i^{rm+1}$ and $i^{rm-1}$ respectively. Subtracting
+  the appropriate multiples separates them.
+\end{proof}
+
+For $r>1$ the calculation gives restrictions to a circle.
+Identifying the full compact subspaces, and treating arrows
+between nonscalar labels, still requires further information in
+Definition~\ref{def:sg_tube_input}.

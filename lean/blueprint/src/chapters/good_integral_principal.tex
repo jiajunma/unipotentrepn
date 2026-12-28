@@ -32,16 +32,17 @@
 
 \begin{proposition}[Exact scope of the remaining principal series theorems]
   \label{prop:gi_principal_groups}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.linearEndpoint, BMSZ.Theory.GoodIntegral.Actual.no_linear_length}
   \lean{BMSZ.LocalData.principalGroups, BMSZ.LocalData.scalarSeries, BMSZ.LocalAssumptions.closedRange, BMSZ.LocalAssumptions.principalLength}
   \lean{BMSZ.Theory.GoodIntegral.Actual.principalList, BMSZ.Theory.GoodIntegral.Actual.principal_iff, BMSZ.Theory.GoodIntegral.Actual.verified_group, BMSZ.Theory.GoodIntegral.Actual.from_group, BMSZ.Theory.GoodIntegral.Actual.endpoint_group, BMSZ.Theory.GoodIntegral.Actual.group_comparison, BMSZ.Theory.GoodIntegral.Actual.by_groups, BMSZ.Theory.GoodIntegral.Actual.empty_comparisons, BMSZ.Theory.GoodIntegral.Actual.no_other_groups}
   \lean{BMSZ.Theory.GoodIntegral.Actual.no_other_lengths, BMSZ.Theory.GoodIntegral.Actual.no_endpoint_length, BMSZ.Theory.GoodIntegral.Actual.of_groups}
   \leanok
-  \uses{prop:gi_principal,prop:gi_pair_list,lem:sg_registered_scope,thm:gi_circle_rallis,prop:sg_scope_local}
+  \uses{prop:gi_principal,prop:gi_pair_list,lem:sg_registered_scope,thm:gi_circle_rallis,thm:gi_small_D_rallis,prop:sg_scope_local}
   For the normalized flags $Q_i$ with ambient groups $R_i$ let
   \[
      \mathcal R=\{R_i\mid i\text{ is a flag index}\},\qquad
-     \mathcal S=\{Q_i\mid Q_i\text{ is outside the }C^*
-        \text{ endpoint at }k=2\}.
+     \mathcal S=\{Q_i\mid Q_i\text{ is outside the }
+        C^*,D\text{ endpoints at }k=2\}.
   \]
   The principal series list requests precisely closed images for
   the groups of $\mathcal R$ and the single-series bounds on
@@ -54,8 +55,9 @@
   Evaluating the two fields at a flag and unpacking the definitions
   of $\mathcal R$ and $\mathcal S$ give inverse implications.
   The other fields of this list are vacuous. In particular an
-  endpoint contributes no length bound. At such a flag use
+  endpoint contributes no length bound. For $C^*$ use
   Theorem~\ref{thm:gi_circle_rallis} on the actual upper map.
+  For $D$ use Theorem~\ref{thm:gi_small_D_rallis}.
   For every other flag restrict the length argument of
   Proposition~\ref{prop:gi_principal} to its displayed scalar
   factors as in Proposition~\ref{prop:sg_scope_local}. Use the

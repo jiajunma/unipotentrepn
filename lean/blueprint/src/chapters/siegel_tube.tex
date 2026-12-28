@@ -1,0 +1,149 @@
+\chapter{The first reducibility point for the quaternionic orthogonal group}
+\label{chap:siegel_tube}
+
+The target in JAMS Lemma~7.9(d) is $\mathrm{SO}^*(4n)$,
+where $k=2n$. We use the two nonzero arrows between adjacent
+compact types. This suffices to obtain an upper bound on the
+length of the smooth representation.
+
+\begin{lemma}[The inducing parameter]
+  \label{lem:sg_tube_axis}
+  \lean{BMSZ.Theory.SiegelTube.parameter, BMSZ.Theory.SiegelTube.normalization, BMSZ.Theory.SiegelTube.unique, BMSZ.Theory.SiegelTube.product, BMSZ.Theory.SiegelTube.formula}
+  \uses{def:sg_length_scalar,prop:sg_length_model,lem:sg_scope_character}
+  \leanok
+  There is one factor, $n\geq1$, and its full left covariance
+  is $(\sqrt{|D|})^{2n-1+1}$, where $D$ is the complex
+  determinant on the isotropic plane. In the compact label
+  $m_0\geq\cdots\geq m_{n-1}$ put $x_i=m_i+n$. For the pair
+  $x,x+e_i$ the product of the two transition factors is
+  \[
+     c_i(x)=(x_i-2i-1)(x_i-2i).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the parity and size of $k$ and the positive square root
+  of Lemma~\ref{lem:sg_scope_character}. In Sahi,
+  \emph{Unitary representations on the Shilov boundary of a
+  symmetric tube domain}, (1) and (4), take $d=4$,
+  $\epsilon=0$, $|t|=1$. Each quaternionic diagonal entry
+  occurs twice in the complex determinant, so the positive
+  generator $\nu$ on the split component is $\sqrt{|D|}$.
+  With indices starting at zero the two factors are
+  $m_i+n-2(i+1)+1+\tfrac12\pm\tfrac{t}{2}$.
+  Multiplication gives the formula for both signs of $t$.
+  At $n=1$ the compact simple factor acts trivially and the
+  same computation holds for the active rank-one factor.
+\end{proof}
+
+\begin{lemma}[The connected components of the compact labels]
+  \label{lem:sg_tube_cells}
+  \lean{BMSZ.Theory.SiegelTube.Cut, BMSZ.Theory.SiegelTube.cut, BMSZ.Theory.SiegelTube.scalar, BMSZ.Theory.SiegelTube.index_unique}
+  \lean{BMSZ.Theory.SiegelTube.Move, BMSZ.Theory.SiegelTube.move, BMSZ.Theory.SiegelTube.Move.preserve, BMSZ.Theory.SiegelTube.Move.decrease, BMSZ.Theory.SiegelTube.Move.free}
+  \lean{BMSZ.Theory.SiegelTube.Edge, BMSZ.Theory.SiegelTube.Linked, BMSZ.Theory.SiegelTube.reverse, BMSZ.Theory.SiegelTube.transfer, BMSZ.Theory.SiegelTube.contract, BMSZ.Theory.SiegelTube.barrier, BMSZ.Theory.SiegelTube.distinct, BMSZ.Theory.SiegelTube.cells}
+  \uses{lem:sg_tube_axis}
+  \leanok
+  Join dominant $x$ and $x+e_i$ by an undirected edge when
+  $c_i(x)\ne0$. Each component contains exactly one constant
+  tuple with value $t$ in $\{0,\ldots,2n\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $p$ be the first index with $x_p\leq 2p+1$ and
+  set $p=n$ if there is no such index. Take $t=2p+1$
+  in the equality case and $t=2p$ otherwise. Dominance gives
+  \[
+      x_i>t\ \Longrightarrow\ 2i+1<t,\qquad
+      x_i<t\ \Longrightarrow\ t<2i+1 .
+  \]
+  Lower the last coordinate above $t$ or raise the first one
+  below $t$. These inequalities persist, dominance is preserved
+  and the lower endpoint avoids both zeros of the product.
+  The sum of the distances to $t$ decreases strictly.
+  For $0\leq r<s\leq 2n$ the test
+  $x_{\lfloor r/2\rfloor}\leq r$ is constant along edges
+  and distinguishes the two corresponding constant tuples.
+\end{proof}
+
+\begin{definition}[Compact transition input]
+  \label{def:sg_tube_input}
+  \lean{BMSZ.Theory.SiegelTube.Spectrum, BMSZ.Theory.SiegelTube.Transitions}
+  \uses{lem:sg_tube_cells,def:sg_barrier_input}
+  \leanok
+  Give each irreducible compact subspace a dominant integral
+  label. For each of the $2n+1$ distinguished constant tuples,
+  require a compact character acting on the subspaces with
+  that label. For each edge and each initial subspace require
+  a neighbouring irreducible subspace with the two first-order
+  inclusions of Definition~\ref{def:sg_barrier_input}.
+\end{definition}
+
+The compact labels and the inclusions are classical inputs
+on the actual section model. The latter follow in the
+Harish-Chandra module from Sahi, \S3, Lemma (a),(b),
+pp.~279--280. A nonzero scalar can be absorbed into a vector
+in a complex subspace, so the product $c_i(x)$ serves in both
+inclusions. No assertion about the length is used here.
+
+\begin{proposition}[Detection by compact characters]
+  \label{prop:sg_tube_bound}
+  \lean{BMSZ.Theory.SiegelTube.Detect, BMSZ.Theory.SiegelTube.support, BMSZ.Theory.SiegelTube.strict, BMSZ.Theory.SiegelTube.chain, BMSZ.Theory.SiegelTube.bound}
+  \lean{BMSZ.Theory.SiegelTube.Spectrum.visible, BMSZ.Theory.SiegelTube.Spectrum.same, BMSZ.Theory.SiegelTube.Spectrum.detects, BMSZ.Theory.SiegelTube.Spectrum.length, BMSZ.Theory.SiegelTube.length, BMSZ.Theory.SiegelTube.bounds}
+  \uses{def:sg_tube_input,lem:sg_barrier_locate,lem:sg_types_line,prop:sg_barrier_bound}
+  \leanok
+  Under Definition~\ref{def:sg_tube_input} the length is at most $2n+1$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For closed invariant subspaces $M\subsetneq N$ there is an
+  irreducible compact subspace of $N$ outside $M$ by
+  Lemma~\ref{lem:sg_barrier_locate}. The forward inclusion
+  places the neighbour inside $N$ and the reverse inclusion
+  prevents it from lying inside $M$. Follow the path of
+  Lemma~\ref{lem:sg_tube_cells}. At the end of the path a
+  compact character has appeared. Its multiplicity is at
+  most one by Lemma~\ref{lem:sg_types_line}. Thus each
+  strict step increases the number of detected characters.
+\end{proof}
+
+\begin{theorem}[The residual chain]
+  \label{thm:sg_tube_exact}
+  \lean{BMSZ.Theory.SiegelTube.rallis, BMSZ.Theory.SiegelTube.endpoint}
+  \lean{BMSZ.Theory.SiegelTube.residual_chain, BMSZ.Theory.SiegelTube.attained, BMSZ.Theory.SiegelTube.exact_length}
+  \uses{prop:sg_tube_bound,thm:sg_length_rallis,lem:sg_res_length}
+  \leanok
+  Assume also the Casselman--Wallach closed-image theorem and
+  the smaller lift tests for $k>2$. Then the Rallis comparison
+  holds and the length is $k+1$. No smaller test is needed
+  when $k=2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:sg_length_rallis} with the upper
+  bound just proved. In the resulting exact sequence, each
+  upper summand and each lower summand has a nonzero vacuum
+  vector by evaluation. The images of successive upper
+  partial sums give a chain ending at the kernel. Continue
+  it by inverse images of the partial sums in the quotient.
+  These steps contribute $n+1$ and $n$ respectively.
+\end{proof}
+
+\begin{theorem}[A common criterion for all six rows]
+  \label{thm:sg_all_transitions}
+  \lean{BMSZ.Theory.SiegelTube.AllRows.Data, BMSZ.Theory.SiegelTube.AllRows.bounds, BMSZ.Theory.SiegelTube.AllRows.local_length, BMSZ.Theory.SiegelTube.AllRows.rallis, BMSZ.Theory.SiegelTube.AllRows.endpoint, BMSZ.Theory.SiegelTube.AllRows.exact_length}
+  \uses{prop:sg_scope_local,thm:sg_barrier_sharp,thm:sg_steps_length,thm:sg_tube_exact}
+  \leanok
+  For each actual Siegel problem the corresponding compact
+  transition hypothesis implies the local length bounds
+  of Proposition~\ref{prop:sg_scope_local}. With closed
+  images and the smaller tests in type $C^*$ this yields
+  the Rallis comparison. For every factor its length is
+  at most $r$ precisely when its prescribed width is at
+  most $r$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:sg_barrier_sharp} for $B,D$,
+  Theorem~\ref{thm:sg_steps_length} for $C,\widetilde C,D^*$
+  and Theorem~\ref{thm:sg_tube_exact} for $C^*$.
+\end{proof}
