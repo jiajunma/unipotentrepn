@@ -1,0 +1,135 @@
+\chapter{The integral label and the counting label}
+\label{chap:siegel_row}
+
+Fix a dual partition $\check{\mathcal O}$ and a real form $(G,z)$
+in the six non-type-A families. We work with the full orthogonal
+group and with genuine representations of the metaplectic group.
+Write $I$ for the label set of Corollary~\ref{cor:full_count} and
+$P(V)$ for (2.2) in the specified smooth category. We use the
+stable ideal for the full group. The orientation auxiliary to the
+calculation does not change this ideal.
+
+\begin{definition}[Input for a fixed real form]
+  \label{def:sr_row}
+  \lean{BMSZ.Theory.GoodSiegel.Row, BMSZ.Theory.GoodSiegel.Row.special, BMSZ.Theory.GoodSiegel.Row.form, BMSZ.Theory.GoodSiegel.Row.integral, BMSZ.Theory.GoodSiegel.Data.SingleHaar}
+  \leanok
+  \uses{def:sg_input,thm:mi_action,lem:mx_evaluation}
+  Use one real group catalog with the registered integral data
+  of Definition~\ref{def:sg_input}. Impose precisely the
+  relevant comparison below.
+  \begin{enumerate}
+    \item In good parity supply the geometric cutoff and the
+      comparison at the wall. Let $R(i,V)$ assert the realization
+      by the actual good lifts, with their computed cycles and
+      invariant form, after deleting the empty linear painting.
+    \item In the presence of bad parity and an admissible flag,
+      use the corresponding matrix sections, the bounded
+      annihilator test, the orientation comparison, the
+      registrations of the induction frames and the block models
+      in Theorem~\ref{thm:mi_action}. Here $R(i,V)$ means the
+      compact induction formula of that theorem, including the
+      isomorphism with the indicated induced action.
+    \item If the flag is excluded, use the orientation comparison
+      and the translation problem on the boundary.
+      Then $I$ is empty and we set $R(i,V)$ to be false.
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}[The graph on the quotient of actions]
+  \label{prop:sr_graph}
+  \lean{BMSZ.Theory.GoodSiegel.Classifies, BMSZ.Theory.GoodSiegel.Classifies.realizes, BMSZ.Theory.GoodSiegel.Classifies.change, BMSZ.Theory.GoodSiegel.induction_labels}
+  \lean{BMSZ.Theory.GoodSiegel.Data.single_iff, BMSZ.Theory.GoodSiegel.Data.classify_single, BMSZ.Theory.GoodSiegel.Data.classify_mixed, BMSZ.Theory.GoodSiegel.Data.exterior, BMSZ.Theory.GoodSiegel.Row.classification}
+  \leanok
+  \uses{def:sr_row,thm:imc_main,cor:all_six,prop:mc_quotient,lem:mx_evaluation,thm:mi_action}
+  There is a bijection $e$ from $I$ onto the isomorphism classes
+  satisfying $P$. For every action satisfying $P$ one has
+  \[
+     e(i)=[V]\quad\Longleftrightarrow\quad R(i,V).
+  \]
+  Each such realization supplies a unitarization of $V$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In good parity the empty bad diagram has exactly one painting.
+  Removing it leaves the determinant index unchanged. Equality
+  in the quotient gives an intertwining isomorphism. Transport
+  the computed form and the signed cycles along it using
+  Theorem~\ref{thm:imc_main}. In mixed parity with a flag the
+  label already consists of the two inducing indices. Use
+  Theorem~\ref{thm:mi_action}. In either case the isomorphism
+  contained in the realization proves the converse. In the
+  remaining case Lemma~\ref{lem:mx_evaluation} makes the chart
+  packet empty and Proposition~\ref{prop:mc_quotient} transfers
+  emptiness to the stated quotient.
+\end{proof}
+
+\begin{theorem}[Theorem 2.1 and the count on the same real form]
+  \label{thm:siegel_row_all}
+  \lean{BMSZ.Theory.GoodSiegel.Row.pieri, BMSZ.Theory.GoodSiegel.Row.count, BMSZ.Theory.GoodSiegel.Row.theorem_2_1, BMSZ.Theory.GoodSiegel.Row.pieri_formula}
+  \leanok
+  \uses{prop:sr_graph,cor:full_count}
+  Under Definition~\ref{def:sr_row} every $V$ satisfying (2.2) is
+  unitarizable and admits exactly one integral label. The packet
+  is finite and the full group counting procedure returns its
+  cardinality. Equivalently the label is a unique Pieri index
+  for branch I together with the determinant index on the good
+  part.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the inverse of the bijection in
+  Proposition~\ref{prop:sr_graph} to $[V]$. Its graph gives the
+  form and its injectivity gives uniqueness. Apply
+  Corollary~\ref{cor:full_count} to the domain, then precompose
+  the graph with the Pieri equivalence. This identifies the
+  individual labels before passing to cardinalities.
+\end{proof}
+
+\section{The ideal in (2.2)}
+
+\begin{lemma}[The half-neutral character on the fixed group]
+  \label{lem:sr_ideal}
+  \lean{BMSZ.Theory.GoodSiegel.valid, BMSZ.Theory.GoodSiegel.group, BMSZ.Theory.GoodSiegel.size, BMSZ.Theory.GoodSiegel.evaluation, BMSZ.Theory.GoodSiegel.ideal, BMSZ.Theory.GoodSiegel.maximal}
+  \lean{BMSZ.Theory.GoodSiegel.action, BMSZ.Theory.GoodSiegel.Special, BMSZ.Theory.GoodSiegel.good_ideal, BMSZ.Theory.GoodSiegel.good_special, BMSZ.Theory.GoodSiegel.mixed_special, BMSZ.Theory.GoodSiegel.Row.same_set}
+  \leanok
+  \uses{prop:gp_ideal,thm:central_core,lem:mc_intrinsic}
+  Evaluate at half the neutral element of the original dual
+  partition. The ideal $I_{\check{\mathcal O}}$ is the unique
+  maximal proper stable ideal containing the kernel of the
+  character on the invariant center. This prescription gives
+  the predicate $P$ in all three cases.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The group coordinates require only the signature and the
+  dimension. In mixed parity a good partition of the same size
+  identifies the group in the catalog. The evaluation still uses
+  the original partition. Theorem~\ref{thm:central_core} computes
+  the stable ideal as the intersection over the possible central
+  characters. In good parity the Pfaffian coordinate vanishes, so
+  the intersection equals the chosen maximal ideal. In mixed
+  parity interchanging the two characters leaves the intersection
+  unchanged. The group coordinates agree in each comparison.
+\end{proof}
+
+\begin{theorem}[The stable ideal and the integral on an arbitrary action]
+  \label{thm:sr_ideal}
+  \lean{BMSZ.Theory.GoodSiegel.differential, BMSZ.Theory.GoodSiegel.compatible, BMSZ.Theory.GoodSiegel.unique, BMSZ.Theory.GoodSiegel.special_iff}
+  \lean{BMSZ.Theory.GoodSiegel.Row.on_form, BMSZ.Theory.GoodSiegel.Row.packet, BMSZ.Theory.GoodSiegel.Row.from_ideal, BMSZ.Theory.GoodSiegel.Row.theorem_2_1_at_ideal}
+  \leanok
+  \uses{thm:siegel_row_all,lem:sr_ideal}
+  Under Definition~\ref{def:sr_row} let $V$ be an irreducible
+  Casselman--Wallach action, genuine in the metaplectic case.
+  If its annihilator contains $I_{\check{\mathcal O}}$, then it
+  admits a unique Pieri label with the integral realization above.
+  In particular $V$ is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Differentiate in the given smooth category. The one-parameter
+  derivatives on the generators determine the action of the
+  enveloping algebra. Thus the ideal test does not depend on the
+  choice of a compatible differential. Lemma~\ref{lem:sr_ideal}
+  identifies this test with the one used by the classification.
+  Apply Theorem~\ref{thm:siegel_row_all}.
+\end{proof}

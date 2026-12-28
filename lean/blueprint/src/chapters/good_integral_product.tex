@@ -1,0 +1,155 @@
+\chapter{Differentiating normalized sections in the compact picture}
+\label{chap:good_integral_product}
+
+\begin{lemma}[The pointwise derivative test]
+  \label{lem:good_integral_pointwise}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.interval, BMSZ.Theory.GoodIntegral.Directional.curve, BMSZ.Theory.GoodIntegral.Directional.Evaluation, BMSZ.Theory.GoodIntegral.Directional.Evaluation.first, BMSZ.Theory.GoodIntegral.Directional.translate, BMSZ.Theory.GoodIntegral.Directional.CompactTest, BMSZ.Theory.GoodIntegral.Directional.atGroup, BMSZ.Theory.GoodIntegral.Directional.atGroup_apply, BMSZ.Theory.GoodIntegral.Directional.CompactTest.evaluation, BMSZ.Theory.GoodIntegral.Directional.CompactTest.first}
+  \leanok
+  \uses{thm:open_frechet_integral,lem:good_integral_directions,lem:sg_model}
+  Let $f,g$ be curves in a Fr\'echet space with $g$
+  continuous. Suppose $(\ell f)'=\ell g$ for a separating
+  family of continuous linear functionals. The same identity
+  holds for every continuous linear functional.
+
+  For a strongly continuous action on scalar functions,
+  suppose translation permutes the evaluation functionals,
+  which separate the vectors. For each vector and each
+  direction it suffices to represent the pointwise derivative
+  at the identity by a vector. For normalized scalar sections
+  one can test this on the compact group alone.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:open_frechet_integral} to the
+  continuous curve $g$ on the interval between $0$ and
+  $t$, with the appropriate orientation. The integral and
+  $f(t)-f(0)$ have the same separating evaluations. They are
+  therefore equal. Apply an arbitrary functional and the
+  scalar fundamental theorem. In the representation case,
+  translate the derivative at zero to every point of the
+  one-parameter subgroup. For normalized sections,
+  $f(pk)=\chi(p)f(k)$ gives the general evaluation from
+  the compact one, with multiplier independent of time.
+\end{proof}
+
+\begin{lemma}[Testing a compact family of scalar values]
+  \label{lem:good_integral_curve}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.CompactCoordinates, BMSZ.Theory.GoodIntegral.Directional.Joint, BMSZ.Theory.GoodIntegral.Directional.Joint.comp, BMSZ.Theory.GoodIntegral.Directional.Joint.continuous, BMSZ.Theory.GoodIntegral.Directional.Joint.time, BMSZ.Theory.GoodIntegral.Directional.Joint.right, BMSZ.Theory.GoodIntegral.Directional.Joint.time_regular, BMSZ.Theory.GoodIntegral.Directional.Joint.right_regular, BMSZ.Theory.GoodIntegral.Directional.Joint.time_derivative, BMSZ.Theory.GoodIntegral.Directional.Joint.right_derivative}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Segment, BMSZ.Theory.GoodIntegral.Directional.Test, BMSZ.Theory.GoodIntegral.Directional.Joint.path, BMSZ.Theory.GoodIntegral.Directional.Joint.path_apply, BMSZ.Theory.GoodIntegral.Directional.Joint.path_derivative, BMSZ.Theory.GoodIntegral.Directional.Joint.path_smooth, BMSZ.Theory.GoodIntegral.Directional.value_test}
+  \leanok
+  \uses{lem:open_extension_ordinary,lem:good_integral_pointwise}
+  Fix compact matrix coordinates on $K$ as in
+  Lemma~\ref{lem:open_extension_ordinary} and put
+  $I=[-1,1]$. Let $f(k,t)$ be a complex scalar function
+  smooth jointly in the translated coordinates of $k$ and
+  in $t$. For each bounded linear functional $H$ on
+  $C(I,\mathbb C)$, the function
+  $k\mapsto H(f(k,\cdot)|_I)$ is smooth and its right
+  derivatives are obtained by differentiation inside $H$.
+  This applies also to $\partial_t f$, with the same left
+  covariance as $f$ when the multiplier is independent of time.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The matrix retraction proves continuity on the product.
+  Composing in a translated chart with a matrix-smooth
+  family and taking partial derivatives preserves smoothness.
+  This applies in particular to $k d(s)$, where $d$ is
+  any one-parameter subgroup of $K$. The resulting curves
+  of functions on $I$ are continuous in the uniform norm,
+  including the differentiated curve. Point evaluations
+  separate this Banach space. Apply
+  Lemma~\ref{lem:good_integral_pointwise} to commute
+  differentiation with $H$, then induct on the order.
+\end{proof}
+
+\begin{proposition}[Recovering the Fr\'echet topology along an orbit]
+  \label{prop:good_integral_strong}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.clamp, BMSZ.Theory.GoodIntegral.Directional.clamp_continuous, BMSZ.Theory.GoodIntegral.Directional.primitive, BMSZ.Theory.GoodIntegral.Directional.primitive_apply, BMSZ.Theory.GoodIntegral.Directional.primitive_zero, BMSZ.Theory.GoodIntegral.Directional.Joint.recover, BMSZ.Theory.GoodIntegral.Directional.lift_tests, BMSZ.Theory.GoodIntegral.Directional.Joint.lifted, BMSZ.Theory.GoodIntegral.Directional.Joint.at_zero, BMSZ.Theory.GoodIntegral.Directional.Joint.at_time_zero, BMSZ.Theory.GoodIntegral.Directional.JointAction, BMSZ.Theory.GoodIntegral.Directional.JointAction.compact}
+  \leanok
+  \uses{lem:good_integral_curve,lem:quotient_dual_graph}
+  Let $j:E\to C(K,\mathbb C)$ be a continuous injection
+  from a Fr\'echet space onto all smooth functions with
+  a prescribed left stabilizer character. For a curve
+  $z(t)$ in $E$, suppose $jz(t)(k)$ is jointly smooth in
+  the preceding sense. Then $z$ is continuous at $0$ and
+  the pointwise derivative at $0$ belongs to $jE$. If
+  this holds on each real one-parameter orbit of a
+  normalized scalar section, the pointwise test of
+  Lemma~\ref{lem:good_integral_pointwise} holds.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $v_k(t)=\partial_t(jz(t)(k))$ for $t\in I$.
+  For $H\in C(I,\mathbb C)^*$ define $T(H)$ by
+  $jT(H)(k)=H(v_k)$. This is possible by the preceding
+  lemma and the full range condition. The operator is
+  linear by injectivity of $j$. Its graph is closed by
+  pointwise evaluation, hence it is continuous by
+  Lemma~\ref{lem:quotient_dual_graph}. Evaluation at $0$
+  gives the derivative vector. The functional
+  $H_t(v)=\int_0^t v(s)\,ds$ has norm at most $|t|$
+  for $t\in I$. By the scalar fundamental theorem,
+  $z(t)-z(0)=T(H_t)$ there. Thus $z(t)$ converges in
+  the original topology. Translate the result to other
+  times using the action.
+\end{proof}
+
+\begin{theorem}[A matrix multiplication chart suffices]
+  \label{thm:good_integral_product}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.line_regular, BMSZ.Theory.GoodIntegral.Directional.word_regular, BMSZ.Theory.GoodIntegral.Directional.Multiplication, BMSZ.Theory.GoodIntegral.Directional.Multiplication.split, BMSZ.Theory.GoodIntegral.Directional.compact_from_matrix, BMSZ.Theory.GoodIntegral.Directional.compact_exists, BMSZ.Theory.GoodIntegral.Directional.atGroup_product, BMSZ.Theory.GoodIntegral.Directional.group_regular, BMSZ.Theory.GoodIntegral.Directional.joint_action, BMSZ.Theory.GoodIntegral.Directional.induced_first}
+  \leanok
+  \uses{prop:good_integral_strong,lem:open_parameter_frame,lem:open_parameter_direction,lem:open_extension_ordinary}
+  Write $G=PK$ for the group in a normalized scalar
+  Siegel model. Suppose there is a matrix frame at $1$
+  for a map $z\mapsto p(z)k(z)$, where $p$ and $k$
+  are ordered products of one-parameter subgroups in
+  $P$ and $K$ with linear arguments. For any continuous
+  inducing character the scalar representation satisfies
+  the infinitesimal test of Lemma~\ref{lem:good_integral_directions}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every continuous one-parameter subgroup has a smooth
+  matrix, and the same holds for the value of a continuous
+  character on such a subgroup. The matrix frame gives,
+  by the inverse function theorem, a smooth local right
+  inverse to multiplication near $1$. For a matrix-smooth
+  continuous map $g$ and $g(x_0)=p_0 k_0$, apply this
+  inverse to $p_0^{-1}g(x)k_0^{-1}$. Near $x_0$ the
+  section value is
+  \[
+       F(g(x))=\chi(p_0p(z(x)))\,
+          (\rho(k_0)F)(k(z(x))) .
+  \]
+  The first factor is smooth by the character calculation.
+  For the second use ordinary compact smoothness in the
+  translated product coordinates. Applying this to
+  $g(x,t)=k(x)d(t)$ gives the joint smoothness required
+  in Proposition~\ref{prop:good_integral_strong}.
+\end{proof}
+
+\begin{corollary}[The Siegel comparisons of the computed oscillator family]
+  \label{cor:good_integral_product}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SectionGeometry.reciprocal, BMSZ.Theory.GoodIntegral.Directional.parameter_tests, BMSZ.Theory.GoodIntegral.Directional.section_charts}
+  \lean{BMSZ.Theory.GoodIntegral.ProductSections, BMSZ.Theory.GoodIntegral.ProductSections.sections, BMSZ.Theory.GoodIntegral.ProductSections.localSections, BMSZ.Theory.GoodIntegral.ProductSections.chart, BMSZ.Theory.GoodIntegral.ProductGeometry, BMSZ.Theory.GoodIntegral.ProductData, BMSZ.Theory.GoodIntegral.ProductData.siegel, BMSZ.Theory.GoodIntegral.ProductData.geometric, BMSZ.Theory.GoodIntegral.ProductData.integrals}
+  \leanok
+  \uses{thm:good_integral_product,prop:good_integral_sections,thm:go_siegel}
+  In Theorem~\ref{thm:go_siegel}, replace the regularity
+  tests on all Siegel principal series by one multiplication
+  chart for the row. The entire integral comparison of
+  Proposition~\ref{prop:sg_integrals} follows for the registered
+  plan, including the two quaternionic types.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:good_integral_product} both to the
+  registered scalar factors and to the reciprocal factors
+  recovered directly from the geometric sections. This gives
+  the comparison for each preceding series, so it gives the
+  registered plan. Its own source at each step then supplies
+  a simultaneous realization of the scalar tests, independent
+  of subsequent choices of source. The local Schwartz
+  translation and geometric data of
+  Proposition~\ref{prop:good_integral_sections} are still used.
+\end{proof}

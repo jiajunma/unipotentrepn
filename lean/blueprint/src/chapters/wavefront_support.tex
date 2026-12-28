@@ -1,0 +1,124 @@
+\chapter{Separating the support bound and the formula of Appendix A}
+\label{chap:wavefront_support}
+
+Proposition~9.5 on page~69 of the journal has two conclusions.
+The first concerns the whole associated variety. The second,
+(9.38), concerns coefficients at the open orbits. Here we
+derive the first from a matrix inclusion and the second from
+the wavefront formula on page~93 and Schmid--Vilonen.
+
+\begin{proposition}[The matrix inclusion for the zero Levi block]
+  \label{prop:wfs_matrix}
+  \lean{BMSZ.Theory.WavefrontRow.scalar_flag, BMSZ.Theory.WavefrontRow.matrix_upper, BMSZ.Theory.WavefrontRow.MatrixSupport, BMSZ.Theory.WavefrontRow.bounded_of_matrix}
+  \lean{BMSZ.Theory.WavefrontRow.MatrixSupport.quotient, BMSZ.Theory.WavefrontRow.matrix_of_frame, BMSZ.Theory.WavefrontRow.matrix_on_sections}
+  \leanok
+  \uses{def:par_frame,prop:family_parabolic_bound,lem:family_parabolic_points,thm:moment_good}
+  Keep the notation of Chapter~\ref{chap:wavefront_rows}. In the
+  support hypothesis of Definition~\ref{def:par_frame} use the
+  residual columns $\lambda_1$ and the single column $(\kappa)$
+  on the linear block. For the normalized section representation,
+  or any continuous equivariant quotient of its complete smooth
+  model, every good filtration has support in the zero locus
+  for $\lambda_2$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The single column means that the nilpotent on $P$ is zero.
+  The ranks on the middle quotient are those of $\lambda_1$.
+  Apply Proposition~\ref{prop:family_parabolic_bound}, using
+  (9.34). Conjugation preserves these inequalities, both for
+  the special group in type $D^*$ and for the full group.
+  Passing to the Zariski closure gives the bound throughout
+  the induced variety of (9.33). A continuous equivariant
+  surjection induces a surjection on the graded modules with
+  the image filtration by Theorem~\ref{thm:moment_good}.
+  Thus the support can only decrease. Independence of support
+  under change of good filtration and
+  Lemma~\ref{lem:family_parabolic_points} give the claimed
+  inclusion at every prime of the symbol algebra.
+\end{proof}
+
+\begin{lemma}[A lower source cannot contribute to the top target]
+  \label{lem:wfs_lower}
+  \lean{BMSZ.Theory.WavefrontRow.power_shift, BMSZ.Theory.WavefrontRow.top_requires_top, BMSZ.Theory.WavefrontRow.middle_dimension}
+  \leanok
+  \uses{lem:family_parabolic_ranks,lem:family_middle,def:orbit_collapse}
+  Let $N$ be a real nilpotent on $M=P^\perp/P$ with ranks
+  bounded by those of $\lambda_1$. Let $T$ belong to the real
+  induction set of $N$. If $T$ has columns $\lambda_2$, then
+  $N$ has columns $\lambda_1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $r_j(\lambda)$ for the sum of the columns after the
+  first $j$ columns. The translate of the nilradical kills
+  $P$ and induces a real conjugate of $N$ on $M$. By
+  Lemma~\ref{lem:family_parabolic_ranks},
+  \[
+      r_{j+2}(\lambda_2)=\operatorname{rank}T^{j+2}
+        \leq\operatorname{rank}N^j\leq r_j(\lambda_1).
+  \]
+  For $j\geq1$ the two ends agree. The collapse changes only
+  the first three columns, and the fourth column is the old
+  second one. At $j=0$ use $\dim M=|\lambda_1|$ directly.
+  This argument also applies when $M=0$.
+\end{proof}
+
+\begin{proposition}[Projection of the formula of Theorem A.3]
+  \label{prop:wfs_projection}
+  \lean{BMSZ.Theory.WavefrontRow.restrictSource, BMSZ.Theory.WavefrontRow.Projected, BMSZ.Theory.WavefrontRow.lower_zero, BMSZ.Theory.WavefrontRow.projected_eq, BMSZ.Theory.WavefrontRow.projected_unique}
+  \lean{BMSZ.Theory.WavefrontRow.Expansion, BMSZ.Theory.WavefrontRow.top, BMSZ.Theory.WavefrontRow.Appendix, BMSZ.Theory.WavefrontRow.top_formula}
+  \leanok
+  \uses{lem:wfs_lower,def:open_cycle,cor:open_map}
+  Consider a finite wavefront expansion $\sum_i c_i[N_i]$
+  with the source rank bound of Lemma~\ref{lem:wfs_lower}.
+  Assume the coefficient formula of Theorem~A.3 at the target
+  orbits of shape $\lambda_2$. The projection to this shape is
+  the real induction of
+  \[
+      \sum_{i:\,\operatorname{cols}(N_i)=\lambda_1}c_i[N_i].
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  For each $N_i$ retain only relatively open intersections
+  of shape $\lambda_2$ and use the centralizer indices of
+  Definition~A.2. By Lemma~\ref{lem:wfs_lower} all retained
+  coefficients vanish for a smaller $N_i$. For a term of
+  shape $\lambda_1$, Corollary~\ref{cor:open_map} gives the
+  unique contribution and computes it on real matrix classes.
+  Apply the coefficient formula to this family of contributions
+  and sum by linearity.
+\end{proof}
+
+\begin{theorem}[Two independent inputs to the section comparison]
+  \label{thm:wfs_inputs}
+  \lean{BMSZ.Theory.WavefrontRow.InductionBound, BMSZ.Theory.WavefrontRow.WavefrontEquation, BMSZ.Theory.WavefrontRow.comparisons_iff, BMSZ.Theory.WavefrontRow.equation_of_appendix}
+  \lean{BMSZ.Theory.WavefrontRow.actual_equation, BMSZ.Theory.WavefrontRow.actual_bound, BMSZ.Theory.WavefrontRow.actual_barbasch, BMSZ.Theory.WavefrontRow.of_split, BMSZ.Theory.WavefrontRow.of_matrix}
+  \lean{BMSZ.Theory.WavefrontRow.same_cycles, BMSZ.Theory.WavefrontRow.of_frame, BMSZ.Theory.WavefrontRow.frame_cycles}
+  \leanok
+  \uses{prop:wfs_matrix,prop:wfs_projection,prop:wfr_support,lem:wfr_ranks}
+  In the section comparison of Proposition~\ref{prop:wfr_support}
+  the combined induction hypothesis can be supplied by the
+  matrix inclusion of Proposition~\ref{prop:wfs_matrix} and the
+  coefficient statement of Proposition~\ref{prop:wfs_projection}.
+  With Schmid--Vilonen these give the two rank readings used in
+  Lemma~\ref{lem:wfr_ranks}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the matrix argument to the target filtration. Independently,
+  apply the projection formula and the uniqueness of the real
+  induction rule. These are exactly the two clauses of the local
+  induction comparison. Apply Schmid--Vilonen at the bounded
+  classes. In particular, for a registered induction frame
+  presenting the section space by a continuous equivariant
+  surjection, one can use its support input and only the wavefront
+  identity of the registered parabolic. The two routes have the same
+  source and target cycles, so they give identical inputs to the chart.
+\end{proof}
+
+The matrix inclusion for a general normalized smooth induction
+and the representation-theoretic formula of Theorem~A.3 remain
+external. This separation makes explicit where each is used in
+the proof of (9.38).

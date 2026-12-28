@@ -1,0 +1,159 @@
+\chapter{The wavefront comparison on an inducing section}
+\label{chap:wavefront_rows}
+
+Fix a doubled row. Write $P$ for the isotropic space of the
+open cell, $\kappa=\dim P$ and $M=P^\perp/P$. Use $\lambda_1$
+for the preceding columns and $\lambda_2$ for the induced ones.
+We specialize Proposition~9.5 to the section action of
+Theorem~7.12 before applying Lemma~10.6.
+
+\begin{lemma}[The rank presentation on one filtration]
+  \label{lem:wfr_fibres}
+  \lean{BMSZ.Theory.WavefrontRow.orbit, BMSZ.Theory.WavefrontRow.orbit_label, BMSZ.Theory.WavefrontRow.table, BMSZ.Theory.WavefrontRow.source_labels, BMSZ.Theory.WavefrontRow.target_labels}
+  \lean{BMSZ.Theory.WavefrontRow.layers, BMSZ.Theory.WavefrontRow.bounded, BMSZ.Theory.WavefrontRow.cutoff, BMSZ.Theory.WavefrontRow.annihilated, BMSZ.Theory.WavefrontRow.classes, BMSZ.Theory.WavefrontRow.single, BMSZ.Theory.WavefrontRow.coefficient}
+  \leanok
+  \uses{lem:family_middle,prop:family_recognition_tables,prop:wi_weak,def:wi_inputs}
+  Let $E$ be the associated graded module of a good filtration on
+  either side and $I$ the ideal of the orbit closure in the
+  noncompact summand. If $\operatorname{Supp} E\subset V(I)$,
+  the coefficient at the open orbit labelled $j$ is
+  \[
+    \sum_{k\geq 0}
+      \dim_{\mathbb C}\bigl((I^k E/I^{k+1}E)\otimes\mathbb C_{x_j}\bigr),
+  \]
+  where $x_j$ is the matrix representative in the table.
+  This sum gives the rank in Definition~\ref{def:wi_inputs},
+  using the orbits on $M$ on the source side.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature on $M$ is the source signature. The target
+  classification uses the shape obtained with the same $\kappa$.
+  Each table therefore has precisely the signed labels in the
+  corresponding graded orbit set, including shapes with trailing
+  zeros. Index the fibre of layer $k$ at $x_j$ by the graded
+  orbit with label $j$. Each fibre is finite dimensional by
+  finite generation. The graded module is Noetherian, so
+  $I^n E=0$ for some $n$. Form the sum of fibre generators
+  over the table and $0\leq k<n$. Taking ranks and reading label
+  $j$ kills every other summand. All later fibres vanish.
+\end{proof}
+
+\begin{definition}[A registered pair at one character]
+  \label{def:wfr_model}
+  \lean{BMSZ.Theory.WavefrontRow.point, BMSZ.Theory.WavefrontRow.Pair, BMSZ.Theory.WavefrontRow.model, BMSZ.Theory.WavefrontRow.registered, BMSZ.Theory.WavefrontRow.Section}
+  \leanok
+  \uses{lem:wfr_fibres,def:wi_inputs,def:sg_model}
+  Take the source action $\pi$ and its normalized section
+  action $\rho$ at the given character. Choose good filtrations
+  for both and real wavefront cycles $m,n$. Restrict the model
+  of Definition~\ref{def:wi_inputs} to this Levi extension.
+  Each class has boundedness predicate
+  $\operatorname{Supp} E\subset V(I)$ and the rank presentation
+  of Lemma~\ref{lem:wfr_fibres} on that domain. The choice
+  outside the domain is immaterial. Registration means that
+  this model belongs to the parabolic family in the local
+  assumptions. It is a hypothesis on the actual section
+  realization.
+\end{definition}
+
+\begin{proposition}[The support bound and the two open readings]
+  \label{prop:wfr_support}
+  \lean{BMSZ.Theory.WavefrontRow.open_coefficients, BMSZ.Theory.WavefrontRow.source_bounded, BMSZ.Theory.WavefrontRow.target_bounded, BMSZ.Theory.WavefrontRow.source_coefficients, BMSZ.Theory.WavefrontRow.target_coefficients}
+  \lean{BMSZ.Theory.WavefrontRow.supported_sum, BMSZ.Theory.WavefrontRow.target_formula, BMSZ.Theory.WavefrontRow.induced, BMSZ.Theory.WavefrontRow.realCycles, BMSZ.Theory.WavefrontRow.parabolicCycles, BMSZ.Theory.WavefrontRow.compatible}
+  \leanok
+  \uses{def:wfr_model,cor:open_map,thm:family_parabolic_support,prop:family_induction}
+  Suppose the preceding marked cycle is defined at $\lambda_1$
+  and the pair of Definition~\ref{def:wfr_model} is registered.
+  Under the two local comparisons the target is bounded at
+  $\lambda_2$. The open multiplicities on the two filtrations
+  are the encodings of $m$ and $n$, with
+  \[
+      n=\sum_{z\in\operatorname{supp} m} m(z)\,a_z ,
+  \]
+  where $a_z$ is computed from the open intersections and
+  centralizer indices of Appendix~A.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The marked source reading bounds the matrices in the support
+  of every good filtration of $\pi$. The symbols of the compact
+  directions vanish. The matrix bound gives the source support
+  inclusion as in Theorem~\ref{thm:family_parabolic_support}.
+  Apply the boundedness clause of the local induction hypothesis
+  to this restriction. Apply Schmid--Vilonen at the two bounded
+  classes, followed by Lemma~\ref{lem:wfr_fibres}. For the
+  wavefront formula use $\kappa>0$ and
+  $\kappa\geq(\lambda_1)_2$. Corollary~\ref{cor:open_map} gives
+  the unique real induction map. Apply it to the basis vector
+  at $z$ and sum over the support of $m$.
+  If the stronger saturation inclusion of
+  Theorem~\ref{thm:family_parabolic_support} is supplied, both
+  constructions return the same real cycles.
+\end{proof}
+
+Theorem~A.3 in the journal states the wavefront cycle formula.
+The local induction hypothesis also includes the associated
+variety bound used in Proposition~9.5, expressed on a good
+filtration as in Lemma~8.2. The argument above uses that clause
+separately. Equality of top coefficients alone would leave
+support away from the open orbits unchecked.
+
+\begin{lemma}[Independence of the preceding filtration]
+  \label{lem:wfr_ranks}
+  \lean{BMSZ.Theory.WavefrontRow.source_eq, BMSZ.Theory.WavefrontRow.target_eq, BMSZ.Theory.WavefrontRow.target_encoding, BMSZ.Theory.WavefrontRow.target_ranked, BMSZ.Theory.WavefrontRow.pair, BMSZ.Theory.WavefrontRow.section_ranks}
+  \leanok
+  \uses{prop:wfr_support,prop:family_induction,lem:family_charts_adjoint,prop:family_weak_actual}
+  Let $v$ be the preceding marked class. On the genuine smooth
+  source the registered $m$ equals the unique real cycle on $M$
+  encoding $\operatorname{forget}v$. The weak cycle on the actual
+  section action $\rho$ is
+  $\operatorname{Ind}_{\kappa}(\operatorname{forget}v)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact covariance and the source averaging condition
+  identify the rank reading on the registered filtration with
+  a weak cycle of $\pi$. The filtration computing $v$ gives
+  a second reading of the same action. Uniqueness for the
+  identity intertwiner equates them. Decode by
+  Proposition~\ref{prop:family_induction} and apply the real
+  induction formula of Proposition~\ref{prop:wfr_support}.
+  The target action is the action on the fixed sections in the
+  chart, so the resulting rank reading is on $\rho$ itself.
+\end{proof}
+
+\begin{theorem}[The induced ranks in the good-parity classification]
+  \label{thm:wfr_rows}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Evidence, BMSZ.Theory.GoodIntegral.Directional.GeometryWith, BMSZ.Theory.GoodIntegral.Directional.readings}
+  \lean{BMSZ.Theory.WavefrontRow.geometry, BMSZ.Theory.WavefrontRow.Rows, BMSZ.Theory.WavefrontRow.Rows.localSections, BMSZ.Theory.WavefrontRow.Rows.ranks, BMSZ.Theory.WavefrontRow.Data, BMSZ.Theory.WavefrontRow.Data.sections, BMSZ.Theory.WavefrontRow.Data.siegel, BMSZ.Theory.WavefrontRow.Data.row}
+  \lean{BMSZ.Theory.WavefrontRow.Data.OnRow, BMSZ.Theory.WavefrontRow.Data.on_row, BMSZ.Theory.WavefrontRow.Data.IntegralRows, BMSZ.Theory.WavefrontRow.Data.integral_rows, BMSZ.Theory.WavefrontRow.Data.theorem_2_1_cycles}
+  \leanok
+  \uses{lem:wfr_ranks,prop:good_integral_sections,thm:family_charts_series,thm:imc_main}
+  In the setting of Theorem~\ref{thm:imc_main}, retain the local
+  section and scalar hypotheses of
+  Proposition~\ref{prop:good_integral_sections}. For their
+  geometric comparison supply registered pairs as in
+  Definition~\ref{def:wfr_model}. The same classification,
+  positive form, integrals and marked cycles hold. On each
+  doubled row and for each inducing character the same chart
+  also gives the section rank formula of Lemma~\ref{lem:wfr_ranks}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:wfr_support} whenever the preceding
+  marked class is read. This gives the cycle input in each
+  principal chart. The scalar tests give the differential inputs
+  as in Proposition~\ref{prop:good_integral_sections}. Thus the
+  registered Siegel comparison applies to the same diagrams.
+  In the recursion use Theorem~10.9 only on the strictly shorter
+  painting. It supplies the preceding marked reading and
+  genuineness for Lemma~\ref{lem:wfr_ranks}. Do this for both
+  orthogonal characters and for the single character in the
+  other cases, including the middle term of the residual
+  quaternionic sequence. The lower signatures are treated as in
+  Theorem~\ref{thm:family_charts_series}. For the conclusion use
+  the witness of Theorem~\ref{thm:imc_main} and its equality
+  with the registered recursion. Forgetting the extra rank
+  statements recovers uniqueness of the label.
+\end{proof}

@@ -1,0 +1,120 @@
+\chapter{The multiplication chart at a maximal isotropic plane}
+\label{chap:good_integral_tangent}
+
+We construct the chart of Theorem~\ref{thm:good_integral_product}
+from the Witt coordinates already used in the doubled integral.
+The calculation applies to both real and quaternionic groups
+and to their finite covers.
+
+\begin{lemma}[The compact part of an infinitesimal isometry]
+  \label{lem:good_integral_blocks}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.image, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.full, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.reverse, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.project, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.commute}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Plane.block, BMSZ.Theory.GoodIntegral.Directional.Plane.Infinitesimal, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.block_mem, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.adjoint_mem, BMSZ.Theory.GoodIntegral.Directional.Plane.Compatible.split}
+  \leanok
+  \uses{lem:open_polar_plane}
+  Let $E$ be a finite dimensional real inner product space,
+  $R$ a Euclidean isometry, and $B(x,y)=\langle R y,x\rangle$
+  the classical form. Let $L$ be a half-dimensional totally
+  isotropic subspace stable under the additional operators,
+  which are closed under Euclidean adjoints. If $X$ commutes
+  with these operators and is skew for $B$, there is a $Y$
+  with both properties which is also Euclidean skew and
+  satisfies $(X-Y)L\subset L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $P,Q$ for the orthogonal projections onto $L,L^\perp$.
+  Isotropy and dimension give $R L=L^\perp$, so isometry
+  gives $R L^\perp=L$. Thus $QR=RP$ and $PR=RQ$.
+  Both projections commute with the additional operators
+  by stability under adjoints. Put
+  \[
+      A=QXP,\qquad Y=A-A^*.
+  \]
+  Since $B(Ax,y)=B(XPx,Py)$ and $B(x,Ay)=B(Px,XPy)$,
+  $A$ is skew for $B$. Apply this identity at $(Ry,R^{-1}x)$
+  and use the Euclidean isometry of $R$ to obtain the same
+  assertion for $A^*$. It too commutes with the additional
+  operators. Finally $A^*L=0$, hence $(X-Y)x=PXx$ for $x\in L$.
+\end{proof}
+
+\begin{proposition}[The two spaces of directions at the Witt flag]
+  \label{prop:good_integral_tangent}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.compatible, BMSZ.Theory.GoodIntegral.Directional.form_coordinates, BMSZ.Theory.GoodIntegral.Directional.euclidean_coordinates, BMSZ.Theory.GoodIntegral.Directional.tangent_split, BMSZ.Theory.GoodIntegral.Directional.preserving, BMSZ.Theory.GoodIntegral.Directional.exp_mem, BMSZ.Theory.GoodIntegral.Directional.parabolicTangent, BMSZ.Theory.GoodIntegral.Directional.tangent_sup, BMSZ.Theory.GoodIntegral.Directional.ambient_exp, BMSZ.Theory.GoodIntegral.Directional.parabolic_exp, BMSZ.Theory.GoodIntegral.Directional.compact_exp}
+  \leanok
+  \uses{lem:good_integral_blocks,lem:open_polar_plane,lem:open_siegel_image,lem:open_parameter_direction}
+  For the doubled diagonal plane let $\mathfrak p$ be the
+  stabilizer inside the ambient matrix Lie algebra $\mathfrak g$
+  and $\mathfrak k$ its Euclidean skew part. Then
+  \[
+       \mathfrak g=\mathfrak p+\mathfrak k.
+  \]
+  Exponentials in the two summands belong to the matrix
+  images of the specified parabolic and compact subgroups,
+  respectively.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pass from the product coordinates to the Hilbert direct
+  sum. The plane in Lemma~\ref{lem:open_polar_plane} satisfies
+  all the hypotheses of Lemma~\ref{lem:good_integral_blocks}.
+  Transport the resulting decomposition back. Exponentiation
+  preserves the form and commutation relations. A matrix
+  preserving the plane has all powers preserving it, so the
+  exponential series does as well by closedness. For the
+  compact summand the exponential also preserves the
+  Euclidean form. The matrix image conditions and the
+  definition of the parabolic as a stabilizer give the
+  required lifts.
+\end{proof}
+
+\begin{theorem}[A native multiplication chart]
+  \label{thm:good_integral_multiplication}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.sum_sections, BMSZ.Theory.GoodIntegral.Directional.product_comp, BMSZ.Theory.GoodIntegral.Directional.word_comp, BMSZ.Theory.GoodIntegral.Directional.product_frame, BMSZ.Theory.GoodIntegral.Directional.diagonal_multiplication, BMSZ.Theory.GoodIntegral.Directional.native_multiplication}
+  \leanok
+  \uses{prop:good_integral_tangent,lem:open_cayley_frame,lem:open_parameter_frame}
+  For every system of classical group coordinates of a
+  Siegel row, the ordered product chart required by
+  Theorem~\ref{thm:good_integral_product} exists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a linear right inverse $(a,b)$ of addition from
+  $\mathfrak p\times\mathfrak k$ onto $\mathfrak g$.
+  This allows a nonzero intersection. Restrict the proper
+  matrix homomorphism to the closed parabolic and the
+  compact group. The restricted kernels are finite.
+  By Lemma~\ref{lem:open_parameter_frame} each subspace
+  has a product of one-parameter subgroups with matrix
+  derivative the inclusion at zero. Compose the two
+  products with $a,b$, and multiply in this order.
+  The matrix derivative is $a+b$, the inclusion of
+  $\mathfrak g$. The local inverse of the Cayley transform
+  takes nearby group matrices into $\mathfrak g$.
+  Lemma~\ref{lem:open_cayley_frame} supplies the frame,
+  with local injectivity on the cover coming from the
+  finite kernel.
+\end{proof}
+
+\begin{corollary}[Regularity from the actual section geometry]
+  \label{cor:good_integral_native}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Geometries.parameterTests, BMSZ.Theory.GoodIntegral.Directional.Geometries.charts}
+  \lean{BMSZ.Theory.GoodIntegral.PlaneSections, BMSZ.Theory.GoodIntegral.PlaneSections.product, BMSZ.Theory.GoodIntegral.PlaneSections.sections, BMSZ.Theory.GoodIntegral.PlaneSections.localSections, BMSZ.Theory.GoodIntegral.PlaneData, BMSZ.Theory.GoodIntegral.PlaneData.product, BMSZ.Theory.GoodIntegral.PlaneData.geometric, BMSZ.Theory.GoodIntegral.PlaneData.siegel, BMSZ.Theory.GoodIntegral.PlaneData.integrals, BMSZ.Theory.GoodIntegral.PlaneData.row}
+  \leanok
+  \uses{thm:good_integral_multiplication,cor:good_integral_product,prop:good_integral_sections}
+  In Corollary~\ref{cor:good_integral_product} omit the
+  hypothesis that multiplication admits a chart. The
+  integral comparisons along the registered plan and
+  the resulting count for each admissible parameter follow
+  from the remaining data.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Insert the chart of Theorem~\ref{thm:good_integral_multiplication}
+  on the given plane for every preceding series.
+  Corollary~\ref{cor:good_integral_product} applies to the
+  resulting catalog. This step still uses the source
+  translations before parabolic averaging, the differential
+  conditions on the local Schwartz models, the cycle
+  comparison and the registered Siegel problem.
+\end{proof}
