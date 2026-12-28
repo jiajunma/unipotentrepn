@@ -49,8 +49,8 @@ theorem groupList_domains :
     (∀ L G : Type, ∀ [_root_.Group L] [_root_.Group G],
       (groupList b t h c w r).traceModels L G = ∅) ∧
     (groupList b t h c w r).topFamilies = ∅ ∧
-    (groupList b t h c w r).nuclearModels = (combinedList b t h c).nuclearModels ∧
-    (groupList b t h c w r).kernelProblems = (combinedList b t h c).kernelProblems :=
+    (groupList b t h c w r).nuclearModels = ∅ ∧
+    (groupList b t h c w r).kernelProblems = ∅ :=
   ⟨fun _ _ _ _ ↦ rfl,rfl,rfl,rfl⟩
 
 theorem group_recover (z : LocalAssumptions (groupList b t h c w r)) :

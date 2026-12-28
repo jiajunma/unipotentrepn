@@ -62,7 +62,12 @@ theorem excludes_linear {P : SiegelProblem} (e : linearEndpoint P) :
 theorem excludes_tube {P : SiegelProblem} (e : P.s = .Cstar) :
     P ∉ (combinedList b t h c).scalarSeries := by
   rintro ⟨_,_,hp⟩
-  exact hp.2.1 e
+  simpa [e] using hp.2.1
+
+theorem scalar_support {P : SiegelProblem} (hp : P ∈ (combinedList b t h c).scalarSeries) :
+    P.s = .B ∨ (P.s = .D ∧ P.xs.sum ≠ 2) := by
+  obtain ⟨_,_,e⟩ := hp
+  exact orthogonal_only e.2
 
 theorem no_length_or_comparison :
     (omitLengths (combinedList b t h c)).scalarSeries = ∅ ∧

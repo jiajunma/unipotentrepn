@@ -16,6 +16,7 @@ import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Theory.WavefrontGermScope
 import CombUnipotent.Theory.WavefrontGermTraceScope
 import CombUnipotent.Theory.WavefrontColumnModel
+import CombUnipotent.Theory.WavefrontVerticalExpansion
 import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
 import CombUnipotent.Unitary.Series
@@ -74,6 +75,7 @@ structure LocalData where
   characterFamilies : Set ParabolicModel := ∅
   topFamilies : Set ParabolicModel := ∅
   germs : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
+  expansionModels : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
   nuclearModels : Set WavefrontRow.Incidence.Germs.NuclearModel := ∅
   kernelProblems : Set WavefrontRow.Incidence.Germs.KernelProblem := ∅
   regularModels : Set WavefrontRow.Incidence.Germs.Column.CharacterModel := ∅
@@ -164,6 +166,8 @@ class LocalAssumptions (D : LocalData) : Prop where
   topWavefront : ∀ J ∈ D.topFamilies, WavefrontRow.WavefrontEquation J
   /-- Separate local character expansions on the Levi and the ambient group. -/
   asymptotics : ∀ R ∈ D.germs, R.Ordinary
+  /-- Distributional asymptotics before proving regularity on a compact window. -/
+  expansions : ∀ R ∈ D.expansionModels, R.Expansions
   /-- Trace of a smoothing operator on one specified group. -/
   nuclearTrace : ∀ P ∈ D.nuclearModels, P.Valid
   /-- Separable expansion of a smooth kernel in the compact realization. -/

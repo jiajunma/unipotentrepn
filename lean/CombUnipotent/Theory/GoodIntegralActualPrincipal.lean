@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.SiegelGenerationRows
 import CombUnipotent.Theory.GoodIntegralActualAmbient
 import CombUnipotent.Theory.GoodIntegralOscillatorTubeComplete
 import CombUnipotent.Theory.SiegelLengthOnGroup
@@ -28,10 +29,23 @@ on the actual matrices. No length theorem is required there. -/
 def linearEndpoint (P : ClassicalGroup.Family.SiegelProblem) : Prop :=
   (P.s = .Cstar ∨ P.s = .D) ∧ P.xs.sum = 2
 
-/-- The quaternionic tube computation applies at all ranks.
+/-- Unresolved scalar bounds are confined to the orthogonal rows.
 The elementary even orthogonal row uses the matrix calculation. -/
 def NeedsLength (P : ClassicalGroup.Family.SiegelProblem) : Prop :=
-  P.s ≠ .Cstar ∧ ¬ linearEndpoint P
+  (P.s = .B ∨ P.s = .D) ∧ ¬ linearEndpoint P
+
+theorem orthogonal_only {P : ClassicalGroup.Family.SiegelProblem} (h : NeedsLength P) :
+    P.s = .B ∨ (P.s = .D ∧ P.xs.sum ≠ 2) := by
+  rcases h.1 with e | e
+  · exact .inl e
+  exact .inr ⟨e,fun v ↦ h.2 ⟨.inr e,v⟩⟩
+
+theorem nonorthogonal_bounds (P : ClassicalGroup.Family.SiegelProblem)
+    (h : ¬ (P.s = .B ∨ P.s = .D)) : SiegelLength.Bounds P := by
+  by_cases hc : P.s = .Cstar
+  · exact OscillatorChoice.Rallis.Tube.complete_bounds _ hc
+  apply SiegelGeneration.bounds
+  cases e : P.s <;> simp_all
 
 /-- Closed ranges are used on the ambient groups. Scalar length
 bounds are confined to the remaining individual inductions. -/
@@ -43,7 +57,9 @@ theorem no_linear_length {P : ClassicalGroup.Family.SiegelProblem} (e : linearEn
     P ∉ (principalList b).scalarSeries := fun h ↦ h.2.2 e
 
 theorem no_tube_length {P : ClassicalGroup.Family.SiegelProblem} (e : P.s = .Cstar) :
-    P ∉ (principalList b).scalarSeries := fun h ↦ h.2.1 e
+    P ∉ (principalList b).scalarSeries := by
+  intro h
+  simpa [e] using h.2.1
 
 theorem no_endpoint_length {P : ClassicalGroup.Family.SiegelProblem} (e : endpoint P) :
     P ∉ (principalList b).scalarSeries := no_linear_length b ⟨.inl e.1,e.2⟩
@@ -74,9 +90,9 @@ theorem verified_group (i : Index (forms b).stages) :
     ClosedAt P.R ∧ (¬ linearEndpoint P → SiegelLength.Bounds P) := by
   obtain ⟨c,h⟩ := (principal_iff b).mp p i
   refine ⟨c,fun e ↦ ?_⟩
-  by_cases hc : (actualChoices b i).problem.s = .Cstar
-  · exact OscillatorChoice.Rallis.Tube.complete_bounds _ hc
-  exact h ⟨hc,e⟩
+  by_cases ho : (actualChoices b i).problem.s = .B ∨ (actualChoices b i).problem.s = .D
+  · exact h ⟨ho,e⟩
+  exact nonorthogonal_bounds _ ho
 
 theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Rallis := by
   obtain ⟨c,v⟩ := verified_group b i
