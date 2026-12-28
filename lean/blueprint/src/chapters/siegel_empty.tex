@@ -1,0 +1,64 @@
+\chapter{The zero-signature residual diagram}
+\label{chap:siegel_empty}
+
+The residual data in Proposition~\ref{prop:sg_circle_rallis} can be
+constructed without information about the composition series. This
+makes the comparison independent of a chosen model for the lower line.
+
+\begin{lemma}[Zero-dimensional oscillator]
+  \label{lem:sg_empty_model}
+  \lean{BMSZ.Theory.SiegelEmpty.identity, BMSZ.Theory.SiegelEmpty.oscillator, BMSZ.Theory.SiegelEmpty.basis, BMSZ.Theory.SiegelEmpty.evolution, BMSZ.Theory.SiegelEmpty.pair, BMSZ.Theory.SiegelEmpty.lift}
+  \lean{BMSZ.Theory.SiegelEmpty.Quaternionic, BMSZ.Theory.SiegelEmpty.quaternionic_sign, BMSZ.Theory.SiegelEmpty.no_real_unit, BMSZ.Theory.SiegelEmpty.reflection, BMSZ.Theory.SiegelEmpty.deck, BMSZ.Theory.SiegelEmpty.input}
+  \leanok
+  For a quaternionic dual pair with zero Hom space the identity
+  implementer on the Schwartz space of a point satisfies the
+  required Weyl, reflection and deck conditions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the unique adapted zero frame and the constant evolution
+  with matrix $1$, logarithmic derivative $0$, and identity
+  operator. The Weyl sum is empty. This gives the required lift
+  with sign $+1$ for every group element. A quaternionic structure
+  squares to $-1$, so there is no real unit vector to test.
+  Neither group is metaplectic.
+\end{proof}
+
+\begin{lemma}[The diagram at the lower signature]
+  \label{lem:sg_empty_diagram}
+  \lean{BMSZ.Theory.SiegelEmpty.signature, BMSZ.Theory.SiegelEmpty.Source, BMSZ.Theory.SiegelEmpty.exists_source, BMSZ.Theory.SiegelEmpty.Source.kind, BMSZ.Theory.SiegelEmpty.Source.size, BMSZ.Theory.SiegelEmpty.Source.zero, BMSZ.Theory.SiegelEmpty.Source.first_zero, BMSZ.Theory.SiegelEmpty.Source.second_zero, BMSZ.Theory.SiegelEmpty.Source.dual, BMSZ.Theory.SiegelEmpty.left, BMSZ.Theory.SiegelEmpty.right}
+  \lean{BMSZ.Theory.SiegelEmpty.diagram, BMSZ.Theory.SiegelEmpty.phases, BMSZ.Theory.SiegelEmpty.residue}
+  \leanok
+  \uses{lem:sg_empty_model}
+  The family at $C^*$ and $k=2$ admits a residual diagram with
+  the same two block embeddings as the upper family.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the standard group of signature $(C^*,0,0)$, including
+  its matrix model and covering data. Its defining space is zero.
+  The preceding, final and ambient groups have type $D^*$.
+  Apply Lemma~\ref{lem:sg_empty_model} to each of the three pairs
+  involving the zero space. Keep the orthogonal sum and block
+  embeddings of any upper member. The lower signature is unique.
+\end{proof}
+
+\begin{theorem}[Lemma 7.9(d) at its smallest dimension]
+  \label{thm:sg_empty_rallis}
+  \lean{BMSZ.Theory.SiegelEmpty.exists_residue, BMSZ.Theory.SiegelEmpty.source_dim, BMSZ.Theory.SiegelEmpty.source_trivial, BMSZ.Theory.SiegelEmpty.rallis}
+  \leanok
+  \uses{lem:sg_empty_diagram,prop:sg_circle_rallis,cor:sg_vacuum_zero}
+  For the registered problem of type $C^*$ and $k=2$, assume
+  the classical rank-one Harish-Chandra modules, globalization
+  properties and compact Fourier expansion specified in
+  Proposition~\ref{prop:sg_rank_one}. Then the full exact sequence
+  of Lemma~7.9(d) holds. The preceding group has dimension zero
+  and is trivial.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Supply the residual diagram of Lemma~\ref{lem:sg_empty_diagram}
+  to Proposition~\ref{prop:sg_circle_rallis}. The preceding-group
+  assertion follows from Corollary~\ref{cor:sg_vacuum_zero}
+  applied to the same diagram.
+\end{proof}

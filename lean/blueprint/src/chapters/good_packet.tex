@@ -66,24 +66,30 @@ separate until Theorem~\ref{thm:good_ordinary_cycles}.
 
 \begin{definition}[Local data for each row]
   \label{def:good_plan}
-  \lean{BMSZ.Theory.Stages, BMSZ.Theory.LiftPlan}
+  \lean{BMSZ.Theory.Stages, BMSZ.Theory.LiftScope, BMSZ.Theory.Stages.History, BMSZ.Theory.Stages.History.series, BMSZ.Theory.LiftPlan, BMSZ.Theory.LiftPlan.ofSeries}
   \leanok
   \uses{thm:ten_series}
   For each extended painting $p$ choose its stage with the prescribed
   rows, type, signature and predicted cycle. At the empty partition
   supply the origin data and a line with the prescribed character.
   At a nonempty partition use the actual tail $p'$ of (3.16).
-  For any source constructed by a sequence of rows for $p'$,
-  supply the dual pair and its full quotient, including the two
-  characters, with the row data of Theorem~\ref{thm:ten_series}.
+  Fix a condition on the oscillator models used at targets of
+  dimension at least two. A history for $p'$ is a series obtained
+  on these same stages, with the prescribed characters and with
+  that condition at every such target. The source is the actual
+  last quotient, or the initial line for an empty history.
+  Given any such history, supply the next dual pair and full
+  quotient, satisfying the same condition when applicable, and
+  the two characters with the row data of Theorem~\ref{thm:ten_series}.
   These data include the small-dimensional origin rule or, in
   dimension at least two, the character laws, bounded category,
-  Howe input and comparisons of the two lifts.
+  Howe input and comparisons of the two lifts. Data on every
+  series give the special case of the unrestricted condition.
 \end{definition}
 
 \begin{proposition}[Choosing the full quotients]
   \label{prop:good_series}
-  \lean{BMSZ.Theory.LiftPlan.build, BMSZ.Theory.LiftPlan.rep, BMSZ.Theory.LiftPlan.series, BMSZ.Theory.LiftPlan.result, BMSZ.Theory.LiftPlan.next, BMSZ.Theory.LiftPlan.row, BMSZ.Theory.LiftPlan.recursion, BMSZ.Theory.LiftPlan.integral}
+  \lean{BMSZ.Theory.LiftPlan.build, BMSZ.Theory.LiftPlan.rep, BMSZ.Theory.LiftPlan.history, BMSZ.Theory.LiftPlan.eligible, BMSZ.Theory.LiftPlan.series, BMSZ.Theory.LiftPlan.result, BMSZ.Theory.LiftPlan.next, BMSZ.Theory.LiftPlan.row, BMSZ.Theory.LiftPlan.recursion, BMSZ.Theory.LiftPlan.integral}
   \leanok
   \uses{def:good_plan,cor:estimate_induction,cor:open_ten_series}
   These data define a representation $X_p$ for every painting in
@@ -98,9 +104,10 @@ separate until Theorem~\ref{thm:good_ordinary_cycles}.
   the given line. The shorter sequence is the input for the next
   row. Its inductive conclusions follow from
   Theorem~\ref{thm:ten_series}. Take the full quotient of the
-  next row. Its two
-  characters are exactly the ones in the row data. Append the row
-  to the shorter series and apply the same theorem. For the integral
+  next row. Its two characters and its eligibility in dimension
+  at least two are part of the local data. Appending that very
+  quotient extends the history and its underlying series. Apply
+  the same theorem to the extended series. For the integral
   use Corollary~\ref{cor:open_ten_series} on the shorter series
   and this very row. This order of construction avoids any appeal
   to nonvanishing of the output in order to choose the input.

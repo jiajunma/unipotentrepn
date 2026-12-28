@@ -1,0 +1,80 @@
+\chapter{Low-dimensional sources of the integral comparison}
+\label{chap:wavefront_origin}
+
+Here $A$ is the strict predecessor of the row under construction.
+The dimension condition below is on its defining space $V_A$.
+
+\begin{lemma}[The fixed scalar source]
+  \label{lem:wfo_character}
+  \lean{BMSZ.Theory.WavefrontRow.originCharacter, BMSZ.Theory.WavefrontRow.originSign, BMSZ.Theory.WavefrontRow.origin, BMSZ.Theory.WavefrontRow.origin_apply, BMSZ.Theory.WavefrontRow.origin_formula, BMSZ.Theory.WavefrontRow.origin_match, BMSZ.Theory.WavefrontRow.origin_series}
+  \leanok
+  \uses{lem:gp_zero,prop:go_valid,lem:ten_marks,thm:ten_series}
+  Suppose $\dim V_A\leq 1$. Take $\chi_0$ to be the genuine
+  character of the metaplectic group in dimension zero and
+  the trivial character in all other cases. Set $\delta=1$ on
+  the negative one-dimensional orthogonal space and $\delta=0$
+  elsewhere. Every representation $X$ obtained by the row
+  recursion at this stage satisfies
+  \[
+      \chi_0\simeq D_A^\delta\otimes X .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The recursion in Theorem~\ref{thm:ten_series} gives a line with
+  the character laws of Lemma~\ref{lem:ten_marks}. In the metaplectic
+  case parity forces dimension zero. Every element acts trivially
+  on the defining space and Lemma~\ref{lem:gp_zero} fixes the
+  character at all nonidentity elements. In the negative orthogonal
+  case the character is $D_A$, and $D_A^2=1$. The remaining lines
+  have trivial character. Composing the inverse coordinate of the
+  line with these identities gives the intertwiner.
+\end{proof}
+
+\begin{lemma}[Uniqueness in the small dimensions]
+  \label{lem:wfo_match}
+  \lean{BMSZ.Theory.WavefrontRow.VectorSection.via, BMSZ.Theory.WavefrontRow.scalar_model, BMSZ.Theory.WavefrontRow.same_origin, BMSZ.Theory.WavefrontRow.same_induced_origin}
+  \leanok
+  \uses{lem:wfo_character,lem:wfv_identify,prop:wfsg_det}
+  For fixed $A$ as above, two realizations of the recursion give
+  isomorphic source representations. For a fixed flag and $\psi$
+  their normalized induced representations are isomorphic as well.
+  Twisting either induced action by $D_U^\delta$ realizes the
+  scalar model $\mathcal I_\psi(\chi_0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the two source coordinates through $\chi_0$.
+  The determinant multipliers cancel. Apply
+  Lemma~\ref{lem:wfv_identify} to compare their normalized
+  sections. For the scalar realization apply
+  Proposition~\ref{prop:wfsg_det} and compose evaluations with
+  the scalar source coordinate. Its inverse preserves the two
+  transformation laws and all continuous scalar tests, so the
+  resulting evaluations give all sections.
+\end{proof}
+
+\begin{proposition}[One registration per character]
+  \label{prop:wfo_rows}
+  \lean{BMSZ.Theory.WavefrontRow.OriginPairs, BMSZ.Theory.WavefrontRow.OriginPairs.signed, BMSZ.Theory.WavefrontRow.OriginPairs.realizations, BMSZ.Theory.WavefrontRow.realizations_of_origin}
+  \lean{BMSZ.Theory.WavefrontRow.AnalyticRows.scalar, BMSZ.Theory.WavefrontRow.realizations_of_one}
+  \leanok
+  \uses{lem:wfo_match,prop:wfv_analytic,cor:wfsg_det,thm:wfm_chart}
+  Assume analytic charts on the strict predecessors. When
+  $\dim V_A\leq 1$ it suffices to register one geometric comparison
+  for the fixed scalar source and its normalized induction at each
+  $\psi$. Alternatively, one may register the comparisons at one
+  realization of the strict predecessor.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The first assertion follows from Lemma~\ref{lem:wfo_character}
+  and Corollary~\ref{cor:wfsg_det}. To obtain the scalar section
+  models from the analytic charts, use
+  Proposition~\ref{prop:wfv_analytic} and Lemma~\ref{lem:wfo_match}.
+  For the alternative, hold the registered realization fixed and
+  compose its source comparison with the isomorphism of
+  Lemma~\ref{lem:wfo_match}. This supplies the comparisons of
+  Theorem~\ref{thm:wfm_chart} without appealing to classification
+  at the current row.
+\end{proof}

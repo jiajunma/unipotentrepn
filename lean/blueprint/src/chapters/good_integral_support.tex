@@ -1,0 +1,105 @@
+\chapter{Compact tests in the full Schwartz model}
+\label{chap:good_integral_support}
+
+\begin{definition}[Continuous external parameters]
+  \label{def:gi_support_parameter}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter, BMSZ.Theory.GoodIntegral.Directional.Schwartz.UniformSupport, BMSZ.Theory.GoodIntegral.Directional.Schwartz.partialMap, BMSZ.Theory.GoodIntegral.Directional.Schwartz.MatrixParameter, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Covers}
+  \leanok
+  Let $X,Y$ be real normed spaces and $P$ a topological
+  space. For $b:X\times P\to Y$ consider the following
+  local condition. Near each $p\in P$ there are a normed
+  space $D$, a map $z:P\to D$ continuous at $p$, and a
+  smooth map $F:X\times D\to Y$ such that for all nearby
+  $q$ and all $x$,
+  \[
+       b(x,q)=F(x,z(q)).
+  \]
+  For a group-valued word the analogous condition requires
+  $F$ continuous and $B\circ F$ smooth, where $B$ is
+  the matrix representation. Locally uniform compact
+  support in $P$ means that each $x$ has a neighborhood
+  on which all $b(x',\cdot)$ vanish outside a single
+  compact set.
+\end{definition}
+
+\begin{lemma}[Smoothness in the uniform norm]
+  \label{lem:gi_support_regular}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.joint, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.point, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.derive, BMSZ.Theory.GoodIntegral.Directional.Schwartz.UniformSupport.derive, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.represent, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.continuous, BMSZ.Theory.GoodIntegral.Directional.Schwartz.flip_parameter, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.has_derivative, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.order, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.uniform, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.weight, BMSZ.Theory.GoodIntegral.Directional.Schwartz.curry_parameters, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Parameter.uniform_compact}
+  \leanok
+  \uses{def:gi_support_parameter}
+  A family satisfying both conditions of
+  Definition~\ref{def:gi_support_parameter} is smooth as a map
+  $X\to C_b(P,Y)$. One can also take $P=H\times K$
+  with $K$ compact and use $C_b(H,C(K,Y))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The local factorization gives joint continuity and gives
+  the same condition for the partial derivative in $x$.
+  Near a fixed $x$, restrict to the common compact support.
+  Joint continuity there implies continuity into the
+  uniform norm. The partial derivative also vanishes
+  outside the common compact set on an open neighborhood.
+  Thus for $x'$ sufficiently close to $x$, the partial
+  derivatives at $x'$ and $x$ differ by at most $\epsilon$
+  uniformly on $P$. The mean value inequality at each
+  $p\in P$ bounds the first-order remainder by
+  $\epsilon\|x'-x\|$ uniformly. Moving the derivative
+  argument outside the uniform norm is a bounded linear
+  operation, so induction on the order proves the claim.
+  For $H\times K$ use the bounded linear map taking a
+  function $b$ to $h\mapsto(k\mapsto b(h,k))$.
+\end{proof}
+
+\begin{proposition}[Compact tests in the matrix frame]
+  \label{prop:gi_support_word}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.MatrixParameter.mul, BMSZ.Theory.GoodIntegral.Directional.Schwartz.matrix_parameter, BMSZ.Theory.GoodIntegral.Directional.Schwartz.parameter, BMSZ.Theory.GoodIntegral.Directional.Schwartz.support_shift, BMSZ.Theory.GoodIntegral.Directional.Schwartz.compact_rapid, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.compact}
+  \leanok
+  \uses{lem:gi_support_regular,lem:open_extension_ordinary,def:gi_sw}
+  Let $u$ be a product chart with a matrix frame for
+  $B:H\to A$. Let $f$ have compact support and assume
+  $x\mapsto f((y u(x))^{-1})$ is smooth for each $y\in H$.
+  Then $f$ satisfies the weighted Schwartz condition of
+  Definition~\ref{def:gi_sw} for every continuous weight $r$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A continuous compact parameter $a(k)$ near $k_0$ can
+  be written $a(k_0)u(z(k))$ with $z$ continuous at $k_0$.
+  Use the matrix retraction at the identity on
+  $a(k_0)^{-1}a(k)$. A one-parameter subgroup becomes
+  a matrix exponential. Multiply the local factorizations
+  using independent parameters for the factors.
+  By Lemma~\ref{lem:open_extension_ordinary} this gives
+  Definition~\ref{def:gi_support_parameter} for
+  \[
+       b(x,g,k)=r(g)^n f(w(x,k)g)
+  \]
+  using the inverse word $g^{-1}w(x,k)^{-1}$ and adding
+  $r(g)^n$ as a continuous parameter. For $x$ in a closed
+  ball in the finite-dimensional word space,
+  nonzero values require $g\in w(x,k)^{-1}\operatorname{supp} f$.
+  These sets lie in a common compact set by continuity.
+  Apply Lemma~\ref{lem:gi_support_regular}. Every full
+  Schwartz model therefore contains $f$.
+\end{proof}
+
+\begin{corollary}[Realization of the scalar test source]
+  \label{cor:gi_support_source}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.covers_translates, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Covers.smooth, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.source}
+  \leanok
+  \uses{prop:gi_support_word,lem:open_schwartz_source}
+  Suppose the test charts cover each translate $yu$ by
+  local smooth changes of coordinates. The continuous
+  surjection given by subgroup averaging onto a space
+  separated by its point values provides a scalar source
+  as in Lemma~\ref{lem:open_schwartz_source}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Local composition reduces the compact tests to
+  Proposition~\ref{prop:gi_support_word}. Continuity and
+  the pointwise bounds follow by using constant words
+  in the full Schwartz condition. In particular, one
+  may take the test charts to be all translates of $u$.
+\end{proof}

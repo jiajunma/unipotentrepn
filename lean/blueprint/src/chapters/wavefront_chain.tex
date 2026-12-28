@@ -1,0 +1,119 @@
+\chapter{One wavefront comparison for a fixed tower}
+\label{chap:wavefront_chain}
+
+Keep the groups, their real forms and the normalization of the
+oscillator on each pair fixed throughout the recursion. The spaces
+on which the actions are realized can change. The distinction is
+important since the marked cycle alone does not supply an
+intertwiner of the inducing representations.
+
+\begin{lemma}[Changing both tensor factors]
+  \label{lem:wfc_lift}
+  \lean{BMSZ.Theory.WavefrontRow.Equivalent, BMSZ.Theory.WavefrontRow.Equivalent.refl, BMSZ.Theory.WavefrontRow.Equivalent.symm, BMSZ.Theory.WavefrontRow.Equivalent.trans}
+  \lean{BMSZ.Theory.WavefrontRow.SameOscillator, BMSZ.Theory.WavefrontRow.common_oscillator, BMSZ.Theory.WavefrontRow.same_signs, BMSZ.Theory.WavefrontRow.source_tensor, BMSZ.Theory.WavefrontRow.target_tensor, BMSZ.Theory.WavefrontRow.lift_equivalent}
+  \leanok
+  \uses{lem:ir_model,lem:family_characters,thm:tests_full}
+  At one row, let $X$ and $Y$ be isomorphic source representations
+  and let the two oscillators realize the prescribed action
+  of the product of the two groups. With the same painting, the
+  two full lifts, including both character factors, are
+  topologically isomorphic.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $f:X\to Y$ be the source intertwiner and $i$ the composition
+  of the first oscillator identification with the inverse of
+  the second. The incoming characters coincide by the determinant
+  rule. The outgoing characters agree on the compact group by
+  the negative-block rule. Their product is trivial there, hence
+  everywhere by Lemma~\ref{lem:family_characters}. Since they
+  square to one, they agree. On elementary tensors the map
+  $f\widehat\otimes i$ intertwines both the diagonal source
+  action and the target action. Extend by continuity. It therefore
+  identifies the closed spaces of differences. The induced quotient
+  isomorphism intertwines the target action and its final twist.
+\end{proof}
+
+\begin{proposition}[Uniqueness on a prescribed tower]
+  \label{prop:wfc_prefix}
+  \lean{BMSZ.Theory.WavefrontRow.Prefix, BMSZ.Theory.WavefrontRow.Prefix.series, BMSZ.Theory.WavefrontRow.Prefix.registered, BMSZ.Theory.WavefrontRow.Covers, BMSZ.Theory.WavefrontRow.Prefix.unique, BMSZ.Theory.WavefrontRow.Prefix.registered_unique}
+  \leanok
+  \uses{lem:wfc_lift,lem:wfo_match,lem:gt_scope,thm:ten_series}
+  A prefix at a painting consists of an instance of the recursion
+  and, whenever the defining dimension is at least two, an
+  identification with a full lift of a prefix at the tail.
+  Both actions in the lift are on the prescribed stages, the
+  oscillator realizes the fixed tower action, and the characters
+  follow the painting. On stages with the given covering data,
+  two such prefixes at the same painting are isomorphic. Every
+  iteration registered on the fixed oscillators gives such prefixes.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Induct on the number of rows. At the empty painting and in
+  every defining dimension at most one, use
+  Lemma~\ref{lem:wfo_match}. Otherwise compare the two strict
+  predecessors by induction. The two oscillators are models
+  of the same action in the row coordinates, so apply
+  Lemma~\ref{lem:wfc_lift} and compose the given identifications.
+  For the assertion about registered iterations use their
+  recursive definition and Lemma~\ref{lem:gt_scope}. This proof
+  does not assert uniqueness for a recursion with arbitrary
+  groups and unspecified oscillator normalization.
+\end{proof}
+
+\begin{lemma}[Geometric registration at one source]
+  \label{lem:wfc_once}
+  \lean{BMSZ.Theory.WavefrontRow.Agreement, BMSZ.Theory.WavefrontRow.ChartsAt, BMSZ.Theory.WavefrontRow.Agreement.via, BMSZ.Theory.WavefrontRow.Agreement.aligned, BMSZ.Theory.WavefrontRow.agreement_of_sections}
+  \lean{BMSZ.Theory.WavefrontRow.ChartsAt.geometries, BMSZ.Theory.WavefrontRow.Once, BMSZ.Theory.WavefrontRow.Once.of_sections, BMSZ.Theory.WavefrontRow.Once.at_prefix}
+  \leanok
+  \uses{prop:wfc_prefix,prop:wfv_analytic,cor:wfsg_det,prop:wfm_model}
+  Assume that once a prefix at the tail exists, one may choose
+  one such prefix carrying a registered comparison for each
+  Siegel character. The same comparisons then suffice for
+  any analytic chart at any prefix of that tail.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:wfc_prefix} identifies the chosen
+  prefix with the one used by the integral. Compose the source
+  identifications. Proposition~\ref{prop:wfv_analytic}
+  and Corollary~\ref{cor:wfsg_det} supply the induced
+  identifications, including a possible determinant twist.
+  Transfer the comparisons by Proposition~\ref{prop:wfm_model}.
+  In particular, a filtered chart on the chosen prefix itself
+  supplies the required registration.
+\end{proof}
+
+\begin{theorem}[The integral and the next prefix]
+  \label{thm:wfc_step}
+  \lean{BMSZ.Theory.WavefrontRow.ChartsAt.principal, BMSZ.Theory.WavefrontRow.ChartsAt.principal_data, BMSZ.Theory.WavefrontRow.rowLift, BMSZ.Theory.WavefrontRow.row_registered}
+  \lean{BMSZ.Theory.WavefrontRow.ChartsAt.integrals, BMSZ.Theory.WavefrontRow.Once.advance, BMSZ.Theory.WavefrontRow.Once.registered}
+  \leanok
+  \uses{lem:wfc_once,cor:good_integral_native,thm:family_charts_series,prop:ir_induction,prop:wfc_prefix}
+  At a row of defining dimension at least two take the given
+  oscillator and differential action, registered full lift and
+  Siegel decomposition, covering and cycle data, and the
+  predecessor's directions and compact topology. With the
+  geometric input of Lemma~\ref{lem:wfc_once}, analytic charts
+  on the actual strict predecessor give both the integral
+  conclusions of Proposition~\ref{prop:ir_induction} and a
+  prefix at the new row. Its lift is isomorphic to the output
+  of any registered iteration on the given tower.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:wfc_once} at the strict predecessor.
+  Corollary~\ref{cor:good_integral_native} supplies the
+  regularity tests. The registered decomposition and
+  Theorem~\ref{thm:family_charts_series} give the principal
+  comparison at this one source. At the prescribed strict
+  margins this gives a witness for the whole family of
+  integrals. Apply Proposition~\ref{prop:ir_induction} with
+  this witness, the given oscillator and the predecessor's
+  recursion. This proves the new recursion and its integral
+  identities. The choice of oscillator and characters makes
+  the resulting representation a prefix. Only now do we use
+  Proposition~\ref{prop:wfc_prefix} at the new row to compare
+  with another iteration.
+\end{proof}

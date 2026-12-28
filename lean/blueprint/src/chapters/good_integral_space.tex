@@ -1,0 +1,117 @@
+\chapter{Construction of the full Schwartz space}
+\label{chap:gi_schwartz_space}
+
+Let $B$ be the matrix action in Definition~\ref{def:gi_sw} and
+$r$ its two-sided height. Take an exponential word $u$ with a
+local inverse on the group of the form $v\circ B$ at the identity,
+where $v(1)=0$ and $v$ is smooth at $1$. Write $D$ for its finite
+set of one-parameter subgroups.
+
+\begin{proposition}[The weighted graph]
+  \label{prop:gi_sw_graph}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.jets, BMSZ.Theory.GoodIntegral.Directional.Schwartz.read, BMSZ.Theory.GoodIntegral.Directional.Schwartz.separates, BMSZ.Theory.GoodIntegral.Directional.Schwartz.order, BMSZ.Theory.GoodIntegral.Directional.Schwartz.jets_closed, BMSZ.Theory.GoodIntegral.Directional.Schwartz.diff, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Rapid.coordinate, BMSZ.Theory.GoodIntegral.Directional.Schwartz.realizes}
+  \leanok
+  \uses{def:gi_sw,lem:gi_sw_path,prop:gi_construction}
+  In the countable product of copies of $C_b(G)$ indexed by
+  words $w$ in $D$ and integers $n\geq 0$, impose
+  \[
+  z_{w,n}(a)=r(a^{-1})^n z_{w,0}(a),\qquad
+  \left.\frac{d}{dt}z_{w,0}(a d(t))\right|_{t=0}
+    =z_{dw,0}(a).
+  \]
+  This is a closed complex subspace. Reading
+  $f(g)=z_{\varnothing,0}(g^{-1})$ is injective and the image
+  contains every function satisfying the uniform Schwartz bounds.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Integrate each derivative identity from zero to $t$ along the
+  subgroup through every $a$. The resulting equations are closed
+  in the uniform norm. Differentiating the integral recovers the
+  equations at zero. Successive derivatives and then multiplication
+  by the height recover every entry from $f$. In the reverse
+  construction use left differentiation of $f$ along $d(t)^{-1}$
+  and then invert the argument. All the weighted entries are bounded
+  continuous functions by Lemma~\ref{lem:gi_sw_path} and the
+  constant word test.
+\end{proof}
+
+\begin{lemma}[Passage to the uniform norm]
+  \label{lem:gi_sw_uniform}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.Tests, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Tests.estimate, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Tests.lift, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Controlled, BMSZ.Theory.GoodIntegral.Directional.Schwartz.majorize, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Controlled.add, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Controlled.bilin, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Tests.continuous, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Follows, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Follows.zero, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Follows.add, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Follows.pair, BMSZ.Theory.GoodIntegral.Directional.Schwartz.pairing, BMSZ.Theory.GoodIntegral.Directional.Schwartz.bootstrap}
+  \leanok
+  Let $K$ be compact. Suppose the point evaluations of a family
+  $U_w$ with values in $C_b(G,C(K))$ have differentials given
+  by the corresponding evaluations of $M_w$. Suppose each
+  $\|M_w\|$ has a continuous majorant and that the $M_w$ are
+  $C^j$ whenever all the $U_w$ are $C^j$. Then the $U_w$ are
+  smooth in the uniform norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a ball where $\|M_w\|\le C$ the scalar mean value estimate,
+  followed by the supremum over $G$ and $K$, gives
+  $\|U_w(y)-U_w(x)\|\le C\|y-x\|$. Thus every $U_w$ is continuous,
+  and hence so is every $M_w$. On a smaller ball where
+  $\|M_w(y)-M_w(x)\|<\varepsilon$, repeat the estimate for
+  $U_w(y)-M_w(x)y$. The bound on the first order remainder is
+  $\varepsilon\|y-x\|$. The derivative in norm is therefore $M_w$.
+  Simultaneous induction gives every order.
+\end{proof}
+
+\begin{proposition}[Control of arbitrary compact parameters]
+  \label{prop:gi_sw_converse}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.make_term, BMSZ.Theory.GoodIntegral.Directional.Schwartz.product_first, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Word.inverse, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Word.matrix, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Word.velocity, BMSZ.Theory.GoodIntegral.Directional.Schwartz.word_smooth, BMSZ.Theory.GoodIntegral.Directional.Schwartz.translated_bound, BMSZ.Theory.GoodIntegral.Directional.Schwartz.majorant, BMSZ.Theory.GoodIntegral.Directional.Schwartz.rapid}
+  \leanok
+  \uses{lem:gi_sw_uniform,prop:gi_sw_graph}
+  Every function read from the graph satisfies the uniform
+  Schwartz bounds.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Let $a(x,k)$ be the inverse of the test word, including
+  the compact parameter $k$. Fix $n$ and set
+  \[
+    U_w(x)(g,k)=r(g)^n z_{w,0}(g^{-1}a(x,k)).
+  \]
+  Submultiplicativity gives the continuous majorant
+  $\sup_k r(a(x,k))^n\|z_{w,n}\|$.
+  For $b=g^{-1}a(x,k)$ the derivative at zero of
+  $t\mapsto z_{w,0}(b u(t))$ is a sum of the entries
+  $z_{dw,0}(b)$ multiplied by the linear arguments of the factors.
+  Indeed, append one factor at a time and integrate its derivative
+  along the last one-parameter subgroup. Continuity of the next
+  entry suffices for the first order term.
+  The differential of the moving argument in the translated
+  chart is
+  \[
+    Q(x)y(k)=Dv(1)\bigl(B(a(x,k)^{-1})\,D_x(B\circ a)(x,k)y\bigr).
+  \]
+  The fixed factor $B(g^{-1})$ cancels. Both matrix words are
+  smooth in $x$ with values in the continuous functions of $k$,
+  by multiplication and the exponential formula on each line.
+  Thus the candidate differential of $U_w$ is a sum of
+  $U_{dw}$ times smooth linear coefficients in the compact
+  parameter. Its norm has a continuous majorant. Apply
+  Lemma~\ref{lem:gi_sw_uniform} and take the empty word.
+\end{proof}
+
+\begin{theorem}[The smaller classical group]
+  \label{thm:gi_sw_space}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.Space, BMSZ.Theory.GoodIntegral.Directional.Schwartz.exists_space, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Tangent, BMSZ.Theory.GoodIntegral.Directional.Schwartz.small_chart, BMSZ.Theory.GoodIntegral.Directional.Schwartz.small_space}
+  \leanok
+  \uses{prop:gi_sw_graph,prop:gi_sw_converse,lem:gi_finite_directions}
+  On the smaller side of every doubled row there is a complete
+  metrizable locally convex realization of the full space of
+  Definition~\ref{def:gi_sw}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The product chart for the target group supplies $u$ and its
+  matrix retraction. Extract the finitely many directions occurring
+  in $u$. The graph is a closed subspace of a countable product
+  of Banach spaces. Propositions~\ref{prop:gi_sw_graph}
+  and~\ref{prop:gi_sw_converse} identify its precise image under
+  evaluation. All entries are functions on the group itself,
+  including when $B$ has finite kernel.
+\end{proof}

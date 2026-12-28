@@ -1,0 +1,164 @@
+\chapter{The rank-one end of the quaternionic exact sequence}
+\label{chap:siegel_rank_one}
+
+At $k=2$ in JAMS Lemma~7.9(d), the ambient group is $O^*(4)$.
+Its maximal compact subgroup is $K=U(2)$ and the compact
+homogeneous space of the Siegel parabolic is the determinant circle.
+Write $D$ for the determinant on the positive grade. We compute the
+kernel of the actual invariant compact integral on scalar sections
+by comparing the two extremal modules. Only the rank-one case is
+treated in this chapter. The step from (7.8) to (7.7) identifies two
+integral kernels and does not supply this comparison with a principal
+series.
+
+\begin{lemma}[The extremal basis]
+  \label{lem:sg_rank_one_strings}
+  \lean{BMSZ.Theory.SiegelRankOne.sign, BMSZ.Theory.SiegelRankOne.degree, BMSZ.Theory.SiegelRankOne.Algebra, BMSZ.Theory.SiegelRankOne.Algebra.Weight, BMSZ.Theory.SiegelRankOne.Algebra.h, BMSZ.Theory.SiegelRankOne.Algebra.independent, BMSZ.Theory.SiegelRankOne.Algebra.Simple, BMSZ.Theory.SiegelRankOne.Algebra.Extremal, BMSZ.Theory.SiegelRankOne.Algebra.string, BMSZ.Theory.SiegelRankOne.Algebra.initial, BMSZ.Theory.SiegelRankOne.Algebra.next, BMSZ.Theory.SiegelRankOne.Algebra.grade, BMSZ.Theory.SiegelRankOne.Algebra.commute, BMSZ.Theory.SiegelRankOne.Algebra.opposite, BMSZ.Theory.SiegelRankOne.Algebra.nonzero}
+  \lean{BMSZ.Theory.SiegelRankOne.degree_injective, BMSZ.Theory.SiegelRankOne.degree_both, BMSZ.Theory.SiegelRankOne.degree_exhaust, BMSZ.Theory.SiegelRankOne.Algebra.spans, BMSZ.Theory.SiegelRankOne.Algebra.basis, BMSZ.Theory.SiegelRankOne.Algebra.basis_apply, BMSZ.Theory.SiegelRankOne.Algebra.compare, BMSZ.Theory.SiegelRankOne.Algebra.compare_basis, BMSZ.Theory.SiegelRankOne.Algebra.compare_apply}
+  \leanok
+  Let $E,F$ shift the weights $D^m$ by $1,-1$, respectively, and
+  suppose that $[E,F]$ acts by $2m$ on weight $m$.
+  For $\sigma=\pm1$ write $T_+=E$, $T_-=F$.
+  If $v$ is a nonzero vector of weight $\sigma$ killed by
+  $T_{-\sigma}$, the vectors $v_n=T_\sigma^n v$ satisfy
+  \[
+     T_{-\sigma}v_{n+1}=-(n+1)(n+2)v_n .
+  \]
+  In a simple $(\mathfrak g,K)$-module they form a basis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The weight of $v_n$ is $\sigma(n+1)$. On commuting the opposite
+  operator past the next step, the coefficient changes by
+  $-2(n+1)$. Hence the formula follows by induction starting at
+  $T_{-\sigma}v=0$. In particular every $v_n$ is nonzero. The
+  eigenvalues of $[E,F]$ are distinct. The span is stable under both
+  operators and under $K$, which proves the assertion.
+\end{proof}
+
+\begin{proposition}[The algebraic kernel]
+  \label{prop:sg_rank_one_algebra}
+  \lean{BMSZ.Theory.SiegelRankOne.Algebra.compact, BMSZ.Theory.SiegelRankOne.Algebra.infinitesimal, BMSZ.Theory.SiegelRankOne.Algebra.Intertwines, BMSZ.Theory.SiegelRankOne.Algebra.joined, BMSZ.Theory.SiegelRankOne.Algebra.joined_apply, BMSZ.Theory.SiegelRankOne.Algebra.compatible, BMSZ.Theory.SiegelRankOne.Algebra.joined_basis}
+  \lean{BMSZ.Theory.SiegelRankOne.Algebra.injective, BMSZ.Theory.SiegelRankOne.Algebra.Thin, BMSZ.Theory.SiegelRankOne.Algebra.covers, BMSZ.Theory.SiegelRankOne.Algebra.vanishes, BMSZ.Theory.SiegelRankOne.Algebra.zero_mean}
+  \lean{BMSZ.Theory.SiegelRankOne.Algebra.Circle, BMSZ.Theory.SiegelRankOne.Algebra.unit, BMSZ.Theory.SiegelRankOne.Algebra.projects, BMSZ.Theory.SiegelRankOne.Algebra.endpoints, BMSZ.Theory.SiegelRankOne.Algebra.exhaustive, BMSZ.Theory.SiegelRankOne.Algebra.exact}
+  \leanok
+  \uses{lem:sg_rank_one_strings}
+  Let $W$ be spanned by its determinant weights, each of dimension
+  at most one, with weights $\pm1$ present. Suppose that
+  $\mu\colon W\to\mathbb C$ is nonzero and kills $EW$ and $FW$.
+  Given one simple extremal module for each sign, their sum maps
+  injectively and equivariantly to $W$ with image $\ker\mu$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Applying $\mu$ to the bracket kills every weight except zero.
+  The weight-zero line therefore has a generator $u$ with
+  $\mu(u)=1$. The two opposite steps from weights $1$ and $-1$
+  into that line must vanish. Choose a nonzero vector at each
+  endpoint and match the two bases of Lemma~\ref{lem:sg_rank_one_strings}
+  term by term. The recurrence gives intertwining in both directions.
+  The two lists of bracket eigenvalues are disjoint and cover all
+  nonzero even integers. Consequently the image contains every
+  nonzero weight. The map $y\mapsto y-\mu(y)u$ takes the whole
+  module into the image, proving equality with the kernel.
+\end{proof}
+
+\begin{lemma}[Passage to smooth vectors]
+  \label{lem:sg_rank_one_globalization}
+  \lean{BMSZ.Theory.SiegelRankOne.Core, BMSZ.Theory.SiegelRankOne.Core.Realizes, BMSZ.Theory.SiegelRankOne.Core.simple, BMSZ.Theory.SiegelRankOne.Core.contains, BMSZ.Theory.SiegelRankOne.Core.weight, BMSZ.Theory.SiegelRankOne.Core.restrict, BMSZ.Theory.SiegelRankOne.Core.annihilates, BMSZ.Theory.SiegelRankOne.Core.restrict_nonzero}
+  \lean{BMSZ.Theory.SiegelRankOne.embed, BMSZ.Theory.SiegelRankOne.embed_injective, BMSZ.Theory.SiegelRankOne.embed_dense, BMSZ.Theory.SiegelRankOne.Equivariant, BMSZ.Theory.SiegelRankOne.Globalization, BMSZ.Theory.SiegelRankOne.Globalization.injective, BMSZ.Theory.SiegelRankOne.Globalization.lift}
+  \lean{BMSZ.Theory.SiegelRankOne.kernel, BMSZ.Theory.SiegelRankOne.global_exact}
+  \leanok
+  \uses{prop:sg_rank_one_algebra}
+  Use the following classical Harish-Chandra and Casselman--Wallach
+  inputs for the chosen representations. Algebraic submodules on the
+  source are realized by closed subrepresentations. Morphisms of
+  Harish-Chandra modules extend to continuous group morphisms, which
+  have closed range. Every nonzero closed invariant subspace of the
+  source has a nonzero compact-finite vector. Then the algebraic
+  comparison gives a continuous equivariant injection onto the
+  kernel of a continuous invariant quotient to $\mathbb C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the actual compact-finite subspaces, dense in the smooth
+  spaces. Each infinitesimal translate of $x$ belongs to the closed
+  span of the differences $gx-x$. Thus the invariant functional
+  kills both root images and stays nonzero on the dense target
+  subspace. A kernel of the extended morphism would have a nonzero
+  compact-finite vector, contradicting algebraic injectivity.
+  Continuity gives containment in the smooth kernel. The projection
+  along $u$ from Proposition~\ref{prop:sg_rank_one_algebra} sends a
+  dense subspace into the closed range, so it sends every smooth
+  vector into that range.
+\end{proof}
+
+\begin{lemma}[The two signs in the prescribed model]
+  \label{lem:sg_rank_one_signs}
+  \lean{BMSZ.Theory.SiegelRankOne.direction, BMSZ.Theory.SiegelRankOne.label, BMSZ.Theory.SiegelRankOne.label_mem, BMSZ.Theory.SiegelRankOne.recover, BMSZ.Theory.SiegelRankOne.bijective, BMSZ.Theory.SiegelRankOne.large, BMSZ.Theory.SiegelRankOne.signed, BMSZ.Theory.SiegelRankOne.untwisted}
+  \lean{BMSZ.Theory.SiegelRankOne.det, BMSZ.Theory.SiegelRankOne.vector, BMSZ.Theory.SiegelRankOne.nonvanishing, BMSZ.Theory.SiegelRankOne.Plain, BMSZ.Theory.SiegelRankOne.action, BMSZ.Theory.SiegelRankOne.irreducible, BMSZ.Theory.SiegelRankOne.plain, BMSZ.Theory.SiegelRankOne.determinant}
+  \lean{BMSZ.Theory.SiegelRankOne.Compact, BMSZ.Theory.SiegelRankOne.restriction, BMSZ.Theory.SiegelRankOne.thin, BMSZ.Theory.SiegelRankOne.NoFixed, BMSZ.Theory.SiegelRankOne.extremal}
+  \leanok
+  \uses{prop:sg_vacuum}
+  For $C^*$ and $k=2$ the upper signatures and the weights of the
+  vacuum in the corresponding full lifts are
+  \[
+    (2,0)\ \longleftrightarrow\ D^{-1},
+    \qquad (0,2)\ \longleftrightarrow\ D .
+  \]
+  If an upper quotient has no $K$-fixed vector, this vacuum is
+  extremal. Each determinant weight of the scalar principal series
+  has multiplicity at most one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two entries of a signature are even and sum to two. The
+  twist bit is false. Proposition~\ref{prop:sg_vacuum} detects the
+  Gaussian modulo the actual source relations. The ambient type
+  is $D^*$ and its compact vacuum character is
+  $D^{-(p-q)/2}$. The opposite step has weight zero and must
+  vanish. In the principal series, the value at the identity
+  determines every compact translate of a determinant vector.
+  Injectivity of compact restriction gives multiplicity at most one.
+\end{proof}
+
+\begin{proposition}[The residual sequence at $k=2$]
+  \label{prop:sg_rank_one}
+  \lean{BMSZ.Theory.SiegelRankOne.principal, BMSZ.Theory.SiegelRankOne.Data, BMSZ.Theory.SiegelRankOne.upper, BMSZ.Theory.SiegelRankOne.rallis}
+  \lean{BMSZ.Theory.SiegelRankOne.constant_zero, BMSZ.Theory.SiegelRankOne.fixed_mean, BMSZ.Theory.SiegelRankOne.descends, BMSZ.Theory.SiegelRankOne.SphericalFree, BMSZ.Theory.SiegelRankOne.noFixed}
+  \lean{BMSZ.Theory.SiegelRankOne.of_oscillator, BMSZ.Theory.SiegelRankOne.iff_residue}
+  \leanok
+  \uses{lem:sg_rank_one_signs,lem:sg_rank_one_globalization,prop:sg_average,prop:sg_residual_line}
+  Fix the actual Siegel family of the row and its scalar sections.
+  Assume the rank-one Harish-Chandra structure and globalization
+  inputs of Lemma~\ref{lem:sg_rank_one_globalization}. Use the
+  classical compact picture of the degenerate principal series,
+  in which the compact-finite vectors are trigonometric polynomials
+  on the determinant circle with both first harmonics present.
+  Suppose the two Schwartz oscillators have no $K$-fixed vector.
+  For any compatible zero-signature residual diagram one obtains
+  the exact sequence
+  \[
+    0\longrightarrow \check\Theta_{(2,0)}(1)\oplus
+        \check\Theta_{(0,2)}(1)
+    \longrightarrow I(\chi)
+    \xrightarrow{\ \mathrm{av}_K\ }\mathbb C
+    \longrightarrow 0 .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  A fixed vector in a full quotient has a Schwartz lift. Average
+  its translates on the compact group in the Fréchet sense. The
+  average is fixed and projects to the volume of $K$ times the
+  original vector. Hence the hypothesis on the oscillator excludes
+  any fixed vector in the quotient. The given irreducibility of
+  the full lifts in Lemma~7.9(e) gives algebraic simplicity by
+  the Harish-Chandra submodule property. Apply
+  Lemmas~\ref{lem:sg_rank_one_signs} and
+  \ref{lem:sg_rank_one_globalization} to the invariant integral
+  of Proposition~\ref{prop:sg_average}. By
+  Proposition~\ref{prop:sg_residual_line} the lower quotient is
+  the actual trivial line. This constructs the two upper arrows
+  without assuming a Rallis map or a description of its image.
+\end{proof}

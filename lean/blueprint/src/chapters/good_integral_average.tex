@@ -1,0 +1,80 @@
+\chapter{The scalar induction as a Fr\'echet quotient}
+\label{chap:good_integral_average}
+
+\begin{lemma}[Continuity of the averaging map]
+  \label{lem:gi_average_values}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.bound_average, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.average_values}
+  \leanok
+  \uses{def:gi_sw,lem:open_schwartz_volume,lem:open_schwartz_source}
+  Let $L$ be the full Schwartz model on $H$, with evaluation
+  $e(g)$, and assume the properness hypotheses of
+  Lemma~\ref{lem:open_schwartz_volume}. For continuous
+  $\theta$ of polynomial growth the formula
+  \[
+       A(a)(y)=\int_S \theta(s)e(y^{-1}\eta(s))a\,ds
+  \]
+  defines a continuous linear map from $L$ into the product
+  $\mathbb C^H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $y$. If the polynomial bound has degree $d$, the
+  Schwartz estimate of degree $k+d$ for the translate
+  $g\mapsto e(y^{-1}g)a$ gives a bound for
+  $R(\eta(s))^k|\theta(s)e(y^{-1}\eta(s))a|$.
+  Choose $k$ such that $R(\eta(s))^{-k}$ is integrable.
+  Uniform boundedness for the resulting family of weighted
+  functionals gives a single continuous seminorm controlling
+  the integral. Absolute integrability gives linearity.
+\end{proof}
+
+\begin{theorem}[Scalar quotient and translation]
+  \label{thm:gi_average_image}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.ScalarImage, BMSZ.Theory.GoodIntegral.Directional.Schwartz.action_of_values, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.action, BMSZ.Theory.GoodIntegral.Directional.Schwartz.Full.image, BMSZ.Theory.GoodIntegral.Directional.Schwartz.ScalarImage.derivative, BMSZ.Theory.GoodIntegral.Directional.Schwartz.ScalarImage.smooth}
+  \leanok
+  \uses{lem:gi_average_values,cor:gi_support_source,thm:gi_sw_translate,lem:gi_source_weight}
+  Under the matrix chart and coverage conditions of
+  Corollary~\ref{cor:gi_support_source}, the scalar induction
+  can be taken to be the Fr\'echet quotient $F=L/\ker A$.
+  Its evaluations are continuous, it carries right translation,
+  and its scalar values are smooth on compact families of words.
+  The differentiated action exists in the weak sense used for
+  the integral comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The kernel is closed by Lemma~\ref{lem:gi_average_values}.
+  Pass to the quotient and identify each class with its image
+  in $\mathbb C^H$. For $g\in H$ the translate
+  $e(g^{-1}\,\cdot\,)a$ is represented in $L$.
+  Its average is $y\mapsto A(a)(yg)$. Thus right translation
+  is well defined on the quotient. The evaluations separate
+  points, which gives the group law and a closed graph for
+  each translation. The closed graph theorem gives continuity.
+  Apply Theorem~\ref{thm:gi_sw_translate} before quotienting
+  to obtain the infinitesimal action. Use
+  Lemma~\ref{lem:gi_source_weight} for compact families.
+\end{proof}
+
+\begin{corollary}[Recognition of sections on the open cell]
+  \label{cor:gi_average_bundle}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Schwartz.ScalarImage.transition, BMSZ.Theory.GoodIntegral.Directional.Schwartz.matrix_values, BMSZ.Theory.GoodIntegral.Directional.Schwartz.ScalarImage.section, BMSZ.Theory.GoodIntegral.Directional.Schwartz.ScalarImage.local_values, BMSZ.Theory.GoodIntegral.Directional.Schwartz.ScalarImage.bundle}
+  \leanok
+  \uses{thm:gi_average_image,lem:gi_source_local,lem:open_extension_ordinary,lem:open_schwartz_contains}
+  With the normalized scalar bundle and smooth charts of
+  Lemma~\ref{lem:open_schwartz_contains}, every element of
+  $F$ is a smooth section. A function on $H$ is a smooth
+  section precisely when it agrees on each compact subset
+  with the values of some element of $F$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Left translation of the averaging variable gives the
+  cocycle law. The matrix retraction gives smoothness on
+  every lifted chart from smoothness on translated words.
+  For a smooth section use compact cutoffs as in
+  Lemma~\ref{lem:gi_source_local}. Conversely, test on
+  two points to obtain the cocycle law and on the image
+  of each closed coordinate ball to obtain smoothness
+  in a neighborhood of its center.
+\end{proof}

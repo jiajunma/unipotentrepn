@@ -137,7 +137,7 @@ the actual actions, including the twist on the shorter tower.
 
 \begin{proposition}[Local data sufficient for the induction]
   \label{prop:scoped_plan}
-  \lean{BMSZ.Theory.ScalarModel, BMSZ.Theory.ScalarModel.origin, BMSZ.Theory.ModelRow, BMSZ.Theory.ModelRow.data, BMSZ.Theory.RegisteredPlan, BMSZ.Theory.RegisteredPlan.plan}
+  \lean{BMSZ.Theory.ScalarModel, BMSZ.Theory.ScalarModel.origin, BMSZ.Theory.ModelRow, BMSZ.Theory.ModelRow.data, BMSZ.Theory.RegisteredPrefix, BMSZ.Theory.RegisteredPlan, BMSZ.Theory.RegisteredPlan.ofSeries, BMSZ.Theory.RegisteredPlan.plan}
   \lean{BMSZ.Theory.GoodTower.selected, BMSZ.Theory.GoodTower.registered}
   \leanok
   \uses{lem:scoped_theory,lem:scoped_read,lem:ten_initial,cor:ten_native_selected,def:good_plan}
@@ -145,10 +145,11 @@ the actual actions, including the twist on the shorter tower.
   assignment of Proposition~\ref{prop:family_lines}. At the empty
   painting supply a line with the stated action. At dimension
   at most one supply the linear groups, the scalar central
-  action and the cycle reading for a line. At a larger target,
-  given a source constructed by the preceding rows, supply a
-  registered row with the prescribed characters and the
-  real-form data of
+  action and the cycle reading for a line. Take registration
+  as the condition on the history in Definition~\ref{def:good_plan}.
+  At a larger target, given a history for the tail with every
+  earlier large row registered in the same list, supply a registered
+  row with the prescribed characters and the real-form data of
   Corollary~\ref{cor:ten_native_selected}.
   These conditions give a lift plan. At dimension at least two
   the full lift used by the recursion has the stated registration.
@@ -165,8 +166,9 @@ the actual actions, including the twist on the shorter tower.
   doubled comparison by Corollary~\ref{cor:ten_native_selected}.
   These choices provide the step for every nonempty painting.
   Keep the chosen full lift together with the proof of its row
-  properties. Taking its first projection in the recursion recovers
-  that same lift, so the original registration applies to it.
+  properties and, for a large row, its registration. Projecting
+  to the full lift recovers that same lift. Thus each new history
+  satisfies the registration condition for the following step.
 \end{proof}
 
 The real-form premise here is substantial. In particular it

@@ -1,0 +1,80 @@
+\chapter{The compact circle in the two upper oscillators}
+\label{chap:siegel_circle}
+
+We discharge the compact oscillator hypothesis of
+Proposition~\ref{prop:sg_rank_one} in the given Schrödinger models.
+The proof uses the corrected sign of the creation eigenspace in
+(4.11) and the inverse determinant in the doubled vacuum.
+
+\begin{lemma}[Density of creation words]
+  \label{lem:sg_circle_words}
+  \lean{BMSZ.Theory.SiegelCircle.Word, BMSZ.Theory.SiegelCircle.words, BMSZ.Theory.SiegelCircle.mem, BMSZ.Theory.SiegelCircle.insert, BMSZ.Theory.SiegelCircle.commute, BMSZ.Theory.SiegelCircle.remove, BMSZ.Theory.SiegelCircle.stable, BMSZ.Theory.SiegelCircle.dense}
+  \leanok
+  The vectors obtained by applying creation operators successively
+  to the Gaussian span a dense subspace of the Schwartz space in
+  an adapted frame.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Their span is invariant under creation. Move any annihilator
+  through such a word by the canonical commutation relation.
+  Each commutator contributes a scalar and the annihilator kills
+  the vacuum. This proves stability under annihilation as well.
+  The two polarizations are complementary, so the span is stable
+  under every momentum operator. Apply the polynomial Gaussian
+  density theorem in the Schwartz topology.
+\end{proof}
+
+\begin{lemma}[The active grade]
+  \label{lem:sg_circle_grade}
+  \lean{BMSZ.Theory.SiegelCircle.Definite, BMSZ.Theory.SiegelCircle.intertwines, BMSZ.Theory.SiegelCircle.positive_zero, BMSZ.Theory.SiegelCircle.negative_zero, BMSZ.Theory.SiegelCircle.angle, BMSZ.Theory.SiegelCircle.angle_unit, BMSZ.Theory.SiegelCircle.Scalar, BMSZ.Theory.SiegelCircle.conjugate, BMSZ.Theory.SiegelCircle.rotation, BMSZ.Theory.SiegelCircle.determinant}
+  \lean{BMSZ.Theory.SiegelCircle.acts_inverse, BMSZ.Theory.SiegelCircle.pair_creation, BMSZ.Theory.SiegelCircle.covariance, BMSZ.Theory.SiegelCircle.signed_angle}
+  \lean{BMSZ.Theory.SiegelCircle.definite, BMSZ.Theory.SiegelCircle.grade_dim, BMSZ.Theory.SiegelCircle.grading, BMSZ.Theory.SiegelCircle.element}
+  \leanok
+  \uses{lem:sg_rank_one_signs}
+  At $k=2$ in type $C^*$, for every $z\in\mathbb C$ with
+  $\overline z z=1$, there is an element in the ambient maximal
+  compact subgroup acting by $z$ on the creation space and by
+  $z^2$ on the vacuum in the chosen upper oscillator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Denote the ambient and source spaces by $V$ and $W$.
+  Write $S_V,S_W$ for their involutive gradings.
+  A creation vector $f\colon V\to W$ satisfies
+  $L_W f L_V=i f$, hence $S_W f=fS_V$.
+  For the positive definite source it vanishes on $V^-$, and
+  for the negative definite source it vanishes on $V^+$.
+  A scalar $c$ on $V^+$ extends to a compact element acting by
+  $\overline c$ on $J V^+=V^-$. Lift this element to the given
+  group. For the positive source take $c=\overline z$, and for
+  the negative source take $c=z$. Precomposition by the inverse
+  acts by $z$ in either case. Since $\dim_{\mathbb C} V^+=2$,
+  the compact determinant is $c^2$. The two vacuum weights of
+  Lemma~\ref{lem:sg_rank_one_signs} give $z^2$ in both cases.
+  Heisenberg covariance transfers the scalar on the creation
+  space to the corresponding operators.
+\end{proof}
+
+\begin{proposition}[Absence of fixed vectors and the upper image]
+  \label{prop:sg_circle_rallis}
+  \lean{BMSZ.Theory.SiegelCircle.Acts, BMSZ.Theory.SiegelCircle.power, BMSZ.Theory.SiegelCircle.orthogonal, BMSZ.Theory.SiegelCircle.no_fixed}
+  \lean{BMSZ.Theory.SiegelCircle.free, BMSZ.Theory.SiegelCircle.no_fixed_quotient, BMSZ.Theory.SiegelCircle.upper, BMSZ.Theory.SiegelCircle.rallis, BMSZ.Theory.SiegelCircle.iff_residue}
+  \leanok
+  \uses{lem:sg_circle_words,lem:sg_circle_grade,prop:sg_rank_one}
+  In either upper Schwartz oscillator there are no nonzero
+  $K$-fixed vectors. Under the rank-one Harish-Chandra,
+  globalization and principal-series inputs of
+  Proposition~\ref{prop:sg_rank_one}, the two full lifts inject
+  jointly with image precisely the zero-mean space. A compatible
+  residual diagram at the zero signature gives Lemma~7.9(d).
+\end{proposition}
+\begin{proof}
+  \leanok
+  A creation word of length $n$ transforms by $z^{n+2}$.
+  Choose $z$ on the unit circle with $z^{n+2}\ne1$.
+  Unitarity implies that the word is orthogonal to every fixed
+  vector. Density forces every fixed vector to vanish.
+  The compact averaging argument and the algebraic comparison
+  of Proposition~\ref{prop:sg_rank_one} now apply.
+\end{proof}
