@@ -1,3 +1,4 @@
+import CombUnipotent.Analysis.CompactVacuumScalarInput
 import CombUnipotent.Analysis.IntegralTenSumSignature
 
 /-! # The three oscillator actions in the doubling argument -/
@@ -67,13 +68,15 @@ structure Phases (d : Diagram S A U R l m n) : Prop where
   source : CoverData A
   target : CoverData U
   large : CoverData R
-  first : Fock.OscillatorInput d.D
-  second : Fock.OscillatorInput d.D'
-  ambient : Fock.OscillatorInput d.D₀
+  first : Fock.ScalarInput d.D
+  second : Fock.ScalarInput d.D'
+  ambient : Fock.ScalarInput d.D₀
 
 def normalization (p : d.Phases) : Normalization d.data d.j d.ι :=
-  Normalization.ofOscillator d.src d.tgt p.middle.standard p.source.standard p.target.standard
-    p.large.standard d.blocks p.first p.second p.ambient
+  Normalization.ofFock d.src d.tgt p.middle.standard p.source.standard p.target.standard
+    p.large.standard d.blocks (p.first.data p.middle.standard p.source.standard)
+    (p.second.data p.target.standard p.middle.standard)
+    (p.ambient.data p.large.standard p.middle.standard)
 
 end Diagram
 

@@ -1,3 +1,4 @@
+import CombUnipotent.Analysis.CompactVacuumScalarInput
 import CombUnipotent.Analysis.SharpPhase
 import CombUnipotent.Analysis.SharpGreatest
 
@@ -46,7 +47,7 @@ theorem aligned_unit (hv : Inactive S.sig A.sig) : Aligned B (fun _ ↦ 1) :=
   aligned P cS cA hN hv (fun _ ↦ by simp)
 
 include P h in
-theorem aligned_standard (d : Fock.OscillatorInput P) (cS : S.CoverData) (cA : A.CoverData)
+theorem aligned_standard (d : Fock.ScalarInput P) (cS : S.CoverData) (cA : A.CoverData)
     (hv : S.sig.p = S.sig.q ∨ ¬ unitaryGrade A.sig.kind) :
     Aligned B (fun _ ↦ 1) :=
   aligned_unit P cS cA (d.normalized cS.standard cA.standard (Or.inl h)) (inactive hv)

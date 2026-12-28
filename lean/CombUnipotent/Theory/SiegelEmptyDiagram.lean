@@ -52,9 +52,9 @@ theorem phases : (diagram F hc i Z).Phases := by
     source := (F.phase i).source
     target := (F.phase i).target
     large := (F.phase i).large
-    first := input Z.S A (Z.dual A ha) hs (.inr ha)
-    second := input U Z.S (Z.dual U hu).symm (.inr hu) hs
-    ambient := input R Z.S (Z.dual R hr).symm (.inr hr) hs }
+    first := .ofOscillator (input Z.S A (Z.dual A ha) hs (.inr ha))
+    second := .ofOscillator (input U Z.S (Z.dual U hu).symm (.inr hu) hs)
+    ambient := .ofOscillator (input R Z.S (Z.dual R hr).symm (.inr hr) hs) }
 
 def residue (F : ClassicalGroup.Family A U R s xs q) (hc : s = .Cstar)
     (hk : xs.sum = 2) (i : Cases s xs) (Z : Source) : F.Residue (Lower xs) where

@@ -21,7 +21,7 @@ variable {E V : Type*} [AddCommGroup E] [Module ℂ E] [TopologicalSpace E]
   [IsTopologicalAddGroup V] {π : A.G →* (E →L[ℂ] E)} {J : Pairing E V}
   {s : ℝ} (Z : SphericalModel A s π J) (h₀ : 0 ≤ s) (h₁ : s ≤ 1)
   (hS : 0 < S.sig.rank) (hA : 0 < A.sig.rank)
-  (d : Fock.OscillatorInput P) (cS : S.CoverData) (cA : A.CoverData)
+  (d : Fock.ScalarInput P) (cS : S.CoverData) (cA : A.CoverData)
 
 include P h Z h₀ h₁ hS hA d cS cA
 

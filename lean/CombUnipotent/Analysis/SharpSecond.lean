@@ -31,7 +31,7 @@ theorem unit_endpoint {S A U : Signature} (h : A.kind = S.kind.dual)
   unfold second at he
   linarith
 
-variable (d : Fock.OscillatorInput P) (cS : S.CoverData) (cA : A.CoverData)
+variable (d : Fock.ScalarInput P) (cS : S.CoverData) (cA : A.CoverData)
   (hv : S.sig.p = S.sig.q ∨ ¬ unitaryGrade A.sig.kind)
 
 include P h Q hU d cS cA hv

@@ -46,7 +46,7 @@ theorem unit_value (A : ClassicalGroup) :
 variable {p q : Seminorm ℂ (CompletedTensor ℂ (Model l))} {c : ℝ}
   (I : MatrixIntegral A.dg (coefficients (unitRep A) (LinearMap.mul ℂ ℂ))
     (fun g ↦ B.coeff (1,g)) p q c)
-  (d : Fock.OscillatorInput P) (cS : S.CoverData) (cA : A.CoverData)
+  (d : Fock.ScalarInput P) (cS : S.CoverData) (cA : A.CoverData)
   (hv : S.sig.p = S.sig.q ∨ ¬ unitaryGrade A.sig.kind)
 
 include P h d cS cA hv in
