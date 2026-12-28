@@ -1,0 +1,50 @@
+import CombUnipotent.Theory.GoodIntegralActualPacket
+
+/-! # Testing (2.2) on the given smooth representation -/
+
+noncomputable section
+
+namespace BMSZ.Theory.GoodIntegral.Actual
+open Analysis Analysis.SectionTen Analysis.SectionTen.InductionStep
+open Analysis.Positive Analysis.Symplectic Analysis.Heisenberg
+open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
+open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.ILS
+open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
+open Directional WavefrontRow
+open scoped Classical ComplexConjugate
+
+variable {D : LocalData} {M : Models} (b : Catalog D M)
+
+variable [LocalAssumptions (core b)]
+  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+  (F : Choices (forms b).stages)
+attribute [local instance] SiegelRegistered.assumptions
+variable [LocalAssumptions (SiegelRegistered.trim (scope b t h F))]
+open GoodSiegel _root_.ACResult
+
+variable (e : Comparisons b t h F)
+  {xs : DualPart} {s : Kind} {z : Signs}
+  {q : DualOrbit xs (root s)}
+  (w : GoodSiegel.Row (fixed b t h F e).siegel q z)
+  (hz : Counting.Form xs s z)
+
+/-- The differential can be taken in any realization compatible
+with the directions of the original group. -/
+theorem theorem_2_1
+    {Y : Action (M.G s z)} (hy : Y ∈ (M.atlas s z).cw) (hs : Y.Simple)
+    (hg : Genuine (GoodSiegel.group b q hz).base.native.defining (GoodSiegel.action b q hz Y))
+    {H : Type} [_root_.Group H] (A : (GoodSiegel.group b q hz).F.Action H)
+    {I : TwoSidedIdeal (GoodSiegel.group b q hz).R} (hm : Maximal (A.Admissible (GoodSiegel.evaluation b q hz)) I)
+    {δ : (GoodSiegel.group b q hz).R →ₐ[ℂ] Module.End ℂ Y.V}
+    (hc : InductionStep.Compatible (GoodSiegel.group b q hz).dirs (GoodSiegel.action b q hz Y) δ)
+    (hi : I ≤ Annihilator.ideal δ) :
+    (∃! i : Pieri.Indices q z .I × Fin (twists (Counting.good xs s) s),
+      IntegralAt (M := OscillatorChoice.models b) (b := output b t h F) w
+        (fixed b t h F e).siegel.parabolic.registered.plan (fromPieri q z i) Y) ∧ UnitaryLift.Unitarizable Y := by
+  let v := fixed b t h F e
+  have hd := GoodSiegel.unique (M := OscillatorChoice.models b) (b := output b t h F)
+    (a := v.siegel.groups.smooth) (hY := hy) (q := q) (hz := hz) hc
+  rw [hd] at hi
+  exact (v.theorem_2_1 w hz).2.2.2.2.2 hy hs hg A hm hi
+
+end BMSZ.Theory.GoodIntegral.Actual
