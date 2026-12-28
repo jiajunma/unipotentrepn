@@ -28,12 +28,18 @@ variable {A : Stage} {UG RG : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Or
   {i : Cases s xs} (Z : Weak.Diagrams A.toClassicalGroup UG RG s xs q i)
   {X : Smooth A}
 
+/-- Geometric information at a specified target action. The source
+action and the flag will be fixed before choosing this argument. -/
+abbrev Evidence (U : ClassicalGroup) :=
+  ∀ {Y : Type} [AddCommGroup Y] [Module ℂ Y] [TopologicalSpace Y],
+    (U.G →* (Y →L[ℂ] Y)) → Type
+
 set_option maxHeartbeats 2300000 in
 /-- Section data before testing any of the four principal actions.
 The only differential conditions on scalar test functions occur
 before averaging in the two local Schwartz models. -/
-inductive SectionGeometry (X : Smooth A) (k : Cases s xs) (u : Z.family.Coordinates k)
-    (ψ : u.frame.native.large →* ℂ) : Sections RG → Sections UG → Prop
+inductive GeometryWith (X : Smooth A) (k : Cases s xs) (u : Z.family.Coordinates k)
+    (ψ : u.frame.native.large →* ℂ) (Γ : Evidence UG) : Sections RG → Sections UG → Prop
   | chart {F W V D : Type}
     [AddCommGroup F] [Module ℂ F] [UniformSpace F] [IsUniformAddGroup F]
     [AddCommGroup W] [Module ℂ W] [UniformSpace W] [IsUniformAddGroup W]
@@ -92,8 +98,18 @@ inductive SectionGeometry (X : Smooth A) (k : Cases s xs) (u : Z.family.Coordina
     (hT₁ : R.Differential {d | Direction d})
     (hT₂ : R'.Differential {d | Direction d})
     (hσ : Translations R.source.sample) (hπ : Translations R'.source.sample)
-    (w : Weak.ParabolicCycles Z u X.π M.target) :
-    SectionGeometry X k u ψ ⟨F',π₀⟩ (Sections.induced UG M.δ M.target)
+    (w : Γ M.target) :
+    GeometryWith X k u ψ Γ ⟨F',π₀⟩ (Sections.induced UG M.δ M.target)
+
+/-- Only the real cycles over a bounded source enter the integral row. -/
+def readings (X : Smooth A) {k : Cases s xs} (u : Z.family.Coordinates k) : Evidence UG :=
+  fun {_} _ _ _ ρ ↦
+    (assignment (Z.phase k).source (DualPart.momentDescent xs (q.1+q.2))).has X.π A.cycle →
+      Weak.RealCycles Z u X.π ρ
+
+abbrev SectionGeometry (X : Smooth A) (k : Cases s xs) (u : Z.family.Coordinates k)
+    (ψ : u.frame.native.large →* ℂ) :=
+  GeometryWith Z X k u ψ (readings Z X u)
 
 end Directional
 

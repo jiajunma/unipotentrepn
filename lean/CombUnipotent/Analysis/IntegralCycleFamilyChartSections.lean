@@ -38,7 +38,8 @@ attribute [local instance] rowUniform conjugateUniform rowGroup
 set_option maxHeartbeats 2300000 in
 /-- Native normalized sections, the weak second-derivative test on
 the scalar factors, and the classical comparison at the two ends.
-All four scalar actions come from the indicated section models. -/
+The comparison is queried only when the preceding marked class has
+been read. All four actions come from the indicated section models. -/
 inductive ParabolicChart (X : Smooth A) (k : Cases s xs) (u : Z.family.Coordinates k)
     (ψ : u.frame.native.large →* ℂ) : Sections RG → Sections UG → Prop
   | chart {F W V D : Type}
@@ -99,7 +100,8 @@ inductive ParabolicChart (X : Smooth A) (k : Cases s xs) (u : Z.family.Coordinat
     (hT₂ : R'.Differential {d | Direction d})
     (hσ : WeakOn M.L {d | Direction d}) (hπ : WeakOn N.L {d | Direction d})
     (hτ : WeakOn π₀ {d | Direction d}) (hτ' : WeakOn σ₀ {d | Direction d})
-    (w : Weak.ParabolicCycles Z u X.π M.target) :
+    (w : (assignment (Z.phase k).source (DualPart.momentDescent xs (q.1+q.2))).has
+      X.π A.cycle → Weak.RealCycles Z u X.π M.target) :
     ParabolicChart X k u ψ ⟨F',π₀⟩ (Sections.induced UG M.δ M.target)
 
 /-- The chart is indexed by the same Siegel character on both models.
@@ -137,7 +139,7 @@ theorem ParabolicSections.row {L : Sections RG} {Y : Sections UG}
     have hs := Chart.induced u R hpr hc hd hσ
     have wave := transfer_of_row Z u r ψ hdeck R.right R.equivariance
       (Weak.adjoint (Z.phase k).source X.strong) (Weak.adjoint (Z.phase i).target hs) hs
-      (Weak.ParabolicCycles.realCycles Z u hsetup ha w)
+      (w ha)
     exact .chart k u ψ hψ R R' hpr L₁ L₂ hpow hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
       (Chart.compact u hτ) (Chart.compact u hτ') hd hd' hT₁ hT₂
       (Chart.regular u hσ) (Chart.regular u hπ) (Chart.restrict u hτ)
