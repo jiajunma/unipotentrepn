@@ -1,0 +1,83 @@
+\chapter{The integral quotient before the cycle calculation}
+\label{chap:wavefront_quotient}
+
+Use \(A,U,R,j,\iota\) and \(\lambda_2\) as in
+Chapter~\ref{chap:wavefront_full}. We separate the analytic
+part of Theorem~\ref{thm:open_ten_native} from the
+calculation of the induced cycle. This order matters when
+the integral itself is used to bound the support.
+
+\begin{proposition}[The quotient on the specified spaces]
+  \label{prop:wq_integral}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.IntegralData, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.native_7_5_integral}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.on_chart, BMSZ.Theory.GoodIntegral.FullBound.image}
+  \leanok
+  \uses{thm:open_ten_restrictions,thm:open_defining_7_5,thm:sharp_embedding,lem:gi_small}
+  Fix the preceding representation \(X\), the flag, and a
+  natural character \(\psi\) of (7.21). Take the scalar
+  sections \(L_\psi\) on \(R\) and the vector sections
+  \(Y_\psi\) on \(U\), with their reciprocal compact pictures.
+  Assume the source hypotheses on the coefficient bound,
+  growth, compact Sobolev topology and compact finite
+  vectors, with \(\beta>-\kappa-1\). There is a continuous
+  surjection
+  \[
+      p_\psi:X\widehat\otimes L_\psi\longrightarrow Y_\psi
+  \]
+  invariant under \(A\) acting diagonally through \(j\)
+  and equivariant under \(U\) acting through \(\iota\).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The character restrictions in
+  Theorem~\ref{thm:open_ten_restrictions} give the trivial
+  middle character and the prescribed inducing character
+  on the smaller parabolic. Lemma~\ref{lem:gi_small} supplies
+  the test sections and their reciprocal partners.
+  Theorem~\ref{thm:open_defining_7_5} then gives both compact
+  pairings and the integral presentation. A positive scalar
+  in the target compact measure can be removed. The integral
+  presentation includes surjectivity and \(U\)-equivariance.
+  Right invariance of Haar measure gives invariance under
+  the simultaneous action of \(A\) on pure tensors, hence
+  on the completion. This uses no assertion about the
+  induced cycle. In Theorem~\ref{thm:open_ten_native} the
+  cycle formula enters only after this construction.
+\end{proof}
+
+\begin{theorem}[Uniformity over the natural characters]
+  \label{thm:wq_direct}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.split_image, BMSZ.Theory.GoodIntegral.FullBound.natural, BMSZ.Theory.GoodIntegral.FullBound.stage}
+  \leanok
+  \uses{prop:wq_integral,thm:wfull_bound,prop:sg_indexed,prop:gi_same_flag,thm:family_parameters,thm:gr_all,thm:gw_regular}
+  In Lemma~7.9(a)--(c), suppose that the Siegel comparison
+  is registered at the chosen flag. Assume the compact
+  topology and direction hypotheses at the preceding stage.
+  For every preceding series of the given tower and every
+  \(\psi\) in (7.21), \(Y_\psi\) has a good filtration and
+  its support satisfies the rank bounds for \(\lambda_2\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding series gives the source filtration, marked
+  class and invariant inner product. Use
+  Theorems~\ref{thm:gr_all} and~\ref{thm:gw_regular} for the
+  source test functions and the conjugate representation.
+  Theorem~\ref{thm:family_parameters} supplies the strict
+  inequality at the actual exponent of this stage.
+  Apply Proposition~\ref{prop:wq_integral}.
+  By Propositions~\ref{prop:sg_indexed} and~\ref{prop:gi_same_flag}
+  each \(\psi\) occurs exactly once in the normalized
+  scalar family, including both choices in types \(B,D\).
+  The open mapping theorem gives a continuous inverse to
+  the direct decomposition. Projection to the indicated
+  factor now gives the splitting in
+  Theorem~\ref{thm:wfull_bound}. All uses of Theorem~10.9
+  concern the strict predecessor.
+\end{proof}
+
+The comparison in Lemma~7.9 is the external theorem on
+degenerate principal series. The proof above establishes a
+support inclusion. Schmid--Vilonen and the top dimensional
+induction formula in Theorem~A.3 enter the subsequent
+identification of multiplicities.

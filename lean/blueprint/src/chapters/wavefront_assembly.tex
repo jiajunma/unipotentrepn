@@ -1,0 +1,100 @@
+\chapter{Induced characters and the integral packet}
+\label{chap:wavefront_assembly}
+
+Fix one family of extensions of the Levi character as in
+Proposition~\ref{prop:wfac_family}. The following argument
+keeps the estimate on support separate from the top
+dimensional character identity.
+
+\begin{lemma}[Control in another realization]
+  \label{lem:wass_move}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.Controlled.move, BMSZ.Theory.GoodIntegral.FullBound.of_matrix, BMSZ.Theory.GoodIntegral.FullBound.vector}
+  \leanok
+  \uses{thm:wq_direct,lem:wind_action,lem:wfv_identify,prop:wfs_matrix}
+  For a direct row the rank bound for \(\lambda_2\) holds
+  on every smooth vector realization of the specified
+  normalized induction. In every row the matrix inclusion
+  of Proposition~\ref{prop:wfs_matrix} also suffices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Construct a small section space and apply
+  Theorem~\ref{thm:wq_direct}. Lemma~\ref{lem:wind_action}
+  supplies strong continuity, so compact averaging lifts
+  compact finite vectors across any equivariant continuous
+  surjection to a second realization. Give the latter the
+  image filtration and use the quotient map of graded
+  modules. Apply this to the isomorphism obtained by
+  identifying vector sections with the same values.
+  Alternatively the matrix inclusion gives precisely the
+  inequalities on ranks of powers by
+  Proposition~\ref{prop:wfs_matrix}.
+\end{proof}
+
+\begin{proposition}[The two readings of one member]
+  \label{prop:wass_read}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.bounded_family, BMSZ.Theory.GoodIntegral.FullBound.barbasch, BMSZ.Theory.GoodIntegral.FullBound.comparison}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.readings, BMSZ.Theory.GoodIntegral.FullBound.multiplicity, BMSZ.Theory.GoodIntegral.FullBound.signed}
+  \leanok
+  \uses{lem:wass_move,thm:wfs_inputs,prop:wfac_family,cor:wfac_value,thm:wfull_bound}
+  Assume Schmid--Vilonen on the given family and the top
+  dimensional formula of Theorem~A.3. The rank estimate at
+  a given parameter supplies the remaining support assertion
+  there. If every parameter satisfies the estimate, the
+  whole family satisfies the combined comparison and every
+  target has multiplicities \(\operatorname{Ind}_{\mathrm{weak}}(v)\)
+  at the points of \(\lambda_2\), where \(v\) is the
+  preceding marked cycle.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The preceding filtration already has the required source
+  support. Transfer the estimate to the target filtration
+  used in the character theorem by independence of support.
+  Restrict the character formula to this parameter and apply
+  Theorem~\ref{thm:wfs_inputs}. Schmid--Vilonen identifies
+  the source coefficients with the preceding reading and
+  the target coefficients with the induced real cycle.
+  The geometric rule in Proposition~\ref{prop:wfac_family}
+  identifies the encoding of this cycle. The argument is
+  pointwise, even when the family includes further parameters.
+\end{proof}
+
+\begin{theorem}[Passage to the fixed packet]
+  \label{thm:wass_packet}
+  \lean{BMSZ.Theory.GoodIntegral.CharacterInputs, BMSZ.Theory.GoodIntegral.LeviSources.characters, BMSZ.Theory.GoodIntegral.CharacterInputs.once}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Assembly, BMSZ.Theory.GoodIntegral.Actual.Assembly.fixed, BMSZ.Theory.GoodIntegral.Actual.Comparisons.assembly}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Assembly.of_characters, BMSZ.Theory.GoodIntegral.Actual.Assembly.of_sources}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Assembly.Conclusion, BMSZ.Theory.GoodIntegral.Actual.Assembly.compatible, BMSZ.Theory.GoodIntegral.Actual.Assembly.result}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Criteria.from_characters, BMSZ.Theory.GoodIntegral.Actual.Criteria.from_quotients}
+  \leanok
+  \uses{prop:wass_read,thm:wfac_sources,thm:wfh_induced,thm:gi_distribution}
+  Retain the local group, globalization, transfer and Siegel
+  hypotheses of Theorem~\ref{thm:gi_distribution}. For each
+  flag admitting a predecessor take one preceding history and
+  one family with the two character identities above, covering
+  the natural characters. A separate support computation
+  suffices on rows of type \(C^*\) alone. The fixed plan has
+  the integral assertions and the classification, count and
+  unitarity conclusions of that theorem.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each natural character choose a member realizing
+  its vector sections. Apply Lemma~\ref{lem:wass_move}
+  in the direct cases. In type \(C^*\) transport the
+  support frame using uniqueness of the preceding
+  representation, as in Theorem~\ref{thm:wfac_sources}.
+  Proposition~\ref{prop:wass_read} yields the signed
+  representative needed for that parameter. The resulting
+  fixed plan uses the same integral, both in the inductive
+  step and when reading the packet indexed by Pieri labels.
+  Apply the fixed packet theorem and uniqueness of the
+  compatible differential. On the earlier domain the two
+  resulting statements are definitionally equal.
+\end{proof}
+
+The two character identities remain classical inputs.
+The registered version obtains them from the local
+Schmid--Vilonen and wavefront induction hypotheses, using
+only the character component of the latter.

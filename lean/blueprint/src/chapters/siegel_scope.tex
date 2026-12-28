@@ -1,0 +1,94 @@
+\chapter{Which scalar principal series occur}
+\label{chap:siegel_scope}
+
+We check the scope of the numerical input in
+Definition~\ref{def:sg_length_input} on the actual doubled group of
+JAMS (7.21) and Lemma~7.9. All coverings, characters and compact
+realizations below belong to the same fixed problem.
+
+\begin{proposition}[The full group and the genuine cover]
+  \label{prop:sg_scope_cover}
+  \lean{BMSZ.Theory.SiegelScope.linear, BMSZ.Theory.SiegelScope.compact, BMSZ.Theory.SiegelScope.obstruction, BMSZ.Theory.SiegelScope.nonsplit, BMSZ.Theory.SiegelScope.two}
+  \lean{BMSZ.Theory.SiegelScope.clopen_square, BMSZ.Theory.SiegelScope.connected}
+  \lean{BMSZ.Theory.SiegelScope.base, BMSZ.Theory.SiegelScope.metaplectic}
+  \uses{def:sg_length_scalar,prop:sg_length_model,lem:open_mp_lift,lem:open_quadratic_symplectic}
+  \leanok
+  On a linear row the projection to the full real matrix group
+  is a topological group isomorphism. In the $B$ row the projection
+  onto the real symplectic group is a nonsplit connected double
+  cover. Above the compact subgroup its image in $K\times\mathbb C$
+  is given by $z^2=\det(k|_{V^+})$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The projection is continuous, open and surjective. In a linear
+  row it is injective, so in particular no orthogonal component
+  is discarded. For the genuine row use the compact embedding
+  in Lemma~\ref{lem:open_mp_lift}. Both square roots occur.
+  The positive grade has dimension $k-1>0$. A compact reflection
+  has determinant $-1$ there and order two in the quotient.
+  Every lift $v$ therefore squares to a nonidentity kernel
+  element $z$. The kernel consists of $1,z$, and a homomorphic
+  section is impossible.
+
+  The matrix image is connected by
+  Lemma~\ref{lem:open_quadratic_symplectic}. The defining matrix
+  map is proper and has the same fibres as the projection. Hence
+  a separation of the quotient into two closed parts would give
+  a separation of the matrix image. For a clopen subset $U$ of
+  the cover and $x\in U$, the clopen set of $g$ with $xg^2\in U$
+  is constant on the fibres of the projection, since two lifts
+  have the same square. It contains $1$, hence is the entire
+  group. In particular $xz=xv^2\in U$. Thus $U$ descends to the
+  connected quotient and must be the entire cover.
+\end{proof}
+
+\begin{lemma}[Branches of the characters]
+  \label{lem:sg_scope_character}
+  \lean{BMSZ.Theory.SiegelScope.natural_iff, BMSZ.Theory.SiegelScope.quartic, BMSZ.Theory.SiegelScope.positive, BMSZ.Theory.SiegelScope.inverse}
+  \uses{def:sg_length_scalar,prop:sg_dual_pair,lem:sg_normalized_power}
+  \leanok
+  On the actual parabolic the conditions of
+  Definition~\ref{def:sg_length_scalar} are equivalent to the
+  character conditions in the doubling chart. For $B$ the genuine
+  quartic character has square equal to the orientation sign.
+  For $C^*$ and $D^*$ the characters are respectively
+  $|D|^{1/2}$ and $|D|^{-1/2}$ with positive values.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the two quaternionic cases the selected determinant
+  is the determinant of the block preserving the plane.
+  The opposite determinant is its inverse. Substitution
+  gives the same equations in the two descriptions.
+  Lemma~\ref{lem:sg_normalized_power} determines their roots
+  on the actual group. In the genuine case apply
+  Proposition~\ref{prop:sg_dual_pair}.
+\end{proof}
+
+\begin{proposition}[Restriction to one geometric problem]
+  \label{prop:sg_scope_local}
+  \lean{BMSZ.Theory.SiegelScope.covariance, BMSZ.Theory.SiegelScope.scalar, BMSZ.Theory.SiegelScope.series, BMSZ.Theory.SiegelScope.identify, BMSZ.Theory.SiegelScope.same_length}
+  \lean{BMSZ.Theory.SiegelScope.LocalLength, BMSZ.Theory.SiegelScope.local_iff, BMSZ.Theory.SiegelScope.local_of_global}
+  \uses{def:sg_length_input,prop:sg_length_model,lem:sg_scope_character,prop:sg_indexed,lem:sg_model,lem:sg_length_add}
+  \leanok
+  Fix the geometric plane. Requiring the numerical upper bound
+  for every admissible character and every full smooth compact
+  realization on this plane is equivalent to requiring it for
+  the indexed factors of the problem. The global principal
+  series hypothesis implies this local statement.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The normalization forces the auxiliary character $\nu$.
+  By Proposition~\ref{prop:sg_indexed} and
+  Lemma~\ref{lem:sg_scope_character} every admissible $\psi$
+  appears among the indexed factors. The two continuous
+  restriction maps into $C(K)$ are injective and have exactly
+  the same image of smooth covariant functions. Equality of
+  restrictions defines an equivariant linear bijection.
+  The closed graph argument of Lemma~\ref{lem:sg_model}
+  gives continuity in both directions. The length bound
+  transfers by Lemma~\ref{lem:sg_length_add}. Conversely each
+  indexed factor is a full realization at its character.
+\end{proof}

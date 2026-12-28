@@ -1,0 +1,96 @@
+\chapter{A common closed-image input for the Siegel comparisons}
+\label{chap:good_integral_cw}
+
+\begin{definition}[The globalizations in use]
+  \label{def:gi_cw}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.product, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedRange}
+  \leanok
+  Fix the target real group $R$. The class $\mathcal C(R)$ starts
+  with two kinds of modules.
+  \begin{enumerate}
+    \item The trivial full lifts of the ambient oscillators on the
+      specified dual pair diagrams, with their phase data. The space
+      is the Schwartz space modulo the closed relation subspace.
+    \item The smooth scalar sections in the compact picture of the
+      actual Siegel parabolic, normalized with a natural inducing
+      character or its reciprocal.
+  \end{enumerate}
+  Close the class under continuous unitary character twists, finite
+  products with their product topologies, and closed invariant
+  subspaces with their subspace topologies. Denote by
+  $\mathrm{CR}$ the statement that every continuous intertwiner
+  between two members of $\mathcal C(R)$ has closed image for
+  every such $R$. This is the classical closed-image input for
+  the smooth globalizations in this class.
+\end{definition}
+
+\begin{lemma}[Topology and compact-finite detection]
+  \label{lem:gi_cw_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Frechet, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Frechet.of_complete, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Frechet.pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Frechet.indexed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Frechet.sub, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.frechet, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.inverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.accepts, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.dense, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.nonzero}
+  \uses{def:gi_cw,lem:gi_compact_strong}
+  \leanok
+  Each of these spaces is Fr\'echet. Its compact action is strongly
+  continuous, and the compact-finite subspace is dense. Every
+  nonzero closed invariant subspace contains a nonzero
+  compact-finite vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the oscillator use the Hausdorff quotient topology and the
+  strong continuity of the original action. For scalar induction
+  use Lemma~\ref{lem:gi_compact_strong}, including the reciprocal
+  character. Twisting, finite products and passing to closed invariant
+  subspaces preserve both conclusions. Completeness gives weak
+  compact averages. The finite-kernel averages are compact-finite
+  and detect every continuous functional by compact density.
+  Apply the result to the invariant subspace itself.
+\end{proof}
+
+\begin{proposition}[All the closed images of Lemma 7.9]
+  \label{prop:gi_cw_images}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.upperAction, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.seriesAction, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.lowerAction, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.upper_module, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.series_module, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.lower_module, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.factor_module, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.dual_module}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedRange.relations, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedRange.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedRange.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedRange.projections, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedRange.data, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedRange.coordinate}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.by_cw}
+  \uses{def:gi_cw,thm:gi_closed_sequence,thm:sg_frob_direct}
+  \leanok
+  Assume $\mathrm{CR}$. The full upper map to the sum of the
+  principal factors has closed image in all six types. The
+  projection to any single factor of any closed invariant subspace
+  of that sum has closed image. In type $C^*$ every lower map to
+  a reciprocal scalar realization has closed image, and the
+  closed-projection hypothesis of Theorem~\ref{thm:gi_closed_sequence}
+  follows as well.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the original oscillator action twisted by the prescribed
+  character in each upper row. Use the untwisted action of the
+  smaller oscillator in each lower row. These rows, their finite
+  products and the scalar section spaces all belong to
+  $\mathcal C(R)$. For either coordinate projection, first take
+  the given closed invariant subspace with its induced action.
+  The restricted projection is a continuous intertwiner between
+  two members of the class. Apply $\mathrm{CR}$.
+\end{proof}
+
+\begin{theorem}[The rank-one endpoint]
+  \label{thm:gi_cw_rank}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.RankOne, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.RankOne.upper_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.RankOne.globalization, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.RankOne.hc, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.RankOne.rallis}
+  \uses{prop:gi_cw_images,lem:gi_cw_finite,thm:sg_fourier_rallis}
+  \leanok
+  For $C^*$ at $k=2$, assume $\mathrm{CR}$, the compact-finite
+  infinitesimal data and realization of their invariant submodules
+  in the upper representations, and the extension of algebraic
+  intertwiners to continuous group intertwiners. These hypotheses
+  give the rank-one exact sequence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply $\mathrm{CR}$ to the finite upper sum and the scalar
+  factor. In any nonzero closed invariant subspace of the upper
+  sum choose a nonzero compact-finite vector by
+  Lemma~\ref{lem:gi_cw_finite}. All its coordinates are
+  compact-finite by equivariance of the projections. This supplies
+  the remaining two globalization conditions in
+  Theorem~\ref{thm:sg_fourier_rallis}.
+\end{proof}

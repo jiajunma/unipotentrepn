@@ -1,0 +1,161 @@
+\chapter{Compact averages and the integral transpose}
+\label{chap:good_integral_closed_transpose}
+
+In the setting of JAMS Lemma~7.9(d) let $I$ be the normalized
+scalar principal series, $K$ the maximal compact subgroup of $R$,
+and $Y_r$ the lower full lifts. This chapter gives a second proof
+of the transpose in Lemma~\ref{lem:sg_res_transpose}. We specify
+the version of the classical closed-image theorem that it uses.
+
+\begin{lemma}[Closed invariant relations]
+  \label{lem:gi_closed_relation}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.Stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.ClosedProjections, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.LeftClosed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.images, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.factor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.graph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.domain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.mem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.domain_closed}
+  \leanok
+  For representations on $X,Y$ assume that both coordinate
+  projections have closed image on every closed invariant linear
+  subspace of $X\times Y$. Then every continuous intertwiner
+  $X\to Y$ has closed image. If $Y\to Y'$ is a continuous
+  equivariant surjection, the first projection on every closed
+  invariant linear subspace of $X\times Y'$ still has closed image.
+
+  In particular let $B:W\times X\to\mathbb C$ and
+  $C:W\times Y'\to\mathbb C$ be continuous invariant bilinear
+  pairings. The representability domain
+  \[
+     D=\{x\in X:\exists\,y\in Y',\
+          C(w,y)=B(w,x)\text{ for all }w\in W\}
+  \]
+  is a closed subspace of $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the first assertion apply the second projection to the graph
+  of the intertwiner. For the second take the inverse image under
+  the identity times the surjection. This preserves the image of
+  the first projection. For the last assertion intersect the closed
+  subspaces cut out by the equalities for each $w$. The intersection
+  is invariant by the adjoint identities for the two pairings.
+\end{proof}
+
+\begin{proposition}[A transpose from compact averages]
+  \label{prop:gi_compact_transpose}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.all, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.continuous_map, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.transpose}
+  \uses{lem:gi_closed_relation}
+  \leanok
+  Suppose the spaces are Fr\'echet, $C$ is nondegenerate and
+  the $K$-orbits in $X$ are continuous with weak averages in $X$.
+  Assume that the algebra of continuous functions on $K$ with
+  finite-dimensional right translation span separates points.
+  Write $\rho$ for the action on $W$. Suppose for every such
+  kernel $\kappa$ and every $\ell\in W'$ the form
+  \[
+    w\longmapsto\int_K\kappa(a)\ell(\rho(a^{-1})w)\,da
+  \]
+  is represented by $C(\,\cdot\,,y)$ for some $y\in Y'$.
+  Then there is a continuous equivariant linear map $p:X\to Y'$
+  with $C(w,px)=B(w,x)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For fixed $x$ use $\ell=B(\,\cdot\,,x)$. The adjoint
+  identity shows that every average of $x$ against a finite
+  kernel lies in $D$. For every continuous functional on $X/D$,
+  its coefficient on the orbit of $x$ integrates to zero against
+  all these kernels. Density and positivity of Haar measure on
+  open sets force that coefficient to vanish at the identity.
+  Hahn--Banach gives $x\in D$. Nondegeneracy now gives uniqueness,
+  linearity and equivariance. The graph is the closed relation of
+  Lemma~\ref{lem:gi_closed_relation}. Apply the closed graph theorem.
+\end{proof}
+
+\begin{lemma}[Strong continuity of the compact action]
+  \label{lem:gi_compact_strong}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.joint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.word, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.strong, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.principal}
+  \leanok
+  On the given scalar section space $I$, every orbit map
+  $a\mapsto\pi(a)x$ on $K$ is continuous for the Fr\'echet topology.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a one-parameter subgroup, continuity on each vector follows
+  from differentiability in the compact section model. On each
+  compact interval the operators are pointwise bounded, hence
+  equicontinuous by Banach--Steinhaus. This gives joint continuity
+  in time and vector. Compose along the finite product of
+  one-parameter subgroups defining the compact chart. The local
+  continuous inverse in matrix coordinates gives continuity at
+  the identity. Left translation gives it everywhere.
+\end{proof}
+
+\begin{lemma}[All left $K$-finite tests]
+  \label{lem:gi_compact_finite_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.accepts, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.compact_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.compact_smoothing}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.Kernel.left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.Kernel.functions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.Kernel.reproduce, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.Kernel.continuous_dual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.Kernel.integral_reproduce, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Relation.Kernel.regular}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.finite_regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.finite_dual}
+  \uses{thm:gi_opposite_paired,thm:gi_lower_tests}
+  \leanok
+  Under the compact tests of Theorem~\ref{thm:gi_lower_tests},
+  each $C_r$ represents every compact average appearing in
+  Proposition~\ref{prop:gi_compact_transpose}. Moreover, for the
+  action $t$ on either lower row and its Haar inner product $H$,
+  every continuous compactly supported function $f$ on $R$ with
+  finite-dimensional left $K$-translation span satisfies
+  \[
+    F(x)=\int_R f(g)\ell(t(g^{-1})x)\,dg=H(u,x)
+  \]
+  for some $u$ depending on $f$ and the continuous functional
+  $\ell$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Admissibility puts each finite-kernel average in a fixed
+  finite-dimensional subspace. Interpolate $\ell$ there by the
+  positive Haar form, then move the average across the form.
+  The endpoint is one-dimensional and the assertion follows by
+  evaluating on a basis vector. The opposite-signature isomorphism
+  of Theorem~\ref{thm:gi_opposite_paired} converts the result
+  to the bilinear pairing.
+
+  The family $f(g)\ell\circ t(g^{-1})$ is pointwise bounded by
+  continuity on the compact support. Uniform boundedness on the
+  Fr\'echet space and finiteness of the measure on that compact
+  set give continuity of $F$. Finite-dimensional interpolation on
+  the compact orbit of $f$ provides a continuous finite kernel
+  $\kappa$ with $f(g)=\int_K\kappa(a)f(a^{-1}g)\,da$.
+  For fixed $x$ the resulting double integrand is continuous
+  and supported in $K\times K\operatorname{supp}(f)$.
+  Fubini and left translation $g=ah$ give
+  \[
+    F(x)=\int_K\kappa(a) F(t(a^{-1})x)\,da .
+  \]
+  Apply the compact assertion to $F$.
+\end{proof}
+
+\begin{theorem}[The residual sequence by closed images]
+  \label{thm:gi_closed_sequence}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.closed_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.integral_map, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.finite_projection, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.by_closed}
+  \uses{thm:sg_res_exact,lem:sg_res_evaluations,thm:gi_opposite_paired,prop:gi_compact_transpose,lem:gi_compact_strong,lem:gi_compact_finite_test}
+  \leanok
+  Keep the upper and lower distribution data, compact-type
+  exclusions, length bound and closed-image inputs for maps to
+  $I$ and $I^-$ of Theorem~\ref{thm:sg_res_exact}. Use the
+  lower compact tests of Theorem~\ref{thm:gi_lower_tests} and
+  assume the closed-projection property of
+  Lemma~\ref{lem:gi_closed_relation} for
+  $I\times\prod_r Y_r$. Then the exact sequence of JAMS
+  Lemma~7.9(d) holds. This proof requires neither a smoothing
+  hypothesis on the lower pairs nor a factorization theorem on $I$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Project the second factor to $Y_r$ and take $W=Y_{r^*}$,
+  $B=B_r$ from Lemma~\ref{lem:sg_res_transpose}, and $C=C_r$.
+  The preceding results construct $p_r$ with precisely the
+  required integral identity. The graph of the simultaneous
+  map $p$ gives closed image by the second coordinate projection.
+  Apply the surjectivity, vanishing and length arguments of
+  Theorem~\ref{thm:sg_res_exact}. The left $K$-finite test
+  assertion supplies the smooth-dual data in that interface.
+  The proof of representability for arbitrary $x\in I$ uses the
+  closed domain and compact-kernel detection.
+\end{proof}

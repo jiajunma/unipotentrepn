@@ -1,0 +1,99 @@
+\chapter{The signature bounds for Lemma 7.9(a,d)}
+\label{chap:siegel_power_rows}
+
+Consider types $B,D,C^*$. Let $k$ be the dimension of the
+intermediate defining space. Write $\delta$ for the determinant
+on the positive grade of the doubled target and $m$ for its
+dimension. In this chapter use the following vanishing condition.
+If the vacuum character equals $\delta^t\eta$ with $t>0$ and
+the positive source grade has dimension less than $m$, there
+are no nonzero oscillator vectors of character $\eta$. The
+negative version uses $\overline{\delta}^t$ and the negative
+source grade. Both tests concern the whole Schwartz oscillator.
+
+\begin{lemma}[Comparison on the compact group]
+  \label{lem:sg_power_ratio}
+  \lean{BMSZ.Theory.SiegelPowers.Signatures.genuine, BMSZ.Theory.SiegelPowers.Signatures.flip}
+  \lean{BMSZ.Theory.SiegelPowers.Signatures.size, BMSZ.Theory.SiegelPowers.Signatures.source_signature, BMSZ.Theory.SiegelPowers.Signatures.ordinary, BMSZ.Theory.SiegelPowers.Signatures.untwist, BMSZ.Theory.SiegelPowers.Signatures.value, BMSZ.Theory.SiegelPowers.Signatures.test, BMSZ.Theory.SiegelPowers.Signatures.grading, BMSZ.Theory.SiegelPowers.Signatures.rank}
+  \lean{BMSZ.Theory.SiegelPowers.Signatures.distance, BMSZ.Theory.SiegelPowers.Signatures.double_distance, BMSZ.Theory.SiegelPowers.Signatures.ratio, BMSZ.Theory.SiegelPowers.Signatures.ratio_other}
+  \uses{lem:sg_frob_types}
+  \leanok
+  The determinant twist is trivial. If $p_i<p_j$ are the
+  positive source dimensions, the two vacuum characters satisfy
+  \[
+    \omega_i=\delta^{p_j-p_i}\omega_j,\qquad
+    \omega_j=\overline\delta^{p_j-p_i}\omega_i.
+  \]
+  Here $m=k-1$ in types $B,D$ and $m=k$ in type $C^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The source signature is $(p_i,k-p_i)$, and the dimension
+  follows from the split signature of the target. In types $D,C^*$
+  the exponent of $\delta$ is $k/2-p_i$. In type $B$ use the
+  genuine square root of $\delta$ to the power $k-2p_i$. To
+  compare the two square roots write any compact lift as $zu^2$,
+  where $z$ is in the covering kernel. The two lines agree on
+  $z$ by genuineness and on $u^2$ by the determinant identity.
+  Their exponents differ by $2(p_j-p_i)$. This proves the first
+  relation. Unitarity of the two characters gives the second.
+\end{proof}
+
+\begin{proposition}[One direction suffices]
+  \label{prop:sg_power_upper}
+  \lean{BMSZ.Theory.SiegelPowers.Signatures.one_side, BMSZ.Theory.SiegelPowers.Signatures.forbidden, BMSZ.Theory.SiegelPowers.Signatures.ordered, BMSZ.Theory.SiegelPowers.Signatures.mutual_upper}
+  \uses{lem:sg_power_ratio,prop:sg_types_socle}
+  \leanok
+  Under the vanishing condition, simultaneous occurrences
+  $i\to j$ and $j\to i$ force $i=j$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Suppose $p_i<p_j$. If $p_i<m$, the first relation in
+  Lemma~\ref{lem:sg_power_ratio} excludes $i\to j$. Otherwise
+  $k-p_j<m$, since $m\geq k-1$ and $k\geq2$. The second
+  relation excludes $j\to i$. Exchange the indices if necessary.
+  Equal positive dimensions determine the whole label.
+\end{proof}
+
+\begin{lemma}[The smaller oscillator in the quaternionic case]
+  \label{lem:sg_power_lower}
+  \lean{BMSZ.Theory.SiegelPowers.Signatures.compact_rank, BMSZ.Theory.SiegelPowers.Signatures.det_ne, BMSZ.Theory.SiegelPowers.Signatures.deficient, BMSZ.Theory.SiegelPowers.Signatures.restricted}
+  \lean{BMSZ.Theory.SiegelPowers.Signatures.odd, BMSZ.Theory.SiegelPowers.Signatures.cross, BMSZ.Theory.SiegelPowers.Signatures.different, BMSZ.Theory.SiegelPowers.Signatures.smaller}
+  \uses{lem:sg_frob_types,lem:sg_power_ratio}
+  \leanok
+  Assume the vanishing condition. For a smaller source of the
+  prescribed even signature $(p_r,q_r)$, the oscillator contains
+  neither the vacuum character of a different smaller signature
+  nor the reciprocal of any upper vacuum character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both source grades have dimension at most $k-2<m$. Thus either
+  sign of a nonzero difference of determinant exponents excludes
+  the corresponding character. The smaller vacuum exponent
+  $(q_r-p_r)/2$ determines $r$. For the reciprocal of an upper
+  vacuum the difference equals
+  \[
+    \frac{q_r-p_r}{2}-\frac{p_i-q_i}{2}=q_r-p_i+1.
+  \]
+  The right side is odd, including for $k=2$.
+\end{proof}
+
+\begin{corollary}[Inputs for the length comparison]
+  \label{cor:sg_power_models}
+  \lean{BMSZ.Theory.SiegelPowers.Signatures.separate, BMSZ.Theory.SiegelPowers.Signatures.orthogonal, BMSZ.Theory.SiegelPowers.Signatures.opposite, BMSZ.Theory.SiegelPowers.Signatures.residual}
+  \uses{prop:sg_power_upper,lem:sg_power_lower,prop:sg_types_socle,prop:sg_criterion_length}
+  \leanok
+  Given the vanishing condition, closed images and a length
+  bound of $k+1$ suffice in types $B,D$. In type $C^*$ use the
+  same bound for the single series, with the lower signatures,
+  simplicity, smooth duality, factorization and closed images
+  of the residual criterion.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:sg_types_socle} transfers the exclusions
+  to simple closed submodules in the two principal series.
+  The length comparison now applies.
+\end{proof}

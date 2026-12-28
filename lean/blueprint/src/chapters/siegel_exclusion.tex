@@ -1,0 +1,69 @@
+\chapter{The compact character calculations for Lemma 7.9}
+\label{chap:siegel_exclusion}
+
+Let $P,Q$ be the defining spaces for the ambient and intermediate
+groups, respectively. Assume $d_P=-1$. Put $m=\dim P^+$ and
+$(p,q)=(\dim Q^+,\dim Q^-)$. The creation directions in
+$\operatorname{Hom}(P,Q)$ preserve the grading by
+Lemma~\ref{lem:sg_circle_grade}. Write $\delta(g)$ for the
+determinant on $P^+$.
+
+\begin{lemma}[Rotation of one missing line]
+  \label{lem:sg_line}
+  \lean{BMSZ.Theory.SiegelPowers.grade_line, BMSZ.Theory.SiegelPowers.orthogonal, BMSZ.Theory.SiegelPowers.double, BMSZ.Theory.SiegelPowers.paired, BMSZ.Theory.SiegelPowers.remove, BMSZ.Theory.SiegelPowers.turn}
+  \lean{BMSZ.Theory.SiegelPowers.kernel, BMSZ.Theory.SiegelPowers.first_grade, BMSZ.Theory.SiegelPowers.second_grade, BMSZ.Theory.SiegelPowers.part, BMSZ.Theory.SiegelPowers.affine, BMSZ.Theory.SiegelPowers.moves}
+  \leanok
+  \uses{lem:sg_circle_grade}
+  Suppose $p<m$ and put $\Delta=\delta$, or suppose $q<m$
+  and put $\Delta=\overline\delta$. For each creation
+  direction $w$ there exist $u,v$ such that for each $|z|=1$
+  one can choose a compact element $g$ satisfying
+  \[
+      \Delta(g)=z,\qquad wg^{-1}=u+zv .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $p<m$, take a unit vector $x$ in the kernel of
+  $w:P^+\to Q^+$. For $q<m$ use instead the complex linear
+  map $J_Q w J_P:P^+\to Q^-$, so that $wJ_Px=0$.
+  The two lines through $x$ and $J_Px$ are orthogonal for
+  the positive Hermitian form. Rotate these lines by $c$ and
+  $\bar c$, respectively, fixing their common orthogonal
+  complement. This preserves the positive form and commutes
+  with $L_P,J_P$, so gives an element of the compact group.
+  On $P^+$ the rank-one determinant formula gives $\delta(g)=c$.
+
+  Take $c=z$ in the first case and $c=\bar z$ in the second.
+  In $wg^{-1}$ the term with $\bar z$ vanishes by the kernel
+  condition. Taking $v$ to be $w$ composed with the projection
+  onto the other line and $u=w-v$ gives the formula.
+\end{proof}
+
+\begin{theorem}[All compact tests]
+  \label{thm:sg_exclusion}
+  \lean{BMSZ.Theory.SiegelPowers.Excluded, BMSZ.Theory.SiegelPowers.Exclusion, BMSZ.Theory.SiegelPowers.excluded, BMSZ.Theory.SiegelPowers.exclusion}
+  \lean{BMSZ.Theory.SiegelPowers.upper, BMSZ.Theory.SiegelPowers.smaller, BMSZ.Theory.SiegelPowers.separate, BMSZ.Theory.SiegelPowers.disjoint}
+  \leanok
+  \uses{lem:sg_line,prop:sg_powers,prop:sg_power_upper,lem:sg_power_lower,prop:sg_det_separate,prop:sg_types_socle}
+  In either case of Lemma~\ref{lem:sg_line}, let $\lambda$
+  be the vacuum character and suppose $\lambda=\Delta^a\eta$
+  for an integer $a>0$. The $\eta$-eigenspace in the actual
+  Schwartz oscillator is zero. Thus mutual occurrence of two
+  upper test characters forces equality of their indices in
+  all six families. For the smaller quaternionic family with
+  the prescribed signatures the lower tests hold as well.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lift the compact element to the given covering group.
+  Conjugating a creation operator by its implementer sends
+  $A(w)$ to $A(wg^{-1})$. With $\mu=\eta(g)$ the vacuum
+  scalar is $z^a\mu$. Apply Proposition~\ref{prop:sg_powers}.
+  The signature bounds of Proposition~\ref{prop:sg_power_upper}
+  and Lemma~\ref{lem:sg_power_lower} apply directly. For $C,M$
+  use Proposition~\ref{prop:sg_det_separate} and for $D^*$ use
+  uniqueness of the index. Proposition~\ref{prop:sg_types_socle}
+  now yields separation and disjointness under its closed-image
+  and simplicity hypotheses.
+\end{proof}

@@ -1,0 +1,176 @@
+\chapter{A single length test for Siegel principal series}
+\label{chap:siegel_length}
+
+The numerical input to Lemma 7.9 is a bound on a single induced
+representation. Its formulation uses the actual stabilizer of a
+maximal isotropic plane, with the chosen determinant on that plane.
+No theta quotient enters the statement of the bound.
+
+\begin{definition}[Admissible scalar series]
+  \label{def:sg_length_scalar}
+  \lean{BMSZ.Theory.SiegelLength.rank, BMSZ.Theory.SiegelLength.target, BMSZ.Theory.SiegelLength.Admitted, BMSZ.Theory.SiegelLength.Plane, BMSZ.Theory.SiegelLength.Plane.Character, BMSZ.Theory.SiegelLength.Plane.Series, BMSZ.Theory.SiegelLength.PrincipalLength}
+  \leanok
+  Let $s$ be one of the six input types, and take $k\geq 2$,
+  odd for $B$ and even otherwise. Write $m$ for the positive
+  complex grade dimension of the doubled target $R$ of signature
+  $(m,m)$. For a maximal isotropic plane $X$ stable under $J$,
+  put $P=\operatorname{Stab}_R(X)$ and $D(t)=\det_{\mathbb C}(t|_X)$.
+  The table uses the complex determinant even when $X$ has a
+  quaternionic structure.
+  \[
+  \begin{array}{c|c|c|c|c}
+    s & \text{type of }R & m & \text{condition on }\psi
+      & \lambda\\ \hline
+    B & \widetilde C & k-1 & \psi^4=1,\ \psi\text{ genuine} & 0\\
+    D & C & k-1 & \psi^2=1 & 0\\
+    C,\widetilde C & D & k+1 & \psi=1 & 0\\
+    C^* & D^* & k & \psi^2=D & 1/2\\
+    D^* & C^* & k & \psi^2=D^{-1} & -1/2
+  \end{array}
+  \]
+  The last column denotes the real exponent $\lambda$ for which
+  $|\psi(t)|=|D(t)|^\lambda$. Let $\epsilon$ be the sign of
+  the bilinear form of $R$. The full compact picture of
+  $I(\psi)$ consists of the smooth functions satisfying compact
+  covariance, with right translations determined by
+  \[
+    f(ta)=\nu(t)f(a),\qquad
+    \nu(t)= |D(t)|^{(m-\epsilon)/2}\psi(t),
+    \qquad t\in P,\quad a\in K.
+  \]
+\end{definition}
+
+\begin{proposition}[Checking the actual induced representations]
+  \label{prop:sg_length_model}
+  \lean{BMSZ.Theory.SiegelLength.split_rank, BMSZ.Theory.SiegelLength.target_kind, BMSZ.Theory.SiegelLength.admitted}
+  \lean{BMSZ.Theory.SiegelLength.plane, BMSZ.Theory.SiegelLength.character}
+  \lean{BMSZ.Theory.SiegelLength.modulus, BMSZ.Theory.SiegelLength.normalized}
+  \lean{BMSZ.Theory.SiegelLength.positive, BMSZ.Theory.SiegelLength.model, BMSZ.Theory.SiegelLength.inducing, BMSZ.Theory.SiegelLength.total, BMSZ.Theory.SiegelLength.factor_bound, BMSZ.Theory.SiegelLength.bounds}
+  \uses{def:sg_length_scalar,lem:sg_normalized_power}
+  \leanok
+  The factors in the doubled construction satisfy the scalar
+  conditions above. In all six cases the absolute value of the
+  complete covariance character is $|D|^{k/2}$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The form in the first summand is negated. Thus the positive and
+  negative dimensions of the doubled form are $q_A+p_U$ and
+  $p_A+q_U$. Both equal $\dim A+\kappa=m$. In particular the two
+  odd orthogonal summands in the metaplectic row give an even
+  orthogonal group. The parabolic in the matrix chart is precisely
+  the stabilizer of its null plane. The determinant of the block in
+  these coordinates is the determinant on that plane.
+  On the quaternionic Levi the opposite block has reciprocal
+  determinant. Taking the trivial character first recovers the
+  modular square root. Multiplying by the prescribed character then
+  gives the full transformation law, with
+  $(m-\epsilon)/2+\lambda=k/2$.
+\end{proof}
+
+\begin{definition}[The single-series length hypothesis]
+  \label{def:sg_length_input}
+  \lean{BMSZ.Theory.SiegelLength.width, BMSZ.Theory.SiegelLength.leeZhu}
+  \uses{def:sg_length_scalar}
+  \leanok
+  Let $\ell(I)$ be the supremum of lengths of strict chains
+  of closed invariant subspaces from $0$ to $I$. The classical
+  input called \texttt{PrincipalLength} asserts
+  $\ell(I(\psi))\leq b(s,k,\psi)$ for each individual scalar
+  series of Definition~\ref{def:sg_length_scalar}, where
+  \[
+  \begin{array}{c|c}
+    s & b(s,k,\psi)\\ \hline
+    B & (k+1)/2\\
+    D & k/2+\mathbf{1}_{\,k/2+\mathbf{1}_{\psi\ne 1}\text{ even}}\\
+    C,\widetilde C & 2\\
+    C^* & k+1\\
+    D^* & 1
+  \end{array}
+  \]
+  One may instead supply the bound just for the factors under
+  consideration. Both formulations are explicit hypotheses.
+\end{definition}
+
+\begin{lemma}[The unitary axis]
+  \label{lem:sg_length_axis}
+  \lean{BMSZ.Theory.SiegelLength.odd, BMSZ.Theory.SiegelLength.even, BMSZ.Theory.SiegelLength.odd_sum, BMSZ.Theory.SiegelLength.even_sum}
+  \uses{def:sg_length_input}
+  \leanok
+  For $B,D$ the bounds at the two inducing characters add up to
+  $k+1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $n=k-1$ and use the notation $I^\alpha(0)$ of Lee and
+  Zhu, \emph{Degenerate principal series of metaplectic groups and
+  Howe correspondence}, Theorems 5.1.7(b), 5.1.12(b) and 6.1(b).
+  The parity of $\alpha$ agrees with that of $k$, so $n+\alpha$
+  is odd. The two diagrams have lengths
+  $\lfloor n/2\rfloor+1$ for $(n+\alpha+1)/2$ odd and
+  $\lfloor(n+1)/2\rfloor+1$ for it even. These agree for $B$.
+  For $D$ the characters $1$ and the orientation sign have
+  $\alpha=0$ and $2$. Exactly one gives the extra constituent.
+\end{proof}
+
+For the other rows the classical bounds in
+Definition~\ref{def:sg_length_input} isolate exactly the numerical
+requirements on the degenerate principal series. The references
+given in the JAMS version, pp.~44--45, are Kudla (2008), Theorem
+2.4, Lee--Zhu (1997), Introduction, Lee--Zhu (2013), Theorem 6.1,
+and Yamana (2011), Sections 9--10. In the quaternionic symplectic
+case the number $k+1$ is the sum of $k/2+1$ upper and $k/2$ lower
+labels. This count explains the required bound. The upper bound
+on the length itself remains a classical input.
+
+\begin{lemma}[An inequality for closed composition length]
+  \label{lem:sg_length_add}
+  \lean{BMSZ.Theory.SiegelLength.Images, BMSZ.Theory.SiegelLength.image, BMSZ.Theory.SiegelLength.preimage, BMSZ.Theory.SiegelLength.strict, BMSZ.Theory.SiegelLength.extend}
+  \lean{BMSZ.Theory.SiegelLength.split, BMSZ.Theory.SiegelLength.add}
+  \lean{BMSZ.Theory.SiegelLength.single}
+  \lean{BMSZ.Theory.SiegelLength.includeAt, BMSZ.Theory.SiegelLength.project, BMSZ.Theory.SiegelLength.include_action, BMSZ.Theory.SiegelLength.left_inverse, BMSZ.Theory.SiegelLength.include_surject, BMSZ.Theory.SiegelLength.two, BMSZ.Theory.SiegelLength.one}
+  \uses{lem:sg_res_length}
+  \leanok
+  Consider a short exact sequence $0\to Z\to X\to Y\to0$
+  of continuous representations. Suppose the image in $Y$ of
+  every closed invariant subspace of $X$ is closed. Then
+  $\ell(X)\leq\ell(Y)+\ell(Z)$. For one factor a continuous
+  equivariant bijection from $Y$ onto $X$ gives
+  $\ell(X)\leq\ell(Y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send each subspace to its image in $Y$ and its inverse image
+  in $Z$. If $M\subset N$ have identical images in $Y$, each
+  element of $N$ differs from some element of $M$ by an element
+  coming from $Z$. Equality of inverse images would then give
+  $M=N$. Each strict step thus contributes to at least one
+  of the two lengths. In the bijective case pull the entire
+  chain back to $Y$.
+\end{proof}
+
+\begin{theorem}[From single factors to the Rallis comparison]
+  \label{thm:sg_length_rallis}
+  \lean{BMSZ.Theory.SiegelLength.Coordinate, BMSZ.Theory.SiegelLength.Bounds, BMSZ.Theory.SiegelLength.ordinary, BMSZ.Theory.SiegelLength.product, BMSZ.Theory.SiegelLength.star}
+  \lean{BMSZ.Theory.SiegelLength.coordinate, BMSZ.Theory.SiegelLength.rallis_of_bounds, BMSZ.Theory.SiegelLength.rallis, BMSZ.Theory.SiegelLength.endpoint, BMSZ.Theory.SiegelLength.direct}
+  \uses{prop:sg_length_model,lem:sg_length_axis,lem:sg_length_add,prop:sg_indexed,prop:sg_criterion_length,prop:gi_cw_images,thm:gi_cw_length,prop:sg_powers}
+  \leanok
+  Assume the indicated lengths for individual scalar series
+  and the Casselman--Wallach closed-image theorem. In case
+  $C^*$ with $k>2$, also supply the lower oscillator tests
+  of Theorem~\ref{thm:gi_cw_length}. Then the comparisons of
+  JAMS Lemma 7.9(a)--(d) hold for the given problem.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In $B,D$ the two factors are distinct by construction and
+  exhaust the allowed characters. The coordinate projection
+  restricted to a closed invariant subspace has closed image.
+  Apply Lemma~\ref{lem:sg_length_add} and the sum in
+  Lemma~\ref{lem:sg_length_axis}. The remaining cases have one
+  factor. Outside $C^*$ the resulting length bound, the compact
+  separation already proved, and the upper embeddings imply
+  surjectivity. In $C^*$ apply the residual length argument
+  with the actual lower family. At $k=2$ the lower signature is
+  $(0,0)$ and its test is automatic.
+\end{proof}
