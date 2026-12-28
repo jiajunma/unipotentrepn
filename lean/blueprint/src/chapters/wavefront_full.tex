@@ -1,0 +1,120 @@
+\chapter{The support estimate from the full theta lifts}
+\label{chap:wavefront_full}
+
+In the direct cases of JAMS, Lemma~7.9, the rank estimate
+needed for Proposition~9.5 follows from the oscillator diagrams,
+the direct decomposition and the integral rule. This gives a
+proof independent of the associated-variety theorem for
+parabolic induction. Write \(A\) for the source group, \(U\)
+for the last group, \(R\) for the larger group of the Siegel
+series, and \(j,\iota\) for the embeddings of \(A,U\) into
+\(R\). The orbit at \(U\) has columns \(\lambda_2\) as in
+Chapter~\ref{chap:wavefront_rows}.
+
+\begin{lemma}[The second lift of the entire first lift]
+  \label{lem:wfull_twice}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.orbit, BMSZ.Theory.GoodIntegral.FullBound.twice, BMSZ.Theory.GoodIntegral.FullBound.diagram}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.terminal, BMSZ.Theory.GoodIntegral.FullBound.twisted, BMSZ.Theory.GoodIntegral.FullBound.direct_sum}
+  \leanok
+  \uses{prop:family_leg,prop:family_upper,lem:family_padding,lem:family_characters,prop:family_weak_actual,thm:family_weak_diagrams}
+  Let \(X\) have the marked reading and compact averages of
+  the preceding row. For each tested real form \(k\) put
+  \[
+    T_k=(\chi_k\circ\iota)\otimes
+      \Theta_{2,k}\bigl(\Theta_{1,k}((\chi_k\circ j)\otimes X)\bigr),
+  \]
+  where both theta functors are full smooth coinvariants.
+  Then \(\bigoplus_k T_k\) admits the graded weak reading
+  at \(\lambda_2\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move the input determinant through the compact test by
+  Lemma~\ref{lem:family_characters}. Proposition~\ref{prop:family_leg}
+  bounds the graded stabilizer class of the full first lift.
+  The submarking argument gives its actual marked reading \(v\),
+  bounded above by the first diagram formula. Change the
+  vacuum normalization back to the shared one. By
+  Lemma~\ref{lem:family_padding} the middle orbit and the
+  descent of \(\lambda_2\) have identical ranks for every power.
+  Apply Proposition~\ref{prop:family_leg} again to the full
+  first lift with this reading \(v\). Its compact averages
+  are supplied by Proposition~\ref{prop:family_upper}.
+  The resulting second marking is bounded by the second
+  formula evaluated at \(v\). Twist the output and forget
+  the markings, then take the finite sum of the weak readings.
+  No equality between full and integral lifts is used.
+\end{proof}
+
+\begin{proposition}[The direction of the integral map]
+  \label{prop:wfull_onto}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.Image, BMSZ.Theory.GoodIntegral.FullBound.image_of_tests, BMSZ.Theory.GoodIntegral.FullBound.descend}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.joint, BMSZ.Theory.GoodIntegral.FullBound.left, BMSZ.Theory.GoodIntegral.FullBound.right, BMSZ.Theory.GoodIntegral.FullBound.space, BMSZ.Theory.GoodIntegral.FullBound.exchange, BMSZ.Theory.GoodIntegral.FullBound.ambient, BMSZ.Theory.GoodIntegral.FullBound.on_ambient}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.balance, BMSZ.Theory.GoodIntegral.FullBound.split, BMSZ.Theory.GoodIntegral.FullBound.summand, BMSZ.Theory.GoodIntegral.FullBound.factor, BMSZ.Theory.GoodIntegral.FullBound.partition}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.SplitImage, BMSZ.Theory.GoodIntegral.FullBound.total, BMSZ.Theory.GoodIntegral.FullBound.assemble, BMSZ.Theory.GoodIntegral.FullBound.coordinate, BMSZ.Theory.GoodIntegral.FullBound.direct}
+  \leanok
+  \uses{def:tests_present,thm:tests_full,def:family_rallis}
+  Suppose \(L\) is one factor on the Siegel series side
+  of the direct decomposition in Lemma~7.9(a)--(c).
+  Let \(Y\) be a small section action satisfying the integral
+  rule of Definition~\ref{def:tests_present} with \(X,L\).
+  There is a continuous \(U\)-equivariant surjection
+  \[
+                       \bigoplus_k T_k\ \longrightarrow\ Y .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The integral presentation gives a continuous surjection
+  \(p\colon X\widehat\otimes L\to Y\). Right invariance
+  of Haar measure in the scalar tests proves
+  \(p(gx\otimes j(g)z)=p(x\otimes z)\). The tests also
+  intertwine \(\iota(U)\) with the action on \(Y\).
+
+  Let \(H_k\) denote the trivial full lift at \(R\) before
+  twisting. Projecting the decomposition onto \(L\) gives
+  maps \(i_k\colon\chi_k\otimes H_k\to L\) and continuous
+  linear maps \(r_k\) back with \(\sum_k i_k r_k=1\).
+  In \(p(1\widehat\otimes i_k)\) move the restricted scalar
+  \(\chi_k(j(g))\) to \(X\) by tensor balancing.
+  The resulting map is invariant for the diagonal \(A\)-action.
+  Use the oscillator tensor identity and exchange the two
+  closed coinvariant quotients as in Theorem~\ref{thm:tests_full}.
+  The closure of the relation space is killed by continuity,
+  since \(Y\) is Hausdorff. This gives a map \(T_k\to Y\)
+  whose image contains the image of \(p(1\widehat\otimes i_k)\).
+  The scalar \(\chi_k(\iota(u))\) remains on the output,
+  giving the stated equivariance. The identity
+  \(\sum_k (1\widehat\otimes i_k)(1\widehat\otimes r_k)=1\)
+  holds first on pure tensors and then by continuity. Hence
+  the sum of the maps is onto, with no closed-image claim
+  required for the individual maps.
+\end{proof}
+
+\begin{theorem}[The direct rank bound]
+  \label{thm:wfull_bound}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.Controlled, BMSZ.Theory.GoodIntegral.FullBound.quotient, BMSZ.Theory.GoodIntegral.FullBound.Controlled.on_good}
+  \lean{BMSZ.Theory.GoodIntegral.FullBound.of_split, BMSZ.Theory.GoodIntegral.FullBound.of_direct}
+  \leanok
+  \uses{lem:wfull_twice,prop:wfull_onto,thm:moment_good,lem:family_parabolic_points}
+  Under the hypotheses above \(Y\) admits a good filtration.
+  For any good filtration the support lies in the prescribed
+  zero locus for \(\lambda_2\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the good filtration of the direct sum in
+  Lemma~\ref{lem:wfull_twice}. Compact averaging lifts
+  compact-finite vectors through the surjection of
+  Proposition~\ref{prop:wfull_onto}. The image filtration is
+  good and the induced map on associated graded modules is
+  surjective. Thus the matrix points satisfy all the Jordan
+  rank inequalities for \(\lambda_2\). Independence of
+  support and Lemma~\ref{lem:family_parabolic_points}
+  give the assertion for any good filtration.
+\end{proof}
+
+This argument gives the upper bound needed before the
+Schmid--Vilonen comparison. It supplies no equality of cycles.
+The exact sequence in Lemma~7.9(d) requires a separate
+argument for the quotient term.

@@ -1,0 +1,58 @@
+\chapter{A circle for each creation direction}
+\label{chap:sg_powers}
+
+\begin{lemma}[Testing on pure powers]
+  \label{lem:sg_powers}
+  \lean{BMSZ.Theory.SiegelPowers.circle, BMSZ.Theory.SiegelPowers.power, BMSZ.Theory.SiegelPowers.first, BMSZ.Theory.SiegelPowers.extract, BMSZ.Theory.SiegelPowers.opposite}
+  \lean{BMSZ.Theory.SiegelPowers.commuting, BMSZ.Theory.SiegelPowers.polarize, BMSZ.Theory.SiegelPowers.span}
+  \leanok
+  \uses{lem:sg_circle_words}
+  Write $A(w)$ for the creation operator in direction $w$ on
+  Schwartz space and $\Omega$ for the vacuum. If a linear
+  functional vanishes on $A(w)^n\Omega$ for all $w$ and all
+  $n\geq0$, then it vanishes on the span of all creation words.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two creation directions lie in the same $i$-eigenspace of
+  the isometry $L$. Their pairing is its own negative. The
+  canonical commutation relations therefore give commuting
+  operators. For commuting $A,B$ and fixed $v$, the coefficient
+  of $z$ in the polynomial
+  $\ell((A+zB)^{n+1}v)$ is $(n+1)\ell(A^nBv)$. This follows by
+  induction, expanding just the rightmost factor. If the functional
+  vanishes on all pure powers applied to $v$, apply this identity
+  with $A=A(w)$ and $B=A(u)$. It vanishes on all pure powers
+  applied to $A(u)v$. Start at $\Omega$ and induct on word length.
+\end{proof}
+
+\begin{proposition}[Exclusion by a circle]
+  \label{prop:sg_powers}
+  \lean{BMSZ.Theory.SiegelPowers.coefficient, BMSZ.Theory.SiegelPowers.nonzero, BMSZ.Theory.SiegelPowers.unit, BMSZ.Theory.SiegelPowers.transfer, BMSZ.Theory.SiegelPowers.separates, BMSZ.Theory.SiegelPowers.PositiveTest, BMSZ.Theory.SiegelPowers.vanish}
+  \leanok
+  \uses{lem:sg_circle_words,lem:sg_powers}
+  Suppose that for each creation direction $w$ one can choose
+  $u,v$ in the complexified phase space and an integer $k>0$
+  such that for every $|z|=1$ there is a unitary implementer $T$
+  and a scalar $\mu$ with
+  \[
+     Ty=\mu y,\qquad T\Omega=z^k\mu\Omega,\qquad
+     T A(w)=(A(u)+z A(v))T .
+  \]
+  Then $y=0$. The choices of $u,v,k$ may depend on $w$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Suppose $y\ne0$. Unitarity gives $|\mu|=1$. Pair with $y$,
+  writing $\ell(x)$ for the pairing linear in $x$. For $|z|=1$
+  one has
+  \[
+     \ell(A(w)^n\Omega)
+       =z^k\ell((A(u)+zA(v))^n\Omega).
+  \]
+  The right hand side is a polynomial even without commutativity.
+  Since the circle is infinite the identity holds also at $z=0$,
+  giving zero. Apply Lemma~\ref{lem:sg_powers}, then the density
+  of Lemma~\ref{lem:sg_circle_words} and continuity of the pairing.
+  This contradicts $\ell(y)\ne0$.
+\end{proof}

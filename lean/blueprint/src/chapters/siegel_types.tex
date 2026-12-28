@@ -1,0 +1,92 @@
+\chapter{Compact character lines before and after taking coinvariants}
+\label{chap:siegel_types}
+
+Let $\omega_i$ be the compact character of the twisted upper
+vacuum in test $i$. Write $i\to j$ when the actual Schwartz
+oscillator of test $i$, with its prescribed twist, has a nonzero
+vector fixed by the compact source and transforming by $\omega_j$
+under the compact target.
+
+\begin{lemma}[Lifting compact vectors]
+  \label{lem:sg_types_lift}
+  \lean{BMSZ.Theory.SiegelTypes.Upper, BMSZ.Theory.SiegelTypes.Smaller}
+  \lean{BMSZ.Theory.SiegelTypes.quotient, BMSZ.Theory.SiegelTypes.quotient_twist, BMSZ.Theory.SiegelTypes.quotient_source, BMSZ.Theory.SiegelTypes.target}
+  \lean{BMSZ.Theory.SiegelTypes.commuting, BMSZ.Theory.SiegelTypes.lift}
+  \lean{BMSZ.Theory.SiegelTypes.Contains, BMSZ.Theory.SiegelTypes.Mutual, BMSZ.Theory.SiegelTypes.of_upper}
+  \leanok
+  A compact character in a full lift also occurs on the
+  source-compact fixed vectors of the corresponding oscillator.
+  This holds for any continuous character and includes the given
+  determinant twists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose any representative of a nonzero vector of this type.
+  Average its target translates with the inverse character. In
+  the Hausdorff quotient each integrand has the same nonzero
+  class. Thus the average has nonzero class as well. Next average
+  over the compact source, which acts trivially in the quotient.
+  The actions commute, so the second average still has the given
+  compact character. Both integrals use completeness of the
+  Schwartz model and the scalar characterization of the integral.
+\end{proof}
+
+\begin{lemma}[Multiplicity one in the principal series]
+  \label{lem:sg_types_line}
+  \lean{BMSZ.Theory.SiegelTypes.extended, BMSZ.Theory.SiegelTypes.sign_on, BMSZ.Theory.SiegelTypes.compact_sign, BMSZ.Theory.SiegelTypes.restrict_injective}
+  \lean{BMSZ.Theory.SiegelTypes.value, BMSZ.Theory.SiegelTypes.detects, BMSZ.Theory.SiegelTypes.inducing, BMSZ.Theory.SiegelTypes.line}
+  \lean{BMSZ.Theory.SiegelTypes.factor, BMSZ.Theory.SiegelTypes.same, BMSZ.Theory.SiegelTypes.multiple}
+  \uses{prop:sg_indexed,lem:sg_seed_paths}
+  \leanok
+  For each compact character the eigenspace in the product of all
+  the prescribed upper scalar series has dimension at most one.
+  The same holds for an individual reciprocal series.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the compact realization an eigenfunction $f$ satisfies
+  $f(a)=\omega(a)f(1)$. When $f$ is nonzero, evaluating at a
+  compact stabilizer element identifies the restriction of the
+  inducing character. In the two-factor case the ratio of the two
+  inductions is the nontrivial orientation character. Its value
+  $-1$ is attained already on the compact stabilizer, since it
+  is constant on the paths of Lemma~\ref{lem:sg_seed_paths}.
+  Thus at most one component may be nonzero.
+\end{proof}
+
+\begin{proposition}[Removal of the socle tests]
+  \label{prop:sg_types_socle}
+  \lean{BMSZ.Theory.SiegelTypes.contained}
+  \lean{BMSZ.Theory.SiegelTypes.contains, BMSZ.Theory.SiegelTypes.separate}
+  \lean{BMSZ.Theory.SiegelTypes.lower_le, BMSZ.Theory.SiegelTypes.smaller_lift}
+  \lean{BMSZ.Theory.SiegelTypes.opposite}
+  \lean{BMSZ.Theory.SiegelTypes.by_length, BMSZ.Theory.SiegelTypes.by_generation, BMSZ.Theory.SiegelTypes.quaternionic, BMSZ.Theory.SiegelTypes.residual}
+  \uses{lem:sg_types_lift,lem:sg_types_line,thm:sg_bound_upper,lem:sg_bound_lower,thm:sg_criterion_ledger}
+  \leanok
+  Under the closed-image hypotheses it suffices to prove
+  \[
+    (i\to j)\ \text{and}\ (j\to i)\quad\Longrightarrow\quad i=j.
+  \]
+  In type $C^*$ assume simplicity of the smaller full lifts.
+  For a smaller oscillator also test that its only smaller vacuum
+  character on compact-source invariants is its own and that no
+  reciprocal upper vacuum character occurs there. These conditions
+  give the corresponding socle restrictions of the reciprocal
+  principal series.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If a simple closed submodule contains $\omega_i$, its intersection
+  with the image of the $i$-th full lift contains the entire
+  character line by Lemma~\ref{lem:sg_types_line}. The intersection
+  is closed and invariant, so the submodule is contained in that
+  image. If it also contains $\omega_j$, pull back through the
+  injective map from the full lift and use Lemma~\ref{lem:sg_types_lift}
+  to get $i\to j$. Interchanging the roles gives $j\to i$.
+  In the reciprocal series use the same intersection argument
+  with the images of the smaller full lifts. The unwanted
+  characters would lift to the excluded Schwartz vectors.
+  Substituting these results and the evaluations into the length,
+  generation or exact-sequence criterion gives the comparison
+  under its remaining hypotheses.
+\end{proof}

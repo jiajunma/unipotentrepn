@@ -1,0 +1,96 @@
+\chapter{The characters of the upper and lower evaluations}
+\label{chap:siegel_boundary}
+
+We now remove the distribution inputs of
+Proposition~\ref{prop:sg_frob_embedding} and
+Lemma~\ref{lem:sg_res_evaluations}. Keep $X$, $V$, $W$, $R$ and
+$P$ as in Chapter~\ref{chap:siegel_distribution}.
+For each row let $\zeta_X$ be the computed phase and let $\chi$
+be the allowed determinant twist, possibly trivial.
+
+\begin{lemma}[Compact restrictions]
+  \label{lem:sg_bound_compact}
+  \lean{BMSZ.Theory.SiegelBoundary.full_block, BMSZ.Theory.SiegelBoundary.full_one, BMSZ.Theory.SiegelBoundary.grade_square}
+  \lean{BMSZ.Theory.SiegelBoundary.twist_square, BMSZ.Theory.SiegelBoundary.twist_one}
+  \lean{BMSZ.Theory.SiegelBoundary.real_levi, BMSZ.Theory.SiegelBoundary.phase_square, BMSZ.Theory.SiegelBoundary.phase_trivial}
+  \lean{BMSZ.Theory.SiegelBoundary.unit, BMSZ.Theory.SiegelBoundary.phase_product, BMSZ.Theory.SiegelBoundary.symplectic}
+  \uses{lem:sg_seed_paths,prop:sg_dist_distribution}
+  \leanok
+  The twist $\chi$ is trivial on $P$, and $\zeta_X$ is a unitary
+  character of $P$. If the compact vacuum character is real on
+  $K\cap P$ then $\zeta_X^2=1$. If it is trivial there then
+  $\zeta_X=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a compact element stabilizing $X$, translation by $L$
+  intertwines its restrictions to $X$ and $LX$. Thus its full
+  determinant is the square of its plane determinant. The latter
+  is real by the real or quaternionic structure. The full determinant
+  is therefore nonnegative and its square is one. The polar and
+  shear paths of Lemma~\ref{lem:sg_seed_paths} extend the result to
+  $P$, since a quadratic character is constant along a path.
+  Multiplicativity of the multiplier on evaluation implies that
+  of its phase. On the Levi, the noncompact factor of the polar
+  decomposition has real Gaussian coefficient, since the compact
+  inverter conjugates it to its inverse. Thus reality on the compact
+  subgroup gives a quadratic phase on $P$. If the compact value is
+  always one, use the same paths again.
+\end{proof}
+
+\begin{lemma}[The quaternionic quotient]
+  \label{lem:sg_bound_lower}
+  \lean{BMSZ.Theory.SiegelBoundary.star_block, BMSZ.Theory.SiegelBoundary.star_phase}
+  \lean{BMSZ.Theory.SiegelBoundary.lower}
+  \uses{lem:sg_bound_compact,lem:sg_res_evaluations}
+  \leanok
+  In type $C^*$ the compact grade determinant is trivial on
+  $K\cap P$. Every smaller diagram has the evaluation required
+  for the reciprocal series, including the zero dimensional
+  source at $k=2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The grade determinant agrees with that of the plane. The
+  quaternionic plane determinant is positive, and its square is
+  one on the compact stabilizer. The compact vacuum value is a
+  power of this determinant, regardless of the smaller signature.
+  Hence the phase is trivial. Proposition~\ref{prop:sg_dist_distribution}
+  gives the exponent $(k-2)/2$, which agrees with the computed
+  reciprocal character. At $k=2$ this exponent is zero.
+\end{proof}
+
+\begin{theorem}[Upper evaluations in all six rows]
+  \label{thm:sg_bound_upper}
+  \lean{BMSZ.Theory.SiegelBoundary.balanced}
+  \lean{BMSZ.Theory.SiegelBoundary.row, BMSZ.Theory.SiegelBoundary.real_kind, BMSZ.Theory.SiegelBoundary.ordinary}
+  \lean{BMSZ.Theory.SiegelBoundary.normalized, BMSZ.Theory.SiegelBoundary.unit_weights}
+  \lean{BMSZ.Theory.SiegelBoundary.plane, BMSZ.Theory.SiegelBoundary.signatures, BMSZ.Theory.SiegelBoundary.natural, BMSZ.Theory.SiegelBoundary.upper}
+  \uses{lem:sg_bound_compact,lem:sg_bound_lower,lem:sg_frob_types,lem:sg_normalized_power}
+  \leanok
+  Every upper signature and twist in a Siegel problem has a
+  continuous distribution on its actual oscillator transforming
+  by the full normalized character for some natural factor
+  of (7.21). This proves the upper boundary condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $B$ the phase has fourth power one and takes value $-1$ on
+  the nontrivial deck element. For $D$ the target is symplectic
+  and its compact determinant line has real values on the
+  stabilizer, giving a quadratic phase. In these two cases the
+  character of the row is itself a natural inducing character.
+  It is determined separately for each oscillator. Multiplication
+  by the positive modular factor gives exactly the phase times
+  the previously computed magnitude.
+  For $C,M,D^*$ the balanced tests give trivial phase.
+  For $C^*$ use the quaternionic calculation above. In each of
+  these four rows the natural inducing character is positive.
+  The full normalized magnitude is
+  $|\det_{\mathbb C}(g|_X)|^{k/2}$ and the source dimension is
+  $k$. Apply Proposition~\ref{prop:sg_dist_distribution}.
+\end{proof}
+
+This verifies the distribution inputs for both maps before the
+closed-image, compact type, length and smooth duality arguments.
+The latter conditions retain their separate hypotheses.

@@ -1,0 +1,132 @@
+\chapter{Opposite signatures and the lower bilinear pairing}
+\label{chap:good_integral_opposite}
+
+Keep the lower signatures $r=(p,q)$ and $r^*=(q,p)$ in
+JAMS Lemma~7.9(d). We construct the pairing used for the
+transpose in Lemma~\ref{lem:sg_res_transpose}. Write $S$ and
+$T$ for the two quaternionic groups and $R$ for the balanced
+doubled group.
+
+\begin{lemma}[The change of defining space]
+  \label{lem:gi_opposite_change}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.exists_of_signatures, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.symm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.conjugate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.compatible, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.project, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.project_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.project_continuous, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.project_compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.lift}
+  \uses{prop:gi_lower_rows}
+  \leanok
+  There is a complex linear isomorphism $e\colon V_S\to V_T$
+  such that
+  \[
+    eJ_S=J_Te,\qquad eL_S=-L_Te,\qquad
+    B_T(ex,ey)=-B_S(x,y).
+  \]
+  It induces a continuous surjective group homomorphism
+  $\sigma\colon S\to T$ carrying the chosen compact group
+  into the chosen compact group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace $(B_T,J_T,L_T)$ by $(-B_T,J_T,-L_T)$. Its grading
+  signature is now the ordered signature of $V_S$. Apply
+  the classification of classical spaces. The two minus
+  signs cancel when transporting a form-preserving matrix
+  or a matrix commuting with the grading. Conjugation by
+  $e$ is continuous in matrix coordinates, and conjugation
+  by $e^{-1}$ proves surjectivity. The type $C^*$ groups
+  have faithful matrix projections.
+\end{proof}
+
+\begin{lemma}[Reversing the symplectic form]
+  \label{lem:gi_opposite_phase}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Anti, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.post, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.post_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.motion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.action, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Anti.phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Anti.phase_vec, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Anti.norm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Anti.phase_turn, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Anti.operator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Anti.action}
+  \uses{lem:gi_opposite_change}
+  \leanok
+  The map $f\mapsto ef$ between the two Howe spaces
+  $\operatorname{Hom}(V_R,V_S)$ and
+  $\operatorname{Hom}(V_R,V_T)$ intertwines $(a,g)$
+  with $(a,\sigma(g))$. In adapted real coordinates it
+  is orthogonal and anti-symplectic. It is implemented by
+  a vacuum-preserving antilinear operator on Schwartz spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The adjoints for the defining forms satisfy
+  $(ef)^*(eg)=-f^*g$. Taking traces changes the sign of
+  the symplectic form. The real structure is preserved and
+  the grading changes sign. Hence the positive metric is
+  preserved, and the real coordinate map anticommutes with
+  the standard complex structure. Compose it with
+  $(q,p)\mapsto(q,-p)$ to obtain a compact symplectic
+  transformation. Use the vacuum-preserving compact
+  implementer followed by complex conjugation, which
+  also negates the central Heisenberg coordinate.
+\end{proof}
+
+\begin{proposition}[Conjugacy on the full quotients]
+  \label{prop:gi_opposite_full}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.move, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.continuous_move, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.reflected, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.sym, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.implements, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.vacuum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.anti, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.reflects, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.identified, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.operator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.intertwiner, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.modes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.general, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.on_compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.balanced}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Quotient.Related, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Quotient.stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Quotient.desc, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Quotient.desc_mk, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Quotient.equivalence, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Quotient.equivalence_mk, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.forward, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.backward, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.full_mk, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Change.Lift.commutes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.change, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.partner}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.partner, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.conjugacy, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.vacuum_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.action, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.equivariant}
+  \uses{lem:gi_opposite_phase,prop:gi_lower_rows}
+  \leanok
+  There is a conjugate-linear $R$-equivariant homeomorphism
+  $E_r\colon Y_r\to Y_{r^*}$ of the full lower quotients
+  taking the vacuum class to the vacuum class.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The postcomposition isomorphism gives equal numbers of
+  oscillator coordinates. Transport the second oscillator
+  back through the preceding antilinear map and $\sigma$.
+  It implements the first action on the Heisenberg group.
+  Its vacuum coefficient is the complex conjugate of that
+  of the second oscillator. The balanced signature of $R$
+  kills the middle compact exponent. The two remaining
+  compact characters are inverse by
+  Proposition~\ref{prop:gi_lower_rows}. Thus the transported
+  oscillator and the first oscillator agree by uniqueness
+  for an adapted frame. The resulting intertwiner carries
+  differences to differences. Surjectivity of $\sigma$
+  gives the converse inclusion under the inverse map.
+  Continuity in both directions passes this identity to
+  the closed spans and gives the isomorphism on the quotients.
+\end{proof}
+
+\begin{theorem}[The opposite bilinear pairing]
+  \label{thm:gi_opposite_paired}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Pair.form, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Pair.apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Pair.dual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Pair.flipped, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Pair.Regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Pair.smoothing_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Opposite.Pair.line}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.hermitian, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.bilinear, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.pairing_formula, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.paired, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.Regular, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.smoothing_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.regular_line, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.smooth, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.line_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.sequence}
+  \uses{prop:gi_opposite_full,thm:gi_lower_tests,lem:sg_res_transpose,thm:sg_res_exact}
+  \leanok
+  Under the compact tests of Theorem~\ref{thm:gi_lower_tests},
+  let $H_{r^*}$ be the actual Haar inner product on $Y_{r^*}$.
+  Then
+  \[
+      C_r(v,y)=H_{r^*}(E_r y,v),
+      \qquad v\in Y_{r^*},\quad y\in Y_r,
+  \]
+  is a continuous nondegenerate invariant bilinear pairing
+  with positive value on the pair of vacuum classes.
+  Its smoothing condition for a test function $f$ is equivalent
+  to the usual single-representation assertion that
+  for each continuous linear functional $\ell$ on $Y_{r^*}$
+  there is $u\in Y_{r^*}$ with
+  \[
+     H_{r^*}(u,v)=\int_R f(g)\ell(t_{r^*}(g^{-1})v)\,dg
+           \qquad (v\in Y_{r^*}).
+  \]
+  This condition holds automatically on the endpoint line.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Conjugate linearity in the first slot of $H_{r^*}$ cancels
+  that of $E_r$. Its equivariance gives the adjoint relation
+  between the two actions. Nondegeneracy follows from positivity
+  and bijectivity. Both vacuum classes are represented by the
+  normalized Gaussian. The displayed assertion is equivalent to
+  the smoothing condition by writing $u=E_r y$. On the line,
+  evaluate the integral on a basis vector and divide by its
+  squared norm to get the conjugate coordinate of $u$.
+  For positive lower dimension smoothing is a classical input
+  to this argument. Together with factorization and the other
+  principal series tests of Theorem~\ref{thm:sg_res_exact},
+  this supplies the transpose and the residual sequence.
+\end{proof}

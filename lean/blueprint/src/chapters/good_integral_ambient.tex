@@ -1,0 +1,96 @@
+\chapter{Using both Haar forms on the same flags}
+\label{chap:gi_ambient}
+
+\begin{definition}[Principal series tests]
+  \label{def:gi_ambient}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.LowerStructure, BMSZ.Theory.GoodIntegral.Actual.DirectStructure, BMSZ.Theory.GoodIntegral.Actual.CompactConditions}
+  \leanok
+  \uses{prop:gi_pair_list,thm:gi_opposite_paired,thm:sg_bound_upper,prop:sg_types_socle}
+  On a flag with Siegel problem $Q$ and size $k$, use the following tests.
+  \begin{enumerate}
+    \item Outside $C^*$ require closed images for the upper sum
+      and either generation or the length bound of Lemma~7.9.
+      For $B,D$ also test mutual occurrence of the upper characters
+      in the two Schwartz spaces. In type $D^*$ one may use
+      irreducibility of the series in place of generation or length.
+    \item For $C^*$ at $k=2$ use the compact-finite calculation and
+      globalization of the endpoint.
+    \item For $C^*$ at $k>2$ take the family of size $k-2$ from
+      Theorem~\ref{thm:gi_lower_tests}. Require a common set of
+      convolution kernels giving regularization on the individual
+      lower representations and factorization on the scalar series,
+      the closed images for the two sums and quotient, the two
+      compact type tests on the Schwartz models of
+      Proposition~\ref{prop:sg_types_socle}, and length at most $k+1$.
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}[Recovering the comparisons]
+  \label{prop:gi_ambient}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.actualChoices, BMSZ.Theory.GoodIntegral.Actual.LowerStructure.models, BMSZ.Theory.GoodIntegral.Actual.DirectStructure.models, BMSZ.Theory.GoodIntegral.Actual.direct_types, BMSZ.Theory.GoodIntegral.Actual.criteria_of_conditions}
+  \leanok
+  \uses{def:gi_ambient,thm:gi_lower_tests,lem:sg_bound_lower,thm:sg_bound_upper,thm:gi_opposite_paired,thm:sg_criterion_ledger,prop:sg_det_separate,prop:sg_types_socle}
+  Under the local theorems of Proposition~\ref{prop:gi_pair_list},
+  these tests give all the comparisons on the flags.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For every upper index use the functional of
+  Theorem~\ref{thm:sg_bound_upper} with the specified natural
+  character. For $C,M$ use the pointwise reflection of
+  Proposition~\ref{prop:sg_det_separate}. There is only one
+  index for $D^*$. In the other three families use
+  Proposition~\ref{prop:sg_types_socle} to pass from the Schwartz
+  tests to separation of the images. In the residual case
+  use Lemma~\ref{lem:sg_bound_lower} for the reciprocal series.
+  The smaller family has the required signs, and the local test
+  at each of its members gives simplicity. For the transpose map
+  take the pairing of Theorem~\ref{thm:gi_opposite_paired}, using the
+  exchanged signature for the dual. The regularization assumption
+  for this member supplies the smooth dual test. Apply the residual
+  criterion in Theorem~\ref{thm:sg_criterion_ledger}. The endpoint
+  uses its own compact calculation throughout.
+\end{proof}
+
+\begin{theorem}[The two Haar radicals and Theorem 2.1]
+  \label{thm:gi_ambient}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.UpperHaar, BMSZ.Theory.GoodIntegral.Actual.LowerHaar, BMSZ.Theory.GoodIntegral.Actual.upper_haar, BMSZ.Theory.GoodIntegral.Actual.lower_haar}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ambientList, BMSZ.Theory.GoodIntegral.Actual.no_rallis, BMSZ.Theory.GoodIntegral.Actual.ambient}
+  \leanok
+  \uses{prop:gi_ambient,thm:gi_tested,thm:wind_chosen,thm:gi_lower_tests,thm:gi_actual_main}
+  Use the group catalog, Lie models and weak categories of
+  Theorem~\ref{thm:gi_actual_main}. Take the compact tests of
+  Proposition~\ref{prop:gi_pair_list}, the principal series tests
+  of Definition~\ref{def:gi_ambient}, the center coordinates of
+  Theorem~\ref{thm:wind_chosen} and the character cycles. Assume
+  the remaining local theorems on the resulting transfer and
+  geometry list. All three local lists have empty Siegel entry.
+
+  At every upper and lower index, including the lower endpoint,
+  the Haar form induces a unitary form. For the source group $S$
+  its real diagonal value is strictly positive exactly off
+  \[
+       \overline{\operatorname{span}_{\mathbb C}
+         \{\omega(s)y-y \mid s\in S,\ y\in\mathcal S\}} .
+  \]
+  The same plan gives the flag integrals and integral cycles.
+  For every admissible classification row in the six families,
+  the computed count equals the cardinality of the packet and
+  the integral labels classify its members. A genuine simple
+  smooth action satisfying the compatible differential and
+  ideal conditions of Theorem~\ref{thm:gi_actual_main} has a
+  unique such label and is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the upper forms use Theorem~\ref{thm:gi_tested}. For the
+  lower forms apply Theorem~\ref{thm:gi_lower_tests}, including the
+  trivial source at size two. In either case the map to the full
+  quotient has kernel the displayed closed span. Pulling back the
+  positive definite form gives the asserted equivalence.
+  Use the actual smaller sections with the center coordinates to
+  form the induction data. Proposition~\ref{prop:gi_ambient} now
+  supplies the remaining comparison hypotheses for the same flags
+  in Theorem~\ref{thm:gi_tested}. The three empty entries follow
+  by inspection of the local lists.
+\end{proof}

@@ -1,0 +1,63 @@
+\chapter{The two summands in Lemma 7.9(b)}
+\label{chap:siegel_determinant}
+
+Let the input type be $C$ or its metaplectic variant and let
+$k$ be the dimension of the symplectic source. The doubled target
+is split orthogonal. Its positive grade has dimension $k+1$.
+The two tests have the same balanced source signature and differ
+by the determinant twist.
+
+\begin{lemma}[An oscillator test using point stabilizers]
+  \label{lem:sg_det_point}
+  \lean{BMSZ.Theory.SiegelDeterminant.vanishes}
+  \lean{BMSZ.Theory.SiegelDeterminant.positive_kernel, BMSZ.Theory.SiegelDeterminant.real_kernel, BMSZ.Theory.SiegelDeterminant.unit_kernel}
+  \lean{BMSZ.Theory.SiegelDeterminant.reflection}
+  \lean{BMSZ.Theory.SiegelDeterminant.fixes, BMSZ.Theory.SiegelDeterminant.absent}
+  \leanok
+  Suppose the defining target has $\epsilon=d=1$ and its positive
+  grade has dimension greater than the source dimension. If the
+  compact target fixes the Gaussian in the given oscillator, its
+  determinant character does not occur there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A real phase point is a map $f$ commuting with the two real
+  structures. On the positive grade $\ker f$ contains a nonzero
+  vector. It contains a nonzero real vector $x$ by taking a real
+  or imaginary part. Normalize $x$ and reflect in the line it
+  spans. The reflection has determinant $-1$, is compact and fixes
+  $f$ under the action by precomposition. It fixes the central
+  coordinate of the Heisenberg group as well.
+
+  Write $\Omega$ for the Gaussian. If $v$ transforms by the
+  determinant, for each Heisenberg element $a$ the corresponding
+  reflection commutes with $\rho(a)$ and sends $c\Omega+v$ to
+  $c\Omega-v$. Unitarity gives equality of the two diagonal
+  Heisenberg coefficients for every $a$. Uniqueness of Fourier
+  transforms of the intensity measures gives equality of the
+  pointwise absolute values. At any position $y$ take
+  $c=v(y)/\Omega(y)$ to obtain $v(y)=0$.
+\end{proof}
+
+\begin{proposition}[The orthogonal target]
+  \label{prop:sg_det_separate}
+  \lean{BMSZ.Theory.SiegelDeterminant.signs, BMSZ.Theory.SiegelDeterminant.dimension, BMSZ.Theory.SiegelDeterminant.balanced_pair, BMSZ.Theory.SiegelDeterminant.vacuum_fixed}
+  \lean{BMSZ.Theory.SiegelDeterminant.sign_value, BMSZ.Theory.SiegelDeterminant.upper, BMSZ.Theory.SiegelDeterminant.separate, BMSZ.Theory.SiegelDeterminant.models}
+  \uses{lem:sg_det_point,prop:sg_types_socle,lem:sg_normalized_power}
+  \leanok
+  For both rows the upper separation condition is automatic.
+  Thus the ordinary closed-image theorem and the classical length
+  bound of two for the degenerate principal series suffice for
+  Lemma 7.9(b).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The Howe signs give $\epsilon=d=1$ on the target. The
+  dimension formula gives $2(k+1)$ for its defining representation,
+  and the positive grade is identified with the maximal isotropic
+  plane. The compact vacuum exponent vanishes since the source
+  signature is balanced. An occurrence of the other test character
+  in either twisted oscillator would give a determinant vector
+  in the untwisted oscillator. Apply Lemma~\ref{lem:sg_det_point}
+  and then Proposition~\ref{prop:sg_types_socle}.
+\end{proof}
