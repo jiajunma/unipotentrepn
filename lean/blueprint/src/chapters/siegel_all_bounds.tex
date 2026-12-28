@@ -1,0 +1,59 @@
+\chapter{Length bounds on all the actual flag problems}
+\label{chap:sg_bounds_all}
+
+\begin{theorem}[Six scalar length bounds]
+  \label{thm:sg_bounds_all}
+  \lean{BMSZ.Theory.SiegelLength.bounds_all, BMSZ.Theory.SiegelLength.comparison_all, BMSZ.Theory.SiegelLength.sharp_all}
+  \leanok
+  \uses{def:sg_length_scalar,thm:sg_generation_rows,thm:gi_tube_complete,thm:sg_sym_actual,prop:gi_principal}
+  Let $k$ denote the size of the dual partition of a Siegel
+  problem and $\psi$ one of its inducing characters. Put
+  $\epsilon=0$ for the trivial character and $\epsilon=1$
+  otherwise. The length of the scalar series is at most
+  \[
+    \begin{cases}
+      (k+1)/2 & B,\\
+      k/2+1 & D,\ k/2+\epsilon\text{ even},\\
+      k/2   & D,\ k/2+\epsilon\text{ odd},\\
+      2 & C,\ \widetilde C,\\
+      k+1 & C^*,\\
+      1 & D^*.
+    \end{cases}
+  \]
+  The upper bounds hold without closed image or smaller lift
+  hypotheses. With closed images on the ambient group and the
+  indicated smaller tests in $C^*$, the Rallis comparison follows.
+  Under the general closed image theorem and the same smaller
+  tests these bounds are sharp.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:sg_sym_actual} supplies both orthogonal
+  rows on the actual symmetric matrix charts. For $C^*$ use
+  Theorem~\ref{thm:gi_tube_complete} on the skew matrix chart.
+  The other three rows are Theorem~\ref{thm:sg_generation_rows}.
+  These alternatives exhaust the six families. The stated
+  hypotheses for the converse are those in the sharpness parts
+  of the same three results. For the comparison on one group,
+  apply Proposition~\ref{prop:gi_principal} with the proved
+  bounds, using the determinant and the characters of that flag.
+\end{proof}
+
+\begin{corollary}[No separate length request]
+  \label{cor:gi_no_lengths}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.restore_lengths, BMSZ.Theory.GoodIntegral.Actual.omit_lengths_iff, BMSZ.Theory.GoodIntegral.Actual.principal_closed_iff, BMSZ.Theory.GoodIntegral.Actual.principal_comparison}
+  \leanok
+  \uses{thm:sg_bounds_all,prop:gi_principal_groups,prop:gi_pair_list}
+  Every scalar length entry for an actual flag can be removed
+  from the local inputs. In particular the principal series list
+  of Proposition~\ref{prop:gi_principal_groups} is equivalent to
+  the closed image statements on the indicated groups.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Forget the bounds in one direction. In the other apply
+  Theorem~\ref{thm:sg_bounds_all} separately to each requested
+  problem. The covering-pair list supplies the smaller tests.
+  Only the series in these flags are involved. This does not
+  assert the length theorem for an arbitrary inducing character.
+\end{proof}

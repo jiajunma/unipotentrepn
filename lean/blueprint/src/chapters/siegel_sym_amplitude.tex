@@ -1,0 +1,53 @@
+\chapter{Real derivatives of the normalized sections}
+\label{chap:siegel_sym_amplitude}
+
+\begin{lemma}[Differentiation at the identity]
+  \label{lem:sg_sym_amplitude}
+  \lean{BMSZ.Theory.SiegelSymGeometry.slope, BMSZ.Theory.SiegelSymGeometry.slope_of_power}
+  \lean{BMSZ.Theory.SiegelSymGeometry.amplitude_smooth, BMSZ.Theory.SiegelSymGeometry.Adapted.tangent, BMSZ.Theory.SiegelSymGeometry.Adapted.derivative}
+  \uses{prop:sg_sym_volume,prop:sg_sym_tangent}
+  \leanok
+  Let $H,m$ be as in Proposition~\ref{prop:sg_sym_volume}.
+  Along any of the corresponding real directions with
+  $t_b'(0)=v$, one has
+  \[
+     H'(0)=S_m(v)=
+       \frac{m(\overline v-v)-k(v+\overline v)}4.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  A single compact evaluation of the smooth induced section,
+  divided by a nonzero constant, gives differentiability.
+  Since $H(0)=t_b(0)=1$ along the path, differentiate the
+  fourth power identity and solve for $H'(0)$. No smooth
+  choice of a compact factor in the parabolic decomposition
+  is required.
+\end{proof}
+
+\begin{proposition}[First derivatives of the actual representation]
+  \label{prop:sg_sym_amplitude}
+  \lean{BMSZ.Theory.SiegelSymGeometry.shift, BMSZ.Theory.SiegelSymGeometry.Adapted.entry, BMSZ.Theory.SiegelSymGeometry.Adapted.initial, BMSZ.Theory.SiegelSymGeometry.Adapted.moving, BMSZ.Theory.SiegelSymGeometry.Adapted.velocity, BMSZ.Theory.SiegelSymGeometry.Adapted.polynomial}
+  \lean{BMSZ.Theory.SiegelSymGeometry.response, BMSZ.Theory.SiegelSymGeometry.Adapted.value, BMSZ.Theory.SiegelSymGeometry.Adapted.hit}
+  \uses{lem:sg_sym_amplitude,prop:sg_sym_tangent,prop:sg_sym_volume}
+  \leanok
+  In coordinates $Z=Z_b(x)$ take the direction with
+  parameter $c$ in the ordinary chart or $\overline c$
+  in the conjugate chart. For the section $l f$ its first
+  derivative has compact value
+  \[
+   l(x)\left(S_m(\overline c Z_{ii}) f(Z)+
+   \sum_{r,s}(cE_{ii}-\overline c ZE_{ii}Z)_{rs}
+       (\partial_{rs} f)(Z)\right).
+  \]
+  This vector belongs to the span of first derivatives of
+  the original line in the smooth representation.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Differentiate the moving graph entry by entry in the two
+  orientations. Apply the polynomial chain rule and the
+  preceding scalar identity to the factorization of the
+  translated section. Uniqueness of derivatives after every
+  compact evaluation identifies the actual first derivative.
+\end{proof}

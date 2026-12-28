@@ -1,0 +1,91 @@
+\chapter{The Liouville determinant and the Fourier normalization}
+\label{chap:wavefront_liouville}
+
+We compute the density on each tangent space. The passage to
+measures in a neighbourhood also requires a local choice of
+coordinates and the densities of the single-group orbital
+measures and compact quotient in those coordinates.
+
+\begin{lemma}[Absolute determinant of the orbit form]
+  \label{lem:wf_liouville_determinant}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.swapOutside, BMSZ.Theory.WavefrontRow.Incidence.Germs.det_lower, BMSZ.Theory.WavefrontRow.Incidence.Germs.det_paired, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.basis, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.basis_vertical, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.basis_middle, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.basis_horizontal, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.determinant}
+  \leanok
+  \uses{prop:wf_kirillov_blocks}
+  Choose a basis $d$ of the real radical and a basis $e$ of
+  $T_N$. In the basis $F(d,e,d)$ of $T_X$,
+  \[
+      |\det\omega_X|=|\det\omega_N|\,|\det D|^2 ,
+      \qquad D(Z,R)=B(\theta Z,R).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Interchange the two outer groups of columns in
+  Proposition~\ref{prop:wf_kirillov_blocks}. The result is block
+  lower triangular, with diagonal blocks $-D^{\mathsf t}$,
+  $\omega_N$ and $D$. The sign of the permutation and the sign
+  from the first block disappear after taking absolute values.
+\end{proof}
+
+\begin{proposition}[The transverse Liouville factor]
+  \label{prop:wf_liouville_factor}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_matrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_determinant, BMSZ.Theory.WavefrontRow.Incidence.Germs.liouville, BMSZ.Theory.WavefrontRow.Incidence.Germs.liouville_nonneg, BMSZ.Theory.WavefrontRow.Incidence.Germs.liouville_pos, BMSZ.Theory.WavefrontRow.Incidence.Germs.liouville_basis, BMSZ.Theory.WavefrontRow.Incidence.Germs.liouville_reindex, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.liouville_ratio, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.liouville_frequency}
+  \leanok
+  \uses{lem:wf_liouville_determinant,lem:wf_kirillov_form,prop:wf_kirillov_iso,prop:wf_fourier_witt}
+  Use the convention
+  \[
+       L_X(a)=\frac{\sqrt{|\det(\omega_X(a_i,a_j))|}}
+                         {(2\pi)^{\dim_{\mathbb R}T_X/2}}
+  \]
+  for the Liouville density. It is positive on bases and
+  transforms by the absolute determinant. Let $U$ be the
+  frequency operator of Proposition~\ref{prop:wf_fourier_witt},
+  characterized by $D(Z,R)=2\pi\langle Z,UR\rangle$. For
+  $d$ orthonormal,
+  \[
+       L_X(F(d,e,d))=L_N(e)\,|\det U|.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Nondegeneracy gives positivity. A change of basis $S$ sends
+  the matrix $A$ to $S^{\mathsf t}AS$ and hence multiplies its
+  absolute determinant by $|\det S|^2$. In the given orthonormal
+  basis $D$ has matrix $2\pi U$. Thus $|\det D|$ is
+  $(2\pi)^b|\det U|$ with $b=\dim_{\mathbb R}\mathfrak u$.
+  The factor $(2\pi)^b$ cancels the increase in the
+  denominator by Proposition~\ref{prop:wf_kirillov_iso}.
+  Lean uses integer division by two for both dimensions,
+  for which the increase remains exactly $b$.
+\end{proof}
+
+\begin{proposition}[Matching the compact and radical factors]
+  \label{prop:wf_liouville_haar}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.frequencyJacobian, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequencyJacobian_ne, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_volume, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_scalar, BMSZ.Theory.WavefrontRow.Incidence.Germs.frequency_cancel, BMSZ.Theory.WavefrontRow.Incidence.Germs.pairedHaar, BMSZ.Theory.WavefrontRow.Incidence.Germs.pairedHaar_calibration, BMSZ.Theory.WavefrontRow.Incidence.Germs.transverse_product}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalLebesgue, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalizedHaar_density, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalizedHaar_independent, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.liouville_mass, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.liouville_paired}
+  \leanok
+  \uses{prop:wf_liouville_factor,lem:wf_fourier_normalize,thm:wf_fourier_slice}
+  Write $dR,dZ$ for the Euclidean measures of the two radical
+  variables, $\nu=a\,dR$ for any radical Haar measure, and
+  $U_*\nu=m\,dR$. Then
+  \[
+     a=m|\det U|,\qquad
+     L_X(F(d,e,d))=L_N(e)\,m^{-1}a .
+  \]
+  In particular, for compact quotient density $c>0$ in the
+  coordinates $Z\mapsto\kappa Z$, the choice
+  $\nu=c^{-1}|\det U|\,dR$ gives $m^{-1}=c$. The ambient
+  Fourier Haar measure for fixed Levi Haar measure $\eta$ is
+  independent of the scale of $\nu$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Push $U_*\nu$ back by $U^{-1}$. The image formula for
+  linear maps gives $(U^{-1})_*dR=|\det U|\,dR$ and hence
+  $a=m|\det U|$. Substitute in Proposition~\ref{prop:wf_liouville_factor}.
+  In the transverse coordinates the ambient Fourier measure
+  is $m^{-1}dZ\,d\eta\,d\nu=dZ\,d\eta\,|\det U|\,dR$.
+  This calculation determines the compatible scale for any
+  given $c$ without fixing a coordinate volume on the compact
+  quotient in advance.
+\end{proof}

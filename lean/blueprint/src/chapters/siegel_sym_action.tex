@@ -1,0 +1,45 @@
+\chapter{The unitary congruence action on sections}
+\label{chap:siegel_sym_action}
+
+\begin{lemma}[Removing the compact scalar]
+  \label{lem:sg_sym_action_rows}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.Rotations, BMSZ.Theory.SiegelSymSpectrum.Picture.conjugate, BMSZ.Theory.SiegelSymSpectrum.Picture.orient}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.monoid_ne, BMSZ.Theory.SiegelSymSpectrum.Picture.factor_ne, BMSZ.Theory.SiegelSymSpectrum.Picture.pullback, BMSZ.Theory.SiegelSymSpectrum.Picture.stable_rows}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.coords, BMSZ.Theory.SiegelSymSpectrum.Picture.Congruences, BMSZ.Theory.SiegelSymSpectrum.Picture.coordinates, BMSZ.Theory.SiegelSymSpectrum.Picture.rotations, BMSZ.Theory.SiegelSymSpectrum.Picture.congruence_rows}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.MatrixSpace, BMSZ.Theory.SiegelSymSpectrum.Picture.ViaCongruence, BMSZ.Theory.SiegelSymSpectrum.Picture.orientMatrix, BMSZ.Theory.SiegelSymSpectrum.Picture.opposite_matrix, BMSZ.Theory.SiegelSymSpectrum.Picture.pullback_matrix, BMSZ.Theory.SiegelSymSpectrum.Picture.stable_matrix}
+  \uses{def:sg_sym_spectrum}
+  \leanok
+  Suppose right compact translations realize every congruence
+  $Z\mapsto M^t Z M$ for $M\in U(n)$.
+  In both polynomial charts the inverse image of a stable
+  subspace is stable under all $D_{rt}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translation is congruence substitution multiplied by
+  $\chi(k)\delta(k)^{-a}$ in the first chart and
+  $\chi(k)\overline{\delta(k)}^{-a}$ in the second.
+  Cancel the nonzero scalar and apply the polynomial
+  differentiation argument along unitary exponentials.
+\end{proof}
+
+\begin{proposition}[Generation by a highest section]
+  \label{prop:sg_sym_action}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.symmetric, BMSZ.Theory.SiegelSymSpectrum.Picture.transform, BMSZ.Theory.SiegelSymSpectrum.Picture.transforms, BMSZ.Theory.SiegelSymSpectrum.Picture.generated_map, BMSZ.Theory.SiegelSymSpectrum.Picture.sym_transforms, BMSZ.Theory.SiegelSymSpectrum.Picture.detects}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.generator}
+  \uses{lem:sg_sym_action_rows,lem:sg_congruence_detect}
+  \leanok
+  Suppose also that every compact translation acts through
+  such a congruence with the indicated scalar.
+  Any nonzero stable subspace of the translates of a
+  highest section contains the section itself.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write a nonzero element as the image of a linear combination
+  of transformed numerators. Some further unitary transform
+  pairs nontrivially with the original highest numerator.
+  Otherwise the combination would pair to zero with itself,
+  by the adjoint relation for unitary substitutions.
+  Use the preceding row stability and Fischer detection.
+\end{proof}

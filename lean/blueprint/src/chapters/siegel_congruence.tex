@@ -1,0 +1,73 @@
+\chapter{Highest polynomials for the congruence action}
+\label{chap:siegel_congruence}
+
+\begin{lemma}[Dominant half-weights]
+  \label{lem:sg_congruence_build}
+  \lean{BMSZ.Theory.SiegelCongruence.Model, BMSZ.Theory.SiegelCongruence.Model.ne, BMSZ.Theory.SiegelCongruence.Model.sym, BMSZ.Theory.SiegelCongruence.Model.highest, BMSZ.Theory.SiegelCongruence.Model.unit, BMSZ.Theory.SiegelCongruence.Model.mul}
+  \lean{BMSZ.Theory.SiegelCongruence.empty_minor, BMSZ.Theory.SiegelCongruence.flag_mul, BMSZ.Theory.SiegelCongruence.of_column, BMSZ.Theory.SiegelCongruence.Model.extend}
+  \lean{BMSZ.Theory.SiegelCongruence.build, BMSZ.Theory.SiegelCongruence.shifted, BMSZ.Theory.SiegelCongruence.representative, BMSZ.Theory.SiegelCongruence.proportional}
+  \lean{BMSZ.Theory.SiegelCongruence.adjacent_realize, BMSZ.Theory.SiegelCongruence.adjacent_pair}
+  \uses{prop:sg_jacobi_minor,lem:gi_compact_pair}
+  \leanok
+  Every decreasing integral tuple $x$ has a translate $x+a$
+  with a highest polynomial $p$ of weight $2(x+a)$, given by
+  a product of principal minors. For $y=x+e_i$ also decreasing
+  one may choose a common translate and polynomials $p,q$ so that
+  $\Re\langle\partial_{ii}q,p\rangle_F>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translate into the nonnegative cone and remove one
+  column at a time. The minor $\Delta_j$ adds one to
+  each of the first $j$ half-weights. For the adjacent
+  pair apply the common column removal of
+  Lemma~\ref{lem:gi_compact_pair} to write
+  $p=\Delta_i r$ and $q=\Delta_{i+1}r$.
+  Apply Proposition~\ref{prop:sg_jacobi_minor}.
+\end{proof}
+
+\begin{lemma}[Detection by the Fischer form]
+  \label{lem:sg_congruence_detect}
+  \lean{BMSZ.Theory.SiegelCongruence.detect, BMSZ.Theory.SiegelCongruence.adjacent_tensor}
+  \lean{BMSZ.Theory.SiegelCongruence.space, BMSZ.Theory.SiegelCongruence.at_entry, BMSZ.Theory.SiegelCongruence.sym_mul, BMSZ.Theory.SiegelCongruence.stable}
+  \uses{lem:sg_congruence_build,lem:gi_compact_project,lem:sg_symmetric_pivot}
+  \leanok
+  The symmetric polynomial space is stable under each
+  $D_{rt}$. A stable subspace of it containing $Z_{ii}p$
+  for the preceding pair contains $q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commute the row replacements with the partial derivatives.
+  In a stable degree cutoff project $q$ onto the given
+  subspace. Since $D_{rt}^*=D_{tr}$ this projection has the
+  same highest equations. It is nonzero since $Z_{ii}=X_{ii}$
+  is adjoint to $\partial_{ii}$. The highest line is unique.
+\end{proof}
+
+\begin{proposition}[Exhaustion of the polynomial labels]
+  \label{prop:sg_congruence_all}
+  \lean{BMSZ.Theory.SiegelCongruence.JointWeight, BMSZ.Theory.SiegelCongruence.select}
+  \lean{BMSZ.Theory.SiegelCongruence.height, BMSZ.Theory.SiegelCongruence.height_add, BMSZ.Theory.SiegelCongruence.height_single, BMSZ.Theory.SiegelCongruence.JointWeight.height_eq, BMSZ.Theory.SiegelCongruence.JointWeight.descent}
+  \lean{BMSZ.Theory.SiegelCongruence.Lowest, BMSZ.Theory.SiegelCongruence.JointWeight.raising, BMSZ.Theory.SiegelCongruence.highest_in}
+  \lean{BMSZ.Theory.SiegelCongruence.even_weight, BMSZ.Theory.SiegelCongruence.norm_commutator, BMSZ.Theory.SiegelCongruence.dominant}
+  \lean{BMSZ.Theory.SiegelCongruence.positive_weight, BMSZ.Theory.SiegelCongruence.canonical}
+  \uses{lem:sg_congruence_detect,lem:sg_congruence_build,lem:sg_symmetric_pivot}
+  \leanok
+  Every nonzero stable subspace of the symmetric polynomials
+  contains a highest polynomial. Each such polynomial has an
+  even dominant nonnegative weight and is proportional to a
+  product of the $\Delta_j$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Select a monomial of least height $\sum_i i\,d_i$, where
+  $d_i$ counts occurrences of $i$ in both slots.
+  Minimize support while retaining this monomial to obtain a
+  diagonal eigenvector. Raising lowers height, hence kills it.
+  A leading diagonal monomial forces even nonnegative weights.
+  For $r<t$ the identity
+  $[D_{rt},D_{tr}]=D_{rr}-D_{tt}$ gives
+  $\|D_{tr}p\|_F^2=2(x_r-x_t)\|p\|_F^2$.
+  This proves dominance, and uniqueness identifies the vector.
+\end{proof}

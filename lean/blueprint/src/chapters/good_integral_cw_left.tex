@@ -1,0 +1,60 @@
+\chapter{Compact-finite tests inside the ambient character space}
+\label{chap:gi_cw_left}
+
+\begin{lemma}[Full Haar integration on each generated module]
+  \label{lem:gi_cw_scalar_test}
+  \uses{def:gi_cw_subquotients,lem:gi_cw_subquotients,def:gi_cw_tests}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.word_map, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.word_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.scalar_strong, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.strong, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.strong, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.scalar_test}
+  \leanok
+  Let $A$ be a generated object for $R$. Its action is strongly
+  continuous on $R$. Every continuous compactly supported $\phi$ on
+  $R$ gives a continuous linear operator
+  \[
+    T_A(\phi)x=\int_R\phi(g)A(g)x\,dg
+  \]
+  with the scalar evaluation formula of Definition~\ref{def:gi_cw_tests}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a scalar section, compose the parabolic and compact exponential
+  words and use the resulting multiplication chart at the identity.
+  The compact picture gives continuity along each factor. The
+  oscillator action is already strongly continuous, and the property
+  passes to twists, finite products, stable subspaces and quotients.
+  For each continuous seminorm $p$ on the module, the family
+  $p\circ A(g)$ with $g\in\operatorname{supp}\phi$ is pointwise bounded
+  by compactness. The uniform boundedness theorem on the Fréchet
+  space makes its supremum a continuous seminorm $q$. Hence
+  \[
+    p(\phi(g)A(g)x)\leq |\phi(g)|\,q(x).
+  \]
+  Integrating in the complete space gives the asserted operator.
+\end{proof}
+
+\begin{proposition}[Left compact-finite tests]
+  \label{prop:gi_cw_left_test}
+  \uses{lem:gi_cw_scalar_test,lem:gi_cw_subquotients}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.finite_test, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.left_mem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.bifinite_mem}
+  \leanok
+  Under compact admissibility of the ambient lifts, every compactly
+  supported smooth function with finite-dimensional left $K$-span
+  belongs to the common test space of Definition~\ref{def:gi_cw_tests}.
+  This includes every $K$-bifinite smooth test.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a continuous finite kernel $\kappa$ reproducing $\phi$ by
+  $\phi(g)=\int_K\kappa(k)\phi(k^{-1}g)\,dk$. For every continuous
+  functional $L$, compact support and Fubini give
+  \[
+    L(T_A(\phi)x)
+      =\int_K\kappa(k)L(A(k)T_A(\phi)x)\,dk .
+  \]
+  Inverting $k$ gives the compact averaging operator with kernel
+  $\kappa(k^{-1})$. This kernel is finite by duality, so compact
+  admissibility puts every $T_A(\phi)x$ in a fixed finite-dimensional
+  subspace. The continuous dual separates points. Finally, if the
+  functions $k\mapsto\phi(k^{-1}g)$ all lie in a finite-dimensional
+  space, the left translates are images of evaluation functionals
+  on that space.
+\end{proof}

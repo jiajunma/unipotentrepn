@@ -1,0 +1,81 @@
+\chapter{The Siegel comparison without a closed-image assumption}
+\label{chap:gi_cw_actual}
+
+\begin{lemma}[A finite separating family of intertwiners]
+  \label{lem:gi_cw_separate}
+  \uses{thm:gi_cw_bounded_image,lem:sg_length_add}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.at_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.one_step, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.eliminate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.irreducible_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.target, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.source, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.images}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.sum_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.projections}
+  \leanok
+  Keep the compact admissibility and character hypotheses of
+  Theorem~\ref{thm:gi_cw_bounded_image}. Let $p_i:A\to B_i$ be a
+  finite family of continuous intertwiners with common kernel zero.
+  If the closed invariant chains in $B_i$ have lengths bounded by
+  $d_i$, those in $A$ have lengths bounded by $\sum_i d_i$.
+  In particular this bound applies to the direct sum. Both
+  projections of any closed invariant relation between two such
+  bounded modules have closed image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For one chosen coordinate $p_i$, every closed invariant term
+  maps to a closed invariant term by
+  Theorem~\ref{thm:gi_cw_bounded_image}. Each strict step of a
+  chain gives a strict step in the image or in the intersection
+  with $\ker p_i$. The image chain can be extended to $B_i$, and
+  the remaining maps separate the kernel. Induct on the number
+  of maps, starting with the zero module. Apply the same theorem
+  to each of the two projections of an invariant relation.
+\end{proof}
+
+\begin{proposition}[The closed maps used in Lemma 7.9]
+  \label{prop:gi_cw_actual_closed}
+  \uses{lem:gi_cw_separate,lem:sg_length_add,cor:gi_ladder_lower}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.coordinates, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.lower_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.relation}
+  \leanok
+  For a specified doubled space assume the separate scalar bounds
+  of Definition~\ref{def:sg_length_scalar}. Then the sum of upper
+  intertwiners has closed image. In type $\mathrm C^*$, suppose
+  also that each smaller full lift is irreducible. Each map out of
+  such a lift into a reciprocal scalar realization has closed
+  image. Both projections of a closed invariant relation between
+  the first principal factor and the smaller sum have closed image.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Every coordinate of the product of scalar series has a bounded
+  target. This supplies the projection condition in
+  Lemma~\ref{lem:sg_length_add}, hence the product bound. Use it
+  as the target bound for the upper intertwiner. A smaller full
+  lift has chain length at most one. Apply the source composition
+  argument to its maps and Lemma~\ref{lem:gi_cw_separate} to their
+  finite direct sum. This proves both projection assertions,
+  including the case of an empty lower family.
+\end{proof}
+
+\begin{theorem}[The comparison on a given flag]
+  \label{thm:gi_cw_comparison}
+  \uses{prop:gi_cw_actual_closed,thm:gi_cw_classical,thm:sg_length_rallis,thm:gi_ladder_metric}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.comparison, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.rallis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.withTests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.from_classical, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.ordinary_rallis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.actual_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.lower_tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.of_pairs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.of_ordinary}
+  \leanok
+  Given the scalar bounds, ordinary Howe duality and closure on
+  the ambient pairs, and the ordinary character theory on the
+  generated objects, the decomposition in JAMS Lemma 7.9(a)--(d)
+  holds on this flag. No additional assumptions about closed
+  ranges, finite length of the generated smooth category, or the
+  smaller $\mathrm C^*$ tests are needed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each smaller diagram with its specified phase is among the
+  ambient pairs. Its scalar Howe input and good filtration imply
+  the compact multiplicity and quotient statements used in
+  Theorem~\ref{thm:gi_ladder_metric}, hence the smaller tests.
+  For the characters, restrict the ordinary traces by the
+  one-sided averaging argument of Theorem~\ref{thm:gi_cw_classical}.
+  Use Proposition~\ref{prop:gi_cw_actual_closed} in the upper and
+  lower comparisons. The separation of the upper characters and
+  disjointness from the lower ones, together with the scalar
+  bounds, now give the required decomposition.
+\end{proof}

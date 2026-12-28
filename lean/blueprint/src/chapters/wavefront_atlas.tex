@@ -1,0 +1,52 @@
+\chapter{Conjugation invariance from orbit integration}
+\label{chap:wavefront_atlas}
+
+In Definition~\ref{def:wf_patch_orbit} one can derive the
+invariance of the orbital measures. This works for every
+real isometry, including elements outside the identity component.
+
+\begin{lemma}[Transport of the orbital density]
+  \label{lem:wf_atlas_transport}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.adMatrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.adMatrix_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.adMatrix_phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.adMatrix_diagonal, BMSZ.Theory.WavefrontRow.Incidence.Germs.adMatrix_tangent, BMSZ.Theory.WavefrontRow.Incidence.Germs.adVector, BMSZ.Theory.WavefrontRow.Incidence.Germs.adVector_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.adTransport, BMSZ.Theory.WavefrontRow.Incidence.Germs.adTransport_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_ad, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_ad, BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity.ad}
+  \leanok
+  \uses{lem:wf_kirillov_form,lem:wf_frame_conjugation}
+  If a parameter map $\phi$ has density $w$ at $x$, then
+  $\operatorname{Ad}(g)\circ\phi$ has the same density at $x$
+  for every real isometry $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation maps $[a,X]$ to
+  $[\operatorname{Ad}(g)a,\operatorname{Ad}(g)X]$.
+  Inverse conjugation shows that this map identifies the two
+  tangent spaces. Invariance of the trace pairing gives equality
+  of their Kirillov forms. The chain rule identifies the two
+  lists of derivatives under this map, preserving the determinant
+  and the normalization by the half dimension.
+\end{proof}
+
+\begin{proposition}[Invariance of a single orbital measure]
+  \label{prop:wf_atlas_invariance}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitPatch.measurable_image, BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitPatch.ad_image, BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitPatch.restrict_ad, BMSZ.Theory.WavefrontRow.Incidence.Germs.measure_eq_local_images, BMSZ.Theory.WavefrontRow.Incidence.Germs.LiouvilleRule.invariant, BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitalCoordinates.of_patches}
+  \leanok
+  \uses{lem:wf_atlas_transport,def:wf_patch_orbit,lem:wf_branch_lift}
+  Suppose the images of ordinary coordinate patches contain a
+  relative neighbourhood of every point of a real orbit.
+  A measure concentrated on that orbit and satisfying its
+  Liouville integration law is conjugation invariant.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Fix $g$ and a coordinate patch $\phi$ with domain $S$.
+  On the measurable image $\phi(S)$, integrate a nonnegative
+  Borel function against the pushforward by $g$ using
+  $\operatorname{Ad}(g^{-1})\circ\phi$ for the original measure.
+  Lemma~\ref{lem:wf_atlas_transport} gives exactly the integral
+  against the original measure on $\phi(S)$.
+  The two measures are concentrated on the same Borel orbit,
+  which is locally closed by Lemma~\ref{lem:wf_branch_lift}.
+  Choose a countable subcover by relative neighbourhoods.
+  Disjointize the corresponding chart images in order and add
+  the equal restricted measures. This proves the assertion
+  without a finiteness hypothesis on the total mass.
+\end{proof}

@@ -32,14 +32,105 @@ $b_i=a_i/e$. The zero-dimensional case allows the empty list.
   is exactly $K$.
 \end{proof}
 
+\begin{lemma}[Aligning a row over either division algebra]
+  \label{lem:ml_align}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.panel, BMSZ.Theory.MixedParameter.Segment.Reduction.panel_apply, BMSZ.Theory.MixedParameter.Segment.Reduction.panel_star, BMSZ.Theory.MixedParameter.Segment.Reduction.panel_add, BMSZ.Theory.MixedParameter.Segment.Reduction.scalar, BMSZ.Theory.MixedParameter.Segment.Reduction.panel_mul, BMSZ.Theory.MixedParameter.Segment.Reduction.update, BMSZ.Theory.MixedParameter.Segment.Reduction.row_update, BMSZ.Theory.MixedParameter.Segment.Reduction.cancel, BMSZ.Theory.MixedParameter.Segment.Reduction.update_unitary}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.scalar_flip, BMSZ.Theory.MixedParameter.Segment.Reduction.scalar_sub, BMSZ.Theory.MixedParameter.Segment.Reduction.bisector, BMSZ.Theory.MixedParameter.Segment.Reduction.scalar_single, BMSZ.Theory.MixedParameter.Segment.Reduction.align, BMSZ.Theory.MixedParameter.Segment.Reduction.length_formula, BMSZ.Theory.MixedParameter.Segment.Reduction.definite, BMSZ.Theory.MixedParameter.Segment.Reduction.pivot}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.Fixed, BMSZ.Theory.MixedParameter.Segment.Reduction.Fixed.mul, BMSZ.Theory.MixedParameter.Segment.Reduction.row_ne, BMSZ.Theory.MixedParameter.Segment.Reduction.clear_row}
+  \leanok
+  \uses{lem:ml_compact}
+  Let $x,y$ be rows with $xx^*=yy^*$. There is a unitary $U$
+  with $xU=y$. It fixes the row and column of every coordinate
+  on which both $x$ and $y$ vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $w=x-y$ and $c=xw^*$. Expanding $ww^*$ gives $c+c^*$.
+  If $c=0$, positivity of $\sum_j\lVert w_j\rVert^2$ gives
+  $x=y$. Take $U=1$ in this case. Otherwise take
+  \[
+      U=1-w^*c^{-1}w.
+  \]
+  Then $xU=x-w$. In $UU^*$ the quadratic term has middle
+  factor $c^{-1}(c+c^*)(c^*)^{-1}=(c^*)^{-1}+c^{-1}$, which
+  cancels both linear terms. The reversed product follows by
+  reversing the two inverses in this calculation. The entries of
+  the correction vanish in every common zero row and column.
+  This order of multiplication also proves the quaternionic case.
+\end{proof}
+
+\begin{proposition}[Elimination with a prescribed block order]
+  \label{prop:ml_reduce}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.column, BMSZ.Theory.MixedParameter.Segment.Reduction.column_apply, BMSZ.Theory.MixedParameter.Segment.Reduction.column_mul, BMSZ.Theory.MixedParameter.Segment.Reduction.column_square, BMSZ.Theory.MixedParameter.Segment.Reduction.shear, BMSZ.Theory.MixedParameter.Segment.Reduction.shear_apply, BMSZ.Theory.MixedParameter.Segment.Reduction.shear_mul, BMSZ.Theory.MixedParameter.Segment.Reduction.shear_fixed}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.realDiag, BMSZ.Theory.MixedParameter.Segment.Reduction.realDiag_val, BMSZ.Theory.MixedParameter.Segment.Reduction.dilation, BMSZ.Theory.MixedParameter.Segment.Reduction.dilation_val, BMSZ.Theory.MixedParameter.Segment.Reduction.dilation_mul, BMSZ.Theory.MixedParameter.Segment.Reduction.dilation_fixed}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.exchange, BMSZ.Theory.MixedParameter.Segment.Reduction.exchange_entry, BMSZ.Theory.MixedParameter.Segment.Reduction.square_exchange, BMSZ.Theory.MixedParameter.Segment.Reduction.swapUnit, BMSZ.Theory.MixedParameter.Segment.Reduction.swap_dilation, BMSZ.Theory.MixedParameter.Segment.Reduction.dilation_equal}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.Central, BMSZ.Theory.MixedParameter.Segment.Reduction.dilation_one, BMSZ.Theory.MixedParameter.Segment.Reduction.shear_flip, BMSZ.Theory.MixedParameter.Segment.Reduction.shear_one, BMSZ.Theory.MixedParameter.Segment.Reduction.normalize, BMSZ.Theory.MixedParameter.Segment.Reduction.dilation_tri, BMSZ.Theory.MixedParameter.Segment.Reduction.shear_tri, BMSZ.Theory.MixedParameter.Segment.Reduction.clear_column, BMSZ.Theory.MixedParameter.Segment.Reduction.next, BMSZ.Theory.MixedParameter.Segment.Reduction.reduce, BMSZ.Theory.MixedParameter.Segment.Reduction.factor}
+  \leanok
+  \uses{lem:ml_align,lem:glu_character}
+  For $G=\operatorname{GL}_n(\mathbb D)$ and the standard block
+  upper triangular group $Q$, one has $G=QK$. A multiplicative
+  character into $\mathbb R_{>0}$ trivial on $K$ and on the
+  nonzero real scalar matrices is trivial on $G$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A single coordinate dilation by $r\in\mathbb R^\times$ has
+  the same character value in every position, by conjugation
+  with permutations. Their product is $rI$. Thus each value
+  has $n$th power one and is one whenever a position exists.
+  A shear $1+v e_i^*$ with $v_i=0$ is conjugate to its inverse
+  by changing the sign at $i$. It too has character value one.
+
+  Maintain a set of remaining positions, fixing all other rows
+  and columns of the identity. Choose a remaining $i$ in the
+  last remaining block. Row $i$ is nonzero. Apply
+  Lemma~\ref{lem:ml_align} on the right to give it the value
+  $\lVert x\rVert e_i^*$, then dilate on the left to obtain a
+  matrix $A$ with row $i$ equal to $e_i^*$. The shear with
+  $v=e_i-Ae_i$ clears column $i$. The vector $v$ vanishes
+  off the remaining positions, so this shear belongs to $Q$.
+  All these operations preserve the previously fixed positions.
+  Induct on the remaining set. When it is empty the matrix is
+  the identity, also covering $n=0$. Moving the left and right
+  factors back gives the asserted product, and each operation
+  has character value one.
+\end{proof}
+
+\begin{theorem}[The compact integral for linear induction]
+  \label{thm:ml_integral}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Reduction.units_local, BMSZ.Theory.MixedParameter.Segment.Reduction.units_count, BMSZ.Theory.MixedParameter.Segment.Reduction.closed_tri, BMSZ.Theory.MixedParameter.Segment.Reduction.center_one, BMSZ.Theory.MixedParameter.Segment.Reduction.compact_one, BMSZ.Theory.MixedParameter.Segment.Reduction.central_modular, BMSZ.Theory.MixedParameter.Segment.Reduction.triangular, BMSZ.Theory.MixedParameter.Segment.Reduction.real_norm, BMSZ.Theory.MixedParameter.Segment.Reduction.quaternion_norm}
+  \lean{BMSZ.Theory.MixedParameter.Segment.locallyCompact, BMSZ.Theory.MixedParameter.Segment.secondCountable, BMSZ.Theory.MixedParameter.Segment.ambient, BMSZ.Theory.MixedParameter.Segment.ambientBorel, BMSZ.Theory.MixedParameter.Segment.closed, BMSZ.Theory.MixedParameter.Segment.parabolic_compact}
+  \lean{BMSZ.Theory.MixedParameter.Segment.right, BMSZ.Theory.MixedParameter.Segment.compactRight, BMSZ.Theory.MixedParameter.Segment.cover, BMSZ.Theory.MixedParameter.Segment.integral, BMSZ.Theory.MixedParameter.Segment.integral_modulus}
+  \leanok
+  \uses{prop:ml_reduce,lem:pt_transversal}
+  The formula of Proposition~\ref{prop:ms_canonical} holds
+  for the standard block parabolic in either linear group,
+  with its own Haar modular character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The space of pairs $(A,A^{-1})$ is closed in a product of
+  finite dimensional real spaces. It is locally compact and
+  second countable. The zero entries below the diagonal blocks
+  give closed equations for $Q$.
+  Right and left translations by a central element agree, so
+  the group modular character is one there. On $K$ the continuous
+  modular character attains a positive maximum. Translating a
+  maximizing element by $k$ bounds the value at $k$ by one.
+  Apply this also to $k^{-1}$. Proposition~\ref{prop:ml_reduce}
+  now gives both unimodularity and the required factorization.
+  Lemma~\ref{lem:pt_transversal} supplies the integral and
+  identifies its weight with the parabolic modulus.
+\end{proof}
+
 \begin{proposition}[The scalar formula on the ordinary block parabolic]
   \label{prop:ml_scalar}
   \lean{BMSZ.Theory.MixedParameter.Segment.scalar, BMSZ.Theory.MixedParameter.Segment.scalar_eq, BMSZ.Theory.MixedParameter.Segment.unit, BMSZ.Theory.MixedParameter.Segment.quaternion, BMSZ.Theory.MixedParameter.Segment.Scalar, BMSZ.Theory.MixedParameter.Segment.Scalar.normalized, BMSZ.Theory.MixedParameter.Segment.Scalar.sectionModel, BMSZ.Theory.MixedParameter.Segment.Scalar.unitarizable, BMSZ.Theory.MixedParameter.Segment.Scalar.along}
   \leanok
-  \uses{lem:ml_compact,lem:glu_character,def:glu_model,def:ms_covariance,thm:general_linear_unitary}
-  Let $Q$ be the standard block upper triangular parabolic. Suppose
-  the group integration formula of Definition~\ref{def:ms_covariance}
-  holds on $QK$. For a painting $p$ set
+  \uses{thm:ml_integral,lem:glu_character,def:glu_model,def:ms_covariance,thm:general_linear_unitary}
+  Let $Q$ be the standard block upper triangular parabolic.
+  Use the integral of Theorem~\ref{thm:ml_integral}.
+  For a painting $p$ set
   \[
     c_p(a)=\prod_{i\,:\,\text{column }i\text{ ends in }d}
         \operatorname{sgn}\det_{\mathbb R}(a_{ii})
@@ -189,12 +280,14 @@ $b_i=a_i/e$. The zero-dimensional case allows the empty list.
 
 \begin{definition}[Classical input for the linear groups]
   \label{def:ml_standard}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Series.integration, BMSZ.Theory.MixedParameter.Segment.Series.integration_modulus}
   \lean{BMSZ.Theory.MixedParameter.Segment.Series, BMSZ.Theory.MixedParameter.Segment.Standard}
   \leanok
   \uses{prop:ml_scalar,lem:ml_unique,lem:ml_center,prop:ml_support,def:ps_full,def:arp_frame}
   For each painting take a full smooth scalar model as in
   Proposition~\ref{prop:ml_scalar} in the given smooth category.
-  Use one compact integration formula for the family. At the
+  Theorem~\ref{thm:ml_integral} fixes the integration formula
+  for the entire family. At the
   irreducible point with the prescribed character, interpret the
   orbit filtration in terms of the ranks in
   Proposition~\ref{prop:ml_support}. The following inputs are

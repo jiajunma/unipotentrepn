@@ -1,0 +1,68 @@
+\chapter{Independence of the oscillator and the scalar tensor factor}
+\label{chap:gi_ordinary_transfer}
+
+\begin{lemma}[Independence of polarization]
+  \label{lem:gi_ordinary_transfer}
+  \uses{def:gi_ordinary_howe}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryTransfer.preimage, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryTransfer.cancel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryTransfer.order, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryTransfer.maximal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryTransfer.post, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryTransfer.post_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryTransfer.transfer, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.ordinary_iff}
+  \leanok
+  For an appearing pair, Definition~\ref{def:gi_ordinary_howe}
+  is equivalent to ordinary Howe finiteness for one normalized
+  oscillator with the prescribed real forms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two normalized models admit an intertwiner carrying one vacuum
+  to the other. It descends through the Hausdorff relations in
+  both directions. Taking inverse images gives an order isomorphism
+  between closed invariant subspaces, preserving the largest
+  subspace and maximal proper ones. Thus the ascending chain
+  condition and uniqueness transfer. Postcomposition with the
+  inverse intertwiner embeds each multiplicity space for the
+  second model into the corresponding one for the first.
+\end{proof}
+
+\begin{corollary}[The same hypothesis on the actual list]
+  \label{cor:gi_ordinary_models}
+  \uses{lem:gi_ordinary_transfer,thm:gi_ordinary_list}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Criterion.finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.Model.ordinary}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ordinary_models_iff, BMSZ.Theory.GoodIntegral.Actual.ordinary_list_iff}
+  \leanok
+  For the test list of the construction, ordinary Howe finiteness
+  is equivalent to the former family of compact tests.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The original quaternionic test contains the three finiteness
+  assertions. In the other cases the flag test bounds every compact
+  multiplicity. Apply Lemma~\ref{lem:gi_ordinary_transfer} to the
+  resulting single model. The converse is
+  Theorem~\ref{thm:gi_ordinary_list}.
+\end{proof}
+
+\begin{lemma}[The actual scalar-source projection]
+  \label{lem:gi_ordinary_tensor}
+  \uses{lem:gi_rallis_residual}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.algebraic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.multiply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.multiply_pure, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.unit, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.unit_pure}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.scalar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.scalar_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.oscillator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.tensor_equivariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.member, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.projection}
+  \leanok
+  Let $W$ be the chosen normalized oscillator of $R\times S$.
+  On the scalar source the completed projective tensor product
+  $\mathbb C\widehat\otimes W$ identifies equivariantly with $W$.
+  The resulting full lift is $W_S$, with the quotient topology
+  and the original residual action of $R$. Consequently, whenever
+  the smooth categories contain the scalar source and are closed
+  under full theta lifts for this pair, $W_S$ belongs to the target
+  category.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every continuous seminorm $p$ the bound
+  $p(zx)=|z|p(x)$ makes scalar multiplication continuous on the
+  projective tensor product. Extend it by completeness. Its
+  inverse sends $x$ to $1\otimes x$, as follows by checking
+  elementary tensors and density. The source acts trivially on
+  the scalar, so the generating differences are exactly
+  $\omega(1,s)x-x$. Compose the tensor isomorphism with the
+  Hausdorff projection to obtain the jointly equivariant map.
+\end{proof}

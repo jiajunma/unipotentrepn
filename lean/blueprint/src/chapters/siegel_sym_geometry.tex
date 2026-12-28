@@ -1,0 +1,61 @@
+\chapter{The real symplectic doubling graph}
+\label{chap:siegel_sym_geometry}
+
+\begin{lemma}[Simultaneous form coordinates]
+  \label{lem:sg_sym_geometry}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Vec, BMSZ.Theory.SiegelSymGeometry.MatrixSpace, BMSZ.Theory.SiegelSymGeometry.Standard, BMSZ.Theory.SiegelSymGeometry.Standard.dimension, BMSZ.Theory.SiegelSymGeometry.Standard.bijective, BMSZ.Theory.SiegelSymGeometry.Standard.split, BMSZ.Theory.SiegelSymGeometry.Standard.separate}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis, BMSZ.Theory.SiegelSymGeometry.GradeBasis.exists_basis, BMSZ.Theory.SiegelSymGeometry.GradeBasis.negative, BMSZ.Theory.SiegelSymGeometry.GradeBasis.square, BMSZ.Theory.SiegelSymGeometry.GradeBasis.orthogonal, BMSZ.Theory.SiegelSymGeometry.GradeBasis.phase}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.projection, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower, BMSZ.Theory.SiegelSymGeometry.GradeBasis.upper, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower_entry, BMSZ.Theory.SiegelSymGeometry.GradeBasis.upper_entry, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower_e, BMSZ.Theory.SiegelSymGeometry.GradeBasis.upper_e, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower_J, BMSZ.Theory.SiegelSymGeometry.GradeBasis.upper_J, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower_S, BMSZ.Theory.SiegelSymGeometry.GradeBasis.upper_S}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.combine, BMSZ.Theory.SiegelSymGeometry.GradeBasis.upper_combine, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower_combine, BMSZ.Theory.SiegelSymGeometry.GradeBasis.onto, BMSZ.Theory.SiegelSymGeometry.GradeBasis.size, BMSZ.Theory.SiegelSymGeometry.GradeBasis.injective, BMSZ.Theory.SiegelSymGeometry.GradeBasis.reconstruct}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.pairing, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower_star, BMSZ.Theory.SiegelSymGeometry.GradeBasis.upper_star, BMSZ.Theory.SiegelSymGeometry.GradeBasis.pairing_J}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.onPlane, BMSZ.Theory.SiegelSymGeometry.GradeBasis.negative_of_lower, BMSZ.Theory.SiegelSymGeometry.GradeBasis.plane_injective, BMSZ.Theory.SiegelSymGeometry.GradeBasis.plane_bijective, BMSZ.Theory.SiegelSymGeometry.GradeBasis.coordinates, BMSZ.Theory.SiegelSymGeometry.GradeBasis.frame, BMSZ.Theory.SiegelSymGeometry.GradeBasis.basis_lower, BMSZ.Theory.SiegelSymGeometry.GradeBasis.standard}
+  \leanok
+  For the doubled space with $\epsilon=d=-1$, choose an
+  orthonormal basis $e_i$ of the positive grade. In the
+  ordered basis $(Je_i,e_i)$ write vectors as $(u,l)$.
+  Then $S(u,l)=(-u,l)$, $J(u,l)=(\overline l,\overline u)$,
+  and
+  \[
+    B(v,w)=i(u_v^t l_w-l_v^t u_w),\qquad
+    B(v,Jw)=i(u_v^t\overline u_w-l_v^t\overline l_w).
+  \]
+  The lower projection identifies the doubling plane with
+  the positive grade.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two projections have components $-iB(v,e_i)$ and
+  $iB(v,Je_i)$. Orthogonality and $J^2=1$ give the stated
+  dual basis. The dimensions sum to that of the doubled space.
+  On the doubling plane the lower projection has the same
+  kernel as $1+S$, which is injective there.
+\end{proof}
+
+\begin{proposition}[The compact graph]
+  \label{prop:sg_sym_geometry}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.identify, BMSZ.Theory.SiegelSymGeometry.GradeBasis.identify_lower, BMSZ.Theory.SiegelSymGeometry.GradeBasis.blockMap, BMSZ.Theory.SiegelSymGeometry.GradeBasis.intertwine, BMSZ.Theory.SiegelSymGeometry.GradeBasis.character}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.top, BMSZ.Theory.SiegelSymGeometry.GradeBasis.bottom, BMSZ.Theory.SiegelSymGeometry.GradeBasis.Z, BMSZ.Theory.SiegelSymGeometry.GradeBasis.lower_unit, BMSZ.Theory.SiegelSymGeometry.GradeBasis.quotient, BMSZ.Theory.SiegelSymGeometry.GradeBasis.translate, BMSZ.Theory.SiegelSymGeometry.GradeBasis.project, BMSZ.Theory.SiegelSymGeometry.GradeBasis.positive, BMSZ.Theory.SiegelSymGeometry.GradeBasis.negative_part, BMSZ.Theory.SiegelSymGeometry.GradeBasis.isotropic, BMSZ.Theory.SiegelSymGeometry.GradeBasis.symmetric}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.isometry, BMSZ.Theory.SiegelSymGeometry.GradeBasis.unitary}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.rotates_lower, BMSZ.Theory.SiegelSymGeometry.GradeBasis.rotates_upper, BMSZ.Theory.SiegelSymGeometry.GradeBasis.compact_metric, BMSZ.Theory.SiegelSymGeometry.GradeBasis.bottom_unitary}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.rotation, BMSZ.Theory.SiegelSymGeometry.GradeBasis.rotation_unitary, BMSZ.Theory.SiegelSymGeometry.GradeBasis.rotated_block, BMSZ.Theory.SiegelSymGeometry.GradeBasis.rotated}
+  \uses{lem:sg_sym_geometry}
+  \leanok
+  Write $A(k),B(k)$ for the two blocks of the inverse
+  compact translate of the plane, and $d_K$ for the
+  determinant on the positive grade. Then
+  $\det B(k)=d_K(k)^{-1}$ and $Z(k)=A(k)B(k)^{-1}$ is
+  symmetric unitary. With $M(a)=B(a)^*$,
+  \[
+      Z(ka)=M(a)^t Z(k)M(a).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The lower coordinates intertwine the compact action with
+  the positive grade action. Apply the two displayed forms
+  to graph vectors using isotropy and $J$-stability.
+  The first gives symmetry and the second gives unitarity.
+  Compact elements preserve the grades and commute with $J$,
+  so the upper block is conjugate to the lower block.
+  Substituting into the graph quotient proves the formula.
+\end{proof}

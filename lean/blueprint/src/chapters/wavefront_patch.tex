@@ -1,0 +1,114 @@
+\chapter{A single coordinate neighbourhood over a top flag}
+\label{chap:wavefront_patch}
+
+The incidence map need not admit one system of coordinates on
+the whole orbit. We work near each selected flag in turn.
+
+\begin{definition}[Single-group orbit coordinates]
+  \label{def:wf_patch_orbit}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.LiouvilleRule, BMSZ.Theory.WavefrontRow.Incidence.Germs.ModelSpace, BMSZ.Theory.WavefrontRow.Incidence.Germs.modelBasis, BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitPatch, BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitalCoordinates}
+  \leanok
+  \uses{prop:wf_frame_section}
+  The Liouville integration law of one orbit with measure $\mu$
+  is the following identity. If $\phi$ is an injective
+  differentiable parametrization on an open set $S$ in a real
+  vector space with basis $e$, valued in the orbit, write
+  $w$ for the density calculated on the derivative vectors
+  $d\phi(e_i)$ as in Proposition~\ref{prop:wf_frame_section}.
+  Require that their number equals the orbit dimension and that
+  the functions and weights are measurable. Then, for all
+  nonnegative measurable $q$,
+  \[
+      \int_{\phi(S)} q\,d\mu
+       =\int_S q(\phi(y))w(y)\,dy ,
+  \]
+  where the basis parallelepiped has volume one.
+  The classical input for a middle orbit also specifies
+  conjugation invariance and existence of ordinary coordinates
+  around each point. The integration law alone will suffice
+  on the target orbit.
+\end{definition}
+
+\begin{definition}[Compact coordinates]
+  \label{def:wf_patch_compact}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.flagOf, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactCoordinates}
+  \leanok
+  \uses{lem:wf_frame_quotient,prop:wf_stabilizer_average}
+  Require that each real translate of $P$ is a compact
+  translate. On the compact orbit, take local representatives
+  $k(z)$, for $z$ in an open subset of $\mathfrak u$, with
+  continuous choice of representative as a function of the flag.
+  Their flag map is bijective onto a relatively open piece,
+  and the pieces can be taken arbitrarily small. The projected
+  logarithmic derivative $H_z$ is as in
+  Lemma~\ref{lem:wf_frame_quotient}.
+  The compact Haar input for functions constant on the flag
+  fibres is the local density $c\,|\det H_z|\,dz$, at one
+  fixed scale $c>0$.
+\end{definition}
+
+\begin{proposition}[One product of parameter domains]
+  \label{prop:wf_patch_window}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.readAt, BMSZ.Theory.WavefrontRow.Incidence.Germs.readAt_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.readAt_planePoint, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_resolve, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactCoordinates.choose_patch, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactCoordinates.cover_flag, BMSZ.Theory.WavefrontRow.Incidence.Germs.parameter_near, BMSZ.Theory.WavefrontRow.Incidence.Germs.readAt_near}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.small, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.recovered, BMSZ.Theory.WavefrontRow.Incidence.Germs.patch_window}
+  \leanok
+  \uses{def:wf_patch_orbit,def:wf_patch_compact,prop:wf_branch_inverse,lem:wf_stabilizer_middle,lem:wf_stabilizer_affine}
+  Choose an open flag neighbourhood $A$ selecting one branch at
+  $T$ as in Definition~\ref{def:wf_branch_density}. There are an
+  open target window $O$ about $T$, a compact quotient patch
+  with region $A_0\subseteq A$, and one middle patch $n(y)$
+  such that every selected flag over $O$ lies in $A_0$.
+  In its chosen representative $k(z)$ the middle coordinate
+  belongs to the image of $n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For any flag $kP$ over $x$, conjugate back by $k^{-1}$.
+  Lemma~\ref{lem:wf_stabilizer_middle} places the result in the
+  reference inducing set and reads off its unique middle
+  coordinate. This readout varies continuously with $(k,x)$.
+  Choose a compact patch inside $A$ containing the flag over
+  $T$ and a middle patch at its readout. By continuity the
+  readout stays inside the middle patch for flags sufficiently
+  near the original one and for $x$ sufficiently near $T$.
+  Use Proposition~\ref{prop:wf_branch_inverse} inside that
+  smaller flag neighbourhood. The original single-flag
+  condition on $A$ identifies the two choices. Intersect with
+  the target orbit isolation window so that any matrix with
+  an inducing flag lies in the selected orbit.
+\end{proof}
+
+\begin{proposition}[The actual target chart]
+  \label{prop:wf_patch_target}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.Parameters, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.rectangle, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.point, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.area, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.point_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.open_rectangle, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.open_area}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.flag_at, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.maps_to, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.injective, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.image_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.regular, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalBasis, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.basis, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.basis_measure, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch.density, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch.density_nonneg, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch.density_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.weight, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.weight_measurable}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.density, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.target_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.lintegral_concentrated_support, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.target_cut, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.parameter_cut, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.volumeIntegral, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.target_volume}
+  \leanok
+  \uses{prop:wf_patch_window,prop:wf_frame_section,def:wf_patch_orbit}
+  On the product $\mathcal B$ of the whole radical, the middle
+  parameter domain and the compact parameter domain, put
+  $\Phi(r,y,z)=p(k(z),n(y),r)$. Then $\mathcal B\cap\Phi^{-1}(O)$
+  maps bijectively to the target orbit in $O$. Its orbital
+  integral on a nonnegative measurable $q$ supported in $O$ is
+  \[
+     \int_{\mathcal B}
+       q(\Phi(r,y,z))\,w(y)c|\det H_z|a\,dr\,dy\,dz ,
+     \qquad d\nu=a\,dr .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The domain is open by differentiability. Equality of outputs
+  gives equality of flags by uniqueness in $A$, hence equality
+  of $z$. Read off the middle point and use injectivity of its
+  chart to recover $y$. Subtraction recovers $r$. Conversely
+  the preceding proposition places each point of the target
+  orbit in $O$ in these coordinates. The output has top shape,
+  so its conjugate in the reference slice has top shape.
+  Theorem~\ref{thm:wf_parabolic_tangent} and
+  Corollary~\ref{cor:wf_centralizer_lie} supply the regularity
+  needed in Proposition~\ref{prop:wf_frame_section}. Apply the
+  single-group integration law. The product basis has product
+  Haar measure, and the two radical bases are orthonormal.
+  The support condition allows extension to all of $\mathcal B$.
+\end{proof}

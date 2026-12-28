@@ -1,0 +1,102 @@
+\chapter{Equality of the two integrals on a branch}
+\label{chap:wavefront_chart}
+
+We now derive the local density identity from the integration
+laws for individual orbits and the compact quotient. All the
+integrals in the comparison can take the value $+\infty$.
+
+\begin{lemma}[Separation of the three densities]
+  \label{lem:wf_chart_rectangle}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.rectangle_tonelli, BMSZ.Theory.WavefrontRow.Incidence.Germs.rectangle_factors, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.volume_eq}
+  \leanok
+  \uses{prop:wf_patch_target}
+  For a nonnegative Borel function $f$ on the ambient space,
+  the integral on the parameter rectangle of
+  Proposition~\ref{prop:wf_patch_target} is
+  \[
+      \int_Z\!\left(\int_Y\!\left(\int_{\mathfrak u}
+           f(\Phi(r,y,z))\,d\nu(r)\right)w(y)\,dy\right)
+           c|\det H_z|\,dz ,
+      \qquad d\nu=a\,dr.
+  \]
+  Here $Y,Z$ are the middle and compact parameter domains.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The restricted product measure is the product of the
+  restricted measures. Apply Tonelli twice, bring each finite
+  nonnegative factor outside the integrals in the other
+  variables and absorb $a$ into the radical measure.
+\end{proof}
+
+\begin{proposition}[Source integral in the selected coordinates]
+  \label{prop:wf_chart_source}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.integral_nonzero_point, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.source_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.inner_restrict, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.average_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.average_source, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.restrict_region, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.compact_rule, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.source_volume}
+  \leanok
+  \uses{lem:wf_chart_rectangle,prop:wf_patch_window,def:wf_patch_orbit,def:wf_patch_compact,prop:wf_stabilizer_average}
+  Take the two sets of coordinates of
+  Definitions~\ref{def:wf_patch_orbit} and~\ref{def:wf_patch_compact}
+  on the middle orbit and the compact quotient. If $f$ vanishes
+  outside the target window $O$, the integral on the source
+  with flag in $A$ equals the expression in
+  Lemma~\ref{lem:wf_chart_rectangle}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Integrate first in the radical and the middle orbit.
+  Whenever the resulting value is nonzero, there is a point of
+  that orbit and a radical parameter with nonzero integrand.
+  Their image lies in $O$. For a flag in $A$,
+  Proposition~\ref{prop:wf_patch_window} puts this flag in the
+  compact patch. The inner average depends only on the flag by
+  Proposition~\ref{prop:wf_stabilizer_average}, so apply the
+  compact quotient law on that patch. For its representative
+  $k(z)$ every nonzero contribution has middle coordinate in
+  the chart image, again by Proposition~\ref{prop:wf_patch_window}.
+  Restrict to that image and apply the middle integration law.
+  Lemma~\ref{lem:wf_chart_rectangle} identifies the result.
+\end{proof}
+
+\begin{theorem}[Local density from single-group coordinates]
+  \label{thm:wf_chart_density}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.equation, BMSZ.Theory.WavefrontRow.Incidence.Germs.PatchWindow.integrals, BMSZ.Theory.WavefrontRow.Incidence.Germs.localDensity_of_coordinates}
+  \leanok
+  \uses{prop:wf_chart_source,prop:wf_patch_target,prop:wf_liouville_haar,def:wf_branch_density}
+  Assume the rank and shape restrictions of
+  Theorem~\ref{thm:wf_flags}, the preceding coordinate laws
+  and the target Liouville integration law. For the compact
+  scale $c>0$ take the radical measure
+  $d\nu=|\det U|\,dr/c$ fixed by the Fourier pairing.
+  Then on each isolated branch the source integral and target
+  orbital integral agree for every nonnegative Borel function
+  vanishing outside the chosen window. In particular
+  Definition~\ref{def:wf_branch_density} holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:wf_patch_window} gives a window around
+  the specified point, inside the prescribed branch.
+  Propositions~\ref{prop:wf_chart_source} and~\ref{prop:wf_patch_target}
+  give exactly the same integral on the rectangle, with
+  the scale fixed in Proposition~\ref{prop:wf_liouville_haar}.
+  Specialize to the smooth tests in the definition.
+\end{proof}
+
+\begin{corollary}[Matched data for a registered character]
+  \label{cor:wf_chart_registered}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.radicalMeasure, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.verticalMeasureOf, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.localDensity_of_coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.MatchedData.of_coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.matched_of_coordinates}
+  \leanok
+  \uses{thm:wf_chart_density,prop:wf_branch_density,cor:wf_fourier_rates}
+  For a registered row, use the radical measure just computed
+  and probability Haar measure on the compact group. The
+  single-group coordinate laws, the ordinary group coordinates
+  in these measures and the two single-group asymptotic
+  expansions in the paired Haar measures imply matched data.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:wf_chart_density} to the registered
+  row and supply its conclusion to
+  Proposition~\ref{prop:wf_branch_density}. The tests in the
+  expansions are the same tests as in the group coordinates.
+\end{proof}

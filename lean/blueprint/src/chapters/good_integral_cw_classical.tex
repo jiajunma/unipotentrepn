@@ -1,0 +1,77 @@
+\chapter{Ordinary characters suffice on the ambient groups}
+\label{chap:gi_cw_classical}
+
+\begin{lemma}[Trace on each finite-rank test]
+  \label{lem:gi_cw_restrict}
+  \uses{def:gi_cw_tests,def:wf_regular_inputs}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Operator.trace_rule, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.restrict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.restriction}
+  \leanok
+  Suppose the ordinary character on $C_c^\infty(R)$ takes the
+  elementary trace on finite sums of rank-one operators. Its
+  restriction to the common test space is exactly the trace of
+  Definition~\ref{def:gi_cw_tests}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a basis $v_i$ of the range of $T_A(\phi)$. The coordinate
+  functionals on this finite-dimensional range are continuous.
+  Composing them with the operator gives continuous $d_i$ such that
+  $T_A(\phi)x=\sum_i d_i(x)v_i$. The scalar formula holds against
+  the entire continuous dual, which separates points. The elementary
+  trace $\sum_i d_i(v_i)$ is the matrix trace on the range.
+\end{proof}
+
+\begin{lemma}[One-sided detection of order-zero distributions]
+  \label{lem:gi_cw_left_detect}
+  \uses{prop:gi_cw_left_test,lem:wf_column_jets,lem:wf_regular_extension}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.left_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.left_support, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.left_average, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.detect_zero}
+  \leanok
+  Assume compact admissibility of the ambient lifts. An order-zero
+  distribution on $R$ vanishing on all common finite-rank tests
+  vanishes on $C_c^\infty(R)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $\phi\in C_c^\infty(R)$ the functions $g\mapsto\phi(kg)$,
+  $k\in K$, are supported on one compact set $S$ and vary
+  continuously in $C(S)$. Every continuous finite kernel $\kappa$
+  gives the average
+  \[
+     g\longmapsto\int_K\phi(kg)\kappa(k)\,dk .
+  \]
+  Invariant derivatives pass under this integral. By right
+  invariance on $K$, the left translates of the average are obtained
+  by replacing $\kappa$ by its right translates. Hence the average
+  is a common test by Proposition~\ref{prop:gi_cw_left_test}.
+  Compact Peter--Weyl detection in $C(S)$ puts the value at $1$ in
+  the uniform closure of the restrictions of tests supported on $S$
+  and annihilated by the distribution. The order-zero estimate
+  then gives the claim.
+\end{proof}
+
+\begin{theorem}[Ambient closed images from ordinary character theory]
+  \label{thm:gi_cw_classical}
+  \uses{lem:gi_cw_restrict,lem:gi_cw_left_detect,lem:wf_regular_bound,thm:gi_cw_images_derived}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.zero_order, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.scale_order, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.sum_order, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Distribution, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.classical, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.model, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.model_valid, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.restrict_trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.additive}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FullSpaces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.fullList, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.valid_full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.full_independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.full_additive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.full_restrict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.full_restore}
+  \leanok
+  Use the usual character distributions on the generated objects
+  for each specified ambient group. Assume local integrability,
+  the elementary trace formula of Lemma~\ref{lem:gi_cw_restrict},
+  additivity and independence of irreducible characters on
+  $C_c^\infty(R)$. Under the Howe and smooth finite-length inputs of
+  Theorem~\ref{thm:gi_cw_images_derived}, these ordinary character
+  inputs imply its closed-image conclusion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Additivity passes to restrictions. A finite linear combination of
+  ordinary characters has order zero by local integrability. If the
+  combination vanishes after restriction, the preceding lemma shows
+  it vanishes on every smooth compactly supported test. Independence
+  on the full test space therefore gives independence on the
+  restricted space. Apply Theorem~\ref{thm:gi_cw_images_derived}.
+  The registration uses just the given ambient groups and the
+  associated action, Haar measure and character for each generated
+  object.
+\end{proof}

@@ -1,0 +1,52 @@
+\chapter{Completeness of the symmetric matrix labels}
+\label{chap:siegel_sym_regular}
+
+\begin{lemma}[The regular algebra on the compact orbit]
+  \label{lem:sg_sym_regular}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.algebra, BMSZ.Theory.SiegelSymSpectrum.Picture.constant, BMSZ.Theory.SiegelSymSpectrum.Picture.entries_polynomial, BMSZ.Theory.SiegelSymSpectrum.Picture.polynomial_det, BMSZ.Theory.SiegelSymSpectrum.Picture.polynomial_adjugate}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.det_polynomial, BMSZ.Theory.SiegelSymSpectrum.Picture.regular, BMSZ.Theory.SiegelSymSpectrum.Picture.polynomial_regular, BMSZ.Theory.SiegelSymSpectrum.Picture.power_regular, BMSZ.Theory.SiegelSymSpectrum.Picture.graph_adjugate, BMSZ.Theory.SiegelSymSpectrum.Picture.conjugate_entry}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.untwist, BMSZ.Theory.SiegelSymSpectrum.Picture.restore, BMSZ.Theory.SiegelSymSpectrum.Picture.twist_at, BMSZ.Theory.SiegelSymSpectrum.Picture.untwist_embed, BMSZ.Theory.SiegelSymSpectrum.Picture.regular_section}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.compact_finite, BMSZ.Theory.SiegelSymSpectrum.Picture.finite_untwist, BMSZ.Theory.SiegelSymSpectrum.Picture.regular_finite, BMSZ.Theory.SiegelSymSpectrum.Picture.regular_translate}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.discrepancy, BMSZ.Theory.SiegelSymSpectrum.Picture.distance, BMSZ.Theory.SiegelSymSpectrum.Picture.distance_one, BMSZ.Theory.SiegelSymSpectrum.Picture.base_of_zero, BMSZ.Theory.SiegelSymSpectrum.Picture.real, BMSZ.Theory.SiegelSymSpectrum.Picture.in_regular}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.Stabilizer, BMSZ.Theory.SiegelSymSpectrum.Picture.fixed, BMSZ.Theory.SiegelSymSpectrum.Picture.right_finite, BMSZ.Theory.SiegelSymSpectrum.Picture.realize}
+  \uses{prop:sg_sym_labels,prop:gi_tube_recover}
+  \leanok
+  Suppose the fibre $Z(y)=Z(1)$ lies in the inducing subgroup.
+  Every right-finite section has the form
+  $\chi(k)\delta(k)^{-a}p(Z(k))$ with $p$ symmetric.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After dividing by the character, work in the coordinate
+  algebra with $\delta^{-1}$ adjoined. The adjugate identity
+  puts the conjugate coordinates in this algebra, since
+  $\det Z=\det Z(1)\delta$. The algebra consists of continuous
+  right-finite functions and is stable by right translations.
+  It contains the real function
+  $\sum_{ij}|Z_{ij}(k)-Z_{ij}(1)|^2$. Its zero set fixes each
+  untwisted section on the left, as follows by dividing the
+  section covariance law by the same law for $\chi$.
+  Apply the compact recovery lemma and clear denominators.
+\end{proof}
+
+\begin{proposition}[All compact submodules]
+  \label{prop:sg_sym_regular}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.exhaustive, BMSZ.Theory.SiegelSymSpectrum.Picture.compact}
+  \uses{lem:sg_sym_regular,prop:sg_sym_complement,prop:sg_congruence_all,prop:sg_sym_spectrum}
+  \leanok
+  Under the same hypotheses each simple compact submodule
+  is one of the labelled subspaces. Thus only the derivative
+  formulas remain to obtain the transition graph from this
+  symmetric unitary realization.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take a nonzero vector and write it in the first chart
+  by Lemma~\ref{lem:sg_sym_regular}. With a fixed denominator
+  the preimage of the compact submodule in symmetric
+  polynomials is stable for the row operators. Use
+  Proposition~\ref{prop:sg_congruence_all} to find a highest
+  vector. Its compact image is nonzero, so simplicity
+  gives the required subspace. The complementary minor
+  argument supplies the second chart.
+\end{proof}

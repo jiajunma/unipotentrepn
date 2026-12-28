@@ -1,0 +1,49 @@
+\chapter{Moving the symmetric graph}
+\label{chap:siegel_sym_tangent}
+
+\begin{lemma}[Real directions]
+  \label{lem:sg_sym_tangent}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Standard.off, BMSZ.Theory.SiegelSymGeometry.Standard.above, BMSZ.Theory.SiegelSymGeometry.Standard.below, BMSZ.Theory.SiegelSymGeometry.Standard.sym_dot, BMSZ.Theory.SiegelSymGeometry.Standard.skew, BMSZ.Theory.SiegelSymGeometry.Standard.orthogonal, BMSZ.Theory.SiegelSymGeometry.Standard.off_commutes, BMSZ.Theory.SiegelSymGeometry.Standard.lie}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted, BMSZ.Theory.SiegelSymGeometry.Adapted.move, BMSZ.Theory.SiegelSymGeometry.Adapted.volume, BMSZ.Theory.SiegelSymGeometry.Adapted.invertible, BMSZ.Theory.SiegelSymGeometry.Adapted.lower, BMSZ.Theory.SiegelSymGeometry.Adapted.upper, BMSZ.Theory.SiegelSymGeometry.Adapted.ratio}
+  \lean{BMSZ.Theory.SiegelSymGeometry.root, BMSZ.Theory.SiegelSymGeometry.transpose_root, BMSZ.Theory.SiegelSymGeometry.adjoint_root, BMSZ.Theory.SiegelSymGeometry.sym_adjoint, BMSZ.Theory.SiegelSymGeometry.trace_root, BMSZ.Theory.SiegelSymGeometry.sandwich}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted.Blocks, BMSZ.Theory.SiegelSymGeometry.Adapted.block_tangent, BMSZ.Theory.SiegelSymGeometry.Adapted.above, BMSZ.Theory.SiegelSymGeometry.Adapted.below}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted.realize}
+  \uses{prop:sg_sym_geometry,def:sg_graph_frame,prop:sg_sym_section}
+  \leanok
+  Order the negative grade first. A symmetric matrix $Y$ gives
+  the real Lie algebra element
+  $\left(\begin{smallmatrix}0&Y\\ Y^*&0\end{smallmatrix}\right)$.
+  For $Y=cE_{ii}$ there is a real direction $g(r)$ in the
+  target whose inverse acts to first order by this element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The alternating form gives the transpose condition and
+  the companion sesquilinear form gives the adjoint condition.
+  Nondegeneracy then gives commutation with the real structure.
+  Lift the exponential for the negative of this infinitesimal
+  transformation by the given covering map.
+\end{proof}
+
+\begin{proposition}[Quotient and determinant velocities]
+  \label{prop:sg_sym_tangent}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted.denominator, BMSZ.Theory.SiegelSymGeometry.Adapted.quotient_velocity}
+  \uses{lem:sg_sym_tangent,lem:sg_graph_blocks}
+  \leanok
+  For $x\in K$ normalize the two blocks of the inverse
+  translate by $xg(r)$ on the right by the inverse of the
+  initial bottom block. Write $Z$ for the initial graph,
+  $W(r)$ for the moving graph and $t(r)$ for the normalized
+  bottom determinant. Then
+  \[
+    W'(0)=cE_{ii}-\overline c\,ZE_{ii}Z,\qquad
+    t'(0)=\overline c\,Z_{ii}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The initial blocks are $Z$ and $1$. Their derivatives
+  are $cE_{ii}$ and $\overline c\,E_{ii}Z$.
+  Differentiate the inverse in the quotient and use Jacobi's
+  formula at the identity for the determinant.
+\end{proof}

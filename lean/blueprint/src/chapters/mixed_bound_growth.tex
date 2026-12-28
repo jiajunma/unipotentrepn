@@ -1,0 +1,67 @@
+\chapter{Strict decrease of the growth degree}
+\label{chap:mixed_bound_growth}
+
+\begin{definition}[Growth in an algebra quotient]
+  \label{def:mixed_bound_growth}
+  \lean{BMSZ.Theory.MixedBound.space, BMSZ.Theory.MixedBound.image, BMSZ.Theory.MixedBound.size, BMSZ.Theory.MixedBound.Growth, BMSZ.Theory.MixedBound.finite, BMSZ.Theory.MixedBound.increases, BMSZ.Theory.MixedBound.enlarge, BMSZ.Theory.MixedBound.factor_map, BMSZ.Theory.MixedBound.Growth.quotient}
+  \leanok
+  For a finite-dimensional subspace $V$ of a complex algebra $R$
+  containing $1$, write $h_I(n)$ for the dimension of the image
+  of $V^n$ in $R/I$. The growth bound $d$ means that for every
+  such $V$ there is a natural number $C$ with
+  $h_I(n)\le C(n+1)^d$ for every $n$. The bound descends to
+  further quotients.
+\end{definition}
+
+\begin{proposition}[Prime quotient estimate]
+  \label{prop:mixed_bound_growth}
+  \lean{BMSZ.Theory.MixedBound.size_inequality}
+  \lean{BMSZ.Theory.MixedBound.multiply, BMSZ.Theory.MixedBound.multiply_mk, BMSZ.Theory.MixedBound.injective, BMSZ.Theory.MixedBound.increment}
+  \lean{BMSZ.Theory.MixedBound.interval, BMSZ.Theory.MixedBound.positive, BMSZ.Theory.MixedBound.majorant}
+  \lean{BMSZ.Theory.MixedBound.Growth.raise, BMSZ.Theory.MixedBound.drop}
+  \uses{def:mixed_bound_growth,prop:mixed_bound_regular}
+  \leanok
+  Suppose $R$ is left Noetherian, $I$ is prime and
+  $I\subsetneq J\subsetneq R$. A growth bound $d$ on $R/I$
+  gives a growth bound strictly smaller than $d$ on $R/J$.
+  This gives the strict decrease used in Counting Lemma~3.29
+  and in the argument of JAMS Lemma~10.8.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Enlarge $V$ by the element of $J$ from
+  Proposition~\ref{prop:mixed_bound_regular}. Right multiplication
+  maps the image of $V^n$ modulo $I$ injectively into the kernel
+  of the projection from the image of $V^{n+1}$ modulo $I$
+  to its image modulo $J$. Rank-nullity gives
+  \[
+    h_I(n)+h_J(n+1)\le h_I(n+1).
+  \]
+  Sum from $n$ through $2n$. Since $h_J$ is increasing in
+  the weak sense, $(n+1)h_J(n)\le h_I(2n+1)\le 2^d C(n+1)^d$.
+  Because $1$ survives in $R/J$, this rules out $d=0$.
+  Dividing by $n+1$ proves the assertion for the original $V$.
+\end{proof}
+
+\begin{proposition}[The invariant central character]
+  \label{prop:mixed_bound_criterion}
+  \lean{BMSZ.Theory.MixedBound.Growth.transport}
+  \lean{BMSZ.Theory.MixedBound.companion, BMSZ.Theory.MixedBound.criterion}
+  \uses{prop:mixed_bound_growth,lem:mixed_bound_power,lem:central_choices}
+  \leanok
+  Let $I$ contain the equations of the invariant central
+  character and satisfy the growth bound $d$. Assume that
+  for one extension of the character the maximal quotient
+  has no growth bound less than $d$. Then $I$ contains a
+  power of the intersection of the two maximal ideals.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The automorphism reversing the Pfaffian carries finite
+  products to finite products, giving the same lower bound
+  for the other extension. Extend any prime over $I$ to a
+  maximal ideal. Lemma~\ref{lem:central_choices} identifies
+  this ideal with one of the two choices. Proper inclusion
+  would violate Proposition~\ref{prop:mixed_bound_growth}.
+  Apply Lemma~\ref{lem:mixed_bound_power}.
+\end{proof}

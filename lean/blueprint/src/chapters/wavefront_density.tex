@@ -1,0 +1,73 @@
+\chapter{The remaining local density comparison}
+\label{chap:wavefront_density}
+
+Here we reduce the geometric input for descent to one
+identity of nonnegative smooth tests at each isolated flag.
+
+\begin{lemma}[Recovery of a measure from local tests]
+  \label{lem:wf_branch_mass}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.open_approximation, BMSZ.Theory.WavefrontRow.Incidence.Germs.SameProbes, BMSZ.Theory.WavefrontRow.Incidence.Germs.SameProbes.restrict_eq}
+  \leanok
+  Let $\mu,\eta$ be positive Borel measures on a
+  finite-dimensional real space, with $\eta$ finite on compacts.
+  Suppose the integrals agree on all smooth compactly supported
+  tests $0\le f\le 1$ with nonzero locus contained in $W$.
+  On every relatively compact open subset $U\subseteq W$ the
+  restricted measures coincide.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For an open $O\subseteq U$ choose a smooth function
+  $0\le g\le 1$ with nonzero locus exactly $O$. The functions
+  $1-(1-g)^n$ have support in the compact closure of $U$ and
+  increase to the indicator of $O$. Apply monotone convergence
+  for both measures. Equality on open sets determines the
+  restricted Borel measures, since $\eta(U)<\infty$.
+\end{proof}
+
+\begin{definition}[Local density identity]
+  \label{def:wf_branch_density}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.BranchIntegrals, BMSZ.Theory.WavefrontRow.Incidence.Germs.LocalDensity}
+  \leanok
+  \uses{def:wf_local_sheet,prop:wf_branch_inverse}
+  At a flag $Q$ over $T$, take an open flag neighbourhood $A$
+  that selects exactly one flag for each nearby point of the
+  same target orbit. Write $\mu$ and $\eta$ for the specified
+  middle and target orbital measures, and $\nu$ for the
+  vertical measure. The local density input asserts that on
+  a neighbourhood $W$ of $T$,
+  \[
+     \int_{q(p)\in A} f(b(p))\,d(\mu\times\nu)(p)
+       =\int f(X)\,d\eta(X)
+  \]
+  for every smooth compactly supported $0\le f\le 1$ whose
+  nonzero locus is contained in $W$. Here $b$ is the incidence
+  map and $q$ is the flag map. This is the single-branch
+  Liouville comparison with its choice of orbital densities.
+\end{definition}
+
+\begin{proposition}[From the local identity to the registered charts]
+  \label{prop:wf_branch_density}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.BranchIntegrals.probes, BMSZ.Theory.WavefrontRow.Incidence.Germs.BranchIntegrals.liouville, BMSZ.Theory.WavefrontRow.Incidence.Germs.LocalDensity.charts, BMSZ.Theory.WavefrontRow.Incidence.Germs.MatchedData.of_density, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.matched_of_density}
+  \leanok
+  \uses{def:wf_branch_density,lem:wf_branch_mass,prop:wf_branch_inverse,lem:wf_branch_borel,cor:wf_fourier_rates}
+  Under the rank and shape hypotheses of Theorem~\ref{thm:wf_flags},
+  the local density identity supplies the local charts needed
+  for descent. In particular the matched character data follow
+  from this identity, the ordinary group coordinates and the two
+  single-group asymptotic expansions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose the single flag neighbourhood and target neighbourhood
+  using Proposition~\ref{prop:wf_branch_inverse}. Apply
+  Lemma~\ref{lem:wf_branch_mass} to the pushforward of
+  $\mu\times\nu$ restricted by $q(p)\in A$ and to $\eta$.
+  Take an open ball around $T$ inside the intersection of the
+  target neighbourhood with $W$. Restricting the pushforward
+  to this ball is equivalent to restricting the source by its
+  preimage. Lemma~\ref{lem:wf_branch_borel} supplies measurability
+  of each restriction and of the incidence map. These give the
+  four properties of a local sheet. Apply
+  Corollary~\ref{cor:wf_fourier_rates} with these charts.
+\end{proof}

@@ -1,0 +1,59 @@
+\chapter{Prime quotients and smooth irreducibility}
+\label{chap:mixed_bound}
+
+\begin{lemma}[An ideal power on a smooth representation]
+  \label{lem:mixed_bound_power}
+  \lean{BMSZ.Theory.MixedBound.Prime, BMSZ.Theory.MixedBound.Power, BMSZ.Theory.MixedBound.Power.one, BMSZ.Theory.MixedBound.Power.join, BMSZ.Theory.MixedBound.ascending, BMSZ.Theory.MixedBound.power_of_primes}
+  \lean{BMSZ.Theory.MixedBound.Power.remove, BMSZ.Theory.MixedBound.Power.kills, BMSZ.Theory.MixedBound.nilpotent}
+  \uses{prop:primitive_choice}
+  \leanok
+  Let $R$ be left Noetherian. If every prime ideal over $I$
+  contains the two-sided ideal $K$, then $K^m\subset I$ for
+  some $m$. When $I$ annihilates the differentiated action on
+  an irreducible smooth Fréchet representation and $K$ is
+  preserved by conjugation, $K$ itself annihilates the action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on $I$ in descending order of inclusion, starting
+  with the unit ideal. The assertion is immediate for a prime.
+  Otherwise two strictly larger two-sided ideals have product
+  in $I$. Add the exponents given by induction, splitting each
+  word at the first exponent. For the representation, the
+  common kernel of $K$ is closed by weak continuity and stable
+  by conjugation. If it is zero, the image of each product
+  of $m-1$ elements vanishes, since it lies in that kernel.
+  Iterate. If the common kernel is the whole space we are done.
+  The argument uses only topological irreducibility.
+\end{proof}
+
+\begin{proposition}[A regular multiplier]
+  \label{prop:mixed_bound_regular}
+  \lean{BMSZ.Theory.MixedBound.right, BMSZ.Theory.MixedBound.left, BMSZ.Theory.MixedBound.mem_right, BMSZ.Theory.MixedBound.mem_left, BMSZ.Theory.MixedBound.Prime.sandwich}
+  \lean{BMSZ.Theory.MixedBound.kernel, BMSZ.Theory.MixedBound.mem_kernel, BMSZ.Theory.MixedBound.Prime.step}
+  \lean{BMSZ.Theory.MixedBound.FreeImage, BMSZ.Theory.MixedBound.FreeImage.reduce, BMSZ.Theory.MixedBound.FreeImage.grow}
+  \lean{BMSZ.Theory.MixedBound.Prime.regular}
+  \leanok
+  Suppose $I\subsetneq J$ are two-sided ideals of a left
+  Noetherian ring and $I$ is prime. There exists $x\in J$
+  such that right multiplication by $x$ on $R/I$ is injective.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Work modulo $I$. For nonzero $a,b$, primeness gives
+  $aRb\ne0$ by multiplying the two-sided ideals generated
+  by $a$ and $b$. In any nonzero left ideal choose $a$ with
+  maximal left annihilator and choose $c$ with $aca\ne0$.
+  The left annihilators of $a$ and $aca$ coincide.
+  Hence $y=ca$ is nonzero and $r y^2=0$ implies $r y=0$.
+
+  Choose a maximal left ideal $W$ among those containing
+  some $x\in J$ for which right multiplication by $x$ is
+  injective on $W$. The zero left ideal is an initial choice.
+  If the kernel on $R/I$ is nonzero, its intersection with
+  $J$ is nonzero by primeness. Choose $y$ in that intersection
+  as above. Then $y\notin W$. If $r(x+y)=0$, multiplication
+  on the right by $x$ gives $rx^2=0$, whence $rx=ry=0$.
+  For $r=w+zy$ in $W+Ry$ this gives $wx=0$, so $w=0$ and
+  $zy^2=0$. Thus $r=0$, contradicting maximality of $W$.
+\end{proof}

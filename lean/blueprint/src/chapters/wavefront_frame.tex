@@ -1,0 +1,101 @@
+\chapter{Differentiation with a moving compact representative}
+\label{chap:wavefront_frame}
+
+We now calculate the density in a parametrization. The local
+compact representative may rotate in the stabilizer as the
+flag varies. We will see explicitly why that rotation does not
+affect the density.
+
+\begin{lemma}[Compact transport]
+  \label{lem:wf_frame_conjugation}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_diagonal, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_tangent, BMSZ.Theory.WavefrontRow.Incidence.Germs.transportVector, BMSZ.Theory.WavefrontRow.Incidence.Germs.transportVector_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitTransport, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitTransport_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_transport}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.frameMatrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_nonneg, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_basis, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_transport}
+  \leanok
+  \uses{lem:wf_kirillov_form,prop:wf_liouville_factor}
+  Conjugation by $k\in K$ takes $T_X$ isomorphically onto
+  $T_{\operatorname{Ad}(k)X}$, preserving the Kirillov form
+  and the normalized density on any ordered family of tangent
+  vectors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation preserves commutators and the real trace pairing.
+  Apply the formula for $\omega_X$ to the two conjugated tangent
+  vectors. The matrix of pairings remains unchanged, and the
+  tangent dimensions are equal.
+\end{proof}
+
+\begin{lemma}[Projection of a moving lift]
+  \label{lem:wf_frame_quotient}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagVelocity, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagVelocity.jacobian, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagVelocity.jacobian_pos, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagVelocity.phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.frame, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.frame_phase}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.velocityMatrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.velocityMatrix_transpose, BMSZ.Theory.WavefrontRow.Incidence.Germs.velocityMatrix_det, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.frame_det, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.frame_ratio, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.frame_paired}
+  \leanok
+  \uses{lem:wf_frame_conjugation,prop:wf_kirillov_blocks,prop:wf_liouville_haar}
+  Suppose $A:\mathfrak u\to\mathfrak g_{\mathbb R}$ is linear
+  and $H$ is a linear automorphism of $\mathfrak u$ such that
+  $A(Z)-\kappa(HZ)\in\mathfrak p$ for all $Z$. Replacing
+  $[\kappa Z,X]$ by $[A(Z),X]$ in the ordered family of
+  Proposition~\ref{prop:wf_kirillov_iso} multiplies its normalized
+  density by $|\det H|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pairing the discrepancy with a vertical vector gives zero
+  since $B(\mathfrak p,\mathfrak u)=0$. The transverse block
+  therefore has entries $D(HZ,R)$, whose matrix is
+  $H^{\mathsf t}D$. All the other entries used by
+  Lemma~\ref{lem:wf_liouville_determinant} remain unchanged.
+  This proof applies to any family of middle tangent vectors.
+\end{proof}
+
+\begin{lemma}[Differential of the incidence map]
+  \label{lem:wf_frame_differential}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixBilinear, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixMul_differentiable, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixMul_derivative, BMSZ.Theory.WavefrontRow.Incidence.Germs.adjointMatrix_value, BMSZ.Theory.WavefrontRow.Incidence.Germs.adjointMatrix_velocity, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactInverse_diff, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactInverse_deriv, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_leibniz, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_differentiable, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_deriv}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.BranchDomain, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagVelocity.At, BMSZ.Theory.WavefrontRow.Incidence.Germs.slicePoint, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionPoint, BMSZ.Theory.WavefrontRow.Incidence.Germs.slice_translate, BMSZ.Theory.WavefrontRow.Incidence.Germs.section_operator, BMSZ.Theory.WavefrontRow.Incidence.Germs.slicePoint_diff, BMSZ.Theory.WavefrontRow.Incidence.Germs.slicePoint_deriv, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionLast, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionLast_diff, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionPoint_diff, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionPoint_deriv, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionPoint_frame}
+  \leanok
+  \uses{lem:wf_frame_quotient}
+  Let $n(y)$ parametrize the middle orbit and $k(z)$ be a
+  compact representative in local flag coordinates. Put
+  $A(Z)=k(z)^{-1}dk_z(Z)$ and $X=\iota(n(y))+r$.
+  The differential of
+  \[
+       \Phi(r,y,z)=\operatorname{Ad}(k(z))X
+  \]
+  in the direction $(R,v,Z)$ is
+  \[
+       \operatorname{Ad}(k(z))
+       \bigl(R+\iota(dn_y(v))+[A(Z),X]\bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $k^{-1}$ as the bilinear adjoint of $k$. The derivative
+  $kA$ has adjoint $-Ak^{-1}$ since $A$ is skew. The product
+  rule for real matrix coordinates now gives the stated
+  commutator and the two additive terms.
+\end{proof}
+
+\begin{proposition}[The density at an arbitrary parameter]
+  \label{prop:wf_frame_section}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity, BMSZ.Theory.WavefrontRow.Incidence.Germs.paramDensity_mk, BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity.nonneg, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalHaar, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalScale, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalHaar_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionPoint_density}
+  \leanok
+  \uses{lem:wf_frame_differential,lem:wf_frame_quotient,lem:wf_frame_conjugation,prop:wf_liouville_haar}
+  Compute densities on derivatives of the coordinate basis,
+  whose cardinality is required to equal the real orbit
+  dimension. If $w(y)$ is the density of the middle
+  parametrization and $d\nu=a\,dr$ is the radical measure
+  paired with the compact quotient density $c$ at the origin,
+  the density of $\Phi$ at a top point is
+  \[
+           w(y)\, c\,|\det H_z|\,a .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use orthonormal bases in the two radical slots. The
+  dimension change from Proposition~\ref{prop:wf_kirillov_iso}
+  gives the cardinality requirement. Apply the differential
+  lemma, remove compact conjugation, and compute the exterior
+  block by Lemma~\ref{lem:wf_frame_quotient}. Finally
+  $|\det U|=ca$ by Proposition~\ref{prop:wf_liouville_haar}.
+\end{proof}

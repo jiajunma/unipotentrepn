@@ -1,0 +1,77 @@
+\chapter{The parabolic tangent space at a top real point}
+\label{chap:wavefront_tangent}
+
+Retain the rank and shape hypotheses of Theorem~\ref{thm:wf_flags}.
+Let $P$ be the reference isotropic subspace with real stabilizer
+Lie algebra $\mathfrak p$. Fix $X$ in the inducing set for that
+subspace, of the top induced shape. The following argument needs
+neither a measure identity nor a differentiable choice of conjugators.
+
+\begin{lemma}[Conjugators preserving the reference subspace]
+  \label{lem:wf_parabolic_near}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_self, BMSZ.Theory.WavefrontRow.Incidence.Germs.translate_add, BMSZ.Theory.WavefrontRow.Incidence.Germs.line_flag, BMSZ.Theory.WavefrontRow.Incidence.Germs.flags_small, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_near, BMSZ.Theory.WavefrontRow.Incidence.Germs.line_conjugator}
+  \leanok
+  \uses{thm:wf_flags,prop:wf_branch_inverse,lem:wf_branch_lift,lem:wf_branch_plane,lem:wf_orbit_tests}
+  If $R\in\mathfrak u$, then for any identity neighbourhood $W$
+  there are $g\in W$ and a nonzero real $t$ with
+  \[
+      gP=P,\qquad gXg^{-1}=X+tR .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inducing set is invariant under translation by $\mathfrak u$,
+  so $P$ is a flag for every $X+tR$. Near $X$, the shape bound of
+  induction and the orbit isolation of Lemma~\ref{lem:wf_orbit_tests}
+  put all these matrices in the orbit of $X$. Choose the neighbourhood
+  $A$ of $P$ in Proposition~\ref{prop:wf_branch_inverse} and shrink
+  $W$ so that $gP\in A$ there. For small nonzero $t$ take a conjugator
+  in $W$ using Lemma~\ref{lem:wf_branch_lift}. Both $P$ and $gP$
+  belong to the same singleton of flags over $X+tR$.
+\end{proof}
+
+\begin{theorem}[All vertical directions are parabolic commutators]
+  \label{thm:wf_parabolic_tangent}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolicLie, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitDifferential, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitDifferential_eval, BMSZ.Theory.WavefrontRow.Incidence.Germs.group_skew, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_skew, BMSZ.Theory.WavefrontRow.Incidence.Germs.skew_difference}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentProbe, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentProbe_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentProbe_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentProbe_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolicImage, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentProbe_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_tangent, BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_commutator}
+  \leanok
+  \uses{lem:wf_parabolic_near}
+  The real tangent image $[\mathfrak p,X]$ contains $\mathfrak u$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Given $R\in\mathfrak u$ take $g,t$ as in the lemma. The adjoint
+  for the defining bilinear form sends $g$ to $g^{-1}$. Thus
+  $g-g^{-1}$ is real skew and preserves $P$. Multiplication of
+  the conjugacy equation on both sides gives
+  \[
+      [g-g^{-1},X]=t(Rg+g^{-1}R).
+  \]
+  Since $t\ne0$, the expression in parentheses belongs to
+  $[\mathfrak p,X]$. This image is a closed real subspace.
+  Taking $g$ arbitrarily close to $1$ gives $2R$ in the image,
+  hence $R$ itself.
+\end{proof}
+
+\begin{corollary}[The infinitesimal centralizer]
+  \label{cor:wf_centralizer_lie}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.blocks_parabolic, BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_parabolic, BMSZ.Theory.WavefrontRow.Incidence.Germs.annihilator_split, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_split}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_trace, BMSZ.Theory.WavefrontRow.Incidence.Germs.centralizer_orthogonal, BMSZ.Theory.WavefrontRow.Incidence.Germs.centralizer_stabilizes, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_kernel}
+  \leanok
+  \uses{thm:wf_parabolic_tangent,prop:wf_fourier_witt}
+  For the real trace pairing $B$ we have
+  $\mathfrak u^\perp=\mathfrak p=\mathfrak l\oplus\mathfrak u$.
+  In particular $\mathfrak g_{\mathbb R}^X=\mathfrak p^X$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The parabolic annihilates the radical since the product
+  strictly lowers the isotropic filtration. Conversely, write a
+  vector in the annihilator as $Y+R+\theta Z$ in the coordinates
+  of Proposition~\ref{prop:wf_fourier_witt}. Pairing with $Z$
+  forces $Z=0$. Both remaining summands preserve $P$.
+  Cyclicity of trace gives
+  $B([A,X],D)+B(A,[D,X])=0$. Hence any $A$ centralizing $X$
+  annihilates $[\mathfrak p,X]$ and therefore $\mathfrak u$
+  by Theorem~\ref{thm:wf_parabolic_tangent}.
+\end{proof}

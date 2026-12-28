@@ -1,0 +1,90 @@
+\chapter{Ordinary Howe hypotheses suffice for the oscillator tests}
+\label{chap:gi_ordinary_howe}
+
+\begin{definition}[The ordinary assertion at a prescribed pair]
+  \label{def:gi_ordinary_howe}
+  \uses{def:gi_problem,lem:gi_rallis_residual}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.Ordinary}
+  \leanok
+  At one registered pair of covering groups require the following
+  three properties of the full lift of the trivial representation
+  in each normalized oscillator model. The closed invariant
+  subspaces satisfy the ascending chain condition, the compact
+  multiplicities are finite, and any two maximal proper closed
+  invariant subspaces coincide. The statement involves the
+  specified covering characters on both sides. It carries no
+  metric, assertion of full irreducibility or flag functional.
+\end{definition}
+
+\begin{lemma}[A split plane independent of the representation]
+  \label{lem:gi_ordinary_split}
+  \uses{def:gi_problem,lem:sg_seed_real}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.plane, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.exchange, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.null, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.opposite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.disjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.spans, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.frame, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.zero_weights, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Split.actual}
+  \leanok
+  At every registered pair the doubled classical space has
+  a $J$-stable null subspace $X$ with $V=X\oplus LX$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature identities give zero neutral weights in the
+  defining representation. In the quaternionic orthogonal
+  case the balanced half-dimension is even since the source
+  dimension is even, also after adding two for a lower row.
+  Set all positive Cartan coordinates to one. The only possible
+  eigenvalues are $e$ and $e^{-1}$. Their eigenspaces span,
+  are stable under $J$, and are exchanged by $L$. The defining
+  form vanishes on the first eigenspace since $e^2\ne1$.
+\end{proof}
+
+\begin{lemma}[The untwisted flag test]
+  \label{lem:gi_ordinary_test}
+  \uses{thm:sg_bound_upper,lem:gi_orbital_finite,prop:gi_rallis_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.Linear, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.parameter_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.flag, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.boundary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.sees, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.compact_test, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.criterion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryFlag.model}
+  \leanok
+  In a Siegel family whose full lifts are already known to be
+  irreducible, the upper rows satisfy the original oscillator
+  test for every allowed signature and twist.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The natural inducing character in Theorem~\ref{thm:sg_bound_upper}
+  also gives the untwisted boundary functional since the extra
+  determinant twist restricts trivially to the parabolic.
+  In the four nonquaternionic types the real parameter is zero.
+  The absolute values of the normalized character and its
+  normalized dual agree, so the parabolic Haar multiplier
+  is the squared norm of the normalized character.
+  The compact orbit of the boundary functional separates
+  vectors by full irreducibility. If the functional vanished on
+  an entire nonzero compact type, its orbit would vanish there
+  too. This proves the required compact restriction test.
+  For quaternionic types use the actual Haar metric and the
+  same separation to obtain finite multiplicities.
+\end{proof}
+
+\begin{theorem}[Recovery of the full oscillator list]
+  \label{thm:gi_ordinary_list}
+  \uses{def:gi_ordinary_howe,lem:gi_ordinary_split,thm:gi_ladder_metric,lem:gi_ordinary_test,cor:gi_ladder_lower,prop:gi_pair_list}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.actual_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.actual_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.actual_average, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.ordinary, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.same}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ordinaryDiagram, BMSZ.Theory.GoodIntegral.Actual.ordinaryFlag, BMSZ.Theory.GoodIntegral.Actual.upper_of_ordinary, BMSZ.Theory.GoodIntegral.Actual.tests_of_ordinary, BMSZ.Theory.GoodIntegral.Actual.ordinaryFlag_eq}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.lower_of_ordinary, BMSZ.Theory.GoodIntegral.Actual.testList_of_ordinary, BMSZ.Theory.GoodIntegral.Actual.restore_models}
+  \leanok
+  Assume Definition~\ref{def:gi_ordinary_howe} on the pairs of
+  Definition~\ref{def:gi_pair_list}. Then every former oscillator
+  model assertion on that list follows. The selected flags and
+  both block embeddings are unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  First work with the raw upper diagrams before forming the
+  Siegel family. Lemma~\ref{lem:gi_ordinary_split} supplies the
+  plane directly from the doubled group. Apply
+  Theorem~\ref{thm:gi_ladder_metric} with ordinary Howe finiteness
+  to obtain full irreducibility and the exact Haar kernel.
+  This constructs the family on the original diagrams.
+  Only now apply Lemma~\ref{lem:gi_ordinary_test} to recover the
+  former upper assertions. For each lower pair instantiate the
+  ordinary assertion at the given normalized oscillator and use
+  Corollary~\ref{cor:gi_ladder_lower}. Proposition~\ref{prop:gi_pair_list}
+  assembles the two parts.
+\end{proof}

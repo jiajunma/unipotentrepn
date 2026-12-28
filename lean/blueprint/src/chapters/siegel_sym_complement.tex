@@ -1,0 +1,55 @@
+\chapter{Complementary minors and the conjugate chart}
+\label{chap:siegel_sym_complement}
+
+\begin{lemma}[Complementing a column]
+  \label{lem:sg_sym_complement}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.complement_block}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.split, BMSZ.Theory.SiegelSymSpectrum.complement}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.Reversal, BMSZ.Theory.SiegelSymSpectrum.Picture.reversal, BMSZ.Theory.SiegelSymSpectrum.Picture.complementary}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.complement_weight, BMSZ.Theory.SiegelSymSpectrum.Picture.weight_unique, BMSZ.Theory.SiegelSymSpectrum.Picture.product}
+  \uses{lem:sg_sym_labels}
+  \leanok
+  Put $J$ equal to the permutation reversing the $n$ indices.
+  On symmetric unitary matrices,
+  \[
+   \Delta_{n-r}(J^t ZJ)=\det Z\,\Delta_r(\overline Z).
+  \]
+  Complementing every column of a highest product of
+  half-weight $x$ gives a highest product of half-weight
+  $m-x^{\rm rev}$, where $m$ counts columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $AB=1$, multiply $A$ by the matrix with first $r$
+  columns taken from $B$ and remaining columns from the identity.
+  Both the right factor and the product are block triangular.
+  Taking determinants identifies $\det A$ times the first minor
+  of $B$ with the complementary final minor of $A$.
+  Reverse the final indices in both rows and columns and take
+  $B=Z^*=\overline Z$. Multiplication by each leading
+  minor adds its column to the half-weight.
+\end{proof}
+
+\begin{proposition}[The two labels]
+  \label{prop:sg_sym_complement}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.det_unitary, BMSZ.Theory.SiegelSymSpectrum.Picture.delta_inverse, BMSZ.Theory.SiegelSymSpectrum.Picture.translate_reverse}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.opposite_member, BMSZ.Theory.SiegelSymSpectrum.Picture.mirror_label, BMSZ.Theory.SiegelSymSpectrum.Picture.vector, BMSZ.Theory.SiegelSymSpectrum.Picture.Exhaustive, BMSZ.Theory.SiegelSymSpectrum.Picture.types}
+  \uses{lem:sg_sym_complement,prop:sg_sym_labels}
+  \leanok
+  The label $x$ in the conjugate chart gives the same compact
+  subspace as $-x^{\rm rev}$ in the first chart.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Let $k$ implement the reversing congruence.
+  For a numerator in denominator $a$ with $m$ columns,
+  the complemented product in denominator $m-a$,
+  translated by $k$, equals the conjugate-chart section times
+  \[
+     \chi(k)\delta(k)^{a-m}\det Z(1)^m.
+  \]
+  Indeed $\overline{\delta}=\delta^{-1}$, and
+  $\det Z(y)=\det Z(1)\delta(y)$. The factor is nonzero,
+  so the two simple compact subspaces agree. In particular
+  the genuine character is retained on both charts.
+\end{proof}

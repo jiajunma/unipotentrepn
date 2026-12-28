@@ -1,0 +1,59 @@
+\chapter{The normalized amplitude on both components}
+\label{chap:siegel_sym_volume}
+
+\begin{lemma}[Moving determinant]
+  \label{lem:sg_sym_volume}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted.determinant, BMSZ.Theory.SiegelSymGeometry.Adapted.norm, BMSZ.Theory.SiegelSymGeometry.Adapted.reciprocal, BMSZ.Theory.SiegelSymGeometry.Adapted.nonzero}
+  \lean{BMSZ.Theory.SiegelSymGeometry.determinant_fixed, BMSZ.Theory.SiegelSymGeometry.Adapted.phase}
+  \lean{BMSZ.Theory.SiegelSymGeometry.char_fourth, BMSZ.Theory.SiegelSymGeometry.scalar}
+  \uses{lem:sg_sym_tangent,lem:sg_normalized_power,lem:sg_orientation}
+  \leanok
+  Write $xg=py$ with $x,y\in K$ and $p$ in the Siegel
+  parabolic, and let $t$ denote the normalized bottom
+  determinant of Chapter~\ref{chap:siegel_sym_tangent}.
+  With $\Delta(p)$ the complex determinant of the Levi block,
+  the normalized character $\xi$ satisfies
+  \[
+    |t|\,|\Delta(p)|=1,\qquad
+    \delta(y)=\delta(x)\frac{\overline t}{t},\qquad
+    \xi(p)^4=|\Delta(p)|^{2k}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Block multiplication gives
+  $t=d_K(y)^{-1}\Delta(p^{-1})d_K(x)$.
+  Both signs of the real determinant survive in this identity.
+  In $\overline t/t$ they cancel. For the last formula take
+  the fourth power of the positive normalization times the
+  prescribed character and use $\psi^4=1$.
+\end{proof}
+
+\begin{proposition}[Both polynomial charts]
+  \label{prop:sg_sym_volume}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted.evaluate, BMSZ.Theory.SiegelSymGeometry.line, BMSZ.Theory.SiegelSymGeometry.line_ne, BMSZ.Theory.SiegelSymGeometry.vacuum_eval, BMSZ.Theory.SiegelSymGeometry.amplitude, BMSZ.Theory.SiegelSymGeometry.amplitude_one, BMSZ.Theory.SiegelSymGeometry.factor}
+  \lean{BMSZ.Theory.SiegelSymGeometry.exponent, BMSZ.Theory.SiegelSymGeometry.signed, BMSZ.Theory.SiegelSymGeometry.oriented_ne, BMSZ.Theory.SiegelSymGeometry.line_power}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted.det, BMSZ.Theory.SiegelSymGeometry.Adapted.det_one, BMSZ.Theory.SiegelSymGeometry.Adapted.radial, BMSZ.Theory.SiegelSymGeometry.Adapted.angular, BMSZ.Theory.SiegelSymGeometry.Adapted.identity}
+  \uses{lem:sg_sym_volume,prop:sg_sym_twist,prop:sg_sym_section}
+  \leanok
+  Subscript $b$ denotes the identity or complex conjugation.
+  Put $l(x)=\chi(x)\delta_b(x)^{-a}$, let $v$ be the section
+  with compact value $l$ and write $H(g)=v(xg)/l(x)$.
+  For every polynomial $f$ the corresponding section at $xg$
+  equals $l(x)H(g)f(Z_b(y))$. Moreover
+  \[
+    H(g)^4(t_b\overline{t_b})^k =
+      (\overline{t_b}/t_b)^{m},\qquad
+    m=\begin{cases}\alpha-4a&\text{ordinary chart},\\
+                   -\alpha-4a&\text{conjugate chart}.
+       \end{cases}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The section law gives $H(g)=\xi(p)l(y)/l(x)$.
+  In either chart $l^4=\delta_b^m$, since the same compact
+  character $\chi$ occurs in both. Apply the three formulas
+  of the lemma. In particular this identity uses no choice
+  of fourth root along a real direction.
+\end{proof}

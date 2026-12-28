@@ -1,0 +1,56 @@
+\chapter{The symmetric matrix transition coefficient}
+\label{chap:siegel_sym_casimir}
+
+\begin{lemma}[Unshifted compact Casimir]
+  \label{lem:sg_sym_casimir}
+  \lean{BMSZ.Theory.SiegelSymCasimir.raw, BMSZ.Theory.SiegelSymCasimir.self, BMSZ.Theory.SiegelSymCasimir.preserves, BMSZ.Theory.SiegelSymCasimir.part, BMSZ.Theory.SiegelSymCasimir.value, BMSZ.Theory.SiegelSymCasimir.piece, BMSZ.Theory.SiegelSymCasimir.eigen}
+  \lean{BMSZ.Theory.SiegelSymCasimir.value_split, BMSZ.Theory.SiegelSymCasimir.gap, BMSZ.Theory.SiegelSymCasimir.shift, BMSZ.Theory.SiegelSymCasimir.coefficient}
+  \uses{prop:sg_congruence_all}
+  \leanok
+  Write $R=\sum_{r,t}D_{rt}D_{tr}$. On the highest
+  polynomial of weight $2x$ the eigenvalue is
+  \[
+    c(x)=4\sum_r x_r^2+2\sum_{r<t}(x_r-x_t).
+  \]
+  If $y=x+e_i$ and $a$ is a common translation then
+  $c(y+a)-c(x+a)=4(2x_i+2a-i)+2(n+1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute on the highest line using
+  $[D_{rt},D_{tr}]=D_{rr}-D_{tt}$. Each $x_i$ occurs
+  with coefficient $n-1-2i$ in the sum over $r<t$.
+  The adjoint relations make $R$ self-adjoint.
+\end{proof}
+
+\begin{proposition}[The two directions at a single wall]
+  \label{prop:sg_sym_casimir}
+  \lean{BMSZ.Theory.SiegelSymCasimir.twice_product, BMSZ.Theory.SiegelSymCasimir.mixed, BMSZ.Theory.SiegelSymCasimir.expand}
+  \lean{BMSZ.Theory.SiegelSymCasimir.edge, BMSZ.Theory.SiegelSymCasimir.quadratic, BMSZ.Theory.SiegelSymCasimir.raw_entry, BMSZ.Theory.SiegelSymCasimir.sym_row, BMSZ.Theory.SiegelSymCasimir.mixed_entry}
+  \lean{BMSZ.Theory.SiegelSymCasimir.jump, BMSZ.Theory.SiegelSymCasimir.direction, BMSZ.Theory.SiegelSymCasimir.jump_mem, BMSZ.Theory.SiegelSymCasimir.formula, BMSZ.Theory.SiegelSymCasimir.pair_jump}
+  \lean{BMSZ.Theory.SiegelSymCasimir.detect', BMSZ.Theory.SiegelSymCasimir.Arrow, BMSZ.Theory.SiegelSymCasimir.arrow}
+  \lean{BMSZ.Theory.SiegelSymCasimir.mirror, BMSZ.Theory.SiegelSymCasimir.twice, BMSZ.Theory.SiegelSymCasimir.order, BMSZ.Theory.SiegelSymCasimir.reversed, BMSZ.Theory.SiegelSymCasimir.wall, BMSZ.Theory.SiegelSymCasimir.arrows}
+  \uses{lem:sg_sym_casimir,lem:sg_congruence_detect,lem:sg_congruence_build}
+  \leanok
+  Put $E_i=Z_{ii}$ and
+  \[
+    Q_i=\sum_{r,s} Z_{ir} Z_{is}\partial_{rs},\qquad
+    T_i=2Q_i+(b-2a)E_i.
+  \]
+  If $p,q$ represent adjacent half-weights $x+a,y+a$ as in
+  Lemma~\ref{lem:sg_congruence_build}, then
+  $\langle q,T_i p\rangle_F=(2x_i+b-i)\langle q,E_i p\rangle_F$.
+  Thus off the wall $2x_i+b=i$, every row-stable subspace
+  containing $T_i p$ contains $q$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The Leibniz rule and the symmetry of partial derivatives give
+  $[R,E_i]=2(n+1)E_i+8Q_i$.
+  Apply Lemma~\ref{lem:sg_sym_casimir} and project
+  as in Lemma~\ref{lem:sg_congruence_detect}.
+  For the reverse direction replace $(x,y)$ by
+  $(-y^{\rm rev},-x^{\rm rev})$, $b$ by $n+1-b$, and $i$
+  by $n-1-i$. This negates the coefficient and gives the
+  same exceptional wall.
+\end{proof}

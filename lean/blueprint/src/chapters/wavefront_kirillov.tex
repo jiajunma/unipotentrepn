@@ -1,0 +1,110 @@
+\chapter{The Kirillov form in the induction coordinates}
+\label{chap:wavefront_kirillov}
+
+Put $X=\iota(N)+R_0$ with $R_0\in\mathfrak u$, where
+$\iota$ is the middle inclusion with zero outer blocks.
+As in Theorem~\ref{thm:wf_parabolic_tangent}, assume that $X$
+has the top shape. For each real skew element $D$ write
+$T_D=[\mathfrak g_{\mathbb R},D]$ in the corresponding real Lie
+algebra. We use the trace pairing $B$ of
+Proposition~\ref{prop:wf_fourier_witt}.
+
+\begin{lemma}[The real orbit form]
+  \label{lem:wf_kirillov_form}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.bracket_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitTangent, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangent_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_tangent_le, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitVector, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitVector_onto, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitLift, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitLift_right}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_vector, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_skew, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_alternating, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_nondegenerate}
+  \leanok
+  \uses{cor:wf_centralizer_lie,lem:wf_fourier_transverse}
+  The prescription
+  \[
+       \omega_D([A,D],v)=B(A,v),\qquad v\in T_D ,
+  \]
+  gives a well-defined nondegenerate alternating form on $T_D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a linear right inverse to $A\mapsto[A,D]$ onto its
+  image. The trace identity
+  $B([A,D],H)+B(A,[H,D])=0$ shows independence of this choice
+  and antisymmetry. The tangent space consists of real skew
+  matrices. If $v$ is orthogonal to the whole tangent space for
+  $\omega_D$, taking $A=\theta v$ gives $B(\theta v,v)=0$.
+  The Cartan trace inequality gives $v=0$.
+\end{proof}
+
+\begin{lemma}[Projection onto the middle orbit]
+  \label{lem:wf_kirillov_middle}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.middleOperator_eval, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleOperator_block, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleOperator_injective, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleOperator_range, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleOperator_trace, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleOperator_phase}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.commutator_translate, BMSZ.Theory.WavefrontRow.Incidence.Germs.commutator_mid, BMSZ.Theory.WavefrontRow.Incidence.Germs.commutator_middle, BMSZ.Theory.WavefrontRow.Incidence.Germs.parabolic_image_coords, BMSZ.Theory.WavefrontRow.Incidence.Germs.middle_tangent_mod, BMSZ.Theory.WavefrontRow.Incidence.Germs.middle_tangent}
+  \leanok
+  \uses{thm:wf_parabolic_tangent,lem:wf_fourier_transverse,lem:wf_kirillov_form}
+  We have $[\mathfrak p,X]=\iota(T_N)\oplus\mathfrak u$.
+  Moreover $\iota$ preserves the trace pairing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $A$ preserves $P$, then its action on $P^\perp/P$ is
+  a real skew endomorphism $M$. The commutator $[A,X]$ kills
+  $P$ and acts on $P^\perp/P$ by $[M,N]$. Its difference from
+  $\iota([M,N])$ is therefore in $\mathfrak u$. Conversely
+  $A=\iota(M)$ gives each desired middle commutator modulo
+  $\mathfrak u$, and Theorem~\ref{thm:wf_parabolic_tangent}
+  supplies the correction. Directness follows from the Witt
+  splitting. Each embedded endomorphism has image in the
+  middle summand and restricts to the original endomorphism
+  there. Cyclicity of trace between the two spaces gives the
+  pairing identity.
+\end{proof}
+
+\begin{proposition}[The tangent isomorphism]
+  \label{prop:wf_kirillov_iso}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compactLift, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactLift_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactLift_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactLift_compact, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactLift_phase, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactLift_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_tangent_zero}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentCoordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentSum, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentSum_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentSum_injective, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangent_regular, BMSZ.Theory.WavefrontRow.Incidence.Germs.tangentSum_onto, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.iso, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.iso_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.dimension, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.half_dimension}
+  \leanok
+  \uses{lem:wf_kirillov_middle,cor:wf_centralizer_lie,prop:wf_fourier_witt}
+  Set $\kappa Z=Z+\theta Z\in\mathfrak k_{\mathbb R}$.
+  There is an isomorphism
+  \[
+      F:\mathfrak u\times T_N\times\mathfrak u\longrightarrow T_X,\qquad
+      (R,v,Z)\longmapsto \iota(v)+R+[\kappa Z,X].
+  \]
+  Thus the increase in half the real orbit dimension is exactly
+  $b=\dim_{\mathbb R}\mathfrak u$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write an arbitrary real Lie algebra element as
+  $L+U+\theta Z=(L+U-Z)+\kappa Z$ and apply
+  Lemma~\ref{lem:wf_kirillov_middle} to the first summand.
+  This proves surjectivity. If $[\kappa Z,X]\in[\mathfrak p,X]$,
+  then $\kappa Z$ differs from an element of $\mathfrak p$ by
+  an element centralizing $X$. By Corollary~\ref{cor:wf_centralizer_lie},
+  $\kappa Z\in\mathfrak p$. Pairing with $Z$ gives $Z=0$, and
+  injectivity follows from the direct sum of the lemma.
+\end{proof}
+
+\begin{proposition}[The entries needed for the volume]
+  \label{prop:wf_kirillov_blocks}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_radical, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.vertical_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.middle_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.horizontal_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.vertical_vertical, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.middle_vertical, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.horizontal_vertical, BMSZ.Theory.WavefrontRow.Incidence.Germs.TangentRegular.middle_middle}
+  \leanok
+  \uses{lem:wf_kirillov_form,lem:wf_kirillov_middle,prop:wf_kirillov_iso}
+  In the three coordinates of $F$, the form $\omega_X$ has
+  matrix of the shape
+  \[
+    \begin{pmatrix}
+      0&0&-D^{\mathsf t}\\
+      0&\omega_N&*\\
+      D&*&*
+    \end{pmatrix},\qquad D(Z,R)=B(\theta Z,R).
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  For $A\in\mathfrak p$ and $R\in\mathfrak u$ we have
+  $\omega_X([A,X],R)=B(A,R)=0$. For $A=\kappa Z$ the same
+  formula gives $D(Z,R)$. Given $v=[M,N]$, replace $\iota(v)$
+  in the pairing against $\iota(w)$ by $[\iota(M),X]$. The
+  discarded vertical term pairs to zero by the first identity.
+  The middle trace identity now gives
+  $B(\iota(M),\iota(w))=B(M,w)=\omega_N(v,w)$.
+\end{proof}

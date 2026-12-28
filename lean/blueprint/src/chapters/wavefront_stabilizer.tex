@@ -1,0 +1,92 @@
+\chapter{Integration over a compact inducing flag}
+\label{chap:wavefront_stabilizer}
+
+Write $K_P$ for the compact stabilizer of $P$. We pass from
+the integral over $K$ to functions on $K/K_P$. The middle
+measure here can be any invariant measure concentrated on the
+real middle Lie algebra.
+
+\begin{lemma}[Quotient action]
+  \label{lem:wf_stabilizer_middle}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.middleProjection, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleProjection_coord, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleProjection_left, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleProjection_middle, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleProjection_perp, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleRead, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleRead_slice}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.fixed_perp, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleMap, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleMap_mod, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleMap_injective, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleAction, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleAction_mod, BMSZ.Theory.WavefrontRow.Incidence.Germs.middleAction_preserves, BMSZ.Theory.WavefrontRow.Incidence.Germs.realMiddleAction}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.fixed_translate, BMSZ.Theory.WavefrontRow.Incidence.Germs.fixed_induction, BMSZ.Theory.WavefrontRow.Incidence.Germs.fixed_flag}
+  \leanok
+  \uses{lem:wf_kirillov_middle,def:wf_flags}
+  A real isometry $g$ preserving $P$ acts by a real isometry
+  $\bar g$ on the middle space. Conjugation by $g$ takes
+  $\iota(Y)+\mathfrak u$ to
+  $\iota(\operatorname{Ad}(\bar g)Y)+\mathfrak u$.
+  If $P$ is a flag over $X$, the matrix $X$ belongs to the
+  reference inducing set. The middle coordinate of $X$ on the
+  slice is recovered by a continuous linear map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $\pi$ denote projection to the middle summand. On
+  $P^\perp$, the difference $x-\pi x$ lies in $P$.
+  Since $g$ preserves $P^\perp$, the map $x\mapsto\pi(gx)$ on
+  the middle is injective. Modulo $P$ it agrees with $g$,
+  so it preserves the bilinear form and commutes with $J$.
+  An element of the given translate kills $P$ and acts by $Y$
+  on the quotient. The conjugate satisfies the corresponding
+  equations with $\operatorname{Ad}(\bar g)Y$. Applying the
+  same argument to $g^{-1}$ gives equality of translates.
+  This proves the assertion for the reference flag.
+  The map $X\mapsto\pi X|_{\rm middle}$ recovers $Y$.
+\end{proof}
+
+\begin{lemma}[The stabilizer acts by measure preserving affine maps]
+  \label{lem:wf_stabilizer_affine}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compactFix, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactFix_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactFix_space, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactFix_preserves, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactFix_strict, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalConj, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalConj_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalConj_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalConj_haar}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_fibre, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_unique, BMSZ.Theory.WavefrontRow.Incidence.Germs.stabilizerMiddle, BMSZ.Theory.WavefrontRow.Incidence.Germs.stabilizer_shift, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_twist}
+  \leanok
+  \uses{lem:wf_stabilizer_middle,lem:wf_fourier_invariant,lem:wf_branch_plane}
+  Write $p(k,Y,R)=\operatorname{Ad}(k)(\iota(Y)+R)$.
+  For $m\in K_P$ and real $Y$ there exists $t\in\mathfrak u$
+  depending on $m,Y$ such that
+  \[
+     p(km,Y,R)=p(k,\operatorname{Ad}(\bar m)Y,t+\operatorname{Ad}(m)R).
+  \]
+  This change of $R$ preserves every additive Haar measure.
+  The pair $(Y,R)$ is unique once $k$ and $p(k,Y,R)$ are fixed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact stabilizer is closed by continuity of the
+  Grassmannian action. Conjugation preserves the strict
+  filtration conditions, and its action on the radical is
+  continuous. Thus it preserves additive Haar measure by
+  Lemma~\ref{lem:wf_fourier_invariant}. The shift is the
+  difference between the two lifts of the same middle element
+  in Lemma~\ref{lem:wf_stabilizer_middle}. Translation preserves
+  the same measure. For uniqueness, conjugate back, read off
+  the middle coordinate and then subtract it.
+\end{proof}
+
+\begin{proposition}[Integration of a function of the flag]
+  \label{prop:wf_stabilizer_average}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.measurable_at_plane, BMSZ.Theory.WavefrontRow.Incidence.Germs.measurable_plane_averages, BMSZ.Theory.WavefrontRow.Incidence.Germs.average_linear_shift, BMSZ.Theory.WavefrontRow.Incidence.Germs.planeAverage, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.planePoint_inner, BMSZ.Theory.WavefrontRow.Incidence.Germs.planeAverage_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.planeAverage_shift}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.AdInvariant, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.planeAverage_right, BMSZ.Theory.WavefrontRow.Incidence.Germs.planeAverage_flag, BMSZ.Theory.WavefrontRow.Incidence.Germs.marked_tonelli, BMSZ.Theory.WavefrontRow.Incidence.Germs.planeAverage_integral}
+  \leanok
+  \uses{lem:wf_stabilizer_affine,lem:wf_branch_borel,prop:wf_vertical_volume}
+  Let $\mu$ be an invariant $\sigma$-finite middle measure
+  concentrated on the real Lie algebra and $\nu$ radical Haar
+  measure. For a nonnegative measurable $f$ the function
+  \[
+        I(k)=\int\!\!\int f(p(k,Y,R))\,d\nu(R)\,d\mu(Y)
+  \]
+  is measurable and depends only on $kP$. The original
+  incidence integral restricted to flags in an open set $A$
+  equals $\int_{kP\in A} I(k)\,dk$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the affine change of variables of
+  Lemma~\ref{lem:wf_stabilizer_affine} for each fixed $Y$ on
+  the real Lie algebra. The remaining change
+  $Y\mapsto\operatorname{Ad}(\bar m)Y$ preserves $\mu$ by
+  hypothesis. If $kP=lP$, take $m=k^{-1}l$ to get $I(k)=I(l)$.
+  Finally write the indicator of the open flag condition in
+  the compact and radical product variables and apply Tonelli.
+\end{proof}

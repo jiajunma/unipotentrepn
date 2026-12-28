@@ -1,0 +1,91 @@
+\chapter{The compact integral on both factors}
+\label{chap:mi_product}
+
+Use the notation of Chapter~\ref{chap:mi_gram}. Let $K_L$ be the
+compact group of the linear block and $j:Y_t\to\mathcal H_t$
+the Hilbert realization of the residual form $B$. Our inner
+products on Hilbert spaces are linear in the second argument,
+whereas $B$ is linear in the first.
+
+\begin{lemma}[Evaluating the scalar factor of a completed tensor]
+  \label{lem:mi_evaluate_linear}
+  \lean{BMSZ.Theory.MixedIntegral.CompactPair.simple, BMSZ.Theory.MixedIntegral.CompactPair.elementary, BMSZ.Theory.MixedIntegral.CompactPair.elementary_apply, BMSZ.Theory.MixedIntegral.CompactPair.elementary_norm, BMSZ.Theory.MixedIntegral.CompactPair.continuous_elementary, BMSZ.Theory.MixedIntegral.CompactPair.sectionMap, BMSZ.Theory.MixedIntegral.CompactPair.sectionMap_pure}
+  \lean{BMSZ.Theory.MixedIntegral.CompactPair.kernel, BMSZ.Theory.MixedIntegral.CompactPair.continuous_kernel, BMSZ.Theory.MixedIntegral.CompactPair.integrable_kernel, BMSZ.Theory.MixedIntegral.CompactPair.average, BMSZ.Theory.MixedIntegral.CompactPair.continuous_average, BMSZ.Theory.MixedIntegral.CompactPair.on_simple, BMSZ.Theory.MixedIntegral.CompactPair.factor}
+  \lean{BMSZ.Theory.MixedParameter.Segment.Scalar.compactSection, BMSZ.Theory.MixedParameter.Segment.Scalar.residual, BMSZ.Theory.MixedParameter.Segment.Scalar.residual_pure, BMSZ.Theory.MixedParameter.Segment.Scalar.pair_integral}
+  \leanok
+  \uses{lem:mi_linear,lem:mi_fibre,thm:ml_integral}
+  The rule
+  \[
+      T(a\otimes b)(l)=s_a(l)\,j(b)
+  \]
+  defines a continuous linear map $T:V\to C(K_L,\mathcal H_t)$.
+  The entire fibre pairing is given by
+  \[
+      C(v,w)=\int_{K_L}\langle T(w)(l),T(v)(l)\rangle\,dl .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sup norm on a pure tensor is bounded by
+  $\lVert s_a|_{K_L}\rVert_\infty\lVert j(b)\rVert$.
+  Both factors are continuous seminorms. The projective
+  seminorm bounds the linear map on finite sums. Completeness
+  of the target gives the asserted extension. The integral
+  is a continuous Hermitian form by joint continuity and
+  compactness. For pure tensors its integrand is
+  $s_a(l)\overline{s_{a'}(l)} B(b,b')$, so
+  Lemma~\ref{lem:mi_linear} gives the formula. Extend separately
+  in both arguments by Lemma~\ref{lem:mi_fibre}.
+\end{proof}
+
+\begin{theorem}[Fubini for the original mixed sections]
+  \label{thm:mi_compact_fubini}
+  \lean{BMSZ.Theory.MixedParameter.Direct.pairedSection, BMSZ.Theory.MixedParameter.Direct.continuous_pairedSection, BMSZ.Theory.MixedParameter.Direct.pairedCoefficient, BMSZ.Theory.MixedParameter.Direct.continuous_paired, BMSZ.Theory.MixedParameter.Direct.first_integral}
+  \lean{BMSZ.Theory.MixedParameter.Direct.integrable_pair, BMSZ.Theory.MixedParameter.Direct.double_pair, BMSZ.Theory.MixedParameter.Direct.reverse_pair, BMSZ.Theory.MixedParameter.Direct.each_pair}
+  \leanok
+  \uses{lem:mi_evaluate_linear,prop:mi_outer,thm:mi_action,prop:ms_canonical}
+  Define $F_z(k,l)=T(s_z(k))(l)$ using the chosen isomorphism
+  to the section representation. Then
+  \[
+    Q(z,t)=\int_{K\times K_L}
+           \langle F_t(k,l),F_z(k,l)\rangle\,d(k,l).
+  \]
+  The integral converges absolutely and agrees with both iterated
+  integrals. The inner integral exists at every value of the
+  other coordinate, in either order.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The section is continuous on $K$, with values in $V$.
+  In the covering case we forget the twist on the vectors
+  after evaluating the genuine section. Lemma~\ref{lem:mi_fibre}
+  preserves the pairing in this operation. Evaluation of the
+  continuous function $T(s_z(k))$ at $l$ is jointly continuous.
+  Thus the coefficient and each slice are continuous on compact
+  spaces with finite Haar measure. The preceding lemma computes
+  the integral over $K_L$. Proposition~\ref{prop:mi_outer}
+  computes the remaining integral over $K$. Fubini's theorem
+  now permits the reversed order with the same normalizations.
+\end{proof}
+
+\begin{corollary}[A common sample in both compact groups]
+  \label{cor:mi_compact_sample}
+  \lean{BMSZ.Theory.MixedParameter.Direct.paired_gram, BMSZ.Theory.MixedParameter.Direct.CompactIntegrals, BMSZ.Theory.MixedParameter.Direct.compact_integrals}
+  \leanok
+  \uses{thm:mi_compact_fubini,lem:mi_quadrature,thm:mi_sampled}
+  For a finite family $(z_j)_{j\in J}$ one can evaluate its
+  entire Gram matrix using at most $2|J|^2+1$ points of
+  $K\times K_L$. The weights are positive and sum to the mass
+  of the product Haar measure. Requiring the product formula,
+  both iterated integrals and this simultaneous evaluation leaves
+  the measured realization relation unchanged.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:mi_quadrature} to the continuous function
+  into $\mathbb C^{J\times J}$ whose entries are the coefficients
+  in the preceding theorem. Its real target dimension is $2|J|^2$.
+  Keep the isomorphism, metric and residual witness of
+  Theorem~\ref{thm:mi_sampled}. The product formula holds for this
+  same metric and the converse simply forgets the added identities.
+\end{proof}

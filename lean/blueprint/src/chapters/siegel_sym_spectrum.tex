@@ -1,0 +1,48 @@
+\chapter{The compact transition criterion for the symplectic targets}
+\label{chap:siegel_sym_spectrum}
+
+\begin{definition}[Twisted polynomial charts]
+  \label{def:sg_sym_spectrum}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Polynomials, BMSZ.Theory.SiegelSymSpectrum.sign, BMSZ.Theory.SiegelSymSpectrum.offset, BMSZ.Theory.SiegelSymSpectrum.Picture, BMSZ.Theory.SiegelSymSpectrum.Picture.Types, BMSZ.Theory.SiegelSymSpectrum.Picture.Rows, BMSZ.Theory.SiegelSymSpectrum.Picture.Boosts}
+  \leanok
+  Fix a normalized section model with compact matrix $Z$,
+  determinant character $\delta$, and a character $\chi$ extending
+  the inducing character on the compact stabilizer.
+  Use the two polynomial formulas
+  \[
+    \chi(k)\delta(k)^{-a}p(Z(k)),\qquad
+    \chi(k)\overline{\delta(k)}^{-a}p(\overline{Z(k)}).
+  \]
+  Only the matrix and the determinant denominator are conjugated.
+  A realization consists of the compact types with these highest
+  vectors, stability under the row fields in each chart, and
+  membership of the vectors from Proposition~\ref{prop:sg_sym_casimir}
+  in the first derivative span. Use $b$ on the first chart
+  and $n+1-b$ on the second.
+\end{definition}
+
+\begin{proposition}[From half-weights to the transition graph]
+  \label{prop:sg_sym_spectrum}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.ordered, BMSZ.Theory.SiegelSymSpectrum.Picture.enter}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.scalar, BMSZ.Theory.SiegelSymSpectrum.Picture.character, BMSZ.Theory.SiegelSymSpectrum.Picture.acts, BMSZ.Theory.SiegelSymSpectrum.Picture.line}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.full, BMSZ.Theory.SiegelSymSpectrum.half, BMSZ.Theory.SiegelSymSpectrum.full_weight, BMSZ.Theory.SiegelSymSpectrum.half_full, BMSZ.Theory.SiegelSymSpectrum.full_half, BMSZ.Theory.SiegelSymSpectrum.ordered, BMSZ.Theory.SiegelSymSpectrum.adjacent}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.zero, BMSZ.Theory.SiegelSymSpectrum.Picture.both, BMSZ.Theory.SiegelSymSpectrum.Picture.transition}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.spectrum, BMSZ.Theory.SiegelSymSpectrum.CompactModel, BMSZ.Theory.SiegelSymSpectrum.CompactModel.spectrum, BMSZ.Theory.SiegelSymSpectrum.Charts, BMSZ.Theory.SiegelSymSpectrum.transitions, BMSZ.Theory.SiegelSymSpectrum.bounds}
+  \uses{def:sg_sym_spectrum,prop:sg_sym_casimir}
+  \leanok
+  Such realizations for the inducing characters at the
+  prescribed shifts give the length bounds for $B$ or $D$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The label $X=2x+b$ has precisely the required parity.
+  Constant half-weight $t$ gives a character $\chi\delta^t$.
+  For an increase by two at $i$, the two coefficients in the
+  graph criterion are $i-X_i$ and $X_i-i$. If they vanish the
+  zero multiple of any nonzero target vector suffices. Otherwise
+  the polynomial passage in Proposition~\ref{prop:sg_sym_casimir}
+  applies to the inverse image of the first derivative span.
+  Apply the same argument in the conjugate chart for the reverse
+  step. This proves the transition criterion with the prescribed
+  coefficients and hence the length bound.
+\end{proof}

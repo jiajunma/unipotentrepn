@@ -1,0 +1,49 @@
+\chapter{Comparing classical centralizer dimensions by ranks}
+\label{chap:mixed_bound_columns}
+
+\begin{lemma}[The column expression]
+  \label{lem:mixed_bound_columns}
+  \lean{BMSZ.Theory.MixedBound.term, BMSZ.Theory.MixedBound.cost, BMSZ.Theory.MixedBound.term_zero, BMSZ.Theory.MixedBound.term_compare, BMSZ.Theory.MixedBound.cost_nonneg}
+  \lean{BMSZ.Theory.MixedBound.cost_step, BMSZ.Theory.MixedBound.tail_ranks, BMSZ.Theory.MixedBound.loss, BMSZ.Theory.MixedBound.dominates}
+  \leanok
+  Write $r_i(x)=\sum_{j\ge i}x_j$ for the ranks, indexing the
+  columns from zero. Let
+  $c_\epsilon(x)=\sum_j(x_j^2-\epsilon(-1)^j x_j)$
+  with $\epsilon=1$ in the orthogonal case and $-1$ in the
+  symplectic case. This is the expression for twice the
+  centralizer dimension in the classical orbit formula.
+  For $y$ decreasing in the weak sense and $r_i(x)\le r_i(y)$
+  at every index,
+  \[
+    c_\epsilon(y)-c_\epsilon(x)\le
+        2y_0\bigl(r_0(y)-r_0(x)\bigr).
+  \]
+  The first column of the empty diagram is read as zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Remove the first columns $a,b$ of $x,y$ and reverse the
+  sign. By induction the remaining difference is at most
+  $2b(r_1(y)-r_1(x))$. The first-column difference is at
+  most $2b(b-a)$ since $(b-a)(b-a+\epsilon)\ge0$ for integral
+  $a,b$. Add the inequalities.
+\end{proof}
+
+\begin{proposition}[Equality of ranks]
+  \label{prop:mixed_bound_columns}
+  \lean{BMSZ.Theory.MixedBound.tail_even, BMSZ.Theory.MixedBound.term_strict, BMSZ.Theory.MixedBound.header}
+  \lean{BMSZ.Theory.MixedBound.rigid}
+  \uses{lem:mixed_bound_columns}
+  \leanok
+  Suppose both shapes satisfy the classical parity condition
+  and have the same size. Under the rank inequalities, equality
+  of the column expressions forces equality of all the ranks.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The first columns satisfy $a\ge b$. If $a>b$, the elementary
+  inequality in the lemma is strict in the symplectic case.
+  In the orthogonal case both first-power ranks are even, so
+  $a-b\ge2$ and the inequality is again strict. Equal first
+  columns reduce the assertion to the tails with reversed sign.
+\end{proof}

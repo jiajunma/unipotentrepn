@@ -31,20 +31,56 @@ Chapter~\ref{chap:mixed_blocks} throughout this chapter.
   Then $\pi(gk^{-1})$ preserves $P$, giving the required factorization.
 \end{proof}
 
+\begin{proposition}[The compact integral for the specified real form]
+  \label{prop:ms_canonical}
+  \lean{BMSZ.Theory.MixedParameter.Flag.Plane.image, BMSZ.Theory.MixedParameter.Flag.Plane.mem, BMSZ.Theory.MixedParameter.Flag.Plane.reflect, BMSZ.Theory.MixedParameter.Flag.Plane.basic, BMSZ.Theory.MixedParameter.Flag.Plane.stable, BMSZ.Theory.MixedParameter.Flag.Plane.op, BMSZ.Theory.MixedParameter.Flag.Plane.null}
+  \lean{BMSZ.Theory.MixedParameter.Flag.Plane.lift_isometry, BMSZ.Theory.MixedParameter.Flag.Plane.move, BMSZ.Theory.MixedParameter.Flag.Plane.criterion, BMSZ.Theory.MixedParameter.Flag.Plane.closed, BMSZ.Theory.MixedParameter.Flag.Plane.factor, BMSZ.Theory.MixedParameter.Flag.groupQ_closed, BMSZ.Theory.MixedParameter.Flag.groupQ_cover}
+  \lean{BMSZ.Theory.MixedParameter.Flag.homeo, BMSZ.Theory.MixedParameter.Flag.locallyCompact, BMSZ.Theory.MixedParameter.Flag.countableTopology, BMSZ.Theory.MixedParameter.Flag.domainMeasurable, BMSZ.Theory.MixedParameter.Flag.domainBorel, BMSZ.Theory.MixedParameter.Flag.measure, BMSZ.Theory.MixedParameter.Flag.haar, BMSZ.Theory.MixedParameter.Flag.right, BMSZ.Theory.MixedParameter.Flag.compactRight, BMSZ.Theory.MixedParameter.Flag.integral, BMSZ.Theory.MixedParameter.Flag.integral_modulus}
+  \leanok
+  \uses{lem:ms_factor,lem:open_arbitrary_plane,lem:open_coordinates_exists,lem:pt_transversal}
+  The subgroup $Q$ is closed. Take left Haar measure $dq$ on $Q$
+  and Haar measure $dk$ on $K$. Define $\Delta$ by
+  $(R_a)_*dq=\Delta(a)\,dq$, where $R_a(q)=qa$.
+  On the real group of the given chart, including its covering
+  kernel, there are maps $q:G\to Q$ and $\kappa:G\to K$ with
+  $x=q(x)\kappa(x)$ and
+  \[
+    \int_K \Delta(q(kg)) f(\kappa(kg))\,dk
+          =\int_K f(k)\,dk
+       \qquad (g\in G,\ f\in C(K,\mathbb R)).
+  \]
+  These maps can be used for every inducing label at this flag.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the real coordinates of Lemma~\ref{lem:open_coordinates_exists},
+  the plane is stable under multiplication by $i$ and the real
+  or quaternionic structure. Its real bilinear form vanishes
+  because the original complex form vanishes on the plane and
+  the plane is stable under that structure. An invertible
+  operator carrying the plane into itself carries it onto itself,
+  by finite dimension. The inclusion is an intersection of closed
+  conditions on the images of the individual vectors. This proves
+  closedness upstairs.
+
+  For $g^{-1}P$ the compact transport of
+  Lemma~\ref{lem:open_arbitrary_plane} commutes with the defining
+  operators and preserves the real metric. It therefore lifts
+  to the specified compact subgroup. This gives the factorization
+  of Lemma~\ref{lem:ms_factor} without a maximality requirement on $P$.
+  The chart is a homeomorphism. Its pushforward of the given Haar
+  measure is invariant on both sides. Apply
+  Lemma~\ref{lem:pt_transversal} with this measure and $dk$.
+  Its common choice of factors is essential when $Q\cap K$ is nontrivial.
+\end{proof}
+
 \begin{definition}[Integration data and normalized sections]
   \label{def:ms_covariance}
   \lean{BMSZ.Theory.MixedParameter.Flag.Integration, BMSZ.Theory.MixedParameter.AtLevi, BMSZ.Theory.MixedParameter.AtLevi.sections, BMSZ.Theory.MixedParameter.AtLevi.Full}
   \leanok
-  \uses{lem:ms_factor,prop:induced_sections,def:ps_full}
-  Use Haar measure $dk$ on this $K$. The integration input is a
-  positive character $\Delta$ of $Q$ and a choice
-  $g=q(g)\kappa(g)$ giving, for continuous real $f$ on $K$,
-  \[
-    \int_K\Delta(q(kg)) f(\kappa(kg))\,dk=\int_K f(k)\,dk.
-  \]
-  This is the compact change of variables from real group theory.
-  Lemma~\ref{lem:ms_factor} alone does not give this identity for
-  an arbitrary choice of factors.
+  \uses{prop:ms_canonical,prop:induced_sections,def:ps_full}
+  Use $\Delta$, $dk$ and one common choice of $q,\kappa$ from
+  Proposition~\ref{prop:ms_canonical}.
   Fix a homomorphism $\ell\colon Q\to H$ and an action $X$ of $H$.
   A normalized section model of $Y$ is a continuous linear injection
   $v\mapsto F_v$ into $C(G,X)$ satisfying

@@ -1,0 +1,56 @@
+\chapter{Scalar length bounds for the orthogonal source rows}
+\label{chap:siegel_sym_actual}
+
+\begin{proposition}[The noncompact shift on both charts]
+  \label{prop:sg_sym_actual}
+  \lean{BMSZ.Theory.SiegelSymGeometry.combine_slope, BMSZ.Theory.SiegelSymGeometry.transfer}
+  \lean{BMSZ.Theory.SiegelSymGeometry.combine_shift, BMSZ.Theory.SiegelSymGeometry.combine_rate}
+  \lean{BMSZ.Theory.SiegelSymGeometry.extract}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Adapted.boosts}
+  \uses{prop:sg_sym_amplitude,prop:sg_sym_casimir}
+  \leanok
+  Write $d=(k+\alpha)/2$ and $n=k-1$. In the ordinary
+  chart set $b=d$, and in the conjugate chart set $b=k-d$.
+  For every symmetric polynomial $f$ the section of
+  $2Q_i f+(b-2a)Z_{ii}f$ lies in the first derivative span
+  of the section of $f$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Denote the two real derivatives in
+  Proposition~\ref{prop:sg_sym_amplitude} by $v_1,v_{\mathrm i}$.
+  In $v_1+\mathrm i v_{\mathrm i}$ the constant matrix terms
+  disappear and the quadratic terms give $-2Q_i f$.
+  The scalar terms give $-(k+m)Z_{ii}f/2$.
+  Since $(k+m)/2=b-2a$ in both orientations, negating
+  the sum gives the asserted section. Compact evaluation
+  is injective.
+\end{proof}
+
+\begin{theorem}[Scalar length bounds in types $B$ and $D$]
+  \label{thm:sg_sym_actual}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.adapted, BMSZ.Theory.SiegelSymGeometry.GradeBasis.model, BMSZ.Theory.SiegelSymGeometry.charts, BMSZ.Theory.SiegelSymGeometry.transitions, BMSZ.Theory.SiegelSymGeometry.bounds, BMSZ.Theory.SiegelSymGeometry.rallis, BMSZ.Theory.SiegelSymGeometry.exact_length}
+  \uses{prop:sg_sym_actual,prop:sg_sym_spectrum,prop:sg_sym_section,prop:sg_sym_twist,thm:sg_barrier_sharp,thm:sg_length_rallis}
+  \leanok
+  For every Siegel problem in either orthogonal source row,
+  the scalar bounds of Definition~\ref{def:sg_length_scalar}
+  hold. In type $B$ the bound is $(k+1)/2$ for each inducing
+  character. In type $D$ it is $k/2+1$ when $k/2+\epsilon$
+  is even and $k/2$ otherwise, with $\epsilon=0$ for the
+  trivial character and $\epsilon=1$ for the other one.
+  The closed range theorem then gives the corresponding
+  Rallis statement and equality in both length bounds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The basis and the extension from
+  Proposition~\ref{prop:sg_sym_twist} give the required
+  compact chart. Its adapted blocks are the two grade
+  projections of the actual defining space. The prescribed
+  parity ensures $2d=k+\alpha$. The preceding proposition
+  supplies the noncompact condition. Apply
+  Proposition~\ref{prop:sg_sym_spectrum} and the barrier
+  count separately for each normalized character, then use
+  Theorems~\ref{thm:sg_length_rallis} and
+  \ref{thm:sg_barrier_sharp} for the final assertions.
+\end{proof}

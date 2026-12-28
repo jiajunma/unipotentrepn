@@ -1,0 +1,74 @@
+\chapter{Closed images from a length bound on the target}
+\label{chap:gi_cw_height}
+
+\begin{lemma}[Inclusions of image closures]
+  \label{lem:gi_cw_reflect}
+  \uses{lem:gi_cw_subquotients,prop:gi_cw_dense_simple}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.finite_in_closure, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.push, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.push_sub, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.reflects}
+  \leanok
+  Assume compact admissibility of the ambient lifts. For a continuous
+  injective intertwiner $u:A\to B$ between generated objects, the
+  operation
+  \[
+      M\longmapsto\overline{u(M)}
+  \]
+  preserves and reflects inclusions of closed invariant subspaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any continuous intertwiner the $K$-finite vectors in its image
+  closure already belong to its image. Indeed, view that closure as
+  the target. The inclusion reflects $K$-finiteness by injectivity,
+  so the compact averaging argument of
+  Proposition~\ref{prop:gi_cw_dense_simple} applies to the dense map.
+  If $\overline{u(M)}\subseteq\overline{u(N)}$, then for every
+  $K$-finite $x\in M$, the vector $u(x)$ belongs to $u(N)$.
+  Injectivity gives $x\in N$. Density of the $K$-finite vectors in
+  $M$ proves the claim.
+\end{proof}
+
+\begin{lemma}[Composition series under a strict chain bound]
+  \label{lem:gi_cw_height}
+  \uses{lem:gi_cw_reflect}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.bot_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.top_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.push_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.last_sub, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.push_chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.bounded, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.proper_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.ProperMax, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.last_proper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.exact_cut, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.simple_quotient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.nonzero_width, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.decrease, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.composition}
+  \leanok
+  Suppose every strict chain of closed invariant subspaces from $0$
+  to $B$ has length at most $l$. Every generated object admitting a
+  continuous equivariant injection into $B$ then has a finite
+  composition series in the generated category.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Push a strict chain into $B$ by the preceding lemma. Append $B$
+  if the final term is proper. This gives the same bound in the
+  source, with a strict decrease for a proper closed submodule.
+  In a nonzero module choose a longest chain ending at a proper
+  submodule $M$. Extending it would contradict maximality, so $M$
+  is maximal among proper closed invariant subspaces. Pulling a
+  closed invariant subspace of the Hausdorff quotient back to the
+  module proves simplicity of the quotient. The inclusion is a
+  closed embedding and the quotient map is open. Apply induction
+  to $M$. A zero bound forces the zero module.
+\end{proof}
+
+\begin{theorem}[Bounded target]
+  \label{thm:gi_cw_bounded_image}
+  \uses{lem:gi_cw_height,prop:gi_cw_simple_image,thm:gi_cw_images_derived}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.closed_of_target, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.images_of_target}
+  \leanok
+  Assume compact admissibility and independence of irreducible
+  characters on the common tests. Let $B$ satisfy the chain bound
+  in Lemma~\ref{lem:gi_cw_height}. Every continuous intertwiner
+  from a generated object into $B$ has closed image, including its
+  restriction to any closed invariant subspace of the source.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Divide the source by the kernel. The resulting continuous
+  injective intertwiner has exactly the same image. By
+  Lemma~\ref{lem:gi_cw_height}, this particular quotient has a
+  finite composition series. The induction in
+  Theorem~\ref{thm:gi_cw_images_derived} therefore applies without
+  assuming finite length throughout the smooth category.
+\end{proof}

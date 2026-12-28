@@ -1,0 +1,75 @@
+\chapter{Finite character families suffice for the ambient comparison}
+\label{chap:gi_cw_registry}
+
+\begin{lemma}[Additivity of the actual finite-rank traces]
+  \label{lem:gi_cw_additive}
+  \uses{lem:gi_cw_traces}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.pre, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.cyclic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.split_trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.splitting, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.exact_trace}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.trace_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.trace_short, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.automatic_additive}
+  \leanok
+  The common character space of Definition~\ref{def:gi_cw_tests}
+  is additive on short exact sequences. This assertion requires no
+  external character theorem.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a finite-rank map $u:F\to E$ and any linear $v:E\to F$,
+  the traces of $uv$ and $vu$ agree. Compute them on $u(F)$ and
+  $vu(F)$, respectively, and apply finite-dimensional cyclicity.
+  In $0\to U\xrightarrow{i}V\xrightarrow{q}W\to0$, split the
+  vector spaces by $k:V\to U$ and $j:W\to V$ with $ki=1$, $qj=1$
+  and $ik+jq=1$. For a test operator $T$ on $V$,
+  \[
+      \operatorname{tr}(T)
+      =\operatorname{tr}(kTi)+\operatorname{tr}(qTj).
+  \]
+  Naturality identifies the two endomorphisms with the test
+  operators on $U$ and $W$. The algebraic splittings are used only
+  after integration. The zero action space has trace zero.
+\end{proof}
+
+\begin{proposition}[Independence on finite families]
+  \label{prop:gi_cw_finite_families}
+  \uses{lem:gi_cw_restrict,lem:gi_cw_left_detect,lem:wf_regular_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.independent_on, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.finiteFamilies, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.independent_of_families}
+  \leanok
+  Assume compact admissibility of the ambient lifts. Suppose every
+  finite set of simple generated modules belongs to an ordinary
+  character space on $C_c^\infty(R)$ with independent irreducible
+  characters. Require regularity and the finite-rank trace rule
+  only for the indicated members of each set. Then the actual
+  common tests have independent irreducible characters.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A putative relation has finite support. On this support choose a
+  single ordinary character space as in the statement. Each
+  restricted character equals the finite-rank trace by
+  Lemma~\ref{lem:gi_cw_restrict}. Their linear combination has
+  order zero, so Lemma~\ref{lem:gi_cw_left_detect} lifts vanishing
+  to the ordinary test space. Its independence forces every
+  coefficient to be zero.
+\end{proof}
+
+\begin{corollary}[Inputs on the prescribed doubled groups]
+  \label{cor:gi_cw_support}
+  \uses{lem:gi_cw_additive,prop:gi_cw_finite_families,thm:gi_cw_comparison}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.attach, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.only_independence, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.from_independence, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.star_independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.families, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.families_star}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.support, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.support_pairs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.support_characters, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.support_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.support_of_families}
+  \leanok
+  The registration for a given set of doubled groups is equivalent
+  to ordinary closure and Howe duality on their ambient pairs,
+  together with independence on the actual common tests. This
+  independence may instead be deduced from the finite families of
+  Proposition~\ref{prop:gi_cw_finite_families}. No simultaneous
+  choice of distributions on all representations occurs.
+\end{corollary}
+\begin{proof}
+  \leanok
+  In one direction restrict the registration to a single group.
+  Conversely use Lemma~\ref{lem:gi_cw_additive} for the additivity
+  field. The remaining entries are precisely the two pair
+  statements and independence. These are sufficient in
+  Theorem~\ref{thm:gi_cw_comparison} and in its upper sum
+  specialization.
+\end{proof}

@@ -1,0 +1,88 @@
+\chapter{The bilinear Howe input for Lemma 7.9(e)}
+\label{chap:gi_ordinary_bilinear}
+
+\begin{lemma}[Uniqueness of a maximal proper subspace]
+  \label{lem:gi_ordinary_unique}
+  \uses{def:gc_howe,lem:gc_bilinear,lem:gi_ordinary_tensor}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.kernel_le, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.invariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.head, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.quotientMap, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.equivariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.openMap, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.vanishes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.simple_head}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.SimpleQuotients, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.unique, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.howe}
+  \leanok
+  Suppose the target category contains the simple open quotients
+  of its objects. On a full lift in this category with simple
+  source the bilinear Howe theorem implies uniqueness of the
+  maximal proper closed invariant subspace, if one exists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Quotienting by either maximal subspace gives an open projection
+  to a nonzero simple object. The jointly equivariant projection
+  of Lemma~\ref{lem:gc_bilinear} gives a nonzero joint map into
+  each quotient. By uniqueness the quotients are isomorphic.
+  After composing one projection with this isomorphism, the two
+  projections to the same object are proportional by multiplicity
+  one. Hence their kernels agree.
+\end{proof}
+
+\begin{definition}[The restricted pair]
+  \label{def:gi_ordinary_restricted}
+  \uses{def:gc_howe,lem:gi_ordinary_tensor,thm:moment_good}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.Filtered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.target, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.restricted}
+  \leanok
+  For the normalized oscillator $W$ take the scalar source alone.
+  Retain as target objects the open equivariant Hausdorff quotients
+  of $W_S$ admitting a good filtration on the compact finite vectors.
+  The paths and maximal compact subgroup are those of the specified
+  covering group $R$.
+\end{definition}
+
+\begin{proposition}[Exact content of the closure assertion]
+  \label{prop:gi_ordinary_closed}
+  \uses{def:gi_ordinary_restricted,thm:moment_good,lem:gi_ordinary_tensor}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.filtered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.quotient_filtered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.target_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.coinvariant_map, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.closure_iff}
+  \leanok
+  Closure under the full lift in Definition~\ref{def:gi_ordinary_restricted}
+  is equivalent to the existence of a good filtration on $W_S$.
+  It also implies stability of the target class under simple open
+  quotients.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The scalar tensor isomorphism shows necessity. For the converse,
+  let $q$ be any open quotient of $W_S$. Its target has separating
+  dual by the topological identification with $W_S/\ker q$.
+  Compact averaging lifts its compact finite vectors. By
+  Theorem~\ref{thm:moment_good}, the image filtration is good
+  for the actual derived operators. This applies also to composite
+  open quotients. For any other realization of the scalar tensor,
+  pull its coinvariant projection back through the tensor isomorphism.
+  The pullback annihilates the closed span of the source differences.
+  Its descent from $W_S$ is surjective and open, so this realization
+  lies in the target class as well.
+\end{proof}
+
+\begin{theorem}[One registered pair per normalized oscillator]
+  \label{thm:gi_ordinary_registered}
+  \uses{lem:gi_ordinary_unique,prop:gi_ordinary_closed,lem:ten_stable,lem:ten_full_types,lem:gi_ordinary_transfer,thm:gi_ordinary_list}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.length, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.sufficient}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.normalizedModel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.howePair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.of_bilinear, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.of_registered}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.scalarPairs, BMSZ.Theory.GoodIntegral.Actual.scalarPairs_ordinary, BMSZ.Theory.GoodIntegral.Actual.testList_of_scalarPairs}
+  \leanok
+  For each prescribed pair choose one normalized oscillator.
+  The bilinear Howe theorem and closure of the restricted pair
+  in Definition~\ref{def:gc_howe} suffice for the entire list
+  of oscillator tests.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:gi_ordinary_closed} gives the good filtration.
+  The ascending chain condition follows from
+  Lemma~\ref{lem:ten_stable}. Countably many finite filtration
+  spaces cover the compact finite vectors and the Hausdorff
+  quotient is complete, so Lemma~\ref{lem:ten_full_types} gives
+  finite multiplicities. Lemma~\ref{lem:gi_ordinary_unique}
+  gives the remaining uniqueness assertion. Transfer to the
+  chosen diagrams by Lemma~\ref{lem:gi_ordinary_transfer}
+  and apply Theorem~\ref{thm:gi_ordinary_list}. The two external
+  inputs are ordinary bilinear Howe duality and the general
+  Harish-Chandra finiteness assertion on the full lift.
+\end{proof}

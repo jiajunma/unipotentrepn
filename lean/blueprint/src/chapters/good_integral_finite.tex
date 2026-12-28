@@ -1,0 +1,94 @@
+\chapter{The integral construction from ordinary character data}
+\label{chap:gi_finite}
+
+We keep the real groups and the flags of Theorem~\ref{thm:gi_parameter}.
+We explain how to apply that theorem without a separate integral
+hypothesis at each oscillator. There are two steps. The first
+concerns pairings on the covering groups. The second concerns
+images of operators on the ambient group.
+
+\begin{lemma}[Registration on the actual pairs]
+  \label{lem:gi_finite_restore}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.finiteList, BMSZ.Theory.GoodIntegral.Actual.restore_finite, BMSZ.Theory.GoodIntegral.Actual.finiteInputs, BMSZ.Theory.GoodIntegral.Actual.finite_domains, BMSZ.Theory.GoodIntegral.Actual.finite_recover}
+  \leanok
+  \uses{lem:gi_expansion_list,cor:gi_matched,thm:gi_ordinary_registered}
+  Start with the list of Lemma~\ref{lem:gi_expansion_list}.
+  For each upper or lower oscillator in that list, register
+  the restricted pair of Theorem~\ref{thm:gi_ordinary_registered}
+  for ordinary bilinear Howe duality and finiteness of the full lift.
+  Retain the previously registered pairs. On each flag use the
+  two character limits of Corollary~\ref{cor:gi_matched}.
+  One can then delete both the oscillator tests and the separate
+  expansion entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a problem in the oscillator list. Its membership supplies a
+  realization of the core list, so the normalized oscillator and
+  the relevant test family can be formed with this same realization.
+  Every member of that family occurs in the union over realizations.
+  Its restricted pair therefore belongs to the enlarged list.
+  Theorem~\ref{thm:gi_ordinary_registered} recovers the tests for the
+  entire family, including the specified problem. This argument
+  also works for all the smaller quaternionic rows. On the character
+  side the real trace pairing fixes the Fourier measures, and
+  Corollary~\ref{cor:gi_matched} recovers both expansions.
+  Restrict the old pairwise statements along the first inclusion.
+  Lemma~\ref{lem:gi_expansion_list} now applies.
+\end{proof}
+
+\begin{theorem}[Measured classification from ordinary character data]
+  \label{thm:gi_by_characters}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.characterInputs, BMSZ.Theory.GoodIntegral.Actual.character_domains, BMSZ.Theory.GoodIntegral.Actual.character_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_characters}
+  \leanok
+  \uses{lem:gi_finite_restore,thm:gi_cw_images_derived,thm:gi_parameter,prop:ms_canonical,thm:ml_integral,cor:gi_no_lengths,cor:mi_compact_sample}
+  In the preceding lemma replace each closed image condition by
+  the hypotheses of Theorem~\ref{thm:gi_cw_images_derived} on the
+  corresponding group. Delete all scalar length bounds and retain
+  the remaining local hypotheses.
+  For a dual orbit and an admissible real form, supply the parameter
+  data of Theorem~\ref{thm:gi_parameter}. Then both families of Haar
+  identities, the Rallis comparisons and the measured construction hold.
+  The resulting relation on the original group classifies the
+  representations, gives their count and proves unitarizability.
+  If the signature does not fit, the set of classes is empty
+  and the count is zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:gi_cw_images_derived} applies to the actual
+  intertwining maps, with character independence on the specified
+  test space. This restores all the closed image conditions.
+  Corollary~\ref{cor:gi_no_lengths} gives the scalar bounds.
+  Lemma~\ref{lem:gi_finite_restore} supplies the local list of
+  Theorem~\ref{thm:gi_parameter}. Use the same lift plan in the
+  measured relation and in that theorem. In the mixed case the
+  compact integrals in the section models are the ones constructed
+  in Proposition~\ref{prop:ms_canonical} and Theorem~\ref{thm:ml_integral}.
+  Their Jacobians are the modular characters of the actual
+  stabilizers. Corollary~\ref{cor:mi_compact_sample} gives the
+  product integral and both integration orders for the very
+  same invariant form. The section models and the comparison of their
+  representation classes still enter through the parameter data.
+\end{proof}
+
+\begin{corollary}[Ordinary ambient distributions]
+  \label{cor:gi_by_distributions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.distributionInputs, BMSZ.Theory.GoodIntegral.Actual.distribution_domains, BMSZ.Theory.GoodIntegral.Actual.distribution_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_distributions}
+  \leanok
+  \uses{thm:gi_by_characters,thm:gi_cw_classical}
+  For the additional ambient groups choose ordinary character
+  distributions. In Theorem~\ref{thm:gi_by_characters} it suffices
+  to use local integrability, the elementary trace rule,
+  additivity and independence on smooth compactly supported
+  tests. The lists for oscillator tests, closed images, scalar
+  lengths and Siegel comparisons are all empty.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:gi_cw_classical} restricts these characters
+  to the common finite-rank test space and proves the required
+  independence. Theorem~\ref{thm:gi_by_characters} applies with
+  unchanged flags, Lie models and parameter data.
+\end{proof}

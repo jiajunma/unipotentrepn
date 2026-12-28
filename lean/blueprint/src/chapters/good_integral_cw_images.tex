@@ -1,0 +1,87 @@
+\chapter{Closed images from finite length and distribution characters}
+\label{chap:gi_cw_images}
+
+\begin{definition}[Common finite-rank tests]
+  \label{def:gi_cw_tests}
+  \uses{def:gi_cw_subquotients}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.onSpace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.tr, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Operator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Operator.zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Operator.add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Operator.scale, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.evaluation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.characters}
+  \leanok
+  Use the compactly supported smooth functions $\phi$ for which
+  every generated object $A$ has a continuous finite-rank operator
+  $T_A(\phi)$ satisfying, for every vector $x$ and continuous
+  functional $L$,
+  \[
+    L(T_A(\phi)x)=\int_R\phi(g)L(A(g)x)\,dg .
+  \]
+  The scalar integrals must converge absolutely. The test trace is
+  the ordinary trace on the finite-dimensional image.
+\end{definition}
+
+\begin{lemma}[Invariant traces under a dense injection]
+  \label{lem:gi_cw_traces}
+  \uses{def:gi_cw_tests,lem:gi_cw_subquotients}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.enlarge, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.range_smul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.smul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.FiniteTrace.dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Operator.intertwines, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Operator.unique, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.trace_of, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.trace_match}
+  \leanok
+  The trace is linear in the test function. A continuous equivariant
+  dense injection of two generated modules preserves every test trace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The integral identity and the separating dual give uniqueness
+  and naturality of each operator. Computing its trace in a larger
+  finite-dimensional space containing its range gives the same
+  answer by the cyclic trace identity. Use the sum of the two ranges
+  to prove additivity. For a dense injection $u:X\to Y$, the image
+  $u(T_X(\phi)X)$ is finite dimensional, hence closed. By continuity
+  it contains $T_Y(\phi)Y$. Naturality gives the opposite inclusion,
+  so the operators on their ranges are conjugate.
+\end{proof}
+
+\begin{proposition}[Closed image for a simple source]
+  \label{prop:gi_cw_simple_image}
+  \uses{lem:gi_cw_traces,prop:gi_cw_dense_simple,lem:gi_cw_schur}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.scalar_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.dense_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.injective_or_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.simple_image}
+  \leanok
+  Assume independence of the irreducible distribution characters on
+  the test space of Definition~\ref{def:gi_cw_tests}. Under the
+  hypotheses of Lemma~\ref{lem:gi_cw_subquotients}, the image of a
+  continuous intertwiner from a simple generated object to a generated
+  object is closed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A nonzero map is injective by closedness of its kernel.
+  Its image closure is a simple generated object by
+  Proposition~\ref{prop:gi_cw_dense_simple}. The two simple
+  characters agree by Lemma~\ref{lem:gi_cw_traces}, hence character
+  independence gives a topological isomorphism. Composing with
+  its inverse gives an endomorphism of the source. By
+  Lemma~\ref{lem:gi_cw_schur} the endomorphism is a nonzero scalar.
+  Thus the map is onto its image closure.
+\end{proof}
+
+\begin{theorem}[The closed images used in the Siegel comparison]
+  \label{thm:gi_cw_images_derived}
+  \uses{prop:gi_cw_simple_image,def:gc_howe,def:gi_cw}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.descends, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.image_preimage, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.step_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.length_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.derived, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.registered}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.TestSpaces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.replace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.restore, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.no_closed}
+  \leanok
+  Assume in addition finite length in the generated smooth category.
+  Then every continuous intertwiner between the actual ambient
+  modules of Definition~\ref{def:gi_cw} has closed image.
+  The separate closed-range entry can be removed from the list of
+  external inputs by registering the corresponding scalar-source
+  pairs, smooth categories and characters on each ambient group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on a composition series of the source. In a short exact
+  sequence $0\to U\to X\to V\to0$ with simple quotient $V$, the
+  image of $U$ under $f:X\to Y$ is closed by induction. The induced
+  map $V\to Y/f(U)$ is continuous since $X\to V$ is open.
+  Its image is closed by Proposition~\ref{prop:gi_cw_simple_image}.
+  The inverse image of that closed space in $Y$ is exactly $f(X)$.
+  The zero object starts the induction. All operators, kernels and
+  quotient topologies in the argument are those of the fixed group.
+\end{proof}

@@ -1,0 +1,44 @@
+\chapter{Realizing unitary congruences on the compact orbit}
+\label{chap:siegel_sym_unitary}
+
+\begin{lemma}[Lifting a unitary diagonal block]
+  \label{lem:sg_sym_unitary}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Standard.diagonal, BMSZ.Theory.SiegelSymGeometry.Standard.first, BMSZ.Theory.SiegelSymGeometry.Standard.second, BMSZ.Theory.SiegelSymGeometry.Standard.unit, BMSZ.Theory.SiegelSymGeometry.Standard.bilinear, BMSZ.Theory.SiegelSymGeometry.Standard.hermitian}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Standard.bijective_diagonal, BMSZ.Theory.SiegelSymGeometry.Standard.commutes, BMSZ.Theory.SiegelSymGeometry.Standard.grading, BMSZ.Theory.SiegelSymGeometry.Standard.lift}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.realize, BMSZ.Theory.SiegelSymGeometry.GradeBasis.congruences}
+  \uses{prop:sg_sym_geometry}
+  \leanok
+  Every $M\in U(n)$ occurs as $M(a)$ for some $a\in K$,
+  including when $K$ is the compact double cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The transformation $(u,l)\mapsto (M^tu,M^*l)$ preserves both
+  forms of Lemma~\ref{lem:sg_sym_geometry} and the grades.
+  Nondegeneracy gives bijectivity and commutation with $J$.
+  Lift the resulting compact isometry to the group, then
+  take the inverse to account for inverse translation.
+\end{proof}
+
+\begin{proposition}[Fibre and determinant]
+  \label{prop:sg_sym_unitary}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.equal_translation, BMSZ.Theory.SiegelSymGeometry.GradeBasis.fixes_plane, BMSZ.Theory.SiegelSymGeometry.GradeBasis.invariant, BMSZ.Theory.SiegelSymGeometry.GradeBasis.stabilizer}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.det_rotation, BMSZ.Theory.SiegelSymGeometry.GradeBasis.delta, BMSZ.Theory.SiegelSymGeometry.GradeBasis.delta_apply, BMSZ.Theory.SiegelSymGeometry.GradeBasis.determinant, BMSZ.Theory.SiegelSymGeometry.GradeBasis.delta_trivial}
+  \lean{BMSZ.Theory.SiegelSymGeometry.GradeBasis.entries, BMSZ.Theory.SiegelSymGeometry.GradeBasis.bottom_finite, BMSZ.Theory.SiegelSymGeometry.GradeBasis.graph_finite}
+  \uses{lem:sg_sym_unitary,prop:sg_sym_geometry}
+  \leanok
+  In the compact graph $Z(x)=Z(1)$ precisely on $K\cap P$.
+  Its entries are continuous and right-finite, and
+  $\det Z(x)=\det Z(1)d_K(x)^2$. Thus $d_K^2$ is trivial
+  on $K\cap P$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Equal graph matrices give the same plane, hence the
+  element stabilizes the base plane. Conversely both blocks
+  acquire the same invertible right factor under left
+  parabolic multiplication. Take determinants of the
+  congruence formula using $\det M(x)=d_K(x)$.
+  Finite-dimensional coefficients, adjugates and the
+  inverse determinant character give right-finiteness.
+\end{proof}

@@ -1,0 +1,49 @@
+\chapter{Compact characters in the orthogonal source rows}
+\label{chap:siegel_sym_twist}
+
+\begin{lemma}[Extension index]
+  \label{lem:sg_sym_twist}
+  \lean{BMSZ.Theory.SiegelSymGeometry.intersection, BMSZ.Theory.SiegelSymGeometry.inside, BMSZ.Theory.SiegelSymGeometry.inducing, BMSZ.Theory.SiegelSymGeometry.orientation}
+  \lean{BMSZ.Theory.SiegelSymGeometry.Index, BMSZ.Theory.SiegelSymGeometry.Index.trivial, BMSZ.Theory.SiegelSymGeometry.Index.realize, BMSZ.Theory.SiegelSymGeometry.Index.other, BMSZ.Theory.SiegelSymGeometry.Index.translate, BMSZ.Theory.SiegelSymGeometry.Index.quartic}
+  \uses{prop:sg_sym_unitary,lem:sg_orientation}
+  \leanok
+  In the compact picture of Chapter~\ref{chap:siegel_sym_section},
+  call $m$ an index for $\psi$ if the inducing character
+  extends from $K\cap P$ to a continuous character $\chi$ on $K$
+  with $\chi^4=\delta^m$. Multiplication of $\psi$ by the
+  orientation character adds two to the index. The same $\psi$
+  admits all the indices $m+4t$ for $t\in\mathbb Z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The positive normalization restricts trivially to $K\cap P$.
+  The bottom block determinant identifies the orientation character
+  on this intersection with the restriction of $d_K$. Multiply
+  the extension by $d_K$ or by $\delta^t$ respectively, using
+  $\delta=d_K^2$ and its trivial restriction.
+\end{proof}
+
+\begin{proposition}[Indices for both inducing characters]
+  \label{prop:sg_sym_twist}
+  \lean{BMSZ.Theory.SiegelSymGeometry.basis, BMSZ.Theory.SiegelSymGeometry.imbalance, BMSZ.Theory.SiegelSymGeometry.odd, BMSZ.Theory.SiegelSymGeometry.fourth, BMSZ.Theory.SiegelSymGeometry.seed}
+  \lean{BMSZ.Theory.SiegelSymGeometry.genuine, BMSZ.Theory.SiegelSymGeometry.ordinary, BMSZ.Theory.SiegelSymGeometry.parameters}
+  \uses{lem:sg_sym_twist,prop:sg_seed,prop:sg_indexed}
+  \leanok
+  For the $B,D$ rows a positive grade basis has size $n=k-1$.
+  Each prescribed inducing character admits the compact extension
+  of Proposition~\ref{prop:sg_sym_section} with
+  $\chi^4=\delta^\alpha$. In type $B$ the parameter $\alpha$
+  belongs to $\{1,3\}$. In type $D$ it equals $0$ for the
+  trivial character and $2$ for the other one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The target grading determines the rank. For the metaplectic
+  target the oscillator weight of the chosen signature $(p,q)$
+  extends the seed. The square identity for the genuine line
+  gives the signed index $-(p-q)$, odd since $p+q=k$ is odd.
+  The other character adds two to this index. Reduce modulo
+  four by the preceding lemma. For the ordinary symplectic
+  target start from the trivial extension and apply the same
+  orientation calculation.
+\end{proof}

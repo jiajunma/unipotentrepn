@@ -1,0 +1,101 @@
+\chapter{The local branches of real parabolic induction}
+\label{chap:wavefront_branches}
+
+Fix a middle nilpotent element $N$ and a target element $T$
+of the top induced shape. Write $\mathcal F(T)$ for the flags
+of Definition~\ref{def:wf_flags}. We derive the local inverse
+and the measurability statements of
+Definition~\ref{def:wf_local_sheet}.
+
+\begin{lemma}[Small real conjugators]
+  \label{lem:wf_branch_lift}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.groupMatrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupMatrix_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupMatrix_inv, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupTopology, BMSZ.Theory.WavefrontRow.Incidence.Germs.group_embedding, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupTopologicalGroup, BMSZ.Theory.WavefrontRow.Incidence.Germs.realMatrices, BMSZ.Theory.WavefrontRow.Incidence.Germs.group_range, BMSZ.Theory.WavefrontRow.Incidence.Germs.group_range_closed, BMSZ.Theory.WavefrontRow.Incidence.Germs.group_sigmaCompact}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.continuous_chart_pow, BMSZ.Theory.WavefrontRow.Incidence.Germs.stratum_closure_nilpotent, BMSZ.Theory.WavefrontRow.Incidence.Germs.stratum_closure_below, BMSZ.Theory.WavefrontRow.Incidence.Germs.stratum_locally_closed, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_matrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_preserves, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_stratum, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_lift_at, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_lift}
+  \leanok
+  \uses{lem:wf_orbit_tests,lem:wf_vertical_compact}
+  Given a neighbourhood $W$ of the identity in the full real
+  isometry group $G$, every sufficiently near point of the real
+  orbit of $T$ is $\operatorname{Ad}(g)T$ for some $g\in W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The equations $gJ=Jg$ and $g^\dagger g=1$ give a closed
+  matrix group, where $\dagger$ denotes the adjoint for the
+  original bilinear form. Thus $G$ is $\sigma$-compact. Matrix
+  multiplication and the adjoint formula for inversion give a
+  continuous conjugation action.
+  In the closure of the orbit a fixed power still vanishes,
+  and the ranks of all powers cannot exceed the original ranks
+  by lower semicontinuity. The sign isolation of
+  Lemma~\ref{lem:wf_orbit_tests} makes the orbit open in its
+  closure. Hence it is locally compact Hausdorff and therefore
+  a Baire space. Apply the open mapping theorem for a transitive
+  action of a $\sigma$-compact group to the orbit map.
+\end{proof}
+
+\begin{lemma}[Continuity on the Grassmannian]
+  \label{lem:wf_branch_plane}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.continuous_of_compact_graph, BMSZ.Theory.WavefrontRow.Incidence.Germs.projector_characterization, BMSZ.Theory.WavefrontRow.Incidence.Germs.projector_bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.translated_plane, BMSZ.Theory.WavefrontRow.Incidence.Germs.framedOperator, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameChart, BMSZ.Theory.WavefrontRow.Incidence.Germs.framedEquiv, BMSZ.Theory.WavefrontRow.Incidence.Germs.framed_action, BMSZ.Theory.WavefrontRow.Incidence.Germs.framed_plane, BMSZ.Theory.WavefrontRow.Incidence.Germs.framed_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.real_flag_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_flag_continuous}
+  \leanok
+  \uses{lem:wf_branch_lift}
+  In the topology defined by orthogonal projectors, for each
+  fixed subspace $Q$ the map $g\mapsto gQ$ is continuous on
+  both $G$ and $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a fixed auxiliary Euclidean frame, a matrix $B$ is the
+  orthogonal projector onto $gQ$ precisely when, for all $x$,
+  \[
+      g^{-1}Bx\in Q,\qquad
+      \langle x-Bx,gw\rangle=0\quad(w\in Q).
+  \]
+  These conditions give a closed graph. The image lies in the
+  compact unit ball of the operator norm. Intersect the graph
+  with any closed condition on its second coordinate and
+  project to the first coordinate. The result is closed by
+  compactness. Both group topologies give the required joint
+  continuity of evaluation of $g$ and $g^{-1}$.
+\end{proof}
+
+\begin{proposition}[One flag over each nearby point]
+  \label{prop:wf_branch_inverse}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_transport, BMSZ.Theory.WavefrontRow.Incidence.Germs.flags_image, BMSZ.Theory.WavefrontRow.Incidence.Germs.flags_conj, BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_near, BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_separate, BMSZ.Theory.WavefrontRow.Incidence.Germs.inverse_near}
+  \leanok
+  \uses{thm:wf_flags,lem:wf_branch_lift,lem:wf_branch_plane}
+  For $Q\in\mathcal F(T)$ and any neighbourhood of $Q$, one
+  can choose an open neighbourhood $A$ of $Q$ inside it and an
+  open neighbourhood $O$ of $T$ such that
+  $\mathcal F(X)\cap A$ is a singleton for every $X\in O$ in
+  the real orbit of $T$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Composition of isometric intertwiners gives
+  $\mathcal F(\operatorname{Ad}(g)T)=g\mathcal F(T)$.
+  Separate the finitely many flags of $\mathcal F(T)$ by
+  pairwise disjoint neighbourhoods, shrinking the one at $Q$
+  as prescribed. By continuity a common neighbourhood of the
+  identity carries every flag into its own neighbourhood.
+  Apply Lemma~\ref{lem:wf_branch_lift} to that neighbourhood.
+\end{proof}
+
+\begin{lemma}[Borel pieces]
+  \label{lem:wf_branch_borel}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.middleOperator, BMSZ.Theory.WavefrontRow.Incidence.Germs.base_coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.base_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.mark_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.piece_measurable}
+  \leanok
+  \uses{lem:wf_branch_plane,prop:wf_vertical_volume}
+  For open $A,O$ the subset specified by $kP\in A$ and
+  $\operatorname{Ad}(k)(Y+R)\in O$ is measurable. The
+  incidence map is measurable on the whole product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The middle diagonal inclusion is complex linear. The formula
+  for the incidence map uses measurable matrix coordinates,
+  addition, multiplication and the bilinear adjoint. The
+  compact component is measurable under the product coordinates
+  of Proposition~\ref{prop:wf_vertical_volume}. Apply
+  Lemma~\ref{lem:wf_branch_plane} to the flag condition and
+  take the intersection.
+\end{proof}

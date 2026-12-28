@@ -1,0 +1,81 @@
+\chapter{Compact types on the ambient subquotients}
+\label{chap:gi_cw_subquotients}
+
+\begin{definition}[The generated subquotients]
+  \label{def:gi_cw_subquotients}
+  \uses{def:gi_cw,def:gi_ordinary_restricted}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.matching, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.ambient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.pairs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.cut, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.out, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.category}
+  \leanok
+  Fix $R$. Start with the actual modules of Definition~\ref{def:gi_cw}
+  and close under closed invariant subspaces and Hausdorff quotients,
+  keeping the given topologies. For every normalized diagram with
+  ambient group $R$ register the scalar-source pair of
+  Definition~\ref{def:gi_ordinary_restricted}.
+  The signatures match for every such diagram. In the orthogonal
+  case the two summands have the same parity, so the ambient
+  dimension is even. The given cover fixes the metaplectic choice.
+\end{definition}
+
+\begin{lemma}[Compact admissibility on all subquotients]
+  \label{lem:gi_cw_subquotients}
+  \uses{def:gi_cw_subquotients,prop:gi_ordinary_closed,cor:gi_cw_howe}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.rank_of_closure, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.frechet, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.inverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.accepts, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.dual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.weak}
+  \leanok
+  Suppose the registered scalar-source pairs satisfy closure
+  under full theta lifts. All generated objects are Fr\'echet,
+  and convolution by a continuous compact-finite kernel on
+  the maximal compact subgroup has finite rank on each object.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the oscillator quotients apply Proposition~\ref{prop:gi_ordinary_closed}
+  and the Baire argument for compact multiplicities. For scalar
+  induction use evaluation at the identity. The earlier finite
+  rank arguments give the result on the original family.
+  Closed subspaces and Hausdorff quotients remain Fr\'echet
+  and admit weak compact averages. On a subspace the averaged
+  vector maps into the original finite-dimensional range by
+  uniqueness against continuous linear forms. On a quotient
+  it belongs to the projection of that range.
+\end{proof}
+
+\begin{proposition}[Dense maps from simple modules]
+  \label{prop:gi_cw_dense_simple}
+  \uses{lem:gi_cw_subquotients,lem:ten_stable}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.finite_in_image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.dense_simple}
+  \leanok
+  Under the preceding hypotheses, let $f:X\to Y$ be a continuous
+  intertwiner of generated objects with dense image. Every compact
+  finite vector of $Y$ lies in the image of $f$. If $X$ is simple
+  and $Y\ne0$, then $Y$ is simple.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a compact convolution reproducing the given vector.
+  Its range on $X$ lies in a finite-dimensional space $M$.
+  On $f(X)$ the convolution lands in $f(M)$, a closed subspace.
+  By continuity against the functionals on $Y/f(M)$ the same
+  holds on $Y$. For any proper closed submodule of $Y$, the
+  preimage in $X$ is zero by density and simplicity. Thus it
+  has no nonzero compact finite vector and vanishes by
+  Lemma~\ref{lem:ten_stable}.
+\end{proof}
+
+\begin{lemma}[Schur scalarity on the given Fr\'echet space]
+  \label{lem:gi_cw_schur}
+  \uses{lem:gi_cw_subquotients,lem:ten_stable}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.nonzero_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.schur}
+  \leanok
+  Every continuous equivariant endomorphism of a simple generated
+  object is scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pick a nonzero compact finite vector and a compact convolution
+  reproducing it. All iterates of the endomorphism on this vector
+  are reproduced by the same kernel, so their span is a nonzero
+  finite-dimensional invariant space for the endomorphism.
+  An eigenvector exists over $\mathbb C$. Its eigenspace in the
+  original representation is closed and group invariant, hence
+  is the whole space.
+\end{proof}
