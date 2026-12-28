@@ -39,7 +39,6 @@ theorem symmetric : R.space.ε = 1 := by
 
 def frame (hc : s = .Cstar) : SiegelSeed.Frame R.space where
   X := p.X
-  hd := SiegelCircle.grading F hc k
   stable x hx := (p.J ⟨x,hx⟩).prop
   null x hx y hy := by
     have h := SiegelLift.perpendicular p hx (p.J ⟨y,hy⟩).prop
@@ -53,7 +52,7 @@ include hs hc hk in
 theorem kernel (a : R.native.K) : a.val ∈ p.large ↔ SiegelRankOne.det R a = 1 := by
   have he : R.space.ε = 1 := symmetric (F := F) (k := k) hc
   have hr : finrank ℂ (Fock.P R.space) = 2 := SiegelCircle.grade_dim F hs hc hk k
-  have h := stabilizer (frame p hc) he (g := R.native.defining.data.rep a.val) a.prop hr
+  have h := stabilizer (frame p hc) he (SiegelCircle.grading F hc k) (g := R.native.defining.data.rep a.val) a.prop hr
   rw [Fock.posK_det (C := R.space) (R.native.defining.data.rep a.val) a.prop] at h
   exact (p.parabolic a.val).trans h
 

@@ -17,13 +17,13 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 open Real (exp)
 
 theorem invLX {x : V} (hx : x ∈ D.X) : C.inverter.val.symm x ∈ D.Y := by
-  have h : C.inverter.val.symm x = -(C.L x) := by
+  have h : C.inverter.val.symm x = C.d • C.L x := by
     apply C.inverter.val.injective
     rw [LinearEquiv.apply_symm_apply]
-    change x = C.L (-(C.L x))
-    rw [map_neg,C.L_sq,D.hd,neg_one_smul,neg_neg]
+    change x = C.L (C.d • C.L x)
+    rw [map_smul,C.L_sq,smul_smul,C.d_sq,one_smul]
   rw [h]
-  exact D.Y.neg_mem (D.LX hx)
+  exact D.Y.smul_mem _ (D.LX hx)
 
 theorem invLY {x : V} (hx : x ∈ D.Y) : C.inverter.val.symm x ∈ D.X := by
   obtain ⟨v,hv,rfl⟩ := hx

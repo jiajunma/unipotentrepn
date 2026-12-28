@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.SiegelSeedPlane
 
-/-! # The symplectic frame from the given doubled row -/
+/-! # The isotropic frame from the given doubled row -/
 
 noncomputable section
 
@@ -48,18 +48,18 @@ theorem complementary : IsCompl p.X (p.X.map R.space.L) := by
   rw [hh.eq_bot,finrank_bot,add_zero,hY,← two_mul,p.dim_X] at h
   exact ⟨hh,codisjoint_iff.mpr (Submodule.eq_top_of_finrank_eq (h.trans hr.symm))⟩
 
-def native (hs : s = .B) : Frame R.space where
+def nativeFrame : Frame R.space where
   X := p.X
-  hd := by rw [R.native.matched.d,Analysis.Polar.Lie.grading,SiegelLift.metaplectic F k hs]
   stable x hx := (p.J ⟨x,hx⟩).prop
   null x hx y hy := by
     have h := SiegelLift.perpendicular p hx (p.J ⟨y,hy⟩).prop
-    have he := p.paper.square (⟨y,hy⟩ : p.X)
-    rw [SiegelCharacter.involution p (.inl hs),one_smul] at he
     change R.space.h x (R.space.L (R.space.J y)) = 0 at h
-    rw [ClassicalSpace.h,R.space.comm,R.space.B_L,
-      show R.space.J (R.space.J y) = y from congrArg Subtype.val he] at h
-    exact h
+    rw [ClassicalSpace.h,R.space.comm,R.space.B_L,R.space.J_sq,map_smul,smul_eq_mul] at h
+    have hn : R.space.ε * R.space.d ≠ 0 := by
+      rcases R.space.ε_cases with he|he <;> rcases R.space.d_cases with hd|hd <;> simp [he,hd]
+    exact (mul_eq_zero.mp h).resolve_left hn
   split := complementary p
+
+def native (_hs : s = .B) : Frame R.space := nativeFrame p
 
 end BMSZ.Theory.SiegelSeed

@@ -17,20 +17,20 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 open Real (exp)
 
 def plus : D.X →ₗ[ℂ] Fock.P C where
-  toFun x := ⟨_,SiegelLift.grade_vector D.hd x.val⟩
+  toFun x := ⟨x.val + C.S x.val,Fock.mem_P.mpr
+    (by rw [map_add,C.S_sq,add_comm])⟩
   map_add' x y := Subtype.ext (by
-    change (x.val + y.val) + (-Complex.I) • C.L (x.val + y.val) =
-      (x.val + (-Complex.I) • C.L x.val) + (y.val + (-Complex.I) • C.L y.val)
-    rw [map_add,smul_add,add_add_add_comm])
+    change (x.val + y.val) + C.S (x.val + y.val) =
+      (x.val + C.S x.val) + (y.val + C.S y.val)
+    rw [map_add,add_add_add_comm])
   map_smul' a x := Subtype.ext (by
-    change a • x.val + (-Complex.I) • C.L (a • x.val) =
-      a • (x.val + (-Complex.I) • C.L x.val)
-    rw [map_smul,smul_add,smul_comm a])
+    change a • x.val + C.S (a • x.val) = a • (x.val + C.S x.val)
+    rw [map_smul,smul_add])
 
-theorem plus_apply (x : D.X) : (D.plus x).val = x.val + (-Complex.I) • C.L x.val := rfl
+theorem plus_apply (x : D.X) : (D.plus x).val = x.val + C.S x.val := rfl
 
 theorem plus_proj (x : D.X) : D.proj (D.plus x) = x := by
-  rw [D.plus_apply,map_add,D.proj_X x.prop,map_smul,D.proj_Y (D.LX x.prop),
+  rw [D.plus_apply,map_add,D.proj_X x.prop,C.S_apply,map_smul,D.proj_Y (D.LX x.prop),
     smul_zero,add_zero]
 
 theorem proj_L (v : V) : D.proj (C.L v) = C.L (v - D.proj v) := by
@@ -40,17 +40,15 @@ theorem proj_L (v : V) : D.proj (C.L v) = C.L (v - D.proj v) := by
 
 theorem proj_plus (v : Fock.P C) :
     D.plus (⟨D.proj v,D.proj_mem v⟩ : D.X) = v := by
-  have hv : C.L v = Complex.I • v.val := by
-    rw [C.L_eq_phase_S,Fock.mem_P.mp v.prop]
-    norm_num [ClassicalSpace.phase,D.hd]
-  have he := D.proj_L v.val
-  rw [hv,map_smul] at he
-  have h := congrArg C.L he
-  rw [map_smul,C.L_sq,D.hd,neg_one_smul] at h
+  have he : D.proj v = C.S (v.val - D.proj v) := by
+    calc
+      _ = D.proj (C.S v.val) := by rw [Fock.mem_P.mp v.prop]
+      _ = _ := by rw [C.S_apply,map_smul,D.proj_L,C.S_apply]
+  have h := congrArg C.S he
+  rw [C.S_sq] at h
   apply Subtype.ext
-  rw [D.plus_apply]
-  change D.proj v + (-Complex.I) • C.L (D.proj v) = v.val
-  rw [neg_smul,h,neg_neg,add_sub_cancel]
+  change D.proj v + C.S (D.proj v) = v.val
+  rw [h,add_sub_cancel]
 
 def grade : D.X ≃ₗ[ℂ] Fock.P C :=
   LinearEquiv.ofBijective D.plus

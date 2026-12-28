@@ -33,9 +33,8 @@ def block {g : C.realGroup} (hg : Keeps D.X g) : End ℂ D.X :=
 theorem intertwines {g : C.realGroup} (hg : Keeps D.X g) (hk : g.val ∈ C.compactGroup)
     (x : D.X) : D.grade (D.block hg x) = Fock.posK g hk (D.grade x) := by
   apply Subtype.ext
-  change g.val x.val + (-Complex.I) • C.L (g.val x.val) =
-    g.val (x.val + (-Complex.I) • C.L x.val)
-  rw [map_add,map_smul,hk.2]
+  change g.val x.val + C.S (g.val x.val) = g.val (x.val + C.S x.val)
+  rw [C.S_apply,C.S_apply,map_add,map_smul,hk.2]
 
 theorem det [FiniteDimensional ℂ V] {g : C.realGroup} (hg : Keeps D.X g)
     (hk : g.val ∈ C.compactGroup) :

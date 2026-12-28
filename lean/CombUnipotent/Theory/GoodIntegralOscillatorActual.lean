@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.GoodIntegralOscillatorScope
+import CombUnipotent.Theory.GoodIntegralOscillatorProblem
 import CombUnipotent.Theory.GoodIntegralOscillatorPhases
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.SiegelVacuumKernel
@@ -38,9 +39,9 @@ theorem vacuum :
 
 /-- The ordinary and positive-dimensional quaternionic test diagrams
 use one normalized comparison per pair of groups. -/
-theorem actual (h : ClassicalInput) (hs : 2 ≤ S.sig.dim) : Conclusion d.ambient := by
-  have he := scope d ha hs
-  obtain ⟨j,Ω,⟨D⟩,hp,hc⟩ := h ph.middle ph.large he
+theorem of_model (he : Appearing S.sig R.sig)
+    (h : (Problem.mk S R ph.middle ph.large he).Model) : Conclusion d.ambient := by
+  obtain ⟨j,Ω,⟨D⟩,hp,hc⟩ := h
   let P : OscillatorChoice.Standard R S := ⟨j,Ω,D,ph.large,ph.middle,hp⟩
   let Q : OscillatorChoice.Standard R S :=
     ⟨n,d.ambient,d.D₀,ph.large,ph.middle,ph.ambient.normalized _ _ he.matching⟩
@@ -53,6 +54,9 @@ theorem actual (h : ClassicalInput) (hs : 2 ≤ S.sig.dim) : Conclusion d.ambien
     rw [hT] at eq
     exact eq.symm.trans ((congrArg (descend T ht) hz).trans (map_zero _))
   exact Rallis.change T ht (hc.result ⟨_,_,hn⟩)
+
+theorem actual (h : ClassicalInput) (hs : 2 ≤ S.sig.dim) : Conclusion d.ambient :=
+  of_model d ha ph (scope d ha hs) (h ph.middle ph.large (scope d ha hs))
 
 theorem actual_kernel (h : ClassicalInput) (hs : 2 ≤ S.sig.dim) :
     (SiegelVacuum.average d ha).ker = relations (Symplectic.source d.ambient) :=

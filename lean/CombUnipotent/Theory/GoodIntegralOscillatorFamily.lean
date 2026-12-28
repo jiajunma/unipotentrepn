@@ -52,6 +52,15 @@ theorem appears (k : Source P) :
       (kappa S.sig.kind P.orbit.sum (A.signs.1+A.signs.2)) :=
   Or.inl ⟨test_split P (z.dual k) k,test_dim P k⟩
 
+/-- The model used at one member of this family. -/
+def problem (k : Source P) : Rallis.Problem :=
+  let ph := phases (z.read k).standard
+  ⟨_,_,ph.middle,ph.large,Rallis.scope (z.read k).d (z.appears k) (test_size P k)⟩
+
+theorem on_member (k : Source P) (e : (z.problem k).Model) :
+    Rallis.Conclusion (z.read k).d.ambient :=
+  Rallis.of_model _ (z.appears k) (phases (z.read k).standard) (z.problem k).appears e
+
 include h in
 theorem actual (k : Source P) : Rallis.Conclusion (z.read k).d.ambient :=
   Rallis.actual _ (z.appears k) (phases (z.read k).standard) h (test_size P k)
@@ -62,7 +71,8 @@ theorem kernel (k : Source P) :
       relations (Symplectic.source (z.read k).d.ambient) :=
   Rallis.actual_kernel _ _ (phases (z.read k).standard) h (test_size P k)
 
-def diagrams : FamilyBounds.Weak.Diagrams A.toClassicalGroup (small P) (large S)
+def on_family (e : ∀ k, (z.problem k).Model) :
+    FamilyBounds.Weak.Diagrams A.toClassicalGroup (small P) (large S)
     S.sig.kind P.orbit A.signs (picked P) where
   source := rfl
   final := by rw [small,signature]; rfl
@@ -77,7 +87,11 @@ def diagrams : FamilyBounds.Weak.Diagrams A.toClassicalGroup (small P) (large S)
   left k := (z.read k).left.trans (z.read _).left.symm
   right k := (z.read k).right.trans (z.read _).right.symm
   cont := by rw [(z.read _).right]; exact z.B.cont_ι
-  simple k := (z.actual h k).simple
+  simple k := (z.on_member k (e k)).simple
+
+def diagrams : FamilyBounds.Weak.Diagrams A.toClassicalGroup (small P) (large S)
+    S.sig.kind P.orbit A.signs (picked P) :=
+  z.on_family fun k ↦ Rallis.all_models.mp h (z.problem k)
 
 end Raw
 end SignatureData

@@ -16,13 +16,14 @@ open Complex (I)
 
 open SiegelSeed
 variable {V : Type} [AddCommGroup V] [Module ℂ V] {C : ClassicalSpace V}
-  (D : Frame C) (he : C.ε = 1)
+  (D : Frame C) (he : C.ε = 1) (hL : C.d = -1)
 
-include D in
+include hL
+
 theorem minus_ext {x : V} (hx : C.L x = -I • x) (h : ∀ y : Fock.P C, C.B x y = 0) :
     x = 0 := by
   have hJ : C.J x ∈ Fock.P C := by
-    rw [Fock.positive_grade D.hd,End.mem_eigenspace_iff,← C.comm,hx,map_smulₛₗ,
+    rw [Fock.positive_grade hL,End.mem_eigenspace_iff,← C.comm,hx,map_smulₛₗ,
       map_neg,Complex.conj_I,neg_neg]
   by_contra hn
   have hp := C.h_pos hn
@@ -34,9 +35,9 @@ variable {g : C.realGroup} (hk : g.val ∈ C.compactGroup)
 theorem commutes (hg : ∀ u v, form D (Fock.posK g hk u) (Fock.posK g hk v) = form D u v)
     (x : Fock.P C) : D.proj (g.val x) = g.val (D.proj x) := by
   apply sub_eq_zero.mp
-  apply minus_ext D
-  · rw [map_sub,show C.L (D.proj (g.val x)) = _ from L_proj D (Fock.posK g hk x),
-      hk.2,L_proj D,map_sub,map_smul,map_smul]
+  apply minus_ext hL
+  · rw [map_sub,show C.L (D.proj (g.val x)) = _ from L_proj D hL (Fock.posK g hk x),
+      hk.2,L_proj D hL,map_sub,map_smul,map_smul]
     change I • g.val x - I • D.proj (g.val x) - (I • g.val x - I • g.val (D.proj x)) = _
     rw [neg_smul,smul_sub]
     abel
@@ -51,7 +52,7 @@ variable [FiniteDimensional ℂ V] (hd : finrank ℂ (Fock.P C) = 2)
 
 include he hd in
 theorem stabilizer : Keeps D.X g ↔ LinearMap.det (Fock.posK g hk) = 1 := by
-  have h := transforms (form D) (alternating D he) hd (Fock.posK g hk)
+  have h := transforms (form D) (alternating D he hL) hd (Fock.posK g hk)
   constructor
   · intro hg
     have ht : 0 < finrank ℂ D.X := by rw [D.grade.finrank_eq,hd]; decide
@@ -63,10 +64,10 @@ theorem stabilizer : Keeps D.X g ↔ LinearMap.det (Fock.posK g hk) = 1 := by
       change C.B (D.proj (g.val u)) (g.val v) = _
       rw [D.commute (D.compact_levi hg hk),g.prop.1]
       rfl
-    apply mul_right_cancel₀ (form_witness D hx)
+    apply mul_right_cancel₀ (form_witness D hL hx)
     exact ((h u v).symm.trans hv).trans (one_mul _).symm
   · intro hg
-    have ht := commutes D hk (fun u v ↦ by rw [h,hg,one_mul])
+    have ht := commutes D hL hk (fun u v ↦ by rw [h,hg,one_mul])
     intro x hx
     let q : D.X := ⟨x,hx⟩
     have he' := ht (D.plus q)
