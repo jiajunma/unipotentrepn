@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.MixedParameterFlagMeasure
 import CombUnipotent.Theory.MixedParameterLinearDirect
 
 /-! # Ordinary and genuine induction directly from the linear paintings -/
@@ -38,14 +39,24 @@ structure Direct (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : 
   field : L.quaternionic = quaternionic k.s
   action : TypeAPacket.Linear.Paint L × residual b r k → Action (M.G k.s k.z)
   smooth : ∀ x, action x ∈ (M.atlas k.s k.z).cw
-  integration : Flag.Integration (position b r f k) p.P
-  models : p.direct r f d rows field integration action
+  models : p.direct r f d rows field (Flag.integral (position b r f k) p.iso) action
 
 namespace Direct
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
   {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F} {p : Flag b k}
   (H : Direct b r f k d p)
+
+/-- The choice of compact factors is derived on the actual group.
+The same factorization is used for every inducing label. -/
+abbrev integration (_ : Direct b r f k d p) : Flag.Integration (position b r f k) p.P :=
+  Flag.integral (position b r f k) p.iso
+
+theorem integration_modulus (a : Flag.groupQ (position b r f k) p.P) :
+    letI : LocallyCompactSpace (Flag.groupQ (position b r f k) p.P) :=
+      (Flag.groupQ_closed (position b r f k) p.P).locallyCompactSpace
+    H.integration.δ a = (MeasureTheory.Measure.modularCharacter a : ℝ) :=
+  Flag.integral_modulus _ _ a
 
 def matrix : MatrixBundle b r f k d.segments p where
   rows := H.rows

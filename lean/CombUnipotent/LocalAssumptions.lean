@@ -16,7 +16,7 @@ import CombUnipotent.Theory.ParabolicComparison
 import CombUnipotent.Theory.WavefrontGermScope
 import CombUnipotent.Theory.WavefrontGermTraceScope
 import CombUnipotent.Theory.WavefrontColumnModel
-import CombUnipotent.Theory.WavefrontVerticalExpansion
+import CombUnipotent.Theory.WavefrontFourierMatched
 import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
 import CombUnipotent.Unitary.Series
@@ -75,6 +75,7 @@ structure LocalData where
   characterFamilies : Set ParabolicModel := ∅
   topFamilies : Set ParabolicModel := ∅
   germs : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
+  matchedModels : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
   expansionModels : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
   nuclearModels : Set WavefrontRow.Incidence.Germs.NuclearModel := ∅
   kernelProblems : Set WavefrontRow.Incidence.Germs.KernelProblem := ∅
@@ -166,6 +167,9 @@ class LocalAssumptions (D : LocalData) : Prop where
   topWavefront : ∀ J ∈ D.topFamilies, WavefrontRow.WavefrontEquation J
   /-- Separate local character expansions on the Levi and the ambient group. -/
   asymptotics : ∀ R ∈ D.germs, R.Ordinary
+  /-- Two local character limits in matched additive Haar measures.
+  The frequency map and the dimension shift are fixed by the real flag. -/
+  matchedLimits : ∀ R ∈ D.matchedModels, R.Matched
   /-- Distributional asymptotics before proving regularity on a compact window. -/
   expansions : ∀ R ∈ D.expansionModels, R.Expansions
   /-- Trace of a smoothing operator on one specified group. -/

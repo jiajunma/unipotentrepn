@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.WavefrontGermProper
 import CombUnipotent.Theory.WavefrontGermFlagMeasure
 
 /-! # Compact finiteness and positivity for quotient Haar measures -/

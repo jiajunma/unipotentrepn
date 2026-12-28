@@ -31,6 +31,7 @@ def core : LocalData :=
     topFamilies := ∅
     germs := ∅
     expansionModels := ∅
+    matchedModels := ∅
     regularModels := ∅
     nuclearModels := ∅
     kernelProblems := ∅

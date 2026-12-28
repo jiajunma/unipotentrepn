@@ -1,4 +1,4 @@
-import CombUnipotent.Theory.WavefrontGermProper
+import CombUnipotent.Analysis.OpenCellCompactCanonicalCharacter
 import CombUnipotent.Analysis.SphericalVectorModular
 
 /-! # An Iwasawa flag with the modular character of any parabolic Haar measure -/

@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.MixedParameterLinearVariety
+import CombUnipotent.Theory.MixedParameterLinearIntegral
 
 /-! # The scalar family and the classical input on linear induction -/
 
@@ -15,14 +16,23 @@ namespace Segment
 open TypeAPacket
 variable {L : A.Linear} {F : Linear.Family L}
 
-/-- One change of variables on the standard compact matrix group,
-and a full space of normalized sections for each character. -/
+/-- Full spaces of sections for the characters indexed by linear paintings.
+The change of variables for all of them is fixed by the same real or
+quaternionic Haar integral. -/
 structure Series (F : Linear.Family L) where
-  integration : Integration L.quaternionic L.rows
   action : Linear.Paint L → Action (Linear.Group L)
-  sections : ∀ p, Scalar integration p (action p)
+  sections : ∀ p, Scalar (integral L.quaternionic L.rows) p (action p)
   full : ∀ p, (sections p).normalized.Full
   member : ∀ p, action p ∈ F.frame.cw
+
+abbrev Series.integration (_ : Series F) : Integration L.quaternionic L.rows :=
+  integral L.quaternionic L.rows
+
+theorem Series.integration_modulus (S : Series F) (a : GLUnitary.parabolic L.quaternionic L.rows) :
+    letI : LocallyCompactSpace (GLUnitary.parabolic L.quaternionic L.rows) :=
+      (closed L.quaternionic L.rows).locallyCompactSpace
+    S.integration.δ a = (MeasureTheory.Measure.modularCharacter a : ℝ) :=
+  integral_modulus _ _ a
 
 /-- Standard inputs at the level of block induction. The uniqueness
 input only concerns real blocks up to permutation. -/
