@@ -1,0 +1,135 @@
+\chapter{Evaluation in the given oscillator for Lemma 7.9}
+\label{chap:siegel_distribution}
+
+Let $V$ be the defining space of the doubled group $R$ and $W$
+the defining space of a source $S$ in an appearing diagram.
+Fix the isotropic plane $X$ from the row and put $Y=LX$.
+The real symplectic space is the real form of
+$\operatorname{Hom}_{\mathbb C}(V,W)$, with the action
+$(g,u)f=ufg^{-1}$ on its complexification. We use the oscillator
+of this diagram, including its chosen action on the cover.
+Throughout, $P$ denotes the stabilizer of $X$.
+
+\begin{lemma}[A compatible choice of position variables]
+  \label{lem:sg_dist_coordinates}
+  \lean{BMSZ.Theory.SiegelDistribution.axis, BMSZ.Theory.SiegelDistribution.axis_apply, BMSZ.Theory.SiegelDistribution.reflects, BMSZ.Theory.SiegelDistribution.axes, BMSZ.Theory.SiegelDistribution.polar_axis}
+  \lean{BMSZ.Theory.SiegelDistribution.Suppressed, BMSZ.Theory.SiegelDistribution.contracts, BMSZ.Theory.SiegelDistribution.expands, BMSZ.Theory.SiegelDistribution.Aligned, BMSZ.Theory.SiegelDistribution.aligned}
+  \lean{BMSZ.Theory.SiegelDistribution.first_zero, BMSZ.Theory.SiegelDistribution.last_zero}
+  \lean{BMSZ.Theory.SiegelDistribution.rotate_vec, BMSZ.Theory.SiegelDistribution.inverse_turn, BMSZ.Theory.SiegelDistribution.rotate, BMSZ.Theory.SiegelDistribution.rotate_act, BMSZ.Theory.SiegelDistribution.turnModel, BMSZ.Theory.SiegelDistribution.moved, BMSZ.Theory.SiegelDistribution.moved_value, BMSZ.Theory.SiegelDistribution.moved_implements}
+  \lean{BMSZ.Theory.SiegelDistribution.matrix, BMSZ.Theory.SiegelDistribution.decode, BMSZ.Theory.SiegelDistribution.matrix_decode, BMSZ.Theory.SiegelDistribution.coordinates_decode, BMSZ.Theory.SiegelDistribution.fst_zero, BMSZ.Theory.SiegelDistribution.snd_zero, BMSZ.Theory.SiegelDistribution.vertical, BMSZ.Theory.SiegelDistribution.horizontal}
+  \lean{BMSZ.Theory.SiegelDistribution.tube, BMSZ.Theory.SiegelDistribution.tube_res, BMSZ.Theory.SiegelDistribution.tube_bijective, BMSZ.Theory.SiegelDistribution.encode, BMSZ.Theory.SiegelDistribution.extend, BMSZ.Theory.SiegelDistribution.encode_decode}
+  \uses{lem:sg_seed_real}
+  \leanok
+  A compact symplectic change of coordinates identifies the
+  complexification of the position variables with
+  $\operatorname{Hom}_{\mathbb C}(X,W)$ by restriction to $X$.
+  The implementing operator may be chosen to fix the Gaussian.
+  In the new coordinates $P\times S$ preserves the momentum
+  subspace and its Levi subgroup preserves both coordinate subspaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precomposition by the dilation with eigenvalues $e,e^{-1}$ on
+  $X,Y$ respectively is positive in the Cartan metric and symplectic.
+  Diagonalize it by a compact symplectic transformation with the
+  expanding coordinates first. A map vanishing on $X$ is contracted
+  by $e^{-1}$, so its first coordinates vanish. The other summand,
+  consisting of maps vanishing on $Y$, has the opposite property.
+  Projection along the complement proves the converses and supplies
+  an extension of every map on $X$. Compact oscillator transport
+  fixes the Gaussian and preserves the chosen Heisenberg action
+  in the new frame. The triangularity follows from the action on
+  restrictions.
+\end{proof}
+
+\begin{lemma}[Nonzero evaluation and the scalar]
+  \label{lem:sg_dist_evaluation}
+  \lean{BMSZ.Theory.SiegelDistribution.position_injective, BMSZ.Theory.SiegelDistribution.position, BMSZ.Theory.SiegelDistribution.position_apply, BMSZ.Theory.SiegelDistribution.model, BMSZ.Theory.SiegelDistribution.horizontal_zero, BMSZ.Theory.SiegelDistribution.no_horizontal, BMSZ.Theory.SiegelDistribution.model_formula, BMSZ.Theory.SiegelDistribution.model_zero, BMSZ.Theory.SiegelDistribution.scalar}
+  \lean{BMSZ.Theory.SiegelDistribution.model_linear, BMSZ.Theory.SiegelDistribution.positive, BMSZ.Theory.SiegelDistribution.positive_zero, BMSZ.Theory.SiegelDistribution.phase_zero}
+  \lean{BMSZ.Theory.SiegelDistribution.evaluation, BMSZ.Theory.SiegelDistribution.evaluation_vacuum, BMSZ.Theory.SiegelDistribution.detects, BMSZ.Theory.SiegelDistribution.amp, BMSZ.Theory.SiegelDistribution.transported, BMSZ.Theory.SiegelDistribution.amp_unique, BMSZ.Theory.SiegelDistribution.eigen, BMSZ.Theory.SiegelDistribution.amp_diagonal, BMSZ.Theory.SiegelDistribution.amp_positive, BMSZ.Theory.SiegelDistribution.amp_norm}
+  \uses{lem:sg_dist_coordinates}
+  \leanok
+  Denote by $\lambda$ the value at zero after this transport.
+  This is a continuous linear form and $\lambda(\Omega)\ne 0$ for
+  the Gaussian $\Omega$. If a symplectic map acts on position by
+  $A$, every unitary implementer $T$ satisfies
+  \[
+    \lambda(Tv)=z\,|\det_{\mathbb R}A^{-1}|^{1/2}\lambda(v),
+    \qquad |z|=1 .
+  \]
+  If both coordinate subspaces are preserved then $z$ is the phase
+  of the Gaussian coefficient of $T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Point evaluation is continuous on the Schwartz space and the
+  Gaussian is strictly positive. In the triangular factorization
+  the upper shear is trivial, the linear substitution contributes
+  the half-density and the lower shear is multiplication by a
+  quadratic exponential equal to one at zero. Projective uniqueness
+  accounts for $z$. In the block diagonal case the Gaussian
+  coefficient of the linear substitution with its half-density
+  is a strictly positive integral, so its phase is one.
+\end{proof}
+
+\begin{lemma}[Jacobian and source invariance]
+  \label{lem:sg_dist_source}
+  \lean{BMSZ.Theory.SiegelDistribution.post, BMSZ.Theory.SiegelDistribution.pre, BMSZ.Theory.SiegelDistribution.det_post, BMSZ.Theory.SiegelDistribution.rows, BMSZ.Theory.SiegelDistribution.det_pre}
+  \lean{BMSZ.Theory.SiegelDistribution.determinant, BMSZ.Theory.SiegelDistribution.inverse, BMSZ.Theory.SiegelDistribution.inverse_res, BMSZ.Theory.SiegelDistribution.complexified, BMSZ.Theory.SiegelDistribution.extends_pos, BMSZ.Theory.SiegelDistribution.jacobian}
+  \lean{BMSZ.Theory.SiegelDistribution.full_norm, BMSZ.Theory.SiegelDistribution.modulus, BMSZ.Theory.SiegelDistribution.density, BMSZ.Theory.SiegelDistribution.density_one, BMSZ.Theory.SiegelDistribution.density_identity}
+  \lean{BMSZ.Theory.SiegelDistribution.implemented, BMSZ.Theory.SiegelDistribution.source_positive, BMSZ.Theory.SiegelDistribution.invariant}
+  \uses{lem:sg_dist_evaluation,prop:sg_vacuum}
+  \leanok
+  For $(g,u)\in P\times S$ the position Jacobian is
+  \[
+    \det_{\mathbb R} A^{-1}
+      =(\det_{\mathbb C}u^{-1})^{\dim_{\mathbb C} X}
+       (\det_{\mathbb C}(g|_X))^{\dim_{\mathbb C} W}.
+  \]
+  The distribution $\lambda$ is $S$-invariant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse position action complexifies to
+  $f\mapsto u^{-1}f(g|_X)$. In a basis of $X$ the left factor acts
+  once on each column. In a basis of $W$ the right factor acts by
+  the dual map on each row. The dual determinant is unchanged, and
+  complexification preserves the real determinant. The source
+  preserves its nondegenerate bilinear form, so its determinant has
+  absolute value one. A pure source action preserves both subspaces.
+  Positivity of the Gaussian coefficient in the appearing diagram
+  gives phase one.
+\end{proof}
+
+\begin{proposition}[The actual parabolic distribution]
+  \label{prop:sg_dist_distribution}
+  \lean{BMSZ.Theory.SiegelDistribution.gain, BMSZ.Theory.SiegelDistribution.gain_one, BMSZ.Theory.SiegelDistribution.applies, BMSZ.Theory.SiegelDistribution.gain_mul, BMSZ.Theory.SiegelDistribution.gain_inv, BMSZ.Theory.SiegelDistribution.gain_slice, BMSZ.Theory.SiegelDistribution.gain_norm}
+  \lean{BMSZ.Theory.SiegelDistribution.gain_levi, BMSZ.Theory.SiegelDistribution.gain_phase, BMSZ.Theory.SiegelDistribution.gain_formula, BMSZ.Theory.SiegelDistribution.twisted}
+  \lean{BMSZ.Theory.SiegelDistribution.block, BMSZ.Theory.SiegelDistribution.block_det, BMSZ.Theory.SiegelDistribution.distribution}
+  \uses{lem:sg_dist_source,lem:sg_seed_slice,prop:sg_frob_embedding}
+  \leanok
+  Let $s_X(g)$ be the lift of the Levi component obtained by the
+  commutator in Lemma~\ref{lem:sg_seed_slice}. Write $c$ for the
+  Gaussian coefficient of the target action and
+  $\zeta_X(g)=c(s_X(g))/|c(s_X(g))|$. For any unitary twist $\chi$
+  the distribution satisfies
+  \[
+    \lambda(\chi(g)\omega(g,1)v)
+       =\chi(g)\zeta_X(g)
+         |\det_{\mathbb C}(g|_X)|^{\dim_{\mathbb C}W/2}\lambda(v).
+  \]
+  Consequently agreement of this scalar with the character of
+  the normalized sections gives the distribution used in
+  Proposition~\ref{prop:sg_frob_embedding}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The multiplier on $\lambda$ is determined by its value on the
+  Gaussian. It is multiplicative on $P$ and hence trivial on
+  commutators. The commutator used to remove the shear lies in $P$,
+  including both of its defining elements. Thus $g$ and $s_X(g)$
+  have the same multiplier. Compute the phase at $s_X(g)$ by
+  Lemma~\ref{lem:sg_dist_evaluation} and the absolute value at $g$
+  by Lemma~\ref{lem:sg_dist_source}. Transport along the given real
+  coordinates of the plane identifies its paper block with $g|_X$.
+\end{proof}

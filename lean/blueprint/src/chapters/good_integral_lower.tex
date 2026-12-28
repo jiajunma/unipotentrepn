@@ -1,0 +1,79 @@
+\chapter{The lower family on the prescribed Siegel flag}
+\label{chap:good_integral_lower}
+
+\begin{lemma}[A change of middle space]
+  \label{lem:gi_lower_replace}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.Entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.replace}
+  \uses{prop:gi_diagram_family}
+  \leanok
+  Fix a normalized diagram with outer spaces $A,U$, doubled
+  space $R$ and middle space $S$. Let $H$ be any standard
+  covered group of the same type as $S$. There is a normalized
+  diagram with middle group $H$ and exactly the same orthogonal
+  sum and two block embeddings as before.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The source and target type identities persist under the
+  replacement. The ambient matching condition follows from
+  these identities and the signature of the original sum.
+  Construct the three normalized oscillators for $(H,A)$,
+  $(U,H)$ and $(R,H)$ using the given covers. The original
+  diagonal action and the injectivity on the genuine cover
+  involve only the unchanged outer groups.
+\end{proof}
+
+\begin{proposition}[The lower signatures and compact characters]
+  \label{prop:gi_lower_rows}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.sig, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.group, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.kind, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.size, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.signs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.reversed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.different, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.residue, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.match_signs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.same_space}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.Z, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.matched, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.rigid, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.character, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.opposite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.gamma}
+  \uses{lem:gi_lower_replace,lem:sg_res_evaluations,prop:sg_vacuum}
+  \leanok
+  Fix a Siegel problem of type $C^*$ in JAMS Lemma~7.9(d).
+  Take $k$ as in (7.20). For every even pair $r=(p,q)$
+  with $p+q=k-2$ there is a normalized lower diagram on
+  the selected upper orthogonal sum. These diagrams give
+  a single family with the prescribed block maps.
+  The ordered signatures distinguish the indices, even when the
+  underlying groups are isomorphic. The vacuum class is nonzero. Its
+  compact character on the doubled group is
+  \[
+       \lambda_r(a)=D(a)^{-(p-q)/2},\qquad
+       \lambda_{(q,p)}(a)=\lambda_r(a)^{-1}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two even coordinates are the validity conditions for the
+  $C^*$ signature. Use the standard covered group at each such
+  signature and apply Lemma~\ref{lem:gi_lower_replace}
+  at the selected upper index. Reading back the ordered signatures
+  gives a left inverse to the indexing map.
+  Proposition~\ref{prop:sg_vacuum} detects the vacuum.
+  Apply Lemma~\ref{lem:sg_res_evaluations} to its compact line.
+\end{proof}
+
+\begin{theorem}[The required lower compact tests]
+  \label{thm:gi_lower_tests}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.endpoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.simple_of_rows, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.result, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.metric, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.kernel}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.room, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.problem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.on_member, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.Tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.empty, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.simple_of_tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.metric_of_tests}
+  \uses{prop:gi_lower_rows,prop:gi_rallis_haar,cor:sg_vacuum_zero,thm:gi_rallis_actual}
+  \leanok
+  If $k>2$, use the compact criterion of
+  Definition~\ref{def:gi_rallis_input} for each of the pairs
+  $(H_r,R)$ just constructed. Then every lower full lift is
+  irreducible and its Haar form is positive definite. When $k=2$
+  the list of required compact tests is empty. In particular,
+  the signature and simplicity hypotheses for these lower rows
+  in Theorem~\ref{thm:sg_res_exact} follow from this construction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The integer $k$ is even. For $k>2$ we have $k-2\ge2$,
+  so the compact criterion gives irreducibility and admissibility
+  for each indicated pair. Apply Proposition~\ref{prop:gi_rallis_haar}.
+  For $k=2$ apply the direct calculation of the vacuum line in
+  Corollary~\ref{cor:sg_vacuum_zero}. These arguments concern the
+  lower terms. The exact sequence also requires the comparisons
+  with the principal series.
+\end{proof}

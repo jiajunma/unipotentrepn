@@ -1,0 +1,144 @@
+\chapter{Induction frames on the actual small sections}
+\label{chap:wavefront_induced}
+
+We construct the support models of Lemma~\ref{lem:wsel_frame}
+directly on the smooth inductions in JAMS, Lemma~7.6 and
+Proposition~9.5. Write \(A\) for the group at the preceding
+painting, \(U\) for the target of the two lifts and \(s\) for
+the type between them. Thus \(U\) has the type of \(A\).
+Write \(P\) for the isotropic plane of the open cell and
+\(\kappa=\dim_{\mathbb C} P\).
+
+\begin{lemma}[The action on sections]
+  \label{lem:wind_action}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Profile.SmoothSection.in_chart, BMSZ.Theory.GoodIntegral.Directional.Profile.SmoothSection.orbit}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.VectorDerivatives.action, BMSZ.Theory.GoodIntegral.Directional.weak_fixed, BMSZ.Theory.GoodIntegral.Directional.VectorDerivatives.target, BMSZ.Theory.GoodIntegral.Directional.SmallSections.weak_action}
+  \lean{BMSZ.Theory.GoodIntegral.Induced.smooth, BMSZ.Theory.GoodIntegral.Induced.complete}
+  \leanok
+  \uses{lem:gi_translated_jets,prop:gi_compact_differences,prop:good_integral_jet_words,lem:good_integral_pointwise,thm:gi_sw_space,prop:go_enveloping}
+  On each of the chosen small sections, right translation is
+  strongly continuous. Its differential extends to the complex
+  enveloping algebra of the Lie algebra of the given cover.
+  The resulting smooth representation has the original complete
+  section space as its underlying space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let \(R\) be right translation on the ambient vector
+  sections. For a product chart \(u\) of one-parameter
+  subgroups and a section \(w\), a defining seminorm \(p\)
+  is the supremum of jets on a compact set over the polar
+  of a fibre seminorm. The translated jets form a smooth
+  function \(v\) into the corresponding space of bounded
+  continuous functions. In particular
+  \[
+    p(R(u(x))w-R(u(y))w)\ \leq\ \|v(x)-v(y)\|.
+  \]
+  Hence the orbit map is continuous in this chart. The local
+  right inverse of the matrix chart gives continuity at the
+  identity of the cover. Translation gives it everywhere.
+
+  The compact difference quotients give a continuous operator
+  \(D\) for each one-parameter subgroup \(d\), with the
+  derivative verified against every point evaluation followed
+  by a fibre functional. Right translation moves the derivative
+  test to every \(t\), with derivative vector \(R(d(t))Dw\).
+  This vector is continuous in \(t\). The pointwise derivative
+  test in Lemma~\ref{lem:good_integral_pointwise} therefore
+  applies to every continuous functional.
+
+  The left equivariance operators commute with \(R\).
+  Testing the derivative after each of these operators shows
+  that \(D\) preserves their common fixed space. Extend a
+  functional on this closed subspace by Hahn--Banach to obtain
+  the same derivative test there. Now apply
+  Proposition~\ref{prop:go_enveloping}. The right uniformity
+  of the additive group is the original complete uniformity.
+\end{proof}
+
+\begin{proposition}[The joined parameter]
+  \label{prop:wind_parameter}
+  \lean{BMSZ.Theory.GoodIntegral.Induced.shift, BMSZ.Theory.GoodIntegral.Induced.linear, BMSZ.Theory.GoodIntegral.Induced.linear_point, BMSZ.Theory.GoodIntegral.Induced.block}
+  \lean{BMSZ.Theory.GoodIntegral.Induced.negative, BMSZ.Theory.GoodIntegral.Induced.absolute_shift, BMSZ.Theory.GoodIntegral.Induced.last_weight, BMSZ.Theory.GoodIntegral.Induced.lowered_last, BMSZ.Theory.GoodIntegral.Induced.half_shift, BMSZ.Theory.GoodIntegral.Induced.two_copies}
+  \lean{BMSZ.Theory.GoodIntegral.Induced.rows, BMSZ.Theory.GoodIntegral.Induced.rows_perm, BMSZ.Theory.GoodIntegral.Induced.full_spectrum, BMSZ.Theory.GoodIntegral.Induced.absolute, BMSZ.Theory.GoodIntegral.Induced.joined_squares, BMSZ.Theory.GoodIntegral.Induced.joined_center}
+  \lean{BMSZ.Theory.GoodIntegral.Induced.targetRows, BMSZ.Theory.GoodIntegral.Induced.dimension, BMSZ.Theory.GoodIntegral.Induced.rank}
+  \leanok
+  \uses{lem:ten_neutral}
+  Let \(x\) be the preceding dual partition and \(\lambda_x\)
+  its half-neutral parameter. In the notation of (7.21) put
+  \(t=\tfrac12\) for \(s=C^*\), \(t=-\tfrac12\) for
+  \(s=D^*\) and \(t=0\) otherwise. Put
+  \[
+     \nu_b=\bigl((\kappa-1-2i)/2+t\bigr)_{0\le i<\kappa},
+     \qquad \nu_g=\lambda_x .
+  \]
+  The concatenation has the absolute rank of \(U\). On the
+  center of the full classical group it evaluates like the
+  half-neutral parameter of the partition formed from \(x\)
+  by adjoining the rows
+  \[
+    (\kappa,\kappa) \quad(t=0),\qquad
+    (\kappa+1,\kappa-1) \quad(|t|=\tfrac12).
+  \]
+  Omit zero rows and sort. When \(\kappa=0\) adjoin no rows.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use twice the weights and write
+  \(S_m=(m-1,m-3,\ldots,1-m)\). The absolute weights of
+  \(S_m+1\) and \(S_m-1\) agree by reversal and negation.
+  For \(m>0\), the string \(S_{m+1}\) consists of
+  \(S_m+1\) followed by \(-m\), while \(S_m-1\) consists
+  of \(S_{m-1}\) followed by the same \(-m\). Thus the
+  two adjoined rows contribute two copies of the absolute
+  weights of \(2\nu_b\). The unshifted case gives the same
+  conclusion directly.
+
+  Apply Lemma~\ref{lem:ten_neutral} to both partitions.
+  Their total sizes differ by \(2\kappa\), so the extra zero
+  in odd dimension cancels. Equating multiplicities and
+  cancelling the factor two gives equal multisets of squares
+  after division by two. The center uses precisely these
+  squares. Finally the defining dimension increases by
+  \(2\kappa\) and the rank by \(\kappa\).
+\end{proof}
+
+\begin{theorem}[Canonical support frames on the selected rows]
+  \label{thm:wind_chosen}
+  \lean{BMSZ.Theory.GoodIntegral.Induced.frame, BMSZ.Theory.GoodIntegral.Induced.id_realizes, BMSZ.Theory.GoodIntegral.Induced.Coordinates, BMSZ.Theory.GoodIntegral.Induced.stage, BMSZ.Theory.GoodIntegral.Induced.model, BMSZ.Theory.GoodIntegral.Induced.native}
+  \lean{BMSZ.Theory.GoodIntegral.Induced.actual, BMSZ.Theory.GoodIntegral.Induced.label, BMSZ.Theory.GoodIntegral.Induced.realizes, BMSZ.Theory.GoodIntegral.Induced.central, BMSZ.Theory.GoodIntegral.Induced.support_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.CenterAt, BMSZ.Theory.GoodIntegral.Actual.NativeCenter, BMSZ.Theory.GoodIntegral.Actual.NativeCenters, BMSZ.Theory.GoodIntegral.Actual.weak_sections, BMSZ.Theory.GoodIntegral.Actual.nativeFrames, BMSZ.Theory.GoodIntegral.Actual.native_support}
+  \leanok
+  \uses{lem:wind_action,prop:wind_parameter,lem:wsel_frame,prop:wsel_scope}
+  Fix Harish-Chandra coordinates on the actual enveloping
+  algebra of each required \(U\), independently of the natural
+  character. Then the chosen section actions furnish the frames
+  of Proposition~\ref{prop:wsel_scope}. The associated-variety
+  statement for each frame is exactly the matrix inclusion on
+  this section space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At a row with a strict predecessor use the sections of
+  Lemma~\ref{lem:wsel_frame}. Equip them with the smooth
+  action of Lemma~\ref{lem:wind_action}. Use the given finite
+  cover of \(U\), its matrix velocities, the annihilator of the
+  compact-finite vectors for this action and the cycle relation
+  on the doubled orbit. The rows of
+  Proposition~\ref{prop:wind_parameter} have the requisite
+  dimension. The induction frame uses the same plane \(P\),
+  the one column of height \(\kappa\) for the zero linear
+  orbit in (9.33), and the preceding orbit for the residual
+  block. The identity map gives the continuous equivariant
+  surjection. Expanding the support statement now gives the
+  claimed equality of conditions.
+\end{proof}
+
+The two classical inputs on the frame are separate. The
+Harish-Chandra formula for normalized parabolic induction uses
+the characters in (7.21), including the square roots on the
+two quaternionic groups. Proposition~\ref{prop:wind_parameter}
+computes the resulting central evaluation. The upper inclusion
+for the associated variety of a normalized induction is the
+other input. Constructing the frame prescribes neither its
+good filtration nor the multiplicities of the real cycles.
