@@ -1,0 +1,176 @@
+\chapter{The residual support bound in type \(C^*\)}
+\label{chap:wavefront_residual}
+
+Use the notation of Theorem~\ref{thm:wq_direct} and suppose
+the row is of type \(C^*\). Let \(n\) be the dimension of the
+initial defining space, \(N\) that of the first target, and set
+\(\kappa=N-n\). The final defining space has dimension \(2N-n\).
+Let \(\lambda\) be the column list for the preceding orbit.
+For a list \(c\), write \(r_a(c)=\sum_{i>a}c_i\), with indices
+starting at one. We bound the rank of \(T^a\) by \(r_a(c)\)
+at every matrix point of graded support.
+
+\begin{lemma}[The two smaller lifts]
+  \label{lem:wres_lower}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.fock_power, BMSZ.Theory.GoodIntegral.Residual.column}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.first_power, BMSZ.Theory.GoodIntegral.Residual.twice_power}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.compare, BMSZ.Theory.GoodIntegral.Residual.lower}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.sum, BMSZ.Theory.GoodIntegral.Residual.sum_quotient, BMSZ.Theory.GoodIntegral.Residual.lower_quotient}
+  \leanok
+  \uses{lem:family_completion_first,thm:family_lower,lem:theta_transport,thm:orbit_doubling,lem:family_padding}
+  For every lower signature in Lemma 7.9(d), the double full
+  lift through dimension \(N-2\) satisfies the rank bounds
+  for the doubled orbit. So does any Hausdorff equivariant
+  quotient of their finite sum with separating dual.
+\end{lemma}
+\begin{proof}
+  \leanok
+  We need only containment of support. A power of the ideal
+  of the rank conditions for \(\lambda\) annihilates the
+  graded source. In the Fock calculation the pullback of the
+  target ideal lies in the radical of the extended source
+  ideal. Finite generation gives a single power contained
+  in that ideal. Apply the resulting power estimate to the
+  two successive graded surjections, first to the oscillator
+  quotient and then to the graded full lift. For a lift
+  from dimension \(d\) to dimension \(d'\ge d\), this
+  calculation prepends \(d'-d\) to the list of bounds.
+  It uses the identities for powers of the two moment maps,
+  which apply even if this new list is unordered.
+
+  Apply the calculation with \(d=n\) and \(d'=N-2\), and
+  then with \(d=N-2\) and \(d'=2N-n\). The resulting list is
+  \[
+    c=(\kappa+2,\kappa-2,\lambda).
+  \]
+  Here \(N-2\ge n\), including equality. For the doubled
+  list \(b=(\kappa,\kappa,\lambda)\) we have
+  \(r_1(c)=r_1(b)-2\) and \(r_a(c)=r_a(b)\) for \(a=0\)
+  and for all \(a\ge2\). A zero final column, if present,
+  leaves these equalities unchanged. This proves the required
+  inequalities. For the sum take the sum filtration. At a
+  point outside every summand's support, multiply the
+  individual denominators killing the components of a
+  graded vector. This product is still outside the prime
+  and kills the vector. The image filtration on a quotient
+  gives a graded surjection by compact averaging, so the
+  same bounds hold there.
+\end{proof}
+
+\begin{lemma}[The image and its closure]
+  \label{lem:wres_ker}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.lift_vector, BMSZ.Theory.GoodIntegral.Residual.through_finite}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.extension, BMSZ.Theory.GoodIntegral.Residual.closed_term}
+  \leanok
+  \uses{prop:compare_exact,lem:tests_closed}
+  Let \(J:T\to Y\) be an equivariant continuous map to
+  the small induced representation with its compact test
+  pairing and a good filtration. Suppose \(T\) has a weak
+  reading at \(\lambda_2\). If \(Y/\overline{J(T)}\)
+  admits a good filtration satisfying the rank bounds at
+  \(\lambda_2\), then \(Y\) satisfies the same bounds.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Give the kernel of the quotient map the intersection
+  filtration and the quotient its image filtration.
+  The closed kernel is invariant. Differentiating the
+  action preserves it, and the two filtrations are good.
+  Every \(K\)-finite vector \(y\) of the kernel belongs
+  to \(J(T)\). Indeed a reproducing coefficient for \(y\)
+  has finite dimensional image on \(Y\) by the compact
+  pairing. Its image of \(J(T)\) is therefore closed and
+  contains \(y\) by continuity and reproduction. Choose
+  a preimage of \(y\) and average it with a coefficient
+  reproducing \(y\) to obtain a \(K\)-finite preimage in \(T\).
+  Thus the image filtration from \(T\) exhausts the
+  \(K\)-finite vectors of the kernel. Its graded module
+  is a quotient of the graded module of \(T\). Independence
+  of good filtration now bounds the kernel with its
+  intersection filtration. The graded short exact sequence
+  gives the assertion for \(Y\).
+\end{proof}
+
+\begin{proposition}[Passage through the residual sequence]
+  \label{prop:wres_quot}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.inclusion, BMSZ.Theory.GoodIntegral.Residual.inclusion_range, BMSZ.Theory.GoodIntegral.Residual.stable}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.tracks, BMSZ.Theory.GoodIntegral.Residual.outgoing, BMSZ.Theory.GoodIntegral.Residual.inclusion_closed, BMSZ.Theory.GoodIntegral.Residual.exact_at}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.incoming, BMSZ.Theory.GoodIntegral.Residual.descend, BMSZ.Theory.GoodIntegral.Residual.residual_bound}
+  \leanok
+  \uses{lem:wres_lower,lem:wres_ker,lem:wfull_twice,prop:wfull_onto,thm:tests_third,prop:wq_integral}
+  Assume the exact sequence of Lemma 7.9(d) and the
+  preceding row's marked reading. If the small representation
+  \(Y\) has a good filtration and the quotient presentation
+  of Proposition~\ref{prop:wq_integral}, then \(Y\) satisfies
+  the bounds for \(\lambda_2\).
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write \(D\) for the Siegel series and \(f,p\) for the
+  incoming and outgoing maps in the sequence
+  \[
+      \bigoplus_k D_k \xrightarrow{f} D
+        \xrightarrow{p} \bigoplus_r D'_r \longrightarrow 0 .
+  \]
+  Let \(P:X\widehat{\otimes}D\to Y\) be the integral
+  quotient. It is open and invariant under the diagonal
+  initial group \(A\). Restrict \(P(1\widehat{\otimes}f)\)
+  to each summand and factor through its full coinvariants.
+  The exchange of the two lifts and the finite decomposition
+  of the completed tensor product give a \(U\)-map
+  \(J:\bigoplus_k T_k\to Y\) whose range contains that of
+  \(P(1\widehat{\otimes}f)\). The \(T_k\) are those of
+  Lemma~\ref{lem:wfull_twice}.
+
+  Set \(Z=Y/\overline{\operatorname{im}J}\).
+  The composite from \(X\widehat{\otimes}D\) to \(Z\)
+  kills the closure of the image of \(1\widehat{\otimes}f\).
+  By the tensor kernel formula this closure is the kernel
+  of the open surjection \(1\widehat{\otimes}p\). The
+  descended map is still onto and \(A\)-invariant. Taking
+  Hausdorff coinvariants and exchanging the two lifts as
+  in Theorem~\ref{thm:tests_third} gives an equivariant
+  surjection from the sum of the smaller double full lifts
+  onto \(Z\). Lemma~\ref{lem:wres_lower} supplies its rank
+  bounds. Apply Lemma~\ref{lem:wres_ker} and the reading
+  of Lemma~\ref{lem:wfull_twice}. This argument needs
+  neither injectivity after taking coinvariants nor
+  closedness of \(\operatorname{im}J\).
+\end{proof}
+
+\begin{theorem}[One character comparison in all types]
+  \label{thm:wres_all}
+  \lean{BMSZ.Theory.GoodIntegral.Residual.natural, BMSZ.Theory.GoodIntegral.Residual.stage, BMSZ.Theory.GoodIntegral.Residual.vector}
+  \lean{BMSZ.Theory.GoodIntegral.CharacterInputs.full}
+  \leanok
+  \uses{prop:wres_quot,lem:wass_move,prop:wass_read,thm:wass_packet}
+  The one-family comparison of Theorem~\ref{thm:wass_packet}
+  can be made without any separate support computation,
+  including for \(C^*\). It suffices to give a preceding
+  history, induced representations with good filtrations,
+  the Schmid--Vilonen comparisons and the top dimensional
+  induction identity, realizing every natural character
+  on the specified flag.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a direct row use Lemma~\ref{lem:wass_move}. In type
+  \(C^*\) there is a unique natural character. Take its
+  small section model on the open orbit. Equality of
+  section values gives an equivariant isomorphism with the
+  chosen member of the family. Transfer that member's good
+  filtration to the small section model along the inverse
+  isomorphism. Use the marked reading and growth estimate
+  of the strict predecessor to apply
+  Proposition~\ref{prop:wres_quot} there. Transfer the
+  resulting support control back to the family member.
+  Proposition~\ref{prop:wass_read} now reads the required
+  signed cycle at each parameter, on this same history.
+  The calculation uses no assertion of Theorem 10.9 for
+  the row being proved.
+\end{proof}
+
+The short exact sequence for the degenerate principal
+series and the two character comparisons remain external
+inputs. No induced support bound or equality of cycles
+for the integral quotient is included among them.

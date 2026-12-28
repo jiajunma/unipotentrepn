@@ -8,7 +8,7 @@ the same group models, and the same choice of flag at each row.
 
 \begin{lemma}[Deleting the exceptional case]
   \label{lem:sg_registered_scope}
-  \lean{BMSZ.Theory.SiegelRegistered.endpoint, BMSZ.Theory.SiegelRegistered.verified, BMSZ.Theory.SiegelRegistered.verified.rallis, BMSZ.Theory.SiegelRegistered.close, BMSZ.Theory.SiegelRegistered.trim, BMSZ.Theory.SiegelRegistered.close_mem, BMSZ.Theory.SiegelRegistered.trim_mem, BMSZ.Theory.SiegelRegistered.extended, BMSZ.Theory.SiegelRegistered.restore}
+  \lean{BMSZ.Theory.SiegelRegistered.endpoint, BMSZ.Theory.SiegelRegistered.EndpointData, BMSZ.Theory.SiegelRegistered.verified, BMSZ.Theory.SiegelRegistered.verified.rallis, BMSZ.Theory.SiegelRegistered.close, BMSZ.Theory.SiegelRegistered.trim, BMSZ.Theory.SiegelRegistered.close_mem, BMSZ.Theory.SiegelRegistered.trim_mem, BMSZ.Theory.SiegelRegistered.extended, BMSZ.Theory.SiegelRegistered.restore}
   \uses{thm:sg_fourier_rallis}
   \leanok
   Let $E$ consist of the $C^*$ problems with $\sum x_i=2$.
@@ -23,8 +23,10 @@ the same group models, and the same choice of flag at each row.
   Preserve all the other entries. On the complement of $E$ invoke
   the smaller ledger. On $E$ apply Theorem~\ref{thm:sg_fourier_rallis}
   to the supplied models. Equivalently, any ledger can be extended by
-  all endpoint problems with these models. Both constructions are
-  explicit and install no global typeclass instance.
+  all endpoint problems with these models. The same extension also
+  accepts the closed-image theorem for the ambient group. In this
+  second case use Theorem~\ref{thm:gi_circle_rallis}. Both
+  constructions are local.
 \end{proof}
 
 \begin{proposition}[Inputs on the actual flag]
@@ -39,10 +41,10 @@ the same group models, and the same choice of flag at each row.
   condition of Proposition~\ref{prop:gi_native_flag} over $\widehat D$
   has precisely the following two cases.
   \begin{enumerate}
-    \item On $E$, one realization of the scalar sections on that flag
-      must carry the Harish-Chandra data of
-      Theorem~\ref{thm:sg_fourier_rallis}. The canonical normalized
-      sections can be used.
+    \item On $E$, supply either the Harish-Chandra data of
+      Theorem~\ref{thm:sg_fourier_rallis} on a scalar realization
+      or the closed-image theorem on the ambient group.
+      The canonical normalized sections can be used.
     \item Off $E$, one realization on that flag must belong to $S$.
   \end{enumerate}
   The group models, Howe registrations, Lie algebra actions and
@@ -86,10 +88,12 @@ the same group models, and the same choice of flag at each row.
 \end{proof}
 
 The external Rallis theorem is thus confined to $S\setminus E$.
-The exceptional input still includes the dense compact-finite modules
+The Fourier proof at the exceptional point uses the dense compact-finite modules
 with their two root actions, realization of invariant submodules on
 the upper side, globalization of algebraic intertwiners, closed images
 and detection of nonzero closed submodules by compact-finite vectors.
+The alternative in Theorem~\ref{thm:gi_circle_rallis} only needs
+closed images and uses the actual two vacuum vectors.
 The original simplicity hypothesis on the upper full theta quotients
 and the other classical inputs of
 Theorem~\ref{thm:gi_open_packet} remain in force.

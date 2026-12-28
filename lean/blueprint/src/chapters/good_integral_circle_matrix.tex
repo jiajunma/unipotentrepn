@@ -1,0 +1,76 @@
+\chapter{The actual split torus at the quaternionic endpoint}
+\label{chap:gi_circle_matrix}
+
+We compute the infinitesimal action in the normalized scalar section
+space of JAMS Lemma~7.9(d), for $C^*$ and $k=2$. Write $X$ for the
+complex induction plane and $L$ for the grading operator, with
+$L^2=-1$. The ambient group has type $D^*$. Set $\chi=\det_{+}$ on
+its maximal compact $K$, using the positive grade of complex
+dimension two. The compact picture contains $e_n=\chi^n$ for every
+$n\in\mathbb Z$, by Lemma~\ref{lem:sg_fourier_powers}.
+
+\begin{lemma}[Rotations and the Siegel factor]
+  \label{lem:gi_circle_block}
+  \uses{lem:sg_seed_slice,lem:sg_circle_grade,lem:sg_fourier_kernel,lem:sg_normalized_power}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.scalar_minus, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.scalar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.scalar_inv, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.inverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.block}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.re_phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.im_phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.conj_phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.phase_ne, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.turn, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.unit, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.square, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.re_turn, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.im_turn}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.axis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.axis_rep, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.direction, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.square_root, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.axis_block, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.factor}
+  \leanok
+  On $X\oplus LX$ let $a_t$ scale the factors by $e^t,e^{-t}$.
+  This defines a continuous one-parameter subgroup of the given group.
+  For $z=x+iy$ on the unit circle take a compact element $k_z$ acting
+  by $z$ on the positive grade. Set
+  \[
+    \lambda=e^{-t}x+i e^t y,\qquad w=\lambda/|\lambda|.
+  \]
+  Then $k_za_t=p k_w$ with $p$ in the Siegel parabolic and
+  $p|_X=|\lambda|^{-1}\operatorname{id}$. Its normalized scalar
+  character equals $|\lambda|^{-2}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the square of the dilation at $t/2$. The defining map is
+  faithful in this type, so the lift is multiplicative in the
+  additive parameter. On the opposite grade $k_z$ acts by
+  $\bar z$, by the quaternionic structure. Applying the two actions
+  to $v-iLv$ and $v+iLv$ gives $k_zv=xv+yLv$.
+  Thus $a_t k_w^{-1}v=|\lambda|^{-1}k_z^{-1}v$ for $v\in X$.
+  The product $k_za_t k_w^{-1}$ stabilizes $X$. At $k=2$ the
+  normalized character is the complex determinant of this
+  restriction, which gives the stated value.
+\end{proof}
+
+\begin{proposition}[Infinitesimal action on the determinant powers]
+  \label{prop:gi_circle_derivative}
+  \uses{lem:gi_circle_block,lem:sg_fourier_powers,thm:good_integral_product}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.phase_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.phase_diff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.diff_aux, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.mode, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.exists_mode, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.at_rotation}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.coefficient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.derivative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.cancel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.ascending, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.all_modes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.propagate}
+  \leanok
+  For right translation $\pi$ on the normalized scalar series,
+  \[
+    \left.\frac{d}{dt}\right|_0 \pi(a_t)e_n
+      =(n+1)e_{n+1}+(1-n)e_{n-1}
+  \]
+  weakly against all continuous linear functionals. Every closed
+  invariant subspace containing $e_1,e_{-1}$ contains $e_n$ for
+  all $n\ne0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At $k_z$ the compact determinant equals $z^2$. By the preceding
+  factorization,
+  \[
+    (\pi(a_t)e_n)(k_z)=
+      \frac{(\lambda/\bar\lambda)^n}{\lambda\bar\lambda}.
+  \]
+  The derivative of $\lambda$ at zero is $-\bar z$. Differentiation
+  gives $(n+1)(z^2)^{n+1}+(1-n)(z^2)^{n-1}$.
+  Every compact determinant value has a unit square root. All sections
+  are constant on its fibres, so these point evaluations determine the
+  weak derivative already furnished by Theorem~\ref{thm:good_integral_product}.
+  For a closed invariant subspace, evaluate the derivative against
+  the continuous dual of the quotient. Those evaluations vanish, so
+  the derivative belongs to the subspace. The coefficient of $e_0$
+  vanishes in both derivatives at $n=\pm1$. Induction on each side
+  now gives all nonzero modes.
+\end{proof}

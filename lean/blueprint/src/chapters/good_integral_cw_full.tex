@@ -1,0 +1,157 @@
+\chapter{Closed images from extension on compact-finite vectors}
+\label{chap:good_integral_cw_full}
+
+\begin{definition}[Classical inputs at one real group]
+  \label{def:gi_cw_full}
+  \uses{def:gi_cw,def:family_globalization}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Fullness, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.LiftMultiplicity}
+  \leanok
+  Fix $R$ and its maximal compact $K$. For the modules in $\mathcal C(R)$,
+  use the infinitesimal directions of the matrix group, lifted through
+  its finite covering. Write $\mathrm{Full}(R)$ for the extension
+  principle of Definition~\ref{def:family_globalization} on this family.
+  A map from the compact-finite vectors of a closed invariant subspace
+  to those of a Hausdorff quotient, intertwining $K$ and the infinitesimal
+  directions, extends continuously to the two globalizations.
+
+  Write $\mathrm{Mult}(R)$ for finite multiplicity of each irreducible
+  $K$-type in the full lift of the trivial representation for each of the
+  specified oscillator diagrams with phase data and target $R$.
+  These two statements are classical inputs.
+  A module has the finite-rank property if convolution against each
+  continuous right $K$-finite kernel has finite-dimensional image.
+  Our convention is
+  \[
+    T_\kappa v=\int_K\kappa(k)\,\pi(k^{-1})v\,dk .
+  \]
+\end{definition}
+
+\begin{lemma}[Lifting compact-finite vectors]
+  \label{lem:gi_cw_finite_lift}
+  \uses{def:gi_cw_full,lem:gi_cw_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.weak_average, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.admits, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.finite_lift}
+  \leanok
+  Suppose $p:X\to Y$ is a continuous intertwiner in $\mathcal C(R)$
+  and $Y$ has the finite-rank property. Every $K$-finite vector in
+  the closure of $p(X)$ lies in $p(X)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For such a vector $y$, choose a reproducing kernel with
+  $T_\kappa y=y$. Take a finite-dimensional subspace $S$ containing
+  $T_\kappa Y$. The subspace $N=S\cap p(X)$ is closed.
+  Weak integration commutes with $p$, so $T_\kappa p(X)\subset N$.
+  For every continuous linear functional on $Y/N$, its composite with
+  the quotient map and $T_\kappa$ is continuous by uniform boundedness
+  on the compact integration domain. It vanishes on $p(X)$ and hence
+  at $y$. Separation on the Hausdorff quotient gives $y\in N$.
+\end{proof}
+
+\begin{proposition}[Admissibility on the target suffices]
+  \label{prop:gi_cw_admissible_images}
+  \uses{lem:gi_cw_finite_lift,prop:family_globalization_closed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.section_diff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.lift_diff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.twist_diff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.pair_diff}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.differential, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.native, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.trivial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.images}
+  \leanok
+  Assume $\mathrm{Full}(R)$. A continuous intertwiner as in
+  Lemma~\ref{lem:gi_cw_finite_lift} has closed image.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The scalar compact picture gives weak derivatives along the lifted
+  matrix directions. Uniqueness after evaluation by continuous linear
+  functionals gives linearity. On the full lift the derivative of the
+  oscillator action descends to the coinvariants. The product rule gives
+  the derivative for a character twist. Finite products and closed
+  invariant subspaces inherit the derivatives. In the absence of any
+  covering data both generating cases are empty and only zero modules
+  occur.
+
+  Pass to $X/\ker p$ and $\overline{p(X)}$. The inverse on compact-finite
+  vectors exists by Lemma~\ref{lem:gi_cw_finite_lift}. The extension
+  principle gives a continuous inverse on the closure, by
+  Proposition~\ref{prop:family_globalization_closed}.
+\end{proof}
+
+\begin{corollary}[The targets in the Siegel comparison]
+  \label{cor:gi_cw_principal}
+  \uses{prop:gi_cw_admissible_images}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.scalar_multiplicity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.scalar_rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.coordinate}
+  \leanok
+  The upper sum, the lower maps to the reciprocal scalar series and
+  coordinate projections of closed subrepresentations of the sum of
+  scalar series have closed image under $\mathrm{Full}(R)$ alone.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For any finite-dimensional right translation invariant space $D$ of
+  continuous functions on $K$, evaluation at $1$ embeds the space of
+  $K$-maps from $D$ to a scalar section space in $D^*$. Indeed, right
+  translation recovers the value at each $k$ from that at $1$.
+  This gives finite multiplicities and hence the finite-rank property
+  for each scalar target. A finite sum preserves it.
+\end{proof}
+
+\begin{corollary}[All targets in the generated class]
+  \label{cor:gi_cw_howe}
+  \uses{prop:gi_cw_admissible_images,cor:gi_cw_principal}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.char_kernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Rank.twist, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Rank.range, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Rank.pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Rank.sub}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ModuleOf.rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.range, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Fullness.closed}
+  \leanok
+  Assuming $\mathrm{Full}(R)$ and $\mathrm{Mult}(R)$, every continuous
+  intertwiner in $\mathcal C(R)$ has closed image.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The additional multiplicity input gives the finite-rank property
+  for oscillator quotients. A twist multiplies the kernel by a continuous
+  character, whose translates span a line. For a finite product take
+  the product of the finite-dimensional image bounds. For a closed
+  invariant subspace intersect the ambient bound with the subspace.
+  Thus every target satisfies Proposition~\ref{prop:gi_cw_admissible_images}.
+\end{proof}
+
+\begin{lemma}[The lower targets]
+  \label{lem:gi_cw_actual_targets}
+  \uses{cor:gi_cw_principal,thm:gi_lower_tests}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.relations, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.projections, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.data}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.tested_rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.sum_rank}
+  \leanok
+  In type $C^*$ assume $\mathrm{Full}(R)$ and the smaller oscillator
+  tests when $k>2$. For any closed invariant relation between the first
+  principal factor and the lower sum, both coordinate projections have
+  closed image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The relation itself is a closed submodule of a product in
+  $\mathcal C(R)$. The principal target has the finite-rank property.
+  If $k>2$, each smaller oscillator model already gives admissibility
+  for the corresponding lower summand. If $k=2$, the lower space
+  is a line. Apply Proposition~\ref{prop:gi_cw_admissible_images} to
+  each projection.
+\end{proof}
+
+\begin{theorem}[The six Rallis comparisons on a fixed ambient group]
+  \label{thm:gi_cw_actual_rallis}
+  \uses{lem:gi_cw_actual_targets,thm:gi_closed_sequence,thm:sg_exclusion,prop:sg_length_model,lem:sg_length_axis,lem:sg_length_add,prop:sg_criterion_length,prop:sg_powers}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.by_full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.LowerFamily.at_two_full}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.rallis_of_bounds, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.rallis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.endpoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.direct}
+  \leanok
+  Fix the ambient group $R$ of a Siegel problem. Assume
+  $\mathrm{Full}(R)$ and the individual principal-series length bounds
+  at $R$. In type $C^*$ with $k>2$, retain the smaller oscillator tests.
+  Then JAMS Lemma~7.9(a)--(d) holds. This argument requires no independent
+  multiplicity hypothesis on the family of full lifts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In types $B,D$ use the closed coordinate projections of
+  Corollary~\ref{cor:gi_cw_principal} in the two-factor length estimate.
+  In the other types the length bound concerns just one factor.
+  Outside $C^*$ combine the upper closed image with separation and the
+  length criterion. For $C^*$ use Lemma~\ref{lem:gi_cw_actual_targets}
+  to form the integral transpose, then apply the residual sequence of
+  Theorem~\ref{thm:gi_closed_sequence}. At $k=2$ the only length bound
+  needed is three.
+\end{proof}

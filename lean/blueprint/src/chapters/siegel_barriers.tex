@@ -1,0 +1,169 @@
+\chapter{Scalar lines and the length of the symplectic series}
+\label{chap:siegel_barriers}
+
+For the $B$ and $D$ rows we give an alternative to the numerical
+hypothesis of Definition~\ref{def:sg_length_input}. We use the local
+compact types and Lie algebra calculation of Lee--Zhu,
+\emph{Degenerate principal series of metaplectic groups and Howe
+correspondence}, Section~4, equations (4.1)--(4.3).
+The calculation of the lengths from these data takes place in the
+actual Fréchet spaces of scalar sections.
+
+\begin{definition}[Shifted weights]
+  \label{def:sg_barrier_weight}
+  \lean{BMSZ.Theory.SiegelBarrier.Weight, BMSZ.Theory.SiegelBarrier.count, BMSZ.Theory.SiegelBarrier.value, BMSZ.Theory.SiegelBarrier.endpoint, BMSZ.Theory.SiegelBarrier.Cut, BMSZ.Theory.SiegelBarrier.cut}
+  \uses{def:sg_length_scalar,lem:sg_length_axis}
+  \leanok
+  Write $n=k-1$, with Lee--Zhu parameter $\sigma=0$. In the
+  genuine case $\alpha\in\{1,3\}$. For the linear group use
+  $\alpha=0$ for the trivial character and $\alpha=2$ for the
+  sign. In all cases $n+\alpha$ is odd.
+  Put $a=(n+\alpha+1)/2$. Index coordinates by $0\leq i<n$.
+  Replace the highest weight $2\lambda+(\alpha/2)\mathbf1$
+  by $x=2\lambda+a\mathbf1$. Thus $x$ is a weakly decreasing
+  integer tuple with every entry congruent to $a$ modulo two.
+  Write $t_r=2r+(a\bmod 2)$ for the possible scalar values in
+  $[0,n+1]$. Their number is
+  \[
+    b(n,a)=
+    \begin{cases}
+      \lfloor n/2\rfloor+1 & a\text{ odd},\\
+      \lfloor(n+1)/2\rfloor+1 & a\text{ even}.
+    \end{cases}
+  \]
+\end{definition}
+
+\begin{lemma}[One scalar in each component]
+  \label{lem:sg_barrier_cells}
+  \lean{BMSZ.Theory.SiegelBarrier.Up, BMSZ.Theory.SiegelBarrier.lower_free, BMSZ.Theory.SiegelBarrier.distance, BMSZ.Theory.SiegelBarrier.descend, BMSZ.Theory.SiegelBarrier.ascend}
+  \lean{BMSZ.Theory.SiegelBarrier.Linked, BMSZ.Theory.SiegelBarrier.transfer, BMSZ.Theory.SiegelBarrier.contract, BMSZ.Theory.SiegelBarrier.barrier, BMSZ.Theory.SiegelBarrier.scalar, BMSZ.Theory.SiegelBarrier.scalar_weight, BMSZ.Theory.SiegelBarrier.distinct, BMSZ.Theory.SiegelBarrier.cells}
+  \uses{def:sg_barrier_weight}
+  \leanok
+  Join $x$ to the dominant tuple $x+2e_i$ if $x_i\ne i$.
+  Each connected component contains a unique $t_r\mathbf1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the first allowed value $t=t_r$ such that $t\geq n$
+  or $x_t\leq t$. The last allowed value is at least $n$.
+  If $x_i>t$, then $i<t$. If $x_i<t$, then $i+1\geq t$,
+  since for $t\geq2$ minimality and parity give
+  $x_{t-2}\geq t$. Lower the last coordinate above $t$ by
+  two, or raise the first coordinate below $t$ by two.
+  Both operations preserve dominance and these inequalities.
+  In the first case $x_i>i+2$, and in the second $x_i<i$.
+  Each operation is therefore allowed, and
+  $\sum_i |x_i-t|$ strictly decreases. This proves existence.
+  For $i\equiv a\bmod 2$ the condition $x_i\leq i$ is constant
+  along an edge. If $t_r<t_s$, the test $i=t_r<n$ separates
+  the corresponding scalar tuples.
+\end{proof}
+
+\begin{lemma}[A compact type at a strict step]
+  \label{lem:sg_barrier_locate}
+  \lean{BMSZ.Theory.SiegelBarrier.Stable, BMSZ.Theory.SiegelBarrier.Simple, BMSZ.Theory.SiegelBarrier.simple_in, BMSZ.Theory.SiegelBarrier.witness, BMSZ.Theory.SiegelBarrier.finite_in}
+  \lean{BMSZ.Theory.SiegelBarrier.integrable, BMSZ.Theory.SiegelBarrier.pair, BMSZ.Theory.SiegelBarrier.definite, BMSZ.Theory.SiegelBarrier.shift, BMSZ.Theory.SiegelBarrier.adjoint}
+  \lean{BMSZ.Theory.SiegelBarrier.orthogonal, BMSZ.Theory.SiegelBarrier.locate}
+  \uses{lem:gi_cw_finite,lem:sg_model}
+  \leanok
+  Let $M\subsetneq N$ be closed invariant subspaces in a
+  normalized scalar factor. There exists a finite-dimensional
+  irreducible $K$-subspace $W\subset N$ with $W\not\subset M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:gi_cw_finite} applied to $N$ we can choose
+  a compact-finite vector in $N$ outside $M$. Its $K$-span
+  $V$ is finite-dimensional. Write $j$ for restriction to $K$.
+  The pairing
+  \[
+    (v,w)_K=\int_K\overline{j(v)(k)}\,j(w)(k)\,dk
+  \]
+  is positive definite by injectivity of $j$ and positivity
+  of Haar measure on nonempty open sets. Right invariance
+  implies $(kv,w)_K=(v,k^{-1}w)_K$. The map from $V$ to
+  the dual of $V\cap M$ given by this pairing is conjugate
+  linear and has nonzero kernel by dimension. The kernel
+  is $K$-stable and disjoint from $M$. A nonzero stable
+  subspace of least dimension in it gives $W$.
+\end{proof}
+
+\begin{definition}[The classical transition input]
+  \label{def:sg_barrier_input}
+  \lean{BMSZ.Theory.SiegelBarrier.first, BMSZ.Theory.SiegelBarrier.Coefficient, BMSZ.Theory.SiegelBarrier.rate, BMSZ.Theory.SiegelBarrier.Spectrum, BMSZ.Theory.SiegelBarrier.Parameter, BMSZ.Theory.SiegelBarrier.Transitions}
+  \uses{def:sg_barrier_weight,lem:sg_barrier_locate,lem:sg_scope_character}
+  \leanok
+  Write $D(V)$ for the complex span of the first Lie derivatives
+  of vectors of $V$. A derivative along a curve through the
+  identity is tested after applying every continuous linear
+  functional. The classical input labels each irreducible
+  compact subspace by a shifted weight. All subspaces of a
+  fixed scalar weight transform by the same compact character.
+  For a dominant neighbour $y=x\pm2e_i$ the input supplies
+  a compact subspace $W$ of weight $y$ and nonzero vectors
+  $v\in V$, $w\in W$ such that
+  \[
+    c(x,y)w\in D(V),\qquad c(y,x)v\in D(W),\qquad
+    c(x,y)=
+    \begin{cases}
+       i-x_i & y=x+2e_i,\\
+       x_i-i-2 & y=x-2e_i .
+    \end{cases}
+  \]
+  These inclusions use the images of the highest weight vectors
+  under $\mathfrak p_{\mathbb C}\otimes V\to I^\alpha(0)_K$
+  in Lee--Zhu (4.1)--(4.3). The input is local to each
+  adjacent pair and is an explicit hypothesis.
+\end{definition}
+
+\begin{proposition}[An upper bound without a length input]
+  \label{prop:sg_barrier_bound}
+  \lean{BMSZ.Theory.SiegelBarrier.first_le, BMSZ.Theory.SiegelBarrier.enter, BMSZ.Theory.SiegelBarrier.Spectrum.visible, BMSZ.Theory.SiegelBarrier.Spectrum.step, BMSZ.Theory.SiegelBarrier.Spectrum.same}
+  \lean{BMSZ.Theory.SiegelBarrier.Spectrum.support, BMSZ.Theory.SiegelBarrier.Spectrum.mono, BMSZ.Theory.SiegelBarrier.Spectrum.strict, BMSZ.Theory.SiegelBarrier.Spectrum.filtration, BMSZ.Theory.SiegelBarrier.Spectrum.length}
+  \lean{BMSZ.Theory.SiegelBarrier.axis, BMSZ.Theory.SiegelBarrier.shift_parameter, BMSZ.Theory.SiegelBarrier.width_eq, BMSZ.Theory.SiegelBarrier.bounds}
+  \uses{lem:sg_barrier_cells,lem:sg_barrier_locate,def:sg_barrier_input,lem:sg_types_line}
+  \leanok
+  The transition input implies the numerical upper bound
+  $b(n,a)$ on each individual scalar factor.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A closed invariant subspace containing $V$ contains $D(V)$.
+  Indeed continuous linear functionals on the quotient have
+  identically zero coefficients on the chosen vectors and
+  hence zero derivatives. These functionals separate the
+  quotient. On an allowed edge both coefficients are nonzero.
+  Irreducibility then gives $W$ from $V$ and conversely.
+  Consequently a compact type occurring in $N$ outside $M$
+  gives such a type at every point of its component.
+  Lemmas~\ref{lem:sg_barrier_locate} and~\ref{lem:sg_barrier_cells}
+  give a scalar type at each strict step. By
+  Lemma~\ref{lem:sg_types_line}, vectors of one compact character
+  in a scalar factor are proportional. Hence at least one
+  new scalar label occurs at each step. This proves the bound.
+\end{proof}
+
+\begin{theorem}[Sharpness and the comparison in Lemma 7.9(a)]
+  \label{thm:sg_barrier_sharp}
+  \lean{BMSZ.Theory.SiegelBarrier.rallis}
+  \lean{BMSZ.Theory.SiegelBarrier.total_chain, BMSZ.Theory.SiegelBarrier.total_two, BMSZ.Theory.SiegelBarrier.covers, BMSZ.Theory.SiegelBarrier.sharp_two}
+  \lean{BMSZ.Theory.SiegelBarrier.sum, BMSZ.Theory.SiegelBarrier.attained, BMSZ.Theory.SiegelBarrier.sharp, BMSZ.Theory.SiegelBarrier.exact_length}
+  \uses{prop:sg_barrier_bound,thm:sg_length_rallis,lem:sg_length_add,prop:gi_cw_images}
+  \leanok
+  Assume the transition input and the Casselman--Wallach
+  closed-image theorem. In rows $B,D$ the Rallis comparison
+  holds, and the length of each individual series is exactly
+  $b(n,a)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:sg_barrier_bound} supplies the bounds
+  for Theorem~\ref{thm:sg_length_rallis}. The successive
+  images of the $k+1$ upper oscillator summands yield a
+  strict filtration of the full direct sum of the two
+  scalar series. Project this filtration to the first
+  coordinate and pull it back to the second coordinate.
+  By Lemma~\ref{lem:sg_length_add} the resulting two strict
+  lengths have sum at least $k+1$. Their bounds have sum
+  exactly $k+1$, so both are attained.
+\end{proof}

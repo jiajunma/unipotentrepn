@@ -1,0 +1,100 @@
+\chapter{Principal series inputs on the ambient groups of the flags}
+\label{chap:gi_principal}
+
+\begin{proposition}[A comparison at one group]
+  \label{prop:gi_principal}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedAt, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedAt.relations, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedAt.coordinate}
+  \lean{BMSZ.Theory.SiegelLength.LengthAt, BMSZ.Theory.SiegelLength.factor_bound_at, BMSZ.Theory.SiegelLength.bounds_at, BMSZ.Theory.SiegelLength.by_bounds_at, BMSZ.Theory.SiegelLength.OnGroup, BMSZ.Theory.SiegelLength.OnGroup.rallis, BMSZ.Theory.SiegelLength.OnGroup.endpoint}
+  \leanok
+  \uses{thm:sg_length_rallis,thm:gi_cw_length,thm:sg_exclusion}
+  Let $Q$ be a normalized flag problem and $R$ its ambient group.
+  Restrict the length bound for one scalar series and the closed-image
+  theorem to $R$. The smaller compact tests on $Q$ suffice for its
+  Rallis comparison. At size two no smaller test is needed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the length bound to each character of the given stabilizer
+  using its own determinant block. In $B,D$ a coordinate projection
+  restricted to a closed invariant subspace has closed image by
+  the same theorem for $R$. Thus the two individual bounds add.
+  For the direct sum use the upper separation proved in
+  Theorem~\ref{thm:sg_exclusion}. In the quaternionic residual
+  case the source of each projection from the graph is a closed
+  invariant subspace of a product of two $R$-modules. Both target
+  spaces are $R$-modules in the same class. The same closed-image
+  theorem applies to these projections, to the upper sum and to
+  the lower maps for each reciprocal realization. Use the
+  smaller tests to prove simplicity and apply the closed-graph
+  argument of Theorem~\ref{thm:gi_cw_length}. At $k=2$ the
+  smaller family has trivial source, so the list of tests is empty.
+\end{proof}
+
+\begin{proposition}[Exact scope of the remaining principal series theorems]
+  \label{prop:gi_principal_groups}
+  \lean{BMSZ.LocalData.principalGroups, BMSZ.LocalData.scalarSeries, BMSZ.LocalAssumptions.closedRange, BMSZ.LocalAssumptions.principalLength}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.principalList, BMSZ.Theory.GoodIntegral.Actual.principal_iff, BMSZ.Theory.GoodIntegral.Actual.verified_group, BMSZ.Theory.GoodIntegral.Actual.from_group, BMSZ.Theory.GoodIntegral.Actual.endpoint_group, BMSZ.Theory.GoodIntegral.Actual.group_comparison, BMSZ.Theory.GoodIntegral.Actual.by_groups, BMSZ.Theory.GoodIntegral.Actual.empty_comparisons, BMSZ.Theory.GoodIntegral.Actual.no_other_groups}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.no_other_lengths, BMSZ.Theory.GoodIntegral.Actual.no_endpoint_length, BMSZ.Theory.GoodIntegral.Actual.of_groups}
+  \leanok
+  \uses{prop:gi_principal,prop:gi_pair_list,lem:sg_registered_scope,thm:gi_circle_rallis,prop:sg_scope_local}
+  For the normalized flags $Q_i$ with ambient groups $R_i$ let
+  \[
+     \mathcal R=\{R_i\mid i\text{ is a flag index}\},\qquad
+     \mathcal S=\{Q_i\mid Q_i\text{ is outside the }C^*
+        \text{ endpoint at }k=2\}.
+  \]
+  The principal series list requests precisely closed images for
+  the groups of $\mathcal R$ and the single-series bounds on
+  the specified scalar inductions for $\mathcal S$. The initial,
+  covering-pair and transfer lists require neither theorem.
+  None of the four lists asks for a Rallis comparison.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluating the two fields at a flag and unpacking the definitions
+  of $\mathcal R$ and $\mathcal S$ give inverse implications.
+  The other fields of this list are vacuous. In particular an
+  endpoint contributes no length bound. At such a flag use
+  Theorem~\ref{thm:gi_circle_rallis} on the actual upper map.
+  For every other flag restrict the length argument of
+  Proposition~\ref{prop:gi_principal} to its displayed scalar
+  factors as in Proposition~\ref{prop:sg_scope_local}. Use the
+  smaller compact tests from the covering-pair list. This supplies
+  the comparisons on the reduced list. The empty entries follow
+  from the definitions. The stronger group-wise length theorems
+  imply the required scalar bounds by specialization.
+\end{proof}
+
+
+\begin{theorem}[Haar integrals and the packet on the same flags]
+  \label{thm:gi_by_group}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.comparison_of_endpoint, BMSZ.Theory.GoodIntegral.Actual.Assembly.of_all_characters, BMSZ.Theory.GoodIntegral.Actual.by_characters}
+  \leanok
+  \uses{prop:gi_principal_groups,thm:wres_all,thm:gi_ambient,thm:wass_packet}
+  Take a catalog of real forms, its Lie models and weak categories.
+  Use the four local lists of Proposition~\ref{prop:gi_principal_groups}.
+  For each flag with an available predecessor, take the character
+  data of Theorem~\ref{thm:wres_all}. Both Haar forms have the
+  specified radicals and the Siegel comparison holds on every
+  chosen flag. The resulting fixed plan has the integral cycle
+  assertions of Theorem~\ref{thm:wass_packet}. On every admissible
+  classification row in the six non-type-A families, the packet
+  is finite, the algorithm counts its isomorphism classes and
+  the integral labels classify them. A simple genuine smooth
+  action as in Theorem~\ref{thm:gi_actual_main}, with compatible
+  differential and annihilator containing the stable maximal
+  ideal in (2.2), has a unique label and is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two Haar radical calculations of
+  Theorem~\ref{thm:gi_ambient} to the covering pairs on the
+  chosen flags. Proposition~\ref{prop:gi_principal_groups}
+  supplies the comparison on these very flags. For the preceding
+  action, the Lie model gives all required directions and smooth
+  globalization gives the compact topology. Theorem~\ref{thm:wres_all}
+  supplies the signed comparison for each natural character,
+  including the residual case. Assemble the charts as in
+  Theorem~\ref{thm:wass_packet}. The action and its differential
+  are unchanged, so the conclusion refers to the original ideal.
+\end{proof}

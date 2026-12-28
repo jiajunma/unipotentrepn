@@ -1,0 +1,66 @@
+\chapter{Character identities on the constructed vector sections}
+\label{chap:gi_family_list}
+
+\begin{lemma}[Filtrations on the chosen history]
+  \label{lem:gi_family_good}
+  \lean{BMSZ.Theory.GoodIntegral.NativeFiltration, BMSZ.Theory.GoodIntegral.NativeFiltration.direct, BMSZ.Theory.GoodIntegral.NativeFiltration.support}
+  \lean{BMSZ.Theory.GoodIntegral.characterFamily, BMSZ.Theory.GoodIntegral.character_vector, BMSZ.Theory.GoodIntegral.characterProblem, BMSZ.Theory.GoodIntegral.CharacterInputs.of_problem}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodAt, BMSZ.Theory.GoodIntegral.Actual.ResidualGood, BMSZ.Theory.GoodIntegral.Actual.all_good}
+  \leanok
+  \uses{thm:wind_chosen,thm:wq_direct,thm:wres_all,prop:gi_principal_groups}
+  For each flag with a preceding history fix one such history
+  and use the vector sections of Theorem~\ref{thm:wind_chosen}
+  for every natural character. Under the four local hypotheses of
+  Proposition~\ref{prop:gi_principal_groups}, good filtrations
+  exist on all the direct rows. If they exist on the $C^*$ rows
+  as well, every induced member satisfies the required support
+  bound. This extra condition on the residual rows asks only for
+  good filtrations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Theorem~\ref{thm:wq_direct} on the direct section spaces
+  and retain its good filtration. In type $C^*$ apply the
+  residual argument of Theorem~\ref{thm:wres_all} with the given
+  filtration. Index the family by the natural characters
+  themselves. Use the fixed vector sections, choosing one
+  filtration for each of them, and supply the source and
+  target real cycles separately. Every natural character is
+  realized at its own index.
+\end{proof}
+
+\begin{theorem}[The list of character problems]
+  \label{thm:gi_by_family}
+  \lean{BMSZ.LocalData.characterFamilies, BMSZ.LocalAssumptions.familySchmidVilonen, BMSZ.LocalAssumptions.topWavefront}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.onSections, BMSZ.Theory.GoodIntegral.Actual.familyList, BMSZ.Theory.GoodIntegral.Actual.family_iff, BMSZ.Theory.GoodIntegral.Actual.family_empty, BMSZ.Theory.GoodIntegral.Actual.family_le, BMSZ.Theory.GoodIntegral.Actual.family_inputs, BMSZ.Theory.GoodIntegral.Actual.on_families, BMSZ.Theory.GoodIntegral.Actual.by_families}
+  \leanok
+  \uses{lem:gi_family_good,thm:gi_by_group}
+  Retain the group data and four local lists in
+  Theorem~\ref{thm:gi_by_group}. Assume the residual good
+  filtration condition of Lemma~\ref{lem:gi_family_good}.
+  Supply the real character cycles on the preceding actions and
+  on their normalized inductions. Add a fifth list consisting
+  exactly of the corresponding problems on the constructed
+  sections. Its local hypotheses are equivalent to the
+  Schmid--Vilonen comparison on bounded members and the top
+  dimensional identity of Theorem~A.3 on these families.
+  Under these hypotheses all the conclusions of
+  Theorem~\ref{thm:gi_by_group} follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a flag with a predecessor, the previous lemma gives good
+  filtrations on the specified family. The local problem uses
+  the preceding filtration and the same isotropic subspace for
+  every character. Its definition takes a proof of existence
+  of the good filtrations, so proof irrelevance makes the
+  selected family independent of that proof. No problem enters
+  for a flag without a predecessor. Unpacking membership proves
+  both directions of the stated equivalence and minimality of
+  this list among lists containing all the specified problems.
+  The entries for induction frames, full parabolic comparisons
+  and Siegel series are empty. Apply the two identities at the
+  chosen history, then use the preceding lemma to cover all
+  natural parameters. These are precisely the character data
+  required by Theorem~\ref{thm:gi_by_group}.
+\end{proof}

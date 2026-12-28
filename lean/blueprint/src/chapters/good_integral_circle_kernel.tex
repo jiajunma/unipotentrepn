@@ -1,0 +1,61 @@
+\chapter{The endpoint comparison from the two vacuum lines}
+\label{chap:gi_circle_kernel}
+
+Continue with the actual scalar section space $I$ for $C^*$ and
+$k=2$, and put $\mu(x)=\int_K x(a)\,da$ in its compact realization.
+
+\begin{lemma}[Fourier testing in the smooth topology]
+  \label{lem:gi_circle_kernel}
+  \uses{prop:gi_circle_derivative,lem:sg_fourier_unique,lem:gi_cw_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.integrate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.project, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.projected, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.kernel}
+  \leanok
+  Every closed invariant subspace $N$ of $I$ containing $e_{\pm1}$
+  contains $\ker\mu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $x\in\ker\mu$. Integrate in the smooth section space against a
+  continuous power of the compact determinant. By left invariance
+  the resulting vector has compact values
+  \[
+    \int_K \chi(k)^n x(ak)\,dk
+      =\chi(a)^{-n}\int_K\chi(k)^n x(k)\,dk .
+  \]
+  For $n=0$ this vanishes. For $n\ne0$ it is a multiple of $e_{-n}$
+  and hence lies in $N$ by Proposition~\ref{prop:gi_circle_derivative}.
+  For every continuous linear functional $f$ on $I/N$, the continuous
+  function $k\mapsto f(\pi(k)x+N)$ therefore has zero Fourier
+  coefficients. It factors through $\chi$. Lemma~\ref{lem:sg_fourier_unique}
+  gives its vanishing at the identity. Separation on $I/N$ gives
+  $x\in N$.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma~7.9(d) at the endpoint]
+  \label{thm:gi_circle_rallis}
+  \uses{lem:gi_circle_kernel,lem:sg_rank_one_signs,prop:sg_circle_rallis,prop:sg_average,prop:sg_residual_line,prop:sg_frob_embedding,prop:sg_powers,cor:gi_cw_principal}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.vacuum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.first, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.zero_mean, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.kernel_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Circle.rallis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.FullAt.rank_one, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.ClosedAt.rank_one}
+  \leanok
+  Assume closedness of the upper intertwining maps. The two upper
+  lifts map isomorphically onto $\ker\mu$. The quotient in the
+  residual sequence is the line for the lower signature $(0,0)$.
+  In particular $\mathrm{Full}(R)$ suffices, with no assumption on
+  principal-series length or on a separate rank-one globalization.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The concrete Frobenius embeddings and compact separation give
+  an injective upper map $p$ with closed image. The two oscillator
+  vacuum classes are nonzero, of determinant weights $1$ and $-1$.
+  At each compact element the scalar section of such a weight is
+  its value at the identity times that determinant power. Injectivity
+  makes both coefficients nonzero, so Lemma~\ref{lem:gi_circle_kernel}
+  applies to the image of $p$.
+
+  Conversely $\mu\circ p$ is invariant. Averaging a source vector
+  over $K$ gives zero by the absence of fixed vectors on each
+  upper quotient. This forces $\mu\circ p=0$. The explicit lower
+  line and the invariant average now give the required quotient.
+  Corollary~\ref{cor:gi_cw_principal} supplies closedness under
+  the extension principle on the given group.
+\end{proof}
