@@ -6,8 +6,6 @@ noncomputable section
 namespace BMSZ.Theory
 open Module BMSZ.Orbit BMSZ.ClassicalSpace BMSZ.Cayley.KS
 open Analysis Analysis.SectionTen Analysis.SectionTen.Moment
-open Analysis.SectionTen.Moment.Cycle Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
-open Analysis.SectionTen.InductionStep BMSZ.Moment.Signed OrbitFibre OrbitFibre.Polarized
 open scoped Classical
 
 namespace WavefrontRow

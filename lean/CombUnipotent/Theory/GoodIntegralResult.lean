@@ -1,4 +1,6 @@
 import CombUnipotent.Theory.GoodIntegralPlan
+import CombUnipotent.Theory.GoodIntegralTowerAction
+import CombUnipotent.Theory.GoodIntegralTowerCompletion
 
 /-! # One invariant form on the prescribed action with its integral expansion -/
 
@@ -34,13 +36,15 @@ structure Computed (W : Actual u h t a Y) : Prop where
   growth : Controlled S.toClassicalGroup Y.V S.order (fun g x y ↦ W.form.B (u.pull Y g y) x)
   coefficient : ∀ g x y f, Expansion W.plan W.R.p x y f →
     W.form.B (u.pull Y g (W.data.i y)) (W.data.i x) = S.det g ^ t.2.val * f (W.move g)
+  products : W.Products
+  hilbert : W.HilbertProducts
   test : ∃ x f, Expansion W.plan W.R.p x x f ∧ 0 < (f 1).re ∧
     0 < (W.form.B (W.data.i x) (W.data.i x)).re
 
 theorem Actual.computed (W : Actual u h t a Y) : Computed W :=
   ⟨W.continuous,W.definite,W.invariant,W.normalization,
     coordinate_homeomorphism u W.R.position W.rows,W.growth,
-    fun g x y _ ↦ W.prescribed g x y,W.positive⟩
+    fun g x y _ ↦ W.prescribed g x y,W.products,W.hilbert_products,W.positive⟩
 
 theorem unique_computed (L : Labels S.rows s z → T.A)
     (hs : ∃! t, Nonempty (Actual u h t (L t) Y)) :

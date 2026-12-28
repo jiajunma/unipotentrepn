@@ -33,6 +33,7 @@ def onFlags [LocalAssumptions (core b)] [LocalAssumptions (testList b)] : LocalD
     oscillatorTests := (testList b).oscillatorTests
     principalGroups := (principalList b).principalGroups
     scalarSeries := (principalList b).scalarSeries
+    topFamilies := (familyList b t h (actualChoices b) c).topFamilies
     characterFamilies := (familyList b t h (actualChoices b) c).characterFamilies }
 
 def appears (p : LocalData → Prop) : Prop :=
@@ -51,6 +52,7 @@ def combinedList : LocalData :=
     fullLifts := fun u ↦ {r | appears b t h c (fun l ↦ r ∈ l.fullLifts u)}
     principalGroups := {R | appears b t h c (fun l ↦ R ∈ l.principalGroups)}
     scalarSeries := {P | appears b t h c (fun l ↦ P ∈ l.scalarSeries)}
+    topFamilies := {J | appears b t h c (fun l ↦ J ∈ l.topFamilies)}
     characterFamilies := {J | appears b t h c (fun l ↦ J ∈ l.characterFamilies)} }
 
 /-- The core has no entries that require previously chosen flags. -/

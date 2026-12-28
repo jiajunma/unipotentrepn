@@ -13,6 +13,7 @@ import CombUnipotent.Theory.GeneralLinearUnitaryModels
 import CombUnipotent.Theory.GoodUnitaryFairModels
 import CombUnipotent.Theory.SplitVogan
 import CombUnipotent.Theory.ParabolicComparison
+import CombUnipotent.Theory.WavefrontGermScope
 import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
 import CombUnipotent.Unitary.Series
@@ -69,6 +70,8 @@ structure LocalData where
   principalGroups : Set Analysis.SectionTen.InductionStep.ClassicalGroup := ∅
   oscillatorTests : Set GoodIntegral.OscillatorChoice.Rallis.Problem := ∅
   characterFamilies : Set ParabolicModel := ∅
+  topFamilies : Set ParabolicModel := ∅
+  germs : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
   scalarSeries : Set SiegelProblem := ∅
 
 /-- Only the actual continuous characters modulo the real Weyl group
@@ -153,7 +156,9 @@ class LocalAssumptions (D : LocalData) : Prop where
   /-- Comparison on each specified character family, at bounded members. -/
   familySchmidVilonen : ∀ J ∈ D.characterFamilies, J.SchmidVilonen
   /-- The character formula only. The integral proof supplies boundedness. -/
-  topWavefront : ∀ J ∈ D.characterFamilies, WavefrontRow.WavefrontEquation J
+  topWavefront : ∀ J ∈ D.topFamilies, WavefrontRow.WavefrontEquation J
+  /-- Separate local character expansions on the Levi and the ambient group. -/
+  asymptotics : ∀ R ∈ D.germs, R.Ordinary
 
 theorem LocalAssumptions.globalization {D : LocalData} [LocalAssumptions D]
     (S : Stage) (h : S ∈ D.globalizations) : GoodSobolev.Globalization S :=

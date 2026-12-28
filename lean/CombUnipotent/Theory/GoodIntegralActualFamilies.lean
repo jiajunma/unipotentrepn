@@ -33,6 +33,8 @@ the sections constructed from the preceding representation. -/
 def familyList : LocalData where
   characterFamilies := {J | ∃ (z : Available b t h F) (f : GoodAt b t h F z),
     onSections b t h F c z f = J}
+  topFamilies := {J | ∃ (z : Available b t h F) (f : GoodAt b t h F z),
+    onSections b t h F c z f = J}
 
 theorem family_iff :
     LocalAssumptions (familyList b t h F c) ↔

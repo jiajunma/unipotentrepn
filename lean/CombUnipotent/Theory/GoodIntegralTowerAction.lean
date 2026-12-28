@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.GoodIntegralActBound
-import CombUnipotent.Theory.GoodIntegralTowerIndependent
+import CombUnipotent.Theory.GoodIntegralTowerCutoff
 
 /-! # Haar products on the original action and its prescribed determinant twist -/
 
@@ -37,27 +37,25 @@ def Products : Prop :=
         W.form.B (u.pull Y g (W.data.i y)) (W.data.i x) =
           S.det g ^ t.2.val * ∫ a, L.K (W.move g) a ∂L.space.μ) ∧
       (∀ θ : ℝ, 0 ≤ θ → S.rows.length * θ < (W.plan.obj W.R.p).sig.kind.delta →
-        L.Bounded θ) ∧
-      ∀ (D : Set S.G), IsCompact D →
-        ∀ {ι : Type} {l : Filter ι} {r : ι → ℝ} {s : ι → List ℝ}, Tendsto r l atTop →
+        L.Bounded θ ∧ L.Envelope θ) ∧
+      ∀ {ι : Type} {l : Filter ι} {r : ι → ℝ} {s : ι → List ℝ}, Tendsto r l atTop →
           (∀ᶠ i in l, (s i).length = S.rows.length ∧ ∀ z ∈ s i, r i ≤ z) →
-          TendstoUniformlyOn (fun i g ↦ S.det g ^ t.2.val * F (s i) (W.move g))
-            (fun g ↦ W.form.B (u.pull Y g (W.data.i y)) (W.data.i x)) l D
+          TendstoUniformly (fun i g ↦ S.det g ^ t.2.val * F (s i) (W.move g))
+            (fun g ↦ W.form.B (u.pull Y g (W.data.i y)) (W.data.i x)) l
 
 theorem products : W.Products := by
   intro x y f hf
   obtain ⟨F,hF⟩ := hf.process
   obtain ⟨L,hL⟩ := joint_exists hF
-  refine ⟨F,L,hL,fun g ↦ ⟨hL.absolute _,?_⟩,fun θ hθ hd ↦ hL.bounded hθ hd,?_⟩
+  refine ⟨F,L,hL,fun g ↦ ⟨hL.absolute _,?_⟩,fun θ hθ hd ↦ ⟨hL.bounded hθ hd,hL.envelope hθ hd⟩,?_⟩
   · rw [hL.value,W.matrix]
-  intro D hk ι l r s hr hs
-  have hm : Continuous W.move := (coordinate_homeomorphism u W.R.position W.rows).1
-  have hl := independent hF hr hs (hk.image hm)
-  rw [Metric.tendstoUniformlyOn_iff] at hl ⊢
+  intro ι l r s hr hs
+  have hl := TowerBounds.uniform hF hr hs
+  rw [Metric.tendstoUniformly_iff] at hl ⊢
   intro ε hε
   filter_upwards [hl ε hε] with i hi
-  intro g hg
-  have e := hi (W.move g) ⟨g,hg,rfl⟩
+  intro g
+  have e := hi (W.move g)
   rw [dist_eq_norm] at e
   rw [W.matrix,dist_eq_norm,← mul_sub,norm_mul,norm_pow,
     show ‖S.det g‖ = 1 from (FinalTwist.determinant S).unit g,one_pow,one_mul]

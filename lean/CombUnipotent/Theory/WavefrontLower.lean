@@ -1,4 +1,7 @@
-import CombUnipotent.Theory.WavefrontMatrix
+import CombUnipotent.Cayley.Induction
+import CombUnipotent.Orbit.FullLevi
+import CombUnipotent.Orbit.LeviBound
+import CombUnipotent.Analysis.IntegralThetaRank
 
 /-! # Lower wavefront strata cannot enter the open induced shape -/
 
@@ -6,8 +9,6 @@ noncomputable section
 namespace BMSZ.Theory
 open Module BMSZ.Orbit BMSZ.ClassicalSpace BMSZ.Cayley.KS
 open Analysis Analysis.SectionTen Analysis.SectionTen.Moment
-open Analysis.SectionTen.Moment.Cycle Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
-open Analysis.SectionTen.InductionStep BMSZ.Moment.Signed OrbitFibre OrbitFibre.Polarized
 open scoped Classical
 
 namespace WavefrontRow
@@ -31,7 +32,14 @@ theorem power_shift (hN : RealElement hp.adapted.space N)
   have h' : HasColumns N' (jordanColumns N l) := fun i ↦ (ho.ranks i).symm.trans (hc i)
   have ht : T ∈ Levi.locus C P (jordanColumns N l) [finrank ℂ P] :=
     hp.locus_iff.mpr ⟨0,N',zero_columns rfl,hr.skew,h',X,hX,he⟩
-  exact ((scalar_flag ht.2).higher ht.1 j).trans_eq (hc j).symm
+  have hz : P.map T = ⊥ := by
+    apply le_bot_iff.mp
+    rintro _ ⟨x,hx,rfl⟩
+    have h : T.restrict ht.2.invariant = 0 := by simpa using ht.2.block.kill
+    exact congrArg Subtype.val (DFunLike.congr_fun h ⟨x,hx⟩)
+  have h := (Levi.bound ht.1 P 1 j 1).1
+  rw [show 1+(j+1) = j+2 by omega,pow_one,hz,finrank_bot,zero_add,add_zero] at h
+  exact h.trans_eq ((ht.2.residual j).trans (hc j).symm)
 
 /-- The first three columns may be changed by parity collapse. All
 higher powers in the induced shape recover the positive powers of
