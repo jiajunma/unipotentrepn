@@ -15,23 +15,24 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
+open GoodIntegral.OscillatorChoice.Rallis.CW
+
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b t h)
 variable [a : LocalAssumptions (core b)] [w : LocalAssumptions (testList b)]
 
 theorem without_factors (z : LocalAssumptions (onFlags b t h c)) :
     LocalAssumptions (SiegelCriterion.empty (scope b t h (actualChoices b))) where
   __ := z
-  closedRange := vacant.closedRange
-  principalLength := vacant.principalLength
+  characterIndependent _ e := z.characterIndependent _ (.inl e)
+  characterAdditive _ e := z.characterAdditive _ (.inl e)
   oscillatorModel := vacant.oscillatorModel
   familySchmidVilonen := vacant.familySchmidVilonen
   topWavefront := vacant.topWavefront
 
 theorem at_series (z : LocalAssumptions (onFlags b t h c)) :
-    LocalAssumptions (principalList b) where
-  __ := vacant
-  closedRange := z.closedRange
-  principalLength := z.principalLength
+    LocalAssumptions (principalList b) := by
+  rw [onFlags,Images.Ordinary.onAmbients_iff] at z
+  exact (principal_pair_iff b).mpr fun i ↦ z.2 _ ⟨i,rfl⟩
 
 theorem at_characters (z : LocalAssumptions (onFlags b t h c)) :
     LocalAssumptions (familyList b t h (actualChoices b) c) where
@@ -47,12 +48,13 @@ theorem on_flags_iff :
   refine ⟨fun z ↦ ⟨without_factors b t h c z,at_series b t h c z,
     at_characters b t h c z⟩,?_⟩
   rintro ⟨s,p,d⟩
-  exact { s with
-    closedRange := p.closedRange
-    principalLength := p.principalLength
+  rw [onFlags,Images.Ordinary.onAmbients_iff]
+  refine ⟨{ s with
     oscillatorModel := w.oscillatorModel
     familySchmidVilonen := d.familySchmidVilonen
-    topWavefront := d.topWavefront }
+    topWavefront := d.topWavefront },?_⟩
+  rintro _ ⟨i,rfl⟩
+  exact (principal_pair_iff b).mp p i
 
 omit a w in
 theorem single_iff :

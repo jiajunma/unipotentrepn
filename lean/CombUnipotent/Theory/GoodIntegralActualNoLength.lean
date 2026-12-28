@@ -20,7 +20,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 theorem restore_lengths {E : LocalData} (a : LocalAssumptions (omitLengths E)) :
     LocalAssumptions E :=
-  {a with principalLength := fun P _ ↦ SiegelLength.bounds_all P}
+  { __ := a }
 
 theorem omit_lengths_iff (E : LocalData) :
     LocalAssumptions (omitLengths E) ↔ LocalAssumptions E :=
@@ -28,11 +28,9 @@ theorem omit_lengths_iff (E : LocalData) :
 
 variable [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
 
-theorem principal_closed_iff :
-    LocalAssumptions (principalList b) ↔
-      ∀ i, OscillatorChoice.Rallis.CW.ClosedAt (actualChoices b i).problem.R := by
-  rw [principal_iff]
-  exact ⟨fun a i ↦ (a i).1,fun c i ↦ ⟨c i,fun _ ↦ SiegelLength.bounds_all _⟩⟩
+theorem principal_bounds (i : Index (forms b).stages) :
+    SiegelLength.Bounds (actualChoices b i).problem :=
+  SiegelLength.bounds_all _
 
 theorem principal_comparison
     (c : ∀ i, OscillatorChoice.Rallis.CW.ClosedAt (actualChoices b i).problem.R)

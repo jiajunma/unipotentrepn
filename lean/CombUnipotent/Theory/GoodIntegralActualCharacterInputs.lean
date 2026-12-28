@@ -1,5 +1,4 @@
 import CombUnipotent.Theory.GoodIntegralActualFinite
-import CombUnipotent.Theory.GoodIntegralOscillatorCWClassical
 import CombUnipotent.Theory.GoodIntegralActualNoLength
 
 /-! # Classification from ordinary characters and Howe pairings on the specified groups -/
@@ -26,9 +25,10 @@ variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
 open OscillatorChoice.Rallis.CW
 
-/-- Added characters live on the actual groups of the specified
-principal series. Their generated smooth categories enter once. -/
-def characterInputs := omitLengths (Images.replace (finiteInputs b t h c w r))
+/-- The doubled groups have already been used to form the sets of pairs
+and admissible characters. Their names and the optional transition rows can now be erased. -/
+def characterInputs : LocalData :=
+  { finiteInputs b t h c w r with principalGroups := ∅, scalarSeries := ∅ }
 
 theorem character_domains :
     let E := characterInputs b t h c w r
@@ -39,7 +39,7 @@ theorem character_domains :
 
 theorem character_recover (a : LocalAssumptions (characterInputs b t h c w r)) :
     LocalAssumptions (combinedList b t h c) :=
-  finite_recover b t h c w r (Images.restore _ (restore_lengths a))
+  finite_recover b t h c w r { __ := a }
 
 theorem theorem_2_1_by_characters [a : LocalAssumptions (characterInputs b t h c w r)]
     (hz : Counting.Form xs s z)
@@ -47,12 +47,20 @@ theorem theorem_2_1_by_characters [a : LocalAssumptions (characterInputs b t h c
     Application b t h c hz d (localProof := character_recover b t h c w r a) :=
   theorem_2_1_at b t h c hz d (localProof := character_recover b t h c w r a)
 
-variable (χ : Images.Distributions (finiteInputs b t h c w r))
+/-- Keep all original registrations, including those of the initial catalog.
+The extra ordinary characters below replace only the doubled-group tests. -/
+def beforeAmbients : LocalData :=
+  { finiteInputs b t h c w r with characters := D.characters }
+
+theorem recover_ambients :
+    Images.Ordinary.onAmbients (beforeAmbients b t h c w r) = finiteInputs b t h c w r := rfl
+
+variable (χ : Images.Ordinary.Distributions (beforeAmbients b t h c w r))
 
 /-- One can register ordinary distributions on all the ambient groups,
 without postulating independence on the finite-rank test subspace. -/
 def distributionInputs :=
-  omitLengths (Images.fullList (finiteInputs b t h c w r) χ)
+  omitLengths (Images.Ordinary.fullList (beforeAmbients b t h c w r) χ)
 
 theorem distribution_domains :
     let E := distributionInputs b t h c w r χ
@@ -62,7 +70,8 @@ theorem distribution_domains :
 
 theorem distribution_recover (a : LocalAssumptions (distributionInputs b t h c w r χ)) :
     LocalAssumptions (combinedList b t h c) :=
-  finite_recover b t h c w r (Images.full_restore _ χ (restore_lengths a))
+  finite_recover b t h c w r
+    (Images.Ordinary.full_restrict (beforeAmbients b t h c w r) χ (restore_lengths a))
 
 theorem theorem_2_1_by_distributions
     [a : LocalAssumptions (distributionInputs b t h c w r χ)]

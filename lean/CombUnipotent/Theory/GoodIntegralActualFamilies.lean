@@ -1,4 +1,6 @@
-import CombUnipotent.Theory.GoodIntegralActualByGroup
+import CombUnipotent.Theory.GoodIntegralActualAvailable
+import CombUnipotent.Theory.GoodIntegralActualEmpty
+import CombUnipotent.Theory.GoodIntegralActualScope
 import CombUnipotent.Theory.GoodIntegralCharacterDirect
 
 /-! # Character identities on the actual families of vector sections -/

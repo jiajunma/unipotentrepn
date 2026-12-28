@@ -55,8 +55,7 @@ theorem restore (D : LocalData) (a : LocalAssumptions (replace D)) : LocalAssump
     howeClosure := fun _ h ↦ a.howeClosure _ (.inl h)
     smoothFinite := fun _ h ↦ a.smoothFinite _ (.inl h)
     characterIndependent := fun _ h ↦ a.characterIndependent _ (.inl h)
-    characterAdditive := fun _ h ↦ a.characterAdditive _ (.inl h)
-    closedRange := closed D a }
+    characterAdditive := fun _ h ↦ a.characterAdditive _ (.inl h) }
 
 theorem no_closed (D : LocalData) : (replace D).principalGroups = ∅ := rfl
 

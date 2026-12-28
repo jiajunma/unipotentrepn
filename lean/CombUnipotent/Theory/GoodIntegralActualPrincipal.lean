@@ -1,10 +1,14 @@
-import CombUnipotent.Theory.SiegelGenerationRows
+import CombUnipotent.Theory.SiegelBoundsAll
+import CombUnipotent.Theory.GoodIntegralOscillatorCWRaw
+import CombUnipotent.Theory.GoodIntegralOscillatorCWAdmittedComparison
+import CombUnipotent.Theory.GoodIntegralOscillatorCWAdmittedList
+import CombUnipotent.Theory.GoodIntegralOscillatorCWRegistry
 import CombUnipotent.Theory.GoodIntegralActualAmbient
 import CombUnipotent.Theory.GoodIntegralOscillatorTubeComplete
 import CombUnipotent.Theory.SiegelLengthOnGroup
 import CombUnipotent.Theory.GoodIntegralOscillatorSmallDRallis
 
-/-! # Closed images on the ambient groups and length bounds away from the endpoint -/
+/-! # Comparison from ordinary Howe theory and ambient characters -/
 
 noncomputable section
 
@@ -22,15 +26,14 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 variable [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
 
 open SiegelRegistered (endpoint)
-open GoodIntegral.OscillatorChoice.Rallis.CW (ClosedAt)
+open GoodIntegral.OscillatorChoice.Rallis.CW
 
 /-- At these two size-two rows the transition formulas were evaluated
 on the actual matrices. No length theorem is required there. -/
 def linearEndpoint (P : ClassicalGroup.Family.SiegelProblem) : Prop :=
   (P.s = .Cstar ∨ P.s = .D) ∧ P.xs.sum = 2
 
-/-- Unresolved scalar bounds are confined to the orthogonal rows.
-The elementary even orthogonal row uses the matrix calculation. -/
+/-- Historical index set for the optional orthogonal transition criterion. -/
 def NeedsLength (P : ClassicalGroup.Family.SiegelProblem) : Prop :=
   (P.s = .B ∨ P.s = .D) ∧ ¬ linearEndpoint P
 
@@ -47,11 +50,24 @@ theorem nonorthogonal_bounds (P : ClassicalGroup.Family.SiegelProblem)
   apply SiegelGeneration.bounds
   cases e : P.s <;> simp_all
 
-/-- Closed ranges are used on the ambient groups. Scalar length
-bounds are confined to the remaining individual inductions. -/
-def principalList : LocalData where
+/-- The doubled group is independent of both the oscillator test
+witness and the chosen flag in the induction program. -/
+def doubledDomain : Set ClassicalGroup :=
+  {R | ∃ a : LocalAssumptions (core b), ∃ i, @Images.doubledGroup D M b a i = R}
+
+theorem doubled_eq :
+    doubledDomain b = {R | ∃ i, (actualChoices b i).problem.R = R} := by
+  apply Set.ext
+  intro R
+  exact ⟨fun ⟨_,i,e⟩ ↦ ⟨i,e⟩,fun ⟨i,e⟩ ↦ ⟨inferInstance,i,e⟩⟩
+
+/-- The ordinary character spaces on these groups.
+The scalar rows are retained only as indices for the optional criterion. -/
+def principalIndex : LocalData where
   principalGroups := {R | ∃ i, (actualChoices b i).problem.R = R}
   scalarSeries := {P | (∃ i, (actualChoices b i).problem = P) ∧ NeedsLength P}
+
+def principalList : LocalData := Images.Ordinary.onAmbients (principalIndex b)
 
 theorem no_linear_length {P : ClassicalGroup.Family.SiegelProblem} (e : linearEndpoint P) :
     P ∉ (principalList b).scalarSeries := fun h ↦ h.2.2 e
@@ -64,46 +80,43 @@ theorem no_tube_length {P : ClassicalGroup.Family.SiegelProblem} (e : P.s = .Cst
 theorem no_endpoint_length {P : ClassicalGroup.Family.SiegelProblem} (e : endpoint P) :
     P ∉ (principalList b).scalarSeries := no_linear_length b ⟨.inl e.1,e.2⟩
 
+theorem principal_pair_iff :
+    LocalAssumptions (principalList b) ↔ ∀ i,
+      Images.Ordinary.OnGroup (actualChoices b i).problem.R := by
+  rw [principalList,Images.Ordinary.onAmbients_iff]
+  refine ⟨fun a i ↦ a.2 _ ⟨i,rfl⟩,fun h ↦ ⟨{ __ := vacant },?_⟩⟩
+  rintro _ ⟨i,rfl⟩
+  exact h i
+
 theorem principal_iff :
     LocalAssumptions (principalList b) ↔ ∀ i,
-      let P := (actualChoices b i).problem
-      ClosedAt P.R ∧ (NeedsLength P → SiegelLength.Bounds P) := by
-  constructor
-  · intro a i
-    exact ⟨a.closedRange _ ⟨i,rfl⟩,fun e ↦ a.principalLength _ ⟨⟨i,rfl⟩,e⟩⟩
-  intro h
-  refine {vacant with closedRange := ?_,principalLength := ?_}
-  · rintro _ ⟨i,rfl⟩
-    exact (h i).1
-  rintro _ ⟨⟨i,rfl⟩,e⟩
-  exact (h i).2 e
+      (Images.Ordinary.characters (actualChoices b i).problem.R).Independent := by
+  rw [principal_pair_iff]
+  exact ⟨fun h i ↦ (h i).1, fun h i ↦ ⟨h i,Images.Ordinary.automatic_additive _⟩⟩
 
-theorem of_groups (h : ∀ i, SiegelLength.OnGroup (actualChoices b i).problem) :
+theorem of_groups (h : ∀ R ∈ doubledDomain b, (Images.Ordinary.characters R).Independent) :
     LocalAssumptions (principalList b) :=
-  (principal_iff b).mpr fun i ↦ ⟨(h i).1,fun _ ↦ SiegelLength.bounds_at _ (h i).2⟩
+  (principal_iff b).mpr fun i ↦ h _ ⟨inferInstance,i,rfl⟩
 
 variable [p : LocalAssumptions (principalList b)]
 
-include p
+omit p in
 theorem verified_group (i : Index (forms b).stages) :
     let P := (actualChoices b i).problem
-    ClosedAt P.R ∧ (¬ linearEndpoint P → SiegelLength.Bounds P) := by
-  obtain ⟨c,h⟩ := (principal_iff b).mp p i
-  refine ⟨c,fun e ↦ ?_⟩
-  by_cases ho : (actualChoices b i).problem.s = .B ∨ (actualChoices b i).problem.s = .D
-  · exact h ⟨ho,e⟩
-  exact nonorthogonal_bounds _ ho
+    Images.Ordinary.characters P.R ∈ (principalList b).characters P.R.G ∧
+    SiegelLength.Bounds P :=
+  ⟨.inr (.actual _ ⟨i,rfl⟩),SiegelLength.bounds_all _⟩
 
-theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Rallis := by
-  obtain ⟨c,v⟩ := verified_group b i
-  by_cases he : linearEndpoint (actualChoices b i).problem
-  · exact c.linear_endpoints _ he.1 he.2
-  exact SiegelLength.by_bounds_at _ c (v he) (lower_models b _ i)
+include p
+theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Rallis :=
+  Images.Ordinary.comparison (D := principalList b) (actualChoices b i).problem
+    (verified_group b i).1 (lower_models b _ i)
 
 theorem endpoint_group (i : Index (forms b).stages) :
     endpoint (actualChoices b i).problem →
       SiegelRegistered.EndpointData (actualChoices b i).problem :=
-  fun _ ↦ .inr (verified_group b i).1
+  fun _ ↦ .inr (Images.Ordinary.closed_upper (D := principalList b)
+    (actualChoices b i).problem (verified_group b i).1)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 

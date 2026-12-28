@@ -15,10 +15,10 @@ variable (D : LocalData)
 
 def endpoint (P : SiegelProblem) : Prop := P.s = .Cstar ∧ P.xs.sum = 2
 
-/-- At size two either compact-finite models or closed images
-on this particular ambient group suffice. -/
+/-- At size two either compact-finite models or the closed sum property
+for the given scalar series suffices. -/
 def EndpointData (P : SiegelProblem) : Prop :=
-  Nonempty (SiegelFourier.HC P) ∨ GoodIntegral.OscillatorChoice.Rallis.CW.ClosedAt P.R
+  Nonempty (SiegelFourier.HC P) ∨ SiegelFrobenius.ClosedSum P.factors
 
 def verified (P : SiegelProblem) : Prop := endpoint P ∧ EndpointData P
 
@@ -26,7 +26,7 @@ theorem verified.rallis {P : SiegelProblem} (h : verified P) : P.Rallis := by
   rcases h with ⟨⟨hc,hk⟩,h⟩
   rcases h with H|a
   · exact (Classical.choice H).rallis hc hk
-  exact a.rank_one P hc hk
+  exact GoodIntegral.OscillatorChoice.Rallis.Circle.rallis P hc hk a
 
 /-- Add verified comparisons to a chosen set of ordinary degenerate series. -/
 def close : LocalData := {D with siegel := D.siegel ∪ {P | verified P}}

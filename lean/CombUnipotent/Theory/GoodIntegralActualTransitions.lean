@@ -19,21 +19,18 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 open ClassicalGroup.Family (SiegelProblem)
 
-/-- Retain every domain of external theorems except the scalar length bounds. -/
+/-- Forget the optional index set of transitions. -/
 def omitLengths (E : LocalData) : LocalData := {E with scalarSeries := ∅}
 
 theorem without_lengths {E : LocalData} (z : LocalAssumptions E) :
     LocalAssumptions (omitLengths E) where
   __ := z
-  principalLength := vacant.principalLength
 
 theorem lengths_iff (E : LocalData) :
     LocalAssumptions E ↔ LocalAssumptions (omitLengths E) ∧
       ∀ P ∈ E.scalarSeries, SiegelScope.LocalLength P := by
-  refine ⟨fun z ↦ ⟨without_lengths z,fun P hp ↦
-    (SiegelScope.local_iff P).mpr (z.principalLength P hp)⟩,?_⟩
-  rintro ⟨a,d⟩
-  exact {a with principalLength := fun P hp ↦ (SiegelScope.local_iff P).mp (d P hp)}
+  exact ⟨fun z ↦ ⟨without_lengths z,fun P _ ↦
+    (SiegelScope.local_iff P).mpr (SiegelLength.bounds_all P)⟩,fun h ↦ { __ := h.1 }⟩
 
 /-- A sufficient condition involves only compact spaces and their first variations. -/
 def Edges (E : LocalData) : Prop :=
@@ -73,8 +70,8 @@ theorem no_length_or_comparison :
     (omitLengths (combinedList b t h c)).scalarSeries = ∅ ∧
       (omitLengths (combinedList b t h c)).siegel = ∅ := ⟨rfl,rfl⟩
 
-/-- The single-instance theorem with length bounds replaced by local
-compact type and transition data on the rows still requiring a scalar bound. -/
+/-- The single-instance theorem also accepts optional transition data on the
+orthogonal rows. The bounds used in the proof hold independently of these data. -/
 theorem theorem_2_1_transitions
     [a : LocalAssumptions (omitLengths (combinedList b t h c))]
     (d : Edges (combinedList b t h c)) :
