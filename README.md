@@ -98,31 +98,34 @@ The [last use of the estimate in Theorem 10.9](https://jiajunma.github.io/unipot
 has zero loss. The [comparison of lifts](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ten_10_9)
 retains explicit representation-theoretic hypotheses.
 
-The [single-parameter integral theorem](lean/CombUnipotent/Theory/GoodIntegralActualOrdinary.lean)
+The [single-parameter integral theorem](lean/CombUnipotent/Theory/GoodIntegralActualCharacterInputs.lean)
 takes a dual orbit, a real form and the
 [data for that branch](lean/CombUnipotent/Theory/GoodIntegralActualCases.lean)
 in the six non-type-A families. The
 [measured classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:gi_parameter)
 uses the same lift plan for the cycle calculation and the unitary form.
-For mixed parity the [common quadrature](https://jiajunma.github.io/unipotentrepn/reader.html#thm:mi_sampled)
-for a finite Gram matrix is exact on the outer compact group.
-All residual integrations can then be approximated with independent
-cutoff radii and a common error tolerance. The mixed branch still
-uses its own normalized induction and block data.
 
-In the [ordinary character formulation](https://jiajunma.github.io/unipotentrepn/reader.html#thm:gi_groups)
-the normalized induction trace and top wavefront induction lists are
-empty for both good and mixed parity. The
-[outer trace proof](https://jiajunma.github.io/unipotentrepn/reader.html#thm:pt_formula)
-compares finite-rank operators and extends the equality to all smooth
-compactly supported tests by local integrability. It uses the actual
-section realizations and the single-group character rules. Ordinary
-germ expansions and the Schmid–Vilonen comparison remain explicit.
+For mixed parity the [two compact integrations](https://jiajunma.github.io/unipotentrepn/reader.html#thm:mi_compact_fubini)
+can be performed in either order on every vector in the completed
+space. One [common sample](https://jiajunma.github.io/unipotentrepn/reader.html#cor:mi_compact_sample)
+of at most $2n^2+1$ points in the product gives all entries of an
+$n$-vector Gram matrix exactly. The [linear group](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ml_integral)
+and [outer flag](https://jiajunma.github.io/unipotentrepn/reader.html#prop:ms_canonical)
+models use the actual Haar normalizations. The mixed branch still
+requires the inducing representations and their block identifications.
+
+The [ordinary distribution formulation](https://jiajunma.github.io/unipotentrepn/reader.html#cor:gi_by_distributions)
+derives the Rallis comparisons without separate assumptions for
+closed images, scalar lengths or oscillator tests. The
+[scalar upper bounds](https://jiajunma.github.io/unipotentrepn/reader.html#thm:sg_bounds_all)
+are proved in all six families at every rank used by the flags.
+The [outer trace proof](https://jiajunma.github.io/unipotentrepn/reader.html#thm:pt_formula)
+extends the finite-rank calculation to all smooth compactly supported
+tests. Ordinary Howe theory, character distributions, the two local
+character limits and the Schmid–Vilonen comparison remain explicit.
 For [good parity](https://jiajunma.github.io/unipotentrepn/reader.html#cor:gi_good_regular)
 the proof also supplies the [Haar disintegration](https://jiajunma.github.io/unipotentrepn/reader.html#thm:wf_haar_exact)
 and needs no outer flag or smoothing-kernel expansion.
-The [quaternionic scalar length bound](https://jiajunma.github.io/unipotentrepn/reader.html#thm:gi_tube_complete)
-is proved at every rank.
 
 ### Counting a dual partition
 
