@@ -70,13 +70,18 @@ variable [FirstCountableTopology U]
 variable {π₀ : RG.G →* (F' →L[ℂ] F')} {σ₀ : RG.G →* (V' →L[ℂ] V')}
   {f : F' → UG.G → ℂ} {f' : V' → UG.G → ℂ}
 
-set_option maxHeartbeats 4000000 in
-/-- Native version of Theorem 7.5 for Theorem 10.2. A null flag and a
-middle summand in the defining coordinates determine both parabolics,
-the underlying complex plane, and the subgroup for the target sections.
-The scalar character on the middle group is trivial. The target character
-is exactly the small restriction of the inducing character. -/
-theorem native_7_5
+/-- The open-orbit output of Theorem 7.5 before the wavefront calculation. -/
+def IntegralData (ρ : AG.G →* (E →L[ℂ] E)) (B : Pairing E U)
+    (L : Sections RG) (Y : Sections UG) : Prop :=
+  ∃ (hL : L.Dual) (_hY : Y.Dual),
+    letI := hL.add
+    letI := hL.mod
+    letI := hL.top
+    Presents AG.dg (Symplectic.coefficients ρ B) hL.Q (L.τ ∘ Fₘ.j) (L.τ ∘ Fₘ.ι) Y.τ
+
+section
+
+variable
     (k : Cases s xs) (hsetup : Setup s xs q)
     (ht : t ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
     (u : Fₘ.Coordinates k)
@@ -126,8 +131,15 @@ theorem native_7_5
     (hr : ∀ x, Continuous fun g ↦ ρ g x)
     (h : QuotientDual.Bounded AG.native.geometry AG.sig.kind.mult β AG.native.profile ρ B)
     (hβ : -(kappa s xs.sum (q.1+q.2) : ℝ) - 1 < β)
-    (hcycle : Fₘ.W.has M.target (InducedWeak s xs q t)) :
-    Fₘ.SectionInduction ρ B t ⟨F',π₀⟩ (Sections.induced UG M.δ M.target) := by
+
+include k hsetup ht u ψ hψ R R' hpr L₁ L₂ hpow hgen hdeck hπ₀ hσ₀ hl hr'
+  hc₁' hc₂' hs₁ hs₂ hL hR hd hd' hinv hU hB hj hv hdj hdv hj' hA hD hw hw'
+  hT₁ hT₂ hP hσ hπ hτ hτ' hr h hβ
+
+set_option maxHeartbeats 4000000 in
+/-- The native integral presentation uses no statement about its target cycle. -/
+theorem native_7_5_integral :
+    Fₘ.IntegralData ρ B ⟨F',π₀⟩ (Sections.induced UG M.δ M.target) := by
   let C₀ := u.C₀
   let C₂ := u.C₂
   let C₃ := u.C₃
@@ -208,7 +220,24 @@ theorem native_7_5
       hinv (fun _ _ _ ↦ rfl) hι hU hB hj hv hdj hdv (fun x ↦ by rw [map_one]; rfl) h₂
       hj' hv' hA hD C₁ (fun _ h ↦ h.1) hw hw' hT₁' hT₂' hP g ch (fun _ h ↦ h) hσ hπ UG.native.separates
       hτ hτ' hr (Fₘ.openGrowth k hsetup ht Λ) AG.native.geometry h hβ'
-  exact Fₘ.induces_fixed h₁ h₂' h₃ hcycle
+  obtain ⟨c,hc,C,_,hC⟩ := h₃
+  exact ⟨⟨_,_,_,h₁⟩,⟨_,_,_,hC.unscale hc⟩,h₂'⟩
+
+set_option maxHeartbeats 4000000 in
+/-- Native version of Theorem 7.5 for Theorem 10.2. A null flag and a
+middle summand in the defining coordinates determine both parabolics,
+the underlying complex plane, and the subgroup for the target sections.
+The scalar character on the middle group is trivial. The target character
+is exactly the small restriction of the inducing character. -/
+theorem native_7_5
+    (hcycle : Fₘ.W.has M.target (InducedWeak s xs q t)) :
+    Fₘ.SectionInduction ρ B t ⟨F',π₀⟩ (Sections.induced UG M.δ M.target) := by
+  obtain ⟨hL₀,hY,hp⟩ := Fₘ.native_7_5_integral k hsetup ht u ψ hψ R R' hpr L₁ L₂
+    hpow hgen hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂ hL hR hd hd' hinv hU
+    hB hj hv hdj hdv hj' hA hD hw hw' hT₁ hT₂ hP hσ hπ hτ hτ' hr h hβ
+  exact ⟨hL₀,hY,hp,hcycle⟩
+
+end
 
 end Family
 
