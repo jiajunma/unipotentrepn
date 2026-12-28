@@ -1,0 +1,114 @@
+\chapter{The smaller induced representation in the integral comparison}
+\label{chap:wavefront_vectors}
+
+Fix a row, its flag and one of the Siegel characters $\psi$.
+Write $U$ for the smaller ambient group in the parabolic
+comparison, $m:A\to U$ for its middle block and $S$ for the
+remaining subgroup of the parabolic. Write $\iota$ for the
+lift from $S$ to the large parabolic and set
+$\theta_\psi(s)=\Delta_S(s)^{1/2}\psi(\iota(s))$,
+where $\Delta_S$ uses the Haar convention of the averaging map.
+
+\begin{definition}[Normalized vector sections]
+  \label{def:wfv_section}
+  \lean{BMSZ.Theory.WavefrontRow.smallCharacter, BMSZ.Theory.WavefrontRow.Normalized, BMSZ.Theory.WavefrontRow.VectorSection}
+  \leanok
+  For a representation $\pi$ of $A$ on $E$, let
+  $\mathcal I_\psi(\pi)$ consist of all $f:U\to E$ satisfying
+  \[
+    \theta_\psi(s) f(s^{-1}y)= f(y), \qquad
+    \pi(a)f(m(a^{-1})y)= f(y).
+  \]
+  We require that each $\ell\circ f$ for $\ell\in E^\vee$ be continuous
+  with continuous iterated derivatives of every order along right
+  translations by continuous one-parameter subgroups. A section
+  model is a Fr\'echet representation with continuous point
+  evaluations identifying its vectors bijectively with
+  $\mathcal I_\psi(\pi)$, on which $U$ acts by right translations.
+\end{definition}
+
+\begin{lemma}[Identification by evaluation]
+  \label{lem:wfv_identify}
+  \lean{BMSZ.Theory.WavefrontRow.Normalized.map, BMSZ.Theory.WavefrontRow.VectorSection.match_values, BMSZ.Theory.WavefrontRow.VectorSection.identify}
+  \leanok
+  \uses{def:wfv_section}
+  A continuous intertwiner $e:E\to E'$ between Hausdorff inducing
+  representations gives a continuous intertwiner between any two
+  corresponding section models. If $e$ is a topological isomorphism,
+  so is the induced map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Composing a scalar test with $e$ preserves all the derivative
+  conditions. Linearity and equivariance preserve the two
+  transformation laws. The unique vector with evaluations
+  $e(f(y))$ therefore defines a linear map. Its graph is closed
+  by continuity of every evaluation and separation in the target.
+  The closed graph theorem gives continuity. The pointwise formula
+  commutes with right translation. Applying it to $e^{-1}$ gives
+  the inverse when $e$ is an isomorphism.
+\end{proof}
+
+\begin{proposition}[The actual induced quotient]
+  \label{prop:wfv_analytic}
+  \lean{BMSZ.Theory.WavefrontRow.coefficient_order, BMSZ.Theory.WavefrontRow.Normalized.chart, BMSZ.Theory.WavefrontRow.vector_of_saturated}
+  \lean{BMSZ.Theory.WavefrontRow.vector_native, BMSZ.Theory.WavefrontRow.Analytic.vector}
+  \leanok
+  \uses{def:wfv_section,lem:open_extension_ordinary,lem:open_matrix_all,lem:height_elementary,prop:family_charts_induced,lem:good_integral_directions}
+  Suppose the strict predecessor has the support, genuineness,
+  unitarity and growth required in the row comparison. At a natural
+  Siegel character, every analytic chart realizes the smaller
+  induced representation as a model of $\mathcal I_\psi(\pi)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:good_integral_directions} before averaging.
+  The bounds in Proposition~\ref{prop:family_charts_induced} and
+  Lemma~\ref{lem:height_elementary} give the continuous averaging
+  map. Lemma~\ref{lem:open_matrix_all} identifies its image with
+  the sections satisfying the two laws and weak smoothness on
+  local lifts of the quotient. The map is onto the fixed space.
+  Evaluation there is the restriction of continuous fibre
+  evaluation, and the action is right translation.
+
+  Regularity descends through the quotient. In particular,
+  for a scalar coefficient $\ell(\tau(y)v)$ the derivative
+  along $y d(t)$ at zero is $\ell(\tau(y)v_d)$ for the
+  infinitesimal action $v_d$. Induction using strong continuity
+  gives every directional order. Take $\ell$ to be evaluation
+  at the identity followed by a scalar test on $E$.
+
+  Conversely, the product of one-parameter subgroups given by
+  the matrix chart of $U$ admits a local smooth retraction on
+  matrices near the identity. Every bundle lift is continuous
+  and has smooth matrix and inverse matrix. Apply
+  Lemma~\ref{lem:open_extension_ordinary} at every finite order
+  to get weak smoothness on each lift. Surjectivity onto these
+  sections gives the required vector.
+\end{proof}
+
+\begin{theorem}[Registration independent of the analytic chart]
+  \label{thm:wfv_rows}
+  \lean{BMSZ.Theory.WavefrontRow.Representative, BMSZ.Theory.WavefrontRow.Representative.of_model, BMSZ.Theory.WavefrontRow.Representative.represented}
+  \lean{BMSZ.Theory.WavefrontRow.AnalyticRows, BMSZ.Theory.WavefrontRow.Representatives, BMSZ.Theory.WavefrontRow.Representatives.realizations}
+  \leanok
+  \uses{lem:wfv_identify,prop:wfv_analytic,prop:gw_growth,thm:wfm_chart}
+  At each strict predecessor and character, suppose the geometric
+  family contains one pair on this flag whose source is isomorphic
+  to the predecessor and whose target is a normalized vector
+  section model for that source. Then any choice of analytic
+  charts supplies the realizations of Theorem~\ref{thm:wfm_chart}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the strict predecessor use the induction hypothesis and
+  Proposition~\ref{prop:gw_growth}. Proposition~\ref{prop:wfv_analytic}
+  identifies the target of the chosen chart as a section model.
+  Apply Lemma~\ref{lem:wfv_identify} to the source isomorphism
+  to construct the target isomorphism, and use the trivial twists
+  in Theorem~\ref{thm:wfm_chart}. In particular one may register
+  the pair on the original source and use the identity there.
+  The geometric comparisons remain inputs on the registered
+  pair. No conclusion about the row being constructed enters
+  the identification.
+\end{proof}

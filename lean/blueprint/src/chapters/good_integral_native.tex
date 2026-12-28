@@ -1,0 +1,89 @@
+\chapter{From a fixed flag to the integral on each representation}
+\label{chap:gi_native}
+
+\begin{lemma}[Open-cell data on the smaller group]
+  \label{lem:gi_small}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.characterValue, BMSZ.Theory.GoodIntegral.Directional.characterValue_on, BMSZ.Theory.GoodIntegral.Directional.scalarValues, BMSZ.Theory.GoodIntegral.Directional.scalarValues_right, BMSZ.Theory.GoodIntegral.Directional.scalarValues_injective}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SmallSections, BMSZ.Theory.GoodIntegral.Directional.SmallSections.geometry, BMSZ.Theory.GoodIntegral.Sources, BMSZ.Theory.GoodIntegral.Sources.normalized, BMSZ.Theory.GoodIntegral.Sources.realizations, BMSZ.Theory.GoodIntegral.Sources.sections}
+  \leanok
+  \uses{thm:gi_normalized,cor:gi_compact_native,prop:wfv_analytic}
+  Fix the flag, the inducing character and a preceding series.
+  Supply the two small-group models for the representation and
+  its conjugate, with their compact-open section topology,
+  Schwartz realizations and bundle charts. The two large-group
+  sets of values in the open-cell comparison can then be taken
+  from the given normalized scalar factor and its constructed
+  reciprocal model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In either scalar model define the value at $g$ by evaluating
+  the translate by $g$ at the identity of $K$. Restriction to
+  $K$ gives the compact function and separates the vectors.
+  Restriction through the embedding of the smaller group gives
+  the open-cell values. The transformation formula and the
+  action law give left covariance and right translation,
+  respectively. Apply Corollary~\ref{cor:gi_compact_native}
+  to the two averages and use Theorem~\ref{thm:gi_normalized}
+  for the large-group operators.
+\end{proof}
+
+\begin{proposition}[Simultaneous comparison on the flag]
+  \label{prop:gi_native_flag}
+  \lean{BMSZ.Theory.GoodIntegral.Sources.transfer, BMSZ.Theory.GoodIntegral.Sources.registered, BMSZ.Theory.GoodIntegral.Compared.chart, BMSZ.Theory.GoodIntegral.OpenCells, BMSZ.Theory.GoodIntegral.OpenCells.analytic, BMSZ.Theory.GoodIntegral.OpenCells.sources, BMSZ.Theory.GoodIntegral.OpenCells.native}
+  \lean{BMSZ.Theory.GoodIntegral.OnFlag, BMSZ.Theory.GoodIntegral.Compared.on_chart}
+  \leanok
+  \uses{lem:gi_small,prop:gi_same_flag,thm:wfv_rows,thm:wfm_chart}
+  Suppose the Rallis comparison is registered on the chosen
+  flag and the wavefront input is available for one vector
+  section model for each predecessor and natural character.
+  For the predecessor in the integral plan, the same integral
+  comparison holds on the constructed scalar spaces. Every
+  permitted small-group realization has the prescribed open
+  orbit multiplicities for every good filtration.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:gi_same_flag} to transfer the
+  classical comparison. Each natural character occurs exactly
+  once. Lemma~\ref{lem:gi_small} supplies the analytic chart for
+  any of the given small-group spaces. By Theorem~\ref{thm:wfv_rows}
+  the vector sections are isomorphic to those of the registered
+  representative. Transport the cycle comparisons and use
+  the proof of Theorem~\ref{thm:wfm_chart} on the strict
+  predecessor. Its source class is already known. On the target
+  the rank statement determines all open multiplicities.
+\end{proof}
+
+\begin{theorem}[The integral calculation and the ideal of (2.2)]
+  \label{thm:gi_open_packet}
+  \lean{BMSZ.Theory.GoodIntegral.OpenData, BMSZ.Theory.GoodIntegral.OpenData.comparison, BMSZ.Theory.GoodIntegral.OpenData.siegel, BMSZ.Theory.GoodIntegral.OpenData.integrals, BMSZ.Theory.GoodIntegral.AllFlags, BMSZ.Theory.GoodIntegral.OpenData.all_flags, BMSZ.Theory.GoodIntegral.OpenData.packet, BMSZ.Theory.GoodIntegral.OpenData.theorem_2_1}
+  \leanok
+  \uses{prop:gi_native_flag,prop:sg_integrals,thm:sr_ideal}
+  Assume the group and oscillator models, the open-cell data
+  and the registered classical comparisons on each nontrivial
+  doubled row. Fix one of the good, mixed or empty rows of
+  Definition~\ref{def:sr_row} and a valid real form. For the
+  same lift plan one obtains all flag comparisons, the integral
+  quotients including the terminal steps, and the count of the
+  special packet. Each irreducible Casselman--Wallach action,
+  genuine where required and killed by the stable ideal of
+  (2.2), has exactly one Pieri label with the indicated twist
+  and admits the invariant positive form of the integral
+  construction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the registered flag to construct the plan and
+  Proposition~\ref{prop:gi_native_flag} to work on its canonical
+  spaces. Proposition~\ref{prop:sg_integrals} includes the steps
+  of defining dimension below two. Theorem~\ref{thm:sr_ideal}
+  applies with this very plan. In the mixed case the real
+  induction and block hypotheses of the row are retained.
+\end{proof}
+
+The hypotheses include the existence of the smaller smooth
+section data. The Rallis decomposition, smooth globalization,
+wavefront comparisons and Howe inputs are used on their
+registered domains. The classification and counting inputs
+for the chosen row are those of Theorem~\ref{thm:sr_ideal}.

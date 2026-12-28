@@ -1,0 +1,89 @@
+\chapter{Registering a representative of the inducing pair}
+\label{chap:wavefront_models}
+
+Theorem~\ref{thm:wfr_all} computes the open multiplicities once
+the weak assignments are available. To use a different smooth
+model in constructing these assignments we first transfer the
+two geometric comparisons themselves. This step precedes the
+calculation of either cycle.
+
+\begin{lemma}[Image filtrations before taking the weak cycle]
+  \label{lem:wfm_image}
+  \lean{BMSZ.Theory.WavefrontRow.image_filtration, BMSZ.Theory.WavefrontRow.Quadratic, BMSZ.Theory.WavefrontRow.Quadratic.refl, BMSZ.Theory.WavefrontRow.Quadratic.symm, BMSZ.Theory.WavefrontRow.Quadratic.of_equiv, BMSZ.Theory.WavefrontRow.Quadratic.of_det, BMSZ.Theory.WavefrontRow.Quadratic.image}
+  \leanok
+  \uses{lem:star_rank_transfer,lem:graded_twist}
+  Let $e\pi(g)=\chi(g)\rho(g)e$, with $e$ a topological linear
+  isomorphism and $\chi$ a continuous unitary character of square one.
+  For any good filtration on $\pi$ there is a good filtration on
+  $\rho$ with an isomorphic graded polynomial module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First twist $\pi$ by $\chi$. Lemma~\ref{lem:graded_twist}
+  leaves the symbol module unchanged and $e$ now intertwines
+  the actions. Conjugate each differential operator by $e$.
+  Testing against a functional on the target amounts to
+  precomposing that functional with $e$. This proves the weak
+  derivative formulas without an additional regularity assumption.
+  Map the filtered pieces by $e$. They exhaust the compact finite
+  vectors since $e$ reflects finite orbit spans. The induced
+  graded map is surjective by construction and injective by
+  Lemma~\ref{lem:star_rank_transfer}.
+\end{proof}
+
+\begin{proposition}[One registered representative]
+  \label{prop:wfm_model}
+  \lean{BMSZ.Theory.WavefrontRow.bounded_transfer, BMSZ.Theory.WavefrontRow.point_transfer, BMSZ.Theory.WavefrontRow.transfer_comparisons}
+  \lean{BMSZ.Theory.WavefrontRow.Represented, BMSZ.Theory.WavefrontRow.Represented.self, BMSZ.Theory.WavefrontRow.Represented.comparisons}
+  \leanok
+  \uses{lem:wfm_image,lem:wfr_detect,def:wfr_model,prop:family_recognition_tables}
+  At the same inducing flag take a registered pair as in
+  Definition~\ref{def:wfr_model}. Replace the source and target
+  actions independently as in Lemma~\ref{lem:wfm_image}.
+  Then there are good filtrations on the new actions satisfying
+  the two comparisons with the original real cycles.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport both filtrations. An isomorphism of graded modules
+  preserves the whole support, hence both bounded loci.
+  On each bounded locus the original comparison gives all
+  open coefficients. The labels belong to the corresponding
+  table by Proposition~\ref{prop:family_recognition_tables}.
+  The symbol module isomorphism induces isomorphisms on the
+  successive ideal layers and their fibres. Thus it transports
+  the rank reading. Lemma~\ref{lem:wfr_detect} recovers the
+  coefficient comparison on the new filtration. Finally, if
+  the new source is bounded then the original source is bounded.
+  Apply the original induction statement and transfer boundedness
+  of the target. The same real cycles and flag give the same
+  geometric induction formula.
+\end{proof}
+
+\begin{theorem}[Analytic sections with a separate geometric model]
+  \label{thm:wfm_chart}
+  \lean{BMSZ.Theory.WavefrontRow.Analytic, BMSZ.Theory.WavefrontRow.install, BMSZ.Theory.WavefrontRow.analytic, BMSZ.Theory.WavefrontRow.with_pair, BMSZ.Theory.WavefrontRow.section_represented}
+  \lean{BMSZ.Theory.WavefrontRow.Realizations, BMSZ.Theory.WavefrontRow.FilteredSections.realizations, BMSZ.Theory.WavefrontRow.Realizations.plane, BMSZ.Theory.WavefrontRow.Realizations.sections, BMSZ.Theory.WavefrontRow.Realizations.on_chart, BMSZ.Theory.WavefrontRow.Realizations.catalog}
+  \leanok
+  \uses{prop:wfm_model,thm:wfs_inputs,lem:wfr_sections,cor:good_integral_native,thm:wfr_all}
+  In each row suppose the analytic chart and the scalar section
+  data of Lemma~\ref{lem:wfr_sections} are given. For its two
+  actions it suffices to supply representatives and the
+  intertwiners of Proposition~\ref{prop:wfm_model}. This gives
+  the same integral comparisons, actual target class with its
+  prescribed ranks, and the cycle tests on every good filtration.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Proposition~\ref{prop:wfm_model} on the actual source
+  and normalized section actions. Insert the transferred
+  comparisons in the section chart by Theorem~\ref{thm:wfs_inputs}.
+  This leaves the analytic data unchanged. Apply
+  Corollary~\ref{cor:good_integral_native} to build the
+  recursive plan and the argument of Theorem~\ref{thm:wfr_all}
+  to each character at the strict predecessor. If the original
+  pair was already registered on these actions, take the identity
+  maps. Completeness of the strict predecessor supplies the smooth
+  source model. There is no need to assume that the registered
+  family is closed under changes of realization.
+\end{proof}

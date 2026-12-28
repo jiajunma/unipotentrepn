@@ -1,0 +1,106 @@
+\chapter{Determinant twists in the parabolic comparison}
+\label{chap:wavefront_signs}
+
+Keep the groups and the parabolic of
+Definition~\ref{def:wfv_section}. Write $R$ for the large group
+and $D_H$ for the determinant of the defining representation
+of $H$, pulled back to the covering group whenever necessary.
+
+\begin{lemma}[The flag in complex and real coordinates]
+  \label{lem:wfsg_plane}
+  \lean{BMSZ.Theory.WavefrontRow.nullMap, BMSZ.Theory.WavefrontRow.nullMap_apply, BMSZ.Theory.WavefrontRow.nullMap_injective, BMSZ.Theory.WavefrontRow.nullMap_half, BMSZ.Theory.WavefrontRow.nullMap_isotropic}
+  \lean{BMSZ.Theory.WavefrontRow.realFlag, BMSZ.Theory.WavefrontRow.nullMap_coordinate, BMSZ.Theory.WavefrontRow.nullMap_onto, BMSZ.Theory.WavefrontRow.nullMap_stable}
+  \leanok
+  \uses{lem:open_coordinates_exists,lem:family_middle,lem:open_native_plane}
+  Write $j:V_A\to V_U$ for the isometric embedding and
+  $P\subset V_U$ for the isotropic flag space. In
+  $V_R=V_A^{-}\oplus V_U$ the subspace
+  \[
+    \Lambda=\{(x,jx+z): x\in V_A,\ z\in P\}
+  \]
+  is totally isotropic of half dimension. Its underlying real
+  plane is the plane in the definition of the large parabolic.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Projection to the first block recovers $x$ and subtraction
+  then recovers $z$. Lemma~\ref{lem:open_coordinates_exists}
+  gives $\dim V_U=\dim V_A+2\dim P$. The two terms on the
+  middle block cancel by the opposite form convention.
+  Cross terms vanish by Lemma~\ref{lem:family_middle} and
+  the flag is null. In the real coordinates the second block
+  is the sum of the middle isometry and the inclusion of the
+  realification of $P$. Both coordinate maps are onto their
+  respective parameter spaces. Lemma~\ref{lem:open_native_plane}
+  now gives the asserted invariance of $\Lambda$.
+\end{proof}
+
+\begin{lemma}[Restriction of the determinant]
+  \label{lem:wfsg_restrict}
+  \lean{BMSZ.Theory.WavefrontRow.large_choice, BMSZ.Theory.WavefrontRow.small_choice, BMSZ.Theory.WavefrontRow.middle_choice, BMSZ.Theory.WavefrontRow.direction_choice}
+  \leanok
+  \uses{lem:wfsg_plane,lem:flag_stabilizer,lem:family_characters}
+  The determinant $D_R$ is trivial on the large parabolic.
+  Consequently
+  \[
+     D_U(s)=1\quad(s\in S),\qquad D_U(m(a))=D_A(a).
+  \]
+  The assertions hold for both powers $\delta=0,1$ and also
+  when one of the defining spaces is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:flag_stabilizer} to the plane in
+  Lemma~\ref{lem:wfsg_plane}. Both the second-block image of
+  $S$ and the diagonal image of $a$ and $m(a)$ preserve it.
+  The block formula in Lemma~\ref{lem:family_characters} gives
+  the two claims since $D_A^2=1$. On any one-parameter subgroup
+  $d$ we also have $D_U(d(t))=D_U(d(t/2))^2=1$.
+\end{proof}
+
+\begin{proposition}[The intertwiner on the induced sections]
+  \label{prop:wfsg_det}
+  \lean{BMSZ.Theory.WavefrontRow.order_choice, BMSZ.Theory.WavefrontRow.Normalized.det, BMSZ.Theory.WavefrontRow.twisted, BMSZ.Theory.WavefrontRow.VectorSection.det, BMSZ.Theory.WavefrontRow.VectorSection.identify_det}
+  \leanok
+  \uses{lem:wfsg_restrict,lem:wfv_identify}
+  Let $e$ be an isomorphism from $\pi$ to $D_A^\delta\pi'$.
+  At the same Siegel character $\psi$, the map
+  \[
+      f(y)\longmapsto D_U(y)^\delta e(f(y))
+  \]
+  identifies $\mathcal I_\psi(\pi)$ with
+  $D_U^\delta\mathcal I_\psi(\pi')$ as topological representations
+  in any two normalized section models.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:wfsg_restrict} makes the multiplier constant
+  along the curves defining all directional derivatives.
+  Induction on the derivative order gives the same regularity.
+  Its restriction to $S$ leaves the scalar law unchanged and
+  the middle block gives the twist of the source. Right
+  translation gives the twist on the target. Applying the
+  multiplier twice is the identity, so the twisted evaluations
+  still give all sections and separate points. Apply
+  Lemma~\ref{lem:wfv_identify} to those evaluations and $e$.
+\end{proof}
+
+\begin{corollary}[Registration up to a common determinant]
+  \label{cor:wfsg_det}
+  \lean{BMSZ.Theory.WavefrontRow.RepresentativeSign, BMSZ.Theory.WavefrontRow.Representative.sign, BMSZ.Theory.WavefrontRow.RepresentativeSign.represented}
+  \lean{BMSZ.Theory.WavefrontRow.SignedRepresentatives, BMSZ.Theory.WavefrontRow.Representatives.signed, BMSZ.Theory.WavefrontRow.SignedRepresentatives.realizations}
+  \leanok
+  \uses{prop:wfsg_det,thm:wfv_rows,prop:wfm_model}
+  The source identification in Theorem~\ref{thm:wfv_rows}
+  may include a determinant twist. No further registration is
+  needed for the corresponding twist of the induced representation.
+  Each Siegel character is considered separately.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use Proposition~\ref{prop:wfsg_det} on the analytic chart of
+  Theorem~\ref{thm:wfv_rows}. Both isomorphisms have quadratic
+  twists, so Proposition~\ref{prop:wfm_model} supplies both
+  comparisons for the actual actions. This transfers the weak
+  cycle coefficients. The equivariant marks may change.
+\end{proof}

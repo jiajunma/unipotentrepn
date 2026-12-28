@@ -1,0 +1,152 @@
+\chapter{Local realization of sections by scalar Schwartz averages}
+\label{chap:good_integral_source}
+
+\begin{definition}[Local scalar realization]
+  \label{def:gi_source}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Localizes, BMSZ.Theory.GoodIntegral.Directional.BundleSections, BMSZ.Theory.GoodIntegral.Directional.WordSmooth, BMSZ.Theory.GoodIntegral.Directional.Profile.supValue, BMSZ.Theory.GoodIntegral.Directional.Profile.CompactOpen}
+  \leanok
+  \uses{def:gi_compact_open,lem:open_schwartz_source}
+  In the scalar model $F$ on $S\backslash H$ write
+  \[
+      A\phi(y)=\int_S\theta(s)\phi(y^{-1}\eta(s))\,ds .
+  \]
+  Assume that every scalar section in $F$ has this form.
+  For a space $W$ of $E$-valued functions on $H$, local
+  realization means that for each $w\in W$, $\ell\in E^*$
+  and compact $D\subset H$ there exists $f\in F$ such that
+  $f(y)=\ell(w(y))$ on $D$.
+  This condition allows growth along noncompact orbits.
+  The compact-open topology is specified by the scalar
+  suprema of Definition~\ref{def:gi_compact_open}.
+\end{definition}
+
+\begin{lemma}[The character and local extension]
+  \label{lem:gi_source_local}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.multiply_character, BMSZ.Theory.GoodIntegral.Directional.averaged_character, BMSZ.Theory.GoodIntegral.Directional.Localizes.equivariant, BMSZ.Theory.GoodIntegral.Directional.contains_local, BMSZ.Theory.GoodIntegral.Directional.BundleSections.localizes}
+  \leanok
+  \uses{def:gi_source,lem:open_schwartz_contains}
+  Local realization implies
+  $\theta(s)w(\eta(s^{-1})y)=w(y)$ for every $w\in W$.
+  It holds for weakly smooth bundle sections with continuous
+  projection $H\to S\backslash H$ under the hypotheses of
+  Lemma~\ref{lem:open_schwartz_contains}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $C$ be the transition cocycle. The equality
+  $\theta(s)C(\eta(s^{-1})y,y)=1$ and the cocycle identity
+  imply $\theta(st)=\theta(s)\theta(t)$.
+  Left invariance with $r=st$ gives
+  $\theta(s)A\phi(\eta(s^{-1})y)=A\phi(y)$.
+  Apply local realization to the two arguments and use
+  separation by the continuous dual.
+
+  Conversely a scalarized weakly smooth bundle section can
+  be cut off without changing its values on the compact
+  image of $D$. Choose finitely many chart bumps $b_i$
+  whose loci of local equality to one cover this image.
+  Multiplication by $1-\prod_i(1-b_i)$ gives the desired
+  compactly supported section. Apply
+  Lemma~\ref{lem:open_schwartz_contains}.
+\end{proof}
+
+\begin{lemma}[Differentiating the scalar average in a compact family]
+  \label{lem:gi_source_weight}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.weighted_character, BMSZ.Theory.GoodIntegral.Directional.compact_average, BMSZ.Theory.GoodIntegral.Directional.inverse_word, BMSZ.Theory.GoodIntegral.Directional.scalar_smooth, BMSZ.Theory.GoodIntegral.Directional.Localizes.smooth}
+  \leanok
+  \uses{def:gi_source,def:gi_sw,lem:open_schwartz_volume}
+  Assume the full Schwartz model of Definition~\ref{def:gi_sw},
+  the properness hypotheses of Lemma~\ref{lem:open_schwartz_volume}
+  and continuous $\theta$ of polynomial growth.
+  For any compact parameter space $K$ and word $u(x,k)$,
+  the function $x\mapsto A\phi(u(x,\cdot))$ is smooth
+  with values in $C(K,\mathbb C)$. The same holds with
+  $A\phi$ replaced by $\ell\circ w$ under local realization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $n$ so that $b(s)=\theta(s)R(\eta(s))^{-n}$
+  is integrable, using the polynomial bound and
+  Lemma~\ref{lem:open_schwartz_volume}. Integration against
+  $b(s)\,ds$ after restriction to $\eta(S)$ defines a bounded
+  operator from $C_b(H,C(K,\mathbb C))$ to $C(K,\mathbb C)$
+  of norm at most $\|b\|_1$.
+  Inversion reverses a word and inverts its factors.
+  Apply the operator to the smooth family
+  \[
+    x\longmapsto \bigl[g\longmapsto
+       \bigl(k\longmapsto R(g)^n\phi(u(x,k)^{-1}g)\bigr)\bigr].
+  \]
+  The powers of $R$ cancel. For the second assertion use
+  local realization on the compact image of a closed ball
+  about $x$ times $K$.
+\end{proof}
+
+\begin{lemma}[Smoothness in operator norm]
+  \label{lem:gi_source_operator}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Operator.bounded, BMSZ.Theory.GoodIntegral.Directional.Operator.continuous, BMSZ.Theory.GoodIntegral.Directional.Operator.derivative, BMSZ.Theory.GoodIntegral.Directional.Operator.smooth_derivative, BMSZ.Theory.GoodIntegral.Directional.Operator.has_derivative, BMSZ.Theory.GoodIntegral.Directional.Operator.smooth}
+  \leanok
+  Let $X$ be finite dimensional, $A$ a real Banach space,
+  and $B$ a real normed space. Suppose
+  $T:X\to\mathcal L(A,B)$ is smooth after evaluation on
+  each $a\in A$. Then $T$ is smooth in operator norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $x$. On the closed unit ball about $x$, each
+  $T(\cdot)a$ has bounded derivative. Apply the uniform
+  boundedness principle to
+  $(T(y)-T(x))/\|y-x\|$ for $y\ne x$.
+  This gives $\|T(y)-T(x)\|\le C_x\|y-x\|$.
+  In particular
+  \[
+      G(x)a=D(T(\cdot)a)(x)
+      \quad\text{satisfies}\quad \|G(x)a\|\le C_x\|a\|.
+  \]
+  Apply the same argument to $G$ to obtain continuity in
+  operator norm. On a ball where
+  $\|G(z)-G(x)\|<\epsilon$, the mean value inequality
+  applied to $z\mapsto T(z)a-G(x)a(z)$ gives
+  \[
+    \|(T(y)-T(x))a-G(x)a(y-x)\|
+       \le\epsilon\|a\|\|y-x\|.
+  \]
+  Thus $DT(x)$ is $G(x)$ with the two arguments exchanged.
+  Iteration proves smoothness of every order.
+\end{proof}
+
+\begin{theorem}[From local Schwartz sections to the compact-open model]
+  \label{thm:gi_source}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Operator.restrict_unit, BMSZ.Theory.GoodIntegral.Directional.Operator.dual_operator, BMSZ.Theory.GoodIntegral.Directional.Operator.uniform_dual, BMSZ.Theory.GoodIntegral.Directional.Operator.uniform_bound, BMSZ.Theory.GoodIntegral.Directional.smooth_section, BMSZ.Theory.GoodIntegral.Directional.Profile.supValue_eq, BMSZ.Theory.GoodIntegral.Directional.Profile.compactOpen_iff, BMSZ.Theory.GoodIntegral.Directional.Localizes.profiles, BMSZ.Theory.GoodIntegral.Directional.bundle_iff_local, BMSZ.Theory.GoodIntegral.Directional.SourceSections, BMSZ.Theory.GoodIntegral.Directional.SourceSections.compact, BMSZ.Theory.GoodIntegral.Directional.SourceSections.standard}
+  \leanok
+  \uses{lem:gi_source_local,lem:gi_source_weight,lem:gi_source_operator,cor:gi_compact_native,thm:gi_sw_translate}
+  In the native Witt model with the hypotheses of the
+  preceding averaging lemmas, local scalar realization is
+  equivalent to weak smoothness as a bundle section.
+  With the compact-open topology it gives all section
+  regularity and equivariance used in
+  Corollary~\ref{cor:gi_compact_native}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix a continuous seminorm $p$ on $E$. Let $A$ be the
+  Banach dual of $E$ equipped with $p$ alone and consider
+  \[
+    T(x):A\longrightarrow C(K,\mathbb C),\qquad
+    T(x)\ell(k)=\ell(w(u(x,k))).
+  \]
+  Each $\ell$ is continuous for the original topology.
+  For fixed $x$, the evaluations on $A$ indexed by $k$
+  are pointwise bounded by Lemma~\ref{lem:gi_source_weight}
+  and compactness. Uniform boundedness makes $T(x)$
+  continuous. Apply Lemma~\ref{lem:gi_source_operator} to
+  the underlying real spaces, then restrict each operator
+  to the unit ball of $A$. This is precisely the polar
+  estimate in Definition~\ref{def:gi_compact_open}.
+  The compact-open suprema agree with its seminorms.
+  Corollary~\ref{cor:gi_compact_native} gives smoothness on
+  each lifted bundle chart. The transformation law follows
+  from Lemma~\ref{lem:gi_source_local}, proving the remaining
+  implication. The scalar translations come from
+  Theorem~\ref{thm:gi_sw_translate}.
+\end{proof}

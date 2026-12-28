@@ -1,0 +1,128 @@
+\chapter{Constructing a genuine character on the Siegel parabolic}
+\label{chap:siegel_seed}
+
+This supplies the existence input in Proposition~\ref{prop:sg_indexed}.
+We work with the doubled oscillator of the given row. Write $P$ for
+the stabilizer of $X$ in the covering group $R$, and $K$ for the
+inverse image of its maximal compact subgroup downstairs.
+
+\begin{lemma}[The two planes]
+  \label{lem:sg_seed_real}
+  \lean{BMSZ.Theory.SiegelSeed.Frame, BMSZ.Theory.SiegelSeed.Frame.Y, BMSZ.Theory.SiegelSeed.Frame.LX, BMSZ.Theory.SiegelSeed.Frame.LY, BMSZ.Theory.SiegelSeed.Frame.stableY, BMSZ.Theory.SiegelSeed.Frame.nullY, BMSZ.Theory.SiegelSeed.Frame.decompose, BMSZ.Theory.SiegelSeed.Frame.proj, BMSZ.Theory.SiegelSeed.Frame.proj_X, BMSZ.Theory.SiegelSeed.Frame.proj_Y, BMSZ.Theory.SiegelSeed.Frame.proj_mem, BMSZ.Theory.SiegelSeed.Frame.split_X, BMSZ.Theory.SiegelSeed.Frame.split_Y}
+  \lean{BMSZ.Theory.SiegelSeed.complementary, BMSZ.Theory.SiegelSeed.native}
+  \lean{BMSZ.Theory.SiegelSeed.Keeps, BMSZ.Theory.SiegelSeed.Keeps.mul, BMSZ.Theory.SiegelSeed.Keeps.inv, BMSZ.Theory.SiegelSeed.Frame.Levi, BMSZ.Theory.SiegelSeed.Frame.compact_levi, BMSZ.Theory.SiegelSeed.Frame.commute, BMSZ.Theory.SiegelSeed.Frame.of_commute}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.plus, BMSZ.Theory.SiegelSeed.Frame.plus_apply, BMSZ.Theory.SiegelSeed.Frame.plus_proj, BMSZ.Theory.SiegelSeed.Frame.proj_L, BMSZ.Theory.SiegelSeed.Frame.proj_plus, BMSZ.Theory.SiegelSeed.Frame.grade}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.J, BMSZ.Theory.SiegelSeed.Frame.J_onto, BMSZ.Theory.SiegelSeed.Frame.block, BMSZ.Theory.SiegelSeed.Frame.intertwines, BMSZ.Theory.SiegelSeed.Frame.det, BMSZ.Theory.SiegelSeed.Frame.det_real}
+  \leanok
+  \uses{lem:sg_reflection}
+  In type $B$, $V=X\oplus LX$ and the two planes are isotropic
+  for $B$ and stable under $J$. Denote the subgroup preserving
+  both planes by $M$. Then $K\cap P\subset M$, and the determinant
+  of each $g\in K\cap P$ on the $i$-eigenspace of $L$ is real.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two planes are perpendicular for $h$ and have the same
+  dimension. The second plane is $J$-stable since $J$ commutes
+  with $L$. The compact stabilizer commutes with $L$ as well.
+  The map $x\mapsto x-iLx$ identifies $X$ with the positive
+  grade, with inverse given by projection onto $X$ along $LX$.
+  It intertwines the compact stabilizer actions. Since the action
+  on $X$ commutes with its real structure, the determinant is real.
+\end{proof}
+
+\begin{lemma}[Removing the shear on the covering group]
+  \label{lem:sg_seed_slice}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.scale, BMSZ.Theory.SiegelSeed.Frame.scale_X, BMSZ.Theory.SiegelSeed.Frame.scale_Y, BMSZ.Theory.SiegelSeed.Frame.scale_mul, BMSZ.Theory.SiegelSeed.Frame.scale_zero, BMSZ.Theory.SiegelSeed.Frame.scale_J, BMSZ.Theory.SiegelSeed.Frame.scale_B, BMSZ.Theory.SiegelSeed.Frame.dilate, BMSZ.Theory.SiegelSeed.Frame.dilate_mul, BMSZ.Theory.SiegelSeed.Frame.dilate_zero, BMSZ.Theory.SiegelSeed.Frame.dilate_cont}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.dilate_inv, BMSZ.Theory.SiegelSeed.Frame.dilate_keeps, BMSZ.Theory.SiegelSeed.Frame.dilate_comm, BMSZ.Theory.SiegelSeed.Frame.cancels}
+  \lean{BMSZ.Theory.SiegelSeed.rep, BMSZ.Theory.SiegelSeed.small, BMSZ.Theory.SiegelSeed.lift, BMSZ.Theory.SiegelSeed.projects, BMSZ.Theory.SiegelSeed.lifted, BMSZ.Theory.SiegelSeed.over, BMSZ.Theory.SiegelSeed.on_lift, BMSZ.Theory.SiegelSeed.at_one, BMSZ.Theory.SiegelSeed.path, BMSZ.Theory.SiegelSeed.lift_comm, BMSZ.Theory.SiegelSeed.lift_inverse}
+  \lean{BMSZ.Theory.SiegelSeed.shear, BMSZ.Theory.SiegelSeed.slice, BMSZ.Theory.SiegelSeed.continuous_slice, BMSZ.Theory.SiegelSeed.continuous_shear, BMSZ.Theory.SiegelSeed.shear_zero, BMSZ.Theory.SiegelSeed.shear_matrix, BMSZ.Theory.SiegelSeed.shear_keeps, BMSZ.Theory.SiegelSeed.slice_levi, BMSZ.Theory.SiegelSeed.slice_fixed}
+  \leanok
+  \uses{lem:sg_seed_real}
+  There is a continuous map $s:P\to M$ fixing $M$ pointwise.
+  Every $g\in P$ is joined to $s(g)$ by a curve in $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Downstairs, put $d(t)=\operatorname{diag}(e^t,e^{-t})$ on
+  $X\oplus LX$. This preserves the form and the real structure.
+  For a matrix $a$ let $[a]$ be the square of any lift of $a$.
+  The kernel has order at most two, so this is independent of
+  the lift, and it varies continuously by the quotient topology.
+  Write $b(t)=[d(t)]$. The curve
+  \[
+       g\,b(t)\,g^{-1}\,b(t)^{-1}\,g
+  \]
+  starts at $g$. At $t=(\log 2)/4$ the matrix of $b(t)$ acts by
+  $\sqrt{2}$ on $X$ and its inverse on $LX$. If $y\in LX$ and
+  $gy=u+v$ with $u\in X$ and $v\in LX$, the new matrix sends $y$
+  to $gy+(1-2)u=v$. This gives $s(g)$. For $g\in M$ its matrix
+  commutes with $d(t)$, hence $g$ commutes with the square of a
+  lift of $d(t)$. This proves $s(g)=g$ on the covering group.
+\end{proof}
+
+\begin{lemma}[Reduction of multiplicativity to compact elements]
+  \label{lem:sg_seed_paths}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.invLX, BMSZ.Theory.SiegelSeed.Frame.invLY, BMSZ.Theory.SiegelSeed.Frame.gram, BMSZ.Theory.SiegelSeed.Frame.powers, BMSZ.Theory.SiegelSeed.Frame.polar}
+  \lean{BMSZ.Theory.SiegelSeed.reverse, BMSZ.Theory.SiegelSeed.reverse_mem, BMSZ.Theory.SiegelSeed.polar, BMSZ.Theory.SiegelSeed.reduce}
+  \lean{BMSZ.Theory.SiegelSeed.constant, BMSZ.Theory.SiegelSeed.together, BMSZ.Theory.SiegelSeed.multiplicative}
+  \leanok
+  \uses{lem:sg_seed_slice}
+  Each element of $P$ can be joined to $K\cap P$ inside $P$.
+  Hence a continuous function on $R$ taking values among the
+  fourth roots of unity on $P$ is multiplicative on $P$ if it
+  is multiplicative on $K\cap P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  It remains to move an element $g$ of $M$ to the compact subgroup.
+  With $Q=g^*g$ downstairs, $Q$ commutes with the projection onto
+  $X$ along $LX$, since $L$ exchanges the two summands. Applying
+  powers on each eigenspace shows that every real power $Q^t$
+  commutes with the projection. The path $g[Q^t]^{-1}$ stays in
+  $M$ and reaches a compact element at $t=1/4$. Conjugation by
+  a lift of $L$ takes $[Q^t]$ to $[Q^t]^{-1}$, by independence
+  of the lifted square. A continuous function with values among
+  the fourth roots is constant along each of these curves.
+  To compare $f(gh)$ and $f(g)f(h)$ move $g$ along such curves
+  with $h$ fixed, then move $h$ with the new first factor fixed.
+\end{proof}
+
+\begin{proposition}[Existence in (7.21)]
+  \label{prop:sg_seed}
+  \lean{BMSZ.Theory.SiegelSeed.vacuum, BMSZ.Theory.SiegelSeed.vacuum_continuous, BMSZ.Theory.SiegelSeed.vacuum_ne, BMSZ.Theory.SiegelSeed.vacuum_one, BMSZ.Theory.SiegelSeed.vacuum_inv, BMSZ.Theory.SiegelSeed.vacuum_right, BMSZ.Theory.SiegelSeed.vacuum_left, BMSZ.Theory.SiegelSeed.vacuum_real}
+  \lean{BMSZ.Theory.SiegelSeed.vacuum_unit, BMSZ.Theory.SiegelSeed.compact_value, BMSZ.Theory.SiegelSeed.vacuum_deck, BMSZ.Theory.SiegelSeed.compact_square, BMSZ.Theory.SiegelSeed.levi_square}
+  \lean{BMSZ.Theory.SiegelSeed.fourth, BMSZ.Theory.SiegelSeed.phase, BMSZ.Theory.SiegelSeed.phase_continuous, BMSZ.Theory.SiegelSeed.phase_compact, BMSZ.Theory.SiegelSeed.phase_one, BMSZ.Theory.SiegelSeed.phase_fourth, BMSZ.Theory.SiegelSeed.phase_mul, BMSZ.Theory.SiegelSeed.phase_deck}
+  \lean{BMSZ.Theory.SiegelSeed.keeps, BMSZ.Theory.SiegelSeed.character, BMSZ.Theory.SiegelSeed.natural, BMSZ.Theory.SiegelSeed.seed}
+  \leanok
+  \uses{lem:sg_seed_real,lem:sg_seed_slice,lem:sg_seed_paths,prop:sg_vacuum}
+  The oscillator data of a type $B$ row determine a continuous
+  genuine character of $P$ with fourth power one. In particular
+  the initial character required for the construction in
+  Proposition~\ref{prop:sg_indexed} always exists.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For the unit vacuum $v$ set $F(g)=\langle\omega(g,1)v,v\rangle$.
+  The Cartan formula expresses its modulus as a positive product
+  of Gaussian overlaps, so $F$ has no zeros. The compact group
+  acts on the vacuum line by $F|_K$. Thus compact translations
+  on either side multiply $F$ by the corresponding scalar and
+  compact conjugation fixes it. In particular $F([Q^t])$ is
+  real, because compact conjugation inverts this element and
+  inversion conjugates the matrix coefficient.
+
+  On $K\cap P$ the compact normalization gives
+  $F(k)=\zeta(k)^{-(p_S-q_S)}$, where $\zeta(k)^2$ is the
+  determinant on the positive grade. Lemma~\ref{lem:sg_seed_real}
+  shows that $F(k)^2$ is real. The polar decomposition in the
+  proof of Lemma~\ref{lem:sg_seed_paths} gives the same conclusion
+  on $M$. Therefore
+  \[
+      \psi(g)=\frac{F(s(g))}{|F(s(g))|}
+  \]
+  is a continuous fourth root of unity on $P$. On $K\cap P$
+  it equals $F$, so it is multiplicative on all of $P$.
+  The middle signature has odd total dimension. Its imbalance
+  is odd too, and the nontrivial deck element acts by $-1$.
+\end{proof}

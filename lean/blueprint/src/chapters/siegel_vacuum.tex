@@ -1,0 +1,102 @@
+\chapter{The real Schwartz test of Lemma 7.10}
+\label{chap:siegel_vacuum}
+
+Fix a doubled oscillator diagram in JAMS Lemma~7.9, p.~45.
+Let $S$ be the middle group, $R$ the doubled group, and write
+$D$ for the complex dimension of the defining space of $R$.
+The estimates below precede the choice of a representation of the
+smaller outer group.
+
+\begin{lemma}[Uniform absolute convergence]
+  \label{lem:sg_absolute}
+  \lean{BMSZ.Theory.SiegelVacuum.rate, BMSZ.Theory.SiegelVacuum.coefficients, BMSZ.Theory.SiegelVacuum.copies, BMSZ.Theory.SiegelVacuum.control, BMSZ.Theory.SiegelVacuum.over}
+  \lean{BMSZ.Theory.SiegelVacuum.margin, BMSZ.Theory.SiegelVacuum.margin_eq, BMSZ.Theory.SiegelVacuum.margin_strict, BMSZ.Theory.SiegelVacuum.radial, BMSZ.Theory.SiegelVacuum.rate_integrable}
+  \lean{BMSZ.Theory.SiegelVacuum.weighted, BMSZ.Theory.SiegelVacuum.absolute, BMSZ.Theory.SiegelVacuum.average, BMSZ.Theory.SiegelVacuum.formula, BMSZ.Theory.SiegelVacuum.continuous_average}
+  \leanok
+  \uses{lem:positive_rallis}
+  Write $\nu$ for the parameter of $S$ in (6.4), $c$ for its
+  Cartan multiplicity, and $m(g)$ for the sum of the absolute
+  Cartan coordinates. The trivial representation is overconvergent.
+  There are continuous seminorms $p,q$ on the Schwartz space with
+  \[
+    |\langle\omega(1,g)u,\overline v\rangle|
+       \le p(u)q(v)\exp(-cD m(g)/2).
+  \]
+  All these coefficients are absolutely integrable even after
+  multiplication by $\exp(ca m(g)/2)$ for $a<D-2\nu$. The upper
+  family has $D-2\nu=2$ except in type $D^*$, where it is $6$.
+  In the lower family of part (d) it is $6$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the oscillator estimate in the Cartan frames of the
+  doubled pair with the $R$-coordinate zero. The multiplicities on
+  both sides agree. Substituting (7.20) and the actual dimension
+  of $S$ gives the stated margins, each strictly greater than the
+  extra exponent in the definition of overconvergence. The trivial
+  coefficient has exponent $-\nu$. The one-group Haar estimate
+  with $D-a$ in place of $D$ requires $\nu<-\nu+D-a$.
+  Integration of the majorant at $a=0$ bounds the resulting
+  bilinear form by a constant times $p(u)q(v)$, giving joint continuity.
+\end{proof}
+
+\begin{proposition}[Positive test and the two kernels]
+  \label{prop:sg_vacuum}
+  \lean{BMSZ.Theory.SiegelVacuum.test, BMSZ.Theory.SiegelVacuum.test_positive, BMSZ.Theory.SiegelVacuum.vector, BMSZ.Theory.SiegelVacuum.vector_eq, BMSZ.Theory.SiegelVacuum.overlap, BMSZ.Theory.SiegelVacuum.overlap_eq, BMSZ.Theory.SiegelVacuum.integral, BMSZ.Theory.SiegelVacuum.overlap_integrable, BMSZ.Theory.SiegelVacuum.positive, BMSZ.Theory.SiegelVacuum.positive_average, BMSZ.Theory.SiegelVacuum.detects}
+  \lean{BMSZ.Theory.SiegelVacuum.translated, BMSZ.Theory.SiegelVacuum.relations_le, BMSZ.Theory.SiegelVacuum.adjoint, BMSZ.Theory.SiegelVacuum.preserves, BMSZ.Theory.SiegelVacuum.action, BMSZ.Theory.SiegelVacuum.stage, BMSZ.Theory.SiegelVacuum.kernel, BMSZ.Theory.SiegelVacuum.identified}
+  \lean{BMSZ.Theory.SiegelVacuum.same_form, BMSZ.Theory.SiegelVacuum.same_kernel, BMSZ.Theory.SiegelVacuum.reverse_nonzero, BMSZ.Theory.SiegelVacuum.reverse_relations}
+  \leanok
+  \uses{lem:sg_absolute,lem:general_axis,thm:general_rallis}
+  Let $B$ denote the bilinear form obtained by integration.
+  For the real Schwartz function
+  $\varphi(x)=\pi^{-n/4}\exp(-\|x\|^2/2)$ in $n$ real oscillator
+  coordinates, the integral
+  \[
+     B(\varphi,\varphi)=
+     \int_S\int_{\mathbb R^n}
+         (\omega(1,g)\varphi)(x)\,\varphi(x)\,dx\,dg
+  \]
+  is strictly positive. The left kernel contains the closed span of
+  the $S$-differences, with equality when the full lift of the trivial
+  representation is irreducible. The induced topological
+  isomorphism from the full lift to the quotient by $\ker B$
+  intertwines the $R$-actions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Complexifying the real Schwartz test gives the normalized vacuum.
+  The balanced ambient signature fixes this vector on the middle
+  compact group. Lemma~\ref{lem:general_axis} gives positivity for
+  every $g$, and the Haar measure is nonzero.
+
+  Right invariance of Haar measure kills the differences. Moving
+  the $R$-action to the second slot proves stability of the closed
+  kernel. The induced map is open and onto, and its image of the
+  vacuum is nonzero. Irreducibility makes it injective. For the
+  reverse inner pairing $P$ of (7.8) and the tensor identification
+  $X$, the integral formula reads $P(u,v)=B(Xu,X^\vee v)$,
+  with $X^\vee$ the corresponding identification of the second
+  factor. Surjectivity of $X^\vee$ identifies the two kernels.
+\end{proof}
+
+\begin{corollary}[The lower endpoint]
+  \label{cor:sg_vacuum_zero}
+  \lean{BMSZ.Theory.SiegelVacuum.size, BMSZ.Theory.SiegelVacuum.upper, BMSZ.Theory.SiegelVacuum.lower, BMSZ.Theory.SiegelVacuum.upper_kernel, BMSZ.Theory.SiegelVacuum.lower_nonzero, BMSZ.Theory.SiegelVacuum.lower_kernel}
+  \lean{BMSZ.Theory.SiegelVacuum.source_dim, BMSZ.Theory.SiegelVacuum.source_trivial, BMSZ.Theory.SiegelVacuum.value, BMSZ.Theory.SiegelVacuum.volume, BMSZ.Theory.SiegelVacuum.kernel_zero}
+  \leanok
+  \uses{prop:sg_vacuum,prop:sg_residual_line}
+  The upper family satisfies the kernel equality with the
+  irreducibility input of Lemma~7.9(e). For each lower signature
+  the vacuum survives without an irreducibility input. At $k=2$
+  in type $C^*$ the lower kernel is zero and
+  $B(\varphi,\varphi)=\operatorname{vol}(S)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The row dimensions give the two alternatives in the preceding
+  estimates. For $k=2$ the lower signature is $(0,0)$, and the
+  preceding source also has dimension zero by the parity and
+  strict positivity of the descent parameter. Both groups are
+  trivial. The lower vacuum has norm one, its orbit is constant,
+  and the full lift is a line with zero relation space.
+\end{proof}

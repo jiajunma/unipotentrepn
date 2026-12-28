@@ -1,0 +1,136 @@
+\chapter{Constructing the scalar compact picture}
+\label{chap:gi_construction}
+
+Fix the large group $G$, its actual compact subgroup $K$, a
+Siegel parabolic $P$ in the chosen flag, and a continuous
+inducing character $\psi$. Write $c=\delta_P^{1/2}\psi$ in
+the convention of Definition~\ref{def:sg_model}.
+
+\begin{lemma}[A finite set of directions]
+  \label{lem:gi_finite_directions}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.CompactJet.enlarge, BMSZ.Theory.GoodIntegral.Directional.CompactJet.finite_word, BMSZ.Theory.GoodIntegral.Directional.CompactJet.Detects, BMSZ.Theory.GoodIntegral.Directional.CompactJet.finite_frame, BMSZ.Theory.GoodIntegral.Directional.compact_directions}
+  \leanok
+  \uses{lem:open_extension_ordinary,thm:good_integral_product}
+  There is a finite set $D$ of continuous one-parameter subgroups
+  of $K$ such that a continuous function on $K$ is smooth if and
+  only if it has continuous iterated right derivatives along all
+  finite words in $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the factors of the product of exponentials giving the
+  compact chart in Theorem~\ref{thm:good_integral_product}.
+  By Lemma~\ref{lem:open_extension_ordinary} the derivative test
+  for these finitely many directions and the test for all
+  directions give ordinary smoothness in the same chart.
+\end{proof}
+
+\begin{proposition}[A closed graph for the full compact picture]
+  \label{prop:gi_construction}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.CompactJet.graph, BMSZ.Theory.GoodIntegral.Directional.CompactJet.read, BMSZ.Theory.GoodIntegral.Directional.CompactJet.order, BMSZ.Theory.GoodIntegral.Directional.CompactJet.injective, BMSZ.Theory.GoodIntegral.Directional.CompactJet.line_identity, BMSZ.Theory.GoodIntegral.Directional.CompactJet.graph_closed}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.CompactJet.jet, BMSZ.Theory.GoodIntegral.Directional.CompactJet.jet_order, BMSZ.Theory.GoodIntegral.Directional.CompactJet.jet_derivative, BMSZ.Theory.GoodIntegral.Directional.CompactJet.full, BMSZ.Theory.GoodIntegral.Directional.CompactSeed}
+  \leanok
+  \uses{lem:gi_finite_directions,def:sg_model}
+  The space of all smooth $f:K\to\mathbb C$ satisfying
+  $f(pk)=c(p)f(k)$ for $p\in P\cap K$ has a Fr\'echet
+  realization with continuous injection into $C(K,\mathbb C)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Form the countable product of copies of $C(K,\mathbb C)$
+  indexed by finite words in $D$. Impose the character equation
+  at the empty word. For each word $w$ and $d\in D$ impose
+  \[
+    f_w(kd(t))-f_w(k)=\int_0^t f_{dw}(kd(s))\,ds
+                  \quad(k\in K,\ t\in\mathbb R).
+  \]
+  These are closed equations. The integral is a continuous
+  linear functional of the next coordinate, of norm at most
+  $|t|$. Their solution space is a closed linear subspace of
+  a countable product of Banach spaces. Differentiating at zero
+  recovers the derivative equations. Conversely, translation
+  along $d$ gives the same derivative rule at every time, and
+  integration recovers the displayed equations. The empty
+  coordinate determines every coordinate by uniqueness of
+  derivatives. Lemma~\ref{lem:gi_finite_directions} identifies
+  the image, by taking all iterated derivatives of $f$.
+\end{proof}
+
+\begin{lemma}[Extension and right translation]
+  \label{lem:gi_right}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.CompactSeed.compatible, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.value, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.formula, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.base, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.left, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.eval}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.smooth_from_compact, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.orbit, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.exists_translation, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.linear, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.move, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.compact_move, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.move_apply}
+  \leanok
+  \uses{prop:gi_construction,thm:good_integral_multiplication,lem:quotient_dual_graph}
+  For any compact realization as in
+  Proposition~\ref{prop:gi_construction}, the formula
+  $\widetilde f(pk)=c(p)f(k)$ defines the section on $G$.
+  Every right translate gives a continuous linear operator
+  on the given Fr\'echet space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two factorizations of $pk$ differ by an element of $P\cap K$,
+  which proves independence of the value. Each point evaluation
+  is continuous linear. In the multiplication chart of
+  Theorem~\ref{thm:good_integral_multiplication}, the parabolic
+  factor contributes a smooth character on a product of
+  one-parameter subgroups. The compact factor contributes the
+  smooth compact function. Thus $k\mapsto\widetilde f(kg)$ is
+  smooth. It has the required left character and determines
+  a unique vector. Point evaluations give linearity and a
+  closed graph for the operator, hence continuity.
+\end{proof}
+
+\begin{theorem}[Normalized induction and its reciprocal parameter]
+  \label{thm:gi_normalized}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.CompactSeed.action, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.model, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.series, BMSZ.Theory.GoodIntegral.Directional.CompactSeed.unique, BMSZ.Theory.GoodIntegral.Directional.normalized_exists, BMSZ.Theory.GoodIntegral.Directional.normalized}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.compact_reciprocal, BMSZ.Theory.GoodIntegral.Directional.dualSeed, BMSZ.Theory.GoodIntegral.Directional.reciprocal_exists, BMSZ.Theory.GoodIntegral.Directional.automatic_scalar, BMSZ.Theory.GoodIntegral.Directional.automatic_parameters}
+  \leanok
+  \uses{lem:gi_right,lem:good_integral_reciprocal,thm:good_integral_product}
+  Every continuous character of the actual parabolic gives
+  a normalized scalar model. Its group action is uniquely
+  determined by its compact values. The reciprocal model and
+  both first derivative tests exist before any choice of a
+  preceding representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:gi_right} to the space of
+  Proposition~\ref{prop:gi_construction}. Right translation
+  gives the action law pointwise. The character equation and
+  restriction to $K$ determine any such action. On the compact
+  stabilizer $\psi$ has absolute value one, so the reciprocal
+  inducing character gives the conjugate compact equation. Use
+  the conjugate compact space and extend it using
+  $\delta_P^{1/2}\psi^{-1}$. In the quaternionic cases this
+  last step matters away from the compact subgroup. Apply
+  Theorem~\ref{thm:good_integral_product} to both actions.
+\end{proof}
+
+\begin{proposition}[One comparison on the fixed flag]
+  \label{prop:gi_same_flag}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.factors, BMSZ.Theory.GoodIntegral.Directional.factors_complete, BMSZ.Theory.GoodIntegral.Directional.flag, BMSZ.Theory.GoodIntegral.Directional.match_parameters, BMSZ.Theory.GoodIntegral.Directional.reindex, BMSZ.Theory.GoodIntegral.Directional.decomposition, BMSZ.Theory.GoodIntegral.Directional.decomposition_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Compared, BMSZ.Theory.GoodIntegral.positive_dimension, BMSZ.Theory.GoodIntegral.nativeFactors, BMSZ.Theory.GoodIntegral.Compared.standard}
+  \leanok
+  \uses{prop:sg_indexed,prop:sg_seed,lem:sg_normalized_power,thm:gi_normalized,prop:sg_comparison}
+  The normalized factors of (7.21) can be constructed on each
+  nontrivial doubled row. The Rallis input of
+  Definition~\ref{def:sg_rallis} is independent of the ordering
+  of the characters and the realization of the scalar spaces
+  on that flag.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The preceding marked cycle gives positive ambient dimension.
+  Use the genuine character of Proposition~\ref{prop:sg_seed}
+  in type $B$ and the choices of Proposition~\ref{prop:sg_indexed}
+  in the other cases. Apply Theorem~\ref{thm:gi_normalized}.
+  The two enumerations of natural characters determine a
+  permutation by exhaustiveness and injectivity. Transport the
+  direct sum by the scalar isomorphisms and this permutation.
+  In type $C^*$ the single index is fixed. Transport the injection
+  and surjection in opposite directions, preserving the equality
+  of image and kernel. The lower signature family is unchanged.
+  Reversing the roles gives the converse.
+\end{proof}
