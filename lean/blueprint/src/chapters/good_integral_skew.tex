@@ -1,0 +1,97 @@
+\chapter{Multiplicity one for polynomial two-forms}
+\label{chap:gi_skew}
+
+We verify the joint-line condition of Lemma~\ref{lem:gi_fischer_line}
+directly. Order the rows in pairs $(i,0),(i,1)$. Work first in the
+polynomial ring on all ordered entries $X_{uv}$. Dependence on the
+skew part means $(\partial_{uv}+\partial_{vu})p=0$ for every pair
+of rows, including $u=v$. Write
+\[
+   E_{rt}=\sum_j X_{rj}\partial_{tj}+\sum_j X_{jr}\partial_{jt}.
+\]
+
+\begin{lemma}[Leading monomials]
+  \label{lem:gi_skew_leading}
+  \uses{lem:gi_fischer_adj}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.basic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.field_basic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.field_plus, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.field_sum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.opposite_basic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.opposite_plus, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.opposite_sum}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Entries, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.opposite_row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.field_row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Alternating, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Alternating.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.paired, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.field_paired, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.paired_opposite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.score, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.score_add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.score_single, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Lead, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.lead, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.detected, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.cut, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.above, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.exclusion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.advance, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.killed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Point, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Slot, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Exponents, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pivot, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.left_pivot, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.right_pivot, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.flip, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.reverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.cross, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.incident}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Highest, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pure, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.pure}
+  \leanok
+  Let $p$ be a nonzero weight vector for the diagonal row fields
+  and depend only on the skew part. Suppose
+  $E_{rt}p=0$ whenever the pair of $r$ precedes the pair of $t$.
+  In every monomial of $p$ maximizing the total exponent of
+  \[
+      D_i=X_{(i,0),(i,1)}
+  \]
+  only these distinguished variables occur.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A diagonal entry $X_{uu}$ is absent by the skew equations.
+  If a reversed entry $X_{(i,1),(i,0)}$ occurs, the same equations
+  supply a monomial in which one copy is replaced by $D_i$,
+  contradicting maximality. Suppose a crossing entry occurs,
+  joining $u$ in pair $i$ to $t$ in a later pair. Remove one copy
+  to obtain a monomial $M$. Its coefficient in both
+  $\partial_{ut}p$ and $\partial_{tu}p$ is nonzero.
+  Let $r$ be the mate of $u$ in pair $i$.
+  In the coefficient of $D_iM$ in $E_{rt}p$, the only possible
+  contribution is from $D_i$ times one of these two derivatives.
+  Every other summand would require a monomial of $p$ with
+  strictly larger total distinguished exponent. This contradicts
+  $E_{rt}p=0$.
+\end{proof}
+
+\begin{proposition}[Uniqueness of the highest line]
+  \label{prop:gi_skew_line}
+  \uses{lem:gi_skew_leading,lem:gi_fischer_line}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.euler, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.degree, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.degree_coeff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.degree_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.read_degree, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.same_lead, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.scalar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.combine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.subtract, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.unique}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Joint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Joint.zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Joint.unused, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Joint.alternating, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Supported, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Relative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.outside, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Joint.support, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Relative.highest, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Joint.highest, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.principal_line}
+  \leanok
+  Under the preceding skew and raising equations, prescribing
+  $E_{rr}p=\chi_r p$ for all rows leaves at most one dimension.
+  Let $f$ be a determinant relative invariant supported on an
+  initial set of complete pairs, and let $p$ be a nonzero highest
+  polynomial supported on that set. Then the joint-line
+  condition holds for $(f,p)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On each monomial $E_{rr}$ counts all occurrences of $r$.
+  Thus the exponents of the leading monomial in the lemma are
+  determined by the weight. Subtracting a suitable multiple
+  cancels that monomial and leaves the same equations.
+  A nonzero remainder would require the very same monomial.
+
+  To check the joint-line condition, let $w$ be a joint eigenvector.
+  The diagonal field of any unused variable shows that $w$ is
+  independent of that variable. Apply the joint equations to
+  $X_{uu}(\partial_{uv}+\partial_{vu})$. Its adjoint kills $f$
+  because $f$ is independent of $X_{uu}$. Thus $w$ satisfies the
+  skew equations. The adjoint of $E_{rt}$ is $E_{tr}$. Inside the
+  initial rows all off-diagonal fields kill $f$ and all diagonal
+  ones act on $f$ by $1$. These fields give precisely the raising
+  and weight equations required for $w$. Outside the initial rows
+  the needed equations follow from independence of the variables.
+\end{proof}
+
+\begin{corollary}[Successive determinant weights]
+  \label{cor:gi_skew_positive}
+  \uses{prop:gi_skew_line,prop:gi_fischer_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.highest_one, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.highest_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.supported_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.head, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Minors, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Minors.highest, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Minors.principal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Minors.positive}
+  \leanok
+  For nonzero skew polynomials $\varphi_j$ of determinant weight
+  on the first $j$ pairs, the positivity test of
+  Proposition~\ref{prop:gi_fischer_test} requires only the
+  normalization $\partial_{D_i}\varphi_{i+1}=\varphi_i$,
+  numbering the pairs from zero.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Products remain highest by the product rule, with weights
+  added. Apply Proposition~\ref{prop:gi_skew_line} at each rank.
+  Smaller factors are independent of $D_i$ by their support.
+\end{proof}

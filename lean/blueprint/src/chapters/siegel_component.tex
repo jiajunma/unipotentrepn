@@ -1,0 +1,88 @@
+\chapter{The two components of the orthogonal compact picture}
+\label{chap:siegel_component}
+
+For the rows $C,\widetilde C$ write $k=2q$, $m=k+1$.
+The compact picture on $\mathrm O(m)$ comes from
+$\mathrm O(m,m)$. We construct the component operators of
+Definition~\ref{def:sg_casimir_components} directly on the given
+space of smooth sections. Denote the interchange operator of
+that definition by $T$ here. We reserve $J$ and $L$ for the
+operators of JAMS \S9.1.
+
+\begin{lemma}[The central compact involution]
+  \label{lem:sg_component_grade}
+  \lean{BMSZ.Theory.SiegelComponent.restricted, BMSZ.Theory.SiegelComponent.inverter_det, BMSZ.Theory.SiegelComponent.grading, BMSZ.Theory.SiegelComponent.represented, BMSZ.Theory.SiegelComponent.linear, BMSZ.Theory.SiegelComponent.square, BMSZ.Theory.SiegelComponent.central}
+  \lean{BMSZ.Theory.SiegelComponent.continuous, BMSZ.Theory.SiegelComponent.negative_rank, BMSZ.Theory.SiegelComponent.negative, BMSZ.Theory.SiegelComponent.interchange}
+  \lean{BMSZ.Theory.SiegelComponent.Interchange}
+  \uses{lem:sg_steps_axis,prop:sg_scope_cover}
+  \leanok
+  There is a central involution $z$ of the actual compact
+  subgroup $K$ acting by $L$ on the defining space. Its
+  determinant $\chi(z)$ is $-1$. The character
+  $\chi=\det|_K$ is continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Here $d=1$. The defining operator $L$ is an isometry,
+  commutes with $J$ and squares to one. Every compact element
+  commutes with $L$. The cover of this orthogonal target is
+  faithful, so these identities hold for the lift. On the two
+  eigenspaces the determinants of $L$ are $1$ and
+  $(-1)^{\dim V_-}$ respectively. The isotropic plane maps
+  isomorphically to $V_+$ and has dimension $m$.
+  Since the total dimension is $2m$, the negative eigenspace
+  has odd dimension $m$. Continuity follows by using the
+  determinant-twisted member of the given pair of test
+  characters and restricting to $K$.
+\end{proof}
+
+\begin{lemma}[Projection of a smooth section]
+  \label{lem:sg_component_smooth}
+  \lean{BMSZ.Theory.SiegelComponent.mask, BMSZ.Theory.SiegelComponent.constant, BMSZ.Theory.SiegelComponent.smooth}
+  \lean{BMSZ.Theory.SiegelComponent.crossing, BMSZ.Theory.SiegelComponent.exists_piece, BMSZ.Theory.SiegelComponent.projection, BMSZ.Theory.SiegelComponent.projected, BMSZ.Theory.SiegelComponent.equivariant}
+  \uses{lem:sg_component_grade,lem:sg_bound_compact,prop:sg_length_model}
+  \leanok
+  On the given compact realization the formula
+  \[
+       (Pf)(a)=\frac{1+\chi(a)}2 f(a)
+  \]
+  defines an operator commuting with $H=\ker\chi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact stabilizer of the isotropic plane has
+  determinant one by Lemma~\ref{lem:sg_bound_compact}.
+  The multiplier therefore preserves the left transformation
+  law. Along any one-parameter subgroup $p$ we have
+  $\chi(p(t))=\chi(p(t/2))^2=1$. Each successive right
+  derivative of the product thus equals the same multiplier
+  times that derivative of $f$. Fullness and injectivity
+  of the compact model give a unique linear operator on the
+  original space. Right translation by $H$ commutes with it.
+\end{proof}
+
+\begin{proposition}[The component operators on the actual sections]
+  \label{prop:sg_component}
+  \lean{BMSZ.Theory.SiegelComponent.apart, BMSZ.Theory.SiegelComponent.resolve, BMSZ.Theory.SiegelComponent.components}
+  \lean{BMSZ.Theory.SiegelComponent.support, BMSZ.Theory.SiegelComponent.opposite, BMSZ.Theory.SiegelComponent.odd}
+  \lean{BMSZ.Theory.SiegelComponent.split, BMSZ.Theory.SiegelComponent.first_support, BMSZ.Theory.SiegelComponent.translation, BMSZ.Theory.SiegelComponent.Data, BMSZ.Theory.SiegelComponent.casimir, BMSZ.Theory.SiegelComponent.transitions, BMSZ.Theory.SiegelComponent.bounds}
+  \uses{lem:sg_component_grade,lem:sg_component_smooth,thm:sg_casimir_rows}
+  \leanok
+  Put $T=\pi(z)$. The operators $P,T$ satisfy the component
+  identities, and the image of $P$ consists of sections
+  vanishing wherever $\chi=-1$. Multiplication by a function
+  $h$ with $h(az)=-h(a)$ anticommutes with $T$. Consequently
+  the compact and infinitesimal inputs of
+  Definition~\ref{def:sg_casimir_ops} on these specified
+  components give the transitions and length bound.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In compact coordinates $Tf(a)=f(az)$. The multiplier of
+  $P$ at $az$ is complementary to its value at $a$, and both
+  values are zero or one. Thus $PTP=0$ and $P+TPT=1$.
+  The description of the image follows by evaluating $Pf$
+  on the two determinant levels. The claim about $h$ follows
+  by pointwise multiplication. Apply
+  Theorem~\ref{thm:sg_casimir_rows}.
+\end{proof}

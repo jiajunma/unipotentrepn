@@ -1,0 +1,112 @@
+\chapter{The two compact tensor inclusions by minors}
+\label{chap:siegel_minor}
+
+We verify the tensor rule of Definition~\ref{def:sg_casimir_ops}
+directly from unitary matrix entries. This applies both to the
+real orthogonal compact picture and to the compact symplectic
+group. All row and column numbers below start at zero.
+
+\begin{lemma}[Expansion and contraction]
+  \label{lem:sg_minor_contract}
+  \lean{BMSZ.Theory.SiegelMinor.block, BMSZ.Theory.SiegelMinor.minor, BMSZ.Theory.SiegelMinor.remove, BMSZ.Theory.SiegelMinor.erase, BMSZ.Theory.SiegelMinor.expand}
+  \lean{BMSZ.Theory.SiegelMinor.append, BMSZ.Theory.SiegelMinor.row, BMSZ.Theory.SiegelMinor.contract}
+  \leanok
+  Let $g$ have orthonormal initial columns. For a list $I$
+  of $d$ row indices let $[I]_g$ be the determinant on those
+  rows and the first $d$ columns. Repetitions are allowed.
+  If $|I|=r+1$ and $|J|=r$, then
+  \[
+  \begin{aligned}
+     [I]_g&=\sum_{a=0}^r(-1)^{a+r}g_{I_a,r}
+                     [I\setminus I_a]_g,\\
+     [J]_g&=\sum_v\overline{g_{v,r}}\,[J,v]_g .
+  \end{aligned}
+  \]
+  Deletion here removes just the indicated position.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the first determinant along the final column. In the
+  second sum expand the appended determinant along the final
+  row and interchange the two finite sums. Orthonormality
+  gives $\sum_v\overline{g_{v,r}}g_{v,j}=\delta_{rj}$,
+  leaving the cofactor of sign $(-1)^{2r}=1$.
+\end{proof}
+
+\begin{lemma}[A single box in the compact highest weight]
+  \label{lem:sg_minor_box}
+  \lean{BMSZ.Theory.SiegelMinor.height, BMSZ.Theory.SiegelMinor.unchanged, BMSZ.Theory.SiegelMinor.old, BMSZ.Theory.SiegelMinor.smaller}
+  \lean{BMSZ.Theory.SiegelMinor.word, BMSZ.Theory.SiegelMinor.rest, BMSZ.Theory.SiegelMinor.factor, BMSZ.Theory.SiegelMinor.change, BMSZ.Theory.SiegelMinor.grow, BMSZ.Theory.SiegelMinor.shrink}
+  \uses{lem:sg_minor_contract}
+  \leanok
+  Let $x$ be an integral dominant nonnegative weight, viewed as
+  a Young diagram with column heights $h_j(x)=\#\{i:x_i>j\}$.
+  Choose a list of $h_j(x)$ row indices $I_j$ independently for
+  each column, and form
+  \[
+      f_{x,I}(g)=\prod_{j<N}[I_j]_g
+  \]
+  for $N$ at least the largest row length. If $y=x-e_i$ is
+  again dominant and nonnegative, each product for $x$ is a
+  linear combination of entries of column $i$ times products
+  for $y$. Conversely each product for $y$ is a sum of
+  conjugate entries of column $i$ times products for $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Only column $j=x_i-1$ changes. Dominance before and after
+  the removal gives $h_j(x)=i+1$ and $h_j(y)=i$. Apply
+  Lemma~\ref{lem:sg_minor_contract} in this factor and keep
+  every other row list fixed. Empty determinants equal one.
+\end{proof}
+
+\begin{definition}[Compact coefficient realization]
+  \label{def:sg_minor_pw}
+  \lean{BMSZ.Theory.SiegelMinor.read, BMSZ.Theory.SiegelMinor.values, BMSZ.Theory.SiegelMinor.recover, BMSZ.Theory.SiegelMinor.Multiplier, BMSZ.Theory.SiegelMinor.multiply, BMSZ.Theory.SiegelMinor.Columns, BMSZ.Theory.SiegelMinor.Columns.basis, BMSZ.Theory.SiegelMinor.Columns.shape, BMSZ.Theory.SiegelMinor.Columns.member}
+  \lean{BMSZ.Theory.SiegelMinor.Columns.PeterWeyl}
+  \uses{def:sg_casimir_ops,prop:sg_component,lem:sg_minor_box}
+  \leanok
+  In the specified normalized compact realization take the
+  first $q$ columns of the standard unitary matrix of the
+  compact group. Require that the multiplier family contain
+  their entries and conjugate entries. Use the Peter--Weyl
+  decomposition with multiplicity one on the first component,
+  and the compact Casimir action from
+  Lemma~\ref{lem:sg_casimir_gap}. Its type of dominant weight
+  $x$ is the span of all $f_{x,I}$ on that component, extended
+  by zero. Each such type occurs and these exhaust the compact
+  irreducible subspaces of the component.
+\end{definition}
+
+Here the column coordinates are taken in an orthonormal weight
+basis whose first $q$ vectors give the standard highest flags.
+The product of the initial exterior vectors is a highest vector
+of weight $x$ in the corresponding tensor product. Varying the
+row lists gives its matrix coefficients against elementary
+exterior coordinate functionals. This identification of the
+compact types is part of the input.
+
+\begin{theorem}[Tensor rule on the actual sections]
+  \label{thm:sg_minor_rows}
+  \lean{BMSZ.Theory.SiegelMinor.Columns.down_le, BMSZ.Theory.SiegelMinor.Columns.forward, BMSZ.Theory.SiegelMinor.Columns.reverse, BMSZ.Theory.SiegelMinor.Columns.both}
+  \lean{BMSZ.Theory.SiegelMinor.Columns.fixed, BMSZ.Theory.SiegelMinor.Columns.compact}
+  \lean{BMSZ.Theory.SiegelMinor.Data, BMSZ.Theory.SiegelMinor.casimir, BMSZ.Theory.SiegelMinor.transitions, BMSZ.Theory.SiegelMinor.bounds, BMSZ.Theory.SiegelMinor.rallis, BMSZ.Theory.SiegelMinor.exact_length}
+  \uses{def:sg_minor_pw,lem:sg_minor_box,thm:sg_casimir_rows}
+  \leanok
+  The two compact tensor inclusions follow from the indicated
+  coefficient realization. With the Casimir commutator formula
+  this gives the length upper bounds in $C,\widetilde C,D^*$.
+  With closed images these are exact and the Rallis comparisons
+  hold.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read both subspaces in the same space of functions on $K$.
+  The compact realization is injective and the common
+  component indicator commutes with pointwise multiplication.
+  Choose the same $N$ for both shapes and use
+  Lemma~\ref{lem:sg_minor_box} on each spanning family.
+  At weight zero take $N=0$. The only coefficient is the
+  component indicator, fixed by the determinant kernel.
+  Apply Theorem~\ref{thm:sg_casimir_rows}.
+\end{proof}

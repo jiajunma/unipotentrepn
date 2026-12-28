@@ -1,0 +1,128 @@
+\chapter{Recovering the compact transitions from a Casimir commutator}
+\label{chap:siegel_casimir}
+
+In the compact models of JAMS Lemma~7.9(b),(c) the tensor
+product with the standard representation gives a convenient
+way to check the transitions in Definition~\ref{def:sg_steps_local}.
+The orthogonal compact picture has two components. Its restriction
+to the kernel of the determinant can contain diagonal copies of
+an irreducible representation. We check the effect of one
+transition on each such copy.
+
+\begin{lemma}[Compact Casimir gaps]
+  \label{lem:sg_casimir_gap}
+  \lean{BMSZ.Theory.SiegelCasimir.offset, BMSZ.Theory.SiegelCasimir.eigenvalue, BMSZ.Theory.SiegelCasimir.gap, BMSZ.Theory.SiegelCasimir.up, BMSZ.Theory.SiegelCasimir.back}
+  \uses{lem:sg_steps_axis}
+  \leanok
+  Put $b=0$ for $\mathrm{SO}(2q+1)$ and $b=1$ for
+  $\mathrm{Sp}(q)$. With zero-based indices the positive
+  compact Casimir in Euclidean weight coordinates has value
+  \[
+      d_b(x)=\sum_{i=0}^{q-1}x_i(x_i+2(q-i)-1+b).
+  \]
+  If $y=x-e_i$ with $x_i>0$, put $a=x_i+q-i-1$.
+  Then $d_b(x)-d_b(y)-b=2a$ and
+  $d_b(y)-d_b(x)-b=-2(a+b)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Only the $i$-th term changes. Subtract the two quadratic
+  polynomials. Since $a\geq1$ both numbers are nonzero.
+\end{proof}
+
+\begin{definition}[Connected compact picture]
+  \label{def:sg_casimir_components}
+  \lean{BMSZ.Theory.SiegelCasimir.Equivariant, BMSZ.Theory.SiegelCasimir.Equivariant.comp, BMSZ.Theory.SiegelCasimir.Components, BMSZ.Theory.SiegelCasimir.Components.primary, BMSZ.Theory.SiegelCasimir.Components.join, BMSZ.Theory.SiegelCasimir.Components.value}
+  \lean{BMSZ.Theory.SiegelCasimir.Components.Multiplicity, BMSZ.Theory.SiegelCasimir.connected}
+  \uses{def:sg_steps_local}
+  \leanok
+  Let $H$ be the kernel of the compact character used in
+  Definition~\ref{def:sg_steps_local}. Write $P$ for restriction
+  to the first component followed by extension by zero and $J$
+  for interchange of the components. Use the relations
+  \[
+      PJP=0,\qquad P+JPJ=1,\qquad J^2=1 .
+  \]
+  These operators commute with $H$. In the connected picture
+  use $P=1$, $J=0$ instead. The multiplicity-one input
+  says that any two $H$-maps from an irreducible compact
+  subspace into $\operatorname{im}P$ are proportional if
+  the first is nonzero.
+\end{definition}
+
+\begin{lemma}[Irreducible copies]
+  \label{lem:sg_casimir_copies}
+  \lean{BMSZ.Theory.SiegelCasimir.image, BMSZ.Theory.SiegelCasimir.Components.full, BMSZ.Theory.SiegelCasimir.Components.apart, BMSZ.Theory.SiegelCasimir.Components.equivariant}
+  \lean{BMSZ.Theory.SiegelCasimir.Components.flip, BMSZ.Theory.SiegelCasimir.Components.change, BMSZ.Theory.SiegelCasimir.Components.project}
+  \uses{def:sg_casimir_components}
+  \leanok
+  Each irreducible compact $H$-subspace has the form
+  $(u+vJ)S$ with $S$ irreducible in $\operatorname{im}P$.
+  For any other irreducible $T$ in that component,
+  $(u-vJ)T$ is also nonzero and irreducible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The maps $P$ and $PJ$ on the original irreducible
+  subspace land in the first component. If $P$ vanishes
+  there, take $S$ to be the image of $PJ$ and use $u=0$,
+  $v=1$. Otherwise write $PJ=vP$ on that subspace and use
+  $u=1$. The identity $P+JPJ=1$ gives the stated forms.
+  For $w\in\operatorname{im}P$, projection of $(u-vJ)w$
+  gives $uw$. If $u=0$, interchange is invertible since
+  the original copy is nonzero. A nonzero image of an
+  irreducible subspace under an intertwining map is irreducible.
+\end{proof}
+
+\begin{definition}[Compact group and infinitesimal inputs]
+  \label{def:sg_casimir_ops}
+  \lean{BMSZ.Theory.SiegelCasimir.products, BMSZ.Theory.SiegelCasimir.scalar, BMSZ.Theory.SiegelCasimir.Operators, BMSZ.Theory.SiegelCasimir.Compact, BMSZ.Theory.SiegelCasimir.Compact.full}
+  \uses{lem:sg_casimir_gap,def:sg_casimir_components,def:sg_barrier_input}
+  \leanok
+  On the first component use the Peter--Weyl labels, with
+  label zero fixed by $H$, and assume that $C$ acts on
+  label $x$ by $d_b(x)$. For the multipliers $M$ by standard
+  matrix coefficients, use the compact tensor rule. Whenever
+  $y=x-e_i$ is dominant and $x_i>0$, the span of products
+  of the $M$ with a type $S$ of label $x$ contains a type $T$
+  of label $y$, and the span of their products with $T$
+  contains $S$. Use $CJ=JC$, $MJ=-JM$, and the infinitesimal
+  compact-picture formula in the following form. For $f$ in
+  any irreducible compact subspace $V$ the vector
+  \[
+        C(Mf)-M(Cf)-bMf
+  \]
+  belongs to the span of the first Lie derivatives of $V$.
+\end{definition}
+
+This criterion isolates the commutator formula as an input.
+An overall nonzero normalization of the infinitesimal action
+has no effect on this span. On constants the displayed operator
+has coefficient $d_b(e_0)-b=2q$ in both rows. The compact tensor
+rule only concerns multiplication of functions on a connected
+compact group.
+
+\begin{theorem}[Passage to the full compact model]
+  \label{thm:sg_casimir_rows}
+  \lean{BMSZ.Theory.SiegelCasimir.Operators.copy, BMSZ.Theory.SiegelCasimir.Operators.transfer, BMSZ.Theory.SiegelCasimir.Operators.bracket, BMSZ.Theory.SiegelCasimir.Operators.enters}
+  \lean{BMSZ.Theory.SiegelCasimir.Compact.decompose, BMSZ.Theory.SiegelCasimir.Compact.origin, BMSZ.Theory.SiegelCasimir.coefficient, BMSZ.Theory.SiegelCasimir.Compact.descend, BMSZ.Theory.SiegelCasimir.Compact.localTypes}
+  \lean{BMSZ.Theory.SiegelCasimir.Data, BMSZ.Theory.SiegelCasimir.transitions, BMSZ.Theory.SiegelCasimir.bounds, BMSZ.Theory.SiegelCasimir.rallis, BMSZ.Theory.SiegelCasimir.exact_length}
+  \uses{def:sg_casimir_ops,lem:sg_casimir_copies,thm:sg_steps_length}
+  \leanok
+  The inputs above imply the compact transitions for
+  $C,\widetilde C,D^*$. In particular the length bounds are
+  two, two and one, respectively. With closed images the
+  lengths are exact and the Rallis comparisons follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $V=(u+vJ)S$ and $W=(u-vJ)T$. The sign change in
+  $MJ=-JM$ transports the two tensor inclusions from $S,T$
+  to $V,W$. The commutator formula extends by linearity to
+  the span of the products, on which the operator to apply
+  is $C-d_b(x)-b$. Its restriction to $W$ is the nonzero
+  scalar $-2(a+b)$, so $W$ lies in the first derivatives
+  of $V$. The reverse step restores the original relative
+  sign and gives the scalar $2a$. This gives both required
+  inclusions. Apply Theorem~\ref{thm:sg_steps_length}.
+\end{proof}

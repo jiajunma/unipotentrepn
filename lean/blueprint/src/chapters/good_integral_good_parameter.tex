@@ -1,0 +1,125 @@
+\chapter{The integral proof at a specified good parity parameter}
+\label{chap:gi_good_parameter}
+
+Let $k=(\check{\mathcal O},\star,p,q)$ be an admissible
+good parity parameter. We specify here the precise link between
+the integral proof and counting. A catalog gives the group,
+its cover, coordinates, enveloping algebra and infinitesimal
+character in each required signature. We use the given Lie
+models and weakly smooth categories. The real character cycles
+on the histories are as in Theorem~\ref{thm:gi_single}.
+
+\begin{proposition}[Replacing the scalar length inequality]
+  \label{prop:gi_edges}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.omitLengths, BMSZ.Theory.GoodIntegral.Actual.without_lengths, BMSZ.Theory.GoodIntegral.Actual.lengths_iff, BMSZ.Theory.GoodIntegral.Actual.Edges, BMSZ.Theory.GoodIntegral.Actual.from_edges, BMSZ.Theory.GoodIntegral.Actual.edges_iff, BMSZ.Theory.GoodIntegral.Actual.excludes_linear, BMSZ.Theory.GoodIntegral.Actual.no_length_or_comparison, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_transitions}
+  \leanok
+  \uses{thm:gi_single,thm:sg_all_transitions,prop:gi_principal_groups}
+  The local length hypotheses in Theorem~\ref{thm:gi_single}
+  can equivalently be given on all models of the indicated
+  normalized inductions on their actual planes. They can
+  also be replaced by the sufficient compact type and
+  first derivative data of Theorem~\ref{thm:sg_all_transitions}.
+  This alternative requires neither the Siegel comparison
+  nor any scalar length inequality as input. It requires no
+  transition data in types $D,C^*$ at defining dimension two.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Delete the scalar series entries. Restoring them amounts
+  exactly to giving the length bound on each selected series,
+  which is independent of the realization by
+  Proposition~\ref{prop:gi_principal_groups}. The domain
+  on the chosen flags is identified in
+  Theorem~\ref{thm:gi_single}. The two elementary cases never
+  occur in this domain. Apply
+  Theorem~\ref{thm:sg_all_transitions} to each entry and
+  restore the hypotheses of Theorem~\ref{thm:gi_single}.
+\end{proof}
+
+\begin{definition}[The counting data on one wall]
+  \label{def:gi_one_wall}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.AlgebraAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.basic, BMSZ.Theory.GoodIntegral.Actual.GoodRows.plain, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.packet, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.indexTwo, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wallList, BMSZ.Theory.GoodIntegral.Actual.GoodRows.onWall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallTheorems}
+  \leanok
+  \uses{def:gp_input}
+  Take the cutoff on two-sided ideals, its geometric
+  identification at the half-neutral character, and the
+  actual representatives at the resulting wall. Use
+  Definition~\ref{def:gp_input} to specify the coherent
+  continuation problem and its evaluation map. When
+  the determinant coordinate is present, use an index two
+  restriction on those representatives and evaluate on the
+  connected side. Otherwise evaluate directly. In particular
+  the finiteness of the index set for the connected evaluation
+  belongs to these data.
+\end{definition}
+
+\begin{lemma}[The local entries for the given wall]
+  \label{lem:gi_one_wall}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.problems, BMSZ.Theory.GoodIntegral.Actual.GoodRows.forget_wall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.packets_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.restrictions_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.at_wall}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.basic_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.differential, BMSZ.Theory.GoodIntegral.Actual.GoodRows.weak, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Cycles, BMSZ.Theory.GoodIntegral.Actual.GoodRows.inputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.out_wall}
+  \leanok
+  \uses{def:gi_one_wall,lem:gp_wall,thm:gi_single}
+  Begin with only the enveloping algebras of the catalog.
+  The basic group hypotheses are equivalent to Duflo for
+  these algebras, finite length on the given categories and
+  the bilinear and closure assertions of Howe theory for
+  the indicated dual pairs. Adding the wall requires exactly
+  regular characters, the family order and the geometric
+  cut for its evaluation, and Clifford theory for its
+  restriction if present. The resulting local list of
+  Theorem~\ref{thm:gi_single} has empty domains for general
+  parabolic comparisons, induction frames and Siegel comparisons.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index each enveloping algebra by its signature and model.
+  Restrict the basic list to these algebras, the smooth
+  categories and the admissible pairs. Every other field
+  has empty domain. Given the basic hypotheses the wall
+  adds one packet and at most one restriction. As in
+  Theorem~\ref{thm:gi_single}, proof irrelevance identifies
+  each such entry with the one specified by the data.
+  This proves the two equivalences by restriction and union.
+  The original and enlarged catalogs use the same
+  representations and the same Lie action, so their
+  evaluation and restriction problems agree on the given
+  representatives. Thus the specified cutoff and the two
+  registrations give the wall of Lemma~\ref{lem:gp_wall}
+  also after the passage to the integral plan.
+\end{proof}
+
+\begin{theorem}[Theorem 2.1 at a good parity parameter]
+  \label{thm:gi_good_application}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.IndexAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.painting, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Realizes, BMSZ.Theory.GoodIntegral.Actual.GoodRows.realizes_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.ResultAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.specialize, BMSZ.Theory.GoodIntegral.Actual.GoodRows.ConclusionAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.conclusion_at, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_transitions}
+  \leanok
+  \uses{lem:gi_one_wall,prop:gi_edges,thm:gi_single,thm:gi_plan_estimates,prop:good_integral_action,cor:wfx_pieri,prop:sr_graph}
+  Under the specified data and the local hypotheses of
+  Lemma~\ref{lem:gi_one_wall} and Theorem~\ref{thm:gi_single},
+  the packet at $k$ is finite. Its cardinality is the value
+  of the construction count. The Pieri parameters with
+  the prescribed twists classify the isomorphism classes.
+  Each simple genuine smooth action satisfying (2.2)
+  admits a unique such label and is unitarizable. The
+  classification uses the actual positive form, verified
+  cycle and convergent integrals of the same lift plan.
+  Proposition~\ref{prop:gi_edges} gives the alternative
+  assumption on the scalar series.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the good classification row by
+  Lemma~\ref{lem:gi_one_wall} and specialize
+  Theorem~\ref{thm:gi_single} to this row. For a Pieri
+  index pass to its painting by Corollary~\ref{cor:wfx_pieri}.
+  A witness in the integral relation gives the continuous
+  positive invariant form and its coefficient formula by
+  Proposition~\ref{prop:good_integral_action}. Apply
+  Theorem~\ref{thm:gi_plan_estimates} and its single and
+  doubled estimates on the witness plan. Conversely,
+  forgetting these properties gives the original witness.
+  Thus the two relations coincide. Transporting the
+  classification across this equality gives existence and
+  uniqueness by Proposition~\ref{prop:sr_graph}. The same
+  argument applies to any compatible differential whose
+  annihilator contains the indicated maximal stable ideal.
+\end{proof}

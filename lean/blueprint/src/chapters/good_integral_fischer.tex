@@ -1,0 +1,91 @@
+\chapter{The polynomial test for adjacent compact types}
+\label{chap:gi_fischer}
+
+The appendix to Sahi, \emph{Unitary representations on the Shilov
+boundary of a symmetric tube domain}, Lemma~B, uses a nonvanishing
+scalar product. We prove a stronger positivity statement and specify
+the compact multiplicity-one property it needs.
+
+\begin{lemma}[Fischer adjoints]
+  \label{lem:gi_fischer_adj}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Poly, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.weight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.weight_pos, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.weight_next, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.pairing, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.add_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.smul_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.zero_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.on_superset, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.star, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.add_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.smul_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.zero_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.real, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.nonzero}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.basis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.adjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.transpose, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.ext, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.symbol, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.dual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.dual_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.dual_commute, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.dual_X, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.dual_mul}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.field, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.opposite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.field_product, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.sum_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.sum_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.field_transpose}
+  \leanok
+  On complex polynomials in finitely many variables put
+  \[
+      (p\mid q)=\sum_{\alpha}\alpha!\,p_\alpha\overline{q_\alpha}.
+  \]
+  This is positive definite. The adjoint of multiplication by $f$
+  is the constant-coefficient operator $D_f$ obtained by replacing
+  each coordinate by its partial derivative and conjugating the
+  coefficients. For $T_A=\sum A_{ij}X_i\partial_j$ the adjoint is
+  $T_{A^*}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each term of the squared norm is nonnegative, and a nonzero
+  coefficient contributes strictly positively. Test against
+  monomials, using $(\alpha+e_i)!=(\alpha_i+1)\alpha!$, to see
+  that $\partial_i$ is adjoint to multiplication by $X_i$.
+  Polynomial induction constructs $D_f$ and the adjoint of each
+  $X_i\partial_j$ is $X_j\partial_i$.
+\end{proof}
+
+\begin{lemma}[A single compact highest line]
+  \label{lem:gi_fischer_line}
+  \uses{lem:gi_fischer_adj}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.UniqueLine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.joint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.scale, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.positive_scale}
+  \leanok
+  Suppose $p,f$ are nonzero. Consider the matrices $A$ with
+  $T_Ap=ap$, $T_Af=bf$ and $T_{A^*}f=\bar b f$.
+  If the joint eigenspace for the eigenvalues $a$ on these
+  matrices is $\mathbb C p$, then
+  \[
+       D_f(fp)=\frac{(fp\mid fp)}{(p\mid p)}p.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test $T_AD_f(fp)$ against $q$ and move the operators across.
+  The two product rules for $T_A(fp)$ and $T_{A^*}(fq)$ cancel
+  the terms involving $b$. Thus $D_f(fp)$ has the same joint
+  eigenvalues as $p$. Pairing with $p$ determines the scalar,
+  which is real and strictly positive.
+\end{proof}
+
+\begin{proposition}[Positivity of the adjacent derivative test]
+  \label{prop:gi_fischer_test}
+  \uses{lem:gi_fischer_line}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Flag, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Flag.mono, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Flag.insert, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Flag.partial_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Flag.ne, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Principal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.descend, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.test}
+  \leanok
+  Let $\varphi_0=1,\varphi_1,\ldots,\varphi_N$ be nonzero
+  polynomials. For each $j>0$ assume the joint line condition of
+  Lemma~\ref{lem:gi_fischer_line} for $f=\varphi_j$ and each
+  product $q$ of the first $j$ principal polynomials.
+  Suppose $\partial_a\varphi_i=\varphi_{i-1}$ and
+  $\partial_a\varphi_j=0$ for $0<j<i$.
+  For every product $p$ of the principal polynomials,
+  \[
+     \Re\bigl(\partial_a(\varphi_i p)\mid\varphi_{i-1}p\bigr)>0 .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Remove a factor $f=\varphi_j$ of largest index $j\geq i$.
+  Write $p=fp'$ and set $q=\varphi_i p'$, $w=\varphi_{i-1}p'$.
+  Moving $\partial_a$ to the other side gives
+  \[
+    (\partial_a(fq)\mid fw)
+      =(fq\mid fX_aw)=(D_f(fq)\mid X_aw).
+  \]
+  The preceding lemma gives a strictly positive multiple of the
+  same expression with $p'$ in place of $p$. Once all remaining
+  indices are smaller than $i$, the product rule gives the squared
+  norm of $\varphi_{i-1}p'$, which is strictly positive.
+\end{proof}
+
+The assertion concerns polynomial coordinates. Its use in
+Definition~\ref{def:sg_tube_input} also requires the compact
+highest-line identification and the comparison between the
+polynomial and induced actions.

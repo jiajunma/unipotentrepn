@@ -1,0 +1,144 @@
+\chapter{From local symplectic volume to orbital multiplicity}
+\label{chap:wavefront_sheet}
+
+Let $G$ be the real isometry group in
+Chapter~\ref{chap:wavefront_fibre} and let $K$ be its maximal
+compact subgroup. We use the same $P,M,\lambda_1,\lambda_2$ and
+$k$. All matrices are written in finite-dimensional Euclidean
+coordinates. The proof below separates one local geometric
+input from the global formula and the asymptotics of characters.
+
+\begin{lemma}[Tests near one real orbit]
+  \label{lem:wf_orbit_tests}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Chart, BMSZ.Theory.WavefrontRow.Incidence.chart, BMSZ.Theory.WavefrontRow.Incidence.continuous_chart_symm, BMSZ.Theory.WavefrontRow.Incidence.Probe, BMSZ.Theory.WavefrontRow.Incidence.stratum, BMSZ.Theory.WavefrontRow.Incidence.chart_mem, BMSZ.Theory.WavefrontRow.Incidence.isolate, BMSZ.Theory.WavefrontRow.Incidence.stratum_unique}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Orbital, BMSZ.Theory.WavefrontRow.Incidence.Orbital.test_integrable, BMSZ.Theory.WavefrontRow.Incidence.Orbital.positive_test, BMSZ.Theory.WavefrontRow.Incidence.leading, BMSZ.Theory.WavefrontRow.Incidence.window, BMSZ.Theory.WavefrontRow.Incidence.leading_local}
+  \leanok
+  \uses{lem:euclidean_inertia}
+  For each real orbit $z$ of a fixed shape let $\mu_z$ be a
+  positive Borel measure, finite on compact sets, concentrated
+  on the orbit and positive on every neighbourhood of a point
+  of that orbit. For a finite integral cycle $n$ write
+  \[
+     L_n(f)=\sum_z n_z\int f\,d\mu_z.
+  \]
+  Each point of $z$ has a neighbourhood meeting the real
+  nilpotents satisfying the shape's power rank bounds only in
+  $z$. On any smaller neighbourhood one can choose a real
+  smooth compactly supported $f$ with $\int f\,d\mu_z>0$.
+  For such a test $L_n(f)=n_z\int f\,d\mu_z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The nonvanishing minors of each power give the opposite
+  rank inequalities nearby. At equal ranks the real orbit is
+  locally constant by Lemma~\ref{lem:euclidean_inertia}.
+  Choose a nonnegative smooth bump supported in a small ball,
+  equal to one on a smaller ball. The integral on the selected
+  orbit is positive. On each other orbit the test vanishes
+  almost everywhere.
+\end{proof}
+
+\begin{definition}[A regular local sheet]
+  \label{def:wf_local_sheet}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Vertical, BMSZ.Theory.WavefrontRow.Incidence.Domain, BMSZ.Theory.WavefrontRow.Incidence.base, BMSZ.Theory.WavefrontRow.Incidence.mark, BMSZ.Theory.WavefrontRow.Incidence.Frame, BMSZ.Theory.WavefrontRow.Incidence.frame, BMSZ.Theory.WavefrontRow.Incidence.projection, BMSZ.Theory.WavefrontRow.Incidence.flagTopology}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.descend, BMSZ.Theory.WavefrontRow.Incidence.piece, BMSZ.Theory.WavefrontRow.Incidence.Sheet, BMSZ.Theory.WavefrontRow.Incidence.LocalCharts}
+  \leanok
+  \uses{def:wf_flags,lem:wf_orbit_tests}
+  Write $\mathfrak u$ for the real strictly upper triangular
+  radical of the parabolic determined by $P$. On triples
+  $(Y,a,R)$, with $Y$ a matrix on $M$, $a\in K$ and
+  $R\in\mathfrak u$, put
+  \[
+      b(Y,a,R)=a\bigl(\operatorname{diag}(0,Y,0)+R\bigr)a^{-1},
+      \qquad q(Y,a,R)=aP.
+  \]
+  Let $\nu$ be a measure on $K\times\mathfrak u$ and
+  $Df(Y)=\int f(b(Y,a,R))\,d\nu(a,R)$. In the application
+  $\nu$ includes the constant relating the compact and
+  nilradical Haar measures to the chosen symplectic measures.
+  Use the topology on flags induced by their orthogonal
+  projectors in auxiliary Euclidean coordinates.
+
+  For $N$ of shape $\lambda_1$, $T\in z$ of shape $\lambda_2$
+  and $Q\in\mathcal I_N(T)$, take neighbourhoods $A$ of $Q$
+  and $O$ of $T$. They describe a sheet if for every
+  $T'\in O\cap z$ exactly one point of $\mathcal I_N(T')$
+  belongs to $A$, and if
+  \[
+      b_*\bigl((\mu_{[N]}\times\nu)|_{\{q\in A,\, b\in O\}}\bigr)
+        =\mu_z|_O
+  \]
+  with the indicated region measurable and $b$ almost
+  everywhere measurable there.
+\end{definition}
+
+The geometric input \texttt{LocalCharts} asks for such a
+sheet about each individual flag, with $A$ as small as desired.
+This is the local symplectic change of variables on the
+regular part of the induction map. Existence of these charts
+and the matching of the two symplectic normalizations are
+external inputs. They refer only to matrices and measures.
+
+\begin{lemma}[The local sheets exhaust the fibre]
+  \label{lem:wf_sheet_cover}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.slice_bound, BMSZ.Theory.WavefrontRow.Incidence.in_fibre, BMSZ.Theory.WavefrontRow.Incidence.real_orbit, BMSZ.Theory.WavefrontRow.Incidence.class_of_flag, BMSZ.Theory.WavefrontRow.Incidence.projection_injective, BMSZ.Theory.WavefrontRow.Incidence.separate}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.card_eq_on, BMSZ.Theory.WavefrontRow.Incidence.finite_on, BMSZ.Theory.WavefrontRow.Incidence.Branches, BMSZ.Theory.WavefrontRow.Incidence.branches, BMSZ.Theory.WavefrontRow.Incidence.Branches.region, BMSZ.Theory.WavefrontRow.Incidence.Branches.neighbourhood, BMSZ.Theory.WavefrontRow.Incidence.Branches.cover}
+  \leanok
+  \uses{def:wf_local_sheet,lem:wf_orbit_tests,prop:wf_degree,thm:wf_flags,thm:real_open}
+  Assume the local geometric input. There are disjoint flag
+  neighbourhoods $A_i$, one per $i\in\mathcal I_N(T)$,
+  and a neighbourhood of $T$ on which every point lying
+  under a flag belongs to $z$. Over that neighbourhood each
+  flag belongs to exactly one $A_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Separate the finitely many projectors by disjoint open
+  neighbourhoods. Choose sheets inside them and intersect
+  the resulting target neighbourhoods with the neighbourhood
+  of Lemma~\ref{lem:wf_orbit_tests}. All points under a flag
+  are conjugate to points of the real parabolic slice and
+  satisfy the power rank inequalities of
+  Theorem~\ref{thm:real_open}. They therefore lie in $z$
+  in this intersection. At such a point the sheets select
+  distinct flags. The fibre has the same cardinality as at
+  $T$ by Theorem~\ref{thm:wf_flags} applied to one source
+  orbit. Hence the selection is surjective. This also covers
+  the empty fibre.
+\end{proof}
+
+\begin{theorem}[Descent and comparison of coefficients]
+  \label{thm:wf_sheet_descent}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Sheet.integral, BMSZ.Theory.WavefrontRow.Incidence.Branches.partition, BMSZ.Theory.WavefrontRow.Incidence.Branches.volume, BMSZ.Theory.WavefrontRow.Incidence.single_window, BMSZ.Theory.WavefrontRow.Incidence.descent, BMSZ.Theory.WavefrontRow.Incidence.coefficients}
+  \leanok
+  \uses{lem:wf_sheet_cover,thm:wf_flags}
+  Suppose $\nu$ is s-finite. Under the local geometric input,
+  for each source cycle $m$ of shape $\lambda_1$ and each
+  $T\in z$ of shape $\lambda_2$, all smooth tests supported
+  sufficiently near $T$ satisfy
+  \[
+      L_m(Df)=(\operatorname{Ind}m)_z\int f\,d\mu_z.
+  \]
+  Consequently, if $L_n(f)=L_m(Df)$ for every smooth compactly
+  supported $f$, then $n=\operatorname{Ind}m$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  First fix $[N]$ in the support of $m$. Almost every triple
+  for $\mu_{[N]}\times\nu$ projects to a matrix $b$ with
+  $q\in\mathcal I_N(b)$. For a test as in
+  Lemma~\ref{lem:wf_sheet_cover}, $f\circ b$ is therefore
+  almost everywhere the sum of its restrictions to the
+  disjoint pieces. Each piece is integrable by the local
+  measure identity and compact support. Summing these
+  integrals and applying Fubini gives
+  \[
+     \int Df\,d\mu_{[N]}
+        =\#\mathcal I_N(T)\int f\,d\mu_z.
+  \]
+  Take the intersection of the finitely many test
+  neighbourhoods, multiply by the integer coefficients and
+  apply Theorem~\ref{thm:wf_flags}. For the last assertion use
+  a positive test from Lemma~\ref{lem:wf_orbit_tests} in this
+  intersection and cancel its strictly positive orbital integral.
+\end{proof}
