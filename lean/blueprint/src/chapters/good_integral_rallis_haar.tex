@@ -1,0 +1,135 @@
+\chapter{The Haar metric on each full Rallis quotient}
+\label{chap:good_integral_rallis_haar}
+
+Write $V$ for the ambient Schwartz space of a doubled diagram,
+$N$ for the closed span of the middle $S$-differences,
+$q\colon V\to Q=V/N$ for the projection and $t$ for the
+remaining $R$-action. We fix the Haar measure of the diagram.
+The integral below is the inner $S$-integral in the reverse order
+of JAMS (7.8). Its sign concerns the lift of the trivial
+representation in Lemma~7.10, p.~45.
+
+\begin{lemma}[Comparison before positivity]
+  \label{lem:gi_rallis_comparison}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Comparison.Hermitian, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Comparison.Hermitian.read, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Comparison.Hermitian.adjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Comparison.block, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Comparison.eigen, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Comparison.proportional, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Comparison.scale}
+  \leanok
+  \uses{lem:ten_blocks}
+  Suppose $t$ is nonzero, admissible and topologically irreducible,
+  with continuous inverse compact orbits and compact matrix
+  coefficients separating the points of $K_R$. Let $B$ be a
+  continuous invariant positive definite Hermitian form.
+  Every continuous invariant Hermitian form $C$ is proportional
+  to $B$. If $C(u,u)=a>0$, then
+  \[
+     C=\frac{a}{B(u,u)} B.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a compact convolution $v$ of nonzero finite rank
+  as in Lemma~\ref{lem:ten_blocks}. Inverting the compact
+  variable and conjugating the kernel gives a finite-rank
+  convolution $w$ adjoint to $v$ for both forms.
+  For $x=vr$ interpolate $C(r,-)$ on the image of $w$ by
+  $B(z,-)$. Then $C(x,-)=B(vz,-)$.
+  On the image of $v$ this gives a linear endomorphism
+  $x\mapsto vz$, by nondegeneracy of $B$. An eigenvector
+  with eigenvalue $\lambda$ satisfies
+  $C(x,-)=\overline\lambda B(x,-)$. The vectors satisfying
+  this identity form a closed invariant subspace containing
+  the eigenvector. Irreducibility proves the identity everywhere.
+  Evaluation at $u$ gives the last formula.
+\end{proof}
+
+\begin{proposition}[The normalized quotient form]
+  \label{prop:gi_rallis_haar}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.form, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.formula, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.integral, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.cont, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.symm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.invariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.from_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.from_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.haar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.haar_mk, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.hermitian, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.ground, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.ground_positive}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Criterion.admits, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.admissible_of_model, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.actual_admissible, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.ratio, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.scale, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.unitary_of_admissible, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.strict_of_unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.strict}
+  \leanok
+  \uses{lem:sg_absolute,prop:sg_vacuum,thm:gi_rallis_actual,lem:gi_rallis_comparison}
+  The following formula defines a continuous invariant Hermitian form
+  on $Q$, conjugate linear in the first variable,
+  \[
+       H(qx,qy)=\int_S \langle x,\omega(1,g)y\rangle\,dg.
+  \]
+  Suppose $Q$ is irreducible, unitarizable and admissible.
+  For every continuous invariant inner product $B$ on $Q$ and
+  $u=q\varphi$ the class of the normalized vacuum,
+  \[
+    H=\frac{H(u,u)}{B(u,u)}B,\qquad
+    H(qx,qx)>0\ \Longleftrightarrow\ x\notin N .
+  \]
+  These hypotheses hold for every appearing pair of middle
+  dimension at least two with the input of
+  Definition~\ref{def:gi_rallis_input} on that pair.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:sg_absolute} gives convergence and continuity.
+  Inverting $g$ and using the oscillator isometries gives
+  Hermitian symmetry. The commuting $R$-action preserves the
+  integrand. Haar invariance kills $N$ in the second slot
+  and symmetry gives the same for the first. The quotient map
+  is open, so the descended form is continuous.
+  Proposition~\ref{prop:sg_vacuum} gives $H(u,u)>0$.
+  Apply Lemma~\ref{lem:gi_rallis_comparison}.
+  For the actual pair, Theorem~\ref{thm:gi_rallis_actual}
+  supplies irreducibility and unitarizability. The compact
+  multiplicity bound on the normalized model gives finite
+  rank of compact matrix coefficient convolutions. This passes
+  through the surjective intertwiner to the diagram itself.
+\end{proof}
+
+\begin{corollary}[All auxiliary rows]
+  \label{cor:gi_rallis_haar_rows}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.line, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.endpoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.lower_result}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.haar_unitary, BMSZ.Theory.GoodIntegral.Actual.haar_strict}
+  \leanok
+  \uses{prop:gi_rallis_haar,cor:sg_vacuum_zero,thm:gi_diagram_flags}
+  The Haar form is positive definite on every full lift of
+  Theorem~\ref{thm:gi_diagram_flags}, including the auxiliary
+  upper signatures. In type $C^*$ it is also positive definite
+  on each supplied lower residue diagram. At $k=2$ the lower
+  conclusion is independent of the input on positive dimensional
+  pairs.
+\end{corollary}
+\begin{proof}
+  \leanok
+  All upper middle dimensions are $k\ge 2$.
+  A lower middle dimension is $k-2$ with $k$ even.
+  The preceding proposition applies except when $k=2$ on
+  the lower row. In that case $Q$ is a line. In any linear
+  coordinate $e$ on this line,
+  \[
+     H(x,x)=|e(x)/e(u)|^2\operatorname{vol}(S)
+  \]
+  by Corollary~\ref{cor:sg_vacuum_zero}.
+\end{proof}
+
+\begin{proposition}[An isometric identification in the reverse order]
+  \label{prop:gi_rallis_reverse}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.dense, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.same, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.metric, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.metric_mk, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.isometry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.kernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.stage, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Average.Reverse.iso}
+  \leanok
+  \uses{prop:gi_rallis_haar,prop:sg_vacuum}
+  Let $X\colon E\to V$ be the completed tensor identification,
+  $J$ the conjugation on $E$, and $P$ the reverse inner
+  bilinear pairing in (7.8). Suppose $H$ is positive definite
+  on $Q$. Then $P(y,Jx)$ descends to a continuous invariant
+  inner product on $E/\ker P$ and
+  \[
+       qv\longmapsto [X^{-1}v]
+  \]
+  is an $R$-equivariant isometry and a homeomorphism.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Since $J^2=1$, the dual identification satisfies
+  $X^\vee Jx=\overline{Xx}$. The inner integral formula
+  gives $P(y,Jx)=H(qXx,qXy)$. This proves nonnegativity
+  and invariance. Surjectivity of $J$ identifies the
+  left radical with the null space of the Hermitian form.
+  The map $v\mapsto[X^{-1}v]$ has kernel $N$ by comparing
+  the two squared norms. It is open and onto as a composition
+  of the tensor identification and a quotient projection.
+  The transported action on tensors gives equivariance.
+\end{proof}

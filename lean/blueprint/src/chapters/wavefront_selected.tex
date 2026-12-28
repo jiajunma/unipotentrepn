@@ -1,0 +1,143 @@
+\chapter{Selecting the local geometric theorems along the integral plan}
+\label{chap:wavefront_selected}
+
+Two descriptions of the inputs are useful. One can start
+with comparisons on individual characters. Alternatively one
+can specify the underlying induction models and real character
+cycles, then apply the classical theorems on exactly the
+problems arising from these choices.
+
+\begin{proposition}[Assembling the individual comparisons]
+  \label{prop:wsel_points}
+  \lean{BMSZ.Theory.WavefrontRow.InducedFamily.sv_iff, BMSZ.Theory.WavefrontRow.InducedFamily.comparisons_iff}
+  \lean{BMSZ.Theory.WavefrontRow.InducedFamily.assemble, BMSZ.Theory.WavefrontRow.InducedFamily.of_points}
+  \lean{BMSZ.Theory.GoodIntegral.smaller_vector, BMSZ.Theory.GoodIntegral.sectionAt_vector, BMSZ.Theory.GoodIntegral.RegisteredTargets.assemble, BMSZ.Theory.GoodIntegral.InducedInputs.of_points}
+  \leanok
+  \uses{lem:wfac_ranks,prop:wfac_family,prop:wfac_frames,prop:wfh_reg,thm:wfh_rows,prop:wfv_analytic}
+  For a nonempty family the two classical identities on the
+  family are equivalent to their validity on every member.
+  If each natural character has a comparison registered
+  individually as in Theorem~\ref{thm:wfh_rows}, these data
+  supply such a family. Together with the support frames in
+  Proposition~\ref{prop:wfac_frames} they give the induced
+  comparison needed on the row.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Restriction gives the same filtered source at every index,
+  so any one member gives its comparison. Use
+  Lemma~\ref{lem:wfac_ranks} for the targets. The induction
+  statement for the family is the conjunction over its Levi
+  parameters. Now choose the section, filtration and target
+  cycle in each of the individual registrations. They have the
+  same prescribed source. The first Siegel factor provides a
+  natural character and thus the required nonemptiness.
+  This proves the two identities on the resulting family.
+  The family need not be an additional entry of the local list.
+  Use Proposition~\ref{prop:wfv_analytic} on its smaller
+  sections. Transfer the support frames as in
+  Proposition~\ref{prop:wfac_frames} and apply the argument of
+  Proposition~\ref{prop:wfac_family}.
+\end{proof}
+
+\begin{lemma}[Selecting the actual support models]
+  \label{lem:wsel_frame}
+  \lean{BMSZ.Theory.WavefrontRow.FrameLabel, BMSZ.Theory.WavefrontRow.onlyFrame, BMSZ.Theory.WavefrontRow.FrameOn.mono, BMSZ.Theory.WavefrontRow.FrameOn.select, BMSZ.Theory.WavefrontRow.FrameOn.use_selected}
+  \lean{BMSZ.Theory.GoodIntegral.HasPrefix, BMSZ.Theory.GoodIntegral.ChosenAction, BMSZ.Theory.GoodIntegral.chosen_vector, BMSZ.Theory.GoodIntegral.SupportSources.frame_at, BMSZ.Theory.GoodIntegral.SupportSources.on_chosen}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Available, BMSZ.Theory.GoodIntegral.Actual.NaturalAt, BMSZ.Theory.GoodIntegral.Actual.actions, BMSZ.Theory.GoodIntegral.Actual.supportShape}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.FrameChoices, BMSZ.Theory.GoodIntegral.Actual.choose_frames, BMSZ.Theory.GoodIntegral.Actual.frames_iff}
+  \leanok
+  \uses{prop:wfac_frames,thm:gi_quotient_cells,prop:wfc_prefix,lem:wfv_identify}
+  Let $I$ be the set of doubled rows on the chosen tower
+  for which a strict preceding prefix exists. Choose one
+  such prefix at each $i\in I$ and let $Y_{i,\psi}$ be
+  its constructed sections for the natural character $\psi$.
+  Having support frames on possibly different prefixes is
+  equivalent to choosing for every $(i,\psi)$ a frame from
+  the same list with a continuous equivariant surjection
+  onto $Y_{i,\psi}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:gi_quotient_cells} supplies the sections
+  for the chosen prefix. By Proposition~\ref{prop:wfc_prefix}
+  and Lemma~\ref{lem:wfv_identify} they are isomorphic to
+  the sections for any other prefix at this character.
+  Compose the surjection with that isomorphism and retain
+  its original frame, including the same flag and Levi data.
+  Conversely each chosen frame and surjection supplies the
+  required model on the chosen prefix itself.
+\end{proof}
+
+\begin{proposition}[The generated lists]
+  \label{prop:wsel_scope}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.CharacterCycles, BMSZ.Theory.GoodIntegral.Actual.MatrixAt, BMSZ.Theory.GoodIntegral.Actual.familyAt, BMSZ.Theory.GoodIntegral.Actual.parabolicAt}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.selected, BMSZ.Theory.GoodIntegral.Actual.selected_frame, BMSZ.Theory.GoodIntegral.Actual.selected_character, BMSZ.Theory.GoodIntegral.Actual.selected_le}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.matrix_of_list, BMSZ.Theory.GoodIntegral.Actual.selected_matrix, BMSZ.Theory.GoodIntegral.Actual.selected_iff}
+  \leanok
+  \uses{lem:wsel_frame,prop:wfac_select,prop:wfs_matrix,def:wi_inputs}
+  Fix the support models $r_{i,\psi}$ of
+  Lemma~\ref{lem:wsel_frame} and the actual real character
+  cycles $m_i,n_{i,\psi}$ on the restricted and induced
+  actions. Let $H_i$ assert the matrix inclusions on the
+  spaces $Y_{i,\psi}$ for all natural $\psi$. Given a proof
+  $b$ of $H_i$, use the supplied filtrations to form the
+  parabolic problem $J_i(b)$ of
+  Proposition~\ref{prop:wfac_select}. The two local lists are
+  \[
+    \{r_{i,\psi}\mid i\in I,\ \psi\text{ natural}\},
+    \qquad
+    \{J_i(b)\mid i\in I,\ b\text{ a proof of }H_i\}.
+  \]
+  These are the smallest lists containing the specified
+  instances. The frame theorem gives $H_i$ independently of
+  the real character cycles. There is then one parabolic
+  problem for each $i\in I$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each selected datum belongs to its displayed list, and
+  any list containing those data contains their image.
+  The induction frame retains its ambient stage as part of
+  its label. Use the local support theorem on each selected
+  frame and descend the matrix inclusion to its quotient as
+  in Proposition~\ref{prop:wfs_matrix}. This proves $H_i$.
+  Any two proofs of $H_i$ agree, so the family obtained for
+  a fixed $i$ is unique. No statement about $J_i(b)$ is used
+  to produce $b$.
+\end{proof}
+
+\begin{theorem}[Comparison on the generated lists]
+  \label{thm:wsel_plan}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.selected_inputs, BMSZ.Theory.GoodIntegral.Actual.Comparisons.of_selected}
+  \leanok
+  \uses{prop:wsel_scope,prop:wfac_family,cor:wfac_value,thm:wfac_sources,prop:gi_actual_fixed,thm:gi_actual_main}
+  In Proposition~\ref{prop:gi_actual_fixed} assume the local
+  classical results on the lists of Proposition~\ref{prop:wsel_scope}
+  and retain the compact endpoint data. These lists suffice for
+  the geometric comparisons in Theorem~\ref{thm:gi_actual_main}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At an available row use the chosen predecessor and the
+  matrix estimates of Proposition~\ref{prop:wsel_scope}. The
+  character comparison applies to $J_i(b)$ in the second
+  list. Proposition~\ref{prop:wfac_family} gives the required
+  target input at every natural character. The equality of
+  its real cycles and the multiplicity computation follow
+  from Corollary~\ref{cor:wfac_value}. The first entry of the
+  fixed comparison is the given compact endpoint, as in
+  Theorem~\ref{thm:wfac_sources}. No data are required at
+  an unavailable row.
+\end{proof}
+
+The two new lists may be used with empty original lists of
+induction frames and parabolic problems. The classical
+hypotheses still include the support theorem and the
+Schmid--Vilonen and wavefront induction theorems on the
+selected instances. The common local class also states the
+central character formula on the frames and the target bound
+on the parabolic problems. The comparison above uses the
+frame support theorem and only the coefficient part of the
+induction theorem on the second list. The actual real
+character cycles enter before any output is computed.

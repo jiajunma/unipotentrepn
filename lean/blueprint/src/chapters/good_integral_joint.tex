@@ -1,0 +1,47 @@
+\chapter{The common domain for transfer and induced cycles}
+\label{chap:gi_joint}
+
+\begin{lemma}[Union of the lists]
+  \label{lem:gi_joint}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.vacant, BMSZ.Theory.GoodIntegral.Actual.combined, BMSZ.Theory.GoodIntegral.Actual.no_decompositions, BMSZ.Theory.GoodIntegral.Actual.support_domains, BMSZ.Theory.GoodIntegral.Actual.for_scope, BMSZ.Theory.GoodIntegral.Actual.for_geometry, BMSZ.Theory.GoodIntegral.Actual.combined_iff}
+  \leanok
+  \uses{lem:gi_actual_criteria,prop:wsel_scope}
+  Start with the second list in
+  Lemma~\ref{lem:gi_actual_criteria}, with empty Siegel entry.
+  Adjoin precisely the induction frames and parabolic problems
+  of Proposition~\ref{prop:wsel_scope}. The local theorems on
+  this union are equivalent to the local theorems on the two
+  lists separately. In particular the Siegel entry stays empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A list with no entries has no obligations. For each added
+  induction frame restrict the center and support theorems.
+  For each added parabolic problem restrict the two wavefront
+  theorems. Conversely, for each such problem in the union,
+  distinguish the two possible witnesses to membership and
+  apply the corresponding theorem. All other entries are
+  unchanged.
+\end{proof}
+
+\begin{theorem}[The integral on the selected histories]
+  \label{thm:gi_joint}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Criteria.on_selected}
+  \leanok
+  \uses{lem:gi_joint,thm:wsel_plan,thm:gi_distribution}
+  Use the group data and compact and distributional models of
+  Theorem~\ref{thm:gi_distribution}. Assume the local results on
+  the initial group list and the union in Lemma~\ref{lem:gi_joint}.
+  Then the integral conclusion and the classification for
+  each applicable row hold on the selected plan.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:wsel_plan} using the second
+  restriction in Lemma~\ref{lem:gi_joint}. This yields
+  the target comparisons on the actual strict histories.
+  Use the first restriction and the given compact and
+  distributional data in Theorem~\ref{thm:gi_distribution}.
+  In particular the value of the induced cycle does not
+  have to be supplied for the result at the new row.
+\end{proof}

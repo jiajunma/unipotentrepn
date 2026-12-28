@@ -1,0 +1,55 @@
+\chapter{The oscillator hypotheses on the pairs that occur}
+\label{chap:gi_tested}
+
+\begin{definition}[A test on one pair of covers]
+  \label{def:gi_problem}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.Model, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.all_models, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.of_model}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.problem, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.on_member, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.on_family}
+  \leanok
+  \uses{def:gi_rallis_input,thm:gi_rallis_actual}
+  A test consists of two groups $S,R$ with their specified
+  coverings and an occurrence of their signatures as in
+  Definition~\ref{def:gi_rallis_input}. Its model is one
+  normalized oscillator with the prescribed compact criterion
+  at this pair. On a given family of diagrams use the test
+  attached to the intermediate and ambient groups of each
+  member.
+\end{definition}
+
+The compact criterion on all groups implies the criterion on
+these members by restriction. Conversely a collection of models
+on the members suffices to form the diagrams. For each member
+compare its oscillator with the test model by an intertwiner
+carrying the vacuum to the vacuum. The nonzero vacuum class in
+the diagram shows that the test quotient is nonzero. Apply the
+compact criterion there and transport the resulting simplicity
+and unitary form back along the intertwiner.
+
+\begin{theorem}[Positivity at the selected and auxiliary signatures]
+  \label{thm:gi_tested}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Problems, BMSZ.Theory.GoodIntegral.Actual.Tests, BMSZ.Theory.GoodIntegral.Actual.tests_iff, BMSZ.Theory.GoodIntegral.Actual.restrict, BMSZ.Theory.GoodIntegral.Actual.diagram, BMSZ.Theory.GoodIntegral.Actual.standard, BMSZ.Theory.GoodIntegral.Actual.same_flags}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.test_upper, BMSZ.Theory.GoodIntegral.Actual.test_haar, BMSZ.Theory.GoodIntegral.Actual.test_strict, BMSZ.Theory.GoodIntegral.Actual.tested}
+  \leanok
+  \uses{def:gi_problem,thm:gi_diagram_flags,cor:gi_rallis_haar_rows,thm:gi_joint}
+  Require compact models just on the tests of the painted
+  families. Use the resulting flags in Theorem~\ref{thm:gi_joint},
+  keeping its remaining hypotheses. In addition to that
+  theorem's conclusions the actual upper Haar integral has
+  positive real part on $(x,\bar x)$ precisely when $x$
+  is outside the closed space of coinvariant relations.
+  This holds for all auxiliary signatures of every flag.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The test set is the image of the family index and member,
+  so membership gives exactly the models needed in
+  Definition~\ref{def:gi_problem}. Use the member selected
+  by the painting for the flag. This gives the same flags
+  as Theorem~\ref{thm:gi_diagram_flags} whenever the models
+  on all pairs are available. Each local test also gives
+  admissibility by the compact multiplicity bound. Apply the
+  comparison of Corollary~\ref{cor:gi_rallis_haar_rows} to
+  the actual Haar integral. Strict positivity on the quotient
+  gives the assertion by the kernel formula. Theorem~\ref{thm:gi_joint}
+  applies with precisely these choices.
+\end{proof}
