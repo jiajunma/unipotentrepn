@@ -1,0 +1,49 @@
+\chapter{The compact character in the three oscillator models}
+\label{chap:good_integral_scalar_input}
+
+\begin{lemma}[Two ways to supply the compact character]
+  \label{lem:gi_oscillator_scalar}
+    \lean{BMSZ.Analysis.Symplectic.Two.Fock.ScalarInput, BMSZ.Analysis.Symplectic.Two.Fock.ScalarInput.ofData, BMSZ.Analysis.Symplectic.Two.Fock.ScalarInput.ofOscillator, BMSZ.Analysis.Symplectic.Two.Fock.ScalarInput.normalized, BMSZ.Analysis.Symplectic.Two.Fock.OscillatorInput.data, BMSZ.Analysis.Symplectic.Two.Fock.canonical_iff}
+  \leanok
+  \uses{thm:compact_vacuum}
+  Fix a dual pair with the standard covers and matching
+  signatures. Its compact scalar data may be obtained either
+  from the reflection, rank-zero and Weyl conventions of
+  Theorem~\ref{thm:compact_vacuum} or from the normalized
+  vacuum character itself.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the first construction apply the Weyl calculation
+  on the two standard covers and the reflection and deck
+  calculations on the components. In the second construction
+  square the normalized character, then restrict it to each
+  component and to the rank-zero deck transformations.
+  Each construction supplies the same scalar conditions
+  for any choice of the two standard cover data.
+\end{proof}
+
+\begin{proposition}[Normalization of the doubling diagram]
+  \label{prop:gi_oscillator_phases}
+    \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.Phases, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.normalization, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.StandardDiagram, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.standard_iff}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.phases, BMSZ.Theory.GoodIntegral.OscillatorChoice.standard, BMSZ.Theory.GoodIntegral.OscillatorChoice.phases_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.phases_normalization, BMSZ.Theory.GoodIntegral.OscillatorChoice.normalized_iff}
+  \leanok
+  \uses{lem:gi_oscillator_scalar}
+  For a doubling diagram on the four standard covers, its
+  phase condition is equivalent to the three normalized
+  vacuum characters, in the orders $(S,A)$, $(U,S)$ and
+  $(R,S)$. For the diagram constructed from a normalized
+  block system, the two ways of forming the normalization
+  agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluate the scalar conditions of
+  Lemma~\ref{lem:gi_oscillator_scalar} at the given standard
+  covers. Conversely, constant choices of the resulting
+  scalar data give the required inputs. The first two
+  matches follow from duality and the third follows from
+  the signature of the orthogonal sum. In the block
+  construction, evaluating these constant choices gives
+  back the original three data.
+\end{proof}

@@ -1,0 +1,90 @@
+\chapter{Choosing the simultaneous doubling family on a painted step}
+\label{chap:good_integral_diagrams}
+
+\begin{lemma}[The two outer signatures]
+  \label{lem:gi_diagram_signs}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.ambientType, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.doubled, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.last, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.middle, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.middle_dim, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.middle_selected, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.same_signature, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.doubled_middle, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.ambient, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.canonical, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.signature, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.cover, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.intermediate, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.intermediate_sig, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.intermediate_cover}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.small, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.large, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.atTest, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.selected_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.blocks, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.test_size, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.test_ambient, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Source, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Block, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.test_kind, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.test_signs, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.test_dim, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.test_split}
+  \leanok
+  \uses{def:ten_program,cor:general_split}
+  Fix a painted step with intermediate real form $S$,
+  source $A$ and good descent parameter $\kappa$. Write
+  $(p,q)$ for the source signature and $\delta$ for the
+  dimension of the defining space of $S$. For every
+  intermediate signature tested in the simultaneous
+  comparison, the final group $U$ and the doubled group $R$
+  have the same respective signatures
+  \[
+    (p+\kappa,q+\kappa),\qquad
+    (p+q+\kappa,p+q+\kappa).
+  \]
+  In the metaplectic case $R$ is even orthogonal.
+  The selected intermediate group is $S$ itself.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The test conditions give dimension $\delta$ and the
+  parity of the original intermediate form. The split
+  calculation of (7.20) therefore gives the same
+  $p+q+\kappa$ in each case. In the first source block
+  interchange the two grades as in $V_A^-$, then add
+  the grades of $V_U$. The sum of two odd-dimensional
+  orthogonal spaces has even dimension. Use the given
+  group whenever the signature agrees with $S$, and a
+  fixed standard realization with its cover otherwise.
+\end{proof}
+
+\begin{proposition}[Common block embeddings]
+  \label{prop:gi_diagram_family}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.entry_exists, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.sample, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.raw, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.dual, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.appears, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.actual, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.kernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.Raw.diagrams, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.same_group, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.same_entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.SignatureData.same_diagram}
+  \leanok
+  \uses{lem:gi_diagram_signs,prop:gi_oscillator_phases,thm:gi_rallis_actual}
+  The two covers of the painted step determine a choice
+  of raw diagrams, consisting of one pair of block
+  embeddings and three normalized oscillators for each
+  test signature. Indices differing only by a twist use
+  identical diagrams. Under Definition~\ref{def:gi_rallis_input}
+  these diagrams give the full simultaneous family,
+  including simplicity of every ambient quotient.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose the orthogonal sum and both embeddings once.
+  For each intermediate group apply the normalized block
+  construction with this fixed sum. Choosing the diagram
+  from the intermediate group alone makes it unchanged
+  when the twist changes. The duality and split identities
+  of Lemma~\ref{lem:gi_diagram_signs} put every index in
+  the upper family of Lemma~7.9. Apply
+  Theorem~\ref{thm:gi_rallis_actual} to each entry. Both
+  embeddings agree with those at the selected index since
+  they agree with the original embeddings.
+\end{proof}
+
+\begin{theorem}[The flags attached to the catalog]
+  \label{thm:gi_diagram_flags}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.program, BMSZ.Theory.GoodIntegral.OscillatorChoice.ofRaw, BMSZ.Theory.GoodIntegral.OscillatorChoice.build, BMSZ.Theory.GoodIntegral.OscillatorChoice.forPaint, BMSZ.Theory.GoodIntegral.OscillatorChoice.forPaint_large, BMSZ.Theory.GoodIntegral.OscillatorChoice.forPaint_small, BMSZ.Theory.GoodIntegral.OscillatorChoice.forPaint_selected}
+    \lean{BMSZ.Theory.GoodIntegral.Actual.ofRaw, BMSZ.Theory.GoodIntegral.Actual.choices, BMSZ.Theory.GoodIntegral.Actual.chooses, BMSZ.Theory.GoodIntegral.Actual.selects, BMSZ.Theory.GoodIntegral.Actual.selected_group, BMSZ.Theory.GoodIntegral.Actual.ambient_group, BMSZ.Theory.GoodIntegral.Actual.final_group, BMSZ.Theory.GoodIntegral.Actual.initial, BMSZ.Theory.GoodIntegral.Actual.generated, BMSZ.Theory.GoodIntegral.Actual.upper, BMSZ.Theory.GoodIntegral.Actual.kernel, BMSZ.Theory.GoodIntegral.Actual.repeated}
+  \leanok
+  \uses{prop:gi_diagram_family,def:gi_actual,thm:gi_oscillator_rows}
+  For each nonterminal painted step of defining dimension
+  at least two, take the two covers in the catalog of
+  Definition~\ref{def:gi_actual}. With
+  Definition~\ref{def:gi_rallis_input} these give a
+  simultaneous comparison, a selected index and a flag
+  for the normalized Siegel series. Every auxiliary index
+  has a nonzero irreducible unitarizable Rallis quotient
+  and the asserted kernel identity of Lemma~7.10.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Proposition~\ref{prop:gi_diagram_family} at the
+  painting and its tail. Select the index of the original
+  program. The split identity constructs the real metrics
+  and the null flag in the orthogonal complement. These
+  supply the defining space coordinates for the normalized
+  series. The assertions on all the auxiliary quotients
+  follow from the same proposition prior to selection.
+  The remaining comparison hypotheses on these flags are
+  those in Proposition~\ref{prop:gi_actual_fixed}.
+\end{proof}

@@ -1,0 +1,85 @@
+\chapter{One normalized oscillator for each pair of real forms}
+\label{chap:good_integral_oscillator}
+
+\begin{lemma}[Choice of frame in the Schr\"odinger model]
+  \label{lem:gi_oscillator_choice}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Standard, BMSZ.Theory.GoodIntegral.OscillatorChoice.exists_standard, BMSZ.Theory.GoodIntegral.OscillatorChoice.Standard.degree, BMSZ.Theory.GoodIntegral.OscillatorChoice.Standard.equivalent, BMSZ.Theory.GoodIntegral.OscillatorChoice.selected, BMSZ.Theory.GoodIntegral.OscillatorChoice.place_eq}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CoverData.oscillator, BMSZ.Analysis.Symplectic.DualMotion.equivalent}
+  \leanok
+  \uses{def:gp_form}
+  For a matching pair $S,A$ with the specified native covers
+  there is an oscillator with the vacuum character of
+  Lemma~6.2 on both compact subgroups. Its number of real
+  variables satisfies
+  \[
+       2l=\dim_{\mathbb C}\operatorname{Hom}_{\mathbb C}(V_S,V_A).
+  \]
+  Any two such normalized realizations admit a continuous
+  linear equivariant isomorphism preserving the vacuum.
+  The first oscillator in each doubling diagram satisfies
+  this normalization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Count the columns of the adapted frame of the Howe space.
+  With the common $l$ fixed, use the first adapted frame
+  to construct the two projective motions. Transport both
+  realizations to this frame by implementers fixing the
+  vacuum. Their compact scalars agree by normalization,
+  so the two actions there coincide by uniqueness and
+  surjectivity of the two defining maps. Compose the first
+  transport with the inverse of the second. In a doubling
+  diagram apply the normalization at the first arrow
+  before identifying its intermediate group with the
+  selected group.
+\end{proof}
+
+\begin{proposition}[The fixed group model]
+  \label{prop:gi_oscillator_models}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.action, BMSZ.Theory.GoodIntegral.OscillatorChoice.Realizes, BMSZ.Theory.GoodIntegral.OscillatorChoice.realizes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Realizes.change, BMSZ.Theory.GoodIntegral.OscillatorChoice.realFormAction, BMSZ.Theory.GoodIntegral.OscillatorChoice.realFormAction_realizes, BMSZ.Theory.GoodIntegral.OscillatorChoice.models, BMSZ.Theory.GoodIntegral.OscillatorChoice.catalog, BMSZ.Theory.GoodIntegral.OscillatorChoice.pairs, BMSZ.Theory.GoodIntegral.OscillatorChoice.on_pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.nontrivial_model, BMSZ.Theory.GoodIntegral.OscillatorChoice.nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.lie, BMSZ.Theory.GoodIntegral.OscillatorChoice.constants, BMSZ.Theory.GoodIntegral.OscillatorChoice.weak, BMSZ.Theory.GoodIntegral.OscillatorChoice.conditions, BMSZ.Theory.GoodIntegral.OscillatorChoice.groups}
+  \leanok
+  \uses{lem:gi_oscillator_choice,lem:gp_parameter,prop:go_catalog,lem:go_ordinary}
+  Keep the group coordinates and the smooth representations
+  of a real-form catalog. For each pair of valid forms with
+  dual types choose the oscillator of
+  Lemma~\ref{lem:gi_oscillator_choice}, transported to those
+  group coordinates. These choices give the group data of
+  the induction from the Lie models and ordinary weak
+  smooth categories alone.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If $i,j$ are the coordinate isomorphisms, use the
+  operators $\Omega(i^{-1}(g),j^{-1}(h))$.
+  Both forms in a painted step are valid. For the zero
+  spaces the vacuum has norm one and the Schwartz space is
+  locally convex. The invariant subalgebra of the center
+  contains every scalar, so its indexing condition supplies
+  all constant coordinates. Apply Lemma~\ref{lem:go_ordinary}
+  to the unchanged smooth categories.
+\end{proof}
+
+\begin{theorem}[Compatibility at every marked occurrence]
+  \label{thm:gi_oscillator_rows}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.at_position, BMSZ.Theory.GoodIntegral.OscillatorChoice.realizes_at, BMSZ.Theory.GoodIntegral.OscillatorChoice.realization, BMSZ.Theory.GoodIntegral.OscillatorChoice.Input, BMSZ.Theory.GoodIntegral.OscillatorChoice.forget, BMSZ.Theory.GoodIntegral.OscillatorChoice.row, BMSZ.Theory.GoodIntegral.OscillatorChoice.row_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.input_eq}
+  \leanok
+  \uses{prop:gi_oscillator_models,lem:gp_chart,prop:go_row}
+  Register the smooth categories and the Howe statements
+  on the pairs of Proposition~\ref{prop:gi_oscillator_models}.
+  In each positive-dimensional row the identification of
+  the first oscillator with the fixed one follows from
+  its diagram and the equality of the selected group with
+  the group of the row. Forgetting that identification and
+  reconstructing the row are inverse operations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:gp_chart} to the two factors.
+  Lemma~\ref{lem:gi_oscillator_choice} compares the
+  diagram's normalized first oscillator with the chosen
+  one. Compose the isomorphism with the coordinate
+  identification. Only a proposition is forgotten in
+  passing to the underlying diagram, so proof irrelevance
+  gives the last claim. Registration of transfer and
+  quotient theorems remains a separate hypothesis.
+\end{proof}

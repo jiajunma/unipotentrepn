@@ -1,0 +1,110 @@
+\chapter{The upper Rallis quotient and the compact test in Lemma 7.9(e)}
+\label{chap:good_integral_rallis}
+
+Write $S$ for the intermediate group, $R$ for the doubled
+group, and $\Omega$ for their oscillator on the Schwartz
+space $V$. Take right translations in the compact model.
+The following statements isolate the use of the classical
+compact spectrum from the construction of the inner product.
+
+\begin{lemma}[The actual quotient]
+  \label{lem:gi_rallis_residual}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Space, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.residual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.inverse_compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.complete, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.separated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.FiniteHowe, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.simple}
+  \leanok
+  \uses{lem:ten_perp,thm:ten_irreducible}
+  Put $Q=V/\overline{\langle \Omega(1,h)v-v\rangle}$ and
+  let $q$ denote the quotient map. The action
+  $t(g)qv=q\Omega(g,1)v$ is a representation on a complete
+  Hausdorff space. Assume the ascending chain condition on
+  closed invariant subspaces, finite multiplicities of
+  irreducible $K_R$-types and uniqueness of a maximal proper
+  closed invariant subspace whenever one exists. A continuous
+  invariant positive definite form on $Q$ implies
+  topological irreducibility in the sense of
+  Theorem~\ref{thm:ten_irreducible}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test multiplication and the identity after the surjective
+  quotient map. The subspace of relations is closed, and the
+  Schwartz space is complete and metrizable. The residual
+  action and its inverse on $K_R$ have continuous orbit
+  maps. The compact averages in Lemma~\ref{lem:ten_perp}
+  therefore exist and have finite rank. Apply
+  Theorem~\ref{thm:ten_irreducible} with the ascending chain
+  condition supplied directly.
+\end{proof}
+
+\begin{proposition}[A scalar test on each compact subspace]
+  \label{prop:gi_rallis_test}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.kills, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.value_mk, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.continuous_compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.view, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.apply_mk}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.StableSpace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.Sees, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.sees_subspace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.orbitSpan, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.orbit_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.Detects, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.detects, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.multiplicity}
+  \leanok
+  \uses{lem:gi_rallis_residual}
+  A continuous $S$-invariant distribution $\ell$ on $V$
+  induces a continuous linear map
+  \[
+      e: Q\longrightarrow C(K_R),\qquad
+      e(qv)(a)=\ell(\Omega(a,1)v).
+  \]
+  Suppose its kernel is $R$-invariant. If the restriction of
+  $\ell$ to each nonzero irreducible finite-dimensional
+  $K_R$-subspace of $Q$ is nonzero, then $e$ is injective and
+  $Q$ has finite compact multiplicities.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Invariance and continuity kill the closed relations.
+  The orbit map has closed graph by evaluation at each $a$,
+  hence is continuous by the Fr\'echet closed graph theorem.
+  A nonzero compact finite vector in the kernel would
+  generate a finite-dimensional space in the kernel.
+  Pass to a nonzero invariant subspace of minimal dimension
+  and evaluate at the identity to contradict the hypothesis.
+  Density of compact finite vectors inside the closed
+  invariant kernel now proves injectivity.
+  For a finite translation module $E$, composition with
+  $\ell$ maps the compact intertwiners $E\to Q$ into $E^*$.
+  The composite determines all its right translates,
+  hence determines the original intertwiner by injectivity.
+\end{proof}
+
+\begin{theorem}[The unitary inducing parameter]
+  \label{thm:gi_rallis_unitary}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Flag, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Flag.jacobian, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.metric, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.formula, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.continuous_metric, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.Covariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.multiply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.translate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.invariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Functional.simple}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Test, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Unitarizable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Test.vector, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Test.finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Test.unitarizable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Test.lemma_7_9_e}
+  \leanok
+  \uses{prop:gi_rallis_test,lem:gi_rallis_residual,lem:open_iwasawa_change}
+  Assume $R=P K_R$ with $P$ closed. Let the continuous
+  character $\alpha$ on $P$ have squared modulus equal to
+  the parabolic modulus in the left Haar convention.
+  Suppose the distribution of Proposition~\ref{prop:gi_rallis_test}
+  satisfies the compact type condition,
+  $\ell(\Omega(p,1)v)=\alpha(p)\ell(v)$ and
+  $\ell(v_{\rm vac})\ne 0$. Then $Q$ is nonzero and
+  unitarizable. With the ascending chain and Howe hypotheses
+  of Lemma~\ref{lem:gi_rallis_residual} it is irreducible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $ag=p b$ with $a,b\in K_R$ and $p\in P$, then
+  $e(t(g)x)(a)=\alpha(p)e(x)(b)$, so the kernel is invariant.
+  Proposition~\ref{prop:gi_rallis_test} applies. Pull back
+  the $L^2(K_R)$ product along $e$. The resulting form
+  \[
+        B(x,y)=\int_{K_R}\overline{e(x)(a)}e(y)(a)\,da
+  \]
+  is continuous and positive definite since Haar measure
+  gives positive measure to every nonempty open set.
+  Lemma~\ref{lem:open_iwasawa_change} gives representatives
+  $p,b$ for which the Jacobian is $|\alpha(p)|^2$, proving
+  invariance. The vacuum has nonzero image by evaluation at
+  the identity. Apply Lemma~\ref{lem:gi_rallis_residual}.
+\end{proof}
+
+For JAMS p.~45 this argument concerns the unitary
+inducing parameters in Lemma~7.9(a) and (b). The occurrence
+of a distribution with the stated compact type condition
+is a separate input. For the quaternionic series in (c)
+and (d), equation (7.21) has a nonunitary factor and this
+particular compact integral does not establish positivity.

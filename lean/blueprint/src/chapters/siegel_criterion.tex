@@ -1,0 +1,51 @@
+\chapter{Replacing the Rallis comparisons by their model inputs}
+\label{chap:siegel_criterion}
+
+\begin{proposition}[One length test for all types]
+  \label{prop:sg_criterion_length}
+  \lean{BMSZ.Theory.SiegelCriterion.length, BMSZ.Theory.SiegelCriterion.ordinary_count, BMSZ.Theory.SiegelCriterion.count, BMSZ.Theory.SiegelCriterion.exhaustive, BMSZ.Theory.SiegelCriterion.direct}
+  \uses{thm:sg_frob_direct,lem:sg_res_length}
+  \leanok
+  In Lemma~7.9(a)--(c), generation may be replaced by the following
+  upper bounds for the length of the whole target principal series,
+  counting its two factors together in case (a).
+  \[
+  \begin{array}{c|ccc}
+    \text{type}& B,D & C,\widetilde C & D^*\\ \hline
+    \text{bound}& k+1 & 2 & 1
+  \end{array}
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The ordinary signatures are $(j,k-j)$ for $0\le j\le k$.
+  In the balanced cases count the allowed twists. The upper map
+  is injective by separation, so its closed image admits a strict
+  filtration with this many steps by taking partial sums. A proper
+  image would give one additional step.
+\end{proof}
+
+\begin{theorem}[Removing every comparison from the external ledger]
+  \label{thm:sg_criterion_ledger}
+  \lean{BMSZ.Theory.SiegelCriterion.Models, BMSZ.Theory.SiegelCriterion.Models.rallis}
+  \lean{BMSZ.Theory.SiegelCriterion.empty, BMSZ.Theory.SiegelCriterion.checked, BMSZ.Theory.SiegelCriterion.no_requests, BMSZ.Theory.SiegelCriterion.checked_mem, BMSZ.Theory.SiegelCriterion.restore, BMSZ.Theory.SiegelCriterion.assumptions}
+  \uses{prop:sg_criterion_length,thm:sg_frob_direct,cor:sg_frob_quaternion,thm:sg_fourier_rallis,thm:sg_res_exact}
+  \leanok
+  Fix a local ledger $D$. Assume its classical results with an empty
+  set of registered Siegel comparisons. For each requested problem
+  supply the data of any applicable criterion above. Then one recovers
+  the local assumptions for $D$. Equivalently, one can register
+  precisely those problems admitting such data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Keep all entries other than the Siegel comparison. For each problem
+  use Proposition~\ref{prop:sg_criterion_length}, the generation or
+  singleton criterion, the rank-one Fourier calculation, or the exact
+  sequence criterion as applicable. This gives the missing field by an
+  explicit construction. No global typeclass instance is introduced.
+\end{proof}
+
+This implication still needs the indicated oscillator and classical
+principal series inputs for the particular groups. It permits a direct
+choice of models separately on each registered flag.

@@ -33,7 +33,7 @@
   \lean{BMSZ.Theory.GoodIntegral.Sources.transfer, BMSZ.Theory.GoodIntegral.Sources.registered, BMSZ.Theory.GoodIntegral.Compared.chart, BMSZ.Theory.GoodIntegral.OpenCells, BMSZ.Theory.GoodIntegral.OpenCells.analytic, BMSZ.Theory.GoodIntegral.OpenCells.sources, BMSZ.Theory.GoodIntegral.OpenCells.native}
   \lean{BMSZ.Theory.GoodIntegral.OnFlag, BMSZ.Theory.GoodIntegral.Compared.on_chart}
   \leanok
-  \uses{lem:gi_small,prop:gi_same_flag,thm:wfv_rows,thm:wfm_chart}
+  \uses{lem:gi_small,prop:gi_same_flag,thm:wfv_rows,thm:wfm_chart,thm:gi_quotient_cells}
   Suppose the Rallis comparison is registered on the chosen
   flag and the wavefront input is available for one vector
   section model for each predecessor and natural character.
@@ -46,8 +46,9 @@
   \leanok
   Apply Proposition~\ref{prop:gi_same_flag} to transfer the
   classical comparison. Each natural character occurs exactly
-  once. Lemma~\ref{lem:gi_small} supplies the analytic chart for
-  any of the given small-group spaces. By Theorem~\ref{thm:wfv_rows}
+  once. Theorem~\ref{thm:gi_quotient_cells} constructs the
+  two small-group models. Lemma~\ref{lem:gi_small} supplies
+  their analytic chart. By Theorem~\ref{thm:wfv_rows}
   the vector sections are isomorphic to those of the registered
   representative. Transport the cycle comparisons and use
   the proof of Theorem~\ref{thm:wfm_chart} on the strict
@@ -60,7 +61,7 @@
   \lean{BMSZ.Theory.GoodIntegral.OpenData, BMSZ.Theory.GoodIntegral.OpenData.comparison, BMSZ.Theory.GoodIntegral.OpenData.siegel, BMSZ.Theory.GoodIntegral.OpenData.integrals, BMSZ.Theory.GoodIntegral.AllFlags, BMSZ.Theory.GoodIntegral.OpenData.all_flags, BMSZ.Theory.GoodIntegral.OpenData.packet, BMSZ.Theory.GoodIntegral.OpenData.theorem_2_1}
   \leanok
   \uses{prop:gi_native_flag,prop:sg_integrals,thm:sr_ideal}
-  Assume the group and oscillator models, the open-cell data
+  Assume the group and oscillator models, the choice of flags
   and the registered classical comparisons on each nontrivial
   doubled row. Fix one of the good, mixed or empty rows of
   Definition~\ref{def:sr_row} and a valid real form. For the
@@ -82,8 +83,7 @@
   induction and block hypotheses of the row are retained.
 \end{proof}
 
-The hypotheses include the existence of the smaller smooth
-section data. The Rallis decomposition, smooth globalization,
+The Rallis decomposition, smooth globalization,
 wavefront comparisons and Howe inputs are used on their
 registered domains. The classification and counting inputs
 for the chosen row are those of Theorem~\ref{thm:sr_ideal}.

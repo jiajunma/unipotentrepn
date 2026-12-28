@@ -1,0 +1,166 @@
+\chapter{From the Siegel distribution to the direct sums in Lemma 7.9}
+\label{chap:siegel_frobenius}
+
+Use the parameters of JAMS (7.19)--(7.21), pp.~44--45.
+Write $R$ for the doubled group, $K$ for its maximal compact,
+$P$ for its Siegel parabolic and $I$ for the sum of the indicated
+normalized scalar principal series. It has two factors for $B,D$
+and one otherwise. Let $i$ index an upper signature $(p,q)$ and the
+prescribed choice of twist $\epsilon_i$, trivial or determinant.
+Write $\omega_i$ for the doubled oscillator, $S_i$ for the source
+group, $\gamma_i$ for the Gaussian, and $V_i$ for the full smooth
+coinvariants with this twist.
+
+JAMS (7.8) on p.~40 is the integral pairing used to define a theta
+quotient. To construct the maps to the principal series, we use a
+separate hypothesis on the original oscillator. For each $i$ assume a
+continuous linear functional $T_i$ on its Schwartz space with
+\[
+ T_i(\gamma_i)\ne0,\qquad T_i(\omega_i(1,h)v)=T_i(v),\qquad
+ T_i(\epsilon_i(b)\omega_i(b,1)v)=
+       \delta_P^{1/2}(b)\psi_i(b)T_i(v)
+\]
+for $h\in S_i$ and $b\in P$, where $\psi_i$ satisfies (7.21).
+The last equation uses the normalized character of the chosen plane.
+The existence of these distributions and the upper simplicity in
+Lemma~7.9(e) remain inputs here.
+
+\begin{lemma}[Smooth orbit functions]
+  \label{lem:sg_frob_smooth}
+  \lean{BMSZ.Theory.SiegelFrobenius.equal_copies, BMSZ.Theory.SiegelFrobenius.diagonal, BMSZ.Theory.SiegelFrobenius.derivative}
+  \lean{BMSZ.Theory.SiegelFrobenius.twisted, BMSZ.Theory.SiegelFrobenius.strong, BMSZ.Theory.SiegelFrobenius.along, BMSZ.Theory.SiegelFrobenius.compact}
+  \lean{BMSZ.Theory.SiegelFrobenius.Distribution, BMSZ.Theory.SiegelFrobenius.Distribution.values, BMSZ.Theory.SiegelFrobenius.Distribution.value, BMSZ.Theory.SiegelFrobenius.Distribution.one, BMSZ.Theory.SiegelFrobenius.Distribution.transform}
+  \leanok
+  For any continuous linear functional $T$ on the Schwartz space,
+  the compact function $a\mapsto T(\epsilon_i(a)\omega_i(a,1)v)$
+  has continuous directional derivatives of every order.
+  For $T_i$ it has the prescribed left covariance on $K\cap P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Cartan multiplicities of the two spaces agree even when
+  doubling changes the parity of an orthogonal group. Use equal
+  oscillator frames to obtain the Gaussian coefficient formula,
+  and apply the weak differential calculation along a one-parameter
+  subgroup. The product rule includes the derivative of the twist.
+  Each derivative replaces $v$ by another Schwartz vector, so induction
+  gives all orders. The stabilizer equation gives the covariance.
+\end{proof}
+
+\begin{proposition}[An embedding into an actual factor]
+  \label{prop:sg_frob_embedding}
+  \lean{BMSZ.Theory.SiegelFrobenius.section_vector, BMSZ.Theory.SiegelFrobenius.extends_to_sections}
+  \lean{BMSZ.Theory.SiegelFrobenius.intertwines, BMSZ.Theory.SiegelFrobenius.invariant, BMSZ.Theory.SiegelFrobenius.kills, BMSZ.Theory.SiegelFrobenius.descent}
+  \lean{BMSZ.Theory.SiegelFrobenius.weight, BMSZ.Theory.SiegelFrobenius.regular, BMSZ.Theory.SiegelFrobenius.weight_norm, BMSZ.Theory.SiegelFrobenius.vector, BMSZ.Theory.SiegelFrobenius.simple, BMSZ.Theory.SiegelFrobenius.continuous_action}
+  \lean{BMSZ.Theory.SiegelFrobenius.Boundary, BMSZ.Theory.SiegelFrobenius.realizes}
+  \lean{BMSZ.Theory.SiegelFrobenius.Space, BMSZ.Theory.SiegelFrobenius.act, BMSZ.Theory.SiegelFrobenius.value, BMSZ.Theory.SiegelFrobenius.translate, BMSZ.Theory.SiegelFrobenius.Copy, BMSZ.Theory.SiegelFrobenius.copy}
+  \uses{lem:sg_frob_smooth,prop:sg_indexed}
+  \leanok
+  The orbit maps of the $T_i$ induce continuous equivariant injections
+  $e_i:V_i\to I$. One component of $e_i(\gamma_i)$ equals
+  $T_i(\gamma_i)w_i$ for the compact character $w_i$ of the twisted
+  Gaussian. All other components vanish.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Completeness of the list in Proposition~\ref{prop:sg_indexed}
+  selects a factor for $\psi_i$. The preceding lemma gives a smooth
+  section there. Point evaluations separate the sections and are
+  continuous on both sides of the orbit map, so its graph is closed.
+  The closed graph theorem gives continuity. Iwasawa decomposition
+  extends the intertwining identity to $R$. Source invariance kills
+  the closed span of the coinvariant relations. Evaluation at the
+  identity detects the image of the Gaussian, hence simplicity makes
+  the descended map injective. Include the selected factor into $I$.
+\end{proof}
+
+\begin{lemma}[The character list]
+  \label{lem:sg_frob_types}
+  \lean{BMSZ.Theory.SiegelFrobenius.formula, BMSZ.Theory.SiegelFrobenius.balanced, BMSZ.Theory.SiegelFrobenius.untwisted, BMSZ.Theory.SiegelFrobenius.metaplectic, BMSZ.Theory.SiegelFrobenius.symplectic, BMSZ.Theory.SiegelFrobenius.star, BMSZ.Theory.SiegelFrobenius.quaternion}
+  \uses{prop:sg_seed}
+  \leanok
+  For type $B$, $w_i$ is the genuine determinant root raised to
+  $-(p-q)$. For $D,C^*$ it is the determinant on the $+i$ eigenspace
+  of the compact complex structure raised to $-(p-q)/2$.
+  For $C,\widetilde C$ the list consists of $1$ and the determinant
+  of the defining orthogonal representation. For $D^*$ it is $1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply the vacuum character on the doubled group by
+  $\epsilon_i|_K$. Only the balanced signatures admit the second twist,
+  and in the $D^*$ case only the trivial twist occurs. Substitute the
+  appropriate compact line in the phase formula, retaining the
+  square root on the metaplectic cover.
+\end{proof}
+
+We use two precise conditions on the principal series. Separation
+means that no irreducible closed subrepresentation of $I$ contains
+both $w_i$ and $w_j$ for different labels $i,j$. Generation means
+that every closed invariant subspace containing a nonzero vector
+of each of the listed characters is $I$. We also use the usual
+closed-image theorem for continuous intertwiners from the finite
+product of the $V_i$ into $I$.
+
+\begin{lemma}[Separating the images by compact integration]
+  \label{lem:sg_frob_projection}
+  \lean{BMSZ.Theory.SiegelFrobenius.Stable, BMSZ.Theory.SiegelFrobenius.Minimal, BMSZ.Theory.SiegelFrobenius.Occurs, BMSZ.Theory.SiegelFrobenius.Separate, BMSZ.Theory.SiegelFrobenius.Generate, BMSZ.Theory.SiegelFrobenius.Closed, BMSZ.Theory.SiegelFrobenius.ClosedSum, BMSZ.Theory.SiegelFrobenius.Copy.stable, BMSZ.Theory.SiegelFrobenius.Copy.minimal, BMSZ.Theory.SiegelFrobenius.Copy.nonzero, BMSZ.Theory.SiegelFrobenius.Copy.occurs}
+  \lean{BMSZ.Theory.SiegelFrobenius.mul, BMSZ.Theory.SiegelFrobenius.unit, BMSZ.Theory.SiegelFrobenius.projected}
+  \lean{BMSZ.Theory.SiegelFrobenius.test, BMSZ.Theory.SiegelFrobenius.test_apply, BMSZ.Theory.SiegelFrobenius.detects, BMSZ.Theory.SiegelFrobenius.kills_other}
+  \uses{prop:sg_frob_embedding,lem:sg_frob_types}
+  \leanok
+  Under separation and closed image, let $r_i$ be the component
+  selected for $i$. The continuous functional
+  \[
+    L_i(f)=\int_K w_i(a)^{-1} f_{r_i}(a)\,da
+  \]
+  detects $e_i(\gamma_i)$ and annihilates $e_j(V_j)$ for $j\ne i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $e_i(\gamma_i)$ the integrand is the nonzero constant
+  $T_i(\gamma_i)$. For $x\in V_j$, take the compact mean of
+  $w_i(a)^{-1} a x$ in the complete quotient space $V_j$.
+  Its image is a $w_i$-vector or zero. The subrepresentation
+  $e_j(V_j)$ is closed and simple and already contains $w_j$, so
+  separation forces this image to be zero. Evaluate its $r_i$
+  component at the identity.
+\end{proof}
+
+\begin{theorem}[A criterion for Lemma 7.9(a)--(c)]
+  \label{thm:sg_frob_direct}
+  \lean{BMSZ.Theory.SiegelFrobenius.joint, BMSZ.Theory.SiegelFrobenius.joint_apply, BMSZ.Theory.SiegelFrobenius.compatible, BMSZ.Theory.SiegelFrobenius.contains, BMSZ.Theory.SiegelFrobenius.detected, BMSZ.Theory.SiegelFrobenius.injective}
+  \lean{BMSZ.Theory.SiegelFrobenius.closed_of_sum, BMSZ.Theory.SiegelFrobenius.stable_sum, BMSZ.Theory.SiegelFrobenius.generates, BMSZ.Theory.SiegelFrobenius.onto, BMSZ.Theory.SiegelFrobenius.direct}
+  \uses{lem:sg_frob_projection}
+  \leanok
+  Under the preceding hypotheses the sum map
+  $E:\bigoplus_i V_i\to I$ is injective. For the cases of
+  Lemma~7.9(a)--(c), generation also gives a continuous equivariant
+  bijection, hence the required direct comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $\sum_j e_j(x_j)=0$, act by any $g\in R$ and apply $L_i$.
+  Thus $L_i(g e_i(x_i))=0$ for every $g$. The common kernel on
+  $V_i$ is closed, invariant and proper by the Gaussian test.
+  Simplicity gives $x_i=0$. The range of $E$ is closed by the
+  closed-image hypothesis and contains each $e_i(\gamma_i)$.
+  Apply generation.
+\end{proof}
+
+\begin{corollary}[Quaternionic singleton]
+  \label{cor:sg_frob_quaternion}
+  \lean{BMSZ.Theory.SiegelFrobenius.only_upper, BMSZ.Theory.SiegelFrobenius.only_target, BMSZ.Theory.SiegelFrobenius.separate_of_one, BMSZ.Theory.SiegelFrobenius.generate_of_simple, BMSZ.Theory.SiegelFrobenius.dstar, BMSZ.Theory.SiegelFrobenius.single}
+  \uses{thm:sg_frob_direct}
+  \leanok
+  For $D^*$ the single principal series being irreducible suffices
+  for both compact-type conditions.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Both index sets are singletons. The nonzero invariant closed image
+  in an irreducible target is the whole target.
+\end{proof}
+
+In case (d) the proof gives the injectivity criterion alone.
+Surjectivity of the sum map would generally be false there.

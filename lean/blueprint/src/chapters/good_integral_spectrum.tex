@@ -1,0 +1,123 @@
+\chapter{The compact spectrum and independence of the oscillator frame}
+\label{chap:good_integral_spectrum}
+
+\begin{lemma}[Compact finite vectors in the smooth quotient]
+  \label{lem:gi_rallis_dense}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.density}
+  \leanok
+  \uses{lem:gi_rallis_residual}
+  The compact finite vectors form a dense subspace of the
+  Hausdorff Rallis quotient $Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum of two finite-dimensional orbit spans lies in
+  a finite-dimensional space. For density, pass to the
+  quotient by the closure of the compact finite vectors.
+  Pulling a continuous linear functional on this quotient
+  back to $Q$ gives a functional vanishing on every vector
+  obtained by convolution against a finite translation
+  kernel. Such kernels separate continuous compact
+  coefficients. Hence the pulled back functional vanishes
+  on $Q$. Continuous linear functionals separate points
+  of the Hausdorff quotient.
+\end{proof}
+
+\begin{proposition}[Positivity tested on the compact spectrum]
+  \label{prop:gi_rallis_spectrum}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Spectrum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Spectrum.nonnegative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Spectrum.invariant_all, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Spectrum.kernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Spectrum.unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Spectrum.result}
+  \leanok
+  \uses{lem:gi_rallis_dense,lem:gi_rallis_residual}
+  Let $B$ be a continuous sesquilinear form on $Q$. Assume
+  for compact finite vectors $x,y$ that
+  \[
+      B(t(g)x,t(g)y)=B(x,y)\qquad (g\in R),
+      \qquad B(x,x)\in\mathbb R_{>0}\quad (x\ne0).
+  \]
+  Then $B$ is an invariant positive definite form on $Q$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:gi_rallis_dense}, invariance and
+  nonnegativity extend by continuity. The Cauchy--Schwarz
+  inequality identifies the null cone with the kernel.
+  It is closed and invariant, so its compact finite vectors
+  are dense in it. Strict positivity on those vectors
+  makes the kernel zero. Polarization gives Hermitian
+  symmetry.
+\end{proof}
+
+\begin{lemma}[Changing a normalized frame]
+  \label{lem:gi_rallis_change}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.descend, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.descend_mk, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.symm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.leftInverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.surjective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.intertwines, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Conclusion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.change}
+  \leanok
+  \uses{lem:gi_rallis_residual}
+  An equivariant continuous linear isomorphism of two
+  oscillator realizations induces the corresponding
+  isomorphism of full Hausdorff quotients. Nonvanishing,
+  unitarizability and irreducibility pass to the other
+  realization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The isomorphism carries each group difference to the
+  corresponding difference, and by continuity it respects
+  the closed spans. Its inverse has the same property.
+  Test the compositions and the intertwining identities
+  on projected vectors. Pull back an invariant positive
+  form along the inverse. The inverse image of a closed
+  invariant subspace is closed and invariant.
+\end{proof}
+
+\begin{definition}[Classical input on one pair at a time]
+  \label{def:gi_rallis_input}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Appearing, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Appearing.matching, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Criterion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Criterion.result, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.ClassicalInput, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.kind, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.scope}
+  \leanok
+  \uses{thm:gi_rallis_unitary,prop:gi_rallis_spectrum}
+  In the upper family let $k=|s|\ge 2$ in the notation
+  of (7.19) and use the split signature of (7.20) for $R$.
+  Its type is the Howe dual of the type of $S$, with the
+  even orthogonal group for a metaplectic $S$. In the
+  lower family $S$ has type $C^*$ and dimension $k-2\ge2$,
+  and $R$ still has signature $(k,k)$. For each such pair
+  of groups with its specified covers ask for one normalized
+  oscillator with the ascending chain and Howe hypotheses.
+  For ordinary groups use the scalar test of
+  Theorem~\ref{thm:gi_rallis_unitary}. In the quaternionic
+  cases use the finite compact multiplicities and a form
+  satisfying Proposition~\ref{prop:gi_rallis_spectrum}.
+  This is a hypothesis on the single pair. It is independent
+  of the block decomposition and the choice of painting.
+\end{definition}
+
+\begin{theorem}[The actual doubled oscillator in each diagram]
+  \label{thm:gi_rallis_actual}
+    \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.vacuum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.actual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.actual_kernel}
+  \leanok
+  \uses{def:gi_rallis_input,lem:gi_rallis_change,lem:gi_oscillator_choice,prop:gi_oscillator_phases,prop:sg_vacuum}
+  For an upper or lower diagram in Lemma~7.9 with
+  intermediate defining space of dimension at least two,
+  assume Definition~\ref{def:gi_rallis_input}. The actual
+  Rallis quotient of the diagram is nonzero, unitarizable
+  and irreducible. Its defining relations equal the full
+  left kernel of the integrated bilinear pairing in
+  Lemma~7.10.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Add the signatures of the two outer spaces. The two
+  grades have equal sizes. In the orthogonal case equality
+  of the grades excludes odd dimension. The upper grade
+  size is the one in (7.20), and the lower quaternionic
+  grade size exceeds the dimension of the intermediate
+  space by two. Proposition~\ref{prop:sg_vacuum} gives a
+  nonzero averaged vacuum, so its projection is nonzero
+  before any simplicity argument. By normalization,
+  Lemma~\ref{lem:gi_oscillator_choice} identifies this
+  vacuum with the one in the specified comparison model.
+  Transfer the conclusion back using
+  Lemma~\ref{lem:gi_rallis_change}. The kernel contains the
+  closed relations by invariance, and its image in $Q$ is
+  closed and invariant. It is proper by the vacuum test,
+  hence zero.
+\end{proof}

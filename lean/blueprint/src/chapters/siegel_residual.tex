@@ -1,0 +1,178 @@
+\chapter{The integral quotient and exactness in Lemma 7.9(d)}
+\label{chap:siegel_residual}
+
+Let the type be $C^*$ and let $k=2n\ge2$. Retain the normalized
+series $I=I(\psi)$, the compact group $K$, and the upper full lifts
+$V_i$ of Chapter~\ref{chap:siegel_frobenius}. Denote the reciprocal
+series by $I^-=I(\psi^{-1})$ and the lower full lifts by $Y_r$,
+where $r=(p,q)$ is even in both coordinates and $p+q=k-2$.
+Write $r^*=(q,p)$. The following construction uses the given
+oscillators in all these signatures. At $k=2$ one may instead use
+Theorem~\ref{thm:sg_fourier_rallis}, which needs fewer inputs.
+
+\begin{lemma}[Lower distributions and parameters]
+  \label{lem:sg_res_evaluations}
+  \lean{BMSZ.Theory.SiegelResidual.reverse, BMSZ.Theory.SiegelResidual.reverse_reverse, BMSZ.Theory.SiegelResidual.row, BMSZ.Theory.SiegelResidual.gamma, BMSZ.Theory.SiegelResidual.lower, BMSZ.Theory.SiegelResidual.lower_cont, BMSZ.Theory.SiegelResidual.lower_unit, BMSZ.Theory.SiegelResidual.lower_vector, BMSZ.Theory.SiegelResidual.SignsMatch, BMSZ.Theory.SiegelResidual.lower_sign, BMSZ.Theory.SiegelResidual.opposite_sign, BMSZ.Theory.SiegelResidual.factor, BMSZ.Theory.SiegelResidual.chart, BMSZ.Theory.SiegelResidual.dual, BMSZ.Theory.SiegelResidual.Dual, BMSZ.Theory.SiegelResidual.dual_power}
+  \lean{BMSZ.Theory.SiegelResidual.Evaluations, BMSZ.Theory.SiegelResidual.Simple, BMSZ.Theory.SiegelResidual.Image, BMSZ.Theory.SiegelResidual.image, BMSZ.Theory.SiegelResidual.Image.coefficient, BMSZ.Theory.SiegelResidual.Image.nonzero, BMSZ.Theory.SiegelResidual.Image.minimal, BMSZ.Theory.SiegelResidual.Image.injective}
+  \lean{BMSZ.Theory.SiegelResidual.cstar_test, BMSZ.Theory.SiegelResidual.enumerate, BMSZ.Theory.SiegelResidual.count, BMSZ.Theory.SiegelResidual.both_counts, BMSZ.Theory.SiegelResidual.alternating}
+  \uses{prop:sg_frob_embedding,lem:sg_frob_types,lem:sg_normalized_power}
+  \leanok
+  The full scalar character of the reciprocal series is
+  $|\det_{\mathbb C}|^{(k-2)/2}$ on the plane block.
+  Assume a Siegel distribution detecting the Gaussian for each
+  lower oscillator, with this transformation rule and source invariance.
+  If $Y_r$ is simple, it embeds in $I^-$ by a map $d_r$ taking the
+  Gaussian to a section whose compact restriction is a nonzero
+  multiple of
+  \[
+    \lambda_r(a)=D(a)^{-(p-q)/2},\qquad
+    \lambda_{r^*}=\lambda_r^{-1}.
+  \]
+  Here $D$ is the determinant on the $+i$ eigenspace.
+  The exponents of the $n$ lower characters and the $n+1$ upper
+  characters have opposite parity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invert only $\psi$ and retain the modular square root.
+  The normalized exponent is $(k-4\cdot\frac12)/2$.
+  Apply the orbit-map construction to this reciprocal scalar section
+  model. Its existence follows by conjugating the compact picture
+  and extending the action through the Iwasawa formula.
+  The vacuum character gives the displayed expression. In dimension
+  $2m$ the allowed signatures are precisely $(2j,2m-2j)$ for
+  $0\le j\le m$. The exponent is $m-2j$.
+\end{proof}
+
+\begin{lemma}[Smooth transpose]
+  \label{lem:sg_res_transpose}
+  \lean{BMSZ.Theory.SiegelResidual.represent, BMSZ.Theory.SiegelResidual.transpose}
+  \lean{BMSZ.Theory.SiegelResidual.integral, BMSZ.Theory.SiegelResidual.integral_apply, BMSZ.Theory.SiegelResidual.integral_continuous, BMSZ.Theory.SiegelResidual.integral_adjoint, BMSZ.Theory.SiegelResidual.SmoothDual, BMSZ.Theory.SiegelResidual.Projection, BMSZ.Theory.SiegelResidual.Factor, BMSZ.Theory.SiegelResidual.projection}
+  \uses{lem:sg_res_evaluations}
+  \leanok
+  Assume a canonical smooth contragredient pairing
+  $C_r:Y_{r^*}\times Y_r\to\mathbb C$, with smoothing of distributions
+  on $Y_{r^*}$, and Dixmier--Malliavin factorization in $I$.
+  There is a continuous equivariant map $p_r:I\to Y_r$ satisfying
+  \[
+     C_r(y,p_r x)=B_r(y,x):=
+        \int_K x(a)d_{r^*}(y)(a)\,da .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact integral is jointly continuous. The Jacobian calculation
+  for the reciprocal series gives $B_r(y,gx)=B_r(g^{-1}y,x)$.
+  Factor $x$ as a finite sum of convolutions of test functions with
+  $x_j$. Move the action to the first variable and apply smooth
+  representability to the functionals $B_r(\,\cdot\,,x_j)$.
+  This gives a representative of $B_r(\,\cdot\,,x)$ in $Y_r$.
+  Nondegeneracy of $C_r$ gives uniqueness, linearity and equivariance.
+  Both pairings are continuous, so the graph is closed.
+  No separation of $I$ by $B_r$ is required.
+\end{proof}
+
+We impose two conditions on the compact types of irreducible
+closed subrepresentations of $I^-$. One containing $\lambda_r$
+contains no $\lambda_t$ for a different $t$ and no $w_i^{-1}$
+for any upper character of Lemma~\ref{lem:sg_frob_types}.
+The distinction between the parities of the exponents alone
+does not imply these conditions.
+
+\begin{proposition}[Surjectivity of the simultaneous quotient]
+  \label{prop:sg_res_onto}
+  \lean{BMSZ.Theory.SiegelResidual.Includes, BMSZ.Theory.SiegelResidual.Socle, BMSZ.Theory.SiegelResidual.Disjoint, BMSZ.Theory.SiegelResidual.ClosedLower, BMSZ.Theory.SiegelResidual.Image.socle, BMSZ.Theory.SiegelResidual.Image.includes, BMSZ.Theory.SiegelResidual.strong_row}
+  \lean{BMSZ.Theory.SiegelResidual.orthogonal}
+  \lean{BMSZ.Theory.SiegelResidual.conjugate, BMSZ.Theory.SiegelResidual.lower_test}
+  \lean{BMSZ.Theory.SiegelResidual.quotient, BMSZ.Theory.SiegelResidual.quotient_apply, BMSZ.Theory.SiegelResidual.equivariant, BMSZ.Theory.SiegelResidual.single_test}
+  \lean{BMSZ.Theory.SiegelResidual.supported, BMSZ.Theory.SiegelResidual.single, BMSZ.Theory.SiegelResidual.surjective}
+  \uses{lem:sg_res_transpose}
+  \leanok
+  Under the preceding assumptions and the usual closed-image theorem
+  for intertwiners $Y_r\to I^-$ and $I\to\bigoplus_r Y_r$,
+  the map $p=(p_r)_r$ is onto.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Fix $r$ and use in $I$ the compact complex conjugate of the image
+  of the Gaussian of $Y_{r^*}$. Conjugation preserves the compact
+  smoothness conditions and exchanges the two stabilizer characters.
+  Its pairing with that Gaussian is nonzero by positivity of Haar mass.
+  For $t\ne r$ average a vector in $Y_{t^*}$ against
+  $\lambda_{r^*}^{-1}$. Its image in the closed simple subrepresentation
+  $d_{t^*}(Y_{t^*})$ vanishes by the compact-type condition. Evaluation
+  at the identity proves that the $t$-th pairing is zero.
+  The range of $p$ therefore meets each coordinate subspace nontrivially.
+  Each intersection is closed and invariant. Simplicity and the
+  finiteness of the index set prove the claim.
+\end{proof}
+
+\begin{lemma}[Vanishing of the composite]
+  \label{lem:sg_res_kernel}
+  \lean{BMSZ.Theory.SiegelResidual.singleton, BMSZ.Theory.SiegelResidual.firstMap, BMSZ.Theory.SiegelResidual.first_injective, BMSZ.Theory.SiegelResidual.upper, BMSZ.Theory.SiegelResidual.upper_injective, BMSZ.Theory.SiegelResidual.upper_equivariant, BMSZ.Theory.SiegelResidual.ClosedUpper, BMSZ.Theory.SiegelResidual.closed_upper}
+  \lean{BMSZ.Theory.SiegelResidual.upper_section, BMSZ.Theory.SiegelResidual.kills_vector, BMSZ.Theory.SiegelResidual.kills_row, BMSZ.Theory.SiegelResidual.inclusion}
+  \uses{prop:sg_res_onto,thm:sg_frob_direct}
+  \leanok
+  Under the upper hypotheses for injectivity in
+  Theorem~\ref{thm:sg_frob_direct}, the upper map
+  $E:\bigoplus_i V_i\to I$ is injective and $pE=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  There is only one factor. The integral against the upper Gaussian
+  evaluates the projection to $w_i^{-1}$ in each lower image.
+  This vanishes by the second compact-type condition on $I^-$.
+  The closed invariant kernel of the composite on $V_i$ contains
+  its Gaussian and hence all of $V_i$.
+\end{proof}
+
+\begin{lemma}[A length criterion]
+  \label{lem:sg_res_length}
+  \lean{BMSZ.Theory.SiegelResidual.Subrepresentation, BMSZ.Theory.SiegelResidual.Chain, BMSZ.Theory.SiegelResidual.AtMost, BMSZ.Theory.SiegelResidual.concatenate, BMSZ.Theory.SiegelResidual.first_sub, BMSZ.Theory.SiegelResidual.saturated, BMSZ.Theory.SiegelResidual.indexed}
+  \lean{BMSZ.Theory.SiegelResidual.cut, BMSZ.Theory.SiegelResidual.cut_apply, BMSZ.Theory.SiegelResidual.HasSupport, BMSZ.Theory.SiegelResidual.fixed, BMSZ.Theory.SiegelResidual.support, BMSZ.Theory.SiegelResidual.commute, BMSZ.Theory.SiegelResidual.cut_compl, BMSZ.Theory.SiegelResidual.separating}
+  \lean{BMSZ.Theory.SiegelResidual.stage, BMSZ.Theory.SiegelResidual.stage_iff, BMSZ.Theory.SiegelResidual.stage_mono, BMSZ.Theory.SiegelResidual.stage_chain}
+  \lean{BMSZ.Theory.SiegelResidual.layer, BMSZ.Theory.SiegelResidual.layer_iff, BMSZ.Theory.SiegelResidual.layer_mono, BMSZ.Theory.SiegelResidual.layer_chain}
+  \leanok
+  Suppose a continuous equivariant injection of a product of $a$
+  nonzero modules into $X$ has image contained in the kernel of an
+  equivariant continuous surjection onto a product of $b$ nonzero
+  Hausdorff modules. Assume closed images for intertwiners from the
+  first product to $X$. If every strictly increasing filtration of
+  $X$ by closed invariant subspaces has length at most $a+b$, the
+  image equals the kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Filter each product by coordinate supports. Compose the injection
+  with the projection onto any initial segment to see that its image
+  there is closed. This gives $a$ strict steps to the image.
+  Pulling back the second filtration gives $b$ strict steps from the
+  kernel to $X$. A strict inclusion in the middle would give
+  $a+b+1$ steps.
+\end{proof}
+
+\begin{theorem}[A criterion for the exact sequence]
+  \label{thm:sg_res_exact}
+  \lean{BMSZ.Theory.SiegelResidual.exactness, BMSZ.Theory.SiegelResidual.sequence}
+  \lean{BMSZ.Theory.SiegelResidual.OppositeTypes, BMSZ.Theory.SiegelResidual.ClosedData, BMSZ.Theory.SiegelResidual.Data, BMSZ.Theory.SiegelResidual.residual, BMSZ.Theory.SiegelResidual.rallis}
+  \uses{lem:sg_res_kernel,lem:sg_res_length,lem:sg_res_evaluations}
+  \leanok
+  With the hypotheses above, assume that the normalized principal
+  series $I$ has length at most $k+1$ in the category of closed
+  invariant subspaces. Then JAMS Lemma~7.9(d) holds for these
+  realizations, with exact sequence
+  \[
+    0\longrightarrow \bigoplus_i V_i
+      \xrightarrow{E} I \xrightarrow{p} \bigoplus_r Y_r
+      \longrightarrow 0.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:sg_res_length} with $a=n+1$ and $b=n$.
+  The proof constructs the maps on the specified smooth spaces.
+  Its external inputs include the distributions, simplicity of the
+  full lifts, smooth duality for opposite signatures, the ordinary
+  factorization and closed-image results, and the stated compact-type
+  and length bounds on the two principal series.
+\end{proof}

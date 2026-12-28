@@ -1,0 +1,198 @@
+\chapter{Reading the real source cycle from the strict predecessor}
+\label{chap:wavefront_source}
+
+The source of Proposition~9.5 on page~69 already has a marked
+class when it occurs in the induction. We isolate what remains
+to be supplied on the induced sections. A comparison at a cycle
+means the rank identity of Definition~\ref{def:wfr_model}.
+Identifying a cycle by that identity does not prove an analytic
+character expansion.
+
+\begin{lemma}[The only possible source]
+  \label{lem:wfh_source}
+  \lean{BMSZ.Theory.WavefrontRow.previousLayers, BMSZ.Theory.WavefrontRow.previous_good, BMSZ.Theory.WavefrontRow.fromSource, BMSZ.Theory.WavefrontRow.source_comparison}
+  \lean{BMSZ.Theory.WavefrontRow.point_unique, BMSZ.Theory.WavefrontRow.source_comparison_iff}
+  \leanok
+  \uses{lem:family_middle,lem:wfr_fibres,lem:wfr_detect,lem:wfr_ranks,lem:wfr_pictures}
+  Suppose the preceding action has marked class $v$ in the
+  span of the prescribed fibre. For every good filtration of
+  that action the source comparison at $m$ holds if and only if
+  \[
+             m=\operatorname{decode}(\operatorname{forget}v).
+  \]
+  The marked assignment supplies one such filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Forgetting the stabilizer representations gives the weak
+  assignment on the filtration provided by the marked one.
+  Apply Lemma~\ref{lem:wfr_pictures} to the identity of the
+  source to obtain the ranks on an arbitrary good filtration.
+  By Lemma~\ref{lem:family_middle} the fibre condition identifies
+  their table with the encoding of the displayed cycle.
+  Lemma~\ref{lem:wfr_detect} gives the comparison. Conversely
+  the graded module has bounded support. Two comparisons on
+  this module identify the two cycles with the same graded
+  ranks under Kostant--Sekiguchi. Passing to signed diagrams
+  and using injectivity of the encoding proves uniqueness.
+\end{proof}
+
+\begin{lemma}[Changing only the source filtration]
+  \label{lem:wfh_normal}
+  \lean{BMSZ.Theory.WavefrontRow.atSource, BMSZ.Theory.WavefrontRow.normalize_comparisons, BMSZ.Theory.WavefrontRow.registered_atSource}
+  \leanok
+  \uses{lem:wfh_source,def:wfr_model,prop:wfr_support}
+  On a registered pair one may use the filtration supplied by
+  the preceding marked assignment. Both real cycles, the target
+  filtration and the comparison identities are unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first comparison identifies the source by
+  Lemma~\ref{lem:wfh_source}. Apply the original induction
+  statement to the bounded graded source and the trivial Levi
+  parameter. It gives the target bound and the identity for
+  every induction map on this flag. Substitute the identified
+  source into that identity. Lemma~\ref{lem:wfh_source} now
+  gives the source comparison on the chosen filtration. The
+  target comparison is the original one. This transports the
+  identities without any closure condition on registrations.
+\end{proof}
+
+\begin{proposition}[The remaining comparison on the target]
+  \label{prop:wfh_target}
+  \lean{BMSZ.Theory.WavefrontRow.onMatrix, BMSZ.Theory.WavefrontRow.TargetComparison, BMSZ.Theory.WavefrontRow.onMatrix_sv, BMSZ.Theory.WavefrontRow.onMatrix_induction, BMSZ.Theory.WavefrontRow.onMatrix_cycles}
+  \leanok
+  \uses{lem:wfh_source,prop:wfs_matrix,prop:wfs_projection,thm:wfs_inputs}
+  In the setting of Theorem~\ref{thm:wfs_inputs}, let $m$ be
+  the cycle of Lemma~\ref{lem:wfh_source}. Suppose the matrix
+  support theorem supplies a good target filtration. Let $n$
+  be a real target cycle. Assume the target comparison at $n$
+  on that filtration and the coefficient statement of
+  Theorem~A.3 for a source expansion whose top part is $m$.
+  These data give the weak cycle comparison on both actions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pair the filtration supplied by the matrix bound with that
+  of the preceding marked assignment. The source identity is
+  Lemma~\ref{lem:wfh_source}. The target identity is an input.
+  Independently Proposition~\ref{prop:wfs_matrix} bounds the
+  whole target support and Proposition~\ref{prop:wfs_projection}
+  computes the top coefficient from the expansion. Apply
+  Theorem~\ref{thm:wfs_inputs}. In particular $n$ can be left
+  unspecified until the real induction formula is applied.
+\end{proof}
+
+\begin{proposition}[Registration with prescribed source]
+  \label{prop:wfh_reg}
+  \lean{BMSZ.Theory.WavefrontRow.TargetRegistration, BMSZ.Theory.WavefrontRow.TargetRegistration.of_matrix, BMSZ.Theory.WavefrontRow.TargetRegistration.of_frame}
+  \lean{BMSZ.Theory.WavefrontRow.TargetRegistration.comparisons, BMSZ.Theory.WavefrontRow.TargetRegistration.representative}
+  \leanok
+  \uses{lem:wfh_source,lem:wfh_normal,prop:wfs_matrix,def:wfr_model,def:wfv_section,thm:wfv_rows}
+  Alternatively, register a pair using the preceding marked
+  assignment on the source. The remaining choices are a real
+  target cycle and a good filtration on the normalized
+  sections. A registered support theorem for the same flag
+  and the two Levi shapes supplies the latter on every
+  continuous equivariant quotient of its complete smooth model.
+  With the vector section realization and the result at the
+  predecessor this gives the required wavefront representative.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For the assertion about the filtration apply
+  Proposition~\ref{prop:wfs_matrix} to the quotient. Register
+  the resulting pair for some target cycle. For a general
+  registered choice the local theorems supply the target
+  comparison and the induction statement. Use
+  Lemma~\ref{lem:wfh_source} for the first comparison. The
+  result at the predecessor supplies completeness of its
+  action, so evaluation on the vector sections gives the
+  representative of Theorem~\ref{thm:wfv_rows}. Membership in
+  the registered family is an explicit hypothesis in this
+  version. Proposition~\ref{prop:wfh_target} proves the
+  comparison identities separately.
+\end{proof}
+
+\begin{theorem}[One target registration per natural character]
+  \label{thm:wfh_rows}
+  \lean{BMSZ.Theory.GoodIntegral.prior_reading, BMSZ.Theory.GoodIntegral.RegisteredTargets, BMSZ.Theory.GoodIntegral.OpenCells.Targets, BMSZ.Theory.GoodIntegral.OpenCells.registered_targets}
+  \lean{BMSZ.Theory.GoodIntegral.RegisteredTargets.once, BMSZ.Theory.GoodIntegral.FixedData.of_targets}
+  \leanok
+  \uses{prop:wfh_reg,lem:gi_small,prop:wfv_analytic,lem:wfc_once,lem:wfx_history,thm:wfx_rows,cor:wfx_pieri}
+  In Theorem~\ref{thm:wfx_rows} one may supply the geometric
+  input as follows. Whenever a preceding prefix exists,
+  choose one such prefix. For every natural character give
+  one smaller section model of Lemma~\ref{lem:gi_small}
+  on this prefix with the registration of
+  Proposition~\ref{prop:wfh_reg}. One may use the models
+  already furnished by the analytic construction. The
+  conclusions of Corollary~\ref{cor:wfx_pieri} then apply
+  with the same remaining hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The prefix gives Theorem~10.9 on the strict predecessor.
+  Its marked class, expressed on the catalog cover, is the
+  source assignment above. At each entry of the constructed
+  list take the given smaller sections at its natural
+  character. Pair them with the normalized scalar model.
+  Proposition~\ref{prop:wfv_analytic} gives the vector sections
+  by the growth estimate on the preceding series.
+  Proposition~\ref{prop:wfh_reg} gives a representative for
+  that entry. Allow the trivial determinant twist to view
+  it as the representative in Lemma~\ref{lem:wfc_once}.
+  This works for the whole list at a single prefix. Apply
+  Lemma~\ref{lem:wfx_history}, Theorem~\ref{thm:wfx_rows} and
+  Corollary~\ref{cor:wfx_pieri}.
+\end{proof}
+
+\begin{theorem}[The integral comparison without a registered pair]
+  \label{thm:wfh_induced}
+  \lean{BMSZ.Theory.WavefrontRow.TargetWitness, BMSZ.Theory.WavefrontRow.TargetInputs, BMSZ.Theory.WavefrontRow.TargetInputs.of_matrix, BMSZ.Theory.WavefrontRow.TargetInputs.of_frame}
+  \lean{BMSZ.Theory.WavefrontRow.TargetInputs.comparisons, BMSZ.Theory.WavefrontRow.TargetInputs.signed}
+  \lean{BMSZ.Theory.GoodIntegral.InducedInputs, BMSZ.Theory.GoodIntegral.InducedInputs.of_sections, BMSZ.Theory.GoodIntegral.InducedInputs.on_constructed}
+  \lean{BMSZ.Theory.GoodIntegral.InducedInputs.once, BMSZ.Theory.GoodIntegral.FixedData.of_induced}
+  \leanok
+  \uses{lem:wfh_source,thm:wfh_rows,prop:wfh_target,prop:wfs_matrix,prop:wfm_model,prop:wfv_analytic,thm:gi_quotient_cells,lem:wfc_once,thm:wfx_rows,cor:wfx_pieri}
+  Keep the prefix and characters of Theorem~\ref{thm:wfh_rows}.
+  For each character take one normalized vector section action.
+  Assume the following classical inputs on that action.
+  \begin{enumerate}
+    \item The matrix inclusion of Proposition~\ref{prop:wfs_matrix}
+      holds on some good target filtration.
+    \item A real target cycle $n$ satisfies the Schmid--Vilonen
+      identity on some good filtration of the same action.
+    \item For a source expansion bounded by the source shape,
+      the top part is the real cycle of
+      Lemma~\ref{lem:wfh_source} and the coefficients of $n$
+      satisfy the projection of Theorem~A.3 for this expansion.
+  \end{enumerate}
+  Then Theorem~\ref{thm:wfx_rows} and
+  Corollary~\ref{cor:wfx_pieri} apply with their remaining
+  hypotheses. No registration of the pair is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding marked assignment and pair its filtration
+  with the one in the second input. By
+  Proposition~\ref{prop:wfs_matrix} the matrix bound in the
+  first input implies bounded support on this filtration too.
+  In particular the two filtrations can differ. For a quotient
+  of a complete smooth model one may obtain the first input on
+  the model and descend it to the quotient. Apply the proof
+  of Proposition~\ref{prop:wfh_target} to the chosen pair.
+  This proves both comparisons on one representative as in
+  Proposition~\ref{prop:wfm_model}. Identify its source by
+  the identity and take the trivial determinant twist.
+  The representative at each natural character gives the
+  comparison on every required prefix by
+  Lemma~\ref{lem:wfc_once}. If one uses the smaller section
+  models constructed in Theorem~\ref{thm:gi_quotient_cells},
+  Proposition~\ref{prop:wfv_analytic} supplies precisely these
+  vector sections. Apply Theorem~\ref{thm:wfx_rows} and then
+  Corollary~\ref{cor:wfx_pieri}. The local hypotheses on the
+  oscillator, the Siegel decomposition and the classification
+  row are retained throughout.
+\end{proof}

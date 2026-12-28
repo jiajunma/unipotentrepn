@@ -1,0 +1,200 @@
+\chapter{A single parabolic model for a family of Levi extensions}
+\label{chap:wavefront_family}
+
+Keep the predecessor action and the real flag of
+Proposition~9.5 fixed. Different natural characters give
+different extensions to the Levi. We assemble precisely the
+section actions on which the local character theorems are
+to be used. In particular the two characters in the
+orthogonal rows need not give isomorphic inductions.
+
+\begin{lemma}[The rank map on a family]
+  \label{lem:wfac_ranks}
+  \lean{BMSZ.Cayley.KS.Fibres.family, BMSZ.Cayley.KS.Fibres.insertGenerator, BMSZ.Cayley.KS.Fibres.insert_single}
+  \lean{BMSZ.Cayley.KS.Fibres.insert_relations, BMSZ.Cayley.KS.Fibres.includeClass, BMSZ.Cayley.KS.Fibres.weak_includeClass}
+  \lean{BMSZ.Theory.CycleData.family, BMSZ.Theory.CycleData.family_weak, BMSZ.Theory.CycleData.family_sv}
+  \leanok
+  \uses{def:wi_inputs,lem:wfr_fibres}
+  Let $(B_j)_{j\in I}$ be presentations by fibres over a
+  common orbit space. The disjoint union of the presentations
+  admits a map from each Grothendieck group commuting with the
+  rank maps. For a family of cycle data on the same complex
+  orbit, the Schmid--Vilonen identity on their disjoint union
+  holds precisely when it holds on each member.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A generator $a$ at $j$ maps to $(j,a)$ with the same base
+  orbit and fibre. Include each short exact sequence with its
+  own index. Thus each defining relation maps to zero and
+  the map on generators descends to the quotient. Both rank
+  maps on a generator give the dimension of the same fibre
+  at the same orbit. Equality extends by linearity. Form the
+  disjoint union of the bounded loci and keep the character
+  cycle at each parameter. The assertion about
+  Schmid--Vilonen follows by evaluating on each summand.
+\end{proof}
+
+\begin{proposition}[The projected formula in any presentation]
+  \label{prop:wfac_appendix}
+  \lean{BMSZ.Theory.WavefrontRow.topExpansion, BMSZ.Theory.WavefrontRow.top_restrict, BMSZ.Theory.WavefrontRow.top_expansion}
+  \lean{BMSZ.Theory.WavefrontRow.appendix_iff_top, BMSZ.Theory.WavefrontRow.appendix_of_equation, BMSZ.Theory.WavefrontRow.expansion_of_equation}
+  \leanok
+  \uses{prop:wfs_projection,lem:wfs_lower,thm:wfs_inputs,cor:open_map}
+  In the dimension range of Proposition~\ref{prop:wfs_projection}
+  the projected coefficient statement of Theorem~A.3 for an
+  expansion $w$ and target $n$ is equivalent to
+  \[
+          n=\operatorname{Ind}_P(\operatorname{top}(w)).
+  \]
+  Every real source cycle $m$ of the specified shape admits
+  an expansion with top part $m$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:wfs_projection} proves the forward
+  implication. Conversely, each allowed projected contribution
+  is the orbit induction of its source projection by
+  Lemma~\ref{lem:wfs_lower} and Corollary~\ref{cor:open_map}.
+  Expand the right hand side by linearity. To present $m$,
+  take one real matrix above each class with nonzero
+  coefficient. The column equalities imply the required
+  inequalities for every power of that matrix. The sum of
+  the projected basis vectors with the given coefficients is
+  $m$, also for the empty support. This construction concerns
+  only the projection. It imposes no vanishing of lower terms
+  of a character expansion.
+\end{proof}
+
+\begin{proposition}[The common restriction and the induced actions]
+  \label{prop:wfac_family}
+  \lean{BMSZ.Theory.WavefrontRow.InducedFamily, BMSZ.Theory.WavefrontRow.InducedFamily.of_matrix, BMSZ.Theory.WavefrontRow.InducedFamily.pair, BMSZ.Theory.WavefrontRow.InducedFamily.target}
+  \lean{BMSZ.Theory.WavefrontRow.InducedFamily.parabolic, BMSZ.Theory.WavefrontRow.InducedFamily.barbasch, BMSZ.Theory.WavefrontRow.InducedFamily.at_index}
+  \lean{BMSZ.Theory.WavefrontRow.InducedFamily.witness, BMSZ.Theory.WavefrontRow.InducedFamily.equation, BMSZ.Theory.WavefrontRow.InducedFamily.source_eq}
+  \lean{BMSZ.Theory.WavefrontRow.InducedFamily.inputs, BMSZ.Theory.WavefrontRow.InducedFamily.registered}
+  \leanok
+  \uses{lem:wfac_ranks,prop:wfac_appendix,lem:wfh_source,prop:wfh_target,def:wfr_model,prop:wfs_matrix,thm:wfh_induced}
+  Take a selected family $(Y_j)_{j\in I}$ of normalized
+  section actions with good filtrations and real cycles $n_j$.
+  Give the common restricted action its preceding filtration
+  and a real cycle $m$. Register this family once in the local
+  parabolic list. At each index where the matrix inclusion
+  of Proposition~\ref{prop:wfs_matrix} holds, the hypotheses of
+  Theorem~\ref{thm:wfh_induced} are satisfied.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use $I$ as the set of Levi parameters. Restriction is
+  constant and normalized induction takes $j$ to the point
+  of the filtered action $Y_j$. Use Lemma~\ref{lem:wfac_ranks}
+  for the targets. The local Schmid--Vilonen theorem gives
+  both identities at $j$. Lemma~\ref{lem:wfh_source} identifies
+  $m$ with the decoded preceding class. This source is bounded,
+  so restrict the wavefront identity of the local induction
+  theorem to $j$. Proposition~\ref{prop:wfac_appendix} gives
+  the required projected coefficient statement. The matrix
+  inclusion is supplied independently. This argument uses only
+  the coefficient part of the local induction theorem.
+\end{proof}
+
+\begin{corollary}[The cycle is constant over the family]
+  \label{cor:wfac_value}
+  \lean{BMSZ.Theory.WavefrontRow.InducedFamily.value, BMSZ.Theory.WavefrontRow.InducedFamily.encoded, BMSZ.Theory.WavefrontRow.InducedFamily.multiplicity}
+  \leanok
+  \uses{prop:wfac_family,prop:wfr_canonical,prop:wfs_matrix,lem:family_middle,prop:family_induction}
+  Write $v$ for the marked class at the strict predecessor.
+  For every $j$ one has
+  \[
+      n_j=\operatorname{Ind}_P
+        \bigl(\operatorname{decode}(\operatorname{forget}v)\bigr).
+  \]
+  Its encoding is the prescribed signed induction. At every
+  index with the matrix inclusion, these numbers are the
+  open multiplicities on the given target filtration.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Evaluate the wavefront identity of
+  Proposition~\ref{prop:wfac_family} at the geometric induction
+  map of this flag and substitute the common source. Encode
+  the result by Proposition~\ref{prop:family_induction}.
+  Where the matrix inclusion holds, apply
+  Proposition~\ref{prop:wfs_matrix} and evaluate the target
+  comparison on that bounded module.
+\end{proof}
+
+\begin{proposition}[Selection of the required characters]
+  \label{prop:wfac_select}
+  \lean{BMSZ.Theory.GoodIntegral.RegisteredFamily, BMSZ.Theory.GoodIntegral.InducedInputs.of_family, BMSZ.Theory.GoodIntegral.RegisteredFamily.of_sections}
+  \lean{BMSZ.Theory.GoodIntegral.sectionAt, BMSZ.Theory.GoodIntegral.sectionAt_spec, BMSZ.Theory.GoodIntegral.ConstructedFamily, BMSZ.Theory.GoodIntegral.ConstructedFamily.registered}
+  \lean{BMSZ.Theory.GoodIntegral.InducedInputs.of_constructed_family}
+  \leanok
+  \uses{prop:wfac_family,thm:wfh_induced,thm:gi_quotient_cells,prop:wfv_analytic}
+  Suppose that whenever a prefix exists one can choose one
+  prefix with a registered family as in
+  Proposition~\ref{prop:wfac_family}. For each natural
+  character choose an index carrying its vector sections
+  and satisfying the matrix inclusion. Then the wavefront
+  input of Theorem~\ref{thm:wfh_induced} holds on the row.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At each selected index apply Proposition~\ref{prop:wfac_family}.
+  The indexing set can also be the set of natural characters
+  itself. In that case use the smaller sections of
+  Theorem~\ref{thm:gi_quotient_cells} and the filtration
+  supplied by the matrix theorem at each index.
+  Proposition~\ref{prop:wfv_analytic} identifies these spaces
+  with normalized vector sections.
+\end{proof}
+
+\begin{proposition}[Support frames on other prefixes]
+  \label{prop:wfac_frames}
+  \lean{BMSZ.Theory.WavefrontRow.FrameOn, BMSZ.Theory.WavefrontRow.FrameOn.matrix, BMSZ.Theory.WavefrontRow.FrameOn.quotient, BMSZ.Theory.WavefrontRow.FrameOn.identify}
+  \lean{BMSZ.Theory.GoodIntegral.FamilyFrames, BMSZ.Theory.GoodIntegral.FamilyFrames.registered, BMSZ.Theory.GoodIntegral.InducedInputs.of_family_frames}
+  \lean{BMSZ.Theory.GoodIntegral.LeviSources, BMSZ.Theory.GoodIntegral.SupportSources, BMSZ.Theory.GoodIntegral.FamilyFrames.of_sources, BMSZ.Theory.GoodIntegral.InducedInputs.of_sources}
+  \leanok
+  \uses{prop:wfac_select,prop:wfs_matrix,lem:wfv_identify,prop:wfc_prefix}
+  One may supply the matrix inclusion for each natural
+  character by a registered induction frame on a different
+  prefix of the prescribed tower. Its complete smooth model
+  must surject continuously and equivariantly onto the
+  vector sections for this character. The group, flag,
+  residual orbit and scalar linear block must agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Identify the two predecessors by
+  Proposition~\ref{prop:wfc_prefix}. By
+  Lemma~\ref{lem:wfv_identify} their normalized section
+  spaces at the same character are topologically isomorphic
+  as representations. Compose the given surjection with this
+  isomorphism. The local support theorem on the original
+  frame and Proposition~\ref{prop:wfs_matrix} now give
+  the matrix inclusion on the selected family. Apply
+  Proposition~\ref{prop:wfac_select}.
+\end{proof}
+
+\begin{theorem}[The two local lists for the chosen integral models]
+  \label{thm:wfac_sources}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.source_lists, BMSZ.Theory.GoodIntegral.Actual.Comparisons.of_sources, BMSZ.Theory.GoodIntegral.Actual.Comparisons.of_family}
+  \leanok
+  \uses{prop:wfac_select,prop:wfac_frames,prop:gi_actual_fixed,lem:sg_registered_scope}
+  In the fixed integral calculation of
+  Proposition~\ref{prop:gi_actual_fixed} retain the compact
+  endpoint input. For the other comparisons use one
+  parabolic family and the support frames of
+  Proposition~\ref{prop:wfac_frames} at each doubled row.
+  If the matrix inclusions are already known, the first
+  list suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The changes of the oscillator and Siegel lists preserve
+  the parabolic and induction frame lists. Use the cover
+  data of the fixed catalog at the strict predecessor.
+  Proposition~\ref{prop:wfac_frames} or
+  Proposition~\ref{prop:wfac_select} supplies each induced
+  comparison in the same list of real flags. The only
+  remaining entry is the given endpoint input.
+\end{proof}

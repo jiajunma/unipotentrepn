@@ -1,4 +1,4 @@
-\chapter{Registering a representative of the inducing pair}
+\chapter{A comparison on one representative of the inducing pair}
 \label{chap:wavefront_models}
 
 Theorem~\ref{thm:wfr_all} computes the open multiplicities once
@@ -31,21 +31,26 @@ calculation of either cycle.
   Lemma~\ref{lem:star_rank_transfer}.
 \end{proof}
 
-\begin{proposition}[One registered representative]
+\begin{proposition}[One representative]
   \label{prop:wfm_model}
   \lean{BMSZ.Theory.WavefrontRow.bounded_transfer, BMSZ.Theory.WavefrontRow.point_transfer, BMSZ.Theory.WavefrontRow.transfer_comparisons}
+  \lean{BMSZ.Theory.WavefrontRow.Provenance, BMSZ.Theory.WavefrontRow.Provenance.comparisons}
   \lean{BMSZ.Theory.WavefrontRow.Represented, BMSZ.Theory.WavefrontRow.Represented.self, BMSZ.Theory.WavefrontRow.Represented.comparisons}
   \leanok
   \uses{lem:wfm_image,lem:wfr_detect,def:wfr_model,prop:family_recognition_tables}
-  At the same inducing flag take a registered pair as in
-  Definition~\ref{def:wfr_model}. Replace the source and target
-  actions independently as in Lemma~\ref{lem:wfm_image}.
+  At the same inducing flag take a pair of filtered actions
+  and real cycles as in Definition~\ref{def:wfr_model}. Either
+  register the pair or prove its Schmid--Vilonen comparisons
+  and induction statement directly. Replace the two actions
+  independently as in Lemma~\ref{lem:wfm_image}.
   Then there are good filtrations on the new actions satisfying
   the two comparisons with the original real cycles.
 \end{proposition}
 \begin{proof}
   \leanok
-  Transport both filtrations. An isomorphism of graded modules
+  For a registered pair apply the two local theorems.
+  Otherwise use the given proofs. Transport both filtrations.
+  An isomorphism of graded modules
   preserves the whole support, hence both bounded loci.
   On each bounded locus the original comparison gives all
   open coefficients. The labels belong to the corresponding

@@ -1,0 +1,94 @@
+\chapter{The two bundles on the smaller quotient}
+\label{chap:gi_quotient}
+
+\begin{lemma}[Quotient charts]
+  \label{lem:gi_quotient_charts}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.pr, BMSZ.Theory.GoodIntegral.Directional.Slice.pr_continuous, BMSZ.Theory.GoodIntegral.Directional.Slice.pr_open, BMSZ.Theory.GoodIntegral.Directional.Slice.pr_eq, BMSZ.Theory.GoodIntegral.Directional.Slice.quotient}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.Section.lift, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.domain, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.z, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.cover, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.coord, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.target, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.local_formula}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.Section.open_domain, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.continuousOn, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.regular, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.lift_continuous, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.lift_smooth}
+  \leanok
+  \uses{thm:gi_slice}
+  Keep the notation of Theorem~\ref{thm:gi_slice}.
+  Write $P(g)=[g^{-1}]\in G/S$ so that $P$ identifies $x,y$
+  precisely when $xy^{-1}\in S$. For $i\in G$ put
+  $\sigma_i(t)=\sigma(t)i$. The maps $P\sigma_i$ identify
+  $E$ homeomorphically with open subsets covering $G/S$.
+  Their inverse coordinates $z_i$ are smooth on every
+  continuous family of lifts with smooth matrix.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inversion and the quotient map are continuous and open.
+  Separation follows by cancelling $i$ and the cover follows
+  from the representative at the origin. Write
+  $y=s\sigma(t)i$ with $s\in S$. For $g$ near $y$, apply
+  Theorem~\ref{thm:gi_slice} to $s^{-1}gi^{-1}$ to obtain
+  \[
+    P(g)\in P\sigma_i(E),\qquad
+    z_i(P(g))=z\bigl(B(s^{-1})B(g)B(i^{-1})\bigr).
+  \]
+  This gives openness and continuity by descent along $P$,
+  and smoothness by composition. The matrices of $\sigma_i$
+  and of its pointwise inverse are smooth by multiplication
+  by constant matrices.
+\end{proof}
+
+\begin{proposition}[The transition factor]
+  \label{prop:gi_quotient_factor}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.multiplier, BMSZ.Theory.GoodIntegral.Directional.Slice.multiplier_apply, BMSZ.Theory.GoodIntegral.Directional.Slice.cocycle, BMSZ.Theory.GoodIntegral.Directional.Slice.normalized, BMSZ.Theory.GoodIntegral.Directional.Slice.local_multiplier, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.transition}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.Section.bundle, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.cosets, BMSZ.Theory.GoodIntegral.Directional.Slice.Section.charts}
+  \leanok
+  \uses{lem:gi_quotient_charts,prop:gi_slice_product}
+  For a continuous character $\theta$ of the stabilizer take
+  $C(x,y)=\theta(xy^{-1})$ whenever $P(x)=P(y)$.
+  This defines the scalar bundle of left covariance $\theta$,
+  with smooth transitions along the matrix families used
+  for differentiation.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a fiber $C(x,y)C(y,w)=C(x,w)$ and
+  $\theta(s)C(s^{-1}y,y)=1$. For a continuous family $a(t)$
+  with smooth matrix and inverse matrix, the transition factor
+  near a point over the $i$th chart is $\theta(b(t))$, where
+  \[
+    b(t)=a(t)\sigma_i\bigl(z_i(P(a(t)))\bigr)^{-1}.
+  \]
+  By Lemma~\ref{lem:gi_quotient_charts} this continuous
+  family stays in $S$ locally and has smooth matrix.
+  Use the smooth matrix expression for $\theta$ near this
+  particular lift from Proposition~\ref{prop:gi_slice_product}.
+  Thus no descent of $\theta$ through the kernel of $B$
+  is needed.
+\end{proof}
+
+\begin{theorem}[Both open-cell models on every flag]
+  \label{thm:gi_quotient_cells}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.Slice.normalizedHom, BMSZ.Theory.GoodIntegral.Directional.Slice.dual, BMSZ.Theory.GoodIntegral.Directional.Slice.normalizedDual, BMSZ.Theory.GoodIntegral.Directional.Slice.base, BMSZ.Theory.GoodIntegral.Directional.Slice.hausdorff, BMSZ.Theory.GoodIntegral.Directional.Slice.continuous_base, BMSZ.Theory.GoodIntegral.Directional.Slice.bundles}
+  \lean{BMSZ.Theory.GoodIntegral.open_cells, BMSZ.Theory.GoodIntegral.fixed_cells}
+  \leanok
+  \uses{prop:gi_quotient_factor,thm:gi_vector_sections}
+  On each doubled row and flag the smaller section models of
+  Lemma~\ref{lem:gi_small} exist for every preceding series
+  and every natural character. This holds in particular for
+  every history of a fixed plan.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $G$ to be the smaller group and $S$ the closed
+  subgroup of Lemma~\ref{lem:gi_slice_subgroup}.
+  The quotient is Hausdorff. If $\chi$
+  denotes the character restricted along the small lift,
+  use the two continuous homomorphisms in (7.16)
+  \[
+    \theta_+(s)=\Delta_S(s)^{1/2}\chi(s),\qquad
+    \theta_-(s)=\Delta_S(s)^{1/2}\chi(s)^{-1}.
+  \]
+  Multiplicativity follows from positivity of the modular
+  character. The same section and the same product of
+  one-parameter groups give the charts in
+  Proposition~\ref{prop:gi_quotient_factor} for both bundles.
+  Use completeness from the preceding series in
+  Theorem~\ref{thm:gi_vector_sections}. Restriction to the
+  histories of a fixed plan gives the last assertion.
+\end{proof}

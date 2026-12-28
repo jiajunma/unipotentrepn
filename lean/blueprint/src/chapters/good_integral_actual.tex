@@ -1,0 +1,129 @@
+\chapter{The local theorems used on the chosen flags}
+\label{chap:gi_actual}
+
+\begin{definition}[The first list of groups and representations]
+  \label{def:gi_actual}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.core, BMSZ.Theory.GoodIntegral.Actual.registered, BMSZ.Theory.GoodIntegral.Actual.howe_iff, BMSZ.Theory.GoodIntegral.Actual.forms, BMSZ.Theory.GoodIntegral.Actual.underlying, BMSZ.Theory.GoodIntegral.Actual.same_models, BMSZ.Theory.GoodIntegral.Actual.underlyingLie, BMSZ.Theory.GoodIntegral.Actual.underlyingWeak, BMSZ.Theory.GoodIntegral.Actual.lie, BMSZ.Theory.GoodIntegral.Actual.groups, BMSZ.Theory.GoodIntegral.Actual.same_base, BMSZ.Theory.GoodIntegral.Actual.same_stage}
+  \leanok
+  \uses{prop:gi_oscillator_models,thm:gi_oscillator_rows}
+  Fix a catalog $b$ of real groups with Lie algebra coordinates
+  and the weak differentiability of the smooth categories.
+  Keep the atlas of actions. For each valid pair of signatures
+  use the oscillator of Proposition~\ref{prop:gi_oscillator_models}.
+  In the first list of local theorems, take the categories in
+  this atlas and the Howe problems for exactly these pairs.
+  Leave the lists of marked globalizations, orbit tests,
+  transfers and Siegel problems empty. The enveloping algebras
+  and all other entries of the original list are unchanged.
+\end{definition}
+
+The first list is sufficient to specify the tower and its marked
+stages. Replacing a membership proof in this construction keeps
+the real groups, directions, centers and evaluations fixed.
+In particular the weak differentiability condition and the
+Lie models can be used without further choices.
+
+\begin{lemma}[The second list]
+  \label{lem:gi_actual_scope}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Index, BMSZ.Theory.GoodIntegral.Actual.Flag, BMSZ.Theory.GoodIntegral.Actual.Choices, BMSZ.Theory.GoodIntegral.Actual.Flag.positive, BMSZ.Theory.GoodIntegral.Actual.Flag.normalized, BMSZ.Theory.GoodIntegral.Actual.Flag.problem}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.placeOnTower, BMSZ.Theory.GoodIntegral.Actual.row, BMSZ.Theory.GoodIntegral.Actual.comp, BMSZ.Theory.GoodIntegral.Actual.continuousNeg, BMSZ.Theory.GoodIntegral.Actual.orbit, BMSZ.Theory.GoodIntegral.Actual.full}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.OrbitAt, BMSZ.Theory.GoodIntegral.Actual.TransferAt, BMSZ.Theory.GoodIntegral.Actual.scope, BMSZ.Theory.GoodIntegral.Actual.siegel_iff, BMSZ.Theory.GoodIntegral.Actual.parabolics, BMSZ.Theory.GoodIntegral.Actual.scoped_at, BMSZ.Theory.GoodIntegral.Actual.base, BMSZ.Theory.GoodIntegral.Actual.normalized_problem, BMSZ.Theory.GoodIntegral.Actual.comparison}
+  \leanok
+  \uses{def:gi_actual,prop:sg_registered_compared,thm:gi_normalized}
+  Assume the local results on the first list. For each nonempty
+  painting of defining dimension at least two choose its doubled
+  diagram with the specified middle group, and a flag on that
+  family. The following additions suffice for the registrations
+  of the tower.
+  \begin{enumerate}
+    \item Take the marked stages for smooth globalization.
+    \item For primitive ideals take the orbit frame computed
+      from the Lie model at each selected row.
+    \item For infinitesimal transfer and Howe quotients take
+      the full lift of each preceding series on that row.
+    \item For the Rallis decomposition take the normalized
+      scalar sections constructed on each selected flag,
+      deleting the $C^*$ problems of size two.
+  \end{enumerate}
+  The list of parabolic comparisons is unchanged. At a deleted
+  problem it suffices to give the compact-finite models with
+  the Harish-Chandra properties of
+  Theorem~\ref{thm:sg_fourier_rallis}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a row of the stated dimension, the setup and the support
+  of the preceding cycle give positive dimension for the
+  ambient group. Construct the two normalized factors as in
+  Theorem~\ref{thm:gi_normalized}. Form the full lift using the
+  oscillator of the chosen pair and the last twist read from
+  the painting. Its frame belongs to the third list by the
+  preceding-series hypothesis. The orbit tests in the frame
+  are those in the second list. The normalized Siegel problem
+  obtained from this lift is exactly the one used for the fourth
+  list. Apply Proposition~\ref{prop:sg_registered_compared} on
+  the chosen flag, using the compact-finite models precisely
+  in the exceptional case.
+\end{proof}
+
+\begin{proposition}[The fixed tower]
+  \label{prop:gi_actual_fixed}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.change, BMSZ.Theory.GoodIntegral.Actual.changed, BMSZ.Theory.GoodIntegral.Actual.rebase, BMSZ.Theory.GoodIntegral.Actual.listed, BMSZ.Theory.GoodIntegral.Actual.output, BMSZ.Theory.GoodIntegral.Actual.howe, BMSZ.Theory.GoodIntegral.Actual.model, BMSZ.Theory.GoodIntegral.Actual.stages, BMSZ.Theory.GoodIntegral.Actual.same_oscillator}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Comparisons, BMSZ.Theory.GoodIntegral.Actual.fixed, BMSZ.Theory.GoodIntegral.Actual.integrals}
+  \leanok
+  \uses{lem:gi_actual_scope,thm:wfh_induced,thm:gi_quotient_cells}
+  Assume the local results on the two lists of
+  Lemma~\ref{lem:gi_actual_scope}. Supply the compact-finite
+  models in the exceptional case. On one strict predecessor
+  per flag, when such a history exists, supply the target
+  comparisons of Theorem~\ref{thm:wfh_induced} for every
+  natural character. Then the single and doubled integrals
+  and their cycle comparisons hold on one and the same
+  lift plan.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Keep the coordinates on each group and its Lie algebra
+  while changing the lists. The stages, oscillator actions
+  and scalar characters agree. Hence the fixed-history
+  criterion of Theorem~\ref{thm:wfh_induced} can be checked
+  on the first tower with the larger domains for its
+  external theorems. Use Lemma~\ref{lem:gi_actual_scope}
+  and Theorem~\ref{thm:gi_quotient_cells} for the analytic
+  spaces on this tower. No representative needs to be
+  selected for an empty collection of histories.
+\end{proof}
+
+\begin{theorem}[Testing the ideal on the original action]
+  \label{thm:gi_actual_main}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.same_ideal, BMSZ.Theory.GoodIntegral.Actual.same_packet, BMSZ.Theory.GoodIntegral.Actual.packet, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1}
+  \leanok
+  \uses{prop:gi_actual_fixed,cor:wfx_pieri,thm:sr_ideal}
+  In addition to Proposition~\ref{prop:gi_actual_fixed} take
+  a classification row of Definition~\ref{def:sr_row} and
+  a valid real form. The packet for (2.2) is finite and
+  its size is the computed count. Each irreducible smooth
+  action in the stated category, genuine where required,
+  annihilated by the maximal stable ideal for the half-neutral
+  character, has exactly one Pieri label including its twist.
+  It is unitarizable by the integrals on the fixed plan.
+  The test can use any differential compatible with the
+  directions of the given real group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The original extension of the center, its involution and
+  the evaluated character are unchanged. Thus the ideal and
+  the special packet agree with those used in
+  Corollary~\ref{cor:wfx_pieri}. Apply that corollary with
+  the plan of Proposition~\ref{prop:gi_actual_fixed}. Uniqueness
+  of the derived action identifies the proposed differential
+  with the one used in Theorem~\ref{thm:sr_ideal}, so the given
+  annihilator inclusion suffices. The plan in the mixed case
+  is also the one in the inner, residual metric.
+\end{proof}
+
+The geometric inputs to a classification row and the hypotheses
+on the oscillator diagrams are retained. The result separates
+the domains of the classical comparisons from the integral and
+counting conclusions for the six non-type-A families.
