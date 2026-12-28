@@ -21,9 +21,6 @@ variable {A : Stage} {X : Smooth A} {d : ℝ → A.native.K} (hd : Direction d)
 
 def translated (X : Smooth A) (d : ℝ → A.native.K) := fun t ↦ X.π (d t)
 
-def unitary (b : Witness X) (d : ℝ → A.native.K) (t : ℝ) (y : b.form.space.H) :=
-  (b.form.bridge X.strong).act (d t) y
-
 def Generator (X : Smooth A) (d : ℝ → A.native.K) (D : X.E →L[ℂ] X.E) : Prop :=
   ∀ x, Tendsto (delta (fun t ↦ translated X d t x)) atTop (𝓝 (D x))
 

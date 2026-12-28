@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.GoodGrowthTransfer
+import CombUnipotent.Theory.SmoothGlobalization
 
 /-! # Uniform moderate growth for every painted sequence -/
 
@@ -19,8 +20,6 @@ open Topology
 attribute [local instance] Two.model_poly CompletedTensor.polynormable polynormable_quotient
 
 variable {S A : Stage} {n : ℕ} {X : Smooth A} {T : Theta S X n}
-
-def Moderate (Y : Smooth S) := Uniform (weight S.native.coord) Y.π
 
 theorem scalar (L : Line X) : Moderate X := by
   intro p hp

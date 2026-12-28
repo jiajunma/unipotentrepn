@@ -18,14 +18,6 @@ open scoped InnerProductSpace
 
 variable {A : Stage} {X : Smooth A} (b : Witness X)
 
-/-- Every strong compact derivative of a single Hilbert vector,
-recorded by words in finitely many compact generators. -/
-def Vectors (b : Witness X) : Prop :=
-  ∃ (n : ℕ) (d : Fin n → ℝ → A.native.K), (∀ i, Direction (d i)) ∧
-    ∀ u : List (Fin n) → b.form.space.H,
-      (∀ i w, HasDerivAt (fun t ↦ unitary b (d i) t (u w)) (u (i :: w)) 0) →
-      ∃ x, Bar.inclusion b x = u []
-
 theorem sobolev (he : Bar.Exponentials A)
     (hc : @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSpace _))
     (hv : Vectors b) : Bar.Sobolev b := by
@@ -39,11 +31,6 @@ theorem sobolev (he : Bar.Exponentials A)
     hu u (fun i w ↦ hilbert (hd i) b he (hD i) (h i w))
   apply seminorms (Bar.inclusion b) D hs (Bar.dense b) (Bar.injective b) hl
   exact fun i ↦ Word.derivative (p := d i) (hd i) (hD i)
-
-/-- The set-theoretic part of the classical smooth globalization
-theorem. In particular no continuity of the inverse is a premise. -/
-def Globalization (S : Stage) : Prop :=
-  ∀ X : Smooth S, GoodGrowth.Regular X → ∀ b : Witness X, Vectors b
 
 theorem topology_of_globalization (he : Bar.Exponentials A) (h : Globalization A) :
     GoodGrowth.CompactTopology A :=

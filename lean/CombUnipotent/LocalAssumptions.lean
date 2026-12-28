@@ -17,6 +17,7 @@ import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
 import CombUnipotent.Unitary.Series
 import CombUnipotent.Analysis.OpenCellRallisSequence
+import CombUnipotent.Theory.SmoothGlobalization
 
 /-!
 # The local ledger of external theorems
@@ -61,6 +62,7 @@ structure LocalData where
   traceModels : ∀ (M G : Type) [Group M] [Group G], Set (CharacterSpace.Parabolic M G) :=
     fun _ _ _ _ ↦ ∅
   siegel : Set SiegelProblem := ∅
+  globalizations : Set Stage := ∅
 
 /-- Only the actual continuous characters modulo the real Weyl group
 are used to separate split parameters. -/
@@ -132,6 +134,12 @@ class LocalAssumptions (D : LocalData) : Prop where
     p ∈ D.traceModels M G → p.Formula
   /-- Lemma 7.9(a)--(d) on the specified family of degenerate principal series. -/
   rallis : ∀ P ∈ D.siegel, P.Rallis
+  /-- Smooth vectors of a given unitary globalization on this real group. -/
+  smoothVectors : ∀ S ∈ D.globalizations, GoodSobolev.Globalization S
+
+theorem LocalAssumptions.globalization {D : LocalData} [LocalAssumptions D]
+    (S : Stage) (h : S ∈ D.globalizations) : GoodSobolev.Globalization S :=
+  LocalAssumptions.smoothVectors S h
 
 theorem LocalAssumptions.decomposition {D : LocalData} [LocalAssumptions D]
     (P : SiegelProblem) (h : P ∈ D.siegel) : P.factors.Decomposition :=

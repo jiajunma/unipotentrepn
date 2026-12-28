@@ -23,13 +23,6 @@ open Analysis.OpenCell.Compact
 
 variable {S : Stage} {xs : DualPart} {p : Paint xs} {X : Smooth S}
 
-/-- A continuous derivative operator on each one-parameter subgroup.
-The formula at arbitrary time can be iterated in any order. -/
-def Operators (X : Smooth S) : Prop :=
-  ∀ d : ℝ → S.G, Direction d → ∃ T : X.E →L[ℂ] X.E,
-    ∀ x (L : X.E →L[ℂ] ℂ) (s : ℝ), HasDerivAt (fun t ↦ L (X.π (d t) x))
-      (L (X.π (d s) (T x))) s
-
 theorem operators (hc : @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSpace _))
     (he : Bar.Exponentials S) : Operators X := by
   let : UniformSpace X.E := IsTopologicalAddGroup.rightUniformSpace _
@@ -38,16 +31,6 @@ theorem operators (hc : @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSp
   intro d hd
   obtain ⟨r,rfl⟩ := he d hd
   exact ⟨⟨X.d r,GoodDifferential.generator X.compat r⟩,Bar.derivative X r⟩
-
-/-- The category for the compact Sobolev topology theorem. It makes
-no reference to any theta lift, integral, orbit or cycle prediction. -/
-structure Regular (X : Smooth S) : Prop where
-  nonzero : Nontrivial X.E
-  simple : Analysis.Positive.Irreducible (fun g ↦ (X.π g).toLinearMap)
-  complete : @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSpace _)
-  smooth : Operators X
-  growth : Moderate X
-  central : Infinitesimal X.d S.center.incl (S.center.character S.rows)
 
 theorem regular (h : Series p X) (he : Bar.Exponentials S) : Regular X := by
   have r := h.theorem_10_9.1
