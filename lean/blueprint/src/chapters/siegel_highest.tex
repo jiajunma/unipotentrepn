@@ -1,0 +1,82 @@
+\chapter{The Casimir scalar in paired coordinates}
+\label{chap:siegel_highest}
+
+Index the compact defining space by $0,\ldots,m-1$ and write
+$\bar i=m-1-i$. In the orthogonal case take $m=2n+1$ and
+$\epsilon=1$, in the quaternionic case take $m=2n$ and
+$\epsilon=-1$. The form has matrix $J$ with $J^t=\epsilon J$.
+
+\begin{lemma}[Opposite roots]
+  \label{lem:sg_highest_bracket}
+  \lean{BMSZ.Theory.SiegelHighest.Paired, BMSZ.Theory.SiegelHighest.Paired.nonzero, BMSZ.Theory.SiegelHighest.Paired.entry, BMSZ.Theory.SiegelHighest.Paired.transpose, BMSZ.Theory.SiegelHighest.Paired.diagonal, BMSZ.Theory.SiegelHighest.Paired.paired}
+  \lean{BMSZ.Theory.SiegelHighest.comm, BMSZ.Theory.SiegelHighest.skew_comm, BMSZ.Theory.SiegelHighest.diagonal_comm, BMSZ.Theory.SiegelHighest.Paired.mixed, BMSZ.Theory.SiegelHighest.Paired.bracket}
+  \leanok
+  Assume that $J_{ij}=0$ for $j\ne\bar i$. For
+  $X_{ij}=E_{ij}-E_{ij}^\sharp$ and $i<j$ we have
+  \[
+     [X_{ij},X_{ji}]
+       =(1-\epsilon\,{\bf 1}_{j=\bar i})(X_{ii}-X_{jj}).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $s_i=J_{i,\bar i}$. Invertibility implies $s_i\ne0$.
+  Multiplication by $J$ gives
+  $E_{ij}^\sharp=(s_i/s_j)E_{\bar j,\bar i}$,
+  and $s_{\bar i}=\epsilon s_i$. Writing
+  $P(A)=A-A^\sharp$, we have
+  \[
+     [P(A),P(B)]=P([A,B]-[A,B^\sharp]).
+  \]
+  For $A=E_{ij}$ and $B=E_{ji}$ the second bracket is zero
+  unless $j=\bar i$, when it equals $\epsilon[A,B]$.
+\end{proof}
+
+\begin{lemma}[Counting positive roots]
+  \label{lem:sg_highest_count}
+  \lean{BMSZ.Theory.SiegelHighest.pad, BMSZ.Theory.SiegelHighest.weight, BMSZ.Theory.SiegelHighest.flip, BMSZ.Theory.SiegelHighest.low, BMSZ.Theory.SiegelHighest.start, BMSZ.Theory.SiegelHighest.initial, BMSZ.Theory.SiegelHighest.pair}
+  \lean{BMSZ.Theory.SiegelHighest.above, BMSZ.Theory.SiegelHighest.count, BMSZ.Theory.SiegelHighest.row, BMSZ.Theory.SiegelHighest.reflect, BMSZ.Theory.SiegelHighest.column, BMSZ.Theory.SiegelHighest.contribution, BMSZ.Theory.SiegelHighest.sumFactor, BMSZ.Theory.SiegelHighest.flatten}
+  \lean{BMSZ.Theory.SiegelHighest.rank_le, BMSZ.Theory.SiegelHighest.factor, BMSZ.Theory.SiegelHighest.opposite, BMSZ.Theory.SiegelHighest.scalar}
+  \leanok
+  Extend $x=(x_0,\ldots,x_{n-1})$ by zero to length $m$.
+  Put $\mu_i=x_i-x_{\bar i}$ and
+  $a_{ij}={\bf 1}_{i<j}(1-\epsilon\,{\bf 1}_{j=\bar i})$.
+  Then
+  \[
+  \frac12\left(\sum_i\mu_i^2+
+       \sum_{i,j}a_{ij}(\mu_i-\mu_j)\right)
+  =\sum_{i<n} x_i(x_i+2(n-i)-1+\delta),
+  \]
+  where $\delta=0$ in the orthogonal case and $\delta=1$
+  in the quaternionic case.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The row sum $c_i$ of $a$ is
+  $m-1-i-\epsilon\,{\bf 1}_{i<\bar i}$.
+  Reflection gives column sum $c_{\bar i}$.
+  Pair the terms for $i$ and $\bar i$ in
+  $\sum_i \mu_i(\mu_i+c_i-c_{\bar i})$.
+  For $i<n$ we have $\mu_i=x_i$ and
+  $c_i-c_{\bar i}=m-1-2i-\epsilon$. The middle coordinate in
+  odd dimension has zero weight. This proves both formulas,
+  including rank zero.
+\end{proof}
+
+\begin{proposition}[Highest vector test]
+  \label{prop:sg_highest_vector}
+  \lean{BMSZ.Theory.SiegelHighest.Vector, BMSZ.Theory.SiegelHighest.Vector.roots, BMSZ.Theory.SiegelHighest.Vector.eigen}
+  \uses{lem:sg_highest_bracket,lem:sg_highest_count}
+  \leanok
+  Suppose $D(X_{ii})v=\mu_i v$, $D(X_{ij})v=0$ for $i<j$,
+  and the opposite-root bracket acts on $v$ by the commutator
+  of the corresponding operators. Then $Cv$ equals the scalar
+  in Lemma~\ref{lem:sg_highest_count} times $v$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In $2C=\sum_{i,j}D(X_{ij})D(X_{ji})$ all terms with $i>j$
+  kill $v$, and diagonal terms give $\mu_i^2 v$.
+  For $i<j$ commute the two operators and apply
+  Lemma~\ref{lem:sg_highest_bracket}. The result follows on summing.
+\end{proof}

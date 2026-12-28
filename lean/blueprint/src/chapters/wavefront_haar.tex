@@ -1,0 +1,132 @@
+\chapter{Haar normalization on the actual parabolic}
+\label{chap:wavefront_haar}
+
+Fix one of the flags of Theorem~\ref{thm:wf_germ_actual}.
+Write $G$ for the group on the target, $K$ for its compact subgroup,
+$P$ for the flag stabilizer, $N$ for the lifted unipotent radical and
+$L$ for the image of the Levi cover of Lemma~\ref{lem:wf_germ_levi}.
+We retain the specified measures $dg$, $dk$ and $dn$. This chapter
+determines the normalization of $dl$ in
+Proposition~\ref{prop:wf_compact_convolution}.
+
+\begin{lemma}[The embedded Levi]
+  \label{lem:wf_haar_blocks}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.InBlocks, BMSZ.Theory.WavefrontRow.Incidence.Germs.inBlocks_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.levi_blocks, BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_in_blocks, BMSZ.Theory.WavefrontRow.Incidence.Germs.blocks_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.levi_isClosed}
+  \leanok
+  \uses{lem:wf_germ_levi,lem:wf_germ_radical}
+  Inside $P$, the subgroup $L$ is characterized by preservation
+  of the middle and opposite null summands of the Witt decomposition.
+  It is closed and $L\cap N=\{1\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two factors of the covering group preserve the three blocks.
+  An element of $N$ acts on the middle summand by adding a vector
+  of the first null summand. It acts on the opposite null summand
+  by adding a vector in the sum of the first two blocks. If it
+  preserves the summands, directness forces both additions to vanish.
+  It already fixes the first null summand, so faithfulness on $N$
+  gives the identity, also in the covering cases.
+  Factor $g\in P$ as $ln$. If $g$ preserves the summands then so
+  does $l^{-1}g=n$, proving the characterization. Each preservation
+  condition is an intersection of closed conditions on images of
+  vectors in finite-dimensional spaces.
+\end{proof}
+
+\begin{lemma}[Multiplication in the flag stabilizer]
+  \label{lem:wf_haar_product}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.open_multiply, BMSZ.Theory.WavefrontRow.Incidence.Germs.levi_le, BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_le, BMSZ.Theory.WavefrontRow.Incidence.Germs.splitPair, BMSZ.Theory.WavefrontRow.Incidence.Germs.split_surjective, BMSZ.Theory.WavefrontRow.Incidence.Germs.pair_injective, BMSZ.Theory.WavefrontRow.Incidence.Germs.split_injective}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.split_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.split_open, BMSZ.Theory.WavefrontRow.Incidence.Germs.pairHomeo, BMSZ.Theory.WavefrontRow.Incidence.Germs.pair_proper, BMSZ.Theory.WavefrontRow.Incidence.Germs.split_haar}
+  \leanok
+  \uses{lem:wf_haar_blocks}
+  Multiplication is a homeomorphism $L\times N\to P$ and a proper
+  map to $G$. For every left Haar measure $dl$ on $L$, the image of
+  $dl\,dn$ is a left Haar measure $dp$ on $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Existence of the factorization and $L\cap N=\{1\}$ give bijectivity.
+  The action $(l,n)\cdot p=lpn^{-1}$ is transitive on $P$.
+  The orbit map at $1$ is open by the open mapping theorem for a
+  continuous transitive action of a $\sigma$-compact group on a
+  Hausdorff Baire space. Composing with inversion in $N$ gives
+  multiplication. The inclusion $P\subset G$ is closed.
+
+  The image measure is positive on nonempty open sets and finite
+  on compact sets. For $r\in L$, $t\in N$ write
+  \[
+     (rt)(ln)=(rl)\bigl((l^{-1}tl)n\bigr).
+  \]
+  For fixed $l$, normality of $N$ permits a left translation in $dn$.
+  The remaining change of variables is left translation in $dl$.
+  This proves left invariance without a Jacobian in this order.
+\end{proof}
+
+\begin{lemma}[The compact factor]
+  \label{lem:wf_haar_factor}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.haar_flag, BMSZ.Theory.WavefrontRow.Incidence.Germs.map_haar, BMSZ.Theory.WavefrontRow.Incidence.Germs.proper_factor, BMSZ.Theory.WavefrontRow.Incidence.Germs.reverse_haar, BMSZ.Theory.WavefrontRow.Incidence.Germs.product_haar_scale}
+  \leanok
+  \uses{lem:open_canonical_flag,lem:open_iwasawa_quotient,thm:spherical_iwasawa}
+  Suppose $G=PK$, where $P$ is closed and $K$ compact.
+  For the unimodular $G$ and measures above, the image of $dp\,dk$
+  by $(p,k)\mapsto pk$ is a positive multiple of $dg$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The factor map is proper. Indeed $(p,k)\mapsto(pk,k)$ is the
+  restriction of a homeomorphism of $G\times K$ to the closed
+  subspace $P\times K$, followed in the factor map by projection
+  along $K$. Extend the continuous modular character of $P$ to
+  the right $K$-invariant weight on $G$ of
+  Lemma~\ref{lem:open_canonical_flag}. On $P$ this weight gives
+  exactly the change of $dp$ under right translation. Hence
+  Lemma~\ref{lem:open_iwasawa_quotient} makes the image measure
+  right invariant. Its inverse is left invariant, finite on
+  compact sets by properness and positive on nonempty open sets
+  by surjectivity. Haar uniqueness gives a positive multiple of
+  $dg$. Invert again and use the inversion invariance of $dg$.
+\end{proof}
+
+\begin{theorem}[The prescribed compact picture]
+  \label{thm:wf_haar_exact}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.staged, BMSZ.Theory.WavefrontRow.Incidence.Germs.staged_scale, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalized_haar, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_pair, BMSZ.Theory.WavefrontRow.Incidence.Germs.integrate_pair, BMSZ.Theory.WavefrontRow.Incidence.Germs.disintegrate, BMSZ.Theory.WavefrontRow.Incidence.Germs.canonicalMeasure, BMSZ.Theory.WavefrontRow.Incidence.Germs.haar_unique}
+  \leanok
+  \uses{lem:wf_haar_product,lem:wf_haar_factor}
+  There is a unique left Haar measure $dl$ on $L$ for which every
+  continuous compactly supported $f:G\to\mathbb C$ satisfies
+  \[
+    \int_G f(g)\,dg=
+    \int_K\int_L\int_N f(lnk)\,dn\,dl\,dk.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose an initial Haar measure on $L$. Divide it by the positive
+  scalar of Lemma~\ref{lem:wf_haar_factor}, leaving $dg,dk,dn$ fixed.
+  This makes the two measures on $G$ equal. Apply Fubini first
+  on $P\times K$ and then, at fixed $k$, on $L\times N$.
+  In the second application compact support follows from properness
+  after composition with right translation by $k$.
+  Two possible measures on $L$ differ by a positive scalar.
+  Testing on a nonnegative real function of compact support that
+  is positive at $1$ forces the scalar to be $1$.
+\end{proof}
+
+\begin{corollary}[Canonical lists of trace tests]
+  \label{cor:wf_haar_lists}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.canonicalHaar, BMSZ.Theory.GoodIntegral.Actual.canonical_eq, BMSZ.Theory.GoodIntegral.Actual.canonical_iff, BMSZ.Theory.GoodIntegral.Actual.formula_of_canonical}
+  \leanok
+  \uses{thm:wf_haar_exact,cor:wf_compact_lists}
+  For the given test spaces and measures, the two lists of
+  Corollary~\ref{cor:wf_compact_lists} are determined at every
+  available flag. Their validity is equivalent to the compact
+  trace hypotheses and implies the induced character identity.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:wf_haar_exact} once per flag. Its uniqueness
+  identifies any witness for the compact trace hypotheses with this
+  choice. The membership description of the two lists now gives the
+  equivalence. The one-group trace convention and the separated
+  expansion of the compact kernel remain inputs.
+\end{proof}

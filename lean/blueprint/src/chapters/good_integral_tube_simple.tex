@@ -1,0 +1,71 @@
+\chapter{Irreducibility of the compact polynomial types}
+\label{chap:gi_tube_simple}
+
+\begin{lemma}[Adjoint of a substitution]
+  \label{lem:gi_tube_substitution}
+  \uses{lem:gi_fischer_adj,lem:gi_motion_algebraic}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.partial_coordinate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.skew, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.fixed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.dual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.transpose_tensor}
+  \leanok
+  For the Fischer form the adjoint of the substitution
+  $T_Mp(Z)=p(M^{\mathsf t} Z M)$ is $T_{M^*}$. The substitution
+  preserves the space of polynomials in the skew differences.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a linear substitution $S_A$ sending the variable $X_j$
+  to $\sum_i A_{ij}X_i$, the polynomial chain rule gives
+  $\partial_i S_A p=\sum_j A_{ij}S_A\partial_j p$.
+  By Lemma~\ref{lem:gi_fischer_adj}, induction on products
+  of variables gives $S_A^*=S_{A^*}$. Apply this to $A=M\otimes M$.
+  The chain rule carries the skew relations
+  $(\partial_{ij}+\partial_{ji})p=0$ to the same relations
+  on the transformed polynomial.
+\end{proof}
+
+\begin{lemma}[Both directions of the compact action]
+  \label{lem:gi_tube_rotation}
+  \uses{lem:gi_tube_unitary,prop:gi_tube_basis,prop:gi_tube_section}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.rotates_lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.rotates_upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.compact_metric, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.bottom_unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.rotation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.rotation_unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.rotated_block, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.rotated}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.ViaCongruence, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.orientMatrix, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.opposite_matrix, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.pullback_matrix, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.stable_matrix, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.via}
+  \leanok
+  Each compact right translation acts by a unitary congruence
+  on the coordinates, and every unitary congruence occurs.
+  In the conjugate orientation one conjugates the unitary matrix.
+  The section acquires the specified determinant power.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The positive block $B(k)$ of $k^{-1}$ acts on the lower
+  coordinates. Commutation with $J$ gives the conjugate
+  block on the upper coordinates. Invariance of the second Gram
+  form on the positive grade gives $B(k)^*B(k)=1$. Multiplying
+  the two graph blocks then gives
+  $Z(xk)=M^{\mathsf t} Z(x)M$ for $M=B(k)^*$.
+  The converse is Lemma~\ref{lem:gi_tube_unitary}.
+  Substitute in the compact evaluation formula.
+\end{proof}
+
+\begin{proposition}[The polynomial highest vectors generate simple compact types]
+  \label{prop:gi_tube_simple}
+  \uses{lem:gi_tube_substitution,lem:gi_tube_rotation,prop:gi_tube_faithful,lem:gi_compact_project,prop:gi_motion_rows,lem:gi_tube_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.generated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.contains, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.generated_le, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.stable_generated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.finite_generated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.transform, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.transforms, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.generated_map, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.skew_transforms, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.detects, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.generator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.finite_span, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.simple}
+  \leanok
+  For every highest polynomial $p$, either orientation $b$ and
+  any integer $a$, the compact span of $\sigma_{b,a}(p)$ is
+  finite-dimensional, nonzero and irreducible.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compact restriction is injective and the restricted function
+  is right finite. Proposition~\ref{prop:gi_tube_faithful} gives
+  nonvanishing. Let $W$ be a nonzero invariant subspace of the
+  compact span. By Lemma~\ref{lem:gi_tube_rotation} some nonzero
+  element of $W$ has the form $\sigma_{b,a}(q)$ with $q$ in the
+  span of the transforms $T_M p$. The positive Fischer norm of
+  $q$ forces a nonzero pairing of $q$ with one such transform.
+  By Lemma~\ref{lem:gi_tube_substitution} there is therefore
+  a transform of $q$ pairing nontrivially with $p$. The preimage
+  of $W$ contains this transform and is stable under the row
+  fields. Lemma~\ref{lem:gi_compact_project} puts $p$ in this
+  preimage. Thus $W$ contains the generator.
+\end{proof}

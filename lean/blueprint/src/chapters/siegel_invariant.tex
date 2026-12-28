@@ -1,0 +1,59 @@
+\chapter{Equivariance of the compact Casimir on actual sections}
+\label{chap:siegel_invariant}
+
+Write $X_{ij}=E_{ij}-E_{ij}^{\sharp}$, where $\sharp$ is the
+transpose for the compact bilinear form.  We keep the normalization
+$C=\tfrac12\sum_{i,j}D(X_{ij})D(X_{ji})$ of the compact operator.
+Here $D(X)$ differentiates along the tangent $Z X$.
+
+\begin{lemma}[Invariant quadratic expression]
+  \label{lem:sg_invariant_tensor}
+  \lean{BMSZ.Theory.SiegelInvariant.ad, BMSZ.Theory.SiegelInvariant.ad_apply, BMSZ.Theory.SiegelInvariant.adjoint, BMSZ.Theory.SiegelInvariant.trace, BMSZ.Theory.SiegelInvariant.sharp, BMSZ.Theory.SiegelInvariant.real, BMSZ.Theory.SiegelInvariant.skew, BMSZ.Theory.SiegelInvariant.inverse, BMSZ.Theory.SiegelInvariant.dual}
+  \lean{BMSZ.Theory.SiegelInvariant.exchange, BMSZ.Theory.SiegelInvariant.expand, BMSZ.Theory.SiegelInvariant.invariant}
+  \lean{BMSZ.Theory.SiegelInvariant.skew_map, BMSZ.Theory.SiegelInvariant.root, BMSZ.Theory.SiegelInvariant.conjugate, BMSZ.Theory.SiegelInvariant.product, BMSZ.Theory.SiegelInvariant.product_apply, BMSZ.Theory.SiegelInvariant.total}
+  \leanok
+  If $Y$ preserves both forms and $B$ is a complex bilinear map,
+  then
+  \[
+     \sum_{i,j} B(YE_{ij}Y^*,YE_{ji}Y^*)
+       =\sum_{i,j} B(E_{ij},E_{ji}).
+  \]
+  In particular conjugating all the $X_{ij}$ by $Y$ leaves the
+  quadratic expression for $C$ unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the first argument in matrix units using the trace
+  pairing. Moving conjugation across the pairing replaces $Y$
+  by $Y^*$. Summing the second argument against these coefficients
+  cancels the two conjugations. Since $Y^\sharp=Y^*$, conjugation
+  commutes with $X\mapsto X-X^\sharp$. Apply the resulting identity
+  to $B(X,W)=D(X-X^\sharp)D(W-W^\sharp)$.
+\end{proof}
+
+\begin{proposition}[Propagation from one eigenvector]
+  \label{prop:sg_invariant_scalar}
+  \lean{BMSZ.Theory.SiegelInvariant.left, BMSZ.Theory.SiegelInvariant.transport, BMSZ.Theory.SiegelInvariant.derivative, BMSZ.Theory.SiegelInvariant.differential}
+  \lean{BMSZ.Theory.SiegelInvariant.commute, BMSZ.Theory.SiegelInvariant.equivariant, BMSZ.Theory.SiegelInvariant.propagate}
+  \uses{lem:sg_invariant_tensor,lem:sg_translate_action,prop:sg_rotation_local,prop:sg_compact_linear}
+  \leanok
+  The compact Casimir commutes with every compact translation.
+  If a simple type for $\ker\chi$ contains a nonzero eigenvector
+  of $C$, the whole type has that eigenvalue.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the notation of Lemma~\ref{lem:sg_translate_action}, multiplying
+  the argument of a section on the right by $k$ sends the tangent
+  $Z(a)X$ to
+  \[
+     U(k) Z(a) X V(k)^* = Z(ak)\,V(k) X V(k)^* .
+  \]
+  Regularity in graph coordinates gives
+  $D(X)\tau(k)=\tau(k)D(V(k) X V(k)^*)$
+  first for real compact generators, then by complex linearity for
+  every $X^\sharp=-X$. Applying this twice and using
+  Lemma~\ref{lem:sg_invariant_tensor} gives the commutation.
+  Intersect the eigenspace with the simple type. This is a nonzero
+  stable subspace, hence the entire type.
+\end{proof}

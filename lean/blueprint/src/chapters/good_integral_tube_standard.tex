@@ -1,0 +1,81 @@
+\chapter{Realizing the skew blocks on the actual group}
+\label{chap:gi_tube_standard}
+
+\begin{definition}[The two Gram identities]
+  \label{def:gi_tube_standard}
+  \uses{def:gi_tube_frame}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Vec, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.MatrixSpace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard}
+  \leanok
+  Let $T$ and $P$ denote the negative and positive coordinate
+  projections. Require $TS=-T$ and $PS=P$ for the grading $S$.
+  In these coordinates take the two Gram identities
+  \[
+  \begin{aligned}
+  B(v,w)&=\lambda(Tv\cdot Pw+Pv\cdot Tw),\\
+  B(v,Jw)&=\mu(Tv\cdot\overline{Tw}-Pv\cdot\overline{Pw}).
+  \end{aligned}
+  \]
+  The proof permits separate scalar normalizations
+  $\lambda,\mu$.
+\end{definition}
+
+\begin{lemma}[Real infinitesimal isometries]
+  \label{lem:gi_tube_real}
+  \uses{def:gi_tube_standard,lem:sg_block_real,prop:sg_block_curve}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.dimension, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.bijective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.split, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.separate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.off, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.above, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.below, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.skew_dot, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.skew, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.orthogonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.commutes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.lie}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.transpose_root, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.adjoint_root, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.skew_adjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.realize}
+  \leanok
+  For every pair $u,v$ and $c\in\mathbb C$, the real group
+  has a one-parameter subgroup with the two inverse
+  velocities in Proposition~\ref{prop:gi_tube_blocks}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection pair is injective by nondegeneracy of $B$
+  and bijective by the dimension of the isotropic plane.
+  With $E=E_{uv}-E_{vu}$ set $Y=\overline c E$. In these
+  coordinates the operator
+  $\left(\begin{smallmatrix}0&Y\\Y^*&0\end{smallmatrix}\right)$
+  is skew for $B$ since both off-diagonal blocks are skew
+  symmetric. It is also skew for the companion sesquilinear
+  form. The two identities and nondegeneracy give commutation
+  with $J$. Apply the lifted exponential and differentiate
+  the inverse path. Its lower block has sign $+cE$.
+\end{proof}
+
+\begin{lemma}[The full compact action]
+  \label{lem:gi_tube_unitary}
+  \uses{def:gi_tube_standard,lem:gi_tube_real}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.first, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.second, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.unit, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.bilinear, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.hermitian, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.bijective_diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.quaternionic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.grading, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Standard.lift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.translate_block, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.congruences}
+  \leanok
+  Every unitary congruence of the skew matrix is realized
+  by right translation by a compact element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For unitary $M$ the operator with blocks $M^t,M^*$ preserves
+  both forms in Definition~\ref{def:gi_tube_standard}.
+  It therefore commutes with $J$. It also commutes with the
+  grading and lifts to a compact element. Translate by its
+  inverse. The new upper and lower blocks are multiplied on
+  the left by $M^t$ and $M^*$ respectively. Their quotient
+  transforms by $Z\mapsto M^tZM$.
+\end{proof}
+
+\begin{theorem}[The remaining compact input]
+  \label{thm:gi_tube_standard}
+  \uses{lem:gi_tube_real,lem:gi_tube_unitary,cor:gi_tube_defining,thm:gi_tube_series}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.StandardData, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.defining, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.compact_series, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.standard_bounds, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.standard_rallis}
+  \leanok
+  For the registered $\mathrm C^*$ problem, the polynomial
+  compact picture and its compact type classification in a
+  basis satisfying the two Gram identities imply the bound
+  $k+1$. The closed range and lower-family tests then imply
+  the Rallis comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding lemmas supply both matrix conditions in
+  Corollary~\ref{cor:gi_tube_defining}. Apply the comparison in
+  Theorem~\ref{thm:gi_tube_series}.
+\end{proof}

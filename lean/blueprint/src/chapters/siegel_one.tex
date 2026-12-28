@@ -1,0 +1,80 @@
+\chapter{Multiplicity one by point evaluations}
+\label{chap:siegel_one}
+
+For the $C,\widetilde C,D^*$ rows write $K_1=\ker\chi$ as in
+Proposition~\ref{prop:sg_translate_orbit}. We view a section as
+a scalar function on $K$ through compact restriction. The primary
+summand consists of sections supported on $K_1$.
+
+\begin{lemma}[Two translations]
+  \label{lem:sg_one_sides}
+  \lean{BMSZ.Theory.SiegelOne.Sides}
+  \lean{BMSZ.Theory.SiegelOne.left, BMSZ.Theory.SiegelOne.sides, BMSZ.Theory.SiegelOne.orthogonal, BMSZ.Theory.SiegelOne.quaternionic}
+  \uses{lem:sg_translate_action,lem:sg_translate_det,lem:sg_rotation_fiber,lem:sg_rotation_right}
+  \leanok
+  For each $a\in K$ choose $s(a)$ with $Z(s(a))=Z(a)$ and
+  $Z(ts(a))=Z(t)Z(a)$.  For each $t\in K_1$ there is
+  $j\in K_1$ such that all sections satisfy
+  \[
+     w(s(a))=w(a),\qquad w(ts(a))=w(aj)
+  \]
+  for all $a$.  If $a\in K_1$, so is $s(a)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the right rotation by $Z(a)$ and take the blocks of
+  $j^{-1}$ to be $Z(t),1$. Both constructions preserve the
+  required component by the determinant formula. Compact
+  restriction is constant on the fibers of $Z$.
+\end{proof}
+
+\begin{proposition}[Multiplicity one on a component]
+  \label{prop:sg_one_unique}
+  \lean{BMSZ.Theory.SiegelOne.subkernel, BMSZ.Theory.SiegelOne.vanish, BMSZ.Theory.SiegelOne.faithful, BMSZ.Theory.SiegelOne.schur}
+  \lean{BMSZ.Theory.SiegelOne.ev, BMSZ.Theory.SiegelOne.evaluations, BMSZ.Theory.SiegelOne.Sides.full}
+  \lean{BMSZ.Theory.SiegelOne.Sides.coefficient, BMSZ.Theory.SiegelOne.Sides.contains, BMSZ.Theory.SiegelOne.Sides.multiplicity}
+  \uses{lem:sg_one_sides}
+  \leanok
+  Let $V$ be a simple finite-dimensional $K_1$-type in the section
+  model. If $f,g$ intertwine $K_1$ and both images of $V$ are
+  primary, then $f|_V\ne0$ implies $g|_V=c f|_V$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Simplicity makes $f|_V$ injective. The functionals
+  $\lambda_t(v)=(fv)(t)$ for $t\in K_1$ span $V^*$, since
+  they separate vectors by support and injective restriction.
+  Fix $v\in V$. For any $\lambda\in V^*$, the function
+  $a\mapsto\lambda(\tau(s(a))v)$ on $K_1$ is the restriction
+  of an element of $f(V)$. Indeed, for a generator $\lambda_t$,
+  Lemma~\ref{lem:sg_one_sides} gives
+  \[
+     (fv)(ts(a))=(fv)(aj)=(\tau(j)fv)(a).
+  \]
+  Apply this to $\lambda(v')=(gv')(1)$, and use support off
+  $K_1$ to conclude $g(V)\subset f(V)$. The resulting
+  endomorphism $(f|_V)^{-1}g|_V$ has an eigenvector over
+  $\mathbb C$. Simplicity propagates the scalar to $V$.
+\end{proof}
+
+\begin{theorem}[Reduction to the type list and one vector]
+  \label{thm:sg_one_rows}
+  \lean{BMSZ.Theory.SiegelOne.Spectrum, BMSZ.Theory.SiegelOne.Weight, BMSZ.Theory.SiegelOne.identified, BMSZ.Theory.SiegelOne.peter}
+  \lean{BMSZ.Theory.SiegelOne.ordinary, BMSZ.Theory.SiegelOne.quaternion, BMSZ.Theory.SiegelOne.Data, BMSZ.Theory.SiegelOne.compact, BMSZ.Theory.SiegelOne.transitions, BMSZ.Theory.SiegelOne.bounds, BMSZ.Theory.SiegelOne.rallis, BMSZ.Theory.SiegelOne.exact_length}
+  \uses{def:sg_minor_pw,thm:sg_compact_rows,prop:sg_invariant_scalar,prop:sg_one_unique}
+  \leanok
+  In Theorem~\ref{thm:sg_compact_rows} it suffices to give
+  the compact classification and occurrence of the listed
+  matrix coefficient spaces, and a single nonzero vector of
+  the prescribed Casimir eigenvalue in each space. This gives
+  the length bounds and, with closed images, the exact lengths
+  and Rallis comparisons.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:sg_one_unique} supplies multiplicity
+  one. The matrix coefficient description uniquely specifies
+  each subspace by injective compact restriction, so occurrence
+  gives simplicity. Apply Proposition~\ref{prop:sg_invariant_scalar}
+  to each of the given vectors.
+\end{proof}

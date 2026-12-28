@@ -1,0 +1,90 @@
+\chapter{Right translations and the two compact factors}
+\label{chap:siegel_translate}
+
+In Definition~\ref{def:sg_minor_pw} both matrix coefficient
+indices vary. We verify the range of translations in that
+definition and the central sign directly on the actual
+coordinates of Chapter~\ref{chap:siegel_witt}.
+
+\begin{lemma}[Action of the two factors]
+  \label{lem:sg_translate_action}
+  \lean{BMSZ.Theory.SiegelTranslate.positive, BMSZ.Theory.SiegelTranslate.negative, BMSZ.Theory.SiegelTranslate.top, BMSZ.Theory.SiegelTranslate.bottom, BMSZ.Theory.SiegelTranslate.positive_mul, BMSZ.Theory.SiegelTranslate.negative_mul, BMSZ.Theory.SiegelTranslate.matrix, BMSZ.Theory.SiegelTranslate.transport, BMSZ.Theory.SiegelTranslate.coordinate}
+  \lean{BMSZ.Theory.SiegelTranslate.pair, BMSZ.Theory.SiegelTranslate.left, BMSZ.Theory.SiegelTranslate.right, BMSZ.Theory.SiegelTranslate.left_inv, BMSZ.Theory.SiegelTranslate.linear, BMSZ.Theory.SiegelTranslate.invariant, BMSZ.Theory.SiegelTranslate.real, BMSZ.Theory.SiegelTranslate.graded, BMSZ.Theory.SiegelTranslate.both}
+  \uses{lem:sg_witt_compact,lem:sg_rotation_right}
+  \leanok
+  Write $U(k),V(k)$ for the two compact blocks of $k^{-1}$.
+  Every pair of matrices preserving the compact bilinear
+  and Hermitian forms occurs. For $a,k\in K$,
+  \[
+     Z(ak)=U(k)Z(a)V(k)^*,\qquad
+     M_T(ak)=M_{U(k)^* T V(k)}(a),
+  \]
+  where $M_T(a)=\operatorname{tr}(Z(a)^\sharp T)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The decomposition $X\oplus LX$ and commutation with $L$
+  show that the two projections of $k^{-1}e$ give the
+  actions on both graded summands. Composing inverse actions
+  multiplies their blocks in reverse order. Substitute the
+  graph formula and use cyclicity of the trace. Conversely,
+  the two blocks give a compact isometry by the construction
+  of Lemma~\ref{lem:sg_rotation_right} applied to both
+  summands. Lift its inverse to the given group.
+\end{proof}
+
+\begin{lemma}[Determinants]
+  \label{lem:sg_translate_det}
+  \lean{BMSZ.Theory.SiegelTranslate.sharp_det, BMSZ.Theory.SiegelTranslate.isometry_det, BMSZ.Theory.SiegelTranslate.det_graph, BMSZ.Theory.SiegelTranslate.ambient, BMSZ.Theory.SiegelTranslate.component, BMSZ.Theory.SiegelTranslate.kernel}
+  \uses{lem:sg_translate_action}
+  \leanok
+  The defining determinant is
+  $\det Z(k)=\det U(k)\det V(k)$. Its kernel consists of
+  pairs with equal block determinants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transposition relative to the form preserves determinants.
+  Thus each block determinant equals its inverse. The
+  determinant of the defining inverse action is the product
+  of the two determinants by the direct sum formula, and is
+  its own inverse as well.
+\end{proof}
+
+\begin{proposition}[The full coefficient orbit]
+  \label{prop:sg_translate_orbit}
+  \lean{BMSZ.Theory.SiegelTranslate.multiplier, BMSZ.Theory.SiegelTranslate.translation, BMSZ.Theory.SiegelTranslate.orbit}
+  \lean{BMSZ.Theory.SiegelTranslate.minusElement, BMSZ.Theory.SiegelTranslate.minus, BMSZ.Theory.SiegelTranslate.minus_apply, BMSZ.Theory.SiegelTranslate.positive_minus, BMSZ.Theory.SiegelTranslate.negative_minus, BMSZ.Theory.SiegelTranslate.central, BMSZ.Theory.SiegelTranslate.sign, BMSZ.Theory.SiegelTranslate.trivial, BMSZ.Theory.SiegelTranslate.special, BMSZ.Theory.SiegelTranslate.mask, BMSZ.Theory.SiegelTranslate.opposite, BMSZ.Theory.SiegelTranslate.quaternionic}
+  \lean{BMSZ.Theory.SiegelTranslate.coefficient, BMSZ.Theory.SiegelTranslate.proper, BMSZ.Theory.SiegelTranslate.all}
+  \uses{lem:sg_translate_action,lem:sg_translate_det,lem:sg_rotation_fiber,def:sg_minor_pw}
+  \leanok
+  In the group rows every $k\in\ker\chi$ supplies an admissible
+  right translation in Definition~\ref{def:sg_minor_pw}.
+  For $C,\widetilde C$ the same functions are obtained using
+  only pairs of determinant-one blocks. The translations
+  outside the kernel interchange the two component indicators.
+  For $D^*$ all right translations occur.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:sg_translate_action} proves the multiplier
+  assertion by substituting the matrix units for entries and
+  conjugate entries in the trace formula. When both blocks
+  have determinant $-1$ and odd size, multiply them by the
+  simultaneous central negation. This gives two blocks of
+  determinant one with identical action on the graph.
+  Simultaneous negation acts trivially on normalized scalar
+  sections by Lemma~\ref{lem:sg_rotation_fiber}. In the
+  orthogonal rows $\chi$ is the defining determinant and
+  \[
+      \frac{1+\chi(ak)}2=
+      \begin{cases}
+          (1+\chi(a))/2 & \chi(k)=1,\\
+          (1-\chi(a))/2 & \chi(k)=-1 .
+      \end{cases}
+  \]
+  In the quaternionic row $\chi=1$. These formulas concern
+  the compact group of the doubled problem. The metaplectic
+  source in the $\widetilde C$ row still gives the orthogonal
+  doubled group and the same determinant test.
+\end{proof}

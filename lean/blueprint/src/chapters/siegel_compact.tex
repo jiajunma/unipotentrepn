@@ -1,0 +1,108 @@
+\chapter{Canonical compact operators on the scalar sections}
+\label{chap:siegel_compact}
+
+The multiplication and differentiation in the graph criterion
+can be constructed on the very same compact model as in the
+Rallis problem. We keep the three group rows
+$C,\widetilde C,D^*$ and the weight basis of
+Lemma~\ref{lem:sg_witt_basis}.
+
+\begin{lemma}[Multiplication by a matrix coefficient]
+  \label{lem:sg_compact_mult}
+  \lean{BMSZ.Theory.SiegelCompact.read, BMSZ.Theory.SiegelCompact.read_smooth, BMSZ.Theory.SiegelCompact.polynomial, BMSZ.Theory.SiegelCompact.polynomial_smooth, BMSZ.Theory.SiegelCompact.polynomial_value, BMSZ.Theory.SiegelCompact.trace, BMSZ.Theory.SiegelCompact.multiplier, BMSZ.Theory.SiegelCompact.smooth, BMSZ.Theory.SiegelCompact.value}
+  \lean{BMSZ.Theory.SiegelCompact.continuous, BMSZ.Theory.SiegelCompact.chart, BMSZ.Theory.SiegelCompact.product}
+  \lean{BMSZ.Theory.SiegelCompact.operator, BMSZ.Theory.SiegelCompact.scalar, BMSZ.Theory.SiegelCompact.multiply}
+  \uses{lem:sg_rotation_fiber,lem:open_extension_ordinary}
+  \leanok
+  The formula
+  \[
+      (M_Ts)(a)=\operatorname{tr}(Z(a)^\sharp T)s(a)
+  \]
+  defines a complex-linear family of endomorphisms of the
+  actual scalar section space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In real defining coordinates each entry of $U(a)$ and
+  $V(a)$ is linear in the matrix of $a^{-1}$, so the
+  multiplier is polynomial in these real entries. Inverse
+  matrices vary smoothly in each product chart. The function
+  has the required covariance by Lemma~\ref{lem:sg_rotation_fiber}.
+  Fullness supplies a section and injectivity proves linearity.
+\end{proof}
+
+\begin{lemma}[Real compact velocities]
+  \label{lem:sg_compact_axis}
+  \lean{BMSZ.Theory.SiegelCompact.powers, BMSZ.Theory.SiegelCompact.exponential, BMSZ.Theory.SiegelCompact.compact_exp}
+  \lean{BMSZ.Theory.SiegelCompact.path, BMSZ.Theory.SiegelCompact.action, BMSZ.Theory.SiegelCompact.axis, BMSZ.Theory.SiegelCompact.direction}
+  \lean{BMSZ.Theory.SiegelCompact.tangent, BMSZ.Theory.SiegelCompact.differentiated, BMSZ.Theory.SiegelCompact.vector, BMSZ.Theory.SiegelCompact.vector_spec, BMSZ.Theory.SiegelCompact.derivative, BMSZ.Theory.SiegelCompact.apply}
+  \uses{lem:sg_rotation_right,prop:sg_rotation_local,thm:good_integral_product}
+  \leanok
+  If $X^\sharp=X^*=-X$, the path $p_X(t)=k(\exp(tX))$
+  is a one-parameter subgroup of $K$. The graph velocity is
+  $Z(a)X$ at $a$. There is a complex-linear endomorphism
+  $\partial_X$ satisfying
+  \[
+     (\partial_Xs)(a)=
+       \left.\frac{d}{dt}\right|_{0}s(a p_X(t)).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transpose relative to the form preserves powers and
+  commutes with the exponential series. Thus $\exp(tX)$
+  preserves both compact forms. Faithfulness gives the
+  group law upstairs and the embedding used in
+  Proposition~\ref{prop:sg_rotation_local} gives continuity.
+  Differentiate the right translation formula, then apply
+  Theorem~\ref{thm:good_integral_product} to the direction
+  $p_X$. Scalar evaluation and uniqueness of the derivative
+  give the assertion.
+\end{proof}
+
+\begin{proposition}[Complex-linear extension]
+  \label{prop:sg_compact_linear}
+  \lean{BMSZ.Theory.SiegelCompact.skew, BMSZ.Theory.SiegelCompact.skew_apply, BMSZ.Theory.SiegelCompact.is_skew, BMSZ.Theory.SiegelCompact.skew_fixed, BMSZ.Theory.SiegelCompact.anti, BMSZ.Theory.SiegelCompact.projection, BMSZ.Theory.SiegelCompact.projection_apply, BMSZ.Theory.SiegelCompact.skew_projection, BMSZ.Theory.SiegelCompact.real_projection, BMSZ.Theory.SiegelCompact.fixed}
+  \lean{BMSZ.Theory.SiegelCompact.projected, BMSZ.Theory.SiegelCompact.relation, BMSZ.Theory.SiegelCompact.linear}
+  \lean{BMSZ.Theory.SiegelCompact.split, BMSZ.Theory.SiegelCompact.extension, BMSZ.Theory.SiegelCompact.D, BMSZ.Theory.SiegelCompact.line}
+  \uses{lem:sg_compact_axis,prop:sg_rotation_local}
+  \leanok
+  Write $Y=(T-T^\sharp)/2$ and $p(T)=(Y-Y^*)/2$. Then
+  \[
+      D_T=\partial_{p(T)}-i\,\partial_{p(iT)}
+  \]
+  depends complex-linearly on $T$ and agrees with
+  $\partial_T$ for real compact directions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Unitarity of the form matrix implies that $\sharp$
+  commutes with the adjoint. Hence $p(T)$ is real compact.
+  With the smooth scalar extension $f$ of
+  Proposition~\ref{prop:sg_rotation_local} at $a$,
+  \[
+      (\partial_{p(T)}s)(a)=
+          df_{Z(a)}(Z(a)p(T)).
+  \]
+  This gives real linearity in $T$ by injectivity of the
+  section model. The formula for $D$ is then complex-linear.
+  For real compact $T$ we have $p(T)=T$ and $p(iT)=0$.
+\end{proof}
+
+\begin{theorem}[Spectral criterion on the compact group]
+  \label{thm:sg_compact_rows}
+  \lean{BMSZ.Theory.SiegelCompact.actions}
+  \lean{BMSZ.Theory.SiegelCompact.operators, BMSZ.Theory.SiegelCompact.Data, BMSZ.Theory.SiegelCompact.witt, BMSZ.Theory.SiegelCompact.transitions, BMSZ.Theory.SiegelCompact.bounds, BMSZ.Theory.SiegelCompact.rallis, BMSZ.Theory.SiegelCompact.exact_length}
+  \uses{lem:sg_compact_mult,prop:sg_compact_linear,cor:sg_rotation_rows,def:sg_minor_pw}
+  \leanok
+  Given a normalized weight basis and the compact
+  Peter--Weyl and Casimir data of Definition~\ref{def:sg_minor_pw}
+  for the operators above, the upper bounds on length follow.
+  Closed images give exact lengths and Rallis comparisons.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Corollary~\ref{cor:sg_rotation_rows} with the
+  multiplication of Lemma~\ref{lem:sg_compact_mult} and the
+  differential of Proposition~\ref{prop:sg_compact_linear}.
+\end{proof}

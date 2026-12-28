@@ -1,0 +1,192 @@
+\chapter{Traces in the compact picture}
+\label{chap:wavefront_compact_trace}
+
+The trace identity used in Theorem~\ref{thm:wf_germ_actual}
+can itself be deduced from single-group trace normalizations
+and an expansion of a smooth kernel. We keep the same flag,
+actions and Haar measures. Write $E$ for the space of the
+inducing representation $\sigma$ and $Y$ for the chosen vector
+sections carrying $\rho$. Let $e_k:Y\to E$ be evaluation at $k\in K$.
+
+\begin{definition}[The one-group trace convention]
+  \label{def:wf_compact_trace}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Nuclear, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceRule}
+  \leanok
+  For a representation $\tau$ on a Fréchet space $X$ use
+  the ordinary nuclear trace of a smoothing operator. More
+  explicitly, suppose $\sum_i|a_i|<\infty$, $x_i$ is bounded
+  in every continuous seminorm and the continuous linear
+  functionals $d_i$ are pointwise bounded. Suppose also that
+  for every $x$ and every member $L$ of a separating family
+  of continuous linear functionals,
+  \[
+     \int f(g)L(\tau(g)x)\,dg
+        =\sum_i a_i d_i(x)L(x_i).
+  \]
+  The trace convention gives
+  $\Theta_\tau(f)=\sum_i a_i d_i(x_i)$.
+  This is an input about a single group. It is used separately
+  on the Levi and on the target. The registration of this
+  statement in Lean does not prove the nuclear trace theorem.
+\end{definition}
+
+\begin{lemma}[Compact restrictions]
+  \label{lem:wf_compact_evaluations}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Evaluations, BMSZ.Theory.WavefrontRow.Incidence.Germs.ev_joint, BMSZ.Theory.WavefrontRow.Incidence.Germs.ev_detect, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactEval}
+  \lean{BMSZ.Theory.GoodIntegral.rowEvaluations}
+  \leanok
+  \uses{prop:wf_germ_models}
+  The map $(y,k)\mapsto e_k y$ is continuous. The family of
+  evaluations on $K$ separates $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $e_k y=e_1(\rho(k)y)$. Strong continuity and compactness
+  give joint continuity by uniform boundedness. If all $e_k y$
+  vanish, write any group element as $lnk$ and use the
+  transformation law in Proposition~\ref{prop:wf_germ_models}.
+  The section then vanishes everywhere.
+\end{proof}
+
+\begin{proposition}[The two convolutions]
+  \label{prop:wf_compact_convolution}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.LeviRadical, BMSZ.Theory.WavefrontRow.Incidence.Germs.pairMap, BMSZ.Theory.WavefrontRow.Incidence.Germs.ProductMeasure, BMSZ.Theory.WavefrontRow.Incidence.Germs.levi_closed, BMSZ.Theory.WavefrontRow.Incidence.Germs.support_pair, BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_closed, BMSZ.Theory.WavefrontRow.Incidence.Germs.block_closed, BMSZ.Theory.WavefrontRow.Incidence.Germs.block_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.embedding_quotient, BMSZ.Theory.WavefrontRow.Incidence.Germs.weighted, BMSZ.Theory.WavefrontRow.Incidence.Germs.weighted_pull, BMSZ.Theory.WavefrontRow.Incidence.Germs.weighted_continuous}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.entry, BMSZ.Theory.WavefrontRow.Incidence.Germs.joint_entry, BMSZ.Theory.WavefrontRow.Incidence.Germs.smoothKernel, BMSZ.Theory.WavefrontRow.Incidence.Germs.source_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.target_integral}
+  \lean{BMSZ.Theory.GoodIntegral.rowKernel}
+  \leanok
+  \uses{prop:wf_germ_models,prop:wf_germ_const,lem:wf_compact_evaluations}
+  Use the Haar decomposition $g=lnt$ in this order with
+  $dg=dl\,dn\,dt$ under integration, and suppose multiplication
+  $L\times N\to G$ is proper. For an ordinary test function $f$
+  form the kernel, initially in scalar pairings,
+  \[
+    B_f(k,t)x =
+      \int_L\int_N f(k^{-1}lnt)\,
+        \delta(l)^{1/2}\sigma(l)x\,dn\,dl .
+  \]
+  Then
+  \[
+      e_k\rho(f)y = \int_K B_f(k,t)e_t y\,dt,
+      \qquad
+      \sigma(f^P)x = \int_K B_f(k,k)x\,dk .
+  \]
+  Each assertion means equality after applying every
+  continuous linear functional on $E$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two-block stabilizer is closed by the linear equations
+  on the three summands. Properness implies closedness of $L$
+  by restricting to $n=1$. The map from the two-block product
+  onto $L$ is therefore a quotient map by the open mapping
+  theorem for locally compact groups. The normalized block
+  character and the preceding action are continuous. This
+  proves continuity of each weighted matrix coefficient on $L$.
+
+  For the first formula substitute $g=k^{-1}lnt$ into the
+  integral defining the target convolution and apply left
+  covariance to the section at $lnt$. For the second, the
+  pairs $(l,n)$ with nonzero integrand belong to the compact
+  preimage of $K\operatorname{supp}(f)K^{-1}$, uniformly
+  in $k,t$. After testing with a functional the integrand on
+  $L\times K\times N$ at $t=k$ is continuous with compact
+  support. Thus the integral is absolutely convergent.
+  Interchanging $L$ and $K$ yields exactly the constant term
+  of Proposition~\ref{prop:wf_germ_const}.
+\end{proof}
+
+\begin{definition}[A separated kernel expansion]
+  \label{def:wf_compact_expansion}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.KernelSeries, BMSZ.Theory.WavefrontRow.Incidence.Germs.coeff, BMSZ.Theory.WavefrontRow.Incidence.Germs.Expands}
+  \leanok
+  \uses{prop:wf_compact_convolution}
+  The remaining smoothing input on the compact picture is a
+  separated expansion, in scalar pairings,
+  \[
+       B_f(k,t)x=\sum_i a_i b_i(t)\,d_i(x)\,e_k y_i.
+  \]
+  Here $\sum_i |a_i|<\infty$, the $y_i$ are bounded in each
+  continuous seminorm of $Y$, the linear functionals $d_i$
+  are dominated by a single continuous seminorm of $E$, and
+  each continuous $b_i$ has absolute value at most one.
+  This condition on the kernel makes no reference to either
+  character value.
+\end{definition}
+
+\begin{lemma}[Contraction of the same expansion in two orders]
+  \label{lem:wf_compact_contraction}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_summable, BMSZ.Theory.WavefrontRow.Incidence.Germs.mean, BMSZ.Theory.WavefrontRow.Incidence.Germs.mean_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.mean_bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.scalar_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.covector, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactDual}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.source_nuclear, BMSZ.Theory.WavefrontRow.Incidence.Germs.target_nuclear, BMSZ.Theory.WavefrontRow.Incidence.Germs.paired_diagonals, BMSZ.Theory.WavefrontRow.Incidence.Germs.integrate_series, BMSZ.Theory.WavefrontRow.Incidence.Germs.coeff_bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.integrate_kernel, BMSZ.Theory.WavefrontRow.Incidence.Germs.kernel_action, BMSZ.Theory.WavefrontRow.Incidence.Germs.kernel_diagonal}
+  \leanok
+  \uses{def:wf_compact_expansion,lem:wf_compact_evaluations}
+  For the expansion above let
+  \[
+     Q_i y = \int_K b_i(t)e_t y\,dt .
+  \]
+  Then $d_i Q_i$ are continuous functionals and both
+  $(a_i,y_i,d_i Q_i)$ and $(a_i,Q_i y_i,d_i)$ satisfy the
+  bounds of Definition~\ref{def:wf_compact_trace}. The two
+  convolutions in Proposition~\ref{prop:wf_compact_convolution}
+  have these expansions in the indicated scalar pairings.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Joint continuity and compactness give for each continuous
+  seminorm $p$ of $E$ a continuous seminorm $q$ of $Y$ with
+  $p(e_t y)\leq q(y)$ for all $t,y$. The Fréchet integral
+  defining $Q_i$ exists and $p(Q_i y)\leq\operatorname{vol}(K)q(y)$.
+  This proves both required bounds. For each test functional
+  the summands in either integral are bounded by
+  $C|a_i|$ uniformly in the compact variable. Absolute
+  convergence permits termwise integration, yielding the
+  two asserted series.
+\end{proof}
+
+\begin{theorem}[The trace identity for every actual parameter]
+  \label{thm:wf_compact_identity}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.source_trace, BMSZ.Theory.WavefrontRow.Incidence.Germs.target_trace, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_formula}
+  \lean{BMSZ.Theory.GoodIntegral.SmoothTraces, BMSZ.Theory.GoodIntegral.row_trace, BMSZ.Theory.GoodIntegral.row_formula, BMSZ.Theory.GoodIntegral.Actual.CompactTraces, BMSZ.Theory.GoodIntegral.Actual.induced_formula, BMSZ.Theory.GoodIntegral.Actual.family_of_traces}
+  \leanok
+  \uses{def:wf_compact_trace,prop:wf_compact_convolution,lem:wf_compact_contraction,thm:wf_germ_actual}
+  Assume the single-group trace rule on $\sigma$ and $\rho$
+  and the smoothing expansion of
+  Definition~\ref{def:wf_compact_expansion} for each test.
+  With the given Haar decomposition,
+  $\Theta_\rho(f)=\Theta_\sigma(f^P)$ for all parameters
+  in the constructed family. In Theorem~\ref{thm:wf_germ_actual}
+  these hypotheses suffice in place of the normalized
+  induction trace identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding lemma. On $Y$ apply the trace rule to the
+  separating family $L e_k$ for all $k$ and all continuous
+  linear functionals $L$ on $E$. On $E$ use its whole
+  continuous dual. The two series have identical diagonal
+  entries $a_i d_i(Q_i y_i)$. This proves the identity on
+  every pair in the image of the natural character family.
+  Apply Theorem~\ref{thm:wf_germ_actual}. The trace
+  calculation uses no wavefront hypothesis.
+\end{proof}
+
+\begin{corollary}[The two lists of ordinary inputs]
+  \label{cor:wf_compact_lists}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.NuclearModel, BMSZ.Theory.WavefrontRow.Incidence.Germs.NuclearModel.Valid, BMSZ.Theory.WavefrontRow.Incidence.Germs.KernelProblem, BMSZ.Theory.WavefrontRow.Incidence.Germs.KernelProblem.Expanded}
+  \lean{BMSZ.Theory.GoodIntegral.sourceProblem, BMSZ.Theory.GoodIntegral.targetProblem, BMSZ.Theory.GoodIntegral.kernelProblem, BMSZ.Theory.GoodIntegral.traces_iff, BMSZ.Theory.GoodIntegral.Actual.HaarSystems, BMSZ.Theory.GoodIntegral.Actual.traceSet, BMSZ.Theory.GoodIntegral.Actual.kernelSet, BMSZ.Theory.GoodIntegral.Actual.tables_iff, BMSZ.Theory.GoodIntegral.Actual.compact_of_tables, BMSZ.Theory.GoodIntegral.Actual.formula_of_tables}
+  \leanok
+  \uses{thm:wf_compact_identity}
+  Once the Haar systems have been fixed, two lists suffice.
+  The first requests the one-group trace rule on each actual
+  source and target. The second requests a separated expansion
+  for each corresponding kernel. Neither list depends on a choice
+  of real cycles or filtrations.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Index both lists by available flags and natural characters.
+  The first is the union of the images of the two actions with
+  their respective character spaces and measures. The second
+  is the image of the evaluated kernels. Membership thus
+  recovers exactly the three inputs of
+  Theorem~\ref{thm:wf_compact_identity} at each index.
+\end{proof}

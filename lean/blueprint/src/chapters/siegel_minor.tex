@@ -62,7 +62,7 @@ group. All row and column numbers below start at zero.
 
 \begin{definition}[Compact coefficient realization]
   \label{def:sg_minor_pw}
-  \lean{BMSZ.Theory.SiegelMinor.read, BMSZ.Theory.SiegelMinor.values, BMSZ.Theory.SiegelMinor.recover, BMSZ.Theory.SiegelMinor.Multiplier, BMSZ.Theory.SiegelMinor.multiply, BMSZ.Theory.SiegelMinor.Columns, BMSZ.Theory.SiegelMinor.Columns.basis, BMSZ.Theory.SiegelMinor.Columns.shape, BMSZ.Theory.SiegelMinor.Columns.member}
+  \lean{BMSZ.Theory.SiegelMinor.read, BMSZ.Theory.SiegelMinor.values, BMSZ.Theory.SiegelMinor.recover, BMSZ.Theory.SiegelMinor.Multiplier, BMSZ.Theory.SiegelMinor.multiply, BMSZ.Theory.SiegelMinor.Columns, BMSZ.Theory.SiegelMinor.Columns.basis, BMSZ.Theory.SiegelMinor.Columns.Translation, BMSZ.Theory.SiegelMinor.Columns.orbit, BMSZ.Theory.SiegelMinor.Columns.shape, BMSZ.Theory.SiegelMinor.Columns.member}
   \lean{BMSZ.Theory.SiegelMinor.Columns.PeterWeyl}
   \uses{def:sg_casimir_ops,prop:sg_component,lem:sg_minor_box}
   \leanok
@@ -73,9 +73,19 @@ group. All row and column numbers below start at zero.
   decomposition with multiplicity one on the first component,
   and the compact Casimir action from
   Lemma~\ref{lem:sg_casimir_gap}. Its type of dominant weight
-  $x$ is the span of all $f_{x,I}$ on that component, extended
-  by zero. Each such type occurs and these exhaust the compact
-  irreducible subspaces of the component.
+  $x$ is the span of the functions
+  \[
+     a\longmapsto \frac{1+\chi(ak)}2 f_{x,I}(Z(ak)),
+     \qquad k\in\ker\chi ,
+  \]
+  varying both the row lists and the right translation. Here
+  $\chi$ is the ambient determinant in the orthogonal model
+  and is trivial in the quaternionic model. In the abstract
+  column formulation we use translations for which the
+  translated entries and conjugates are again multipliers.
+  This holds for every $k\in\ker\chi$ in the graph model.
+  Each such type occurs and these exhaust the compact
+  irreducible subspaces on the component.
 \end{definition}
 
 Here the column coordinates are taken in an orthonormal weight
@@ -83,13 +93,12 @@ basis whose first $q$ vectors give the standard highest flags.
 The product of the initial exterior vectors is a highest vector
 of weight $x$ in the corresponding tensor product. Varying the
 row lists gives its matrix coefficients against elementary
-exterior coordinate functionals. This identification of the
-compact types is part of the input. In a two-sided regular
-representation a fixed initial flag gives the right highest
-weight space. A realization of the full compact type must
-also account for the translates of this flag. Thus the
-coefficient realization here is an additional hypothesis
-and does not follow from the Peter--Weyl theorem alone.
+exterior coordinate functionals. Right translations are
+essential because fixing the initial columns alone keeps
+one highest vector in the other factor. In the orthogonal
+model translation outside $\ker\chi$ moves the support to the
+other component. This identification of the compact types
+is part of the input.
 
 \begin{theorem}[Tensor rule on the actual sections]
   \label{thm:sg_minor_rows}
@@ -110,7 +119,8 @@ and does not follow from the Peter--Weyl theorem alone.
   The compact realization is injective and the common
   component indicator commutes with pointwise multiplication.
   Choose the same $N$ for both shapes and use
-  Lemma~\ref{lem:sg_minor_box} on each spanning family.
+  Lemma~\ref{lem:sg_minor_box} on each spanning family with
+  the same right translation on both sides.
   At weight zero take $N=0$. The only coefficient is the
   component indicator, fixed by the determinant kernel.
   Apply Theorem~\ref{thm:sg_casimir_rows}.

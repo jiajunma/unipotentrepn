@@ -1,0 +1,123 @@
+\chapter{Finite traces for compact-bifinite tests}
+\label{chap:wavefront_bifinite}
+
+For a large class of tests the kernel expansion of
+Definition~\ref{def:wf_compact_expansion} can be replaced by a finite
+calculation. Continue with the spaces $E,Y$ and the same measures
+as in Proposition~\ref{prop:wf_column_realized}.
+
+\begin{definition}[Compact coefficients and finite traces]
+  \label{def:wf_bifinite}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.FiniteProfiles, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Bifinite, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Admissible, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.FiniteRule}
+  \leanok
+  A test $f$ is \emph{$K$-bifinite} if the two families
+  \[
+       k\longmapsto f(k^{-1}g),\qquad k\longmapsto f(gk)
+       \quad(g\in G)
+  \]
+  each span a finite-dimensional subspace of $C(K)$.
+  Use compact admissibility in the following form. For each
+  finite-dimensional space $V$ of functions on $K$, the vectors
+  $y$ with all coefficients $k\mapsto L(\rho(k)y)$ in $V$ lie
+  in a finite-dimensional subspace of $Y$.
+  The finite trace convention on a single group says that
+  convolution of finite rank $\sum_i v_i\otimes d_i$ has character
+  value $\sum_i d_i(v_i)$. The operator identity can be checked
+  on a separating family of continuous linear forms. Both
+  admissibility and this normalization are ordinary representation
+  theory inputs.
+\end{definition}
+
+\begin{lemma}[Finite sampling]
+  \label{lem:wf_sampling}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.interpolate, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.Samples, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.FiniteProfiles.samples}
+  \leanok
+  \uses{def:wf_bifinite}
+  For a family of continuous functions spanning a finite-dimensional
+  subspace $V$ of $C(K)$ there are points $s_j\in K$ and $b_j\in V$
+  such that $F(t)=\sum_j b_j(t)F(s_j)$ for all $F\in V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  More generally take any separating family of forms.
+  For a nonzero space choose a form $\ell$ and $w$ in the space
+  with $\ell(w)=1$. Interpolate on $\ker\ell$ by induction,
+  using the resulting formula on $v-\ell(v)w$. Regroup the
+  coefficient of $\ell(v)$. The zero space uses the empty sum.
+  Apply this argument to point evaluations.
+\end{proof}
+
+\begin{lemma}[Continuous entries]
+  \label{lem:wf_column_probes}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.compact_probes, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.scalar, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.pairing, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.probe, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.probe_fixed}
+  \leanok
+  \uses{prop:wf_column_realized}
+  At fixed $h,t$, each linear form
+  $x\mapsto\lambda(\Phi_{t,x}(h))$ is continuous on $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the compact support of $p\mapsto f(h^{-1}pt)$,
+  the family $\lambda B(p)$ is pointwise bounded. By uniform
+  boundedness there is a common neighbourhood of zero on which
+  every member has absolute value at most one. Dominated
+  convergence against $|f(h^{-1}pt)|$ now proves continuity
+  at zero. Linearity follows by integration.
+\end{proof}
+
+\begin{proposition}[Finite separation on the chosen sections]
+  \label{prop:wf_bifinite_kernel}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.finite_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.left_shift, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.right_shift, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.finite_range, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.reconstruction, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.FiniteSeries, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.separated, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.finite}
+  \leanok
+  \uses{prop:wf_column_realized,def:wf_bifinite,lem:wf_sampling,lem:wf_column_probes}
+  Suppose $Y$ is admissible and $f$ is smooth, compactly
+  supported and $K$-bifinite. Then
+  \[
+     T_t x=\sum_i b_i(t)d_i(x)y_i,\qquad
+     b_i\in C(K),\quad d_i\in E',\quad y_i\in Y
+  \]
+  with a finite index set independent of $t,x$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:wf_sampling} first to the left translates
+  and then to the right translates. The resulting two formulas
+  pass under the vector integrals. Separation by evaluations gives
+  \[
+     \rho(k)T_t x=\sum_j a_j(k)\rho(r_j)T_t x,
+     \qquad T_t x=\sum_m b_m(t)T_{s_m}x.
+  \]
+  Indeed evaluation of the first expression at $h$ replaces $h$
+  by $hk$, so that the test is evaluated at $k^{-1}h^{-1}pt$.
+  All matrix coefficients of the first expression lie in the
+  fixed span of the $a_j$. Hence all $T_t x$ belong to one
+  finite-dimensional space. Apply the separating-family argument
+  of Lemma~\ref{lem:wf_sampling} there to the forms
+  $\lambda e_h$. The coefficients on $T_{s_m}x$ are continuous
+  linear in $x$ by Lemma~\ref{lem:wf_column_probes}. Substitute
+  in the second identity and combine the finite indices.
+\end{proof}
+
+\begin{theorem}[The character formula for bifinite tests]
+  \label{thm:wf_bifinite}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.can_average, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.fibre, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.fibre_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.functional, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.functional_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.same_trace, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.diagonal, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.apply_kernel, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.on_source, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.on_target, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.bifinite_formula}
+  \lean{BMSZ.Theory.GoodIntegral.row_bifinite}
+  \leanok
+  \uses{prop:wf_bifinite_kernel,prop:wf_compact_convolution}
+  With the two single-group finite trace conventions, for every
+  actual row and every test of Proposition~\ref{prop:wf_bifinite_kernel}
+  one has $\Theta_\rho(f)=\Theta_\sigma(f_P)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Form the vectors and continuous linear functionals
+  \[
+    u_i=\int_K b_i(k)e_k y_i\,dk,\qquad
+    D_i(y)=\int_K b_i(k)d_i(e_k y)\,dk.
+  \]
+  The two integrals of Proposition~\ref{prop:wf_compact_convolution}
+  give the finite-rank operators $\sum_i u_i\otimes d_i$ on $E$
+  and $\sum_i y_i\otimes D_i$ on $Y$. The traces agree term by
+  term because $D_i(y_i)=d_i(u_i)$. No infinite series or
+  nuclear trace formula is needed for these tests.
+\end{proof}

@@ -1,0 +1,64 @@
+\chapter{Actual compact polynomial sections}
+\label{chap:gi_tube_sections}
+
+\begin{lemma}[The compact coordinate algebra]
+  \label{lem:gi_tube_finite}
+  \uses{lem:fs_finite,prop:gi_tube_basis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.constant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.conjugate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.character, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.sum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.prod, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.polynomial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.determinant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.FiniteFunction.adjugate}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.coefficient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.entries, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.bottom_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.graph_finite}
+  \leanok
+  Every entry of the canonical skew coordinate $Z(x)$ is
+  continuous and its right translates span a finite-dimensional
+  complex space. These properties are preserved under
+  addition, multiplication and complex conjugation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Matrix coefficients of the inverse action have translates
+  in the image of the dual of the defining space. Sums and
+  products of finite generating sets suffice for the algebra
+  operations. Complex conjugation transports the subspace
+  by a semilinear map. By Proposition~\ref{prop:gi_tube_basis}
+  the inverse of the lower block is its adjugate multiplied
+  by the character $\det_+$. Determinants and adjugates use
+  only polynomial operations.
+\end{proof}
+
+\begin{proposition}[The polynomial maps exist]
+  \label{prop:gi_tube_section}
+  \uses{lem:gi_tube_finite,lem:fs_smooth,lem:sg_fourier_powers,def:gi_tube_picture}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.point, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.point_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.invariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.covariant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.exists_section, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.embed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.picture, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.polynomial_coordinates}
+  \leanok
+  In the basis of Lemma~\ref{lem:gi_tube_gram} all maps
+  $\sigma_{b,a}$ in Definition~\ref{def:gi_tube_picture}
+  exist for the specified normalized scalar series.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A left translate by the compact stabilizer multiplies
+  the two blocks on the right by the same invertible matrix.
+  It leaves their quotient fixed. Both the grading determinant
+  and the inducing character are trivial on this stabilizer.
+  The polynomial functions with determinant powers therefore
+  satisfy compact equivariance. By Lemmas~\ref{lem:gi_tube_finite}
+  and~\ref{lem:fs_smooth} they are smooth. Fullness of the
+  compact model realizes them as sections and injectivity of
+  compact restriction gives linearity.
+\end{proof}
+
+\begin{corollary}[Reduction to the compact classification]
+  \label{cor:gi_tube_classified}
+  \uses{prop:gi_tube_section,cor:gi_tube_matched,thm:gi_tube_standard}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Classification, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.coordinates, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.classified, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.classified_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.classified_rallis}
+  \leanok
+  For the specified $\mathrm C^*$ problem the compact type
+  classification in the constructed polynomial model implies
+  the upper bound $k+1$. With the closed range and lower-family
+  hypotheses it implies the Rallis comparison.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:gi_tube_section} and
+  Corollary~\ref{cor:gi_tube_matched} in
+  Theorem~\ref{thm:gi_tube_standard}.
+\end{proof}

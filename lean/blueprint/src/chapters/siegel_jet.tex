@@ -1,0 +1,58 @@
+\chapter{Differentiating polynomial sections}
+\label{chap:siegel_jet}
+
+For a smooth holomorphic function $P$ on the entire complex
+matrix space define
+\[
+    R_X P(Z)=dP_Z(ZX).
+\]
+We will use products of minors, so an extension to the whole
+matrix space is available.
+
+\begin{lemma}[Bracket on the ambient space]
+  \label{lem:sg_jet_right}
+  \lean{BMSZ.Theory.SiegelJet.Mat, BMSZ.Theory.SiegelJet.matrix, BMSZ.Theory.SiegelJet.right, BMSZ.Theory.SiegelJet.smooth, BMSZ.Theory.SiegelJet.second, BMSZ.Theory.SiegelJet.lie}
+  \leanok
+  $R_X$ preserves smooth holomorphic functions and
+  $R_XR_YP-R_YR_XP=R_{[X,Y]}P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Entrywise real tangents are derivatives in the normed matrix
+  space. Complex differentiation of the evaluation map gives
+  \[
+     R_XR_YP(Z)=dP_Z(ZXY)+d^2P_Z(ZX,ZY).
+  \]
+  The second differential is symmetric. Subtract the identity
+  with $X,Y$ interchanged.
+\end{proof}
+
+\begin{proposition}[Restriction and the actual derived action]
+  \label{prop:sg_jet_restrict}
+  \lean{BMSZ.Theory.SiegelJet.stationary, BMSZ.Theory.SiegelJet.Component, BMSZ.Theory.SiegelJet.Component.derivative}
+  \lean{BMSZ.Theory.SiegelJet.Represents, BMSZ.Theory.SiegelJet.Represents.scalar, BMSZ.Theory.SiegelJet.Represents.compact, BMSZ.Theory.SiegelJet.Represents.differentiate}
+  \lean{BMSZ.Theory.SiegelJet.skew, BMSZ.Theory.SiegelJet.Represents.bracket, BMSZ.Theory.SiegelJet.Represents.vector}
+  \uses{lem:sg_jet_right,prop:sg_compact_linear,prop:sg_highest_vector}
+  \leanok
+  Suppose $\chi^2=1$ and $\chi$ is trivial or equals $\det Z$.
+  For a section $v$ represented by
+  \[
+     v(a)=\tfrac12(1+\chi(a))P(Z(a)),
+  \]
+  the section $D(X)v$ for $X^\sharp=-X$ is represented by
+  $R_XP$ with the same component projector. In particular
+  the bracket relation in Proposition~\ref{prop:sg_highest_vector}
+  holds on $v$. It suffices to check the upper triangular
+  and diagonal identities on the polynomial.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Along any tangent in the graph the determinant is
+  differentiable. Differentiating $\chi^2=1$ shows that the
+  derivative of the projector vanishes. The chain rule now
+  gives the formula for real compact generators. Both sides
+  are complex linear in $X$, so it extends to $X^\sharp=-X$.
+  Apply it twice and use Lemma~\ref{lem:sg_jet_right}.
+  The bracket is again skew for $\sharp$, and compact
+  restriction separates the original sections.
+\end{proof}

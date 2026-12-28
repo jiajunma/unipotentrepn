@@ -1,0 +1,76 @@
+\chapter{The measured packet at one dual orbit}
+\label{chap:gi_parameter}
+
+\begin{proposition}[Mixed and excluded signatures]
+  \label{prop:gi_measured_mixed}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.MixedRows.Input, BMSZ.Theory.GoodIntegral.Actual.MixedRows.IndexAt, BMSZ.Theory.GoodIntegral.Actual.MixedRows.Input.painting, BMSZ.Theory.GoodIntegral.Actual.MixedRows.Input.row, BMSZ.Theory.GoodIntegral.Actual.MixedRows.Input.Realizes, BMSZ.Theory.GoodIntegral.Actual.MixedRows.Input.realizes_iff, BMSZ.Theory.GoodIntegral.Actual.MixedRows.ResultAt, BMSZ.Theory.GoodIntegral.Actual.MixedRows.specialize, BMSZ.Theory.GoodIntegral.Actual.MixedRows.Conclusion, BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed_smooth, BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed_smooth_transitions, BMSZ.Theory.GoodIntegral.Actual.MixedRows.not_exceptional, BMSZ.Theory.GoodIntegral.Actual.MixedRows.Exterior, BMSZ.Theory.GoodIntegral.Actual.MixedRows.EmptyAt, BMSZ.Theory.GoodIntegral.Actual.MixedRows.outside}
+  \leanok
+  \uses{thm:mi_sampled,thm:gi_single,thm:gi_trace_good,thm:md_exact}
+  For a mixed parameter satisfying the signature bounds,
+  use the normalized section models, orientation data, bounded
+  annihilator theorem, induction frame registrations and block
+  models of Theorem~\ref{thm:md_exact}. Each class has a unique
+  Pieri label including the prescribed twist. Its integral
+  realization has the simultaneous approximation property of
+  Theorem~\ref{thm:mi_sampled}. The label set and the set of
+  isomorphism classes are in bijection.
+
+  If the signature bounds fail, take only the boundary evaluation
+  in the indicated chart. The packet is empty and the count is
+  zero, including when the action is tested directly by (2.2).
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the first case use the equivalence from Pieri indices
+  to the induction labels. The signature bounds identify the
+  latter with the pair consisting of a linear painting and
+  a residual label. The realization relation for this pair
+  is unchanged by Theorem~\ref{thm:mi_sampled}. Transfer both
+  the bijection and the unique label in Theorem~\ref{thm:gi_single}
+  along that equality of relations.
+
+  For the second case an exceptional parameter would have
+  type $D^*$, for which the balanced signature satisfies both
+  bounds. Thus the request for a second chart has empty domain.
+  The boundary evaluation gives the zero count. The induction
+  label type is empty by definition, and so is its preimage
+  under the Pieri equivalence. A class or an action satisfying
+  (2.2) would produce a member of this empty type.
+\end{proof}
+
+\begin{theorem}[The integral formula in the three cases of Theorem 2.1]
+  \label{thm:gi_parameter}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ParameterData, BMSZ.Theory.GoodIntegral.Actual.ParameterData.row, BMSZ.Theory.GoodIntegral.Actual.ParameterData.Realizes, BMSZ.Theory.GoodIntegral.Actual.ParameterData.realizes_iff, BMSZ.Theory.GoodIntegral.Actual.AtParameter, BMSZ.Theory.GoodIntegral.Actual.at_parameter, BMSZ.Theory.GoodIntegral.Actual.AtOrbit, BMSZ.Theory.GoodIntegral.Actual.Application, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_smooth, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_transitions}
+  \leanok
+  \uses{thm:gi_single,thm:gi_good_application,thm:gi_trace_good,prop:gi_measured_mixed,thm:gi_plan_estimates}
+  Fix the dual orbit and real form. Assume the local hypotheses
+  of Lemma~\ref{lem:gi_trace_list} and provide the evaluation for a
+  good parameter or the appropriate data of
+  Proposition~\ref{prop:gi_measured_mixed} for a mixed parameter.
+  Then the packet of (2.2) is finite, its cardinality is the
+  computed count, and the Pieri labels with twists classify
+  its members by the indicated integral realization.
+  Every simple genuine smooth action satisfying the maximal
+  ideal criterion of (2.2) has a unique such label and is
+  unitarizable. The conclusions include the measured single
+  and double integrals on the chosen plan. In the mixed case
+  these are used on the residual representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Make the common choice of flags as in
+  Theorem~\ref{thm:gi_plan_estimates} and recover the combined
+  hypotheses by Lemma~\ref{lem:gi_trace_list}.
+  The good parameter uses the integral witness of
+  Theorem~\ref{thm:gi_good_application}. In the mixed case
+  apply Proposition~\ref{prop:gi_measured_mixed}.
+  In the excluded case the relation is empty. These three
+  identifications give equality of the classifying relations
+  on the original action, with the same label in both directions.
+  Apply Theorem~\ref{thm:gi_single}. Its maximal ideal criterion
+  uses the restriction of the half-neutral character, so no
+  choice of a differential or of a particular representative
+  is needed. The scalar length hypotheses can again be replaced
+  by the compact transitions of Proposition~\ref{prop:gi_edges}.
+\end{proof}

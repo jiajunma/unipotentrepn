@@ -1,0 +1,68 @@
+\chapter{Faithfulness on skew polynomials}
+\label{chap:gi_tube_faithful}
+
+\begin{lemma}[Unitary compact coordinates]
+  \label{lem:gi_tube_isometry}
+  \uses{lem:gi_tube_gram,prop:gi_tube_basis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.isometry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.unitary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.kernel}
+  \leanok
+  The skew matrix $Z(x)$ is unitary at each compact point $x$.
+  In particular both $Z(x)$ and $\overline{Z(x)}$ have trivial kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The translated plane $x^{-1}X$ is isotropic and preserved by $J$.
+  For vectors with coordinates $(Z(x)v,v)$ and $(Z(x)w,w)$ in this
+  plane the second Gram identity of Lemma~\ref{lem:gi_tube_gram} gives
+  \[
+    0=i\bigl((Z(x)v)\cdot\overline{Z(x)w}-v\cdot\bar w\bigr).
+  \]
+  Taking standard basis vectors gives $Z(x)^*Z(x)=1$.
+  Conjugation gives the second kernel assertion.
+\end{proof}
+
+\begin{lemma}[A differential test]
+  \label{lem:gi_tube_separation}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.degree_partial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.constant_of_gradient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.differential_test}
+  \leanok
+  Suppose a family of complex polynomials is closed under
+  every partial derivative and vanishes at a common point.
+  Then each polynomial in this family is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every nonconstant monomial with a nonzero coefficient
+  gives a nonzero coefficient in some partial derivative.
+  The total degree drops under differentiation in positive
+  degree. By induction every partial derivative vanishes,
+  so each polynomial is constant. Evaluation at the common
+  point shows that this constant is zero.
+\end{proof}
+
+\begin{proposition}[Faithfulness in both orientations]
+  \label{prop:gi_tube_faithful}
+  \uses{lem:gi_tube_isometry,lem:gi_tube_separation,prop:gi_tube_section,prop:gi_motion_rows,lem:gi_tube_unitary,lem:gi_skew_mixed,lem:gi_compact_pair}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.rows, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.vanishes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.gradient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.faithful, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.injective_skew, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.nonzero}
+  \leanok
+  For every integer shift and either orientation the map
+  $\sigma_{b,a}$ of Proposition~\ref{prop:gi_tube_section}
+  is injective on polynomials in the skew differences.
+  In particular every specified highest polynomial gives
+  a nonzero section.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $Y(x)=Z(x)$ or $\overline{Z(x)}$ according to the orientation.
+  The determinant factor never vanishes. The kernel consists of
+  polynomials $p$ vanishing at $Y(x)/2$ for every compact point $x$.
+  By Proposition~\ref{prop:gi_motion_rows} this kernel is stable under
+  the row fields. For skew polynomials the row field indexed by $r,t$
+  evaluates at this point to
+  \[
+    \sum_j Y(x)_{rj}\,(\partial_{tj}p)(Y(x)/2).
+  \]
+  Its vanishing for every $r$ forces all these partial derivatives
+  to vanish there by Lemma~\ref{lem:gi_tube_isometry}. Partial
+  derivatives preserve the skew condition. Lemma~\ref{lem:gi_tube_separation}
+  now applies at the identity compact point.
+\end{proof}

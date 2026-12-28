@@ -1,0 +1,92 @@
+\chapter{The columns of the compact kernel}
+\label{chap:wavefront_columns}
+
+Use the measures of Theorem~\ref{thm:wf_haar_exact}. For $f$ a
+smooth compactly supported test on $G$ let $W_f(k,t)$ have the
+matrix entries of Proposition~\ref{prop:wf_compact_convolution}.
+We show that its columns are actual vectors in the chosen
+space $Y$ of induced sections. This step applies to every
+natural character, including the cases with a common central kernel.
+
+\begin{lemma}[Differentiation on proper families]
+  \label{lem:wf_column_jets}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.compact_derivative, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.along, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.support_right, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.compact_majorant, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.average, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.derivative, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.jets}
+  \leanok
+  Let $a:P\to G$ be proper and $b:P\to\mathbb C$ continuous.
+  For a compactly supported test $F$ put
+  \[
+    A_F(h)=\int_P F(a(p)h)b(p)\,dp.
+  \]
+  All successive derivatives in the directions
+  $h\mapsto h d(s)$, with $d$ a continuous one-parameter subgroup,
+  pass under the integral whenever the corresponding successive
+  derivatives of $F$ exist and are continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each such derivative vanishes outside the closed support of
+  $F$, since the function is locally zero there. For $h$ in a
+  compact neighbourhood $S$, the integrand is supported on the
+  compact set $a^{-1}((\operatorname{supp} F)S^{-1})$.
+  Bound the continuous integrand on the product of this set
+  with $S$ and use the bound times its indicator as an integrable
+  majorant. This gives continuity. Apply the same argument to the
+  next derivative along a compact interval of the parameter.
+  The subgroup law identifies the derivative at $s$ with the
+  derivative at zero after translation by $d(s)$.
+  Differentiation under the integral and induction give the claim.
+\end{proof}
+
+\begin{lemma}[Vector integration over the parabolic]
+  \label{lem:wf_column_vector}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.entry, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.entry_proper, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.vector, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.exists_vector, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.transform, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.LeftSmooth, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.smooth}
+  \leanok
+  \uses{lem:wf_column_jets}
+  Let $B$ be a strongly continuous action of $P$ on a Fréchet
+  space $E$ and let $x\in E$. For fixed $t\in G$, the vector
+  \[
+    \Phi_{t,x}(h)=\int_P f(h^{-1}pt)B(p)x\,dp
+  \]
+  exists in $E$ and satisfies $\Phi_{t,x}(ah)=B(a)\Phi_{t,x}(h)$
+  for $a\in P$. If $g\mapsto f(g^{-1})$ has continuous invariant
+  derivatives of all orders, then every scalar evaluation of
+  $\Phi_{t,x}$ is smooth in the same sense.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map $p\mapsto h^{-1}pt$ is proper, so the integral exists
+  by compactly supported Fréchet integration. Test by continuous
+  linear forms and substitute $p=ap'$ in left Haar measure.
+  This gives covariance by uniqueness of the vector integral.
+  For a continuous linear form $\lambda$ apply
+  Lemma~\ref{lem:wf_column_jets} to $F(g)=f(g^{-1})$,
+  $a(p)=t^{-1}p^{-1}$ and $b(p)=\lambda(B(p)x)$.
+\end{proof}
+
+\begin{proposition}[The realized columns]
+  \label{prop:wf_column_realized}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.part, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.part_split, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.part_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.project, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.project_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.weightedAction, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.weighted_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.onLevi, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.onP, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.on_split, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.on_cover, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.onP_strong}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.onFlag, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.onFlag_haar, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.realized, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.entry_kernel, BMSZ.Theory.WavefrontRow.Incidence.Germs.Column.columns}
+  \leanok
+  \uses{lem:wf_column_vector,lem:wf_haar_product,prop:wf_germ_models,prop:wf_compact_convolution}
+  For the actual inducing representation $\sigma$ on $E$ and
+  $B(ln)=\delta(l)^{1/2}\sigma(l)$, the section $\Phi_{t,x}$
+  corresponds to a vector $T_t x\in Y$. In particular,
+  \[
+     \lambda(e_k T_t x)=\lambda(W_f(k,t)x)
+     \qquad (k,t\in K,\ x\in E,\ \lambda\in E').
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Projection $ln\mapsto l$ is continuous by
+  Lemma~\ref{lem:wf_haar_product} and multiplicative by normality
+  of $N$. On the Levi cover the weighted action is a continuous
+  scalar times the given action of the middle group. Its orbit
+  maps descend by the quotient property of the cover. Thus
+  Lemma~\ref{lem:wf_column_vector} supplies exactly the smoothness
+  and covariance in the fullness criterion of
+  Proposition~\ref{prop:wf_germ_models}. Evaluation at $k$ and
+  Fubini for $dp=dl\,dn$ give the displayed formula with the
+  original measures and the positive square root of the modulus.
+\end{proof}

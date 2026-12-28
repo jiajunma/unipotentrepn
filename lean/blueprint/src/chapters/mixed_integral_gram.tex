@@ -1,0 +1,115 @@
+\chapter{Mixed induction and simultaneous cutoff estimates}
+\label{chap:mi_gram}
+
+Fix the isomorphism, linear metric $A$ and residual integral witness
+of Theorem~\ref{thm:mi_action}. Write $Q$ for the resulting form,
+$B$ for the residual form, and $K$ for the actual compact group
+in the integral. Write $V$ for the completed projective tensor
+of the two inducing spaces and $C$ for the fibre form.
+For a vector $z$ of the original representation, write $s_z(k)$
+for the value of the corresponding section, in $V$.
+
+\begin{proposition}[A common quadrature for a Gram matrix]
+  \label{prop:mi_exact_gram}
+  \lean{BMSZ.Theory.MixedParameter.Flag.AtMatrix.continuous_values, BMSZ.Theory.MixedParameter.Flag.AtMatrix.integrand_continuous, BMSZ.Theory.MixedParameter.Flag.AtMatrix.gram}
+  \leanok
+  \uses{lem:mi_quadrature,prop:mi_outer}
+  Given $(z_j)_{j\in J}$ with $J$ finite, there are
+  $N\leq 2|J|^2+1$, points $k_i\in K$ and $w_i>0$ with
+  $\sum_i w_i=\operatorname{vol}(K)$ such that
+  \[
+     Q(z_j,z_l)=\sum_{i=1}^N w_i C(s_{z_j}(k_i),s_{z_l}(k_i))
+      \qquad(j,l\in J).
+  \]
+  This holds for the metaplectic model as well.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Section evaluation and the fibre form are continuous.
+  For the cover, forgetting the linear factor's action
+  preserves its vector topology and the fibre pairing.
+  Take all entries together as a function on $K$ with values
+  in the real space $\mathbf C^{J\times J}$ of dimension
+  $2|J|^2$. Apply Lemma~\ref{lem:mi_quadrature} to Haar
+  measure and use the outer integral formula.
+\end{proof}
+
+\begin{lemma}[The residual vectors in the fibre]
+  \label{lem:mi_read_tensor}
+  \lean{BMSZ.Theory.MixedIntegral.ElementaryTensor.Term, BMSZ.Theory.MixedIntegral.ElementaryTensor.value, BMSZ.Theory.MixedIntegral.ElementaryTensor.total, BMSZ.Theory.MixedIntegral.ElementaryTensor.total_cons, BMSZ.Theory.MixedIntegral.ElementaryTensor.tensors, BMSZ.Theory.MixedIntegral.ElementaryTensor.dense}
+  \lean{BMSZ.Theory.MixedIntegral.ElementaryTensor.metric, BMSZ.Theory.MixedIntegral.ElementaryTensor.process, BMSZ.Theory.MixedIntegral.ElementaryTensor.process_spec, BMSZ.Theory.MixedIntegral.ElementaryTensor.joint, BMSZ.Theory.MixedIntegral.ElementaryTensor.at_one, BMSZ.Theory.MixedIntegral.ElementaryTensor.entry, BMSZ.Theory.MixedIntegral.ElementaryTensor.packetForm, BMSZ.Theory.MixedIntegral.ElementaryTensor.packet_continuous, BMSZ.Theory.MixedIntegral.ElementaryTensor.entry_limit, BMSZ.Theory.MixedIntegral.ElementaryTensor.compactRow, BMSZ.Theory.MixedIntegral.ElementaryTensor.row_limit, BMSZ.Theory.MixedIntegral.ElementaryTensor.compactSum, BMSZ.Theory.MixedIntegral.ElementaryTensor.sum_limit}
+  \lean{BMSZ.Theory.MixedIntegral.larger, BMSZ.Theory.MixedIntegral.radii, BMSZ.Theory.MixedIntegral.radii_basis, BMSZ.Theory.MixedIntegral.eventually_radii, BMSZ.Theory.MixedIntegral.at_radii}
+  \leanok
+  \uses{lem:mi_fibre,thm:gi_whole_product,cor:gi_independent}
+  Let $i$ now denote transport from the residual lift plan to
+  its representative. Take terms $p=(x_p,u_p)$ with $u_p$
+  elementary at every oscillator step. For a finite list $a$ put
+  $v_a=\sum_{p\in a}x_p\otimes i(u_p)$. Such vectors are dense in $V$.
+  For each pair $p,q$ let $F_{q,p}(\mathbf r,1)$ be the successive
+  compact integrations for the residual coefficient
+  with arguments $u_q,u_p$, evaluated at the identity. Then
+  \[
+    C(v_a,v_b)=\lim_{\min r_j\to\infty} C_{\mathbf r}(a,b),\qquad
+    C_{\mathbf r}(a,b)=
+       \sum_{p\in a}\sum_{q\in b}A(x_p,x_q)F_{q,p}(\mathbf r,1).
+  \]
+  For a plan of length zero the radius list is empty throughout.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The closure of these sums is closed under addition. Fix $x$
+  and take its inverse image by $u\mapsto x\otimes i(u)$.
+  This closed additive set contains all elementary vectors.
+  Induction on the oscillator steps gives the entire residual
+  space. Transport is onto. The closure therefore contains all
+  pure tensors and hence their completed span.
+
+  The fibre pairing factors on pure tensors. Linearity in
+  the first argument gives the indicated reversal in the
+  coefficient. The determinant twist at $1$ is trivial.
+  Each summand is an absolutely convergent product integral
+  by Theorem~\ref{thm:gi_whole_product}. Its compact cutoffs
+  converge by Corollary~\ref{cor:gi_independent}. Intersecting
+  two lower bounds on all radii amounts to taking their
+  maximum. The filter has a member at each bound, obtained by
+  repeating that radius. The two finite sums preserve convergence.
+\end{proof}
+
+\begin{theorem}[One approximation for all entries]
+  \label{thm:mi_sampled}
+  \lean{BMSZ.Theory.MixedIntegral.Sampling.dense_table, BMSZ.Theory.MixedIntegral.Sampling.gram, BMSZ.Theory.MixedIntegral.Sampling.gram_continuous, BMSZ.Theory.MixedIntegral.Sampling.simultaneous}
+  \lean{BMSZ.Theory.MixedIntegral.ElementaryTensor.Readout, BMSZ.Theory.MixedIntegral.ElementaryTensor.readout}
+  \lean{BMSZ.Theory.GoodSiegel.Data.SampledGram, BMSZ.Theory.GoodSiegel.Data.sampled_gram, BMSZ.Theory.GoodSiegel.Data.MeasuredInduction, BMSZ.Theory.GoodSiegel.Data.measured_iff, BMSZ.Theory.GoodSiegel.Data.measured_induction, BMSZ.Theory.GoodSiegel.Data.measured_unitary}
+  \leanok
+  \uses{prop:mi_exact_gram,lem:mi_read_tensor,thm:mi_action}
+  Retain the points and weights of
+  Proposition~\ref{prop:mi_exact_gram}. Let $U$ be any
+  neighbourhood of the table $(s_{z_j}(k_i))_{i,j}$ in the
+  finite product of copies of $V$. For each $\epsilon>0$
+  there are lists $a_{ij}$ with $(v_{a_{ij}})_{i,j}\in U$
+  and an $R\geq0$ such that
+  \[
+     \left|Q(z_j,z_l)-
+        \sum_i w_i C_{\mathbf r}(a_{ij},a_{il})\right|<\epsilon
+        \qquad(j,l\in J)
+  \]
+  whenever the list $\mathbf r$ has the prescribed length and
+  every entry is at least $R$. The residual plan here is the
+  one used for the associated cycle. Requiring this estimate and
+  the measured single and double integrations on that plan leaves
+  the realization relation of Theorem~\ref{thm:mi_action} unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each weighted Gram entry is continuous in the table.
+  Inside $U$, require also that its change be less than
+  $\epsilon/2$ for every entry. This still gives a neighbourhood.
+  Apply the finite product of the dense maps of
+  Lemma~\ref{lem:mi_read_tensor}. With the resulting lists fixed,
+  use the limit there and finiteness of $J\times J$ to bound
+  the second error by $\epsilon/2$ simultaneously. Add the
+  two errors. Finally the cycle witness already specifies its
+  lift plan. Apply the integral and cutoff results to that plan
+  and to the given isomorphism. The converse forgets these
+  additional conclusions.
+\end{proof}

@@ -1,0 +1,74 @@
+\chapter{Skew coordinates from the classical space}
+\label{chap:gi_tube_basis}
+
+\begin{lemma}[Positive basis and signs]
+  \label{lem:gi_tube_gram}
+  \uses{def:gi_tube_standard,lem:gi_quat_lines}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.exists_basis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.negative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.square, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.orthogonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.projection, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower_entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.upper_entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower_e, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.upper_e, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower_J, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.upper_J, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower_S, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.upper_S}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.combine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.upper_combine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower_combine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.size, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.reconstruct, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.pairing, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower_star, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.upper_star, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.pairing_J}
+  \leanok
+  For the large group of the $\mathrm C^*$ problem choose
+  $e_j$ orthonormal in the positive grade for
+  $h(v,w)=B(Lv,Jw)$. Define
+  \[
+       (Pv)_j=\mathrm i B(v,Je_j),\qquad
+       (Tv)_j=\mathrm i B(v,e_j).
+  \]
+  Then $v=\sum_j((Tv)_j Je_j+(Pv)_j e_j)$.
+  The two constants in Definition~\ref{def:gi_tube_standard}
+  are $\lambda=-\mathrm i$ and $\mu=\mathrm i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The large space has $\epsilon=1$ and $d=-1$, so
+  $J^2=-1$, $Le_j=\mathrm i e_j$, and $Je_j$ is in the
+  negative grade. Orthogonality and isotropy give
+  $Pe_j=TJe_j$ equal to the $j$th coordinate vector, and
+  $PJe_j=Te_j=0$. Thus the displayed sum is a right
+  inverse, hence an inverse by the grade dimensions.
+  Substitute it in $B$ and use symmetry to obtain $\lambda$.
+  Since $PJv=-\overline{Tv}$ and $TJv=\overline{Pv}$,
+  the second constant follows.
+\end{proof}
+
+\begin{proposition}[The compact inverse translate]
+  \label{prop:gi_tube_basis}
+  \uses{lem:gi_tube_gram,def:gi_tube_frame}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.onPlane, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.negative_of_lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.plane_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.plane_bijective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.coordinates, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.frame, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.basis_lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.standard}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.identify, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.identify_lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.blockMap, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.intertwine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.character, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.top, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.bottom, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.Z, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.lower_unit, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.quotient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.translate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.project, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.negative_part, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.isotropic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.skew}
+  \leanok
+  The restriction of $P$ identifies the actual isotropic
+  space $X$ with $\mathbb C^{2n}$. Use its inverse as basis.
+  For compact $x$ let $A(x),B(x)$ be the $T,P$ blocks
+  of the inverse translate in this basis. Then
+  $\det B(x)=\det_+(x)^{-1}$ and the graph matrix
+  $Z(x)=A(x)B(x)^{-1}$ is skew symmetric.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If $Pv=0$ then $Sv=-v$. On $X$ the map $v\mapsto v+Sv$
+  to the positive grade is injective. This proves injectivity
+  of $P$ on $X$, and the dimensions agree. Since the compact
+  action commutes with $S$, the positive block $B(x)$ is
+  conjugate to the action of $x^{-1}$ on the positive grade.
+  Finally $(Z(x)v,v)$ belongs to $x^{-1}X$ for every $v$.
+  Pair two such vectors by the first Gram identity and use
+  isotropy to get $Z(x)v\cdot w+v\cdot Z(x)w=0$.
+\end{proof}
+
+\begin{corollary}[The scalar bound in positive coordinates]
+  \label{cor:gi_tube_matched}
+  \uses{prop:gi_tube_basis,thm:gi_tube_standard}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GradeBasis.adapted, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.CoordinateData, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.standard, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.coordinate_bounds}
+  \leanok
+  In the preceding coordinates the compact polynomial
+  picture with its compact classification implies the
+  scalar bound $k+1$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The adapted basis and both Gram identities follow from
+  Proposition~\ref{prop:gi_tube_basis} and
+  Lemma~\ref{lem:gi_tube_gram}. Apply
+  Theorem~\ref{thm:gi_tube_standard}.
+\end{proof}
