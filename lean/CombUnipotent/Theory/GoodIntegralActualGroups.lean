@@ -25,6 +25,7 @@ def core : LocalData :=
     howePairs := {P | ∃ s z w, (OscillatorChoice.models b).pair s z w ∧
       P = (OscillatorChoice.models b).dualPair s z w}
     globalizations := ∅
+    oscillatorTests := ∅
     orbitFrames := fun _ ↦ ∅
     fullLifts := fun _ ↦ ∅
     siegel := ∅ }

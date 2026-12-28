@@ -17,6 +17,7 @@ import CombUnipotent.Fock.CovariantRealization
 import CombUnipotent.Unitary.LiftInputs
 import CombUnipotent.Unitary.Series
 import CombUnipotent.Analysis.OpenCellRallisSequence
+import CombUnipotent.Theory.GoodIntegralOscillatorProblem
 import CombUnipotent.Theory.SmoothGlobalization
 
 /-!
@@ -63,6 +64,7 @@ structure LocalData where
     fun _ _ _ _ ↦ ∅
   siegel : Set SiegelProblem := ∅
   globalizations : Set Stage := ∅
+  oscillatorTests : Set GoodIntegral.OscillatorChoice.Rallis.Problem := ∅
 
 /-- Only the actual continuous characters modulo the real Weyl group
 are used to separate split parameters. -/
@@ -136,6 +138,9 @@ class LocalAssumptions (D : LocalData) : Prop where
   rallis : ∀ P ∈ D.siegel, P.Rallis
   /-- Smooth vectors of a given unitary globalization on this real group. -/
   smoothVectors : ∀ S ∈ D.globalizations, GoodSobolev.Globalization S
+  /-- The compact test for one specified pair of covers. The positivity
+  of the Haar quotient, its kernel and Lemma 7.9(e) are derived separately. -/
+  oscillatorModel : ∀ P ∈ D.oscillatorTests, P.Model
 
 theorem LocalAssumptions.globalization {D : LocalData} [LocalAssumptions D]
     (S : Stage) (h : S ∈ D.globalizations) : GoodSobolev.Globalization S :=
