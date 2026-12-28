@@ -1,5 +1,6 @@
 import CombUnipotent.Analysis.IntegralCycleFamilySections
 import CombUnipotent.Analysis.OpenCellCompactTenFamily
+import CombUnipotent.Analysis.OpenCellRallisFactors
 
 /-! # The exact real-form indices of the Rallis decomposition -/
 
@@ -35,22 +36,6 @@ variable {E U : Type}
   [IsUniformAddGroup E] [CompleteSpace E] [T2Space E] [FirstCountableTopology E]
   [IsUniformAddGroup U] [CompleteSpace U] [T2Space U] [FirstCountableTopology U]
   {ρ : AG.G →* (E →L[ℂ] E)} {σ : AG.G → U →L[ℂ] U} {B : Pairing E U}
-
-/-- The two characters in Lemma 7.9(a), or the single character in
-(b) and (c). The quotient in (d) has its own signature set. -/
-abbrev Characters (s : Kind) := Fin (if s = .B ∨ s = .D then 2 else 1)
-
-theorem characters_card (s : Kind) :
-    (Fintype.card (Characters s) : ℤ) = doubleFactor s := by
-  cases s <;> simp [Characters,doubleFactor]
-
-abbrev Lower (xs : DualPart) := ↥(signatures .Cstar (xs.sum - 2))
-
-/-- All and only the even signatures of the residual dimension occur.
-This includes the zero signature when the original dimension is two. -/
-theorem lower_signatures (n : Signs) :
-    n ∈ signatures .Cstar (xs.sum - 2) ↔ n.1 + n.2 = xs.sum - 2 ∧ bothEven n := by
-  simp [quaternionic]
 
 attribute [local instance] StarExact.full_smul
 
