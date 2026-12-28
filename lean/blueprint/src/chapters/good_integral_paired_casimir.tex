@@ -1,0 +1,68 @@
+\chapter{The paired unitary Casimir and the two walls}
+\label{chap:gi_paired_casimir}
+
+\begin{lemma}[The twisted polynomial Casimir]
+  \label{lem:gi_paired_value}
+  \uses{lem:gi_fischer_adj,lem:gi_compact_pair,lem:sg_tube_axis}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.sum_fields, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.field_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.compose_entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.bracket_entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.bracket, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.act, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.part, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.operator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.piece, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.eigen}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.roots, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.root_sum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.contributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.value_split, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.gap, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.up, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.down, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.both, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.adjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.self, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.preserves}
+  \leanok
+  In the notation of Lemma~\ref{lem:gi_compact_pair} put
+  \[
+       T_{rt}=E_{rt}-(a+n)\delta_{rt},\qquad
+       C_a=\sum_{r,t}T_{rt}T_{tr}.
+  \]
+  The determinant twist removes both the common polynomial
+  shift $a$ and the label shift $n$. The operator $C_a$ is
+  Fischer symmetric. On a polynomial highest vector of repeated
+  weight $x+a$ its eigenvalue is
+  \[
+       c(x)=2\sum_j (x_j-n)^2+
+         4\sum_{j<k}(x_j-x_k).
+  \]
+  For adjacent $x,y=x+e_i$,
+  \[
+      c(y)-c(x)+2=4(x_i-2i),\qquad
+      c(x)-c(y)+2=-4(x_i-2i-1).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The adjoint of $T_{rt}$ is $T_{tr}$.
+  On a single matrix entry one calculates
+  $[E_{rt},E_{tr}]=E_{rr}-E_{tt}$, which extends by the
+  product rule. On the highest vector, diagonal terms give
+  squares, and terms with distinct rows in the same pair
+  vanish. For different pairs only the order with the raising
+  field on the left contributes. The bracket gives $x_j-x_k$
+  for each of the four choices of rows. The coefficient of
+  $x_j$ in $\sum_{j<k}(x_j-x_k)$ is $n-1-2j$.
+  Taking the difference gives the stated increments.
+\end{proof}
+
+\begin{proposition}[The two polynomial passages]
+  \label{prop:gi_paired_passage}
+  \uses{lem:gi_paired_value,prop:gi_compact_tensor}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.edge, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.jump, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.skew, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.coefficient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.mirror, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.twice, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.order, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.reversed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.wall, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.Passage, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.passage, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Casimir.passages}
+  \leanok
+  Let $J_i(p)=C_a(Z_i p)-Z_i C_a(p)+2 Z_i p$ and
+  $x^\vee_j=2n-x_{n-1-j}$. When
+  $(x_i-2i)(x_i-2i-1)\ne0$, the row-stable span of $J_i(p)$
+  contains the adjacent highest polynomial $q$. The same
+  assertion holds for the reversed adjacent pair
+  $y^\vee,x^\vee$ at $n-1-i$, using its own common shift.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Moving the Casimir across the Fischer pairing gives
+  $(q\mid J_i(p))=4(x_i-2i)(q\mid Z_i p)$.
+  The last factor is nonzero by the Pfaffian calculation.
+  The commutator preserves skew polynomials, so apply
+  Lemma~\ref{lem:gi_compact_project}. For the reversed pair
+  the corresponding first factor is $-4(x_i-2i-1)$.
+\end{proof}
+
+The positive shift $+2$ in $J_i$ fixes the orientation.
+On a scalar line of weight $m$ the raising factor divided by
+four is $m+n$, consistent with
+Proposition~\ref{prop:gi_quat_derivative}.

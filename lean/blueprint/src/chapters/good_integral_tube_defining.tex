@@ -1,0 +1,90 @@
+\chapter{The skew graph in the defining representation}
+\label{chap:gi_tube_defining}
+
+\begin{definition}[Adapted isotropic basis]
+  \label{def:gi_tube_frame}
+  \uses{def:sg_graph_frame,def:gi_tube_picture}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.move}
+  \leanok
+  Choose a basis of the actual isotropic space and two
+  projections in the defining representation. Denote the
+  upper and lower blocks of the inverse translate by
+  $A(g),B(g)$. The lower projection is the positive grade.
+  At compact $x$ require
+  \[
+      A(x)=Z(x)B(x),\qquad
+      \det B(x)=\chi(x)^{-1},\qquad \chi=\det_+ .
+  \]
+  Set $T=A(xg)B(x)^{-1}$ and $S=B(xg)B(x)^{-1}$.
+\end{definition}
+
+\begin{lemma}[The parabolic phase]
+  \label{lem:gi_tube_phase}
+  \uses{def:gi_tube_frame,lem:sg_tube_axis,lem:sg_graph_eval}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.volume, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.invertible, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.ratio, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.determinant, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.norm, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.reciprocal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.phase, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.normalization, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.evaluate}
+  \leanok
+  Write $xg=py$ with $p$ in the parabolic and $y$
+  compact. Then $d=\det S$ is nonzero and
+  \[
+    TS^{-1}=Z(y),\qquad
+    \chi(y)=\chi(x)|d|/d,\qquad
+    (\tau(g)f)(x)=|d|^{-n}f(y).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  In both blocks the parabolic element contributes the
+  same right factor on the isotropic basis. In particular
+  \[
+     d=\chi(y)^{-1}\det_X(p^{-1})\chi(x).
+  \]
+  The middle determinant is positive by quaternionic
+  linearity and the outer characters have absolute value one.
+  Thus $|d|=\det_X(p^{-1})$. The normalized inducing
+  character is $|\det_X p|^n$, as required.
+\end{proof}
+
+\begin{proposition}[The graph derivative from the two blocks]
+  \label{prop:gi_tube_blocks}
+  \uses{lem:gi_tube_phase,lem:sg_graph_blocks,def:gi_arc_real}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.root, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.sandwich, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.shift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.Blocks, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.block_tangent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.above, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.below, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.denominator, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.quotient_velocity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.arc, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Adapted.arcs}
+  \leanok
+  Put $E=E_{uv}-E_{vu}$ for the two rows of pair $i$.
+  Suppose the derivative at zero of the inverse path
+  in the defining representation is
+  \[
+      \begin{pmatrix}0&-\overline c E\\c E&0\end{pmatrix}.
+  \]
+  Then the real graph path of Definition~\ref{def:gi_arc_real}
+  exists for $i,c$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The blocks start at $T=Z(x)$ and $S=1$, with velocities
+  $-\overline c E$ and $c E Z(x)$.
+  Jacobi's formula gives $d'=-2cZ_{uv}$.
+  The quotient derivative is
+  $-\overline c E-c Z E Z$, with entries
+  \[
+     -\overline c E_{rs}+
+       c(Z_{ur}Z_{vs}-Z_{vr}Z_{us}).
+  \]
+  Lemma~\ref{lem:gi_tube_phase} gives the phase and value
+  identities without differentiating a choice of compact
+  representative.
+\end{proof}
+
+\begin{corollary}[A bound from the defining representation]
+  \label{cor:gi_tube_defining}
+  \uses{prop:gi_tube_blocks,cor:gi_arc_length}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.DefiningData, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.graph_data, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.defining_bounds}
+  \leanok
+  The compact polynomial classification, unitary congruences
+  and the indicated real blocks in an adapted basis suffice
+  for the bound $k+1$ for the $\mathrm C^*$ problem.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:gi_tube_blocks} to supply
+  the paths in Corollary~\ref{cor:gi_arc_length}.
+\end{proof}

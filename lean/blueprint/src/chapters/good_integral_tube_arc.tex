@@ -1,0 +1,111 @@
+\chapter{Extracting the two real graph derivatives}
+\label{chap:gi_tube_arc}
+
+\begin{lemma}[Differentiating the normalized determinant]
+  \label{lem:gi_arc_factor}
+  \uses{lem:sg_graph_blocks,prop:gi_skew_vector}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.rate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.rate_product, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.rate_combine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.factor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.unit, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.drift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.jacobian}
+  \leanok
+  Let $d(0)=1$, $d'(0)=-2z$ and put
+  \[
+   F_{n,a}(d)=|d|^{-n}(|d|/d)^{-a-n}.
+  \]
+  Then $\frac{d}{dt}F_{n,a}(d(t))$ at zero equals
+  $-az+(a+2n)\overline z$.
+  For polynomial factors the derivative is the sum of partial
+  derivatives evaluated at the initial point, weighted by the
+  corresponding coordinate velocities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The derivative of $|d|$ at zero is
+  $-(z+\overline z)$. Hence that of $|d|/d$ is
+  $z-\overline z$. The product and integral power rules give
+  the formula. The polynomial assertion follows by induction
+  on addition and multiplication by a variable.
+\end{proof}
+
+\begin{lemma}[Extraction of the complex direction]
+  \label{lem:gi_arc_complex}
+  \uses{lem:gi_arc_factor,prop:gi_skew_vector}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.half, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.cross, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.at_entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.field_value, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.rate_skew, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.variation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.velocity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.together, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.change_factor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.extract, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Variation.derivative}
+  \leanok
+  Let $u,v$ denote the two rows of pair $i$, set
+  $C_{rs}=Z_{ur}Z_{vs}-Z_{vr}Z_{us}$ for a skew matrix $Z$,
+  and fix an arbitrary matrix $Y$. Suppose
+  \[
+     d_c(0)=1,\quad d_c'(0)=-2cZ_{uv},\qquad
+     W_c(0)=Z,\quad W_c'(0)=c C+\overline cY.
+  \]
+  For a skew polynomial $p$, let $w_c$ be the derivative
+  at zero of $F_{n,a}(d_c)p(W_c/2)$. Then
+  \[
+       w_1-\mathrm i w_{\mathrm i}
+          = 2(D_{a,i}p)(Z/2).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displayed combination cancels the terms proportional
+  to $\overline c$. The factor in Lemma~\ref{lem:gi_arc_factor}
+  contributes $-2aZ_{uv}p(Z/2)$. The remaining derivative
+  is $\sum_{r,s} C_{rs}(\partial_{rs}p)(Z/2)$.
+  Since $\partial_{sr}p=-\partial_{rs}p$, this is
+  $2(Q_{uv}p)(Z/2)$.
+\end{proof}
+
+\begin{definition}[Real graph paths]
+  \label{def:gi_arc_real}
+  \uses{def:gi_tube_picture}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.reflected, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.negative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.graph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Arc, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Arcs}
+  \leanok
+  A real graph path for $i,c$ consists of a continuous
+  one-parameter subgroup $g_c$ and, for each compact $x$,
+  compact representatives $y_c(t)$ and scalars $d_c(t)$.
+  Write $\chi=\det_+$, $Z=Z(x)$, $W_c(t)=Z(y_c(t))$.
+  Require the first derivatives of Lemma~\ref{lem:gi_arc_complex}
+  with $Y=E_{vu}-E_{uv}$, together with
+  \[
+    \chi(y_c)=\chi(x)|d_c|/d_c,\qquad
+    (\tau(g_c)f)(x)=|d_c|^{-n} f(y_c)
+  \]
+  for every section $f$.
+\end{definition}
+
+\begin{proposition}[First derivatives of the induced action]
+  \label{prop:gi_arc_first}
+  \uses{def:gi_arc_real,lem:gi_arc_complex,cor:good_integral_native,thm:good_integral_product}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.skew_orientation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.graph_orientation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.star_derivative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.scalar_tangent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.weight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.point, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.hit, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.graph_boosts}
+  \leanok
+  The real graph paths imply the noncompact first derivative
+  condition of Definition~\ref{def:gi_tube_picture}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The equivariance identities give the scalar factor $F_{n,a}$
+  after extracting the fixed determinant power at $x$.
+  In the conjugated model choose the paths with parameters
+  $\overline c$. Their conjugate coordinates obey the same
+  equations since $Y$ is real. Smoothness of the induced
+  action gives weak derivative vectors, whose compact values
+  follow by testing against point evaluations. Apply
+  Lemma~\ref{lem:gi_arc_complex}. Injectivity of compact
+  restriction identifies the linear combination of the two
+  vectors with twice the required polynomial section.
+\end{proof}
+
+\begin{corollary}[Length in graph coordinates]
+  \label{cor:gi_arc_length}
+  \uses{prop:gi_arc_first,prop:gi_motion_rows,thm:gi_tube_series}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.compactModel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.GraphData, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.register, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.graph_bounds}
+  \leanok
+  The compact type classification, unitary congruences and
+  real graph paths in a polynomial picture imply the bound
+  $k+1$ for the registered $\mathrm C^*$ problem.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Propositions~\ref{prop:gi_arc_first} and~\ref{prop:gi_motion_rows}
+  supply the two differential properties in
+  Theorem~\ref{thm:gi_tube_series}.
+\end{proof}

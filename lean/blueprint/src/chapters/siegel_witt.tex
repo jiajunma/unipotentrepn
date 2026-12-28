@@ -1,0 +1,97 @@
+\chapter{The compact graph from a basis of the null plane}
+\label{chap:siegel_witt}
+
+The ambient block coordinates of Chapter~\ref{chap:siegel_block}
+can be constructed on the given doubled space. Let $X$ be
+its Siegel plane and let $L^2=1$. We use $J_R$ for the
+antilinear structure, reserving $J$ for the matrix of the
+compact bilinear form.
+
+\begin{lemma}[The two projections]
+  \label{lem:sg_witt_basis}
+  \lean{BMSZ.Theory.SiegelWitt.Basis, BMSZ.Theory.SiegelWitt.Basis.read, BMSZ.Theory.SiegelWitt.Basis.frame, BMSZ.Theory.SiegelWitt.Basis.decompose, BMSZ.Theory.SiegelWitt.Basis.left, BMSZ.Theory.SiegelWitt.Basis.right, BMSZ.Theory.SiegelWitt.Basis.top, BMSZ.Theory.SiegelWitt.Basis.bottom, BMSZ.Theory.SiegelWitt.Basis.upper, BMSZ.Theory.SiegelWitt.Basis.lower}
+  \lean{BMSZ.Theory.SiegelWitt.Basis.move, BMSZ.Theory.SiegelWitt.Basis.bilinear, BMSZ.Theory.SiegelWitt.Basis.hermitian}
+  \uses{lem:sg_seed_real,lem:sg_block_real}
+  \leanok
+  Choose a weight basis $e$ of $X$ with
+  \[
+    B(Le x,e y)=2x^tJy,\qquad
+    B(Le x,J_R e y)=2x^t\bar y .
+  \]
+  The coordinates $(v_+,v_-)=(x+y,x-y)$ of
+  $v=e x+Le y$ have the two Gram matrices of
+  Lemma~\ref{lem:sg_block_real}. In these coordinates
+  $L$ has blocks $1,-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:sg_seed_real}, $X\oplus LX$ is the whole
+  space. Project $v$ and $Lv$ onto $X$ along $LX$ and read
+  the results in the basis $e$. Only the cross terms survive
+  in either pairing since $X$ and $LX$ are isotropic and
+  $J_R$-stable. The factor two makes both projections of $e$
+  have unit lengths.
+\end{proof}
+
+\begin{lemma}[Compact matrices]
+  \label{lem:sg_witt_compact}
+  \lean{BMSZ.Theory.SiegelWitt.Basis.block, BMSZ.Theory.SiegelWitt.Basis.rotation, BMSZ.Theory.SiegelWitt.Basis.compact, BMSZ.Theory.SiegelWitt.Basis.metric_blocks, BMSZ.Theory.SiegelWitt.Basis.top_e, BMSZ.Theory.SiegelWitt.Basis.bottom_e}
+  \lean{BMSZ.Theory.SiegelWitt.Isometry, BMSZ.Theory.SiegelWitt.duality, BMSZ.Theory.SiegelWitt.isometry, BMSZ.Theory.SiegelWitt.Isometry.adjoint, BMSZ.Theory.SiegelWitt.Isometry.mul, BMSZ.Theory.SiegelWitt.Isometry.volume}
+  \lean{BMSZ.Theory.SiegelWitt.Basis.up, BMSZ.Theory.SiegelWitt.Basis.down, BMSZ.Theory.SiegelWitt.Basis.Z, BMSZ.Theory.SiegelWitt.Basis.real, BMSZ.Theory.SiegelWitt.Basis.graph, BMSZ.Theory.SiegelWitt.Basis.model, BMSZ.Theory.SiegelWitt.Basis.graded, BMSZ.Theory.SiegelWitt.Basis.balanced}
+  \uses{lem:sg_witt_basis,def:sg_graph_frame}
+  \leanok
+  For $a\in K$ let $U(a),V(a)$ be the two projections
+  of $a^{-1}e$. Both are unitary and preserve $J$. Hence
+  \[
+      Z(a)=U(a)V(a)^*,\qquad U(a)=Z(a)V(a),\qquad
+      |\det V(a)|=1 .
+  \]
+  In particular $Z(a)^\sharp=Z(a)^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply invariance of the two pairings first to $v,w$ and
+  then to $Lv,w$. Since $a$ commutes with $L$, adding
+  and subtracting the resulting equations proves invariance
+  on each summand. Both projections of $e$ are the identity.
+  The two matrix identities for either block $Y$ are
+  $Y^*Y=1$ and $Y^\sharp Y=1$.
+\end{proof}
+
+\begin{lemma}[Conjugation]
+  \label{lem:sg_witt_conjugate}
+  \lean{BMSZ.Theory.SiegelWitt.Basis.conjugate, BMSZ.Theory.SiegelWitt.Basis.conjugate_e, BMSZ.Theory.SiegelWitt.Basis.value, BMSZ.Theory.SiegelWitt.Basis.reality, BMSZ.Theory.SiegelWitt.Basis.anti, BMSZ.Theory.SiegelWitt.Basis.orthonormal}
+  \uses{lem:sg_witt_basis}
+  \leanok
+  The action of $J_R$ on each block is $x\mapsto J^{-1}\bar x$
+  and $J^*=J^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $J_Re x=e c(x)$. The two pairings on $X$ imply
+  $Jc(x)=\bar x$. Use commutation with $L$ to get the same
+  formula on the two projections. The metric is conjugated by
+  $J_R$, so $J^{-1}$ is unitary.
+\end{proof}
+
+\begin{theorem}[Reduction to the null basis and compact data]
+  \label{thm:sg_witt_rows}
+  \lean{BMSZ.Theory.SiegelWitt.Basis.Actions, BMSZ.Theory.SiegelWitt.Basis.chart, BMSZ.Theory.SiegelWitt.Row, BMSZ.Theory.SiegelWitt.rank}
+  \lean{BMSZ.Theory.SiegelWitt.compactData, BMSZ.Theory.SiegelWitt.quaternionData, BMSZ.Theory.SiegelWitt.Data, BMSZ.Theory.SiegelWitt.blocks, BMSZ.Theory.SiegelWitt.transitions, BMSZ.Theory.SiegelWitt.bounds, BMSZ.Theory.SiegelWitt.rallis, BMSZ.Theory.SiegelWitt.exact_length}
+  \uses{lem:sg_witt_compact,lem:sg_witt_conjugate,thm:sg_block_rows}
+  \leanok
+  With $q=k/2$ the matrix size is $2q+1$ for
+  $C,\widetilde C$ and $2q$ for $D^*$. Given the null
+  basis, compact multiplication and differentiation,
+  local smoothness and compact spectral inputs, the
+  length bounds of Theorem~\ref{thm:sg_block_rows} hold.
+  Closed images again give exact lengths and Rallis comparisons.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Twice the size of the basis equals the dimension of the
+  given doubled space. Substitute the three row dimensions.
+  Lemmas~\ref{lem:sg_witt_compact} and~\ref{lem:sg_witt_conjugate}
+  give the graph and unitary normalizations. The two Gram
+  identities and grading follow from Lemma~\ref{lem:sg_witt_basis}.
+\end{proof}

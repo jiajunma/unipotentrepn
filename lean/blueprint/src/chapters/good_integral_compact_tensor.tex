@@ -1,0 +1,75 @@
+\chapter{The compact tensor rule on skew polynomials}
+\label{chap:gi_compact_tensor}
+
+\begin{lemma}[Simultaneous highest vectors]
+  \label{lem:gi_compact_pair}
+  \uses{thm:gi_pf_positive}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Model, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Model.ne, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Model.skew, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Model.highest, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Model.unit, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Model.mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.column, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.flag_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.of_column, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Model.extend}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.strip, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.build, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Adjacent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.liftWeight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.under, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Adjacent.lower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Adjacent.upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.recover, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.shift_exists, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Adjacent.realize, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Adjacent.pair}
+  \leanok
+  Let $x$ and $y=x+e_i$ be decreasing integral $n$-tuples,
+  with indices beginning at zero. There is an integer $a$ and
+  highest polynomials $p,q$ of repeated weights $x+a,y+a$
+  such that $\Re(\partial_{D_i}q\mid p)>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take $a$ large enough that
+  $u_j=x_j+a-\mathbf{1}_{j<i}$ is nonnegative.
+  Dominance of $y$ ensures dominance of $u$ at the cut.
+  Strip the first column recursively to realize $u$ by a product
+  $f$ of principal Pfaffians. Set $p=\varphi_i f$,
+  $q=\varphi_{i+1} f$. The row product rule gives their
+  highest weights. The conclusion follows from
+  Theorem~\ref{thm:gi_pf_positive}.
+\end{proof}
+
+\begin{lemma}[Algebraic Fischer projection]
+  \label{lem:gi_compact_project}
+  \uses{lem:gi_fischer_adj,prop:gi_skew_line}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.Matches, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.determine, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.gram, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.agrees, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.exists_match, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.preserve_degree, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.cutoff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.Matches.eigen, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.Stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Proj.stable_match}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.detect, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.skewSpace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.at_entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.skew_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.detect'}
+  \leanok
+  Let $U$ be any complex subspace stable under the row fields
+  $E_{rt}$. Suppose a highest Pfaffian product $p$ pairs
+  nontrivially with some skew polynomial $q$ in $U$.
+  Then $p\in U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect $U$ with the skew subspace and the space of degree at
+  most $\deg q$. Both are stable by the commutator identity and
+  the monomial derivative rule. On the resulting finite-dimensional
+  space the Gram map against a basis is injective by positivity,
+  hence surjective. Project $p$ onto this space using that map.
+  Moving each field to the other side by its transpose shows that
+  the projection satisfies the same highest equations. It is
+  nonzero by the test against $q$, so the highest-line uniqueness
+  theorem makes it a nonzero multiple of $p$.
+\end{proof}
+
+\begin{proposition}[Two adjacent polynomial inclusions]
+  \label{prop:gi_compact_tensor}
+  \uses{lem:gi_compact_pair,lem:gi_compact_project}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.entry, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.skew_coefficient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Adjacent.tensor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Compact.Adjacent.both}
+  \leanok
+  For the simultaneous vectors of Lemma~\ref{lem:gi_compact_pair},
+  put $Z_i=X_{(i,0),(i,1)}-X_{(i,1),(i,0)}$.
+  In any row-stable subspace $U$,
+  \[
+     Z_i p\in U\ \Longrightarrow\ q\in U,\qquad
+     \partial_{D_i}q\in U\ \Longrightarrow\ p\in U.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The skew equations give $(q\mid Z_i p)=2(\partial_{D_i}q\mid p)$.
+  The pairings needed in the two directions are therefore
+  nonzero. Both test vectors depend only on the skew part,
+  so Lemma~\ref{lem:gi_compact_project} applies.
+\end{proof}
+
+These are algebraic inclusions. The comparison with the
+normalized principal series additionally uses the determinant
+twist and the relation between multiplication and the
+infinitesimal action.

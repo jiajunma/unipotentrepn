@@ -1,0 +1,77 @@
+\chapter{The Pfaffian test for the quaternionic transition}
+\label{chap:gi_pf}
+
+\begin{lemma}[Actual principal Pfaffians]
+  \label{lem:gi_pf_normalized}
+  \uses{lem:gi_skew_leading,prop:gi_skew_line}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.product_rule, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.field_at_sum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.field_at_C, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.factor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.term, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.eps, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.raw, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.cancel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.duplicate}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.lift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.sign_one, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.special, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.evaluate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.nonzero}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.variation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.support, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.antisymmetric, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.alternating, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.at_variable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.replace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.at_pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.at_factor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.at_term, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.at_alternant}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.in_range, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.relative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.inclusion, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.initial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.minor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.formula, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.laws, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.ne, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.principal}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.exponent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.exponent_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.last_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.next, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.has_coefficient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.principalPfaffian, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.coefficient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.present, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.field_scale, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.preserve, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.normalized, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.minors, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.unit}
+  \leanok
+  For $0\le j\le n$, take the first $j$ ordered pairs of rows.
+  Antisymmetrize their product of distinguished coordinates,
+  \[
+     P_j=\sum_{\sigma\in S_{2j}}\operatorname{sgn}(\sigma)
+       \prod_{a<j}X_{\sigma(a,0),\sigma(a,1)}.
+  \]
+  Normalizing the coefficient of $\prod_{a<j}D_a$ to one gives
+  the principal Pfaffian $\varphi_j$ of $X-X^{\mathsf t}$.
+  It depends only on the skew part and has determinant weight
+  on these rows. We have $\varphi_0=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set each $D_a=1$ and the other entries to zero.
+  The surviving permutations permute the ordered pairs,
+  so their signs are squares. The identity term survives.
+  Differentiating the sum by $\partial_{uv}+\partial_{vu}$,
+  interchange the two labels of the differentiated pair.
+  The derivative of that factor is unchanged and the sign reverses.
+  This proves the skew equations.
+
+  The field $E_{rt}$ replaces the unique occurrence of $t$ by $r$
+  when $t$ is in the prescribed rows. The alternant with repeated
+  label vanishes by a transposition. Thus the off-diagonal fields
+  inside these rows annihilate $P_j$, and every diagonal field
+  there has eigenvalue one. Variables involving other rows do
+  not occur. Lemma~\ref{lem:gi_skew_leading} and the row weights
+  identify the unique maximal monomial as $\prod_{a<j}D_a$.
+  Its coefficient is therefore nonzero.
+\end{proof}
+
+\begin{theorem}[Positive polynomial coefficient]
+  \label{thm:gi_pf_positive}
+  \uses{lem:gi_pf_normalized,prop:gi_skew_line,cor:gi_skew_positive}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.variation_field, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.skew_partial, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.raising, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.degree, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.previous, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.derivative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.strictly_positive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Skew.Pf.nonvanishing}
+  \leanok
+  For each $0\le i<n$ one has
+  $\partial_{D_i}\varphi_{i+1}=\varphi_i$.
+  For every product $p$ of principal Pfaffians, including the
+  empty product,
+  \[
+    \Re\bigl(\partial_{D_i}(\varphi_{i+1}p)
+         \mid \varphi_i p\bigr)>0.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Direct differentiation gives
+  \[
+    [\partial_{ab},E_{rt}]
+        =\delta_{ra}\partial_{tb}+\delta_{rb}\partial_{at}.
+  \]
+  With $a=(i,0)$ and $b=(i,1)$, the correction terms vanish
+  for the raising fields by support. On the two diagonal fields
+  of the last pair they lower the weights by one.
+  Thus the derivative has the same skew, raising and weight
+  equations as $\varphi_i$. Proposition~\ref{prop:gi_skew_line}
+  gives proportionality. The distinguished coefficients on both
+  sides equal one by the monomial derivative rule. Apply
+  Corollary~\ref{cor:gi_skew_positive}.
+\end{proof}
+
+This proves the nonvanishing calculation in the polynomial model.
+Comparison with the actual Lie derivatives on the induced series
+is a separate step.

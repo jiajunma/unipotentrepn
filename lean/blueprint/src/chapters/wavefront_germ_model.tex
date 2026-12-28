@@ -1,0 +1,170 @@
+\chapter{The character calculation on the constructed sections}
+\label{chap:wavefront_germ_model}
+
+Fix an available row of Theorem~\ref{thm:gi_by_family}.
+Write $H$ for the group of the preceding row, $G$ for the group
+on which the smaller parabolic acts and $K$ for its maximal
+compact subgroup. Let $\iota:H\to G$ be the middle embedding,
+$B$ the subgroup preserving the two null spaces and acting
+trivially on the middle block, and $N$ the lifted unipotent
+radical. Write $\chi_\psi$ for the restriction to $B$ of the
+inducing character on the doubled group.
+
+\begin{lemma}[The embedded Levi]
+  \label{lem:wf_germ_levi}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.action, BMSZ.Theory.WavefrontRow.Incidence.Germs.twist, BMSZ.Theory.WavefrontRow.Incidence.Germs.LeviCover, BMSZ.Theory.WavefrontRow.Incidence.Germs.embed, BMSZ.Theory.WavefrontRow.Incidence.Germs.includeBlock, BMSZ.Theory.WavefrontRow.Incidence.Germs.linearCharacter, BMSZ.Theory.WavefrontRow.Incidence.Germs.modulus, BMSZ.Theory.WavefrontRow.Incidence.Germs.Levi, BMSZ.Theory.WavefrontRow.Incidence.Germs.factor_parabolic}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.lift, BMSZ.Theory.WavefrontRow.Incidence.Germs.lift_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.factor, BMSZ.Theory.WavefrontRow.Incidence.Germs.descendHom, BMSZ.Theory.WavefrontRow.Incidence.Germs.descend_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.diagonal_trivial, BMSZ.Theory.WavefrontRow.Incidence.Germs.kernel, BMSZ.Theory.WavefrontRow.Incidence.Germs.act_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.inducing, BMSZ.Theory.WavefrontRow.Incidence.Germs.inducing_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.middle_action}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.coverModulus, BMSZ.Theory.WavefrontRow.Incidence.Germs.modulus_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.delta, BMSZ.Theory.WavefrontRow.Incidence.Germs.delta_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.delta_pos, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalizedScalar, BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_scalar}
+  \leanok
+  \uses{lem:gi_vector_character,lem:gi_family_good}
+  Let $L$ be the image of $(h,b)\mapsto\iota(h)b$ in $G$.
+  Every member of the parabolic factors as $ln$ with
+  $l\in L$ and $n\in N$. For the genuine preceding action
+  $\pi$ and each natural $\psi$, the formulas
+  \[
+    \sigma_\psi(\iota(h)b)=\chi_\psi(b)\pi(h),
+    \qquad \delta(\iota(h)b)=\Delta_{BN}(b)
+  \]
+  define an action of $L$ and a positive character of $L$,
+  respectively. Here $\Delta_{BN}$ is the modular character
+  in the left covariance convention. The normalized scalar
+  is trivial on $N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two blocks commute. The parabolic decomposition gives
+  the factorization. Suppose $\iota(h)b=1$. Then $h$ acts
+  trivially in the defining representation on the middle
+  space. The natural character is trivial on the diagonal
+  copy of $H$ by the character restriction formula. The
+  product of this diagonal lift of $h$ with the lift of $b$
+  is the image of $h$ on the first factor of the doubled
+  group. The covering compatibility and genuineness of
+  $\pi$ give $\chi_\psi(b)\pi(h)=1$. For the modular
+  character, use the absolute determinant formula on the
+  null space. Since $\iota(h)$ fixes this space pointwise,
+  that determinant is one. Both formulas therefore descend
+  to the image. Positivity follows from nonnegativity and
+  invertibility. On the radical the normalized scalar is a
+  character of $BN$, hence trivial by the radical calculation.
+  This proof allows the full natural character family,
+  including its determinant twists.
+\end{proof}
+
+\begin{proposition}[The actual normalized induction]
+  \label{prop:wf_germ_models}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionAction, BMSZ.Theory.WavefrontRow.Incidence.Germs.translates, BMSZ.Theory.WavefrontRow.Incidence.Germs.leviAction, BMSZ.Theory.WavefrontRow.Incidence.Germs.covariance, BMSZ.Theory.WavefrontRow.Incidence.Germs.Covariant, BMSZ.Theory.WavefrontRow.Incidence.Germs.covariant, BMSZ.Theory.WavefrontRow.Incidence.Germs.Covariant.cover, BMSZ.Theory.WavefrontRow.Incidence.Germs.Covariant.middle, BMSZ.Theory.WavefrontRow.Incidence.Germs.Covariant.small, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalized_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.realization}
+  \lean{BMSZ.Theory.GoodIntegral.rowSource, BMSZ.Theory.GoodIntegral.rowTarget, BMSZ.Theory.GoodIntegral.row_full}
+  \leanok
+  \uses{lem:wf_germ_levi,thm:wind_chosen,thm:gi_vector_model}
+  For each $\psi$ the chosen action on sections is right
+  translation on all weakly smooth functions with values in
+  the preceding representation satisfying
+  \[
+    v(lny)=\delta(l)^{1/2}\sigma_\psi(l)v(y).
+  \]
+  Each such function comes from a unique vector.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the two transformation laws of the vector sections
+  successively to $\iota(h)$ and $b$, then use the trivial
+  action of the radical. This gives the displayed identity.
+  Conversely, take $(h,1)$ and $n=1$ to recover the middle
+  law. For the other law, factor each element of $BN$ into
+  its $B$ and $N$ parts and take $(1,b)$. Multiplicativity
+  of the normalized scalar identifies the resulting factor.
+  Fullness and separation of the chosen evaluations give
+  existence and uniqueness. The evaluations intertwine the
+  target action with right translation.
+\end{proof}
+
+\begin{lemma}[Closedness of the lifted radical]
+  \label{lem:wf_germ_radical}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.closed_squares, BMSZ.Theory.WavefrontRow.Incidence.Germs.closed_lift, BMSZ.Theory.WavefrontRow.Incidence.Germs.upper_closed, BMSZ.Theory.WavefrontRow.Incidence.Germs.radical_closed}
+  \leanok
+  \uses{lem:wf_germ_levi}
+  The chosen lift $N$ of the unipotent radical is closed in $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Its full matrix preimage $H_0$ is closed. Its elements fix
+  the null space pointwise and move each middle vector by
+  an element of the null space. These are closed conditions,
+  since the latter space is finite dimensional.
+  The canonical lift consists of the squares in $H_0$ and is
+  a subgroup by the two-step unipotent calculation. The matrix
+  kernel has at most two elements, so at most two translates
+  of this subgroup cover $H_0$. Exhaust $H_0$ by countably many
+  compact sets and take their images under squaring and the two
+  translations. By Baire one image has interior. The quotient
+  of two elements of that image lies in $N$, so $N$ contains
+  an identity neighborhood in $H_0$. It is open and closed
+  in $H_0$, proving the assertion.
+\end{proof}
+
+\begin{proposition}[Absolute convergence of the normalized constant term]
+  \label{prop:wf_germ_const}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.integrand, BMSZ.Theory.WavefrontRow.Incidence.Germs.integrand_cont, BMSZ.Theory.WavefrontRow.Incidence.Germs.uniform_support, BMSZ.Theory.WavefrontRow.Incidence.Germs.inner_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.joint_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.outer_integrable}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.term, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceTests, BMSZ.Theory.WavefrontRow.Incidence.Germs.term_add, BMSZ.Theory.WavefrontRow.Incidence.Germs.term_smul, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceTests.constant, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceTests.parabolic, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceTests.model, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceTests.formula_iff}
+  \leanok
+  \uses{lem:wf_germ_radical,lem:wf_germ_levi}
+  For continuous compactly supported $f$ and each $l\in L$,
+  \[
+     f^P(l)=\delta(l)^{1/2}
+       \int_K\int_N f(k^{-1}lnk)\,dn\,dk
+  \]
+  converges absolutely, jointly and in the indicated order.
+  Use the given compact measure and a Haar measure on $N$.
+  Assuming the usual preservation of the test function spaces,
+  this defines a complex linear map of those spaces.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If the integrand is nonzero, write $x=k^{-1}lnk$.
+  Then $n=l^{-1}kxk^{-1}$ ranges over the intersection of $N$
+  with the image of $K\times\operatorname{supp} f$ under
+  $(k,x)\mapsto l^{-1}kxk^{-1}$. This intersection is compact
+  by Lemma~\ref{lem:wf_germ_radical}, independently of $k$.
+  The integrand is continuous and supported on the product of
+  $K$ with that compact set. Integrability follows for the
+  product measure and each inner integral, and Fubini gives
+  outer integrability. Apply additivity of both integrals
+  and pull out complex scalars.
+\end{proof}
+
+\begin{theorem}[The projected identity on the chosen sections]
+  \label{thm:wf_germ_actual}
+  \lean{BMSZ.Theory.GoodIntegral.rowCharacter, BMSZ.Theory.GoodIntegral.row_top, BMSZ.Theory.GoodIntegral.Actual.TestSystems, BMSZ.Theory.GoodIntegral.Actual.germAt, BMSZ.Theory.GoodIntegral.Actual.germ_problem, BMSZ.Theory.GoodIntegral.Actual.germSet, BMSZ.Theory.GoodIntegral.Actual.actual_top, BMSZ.Theory.GoodIntegral.Actual.family_of_germs}
+  \leanok
+  \uses{prop:wf_germ_models,prop:wf_germ_const,thm:wf_germ_family,thm:gi_by_family}
+  On every available flag let $\rho_\psi$ be the action of
+  Proposition~\ref{prop:wf_germ_models}. Assume the ordinary
+  trace identity
+  \[
+     \Theta_{\rho_\psi}(f)=\Theta_{\sigma_\psi}(f^P)
+  \]
+  for the indicated pairs and the separate character expansions
+  and local data of Definition~\ref{def:wf_germ_scope}.
+  These imply the projected identity of Theorem~A.3 on
+  the constructed family. With Schmid--Vilonen on its bounded
+  members this supplies the character hypotheses of
+  Theorem~\ref{thm:gi_by_family}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The chosen history supplies the genuine preceding action at
+  the strictly shorter painting. Register precisely the image
+  of $\psi\mapsto(\sigma_\psi,\rho_\psi)$ with the inclusion
+  $L\subset G$ and the constant term above. Both actions, the
+  flag and the source and target real cycles agree with the
+  ones in the character problem by construction. The row
+  bounds give a positive flag dimension at least the second
+  descent column and the middle dimension equals the size
+  of the descent. Thus Theorem~\ref{thm:wf_germ_family}
+  applies to each registered family. Pair the resulting
+  equation with the separate Schmid--Vilonen comparison.
+  The support bounds still come from
+  Lemma~\ref{lem:gi_family_good}. No use of Theorem~10.9 at
+  the current painting enters this comparison.
+\end{proof}

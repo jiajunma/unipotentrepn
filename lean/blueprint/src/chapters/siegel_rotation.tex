@@ -1,0 +1,99 @@
+\chapter{Local smoothness on the compact graph}
+\label{chap:siegel_rotation}
+
+We derive the extension property used in the graph
+differentiation from the full scalar compact model. The
+construction uses the actual compact group and works on
+both components in the orthogonal case.
+
+\begin{lemma}[Right translation]
+  \label{lem:sg_rotation_right}
+  \lean{BMSZ.Theory.SiegelRotation.bijective, BMSZ.Theory.SiegelRotation.split, BMSZ.Theory.SiegelRotation.block, BMSZ.Theory.SiegelRotation.up, BMSZ.Theory.SiegelRotation.down, BMSZ.Theory.SiegelRotation.ext, BMSZ.Theory.SiegelRotation.unit, BMSZ.Theory.SiegelRotation.product, BMSZ.Theory.SiegelRotation.equiv}
+  \lean{BMSZ.Theory.SiegelRotation.preserves, BMSZ.Theory.SiegelRotation.commutes, BMSZ.Theory.SiegelRotation.graded, BMSZ.Theory.SiegelRotation.element, BMSZ.Theory.SiegelRotation.compact, BMSZ.Theory.SiegelRotation.represented, BMSZ.Theory.SiegelRotation.value, BMSZ.Theory.SiegelRotation.inverse}
+  \lean{BMSZ.Theory.SiegelRotation.upper, BMSZ.Theory.SiegelRotation.lower, BMSZ.Theory.SiegelRotation.translate, BMSZ.Theory.SiegelRotation.base, BMSZ.Theory.SiegelRotation.image, BMSZ.Theory.SiegelRotation.coset}
+  \uses{lem:sg_witt_basis,lem:sg_witt_compact}
+  \leanok
+  Let $Y$ preserve the two compact forms. There is an element
+  $k(Y)\in K$ with blocks $1,Y$. It satisfies
+  \[
+     Z(1)=1,\qquad Z(a k(Y))=Z(a)Y .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse to the map $(v_+,v_-)$ uses the half-sum and
+  half-difference. Thus the two prescribed blocks define a
+  linear automorphism. They preserve $B$ and $B(-,J_R-)$,
+  hence commute with $J_R$, and they commute with $L$.
+  Lift to the given compact group. Under right translation
+  the blocks of $a^{-1}e$ become $U(a),Y^*V(a)$.
+\end{proof}
+
+\begin{lemma}[Fibers and values]
+  \label{lem:sg_rotation_fiber}
+  \lean{BMSZ.Theory.SiegelRotation.graph, BMSZ.Theory.SiegelRotation.same, BMSZ.Theory.SiegelRotation.stabilizer, BMSZ.Theory.SiegelRotation.invariant}
+  \lean{BMSZ.Theory.SiegelRotation.volume, BMSZ.Theory.SiegelRotation.constant, BMSZ.Theory.SiegelRotation.evaluation}
+  \uses{lem:sg_rotation_right,lem:sg_steps_axis}
+  \leanok
+  The fibers of $Z$ are the orbits of $K\cap P$ on the left.
+  For every normalized scalar section $s$ and $a,c\in K$,
+  \[
+     s(c)=s\bigl(a k(Z(a)^* Z(c))\bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $p\in K\cap P$ both blocks acquire the same invertible
+  right factor, the matrix of $p^{-1}|_X$. Conversely
+  $a^{-1}X$ is the graph of $Z(a)$ since $V(a)$ is invertible.
+  Equal graphs give $ca^{-1}\in P$. Taking determinants in
+  the lower block formula gives $|\det(p|_X)|=1$, so the
+  normalized character is trivial there. The displayed
+  equation follows by right translation.
+\end{proof}
+
+\begin{proposition}[Ambient matrix extension]
+  \label{prop:sg_rotation_local}
+  \lean{BMSZ.Theory.SiegelRotation.linear, BMSZ.Theory.SiegelRotation.first, BMSZ.Theory.SiegelRotation.second, BMSZ.Theory.SiegelRotation.matrices, BMSZ.Theory.SiegelRotation.ambient, BMSZ.Theory.SiegelRotation.affine, BMSZ.Theory.SiegelRotation.smooth, BMSZ.Theory.SiegelRotation.actual, BMSZ.Theory.SiegelRotation.identity}
+  \lean{BMSZ.Theory.SiegelRotation.native, BMSZ.Theory.SiegelRotation.lift_matrix, BMSZ.Theory.SiegelRotation.embedding, BMSZ.Theory.SiegelRotation.near, BMSZ.Theory.SiegelRotation.shift, BMSZ.Theory.SiegelRotation.shift_smooth, BMSZ.Theory.SiegelRotation.at_base}
+  \lean{BMSZ.Theory.SiegelRotation.Local, BMSZ.Theory.SiegelRotation.local_of_chart, BMSZ.Theory.SiegelRotation.local_smooth, BMSZ.Theory.SiegelRotation.regular}
+  \uses{lem:sg_rotation_fiber,lem:open_extension_ordinary}
+  \leanok
+  Near $Z(a)$ the compact scalar function $s(c)$ can be
+  written as $f(Z(c))$, where $f$ is defined on the ambient
+  matrix space and smooth to all orders at $Z(a)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $\rho$ for the real matrix action used by the compact
+  product chart $w$. The cover is linear in these rows and
+  $\rho|_K$ is a continuous injection from a compact group
+  into a Hausdorff space, hence an embedding. Use
+  Lemma~\ref{lem:open_extension_ordinary} to take a local
+  retraction $j$ with $w(j(\rho(k)))=k$ near the identity.
+  Let $A(z)$ be the real matrix of the blocks $1,Z(a)^*z$.
+  This is affine in the matrix entries and $A(Z(a))=1$.
+  Set
+  \[
+       f(z)=s\bigl(a\,w(j(A(z)))\bigr).
+  \]
+  The embedding transports the retraction neighborhood to
+  matrix coordinates. For $z=Z(c)$ in this neighborhood,
+  Lemma~\ref{lem:sg_rotation_fiber} gives $f(z)=s(c)$.
+  Smoothness follows from the chart criterion and composition.
+\end{proof}
+
+\begin{corollary}[The graph criterion without local smoothness as input]
+  \label{cor:sg_rotation_rows}
+  \lean{BMSZ.Theory.SiegelRotation.ordinary, BMSZ.Theory.SiegelRotation.quaternion, BMSZ.Theory.SiegelRotation.ordinary_rows, BMSZ.Theory.SiegelRotation.quaternion_rows}
+  \uses{prop:sg_rotation_local,thm:sg_witt_rows}
+  \leanok
+  In the three rows of Theorem~\ref{thm:sg_witt_rows} it
+  suffices to supply the weight basis, compact operators and
+  compact spectral data.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:sg_rotation_local} to the
+  given scalar sections with their actual normalization.
+\end{proof}

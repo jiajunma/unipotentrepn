@@ -1,0 +1,33 @@
+\chapter{A finite sum for compact integrals}
+\label{chap:mi_sampling}
+
+\begin{lemma}[Positive quadrature with the given normalization]
+  \label{lem:mi_quadrature}
+  \lean{BMSZ.Theory.MixedIntegral.Quadrature.weights, BMSZ.Theory.MixedIntegral.Quadrature.compact_weights, BMSZ.Theory.MixedIntegral.Quadrature.sums, BMSZ.Theory.MixedIntegral.Quadrature.sums_in, BMSZ.Theory.MixedIntegral.Quadrature.compact_sums, BMSZ.Theory.MixedIntegral.Quadrature.finite_support, BMSZ.Theory.MixedIntegral.Quadrature.compact_hull, BMSZ.Theory.MixedIntegral.Quadrature.exact_sum, BMSZ.Theory.MixedIntegral.Quadrature.simultaneous}
+  \leanok
+  Let $K$ be compact with a nonzero finite measure $\mu$
+  for which open sets are measurable. Let $f\colon K\to E$
+  be continuous with $E$ a finite dimensional real normed space.
+  There exist points $k_1,\ldots,k_N$ and positive real
+  numbers $w_1,\ldots,w_N$ such that
+  \[
+    N\le\dim_{\mathbf R}E+1,\qquad
+    \sum_i w_i=\mu(K),\qquad
+    \int_K f(k)\,d\mu(k)=\sum_i w_i f(k_i).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Carath\'eodory's theorem a point in the convex hull
+  of $f(K)$ is a convex combination of affinely independent
+  points of $f(K)$ with positive weights. At most
+  $\dim_{\mathbf R}E+1$ points occur. For each such length
+  the space of combinations allowing zero weights is the
+  continuous image of a compact simplex times a power of
+  $K$. The convex hull is their finite union and is closed.
+  The average belongs to this closed convex set. Apply the
+  positive representation to the average and multiply all
+  weights by $\mu(K)$. When $E$ is a finite product of
+  complex lines, its real coordinate projections and their
+  complex combinations commute with the integral.
+\end{proof}

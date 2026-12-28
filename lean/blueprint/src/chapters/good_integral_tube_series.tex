@@ -1,0 +1,76 @@
+\chapter{From skew polynomials to the scalar series}
+\label{chap:gi_tube_series}
+
+\begin{definition}[Compact polynomial data]
+  \label{def:gi_tube_picture}
+  \uses{lem:gi_quat_lines,prop:gi_skew_vector}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Polynomials, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.star, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.sign, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Types, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Rows, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Boosts, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.CompactModel}
+  \leanok
+  For the scalar series of rank $n$ and $b=0,1$, let
+  $z^{[0]}=z$ and $z^{[1]}=\overline z$.
+  Fix a skew matrix $Z(k)$ in compact coordinates.
+  Write $\sigma_{b,a}$ for linear maps into the actual
+  section space, with compact values
+  \[
+    \sigma_{b,a}(p)(k)=
+      (\det_+(k)^{[b]})^{-a-n}\,
+        p\bigl(Z(k)^{[b]}/2\bigr).
+  \]
+  In particular conjugation here applies to coordinates only.
+  The compact decomposition supplies simple spaces $V_x$
+  exhausting the simple compact subspaces. A highest polynomial
+  of weight $x+a$ gives a nonzero vector in $V_x$ for $b=0$
+  and $V_{x^\vee}$ for $b=1$. We also use two differential
+  properties. The inverse images of compact invariant spaces
+  under $\sigma_{b,a}$ are row stable. For skew $p$,
+  $\sigma_{b,a}(D_{a,i}p)$ belongs to the span of first
+  derivatives of $\sigma_{b,a}(p)$.
+\end{definition}
+
+\begin{lemma}[The scalar spaces and the two passages]
+  \label{lem:gi_tube_transfer}
+  \uses{def:gi_tube_picture,prop:gi_skew_vector,lem:gi_quat_lines}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.mode, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.line, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.character, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.monotone, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.ordered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.enter, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.both, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.transition}
+  \leanok
+  The constant label $t$ gives precisely the line of compact
+  character $\det_+^{t-n}$. Each adjacent pair off the two
+  walls satisfies the two first derivative conditions of
+  Definition~\ref{def:sg_tube_input}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take $p=1$, $a=-t$, $b=0$. Its image is the normalized
+  determinant character vector and spans an invariant line,
+  hence equals the full simple space at the scalar label.
+  For an adjacent pair apply Proposition~\ref{prop:gi_skew_vector}
+  to the inverse image of the first derivative space of $V_x$.
+  This space is compact invariant by conjugation of the
+  differentiating paths. It contains the required derivative
+  by monotonicity with respect to the source vector space.
+  The neighbouring polynomial therefore gives a nonzero
+  vector of $V_y$ in the first derivative space of $V_x$.
+  Apply the same argument with $b=1$ to $y^\vee,x^\vee$.
+\end{proof}
+
+\begin{theorem}[Length from the compact realization]
+  \label{thm:gi_tube_series}
+  \uses{lem:gi_tube_transfer,prop:sg_tube_bound,thm:sg_tube_exact}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.spectrum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.CompactModel.spectrum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.length, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Registered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.transitions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.bounds, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.rallis}
+  \leanok
+  For the specified $\mathrm C^*$ problem with $k=2n$,
+  compact polynomial data imply the upper bound $k+1$ for
+  the scalar series. With the closed range and lower-family
+  hypotheses of Theorem~\ref{thm:sg_tube_exact} this gives
+  the Rallis comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:gi_tube_transfer} constructs the spectrum
+  of Definition~\ref{def:sg_tube_input}. Apply
+  Proposition~\ref{prop:sg_tube_bound} to the specified
+  normalized factor and use Theorem~\ref{thm:sg_tube_exact}.
+\end{proof}
+
+The implication uses the indicated compact and differential
+data. Neither a length bound nor a transition between different
+compact types is included in those data.

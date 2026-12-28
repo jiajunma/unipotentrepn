@@ -1,0 +1,211 @@
+\chapter{Absolute convergence on the product of all the groups}
+\label{chap:gi_product}
+
+Fix a painting with $n$ rows and an elementary coefficient
+as in Theorem~\ref{thm:good_integral_gram}. Put $G_0$ equal
+to the group at the scalar line, and let the $j$th step go
+from $G_{j-1}$ to $G_j$. Write $r_j(g)$ for the sum of the
+absolute Cartan coordinates of $g$ in $G_j$. Write $c$ for
+the common multiplicity of the successive dual kinds, and put
+$\alpha=c/2$ and $\delta=2c$. We keep separate notation
+$\chi_j,\xi_j$ for the two twists since the letters
+$\alpha,\beta$ in the coefficient formula denote characters.
+
+\begin{lemma}[Propagation of a radial bound]
+  \label{lem:gi_propagate}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.Radial, BMSZ.Theory.GoodIntegral.TowerBounds.Radial.onGroup, BMSZ.Theory.GoodIntegral.TowerBounds.Radial.continuous, BMSZ.Theory.GoodIntegral.TowerBounds.Radial.decrease, BMSZ.Theory.GoodIntegral.TowerBounds.Radial.weight, BMSZ.Theory.GoodIntegral.TowerBounds.Radial.scale, BMSZ.Theory.GoodIntegral.TowerBounds.step_order}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.kernel, BMSZ.Theory.GoodIntegral.TowerBounds.dual_mult, BMSZ.Theory.GoodIntegral.TowerBounds.dual_delta, BMSZ.Theory.GoodIntegral.TowerBounds.propagate, BMSZ.Theory.GoodIntegral.TowerBounds.osc, BMSZ.Theory.GoodIntegral.TowerBounds.osc_cont, BMSZ.Theory.GoodIntegral.TowerBounds.osc_estimate, BMSZ.Theory.GoodIntegral.TowerBounds.integrated}
+  \leanok
+  \uses{thm:haar_lift,lem:ga_rows,thm:good_integral_rows}
+  Let $\mu_j$ denote the order used at the $j$th stage
+  in the induction. Suppose $0\le e<\delta$. Given a
+  continuous positive radial majorant $U$ of order
+  $\mu_{j-1}-e$, and fixed oscillator vectors $a,b$, there
+  is a continuous positive majorant $V$ of order
+  $\mu_j-e$ satisfying
+  \[
+    \int_{G_{j-1}}
+     |\langle\omega_j(h,g)b,\overline a\rangle|\,U(g)\,dg
+      \le V(h).
+  \]
+  The integral converges absolutely. Here a radial function
+  denotes also its pullback by the Cartan projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $N=\dim V_j$, $N'=\dim V_{j-1}$ for the defining
+  dimensions. If the next row exists, let $x,y$ be the two
+  successive row lengths, with $x\ge y$. Lemma~\ref{lem:ga_rows}
+  gives the first margin at the lowered order,
+  \[
+    D=\mu_{j-1}-e+N-\nu'=x-y+\delta-e\ge\delta-e>0.
+  \]
+  At the step from the scalar line the source has rank zero.
+  Its bound holds with any order, so increase the input order
+  by $\delta$ before applying the estimate. The original
+  strict margin then gives the same lower bound for $D$.
+  In both cases $L(D)=\max(\delta-D,0)\le e$.
+  Apply Theorem~\ref{thm:haar_lift} with the joint
+  oscillator majorant. Since $\mu_j=N'-\nu$, the result
+  has order at least $\mu_j-e$. The upper exponential
+  bound in Cartan coordinates provides a continuous positive
+  majorant of the same order. The fixed vector seminorms
+  are absorbed in its constant.
+\end{proof}
+
+\begin{theorem}[The integral on the product of the whole tower]
+  \label{thm:gi_whole_product}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.Domain, BMSZ.Theory.GoodIntegral.TowerBounds.Domain.origin, BMSZ.Theory.GoodIntegral.TowerBounds.Domain.rect, BMSZ.Theory.GoodIntegral.TowerBounds.Domain.extend, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel, BMSZ.Theory.GoodIntegral.TowerBounds.row, BMSZ.Theory.GoodIntegral.TowerBounds.row_norm, BMSZ.Theory.GoodIntegral.TowerBounds.row_meas}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.initial, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.next, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.moment, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.K_meas, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.moment_meas, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.pos, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.Bounded, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.initial_bounded}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.multiplier, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.multiplier_nonneg, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.next_moment, BMSZ.Theory.GoodIntegral.TowerBounds.nested, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.next_bounded, BMSZ.Theory.GoodIntegral.TowerBounds.Joint, BMSZ.Theory.GoodIntegral.TowerBounds.joint_exists, BMSZ.Theory.GoodIntegral.TowerBounds.Joint.process, BMSZ.Theory.GoodIntegral.TowerBounds.Joint.bounded, BMSZ.Theory.GoodIntegral.TowerBounds.Joint.absolute}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.read, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.window, BMSZ.Theory.GoodIntegral.TowerBounds.Joint.value, BMSZ.Theory.GoodIntegral.TowerBounds.Joint.rectangle}
+  \leanok
+  \uses{lem:gi_propagate,cor:good_integral_successive,thm:good_integral_gram}
+  Let $g_n=h$ and let $F_0$ be the scalar coefficient.
+  Define on $\prod_{j=0}^{n-1} G_j$ the function
+  \[
+    K_h(g_0,\ldots,g_{n-1}) =
+      F_0(g_0)\prod_{j=1}^n
+      \xi_j(g_j)\chi_j(g_{j-1})
+      \langle\omega_j(g_j,g_{j-1})b_j,\overline{a_j}\rangle.
+  \]
+  At $n=0$ use the one point space and $F_0(h)$.
+  With $H=\sum_{j=0}^{n-1}r_j(g_j)$ and
+  $\theta\ge0$, $n\theta<\delta$, the integral
+  \[
+    \int e^{\alpha\theta H}|K_h|\,d\mathbf g
+  \]
+  converges and admits a continuous radial majorant of order
+  $\mu_n-n\theta$ in $h$. Moreover $\int K_h\,d\mathbf g$
+  is the coefficient of the original tower. Integration over
+  a product of Cartan balls gives the successive compact
+  integrations with those radii.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start with the scalar coefficient and its radial bound.
+  Suppose the absolute integral at depth $j-1$, with all
+  its weights, is bounded by $U$ of order
+  $\mu_{j-1}-(j-1)\theta$. The weight for the next variable
+  multiplies this bound by $e^{\alpha\theta r_{j-1}}$.
+  In the exponential form of Definition~6.5 this subtracts
+  $\theta$ from the order. Both characters have modulus one.
+  Lemma~\ref{lem:gi_propagate} with $e=j\theta$ bounds the
+  outer integral by a continuous majorant of order
+  $\mu_j-j\theta$. The integrand is measurable and
+  nonnegative, so the slice integrals and this outer bound
+  prove integrability on the product.
+
+  Put $\theta=0$ and apply Fubini. The integral in
+  the deeper variables equals the preceding coefficient
+  by induction. The remaining one is precisely
+  Theorem~\ref{thm:good_integral_rows}. The same proof
+  with the measures restricted to their respective balls
+  gives the identity for every finite list of radii, listed
+  from the outermost variable to the innermost.
+\end{proof}
+
+\begin{lemma}[A common envelope on the whole group]
+  \label{lem:gi_envelope}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.simplex, BMSZ.Theory.GoodIntegral.TowerBounds.sum_min, BMSZ.Theory.GoodIntegral.TowerBounds.kernel_max, BMSZ.Theory.GoodIntegral.TowerBounds.uniform_oscillator, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.Envelope, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.joint_meas, BMSZ.Theory.GoodIntegral.TowerBounds.Kernel.next_envelope, BMSZ.Theory.GoodIntegral.TowerBounds.Joint.envelope}
+  \leanok
+  \uses{thm:gi_whole_product,lem:gi_propagate}
+  Under the hypotheses of Theorem~\ref{thm:gi_whole_product}
+  there is an integrable nonnegative function $P$ of the
+  integration variables alone such that, for all $h$,
+  \[
+    e^{\alpha\theta H}|K_h|\le P.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a single step let $t,r$ be the target and source
+  Cartan coordinates, let $m$ be the real rank of the source
+  and let $N'$ be its defining dimension. The nonzero weights
+  of the defining representation give $2cm\le N'$.
+  In the joint exponent the terms involving $t$ satisfy
+  \[
+     -\alpha N' \sum_i |t_i|
+     + c^2 \sum_{i,j}\min(|t_i|,|r_j|)
+     \le (-\alpha N'+c^2m)\sum_i |t_i|
+     \le 0.
+  \]
+  Thus we can use the oscillator majorant at the identity
+  for every $h$. This argument compares the majorants,
+  without claiming that the coefficient has its maximum
+  there.
+
+  For $n=0$ take the constant product of the absolute values
+  of the two scalar coordinates. Otherwise use the bound
+  just obtained at the outermost step and retain the absolute
+  value of the remaining weighted product. Integration in
+  the inner variables gives the radial bound of
+  Theorem~\ref{thm:gi_whole_product} at depth $n-1$.
+  Pay for the last weight as in that proof. The resulting
+  outer bound is integrable by Lemma~\ref{lem:gi_propagate}
+  applied to the joint majorant at the identity. All
+  functions are measurable and the twists have absolute
+  value one.
+\end{proof}
+
+\begin{corollary}[Independent radii and general truncations]
+  \label{cor:gi_independent}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.gap, BMSZ.Theory.GoodIntegral.TowerBounds.Joint.error, BMSZ.Theory.GoodIntegral.TowerBounds.uniform_error, BMSZ.Theory.GoodIntegral.TowerBounds.available, BMSZ.Theory.GoodIntegral.TowerBounds.independent, BMSZ.Theory.GoodIntegral.TowerBounds.diagonal}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.Joint.global_error, BMSZ.Theory.GoodIntegral.TowerBounds.cutoff, BMSZ.Theory.GoodIntegral.TowerBounds.uniform}
+  \leanok
+  \uses{thm:gi_whole_product,lem:gi_envelope}
+  Take $\theta>0$ with
+  $n\theta<\delta$. If a measurable region contains
+  $\{H<R\}$, the error in truncating the integral there
+  is at most
+  \[
+    C_{\theta}\exp(-\alpha\theta R)
+  \]
+  uniformly on $G_n$. In particular the compact integrations
+  converge uniformly there when all radii tend independently
+  to infinity. They can also be taken equal.
+\end{corollary}
+\begin{proof}
+  \leanok
+  On the omitted set use $1\le e^{-\alpha\theta R}
+  e^{\alpha\theta H}$. Use the integral of $P$ in
+  Lemma~\ref{lem:gi_envelope} as $C_\theta$.
+  By nonnegativity of all heights, the product of balls
+  with radii at least $R$ contains $\{H<R\}$. For example
+  $\theta=\delta/(n+1)$ always gives a strictly positive
+  rate. This estimate holds for every list of the specified
+  length with a common lower bound. It applies to any
+  family of lists whose common lower bound tends to infinity.
+\end{proof}
+
+\begin{corollary}[Compact integrals for every Hilbert coefficient]
+  \label{cor:gi_windows}
+  \lean{BMSZ.Theory.GoodIntegral.TowerBounds.Samples, BMSZ.Theory.GoodIntegral.TowerBounds.sample}
+  \lean{BMSZ.Theory.GoodIntegral.Representative.windows, BMSZ.Theory.GoodIntegral.Representative.sample_span, BMSZ.Theory.GoodIntegral.Representative.compact_integrals}
+  \leanok
+  \uses{cor:gi_independent,cor:good_integral_uniform}
+  Given two vectors in the Hilbert completion of a labelled
+  representation and $\epsilon>0$, there are finitely many
+  elementary pairs, fixed scalar coefficients and $R\ge0$
+  with the following property. For every list of radii of
+  the prescribed length with each radius at least $R$, the
+  corresponding linear combination of compact integrals,
+  with the prescribed determinant twist, approximates the
+  given matrix coefficient to within $\epsilon$ on the
+  whole group.
+\end{corollary}
+\begin{proof}
+  \leanok
+  By Corollary~\ref{cor:good_integral_uniform} approximate
+  the coefficient to within $\epsilon/2$ uniformly by a finite
+  sum of recursive coefficients. Each summand has the stated
+  compact approximation by Corollary~\ref{cor:gi_independent}
+  since the determinant twist is unitary. Functions with
+  this approximation property form a vector space. For
+  addition split the error in half and take the larger
+  threshold. For multiplication by $a$ divide the allowed
+  error by $1+|a|$. Apply this to the finite sum with
+  error $\epsilon/2$ and use the triangle inequality.
+  No exponential error estimate for arbitrary Hilbert
+  vectors is needed.
+\end{proof}

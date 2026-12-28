@@ -1,0 +1,69 @@
+\chapter{The integral proof with ordinary character expansions}
+\label{chap:gi_germs}
+
+\begin{lemma}[Separating the two character comparisons]
+  \label{lem:gi_germs}
+  \lean{BMSZ.LocalData.germs, BMSZ.LocalAssumptions.asymptotics}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Realized, BMSZ.Theory.WavefrontRow.Incidence.Germs.Covers, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceAt, BMSZ.Theory.WavefrontRow.Incidence.Germs.noTop, BMSZ.Theory.WavefrontRow.Incidence.Germs.withGerms, BMSZ.Theory.WavefrontRow.Incidence.Germs.no_induction_formula, BMSZ.Theory.WavefrontRow.Incidence.Germs.retained, BMSZ.Theory.WavefrontRow.Incidence.Germs.separate_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.restore}
+  \leanok
+  \uses{thm:wf_germ_family,thm:gi_by_family}
+  Let $E$ be a list of local hypotheses. Delete the requests
+  for the top dimensional induction formula, keeping the
+  Schmid--Vilonen requests. For each character family $R$
+  in a set $\mathcal S$ add the ordinary expansions of
+  Definition~\ref{def:wf_germ_scope} and the normalized
+  trace formula on its specified induction models.
+  The new hypotheses are equivalent to the remaining
+  hypotheses of $E$ together with these two assertions for
+  every $R\in\mathcal S$.
+
+  They imply the original hypotheses of $E$ if each deleted
+  problem occurs in $\mathcal S$ with positive flag dimension,
+  the prescribed middle dimension, the second column bound
+  and membership of each pair in the induction models.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The domains for expansions and for trace identities are
+  the unions of the old and new domains. Restriction to
+  either part and combination of the two families of proofs
+  give the equivalence, including any overlap. Each deleted
+  problem is recovered from the corresponding pair of
+  assertions by Theorem~\ref{thm:wf_germ_family}.
+\end{proof}
+
+\begin{theorem}[Integral classification from ordinary expansions]
+  \label{thm:gi_hc}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.realized_germ, BMSZ.Theory.GoodIntegral.Actual.TestsAt, BMSZ.Theory.GoodIntegral.Actual.germEntries, BMSZ.Theory.GoodIntegral.Actual.entries_eq, BMSZ.Theory.GoodIntegral.Actual.covered, BMSZ.Theory.GoodIntegral.Actual.hcList, BMSZ.Theory.GoodIntegral.Actual.hc_recover, BMSZ.Theory.GoodIntegral.Actual.hc_iff, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_HC}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.Tests, BMSZ.Theory.GoodIntegral.Actual.GoodRows.hcInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.hc_domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.recover, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_HC, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_HC_transitions}
+  \leanok
+  \uses{lem:gi_germs,thm:wf_germ_actual,thm:gi_single,thm:gi_good_application,prop:gi_edges,cor:gi_independent}
+  Supply the test spaces and measures of
+  Theorem~\ref{thm:wf_germ_actual} on the available histories.
+  In Theorem~\ref{thm:gi_single}, or in its application to
+  one good parity parameter, use the change of hypotheses of
+  Lemma~\ref{lem:gi_germs} on these families. All conclusions
+  hold with this single list, including the integral formula
+  and independent cutoffs for elementary coefficients. For
+  the good parameter the lists for top dimensional induction,
+  general parabolic comparisons, induction frames and Siegel
+  comparisons are all empty. The scalar length bounds may
+  still be replaced by the compact type and first derivative
+  data of Proposition~\ref{prop:gi_edges}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Form the list of families using all witnesses of the
+  preliminary local hypotheses, as in Theorem~\ref{thm:gi_single}.
+  Once these hold, proof irrelevance identifies the list
+  with exactly the families on the chosen flags. For each
+  deleted entry take the same flag and the same good
+  filtration. The dimensions and model membership follow as
+  in Theorem~\ref{thm:wf_germ_actual}. This verifies all four
+  conditions of Lemma~\ref{lem:gi_germs}. Apply
+  Theorem~\ref{thm:gi_single} or Theorem~\ref{thm:gi_good_application}
+  to the recovered hypotheses. The change leaves the lists
+  for translation, restriction and scalar series unchanged.
+  The last assertion follows by applying
+  Proposition~\ref{prop:gi_edges} before the recovery.
+\end{proof}

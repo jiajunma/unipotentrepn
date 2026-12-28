@@ -28,8 +28,10 @@
   \label{prop:good_integral_action}
   \lean{BMSZ.Theory.GoodIntegral.Transport.trans, BMSZ.Theory.GoodIntegral.Actual, BMSZ.Theory.GoodIntegral.Actual.of_label, BMSZ.Theory.GoodIntegral.Actual.data, BMSZ.Theory.GoodIntegral.Actual.form, BMSZ.Theory.GoodIntegral.Actual.invariant, BMSZ.Theory.GoodIntegral.Actual.continuous, BMSZ.Theory.GoodIntegral.Actual.definite, BMSZ.Theory.GoodIntegral.Actual.unitary, BMSZ.Theory.GoodIntegral.Actual.rows, BMSZ.Theory.GoodIntegral.Actual.move, BMSZ.Theory.GoodIntegral.Actual.group, BMSZ.Theory.GoodIntegral.Actual.matrix, BMSZ.Theory.GoodIntegral.Actual.growth, BMSZ.Theory.GoodIntegral.Actual.normalization, BMSZ.Theory.GoodIntegral.Actual.prescribed, BMSZ.Theory.GoodIntegral.Actual.positive}
   \lean{BMSZ.Theory.GoodIntegral.Gives, BMSZ.Theory.GoodIntegral.Gives.transport, BMSZ.Theory.GoodIntegral.Gives.representative, BMSZ.Theory.GoodIntegral.Gives.realizes, BMSZ.Theory.GoodIntegral.Computed, BMSZ.Theory.GoodIntegral.Actual.computed, BMSZ.Theory.GoodIntegral.unique_computed}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Products, BMSZ.Theory.GoodIntegral.Actual.products, BMSZ.Theory.GoodIntegral.Computed.products}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.embed, BMSZ.Theory.GoodIntegral.Actual.embed_eq, BMSZ.Theory.GoodIntegral.Actual.completed, BMSZ.Theory.GoodIntegral.Actual.HilbertProducts, BMSZ.Theory.GoodIntegral.Actual.hilbert_products, BMSZ.Theory.GoodIntegral.Computed.hilbert}
   \leanok
-  \uses{lem:good_integral_coordinates,thm:good_integral_label,thm:good_integral_gram}
+  \uses{lem:good_integral_coordinates,thm:good_integral_label,thm:good_integral_gram,cor:gi_independent,cor:gi_windows}
   Suppose $Y$ is continuously and equivariantly isomorphic to
   the representative of a label $t$. Write $i$ for the composite
   vector isomorphism from the recursive smooth quotient to $Y$.
@@ -40,6 +42,13 @@
       Q\big(Y(j_S(g))iy,ix\big)
          = \det_S(g)^{e(t)} F_{x,y}(d(g)).
   \]
+  Here $F_{x,y}$ is an absolutely convergent integral over
+  the product of the groups. For each such pair the compact
+  integrals converge uniformly on the whole group as
+  the radii tend independently to infinity. The embedding of
+  $Y$ in the Hilbert completion is continuous, injective and
+  dense. Corollary~\ref{cor:gi_windows} applies there in the
+  coordinates of $S$.
   The coefficients for all smooth vectors have the order of
   Theorem~10.9 on $S$. Some elementary diagonal integral has
   positive real part and gives a nonzero vector of $Y$.
@@ -50,7 +59,14 @@
   Theorem~\ref{thm:good_integral_label}. Lemma~\ref{lem:good_integral_coordinates}
   identifies both the determinant and the argument of the coefficient.
   Apply Theorem~\ref{thm:good_integral_gram} and transport the two
-  continuous seminorms by $i^{-1}$. Injectivity preserves the
+  continuous seminorms by $i^{-1}$. The determinant twist has
+  modulus one,
+  so Corollary~\ref{cor:gi_independent} gives the assertion
+  about truncation without any loss. Compose the inverse
+  presentation with the dense embedding of the tower in
+  its completion. The two embeddings agree on transported
+  vectors, so their coefficients agree after the change
+  $d$. Apply Corollary~\ref{cor:gi_windows}. Injectivity preserves the
   nonzero test. If the labels give a bijection onto isomorphism
   classes, the label is unique. The argument fixes no preferred
   normalization of the isomorphism to $Y$.

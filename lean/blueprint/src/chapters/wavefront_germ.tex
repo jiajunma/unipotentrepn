@@ -1,0 +1,206 @@
+\chapter{Shrinking character tests for Theorem A.3}
+\label{chap:wavefront_germ}
+
+We derive the projected formula needed in Proposition~9.5 from
+ordinary normalized induction of characters, local changes of
+variables, and the leading character expansion on each group
+separately. No wavefront induction identity is used. Write
+$G$ for the target and $L$ for the Levi, reserving $M$ for
+the middle space in Chapter~\ref{chap:wavefront_sheet}. Use
+the pairing $\operatorname{Re}\operatorname{tr}(XY)$ in
+(A.1) on page~93, restricted to the Levi for the smaller
+Fourier transform.
+
+\section{Two Haar normalizations}
+
+\begin{definition}[Local data on functions]
+  \label{def:wf_germ_coordinates}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.act, BMSZ.Theory.WavefrontRow.Incidence.Germs.dilate, BMSZ.Theory.WavefrontRow.Incidence.Germs.act_smul, BMSZ.Theory.WavefrontRow.Incidence.Germs.weight, BMSZ.Theory.WavefrontRow.Incidence.Germs.Haar, BMSZ.Theory.WavefrontRow.Incidence.Germs.exponential, BMSZ.Theory.WavefrontRow.Incidence.Germs.Tests, BMSZ.Theory.WavefrontRow.Incidence.Germs.Tests.test, BMSZ.Theory.WavefrontRow.Incidence.Germs.slice, BMSZ.Theory.WavefrontRow.Incidence.Germs.Block, BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.Related}
+  \leanok
+  \uses{def:wf_local_sheet}
+  Use ambient real Euclidean coordinates on the complex
+  matrices. Put $w(Y,v)=\operatorname{Ad}(k)(Y+R)$ for
+  $v=(k,R)\in K\times\mathfrak u$ and use an s-finite measure
+  $\nu$ in these variables. Its dilation degree $b$ means
+  \[
+      \int F(k,t^{-1}R)\,d\nu=t^b\int F(k,R)\,d\nu,\qquad t>0.
+  \]
+  Assume $(1+\|R\|)^{-d}$ is integrable for some integer
+  $d\ge0$. For fixed $Y$ assume $1+\|R\|$ is bounded by a
+  constant times $1+\|w(Y,v)\|$. In ordinary Haar coordinates
+  $b=\dim_{\mathbb R}\mathfrak u$ and one can take $d>b$.
+
+  For a Schwartz function $\phi$ on the ambient matrix space
+  put
+  \[
+    R\phi(Y)=\int\phi(w(Y,v))\,d\nu(v).
+  \]
+  We use a Schwartz function $\psi$ whose restriction to the
+  Levi Lie algebra is $R\phi$. Contracted tests in the two
+  character spaces have the forms
+  \[
+    B_t\phi(g)=B(g)\phi(t^{-1}\log_G g),\qquad
+    A_t\psi(l)=J(l)d_L(l)\psi(t^{-1}\log_L l).
+  \]
+  Here the amplitudes include local cutoffs and the inverse
+  square root of the exponential Jacobian. For covering groups
+  the logarithms are required to exponentiate to the given
+  projected matrices where the amplitudes are nonzero.
+  The two matrix maps agree under the Levi embedding.
+\end{definition}
+
+The remaining coordinate input is a local formula for the
+ordinary normalized constant term $C_P$. For any continuous
+function $F$ and $Y=\log_L l$ require
+\[
+ C_P\bigl(B\cdot(F\circ\log_G)\bigr)(l)
+    =J(l)\int c(w(Y,v))F(w(Y,v))\,d\nu(v).
+\]
+On the left use the integral over the compact group and the
+unipotent radical with the square root of the modulus. This
+change of variables involves no representation. In the
+exponential chart it is obtained by using
+$R\mapsto \exp(-Y)\exp(Y+R)$ in the unipotent radical and
+absorbing the resulting determinant in the Jacobian factors.
+Take $J$ bounded and $|c|,|d_L|\le 1$. On $J(l)\ne0$ the
+two cutoffs agree if $\|w(Y,v)\|<\delta$ for a uniform
+$\delta>0$. Use the uniform bound
+$\|R\|\le C\|w(Y,v)\|$ from the projection along the Levi and
+compactness of $K$. These coordinate and measure properties
+are explicit external hypotheses.
+
+\begin{lemma}[Uniform cutoff error]
+  \label{lem:wf_germ_tail}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.decay, BMSZ.Theory.WavefrontRow.Incidence.Germs.decay_with_weight, BMSZ.Theory.WavefrontRow.Incidence.Germs.one_add_decay, BMSZ.Theory.WavefrontRow.Incidence.Germs.Haar.integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.tail, BMSZ.Theory.WavefrontRow.Incidence.Germs.Haar.scaled}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates.separation, BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates.transfer, BMSZ.Theory.WavefrontRow.Incidence.Germs.difference, BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates.difference_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates.uniform}
+  \leanok
+  \uses{def:wf_germ_coordinates}
+  For every integer $m\ge0$ there is $C_m$ such that for all
+  $0<t\le1$,
+  \[
+    E_t=C_P(B_t\phi)-t^b A_t\psi,\qquad
+    \sup_l |E_t(l)|\le C_m t^m .
+  \]
+  The support of $E_t$ lies in the nonzero locus of $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For fixed $Y$, the rapid decay of $\phi$ and the weight
+  in Definition~\ref{def:wf_germ_coordinates} give absolute
+  convergence of the integral of $\phi(t^{-1}w(Y,v))$.
+  Dilation identifies it with $t^b\psi(t^{-1}Y)$ on the Levi.
+  Therefore
+  \[
+      E_t(l)=J(l)\int
+      \bigl(c(w(Y,v))-d_L(l)\bigr)\phi(t^{-1}w(Y,v))\,d\nu(v).
+  \]
+  On the nonzero locus of the prefactor and the difference,
+  $1+\|R\|\le(\delta^{-1}+C)\|w(Y,v)\|$. Apply the
+  Schwartz bound of order $m+d$ to get
+  \[
+     (1+\|R\|)^d |\phi(t^{-1}w(Y,v))|
+       \le C'_{m,d}t^{m+d}.
+  \]
+  The cutoff difference is bounded by two. Integrate against
+  the fixed weight, using $t^{m+d}\le t^m$.
+\end{proof}
+
+\begin{lemma}[Normalized traces]
+  \label{lem:wf_germ_trace}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Regular, BMSZ.Theory.WavefrontRow.Incidence.Germs.Regular.estimate, BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates.negligible, BMSZ.Theory.WavefrontRow.Incidence.Germs.value, BMSZ.Theory.WavefrontRow.Incidence.Germs.Coordinates.limit}
+  \leanok
+  \uses{lem:wf_germ_tail}
+  Let $\pi$ and $\rho$ be the registered Levi and induced
+  actions. Assume the ordinary normalized character formula
+  $\Theta_\rho(h)=\Theta_\pi(C_P h)$ and local integrability
+  of $\Theta_\pi$ on the fixed window of $J$. Then for each
+  integer $a\ge0$
+  \[
+     t^{-(a+b)}\operatorname{Re}\Theta_\rho(B_t\phi)
+       -t^{-a}\operatorname{Re}\Theta_\pi(A_t\psi)
+        \longrightarrow0 \qquad(t\downarrow0).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  By linearity the difference equals the real part of
+  $t^{-(a+b)}\Theta_\pi(E_t)$. The absolute value of the
+  unscaled trace is bounded by the integral of the absolute
+  character density on the fixed window times $\sup|E_t|$.
+  Take $m=a+b+1$ in Lemma~\ref{lem:wf_germ_tail}.
+\end{proof}
+
+\section{Passage to real orbital integrals}
+
+\begin{proposition}[Transfer of Fourier tests]
+  \label{prop:wf_germ_tests}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.pairing, BMSZ.Theory.WavefrontRow.Incidence.Germs.fourier, BMSZ.Theory.WavefrontRow.Incidence.Germs.middlePoint, BMSZ.Theory.WavefrontRow.Incidence.Germs.Fourier, BMSZ.Theory.WavefrontRow.Incidence.Germs.real_act, BMSZ.Theory.WavefrontRow.Incidence.Germs.leading_congr, BMSZ.Theory.WavefrontRow.Incidence.Germs.zero_block, BMSZ.Theory.WavefrontRow.Incidence.Germs.Fourier.descended}
+  \leanok
+  \uses{def:wf_germ_coordinates}
+  Assume ordinary real Fourier inversion and the linear
+  slice formula below. For every real smooth compactly
+  supported test $f$ one can use related tests $\phi,\psi$
+  as above with
+  \[
+      \mathcal F_G\phi=f,\qquad
+      \mathcal F_L\psi(\operatorname{diag}(0,N,0))=Df(N)
+  \]
+  on the respective real Lie algebras. Here $\mathcal F$
+  denotes the real part of the Fourier integral with kernel
+  $\exp(i\langle X,Y\rangle)$ and $D$ is the descent in
+  Definition~\ref{def:wf_local_sheet}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Fourier inversion supplies $\phi$ restricting to the inverse
+  transform of $f$. The slice formula supplies a Schwartz
+  extension $\psi$ of $R\phi$ satisfying
+  \[
+      \mathcal F_L\psi(Y)
+         =\int\mathcal F_G\phi(w(Y,v))\,d\nu(v)
+  \]
+  on the real Levi Lie algebra. This input is a vector-space
+  identity. In dual coordinates the integral over the radical
+  sets the opposite radical coordinate to zero by Fourier
+  inversion. The compact average preserves the pairing.
+  The block $Y=\operatorname{diag}(0,N,0)$ is real when $N$
+  is real. All its translates and conjugates in the right
+  hand integral are real, so one may substitute $f$ there.
+\end{proof}
+
+\begin{theorem}[The projected character formula]
+  \label{thm:wf_germ_equation}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Asymptotic, BMSZ.Theory.WavefrontRow.Incidence.Germs.comparison, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_equation, BMSZ.Theory.WavefrontRow.Incidence.Germs.Context, BMSZ.Theory.WavefrontRow.Incidence.Germs.Source, BMSZ.Theory.WavefrontRow.Incidence.Germs.Target, BMSZ.Theory.WavefrontRow.Incidence.Germs.Context.induced}
+  \leanok
+  \uses{lem:wf_germ_trace,prop:wf_germ_tests,thm:wf_sheet_descent}
+  Assume the local geometry of Theorem~\ref{thm:wf_sheet_descent}
+  and the inputs to Lemma~\ref{lem:wf_germ_trace} and
+  Proposition~\ref{prop:wf_germ_tests}. Suppose the separate
+  leading trace limits at degrees $a$ and $a+b$ are
+  \[
+    L_m\bigl(N\mapsto\mathcal F_L\psi(\operatorname{diag}(0,N,0))\bigr),
+    \qquad L_n(\mathcal F_G\phi),
+  \]
+  respectively. Then $n=\operatorname{Ind}m$ on the target
+  shape.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two single-group limits to the pair of tests in
+  Proposition~\ref{prop:wf_germ_tests}. Uniqueness of limits
+  in Lemma~\ref{lem:wf_germ_trace} gives $L_n(f)=L_m(Df)$.
+  The substitutions are valid almost everywhere because each
+  orbital measure is concentrated on its real orbit. Apply
+  Theorem~\ref{thm:wf_sheet_descent}.
+\end{proof}
+
+In the character expansion the normalization exponent on a
+group with Lie algebra $\mathfrak h$ is
+$\dim_{\mathbb R}\mathfrak h-\frac12\dim_{\mathbb R}\mathcal O$.
+Thus the expected increment is $b$ when the Lie algebra has
+gained dimension $2b$ and the orbit has gained dimension $2b$.
+The two leading expansions at the specified degrees remain
+single-group hypotheses. In particular, to invoke the target
+expansion for a section representation one must justify its
+support bound independently. The theorem supplies neither
+that bound nor the Schmid--Vilonen comparison.

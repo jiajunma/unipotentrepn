@@ -1,0 +1,73 @@
+\chapter{Compact stability from unitary congruence}
+\label{chap:gi_tube_motion}
+
+\begin{lemma}[Differentiating an algebraic span]
+  \label{lem:gi_motion_algebraic}
+  \uses{lem:gi_paired_value}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.coordinate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.variable_field, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.start, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.tangent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.identity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.product, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.derivative, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.stable}
+  \leanok
+  Suppose that the matrix path $A(t)$ starts at $1$ and
+  has entrywise derivative $H$ at $0$.
+  Apply the substitution $X_j\mapsto\sum_i A_{ij}(t)X_i$
+  to a polynomial $p$. Against every algebraic linear functional
+  the resulting path has derivative
+  $\sum_{i,j}H_{ij}X_i\partial_jp$. In particular this
+  derivative belongs to every complex subspace containing the
+  whole path.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use induction on constants, sums and multiplication by
+  one variable. In the last step a functional $f$ on the
+  substituted product gives the sum of $A_{ij}(t)$ times
+  the values of the substituted polynomial under
+  $v\mapsto f(vX_i)$. Differentiate this finite sum.
+  Compose arbitrary functionals on the quotient by the given
+  subspace with the quotient map. The path then vanishes,
+  so the derivative vanishes in the quotient by separation
+  with the algebraic dual.
+\end{proof}
+
+\begin{lemma}[Unitary paths generate all row fields]
+  \label{lem:gi_motion_unitary}
+  \uses{lem:gi_motion_algebraic}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.tensor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.delta, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.begin_tensor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.tangent_tensor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.delta_basic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.delta_add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.delta_smul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.field_smul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.CompactPaths, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.differentiate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.extend, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.rows, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.exponential}
+  \leanok
+  For tensor coordinates the derivative of
+  $A(t)\otimes A(t)$ at the identity is
+  $H\otimes 1+1\otimes H$. Stability under the unitary
+  substitutions implies stability under all complex row fields.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every skew Hermitian $H$ is the tangent of the unitary
+  path $\exp(t H)$. Apply Lemma~\ref{lem:gi_motion_algebraic}
+  to $A(t)\otimes A(t)$ for these paths. For a general
+  complex matrix $M$ use the two skew Hermitian matrices
+  $M-M^*$ and $\mathrm i(M+M^*)$. Their complex span
+  contains $M$. On an elementary matrix this gives the
+  corresponding simultaneous row and column field.
+\end{proof}
+
+\begin{proposition}[The compact row condition]
+  \label{prop:gi_motion_rows}
+  \uses{lem:gi_motion_unitary,def:gi_tube_picture}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.substitute, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.evaluation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.bar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.opposite_bar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.substitute_bar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Fischer.Motion.halves}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Rotations, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.conjugate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.orient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.pullback, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.stable_rows, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.coords, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.Congruences, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.coordinates, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.rotations, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Tube.Picture.congruence_rows}
+  \leanok
+  Suppose that each unitary matrix $M$ is realized by a
+  compact element $k$ with $Z(xk)=M^t Z(x)M$ for every $x$.
+  Then the row condition of Definition~\ref{def:gi_tube_picture}
+  follows, even for compact invariant subspaces that need
+  not be closed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Restriction to compact points is injective. The translate
+  of a polynomial section by $k$ is the substituted section
+  multiplied by a nonzero determinant power. For the conjugate
+  coordinates use the conjugated unitary path, with tangent
+  conjugated entry by entry. The inverse image of each
+  invariant subspace is therefore stable under the paths
+  in Lemma~\ref{lem:gi_motion_unitary}.
+\end{proof}

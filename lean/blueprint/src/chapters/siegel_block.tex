@@ -1,0 +1,76 @@
+\chapter{Real one-parameter groups in graph coordinates}
+\label{chap:siegel_block}
+
+In the three rows of Theorem~\ref{thm:sg_graph_rows} we
+can construct all the real directions used in the noncompact
+derivative. The only new input is the choice of coordinates
+for the two defining forms.
+
+\begin{lemma}[The real Lie algebra]
+  \label{lem:sg_block_real}
+  \lean{BMSZ.Theory.SiegelBlock.Balanced, BMSZ.Theory.SiegelBlock.dimension, BMSZ.Theory.SiegelBlock.separates, BMSZ.Theory.SiegelBlock.Balanced.bijective, BMSZ.Theory.SiegelBlock.Balanced.split, BMSZ.Theory.SiegelBlock.Balanced.off, BMSZ.Theory.SiegelBlock.Balanced.top, BMSZ.Theory.SiegelBlock.Balanced.bottom}
+  \lean{BMSZ.Theory.SiegelBlock.bilinear, BMSZ.Theory.SiegelBlock.hermitian, BMSZ.Theory.SiegelBlock.Balanced.skew, BMSZ.Theory.SiegelBlock.Balanced.skew_real, BMSZ.Theory.SiegelBlock.Balanced.commutes, BMSZ.Theory.SiegelBlock.Balanced.element}
+  \uses{def:sg_graph_frame}
+  \leanok
+  Write $v=(v_+,v_-)$ for the two coordinate maps of
+  Definition~\ref{def:sg_graph_frame}. Suppose
+  \begin{align*}
+    B(v,w)&=v_+^t J w_+-v_-^t J w_-,\\
+    B(v,J_R w)&=v_+^t\overline{w_+}-v_-^t\overline{w_-},
+  \end{align*}
+  where $J_R$ denotes the antilinear structure of the
+  ambient classical space. For $Y^\sharp=Y^*$ the
+  infinitesimal transformation
+  \[
+     X_Y(v)=(Yv_-,Y^\sharp v_+)
+  \]
+  is a well-defined element of the real Lie algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Nondegeneracy of $B$ makes the coordinate map injective.
+  Its target has twice the dimension of the null plane,
+  equal to the ambient dimension. By $JY^\sharp=Y^t J$,
+  the operator $X_Y$ is skew for $B$. By $Y^\sharp=Y^*$
+  it is skew for the second form as well. Subtraction gives
+  $B(v,J_RX_Yw-X_YJ_Rw)=0$ for every $v,w$.
+\end{proof}
+
+\begin{proposition}[Lift and differentiation]
+  \label{prop:sg_block_curve}
+  \lean{BMSZ.Theory.SiegelBlock.entry, BMSZ.Theory.SiegelBlock.inverse_entry}
+  \lean{BMSZ.Theory.SiegelBlock.Balanced.curve, BMSZ.Theory.SiegelBlock.Balanced.directions}
+  \uses{lem:sg_block_real,prop:gr_axis,thm:good_integral_multiplication,thm:good_integral_product}
+  \leanok
+  Every $X_Y$ as above gives a real path in the given
+  covering group with inverse tangent $-X_Y$. For a
+  continuous inducing character the scalar sections admit
+  weak derivatives along this path.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:gr_axis} to $X_Y$ and evaluate
+  the defining matrix derivative against $M\mapsto f(Mv)$.
+  Replacing $t$ by $-t$ gives the asserted inverse tangent.
+  Use the multiplication decomposition of
+  Theorem~\ref{thm:good_integral_multiplication} in
+  Theorem~\ref{thm:good_integral_product}.
+\end{proof}
+
+\begin{theorem}[Length with fixed coordinate forms]
+  \label{thm:sg_block_rows}
+  \lean{BMSZ.Theory.SiegelBlock.directions, BMSZ.Theory.SiegelBlock.Data, BMSZ.Theory.SiegelBlock.graph, BMSZ.Theory.SiegelBlock.transitions, BMSZ.Theory.SiegelBlock.bounds, BMSZ.Theory.SiegelBlock.rallis, BMSZ.Theory.SiegelBlock.exact_length}
+  \uses{prop:sg_block_curve,thm:sg_graph_rows}
+  \leanok
+  For $C,\widetilde C,D^*$ the two form identities can replace
+  the real path and weak derivative assumptions of
+  Theorem~\ref{thm:sg_graph_rows}, with the same conclusions
+  on length and Rallis images. The compact chart, its local
+  smoothness, and the compact spectral inputs are retained.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the actual covering and the continuous first inducing
+  character in Proposition~\ref{prop:sg_block_curve}, then apply
+  Theorem~\ref{thm:sg_graph_rows}.
+\end{proof}

@@ -1,0 +1,155 @@
+\chapter{The compact infinitesimal action and its normalization}
+\label{chap:siegel_generator}
+
+We derive the commutator in Definition~\ref{def:sg_casimir_ops}
+from real tangent curves in the actual compact picture.
+Write $k=2q$. For the orthogonal target in rows $C,\widetilde C$
+use $b=0$, $m=2q+1$. For the quaternionic symplectic target
+in row $D^*$ use $b=1$, $m=2q$, the complex matrix size.
+Write $\varepsilon=1-2b$, so $m-\varepsilon=2q+b$.
+
+\begin{lemma}[Two matrix contractions]
+  \label{lem:sg_generator_contract}
+  \lean{BMSZ.Theory.SiegelGenerator.sign, BMSZ.Theory.SiegelGenerator.sign_square, BMSZ.Theory.SiegelGenerator.Form, BMSZ.Theory.SiegelGenerator.Form.inverse_symmetry, BMSZ.Theory.SiegelGenerator.Form.sharp, BMSZ.Theory.SiegelGenerator.Form.value, BMSZ.Theory.SiegelGenerator.Form.reverse, BMSZ.Theory.SiegelGenerator.Form.square, BMSZ.Theory.SiegelGenerator.Form.trace, BMSZ.Theory.SiegelGenerator.Form.adjoint, BMSZ.Theory.SiegelGenerator.Form.root, BMSZ.Theory.SiegelGenerator.Form.skew}
+  \lean{BMSZ.Theory.SiegelGenerator.unit, BMSZ.Theory.SiegelGenerator.rebuild, BMSZ.Theory.SiegelGenerator.trace_pair, BMSZ.Theory.SiegelGenerator.dual, BMSZ.Theory.SiegelGenerator.sandwich, BMSZ.Theory.SiegelGenerator.diagonal}
+  \lean{BMSZ.Theory.SiegelGenerator.Form.one_sided, BMSZ.Theory.SiegelGenerator.Form.contraction, BMSZ.Theory.SiegelGenerator.Form.across}
+  \lean{BMSZ.Theory.SiegelGenerator.Form.mixed, BMSZ.Theory.SiegelGenerator.Form.opposite, BMSZ.Theory.SiegelGenerator.Form.quadratic, BMSZ.Theory.SiegelGenerator.Form.normalized}
+  \leanok
+  Let $H$ be an invertible matrix with $H^t=\varepsilon H$,
+  set $X^\sharp=H^{-1}X^tH$ and put
+  $X_{ij}=E_{ij}-E_{ij}^\sharp$ for the matrix units $E_{ij}$.
+  Then
+  \[
+    \sum_{i,j}\operatorname{tr}(W X_{ij})X_{ji}=2(W-W^\sharp),
+    \qquad
+    \sum_{i,j} X_{ij}X_{ji}=2(m-\varepsilon)I .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transposition relative to $H$ is an involutive
+  antiautomorphism preserving the trace. In the first identity
+  apply $\sum_{i,j}\operatorname{tr}(W E_{ij})E_{ji}=W$
+  and its transpose. In the second, the two unmixed terms
+  give $mI$ each. Both mixed terms equal $\varepsilon I$
+  by $\sum_{i,j}E_{ij}WE_{ij}=W^t$ and the symmetry of
+  $H$ and $H^{-1}$.
+\end{proof}
+
+\begin{definition}[Input on the real tangent curves]
+  \label{def:sg_generator_tangent}
+  \lean{BMSZ.Theory.SiegelGenerator.Chart, BMSZ.Theory.SiegelGenerator.Form.coordinate, BMSZ.Theory.SiegelGenerator.Chart.velocity, BMSZ.Theory.SiegelGenerator.Chart.Derivatives, BMSZ.Theory.SiegelGenerator.Chart.Branch}
+  \uses{prop:sg_component,lem:sg_steps_axis}
+  \leanok
+  Use a unitary weight basis with $H^*=H^{-1}$ and a
+  matrix coordinate $Z$ on $K$ satisfying $Z^\sharp=Z^*$,
+  $Z^*Z=I$. In the two-component case the grading acts
+  by $Z\mapsto-Z$. On the given sections let $M_B$ multiply
+  by $f_B(Z)=\operatorname{tr}(Z^\sharp B)$.
+  Use complex-linear compact differentiation $D_X$ and test
+  the following formulas in real directions.
+  \begin{enumerate}
+    \item For $X^\sharp=X^*=-X$ a compact curve through the
+    identity acts on the right, differentiating $Z$ to $ZX$
+    and a section $v$ to $D_Xv$.
+    \item For $B^\sharp=B^*$ require a real group curve
+    through the identity with a weak derivative on $v$.
+    At the compact point $a$, writing $Z=Z(a)$, the derivative
+    in the section coordinates is
+    \[
+       q f_B(Z)v(a)+(D_{B^\sharp Z-Z^\sharp B}v)(a).
+    \]
+  \end{enumerate}
+\end{definition}
+
+The exponent $q$ is the full left covariance exponent from
+Lemma~\ref{lem:sg_steps_axis}. In graph coordinates the underlying
+block motion to first order sends $(Z,I)^t$ to
+$(Z-tB,I-tB^\sharp Z)^t$. Dividing by the lower block gives
+the velocity $Z(B^\sharp Z-Z^\sharp B)$.
+The real curve formulas in this definition are inputs to
+the following calculation.
+
+\begin{lemma}[Complexification and the product rule]
+  \label{lem:sg_generator_product}
+  \lean{BMSZ.Theory.SiegelGenerator.Form.conjugate, BMSZ.Theory.SiegelGenerator.Form.decompose, BMSZ.Theory.SiegelGenerator.Form.tangent, BMSZ.Theory.SiegelGenerator.Form.rotation, BMSZ.Theory.SiegelGenerator.Chart.real_product}
+  \lean{BMSZ.Theory.SiegelGenerator.Chart.product, BMSZ.Theory.SiegelGenerator.Chart.calculus, BMSZ.Theory.SiegelGenerator.Calculus}
+  \uses{def:sg_generator_tangent,lem:sg_generator_contract}
+  \leanok
+  For $X^\sharp=-X$ the action satisfies
+  \[
+        D_X M_B=M_BD_X-M_{BX}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Complex conjugation on the real matrix form is
+  $W\mapsto(W^*)^\sharp$. Decompose each matrix as a real
+  part plus $i$ times a real part, preserving skewness when
+  present. On a real compact direction the derivative of
+  $f_B$ is $\operatorname{tr}((ZX)^\sharp B)=-f_{BX}(Z)$.
+  The product rule and injectivity of compact evaluation
+  give the asserted identity. Extend complex-linearly.
+\end{proof}
+
+\begin{proposition}[The compact Casimir identity]
+  \label{prop:sg_generator_identity}
+  \lean{BMSZ.Theory.SiegelGenerator.Calculus.total, BMSZ.Theory.SiegelGenerator.Calculus.casimir, BMSZ.Theory.SiegelGenerator.Calculus.gradient, BMSZ.Theory.SiegelGenerator.Calculus.twice, BMSZ.Theory.SiegelGenerator.Calculus.sum_rule}
+  \lean{BMSZ.Theory.SiegelGenerator.Calculus.commutator, BMSZ.Theory.SiegelGenerator.Calculus.evaluated, BMSZ.Theory.SiegelGenerator.Chart.bracket, BMSZ.Theory.SiegelGenerator.Chart.formula, BMSZ.Theory.SiegelGenerator.Chart.add}
+  \lean{BMSZ.Theory.SiegelGenerator.Chart.real_first, BMSZ.Theory.SiegelGenerator.Chart.first}
+  \uses{lem:sg_generator_product,lem:sg_generator_contract,def:sg_barrier_input}
+  \leanok
+  Set $C=\tfrac12\sum_{i,j}D_{X_{ij}}D_{X_{ji}}$. Then
+  \[
+     [C,M_B]-bM_B=2qM_B-\sum_{i,j}M_{BX_{ij}}D_{X_{ji}}.
+  \]
+  Applied to a vector of a compact type, this operator takes
+  values in the span of its first Lie derivatives.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:sg_generator_product} twice. The
+  terms differentiating both multipliers contribute
+  $(m-\varepsilon)M_B=(2q+b)M_B$ by the second contraction
+  in Lemma~\ref{lem:sg_generator_contract}. The two mixed
+  sums agree by exchange of indices. For each $a$ apply the
+  first contraction to $W=Z(a)^\sharp B$ and the linear
+  functional $X\mapsto(D_Xv)(a)$. This gives
+  \[
+    \left(\sum_{i,j}M_{BX_{ij}}D_{X_{ji}}v\right)(a)
+       =2(D_{Z^\sharp B-B^\sharp Z}v)(a).
+  \]
+  For real $B$ the claimed operator applied to $v$ is
+  therefore twice its weak derivative. Evaluation at $a$
+  is a continuous linear functional. Uniqueness of the
+  derivative and injectivity of the compact picture identify
+  the two vectors. The span contains the complex-linear
+  extension by the same real decomposition.
+\end{proof}
+
+\begin{theorem}[The length criterion from real curves]
+  \label{thm:sg_generator_rows}
+  \lean{BMSZ.Theory.SiegelGenerator.Chart.odd, BMSZ.Theory.SiegelGenerator.Chart.real_even, BMSZ.Theory.SiegelGenerator.Chart.even, BMSZ.Theory.SiegelGenerator.Chart.invariant, BMSZ.Theory.SiegelGenerator.Chart.operators}
+  \lean{BMSZ.Theory.SiegelGenerator.Form.entry, BMSZ.Theory.SiegelGenerator.Form.barred}
+  \lean{BMSZ.Theory.SiegelGenerator.Chart.extend, BMSZ.Theory.SiegelGenerator.Chart.extends_to, BMSZ.Theory.SiegelGenerator.Chart.entry, BMSZ.Theory.SiegelGenerator.Chart.orthogonal, BMSZ.Theory.SiegelGenerator.Chart.columns}
+  \lean{BMSZ.Theory.SiegelGenerator.sections, BMSZ.Theory.SiegelGenerator.orthogonal, BMSZ.Theory.SiegelGenerator.quaternionic, BMSZ.Theory.SiegelGenerator.Data, BMSZ.Theory.SiegelGenerator.minors, BMSZ.Theory.SiegelGenerator.transitions, BMSZ.Theory.SiegelGenerator.bounds, BMSZ.Theory.SiegelGenerator.rallis, BMSZ.Theory.SiegelGenerator.exact_length}
+  \uses{prop:sg_generator_identity,prop:sg_component,thm:sg_minor_rows}
+  \leanok
+  The real tangent inputs and the Peter--Weyl identification
+  and Casimir values on the first component imply the compact
+  transitions and the length bounds for $C,\widetilde C,D^*$.
+  With closed images they imply the Rallis comparisons and
+  equality in the length bounds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compact right differentiation commutes with the central
+  grading. Each $M_B$ anticommutes with interchange because
+  its scalar is odd in $Z$. The commutator condition follows
+  from Proposition~\ref{prop:sg_generator_identity}.
+  The functions $f_{E_{ji}^\sharp}(Z)=Z_{ij}$ and
+  $f_{E_{ij}}(Z)=\overline{Z_{ij}}$ supply the required
+  multipliers, and $Z^*Z=I$ gives the orthonormal columns of
+  Definition~\ref{def:sg_minor_pw}. Apply
+  Theorem~\ref{thm:sg_minor_rows}.
+\end{proof}

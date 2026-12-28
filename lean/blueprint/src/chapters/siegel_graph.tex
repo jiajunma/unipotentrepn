@@ -1,0 +1,133 @@
+\chapter{Deriving the noncompact action from moving graphs}
+\label{chap:siegel_graph}
+
+In the three compact group rows of Lemma~7.9(b),(c) we
+derive the real noncompact derivative of
+Definition~\ref{def:sg_generator_tangent} from the original
+section transformation law. The graph computation also fixes
+the sign of the normalized density.
+
+\begin{definition}[The isotropic frame]
+  \label{def:sg_graph_frame}
+  \lean{BMSZ.Theory.SiegelGraph.Frame, BMSZ.Theory.SiegelGraph.Frame.block, BMSZ.Theory.SiegelGraph.Frame.entry, BMSZ.Theory.SiegelGraph.Frame.action, BMSZ.Theory.SiegelGraph.Model, BMSZ.Theory.SiegelGraph.Model.move, BMSZ.Theory.SiegelGraph.Model.Normalized}
+  \uses{def:sg_generator_tangent,lem:sg_steps_axis}
+  \leanok
+  Choose a basis $e$ of the isotropic plane defining the
+  parabolic. Write $U(g),V(g)$ for the upper and lower
+  blocks of $g^{-1}e$ in the fixed matrix coordinates.
+  On the compact group take
+  \[
+      U(a)=Z(a)V(a),\qquad |\det V(a)|=1 .
+  \]
+  For $a\in K$ put
+  $U_a(g)=U(ag)V(a)^{-1}$ and $V_a(g)=V(ag)V(a)^{-1}$.
+  The full left covariance for $p$ in the parabolic is
+  $|D(p)|^q$ by Lemma~\ref{lem:sg_steps_axis}, where $D$
+  is the complex determinant on the given plane.
+\end{definition}
+
+\begin{lemma}[The compact realization of the translated section]
+  \label{lem:sg_graph_eval}
+  \lean{BMSZ.Theory.SiegelGraph.Frame.det, BMSZ.Theory.SiegelGraph.Frame.product, BMSZ.Theory.SiegelGraph.Model.invertible, BMSZ.Theory.SiegelGraph.Model.lower, BMSZ.Theory.SiegelGraph.Model.upper}
+  \lean{BMSZ.Theory.SiegelGraph.Model.ratio, BMSZ.Theory.SiegelGraph.Model.jacobian, BMSZ.Theory.SiegelGraph.Model.evaluate, BMSZ.Theory.SiegelGraph.normalized}
+  \uses{def:sg_graph_frame,prop:sg_length_model}
+  \leanok
+  For each $a\in K$ and $g$ there is a $c\in K$ with
+  \[
+      Z(c)=U_a(g)V_a(g)^{-1},\qquad
+      (\pi(g)v)(a)=|\det V_a(g)|^{-q} v(c)
+  \]
+  for all sections $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the given group decomposition $ag=pc$.
+  In the basis $e$ write $A(p)$ for the action on the
+  isotropic plane. Both blocks of $(pc)^{-1}e$ are the blocks
+  of $c^{-1}e$ multiplied on the right by $A(p^{-1})$.
+  Hence $U_a(g)=Z(c)V_a(g)$ and
+  $|\det V_a(g)|\,|D(p)|=1$. This proves invertibility
+  and gives the formula by the section transformation law.
+\end{proof}
+
+\begin{lemma}[Two block derivatives]
+  \label{lem:sg_graph_blocks}
+  \lean{BMSZ.Theory.SiegelGraph.Tangent, BMSZ.Theory.SiegelGraph.Tangent.mul, BMSZ.Theory.SiegelGraph.Tangent.right, BMSZ.Theory.SiegelGraph.Tangent.unique, BMSZ.Theory.SiegelGraph.differentiable_det, BMSZ.Theory.SiegelGraph.Tangent.inverse}
+  \lean{BMSZ.Theory.SiegelGraph.coordinate_real, BMSZ.Theory.SiegelGraph.real_norm, BMSZ.Theory.SiegelGraph.jacobian}
+  \lean{BMSZ.Theory.SiegelGraph.quotient}
+  \lean{BMSZ.Theory.SiegelGraph.Model.Curve, BMSZ.Theory.SiegelGraph.Model.block_derivative, BMSZ.Theory.SiegelGraph.Model.top_derivative, BMSZ.Theory.SiegelGraph.Model.bottom_derivative, BMSZ.Theory.SiegelGraph.Model.entrywise}
+  \uses{lem:sg_graph_eval}
+  \leanok
+  Let $Y^\sharp=Y^*$ and take a real path $g_t$ through the
+  identity whose inverse acts on the defining space with
+  tangent $\left(\begin{smallmatrix}0&-Y\\-Y^\sharp&0\end{smallmatrix}\right)$.
+  For $Z=Z(a)$ the two derivatives at zero are
+  \[
+    \begin{aligned}
+       \frac{d}{dt}\big(U_a(g_t)V_a(g_t)^{-1}\big)\big|_{0}
+          &= Z(Y^\sharp Z-Z^\sharp Y),\\
+       \frac{d}{dt}|\det V_a(g_t)|^{-q}\big|_{0}
+          &=q\,\operatorname{tr}(Z^\sharp Y).
+    \end{aligned}
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  At zero the blocks are $Z,I$, with velocities $-Y,-Y^\sharp Z$.
+  Inversion at the identity negates the velocity. This follows
+  by differentiating the inverse product, with differentiability
+  provided by the cofactor formula. Use $ZZ^\sharp=I$.
+  Jacobi's formula gives the determinant derivative
+  $-\operatorname{tr}(Y^\sharp Z)$, a real scalar since both
+  matrices are in the real form. The derivative of the complex
+  modulus at one is the real part. Taking the inverse power
+  gives the positive sign and the factor $q$.
+\end{proof}
+
+\begin{proposition}[Noncompact derivatives on smooth sections]
+  \label{prop:sg_graph_derivative}
+  \lean{BMSZ.Theory.SiegelGraph.matrix, BMSZ.Theory.SiegelGraph.Regular, BMSZ.Theory.SiegelGraph.Regular.restrict, BMSZ.Theory.SiegelGraph.Regular.derivative, BMSZ.Theory.SiegelGraph.Regular.value}
+  \lean{BMSZ.Theory.SiegelGraph.Model.skew, BMSZ.Theory.SiegelGraph.Model.real, BMSZ.Theory.SiegelGraph.Model.derivative, BMSZ.Theory.SiegelGraph.Model.RealDirections, BMSZ.Theory.SiegelGraph.Model.derivatives}
+  \uses{lem:sg_graph_blocks,lem:sg_graph_eval,def:sg_generator_tangent}
+  \leanok
+  Use first-order smoothness in the compact matrix chart,
+  meaning that each section has a differentiable local extension
+  in the matrix entries. Suppose the real paths of
+  Lemma~\ref{lem:sg_graph_blocks} exist and the representation
+  admits weak derivatives along them. Then the noncompact
+  derivative in Definition~\ref{def:sg_generator_tangent} holds.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose any $c_t$ given by Lemma~\ref{lem:sg_graph_eval}.
+  The curve $Z(c_t)$ has the same initial value and tangent
+  as a compact curve for $X=Y^\sharp Z-Z^\sharp Y$.
+  This generator is real and skew. The chain rule on a local
+  extension of $v$ yields the same derivative $D_Xv$ for
+  both curves. The choice of representatives $c_t$ needs no
+  differentiability. Multiply by the density and apply
+  Lemma~\ref{lem:sg_graph_blocks}.
+\end{proof}
+
+\begin{theorem}[Length from the defining group and smooth sections]
+  \label{thm:sg_graph_rows}
+  \lean{BMSZ.Theory.SiegelGraph.Model.Graded, BMSZ.Theory.SiegelGraph.Model.opposite}
+  \lean{BMSZ.Theory.SiegelGraph.direction, BMSZ.Theory.SiegelGraph.graded, BMSZ.Theory.SiegelGraph.Data, BMSZ.Theory.SiegelGraph.infinitesimal, BMSZ.Theory.SiegelGraph.transitions, BMSZ.Theory.SiegelGraph.bounds, BMSZ.Theory.SiegelGraph.rallis, BMSZ.Theory.SiegelGraph.exact_length}
+  \uses{prop:sg_graph_derivative,lem:sg_component_grade,thm:sg_generator_rows}
+  \leanok
+  In the graph model the real path and smoothness inputs
+  above, the compact differentiation and multiplication
+  formulas, and the compact Peter--Weyl and Casimir inputs
+  give the length bounds for $C,\widetilde C,D^*$. With
+  closed images the lengths are exact and the Rallis
+  comparisons follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the orthogonal rows take the upper and lower coordinates
+  on the positive and negative graded summands. The actual
+  involution of Lemma~\ref{lem:sg_component_grade} fixes
+  the upper block and negates the lower block, hence negates
+  the graph matrix. Apply Proposition~\ref{prop:sg_graph_derivative}
+  and Theorem~\ref{thm:sg_generator_rows}.
+\end{proof}
