@@ -49,9 +49,9 @@ theorem FamilyPlan.register (h : FamilyPlan D L) : RegisteredPlan D L where
   stages := h.stages
   seed := h.seed
   step p X r := by
-    obtain ⟨t,k⟩ := h.step p X r
+    obtain ⟨t,k⟩ := h.step p X r.series
     exact ⟨t,k.model (h.covers p.tail) (h.cycles p.tail) (h.covers p) (h.cycles p)
-      r.theorem_10_9.1⟩
+      r.series.theorem_10_9.1⟩
 
 namespace FamilyPlan
 variable [LocalAssumptions D] (h : FamilyPlan D L) {T : Tower} {C : Charts T}

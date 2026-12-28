@@ -107,6 +107,11 @@ theorem ModelRow.data [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes
       ht.theory (GoodParameter.stageInput s) hw
         (LocalAssumptions.goodFiltration d hn hs ha prev),hr⟩
 
+/-- A history all of whose doubled steps have actually been registered. -/
+abbrev RegisteredPrefix (D : LocalData) (L : Stages) {xs : DualPart} (p : Paint xs)
+    (X : Smooth (L.obj p)) : Prop :=
+  L.History (fun t ↦ RegisteredRow D t) p X
+
 /-- This version of the row input requires no separate theorem fields
 for Howe, transfer, primitive ideals or admissibility. -/
 structure RegisteredPlan (D : LocalData) (L : Stages) : Prop where
@@ -114,16 +119,28 @@ structure RegisteredPlan (D : LocalData) (L : Stages) : Prop where
   seed : ∀ p : Paint [], ∃ X : Smooth (L.obj p), Nonempty (ScalarModel D (L.obj p)) ∧
     ∃ v : Line X, v.Correct
   step : ∀ {ys : DualPart} {y : ℕ} (p : Paint (y :: ys))
-    (X : Smooth (L.obj p.tail)), Series p.tail X →
+    (X : Smooth (L.obj p.tail)), RegisteredPrefix D L p.tail X →
     ∃ t : Theta (L.obj p) X y, ModelRow D (L.labels p) (L.labels p.tail) t
+
+/-- Data on every series in particular apply on registered prefixes. -/
+theorem RegisteredPlan.ofSeries
+    (stages : ∀ {ys : DualPart} (p : Paint ys), background (L.obj p) ∈ D.cycleStages)
+    (seed : ∀ p : Paint [], ∃ X : Smooth (L.obj p), Nonempty (ScalarModel D (L.obj p)) ∧
+      ∃ v : Line X, v.Correct)
+    (step : ∀ {ys : DualPart} {y : ℕ} (p : Paint (y :: ys)) (X : Smooth (L.obj p.tail)),
+      Series p.tail X → ∃ t : Theta (L.obj p) X y, ModelRow D (L.labels p) (L.labels p.tail) t) :
+    RegisteredPlan D L :=
+  ⟨stages,seed,fun p X h ↦ step p X h.series⟩
 
 def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan where
   toStages := L
   seed p := by
     obtain ⟨Y,⟨d⟩,hv⟩ := h.seed p
     exact ⟨Y,⟨d.origin (GoodParameter.stageInput (L.labels p))⟩,hv⟩
+  scope t := RegisteredRow D t
   step p Y hy :=
     ⟨(h.step p Y hy).choose,
-      (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail) hy⟩
+      (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail) hy.series,
+      fun hd ↦ ((h.step p Y hy).choose_spec.large hd).1⟩
 
 end BMSZ.Theory
