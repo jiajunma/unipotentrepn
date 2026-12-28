@@ -14,8 +14,6 @@ open Module
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
   {C : ClassicalSpace V}
 
-def Keeps (X : Submodule ℂ V) (g : C.realGroup) := ∀ x ∈ X, g.val x ∈ X
-
 theorem Keeps.mul {X : Submodule ℂ V} {a b : C.realGroup}
     (ha : Keeps X a) (hb : Keeps X b) : Keeps X (a*b) := fun x hx ↦ ha _ (hb x hx)
 

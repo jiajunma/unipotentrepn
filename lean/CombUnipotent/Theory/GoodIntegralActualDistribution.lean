@@ -24,7 +24,7 @@ variable [LocalAssumptions (core b)]
 theorem Criteria.rallis (a : Criteria F) (i : Index (forms b).stages) : (F i).problem.Rallis := by
   have hi := a i
   split at hi
-  · exact SiegelRegistered.verified.rallis ⟨‹_›,hi⟩
+  · exact SiegelRegistered.verified.rallis ⟨‹_›,.inl hi⟩
   exact hi.rallis
 
 attribute [local instance] SiegelRegistered.assumptions

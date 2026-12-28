@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.SiegelLengthBound
 import CombUnipotent.Theory.SiegelResidualRepresent
 
 /-! # A composition-length test on closed invariant subspaces -/
@@ -16,18 +17,6 @@ open SiegelFrobenius MeasureTheory
 open StarExact.IntegralTests
 variable {G X : Type} [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]
   {π : G → X →L[ℂ] X}
-
-def Subrepresentation (π : G → X →L[ℂ] X) (M : Submodule ℂ X) : Prop :=
-  IsClosed (M : Set X) ∧ ∀ g x, x ∈ M → π g x ∈ M
-
-inductive Chain (π : G → X →L[ℂ] X) (M : Submodule ℂ X) : Submodule ℂ X → ℕ → Prop
-  | start : Subrepresentation π M → Chain π M M 0
-  | step {N N' n} : Chain π M N n → N < N' → Subrepresentation π N' → Chain π M N' (n+1)
-
-/-- An upper bound, independent of the choice of submodules, on the length
-of a strict filtration of the principal series. -/
-def AtMost (π : G → X →L[ℂ] X) (l : ℕ) : Prop :=
-  ∀ n, Chain π ⊥ ⊤ n → n ≤ l
 
 variable {M N S : Submodule ℂ X} {n m : ℕ}
 

@@ -27,9 +27,6 @@ theorem J_onto : Function.Surjective D.J := by
   change C.J (C.J ((C.ε*C.d) • x.val)) = x.val
   rw [C.J_sq,smul_smul,mul_mul_mul_comm,C.ε_sq,C.d_sq,one_mul,one_smul]
 
-def block {g : C.realGroup} (hg : Keeps D.X g) : End ℂ D.X :=
-  g.val.toLinearMap.restrict (fun x hx ↦ hg x hx)
-
 theorem intertwines {g : C.realGroup} (hg : Keeps D.X g) (hk : g.val ∈ C.compactGroup)
     (x : D.X) : D.grade (D.block hg x) = Fock.posK g hk (D.grade x) := by
   apply Subtype.ext

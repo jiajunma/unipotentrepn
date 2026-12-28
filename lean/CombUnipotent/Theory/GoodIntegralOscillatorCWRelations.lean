@@ -1,3 +1,5 @@
+import CombUnipotent.Theory.GoodIntegralOscillatorByClosed
+import CombUnipotent.Analysis.IntegralCycleFamilyGlobalizationFrechet
 import CombUnipotent.Theory.GoodIntegralOscillatorCW
 
 /-! # Closed coordinate projections from closed images in the common category -/
@@ -27,7 +29,7 @@ variable {R : ClassicalGroup} {X Y : Type}
   [AddCommGroup Y] [Module ℂ Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
   {π : R.G →* (X →L[ℂ] X)} {σ : R.G →* (Y →L[ℂ] Y)}
 
-theorem ClosedRange.relations (h : ClosedRange) (hp : ModuleOf R π) (hs : ModuleOf R σ) :
+theorem ClosedAt.relations (h : ClosedAt R) (hp : ModuleOf R π) (hs : ModuleOf R σ) :
     Relation.ClosedProjections π σ := by
   intro N hc hi
   have hn := ModuleOf.sub (.pair hp hs) N hc (fun g z hz ↦ hi g _ _ hz)
@@ -41,6 +43,10 @@ theorem ClosedRange.relations (h : ClosedRange) (hp : ModuleOf R π) (hs : Modul
     exact ⟨fun ⟨z,hz,e⟩ ↦ ⟨⟨z,hz⟩,e⟩,fun ⟨z,e⟩ ↦ ⟨z.val,z.prop,e⟩⟩
   rw [ea,eb]
   exact ⟨h hn hp a (fun _ _ ↦ rfl),h hn hs b (fun _ _ ↦ rfl)⟩
+
+theorem ClosedRange.relations (h : ClosedRange) (hp : ModuleOf R π) (hs : ModuleOf R σ) :
+    Relation.ClosedProjections π σ :=
+  ClosedAt.relations (R := R) h hp hs
 
 end CW
 end OscillatorChoice.Rallis

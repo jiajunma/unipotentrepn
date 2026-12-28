@@ -32,7 +32,7 @@ theorem Assembly.of_characters
       ((forms b).cycles i.p.tail))
     (s : ∀ i : Index (forms b).stages, ((forms b).stages.obj i.p).sig.kind = .Cstar →
       SupportSources (base b t h F i) (F i).u) : Assembly b t h F := by
-  refine ⟨c,fun i ↦ ?_⟩
+  refine ⟨fun i e ↦ .inl (c i e),fun i ↦ ?_⟩
   let m := base b t h F i
   let u := (F i).u
   let A := (forms b).stages.obj i.p.tail

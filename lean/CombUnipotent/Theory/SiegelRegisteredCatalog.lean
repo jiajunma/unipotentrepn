@@ -20,7 +20,7 @@ variable (D : LocalData) {M : Models}
 def reduced : LocalData := close (trim D)
 
 theorem reduced_mem (P : Family.SiegelProblem) : P ∈ (reduced D).siegel ↔
-    if endpoint P then Nonempty (SiegelFourier.HC P) else P ∈ D.siegel := by
+    if endpoint P then EndpointData P else P ∈ D.siegel := by
   rw [reduced,close_mem,trim_mem,verified]
   split <;> simp_all
 

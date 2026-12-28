@@ -19,13 +19,6 @@ variable (J : ParabolicModel)
 def InductionBound : Prop :=
   ∀ e, J.restriction e ∈ J.source.bounded → J.normalized e ∈ J.target.bounded
 
-/-- The top wavefront identity, with no conclusion about the support
-of the graded module. -/
-def WavefrontEquation : Prop :=
-  ∀ e, J.restriction e ∈ J.source.bounded →
-    ∀ F, J.hp.GeometricRule J.s J.xs F →
-      J.target.wf (J.normalized e) = F (J.source.wf (J.restriction e))
-
 theorem comparisons_iff :
     J.Barbasch ↔ InductionBound J ∧ WavefrontEquation J :=
   ⟨fun h ↦ ⟨fun e he ↦ (h e he).1,fun e he ↦ (h e he).2⟩,

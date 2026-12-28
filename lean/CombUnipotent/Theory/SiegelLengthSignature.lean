@@ -1,3 +1,5 @@
+import CombUnipotent.Theory.SiegelLengthAggregate
+import CombUnipotent.Theory.SiegelPowersAll
 import CombUnipotent.Theory.SiegelLengthParameter
 
 /-! # The doubled group has the required split signature -/

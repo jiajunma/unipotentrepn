@@ -80,4 +80,16 @@ def Barbasch : Prop :=
 
 end ParabolicModel
 
+namespace WavefrontRow
+variable (J : ParabolicModel)
+
+/-- The top wavefront identity, with no conclusion about the support
+of the graded module. -/
+def WavefrontEquation : Prop :=
+  ∀ e, J.restriction e ∈ J.source.bounded →
+    ∀ F, J.hp.GeometricRule J.s J.xs F →
+      J.target.wf (J.normalized e) = F (J.source.wf (J.restriction e))
+
+end WavefrontRow
+
 end BMSZ.Theory

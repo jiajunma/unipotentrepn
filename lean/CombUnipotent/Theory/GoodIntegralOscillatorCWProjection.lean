@@ -25,12 +25,13 @@ namespace CW
 open SiegelFrobenius SiegelResidual
 open Family.SiegelFactors
 
-namespace ClosedRange
+namespace ClosedAt
 
-variable (h : ClosedRange)
+variable
   {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Orbit.Signs}
   {F : Family A U R s xs q} (P : F.SiegelFactors) (Z : F.Residue (Lower xs))
 
+variable (h : ClosedAt R)
 include h
 
 theorem coordinate (j : Characters s) (M : Submodule ℂ (SiegelFrobenius.Space P))
@@ -43,6 +44,19 @@ theorem coordinate (j : Characters s) (M : Submodule ℂ (SiegelFrobenius.Space 
   rw [e]
   exact h (.sub (series_module P) M hm.1 hm.2)
     (.scalar (P.normalized j) (P.natural j) (.inl rfl)) p (fun _ _ ↦ rfl)
+
+end ClosedAt
+
+namespace ClosedRange
+variable (h : ClosedRange)
+  {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Orbit.Signs}
+  {F : Family A U R s xs q} (P : F.SiegelFactors)
+
+include h in
+theorem coordinate (j : Characters s) (M : Submodule ℂ (SiegelFrobenius.Space P))
+    (hm : SiegelResidual.Subrepresentation (act P) M) :
+    IsClosed ((M.map (LinearMap.proj j)) : Set (P.series j).X) :=
+  ClosedAt.coordinate P h j M hm
 
 end ClosedRange
 end CW

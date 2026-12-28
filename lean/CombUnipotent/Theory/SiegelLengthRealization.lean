@@ -50,13 +50,19 @@ theorem total (t : P.factors.chart.frame.native.large) :
       ‖(plane P.factors.chart.frame.native).det t‖ ^ ((P.xs.sum : ℝ)/2) :=
   SiegelCharacter.weight _ P.setup (Submodule.zero_mem _) (P.factors.natural i) t
 
-theorem factor_bound (h : PrincipalLength) :
+theorem factor_bound_at (h : LengthAt P.R) :
     AtMost (P.factors.series i).τ (width P.s P.xs.sum (P.factors.ψ i)) := by
   exact h (plane P.factors.chart.frame.native) (P.factors.ψ i)
     (P.factors.chart.frame.native.char (P.factors.ψ i)) (P.factors.series i)
     (admitted P) (character P.factors.chart.frame.native (P.factors.natural i)) (model P i)
 
-theorem bounds (h : PrincipalLength) : Bounds P :=
-  fun j ↦ factor_bound P j h
+theorem factor_bound (h : PrincipalLength) :
+    AtMost (P.factors.series i).τ (width P.s P.xs.sum (P.factors.ψ i)) :=
+  factor_bound_at P i h
+
+theorem bounds_at (h : LengthAt P.R) : Bounds P :=
+  fun j ↦ factor_bound_at P j h
+
+theorem bounds (h : PrincipalLength) : Bounds P := bounds_at P h
 
 end BMSZ.Theory.SiegelLength

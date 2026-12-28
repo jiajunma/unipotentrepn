@@ -13,8 +13,6 @@ open Module
 
 variable {R : ClassicalGroup} (H : R.CoverData)
 
-abbrev rep (R : ClassicalGroup) : R.G →* R.space.realGroup := R.native.defining.data.rep
-
 include H in
 theorem small : ∃ z, ∀ g, rep R g = 1 → g = 1 ∨ g = z := by
   by_cases h : ∀ g, rep R g = 1 → g = 1

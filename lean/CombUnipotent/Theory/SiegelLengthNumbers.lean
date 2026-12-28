@@ -17,16 +17,6 @@ open scoped SchwartzMap
 
 variable {H : Type} [Group H]
 
-/-- The single-series bound, with the two linear symplectic
-characters distinguished by triviality. -/
-def width (s : Kind) (k : ℕ) (ψ : H →* ℂ) : ℕ :=
-  match s with
-  | .B => k / 2 + 1
-  | .D => k / 2 + if (k / 2 + if ψ = 1 then 0 else 1) % 2 = 0 then 1 else 0
-  | .C | .M => 2
-  | .Dstar => 1
-  | .Cstar => k + 1
-
 /-- Lee--Zhu's two reductive diagrams at the unitary axis. Here
 $n$ is the symplectic rank and $\alpha$ the class modulo four. -/
 def leeZhu (n α : ℕ) : ℕ :=

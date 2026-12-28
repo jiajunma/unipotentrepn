@@ -27,9 +27,6 @@ variable (P : SiegelProblem)
 def Coordinate : Prop :=
   P.s = .B ∨ P.s = .D → ∀ i, Images (act P.factors) (project P.factors i)
 
-def Bounds : Prop :=
-  ∀ i, AtMost (P.factors.series i).τ (width P.s P.xs.sum (P.factors.ψ i))
-
 theorem ordinary (hs : P.s = .B ∨ P.s = .D) (h : Coordinate P) (b : Bounds P) :
     AtMost (act P.factors) (P.xs.sum + 1) := by
   have ht := P.setup.parity

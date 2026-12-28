@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.SiegelSeedData
 import CombUnipotent.Theory.SiegelLiftDual
 
 /-! # The real isotropic plane and its compact perpendicular -/
@@ -13,12 +14,6 @@ open Module
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
   {C : ClassicalSpace V}
-
-structure Frame (C : ClassicalSpace V) where
-  X : Submodule ℂ V
-  stable : ∀ x ∈ X, C.J x ∈ X
-  null : ∀ x ∈ X, ∀ y ∈ X, C.B x y = 0
-  split : IsCompl X (X.map C.L)
 
 namespace Frame
 variable (D : Frame C)

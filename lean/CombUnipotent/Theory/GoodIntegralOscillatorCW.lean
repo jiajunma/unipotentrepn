@@ -1,5 +1,8 @@
-import CombUnipotent.Theory.GoodIntegralOscillatorByClosed
-import CombUnipotent.Analysis.IntegralCycleFamilyGlobalizationFrechet
+import CombUnipotent.Analysis.OpenCellRallisSequence
+import CombUnipotent.Theory.GoodIntegralOscillatorProblem
+import CombUnipotent.Analysis.QuotientDualRecognition
+import CombUnipotent.Analysis.StarCompactSubspace
+import CombUnipotent.Analysis.IntegralCycleFamilySumAction
 
 /-! # Globalizations of oscillator quotients and normalized scalar inductions -/
 
@@ -82,12 +85,15 @@ inductive ModuleOf (R : ClassicalGroup) :
       (hs : ∀ g x, x ∈ N → t g x ∈ N) : ModuleOf R (restricted t N hs)
 
 /-- Closed-image theorem for arbitrary pairs of these smooth globalizations. -/
-def ClosedRange : Prop :=
-  ∀ {R : ClassicalGroup} {E F : Type}
+def ClosedAt (R : ClassicalGroup) : Prop :=
+  ∀ {E F : Type}
     [AddCommGroup E] [Module ℂ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
     [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
     {t : R.G →* (E →L[ℂ] E)} {u : R.G →* (F →L[ℂ] F)},
       ModuleOf R t → ModuleOf R u → ClosedImages t u
+
+/-- The simultaneous version for all ambient groups. -/
+def ClosedRange : Prop := ∀ {R : ClassicalGroup}, ClosedAt R
 
 end CW
 end OscillatorChoice.Rallis

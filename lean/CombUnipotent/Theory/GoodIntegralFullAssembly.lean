@@ -25,7 +25,7 @@ variable [LocalAssumptions (core b)]
 quotient argument. No induction frame is part of this interface. -/
 structure Assembly : Prop where
   compact : ∀ i, SiegelRegistered.endpoint (F i).problem →
-    Nonempty (SiegelFourier.HC (F i).problem)
+    SiegelRegistered.EndpointData (F i).problem
   once : ∀ i, Once (base b t h F i) (nativeFactors (base b t h F i) (F i).u)
 
 attribute [local instance] SiegelRegistered.assumptions
@@ -38,11 +38,11 @@ theorem Assembly.fixed (v : Assembly b t h F) :
   intro xs x p hd
   let i : Index (forms b).stages := ⟨p,hd⟩
   exact ⟨row b t h F i,scoped_at b t h F i,(F i).k,(F i).u,
-    comparison b t h F i (v.compact i),v.once i⟩
+    comparison_of_endpoint b t h F i (v.compact i),v.once i⟩
 
 omit [LocalAssumptions (trim (scope b t h F))] in
 theorem Comparisons.assembly (r : Comparisons b t h F) : Assembly b t h F :=
-  ⟨r.compact,fun i ↦ (r.induced i).once (base b t h F i) (F i).u
+  ⟨fun i e ↦ .inl (r.compact i e),fun i ↦ (r.induced i).once (base b t h F i) (F i).u
     ((forms b).covers i.p.tail) ((forms b).cycles i.p.tail)⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

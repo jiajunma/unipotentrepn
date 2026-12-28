@@ -34,8 +34,8 @@ theorem normalized_problem :
     (base b t h F i).problem (nativeFactors (base b t h F i) (F i).u) =
       (F i).problem := rfl
 
-theorem comparison
-    (hc : endpoint (F i).problem → Nonempty (SiegelFourier.HC (F i).problem)) :
+theorem comparison_of_endpoint
+    (hc : endpoint (F i).problem → EndpointData (F i).problem) :
     Compared (base b t h F i) (F i).u := by
   refine ⟨(F i).normalized,rfl,?_⟩
   change (F i).problem ∈ (reduced (scope b t h F)).siegel
@@ -43,5 +43,10 @@ theorem comparison
   split
   · exact hc ‹_›
   exact ⟨i,rfl⟩
+
+theorem comparison
+    (hc : endpoint (F i).problem → Nonempty (SiegelFourier.HC (F i).problem)) :
+    Compared (base b t h F i) (F i).u :=
+  comparison_of_endpoint b t h F i (fun e ↦ .inl (hc e))
 
 end BMSZ.Theory.GoodIntegral.Actual

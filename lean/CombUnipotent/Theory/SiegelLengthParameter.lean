@@ -1,5 +1,5 @@
-import CombUnipotent.Theory.SiegelLengthAggregate
-import CombUnipotent.Theory.SiegelPowersAll
+import CombUnipotent.Theory.SiegelSeedData
+import CombUnipotent.Theory.SiegelLengthBound
 
 /-! # A single normalized Siegel series with no reference to a lift -/
 
@@ -15,7 +15,6 @@ open Family Family.SiegelFactors QuotientDual StarExact
 open MeasureTheory
 open scoped SchwartzMap
 
-open SiegelFrobenius
 open Orbit Orbit.SYD Orbit.MYD _root_.ILS _root_.ACResult
 open StarExact.IntegralTests
 open SiegelSeed Diagonal.Forms
@@ -41,8 +40,8 @@ structure Admitted (R : ClassicalGroup) (s : Kind) (k : ℕ) : Prop where
   split : R.sig.p = rank s k ∧ R.sig.q = rank s k
   cover : R.CoverData
 
-/-- A maximal isotropic subspace stable under the real or quaternionic
-structure and the determinant of its stabilizer on the subspace itself. -/
+/-- A maximal isotropic subspace stable under the real or quaternionic structure
+and the determinant of its stabilizer on the subspace itself. -/
 structure Plane (R : ClassicalGroup) where
   frame : SiegelSeed.Frame R.space
   P : Subgroup R.G
@@ -80,9 +79,12 @@ end Plane
 
 /-- The classical input concerns one principal series on the indicated
 real group. It asserts only the upper bound on closed composition length. -/
-def PrincipalLength : Prop :=
-  ∀ {R : ClassicalGroup} {s : Kind} {k : ℕ} (D : Plane R)
+def LengthAt (R : ClassicalGroup) : Prop :=
+  ∀ {s : Kind} {k : ℕ} (D : Plane R)
     (ψ ν : D.P →* ℂ) (L : Sections R), Admitted R s k → D.Character s ψ →
     D.Series ψ ν L → AtMost L.τ (width s k ψ)
+
+/-- The length theorem on all the ambient groups. -/
+def PrincipalLength : Prop := ∀ {R : ClassicalGroup}, LengthAt R
 
 end BMSZ.Theory.SiegelLength

@@ -27,7 +27,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 selected from the actual group kind and orbit size. -/
 def Input : Prop :=
   ∃ Q : m.Z.family.SiegelFactors, flag Q = ⟨k,u⟩ ∧
-    if endpoint (m.problem (nativeFactors m u)) then Nonempty (SiegelFourier.HC (m.problem Q))
+    if endpoint (m.problem (nativeFactors m u)) then EndpointData (m.problem Q)
     else m.problem Q ∈ D.siegel
 
 theorem compared : Compared m u ↔ Input m u := by
@@ -37,7 +37,7 @@ theorem compared : Compared m u ↔ Input m u := by
 
 theorem at_endpoint (he : endpoint (m.problem (nativeFactors m u))) :
     Compared m u ↔ ∃ Q : m.Z.family.SiegelFactors,
-      flag Q = ⟨k,u⟩ ∧ Nonempty (SiegelFourier.HC (m.problem Q)) := by
+      flag Q = ⟨k,u⟩ ∧ EndpointData (m.problem Q) := by
   rw [compared]
   simp only [Input,he,↓reduceIte]
 
@@ -49,6 +49,6 @@ theorem outside (he : ¬ endpoint (m.problem (nativeFactors m u))) :
 
 theorem canonical (he : endpoint (m.problem (nativeFactors m u)))
     (H : SiegelFourier.HC (m.problem (nativeFactors m u))) : Compared m u :=
-  (at_endpoint m u he).mpr ⟨_,rfl,⟨H⟩⟩
+  (at_endpoint m u he).mpr ⟨_,rfl,.inl ⟨H⟩⟩
 
 end BMSZ.Theory.SiegelRegistered
