@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.MixedIntegralSampledGram
+import CombUnipotent.Theory.MixedIntegralPairMetric
 import CombUnipotent.Theory.GoodIntegralActualMoments
 import CombUnipotent.Theory.GoodIntegralResult
 
@@ -38,7 +39,7 @@ variable {f : Key → Bool} {k : Key} {L : A.Linear}
   {p : Flag (enlarged b) k} (H : Direct (enlarged b) (registration r) f k d p)
   (x : Paints k) {Y : Action (M.G k.s k.z)}
 
-/-- The plan, cycles, product estimates and finite Gram evaluations all
+/-- The plan, cycles, product estimates and both compact integrals all
 belong to the same witness at the residual parameter. -/
 def MeasuredInduction (Y : Action (M.G k.s k.z)) : Prop :=
   ∃ e : Action.Match Y (H.target m.realized x),
@@ -49,7 +50,8 @@ def MeasuredInduction (Y : Action (M.G k.s k.z)) : Prop :=
       Actual.MeasuredSteps W.plan ∧
       (∀ i : Actual.Index W.plan.toStages, ∀ g : Actual.Flag i, Actual.MeasuredFlag W.plan i g) ∧
       m.IntegralCycles W.plan ∧ m.parabolic.VerifiedCycles (reducedParameter k p.fits) W ∧
-      ∃ Q : MixedIntegral.Metric Y, m.SampledGram H x e W Q ∧ ∀ z t,
+      ∃ Q : MixedIntegral.Metric Y, m.SampledGram H x e W Q ∧
+        H.CompactIntegrals m.realized x e (m.residualMetric W) Q ∧ ∀ z t,
         let φ := H.integrand m.realized x e (m.residualMetric W) z t
         Integrable φ Measure.haar ∧ Q.form.B z t = ∫ g, φ g ∂Measure.haar
 
@@ -57,11 +59,12 @@ set_option maxHeartbeats 1200000 in
 theorem measured_iff :
     m.MeasuredInduction H x Y ↔ m.InducedHaar H x Y := by
   constructor
-  · rintro ⟨e,i,W,_,_,_,_,c,v,Q,_,hq⟩
+  · rintro ⟨e,i,W,_,_,_,_,c,v,Q,_,_,hq⟩
     exact ⟨e,i,W,c,v,Q,hq⟩
   rintro ⟨e,i,W,c,v,Q,hq⟩
   exact ⟨e,i,W,v.plan,W.computed,Actual.measured_steps _,Actual.measured_flag _,c,v,Q,
-    m.sampled_gram H x e W Q (fun z t ↦ (hq z t).2),hq⟩
+    m.sampled_gram H x e W Q (fun z t ↦ (hq z t).2),
+    H.compact_integrals m.realized x e _ Q (fun z t ↦ (hq z t).2),hq⟩
 
 theorem measured_induction (hy : Y.Simple) :
     m.MeasuredInduction H x Y ↔
