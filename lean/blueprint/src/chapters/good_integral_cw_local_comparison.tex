@@ -1,0 +1,64 @@
+\chapter{The residual comparison one coordinate at a time}
+\label{chap:gi_cw_local_comparison}
+
+\begin{lemma}[A single transpose graph]
+  \label{lem:gi_cw_local_graph}
+  \uses{prop:gi_cw_local_closed,lem:gi_cw_chain_split,prop:gi_compact_transpose,thm:gi_lower_tests}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.pair_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.left_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.restricted, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.left_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.projection}
+  \leanok
+  Assume independence of the characters on the common tests.
+  Let $X$ be the scalar series of type $C^*$ and $Z_j$ one
+  irreducible lower lift. The first projection of a closed
+  invariant subspace of $X\times Z_j$ has closed image.
+  Consequently the lower tests suffice to define the transpose
+  $p_j:X\to Z_j$ by the invariant integral.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar series is compactly admissible. Splitting by
+  projected closures bounds the product length by the sum of
+  the scalar bound and one. The closed invariant subspace
+  inherits this bound. Apply Proposition~\ref{prop:gi_cw_local_closed}
+  to its projection into $X$. This gives the required closed
+  projection in Proposition~\ref{prop:gi_compact_transpose}.
+\end{proof}
+
+\begin{lemma}[Individual surjectivity]
+  \label{lem:gi_cw_local_rows}
+  \uses{lem:gi_cw_local_graph,prop:gi_cw_lower_exact}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.zero_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.kernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.singleton, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.onto_row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.onto}
+  \leanok
+  The joint transpose $p=(p_j)_j$ is surjective. Its kernel
+  equals $N_{\varnothing}$ from
+  Proposition~\ref{prop:gi_cw_lower_exact}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $j^\vee$ for the opposite lower signature. By
+  nondegeneracy, $p_j(x)=0$ is equivalent to vanishing of
+  $I_{j^\vee}(w,x)$ for every $w$. This gives the kernel
+  assertion. On $N_{\{j^\vee\}}$ only the $j$-th component
+  can be nonzero. Its image is nonzero by strictness and
+  closed by the local length bounds. Irreducibility makes
+  this image all of $Z_j$. Adding the separate preimages
+  proves surjectivity.
+\end{proof}
+
+\begin{theorem}[The comparison on each doubled group]
+  \label{thm:gi_cw_local_comparison}
+  \uses{cor:gi_cw_local_upper,prop:gi_cw_lower_exact,lem:gi_cw_local_rows}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.star, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.comparison, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.independent}
+  \leanok
+  For a fixed Siegel problem it suffices to assume independence
+  of the characters on the common tests and, in type $C^*$
+  only, the indicated lower tests. There is no multiplicity
+  assumption on all lifts of the ambient group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Corollary~\ref{cor:gi_cw_local_upper} gives the direct cases.
+  In type $C^*$ it closes the upper image. By
+  Proposition~\ref{prop:gi_cw_lower_exact} this image now equals
+  the common annihilator, hence the kernel of the surjective
+  transpose. Both maps intertwine the specified actions.
+\end{proof}

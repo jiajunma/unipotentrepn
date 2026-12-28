@@ -1,0 +1,51 @@
+\chapter{Growth through the Hilbert function of the symbol quotient}
+\label{chap:mixed_bound_hilbert}
+
+\begin{lemma}[An individual degree]
+  \label{lem:mixed_bound_hilbert}
+  \lean{BMSZ.Theory.MixedBound.GradedQuotient, BMSZ.Theory.MixedBound.principal, BMSZ.Theory.MixedBound.preceding, BMSZ.Theory.MixedBound.principal_zero}
+  \lean{BMSZ.Theory.MixedBound.quotient_dimension, BMSZ.Theory.MixedBound.preceding_le, BMSZ.Theory.MixedBound.principal_space, BMSZ.Theory.MixedBound.symbol_dimension}
+  \lean{BMSZ.Theory.MixedBound.hilbert, BMSZ.Theory.MixedBound.hilbert_eq, BMSZ.Theory.MixedBound.hilbert_growth, BMSZ.Theory.MixedBound.principal_finite}
+  \uses{lem:mixed_bound_filtered,prop:mixed_bound_filtered}
+  \leanok
+  Let $I$ be a two-sided ideal, $H_n$ the image of $B^n$ in
+  $R/I$ and $H_{-1}=0$. In the graded quotient
+  $\operatorname{gr}R/\operatorname{gr}I$ the principal
+  symbols in degree $n$ span a space of dimension
+  $\dim H_n-\dim H_{n-1}$. Thus the cumulative Hilbert
+  function is exactly the growth function tested on $B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A word combination in $B^n$ has zero symbol modulo the
+  graded ideal precisely when its class has a representative
+  of lower degree. Subtract the degree-$n$ part of an element
+  in the graded ideal for one direction. For the converse take
+  the difference with a representative of lower degree.
+  Apply rank-nullity and sum over the degrees.
+\end{proof}
+
+\begin{proposition}[Truncation and monomial boxes]
+  \label{prop:mixed_bound_hilbert}
+  \lean{BMSZ.Theory.MixedBound.section_component, BMSZ.Theory.MixedBound.lifted_component, BMSZ.Theory.MixedBound.homogeneous, BMSZ.Theory.MixedBound.component_equal, BMSZ.Theory.MixedBound.component_ne}
+  \lean{BMSZ.Theory.MixedBound.truncation, BMSZ.Theory.MixedBound.truncated_finite, BMSZ.Theory.MixedBound.truncation_le, BMSZ.Theory.MixedBound.separate, BMSZ.Theory.MixedBound.rank_truncation}
+  \lean{BMSZ.Theory.MixedBound.operate, BMSZ.Theory.MixedBound.observed, BMSZ.Theory.MixedBound.observed_mul, BMSZ.Theory.MixedBound.raises}
+  \lean{BMSZ.Theory.MixedBound.Raises, BMSZ.Theory.MixedBound.X_raises, BMSZ.Theory.MixedBound.operate_one, BMSZ.Theory.MixedBound.Raises.mul, BMSZ.Theory.MixedBound.X_power}
+  \lean{BMSZ.Theory.MixedBound.monotone_truncation, BMSZ.Theory.MixedBound.observation, BMSZ.Theory.MixedBound.box, BMSZ.Theory.MixedBound.box_occurs}
+  \uses{lem:mixed_bound_hilbert}
+  \leanok
+  The truncation through degree $n$ in the graded quotient has
+  dimension $\dim H_n$. For $r$ linear symbols the monomials
+  with each exponent between $0$ and $n$ occur in the
+  truncation through degree $rn$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Project a filtered section onto one homogeneous component.
+  By Lemma~\ref{lem:mixed_bound_hilbert} this projection
+  descends through both quotients. It is the identity on that
+  degree and vanishes on every other degree. The sum is direct.
+  Multiplication by the symbol of a generator raises the
+  truncation by at most one. Apply this repeatedly to the
+  class of $1$.
+\end{proof}

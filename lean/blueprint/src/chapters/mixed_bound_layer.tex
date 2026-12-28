@@ -1,0 +1,57 @@
+\chapter{Identifying the two lifts through smooth subquotients}
+\label{chap:mixed_bound_layer}
+
+\begin{proposition}[No invisible closed kernel]
+  \label{prop:mixed_bound_layer}
+  \lean{BMSZ.Theory.MixedBound.quotient, BMSZ.Theory.MixedBound.quotient_complete, BMSZ.Theory.MixedBound.quotient_genuine}
+  \lean{BMSZ.Theory.MixedBound.no_invisible, BMSZ.Theory.MixedBound.kernel_injective, BMSZ.Theory.MixedBound.identify}
+  \uses{thm:mixed_bound_support}
+  \leanok
+  Let a genuine smooth Fr\'echet representation with the stated
+  invariant infinitesimal character admit the cycle assignment of
+  the row. Suppose the estimates of
+  Definition~\ref{def:mixed_bound_geometry} hold. An open equivariant
+  surjection onto a separated space with the same cycle is a
+  topological isomorphism.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The good filtration supplies the ascending chain condition
+  for closed invariant subspaces. The kernel has cycle zero by
+  additivity. If it were nonzero, quotienting it by a maximal proper
+  closed invariant subspace would give a nonzero topologically
+  irreducible representation. This quotient is complete. The
+  continuous action, genuine deck sign and differentiated central
+  character pass to it. Its cycle is zero by additivity and
+  effectiveness, contradicting Theorem~\ref{thm:mixed_bound_support}.
+  The open mapping hypothesis makes the inverse continuous.
+\end{proof}
+
+\begin{theorem}[The integral step on the given Fr\'echet spaces]
+  \label{thm:mixed_bound_layer}
+  \lean{BMSZ.Theory.MixedBound.theta_identifies}
+  \lean{BMSZ.Theory.MixedBound.theta_witness}
+  \lean{BMSZ.Theory.MixedBound.theta_step, BMSZ.Theory.MixedBound.advance}
+  \uses{prop:mixed_bound_layer,thm:mixed_bound_support}
+  \leanok
+  Consider a good-parity step with its central transfer,
+  Howe correspondence and the cycle comparison for the same
+  oscillator integral. Under the geometric estimates, the
+  integral quotient identifies with the full lift by the identity
+  on representatives. The irreducibility, positive form, growth,
+  cycle and annihilator conclusions of JAMS Theorem 10.9 hold on
+  that lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Central transfer gives the prescribed character. The integral
+  projects from the full lift by an open equivariant surjection.
+  Proposition~\ref{prop:mixed_bound_layer} identifies these spaces.
+  Pull back the positive form, dual pairing and coefficient bound.
+  The good filtration and completeness give finite compact
+  multiplicities. Howe correspondence and positivity now give
+  irreducibility. Apply Theorem~\ref{thm:mixed_bound_support}
+  to recover the maximal ideal. This argument invokes the
+  dimension comparison only on the complete smooth lift and
+  complete irreducible subquotients.
+\end{proof}

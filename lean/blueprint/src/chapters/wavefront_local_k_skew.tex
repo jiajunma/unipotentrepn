@@ -1,0 +1,45 @@
+\chapter{A matrix equation for equality of two nearby flags}
+\label{chap:wavefront_local_k_skew}
+
+\begin{lemma}[Recovery of the lower left block]
+  \label{lem:wf_local_k_skew}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.plane_idempotent, BMSZ.Theory.WavefrontRow.Incidence.Germs.plane_block, BMSZ.Theory.WavefrontRow.Incidence.Germs.skew_block_error, BMSZ.Theory.WavefrontRow.Incidence.Germs.blockOperator, BMSZ.Theory.WavefrontRow.Incidence.Germs.blockOperator_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.blockOperator_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.blockOperator_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.blockOperator_small}
+  \leanok
+  Let $U$ be an idempotent onto $P$, set $Q=1-U$ and
+  take $g$ in the compact group close enough to the identity.
+  If $g-g^{-1}$ preserves $P$, then $gP=P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A linear retraction onto $P$ gives $U$. For any matrix $X$
+  the condition $X(P)\subseteq P$ is $QXU=0$.
+  The hypothesis therefore says $D=QgU=Qg^{-1}U$.
+  Inserting $U+Q=1$ into $Qgg^{-1}U=0$ gives
+  \[
+      Dg^{-1}U+QgD=0,\qquad
+      D(1-g^{-1})U+Q(1-g)D=2D .
+  \]
+  The operator on the left of the second identity is continuous
+  in $g$ and vanishes at $1$, so its norm is less than $2$ near
+  $1$. Thus $D=0$. Both $g$ and $g^{-1}$ preserve the plane.
+\end{proof}
+
+\begin{proposition}[Local flag equation]
+  \label{prop:wf_local_k_criterion}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.skewProjection, BMSZ.Theory.WavefrontRow.Incidence.Germs.skewProjection_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.skewProjection_fixed, BMSZ.Theory.WavefrontRow.Incidence.Germs.skewProjection_near, BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_equality, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_flag_criterion}
+  \leanok
+  \uses{lem:wf_local_k_projection,lem:wf_local_k_skew}
+  For $g,h$ in the compact group near $1$ one has
+  \[
+      gP=hP\quad\Longleftrightarrow\quad
+      L(g^{-1}h-h^{-1}g)=0.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The difference of $g^{-1}h$ and its inverse is in the real
+  Lie algebra. Its image under $L$ vanishes precisely when it
+  preserves $P$. Apply Lemma~\ref{lem:wf_local_k_skew} to
+  $g^{-1}h$ for one implication. In the converse direction both
+  terms preserve $P$ individually.
+\end{proof}

@@ -1,0 +1,53 @@
+\chapter{Normalization by probability Haar measure}
+\label{chap:wavefront_k_haar}
+
+\begin{lemma}[Two evaluations of a double integral]
+  \label{lem:wf_k_compare}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.Window, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.restrict_overlap, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.pairing, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.pairing_swap, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.pairing_average, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.compare}
+  \leanok
+  \uses{prop:wf_k_move}
+  Let $I,J$ be nonnegative measurable functions on $K$,
+  constant on flag fibres and zero outside the given flag
+  region. Write $m(I)=\int_K I\,dk$ and
+  $\nu(I)=\int I(k(z))w(z)\,dz$. Then
+  $m(I)\nu(J)=m(J)\nu(I)$ in the extended nonnegative reals.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate $I(ak(z))J(k(z))$ against $da\,w(z)\,dz$.
+  For fixed $z$ right invariance gives the first product.
+  For fixed $a$ only the overlap for $a$ contributes.
+  Substituting $T_a z$ by Proposition~\ref{prop:wf_k_move}
+  exchanges the functions and replaces $a$ by $a^{-1}$.
+  Inversion preserves compact Haar measure. Tonelli's theorem
+  justifies both orders without any finiteness assumption.
+\end{proof}
+
+\begin{theorem}[Compact Haar density]
+  \label{thm:wf_k_haar}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.cutoff, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.window_cutoff, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.probe, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.probe_mass, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.probe_pos, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.finite_test, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.proportional, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.measure_law, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.coordinates}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.quotientScale, BMSZ.Theory.WavefrontRow.Incidence.Germs.quotientScale_pos, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_at_scale}
+  \leanok
+  \uses{thm:wf_local_k_domain,lem:wf_k_compare,prop:wf_k_translate}
+  For every isotropic $P$ there exists a positive finite
+  $c_P$ such that the compact coordinates of
+  Definition~\ref{def:wf_patch_compact} hold at scale $c_P$.
+  We fix one such scale using $P$ and probability Haar measure
+  before choosing the two characters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the domain at $P$ of Theorem~\ref{thm:wf_local_k_domain}.
+  By continuity of its inverse and of $w$ at zero, choose an
+  open neighbourhood of $P$ inside the flag region whose
+  inverse image in the domain lies in the unit ball and
+  satisfies $w(z)<w(0)+1$. Let $J$ be the indicator of its
+  preimage in $K$. Then $0<m(J)\leq 1$. The bound on $w$
+  gives $\nu(J)<\infty$. The inverse image is open, contains
+  zero, and $w$ is strictly positive on the domain, so
+  $\nu(J)>0$. Apply Lemma~\ref{lem:wf_k_compare} with this $J$
+  and divide by $\nu(J)$. This gives $m(I)=c_P\nu(I)$,
+  where $c_P=m(J)/\nu(J)$. Cutting off at the region gives
+  the patch formula. Proposition~\ref{prop:wf_k_translate}
+  now supplies all patches with the same constant.
+\end{proof}

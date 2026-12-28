@@ -1,0 +1,71 @@
+\chapter{The actual upper map before the Rallis comparison}
+\label{chap:gi_cw_upper}
+
+\begin{lemma}[Separation of the algebraic images]
+  \label{lem:gi_cw_joint_injective}
+  \uses{prop:sg_frob_embedding,lem:sg_frob_projection,lem:sg_types_lift,lem:sg_types_line,thm:sg_exclusion}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.test_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.intersect, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.disjoint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.off_diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.joint_injective}
+  \leanok
+  For any specified Siegel problem, the sum $J=\sum_i e_i$ of
+  the upper Frobenius embeddings is injective. This uses the
+  irreducibility included in the upper family and requires no
+  assertion that the images are closed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the $i$-th character is absent from the compact-source
+  fixed vectors for $j$, then compact projection shows that
+  every $i$-test vanishes on the $j$-th image. A nonzero vector
+  in both images would contradict detection by the translates
+  of the $i$-test. Thus an intersection forces occurrence in
+  both directions, and Theorem~\ref{thm:sg_exclusion} gives
+  $i=j$. For distinct indices, a nonzero compact projection
+  of the $j$-th image onto the $i$-th character would lie in
+  the $i$-th vacuum line by multiplicity one. The vanishing of
+  the intersection excludes this. Applying the translated tests
+  separately to each summand proves injectivity.
+\end{proof}
+
+\begin{proposition}[The filtration by closed upper images]
+  \label{prop:gi_cw_upper_chain}
+  \uses{lem:gi_cw_joint_injective,lem:gi_cw_chain_split,lem:gi_cw_chain_map,thm:sg_bounds_all}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.injective_chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.scalar_sum_rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.full_upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.first_upper}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.coordinates, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.product_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.dense}
+  \leanok
+  The closure of the upper image has a strict filtration with
+  one step per signature and twist. In the direct cases the upper
+  image is dense in the entire scalar product.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For an injection into a compactly admissible module, the kernel
+  in Lemma~\ref{lem:gi_cw_chain_split} vanishes. Every strict step
+  therefore gives a strict step on taking image closures. The
+  scalar product is compactly admissible by the compact model.
+  The same splitting argument on the two coordinates in types
+  $B,D$ gives the product length bound by adding the scalar
+  bounds. For all other types the product has a single factor.
+  Outside $C^*$ the number of upper terms equals the product
+  bound. A proper closed upper image would allow another step.
+\end{proof}
+
+\begin{theorem}[The five direct cases]
+  \label{thm:gi_cw_direct_length}
+  \uses{prop:gi_cw_upper_chain,lem:gi_cw_finite_lift,thm:sg_bounds_all}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.finite_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.direct, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.attained, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.direct_length}
+  \leanok
+  In types $B,C,\widetilde C,D,D^*$ the individual scalar lengths
+  equal the numbers in Theorem~\ref{thm:sg_bounds_all} for every
+  specified problem. Every compact-finite vector has a unique
+  preimage under $J$. Closedness of this one image suffices for
+  the comparison on the full Fr\'echet spaces.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On a single factor the filtration already attains the bound.
+  In types $B,D$, splitting it gives two lengths whose sum reaches
+  the sum of the two bounds. Both are attained. Apply
+  Lemma~\ref{lem:gi_cw_finite_lift} to the dense injection $J$
+  for the compact-finite assertion. If its image is closed, density
+  gives surjectivity on all vectors.
+\end{proof}

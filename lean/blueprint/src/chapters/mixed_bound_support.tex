@@ -1,0 +1,46 @@
+\chapter{The open orbit coefficient in Lemma 10.8}
+\label{chap:mixed_bound_support}
+
+\begin{lemma}[Moving a point of the graded support]
+  \label{lem:mixed_bound_polar}
+  \lean{BMSZ.Theory.MixedBound.moved, BMSZ.Theory.MixedBound.representative_support}
+  \lean{BMSZ.Theory.MixedBound.marked_nonzero}
+  \uses{prop:mixed_bound_geometry}
+  \leanok
+  Suppose the cycle is computed by the geometric assignment
+  and every good filtration has a support point in $\mathfrak p$
+  of the required Jordan type. Some open orbit coefficient of
+  the cycle after forgetting the marking is positive.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the filtration in the cycle assignment and its semilinear
+  action of the covering group over $K_{\mathbb C}$. If the
+  annihilator of $m$ vanishes at $x$, then the annihilator of
+  $g m$ vanishes at $g x g^{-1}$. Indeed, pull a polynomial
+  annihilating $g m$ back by $g$ and apply it to $m$.
+  The orbit classification therefore puts a chosen representative
+  in the support. At that representative the first fibre has
+  positive dimension and every later fibre has nonnegative
+  dimension.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 10.8 in the smooth category]
+  \label{thm:mixed_bound_support}
+  \lean{BMSZ.Theory.MixedBound.coefficient_pos, BMSZ.Theory.MixedBound.nonzero, BMSZ.Theory.MixedBound.lemma_10_8, BMSZ.Theory.MixedBound.good_lemma_10_8}
+  \uses{prop:mixed_bound_geometry,lem:mixed_bound_polar,lem:gp_pfaffian}
+  \leanok
+  Under Definition~\ref{def:mixed_bound_geometry}, let a nonzero
+  irreducible genuine smooth Fr\'echet representation with the
+  required invariant infinitesimal character have the prescribed
+  orbit bound. Its marked cycle is nonzero. The stable ideal
+  annihilates the representation. For the good-parity stage this
+  is equality with the chosen maximal ideal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:mixed_bound_geometry} gives the support
+  point and annihilation. Lemma~\ref{lem:mixed_bound_polar} implies
+  that the cycle cannot vanish. For good parity the two lifts
+  agree and the annihilator is proper.
+\end{proof}

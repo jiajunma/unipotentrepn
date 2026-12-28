@@ -1,0 +1,76 @@
+\chapter{Construction of the orbit charts}
+\label{chap:wavefront_exponential}
+
+We construct the parameter maps required for the middle orbits
+and show that both groups can use the same single-orbit input.
+
+\begin{lemma}[Derivative along a real group parameter]
+  \label{lem:wf_exp_velocity}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixMul_contDiff, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupInverse_contDiff, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_contDiff, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupMatrix_one_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupMatrix_mul_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrixMul_zero_right, BMSZ.Theory.WavefrontRow.Incidence.Germs.matrix_constant_deriv, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupInverse_at_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_at_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.image_derivative, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupVelocity_real}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.rightVelocity, BMSZ.Theory.WavefrontRow.Incidence.Germs.rightVelocity_center, BMSZ.Theory.WavefrontRow.Incidence.Germs.rightVelocity_deriv, BMSZ.Theory.WavefrontRow.Incidence.Germs.rightVelocity_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.rightVelocity_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.groupConj_velocity}
+  \leanok
+  \uses{lem:wf_frame_differential,lem:cartan_lie_exp}
+  Let $g$ be a $C^1$ family of real isometries in matrix
+  coordinates. Its right logarithmic derivative
+  $a_x(v)=dg_x(v)g(x)^{-1}$ belongs to the real Lie algebra.
+  For $\phi(x)=\operatorname{Ad}(g(x))X$ one has
+  $d\phi_x(v)=[a_x(v),\phi(x)]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First suppose $g(x)=1$. The inverse in the group is the
+  adjoint, so it is differentiable and differentiation of
+  $gg^{-1}=1$ gives $d(g^{-1})_x=-dg_x$.
+  The function $g-g^{-1}$ takes values in the real Lie algebra,
+  so its derivative $2dg_x$ does too. The product rule gives
+  the commutator. For arbitrary $x$ apply these formulas to
+  $t\mapsto g(t)g(x)^{-1}$ at $t=x$ and to $\phi(x)$.
+\end{proof}
+
+\begin{lemma}[The coordinate weight]
+  \label{lem:wf_exp_weight}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugationParam, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugationGram, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugationWeight, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugationParam_smooth, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugationGram_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugationWeight_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugationParam_density}
+  \leanok
+  \uses{lem:wf_exp_velocity,lem:wf_atlas_transport,lem:wf_kirillov_form}
+  If $e_1,\ldots,e_d$ is a basis of the parameter space and
+  $d=\dim_{\mathbb R}T_X$, then the Liouville weight of $\phi$ is
+  continuous and equals
+  \[
+       \frac{\sqrt{|\det(B(a_x(e_i),d\phi_x(e_j)))|}}
+            {(2\pi)^{d/2}} .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation preserves the tangent dimension. By
+  Lemma~\ref{lem:wf_exp_velocity} these entries compute the
+  Kirillov form on the derivative vectors. The trace pairing,
+  the two derivatives and matrix inversion on the group are
+  continuous, so all entries and the stated weight are continuous.
+\end{proof}
+
+\begin{theorem}[Ordinary charts on the real orbit]
+  \label{thm:wf_exp_orbits}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.real_path_of_algebra, BMSZ.Theory.WavefrontRow.Incidence.Germs.real_path, BMSZ.Theory.WavefrontRow.Incidence.Germs.conjugation_exists, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_patch_exists, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_atlas, BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitalCoordinates.of_liouville}
+  \leanok
+  \uses{lem:cartan_lie_exp,lem:wf_exp_weight,cor:wf_secant_parameter,prop:wf_atlas_invariance}
+  Each real orbit has the ordinary charts of
+  Definition~\ref{def:wf_patch_orbit}. Consequently the
+  middle and target orbital measures in
+  Theorem~\ref{thm:wf_chart_density} need only satisfy their
+  respective single-orbit Liouville integration laws.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Identify $\mathbb R^d$ with $T_X$ and lift this identification
+  to a linear map $a$ into the real Lie algebra using a right
+  inverse of $Z\mapsto[Z,X]$. The family $g(t)=\exp(a(t))$
+  consists of real isometries by Lemma~\ref{lem:cartan_lie_exp}.
+  Its derivative at zero is $a$. Thus the derivative at zero of
+  $\phi(t)=\operatorname{Ad}(g(t))X$ is the chosen isomorphism
+  with $T_X$. Corollary~\ref{cor:wf_secant_parameter} gives the
+  injective restriction and local coverage. The weight from
+  Lemma~\ref{lem:wf_exp_weight} is measurable. Finally apply
+  Proposition~\ref{prop:wf_atlas_invariance} to obtain the
+  middle measure invariance used in the compact average.
+\end{proof}

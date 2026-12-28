@@ -1,0 +1,72 @@
+\chapter{The fixed enveloping filtration}
+\label{chap:mixed_bound_filtered}
+
+\begin{lemma}[The filtration by words]
+  \label{lem:mixed_bound_filtered}
+  \lean{BMSZ.Theory.MixedBound.Filtered, BMSZ.Theory.MixedBound.exhaustive, BMSZ.Theory.MixedBound.coordinates}
+  \lean{BMSZ.Theory.MixedBound.level, BMSZ.Theory.MixedBound.monotone_level, BMSZ.Theory.MixedBound.raise, BMSZ.Theory.MixedBound.filtration, BMSZ.Theory.MixedBound.occurs}
+  \lean{BMSZ.Theory.MixedBound.contains, BMSZ.Theory.MixedBound.growth_iff}
+  \uses{def:mixed_bound_growth}
+  \leanok
+  Let $B$ be a finite-dimensional generating subspace of a complex
+  algebra $R$, containing $1$ and closed under commutators. Put
+  $F_0=0$ and $F_{n+1}=B^n$. This filtration is exhaustive.
+  For any two-sided ideal the growth bound of
+  Definition~\ref{def:mixed_bound_growth} is equivalent to the
+  bound on this one filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The powers of $B$ are increasing. Their union contains the
+  generators and is an algebra. Every finite-dimensional subspace
+  therefore belongs to $B^j$ for some $j$, so its $n$th power
+  lies in $B^{jn}$. Use $jn+1\le(j+1)(n+1)$.
+  To use the existing graded construction, index left
+  multiplications by a linear surjection from the dual of
+  $\operatorname{End}(B)$ onto $B$. Their commutators raise
+  degree by at most one.
+\end{proof}
+
+\begin{proposition}[Left Noetherianity]
+  \label{prop:mixed_bound_filtered}
+  \lean{BMSZ.Theory.MixedBound.identity_term, BMSZ.Theory.MixedBound.identity_symbol, BMSZ.Theory.MixedBound.generates_term, BMSZ.Theory.MixedBound.generates_all}
+  \lean{BMSZ.Theory.MixedBound.finite_symbols, BMSZ.Theory.MixedBound.symbol_noetherian}
+  \lean{BMSZ.Theory.MixedBound.graded_ideal, BMSZ.Theory.MixedBound.graded_strict, BMSZ.Theory.MixedBound.noetherian}
+  \uses{lem:mixed_bound_filtered}
+  \leanok
+  The algebra $R$ satisfies the ascending chain condition for
+  left ideals.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The symbol of $1$ generates the graded module. Indeed the
+  highest symbol of each word is obtained by successive
+  multiplications by degree-one symbols. These commute and
+  span only finitely many independent directions in degree one.
+  The graded module is thus cyclic over a finitely generated
+  commutative algebra. Passing from left ideals to their graded
+  submodules preserves strict inclusions, by subtracting
+  representatives of matching leading terms and descending in
+  degree.
+\end{proof}
+
+\begin{corollary}[The Lie model of the row]
+  \label{cor:mixed_bound_filtered}
+  \lean{BMSZ.Theory.MixedBound.scalar_span_comm, BMSZ.Theory.MixedBound.of_generators}
+  \lean{BMSZ.Theory.MixedBound.complex_span, BMSZ.Theory.MixedBound.envelope, BMSZ.Theory.MixedBound.envelope_noetherian, BMSZ.Theory.MixedBound.transport}
+  \lean{BMSZ.Theory.MixedBound.form_filtration, BMSZ.Theory.MixedBound.form_noetherian}
+  \uses{prop:mixed_bound_filtered,prop:go_enveloping,prop:go_catalog}
+  \leanok
+  The left Noetherian hypothesis of
+  Definition~\ref{def:mixed_bound_geometry} holds on the catalog
+  of real Lie models.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Adjoin the unit to the complex span of the real Lie generators.
+  A finite real basis gives a finite generating family for the
+  span, and the Lie bracket agrees with the commutator.
+  Proposition~\ref{prop:mixed_bound_filtered} applies to the
+  complexification of the real universal enveloping algebra
+  and hence to the algebra identified with it on the row.
+\end{proof}

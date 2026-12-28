@@ -23,8 +23,9 @@
   The upper bounds hold without closed image or smaller lift
   hypotheses. With closed images on the ambient group and the
   indicated smaller tests in $C^*$, the Rallis comparison follows.
-  Under the general closed image theorem and the same smaller
-  tests these bounds are sharp.
+  The bounds are exact on a Siegel problem, including its
+  prescribed irreducible upper family, by
+  Theorem~\ref{thm:gi_cw_exact_length} below.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -33,27 +34,26 @@
   Theorem~\ref{thm:gi_tube_complete} on the skew matrix chart.
   The other three rows are Theorem~\ref{thm:sg_generation_rows}.
   These alternatives exhaust the six families. The stated
-  hypotheses for the converse are those in the sharpness parts
-  of the same three results. For the comparison on one group,
-  apply Proposition~\ref{prop:gi_principal} with the proved
+  hypotheses suffice for the comparison on one group. To see
+  this apply Proposition~\ref{prop:gi_principal} with the proved
   bounds, using the determinant and the characters of that flag.
 \end{proof}
 
 \begin{corollary}[No separate length request]
   \label{cor:gi_no_lengths}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.restore_lengths, BMSZ.Theory.GoodIntegral.Actual.omit_lengths_iff, BMSZ.Theory.GoodIntegral.Actual.principal_closed_iff, BMSZ.Theory.GoodIntegral.Actual.principal_comparison}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.restore_lengths, BMSZ.Theory.GoodIntegral.Actual.omit_lengths_iff, BMSZ.Theory.GoodIntegral.Actual.principal_bounds, BMSZ.Theory.GoodIntegral.Actual.principal_comparison}
   \leanok
   \uses{thm:sg_bounds_all,prop:gi_principal_groups,prop:gi_pair_list}
-  Every scalar length entry for an actual flag can be removed
-  from the local inputs. In particular the principal series list
-  of Proposition~\ref{prop:gi_principal_groups} is equivalent to
-  the closed image statements on the indicated groups.
+  Erasing the set of scalar series leaves the local hypotheses
+  unchanged. On every actual flag the upper bounds hold. The
+  ambient closed image theorem and the smaller tests give a
+  second proof of the comparison.
 \end{corollary}
 \begin{proof}
   \leanok
-  Forget the bounds in one direction. In the other apply
-  Theorem~\ref{thm:sg_bounds_all} separately to each requested
-  problem. The covering-pair list supplies the smaller tests.
-  Only the series in these flags are involved. This does not
-  assert the length theorem for an arbitrary inducing character.
+  The index set of scalar series does not occur in any
+  field of the local assumptions, so the fields transfer
+  unchanged in both directions. Apply
+  Theorem~\ref{thm:sg_bounds_all} to the flag problem.
+  The covering pairs supply its smaller tests.
 \end{proof}

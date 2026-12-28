@@ -1,0 +1,78 @@
+\chapter{Length from the lower integral annihilators}
+\label{chap:gi_cw_lower}
+
+\begin{lemma}[Orthogonality on the lower coinvariants]
+  \label{lem:gi_cw_lower_weights}
+  \uses{lem:sg_types_lift,thm:sg_exclusion,lem:sg_res_evaluations}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.lower_lift, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.lower_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.opposite_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.orthogonal}
+  \leanok
+  For type $C^*$, write $Z_j$ for the actual lower lifts, $e_j$
+  for their maps into the reciprocal scalar series, and
+  $I_j(w,x)$ for the invariant integral of the compact sections
+  $e_j(w)$ and $x$. If $x$ is of compact character $\chi^{-1}$
+  and $Z_j$ contains no $\chi$-line, then $I_j(w,x)=0$ for every
+  $w$. This applies to the lower characters of all other rows
+  and to the reciprocals of the upper characters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero $\chi$-vector in the coinvariants lifts to a
+  $\chi$-vector fixed by the compact source group. Apply the
+  exclusions of Theorem~\ref{thm:sg_exclusion}. To evaluate the
+  integral, average $w$ against $\chi^{-1}$ in $Z_j$. This is a
+  $\chi$-vector and hence vanishes. Compact evaluation at the
+  identity after $e_j$ then gives zero. Multiplicativity for this
+  average follows from the action on the actual coinvariants,
+  without injectivity of $e_j$.
+\end{proof}
+
+\begin{proposition}[The common annihilator]
+  \label{prop:gi_cw_lower_exact}
+  \uses{lem:gi_cw_lower_weights,prop:gi_cw_upper_chain,lem:gi_cw_finite_lift,thm:sg_bounds_all}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.integral_fixed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_sub, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_top, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_strict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.lower_chain}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_exact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ann_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.full_chain}
+  \leanok
+  If $J$ is a subset of the lower indices, put
+  \[
+    N_J=\{x\mid I_j(w,x)=0\text{ for all }j\notin J
+         \text{ and }w\in Z_j\}.
+  \]
+  These are closed invariant subspaces, strictly increasing in
+  $J$. The space $N_{\varnothing}$ is the closure of the upper
+  image. Every compact-finite vector in this space has a unique
+  preimage in the upper sum.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Continuity and invariance of the compact integral give the
+  first assertion. For $j$ newly added to $J$, the conjugate
+  lower Gaussian section has nonzero integral against the
+  $j$-th vacuum. It pairs to zero with all other lower rows
+  by Lemma~\ref{lem:gi_cw_lower_weights}. This proves strictness.
+  The same lemma puts each upper vacuum in $N_{\varnothing}$,
+  so upper irreducibility puts the entire upper image there.
+  The filtration of the closed upper image and the filtration
+  from $N_{\varnothing}$ to the full series have lengths summing
+  to $k+1$. A gap would contradict the upper bound. Compact-finite
+  lifting and upper injectivity give the last assertion.
+\end{proof}
+
+\begin{theorem}[Exact lengths for all six families]
+  \label{thm:gi_cw_exact_length}
+  \uses{prop:gi_lower_rows,prop:gi_cw_lower_exact,thm:gi_cw_direct_length,thm:sg_bounds_all}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.residual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.sharp_all}
+  \leanok
+  For every actual Siegel problem the length of each scalar
+  series equals the corresponding entry in
+  Theorem~\ref{thm:sg_bounds_all}. No Rallis comparison, lower
+  simplicity, character independence or closed-image theorem
+  is needed as an extra input.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Theorem~\ref{thm:gi_cw_direct_length} in the five direct
+  cases. In type $C^*$ choose the lower signatures with the
+  given two outer embeddings and concatenate the filtrations
+  of Proposition~\ref{prop:gi_cw_lower_exact}. This also covers
+  $k=2$, when the lower signature is $(0,0)$.
+\end{proof}

@@ -1,0 +1,81 @@
+\chapter{Construction of compact flag coordinates}
+\label{chap:wavefront_local_k_construct}
+
+We build the coordinate domain of
+Definition~\ref{def:wf_local_k_domain} for an arbitrary real
+isotropic plane. The compact measure is treated separately.
+
+\begin{lemma}[An ambient equation]
+  \label{lem:wf_local_k_equation}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.read_implicit, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagEquation, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagEquation_compact, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagEquation_smooth, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagEquation_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagEquation_deriv, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactPath_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagEquation_near, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_read}
+  \leanok
+  \uses{prop:wf_local_k_lift,prop:wf_local_k_criterion}
+  There is a $C^1$ readout $r$ on a neighbourhood of the
+  identity in the ambient matrix space such that, for $g$ close
+  to $1$ in the compact group and $z$ near $0$,
+  \[
+     gP=k(z)P\quad\Longleftrightarrow\quad r(g)=z.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $M^\dagger$ for the adjoint with respect to the original
+  form. Define
+  \[
+    F(M,z)=L\big(M^\dagger k(z)-k(z)^{-1}M\big).
+  \]
+  This is a $C^1$ function of unrestricted matrices and the
+  radical parameter. On compact isometries
+  $g^\dagger=g^{-1}$, so Proposition~\ref{prop:wf_local_k_criterion}
+  identifies the desired equation with $F(g,z)=0$ near $(1,0)$.
+  We have $F(1,0)=0$ and
+  $\partial_z F(1,0)=2L\kappa=2I$. Apply the real implicit
+  function theorem in the second variable. Specializing to
+  compact matrices gives the assertion.
+\end{proof}
+
+\begin{lemma}[Inverse coordinates at all representatives]
+  \label{lem:wf_local_k_transition}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading, BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_reading, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.left, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.injective, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.right, BMSZ.Theory.WavefrontRow.Incidence.Germs.flag_right_cancel, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.transition}
+  \leanok
+  \uses{lem:wf_local_k_equation,prop:wf_local_k_lift}
+  There is an open parameter neighbourhood $D$ of zero on
+  which $z\mapsto k(z)P$ is injective and $H_z$ is invertible.
+  At every representative $g$ of a flag in the image, a local
+  readout differentiable in ambient matrices recovers the
+  parameter in $D$ for all nearby compact representatives.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Shrink $D$ so the preceding equivalence holds for $t\in D$
+  and $g$ in a fixed neighbourhood containing $k(D)$. Shrink
+  again to keep the derivative of $r$ defined and $\det H_z$
+  nonzero. At $k(z)$ the readout equals $z$, giving injectivity.
+  Continuity keeps its values in $D$ near $k(z)$, and the
+  equivalence gives $k(r(h))P=hP$ there.
+  For $gP=k(z)P$ put $a=g^{-1}k(z)$. Right multiplication
+  by $a$ is linear in matrix entries, preserves the represented
+  flag and sends $g$ to $k(z)$. Use $M\mapsto r(Ma)$.
+\end{proof}
+
+\begin{theorem}[Existence of the compact domain]
+  \label{thm:wf_local_k_domain}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.covered, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.region, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.region_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.open_covered, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.open_region, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.parameter, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.section_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.flag, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.cover, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.continuous_jacobian, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagReading.toDomain, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_domain}
+  \leanok
+  \uses{lem:wf_local_k_transition,def:wf_local_k_domain,lem:wf_branch_plane}
+  Every real isotropic plane has a compact domain as in
+  Definition~\ref{def:wf_local_k_domain}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any open $A\subseteq D$, representatives of flags
+  $k(z)P$ with $z\in A$ form an open subset of the compact
+  group by the continuous local readouts. The complementary
+  set is compact. Its image in the Hausdorff flag space is
+  closed. The complement of this image is therefore open and
+  intersects the compact orbit exactly in the selected flags.
+  Taking $A=D$ gives the required region. Varying $A$ proves
+  continuity of the inverse parameter and hence of the section.
+  The velocity and Jacobian are those of
+  Proposition~\ref{prop:wf_local_k_lift}.
+\end{proof}

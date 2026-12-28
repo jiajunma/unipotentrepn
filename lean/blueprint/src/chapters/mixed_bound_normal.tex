@@ -1,0 +1,74 @@
+\chapter{Growth of a filtered quotient from the reduced support}
+\label{chap:mixed_bound_normal}
+
+\begin{lemma}[Polynomials of bounded degree]
+  \label{lem:mixed_bound_normal}
+  \lean{BMSZ.Theory.MixedBound.letter, BMSZ.Theory.MixedBound.constant_symbol, BMSZ.Theory.MixedBound.product_symbol, BMSZ.Theory.MixedBound.replace_product}
+  \lean{BMSZ.Theory.MixedBound.represented, BMSZ.Theory.MixedBound.represented_add, BMSZ.Theory.MixedBound.word_lift}
+  \lean{BMSZ.Theory.MixedBound.polynomial_lift, BMSZ.Theory.MixedBound.test_truncation}
+  \uses{lem:mixed_bound_projected,prop:mixed_bound_hilbert}
+  \leanok
+  Choose $r$ basis coordinates for the linear symbols as in
+  Lemma~\ref{lem:mixed_bound_projected}. The truncation of the
+  graded quotient through degree $n$ is spanned by the images of
+  monomials in these coordinates of total degree at most $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write a product in the filtration as a sum of a linear generator
+  times a word of smaller degree. The generator acts on the class
+  of $1$ by a linear polynomial in the chosen coordinates.
+  Commutativity of the symbol action permits this replacement on
+  every word. Induct first on the length of the word and then on
+  the number of degrees in the truncation.
+\end{proof}
+
+\begin{proposition}[Elimination with a uniform bound]
+  \label{prop:mixed_bound_normal}
+  \lean{BMSZ.Theory.MixedBound.priority, BMSZ.Theory.MixedBound.priority_injective, BMSZ.Theory.MixedBound.priority_mono, BMSZ.Theory.MixedBound.priority_shift, BMSZ.Theory.MixedBound.bounded_finite, BMSZ.Theory.MixedBound.bounded_induction}
+  \lean{BMSZ.Theory.MixedBound.eliminable, BMSZ.Theory.MixedBound.shifted_term, BMSZ.Theory.MixedBound.eliminate_add, BMSZ.Theory.MixedBound.eliminate}
+  \lean{BMSZ.Theory.MixedBound.sparse, BMSZ.Theory.MixedBound.Restricted, BMSZ.Theory.MixedBound.threshold}
+  \uses{lem:mixed_bound_projected,lem:mixed_bound_normal}
+  \leanok
+  Suppose that every projection onto $d+1$ distinct basis
+  coordinates fails to be dominant. There is an integer $N$
+  independent of $n$ such that it suffices to take the monomials
+  of Lemma~\ref{lem:mixed_bound_normal} with at most $d$ exponents
+  greater than $N$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Order monomials by total degree and then lexicographically. For
+  each set of $d+1$ coordinates choose a nonzero relation involving
+  only those coordinates, using Lemma~\ref{lem:mixed_bound_projected}.
+  Let $N$ bound the degrees of all the leading monomials so obtained.
+  Whenever $d+1$ exponents exceed $N$, the corresponding leading
+  monomial divides the given monomial. Use its relation to replace
+  the multiple by a linear combination of smaller monomials.
+  This preserves the degree bound. The ordering on the bounded
+  set is finite, so the reductions terminate.
+\end{proof}
+
+\begin{theorem}[Growth and coordinate projections]
+  \label{thm:mixed_bound_normal}
+  \lean{BMSZ.Theory.MixedBound.Labels, BMSZ.Theory.MixedBound.Code, BMSZ.Theory.MixedBound.decoded, BMSZ.Theory.MixedBound.Large, BMSZ.Theory.MixedBound.encodable, BMSZ.Theory.MixedBound.large_embedding}
+  \lean{BMSZ.Theory.MixedBound.code_value, BMSZ.Theory.MixedBound.generators, BMSZ.Theory.MixedBound.constrained}
+  \lean{BMSZ.Theory.MixedBound.growth_by_projections, BMSZ.Theory.MixedBound.growth_iff_dimension, BMSZ.Theory.MixedBound.finite_growth}
+  \uses{prop:mixed_bound_projected,prop:mixed_bound_normal}
+  \leanok
+  For a two-sided ideal $I$ in the filtered algebra $R$,
+  $\dim H_n=O((n+1)^d)$ if and only if the complex support of
+  $\operatorname{gr}(R/I)$ has no dominant projection onto
+  $d+1$ linear coordinates. A finite exponent always exists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Proposition~\ref{prop:mixed_bound_projected} proves necessity.
+  For sufficiency, label each of the $r$ positions by its exponent
+  in $\{0,\ldots,N\}$ or by the index of one of the at most $d$
+  larger exponents. The list of larger exponents admits
+  $(n+1)^d$ choices after padding. By
+  Proposition~\ref{prop:mixed_bound_normal} this gives a spanning
+  set with at most $(N+1+d)^r(n+1)^d$ elements. Taking $d=r$
+  makes the hypothesis about distinct basis coordinates vacuous.
+\end{proof}

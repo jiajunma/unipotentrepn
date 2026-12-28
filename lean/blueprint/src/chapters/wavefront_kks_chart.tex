@@ -1,0 +1,98 @@
+\chapter{Positive chart measures on a real nilpotent orbit}
+\label{chap:wavefront_kks_chart}
+
+Write $\mathcal O$ for the real orbit attached to a fixed
+matrix class. All open sets in the target are open in the
+ambient matrix space.
+
+\begin{lemma}[Ambient inverse]
+  \label{lem:wf_kks_inverse}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.parameter_read, BMSZ.Theory.WavefrontRow.Incidence.Germs.parameter_chart}
+  \leanok
+  \uses{prop:wf_secant_projection}
+  Suppose $\psi$ is a $C^1$ parametrization into $\mathcal O$,
+  a continuous linear projection $P$ is injective on the
+  orbit near $\psi(0)$, and $d(P\circ\psi)_0$ is invertible.
+  For every neighborhood of zero there is an open neighborhood
+  $D$ inside it, an open $T$ containing $\psi(0)$ and a map
+  $r$ differentiable on $T$ such that
+  \[
+    \psi(D)=T\cap\mathcal O,\qquad r\circ\psi|_D=\mathrm{id}_D.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the local inverse of $P\circ\psi$ composed with $P$
+  for $r$. Shrink the parameter neighborhood so that the image
+  lies in the region of injectivity of $P$ on $\mathcal O$.
+  The projected image contains a neighborhood of $P\psi(0)$.
+  Intersect its inverse image under $P$ with the region of
+  injectivity and the neighborhood of differentiability of
+  $r$, and take an open neighborhood $T$ there. Restricting
+  the parameter domain to $\psi^{-1}(T)$ gives $D$. Equality
+  of projected points gives equality of orbit points.
+\end{proof}
+
+\begin{proposition}[Regular exponential charts]
+  \label{prop:wf_kks_regular}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksAmbient_eval, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksGram_basis, BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity.pos_of_basis, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksChart_exists, BMSZ.Theory.WavefrontRow.Incidence.Germs.kks_atlas}
+  \leanok
+  \uses{lem:wf_kks_inverse,lem:wf_exp_velocity,lem:wf_exp_weight,lem:wf_kks_gram}
+  Every point of $\mathcal O$ admits a chart as in
+  Lemma~\ref{lem:wf_kks_inverse} whose orbital weight $v$ is
+  continuous and strictly positive on $D$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Parametrize conjugation by the exponential of a linear
+  lift of the tangent space. At the center the derivative
+  sends a basis to a tangent basis. Thus the ambient Gram
+  determinant there computes the determinant of the
+  nondegenerate Kirillov form in that basis. The resulting
+  weight is positive. By continuity we may work inside the
+  positivity set when applying the lemma with the orthogonal
+  projection onto the tangent space.
+\end{proof}
+
+\begin{definition}[Weighted image measure]
+  \label{def:wf_kks_measure}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.paramMeasure, BMSZ.Theory.WavefrontRow.Incidence.Germs.param_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.param_restrict, BMSZ.Theory.WavefrontRow.Incidence.Germs.param_ae, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.measure}
+  \leanok
+  \uses{prop:wf_kks_regular}
+  For a measurable parameter map $\phi$ on $S$ with measurable
+  orbital weight $w$, put
+  $\mu_\phi=\phi_*(\mathbf 1_S w\,dx)$, with Lebesgue measure
+  normalized by the parameter basis. For a Borel set $A$,
+  its restriction to $A$ is obtained by replacing $S$ by
+  $S\cap\phi^{-1}(A)$.
+\end{definition}
+
+\begin{proposition}[Compatibility and positivity]
+  \label{prop:wf_kks_overlap}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.valid, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.coord_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.overlap_image, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.overlap_inj, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.overlap_local, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.overlap, BMSZ.Theory.WavefrontRow.Incidence.Germs.stratum_borel, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.concentrated, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.overlap_target, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.positive_at}
+  \leanok
+  \uses{def:wf_kks_measure,prop:wf_kks_compare}
+  Let $(\psi,D,T,r)$ be a regular chart and let $\phi$ be
+  any injective differentiable parametrization on an open set
+  $S$ into the same orbit, of the orbit dimension, with
+  measurable map and orbital weight. Then
+  \[
+     \mu_\psi|_{\phi(S)}=\mu_\phi|_T.
+  \]
+  The chart measure is concentrated on the orbit and every
+  neighborhood of a point in $T\cap\mathcal O$ has positive
+  chart measure.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The orbit is locally closed and the parametrization images
+  are Borel by Borel injectivity. The map $r\circ\phi$ sends
+  $S\cap\phi^{-1}(T)$ bijectively to $D\cap\psi^{-1}(\phi(S))$.
+  On the former open set we have
+  $\phi=\psi\circ(r\circ\phi)$. Apply
+  Proposition~\ref{prop:wf_kks_compare} to every nonnegative
+  Borel test function. The measure is concentrated on the orbit
+  by its construction. Each indicated neighborhood pulls back
+  to a set containing a nonempty open subset of $D$, where
+  the weight is strictly positive.
+\end{proof}

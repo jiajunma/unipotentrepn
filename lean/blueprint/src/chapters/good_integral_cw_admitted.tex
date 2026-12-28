@@ -1,0 +1,82 @@
+\chapter{Ordinary characters on the admissible objects}
+\label{chap:gi_cw_admitted}
+
+\begin{definition}[The test space]
+  \label{def:gi_cw_admitted}
+  \uses{def:gi_cw_tests}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Admitted, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.restrict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.evaluation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.characters}
+  \leanok
+  On a fixed doubled group $R$ retain the generated modules
+  that are compactly admissible. Use the common test space
+  \[
+     \mathcal T_R=C_c^\infty(R)_{\text{left }K\text{-finite}},
+     \qquad K=K_R.
+  \]
+  Evaluate the character by the finite-rank trace of convolution.
+  Membership of a function in $\mathcal T_R$ is determined by
+  its left translates alone.
+\end{definition}
+
+\begin{lemma}[Propagation of admissibility and the trace]
+  \label{lem:gi_cw_admitted}
+  \uses{def:gi_cw_admitted,lem:gi_cw_traces,lem:gi_cw_additive}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.admitted_of_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.sub, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.quotient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.finite_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.trace_of, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.trace_match, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.trace_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.trace_short, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.automatic_additive}
+  \leanok
+  Admissibility passes to an object injecting continuously and
+  equivariantly into an admissible object, and to Hausdorff
+  quotients. Each test defines a finite-rank operator. The
+  traces are additive and agree across dense injections between
+  admissible objects.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each compact averaging kernel, pull the finite-dimensional
+  range bound back through the injection. Intertwining lets one
+  check the bound by continuous linear forms on the target.
+  For a quotient take the image of the same finite-dimensional
+  space. A left compact-finite test is reproduced by a compact
+  kernel, so its convolution operator takes values in the
+  corresponding finite-dimensional space. Naturality and
+  finite-dimensional cyclicity give the two trace identities.
+\end{proof}
+
+\begin{proposition}[Detection of ordinary characters]
+  \label{prop:gi_cw_admitted}
+  \uses{lem:gi_cw_admitted,lem:gi_cw_left_detect,lem:wf_regular_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.left_average, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.detect_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.classical, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.model, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.model_valid}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.restriction, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.independent_on, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.finiteFamilies, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.independent_of_families, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.from_ordinary}
+  \leanok
+  It suffices that each finite family of simple admissible
+  objects occur in an ordinary character space on $C_c^\infty(R)$
+  having independence, with locally integrable characters and
+  the finite-rank trace rule on that family. The resulting
+  characters on $\mathcal T_R$ are independent.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The finite-rank trace rule gives equality after restriction.
+  The difference of any two candidate linear combinations is
+  of order zero on a fixed compact set. Left convolution with
+  a compact-finite kernel preserves smoothness and gives a test
+  in $\mathcal T_R$. The compact-group detection argument
+  therefore lifts a relation from $\mathcal T_R$ to the ordinary
+  tests. Its finite support is covered by one ordinary character
+  space, where independence applies.
+\end{proof}
+
+\begin{corollary}[Registration on the indicated groups]
+  \label{cor:gi_cw_admitted}
+  \uses{prop:gi_cw_admitted}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TestSpaces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.support, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.support_characters, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.support_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.support_of_families, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.no_pairs}
+  \leanok
+  For a chosen set of doubled groups the local registration of
+  these test spaces is equivalent to their character independence.
+  It registers no dual pairs.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply the automatic additivity in Lemma~\ref{lem:gi_cw_admitted}
+  separately on each indicated group. All other fields apart
+  from independence are empty.
+\end{proof}

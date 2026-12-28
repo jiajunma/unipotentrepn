@@ -42,11 +42,12 @@ images of operators on the ambient group.
   \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_transitions}
   \lean{BMSZ.Theory.GoodIntegral.Actual.characterInputs, BMSZ.Theory.GoodIntegral.Actual.character_domains, BMSZ.Theory.GoodIntegral.Actual.character_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_characters}
   \leanok
-  \uses{lem:gi_finite_restore,thm:gi_cw_images_derived,thm:gi_parameter,prop:ms_canonical,thm:ml_integral,cor:gi_no_lengths,cor:mi_compact_sample}
-  In the preceding lemma replace each closed image condition by
-  the hypotheses of Theorem~\ref{thm:gi_cw_images_derived} on the
-  corresponding group. Delete all scalar length bounds and retain
-  the remaining local hypotheses.
+  \uses{lem:gi_finite_restore,thm:gi_cw_admitted_comparison,thm:gi_parameter,prop:ms_canonical,thm:ml_integral,cor:gi_no_lengths,cor:mi_compact_sample}
+  In the preceding lemma use independence of admissible
+  simple characters on the doubled groups, as in
+  Theorem~\ref{thm:gi_cw_admitted_comparison}. The indices of
+  the groups and the optional scalar transitions may then
+  be erased. Retain the remaining local hypotheses.
   For a dual orbit and an admissible real form, supply the parameter
   data of Theorem~\ref{thm:gi_parameter}. Then both families of Haar
   identities, the Rallis comparisons and the measured construction hold.
@@ -57,9 +58,9 @@ images of operators on the ambient group.
 \end{theorem}
 \begin{proof}
   \leanok
-  Theorem~\ref{thm:gi_cw_images_derived} applies to the actual
-  intertwining maps, with character independence on the specified
-  test space. This restores all the closed image conditions.
+  Apply Theorem~\ref{thm:gi_cw_admitted_comparison} to the
+  actual images. The compact model and the lower injections
+  give admissibility on each of the targets in that argument.
   Corollary~\ref{cor:gi_no_lengths} gives the scalar bounds.
   Lemma~\ref{lem:gi_finite_restore} supplies the local list of
   Theorem~\ref{thm:gi_parameter}. Use the same lift plan in the
@@ -75,20 +76,31 @@ images of operators on the ambient group.
 
 \begin{corollary}[Ordinary ambient distributions]
   \label{cor:gi_by_distributions}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FullSpaces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.fullList, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.valid_full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_additive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_restrict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_restore}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.beforeAmbients, BMSZ.Theory.GoodIntegral.Actual.recover_ambients}
   \lean{BMSZ.Theory.GoodIntegral.Actual.distributionInputs, BMSZ.Theory.GoodIntegral.Actual.distribution_domains, BMSZ.Theory.GoodIntegral.Actual.distribution_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_distributions}
   \leanok
-  \uses{thm:gi_by_characters,thm:gi_cw_classical}
-  For the additional ambient groups choose ordinary character
-  distributions. In Theorem~\ref{thm:gi_by_characters} it suffices
-  to use local integrability, the elementary trace rule,
-  additivity and independence on smooth compactly supported
-  tests. The lists for oscillator tests, closed images, scalar
-  lengths and Siegel comparisons are all empty.
+  \uses{thm:gi_by_characters,prop:gi_cw_admitted}
+  On each doubled group use ordinary character distributions
+  with additivity and independence on $C_c^\infty$. Require
+  local integrability and the finite rank trace rule only
+  for admissible simple objects there. The local lists for
+  oscillator tests, principal groups, scalar transitions and
+  Siegel comparisons are empty. The set of dual pairs is
+  exactly the original set together with the upper and lower
+  pairs in Lemma~\ref{lem:gi_finite_restore}.
 \end{corollary}
 \begin{proof}
   \leanok
-  Theorem~\ref{thm:gi_cw_classical} restricts these characters
-  to the common finite-rank test space and proves the required
-  independence. Theorem~\ref{thm:gi_by_characters} applies with
-  unchanged flags, Lie models and parameter data.
+  Keep the original character spaces and adjoin the ordinary
+  tests on each doubled group. To recover independence on
+  left compact finite tests, take an arbitrary finite relation.
+  Each member is simple and admissible, so its ordinary
+  character is registered with both trace rules.
+  Proposition~\ref{prop:gi_cw_admitted} proves independence.
+  Additivity on the restricted space follows from the finite
+  rank trace calculation. This restores all the required
+  character spaces, without enlarging the set of dual pairs
+  or the list of smooth categories.
+  Apply Theorem~\ref{thm:gi_by_characters}.
 \end{proof}

@@ -1,0 +1,85 @@
+\chapter{The two character limits on the actual flags}
+\label{chap:gi_single_limits}
+
+\begin{proposition}[Common normalization]
+  \label{prop:gi_single_limits}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.SingleLimits, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.matched_of_single}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.realized_entry, BMSZ.Theory.GoodIntegral.Actual.SingleAt, BMSZ.Theory.GoodIntegral.Actual.at_scale}
+  \leanok
+  \uses{thm:wf_k_haar,cor:wf_kks_registered,thm:wf_germ_actual,cor:wf_fourier_rates}
+  On each available flag let $P$ denote its isotropic plane,
+  $d=\dim_{\mathbb R}\mathfrak u$ and $c_P$ the scale in
+  Theorem~\ref{thm:wf_k_haar}. Use the canonical Kirillov
+  measures on the two real orbit families. Suppose they are
+  finite on compact subsets of the ambient spaces.
+  Fix additive Haar measure on the real Levi block. Use the
+  radical measure determined by $c_P$ and the dual measure
+  for the trace pairing on the opposite radical. Assume the
+  ordinary group coordinate identities in these measures and
+  the two single-group character limits with exponents $a$
+  and $a+d$. Then the two expansions are matched on this flag.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Unpack membership in the actual list. The chosen flag comes
+  with a positive plane dimension, the prescribed dimension on
+  the middle block, and the bound on the second column of its
+  partition. These are precisely the hypotheses for the
+  one-branch calculation. Theorem~\ref{thm:wf_k_haar} supplies
+  the compact coordinates at the scale used in the hypotheses.
+  Corollary~\ref{cor:wf_kks_registered} supplies the two orbit
+  laws and the common local density. The real frequency
+  isomorphism gives the shift $d$ in the Fourier calculation of
+  Corollary~\ref{cor:wf_fourier_rates}.
+\end{proof}
+
+\begin{theorem}[The integral application with separate limits]
+  \label{thm:gi_single_limits}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.noLimits, BMSZ.Theory.GoodIntegral.Actual.single_restore, BMSZ.Theory.GoodIntegral.Actual.singleInputs, BMSZ.Theory.GoodIntegral.Actual.single_domains, BMSZ.Theory.GoodIntegral.Actual.single_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_single_limits}
+  \leanok
+  \uses{prop:gi_single_limits,thm:gi_by_characters}
+  Take the catalog, Lie models, weak categories, character
+  cycles, section data and parameter data of
+  Theorem~\ref{thm:gi_by_characters}. Retain its local inputs
+  apart from the matched character expansions and assume
+  Proposition~\ref{prop:gi_single_limits} on every available flag.
+  Then the measured classification, count and unitarizability
+  hold on the original real form. No separate hypothesis on
+  induction of orbital measures occurs in this step.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restore the matched limits by the proposition. The list
+  of smooth categories remains that of the original catalog.
+  The only added Howe pairs are the images of the upper and
+  lower oscillator problems. All lists of oscillator tests,
+  principal groups, scalar transitions, Siegel comparisons,
+  top induction identities, germ comparisons and expansions
+  are empty before restoration. Apply
+  Theorem~\ref{thm:gi_by_characters} with the same parameter
+  data, including the outer induction data in the mixed case.
+\end{proof}
+
+\begin{corollary}[Distributions of finite order on the doubled groups]
+  \label{cor:gi_order_limits}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.orderList, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.orderTraces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.order_restrict}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.orderInputs, BMSZ.Theory.GoodIntegral.Actual.order_domains, BMSZ.Theory.GoodIntegral.Actual.order_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_order}
+  \leanok
+  \uses{thm:gi_single_limits,cor:gi_cw_order}
+  For the additional doubled groups it suffices to supply
+  ordinary independent additive characters. On each admissible
+  simple object assume that the character has finite order
+  on compact sets and agrees with the finite-rank trace on
+  left compact finite tests. The list of locally integrable
+  characters is unchanged from Theorem~\ref{thm:gi_single_limits}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Restrict the character registrations to the original list.
+  On each doubled group use Corollary~\ref{cor:gi_cw_order}
+  to obtain independence on the restricted tests. Their
+  additivity follows from the finite-rank calculation.
+  Restore the same two limits as before and apply
+  Theorem~\ref{thm:gi_single_limits}. The two lists of Howe
+  pairs and of smooth categories remain unchanged.
+\end{proof}

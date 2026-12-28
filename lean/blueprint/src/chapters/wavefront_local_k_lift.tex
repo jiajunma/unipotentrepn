@@ -1,0 +1,51 @@
+\chapter{Compact exponentials transverse to a flag stabilizer}
+\label{chap:wavefront_local_k_lift}
+
+\begin{lemma}[A linear projection onto flag directions]
+  \label{lem:wf_local_k_projection}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.flagProjection, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagProjection_witt, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagProjection_correction, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagProjection_lift, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagProjection_zero}
+  \leanok
+  \uses{prop:wf_fourier_witt,lem:wf_frame_quotient}
+  For every real isotropic plane there is a real continuous
+  linear map $L$ from all ambient matrices to $\mathfrak u$
+  with $L\kappa=I$, where $\kappa z=z+\theta z$.
+  On the real Lie algebra its kernel is $\mathfrak p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project first to the real Lie algebra and retain the last
+  component in the Witt decomposition
+  $a=\ell+r+\theta z$. Then $a-\kappa z=\ell+r-z$ belongs to
+  $\mathfrak p$. The identity on $\kappa z$ follows directly.
+  Since $\kappa z\in\mathfrak p$ forces $z=0$, the kernel on
+  the real Lie algebra is precisely $\mathfrak p$.
+\end{proof}
+
+\begin{proposition}[The section and its logarithmic derivative]
+  \label{prop:wf_local_k_lift}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_path_of_algebra, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_path, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_plane_path, BMSZ.Theory.WavefrontRow.Incidence.Germs.asRealK, BMSZ.Theory.WavefrontRow.Incidence.Germs.asRealK_matrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactMatrix_left_cancel, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactDifferential, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactDifferential_at, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactDifferential_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactDifferential_continuous}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.projectedVelocity, BMSZ.Theory.WavefrontRow.Incidence.Germs.projectedDet, BMSZ.Theory.WavefrontRow.Incidence.Germs.projectedDet_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.projectedVelocity_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.projectedDet_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.projectedDet_near, BMSZ.Theory.WavefrontRow.Incidence.Germs.linearVelocity, BMSZ.Theory.WavefrontRow.Incidence.Germs.regularVelocity, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionVelocity, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionVelocity_at, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionVelocity_jacobian, BMSZ.Theory.WavefrontRow.Incidence.Germs.sectionVelocity_measurable}
+  \leanok
+  \uses{lem:wf_local_k_projection,lem:wf_exp_velocity,lem:cartan_lie_exp,def:wf_local_k_domain}
+  The map $k(z)=\exp(\kappa z)$ takes values in the compact
+  group and is $C^1$ in matrix coordinates. Its projected left
+  logarithmic derivative
+  \[
+      H_z(v)=L\big(k(z)^{-1}dk_z(v)\big)
+  \]
+  is invertible near $0$, with $H_0=I$. This gives the velocity
+  and continuous Jacobian required in
+  Definition~\ref{def:wf_local_k_domain}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:cartan_lie_exp} to $\kappa z$, fixed by
+  $\theta$. The identity derivative of the exponential at zero
+  gives $dk_0=\kappa$. Differentiating $t\mapsto k(z)^{-1}k(t)$
+  at $z$ gives a real Lie algebra element. By the preceding
+  lemma this velocity differs from $\kappa H_z(v)$ by an element
+  of $\mathfrak p$. The determinant of $H_z$ is continuous
+  and equals one at zero. On its nonvanishing locus use the
+  actual velocities. Extend the Jacobian measurably by the
+  value at zero elsewhere.
+\end{proof}

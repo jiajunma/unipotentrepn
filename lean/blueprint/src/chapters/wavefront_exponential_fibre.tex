@@ -1,0 +1,35 @@
+\chapter{Integration over an exponential fibre}
+\label{chap:wf_exponential_fibre}
+
+\begin{proposition}[Both orders and the compact cover]
+  \label{prop:wf_exponential_fibre}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.argument, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.argument_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.continuous_argument, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.supported, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.reverse, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.compact_integrable, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.compact, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.compact_const}
+  \leanok
+  \uses{prop:wf_vertical_volume,lem:wf_vertical_compact}
+  Let $x$ be a fixed point of the ambient Lie algebra chart.
+  For $f$ continuous with compact support put
+  \[
+    \Phi_x(k,Y)=f(\operatorname{Ad}(k)(x+Y)),
+       \qquad (k,Y)\in K\times\mathfrak u .
+  \]
+  This function has compact support. Its vertical integral
+  is absolutely convergent and equals both iterated integrals
+  for compact probability Haar measure and any additive Haar
+  measure on $\mathfrak u$. In the outer compact integral
+  one can pull back along any measure preserving map from
+  the compact subgroup of the covering group to $K$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The expression in matrices gives continuity. Enclose the
+  support of $f$ in a ball of radius $r$ about zero.
+  The properness estimate of Proposition~\ref{prop:wf_vertical_volume}
+  bounds $1+\|Y\|$ by $A_x(1+r)$ at every point where
+  $\Phi_x$ is nonzero. The product of $K$ with the resulting
+  closed ball is compact. Hence the function is integrable.
+  Use the measurable equivalence defining the vertical measure
+  and apply Fubini in the two orders. The inner integral is
+  integrable as a function of $k$, so the pushforward formula
+  for the covering map applies even when its fibres have more
+  than one point.
+\end{proof}

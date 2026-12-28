@@ -1,0 +1,53 @@
+\chapter{The comparison using only admissible characters}
+\label{chap:gi_cw_admitted_comparison}
+
+\begin{lemma}[Closed image with an admissible target]
+  \label{lem:gi_cw_admitted_closed}
+  \uses{cor:gi_cw_admitted,lem:gi_cw_admitted,prop:gi_cw_local_closed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.test_range, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.scalar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.simple_inverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.dense_onto}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.simple_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.step_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.length_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.restricted, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.left_closed}
+  \leanok
+  Assume independence on $\mathcal T_R$. Every intertwiner between
+  two generated modules of bounded length has closed image if
+  the target is compactly admissible. The same holds for the
+  restriction to any closed invariant subspace of the source.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a nonzero map from a simple object, take its dense injection
+  into the closure of its image. The closure, its simple quotient
+  and the source are then admissible by
+  Lemma~\ref{lem:gi_cw_admitted}. The finite-rank test proof
+  of scalarity and the simple quotient argument apply within
+  this category. On passing to the next simple layer, quotient
+  the target by the previous image. The new target is still
+  admissible, so the same induction proves closedness.
+\end{proof}
+
+\begin{theorem}[Only the actual dual pairs]
+  \label{thm:gi_cw_admitted_comparison}
+  \uses{lem:gi_cw_admitted_closed,prop:gi_cw_admitted,prop:gi_cw_upper_chain,prop:gi_cw_lower_exact,lem:gi_cw_local_rows}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.closed_upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.direct, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.pull, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.lower_rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.scalar_projection, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.projection}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.onto_row, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.star, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.comparison}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.comparison_of_independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.closed_upper_of_independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.comparison_of_families, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.closed_upper_of_families}
+  \leanok
+  Independence on $\mathcal T_R$ implies closedness of the upper
+  image. Together with the lower tests in type $C^*$ it proves
+  the full Rallis comparison on the original flag. The ordinary
+  character data of Proposition~\ref{prop:gi_cw_admitted} suffice.
+  No assertion about the compact multiplicities of unrelated
+  oscillator lifts is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The upper map and the first projection of each transpose
+  graph have scalar targets, admissible by the compact model.
+  In type $C^*$ each lower map into the reciprocal scalar
+  series is injective by the prescribed lower irreducibility
+  and the nonzero vacuum evaluation. Hence each lower target
+  is admissible as well. The preceding lemma applies to the
+  restrictions to the single-coordinate annihilators. They
+  map onto their respective lower lifts, as in
+  Lemma~\ref{lem:gi_cw_local_rows}. The common annihilator
+  is the closed upper image, proving exactness.
+\end{proof}

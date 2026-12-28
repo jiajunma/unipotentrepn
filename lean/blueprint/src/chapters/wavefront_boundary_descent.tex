@@ -1,0 +1,88 @@
+\chapter{Local finiteness and the normal shell estimate}
+\label{chap:wavefront_boundary_descent}
+
+Let $\mu$ denote the canonical measure of $\mathcal O$.
+A point is called finite for $\mu$ if it has a neighborhood of
+finite measure. We work in the ambient matrix space throughout.
+
+\begin{proposition}[Reduction to the boundary]
+  \label{prop:wf_boundary_descent}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.FiniteAt, BMSZ.Theory.WavefrontRow.Incidence.Germs.compact_finite_of_finiteAt, BMSZ.Theory.WavefrontRow.Incidence.Germs.finite_of_rank, BMSZ.Theory.WavefrontRow.Incidence.Germs.finiteAt_outside, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.finite_at, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_finite_at, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitRank, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitRank_chart, BMSZ.Theory.WavefrontRow.Incidence.Germs.stratum_closure_real, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_descent}
+  \leanok
+  \uses{thm:wf_kks_canonical,prop:wf_kks_regular,lem:wf_branch_lift}
+  To prove finiteness on compact sets, it suffices to show at
+  each real nilpotent $X\in\overline{\mathcal O}\setminus\mathcal O$
+  that $X$ is finite whenever all points of the closure with
+  larger orbit tangent dimension are finite.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Outside the closure an open neighborhood has zero measure.
+  At a point of $\mathcal O$, use a regular chart and shrink
+  its ambient target so that the inverse parameters lie in
+  a fixed bounded ball and the continuous weight is bounded
+  above. The chart integration formula gives a finite bound.
+  The real Lie algebra is closed and a common nilpotence
+  equation holds on the closure. If a point fails to be
+  finite, choose such a point of maximal tangent dimension,
+  which is bounded by the ambient dimension. It is a real
+  nilpotent boundary point, contradicting the proposed
+  implication. A finite subcover now gives the assertion
+  on compact sets.
+\end{proof}
+
+\begin{lemma}[Summation on compact sets]
+  \label{lem:wf_boundary_sum}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Contracting, BMSZ.Theory.WavefrontRow.Incidence.Germs.Contracting.iterate, BMSZ.Theory.WavefrontRow.Incidence.Germs.Contracting.orbit_bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.Contracting.finiteAt}
+  \leanok
+  \uses{prop:wf_boundary_descent}
+  Suppose $f$ is continuous on $D$, maps $D$ into itself and
+  $\mu(f(K))\le c\mu(K)$ for every compact $K\subset D$,
+  where $0\le c<1$. If $K$ is compact and consists of finite
+  points, then
+  \[
+     \mu\Big(\bigcup_{j\ge0} f^j(K)\Big)\le
+           (1-c)^{-1}\mu(K)<\infty .
+  \]
+  Consequently $X$ is finite if this union contains the
+  intersection of $\mathcal O$ with a neighborhood of $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Finitely many neighborhoods bound the mass of $K$.
+  Each iterate is compact and has measure at most
+  $c^j\mu(K)$. Use countable subadditivity, sum the
+  geometric series and use concentration on $\mathcal O$.
+  This argument does not subtract possibly infinite masses.
+\end{proof}
+
+\begin{proposition}[Contraction transverse to an orbit]
+  \label{prop:wf_boundary_shell}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.normalShell, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalShell_compact, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalShell_ne_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalBall_stable, BMSZ.Theory.WavefrontRow.Incidence.Germs.normalShell_cover, BMSZ.Theory.WavefrontRow.Incidence.Germs.tube_stable, BMSZ.Theory.WavefrontRow.Incidence.Germs.tube_iterate, BMSZ.Theory.WavefrontRow.Incidence.Germs.tube_cover, BMSZ.Theory.WavefrontRow.Incidence.Germs.finiteAt_of_tube}
+  \leanok
+  \uses{lem:wf_boundary_sum}
+  Let $B$ be compact and $V$ the closed ball of radius $R>0$
+  about zero in a finite-dimensional real normed space.
+  Suppose $D=\Psi(B\times V)$ for a continuous $\Psi$,
+  $D$ contains $\mathcal O$ locally at $X$ and
+  $\Psi(u,0)\notin\mathcal O$ for $u\in B$. Let $A$ be
+  invertible linear with $\|Av\|\le r\|v\|$, $0\le r<1$.
+  Suppose $f$ is continuous on $D$ and satisfies
+  \[
+      f(\Psi(u,v))=\Psi(u,Av),\qquad
+      \mu(f(K))\le c\mu(K)
+  \]
+  for all $(u,v)\in B\times V$ and all compact $K\subset D$,
+  with $0\le c<1$. If every $\Psi(u,v)$ with $v\ne0$ is
+  finite, then $X$ is finite.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The shell $S=V\setminus A(B_R(0))$, formed with the open
+  ball, is compact and omits zero. Each nonzero $v\in V$
+  belongs to some $A^j S$. Otherwise one could keep taking
+  preimages in $V$, giving $\|v\|\le r^j R$ for every $j$.
+  Since $A$ preserves $V$, the iterates of
+  $\Psi(B\times S)$ cover $D\cap\mathcal O$. Apply
+  Lemma~\ref{lem:wf_boundary_sum}.
+\end{proof}

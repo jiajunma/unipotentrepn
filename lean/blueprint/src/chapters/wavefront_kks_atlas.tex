@@ -1,0 +1,78 @@
+\chapter{The canonical measure of an individual orbit}
+\label{chap:wavefront_kks_atlas}
+
+\begin{definition}[Countable assembly]
+  \label{def:wf_kks_assembly}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.stratum_inhabited, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas, BMSZ.Theory.WavefrontRow.Incidence.Germs.kks_cover, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksAtlas, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.region, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.region_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.region_subset, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.region_cover, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.region_pairwise, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.measure, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.concentrated, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillovMeasure}
+  \leanok
+  \uses{prop:wf_kks_regular,def:wf_kks_measure}
+  Pick a countable family of regular charts
+  $(\psi_j,D_j,T_j,r_j)$ whose target neighborhoods cover
+  $\mathcal O$. Such a family exists by second countability,
+  and the defining matrix class supplies a point of the orbit.
+  Set
+  \[
+      E_j=T_j\setminus\bigcup_{i<j}T_i,\qquad
+      \mu_{\mathcal O}=\sum_j\mu_{\psi_j}|_{E_j}.
+  \]
+  The $E_j$ are pairwise disjoint Borel sets covering the
+  orbit. The sum is concentrated on $\mathcal O$.
+\end{definition}
+
+\begin{theorem}[Canonical Liouville measure]
+  \label{thm:wf_kks_canonical}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.glue, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.patch_restrict, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.positive, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.param, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSAtlas.law, BMSZ.Theory.WavefrontRow.Incidence.Germs.LiouvilleRule.unique, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_law, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_concentrated, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_positive, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_invariant, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_unique}
+  \leanok
+  \uses{def:wf_kks_assembly,prop:wf_kks_overlap,prop:wf_atlas_invariance,thm:wf_exp_orbits}
+  For every injective parametrization as in
+  Proposition~\ref{prop:wf_kks_overlap} and every nonnegative
+  Borel $q$,
+  \[
+      \int_{\phi(S)} q(Y)\,d\mu_{\mathcal O}(Y)
+        =\int_S q(\phi(u))w_\phi(u)\,du .
+  \]
+  Among measures concentrated on the orbit this property
+  determines $\mu_{\mathcal O}$ uniquely. The measure is
+  invariant under the full real group and assigns positive
+  mass to every neighborhood of every point of the orbit.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the $j$th summand to $\phi(S)$ and interchange
+  the two restrictions. By Proposition~\ref{prop:wf_kks_overlap}
+  and $E_j\subset T_j$ the result is $\mu_\phi|_{E_j}$.
+  Summing gives $\mu_\phi$, since the $E_j$ cover its image.
+  This proves the formula. Applying it on regular charts
+  identifies the restriction to each $T_j$ with the chart
+  measure, which gives positivity. Two measures with this
+  property concentrated on the orbit agree on each of the
+  disjoint pieces $E_j$ and hence agree everywhere. Invariance
+  follows by transport of the Kirillov form as in
+  Proposition~\ref{prop:wf_atlas_invariance}. These arguments
+  require no ambient compact finiteness.
+\end{proof}
+
+\begin{corollary}[Normalization in the induction comparison]
+  \label{cor:wf_kks_registered}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillovOrbital, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_coordinates, BMSZ.Theory.WavefrontRow.Incidence.Germs.OrbitalCoordinates.canonical, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.localDensity_of_kirillov, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.matched_of_kirillov}
+  \leanok
+  \uses{thm:wf_kks_canonical,cor:wf_chart_registered}
+  In Corollary~\ref{cor:wf_chart_registered} one can take
+  these canonical measures on the middle and target orbits.
+  Among the measure hypotheses on the two groups it suffices
+  that each canonical measure be finite on compact subsets
+  of its ambient matrix space.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The theorem supplies both single-group integration laws,
+  support, positivity and invariance. The exponential charts
+  provide the required neighborhoods of each point. Thus the
+  chosen measures satisfy all orbital conditions in the
+  comparison, with no further normalizing scalar.
+\end{proof}
+
+Compact finiteness in the ambient matrix space concerns the
+boundary of an orbit as well. The hypotheses about the compact
+quotient, the character coordinates, and the two single-group
+character limits remain explicit in this corollary.

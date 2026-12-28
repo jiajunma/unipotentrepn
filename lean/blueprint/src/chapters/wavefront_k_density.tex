@@ -1,0 +1,60 @@
+\chapter{The Jacobian on the compact flag variety}
+\label{chap:wavefront_k_density}
+
+\begin{lemma}[Change of representative]
+  \label{lem:wf_k_change}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.commute_S, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_lift, BMSZ.Theory.WavefrontRow.Incidence.Germs.compactConj_parabolic, BMSZ.Theory.WavefrontRow.Incidence.Germs.radicalConj_det}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.linear_derivative_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.preservingFlag, BMSZ.Theory.WavefrontRow.Incidence.Germs.preservingFlag_compact, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagOf_eq_iff_stabilizer, BMSZ.Theory.WavefrontRow.Incidence.Germs.frame_change, BMSZ.Theory.WavefrontRow.Incidence.Germs.change_quotient, BMSZ.Theory.WavefrontRow.Incidence.Germs.change_jacobian}
+  \leanok
+  \uses{lem:wf_stabilizer_affine,lem:wf_frame_quotient}
+  Let $f,g$ be differentiable compact representatives of
+  the same flag on a neighbourhood. Put $h=f^{-1}g$.
+  Their projected logarithmic derivatives satisfy
+  \[
+    H_f=\operatorname{Ad}(h)H_g,\qquad
+    \bigl|\det(\operatorname{Ad}(h)|_{\mathfrak u})\bigr|=1.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each $h$ fixes $P$. Compose with the quotient by $P$ and
+  differentiate $hP\subset P$ on each vector of $P$. Thus
+  $dh\,h^{-1}$ lies in the parabolic Lie algebra. On the
+  other hand
+  \[
+    dh\,h^{-1}=\operatorname{Ad}(h)(g^{-1}dg)-f^{-1}df .
+  \]
+  Conjugation by $h$ preserves the parabolic and commutes
+  with the compact lift, since $h$ commutes with the Cartan
+  operator. Passing to the quotient gives the formula.
+  By Lemma~\ref{lem:wf_stabilizer_affine} the radical measure
+  is invariant under this linear action. Evaluate on a ball
+  of positive finite measure and cancel its volume.
+\end{proof}
+
+\begin{proposition}[Change of parameter on the overlap]
+  \label{prop:wf_k_move}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.overlap, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.open_overlap, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_back, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_image, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_inv, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_bij, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_diff, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_jacobian}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.weight, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.weight_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactDomain.move_integral}
+  \leanok
+  \uses{lem:wf_k_change,def:wf_local_k_domain}
+  In a compact domain write $k(z)$ for the section and
+  $w(z)=|\det H_z|$. For $a\in K$ define $T_a$ by
+  $k(T_a z)P=ak(z)P$ wherever the right side is in the
+  flag image. It maps this open overlap bijectively to the
+  overlap for $a^{-1}$ and preserves $w(z)\,dz$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Injectivity of the flag parametrization gives the inverse
+  $T_{a^{-1}}$. Near each point the differentiable readout
+  at $ak(z)$ computes $T_a$ on the translated section.
+  Apply Lemma~\ref{lem:wf_k_change} to $k\circ T_a$ and $ak$.
+  The chain rule gives
+  \[
+    w(T_a z)\,|\det DT_a(z)|=w(z).
+  \]
+  Both overlaps are open by continuity of the flag map.
+  The injective change of variables formula proves the
+  integral identity for nonnegative measurable functions.
+\end{proof}

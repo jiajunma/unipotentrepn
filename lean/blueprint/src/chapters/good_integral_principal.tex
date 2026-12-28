@@ -30,51 +30,52 @@
   smaller family has trivial source, so the list of tests is empty.
 \end{proof}
 
-\begin{proposition}[The intermediate list of principal series statements]
+\begin{proposition}[The characters on the doubled groups]
   \label{prop:gi_principal_groups}
   \lean{BMSZ.Theory.GoodIntegral.Actual.NeedsLength, BMSZ.Theory.GoodIntegral.Actual.no_tube_length}
   \lean{BMSZ.Theory.GoodIntegral.Actual.orthogonal_only, BMSZ.Theory.GoodIntegral.Actual.nonorthogonal_bounds}
   \lean{BMSZ.Theory.GoodIntegral.Actual.linearEndpoint, BMSZ.Theory.GoodIntegral.Actual.no_linear_length}
-  \lean{BMSZ.LocalData.principalGroups, BMSZ.LocalData.scalarSeries, BMSZ.LocalAssumptions.closedRange, BMSZ.LocalAssumptions.principalLength}
+  \lean{BMSZ.LocalData.principalGroups, BMSZ.LocalData.scalarSeries}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.OnGroup, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.onAmbients, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.onAmbients_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.doubledDomain, BMSZ.Theory.GoodIntegral.Actual.doubled_eq, BMSZ.Theory.GoodIntegral.Actual.principalIndex, BMSZ.Theory.GoodIntegral.Actual.principal_pair_iff}
   \lean{BMSZ.Theory.GoodIntegral.Actual.principalList, BMSZ.Theory.GoodIntegral.Actual.principal_iff, BMSZ.Theory.GoodIntegral.Actual.verified_group, BMSZ.Theory.GoodIntegral.Actual.from_group, BMSZ.Theory.GoodIntegral.Actual.endpoint_group, BMSZ.Theory.GoodIntegral.Actual.group_comparison, BMSZ.Theory.GoodIntegral.Actual.by_groups, BMSZ.Theory.GoodIntegral.Actual.empty_comparisons, BMSZ.Theory.GoodIntegral.Actual.no_other_groups}
   \lean{BMSZ.Theory.GoodIntegral.Actual.no_other_lengths, BMSZ.Theory.GoodIntegral.Actual.no_endpoint_length, BMSZ.Theory.GoodIntegral.Actual.of_groups}
   \leanok
-  \uses{prop:gi_principal,prop:gi_pair_list,lem:sg_registered_scope,thm:gi_circle_rallis,thm:gi_small_D_rallis,thm:gi_tube_complete,thm:sg_generation_rows,prop:sg_scope_local}
-  For the normalized flags $Q_i$ with ambient groups $R_i$ let
+  \uses{prop:gi_pair_list,lem:sg_registered_scope,thm:gi_cw_admitted_comparison,thm:sg_bounds_all,cor:gi_cw_admitted}
+  Let $Q_i$ be the normalized flag problems and $R_i$ their
+  doubled groups. The principal series part of the local
+  hypotheses is equivalent to
   \[
-     \mathcal R=\{R_i\mid i\text{ is a flag index}\},\qquad
-     \mathcal S=\{Q_i\mid \star_i\in\{B,D\},\quad
-        (\star_i,k_i)\ne(D,2)\}.
+    \text{independence on }\mathcal T_R
+      \quad\text{for each } R\in\{R_i\mid i \text{ a flag index}\},
   \]
-  The principal series list requests precisely closed images for
-  the groups of $\mathcal R$ and the single-series bounds on
-  the specified scalar inductions for $\mathcal S$. The initial,
-  covering-pair and transfer lists require neither theorem.
-  None of the four lists asks for a Rallis comparison.
-  Corollary~\ref{cor:gi_no_lengths} below eliminates the
-  scalar entries of this intermediate list.
+  where $\mathcal T_R$ consists of smooth compactly supported
+  tests finite under left translation by a maximal compact subgroup.
+  Independence refers to the characters of inequivalent simple
+  admissible objects. These hypotheses and the oscillator tests
+  of Proposition~\ref{prop:gi_pair_list} imply the Rallis comparison
+  on every flag. No list requests the comparison itself.
 \end{proposition}
 \begin{proof}
   \leanok
-  Evaluating the two fields at a flag and unpacking the definitions
-  of $\mathcal R$ and $\mathcal S$ give inverse implications.
-  The other fields of this list are vacuous. In particular an
-  endpoint contributes no length bound. For $C^*$ use
-  Theorem~\ref{thm:gi_circle_rallis} on the actual upper map.
-  For $D$ use Theorem~\ref{thm:gi_small_D_rallis}.
-  At all larger $C^*$ ranks obtain the scalar bound directly
-  from Theorem~\ref{thm:gi_tube_complete}. In types $C,M,D^*$
-  apply Theorem~\ref{thm:sg_generation_rows} to the actual
-  compact group. On each remaining
-  flag apply the length argument of
-  Proposition~\ref{prop:gi_principal} to its displayed scalar
-  factors as in Proposition~\ref{prop:sg_scope_local}. Use the
-  smaller compact tests from the covering-pair list. This supplies
-  the comparisons on the reduced list. The empty entries follow
-  from the definitions. The stronger group-wise length theorems
-  imply the required scalar bounds by specialization.
-\end{proof}
+  The doubled group is determined by the row before a flag
+  is chosen. Adjoin the indicated test spaces to the original
+  spaces by a union. Restriction to the two parts and assembly
+  by cases give inverse implications. Additivity on the new
+  tests follows from finite rank, as in
+  Corollary~\ref{cor:gi_cw_admitted}. This proves the equivalence
+  even when several flags give the same group.
 
+  Theorem~\ref{thm:sg_bounds_all} gives the scalar bounds.
+  Apply Theorem~\ref{thm:gi_cw_admitted_comparison} to the
+  actual upper maps. In $C^*$ the smaller tests come from
+  the same covering pairs. At size two only the closedness
+  of the upper sum is needed for the second alternative in
+  Lemma~\ref{lem:sg_registered_scope}. This proves the result
+  at all indices. The optional list of orthogonal transitions
+  omits $(D,2)$ and all $C^*$ rows. It imposes no additional
+  local hypothesis.
+\end{proof}
 
 \begin{theorem}[Haar integrals and the packet on the same flags]
   \label{thm:gi_by_group}

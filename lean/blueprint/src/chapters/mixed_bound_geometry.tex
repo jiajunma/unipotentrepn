@@ -1,0 +1,104 @@
+\chapter{Estimating annihilator growth from a filtered representation}
+\label{chap:mixed_bound_geometry}
+
+\begin{lemma}[The orbit of the row]
+  \label{lem:mixed_bound_geometry}
+  \lean{BMSZ.Theory.MixedBound.target_size, BMSZ.Theory.MixedBound.target_even}
+  \lean{BMSZ.Theory.MixedBound.dimension, BMSZ.Theory.MixedBound.bounded_columns, BMSZ.Theory.MixedBound.compare, BMSZ.Theory.MixedBound.exact_shape}
+  \uses{lem:mixed_bound_columns,prop:mixed_bound_columns}
+  \leanok
+  For the full dual partition $b$ of a row, put
+  $D(y)=2\dim_{\mathbb C}\mathfrak g-c_\epsilon(y)$.
+  If the ranks of $x\in\mathfrak g$ are bounded by $r_i(b)$,
+  then $x$ is nilpotent with columns $y$ and $D(y)\le D(b)$.
+  Equality forces $x$ to have columns $b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The full collapse has the required even ranks. Passage to the
+  Young diagram drops only zero columns. Its size is the dimension
+  of the standard representation, including the shifts in types
+  $B$ and $C$. At the length of $b$ the rank bound forces
+  $x^i=0$. Its Jordan columns then have the same size and satisfy
+  the even-rank condition. Apply Lemma~\ref{lem:mixed_bound_columns}
+  and Proposition~\ref{prop:mixed_bound_columns}.
+\end{proof}
+
+\begin{definition}[Two one-sided estimates]
+  \label{def:mixed_bound_geometry}
+  \lean{BMSZ.Theory.MixedBound.Lower, BMSZ.Theory.MixedBound.Upper, BMSZ.Theory.MixedBound.Estimates}
+  \uses{def:mixed_bound_growth,lem:mixed_bound_geometry}
+  \leanok
+  Write $G(J,n)$ for the growth bound of Definition~\ref{def:mixed_bound_growth}.
+  Fix the row and assume left Noetherianity of $U(\mathfrak g)$.
+  The following are the geometric inputs.
+  \begin{enumerate}
+    \item For a single maximal ideal $J_\lambda$ above the
+    infinitesimal character, $G(J_\lambda,n)$ implies $D(b)\le 2n$.
+    \item For the differentiated annihilator $I$ of a nonzero
+    irreducible genuine smooth Fr\'echet representation with the
+    prescribed invariant infinitesimal character, and any good
+    filtration, there are a point $x$ in its graded support and
+    an integer $n\ge 0$ such that $G(I,n)$ and
+    $2n\le D(y)$ whenever $x$ has columns $y$.
+  \end{enumerate}
+  The first is the lower bound supplied by the maximal-ideal
+  orbit formula. The second uses the dimension comparison of the
+  graded support with the associated variety of the annihilator.
+  These are the classical dimension inputs underlying JAMS,
+  Lemma 10.8, including the use of Vogan's Theorem 8.4 there.
+  Their use presupposes the ordinary classical orbit dimension
+  formula $D(y)=2\dim \mathcal O_y$. They remain hypotheses in
+  this formulation.
+\end{definition}
+
+\begin{proposition}[A support point of full rank]
+  \label{prop:mixed_bound_geometry}
+  \lean{BMSZ.Theory.MixedBound.quotient_growth, BMSZ.Theory.MixedBound.open_point}
+  \lean{BMSZ.Theory.MixedBound.consequences, BMSZ.Theory.MixedBound.bounded}
+  \uses{def:mixed_bound_geometry,lem:mixed_bound_geometry,prop:mixed_bound_action,thm:family_parabolic_support}
+  \leanok
+  If the cycle is computed by the geometric assignment of the
+  row, then every good filtration has a point of columns $b$
+  in its graded support. Furthermore the stable intersection
+  in (2.2) annihilates the whole representation.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A proper annihilator lies in one of the two maximal ideals.
+  Growth descends to the quotient and transports across the
+  interchange of the two lifts. The support is in $\mathfrak p$
+  and satisfies the column rank bounds by the source estimate
+  of Theorem~\ref{thm:family_parabolic_support}. Apply
+  Lemma~\ref{lem:mixed_bound_geometry} at the point from the
+  second estimate. Then
+  \[
+     D(b)\le 2n\le D(y)\le D(b).
+  \]
+  This gives the asserted point. The first estimate rules out a
+  growth bound strictly below $n$ on the maximal quotient.
+  Proposition~\ref{prop:mixed_bound_action} gives annihilation.
+\end{proof}
+
+\begin{theorem}[The actual good and mixed groups]
+  \label{thm:mixed_bound_geometry}
+  \lean{BMSZ.Theory.MixedBound.bounded_good}
+  \lean{BMSZ.Theory.MixedBound.goodFrame, BMSZ.Theory.MixedBound.GoodEstimates, BMSZ.Theory.MixedBound.catalog}
+  \lean{BMSZ.Theory.MixedBound.Requirements, BMSZ.Theory.MixedBound.mixed_stage, BMSZ.Theory.MixedBound.mixed_group, BMSZ.Theory.MixedBound.onGroup}
+  \uses{prop:mixed_bound_geometry,lem:gp_pfaffian,prop:mx_cut,lem:mi_residual}
+  \leanok
+  On a good row the annihilator on compact-finite vectors equals
+  the designated maximal ideal. On a mixed row one obtains the
+  required inclusion on the prescribed group from the same
+  estimates, with no choice of orientation in the hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the good row the additional multiplicity-free condition
+  may be forgotten and the two lifts agree. On the mixed row
+  take the untwisted coordinates and the actual differentiated
+  action from the category of realizations. The stable ideal is
+  independent of orientation. Transport back to the group by
+  uniqueness of differentiation. The enlarged catalog of the
+  integral construction uses this same argument.
+\end{proof}

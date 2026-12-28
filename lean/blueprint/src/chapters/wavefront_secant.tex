@@ -1,0 +1,62 @@
+\chapter{Local projection onto the orbit tangent space}
+\label{chap:wavefront_secant}
+
+The following secant identity gives a direct way to check that
+a parameterization covers a relative orbit neighbourhood.
+
+\begin{lemma}[A two-point identity]
+  \label{lem:wf_secant_difference}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.crossMatrix, BMSZ.Theory.WavefrontRow.Incidence.Germs.crossMatrix_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.secantOperator, BMSZ.Theory.WavefrontRow.Incidence.Germs.crossMatrix_left, BMSZ.Theory.WavefrontRow.Incidence.Germs.crossMatrix_right, BMSZ.Theory.WavefrontRow.Incidence.Germs.secant_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.crossMatrix_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.secantOperator_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.crossMatrix_one, BMSZ.Theory.WavefrontRow.Incidence.Germs.secantOperator_one}
+  \leanok
+  \uses{lem:wf_kirillov_form}
+  Put $D=gXg^{-1}-hXh^{-1}$ for real isometries $g,h$.
+  Then $A_{g,h}(D)=g^{-1}Dh+h^{-1}Dg$ belongs to
+  $T_X=[\mathfrak g_{\mathbb R},X]$. The operators $A_{g,h}$
+  tend to twice the identity as $g,h$ tend to the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand both products. Their sum is
+  $[h^{-1}g-g^{-1}h,X]$. The first entry of the bracket is the
+  difference between a real isometry and its inverse, hence
+  belongs to the real Lie algebra. The limit follows by
+  continuity of matrix multiplication and inversion.
+\end{proof}
+
+\begin{proposition}[Injectivity of projection]
+  \label{prop:wf_secant_projection}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.secantError, BMSZ.Theory.WavefrontRow.Incidence.Germs.secantError_continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.secantError_scalar, BMSZ.Theory.WavefrontRow.Incidence.Germs.projection_eq_zero, BMSZ.Theory.WavefrontRow.Incidence.Germs.secant_bound, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_projection_inj}
+  \leanok
+  \uses{lem:wf_secant_difference,lem:wf_branch_lift}
+  Orthogonal projection $P$ onto $T_X$ is injective on some
+  relative neighbourhood of $X$ in its real orbit.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For $g,h$ close to the identity the operator
+  $(P-I)(A_{g,h}-2I)$ has norm less than $2$.
+  If $PD=0$, Lemma~\ref{lem:wf_secant_difference} shows that
+  this operator sends $D$ to $2D$, so $D=0$. Use
+  Lemma~\ref{lem:wf_branch_lift} to realize both points in a
+  sufficiently small orbit neighbourhood by such isometries.
+\end{proof}
+
+\begin{corollary}[Coverage by a full-rank map]
+  \label{cor:wf_secant_parameter}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.parameter_inverse, BMSZ.Theory.WavefrontRow.Incidence.Germs.orbit_parameter}
+  \leanok
+  \uses{prop:wf_secant_projection}
+  Let $\phi$ be a $C^1$ map into the orbit with $\phi(0)=X$.
+  If $d\phi_0$ identifies its parameter space with $T_X$,
+  restriction to an open domain gives an injective map whose
+  image contains a relative neighbourhood of $X$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply the inverse function theorem to $P\circ\phi$.
+  Shrink the parameter domain so that its image under $\phi$
+  stays in the neighbourhood of
+  Proposition~\ref{prop:wf_secant_projection}. Every sufficiently
+  near orbit point has projection in the image of $P\circ\phi$.
+  Injectivity of $P$ there gives equality of the points.
+\end{proof}

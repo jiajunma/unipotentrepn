@@ -1,0 +1,59 @@
+\chapter{Change of variables for the orbital density}
+\label{chap:wavefront_kks_change}
+
+We record the comparison needed to construct each individual
+orbital measure by local integration. This also handles
+coordinate maps whose derivative is singular.
+
+\begin{lemma}[Pullback of the density]
+  \label{lem:wf_kks_gram}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.kksAmbient, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksAmbient_tangent, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksPullback, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksGram, BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity.gram, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksPullback_chain, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksGram_chain, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksGram_equiv, BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity.ratio}
+  \leanok
+  \uses{lem:wf_kirillov_form,prop:wf_frame_section}
+  Suppose $\phi$ and $\psi$ have the same target orbit.
+  Fix ordered bases of their parameter spaces of the same
+  cardinality and identify the spaces by the resulting linear
+  isomorphism $L$. If $\phi=\psi\circ r$ near $x$ and the maps
+  are differentiable there, their orbital weights satisfy
+  \[
+     w_\phi(x)=w_\psi(r(x))
+       \left|\det d(L^{-1}\circ r)_x\right|.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the Kirillov form to the ambient space by orthogonal
+  projection onto the tangent space. This leaves its values
+  on the derivative vectors unchanged. Pull back by the two
+  derivatives. The chain rule relates the two Gram matrices by
+  $G_\phi=D^tG_\psi D$, up to the reindexing of the bases,
+  with $D$ the matrix of $d(L^{-1}\circ r)_x$. Taking square
+  roots of absolute determinants gives the formula, also when
+  $\det D=0$. The half-dimension factors agree.
+\end{proof}
+
+\begin{proposition}[Integration on a coordinate overlap]
+  \label{prop:wf_kks_compare}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.kksBasis_map, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksBasis_equiv, BMSZ.Theory.WavefrontRow.Incidence.Germs.kksBasis_integral, BMSZ.Theory.WavefrontRow.Incidence.Germs.kks_compare}
+  \leanok
+  \uses{lem:wf_kks_gram}
+  Let $S$ be measurable, $r$ injective there, and suppose the
+  preceding hypotheses hold at each point of $S$. For every
+  nonnegative Borel function $q$,
+  \[
+    \int_{r(S)} q(\psi(y))w_\psi(y)\,dy
+     =\int_S q(\phi(x))w_\phi(x)\,dx .
+  \]
+  Each Lebesgue measure gives its basis parallelepiped volume one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If $S$ is nonempty, the two dimensions agree because each is
+  the orbit tangent dimension at the same point. The linear
+  isomorphism matching the bases transports the two normalized
+  Lebesgue measures, as seen on the parallelepipeds. Apply the
+  change of variables formula for the injective differentiable
+  map $L^{-1}\circ r$. Lemma~\ref{lem:wf_kks_gram} supplies
+  exactly the Jacobian factor. For the empty set both sides
+  vanish.
+\end{proof}

@@ -1,0 +1,97 @@
+\chapter{Compact-finite tests for distributions of arbitrary order}
+\label{chap:gi_cw_order}
+
+\begin{definition}[Local finite order]
+  \label{def:gi_cw_order}
+  \uses{def:gi_cw_admitted}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Word, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.readJet, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteOrder}
+  \leanok
+  Write $D_w$ for a word in the derivatives along $g\exp(tX)$,
+  including the empty word. On the doubled group $R$ a linear
+  functional $T$ on $C_c^\infty(R)$ has locally finite order if
+  for every compact $S$ there are finitely many words $I$ and a
+  constant $M\geq 0$ such that
+  \[
+    |T(f)|\leq MB
+    \quad\text{if}\quad
+    \operatorname{supp} f\subseteq S,\quad B\geq0,\quad
+    |D_w f(x)|\leq B \quad(w\in I,\ x\in S).
+  \]
+  Both $I$ and $M$ can depend on $S$.
+\end{definition}
+
+\begin{lemma}[Simultaneous approximation]
+  \label{lem:gi_cw_order_density}
+  \uses{def:gi_cw_order,lem:wf_column_jets,lem:gi_cw_left_detect}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.readJet_continuous, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.readJet_deriv, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.readJet_support, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.readJet_average}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Samples, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.sampleJets, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.sampled_density}
+  \leanok
+  Let $f\in C_c^\infty(R)$ and choose a compact $S$ containing
+  $K^{-1}\operatorname{supp} f$. For every finite family $I$
+  the tuple $(D_w f|_S)_{w\in I}$ is in the uniform closure of
+  the tuples of left $K$-finite tests supported in $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map $k\mapsto(D_w f(k\,\cdot)|_S)_{w\in I}$ is continuous
+  into the finite product $\prod_{w\in I}C(S,\mathbb C)$.
+  Integrate it against a continuous compact-finite kernel.
+  The invariant derivatives commute with this average, by
+  differentiation under the integral at each step. Thus the
+  resulting tuple belongs to the prescribed subspace, with
+  support controlled by $S$. Compact representation theory
+  puts the value at $k=1$ in the closure of this subspace.
+\end{proof}
+
+\begin{proposition}[Detection in finite order]
+  \label{prop:gi_cw_order}
+  \uses{lem:gi_cw_order_density,lem:gi_cw_admitted}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.jetKernel, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.jetKernel_closure, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteOrder.detect, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteOrder.ext}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution.restrict_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution.unique, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution.match_of_dense}
+  \leanok
+  A distribution of locally finite order is determined by
+  its values on $\mathcal T_R$. In particular an admissible
+  representation has at most one such distribution whose
+  value on $f\in\mathcal T_R$ is the finite trace of its
+  convolution operator. These distributions agree across
+  continuous equivariant dense injections.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Suppose $T$ vanishes on $\mathcal T_R$ and choose $S$ as
+  above. Use the words for $T$ on that support. For every
+  approximant $g$ the estimate applied to $f-g$ bounds
+  $|T(f)|$ by $M$ times the maximum uniform jet error.
+  The preceding lemma makes the error arbitrarily small.
+  Apply this argument to the difference of two distributions.
+  Across a dense injection the finite traces agree by
+  Lemma~\ref{lem:gi_cw_admitted}.
+\end{proof}
+
+\begin{corollary}[The distribution input in the comparison]
+  \label{cor:gi_cw_order}
+  \uses{prop:gi_cw_order,thm:gi_cw_admitted_comparison,lem:wf_regular_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.finiteOrder_of_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteOrder.add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteOrder.scale, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteOrder.sum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution.of_valid}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution.independent_on, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.distributionFamilies, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.independent_of_distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.from_distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.distributionFamilies_of_regular}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.independent_of_order, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.support_of_distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.closed_upper_of_distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.comparison_of_distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.comparison_of_order}
+  \leanok
+  For each finite family of simple admissible objects take
+  independent ordinary character distributions of locally
+  finite order with the finite trace normalization on
+  $\mathcal T_R$. This suffices for the upper closed image
+  and, with the prescribed lower tests in type $C^*$, for the
+  Rallis comparison. The stronger ordinary regular character
+  input of Proposition~\ref{prop:gi_cw_admitted} implies these
+  hypotheses.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A finite linear combination satisfies a finite order bound
+  by taking the union of the word sets. Any relation on the
+  restricted traces therefore extends to all ordinary tests
+  by Proposition~\ref{prop:gi_cw_order}. Independence and
+  Theorem~\ref{thm:gi_cw_admitted_comparison} give the result.
+  A locally integrable character already gives the bound
+  with the empty word, and the usual finite-rank trace rule
+  specializes to the required normalization.
+\end{proof}

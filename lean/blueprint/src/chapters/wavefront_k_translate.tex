@@ -1,0 +1,49 @@
+\chapter{Transport of the compact quotient coordinates}
+\label{chap:wavefront_k_translate}
+
+Write $K$ for the compact group and $K_P$ for the stabilizer
+of the isotropic plane $P$. Put $\pi(k)=kP$ and use probability
+Haar measure $dk$ on $K$.
+
+\begin{lemma}[Saturated open sets]
+  \label{lem:wf_k_translate}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.flagOf_transitive, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagOf_mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagOf_mul_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagOf_open, BMSZ.Theory.WavefrontRow.Incidence.Germs.flagOf_local}
+  \leanok
+  \uses{prop:real_transitive,def:wf_patch_compact}
+  Every real translate of $P$ is in $\pi(K)$. If $U\subset K$
+  is open and saturated for $\pi$, there is an open set $A$
+  of planes with $\pi^{-1}(A)=U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two planes are isotropic of the same dimension.
+  Apply compact transitivity. For the assertion on open sets
+  take the complement of $\pi(K\setminus U)$. This image is
+  compact and the space of planes is Hausdorff. Saturation
+  gives the asserted preimage.
+\end{proof}
+
+\begin{proposition}[A single patch suffices]
+  \label{prop:wf_k_translate}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagVelocity.At.left, BMSZ.Theory.WavefrontRow.Incidence.Germs.FlagVelocity.At.continuous, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch.slice, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch.open_slice, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch.quotient_slice, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactPatch.translate, BMSZ.Theory.WavefrontRow.Incidence.Germs.CompactCoordinates.of_patch}
+  \leanok
+  \uses{lem:wf_k_translate,def:wf_patch_compact}
+  A compact patch with nonempty flag image and density
+  $c\,|\det H_z|\,dz$ supplies compact coordinates at the
+  same scale in every neighbourhood of every flag of the orbit.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a flag $lP$ in the patch. For a prescribed $mP$,
+  left translate the representatives by $ml^{-1}$.
+  The preimage of the translated patch in $K$ is open and
+  saturated, so the preceding lemma supplies an open set of
+  planes. Intersect it with the prescribed neighbourhood.
+  Restrict the parameter domain to the inverse image of this
+  intersection. The inverse on flags is obtained by translating
+  back and using the old inverse. Left multiplication leaves
+  $k^{-1}dk$ unchanged. Apply the old integral formula to the
+  translated function times the indicator of the restriction
+  and use left invariance of Haar measure. The factor $c$ is
+  unchanged by both operations.
+\end{proof}

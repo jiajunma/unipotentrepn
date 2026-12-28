@@ -1,0 +1,78 @@
+\chapter{Sharp lengths from the actual Rallis sequence}
+\label{chap:gi_cw_sharp}
+
+\begin{lemma}[Transporting the two rows]
+  \label{lem:gi_cw_chain_map}
+  \uses{lem:sg_res_length,lem:sg_res_evaluations}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.closed_map, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.chain_map, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.upper_chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.direct_chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.residual_chain}
+  \leanok
+  Suppose the Rallis comparison holds for the given flag.
+  Outside type $C^*$ the product of scalar series has a strict
+  closed invariant filtration of length equal to the number of
+  upper signatures. In type $C^*$ the unique scalar series has
+  such a filtration of length $k+1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A continuous linear injection between Fr\'echet spaces with
+  closed image is an isomorphism onto its image by the open
+  mapping theorem. It carries a strict closed invariant
+  filtration into one of the same length if it intertwines the
+  actions. Apply this to the upper sum, filtered by summands.
+  The vacuum evaluations show that every step is strict.
+  In the direct case the injection is onto. In the residual
+  case its image is the kernel of the given continuous
+  surjection. Continue the filtration with the preimages of
+  the partial sums in the lower row. The lower evaluations
+  again give strict steps. Their number together with the
+  upper count is $k+1$.
+\end{proof}
+
+\begin{lemma}[Splitting a filtration by projected closures]
+  \label{lem:gi_cw_chain_split}
+  \uses{lem:gi_cw_finite_lift,lem:sg_length_add}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.strict_closure, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.closure_sub, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.closure_split}
+  \leanok
+  Let $p:X\to Y$ be an intertwiner between the generated
+  modules, with $Y$ compactly admissible. Suppose an injective
+  intertwiner $i:Z\to X$ has image $\ker p$.
+  Given a strict closed invariant filtration in $X$, take
+  the closures of the projected terms in $Y$ and the inverse
+  images under $i$ in $Z$. After repetitions are discarded,
+  the sum of the two lengths is at least the initial length.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $M\subsetneq N$ suppose both resulting terms agree.
+  For a compact-finite $x\in N$ its image $p(x)$ is compact-finite
+  and belongs to $\overline{p(M)}$. Lemma~\ref{lem:gi_cw_finite_lift}
+  applied to $p|_M$ gives $y\in M$ with $p(y)=p(x)$.
+  Write $x-y=i(z)$. Equality of the inverse images forces
+  $i(z)\in M$, hence $x\in M$. Density forces $N\subset M$,
+  a contradiction. Thus each original step contributes at
+  least one strict step. Invariance of the projected closures
+  follows from continuity.
+\end{proof}
+
+\begin{theorem}[Sharpness on a registered doubled group]
+  \label{thm:gi_cw_sharp}
+  \uses{lem:gi_cw_chain_map,lem:gi_cw_chain_split,thm:sg_bounds_all,thm:gi_cw_comparison}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.two, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Sharp.exact_length, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.sharp_all}
+  \leanok
+  The bounds in Theorem~\ref{thm:sg_bounds_all} are exact for
+  any flag with the Rallis comparison. In particular the Howe
+  pairs and common character tests of
+  Theorem~\ref{thm:gi_cw_comparison} suffice on its own doubled
+  group. There is no separate hypothesis on closed images of
+  coordinate projections or on smaller oscillator tests.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For one scalar factor use Lemma~\ref{lem:gi_cw_chain_map}
+  directly. In types $B,D$ project to the first scalar factor,
+  with kernel the second. The first factor is compactly admissible
+  by the compact model. Lemma~\ref{lem:gi_cw_chain_split}
+  produces two filtrations whose lengths sum to at least $k+1$.
+  The two upper bounds sum to $k+1$ by the parity of the
+  inducing characters. Both are therefore attained.
+\end{proof}

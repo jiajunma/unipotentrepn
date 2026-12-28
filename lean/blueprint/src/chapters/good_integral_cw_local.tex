@@ -1,0 +1,71 @@
+\chapter{Closed images from the finite-rank tests}
+\label{chap:gi_cw_local}
+
+\begin{lemma}[Schur's lemma from the tests]
+  \label{lem:gi_cw_local_schur}
+  \uses{def:gi_cw_tests,lem:gi_cw_traces}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.test_range, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.scalar, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.simple_inverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.dense_onto}
+  \leanok
+  Assume independence of the characters on the common tests
+  of Definition~\ref{def:gi_cw_tests}. A continuous endomorphism
+  of a simple object is scalar. A dense injective intertwiner
+  from a simple object into one of bounded length is onto.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Independence on a singleton gives a test with nonzero trace.
+  The corresponding finite-dimensional image is nonzero and
+  invariant under every intertwining endomorphism. Restriction
+  gives an eigenvalue, and the closed eigenspace is the whole
+  simple module.
+
+  For a dense injection $f:A\to B$, take a simple quotient
+  $q:B\to C$ using the bound on $B$. Then $qf$ is nonzero,
+  injective by simplicity, and dense. The finite-rank traces
+  agree, so independence gives an isomorphism $A\simeq C$.
+  Scalarity gives a continuous left inverse $v$ of $qf$.
+  The image of $f$ is the closed equalizer of $fvq$ and the
+  identity. It is therefore all of $B$.
+\end{proof}
+
+\begin{proposition}[Two local length bounds]
+  \label{prop:gi_cw_local_closed}
+  \uses{lem:gi_cw_local_schur,lem:gi_cw_chain_map}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.sub_chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.cut_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.length, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.lift_chain, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.quotient_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.simple_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.step_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.length_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.closed}
+  \leanok
+  Under the same independence hypothesis, every intertwiner
+  between two generated objects of bounded length has closed
+  image. There is no compact multiplicity assumption here.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A closed submodule inherits the bound by inclusion.
+  A Hausdorff quotient inherits it by taking inverse images
+  of a filtration. A maximal proper closed submodule exists
+  by the bound, and has strictly smaller bound, giving a
+  composition series. For a simple source apply the preceding
+  lemma to the closure of a nonzero image. Induct on a source
+  composition series. Once the previous image is closed,
+  descend the map from the next simple quotient to the target
+  modulo that image. The new image is the inverse image of
+  the resulting closed image.
+\end{proof}
+
+\begin{corollary}[Direct comparison on the full spaces]
+  \label{cor:gi_cw_local_upper}
+  \uses{prop:gi_cw_local_closed,prop:gi_cw_upper_chain,thm:gi_cw_direct_length}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.LocalImage.bounded, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.upper_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.closed_upper, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.ordinary, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Exact.of_independent}
+  \leanok
+  For the five direct cases the comparison on smooth vectors
+  follows from independence of the common characters on this
+  doubled group. The upper image is also closed in type $C^*$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The upper injection into the compactly admissible product
+  transports every strict filtration to one of the same length
+  after closure. This supplies the source bound. The product
+  bound is already known. Apply the proposition and the density
+  assertion for the direct cases.
+\end{proof}

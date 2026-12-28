@@ -1,0 +1,59 @@
+\chapter{Dominant projections of the annihilator variety}
+\label{chap:mixed_bound_projected}
+
+\begin{proposition}[The lower bound from a coordinate projection]
+  \label{prop:mixed_bound_projected}
+  \lean{BMSZ.Theory.MixedBound.zeroes, BMSZ.Theory.MixedBound.Dominant, BMSZ.Theory.MixedBound.on_coordinates, BMSZ.Theory.MixedBound.independent, BMSZ.Theory.MixedBound.exponent, BMSZ.Theory.MixedBound.exponent_injective, BMSZ.Theory.MixedBound.rename_monomial}
+  \lean{BMSZ.Theory.MixedBound.monomials, BMSZ.Theory.MixedBound.projection_count}
+  \lean{BMSZ.Theory.MixedBound.projection_degree, BMSZ.Theory.MixedBound.Projected, BMSZ.Theory.MixedBound.projected_lower}
+  \uses{prop:mixed_bound_hilbert,def:mixed_bound_geometry}
+  \leanok
+  Let $I$ be a two-sided ideal in a filtered algebra $R$ as above.
+  Suppose that $r$ linear symbols define a dominant projection
+  from the complex support of $\operatorname{gr}(R/I)$ onto
+  $\mathbb C^r$. Then
+  \[
+    (n+1)^r\leq \dim H_{rn}.
+  \]
+  In particular every polynomial growth bound of exponent $d$ for
+  $R/I$ has $r\leq d$. Applied to the maximal ideal at the
+  infinitesimal character, a dominant projection with
+  $2r\geq\dim\mathcal O$ suffices for the lower bound of
+  Definition~\ref{def:mixed_bound_geometry}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A polynomial relation among the symbols applied to the class
+  of $1$ vanishes on the support. Dominance forces the relation
+  to be zero. Use the linearly independent monomials of
+  Proposition~\ref{prop:mixed_bound_hilbert} and compare powers of
+  $n+1$.
+\end{proof}
+
+\begin{lemma}[Relations on the reduced support]
+  \label{lem:mixed_bound_projected}
+  \lean{BMSZ.Theory.MixedBound.graded_module, BMSZ.Theory.MixedBound.evaluation, BMSZ.Theory.MixedBound.annihilates_iff, BMSZ.Theory.MixedBound.support_iff}
+  \lean{BMSZ.Theory.MixedBound.equations, BMSZ.Theory.MixedBound.equations_iff, BMSZ.Theory.MixedBound.restriction}
+  \lean{BMSZ.Theory.MixedBound.generator, BMSZ.Theory.MixedBound.observed_variable, BMSZ.Theory.MixedBound.functional}
+  \lean{BMSZ.Theory.MixedBound.expanded_variable, BMSZ.Theory.MixedBound.expanded_observation, BMSZ.Theory.MixedBound.extension}
+  \lean{BMSZ.Theory.MixedBound.vanish_power, BMSZ.Theory.MixedBound.dependence}
+  \uses{prop:mixed_bound_projected,prop:mixed_bound_filtered}
+  \leanok
+  The zero set of the annihilator of the class of $1$ is the set
+  of evaluation points in the module support. A polynomial
+  vanishing there has a power annihilating $1$. In particular
+  failure of dominance on any list of $r$ coordinates gives a
+  nonzero polynomial in $r$ variables killing $1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The graded quotient is cyclic, so the annihilator of its
+  generator equals that of the module. The symbol construction
+  uses a variable for every linear coordinate. Their linear
+  relations kill the generator and hold at all the zeroes.
+  Expand each coordinate in a dual basis. This preserves the
+  action on $1$, and every solution of the equations in this
+  finite basis extends to a solution in all variables.
+  Apply the Nullstellensatz in the finite polynomial ring and
+  substitute the basis coordinates back into the resulting power.
+\end{proof}
