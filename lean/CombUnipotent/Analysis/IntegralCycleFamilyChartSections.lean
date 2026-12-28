@@ -39,7 +39,8 @@ set_option maxHeartbeats 2300000 in
 /-- Native normalized sections, the weak second-derivative test on
 the scalar factors, and the classical comparison at the two ends.
 All four scalar actions come from the indicated section models. -/
-inductive ParabolicSections (X : Smooth A) : Sections RG → Sections UG → Prop
+inductive ParabolicChart (X : Smooth A) (k : Cases s xs) (u : Z.family.Coordinates k)
+    (ψ : u.frame.native.large →* ℂ) : Sections RG → Sections UG → Prop
   | chart {F W V D : Type}
     [AddCommGroup F] [Module ℂ F] [UniformSpace F] [IsUniformAddGroup F]
     [AddCommGroup W] [Module ℂ W] [UniformSpace W] [IsUniformAddGroup W]
@@ -71,10 +72,7 @@ inductive ParabolicSections (X : Smooth A) : Sections RG → Sections UG → Pro
 
     {π₀ : RG.G →* (F' →L[ℂ] F')} {σ₀ : RG.G →* (V' →L[ℂ] V')}
     {f : F' → UG.G → ℂ} {f' : V' → UG.G → ℂ}
-    (k : Cases s xs)
-    (u : Z.family.Coordinates k)
     {ds : Measure u.frame.native.W.small} [ds.IsHaarMeasure]
-    (ψ : u.frame.native.large →* ℂ) (hψ : Continuous ψ)
     (R : GeometricSections K u.frame.native.Y ds
       (targetScalar (ψ.comp (smallLift u.frame.native.diagonal))) r₀ C F₀ I₀ X₀ Z₁)
     (R' : GeometricSections L u.frame.native.Y ds
@@ -82,10 +80,6 @@ inductive ParabolicSections (X : Smooth A) : Sections RG → Sections UG → Pro
     (hpr : Continuous pr)
     (L₁ : Values u.frame.native.large RG.native.K.subtype Z.family.ι l₁ f)
     (L₂ : Values u.frame.native.large RG.native.K.subtype Z.family.ι l₂ f')
-    (hpow : u.frame.native.forms.CharacterPower u.frame.native.space
-      (u.frame.native.splitCoordinates.middle u.frame.native.space u.frame.native.form)
-      u.frame.native.diagonal u.frame.native.paper ψ s)
-    (hdeck : s = .B → ∀ t : u.frame.native.large, RG.native.defining.data.rep t.val = 1 → t ≠ 1 → ψ t = -1)
     (hπ₀ : ∀ g x t, L₁.value (π₀ g x) t = L₁.value x (t*g))
     (hσ₀ : ∀ g x t, L₂.value (σ₀ g x) t = L₂.value x (t*g))
     (hl : Function.Injective L₁.value) (hr' : Function.Injective L₂.value)
@@ -106,7 +100,13 @@ inductive ParabolicSections (X : Smooth A) : Sections RG → Sections UG → Pro
     (hσ : WeakOn M.L {d | Direction d}) (hπ : WeakOn N.L {d | Direction d})
     (hτ : WeakOn π₀ {d | Direction d}) (hτ' : WeakOn σ₀ {d | Direction d})
     (w : Weak.ParabolicCycles Z u X.π M.target) :
-    ParabolicSections X ⟨F',π₀⟩ (Sections.induced UG M.δ M.target)
+    ParabolicChart X k u ψ ⟨F',π₀⟩ (Sections.induced UG M.δ M.target)
+
+/-- The chart is indexed by the same Siegel character on both models.
+The condition on the character is exactly (7.21). -/
+def ParabolicSections (X : Smooth A) (L : Sections RG) (Y : Sections UG) : Prop :=
+  ∃ (k : Cases s xs) (u : Z.family.Coordinates k) (ψ : u.frame.native.large →* ℂ),
+    u.frame.native.Natural ψ ∧ ParabolicChart Z X k u ψ L Y
 
 set_option maxHeartbeats 2800000 in
 /-- The support, genuineness and all regularity conditions in the row
@@ -120,8 +120,9 @@ theorem ParabolicSections.row {L : Sections RG} {Y : Sections UG}
     (z : ParabolicSections Z X L Y) : Z.family.RowSections X L Y := by
   have : CompleteSpace X.E := r.complete
   have : IsUniformAddGroup (Bar X.E) := isUniformAddGroup_of_addCommGroup
+  obtain ⟨k,u,ψ,⟨hψ,hpow,hdeck⟩,z⟩ := z
   cases z with
-  | chart k u ψ hψ V₁ V₂ hpr L₁ L₂ hpow hdeck hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
+  | chart V₁ V₂ hpr L₁ L₂ hπ₀ hσ₀ hl hr' hc₁' hc₂' hs₁ hs₂
       hT₁ hT₂ hσ hπ hτ hτ' w =>
     let R := TargetSections.mk V₁ (NativeCoordinates.in_matrix u.first hg)
     let R' := TargetSections.mk V₂
