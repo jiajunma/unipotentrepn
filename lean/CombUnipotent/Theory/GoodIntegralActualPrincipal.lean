@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.GoodIntegralActualAmbient
 import CombUnipotent.Theory.SiegelLengthOnGroup
+import CombUnipotent.Theory.GoodIntegralOscillatorSmallDRallis
 
 /-! # Closed images on the ambient groups and length bounds away from the endpoint -/
 
@@ -21,19 +22,27 @@ variable [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
 open SiegelRegistered (endpoint)
 open GoodIntegral.OscillatorChoice.Rallis.CW (ClosedAt)
 
+/-- At these two size-two rows the transition formulas were evaluated
+on the actual matrices. No length theorem is required there. -/
+def linearEndpoint (P : ClassicalGroup.Family.SiegelProblem) : Prop :=
+  (P.s = .Cstar ∨ P.s = .D) ∧ P.xs.sum = 2
+
 /-- Closed ranges are used on the ambient groups. Only flags outside
-the rank-one exception require a scalar length bound. -/
+the two linear endpoints require a scalar length bound. -/
 def principalList : LocalData where
   principalGroups := {R | ∃ i, (actualChoices b i).problem.R = R}
-  scalarSeries := {P | (∃ i, (actualChoices b i).problem = P) ∧ ¬ endpoint P}
+  scalarSeries := {P | (∃ i, (actualChoices b i).problem = P) ∧ ¬ linearEndpoint P}
+
+theorem no_linear_length {P : ClassicalGroup.Family.SiegelProblem} (e : linearEndpoint P) :
+    P ∉ (principalList b).scalarSeries := fun h ↦ h.2 e
 
 theorem no_endpoint_length {P : ClassicalGroup.Family.SiegelProblem} (e : endpoint P) :
-    P ∉ (principalList b).scalarSeries := fun h ↦ h.2 e
+    P ∉ (principalList b).scalarSeries := no_linear_length b ⟨.inl e.1,e.2⟩
 
 theorem principal_iff :
     LocalAssumptions (principalList b) ↔ ∀ i,
       let P := (actualChoices b i).problem
-      ClosedAt P.R ∧ (¬ endpoint P → SiegelLength.Bounds P) := by
+      ClosedAt P.R ∧ (¬ linearEndpoint P → SiegelLength.Bounds P) := by
   constructor
   · intro a i
     exact ⟨a.closedRange _ ⟨i,rfl⟩,fun e ↦ a.principalLength _ ⟨⟨i,rfl⟩,e⟩⟩
@@ -53,12 +62,12 @@ variable [p : LocalAssumptions (principalList b)]
 include p
 theorem verified_group (i : Index (forms b).stages) :
     let P := (actualChoices b i).problem
-    ClosedAt P.R ∧ (¬ endpoint P → SiegelLength.Bounds P) := (principal_iff b).mp p i
+    ClosedAt P.R ∧ (¬ linearEndpoint P → SiegelLength.Bounds P) := (principal_iff b).mp p i
 
 theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Rallis := by
   obtain ⟨c,v⟩ := verified_group b i
-  by_cases he : endpoint (actualChoices b i).problem
-  · exact c.rank_one _ he.1 he.2
+  by_cases he : linearEndpoint (actualChoices b i).problem
+  · exact c.linear_endpoints _ he.1 he.2
   exact SiegelLength.by_bounds_at _ c (v he) (lower_models b _ i)
 
 theorem endpoint_group (i : Index (forms b).stages) :
