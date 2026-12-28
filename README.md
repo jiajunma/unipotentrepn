@@ -98,6 +98,26 @@ The [last use of the estimate in Theorem 10.9](https://jiajunma.github.io/unipot
 has zero loss. The [comparison of lifts](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ten_10_9)
 retains explicit representation-theoretic hypotheses.
 
+The [single-parameter integral theorem](lean/CombUnipotent/Theory/GoodIntegralActualSmoothApplication.lean)
+takes a dual orbit, a real form and the
+[data for that branch](lean/CombUnipotent/Theory/GoodIntegralActualCases.lean)
+in the six non-type-A families. The
+[measured classification](https://jiajunma.github.io/unipotentrepn/reader.html#thm:gi_parameter)
+uses the same lift plan for the cycle calculation and the unitary form.
+For mixed parity the [common quadrature](https://jiajunma.github.io/unipotentrepn/reader.html#thm:mi_sampled)
+for a finite Gram matrix is exact on the outer compact group.
+All residual integrations can then be approximated with independent
+cutoff radii and a common error tolerance. The mixed branch still
+uses its own normalized induction and block data.
+
+For [good parity](lean/CombUnipotent/Theory/GoodIntegralActualGoodTraces.lean)
+the normalized induction trace and top wavefront induction lists
+are empty. The [local hypotheses](https://jiajunma.github.io/unipotentrepn/reader.html#lem:gi_trace_list)
+include the ordinary character expansions, the single-group trace
+rules, the kernel expansion and the Schmid–Vilonen comparison.
+The [Haar disintegration](https://jiajunma.github.io/unipotentrepn/reader.html#thm:wf_haar_exact)
+and the normalized trace comparison on those flags are proved.
+
 ### Counting a dual partition
 
 With a single B tag, [the original unweighted count](https://jiajunma.github.io/unipotentrepn/reader.html#thm:standalone_count)
