@@ -47,14 +47,18 @@ def problem : ClassicalGroup.Family.SiegelProblem where
   twist _ := rfl
   factors := P
 
-def Sections (P : m.Z.family.SiegelFactors) : Prop :=
-  ∀ X : Smooth (L.obj p.tail), Series p.tail X → P.Charts m.Z X
+def Sections (P : m.Z.family.SiegelFactors) (domain : LiftDomain := .all) : Prop :=
+  ∀ X : Smooth (L.obj p.tail), W.Admits C L domain p.tail X → P.Charts m.Z X
 
-def chart [LocalAssumptions D] (r : m.problem P ∈ D.siegel) (h : m.Sections P) :
-    GoodParabolic.Chart D W b c p hd where
+def chartAt [LocalAssumptions D] (r : m.problem P ∈ D.siegel) {domain : LiftDomain}
+    (h : m.Sections P domain) : GoodParabolic.Chart D W b c p hd domain where
   toBase := m
   comparison X hx :=
     P.parabolic m.Z (LocalAssumptions.decomposition (m.problem P) r) (h X hx)
+
+def chart [LocalAssumptions D] (r : m.problem P ∈ D.siegel) (h : m.Sections P) :
+    GoodParabolic.Chart D W b c p hd :=
+  m.chartAt P r h
 
 end GoodParabolic.Base
 

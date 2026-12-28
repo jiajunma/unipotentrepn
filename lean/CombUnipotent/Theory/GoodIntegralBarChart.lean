@@ -24,12 +24,12 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
   {D : LocalData} {L : Stages} {x : ℕ} {xs : DualPart}
   {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
   {p : Paint (x :: xs)} {hd : 2 ≤ (L.obj p).sig.dim}
-  (m : GoodParabolic.Chart D W b c p hd)
+  {domain : LiftDomain} (m : GoodParabolic.Chart D W b c p hd domain)
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
   (hc : GoodGrowth.CompactTopology (L.obj p.tail))
-  {X : Smooth (L.obj p.tail)} (h : Series p.tail X)
+  {X : Smooth (L.obj p.tail)} (h : W.Admits C L domain p.tail X)
   (w : Witness X)
 
 variable [LocalAssumptions D] (z : (L.obj p).toClassicalGroup.CoverData)
@@ -44,13 +44,14 @@ theorem prepared :
     m.Z.readings z ez
   exact prepare (D := W.bind C (GoodCharacter.expanded D))
     (L.labels p) (L.labels p.tail) hd m.Z.family (m.selectedLift X) w a e z ez
-    (Or.inr ⟨z,_,ez⟩) (Or.inr ⟨a,_,e⟩) (m.selected_registered X h)
-    (m.characters X) he m.Z.tests m.Z.readings h (principal m a e hv hc h w)
+    (Or.inr ⟨z,_,ez⟩) (Or.inr ⟨a,_,e⟩) (m.selected_registered X h.series)
+    (m.characters X) he m.Z.tests m.Z.readings h.series (principal m a e hv hc h w)
 
 include e hv hc ez in
-theorem along {D₀ : LocalData} [LocalAssumptions D₀] (r : RegisteredPlan D₀ L) :
+theorem along {D₀ : LocalData} [LocalAssumptions D₀] (r : RegisteredPlan D₀ L)
+    (hs : W.Admits C L domain p.tail (r.plan.rep p.tail) := by exact r.plan.series p.tail) :
     Prepared (L.labels p) (L.labels p.tail) hd m.Z.family
       (m.selectedLift (r.plan.rep p.tail)) (chain r.plan p.tail) :=
-  prepared m a e hv hc (r.plan.series p.tail) (chain r.plan p.tail) z ez
+  prepared m a e hv hc hs (chain r.plan p.tail) z ez
 
 end BMSZ.Theory.GoodIntegral

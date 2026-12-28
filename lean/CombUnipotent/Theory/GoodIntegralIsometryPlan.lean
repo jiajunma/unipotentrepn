@@ -24,7 +24,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
   {D : LocalData} {L : Stages} {x : ℕ} {xs : DualPart}
   {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
   {p : Paint (x :: xs)} {hd : 2 ≤ (L.obj p).sig.dim}
-  (m : GoodParabolic.Chart D W b c p hd)
+  {domain : LiftDomain} (m : GoodParabolic.Chart D W b c p hd domain)
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -43,7 +43,7 @@ theorem normalized_on_plan :
     let w := chain r.plan p.tail
     Prepared (L.labels p) (L.labels p.tail) hd m.Z.family q w ∧
     Nonempty (Aligned t q w (chain r.plan p) (p.program (L.labels p) (L.labels p.tail) hd)) := by
-  have h := along m a e hv hc z ez r
+  have h := along m a e hv hc z ez r (Tensors.on_history r p.tail)
   refine ⟨h,?_⟩
   have ht := Tensors.large r p hd (b.out p) (b.src p)
   obtain ⟨i,hi⟩ := common (t := r.plan.next p) (t' := m.selectedLift (r.plan.rep p.tail))

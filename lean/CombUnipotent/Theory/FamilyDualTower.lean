@@ -42,7 +42,7 @@ set_option maxHeartbeats 1000000 in
 /-- Fix the family and oscillator first. The only representation on
 which the section and compact topology inputs are tested is the source
 of the current step. -/
-def Doubled.of_series : Doubled D W b c p hd where
+def Doubled.of_series : Doubled D W b c p hd .all where
   U := U
   R := R
   F := Z.family

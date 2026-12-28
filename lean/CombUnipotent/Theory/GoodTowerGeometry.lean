@@ -38,7 +38,7 @@ namespace Families
 variable (m : Families D W b c) (hc : C.models ⊆ D.cycleStages)
 include m hc
 
-theorem summands : SummandPlan (W.bind C D) L where
+theorem summands : SummandPlan (W.bind C D) L .fixed where
   covers := m.covers
   cycles := m.cycles
   stages p := hc (b.models p)
@@ -49,7 +49,7 @@ theorem summands : SummandPlan (W.bind C D) L where
   small p h X r := by
     obtain ⟨t⟩ := m.small p h X r
     exact ⟨t,small_signs (L.labels p) t (m.covers p).linear (m.covers p.tail).linear h⟩
-  large p h X r := ⟨(m.large p h).some.summand X r⟩
+  large p h X r := ⟨(m.large p h).some.summand X (Tensors.admits r)⟩
 
 variable [LocalAssumptions D] (ht : T ∈ D.towers) (l : Lines A C) (h : W.ZeroSpace C)
 

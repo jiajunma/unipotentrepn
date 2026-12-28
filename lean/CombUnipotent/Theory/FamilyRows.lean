@@ -1,5 +1,5 @@
 import CombUnipotent.Analysis.IntegralCycleFamilyFixed
-import CombUnipotent.Theory.ScopedGood
+import CombUnipotent.Theory.LiftDomain
 
 /-! # Registering the real forms from the actual stabilizer classes -/
 
@@ -34,7 +34,7 @@ theorem FamilyRow.model {p : Paint (x :: xs)} {s : p.Realizes S} {u : p.tail.Rea
 
 /-- The choice of the partial cycle theory is made before any representation
 is constructed. No upper bound or comparison is a field of a large row. -/
-structure FamilyPlan (D : LocalData) (L : Stages) : Prop where
+structure FamilyPlan (D : LocalData) (L : Stages) (domain : LiftDomain := .all) : Prop where
   covers : ∀ {ys : DualPart} (p : Paint ys), (L.obj p).toClassicalGroup.CoverData
   cycles : ∀ {ys : DualPart} (p : Paint ys),
     (L.obj p).cycles = FamilyBounds.lines (covers p) (SquareRoot.orbit p)
@@ -42,19 +42,21 @@ structure FamilyPlan (D : LocalData) (L : Stages) : Prop where
   seed : ∀ p : Paint [], ∃ X : Smooth (L.obj p), Nonempty (ScalarModel D (L.obj p)) ∧
     ∃ v : Line X, v.Correct
   step : ∀ {ys : DualPart} {y : ℕ} (p : Paint (y :: ys))
-    (X : Smooth (L.obj p.tail)), Series p.tail X →
+    (X : Smooth (L.obj p.tail)), domain.Registered D L p.tail X →
     ∃ t : Theta (L.obj p) X y, FamilyRow D (L.labels p) (L.labels p.tail) t
 
-theorem FamilyPlan.register (h : FamilyPlan D L) : RegisteredPlan D L where
+variable {domain : LiftDomain}
+
+theorem FamilyPlan.register (h : FamilyPlan D L domain) : RegisteredPlan D L where
   stages := h.stages
   seed := h.seed
   step p X r := by
-    obtain ⟨t,k⟩ := h.step p X r.series
+    obtain ⟨t,k⟩ := h.step p X (.of_history r)
     exact ⟨t,k.model (h.covers p.tail) (h.cycles p.tail) (h.covers p) (h.cycles p)
       r.series.theorem_10_9.1⟩
 
 namespace FamilyPlan
-variable [LocalAssumptions D] (h : FamilyPlan D L) {T : Tower} {C : Charts T}
+variable [LocalAssumptions D] (h : FamilyPlan D L domain) {T : Tower} {C : Charts T}
 
 /-- This plan has all the rows needed by the existing packet construction. -/
 def model (ht : T ∈ D.towers) (hc : C.models ⊆ D.cycleStages)

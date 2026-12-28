@@ -45,7 +45,7 @@ variable {xs : DualPart} {x : ℕ} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.o
 abbrev DoubledChart :=
   Chart D (M.tensors r.stable) (b.coordinates r m.groups.pairs)
     ((Catalog.category r m.groups.smooth).continuous_neg
-      (Catalog.components r m.groups.smooth)) p hd
+      (Catalog.components r m.groups.smooth)) p hd .fixed
 
 /-- Every chart supplied at this row gives the comparison on the
 very source used to compute the packet. -/

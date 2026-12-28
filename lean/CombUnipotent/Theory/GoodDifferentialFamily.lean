@@ -23,7 +23,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 structure Family (D : LocalData) (W : Tensors T) (b : GoodTower.Coordinates C L)
     {d : Components C A} (c : d.ContinuousNeg) (p : Paint (x :: xs))
-    (hd : 2 ≤ (L.obj p).sig.dim) where
+    (hd : 2 ≤ (L.obj p).sig.dim) (domain : LiftDomain := .fixed) where
   U : ClassicalGroup
   R : ClassicalGroup
   F : ClassicalGroup.Family (L.obj p.tail).toClassicalGroup U R (L.obj p).sig.kind
@@ -35,15 +35,16 @@ structure Family (D : LocalData) (W : Tensors T) (b : GoodTower.Coordinates C L)
   readings : FixedReadings F
   scope : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     Registered (L.labels p) (L.labels p.tail) hd F same tests (d.last c (L.labels p) (b.out p)) X D
-  principal : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
+  principal : ∀ X : Smooth (L.obj p.tail), W.Admits C L domain p.tail X →
     PrincipalAt (L.labels p) (L.labels p.tail) hd F X
 
 variable {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
   {p : Paint (x :: xs)} {hd : 2 ≤ (L.obj p).sig.dim}
 
 namespace Family
+variable {domain : LiftDomain}
 
-def doubled (m : Family D W b c p hd) : Doubled D W b c p hd where
+def doubled (m : Family D W b c p hd domain) : Doubled D W b c p hd domain where
   U := m.U
   R := m.R
   F := m.F
@@ -55,7 +56,7 @@ def doubled (m : Family D W b c p hd) : Doubled D W b c p hd where
   scope X h := ((registered_iff _ _ _ _ _ _ _ _ _).mp (m.scope X h)).choose_spec
   principal := m.principal
 
-def recover (m : Doubled D W b c p hd) : Family D W b c p hd where
+def recover (m : Doubled D W b c p hd domain) : Family D W b c p hd domain where
   U := m.U
   R := m.R
   F := m.F
@@ -67,7 +68,7 @@ def recover (m : Doubled D W b c p hd) : Family D W b c p hd where
   principal := m.principal
 
 theorem exists_iff :
-    Nonempty (Family D W b c p hd) ↔ Nonempty (Doubled D W b c p hd) :=
+    Nonempty (Family D W b c p hd domain) ↔ Nonempty (Doubled D W b c p hd domain) :=
   ⟨Nonempty.map doubled,Nonempty.map recover⟩
 
 end Family

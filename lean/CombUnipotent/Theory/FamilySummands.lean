@@ -48,7 +48,7 @@ theorem Summand.row {p : Paint (x :: xs)} {s : p.Realizes S} {u : p.tail.Realize
 
 /-- The only small-row inputs beyond the scalar model are the
 oscillator and character choices in (3.16). -/
-structure SummandPlan (D : LocalData) (L : Stages) : Prop where
+structure SummandPlan (D : LocalData) (L : Stages) (domain : LiftDomain := .all) : Prop where
   covers : ∀ {ys : DualPart} (p : Paint ys), (L.obj p).toClassicalGroup.CoverData
   cycles : ∀ {ys : DualPart} (p : Paint ys),
     (L.obj p).cycles = lines (covers p) (SquareRoot.orbit p)
@@ -60,10 +60,12 @@ structure SummandPlan (D : LocalData) (L : Stages) : Prop where
     (L.obj p).sig.dim ≤ 1 → ∀ X : Smooth (L.obj p.tail), Result X →
       ∃ t : Theta (L.obj p) X y, t.Characters p
   large : ∀ {ys : DualPart} {y : ℕ} (p : Paint (y :: ys))
-    (hd : 2 ≤ (L.obj p).sig.dim) (X : Smooth (L.obj p.tail)), Series p.tail X →
+    (hd : 2 ≤ (L.obj p).sig.dim) (X : Smooth (L.obj p.tail)), domain.Registered D L p.tail X →
       Nonempty (Summand D (L.labels p) (L.labels p.tail) hd X)
 
-theorem SummandPlan.family (m : SummandPlan D L) : FamilyPlan D L where
+variable {domain : LiftDomain}
+
+theorem SummandPlan.family (m : SummandPlan D L domain) : FamilyPlan D L domain where
   covers := m.covers
   cycles := m.cycles
   stages := m.stages
@@ -72,13 +74,13 @@ theorem SummandPlan.family (m : SummandPlan D L) : FamilyPlan D L where
     exact ⟨X,m.scalar p (Stage.empty_size (L.labels p).rows),v,hv⟩
   step p X r := by
     by_cases h : (L.obj p).sig.dim ≤ 1
-    · obtain ⟨t,ht⟩ := m.small p h X r.theorem_10_9.1
+    · obtain ⟨t,ht⟩ := m.small p h X r.series.theorem_10_9.1
       exact ⟨t,ht,fun _ ↦ ⟨(m.covers p.tail).linear,(m.covers p).linear,m.scalar p h⟩,
         fun _ ↦ False.elim (by omega)⟩
     obtain ⟨j⟩ := m.large p (by omega) X r
     exact j.row (m.covers p) (m.cycles p) (L.predecessor p.tail)
 
-theorem SummandPlan.register (m : SummandPlan D L) : RegisteredPlan D L :=
+theorem SummandPlan.register (m : SummandPlan D L domain) : RegisteredPlan D L :=
   m.family.register
 
 end BMSZ.Theory

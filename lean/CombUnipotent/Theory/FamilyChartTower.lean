@@ -42,7 +42,7 @@ variable {U R : ClassicalGroup}
 set_option maxHeartbeats 1000000 in
 /-- The classical comparison on each smaller row suffices for the
 principal series part of the doubled family. -/
-def Doubled.of_parabolic : Doubled D W b c p hd where
+def Doubled.of_parabolic : Doubled D W b c p hd .all where
   U := U
   R := R
   F := Z.family

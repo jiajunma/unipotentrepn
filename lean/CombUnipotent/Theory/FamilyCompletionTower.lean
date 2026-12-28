@@ -41,7 +41,7 @@ variable {U R : ClassicalGroup}
 set_option maxHeartbeats 1000000 in
 /-- The residual row uses the compact finite comparison. No Schwartz
 generation assertion for subrepresentations of the sections is needed. -/
-def Doubled.of_compact : Doubled D W b c p hd where
+def Doubled.of_compact : Doubled D W b c p hd .all where
   U := U
   R := R
   F := Z.family

@@ -31,7 +31,7 @@ structure Data : Prop where
   charts : ∀ {xs : DualPart} {x : ℕ} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim),
     Nonempty (Chart D (M.tensors r.stable) (b.coordinates r groups.pairs)
       ((Catalog.category r groups.smooth).continuous_neg
-        (Catalog.components r groups.smooth)) p hd)
+        (Catalog.components r groups.smooth)) p hd .fixed)
 
 namespace Data
 variable {b r} (m : Data b r) (k : Parameter)

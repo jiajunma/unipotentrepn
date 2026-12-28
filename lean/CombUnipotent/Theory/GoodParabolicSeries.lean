@@ -26,7 +26,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 namespace Chart
 
-variable (m : Chart D W b c p hd)
+variable {domain : LiftDomain} (m : Chart D W b c p hd domain)
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -34,13 +34,13 @@ variable (m : Chart D W b c p hd)
 
 include e hv hc
 
-theorem principal (X : Smooth (L.obj p.tail)) (h : Series p.tail X) :
+theorem principal (X : Smooth (L.obj p.tail)) (h : W.Admits C L domain p.tail X) :
     PrincipalAt (L.labels p) (L.labels p.tail) hd m.Z.family X := by
   have he := GoodDirections.exponentials _ a hv
-  exact parabolic_principal _ _ _ m.Z a e h.theorem_10_9.1 he
-    (GoodGrowth.sobolev h he hc) (GoodGrowth.series h) (m.comparison X h)
+  exact parabolic_principal _ _ _ m.Z a e h.series.theorem_10_9.1 he
+    (GoodGrowth.sobolev h.series he hc) (GoodGrowth.series h.series) (m.comparison X h)
 
-def family : GoodDifferential.Family D W b c p hd where
+def family : GoodDifferential.Family D W b c p hd domain where
   U := m.U
   R := m.R
   F := m.Z.family
@@ -51,7 +51,7 @@ def family : GoodDifferential.Family D W b c p hd where
   scope X r := ⟨m.action,m.tests,m.registered,m.scope X r⟩
   principal := m.principal a e hv hc
 
-theorem data (X : Smooth (L.obj p.tail)) (h : Series p.tail X) :
+theorem data (X : Smooth (L.obj p.tail)) (h : W.Admits C L domain p.tail X) :
     ∃ w : Witness X, m.Z.family.PrincipalData X.π w.pair (L.obj p.tail).cycle :=
   (m.family a e hv hc).doubled.principal_data X h
 

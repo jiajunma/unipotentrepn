@@ -27,7 +27,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 namespace Chart
 
-variable (m : Chart D W b c p hd)
+variable {domain : LiftDomain} (m : Chart D W b c p hd domain)
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -50,7 +50,8 @@ theorem selected_registered (X : Smooth (L.obj p.tail)) (r : Series p.tail X) :
 include e hv hc ez in
 /-- The witness given by the comparison on the open chart also works
 for the actual two integrals in every signature and determinant test. -/
-theorem integrals [LocalAssumptions D] (X : Smooth (L.obj p.tail)) (r : Series p.tail X) :
+theorem integrals [LocalAssumptions D] (X : Smooth (L.obj p.tail))
+    (r : W.Admits C L domain p.tail X) :
     IntegralStep (L.labels p) (L.labels p.tail) hd m.Z.family (m.selectedLift X) := by
   obtain ⟨w,hw⟩ := m.data a e hv hc X r
   let f := m.action.differential _ (incoming (L.labels p) (L.labels p.tail) hd m.Z.family) X
@@ -59,8 +60,8 @@ theorem integrals [LocalAssumptions D] (X : Smooth (L.obj p.tail)) (r : Series p
   have h₂ := make_selected (L.labels p) (L.labels p.tail) hd m.Z.family last X m.Z.tests m.same f
     m.Z.readings z ez
   exact actual_row (D := W.bind C (GoodCharacter.expanded D)) (L.labels p) (L.labels p.tail) hd m.Z.family
-    a e z ez (Or.inr ⟨z,_,ez⟩) (Or.inr ⟨a,_,e⟩) (m.selected_registered X r)
-    h₁ h₂ m.Z.tests m.Z.readings r hw
+    a e z ez (Or.inr ⟨z,_,ez⟩) (Or.inr ⟨a,_,e⟩) (m.selected_registered X r.series)
+    h₁ h₂ m.Z.tests m.Z.readings r.series hw
 
 end Chart
 

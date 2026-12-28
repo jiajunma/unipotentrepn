@@ -44,8 +44,18 @@ structure Base (D : LocalData) (W : Tensors T) (b : GoodTower.Coordinates C L)
 
 structure Chart (D : LocalData) (W : Tensors T) (b : GoodTower.Coordinates C L)
     {d : Components C A} (c : d.ContinuousNeg) (p : Paint (x :: xs))
-    (hd : 2 ≤ (L.obj p).sig.dim) extends Base D W b c p hd where
-  comparison : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
+    (hd : 2 ≤ (L.obj p).sig.dim) (domain : LiftDomain := .all) extends Base D W b c p hd where
+  comparison : ∀ X : Smooth (L.obj p.tail), W.Admits C L domain p.tail X →
     ClassicalGroup.Family.ParabolicSeries Z X
+
+variable {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
+  {p : Paint (x :: xs)} {hd : 2 ≤ (L.obj p).sig.dim}
+
+/-- A parabolic comparison valid for all series includes the fixed tower. -/
+def Chart.fixed (m : Chart D W b c p hd) : Chart D W b c p hd .fixed where
+  toBase := m.toBase
+  comparison X h := m.comparison X h.series
+
+instance : Coe (Chart D W b c p hd) (Chart D W b c p hd .fixed) := ⟨Chart.fixed⟩
 
 end BMSZ.Theory.GoodParabolic

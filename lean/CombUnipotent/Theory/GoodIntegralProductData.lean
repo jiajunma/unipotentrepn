@@ -61,7 +61,7 @@ theorem siegel : GoodSiegel.Data B r := by
   intro xs x p hd
   obtain ⟨m,h,P,e,g⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨q,P,e,ProductSections.sections q P g⟩
+  exact ⟨q,P,e,fun X r ↦ ProductSections.sections q P g X r.series⟩
 
 theorem geometric : GoodOscillator.Geometric B r u := by
   refine ⟨v.groups,v.stages,?_⟩

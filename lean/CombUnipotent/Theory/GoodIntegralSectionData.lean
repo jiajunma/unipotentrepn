@@ -43,7 +43,7 @@ theorem SectionData.siegel : GoodSiegel.Data b r := by
   refine ⟨h.groups,h.velocity,h.stages,?_⟩
   intro xs x p hd
   obtain ⟨m,P,e,v⟩ := h.charts p hd
-  exact ⟨m,P,e,v.sections m P⟩
+  exact ⟨m,P,e,fun X r ↦ v.sections m P X r.series⟩
 
 theorem SectionData.row (k : Parameter) (w : b.Wall r k) :
     Paper.Row (GoodPrimitive.Data.scope b r) (b.Special r k)

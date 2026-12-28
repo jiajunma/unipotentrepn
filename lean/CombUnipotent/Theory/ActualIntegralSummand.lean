@@ -41,13 +41,14 @@ theorem integrals [LocalAssumptions D]
 
 end Summand
 
-theorem SummandPlan.integrals [LocalAssumptions D] (m : SummandPlan D L)
+theorem SummandPlan.integrals [LocalAssumptions D] {domain : LiftDomain}
+    (m : SummandPlan D L domain)
     (p : Paint (x :: xs)) (hd : 2 ≤ (L.obj p).sig.dim) (X : Smooth (L.obj p.tail))
-    (prev : Series p.tail X) :
+    (prev : domain.Registered D L p.tail X) :
     ∃ q : Summand D (L.labels p) (L.labels p.tail) hd X,
       IntegralStep (L.labels p) (L.labels p.tail) hd q.F q.lift := by
   obtain ⟨q⟩ := m.large p hd X prev
   exact ⟨q,q.integrals (m.covers p.tail) (m.cycles p.tail) (m.covers p) (m.cycles p)
-    (m.stages p) (m.stages p.tail) prev⟩
+    (m.stages p) (m.stages p.tail) prev.series⟩
 
 end BMSZ.Theory

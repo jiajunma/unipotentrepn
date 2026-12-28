@@ -27,7 +27,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 namespace Chart
 open IntegralChange
 
-variable (m : Chart D W b c p hd)
+variable {domain : LiftDomain} (m : Chart D W b c p hd domain)
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -55,7 +55,7 @@ def OnPlan : Prop :=
 include e hv hc ez in
 theorem on_plan : m.OnPlan r := by
   have out := m.integrals a e hv hc z ez
-    (r.plan.rep p.tail) (r.plan.series p.tail)
+    (r.plan.rep p.tail) (Tensors.on_history r p.tail)
   have ht := Tensors.large r p hd (b.out p) (b.src p)
   obtain ⟨i,hi⟩ := common (t := r.plan.next p) (t' := m.selectedLift (r.plan.rep p.tail))
     ht m.oscillator
