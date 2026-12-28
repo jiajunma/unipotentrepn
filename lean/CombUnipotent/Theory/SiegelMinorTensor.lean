@@ -48,38 +48,38 @@ theorem forward : V ≤ products A₀.ops W := by
   apply recover B
   rw [hv N hb]
   apply Submodule.span_le.mpr
-  rintro _ ⟨r,rfl⟩
+  rintro _ ⟨⟨t,r⟩,rfl⟩
   let K (a : Fin (j.val+1)) : R.native.K → ℂ := fun k ↦
-    G.g k (r (x j-1) a.val) j.val *
-      G.basis (down x j) N (Function.update r (x j-1) (remove (r (x j-1)) a.val)) k
-  have he : G.basis x N r =
+    G.g (k*t.k) (r (x j-1) a.val) j.val *
+      G.orbit (down x j) N (t,Function.update r (x j-1) (remove (r (x j-1)) a.val)) k
+  have he : G.orbit x N (t,r) =
       ∑ a : Fin (j.val+1), (-1:ℂ)^(a.val+j.val) • K a := by
     funext k
-    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,K,basis]
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,K,orbit,basis]
     rw [grow _ _ hx hj hy hb,Finset.mul_sum]
     refine Finset.sum_congr rfl fun a _ ↦ ?_
     ring
   rw [he]
   refine Submodule.sum_mem _ fun a _ ↦ Submodule.smul_mem _ _ ?_
-  exact multiply B (G.direct _ _ j.isLt) (G.member hw (down_le hb j) _)
+  exact multiply B (t.direct _ _ j.isLt) (G.member hw (down_le hb j) t _)
 
 include hb in
 theorem reverse : W ≤ products A₀.ops V := by
   apply recover B
   rw [hw N (down_le hb j)]
   apply Submodule.span_le.mpr
-  rintro _ ⟨r,rfl⟩
-  let K (v : Fin G.rows) : R.native.K → ℂ := fun k ↦ conj (G.g k v j.val) *
-    G.basis x N (Function.update r (x j-1) (append (r (x j-1)) j.val v)) k
-  have he : G.basis (down x j) N r = ∑ v : Fin G.rows, K v := by
+  rintro _ ⟨⟨t,r⟩,rfl⟩
+  let K (v : Fin G.rows) : R.native.K → ℂ := fun k ↦ conj (G.g (k*t.k) v j.val) *
+    G.orbit x N (t,Function.update r (x j-1) (append (r (x j-1)) j.val v)) k
+  have he : G.orbit (down x j) N (t,r) = ∑ v : Fin G.rows, K v := by
     funext k
-    simp only [Finset.sum_apply,K,basis]
-    rw [shrink _ _ hx hj hy hb (G.orthogonal k _ j.isLt),Finset.mul_sum]
+    simp only [Finset.sum_apply,K,orbit,basis]
+    rw [shrink _ _ hx hj hy hb (G.orthogonal (k*t.k) _ j.isLt),Finset.mul_sum]
     refine Finset.sum_congr rfl fun v _ ↦ ?_
     ring
   rw [he]
   refine Submodule.sum_mem _ fun v _ ↦ ?_
-  exact multiply B (G.adjoint _ _ j.isLt) (G.member hv hb _)
+  exact multiply B (t.adjoint _ _ j.isLt) (G.member hv hb t _)
 
 theorem both : W ≤ products A₀.ops V ∧ V ≤ products A₀.ops W := by
   have h (i) : x i ≤ ∑ r, x r :=

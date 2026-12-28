@@ -41,11 +41,11 @@ theorem fixed (h : G.shape 0 V) (v) (hv : v ∈ V) (k : R.native.K) (hk : χ k =
       add_mem' := fun hf hg ↦ congrArg₂ (· + ·) hf hg
       zero_mem' := rfl
       smul_mem' := fun c _ hf ↦ congrArg (c • ·) hf }
-  have ht : Submodule.span ℂ (Set.range (G.basis 0 0)) ≤ T := by
+  have ht : Submodule.span ℂ (Set.range (G.orbit 0 0)) ≤ T := by
     apply Submodule.span_le.mpr
     rintro _ ⟨r,rfl⟩
-    change G.basis 0 0 r (a*k) = G.basis 0 0 r a
-    simp only [basis,word,Finset.range_zero,Finset.prod_empty,SiegelComponent.mask,
+    change G.orbit 0 0 r (a*k) = G.orbit 0 0 r a
+    simp only [orbit,basis,word,Finset.range_zero,Finset.prod_empty,SiegelComponent.mask,
       map_mul χ,hk,mul_one]
   exact ht he
 
