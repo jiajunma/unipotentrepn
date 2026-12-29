@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 14 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 227 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 228 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -261,6 +261,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HPR | P1 | [#224](https://github.com/jiajunma/unipotentrepn/issues/224) | Realize the smooth theta pairing on every prescribed exact-cost Hilbert completion | [#219](https://github.com/jiajunma/unipotentrepn/issues/219), [#215](https://github.com/jiajunma/unipotentrepn/issues/215) |
 | HPZ | P1 | [#243](https://github.com/jiajunma/unipotentrepn/issues/243) | Prove nonvanishing of smooth theta lifts from compact sources by a surjective polarization map | [#170](https://github.com/jiajunma/unipotentrepn/issues/170), [#179](https://github.com/jiajunma/unipotentrepn/issues/179), [#185](https://github.com/jiajunma/unipotentrepn/issues/185), [#27](https://github.com/jiajunma/unipotentrepn/issues/27) |
 | HMT | P1 | [#255](https://github.com/jiajunma/unipotentrepn/issues/255) | Prove the compact metaplectic equal-row case of the smooth theta construction | [#243](https://github.com/jiajunma/unipotentrepn/issues/243), [#179](https://github.com/jiajunma/unipotentrepn/issues/179), [#185](https://github.com/jiajunma/unipotentrepn/issues/185) |
+| HCT | P1 | [#259](https://github.com/jiajunma/unipotentrepn/issues/259) | Establish the analytic smooth theta assertions at every compact source and compact target in the painted tower | [#243](https://github.com/jiajunma/unipotentrepn/issues/243), [#255](https://github.com/jiajunma/unipotentrepn/issues/255) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
 | ACD | P1 | [#52](https://github.com/jiajunma/unipotentrepn/issues/52) | Realize the five classical row changes by skew nilpotent specializations | — |

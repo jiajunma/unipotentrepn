@@ -299,6 +299,16 @@ this gives the tests when the tail already passes.
 [Two rows](../../CombUnipotent/Howe/CompactTwo.lean) with compact source
 satisfy this size condition except for equal rows with target of type M.
 
+For [#255](https://github.com/jiajunma/unipotentrepn/issues/255), the
+[positive truncation](../../CombUnipotent/Howe/CompactTie.lean)
+forces a positive definite source at a compact tie.
+The [negative determinant](../../CombUnipotent/Howe/CompactVacuum.lean)
+and the [first-row model](../../CombUnipotent/Howe/CompactFirst.lean)
+give a fixed input. Its tensor with the next vacuum survives
+[both quotient maps](../../CombUnipotent/Howe/CompactMetaplectic.lean)
+for every integral datum. This completes the
+[compact two-row analytic assertions](../../CombUnipotent/Howe/CompactAll.lean).
+
 ## Iterated integral quotients
 
 The auxiliary [iteration](../../CombUnipotent/Howe/IterateRelation.lean)

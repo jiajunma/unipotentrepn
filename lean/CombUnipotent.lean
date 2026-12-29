@@ -1174,6 +1174,10 @@ import CombUnipotent.Symmetric.MarkedTopAdmissible
 import CombUnipotent.Symmetric.MarkedIndexGrid
 import CombUnipotent.Symmetric.MarkedIndexChart
 import CombUnipotent.Symmetric.MarkedIndexFamily
+import CombUnipotent.Symmetric.MarkedWordTensors
+import CombUnipotent.Symmetric.MarkedWordRegular
+import CombUnipotent.Symmetric.MarkedWordModel
+import CombUnipotent.Symmetric.MarkedWordWeights
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -5681,6 +5685,7 @@ import CombUnipotent.Howe.CompactJetRows
 import CombUnipotent.Howe.ModeratePair
 import CombUnipotent.Howe.PrescribedRows
 import CombUnipotent.Howe.CompactTwo
+import CombUnipotent.Howe.CompactAll
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

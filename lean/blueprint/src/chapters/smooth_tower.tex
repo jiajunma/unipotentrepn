@@ -1589,3 +1589,76 @@ for its projection from the full lift.
   the rows by parity. Failure of this size test alone gives no
   vanishing assertion.
 \end{proof}
+
+\section{The metaplectic two-row tie}
+
+\begin{lemma}[The two twist values]
+  \label{lem:st_tie_labels}
+  \lean{BMSZ.Howe.SmoothTower.truncation_positive, BMSZ.Howe.SmoothTower.tie_labels, BMSZ.Howe.SmoothTower.tie_compact}
+  \lean{BMSZ.Howe.SmoothTower.definite_negative, BMSZ.Howe.SmoothTower.definite_post}
+  \uses{lem:cm_parameter,lem:balanced_image,thm:cm_nonzero,lem:st_negative}
+  \leanok
+  At an ordinary symplectic or metaplectic tie the pre-lift twist is
+  trivial. If the source is compact, its negative multiplicity is zero.
+  The post-lift character on that preceding row is then trivial on
+  the whole compact group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equal first rows exclude the first primitive pair. The positive
+  truncation in the combinatorial algorithm is nonempty and its
+  signature is $(p-1,q)$. Nonnegativity of each contribution in
+  (9.11) gives $p>0$. Rank zero now gives $q=0$. The positive
+  eigenspace has full dimension, so the grading is the identity
+  and the operator defining the negative determinant is the identity.
+  This uses only the computed diagram cycle.
+\end{proof}
+
+\begin{lemma}[Fixed vacuum classes]
+  \label{lem:st_fixed_classes}
+  \lean{BMSZ.Howe.SmoothTower.source_vacuum_fixed, BMSZ.Howe.SmoothTower.target_vacuum_fixed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_fixed_pure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_vacuum_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_vacuum_integral}
+  \uses{thm:st_compact_split,thm:st_compact_kernel}
+  \leanok
+  Either compact member of grading type
+  $\mathrm B,\mathrm D,\mathrm C^*$ fixes the oscillator vacuum.
+  For a compact source, a nonzero invariant pure tensor survives
+  projection to the full lift. In particular a nonzero fixed input
+  vector tensored with the fixed vacuum survives both projections.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact normalization gives exponent zero on the indicated
+  side. Apply the vacuum line formula. The compact section has image
+  equal to the fixed vectors, so a fixed tensor in the kernel must
+  be zero. Contracting with source coordinates shows that the pure
+  tensor of nonzero factors cannot be zero. Use equality of the
+  two kernels for the integral assertion.
+\end{proof}
+
+\begin{theorem}[No exception for compact two-row steps]
+  \label{thm:st_compact_all_two}
+  \lean{BMSZ.Howe.SmoothTower.first_fixed, BMSZ.Howe.SmoothTower.tie_fixed, BMSZ.Howe.SmoothTower.tie_vacuum}
+  \lean{BMSZ.Howe.SmoothTower.passes_tie, BMSZ.Howe.SmoothTower.passes_compact_two_all, BMSZ.Howe.SmoothTower.compact_two_all}
+  \lean{BMSZ.Howe.SmoothTower.compact_two_match}
+  \uses{lem:st_tie_labels,lem:st_fixed_classes,thm:st_first_space,thm:st_onto_row,cor:st_step_two}
+  \leanok
+  Every two-row painting with compact source passes the tests.
+  The full lift is simple, unitarizable, genuine, satisfies its
+  prescribed bound, agrees with the integral label and is equivalent
+  to every actual integral step on the preceding full row.
+  At a metaplectic tie one fixed source vector works with the vacuum
+  of every normalized next oscillator. For every contragredient
+  and Haar measure in the step, a pure dual tensor detects this class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the size criterion only the metaplectic tie needs a new vector.
+  The preceding positive definite group is of type $\mathrm B$.
+  Its own predecessor has dimension zero, so the first row realizes
+  the entire oscillator space. Lift the vacuum through this realization.
+  The two twist computations give a nonzero fixed input to the next step.
+  Apply the fixed class lemma and test the integral radical on pure
+  tensors. The compact identification and the iteration criterion
+  give the remaining assertions.
+\end{proof}
