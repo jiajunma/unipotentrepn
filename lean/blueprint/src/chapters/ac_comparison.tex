@@ -1210,6 +1210,65 @@ Issue 16 records the applications to Sections 8 and 10.
   the generated residue algebra.
 \end{proof}
 
+\begin{lemma}[A joint operator quotient]
+  \label{lem:ac_rees_joint}
+  \lean{BMSZ.AC.Rees.lowering_maps, BMSZ.AC.Rees.lowering_swap, BMSZ.AC.Rees.vanishes_on_interval, BMSZ.AC.Rees.vanishes_on_origin, BMSZ.AC.Rees.simultaneous_annihilator}
+  \lean{BMSZ.AC.Rees.jointModule, BMSZ.AC.Rees.jointAlgebra, BMSZ.AC.Rees.jointMap, BMSZ.AC.Rees.joint_onto, BMSZ.AC.Rees.joint_kernel, BMSZ.AC.Rees.joint_origin, BMSZ.AC.Rees.joint_correction, BMSZ.AC.Rees.joint_vanish, BMSZ.AC.Rees.joint_lowering, BMSZ.AC.Rees.joint_parameters}
+  \leanok
+  \uses{def:ac_rees_common}
+  For the ordinary origin $C=L/(pL+qL)$ and the correction
+  $J=(pL\cap qL)/pqL$ use the operator algebra
+  $R=A/\operatorname{Ann}_A(C\oplus J)$.
+  The parameter operators vanish there. So does any operator of the
+  form $p\,d$ on $L$ with $dq=qd$, even if $d$ is only a map on $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the annihilator on each summand separately. The operator
+  lands in $pL$ on $L$. On the intersection, write $x=qy$ and obtain
+  $p\,d(x)=pq\,d(y)$. Both induced quotient maps are zero. Take $d$
+  to be the identity, then interchange the two parameters.
+\end{proof}
+
+\begin{theorem}[Comparison on the two common terms]
+  \label{thm:ac_rees_on_terms}
+  \lean{BMSZ.AC.Rees.comparison_on_terms, BMSZ.AC.Rees.complete_comparison, BMSZ.AC.Rees.family_on_terms}
+  \leanok
+  \uses{lem:ac_rees_joint, thm:ac_rees_family, thm:ac_rees_homogeneous}
+  For a surjective operator map it suffices that its kernel kill
+  $C$ and $J$. Keep the rational action, finite multiplicities over
+  the two parameters, generation by the compact operators and slice
+  coordinates after reduction, and the positive symbol grading.
+  The two iterated fibres agree in the group with exact relations
+  on the nilpotent locus and on their common support, and realize
+  one integral top class on each allowed partition closure.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Filter $J$ using the same increasing and decreasing chains as
+  in the interchange argument. Its successive pieces are subquotients
+  of $C$. Existence of the operator action on $J$ therefore suffices
+  to extend the support condition through the filtration. Apply
+  the comparison to all additive readings, descend to the detected
+  support, and evaluate the layer and bundle classes there.
+\end{proof}
+
+\begin{lemma}[Algebra generators after projection]
+  \label{lem:ac_rees_commuting}
+  \lean{BMSZ.AC.Rees.generate_image, BMSZ.AC.Rees.commuting_residues, BMSZ.AC.Rees.evaluate_commuting}
+  \leanok
+  Under a surjection the images of generators generate. If the
+  commutators of a set of letters belong to a parameter ideal
+  killed by the map, its images give a polynomial evaluation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift each target element and induct on algebra generation.
+  Apply the projection to the commutator identities. Evaluate
+  the polynomial variables in the commutative subalgebra generated
+  by the images, then include it into the target.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
