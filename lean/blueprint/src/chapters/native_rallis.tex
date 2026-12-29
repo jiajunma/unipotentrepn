@@ -3376,3 +3376,81 @@ of coinvariants have the Hausdorff quotient topology.
   so $B(JX,X)=0$ and $X=0$. Apply the trace coordinates and
   replace the acting group element by its inverse.
 \end{proof}
+
+\begin{lemma}[A weight from the Cartan length]
+  \label{lem:native_rallis_reductive_weight}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.length_cover, BMSZ.Analysis.OpenCell.Reductive.length_step, BMSZ.Analysis.OpenCell.Reductive.volume_cover}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.volume_iteration, BMSZ.Analysis.OpenCell.Reductive.length_shells, BMSZ.Analysis.OpenCell.Reductive.shell_integral}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.shell_decay, BMSZ.Analysis.OpenCell.Reductive.volume_summable}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length, BMSZ.Analysis.OpenCell.Reductive.Length.cost, BMSZ.Analysis.OpenCell.Reductive.Length.pos}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length.lower, BMSZ.Analysis.OpenCell.Reductive.Length.continuous_cost, BMSZ.Analysis.OpenCell.Reductive.Length.mul}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length.inverse, BMSZ.Analysis.OpenCell.Reductive.Length.local_power}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length.volume, BMSZ.Analysis.OpenCell.Reductive.Length.integrable_power, BMSZ.Analysis.OpenCell.Reductive.Length.weight}
+  \leanok
+  Let $\ell$ be a proper continuous symmetric subadditive length
+  vanishing at the identity. Suppose its closed balls satisfy
+  $B_{r+2}\subset B_r B_2$ for all $r\geq 0$. For any right
+  invariant measure finite on compact sets, $e^{-m\ell}$ is
+  integrable for some nonnegative integer $m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cover $B_2$ by finitely many right translates of the open unit
+  ball. If $s$ translates suffice, subadditivity and the ball
+  decomposition give $\mu(B_{n+1})\leq s^n\mu(B_1)$. Sum the
+  integrals on the shells $n\leq\ell\leq n+1$ with $se^{-m}<1$.
+\end{proof}
+
+\begin{lemma}[Finite length and central operators]
+  \label{lem:native_rallis_reductive_central}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Geometry, BMSZ.Analysis.OpenCell.Reductive.Model.paths, BMSZ.Analysis.OpenCell.Reductive.CW}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.PairedCW, BMSZ.Analysis.OpenCell.Reductive.CW.weak_on, BMSZ.Analysis.OpenCell.Reductive.CW.controlled}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.CW.axis_generators}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.dk, BMSZ.Analysis.OpenCell.Reductive.countable, BMSZ.Analysis.OpenCell.Reductive.right}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.inv, BMSZ.Analysis.OpenCell.Reductive.CW.admissible, BMSZ.Analysis.OpenCell.Reductive.CW.compact_dense}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.CW.chains}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.CW.local_polynomial, BMSZ.Analysis.OpenCell.Reductive.CW.central_polynomial}
+  \leanok
+  \uses{lem:native_rallis_reductive_weight,lem:native_rallis_reductive_model}
+  Fix a compact subgroup $K$ on which the length vanishes.
+  Compact axes exponentiate in $K$, and each axis has at most
+  linear length growth. Consider a strongly continuous smooth
+  Fr\'echet representation with moderate growth for $e^\ell$
+  and a finite length Harish-Chandra module. It is admissible,
+  the $K$-finite vectors are dense, and every continuous
+  endomorphism commuting with the group satisfies a monic polynomial.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the compact projection theorem to obtain density and
+  transfer the two chain conditions to closed invariant subspaces.
+  Finite multiplicities give a finite dimensional space containing
+  each $K$-finite vector and stable under the commuting operator.
+  Take the characteristic polynomial there. Among the kernels
+  of monic polynomials on the whole space choose a maximal one.
+  Multiplication by each local polynomial leaves this kernel
+  unchanged. It therefore contains the dense finite part.
+\end{proof}
+
+\begin{lemma}[Central trace equations]
+  \label{lem:native_rallis_reductive_equation}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.conjEnd, BMSZ.Analysis.OpenCell.Reductive.conjEnd_one, BMSZ.Analysis.OpenCell.Reductive.conjEnd_mul}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.traces, BMSZ.Analysis.OpenCell.Reductive.traces_zero, BMSZ.Analysis.OpenCell.Reductive.traces_succ}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.traces_conjugate, BMSZ.Analysis.OpenCell.Reductive.traces_commute, BMSZ.Analysis.OpenCell.Reductive.traces_continuous}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.lieAction, BMSZ.Analysis.OpenCell.Reductive.lie_apply, BMSZ.Analysis.OpenCell.Reductive.lie_axis}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.lie_continuous, BMSZ.Analysis.OpenCell.Reductive.covariance}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.traceFunction, BMSZ.Analysis.OpenCell.Reductive.CW.trace_central, BMSZ.Analysis.OpenCell.Reductive.CW.trace_equation}
+  \leanok
+  \uses{lem:native_rallis_reductive_frame,lem:native_rallis_reductive_central}
+  For each $m>0$ there is an equation in the infinitesimal
+  generators of order $mr$, with $r>0$, whose leading symbol
+  is the $r$-th power of the degree $m$ trace symbol.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate in the ordered chart. Covariance of the resulting
+  real-linear action and invariance of the dual tensor show that
+  each ordered trace commutes with the group. Apply the previous
+  lemma, multiply the monic polynomial by the indeterminate to
+  ensure positive degree, and expand in ordered words.
+\end{proof}

@@ -647,3 +647,96 @@ chosen section representation fixed throughout.
   source the measured upper bounds give exact cycles at both
   stages. Forget the stabilizer action on the second quotient.
 \end{proof}
+
+\section{Finite rank traces on the normalized charts}
+
+There is a second proof on the same charts. Use compactly
+supported smooth tests on both groups. Suppose that the two
+character distributions are locally integrable and agree with
+the ordinary trace on finite rank smoothing operators. Both
+assertions concern the actual actions with their fixed Haar
+measures. The finite rank calculation uses only the trace rule.
+The extension to all tests also uses local integrability.
+
+\begin{lemma}[Compact admissibility and the finite rank formula]
+  \label{lem:levi_bifinite}
+  \lean{BMSZ.Theory.LeviExtension.section_admissible, BMSZ.Theory.LeviExtension.regular_source, BMSZ.Theory.LeviExtension.regular_target, BMSZ.Theory.LeviExtension.RegularInputs}
+  \lean{BMSZ.Theory.LeviExtension.regular_bifinite, BMSZ.Theory.LeviExtension.regular_trace, BMSZ.Theory.LeviExtension.regular_formula}
+  \leanok
+  \uses{lem:levi_vector_chart,thm:wf_bifinite,lem:wf_regular_extension,cor:wf_tests_formula}
+  Given a good filtration of the actual target and the two
+  character distributions above, normalized induction satisfies
+  the constant term formula for every ambient test function.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The good filtration gives a countable union of finite
+  dimensional spaces of compact types. Completeness of the
+  section space and separation by its continuous dual put the
+  vectors with coefficients in any given finite dimensional
+  space in a single finite dimensional subspace. On tests finite
+  under left and right compact translation apply the finite rank
+  trace formula of Theorem~\ref{thm:wf_bifinite} in the full
+  vector realization. Both distributions have order zero on
+  each compact set by local integrability. The same holds for
+  the Levi distribution applied to the constant term. The
+  difference therefore vanishes on every test by
+  Lemma~\ref{lem:wf_regular_extension}.
+\end{proof}
+
+\begin{lemma}[The compact cutoff for the separate limits]
+  \label{lem:levi_single_chart}
+  \lean{BMSZ.Theory.LeviExtension.ordinary_chart, BMSZ.Theory.LeviExtension.single_chart, BMSZ.Theory.LeviExtension.regular_top}
+  \leanok
+  \uses{lem:levi_bifinite,cor:wf_germ_shared,thm:gi_single_limits,thm:wf_germ_equation}
+  Fix the exponential coordinates and their Haar change of
+  variables for the chart. Assume local finiteness of the two
+  Kirillov measures on compact sets and the individual character
+  limits in these coordinates. The target degree is the source
+  degree plus the dimension of the real nilradical. Under
+  Lemma~\ref{lem:levi_bifinite} the top coefficients satisfy
+  the real orbit induction formula.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The flag dimensions give the matching of the orbital measures
+  and the distributional limits. Project the compact support
+  of the ambient amplitude to a compact part of the Levi and
+  adjoin the support of the Levi amplitude. Cutting off there
+  preserves both limits. Local integrability of the Levi
+  character gives the required bound on this compact set.
+  Insert the constant term identity and take the two limits.
+\end{proof}
+
+\begin{theorem}[The weak sum by finite rank traces]
+  \label{thm:levi_regular_transfer}
+  \lean{BMSZ.Theory.LeviExtension.RegularCharts, BMSZ.Theory.LeviExtension.regular_induction, BMSZ.Theory.LeviExtension.regular_transfer}
+  \lean{BMSZ.Theory.LeviExtension.regular_sums, BMSZ.Theory.LeviExtension.regular_outputs}
+  \leanok
+  \uses{lem:levi_single_chart,thm:levi_chart_weak,lem:levi_section_bound}
+  On each chosen chart assume the hypotheses of
+  Lemma~\ref{lem:levi_single_chart}, the support inclusion and
+  the bounded Schmid--Vilonen comparison. For a smooth paired
+  source with $\mu>-\kappa-1$ the transfer holds in every
+  normalized realization. The full sum holds with arbitrary
+  multiplicities. The two weak inequalities in the switched
+  types suffice for the untwisted sum. In the marked case every
+  second integral has its predicted weak cycle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:levi_section_bound} to put the target in
+  the bounded domain. Apply Schmid--Vilonen on that domain and
+  insert the identity of Lemma~\ref{lem:levi_single_chart}.
+  The comparison on one realization per character gives the
+  transfer on all charts. Apply the sum argument of
+  Theorem~\ref{thm:levi_chart_weak}. For a marked source the
+  two upper estimates hold, so the measured comparison gives
+  the asserted cycle for each second quotient.
+\end{proof}
+
+The two single-group character rules, bounded Schmid--Vilonen
+comparison, single limits with their coordinates and matrix
+support inclusion are explicit hypotheses of this deduction.
+It uses neither the registration class nor a nuclear series for
+the compact kernel.

@@ -41,3 +41,9 @@ import CombUnipotent.LeviExtension.ChartCharacter
 import CombUnipotent.LeviExtension.ChartAsymptotics
 import CombUnipotent.LeviExtension.TraceTransfer
 import CombUnipotent.LeviExtension.TraceOutput
+import CombUnipotent.LeviExtension.ChartRegular
+import CombUnipotent.LeviExtension.ChartBifinite
+import CombUnipotent.LeviExtension.ChartWindow
+import CombUnipotent.LeviExtension.RegularFormula
+import CombUnipotent.LeviExtension.RegularCharts
+import CombUnipotent.LeviExtension.RegularTransfer
