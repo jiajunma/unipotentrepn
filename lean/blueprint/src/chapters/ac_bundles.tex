@@ -1,0 +1,130 @@
+\chapter{The associated cycle in the complex bundle group}
+\label{chap:ac_bundles}
+
+We use the classical covers and the full orbit families of the two
+slices. Write $K_{\rm int}$ for the integral group of stabilizer
+representations, $K_{\rm bun}$ for the integral group of equivariant
+algebraic bundles, and $\Phi:K_{\rm bun}\to K_{\rm int}$ for the
+ordered isomorphism given by taking fibres. Let
+$j(x)=1\otimes\Phi^{-1}(x)$ in $\mathbb C\otimes_{\mathbb Z}K_{\rm bun}$.
+We compare two elements of this last group when their difference
+is the image of the class of an actual bundle.
+
+\begin{lemma}[Bundles of ordinary fibres]
+  \label{lem:ac_bundle_fibre}
+  \lean{BMSZ.AC.Bundles.ordinary, BMSZ.AC.Bundles.ordinary_fibre, BMSZ.AC.Bundles.cosets}
+  \lean{BMSZ.AC.Bundles.back, BMSZ.AC.Bundles.trivialize, BMSZ.AC.Bundles.trivialize_action}
+  \leanok
+  \uses{thm:hom_alg_order,thm:ac_mixed}
+  For a finite equivariant module with rational compact action,
+  the bundle associated to its fibre at $e_i$ has the specified
+  ordinary fibre with its full stabilizer action. Its fibres over
+  the whole orbit identify equivariantly with the ordinary fibres.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At the coset $y$ choose a representative $r_y$. Apply
+  $r_y^{-1}$ to identify the module fibre at $y$ with the one
+  at $e_i$, then use the chosen basis there. Semilinearity makes
+  this descend, and applying $r_y$ gives the inverse before the
+  basis change. The action of $g$ is now that of
+  $r_{gy}^{-1}gr_y$ in the base representation. This is exactly
+  the action of the associated bundle. Its algebraic frames come
+  from the quotient construction in Theorem~\ref{thm:hom_alg_order}.
+  The representatives used to name individual fibres need no
+  regularity.
+\end{proof}
+
+\begin{theorem}[The positive bundle class and JAMS 8.13]
+  \label{thm:ac_bundle_cycle}
+  \lean{BMSZ.AC.Bundles.GroupOf, BMSZ.AC.Bundles.extend, BMSZ.AC.Bundles.extend_pure}
+  \lean{BMSZ.AC.Bundles.actual_of_nonneg, BMSZ.AC.Bundles.extend_le, BMSZ.AC.Bundles.cycle}
+  \lean{BMSZ.AC.Bundles.cycle_actual, BMSZ.AC.Bundles.extend_generator, BMSZ.AC.Bundles.ordinary_sum}
+  \lean{BMSZ.AC.Bundles.thin}
+  \lean{BMSZ.AC.Bundles.layerBundle, BMSZ.AC.Bundles.layers, BMSZ.AC.Bundles.lemma_8_13}
+  \lean{BMSZ.AC.Bundles.short, BMSZ.AC.Bundles.independent}
+  \leanok
+  \uses{lem:ac_bundle_fibre,thm:ac_mixed_restrict,prop:hom_complex_order}
+  For $I^m N=0$, the class $j(C(N))$ is the sum, for $0\leq i<m$
+  and all open orbit representatives, of the classes of the
+  ordinary fibre bundles of $I^iN/I^{i+1}N$. It is actual and
+  additive on bounded equivariant modules. For graded modules it
+  is independent of the compatible good filtration. In the setting
+  of Lemma 8.13 the same class is obtained on tensoring with the
+  reduced coordinate ring.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The inverse of $\Phi$ takes each stabilizer generator to the
+  associated bundle. Apply $j$ to the layer expansion and distribute
+  it over both sums. The empty sum gives the zero class.
+  The integral representative $\Phi^{-1}(x)$ is effective for $x$
+  effective. Apply the additive map to the exact sequence,
+  independence and base change identities of
+  Theorem~\ref{thm:ac_mixed_restrict}.
+\end{proof}
+
+\begin{theorem}[JAMS 8.12 and 8.16 in the orbit bundle groups]
+  \label{thm:ac_bundle_comparison}
+  \lean{BMSZ.AC.Bundles.transfer_extend, BMSZ.AC.Bundles.transfer_le, BMSZ.AC.Bundles.Geometric}
+  \lean{BMSZ.AC.Bundles.geometric, BMSZ.AC.Bundles.map_ext, BMSZ.AC.Bundles.unique}
+  \lean{BMSZ.AC.Bundles.positive_map, BMSZ.AC.Bundles.Comparison, BMSZ.AC.Bundles.comparison}
+  \lean{BMSZ.AC.Bundles.native}
+  \leanok
+  \uses{thm:ac_bundle_cycle,prop:hom_transfer,thm:ac_table,thm:ac_commutative}
+  On a regular descent with nonempty target shape the geometric
+  map $L$ is complex linear, preserves actual classes and is uniquely
+  characterized by the joint quotients on bundles. For the full
+  polarization and its native actions, any bounded finite
+  equivariant source satisfies
+  \[
+    j(C(\Theta_c N))\ \leq\ L(j'(C'(N))).
+  \]
+  There is equality if $I'N=0$. The same map works for all
+  central characters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Conjugate the integral homomorphism $\vartheta$ by the fibre
+  isomorphisms and extend scalars. Proposition~\ref{prop:hom_transfer}
+  gives the summands on each bundle and preservation of actual
+  classes. For any two such maps the summands at each target
+  index have equal fibres by uniqueness of the joint quotient.
+  They agree in the integral group by injectivity of $\Phi$.
+  The integral bundle generators determine the values on
+  $1\otimes x$, hence on $a\otimes x$ by complex linearity.
+  Now $L j'=j\vartheta$. Apply $j$ to
+  Theorem~\ref{thm:ac_commutative} and use the integral
+  representative of the positive difference.
+\end{proof}
+
+\begin{theorem}[The two kernels and the conditional JAMS 8.17]
+  \label{thm:ac_bundle_graded}
+  \lean{BMSZ.AC.Bundles.graded_loss}
+  \lean{BMSZ.AC.Bundles.arbitrary_upper, BMSZ.AC.Bundles.FullBound, BMSZ.AC.Bundles.theorem_8_17}
+  \leanok
+  \uses{thm:ac_bundle_comparison,thm:ac_all_graded,thm:ac_all_regular}
+  In the polynomial model let $N=\operatorname{gr}_F M$ be
+  bounded and $T$ the weighted image filtration. With the
+  respective kernels $D$ and $D_i$ of
+  Theorem~\ref{thm:ac_all_graded}, the difference is
+  \[
+    L(j'(C'(N))) - j(C(\operatorname{gr}_T\Theta_{\rm alg}M))
+      = j(C(D))+\sum_{i<m} j(C(D_i)).
+  \]
+  All terms on the right are actual. For any realization of
+  the prescribed actions the inequality holds for every compatible
+  good target filtration. With both graded support equivalences
+  and the finite length realization under the vacuum square
+  hypotheses, a bounded finite length source has a bounded
+  algebraic lift satisfying the cycle inequality.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the additive map $j$ to the integral kernel identity.
+  Use $Lj'=j\vartheta$ and transport the inequality to the
+  chosen filtration by independence with the inverse target
+  vacuum coordinate. The final assertion follows from
+  Theorem~\ref{thm:ac_all_regular}. The support and finite
+  length inputs of issues 49 and 50 enter only this last assertion.
+\end{proof}
