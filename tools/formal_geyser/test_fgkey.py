@@ -42,6 +42,16 @@ class ResumeVerificationTests(unittest.TestCase):
     def resume(self):
         fgkey.resume_verification(self.run, self.req, self.rev, self.extra)
 
+    def test_build_pin(self):
+        seed = dict(path="registered", sha256="a" * 64)
+        staged = dict(env="same", build=None)
+        original = dict(env="same", build=seed)
+        self.assertEqual(verify.project_build(staged, original, "a" * 64), original)
+        self.assertIsNone(staged["build"])
+        for invalid in (staged, dict(original, env="different"), dict(original, build=dict(seed, sha256="b"*64))):
+            with self.assertRaisesRegex(ValueError, "Unregistered"):
+                verify.project_build(staged, invalid, "a" * 64)
+
     def test_preserves_failure(self):
         self.resume()
         saved = self.run / "failed-verifications/51"
