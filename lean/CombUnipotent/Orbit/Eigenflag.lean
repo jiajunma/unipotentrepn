@@ -302,3 +302,6 @@ import CombUnipotent.Orbit.Eigenflag.GraphScalarRadical
 import CombUnipotent.Orbit.Eigenflag.SplitResidue
 import CombUnipotent.Orbit.Eigenflag.GraphReducedFibre
 import CombUnipotent.Orbit.Eigenflag.LocalReducedFibre
+import CombUnipotent.Orbit.Eigenflag.CokernelLength
+import CombUnipotent.Orbit.Eigenflag.CokernelPower
+import CombUnipotent.Orbit.Eigenflag.LatticeLength

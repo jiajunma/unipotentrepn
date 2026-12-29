@@ -4548,3 +4548,51 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   the top partition with the collapsed partition, so the
   restrictions agree. Apply the preceding lemma.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cokernel_length}
+  \lean{BMSZ.Orbit.Eigenflag.cokernel_length, BMSZ.Orbit.Eigenflag.cokernel_length_comp}
+  \lean{BMSZ.Orbit.Eigenflag.cokernel_length_power, BMSZ.Orbit.Eigenflag.cokernel_length_exchange}
+  \leanok
+  \uses{lem:ac_minimal_length}
+  For a multiplicative set $S\subset R$ write
+  $c(f)=\ell_{S^{-1}R}(S^{-1}\operatorname{coker} f)$,
+  allowing infinity. If $L\xrightarrow{f}M\xrightarrow{g}N$
+  are linear maps with $g$ injective, then
+  $c(gf)=c(f)+c(g)$. For injective endomorphisms $u$,
+  $c(u^r)=r c(u)$ for every $r>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sequence
+  \[
+    0\longrightarrow M/fL\xrightarrow{g}N/gfL
+       \longrightarrow N/gM\longrightarrow0
+  \]
+  is exact. Apply additivity of length after localization
+  and use induction for the power formula. Consequently,
+  if $f$ and $g$ are injections in opposite directions with
+  $gf=u^r$ and $fg=v^r$, then $c(u)=c(v)$. Indeed, the two
+  sums agree by commutativity, and multiplication by a
+  positive finite integer is strictly increasing even on the
+  extended natural numbers.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_lattice_length}
+  \lean{BMSZ.Orbit.Eigenflag.lattice_reverse, BMSZ.Orbit.Eigenflag.scalar_iterate_injective, BMSZ.Orbit.Eigenflag.lattice_length}
+  \leanok
+  \uses{lem:eigenflag_cokernel_length}
+  Suppose $f:M\hookrightarrow N$ is an injection of
+  $R$-modules, multiplication by $s$ is injective on $N$
+  and $s^n N\subset fM$. The lengths of $M/sM$ and $N/sN$
+  agree after any localization.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Define $g:N\to M$ by $fg(y)=s^{n+1}y$. Existence follows
+  from the bound and uniqueness from injectivity. The same
+  uniqueness gives linearity and $gf(x)=s^{n+1}x$. Both
+  $g$ and multiplication by $s$ on $M$ are injective.
+  Apply the preceding lemma with $r=n+1$.
+\end{proof}
