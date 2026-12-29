@@ -1,4 +1,6 @@
-import CombUnipotent.Annihilator.AbsoluteNumerator
+import CombUnipotent.Annihilator.OrdinaryProfile
+import CombUnipotent.Annihilator.ClassProfile
+import CombUnipotent.Annihilator.FirstFactor
 import CombUnipotent.Annihilator.AllWeights
 import CombUnipotent.Annihilator.GeneralSeries
 
