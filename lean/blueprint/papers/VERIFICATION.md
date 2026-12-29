@@ -1353,6 +1353,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS25 | f774a3a23e | 6 | 8 | S4 recovers finite levels and eventual recurrence from a finite polynomial symbol module with the HC directions, exhaustive layers and compact stability. Identification of the specified axis remains open. Fresh worker 4895994, paired sources 4896019, ledger 4896044. |
 | RS26 | b3dce37757 | 4 | 5 | S2 support at a regular central parameter, including density off the divisor over an algebraically closed field. Does not yet identify the two prescribed axes. Fresh worker 4895994, paired sources 4896035, ledger 4896043. |
 | RS28 | 44a893d899 | 8 | 13 | S4 constructs the compact-stable layers and their good filtration from the specified Laurent coefficient spaces. Rechecked after dropping a dimension assumption on the raising lemma and simplifying its dependencies. Fresh worker 4896079, paired sources 4896168, ledger 4896217. |
+| RS29 | ad7aaf50a4 | 6 | 6 | S4 identifies the Laurent image with the delayed Rees space and proves a uniform cutoff from finite generation. The image comparison was replayed with the generalized raising lemma. Fresh worker 4896079, paired sources 4896169, ledger 4896216. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
