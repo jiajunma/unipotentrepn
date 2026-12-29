@@ -1370,6 +1370,30 @@
   Choose one representative for each realized set of ideals.
 \end{proof}
 
+\begin{lemma}[Comparing simple quotients]
+  \label{lem:av_pair_layers}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.kernel_stable, BMSZ.Counting.Continuation.AV.Composition.proper, BMSZ.Counting.Continuation.AV.Composition.same_kernel, BMSZ.Counting.Continuation.AV.Composition.onto, BMSZ.Counting.Continuation.AV.Composition.restrictFactor, BMSZ.Counting.Continuation.AV.Composition.cover, BMSZ.Counting.Continuation.AV.Composition.nested}
+  \leanok
+  \uses{def:av_blocks}
+  Let $U$ and $W$ be the kernels of two equivariant surjections
+  on the same stable subspace $V$ of a module over a complex
+  algebra. Suppose both targets are simple. If the kernels
+  are comparable they agree and the targets are isomorphic.
+  Otherwise $U+W=V$ and restriction to the competing kernel
+  gives each quotient with kernel $U\cap W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both kernels are stable. The image of $W$ in the first simple
+  quotient is zero or the whole quotient. In the latter case
+  subtract lifts from $W$ to obtain $V=U+W$, so $U$ cannot lie
+  in the proper subspace $W$. The same argument with $U$ and $W$
+  exchanged proves the dichotomy and gives the two restrictions.
+  For equal kernels identify each target with the common quotient.
+  The equivariance of the original maps descends to the resulting
+  linear isomorphism.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
