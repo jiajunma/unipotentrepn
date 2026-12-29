@@ -5043,3 +5043,7 @@ import CombUnipotent.Analysis.HeisenbergWeylLaw
 import CombUnipotent.Analysis.HeisenbergWeylAverage
 import CombUnipotent.Analysis.HeisenbergWeylCovariance
 import CombUnipotent.Analysis.HeisenbergWeylNonzero
+import CombUnipotent.Analysis.HeisenbergWeylTests
+import CombUnipotent.Analysis.HeisenbergWeylPaths
+import CombUnipotent.Analysis.HeisenbergWeylDecay
+import CombUnipotent.Analysis.HeisenbergWeylInverse

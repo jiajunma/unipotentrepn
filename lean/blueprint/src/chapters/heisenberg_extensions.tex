@@ -224,9 +224,7 @@ The space $\mathcal S(E)$ carries its Schwartz topology throughout.
   two isometries, and any closed invariant subspace is $H$-invariant.
 \end{proof}
 
-The classification assertion in Definition~\ref{def:heisenberg_category}
-and smoothness of this extension on the semidirect product still need
-proofs. Uniqueness already holds for all continuous linear automorphisms.
+Smoothness on the semidirect product remains to be proved in JAMS 6.2.
 
 \section{An intertwiner into an arbitrary smooth model}
 
@@ -315,4 +313,114 @@ Lemma~\ref{lem:heisenberg_averages}. Write $w(x)=1+\|x\|$.
   separation of points. Choose $u$ with $A_e(e,u)\ne0$ and take
   $T=A_e(\cdot,u)$. Its closed kernel and the closure of its image
   are invariant. Irreducibility on the two sides gives the result.
+\end{proof}
+
+\section{Surjectivity and the smooth Stone--von Neumann theorem}
+
+\begin{lemma}[Continuous extensions of the Schwartz pairings]
+  \label{lem:heisenberg_extended_tests}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison, BMSZ.Analysis.Heisenberg.Weyl.comparison}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison.test, BMSZ.Analysis.Heisenberg.Weyl.Comparison.test_image, BMSZ.Analysis.Heisenberg.Weyl.Comparison.coefficient}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison.coefficient_image, BMSZ.Analysis.Heisenberg.Weyl.Comparison.coefficient_phase, BMSZ.Analysis.Heisenberg.Weyl.Comparison.coefficient_cont}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison.uniform_order}
+  \leanok
+  \uses{thm:heisenberg_dense,lem:heisenberg_intertwining,lem:heisenberg_averages}
+  Let $T$ be the dense intertwiner and choose a continuous functional
+  $L$ on $F$ with $L(Te)=1$ for the unit Gaussian $e$. For any
+  $g\in\mathcal S(E)$ there is a continuous functional $\lambda_g$
+  on $F$ with $\lambda_g(Tu)=\langle u,g\rangle$. The functions
+  \[
+     M_g(x,v)=\lambda_g(W(x)^{-1}v)
+  \]
+  are continuous in $x$, linear and continuous in $v$, and satisfy
+  $M_g(x,Tu)=\langle u,\rho(d(x))g\rangle$. There is a single $k$
+  such that $|M_g(x,v)|\le C_{g,v}w(x)^k$ for all $g,v,x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $\lambda_g(v)=L(A_{\bar g}(e,v))$. Move $T$ through the
+  integral after scalar testing and apply the rank-one formula.
+  The Weyl relations give $W(x)^{-1}=c(x,-x)^{-1}W(-x)$.
+  In Lemma~\ref{lem:heisenberg_intertwining} the seminorm $Q$ for
+  $P=|L|$ was chosen before the window. Applying the growth bound
+  for $Q$ gives the same exponent for every $g$.
+\end{proof}
+
+\begin{lemma}[Differentiating the commutator]
+  \label{lem:heisenberg_commutator}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.path, BMSZ.Analysis.Heisenberg.Weyl.path_zero, BMSZ.Analysis.Heisenberg.Weyl.path_smooth}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.inverse_smooth, BMSZ.Analysis.Heisenberg.Weyl.multiplier, BMSZ.Analysis.Heisenberg.Weyl.multiplier_deriv}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.multiplier_zero, BMSZ.Analysis.Heisenberg.Weyl.frequency, BMSZ.Analysis.Heisenberg.Weyl.conj_pairing}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.moving_test, BMSZ.Analysis.Heisenberg.Weyl.direction, BMSZ.Analysis.Heisenberg.Weyl.Comparison.commutator}
+  \leanok
+  \uses{lem:heisenberg_extended_tests,thm:heisenberg_dense,lem:heisenberg_test_derivative}
+  For each $w_0=(\zeta,\eta)\in Z$ there are continuous linear maps
+  $D$ on $F$ and $B$ on $\mathcal S(E)$ such that
+  \[
+    \overline{M_g(x,Dv)}
+     =-2\pi i\langle x,w_0\rangle\,\overline{M_g(x,v)}
+       +\overline{M_{Bg}(x,v)}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $a_t=d(-t\eta,t\zeta)$. Take the derivatives at zero of
+  $\pi(a_t)$ and $\rho(a_t^{-1})$ respectively. These paths are
+  polynomial in group coordinates. Completeness and the smooth scalar
+  orbit criterion supply continuous linear operators representing the
+  derivatives. For $v=Tu$, move $\rho(a_t)$ across the inner product,
+  using the Weyl commutator. The conjugate coefficient acquires the
+  factor $e^{-2\pi i t\langle x,w_0\rangle}$. Differentiate the
+  resulting scalar identity. Density and continuity extend it to $F$.
+\end{proof}
+
+\begin{lemma}[Rapid decay in all continuous seminorms needed for inversion]
+  \label{lem:heisenberg_decay}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.frequency_bound, BMSZ.Analysis.Heisenberg.Weyl.Comparison.frequency_step}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison.rapid, BMSZ.Analysis.Heisenberg.Weyl.Comparison.rapid_seminorm}
+  \leanok
+  \uses{lem:heisenberg_commutator,lem:heisenberg_extended_tests}
+  For fixed $g$ and $n\in\mathbb N$ there is a continuous seminorm
+  $Q$ on $F$ with $w(x)^n|M_g(x,v)|\le Q(v)$ for all $x,v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep the order $k$ from Lemma~\ref{lem:heisenberg_extended_tests}.
+  Induct on $m$ to bound $w(x)^m|M_g(x,v)|$ by $C_{m,g,v}w(x)^k$.
+  Apply the commutator in every direction of an orthonormal basis.
+  The induction hypothesis applies also to $(g,Dv)$ and $(Bg,v)$.
+  The sum of the absolute coordinates bounds $\|x\|$, giving the
+  induction step, including the empty basis in dimension zero.
+  Take $m=n+k$ and cancel $w(x)^k$. Uniform boundedness on the
+  Fréchet space $F$ makes the supremum over $x$ a continuous seminorm.
+\end{proof}
+
+\begin{theorem}[Smooth Stone--von Neumann and the vacuum, JAMS 6.1]
+  \label{thm:heisenberg_classification}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.amplitude_eq}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison.integrand, BMSZ.Analysis.Heisenberg.Weyl.Comparison.inverse_bound, BMSZ.Analysis.Heisenberg.Weyl.Comparison.inverse_summable}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison.inverseSchwartz, BMSZ.Analysis.Heisenberg.Weyl.Comparison.inverse, BMSZ.Analysis.Heisenberg.Weyl.Comparison.inverse_image}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Comparison.image_inverse, BMSZ.Analysis.Heisenberg.Weyl.Comparison.equiv, BMSZ.Analysis.Heisenberg.Weyl.Comparison.equivalent}
+  \lean{BMSZ.Analysis.Heisenberg.schrodinger_frechet, BMSZ.Analysis.Heisenberg.stone_von_neumann, BMSZ.Analysis.Heisenberg.lemma_6_1}
+  \leanok
+  \uses{def:heisenberg_category,thm:heisenberg_smooth,thm:heisenberg_dense,lem:heisenberg_decay,lem:schwartz_synthesis}
+  Up to topological equivalence the Schr\"odinger representation is the
+  unique irreducible smooth Fréchet representation of moderate growth
+  with central character $t\mapsto e^{it}$. For the corrected polarization
+  $\mathcal X=\ker(L_W+i)$ its common kernel is one-dimensional.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Define $S:F\to\mathcal S(E)$ by
+  \[
+     Sv=\int_Z M_e(x,v)\rho(d(x))e\,dx .
+  \]
+  For each Schwartz seminorm the packet has at most polynomial growth.
+  Choose the decay order larger by an integrable power of $w^{-1}$.
+  The integral converges in Schwartz space and defines a continuous
+  linear map. For $v=Tu$ the coefficient equals $a_{e,u}(x)$, since
+  the Gaussian is real and conjugating the modulation gives the
+  Fourier sign. Reconstruction gives $ST=1$. Then $TS=1$ on the
+  dense image of $T$ and hence everywhere by continuity. Transport
+  the vacuum by Theorem~\ref{thm:heisenberg_smooth}.
 \end{proof}
