@@ -1194,6 +1194,15 @@ import CombUnipotent.Symmetric.MarkedChartGrids
 import CombUnipotent.Symmetric.MarkedChartComparison
 import CombUnipotent.Symmetric.MarkedChartLinear
 import CombUnipotent.Symmetric.MarkedChartSheets
+import CombUnipotent.Symmetric.MarkedScalarLieForms
+import CombUnipotent.Symmetric.MarkedScalarLieOperators
+import CombUnipotent.Symmetric.MarkedScalarLieRepresentation
+import CombUnipotent.Symmetric.MarkedScalarLieAction
+import CombUnipotent.Symmetric.MarkedPathPartialDerivative
+import CombUnipotent.Symmetric.MarkedPathTranslation
+import CombUnipotent.Symmetric.MarkedPathInvariance
+import CombUnipotent.Symmetric.MarkedPathTests
+import CombUnipotent.Symmetric.MarkedPathDerivation
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
