@@ -15,7 +15,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 def matrixDiagonal (f : Family) (n : ℕ) : LieSubalgebra ℂ (f.Lie n) where
   carrier := {x | x.val.IsDiag}
   zero_mem' := Matrix.isDiag_zero
-  add_mem' := fun _ _ ha hb ↦ Matrix.IsDiag.add ha hb
+  add_mem' := fun {a b} ha hb ↦ Matrix.IsDiag.add ha hb
   smul_mem' := fun c _ ha ↦ Matrix.IsDiag.smul c ha
   lie_mem' := by
     intro a b ha hb
