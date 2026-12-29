@@ -244,21 +244,86 @@
 
 \begin{definition}[The tensor estimate]
   \label{def:av_symbol_input}
-  \lean{BMSZ.Counting.Continuation.AV.FiniteTensor, BMSZ.Counting.Continuation.AV.PBW.TensorSymbols, BMSZ.Counting.Continuation.AV.PBW.TensorBound, BMSZ.Counting.Continuation.AV.PBW.Step, BMSZ.Counting.Continuation.AV.Products.finiteTensor, BMSZ.LocalAssumptions.Enveloping, BMSZ.LocalAssumptions.Enveloping.symbols}
+  \lean{BMSZ.Counting.Continuation.AV.FiniteTensor, BMSZ.Counting.Continuation.AV.PBW.TensorSymbols, BMSZ.Counting.Continuation.AV.PBW.TensorBound, BMSZ.Counting.Continuation.AV.PBW.Step, BMSZ.Counting.Continuation.AV.Products.finiteTensor}
   \leanok
   \uses{def:av_pbw,def:av_blocks}
-  Issue \#25 asks for the radical containment on tensor symbols,
-  with generator matrices equal to a scalar diagonal copy of the
-  generator up to constant entries. This remains a separate
-  proposition in the input ledger.
+  The finite tensor action $\Delta$ is an algebra homomorphism to
+  matrices over $U$ whose value on each Lie generator $X$ is $XI$
+  plus a constant matrix. The symbol assertion in issue \#25 is a
+  radical containment for the two graded annihilators.
 \end{definition}
+
+\begin{lemma}[Algebraic comparison of filtrations]
+  \label{lem:av_compare}
+  \lean{BMSZ.Counting.Continuation.AV.LowerMap, BMSZ.Counting.Continuation.AV.Covered, BMSZ.Counting.Continuation.AV.LowerMap.sections, BMSZ.Counting.Continuation.AV.LowerMap.linear, BMSZ.Counting.Continuation.AV.LowerMap.induced, BMSZ.Counting.Continuation.AV.LowerMap.joint, BMSZ.Counting.Continuation.AV.Covered.fits, BMSZ.Counting.Continuation.AV.Covered.full, BMSZ.Counting.Continuation.AV.radical_comparison, BMSZ.Counting.Continuation.AV.LowerMap.symbols, BMSZ.Counting.Continuation.AV.LowerMap.joint_injective}
+  \leanok
+  If two filtrations $F,G$ have the same action, cover the same
+  subspace and have finitely generated associated graded modules,
+  any polynomial annihilating $\operatorname{gr}_G$ has a power
+  annihilating $\operatorname{gr}_F$. A filtered map intertwining
+  the generators up to a degree-zero error induces a polynomial
+  linear map on symbols.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Filter $\operatorname{gr}_F$ by classes admitting a lift
+  in $G$ with shift $k$. The union exhausts by finite support of
+  each lift. Finite generation gives an upper bound on the shift,
+  and the same argument with $F,G$ exchanged gives a lower bound.
+  The polynomial lowers the comparison filtration by one, since
+  multiplication kills the corresponding symbol in $G$. Iterate.
+  For the map, apply it termwise to representatives. The error
+  lies in the preceding layer.
+\end{proof}
+
+\begin{lemma}[Graded algebra image]
+  \label{lem:av_image}
+  \lean{BMSZ.Counting.Continuation.AV.Image.left, BMSZ.Counting.Continuation.AV.Image.levels, BMSZ.Counting.Continuation.AV.Image.graded, BMSZ.Counting.Continuation.AV.Image.equiv, BMSZ.Counting.Continuation.AV.Image.onto, BMSZ.Counting.Continuation.AV.Image.noetherian, BMSZ.Counting.Continuation.AV.Image.covered, BMSZ.Counting.Continuation.AV.Image.graded_zero_iff, BMSZ.Counting.Continuation.AV.Image.kills}
+  \leanok
+  \uses{def:av_pbw}
+  For a complex algebra map $\phi$, filter its image by the
+  images of the word filtration. The graded map is onto with
+  kernel the graded left ideal of $\ker\phi$. A relation on the
+  symbol of $1$ kills the whole graded image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A lower-degree image lifts to the lower layer by the definition of
+  the image filtration. Subtract a lower lift to get a representative
+  in the kernel. The symbol of $1$ generates.
+\end{proof}
+
+\begin{theorem}[Tensor symbols]
+  \label{thm:av_symbols}
+  \lean{BMSZ.Counting.Continuation.AV.FiniteTensor.Mat, BMSZ.Counting.Continuation.AV.FiniteTensor.matrix, BMSZ.Counting.Continuation.AV.FiniteTensor.entries, BMSZ.Counting.Continuation.AV.FiniteTensor.space, BMSZ.Counting.Continuation.AV.FiniteTensor.filtration, BMSZ.Counting.Continuation.AV.FiniteTensor.entry, BMSZ.Counting.Continuation.AV.FiniteTensor.affine, BMSZ.Counting.Continuation.AV.FiniteTensor.kernel, BMSZ.Counting.Continuation.AV.FiniteTensor.lower, BMSZ.Counting.Continuation.AV.FiniteTensor.step, BMSZ.Counting.Continuation.AV.FiniteTensor.injective, BMSZ.Counting.Continuation.AV.FiniteTensor.covered, BMSZ.Counting.Continuation.AV.FiniteTensor.covered', BMSZ.Counting.Continuation.AV.FiniteTensor.noetherian, BMSZ.Counting.Continuation.AV.FiniteTensor.annihilates, BMSZ.Counting.Continuation.AV.PBW.tensorSymbols, BMSZ.Counting.Continuation.AV.PBW.tensorBound, BMSZ.Counting.Continuation.AV.PBW.translation, BMSZ.LocalAssumptions.Enveloping.symbols}
+  \leanok
+  \uses{def:av_symbol_input,lem:av_compare,lem:av_image}
+  If a polynomial kills the identity symbol modulo the graded
+  annihilator of $M$, some power kills it modulo the graded
+  annihilator of the tensor product.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $d$ for the action on $M$. Apply $d$ entry by entry to
+  $\Delta$, obtaining a map $\phi$ whose kernel is the tensor
+  annihilator. Filter its image first by word length, then by
+  requiring every entry to lie in the corresponding level of $d(U)$.
+  Both filtrations exhaust the image. Every entry map for the
+  second filtration intertwines the Lie generators up to a constant
+  matrix term. On symbols these maps give a joint injection into
+  finitely many copies of $\operatorname{gr}d(U)$, which is
+  Noetherian. Hence the second associated graded is finitely
+  generated and killed by the given polynomial. Apply comparison
+  to the first filtration, then the graded kernel criterion.
+  The proof includes matrices of size zero.
+\end{proof}
 
 \begin{lemma}[Translation of a surviving module]
   \label{lem:av_translation}
-  \lean{BMSZ.Counting.Continuation.AV.PBW.tensor_bound, BMSZ.Counting.Continuation.AV.PBW.Step.of_factor, BMSZ.Counting.Continuation.AV.PBW.Step.of_projection, BMSZ.Counting.Continuation.AV.PBW.Step.subset, BMSZ.Counting.Continuation.AV.PBW.translated, BMSZ.Counting.Continuation.AV.Products.step}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.tensor_bound, BMSZ.Counting.Continuation.AV.PBW.Step.of_factor, BMSZ.Counting.Continuation.AV.PBW.Step.of_projection, BMSZ.Counting.Continuation.AV.PBW.Step.subset, BMSZ.Counting.Continuation.AV.PBW.translated, BMSZ.Counting.Continuation.AV.Products.step, BMSZ.Counting.Continuation.AV.Products.av_factor}
   \leanok
-  \uses{def:av_symbol_input,lem:av_antitone}
-  Assume the radical containment on tensor symbols. The annihilator
+  \uses{thm:av_symbols,lem:av_antitone}
+  The annihilator
   variety can only decrease on passing to a subquotient of a finite
   tensor product. If the two modules are obtained from one another
   by such steps, their annihilator varieties agree.

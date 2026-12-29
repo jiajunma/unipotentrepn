@@ -2,7 +2,7 @@ import CombUnipotent.Annihilator.Blocks
 import CombUnipotent.Annihilator.HarishPrimitive
 import CombUnipotent.Annihilator.Coefficients
 import CombUnipotent.Annihilator.Translation
-import CombUnipotent.Annihilator.Tensor
+import CombUnipotent.Annihilator.TensorProof
 
 /-! # The PBW variety in the Lie group realization -/
 
@@ -30,14 +30,17 @@ theorem Products.step (P : Products T M) (f : T.F) (i j : I)
     (h : j ∈ P.factors f i) : D.pbw.Step (M i) (M j) :=
   ⟨P.obj f i, ⟨P.finiteTensor f i⟩, (P.series f i).lower j h⟩
 
+/-- The action on simple classes respects every annihilator variety cutoff. -/
+theorem Products.av_factor (P : Products T M) (f : T.F) (i j : I)
+    (h : j ∈ P.factors f i) : D.pbw.av (M j) ⊆ D.pbw.av (M i) :=
+  (P.step f i j h).subset D.pbw.tensorBound
+
 end BMSZ.Counting.Continuation.AV
 
 namespace BMSZ.LocalAssumptions
 open Counting.Continuation.AV
 
-/-- The tensor theorem remains a separate proof obligation. -/
-class Enveloping (D : LieData) : Prop where
-  symbols : D.pbw.TensorSymbols
+theorem Enveloping.symbols (D : LieData) : D.pbw.TensorSymbols := D.pbw.tensorSymbols
 
 theorem Enveloping.quotients (D : LieData) : SimpleQuotients D.U :=
   simpleQuotients D.U
