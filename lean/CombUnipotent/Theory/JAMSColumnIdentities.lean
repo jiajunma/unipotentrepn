@@ -24,4 +24,12 @@ theorem columnOperator_eval {s : Signature} (b : BasisAt s) (A : Module.End ℂ 
     b (columnOperator b A x) = A (b x) := by
   simp [columnOperator]
 
+theorem coordinates_represent {s : Signature} (b : BasisAt s) (g : (standardGroup s).G) :
+    columnCoordinates b ((matrices (standardGroup s).space).symm ((standardGroup
+      s).native.represent g)) = classicalMatrix b g := by
+  rw [classicalMatrix_columns]
+  exact congrArg (fun A : Module.End ℂ (standardGroup s).V ↦ columnCoordinates b A)
+    ((matrices (standardGroup s).space).symm_apply_apply
+      ((standardGroup s).native.defining.data.rep g).val.toLinearMap)
+
 end BMSZ.Theory.Paper.JAMS.Family
