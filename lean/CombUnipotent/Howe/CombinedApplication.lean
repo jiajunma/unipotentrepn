@@ -23,7 +23,7 @@ theorem real_core_iff (a : SmoothAtlas b) :
     LocalAssumptions (core (plain b)) ↔
       (∀ s z v, TypeAPacket.Duflo (b s z v).R) ∧
       (∀ s z, ¬ Parameter.Valid s z → (category (M.atlas s z)).FiniteLength) := by
-  rw [real_basic_iff b a]
+  rw [basic_iff b]
   constructor
   · exact fun h ↦ ⟨h.1,fun s z _ ↦ h.2 s z⟩
   rintro ⟨f,g⟩
@@ -43,22 +43,22 @@ theorem real_core_empty (a : SmoothAtlas b)
   rw [e s z hn] at hX
   exact False.elim hX
 
-variable (k : Parameter) (w : WallAt b k) (t : LieModels b) (a : SmoothAtlas b)
-  (c : Cycles b k w t (real_weak b a))
+variable (a : SmoothAtlas b) (k : Parameter) (w : WallAt b a k) (t : LieModels b)
+  (c : Cycles b a k w t (real_weak b a))
 
 theorem real_inputs_iff :
-    LocalAssumptions (inputs b k w t (real_weak b a) c) ↔
-      LocalAssumptions (remaining M (inputs b k w t (real_weak b a) c)) ∧
-      Transfers (inputs b k w t (real_weak b a) c) :=
-  combined_iff_real (onWall b k w) (differential b k w t) (weak b k w (real_weak b a)) c a
+    LocalAssumptions (inputs b a k w t (real_weak b a) c) ↔
+      LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c)) ∧
+      Transfers (inputs b a k w t (real_weak b a) c) :=
+  combined_iff_real (onWall b a k w) a (differential b a k w t) (weak b a k w (real_weak b a)) c
 
 /-- The unmodified conclusion at the parameter. The remaining inputs
 include Przebinda's identity on the same rows as the joint quotients. -/
 theorem theorem_2_1_good_real
-    [z : LocalAssumptions (remaining M (inputs b k w t (real_weak b a) c))]
-    (u : Transfers (inputs b k w t (real_weak b a) c)) :
-    ConclusionAt (onWall b k w) (differential b k w t)
-      (weak b k w (real_weak b a)) c k (z := (real_inputs_iff b k w t a c).mpr ⟨z,u⟩) :=
-  theorem_2_1_good b k w t (real_weak b a) c (z := (real_inputs_iff b k w t a c).mpr ⟨z,u⟩)
+    [z : LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c))]
+    (u : Transfers (inputs b a k w t (real_weak b a) c)) :
+    ConclusionAt (onWall b a k w) a (differential b a k w t)
+      (weak b a k w (real_weak b a)) c k (z := (real_inputs_iff b a k w t c).mpr ⟨z,u⟩) :=
+  theorem_2_1_good b a k w t (real_weak b a) c (z := (real_inputs_iff b a k w t c).mpr ⟨z,u⟩)
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

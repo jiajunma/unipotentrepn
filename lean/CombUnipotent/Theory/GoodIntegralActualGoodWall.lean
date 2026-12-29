@@ -14,7 +14,7 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 /-- Only the enveloping algebras of the supplied groups are needed. -/
 inductive AlgebraAt : ∀ (R : Type) [Ring R] [Algebra ℂ R], Prop where
@@ -64,9 +64,9 @@ variable (k : Parameter)
 No assertion about the outcome of translation is part of these data. -/
 structure WallData [LocalAssumptions (core (plain b))] where
   cut : TwoSidedIdeal ((forms (plain b)).stage k).R → Prop
-  geometry : (forms (plain b)).Geometry (registered (plain b)) k cut
-  evaluation : BoundaryData k ((forms (plain b)).Point (registered (plain b)) k cut)
+  geometry : (forms (plain b)).Geometry (registered (plain b) hAtlas) k cut
+  evaluation : BoundaryData k ((forms (plain b)).Point (registered (plain b) hAtlas) k cut)
 
-abbrev WallAt := ∀ [LocalAssumptions (core (plain b))], WallData b k
+abbrev WallAt := ∀ [LocalAssumptions (core (plain b))], WallData b hAtlas k
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows
