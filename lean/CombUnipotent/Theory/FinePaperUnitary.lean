@@ -236,7 +236,7 @@ theorem full_simple (x : L.model.U) (hs : (a.ind x).Simple) :
   · obtain ⟨e⟩ := (k.flag x).sequence (k.maximal x)
       ((k.det _).trans (k.det_odd ht)) (outer_position v (k.odd ht))
     exact Length.one d.tgt k.closed e (k.member _ (a.family.cw _))
-      (Hit.filtration a x).member (simplePull _ (outer_onto _) hs) hs
+      (a.member x) (simplePull _ (outer_onto _) hs) hs
   intro y
   let p := k.skew ht y
   let l := p.piece y.property.irr
@@ -302,7 +302,7 @@ theorem incidence (x : L.model.U) {m : P.U →₀ ℕ}
   have e := c.incidence (a.family.ambient.series (a.family.tested a.registered) (x,a.unit))
     (c.cw (a.family.cw _)) i
     (fun y ↦ Nonempty (Action.Match (d.bad.π i) (k.skew ht y).positive)) (fun y ↦ k.coefficient ht y i)
-  have he := (k.compare ht x).trans (hm.character d.tgt)
+  have he := (k.compare_filtered ht x hm).trans (hm.character d.tgt)
   have hi := (k.read.coefficient d.bad d.tgt he i).symm.trans e
   rw [complexify_apply] at hi
   exact_mod_cast hi

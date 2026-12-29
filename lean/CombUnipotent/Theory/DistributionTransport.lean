@@ -62,11 +62,6 @@ theorem transport_finite {U : Action X.category.G} (hu : U ∈ X.cw)
     rw [A.2 _ ha _ hb _ hy e,map_add,ih ha,transport_simple hx hc f stable hy s]
     exact (A.2 _ (stable _ ha) _ (stable _ hb) _ (stable _ hy) (pullExact f e)).symm
 
-theorem transport_trace (r : X.category ∈ D.smoothCategories)
-    {U : Action G} (hu : U ∈ X.cw) :
-    transport f hx hc (X.trace U) = X.trace (pull f U) :=
-  transport_finite hx hc f stable hu (LocalAssumptions.smoothFinite _ r U hu)
-
 end CharacterSpace
 
 end BMSZ.Theory

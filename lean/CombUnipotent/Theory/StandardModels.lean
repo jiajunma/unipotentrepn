@@ -60,12 +60,13 @@ inductive Models (u : AmbientInduction D C h z L) : Prop where
       (d : Oriented p a b) (ht : TwoOrbits xs s)
       (hc : Connected D {y // a.first y} xs s z .I)
       (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
+      (len : ∀ x v, GoodCoinvariant.Length b.mixed.p.target.category (b.ind x v))
 
 theorem Models.blocks (d : Models u) : BlockData.Models u := by
   cases d with
   | direct m ht hc hr => exact .direct (StandardSections.direct _ m) ht hc hr
   | double m ht hc hr => exact .double (StandardSections.double _ m) ht hc hr
-  | oriented m ht hc hr => exact .oriented (StandardSections.oriented _ m) ht hc hr
+  | oriented m ht hc hr len => exact .oriented (StandardSections.oriented _ m) ht hc hr len
 
 namespace Models
 variable {Q : ParabolicFamily D C h z L} (m : Models Q.ambient)
