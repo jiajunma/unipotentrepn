@@ -7069,6 +7069,16 @@ import CombUnipotent.AC.OrbitRepresentatives
 import CombUnipotent.AC.OrbitDistance
 import CombUnipotent.AC.OrbitPointUnique
 import CombUnipotent.AC.OrbitFactorValue
+import CombUnipotent.AC.OrbitMeet
+import CombUnipotent.AC.OrbitDoubleQuotient
+import CombUnipotent.AC.OrbitImageQuotient
+import CombUnipotent.AC.OrbitSingle
+import CombUnipotent.AC.OrbitSingleValue
+import CombUnipotent.AC.OrbitFiltration
+import CombUnipotent.AC.OrbitRefinement
+import CombUnipotent.AC.OrbitOpenLength
+import CombUnipotent.AC.OrbitRetraction
+import CombUnipotent.AC.OrbitClosedClass
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
