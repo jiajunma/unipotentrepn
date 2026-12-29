@@ -1266,6 +1266,14 @@ import CombUnipotent.Symmetric.MarkedLinearClassLift
 import CombUnipotent.Symmetric.MarkedLinearClassTests
 import CombUnipotent.Symmetric.MarkedLinearClassParameter
 import CombUnipotent.Symmetric.MarkedLinearClassCross
+import CombUnipotent.Symmetric.MarkedSmoothSegmentFactors
+import CombUnipotent.Symmetric.MarkedSmoothSegment
+import CombUnipotent.Symmetric.MarkedChartGermTests
+import CombUnipotent.Symmetric.MarkedChartGermExtension
+import CombUnipotent.Symmetric.MarkedChartGerm
+import CombUnipotent.Symmetric.MarkedOperatorRealParts
+import CombUnipotent.Symmetric.MarkedOperatorRealTests
+import CombUnipotent.Symmetric.MarkedOperatorReal
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
