@@ -1,64 +1,64 @@
-# 论文原文与 Lean 对照
+# Paper concordance and proof status
 
-**先读适用条件。** [目录底表](entries.tsv) 中每行给出原文编号、状态、待办、外部输入、勘误、blueprint 标签、命题内容和已证范围。[页码表](headings.tsv) 列出两篇论文的全部编号。A 指 [Construction and unitarity](../../../papers/BMSZ_construction_unitarity.pdf) 的 JAMS 发表版，C 指 [Counting and reduction](../../../papers/BMSZ_counting_reduction_v4.pdf) 的 v4。A-A.3 表示前者附录定理 A.3。按命题起始页定位。A-2.4 与 A-3.16 等重述各占一个原文编号。
+Read the scope column before using a result. The [concordance](entries.tsv) records the source number, status, work item, inputs, corrections, blueprint evidence, statement and scope for each entry. The [page index](headings.tsv) lists the page on which each numbered item begins. A refers to the JAMS edition of [Construction and unitarity](../../../papers/BMSZ_construction_unitarity.pdf) and C to [Counting and reduction](../../../papers/BMSZ_counting_reduction_v4.pdf), version 4. A-A.3 is Theorem A.3 in the appendix of the first paper. Restatements such as A-2.4 and A-3.16 keep separate identifiers.
 
-|编号|定理|命题|引理|推论|结果小计|其余编号|合计|
+|Paper|Theorems|Propositions|Lemmas|Corollaries|Results|Other entries|Total|
 |---|---:|---:|---:|---:|---:|---:|---:|
 |A|18|30|62|1|111|28|139|
 |C|12|39|34|7|92|54|146|
-|合计|30|69|96|8|203|82|285|
+|Total|30|69|96|8|203|82|285|
 
-当前两个底表是一一对应的。下表只统计 203 条定理、命题、引理与推论。状态记录原文要求的结论和范围，后续证明可改变计数。一次编译能检查 Lean 项目，但无法自行判定两个数学表述等价。
+Both tables use the same 285 identifiers in source order. The following counts cover only the 203 results. They track the mathematical claims and their domains. A successful build checks the Lean code. Comparing the formal statements with the papers requires separate review.
 
-|原文|P|E|H|F|S|N|Y|T|X|合计|
+|Paper|P|E|H|F|S|N|Y|T|X|Total|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |A|35|6|52|12|0|0|5|0|1|111|
 |C|16|0|42|13|2|4|7|3|5|92|
-|合计|51|6|94|25|2|4|12|3|6|203|
+|Total|51|6|94|25|2|4|12|3|6|203|
 
-## 证据怎么读
+## Reading the evidence
 
-- **P** 表示在指明的数学表述下已有证明。修订行只对修订后的范围计数。**E** 表示原文引用的结果在本库也有证明。
-- **H** 表示 Lean 证明了一条有实质前提的推论。**F** 表示只证了部分方向、部分对象或替代引理。**S** 表示只有命题接口。**N** 表示尚未定位到相应形式化。
-- 对作为外部结果引用的条目，**Y** 表示有部分或有条件的实现，**T** 表示只登记了陈述，**X** 表示尚未找到陈述。跨论文的引用若指向本项目研究对象，仍要跟进该对象。
-- **D** 表示有定义或等价编码，**R** 表示只作读者索引。例子、猜想和假设不计作已证定理。尚未找到的项允许由更精确的证据改判。
-- 例如 `thm:paper_2_1@theorem_2_1` 指 [blueprint 标签](https://jiajunma.github.io/unipotentrepn/reader.html#thm:paper_2_1) 内指定的声明。仅列标签时应连同该条的整组声明和前提阅读。投影字段、形式化陈述、带输入模型的定理都不能当作无条件实现。
-- [外部输入类](../../CombUnipotent/LocalAssumptions.lean) 记录指定索引上的数学前提。即使仅用标准内核公理，一个定理仍可能有这个类、普通参数、模型字段或空索引。输入栏给出需要查验的理论方向，不能据此推断某条证明必经某个字段。
+- **P** denotes a proof at the stated scope. For a revised entry only the corrected range counts. **E** denotes a result cited from elsewhere that also has a proof in this library.
+- **H** denotes a conditional theorem with substantial hypotheses still to discharge. **F** denotes a partial direction, a restricted family or a substitute lemma. **S** records a statement only. **N** means no matching formalization has been located.
+- For cited results, **Y** records partial or conditional coverage, **T** a statement only and **X** a missing statement. A citation across the two papers still requires work on the underlying claim when it belongs to this project.
+- **D** records a definition or equivalent encoding. **R** is a reference for the reader. Examples, conjectures and hypotheses are excluded from the result counts. Update missing entries when more precise evidence becomes available.
+- For example, `thm:paper_2_1@theorem_2_1` selects one declaration under a [blueprint label](https://jiajunma.github.io/unipotentrepn/reader.html#thm:paper_2_1). A bare label refers to the whole group of declarations and their hypotheses. A projection, a statement or a proof parameterized by a model does not establish an unconditional result.
+- [LocalAssumptions](../../CombUnipotent/LocalAssumptions.lean) records mathematical inputs at specified indices. A theorem using only standard kernel axioms may still depend on this class, ordinary arguments, model fields or an empty index. The input column identifies areas to check. It does not establish use of particular fields.
 
-## 勘误索引
+## Correction index
 
-以[勘误](../../../papers/BMSZ_correction.pdf)和[积分估计](../../../papers/BMSZ_estimates.tex)为准。编号映射到受影响的调用处，也包括不必改动的原式。
+Consult the [correction](../../../papers/BMSZ_correction.pdf) and the [integral estimates](../../../papers/BMSZ_estimates.tex). The codes track downstream applications and record which formulas remain valid.
 
-|编号|查验重点|
+|Code|Scope|
 |---|---|
-|A01|D 型下降须查整段。A-3.14 的改动修复 A-3.15(b)、A-2.4(b) 与 A-5.2 的单射，参数集不变。|
-|A02|保留 J、L、(4.10)、(4.13)、(6.3)。改 Hom 上的形式、极化、目标真空特征及 A-8.21 竖箭头。|
-|A03|A-6.8 有混合项。D＝μ＋N−ν′，L(D)＝max(δ−D,0)。A-6.12 的输出扣 L(D)。A-6.13 单查零伙伴。|
-|A04|E＝N′＋N″−2ν。A-7.4 要 D、E 为正且和大于 δ。A-7.10 用 ṗ/2。A-7.11 区分普通与超收敛。A-10.6 同时用两种行列式扭转。|
-|A05|(9.1)、(9.29)、(9.31)、(9.32) 的形式与标记约定，连同 (11.10)、(11.25) 的指数。|
-|A06|(9.35) 后复轨道分组互换两种四元数型，(9.37) 末行改最后一对并保留系数 2。|
-|A07|A-11.10 在 r₂＝r₃＞0 时补 r₃＞r₅。A-11.13 的应用满足该条件。|
-|A08|A-12.5 取共轭第二嵌入或普通张量加光滑对偶。|
-|A09|附录 §A.2 取 d＝max(dim ker X₀−dim E,0)。|
-|C01|一般无穷小特征保留稳定子固定维数。特殊参数上才按相应分支计算去权。|
-|C02|C-3.33、3.35、5.5 取符号扭转所在族的特殊成员 s，避免假定扭转本身特殊。|
-|C03|第 32 页 (4.13) 前用 wβ 平移。保留定义 4.2。|
-|C04|顶次配对反序，(6.7) 行列式为 (−1)ⁿ。保留 (6.5)、(6.13)。更正实 A 和奇数秩覆盖 A 的格。|
-|C05|第 8 节修正 D 型稳定子、根、求和范围。对 W′ 直接诱导前共轭成对块，按同一取向命名两个分支。|
-|C06|C-8.5 要求两图点集一致，与 C-2.24 对齐。|
-|C07|C-9.3 只用轨道上界，先在精细成分上测试，再由紧型重数和总数穷尽。|
-|C08|§10.5 的 (2,3) 入选时依修订后的第二列长度取尾。|
-|C09|C-10.11(a)、(b) 的签名多项式均用指数 r₂−1。|
+|A01|Test the whole interval in type D descent. The change to A-3.14 repairs injectivity in A-3.15(b), A-2.4(b) and A-5.2 without changing the parameter set.|
+|A02|Keep J, L, (4.10), (4.13) and (6.3). Adjust the form on Hom, the polarization, the target vacuum character and the vertical arrows of A-8.21.|
+|A03|Include the mixed term in A-6.8. Put D = μ + N − ν′ and L(D) = max(δ − D, 0). Subtract L(D) from the output in A-6.12. Check the zero partner separately in A-6.13.|
+|A04|Put E = N′ + N″ − 2ν. A-7.4 requires D, E positive with sum greater than δ. Use ṗ/2 in A-7.10, distinguish convergence and superconvergence in A-7.11 and use both determinant twists in A-10.6.|
+|A05|Align the forms and markings in (9.1), (9.29), (9.31) and (9.32), together with the exponents in (11.10) and (11.25).|
+|A06|Exchange the two quaternionic types in the complex orbit grouping after (9.35). Correct the last pair in the final line of (9.37) and keep the factor 2.|
+|A07|When r₂ = r₃ > 0, add r₃ > r₅ in A-11.10. The application in A-11.13 satisfies this condition.|
+|A08|In A-12.5 use the conjugate second embedding or the ordinary tensor action with the smooth dual.|
+|A09|In Appendix §A.2 take d = max(dim ker X₀ − dim E, 0).|
+|C01|Keep stabilizer fixed-space dimensions for general infinitesimal characters. Remove the weights only for special parameters after the appropriate case analysis.|
+|C02|In C-3.33, C-3.35 and C-5.5 take the special member s of the family containing the sign twist. The twist itself need not be special.|
+|C03|Use translation by wβ before (4.13) on page 32. Retain Definition 4.2.|
+|C04|Reverse the top-degree pairing. The determinant in (6.7) is (−1)ⁿ. Keep (6.5) and (6.13). Correct the lattices for real type A and covering type A in odd rank.|
+|C05|In §8 correct the type D stabilizer, roots and summation range. Conjugate the paired blocks before ordinary induction to W′. Use one orientation for both branch labels.|
+|C06|In C-8.5 require the two diagrams to have identical dot sets, as in C-2.24.|
+|C07|In C-9.3 use only the orbit upper bound. Test individual constituents first, then apply compact-type multiplicities and the total count to prove exhaustion.|
+|C08|In §10.5 when (2,3) is selected, form the tail using the revised length of the second column.|
+|C09|Use exponent r₂ − 1 in both signature polynomials of C-10.11(a) and (b).|
 
-## 待办与优先级
+## Work and priorities
 
-[GitHub 任务表](issues.md) 覆盖两篇文章中全部仍需处理的编号。目录按工作编号与 [work.tsv](work.tsv) 连接。按依赖处理并逐项核销，编号顺序不代表优先级。
+The [GitHub issue index](issues.md) covers outstanding entries from both papers. Join the concordance to [work.tsv](work.tsv) on the work code. Follow the dependency order and check off each item against its proof. Issue numbers do not encode priority.
 
-- 输入缩写中 HC、HOWE、DPS 指实群结构和 Harish-Chandra 理论、Howe 对应、退化主系列。CW、OSC、PAR、CLIFF 分别指光滑表示范畴、振子、抛物诱导、Clifford 理论。CELL、PRIM、FILT、BUNDLE、SV、AG 指胞腔与计数、原始理想、好滤过、齐性丛、Schmid–Vilonen、代数几何。MODEL 指必须构造的具体模型，TYPEA 与 RF 分别指 A 型及一般实形的额外定理。ABV 与 ROOT 标示参数分类和根系理论。
+The input codes HC, HOWE and DPS refer to real group structure and Harish-Chandra theory, Howe correspondence and degenerate principal series. CW, OSC, PAR and CLIFF denote the smooth representation category, oscillator representations, parabolic induction and Clifford theory. CELL, PRIM, FILT, BUNDLE, SV and AG refer to cells and counting, primitive ideals, good filtrations, homogeneous bundles, Schmid–Vilonen theory and algebraic geometry. MODEL denotes a concrete model still to construct. TYPEA and RF denote further results for type A and for general real forms. ABV and ROOT refer to parameter classification and root systems.
 
-## 重建编号表
+## Rebuilding the page index
 
-在 Lean 项目下运行，集群上使用已装入本地工具链的 Slurm 节点。两种文本提取各自保留分页，同页同编号、同种类的重复行只取首次。四个跨页引文在程序中显式排除。程序检查编号顺序、分类和页码相同。数学内容由逐条审阅确定。
+Run these commands from the Lean project. On the cluster use a Slurm node with the local toolchain available. Both extraction modes preserve page breaks. Keep only the first occurrence of each number and kind on a page. The program excludes four cross-page citations explicitly and checks agreement on order, kind and page. Review the mathematics entry by entry.
 
 ```bash
 work=$(mktemp -d)
@@ -71,7 +71,7 @@ lean --run blueprint/papers/Headings.lean "$work"/{A.layout,A.raw,C.layout,C.raw
 diff -u blueprint/papers/headings.tsv "$work/result.tsv"
 ```
 
-PDF 的 SHA-256 分别为
+### SHA-256 of the source PDFs
 
 - A `7e8ca1d514d59edce5699dc156dda47280839637f5d0b2c18651d68b1ffda1c9`
 - C `1394994203fb811e0be4927614fd776945c8b47de46094a8ad1ea47828ba5e8f`
