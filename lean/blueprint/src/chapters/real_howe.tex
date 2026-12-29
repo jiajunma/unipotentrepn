@@ -94,3 +94,66 @@ For a positive dimensional symplectic space the column conditions
 and the projection theorem still need to be verified in the native
 models. The full lift's membership in the smooth category is a
 separate question.
+
+\section{The classical pair and the zero symplectic space}
+
+\begin{lemma}[Finite columns of the full lift]
+  \label{lem:hw_full}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.finite_column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_differential}
+  \leanok
+  \uses{def:gc_howe,lem:native_full,lem:native_full_smooth}
+  For any normalized classical pair and any smooth source of moderate
+  growth and finite length in the native category, fix a Schwartz vector
+  $w$ finite under the source compact group. The map $x\mapsto[x\otimes w]$
+  has finite-dimensional image. The prescribed real derivatives exist
+  on the full lift in every dimension.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reproduce $w$ by a continuous compact coefficient with finite
+  translation span. The source acts trivially in the coinvariants.
+  Moving its compact action across the tensor replaces $x$ by the
+  inverse average. The latter has finite rank by admissibility. The
+  target derivatives descend from the smooth oscillator along the
+  quotient.
+\end{proof}
+
+\begin{theorem}[Zero member of a classical pair]
+  \label{thm:hw_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.twice_dim, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dim_zero_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.finite_full_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.thetaLength_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.closure_zero}
+  \leanok
+  \uses{lem:hw_line,lem:hw_full,lem:native_length}
+  Let either defining space have dimension zero. The graph and
+  multiplicity assertion holds on the normalized pair. For every
+  finite length source in the native category, the Hausdorff full
+  lift is finite-dimensional and belongs to the target category.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The adapted frame gives $2l=\dim_{\mathbf C}(V)\dim_{\mathbf C}(V')$
+  for the number $l$ of real Schrödinger variables. At $l=0$ evaluation
+  identifies the Schwartz representation with a line. Apply
+  Lemma~\ref{lem:hw_line}. Its generator is compact finite. The image
+  of the associated column is closed and contains the classes of the
+  pure tensors, so it is the entire full lift. Finite dimension gives
+  both chain conditions, also when the lift is zero.
+\end{proof}
+
+\begin{lemma}[From compact finite length to a simple head]
+  \label{lem:hw_head}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.chains, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.simple_head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.positive_simple}
+  \leanok
+  In the native smooth category both chain conditions hold on closed
+  invariant subspaces. If there is at most one maximal proper closed
+  invariant subspace, a nonzero object has a unique simple head. With
+  a continuous invariant positive definite form it is irreducible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect closed invariant subspaces with the compact finite vectors.
+  The intersections are stable under the prescribed derivatives.
+  Compact approximation detects strict inclusion. Transfer the two
+  chain conditions and use the ascending condition for existence.
+  The positive quotient argument uses admissibility and uniqueness
+  of the maximal kernel.
+\end{proof}

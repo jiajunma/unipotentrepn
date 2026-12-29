@@ -72,3 +72,21 @@ uses strictness of projections. For two open surjections from the same
 completed tensor, OpenJoint.compare uses those surjections themselves.
 [Pair.howe_of_line](../../CombUnipotent/Howe/Line.lean) covers the
 one-dimensional oscillator independently of either condition.
+
+## Results on the native pair
+
+For either defining dimension zero,
+[howe_zero](../../CombUnipotent/Howe/Zero.lean) proves the graph and
+multiplicity on the normalized oscillator.
+[closure_zero](../../CombUnipotent/Howe/Finite.lean) proves the other
+registered property on all finite length inputs of this pair, allowing a
+zero lift. The two results use no local assumptions.
+
+In arbitrary dimension the image of the source at one compact finite
+Schwartz vector has finite dimension. The space spanned by all such
+images can be infinite-dimensional. The derivatives on the full lift
+exist, and [chains](../../CombUnipotent/Howe/Chains.lean) transfers
+algebraic length to the closed invariant lattice. Existence of a simple
+head requires a nonzero finite length lift. The separate uniqueness
+hypothesis in simple_head and positive_simple is the at-most-one
+maximal kernel statement.
