@@ -5340,3 +5340,8 @@ import CombUnipotent.Homogeneous.Datum
 import CombUnipotent.Homogeneous.Associated
 import CombUnipotent.Homogeneous.Transport
 import CombUnipotent.Homogeneous.Sequences
+import CombUnipotent.Homogeneous.ClassMap
+import CombUnipotent.Homogeneous.Equivalence
+import CombUnipotent.Homogeneous.Complex
+import CombUnipotent.Homogeneous.Orbits
+import CombUnipotent.Homogeneous.Classical
