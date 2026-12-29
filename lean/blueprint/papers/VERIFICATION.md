@@ -101,6 +101,14 @@ Job 4887270 matched all input paths and bytes for the first 18 GX
 batches (272 targets) to their publication checkout with fresh receipts.
 These checks cover the indicated imports.
 
+At eac06dea2157, job 4888176 checked all 394 original propositions
+against the published theorems through GX27, the eight analytic chapters
+(540 linked declarations) and the axiom audit of the 191-module closure
+(5316 declarations, including 4066 theorems). Job 4888175 compared all
+33 fresh batches (423 targets) to that checkout with no source changes.
+The expanded unit and matrix import graph required a joint check.
+The checks are restricted to these imports.
+
 The GX batches record 394 further theorems and 29 definitions.
 Each revision contains the exact replayed modules. The verification
 used private snapshots so that publication could separate proof bodies
