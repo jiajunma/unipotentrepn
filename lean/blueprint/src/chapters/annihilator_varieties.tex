@@ -1451,6 +1451,35 @@
   a subgroup fixing it whenever those reflections individually fix it.
 \end{proof}
 
+\begin{lemma}[Inner lifts of the coroot reflections]
+  \label{lem:av_inner_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.enveloping_equiv, BMSZ.Counting.Continuation.AV.LieData.exponential_lie, BMSZ.Counting.Continuation.AV.LieData.exponential_quadratic}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ad_nilpotent, BMSZ.Counting.Continuation.AV.Flag.Roots.inner_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.rootLift_nonempty}
+  \leanok
+  \uses{def:av_highest,lem:neutral_nilpotent,def:av_twist}
+  For every positive root $\alpha$, the reflection on the full Cartan
+  $H\mapsto H-\alpha(H)\check\alpha$ is induced by an inner Lie
+  automorphism. It extends to an automorphism of the enveloping
+  algebra. For each ambient simple root this gives all the data of a
+  root lift, including a negative root vector with nilpotent adjoint.
+  Localization and the composition series remain in issue \#69.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose opposite vectors $e,f$ with bracket $\check\alpha$.
+  Their adjoint operators have nonzero weight under
+  $\operatorname{ad}\check\alpha$, so the commutator criterion
+  gives nilpotence. The finite exponentials of these derivations
+  are Lie automorphisms. Evaluate
+  $\exp(\operatorname{ad}e)\exp(\operatorname{ad}(-f))
+    \exp(\operatorname{ad}e)$
+  on $H$. With $a=\alpha(H)$ the first two steps give $H-ae$ and
+  $H-ae-a\check\alpha$. The last gives $H-a\check\alpha$.
+  All three series on the intermediate vectors terminate after
+  degree two. Extend the Lie automorphism and its inverse by the
+  universal property and check both composites on the generators.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
