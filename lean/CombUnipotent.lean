@@ -3155,6 +3155,7 @@ import CombUnipotent.Annihilator.PairAction
 import CombUnipotent.Annihilator.PairLabels
 import CombUnipotent.Annihilator.LayerKernel
 import CombUnipotent.Annihilator.LayerIntersection
+import CombUnipotent.Annihilator.CompositionPermutation
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum

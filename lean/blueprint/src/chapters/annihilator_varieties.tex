@@ -1394,6 +1394,31 @@
   linear isomorphism.
 \end{proof}
 
+\begin{theorem}[Uniqueness of the simple labels of a filtration]
+  \label{thm:av_simple_series}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.move_last, BMSZ.Counting.Continuation.AV.Composition.perm}
+  \leanok
+  \uses{lem:av_pair_layers}
+  For any family of pairwise inequivalent simple modules over a
+  complex algebra, two finite composition series of the same
+  stable subspace have lists of labels equal up to permutation.
+  This applies to any given series without a chain condition
+  on the ambient module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Move a prescribed simple quotient to the end of the first
+  series by induction on that series. If its kernel agrees
+  with the last kernel, the labels agree by inequivalence.
+  Otherwise restrict the prescribed quotient to the last
+  kernel. The induction hypothesis gives a series ending at
+  the intersection. Append the restriction of the original
+  last quotient to obtain a series of the prescribed kernel.
+  Only a swap of the last two factors is needed after the
+  inductive permutation. Apply the construction to the final
+  quotient of the second series and induct on that series.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
