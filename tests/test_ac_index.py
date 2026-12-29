@@ -49,7 +49,10 @@ class ProofIndex(unittest.TestCase):
             ("W2", ("O6a", "K4"), ("V6", "E6", "W6")),
             ("AD8", ("AI5", "AD7"), ("AQ6", "AS6")),
             ("OD1", ("GC5", "SC3"), ("GR5", "PC6")),
-            ("PC6", ("PC3", "GD2", "GR5"), ("AS7",)),
+            ("SR5", ("O5", "K1", "K3", "L5g", "OC2i"),
+             ("V3", "C7", "P7", "E6", "K4", "OC1", "OC3", "W2", "W6")),
+            ("PC6", ("PC3", "GD2", "GR5", "SR5"),
+             ("AS7", "K4", "OC4", "W6", "W2", "OQ1w")),
         ):
             with self.subTest(goal=goal):
                 actual = set(self.query(goal))

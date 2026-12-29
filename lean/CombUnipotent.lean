@@ -2421,6 +2421,11 @@ import CombUnipotent.Theory.JAMSReflectedRows
 import CombUnipotent.Theory.JAMSReflectedSum
 import CombUnipotent.Theory.JAMSNeutralCoordinates
 import CombUnipotent.Theory.JAMSNeutralEvaluation
+import CombUnipotent.Theory.JAMSAxisEntries
+import CombUnipotent.Theory.JAMSAxisSpectrum
+import CombUnipotent.Theory.JAMSAxisTrace
+import CombUnipotent.Theory.JAMSMetaplecticTrace
+import CombUnipotent.Theory.JAMSNeutralAxis
 import CombUnipotent.Theory.JAMSNeutralFunctional
 import CombUnipotent.Theory.JAMSNeutralRecovery
 import CombUnipotent.Theory.JAMSSignatureShift
@@ -2623,6 +2628,15 @@ import CombUnipotent.Theory.JAMSSingleRow
 import CombUnipotent.Theory.JAMSMultirow
 import CombUnipotent.Theory.JAMSFinitePiece
 import CombUnipotent.Theory.JAMSQuadraticAction
+import CombUnipotent.Theory.JAMSPairedSums
+import CombUnipotent.Theory.JAMSPairedSumsProofs
+import CombUnipotent.Theory.JAMSPairedSumsIdentities
+import CombUnipotent.Theory.JAMSCompactProducts
+import CombUnipotent.Theory.JAMSCompactProductsProofs
+import CombUnipotent.Theory.JAMSCompactProductsIdentities
+import CombUnipotent.Theory.JAMSSignedContraction
+import CombUnipotent.Theory.JAMSCompactContraction
+import CombUnipotent.Theory.JAMSCompactScalar
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
 import CombUnipotent.Theory.JAMSCommonWeightIdentities
