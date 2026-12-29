@@ -1038,6 +1038,13 @@ import CombUnipotent.Symmetric.MarkedIrrepTwist
 import CombUnipotent.Symmetric.MarkedIrrepCoordinates
 import CombUnipotent.Symmetric.MarkedLineIrrep
 import CombUnipotent.Symmetric.MarkedSimpleAction
+import CombUnipotent.Symmetric.MarkedMatrixVelocity
+import CombUnipotent.Symmetric.MarkedCircleDifferential
+import CombUnipotent.Symmetric.MarkedDiagonalVelocity
+import CombUnipotent.Symmetric.MarkedCircleCoordinates
+import CombUnipotent.Symmetric.MarkedCircleLift
+import CombUnipotent.Symmetric.MarkedMatrixDirections
+import CombUnipotent.Symmetric.MarkedSheetDirections
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
