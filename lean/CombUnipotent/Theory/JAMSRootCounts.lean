@@ -44,4 +44,29 @@ theorem root_sum_on_diagonal {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V
     (∑ i, w i * entry B d.val i i) = BMSZ.Counting.Symmetric.Marked.Cartan.weight B w d := by
   exact (weight_apply B w d).symm
 
+theorem positive_sum_coordinates {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] (B : Basis (Fin
+    n) ℂ V) (d : diagonalLie B) :
+    (∑ α ∈ positives B (Equiv.refl _), α d) = ∑ i, ∑ j, if i < j then coordinate B i d -
+      coordinate B j d else 0 := by
+  refine (sum_positives B (Equiv.refl _) (fun α ↦ α d)).trans ?_
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  by_cases h : i < j <;>
+    simp only [Equiv.refl_apply, h, if_true, if_false, root_apply]
+
+theorem root_sum_split {n : ℕ} (x : Fin n → ℂ) :
+    (∑ i, ∑ j, if i < j then x i - x j else 0) = (∑ i, ∑ j, if i < j then x i else 0) - ∑ j, ∑
+      i, if i < j then x j else 0 := by
+  have hsum : (∑ j, ∑ i, if i < j then x j else 0) =
+      ∑ i, ∑ j, if i < j then x j else 0 := Finset.sum_comm
+  rw [hsum, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases h : i < j <;> simp [h]
+
 end BMSZ.Theory.Paper.JAMS.Family
