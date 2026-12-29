@@ -1802,6 +1802,47 @@
   still be proved on the given representation.
 \end{proof}
 
+\section{Two ordinary coordinate circles}
+
+\begin{lemma}[Excluding half weights by a full return]
+  \label{lem:jams_ordinary_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.half_integrating_factor, BMSZ.Theory.Paper.JAMS.Minimal.positive_half_return, BMSZ.Theory.Paper.JAMS.Minimal.negative_half_return}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.return_zero, BMSZ.Theory.Paper.JAMS.Minimal.shifted_factor_injective, BMSZ.Theory.Paper.JAMS.ordinary_shift}
+  \leanok
+  Suppose $iA$ generates a weak flow $u$ with $u(2\pi)=1$
+  on a complex space with separating dual. If
+  $\exp(-2\pi i a)=-1$, then $A-a$ is injective.
+  This applies to $a=\frac12$ and $a=-\frac12$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $Av=av$ and a continuous functional $L$, the right
+  derivative of $f(t)=L(u(t)v)$ is $ia f(t)$. Hence
+  $\exp(-iat) f(t)$ is constant. A full turn gives
+  $-f(0)=f(0)$. Separation gives $v=0$.
+\end{proof}
+
+\begin{theorem}[The shifted product on a finite subspace]
+  \label{thm:jams_ordinary_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.injective_product, BMSZ.Theory.Paper.JAMS.Minimal.left_factor_bijective, BMSZ.Theory.Paper.JAMS.Minimal.conjugate_translation}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.trace_translation_absurd, BMSZ.Theory.Paper.JAMS.ordinary_pair_obstruction}
+  \leanok
+  Suppose $iA$ and $iB$ have the ordinary return of
+  Lemma~\ref{lem:jams_ordinary_shift}. Suppose also
+  $[A,E]=E$ and $EF=(A-\frac12)(B+\frac12)$.
+  There is no nonzero finite-dimensional subspace stable
+  under $A,E,F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two shifted factors are injective on the whole space.
+  Thus $EF$ restricts to an injection on the subspace.
+  In finite dimension it is surjective, so $E$ is invertible
+  there. The commutator equation gives $E(A+1)E^{-1}=A$
+  on the subspace. Taking traces contradicts positive dimension.
+  An application has to verify both return values.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
