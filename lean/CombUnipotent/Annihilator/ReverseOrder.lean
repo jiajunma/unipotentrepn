@@ -23,11 +23,10 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-  [Top : BMSZ.LocalAssumptions.VermaTop Z]
   [Tw : BMSZ.LocalAssumptions.Twisting Z]
   [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
 
-include N W Top Tw BG in
+include N W Tw BG in
 theorem ideal_reach (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (hv : Disjoint (R.descents lam v) (Q.wall lam q : Set _))
     (h : Z.wallIdeal lam q u ≤ Z.wallIdeal lam q v) :
@@ -44,7 +43,7 @@ theorem ideal_reach (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
   rw [wallIdeal,wallIdeal,ite_eq_left h₀,ite_eq_left h₁] at h
   exact ha.2.trans ((Z.integral_converse P c lam q hd a b h₀ h₁ h).trans hb.1)
 
-include N W Top Tw BG in
+include N W Tw BG in
 theorem ideal_to_span (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (hv : Disjoint (R.descents lam v) (Q.wall lam q : Set _))
     (h : Z.wallIdeal lam q u ≤ Z.wallIdeal lam q v) :
@@ -52,7 +51,7 @@ theorem ideal_to_span (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.wey
   rw [leftSpan,leftSpan,span_reach]
   exact Z.ideal_reach P c lam q hd u v hv h
 
-include N W Top Tw BG in
+include N W Tw BG in
 /-- The order statement on representatives, with the zero class
 allowed on the left of the inclusion. -/
 theorem wall_order (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
@@ -61,7 +60,7 @@ theorem wall_order (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
       Z.leftSpan P c lam v ≤ Z.leftSpan P c lam u :=
   ⟨Z.ideal_to_span P c lam q hd u v hv,Z.span_to_ideal P c lam q hd u v⟩
 
-include N W Top Tw BG in
+include N W Tw BG in
 theorem ideal_cell (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (hu : Disjoint (R.descents lam u) (Q.wall lam q : Set _))
     (hv : Disjoint (R.descents lam v) (Q.wall lam q : Set _)) :
@@ -71,7 +70,7 @@ theorem ideal_cell (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
       Z.ideal_reach P c lam q hd v u hu h.ge⟩,Z.wall_ann P c lam q hd u v⟩
   simpa only [wallIdeal,ite_eq_left hu,ite_eq_left hv] using e
 
-omit A N Top Tw BG H W in
+omit A N Tw BG H W in
 theorem live_regular (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (u : R.weyl) :
     Disjoint (R.descents lam u) (Q.wall lam q : Set _) := by
@@ -79,13 +78,13 @@ theorem live_regular (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
   exact (R.root_geometry.free _ hr (show v.val (lam+q.val) = u.val (lam+q.val) from he) :
     v = u) ▸ hv
 
-include N W Top Tw BG in
+include N W Tw BG in
 theorem regular_cell (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl) :
     Z.ideal (lam+q.val) u = Z.ideal (lam+q.val) v ↔ v ∈ Z.leftCell P c lam u :=
   Z.ideal_cell P c lam q hd u v (Standards.live_regular (Q := Q) lam q hr hd u) (Standards.live_regular (Q := Q) lam q hr hd v)
 
-include N W Top Tw BG in
+include N W Tw BG in
 /-- Counting 3.12 (i)–(iii), independently of the polynomial assertion. -/
 theorem lemma_3_12_ideals (u v : R.weyl) :
     (v ∈ Z.leftCell P c lam u ↔ ∃ q : Q.Q, R.RegularWeight (lam+q.val) ∧

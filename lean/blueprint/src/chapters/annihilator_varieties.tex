@@ -1598,6 +1598,46 @@
   This argument needs no continuity of the test representation.
 \end{proof}
 
+\begin{lemma}[Admissibility on every joint layer]
+  \label{lem:av_layer_admissible}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.compact_continuous, BMSZ.Counting.Continuation.AV.Composition.extend_factor, BMSZ.Counting.Continuation.AV.Composition.compact_respects, BMSZ.Counting.Continuation.AV.Composition.induced_compact, BMSZ.Counting.Continuation.AV.Composition.layer_tests, BMSZ.Counting.Continuation.AV.Composition.layer_admissible}
+  \leanok
+  \uses{lem:av_all_compact,lem:av_pair_layers,lem:av_layer_generated}
+  For any joint subquotient of a Harish-Chandra pair, every finite-dimensional
+  compact test has a finite-dimensional space of intertwiners into the layer.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The differential condition at the zero compact Lie vector gives continuous
+  matrix coefficients. Extend the quotient map of the numerator linearly and
+  choose a section valued in the numerator. Its kernel there is the intersection
+  of the two subspaces. Both the numerator and this intersection are invariant
+  under the compact group. The induced action agrees on projected vectors
+  with the compact generators of the joint quotient. Compact averaging now
+  passes the finite image bound to the quotient. Apply the finite test criterion.
+\end{proof}
+
+\begin{proposition}[Simple layers and detection in a real pair]
+  \label{prop:av_simple_pair_detection}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.simplePair, BMSZ.Counting.Continuation.AV.Composition.simplePair_joint, BMSZ.Counting.Continuation.AV.Composition.simplePair_simple, BMSZ.Counting.Continuation.AV.RealLabels.simple_layer, BMSZ.Counting.Continuation.AV.RealLabels.series_of_detection}
+  \leanok
+  \uses{lem:av_layer_admissible,lem:av_layer_generated,lem:av_pair_differential,lem:av_pair_layers,lem:av_test_length,prop:av_pair_labels}
+  Every simple joint layer is a simple Harish-Chandra pair with the original
+  joint algebra action. Suppose a real pair has a finite-dimensional subspace
+  meeting every strict interval of joint invariant subspaces in a vector
+  of the upper space outside the lower one. It then has a finite pair
+  composition series for any exhaustive distinct simple labels.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Combine finite generation and local compact finiteness with admissibility
+  and the differential comparison. Equality on the two sets of generators
+  identifies the joint actions. Simplicity and exhaustivity identify every
+  simple layer. Joint invariance is equivalent to invariance under both
+  actions, so the detection lemma supplies a labelled series, which gives
+  the required pair series.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -2605,7 +2645,7 @@
 
 \begin{definition}[Block splittings]
   \label{def:av_splitting}
-  \lean{BMSZ.LocalAssumptions.VermaTop, BMSZ.LocalAssumptions.ProjectiveHigh, BMSZ.LocalAssumptions.ProjectiveReal, BMSZ.Counting.Continuation.AV.Points, BMSZ.Counting.Continuation.AV.Standards.TopColumn, BMSZ.Counting.Continuation.AV.Standards.multiplicity, BMSZ.Counting.Continuation.AV.Standards.Splits, BMSZ.Counting.Continuation.AV.Standards.HighestSplitting, BMSZ.Counting.Continuation.AV.Standards.SimultaneousSplitting, BMSZ.LocalAssumptions.VermaTop.top, BMSZ.LocalAssumptions.ProjectiveHigh.decomposition, BMSZ.LocalAssumptions.ProjectiveReal.simultaneous}
+  \lean{BMSZ.LocalAssumptions.ProjectiveHigh, BMSZ.LocalAssumptions.ProjectiveReal, BMSZ.Counting.Continuation.AV.Points, BMSZ.Counting.Continuation.AV.Standards.TopColumn, BMSZ.Counting.Continuation.AV.Standards.multiplicity, BMSZ.Counting.Continuation.AV.Standards.Splits, BMSZ.Counting.Continuation.AV.Standards.HighestSplitting, BMSZ.Counting.Continuation.AV.Standards.SimultaneousSplitting, BMSZ.LocalAssumptions.ProjectiveHigh.decomposition, BMSZ.LocalAssumptions.ProjectiveReal.simultaneous}
   \leanok
   \uses{lem:av_matrix,def:av_composition}
   Fix a dominant input $\nu$ and a regular dominant output $\eta$
@@ -2625,7 +2665,7 @@
   They concern modules individually. One uses the adjoints of the
   projective functors from the regular block, tested on $M(\eta)$.
   Compatibility with the full compact action is part of \#87.
-  A separate input \#85 says that
+  Theorem~\ref{thm:av_top_column} below proves that
   $[M(\xi):L(\eta)]=\delta_{\xi,\eta}$.
 \end{definition}
 
@@ -2700,9 +2740,9 @@
   \label{lem:av_tensor_column}
   \lean{BMSZ.Counting.Continuation.AV.SeparatingRows, BMSZ.Counting.Continuation.AV.sum_delta, BMSZ.Counting.Continuation.AV.weightSum_coord, BMSZ.Counting.Continuation.AV.sum_hits, BMSZ.Counting.Continuation.AV.sum_over_labels, BMSZ.Counting.Continuation.AV.SeparatingRows.kernel, BMSZ.Counting.Continuation.AV.cancel_rows, BMSZ.Counting.Continuation.AV.cancel_classes, BMSZ.Counting.Continuation.AV.Standards.pointLabel, BMSZ.Counting.Continuation.AV.Standards.point_injective, BMSZ.Counting.Continuation.AV.Standards.factor_label, BMSZ.Counting.Continuation.AV.Standards.verma_points, BMSZ.Counting.Continuation.AV.Standards.top_read, BMSZ.Counting.Continuation.AV.Standards.weight_entry, BMSZ.Counting.Continuation.AV.Standards.tensor_column}
   \leanok
-  \uses{def:av_splitting,def:av_character_inputs,lem:av_weight_linkage}
-  Assume the central orbit theorem,
-  the highest weight character results and \#85.
+  \uses{def:av_splitting,def:av_character_inputs,lem:av_weight_linkage,thm:av_top_column}
+  Use the central orbit theorem and the highest weight character results.
+  The top coordinate is computed by Theorem~\ref{thm:av_top_column}.
   Use linkage from Lemma~\ref{lem:av_weight_linkage}.
   With $d(z,y)=[M(z):L(y)]$ one has
   \[
@@ -2803,8 +2843,9 @@
   \leanok
   \uses{lem:av_integral_test,lem:av_wall_order,lem:av_projective_value}
   In addition to the hypotheses of the forward implication,
-  assume the highest weight block splitting \#86, the top column
-  \#85 and the integral block comparisons. At any dominant point,
+  assume the highest weight block splitting \#86 and the integral
+  block comparisons. The tensor calculation uses the proved highest
+  column. At any dominant point,
   if $v$ survives, then
   $I_u\subseteq I_v$ if and only if the left span of $v$
   is contained in that of $u$. Equality for two live labels

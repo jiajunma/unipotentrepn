@@ -52,9 +52,8 @@ theorem testAt_val (y : s) (x : Coh (U.system c.χ lam)) (p : Q.Q) :
 
 variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [Etop : BMSZ.LocalAssumptions.VermaTop Z]
 
-include H N Etop hs in
+include H N hs in
 /-- The same test on any compatible family computes the class of the
 image of the same matrix on its value at the input. -/
 theorem projective_value (hr : R.RegularWeight (lam+p.val))
