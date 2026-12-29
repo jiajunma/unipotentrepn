@@ -1,0 +1,785 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\borel}{\mathfrak b}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\AV}{\operatorname{AV}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\red}{\mathsf A}
+\newcommand{\cnt}{\mathsf C}
+\newcommand{\issue}[1]{\href{https://github.com/jiajunma/unipotentrepn/issues/#1}{\##1}}
+\newcommand{\lean}[1]{\href{https://github.com/jiajunma/unipotentrepn/blob/main/lean/CombUnipotent/Annihilator/#1.lean}{\texttt{#1}}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{thm}[lemma]{Theorem}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Coherent continuation and annihilator varieties}\\[4pt]
+{\large A proof by projected tensors for the BMSZ counting bound}
+\end{center}
+
+\noindent
+Let $\cnt$ denote \emph{Counting and reduction}, version 4, and
+$\red$ the published JAMS article \emph{Construction and unitarity}.
+We incorporate the corrections to the stabilizer weights and the Borel
+shift. There are two distinct questions. Which representations occur in
+a space of coherent families with a given annihilator bound? Which
+nilpotent orbit labels that bound? The first question admits a proof
+by finite matrices and the second involves the Springer correspondence.
+We give the hypotheses for each argument separately. Links to Lean
+modules describe the checked deductions. A numbered open input is a
+separate proof obligation.
+
+\section{Where the papers use the comparison}
+
+In $\cnt$, Lemma 4.11 is a statement on the entire Grothendieck
+group. For representatives of the real Cartans it takes the alternating
+sums of the derived functors of $\mathfrak n$-torsion applied
+to the $K$-finite module. A vector is torsion here when it is killed by
+all products from $\mathfrak n$ of some fixed length. Casian's Corollary 4.9 supplies the target
+categories. The character identity used for joint injectivity is the
+Osborne step (Casian, Theorem 3.1). Commutation with finite tensor
+products and preservation of the filtration by \emph{each} annihilating
+ideal are separate assertions (Proposition 4.11 and Corollary 4.15 of
+Casian). In the passage through a Borel $\borel'$ the character
+increment is $\xi_{\borel'}(w\beta)$. Combined with $\cnt$ 4.9 this
+gives $\cnt$ 4.10. We construct the maps needed in 4.10 directly on
+families. The construction makes no assertion about the Euler map on
+the entire Grothendieck group.
+
+For the upper bound, $\cnt$ 5.1 gives the dimension after passing to
+coinvariants, and 4.10 with the highest weight calculation 3.32
+gives the exclusion of constituents in 5.2. Equality in 5.3 uses
+additional information about real cells. In particular, 4.14 is a
+conjecture in general. The proof by weak duality has the restrictions
+of 4.23 and 4.24. Section 2.4 of $\red$ and the remark after
+Proposition 3.6 identify the inequality as sufficient for exhaustion.
+We give a direct argument for that inequality below, before the finite
+classical enumeration. Two other uses of geometry in $\red$ should be
+kept separate. Lemma 4.6 identifies the maximal ideal's orbit by
+BV85, Corollary A3, and BMSZ23, Theorem B. Lemma 10.8 uses strict
+dimension drop and Vogan's associated cycle theorem.
+
+\section{Modules and supports}
+
+Write $U=U(\g)$ for a complex reductive Lie algebra. Let $Q$ be
+$W$-stable, between the root lattice and the weight group. Put
+$\Lambda=\lambda+Q$, $\widetilde W=W_\Lambda$ and $H=W(\Lambda)$,
+the integral Weyl subgroup. Write $W_\nu$ for the point stabilizer.
+We use $W_\nu\subset H\subseteq\widetilde W$ and keep the two outer
+actions distinct. Dominance means that no positive coroot has strictly
+negative integral pairing. No reality assumption on $\lambda$ is made.
+Let $M(\nu)$ have highest weight $\nu-\rho$ and simple head $L(\nu)$.
+
+For a finite length category let $\mathcal K$ be the complex vector
+space on its simple classes, with generalized central blocks
+$\mathcal K_\nu$. A coherent family takes values in those blocks and
+satisfies
+\[
+ F\Psi(\nu)=\sum_{\beta\in\wt F}\Psi(\nu+\beta),\qquad
+ (g\Psi)(\nu)=\Psi(g^{-1}\nu)\quad(g\in\widetilde W).
+\]
+Weights occur with multiplicities. Set
+$V=\Coh_\Lambda(\mathcal K_{\rm real})$,
+$E=\Coh_\Lambda(\mathcal K_{\g,\borel})$.
+The real labels are simple Harish-Chandra pairs, including the compact
+component action. The identification with Casselman--Wallach
+representations and the existence of the category presentations are
+independent inputs. See \lean{Coherent}, \lean{Blocks},
+\lean{RealCategory} and \issue{40}--\issue{42}.
+
+\begin{lemma}
+For a simple pair $X$ in Harish-Chandra's class, $\Ann_U X$ is
+primitive. A generalized central character on $X$ acts exactly.
+\end{lemma}
+\begin{proof}
+Choose a simple $U$-quotient $q:X\to N$ by finite generation.
+Every two-sided ideal is stable under the connected adjoint group.
+Indeed, along $\exp(t\operatorname{ad}x)$ the Taylor coefficients
+are successive commutators divided by factorials. For the generators
+of the inner group these are polynomials on each element of $U$.
+The class hypothesis puts the action of \emph{each} compact component
+in this group. Thus $I=\Ann N$ is fixed and
+$I X\subseteq\bigcap_{k\in K}\ker(q k)$. The intersection is a proper
+subpair, hence zero. Therefore $\Ann X=I$. For a generalized central character, each element of the
+central kernel acts locally nilpotently on $N$. Its kernel is a
+nonzero submodule, so the element lies in $I$.
+\end{proof}
+\noindent
+This proof requires no simplicity after forgetting $K$.
+See \lean{Quotients}, \lean{Adjoint}, \lean{HarishPrimitive} and
+\lean{Scalar} (\issue{22}--\issue{24}).
+
+\begin{lemma}
+Write $\AV X=V(\gr\Ann_U X)$. For any finite-dimensional tensor
+factor $F$ one has $\AV(F\otimes X)\subseteq\AV X$. For a finite
+filtration the annihilator variety is the union of the varieties of
+the factors.
+\end{lemma}
+\begin{proof}
+In a basis of $F$ the action on the tensor product has image
+$B\subset\Mat_n(U/\Ann X)$ with generator matrices $xI_n+dF(x)$.
+Besides the quotient PBW filtration on $B$, use the filtration
+induced from the entries. With the latter filtration $\gr B$ embeds
+in a finite sum of copies of $\gr(U/\Ann X)$ as an $S(\g)$-module.
+The additional generator entries have degree zero. Noetherianity
+gives a good filtration and the two filtrations differ by a bounded
+shift. Their graded annihilators have the same radical, proving
+the inclusion. For a filtration of $X$, each factor annihilator
+contains $\Ann X$ and the ordered product of the factor annihilators
+kills $X$. Take leading symbols.
+\end{proof}
+\noindent
+See \lean{Defect}, \lean{Comparison}, \lean{TensorProof}
+(\issue{25}) and \lean{Series}. For a virtual class we take the
+union over its nonzero simple coordinates. We use an actual
+annihilator only for a specified module, a simple class, or zero.
+
+
+\section{How to measure a projective summand}
+
+We list exactly what enters the matrix calculation. For a dominant
+input $\nu$ put $S=\widetilde W\nu$ \emph{as a set of points}.
+Choose a regular dominant $\eta\in\Lambda$ so that the weights
+$\eta-z$ for distinct $z\in S$ have distinct $W$-orbits. Along a
+regular integral dominant ray each unwanted coincidence excludes at
+most one integer. We use the central character and root facts
+\issue{28}--\issue{29}, the virtual orbit sums \issue{31}, and the
+usual highest weight category, character and linkage inputs
+\issue{32}--\issue{36}, \issue{44}. The weight multiset of every
+finite tensor is Weyl invariant (\lean{Invariant}).
+For $z,y\in S$ define
+\[
+  w_{Fz}=\dim F_{\eta-z},\quad
+  d_{zy}=[M(z):L(y)],\quad
+  n_{Fy}=[F\otimes L(y):L(\eta)].
+\]
+Generalized weight multiplicity is understood. The top column input
+\issue{85} says that $L(\eta)$ occurs in $M(t)$ just for $t=\eta$,
+once. The two computations of its multiplicity in $F\otimes M(z)$ give
+\begin{equation}\label{columns}
+  w_{Fz}=\sum_{y\in S} n_{Fy}d_{zy}.
+\end{equation}
+Virtual orbit sums give every standard row of $w$. Since $d$ is
+square, $n$ has trivial column kernel, including on vectors with
+coefficients in a class space.
+
+\medskip\noindent
+\textbf{Block input.}
+For either category and each simple $X$ at $\nu$ assume
+\begin{equation}\label{split}
+ [\pr_{\eta}(F\otimes X)] = \sum_{y\in S} n_{Fy} [E_y X].
+\end{equation}
+Here $E_y$ is a matrix over $U$, idempotent after evaluation
+on every such $X$, and the image denotes an actual finite length
+module. The matrix is common to both categories. This is the
+precise consequence of the projective functor theory needed here
+(\lean{ProjectiveInput}, \issue{86}--\issue{87}). To see the proposed
+source of the multiplicity, decompose the adjoint
+$\pr_\nu(F^\vee\otimes-)$ at the dominant Verma $M(\eta)$.
+The summands are indexed by the projective covers of $L(y)$.
+Adjunction counts maps to $L(y)$ by the displayed composition number.
+One must lift the decomposition to functors, then evaluate their
+adjoints on the central quotient and verify compatibility with all
+compact components. This last step is part of the input.
+
+\begin{lemma}\label{test}
+For any lift $\Psi$ of the simple class $[X]$ at $\nu$,
+\[
+ [E_yX]=
+ \left(\sum_{g\in\widetilde W}d_{g\nu,y}\,g\Psi\right)(\eta).
+\]
+The group sum includes repetitions even when $\nu$ is singular.
+The left side vanishes exactly when all entries of $E_y$ belong
+to $\Ann X$.
+\end{lemma}
+\begin{proof}
+Coherence and central projection give
+$\sum_g w_{F,g\nu}\Psi(g^{-1}\eta)$ for the left side of
+\eqref{split}. Regularity of $\eta$ makes the possible output
+points distinct. Substitute \eqref{columns}, interchange the sums
+and cancel $n$. For the vanishing criterion, an actual image has
+zero class exactly when it is zero. Test the matrix on vectors
+supported in one coordinate.
+\end{proof}
+\noindent
+See \lean{TopTensor}, \lean{WeightRows}, \lean{ProjectiveValue}
+and \lean{Projector}.
+
+\medskip\noindent
+\textbf{Evaluation.}
+Uniqueness of a lift at a regular character follows by virtual
+orbit sums. For separated points $\nu,\eta$, projection after the
+virtual shift through $\eta-\nu$ from $\nu$ to $\eta$ sums the
+values over the stabilizer of $\nu$. For regular $\nu$ this is
+just the new value. Two separated shifts through a common
+auxiliary point reach any parameter. Existence in the real category
+uses one more input (\issue{38}). Relations among words of tensor
+and projection operators on a dominant Verma class hold on every
+real class in its block. Apply the same words to a chosen real
+class $x$. The graph of the paired evaluations projects
+injectively to the highest weight side. The stabilizer average
+of Verma families supplies values in the domain at all points.
+The graph transfers the coherent equations and yields a lift of $x$.
+This is the separate proof of $\cnt$ 4.1 in \lean{Evaluation}.
+
+
+\section{The regular comparison without Cartan restrictions}
+
+Let $M_w(\nu)=M(w\nu)$ and let $c_w$ be the coherent family
+equal to $L(w\nu)$ on the regular dominant cone. Left translation
+of Verma indices gives the $W$-action. On the right we write
+$gM_w=M_{wg^{-1}}$. Put $d(g,y)=[M_g:c_y]$, meaning the
+coefficient in the family basis. Constancy and block support of
+these coefficients use \issue{44}--\issue{46}. On any right
+continuation representation $B$ define
+\[
+ T_y=\sum_{g\in H}d(g,y)g,\qquad
+ \Phi_f(x)=\sum_{g\in H} f(gx)M_g,\qquad f\in B^* .
+\]
+The maps $\Phi_f:B\to E$ intertwine the right $H$-actions.
+The $M_1$-coefficient is $f(x)$ and the $c_y$-coefficient is
+$f(T_yx)$. For $y\in H$, the right side of Lemma~\ref{test} is
+$(T_y\Psi)(\eta)$ at a regular input, by linkage. For a singular
+input use the surviving-column rule of Jantzen
+(\issue{47}--\issue{48}). It identifies the same coefficient with
+$d_{g\nu,y\nu}$ for surviving $y$, so the same assertion holds.
+Columns with $y\notin H$ are zero in $T_y$.
+
+\begin{lemma}\label{transpose}
+Write $k\leadsto y$ for membership of $c_y$ in the smallest
+left-stable span of basis elements containing $c_k$. If $k\in H$
+then $T_kc_k\ne 0$ and $T_yc_k=0$ whenever $k\not\leadsto y$.
+\end{lemma}
+\begin{proof}
+Expand $c_k$ in the $M_v$, $v\in H$. The coefficient of $M_u$
+in $T_yc_k$ equals the $c_y$-coordinate of the left translate
+$u^{-1}c_k$, since $vg^{-1}=u$ is equivalent to $g=u^{-1}v$.
+Take $u=1$ for detection.
+\end{proof}
+
+\noindent
+Here is a separate way to get the ideal order in $\cnt$ 3.19.
+For a simple root, the two-term twisting calculation on highest
+weight modules acts on the Verma basis by left reflection
+(\issue{69}--\issue{71}). Both its cohomology modules are killed
+by the old annihilator. Indeed that ideal is stable under the
+inner twist and all the iterated commutators occurring in root
+localization. Therefore a nonzero simple coefficient can only
+increase the ideal. The argument also works upon evaluation on a
+wall if the value zero is assigned the unit ideal. Conversely,
+suppose the ideal for $k$ is contained in that for a surviving $y$.
+After taking integral representatives, the test $T_y$ detects $c_y$.
+If it vanished on $c_k$, Lemma~\ref{test} and the ideal inclusion
+would force it to vanish on $c_y$. Lemma~\ref{transpose} gives
+$k\leadsto y$. This proves the reverse-inclusion assertion on
+left spans, and equality identifies the surviving cells. Duflo
+(\issue{72}) supplies all primitive ideals. See
+\lean{LeftOrder}, \lean{WallOrder}, \lean{ReverseOrder} and
+\lean{CellIdeal}.
+
+\begin{prop}\label{regular}
+The simple classes at any regular dominant point lift to the
+same basis $(b_i)$ of $V$. Each $b_i$ has a representative
+$a(i)\in H$ whose highest weight annihilator equals its real
+annihilator at every regular dominant point.
+\end{prop}
+\begin{proof}
+For a regular dominant input $\nu$, the column for $\nu$ itself
+is the delta column at the identity. Lemma~\ref{test} therefore
+gives positivity of translation to a separated regular dominant
+point. Separation is reciprocal for regular points. Through a
+common auxiliary point the change of basis and its inverse both
+preserve the monoid of nonnegative integral combinations.
+The atoms are exactly the simple classes.
+
+Choose a matching integral label at one point by primitivity,
+Duflo and the integral representative of a left cell.
+Lemma~\ref{test} gives
+$T_y b_i=0\Longleftrightarrow T_y c_{a(i)}=0$ by injectivity
+of regular evaluation at the output. Do this at a second point.
+Each label's test detects the other, so they belong to the same
+left cell by Lemma~\ref{transpose}. The forward ideal order gives
+the claim at both points.
+\end{proof}
+
+\begin{thm}\label{embed}
+For a double cell $D$, let $S$ be the labels in its two-sided
+span. Then $V_S=\Span\{b_i:a(i)\in S\}$ is right stable. If
+the regular block is finite, the tuple of $\Phi_f$ for the dual
+basis embeds $V_S$ in finitely many copies of $\langle D\rangle_{LR}$.
+A real cell determines a unique highest weight double cell.
+\end{thm}
+\begin{proof}
+For $a(i)\in S$, all $\Phi_f(b_i)$ lie in the left span of
+$a(i)$ by vanishing transfer and Lemma~\ref{transpose}.
+Right stability gives $\Phi_f(T_y b_i)\in\Span S$ as well.
+If $b_j$ occurs in $T_y b_i$ with $a(j)\notin S$, all these
+$a(j)$-coefficients vanish. Thus $T_{a(j)}T_y b_i=0$.
+Both tests have nonnegative integral matrices by Lemma~\ref{test}
+and Proposition~\ref{regular}. Therefore $T_{a(j)}b_j=0$,
+contrary to detection. Finally a nonzero coordinate of $gb_i$
+gives a nonzero coordinate of some $T_y b_i$, by the Verma
+coefficients of $\Phi_f(b_i)$. This proves stability.
+The $M_1$-coefficients prove injectivity. Applying stability
+in both directions to vertices of a real cell gives equality
+of the generated two-sided spans.
+\end{proof}
+\noindent
+This is $\cnt$ 4.8, 4.10 and 4.12. In combination with the
+highest weight cell order of 3.22 it gives the one-sided family
+inequality (4.17). The latter is distinct from Proposition 4.17.
+See \lean{RealPositive}, \lean{RegularMatch}, \lean{Stability},
+\lean{RealEmbedding} and \lean{Embedding}.
+
+
+\section{Singular parameters}
+
+Regular matching already suffices for the embedding. For the stronger
+statement in $\cnt$ 4.6--4.7 we also need the behavior of an individual
+simple family on the walls. The following argument uses the two
+ordinary Verma assertions of Duflo and Joseph (\issue{99}--\issue{100}),
+a Verma filtration (\issue{101}) and the extremal tensor
+(\issue{102}). It works for disconnected compact groups subject
+to the innerness assumption above.
+
+\begin{lemma}\label{corner}
+Suppose $X$ is a simple Harish-Chandra pair at the regular
+dominant point $\eta$. Choose a finite tensor $F$ for a dominant
+point $\nu$ in the same coset so that $\nu-\eta$ occurs once and
+is the only weight $\beta$ with $\chi_{\eta+\beta}=\chi_\nu$.
+Then $\pr_\nu(F\otimes X)$ is simple or zero.
+\end{lemma}
+\begin{proof}
+Write $U=U(\g)$, $n=\dim F$ and $\Delta:U\to\Mat_n(U)$ for the
+tensor action. In a Verma filtration of $F\otimes M(\eta)$ there
+is one layer $M(\nu)$ with the given central character.
+Multiplying central elements with value one there and zero on
+each unwanted successive layer gives maps
+\[
+ F\otimes M(\eta)\xrightarrow{p}M(\nu)\xrightarrow{j}F\otimes M(\eta),
+ \qquad jp=\Delta(z),\quad \chi_\nu(z)=1 .
+\]
+Indeed the factors above the layer induce $p$ by projection and
+those below it induce $j$ by descent. For every $A\in\Mat_n(U)$,
+$pAj$ is adjoint finite. The entries lie in a finite dimensional
+adjoint stable subspace of $U$, and the extra commutators from $F$
+take linear combinations of entries. Write $pAj=r|_{M(\nu)}$ by
+the image theorem. It follows that
+\[
+ \Delta(z)A\Delta(z)=\Delta(rz)
+\]
+on the Verma tensor. The difference has entries in $\Ann M(\eta)$,
+hence in $\Ann X$ by the kernel theorem.
+
+Put $Y=F\otimes X$. Let $V\subset Y$ be a subpair with $zV\ne0$.
+Every component fixes $z$ by innerness. The $U$-span of the
+coordinates of $zV$ is $K$-stable by the tensor formula applied
+at the inverse compact element. Thus $\Mat_n(U)zV=Y$, by
+simplicity of the pair. The matrix identity gives $zY\subset V$.
+A layer with character $\chi_\nu$ in a composition series of $Y$
+has exact central action, so $z$ acts there by one. Taking $V$ at
+the first such layer rules out a second one.
+\end{proof}
+
+\begin{prop}
+At every dominant $\nu$, $b_i(\nu)$ is a simple class if $a(i)$
+survives, and zero otherwise. Its annihilator equals that of
+$c_{a(i)}(\nu)$ with the convention $\Ann(0)=U$.
+The left cell with this property is unique.
+\end{prop}
+\begin{proof}
+Coherence identifies $b_i(\nu)$ with the projected class in
+Lemma~\ref{corner}. If this class is zero, all projected tensors
+from $\nu$ vanish. Separation of the weight rows in
+\eqref{columns} shows that every surviving test vanishes on $b_i$.
+Indeed the entries of such a column depend only on $g\nu$.
+But $T_{a(i)}$ detects $b_i$ at a regular point.
+
+If the value is simple, match its ideal with a surviving highest
+weight label $k\in H$ by Duflo and $\cnt$ 3.17. The test $T_k$
+detects $c_k$, hence $b_i$ by Lemma~\ref{test} at $\nu$, hence
+$c_{a(i)}$ by the same lemma at a regular point. Thus
+$a(i)\leadsto k$ and $a(i)$ survives by the forward ideal order.
+Now the test $T_{a(i)}$ transfers in reverse, giving
+$k\leadsto a(i)$. The two labels are in the same left cell.
+Uniqueness follows already at a regular point.
+\end{proof}
+\noindent
+See \lean{VermaEnd}, \lean{Corner}, \lean{Extremal},
+\lean{SingleLayer}, \lean{Onto}, \lean{MatchWall} and \lean{PairWall}.
+
+
+\section{The shorter bound for one ideal}
+
+If the desired conclusion is the bound in $\red$ \S2.4, one can
+skip both the preceding section and the regular comparison of real
+cells. The essential point is to average \emph{after} lifting.
+
+\begin{thm}\label{bound}
+Let $\nu\in\Lambda$ be dominant, let $k\in H$ survive at $\nu$,
+and let $J\supseteq\Ann L(k\nu)$. Let $B$ be the real coherent
+continuation representation with finite blocks, and write $D$
+for the two-sided span of $c_k$ in $E$. Then
+\begin{equation}\label{weighted}
+\#\{[X]\text{ simple at }\nu:JX=0\}
+   \ \le\ \sum_{\sigma\in\Irr(H),\, [D:\sigma]>0}
+        [B:\sigma]\,\dim\sigma^{W_\nu}.
+\end{equation}
+For a given primitive ideal $J$, one may take a surviving
+representative by $\cnt$ 3.17.
+\end{thm}
+\begin{proof}
+Lift each simple class on the left to a family $x_i$ using
+$\cnt$ 4.1. No positivity or regular simplicity of the lifts
+is needed. Put $e=|W_\nu|^{-1}\sum_{s\in W_\nu}s$ and
+\[
+  B'=\bigcap_{f\in B^*}\Phi_f^{-1}(D).
+\]
+This is an $H$-submodule of $B$ which embeds into finitely many
+copies of $D$. We claim $ex_i\in B'$. Indeed,
+\[
+  \Phi_f(ex_i)=\sum_y f(T_yx_i)\,ec_y .
+\]
+For $k\leadsto y$ the corresponding term belongs to $D$.
+If $y\notin H$ the test is zero. If $y$ dies on the wall,
+$ec_y=0$ by the stabilizer sum for a family of value zero.
+Otherwise, for $k\not\leadsto y$, Lemma~\ref{transpose}
+gives $T_yc_k=0$. By Lemma~\ref{test}, the corresponding
+matrix entries belong to $\Ann L(k\nu)\subseteq\Ann X_i$.
+Thus $T_yx_i$ vanishes at a regular point and is zero.
+This proves the claim.
+
+Evaluation at $\nu$ is $W_\nu$-invariant. Consequently the $ex_i$
+remain independent in $(B')_{W_\nu}$. Take its dimension by
+Frobenius reciprocity and use $[B':\sigma]\le [B:\sigma]$.
+\end{proof}
+
+\noindent
+See \lean{Bound}, \lean{MeasureLift} and \lean{PacketBound}.
+We spell out the remaining passage to $\red$ 3.6. Set
+$J=I_\nu$, the maximal ideal at $\nu$, and choose $k$ representing
+$J$. Let $A$ be the allowed labels of $\cnt$ 3.31 for
+$\AV(U/I_\nu)$. Assume the highest weight comparison 3.26 and
+3.32. The whole of $D$ satisfies this cutoff, since left edges
+increase ideals and right continuation preserves the cutoff.
+Thus the sum in \eqref{weighted} is bounded by
+\[
+ \sum_{\sigma\in A}[B:\sigma]\,d_\sigma,\qquad
+ d_\sigma=\dim \sigma^{W_\nu}.
+\]
+This is the inequality of the corrected 5.4 at the maximal ideal.
+Only containment of the active support of $D$ in $A$ is needed.
+In fact, if the objective is just the bound for one ideal the
+same argument works with any proved cover of that active support,
+even before naming its orbit.
+
+For the classical parameters $\nu=\check h/2$ the remaining inputs
+are the identification of
+$\{\sigma\in A:d_\sigma>0\}$ with the support of
+$J_{W_\nu}^H(\operatorname{sgn})\otimes\operatorname{sgn}$,
+the stabilizer branching calculation giving $d_\sigma=1$ there,
+and the finite count of the corresponding multiplicities in
+the required sector of $B$. With the passage to the full orthogonal
+group, the resulting bound is the number of extended painted
+bipartitions in $\red$ (3.9), multiplied by two for types $B,D$
+except $(D,0)$. These are additional comparisons. In general the
+$d_\sigma$ must be retained. The special label after a sign twist
+is the special member of the resulting family. See the corrections
+to 3.33--3.35 and 5.4.
+
+
+\section{From the support to the orbit label}\label{geometric}
+
+Here is a reduction of $\cnt$ 3.26 that avoids factoring the polynomial
+in 3.8. We describe the geometric inputs so that the orbit identified
+at the end is absent from the hypotheses. Throughout this section the
+Springer normalization sends the regular orbit to the trivial character.
+
+\medskip\noindent
+\textbf{The orbit and its dimension.}
+For a primitive ideal over a central character, the argument of
+\href{https://arxiv.org/pdf/math/0202079\#page=3}{Ginzburg,
+Theorem 2.1.1}, on the central reduction gives
+$\AV(U/I)=\overline O$ for some nilpotent orbit $O$ (\issue{140}).
+The central reduction matters here. Its associated graded has only
+finitely many symplectic leaves. The orbit is open in its closure and
+proper boundary orbits have smaller dimension. For
+$\dim O=2d$ the orbital slice
+$\overline O\cap\borel^\perp$ has dimension $d$
+(\issue{141}, see \href{https://arxiv.org/pdf/0802.0764\#page=5}%
+{Douglass--R\"ohrle, \S2.2}). Its $d$-dimensional irreducible
+components are closures of orbital varieties for $O$.
+
+\begin{lemma}\label{half}
+For $X=L(w\nu)$ with highest vector $v$ and $I=\Ann X$, every
+component of maximal dimension in the support of $\gr X$ is one
+of these orbital closures.
+\end{lemma}
+\begin{proof}
+Use $X_j=U_jv$ with the PBW filtration. The leading symbols of
+the Borel relations give $\operatorname{Supp}\gr X\subseteq
+\overline O\cap\borel^\perp$. Put $e=\dim\operatorname{Supp}\gr X$.
+We give the opposite inequality $2d\le 2e$ explicitly.
+
+Negative root words span $X$ by triangular decomposition.
+Let $h$ bound the absolute root heights. Commuting $u\in U_j$
+successively with more than $2hj$ negative root generators gives
+zero. Indeed the weights of $U_j$ have heights in $[-hj,hj]$
+and each commutator lowers the height by at least one
+(\issue{143}--\issue{144}). If $uX_{2hj}=0$, all the shorter
+iterated commutators also kill $v$, by expanding them. Commuting
+$u$ through any negative word now gives zero on $v$. Thus
+\[
+ \dim U_j/(I\cap U_j)
+   \le \dim X_{2hj}\,\dim X_{(2h+1)j}.
+\]
+The right side grows at most as $(j+1)^{2e}$ by the graded Hilbert
+bound for a cyclic module (\issue{142}). The growth degree on the
+left equals the dimension of the PBW variety. This gives $d\le e$.
+The reverse inequality is the slice bound. The assertion about
+components follows by dimension.
+\end{proof}
+
+\noindent
+For a two-sided quotient the comparison with dimension involves
+a minor point about coordinates. In the graded support one may
+use redundant coordinates for the degree one filtration space.
+Each functional on them descends to that space, kills the scalars
+and is determined by its values on $\g$. Conversely every Lie
+direction is among these coordinates. Thus the maximum size of a
+dense linear projection is unchanged. For $I\subsetneq J$ with
+$I$ prime and $J$ proper, the growth drop for the Noetherian
+quotient then gives $\AV(U/J)\subsetneq\AV(U/I)$.
+This proves the strictness needed in $\cnt$ 3.29 by the ideal order.
+See \lean{Growth}, \lean{RecoverSymbol}, \lean{StrictVariety}
+and \lean{StrictAV}.
+
+\medskip\noindent
+\textbf{The polynomial of the top cycle.}
+Let $N$ be the number of positive roots. For an orbital closure
+$Y\subseteq\borel^\perp$ let $q_Y$ be the first homogeneous
+term at the identity of
+\[
+ \prod_{\alpha>0}(1-e^{-\alpha})\,
+        \operatorname{ch}\C[Y].
+\]
+The variables in $\C[Y]$ have weights $-\alpha$. One can use
+the values of this polynomial on the Cartan instead of a choice
+of polynomial coordinates. We need the following two facts.
+\begin{enumerate}
+\item For a torus-graded module of dimension $d$ over the polynomial
+ring on these variables, the first term of its numerator has
+degree $N-d$ and is the sum of the $q_Y$ over the top components
+with their generic lengths. It is positive on a strictly positive
+real chamber. A proof uses a homogeneous prime filtration.
+A shift multiplies a character by an exponential with constant
+term one. Specializing to integral rays gives the degree and
+positivity by the graded Hilbert polynomial, and polarization
+gives the assertion on the Cartan.
+\item By \href{https://doi.org/10.2748/tmj/1178228903}{Hotta's
+polynomial model for Springer representations}, the span
+$\Gamma(O)$ of the $q_Y$ for the orbital closures of $O$ is the
+irreducible Springer module for the trivial local system.
+This identifies the orbit, including when the centralizer is
+disconnected.
+\end{enumerate}
+Write $P_j$ for homogeneous polynomial functions of degree $j$ on
+$\h$, with action $R$. For $z=\sum a_gM_g$ write $A_z=\sum a_gR(g)$.
+On degree $j$ one has
+\[
+ A_{(u,h)z}=R(u)A_zR(h^{-1}),\qquad
+ (A_{c_w}\nu^j)(x)=\sum_g a_\Lambda(w,g)(g\nu)(x)^j.
+\]
+Taking the character of $L(w\nu)$ at a regular dominant $\nu$
+and multiplying by the Verma denominator gives this last expression
+in degree $j$, divided by $j!$, up to a common exponential shift
+which does not affect the first term. The PBW filtration on $L$
+preserves its weight multiplicities. Lemma~\ref{half} and the two
+facts just stated therefore give, for $m=N-d$,
+\begin{equation}\label{topterm}
+  A_{c_w}\nu^j=0\quad(j<m),\qquad
+  0\ne A_{c_w}\nu^m\in\Gamma(O).
+\end{equation}
+
+\begin{lemma}\label{directions}
+The vanishings in \eqref{topterm} hold on $P_j$ and
+$A_{c_w}P_m\subseteq\Gamma(O)$.
+\end{lemma}
+\begin{proof}
+For any point of the coset add sufficiently large positive integral
+multiples of a regular dominant root lattice direction. The translate
+is regular dominant for every such multiple. Apply one-variable
+interpolation modulo the target subspace to recover the assertion
+at the original point. Varying the point along each lattice direction
+and taking the top coefficient recovers powers of lattice elements.
+Ordinary interpolation in finitely many coefficients gives powers in
+their complex span. Each $\nu$ is a sum $\beta+\delta$ of a point of
+that span and its Weyl average $\delta$, since every reflection changes
+$\nu$ by a root multiple. Multiplication by $\delta$ commutes with
+$A_{c_w}$. In the binomial expansion lower powers of $\beta$ vanish.
+Finally pure powers span $P_j$. This also treats a central direction
+absent from the lattice.
+\end{proof}
+
+
+\begin{thm}\label{label}
+Let $D$ be the two-sided basal span of $c_w$ in $E$ and
+$\AV L(w\nu)=\overline O$ at a regular dominant parameter.
+The least $j$ with $\operatorname{Hom}_H(D,P_j^*)\ne 0$
+is $m=N-\dim O/2$. If $S\subseteq P_m$ is an irreducible
+$H$-module and $S^*$ occurs in $D$, then
+\[
+                    \C W S=\Gamma(O).
+\]
+\end{thm}
+\begin{proof}
+For every $c_v\in D$ the annihilator bound is preserved. This
+follows along left edges from the ideal order and along right
+edges from stability of the basal cutoff. The orbit of $c_v$
+is therefore $O$ or has smaller dimension. Applying
+Lemma~\ref{directions} to each $v$ gives
+\[
+ A_z P_j=0\ (j<m),\qquad A_z P_m\subseteq\Gamma(O)
+                    \quad(z\in D).
+\]
+Pairing $A_z$ with a functional nonzero on its image in
+\eqref{topterm} gives a nonzero $H$-map $D\to P_m^*$.
+
+Now take a nonzero $H$-map $f:D\to S^*$ for an $H$-stable
+$S\subseteq P_j$, $j\le m$. Extend it equivariantly to $E$
+by averaging. Choose $c_v\in D$ and $s\in S$ with $f(c_v)(s)\ne0$.
+Its Verma expansion is supported on $vH$ by $\cnt$ 3.5. Hence
+\[
+ f(c_v)(s)=f(M_v)\big(R(v)^{-1}A_{c_v}s\big),
+\]
+since $f(M_{vh})(s)=f(M_v)(R(h)s)$. The argument on the right
+is in $S$ and is nonzero. Thus $j=m$. The same argument belongs
+to the $W$-stable space $\Gamma(O)$. For irreducible $S$ this
+forces $S\subseteq\Gamma(O)$, and irreducibility of the latter
+gives the assertion.
+\end{proof}
+
+\noindent
+To recover the notation of $\cnt$, use the following finite
+cell input. The unique right type in $D$ of least fake degree
+is its special type $\sigma_D$, and its first occurrence is
+simple in that homogeneous degree. This is the finite Coxeter
+part of $\cnt$ 3.22, independent of any annihilator variety.
+Finite Weyl group representations are self-dual. With the
+usual invariant form the dual realization of the first
+occurrence gives the same truncated induction. By definition
+of $j$, Theorem~\ref{label} says that
+$j_H^W\sigma_D$ is the Springer module of $O$. At a singular
+dominant point choose a surviving representative using 3.17.
+The cutoff test and the surviving column give equality with
+the regular variety, so this proves the assertion of 3.26 with
+the same inputs. In 3.28 and 3.30 use the one-point test and
+its basal span form. The orbit labels are now constant on the
+double cells. Comparing the allowed right constituents of this
+span by 3.32 and using Theorem~\ref{embed} gives 5.2.
+
+\section{What the individual polynomial lines require}
+
+Theorem~\ref{label} concerns a whole span. The following
+additional steps recover the lines. They explain why it is
+useful to separate the two tasks.
+
+First, each slice of the first term of (3.10) is harmonic.
+For a sum $\sum a_i v_i^m$ with all supported $v_i$ in one
+orbit, expand at $x+t$ and apply an invariant differential
+test in $t$ with no constant term. Its value at zero on
+$v_i(t)^k$ is independent of $i$ on the support. For $k>0$
+the coefficient sum is zero by minimality, and for $k=0$ the
+test kills constants. Linkage gives the one orbit condition
+for $H$ on weights and for $wHw^{-1}=W(w\Lambda)$ on the Cartan.
+
+For rank one use a further finite cell input. On a left cell $L$
+of order $m$, its cell representation admits only one independent
+$W$-map to $P_m$. In the integral block this follows from the
+multiplicity of the special representation in the left cell and
+the least degree property. The other blocks follow by induction
+from $H$ using (3.9). For $s\in P_m$, the map $z\mapsto A_zs$
+on the left span factors through this cell quotient. Indeed each
+strictly smaller left span gives strictly smaller dimension by
+3.29, hence higher order. Thus the maps as $s$ varies form a
+line. Their values on each $c_v$ in $L$ are nonzero for some $s$.
+Taking $s=\nu^m$ gives the factorization in 3.8 and a common
+weight line for $L$. For a single row $p(x,\nu)$ the factors
+may be written as $p(x,\mu)/p(x_0,\mu)$ and $p(x_0,\nu)$ at any
+nonzero pair $(x_0,\mu)$.
+
+There is also a short independence argument. Identify $E$ with
+$\C W$ by the Verma basis. For a left ideal $L^+$ spanned by
+a left cell and everything below it, its row space in $P_m^*$
+is the image of
+\[
+ P_m^*\otimes_{\C W} L^+ \ \longrightarrow\
+ P_m^*\otimes_{\C W}\C W=P_m^* .
+\]
+The tensor functor is exact by semisimplicity. Thus row spaces
+preserve sums and intersections of left ideals. For a collection
+of distinct cells of the same order, each span meets the sum of
+the others only in lower basis elements, by strictness. Their
+rows in degree $m$ vanish. The remaining lines are independent.
+In particular equality of lines implies equality of left cells,
+since a nonzero homogeneous polynomial determines its degree.
+In one double cell the sum of the lines is an $H$-module. It
+is generated by images of $D$ in $P_m^*$ and comes only from
+the special type by the least degree property and the univalence
+of this type. Every strictly lower double cell has higher order,
+since otherwise its special type would coincide with that of $D$,
+contradicting the finite cell bijection of 3.22(b). This gives 3.12(iv) and 3.24 with the extra
+finite cell inputs.
+
+
+\section*{Verification and sources}
+
+The \href{https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/papers/VERIFICATION.md}%
+{verification ledger} separates proved theorems from deductions under
+named inputs. The \href{https://github.com/jiajunma/unipotentrepn/blob/main/lean/blueprint/papers/issues.md}%
+{issue index} records the proofs still needed. In particular the matrix
+decompositions, the character and wall inputs and the geometric and
+finite Coxeter comparisons above require independent proofs.
+The arguments from the orbital cycle to the polynomial lines
+are a proposed route. The ledger specifies exactly which steps
+have Lean proofs. Theorems
+about the highest weight category use the actual Verma multiplicities.
+No choice of a table having the desired answer suffices.
+
+\smallskip\noindent
+The numbering and the additional restrictions on the classical count
+are those of D. Barbasch, J.-J. Ma, B. Sun and C.-B. Zhu,
+\href{https://arxiv.org/abs/2205.05266v4}{\emph{Counting and reduction},
+v4}, \S\S3--5, and
+\href{https://doi.org/10.1090/jams/1082}{\emph{Construction and unitarity}},
+\S\S2--4, with the
+\href{https://github.com/jiajunma/unipotentrepn/blob/main/papers/BMSZ_correction.pdf}%
+{corrections}. For the Euler comparison see L.~G. Casian,
+\emph{Primitive ideals and representations}, J. Algebra 101 (1986),
+497--515. For the orbit theorem see A. Joseph,
+\emph{On the associated variety of a primitive ideal}, J. Algebra 93
+(1985), 509--523, Theorem 3.10. For the projective functor and
+localization inputs compare
+\href{https://arxiv.org/pdf/2311.04191\#page=5}{the block description of projective functors},
+\href{https://arxiv.org/pdf/2401.01446}{Etingof, \S\S18, 24--25},
+and \href{https://arxiv.org/abs/math/0105012}{Andersen--Lauritzen, \S6}.
+\end{document}

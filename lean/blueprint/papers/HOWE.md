@@ -329,15 +329,34 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    should exclude a neighborhood of zero for every conjugate, while
    the central equations force support on the common characteristic
    set ([#119](https://github.com/jiajunma/unipotentrepn/issues/119)).
-4. Given a bound of order $N$, take a compact smoothing $A_h$ of
-   mass one and use $B_h=1-(1-A_h)^{2N+2}$. Each application of
-   $1-A_h$ should gain a factor $h$ at the cost of passing to another
-   continuous seminorm. This gives the high-order cancellation by
-   iteration. Apply the polynomial comparison with $R=h^{-2}$ to
-   successive differences of $B_h$. The first derivative estimate
-   should give an error $C h q(v)$, allowing absorption after summing
-   at small dyadic scales. This would give continuity in the range
-   topology ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+4. Given a polynomial bound of order $N$,
+   [uniform induction and closed range](../../CombUnipotent/Howe/InducedTopology.lean)
+   now follow by a [dyadic comparison](../../CombUnipotent/Howe/DyadicBound.lean)
+   ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+   Take the [local smoothing](../../CombUnipotent/Howe/SmoothKernel.lean)
+   $A_h$ of mass one and use $B_h=1-(1-A_h)^{2N+1}$.
+   [Iteration](../../CombUnipotent/Howe/PowerApproximation.lean)
+   gains one factor of $h$ for each application of $1-A_h$ at
+   the cost of passing to a larger continuous seminorm. The comparison
+   with $R=h^{-2}$ on successive differences of $B_h$ leaves a
+   summable error, and one fixed initial scale permits absorption.
+   This gives the needed cancellation for the dyadic argument.
+   The estimate for arbitrary prescribed moments in #117 and the
+   passage to the quotient of the relation in #120 are separate.
+
+## Frequencies of rescaled windows
+
+The [localization argument](../../CombUnipotent/Howe/TraceLocalization.lean)
+uses compact frequency tests and the highest order terms of the trace
+equations. For [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
+the [actual scalar limits](../../CombUnipotent/Howe/TraceScaled.lean)
+require convergence only on undifferentiated Schwartz tests.
+The [contraction theorem](../../CombUnipotent/Howe/TraceRescaled.lean)
+uses the forward Fourier convention. Every frequency detected by such a
+limit has all its adjoint coordinates simultaneously smaller in absolute
+value than any prescribed positive tolerance after a suitable conjugation.
+To apply this result to a failure of polynomial comparison one must also
+prove that its limit is nonzero and excludes these frequencies.
 
 ## Joint lowest spaces
 

@@ -906,3 +906,64 @@ Casselman--Wallach source in the target smooth category.
   the rest, varying the window and test. The differentiated window
   has an extra factor $h_i$ and $H(0)$ is the identity.
 \end{proof}
+
+\begin{lemma}[Local smoothing with arbitrary cancellation order]
+  \label{lem:hw_smoothing}
+  \lean{BMSZ.Howe.Scale.profile, BMSZ.Howe.Scale.first_error, BMSZ.Howe.Scale.Window.uniform_bound, BMSZ.Howe.Scale.Window.natural, BMSZ.Howe.Scale.smoothing, BMSZ.Howe.Scale.Smoothing.intertwines, BMSZ.Howe.Scale.Smoothing.approx_bound, BMSZ.Howe.Scale.moment_estimate}
+  \leanok
+  \uses{lem:hw_controlled,lem:hw_scale_parts,thm:hw_fixed_bound}
+  Let $A_h=S_h(\chi,\varphi)$ for a smooth test of mass and
+  absolute integral one supported in the unit ball. For any integer
+  $k\geq 1$ put $B_h=1-(1-A_h)^k$. This smoothing commutes with
+  continuous intertwiners. Given a controlled seminorm $q$, there
+  are a controlled seminorm $s$ and a constant $C$ such that for
+  all sufficiently small positive $h$ and every vector $x$,
+  \[
+    q(x-B_hx)\leq Ch^ks(x),\qquad q(B_hx)\leq Cq(x),\qquad
+    hq(D_j B_hx)\leq Cq(x).
+  \]
+  For the first order error, tests in a ball of radius $b>0$ with
+  the same two integral conditions give $q(x-A_hx)\leq CbhR$
+  if $q(D_jx)\leq R$ for all $j$ and $R\geq 0$. Here $C$ is
+  independent of $b$ and the scale threshold may depend on $b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displacement estimate for the ordered word applies once
+  the scaled support lies where the window is one. This proves the
+  first order estimate. Dominate the finitely many derivative
+  seminorms by a new controlled seminorm and iterate. The derivative
+  estimate for $A_h$ follows from integration by parts. For $B_h$
+  use $1-(1-A_h)^{k+1}=A_h+(1-(1-A_h)^k)(1-A_h)$, applying the
+  derivative only to the outer operators. Naturality follows by
+  applying arbitrary continuous functionals to the integrals.
+\end{proof}
+
+\begin{theorem}[From polynomial comparison to closed range]
+  \label{thm:hw_dyadic}
+  \lean{BMSZ.Howe.Scale.PowerBound, BMSZ.Howe.Scale.ScaleBound.compare, BMSZ.Howe.Scale.dyadic_tail, BMSZ.Howe.Scale.ScaleBound.step, BMSZ.Howe.Scale.absorb, BMSZ.Howe.Scale.dyadic_bound, BMSZ.Howe.Scale.induced_topology, BMSZ.Howe.Scale.closed_range_of_power}
+  \leanok
+  \uses{lem:hw_smoothing}
+  In the setting of Theorem~\ref{thm:hw_fixed_bound}, suppose that
+  for each controlled $q$ the comparison holds with $C(R)=C R^N$
+  for $R\geq 1$, where $C>0$ and $N\geq 0$ is integral.
+  Then $T$ induces the uniformity of its domain and has closed range.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use $R=h^{-2}$ and the preceding lemma with $k=2N+1$. For
+  $z=B_{h/2}x-B_hx$ the target error gives $p(Tz)\leq
+  2Ah^{2N+1}s(Tx)$ and $h q(D_jz)\leq 3Lq(x)$. Apply the comparison
+  if $h^2q(D_jz)\leq q(z)$ for all $j$. Otherwise use a violating
+  derivative. Thus
+  \[
+    q(z)\leq h(2CA s(Tx)+3L q(x)).
+  \]
+  Sum at successive half scales. The tail after the initial
+  smoothing is bounded by twice the right hand side, since the
+  errors tend to zero. The same alternative for $B_hx$ gives
+  $CKh^{-2N}p(Tx)+hLq(x)$. Fix $h$ small enough that $7hL\leq
+  1/2$ and absorb this multiple of $q(x)$. The resulting estimate
+  recovers each continuous seminorm from the target. Completeness
+  now gives closed range.
+\end{proof}

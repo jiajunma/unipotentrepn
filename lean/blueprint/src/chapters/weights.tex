@@ -698,6 +698,34 @@ string. In the transposed diagram $\mu$ it is a column.
   therefore commutes with $H$ as well.
 \end{proof}
 
+\begin{lemma}[Prescribing the Gram matrix of the paired basis]
+  \label{lem:dual_paired_gram}
+  \lean{BMSZ.Counting.DualGroup.gramForm, BMSZ.Counting.DualGroup.gramForm_apply, BMSZ.Counting.DualGroup.gramForm_swap, BMSZ.Counting.DualGroup.gramForm_regular}
+  \lean{BMSZ.Counting.DualGroup.skew_of_entries, BMSZ.Counting.DualGroup.transfer_diagonal, BMSZ.Counting.DualGroup.partner, BMSZ.Counting.DualGroup.coefficient, BMSZ.Counting.DualGroup.partner_involutive}
+  \lean{BMSZ.Counting.DualGroup.pairedWeight_partner, BMSZ.Counting.DualGroup.coefficient_nonzero, BMSZ.Counting.DualGroup.coefficient_partner, BMSZ.Counting.DualGroup.standardGram, BMSZ.Counting.DualGroup.transfer_paired}
+  \leanok
+  \uses{lem:dual_paired_list,lem:dual_commuting_correction}
+  Let $H$ be skew for the nondegenerate form of a classical space
+  with symmetry sign $\epsilon$. On a basis of eigenvectors with
+  weights $(z,-z,0)$, where the last block may occur only for
+  $\epsilon=1$, one can retain the diagonal of $H$ and prescribe
+  the Gram matrix
+  \[
+    \begin{pmatrix}0&I_n&0\\ \epsilon I_n&0&0\\0&0&I_d\end{pmatrix}.
+  \]
+  In the application $d=0$ or $1$. This includes the case $n=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Define a second form by assigning each basis vector the dual
+  coordinate of its partner multiplied by the prescribed coefficient.
+  The involution on the indices and the nonzero coefficients give
+  nondegeneracy. Interchanging the partners multiplies the coefficient
+  by $\epsilon$. The two weights of each nonzero entry add to zero,
+  so $H$ is also skew for this form. Apply the commuting isometry of
+  Lemma~\ref{lem:dual_commuting_correction} to the basis vectors.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
