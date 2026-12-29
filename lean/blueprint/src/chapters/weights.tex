@@ -183,6 +183,64 @@ string. In the transposed diagram $\mu$ it is a column.
   about preserving a form or an orientation.
 \end{proof}
 
+\begin{lemma}[Power ranks and the transpose convention]
+  \label{lem:string_ranks}
+  \lean{BMSZ.Counting.Neutral.shift_power, BMSZ.Counting.Neutral.truncateImage, BMSZ.Counting.Neutral.truncate_injective, BMSZ.Counting.Neutral.truncate_surjective}
+  \lean{BMSZ.Counting.Neutral.shift_rank}
+  \lean{BMSZ.Counting.Neutral.lengths_step, BMSZ.Counting.Neutral.transpose_height, BMSZ.Counting.Neutral.transpose_tail, BMSZ.Counting.Neutral.ranks_of_rows}
+  \lean{BMSZ.Counting.Neutral.sum_over_rows}
+  \lean{BMSZ.Counting.Neutral.sum_power, BMSZ.Counting.Neutral.imageComponents, BMSZ.Counting.Neutral.imageComponents_bijective, BMSZ.Counting.Neutral.sum_powerRank}
+  \lean{BMSZ.Counting.Neutral.rowTriple, BMSZ.Counting.Neutral.row_weight, BMSZ.Counting.Neutral.row_rank, BMSZ.Counting.Neutral.Strings}
+  \lean{BMSZ.Counting.Neutral.strings, BMSZ.Counting.Neutral.string_powerRank, BMSZ.Counting.Neutral.string_columns}
+  \uses{prop:neutral}
+  \leanok
+  Let $d=(d_j)$ be a decreasing finite list of row lengths.
+  The direct sum of the usual strings of lengths $d_j$ gives
+  a triple whose raising operator has power ranks
+  \[
+     \operatorname{rank}(E^r)=\sum_j \max(d_j-r,0).
+  \]
+  The coordinate diagram has column lengths $d_j$, so the
+  column list for the rank filtration is the column list of
+  its transpose. The statement includes the empty list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of the $r$th power of a shift on one string
+  consists of the vectors supported on the first
+  $\max(d_j-r,0)$ coordinates. Truncation has an inverse
+  obtained by padding with zeros. Projection onto the component
+  images gives a linear equivalence for a product of strings.
+  Taking dimensions gives the formula for a finite family.
+  At $r=0$ it counts the cells. Increasing $r$ by one subtracts
+  the number of strings longer than $r$, precisely the next
+  column of the transposed diagram.
+\end{proof}
+
+\begin{proposition}[Neutral weights for an arbitrary triple]
+  \label{prop:neutral_basis}
+  \lean{BMSZ.Counting.Neutral.cell_length, BMSZ.Counting.Neutral.cell, BMSZ.Counting.Neutral.cell_repr, BMSZ.Counting.Neutral.cell_weight}
+  \lean{BMSZ.Counting.Neutral.toStrings, BMSZ.Counting.Neutral.toStrings_injective, BMSZ.Counting.Neutral.strings_dimension, BMSZ.Counting.Neutral.cellEquiv}
+  \lean{BMSZ.Counting.Neutral.cell_diagonal}
+  \lean{BMSZ.Counting.Neutral.compare_strings, BMSZ.Counting.Neutral.neutral_coordinates, BMSZ.Counting.Neutral.neutral_basis, BMSZ.Counting.Neutral.neutral_basis_of_rows}
+  \uses{lem:string_ranks, prop:neutral_similarity}
+  \leanok
+  For any finite dimensional complex triple with these power
+  ranks there is a basis indexed by the cells of the coordinate
+  diagram. In the cell $(i,j)$ the neutral operator has eigenvalue
+  $d_j-1-2i$, using zero-based indices. This applies to either
+  orbit when the diagram is very even.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The simultaneous comparison identifies the raising and neutral
+  operators with those on the canonical strings. Each row position
+  belongs to one cell and every cell is accounted for. Reindexing
+  the strings gives a linear equivalence to functions on the cells.
+  The neutral operator acts by the indicated scalar in each coordinate.
+  Pull back the coordinate basis along the equivalence.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
