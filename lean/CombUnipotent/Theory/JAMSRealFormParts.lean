@@ -42,4 +42,36 @@ theorem real_parts_inj {V : Type} [AddCommGroup V] [Module ℂ V] (C : Classical
   have h := congrArg (fun Z : Module.End ℂ V => Complex.I⁻¹ • Z) hIY
   simpa only [smul_smul, inv_mul_cancel₀ Complex.I_ne_zero, one_smul] using h
 
+theorem real_half_sum {V : Type} [AddCommGroup V] [Module ℂ V] (C : ClassicalSpace V) {A :
+    Module.End ℂ V} (ha : A ∈ C.g) :
+    (2 : ℂ)⁻¹ • (A + C.sigma A) ∈ real C := by
+  refine ⟨C.g.smul_mem _ (C.g.add_mem ha (C.sigma_mem_g ha)), ?_⟩
+  apply (C.sigma_eq_iff _).mp
+  have h2 : conj (2 : ℂ) = 2 := by
+    rw [← one_add_one_eq_two, map_add, map_one]
+  have hhalf : conj ((2 : ℂ)⁻¹) = (2 : ℂ)⁻¹ := by
+    rw [map_inv₀, h2]
+  rw [C.sigma_smul, hhalf, sigma_add, C.sigma_sq, add_comm (C.sigma A) A]
+
+theorem real_half_difference {V : Type} [AddCommGroup V] [Module ℂ V] (C : ClassicalSpace V) {A :
+    Module.End ℂ V} (ha : A ∈ C.g) :
+    (2 : ℂ)⁻¹ • (Complex.I • (C.sigma A - A)) ∈ real C := by
+  refine ⟨C.g.smul_mem _ (C.g.smul_mem _ (C.g.sub_mem (C.sigma_mem_g ha) ha)), ?_⟩
+  apply (C.sigma_eq_iff _).mp
+  have h2 : conj (2 : ℂ) = 2 := by
+    rw [← one_add_one_eq_two, map_add, map_one]
+  have hhalf : conj ((2 : ℂ)⁻¹) = (2 : ℂ)⁻¹ := by
+    rw [map_inv₀, h2]
+  rw [C.sigma_smul, hhalf, C.sigma_smul, sigma_sub C, C.sigma_sq,
+    Complex.conj_I, neg_smul, ← smul_neg, neg_sub]
+
+theorem half_sum_difference {V : Type} [AddCommGroup V] [Module ℂ V] (C : ClassicalSpace V) (A :
+    Module.End ℂ V) :
+    (2 : ℂ)⁻¹ • (A + C.sigma A) + Complex.I • ((2 : ℂ)⁻¹ • (Complex.I • (C.sigma A - A))) = A := by
+  rw [smul_comm Complex.I ((2 : ℂ)⁻¹),
+      smul_smul Complex.I Complex.I, Complex.I_mul_I, neg_one_smul,
+      ← smul_add]
+  rw [show A + C.sigma A + -(C.sigma A - A) = A + A by abel,
+      ← two_smul ℂ A, inv_smul_smul₀ two_ne_zero]
+
 end BMSZ.Theory.Paper.JAMS.Family
