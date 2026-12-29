@@ -1838,6 +1838,91 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   distinct imaginary pairs, so they apply at ranks zero
   and one as well.
 \end{proof}
+\begin{theorem}[The integral character in the tensor rule]
+  \label{thm:am_monomial}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.diagUnit, BMSZ.Counting.Symmetric.Marked.Cartan.coordRay, BMSZ.Counting.Symmetric.Marked.Cartan.complexRay, BMSZ.Counting.Symmetric.Marked.Cartan.monomial}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complexFrame, BMSZ.Counting.Symmetric.Marked.Cartan.complexLift, BMSZ.Counting.Symmetric.Marked.Cartan.lineValues, BMSZ.Counting.Symmetric.Marked.Cartan.diag_lineValues, BMSZ.Counting.Symmetric.Marked.Cartan.complexFactor, BMSZ.Counting.Symmetric.Marked.Cartan.complexFactor_diag, BMSZ.Counting.Symmetric.Marked.Cartan.tensorFactor}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.tensorFactor_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_additive_deriv, BMSZ.Counting.Symmetric.Marked.Cartan.complex_exp_of_deriv, BMSZ.Counting.Symmetric.Marked.Cartan.integral_of_period, BMSZ.Counting.Symmetric.Marked.Cartan.complex_exp_deriv, BMSZ.Counting.Symmetric.Marked.Cartan.coordRay_add, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_axis, BMSZ.Counting.Symmetric.Marked.Cartan.character_axes}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.monomial_path, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_add, BMSZ.Counting.Symmetric.Marked.Cartan.diag_of_basis_action, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_torus, BMSZ.Counting.Symmetric.Marked.Cartan.RegularAxes, BMSZ.Counting.Symmetric.Marked.Cartan.coordRay_unit, BMSZ.Counting.Symmetric.Marked.Cartan.coordRay_period}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.integral_on_axis, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_axes_deriv, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_regular, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_injective, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_unique, BMSZ.Counting.Symmetric.Marked.Cartan.complexFactor_add, BMSZ.Counting.Symmetric.Marked.Cartan.tensorFactor_add}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complexFactor_path, BMSZ.Counting.Symmetric.Marked.Cartan.monomial_differential, BMSZ.Counting.Symmetric.Marked.Cartan.complexFactor_unique, BMSZ.Counting.Symmetric.Marked.Cartan.complexFactor_lattice, BMSZ.Counting.Symmetric.Marked.Cartan.tensorFactor_at, BMSZ.Counting.Symmetric.Marked.Cartan.linear_tensorFactor, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_tensorFactor}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.plain_tensorFactor, BMSZ.Counting.Symmetric.Marked.Cartan.cover_tensorFactor, BMSZ.Counting.Symmetric.Marked.Cartan.cover_tensorFactor_deck}
+  \leanok
+  \uses{thm:am_ordered_roots}
+  For a numbered basis $B$ and an ordering $a$, a scalar
+  character of the complex diagonal group which is
+  complex differentiable at zero on each coordinate
+  exponential is given by a unique integral weight
+  $\beta$. Its value at the diagonal with entries $z_i$
+  is $\prod_i z_i^{\beta_{a(i)}}$. Its derivative on the
+  exponential of $td$ at $t=0$ is $\xi_a(\beta)(d)$
+  for every $d$ in the diagonal Lie algebra.
+  Pullback along the defining representation gives the
+  numbered lattice character on the actual linear and
+  unitary line groups. This holds on both unitary
+  sheets, with trivial value on the deck element.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A restriction $f$ to one coordinate exponential
+  satisfies $f(0)=1$ and $f(z+t)=f(z)f(t)$.
+  Translating the derivative $u=f'(0)$ gives
+  $f'(z)=f(z)u$. Hence $f(z)\exp(-zu)$ is constant.
+  The period $2\pi\mathrm{i}$ implies $u\in\mathbb Z$.
+  Factoring a diagonal element into the coordinate
+  exponentials using logarithms recovers the product
+  formula. The coordinate derivatives determine the
+  exponents, and every such product has them.
+  On a general exponential path the product is the
+  exponential of the sum. The numbered weight identity
+  identifies its linear coefficient with the transpose
+  inverse in (4.1). Finally, a line stabilizer acts on
+  each basis vector by its coordinate, so its defining
+  matrix lies in the complex diagonal group. The
+  projection on the determinant cover forgets exactly
+  the extra phase in this calculation. Empty products
+  include rank zero.
+\end{proof}
+\begin{theorem}[Compact averaging on the line groups]
+  \label{thm:am_compact_haar}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.right_of_left, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.top_haar_probability, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.commutative_target, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.topological_target, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.continuous_compact_map, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.compact_range, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.injective_compact_map}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.compact_source, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.compact_haar, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.countable_units, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.countable_torus, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.countable_cover, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.compact_inclusion, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_of_coordinates}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.torus_scalar, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lift_scalar, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.linear_scalar, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.unitary_scalar, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.plain_scalar, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.cover_scalar}
+  \leanok
+  \uses{thm:am_admissible,thm:am_matrix_compact}
+  Let $H$ be an ordinary coordinate torus, its unitary
+  determinant cover, or the line stabilizer in a numbered
+  adapted basis of a linear or unitary group or either
+  unitary sheet. Use the compact subgroup in coordinates,
+  included in $H$ by the corresponding group isomorphism.
+  This is a continuous injection with image the greatest
+  compact subgroup. The source is compact Hausdorff and
+  second countable, with a right invariant Borel probability
+  measure positive on nonempty opens. The group $H$ is
+  commutative with its given group topology.
+
+  A topologically simple strongly continuous Fréchet
+  action of $H$ with finite multiplicities of irreducible
+  types for this explicit compact map is one dimensional
+  and has a unique continuous character acting by scalars.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The units embed in $\mathbb C$. Pass second countability
+  through finite products and subspaces, retaining the
+  additional unit coordinate in the determinant cover.
+  Use the proved compactness and maximality of the
+  circle subgroup or its full inverse image. Normalize
+  Haar measure on the whole compact source. Left and
+  right translations coincide by commutativity.
+  The group equivalence and its continuous inverse
+  transport the topological group structure and the
+  compact range. Apply the central compact action
+  theorem with the Borel structure and this probability
+  measure. This argument places no independent measure
+  or continuity-of-inversion hypothesis on a matrix group.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
