@@ -4348,3 +4348,44 @@
   character algebra calculation. This construction of tensor
   products uses no centre theorem.
 \end{proof}
+
+\begin{lemma}[The sign and shift for a simple reflection]
+  \label{lem:av_simple_rho}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.not_split, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_triple, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_difference, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_self, BMSZ.Counting.Continuation.AV.Flag.Roots.reflected_positive_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_reverses, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_preserves, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_rho}
+  \leanok
+  \uses{lem:av_simple_lowering,lem:av_root_images,thm:av_absolute_height}
+  For every indecomposable positive root $\alpha$, the only
+  positive root reversed by its reflection is $\alpha$ itself.
+  In particular $\rho(H_\alpha)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Otherwise choose a different reversed positive root $\beta$
+  of least height. Pairing with a positive direction shows
+  $\beta(H_\alpha)>0$. The lowering bracket cannot vanish
+  since a primitive vector for the opposite triple would
+  have negative weight. Thus $\beta-\alpha$ is positive and
+  different from $\alpha$. Its reflection is negative,
+  for a positive image together with $-s_\alpha\beta$ would
+  decompose $\alpha$. This contradicts the choice of $\beta$.
+  Apply the reflection to the sum of positive roots.
+\end{proof}
+
+\begin{lemma}[The highest coefficient on a line]
+  \label{lem:av_highest_coefficient}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.highestCoefficient, BMSZ.Counting.Continuation.AV.Flag.Roots.empty_tail, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficient_one, BMSZ.Counting.Continuation.AV.Flag.Roots.top_central, BMSZ.Counting.Continuation.AV.Flag.Roots.top_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.top_borel_word, BMSZ.Counting.Continuation.AV.Flag.Roots.top_word, BMSZ.Counting.Continuation.AV.Flag.Roots.borel_polynomial, BMSZ.Counting.Continuation.AV.Flag.Roots.top_polynomial, BMSZ.Counting.Continuation.AV.Flag.Roots.character_polynomial}
+  \leanok
+  \uses{lem:av_split_basis,lem:av_borel_tail,thm:av_verma_pbw,thm:av_normalized_centre}
+  Take the empty coordinate of the shifted PBW basis for $\nu$.
+  On a central element this equals $\chi_\nu$. On each fixed
+  element of the enveloping algebra it is polynomial along
+  every affine line in the parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The empty coordinate annihilates the defining ideal. Hence
+  a final Borel factor acts by the Borel character. Expand in
+  the fixed unshifted basis obtained at $\rho$. Each term is
+  zero if the negative part is nonempty. Otherwise it is a
+  product of affine linear functions of the parameter.
+\end{proof}
