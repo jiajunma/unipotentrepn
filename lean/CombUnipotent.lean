@@ -3283,6 +3283,8 @@ import CombUnipotent.Annihilator.TranslationReduction
 import CombUnipotent.Annihilator.SingleDifference
 import CombUnipotent.Annihilator.ReflectedPartitions
 import CombUnipotent.Annihilator.WeightMultiplicity
+import CombUnipotent.Annihilator.OreAction
+import CombUnipotent.Annihilator.WeightSequence
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
