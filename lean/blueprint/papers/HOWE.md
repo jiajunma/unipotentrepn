@@ -74,6 +74,21 @@ completed tensor, OpenJoint.compare uses those surjections themselves.
 [Pair.howe_of_line](../../CombUnipotent/Howe/Line.lean) covers the
 one-dimensional oscillator independently of either condition.
 
+## Real coordinates and the two categories
+
+[Issue #389](https://github.com/jiajunma/unipotentrepn/issues/389) separates
+the [model comparison](../../CombUnipotent/Howe/RealModel.lean) from the
+[proof of closure and duality](../../CombUnipotent/Howe/RealTransport.lean).
+The comparison consists of the two group charts, a continuous linear
+equivalence intertwining the oscillator and the pullback conditions on
+objects. It contains no assertion about quotients or simple objects.
+The [smooth tower](../../CombUnipotent/Howe/SmoothTower.lean) uses identity
+coordinates at every allowed pair, including zero ranks. For a general
+[catalog](../../CombUnipotent/Howe/RealCatalog.lean) the two validity proofs
+select the covers. The atlas hypothesis identifies the objects in the
+chosen charts. This step still needs a comparison for any independently
+constructed catalog used to prove the packet theorem.
+
 ## Results on the native pair
 
 For either defining dimension zero,
