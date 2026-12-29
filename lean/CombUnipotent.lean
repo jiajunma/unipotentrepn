@@ -5422,6 +5422,7 @@ import CombUnipotent.Howe.CompactSourceUnitary
 import CombUnipotent.Howe.CompactFixed
 import CombUnipotent.Howe.OneSpace
 import CombUnipotent.Howe.FullRows
+import CombUnipotent.Howe.StepTwo
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
