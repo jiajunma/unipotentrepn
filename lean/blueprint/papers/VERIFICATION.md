@@ -421,6 +421,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RG2 | 997e5f6783 | 5 | 11 | Proved finiteness on the full Cartan dual using the coroot transport and finite tuples of signed roots. RootGeometry still requires regularity, a dominant shift, freeness and integral stabilizers. |
 | RG3 | 78f3d1853f | 4 | 9 | Proved regularity of the sum of positive roots and regular dominant root-lattice shifts for arbitrary complex weights. Freeness and integral stabilizers remain in RootGeometry. |
 | RG4 | a5b59c9203 | 3 | 6 | Proved reducedness and separation of positive root directions by Cartan products. Freeness and the integral stabilizer in RootGeometry still need the wall action. |
+| WST2 | 9043e5308a | 3 | 9 | Proved the stabilizer and regular freeness in the original group of permutations, using word deletion and finite descent. The comparison with affine reflections on the full weight space is in #28. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
