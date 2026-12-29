@@ -182,5 +182,13 @@ including the reverse inclusion and degree zero. For
 every classical space with the full compact group. The
 [matrix action theorem](../../CombUnipotent/Howe/MatrixAction.lean)
 applies to real linear unital multiplicative actions preserving
-adjoints. The Hom actions, mixed centralizers and identification
-of the raising and lowering terms on creation grades remain to be made.
+adjoints. [HomAction](../../CombUnipotent/Howe/HomAction.lean) applies
+it to both factors of the actual action on Hom. The
+[rectangular calculation](../../CombUnipotent/Howe/Rectangular.lean)
+and [mixed commutation](../../CombUnipotent/Howe/Mixed.lean) use
+rank one operators and bilinear adjunction. [CreationSpan](../../CombUnipotent/Howe/CreationSpan.lean)
+gives exact equality on the two eigenphases with the symbols of the
+opposite noncompact summand. The signed form, both signature blocks
+and zero spaces are retained. Realization of these symbols as the
+leading terms of differential operators on actual creation grades is
+part of [#63](https://github.com/jiajunma/unipotentrepn/issues/63).
