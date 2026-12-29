@@ -265,7 +265,10 @@ async def preview(workspace, out, revision, issue_bytes):
                 repeated = await hub.execute(item, actor)
                 check(repeated["id"] == item.payload["task_id"], "Idempotency failure")
             tasks = await hub.list_tasks()
-            check(len(tasks) == len(items), "Unexpected task count")
+            check(
+                len(tasks) == len(items) and {t["task_number"] for t in tasks} == {0, *issues},
+                "Task list differs from the open issues and coordination task",
+            )
             for t in tasks:
                 check(t["id"] == uid(t["task_number"]), "Issue to task mismatch")
                 check(not t["artifacts"] and not t["active_attempts"], "Unexpected execution")
@@ -275,6 +278,13 @@ async def preview(workspace, out, revision, issue_bytes):
             check(
                 edges == expected and len(edges) == len(graph["links"]) and not graph["deadlocks"],
                 "Unexpected dependency graph",
+            )
+            # TaskHub displays only endpoints of links, omitting independent tasks.
+            endpoints = {node for pair in expected for node in pair}
+            check(
+                len(graph["tasks"]) == len(endpoints)
+                and {t["id"] for t in graph["tasks"]} == endpoints,
+                "Dependency graph nodes differ from the expected endpoints",
             )
             check(not any(link["met"] for link in graph["links"]), "Unexpected evidence")
             check(

@@ -19,9 +19,10 @@ with the same key and checks that the second submission returns the same task.
 - [dependencies.tsv](snapshot/dependencies.tsv) lists the open prerequisites.
   `DEPENDENCIES_CLEAR` means only that none of them remains open. Review closed
   references against the hypotheses used in the proof.
-- [task-graph.json](snapshot/task-graph.json) records the graph returned by
-  TaskHub. The script compares every edge with the work table and checks the
-  input gate for every open issue.
+- [task-graph.json](snapshot/task-graph.json) contains only the endpoints
+  of dependency links. Independent tasks such as the historical #6 appear
+  in the full issue table. The script checks the complete task list and the
+  graph separately, then checks the input gate for every open issue.
 - [summary.json](snapshot/summary.json) gives the counts and the initialization
   status. If an unchecked entry already has a proof in the concordance
   (P or E), `review_before_assignment` lists it by issue. The corresponding
@@ -62,8 +63,9 @@ The [subspace argument](../../lean/CombUnipotent/Orbit/MaximalIsotropic.lean),
 [comparison with the inducing plane](../../lean/CombUnipotent/Theory/SiegelSplitPlane.lean)
 were subsequently merged in [687e3773](https://github.com/jiajunma/unipotentrepn/commit/687e3773442a82bd7a3f72157a7272e2ecf9ab6c).
 With the issue still unchecked at that revision, the preview flagged A-6.6
-for review. See [issue 6](https://github.com/jiajunma/unipotentrepn/issues/6)
-for its current state.
+for review. After [R125](https://github.com/jiajunma/unipotentrepn/blob/a88d4f22cbf496cf8969de88eb0566c7bd73d487/lean/blueprint/papers/replays.tsv#L1091-L1130)
+verified all 40 declarations, [issue 6](https://github.com/jiajunma/unipotentrepn/issues/6)
+was closed. The next import omitted its draft.
 
 ## Why the service could not start
 
