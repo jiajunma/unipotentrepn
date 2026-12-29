@@ -19,6 +19,7 @@ COLUMNS = (
     "check_started", "reference_replay_s", "target_matches", "type_sha256", "requested_qos",
     "provider", "transport", "complete", "external_turn_completed", "model_job_verified",
     "model_job_exit", "tool_calls", "first_token_ms", "site_submitted", "model_job_s",
+    "translation_policy", "requested_effort", "timeout_s", "reasoning_tokens",
 )
 
 

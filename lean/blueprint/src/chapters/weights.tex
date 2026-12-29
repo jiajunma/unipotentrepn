@@ -768,6 +768,34 @@ string. In the transposed diagram $\mu$ it is a column.
   of the symmetric Gram matrix are one.
 \end{proof}
 
+\begin{lemma}[Oriented representatives of the neutral half]
+  \label{lem:dual_oriented_frame}
+  \lean{BMSZ.Counting.DualGroup.ordered_top, BMSZ.Counting.DualGroup.ordered_flip_det, BMSZ.Counting.DualGroup.empty_wedge, BMSZ.Counting.DualGroup.ordered_both_signs, BMSZ.Counting.DualGroup.orient_diagonal}
+  \lean{BMSZ.Counting.DualGroup.UnitVolume, BMSZ.Counting.DualGroup.OrientedBasis, BMSZ.Counting.DualGroup.oriented_frame_exists, BMSZ.Counting.DualGroup.oriented_neutral_frame}
+  \lean{BMSZ.Counting.DualGroup.triple_cartan, BMSZ.Counting.DualGroup.paired_unitVolume, BMSZ.Counting.DualGroup.unitVolume_exists, BMSZ.Counting.DualGroup.oriented_triple, BMSZ.Counting.DualGroup.opposite_unitVolume}
+  \leanok
+  \uses{lem:dual_cartan_frame,lem:dual_flag_order,lem:dual_rows,prop:preferred_orientation}
+  Every triple in each of the ten dual models has a common Cartan
+  frame for $H$ and $H/2$. In the even orthogonal cases a normalized
+  volume exists, and any prescribed one can be realized by the
+  diagonal frame. This choice also works for any Lie algebra element
+  with an integral eigenbasis. In positive rank the exchange of one
+  pair realizes the opposite volume and negates that coordinate.
+  In rank zero the ordered basis has determinant one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the rows of the raising operator for the simultaneous frame.
+  For the even symmetric form put the partners in reverse order.
+  The antidiagonal matrix has normalized top pairing one by C04.
+  Any list with that top pairing forms a basis. Its transition
+  determinant from the ordered frame squares to one. For determinant
+  $-1$, the rank is positive and a single pair exchange corrects the
+  sign, preserving the Gram matrix and diagonal equations with the
+  adjusted coordinate. Apply the construction to the zero triple
+  to obtain an initial normalized volume.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
