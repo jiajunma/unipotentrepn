@@ -6981,6 +6981,15 @@ import CombUnipotent.AC.OrbitPullback
 import CombUnipotent.AC.OrbitProject
 import CombUnipotent.AC.OrbitInclude
 import CombUnipotent.AC.OrbitIsomorphism
+import CombUnipotent.AC.OrbitSmallSub
+import CombUnipotent.AC.OrbitSmallQuotient
+import CombUnipotent.AC.OrbitZero
+import CombUnipotent.AC.OrbitDifference
+import CombUnipotent.AC.OrbitScalarIndex
+import CombUnipotent.AC.OrbitSpan
+import CombUnipotent.AC.OrbitSpanComposition
+import CombUnipotent.AC.OrbitElementary
+import CombUnipotent.AC.OrbitCompareUnique
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
