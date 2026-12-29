@@ -2610,6 +2610,7 @@ import CombUnipotent.Theory.FamilyDiagrams
 import CombUnipotent.Theory.GoodCoinvariantClassification
 import CombUnipotent.Theory.GoodCoinvariantJoint
 import CombUnipotent.Theory.GoodCoinvariantLength
+import CombUnipotent.Howe.SeriesMembership
 import CombUnipotent.Theory.GoodCoinvariantQuotient
 import CombUnipotent.Theory.GoodCoinvariantRelation
 import CombUnipotent.Theory.GoodCoinvariantScoped

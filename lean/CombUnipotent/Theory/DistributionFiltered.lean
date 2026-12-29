@@ -5,8 +5,8 @@ import CombUnipotent.Theory.DistributionTransport
 
 namespace BMSZ.Theory.CharacterSpace
 open BMSZ.Theory
-open Langlands (pull)
-open UnitaryLift (ShortExact)
+open BMSZ.Theory.Langlands (pull)
+open BMSZ.Theory.UnitaryLift (ShortExact)
 
 namespace Filtration
 
