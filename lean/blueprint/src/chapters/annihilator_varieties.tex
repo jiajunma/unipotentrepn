@@ -856,6 +856,135 @@
   separate obligations in \#157 and \#155.
 \end{proof}
 
+\begin{lemma}[A criterion using only the set of weights]
+  \label{lem:av_finite_support}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mean_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_ceiling, BMSZ.Counting.Continuation.AV.Flag.Roots.zero_mean_direction, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_of_weyl_weights}
+  \leanok
+  \uses{lem:av_highest_basis,lem:av_weight_linkage,lem:av_finite_weyl,lem:av_regular_shift,lem:av_orbit_average}
+  A simple highest weight quotient with Weyl-stable set of
+  simultaneous weights is finite dimensional. No bound on
+  weight multiplicities is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a regular dominant integral direction $q$ by shifting
+  zero. Scale the associated Cartan direction by the sum of the
+  reciprocals of the positive pairings with $q$. The resulting
+  $H$ has $\Re\alpha(H)\geq 1$ for every positive root. The sum
+  $\sum_{w\in W}\Re(w\mu)(H)$ vanishes by Weyl averaging.
+  This also works with no roots, when $H=0$.
+
+  If $\delta$ is the highest weight, negative generation gives
+  $\Re\mu(H)\leq b=\Re\delta(H)$ for every weight. Apply this
+  bound to the entire Weyl orbit. The nonnegative differences
+  $b-\Re(w\mu)(H)$ have sum $|W|b$, so each weight has real
+  part at least $b-|W|b$ on $H$. Now apply the negative word
+  length bound of Lemma~\ref{lem:av_highest_basis}.
+\end{proof}
+
+\begin{lemma}[The two ends of a root string]
+  \label{lem:av_root_string}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.commutator_stable, BMSZ.Counting.Continuation.AV.StringOperator.sl2_step, BMSZ.Counting.Continuation.AV.StringOperator.string_weight}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.commute_powers, BMSZ.Counting.Continuation.AV.StringOperator.primitive_above}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.primitive_string, BMSZ.Counting.Continuation.AV.StringOperator.opposite_power}
+  \leanok
+  Suppose $[E,F]=H$, $[H,E]=2E$ and $[H,F]=-2F$ on a complex
+  vector space. If $x\ne0$ has weight $m\in\mathbb N$ and a
+  power of $E$ kills $x$, then for some $k\geq0$ the vector
+  $F^{k+m}E^kx$ of weight $-m$ is nonzero. If $Ex=0$ then
+  $EF^{m+1}x=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commuting $H$ past a power shifts the eigenvalue by the
+  exponent times the root. Take the last nonzero $v=E^kx$,
+  of weight $r=m+2k$. Induction gives
+  $EF^{j+1}v=(j+1)(r-j)F^jv$. Thus the first $r+1$ vectors
+  starting with $v$ are nonzero and the next is killed by $E$.
+  Use $k+m\leq r$. An operator killing $v$ whose commutator
+  with $F$ kills each $F^jv$ kills the full string by induction.
+
+  More generally the subspace of vectors killed by some power
+  of $A$ is stable under $B$ if stable under $[A,B]$. Induct
+  on the exponent, using $ABx=[A,B]x+BAx$.
+\end{proof}
+
+\begin{lemma}[Iterated commutators and reversed strings]
+  \label{lem:av_string_stability}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.ad_string_stable, BMSZ.Counting.Continuation.AV.StringOperator.generated_stable, BMSZ.Counting.Continuation.AV.StringOperator.reverse_string}
+  \leanok
+  \uses{lem:av_root_string}
+  If the commutator of $A$ with $g(y)$ is $g(Dy)$, with $g(0)=0$,
+  then $g(y)$ preserves the locally nilpotent subspace of $A$
+  whenever $D^ny=0$. Stability for algebra generators suffices
+  for the full algebra. The reversed triple $(-H,F,E)$ also
+  satisfies the three root string relations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Descend along the commutators, starting at the zero operator
+  and using Lemma~\ref{lem:av_root_string}. Scalars, sums and
+  products preserve any common invariant subspace. The reversed
+  relations follow by antisymmetry and linearity.
+\end{proof}
+
+\begin{lemma}[Local nilpotence in a simple representation]
+  \label{lem:av_root_nilpotent}
+  \lean{BMSZ.Counting.Continuation.AV.gen_commutator, BMSZ.Counting.Continuation.AV.locally_nilpotent_stable, BMSZ.Counting.Continuation.AV.root_nilpotent}
+  \leanok
+  \uses{lem:av_string_stability,lem:av_inner_reflection}
+  Let $[h,x]=cx$ with $c\ne0$. If some power of $x$ kills a
+  nonzero vector in a simple module, $x$ acts locally
+  nilpotently on that module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The commutator with the action of $x$ agrees on generators
+  with the action of $\operatorname{ad}x$. This adjoint operator
+  is nilpotent. Lemma~\ref{lem:av_string_stability} makes the
+  locally nilpotent subspace invariant under the enveloping
+  algebra. Simplicity then gives the claim.
+\end{proof}
+
+\begin{lemma}[Other positive roots on a simple string]
+  \label{lem:av_simple_lowering}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.bracket_off_simple, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_projection, BMSZ.Counting.Continuation.AV.Flag.Roots.kills_highest, BMSZ.Counting.Continuation.AV.Flag.Roots.kills_off_simple}
+  \leanok
+  \uses{lem:av_root_nilpotent,lem:av_verma_generator,lem:av_borel_sign,lem:av_distinct}
+  If $v$ satisfies the Verma relations and $\alpha$ is simple,
+  each positive root vector of root $\beta\ne\alpha$ kills
+  $F_\alpha^k v$ for every $k\geq0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection from the Borel to the Cartan kills the positive
+  root vectors since they are brackets with half the coroot.
+  This proves the case $k=0$. A nonzero bracket with $F_\alpha$
+  has root $\beta-\alpha$. This root cannot be negative, as then
+  $\alpha$ would be decomposable. It cannot equal $\alpha$ since
+  $2\alpha$ is not a root. Commute past the first lowering factor
+  and apply induction to both terms.
+\end{proof}
+
+\begin{lemma}[Cyclic vectors and generation by involutions]
+  \label{lem:av_string_generators}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.simple_cyclic, BMSZ.Counting.Continuation.AV.StringOperator.zero_power_mem, BMSZ.Counting.Continuation.AV.StringOperator.preserved_by_generators}
+  \leanok
+  Every nonzero vector in a simple representation generates it.
+  A vector killed by a power of an operator belongs to its
+  generalized zero eigenspace. For an action generated by
+  involutions, stability under those generators implies stability
+  under the group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The range of evaluation at the vector is a nonzero invariant
+  subspace. Use the killing exponent in the generalized
+  eigenspace criterion. The elements preserving a predicate in
+  both directions form a subgroup. It contains the generators,
+  since a second application of a generator undoes the first.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -3694,4 +3823,182 @@
   generalized weights disappear, so the projection already
   comes from the desired subspace. Identify the kernel by
   restriction and apply rank-nullity inductively.
+\end{proof}
+
+\begin{lemma}[Tensor action in a new basis]
+  \label{lem:av_tensor_basis}
+  \lean{BMSZ.Counting.Continuation.AV.TensorCoordinates.collect, BMSZ.Counting.Continuation.AV.TensorCoordinates.changeBasis, BMSZ.Counting.Continuation.AV.TensorCoordinates.collect_coord, BMSZ.Counting.Continuation.AV.TensorCoordinates.resolve, BMSZ.Counting.Continuation.AV.TensorCoordinates.contraction, BMSZ.Counting.Continuation.AV.TensorCoordinates.expand, BMSZ.Counting.Continuation.AV.TensorCoordinates.transport, BMSZ.Counting.Continuation.AV.Products.tuple, BMSZ.Counting.Continuation.AV.Products.given_coordinates, BMSZ.Counting.Continuation.AV.Products.tuple_action, BMSZ.Counting.Continuation.AV.Products.finite_coordinates, BMSZ.Counting.Continuation.AV.Products.cartan_finite}
+  \leanok
+  \uses{def:av_blocks,lem:av_general_cartan}
+  For a tensor realization supplied in any basis, the product
+  rule on generators holds in every basis of the finite
+  factor. Local finiteness for the Borel in the second factor
+  implies local finiteness for the Cartan on the product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Contract the finite factor against an arbitrary linear form.
+  Expanding by a second basis and reversing the two finite sums
+  leaves the contraction unchanged. Apply this also to the
+  composite of the form with the action of a Lie algebra element.
+  Finally sum finite stable spaces of the finitely many vector
+  coordinates and take all tuples in this sum.
+\end{proof}
+
+\begin{proposition}[Two filtrations of a tensor product]
+  \label{prop:av_tensor_layers}
+  \lean{BMSZ.Counting.Continuation.AV.Products.prefix, BMSZ.Counting.Continuation.AV.Products.prefix_zero, BMSZ.Counting.Continuation.AV.Products.prefix_full, BMSZ.Counting.Continuation.AV.Products.prefix_le, BMSZ.Counting.Continuation.AV.Products.leading_coord, BMSZ.Counting.Continuation.AV.Products.coord_layer, BMSZ.Counting.Continuation.AV.Products.prefix_stable, BMSZ.Counting.Continuation.AV.Products.prefix_sum, BMSZ.Counting.Continuation.AV.Products.prefix_dim, BMSZ.Counting.Continuation.AV.Products.tensor_multiplicity}
+  \leanok
+  \uses{lem:av_tensor_basis,lem:av_shift_exact}
+  Suppose the simple modules have diagonalizable Cartan action
+  with finite weight multiplicities. For a Borel-locally finite
+  one of them, the sum of the $\mu$-multiplicities over the
+  composition factors of its tensor product equals the sum
+  of its $(\mu-\beta)$-multiplicities for the weights $\beta$
+  of the finite factor, repeated with multiplicity.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Filter the tuples by the allowed initial segment of the
+  triangular basis. The last coordinate projects onto the
+  second factor with scalar shift the corresponding diagonal
+  weight. The preceding segment is the kernel. Add the
+  dimensions of generalized weight spaces along these
+  layers and along the given composition series, starting
+  in both cases with the zero subspace.
+\end{proof}
+
+\begin{lemma}[Injectivity of the formal character]
+  \label{lem:av_character_faithful}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.finite_factor, BMSZ.Counting.Continuation.AV.Standards.head_occurs, BMSZ.Counting.Continuation.AV.Standards.simple_discrete, BMSZ.Counting.Continuation.AV.Standards.top_value, BMSZ.Counting.Continuation.AV.Standards.vanishes_below, BMSZ.Counting.Continuation.AV.Standards.faithful_character}
+  \leanok
+  \uses{thm:av_all_weights,thm:av_verma_pbw,lem:av_verma_profile}
+  In each supplied Verma system the simple objects have a
+  weight basis with finite multiplicities. The formal character
+  on the complexified Grothendieck group is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every simple class occurs in a Verma series. Weight projection
+  bounds its multiplicities by the finite Verma multiplicities.
+  In a putative finite linear relation choose a highest weight
+  maximizing the real part at the positive Cartan element.
+  The corresponding character takes value one there and every
+  other term vanishes, even when more than one weight gives
+  the maximum.
+\end{proof}
+
+\begin{theorem}[Tensor identity for all complex parameters]
+  \label{thm:av_tensor_identity}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.translations, BMSZ.Counting.Continuation.AV.Flag.Roots.shifts, BMSZ.Counting.Continuation.AV.Flag.Roots.shifts_single, BMSZ.Counting.Continuation.AV.Flag.Roots.shifts_sum, BMSZ.Counting.Continuation.AV.Standards.normalized_shifts, BMSZ.Counting.Continuation.AV.Standards.character_irr, BMSZ.Counting.Continuation.AV.Standards.tensor_character, BMSZ.Counting.Continuation.AV.Standards.shifted_profile, BMSZ.Counting.Continuation.AV.Standards.tensor_identity}
+  \leanok
+  \uses{prop:av_tensor_layers,lem:av_character_faithful,lem:av_verma_profile}
+  Tensor product on the Grothendieck group translates the
+  character by the actual weights of the finite factor.
+  Thus $[F]\cdot[M(\nu)]=\sum_{\beta}[M(\nu+\beta)]$
+  for all $\nu$, with multiplicities and the same
+  Harish-Chandra shift on both sides.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Act on arbitrary functions on weights by the group algebra
+  of the allowed lattice. Evaluation at $\mu$ after translation
+  by $\beta$ reads the original value at $\mu-\beta$.
+  The comparison of filtrations gives the intertwining relation
+  on the simple basis. Extend linearly and use the partition
+  formula on the Verma classes. The two multiplicities count
+  partitions of the same element $\nu+\beta-\mu$. Injectivity
+  removes the character map.
+\end{proof}
+
+\begin{theorem}[The character algebra and coherent Verma families]
+  \label{thm:av_coherence}
+  \lean{BMSZ.Counting.Continuation.AV.descend_generator, BMSZ.Counting.Continuation.AV.action_descent, BMSZ.Counting.Continuation.AV.Standards.module_law, BMSZ.Counting.Continuation.AV.Standards.verma_coherent, BMSZ.Counting.Continuation.AV.Standards.triangular_centre, BMSZ.Counting.Continuation.AV.Standards.highest_characters, BMSZ.Counting.Continuation.AV.Standards.verma_basis, BMSZ.Counting.Continuation.AV.Standards.evaluate_regular}
+  \leanok
+  \uses{thm:av_tensor_identity,thm:av_verma_families,thm:av_all_weights,thm:av_root_geometry}
+  For each supplied system the tensor operators descend to
+  the character algebra. Under the centre orbit criterion the
+  Verma functions are coherent. The centre theorem alone yields
+  the three highest weight character inputs. With the
+  virtual orbit characters we obtain the basis of (3.4)
+  and bijectivity of evaluation at every regular parameter.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The image of the injective character map is stable under
+  the generating characters. Close under addition, products
+  and scalars. Each resulting operator pulls back uniquely
+  and all algebra identities follow after applying the
+  character map. Use finite character invariance and the
+  tensor identity for the coherent equations. Apply the
+  preceding classification and triangularity results and the
+  regular evaluation argument.
+\end{proof}
+
+\begin{theorem}[The normalized central character]
+  \label{thm:av_normalized_centre}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.vector_ne, BMSZ.Counting.Continuation.AV.Flag.Roots.central_line, BMSZ.Counting.Continuation.AV.Flag.Roots.scalar_iff, BMSZ.Counting.Continuation.AV.Flag.Roots.canonical, BMSZ.Counting.Continuation.AV.Flag.Roots.character_unique, BMSZ.Counting.Continuation.AV.Flag.Roots.canonical_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_iff, BMSZ.Counting.Continuation.AV.Standards.from_orbits, BMSZ.Counting.Continuation.AV.Standards.basis_from_orbits}
+  \leanok
+  \uses{thm:av_verma_pbw,thm:av_coherence}
+  For every complex $\nu$ there is exactly one character of
+  the centre for which $z-\chi_\nu(z)$ belongs to the left
+  ideal of the Verma module of highest weight $\nu-\rho$.
+  Hence the centre theorem is equivalent to its Weyl orbit
+  criterion. Under this criterion the highest character
+  inputs hold. With root geometry and orbit characters one
+  gets (3.4) for the resulting canonical system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the actual quotient the image of the unit is nonzero by
+  properness. Every central element preserves the highest line.
+  Its scalar on that line is unique. Apply the linear action
+  to the highest vector to check that the scalars form an
+  algebra homomorphism. The defining ideal of the quotient is
+  exactly the kernel of evaluation on this vector. No
+  regularity, integrality or orbit criterion is used to
+  construct the character.
+\end{proof}
+
+\begin{theorem}[The simple skeleton and Verma presentations]
+  \label{thm:av_skeleton}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.generated_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.presented_belongs, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_belongs, BMSZ.Counting.Continuation.AV.Flag.Roots.transfer_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.same_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.skeleton, BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_label, BMSZ.Counting.Continuation.AV.Flag.Roots.presentations, BMSZ.Counting.Continuation.AV.Flag.Roots.presentations_of_finite}
+  \leanok
+  \uses{lem:av_ad_finite,thm:av_verma_pbw,lem:av_unique_head,prop:av_ordered}
+  Every cyclic highest weight quotient belongs to the enlarged
+  highest weight category. The simple objects admit a skeleton
+  indexed by all normalized complex weights. For any prescribed
+  skeleton, composition series of the actual Verma quotients
+  suffice to construct the full system of standard objects.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a vector $uv$ generated by a highest vector $v$, choose
+  a finite-dimensional adjoint-stable space containing $u$.
+  Its image on $v$ is Borel-stable by the product rule and
+  the Borel eigenvalue of $v$. Choose one simple quotient
+  at each weight. Exhaustion follows by producing a highest
+  vector and comparing cyclic quotients. If two chosen
+  objects are isomorphic, their weights dominate one another
+  and hence coincide. The natural quotient realizes the
+  required standard object with the specified kernel.
+\end{proof}
+
+\begin{lemma}[Uniqueness of the composition multiset]
+  \label{lem:av_series_unique}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.cartan_finite, BMSZ.Counting.Continuation.AV.class_perm, BMSZ.Counting.Continuation.AV.Standards.composition_profile, BMSZ.Counting.Continuation.AV.Standards.unique_series, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_of_series}
+  \leanok
+  \uses{thm:av_skeleton,lem:av_character_faithful,lem:av_shift_exact}
+  In a supplied system any two composition series of a
+  Borel-locally finite module give the same list of labels
+  up to permutation. Consequently existence of composition
+  series on the category implies the finite length assertion
+  including uniqueness.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The common generalized Cartan weight multiplicities are the
+  two formal characters. Apply injectivity and read each
+  coordinate of the simple basis. For the final assertion
+  first construct the system from the available Verma series.
 \end{proof}
