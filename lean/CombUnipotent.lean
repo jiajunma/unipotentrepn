@@ -920,6 +920,12 @@ import CombUnipotent.Symmetric.MarkedComplexify
 import CombUnipotent.Symmetric.MarkedRealNormalizer
 import CombUnipotent.Symmetric.MarkedRealNilpotent
 import CombUnipotent.Symmetric.MarkedRealFormAV
+import CombUnipotent.Symmetric.MarkedConjugation
+import CombUnipotent.Symmetric.MarkedStableIntersection
+import CombUnipotent.Symmetric.MarkedLinearLie
+import CombUnipotent.Symmetric.MarkedRealCentralizer
+import CombUnipotent.Symmetric.MarkedFormAdjoint
+import CombUnipotent.Symmetric.MarkedUnitaryLie
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
