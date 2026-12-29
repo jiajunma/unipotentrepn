@@ -802,6 +802,61 @@
   choices of phase. All other cases are the stated restrictions.
 \end{proof}
 
+\section{Matched rotation modes on the original space}
+
+\begin{lemma}[Fourier coefficient of a translated function]
+  \label{lem:jams_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.periodic_circle_map, BMSZ.Theory.Paper.JAMS.RankTwo.periodic_circle_product, BMSZ.Theory.Paper.JAMS.RankTwo.character_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.nonzero_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.cancel_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.frequency_norm_bound, BMSZ.Theory.Paper.JAMS.RankTwo.frequency_additive, BMSZ.Theory.Paper.JAMS.RankTwo.translate_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shifted_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.eigen_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.frequencyForm}
+  \leanok
+  A continuous complex function on $\mathbb R/T\mathbb Z$, $T>0$,
+  nonzero at the identity, has a nonzero Fourier coefficient.
+  With Haar probability measure and the weight $\chi_{-n}$, the
+  coefficient of the translate $t\mapsto f(s+t)$ is $\chi_n(s)$
+  times the coefficient of $f$. This functional is continuous for
+  the sup norm and takes $\chi_n c$ to $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If every coefficient vanished, the Fourier series would be
+  absolutely summable with sum zero at the identity. The translation
+  formula follows by invariance of the integral and cancellation of
+  opposite characters. Each character has modulus one. A continuous
+  periodic homomorphism descends to the circle by the interval lift.
+\end{proof}
+
+\begin{theorem}[Matched modes]
+  \label{thm:jams_matched_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.circleCoefficient, BMSZ.Theory.Paper.JAMS.RankTwo.vector_covariance, BMSZ.Theory.Paper.JAMS.RankTwo.dual_covariance}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_lift, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_joint, BMSZ.Theory.Paper.JAMS.RankTwo.circle_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.matched_mode}
+  \leanok
+  Let $\pi$ be an action with continuous operators and continuous
+  orbits on a nonzero complex Fr\'echet space. For a continuous
+  one-parameter subgroup $k$ with period $2\pi$ there exist an integer
+  $n$, a vector $w$ and a continuous linear functional $\lambda$ with
+  $\lambda(w)\ne0$ and
+  \[
+     \pi(k(t))w=e^{int}w,\qquad
+     \lambda(\pi(k(t))v)=e^{int}\lambda(v).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separate a nonzero vector $v$ by a functional $\ell$. Apply
+  Lemma~\ref{lem:jams_frequency} to $\ell(\pi(k(t))v)$. The compact
+  average of $\pi(k(t))v$ against $\chi_{-n}$ exists in the given
+  space. Its value $w$ has $\ell(w)\ne0$, and testing against all
+  continuous linear functionals proves its transformation law.
+  Define $\lambda$ by taking the same Fourier coefficient of
+  $\ell(\pi(k(t))\,\cdot\,)$. Joint continuity on the circle gives a
+  continuous map into the space of continuous functions. Thus
+  $\lambda$ is continuous, transforms by $\chi_n$, and agrees with
+  $\ell$ on $w$. The argument includes $n=0$.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
