@@ -1,0 +1,64 @@
+\chapter{From real velocities to the matrix differential}
+\label{chap:jams_real_paths}
+
+Issue \#488 links the real Lie action to the path test on the same space. Write
+$m(g)=r(T(g))$ for the defining matrix, where $T$ is a homomorphism into a
+finite-dimensional normed real algebra and $r$ is real-linear. Let $j$ be an
+additive map from a real Lie algebra $R$ to the complex matrix Lie algebra. The
+prescribed velocity $v(x)$ satisfies $r(v(x))=j(x)$ as a matrix.
+
+\begin{lemma}[Entrywise velocities and spanning]
+  \label{lem:jtr_vel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_entries_velocity, BMSZ.Theory.Paper.JAMS.Family.real_directions_span, BMSZ.Theory.Paper.JAMS.Family.real_velocity_span}
+  \leanok
+  \uses{def:jd_paths, def:jx_pair}
+  The derivative of a represented curve with velocity $v$ has entries
+  $r(v)_{ab}$. Suppose every $v(x)$ is realized by a continuous one-parameter
+  subgroup. If the pair expansion for $j$ is bijective, these path directions
+  span the complex Lie algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real-linear functional extracting one entry after applying $r$ is
+  continuous by finite dimensionality. Compose it with the curve to compute the
+  derivative. Thus each $j(x)$ belongs to the set of directions. Surjectivity of
+  the pair expansion writes every complex element as the sum of two such
+  directions with coefficients $1$ and $i$.
+\end{proof}
+
+\begin{lemma}[All scalar tests]
+  \label{lem:jtr_paths}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.differentiates_of_real}
+  \leanok
+  \uses{lem:jtr_vel}
+  Assume a real Lie action $d$ has the required scalar derivatives along all
+  one-parameter subgroups, with velocity $v(x)$ and operator $d(x)$ on each one.
+  Any enveloping action extending $d$ on $j$ then satisfies the original
+  differentiation test for $m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each subgroup choose the real generator supplied by the hypothesis. Use its
+  image under $j$ for the entrywise derivative. Replace the corresponding
+  enveloping generator by the real operator in every scalar test.
+\end{proof}
+
+\begin{theorem}[Unique differentiated action]
+  \label{thm:jtr_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unique_differential_of_real}
+  \leanok
+  \uses{lem:jtr_paths, thm:jx_enveloping, thm:jd_unique}
+  Under both sets of hypotheses, assume that $j$ respects real scalars and Lie
+  brackets and the action space is polynormable over $\mathbb C$. There exists a
+  unique complex enveloping action satisfying the original differentiation test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend the real action using the pair coordinates. The previous calculation
+  supplies every test. The spanning result gives uniqueness among all actions
+  satisfying these tests, even if they were constructed without the chosen real
+  generators.
+\end{proof}
+
+A use of this theorem still has to exhibit the real Lie action and both path
+comparisons. No annihilator condition is used here.
