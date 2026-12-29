@@ -5612,6 +5612,7 @@ import CombUnipotent.Howe.SobolevDoubling
 import CombUnipotent.Howe.SobolevResidual
 import CombUnipotent.Howe.CompactJetRange
 import CombUnipotent.Howe.CompactJetRows
+import CombUnipotent.Howe.ModeratePair
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
