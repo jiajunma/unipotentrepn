@@ -7560,6 +7560,15 @@ import CombUnipotent.AC.ReesRestrictedLayer
 import CombUnipotent.AC.ReesLatticeCuts
 import CombUnipotent.AC.ReesLatticeValue
 import CombUnipotent.AC.ReesSingleLattice
+import CombUnipotent.AC.ReesSpecialRange
+import CombUnipotent.AC.ReesSpecialKernel
+import CombUnipotent.AC.ReesSpecialPreimage
+import CombUnipotent.AC.ReesSpecialRangeIso
+import CombUnipotent.AC.ReesSpecialQuotientIso
+import CombUnipotent.AC.ReesClearingMap
+import CombUnipotent.AC.ReesSpecialSequence
+import CombUnipotent.AC.ReesShiftPower
+import CombUnipotent.AC.ReesLatticeComparison
 import CombUnipotent.AC.ReesPowers
 import CombUnipotent.AC.ReesInvariant
 import CombUnipotent.AC.ReesMembership
