@@ -3586,3 +3586,45 @@
   retaining positive length. Extend by linearity and by the
   left ideal span induction.
 \end{proof}
+
+\begin{theorem}[Verma monomials at every parameter]
+  \label{thm:av_verma_pbw}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.nonempty_upper, BMSZ.Counting.Continuation.AV.Flag.Roots.tail_relation, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_eq_tails, BMSZ.Counting.Continuation.AV.Flag.Roots.no_constant, BMSZ.Counting.Continuation.AV.Flag.Roots.split_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.proper, BMSZ.Counting.Continuation.AV.Flag.Roots.lowerVector, BMSZ.Counting.Continuation.AV.Flag.Roots.multiplicities, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_span, BMSZ.Counting.Continuation.AV.Flag.Roots.counts_toList, BMSZ.Counting.Continuation.AV.Flag.Roots.verma_pbw, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_exists}
+  \leanok
+  \uses{lem:av_borel_tail,lem:av_split_basis,def:av_pbw_verma}
+  The presentation ideal consists precisely of the span of the
+  words with a nonempty Borel tail. It is proper for every
+  parameter. Every cyclic realization with exactly this relation
+  ideal has a basis indexed by all nonnegative exponents on the
+  specified negative root vectors (\#157). A simple quotient
+  exists at every weight.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The last letter of each nonempty Borel tail is a relation.
+  This gives the reverse inclusion. The complementary coordinates
+  on words with empty Borel tail annihilate the whole ideal and
+  detect each negative word separately. This gives properness
+  and independence in any realization. The images of the basis
+  span by cyclicity. Reindex the multisets by their counts
+  and take a maximal submodule in the nonzero cyclic module.
+\end{proof}
+
+\begin{proposition}[The denominator of the actual Verma character]
+  \label{prop:av_absolute_numerator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.ordinary_profile, BMSZ.Counting.Continuation.AV.Flag.Roots.ordinary_delta, BMSZ.Counting.Continuation.AV.Standards.verma_numerator, BMSZ.Counting.Continuation.AV.Standards.character_moment, BMSZ.Counting.Continuation.AV.Standards.order_by_slices}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_verma_profile,prop:av_character_terms,prop:av_orbit_order}
+  The normalized character of any Verma presentation has finite
+  weight multiplicities and denominator product equal to the
+  delta function at its parameter. The character interpretation
+  of (3.10) follows using the coherent bases. Its first degree
+  is the orbital codimension with the primitive orbit, slice
+  and graded leading term inputs.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Supply the monomial basis for the chosen realization in the
+  partition formula and the finite differences. Substitute this
+  identity in the coherent expansion and the degree argument.
+\end{proof}
