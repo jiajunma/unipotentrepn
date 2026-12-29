@@ -286,7 +286,10 @@ and indentation. Ambiguous declaration boundaries and block comments need
 separate review. The legacy series is attributed from its publication record
 without rewriting history. For later proofs the Git audit also checks the
 author, client trailer, declaration name, introduction in the patch and
-content at the named revision. Kimi totals combine both Kimi clients. A
+content at the named revision. When a module moves during integration, the
+original commit must identify one Lean source in the same scope. Its full
+theorem, including the statement, must match the current declaration exactly.
+An ambiguous move fails the audit. Kimi totals combine both Kimi clients. A
 successful repair belongs to the final author, and the first client stays
 in the ledger. This measure covers accepted proof code and excludes the
 mathematical plan, statement, infrastructure and unused drafts.

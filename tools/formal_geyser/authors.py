@@ -58,6 +58,7 @@ def check_git(root, row, path, name, cache):
             cache[args] = subprocess.check_output(["git", *args], cwd=root, text=True)
         return cache[args]
 
+    original = path
     if row["series"] != "legacy100":
         read_git("merge-base", "--is-ancestor", commit, "HEAD")
         author, address, message = read_git("show", "-s", "--format=%an%n%ae%n%B", commit).split("\n", 2)
@@ -66,12 +67,33 @@ def check_git(root, row, path, name, cache):
         check("FG-Client: " + client in message.splitlines(), "Wrong route for " + name)
         check(re.search(r"(?<![\w'])" + re.escape(name) + r"(?![\w'])", message),
               "Declaration missing from commit message for " + name)
-        patch = read_git("diff", "--no-ext-diff", "--no-color", "-U0", commit + "^", commit,
-                         "--", str(path))
+        def patch_for(file):
+            return read_git("diff", "--no-ext-diff", "--no-color", "-U0", commit + "^", commit,
+                            "--", str(file))
+
+        patch = patch_for(path)
+        if not patch and not read_git("ls-tree", "--name-only", commit, "--", str(path)):
+            # A concurrent proof may have taken this module name before integration.
+            # Only follow an unambiguous single-file translation in the same scope.
+            files = read_git("diff", "--no-renames", "--name-only", "-z", "--diff-filter=AM",
+                             commit + "^", commit, "--", "lean/CombUnipotent").split("\0")
+            sources = [Path(f) for f in files if f.endswith(".lean")]
+            check(len(sources) == 1, "Ambiguous original file for " + name)
+            original = sources[0]
+            module = ".".join(original.with_suffix("").parts[1:])
+            check(original.parent == path.parent and any(
+                module.startswith(prefix) and ID.fullmatch(module[len(prefix):])
+                and row["declaration"].startswith(ns) for prefix, ns in SCOPES),
+                "Original module outside scope for " + name)
+            patch = patch_for(original)
         check(re.search(r"^\+theorem " + re.escape(name) + r"(?=\s)", patch, re.M),
               "Commit does not introduce " + name)
-    source = read_git("show", commit + ":" + str(path))
+    source = read_git("show", commit + ":" + str(original))
     reviewed = proof_record(source, name)
+    if original != path:
+        moved = proof_record((root / path).read_text(encoding="utf8"), name)
+        check(reviewed["theorem_sha256"] == moved["theorem_sha256"],
+              "Changed declaration after move for " + name)
     check(reviewed["proof_sha256"] == row["proof_sha256"]
           and reviewed["proof_lines"] == int(row["proof_lines"]), "Commit mismatch for " + name)
 

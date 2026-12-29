@@ -48,6 +48,8 @@ In the first case $S_1$ and in the second $S_2$ are orthogonal involutions on a 
 
 ## D3. Deformations inside the Cartan slice
 
+The [paired cyclic modules of I4](insertion.md#i4-a-single-exceptional-deformation) handle both exceptional blocks in one construction. We give the small matrices separately for the range of 9.5.
+
 We exhibit a path $x_i(s)$ in $\mathfrak p$ for each surviving flag, with $x_i(0)=x$, and compute its zero-primary part for $s\ne0$. We keep three questions separate. The **induced map on the middle of the limiting flag**, the **zero-primary part for nonzero $s$**, and the **limiting grading on that zero-primary part** need not be read from the same subquotient of the original chain. The signed calculation must use the second.
 
 **Every ordinary block of length $d\ge2$ that contributes all its bottoms.** Use

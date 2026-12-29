@@ -1,0 +1,91 @@
+\chapter{The annihilator in the four type A rows}
+\label{chap:jams_type_a_ideal}
+
+We apply the full-center theorem to the type A case of JAMS (2.1) and (2.2),
+pp.\ 4--5. The representation space, topology and matrix map stay fixed
+throughout.
+
+\begin{theorem}[The stable ideal on the linear algebra]
+  \label{thm:js_greatest}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_greatest, BMSZ.Theory.Paper.JAMS.Family.linear_unique_maximal, BMSZ.Theory.Paper.JAMS.Family.linear_covered_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_adjoint_preserves}
+  \leanok
+  \uses{thm:ji_kernel, thm:jams_duflo, prop:jams_full_kernel, lem:ji_sheets}
+  Let $l$ have length $n$ and put $U=U(\mathfrak{gl}_n(\mathbb C))$. Write
+  $\chi_l$ for the character obtained from the standard flag. The maximal proper
+  two-sided ideal $M_l$ over $\chi_l$ is greatest among proper stable ideals
+  containing the kernel of (2.1). It is the unique maximal member of this family.
+  Membership in $M_l$ is preserved in both directions by the adjoint group,
+  including the adjoint action of the determinant cover.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The central kernel computed on the cyclic vector is the full kernel of
+  $\chi_l$. Apply the full-center comparison on this very algebra. The greatest
+  member contains every maximal member, so maximality forces equality. Use
+  stability for the group element and its inverse. The two lifts of a matrix
+  induce the same automorphism.
+\end{proof}
+
+\begin{theorem}[Test on every vector]
+  \label{thm:js_test}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_killed_iff, BMSZ.Theory.Paper.JAMS.Family.linear_annihilator_iff, BMSZ.Theory.Paper.JAMS.Family.linear_killed_vectors}
+  \leanok
+  \uses{thm:js_greatest}
+  On a nonzero complex vector space let $d$ be a unital enveloping action.
+  Condition (2.2) at $l$ is equivalent to each of the following conditions. Every
+  element of $M_l$ kills every vector. The annihilator equals $M_l$. The center
+  acts by $\chi_l$ and the annihilator is a maximal proper two-sided ideal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The annihilator is proper since $1$ acts as the identity on a nonzero space.
+  Containment of $M_l$ therefore forces equality. Central scalar action is
+  equivalent to containment of the central kernel, by subtracting each prescribed
+  scalar from the corresponding central element. Apply uniqueness of the maximal
+  proper ideal over that kernel.
+\end{proof}
+
+\begin{proposition}[The special action on a fixed space]
+  \label{prop:js_special}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.specialA_iff_annihilator, BMSZ.Theory.Paper.JAMS.Family.specialA_iff_maximal_character, BMSZ.Theory.Paper.JAMS.Family.specialA_iff_exists_maximal}
+  \leanok
+  \uses{thm:js_test, thm:ji_rows, thm:jd_actions}
+  For a group with matrix map $m$ of size $n$, the special action criterion
+  requires a valid dual partition of size $n$, simplicity, and an enveloping
+  action $d$ satisfying the type A category and differentiation conditions
+  together with the character and maximality test. When a differential is given
+  and the path directions span, that same $d$ can be used for both the
+  annihilator equality and the character test.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Validity gives the required list length. Simplicity supplies a nonzero vector
+  space. Apply the previous test in each direction to the witnessing $d$. For the
+  assertion with a fixed $d$, use uniqueness from the spanning criterion.
+\end{proof}
+
+\begin{theorem}[Application to the four groups]
+  \label{thm:js_rows}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_iff_annihilator, BMSZ.Theory.Paper.JAMS.Family.real_iff_maximal_character, BMSZ.Theory.Paper.JAMS.Family.quaternion_iff_annihilator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_iff_maximal_character, BMSZ.Theory.Paper.JAMS.Family.unitary_iff_annihilator, BMSZ.Theory.Paper.JAMS.Family.unitary_iff_maximal_character}
+  \leanok
+  \uses{prop:js_special, thm:jd_gl, thm:jd_unitary}
+  On $\mathrm{GL}_n(\mathbb R)$, $\mathrm{GL}_n(\mathbb H)$, $\mathrm U(p,q)$ and
+  its determinant cover, fix a differential of the original action. The two
+  criteria above hold in complex sizes $n,2n,p+q,p+q$, respectively. Keep
+  validity, simplicity and the type A category conditions, and impose the
+  prescribed genuine character in the unitary test. These equivalences include
+  size zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute the spanning result for each real matrix map. In the two unitary
+  cases keep the condition on the sheet action as a separate conjunct through
+  both rewrites.
+\end{proof}
+
+These equivalences compare differential witnesses. The existence of a
+differential from smooth data and the comparison of all ten rows remain
+obligations of \#313. The scalar action of the center by itself does not assert
+maximality.
