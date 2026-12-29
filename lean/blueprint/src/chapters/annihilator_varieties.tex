@@ -5063,3 +5063,67 @@
   the original vector. Finally apply exactness of individual
   weight spaces to the layers, starting at zero.
 \end{proof}
+
+\begin{lemma}[Powers of an ad-nilpotent element]
+  \label{lem:av_ore_powers}
+  \lean{BMSZ.Counting.Continuation.AV.OrePowers.divide, BMSZ.Counting.Continuation.AV.OrePowers.cancel, BMSZ.Counting.Continuation.AV.OrePowers.bijective, BMSZ.Counting.Continuation.AV.OrePowers.clear, BMSZ.Counting.Continuation.AV.OrePowers.torsion, BMSZ.Counting.Continuation.AV.OrePowers.exact_iff, BMSZ.Counting.Continuation.AV.OrePowers.ad_from_finite_path, BMSZ.Counting.Continuation.AV.OrePowers.common_power, BMSZ.Counting.Continuation.AV.OrePowers.weak_cancel}
+  \leanok
+  If $f$ in a ring has locally nilpotent adjoint, then
+  its powers have common left multiples with every element
+  and satisfy weak right cancellation. On each left module
+  the Ore localization inverts $f$, clears denominators,
+  and has kernel precisely the $f$-power torsion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $d(x)=fx-xf$. If $d^k x=0$ then
+  $f^{k+n}x\in Af^n$. Moreover $xf^n=0$ implies
+  $f^{k+n}x=0$. Induct first on $k$ and then on $n$,
+  expanding $fx=xf+d(x)$. The term $xf$ has the
+  same commutator bound and the term $d(x)$ has a smaller
+  one. Apply the second assertion to a difference.
+  In the localization $f/1$ is a unit and multiplying a
+  fraction by its denominator gives its numerator over
+  one. The criterion for equality of two left fractions
+  gives the kernel and image tests, including $f$-torsion.
+\end{proof}
+
+\begin{theorem}[Root localization on the given module]
+  \label{thm:av_root_localization}
+  \lean{BMSZ.Counting.Continuation.AV.OrePowers.ore, BMSZ.Counting.Continuation.AV.OrePowers.root, BMSZ.Counting.Continuation.AV.OrePowers.nil_of_path, BMSZ.Counting.Continuation.AV.OrePowers.localization, BMSZ.Counting.Continuation.AV.OrePowers.root_localization}
+  \leanok
+  \uses{lem:av_ore_powers,lem:av_localized}
+  Let $\operatorname{ad}(f)$ be nilpotent on $\mathfrak g$.
+  Every complex $U$-module $M$ admits a homomorphism to
+  a module $N$ on which $f$ is bijective. Every vector
+  of $N$ enters the image after multiplication by a power
+  of $f$. The kernel is exactly the $f$-power torsion of $M$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $x\in U$ take the polynomial path with
+  coefficients $c_j$ and $c_0=x$ given by the adjoint action.
+  Its recurrence gives $d^j x=j!c_j$, which vanishes
+  above the degree. The preceding lemma constructs a left
+  Ore set. Take its module localization with the induced
+  $U$ and complex actions and the map $v\mapsto v/1$.
+\end{proof}
+
+\begin{lemma}[Restriction and rank of an exact sequence]
+  \label{lem:av_restrict_rank}
+  \lean{BMSZ.Counting.Continuation.AV.WeightSequence.four_term_rank, BMSZ.Counting.Continuation.AV.WeightSequence.injective_on, BMSZ.Counting.Continuation.AV.WeightSequence.surjective_on, BMSZ.Counting.Continuation.AV.WeightSequence.exact_on}
+  \leanok
+  Restricting compatible maps to subspaces preserves exactness
+  if each image vector in the chosen subspace has a preimage
+  in the preceding subspace. In $0\to A\to B\to C\to D\to0$
+  over a field, finiteness of $B,D$ implies finiteness of $C$
+  and $\dim A+\dim C=\dim B+\dim D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project the equalities of vectors in a subspace to the
+  original spaces, use exactness there and lift the preimage
+  into the required subspace. The kernel and range of the last
+  map are finite dimensional. Apply the first isomorphism
+  theorem and then add the two rank-nullity equalities.
+\end{proof}
