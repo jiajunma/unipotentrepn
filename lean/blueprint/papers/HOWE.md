@@ -367,6 +367,16 @@ hypotheses of the general registered globalization are separate.
 The topology for nonunitary sources is tracked in
 [#219](https://github.com/jiajunma/unipotentrepn/issues/219).
 
+For [#219](https://github.com/jiajunma/unipotentrepn/issues/219),
+the [first derivative estimate](../../CombUnipotent/Howe/ModerateFamily.lean)
+uses the monic relation and [propagation along its powers](../../CombUnipotent/Howe/ModeratePropagation.lean).
+It proves the [original topology](../../CombUnipotent/Howe/ModerateTopology.lean)
+for every prescribed exact-cost Hilbert norm, also on nonunitary
+Casselman–Wallach actions. The [common realization](../../CombUnipotent/Howe/ModeratePair.lean)
+requires density of both embeddings and the exact estimate on the first.
+The construction of the second embedding for a prescribed first one
+is tracked in [#224](https://github.com/jiajunma/unipotentrepn/issues/224).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
