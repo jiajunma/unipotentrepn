@@ -2882,3 +2882,159 @@ every matching pair from triangular coefficients on the oscillator.
   detection makes nonvanishing sufficient for the point tests.
   Use the character of the history and the preceding theorem.
 \end{proof}
+
+\section{Testing the actual kernel over the invariant character}
+
+\begin{lemma}[One support suffices]
+  \label{lem:st_boundary_dim}
+  \lean{BMSZ.Theory.Paper.Howe.stratum, BMSZ.Theory.Paper.Howe.stratum_nonempty, BMSZ.Theory.Paper.Howe.traceDimension}
+  \lean{BMSZ.Theory.Paper.Howe.gradedSet, BMSZ.Theory.Paper.Howe.support_closure, BMSZ.Theory.Paper.Howe.dimension_point}
+  \lean{BMSZ.Theory.Paper.Howe.dimension_visible, BMSZ.Theory.Paper.Howe.null_dimension}
+  \uses{thm:ac_strict_boundary,lem:mixed_bound_polar}
+  \leanok
+  Fix a painting, let $O$ be the matrix stratum given by its column
+  ranks and measure dimensions in trace coordinates. Suppose a
+  nonzero action carries a cycle bounded by this orbit. If the
+  graded support $S$ of one good filtration satisfies
+  $2\dim S\geq \dim O$, then the marked cycle is nonzero.
+  Thus a zero cycle forces a strict inequality at every filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The marking gives a point of $O$. The support is nonempty, lies
+  in the noncompact summand and is contained in the closure of $O$.
+  If it missed $O$, the strict boundary estimate would contradict
+  the inequality. A point in the intersection belongs to the supports
+  for all other good filtrations by filtered comparison. Move it to
+  its marked representative and use positivity of its coefficient.
+\end{proof}
+
+\begin{lemma}[The central lower bound on a finite realization]
+  \label{lem:st_compact_dimension}
+  \lean{BMSZ.Theory.Paper.Howe.graded_inclusion, BMSZ.Theory.Paper.Howe.graded_image, BMSZ.Theory.Paper.Howe.image_good}
+  \lean{BMSZ.Theory.Paper.Howe.compare_support, BMSZ.Theory.Paper.Howe.compact_dimension, BMSZ.Theory.Paper.Howe.compact_visible}
+  \lean{BMSZ.Theory.Paper.Howe.matrixEnvelope, BMSZ.Theory.Paper.Howe.quotientLower, BMSZ.Theory.Paper.Howe.centralEquations}
+  \lean{BMSZ.Theory.Paper.Howe.finite_nontrivial, BMSZ.Theory.Paper.Howe.lower_visible, BMSZ.Theory.Paper.Howe.finite_equations}
+  \uses{lem:st_boundary_dim,thm:ac_growth,def:hw_real_coordinates}
+  \leanok
+  Let $M$ be a finite length realization on the compact-finite
+  vectors of a nonzero action with the given cycle bound. Suppose
+  a set $J$ of matrix enveloping algebra elements annihilates $M$,
+  and every proper two-sided ideal containing $J$ has PBW variety of
+  dimension at least $\dim O$. Then the cycle is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A good filtration on $M$ maps to a good filtration of the
+  compact-finite vectors. The induced map on the graded spaces
+  preserves the symbol support. Density gives $M\ne 0$, so its
+  annihilator is proper. The growth estimate gives
+  $\dim O\leq\dim\operatorname{AV}(M)\leq 2\dim S$.
+  Apply the preceding lemma. No irreducibility of the underlying
+  enveloping module is required.
+\end{proof}
+
+\begin{lemma}[The two enveloping actions]
+  \label{lem:st_matrix_map}
+  \lean{BMSZ.Theory.Paper.Howe.unchart, BMSZ.Theory.Paper.Howe.unchart_tangent, BMSZ.Theory.Paper.Howe.complexUEA}
+  \lean{BMSZ.Theory.Paper.Howe.matrixGenerator, BMSZ.Theory.Paper.Howe.toMatrix, BMSZ.Theory.Paper.Howe.toMatrix_axis}
+  \lean{BMSZ.Theory.Paper.Howe.compare_axis, BMSZ.Theory.Paper.Howe.compare_noncompact, BMSZ.Theory.Paper.Howe.along_real}
+  \lean{BMSZ.Theory.Paper.Howe.compact_motion, BMSZ.Theory.Paper.Howe.compact_motion_zero, BMSZ.Theory.Paper.Howe.motion_projects}
+  \lean{BMSZ.Theory.Paper.Howe.compare_compact, BMSZ.Theory.Paper.Howe.compare_generator, BMSZ.Theory.Paper.Howe.compare_envelope}
+  \lean{BMSZ.Theory.Paper.Howe.central_matrix}
+  \uses{def:hw_real_coordinates,lem:st_native_chi}
+  \leanok
+  For the stated smooth and algebraic cover comparison, the real
+  enveloping generators map to the same complex skew matrices in
+  the complex enveloping algebra. The enveloping actions intertwine
+  through the realization and the given equivariant map. If the
+  latter is injective, the central equations for its scalar character
+  belong to the annihilator of the algebraic module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invert the matrix chart on the tangent Lie algebra and extend
+  the resulting real Lie map to the complex enveloping algebra.
+  Compare derivatives in the noncompact directions using the trace
+  coordinates and in the compact directions by lifting the curve
+  through the compact cover at the identity. Use the real splitting
+  for a general generator and then induction on products and sums.
+  Apply injectivity to each central element minus its scalar.
+\end{proof}
+
+\begin{lemma}[Closed subquotients on the fixed cover]
+  \label{lem:st_layers}
+  \lean{BMSZ.Theory.Paper.Howe.finite_of_realization, BMSZ.Theory.Paper.Howe.restricted_category, BMSZ.Theory.Paper.Howe.toSubspace}
+  \lean{BMSZ.Theory.Paper.Howe.subspace_range, BMSZ.Theory.Paper.Howe.subspace_realization, BMSZ.Theory.Paper.Howe.layer_category}
+  \lean{BMSZ.Theory.Paper.Howe.layer_realization}
+  \uses{def:hw_real_coordinates}
+  \leanok
+  Given one realization of the compact-finite vectors of a
+  Casselman--Wallach representation on the indicated cover, every
+  closed invariant subspace and each successive closed quotient in
+  the construction have such a realization of finite length.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map each algebraic submodule into the compact-finite part of
+  the smooth action. Injectivity and compatibility with the
+  derivative preserve strict chains. Use finite length there.
+  Restrict to vectors in the closed subspace and then take the
+  quotient by the smaller subspace. Smoothness and the category
+  conditions pass to these actions. Surjectivity on compact-finite
+  vectors identifies the quotient realization with the required one.
+\end{proof}
+
+\begin{theorem}[Detection on the full painted row]
+  \label{thm:st_lower_detection}
+  \lean{BMSZ.Theory.Paper.Howe.rowSheet, BMSZ.Theory.Paper.Howe.row_sheet, BMSZ.Theory.Paper.Howe.row_matrix}
+  \lean{BMSZ.Theory.Paper.Howe.rowEquations, BMSZ.Theory.Paper.Howe.row_equations, BMSZ.Theory.Paper.Howe.nonzero_over_center}
+  \lean{BMSZ.Theory.Paper.Howe.layer_cycle, BMSZ.Theory.Paper.Howe.detects_from_lower, BMSZ.Theory.Paper.Howe.detects_history}
+  \uses{lem:st_compact_dimension,lem:st_matrix_map,lem:st_layers,lem:st_native_chi}
+  \leanok
+  Use the target compact cover of a nonempty row and the character
+  of the painting. Suppose the full row has a compact-finite
+  realization on this cover, the prescribed scalar action, and the
+  lower bound of Lemma~\ref{lem:st_compact_dimension} for the
+  central equations. Every nonzero closed invariant layer with a
+  cycle at this bound has nonzero cycle. In particular the detection
+  condition holds on each kernel, also when the scalar action is
+  obtained by the center comparisons along the history.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The oscillator supplies the compact matrix comparison. Apply
+  the preceding lemma to the row with its prescribed twists.
+  Its infinitesimal character passes to the layer. The intertwining
+  calculation puts the equations in its annihilator. Apply the
+  dimension test there.
+\end{proof}
+
+\begin{theorem}[The zero kernel under the dimension test]
+  \label{thm:st_lower_application}
+  \lean{BMSZ.Theory.Paper.Howe.terminal_lower, BMSZ.Theory.Paper.Howe.projection_lower, BMSZ.Theory.Paper.Howe.metric_lower}
+  \lean{BMSZ.Theory.Paper.Howe.two_lower, BMSZ.Theory.Paper.Howe.two_lower_map, BMSZ.Theory.Paper.Howe.common_point}
+  \uses{thm:st_lower_detection,thm:st_terminal,cor:st_two_head,lem:st_projection_test}
+  \leanok
+  Assume the realization, central lower bound and comparisons of
+  Theorem~\ref{thm:st_lower_detection}. For a terminal integral
+  action meeting the marked coefficients the full lift equals the
+  integral lift. For a prescribed step meeting these tests the
+  projection has zero kernel and the integral radical equals the
+  closed differences. With the input form and order one obtains
+  the invariant metric and the bounded contragredient pairing.
+  For two rows of type D*, balanced D, or type M of unequal lengths
+  with matching adjacent signs, no marked coefficient test is needed.
+  More generally, under the scalar and lower hypotheses a nonzero
+  bounded action with such a realization has a single top point
+  common to all its good filtrations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply detection to the actual kernel and use exactness at the
+  common orbit bound. The map sends each tensor class to its class
+  modulo the radical. Pull the reduced form and pairing back along
+  this map. In the two-row cases nonvanishing and the singleton bound
+  suffice by detection. The growth proof above gives the common
+  point by comparing all filtrations with the one on the realization.
+\end{proof}
