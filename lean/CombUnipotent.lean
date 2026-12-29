@@ -582,6 +582,14 @@ import CombUnipotent.CountingProof.DualExponential
 import CombUnipotent.CountingProof.DualChange
 import CombUnipotent.CountingProof.DualEquivariance
 import CombUnipotent.CountingProof.DualExistence
+import CombUnipotent.CountingProof.DualTriple
+import CombUnipotent.CountingProof.DualRows
+import CombUnipotent.CountingProof.DualSemisimple
+import CombUnipotent.CountingProof.DualScalar
+import CombUnipotent.CountingProof.DualPrincipal
+import CombUnipotent.CountingProof.DualAdjoint
+import CombUnipotent.CountingProof.AnalyticEvenness
+import CombUnipotent.CountingProof.AnalyticParity
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -885,6 +893,12 @@ import CombUnipotent.Symmetric.MarkedHermitianSigns
 import CombUnipotent.Symmetric.MarkedUnitaryTransport
 import CombUnipotent.Symmetric.MarkedConjugate
 import CombUnipotent.Symmetric.MarkedSheetTransport
+import CombUnipotent.Symmetric.MarkedSeparation
+import CombUnipotent.Symmetric.MarkedCommonLines
+import CombUnipotent.Symmetric.MarkedGroupTransport
+import CombUnipotent.Symmetric.MarkedNormalizer
+import CombUnipotent.Symmetric.MarkedStandardWeyl
+import CombUnipotent.Symmetric.MarkedSheetWeyl
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -5185,6 +5199,7 @@ import CombUnipotent.Analysis.ThetaGood
 import CombUnipotent.Analysis.ThetaRadical
 import CombUnipotent.Analysis.ThetaCriterion
 import CombUnipotent.Analysis.ThetaLength
+import CombUnipotent.Analysis.ThetaScalarLift
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

@@ -1,7 +1,7 @@
 import CombUnipotent.Analysis.NativeRallisDoubling
 
 /-!
-# The doubling theorem with its full list of scalar inputs
+# The doubling theorem under independence of characters
 
 The exterior system of blocks is fixed first. The same section models,
 quotient maps and integral tests apply to all the upper signatures and
