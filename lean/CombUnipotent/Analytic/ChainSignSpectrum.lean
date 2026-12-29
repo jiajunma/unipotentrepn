@@ -137,4 +137,67 @@ theorem chain_eigenspace_transport {V : Type*} [AddCommGroup V] [Module ℂ V] {
         _ = A (s • v) := by simp
     · exact hvy
 
+theorem chain_slice_dimension {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (H
+    : ℕ → Submodule ℂ V) (i : ℕ) (s : ℂ) :
+    finrank ℂ (chainSlice H i s) = if (-1 : ℂ)^i = s then (i+1) * finrank ℂ (H i) else 0 := by
+  by_cases h : (-1 : ℂ) ^ i = s
+  · have hs : chainSlice H i s = ⊤ := by
+      unfold chainSlice
+      exact if_pos h
+    rw [hs, finrank_top, Module.finrank_pi_fintype, if_pos h]
+    simp [Finset.sum_const, smul_eq_mul]
+  · have hs : chainSlice H i s = ⊥ := by
+      unfold chainSlice
+      exact if_neg h
+    rw [hs, finrank_bot, if_neg h]
+
+theorem chain_slice_count {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] {H : ℕ
+    → Submodule ℂ V} {T : Module.End ℂ V} (hh : ∀ i, Head T i (H i)) (ht : T ^ finrank ℂ V = 0) (s
+    : ℂ) :
+    finrank ℂ (∀ i : Fin (finrank ℂ V), chainSlice H i.val s) = chainSignSize T s := by
+  rw [Module.finrank_pi_fintype]
+  unfold chainSignSize
+  rw [← Fin.sum_univ_eq_sum_range
+    (fun i : ℕ => if (-1 : ℂ) ^ i = s then (i + 1) * chainCount T i else 0)
+    (finrank ℂ V)]
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  by_cases h : (-1 : ℂ) ^ i.val = s
+  · have hs : chainSlice H i.val s = ⊤ := by
+      unfold chainSlice
+      exact if_pos h
+    rw [hs, finrank_top, Module.finrank_pi_fintype, if_pos h, chain_count_head hh i.val]
+    simp [Finset.sum_const, smul_eq_mul]
+  · have hs : chainSlice H i.val s = ⊥ := by
+      unfold chainSlice
+      exact if_neg h
+    rw [hs, finrank_bot, if_neg h]
+
+theorem chain_eigenspace_conjugate_dimension {V : Type*} [AddCommGroup V] [Module ℂ V] {W : Type*}
+    [AddCommGroup W] [Module ℂ W] (A : V ≃ₗ[ℂ] W) {X : Module.End ℂ V} {Y : Module.End ℂ W} (h : ∀
+    v, Y (A v) = A (X v)) (s : ℂ) :
+    finrank ℂ (Module.End.eigenspace Y s) = finrank ℂ (Module.End.eigenspace X s) := by
+  have hmap : (Module.End.eigenspace X s).map A.toLinearMap =
+      Module.End.eigenspace Y s := by
+    apply Submodule.ext
+    intro y
+    constructor
+    · intro hy
+      obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy
+      have hx' : X x = s • x := Module.End.mem_eigenspace_iff.mp hx
+      apply Module.End.mem_eigenspace_iff.mpr
+      change Y (A x) = s • A x
+      rw [h x, hx', map_smul]
+    · intro hy
+      obtain ⟨x, rfl⟩ := A.surjective y
+      have hy' : Y (A x) = s • A x := Module.End.mem_eigenspace_iff.mp hy
+      apply Submodule.mem_map.mpr
+      refine ⟨x, ?_, rfl⟩
+      apply Module.End.mem_eigenspace_iff.mpr
+      apply A.injective
+      rw [← h x, map_smul]
+      exact hy'
+  rw [← hmap]
+  exact A.finrank_map_eq _
+
 end BMSZ.Counting.Analytic
