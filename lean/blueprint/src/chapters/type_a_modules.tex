@@ -2130,6 +2130,51 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   about inclusion. For the specialization use the compact
   multiplicity theorem and the converse for character lines.
 \end{proof}
+\begin{theorem}[Integer labels of a full type A Cartan coset]
+  \label{thm:am_coset_chart}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unique_coset_label, BMSZ.Counting.Symmetric.Marked.Cartan.rebase_coset, BMSZ.Counting.Symmetric.Marked.Cartan.label_functional, BMSZ.Counting.Symmetric.Marked.Cartan.rebase_value, BMSZ.Counting.Symmetric.Marked.Cartan.coset_add_mem, BMSZ.Counting.Symmetric.Marked.Cartan.label_weyl, BMSZ.Counting.Symmetric.Marked.Cartan.label_injective}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.index_tensor_iff, BMSZ.Counting.Symmetric.Marked.Cartan.index_condition_iff, BMSZ.Counting.Symmetric.Marked.Cartan.WeightCoset, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_val, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_functional, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.cosetStep, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_add, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_step, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_origin, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_move, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_order, BMSZ.Counting.Symmetric.Marked.Cartan.CosetFamily}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.GridFamily, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamily_iff, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamilyEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamilyEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamilyEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.gridFamily_origin}
+  \leanok
+  \uses{thm:am_integral_weyl,thm:am_ordered_roots}
+  Fix any complex basis $B$ indexed by $n$ letters,
+  a flag order $a$, and $w\in\mathbb Z^n$. Let $Q$
+  be the integral lattice in the flag weight space.
+  The map
+  \[
+     c_{a,w}(\nu)=\xi_a^*(w/2+\nu)
+  \]
+  identifies $\mathbb Z^n$ with the full coset
+  $\xi_a^*(w/2)+Q$. Adding the lattice element of
+  label $\beta$ adds $\beta$ to $\nu$. Replacing $w$
+  by $w+2b$ translates labels by $b$. The inverse
+  Weyl operator for $g$ carries the chart to that of
+  order $ga$. In a fixed order, every parity-preserving
+  permutation acts on the labels by its linear action
+  and the displacement of the origin.
+
+  Any tensor relation indexed by $Q$ and any test on
+  the actual weight and family value can be checked on
+  these integer labels. Pullback and reconstruction are
+  inverse on families satisfying the two tests. This
+  includes the central test in the second condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract the origin and invert the integral weight
+  equivalence. Its injectivity gives uniqueness. The
+  numbered weight formula gives the functional in the
+  display. Apply the change of order to this functional
+  and the stabilizer formula to the sum of the origin
+  and an integral weight. For the tests use surjectivity
+  on both the coset and the translating lattice. The
+  inverse family takes a weight to the value at its
+  unique label. Addition by $b$ has inverse subtraction
+  by $b$, which gives both implications for the shifted
+  origin. No nonemptiness assumption on the family is
+  needed.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

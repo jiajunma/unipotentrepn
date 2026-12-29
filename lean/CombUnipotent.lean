@@ -1171,6 +1171,9 @@ import CombUnipotent.Symmetric.MarkedTopLines
 import CombUnipotent.Symmetric.MarkedTopClasses
 import CombUnipotent.Symmetric.MarkedTopComparison
 import CombUnipotent.Symmetric.MarkedTopAdmissible
+import CombUnipotent.Symmetric.MarkedIndexGrid
+import CombUnipotent.Symmetric.MarkedIndexChart
+import CombUnipotent.Symmetric.MarkedIndexFamily
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
