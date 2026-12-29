@@ -1640,6 +1640,153 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   positive maximum itself. The coefficient argument uses
   the continuous matrix projection on both sheets.
 \end{proof}
+\begin{theorem}[A common compact subgroup for two opposite root spaces]
+  \label{thm:am_compact_plane}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.det_two_columns, BMSZ.Counting.Symmetric.Marked.Cartan.det_plane_of_basis}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.scaled_basis, BMSZ.Counting.Symmetric.Marked.Cartan.linear_frame_scale, BMSZ.Counting.Symmetric.Marked.Cartan.normalize_exchanged, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_frame_scale, BMSZ.Counting.Symmetric.Marked.Cartan.normalize_square, BMSZ.Counting.Symmetric.Marked.Cartan.normalize_singles}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unitPair, BMSZ.Counting.Symmetric.Marked.Cartan.planeAct, BMSZ.Counting.Symmetric.Marked.Cartan.planeDir}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.commonCompact, BMSZ.Counting.Symmetric.Marked.Cartan.commonCompact_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.phaseOne_mem, BMSZ.Counting.Symmetric.Marked.Cartan.phaseOne, BMSZ.Counting.Symmetric.Marked.Cartan.phaseOne_linear, BMSZ.Counting.Symmetric.Marked.Cartan.phaseOne_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.phaseOne_continuous}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unitPair_inv, BMSZ.Counting.Symmetric.Marked.Cartan.rotation_derivatives, BMSZ.Counting.Symmetric.Marked.Cartan.plane_second, BMSZ.Counting.Symmetric.Marked.Cartan.plane_continuous, BMSZ.Counting.Symmetric.Marked.Cartan.plane_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.plane_span, BMSZ.Counting.Symmetric.Marked.Cartan.root_mem_of_scale}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.plane_isometry, BMSZ.Counting.Symmetric.Marked.Cartan.plane_orthogonal, BMSZ.Counting.Symmetric.Marked.Cartan.unitPair_bounds, BMSZ.Counting.Symmetric.Marked.Cartan.compact_unitPair_of_bounds, BMSZ.Counting.Symmetric.Marked.Cartan.plane_outside, BMSZ.Counting.Symmetric.Marked.Cartan.plane_cancel_of_mul, BMSZ.Counting.Symmetric.Marked.Cartan.plane_intertwines}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unitPair_mul, BMSZ.Counting.Symmetric.Marked.Cartan.unitPair_rotation, BMSZ.Counting.Symmetric.Marked.Cartan.plane_first, BMSZ.Counting.Symmetric.Marked.Cartan.plane_mul_of_columns, BMSZ.Counting.Symmetric.Marked.Cartan.UnitBlock, BMSZ.Counting.Symmetric.Marked.Cartan.blockMul, BMSZ.Counting.Symmetric.Marked.Cartan.blockInv}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.blockOne, BMSZ.Counting.Symmetric.Marked.Cartan.block_assoc, BMSZ.Counting.Symmetric.Marked.Cartan.block_right_inv, BMSZ.Counting.Symmetric.Marked.Cartan.unitBlockGroup, BMSZ.Counting.Symmetric.Marked.Cartan.unitBlockTopology, BMSZ.Counting.Symmetric.Marked.Cartan.unitBlock_compact, BMSZ.Counting.Symmetric.Marked.Cartan.plane_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.plane_cancel, BMSZ.Counting.Symmetric.Marked.Cartan.plane_det, BMSZ.Counting.Symmetric.Marked.Cartan.planeEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.planeAction, BMSZ.Counting.Symmetric.Marked.Cartan.plane_linear, BMSZ.Counting.Symmetric.Marked.Cartan.plane_action_det, BMSZ.Counting.Symmetric.Marked.Cartan.plane_action_continuous}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.rotationPair, BMSZ.Counting.Symmetric.Marked.Cartan.rotation_zero, BMSZ.Counting.Symmetric.Marked.Cartan.rotation_continuous, BMSZ.Counting.Symmetric.Marked.Cartan.commonCompact_of_scale, BMSZ.Counting.Symmetric.Marked.Cartan.rotation_velocity, BMSZ.Counting.Symmetric.Marked.Cartan.commonCompact_of_plane, BMSZ.Counting.Symmetric.Marked.Cartan.commonCompact_of_subgroup}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.quaternionic_plane, BMSZ.Counting.Symmetric.Marked.Cartan.quaternionic_compact, BMSZ.Counting.Symmetric.Marked.Cartan.definite_plane, BMSZ.Counting.Symmetric.Marked.Cartan.equal_squares, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_compact, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_compact}
+  \leanok
+  \uses{thm:am_matrix_forms,thm:am_ordered_roots,
+    thm:am_matrix_compact,thm:am_matrix_tangent}
+  In an adapted numbered basis let $i,j$ be distinct.
+  Suppose either that the quaternionic structure exchanges
+  the two lines or that they are two fixed lines of the
+  unitary involution with the same sign. There is one
+  compact subgroup whose complexified projected velocities
+  contain both opposite root spaces. The conclusion holds
+  on both signature sheets in the unitary case.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the quaternionic case scale the two basis vectors so
+  that $J e_i=e_j$ and $J e_j=-e_i$. In the unitary case
+  scale to equal Hermitian squares. Act by
+  \[
+    \begin{pmatrix} a& b\\ -\overline b&\overline a\end{pmatrix},
+    \qquad a\overline a+b\overline b=1
+  \]
+  on the two lines and by the identity on the other lines.
+  The pairs form a compact group by the explicit product
+  and inverse laws and the closed bounded sphere equation.
+  The action is continuous in matrix coordinates. Its
+  determinant is one. The block commutes with $J$ in the
+  first case and preserves the form in the second. The
+  phase-one lift on a determinant sheet is therefore a
+  continuous homomorphism.
+
+  For $u=1,\mathrm i$ use the curves $a=\cos t$,
+  $b=u\sin t$. Their projected derivatives are
+  $u E_{ij}-\overline u E_{ji}$, which span the two
+  matrix units over $\mathbb C$. Returning to the original
+  basis scales these units by nonzero constants and
+  preserves the topology. The root-space description
+  gives the assertion for the same compact image.
+\end{proof}
+\begin{theorem}[The two root sums as a diagonal functional]
+  \label{thm:am_root_correction}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.rootCorrection, BMSZ.Counting.Symmetric.Marked.Cartan.correctionTerm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.sum_positives, BMSZ.Counting.Symmetric.Marked.Cartan.root_axis_entry, BMSZ.Counting.Symmetric.Marked.Cartan.rootCorrection_terms, BMSZ.Counting.Symmetric.Marked.Cartan.half_root_axis, BMSZ.Counting.Symmetric.Marked.Cartan.delta2_div_two, BMSZ.Counting.Symmetric.Marked.Cartan.correctionTerm_pair, BMSZ.Counting.Symmetric.Marked.Cartan.imaginary_coroot_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.shifted_weight_of_axes, BMSZ.Counting.Symmetric.Marked.Cartan.evaluate_half_weight, BMSZ.Counting.Symmetric.Marked.Cartan.compactPairs, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.correction_sum, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.correction_axis, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.correction_eq, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.rootCorrection_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.shiftedWeight_eq, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.shiftedWeight_apply, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.shiftedWeight_derivative}
+  \leanok
+  \uses{prop:am_delta,thm:am_ordered_roots,thm:am_matrix_tangent}
+  Use a numbered basis with compact Cartan coordinates as
+  in Theorem~\ref{thm:am_matrix_tangent}, an ordering $a$
+  and any predicate $C$ on the diagonal dual. Form the two
+  sums of (4.2) by the actual coroot test, using $C$ to
+  select the compact terms. For $D$ diagonal their
+  difference, with the first sum halved, is
+  \[
+    \delta_C(D)=\tfrac12\sum_k d_k D_{kk},
+    \qquad
+    d_k=\sum_{a(i)<a(j)}
+       c_{ij}(\delta_{ik}-\delta_{jk}).
+  \]
+  Here $c_{ij}=0$ off the imaginary roots. It equals
+  $-1$ for a selected imaginary root and $1$ for the
+  other imaginary roots. On a translate $w/2+\nu$ with
+  $w,\nu\in\mathbb Z^n$, the sum of the transported
+  weight and $\delta_C$ has doubled coordinates
+  $w_{a(k)}+2\nu_{a(k)}+d_k$. This includes $n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The positive pairs map injectively to roots, so replacing
+  the sum over roots by a sum over ordered pairs introduces
+  no multiplicities. The coroot test gives the imaginary
+  predicate. Evaluate the two contributions together on
+  each diagonal projection. Their values give one half
+  of the integer sum above. Expansion in the projections
+  proves equality on the entire diagonal algebra. Apply
+  the transpose inverse in (4.1) to the translate and add.
+  Restriction to real motions yields the doubled-weight
+  derivative used by the torus families.
+\end{proof}
+\begin{theorem}[The differential of a continuous Cartan character]
+  \label{thm:am_character_differential}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.motionOp, BMSZ.Counting.Symmetric.Marked.Cartan.motionForm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.character_ray_deriv}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.rayRate_exp, BMSZ.Counting.Symmetric.Marked.Cartan.rayRate_mul, BMSZ.Counting.Symmetric.Marked.Cartan.dualMix_add, BMSZ.Counting.Symmetric.Marked.Cartan.dualMix_smul, BMSZ.Counting.Symmetric.Marked.Cartan.realForm_dual_ext, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_hasDerivAt, BMSZ.Counting.Symmetric.Marked.Cartan.character_hasDerivAt}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.rayRate_add, BMSZ.Counting.Symmetric.Marked.Cartan.rayRate_smul, BMSZ.Counting.Symmetric.Marked.Cartan.motion_fixed_iff, BMSZ.Counting.Symmetric.Marked.Cartan.partsEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.parts_mix, BMSZ.Counting.Symmetric.Marked.Cartan.mixValue, BMSZ.Counting.Symmetric.Marked.Cartan.mixValue_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.extendRealDual, BMSZ.Counting.Symmetric.Marked.Cartan.extendRealDual_apply, BMSZ.Counting.Symmetric.Marked.Cartan.unique_extension, BMSZ.Counting.Symmetric.Marked.Cartan.motionForm_fixed, BMSZ.Counting.Symmetric.Marked.Cartan.toMotion, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalRate, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalRate_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.diagonalRate_ext, BMSZ.Counting.Symmetric.Marked.Cartan.exists_diagonalRate, BMSZ.Counting.Symmetric.Marked.Cartan.linear_rate, BMSZ.Counting.Symmetric.Marked.Cartan.HasCartanDifferential, BMSZ.Counting.Symmetric.Marked.Cartan.exists_cartan_differential, BMSZ.Counting.Symmetric.Marked.Cartan.HasCartanDifferential.unique, BMSZ.Counting.Symmetric.Marked.Cartan.HasCartanDifferential.exp}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.HasCartanDifferential.mul, BMSZ.Counting.Symmetric.Marked.Cartan.exists_differential, BMSZ.Counting.Symmetric.Marked.Cartan.exists_lift_differential, BMSZ.Counting.Symmetric.Marked.Cartan.differential_weight_iff, BMSZ.Counting.Symmetric.Marked.Cartan.differential_lift_weight_iff, BMSZ.Counting.Symmetric.Marked.Cartan.exp_differential, BMSZ.Counting.Symmetric.Marked.Cartan.exp_lift_differential}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.CoefficientDifferential, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_differential_iff, BMSZ.Counting.Symmetric.Marked.Cartan.tensor_differential, BMSZ.Counting.Symmetric.Marked.Cartan.irrep_differential, BMSZ.Counting.Symmetric.Marked.Cartan.irrep_lift_differential}
+  \leanok
+  \uses{thm:am_irrep_classes, thm:am_ordered_roots,
+    thm:am_matrix_tangent, thm:am_matrix_forms}
+  For each numbered basis $B$ and partner involution, let
+  $e(v)$ be the coordinate exponential in either real form
+  or its unitary lift with phase
+  $\exp(\sum_i v_i/2)$. Every continuous scalar character
+  $\chi$ has a unique complex linear functional $d$ on the
+  full diagonal Lie algebra such that
+  \[
+     \left.\frac{d}{dt}\chi(e(tv))\right|_{t=0}
+        = d(\operatorname{diag}_B(v))
+  \]
+  for every real infinitesimal direction $v$. On the entire
+  exponential image the value is
+  $\exp(d(\operatorname{diag}_B(v)))$. The differential
+  adds under character products and tensor twists.
+  In particular the doubled integral weight tests are
+  equivalent to $d=\sum_i(w_i/2)e_i^*$, with $e_i^*$
+  reading the diagonal entries. The same assertion holds
+  for all matrix coefficients of a finite-dimensional
+  irreducible action with continuous character, with the
+  derivative acting by the scalar $d$. There is no condition
+  on the deck sign or the rank in the existence assertion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply automatic differentiability of continuous
+  one-parameter groups to each scalar ray. The product
+  rule at zero and a real change of parameter give a real
+  linear functional. The scalar exponential formula follows
+  from the one-parameter differential equation.
+  The conjugation on the diagonal coordinates takes each
+  entry to the conjugate of its partner, with an extra
+  minus sign in the unitary case. Its fixed space consists
+  exactly of the allowed velocities. Use the unique
+  decomposition $v+\mathrm i w$ into two fixed vectors
+  to extend the functional by complex linearity, then
+  transport it to the diagonal algebra. Differentiating
+  products gives the sum rule. Evaluation on the actual
+  diagonal directions gives the two weight tests. For
+  the coefficient comparison, use the scalar action in
+  one direction and evaluate on a frame vector and its
+  dual coordinate in the other.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

@@ -302,6 +302,31 @@ See [#185](https://github.com/jiajunma/unipotentrepn/issues/185) and
 the further comparisons in [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
 and [#198](https://github.com/jiajunma/unipotentrepn/issues/198).
 
+## Smooth duals and prescribed forms
+
+The [compact interpolation argument](../../CombUnipotent/Howe/DualFinite.lean)
+and [strict projection](../../CombUnipotent/Howe/DualGraph.lean)
+give a continuous [transpose](../../CombUnipotent/Howe/DualTranspose.lean).
+Its [range and exactness](../../CombUnipotent/Howe/DualExact.lean)
+apply to all smooth contragredients in the category. With an invariant
+inner product the [conjugate](../../CombUnipotent/Howe/DualConjugate.lean)
+identifies the prescribed smooth dual. The [metric formula](../../CombUnipotent/Howe/DualMetric.lean)
+keeps this inner product, both quotient spaces and the Haar normalization
+fixed. See [#197](https://github.com/jiajunma/unipotentrepn/issues/197).
+
+## Maps of integral lifts
+
+The [matrix identity](../../CombUnipotent/Howe/IntegralTranspose.lean)
+constructs the [induced map](../../CombUnipotent/Howe/IntegralInduced.lean)
+and determines its [transpose](../../CombUnipotent/Howe/IntegralStrict.lean).
+The [adjoint formula](../../CombUnipotent/Howe/IntegralAdjointLift.lean)
+and [isometry calculation](../../CombUnipotent/Howe/IntegralIsometry.lean)
+keep track of the two Haar choices. The [smooth splitting](../../CombUnipotent/Howe/IntegralSplit.lean)
+gives [exactness for a unitarizable middle term](../../CombUnipotent/Howe/IntegralExact.lean).
+See the [row maps](../../CombUnipotent/Howe/IntegralRowMap.lean)
+and [twisted metric and dual](../../CombUnipotent/Howe/IntegralRowMetric.lean)
+for the application to extended paintings.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -682,3 +707,40 @@ presents `Y` as an open quotient of Schwartz space. The
 [phase action on the source](../../CombUnipotent/Howe/SourcePhase.lean)
 and the [two restrictions](../../CombUnipotent/Howe/SourceModerate.lean)
 use the same normalized oscillator as in the graph theorem.
+
+## Inverse contraction and the simple quotient
+
+For [#186](https://github.com/jiajunma/unipotentrepn/issues/186)
+we compare the two Hom conventions in Tpf-smooth with the actual
+Hausdorff quotient of JAMS (3.16). The joint map has input `U`.
+The source factor of the paired map is `X`, with a **specified**
+smooth contragredient pairing `J : X × U → ℂ`. This hypothesis
+is used throughout the comparison. The two separate duality
+theorems HW20 and HW25 do not require such a choice.
+
+The topology in this comparison is supplied by a direct estimate.
+The [weighted packet transform](../../CombUnipotent/Howe/AmplitudeL2.lean)
+controls any Schwartz seminorm in a Hilbert space. Orthogonally
+projecting off the closure of the transformed kernel gives the
+[Hilbert operator on the quotient](../../CombUnipotent/Howe/HilbertLift.lean).
+The [packet integral](../../CombUnipotent/Howe/PacketProjective.lean)
+and [finite lifting estimate](../../CombUnipotent/Howe/HilbertSlices.lean)
+give [projective control](../../CombUnipotent/Howe/QuotientProjective.lean)
+uniform in the length of a finite expansion. In particular there
+is no assumption of nuclearity or of a continuous linear section
+of the Schwartz quotient.
+
+For a simple target the resulting
+[inverse to contraction](../../CombUnipotent/Howe/JointInverse.lean)
+works on the entire Hom space, including zero. The general lift
+lemma there only needs a Casselman–Wallach target and an open
+Schwartz presentation of it. The
+[descent to the full object](../../CombUnipotent/Howe/JointDescent.lean)
+is unique for every joint map. For simple source factors this
+identifies the paired target with the
+[simple head](../../CombUnipotent/Howe/PairedHead.lean) on the dual
+input. The [tower comparison](../../CombUnipotent/Howe/PairedComparison.lean)
+identifies the occurrence row, domain and graph value for every
+choice of normalized real models. The source isotypic quotient of
+the entire oscillator is addressed by
+[#200](https://github.com/jiajunma/unipotentrepn/issues/200).

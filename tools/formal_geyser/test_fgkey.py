@@ -1,11 +1,13 @@
 """Offline checks for the guided translation adapter. No model call or submission."""
 
 import copy
+import csv
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -27,6 +29,69 @@ class Scratch(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+
+
+class RunSelectionTests(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.archive = self.root / "metrics"
+        self.archive.mkdir()
+        self.state = self.root / "state"
+        self.state.mkdir()
+        self.args = SimpleNamespace(action="stats", mode="paper", prices=None,
+                                    run_list=self.root / "runs.txt", csv=None)
+        self.a, self.b = "a" * 24, "b" * 24
+        for i, run in enumerate([self.a, self.b], 1):
+            row = dict(run=run, id="goal", key="k", client="kimi" if i == 1 else "codex",
+                       first_client="kimi", status="lean_error" if i == 1 else "verified",
+                       attempt=i, previous=self.a if i == 2 else None, handoff=i == 2,
+                       prompt_sha256="hash", started=i, ended=i + 1, block=23, family="orbit")
+            queue.save(self.archive / (run + ".json"),
+                       dict(mode="paper", run=run, rows=[row], generation_job=dict(job=i)))
+        self.enterContext(patch.object(report, "METRICS", self.archive))
+
+    def read(self, *ids):
+        self.args.run_list.write_text("\n".join(ids) + "\n", encoding="utf8")
+        return report.history(self.state, self.args)
+
+    def test_only_requested_runs(self):
+        other = "c" * 24
+        (self.archive / (other + ".json")).write_text("invalid unrelated archive")
+        (self.state / other).mkdir()
+        (self.state / other / "request.json").write_text("invalid unrelated request")
+        self.args.csv = self.root / "table.csv"
+        result = self.read(self.b, "", self.a)
+        self.assertEqual(result["selected_runs"], 2)
+        self.assertEqual(result["unfinished"], [])
+        self.assertEqual(result["total"]["verified"], 1)
+        self.assertEqual(result["total"]["handoffs_solved"], 1)
+        self.assertIsNone(result["total"]["worker_s_per_verified"])
+        with self.args.csv.open(newline="") as f:
+            self.assertEqual([r["run"] for r in csv.DictReader(f)], [self.a, self.b])
+        self.args.csv = None
+        self.args.through_block = 22
+        self.assertEqual(self.read(self.a, self.b)["total"]["attempts"], 0)
+
+    def test_invalid_selection(self):
+        for ids in [[], [self.a, self.a], ["../" + self.a], [self.a + " " + self.b],
+                    ["f" * 24], [self.b]]:
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                self.read(*ids)
+        self.args.mode = "calibration"
+        with self.assertRaisesRegex(ValueError, "mode"):
+            self.read(self.a)
+
+    def test_archive_identity(self):
+        p = self.archive / (self.a + ".json")
+        wrong = queue.read(p)
+        wrong["rows"][0]["run"] = self.b
+        queue.save(p, wrong)
+        with self.assertRaisesRegex(ValueError, "inconsistent rows"):
+            self.read(self.a)
+        p.unlink()
+        p.symlink_to(self.archive / (self.b + ".json"))
+        with self.assertRaisesRegex(ValueError, "Missing archived run"):
+            self.read(self.a)
 
 
 class ImportCacheTests(Scratch):

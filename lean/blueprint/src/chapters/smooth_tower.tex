@@ -1206,3 +1206,248 @@ The tests are proved here for the first row. For higher rows this
 criterion leaves the nonvanishing and kernel computations open.
 The equality of associated cycles in Theorem 10.9 is a separate
 assertion.
+
+\subsection{The prescribed smooth duals and invariant forms}
+
+Write $J:X\times U\to\mathbb C$ and $B:Y\times V\to\mathbb C$
+for arbitrary smooth contragredient pairings on the same classical
+cover. All four representations are Casselman--Wallach. They may
+be reducible or zero.
+
+\begin{lemma}[Compact tests for the transpose]
+  \label{lem:st_dual_finite}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.dual_separates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.compact_match, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.finite_transpose}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.finite_range, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.finite_preimage}
+  \leanok
+  Let $f:X\to Y$ be a continuous intertwiner. For every
+  $K$-finite $v\in V$ there is $u\in U$ satisfying
+  $J(x,u)=B(fx,v)$ for all $x$. Conversely every $K$-finite
+  $u$ annihilating $\ker f$ occurs in such an identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reproduce the prescribed finite vector by a compact average
+  with finite translates. Admissibility bounds the image of
+  the adjoint average on $X$ by a finite-dimensional subspace.
+  Interpolate the functional there by nondegeneracy, then
+  average the interpolating vector. In the converse direction
+  first factor the functional through $f$ algebraically and
+  interpolate on the image of that finite-dimensional space.
+\end{proof}
+
+\begin{theorem}[Exact smooth transpose]
+  \label{thm:st_dual_transpose}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transposeGraph, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.graph_closed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.graph_stable}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.graph_first, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_exists, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_unique, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_intertwines}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.reversed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_closed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_onto}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_twice, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_surjective_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_injective_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_id}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_comp, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_add, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_smul}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.kernelPerp, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.kernelPerp_invariant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_range}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_exact}
+  \uses{lem:st_dual_finite}
+  \leanok
+  There is a unique continuous intertwiner $f^t:V\to U$ with
+  $J(x,f^tv)=B(fx,v)$. Transpose is linear and contravariant,
+  and transposing again with the reversed pairings gives $f$.
+  Its range is the annihilator of $\ker f$. It exchanges
+  injections with open surjections and preserves exactness
+  with the arrows reversed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The pairing equations define a closed invariant graph in
+  $V\times U$. Its first projection is dense by the compact
+  test. Strictness of the projection makes it open and onto.
+  Nondegeneracy gives uniqueness and hence continuity, linearity,
+  equivariance and the identities. The range is closed and
+  contains every compact-finite vector of the invariant
+  annihilator by the converse test. Density in this closed
+  subrepresentation proves the equality. Apply it to adjacent
+  arrows and use the Fr\'echet open mapping theorem.
+\end{proof}
+
+\begin{theorem}[Uniqueness and the prescribed conjugate]
+  \label{thm:st_dual_choice}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.changeDual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.changeDual_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.changeDual_inverse}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.dualEquiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.dualEquiv_intertwines, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.comparison}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.exists_unique, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.order_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.conjugateRep}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.bar_paired, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.barEquiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.barEquiv_pair}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.barEquiv_action, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.realizeForm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.realizeForm_value}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.realizeForm_bijective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.conjugate_order_iff}
+  \uses{thm:st_dual_transpose}
+  \leanok
+  Two smooth duals of $X$ are uniquely equivalent over their
+  pairings and give the same coefficient orders. For any fixed
+  continuous invariant positive definite form $H$ on $X$, there
+  is an equivariant topological isomorphism $\bar X\to U$.
+  Its associated antilinear bijection $j_H$ satisfies
+  $J(x,j_H y)=H(y,x)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transpose the identity in each direction. The two identities
+  on the pairings transport the coefficient estimates without
+  changing the exponent. Apply the construction to the conjugate
+  action paired by the given $H$.
+\end{proof}
+
+\begin{theorem}[Normalization of the lifted form]
+  \label{thm:st_dual_metric}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.input_iff, BMSZ.Howe.SmoothTower.IntegralModel.positive_for, BMSZ.Howe.SmoothTower.IntegralModel.metric}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.metric_unitary, BMSZ.Howe.SmoothTower.IntegralModel.metric_class, BMSZ.Howe.SmoothTower.IntegralModel.metric_pure}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.metric_unique, BMSZ.Howe.SmoothTower.IntegralModel.metric_conjugation}
+  \uses{thm:st_dual_choice,thm:st_step_analytic}
+  \leanok
+  Fix a normalized pair, any matrix integral $I$ of (6.8),
+  and any $H$ as above. Under the growth and dimension margins
+  of the analytic step, there is a unique continuous invariant
+  positive definite form $H_I$ on the left quotient satisfying
+  \[
+     H_I([z],[w])=I(w,(j_H\widehat\otimes\mathrm{conj})z).
+  \]
+  The displayed conjugate tensor map induces the associated
+  antilinear bijection to the right quotient.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The order holds for the dual occurring in $I$. Use the
+  bijectivity of $j_H$ in the positivity theorem for a dense
+  realization. The formula on completed tensors implies uniqueness
+  by surjectivity of the quotient map. Pairing with all left
+  classes identifies the right class by nondegeneracy.
+\end{proof}
+
+\subsection{Intertwiners of the integral lifts}
+
+Use one normalized Schr\"odinger pair. For two sources $X,Y$
+let $I_m,I_n$ be any matrix integrals for (6.8) with the smooth
+duals $U,V$ and Haar measures $m,n$. Put $n=c m$ with $c>0$.
+Denote the left integral quotient by $L_m X$ and write $P_X$
+for its projection from the full lift.
+
+\begin{theorem}[Induced map and transpose on integral classes]
+  \label{thm:st_induced}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.move_pure, BMSZ.Howe.SmoothTower.IntegralModel.move_integral, BMSZ.Howe.SmoothTower.IntegralModel.maps_radical}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_class, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_pure}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_projection, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_intertwines, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_unique}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_closed, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_surjective, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_ext}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_id, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_zero, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_comp}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_add, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_smul, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_transpose}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_injective, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_bijective}
+  \uses{thm:st_dual_transpose,thm:st_functor,thm:st_step_analytic}
+  \leanok
+  Every continuous intertwiner $f:X\to Y$ induces a continuous
+  intertwiner $Lf:L_m X\to L_n Y$ with closed range. On classes
+  and on the two right quotients it satisfies
+  \[
+    Lf[z]=[(f\widehat\otimes 1)z],\qquad
+    (Lf)^t[w]=c[(f^t\widehat\otimes 1)w].
+  \]
+  It is characterized by $Lf\,P_X=P_Y\,\Theta(f)$.
+  These maps respect identity, composition and linear combinations,
+  injections and open surjections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Move $f$ across the coefficient pairing on pure tensors and
+  change Haar measure. By continuity in each argument this gives
+  \[
+    I_n((f\widehat\otimes 1)z,w)
+     = c I_m(z,(f^t\widehat\otimes 1)w)
+  \]
+  on completed tensors. This proves descent and the transpose
+  formula. The full projections are open and onto, so the
+  equivariance, map laws and open surjection assertion follow
+  from their full counterparts. If $f$ is injective, $f^t$
+  is an open surjection and so is its completed tensor map.
+  The nonzero factor leaves the lifted transpose surjective.
+\end{proof}
+
+\begin{theorem}[Adjoints and Haar normalization]
+  \label{thm:st_induced_adjoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_intertwines}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.form_separates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_unique, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_twice}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_left_inverse, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_realize, BMSZ.Howe.SmoothTower.IntegralModel.tensorMap_adjoint}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_adjoint_factor, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_adjoint}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_leftInverse, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_scale, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_isometry}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.metric_change_dual}
+  \uses{thm:st_dual_metric,thm:st_induced}
+  \leanok
+  For invariant positive definite forms $H,K$ on the two sources
+  there is a unique smooth adjoint $f^*$ with
+  $H(f^*y,x)=K(y,fx)$. Under the analytic step hypotheses for
+  the two sources the lifted forms satisfy
+  \[
+       K_{I_n}(w,Lf\,z)=c H_{I_m}(L(f^*)w,z).
+  \]
+  For $m=n$ the lift preserves adjoints and isometries.
+  In particular changing the smooth dual alone is isometric.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the transpose between the two smooth conjugates. The
+  pairing identity gives the adjoint on smooth vectors and
+  $f^t j_K=j_H f^*$. Tensor this identity with oscillator
+  conjugation and use the integral identity above. The adjoint
+  of an isometry is a left inverse and the induced maps preserve
+  left inverses.
+\end{proof}
+
+\begin{theorem}[Short exact sequences with unitarizable middle]
+  \label{thm:st_induced_exact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.pulledForm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.pulledForm_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.smooth_retraction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.section_of_retraction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.smooth_split, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_complex}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_decomposition, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_exact_of_split, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_short_exact}
+  \uses{thm:st_induced_adjoint,thm:st_induced}
+  \leanok
+  Given a short exact sequence of smooth Casselman--Wallach
+  representations with unitarizable middle term, any three
+  specified integral lifts as above form a short exact sequence.
+  The last arrow is open. This also holds for any equivariantly
+  split short exact sequence. No unitarity hypothesis on the
+  lifted forms is needed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write the arrows as $f,g$. Pull the middle form back along
+  the injection $f$. Its smooth adjoint $r$ is a retraction.
+  The operator $1-fr$ annihilates $\ker g$ and descends through
+  the open surjection $g$ to an equivariant section $s$.
+  This section has image orthogonal to the image of $f$.
+  Apply linearity and composition to $gf=0$ and $fr+sg=1$.
+  The second identity writes every class killed by $Lg$ in the
+  image of $Lf$. This argument uses the splitting and gives no
+  assertion about a general nonsplit middle term.
+\end{proof}
+
+\begin{corollary}[Maps, duals and forms in a twisted row]
+  \label{cor:st_induced_row}
+  \lean{BMSZ.Howe.SmoothTower.before_intertwines, BMSZ.Howe.SmoothTower.stepMap, BMSZ.Howe.SmoothTower.stepMap_intertwines}
+  \lean{BMSZ.Howe.SmoothTower.stepMap_class, BMSZ.Howe.SmoothTower.stepMap_projection, BMSZ.Howe.SmoothTower.stepMap_injective}
+  \lean{BMSZ.Howe.SmoothTower.stepMap_surjective, BMSZ.Howe.SmoothTower.stepMap_short_exact, BMSZ.Howe.SmoothTower.rightStep}
+  \lean{BMSZ.Howe.SmoothTower.step_dual, BMSZ.Howe.SmoothTower.stepMap_transpose, BMSZ.Howe.SmoothTower.before_unitary}
+  \lean{BMSZ.Howe.SmoothTower.stepMetric, BMSZ.Howe.SmoothTower.stepMetric_unitary, BMSZ.Howe.SmoothTower.stepMetric_class}
+  \lean{BMSZ.Howe.SmoothTower.stepMetric_pure, BMSZ.Howe.SmoothTower.stepMetric_conjugation, BMSZ.Howe.SmoothTower.stepMetric_bijective}
+  \lean{BMSZ.Howe.SmoothTower.stepMetric_scale}
+  \uses{thm:st_induced,thm:st_induced_exact,thm:st_induced_adjoint,thm:st_step_twisted}
+  \leanok
+  For every nonempty extended painting the induced map acts on
+  integral representatives by the original first-factor map.
+  It commutes with the projection, preserves injections and
+  open surjections, and preserves short exact sequences with
+  unitarizable middle. The smooth dual is the right quotient
+  twisted by the inverse final character. The normalized inner
+  product for each fixed source form under the preceding order
+  hypothesis gives an antilinear bijection with this right
+  quotient and the same change of scale for isometries.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The initial twist preserves intertwiners and the unitary
+  structure. Use the margin for this row. On the output twist
+  the left and right actions by opposite characters. They
+  cancel in the pairing and have modulus one in the metric.
+  Thus the formulas hold on the same tensor representatives.
+\end{proof}
