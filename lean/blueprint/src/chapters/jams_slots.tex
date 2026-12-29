@@ -1,0 +1,84 @@
+\chapter{The diagonal sum for the classical parameters}
+\label{chap:jams_slots}
+
+In the coordinates of JAMS (2.1), index rows and columns from zero. Put
+$i^*=n-1-i$. We evaluate the finite sum used in the shift of the weight on the
+upper triangular algebra. This calculation for issue \#416 precedes the
+comparison with the positive roots of the actual matrix flag in \#313.
+
+\begin{definition}[Canonical pairs on the two forms]
+  \label{def:jl_pairs}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classicalColumns, BMSZ.Theory.Paper.JAMS.Family.classicalSlots}
+  \leanok
+  \uses{def:jc_sign}
+  For each $i$ start with the open interval $i<j<i^*$. For the alternating form
+  adjoin $j=i^*$ when $i<i^*$. Write $S$ for all pairs $(i,j)$ obtained in this
+  way.
+\end{definition}
+
+\begin{lemma}[Reflection of the interior columns]
+  \label{lem:jl_interval}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.first_half_iff, BMSZ.Theory.Paper.JAMS.Family.reflected_interior, BMSZ.Theory.Paper.JAMS.Family.interior_count}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.interior_sum, BMSZ.Theory.Paper.JAMS.Family.classicalSlots_sum, BMSZ.Theory.Paper.JAMS.Family.mem_classicalSlots}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slot_difference_rev}
+  \leanok
+  \uses{def:jl_pairs}
+  Let $d_{j^*}=-d_j$. Reflection preserves the open interval, whose sum of $d_j$
+  is zero. For $i<\lfloor n/2\rfloor$ the interval contains $n-2-2i$ columns.
+  Each pair and its reflection $(j^*,i^*)$ have the same difference. Summation
+  over $S$ agrees with iterated summation over the rows and their prescribed
+  columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reverse the inequalities and use $(j^*)^*=j$. The two sums on the open interval
+  are equal and opposite. The complex numbers have characteristic zero. Count the
+  integers strictly between the endpoints, using $i<i^*$ exactly in the first
+  half. Filter the product first by row and then by column.
+\end{proof}
+
+\begin{proposition}[The finite sum on reflected diagonals]
+  \label{prop:jl_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.sum_open_row, BMSZ.Theory.Paper.JAMS.Family.empty_classical_columns, BMSZ.Theory.Paper.JAMS.Family.classical_columns_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.twiceRho_classical, BMSZ.Theory.Paper.JAMS.Family.classical_row_sum, BMSZ.Theory.Paper.JAMS.Family.reflected_slot_sum}
+  \leanok
+  \uses{lem:jl_interval}
+  For the orthogonal form in any dimension and the symplectic form in even
+  dimension, set $a_i=n-2-2i$ and $a_i=n-2i$, respectively. Then
+  \[
+   \sum_{(i,j)\in S}(d_i-d_j)=\sum_{i<\lfloor n/2\rfloor}a_i d_i .
+  \]
+  These are the coefficients in the definition of twice the shift.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the first half the open interval contributes $(n-2-2i)d_i$. Its omitted
+  endpoint contributes $d_i-d_{i^*}=2d_i$ exactly in the symplectic case. Outside
+  the first half both the open interval and the extra column are absent. Sum the
+  rows.
+\end{proof}
+
+\begin{theorem}[The scalar in the original cyclic relations]
+  \label{thm:jl_split}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_weight_split}
+  \leanok
+  \uses{prop:jl_sum, thm:jc_cartan}
+  In the same range take a list $\ell$ of $\lfloor n/2\rfloor$ integers and a
+  matrix $x$ in the Lie algebra. With $d_i=x_{ii}$ the scalar used in its highest
+  weight relations is
+  \[
+   \frac12\sum_{i<\lfloor n/2\rfloor}\ell_i d_i
+  -\frac12\sum_{(i,j)\in S}(d_i-d_j).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The entries on the reflected diagonal have opposite signs by the defining
+  equation of the Lie algebra. Substitute the finite sum, distribute the scalar
+  and subtract inside the sum. The resulting coefficient is $(\ell_i-a_i)/2$,
+  including the integer cast in the original weight.
+\end{proof}
+
+The result includes empty intervals and empty lists. To use the second sum as
+twice the actual $\rho$ one must still identify the positive roots without
+multiplicity.
