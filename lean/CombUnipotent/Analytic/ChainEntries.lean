@@ -74,4 +74,12 @@ theorem chain_synthesis_natural {V : Type*} [AddCommGroup V] [Module ℂ V] {H :
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   exact (HalfFlag.intertwine_pow (f := A) ha j.rev.val ((H i.val).subtype (x i j))).symm
 
+theorem chain_synthesis_head {V : Type*} [AddCommGroup V] [Module ℂ V] {H : ℕ → Submodule ℂ V} {m
+    : ℕ} (T : Module.End ℂ V) (i : Fin m) (x : H i.val) :
+    chainSynthesis H m T (chainInclude H m i (slot (Fin.last i.val) x)) = x.val := by
+  change chainExtension H m T (fun j ↦ (H j.val).subtype)
+    (Pi.single i (Pi.single (Fin.last i.val) x)) = x.val
+  rw [chainExtension, LinearMap.lsum_piSingle, chainRow, LinearMap.lsum_piSingle]
+  simp [Fin.rev_last]
+
 end BMSZ.Counting.Analytic
