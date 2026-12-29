@@ -2311,3 +2311,111 @@ of coinvariants have the Hausdorff quotient topology.
   quotient and use the smaller full lift identification. The same
   upper map defines the denominator of the topological cokernel.
 \end{proof}
+
+\section{Hilbert norms on the source representation}
+
+\begin{lemma}[A differential family of seminorms]
+  \label{lem:native_rallis_cofinal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Next, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Next.moments}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Next.recovers}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.cofinal}
+  \leanok
+  \uses{thm:hw_polynomial_bound,lem:native_rallis_jet_bound}
+  Let $E$ be a Casselman--Wallach source. Consider continuous
+  seminorms with continuous translation bounds. Suppose a family
+  contains a norm, and each member and its first derivatives along
+  the coordinate axes are dominated by a single member. Then every
+  continuous seminorm of $E$ is bounded by a constant times a member
+  of the family.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the polynomial comparison to the identity, using the
+  given norm. In the smoothing estimate for the error of order
+  $m+1$, iterate the first derivative bound inside the family,
+  keeping the initial norm dominated at each step. The dyadic
+  tail then has a bound in terms of that last member and the
+  original seminorm times a factor that can be absorbed.
+\end{proof}
+
+\begin{lemma}[Hilbert seminorms and first derivatives]
+  \label{lem:native_rallis_cofinal_form}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.HasForm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.gauge, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.gauge_value}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.gauge_square, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.HasForm.bounded, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.pull}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.pull_apply}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.HasForm.sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.HasForm.comp, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.sqrt_sum_continuous}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.sqrt_sum_le, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.sqrt_sum_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.first, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.increase}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.cofinal_form}
+  \leanok
+  \uses{lem:native_rallis_cofinal}
+  The preceding statement applies to the seminorms arising from
+  positive semidefinite Hermitian forms as soon as one of them is a norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sum the pullbacks of the form by the identity and by each first
+  derivative. Its square root bounds every summand's seminorm.
+  The adjoint action on the coordinate directions gives a continuous
+  translation bound for this new square root.
+\end{proof}
+
+\begin{lemma}[Weighted averages of orbit squares]
+  \label{lem:native_rallis_source_orbit}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.polarization, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.integrable_mixed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.integralForm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.integrated}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Average, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.average}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Average.bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Average.detect}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Average.lower}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.matrixAction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.matrix_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.matrixWeight}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.factor, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.factor_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.factor_one}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.translate_height, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.compact_factor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.ExactCost, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.ExactCost.isometry, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.weighted_norm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.improved_norm}
+  \leanok
+  For the native defining matrix $M(g)$ write
+  $w(g)=1+\|M(g)\|$ and $b(g)=\max(1,\|M(g)\|)$. For each continuous
+  Hilbert seminorm $p$ on a smooth moderate growth module there is an
+  integer $m\ge0$ for which
+  \[
+    q(x)^2=\int_G w(g)^{-m}p(\pi(g)x)^2\,dg
+  \]
+  defines a continuous Hilbert seminorm satisfying
+  $q(\pi(h)x)\le b(h)^m q(x)$. Its kernel consists of the vectors
+  whose full orbit is killed by $p$. If $p$ already has a continuous
+  translation bound, then $p\le Cq$ for some $C>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The expanding directions of the defining matrices supply an
+  integrable inverse power of $w$. Add twice the growth exponent
+  and use polarization to integrate the form. Right Haar invariance
+  and $w(gh)\le w(g)b(h)$ give the displayed estimate. On the compact
+  group $b=1$, including in rank zero. The kernel assertion follows
+  from positivity on open sets. For the last bound integrate the
+  inverse square of the translation bound at $g^{-1}$ against
+  $w(g)^{-m}$. When $p$ is nonzero a single vector with positive
+  seminorm verifies integrability of this positive function.
+\end{proof}
+
+\begin{theorem}[Hilbert majorants with exact compact invariance]
+  \label{thm:native_rallis_source_majorant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.add_functional, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.separating_norm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.majorant}
+  \leanok
+  \uses{lem:native_rallis_cofinal_form,lem:native_rallis_source_orbit}
+  On every native Casselman--Wallach source, each continuous seminorm
+  is bounded by a constant times a continuous Hilbert norm $q$ with
+  the translation bound $b(g)^m$. In particular $q$ is invariant under
+  the specified maximal compact subgroup.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Minimize the invariant kernel among the controlled Hilbert seminorms
+  by the descending chain condition. If a nonzero vector remains,
+  add the absolute square of a functional detecting it and average
+  again. The kernel strictly decreases. Apply the cofinality lemma
+  to a seminorm dominating both this separating norm and the
+  prescribed seminorm. One last weighted average ensures the desired
+  translation bound without losing the lower estimate.
+\end{proof}

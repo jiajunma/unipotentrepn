@@ -139,7 +139,15 @@ of ten minutes or less. For 24 distinct goals under the equal distribution,
 the example allows eight independent site jobs and sixteen Kimi clients on
 the generation node. A packet of 32 can use all 32 verification cores.
 Reduce the site count to leave room for jobs already in the queue.
-The verification allocation scales down for smaller packets.
+By default a small packet scales the allocation down to the larger of
+four and its task count, capped at `--cpus`. For a small packet with a
+large changed import closure, `--cpus 32 --build-cpus 16` reserves at
+least 16 cores in the verification job. The build floor must fit within
+`--cpus`. It allows the single Lake writer to build several dependencies
+in parallel. The number of proof checks still cannot exceed the number of
+reviewed candidates. Model concurrency is unchanged. Compare the archived
+`timing.dependencies`, `verification.build_cache.hit` and `lean_job.cpus`
+to decide whether this helps the next batch.
 The adapter keeps at most four dependency archives under the private
 `imports` directory. Each request selects a slot by the lean4hpc dependency
 key. Interleaving separate issues and short repair batches can reuse these
