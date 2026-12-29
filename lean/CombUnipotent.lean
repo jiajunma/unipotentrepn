@@ -5857,6 +5857,7 @@ import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
 import CombUnipotent.AC.HCBoundedCycles
 import CombUnipotent.AC.AffineBound
+import CombUnipotent.AC.PBWPower
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open

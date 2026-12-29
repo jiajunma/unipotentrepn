@@ -1,3 +1,4 @@
+import CombUnipotent.AC.SliceAlgebra
 import CombUnipotent.AC.Domain
 
 /-! # Finite generation in the actual slice coordinate ring -/
@@ -15,11 +16,6 @@ variable {V G : Type} [AddCommGroup V] [Module ℂ V] [Group G] [FiniteDimension
   {u : G → L →+ L} {v : G → M →+ M} {w : G → N →+ N}
 
 open MvPolynomial
-
-/-- Factorization through the coordinate ring of the vector space
-of noncompact directions, with all ambient linear forms as generators. -/
-def OnSlice (Q : ClassicalSpace V) (M : Type) [AddCommGroup M] [Module (Poly V) M] : Prop :=
-  ∀ p : Poly V, (∀ x ∈ Q.p, ev x p = 0) → p ∈ Module.annihilator (Poly V) M
 
 omit [FiniteDimensional ℂ V] in
 theorem onSlice_of_reduced (hi : output Q xs ≤ Module.annihilator (Poly V) M) :
