@@ -2449,6 +2449,10 @@ import CombUnipotent.Theory.JAMSAxisTrace
 import CombUnipotent.Theory.JAMSMetaplecticTrace
 import CombUnipotent.Theory.JAMSNeutralStringLists
 import CombUnipotent.Theory.JAMSTripleParameters
+import CombUnipotent.Theory.JAMSPrincipalEntries
+import CombUnipotent.Theory.JAMSPrincipalList
+import CombUnipotent.Theory.JAMSPrincipalShift
+import CombUnipotent.Theory.JAMSPrincipalWeight
 import CombUnipotent.Theory.JAMSTripleStrings
 import CombUnipotent.Theory.JAMSNeutralAxis
 import CombUnipotent.Theory.JAMSNeutralFunctional
