@@ -289,6 +289,19 @@ The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
 
+For #313, GJFN2 covers four definitions and six theorems at `295613235659`.
+This replay supersedes GJFN1 (4896628) after changes in 98 dependencies
+on main including removal of the smooth length field (#393 and #436).
+Job 4896762 checked strict coverage, the expected theorem types, imported
+axioms, the blueprint and all 50 registered fields. The dependency search
+in types and values for `annihilator_iff` reached 7,270 project constants
+in 911 modules. For `theorem21_ideal_iff` it reached 7,278 in 915 modules.
+Neither search reached the registration module, LocalData or LocalAssumptions.
+The only axioms were propext, Classical.choice and Quot.sound. Job 4896909
+matched the sources, fresh results and authors. Job 4896703 checked the
+author tool on the two exact namespaces and the previously credited proofs.
+The ideal and derivative comparison leaves unitarity open in #320–#322.
+
 For #585 the principal lists include the singleton in the even orthogonal partition at positive rank and the rank-zero cases. GJPR1 checks eight theorems. The declarations use twice the half-neutral parameter and compare every slot with twice rho. Job 4896682 checked strict coverage, the eight expected types, all imported axioms and the chapter at `3584d74f43b6`. Job 4896714 compared the sources, replay and proof credits. Membership and unitarity in the five rows are the application in #605.
 
 For #584 the finite kernel and the actual compact subgroup are those of the native cover. Every operator comes from the compact subgroup without a connectedness restriction. The resulting form is on the original simple action. GJZP1 checks four theorems. Job 4896623 checked strict coverage, the four expected types, all imported axioms and the chapter at `6b7ad4b0ea41`. Job 4896664 compared the sources, replay and proof credits. The zero differential hypothesis is the remaining condition for the principal application in #605.
@@ -759,6 +772,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJOI1 | 943109d29da7 | 6 | 14 | The character on the full fixed algebra, its greatest proper stable ideal, independence of a lift and the two annihilator inclusions on the ten groups. Fresh job 4896320, request 0b2790039801470c96b59844fbc1f5fa. |
 | GJZP1 | 7ac4d15a174e | 3 | 4 | Polar factorization on the native cover, triviality on all one-parameter subgroups, compact operator image and unitarity in arbitrary real rank at zero differential. Fresh job 4896615, request 17e254e9757e408992d85a7488ef0e15. |
 | GJPR1 | 68f54fe60381 | 4 | 8 | Principal standard strings, zero padding and dimension, vanishing of the five shifted highest weights, and the exceptional first metaplectic entry. Fresh job 4896673, request 7adbcaa3966b4f919b2e18506c7ae340. |
+| GJFN2 | 295613235659 | 5 | 10 | The original test and the invariant ideal on the same action, all ten groups, the adapted basis equivalence and the corresponding unitarity assertion. Fresh job 4896875, request 281602e3efa746f48e4f7da103016440. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC56 | 3d7ba36300 | 18 | 80 | [The weighted operators](../../CombUnipotent/AC/WeightedPresentation.lean), [actual comparison](../../CombUnipotent/AC/WeightedCompare.lean) and [top kernel](../../CombUnipotent/AC/GradedTorsion.lean). Fresh job 4895700, request 052ce43e11674fc88e0f1e714696b4fc. |
