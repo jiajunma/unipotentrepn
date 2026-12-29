@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 115 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 365 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 366 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -467,6 +467,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | WFLF | P1 | [#508](https://github.com/jiajunma/unipotentrepn/issues/508) | Detect strict Levi bounds by adjacent layers of a nilpotent flag | [#377](https://github.com/jiajunma/unipotentrepn/issues/377) |
 | WFLS | P1 | [#509](https://github.com/jiajunma/unipotentrepn/issues/509) | Generate all linear stabilizer classes integrally on column flags | [#406](https://github.com/jiajunma/unipotentrepn/issues/406), [#336](https://github.com/jiajunma/unipotentrepn/issues/336) |
 | WFLA | P1 | [#511](https://github.com/jiajunma/unipotentrepn/issues/511) | Compute normalized parabolic AC from arbitrary bounded Levi cycles in the six isometry families | [#508](https://github.com/jiajunma/unipotentrepn/issues/508), [#509](https://github.com/jiajunma/unipotentrepn/issues/509), [#378](https://github.com/jiajunma/unipotentrepn/issues/378), [#400](https://github.com/jiajunma/unipotentrepn/issues/400) |
+| ACMAP | P1 | [#521](https://github.com/jiajunma/unipotentrepn/issues/521) | Trace the associated-cycle proofs from the corrected paper statements to their reusable inputs | — |
 | ACX | P1 | [#149](https://github.com/jiajunma/unipotentrepn/issues/149) | Induce good filtrations through exact Harish-Chandra sequences and add their cycles | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | ACP | P1 | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) | Send the symbol support of every good filtration into the PBW annihilator variety | [#171](https://github.com/jiajunma/unipotentrepn/issues/171), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) |
 | ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#190](https://github.com/jiajunma/unipotentrepn/issues/190), [#191](https://github.com/jiajunma/unipotentrepn/issues/191), [#192](https://github.com/jiajunma/unipotentrepn/issues/192) |
