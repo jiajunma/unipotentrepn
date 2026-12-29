@@ -3305,6 +3305,10 @@ import CombUnipotent.Annihilator.DufloAbelian
 import CombUnipotent.Annihilator.BorelCriterion
 import CombUnipotent.Annihilator.BorelOrbit
 import CombUnipotent.Annihilator.DufloCriterion
+import CombUnipotent.Annihilator.AnnihilatorDimension
+import CombUnipotent.Annihilator.BorelReal
+import CombUnipotent.Annihilator.FiniteLive
+import CombUnipotent.Annihilator.FiniteRealLive
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.Annihilator.IsolatedProjection
 import CombUnipotent.Annihilator.TranslationReduction
