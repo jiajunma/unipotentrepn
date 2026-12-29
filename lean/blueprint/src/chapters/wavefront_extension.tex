@@ -4750,3 +4750,68 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   same ranks as the three-column calculation. Apply the
   positive-column count and length theorems.
 \end{proof}
+
+\section{The symmetric locus of the completed family}
+\label{sec:eigenflag_symmetric_locus}
+
+\begin{lemma}
+  \label{lem:eigenflag_incident_eigenspaces}
+  \lean{BMSZ.Orbit.Eigenflag.incidence.eigenspace_eq, BMSZ.Orbit.Eigenflag.incidence.shift_range, BMSZ.Orbit.Eigenflag.incidence.negative_dimension}
+  \leanok
+  \uses{lem:eigenflag_plane_operator}
+  At a nonzero scalar $s$, every incident plane $P$ is
+  the whole $s$-eigenspace. The image of $Y+s$ equals
+  $P^\perp$, and the $-s$-eigenspace has dimension $k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $Y^n(Y+s)$ lies in $P$ for $n$ the number
+  of middle columns. Every $s$-eigenvector is multiplied
+  by the nonzero number $2s^{n+1}$. Skewness and
+  nondegeneracy identify the perpendicular of the image
+  of $Y+s$ with the $s$-eigenspace. Take perpendiculars
+  again and use rank-nullity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_opposite_residual}
+  \lean{BMSZ.Orbit.Eigenflag.eigen_residual_rank, BMSZ.Orbit.Eigenflag.negative_eigen, BMSZ.Orbit.Eigenflag.negative_null, BMSZ.Orbit.Eigenflag.incidence.negative_residual_rank}
+  \lean{BMSZ.Orbit.Eigenflag.map_neg_power, BMSZ.Orbit.Eigenflag.residual_neg, BMSZ.Orbit.Eigenflag.incidence.negate}
+  \leanok
+  \uses{lem:eigenflag_incident_eigenspaces,lem:eigenflag_rank}
+  For $s\ne0$ both eigenplanes are null and give the same
+  residual ranks at every power. Negating the matrix
+  preserves the projected incidence at every scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Skewness makes each eigenspace for a nonzero eigenvalue
+  null. Every power acts invertibly on each plane, so both
+  intersection terms in the rank loss formula are the
+  entire plane. Subtract $2k$ in either case. Negation
+  does not change the images of the powers on a subspace.
+  Choose the opposite plane at $s\ne0$ and the original
+  plane at $s=0$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan_image}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_isometry, BMSZ.Orbit.Eigenflag.incidence.cartan, BMSZ.Orbit.Eigenflag.incidence.minus_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_matrix, BMSZ.Orbit.Eigenflag.cartan_base, BMSZ.Orbit.Eigenflag.cartan_matrix_apply, BMSZ.Orbit.Eigenflag.cartan_matrix_sq, BMSZ.Orbit.Eigenflag.cartan_base_sq, BMSZ.Orbit.Eigenflag.cartan_fixed_iff, BMSZ.Orbit.Eigenflag.cartan_translate, BMSZ.Orbit.Eigenflag.cartan_image_preserves, BMSZ.Orbit.Eigenflag.cartan_image_invariant}
+  \leanok
+  \uses{lem:eigenflag_opposite_residual,lem:eigenflag_moving_incidence}
+  At a centre $T\in\mathfrak p$, the involution
+  $\iota(A,s)=(-\theta A,s)$ preserves the entire projected
+  image in centred coordinates. Its fixed ambient space is
+  $\mathfrak p\times\mathbf C$. For $s\ne0$ the transformed
+  plane is $L$ applied to the opposite eigenplane.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The operator $L$ is an isometry with inverse $dL$ and
+  acts on endomorphisms by $\theta$. Transport the incidence
+  by $L$ and apply negation. Since $-\theta T=T$, translation
+  to the given centre commutes with the involution. Apply the
+  inclusion twice to obtain equality. The fixed space is
+  given by $\theta A=-A$.
+\end{proof}

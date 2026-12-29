@@ -1,0 +1,85 @@
+\chapter{A right ideal acting by relations}
+\label{chap:ac_transfer_relations}
+
+The first step in the direct proof of the annihilator bound uses
+only Lie coinvariants. Write $U'=U(\mathfrak l)$ over $\mathbf C$.
+Let $\rho:U'\to W$ and $\mu:U\to W$ be algebra homomorphisms with
+commuting images. Here $U,W$ are arbitrary complex associative algebras.
+The Weyl application uses two different enveloping algebras.
+
+\begin{lemma}[Word order in the tensor quotient]
+  \label{lem:ac_transfer_word}
+  \lean{BMSZ.AC.IdealTransfer.negative, BMSZ.AC.IdealTransfer.antipode}
+  \lean{BMSZ.AC.IdealTransfer.antipode_one, BMSZ.AC.IdealTransfer.antipode_mul}
+  \lean{BMSZ.AC.IdealTransfer.antipode_letter, BMSZ.AC.IdealTransfer.antipode_scalar}
+  \lean{BMSZ.AC.IdealTransfer.antipode_involutive}
+  \lean{BMSZ.AC.IdealTransfer.Diagonal, BMSZ.AC.IdealTransfer.move_word}
+  \lean{BMSZ.AC.IdealTransfer.move_incoming}
+  \leanok
+  Let $S$ negate each Lie letter and reverse products.
+  Let $P$ be a left $W$-module and $M$ a left $U'$-module.
+  If a bilinear map $q:P\times M\to T$ satisfies
+  $q(\rho(Z)p,m)+q(p,Zm)=0$ for all Lie letters, then
+  \[
+     q(\rho(Su)p,m)=q(p,um),\qquad
+     q(\rho(u)p,m)=q(p,S(u)m)\quad(u\in U').
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The negative inclusion into the opposite algebra preserves brackets.
+  Its extension defines $S$. The square fixes the generators and
+  therefore all of $U'$. The first identity holds for letters and
+  scalars and is additive. In $S(uv)=S(v)S(u)$ move $S(v)$ first,
+  then $S(u)$, so the resulting operator on $m$ is $uv$.
+  Involutivity gives the second formula.
+\end{proof}
+
+\begin{proposition}[The two-sided inverse image]
+  \label{prop:ac_transfer_right}
+  \lean{BMSZ.AC.IdealTransfer.right_left, BMSZ.AC.IdealTransfer.right_image}
+  \lean{BMSZ.AC.IdealTransfer.right_zero}
+  \lean{BMSZ.AC.IdealTransfer.incoming, BMSZ.AC.IdealTransfer.incoming_mem}
+  \lean{BMSZ.AC.IdealTransfer.incoming_mul, BMSZ.AC.IdealTransfer.incoming_left}
+  \lean{BMSZ.AC.IdealTransfer.transfer, BMSZ.AC.IdealTransfer.mem_transfer}
+  \lean{BMSZ.AC.IdealTransfer.transfer_top}
+  \lean{BMSZ.AC.IdealTransfer.antipode_equivariant, BMSZ.AC.IdealTransfer.map_incoming}
+  \lean{BMSZ.AC.IdealTransfer.map_transfer, BMSZ.AC.IdealTransfer.fixed_incoming}
+  \leanok
+  \uses{lem:ac_transfer_word}
+  For any two-sided ideal $J\subseteq U'$ form the right ideal
+  $H_J=\rho(SJ)W$. Its inverse image $I_J=\mu^{-1}H_J$ is a
+  two-sided ideal. These constructions respect intertwining
+  endomorphisms sending Lie letters to Lie letters and $J$ into
+  the chosen ideal. In particular a target symmetry fixing the
+  source operators preserves $I_J$. If $J=U'$ then $I_J=U$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Multiply a generator of the right ideal on the left by $\mu(u)$
+  and commute it past the generator. Reassociation and addition
+  extend this calculation to the right span. For equivariance,
+  the incoming change commutes with $S$ by induction on generators.
+  Map the whole right span by mapping its generators. The last
+  assertion follows by taking the generator $1$.
+\end{proof}
+
+\begin{theorem}[Annihilation on every further equivariant quotient]
+  \label{thm:ac_transfer_relations}
+  \lean{BMSZ.AC.IdealTransfer.incoming_zero, BMSZ.AC.IdealTransfer.right_relations}
+  \lean{BMSZ.AC.IdealTransfer.quotient_relations}
+  \leanok
+  \uses{lem:ac_transfer_word,prop:ac_transfer_right}
+  Suppose $J$ kills $M$, the values of $q$ span $T$, and $U$ acts by
+  $u q(p,m)=q(\mu(u)p,m)$. Then $I_J$ kills $T$ and every
+  equivariant quotient of $T$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $j\in J$ the relation on a representative gives
+  $q(\rho(Sj)w p,m)=q(wp,jm)=0$. This works for every $w\in W$
+  acting on $P$. Extend to $H_J$ by right-span induction.
+  For $u\in I_J$ every spanning class is now in the kernel of
+  $u$ on $T$. Apply the intertwining identity to an arbitrary lift
+  of a vector in the further quotient.
+\end{proof}
