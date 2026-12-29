@@ -1045,6 +1045,14 @@ import CombUnipotent.Symmetric.MarkedCircleCoordinates
 import CombUnipotent.Symmetric.MarkedCircleLift
 import CombUnipotent.Symmetric.MarkedMatrixDirections
 import CombUnipotent.Symmetric.MarkedSheetDirections
+import CombUnipotent.Symmetric.MarkedLogEntries
+import CombUnipotent.Symmetric.MarkedLogLift
+import CombUnipotent.Symmetric.MarkedWeightCurve
+import CombUnipotent.Symmetric.MarkedWeightSmooth
+import CombUnipotent.Symmetric.MarkedWeightSquare
+import CombUnipotent.Symmetric.MarkedWeightGrowth
+import CombUnipotent.Symmetric.MarkedRegularFamily
+import CombUnipotent.Symmetric.MarkedRegularMatrix
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74

@@ -1486,6 +1486,60 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   the two diagonal matrix units.
 \end{proof}
 
+\begin{theorem}[Regularity and growth of the Cartan character families]
+  \label{thm:am_character_regularity}
+  \lean{BMSZ.Counting.Symmetric.Marked.RightEntries, BMSZ.Counting.Symmetric.Marked.right_entries_nhds, BMSZ.Counting.Symmetric.Marked.log_partner, BMSZ.Counting.Symmetric.Marked.logEntries, BMSZ.Counting.Symmetric.Marked.ray_logEntries, BMSZ.Counting.Symmetric.Marked.expLog, BMSZ.Counting.Symmetric.Marked.expLog_one}
+  \lean{BMSZ.Counting.Symmetric.Marked.expLog_contDiff, BMSZ.Counting.Symmetric.Marked.values_continuous, BMSZ.Counting.Symmetric.Marked.values_one, BMSZ.Counting.Symmetric.Marked.phase_continuous, BMSZ.Counting.Symmetric.Marked.Det.ne_other_lift, BMSZ.Counting.Symmetric.Marked.Det.local_lift, BMSZ.Counting.Symmetric.Marked.HasWeight.local_formula}
+  \lean{BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.local_formula, BMSZ.Counting.Symmetric.Marked.expLog_derivative, BMSZ.Counting.Symmetric.Marked.weight_curve, BMSZ.Counting.Symmetric.Marked.HasWeight.curve, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.curve, BMSZ.Counting.Symmetric.Marked.EntrySmooth, BMSZ.Counting.Symmetric.Marked.smooth_from_one}
+  \lean{BMSZ.Counting.Symmetric.Marked.EntrySmooth.continuous, BMSZ.Counting.Symmetric.Marked.HasWeight.smooth, BMSZ.Counting.Symmetric.Marked.HasWeight.continuous, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.smooth, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.continuous, BMSZ.Counting.Symmetric.Marked.ray_square, BMSZ.Counting.Symmetric.Marked.exp_derivative_square}
+  \lean{BMSZ.Counting.Symmetric.Marked.HasWeight.square_on_ray, BMSZ.Counting.Symmetric.Marked.HasWeight.norm_square, BMSZ.Counting.Symmetric.Marked.Det.deck_square, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.square, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.norm_square, BMSZ.Counting.Symmetric.Marked.EntryBound, BMSZ.Counting.Symmetric.Marked.zpow_bound}
+  \lean{BMSZ.Counting.Symmetric.Marked.lattice_bound, BMSZ.Counting.Symmetric.Marked.root_bound, BMSZ.Counting.Symmetric.Marked.HasWeight.growth, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.growth, BMSZ.Counting.Symmetric.Marked.RegularWeight, BMSZ.Counting.Symmetric.Marked.HasWeight.regular, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.regular}
+  \lean{BMSZ.Counting.Symmetric.Marked.RegularWeight.comp, BMSZ.Counting.Symmetric.Marked.Ordinary.regular, BMSZ.Counting.Symmetric.Marked.Genuine.regular, BMSZ.Counting.Symmetric.Marked.LinearFrame.regular, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.regular, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_regular, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_regular}
+  \leanok
+  \uses{thm:am_ordinary, thm:am_genuine, thm:am_matrix_compact}
+  Let $\chi$ be a scalar character on a coordinate torus
+  or its determinant cover, with prescribed derivatives
+  along the exponential rays of doubled weight
+  $w\in\mathbb Z^n$. On the cover use lifted rays. Write
+  $z_i$ for the diagonal entries of the projection.
+  On every component $\chi$ is continuous and locally
+  admits a smooth extension as a complex function of
+  the $z_i$. On any curve continuous at the identity
+  with differentiable entries of velocities $v_i$, its
+  derivative there is $\sum_i w_i v_i/2$.
+  If $R\geq 1$ bounds all $|z_i|$ and $|z_i^{-1}|$, then
+  \[
+     |\chi|\leq R^{\sum_i|w_i|}.
+  \]
+  These statements apply to every translate on each
+  matrix line group and both unitary sheets, also for
+  the empty torus. No choice of a phase on another
+  component is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Near the identity the principal logarithms of the
+  entries satisfy the infinitesimal partner equations.
+  The phase of the lifted exponential is continuous and
+  equals one at the identity. The negative of that phase
+  cannot coincide with the given phase sufficiently near
+  the identity. The ray identities therefore give the
+  local formula $\exp(\sum_i w_i\log z_i/2)$ in both
+  cases. Translate it to any other point and differentiate
+  at the identity.
+
+  Every square in the ordinary group lies in the
+  exponential image, since the signs on the split
+  components square to one. In the covering group every
+  element is either a lifted exponential or its product
+  with the sign flip. Squaring the character on each
+  exponential and taking norms gives
+  $|\chi|^2=|\prod_i z_i^{w_i}|$ throughout the group.
+  Bound the positive and negative powers separately
+  and transport the result through the continuous
+  inverse coordinate maps.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
