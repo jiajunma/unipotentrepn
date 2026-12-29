@@ -197,3 +197,11 @@ import CombUnipotent.Homogeneous.VacuumEquivalence
 import CombUnipotent.Homogeneous.VacuumPoints
 import CombUnipotent.Homogeneous.VacuumTransfer
 import CombUnipotent.Homogeneous.VacuumComposition
+import CombUnipotent.Homogeneous.VacuumProjection
+import CombUnipotent.Homogeneous.ClassicalNormalization
+import CombUnipotent.Homogeneous.DataCover
+import CombUnipotent.Homogeneous.PairCovers
+import CombUnipotent.Homogeneous.PairVacua
+import CombUnipotent.Homogeneous.FixedData
+import CombUnipotent.Homogeneous.FixedLift
+import CombUnipotent.Homogeneous.GoodLift
