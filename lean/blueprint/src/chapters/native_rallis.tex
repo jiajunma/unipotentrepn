@@ -647,3 +647,93 @@ of coinvariants have the Hausdorff quotient topology.
   suffices for this cycle statement. It does not assert closed range
   for the upper map in 7.12(d).
 \end{proof}
+
+\section{Weak classes with arbitrary multiplicities}
+
+\begin{lemma}[The sum over both tests]
+  \label{lem:native_rallis_ranked}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sourceRanks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.predicted, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.predicted_sum}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_direct}
+  \leanok
+  \uses{lem:native_rallis_cycles,thm:native_rallis_doubling,thm:moment_abc}
+  Let the source ranks be the forgetful image of a marked cycle in
+  the prescribed fibre span. In the range of the doubling theorem,
+  assume the real transfer on the normalized charts and the direct
+  Rallis decomposition. Outside type $C^*$, the sum of the weak
+  classes of the weighted second quotients equals the sum of the
+  predictions over the test set. There is no restriction on the
+  multiplicities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the measured ranks to read each induced weak class. Transport
+  the sum through the direct equivalence. The number of characters
+  equals the factor in Proposition 10.5, including the factor two
+  in the two real orthogonal types.
+\end{proof}
+
+\begin{theorem}[The residual term in type $C^*$]
+  \label{thm:native_rallis_filtered}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.closure_of_averages, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_closure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sourceClass, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_residual}
+  \leanok
+  \uses{lem:native_rallis_ranked,prop:family_completion_domain,thm:family_lower,thm:moment_d}
+  Assume the strict Rallis sequence, the filtered comparison on
+  the target, the transfer and the rank hypotheses of the preceding
+  lemma. In type $C^*$ the same sum formula holds when the source
+  also admits a good filtration with a measured class. This latter
+  class may be chosen independently of the representative of the ranks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass to the closure of the image of the injection. Averaging
+  preserves its weak class. The lower full lifts map onto the
+  Hausdorff quotient by this closure. Apply the first lift bound to
+  the auxiliary filtration. The smaller rank bound puts every lower
+  double lift in the boundary, so exactness gives the claimed equality.
+  This argument requires no generation assumption on closed subspaces.
+\end{proof}
+
+\begin{lemma}[Removing the output character and separating the tests]
+  \label{lem:native_rallis_separate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.secondClass, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.forget_output, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ordinary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.separate_terms}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compare_tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.projected_bound}
+  \leanok
+  \uses{lem:native_rallis_signed,thm:reflection_det}
+  The weak class of the weighted quotient is the forgetful image of
+  the measured class of the actual second integral quotient. In
+  types $C$ and $\widetilde C$, upper bounds on the full lifts
+  give separate inequalities for the two tests.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The output twist preserves ranks. Project the full lift comparison
+  twice to the quotients defined by the radicals and use the
+  determinant comparison on the input. A sum of nonnegative
+  differences can vanish only if each difference vanishes.
+\end{proof}
+
+\begin{theorem}[Lemma 10.6 on normalized Rallis rows]
+  \label{thm:native_rallis_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_10_6, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.witnessed_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.weak_comparison}
+  \leanok
+  \uses{lem:native_rallis_separate,thm:native_rallis_filtered,thm:native_rallis_nine,thm:native_rallis_doubling}
+  For a smooth paired source with $\mu>-\kappa-1$ and measured
+  class in the indicated fibre span, assume the real transfer and
+  the Rallis hypotheses. For measured second quotients the ordinary
+  weak sum equals the predicted sum. Require the full lift bounds
+  in the two types with an extra determinant test, where the two
+  equalities hold separately. Given the full lift bounds in every
+  type the measured second classes exist for every iteration, and
+  the same iterations satisfy the signed double integral identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the source filtration for both rank and lower lift comparisons.
+  Apply the direct or residual sum formula and separate the tests.
+  In the other types every test is ordinary. For existence, use
+  convergence for the two integrals and project the full lift bounds
+  to their second quotients.
+\end{proof}

@@ -466,6 +466,49 @@ string. In the transposed diagram $\mu$ it is a column.
   the auxiliary isometry.
 \end{proof}
 
+\begin{theorem}[Principal nilpotents in the dual table]
+  \label{thm:dual_principal_orbit}
+  \lean{BMSZ.Counting.DualGroup.rank_decrease, BMSZ.Counting.DualGroup.rank_step_bound, BMSZ.Counting.DualGroup.firstBound, BMSZ.Counting.DualGroup.first_bound}
+  \lean{BMSZ.Counting.DualGroup.principal_power, BMSZ.Counting.DualGroup.principal_bound}
+  \lean{BMSZ.Counting.DualGroup.principal_partition, BMSZ.Counting.DualGroup.principal_element, BMSZ.Counting.DualGroup.principal_exists, BMSZ.Counting.DualGroup.principal_ranks_iff}
+  \lean{BMSZ.Counting.DualGroup.conjugate_iff_intertwiner, BMSZ.Counting.DualGroup.Conjugate.trans, BMSZ.Counting.DualGroup.Conjugate.symm, BMSZ.Counting.DualGroup.classical_conjugate_iff}
+  \lean{BMSZ.Counting.DualGroup.principal_odd, BMSZ.Counting.DualGroup.principal_conjugate}
+  \lean{BMSZ.Counting.DualGroup.nilpotentCone, BMSZ.Counting.DualGroup.orbitSet, BMSZ.Counting.DualGroup.orbitSet_eq_of_conjugate, BMSZ.Counting.DualGroup.principal_open}
+  \lean{BMSZ.Counting.DualGroup.principal_of_dense, BMSZ.Counting.DualGroup.dense_eq_principal}
+  \uses{thm:dual_completion, lem:dual_rows, prop:dual_classical, thm:complex_exists, thm:special_classes, lem:rank_open}
+  \leanok
+  There is a principal triple on every dual space. Among nilpotents
+  the principal diagram is characterized by simultaneous maximality
+  of all power ranks. Its elements form a single orbit in the dual
+  group. This orbit is relatively Zariski open in the nilpotent
+  cone, and every dense nilpotent orbit equals it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On a space of dimension $d$, each positive power rank drops by
+  at least one at the next step. Starting with rank $d$ in degree
+  zero gives the one-row bound. In even orthogonal dimension the
+  first rank is even, so it is at most $\max(d-2,0)$. The bound
+  is attained for every power by the partition $(d-1,1)$ for
+  positive even $d$, including $(1,1)$ when $d=2$. Use the empty
+  diagram in dimension zero and the one-row diagram in the other
+  cases. Realize the linear diagram on the given space by a basis
+  change. For each classical form check the even-rank restrictions
+  on the transpose and apply Theorem~\ref{thm:complex_exists}.
+  Complete the resulting element by Theorem~\ref{thm:dual_completion}.
+  Comparison with this element and uniqueness of the row list give
+  the converse.
+
+  In the linear cases the intertwiner descends through the quotient.
+  In positive orthogonal dimension an odd row gives the determinant
+  correction of Theorem~\ref{thm:special_classes}. In the symplectic
+  case every isometry belongs to the dual group. Thus within the
+  cone the orbit is exactly the locus where the power ranks are
+  bounded below by those of a principal element. Apply
+  Lemma~\ref{lem:rank_open}. Every dense orbit meets this nonempty
+  open set and coincides with the orbit through a point of intersection.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
