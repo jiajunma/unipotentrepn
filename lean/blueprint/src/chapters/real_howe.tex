@@ -1364,11 +1364,51 @@ Casselman--Wallach source in the target smooth category.
 
 \section{Removing the Howe fields from the integral hypotheses}
 
+\begin{definition}[A real chart for one smooth category]
+  \label{def:hw_smooth_chart}
+  \lean{BMSZ.Theory.GoodCoinvariant.Category.RealChart}
+  \leanok
+  \uses{def:hw_real_model}
+  For a category $C$ of actions choose a classical group $S$ with
+  its cover data and a group isomorphism $i$ from the covering group
+  to the group of $C$. Require, for every action $X$ on the latter,
+  that $X$ belongs to $C$ if and only if $i^*X$ is a
+  Casselman--Wallach object on the given cover. The topology on
+  the representation space stays fixed.
+\end{definition}
+
+\begin{lemma}[The target chart and its length]
+  \label{lem:hw_smooth_chart}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel.target_chart, BMSZ.Theory.GoodCoinvariant.Category.RealChart.finite, BMSZ.Howe.SmoothTower.atlas_chart, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_chart, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_series}
+  \leanok
+  \uses{def:hw_smooth_chart,thm:st_series,thm:hw_catalog}
+  The target of a pair with real coordinates admits a real chart.
+  Every category with a real chart has finite length. On the
+  normalized tower the chart is the identity, including at the
+  auxiliary values used to define a total family. In a parameter
+  catalog with the stated atlas comparison, every chosen
+  representative at a valid signature has a composition series
+  in the same atlas.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use both directions of the comparison on target objects. The
+  inclusion on source objects alone would not suffice here.
+  Pull an object to the cover, take a native series and pull its
+  maps back along the inverse isomorphism. The actions return
+  to the original ones and all the embeddings and quotient maps
+  keep their topologies. At a valid signature the catalog supplies
+  the chart. Choose the prescribed representatives of the submodules
+  and simple factors and conjugate the arrows by the matching
+  isomorphisms. The zero object uses the empty series. This argument
+  requires no chart at an excluded catalog signature.
+\end{proof}
+
 \begin{lemma}[The smooth category in a chart]
   \label{lem:hw_atlas_length}
   \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.chart_twist, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_weak, BMSZ.Theory.GoodCoinvariant.undo_chart, BMSZ.Theory.GoodCoinvariant.chart_exact, BMSZ.Theory.GoodCoinvariant.chart_length, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_length}
   \leanok
-  \uses{thm:hw_catalog,thm:st_series}
+  \uses{thm:hw_catalog,thm:st_series,lem:hw_smooth_chart}
   Assume the atlas identification on the valid signatures.
   On every such signature its category has finite length and
   satisfies the weak scalar differentiability tests and character
@@ -4028,4 +4068,86 @@ providing the individual powers at the prescribed parameter.
   each piece, so the corresponding columns span and the minor
   argument applies. Exchanging the point and the two variables
   gives the last assertion.
+\end{proof}
+
+\subsection{Generating on both axes from one compact enlargement}
+
+\begin{lemma}[A graded block on a coordinate line]
+  \label{lem:hw_unit_point}
+  \lean{BMSZ.Theory.LeviExtension.Columns.project, BMSZ.Theory.LeviExtension.Columns.Coordinates, BMSZ.Theory.LeviExtension.Columns.symbol_coordinates, BMSZ.Theory.LeviExtension.Columns.inducing_coordinates, BMSZ.Theory.LeviExtension.Columns.Coordinates.nonzero, BMSZ.Theory.LeviExtension.Columns.Coordinates.divides, BMSZ.Theory.LeviExtension.Columns.project_homogeneous, BMSZ.Theory.LeviExtension.Columns.project_component, BMSZ.Theory.LeviExtension.Columns.common_degree, BMSZ.Theory.LeviExtension.Columns.basis_lift, BMSZ.Theory.LeviExtension.Columns.FullAt, BMSZ.Theory.LeviExtension.Columns.full_saturation, BMSZ.Theory.LeviExtension.Columns.point_iff, BMSZ.Theory.LeviExtension.Columns.point_surjective, BMSZ.Theory.LeviExtension.Columns.axes_of_points}
+  \leanok
+  In a finite shifted polynomial block let $A$ be a graded
+  submodule. Let $u$ be one of $s,t$ and $v$ the other. The
+  image of $A$ at $u=1,v=0$ is the entire vector space if and
+  only if $A/vA\longrightarrow M/vM$ is surjective after
+  inverting $u$. This includes the empty block.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_axes,thm:hw_free_blocks}
+  \leanok
+  For a lift $y$ of a basis vector, multiply its degree $k$
+  component by $u^{N-k}$ for a common $N$ and add. The resulting
+  $z$ belongs to $A$. If $\rho$ substitutes zero for $v$ and
+  fixes $u$, then
+  \[
+       u^{r_j}\rho(z_j)=u^N y_j\big|_{u=1,v=0}.
+  \]
+  Cancel the nonzero power in every off-diagonal coordinate.
+  For the $i$th basis vector, $u^{r_i}z$ is now $u^N e_i$
+  modulo $v$. Thus the saturation of $A+vM$ by $u$ contains
+  every basis vector. This is generation on the punctured
+  axis. Conversely lift a power multiple modulo $v$ and evaluate.
+\end{proof}
+
+\begin{lemma}[Adjoining homogeneous lifts]
+  \label{lem:hw_enlargement}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.finite_lifts, BMSZ.Theory.LeviExtension.CompactLift.stages_le, BMSZ.Theory.LeviExtension.CompactLift.range_top, BMSZ.Theory.LeviExtension.CompactLift.Preserves, BMSZ.Theory.LeviExtension.CompactLift.enlarge, BMSZ.Theory.LeviExtension.CompactLift.original_le, BMSZ.Theory.LeviExtension.CompactLift.lifts_mem, BMSZ.Theory.LeviExtension.CompactLift.enlarged_stable, BMSZ.Theory.LeviExtension.CompactLift.enlarge_le, BMSZ.Theory.LeviExtension.CompactLift.enlarge_twice, BMSZ.Theory.LeviExtension.CompactLift.homogeneous, BMSZ.Theory.LeviExtension.CompactLift.Graded, BMSZ.Theory.LeviExtension.CompactLift.Raises, BMSZ.Theory.LeviExtension.CompactLift.raised, BMSZ.Theory.LeviExtension.CompactLift.scalar_pieces, BMSZ.Theory.LeviExtension.CompactLift.graded_enlarge, BMSZ.Theory.LeviExtension.CompactLift.block_graded, BMSZ.Theory.LeviExtension.CompactLift.enlarged_onto, BMSZ.Theory.LeviExtension.CompactLift.full_block}
+  \leanok
+  Suppose a two-parameter module $Y$ is spanned over $\mathbf C$
+  by homogeneous elements. The parameters and scaled Lie
+  operators raise degree by one. Evaluation $e:Y\to I$ at
+  $(1,0)$ is onto and intertwines the scaled Lie action with
+  the given infinitesimal action on $I$. Suppose a finite compact
+  space generates $I$. For any graded lattice $A\subset Y$
+  there is a finite set $T$ of homogeneous lifts such that the
+  smallest operator-stable coefficient submodule containing
+  $A$ and $T$ is graded and evaluates onto $I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the compact space by a linear section and cover its
+  finite generating set by the span of finitely many homogeneous
+  vectors. Evaluation of the enlargement contains every stage
+  generated from that compact space, by induction on the number
+  of Lie letters. For the grading consider the subspace of
+  vectors all of whose degree components belong to the enlargement.
+  It contains the initial lattice and the lifts, and is stable
+  under the scaled operators and both variables. Polynomial
+  induction and minimality give the result.
+\end{proof}
+
+\begin{theorem}[Simultaneous identifications after lifting]
+  \label{thm:hw_lifted_axes}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.Both, BMSZ.Theory.LeviExtension.CompactLift.block_axes, BMSZ.Theory.LeviExtension.ParameterLattice.block_at_symbol, BMSZ.Theory.LeviExtension.ParameterLattice.axes_of_lifts}
+  \leanok
+  Use the lattice and constant sections of the singular fibre
+  calculation. Suppose the compact coefficient projections on $Y$
+  respect the degree components, evaluate at $(1,0)$ as the
+  surjective coordinates of $I$, and cover the constant sections
+  in the given free blocks at $(1,z)$. Assume the projected initial
+  lattice at $(1,z)$ lies in the smaller local lattice and fills
+  each block at $(0,1)$. Under the preceding action and evaluation
+  hypotheses $I$ has finite length, and one homogeneous enlargement
+  gives both punctured isomorphisms for every projection.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_unit_point,lem:hw_enlargement,thm:hw_free_blocks}
+  \leanok
+  The first point gives the required surjectivity on the
+  punctured symbol. Specialization gives finite length and a
+  finite compact generating space. Lift once on the entire
+  module. Projection to any block now fills the other point by
+  compatibility with evaluation. The projections of the two
+  lattices are graded. Apply the coordinate-line lemma twice and
+  the two axis identifications for the same enlargement.
 \end{proof}

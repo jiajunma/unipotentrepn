@@ -56,6 +56,16 @@ theorem expansion (x : L.model.U) :
   rw [← r.first_eq,r.linear.single,one_smul,
     Parabolic.transfer_trace r.registered (a.ordinary x)]
 
+/-- The quotient in induction by stages belongs to the given block,
+independently of the existence of a composition series. -/
+theorem member (x : L.model.U) : a.ind x ∈ r.p.target.cw := by
+  rcases a.stages with ⟨_,_,_,hx⟩|⟨B,_,v,hv⟩
+  · exact hx x
+  obtain ⟨t,rfl⟩ := (A.Linear.thm_2_12 b.member).2 x
+  obtain ⟨d,_⟩ := hv t
+  obtain ⟨_,⟨e⟩⟩ := d.stages.quotient.sequence
+  exact d.chart.cw (d.chart.exact e d.inBlock).2
+
 theorem series (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x) w := by
   rcases a.stages with ⟨_,hr,hc,hx⟩|⟨B,_,v,hv⟩
   · obtain ⟨w,hw,_⟩ := r.bad.of_expansion r.tgt hc hr (hx x) (a.expansion x)
