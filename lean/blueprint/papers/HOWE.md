@@ -460,6 +460,32 @@ transports the real mixed derivatives. The resulting
 [two linear models](../../CombUnipotent/Howe/HilbertModel.lean)
 satisfy the same local hypotheses.
 
+### Smooth vectors in prescribed completions
+
+The [compact jet homeomorphism](../../CombUnipotent/Howe/HilbertDomain.lean)
+and [strong derivative equations](../../CombUnipotent/Howe/HilbertCompact.lean)
+give [recovery along all lines](../../CombUnipotent/Howe/HilbertReal.lean)
+for [#270](https://github.com/jiajunma/unipotentrepn/issues/270).
+The [two smooth loci](../../CombUnipotent/Howe/HilbertPair.lean) recover
+the source and contragredient on [each completion](../../CombUnipotent/Howe/HilbertCompletion.lean).
+This applies to [both full lifts](../../CombUnipotent/Howe/HilbertFull.lean),
+[all painted iterates](../../CombUnipotent/Howe/HilbertRows.lean)
+and the [reduced integral pairing](../../CombUnipotent/Howe/HilbertIntegral.lean).
+
+The following proof bodies in `BMSZ.Howe.HilbertOrbit` were translated
+from supplied arguments in Formal Geyser. The hashes and nonblank
+proof line counts use `proof_record` in
+[the authorship checker](../../../tools/formal_geyser/authors.py).
+The Git attribution was verified with `check_git`.
+These four declarations are outside the analytic counting series.
+
+| Theorem | Route | Author | Lines | Commit | Proof SHA-256 |
+| --- | --- | --- | ---: | --- | --- |
+| [`compact_word_bound`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 5 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `543e317661c7fecc77f752609c39df6eabd3c5e5068c35cbe1cedfa27ae956e2` |
+| [`embedded_direction`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 5 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `a02b691fef708acc00f51116c6bf82e76b68c4875d9d3628ff58ed0081fa949b` |
+| [`finite_jet_closure`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 7 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `7fed0594a472e2d4108c61bb5b3c940ba553239443b2c64581f264681a157c8a` |
+| [`cofinal_completion`](../../CombUnipotent/Howe/HilbertCofinal.lean) | kimi to codex | GPT | 9 | [`4d19dda2cc`](https://github.com/jiajunma/unipotentrepn/commit/4d19dda2cc7f430cc239936ceed71cfc6eda3e90) | `76533c617b7721b47d12a09d622452dd32c82ee9893cdb4549f7907d9e346add` |
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
