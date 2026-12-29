@@ -1390,6 +1390,44 @@
   evaluation at $\alpha$ fixes the coefficient.
 \end{proof}
 
+\begin{lemma}[Generation by the walls of the base chamber]
+  \label{lem:av_wall_word}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem, BMSZ.Counting.Continuation.AV.WallSystem.Simple, BMSZ.Counting.Continuation.AV.WallSystem.word, BMSZ.Counting.Continuation.AV.WallSystem.crossed}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.mem_crossed, BMSZ.Counting.Continuation.AV.WallSystem.word_cons, BMSZ.Counting.Continuation.AV.WallSystem.pull_twice, BMSZ.Counting.Continuation.AV.WallSystem.extreme_test}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.exists_word, BMSZ.Counting.Continuation.AV.WallSystem.act_sq, BMSZ.Counting.Continuation.AV.WallSystem.regular_word, BMSZ.Counting.Continuation.AV.WallSystem.crossing_relation, BMSZ.Counting.Continuation.AV.WallSystem.simple_negative}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.pull_self, BMSZ.Counting.Continuation.AV.WallSystem.descend_card, BMSZ.Counting.Continuation.AV.WallSystem.descent, BMSZ.Counting.Continuation.AV.WallSystem.generated_step}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.group, BMSZ.Counting.Continuation.AV.WallSystem.act_mem, BMSZ.Counting.Continuation.AV.WallSystem.crossed_mem, BMSZ.Counting.Continuation.AV.WallSystem.generated, BMSZ.Counting.Continuation.AV.WallSystem.simple_word, BMSZ.Counting.Continuation.AV.WallSystem.fixed_by_zero}
+  \leanok
+  Consider distinct real functions $a$ on $X$, normalized by $a(o)=1$.
+  An involution $s_a$ negates $a$, and $b-b\circ s_a$ is proportional
+  to $a$. Each $b\circ s_a$ is a nonzero multiple of a test $c$
+  with $s_c=s_as_bs_a$. Suppose that at every point only finitely
+  many tests are negative. Call $a$ simple if $b(s_a o)>0$ for every
+  $b\ne a$. The simple reflections generate the group of all the
+  reflections. No finiteness of the whole system is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Given a point $x$ with negative tests, consider the finite set
+  attaining the smallest value at $x$. Pick an extreme member $a$.
+  To do this, restrict to the maximizers of an evaluation distinguishing
+  two members and repeat on the smaller set. A nontrivial convex
+  combination attaining the maximum would have both endpoints
+  in this smaller set. If $b(s_a o)=-t<0$, then
+  $b+t c=(1+t)a$. Evaluation at $x$ forces both endpoints to
+  minimize, so extremality gives $b=a$.
+
+  Thus $a$ is simple. The map $b\mapsto c$ is an involution fixing
+  $a$ by normalization and distinctness. It sends the negative tests
+  at $s_a x$ injectively into those at $x$ with $a$ removed.
+  Induct on their number. The reflection at every negative test
+  $b\ne a$ belongs to the simple subgroup by conjugating the
+  reflection at $c$, which is negative at $s_a x$. Taking $x=s_b o$
+  proves generation. Each word sends $o$ to a point with no zero tests.
+  The reflections at tests vanishing at a prescribed point generate
+  a subgroup fixing it whenever those reflections individually fix it.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
