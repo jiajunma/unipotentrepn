@@ -1,0 +1,67 @@
+\chapter{The native infinitesimal equation in the prescribed columns}
+\label{chap:jams_native_columns}
+
+Fix a signature in the six native rows of Table 2.1. We compare the
+polar coordinates used by the real matrix paths with those used in
+the original test for (2.2).
+
+\begin{definition}[The column algebra isomorphism]
+  \label{def:jz_basis}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.columnCoordinates}
+  \leanok
+  \uses{def:jt_coordinates}
+  A basis $b$ gives the complex algebra isomorphism sending $A$ to the
+  matrix of $b^{-1} A b$ on the standard column space.
+\end{definition}
+
+\begin{lemma}[Equality on the group]
+  \label{lem:jz_native}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.columnCoordinates_apply, BMSZ.Theory.Paper.JAMS.Family.columnOperator_eval, BMSZ.Theory.Paper.JAMS.Family.coordinates_represent}
+  \leanok
+  \uses{def:jz_basis, lem:jt_columns}
+  Returning a column operator to the defining space gives the original
+  operator on the corresponding vector. Taking a group element in its
+  polar matrix coordinates, inverting the polar matrix map and applying
+  the column isomorphism gives exactly the matrix of the group element
+  in the original path test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel $b$ with its inverse. On group elements cancel the polar matrix
+  equivalence and take the matrix of the resulting column operator.
+\end{proof}
+
+\begin{lemma}[The bilinear skew equation]
+  \label{lem:jz_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.column_skew_iff}
+  \leanok
+  For a bilinear form $B$ on columns with matrix $J$, an operator $F$
+  has matrix $M$ in the skew matrix Lie algebra exactly when
+  $B(Fx,y)+B(x,Fy)=0$ for all $x,y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The equality $M^t J=J(-M)$ compares the matrices of the left and
+  right compositions. The form-to-matrix map is injective. Evaluate the
+  two forms on arbitrary pairs of vectors.
+\end{proof}
+
+\begin{theorem}[The entire native isometry algebra]
+  \label{thm:jz_g}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.coordinates_mem_lie}
+  \leanok
+  \uses{lem:jz_skew, lem:jz_native}
+  For an adapted basis, the matrix of an endomorphism belongs to the
+  prescribed complex Lie algebra if and only if the endomorphism is an
+  infinitesimal isometry of the native bilinear form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use adaptation to replace the matrix by the Gram matrix of the
+  pulled back form. Apply the column equation, cancel the coordinate
+  maps and use surjectivity of the basis in each argument.
+\end{proof}
+
+The comparison identifies endomorphisms and the group action. Its
+application to derivatives also uses the real tangent and the lifted
+one-parameter subgroups.

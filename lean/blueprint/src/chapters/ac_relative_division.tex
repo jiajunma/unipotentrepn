@@ -1,0 +1,101 @@
+\chapter{Dividing a relation in the presence of compact differences}
+\label{chap:ac_relative_division}
+
+\begin{definition}[Presentation on representatives]
+  \label{def:ac_relative_lift}
+  \lean{BMSZ.AC.Relative.tuple, BMSZ.AC.Relative.tuple_single}
+  \lean{BMSZ.AC.Relative.tuple_first, BMSZ.AC.Relative.tuple_onto}
+  \lean{BMSZ.AC.Relative.tuple_divide, BMSZ.AC.Relative.Presentation}
+  \lean{BMSZ.AC.Relative.Lift, BMSZ.AC.Relative.Clears}
+  \lean{BMSZ.AC.Relative.correction, BMSZ.AC.Relative.relations}
+  \leanok
+  \uses{lem:ac_graph_relations}
+  Let $p:U\to V$ be onto with kernel $tU$, where $t$ is injective.
+  The compact operators on $U,V$ intertwine under $p$ and the first
+  ones commute with $t$. Write $\Delta$ for the span of their
+  differences from the identity. Assume that on either space the
+  intersection of $\Delta$ with a stable submodule consists of
+  differences formed inside it.
+  Let $X_i$ commute with $t$ and reduce to $D_i$. Require
+  $\sum_i X_i U$ stable and $[X_i,X_j]U\subseteq\Delta U$.
+  Denote the two sum maps on finite tuples by $b_X,b_D$.
+  Put $H=b_X(U^{(I)})+\Delta U$ and
+  \[
+    C=p^{(I)}(b_X^{-1}(\Delta U)).
+  \]
+  A lift $Q$ of $P$ commutes with $t$, the compact operators
+  and each $X_i$. Require that for each $z$ in $\ker b_D$ some
+  $P^n z$ is a finite sum of pair relations.
+\end{definition}
+
+\begin{lemma}[Correcting a compact error]
+  \label{lem:ac_relative_correction}
+  \lean{BMSZ.AC.Relative.Presentation.reduced_range, BMSZ.AC.Relative.Presentation.reduced_cov}
+  \lean{BMSZ.AC.Relative.Presentation.pairs, BMSZ.AC.Relative.Presentation.compact_correction}
+  \lean{BMSZ.AC.Relative.Lift.pow, BMSZ.AC.Relative.Lift.correct}
+  \lean{BMSZ.AC.Relative.Presentation.clear_compact}
+  \leanok
+  \uses{def:ac_relative_lift}
+  If $b_D w\in\Delta V$, then $P^n w\in C$ for some $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $b_D$ is the reduction of the stable image of
+  $b_X$. Express $b_D w$ as a sum of compact differences within
+  this image. Lift each vector to $\operatorname{im} b_X$.
+  The same differences upstairs still lie in that image, so their
+  reductions give $b_D z=b_D w$ with $z\in C$. Clear the cycle $w-z$.
+  Each pair $e_iD_jv-e_jD_iv$ lifts to a tuple with boundary
+  $[X_i,X_j]u$ for $p(u)=v$. Thus every pair is in $C$.
+  Applying a lift coefficientwise preserves the defining condition
+  of $C$, so $P^n z$ also lies there.
+\end{proof}
+
+\begin{theorem}[Lowering the order of a relation]
+  \label{thm:ac_relative_division}
+  \lean{BMSZ.AC.Relative.mem_relations, BMSZ.AC.Relative.Presentation.zero_shift}
+  \lean{BMSZ.AC.Relative.Presentation.shift_relation, BMSZ.AC.Relative.Presentation.shift_delta}
+  \lean{BMSZ.AC.Relative.Presentation.reduce_compact, BMSZ.AC.Relative.Lift.tuple_reduce}
+  \lean{BMSZ.AC.Relative.divide_corrected, BMSZ.AC.Relative.lower_relation}
+  \lean{BMSZ.AC.Relative.lower_order, BMSZ.AC.Relative.saturated_relation}
+  \leanok
+  \uses{lem:ac_relative_correction}
+  If $t^r v\in H$, then $Q^n v\in H$ for some $n$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  First suppose $tv-b_X w\in\Delta U$. Apply the lemma to $p^{(I)}w$.
+  Choose $u$ with $b_Xu\in\Delta U$ such that
+  $Q^n w-u=tz$ coefficientwise. Subtracting gives
+  \[
+     t(Q^n v-b_X z)=Q^n(tv-b_Xw)+b_Xu\in\Delta U.
+  \]
+  Exactness on $tU$ and injectivity of $t$ cancel this shift.
+  Apply the one-step argument repeatedly, adding exponents.
+  The proof uses no basis of the spaces of coefficients, and the
+  indexing set may be empty.
+\end{proof}
+
+\begin{proposition}[The residual kernel]
+  \label{prop:ac_relative_kernel}
+  \lean{BMSZ.AC.Relative.Presentation.relations_map, BMSZ.AC.Relative.kill_image}
+  \lean{BMSZ.AC.Relative.symbol_kernel, BMSZ.AC.Relative.residual_kernel}
+  \lean{BMSZ.AC.Relative.image_kernel, BMSZ.AC.Relative.image_symbol}
+  \leanok
+  \uses{thm:ac_relative_division,lem:ac_rees_cokernel}
+  For an image filtration with lifted relation space $H$, the symbol
+  map has kernel $p(H:t^\infty)$. The original symbol relations are
+  exactly $pH=\operatorname{im}b_D+\Delta V$. Each class in the
+  remaining kernel dies after a power of $P$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The Rees projection is surjective with kernel $H:t^\infty$.
+  When a lift maps to a multiple of the target shift, lift its
+  coefficient and subtract the corresponding multiple of the source
+  shift. This preserves its symbol and gives a representative in
+  the Rees kernel. Reduction gives the assertion by the theorem.
+  In the relative complex, the required stability and commutator
+  hypotheses concern the shifted operators on the Rees module.
+  Their verification for the oscillator is a separate application.
+\end{proof}

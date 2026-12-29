@@ -3357,3 +3357,54 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   a normalized frame. The formula forces $p(L)\ne0$
   when $p\ne0$.
 \end{proof}
+
+\subsection{Closedness on affine charts}
+
+\begin{lemma}
+  \label{lem:eigenflag_chart_closed}
+  \lean{BMSZ.Orbit.Eigenflag.in_hull, BMSZ.Orbit.Eigenflag.dual_value.vanish_at, BMSZ.Orbit.Eigenflag.vector_value.vanish_at, BMSZ.Orbit.Eigenflag.vector_value.rank_at}
+  \lean{BMSZ.Orbit.Eigenflag.chart_points_closed}
+  \leanok
+  \uses{thm:eigenflag_graph_incidence,lem:eigenflag_chart_tangent}
+  In the affine graph chart, every ordinary point annihilating
+  the vanishing ideal of the incidence belongs to the incidence.
+  This holds over the whole parameter line, including the loci
+  of lower middle ranks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the polynomial representatives of the entries constructed
+  for the tangent calculation. Each isotropy pairing and each
+  scalar entry of the eigenvalue equation vanishes on the set,
+  so it vanishes at the given point. Apply the same argument to
+  every minor of order $r_i+1$ of the transported middle map
+  of the $i$-th power, where $r_i$ is the prescribed rank bound.
+  The scalar minor criterion and the graph description give all
+  the defining conditions.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_chart_specialization}
+  \lean{BMSZ.Orbit.Eigenflag.meets_origin, BMSZ.Orbit.Eigenflag.meets_origin.restrict, BMSZ.Orbit.Eigenflag.regular.origin_zero, BMSZ.Orbit.Eigenflag.regular_vector.origin_eq, BMSZ.Orbit.Eigenflag.regular_vector.hull}
+  \lean{BMSZ.Orbit.Eigenflag.chart_specialization, BMSZ.Orbit.Eigenflag.plane_specialization}
+  \leanok
+  \uses{lem:eigenflag_chart_closed,lem:eigenflag_regular_value,lem:eigenflag_flag_family}
+  Suppose $S$ meets every principal neighbourhood of zero
+  and a map into graph coordinates is regular at zero.
+  If the map lands in the incidence on $S$, its value at
+  zero belongs to the incidence. This also holds for a moving
+  plane $M(y)P$ with $M$ regular at zero and $M(0)=1$,
+  and regular matrix and scalar coordinates.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A regular function vanishing on $S$ vanishes at zero,
+  since otherwise a principal neighbourhood avoids its
+  zeros. Apply this to the pullbacks of all polynomials
+  in the vanishing ideal, then use the preceding lemma.
+  For a moving plane choose a section of the quotient by $P$.
+  The plane block at zero is invertible, so on a principal
+  neighbourhood the family has regular graph coordinates.
+  Intersecting $S$ with that neighbourhood preserves the
+  hypothesis. Specialize in those coordinates.
+\end{proof}
