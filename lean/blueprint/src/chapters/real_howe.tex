@@ -206,3 +206,28 @@ separate question.
   vectors against the given rapid functions and sum to lift arbitrary
   vectors. Apply the open mapping theorem to $L\to E$.
 \end{proof}
+
+\begin{theorem}[Recovery in the tower]
+  \label{thm:hw_tower}
+  \lean{BMSZ.Theory.GoodCoinvariant.open_product, BMSZ.Theory.GoodCoinvariant.Pair.open_joint_of_quotient, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces.atMostOne, BMSZ.Theory.GoodCoinvariant.Models.open_occurrence, BMSZ.Theory.GoodCoinvariant.Models.recover_target, BMSZ.Theory.GoodCoinvariant.Models.recover_source, BMSZ.Theory.GoodCoinvariant.Models.duality_of_degrees, BMSZ.Theory.GoodCoinvariant.Models.multiplicity_of_degrees}
+  \leanok
+  \uses{thm:hw_graph,lem:hw_multiplicity}
+  Fix a stable system of coinvariant models with separating atlases
+  as in the recursive construction. Assume the column conditions for
+  each allowed pair. The tower has multiplicity at most one and a
+  fixed simple source determines the target whenever it occurs.
+  If closed invariant relations in the source category have open
+  surjective projections whenever they have dense projections, then
+  the target also determines the source.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The product projection annihilates differences for the diagonal
+  action. Compose this open projection with the open quotient defining
+  occurrence. The resulting open joint maps compare the targets.
+  For a common target apply the closed source relation and the source
+  projection hypothesis. In both cases atlas separation turns the
+  isomorphism into equality of parameters. For multiplicity pull the
+  maps back to the tensor, compare on pure tensors, then use density
+  and surjectivity.
+\end{proof}

@@ -124,3 +124,13 @@ license covers that dependency.
 | RealCoveringGroup/Representations/CompactGroupFinite.lean | 6e32409c2c44a14a2ea213c89e3f467f23b46abe686c9098ed43165dc51b80fe | Adapt the span induction of orbitSpan_stable to orbit_stable for continuous operators. |
 | RealCoveringGroup/Representations/FiniteIntertwiners.lean | 2ce74408345f3852e841a52ff74f69122287a0bd6f0aad74b0d8f1fc5e9c656f | Compare the compact averaging argument. The present maps land in the ambient Fréchet representation. |
 | RealCoveringGroup/Representations/Strictness.lean | 1624d791176bfe48585b89ab8f8cc37d2b02c41fc4cea42864a131f1e9415c37 | Compare the lifting step with inverse_of_finite. Here the input is a closed relation and the remaining hypothesis is rapid generation. |
+
+## Application in the tower
+
+[Tower](../../CombUnipotent/Howe/Tower.lean) works on the stable
+coinvariant models and their actual occurrence relation. Open quotient
+maps give target recovery and multiplicity under the column conditions.
+Source recovery also uses strictness on the source category. No
+strictness hypothesis on the target is needed for this application.
+The conclusions apply to every allowed pair once these hypotheses
+are supplied.
