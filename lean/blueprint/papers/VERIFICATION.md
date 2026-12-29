@@ -1301,6 +1301,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS19 | bb22bc2d00 | 8 | 14 | Regularity of each axis, rationality and finite compact multiplicities over both parameters follow from an admissible polynomial embedding. Fresh workers 4895620 and 4895740, paired sources 4895758 and ledger 4895774. |
 | RS17SYNC | deb6ebfc53 | 8 | 10 | The import refactoring for oscillator directions and the quaternionic line affected ten declarations in RS10B–RS17. Fresh worker 4895765, paired sources 4895762 and ledger 4895823. |
 | RS21 | c1a4408206 | 2 | 2 | For a finite graded operator family with classical cover, prove the two supported class equalities, detected support, and the same integral realizations on every allowed closure. Derive the compact conditions from the polynomial embedding. Fresh worker 4895851, paired sources 4895874, ledger 4895952. |
+| RS22 | 647e725c01 | 8 | 11 | Admissible families in an arbitrary ambient operator algebra. Pass to the generated action retaining all cover elements and transporting the Lie-part generators and the grading. The actual compact enlargement is tracked in #524. Fresh worker 4895851, paired sources 4895928, ledger 4895953. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
