@@ -4936,3 +4936,4 @@ import CombUnipotent.Theory.GoodIntegralActualSingleLimits
 import CombUnipotent.Theory.GoodIntegralOscillatorCWAdmittedList
 import CombUnipotent.Theory.GoodIntegralOscillatorCWOrderList
 import CombUnipotent.Theory.GoodIntegralActualDistributionLimits
+import CombUnipotent.Theory.TypeAPaperRank

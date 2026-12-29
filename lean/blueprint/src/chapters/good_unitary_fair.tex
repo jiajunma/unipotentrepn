@@ -485,3 +485,54 @@ the ordinary integral parameter after removing $\chi$.
   the square-root condition. This proof uses no assertion about
   the class obtained from an oscillator quotient.
 \end{proof}
+
+\section{A simultaneous rank computation for the signed columns}
+
+\begin{lemma}[Opposite signs in consecutive columns]
+  \label{lem:fair-alternates}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.Alternates, BMSZ.Theory.GoodUnitary.Fair.Blocks.ordered_alternates, BMSZ.Theory.GoodUnitary.Fair.Blocks.no_compact_merge}
+  \leanok
+  \uses{def:fair-blocks,def:fair-witness}
+  Index the columns starting at zero. They satisfy
+  $p_{i+1}\le q_i$ and $q_{i+1}\le p_i$. In every interval of
+  at least two consecutive blocks there is a pair of axes of
+  opposite signs in different blocks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Deleting the first column reverses the signs in each remaining
+  row. The first column thus consists of the reversed second
+  column and the one-box rows. Repeat on each suffix. For the
+  second assertion take any axis in the second block of the
+  interval and its predecessor of opposite sign.
+\end{proof}
+
+\begin{proposition}[Maximal ranks on every set of input axes]
+  \label{prop:fair-rank}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.Link, BMSZ.Theory.GoodUnitary.Fair.Blocks.link_unique, BMSZ.Theory.GoodUnitary.Fair.Blocks.link_exists, BMSZ.Theory.GoodUnitary.Fair.Blocks.shift, BMSZ.Theory.GoodUnitary.Fair.Blocks.shift_strict, BMSZ.Theory.GoodUnitary.Fair.Blocks.shift_odd, BMSZ.Theory.GoodUnitary.Fair.Blocks.unit_row}
+  \lean{BMSZ.Theory.GoodUnitary.Fair.Blocks.restrictInput, BMSZ.Theory.GoodUnitary.Fair.Blocks.live, BMSZ.Theory.GoodUnitary.Fair.Blocks.rank_bound, BMSZ.Theory.GoodUnitary.Fair.Blocks.rank_shift, BMSZ.Theory.GoodUnitary.Fair.Blocks.maximum, BMSZ.Theory.GoodUnitary.Fair.Blocks.maximum_full}
+  \leanok
+  \uses{lem:fair-parabolic,lem:fair-alternates}
+  There is a single $S\in F^1$ with $\vartheta(S)=-S$ such that,
+  for every $X\in F^1$, every set $P$ of coordinate axes and every
+  $n\ge0$, writing $e_P$ for the coordinate projection,
+  \[
+     \operatorname{rank}(X^n e_P)
+     \le \operatorname{rank}(S^n e_P)
+     =\#\{j\in P\mid \text{block of }j\ge n\}.
+  \]
+  In particular this computes both signed ranks as well as the
+  ordinary ranks in the nilradical.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In each sign separately number the axes in their block.
+  Map an axis to the one with the same number and opposite
+  sign in the preceding block, and kill the first block.
+  The preceding inequalities make this possible. Each output
+  has at most one predecessor, so every surviving column of
+  $S^n$ has its own unit row. This gives an identity minor on
+  precisely the displayed axes. The sign changes give
+  $\vartheta(S)=-S$. For any $X$ the inclusion $X^n\in F^n$
+  kills all earlier blocks, giving the upper bound.
+\end{proof}
