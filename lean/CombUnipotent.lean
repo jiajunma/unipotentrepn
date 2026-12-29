@@ -3227,6 +3227,10 @@ import CombUnipotent.Annihilator.TestSeries
 import CombUnipotent.Annihilator.PairFiniteSeries
 import CombUnipotent.Annihilator.OrbitGenerators
 import CombUnipotent.Annihilator.LayerOrbit
+import CombUnipotent.Annihilator.CompactLift
+import CombUnipotent.Annihilator.CompactRestrict
+import CombUnipotent.Annihilator.CompactExtension
+import CombUnipotent.Annihilator.AllCompactTests
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
