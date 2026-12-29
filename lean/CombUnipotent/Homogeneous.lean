@@ -311,3 +311,15 @@ import CombUnipotent.Homogeneous.DoubleRankTests
 import CombUnipotent.Homogeneous.DoubleRankGenuine
 import CombUnipotent.Homogeneous.DoubleRankAssociated
 import CombUnipotent.Homogeneous.DoubleRankApplied
+import CombUnipotent.Homogeneous.DoubleRankVariable
+import CombUnipotent.Homogeneous.DoubleRankComparison
+import CombUnipotent.Homogeneous.DoubleRankCharacter
+import CombUnipotent.Homogeneous.DoubleRankTensor
+import CombUnipotent.Homogeneous.DoubleRankThick
+import CombUnipotent.Homogeneous.DoubleRankEmpty
+import CombUnipotent.Homogeneous.DoubleRankChoices
+import CombUnipotent.Homogeneous.DoubleRankCovers
+import CombUnipotent.Homogeneous.DoubleRankStandard
+import CombUnipotent.Homogeneous.DoubleRankInput
+import CombUnipotent.Homogeneous.DoubleRankTerms
+import CombUnipotent.Homogeneous.DoubleRankActual
