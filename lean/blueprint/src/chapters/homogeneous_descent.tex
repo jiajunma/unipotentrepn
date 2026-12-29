@@ -242,3 +242,54 @@ of the calculations below uses a regular section of an orbit map.
   outside the prime. Apply Lemma~\ref{lem:hom_specialization} to
   the residue map at $p$ to get the last assertion.
 \end{proof}
+
+\begin{lemma}[Rational solutions of a linear system]
+  \label{lem:hom_fixed}
+  \lean{BMSZ.Homogeneous.conjugateCore, BMSZ.Homogeneous.core_le, BMSZ.Homogeneous.core_stable}
+  \lean{BMSZ.Homogeneous.fixed_scalar, BMSZ.Homogeneous.rational_vector, BMSZ.Homogeneous.rational_elimination}
+  \lean{BMSZ.Homogeneous.rational_span, BMSZ.Homogeneous.rational_test}
+  \leanok
+  Let $L/F$ be Galois, possibly of infinite degree, and let
+  $P\subset L^m$ be an $L$-subspace. Every $v$ whose conjugates
+  all belong to $P$ is in the $L$-span of $P\cap F^m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The vectors satisfying the hypothesis form a Galois-stable
+  subspace of $P$. Within it every nonzero vector yields a
+  nonzero rational one with support contained in its own.
+  Indeed, normalize one nonzero coordinate to $1$. If all
+  conjugates coincide, the fixed field theorem gives rationality.
+  Otherwise subtract a distinct conjugate. The chosen coordinate
+  drops out, so induction on the support applies. Eliminate
+  a coordinate of the original vector with this rational vector
+  and apply induction again to prove the span assertion.
+\end{proof}
+
+\begin{proposition}[Polynomial solutions at the generic point]
+  \label{prop:hom_poly_solutions}
+  \lean{BMSZ.Homogeneous.clear_coordinates, BMSZ.Homogeneous.generic_ne, BMSZ.Homogeneous.values}
+  \lean{BMSZ.Homogeneous.mixture, BMSZ.Homogeneous.mixture_apply, BMSZ.Homogeneous.clear_section}
+  \lean{BMSZ.Homogeneous.section_test, BMSZ.Homogeneous.section_span}
+  \leanok
+  \uses{lem:hom_fixed,lem:hom_generic}
+  Let $F=\operatorname{Frac}(A/p)$ and let $L/F$ be Galois.
+  Take any family $\phi_x\colon B\to L$ of lifts of the same
+  generic point. Write $[b](x)=\phi_x(b)$ entrywise.
+  Let $P$ be a linear system on functions $X\to L^n$.
+  Given finitely many $b_j\in B^n$ and $c_j\in L$, suppose
+  $\sum_j\sigma(c_j)[b_j]\in P$ for every $\sigma\in
+  \operatorname{Gal}(L/F)$. Then $\sum_jc_j[b_j]$ lies in
+  the $L$-span of the $[u]\in P$ with $u\in B^n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:hom_fixed} to the inverse image of $P$
+  under the linear map sending coefficients to combinations
+  of the $[b_j]$. For a solution over $F$, clear all denominators
+  in $A/p$ at once. Lift the resulting numerators and the
+  nonzero denominator to $A$. The numerator combination in
+  $B^n$ evaluates to the original solution scaled by the same
+  nonzero element of $L$ for every $x$. This preserves the
+  equations and gives the required polynomial vectors.
+\end{proof}

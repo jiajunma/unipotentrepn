@@ -859,6 +859,12 @@ import CombUnipotent.Symmetric.MarkedCrossAction
 import CombUnipotent.Symmetric.MarkedAbstract
 import CombUnipotent.Symmetric.MarkedCrossRule
 import CombUnipotent.Symmetric.MarkedCrossStrings
+import CombUnipotent.Symmetric.MarkedDiagonal
+import CombUnipotent.Symmetric.MarkedDiagonalGroup
+import CombUnipotent.Symmetric.MarkedLinearFrame
+import CombUnipotent.Symmetric.MarkedUnitaryFrame
+import CombUnipotent.Symmetric.MarkedSignatureSubgroup
+import CombUnipotent.Symmetric.MarkedCoverSubgroup
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -5182,6 +5188,14 @@ import CombUnipotent.Analysis.NativeRallisSupport
 import CombUnipotent.Analysis.NativeRallisOrders
 import CombUnipotent.Analysis.NativeRallisRows
 import CombUnipotent.Analysis.NativeRallisAll
+import CombUnipotent.Analysis.NativeRallisIdempotent
+import CombUnipotent.Analysis.NativeRallisCompression
+import CombUnipotent.Analysis.NativeRallisJets
+import CombUnipotent.Analysis.NativeRallisTestBump
+import CombUnipotent.Analysis.NativeRallisDetection
+import CombUnipotent.Analysis.NativeRallisDensity
+import CombUnipotent.Analysis.NativeRallisNonzero
+import CombUnipotent.Analysis.NativeRallisCriterion
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -5449,3 +5463,8 @@ import CombUnipotent.Homogeneous.GenericLift
 import CombUnipotent.Homogeneous.Specialization
 import CombUnipotent.Homogeneous.GenericOpen
 import CombUnipotent.Homogeneous.UniformOpen
+import CombUnipotent.Homogeneous.FixedVectors
+import CombUnipotent.Homogeneous.ConjugateSpan
+import CombUnipotent.Homogeneous.Denominators
+import CombUnipotent.Homogeneous.MixedSections
+import CombUnipotent.Homogeneous.SectionSpan
