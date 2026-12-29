@@ -339,6 +339,21 @@ See [#185](https://github.com/jiajunma/unipotentrepn/issues/185) and
 the further comparisons in [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
 and [#198](https://github.com/jiajunma/unipotentrepn/issues/198).
 
+### Nonvanishing by the vacuum coefficient
+
+For [#292](https://github.com/jiajunma/unipotentrepn/issues/292)
+the [polar product](../../CombUnipotent/Howe/PolarVacuum.lean)
+keeps a fixed complex phase under the source integral.
+The [two vacuum classes](../../CombUnipotent/Howe/PolarIntegral.lean)
+give a coefficient with the target phase. The
+[recursive condition](../../CombUnipotent/Howe/PolarTest.lean)
+uses only the initial line, the compact vacuum characters and the
+restrictions of the two printed twists. The
+[iteration](../../CombUnipotent/Howe/PolarIteration.lean) gives a
+[nonzero full row and a simple integral quotient](../../CombUnipotent/Howe/PolarTower.lean)
+for every passing painting. Agreement of the labels requires an
+additional argument.
+
 ## Smooth duals and prescribed forms
 
 The [compact interpolation argument](../../CombUnipotent/Howe/DualFinite.lean)
@@ -989,7 +1004,8 @@ uses the source sheet condition, finite length of the source and the
 realization identities. It applies even when the quotient vanishes.
 Both scalar towers and commutation of the two polynomial actions
 follow from the prescribed substitutions. For [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
-the chain condition still to prove is descending.
+the descending chain condition follows from HW34 and the compact
+multiplicities in [AC18](AC.md#ac18-the-two-possible-losses).
 
 ### HW33. Restricting finite compact multiplicities
 
@@ -1037,7 +1053,7 @@ for reducible modules and includes the zero case.
 The [full quotient application](../../CombUnipotent/Howe/AlgebraicFull.lean)
 takes a finite-length source and uses the exact operators of HW31.
 For [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
-it remains to supply finite multiplicities on the target in
-[#237](https://github.com/jiajunma/unipotentrepn/issues/237) using
+the [full lift](../../CombUnipotent/AC/RealizedLength.lean) has finite
+length by the finite compact multiplicities proved in [#237](https://github.com/jiajunma/unipotentrepn/issues/237) using
 the nilpotence results of [#235](https://github.com/jiajunma/unipotentrepn/issues/235)
 and [#236](https://github.com/jiajunma/unipotentrepn/issues/236).

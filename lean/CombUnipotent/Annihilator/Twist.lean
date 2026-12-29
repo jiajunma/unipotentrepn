@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.SimpleSystem
 import CombUnipotent.Annihilator.ComparisonMatrix
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.SingularEvaluation
@@ -16,13 +17,6 @@ open Module Wall
 open scoped Classical
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {I : Type} {Y : HighestLabels B I}
-
-/-- Simple roots of the ambient system, as opposed to those of the
-possibly smaller integral root system. -/
-def Flag.Roots.simples (R : B.Roots) := {a : R.positive // R.simpleIntegral 0 a}
-
-def Flag.Roots.Generated (R : B.Roots) :=
-  Subgroup.closure (Set.range fun a : R.simples ↦ R.reflection a.val) = ⊤
 
 /-- A choice of root denominator and inner representative lifting
 the corresponding reflection on the full Cartan subalgebra. -/

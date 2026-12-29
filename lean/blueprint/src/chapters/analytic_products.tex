@@ -1,0 +1,315 @@
+\chapter{Orbit tests for general linear groups and their central quotients}
+\label{chap:analytic_products}
+
+We apply Definition 2.4 and Remarks 2.5 of Counting and Reduction v4
+to finite products of full complex matrix groups. A central quotient
+may tie the factors together. Throughout, $N$ is a discrete central
+normal subgroup of the group in question. We retain the same Lie
+algebra and orbits in the quotient. All matrix sizes may be zero
+and the index set may be empty.
+
+\begin{lemma}[Testing the orbit on a representative]
+  \label{lem:jp_units}
+  \lean{BMSZ.Counting.Analytic.unit_principal_value, BMSZ.Counting.Analytic.unit_principal_integrality, BMSZ.Counting.Analytic.unit_orbit_even_spec}
+  \lean{BMSZ.Counting.Analytic.unit_orbit_neutral_spec, BMSZ.Counting.Analytic.unit_central_neutral, BMSZ.Counting.Analytic.unit_quotient_neutral}
+  \leanok
+  \uses{def:au_model, thm:ae_independent, thm:aq_descent, def:ax_principal}
+  Let $R$ be a finite dimensional complete normed complex algebra and
+  let $D$ be its unit group data. Write $z(h)=\exp(\pi\mathrm i h)$.
+  For a triple $(h,X,f)$, the orbit of $X$ is even exactly when $z(h)$
+  is central. Given a reference $p$ whose weight spaces at $0,2,-2$ generate,
+  the orbit is analytically even exactly when $z(h)=z(p)$. In the
+  quotient the test is $z(h)z(p)^{-1}\in N$. If there is a principal
+  witness and the principal orbit is unique, every triple with minimal
+  raising centralizer gives the same reference value and integrality test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The unit group is path connected. Apply the independence of the
+  representative and the centrality criterion to the semisimple
+  neutral element. The equality in the quotient pulls back to membership
+  of the defect. For a minimal triple use uniqueness to conjugate its
+  raising element to that of the witness. The principal comparison then
+  identifies the two exponentials.
+\end{proof}
+
+\begin{theorem}[Intrinsic parity tests for one matrix]
+  \label{thm:jp_matrix}
+  \lean{BMSZ.Counting.Analytic.matrix_principal_exponential, BMSZ.Counting.Analytic.matrix_minimal_generators, BMSZ.Counting.Analytic.matrix_integral_choice}
+  \lean{BMSZ.Counting.Analytic.matrix_even_choice, BMSZ.Counting.Analytic.matrix_orbit_choice, BMSZ.Counting.Analytic.matrix_integral_sign_test}
+  \lean{BMSZ.Counting.Analytic.matrix_even_sign_test, BMSZ.Counting.Analytic.matrix_reference_defects}
+  \lean{BMSZ.Counting.Analytic.matrix_sign_dimensions_total, BMSZ.Counting.Analytic.matrix_sign_intrinsic, BMSZ.Counting.Analytic.matrix_neutral_analytic_rows}
+  \lean{BMSZ.Counting.Analytic.matrix_orbit_even_rows, BMSZ.Counting.Analytic.matrix_orbit_uniform_test, BMSZ.Counting.Analytic.matrix_orbit_analytic_rows}
+  \lean{BMSZ.Counting.Analytic.matrix_orbit_analytic_rank, BMSZ.Counting.Analytic.matrix_orbit_even_rank}
+  \leanok
+  \uses{lem:jp_units, thm:jc_phase, thm:jc_principal}
+  Let $X\in M_n(\mathbb C)$ be nilpotent. The neutral exponential
+  of any principal triple is $(-1)^{n+1}I$. The orbit of $X$ is even
+  if and only if all occurring row lengths have the same parity.
+  It is analytically even for $\mathrm{GL}_n$ if and only if all
+  occurring lengths are congruent to $n$ modulo two. Here $j+1$
+  occurs exactly when $2r_{j+1}<r_j+r_{j+2}$ for $r_j=\mathrm{rank}(X^j)$.
+  The neutral sign multiplicities are independent of the chosen triple.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Complete $X$ to a triple and compare the reference with the
+  single string. The exponential on each row of length $j+1$ is
+  $(-1)^j$. Centrality requires uniformity of this sign. Equality with
+  the reference requires $j$ and $n+1$ to have the same parity.
+  The occurrence test is positivity of the difference of consecutive
+  columns. The dimensions of the sign slices depend only on these
+  columns, including when there are no rows.
+\end{proof}
+
+\begin{theorem}[The two cases of a central quotient]
+  \label{thm:jp_matrixq}
+  \lean{BMSZ.Counting.Analytic.matrix_quotient_rows, BMSZ.Counting.Analytic.matrix_quotient_fixed_sign, BMSZ.Counting.Analytic.matrix_quotient_even_rows}
+  \lean{BMSZ.Counting.Analytic.matrix_quotient_no_negative, BMSZ.Counting.Analytic.matrix_quotient_sign_obstruction, BMSZ.Counting.Analytic.matrix_quotient_sign_rank}
+  \lean{BMSZ.Counting.Analytic.matrix_quotient_integral_choice, BMSZ.Counting.Analytic.matrix_quotient_orbit_choice, BMSZ.Counting.Analytic.matrix_quotient_principal_rows}
+  \lean{BMSZ.Counting.Analytic.matrix_quotient_dichotomy}
+  \leanok
+  \uses{thm:jp_matrix, lem:jp_units}
+  In $\mathrm{GL}_n/N$ analytic evenness of the orbit of nilpotent
+  $X$ is equivalent to a uniform row sign $s\in\{1,-1\}$ with
+  $(sI)((-1)^{n+1}I)^{-1}\in N$. If $-I\in N$, this is ordinary
+  evenness. Otherwise it is analytic evenness in $\mathrm{GL}_n$.
+  The criterion holds for every minimal principal reference.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Analytic evenness in the quotient implies evenness for the
+  original action. Substitute the resulting scalar and the principal
+  value in the defect. Its two possible values give the dichotomy.
+  Conversely membership makes the images of the two exponentials equal.
+  Projecting the common principal value also preserves independence of
+  the reference for the integrality test.
+\end{proof}
+
+\begin{proposition}[Centralizer and minimum in a product]
+  \label{prop:jp_product}
+  \lean{BMSZ.Counting.Analytic.family_triple_iff, BMSZ.Counting.Analytic.family_power_bound, BMSZ.Counting.Analytic.family_nilpotent_iff}
+  \lean{BMSZ.Counting.Analytic.family_orbit_ranks, BMSZ.Counting.Analytic.family_orbit_nilpotent, BMSZ.Counting.Analytic.family_fix_dimension}
+  \lean{BMSZ.Counting.Analytic.family_fix_minimum, BMSZ.Counting.Analytic.family_triple_components}
+  \lean{BMSZ.Counting.Analytic.family_nilpotent_represented, BMSZ.Counting.Analytic.family_nilpotent_iff_triple, BMSZ.Counting.Analytic.family_standard_triple}
+  \lean{BMSZ.Counting.Analytic.family_standard_minimum, BMSZ.Counting.Analytic.family_minimal_dimension, BMSZ.Counting.Analytic.family_minimal_of_components}
+  \lean{BMSZ.Counting.Analytic.family_fix_extremal, BMSZ.Counting.Analytic.family_fix_columns}
+  \lean{BMSZ.Counting.Analytic.family_fix_parity}
+  \lean{BMSZ.Counting.Analytic.family_centralizer_orbit}
+  \leanok
+  \uses{lem:jc_family, thm:jc_principal}
+  A tuple $X$ is nilpotent exactly when each $X_a$ is nilpotent,
+  and then it is the raising element of a triple. Its centralizer
+  dimension is $\sum_a\sum_j c_j(X_a)^2$. This number is constant on
+  the orbit, is congruent to $\sum_a n(a)$ modulo two and attains its
+  minimum $\sum_a n(a)$ exactly when each factor attains its minimum.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use a common exponent for the finitely many factors and assemble
+  their triples. The triple equations hold coordinatewise, with the
+  zero triple allowed. The fixed subspace is a product, so its dimension
+  is the sum of the matrix dimensions. Each summand has the stated
+  lower bound and parity. The reference tuple attains every bound.
+  A sum of nonnegative excesses vanishes exactly when they all vanish.
+\end{proof}
+
+\begin{theorem}[Principal witnesses in a product]
+  \label{thm:jp_principal}
+  \lean{BMSZ.Counting.Analytic.family_minimal_components, BMSZ.Counting.Analytic.family_minimal_profiles, BMSZ.Counting.Analytic.family_minimal_kernels}
+  \lean{BMSZ.Counting.Analytic.family_minimal_orbit, BMSZ.Counting.Analytic.family_unique_principal, BMSZ.Counting.Analytic.family_minimal_joint}
+  \lean{BMSZ.Counting.Analytic.family_standard_minimal}
+  \lean{BMSZ.Counting.Analytic.family_orbit_minimal}
+  \lean{BMSZ.Counting.Analytic.family_single_lie}
+  \lean{BMSZ.Counting.Analytic.family_generator_at, BMSZ.Counting.Analytic.family_span_project, BMSZ.Counting.Analytic.family_span_supported}
+  \lean{BMSZ.Counting.Analytic.family_lie_span_full}
+  \lean{BMSZ.Counting.Analytic.family_single_generator}
+  \lean{BMSZ.Counting.Analytic.family_span_iff, BMSZ.Counting.Analytic.family_generation_iff, BMSZ.Counting.Analytic.family_principal_generators}
+  \lean{BMSZ.Counting.Analytic.family_principal_witness, BMSZ.Counting.Analytic.family_witness_iff}
+  \leanok
+  \uses{prop:jp_product, thm:jc_principal, lem:jc_family}
+  Minimality is equivalent to the power ranks
+  $r_j(X_a)=\max(n(a)-j,0)$ in every factor, or to membership in the
+  orbit of the reference raising tuple. The generating condition and
+  the principal witness condition each hold exactly when they hold
+  in every factor. The reference tuple is a principal witness, and the
+  principal orbit is unique. For any minimal triple one conjugator
+  identifies both the raising and the neutral elements with the
+  reference pair.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the minimum criterion and the one factor rank comparison.
+  Assemble the simultaneous conjugators. For generation, projection
+  maps each of the three weight spaces into its counterpart. Conversely
+  embedding a matrix with a single nonzero coordinate preserves the
+  bracket and its weight. The generated subalgebra therefore contains
+  every supported element whenever the corresponding factors generate.
+  Sum these elements to recover every tuple.
+\end{proof}
+
+\begin{lemma}[Coordinates of the exponential and spectrum]
+  \label{lem:jp_spectrum}
+  \lean{BMSZ.Counting.Analytic.family_unit_center}
+  \lean{BMSZ.Counting.Analytic.family_exp_compatible, BMSZ.Counting.Analytic.family_neutral_at, BMSZ.Counting.Analytic.family_neutral_defect_at}
+  \lean{BMSZ.Counting.Analytic.family_period_at, BMSZ.Counting.Analytic.family_exp_equal, BMSZ.Counting.Analytic.family_exp_assembly}
+  \lean{BMSZ.Counting.Analytic.family_standard_sign, BMSZ.Counting.Analytic.family_period_split}
+  \lean{BMSZ.Counting.Analytic.family_eigen_iff, BMSZ.Counting.Analytic.family_neutral_equal, BMSZ.Counting.Analytic.family_eigenspace_count}
+  \lean{BMSZ.Counting.Analytic.family_central_sign_at, BMSZ.Counting.Analytic.family_defect_equal}
+  \lean{BMSZ.Counting.Analytic.family_even_iff, BMSZ.Counting.Analytic.family_sign_test, BMSZ.Counting.Analytic.family_relative_sign}
+  \leanok
+  \uses{lem:jc_family, thm:jc_phase, def:au_model}
+  The neutral exponential and the period and neutral defects evaluate
+  coordinatewise. Centrality and equality of units are detected by the
+  projections. The adjoint weights of a neutral tuple are the union of
+  the weights in its factors. At each coordinate the neutral exponential
+  has eigenspace dimensions $m_s(X_a)$. For any $k:I\to\mathbb N$,
+  it equals the sign tuple $\sigma(k)=((-1)^{k(a)}I)_a$ exactly under
+  uniformity at $(-1)^{k(a)}$ in every factor.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation is a continuous algebra map, so it carries the
+  exponential series to the corresponding series. To detect centrality
+  test against units supported in a single factor. Project a nonzero
+  weight vector onto a nonzero coordinate, or extend a weight vector by
+  zero. Apply the matrix sign calculation to each projected triple.
+\end{proof}
+
+\begin{theorem}[The analytic test before taking a quotient]
+  \label{thm:jp_reference}
+  \lean{BMSZ.Counting.Analytic.family_principal_exponential, BMSZ.Counting.Analytic.family_integral_choice, BMSZ.Counting.Analytic.family_orbit_choice}
+  \lean{BMSZ.Counting.Analytic.family_neutral_analytic_rows, BMSZ.Counting.Analytic.family_orbit_analytic_rows, BMSZ.Counting.Analytic.family_orbit_analytic_components}
+  \lean{BMSZ.Counting.Analytic.family_quotient_choice, BMSZ.Counting.Analytic.family_quotient_integral_components}
+  \leanok
+  \uses{thm:jp_principal, lem:jp_spectrum, lem:jp_units}
+  Put $d(a)=n(a)+1$. The principal neutral exponential is
+  $\sigma(d)$ independently of the principal triple. The orbit of a
+  nilpotent tuple is analytically even before quotienting exactly when
+  each factor is analytically even, equivalently when all occurring
+  lengths at $a$ have parity $n(a)$. The choice of principal triple also
+  leaves the quotient orbit test unchanged. For any $Y$ the quotient
+  integrality test requires semisimplicity of $Y$ and membership of the
+  assembled tuple of period defects in $N$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the principal witness comparison to the reference tuple.
+  Use the evaluated exponentials and the occurrence criterion for each
+  matrix, then assemble by injectivity of evaluation. The quotient
+  homomorphism preserves equality of the reference values. Project the
+  period defect to each coordinate and use the quotient integrality
+  criterion on the assembled unit.
+\end{proof}
+
+\begin{lemma}[Calculus of sign tuples]
+  \label{lem:jp_signs}
+  \lean{BMSZ.Counting.Analytic.family_signs_add, BMSZ.Counting.Analytic.family_signs_inverse, BMSZ.Counting.Analytic.family_signs_ratio}
+  \lean{BMSZ.Counting.Analytic.family_signs_central, BMSZ.Counting.Analytic.family_signs_reduce, BMSZ.Counting.Analytic.family_signs_lift}
+  \lean{BMSZ.Counting.Analytic.family_signs_finite}
+  \lean{BMSZ.Counting.Analytic.family_signs_square, BMSZ.Counting.Analytic.family_signs_constant}
+  \leanok
+  \uses{def:jc_family, lem:jp_spectrum}
+  Sign tuples are central and square to one. We have
+  $\sigma(k)\sigma(l)^{-1}=\sigma(k+l)$. Constant exponents give
+  powers of the simultaneous negative identity. The finite range
+  consists of the units whose entries are all signs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate products and inverses in each factor and reduce every
+  exponent modulo two. Conversely choose a binary exponent for each
+  entry and assemble them. The set of binary functions on a finite
+  index set is finite.
+\end{proof}
+
+\begin{definition}[Two subgroups of the center]
+  \label{def:jp_kernels}
+  \lean{BMSZ.Counting.Analytic.familySignKernel, BMSZ.Counting.Analytic.familyCommonKernel}
+  \leanok
+  \uses{lem:jp_signs}
+  Let $S$ be the subgroup generated by all $\sigma(k)$ in the
+  product of general linear groups. Let $C$ be the cyclic subgroup
+  generated by simultaneous multiplication by $-I$.
+\end{definition}
+
+\begin{proposition}[Identification and discreteness]
+  \label{prop:jp_kernels}
+  \lean{BMSZ.Counting.Analytic.family_sign_kernel_iff, BMSZ.Counting.Analytic.family_sign_kernel_central, BMSZ.Counting.Analytic.family_sign_kernel_finite}
+  \lean{BMSZ.Counting.Analytic.family_sign_kernel_normal, BMSZ.Counting.Analytic.family_common_le_sign, BMSZ.Counting.Analytic.family_common_minimal}
+  \lean{BMSZ.Counting.Analytic.family_common_central, BMSZ.Counting.Analytic.family_common_normal}
+  \lean{BMSZ.Counting.Analytic.family_sign_kernel_discrete, BMSZ.Counting.Analytic.family_common_finite, BMSZ.Counting.Analytic.family_common_discrete}
+  \lean{BMSZ.Counting.Analytic.family_sign_membership, BMSZ.Counting.Analytic.family_sign_order_bound, BMSZ.Counting.Analytic.family_sign_of_involutions}
+  \lean{BMSZ.Counting.Analytic.family_reference_in_sign_kernel}
+  \lean{BMSZ.Counting.Analytic.family_common_iff}
+  \leanok
+  \uses{def:jp_kernels, lem:jp_signs, lem:jp_spectrum}
+  The group $S$ is the range of $\sigma$. Its elements have square
+  one, and a unit central in each coordinate whose square is one
+  belongs to $S$. The group $C$ consists of the identity and the
+  simultaneous negative identity, which may coincide. Both groups
+  are finite, discrete, central and normal. The reference value belongs
+  to $S$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The sign calculus makes the range a subgroup. Apply the
+  classification of central matrix involutions in each factor and
+  lift their signs. Integer powers of $-I$ exhaust $C$. Finiteness
+  implies discreteness in the Hausdorff unit group. Centrality gives
+  normality, and $\sigma(d)$ lies in the range.
+\end{proof}
+
+\begin{theorem}[The relative sign of a nilpotent tuple]
+  \label{thm:jp_quotient}
+  \lean{BMSZ.Counting.Analytic.family_orbit_even_components, BMSZ.Counting.Analytic.family_orbit_even_rows, BMSZ.Counting.Analytic.family_even_neutral_signs}
+  \lean{BMSZ.Counting.Analytic.family_orbit_even_signs, BMSZ.Counting.Analytic.family_quotient_fixed_sign, BMSZ.Counting.Analytic.family_quotient_rows}
+  \lean{BMSZ.Counting.Analytic.family_sign_kernel_involutions, BMSZ.Counting.Analytic.family_defect_even}
+  \leanok
+  \uses{prop:jp_kernels, thm:jp_reference, lem:jp_spectrum, thm:jp_matrix}
+  Let $X$ be a tuple of nilpotents. Its orbit is even if and only
+  if in each factor all occurring row lengths have a common parity.
+  Equivalently there exists $k:I\to\mathbb N$ for which every occurring
+  row of length $j+1$ at $a$ has $(-1)^j=(-1)^{k(a)}$. For analytic
+  evenness in the quotient by $N$, the exact additional condition on
+  such a choice is $\sigma(k)\sigma(d)^{-1}\in N$. The neutral defect
+  belongs to $S$ precisely for an even grading.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a representing triple. Evenness is detected on the
+  coordinate spectra. The assigned scalar signs lift to a tuple
+  and the uniformity criterion identifies the exponential. Analytic
+  evenness in the quotient implies ordinary evenness before passage
+  to the quotient. Substitute the sign tuple and the principal value
+  in the defect criterion. Conversely membership of that ratio makes
+  the quotient exponentials equal. For $S$ the principal value already
+  lies in the subgroup, so membership of the defect is equivalent to
+  centrality of the neutral exponential, which acts by row signs.
+\end{proof}
+
+\begin{corollary}[Finite rank test and dependence on the kernel]
+  \label{cor:jp_cases}
+  \lean{BMSZ.Counting.Analytic.family_quotient_rank, BMSZ.Counting.Analytic.family_quotient_finite_test, BMSZ.Counting.Analytic.family_quotient_mono}
+  \lean{BMSZ.Counting.Analytic.family_quotient_sign_intersection, BMSZ.Counting.Analytic.family_quotient_disjoint_signs, BMSZ.Counting.Analytic.family_quotient_trivial}
+  \lean{BMSZ.Counting.Analytic.family_quotient_independent, BMSZ.Counting.Analytic.family_quotient_simultaneous}
+  \leanok
+  \uses{thm:jp_quotient, lem:jp_signs, prop:jp_kernels}
+  One can restrict $k$ to binary values and detect occurrence by
+  $2r_{a,j+1}<r_{a,j}+r_{a,j+2}$. Analytic evenness is monotone under
+  enlarging the discrete central kernel and depends only on $N\cap S$.
+  For the trivial kernel, or whenever $N\cap S$ is trivial, the
+  original analytic test is unchanged. For $N=S$ one recovers
+  ordinary evenness. For $N=C$ the ratio must be the identity in
+  every factor or the negative identity in every factor.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Reduce the exponents modulo two without changing the sign tuple,
+  and express positive row multiplicity by power ranks. Each candidate
+  ratio belongs to $S$. Membership therefore depends only on the
+  intersection and passes to any larger kernel. A trivial intersection
+  forces equality before passage to the quotient. Use the descriptions
+  of $S$ and $C$ for the other two cases. All comparisons use actual
+  units, so a zero dimensional factor contributes no sign restriction.
+\end{proof}

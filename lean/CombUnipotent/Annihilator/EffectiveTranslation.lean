@@ -43,7 +43,6 @@ end Products
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
 
 /-- The cone of genuine classes at a dominant regular evaluation does not
@@ -56,7 +55,7 @@ theorem positive_translation (iso : T.Isolating c) (p q : Q.Q)
   let ev : Coh (P.system c.χ lam) →ₗ[ℂ] KGroup I :=
     (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value q
   have hb := Z.regular_evaluation P c lam A.centre.2 T.invariantCharacters (H.tensor P)
-    R.root_geometry (H.classification c) H.triangular C.orbits q hr'
+    R.root_geometry (H.classification c) H.triangular T.orbit_characters q hr'
   have hi : Function.Injective ev := Chart.injective _ hb.1
   refine (Genuine.iff_of_hit (V := Coh (P.system c.χ lam)) (W := KGroup I)
     (Z.atRegular P c lam q hr').val (irrBasis I) ev hi (fun v ↦ Z.label (v.val (lam+q.val)))

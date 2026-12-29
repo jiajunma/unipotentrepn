@@ -17,7 +17,6 @@ namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
 
@@ -25,6 +24,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
 def labels (X : RealLabels S J) (c : Central R) (lam : B.Weight) (q : Q.Q) : Set J :=
   {j | Generalized (c.χ (lam+q.val)) (X.obj j).M}
 
+omit H in
 theorem finite_labels (h : FiniteReal X) (q : Q.Q) :
     Finite (labels X c lam q) := (h.2.2 _).to_subtype
 

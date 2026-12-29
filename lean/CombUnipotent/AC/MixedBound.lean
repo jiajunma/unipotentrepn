@@ -1,3 +1,4 @@
+import CombUnipotent.AC.RealizedLength
 import CombUnipotent.AC.Arbitrary
 
 /-! # The conditional finite-length statement of Theorem 8.17 on both sheets -/
@@ -26,9 +27,8 @@ variable (Z : Model s t α β b)
 
 open LocalAssumptions
 
-/-- The two annihilator comparisons and finite length are separate
-issues. The graded inequality and both cycle assignments have already
-been constructed without those inputs. -/
+/-- The target witness is needed to read the output of the graded
+comparison on the annihilator variety. -/
 def FullBound (xs : DualPart) : Prop :=
   ClassicalCover s → ClassicalCover t →
   Stabilizer.VacuumSquares s t Q.gradingSignature P.gradingSignature →
@@ -48,16 +48,14 @@ def FullBound (xs : DualPart) : Prop :=
               D.valid hF.graded ∧ E.valid hU.graded ∧
               E.value hU.graded ≤ L (D.value hF.graded)
 
-theorem full_bound [FockLength Z]
-    [DenseOrbit t] :
+theorem full_bound [DenseOrbit t] :
     Z.FullBound xs := by
   intro hs ht hv h hx
   obtain ⟨L,⟨hl,hL⟩,_⟩ := Joint.positive_map hs ht (Z.polar h hx) Z.actions
   refine ⟨L,hl,hL,?_⟩
   intro X _ _ M hm hp
-  obtain ⟨T,hr,hT⟩ := FockLength.finite (Z := Z) hs ht hv X M hm
-  have hb := Z.bounded_of_realizes hs ht hx (regular_inclusion Z.chart.dual h hx)
-    M hm hp T hr hT
+  obtain ⟨T,⟨hr,hT,hb⟩,_⟩ := Z.lemma_8_5_full hs ht hv hx
+    (regular_inclusion Z.chart.dual h hx) M hm hp
   refine ⟨T,hr,hT,hb,?_⟩
   intro F hF ha U hU hu
   have hd := HC.power_of_bounded hF ha hp

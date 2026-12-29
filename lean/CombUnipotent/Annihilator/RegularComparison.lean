@@ -14,7 +14,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
 
 theorem same_of_isolating (iso : T.Isolating c) (p q : Q.Q)
@@ -42,7 +41,7 @@ theorem same_of_isolating (iso : T.Isolating c) (p q : Q.Q)
   obtain ⟨k,hk,he⟩ := ht' _ e
   exact Or.inr ((hinj he) ▸ hk)
 
-include P H A C in
+include P H A in
 theorem mult_of_isolating (iso : T.Isolating c) (p q : Q.Q)
     (hr : R.RegularWeight (lam+p.val)) (hd : R.DominantWeight (lam+p.val))
     (hr' : R.RegularWeight (lam+q.val)) (hd' : R.DominantWeight (lam+q.val))

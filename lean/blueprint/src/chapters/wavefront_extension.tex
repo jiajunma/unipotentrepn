@@ -740,3 +740,122 @@ comparison, single limits with their coordinates and matrix
 support inclusion are explicit hypotheses of this deduction.
 It uses neither the registration class nor a nuclear series for
 the compact kernel.
+
+\section{Recovering the support inclusion at a visible orbit}
+
+Write $P$ for the isotropic subspace in (7.21), $r=\dim P$ and
+$\eta$ for the columns of the residual orbit in (9.33). Write
+$B$ for the matrix support of the smaller action. The saturation
+in Proposition~\ref{prop:levi_induced_bound} uses the entire set $B$.
+The other bound used here places the support of the sections in
+the induced variety for the two shapes $\eta$ and $(r)$. The
+single column $(r)$ describes the zero orbit of the linear factor.
+
+\begin{lemma}[Detection on all good filtrations]
+  \label{lem:levi_visible}
+  \lean{BMSZ.Theory.LeviExtension.support_point, BMSZ.Theory.LeviExtension.support_on_every}
+  \leanok
+  \uses{prop:family_weak_actual,thm:graded_weak}
+  If the weak cycle at $\eta$ is nonzero, some $Y\in B$ has
+  columns $\eta$. When the continuous dual separates points,
+  the same $Y$ is in the support for every good filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the weak class from a good filtration. Some signed orbit
+  has a nonzero sum of fibre dimensions of the successive layers
+  for powers of the orbit ideal. Outside the support of the
+  graded module all these fibres vanish by
+  Theorem~\ref{thm:graded_weak}. Thus a representative of the
+  signed orbit belongs to the support. Independence of the
+  support of the good filtration gives the last assertion.
+\end{proof}
+
+\begin{lemma}[The full saturation of the middle support]
+  \label{lem:levi_middle_locus}
+  \lean{BMSZ.Theory.LeviExtension.middle_locus, BMSZ.Theory.LeviExtension.induced_subset, BMSZ.Theory.LeviExtension.saturation_of_visible}
+  \lean{BMSZ.Theory.LeviExtension.variety_of_matrix, BMSZ.Theory.LeviExtension.inclusion_of_matrix, BMSZ.Theory.LeviExtension.frame_inclusion}
+  \leanok
+  \uses{lem:levi_visible,thm:cm_geometric,lem:levi_saturation}
+  If $B$ contains such a point, the variety induced from the two
+  shapes is contained in the closure of the full saturation for
+  $B$. Thus the bound for the two shapes implies the full support
+  inclusion when the weak class of the source is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The supported point is skew for the middle form. The full
+  middle isometry group is transitive on the locus of those
+  columns. Therefore the Levi orbit of $(0,Y)$ plus the
+  nilradical already contains the prescribed two-block locus.
+  Take the ambient conjugates and then the Zariski closure.
+  In type $\mathrm{D}^{*}$ the saturation by the special group is
+  contained in the full saturation. This direction suffices and
+  makes no assertion identifying the two orientations.
+  Read the target variety on the filtration witnessing the
+  bound for the two shapes.
+\end{proof}
+
+\begin{proposition}[A section quotient and an arbitrary Levi extension]
+  \label{prop:levi_frame_inclusion}
+  \lean{BMSZ.Theory.LeviExtension.frame_matrix, BMSZ.Theory.LeviExtension.inclusion_of_frame}
+  \lean{BMSZ.Theory.LeviExtension.joint_of_matrix, BMSZ.Theory.LeviExtension.joint_of_assignment}
+  \leanok
+  \uses{lem:levi_middle_locus,prop:wfs_matrix,lem:levi_doubling_flag,thm:levi_zero_section}
+  Assume the support bound for the two shapes on a complete
+  smooth induction model at this flag. It passes to any
+  equivariant continuous section quotient. With a nonzero weak
+  source class the full support inclusion follows for the
+  quotient and also on the joint graded module of a Levi
+  extension with vanishing linear symbols.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the image filtration. The map of graded modules is
+  surjective, so the support can only decrease. Apply
+  Lemma~\ref{lem:levi_middle_locus}. For the joint support use
+  the zero section comparison in Lemma~\ref{lem:levi_doubling_flag}.
+  The second action may act on the multiplicity spaces. The
+  assignment on the smaller group supplies separation by the
+  dual, and forgetting the stabilizer labels supplies its weak
+  class.
+\end{proof}
+
+The hypothesis on the induction model is the particular
+$\texttt{SupportInduction}$ assertion previously obtained from
+$\texttt{inducedSupport}$. It remains an external assertion for
+the normalized action. The quotient proof uses that assertion
+directly and requires no registration.
+
+\begin{theorem}[Application without a nonvanishing condition]
+  \label{thm:levi_framed}
+  \lean{BMSZ.Theory.LeviExtension.frame_pair, BMSZ.Theory.LeviExtension.frame_bound, BMSZ.Theory.LeviExtension.FramedCharts}
+  \lean{BMSZ.Theory.LeviExtension.regular_of_framed, BMSZ.Theory.LeviExtension.framed_induction, BMSZ.Theory.LeviExtension.framed_transfer}
+  \lean{BMSZ.Theory.LeviExtension.framed_sums, BMSZ.Theory.LeviExtension.framed_measured, BMSZ.Theory.LeviExtension.framed_independent, BMSZ.Theory.LeviExtension.framed_prescribed}
+  \leanok
+  \uses{prop:levi_frame_inclusion,prop:wfs_matrix,lem:levi_single_chart,thm:levi_regular_transfer}
+  In Theorem~\ref{thm:levi_regular_transfer} one may replace the
+  full support inclusion by the bound for the two shapes on
+  each chosen realization. The sum over both determinant choices
+  holds for arbitrary source multiplicities, even for zero weak
+  class. The two inequalities suffice to separate the weak
+  classes in types $\mathrm C$ and $\mathrm M$. For a marked
+  source we obtain the measured equalities, existence of the
+  iterated integrals and the predicted weak class on every
+  second quotient.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the source filtration from the assignment and the target
+  filtration from the matrix bound. The real coefficients on
+  both sides are independent data. For nonzero source class the
+  preceding proposition recovers the full inclusion. In general
+  apply Proposition~\ref{prop:wfs_matrix} directly to bound the
+  graded support at all primes. This suffices for the bounded
+  Schmid--Vilonen comparison. Lemma~\ref{lem:levi_single_chart}
+  gives the top equation. Apply the same transfer and summation
+  as in Theorem~\ref{thm:levi_regular_transfer}. A genuine
+  contragredient pair admits the smooth realization used there.
+  Changing its auxiliary Hilbert completion leaves the two
+  actions and the character tests unchanged.
+\end{proof}
