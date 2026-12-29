@@ -5563,3 +5563,36 @@
   follows by expanding the invariant quadratic form at the
   two points and cancelling $n$.
 \end{proof}
+
+\begin{lemma}[Finite envelopes along a root string]
+  \label{lem:av_inverse_string}
+  \lean{BMSZ.Counting.Continuation.AV.InverseString.weights, BMSZ.Counting.Continuation.AV.InverseString.raising, BMSZ.Counting.Continuation.AV.InverseString.cutoff, BMSZ.Counting.Continuation.AV.InverseString.off_string, BMSZ.Counting.Continuation.AV.InverseString.saturate, BMSZ.Counting.Continuation.AV.PowerEnvelope.uniform, BMSZ.Counting.Continuation.AV.PowerEnvelope.finite, BMSZ.Counting.Continuation.AV.PowerEnvelope.stable, BMSZ.Counting.Continuation.AV.PowerEnvelope.cartan, BMSZ.Counting.Continuation.AV.PowerEnvelope.nilradical, BMSZ.Counting.Continuation.AV.PowerEnvelope.enclose, BMSZ.Counting.Continuation.AV.InverseString.generates, BMSZ.Counting.Continuation.AV.InverseString.initial}
+  \leanok
+  For a highest vector $x_0$ of weight $h$ for an
+  $\mathfrak{sl}_2$ triple $(H,E,F)$, suppose $F$ is
+  injective and $Fx_{n+1}=x_n$. Then one $x_m$ generates
+  all the $x_n$ under $E,F$. Operators annihilating $x_0$
+  in a family stable and uniformly nilpotent under
+  $\operatorname{ad} F$ kill every $x_n$. After killing
+  $x_0$ an initial segment gives a finite $F$-stable
+  space stable under all operators diagonal on the string.
+  Conversely on a finite space of $F$-power torsion
+  the span of all its $F$-powers is finite, preserving
+  stability under Cartan operators and families closed
+  under commutator with $F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel $F$ successively to get
+  $Hx_n=(h+2n)x_n$ and $Ex_n=-n(h+n+1)x_{n+1}$.
+  The second coefficient has at most one positive integral
+  zero. Choose $m$ larger and apply $E$ upwards and $F$
+  downwards. For operators off this string commute with
+  $F$, inducting on the index and the nilpotence exponent.
+  After killing the first vector the span of the images
+  through index $m$ is stable by inspection. For the torsion
+  assertion take the maximum of the exponents on a finite
+  generating set. The resulting finite sum of images is
+  stable under the indicated operators by the commutator
+  identity and induction on the power.
+\end{proof}
