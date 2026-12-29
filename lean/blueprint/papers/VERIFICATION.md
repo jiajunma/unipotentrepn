@@ -179,6 +179,13 @@ checked the original 266, 70 and 29 theorem types against the final
 declarations. The first job used files matching 7317c569, including
 the boundary module added while it was queued. The attribution ledger
 tracks the reviewed proof bodies separately from the statements.
+Job 4891231 matched the Git authors and proof texts. At 2d76fa996ebb
+job 4891239 found all 10094 library modules reachable. Job 4891357
+rebuilt the analytic import closure and audited its 6450 declarations
+including 5040 theorems across 289 modules. It checked the complete
+blueprint tag graph, proof markers and 948 distinct Lean references
+in the analytic chapters. Declaration checks were restricted to this
+closure. Fresh kernel replay covers the targets in the receipts.
 All checks allow only the standard axioms. The results introduce no
 registered inputs. The comparison of the full reductive group and the
 general realization problem in [#20](https://github.com/jiajunma/unipotentrepn/issues/20)
