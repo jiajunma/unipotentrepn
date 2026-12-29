@@ -1149,6 +1149,17 @@ import CombUnipotent.Symmetric.MarkedClassRepresentatives
 import CombUnipotent.Symmetric.MarkedClassTests
 import CombUnipotent.Symmetric.MarkedClassFamilies
 import CombUnipotent.Symmetric.MarkedClassCoordinates
+import CombUnipotent.Symmetric.MarkedLengthChain
+import CombUnipotent.Symmetric.MarkedLengthSpans
+import CombUnipotent.Symmetric.MarkedLengthMaximum
+import CombUnipotent.Symmetric.MarkedLengthOrbit
+import CombUnipotent.Symmetric.MarkedLengthDescent
+import CombUnipotent.Symmetric.MarkedLengthConclusion
+import CombUnipotent.Symmetric.MarkedLinePaths
+import CombUnipotent.Symmetric.MarkedLineScalars
+import CombUnipotent.Symmetric.MarkedLineDifferential
+import CombUnipotent.Symmetric.MarkedLineLength
+import CombUnipotent.Symmetric.MarkedLineDiagonal
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
