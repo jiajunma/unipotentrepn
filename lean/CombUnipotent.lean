@@ -2468,6 +2468,15 @@ import CombUnipotent.Theory.JAMSStringSquaresProofs
 import CombUnipotent.Theory.JAMSStringSquaresIdentities
 import CombUnipotent.Theory.JAMSNeutralNorm
 import CombUnipotent.Theory.JAMSNeutralSquare
+import CombUnipotent.Theory.JAMSExpEstimate
+import CombUnipotent.Theory.JAMSExpEstimateProofs
+import CombUnipotent.Theory.JAMSExpEstimateIdentities
+import CombUnipotent.Theory.JAMSRadialEstimate
+import CombUnipotent.Theory.JAMSModeEnergy
+import CombUnipotent.Theory.JAMSModeEnergyProofs
+import CombUnipotent.Theory.JAMSModeEnergyIdentities
+import CombUnipotent.Theory.JAMSEnergyPropagation
+import CombUnipotent.Theory.JAMSRadialMode
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
