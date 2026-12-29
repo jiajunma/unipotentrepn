@@ -317,6 +317,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV27 | 1e2d6d3da8 | 5 | 28 | The Cartan weight formula is unconditional. Surjectivity of the canonical presentation transports negative generation to any quotient under the stated monomial basis hypothesis. Fresh job 4885799, request 0ab465a5f3e24830a36e249c5e111550. Field review 4885853 checks the basis projection in eigenbasis. |
 | CC1 | a165cadc93 | 8 | 16 | Linear conjugacy including the covered quotient, signed permutations of paired frames, and the determinant of the centralizer with no zero weights. Special group assembly and the two blocks remain in #135. |
 | DB16 | aaa92f52 | 11 | 51 | A compact-finite section with value one and its weighted variants exist for the actual scalar character. Fourth powers control phases in all six rows. A single polynomial weight bounds the normalized integrals below given a common neighbourhood and an upper bound. Fresh 4885802 / `d09a4775a11e4fa48c4336ec10c2cabc` on `f46987495e2f`, no build or replay hit. All 43 theorem probes on 4885443 had empty paths. |
+| DWM2 | ed55ccff0d | 1 | 3 | Existence of a simple cyclic quotient iff the Verma ideal is proper for any parameter, with the Borel action on the generator. Finite dimension remains open. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
