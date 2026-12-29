@@ -2410,6 +2410,10 @@ import CombUnipotent.Theory.JAMSNativeComplexification
 import CombUnipotent.Theory.JAMSNativeColumnLaws
 import CombUnipotent.Theory.JAMSNativeColumns
 import CombUnipotent.Theory.JAMSNativeRealAction
+import CombUnipotent.Theory.JAMSNativeDerived
+import CombUnipotent.Theory.JAMSNativeDerivedLaws
+import CombUnipotent.Theory.JAMSNativeLength
+import CombUnipotent.Theory.JAMSNativeUnique
 import CombUnipotent.Theory.JAMSNativeVelocities
 import CombUnipotent.Theory.JAMSNativeOperator
 import CombUnipotent.Theory.JAMSNativeTangent
