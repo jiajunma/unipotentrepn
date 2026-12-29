@@ -559,6 +559,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJF3 | 749215bb5e94 | 1 | 3 | Both directions of (2.2) for the stable part of the original annihilator. Fresh job 4894053, request 667c229042654062be07717d3dbf6281. |
 | GJL1 | 0b23ecb6419e | 4 | 14 | Canonical intervals, reflection, the two endpoint conventions and individual row coefficients. Fresh job 4894210, request e011148acd534fdfb96d78404f8e66fa. |
 | GJL2 | ac70f51f7025 | 2 | 2 | Summation over the finite pairs and the two terms of the highest weight on the original matrix. Fresh job 4894271, request 82550a7dc1b44b3790b9e34982251cfc. |
+| AC46 | 45b5944647 | 3 | 10 | [AC19](AC.md#ac19-the-range-and-the-quotient-chain), smooth boundedness and the two projection formulas at a fixed integral. Fresh job 4894417, request c911fad3012d44ba982160f8dc2b760f. |
 | AC45 | c9c82e6f78 | 5 | 19 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), the principal open smoothness and flatness criterion. Fresh job 4894238, request bdd37f37368e4a80b2081658c20a49a1. |
 | AC44 | 030e15b9bb | 7 | 32 | [K4](ac/strictness.md#k4-three-terms-suffice-for-the-full-algebraic-lift), the weighted tensor isomorphism and the diagonal graph operator. Fresh job 4894154, request c98f57eec57b4d01a6e0c3fe92bf6704. |
 | AC43R | 80feabd9e2 | 3 | 18 | Recheck of the affected relative modules after #365. Fresh job 4894350, request 3cc02c3f5cb9416797c7a4ed1f919159. |
@@ -1254,6 +1255,8 @@ The complete AC37 archive at 5afdd924cd passed job 4893572 with Lake, Audit, Rea
 AC40R covers all ten owners affected by the change to LocalAssumptions. The dependency review and ledger filter (job 4894287) retained all 30 targets. The signatures and axiom lists agree with AC40. Receipt 4894457 verified the new records.
 
 AC45 proves the derivation criterion by square-zero lifting and localizes it at the determinant, including a polynomial base in zero variables (#421). The result concerns any finitely presented algebra with the stated derivations. The graph complex and the specialization to the source moment still need #422 and #423.
+
+AC46 proves #438 with the given source identification. Job 4894688 recorded seven theorems and three definitions. The regular comparison reads both projection kernels and all six arbitrary filtrations for one fixed choice of vacuum and integral. Smooth boundedness uses an arbitrary preimage inclusion. Only the implication from target symbol support to annihilator boundedness needs the target input of #151. A comparison conditional on the bound is stated separately. Construction of the finite coordinates from the original representation is in #348.
 
 AC3 follows changes to the two scoped instances and the set difference lemma in the port. The impact review found 25 modules including the root. The two instance requests returned definition bodies. Every one of the 35 previously checked targets in the affected modules retained its type hash and axiom list. Fresh replay and receipt generation (jobs 4883979 and 4884043) both exited successfully. Independent Lake job 4884035 built both cover modules on the same revision with no diagnostics in the port.
 
