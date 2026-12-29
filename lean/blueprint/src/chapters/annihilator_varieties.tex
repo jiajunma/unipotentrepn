@@ -2024,6 +2024,48 @@
   root use the indicated power of the negative root vector.
 \end{proof}
 
+\begin{lemma}[Realizing both translations]
+  \label{lem:av_wall_return}
+  \lean{BMSZ.Counting.Continuation.AV.Translation.class_flat, BMSZ.Counting.Continuation.AV.Tensors.returning, BMSZ.Counting.Continuation.AV.Standards.to_wall, BMSZ.Counting.Continuation.AV.Standards.out_of_wall, BMSZ.Counting.Continuation.AV.Standards.scalar_on_simples, BMSZ.Counting.Continuation.AV.Standards.round_trip}
+  \leanok
+  \uses{lem:av_back_fixes,lem:av_wall_projection,thm:av_regular_translation}
+  Take a regular dominant parameter $p$ and a dominant parameter $z$
+  in the same weight coset. There are positive substitutions $A,E$
+  on simple classes with $A[M(up)]=[M(uz)]$. On the entire singular
+  block the composite $AE$ acts by the number of returning weights,
+  counted with multiplicity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $A$ use the extremal tensor isolating $z-p$. For $E$ take
+  the reverse extremal tensor and project to the block of $p$.
+  Each contributing weight has the form $wp-z$ with $wz=z$
+  by the distance comparison. The list contains $p-z$. Thus
+  $E[M(uz)]$ is the corresponding sum of classes $[M(uwp)]$.
+  Applying $A$ gives the same summand $[M(uz)]$ each time.
+  These Verma classes span the block even when $z$ is singular.
+\end{proof}
+
+\begin{theorem}[Simple images on the wall]
+  \label{thm:av_wall_simple_images}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.wall_substitutions, BMSZ.Counting.Continuation.AV.Standards.wall_factors}
+  \leanok
+  \uses{lem:av_wall_return,lem:av_wall_separation}
+  For every such pair of parameters a single substitution carries
+  the list of simple factors of $M(up)$ to that of $M(uz)$ up to
+  permutation for every $u$. It takes $L(up)$ to zero or to the
+  single label $L(uz)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the finite tensor modules and their actual composition lists.
+  The returning weight $p-z$ supplies the original head, and all
+  other contributions come from the same singular fibre. The
+  scalar composite gives the diagonal support on simples. Apply
+  Lemma~\ref{lem:av_wall_separation}. The choice of nonzero lifts
+  still requires a separate vanishing argument.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
