@@ -306,6 +306,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV24 | 20fa351234 | 4 | 37 | Primitive orbit closure and constancy, strict half dimension, top components of cyclic supports. Fresh job 4885609, request f0dbaa1e0e25422285f5669f9a17bab6. In 4885629 the probes separate the primitive and geometric inputs (#140–#141) from the cyclic bound and negative word estimates (#142–#144). No Springer label is assumed. |
 | DCF5 | 2a47b9f03b | 4 | 14 | All dual triples, normalized volumes and oriented half-neutral frames in types D and D*, including rank zero. Conjugacy remains in #135. |
 | TY22 | 8732550280 | 6 | 47 | Counting (4.1) and (4.3)–(4.6), (6.19) and 7.3, #147. Unitary matrix conjugacy on both sheets, quotient, signature and parity tests, cross action and real Weyl isomorphism with sign. Uses the Hermitian sign predicate for compactness. Fresh CPU job 4885646. |
+| DWM1 | 4522e8dc58 | 1 | 4 | Weight flags and virtual orbit sums conditional on finite dominant modules and root geometry. Neither hypothesis is discharged here. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
