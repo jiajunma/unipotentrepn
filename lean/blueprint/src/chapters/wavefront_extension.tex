@@ -2737,3 +2737,275 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   variables. This verifies the remaining hypothesis of the
   completed chart theorem.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_variation}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.sub, BMSZ.Orbit.Eigenflag.rational_value.sum, BMSZ.Orbit.Eigenflag.regular.inv}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector, BMSZ.Orbit.Eigenflag.variation, BMSZ.Orbit.Eigenflag.variation.regular, BMSZ.Orbit.Eigenflag.vector_value.variation, BMSZ.Orbit.Eigenflag.variation.linear, BMSZ.Orbit.Eigenflag.variation.const, BMSZ.Orbit.Eigenflag.variation.map, BMSZ.Orbit.Eigenflag.variation.add, BMSZ.Orbit.Eigenflag.variation.sub, BMSZ.Orbit.Eigenflag.variation.zero_on}
+  \lean{BMSZ.Orbit.Eigenflag.variation.smul, BMSZ.Orbit.Eigenflag.variation.sum, BMSZ.Orbit.Eigenflag.variation.bilinear, BMSZ.Orbit.Eigenflag.variation.apply, BMSZ.Orbit.Eigenflag.variation.mul}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.fst, BMSZ.Orbit.Eigenflag.rational_value.scale, BMSZ.Orbit.Eigenflag.regular_vector.evaluate, BMSZ.Orbit.Eigenflag.regular_vector.map, BMSZ.Orbit.Eigenflag.regular_vector.congr}
+  \leanok
+  \uses{lem:eigenflag_regular_value,lem:eigenflag_vector_value}
+  On centered local points with values in the dual numbers,
+  each regular map to a finite-dimensional vector space admits
+  a first variation. The variations of sums and bilinear
+  products obey the usual sum and product rules. A germ
+  vanishing near zero has zero variation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate every coordinate in a fixed basis. The reduction
+  to the residue field gives its value at the origin. Multiply
+  the dual coordinate by the corresponding constant basis vector
+  and sum. This gives the required vector under all linear
+  functionals. The rules follow by taking scalar products of
+  the coordinates and using $\epsilon^2=0$. To detect zero,
+  use all linear forms and the vanishing test for regular germs.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_inverse}
+  \lean{BMSZ.Orbit.Eigenflag.regular.constant, BMSZ.Orbit.Eigenflag.regular.add, BMSZ.Orbit.Eigenflag.regular.sub, BMSZ.Orbit.Eigenflag.regular.neg, BMSZ.Orbit.Eigenflag.regular.mul, BMSZ.Orbit.Eigenflag.regular.sum, BMSZ.Orbit.Eigenflag.regular.prod, BMSZ.Orbit.Eigenflag.regular.det}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.matrix, BMSZ.Orbit.Eigenflag.regular.adjugate, BMSZ.Orbit.Eigenflag.regular_vector.matrix_inverse}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.entries, BMSZ.Orbit.Eigenflag.regular_vector.determinant, BMSZ.Orbit.Eigenflag.regular_vector.unit_near, BMSZ.Orbit.Eigenflag.regular_vector.inverse}
+  \leanok
+  \uses{lem:eigenflag_regular_variation}
+  Let $M$ be a regular family of endomorphisms of a
+  finite-dimensional complex vector space. If $M(0)$ is
+  invertible, $M$ stays invertible on a principal neighborhood
+  of zero and $M^{-1}$ is regular there after shrinking.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a fixed basis all entries are regular. So are the
+  determinant and all entries of the adjugate, by their
+  determinant expansions. Intersect the principal neighborhoods
+  where these formulas are defined and the determinant is
+  nonzero. Its reciprocal is regular by interchanging numerator
+  and denominator. The adjugate formula now gives each entry of
+  the inverse. The empty determinant is one, so the assertion
+  includes the zero space.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_inverse_variation}
+  \lean{BMSZ.Orbit.Eigenflag.variation.inverse, BMSZ.Orbit.Eigenflag.inverse_variation, BMSZ.Orbit.Eigenflag.variation.comp}
+  \leanok
+  \uses{lem:eigenflag_regular_inverse}
+  The first variation of $M^{-1}$ at zero is
+  $-M(0)^{-1} M' M(0)^{-1}$. In particular it is $-M'$ when
+  $M(0)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $K$ be the variation of the inverse. On the principal
+  neighborhood above, $MM^{-1}-1$ vanishes. The product rule
+  gives $M' M(0)^{-1}+M(0)K=0$. Multiply on the left by
+  $M(0)^{-1}$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cayley}
+  \lean{BMSZ.Orbit.Eigenflag.unit_equiv, BMSZ.Orbit.Eigenflag.cayley, BMSZ.Orbit.Eigenflag.cayley_zero, BMSZ.Orbit.Eigenflag.cayley_pairing, BMSZ.Orbit.Eigenflag.cayley_form, BMSZ.Orbit.Eigenflag.cayley_unit}
+  \lean{BMSZ.Orbit.Eigenflag.motion, BMSZ.Orbit.Eigenflag.local_point.zero, BMSZ.Orbit.Eigenflag.cayley_variation, BMSZ.Orbit.Eigenflag.motion_zero, BMSZ.Orbit.Eigenflag.motion_variation}
+  \lean{BMSZ.Orbit.Eigenflag.conjugated, BMSZ.Orbit.Eigenflag.motion_regular, BMSZ.Orbit.Eigenflag.motion_isometric, BMSZ.Orbit.Eigenflag.conjugated_equiv, BMSZ.Orbit.Eigenflag.variation.conjugated}
+  \leanok
+  \uses{lem:eigenflag_inverse_variation}
+  Let $d$ be a linear map from a complex parameter space into
+  $\mathfrak g$. On a principal neighborhood of zero,
+  \[
+    g(y)=(1+d(y)/2)(1-d(y)/2)^{-1}
+  \]
+  is a regular isometry with value one and first variation $d$.
+  For any regular family $Y$ the variation of $gYg^{-1}$ is
+  $[d,Y(0)]+Y'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $D=d(y)/2$ the two forms $B((1\pm D)v,(1\pm D)w)$
+  agree since the cross terms sum to zero. Invert $1-D$ near
+  zero. This proves preservation of the form, hence injectivity
+  by nondegeneracy, and invertibility by finite dimension.
+  The two factors of $g$ each contribute $d/2$ by the formula
+  for the inverse differential. In the conjugation formula the
+  final factor contributes $-d$ on the right.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_projected_family}
+  \lean{BMSZ.Orbit.Eigenflag.lifts_directions, BMSZ.Orbit.Eigenflag.moving_matrix, BMSZ.Orbit.Eigenflag.Parameters, BMSZ.Orbit.Eigenflag.lift_directions, BMSZ.Orbit.Eigenflag.moving_matrix_zero}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_shear, BMSZ.Orbit.Eigenflag.moving_matrix_variation, BMSZ.Orbit.Eigenflag.moving_matrix_regular, BMSZ.Orbit.Eigenflag.parameter_shear_injective}
+  \lean{BMSZ.Orbit.Eigenflag.variation.prod, BMSZ.Orbit.Eigenflag.regular_vector.prod, BMSZ.Orbit.Eigenflag.first_variation.of_vector}
+  \lean{BMSZ.Orbit.Eigenflag.projected_family, BMSZ.Orbit.Eigenflag.projected_family_variation}
+  \leanok
+  \uses{lem:eigenflag_cayley,thm:eigenflag_differential}
+  Write $U=[\mathfrak g,x]$. Choose a linear lift
+  $d:U\times\mathbb C\to\mathfrak g$ satisfying
+  $[d(u,s),x]=u$. For any $H$ set
+  \[
+    Y(u,s)=g(u,s)(x+sH)g(u,s)^{-1}.
+  \]
+  This is regular at zero and $Y(0,0)=x$. For any linear
+  projection $p$ onto $U$ the first variation of
+  $(p(Y-x),s)$ is the injective map
+  $(u,s)\mapsto(u+s\,p(H),s)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split the surjection $\mathfrak g\to U$ given by taking
+  the commutator with $x$, then precompose with projection
+  onto $U$. The preceding lemma gives $u+sH$ as the variation
+  of $Y$. Apply $p$ and keep $s$. Equality of the images
+  first gives equality of the scalars, and then equality of
+  the orbit directions.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_moving_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.pencil_middle, BMSZ.Orbit.Eigenflag.incidence_pencil}
+  \lean{BMSZ.Orbit.Eigenflag.incidence.transport, BMSZ.Orbit.Eigenflag.moving_incidence}
+  \leanok
+  \uses{lem:eigenflag_pencil,thm:eigenflag_projected_family}
+  Let $P$ be admissible for $x$ and take a skew $H$ acting
+  as the identity on $P$ and taking $P^\perp$ into $P$.
+  For every $s$ the triple $(x+sH,s,P)$ belongs to the rank
+  incidence. So does $(Y(u,s),s,g(u,s)P)$ on a principal
+  neighborhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The pencil acts by $s$ on $P$. For $v\in P^\perp$,
+  $(x+sH)^iv-x^iv$ belongs to $P$ by induction. Indeed,
+  multiply the previous difference by $x+sH$ and add $sHx^iv$.
+  Both terms lie in $P$ because $x$ preserves $P^\perp$.
+  Thus all middle maps are unchanged. An isometry transports
+  the plane and its perpendicular, intertwines every power
+  after conjugation and preserves all quotient dimensions.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_flag_family}
+  \lean{BMSZ.Orbit.Eigenflag.plane_block, BMSZ.Orbit.Eigenflag.plane_coordinate, BMSZ.Orbit.Eigenflag.plane_block_one, BMSZ.Orbit.Eigenflag.plane_coordinate_one, BMSZ.Orbit.Eigenflag.plane_coordinate_spec, BMSZ.Orbit.Eigenflag.regular_vector.comp}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.const, BMSZ.Orbit.Eigenflag.regular_vector.block, BMSZ.Orbit.Eigenflag.regular_vector.plane, BMSZ.Orbit.Eigenflag.regular_vector.near_graph}
+  \lean{BMSZ.Orbit.Eigenflag.lie_retraction, BMSZ.Orbit.Eigenflag.flag_family, BMSZ.Orbit.Eigenflag.lie_retraction_exists, BMSZ.Orbit.Eigenflag.flag_family_zero, BMSZ.Orbit.Eigenflag.flag_family_regular}
+  \lean{BMSZ.Orbit.Eigenflag.flag_family_incidence, BMSZ.Orbit.Eigenflag.lie_retraction.projection, BMSZ.Orbit.Eigenflag.flag_family_variation}
+  \leanok
+  \uses{lem:eigenflag_graph_plane,lem:eigenflag_regular_inverse,lem:eigenflag_moving_incidence}
+  The moving flag gives a centered regular map to the graph
+  chart of the incidence. Its composite with the projected
+  coordinates has first variation $(u+s\,p(H),s)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the frame $d_0=g|_P$ the base block $bd_0$ equals
+  one at zero. Shrink to a principal neighborhood on which
+  it is invertible. Then $\pi d_0(bd_0)^{-1}$ is regular,
+  gives the required plane, and vanishes at zero.
+  To define a total map into the affine chart, apply a
+  linear retraction onto $\mathfrak g$ to $Y-x$. This fixes
+  the displacement on the neighborhood. Composing the given
+  projection with the retraction gives the projection used
+  in the calculation of the first variation.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.chart_equations, BMSZ.Orbit.Eigenflag.completed_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_coordinates, BMSZ.Orbit.Eigenflag.scalar_coordinate, BMSZ.Orbit.Eigenflag.orbit_coordinate}
+  \lean{BMSZ.Orbit.Eigenflag.completed_parameter}
+  \leanok
+  \uses{thm:eigenflag_chart_separation,cor:eigenflag_regular_chart,lem:eigenflag_flag_family}
+  Under the hypotheses of the separation theorem the completed
+  local ring of the reduced incidence at $(x,0,P)$ is
+  $\mathbb C[[w,s]]$, where $w=p(Y-x)$ in any linear coordinates
+  on $[\mathfrak g,x]$. The original parameter is the variable
+  $s$ itself and has order one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the parameter direction supplied by the differential
+  theorem, a linear lift of the commutator map and a retraction.
+  The preceding lemma provides a regular family with injective
+  projected first variation. The projected coordinates separate
+  the dual points of the full vanishing ideal. Applying the
+  regular chart criterion proves the isomorphism with the claimed
+  coordinate classes. Index the scalar separately from the
+  orbit coordinates. Polynomial identity shows that any
+  representative of the scalar gives this same class. Its
+  image is a monomial of degree one with coefficient one.
+\end{proof}
+
+\subsection{Completion over all points of a fibre}
+
+\begin{lemma}
+  \label{lem:eigenflag_comaximal}
+  \lean{BMSZ.Orbit.Eigenflag.powers_comaximal, BMSZ.Orbit.Eigenflag.comaximal_product, BMSZ.Orbit.Eigenflag.comaximal_powers, BMSZ.Orbit.Eigenflag.cofinal_powers, BMSZ.Orbit.Eigenflag.chinese_representative}
+  \lean{BMSZ.Orbit.Eigenflag.completion_factor, BMSZ.Orbit.Eigenflag.eval_representative, BMSZ.Orbit.Eigenflag.completion_representative}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_residue, BMSZ.Orbit.Eigenflag.simultaneous_representatives}
+  \leanok
+  Suppose $A$ is Noetherian, $I$ is an ideal, and
+  $\sqrt I=\bigcap_i J_i$ for finitely many pairwise comaximal
+  ideals. There is an integer $c\ge1$ such that
+  \[
+     \bigcap_i J_i^{cn}\ \subseteq\ I^n\
+          \subseteq\ \bigcap_i J_i^n
+     \qquad(n\ge0).
+  \]
+  Any tuple in the $J_i$-adic completions admits simultaneous
+  representatives $b_n\in A$ modulo $J_i^n$ with
+  $b_m-b_n\in I^m$ whenever $m\le n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Finite generation gives $(\sqrt I)^c\subseteq I$.
+  The powers of the $J_i$ remain pairwise comaximal, so their
+  intersection is their product. This proves both inclusions.
+  At stage $n$ choose $b_n$ by the Chinese remainder theorem
+  at order $cn$. Reducing from order $cn$ to order $cm$
+  shows $b_m-b_n\in\bigcap_iJ_i^{cm}\subseteq I^m$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_split_completion}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_components, BMSZ.Orbit.Eigenflag.fibre_components_exists, BMSZ.Orbit.Eigenflag.fibre_components.of, BMSZ.Orbit.Eigenflag.fibre_components.injective}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_components.surjective, BMSZ.Orbit.Eigenflag.split_completion, BMSZ.Orbit.Eigenflag.split_completion_algebra}
+  \leanok
+  \uses{lem:eigenflag_comaximal}
+  In this setting the natural map
+  $\widehat A_I\to\prod_i\widehat A_{J_i}$ is an isomorphism.
+  It identifies the class of each $b\in A$ with the tuple
+  of its classes and respects the ground algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the quotient maps at every order. If two elements
+  have equal images, representatives at order $cn$ differ
+  by an element of every $J_i^{cn}$, hence agree modulo $I^n$.
+  This proves injectivity. The simultaneous representatives
+  in the lemma define an $I$-adic Cauchy sequence and hence
+  a preimage of any tuple.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_fibre_completion}
+  \lean{BMSZ.Orbit.Eigenflag.point_maximal, BMSZ.Orbit.Eigenflag.points_comaximal, BMSZ.Orbit.Eigenflag.fibre_radical}
+  \lean{BMSZ.Orbit.Eigenflag.over_point_iff, BMSZ.Orbit.Eigenflag.finite_fibre_completion}
+  \leanok
+  \uses{thm:eigenflag_split_completion}
+  For a map $B\to A$ of algebras over an algebraically closed
+  field with $A$ of finite type, let $p$ be a point of the base.
+  If $x_i$ are exactly the finitely many distinct points above
+  $p$, then the completion of $A$ at $(\ker p)A$ is the product
+  of its completions at the $\ker x_i$. The scheme fibre may
+  have nilpotents.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A point lies over $p$ precisely when its kernel contains
+  $(\ker p)A$, as one sees by subtracting the value at $p$.
+  Every maximal ideal is the kernel of a point by the
+  Nullstellensatz. Distinct points have distinct maximal
+  ideals, hence comaximal kernels. The Jacobson property
+  identifies their intersection with the radical of
+  $(\ker p)A$, as required.
+\end{proof}
