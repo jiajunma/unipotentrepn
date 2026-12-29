@@ -1951,3 +1951,201 @@ of coinvariants have the Hausdorff quotient topology.
   Apply the division criterion after transporting both maps
   through the common compact picture.
 \end{proof}
+
+\section{Smooth synthesis of compact multipliers}
+
+\begin{lemma}[A compact projection estimate]
+  \label{lem:native_rallis_spectrum_frame}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.coefficient_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.coefficient_integrable}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.averaged}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.invariant_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.scalar_average, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.trace_average}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.mass, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.mass_nonneg, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.volume_pos}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.energy, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.mass_sq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.coefficient_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.frame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.uniform_estimate}
+  \leanok
+  \uses{lem:native_rallis_spectrum_diagonal}
+  Write $H$ for the compact Haar pairing. Suppose $v\ne 0$ belongs
+  to a simple compact subspace $V$ of the scalar series and
+  $|H(kv,x)|\le b\int_K|v|$ for all $k\in K$, with $b\ge 0$.
+  Then $\lVert P_Vx\rVert_\infty\le b\dim V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Average $y\mapsto H(v,y)v$ under the compact group. On $V$
+  the resulting endomorphism is scalar. Its trace is
+  $\operatorname{vol}(K) H(v,v)$ by finite dimensional integration.
+  The average takes the same value on $P_Vx$ and $x$.
+  Apply evaluation at each compact point, translate Haar measure,
+  and use $(\int_K |v|)^2\le\operatorname{vol}(K) H(v,v)$.
+\end{proof}
+
+\begin{lemma}[Frequency and degree estimates]
+  \label{lem:native_rallis_spectrum_rapid}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Generates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.generator, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.differentiate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.integration_by_parts}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.frequency, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.frequency_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.component_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.simultaneous}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.frequencyAt, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Modes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.largest_frequency}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.weighted}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.motion_degree, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.polynomial_rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.transform_degree}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.slots, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.highest_degree, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.controlled}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.generated_type, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.dimension, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Rapid}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.rapid}
+  \leanok
+  \uses{lem:native_rallis_spectrum_frame}
+  Let $n>0$ and use the compact polynomial picture with congruence
+  action. Suppose that there are $n$ compact one-parameter groups
+  whose $i$th generator has an eigenvector of eigenvalue
+  $\mathrm i(w_i-n)$ in each type of dominant label $w$.
+  For every smooth $x$ and nonnegative integer $m$ the quantities
+  $(1+\lVert w\rVert)^m\lVert P_wx\rVert_\infty$ are bounded.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A generator $A$ commutes with the compact projections and is
+  skew-adjoint for the Haar pairing by differentiation.
+  Move $(1+A)^m$ onto the translated test vector to estimate
+  its coefficient, using the uniform supremum bound on the
+  compact translates of $x$ after differentiation. An index of
+  largest absolute weight gives the required decay up to $\dim V_w$.
+  Shift the highest polynomial by $a=\sum_i|w_i|$.
+  Row degrees bound its total degree by $2a$. Linear substitution
+  preserves this bound, so all translates lie in the image of
+  polynomials of degree at most $2a$ in $(2n)^2$ slots.
+  The dimension bound is polynomial and one can increase $m$
+  by the number of slots to absorb it.
+\end{proof}
+
+\begin{theorem}[Synthesis and the rotation criterion]
+  \label{thm:native_rallis_spectrum_synthesis}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.integers_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.majorant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.majorant_nonneg}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.lattice_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.lattice_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.term, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Absolute, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.representatives}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.absolute}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.expansion, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.term_derivative, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.series_apply}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.series_derivative}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.regularity, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.reconstruct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.against, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.against_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.realization}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.synthesis}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.strict_of_modes}
+  \leanok
+  \uses{lem:native_rallis_spectrum_rapid,thm:native_rallis_spectrum_growth}
+  Under the frequency hypothesis in the native quaternionic
+  picture, every multiplier on the simple subspaces bounded by
+  $M(1+\lVert w\rVert)^n$ is realized on every smooth section.
+  This suffices for the full strict sequence of Lemma 7.9(d).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose one label for each subspace. Rapid decay gives absolute
+  uniform convergence of $\sum_V b_V P_V x$ by comparison with
+  $\prod_i(1+|w_i|)^{-2}$ on the integral lattice. The same argument
+  applies to every differentiated section. Commute a generator
+  through each projection and differentiate the series, then
+  induct on the order in compact directions. Covariance passes to
+  the sum, which therefore represents a smooth section. Pair
+  against a finite type and use orthogonality to recover exactly
+  the prescribed projection. Apply the polynomial division bound
+  to both scalar operators.
+\end{proof}
+
+\section{The strict quaternionic sequence and the full decomposition}
+
+\begin{lemma}[The compact directions of the graded model]
+  \label{lem:native_rallis_spectrum_circles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.scalar, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_mul, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_star, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_unit}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_det, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_cont}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.block_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.block_mul, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.block_cont}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.line}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.rotated_line, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.pull}
+  \leanok
+  Let $k=2n$ in the $C^*$ row. For each paired coordinate $r$
+  let $M_r(t)$ be the diagonal matrix with entry $e^{\mathrm i t}$
+  at $r$ and all other diagonal entries one. There is a compact
+  one-parameter subgroup $d_r$ whose rotation is $M_r(t)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the two grades use the transpose and the conjugate transpose
+  of $M_r(t)$. They preserve the two defining forms and the grading.
+  The separation by the two coordinates proves the group law and
+  the entries are continuous. Lift this path through the finite
+  cover starting at the identity and take its inverse to agree
+  with right translation. The bottom block acting on the adapted
+  basis determines the rotation. Consequently the skew matrix
+  changes by congruence and a polynomial in shift $a$ carries
+  the determinant factor $\det(M_r(t))^{-a-n}$.
+\end{proof}
+
+\begin{lemma}[Cancellation of the weight shift]
+  \label{lem:native_rallis_spectrum_modes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.begin_turn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.tangent_turn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.tangent_det}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.weight_derivative}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.velocity, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.modes}
+  \leanok
+  \uses{lem:native_rallis_spectrum_circles}
+  The generator for $r=(i,\mathrm{false})$ has eigenvalue
+  $\mathrm i(w_i-n)$ on the nonzero highest vector of label $w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the vector as the section of a highest polynomial of
+  weight $w+a$. Differentiation of the tensor substitution gives
+  $\mathrm i$ times the row Euler field, hence $\mathrm i(w_i+a)$.
+  The determinant contributes $\mathrm i(-a-n)$. Test the product
+  rule by point evaluations in the injective compact picture.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 7.9, all rows]
+  \label{thm:native_rallis_complete}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_d_strict, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.decomposition, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_all}
+  \leanok
+  \uses{lem:native_rallis_range,thm:native_rallis_dilation_direct,thm:native_rallis_all,lem:native_rallis_spectrum_modes,thm:native_rallis_spectrum_synthesis}
+  For every allowed $k\ge 2$, on the given large classical cover
+  of (7.19)--(7.20), the two sums of (a), the signed pair of (b)
+  and the single term of (c) give the stated Fréchet isomorphisms.
+  In (d) there is a strict sequence
+  \[
+    0\longrightarrow \bigoplus_{p+q=k}Q_{p,q}
+      \longrightarrow I(\chi)
+      \longrightarrow \bigoplus_{p+q=k-2}Q_{p,q}
+      \longrightarrow 0
+  \]
+  with both sums over the allowed even signatures. The upper map
+  is a closed embedding. The lower map is open and induces a
+  topological isomorphism from the quotient, including at $k=2$.
+  Part (e) holds for all the indicated full lifts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the simultaneous family for the prescribed size.
+  For (a)--(c) use scalar concentration. For (d) the graded
+  basis supplies the compact directions above. Apply smooth
+  synthesis and the two closed range tests to the nonzero
+  Frobenius copies. This proves exactness on the smooth spaces
+  without the character hypothesis of the earlier comparison.
+  The scalar simplicity and positive Haar form give (e).
+\end{proof}
+
+\begin{theorem}[Application to doubling and the weak comparison]
+  \label{thm:native_rallis_complete_applications}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_weak, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_measured}
+  \leanok
+  \uses{thm:native_rallis_complete,thm:native_rallis_doubling,thm:native_rallis_real_outputs}
+  On fixed blocks for a smooth pair in the range of Theorem 7.12,
+  the direct comparisons and the residual comparison with generation
+  on closed invariant subspaces hold without character independence.
+  In the weak comparison of Lemma 10.6 use the real induction
+  hypothesis for each character and the same source and cycle
+  hypotheses as in Theorem~\ref{thm:native_rallis_real_outputs}.
+  No generation hypothesis is needed there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the integral comparison to the strict maps on the same
+  blocks. For the weak equality insert the strict sequence into
+  the real comparison with measured second classes, or use the
+  marked source to obtain the measurements themselves.
+\end{proof}
