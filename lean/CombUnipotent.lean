@@ -3176,6 +3176,9 @@ import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
 import CombUnipotent.Annihilator.WeightLinkage
+import CombUnipotent.Annihilator.TopHead
+import CombUnipotent.Annihilator.TopPairing
+import CombUnipotent.Annihilator.TopOrbit
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
