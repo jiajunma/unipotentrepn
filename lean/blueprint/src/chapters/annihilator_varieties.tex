@@ -1419,6 +1419,32 @@
   quotient of the second series and induct on that series.
 \end{proof}
 
+\begin{theorem}[Multiplicity uniqueness for Harish-Chandra pairs]
+  \label{thm:av_pair_permutation}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.jointFactor, BMSZ.Counting.Continuation.AV.HCModule.separateFactor, BMSZ.Counting.Continuation.AV.PairSeries.joint_iff, BMSZ.Counting.Continuation.AV.RealLabels.perm, BMSZ.Counting.Continuation.AV.RealLabels.finite_iff}
+  \leanok
+  \uses{prop:av_pair_labels,thm:av_simple_series,def:av_blocks}
+  For any real setting and any family of distinct simple pair
+  representatives, two pair series of the same subspace have
+  the same labels up to permutation. Thus the finiteness
+  condition on a given simple presentation reduces to existence
+  of finite series and finiteness of the set of simple labels at
+  each generalized infinitesimal character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A pair filtration is equivalent to a filtration over the joint
+  algebra with the same underlying subspaces and list. For each
+  layer restrict the generating operators to its domain. Extend
+  the intertwining equations for both inclusion and quotient
+  maps to the free algebra. Conversely evaluate at the two
+  kinds of generators to recover all stability and equivariance
+  conditions. The joint simple modules are pairwise inequivalent,
+  so Theorem~\ref{thm:av_simple_series} applies. This supplies
+  the uniqueness clause without any assumption on the lengths
+  of other modules.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -1428,9 +1454,10 @@
   growth with its full Harish-Chandra module. Globalization
   asks for essential surjectivity and unique extension of
   intertwining maps. The simple pair labels exist by
-  Proposition~\ref{prop:av_pair_labels}. The remaining
-  requirements include finite length, uniqueness of
-  multiplicities, finiteness at a given character and
+  Proposition~\ref{prop:av_pair_labels} and multiplicities
+  are unique by Theorem~\ref{thm:av_pair_permutation}.
+  The remaining requirements include existence of finite
+  series, finiteness at a given character and
   realization of the tensor operators for $Q_\iota$.
   The finite-length variety criterion for pair filtrations
   follows by forgetting the compact action on the maps
