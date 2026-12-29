@@ -780,6 +780,48 @@ Issue 16 records the applications to Sections 8 and 10.
   The bound on the initial support can be larger.
 \end{proof}
 
+\begin{lemma}[The correction is controlled by the ordinary origin]
+  \label{lem:ac_rees_correction}
+  \lean{BMSZ.AC.Rees.origin_relation, BMSZ.AC.Rees.layer_relation, BMSZ.AC.Rees.intersection_relation, BMSZ.AC.Rees.kernel_of_parameters, BMSZ.AC.Rees.killed_common, BMSZ.AC.Rees.killed_parameters, BMSZ.AC.Rees.finite_extension, BMSZ.AC.Rees.on_set_extensions, BMSZ.AC.Rees.zero_extensions, BMSZ.AC.Rees.zero_small, BMSZ.AC.Rees.layer_extension, BMSZ.AC.Rees.trivial_layer, BMSZ.AC.Rees.recover_layers, BMSZ.AC.Rees.recover_correction, BMSZ.AC.Rees.top_layer, BMSZ.AC.Rees.common_from_fibre}
+  \leanok
+  \uses{lem:ac_rees_exact, def:ac_rees_common, thm:ac_rees_interchange}
+  Let $L$ be Noetherian over $A$. Suppose $s,t$ are commuting
+  $A$-linear operators, $s$ is injective and $\sigma:A\twoheadrightarrow R$
+  is a ring map. Suppose every element of its kernel acts on $L$
+  as $bs+ct$ with $b,c\in A$. If $C=L/(sL+tL)$ descends to a
+  module finite over the Noetherian coordinate ring with support
+  in $Z$, then so does $K=(sL\cap tL)/stL$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the intersection, each parameter maps to $stL$ by commutation.
+  Thus $\ker\sigma$ kills both modules. In the two opposite
+  filtrations from the interchange calculation every successive
+  factor of $K$ is isomorphic to a subquotient of $C$. The filtration
+  terminates by the ascending chain condition. Reassemble its layers
+  inside the killed category. Coordinate finiteness is preserved
+  under extensions by lifting generators. For vanishing at a point
+  first kill the image by one denominator and then kill its lift
+  in the submodule by a second denominator.
+\end{proof}
+
+\begin{theorem}[Comparison from the unsaturated origin]
+  \label{thm:ac_rees_origin}
+  \lean{BMSZ.AC.Rees.origin_comparison}
+  \leanok
+  \uses{lem:ac_rees_correction, thm:ac_rees_detect}
+  In the setting of Theorem~\ref{thm:ac_rees_detect}, suppose $s,t$
+  act by elements $p,q\in A$ and $\ker\sigma\subseteq Ap+Aq$.
+  It suffices to impose the finiteness and support conditions on
+  $L/(sL+tL)$ alone. The two corrected fibres have the same
+  support and give equal classes on that support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the lemma to the common intersection term, then apply
+  Theorem~\ref{thm:ac_rees_detect} to the two final quotients.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
