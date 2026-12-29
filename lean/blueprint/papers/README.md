@@ -15,9 +15,9 @@ Both tables use the same 285 identifiers in source order. The following counts c
 
 |Paper|P|E|H|F|S|N|Y|T|X|Total|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|A|48|8|41|10|0|0|3|0|1|111|
+|A|48|8|43|8|0|0|3|0|1|111|
 |C|17|0|43|12|2|3|10|2|3|92|
-|Total|65|8|84|22|2|3|13|2|4|203|
+|Total|65|8|86|20|2|3|13|2|4|203|
 
 ## Reading the evidence
 

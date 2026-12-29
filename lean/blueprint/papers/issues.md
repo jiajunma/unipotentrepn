@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 45 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 48 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -116,3 +116,6 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | HCO | P1 | [#64](https://github.com/jiajunma/unipotentrepn/issues/64) | Prove two-sided generation in the first surviving oscillator grade | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#63](https://github.com/jiajunma/unipotentrepn/issues/63) |
 | HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
 | HQT | P1 | [#66](https://github.com/jiajunma/unipotentrepn/issues/66) | Apply the open quotient comparison to the smooth tower and the positive quotient | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
+| ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
+| ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
+| ACD | P1 | [#52](https://github.com/jiajunma/unipotentrepn/issues/52) | Realize the five classical row changes by skew nilpotent specializations | — |
