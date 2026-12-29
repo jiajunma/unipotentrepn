@@ -29,7 +29,7 @@ structure ExpData (G : Type*) [Group G] [TopologicalSpace G]
   full : Set.range exp ∈ 𝓝 (1 : G)
   conjugate (g : G) (x : L) : exp (adj g x) = g * exp x * g⁻¹
   adj_exp (x v : L) : adj (exp x) v =
-    NormedSpace.exp (toEnd ℂ L L x).toContinuousLinearMap v
+    NormedSpace.exp (LinearMap.toContinuousLinearMap (toEnd ℂ L L x)) v
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 variable {L : Type*} [ComplexLie L] [FiniteDimensional ℂ L]

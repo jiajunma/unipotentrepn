@@ -79,6 +79,7 @@ theorem attract_fixed (T : ℕ → V →ₗ[ℂ] V) {x y : V} (fix : ∀ n, T n 
   have hx : Tendsto (fun _ : ℕ => x) atTop (𝓝 x) := tendsto_const_nhds
   simpa only [map_sub, fix, sub_add_cancel, zero_add] using hd.add hx
 
+omit [NormedSpace ℂ V] in
 /-- A continuous function has the same central value on a limit of conjugates. -/
 theorem closed_central_value {G : Type*} [Group G] [TopologicalSpace G] [T2Space G] (P : V → G)
     (hc : Continuous P) {x : V} {z : G} (hz : z ∈ Subgroup.center G) (v : ℕ → V) (g : ℕ → G)
