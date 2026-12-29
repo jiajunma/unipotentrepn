@@ -37,7 +37,7 @@ theorem single_positive (hr : R.RegularWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
     (sep : (Q.weights lam).Separates q p) (i : labels X c lam q) :
     Genuine (irrBasis J) ((U.regularBasis c lam Z P q hr i).val p) := by
-  have := H.geometry.finite
+  have := R.root_geometry.finite
   obtain ⟨s,hs⟩ := Points.exists_points Q lam q
   obtain ⟨E,_,split⟩ := BG.simultaneous lam q p s hs hd hp hdp
   obtain ⟨t⟩ := Z.dominant_value P c lam U.product hs hr hd hp hdp sep split
@@ -62,10 +62,10 @@ theorem positive (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
     (x : Coh (U.product.system c.χ lam)) (hx : Genuine (irrBasis J) (x.val q)) :
     Genuine (irrBasis J) (x.val p) := by
-  obtain ⟨t,ht,htd,a,b⟩ := Q.auxiliary_two lam H.geometry q p
+  obtain ⟨t,ht,htd,a,b⟩ := Q.auxiliary_two lam R.root_geometry q p
   have hx' := U.positive_shift c lam Z P hr hd ht htd a x hx
   exact U.positive_shift c lam Z P ht htd hp hdp
-    ((Q.weights lam).reciprocal b (Q.free lam H.geometry hp)) x hx'
+    ((Q.weights lam).reciprocal b (Q.free lam R.root_geometry hp)) x hx'
 
 include Z P N Top BG in
 theorem genuine_change (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
