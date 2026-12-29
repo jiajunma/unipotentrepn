@@ -7594,6 +7594,14 @@ import CombUnipotent.AC.ReesGroupOperators
 import CombUnipotent.AC.ReesSliceDegree
 import CombUnipotent.AC.ReesGradedCone
 import CombUnipotent.AC.ReesGradedComparison
+import CombUnipotent.AC.ReesAdjoinStable
+import CombUnipotent.AC.ReesSpanStable
+import CombUnipotent.AC.ReesCompactBound
+import CombUnipotent.AC.ReesStableTop
+import CombUnipotent.AC.ReesFiniteFromOperators
+import CombUnipotent.AC.ReesOriginAction
+import CombUnipotent.AC.ReesCoordinateFiniteness
+import CombUnipotent.AC.ReesGeneratedComparison
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
