@@ -5218,6 +5218,14 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Fischer
+import CombUnipotent.Howe.Moment
+import CombUnipotent.Howe.Surjective
+import CombUnipotent.Howe.Ball
+import CombUnipotent.Howe.Polarize
+import CombUnipotent.Howe.RadialReal
+import CombUnipotent.Howe.Radial
+import CombUnipotent.Howe.Quadratic
 import CombUnipotent.Howe.Tower
 import CombUnipotent.Howe.Average
 import CombUnipotent.Howe.Strict

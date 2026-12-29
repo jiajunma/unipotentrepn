@@ -231,3 +231,71 @@ separate question.
   maps back to the tensor, compare on pure tensors, then use density
   and surjectivity.
 \end{proof}
+
+\section{The compact invariant calculation}
+
+\begin{lemma}[Positivity of the polar moment]
+  \label{lem:hw_fischer}
+  \lean{BMSZ.Howe.Fischer.space, BMSZ.Howe.Fischer.finite, BMSZ.Howe.Fischer.gram_nonneg, BMSZ.Howe.Fischer.test_pos, BMSZ.Howe.Fischer.integral_mem, BMSZ.Howe.Fischer.moment_ne_zero, BMSZ.Howe.Fischer.transform_injective, BMSZ.Howe.Fischer.moment_surjective, BMSZ.Howe.Fischer.fixed_span}
+  \leanok
+  Let $E$ be a finite dimensional complex Hilbert space with inner
+  product linear in the second variable. Let $P_d$ be the span of
+  the functions $z\mapsto\langle v,z\rangle^d$, and let $G$ be a set
+  of complex endomorphisms. Let $X_k$ be a continuous family of complex
+  endomorphisms on a compact parameter space with finite Borel measure
+  of full support. Suppose the family contains the identity. On a dense
+  set of parameters assume $X_k=gP$ for $g\in G$ and
+  $\langle v,Pw\rangle=\langle Rv,Rw\rangle$ for all $v,w$.
+  Assume $X_kg$ and $X_k$ have equal integrals against continuous
+  functions of their values at each vector, for each $g\in G$.
+  Then $Mf(z)=\int f(X_kz)\,d\mu(k)$ maps $P_d^G$ bijectively to itself.
+  This space is spanned by the moments of the pure powers in $P_d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation functionals span the dual of a finite dimensional space
+  of functions. Thus pointwise integration stays in $P_d$. The last
+  hypothesis gives invariance. For $f(z)=\sum_i c_i\langle v_i,z\rangle^d$
+  test the integrand by $\sum_j\overline{c_j} f(X_kv_j)$.
+  On a polar factor the term $g$ drops out by invariance. The
+  resulting matrix is the entrywise $d$-th power of the Gram matrix
+  of the $Rv_i$, hence positive semidefinite by the Schur product
+  theorem. Nonnegativity of the real part extends by continuity.
+  At the identity, equality would imply that the coefficient vector
+  is in the radical even after adjoining an arbitrary evaluation
+  vector. This makes $f$ identically zero. For nonzero $f$ full
+  support therefore gives a strictly positive real part after
+  integration. This proves injectivity. Finite dimension gives
+  surjectivity, and expansion of a preimage proves the spanning claim.
+\end{proof}
+
+\begin{lemma}[Quadratic generation on a real matrix parameter space]
+  \label{lem:hw_quadratic}
+  \lean{BMSZ.Howe.Radial.full_support, BMSZ.Howe.Radial.rotate, BMSZ.Howe.Radial.dense_ball, BMSZ.Howe.Radial.real_coefficients, BMSZ.Howe.Radial.moment_polynomial, BMSZ.Howe.Radial.complexify, BMSZ.Howe.Radial.even, BMSZ.Howe.Radial.odd, BMSZ.Howe.Fischer.Rotations, BMSZ.Howe.Fischer.ball_span, BMSZ.Howe.Fischer.odd_fixed, BMSZ.Howe.Fischer.quadratic_generation}
+  \leanok
+  \uses{lem:hw_fischer}
+  Let $X$ be a real linear family on a finite dimensional real
+  Euclidean space $A$, containing the identity and satisfying the
+  dense polar hypothesis of Lemma~\ref{lem:hw_fischer}. For every
+  $g\in G$ suppose an orthogonal transformation $U_g$ of $A$
+  satisfies $X_{U_ga}=X_ag$. Then $P_{2n+1}^G=0$ and $P_{2n}^G$
+  lies in the span of the $n$-th powers of invariant quadratics.
+  This includes $n=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the volume of a closed ball centered at zero with an identity
+  parameter in its interior. Rotation invariance gives the required
+  integral identities. The open ball is dense in the closed ball,
+  so volume has full support and the polar parameters are still dense.
+  For a real linear form $\ell$ the moment of order $2n$ is a
+  constant times the $n$-th power of its second moment. For positive
+  dimension use a reflection sending its representing vector to
+  a multiple of a fixed unit vector, then scale. The second moment
+  of the unit vector is strictly positive. In dimension zero check
+  the constants and positive degrees separately. For complex values
+  write $\ell=a+ib$. Both sides for $a+tb$ are polynomials in $t$,
+  so equality on the real axis gives equality at $i$. Odd moments
+  vanish under negation. Apply this to
+  $\ell(a)=\langle v,X_a z\rangle$ and use Lemma~\ref{lem:hw_fischer}.
+\end{proof}
