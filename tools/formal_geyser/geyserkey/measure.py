@@ -3,7 +3,7 @@
 import collections
 import math
 from .clients import KMODEL
-from .queue import require
+from .queue import KIMI_TRANSLATIONS, require, translation
 
 # Per 1M tokens. See the dated price sources in GEYSERKEY.md.
 PRICES = {KMODEL: {"input": 2, "cached": 0.04, "write": 2, "output": 8}}
@@ -100,6 +100,54 @@ def concurrency(rows):
     return {label: interval_peak(rows, start, duration) for label, start, duration in (
         ("dispatch", "started", "wall_s"), ("clients", "generation_started", "generation_s"),
         ("lean", "check_started", "check_s"))}
+
+
+def pass_curves(rows, *, count_calls=False):
+    """Observed sequential outcomes by original route. Never credit a takeover.
+
+    A missing follow-up cannot establish a rate for a different retry policy.
+    Report bounds for such rounds, with the point rate left undefined.
+    """
+    def rate(n, d):
+        return round(n / d, 6) if d else None
+
+    owners = collections.defaultdict(lambda: collections.defaultdict(list))
+    for row in rows:
+        owners[row["first_client"]][row["key"]].append(row)
+    report = {}
+    for client, tasks in sorted(owners.items()):
+        n = len(tasks)
+        answered = collections.Counter()
+        passed = collections.Counter()
+        interruptions = transfers = 0
+        for chain in tasks.values():
+            k = 0
+            for row in sorted(chain, key=lambda r: r["attempt"]):
+                if row["client"] != client:
+                    transfers += 1
+                    break
+                if not translation(row):
+                    interruptions += 1
+                    if not count_calls:
+                        continue
+                k += 1
+                answered[k] += 1
+                if row["status"] == "verified":
+                    passed[k] += 1
+                    break
+        rounds = []
+        solved = 0
+        for k in range(1, KIMI_TRANSLATIONS + 1):
+            missing = n - solved - answered[k]
+            solved += passed[k]
+            rounds.append(dict(round=k, attempted=answered[k], new_pass=passed[k],
+                               conditional=rate(passed[k], answered[k]),
+                               cumulative_pass=solved, incomplete=missing,
+                               cumulative=rate(solved, n) if not missing else None,
+                               lower=rate(solved, n), upper=rate(solved + missing, n)))
+        report[client] = dict(tasks=n, service_interruptions=interruptions,
+                              handed_off=transfers, rounds=rounds)
+    return report
 
 
 def totals_by_currency(rows):
