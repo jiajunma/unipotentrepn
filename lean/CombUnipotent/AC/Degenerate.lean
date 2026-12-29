@@ -53,7 +53,7 @@ theorem single_next {n : ℕ} (h : single o n) : single (!o) (n+1) := by
   cases o <;> simp [single, Nat.even_iff, Nat.odd_iff] at h ⊢ <;> omega
 
 theorem single_two (o : Bool) (n : ℕ) : single o (n+2) ↔ single o n := by
-  cases o <;> simp [single, Nat.even_iff, Nat.odd_iff] <;> omega
+  cases o <;> simp [single, Nat.even_iff, Nat.odd_iff]
 
 theorem step_family (h : step o p q) : Family o p.parts q.parts := by
   obtain ⟨hp, _, h⟩ := h

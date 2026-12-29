@@ -39,6 +39,8 @@ theorem polarized_coordinates (hd : P.IsHoweDual Q)
   let f := (Module.finBasis ℂ U).equivFun.symm
   let β := U.subtype.comp f.toLinearMap
   let α := (P.bilAdjoint Q).comp β
+  letI := (pullback α β).toAlgebra
+  letI := (pullback β α).toAlgebra
   refine ⟨finrank ℂ U, α, β, hd, ?_, ?_, fun _ ↦ rfl, h, hx.choose_spec.2.size, rfl, rfl⟩
   · unfold β
     rw [LinearMap.range_comp,LinearMap.range_eq_top.mpr f.surjective,
