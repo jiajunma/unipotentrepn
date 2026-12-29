@@ -7954,6 +7954,10 @@ import CombUnipotent.AC.ReesClearSingleton
 import CombUnipotent.AC.ReesLieCutoff
 import CombUnipotent.AC.ReesLaurentLocalized
 import CombUnipotent.AC.ReesPositiveAxis
+import CombUnipotent.AC.ReesFiltrationValue
+import CombUnipotent.AC.ReesDualValue
+import CombUnipotent.AC.ReesDualFamily
+import CombUnipotent.AC.ReesSymbolComparison
 import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
