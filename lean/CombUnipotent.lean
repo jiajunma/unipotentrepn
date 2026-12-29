@@ -7239,6 +7239,16 @@ import CombUnipotent.AC.OrbitPointSupport
 import CombUnipotent.AC.OrbitCoordinateLocus
 import CombUnipotent.AC.OrbitGenericLength
 import CombUnipotent.AC.OrbitSeparated
+import CombUnipotent.AC.OrbitFiniteImage
+import CombUnipotent.AC.OrbitFiniteSubmodule
+import CombUnipotent.AC.OrbitFiniteProduct
+import CombUnipotent.AC.OrbitNullstellensatz
+import CombUnipotent.AC.OrbitLocalIso
+import CombUnipotent.AC.OrbitOnSet
+import CombUnipotent.AC.OrbitPointSet
+import CombUnipotent.AC.OrbitRadical
+import CombUnipotent.AC.OrbitLengthReading
+import CombUnipotent.AC.OrbitClassAt
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
