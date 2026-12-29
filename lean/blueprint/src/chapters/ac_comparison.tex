@@ -207,6 +207,58 @@ Issue 16 records the applications to Sections 8 and 10.
   identification with the induction families are separate questions.
 \end{proof}
 
+\begin{theorem}[Single-parameter torsion and lattice comparison]
+  \label{thm:ac_rees_lattice}
+  \lean{BMSZ.AC.Rees.layer_diamond, BMSZ.AC.Rees.lattice_saturation, BMSZ.AC.Rees.saturation_exact, BMSZ.AC.Rees.layer_restriction, BMSZ.AC.Rees.lattice_cuts, BMSZ.AC.Rees.lattice_endpoint, BMSZ.AC.Rees.lattice_difference, BMSZ.AC.Rees.nested_lattices, BMSZ.AC.Rees.special_additive}
+  \leanok
+  \uses{def:ac_rees_axis}
+  Let $M$ be Noetherian over an operator ring, $f$ an injective
+  module endomorphism, and $I\subset M$ stable under $f$.
+  Write $I^{\rm sat}=\bigcup_{n\geq0}(f^n)^{-1}I$.
+  In a domain closed under subquotients containing $M/fM$ and
+  $I/fI$, every additive reading gives
+  \[
+    [M/fM]-[I/fI]=[M/(fM+I^{\rm sat})].
+  \]
+  The right side vanishes when every vector enters $I$ after a
+  power of $f$. For a torsion-free quotient it is the ordinary
+  special fibre of $M/I$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Filter upward from $fM+I$ by adjoining $(f^n)^{-1}I$.
+  Filter downward from $fM\cap I$ by
+  $fI+(f^{n+1}M\cap I)$. Multiplication by $f^{n+1}$
+  identifies opposite successive layers. The two chains stop
+  at $fM+I^{\rm sat}$ and $fI$. The remaining cancellation uses
+  $(fM+I)/fM\simeq I/(fM\cap I)$.
+\end{proof}
+
+\begin{theorem}[Independence and additivity of specialization]
+  \label{thm:ac_rees_independence}
+  \lean{BMSZ.AC.Rees.special_range, BMSZ.AC.Rees.special_kernel, BMSZ.AC.Rees.special_preimage, BMSZ.AC.Rees.special_range_iso, BMSZ.AC.Rees.special_surj_iso, BMSZ.AC.Rees.clearing_class, BMSZ.AC.Rees.specialization_additive, BMSZ.AC.Rees.uniform_shift, BMSZ.AC.Rees.restricted_power, BMSZ.AC.Rees.lattice_independence}
+  \leanok
+  \uses{thm:ac_rees_lattice}
+  In a common module with injective parameter $f$, let $I,J$
+  be Noetherian stable lattices with $I^{\rm sat}=J^{\rm sat}$.
+  If the two special fibres lie in a domain closed under
+  subquotients they give the same class there. Also, for a short
+  exact sequence with commuting parameter actions, Noetherian
+  middle term and injective parameters on the middle and last
+  terms, the special class is additive provided the first two
+  special fibres belong to the domain.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Inside $I$ the preimages of $J$ under successive powers of $f$
+  exhaust $I$ and stabilize. Thus one shift embeds $I$ into $J$.
+  Each vector of $J$ reaches the image after a further power.
+  Apply the nested calculation to this embedding. In the exact
+  sequence the kernel is saturated by injectivity on the last
+  term. Identify its special fibre via the injection and the
+  quotient fibre via the surjection, and apply the same calculation.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}
