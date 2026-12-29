@@ -3575,6 +3575,13 @@ import CombUnipotent.Annihilator.LayerPullSeries
 import CombUnipotent.Annihilator.WallCoroot
 import CombUnipotent.Annihilator.WallRootStep
 import CombUnipotent.Annihilator.WallInclusion
+import CombUnipotent.Annihilator.SingularMatrix
+import CombUnipotent.Annihilator.TestingColumns
+import CombUnipotent.Annihilator.DualColumns
+import CombUnipotent.Annihilator.DependentSpecialization
+import CombUnipotent.Annihilator.PolynomialTuple
+import CombUnipotent.Annihilator.DependentOfKernel
+import CombUnipotent.Annihilator.KernelOfDependent
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
@@ -7211,6 +7218,7 @@ import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
+import CombUnipotent.AC.TensorPrincipal
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo
