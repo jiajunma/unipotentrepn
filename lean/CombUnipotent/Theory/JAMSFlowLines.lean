@@ -41,4 +41,11 @@ theorem curve_smul {f : Family} {n : ℕ} (x : f.Lie n) (c t : ℂ) :
     curve x (algebraMap ℂ (f.U n) c) t = algebraMap ℂ (f.U n) c := by
   exact (f.fullAction n (expPath x t)).commutes c
 
+theorem expPath_add {f : Family} {n : ℕ} (x : f.Lie n) (s t : ℂ) :
+    expPath x (s + t) = expPath x s * expPath x t := by
+  apply Subtype.ext
+  change unitExp ((s + t) • x.val) = unitExp (s • x.val) * unitExp (t • x.val)
+  rw [add_smul]
+  exact unit_exp_add (((Commute.refl x.val).smul_left s).smul_right t)
+
 end BMSZ.Theory.Paper.JAMS.Family
