@@ -24,3 +24,8 @@ import CombUnipotent.LeviExtension.Comparison
 import CombUnipotent.LeviExtension.RealEquation
 import CombUnipotent.LeviExtension.Induced
 import CombUnipotent.LeviExtension.Registered
+import CombUnipotent.LeviExtension.DoublingFlag
+import CombUnipotent.LeviExtension.Doubling
+import CombUnipotent.LeviExtension.MarkedFibre
+import CombUnipotent.LeviExtension.SourceTerms
+import CombUnipotent.LeviExtension.FourCases
