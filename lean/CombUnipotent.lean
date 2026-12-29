@@ -7489,6 +7489,8 @@ import CombUnipotent.AC.SourceFlat
 import CombUnipotent.AC.GraphCokernel
 import CombUnipotent.AC.GraphAlong
 import CombUnipotent.AC.CompactOrbits
+import CombUnipotent.AC.TopTensor
+import CombUnipotent.AC.TopSymbols
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels

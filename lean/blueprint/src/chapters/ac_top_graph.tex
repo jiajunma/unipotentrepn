@@ -1,0 +1,106 @@
+\chapter{The rank open on the actual polynomial chart}
+\label{chap:ac_top_graph}
+
+Use a regular descent from the target shape $x$ to the source
+shape $y$. Suppose the excess is at most one. Let $A$ be the
+polynomial ring of the polarized chart. Choose a frame on the
+source slice, with independent polynomial ring $R$.
+
+\begin{lemma}[Restriction of the coefficient module]
+  \label{lem:ac_frame_modules}
+  \lean{BMSZ.AC.Affine.Frame.ambient, BMSZ.AC.Affine.Frame.expand}
+  \lean{BMSZ.AC.Affine.Frame.restrict_ambient, BMSZ.AC.Affine.Frame.expand_ambient}
+  \lean{BMSZ.AC.Affine.Frame.expand_eval, BMSZ.AC.Affine.Frame.locus}
+  \lean{BMSZ.AC.Affine.Frame.scalar, BMSZ.AC.Affine.Frame.scalar_tower}
+  \lean{BMSZ.AC.Affine.Frame.expand_smul, BMSZ.AC.Affine.Frame.locus_eq}
+  \lean{BMSZ.AC.Affine.Frame.restrictMap}
+  \leanok
+  \uses{lem:ac_source_basis}
+  The ambient polynomial action of a module killed by the ideal
+  of the slice can be restricted to the frame variables. Its
+  closed annihilator locus on the slice is unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send each independent variable to the chosen ambient extension
+  of the corresponding linear form. Restriction to the slice followed
+  by expansion in the chosen basis is a left inverse. In the other
+  order the difference vanishes on the whole slice and acts by zero.
+  Test annihilation on arbitrary module vectors in both directions.
+\end{proof}
+
+\begin{theorem}[Local exactness with the support condition]
+  \label{thm:ac_top_graph}
+  \lean{BMSZ.AC.Model.chart_character, BMSZ.AC.Model.top_along}
+  \lean{BMSZ.AC.Model.top_tensor_injective, BMSZ.AC.Model.top_tensor_kernel}
+  \lean{BMSZ.AC.Model.top_graph_exact, BMSZ.AC.Model.top_graph_cycles}
+  \leanok
+  \uses{thm:ac_source_flat,cor:ac_target_open,thm:ac_graph_along,lem:ac_frame_modules}
+  For $x_0$ of shape $x$, take the normalized product $q$ of power
+  minors there, also denoting its pullback to $A$ by $q$.
+  If an $R$-module $M$ has closed annihilator locus in
+  $\overline{\mathcal O_y}$, then tensoring any injection
+  $M\hookrightarrow N$ with $A[1/q]$ preserves injectivity.
+  The graph complex on $A[1/q]\otimes_{\mathbb C}M$ is exact
+  in degree one. Before localization, any element of either
+  obstruction dies under some power of $q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A complex character of $A$ is evaluation at a chart point.
+  When it kills the image of $\operatorname{Ann}_R M$, the source
+  moment lies in the descended closure. Lemma~8.7 then bounds the
+  target moment. Nonvanishing of $q$ forces the target moment to
+  have the full prescribed shape. The split derivative therefore
+  gives a flat neighbourhood at this point. This is precisely the
+  point test for the two local conclusions. The graph homotopy
+  takes care of points outside the annihilator locus. No joint
+  point needs to exist and nonreduced coefficient modules are allowed.
+\end{proof}
+
+\begin{proposition}[The ambient equations]
+  \label{prop:ac_top_ambient}
+  \lean{BMSZ.AC.Model.slice_tensor, BMSZ.AC.Model.slice_tensor_natural}
+  \lean{BMSZ.AC.Model.top_ambient_kernel}
+  \leanok
+  \uses{thm:ac_top_graph,prop:ac_source_substitution}
+  The elementwise assertion for the tensor kernel also holds
+  in the original ambient presentation for modules on the slice.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Both balancing relations hold by restriction of the actual
+  substitution and the coefficient action. The resulting $A$-linear
+  equivalence is the identity on pure tensors and is natural in the
+  coefficient module. Transport the vanishing after multiplication.
+\end{proof}
+
+\begin{theorem}[The graph on every good filtration]
+  \label{thm:ac_top_symbols}
+  \lean{BMSZ.AC.Affine.Frame.axes, BMSZ.AC.Affine.Frame.axes_apply}
+  \lean{BMSZ.AC.Affine.Frame.graph, BMSZ.AC.Affine.Frame.graph_tmul}
+  \lean{BMSZ.AC.Affine.Frame.graph_first, BMSZ.AC.Affine.Frame.graph_second}
+  \lean{BMSZ.AC.Model.top_scalar_cycles}
+  \lean{BMSZ.AC.Model.relative_axis, BMSZ.AC.Model.relative_symbol}
+  \lean{BMSZ.AC.Model.top_graph_symbols, BMSZ.AC.Model.top_symbol_open}
+  \leanok
+  \uses{thm:ac_top_graph,thm:ac_tensor_principal,thm:ac_relative_full,thm:ac_rank_open}
+  The trace-dual directions of the frame give the actual relative
+  operators. In any compatible good filtration of a $y$-bounded
+  source their symbols on the tensor product are
+  $D_i=1\otimes u_i-y^*(u_i)\otimes 1$.
+  For each $x_0$ one polynomial $q$ with $q(x_0)=1$ works for all
+  these modules and filtrations. Every first cycle becomes a sum
+  of pairs upon multiplication by a suitable power of $q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the dual basis by the inverse of the nondegenerate
+  trace pairing. On pure tensors the diagonal infinitesimal action
+  is exactly the trace operator. Its symbol has the negative source
+  moment in the first factor. Restricting the first two graph maps
+  to complex scalars preserves their values on all single tuples
+  and hence on finite sums. The forward implication of Lemma~8.2
+  yields the annihilator power bound. Apply the preceding local
+  theorem to this module. The compact quotient is a separate step.
+\end{proof}
