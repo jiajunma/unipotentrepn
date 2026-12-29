@@ -3,8 +3,8 @@ import CombUnipotent.Analysis.NativeRallisRows
 /-!
 # A single list of pairs for the two comparisons
 
-Choose the blocks and diagrams before asking for any of the three ordinary
-representation-theoretic inputs. The scalar decomposition and both integral
+Choose the blocks and diagrams before using character independence on
+the large group. The scalar decomposition and both integral
 orders use these same groups, oscillators, actions and Haar normalizations.
 -/
 
@@ -52,7 +52,7 @@ theorem all_orders (hπ : ∀ x, Continuous fun g ↦ π g x)
 end Rows
 
 /-- For every admissible size and specified large group, choose the family
-independently of the inputs, then apply the comparison at that family. -/
+independently of the character hypothesis, then apply the comparison at that family. -/
 theorem all_rallis (a : Allowed s k) (r : R.CoverData) (e : Large s k R.sig) :
     ∃ (xs : DualPart) (q : Signs) (A U : ClassicalGroup) (Z : Rows s xs q A U R),
       xs.sum = k ∧ Z.support.siegel = ∅ ∧

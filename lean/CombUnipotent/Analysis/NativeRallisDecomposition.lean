@@ -5,9 +5,9 @@ import CombUnipotent.Theory.GoodIntegralOscillatorOrbitalTests
 /-!
 # The normalized Siegel decomposition on actual groups, JAMS 7.9
 
-The scoped hypotheses concern ordinary Howe pairs and the independence of
-characters on the large group. The list of lower pairs uses the same block maps,
-and excludes the zero source. No decomposition is registered as an input.
+Only independence of characters on the large group is used here.
+The vacuum criterion supplies simplicity for every upper and lower row.
+The same block maps identify the lower family even at the endpoint.
 -/
 
 noncomputable section
@@ -24,46 +24,46 @@ def lower (P : SiegelProblem) (hc : P.s = .Cstar) (j : Lower P.xs) :=
   let Y := LowerFamily.Z P hc
   ((Y.d j).scalarPair (OscillatorChoice.standard (Y.phase j))).howePair
 
-/-- Only positive-dimensional sources need the ordinary pair inputs. -/
-def LowerPairs (P : SiegelProblem) (L : LocalData) : Prop :=
-  ∀ (hc : P.s = .Cstar) (j : Lower P.xs), 0 < ((LowerFamily.Z P hc).H j).sig.dim →
-    lower P hc j ∈ L.howePairs
+/-- Positive-dimensional lower pairs on the same blocks. -/
+def LowerPairs (P : SiegelProblem) : Set GoodCoinvariant.Pair :=
+  {Q | ∃ (hc : P.s = .Cstar) (j : Lower P.xs),
+    0 < ((LowerFamily.Z P hc).H j).sig.dim ∧ lower P hc j = Q}
 
-theorem endpoint (P : SiegelProblem) (hk : P.xs.sum = 2) (L : LocalData) : LowerPairs P L := by
-  intro hc j hj
+theorem endpoint (P : SiegelProblem) (hk : P.xs.sum = 2) : LowerPairs P = ∅ := by
+  apply Set.eq_empty_of_forall_notMem
+  rintro Q ⟨hc,j,hj,_⟩
   have h := (LowerFamily.Z P hc).size j
   omega
 
-variable (P : SiegelProblem) (m : LowerPairs P L)
-include m in
+variable (P : SiegelProblem)
 theorem smaller (hc : P.s = .Cstar) : LowerFamily.Tests P hc := by
   apply LowerFamily.tests_of_simple
   intro j
   let Z := LowerFamily.Z P hc
   exact ((Z.d j).rallis_simple_unitary (OscillatorChoice.standard (Z.phase j))
-    (SiegelVacuum.lower Z P.setup P.factors.k hc j) (m hc j)).1.2
+    (SiegelVacuum.lower Z P.setup P.factors.k hc j)).1.2
 
-include m in
 theorem decompose (r : CW.Images.Ordinary.characters P.R ∈ L.characters P.R.G) :
     P.Rallis :=
-  CW.Images.Ordinary.comparison P r (smaller P m)
+  CW.Images.Ordinary.comparison P r (smaller P)
 
 namespace Rows
-variable (Z : Rows s xs q A U R) (u : ∀ i, Z.upper i ∈ L.howePairs)
+variable (Z : Rows s xs q A U R)
 
 /-- All four decompositions on the normalized flag obtained from the blocks.
 The upper simplicity and determinant data in the problem are constructed here. -/
-theorem lemma_7_9 (v : LowerPairs (Z.problem u) L)
-    (r : CW.Images.Ordinary.characters R ∈ L.characters R.G) : (Z.problem u).Rallis :=
-  decompose _ v r
+theorem lemma_7_9
+    (r : CW.Images.Ordinary.characters R ∈ L.characters R.G) : Z.problem.Rallis :=
+  decompose _ r
 
 theorem lemma_7_9_abc (hs : s ≠ .Cstar)
-    (r : CW.Images.Ordinary.characters R ∈ L.characters R.G) : (Z.problem u).Rallis :=
-  Z.lemma_7_9 u (fun hc ↦ (hs hc).elim) r
+    (r : CW.Images.Ordinary.characters R ∈ L.characters R.G) : Z.problem.Rallis :=
+  CW.Images.Ordinary.direct _ r hs
 
 theorem lemma_7_9_two (hk : xs.sum = 2)
-    (r : CW.Images.Ordinary.characters R ∈ L.characters R.G) : (Z.problem u).Rallis :=
-  Z.lemma_7_9 u (endpoint _ hk _) r
+    (r : CW.Images.Ordinary.characters R ∈ L.characters R.G) : Z.problem.Rallis ∧
+      LowerPairs Z.problem = ∅ :=
+  ⟨Z.lemma_7_9 r,endpoint _ hk⟩
 
 end Rows
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange

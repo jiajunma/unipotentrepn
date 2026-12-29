@@ -116,21 +116,24 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_line, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_admissible}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_simple, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_simple_unitary}
   \leanok
-  \uses{lem:native_rallis_full,lem:native_rallis_columns,prop:gi_rallis_haar,thm:gi_rallis_unitary}
-  Assume bilinear Howe duality on the specified ordinary pair
-  when $|S|>0$. Each full scalar lift
-  in the two lists is nonzero, irreducible and unitarizable with
-  its Haar form. The term $|S|=0$ is unconditional.
+  \uses{lem:native_rallis_full,lem:native_rallis_columns,prop:gi_rallis_haar,thm:gi_rallis_unitary,thm:theta_scalar_lift}
+  Each full scalar lift in the two lists is nonzero, irreducible
+  and unitarizable with its Haar form. This includes the lower
+  terms at $k=2$.
 \end{theorem}
 \begin{proof}
   \leanok
   The class of the vacuum is nonzero by the positive overlap.
-  The two chain conditions give finite length for the full lift.
-  Bilinear Howe duality applied to simple quotients gives uniqueness
-  of the maximal proper submodule. Compact admissibility and the
-  positive definite Haar form give simplicity. If $|S|=0$ then
-  $s=C^*$, $k=2$ and the position space has dimension zero.
+  Compact admissibility gives positive definiteness of the Haar
+  form. The projection to the Hausdorff quotient intertwines the
+  large group, and the matrix source acts trivially by the equality
+  of closed difference spaces. Theorem~\ref{thm:theta_scalar_lift}
+  proves simplicity. There is also a direct argument if $|S|=0$.
+  Then $s=C^*$, $k=2$ and the position space has dimension zero.
   The quotient is a nonzero image of the scalar line.
+  The separate finite Howe implication for diagrams without the
+  numerical hypothesis is conditional on bilinear duality and is
+  unused here.
 \end{proof}
 
 \begin{theorem}[The canonical projection, corrected JAMS 7.10]
@@ -186,9 +189,7 @@ of coinvariants have the Hausdorff quotient topology.
   \leanok
   \uses{lem:native_rallis_range,thm:native_rallis_simple,thm:gi_cw_admitted_comparison,prop:gi_orbital_tests}
   Fix the blocks and normalized oscillators constructed above.
-  Assume the bilinear Howe hypothesis of
-  Theorem~\ref{thm:native_rallis_simple} at the positive-dimensional
-  sources. Assume also independence of the characters of inequivalent
+  Assume independence of the characters of inequivalent
   simple admissible objects on the large group, on the compact finite
   tests of Definition~\ref{def:gi_cw_admitted}.
   Write $Q_{p,q}$ for the full scalar quotient, and $I(\chi)$
@@ -224,8 +225,9 @@ of coinvariants have the Hausdorff quotient topology.
 
 \section{Both orders of integration on the same family}
 
-\begin{lemma}[The list of inputs]
+\begin{lemma}[The remaining character hypothesis]
   \label{lem:native_rallis_inputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.scalarPairs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.no_pairs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_independent}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_closed}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.entry, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lowerPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.no_siegel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_mem}
@@ -234,20 +236,22 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.strict}
   \leanok
   \uses{thm:native_rallis_nine,thm:native_rallis_simple,thm:theta_closure}
-  Fix the two block embeddings. The local assumptions on the resulting
-  list are equivalent to bilinear Howe for the upper pairs
-  and the positive lower pairs, together with character independence
-  on the one large group. The set of registered Siegel problems is empty.
+  Fix the two block embeddings. The local assumptions are
+  equivalent to independence of the characters on the one large
+  group. Both the set of registered Howe pairs and the set of
+  registered Siegel problems are empty.
 \end{lemma}
 \begin{proof}
   \leanok
-  Use the union of the two lists, with the positivity test in the
-  second one. Apply Theorem~\ref{thm:theta_closure} to each
-  normalized matrix pair to supply the closure field. For the
-  character test take the singleton of the given
-  large group. Trace additivity there is a theorem. The other fields
-  have empty support. The lower oscillator chosen before imposing
-  these conditions is the one used in the exact sequence.
+  Record the upper and positive lower pairs as a geometric list.
+  Every pair on this list satisfies Theorem~\ref{thm:theta_closure}.
+  Theorem~\ref{thm:native_rallis_simple} gives the required
+  irreducibility directly, including the zero case outside the
+  positive lower list. For the character test take the singleton
+  of the given large group. Trace additivity there is a theorem.
+  All other fields have empty support. The lower oscillator
+  chosen before imposing independence is the one in the exact
+  sequence.
 \end{proof}
 
 \begin{theorem}[JAMS 7.9--7.11, simultaneous comparisons]
@@ -260,7 +264,7 @@ of coinvariants have the Hausdorff quotient topology.
   \leanok
   \uses{lem:native_rallis_inputs,thm:native_rallis_ten,prop:native_double,lem:native_split}
   For each size and cover in (7.19)--(7.21) one can fix the rows
-  before imposing any of the hypotheses in
+  before imposing the hypothesis in
   Lemma~\ref{lem:native_rallis_inputs}. A prescribed exterior splitting
   of residual size $\kappa>0$ can also be used. For this family let
   $\pi'$ have continuous orbit maps and a $\mu$-bounded pairing, where
@@ -269,7 +273,7 @@ of coinvariants have the Hausdorff quotient topology.
   Rallis quotient with the Haar pairing. For $C^*$ the same conclusion
   holds for each smaller term with the extra overconvergence margin,
   including $k=2$. These row comparisons need no registered input.
-  Under the hypotheses of Lemma~\ref{lem:native_rallis_inputs}
+  Under the hypothesis of Lemma~\ref{lem:native_rallis_inputs}
   the direct sum or strict sequence holds on this same family.
 \end{theorem}
 \begin{proof}
@@ -383,7 +387,7 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling}
   \leanok
   \uses{lem:native_rallis_charts,lem:native_rallis_transport,lem:native_rallis_inputs}
-  Fix the blocks with $\kappa>0$ and assume the three inputs of
+  Fix the blocks with $\kappa>0$ and assume the character hypothesis of
   Lemma~\ref{lem:native_rallis_inputs}. For a pair as in
   Lemma~\ref{lem:native_rallis_charts} with $\mu>-\kappa-1$, one
   family of normalized induced representations works for all choices
@@ -491,16 +495,18 @@ of coinvariants have the Hausdorff quotient topology.
 
 \section{Simultaneous scalar witnesses}
 
-\begin{theorem}[Unitarity in 7.9(e) and the full range of 7.10]
+\begin{theorem}[All scalar signatures in 7.9(e) and 7.10]
   \label{thm:native_rallis_all}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_e_all}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.scalar_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_signature, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lower_signature}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.scalar_witness, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_10_all}
   \leanok
-  \uses{lem:native_rallis_range,thm:native_rallis_ten,thm:gi_rallis_unitary}
+  \uses{lem:native_rallis_range,thm:native_rallis_ten,thm:native_rallis_simple,thm:gi_rallis_unitary}
   Fix the cover of the split large group and a size allowed by
   (7.19)--(7.20). There is a common choice of the two exterior blocks
   for every matrix source in Lemma 7.9, including the smaller sources
-  in (d). Each full scalar quotient is unitarizable for its Haar form.
+  in (d). Each full scalar quotient is nonzero, irreducible and
+  unitarizable for its Haar form.
   The scalar line is overconvergent. An integral witness exists and the
   paired comparison in Theorem~\ref{thm:native_rallis_ten} holds for
   every such witness.
@@ -513,7 +519,8 @@ of coinvariants have the Hausdorff quotient topology.
   allowing $(0,0)$ when $k=2$. The replacement lemma preserves both
   block maps. Apply full smooth closure and the Haar form theorem on
   each of these diagrams. This proves positive definiteness without
-  any uniqueness assumption. Apply the canonical projection theorem
+  any uniqueness assumption. Theorem~\ref{thm:native_rallis_simple}
+  gives simplicity for the same diagram. Apply the projection theorem
   on that very diagram to get the last assertion.
 \end{proof}
 
@@ -573,15 +580,14 @@ of coinvariants have the Hausdorff quotient topology.
   finite compression criterion.
 \end{proof}
 
-\begin{lemma}[Scope of the two inputs to Lemma 7.9]
+\begin{lemma}[Character separation for Lemma 7.9]
   \label{lem:native_rallis_distinct}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_distinct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_distinct}
   \leanok
   \uses{lem:native_rallis_inputs,thm:native_rallis_nine,thm:native_rallis_nonzero}
-  The inputs for these rows are equivalent to bilinear Howe for their
-  positive scalar pairs and separation of simple admitted characters on
-  the single doubled group. Under these hypotheses both the decomposition
-  and the strict sequence hold.
+  The registered hypothesis for these rows is equivalent to separation
+  of simple admitted characters on the single doubled group. Under
+  this hypothesis both the decomposition and the strict sequence hold.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -624,7 +630,8 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.marked_doubling, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling_outputs}
   \leanok
   \uses{lem:native_rallis_cycles,thm:native_rallis_doubling,thm:moment_abc,thm:moment_d}
-  For these sources with $\mu>-\kappa-1$, on the rows of
+  Assume character separation on the doubled group. For these
+  sources with $\mu>-\kappa-1$, on the rows of
   Theorem~\ref{thm:native_rallis_nine} the two triples of measured
   classes agree with the successive predictions. Every choice of the
   integral witnesses gives the same assertions and satisfies the
@@ -639,4 +646,94 @@ of coinvariants have the Hausdorff quotient topology.
   indices. In type $C^*$ the compact finite comparison on the closure
   suffices for this cycle statement. It does not assert closed range
   for the upper map in 7.12(d).
+\end{proof}
+
+\section{Weak classes with arbitrary multiplicities}
+
+\begin{lemma}[The sum over both tests]
+  \label{lem:native_rallis_ranked}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sourceRanks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.predicted, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.predicted_sum}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_direct}
+  \leanok
+  \uses{lem:native_rallis_cycles,thm:native_rallis_doubling,thm:moment_abc}
+  Let the source ranks be the forgetful image of a marked cycle in
+  the prescribed fibre span. In the range of the doubling theorem,
+  assume the real transfer on the normalized charts and the direct
+  Rallis decomposition. Outside type $C^*$, the sum of the weak
+  classes of the weighted second quotients equals the sum of the
+  predictions over the test set. There is no restriction on the
+  multiplicities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the measured ranks to read each induced weak class. Transport
+  the sum through the direct equivalence. The number of characters
+  equals the factor in Proposition 10.5, including the factor two
+  in the two real orthogonal types.
+\end{proof}
+
+\begin{theorem}[The residual term in type $C^*$]
+  \label{thm:native_rallis_filtered}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.closure_of_averages, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_closure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sourceClass, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_residual}
+  \leanok
+  \uses{lem:native_rallis_ranked,prop:family_completion_domain,thm:family_lower,thm:moment_d}
+  Assume the strict Rallis sequence, the filtered comparison on
+  the target, the transfer and the rank hypotheses of the preceding
+  lemma. In type $C^*$ the same sum formula holds when the source
+  also admits a good filtration with a measured class. This latter
+  class may be chosen independently of the representative of the ranks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass to the closure of the image of the injection. Averaging
+  preserves its weak class. The lower full lifts map onto the
+  Hausdorff quotient by this closure. Apply the first lift bound to
+  the auxiliary filtration. The smaller rank bound puts every lower
+  double lift in the boundary, so exactness gives the claimed equality.
+  This argument requires no generation assumption on closed subspaces.
+\end{proof}
+
+\begin{lemma}[Removing the output character and separating the tests]
+  \label{lem:native_rallis_separate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.secondClass, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.forget_output, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ordinary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.separate_terms}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compare_tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.projected_bound}
+  \leanok
+  \uses{lem:native_rallis_signed,thm:reflection_det}
+  The weak class of the weighted quotient is the forgetful image of
+  the measured class of the actual second integral quotient. In
+  types $C$ and $\widetilde C$, upper bounds on the full lifts
+  give separate inequalities for the two tests.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The output twist preserves ranks. Project the full lift comparison
+  twice to the quotients defined by the radicals and use the
+  determinant comparison on the input. A sum of nonnegative
+  differences can vanish only if each difference vanishes.
+\end{proof}
+
+\begin{theorem}[Lemma 10.6 on normalized Rallis rows]
+  \label{thm:native_rallis_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_10_6, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.witnessed_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.weak_comparison}
+  \leanok
+  \uses{lem:native_rallis_separate,thm:native_rallis_filtered,thm:native_rallis_nine,thm:native_rallis_doubling}
+  For a smooth paired source with $\mu>-\kappa-1$ and measured
+  class in the indicated fibre span, assume the real transfer and
+  the Rallis hypotheses. For measured second quotients the ordinary
+  weak sum equals the predicted sum. Require the full lift bounds
+  in the two types with an extra determinant test, where the two
+  equalities hold separately. Given the full lift bounds in every
+  type the measured second classes exist for every iteration, and
+  the same iterations satisfy the signed double integral identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the source filtration for both rank and lower lift comparisons.
+  Apply the direct or residual sum formula and separate the tests.
+  In the other types every test is ordinary. For existence, use
+  convergence for the two integrals and project the full lift bounds
+  to their second quotients.
 \end{proof}
