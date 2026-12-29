@@ -269,3 +269,7 @@ import CombUnipotent.Homogeneous.PaddedIncidence
 import CombUnipotent.Homogeneous.NaiveSurjection
 import CombUnipotent.Homogeneous.SecondTarget
 import CombUnipotent.Homogeneous.DoublingIncidence
+import CombUnipotent.Homogeneous.EqualColumnsLift
+import CombUnipotent.Homogeneous.UniqueComplexLift
+import CombUnipotent.Homogeneous.SecondGeometric
+import CombUnipotent.Homogeneous.Lemma104
