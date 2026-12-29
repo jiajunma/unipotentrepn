@@ -257,3 +257,102 @@ separate until Theorem~\ref{thm:good_ordinary_cycles}.
   packet. The conclusion concerns good parity. Passing to a general
   dual orbit also requires the normalized induction of Theorem 2.3.
 \end{remark}
+
+\section{Separating the actual smooth outputs}
+
+\begin{lemma}[Recovery across normalized choices]
+  \label{lem:howe_actual_labels}
+  \lean{BMSZ.Theory.Paper.Howe.smooth_injective, BMSZ.Theory.Paper.Howe.parameter_independent}
+  \lean{BMSZ.Theory.Paper.Howe.ordinary_injective}
+  \uses{thm:st_duality,thm:st_rows,lem:howe_inj}
+  \leanok
+  Fix a good-parity dual orbit of type $B,C,D$ or $\widetilde C$
+  and an ordered signature $z$. On the actual smooth tower for
+  a normalized choice $P$, suppose that the recursion has irreducible
+  rows and satisfies the marked cycle formula of Theorem 5.1 for
+  every allowed determinant twist. Then its parameter map is
+  injective. For the canonical recursion the parameter itself
+  is independent of $P$, even before imposing the cycle formula.
+  For any other normalized choice $Q$, the canonical outputs on
+  $t$ for $P$ and $u$ for $Q$ are continuously equivariantly
+  isomorphic if and only if $t=u$. For this last assertion it
+  suffices to impose the two row hypotheses for $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Undo the final character at a nonempty step. By (3.16) the resulting
+  representation is the full lift of the preceding twisted row.
+  Irreducibility of both rows puts this pair on the graph of simple
+  quotients, by taking the full lift's identity quotient. Thus a common
+  target determines the source by Theorem~\ref{thm:st_duality}.
+  Apply Lemma~\ref{lem:howe_inj} with this implication and the cycle
+  formula. This retains the complete type $D$ segment test and all
+  allowed twists, including the initial case.
+
+  Theorem~\ref{thm:st_rows} identifies a canonical row across choices.
+  The determinant permutation also agrees, so the parameters coincide.
+  Both twisted representatives belong to the smooth category, since
+  twisting preserves irreducibility in that category. The fixed atlas
+  separates isomorphic representatives in it. After changing $Q$ to
+  $P$, an isomorphism therefore gives equality of parameters and hence
+  equality of labels. The identity gives the converse.
+\end{proof}
+
+\begin{theorem}[Exhaustion with a bound for the same packet]
+  \label{thm:howe_actual_exhaustion}
+  \lean{BMSZ.Theory.Paper.Howe.exhaust, BMSZ.Theory.Paper.Howe.ordinary_exhaust}
+  \uses{lem:howe_actual_labels,thm:exhaustion}
+  \leanok
+  Let $L$ be the set of labels at an allowed real form $z$ of a
+  good-parity orbit, including its permitted twists. Let $U$ be a
+  finite packet with $|U|\leq |L|$. Every injection $f:L\to U$ is
+  bijective and the construction count at this form equals $|U|$.
+  In the four ordinary series one may replace injectivity by the two
+  row hypotheses in Lemma~\ref{lem:howe_actual_labels} and an
+  identification of the composite $L\to U\to A$ with the canonical
+  parameters in the actual smooth tower $A$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the latter case equality in $U$ gives equality in $A$, so the
+  preceding lemma applies. The injection gives the reverse inequality
+  on cardinalities. Thus the injection exhausts $U$, including when
+  $L$ is empty. Good parity makes the good part of the partition
+  equal to the partition itself. The label count is then the product
+  of the good count with the number of twists. For a disconnected
+  orthogonal group the assumed bound concerns the full packet.
+\end{proof}
+
+\begin{theorem}[Classification from the presented series]
+  \label{thm:howe_actual_classification}
+  \lean{BMSZ.Theory.Paper.Howe.ordinary_classification, BMSZ.Theory.Paper.Howe.star_classification}
+  \lean{BMSZ.Theory.Paper.Howe.classification}
+  \uses{def:good_charts,thm:good_ordinary_cycles,prop:good_star,thm:howe_actual_exhaustion}
+  \leanok
+  Fix the charts, analytic lift plan and presentation of the series
+  in the smooth tower. Assume the packet is finite and satisfies the
+  upper bound in Theorem~\ref{thm:howe_actual_exhaustion}. Then the
+  lift is bijective, the packet has the predicted size and every
+  member is unitarizable with the prescribed marked cycle. For
+  $C^*,D^*$ the weak cycle is injective and its range is the entire
+  signed diagram fibre. This last assertion holds for any tower
+  presenting that quaternionic series.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the ordinary case use the two conclusions about the presented
+  rows in Theorem~\ref{thm:good_ordinary_cycles}. In the quaternionic
+  case forgetting the marks recovers the diagram corresponding to
+  the label. The equivalence with the signed diagram fibre gives
+  injectivity. Apply Theorem~\ref{thm:howe_actual_exhaustion} in
+  either case. Each packet member now has a label, so its entry
+  supplies the marked formula and a positive form. In the quaternionic
+  case write any two members as lifts. Equality of weak cycles gives
+  equality of their diagrams, hence equality of their labels. Every
+  diagram is attained by lifting its inverse image under the equivalence.
+\end{proof}
+
+The comparison of these charts with the special representations in
+(2.2), the hypotheses on the rows and the upper bound remain separate
+obligations. In particular the graph of irreducible quotients does
+not by itself establish nonvanishing at the specified level.

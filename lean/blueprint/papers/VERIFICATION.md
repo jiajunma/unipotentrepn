@@ -11,6 +11,7 @@ are three different measures of progress.
 | Issue | State | Verified scope and outstanding work |
 |---|---|---|
 | [#334](https://github.com/jiajunma/unipotentrepn/issues/334) | Shared migration checked | [Quotient towers](../../CombUnipotent/Theory/TowerFromPairs.lean) supply closure, source separation and length on the stated models. The tower set and its four fields are gone. The older application still needs its original smooth categories and pairs (#317). See #315 for the packet on the normalized smooth tower. |
+| [#315](https://github.com/jiajunma/unipotentrepn/issues/315) | Deductions checked | [Recovery and exhaustion](../../CombUnipotent/Howe/SmoothClassification.lean) use smooth source uniqueness and the corrected labels. The row identities, packet presentation, finiteness and upper bound are explicit hypotheses. The full paper conclusions remain open in #19. |
 | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | Statement and reduction checked | [JAMS Theorem 2.1](../../CombUnipotent/Theory/JAMSUnitarity.lean) has no registration parameter. JAM1–JAM3 cover its matrix and ideal definitions and both equivalences. The independent import audit (4892137) also checked that the [unfinished proof](../../Drafts/JAMS21.lean) has exactly this type. Only the draft uses `sorryAx`. The ideal comparison (#313), linear (#320), unitary (#321) and classical proofs (#322) remain open under #19. |
 | [#313](https://github.com/jiajunma/unipotentrepn/issues/313) | Full-center theorem proved | [Duflo for the three matrix families](../../CombUnipotent/Theory/JAMSDuflo.lean) holds at every full central character (#353). [The stable ideal and annihilator test](../../CombUnipotent/Theory/JAMSFullKernel.lean) follow when the two kernels coincide. The actual characters and the even orthogonal invariant center still require comparison. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The verified equivalence leaves exactly the signatures with both indices positive. The general ideal comparison remains in #313. |
@@ -148,6 +149,28 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+For #315, [source recovery](../src/chapters/good_packet.tex) on
+the normalized smooth tower uses the actual source direction of duality.
+Comparing the determinant permutation and the selected row removes the
+choice of oscillator, including the empty diagram. The two row hypotheses
+of JAMS 5.1 for one fixed choice suffice to separate its ordinary labels
+from those for any other choice. The quaternionic argument uses the
+weak diagram and the full signed fibre. Exhaustion compares the two
+cardinalities on the same finite packet. None of these results establishes
+nonvanishing at a specified level or the cycle or count hypotheses.
+
+HWD1 and HWD2 are the eight independent replays before the change in #334.
+The declaration and field audit in job 4892846 found no registered inputs
+on these eight results. The [proof credits](howe_authors.tsv) record seven
+Kimi proofs and the Codex correction of the final definitional equality in
+`parameter_independent`. Formal Geyser jobs 4892990, 4893067 and 4892761
+checked the translations. The first verification of HWD1 ran out of time.
+After the import changes, HWD3 rechecked both modules at c5dc374c74.
+The eight statement hashes and axiom lists are unchanged. Jobs 4892740,
+4892820 and 4893344 checked the recorded rows. At this integration revision
+job 4893173 built all 10,937 modules, audited 144,169 declarations and
+checked 52,850 distinct Lean references in 571 blueprint chapters.
 
 At cb63e1ff79, HWT1–HWT3 cover the [tower migration](../src/chapters/good_coinvariant.tex)
 in #334. The tower is the actual Hausdorff quotient of the given models.
@@ -641,6 +664,9 @@ kind, statement specification, projection owner, type hash and axioms.
 | HWT1 | cb63e1ff79 | 7 | 44 | Action identifications, tensor diagrams, joint maps, series and the source implication. Fresh, job 4892526, request `d6af92eca743458e90d103bf2f649e06`. |
 | HWT2 | cb63e1ff79 | 10 | 34 | Registration on the underlying categories and pairs, descent, the quotient comparisons and conditional packet conclusions. Fresh, job 4892526, request `c0486b19bf144d3bbdaf9a7845d01a25`. |
 | HWT3 | cb63e1ff79 | 22 | 60 | Affected chart, series, smooth model, integral, Siegel and mixed parameter applications. Fresh, job 4893063, request `ee980eb1fcae4bfd9cb679e66e20e489`. |
+| HWD1 | 2165a9c9ac | 1 | 3 | Smooth source separation, independence of the parameter and exhaustion at the stated upper bound. Fresh, job 4892597, request `9b04e5a2843a475c8298a49f7659a74e`. |
+| HWD2 | 856a7d6cd3 | 1 | 5 | Isomorphism across choices, the two classification deductions and the combined six-row result. Fresh, job 4892769, request `0e2ae8571abd40e3a56eedd18354aef4`. |
+| HWD3 | c5dc374c74 | 2 | 8 | The same eight results after the underlying tower and category imports changed in #334. Fresh, job 4893184, request `1e5eee6474914d69a88990896aa3989a`. |
 | JAM1 | 40c060faaf | 1 | 12 | The three complex matrix families, upper triangular Verma ideal, invariant center and proper maximal stable ideal test. Fresh, job 4892046, request `50d625987b35487d81475c9104c9ff51`. |
 | JAM2 | 40c060faaf | 1 | 7 | The derived action along real subgroups and the smooth moderate-growth and compact-finite length tests in type A. Fresh, job 4892046, request `8bc9abf019874f2889025149f790f03d`. |
 | JAM3 | 40c060faaf | 2 | 21 | Table 2.1, special actions, the closed proposition, the split by real form and the invariant form equivalence. The three unitarity obligations are open. Fresh, job 4892046, request `f7047db14ca240748c25425c5705bb18`. |
