@@ -2803,3 +2803,59 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   gives $M' M(0)^{-1}+M(0)K=0$. Multiply on the left by
   $M(0)^{-1}$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cayley}
+  \lean{BMSZ.Orbit.Eigenflag.unit_equiv, BMSZ.Orbit.Eigenflag.cayley, BMSZ.Orbit.Eigenflag.cayley_zero, BMSZ.Orbit.Eigenflag.cayley_pairing, BMSZ.Orbit.Eigenflag.cayley_form, BMSZ.Orbit.Eigenflag.cayley_unit}
+  \lean{BMSZ.Orbit.Eigenflag.motion, BMSZ.Orbit.Eigenflag.local_point.zero, BMSZ.Orbit.Eigenflag.cayley_variation, BMSZ.Orbit.Eigenflag.motion_zero, BMSZ.Orbit.Eigenflag.motion_variation}
+  \lean{BMSZ.Orbit.Eigenflag.conjugated, BMSZ.Orbit.Eigenflag.motion_regular, BMSZ.Orbit.Eigenflag.motion_isometric, BMSZ.Orbit.Eigenflag.conjugated_equiv, BMSZ.Orbit.Eigenflag.variation.conjugated}
+  \leanok
+  \uses{lem:eigenflag_inverse_variation}
+  Let $d$ be a linear map from a complex parameter space into
+  $\mathfrak g$. On a principal neighborhood of zero,
+  \[
+    g(y)=(1+d(y)/2)(1-d(y)/2)^{-1}
+  \]
+  is a regular isometry with value one and first variation $d$.
+  For any regular family $Y$ the variation of $gYg^{-1}$ is
+  $[d,Y(0)]+Y'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $D=d(y)/2$ the two forms $B((1\pm D)v,(1\pm D)w)$
+  agree since the cross terms sum to zero. Invert $1-D$ near
+  zero. This proves preservation of the form, hence injectivity
+  by nondegeneracy, and invertibility by finite dimension.
+  The two factors of $g$ each contribute $d/2$ by the formula
+  for the inverse differential. In the conjugation formula the
+  final factor contributes $-d$ on the right.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_projected_family}
+  \lean{BMSZ.Orbit.Eigenflag.lifts_directions, BMSZ.Orbit.Eigenflag.moving_matrix, BMSZ.Orbit.Eigenflag.Parameters, BMSZ.Orbit.Eigenflag.lift_directions, BMSZ.Orbit.Eigenflag.moving_matrix_zero}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_shear, BMSZ.Orbit.Eigenflag.moving_matrix_variation, BMSZ.Orbit.Eigenflag.moving_matrix_regular, BMSZ.Orbit.Eigenflag.parameter_shear_injective}
+  \lean{BMSZ.Orbit.Eigenflag.variation.prod, BMSZ.Orbit.Eigenflag.regular_vector.prod, BMSZ.Orbit.Eigenflag.first_variation.of_vector}
+  \lean{BMSZ.Orbit.Eigenflag.projected_family, BMSZ.Orbit.Eigenflag.projected_family_variation}
+  \leanok
+  \uses{lem:eigenflag_cayley,thm:eigenflag_differential}
+  Write $U=[\mathfrak g,x]$. Choose a linear lift
+  $d:U\times\mathbb C\to\mathfrak g$ satisfying
+  $[d(u,s),x]=u$. For any $H$ set
+  \[
+    Y(u,s)=g(u,s)(x+sH)g(u,s)^{-1}.
+  \]
+  This is regular at zero and $Y(0,0)=x$. For any linear
+  projection $p$ onto $U$ the first variation of
+  $(p(Y-x),s)$ is the injective map
+  $(u,s)\mapsto(u+s\,p(H),s)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split the surjection $\mathfrak g\to U$ given by taking
+  the commutator with $x$, then precompose with projection
+  onto $U$. The preceding lemma gives $u+sH$ as the variation
+  of $Y$. Apply $p$ and keep $s$. Equality of the images
+  first gives equality of the scalars, and then equality of
+  the orbit directions.
+\end{proof}

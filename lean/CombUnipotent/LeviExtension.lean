@@ -255,3 +255,10 @@ import CombUnipotent.Orbit.Eigenflag.RegularDeterminant
 import CombUnipotent.Orbit.Eigenflag.RegularMatrix
 import CombUnipotent.Orbit.Eigenflag.RegularOperator
 import CombUnipotent.Orbit.Eigenflag.InverseVariation
+import CombUnipotent.Orbit.Eigenflag.Cayley
+import CombUnipotent.Orbit.Eigenflag.CayleyVariation
+import CombUnipotent.Orbit.Eigenflag.CayleyConjugation
+import CombUnipotent.Orbit.Eigenflag.OrbitParameters
+import CombUnipotent.Orbit.Eigenflag.MovingMatrix
+import CombUnipotent.Orbit.Eigenflag.ProductVariation
+import CombUnipotent.Orbit.Eigenflag.ProjectedFamily
