@@ -1171,6 +1171,9 @@ import CombUnipotent.Symmetric.MarkedTopLines
 import CombUnipotent.Symmetric.MarkedTopClasses
 import CombUnipotent.Symmetric.MarkedTopComparison
 import CombUnipotent.Symmetric.MarkedTopAdmissible
+import CombUnipotent.Symmetric.MarkedIndexGrid
+import CombUnipotent.Symmetric.MarkedIndexChart
+import CombUnipotent.Symmetric.MarkedIndexFamily
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -6425,6 +6428,7 @@ import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
+import CombUnipotent.AC.FilteredLift
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
