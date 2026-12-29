@@ -4,13 +4,12 @@
 \begin{definition}[Three independent inequalities]
   \label{def:ac_dimensions}
   \lean{BMSZ.AC.TopStratum, BMSZ.AC.SymbolGrowth, BMSZ.AC.StrictBoundary}
-  \lean{BMSZ.LocalAssumptions.MaximalStratum, BMSZ.LocalAssumptions.GrowthOnSymbols, BMSZ.LocalAssumptions.CartanBoundary}
+  \lean{BMSZ.LocalAssumptions.MaximalStratum, BMSZ.LocalAssumptions.CartanBoundary}
   \leanok
   \uses{def:ac_witness,lem:av_dimension}
   All dimensions use independent linear projections on the complex Lie dual.
   Identify skew matrices with covectors by trace and write $S$ for the
-  image of the graded support on the noncompact summand. The following
-  statements are open.
+  image of the graded support on the noncompact summand. The three assertions have different scopes.
   \begin{enumerate}
   \item Issue 190 asks for an occurring full stratum $P$ with
     $\operatorname{AV}(M)\subseteq\overline P$ and
@@ -25,8 +24,9 @@
     In this dimension convention both the empty set and the zero
     orbit have value zero.
   \end{enumerate}
-  The first two hypotheses are scoped to the cover and the last
-  to the classical space.
+  The growth assertion is proved in Theorem~\ref{thm:ac_growth}.
+  The other statements are scoped to the cover and the classical space
+  respectively.
 \end{definition}
 
 \begin{lemma}[Nonempty graded support]
@@ -45,26 +45,6 @@
   nonzero. Regard it as a module over the finite type slice algebra.
   With no closed point in its support the Nullstellensatz puts
   the unit into the radical of its annihilator, an impossibility.
-\end{proof}
-
-\begin{theorem}[Meeting the top stratum]
-  \label{thm:ac_dimension_witness}
-  \lean{BMSZ.AC.dense_of_bounds, BMSZ.LocalAssumptions.DenseOrbit.of_bounds, BMSZ.AC.comparison_of_bounds}
-  \leanok
-  \uses{def:ac_dimensions,lem:ac_nonempty,thm:ac_pbw_forward,thm:ac_vogan}
-  The three inequalities imply the witness in Issue 151 and thus
-  the equivalence of Lemma 8.2.
-\end{theorem}
-\begin{proof}
-  \leanok
-  Choose $P$ by the first statement. The unconditional trace
-  inclusion puts $S$ in its closure. If $S$ misses $P$, it lies in
-  the boundary and is nonempty. This would give
-  \[
-     2\dim S < \dim P \le \dim\operatorname{AV}(M) \le 2\dim S.
-  \]
-  A point in the intersection gives the witness, and
-  Theorem~\ref{thm:ac_vogan} handles the other constituents.
 \end{proof}
 
 \begin{definition}[Full component comparison]

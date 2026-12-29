@@ -265,3 +265,15 @@ import CombUnipotent.Homogeneous.SecondShape
 import CombUnipotent.Homogeneous.SecondGrowth
 import CombUnipotent.Homogeneous.SecondCut
 import CombUnipotent.Homogeneous.SecondDiagram
+import CombUnipotent.Homogeneous.PaddedIncidence
+import CombUnipotent.Homogeneous.NaiveSurjection
+import CombUnipotent.Homogeneous.SecondTarget
+import CombUnipotent.Homogeneous.DoublingIncidence
+import CombUnipotent.Homogeneous.EqualColumnsLift
+import CombUnipotent.Homogeneous.UniqueComplexLift
+import CombUnipotent.Homogeneous.SecondGeometric
+import CombUnipotent.Homogeneous.Lemma104
+import CombUnipotent.Homogeneous.DoubledCovers
+import CombUnipotent.Homogeneous.DoubleLifts
+import CombUnipotent.Homogeneous.DoublingStep
+import CombUnipotent.Homogeneous.GeometricSteps

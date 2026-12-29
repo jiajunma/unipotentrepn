@@ -3034,3 +3034,155 @@ of the calculations below uses a regular section of an orbit map.
   first descent adds a nonnegative pair of length-one
   multiplicities to $F^-$, giving the claimed domination.
 \end{proof}
+
+\begin{lemma}[The two joint points in Lemma 10.4]
+  \label{lem:hom_two_incident}
+    \lean{BMSZ.Homogeneous.descent_label, BMSZ.Homogeneous.padded_incident, BMSZ.Homogeneous.padded_unique}
+  \lean{BMSZ.Homogeneous.naive_surjective, BMSZ.Homogeneous.either_surjective}
+    \lean{BMSZ.Homogeneous.second_shape_eq, BMSZ.Homogeneous.incident_diagram, BMSZ.Homogeneous.second_target}
+  \lean{BMSZ.Homogeneous.doubling_incidence}
+  \leanok
+  \uses{lem:mark_incidence,lem:hom_second_diagram}
+  Take consecutive dual pairs $(W,V)$ and $(U,W)$ with
+  $W$ of type $s$. Suppose the intermediate partition is
+  good for descent to $\dim V$, its size is at least two
+  and the signature of $U$ is obtained from that of $V$
+  by adding $(\kappa,\kappa)$. Use the descent as the source
+  partition and the induced partition as the last one.
+  Every intermediate orbit $j$ incident to a first point
+  admits a second target $l$ incident precisely to $j$.
+  For any corresponding maps $W\to V$ and $U\to W$ at
+  least one is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the diagram of the chosen representative of $j$.
+  First incidence gives the signature inequality for
+  Lemma~\ref{lem:hom_second_diagram}. Its output is realized
+  in the last orbit table since it has the prescribed type,
+  shape and signature. Regular incidence gives a joint
+  point for the two specified representatives. Here the
+  column lists may differ by trailing zeros. Equality of
+  their heights gives equality of the rank conditions on
+  all powers, and descent depends only on positive row
+  multiplicities. Since signed descent is single valued
+  at fixed signature, every source of $l$ equals $j$.
+
+  On a naive descent the rank of $f^*f$ is the sum of all
+  columns after the first, equal to the dimension of the
+  codomain of $f$. Thus $f$ is onto. Apply this to whichever
+  of the two descents is naive.
+\end{proof}
+
+\begin{proposition}[The two geometric maps of Section 10]
+  \label{prop:hom_second_lift}
+    \lean{BMSZ.Homogeneous.lift_unique_eq, BMSZ.Homogeneous.same_columns, BMSZ.Homogeneous.same_indices}
+  \lean{BMSZ.Homogeneous.same_source_table, BMSZ.Homogeneous.padded_transfer, BMSZ.Homogeneous.LiftUnique}
+  \lean{BMSZ.Homogeneous.unique_complex, BMSZ.Homogeneous.complex_lift, BMSZ.Homogeneous.integral_model}
+  \lean{BMSZ.Homogeneous.actual_model, BMSZ.Homogeneous.second_unique, BMSZ.Homogeneous.second_geometric}
+  \lean{BMSZ.Homogeneous.integral_second}
+  \leanok
+  \uses{thm:hom_lift_cone,thm:ac_bundle_comparison,thm:orbit_doubling,lem:hom_two_incident,prop:hom_detection_reduction}
+  Use the hypotheses of Lemma~\ref{lem:hom_two_incident}
+  and classical covers, with the output of the first
+  lift used as the source of the second. The size of the
+  intermediate partition is $\dim W$. Both geometric maps
+  exist and are unique on integral classes and on their
+  complexifications. The second integral map $M$ detects
+  every effective $y\leq Lx$ for the first map $L$, even
+  for virtual $x$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Regular descent gives the quotient and the map on the
+  integral group. For the second descent the recovered
+  intermediate partition may carry extra zero columns.
+  The height condition on nilpotent operators determines
+  all power ranks. Thus the set of indices and the chosen
+  representative at every index agree, so the stabilizers,
+  joint quotients and generator formulas agree as well.
+  On complexification the corresponding map is determined
+  on single bundles by these same quotients. Apply
+  Proposition~\ref{prop:hom_detection_reduction} using
+  Lemma~\ref{lem:hom_two_incident}.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 10.4]
+  \label{thm:hom_lemma_10_4}
+    \lean{BMSZ.Homogeneous.lemma_10_4}
+  \leanok
+  \uses{prop:hom_second_lift,prop:hom_detection_reduction}
+  Under the hypotheses of Proposition~\ref{prop:hom_second_lift},
+  write $L,M$ for the two geometric maps in the complexified
+  groups of (4.9). For any actual class $E'$ and any $E$
+  with $0\preceq E\preceq L(E')$,
+  \[
+     E\ne 0\quad\Longrightarrow\quad M(E)\ne 0 .
+  \]
+  This covers arbitrary finite dimensional stabilizer
+  representations. The size assumption $|s|\geq 2$ is the
+  standing convention on JAMS p.~70.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose an effective integral representative of $E'$.
+  By uniqueness, the maps are the complexifications of
+  the two integral maps. Extension of the representative
+  commutes with the lift. The complex rank test in
+  Proposition~\ref{prop:hom_detection_reduction} now applies
+  to the given interval. It uses ranks of positive classes
+  and requires no injectivity of scalar extension on the
+  full group.
+\end{proof}
+
+\begin{corollary}[The canonical covers of the two lifts]
+  \label{cor:hom_double_lifts}
+    \lean{BMSZ.Homogeneous.last_valid, BMSZ.Homogeneous.last_classical, BMSZ.Homogeneous.middle_identification}
+  \lean{BMSZ.Homogeneous.double_lifts}
+  \leanok
+  \uses{thm:hom_lemma_10_4,lem:hom_middle_cover,thm:hom_theta_vacua}
+  For valid signatures and the two Howe pairs of Section 10
+  the canonical covers give two geometric maps satisfying
+  Lemma~10.4. Their intermediate covers agree.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Adding the same $\kappa$ to both entries preserves
+  balanced signatures and the parity of the total size.
+  For a last group of type $C^*$ both entries remain even
+  since the intermediate and source dimensions are even.
+  This gives the last classical cover. Use
+  Lemma~\ref{lem:hom_middle_cover} to identify the two
+  occurrences of the intermediate cover, then apply
+  Theorem~\ref{thm:hom_lemma_10_4}.
+\end{proof}
+
+\begin{corollary}[Full classes in a family of geometric lifts]
+  \label{cor:hom_geometric_comparison}
+    \lean{BMSZ.Homogeneous.step_detects, BMSZ.Homogeneous.geometric_comparison, BMSZ.Homogeneous.DoublingStep}
+  \lean{BMSZ.Homogeneous.geometric_steps}
+  \leanok
+  \uses{prop:hom_second_lift,thm:ac_second}
+  In a finite family of these pairs let $I_i$ be the first
+  integral lift class, $P_i$ the first geometric prediction,
+  $J_i$ the second integral lift class and $M_i$ the second
+  geometric map. The second prediction is $M_i I_i$.
+  Suppose $I_i\geq0$ and both chains of upper bounds hold,
+  with the smooth and algebraic classes between the integral
+  and predicted ones. If
+  \[
+    \sum_i J_i^{\mathrm{weak}} =
+    \sum_i (M_i P_i)^{\mathrm{weak}},
+  \]
+  the three lifts and the corresponding prediction agree
+  at each stage at every index.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The geometric construction gives both maps on the full
+  stabilizer groups. Each $M_i$ preserves the order and
+  Proposition~\ref{prop:hom_second_lift} gives detection
+  on $[0,P_i]$. Theorem~\ref{thm:ac_second} now applies.
+  The two upper bounds and the single weak sum remain
+  the representation-theoretic inputs to this deduction.
+\end{proof}

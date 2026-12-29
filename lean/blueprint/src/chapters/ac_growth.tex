@@ -1,0 +1,202 @@
+\chapter{PBW growth for an arbitrary good filtration}
+\label{chap:ac_growth}
+
+\begin{definition}[Two estimates on a fixed filtration]
+  \label{def:ac_growth}
+  \lean{BMSZ.AC.Growth.layerBound, BMSZ.AC.Growth.detects, BMSZ.AC.Growth.HilbertBound}
+  \lean{BMSZ.AC.Growth.OperatorDetection}
+  \leanok
+  \uses{def:ac_dimensions}
+  Write $U_k$ for the $k$th power of the PBW space spanned by the
+  unit and the skew Lie algebra, $S$ for the trace image of the
+  graded support and $d=\dim S$. For every compatible good filtration
+  of the algebraic pair the two estimates are
+  \[
+    \dim F_n\le C(n+1)^d,\qquad
+    u\in U_k,\quad u F_{ak+b}=0\quad\Longrightarrow\quad uM=0
+  \]
+  for some natural numbers $C,a,b$ independent of $k,n,u$.
+  There is no choice of highest weight, central character or orbit.
+\end{definition}
+
+\begin{lemma}[Equations of the finite coordinate support]
+  \label{lem:ac_growth_equations}
+  \lean{BMSZ.AC.Growth.equations, BMSZ.AC.Growth.expansion, BMSZ.AC.Growth.expands}
+  \lean{BMSZ.AC.Growth.support_equations, BMSZ.AC.Growth.restricted}
+  \leanok
+  \uses{def:ac_growth,lem:ac_symbol_slice,lem:av_dimension}
+  Choose a basis $v_i$ of the noncompact summand and extend its
+  coordinates to linear forms $\ell_i$ on the matrix space. Pull
+  the graded annihilator back along $X_i\mapsto X_{\ell_i}$.
+  The zero locus of this ideal parametrizes precisely the closed
+  support on the summand. Every projection to $d+1$ of these
+  coordinates satisfies a nonzero polynomial equation there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace each $X_u$ by $\sum_i u(v_i)X_i$. This gives exactly
+  the original action after renaming the variables, and evaluation
+  at $z$ is evaluation at $\sum_i z_i v_i$. This proves both
+  directions for the zero locus. Each $\ell_i$ evaluates on the
+  slice by trace against its skew direction, so these projections
+  are among the linear projections used to define $d$.
+\end{proof}
+
+\begin{lemma}[Cumulative graded dimension]
+  \label{lem:ac_truncation}
+  \lean{BMSZ.AC.Growth.truncation, BMSZ.AC.Growth.truncation_succ, BMSZ.AC.Growth.truncation_zero}
+  \lean{BMSZ.AC.Growth.extract, BMSZ.AC.Growth.extract_term, BMSZ.AC.Growth.term_kernel}
+  \lean{BMSZ.AC.Growth.disjoint_term, BMSZ.AC.Growth.truncation_finite, BMSZ.AC.Growth.truncation_rank}
+  \leanok
+  \uses{def:ac_module}
+  The span $L_n$ of homogeneous terms through degree $n$ has the
+  same dimension as $F_n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project a section to its entry at $n+1$ modulo $F_n$.
+  The projection vanishes on the lower sections and on $L_n$.
+  On the next homogeneous term it detects exactly the quotient
+  of $F_{n+1}$ by $F_n$. Thus the sum at each stage is direct.
+  Use rank-nullity and the initial equality $F_0=0$.
+\end{proof}
+
+\begin{theorem}[Growth from the whole symbol support]
+  \label{thm:ac_hilbert}
+  \lean{BMSZ.AC.Growth.applyTo, BMSZ.AC.Growth.generated, BMSZ.AC.Growth.generated_mono}
+  \lean{BMSZ.AC.Growth.generators_mem, BMSZ.AC.Growth.raises_variable, BMSZ.AC.Growth.raises}
+  \lean{BMSZ.AC.Growth.generates, BMSZ.AC.Growth.coded}
+  \lean{BMSZ.AC.Growth.layer, BMSZ.AC.Growth.hilbert}
+  \leanok
+  \uses{lem:ac_truncation,lem:ac_growth_equations,lem:av_cyclic_images,thm:ac_filtration}
+  The first estimate holds for every compatible good filtration.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $b$ be an index from which the generation recurrence holds.
+  Take a basis of $L_b$. Its images by polynomials of degree at most
+  $n$ in the finite coordinates span a space containing $L_n$.
+  Indeed at each subsequent step the old vectors have zero class
+  and each raising operator increases the polynomial degree by one.
+  The finite coordinate ideal kills every basis vector. Apply the
+  uniform monomial bound to all of them with a common threshold.
+  The product of the finite label set with the basis index set and
+  $d$ integers between zero and $n$ suffices. This gives the bound
+  even when the basis is empty.
+\end{proof}
+
+\begin{lemma}[Short adjoint strings]
+  \label{lem:ac_short_skew}
+  \lean{BMSZ.AC.Growth.elementary, BMSZ.AC.Growth.elementary_apply, BMSZ.AC.Growth.tensor}
+  \lean{BMSZ.AC.Growth.decomposition, BMSZ.AC.Growth.spans, BMSZ.AC.Growth.basis_test}
+  \lean{BMSZ.AC.Growth.short, BMSZ.AC.Growth.cube, BMSZ.AC.Growth.alternating}
+  \lean{BMSZ.AC.Growth.self_zero, BMSZ.AC.Growth.opposite, BMSZ.AC.Growth.central}
+  \lean{BMSZ.AC.Growth.with_third, BMSZ.AC.Growth.orthogonal, BMSZ.AC.Growth.finite_generators}
+  \leanok
+  There is a finite spanning family of skew matrices $x$ such that
+  each $x$ is central or satisfies $x^3=0$ in the defining space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the form $B$ with symmetry sign $\epsilon$ take
+  $D(v,w)z=B(w,z)v-\epsilon B(v,z)w$. If $e_i'$ are dual to a
+  basis $e_i$ for $B$, then $\sum_i D(ye_i,e_i')=2y$ for skew $y$.
+  For an alternating form polarize the square-zero $D(v,v)$.
+  For a symmetric form work in an orthogonal basis. With distinct
+  $i,j$ and a third index $k$, choose $c$ such that
+  $e_i\pm c e_k$ are isotropic. They are orthogonal to $e_j$.
+  Both corresponding skew matrices have cube zero and their
+  average is $D(e_i,e_j)$. With no third index the nonzero
+  generators are scalar multiples of a single skew matrix.
+  Finite dimensionality gives a finite subfamily.
+\end{proof}
+
+\begin{lemma}[Reduction to short words]
+  \label{lem:ac_short_words}
+  \lean{BMSZ.AC.Growth.iter_append, BMSZ.AC.Growth.single, BMSZ.AC.Growth.bracketed}
+  \lean{BMSZ.AC.Growth.swap, BMSZ.AC.Growth.perm}
+  \lean{BMSZ.AC.Growth.total_counts, BMSZ.AC.Growth.frequent, BMSZ.AC.Growth.collect}
+  \lean{BMSZ.AC.Growth.constant_iter, BMSZ.AC.Growth.reduce_length}
+  \lean{BMSZ.AC.Growth.dif, BMSZ.AC.Growth.fifth, BMSZ.AC.Growth.fifth_lie}
+  \lean{BMSZ.AC.Growth.generator_bound, BMSZ.AC.Growth.filtered_bound, BMSZ.AC.Growth.letters}
+  \lean{BMSZ.AC.Growth.spans_letters, BMSZ.AC.Growth.lie_letters}
+  \leanok
+  \uses{lem:ac_short_skew,lem:av_iter_degree}
+  Let $x_1,\dots,x_r$ be such a spanning family and $u\in U_k$.
+  If all successive right commutators of $u$ with these letters
+  of length at most $4rk$ lie in a fixed linear subspace, so do
+  all successive right commutators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A single letter acts with fifth power zero on the Lie algebra.
+  For a noncentral letter each term in the fivefold commutator
+  has three copies on one side. By the product rule, more than
+  $4k$ copies of this letter kill any element of $U_k$.
+  Induct on the word length. Interchanging adjacent letters changes
+  the value by a commutator word with those letters replaced by
+  their bracket, a linear combination of shorter words. A word of
+  length greater than $4rk$ has a letter occurring more than $4k$
+  times. Move these copies to the front.
+\end{proof}
+
+\begin{theorem}[Detection on one linearly bounded layer]
+  \label{thm:ac_detection}
+  \lean{BMSZ.AC.Growth.allWords, BMSZ.AC.Growth.allWords_iff, BMSZ.AC.Growth.allWords_stable}
+  \lean{BMSZ.AC.Growth.annihilates, BMSZ.AC.Growth.word_layer}
+  \lean{BMSZ.AC.Growth.detect, BMSZ.AC.Growth.detection}
+  \leanok
+  \uses{lem:ac_short_words,lem:av_detect_growth,lem:ac_word,thm:ac_filtration}
+  The second estimate holds with $a=4r$ and any index $b$ from
+  which the generation recurrence holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A word of length $m$ sends $F_b$ to $F_{b+m}$. For each $v\in F_b$
+  expand the commutators of length at most $4rk$. Each term evaluates
+  to zero since $u$ kills $F_{4rk+b}$. Apply the preceding lemma to the
+  kernel of evaluation at $v$. Moving $u$ past the letters then gives
+  vanishing on every word applied to $v$. The vectors on which all
+  these tests vanish form a subspace stable under the Lie algebra.
+  It contains $F_b$ and therefore the entire module by the recurrence
+  and exhaustivity.
+\end{proof}
+
+\begin{theorem}[The dimension comparison]
+  \label{thm:ac_growth}
+  \lean{BMSZ.AC.Growth.acts, BMSZ.AC.Growth.operator, BMSZ.AC.Growth.size_bound}
+  \lean{BMSZ.AC.Growth.dimension, BMSZ.AC.Growth.of_estimates}
+  \lean{BMSZ.AC.Growth.symbol_growth}
+  \leanok
+  \uses{thm:ac_detection,thm:ac_hilbert,lem:av_dimension}
+  For every compatible good filtration,
+  $\dim\operatorname{AV}(M)\le 2\dim S$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The image of $U_k$ in the annihilator quotient has dimension at
+  most $\dim F_{ak+b}\dim F_{ak+b+k}$ by restricting operators to
+  $F_{ak+b}$. The two bounds give growth of degree at most $2d$.
+  Use the PBW dimension theorem for the two-sided quotient.
+\end{proof}
+
+\begin{theorem}[Meeting the top stratum]
+  \label{thm:ac_dimension_witness}
+  \lean{BMSZ.AC.dense_of_bounds, BMSZ.LocalAssumptions.DenseOrbit.of_bounds, BMSZ.AC.comparison_of_bounds}
+  \leanok
+  \uses{def:ac_dimensions,lem:ac_nonempty,thm:ac_pbw_forward,thm:ac_vogan,thm:ac_growth}
+  The top stratum and strict boundary estimates imply the witness
+  in Issue 151 and hence the equivalence of Lemma 8.2.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $P$ by the top stratum estimate. The unconditional trace
+  inclusion puts $S$ in its closure. If $S$ misses $P$, it lies in
+  the boundary and is nonempty. Apply the strict boundary inequality
+  and Theorem~\ref{thm:ac_growth} to obtain
+  \[
+     2\dim S < \dim P \le \dim\operatorname{AV}(M) \le 2\dim S.
+  \]
+  A point in the intersection gives the witness, and
+  Theorem~\ref{thm:ac_vogan} handles the other constituents.
+\end{proof}
