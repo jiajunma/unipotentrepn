@@ -4510,3 +4510,123 @@
   hence everywhere. Use generation by simple reflections and
   uniqueness of the central character at each point.
 \end{proof}
+
+\begin{lemma}[An invariant form on the reductive algebra]
+  \label{lem:av_invariant_form}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.centralSpace, BMSZ.Counting.Continuation.AV.LieData.correctedForm, BMSZ.Counting.Continuation.AV.LieData.killing_central, BMSZ.Counting.Continuation.AV.LieData.central_coordinates, BMSZ.Counting.Continuation.AV.LieData.corrected_apply, BMSZ.Counting.Continuation.AV.LieData.corrected_basis, BMSZ.Counting.Continuation.AV.LieData.corrected_zero, BMSZ.Counting.Continuation.AV.LieData.InvariantForm, BMSZ.Counting.Continuation.AV.LieData.invariant_form, BMSZ.Counting.Continuation.AV.LieData.InvariantForm.duality, BMSZ.Counting.Continuation.AV.LieData.InvariantForm.equivariant}
+  \leanok
+  \uses{lem:av_faithful}
+  There exists a symmetric invariant nondegenerate form $K$ on
+  $\mathfrak g$ with nondegenerate restriction to the centre.
+  Its inverse takes the coadjoint action to the adjoint action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the coordinates of a basis of the centre by linear
+  characters $f_i$. Add $\sum_i f_i\otimes f_i$ to the Killing
+  form. Pairing a vector in the new radical against the central
+  basis shows all its $f_i$ vanish. It is then in the Killing
+  radical, hence central, hence zero. Invariance follows since
+  all $f_i$ vanish on brackets.
+\end{proof}
+
+\begin{lemma}[The Cartan projection and the coroot span]
+  \label{lem:av_coroot_span}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.projectionIn, BMSZ.Counting.Continuation.AV.Flag.Roots.cartanProjection, BMSZ.Counting.Continuation.AV.Flag.Roots.projection_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.projection_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.project_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.project_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.project_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.project_bracket, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement, BMSZ.Counting.Continuation.AV.Flag.Roots.form_in_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement_form, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement_symm, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_form, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.center_subset_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.center_of_vanishing, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot_multiple, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_span}
+  \leanok
+  \uses{lem:av_invariant_form,lem:av_split_basis,thm:av_singular_vector}
+  Let $\pi$ project to the Cartan along the root spaces.
+  Write $H_\mu^K=K^{-1}(\mu\circ\pi)$. This element belongs
+  to the Cartan, and $\nu(H_\mu^K)$ is a symmetric pairing
+  with self-adjoint reflections. Each coroot is a scalar
+  multiple of the corresponding $H_\alpha^K$. The coroots
+  together with the centre span the Cartan.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection kills brackets with Cartan elements, so
+  equivariance gives the first assertion. Pairing a root
+  bracket with $H_\mu^K$ gives
+  $\mu(H_\alpha)=K(e_\alpha,f_\alpha)\alpha(H_\mu^K)$.
+  The factor is nonzero by testing at $\mu=\alpha$.
+  Use symmetry to get the reflection formula. If $\mu$
+  vanishes on the coroots, all roots vanish on $H_\mu^K$,
+  which is therefore central. If $\mu$ also vanishes on the
+  centre then $H_\mu^K=0$, and applying $K$ gives $\mu=0$.
+\end{proof}
+
+\begin{theorem}[Traces of powers in the enveloping algebra]
+  \label{thm:av_trace_central}
+  \lean{BMSZ.Counting.Continuation.AV.Arrays.coefficient, BMSZ.Counting.Continuation.AV.Arrays.universalMatrix, BMSZ.Counting.Continuation.AV.Arrays.coefficient_product, BMSZ.Counting.Continuation.AV.Arrays.coefficient_adjoint, BMSZ.Counting.Continuation.AV.Arrays.universal_commutator, BMSZ.Counting.Continuation.AV.Arrays.diagonal_matrix, BMSZ.Counting.Continuation.AV.Arrays.universal_commutes, BMSZ.Counting.Continuation.AV.Arrays.scalar_trace, BMSZ.Counting.Continuation.AV.Arrays.finite_trace, BMSZ.Counting.Continuation.AV.Arrays.trace_generator, BMSZ.Counting.Continuation.AV.Arrays.traceElement, BMSZ.Counting.Continuation.AV.Arrays.central_of_generators, BMSZ.Counting.Continuation.AV.Arrays.trace_central}
+  \leanok
+  \uses{lem:av_invariant_form,lem:av_coproduct_matrix}
+  For a finite representation with matrix coefficients
+  $f_{ij}$ on the Lie algebra, let $A_{ij}$ be the generator
+  of the enveloping algebra given by $K^{-1}(f_{ij})$.
+  The element $\operatorname{tr}(A^d)$ is central for every
+  nonnegative integer $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compute the coadjoint action on $f_{ij}$. By equivariance
+  of the inverse form, $A$ commutes with the diagonal matrix
+  action of the Lie algebra, and so do all its powers.
+  In the trace of that commutator the finite representation
+  contributions cancel because their entries are scalars.
+  The remaining commutator is that of the Lie generator with
+  the trace. The generators generate the enveloping algebra.
+\end{proof}
+
+\begin{lemma}[The highest coefficient modulo lower degrees]
+  \label{lem:av_leading_symbol}
+  \lean{BMSZ.Counting.Continuation.AV.Word.extend_word, BMSZ.Counting.Continuation.AV.Word.ordered_symbol, BMSZ.Counting.Continuation.AV.Flag.weightEval, BMSZ.Counting.Continuation.AV.Flag.Short, BMSZ.Counting.Continuation.AV.Flag.Roots.topMap, BMSZ.Counting.Continuation.AV.Flag.Roots.generatorSymbol, BMSZ.Counting.Continuation.AV.Flag.Short.pullback, BMSZ.Counting.Continuation.AV.Flag.Short.discard_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_word_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.topMap_ordered, BMSZ.Counting.Continuation.AV.Flag.Roots.unshifted, BMSZ.Counting.Continuation.AV.Flag.Roots.ordered_projection, BMSZ.Counting.Continuation.AV.Flag.Roots.ordered_top, BMSZ.Counting.Continuation.AV.Flag.Roots.leading_symbol}
+  \leanok
+  \uses{lem:av_highest_coefficient,lem:av_coroot_span,lem:av_split_basis}
+  Suppose a linear functional $t$ on all functions on
+  $\mathfrak h^*$ kills products of fewer than $d$ linear forms,
+  including the empty product when $d>0$. Write $\pi$ for the
+  projection onto the Cartan along the root spaces and $p_\nu$
+  for the highest coefficient at parameter $\nu$.
+  For $x_1,\ldots,x_k\in\mathfrak g$, $k\le d$, we have
+  \[
+    t\bigl(\nu\mapsto p_\nu(x_1\cdots x_k)\bigr)
+     = t\Bigl(\nu\mapsto\prod_{i=1}^k\nu(\pi x_i)\Bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  By multilinearity it suffices to take letters from a triangular
+  basis. Every transposition changes the product by a sum of
+  shorter words. Their highest coefficients vanish under $t$
+  by induction on length. Order the negative letters first and
+  apply the highest coefficient formula. A negative letter kills
+  both sides. For Borel letters, expand each shifted linear form.
+  Every term containing a scalar from the shift has degree below
+  $d$ and vanishes under $t$.
+\end{proof}
+
+\begin{lemma}[Central traces detect weight moments]
+  \label{lem:av_trace_symbol}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.matrixSymbol, BMSZ.Counting.Continuation.AV.Flag.Roots.symbol_entry, BMSZ.Counting.Continuation.AV.Flag.Roots.symbol_power, BMSZ.Counting.Continuation.AV.Flag.Roots.trace_power, BMSZ.Counting.Continuation.AV.Flag.Roots.matrix_moments, BMSZ.Counting.Continuation.AV.Flag.Roots.trace_symbol}
+  \leanok
+  \uses{lem:av_leading_symbol,thm:av_trace_central,lem:av_coroot_span}
+  For a finite module of weight multiset $s$ and $t$ killing
+  all degrees below $d$, there is an element $z$ of the centre
+  with
+  \[
+    t(\nu\mapsto p_\nu(z))
+     =\sum_{\delta\in s}t(\nu\mapsto\nu(H_\delta^K)^d).
+  \]
+  Every weight occurs with its multiplicity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a basis adapted to the weight flag and take
+  $z=\operatorname{tr}(A^d)$. Projecting the generator in
+  entry $ij$ gives $f_{ij}(H_\nu^K)$. Expand one matrix
+  product at a time, keeping the preceding word, and apply the
+  leading symbol lemma once the remaining matrix power is zero.
+  The scalar matrix is the action of $H_\nu^K$, triangular
+  in the chosen basis. Its power has the corresponding powers
+  of the weights on the diagonal. Apply symmetry of the pairing.
+\end{proof}
