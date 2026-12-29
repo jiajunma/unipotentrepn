@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import fgkey
-from geyserkey import clients, measure, queue, references, report
+from geyserkey import clients, measure, queue, references, report, verify
 
 HERE = Path(__file__).resolve().parent
 
@@ -27,6 +27,37 @@ class Scratch(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+
+
+class ImportCacheTests(Scratch):
+    def test_reuse_and_eviction(self):
+        prior = self.root / "build-cache"
+        prior.mkdir()
+        queue.save(prior / "index.json", dict(key="a"*64))
+        def use(k):
+            return verify.import_slot(self.root, k*64)
+        self.assertEqual(use("b")[1], 1)
+        self.assertEqual(use("a"), (self.root, 0))
+        c = use("c")
+        d = use("d")
+        self.assertEqual(use("e")[1], 1)
+        self.assertEqual(use("c"), c)
+        self.assertEqual(use("d"), d)
+        self.assertEqual(use("b")[1], 0)
+        self.assertEqual(len(list(self.root.glob("slot-*"))), verify.IMPORT_SLOTS - 1)
+
+    def test_simultaneous_batches(self):
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            slots = list(pool.map(lambda k: verify.import_slot(self.root, k*64), "abcd"*4))
+        self.assertEqual(len(set(slots)), 4)
+        self.assertEqual(slots[:4]*4, slots)
+
+    def test_invalid_cache_index(self):
+        queue.save(self.root / "slots.json", [["a"*64, -1]])
+        with self.assertRaises(ValueError):
+            verify.import_slot(self.root, "a"*64)
+        with self.assertRaises(ValueError):
+            verify.import_slot(self.root, "../")
 
 
 class ReservationTests(Scratch):

@@ -634,6 +634,9 @@ import CombUnipotent.CountingProof.CartanPermutation
 import CombUnipotent.CountingProof.CartanExchange
 import CombUnipotent.CountingProof.CartanRealization
 import CombUnipotent.CountingProof.CartanCentralizer
+import CombUnipotent.CountingProof.CartanDeterminant
+import CombUnipotent.CountingProof.CartanSpecial
+import CombUnipotent.CountingProof.CartanConjugacy
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -1026,6 +1029,12 @@ import CombUnipotent.Symmetric.MarkedLinearOrbit
 import CombUnipotent.Symmetric.MarkedLinearSum
 import CombUnipotent.Symmetric.MarkedSheetOrbit
 import CombUnipotent.Symmetric.MarkedSheetSum
+import CombUnipotent.Symmetric.MarkedFiniteIrrep
+import CombUnipotent.Symmetric.MarkedScalarIrrep
+import CombUnipotent.Symmetric.MarkedIrrepTwist
+import CombUnipotent.Symmetric.MarkedIrrepCoordinates
+import CombUnipotent.Symmetric.MarkedLineIrrep
+import CombUnipotent.Symmetric.MarkedSimpleAction
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -2935,6 +2944,7 @@ import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
 import CombUnipotent.Annihilator.WeightLinkage
+import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5712,6 +5722,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ChartCategory
+import CombUnipotent.Howe.ChartLength
+import CombUnipotent.Howe.Combined
+import CombUnipotent.Howe.CombinedApplication
 import CombUnipotent.Howe.TaylorAxis
 import CombUnipotent.Howe.TaylorEstimate
 import CombUnipotent.Howe.TaylorWord
@@ -5859,6 +5873,7 @@ import CombUnipotent.AC.Native
 import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
 import CombUnipotent.AC.HCBoundedCycles
+import CombUnipotent.AC.AffineBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
