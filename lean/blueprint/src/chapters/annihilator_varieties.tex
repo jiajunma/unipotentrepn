@@ -805,6 +805,26 @@
   Lemma~\ref{lem:av_orbit_leading}.
 \end{proof}
 
+\begin{lemma}[The cyclic generator of a simple highest weight quotient]
+  \label{lem:av_verma_generator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_quotient_iff, BMSZ.Counting.Continuation.AV.Flag.Roots.generator_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.shifted_generator}
+  \leanok
+  \uses{def:av_highest,lem:av_simple_quotient}
+  For every complex parameter $\nu$ the Verma presentation admits a
+  nonzero cyclic simple quotient if and only if its defining left
+  ideal is proper. A vector satisfying those relations transforms by
+  $(\nu-\rho)\circ\mathrm{pr}$ on the Borel. At $\nu=\delta+\rho$
+  its Cartan weight is $\delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the defining ideal contains the identity, the proposed generator
+  vanishes. Otherwise enlarge it to a maximal left ideal. The quotient
+  by this ideal is simple and the image of the identity generates it,
+  so that image is nonzero. Evaluate the generating relations and use
+  that the Borel projection fixes the Cartan.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -2498,4 +2518,59 @@
   \leanok
   The two inclusions give equal closures. Taking dimension of
   these sets gives equality of dimensions directly.
+\end{proof}
+
+\subsection{The ordinary Verma character}
+
+\begin{definition}[Ordered monomial input]
+  \label{def:av_pbw_verma}
+  \lean{BMSZ.LocalAssumptions.OrdinaryBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.Exponents, BMSZ.Counting.Continuation.AV.Flag.Roots.counts, BMSZ.Counting.Continuation.AV.Flag.Roots.WordBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.VermaPBW, BMSZ.Counting.Continuation.AV.Flag.Roots.presented, BMSZ.Counting.Continuation.AV.Flag.Roots.vector, BMSZ.Counting.Continuation.AV.Flag.Roots.acts, BMSZ.Counting.Continuation.AV.Flag.Roots.presented_kernel, BMSZ.Counting.Continuation.AV.Flag.Roots.presented_cyclic, BMSZ.LocalAssumptions.OrdinaryBasis.monomials}
+  \leanok
+  \uses{def:av_orbit_input}
+  For each cyclic presentation with exactly the shifted Borel
+  relations, the PBW input (\#157) asks for a basis indexed by
+  nonnegative exponents $m_\alpha$ for the positive roots.
+  Each vector of this basis is a word with those multiplicities
+  in the designated negative root vectors on the generator.
+  The actual quotient of $U$ by the Borel left ideal has the
+  required kernel and is cyclic.
+\end{definition}
+
+\begin{lemma}[Weights and generation of quotients]
+  \label{lem:av_verma_generation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.word_span, BMSZ.Counting.Continuation.AV.Flag.Roots.lowered_of_basis, BMSZ.Counting.Continuation.AV.Flag.spaceAt, BMSZ.Counting.Continuation.AV.Flag.Roots.total, BMSZ.Counting.Continuation.AV.Flag.at_iff, BMSZ.Counting.Continuation.AV.Flag.Roots.total_cons, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_word}
+  \leanok
+  \uses{def:av_pbw_verma}
+  Under the basis hypothesis generation by negative words
+  holds for every cyclic highest quotient. Even without the
+  basis hypothesis, a negative word on a vector subject to
+  the Borel relations has weight
+  $\nu-\rho-\sum_\alpha m_\alpha\alpha$ if nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the linear map from the canonical quotient to the
+  module taking the class of $u$ to $uv$. For the weight
+  formula use the Borel relations on the Cartan generators
+  and commute each Cartan element through the word.
+\end{proof}
+
+\begin{lemma}[The actual weight spaces]
+  \label{lem:av_verma_eigen}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.EigenBasis, BMSZ.Counting.Continuation.AV.Flag.decomposition, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.on_coord, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.label, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.span, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.dimensions, BMSZ.Counting.Continuation.AV.Flag.Roots.of_words, BMSZ.Counting.Continuation.AV.Standards.eigenbasis}
+  \leanok
+  \uses{lem:av_verma_generation}
+  In an eigenbasis the simultaneous eigenspace of weight
+  $\mu$ is spanned by the basis vectors of that weight.
+  For a finite set of such indices the dimension equals
+  their number. The ordinary Verma modules have such a basis
+  with the weights of Lemma~\ref{lem:av_verma_generation}
+  under \#157.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero basis coefficient forces equality of all Cartan
+  eigenvalues. Restrict linear independence to the resulting
+  subset of indices. The word calculation applies to the
+  stipulated basis in the Verma realization.
 \end{proof}
