@@ -7696,6 +7696,7 @@ import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.IntegralCycles
 import CombUnipotent.AC.NativeSmooth
 import CombUnipotent.AC.TransferRelations
+import CombUnipotent.AC.PairedIncoming
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.ReesAxis
