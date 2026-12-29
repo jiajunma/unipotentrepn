@@ -3408,3 +3408,267 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Intersecting $S$ with that neighbourhood preserves the
   hypothesis. Specialize in those coordinates.
 \end{proof}
+
+\subsection{Closed image of the eigenflag projection}
+
+\begin{lemma}
+  \label{lem:eigenflag_frame_transport}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.add, BMSZ.Orbit.Eigenflag.regular_vector.sub, BMSZ.Orbit.Eigenflag.regular_vector.scale, BMSZ.Orbit.Eigenflag.regular_vector.sum, BMSZ.Orbit.Eigenflag.regular_vector.affine}
+  \lean{BMSZ.Orbit.Eigenflag.bracket_functional, BMSZ.Orbit.Eigenflag.regular_vector.bracket, BMSZ.Orbit.Eigenflag.regular_vector.normalized, BMSZ.Orbit.Eigenflag.regular_vector.frame, BMSZ.Orbit.Eigenflag.regular_vector.plucker_det}
+  \lean{BMSZ.Orbit.Eigenflag.frame_transport, BMSZ.Orbit.Eigenflag.frame_transport_self, BMSZ.Orbit.Eigenflag.frame_transport_apply, BMSZ.Orbit.Eigenflag.frame_transport_map}
+  \leanok
+  \uses{thm:eigenflag_plucker_reconstruction,lem:eigenflag_regular_value}
+  If the tensor $p(y)$ is regular at zero and $p(0)(L)\ne0$,
+  the normalized frame $w(y)$ for the bracket $L$ is regular
+  at zero. The operator
+  \[
+    M(y)=1-\sum_j w_j(0)L_j+\sum_j w_j(y)L_j
+  \]
+  carries the initial frame to the moving frame and $M(0)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each column is a linear function of the tensor divided by
+  the bracket. Regularity follows from the nonzero denominator.
+  The entries of the operator are regular by linearity. Apply
+  the formula to each initial column and use the identity minor.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_tensor_specialization}
+  \lean{BMSZ.Orbit.Eigenflag.flag_tensor, BMSZ.Orbit.Eigenflag.flag_tensor.scale, BMSZ.Orbit.Eigenflag.flag_tensor.chart, BMSZ.Orbit.Eigenflag.flag_tensor.of_chart}
+  \lean{BMSZ.Orbit.Eigenflag.specialize_bracket_plane, BMSZ.Orbit.Eigenflag.specialize_plucker}
+  \lean{BMSZ.Orbit.Eigenflag.flag_tensor_specialization, BMSZ.Orbit.Eigenflag.flag_tensor_exists}
+  \leanok
+  \uses{lem:eigenflag_frame_transport,thm:eigenflag_chart_specialization,thm:eigenflag_plucker_reconstruction}
+  Include the zero tensor over every base point. Over $(X,s)$
+  take the lines of all isotropic $k$-planes $P$ satisfying
+  $X|_P=s\,1$ and the prescribed bounds on the ranks of the
+  powers on $P^\perp/P$. This cone is preserved by regular
+  specialization along any set meeting every principal
+  neighbourhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a nonzero limiting tensor choose a nonzero bracket.
+  On the corresponding open the plane is given by the normalized
+  columns. Use the preceding operator to specialize the plane
+  incidence. Evaluate the tensor identity
+  $p(y)=p(y)(L)[w(y)]$ on arbitrary covectors. Both sides
+  are regular because all entries and determinants are regular.
+  They agree on the given set in that open and hence at zero.
+  This identifies the limiting tensor on the recovered plane.
+  A zero limiting tensor belongs to the cone by definition.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cone_translation}
+  \lean{BMSZ.Orbit.Eigenflag.centered_variables, BMSZ.Orbit.Eigenflag.point_difference, BMSZ.Orbit.Eigenflag.centered_eval, BMSZ.Orbit.Eigenflag.point_difference_self}
+  \lean{BMSZ.Orbit.Eigenflag.shifted_cone, BMSZ.Orbit.Eigenflag.left_shift, BMSZ.Orbit.Eigenflag.right_shift, BMSZ.Orbit.Eigenflag.shifted_meets, BMSZ.Orbit.Eigenflag.left_shift_difference, BMSZ.Orbit.Eigenflag.right_shift_difference}
+  \lean{BMSZ.Orbit.Eigenflag.regular_left_shift, BMSZ.Orbit.Eigenflag.regular_right_shift, BMSZ.Orbit.Eigenflag.left_shift_zero, BMSZ.Orbit.Eigenflag.right_shift_zero}
+  \leanok
+  A point satisfying the vanishing ideal in the relative
+  polynomial ring belongs to the closure in the joint affine
+  coordinates. In particular, translating the set by the
+  negative of that point gives a set meeting every principal
+  neighbourhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the base and projective coordinate differences
+  for the variables in a polynomial defining the neighbourhood.
+  If the translated set missed it, this relative polynomial
+  would vanish on the original set, yet take the nonzero
+  constant value at the given point. Both translated blocks
+  are affine functions of the joint displacement.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_incidence_image_closed}
+  \lean{BMSZ.Orbit.Eigenflag.base_pair, BMSZ.Orbit.Eigenflag.flag_cone, BMSZ.Orbit.Eigenflag.flag_cone_scale, BMSZ.Orbit.Eigenflag.flag_projection_iff}
+  \lean{BMSZ.Orbit.Eigenflag.flag_cone_closed}
+  \lean{BMSZ.Orbit.Eigenflag.incidence_image, BMSZ.Orbit.Eigenflag.base_pair_eval, BMSZ.Orbit.Eigenflag.incidence_image_closed, BMSZ.Orbit.Eigenflag.incidence_image_hull}
+  \leanok
+  \uses{lem:eigenflag_tensor_specialization,lem:eigenflag_cone_translation,cor:eigenflag_projective_image}
+  For any fixed $T\in\mathfrak g$, the set $Z$ of
+  $(A,s)\in\mathfrak g\times\mathbf C$ admitting an
+  eigenflag as above for $(T+A,s)$ is polynomially closed.
+  The rank bounds hold at every power and the statement
+  includes the fibre $s=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose linear coordinates in both blocks. At any point
+  satisfying the cone equations, translate as in the preceding
+  lemma and specialize the tensor and the base simultaneously.
+  This proves that the cone is closed. It is stable under scaling.
+  Its nonzero tensors project precisely to $Z$, since each
+  admissible plane admits a nonzero Plücker representative.
+  Now apply the projective image criterion.
+\end{proof}
+
+\subsection{The geometric special image and the maximum ranks}
+\label{sec:eigenflag_special_image}
+
+\begin{lemma}
+  \label{lem:eigenflag_image_closure}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_image, BMSZ.Orbit.Eigenflag.punctured_meets_origin, BMSZ.Orbit.Eigenflag.pencil_hull}
+  \lean{BMSZ.Orbit.Eigenflag.incidence_image_closure, BMSZ.Orbit.Eigenflag.central_fibre}
+  \leanok
+  \uses{lem:eigenflag_pencil,thm:eigenflag_incidence_image_closed}
+  Write $Z^\times$ for the part of $Z$ with $s\ne 0$.
+  Its polynomial closure is $Z$. In particular the geometric
+  central fibre consists of the displacements $A$ admitting
+  an admissible plane for $T+A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Closedness gives one inclusion. For the other, fix a plane
+  at $(A,0)$. Choose the skew-adjoint lift $H$ of the scalar
+  direction from Lemma~\ref{lem:eigenflag_pencil}. All points
+  $(A+sH,s)$ with $s\ne0$ lie in $Z^\times$. Restricting any
+  polynomial vanishing there to this line gives a polynomial
+  vanishing also at zero. This works with zero middle space.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_special_image}
+  \lean{BMSZ.Orbit.Eigenflag.middle_power_rank, BMSZ.Orbit.Eigenflag.incidence.same_blocks}
+  \lean{BMSZ.Orbit.Eigenflag.diagonal_incidence, BMSZ.Orbit.Eigenflag.fixed_plane_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.move_incidence, BMSZ.Orbit.Eigenflag.saturated_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_image, BMSZ.Orbit.Eigenflag.special_image}
+  \leanok
+  \uses{lem:eigenflag_image_closure}
+  Fix an isotropic $\kappa$-plane $P$ and a Witt splitting.
+  For every $s$, translation by $T$ identifies the geometric
+  fibre of $\overline{Z^\times}$ with the saturation under
+  the full complex isometry group of
+  \[
+     \left\{\operatorname{diag}(sI,N,-sI)+X \ \middle|\
+      N\in\mathfrak g(P^\perp/P),\
+      \operatorname{rank} N^i\le r'_i\ (i\ge0),\
+      X\in\mathfrak n_P\right\}.
+  \]
+  At $s=0$ this is the middle rank locus with zero general
+  linear block, plus the strict nilradical, saturated as above.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Witt extension moves any incident plane to $P$.
+  At $P$, the first block is prescribed and skew adjunction
+  determines the last one. The middle map is conjugate to
+  the map on the quotient, so its power ranks are exactly
+  the residual ranks. Subtraction of the diagonal lift leaves
+  a member of the strict nilradical. Conversely this addition
+  preserves the action on both the plane and the quotient.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_central_maximum}
+  \lean{BMSZ.Orbit.Eigenflag.admissible.outer_rank, BMSZ.Orbit.Eigenflag.admissible.raw_rank, BMSZ.Orbit.Eigenflag.admissible.nilpotent}
+  \lean{BMSZ.Orbit.Eigenflag.admissible.collapse_rank, BMSZ.Orbit.Eigenflag.admissible.induced_rank}
+  \lean{BMSZ.Orbit.Eigenflag.central_attainment, BMSZ.Orbit.Eigenflag.central_maximum_exists}
+  \lean{BMSZ.Orbit.Eigenflag.central_maximum, BMSZ.Orbit.Eigenflag.central_upper, BMSZ.Orbit.Eigenflag.central_maximum_iff}
+  \lean{BMSZ.Orbit.Eigenflag.central_three_columns, BMSZ.Orbit.Eigenflag.central_flags}
+  \leanok
+  \uses{lem:eigenflag_image_closure,prop:levi_bound,thm:general_gl,thm:eigenflag_middle,thm:eigenflag_count}
+  Suppose the middle columns form a partition of the required
+  symmetry and $\dim V=\sum c'_j+2\kappa$. A simultaneous
+  maximum of all power ranks in the central fibre exists.
+  The maximizing matrices are exactly those with columns
+  obtained by adjoining $(\kappa,\kappa)$ and applying the
+  classical collapse, at any insertion depth.
+  Every incident middle at a maximum has the prescribed ranks.
+  For $\kappa>0$ and $\kappa\ge c'_2$ the three-column rule
+  and the flag count of Theorem~\ref{thm:eigenflag_count} apply.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Distribute the exponent among the three blocks in the order
+  of the merged columns. The two outer maps are zero, and
+  upper bounds on the middle ranks suffice in the three-block
+  inequality. This gives the raw rank bounds and nilpotence.
+  The ambient partition has the required symmetry and size,
+  so the greatest admissible partition below the raw one gives
+  the sharper bounds. A matrix with these collapsed columns
+  exists and every such matrix has a flag by the insertion
+  theorem. Exactness on the middle follows from the equality
+  case. Comparing with this one attained rank sequence proves
+  the assertion about all maxima. The flag count concerns
+  distinct points. The local lengths still need to be computed.
+\end{proof}
+
+\subsection{A common chart above a top matrix}
+\label{sec:eigenflag_common_chart}
+
+\begin{lemma}
+  \label{lem:eigenflag_common_bracket}
+  \lean{BMSZ.Orbit.Eigenflag.plane_line.polynomial, BMSZ.Orbit.Eigenflag.plane_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.common_bracket, BMSZ.Orbit.Eigenflag.top_bracket}
+  \lean{BMSZ.Orbit.Eigenflag.bracket_form, BMSZ.Orbit.Eigenflag.bracket_form_degree, BMSZ.Orbit.Eigenflag.bracket_form_eval}
+  \leanok
+  \uses{thm:eigenflag_plucker_reconstruction,thm:eigenflag_count}
+  For a finite set of $\kappa$-planes choose a single tuple
+  $L$ of $\kappa$ covectors whose restriction to each plane
+  is invertible. Evaluation at $L$ is a homogeneous linear
+  polynomial on the space of alternating tensors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a nonzero Plücker representative of each plane.
+  Its value on the variable tuple of tests is a nonzero
+  polynomial by the determinant formula. Their finite product
+  is nonzero, so it does not vanish at some common tuple over
+  $\mathbf C$. Fix this tuple and expand the linear functional
+  on the tensor coordinates.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_reduced_slice}
+  \lean{BMSZ.Orbit.Eigenflag.affine_slice, BMSZ.Orbit.Eigenflag.slice_ring, BMSZ.Orbit.Eigenflag.slice_le, BMSZ.Orbit.Eigenflag.slice_unit, BMSZ.Orbit.Eigenflag.slice_closed, BMSZ.Orbit.Eigenflag.slice_nonzero}
+  \lean{BMSZ.Orbit.Eigenflag.finite_over, BMSZ.Orbit.Eigenflag.projection_slice_iff, BMSZ.Orbit.Eigenflag.finite_affine_slice}
+  \leanok
+  \uses{thm:eigenflag_finite_cone_chart}
+  For a closed cone impose the normalization $h=1$ and
+  take the coordinate ring modulo all polynomials vanishing
+  on that slice. If the hyperplane $h=0$ misses the projective
+  fibre of a point, the slice is finite over a principal
+  neighbourhood of the point and its projection there is
+  the full projective image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The vanishing ideal contains the cone ideal and $h-1$.
+  This proves closedness and allows the degree reduction
+  in Theorem~\ref{thm:eigenflag_finite_cone_chart}.
+  On its principal open, divide any nonzero representative
+  by its value under $h$. Conversely the vertex cannot lie
+  on $h=1$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_finite_top_chart}
+  \lean{BMSZ.Orbit.Eigenflag.covers_flags, BMSZ.Orbit.Eigenflag.covers_flags_iff, BMSZ.Orbit.Eigenflag.covers_top}
+  \lean{BMSZ.Orbit.Eigenflag.flag_slice, BMSZ.Orbit.Eigenflag.flag_ring, BMSZ.Orbit.Eigenflag.flag_slice_iff, BMSZ.Orbit.Eigenflag.flag_slice_project, BMSZ.Orbit.Eigenflag.flag_slice_closed}
+  \lean{BMSZ.Orbit.Eigenflag.finite_flag_chart, BMSZ.Orbit.Eigenflag.finite_top_chart}
+  \leanok
+  \uses{lem:eigenflag_common_bracket,lem:eigenflag_reduced_slice,thm:eigenflag_incidence_image_closed,thm:eigenflag_central_maximum}
+  Let $T$ have the induced columns and $\kappa\ge c'_2$.
+  There is a single tuple $L$ of tests and a polynomial $r$
+  on the base with $r(0,0)=1$ such that above $D(r)$ every
+  incident plane is separated by $L$. The coordinate ring
+  of the normalized incidence $p(L)=1$ is finite over the
+  base after inverting $r$, and its projection there is
+  $Z\cap D(r)$ on complex points.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At the centre the flag count gives at most two choices
+  for positive $\kappa$. For $\kappa=0$ only the zero plane
+  is possible. Choose $L$ by the common bracket lemma.
+  A nonzero representative of a plane vanishes at $L$
+  precisely when the tests fail to separate the plane.
+  Apply the reduced slice lemma to the closed eigenflag cone
+  with $h(p)=p(L)$. It gives both the required neighbourhood
+  and the assertion on the image.
+\end{proof}

@@ -1,0 +1,64 @@
+"""Documentation checks for the proof index. No Lean status is inferred."""
+
+import unittest
+
+from tools.ac_index import load, needs, order, select
+
+
+class ProofIndex(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = load()
+
+    def query(self, *keys, mode="all"):
+        return [row["step"] for row in select(self.index, keys, mode)]
+
+    def test_index_and_order(self):
+        earlier = set()
+        for step, row in self.index.items():
+            self.assertTrue(set(needs(row)) <= earlier, step)
+            earlier.add(step)
+
+    def test_cycle_and_missing_step(self):
+        with self.assertRaisesRegex(ValueError, "A1 -> A2 -> A1"):
+            order({"A1": {"needs": "A2"}, "A2": {"needs": "A1"}})
+        with self.assertRaisesRegex(ValueError, "Unknown prerequisite A2"):
+            order({"A1": {"needs": "A2"}})
+        with self.assertRaisesRegex(ValueError, "No step"):
+            self.query("absent")
+
+    def test_lookup(self):
+        self.assertIn("Y7", self.query("415", mode="only"))
+        self.assertIn("I5p", self.query("A-9.5", mode="only"))
+        self.assertIn("LA6", self.query("C-2.20", mode="only"))
+        self.assertIn("E6", self.query("Y3", mode="uses"))
+        self.assertNotIn("Y3", self.query("E6", mode="uses"))
+        self.assertEqual(set(self.query("E6", mode="direct")), {"E5", "T5", "T7", "E6"})
+
+    def test_short_routes(self):
+        for goal, expected, excluded in (
+            ("B7z", ("P1", "B6"), ("P5", "P7")),
+            ("Y7f", ("C7", "I2"), ("P7", "G2", "Y3")),
+            ("Y7w", ("Y3", "C7"), ("P7", "R4", "I3")),
+            ("I5p", ("Y7w", "P7"), ("G2", "G5", "D4", "I3", "R4")),
+            ("K2e", ("K1", "K2t"), ("K2", "K3", "P7", "V6")),
+            ("K4g", ("K4p", "K4o", "P1"), ("K2l", "K4h", "P7", "V6")),
+            ("K4c", ("K2l", "K4g", "J6g"), ("J1b", "K4h", "P7", "V6")),
+            ("K4", ("K4c", "J1b", "P7"), ("V6", "E6")),
+            ("E6", ("I5p", "J6", "E3", "T6"), ("K4", "K4c", "K4g", "N2", "M4")),
+            ("W2", ("O6a", "K4"), ("V6", "E6", "W6")),
+            ("AD8", ("AI5", "AD7"), ("AQ6", "AS6")),
+            ("OD1", ("GC5", "SC3"), ("GR5", "PC6")),
+            ("SR5", ("O5", "K1", "K3", "L5g", "OC2i"),
+             ("V3", "C7", "P7", "E6", "K4", "OC1", "OC3", "W2", "W6")),
+            ("PC6", ("PC3", "GD2", "GR5", "SR5"),
+             ("AS7", "K4", "OC4", "W6", "W2", "OQ1w")),
+        ):
+            with self.subTest(goal=goal):
+                actual = set(self.query(goal))
+                self.assertTrue(set(expected) <= actual, set(expected) - actual)
+                self.assertFalse(set(excluded) & actual, set(excluded) & actual)
+
+
+if __name__ == "__main__":
+    unittest.main()
