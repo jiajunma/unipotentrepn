@@ -49,9 +49,15 @@ commands, allocation details, and the restrictions on delegated work.
 
 Use the login node for editing, synchronization, cache preparation, and job
 submission. Run Lean, the language server, Lake, kernel replays, and substantial
-tests on Slurm CPU nodes. Follow the local site instructions for the allocation,
-cost rules, and authorized network access. Compute jobs must use local toolchains
-and caches. Clear all proxy variables in the job environment.
+tests on Slurm CPU nodes. Follow the local site instructions for the allocation
+and authorized network access. Compute jobs must use local toolchains and
+caches. Clear all proxy variables in the job environment.
+
+For all CPU-node jobs in this project, including non-Lean jobs and delegated
+reviews, skip CPU rate lookups, cost estimates, cost approval requests and
+post-job cost reports. This overrides the general HPC cost rules for CPU time.
+Still check job status, exit codes, logs and results. Separate rules for other
+resources and external model services remain in force.
 
 Use the shared `lean4hpc` installation for dependency planning, batch verification,
 and final review. Read its skill and the operational and portable references first.
