@@ -2979,6 +2979,7 @@ import CombUnipotent.Annihilator.DetectOrder
 import CombUnipotent.Annihilator.OrbitCut
 import CombUnipotent.Annihilator.DirectLinkage
 import CombUnipotent.Annihilator.CyclicSlice
+import CombUnipotent.Annihilator.AbsoluteGrowth
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
