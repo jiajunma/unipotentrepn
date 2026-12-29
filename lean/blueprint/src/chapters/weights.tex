@@ -435,6 +435,37 @@ string. In the transposed diagram $\mu$ it is a column.
   any quotient.
 \end{proof}
 
+\begin{theorem}[Completion of a prescribed dual nilpotent]
+  \label{thm:dual_completion}
+  \lean{BMSZ.Counting.DualGroup.inside, BMSZ.Counting.DualGroup.transport, BMSZ.Counting.DualGroup.transport_raising, BMSZ.Counting.DualGroup.linear_completion}
+  \lean{BMSZ.Counting.DualGroup.skew_completion}
+  \lean{BMSZ.Counting.DualGroup.classical_completion, BMSZ.Counting.DualGroup.triple_exists_iff, BMSZ.Counting.DualGroup.rows_triple, BMSZ.Counting.DualGroup.triple_zero}
+  \uses{lem:dual_rows, lem:string_ranks, prop:dual_classical, thm:nilpotent_isometry}
+  \leanok
+  In each dual model a Lie algebra element $X$ is nilpotent if
+  and only if there is a triple in that Lie algebra with raising
+  element $X$. The zero element admits the zero triple.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The raising element of any finite dimensional triple is
+  nilpotent. Conversely recover the Jordan diagram of $X$ from
+  its power ranks. In the linear cases transport all three
+  operators of the string model by a similarity of the raising
+  operators. This includes the quotient by scalar signs.
+  In the other cases, identify the prescribed form by
+  Proposition~\ref{prop:dual_classical}. Skew adjointness gives
+  the parity restriction on the column lengths. Choose signs in
+  an auxiliary real form and use the corresponding family of
+  strings. Its three operators are skew and the bracket equations
+  hold on each summand. Theorem~\ref{thm:nilpotent_isometry}
+  gives a complex isometry intertwining its raising element with
+  $X$. Transport the other two operators by this isometry.
+  This proves the equations at the specified $X$ in either
+  very even orbit without imposing a determinant condition on
+  the auxiliary isometry.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

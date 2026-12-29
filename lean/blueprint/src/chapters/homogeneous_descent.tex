@@ -515,3 +515,180 @@ of the calculations below uses a regular section of an orbit map.
   A proper ideal would give a character by applying the
   Nullstellensatz to its quotient. Thus $1$ is a denominator.
 \end{proof}
+
+\begin{lemma}[Two coefficients of one vector]
+  \label{lem:hom_joint}
+  \lean{BMSZ.Homogeneous.translateSpan, BMSZ.Homogeneous.mem_translate, BMSZ.Homogeneous.translate_le}
+  \lean{BMSZ.Homogeneous.translate_finite, BMSZ.Homogeneous.translate_stable, BMSZ.Homogeneous.PolynomialAction}
+  \lean{BMSZ.Homogeneous.translateAction, BMSZ.Homogeneous.translate_coefficient, BMSZ.Homogeneous.translate_regular}
+  \lean{BMSZ.Homogeneous.parallel, BMSZ.Homogeneous.PolynomialAction.parallel, BMSZ.Homogeneous.joint_coefficients}
+  \leanok
+  \uses{lem:hom_product,lem:hom_parameter}
+  For $p,d\in B$ as in Lemma~\ref{lem:hom_parameter}, there is a
+  finite-dimensional representation $\rho$ of $G$ with polynomial
+  coefficients, a vector $w$ and two linear functionals $\ell,m$
+  such that
+  \[
+       p(x)=\ell(\rho(x)w),\qquad d(x)=m(\rho(x)w).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $p(xg)$ as a finite sum of products of a function of $x$
+  and a function of $g$. All right translates of $p$ lie in the
+  span of the first factors. Translation acts on their span.
+  Extend any linear functional on this space to all functions
+  and apply it to the first factors of the corresponding
+  expansion for any vector in the space. This gives polynomial
+  coefficients. Repeat for $d$, take the direct sum and use the
+  pair $(p,d)$ with evaluation at the identity in each summand.
+\end{proof}
+
+\begin{lemma}[Polynomial sections of a translated subspace]
+  \label{lem:hom_prescribe}
+  \lean{BMSZ.Homogeneous.Stable, BMSZ.Homogeneous.stabilizerSpan, BMSZ.Homogeneous.span_contains}
+  \lean{BMSZ.Homogeneous.span_stable, BMSZ.Homogeneous.subspace_coordinates, BMSZ.Homogeneous.restrictedMatrix}
+  \lean{BMSZ.Homogeneous.restricted_apply, BMSZ.Homogeneous.restricted_poly, BMSZ.Homogeneous.restricted_one}
+  \lean{BMSZ.Homogeneous.restricted_lift, BMSZ.Homogeneous.restricted_mul, BMSZ.Homogeneous.CosetCocycle}
+  \lean{BMSZ.Homogeneous.lift_entries, BMSZ.Homogeneous.OrbitAlgebra.cocycle, BMSZ.Homogeneous.OrbitAlgebra.frame}
+  \lean{BMSZ.Homogeneous.OrbitAlgebra.multiplier, BMSZ.Homogeneous.PolynomialVector, BMSZ.Homogeneous.PolynomialVector.linear}
+  \lean{BMSZ.Homogeneous.PolynomialVector.pull, BMSZ.Homogeneous.PolynomialVector.scale, BMSZ.Homogeneous.PolynomialVector.coordinate}
+  \lean{BMSZ.Homogeneous.PolynomialVector.apply, BMSZ.Homogeneous.OrbitAlgebra.vector_multiplier, BMSZ.Homogeneous.polynomial_column}
+  \lean{BMSZ.Homogeneous.Stable.cocycle, BMSZ.Homogeneous.Stable.column, BMSZ.Homogeneous.movedColumn}
+  \lean{BMSZ.Homogeneous.movedColumn_poly, BMSZ.Homogeneous.Stable.frame, BMSZ.Homogeneous.polynomial_combination}
+  \lean{BMSZ.Homogeneous.moved_sum, BMSZ.Homogeneous.column_surjective, BMSZ.Homogeneous.Stable.generation}
+  \lean{BMSZ.Homogeneous.Stable.prescribe}
+  \leanok
+  \uses{thm:hom_open_frame,prop:hom_ratios,lem:hom_parameter}
+  Keep the group and orbit algebras $(B,A)$ of
+  Lemma~\ref{lem:hom_parameter}, with $k$ algebraically closed
+  of characteristic zero. Let $\rho$ be a finite-dimensional
+  polynomial representation on $V$ and $P\subset V$ a
+  $U$-stable subspace. For $w\in P$ and $g\in G$ there is a map
+  $s\colon G\to V$ with all coordinates in $A$ satisfying
+  $s(x)\in\rho(x)P$ everywhere and $s(g)=\rho(g)w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose coordinates $i\colon k^n\hookrightarrow V$ on $P$ and
+  a linear retraction $r$. The matrix
+  $T(x,y)=r\rho(x^{-1}y)i$ is polynomial on the full product.
+  On a common fibre $x^{-1}y\in U$, so $iT(x,y)=\rho(x^{-1}y)i$.
+  This proves the two cocycle equations. Apply
+  Theorem~\ref{thm:hom_open_frame}. The columns of
+  $\rho(x)iM(x)$ are polynomial on $G$ and constant on each
+  fibre. Apply Proposition~\ref{prop:hom_ratios} to their
+  coordinates with denominator $1$. Multiplication by one
+  $b\in A$ puts all coordinates in $A$ and leaves the columns
+  independent at some $y$ with $b(y)\ne0$. At $y$ take a linear
+  combination evaluating to $\rho(y)w$. For $t=yg^{-1}$ replace
+  this section by $x\mapsto\rho(t^{-1})s(tx)$. Stability of $A$
+  under left translation gives the desired section at $g$.
+\end{proof}
+
+\begin{theorem}[Regularity at a single lift]
+  \label{thm:hom_regular}
+  \lean{BMSZ.Homogeneous.OnCosets, BMSZ.Homogeneous.OnCosets.span_ratio, BMSZ.Homogeneous.regular_coefficients}
+  \lean{BMSZ.Homogeneous.regular_quotient, BMSZ.Homogeneous.regular_parameter}
+  \leanok
+  \uses{lem:hom_germs,lem:hom_joint,lem:hom_prescribe,lem:hom_parameter}
+  Under the preceding hypotheses, let $F$ be a function on the
+  right cosets, written on $G$. At every $g\in G$, regularity of
+  $F$ in $A$ is equivalent to regularity in $B$. The equivalence
+  also holds with a parameter ranging in an affine group $H$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $A\subset B$, regularity pulls back. Conversely, write
+  $p=dF$ on $G$ with $p,d\in B$ and $d(g)\ne0$ using
+  Lemma~\ref{lem:hom_germs}. Use the simultaneous realization
+  of Lemma~\ref{lem:hom_joint} and put
+  $P=\operatorname{span}\{\rho(u)w:u\in U\}$. For fixed $x$ the
+  linear equation $\ell(v)=m(v)F(x)$ holds on $\rho(x)P$,
+  since it holds at every $\rho(xu)w$. Choose $s$ by
+  Lemma~\ref{lem:hom_prescribe}. Now $\ell(s)=m(s)F$ with both
+  coefficients in $A$ and $m(s(g))=d(g)\ne0$. The assertion
+  with parameters follows by applying this proof to
+  $\{1\}\times U\subset H\times G$.
+\end{proof}
+
+\section{Coordinates on classical covers}
+
+\begin{lemma}[Recovering vectors from a character]
+  \label{lem:hom_character}
+  \lean{BMSZ.Homogeneous.HasValue, BMSZ.Homogeneous.HasValue.mem, BMSZ.Homogeneous.HasValue.unique}
+  \lean{BMSZ.Homogeneous.HasValue.of_eq, BMSZ.Homogeneous.HasValue.constant, BMSZ.Homogeneous.HasValue.add}
+  \lean{BMSZ.Homogeneous.HasValue.mul, BMSZ.Homogeneous.HasValue.sum, BMSZ.Homogeneous.VectorValue}
+  \lean{BMSZ.Homogeneous.VectorValue.polynomial, BMSZ.Homogeneous.VectorValue.constant, BMSZ.Homogeneous.VectorValue.linear}
+  \lean{BMSZ.Homogeneous.VectorValue.of_eq, BMSZ.Homogeneous.VectorValue.of_coordinates, BMSZ.Homogeneous.PolynomialVector.at_character}
+  \lean{BMSZ.Homogeneous.VectorValue.bilinear, BMSZ.Homogeneous.VectorValue.apply}
+  \leanok
+  \uses{lem:hom_prescribe}
+  Let $\chi\colon A\to k$ be a character of a coordinate
+  algebra and let $v$ be a polynomial map into a finite-dimensional
+  vector space $V$. There is a unique $v_\chi\in V$ with
+  $\ell(v_\chi)=\chi(\ell\circ v)$ for every linear functional
+  $\ell$. The assignment respects linear operations, evaluation of
+  a linear operator on a fixed vector and bilinear forms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the character to the finitely many coefficients in a
+  basis and reconstruct the vector by that basis. Test with an
+  arbitrary functional to get the identity. For bilinear forms
+  expand the first vector in this basis and use multiplicativity
+  on the resulting products of coordinates.
+\end{proof}
+
+\begin{lemma}[Redundant polynomial coordinates]
+  \label{lem:hom_symbols}
+  \lean{BMSZ.Homogeneous.symbols, BMSZ.Homogeneous.symbol_mem, BMSZ.Homogeneous.symbols_le}
+  \lean{BMSZ.Homogeneous.substitute_mem, BMSZ.Homogeneous.symbols_iff, BMSZ.Homogeneous.RegularPull.symbols_of}
+  \lean{BMSZ.Homogeneous.HasValue.substitute, BMSZ.Homogeneous.at_symbols, BMSZ.Homogeneous.symbols_separate}
+  \lean{BMSZ.Homogeneous.symbols_finite, BMSZ.Homogeneous.symbols_vector, BMSZ.Homogeneous.linear_symbols_finite}
+  \lean{BMSZ.Homogeneous.linearSymbols, BMSZ.Homogeneous.polynomial_linearSymbols, BMSZ.Homogeneous.linearSymbols_finite}
+  \lean{BMSZ.Homogeneous.PolynomialVector.bilinear, BMSZ.Homogeneous.PolynomialVector.symbols_le_of_linear, BMSZ.Homogeneous.RegularPull.of_linear}
+  \lean{BMSZ.Homogeneous.eval_linearSymbols}
+  \leanok
+  \uses{lem:hom_character}
+  For a family of coordinates $r_i$ the subalgebra generated by
+  the $r_i$ consists of polynomial expressions in them.
+  Characters agreeing on the coordinates are equal. All linear
+  functionals on a finite-dimensional space, together with
+  finitely many extra functions, still generate an algebra of
+  finite type. The linear coordinates of a vector-valued map
+  have exactly the fibres of the map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the image of the evaluation homomorphism from the polynomial
+  ring. Substitution respects characters by induction on a
+  polynomial. For the finite generation assertion replace the
+  family of all linear functionals by the dual basis. The omitted
+  functions are linear combinations of those retained, and a
+  vector is determined by its coefficients.
+\end{proof}
+
+\begin{lemma}[Closed subgroups and their points]
+  \label{lem:hom_subgroup}
+  \lean{BMSZ.Homogeneous.RegularPull.toAlgHom, BMSZ.Homogeneous.RegularPull.toAlgHom_apply, BMSZ.Homogeneous.restrict_regular}
+  \lean{BMSZ.Homogeneous.restrict_surjective, BMSZ.Homogeneous.ClosedCoordinates, BMSZ.Homogeneous.AllPoints.restrict}
+  \lean{BMSZ.Homogeneous.Separates.restrict, BMSZ.Homogeneous.OrbitAlgebra.closed, BMSZ.Homogeneous.GroupCoords.closed_subgroup}
+  \lean{BMSZ.Homogeneous.OrbitAlgebra.stabilizer}
+  \leanok
+  \uses{lem:hom_symbols,lem:hom_parameter}
+  Restriction to a closed subgroup preserves the hypotheses
+  on the affine group coordinates in
+  Lemma~\ref{lem:hom_parameter}. In particular this holds for
+  the full stabilizer of the base point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The restriction homomorphism is onto by using the same
+  polynomial expression on the ambient group. Pull back a
+  character along it. Its group point annihilates all functions
+  vanishing on the subgroup and therefore belongs to that
+  subgroup. Multiplication and inversion restrict. The
+  stabilizer is closed since it is cut out by the differences
+  $a(g)-a(1)$ for functions $a$ in the orbit algebra.
+\end{proof}
