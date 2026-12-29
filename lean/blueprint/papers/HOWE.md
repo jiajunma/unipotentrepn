@@ -542,6 +542,28 @@ The infinitesimal character and primitive ideal at issue in 10.7
 and 10.8 still require their own comparisons. The upper estimate
 allows the zero cycle and does not supply the lower estimate.
 
+### Recovering markings from signed points
+
+The [support criterion](../../CombUnipotent/Howe/ProjectionPoints.lean)
+uses one good filtration of the actual quotient. Distinct markings
+of a single prediction have distinct underlying signed points, so
+no additional multiplicity comparison is needed after the upper
+bound. At the [first nonzero level](../../CombUnipotent/Howe/ProjectionFirst.lean)
+evaluation kills all degree-one symbols. This proves support at zero
+and gives [unconditional cycle equality](../../CombUnipotent/Howe/ProjectionSmallHistory.lean)
+for zero dual orbit, including compact targets and the one-column
+inputs outside type M. A metaplectic one-column input can have a
+one-dimensional orthogonal source and a nonzero orbit.
+
+The [terminal comparison](../../CombUnipotent/Howe/ProjectionTerminal.lean)
+takes the support test on the iterated integral action itself.
+It requires no simplicity hypothesis on intermediate full rows.
+The [central stage](../../CombUnipotent/Howe/ProjectionCentral.lean)
+takes a specified center and ideal. Its primitive input uses the
+proved rank comparison on all filtrations. The BK and Vogan hypotheses,
+the infinitesimal character on the full row and the general support
+lower bound still require proofs.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
