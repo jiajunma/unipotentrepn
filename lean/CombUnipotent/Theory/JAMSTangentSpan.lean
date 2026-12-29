@@ -29,4 +29,14 @@ theorem real_tangent_full {n : ℕ} (h : ∀ A : Matrix (Fin n) (Fin n) ℝ, rea
   obtain ⟨x, y, hxy⟩ := real_columns_decompose Z
   exact ⟨realColumns x, realColumns y, h x, h y, hxy⟩
 
+theorem spans_two_directions {G : Type} [Group G] [TopologicalSpace G] {n : ℕ} {m : G → Mat n} (h :
+    ∀ A : Mat n, ∃ a b : Mat n, a ∈ directions m ∧ b ∈ directions m ∧ a + Complex.I • b = A) :
+    spansLie Family.linear m := by
+  rw [linear_spans_iff]
+  apply top_unique
+  intro A _
+  obtain ⟨a, b, ha, hb, rfl⟩ := h A
+  exact Submodule.add_mem _ (Submodule.subset_span ha)
+    (Submodule.smul_mem _ Complex.I (Submodule.subset_span hb))
+
 end BMSZ.Theory.Paper.JAMS.Family
