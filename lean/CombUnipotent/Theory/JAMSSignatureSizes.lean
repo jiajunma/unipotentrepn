@@ -27,4 +27,12 @@ theorem classical_parameter_length {s : Signature} {xs : DualPart} (ho : DualOrb
   have h := ho.size
   cases e : s.kind <;> simp [e, Counting.root, orbitDim] at h ⊢ <;> omega
 
+theorem signature_classicalSize (s : Signature) :
+    classicalSize (family s.kind) s.dim := by
+  have h := s.valid
+  cases e : s.kind <;>
+    simp [e, BMSZ.Analysis.RootDensity.Valid, Signature.dim, classicalSize,
+      BMSZ.Theory.Paper.JAMS.family, Nat.even_iff] at h ⊢ <;>
+    omega
+
 end BMSZ.Theory.Paper.JAMS.Family
