@@ -46,7 +46,7 @@ Every positive-degree multiple maps to zero. Finitely many module generators hav
 
 ### AC02. Leading terms and the full quotient
 
-On the Fock space put $\delta=P.d$, $\Omega(f,g)=\delta\operatorname{tr}(f^*g)$ and use $X=\ker(L_{\mathbb W}+i)$ with opposite summand $Y$. Thus $fL=i\delta L'f$ and $Lf^*=-i\delta f^*L'$. Fix the corrected vacuum character $\zeta$. Its square is the inverse determinant on the polynomial variable space $X$ in this convention. In the affected C, M and D* cases invert the printed **target** factor and leave the source factor unchanged.
+On the Fock space put $\delta=P.d$, $\Omega(f,g)=\delta\operatorname{tr}(f^*g)$ and use $X=\ker(L_{\mathbb W}+i)$ with opposite summand $Y$. Thus $fL=i\delta L'f$ and $Lf^*=-i\delta f^*L'$. Fix the corrected vacuum character $\zeta$. The differential of its square is that of the inverse determinant on $X$. For the group identity on all components use [the two graded determinants in V4](ac/passage.md#v4-the-two-actions-and-the-principal-symbols). A reflection of the orthogonal line against the symplectic plane acts by $-1$ on $X$ and fixes the vacuum. In the affected C, M and D* cases invert the printed **target** factor and leave the source factor unchanged.
 
 With $c^2=i\delta$, the operators $c\partial_x$ and $2c\delta\Omega(z,y)$ have commutator $2i\Omega(x,y)$. The infinitesimal action of $(a,a')$ on the joint space is $Tf=a'f-fa$. In the quadratic quantization the creation term is $-\delta\Omega(f,Tf)$. Cyclicity of trace gives target symbol $+M^*v$ and source symbol $-M'^*u$. The constant, linear times derivative, and second derivative terms send $A_d$ into degrees at most $d$. This calculation fixes both signs in the balancing relation. The extension and vacuum character in [#7](https://github.com/jiajunma/unipotentrepn/issues/7) fix the normalization. There are three further verifications on p. 49.
 
@@ -489,6 +489,8 @@ Here is the central quotient calculation. Fix a basis of the defining space $V$.
 ## Equality for the three lifts
 
 ### AC19. The range and the quotient chain
+
+[The analytic passage](ac/passage.md) proves the compact extension, common relation space and the two surjections in natural language. The last two depend on the given smooth and integral quotients, including their normalization.
 
 Theorem 10.2 assumes a **good** descent, a Casselman–Wallach source $\pi'$ which is $\mathcal O'$-bounded and $\mu$-bounded for some $\mu>-(\kappa+1)$. Keep regularity throughout. The letter M denotes the metaplectic case.
 
