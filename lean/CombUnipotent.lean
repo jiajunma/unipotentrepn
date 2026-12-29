@@ -7221,6 +7221,7 @@ import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
+import CombUnipotent.AC.TensorPrincipal
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo

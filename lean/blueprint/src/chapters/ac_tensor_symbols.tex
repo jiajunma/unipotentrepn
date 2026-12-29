@@ -1,0 +1,106 @@
+\chapter{Symbols before compact and Lie coinvariants}
+\label{chap:ac_tensor_symbols}
+
+Let $F$ be the source filtration, with $F_0=0$, and let $U$
+be the tensor product of the polynomial module with its source
+module. Write $L$ for the filtration of Proposition~\ref{prop:ac_tensor_levels}.
+
+\begin{lemma}[Reading a section one term at a time]
+  \label{lem:ac_section_reading}
+  \lean{BMSZ.AC.TensorSymbol.finite_terms, BMSZ.AC.TensorSymbol.pure_value}
+  \lean{BMSZ.AC.TensorSymbol.lower_value}
+  \lean{BMSZ.AC.TensorSymbol.collect, BMSZ.AC.TensorSymbol.extract}
+  \lean{BMSZ.AC.TensorSymbol.extract_term, BMSZ.AC.TensorSymbol.extend}
+  \lean{BMSZ.AC.TensorSymbol.extend_term, BMSZ.AC.TensorSymbol.extend_zero}
+  \leanok
+  Suppose $p_n$ are linear maps from a filtered space to a fixed
+  vector space, and $p_{n+1}$ kills the $n$th layer. Then
+  $z\mapsto\sum_n p_n(z_n)$ induces a linear map on symbols.
+  On a homogeneous class of degree $n$ the value is $p_n(z_n)$.
+  One can extend the symbol map of each layer linearly to
+  the ambient space, with this same vanishing property.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The section has finite support. Its zeroth value vanishes.
+  All other summands vanish on a lower section by the hypothesis
+  on $p_{n+1}$. A pure section has only one possible nonzero
+  summand. For the last assertion choose a linear extension
+  on a complement to each layer.
+\end{proof}
+
+\begin{proposition}[The tensor symbol isomorphism]
+  \label{prop:ac_tensor_iso}
+  \lean{BMSZ.AC.TensorSymbol.project, BMSZ.AC.TensorSymbol.project_slot}
+  \lean{BMSZ.AC.TensorSymbol.project_term, BMSZ.AC.TensorSymbol.project_lower}
+  \lean{BMSZ.AC.TensorSymbol.inverse, BMSZ.AC.TensorSymbol.inverse_term}
+  \lean{BMSZ.AC.TensorSymbol.inverse_pair}
+  \lean{BMSZ.AC.TensorSymbol.forward, BMSZ.AC.TensorSymbol.forward_inverse}
+  \lean{BMSZ.AC.TensorSymbol.inverse_forward, BMSZ.AC.TensorSymbol.equiv}
+  \lean{BMSZ.AC.TensorSymbol.equiv_apply, BMSZ.AC.TensorSymbol.equiv_pure}
+  \lean{BMSZ.AC.TensorSymbol.equiv_target}
+  \leanok
+  \uses{lem:ac_section_reading,prop:ac_tensor_levels,thm:ac_weighted}
+  For the tensor product filtration there is an isomorphism
+  \[
+     E:\mathcal P\otimes_{\mathbf C}\operatorname{gr}_F X
+          \longrightarrow\operatorname{gr}_L U,\qquad
+     p_d\otimes [x]_m\longmapsto
+          [p_d\otimes x]_{\lfloor d/2\rfloor+m}.
+  \]
+  The target coordinate acts on the first factor by its moment
+  pullback.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the existing pairing on symbols for the tensor map
+  into $U$. For the inverse in weight $n$ split the polynomial
+  into its homogeneous parts. In degree $d$ keep the polynomial
+  and apply the extended source symbol in degree
+  $\max(0,n-\lfloor d/2\rfloor)$ to its coefficient. On the
+  layer $L_{n-1}$ each such summand vanishes by the preceding
+  lemma. In weight $\lfloor d/2\rfloor+m$ this recovers the
+  input. Conversely, the tensors of this weight span the
+  quotient by the previous layer. Every lower weight term is
+  zero there, so the other composite is the identity as well.
+  The raising formula for the pairing gives the target action.
+\end{proof}
+
+\begin{theorem}[The two principal operators]
+  \label{thm:ac_tensor_principal}
+  \lean{BMSZ.AC.Model.tensorSource, BMSZ.AC.Model.tensorSource_apply}
+  \lean{BMSZ.AC.Model.tensorSource_top, BMSZ.AC.Model.tensorSource_shift}
+  \lean{BMSZ.AC.TensorSymbol.difference, BMSZ.AC.Model.tensorSource_pair}
+  \lean{BMSZ.AC.Model.tensorSource_symbol, BMSZ.AC.Model.tensorTarget_symbol}
+  \lean{BMSZ.AC.Model.tensorSource_delayed}
+  \leanok
+  \uses{prop:ac_tensor_iso,lem:ac_natural_shift,thm:ac_weighted}
+  For every polynomial model and every source filtration with
+  the prescribed trace operators, the symbol of the diagonal
+  source trace operator for $u$ becomes
+  \[
+      p\otimes z\longmapsto
+      p\otimes u z-y^*(u)p\otimes z.
+  \]
+  The target trace operator for $v$ becomes multiplication by
+  $x^*(v)$ on the first factor. For an exhaustive filtration the
+  source formula holds between Laurent symbols of offsets $j+1$
+  and $j$ for every integer $j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the source oscillator action subtract multiplication by
+  the negative quadratic pullback. The remainder, tensored
+  with the input vector, still lies in the old layer.
+  The diagonal operator also acts on the second factor by
+  the source differential. These two principal terms both
+  raise the weight by one, since
+  $\lfloor(d+2)/2\rfloor=\lfloor d/2\rfloor+1$ for either
+  parity. Pass to homogeneous classes, then extend by linearity
+  and use the proposition. For the target the quadratic term
+  has positive sign. Finally apply the degree shift lemma.
+\end{proof}
+
+The graph relation is obtained on the whole tensor product.
+Taking compact coinvariants and proving localized exactness
+are further steps of Issue 364.
