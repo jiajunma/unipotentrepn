@@ -4965,3 +4965,165 @@
   integrated representative with the same weights, and apply
   the corner argument to this representative.
 \end{proof}
+
+\begin{lemma}[Positive changes of regular simple basis]
+  \label{lem:av_change_regular}
+  \lean{BMSZ.Counting.Continuation.AV.Genuine.same_coordinate, BMSZ.Counting.Continuation.AV.Genuine.same_basis, BMSZ.Counting.Continuation.AV.Products.positive_value, BMSZ.Counting.Continuation.AV.Standards.positive_translation}
+  \leanok
+  \uses{lem:av_positive,lem:av_corner,thm:av_simple_families}
+  A tensor isolating a dominant target from a regular dominant
+  source preserves genuine classes after projection. With
+  isolation in both directions the regular simple bases differ
+  by a permutation. A common list of standards with nonzero
+  heads in the first basis and rank triangular support in the
+  second forces the permutation to be the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Tensor products have nonnegative integral multiplicities and
+  the projection deletes simple classes outside the specified
+  central block. Use coherence to identify the composite with
+  evaluation at the target. At a regular target evaluation
+  identifies the lifted basis with simple classes.
+  The two positive changes of basis preserve the indecomposable
+  elements of the integral cone. If $i$ goes to $j$, the nonzero
+  head at $i$ gives a nonzero $j$-coordinate in the $i$-th
+  standard. Thus $j=i$ or the rank strictly increases. Descending
+  induction on the finite set of ranks fixes every label.
+\end{proof}
+
+\begin{theorem}[Regular translation and (3.5)]
+  \label{thm:av_regular_translation}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.same_of_isolating, BMSZ.Counting.Continuation.AV.Standards.mult_of_isolating, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_of_isolating, BMSZ.Counting.Continuation.AV.Standards.regular_translation, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_full, BMSZ.Counting.Continuation.AV.Standards.unique_3_5_full, BMSZ.Counting.Continuation.AV.Standards.direct_full}
+  \leanok
+  \uses{lem:av_change_regular,thm:av_isolating,thm:av_centre_theorem,thm:av_root_geometry,thm:av_highest_full}
+  The direct Verma multiplicities coincide for all pairs
+  of regular dominant parameters differing by an integral
+  weight. The simple family at one regular dominant point
+  evaluates to the corresponding simple at every other, and
+  is uniquely determined by those evaluations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the Verma families as common standards. Composition
+  series supply a head at the first parameter and strict rank
+  growth after the head at the second. The preceding lemma
+  therefore identifies the two bases and hence the coordinates
+  of every standard. Apply this calculation in the full group
+  of integral weights. The Weyl group preserves this group by
+  its signed action on the coroots. The category and tensor
+  products exist by the earlier results, and finite highest
+  weight modules give orbit characters, central separation
+  and the required isolating tensors.
+\end{proof}
+
+\begin{lemma}[Finite differences in one simple direction]
+  \label{lem:av_one_difference}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.character_upper, BMSZ.Counting.Continuation.AV.Standards.faithful_step, BMSZ.Counting.Continuation.AV.Flag.Roots.offSimple, BMSZ.Counting.Continuation.AV.Flag.Roots.flipPartition, BMSZ.Counting.Continuation.AV.Flag.Roots.off_self, BMSZ.Counting.Continuation.AV.Flag.Roots.off_value, BMSZ.Counting.Continuation.AV.Flag.Roots.off_involutive, BMSZ.Counting.Continuation.AV.Flag.Roots.total_off, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_partition, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_difference}
+  \leanok
+  \uses{lem:av_character_faithful,lem:av_partitions,lem:av_simple_rho}
+  For any positive root $\alpha$, the difference
+  $D_\alpha f(\mu)=f(\mu)-f(\mu+\alpha)$ on shifted
+  characters separates finite virtual sums of simples. For a
+  simple root with reflection $s$, the shifted Verma characters
+  $p_\nu$ satisfy
+  $(D_\alpha p_{s\nu})(s\mu)=(D_\alpha p_\nu)(\mu)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every finite linear combination has a common upper bound on
+  the real part of its weights along a strictly positive Cartan
+  element. A function in the kernel of the difference repeats
+  along a sequence eventually above this bound. Use injectivity
+  of the character map. For the second assertion, cancel one
+  root from the partition function. Reflection permutes all other
+  positive roots, and hence their partitions, preserving the
+  multiplicity of each reflected difference.
+\end{proof}
+
+\begin{lemma}[Cartan weight bases in exact sequences]
+  \label{lem:av_weight_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.WeightBasis, BMSZ.Counting.Continuation.AV.Flag.eigenvectors, BMSZ.Counting.Continuation.AV.Flag.weightBasis_of_span, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.push, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.pull, BMSZ.Counting.Continuation.AV.Flag.finite_extension, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.series_finite, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.of_series, BMSZ.Counting.Continuation.AV.Standards.standard_discrete, BMSZ.Counting.Continuation.AV.Flag.Roots.series_character}
+  \leanok
+  \uses{lem:av_weight_layer,thm:av_verma_pbw}
+  A basis of ordinary weight vectors exists on every submodule
+  and quotient of a module with such a basis. A finite series
+  with discrete factors then gives finite weight multiplicities
+  and computes the shifted character. In particular this holds
+  for the standard modules at all parameters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extract an independent spanning subfamily of weight vectors.
+  For a quotient use images of a weight basis. For a submodule
+  induct on the support of a vector in the ambient basis. If
+  two weights disagree on a Cartan element, subtract each of the
+  two scalar actions from its action. Each result has smaller
+  support, and their difference recovers a nonzero multiple of
+  the original vector. Finally apply exactness of individual
+  weight spaces to the layers, starting at zero.
+\end{proof}
+
+\begin{lemma}[Powers of an ad-nilpotent element]
+  \label{lem:av_ore_powers}
+  \lean{BMSZ.Counting.Continuation.AV.OrePowers.divide, BMSZ.Counting.Continuation.AV.OrePowers.cancel, BMSZ.Counting.Continuation.AV.OrePowers.bijective, BMSZ.Counting.Continuation.AV.OrePowers.clear, BMSZ.Counting.Continuation.AV.OrePowers.torsion, BMSZ.Counting.Continuation.AV.OrePowers.exact_iff, BMSZ.Counting.Continuation.AV.OrePowers.ad_from_finite_path, BMSZ.Counting.Continuation.AV.OrePowers.common_power, BMSZ.Counting.Continuation.AV.OrePowers.weak_cancel}
+  \leanok
+  If $f$ in a ring has locally nilpotent adjoint, then
+  its powers have common left multiples with every element
+  and satisfy weak right cancellation. On each left module
+  the Ore localization inverts $f$, clears denominators,
+  and has kernel precisely the $f$-power torsion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $d(x)=fx-xf$. If $d^k x=0$ then
+  $f^{k+n}x\in Af^n$. Moreover $xf^n=0$ implies
+  $f^{k+n}x=0$. Induct first on $k$ and then on $n$,
+  expanding $fx=xf+d(x)$. The term $xf$ has the
+  same commutator bound and the term $d(x)$ has a smaller
+  one. Apply the second assertion to a difference.
+  In the localization $f/1$ is a unit and multiplying a
+  fraction by its denominator gives its numerator over
+  one. The criterion for equality of two left fractions
+  gives the kernel and image tests, including $f$-torsion.
+\end{proof}
+
+\begin{theorem}[Root localization on the given module]
+  \label{thm:av_root_localization}
+  \lean{BMSZ.Counting.Continuation.AV.OrePowers.ore, BMSZ.Counting.Continuation.AV.OrePowers.root, BMSZ.Counting.Continuation.AV.OrePowers.nil_of_path, BMSZ.Counting.Continuation.AV.OrePowers.localization, BMSZ.Counting.Continuation.AV.OrePowers.root_localization}
+  \leanok
+  \uses{lem:av_ore_powers,lem:av_localized}
+  Let $\operatorname{ad}(f)$ be nilpotent on $\mathfrak g$.
+  Every complex $U$-module $M$ admits a homomorphism to
+  a module $N$ on which $f$ is bijective. Every vector
+  of $N$ enters the image after multiplication by a power
+  of $f$. The kernel is exactly the $f$-power torsion of $M$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $x\in U$ take the polynomial path with
+  coefficients $c_j$ and $c_0=x$ given by the adjoint action.
+  Its recurrence gives $d^j x=j!c_j$, which vanishes
+  above the degree. The preceding lemma constructs a left
+  Ore set. Take its module localization with the induced
+  $U$ and complex actions and the map $v\mapsto v/1$.
+\end{proof}
+
+\begin{lemma}[Restriction and rank of an exact sequence]
+  \label{lem:av_restrict_rank}
+  \lean{BMSZ.Counting.Continuation.AV.WeightSequence.four_term_rank, BMSZ.Counting.Continuation.AV.WeightSequence.injective_on, BMSZ.Counting.Continuation.AV.WeightSequence.surjective_on, BMSZ.Counting.Continuation.AV.WeightSequence.exact_on}
+  \leanok
+  Restricting compatible maps to subspaces preserves exactness
+  if each image vector in the chosen subspace has a preimage
+  in the preceding subspace. In $0\to A\to B\to C\to D\to0$
+  over a field, finiteness of $B,D$ implies finiteness of $C$
+  and $\dim A+\dim C=\dim B+\dim D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project the equalities of vectors in a subspace to the
+  original spaces, use exactness there and lift the preimage
+  into the required subspace. The kernel and range of the last
+  map are finite dimensional. Apply the first isomorphism
+  theorem and then add the two rank-nullity equalities.
+\end{proof}
