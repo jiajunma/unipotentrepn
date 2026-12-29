@@ -6165,6 +6165,7 @@ import CombUnipotent.AC.WitnessDimension
 import CombUnipotent.AC.TranslateUnion
 import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
+import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
