@@ -1,0 +1,135 @@
+\chapter{The invariant character for the six classical signatures}
+\label{chap:jams_classical_character}
+
+Issue \#449 identifies the central kernel in the matrix presentation of (2.1).
+We work with the indicated symmetric form in arbitrary dimension and the
+alternating form in even dimension. The full complex isometry group is used
+throughout the ideal test, including its other component in even orthogonal
+type.
+
+\begin{lemma}[The sign of an entry weight]
+  \label{lem:je_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.entryWeight_reflected, BMSZ.Theory.Paper.JAMS.Family.slot_weights_inj, BMSZ.Theory.Paper.JAMS.Family.positive_entry_strict}
+  \leanok
+  \uses{lem:jv_geometry, thm:jv_unique}
+  Reflecting a position across the anti-diagonal preserves its weight on the
+  Cartan. Distinct canonical positions have distinct weights. Every nonzero entry
+  in a positive weight vector occurs strictly above the diagonal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Opposite diagonal entries of every Cartan matrix have opposite signs.
+  Reflection therefore preserves their difference. The separating diagonal probes
+  distinguish the selected pairs. Evaluation on the strictly decreasing regular
+  diagonal forces the row index of a positive entry to precede the column index.
+\end{proof}
+
+\begin{theorem}[All positive roots with their multiplicities]
+  \label{thm:je_roots}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.positive_of_slot, BMSZ.Theory.Paper.JAMS.Family.slot_of_positive, BMSZ.Theory.Paper.JAMS.Family.positive_eq_slots}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.rho_eq_slots}
+  \leanok
+  \uses{lem:je_entries, thm:jv_witness, def:jr_roots}
+  The positive roots are exactly the differences indexed by the canonical
+  positions $S$. In particular
+  \[
+  \rho(H)=\tfrac12\sum_{(i,j)\in S}(H_{ii}-H_{jj}).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The prescribed upper entry vectors realize the positive roots attached to $S$.
+  Conversely a nonzero vector in a positive weight space has a nonzero upper
+  entry. Its weight is the corresponding difference, and passage to the canonical
+  pair preserves this weight. The orthogonal anti-diagonal exclusion accounts for
+  the missing fixed positions. Injectivity on $S$ allows the sum over the image
+  to be pulled back without repetitions. An empty set of positions gives the zero
+  sum.
+\end{proof}
+
+\begin{definition}[The full central character]
+  \label{def:je_character}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classicalChar}
+  \leanok
+  \uses{def:jn_form, def:jr_roots}
+  Let $\chi_l$ denote the character of the center furnished by the Harish-Chandra
+  theorem for the matrix flag at the functional $\nu_l$ of the leading
+  coordinates. The entries of $l$ encode twice these coordinates.
+\end{definition}
+
+\begin{lemma}[The cyclic central action]
+  \label{lem:je_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_relations_proper, BMSZ.Theory.Paper.JAMS.Family.neutral_character_on, BMSZ.Theory.Paper.JAMS.Family.neutral_character_orbit}
+  \leanok
+  \uses{def:je_character}
+  The relations for $\nu_l$ generate a proper left ideal and the center acts on
+  the cyclic vector by $\chi_l$. Equality of two full central characters is
+  equivalent to Weyl conjugacy of their functionals.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use properness of the relations and the central action in the proved center
+  theorem for the matrix roots. Apply its orbit comparison to the same character
+  system.
+\end{proof}
+
+\begin{theorem}[The kernel on the full invariant center]
+  \label{thm:je_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_verma, BMSZ.Theory.Paper.JAMS.Family.classical_verma_proper, BMSZ.Theory.Paper.JAMS.Family.classical_character_on}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_kernel_character}
+  \leanok
+  \uses{lem:je_central, thm:je_roots, thm:jn_shift, thm:jb_verma}
+  If the length of $l$ is $\lfloor n/2\rfloor$, the flag relations coincide with
+  the left ideal of the explicit upper matrix test. The quotient is nonzero. The
+  invariant kernel read on its cyclic vector is the kernel of $\chi_l$ restricted
+  to the invariant center.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The computed half sum identifies the scalar of each relation with $\nu_l-\rho$.
+  Apply the matrix presentation of the flag and transport properness and the
+  central character across this equality. An invariant element is central. Its
+  multiple of the cyclic vector vanishes exactly when its scalar does, since the
+  quotient is nonzero.
+\end{proof}
+
+\begin{theorem}[Annihilation on a given nonzero module]
+  \label{thm:je_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_annihilator_iff, BMSZ.Theory.Paper.JAMS.Family.classical_greatest, BMSZ.Theory.Paper.JAMS.Family.fixed_character_action}
+  \leanok
+  \uses{thm:je_kernel, thm:jf_action, thm:jf_greatest}
+  The two kernel descriptions give the same greatest proper stable two-sided
+  ideal. For a nonzero module the annihilation test is equivalent to the stable
+  part of its annihilator being this greatest ideal. Every invariant central
+  element $z$ then acts by $\chi_l(z)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Identify the two sets of stable ideals using equality of the kernels. The
+  greatest-ideal and stable-annihilator theorems give the two implications. For
+  the scalar calculation subtract $\chi_l(z)$ times the identity from $z$. The
+  difference belongs to the restricted kernel, hence to the annihilator. Apply
+  the given action.
+\end{proof}
+
+\begin{corollary}[All six admissible signatures]
+  \label{cor:je_signatures}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.signature_cyclic_ideal, BMSZ.Theory.Paper.JAMS.Family.signature_kernel_character, BMSZ.Theory.Paper.JAMS.Family.signature_greatest}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.signature_annihilator_iff, BMSZ.Theory.Paper.JAMS.Family.signature_character_action}
+  \leanok
+  \uses{thm:je_action, lem:jn_signature}
+  For a valid dual partition of the prescribed dimension, take $l$ to be its
+  doubled half-neutral list. All the conclusions above hold for each of the six
+  signatures on the given nonzero space.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The signature determines a symmetric or even-dimensional alternating form. The
+  dual orbit and dimension equalities give the exact length of the parameter.
+  Substitute those two proofs in the preceding results.
+\end{proof}
+
+The module action in this calculation is given. Constructing its differential
+on a smooth representation, checking the independent half-trace convention in
+the metaplectic row and retaining both genuine conditions are separate
+requirements of \#313.
