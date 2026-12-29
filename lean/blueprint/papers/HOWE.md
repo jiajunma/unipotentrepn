@@ -327,6 +327,46 @@ See the [row maps](../../CombUnipotent/Howe/IntegralRowMap.lean)
 and [twisted metric and dual](../../CombUnipotent/Howe/IntegralRowMetric.lean)
 for the application to extended paintings.
 
+## Compact Sobolev topology on unitary actions
+
+For [#198](https://github.com/jiajunma/unipotentrepn/issues/198) use the
+[trace Casimir](../../CombUnipotent/Howe/SobolevCasimir.lean) and the
+[energy equality](../../CombUnipotent/Howe/SobolevEnergy.lean) to
+[reduce derivatives to compact words](../../CombUnipotent/Howe/SobolevCommutation.lean).
+The [smoothing estimate](../../CombUnipotent/Howe/SobolevMoment.lean)
+retains an explicit derivative seminorm. The [comparison](../../CombUnipotent/Howe/SobolevComparison.lean)
+applied to the identity gives the [original smooth topology](../../CombUnipotent/Howe/SobolevTopology.lean)
+for the norm of any continuous invariant inner product. The argument
+requires a Casselman–Wallach action.
+
+The [dual comparison](../../CombUnipotent/Howe/SobolevInverse.lean)
+gives the [smooth pair](../../CombUnipotent/Howe/SobolevPair.lean) on a
+specified contragredient. See the [stage](../../CombUnipotent/Howe/SobolevStage.lean),
+[integral rows](../../CombUnipotent/Howe/SobolevRows.lean),
+[Theorem 7.5](../../CombUnipotent/Howe/SobolevInduction.lean) and
+[Theorem 7.12 and Lemma 10.6](../../CombUnipotent/Howe/SobolevDoubling.lean).
+The source must be genuine and unitarizable in the doubled applications.
+The set of all smooth vectors in the Hilbert completion is treated in
+[#215](https://github.com/jiajunma/unipotentrepn/issues/215).
+
+In [the strengthened unitary comparison](../../CombUnipotent/Howe/SobolevResidual.lean)
+the closed upper image gives Theorem 7.12(d) without a generation
+assumption. For [#215](https://github.com/jiajunma/unipotentrepn/issues/215)
+the [projection argument](../../CombUnipotent/Howe/CompactJetProjection.lean)
+approximates all compact derivatives together. The resulting
+[range theorem](../../CombUnipotent/Howe/CompactJetRange.lean)
+recovers even weak jets for a unitarizable Casselman–Wallach action.
+
+The [strong derivative equations](../../CombUnipotent/Howe/CompactJetStrong.lean)
+and [all mixed real directions](../../CombUnipotent/Howe/CompactJetDirections.lean)
+give the same space. This proves
+[the stage assertion for Casselman–Wallach actions](../../CombUnipotent/Howe/CompactJetStage.lean).
+It applies to the actual [matrix integral forms](../../CombUnipotent/Howe/CompactJetMetrics.lean)
+and [rows](../../CombUnipotent/Howe/CompactJetRows.lean). The weaker
+hypotheses of the general registered globalization are separate.
+The topology for nonunitary sources is tracked in
+[#219](https://github.com/jiajunma/unipotentrepn/issues/219).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

@@ -985,6 +985,37 @@
   since a second application of a generator undoes the first.
 \end{proof}
 
+\begin{lemma}[Singular vectors and root operators in a highest quotient]
+  \label{lem:av_singular_relations}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.borel_span, BMSZ.Counting.Continuation.AV.Flag.Roots.singular_relations}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.root_action, BMSZ.Counting.Continuation.AV.Flag.Roots.pair_action, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_steps}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.weight_after_string, BMSZ.Counting.Continuation.AV.StringOperator.nonnegative_integral, BMSZ.Counting.Continuation.AV.StringOperator.descending_weight_lt}
+  \leanok
+  \uses{lem:av_borel_sign,lem:av_simple_lowering,lem:av_root_string,lem:av_verma_generator}
+  In any module for the enveloping algebra, a weight vector of
+  weight $\mu$ killed by every positive root line satisfies all
+  the defining Verma relations at parameter $\mu+\rho$.
+  For a normalized pair of root operators $E,F$, first applying
+  $E^k$ and then $F^{k+m}$ shifts the Cartan weight by $-m\alpha$.
+  At an integral dominant weight the coroot value is a natural
+  number $m$. Subtracting $(m+1)\alpha$ strictly decreases the
+  real part on every Cartan direction with
+  $\operatorname{Re}\alpha(H)\ge 1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Cartan and the positive root lines span the Borel.
+  Indeed their span together with the negative lines is the whole
+  Lie algebra by the generalized weight decomposition. Independence
+  of the negative lines modulo the Borel gives the assertion.
+  The relations on a given vector form a linear subspace of the
+  Borel, so it suffices to test those spanning vectors.
+  Apply the module action to the Cartan and root brackets,
+  and apply the weight shift formula to the two powers in order.
+  A negative integer would violate dominance. The strict decrease
+  follows by multiplying the positive real part by $m+1$.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -4001,4 +4032,109 @@
   two formal characters. Apply injectivity and read each
   coordinate of the simple basis. For the final assertion
   first construct the system from the available Verma series.
+\end{proof}
+
+\begin{lemma}[Highest vectors in subquotients]
+  \label{lem:av_highest_modulo}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.BorelStable, BMSZ.Counting.Continuation.AV.Flag.BorelStable.highest, BMSZ.Counting.Continuation.AV.Flag.finite_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_modulo, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_interval}
+  \leanok
+  \uses{lem:av_borel_weight}
+  The image of a prescribed finite-dimensional Borel-stable
+  subspace in a quotient, when nonzero, contains a highest
+  vector with a lift in that subspace. Thus in a Borel-locally
+  finite module every strict interval of submodules contains
+  a vector which is highest modulo the lower endpoint.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lie's theorem to the image and identify its Borel
+  character by restriction to the Cartan. For the second
+  assertion intersect a finite-dimensional Borel space
+  containing a witness to strictness with the upper endpoint.
+\end{proof}
+
+\begin{lemma}[The centre on a subquotient]
+  \label{lem:av_central_action}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.central_on_verma, BMSZ.Counting.Continuation.AV.Flag.Roots.central_mod_verma}
+  \leanok
+  \uses{thm:av_normalized_centre}
+  The centre acts by the highest scalar on the whole Verma
+  module. A nonzero highest vector in a quotient has the
+  same central character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commute a central element past the generator of a cyclic
+  presentation. Apply the quotient map and use the defining
+  left ideal of the new vector to compare scalars.
+\end{proof}
+
+\begin{theorem}[A finite test for Verma submodules]
+  \label{thm:av_verma_length}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.interval_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.testSpace, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_testSpace, BMSZ.Counting.Continuation.AV.Flag.Roots.strict_test, BMSZ.Counting.Continuation.AV.Flag.Roots.verma_length}
+  \leanok
+  \uses{lem:av_highest_modulo,lem:av_central_action,thm:av_skeleton,thm:av_verma_pbw,thm:av_root_geometry}
+  Suppose equality of central characters detects Weyl orbits
+  as in \#29. For every $\nu$ the map from submodules of
+  $M(\nu)$ to subspaces of
+  $E=\sum_{w\in W} M(\nu)_{w\nu-\rho}$ given by intersection
+  with $E$ is strictly increasing. In particular $M(\nu)$
+  has finite length.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $U<V$ choose a highest vector in $V/U$. Its normalized
+  weight lies in $W\nu$ since the centre acts by the same
+  scalars as on $M(\nu)$. Project a representative to the
+  corresponding Cartan weight by an element of the enveloping
+  algebra which fixes that weight. The new representative
+  still lies in $V$ and its class is unchanged. Thus the
+  intersections are strictly ordered. The space $E$ is finite
+  dimensional by the monomial basis and finiteness of $W$,
+  which gives both chain conditions.
+\end{proof}
+
+\begin{lemma}[Enlargement by a highest quotient]
+  \label{lem:av_enlarge}
+  \lean{BMSZ.Counting.Continuation.AV.finite_comap_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_finite, BMSZ.Counting.Continuation.AV.Flag.Roots.enclose_finite, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_length}
+  \leanok
+  \uses{thm:av_verma_length,lem:av_highest_modulo}
+  Under the centre orbit criterion, every finite-dimensional
+  Borel-stable space lies in a submodule of finite length.
+  Thus every finitely generated module locally finite for the
+  Borel has finite length. No semisimplicity of the Cartan
+  action on the module is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix the stable space $W$. Choose a finite length submodule
+  $U$ with $U\cap W$ maximal. If $W$ is not contained in $U$,
+  take a vector of $W$ highest modulo $U$. The submodule it
+  generates in the quotient is an image of a Verma module,
+  hence has finite length. Its inverse image contradicts
+  maximality. For the last assertion choose $W$ containing a
+  finite generating set.
+\end{proof}
+
+\begin{theorem}[Existence of the enlarged highest weight category]
+  \label{thm:av_highest_existence}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.interval_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.labelled_layer, BMSZ.Counting.Continuation.AV.Flag.Roots.of_composition, BMSZ.Counting.Continuation.AV.Flag.Roots.composition, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_highest, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_existence}
+  \leanok
+  \uses{lem:av_enlarge,lem:av_series_unique,thm:av_skeleton}
+  The centre orbit criterion implies the full assertion of
+  \#32. For every simple skeleton the enlarged category has
+  labelled composition series with a unique multiset of
+  constituents. There is such a skeleton with the prescribed
+  standard objects.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At a covering pair $U<V$ choose a highest vector modulo
+  $U$. Its image in the simple module $V/U$ is nonzero,
+  hence cyclic, and identifies this module with one of the
+  chosen simples. Compose the quotient projection with that
+  identification to construct the layer. Traverse a
+  composition series of the underlying module and use the
+  uniqueness lemma. Apply the result to the simple skeleton
+  indexed by weights.
 \end{proof}

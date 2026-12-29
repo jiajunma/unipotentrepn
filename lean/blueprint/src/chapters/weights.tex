@@ -1085,6 +1085,33 @@ string. In the transposed diagram $\mu$ it is a column.
   on each even orthogonal factor.
 \end{proof}
 
+\begin{lemma}[The ranks of the actual two summands]
+  \label{lem:dual_block_ranks}
+  \lean{BMSZ.Counting.Neutral.restrict_rows_injective, BMSZ.Counting.Neutral.restrict_rows_surjective, BMSZ.Counting.Neutral.even_rows_size, BMSZ.Counting.Neutral.parity_size}
+  \lean{BMSZ.Counting.DualGroup.block_ranks}
+  \leanok
+  \uses{prop:neutral_parity_sums,prop:dual_summands,lem:dual_represents}
+  For every triple in the standard representation of a dual model
+  of rank $r$ there exist ranks $m,n$ with $m+n=r$ satisfying all
+  the dimension conditions for the bad and good factors in (6.12).
+  The assertion includes zero summands and the even-rank condition
+  on both quaternionic linear factors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intertwine the triple with a product of strings and restrict
+  to the rows of a given parity. The support criterion proves
+  injectivity, and extension by zero gives a preimage of every
+  tuple. The even rows therefore contribute an even total dimension.
+  In the quaternionic linear family the good dimension and the total
+  dimension are even. In the six bilinear families the even rows
+  occur on the good side for $B,M$ and on the bad side otherwise.
+  Subtract the known dimension parity from the total, allowing for
+  the residual line of $C,C^*$. Halving the two dimensions with
+  integer division now gives ranks with the required sum. In the
+  linear families the dimensions themselves are the ranks.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
@@ -1195,6 +1222,54 @@ string. In the transposed diagram $\mu$ it is a column.
   changes. Thus a single flip cannot preserve the $D$ orbit.
   In $M$ the entire $C$ group acts on a $D$ chamber. The
   coordinates are odd so the last entry, if present, is nonzero.
+\end{proof}
+
+\begin{lemma}[Dominant representatives on the two summands]
+  \label{lem:dual_choices}
+  \lean{BMSZ.Counting.DualGroup.block_choices, BMSZ.Counting.DualGroup.block_choice_exists}
+  \leanok
+  \uses{lem:dual_simultaneous,lem:dual_block_ranks,prop:root_choice}
+  In the Cartan frames of the two factors in (6.12), each
+  half-neutral class admits a dominant representative. It is unique
+  on the bad factor. On the good factor it is unique except in
+  positive metaplectic rank, where there are exactly two choices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ranks are available by Lemma~\ref{lem:dual_block_ranks}.
+  Take a compatible ambient frame and simultaneous lists. Apply
+  Proposition~\ref{prop:root_choice} to their Weyl orbits. On the
+  metaplectic good factor the doubled entries are odd and the
+  chamber has type $D$ inside an orbit of type $C$. Changing the
+  last sign gives a second representative precisely in positive rank.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 6.6 in the dual group]
+  \label{thm:dual_dominant}
+  \lean{BMSZ.Counting.Roots.append_at_sum, BMSZ.Counting.Roots.rename_sends, BMSZ.Counting.Roots.rename_weyl, BMSZ.Counting.Roots.append_conjugate, BMSZ.Counting.Roots.lex_of_fin_lt, BMSZ.Counting.Roots.append_dominant}
+  \lean{BMSZ.Counting.DualGroup.lemma_6_6, BMSZ.Counting.DualGroup.dominant_neutral_exists}
+  \leanok
+  \uses{lem:dual_choices,lem:dual_simultaneous,thm:root_dominant}
+  For any of the ten families, take the two factors of the given
+  triple and compatible reference frames as in (6.13). If $x/2,y/2$
+  are dominant representatives of their respective half-neutral
+  classes, then $(x\sqcup y)/2$ is dominant in the original ordered
+  coordinates and represents the adjoint class of $H/2$ in the
+  original dual group. This holds for every allowed choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:dual_simultaneous} supplies an initial pair of
+  lists with the corrected parities in (6.16), and identifies
+  their two Weyl orbits with the actual adjoint classes.
+  Theorem~\ref{thm:root_dominant} applies to the two replacements.
+  Reindex the disjoint sum in bad then good order. This carries
+  the lexicographic order to the standard order and preserves
+  each permutation and sign action, including the product of
+  signs in type $D$. The ambient equivalence of
+  Lemma~\ref{lem:dual_simultaneous} now gives the required
+  conjugacy of halves. Lemma~\ref{lem:dual_choices} and the
+  compatible frame construction supply all existence claims.
 \end{proof}
 
 \section{Split standard spaces}
