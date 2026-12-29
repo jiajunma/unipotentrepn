@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 37 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 263 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 264 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -314,6 +314,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACI | P1 | [#59](https://github.com/jiajunma/unipotentrepn/issues/59) | Prove independence of the algebraic cycle from the good filtration | — |
 | ACR | P1 | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) | Prove additivity, reduction and filtration independence for cycles with both central characters | [#59](https://github.com/jiajunma/unipotentrepn/issues/59) |
 | ACM | P1 | [#138](https://github.com/jiajunma/unipotentrepn/issues/138) | Compare the actual commutative lift and the good filtration bound on arbitrary central characters | [#56](https://github.com/jiajunma/unipotentrepn/issues/56), [#137](https://github.com/jiajunma/unipotentrepn/issues/137), [#55](https://github.com/jiajunma/unipotentrepn/issues/55), [#53](https://github.com/jiajunma/unipotentrepn/issues/53) |
+| WFSC | P1 | [#347](https://github.com/jiajunma/unipotentrepn/issues/347) | Recover the stabilizer representation from the symmetric branches of the induction family | [#241](https://github.com/jiajunma/unipotentrepn/issues/241), [#335](https://github.com/jiajunma/unipotentrepn/issues/335), [#336](https://github.com/jiajunma/unipotentrepn/issues/336), [#337](https://github.com/jiajunma/unipotentrepn/issues/337), [#338](https://github.com/jiajunma/unipotentrepn/issues/338) |
 | ACX | P1 | [#149](https://github.com/jiajunma/unipotentrepn/issues/149) | Induce good filtrations through exact Harish-Chandra sequences and add their cycles | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | ACP | P1 | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) | Send the symbol support of every good filtration into the PBW annihilator variety | [#171](https://github.com/jiajunma/unipotentrepn/issues/171), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) |
 | ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#190](https://github.com/jiajunma/unipotentrepn/issues/190), [#191](https://github.com/jiajunma/unipotentrepn/issues/191), [#192](https://github.com/jiajunma/unipotentrepn/issues/192) |
