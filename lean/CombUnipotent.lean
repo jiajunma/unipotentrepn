@@ -960,6 +960,14 @@ import CombUnipotent.Symmetric.MarkedBorelClassification
 import CombUnipotent.Symmetric.MarkedBorelProjection
 import CombUnipotent.Symmetric.MarkedBorelAbelian
 import CombUnipotent.Symmetric.MarkedBorelUniversal
+import CombUnipotent.Symmetric.MarkedRootAction
+import CombUnipotent.Symmetric.MarkedReductive
+import CombUnipotent.Symmetric.MarkedRootVector
+import CombUnipotent.Symmetric.MarkedPositiveRoots
+import CombUnipotent.Symmetric.MarkedCartanFlag
+import CombUnipotent.Symmetric.MarkedOrderedCartan
+import CombUnipotent.Symmetric.MarkedOrderTransport
+import CombUnipotent.Symmetric.MarkedOrderWeight
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -5539,6 +5547,12 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.PowerApproximation
+import CombUnipotent.Howe.SmallProfile
+import CombUnipotent.Howe.SmoothKernel
+import CombUnipotent.Howe.DyadicTail
+import CombUnipotent.Howe.DyadicBound
+import CombUnipotent.Howe.InducedTopology
 import CombUnipotent.Howe.CoordinateDerivative
 import CombUnipotent.Howe.MatrixJacobian
 import CombUnipotent.Howe.VariableOrbit

@@ -1116,3 +1116,85 @@ of the calculations below uses a regular section of an orbit map.
   and carry the integral monoids onto one another by
   Theorem~\ref{thm:hom_alg_order}.
 \end{proof}
+
+\section{Application to the geometric lift}
+
+\begin{lemma}[The cover with inverse vacuum]
+  \label{lem:hom_dual_cover}
+  \lean{BMSZ.Homogeneous.adjoint_polynomial, BMSZ.Homogeneous.dual_classical, BMSZ.Homogeneous.dual_ring}
+  \lean{BMSZ.Homogeneous.classicalOrder_bundle, BMSZ.Homogeneous.classicalOrder_inverse, BMSZ.Homogeneous.classicalOrder_rank}
+  \lean{BMSZ.Homogeneous.classicalComplex_bundle, BMSZ.Homogeneous.classicalComplex_order, BMSZ.Homogeneous.orbitBundles}
+  \lean{BMSZ.Homogeneous.onOrbit, BMSZ.Homogeneous.classicalOrder, BMSZ.Homogeneous.classicalComplex}
+  \leanok
+  \uses{prop:hom_cover_coords,cor:hom_matrix_bundle,prop:hom_complex_order}
+  Inverting the vacuum character preserves the class of covers
+  of Theorem~\ref{thm:hom_cover} and the coordinate algebra.
+  Evaluation on each classical orbit gives the order isomorphisms
+  above, both with the original vacuum and with its inverse.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invert the matrix variable by the bilinear adjoint in a
+  polynomial for the square character. The same substitution
+  applies to a polynomial vacuum. In the other case the central
+  involution is its own inverse. Faithfulness follows by comparison
+  at the inverse group elements. The two vacuum coordinates are
+  interchanged. The orbit coordinates depend only on the matrix.
+  Apply the comparison on the resulting family of orbits.
+\end{proof}
+
+\begin{proposition}[The fibre formula in (4.18)--(4.19)]
+  \label{prop:hom_transfer}
+  \lean{BMSZ.Homogeneous.transfer_at, BMSZ.Homogeneous.transfer_mono, BMSZ.Homogeneous.transfer_positive}
+  \lean{BMSZ.Homogeneous.transfer_formula, BMSZ.Homogeneous.transferComplex_tmul, BMSZ.Homogeneous.transferComplex_actual}
+  \lean{BMSZ.Homogeneous.transferComplex_order, BMSZ.Homogeneous.transfer, BMSZ.Homogeneous.transferComplex}
+  \lean{BMSZ.Homogeneous.summand_iff, BMSZ.Homogeneous.JointQuotient, BMSZ.Homogeneous.OrbitSummand}
+  \lean{BMSZ.Homogeneous.transfer_generators, BMSZ.Homogeneous.OnOrbitBundles, BMSZ.Homogeneous.summand_nonneg}
+  \lean{BMSZ.Homogeneous.generator_nonneg, BMSZ.Homogeneous.monotone_on_generators, BMSZ.Homogeneous.transfer_on_generators}
+  \leanok
+  \uses{lem:hom_dual_cover,thm:hom_alg_order}
+  Consider a homomorphism on the integral stabilizer groups
+  with the inverse vacuum on the target. On every source
+  generator, the joint quotient formula is equivalent to the
+  formula on algebraic bundles after conjugating the map by
+  evaluation. Each empty incidence contributes zero. At each
+  nonempty incidence the same class must work at every joint
+  point. A homomorphism satisfying this formula preserves the
+  positive monoid and the order, also after extension of scalars.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the associated bundle for a target representation and its
+  fibre for the reverse operation. The quotient map retains its
+  kernel, surjectivity and equivariance with the two prescribed
+  vacuum factors. Apply the ordered isomorphism to the sum over
+  target points. Every nonempty summand is the class of an
+  actual bundle, hence nonnegative. Sum and use generation of
+  the monoid. The complex extension maps the image of the
+  integral monoid into the corresponding image.
+\end{proof}
+
+\begin{proposition}[Reduction of the geometric map obligation]
+  \label{prop:hom_transfer_reduction}
+  \lean{BMSZ.Homogeneous.geometric_criterion, BMSZ.Homogeneous.transfer_reduced, BMSZ.Homogeneous.transfer_layers}
+  \leanok
+  \uses{prop:hom_transfer}
+  Under the cover, vacuum square, regular descent and nonempty
+  shape hypotheses of \texttt{AC.GeometricMap}, it suffices to
+  construct a single homomorphism satisfying the formula on
+  generators and agreeing with the joint table on every reduced
+  finite module. These two requirements are also necessary.
+  The induced bundle identities apply to every finite sum of
+  ideal layers.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Necessity follows by restriction. Positivity follows from
+  Proposition~\ref{prop:hom_transfer}. Each successive ideal
+  layer is reduced for this purpose and inherits the rational
+  action. Apply the reduced formula to the individual layers
+  and add, using \texttt{AC.ReducedFormula.layers}. Transport
+  the identities by the two order isomorphisms. Construction
+  of the homomorphism and verification of the reduced formula
+  remain in issue~56.
+\end{proof}
