@@ -1182,6 +1182,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS8 | 0a1f0042d1 | 7 | 19 | The integral full-stabilizer cycle reads the common supported class on each partition bound. This step assumes the common class and a bound on one module. Fresh jobs 4894321 and 4894489, paired sources 4894524 and ledger 4894801. |
 | RS9 | d9c3201ba1 | 5 | 9 | Under a nilpotent bound at the ordinary origin the two specializations agree on support and each integral mixed top class. Uses a surjective compact cover. Fresh job 4894489, paired sources 4894682 and ledger 4894803. |
 | RS10 | b3f60356b7 | 6 | 12 | Projection to each full stabilizer reads all the ideal layers, including the nonreduced contribution. Joint detection applies to the integral mixed class. Fresh job 4894489, paired sources 4894791 and ledger 4894799. |
+| RS10B | 7a2fd6919b | 2 | 3 | One integral cycle realizes both layer sums and homogeneous bundle classes in the common closure. The two-parameter model is still required. Fresh worker 4894839, paired sources 4894938, ledger 4895274. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
