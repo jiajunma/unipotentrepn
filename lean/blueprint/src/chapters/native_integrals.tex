@@ -471,8 +471,10 @@ arbitrary positive constants.
   $\mu$ satisfies $\mu>\nu_{s'}^+-N$. Then (6.9) is unitarizable.
   The conclusion holds on the quotient of any prescribed
   realization of (6.7) with that pairing and any Haar normalization.
-  For an independently specified pairing the same conclusion
-  holds under the generation hypothesis of the comparison lemma.
+  With an independently specified pairing one may apply the
+  comparison lemma under its generation hypotheses.
+  Theorem~\ref{thm:native_prescribed} below proves the conclusion
+  for every prescribed contragredient.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -1289,4 +1291,243 @@ estimate controlled by the original topology of $x$ alone.
   Thus at least one compact translate is integrable on $G^2$.
   Translate $t$ back using left invariance and set $t=gh$.
   This permits the positive witness argument at $N=\nu'$.
+\end{proof}
+
+\begin{lemma}[A separating family of coefficients]
+  \label{lem:native_gram_separation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.coefficient_tests}
+  \leanok
+  \uses{def:native_category,lem:native_admissible}
+  Suppose $J$ pairs the Casselman--Wallach representations
+  $(\pi,E)$ and $(\sigma,V)$ of $G=G_{s'}$. There is a finite
+  subset $S\subset V$ such that for every nonzero $x\in E$
+  some $g\in G$ and $v\in S$ satisfy $J(\pi(g)x,v)\ne0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take generators of the finite length Harish-Chandra module
+  of $V$. For fixed $x$ the common kernel in $V$ of all
+  $J(\pi(g)x,\cdot)$ is closed and stable under $G$. Testing
+  each derivative against the same functionals shows stability
+  under the real infinitesimal action. If the common kernel
+  contains the generators, it contains all compact-finite vectors
+  and thus all of $V$. Separation then gives $x=0$.
+\end{proof}
+
+\begin{lemma}[Square-integrable coefficients]
+  \label{lem:native_gram_bound}
+  \lean{BMSZ.Analysis.Positive.CoefficientGram.Integrated.weighted, BMSZ.Analysis.Positive.CoefficientGram.exists_unitary, BMSZ.Analysis.Positive.CoefficientGram.Integrated}
+  \lean{BMSZ.Analysis.Positive.CoefficientGram.atPoint, BMSZ.Analysis.Positive.CoefficientGram.integrate, BMSZ.Analysis.Positive.CoefficientGram.Integrated.diagonal}
+  \lean{BMSZ.Analysis.Positive.CoefficientGram.Integrated.unitary, BMSZ.Analysis.Positive.CoefficientGram.product, BMSZ.Analysis.Positive.CoefficientGram.pair}
+  \lean{BMSZ.Analysis.Positive.CoefficientGram.size, BMSZ.Analysis.Positive.CoefficientGram.product_self, BMSZ.Analysis.Positive.CoefficientGram.size_nonneg}
+  \lean{BMSZ.Analysis.Positive.CoefficientGram.size_pos, BMSZ.Analysis.Positive.CoefficientGram.size_cont, BMSZ.Analysis.Positive.CoefficientGram.product_cont}
+  \lean{BMSZ.Analysis.Positive.CoefficientGram.constant, BMSZ.Analysis.Positive.CoefficientGram.constant_nonneg, BMSZ.Analysis.Positive.CoefficientGram.estimate}
+  \leanok
+  \uses{lem:native_gram_separation}
+  With $S$ as above, assume
+  $|J(\pi(g)x,v)|\leq Dp(x)q(v)f(g)$, where $p,q$ are continuous
+  seminorms and $f$ is nonnegative with integrable square. Then
+  \[
+    F(x,y)=\int_G\sum_{v\in S}
+      \overline{J(\pi(g)x,v)}J(\pi(g)y,v)\,dg
+  \]
+  is a continuous invariant inner product. If $Z$ is continuous
+  and nonnegative and $f(g)f(gt)Z(t)$ is integrable on $G^2$, then
+  $\int_G Z(t)|F(x,\pi(t)x)|\,dt\leq C p(x)^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $C_0=\sum_{v\in S}(Dq(v))^2$. The sum in the integral
+  is bounded in absolute value by $C_0p(x)p(y)f(g)^2$.
+  On the diagonal it is nonnegative and, for $x\ne0$, positive
+  on a nonempty open set. Haar measure is positive there.
+  Right translation gives invariance. In the second estimate
+  bound the two factors at $g$ and $gt$, respectively. Fubini
+  yields $C=C_0\int_{G^2} f(g)f(gt)Z(t)\,dg\,dt$.
+\end{proof}
+
+\begin{lemma}[Both signs of the overconvergence witness]
+  \label{lem:native_all_diagonal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_le_spherical, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped_convolution, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.positive_diagonal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.unitary_diagonal}
+  \leanok
+  \uses{lem:native_diagonal,lem:native_spherical_convolution,lem:native_gram_bound,lem:native_damped}
+  Assume $N\geq \nu_{s'}^+$, unitarizability of $\pi$ and
+  Definition 6.14 for $J$. There is a continuous invariant inner
+  product $F$ with the estimate of Lemma~\ref{lem:native_diagonal}
+  for every pair $(x,v)$ satisfying $F(x,y)=J(y,v)$ for all $y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $\mu\leq0$ use the given inner product and
+  Lemma~\ref{lem:native_diagonal}. For $\mu>0$ choose
+  $0<\eta<\mu$ and take $f=B_\eta$. Lemma~\ref{lem:native_damped}
+  gives both the coefficient estimate and integrability of $f^2$
+  and $f\Xi$. The dimension inequality implies $Z_N\leq C\Xi$,
+  even when $N=\nu'$. Apply Lemma~\ref{lem:native_spherical_convolution}
+  and then Lemma~\ref{lem:native_gram_bound} with $Z=Z_N$.
+\end{proof}
+
+\begin{lemma}[Vectors represented by both pairings]
+  \label{lem:native_common}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.compact_forward, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.first_dense, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.second_dense}
+  \lean{BMSZ.Analysis.Positive.Matching.domain, BMSZ.Analysis.Positive.Matching.first, BMSZ.Analysis.Positive.Matching.second}
+  \lean{BMSZ.Analysis.Positive.Matching.represents, BMSZ.Analysis.Positive.Matching.first_injective, BMSZ.Analysis.Positive.Matching.stable}
+  \lean{BMSZ.Analysis.Positive.Matching.action, BMSZ.Analysis.Positive.Matching.first_action, BMSZ.Analysis.Positive.Matching.strong}
+  \leanok
+  \uses{lem:native_admissible,lem:native_conjugate,lem:quotient_dual_finite}
+  For a continuous invariant inner product $F$ equip
+  \[
+    W=\{(x,\bar v)\in E\times\bar V\mid
+      F(x,y)=J(y,v)\ \text{for every }y\in E\}
+  \]
+  with the induced topology. The maps $i(x,\bar v)=x$ and
+  $j(x,\bar v)=v$ are continuous and equivariant, the first linear
+  and injective, the second conjugate linear. Both have dense range.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invariance of $F$ and adjointness for $J$ give stability and
+  the restricted action is strongly continuous. Separation of
+  $V$ gives injectivity of $i$. Each compact-finite vector of
+  either dual is reproduced by a continuous compact kernel.
+  Compact integration on the complete spaces and admissibility
+  of $E$ identify the resulting functionals for the other pairing.
+  Thus both images contain the respective compact-finite vectors.
+  Their density proves the assertion.
+\end{proof}
+
+\begin{lemma}[Positivity on the common domain]
+  \label{lem:native_common_positive}
+  \lean{BMSZ.Analysis.Positive.Matching.restricted, BMSZ.Analysis.Positive.Matching.restricted_unitary, BMSZ.Analysis.Positive.Matching.tensor}
+  \lean{BMSZ.Analysis.Positive.Matching.tensor_pure, BMSZ.Analysis.Positive.Matching.pull, BMSZ.Analysis.Positive.Matching.pull_form}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Overconvergent.matching, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_matching}
+  \leanok
+  \uses{lem:native_common,thm:native_unitary,lem:native_all_diagonal}
+  Let $T$ be the given oscillator space and $B$ the integral
+  of (6.8). Write $I=i\widehat\otimes 1$ and
+  $J_0=j\widehat\otimes\mathrm{conj}$, with oscillator
+  conjugation on the second factor. Under the hypotheses of
+  Lemma~\ref{lem:native_all_diagonal}, the pairing
+  $(u,z)\mapsto B(Iu,z)$ on $(W\widehat\otimes T)\times
+  (V\widehat\otimes T)$ gives an invariant inner product on
+  its left radical quotient. On representatives it is
+  $(u,v)\mapsto B(Iv,J_0u)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the left seminorm and the pointwise integrand with
+  $I$. The resulting integral is the pullback of $B$. The same
+  overconvergence witness works for $J(i\,\cdot,\cdot)$.
+  Its realization via $j$ is the pullback of $F$ via $i$,
+  positive definite by injectivity. Apply the positive integral
+  criterion using the dense image of $j$.
+\end{proof}
+
+\begin{lemma}[Extension in the original projective topology]
+  \label{lem:native_common_extension}
+  \lean{BMSZ.Analysis.Positive.Matching.controlled_continuous, BMSZ.Analysis.Positive.Matching.extend_dense, BMSZ.Analysis.Positive.Matching.extend_tensor}
+  \lean{BMSZ.Analysis.Positive.Matching.extend_completed}
+  \leanok
+  \uses{lem:tensor_gauge,lem:tensor_map}
+  Let $i:W\to E$ be continuous, linear and injective with dense
+  range. Let $H$ be a Hilbert space. Suppose a continuous linear
+  map $L:W\widehat\otimes T\to H$ satisfies
+  $\|L(w\otimes y)\|\leq p(iw)q(y)$ with continuous seminorms on
+  $E$ and $T$. Then some continuous linear map
+  $A:E\widehat\otimes T\to H$ satisfies $AI=L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For fixed $y$ extend from the dense subspace $i(W)$ using
+  completeness of $H$. The seminorm inequality passes to the
+  limit. Density gives linearity in $y$. The projective gauge of
+  $p,q$ bounds the resulting map on the algebraic tensor product,
+  so it extends continuously to the completion. The identity
+  $AI=L$ follows on pure tensors and then by continuity.
+  This proof only uses injectivity before tensoring.
+\end{proof}
+
+\begin{lemma}[The original left radical]
+  \label{lem:native_common_radical}
+  \lean{BMSZ.Analysis.Positive.Matching.identify_kernel, BMSZ.Analysis.Positive.Matching.unitary_of_dense}
+  \leanok
+  \uses{lem:native_common_positive,lem:native_common_extension}
+  Suppose $I$ and $J_0$ have dense range in $X$ and $Y$,
+  respectively. Let $B:X\times Y\to\mathbb C$ be a continuous
+  bilinear form. If $A:X\to H$ is continuous and linear and
+  $\langle AIu,AIv\rangle=B(Iv,J_0u)$ for every $u,v$, then
+  $\ker A$ equals the left radical of $B$. Consequently $A$
+  induces a continuous inner product on the quotient. Invariance
+  under a continuous linear action can be tested on $Iu,Iv$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $u$ and use density on the left to obtain
+  $\langle AIu,Ax\rangle=B(x,J_0u)$. If $x$ lies in the left
+  radical, density on the left again gives $\|Ax\|^2=0$.
+  Conversely if $Ax=0$, density on the right gives $B(x,Y)=0$.
+  The induced map into $H$ is injective and continuous in the
+  quotient topology. Use density in both variables for invariance.
+\end{proof}
+
+\begin{lemma}[Descent of the positive quotient map]
+  \label{lem:native_common_descent}
+  \lean{BMSZ.Analysis.Positive.Matching.PureMajorant.complete, BMSZ.Analysis.Positive.Matching.PureMajorant.descend, BMSZ.Analysis.Positive.Matching.descend_lift}
+  \lean{BMSZ.Analysis.Positive.Matching.PureMajorant, BMSZ.Analysis.Positive.Matching.pure_majorant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.rate_at_source}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.oscillator_diagonal}
+  \leanok
+  \uses{thm:native_oscillator,lem:native_all_diagonal,lem:native_common_positive,lem:native_common_extension,lem:native_common_radical}
+  Use the form of Lemma~\ref{lem:native_all_diagonal}.
+  The inner product of Lemma~\ref{lem:native_common_positive}
+  induces a continuous invariant inner product on the original
+  quotient of $E\widehat\otimes T$ by the left radical of $B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map $W\widehat\otimes T$ into the Hilbert completion of its
+  positive quotient and denote the map by $L$. At $(1,g)$ the
+  mixed term in the oscillator estimate vanishes. Adding the
+  two oscillator seminorms after conjugating the second gives
+  a continuous seminorm $q$ such that
+  \[
+    \|L(w\otimes y)\|^2
+      \leq q(y)^2\int_G Z_N(g)|F(iw,\pi(g)iw)|\,dg
+      \leq C p(iw)^2 q(y)^2 .
+  \]
+  Absorb $\sqrt C$ into $p$. The extension lemma gives $A$
+  with $AI=L$. Both tensor maps have dense range by density on
+  the factors. The radical lemma applies since the pullback
+  inner product is $B(Iv,J_0u)$. The target group acts on the
+  oscillator factor and commutes with $I$. Thus invariance on
+  the common domain descends to the given quotient.
+\end{proof}
+
+\begin{theorem}[JAMS 6.15 for a prescribed contragredient]
+  \label{thm:native_prescribed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.unitary_matching_form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.unitary_prescribed_dual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.unitary_contragredient}
+  \leanok
+  \uses{lem:native_all_diagonal,lem:native_common_descent,prop:native_integral_radicals}
+  Fix a normalized classical dual pair and any Haar measure.
+  Let $(\pi,\sigma,J)$ be a Casselman--Wallach contragredient
+  pair on the source. Assume $\pi$ is unitarizable,
+  $N\geq\nu_{s'}^+$ and $J$ is $\mu$-bounded for some
+  $\mu>\nu_{s'}^+-N$. For every integral (6.8) extending (6.7)
+  the quotient (6.9) is unitarizable. A single integral gives
+  the projection and both contragredient quotients of corrected
+  Proposition 6.12, the corrected estimate for every ordinary
+  convergence witness, and the invariant inner product.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemmas~\ref{lem:native_all_diagonal} and
+  \ref{lem:native_common_descent} to the prescribed integral.
+  The resulting form $K$ satisfies $K([Iu],[Iv])=B(Iv,J_0u)$.
+  Overconvergence implies ordinary convergence. Hence
+  Proposition~\ref{prop:native_integral_radicals} supplies an
+  integral for which each ordinary witness $\lambda$ with
+  $D=N+\lambda-\nu'>0$ gives order $N'-\nu-L(D)$.
+  Throughout, $J$ is unchanged. No generation hypothesis on
+  either representation or closure theorem for unpaired full
+  lifts is required. The proof includes rank zero.
 \end{proof}
