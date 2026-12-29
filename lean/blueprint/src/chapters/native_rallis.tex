@@ -3949,3 +3949,69 @@ of coinvariants have the Hausdorff quotient topology.
   character. The numerical lower estimate is still required for
   the unconditional equality in Lemma 10.6.
 \end{proof}
+
+\begin{lemma}[From regular descent to the integral radical]
+  \label{lem:native_rallis_actual_leg}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.regular_power}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.assigned_of_power, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.padded_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.determinant_power}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.genuine_lift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.measured_le}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.leg, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.twisted}
+  \leanok
+  \uses{lem:native_rallis_boundary_support,lem:native_rallis_deck_twist}
+  Use the cover data and continuous oscillator on a regular descent
+  of Section 10.1. Suppose the source has an assigned class on the
+  smaller orbit. The full lift has a good filtration annihilated
+  on its symbols by a power of the target ideal. For each matrix
+  integral with its open equivariant projection, the radical
+  quotient has an assigned class bounded above by the full class.
+  The source can be twisted by either prescribed determinant test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The source filtration supplies both algebraicity and an ideal
+  power bound. Choose coordinates on the polarization and pair
+  its inclusion with the bilinear adjoint. The Fock comparison
+  for this pair of maps uses the original moment descent, including
+  its possible extra first column. The target deck action and
+  the ideal bound give the full assignment. The integral kernel
+  is closed by continuity of its pairing. Apply exactness to the
+  given open projection and use positivity for its kernel.
+  The determinant tests preserve the source support and are
+  trivial on the deck kernel.
+\end{proof}
+
+\begin{theorem}[Actual classes with arbitrary source multiplicities]
+  \label{thm:native_rallis_actual_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.first_classes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.next_classes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.measured_classes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.second_classes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.assigned_section_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.assigned_section_readings}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.mixed_measurements}
+  \leanok
+  \uses{lem:native_rallis_actual_leg,thm:native_rallis_boundary_sections,thm:native_rallis_deck_outputs}
+  Take the rows of Lemma 10.6, an assigned source and its
+  contragredient pair. Every choice of the two iterated integrals
+  has a unique family of assigned second classes. At the ordinary
+  margin $\mu>-\kappa-1$, every choice of the normalized sections
+  has weak readings independent of the good filtration. Their sum
+  is the sum of the weak images of the second classes. For a source
+  with mixed central signs and the source ideal power bound, the
+  same sum uses the sections of its genuine part and the original
+  integrals.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the previous lemma to the twisted source and again to
+  the first radical quotient. Identify the second descent by
+  padding the prescribed list and use uniqueness on each actual
+  quotient. In the dense cases the section jets give the
+  differential. Read the cycles through the isomorphism in
+  Theorem 7.12. In type $C^*$ use exactness and the strict rank
+  gap for the smaller quotient. There is a single character in
+  this case. Equivariance identifies the readings on any other
+  good filtration. Finally project the bounded mixed source and
+  transport the second classes by the two radical isomorphisms.
+  This proves existence and the common sum independently of the
+  lower estimate for the induced cycle.
+\end{proof}

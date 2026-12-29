@@ -1661,3 +1661,85 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   with $x^jv$ of sign $a$ in the level and $B(v,x^jv)\ne0$.
   This contradicts the null condition on $P$.
 \end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.quaternionic_ordinary, BMSZ.Orbit.Eigenflag.permitted_second}
+  \lean{BMSZ.Orbit.Eigenflag.exceptional_multipliers, BMSZ.Orbit.Eigenflag.cartan_exchange_iff}
+  \leanok
+  \uses{lem:eigenflag_split,thm:signed_induction}
+  For a permitted source in any of the six rows, $L$
+  interchanges the flags in an exceptional fibre exactly
+  when the bottom pair at length $j+1$ is $(1,1)$.
+  Neither quaternionic row has an exceptional fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In either quaternionic row $\kappa$ and the number of
+  source rows are even. In the other rows $\epsilon\eta=1$.
+  In an exceptional case $\epsilon(-1)^j=1$ by
+  Corollary~\ref{cor:eigenflag_gap}, hence $\eta(-1)^j=1$
+  as well. Apply Lemmas~\ref{lem:eigenflag_grades}
+  and~\ref{lem:eigenflag_split}.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_opposite}
+  \lean{BMSZ.Orbit.Eigenflag.opposite, BMSZ.Orbit.Eigenflag.fixed_choice}
+  \leanok
+  \uses{thm:eigenflag_count}
+  Say $Q$ is the opposite choice to $P$ if both are flags
+  over the same matrix and they exhaust its fibre.
+  Write $F_L(x)$ for the set of flags $P$ such that
+  $LQ=P$ for an opposite choice $Q$.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_iff, BMSZ.Orbit.Eigenflag.fixed_choice_iff}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_count, BMSZ.Orbit.Eigenflag.split_sign_iff, BMSZ.Orbit.Eigenflag.marked_count}
+  \leanok
+  \uses{def:eigenflag_opposite,thm:eigenflag_cartan}
+  On an ordinary fibre $|F_L(x)|=1$. On an exceptional
+  fibre it equals two for the pair $(1,1)$ and zero for
+  either of the other pairs. These are the unmarked
+  bottom signs of (9.8).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The opposite choice is the same flag on a singleton and
+  the other flag on a pair. Since $L^2$ acts trivially on
+  planes, $LQ=P$ is equivalent to $Q=LP$. In the second
+  case we therefore need $LP\ne P$. Theorem~\ref{thm:eigenflag_cartan}
+  gives the test independently of $P$. The two dimensions
+  are read from the marked diagram by forgetting its markings.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_term}
+  \lean{BMSZ.Orbit.Eigenflag.multiplicity_eq, BMSZ.Orbit.Eigenflag.exceptional_term, BMSZ.Orbit.Eigenflag.term_count}
+  \lean{BMSZ.Orbit.Eigenflag.signed_term_count, BMSZ.Orbit.Eigenflag.signed_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_fixed,thm:signed_induction,thm:induction_cycle}
+  Suppose $E$ is permitted and $x\in\mathfrak p$ is nilpotent
+  with the signed diagram of an allowed term $D$ of $E$.
+  For every integral cycle $m$ over the source shape with
+  prescribed signature,
+  \[
+      (\operatorname{Ind}_{\kappa}m)(D)=m(E)\,|F_L(x)|
+  \]
+  for the combinatorial induction of (9.36)--(9.38).
+\end{corollary}
+\begin{proof}
+  \leanok
+  The columns read from the primitive pieces coincide with
+  those of the allowed term, even with trailing zero rows.
+  For positive odd excess the length-one pair is $(1,1)$.
+  For negative odd excess the length-two pair is $(1,1)$,
+  independently of the corrected truncation in (9.37).
+  Theorem~\ref{thm:eigenflag_fixed} gives precisely the
+  coefficient of Theorem~\ref{thm:induction_cycle}.
+  This calculation concerns the central flags. It leaves the
+  opposite eigenspace limit and the local length of each
+  surviving branch to be proved in the family.
+\end{proof}
