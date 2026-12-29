@@ -2611,3 +2611,56 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   and $e$ is surjective. Compare the coefficients of $\epsilon$
   and use injectivity of $v$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_chart_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.chart_projection, BMSZ.Orbit.Eigenflag.ChartSpace, BMSZ.Orbit.Eigenflag.chart_matrix, BMSZ.Orbit.Eigenflag.chart_scalar, BMSZ.Orbit.Eigenflag.chart_graph, BMSZ.Orbit.Eigenflag.chart_lift}
+  \lean{BMSZ.Orbit.Eigenflag.middle_linear, BMSZ.Orbit.Eigenflag.chart_middle, BMSZ.Orbit.Eigenflag.chart_minors}
+  \lean{BMSZ.Orbit.Eigenflag.chart_isotropic, BMSZ.Orbit.Eigenflag.chart_eigen, BMSZ.Orbit.Eigenflag.chart_tangent}
+  \leanok
+  \uses{lem:eigenflag_vector_value,thm:eigenflag_graph_incidence}
+  Fix $x\in\mathfrak g$ and a $\kappa$-plane $P$.
+  Every centered dual point of the vanishing ideal of the graph
+  incidence gives a solution $(A,s,w)$ of the linearized
+  incidence equations. In particular the dual middle map has
+  constant term $\pi x^i|_{P^\perp}$ and coefficient of $\epsilon$
+  \[
+     \pi\left(\sum_{a+b=i-1} x^a A x^b + x^iG-Fx^i\right)
+       \big|_{P^\perp},
+     \qquad F=F(w),\quad G=-F^\ast .
+  \]
+  The sum for $i=0$ is empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displacements of the two frames are linear in the graph
+  coordinate. Differentiate the null equation and the eigenvalue
+  equation by the product rule. The mixed pairing has zero
+  variation by bilinear adjunction. For the middle map apply the
+  same rule to $(1-F)Y^i(1+G)$, then restrict and project.
+  The rank test gives all the required dual minors since each
+  determinant vanishes at every ordinary point of the incidence.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_chart_separation}
+  \lean{BMSZ.Orbit.Eigenflag.chart_unique, BMSZ.Orbit.Eigenflag.chart_separation}
+  \leanok
+  \uses{lem:eigenflag_chart_tangent,lem:eigenflag_linear_model,thm:eigenflag_differential,cor:eigenflag_completed_chart}
+  At each admissible flag over the induced top columns, assume
+  the parity of the form agrees with the induction rule and
+  $0<\kappa$ with second source column at most $\kappa$.
+  Let $p$ be any projection onto $[\mathfrak g,x]$ restricting
+  to the identity there. The coordinate polynomials of $(pA,s)$
+  separate all centered dual points of the reduced incidence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equality of the polynomial values implies equality of $pA$
+  and $s$ on the two directions. By the preceding lemma both
+  directions solve the linearized equations. Uniqueness in the
+  differential theorem identifies their matrix and plane
+  components. Since each dual point is centered, its direction
+  determines the entire tuple. This verifies the separation
+  hypothesis of the completed chart theorem.
+\end{proof}

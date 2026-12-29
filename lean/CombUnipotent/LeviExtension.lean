@@ -236,3 +236,7 @@ import CombUnipotent.Orbit.Eigenflag.VectorValue
 import CombUnipotent.Orbit.Eigenflag.BilinearValue
 import CombUnipotent.Orbit.Eigenflag.OperatorValue
 import CombUnipotent.Orbit.Eigenflag.LinearModel
+import CombUnipotent.Orbit.Eigenflag.ChartValues
+import CombUnipotent.Orbit.Eigenflag.ChartMinors
+import CombUnipotent.Orbit.Eigenflag.ChartTangent
+import CombUnipotent.Orbit.Eigenflag.ChartSeparation
