@@ -2637,6 +2637,15 @@ import CombUnipotent.Theory.JAMSCompactProductsIdentities
 import CombUnipotent.Theory.JAMSSignedContraction
 import CombUnipotent.Theory.JAMSCompactContraction
 import CombUnipotent.Theory.JAMSCompactScalar
+import CombUnipotent.Theory.JAMSSymplecticReality
+import CombUnipotent.Theory.JAMSSymplecticRealityProofs
+import CombUnipotent.Theory.JAMSSymplecticRealityIdentities
+import CombUnipotent.Theory.JAMSQuaternionReality
+import CombUnipotent.Theory.JAMSQuaternionSkew
+import CombUnipotent.Theory.JAMSQuaternionBounds
+import CombUnipotent.Theory.JAMSQuaternionBoundsProofs
+import CombUnipotent.Theory.JAMSQuaternionBoundsIdentities
+import CombUnipotent.Theory.JAMSQuaternionCompact
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
 import CombUnipotent.Theory.JAMSCommonWeightIdentities
