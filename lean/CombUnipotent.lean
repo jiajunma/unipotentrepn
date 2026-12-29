@@ -7702,6 +7702,14 @@ import CombUnipotent.AC.ReesSpecialSupport
 import CombUnipotent.AC.ReesSpecialPoints
 import CombUnipotent.AC.ReesPuncturedSupport
 import CombUnipotent.AC.ReesClosedLimit
+import CombUnipotent.AC.ReesPolynomialOperator
+import CombUnipotent.AC.ReesPolynomialIntertwine
+import CombUnipotent.AC.ReesPolynomialPoint
+import CombUnipotent.AC.ReesFiniteSpan
+import CombUnipotent.AC.ReesProjectionPoints
+import CombUnipotent.AC.ReesScalarLocus
+import CombUnipotent.AC.ReesFirstLattice
+import CombUnipotent.AC.ReesFirstOperators
 import CombUnipotent.AC.ReesPowers
 import CombUnipotent.AC.ReesInvariant
 import CombUnipotent.AC.ReesMembership

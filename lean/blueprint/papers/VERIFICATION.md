@@ -1483,6 +1483,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS34V | fe8c971c39 | 2 | 2 | The removal of smoothFinite changed LocalAssumptions among transitive dependencies. Rechecked the two affected Laurent criteria. Fresh worker 4896685, paired sources 4896747, ledger 4896921. |
 | RS35 | db0c3d9845 | 4 | 4 | Both covering groups and all good filtrations. Convert the common class on the actual support into the original and target bundle cycles. The Laurent module and first lattice are provided separately. Fresh review of the valuation lemmas after the imported smooth registry changed. Fresh worker 4896685, paired sources 4896779, ledger 4896920. |
 | RS36 | a9aa834785 | 2 | 2 | Identify the prescribed Laurent axis of an admissible operator family and its two top classes on every containing partition closure. The normalized induction and remaining punctured geometry still require their own identifications. Fresh worker 4896685, paired sources 4896888, ledger 4896922. |
+| RS37 | 8df424279a | 8 | 20 | Single-axis reduction and faithful operators. Identify the special locus via the closed limit after an operator change. The application to the actual coordinate map remains. Formal Geyser 908199644617837e8a1f0877 returned four drafts at peak four. Two passed directly and two were repaired before replay. Fresh worker 4896865, paired sources 4896881, ledger 4896902. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
