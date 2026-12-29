@@ -5304,6 +5304,7 @@ import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Restriction
 import CombUnipotent.AC.Second
+import CombUnipotent.AC.Tangent
 import CombUnipotent.AC.Transfer
 import CombUnipotent.AC.Weighted
 import CombUnipotent.Orbit.ParabolicKernelForm
