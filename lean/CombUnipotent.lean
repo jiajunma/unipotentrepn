@@ -7911,6 +7911,13 @@ import CombUnipotent.AC.ReesLaurentReduction
 import CombUnipotent.AC.ReesReadPolynomial
 import CombUnipotent.AC.ReesReadEquivariant
 import CombUnipotent.AC.ReesReadFiltration
+import CombUnipotent.AC.ReesAxisProjection
+import CombUnipotent.AC.ReesAxisProjectionKernel
+import CombUnipotent.AC.ReesAxisCoordinate
+import CombUnipotent.AC.ReesAxisCompact
+import CombUnipotent.AC.ReesAxisFinite
+import CombUnipotent.AC.ReesAxisRead
+import CombUnipotent.AC.ReesAxisFiltration
 import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
