@@ -1,0 +1,52 @@
+\chapter{Principal opens through the full target orbit}
+\label{chap:ac_target_opens}
+
+Let $x$ have the prescribed nilpotent columns $\lambda$ for the
+form $P$ on $W$. Write $r_i=\sum_{j>i}\lambda_j$ for the rank of
+$x^i$. All polynomials below are on $\operatorname{End}(W)$.
+
+\begin{theorem}[A product of normalized determinants]
+  \label{thm:ac_rank_open}
+  \lean{BMSZ.AC.testedPowers, BMSZ.AC.PowerMinor}
+  \lean{BMSZ.AC.power_minor, BMSZ.AC.PowerMinor.normalized}
+  \lean{BMSZ.AC.PowerMinor.lower, BMSZ.AC.RankProduct}
+  \lean{BMSZ.AC.rank_product, BMSZ.AC.RankProduct.normalized}
+  \lean{BMSZ.AC.RankProduct.vacuous, BMSZ.AC.RankProduct.lower}
+  \lean{BMSZ.AC.RankProduct.detects, BMSZ.AC.rank_open}
+  \lean{BMSZ.AC.RankProduct.at_zero, BMSZ.AC.rank_cover}
+  \leanok
+  At $x$ there is a polynomial $q$ with $q(x)=1$ such that
+  $q(y)\ne 0$ implies $\operatorname{rank} y^i\geq r_i$ for every $i$.
+  On the closure of the target orbit this implies membership in the
+  orbit. These opens cover precisely the orbit inside its closure.
+  The test uses the full isometry group, including the very even case.
+\end{theorem}
+\begin{proof}
+  \uses{thm:ac_reduction}
+  \leanok
+  Put $U_i=\operatorname{im} x^i$. Choose a section $s_i$ of
+  $x^i:W\to U_i$ and a retraction $p_i$ of $U_i\hookrightarrow W$.
+  Take the product of the determinants of $p_i y^i s_i$ for
+  $i>0$ with $r_i>0$. Each is a polynomial, equal to one at $x$.
+  It vanishes if the rank of $y^i$ is smaller than $\dim U_i$
+  since the displayed map factors through the image of $y^i$.
+  Rank in degree zero is constant. The empty product at the zero
+  orbit equals one in the polynomial ring. The closure gives the
+  opposite inequalities. Taking the family indexed by all points of
+  the orbit also allows an empty orbit.
+\end{proof}
+
+\begin{corollary}[Pullback to the joint chart]
+  \label{cor:ac_target_open}
+  \lean{BMSZ.AC.Model.target_eval, BMSZ.AC.Model.target_open}
+  \leanok
+  In the polynomial model the image of $q$ evaluates at $z$ to
+  $q(m_{\mathrm{left}}(\beta z))$. Whenever the moment belongs to
+  the prescribed closure, a nonzero value forces the top shape.
+\end{corollary}
+\begin{proof}
+  \uses{thm:ac_rank_open}
+  \leanok
+  Substitute the chart adjoint in the target pullback and apply the
+  rank test. There is no assumption that this inverse image is nonempty.
+\end{proof}
