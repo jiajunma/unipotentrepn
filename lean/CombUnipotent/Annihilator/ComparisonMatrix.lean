@@ -116,10 +116,10 @@ theorem same_left (d : R.weyl) (hp : R.PositiveRepresentative lam d)
 include N in
 /-- Each left cell meets the integral summand. This does not require
 uniqueness of the positive representative. -/
-theorem integral_cell [E : BMSZ.LocalAssumptions.RootImages R] (w : R.weyl) :
+theorem integral_cell (w : R.weyl) :
     ∃ u : R.integralGroup lam,
       w ∈ cell (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action (Z.irreducible P c lam) u.val := by
-  obtain ⟨d,hp,u,rfl⟩ := Q.representatives A.geometry E.images lam w
+  obtain ⟨d,hp,u,rfl⟩ := Q.representatives A.geometry lam w
   exact ⟨u,Z.same_left P c lam d hp u⟩
 
 /-- The right action in (3.11) uses the integral subgroup. -/

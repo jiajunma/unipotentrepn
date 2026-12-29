@@ -49,35 +49,35 @@ theorem singular_support [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     D.pbw.variety (Z.ideal (lam+q.val) u) = (Z.supportOrbit P c lam u).variety :=
   (Z.singular_AV P c lam q hd u hu).symm.trans (Z.orbit_spec P c lam u)
 
-variable [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+variable [Tw : BMSZ.LocalAssumptions.Twisting Z]
 
-include Tw Rm in
+include Tw in
 theorem orbit_below (u v : R.weyl) (h : Z.below P c lam u v) :
     (Z.supportOrbit P c lam v).variety ⊆ (Z.supportOrbit P c lam u).variety := by
   rw [← Z.orbit_spec,← Z.orbit_spec]
   exact Z.reach_AV P c lam u v h
 
-include Tw Rm in
+include Tw in
 theorem half_mono (u v : R.weyl) (h : Z.below P c lam u v) :
     (Z.supportOrbit P c lam v).half ≤ (Z.supportOrbit P c lam u).half :=
   Nat.div_le_div_right (LieData.Orbit.mono _ _ (Z.orbit_below P c lam u v h))
 
 variable [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
 
-include Tw Rm Sl in
+include Tw Sl in
 theorem orbit_of_half (u v : R.weyl) (h : Z.below P c lam u v)
     (e : (Z.supportOrbit P c lam v).half = (Z.supportOrbit P c lam u).half) :
     Z.supportOrbit P c lam v = Z.supportOrbit P c lam u := by
   apply Sl.separation B.reductive _ _ (Z.orbit_below P c lam u v h)
   exact (Sl.slices _).1.trans ((congrArg (2 * ·) e).trans (Sl.slices _).1.symm)
 
-include Tw Rm Sl in
+include Tw Sl in
 theorem orbit_equal (u v : R.weyl) (h : v ∈ Z.doubleCell P c lam u) :
     Z.supportOrbit P c lam v = Z.supportOrbit P c lam u :=
   Z.orbit_of_half P c lam u v h.1
     (le_antisymm (Z.half_mono P c lam u v h.1) (Z.half_mono P c lam v u h.2))
 
-include Tw Rm Sl in
+include Tw Sl in
 theorem strict_half [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]

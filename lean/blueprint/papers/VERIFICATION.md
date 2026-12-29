@@ -13,6 +13,10 @@ are three different measures of progress.
 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The uniform realization on connected complex reductive groups and the other background statements remain open. |
 | [#97](https://github.com/jiajunma/unipotentrepn/issues/97) | Proved at the specified scope | [Independence](../../CombUnipotent/Analytic/Independent.lean), ordinary evenness and the [faithful converse](../../CombUnipotent/Analytic/Consequences.lean) for represented orbits, including the zero triple. |
 | [#107](https://github.com/jiajunma/unipotentrepn/issues/107) | Proved at the specified scope | [Principal centrality](../../CombUnipotent/Analytic/Criterion.lean) from generating root spaces. [Invariance](../../CombUnipotent/Analytic/OrbitCriteria.lean) assumes a compatible pair preserving the principal orbit. |
+| [#167](https://github.com/jiajunma/unipotentrepn/issues/167) | Proved at the specified scope | [Compatible maps](../src/chapters/analytic_comparison.tex) and represented orbits. Automorphism invariance uses a principal witness and a unique orbit of minimal centralizer. |
+| [#168](https://github.com/jiajunma/unipotentrepn/issues/168) | Proved at the specified scope | [Discrete central quotients](../src/chapters/analytic_quotients.tex), including the center and lifting test in a tower. Quotients by tori require a separate Lie algebra comparison. |
+| [#172](https://github.com/jiajunma/unipotentrepn/issues/172) | Partial | [Unit exponentials](../src/chapters/analytic_units.tex) and the inverse function chart. The adjoint exponential and matrix applications remain. |
+| [#182](https://github.com/jiajunma/unipotentrepn/issues/182) | Partial | [Regular parameters and extension germs](../src/chapters/analytic_units.tex). The global path and differentiation arguments remain. |
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
@@ -86,6 +90,26 @@ The principal automorphism result requires exponential compatibility and
 preservation of the principal orbit. Applying this to all holomorphic
 automorphisms still requires the corresponding realization.
 
+At 0a79d17b7eb9, job 4887269 checked 251 original propositions against
+their published theorem names, the four analytic chapters (389 linked
+declarations) and the axiom audit in the 141-module import closure.
+Job 4887270 matched all input paths and bytes for the first 18 GX
+batches (272 targets) to their publication checkout with fresh receipts.
+These checks cover the indicated imports.
+
+The GX batches record 251 further theorems and 21 definitions.
+Each revision contains the exact replayed modules. The verification
+used private snapshots so that publication could separate proof bodies
+by author. The [translation ledger](translation_authors.tsv) links each
+proof to its publishing commit and digest. The first 100 entries preserve
+their original Git history.
+
+For Counting 2.5 the comparison uses compatibility on exponentials.
+The principal case assumes generation and the specified uniqueness of
+the minimal centralizer orbit. Discrete quotients inherit the chart.
+The concrete unit model here establishes the chart in Banach algebras.
+No external assumption is registered for these conditional deductions.
+
 Each row names a Git revision containing the verified inputs and an independent
 replay with no replay cache hits. R103 and R111 used frozen inputs matched to the
 listed checkout. The table counts inspections, including definitions, inductive
@@ -101,6 +125,24 @@ kind, statement specification, projection owner, type hash and axioms.
 | GA5 | b3987af1ea | 4 | 12 | Semisimplicity, positive highest weights, principal root generators and orbit predicates. |
 | GA6 | 202e0d5a93 | 2 | 17 | Centrality, the obstruction, convergence and the faithful converse in Counting 2.5. |
 | GA7 | 19a6186c2e | 4 | 10 | Independence of both triples and compatible automorphisms. The two structural types in Data are new inductive targets. GA2b checked only the six definitions there. |
+| GX0 | fbe55109ebf4 | 1 | 5 | Exponential comparison data. Fresh job 4885707, request 5d1d5db46c1f42f3bbb8e2ab4d955bb4. |
+| GXQ | 5b5f5112fd42 | 1 | 4 | Central quotient data. Fresh job 4885775, request ed1843d82642448fb88d37e99d6b6712. |
+| GX1 | 25ee3a15cac3 | 3 | 24 | Exponential lines, lie images and periods. Fresh job 4885830, request b4d3c7a1e32449efa758abfdc03fcbf2. |
+| GX2 | eeb3b365a7af | 4 | 28 | Central periods and graded images. Fresh job 4886036, request 805c98841a21416cbac9b57ffe71ec39. |
+| GX3 | c63f7eb93ce2 | 2 | 9 | Defect lattices and quotient charts. Fresh job 4886036, request 7cfc0e8bdbb8432a90ac5cdd6963475a. |
+| GX4 | c138a9fafa08 | 5 | 32 | Adjoint lines, triples and equivalences. Fresh job 4886036, request 4b5e7407fce140e1a90445acffca62b1. |
+| GXUb | e42ac381c60e | 1 | 5 | The complex algebra unit model. Fresh job 4886036, request c6132eada41f4229a2d153dca7779528. |
+| GX5 | 343ba9fb415c | 1 | 4 | Differentials of comparison maps. Fresh job 4886224, request 8a0d07d8fbdb44ea893fca80be651e25. |
+| GXW | 58f4c5d36fab | 1 | 2 | Principal witnesses. Fresh job 4886224, request 9ad02c651db540a394c1333a67e6f1b2. |
+| GX6 | 102387e24347 | 4 | 30 | Images, centers and defect tests. Fresh job 4886316, request efdcfc693f64484590af78e3a4f995e7. |
+| GX7 | b4259fbc41e5 | 4 | 28 | Central quotients and towers. Fresh job 4886316, request 88742b24897a4c4a9a21e81f0557920a. |
+| GX8 | 21dfd0ad093d | 6 | 34 | Unit geometry and central descent. Fresh job 4886460, request 7d1d0b021ab643f08572f3eefb117d7c. |
+| GX9 | 1b6c7f6244e0 | 1 | 2 | Integral orbit transport. Fresh job 4886460, request d40719474bb540f09d20b77773acd5e7. |
+| GX10 | 819528e29957 | 4 | 25 | Derivatives, orbits and unit periods. Fresh job 4886710, request c6b7c7dc956e430aac63f8a5c7424522. |
+| GX11 | 71bcf2c3f2be | 2 | 7 | Unit charts and regular spectra. Fresh job 4886934, request 50ded5c8ae984b868ec4746ca6061686. |
+| GX12 | 2d73f7c067e4 | 3 | 9 | Principal and represented orbit comparisons. Fresh job 4886934, request 2976a9ce59f14a67a499964d93db5cca. |
+| GX13 | 569da7129e93 | 2 | 11 | Unit curves and the regular module. Fresh job 4886934, request 0a6cb2fe28bb4406ae533a0bb1ef6b2c. |
+| GX14 | 6bc0e274228c | 2 | 13 | Scalar periods and algebra transport. Fresh job 4886934, request aecbe71c56a7417a80b4f30d0363b7be. |
 | AC18 | ec64208382 | 12 | 26 | [AC05](AC.md#ac05-the-two-support-conditions) and its applications to 8.5 and 8.17. Fresh job 4886662, request d124f72acaae4061b46fe6b607ee3e51. |
 | AC17 | 6fe6ec2d63 | 16 | 78 | [AC05](AC.md#ac05-the-two-support-conditions), closed support on the slice and the forward implication of 8.2. Fresh job 4886411, request f3fa5b3bc6f8424d9685e81ecae15104. |
 | AC16 | e9b22ddc2c | 9 | 38 | [Definition 8.1](AC.md#ac06-top-fibres-and-additivity) on the affine slice and the affected bundle statements. Fresh job 4886102, request 1f0a91013a09465390aa9feb9e75653d. |
@@ -373,6 +415,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | WST1 | 50da1d1073 | 6 | 23 | Descent by a most negative simple wall, generation in the permutation group and the easy inclusion for the stabilizer. Arbitrarily many walls are allowed if each point has finitely many negative tests. Deletion and the converse are pending. |
 | DB21 | 44697129 | 10 | 41 | At k = 2n compute the two compact recurrences including singular edges of the C* tube and bound division by a constant times (1 + ‖x‖)^n uniformly over all labels. Smooth realization for multipliers of this order suffices for strictness of 7.9(d) and is still open. Fresh 4887122 / `5a8fd0c0914747199f22f982f06f6c00` on `1971e7f7e64d`, no build or replay hit. Retry after 4886990 ran out of local disk space while extracting the seed before replay. All 29 theorem probes on 4886782 had empty paths. |
 | AV35 | 0d600e1fbf | 5 | 21 | Positive direction and height bound at the original named statements. The dimension inequality is unconditional for the stated flag and generator. Slice dimension gives equality on an orbit closure. The leading-term application also needs the graded input. Fresh job 4887097, request 6802240adbbd4a7a8b8e9398343076c6. Field checks 4887268. Record 4887286. |
+| RIM1 | 0ba2a5310b | 82 | 546 | Proved the Weyl action on all adjoint roots without inputs. Removed the RootImages class. Rechecked 543 prior declarations after the dependency change through Verma triangularity, including 71 changed types. Applications retain separate geometry, centre and twisting inputs. |
+| RIM2 | 8ea4d9aeaa | 5 | 25 | Rechecked all 25 previously recorded declarations in five concurrent downstream modules from AV31 and AV33 after removing the RootImages assumption. No new registered input. Other registered inputs remain separate. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.

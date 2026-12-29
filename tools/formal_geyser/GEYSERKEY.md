@@ -224,6 +224,29 @@ metadata in Git. For proof volume, count the final accepted bodies separately
 from the GPT-authored statements, imports, documentation and discarded drafts.
 Git line totals for complete declarations also include their headers.
 
+Use the public [proof ledger](../../lean/blueprint/papers/translation_authors.tsv)
+to reproduce these counts from the project root. Run the audit on a CPU
+node for large ledgers. The full Git check requires the publishing history.
+
+```sh
+python3 tools/formal_geyser/authors.py --git
+python3 tools/formal_geyser/authors.py --series more400 --git
+```
+
+The audited unit is a top-level theorem in the reviewed Analytic modules.
+Count nonblank physical lines of the accepted proof term, stripping line
+comments and omitting lines containing only `by`. The hash retains comments
+and indentation. Ambiguous declaration boundaries and block comments need
+separate review. The legacy series is attributed from its publication record
+without rewriting history. For later proofs the Git audit also checks the
+author, client trailer, declaration name, introduction in the patch and
+content at the named revision. Kimi totals combine both Kimi clients. A
+successful repair belongs to the final author, and the first client stays
+in the ledger. This measure covers accepted proof code and excludes the
+mathematical plan, statement, infrastructure and unused drafts.
+
+## Interpreting measurements
+
 - Count distinct first assignments. Calculate first-pass rates only over
   those assignments. Group follow-up effort by initial owner when measuring
   recovery. Outcomes after extra hints do not estimate an independent
