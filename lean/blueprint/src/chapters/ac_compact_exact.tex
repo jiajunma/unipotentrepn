@@ -1,0 +1,76 @@
+\chapter{Compact differences before and after taking symbols}
+\label{chap:ac_compact_exact}
+
+\begin{lemma}[Difference subspaces]
+  \label{lem:ac_compact_differences}
+  \lean{BMSZ.AC.Compact.inside, BMSZ.AC.Compact.delta}
+  \lean{BMSZ.AC.Compact.Stable, BMSZ.AC.Compact.Strict}
+  \lean{BMSZ.AC.Compact.diff_mem, BMSZ.AC.Compact.difference}
+  \lean{BMSZ.AC.Compact.inside_le, BMSZ.AC.Compact.range_stable}
+  \lean{BMSZ.AC.Compact.map_delta, BMSZ.AC.Compact.maps_delta}
+  \lean{BMSZ.AC.Compact.Strict.lift, BMSZ.AC.Compact.Strict.preimage}
+  \lean{BMSZ.AC.Compact.Strict.clear}
+  \leanok
+  Write $\Delta U$ for the span of $gu-u$. Assume that for any
+  stable $W\subseteq Y$ one has $W\cap\Delta Y=\Delta W$.
+  Let $f:X\to Y$ be equivariant. If $f$ is injective then
+  $f^{-1}\Delta Y=\Delta X$. More generally, let $P$ commute
+  with the action on $X$. If every vector in $\ker f$ is killed
+  by some power of $P$, the same holds in the kernel after taking
+  coinvariants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $\Delta X$ is the difference subspace of
+  $\operatorname{im}f$. For $fx\in\Delta Y$ choose $y\in\Delta X$
+  with $fy=fx$. Apply the hypothesis to $x-y$. The exponent can
+  depend on this representative.
+\end{proof}
+
+\begin{proposition}[Regular scalar coefficients on the whole cover]
+  \label{prop:ac_compact_mean}
+  \lean{BMSZ.AC.Compact.Coefficients, BMSZ.AC.Compact.of_local}
+  \lean{BMSZ.AC.Compact.Coefficients.restrict, BMSZ.AC.Compact.Coefficients.image}
+  \lean{BMSZ.AC.Compact.Coefficients.tmul, BMSZ.AC.Compact.Coefficients.tensor}
+  \lean{BMSZ.AC.Compact.full_mean, BMSZ.AC.Compact.Coefficients.strict}
+  \lean{BMSZ.AC.Compact.preimage, BMSZ.AC.Compact.clear}
+  \leanok
+  \uses{lem:ac_kernel_sheets,lem:ac_compact_differences,lem:ac_local}
+  For the full classical compact cover and a multiplicative action
+  on $Y$, regularity of all scalar coefficients in the matrix and
+  vacuum coordinates implies the intersection formula. It therefore
+  suffices for both preimage assertions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the invariant mean with the subgroup equal to the whole
+  cover. Let $x\in W\cap\Delta Y$. Test its class in $Y/\Delta W$
+  by a linear functional, written $\ell$ on $Y$. The mean of
+  $g\mapsto\ell(gy)$ vanishes for $y\in\Delta Y$ by right invariance.
+  For $y=x$ this function is constant because $x\in W$. Thus
+  $\ell(x)=0$. Restriction to subspaces uses extensions of linear
+  functionals and passing to images uses pullback. For a tensor
+  product expand the first orbit in a finite basis. The coefficient
+  of a pure tensor is then a finite sum of products.
+\end{proof}
+
+\begin{lemma}[No separate local finiteness hypothesis]
+  \label{lem:ac_compact_orbits}
+  \lean{BMSZ.AC.Compact.rank_bound, BMSZ.AC.Compact.Coefficients.local_finite}
+  \lean{BMSZ.AC.Compact.Coefficients.product}
+  \leanok
+  \uses{prop:ac_compact_mean}
+  Regular scalar coefficients alone imply finite-dimensional orbit
+  spans. The coefficient condition is therefore closed under tensor
+  products, including for infinite-dimensional representations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The coordinate algebra is a quotient of a polynomial ring in
+  finitely many variables, hence has at most countable dimension.
+  The full algebraic dual of each orbit span injects into this
+  algebra by evaluating on orbit vectors, since linear forms
+  extend to the ambient vector space. In infinite dimension the
+  dual has strictly larger dimension than the orbit span, which
+  contradicts the bound.
+\end{proof}

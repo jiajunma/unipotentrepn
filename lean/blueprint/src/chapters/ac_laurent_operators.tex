@@ -1,0 +1,51 @@
+\chapter{Compact brackets and polynomial lifts on Laurent sums}
+\label{chap:ac_laurent_operators}
+
+\begin{lemma}[Keep the degree of each commutator]
+  \label{lem:ac_laurent_bracket}
+  \lean{BMSZ.AC.Relative.stable_piece, BMSZ.AC.Relative.onPiece}
+  \lean{BMSZ.AC.Relative.atom_compact, BMSZ.AC.Relative.atom_delta}
+  \lean{BMSZ.AC.Relative.lift_bracket}
+  \lean{BMSZ.AC.Relative.stable_first, BMSZ.AC.Relative.lift_cov}
+  \leanok
+  \uses{lem:ac_laurent_atoms,lem:ac_compact_differences}
+  Suppose compact differences are exact on stable subspaces.
+  A bracket of two degree-one operators which is a compact
+  difference downstairs is a sum of differences upstairs,
+  with the shift by two. Covariance in the basis of operators
+  gives stability of the image of the first lifted differential.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a term in degree $m$ the bracket belongs to the stable
+  space $F_{m+2}$. Form its differences inside this space.
+  The map to one-term Laurent sections of degree $m+2$ is
+  equivariant, so it carries the bracket to a sum of differences.
+  Add over the support. In the covariance identity each
+  summand has the same shift, so each is the boundary of a
+  single tuple.
+\end{proof}
+
+\begin{proposition}[A filtered presentation and independent lifts]
+  \label{prop:ac_laurent_operators}
+  \lean{BMSZ.AC.Relative.of_filtered, BMSZ.AC.Relative.lift_filtered}
+  \lean{BMSZ.AC.Relative.Lift.add, BMSZ.AC.Relative.Lift.mul}
+  \lean{BMSZ.AC.Relative.Lift.scalar, BMSZ.AC.Relative.scalar_power}
+  \lean{BMSZ.AC.Relative.clears_scalar, BMSZ.AC.Relative.lift_polynomial}
+  \leanok
+  \uses{lem:ac_laurent_bracket,def:ac_relative_lift,thm:ac_laurent_kernel}
+  These conditions, exactness of compact differences above and
+  below, and the reduction identities give a presentation.
+  Lifts of the target variables commuting with compact and Lie
+  operators yield a lift of every polynomial. Clearing a scalar
+  power on first cycles gives the required tuple identity.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The degree shift commutes with every homogeneous operator.
+  Componentwise commutation downstairs gives commutation upstairs.
+  Add and compose one lift at a time, keeping the specified order
+  in each monomial. Only their reductions must be polynomial
+  multiplications. Powers of one such multiplication act
+  componentwise by powers of its scalar.
+\end{proof}

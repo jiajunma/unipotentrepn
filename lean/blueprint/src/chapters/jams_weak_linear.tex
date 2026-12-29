@@ -1,0 +1,79 @@
+\chapter{Dependence on the real matrix velocity}
+\label{chap:jams_weak_linear}
+
+Issue \#506 addresses a potential ambiguity in the path construction. Different
+paths with the same velocity must give the same continuous operator. We work on
+the original polynormable complex space $E$ of a strongly continuous action
+$\pi$. Each continuous one-parameter subgroup $c$ has a continuous
+complex-linear path operator $D_c$ as in Definition~\ref{def:jw_path}.
+
+\begin{lemma}[Right derivatives of the original coefficients]
+  \label{lem:jwa_order}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.velocity_coefficient}
+  \leanok
+  \uses{def:jw_path}
+  For each vector $u$ and continuous complex-linear functional $L$, the function
+  $g\mapsto L(\pi(g)u)$ has continuous first right derivatives along all
+  one-parameter subgroups.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Along $k c(t)$ the derivative at zero is $L(\pi(k)D_c u)$. Use $L\circ\pi(k)$
+  as the test functional. Strong continuity gives continuity in $k$ both before
+  and after differentiation.
+\end{proof}
+
+\begin{lemma}[Scalar dependence on velocity]
+  \label{lem:jwa_chart}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.velocity_functional}
+  \leanok
+  \uses{lem:jwa_order}
+  Let $T$ be a continuous homomorphism from a $T_1$ topological group into a
+  finite-dimensional normed real algebra $M$, with finite kernel. Let the real
+  submodule $V$ contain $T(g)-T(g^{-1})$ and admit lifts of all exponential
+  lines. For each $u,L$ a single continuous real-linear functional $F$ on $M$
+  computes the scalar derivative for every path of velocity $x\in V$ as $F(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the finite-kernel matrix chart theorem to the coefficient with the
+  preceding right derivatives. A one-parameter subgroup is continuous at zero and
+  takes zero to the identity, so the chart derivative applies to the given
+  velocity.
+\end{proof}
+
+\begin{lemma}[Recovering a linear map of operators]
+  \label{lem:jwa_separate}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.velocity_map_add, BMSZ.Theory.Paper.JAMS.Family.velocity_map_smul}
+  \leanok
+  \uses{lem:jwa_chart}
+  A family $A(x)$ of continuous operators on $E$ with real-linear scalar
+  coefficients $L(A(x)u)$ is additive and homogeneous over $\mathbb R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate on each $u$ and use the separating continuous dual. Addition and real
+  scalar multiplication pass through each coefficient, using restriction of
+  scalars on $L$.
+\end{proof}
+
+\begin{theorem}[The unique real-linear differential on the velocity space]
+  \label{thm:jwa_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.velocity_choices, BMSZ.Theory.Paper.JAMS.Family.velocity_linear_unique, BMSZ.Theory.Paper.JAMS.Family.velocity_linear_operator}
+  \leanok
+  \uses{lem:jwa_separate, thm:jw_deriv}
+  Assume in addition that every $x\in V$ is realized by a path. There is a unique
+  real-linear map from $V$ to continuous complex-linear operators which gives the
+  path operator for every one-parameter subgroup with its indicated velocity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose one realizing path and its operator for each $x$. Uniqueness of the
+  scalar derivative identifies all its coefficients with the same functionals $F$
+  as above. This proves real linearity and gives the test for every other path of
+  that velocity. Two candidate maps agree on a realizing path for each $x$ by
+  uniqueness of the path operator.
+\end{proof}
+
+The chart hypotheses must be supplied on the four type A matrix models.
+Preservation of the Lie bracket needs the differentiated conjugation identity.

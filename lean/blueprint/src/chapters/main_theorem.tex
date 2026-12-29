@@ -1179,6 +1179,392 @@
   using the left weak derivative to obtain the final equality.
 \end{proof}
 
+\section{The scalar circle and the odd genuine obstruction}
+
+\begin{definition}[The lifted scalar circle]
+  \label{def:jams_unitary_circle}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind, BMSZ.Theory.Paper.JAMS.ScalarCircle.windUnit, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalarPath}
+  \leanok
+  Let $n=p+q$ and write $\zeta_m(t)=\exp(imt)$ for real $t$.
+  On the actual signature space take the scalar matrix
+  $\zeta_2(t)I_n$. Use the phase $\zeta_n(t)$ on the determinant
+  cover and the constant phase one on the ordinary group.
+\end{definition}
+
+\begin{lemma}[The two coordinates and the velocity]
+  \label{lem:jams_lifted_circle}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_add, BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_unit, BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_square}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_derivative, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_as_smul, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_determinant}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_preserves, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_reindex, BMSZ.Theory.Paper.JAMS.ScalarCircle.circle_matrix_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_entry_tangent, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_continuous, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_two}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_zero, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_det, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_direction, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalarPath_val, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalarPath_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_det, BMSZ.Theory.Paper.JAMS.ScalarCircle.lifted_circle, BMSZ.Theory.Paper.JAMS.ScalarCircle.lifted_velocity}
+  \leanok
+  This gives a continuous one-parameter subgroup on each group of
+  Table 2.1 in the two unitary rows, including $n=0$. In the defining
+  matrix coordinates its derivative at zero is $2iI_n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The factors have modulus one and are multiplicative under addition
+  of parameters. Scalar multiplication preserves the signature form.
+  The determinant is $\zeta_2(t)^n=\zeta_n(t)^2$, also for the empty
+  matrix. Reindexing a scalar matrix preserves the scalar. Differentiate
+  the diagonal entries at zero.
+\end{proof}
+
+\begin{theorem}[Triviality and normalization]
+  \label{thm:jams_unitary_normalize}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.zero_scalar, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_action_trivial, BMSZ.Theory.Paper.JAMS.ScalarCircle.norm_from_star}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_surjective, BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_double, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_surjective}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_power, BMSZ.Theory.Paper.JAMS.ScalarCircle.match_coordinates, BMSZ.Theory.Paper.JAMS.ScalarCircle.action_cancel_left}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.unit_value_cancel, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_det_cancel, BMSZ.Theory.Paper.JAMS.unitary_normalize}
+  \leanok
+  The lifted circle acts trivially in each special action of (2.2).
+  For $n>0$ every operator already comes from a group element with
+  determinant one and phase one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The trace generator belongs to the central kernel by the zero
+  sum of the neutral parameter in Theorem~\ref{thm:jams_positive_scalars}.
+  Its complex multiple $2iI_n$ acts by zero. Differentiate every
+  translated scalar coefficient along the path of
+  Lemma~\ref{lem:jams_lifted_circle}. The derivative vanishes, so
+  separation by the continuous dual gives the identity operator.
+  For positive $n$ each phase of modulus one is $\zeta_n(t)$ for
+  some $t$. Match the phase on the cover, which also matches the
+  determinant. On the ordinary group match the determinant by
+  $\zeta_{2n}(t)$. Left multiplication by the inverse path element
+  removes both coordinates without changing the operator.
+\end{proof}
+
+\begin{theorem}[The determinant cover in odd size]
+  \label{thm:jams_odd_genuine}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_pi, BMSZ.Theory.Paper.JAMS.ScalarCircle.odd_winding, BMSZ.Theory.Paper.JAMS.ScalarCircle.deck_time}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.genuine_contradiction, BMSZ.Theory.Paper.JAMS.no_odd_genuine, BMSZ.Theory.Paper.JAMS.ParityUnitaryStatement}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_iff_parity}
+  \leanok
+  If $p+q$ is odd, there is no genuine special action on the
+  determinant cover of $\mathrm U(p,q)$ for any partition.
+  The two unitary assertions of Theorem 2.1 are equivalent to
+  the ordinary indefinite assertion and the indefinite covered
+  assertion in even total dimension.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At $t=\pi$ the matrix is the identity and the phase is
+  $(-1)^n=-1$. By Theorem~\ref{thm:jams_unitary_normalize} this
+  element acts trivially. Genuineness requires it to act by minus
+  the identity on a nonzero complex space, a contradiction. Remove
+  the definite signatures by Theorem~\ref{thm:jams_compact_unitary}
+  and use this contradiction for the covered odd cases.
+\end{proof}
+
+\section{The real general linear group in size two}
+
+\begin{definition}[Split basis and paths]
+  \label{def:jams_split_paths}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.matrixAction, BMSZ.Theory.Paper.JAMS.RankTwo.RealTwoMat, BMSZ.Theory.Paper.JAMS.RankTwo.splitH}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.splitK, BMSZ.Theory.Paper.JAMS.RankTwo.splitE, BMSZ.Theory.Paper.JAMS.RankTwo.splitF}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rootAction, BMSZ.Theory.Paper.JAMS.RankTwo.rotGL, BMSZ.Theory.Paper.JAMS.RankTwo.torusGL}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.lowGL, BMSZ.Theory.Paper.JAMS.RankTwo.upGL, BMSZ.Theory.Paper.JAMS.RankTwo.Tangent}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.Transports}
+  \leanok
+  Write $E=e_{01}$, $F=e_{10}$, $H=e_{00}-e_{11}$ and $K=E-F$.
+  Use the same letters for the operators obtained by complexifying
+  the matrices entrywise and applying the given enveloping action.
+  The corresponding paths are
+  \[
+  n_t=1+tE,\quad u_t=1+tF,\quad
+  a_t=\operatorname{diag}(e^t,e^{-t}),\quad
+  k_t=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}.
+  \]
+  A tangent is the entrywise derivative at zero. Transport by $g$
+  along a real matrix $r$ means
+  $\pi(g)Yv=(rYr^{-1})\pi(g)v$ for the indicated generator $Y$.
+\end{definition}
+
+\begin{lemma}[The singular scalar and the split roots]
+  \label{lem:jams_split_roots}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.casimir_vector, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_units, BMSZ.Theory.Paper.JAMS.RankTwo.lower_single}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_bracket, BMSZ.Theory.Paper.JAMS.RankTwo.upper_single, BMSZ.Theory.Paper.JAMS.RankTwo.diagonal_square}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.split_diagonal_units, BMSZ.Theory.Paper.JAMS.RankTwo.singular_value, BMSZ.Theory.Paper.JAMS.RankTwo.root_add}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.root_sub, BMSZ.Theory.Paper.JAMS.RankTwo.root_scale, BMSZ.Theory.Paper.JAMS.RankTwo.root_single}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.singular_roots}
+  \leanok
+  At the partition $[1,1]$ the scalar of the trace Casimir is
+  $-1/2$. The action on every vector satisfies
+  $K=E-F$, $[K,E]=H$ and $H^2+2H+4FE=-I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The squared doubled neutral norm is zero. The squared norm of
+  twice rho is two. Apply Theorem~\ref{thm:jams_quadratic_scalar}.
+  With $A=e_{00}$ and $B=e_{11}$ the central trace gives $A+B=0$,
+  so $H^2=2(A^2+B^2)$. The matrix unit relations give
+  $EF-FE=H$. Substitute in
+  $A^2+EF+FE+B^2=-I/2$ and multiply by two.
+\end{proof}
+
+\begin{lemma}[The real weak flows]
+  \label{lem:jams_real_flows}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_product, BMSZ.Theory.Paper.JAMS.RankTwo.diagonal_tangent, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_continuous, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_tangent, BMSZ.Theory.Paper.JAMS.RankTwo.lower_tangent}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.matrix_unit_square, BMSZ.Theory.Paper.JAMS.RankTwo.lower_entry_matrix, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_det}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.matrix_conjugate_tangent, BMSZ.Theory.Paper.JAMS.RankTwo.split_entry_diagonal, BMSZ.Theory.Paper.JAMS.RankTwo.upper_unit_square}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.upper_tangent, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_period, BMSZ.Theory.Paper.JAMS.RankTwo.rot_val}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rot_direction, BMSZ.Theory.Paper.JAMS.RankTwo.rot_periodic, BMSZ.Theory.Paper.JAMS.RankTwo.torus_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.low_direction, BMSZ.Theory.Paper.JAMS.RankTwo.up_direction, BMSZ.Theory.Paper.JAMS.RankTwo.torus_val}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.low_val, BMSZ.Theory.Paper.JAMS.RankTwo.up_val}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.matrix_flow, BMSZ.Theory.Paper.JAMS.RankTwo.conjugate_flow, BMSZ.Theory.Paper.JAMS.RankTwo.conjugate_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.inverse_direction, BMSZ.Theory.Paper.JAMS.RankTwo.rot_tangent, BMSZ.Theory.Paper.JAMS.RankTwo.torus_tangent}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.low_tangent, BMSZ.Theory.Paper.JAMS.RankTwo.up_tangent, BMSZ.Theory.Paper.JAMS.RankTwo.tangent_conjugate}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.real_flow, BMSZ.Theory.Paper.JAMS.RankTwo.real_transport}
+  \leanok
+  These paths are continuous one-parameter subgroups, with
+  $k_{t+2\pi}=k_t$. On an action satisfying the differentiation
+  test they have the indicated weak generators. When the continuous
+  dual separates vectors, each group element transports each of
+  these generators by its own conjugation action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the addition formulas for sine and cosine, the exponential
+  law and $E^2=F^2=0$. The matrix derivative identifies the Lie
+  element in the differentiation test by uniqueness entry by entry.
+  Differentiate $r c(t)r^{-1}$ by multiplying each entry of the
+  tangent on the left and right by the constant matrices.
+  Pair $\pi(r)\pi(c(t))v=\pi(r c(t)r^{-1})\pi(r)v$ with an arbitrary
+  continuous linear form. On the left compose that form with $\pi(r)$.
+  Equality of the derivatives and separation give the assertion.
+\end{proof}
+
+\begin{lemma}[The analytic hypotheses on the given action]
+  \label{lem:jams_split_criterion}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_conjugate_lower, BMSZ.Theory.Paper.JAMS.RankTwo.shear_conjugate_lower, BMSZ.Theory.Paper.JAMS.RankTwo.diagonal_conjugate_lower}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.diagonal_conjugate_upper, BMSZ.Theory.Paper.JAMS.RankTwo.split_height_bound, BMSZ.Theory.Paper.JAMS.RankTwo.torus_height}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shift_polynomial, BMSZ.Theory.Paper.JAMS.RankTwo.shift_growth, BMSZ.Theory.Paper.JAMS.RankTwo.split_roots}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.split_shear, BMSZ.Theory.Paper.JAMS.RankTwo.coefficient_equations, BMSZ.Theory.Paper.JAMS.RankTwo.unitary_of_split}
+  \leanok
+  The split flows at $[1,1]$ satisfy the hypotheses of
+  Theorem~\ref{thm:jams_boundary_form}. For its functional the
+  rotation and shear satisfy the coefficient equations of
+  Theorem~\ref{thm:jams_lower_form}. The finite translate condition
+  for the subgroup generated by $k$ and $u$ then implies unitarity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Lemmas~\ref{lem:jams_split_roots} and~\ref{lem:jams_real_flows}
+  it suffices to compute four conjugates. They are
+  \[
+    \operatorname{Ad}(a_t)F=e^{-2t}F,\qquad
+    e^{-2t}\operatorname{Ad}(a_t)E=E,\qquad
+    \operatorname{Ad}(u_s)F=F,
+  \]
+  \[
+    \operatorname{Ad}(k_t)F=\sin t\cos t\, H-\sin^2t\,K+
+      (\cos^2t-\sin^2t)F .
+  \]
+  Translate the two weak derivatives along the paths.
+  Continuity follows by applying the orbit map to $k_tu_s$.
+  For $t\geq 0$ the height is
+  $1+2(e^t+e^{-t})\leq5e^t$. Apply the category estimate to the
+  seminorm $v\mapsto|\ell(v)|$. A height exponent $m$ gives
+  exponent $m+1$ for the shifted coefficient, independent of $v$.
+  The two cited theorems now construct the functional and the norm.
+\end{proof}
+
+\begin{definition}[The subgroup and two representatives]
+  \label{def:jams_real_components}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.generated, BMSZ.Theory.Paper.JAMS.RankTwo.reflectGL, BMSZ.Theory.Paper.JAMS.RankTwo.representative}
+  \leanok
+  Let $S$ be the subgroup generated by all $k_t$ and $u_t$.
+  Use the representatives $1$ and $\operatorname{diag}(-1,1)$.
+\end{definition}
+
+\begin{lemma}[Elimination and the two determinant signs]
+  \label{lem:jams_real_translates}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.nonzero_second_pivot, BMSZ.Theory.Paper.JAMS.RankTwo.reflection_square, BMSZ.Theory.Paper.JAMS.RankTwo.positive_scale_det}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.diagonal_rotation_word, BMSZ.Theory.Paper.JAMS.RankTwo.scalar_det_two, BMSZ.Theory.Paper.JAMS.RankTwo.positive_double_sign}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.upper_rotation_word, BMSZ.Theory.Paper.JAMS.RankTwo.pivot_decomposition, BMSZ.Theory.Paper.JAMS.RankTwo.reflection_det}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_quarter, BMSZ.Theory.Paper.JAMS.RankTwo.rot_mem, BMSZ.Theory.Paper.JAMS.RankTwo.low_mem}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.quarter_inverse, BMSZ.Theory.Paper.JAMS.RankTwo.up_mem, BMSZ.Theory.Paper.JAMS.RankTwo.diagonal_mem}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.pivot_mem, BMSZ.Theory.Paper.JAMS.RankTwo.determinant_one_mem, BMSZ.Theory.Paper.JAMS.RankTwo.representative_square}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.representative_det, BMSZ.Theory.Paper.JAMS.RankTwo.component_perm, BMSZ.Theory.Paper.JAMS.RankTwo.positive_mem_up_to_action}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.real_translates}
+  \leanok
+  The subgroup $S$ contains $\mathrm{SL}_2(\mathbb R)$.
+  The two representatives satisfy the finite translate condition
+  for every real special action in size two.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $w=k_{\pi/2}$. Then $n_t=w u_{-t}w^{-1}$ and
+  $\operatorname{diag}(a,a^{-1})=n_a u_{-1/a}n_a w^{-1}$
+  for every $a\ne0$. A determinant one matrix with entries
+  $a,b,c,d$ in row order and $a\ne0$ factors as
+  $u_{c/a}\operatorname{diag}(a,a^{-1})n_{b/a}$.
+  If $a=0$, premultiply by $w$ and use $c\ne0$.
+  For positive determinant divide the matrix by the positive square
+  root of its determinant. The operator is unchanged by
+  Theorem~\ref{thm:jams_positive_scalars}. A negative determinant
+  swaps the two representatives, and a positive one fixes them.
+  In either case the product with the initial and final representatives
+  has positive determinant. Both representatives square to one.
+\end{proof}
+
+\begin{theorem}[The complete real assertion in size two]
+  \label{thm:jams_real_two}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.partition_of_two, BMSZ.Theory.Paper.JAMS.real_singular, BMSZ.Theory.Paper.JAMS.real_two}
+  \lean{BMSZ.Theory.Paper.JAMS.RemainingLinearStatement, BMSZ.Theory.Paper.JAMS.multirow_iff_remaining, BMSZ.Theory.Paper.JAMS.reduced_real_two}
+  \leanok
+  Every special action on $\mathrm{GL}_2(\mathbb R)$ in (2.2)
+  is unitarizable, with no dimension restriction on its space.
+  In Theorem~\ref{thm:jams_multirow} the remaining linear assertions
+  can therefore be restricted to real ranks $n\geq3$ and quaternionic
+  ranks $n\geq2$, both with at least two rows. The indefinite unitary
+  and positive real rank classical assertions are unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $[1,1]$ use Lemmas~\ref{lem:jams_split_criterion}
+  and~\ref{lem:jams_real_translates}. Positivity of the parts
+  and their sum two leave only $[2]$, covered by the single row
+  argument in Theorem~\ref{thm:jams_multirow}. Restrict the
+  earlier equivalence in one direction and insert this result
+  at real rank two in the other.
+\end{proof}
+
+\section{Changing coordinates in signature $(1,1)$}
+
+\begin{definition}[Cayley coordinates]
+  \label{def:jams_cayley}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayleyBasis, BMSZ.Theory.Paper.JAMS.RankTwo.cayleyInverse, BMSZ.Theory.Paper.JAMS.RankTwo.splitMetric}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.alternating, BMSZ.Theory.Paper.JAMS.RankTwo.cayley}
+  \leanok
+  Put
+  \[
+    C=\begin{pmatrix}1&i\\1&-i\end{pmatrix},\quad
+    D=\tfrac12\begin{pmatrix}1&1\\-i&i\end{pmatrix},\quad
+    J=\operatorname{diag}(1,-1),\quad
+    B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+  \]
+  For $x\in\mathrm{GL}_2(\mathbb R)$ write $c(x)=CxD$, using the
+  entrywise inclusion into the complex matrices.
+\end{definition}
+
+\begin{lemma}[The alternating form and the change of basis]
+  \label{lem:jams_cayley_metric}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayley_left_inverse, BMSZ.Theory.Paper.JAMS.RankTwo.cayley_right_inverse, BMSZ.Theory.Paper.JAMS.RankTwo.cayley_pairing}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.alternating_transpose, BMSZ.Theory.Paper.JAMS.RankTwo.real_conjugate_transpose, BMSZ.Theory.Paper.JAMS.RankTwo.real_cast_determinant}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.real_cast_product, BMSZ.Theory.Paper.JAMS.RankTwo.coordinate_recovery, BMSZ.Theory.Paper.JAMS.RankTwo.coordinate_product}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.coordinate_determinant, BMSZ.Theory.Paper.JAMS.RankTwo.coordinate_isometry, BMSZ.Theory.Paper.JAMS.RankTwo.scalar_pairing}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.coordinate_continuity, BMSZ.Theory.Paper.JAMS.RankTwo.real_cast_continuity, BMSZ.Theory.Paper.JAMS.RankTwo.cayley_mul}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayley_recovery, BMSZ.Theory.Paper.JAMS.RankTwo.cayley_determinant, BMSZ.Theory.Paper.JAMS.RankTwo.cayley_metric}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayley_continuous}
+  \leanok
+  The map $c$ is continuous and multiplicative, and $Dc(x)C=x$.
+  It preserves the determinant. If $\det x=1$ then
+  $c(x)^*Jc(x)=J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Direct multiplication gives $DC=CD=1$ and $C^*JC=2iB$.
+  Every complex two by two matrix $A$ satisfies
+  $A^{\mathsf T}BA=(\det A)B$. For a real matrix transpose agrees
+  with conjugate transpose. Apply this equality to $x$ and multiply
+  on the left by $D^*$ and on the right by $D$. The other assertions
+  follow from the inverse equations and continuity of matrix multiplication.
+\end{proof}
+
+\begin{theorem}[The full determinant one image]
+  \label{thm:jams_cayley_image}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.coordinate_isometry_back, BMSZ.Theory.Paper.JAMS.RankTwo.cancel_imaginary_pairing, BMSZ.Theory.Paper.JAMS.RankTwo.transpose_from_alternating}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.conjugate_transpose_real, BMSZ.Theory.Paper.JAMS.RankTwo.recovered_determinant, BMSZ.Theory.Paper.JAMS.RankTwo.real_determinant_one_lift}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.lower_determinant_real, BMSZ.Theory.Paper.JAMS.RankTwo.generated_determinant, BMSZ.Theory.Paper.JAMS.RankTwo.real_coordinates}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayley_surjective}
+  \leanok
+  The subgroup generated by the real rotations and lower shears
+  in Definition~\ref{def:jams_split_paths} maps onto exactly the
+  determinant one isometries of $J$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The generators have determinant one. Conversely take a determinant
+  one isometry $g$ and put $y=DgC$. Then $\det y=1$ and
+  $y^*By=B=y^{\mathsf T}By$, after cancelling $2i$.
+  Multiply on the right by the adjugate of $y$, then by $B$.
+  Since $B^2=-1$ this gives $y^*=y^{\mathsf T}$. Thus every entry
+  of $y$ is real. Its real matrix belongs to the generated subgroup
+  by Lemma~\ref{lem:jams_real_translates} and maps to $g$.
+\end{proof}
+
+\begin{lemma}[Height in the signature basis]
+  \label{lem:jams_cayley_height}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.diagonal_determinant_real, BMSZ.Theory.Paper.JAMS.RankTwo.torus_mem, BMSZ.Theory.Paper.JAMS.RankTwo.real_diagonal_cast}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayley_diagonal, BMSZ.Theory.Paper.JAMS.RankTwo.cayley_torus, BMSZ.Theory.Paper.JAMS.RankTwo.cayley_entry_height}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayley_height}
+  \leanok
+  The split diagonal $a_t$ lies in the generated subgroup. For $t\geq0$
+  the height of $c(a_t)$, counting the entries of its inverse as well,
+  is at most $5e^t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Its determinant is one. Write $a=e^t$, $b=e^{-t}$. The two diagonal
+  entries of $c(a_t)$ equal $(a+b)/2$ and the other two equal $(a-b)/2$.
+  Inversion interchanges $a$ and $b$. Since $a\geq1$ and $0<b\leq a$,
+  the height is $1+4a\leq5a$.
+\end{proof}
+
+\section{A maximum principle on the given representation}
+
+\begin{lemma}[The sign of a weak square]
+  \label{lem:jams_weak_square}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.coefficient_real_derivative, BMSZ.Theory.Paper.JAMS.CompactTest.peak_first_derivative, BMSZ.Theory.Paper.JAMS.CompactTest.positive_derivative_interval}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.peak_interval_contradiction, BMSZ.Theory.Paper.JAMS.peak_second, BMSZ.Theory.Paper.JAMS.weak_square_nonpos}
+  \leanok
+  Let $A$ be a weak flow with generator $D$ as in
+  Definition~\ref{def:jams_weak_flow}. If $v$ is a vector and $L$
+  a continuous linear functional such that
+  $\operatorname{Re}L(A(t)v)\leq\operatorname{Re}L(v)$ for all real $t$,
+  then $\operatorname{Re}L(D^2v)\leq0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real coefficient has derivative $g(t)=\operatorname{Re}L(A(t)Dv)$
+  by the weak flow law. Hence $g(0)=0$ at the maximum and
+  $g'(0)=\operatorname{Re}L(D^2v)$. A positive value of $g'(0)$
+  would force $g$ to be positive on a short interval to the right
+  of zero. The mean value theorem on that interval contradicts maximality.
+\end{proof}
+
+\begin{theorem}[Compact directions]
+  \label{thm:jams_compact_squares}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.compact_peak, BMSZ.Theory.Paper.JAMS.CompactTest.peak_scale, BMSZ.Theory.Paper.JAMS.peak_coefficient}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.square_scalar_sign, BMSZ.Theory.Paper.JAMS.compact_squares}
+  \leanok
+  Let $X$ be a nonzero action with continuous orbit maps and a
+  separating continuous dual. Let $K$ be a compact subset of the
+  group containing the identity. Suppose that $c_j(t)$ act by
+  weak flows with generators $D_j$ for finitely many $j$, and
+  $Kc_j(t)\subseteq K$ for every $j,t$. If
+  $\sum_j D_j^2v=zv$ for every $v$, then $\operatorname{Re}z\leq0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix a nonzero vector $v$ and choose a continuous functional $\ell$
+  with $\ell(v)\ne0$. The modulus of $f(g)=\ell(X(g)v)$ attains
+  its maximum on $K$ at some $k$, with $f(k)\ne0$.
+  Then $L=\ell\circ X(k)/f(k)$ has $L(v)=1$ and
+  $|L(X(c_j(t))v)|\leq1$ for every $j,t$. Apply
+  Lemma~\ref{lem:jams_weak_square} and sum over $j$.
+  The application to the minimal nonzero complex orbit requires the
+  compact paths and the square identity on the same quaternionic action.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
