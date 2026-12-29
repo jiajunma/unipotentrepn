@@ -175,3 +175,162 @@ in the general theorems.
   of C-2.27 under the indicated hypotheses gives $2\cdot 4=8$.
   This step uses the representation theory recorded under C-2.27.
 \end{proof}
+
+\section{Descent on the printed bipartitions}
+
+\begin{lemma}[Shapes and real forms in the descent examples]
+  \label{lem:example_descent_data}
+  \lean{BMSZ.PaperExamples.M18, BMSZ.PaperExamples.B7, BMSZ.PaperExamples.D12, BMSZ.PaperExamples.descent_inputs}
+  \lean{BMSZ.PaperExamples.descent_special, BMSZ.PaperExamples.descent_signatures, BMSZ.PaperExamples.naive_examples}
+  \leanok
+  In the three examples below the dual inputs have good parity.
+  Each source has the special shape for its input. Each target,
+  before and after recoloring, has the special shape for the
+  diagram obtained by removing the first row. Their signatures are
+  respectively $(18,18)\to(14,15)$, $(10,5)\to(5,5)$
+  and $(11,13)\to(8,8)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows, lem:example_compare, thm:algorithm_inputs, thm:naive_unique}
+  \leanok
+  Apply the empty-selection column formulas to the three lists
+  and their tails. Compare cell sets with the rows below, and
+  count the letters in each diagram on the two sides. To obtain
+  the naive output, delete the indicated column and refill the
+  dots at the common positions. Surplus dots become $s$.
+\end{proof}
+
+\begin{lemma}[A-3.9, p.~18 and C-10.6, p.~68]
+  \label{lem:example_m_descent}
+  \lean{BMSZ.PaperExamples.mSource, BMSZ.PaperExamples.mTarget, BMSZ.PaperExamples.jams_3_9_counting_10_6}
+  \leanok
+  For $(8,6,6,6,4,4,2)$ the metaplectic source is
+  $(\bullet\bullet\bullet c/\bullet sc/sc/c,\ \bullet\bullet\bullet/\bullet rd/dd)$.
+  Both descents give
+  $(\bullet\bullet c/\bullet c/c,\ \bullet\bullet s/\bullet rd/dd,B^-)$.
+  The group in A is $\mathrm{O}(14,15)$ and the group in C is
+  $\mathrm{SO}(14,15)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_descent_data, thm:descent_colors, lem:checkedDescent}
+  \leanok
+  The $c$ in the first column on the left selects $B^-$.
+  The surviving dots have row lengths $2,1$. The last dot of
+  the first row on the right becomes $s$. Neither exceptional
+  recoloring applies to the metaplectic source.
+\end{proof}
+
+\begin{lemma}[A-3.11, p.~19]
+  \label{lem:example_b_descent}
+  \lean{BMSZ.PaperExamples.bSource, BMSZ.PaperExamples.bNaive, BMSZ.PaperExamples.bTarget, BMSZ.PaperExamples.b_corner, BMSZ.PaperExamples.jams_3_11}
+  \leanok
+  For $(4,4,4,2)$ the source $(\bullet c/c,\ \bullet r/rd,B^+)$
+  gives $(sc/c,\ r/d)$ by naive descent and $(sc/s,\ r/d)$
+  by descent. Both targets have metaplectic type.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_descent_data, thm:descent_colors, lem:checkedDescent}
+  \leanok
+  The left first column has height two. The right entry at
+  $(2,1)$ is $r$. Thus A-3.10 changes the lower $c$ on the left
+  to $s$ and leaves the right column unchanged.
+\end{proof}
+
+\begin{lemma}[A-3.13, p.~19 and C-10.7, p.~70]
+  \label{lem:example_d_descent}
+  \lean{BMSZ.PaperExamples.dSource, BMSZ.PaperExamples.dNaive, BMSZ.PaperExamples.dTarget, BMSZ.PaperExamples.d_corner, BMSZ.PaperExamples.jams_3_13_counting_10_7}
+  \leanok
+  For $(7,7,7,3)$ the source
+  $(\bullet\bullet/\bullet s/\bullet s/rc,\ \bullet\bullet/\bullet/\bullet,D)$
+  has group $\mathrm{O}(11,13)$ in A and $\mathrm{SO}(11,13)$ in C.
+  The naive target is $(\bullet/\bullet/\bullet/c,\ \bullet s/\bullet/\bullet,C)$.
+  The corrected target is $(\bullet/\bullet/\bullet/r,\ \bullet s/\bullet/\bullet,C)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_descent_data, thm:descent_colors, lem:checkedDescent}
+  \leanok
+  The first two column heights on the left are both four, and
+  the first on the right is three. The corrected interval in A01
+  is therefore $[4,4]$. The row there is $rc$, so the entire
+  interval passes the test of C, \S10.4. A-3.12 with this test
+  changes the final $c$ to $r$.
+\end{proof}
+
+\begin{corollary}[Exact locations of the two changes]
+  \label{cor:example_one_change}
+  \lean{BMSZ.PaperExamples.changes, BMSZ.PaperExamples.mem_changes, BMSZ.PaperExamples.single_changes}
+  \leanok
+  The left letters of naive and corrected descent differ precisely
+  at $(2,1)$ in A-3.11 and at $(4,1)$ in A-3.13 and C-10.7.
+\end{corollary}
+\begin{proof}
+  \uses{lem:example_b_descent, lem:example_d_descent}
+  \leanok
+  Compare the letters on the union of the cell sets. Each set of
+  differences is a singleton. At every other position outside
+  the union both functions return the dot.
+\end{proof}
+
+\section{Unitary paintings}
+
+\begin{lemma}[Recovering signed rows from a printed grid]
+  \label{lem:example_unitary_check}
+  \lean{BMSZ.PaperExamples.AChecks, BMSZ.PaperExamples.decidableAChecks, BMSZ.PaperExamples.unitary_iff, BMSZ.PaperExamples.signed_of_cells}
+  \leanok
+  The tests for a unitary painting can be restricted to its cells
+  and nonempty rows. Given a signed diagram of the prescribed shape,
+  its positive row multiplicities determine exactly the positions of
+  $r$ and suffice to identify the painting.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows, def:a_unitary, thm:a_signed, lem:a_descent}
+  \leanok
+  The extension off the diagram is the dot. An empty row has zero
+  dots among its cells. For each column, the number of positive
+  rows of the corresponding length gives the size of the final strip
+  of $r$'s. Compare those positions with the inverse of the signed
+  diagram bijection. Two valid paintings with the same $r$ positions
+  agree by the row rule.
+\end{proof}
+
+\begin{lemma}[A-12.4, p.~91]
+  \label{lem:example_a_12_4}
+  \lean{BMSZ.PaperExamples.U9, BMSZ.PaperExamples.aSource, BMSZ.PaperExamples.aNext, BMSZ.PaperExamples.unitary_examples, BMSZ.PaperExamples.source_columns}
+  \lean{BMSZ.PaperExamples.aUnit, BMSZ.PaperExamples.aStep, BMSZ.PaperExamples.aPUP, BMSZ.PaperExamples.a_signed, BMSZ.PaperExamples.a_descent, BMSZ.PaperExamples.jams_12_4}
+  \leanok
+  The painting $\bullet\bullet s/\bullet\bullet/sr/s/r$ with label $A$
+  descends to $\bullet\bullet/s/r$ with label $\widetilde A$.
+  The successive signatures, including the final empty diagram, are
+  $(4,5),(2,2),(0,1),(0,0)$ with labels
+  $A,\widetilde A,A,\widetilde A$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_unitary_check, lem:a_descent, prop:a_tower}
+  \leanok
+  The columns have heights $5,3,1$. The signed row multiplicities
+  in increasing order of length are $(1,1),(1,1),(0,1)$.
+  Deleting the first column shifts $r$ from $(3,2)$ to $(3,1)$
+  and removes the other $r$. The displayed target has precisely
+  this $r$ and satisfies the unitary rules. As the first size is
+  odd, the next label is the cover. Taking successive tails gives
+  the rest of the tower.
+\end{proof}
+
+\begin{lemma}[C-2.14, p.~9]
+  \label{lem:example_c_2_14}
+  \lean{BMSZ.PaperExamples.U11, BMSZ.PaperExamples.cPainting, BMSZ.PaperExamples.counting_columns, BMSZ.PaperExamples.countingUnit, BMSZ.PaperExamples.c_signed, BMSZ.PaperExamples.counting_2_14}
+  \leanok
+  The painting $\bullet\bullet\bullet\bullet r/\bullet\bullet/sr/s/r$
+  for the dual diagram $(5,3,1,1,1)$ has signature $(6,5)$.
+  It belongs to the full set of six paintings at this signature.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_unitary_check, thm:a_count, prop:a_tower}
+  \leanok
+  The six dots, three $r$'s and two $s$'s give
+  $(6/2+3,6/2+2)$. The signed multiplicities are
+  $(1,1),(1,1),(0,0),(0,0),(1,0)$. This entry occurs in the
+  enumerated list. All five dual rows have odd length, so the
+  good-parity count identifies the length of the list with the
+  cardinality of the full set of paintings.
+\end{proof}
