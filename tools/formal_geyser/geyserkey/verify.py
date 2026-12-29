@@ -10,9 +10,56 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from .clients import SENSITIVE
-from .queue import digest, read, require, save, sha, targets
+from .queue import SHA, digest, locked, read, require, save, sha, targets
 
 HPC = Path.home() / ".local/bin/lean4hpc"
+IMPORT_SLOTS = 4
+
+
+def import_slot(prefix, key):
+    """Route interleaved issues to a bounded collection of dependency archives.
+
+    This is only a scheduling hint. BuildCache checks its own inputs, archive
+    and checksum under its own lock, even if a slot changed while we built.
+    """
+    require(SHA.fullmatch(key), "invalid_dependency_key")
+    prefix.mkdir(mode=0o700, exist_ok=True)
+    require(not prefix.is_symlink(), "invalid_import_root")
+    with locked(prefix):
+        path = prefix / "slots.json"
+        if path.exists():
+            entries = read(path)
+            require(isinstance(entries, list) and len(entries) <= IMPORT_SLOTS
+                    and all(isinstance(e, list) and len(e) == 2
+                            and isinstance(e[0], str) and SHA.fullmatch(e[0])
+                            and type(e[1]) is int for e in entries)
+                    and {e[1] for e in entries} == set(range(len(entries)))
+                    and len({e[0] for e in entries}) == len(entries), "invalid_import_slots")
+            slots = dict(entries)
+        else:
+            slots = {}
+            # Slot zero is compatible with the previous single-archive layout.
+            index = prefix / "build-cache/index.json"
+            if index.is_file():
+                old = read(index).get("key")
+                if isinstance(old, str) and SHA.fullmatch(old):
+                    slots[old] = 0
+        # Keep physical slots stable when updating recency.
+        if key in slots:
+            number = slots.pop(key)
+        elif len(slots) == IMPORT_SLOTS:
+            number = slots.pop(next(iter(slots)))
+        else:
+            number = len(slots)
+        slots[key] = number
+        state = prefix if number == 0 else prefix / ("slot-" + str(number))
+        state.mkdir(mode=0o700, exist_ok=True)
+        require(not state.is_symlink(), "invalid_import_slot")
+        directory = state / "build-cache"
+        directory.mkdir(mode=0o700, exist_ok=True)
+        require(not directory.is_symlink(), "invalid_import_directory")
+        save(path, list(slots.items()))
+        return state, number
 
 
 def project_files(root, batch, request):
@@ -162,13 +209,14 @@ def verify(run, request, batch, width, order):
         if any(m.startswith("CombUnipotent.") for m in batch["imports"]):
             # The bounded dependency delta is separate from every task. The
             # candidate files, helper verdicts and replay markers are excluded.
-            from build_cache import BuildCache
+            from build_cache import BuildCache, dependency_key
             dep_files = staging.source_files(work, [{"module": "FgTrial.Base"}])
             if len(dep_files) >= 16:
-                prefix = run.parent / "imports"
-                (prefix / "build-cache").mkdir(parents=True, mode=0o700, exist_ok=True)
                 compiler = backend.run(["lean", "--version"], work)
+                key, _ = dependency_key(dep_files, {"FgTrial.Base"}, config, compiler)
+                prefix, slot = import_slot(run.parent / "imports", key)
                 dep_cache = BuildCache(prefix, work, dep_files, {"FgTrial.Base"}, config, compiler)
+                dep_cache.record["slot"] = slot
                 dep_cache.prepare()
         backend.run(["lake", "build", "+FgTrial.Base:olean"], work)
         if dep_cache:
