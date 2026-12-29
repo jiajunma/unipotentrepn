@@ -42,7 +42,7 @@ def ResultAt : Prop :=
       InductionStep.Compatible (b.realForm k).dirs (GoodSiegel.action b k.orbit.dualOrbit k.form Y) δ →
       I ≤ Annihilator.ideal δ → (∃! i, L i Y) ∧ UnitaryLift.Unitarizable Y
 
-set_option maxHeartbeats 1400000 in
+set_option maxHeartbeats 2400000 in
 theorem out_wall (p : (forms b).Wall (registered b) k) :
     (output b t h F).Wall (howe b t h F) k := by
   obtain ⟨cut,g,u⟩ := p

@@ -2,6 +2,7 @@ import CombUnipotent.Theory.Howe
 import CombUnipotent.Theory.GoodCoinvariantHowe
 import CombUnipotent.Theory.DistributionCharacter
 import CombUnipotent.Theory.CentralDuflo
+import CombUnipotent.BVDual.Input
 import CombUnipotent.Theory.InductionFrame
 import CombUnipotent.Cartans.RealMatrixPacketCount
 import CombUnipotent.Cartans.RealMatrixPacketRegularCharacters
@@ -51,6 +52,7 @@ structure LocalData where
   splitModels : ∀ s n, Set (SplitVogan.System s n) := fun _ _ ↦ ∅
   towers : Set Tower := ∅
   cycleStages : Set Stage := ∅
+  dualityModels : ∀ S : Stage, Set (BVDual.Datum S) := fun _ ↦ ∅
   orbitFrames : ∀ S, Set (OrbitFrame S) := fun _ ↦ ∅
   inductionFrames : ∀ S, Set (InductionFrame S) := fun _ ↦ ∅
   fullLifts : ∀ {S A : Stage} {x : ℕ} {X : Smooth A} (t : Theta S X x),
@@ -99,6 +101,8 @@ theorem LocalAssumptions.splitVogan {D : LocalData} {s n} (M : SplitX s n)
 membership and the combinatorial calculations are separate obligations. -/
 class LocalAssumptions (D : LocalData) : Prop where
   duflo : ∀ (R : Type) [Ring R] [Algebra ℂ R], D.enveloping R → TypeAPacket.Duflo R
+  barbaschVogan : ∀ {S} (d : BVDual.Datum S), d ∈ D.dualityModels S → d.Ordinary
+  metaplecticDuality : ∀ {S} (d : BVDual.Datum S), d ∈ D.dualityModels S → d.Metaplectic
   unitaryTensors : ∀ M ∈ D.unitarySystems, M.Completions
   unitaryDuals : ∀ M ∈ D.unitarySystems, M.Separates
   unitaryJacobi : ∀ M ∈ D.unitarySystems, UnitaryFock.Covariant.JacobiModel M

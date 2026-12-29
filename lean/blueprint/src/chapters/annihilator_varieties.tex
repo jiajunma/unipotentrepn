@@ -784,8 +784,8 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.DominantModules.weight_flag, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_dominantModules}
   \leanok
   \uses{def:av_highest,lem:av_orbit_leading}
-  Use Theorem~\ref{thm:av_root_geometry} and assume the following finite
-  highest weight theorem of issue \#155. For each integral dominant
+  Use Theorem~\ref{thm:av_root_geometry} and the following finite
+  highest weight statement proved in Theorem~\ref{thm:av_dominant_modules}. For each integral dominant
   $\delta$ there is a simple quotient at Verma parameter
   $\delta+\rho$ with a finite simultaneous Cartan eigenbasis.
   One designated eigenvector has weight $\delta$ and the other
@@ -852,8 +852,9 @@
   sum of its letters. The real part of this sum at $H$ is at least
   the length. Thus a uniform lower bound forces all sufficiently
   long words to vanish. The remaining words form a finite set and
-  span. The ordinary word basis and the lower bound remain
-  separate obligations in \#157 and \#155.
+  span. Theorem~\ref{thm:av_verma_pbw} supplies the word basis.
+  For integral dominant highest weights the required bound
+  follows from Weyl stability in Theorem~\ref{thm:av_dominant_modules}.
 \end{proof}
 
 \begin{lemma}[A criterion using only the set of weights]
@@ -1062,6 +1063,70 @@
   from the value of $\delta$. For the last assertion apply subgroup
   induction to the stabilizing property, using simple generation
   on the full Cartan dual and involutivity of each reflection.
+\end{proof}
+
+\begin{theorem}[Dominant integral simple modules]
+  \label{thm:av_dominant_modules}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflected_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_finite, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_modules}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.dominant_flag, BMSZ.Counting.Continuation.AV.Tensors.dominant_representative}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_integral_support,lem:av_simple_limit,lem:av_root_string,lem:av_singular_relations,lem:av_finite_support,lem:av_highest_basis,lem:av_orbit_dominant,thm:av_root_geometry}
+  Let $\delta$ be integral dominant on the coroots of the
+  reductive flag, with arbitrary central component. Every simple
+  quotient of the Verma module at $\delta+\rho$ is finite
+  dimensional. Such a quotient exists and has a simultaneous
+  weight basis with a single vector at $\delta$. Each other
+  weight is obtained by subtracting a nonempty sum of positive
+  roots. For every allowed lattice containing $\delta$, the
+  resulting weight flag is realized, with its multiplicities,
+  by a member of any exhaustive tensor system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix a nonzero vector $x$ of weight $\mu$ and a simple root
+  $\alpha$. The integer $\mu(\alpha^\vee)$ is either $m\geq 0$
+  or $-m<0$. In the first case the string lemma and local
+  nilpotence give $k$ with $F^{k+m}E^k x\ne 0$. Its weight
+  on the entire Cartan is $\mu-m\alpha$. In the second case
+  use $(-H,F,E)$ in place of $(H,E,F)$ to obtain weight
+  $\mu+m\alpha$. Thus the reflected weight occurs in both cases.
+  Simple generation gives Weyl stability and
+  Lemma~\ref{lem:av_finite_support} gives finite dimension.
+
+  The Verma monomial theorem keeps the cyclic vector nonzero
+  and supplies a simple quotient. In a basis of lowering words
+  retain the empty word. The strict decrease on a positive
+  Cartan direction excludes a second top weight. Root lattice
+  differences keep the whole flag in the chosen lattice.
+  Exhaustivity supplies an equivalent representative with the
+  same weight multiset. All arguments include the empty root
+  system, where there are no nonempty lowering words.
+\end{proof}
+
+\begin{theorem}[Distinct orbit sums and virtual shifts]
+  \label{thm:av_orbit_characters}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.orbit_characters, BMSZ.Counting.Continuation.AV.Tensors.orbit_in_algebra, BMSZ.Counting.Continuation.AV.Tensors.virtual_action}
+  \leanok
+  \uses{thm:av_dominant_modules,thm:av_root_geometry,lem:av_orbit_dominant,def:av_character_inputs}
+  For any allowed lattice $Q$ and exhaustive tensor system, the
+  sum over the distinct weights in the Weyl orbit of any $\delta$
+  in $Q$ is a finite complex linear combination of tensor
+  characters. The sum lies in the character subalgebra of
+  $\mathbb C[Q]$. The same combination gives a virtual shift on
+  every coefficient module with an invariant action system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the triangular orbit reduction to the proved root
+  geometry and the finite dominant modules. This gives one
+  coefficient for each of finitely many genuine tensors and an
+  identity in the vector space with basis indexed by the lattice.
+  Extending $\beta\mapsto e^\beta$ linearly sends a weight
+  multiset to its tensor character, which belongs to the
+  character algebra by construction. Instead extending a test
+  function on $Q$ with values in the coefficient module gives
+  the defining equality of the virtual shift. The orbit is a
+  finite set, so stabilizers introduce no extra multiplicity.
 \end{proof}
 
 \begin{proposition}[Injectivity for tensor and block systems]
@@ -1466,6 +1531,59 @@
   If the denominator vanishes, the numerator does not.
   The cyclic sum is invariant because the last term after shifting
   the indices equals the original first term.
+\end{proof}
+
+\begin{lemma}[Signs on the full vanishing root system]
+  \label{lem:av_wall_signs}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.vanishing_image, BMSZ.Counting.Continuation.AV.Flag.Roots.vanishing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_on_wall}
+  \leanok
+  \uses{lem:av_wall_minimum,lem:av_wall_perturbation,lem:av_affine_group}
+  The Weyl action transports the roots vanishing at $z$ to
+  the roots vanishing at its translate, up to sign. Suppose
+  $z=\lambda+q$ is dominant and $v$ survives the wall test.
+  For every positive root $\alpha$ vanishing at $z$, the pairing
+  of $v\alpha$ with a strictly positive direction is negative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the root and the coroot together under a generating
+  reflection. The sign drops out of a zero coroot value.
+  Composition and inversion give transport for the whole group.
+  Integrality is unchanged by the lattice shift. A decomposition
+  of a vanishing root into two positive integral roots gives two
+  nonnegative pairings with $z$ whose sum is zero, hence both
+  summands vanish. A counterexample of least positive height
+  cannot decompose, since then two smaller roots would already
+  have strictly negative image pairings. It is therefore an
+  integral simple root, contrary to the wall test.
+\end{proof}
+
+\begin{theorem}[The unique surviving Weyl label]
+  \label{thm:av_wall_lift}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_finite_sum, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_by_signs, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_unique, BMSZ.Counting.Continuation.AV.Standards.wall_lift}
+  \leanok
+  \uses{lem:av_wall_minimum,lem:av_wall_perturbation,lem:av_wall_signs,thm:av_root_geometry}
+  At every dominant parameter $z=\lambda+q$, each fibre of
+  $w\mapsto wz$ has exactly one label passing the descent test
+  of Counting (3.13 iii). This includes both a regular parameter
+  and one vanishing on every coroot.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take two surviving labels $u,v$ in a common fibre and set
+  $g=v^{-1}u$. This element fixes $z$. If a positive root
+  $\alpha$ vanishes at $z$, then $g\alpha=\pm\beta$ with $\beta$
+  a positive vanishing root. The negative sign would give
+  $u\alpha=-v\beta$, impossible because both images have negative
+  pairing with the same strictly positive direction $x$.
+
+  Sum the inverse iterates of $x$ over a full period of $g$.
+  The resulting weight $p$ is fixed by $g$. Its pairing with
+  any positive vanishing root is positive by invariance and the
+  sign assertion for the powers of $g$. Thus $p$ is nonzero on
+  the corresponding coroots. Choose a regular $z+tp$ as above.
+  Its stabilizer is trivial, so $g=1$. The minimizing representative
+  supplies existence.
 \end{proof}
 
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
@@ -2123,6 +2241,30 @@
   A separate input \#85 says that
   $[M(\xi):L(\eta)]=\delta_{\xi,\eta}$.
 \end{definition}
+
+\begin{lemma}[The head and an integral orbit test]
+  \label{lem:av_top_orbit}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.head_count, BMSZ.Counting.Continuation.AV.Standards.factor_increases_pairing, BMSZ.Counting.Continuation.AV.Standards.factor_integral_orbit}
+  \leanok
+  \uses{lem:av_head_sum,lem:av_weight_linkage,thm:av_direct_generation,prop:av_linked,thm:av_root_geometry,thm:av_normalized_centre}
+  At every parameter $\xi$, the label $L(\xi)$ occurs once
+  in the composition list of $M(\xi)$. If $L(\eta)$ occurs
+  and $\xi\ne\eta$, then $\xi$ pairs strictly higher than
+  $\eta$ with any direction positive on all positive roots.
+  Under the centre orbit criterion, $\xi$ belongs to the
+  integral Weyl orbit of $\eta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move the head to the beginning of the list by the highest
+  line calculation. No second copy remains. For any other
+  parameter the difference $\xi-\eta$ is a nonzero sum of
+  positive roots, so at least one of the nonnegative summands
+  in the pairing is positive. Finally the central characters of
+  the Verma module and its constituent agree. The orbit criterion
+  gives a Weyl element carrying $\eta$ to $\xi$ and the root
+  lattice difference places it in the integral group at $\eta$.
+\end{proof}
 
 \begin{lemma}[Two finite matrices]
   \label{lem:av_tensor_column}
@@ -4283,4 +4425,86 @@
   from the supplied finite length assertion and apply the
   character algebra calculation. This construction of tensor
   products uses no centre theorem.
+\end{proof}
+
+\begin{lemma}[The sign and shift for a simple reflection]
+  \label{lem:av_simple_rho}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.not_split, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_triple, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_difference, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_self, BMSZ.Counting.Continuation.AV.Flag.Roots.reflected_positive_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_reverses, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_preserves, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_rho}
+  \leanok
+  \uses{lem:av_simple_lowering,lem:av_root_images,thm:av_absolute_height}
+  For every indecomposable positive root $\alpha$, the only
+  positive root reversed by its reflection is $\alpha$ itself.
+  In particular $\rho(H_\alpha)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Otherwise choose a different reversed positive root $\beta$
+  of least height. Pairing with a positive direction shows
+  $\beta(H_\alpha)>0$. The lowering bracket cannot vanish
+  since a primitive vector for the opposite triple would
+  have negative weight. Thus $\beta-\alpha$ is positive and
+  different from $\alpha$. Its reflection is negative,
+  for a positive image together with $-s_\alpha\beta$ would
+  decompose $\alpha$. This contradicts the choice of $\beta$.
+  Apply the reflection to the sum of positive roots.
+\end{proof}
+
+\begin{lemma}[The highest coefficient on a line]
+  \label{lem:av_highest_coefficient}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.highestCoefficient, BMSZ.Counting.Continuation.AV.Flag.Roots.empty_tail, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficient_one, BMSZ.Counting.Continuation.AV.Flag.Roots.top_central, BMSZ.Counting.Continuation.AV.Flag.Roots.top_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.top_borel_word, BMSZ.Counting.Continuation.AV.Flag.Roots.top_word, BMSZ.Counting.Continuation.AV.Flag.Roots.borel_polynomial, BMSZ.Counting.Continuation.AV.Flag.Roots.top_polynomial, BMSZ.Counting.Continuation.AV.Flag.Roots.character_polynomial}
+  \leanok
+  \uses{lem:av_split_basis,lem:av_borel_tail,thm:av_verma_pbw,thm:av_normalized_centre}
+  Take the empty coordinate of the shifted PBW basis for $\nu$.
+  On a central element this equals $\chi_\nu$. On each fixed
+  element of the enveloping algebra it is polynomial along
+  every affine line in the parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The empty coordinate annihilates the defining ideal. Hence
+  a final Borel factor acts by the Borel character. Expand in
+  the fixed unshifted basis obtained at $\rho$. Each term is
+  zero if the negative part is nonempty. Otherwise it is a
+  product of affine linear functions of the parameter.
+\end{proof}
+
+\begin{theorem}[The singular vector at integral pairing]
+  \label{thm:av_singular_vector}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.power_ne_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.reflected_relations, BMSZ.Counting.Continuation.AV.Flag.Roots.singular_vector, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_reflection}
+  \leanok
+  \uses{lem:av_simple_rho,lem:av_simple_limit,lem:av_singular_relations,thm:av_verma_pbw,lem:av_central_action}
+  Suppose $\nu(H_\alpha)=m$ is a positive integer for a
+  simple root. For any highest vector $v$ of parameter $\nu$,
+  the vector $f_\alpha^m v$ satisfies the highest relations
+  of parameter $s_\alpha\nu$. In a Verma realization it is
+  nonzero. Thus $\chi_\nu=\chi_{s_\alpha\nu}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The other positive roots kill the whole lowering string.
+  The rank one commutator formula gives zero at step $m$
+  for the remaining positive root, since the original weight
+  there is $m-1$. The Cartan weight follows by subtraction.
+  These tests suffice by decomposing the Borel into generalized
+  weight spaces, whose nonzero parts are root lines.
+  Apply monomial independence and compare the two actions
+  of a central element on the new vector.
+\end{proof}\begin{theorem}[Weyl invariance on the full Cartan dual]
+  \label{thm:av_character_invariant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_line, BMSZ.Counting.Continuation.AV.Flag.Roots.character_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.character_invariant, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_of_separation}
+  \leanok
+  \uses{lem:av_highest_coefficient,thm:av_singular_vector,thm:av_root_geometry,lem:av_string_generators}
+  For all complex parameters and all $w\in W$ we have
+  $\chi_\nu=\chi_{w\nu}$. The only remaining assertion in
+  \#29 is separation of distinct orbits for the canonical
+  central characters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass through the parameter along a line in the direction
+  $\alpha/2$, with origin of coroot value $1$. For any
+  central element the two polynomials given by the line and
+  its reflected line agree at every nonnegative integer,
+  hence everywhere. Use generation by simple reflections and
+  uniqueness of the central character at each point.
 \end{proof}

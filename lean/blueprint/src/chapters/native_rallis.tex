@@ -2727,3 +2727,187 @@ of coinvariants have the Hausdorff quotient topology.
   real induction input is still required. The proof uses the two
   determinant tests separately in types C and its double cover.
 \end{proof}
+
+\section{The same block maps in equal dimensions}
+
+\begin{lemma}[Prescribed blocks]
+  \label{lem:native_rallis_fixed_blocks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.fixed_blocks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.index, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.group, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.signature}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.kind, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.size, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.left}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.right, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.split, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.appears}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.doubled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.same_pair}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.upper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.diagrams, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.family}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.maps}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.large, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.refFirst, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.refSecond}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.reference, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.chart}
+  \leanok
+  \uses{lem:native_rallis_range,lem:native_rallis_columns,thm:native_rallis_simple}
+  Let $k\geq 2$ and allow $\kappa=0$. Fix the blocks and their
+  covers. The test rows have the required dimensions, common
+  embeddings and irreducible ambient scalar lifts. The large group
+  has the split signature. The determinant switch leaves the
+  oscillator pair unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the rows using the partition constructed from the intermediate
+  signature. Its auxiliary source supplies the partition conditions.
+  The actual margin identities follow from the given split. Apply
+  scalar irreducibility to the latter. The orthogonal sum identifies
+  the two coordinates of the large signature and gives the chart.
+\end{proof}
+
+\begin{lemma}[Changing the outer blocks]
+  \label{lem:native_rallis_fixed_sequence}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.reblock, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.reblock_phases, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.reblock_same}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.referenceRows, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.referenceDiagrams, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.refFamily}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.identical, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.refChart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.refFactors}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.refProblem}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.baseLower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.lower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.lower_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.series, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.middle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.strict}
+  \leanok
+  \uses{lem:native_rallis_fixed_blocks,thm:native_rallis_complete}
+  The full scalar decomposition and strict sequence on the auxiliary
+  split have the same upper and lower ambient representations as on
+  the prescribed split. In type $\mathrm{C}^*$ the lower rows still
+  have size $k-2$ and the original two embeddings.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equip the auxiliary blocks with the actual ambient oscillator
+  and its phase. Both upper actions now agree by definition. For
+  the lower term keep the prescribed two smaller lifts and give
+  their diagram the ambient oscillator of the auxiliary sequence.
+  The block maps and signatures are preserved. The full decomposition
+  thus supplies all the scalar arrows, including the open quotient.
+\end{proof}
+
+\begin{lemma}[The signed integrals and the residual quotient]
+  \label{lem:native_rallis_fixed_integrals}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.iterates_exist_of_splits, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.integral_trace_of_splits, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.integral_test_of_splits}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.signed_integral_of_splits}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_sum_of_splits}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_sequence_of_splits}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.output_cw}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.double_integrals, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.induced_direct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.induced_residual}
+  \leanok
+  \uses{lem:native_rallis_fixed_sequence,lem:native_rallis_signed,lem:native_rallis_output_images}
+  For $\mu>-\kappa-1$ both signed integrals exist on every row.
+  Integral presentations for the scalar factors transfer the direct
+  isomorphism. In the quaternionic symplectic case a normalized
+  target chart gives the closed upper embedding and the open map
+  from the sum of smaller full lifts to the Hausdorff cokernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two convergence margins and the tensor splitting depend only
+  on the signature equalities. The same calculation two dimensions
+  lower gives the tensor maps for the full lifts. Pass the scalar
+  arrows through the compact test pairings. The two integral
+  actions are Casselman--Wallach after the indicated twists, so
+  the induced chart gives the closed image condition in the
+  exactness argument.
+\end{proof}
+
+\begin{lemma}[Reduction to the scalar realization]
+  \label{lem:native_rallis_fixed_comparison}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.integral_of_split, BMSZ.Theory.GoodIntegral.Directional.theorem_7_5_of_split}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.compare_sections}
+  \leanok
+  \uses{lem:native_rallis_fixed_integrals,thm:native_rallis_induction,thm:native_rallis_source_smooth}
+  Suppose the auxiliary scalar factors admit normalized compact
+  realizations on the prescribed chart for the characters of (7.21).
+  Then the four conclusions of Theorem 7.12 hold on those blocks
+  for a native contragredient pair genuine on the metaplectic cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The isotropic plane is maximal. The split identities give exactly
+  the exponent bound of Theorem 7.5. The diagonal character is
+  trivial. Construct the common realization of the source, apply
+  the open orbit comparison to each scalar factor, and use the
+  signed integral and quotient lemma.
+\end{proof}
+
+\section{Transport to the prescribed Siegel parabolic}
+
+\begin{lemma}[Conjugacy and normalization]
+  \label{lem:native_rallis_flag_character}
+  \lean{BMSZ.Theory.SiegelSeed.commute_vector, BMSZ.Theory.SiegelSeed.keeps_change, BMSZ.Theory.SiegelSeed.determinant_change}
+  \lean{BMSZ.Theory.SiegelSeed.Move, BMSZ.Theory.SiegelSeed.Move.exists_move, BMSZ.Theory.SiegelSeed.Move.mem}
+  \lean{BMSZ.Theory.SiegelSeed.Move.change, BMSZ.Theory.SiegelSeed.Move.law, BMSZ.Theory.SiegelSeed.Move.continuous}
+  \lean{BMSZ.Theory.SiegelSeed.Move.determinant}
+  \lean{BMSZ.Theory.SiegelSeed.Move.pull, BMSZ.Theory.SiegelSeed.Move.injective, BMSZ.Theory.SiegelSeed.Move.root}
+  \lean{BMSZ.Theory.SiegelSeed.Move.natural}
+  \lean{BMSZ.Theory.SiegelSeed.Move.half_modulus, BMSZ.Theory.SiegelSeed.Move.char}
+  \leanok
+  \uses{thm:native_rallis_induction}
+  For two charts on the same large group and of the same dual
+  type, a compact element carries the first maximal isotropic plane
+  to the second. Conjugation identifies the stabilizers, their
+  complex determinants and the characters of (7.21). It preserves
+  distinctness and, in positive ambient dimension, the full
+  normalized scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the defining action of the compact element to the first
+  plane. The restricted operators are conjugate through this
+  equivalence. Check the two root characters using the positive
+  square root of the norm of the complex determinant, with the
+  reciprocal in type $\mathrm{D}^*$. The nonidentity kernel element
+  maps to a nonidentity kernel element. Apply the power formula
+  to the trivial character to recover the positive half modulus.
+\end{proof}
+
+\begin{lemma}[The full compact model]
+  \label{lem:native_rallis_flag_section}
+  \lean{BMSZ.Theory.SiegelSeed.Move.shift, BMSZ.Theory.SiegelSeed.Move.shift_apply, BMSZ.Theory.SiegelSeed.Move.undo}
+  \lean{BMSZ.Theory.SiegelSeed.Move.shift_injective, BMSZ.Theory.SiegelSeed.Move.shift_order, BMSZ.Theory.SiegelSeed.Move.shift_smooth}
+  \lean{BMSZ.Theory.SiegelSeed.Move.shift_full}
+  \lean{BMSZ.Theory.SiegelSeed.Move.range, BMSZ.Theory.SiegelSeed.Move.sectionOn}
+  \lean{BMSZ.Theory.SiegelSeed.transport, BMSZ.Theory.SiegelSeed.transport_series}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.change, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.prescribed}
+  \leanok
+  \uses{lem:native_rallis_flag_character,lem:native_rallis_fixed_sequence}
+  On the prescribed chart every auxiliary scalar representation has
+  a compact realization with the transported character. Its image is
+  the entire space of smooth sections with the required equivariance.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the compact realization with left multiplication by
+  the conjugating element. Left multiplication commutes with each
+  iterated derivative along the right translations. The inverse
+  translation proves fullness. Intertwining the two stabilizer
+  actions gives the normalized transformation formula on the large
+  group. Transport the complete character list by the same element.
+\end{proof}
+
+\begin{theorem}[Theorem 7.12 on the full range of (7.20)]
+  \label{thm:native_rallis_all_blocks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.theorem_7_12}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.theorem_7_12_all}
+  \leanok
+  \uses{lem:native_rallis_fixed_comparison,lem:native_rallis_flag_section}
+  Fix the embeddings of the two blocks and an admissible intermediate
+  signature of dimension $k\geq2$ satisfying (7.20). For every
+  Casselman--Wallach contragredient pair, genuine on the metaplectic
+  cover and bounded with $\mu>-\kappa-1$, parts (a)--(d) hold,
+  including $\kappa=0$. The two distinct characters occur in (a),
+  the two determinant choices in (b), and the single balanced row
+  in (c). In (d) the upper map is a closed embedding. The smaller
+  full lifts at $k-2$ map openly onto the Hausdorff cokernel,
+  also at $k=2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the family constructed on the prescribed embeddings.
+  The scalar realization lemma supplies every compact model in
+  the comparison lemma. The size identity converts its bound to
+  the original residual rank. The two embeddings agree with the
+  input maps and the character list is injective.
+\end{proof}

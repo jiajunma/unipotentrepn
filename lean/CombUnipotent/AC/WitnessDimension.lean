@@ -1,3 +1,4 @@
+import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.SupportNonempty
@@ -32,16 +33,15 @@ theorem AC.dense_of_bounds (ho : TopStratum s) (hg : SymbolGrowth s)
   obtain ⟨x,hx,he⟩ := Set.not_disjoint_iff.mp h
   exact ⟨x,hx,ys,he,hm⟩
 
-/-- Only the primitive orbit theorem and the strict boundary estimate remain. -/
+/-- Only the primitive orbit theorem for the skew algebra remains. -/
 theorem LocalAssumptions.DenseOrbit.of_bounds
-    [LocalAssumptions.PrimitiveOrbit (ClassicalOrbit.data Q)] [LocalAssumptions.CartanBoundary Q] :
+    [LocalAssumptions.PrimitiveOrbit (ClassicalOrbit.data Q)] :
     LocalAssumptions.DenseOrbit s :=
   ⟨dense_of_bounds (ClassicalOrbit.top_stratum s)
-    (Growth.symbol_growth s) LocalAssumptions.CartanBoundary.strict⟩
+    (Growth.symbol_growth s) (Boundary.strict_boundary Q)⟩
 
 theorem AC.comparison_of_bounds
     [LocalAssumptions.PrimitiveOrbit (ClassicalOrbit.data Q)]
-    [LocalAssumptions.CartanBoundary Q]
     (ys : DualPart) : VoganComparison s ys := by
   let : LocalAssumptions.DenseOrbit s := LocalAssumptions.DenseOrbit.of_bounds
   exact HC.vogan_comparison ys
