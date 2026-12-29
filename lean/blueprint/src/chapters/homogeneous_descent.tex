@@ -1342,3 +1342,60 @@ of the calculations below uses a regular section of an orbit map.
   Proposition~\ref{prop:hom_genuine}. No assumption about
   the dimension of a simple fibre enters this comparison.
 \end{proof}
+
+\begin{proposition}[The bundle of a stabilizer line]
+  \label{prop:hom_orbit_line}
+  \lean{BMSZ.Homogeneous.scalar_half_iff, BMSZ.Homogeneous.line_kernel, BMSZ.Homogeneous.line_half}
+  \lean{BMSZ.Homogeneous.line_admissible, BMSZ.Homogeneous.orbitLine_fibre, BMSZ.Homogeneous.orbitLine_base}
+  \lean{BMSZ.Homogeneous.orbitLine_rank, BMSZ.Homogeneous.orbitLine_action, BMSZ.Homogeneous.orbitLine_admissible}
+  \lean{BMSZ.Homogeneous.orbitLine_genuine, BMSZ.Homogeneous.familyBundles, BMSZ.Homogeneous.orbitLine}
+  \lean{BMSZ.Homogeneous.orbitLine_class, BMSZ.Homogeneous.orbitLine_inverse, BMSZ.Homogeneous.orbitLine_weak}
+  \lean{BMSZ.Homogeneous.orbitLine_trace, BMSZ.Homogeneous.orbitLine_nonneg, BMSZ.Homogeneous.orbitLine_complex}
+  \leanok
+  \uses{thm:hom_admissible_bundle,prop:hom_half,thm:hom_alg_order,prop:hom_complex_order}
+  Given a matrix character $A$ recorded by a datum in
+  Definition~\ref{def:hom_admissible} over $e_i$, the character
+  $\chi=A(p(g))/\omega(g)$ defines an admissible algebraic line
+  bundle on that orbit. Its integral class maps to
+  $\operatorname{atom}(A)$ in the full stabilizer group.
+  It is nonnegative, has rank vector $[i]$ and trace $\chi$
+  on the stabilizer. The same identification holds after
+  extending scalars to $\mathbb C$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the covering kernel $\omega\chi=1$ and $\omega^2=1$.
+  Thus $\chi=\omega$ there. On a line the coefficient test
+  for the derivative reduces to the scalar test by evaluating
+  on $1$ with the identity functional. Conversely multiply
+  that derivative by $\lambda(v)$ for each coefficient.
+  Proposition~\ref{prop:hom_half} and simplicity of the line
+  give admissibility. Take the associated bundle of the
+  action in coordinates. Evaluation recovers this action,
+  and hence its class, trace and rank vector. Extend the
+  identity on generators by tensoring with $1$.
+\end{proof}
+
+\begin{theorem}[Independence after extension of scalars]
+  \label{thm:hom_line_independence}
+  \lean{BMSZ.Homogeneous.readLine_single, BMSZ.Homogeneous.readLine_other, BMSZ.Homogeneous.linePoint_injective}
+  \lean{BMSZ.Homogeneous.linePoint_ne_zero, BMSZ.Homogeneous.readLine, BMSZ.Homogeneous.linePoint}
+  \lean{BMSZ.Homogeneous.lineCoefficient_self, BMSZ.Homogeneous.lineCoefficient_other, BMSZ.Homogeneous.linePoint_independent}
+  \lean{BMSZ.Homogeneous.line_sum_injective, BMSZ.Homogeneous.lineCoefficient}
+  \leanok
+  \uses{prop:hom_orbit_line,thm:reflection_recover}
+  The classes of the preceding lines, indexed by the disjoint
+  union of the sets of data over the orbit representatives, are
+  linearly independent in the complex Grothendieck group. In
+  particular each is nonzero and determines its orbit and datum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At each representative use the integral homomorphism giving
+  the coefficients of its stabilizer characters, and extend it
+  linearly to complex coefficients. Compose with evaluation
+  of bundles. The resulting map takes a line over this orbit
+  to the unit vector at its datum, and all lines over other
+  orbits to zero. Evaluating one coordinate extracts the
+  corresponding coefficient in any finite relation.
+\end{proof}

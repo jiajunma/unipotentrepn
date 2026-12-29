@@ -125,3 +125,8 @@ import CombUnipotent.Homogeneous.HalfCharacter
 import CombUnipotent.Homogeneous.HalfTrace
 import CombUnipotent.Homogeneous.AdmissibleBundle
 import CombUnipotent.Homogeneous.AdmissibleTransport
+import CombUnipotent.Homogeneous.LineCondition
+import CombUnipotent.Homogeneous.OrbitLine
+import CombUnipotent.Homogeneous.LineClass
+import CombUnipotent.Homogeneous.LineCoefficients
+import CombUnipotent.Homogeneous.LineIndependence
