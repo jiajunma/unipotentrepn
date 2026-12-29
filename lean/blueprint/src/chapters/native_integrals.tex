@@ -494,3 +494,78 @@ arbitrary positive constants.
   covers the zero quotient. With the independent pairing use
   $f$ from Lemma~\ref{lem:native_conjugate} in the same argument.
 \end{proof}
+
+\section{The two full lifts behind the integral}
+
+\begin{definition}[Scope of the full theta theorem]
+  \label{def:native_howe}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.smoothCategory, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.standard, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howePair}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HoweClosure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howeData}
+  \leanok
+  \uses{def:native_category}
+  Use the two smooth categories of Definition~\ref{def:native_category}
+  on the specified covers and the same normalized oscillator
+  $\omega$ as in (6.7). For this pair the closure assertion of
+  Howe, cited on p.~20 of the JAMS paper, says that for every
+  source object $X$ the Hausdorff coinvariants
+  $(X\widehat\otimes\omega)_{G_{s'}}$ belong to the target category.
+  The assertion quantifies over all equivariantly identified completed
+  tensors and all open quotient presentations with the indicated
+  kernel. The singleton defines the scope of the
+  \texttt{howeClosure} field of \texttt{LocalAssumptions}.
+  No integral or growth bound occurs in this input. The assertion
+  itself is a separate proof obligation.
+\end{definition}
+
+\begin{lemma}[The full lift in the analytic model]
+  \label{lem:native_full}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_scope, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullObject, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_coinvariants}
+  \leanok
+  \uses{def:native_howe}
+  In the prescribed scope the ordinary full action used in
+  Lemma~\ref{lem:native_first} presents the Hausdorff coinvariants
+  of the diagonal action, with the identity on representatives.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the completed tensor the element $(1,h)$ acts by
+  $\pi'(h)\widehat\otimes\omega(1,h)$. Thus the two closed spans
+  of differences agree. Projection to the Hausdorff quotient is
+  open and onto. Its action at $(g,1)$ has first factor the identity
+  and second factor $\omega(g,1)$.
+\end{proof}
+
+\begin{lemma}[The opposite full lift]
+  \label{lem:native_opposite}
+  \lean{BMSZ.Analysis.Symplectic.oppositeTensor, BMSZ.Analysis.Symplectic.opposite_pure, BMSZ.Analysis.Symplectic.opposite_source}
+  \lean{BMSZ.Analysis.Symplectic.opposite_target, BMSZ.Analysis.Symplectic.right_diagonal, BMSZ.Analysis.Symplectic.opposite_relations}
+  \lean{BMSZ.Analysis.Symplectic.right_projection}
+  \leanok
+  \uses{lem:native_full,lem:native_first,lem:native_conjugate}
+  Let $J$ pair $\pi'$ and $\sigma$ invariantly and let $I$ be
+  the continuous matrix integral of (6.8). For any left Haar measure
+  there is a continuous open equivariant surjection
+  \[
+     \overline{(\overline{\sigma}\widehat\otimes\omega)_{G_{s'}}}
+       \longrightarrow
+     (\sigma\widehat\otimes\omega^\vee)/\operatorname{rad}_R I .
+  \]
+  On representatives it sends the conjugate of
+  $\bar v\otimes u$ to the class of $v\otimes\bar u$.
+  There is no positivity condition on $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pointwise conjugation on Schwartz functions and the natural
+  antilinear map on the first factor give a conjugate-linear
+  homeomorphism of the completed tensors. The inverse follows by
+  checking both compositions on pure tensors. This map intertwines
+  both actions, since $\omega^\vee(h)u$ is the conjugate of
+  $\omega(h)\bar u$. Moving $h$ in the second slot of each pairing
+  replaces the integration variable $x$ by $h^{-1}x$. Left
+  invariance of Haar measure gives invariance in that slot.
+  Thus the closed span of differences maps into the right radical.
+  The induced map is open since its composite with the quotient
+  projection is open. Conjugating the domain makes the map complex
+  linear, and the target action descends on every representative.
+\end{proof}

@@ -5003,6 +5003,9 @@ import CombUnipotent.Analysis.NativeConjugate
 import CombUnipotent.Analysis.NativeBar
 import CombUnipotent.Analysis.NativePositive
 import CombUnipotent.Analysis.NativeUnitarity
+import CombUnipotent.Analysis.NativeTheta
+import CombUnipotent.Analysis.NativeOpposite
+import CombUnipotent.Analysis.NativeRight
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
