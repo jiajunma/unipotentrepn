@@ -2302,6 +2302,12 @@ import CombUnipotent.Theory.JAMSCyclicDescent
 import CombUnipotent.Theory.JAMSDetCover
 import CombUnipotent.Theory.JAMSExponential
 import CombUnipotent.Theory.JAMSExtendLie
+import CombUnipotent.Theory.JAMSExtendedLie
+import CombUnipotent.Theory.JAMSRealEnveloping
+import CombUnipotent.Theory.JAMSRealGenerators
+import CombUnipotent.Theory.JAMSRealPair
+import CombUnipotent.Theory.JAMSRealPairExtension
+import CombUnipotent.Theory.JAMSRealPairLaws
 import CombUnipotent.Theory.JAMSFlagCoordinates
 import CombUnipotent.Theory.JAMSFlagPresentation
 import CombUnipotent.Theory.JAMSFlow

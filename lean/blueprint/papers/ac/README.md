@@ -55,6 +55,7 @@ Start with the [good filtrations and cycle construction](cycles.md) and [the two
 | [#458](https://github.com/jiajunma/unipotentrepn/issues/458) | Differential modules with a commuting coefficient algebra. | [DL1–DL5](differential.md) give extension, normal derivatives, the stabilizer fibre and both filtered comparisons. |
 | [#459](https://github.com/jiajunma/unipotentrepn/issues/459) | Simultaneous projected ranks at a general linear vertex. | [MR1–MR4](mixed-rank.md) use a partial Fourier exchange and the actual rank of the product. |
 | [#461](https://github.com/jiajunma/unipotentrepn/issues/461) | Recover the smaller orthogonal simple. | [SC1–SC3](symplectic-source.md) compare multiplicities for both polarizations and give recovery for zero excess. |
+| [#462](https://github.com/jiajunma/unipotentrepn/issues/462) | The two opposite Fourier charts. | [GC1–GC5](transverse.md) derive the symplectic pair module and the exact orthogonal coefficient. |
 | [#472](https://github.com/jiajunma/unipotentrepn/issues/472) | Witt frames and the radial simple. | [GW1–GW6](witt-frames.md) construct finite symplectic generators for [#462](https://github.com/jiajunma/unipotentrepn/issues/462) |
 | [#473](https://github.com/jiajunma/unipotentrepn/issues/473) | Rank bounds after a formal Gaussian change of variables. | [GH1–GH4](gram-heat.md) include a uniform clearing power for nilpotent layers. |
 | [#474](https://github.com/jiajunma/unipotentrepn/issues/474) | Planned proof | The missing determinant at a one-chain sign of multiplicity zero |
