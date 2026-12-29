@@ -2,7 +2,7 @@
 
 [Paper concordance](../README.md) · [Verification ledger](../VERIFICATION.md) · [JAMS article](https://doi.org/10.1090/jams/1082) · [Corrections](../../../../papers/BMSZ_correction.tex)
 
-This is a natural-language proof companion to the [graded comparison](../AC.md). It treats associated cycles (AC) of Harish-Chandra modules, their weak cycles and the parabolic induction needed in `9–10. Formal proof status is recorded independently in [entries.tsv](../entries.tsv). A proposed declaration on these pages is a target for future work.
+This is a natural-language proof companion to the [graded comparison](../AC.md). It treats associated cycles (AC) of Harish-Chandra modules, their weak cycles and the parabolic induction needed in §§9–10. Formal proof status is recorded independently in [entries.tsv](../entries.tsv). A proposed declaration on these pages is a target for future work.
 
 ## The question that determines the route
 
@@ -12,7 +12,7 @@ Start with the [good filtrations and cycle construction](../AC.md#ac01-source-an
 
 | Task | Statement to establish | Current mathematical text |
 |---|---|---|
-| [#335](https://github.com/jiajunma/unipotentrepn/issues/335) | Compute the scaled action on the actual compact-finite sections, including the action of the whole linear factor. | [Source zero section](../../../CombUnipotent/LeviExtension/ZeroSection.lean) and [algebraic finite length](../HOWE.md#hw34-finite-length-in-the-algebraic-category) are available. |
+| [#335](https://github.com/jiajunma/unipotentrepn/issues/335) | Compute the scaled action on the actual compact-finite sections, including the action of the whole linear factor. | [Proof C1–C8](compact.md), including the second Levi factor and a singular parameter. |
 | [#336](https://github.com/jiajunma/unipotentrepn/issues/336) | Compare the order of the two specializations in the equivariant group and read the result on any common closed support. | [Proof S1–S4](specialization.md) |
 | [#337](https://github.com/jiajunma/unipotentrepn/issues/337) | Construct the full complex incidence and separate the local branches over the induced top stratum. | Use the [corrected complex table](../../../../papers/BMSZ_correction.tex#L60). |
 | [#338](https://github.com/jiajunma/unipotentrepn/issues/338) | Identify the branches lying in the specified symmetric family and compute the special length. | Match the [signed rules](../../../CombUnipotent/Orbit/InductionCycle.lean). |
@@ -21,4 +21,4 @@ Start with the [good filtrations and cycle construction](../AC.md#ac01-source-an
 
 The two parameters on these pages are the PBW variable $t$ and the scaled split character $s$. Signature letters in the paper have their original meaning. In §9.6 the integer $\kappa$ is the **complex** dimension of the isotropic space. The quaternionic linear factor has size $\kappa/2$. The constraints are $\kappa>0$, $\kappa\ge c_2(\mathcal O')$ and even $\kappa$ in quaternionic type. The source may be zero. No irreducibility assertion about a module after forgetting the compact group is needed for the specialization argument.
 
-The article compares weak cycles through wavefront cycles. [#17](https://github.com/jiajunma/unipotentrepn/issues/17) also tracks the independently stated Appendix A.3. A direct calculation of (9.38) on symbols can bypass that comparison for `9–10 while leaving the separate distribution theorem to its own proof.
+The article compares weak cycles through wavefront cycles. [#17](https://github.com/jiajunma/unipotentrepn/issues/17) also tracks the independently stated Appendix A.3. A direct calculation of (9.38) on symbols can bypass that comparison for §§9–10 while leaving the separate distribution theorem to its own proof.
