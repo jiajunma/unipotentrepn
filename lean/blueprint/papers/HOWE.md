@@ -868,3 +868,27 @@ uses X in the paired convention and its dual in the coinvariant
 convention of JAMS (3.16). This argument stays within the smooth
 category. The full polynomial quotient in JAMS §8.2 has its own
 Lie and compact relations under [#50](https://github.com/jiajunma/unipotentrepn/issues/50).
+
+## Target action on the algebraic oscillator
+
+The [algebraic plan](AC.md#ac02-leading-terms-and-the-full-quotient)
+for [#50](https://github.com/jiajunma/unipotentrepn/issues/50) concerns
+the full quotient of JAMS §8.2, pp. 49–50, and [Howe §4](https://doi.org/10.2307/1990942).
+Apply the normalized polynomial realization before any completion.
+For [#234](https://github.com/jiajunma/unipotentrepn/issues/234) the
+[quadratic bracket](../../CombUnipotent/Howe/PolynomialBracket.lean)
+uses the full symmetrized contraction, so there is no undetermined
+constant in the Lie identity. For the [target operations](../../CombUnipotent/Howe/PolynomialOperators.lean)
+the sign on the Hom variable is negative. The substitution on
+functions uses the inverse, with the prescribed vacuum factor.
+These formulas verify the bracket in
+[#228](https://github.com/jiajunma/unipotentrepn/issues/228) and
+the group law and covariance in
+[#229](https://github.com/jiajunma/unipotentrepn/issues/229).
+
+The [full quotient laws](../../CombUnipotent/Howe/PolynomialLaws.lean)
+refer to the original compact and Lie operators of AC.Full.
+For [rationality](../../CombUnipotent/Howe/PolynomialSheets.lean) use the
+adjoint chart and the given vacuum square. This works on both sheets
+and includes zero rank. Differentiation on complex compact directions
+and the two chain conditions have separate proof steps.

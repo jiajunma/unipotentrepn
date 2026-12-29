@@ -2080,3 +2080,55 @@ is required for the dual construction.
   in the nonzero case, and conversely any such quotient forces
   nonvanishing. Apply paired uniqueness and the row comparison.
 \end{proof}
+
+\section{The algebraic Fock quotient of JAMS Section 8.2}
+
+Fix the normalized polynomial chart $\beta$ with image the entire
+polarization, the associated bilinear adjoint chart and the two
+polynomial actions. Here $V$ is the source defining space and $W$
+is the target defining space. The full quotient is algebraic.
+It uses both the source Lie relations and the diagonal compact
+relations on the tensor product of the polynomials with the source
+module $M$.
+
+\begin{lemma}[Lie brackets and compact covariance]
+  \label{lem:hw_polynomial_bracket}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.quadratic, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.CCR.bracket, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.covariant, BMSZ.AC.Model.targetLie, BMSZ.AC.Model.targetLie_apply, BMSZ.AC.Model.omega_bracket, BMSZ.AC.Model.move_one, BMSZ.AC.Model.move_mul, BMSZ.AC.Model.omega_covariant}
+  \leanok
+  On the polynomial module the target differential $\omega(A)$
+  is complex linear in $A$ and preserves brackets. The prescribed
+  compact movers satisfy the unit and product laws and carry
+  $\omega(A)$ to $\omega(kAk^{-1})$ by conjugation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the quantization of $T$ commute the quadratic sum past
+  each of the two factors of a block for $S$. The commutator is
+  the block for $TS-ST$ plus the two infinitesimal changes of its
+  arguments. Those changes sum to zero by invariance of the inverse
+  form. This retains the scalar part of quantization. On the target
+  use the action $f\mapsto -fA$. For the compact movers, injectivity
+  of $\beta$ gives composition of substitutions. Conjugation of
+  the Heisenberg generators and a change of the contraction basis
+  give covariance.
+\end{proof}
+
+\begin{proposition}[Target laws on the full algebraic quotient]
+  \label{prop:hw_polynomial_laws}
+  \lean{BMSZ.AC.Model.on_classes, BMSZ.AC.Model.K_class, BMSZ.AC.Model.D_class, BMSZ.AC.Model.fullCompact, BMSZ.AC.Model.fullLie, BMSZ.AC.Model.full_bracket, BMSZ.AC.Model.full_covariant, BMSZ.AC.Model.full_laws, BMSZ.AC.Model.adjoint_injective, BMSZ.AC.Model.move_polynomial, BMSZ.AC.Model.full_polynomial, BMSZ.AC.Model.full_rational}
+  \leanok
+  \uses{lem:hw_polynomial_bracket}
+  For every $M$ the prescribed target operations on the full
+  quotient satisfy the group, Lie and covariance identities.
+  The compact action is rational on either form of the classical
+  target cover, including the case of a central involution.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Check all equations on classes of pure tensors. For rationality
+  pass to the adjoint chart, so the matrix coefficient computation
+  for the source variables applies. After removing the vacuum
+  scalar, the coefficients are polynomial in the matrix entries.
+  The twist in the definition of rationality leaves the vacuum
+  square, which is polynomial on the classical cover.
+\end{proof}
