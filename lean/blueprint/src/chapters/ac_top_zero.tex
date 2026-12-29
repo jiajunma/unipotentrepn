@@ -1,0 +1,47 @@
+\chapter{Vanishing of the entire class on the open slice}
+\label{chap:ac_top_zero}
+
+\begin{lemma}[A test on the module before taking layers]
+  \label{lem:ac_top_zero}
+  \lean{BMSZ.AC.Bundles.TopZero, BMSZ.AC.Bundles.TopZero.of_powers}
+  \lean{BMSZ.AC.Bundles.TopZero.of_kernel_powers, BMSZ.AC.Bundles.TopZero.layer}
+  \leanok
+  \uses{thm:ac_mixed_restrict,lem:ac_bundle_fibre}
+  Fix the shape and let $J$ denote its rank ideal on the slice.
+  Suppose that for each slice point $x$ of this shape and each
+  $v\in M$ there is a polynomial $p$ with $p(x)\ne 0$ and $p^n v=0$
+  for some $n\ge 0$. Then each ordinary fibre at $x$ of
+  $J^iM/J^{i+1}M$ is zero, including $i=0$.
+  For $M=\ker f$ it suffices to check vectors killed by $f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace $p$ by its power, retaining the nonzero value.
+  Lift a fibre vector to $J^iM$. In the fibre, multiplication
+  by the annihilator of this lift is multiplication by its
+  nonzero value at $x$. The vector is therefore zero.
+  The fibre is unchanged on passing from $J^iM$ to its layer
+  because $J$ vanishes at $x$.
+\end{proof}
+
+\begin{theorem}[All stabilizer contributions]
+  \label{thm:ac_top_class}
+  \lean{BMSZ.AC.Bundles.vanish_value, BMSZ.AC.Bundles.vanish_top}
+  \lean{BMSZ.AC.Bundles.exact_top}
+  \leanok
+  \uses{lem:ac_top_zero,thm:ac_bundle_cycle,thm:ac_mixed}
+  For an admissible rational module in the mixed class theory,
+  the preceding test forces its value to vanish and hence its
+  full equivariant bundle class to be zero. In particular an
+  equivariant surjection whose kernel satisfies this test
+  preserves the class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the test at each labelled point in every ideal layer.
+  Its stabilizer acts on a zero vector space, so the contribution
+  vanishes with both central characters retained. Sum over the
+  finite lists of points and layers, which may be empty. Apply
+  the short exact sequence formula to the kernel of the surjection.
+  No common denominator for these points or vectors is needed.
+\end{proof}
