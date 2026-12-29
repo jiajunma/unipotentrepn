@@ -63,7 +63,6 @@ structure LocalData where
   linearFamilies : ∀ L : A.Linear, Set (GLUnitary.Family L) := fun _ ↦ ∅
   reductions : Set A.Reduction := ∅
   parabolics : Set ParabolicModel := ∅
-  smoothCategories : Set GoodCoinvariant.Category := ∅
   weaklyFairModules : Set GoodUnitary.Fair.Derived := ∅
   characters : ∀ (G : Type) [Group G], Set (CharacterSpace G) := fun _ _ ↦ ∅
   traceModels : ∀ (M G : Type) [Group M] [Group G], Set (CharacterSpace.Parabolic M G) :=
@@ -136,7 +135,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   barbasch : ∀ J ∈ D.reductions, J.Barbasch
   schmidVilonen : ∀ J ∈ D.parabolics, J.SchmidVilonen
   wavefrontInduction : ∀ J ∈ D.parabolics, J.Barbasch
-  smoothFinite : ∀ C ∈ D.smoothCategories, C.FiniteLength
   weaklyFair : ∀ F ∈ D.weaklyFairModules, GoodUnitary.Fair.Vogan F
   characterIndependent : ∀ {G : Type} [Group G] (X : CharacterSpace G), X ∈ D.characters G →
     X.Independent
