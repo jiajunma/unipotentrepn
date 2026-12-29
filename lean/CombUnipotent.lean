@@ -2913,6 +2913,12 @@ import CombUnipotent.Annihilator.RootLine
 import CombUnipotent.Annihilator.CorootUnique
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.RootImages
+import CombUnipotent.Annihilator.WallSystem
+import CombUnipotent.Annihilator.WallExtreme
+import CombUnipotent.Annihilator.WallGeneration
+import CombUnipotent.Annihilator.WallSimple
+import CombUnipotent.Annihilator.WallDescent
+import CombUnipotent.Annihilator.WallGenerators
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.OrbitElimination
@@ -2973,6 +2979,8 @@ import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
 import CombUnipotent.Annihilator.DetectOrder
 import CombUnipotent.Annihilator.OrbitCut
+import CombUnipotent.Annihilator.DirectLinkage
+import CombUnipotent.Annihilator.CyclicSlice
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5423,6 +5431,7 @@ import CombUnipotent.Howe.SmoothRowHead
 import CombUnipotent.Howe.CompactSourceUnitary
 import CombUnipotent.Howe.CompactFixed
 import CombUnipotent.Howe.OneSpace
+import CombUnipotent.Howe.FullRows
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

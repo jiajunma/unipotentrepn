@@ -205,3 +205,15 @@ import CombUnipotent.Homogeneous.PairVacua
 import CombUnipotent.Homogeneous.FixedData
 import CombUnipotent.Homogeneous.FixedLift
 import CombUnipotent.Homogeneous.GoodLift
+import CombUnipotent.Homogeneous.InitialAction
+import CombUnipotent.Homogeneous.InitialReading
+import CombUnipotent.Homogeneous.InitialRows
+import CombUnipotent.Homogeneous.InitialFibre
+import CombUnipotent.Homogeneous.InitialClass
+import CombUnipotent.Homogeneous.PaintFibre
+import CombUnipotent.Homogeneous.PaintSignature
+import CombUnipotent.Homogeneous.PaintOrigin
+import CombUnipotent.Homogeneous.PaintDescent
+import CombUnipotent.Homogeneous.PaintZeroStep
+import CombUnipotent.Homogeneous.PaintCharacters
+import CombUnipotent.Homogeneous.PaintRecursion
