@@ -276,3 +276,121 @@ of coinvariants have the Hausdorff quotient topology.
   comparison. This identifies both actions and their pairing.
   Theorem~\ref{thm:native_rallis_nine} applies to these very rows.
 \end{proof}
+
+\section{Normalized induction and the double lift}
+
+\begin{lemma}[Both determinant choices in the integral]
+  \label{lem:native_rallis_signed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Iterates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.output, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.iterates_exist}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.integral_trace, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.integral_test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.both_characters, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.output_formula, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.signed_integral}
+  \leanok
+  \uses{thm:native_rallis_orders}
+  For the fixed family in Theorem~\ref{thm:native_rallis_orders} the
+  iterated integral quotients exist simultaneously. For every choice
+  of these quotients, the two characters in the coefficient formula
+  are precisely the selected characters on the first and last groups.
+  In particular the second row of 7.12(b) has both determinants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the integral presentations on each summand and transport the
+  reverse order along the paired Rallis comparison. Evaluate on pure
+  tensors. The first twist multiplies the small group coefficient
+  inside the integral, and the last twist multiplies the value at the
+  remaining group element. The two formulas agree before integration
+  and after integration. No hypothesis on associated cycles is used.
+\end{proof}
+
+\begin{lemma}[Induction on the given open orbit]
+  \label{lem:native_rallis_charts}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SmoothPair, BMSZ.Theory.GoodIntegral.Directional.SmoothPair.invariant, BMSZ.Theory.GoodIntegral.Directional.SmoothPair.norm}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SmoothPair.inner}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.target_charts, BMSZ.Theory.GoodIntegral.Directional.target_exists}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.integral, BMSZ.Theory.GoodIntegral.Directional.theorem_7_5}
+  \leanok
+  \uses{thm:open_defining_7_5,lem:open_principal_test,thm:open_smoothing}
+  Take a genuine smooth pair on two complex Fr\'echet spaces with
+  a common compact Hilbert norm model. We require continuous orbit
+  maps, uniform moderate growth and weak derivatives on both sides,
+  admissibility on the dual side, and the two compact smooth topologies
+  specified by \texttt{SmoothPair}. Assume the ordinary bound of
+  Theorem~\ref{thm:native_rallis_orders} and use a character of (7.21).
+  Then there are normalized induced sections for the restriction to
+  the small parabolic and the representation, with reciprocal sections
+  for the dual. They present the star product for every normalized
+  scalar section model on this chart.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Construct the two section spaces using the same projection to the
+  compact quotient. Restrict the character to the small block and
+  include the half modulus. Use the compact realizations of the scalar
+  character and its inverse. Their growth estimates give the required
+  tests for extension from the open orbit. Differentiate the averaged
+  sections, recover the two compact topologies, and apply the
+  open-orbit comparison, dominated convergence and smoothing in
+  7.6--7.8. This constructs both the induced action and the integral
+  presentation. It does not require irreducibility or unitarity of
+  the original representation.
+\end{proof}
+
+\begin{lemma}[Transport of the sum and of the right exact sequence]
+  \label{lem:native_rallis_transport}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.InducedSum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_sum}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.OutputSpace, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.outUniform, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.outGroup}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.outComplete, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.output_strong, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.output_growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.sum_growth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.Generated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.closed_target}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_sequence}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ambient_tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.double_integrals, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_direct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_residual}
+  \leanok
+  \uses{lem:native_rallis_signed,thm:star_exact,thm:native_rallis_nine}
+  A direct sum comparison of the scalar series gives a continuous
+  equivariant isomorphism of the sums after taking star products.
+  For $C^*$ suppose every closed invariant subspace of the one
+  induced target is Schwartz generated. The upper products then
+  embed with closed image and the two successive full lifts on the
+  smaller rows map onto the Hausdorff cokernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The injection into the scalar series implies admissibility of the
+  compact averages on the sum. Compare the integral presentations
+  using the same compact tests. In the exact sequence case give the
+  second quotients their complete uniform structures. Continuity and
+  uniform moderate growth on these quotients pass to the finite sum.
+  Apply the generation hypothesis to the closure of its image for
+  closedness. The two block actions commute on the smaller terms.
+  Apply right exactness and identify the resulting source of the
+  quotient map with the successive full lifts, including size zero.
+\end{proof}
+
+\begin{theorem}[JAMS 7.12 on the normalized sections]
+  \label{thm:native_rallis_doubling}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.OnParabolic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.normalized_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.theorem_7_12_abc}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ResidualQuotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.theorem_7_12_d}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compare_induction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.theorem_7_12}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling}
+  \leanok
+  \uses{lem:native_rallis_charts,lem:native_rallis_transport,lem:native_rallis_inputs}
+  Fix the blocks with $\kappa>0$ and assume the three inputs of
+  Lemma~\ref{lem:native_rallis_inputs}. For a pair as in
+  Lemma~\ref{lem:native_rallis_charts} with $\mu>-\kappa-1$, one
+  family of normalized induced representations works for all choices
+  of iterated integral quotients. In (a)--(c) their sums are
+  isomorphic. In (d), under the generation hypothesis of
+  Lemma~\ref{lem:native_rallis_transport}, the smaller full lifts
+  surject onto the cokernel of the upper embedding.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:native_rallis_charts} simultaneously on the
+  scalar series of Theorem~\ref{thm:native_rallis_nine}. In (a) both
+  characters occur. In (b) use the two indices of
+  Lemma~\ref{lem:native_rallis_signed}. In (c) and (d) the character
+  set is a singleton. Apply Lemma~\ref{lem:native_rallis_transport}
+  to the same series. In (d) this uses the strict scalar sequence.
+  The generation condition concerns only the target representation.
+\end{proof}
