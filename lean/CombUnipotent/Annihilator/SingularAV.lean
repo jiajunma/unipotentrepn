@@ -39,7 +39,6 @@ namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
 
 /-- If the simple coordinate survives, it is read at the singular
 point without contributions from any other regular label. -/
@@ -56,7 +55,6 @@ theorem live_coord (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
 variable [N : BMSZ.LocalAssumptions.VermaNumbers Z]
 
 include N in
-omit W in
 theorem support_coord (p : Q.Q) (hr : R.RegularWeight (lam+p.val))
     (hp : R.DominantWeight (lam+p.val)) (S : Set (Dual ℂ D.L))
     (x : Coh (P.system c.χ lam)) (hc : x ∈ Y.CohS S P c lam) (u : R.weyl)
@@ -65,7 +63,7 @@ theorem support_coord (p : Q.Q) (hr : R.RegularWeight (lam+p.val))
   rw [Z.cutoff_span P c lam S p hr hp,in_basal] at hc
   exact hc u hn
 
-include W N in
+include N in
 /-- Equality at the wall by lifting into the cutoff defined by the
 singular simple itself. There is no translation out of the wall here. -/
 theorem singular_AV (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
@@ -87,7 +85,7 @@ theorem singular_AV (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
   · rw [← ha]
     exact Set.subset_iUnion (fun t ↦ classAV Y.obj ((Z.irreducible P c lam u).val t)) q
 
-include W N in
+include N in
 theorem survives_AV (p q : Q.Q) (hr : R.RegularWeight (lam+p.val))
     (hp : R.DominantWeight (lam+p.val)) (hd : R.DominantWeight (lam+q.val))
     (u : R.weyl) (h : (Z.irreducible P c lam u).val q ≠ 0) :

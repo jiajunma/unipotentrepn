@@ -31,10 +31,9 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
-    [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     [Fintype (R.integralGroup lam)] {q : Q.Q}
 
-include W N BG in
+include N BG in
 /-- Compare the two test vectors by evaluating at the same auxiliary point.
 Only the real specialization at the input needs to be known. -/
 theorem transfer_test (hd : R.DominantWeight (lam+q.val))
@@ -56,7 +55,7 @@ theorem transfer_test (hd : R.DominantWeight (lam+q.val))
     P.regular_zero c lam (fun j ↦ (Y.simple j).1) hr]
   exact a.transfer b ha
 
-include W N BG in
+include N BG in
 theorem regular_transfer (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val))
     (x : Coh (U.product.system c.χ lam)) (i : labels X c lam q)
@@ -72,7 +71,7 @@ theorem regular_transfer (hr : R.RegularWeight (lam+q.val))
 
 variable [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
 
-include W N BG in
+include N BG in
 /-- Positivity of a test in the real regular basis follows from
 positivity at a separating output and the change of basis. -/
 theorem positive_test (hr : R.RegularWeight (lam+q.val))

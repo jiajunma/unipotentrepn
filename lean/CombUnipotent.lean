@@ -3614,6 +3614,7 @@ import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
 import CombUnipotent.Annihilator.SingularEvaluation
+import CombUnipotent.Annihilator.JantzenEvaluation
 import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder

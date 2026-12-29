@@ -1,5 +1,6 @@
 import CombUnipotent.Annihilator.WallLift
 import CombUnipotent.Annihilator.SimpleFamily
+import CombUnipotent.Annihilator.WallColumn
 
 /-! # Counting 3.15 by reading the surviving columns of the direct matrix -/
 
@@ -16,18 +17,16 @@ namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
 
-include W H in
+include H in
 /-- A live coordinate at the wall is a single regular coordinate. -/
 theorem atWall_coord (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
     (v : R.weyl) (hv : Disjoint (R.descents lam v) (Q.wall lam q : Set _)) :
     Z.read P c lam q v = (Z.irreducible P c lam).coord v := by
   rw [irreducible,Z.atRegular_coord]
-  exact Z.read_equal P c lam q _ v (W.column lam _ _
+  exact Z.read_equal P c lam q _ v (Z.wall_column Q lam _ _
     (Q.regular lam R.root_geometry).choose_spec.1 (Q.regular lam R.root_geometry).choose_spec.2 hd v hv)
 
-omit W in
 include H A in
 /-- The simple classes at the wall are indexed without repetitions by
 the live Weyl labels. -/
@@ -41,14 +40,13 @@ theorem live_labels (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (i : I)
   simp_rw [(H.classification c).1.1.eq_iff]
   exact Standards.wall_lift Q lam q hd w
 
-omit W in
 include H A in
 theorem simple_block (q : Q.Q) (u : R.weyl) :
     Z.simple (u.val (lam+q.val)) ∈ Products.block Y.obj (c.χ (lam+q.val)) := by
   rw [(A.centre.2 c (lam+q.val) _).mpr ⟨u,rfl⟩]
   exact basic _ ((H.classification c).2 _)
 
-include W H in
+include H in
 /-- The version of 3.15 with τ written as the positive-root test (3.13 iii). -/
 theorem lemma_3_15 (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl) :
     (Z.irreducible P c lam u).val q =
@@ -84,7 +82,7 @@ theorem lemma_3_15 (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl) :
     exact (not_ne_iff.mp fun e ↦ h ((in_basal _ _ _).mp h1 i e)).trans
       (not_ne_iff.mp fun e ↦ h ((in_basal _ _ _).mp h2 i e)).symm
 
-include W H in
+include H in
 theorem killed (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl) :
     (Z.irreducible P c lam u).val q = 0 ↔
       ¬ Disjoint (R.descents lam u) (Q.wall lam q : Set _) := by
