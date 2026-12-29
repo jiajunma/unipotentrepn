@@ -1189,6 +1189,11 @@ import CombUnipotent.Symmetric.MarkedTopFamilyRegular
 import CombUnipotent.Symmetric.MarkedAxisPeriod
 import CombUnipotent.Symmetric.MarkedAxisEigen
 import CombUnipotent.Symmetric.MarkedAxisWeights
+import CombUnipotent.Symmetric.MarkedChartEquations
+import CombUnipotent.Symmetric.MarkedChartGrids
+import CombUnipotent.Symmetric.MarkedChartComparison
+import CombUnipotent.Symmetric.MarkedChartLinear
+import CombUnipotent.Symmetric.MarkedChartSheets
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3258,6 +3263,7 @@ import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.Annihilator.IsolatedProjection
+import CombUnipotent.Annihilator.TranslationReduction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
