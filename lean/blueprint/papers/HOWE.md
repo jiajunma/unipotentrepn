@@ -1057,3 +1057,17 @@ the [full lift](../../CombUnipotent/AC/RealizedLength.lean) has finite
 length by the finite compact multiplicities proved in [#237](https://github.com/jiajunma/unipotentrepn/issues/237) using
 the nilpotence results of [#235](https://github.com/jiajunma/unipotentrepn/issues/235)
 and [#236](https://github.com/jiajunma/unipotentrepn/issues/236).
+
+### HW35. Uniformity on all algebraic factors
+
+The three [compact](../../CombUnipotent/Howe/CompactDirectionStatement.lean),
+[tensor](../../CombUnipotent/Howe/AlgebraicTensorStatement.lean) and
+[convolution](../../CombUnipotent/Howe/AlgebraicAveragesStatement.lean)
+statements in [#238](https://github.com/jiajunma/unipotentrepn/issues/238)
+make the order of the choices explicit. A single topology and lifted
+chart work for all actions. After fixing the spectral scale and the
+ambient module, choose one polynomial before taking any subquotient.
+Even equal invariant subspaces are allowed. The arbitrary compact
+group result uses scalar integration against the algebraic dual,
+without any topology on the representation space. The application
+to the full polynomial quotient is in HW34.
