@@ -36,13 +36,12 @@ variable {D : LocalData} [LocalAssumptions D] (P : SiegelProblem)
 def withTests (D : LocalData) (R : ClassicalGroup) : LocalData :=
   { D with characters := fun G _ ↦ D.characters G ∪ {X | TestSpaces {R} G X} }
 
-theorem from_classical (χ : Distribution R) (p : pairs R ⊆ D.howePairs)
+theorem from_classical (χ : Distribution R)
     (j : (classical χ).space ∈ D.characters R.G)
     (g : ∀ A, Object R A → model χ A ∈ D.regularModels) : LocalAssumptions (withTests D R) := by
   have t (A) (a : Object R A) : (model χ A).Valid :=
     LocalAssumptions.regularTrace _ (g A a)
-  have m : LiftMultiplicity R :=
-    rank_of_closure fun Q hQ ↦ LocalAssumptions.howeClosure Q (p hQ)
+  have m : LiftMultiplicity R := ambient_multiplicity R
   refine { (inferInstance : LocalAssumptions D) with
     characterIndependent := ?_
     characterAdditive := ?_ }
@@ -61,13 +60,13 @@ theorem from_classical (χ : Distribution R) (p : pairs R ⊆ D.howePairs)
     obtain rfl : S = R := hS
     exact additive χ t (LocalAssumptions.characterAdditive _ j)
 
-theorem ordinary_rallis (χ : Distribution P.R) (p : pairs P.R ⊆ D.howePairs)
+theorem ordinary_rallis (χ : Distribution P.R)
     (j : (classical χ).space ∈ D.characters P.R.G)
     (g : ∀ A, Object P.R A → model χ A ∈ D.regularModels)
     (h : SiegelLength.Bounds P)
     (tests : ∀ hc : P.s = .Cstar, LowerFamily.Tests P hc) : P.Rallis := by
-  have := from_classical χ p j g
-  exact rallis P (D := withTests D P.R) p (.inr (.actual P.R rfl)) h tests
+  have := from_classical χ j g
+  exact rallis P (D := withTests D P.R) (.inr (.actual P.R rfl)) h tests
 
 end CW.Images
 end OscillatorChoice.Rallis

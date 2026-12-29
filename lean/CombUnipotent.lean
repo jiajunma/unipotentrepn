@@ -6970,6 +6970,7 @@ import CombUnipotent.Howe.ScalarRelations
 import CombUnipotent.Howe.ScalarPresentation
 import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
+import CombUnipotent.Howe.Ambient
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarRegistry
 import CombUnipotent.Howe.ScalarFinite
@@ -7138,6 +7139,7 @@ import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
+import CombUnipotent.AC.TensorLevels
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo
@@ -7278,6 +7280,11 @@ import CombUnipotent.AC.OrbitFiniteCover
 import CombUnipotent.AC.OrbitClosedPoints
 import CombUnipotent.AC.OrbitCoverRestrict
 import CombUnipotent.AC.OrbitDetectSupport
+import CombUnipotent.AC.ReesIntervalImage
+import CombUnipotent.AC.ReesIntervalProjection
+import CombUnipotent.AC.ReesCommon
+import CombUnipotent.AC.ReesAdditive
+import CombUnipotent.AC.ReesFibreClass
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent

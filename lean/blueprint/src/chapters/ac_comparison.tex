@@ -691,6 +691,40 @@ Issue 16 records the applications to Sections 8 and 10.
   inclusion.
 \end{proof}
 
+\begin{definition}[The two common modules and the final fibre]
+  \label{def:ac_rees_common}
+  \lean{BMSZ.AC.Rees.common, BMSZ.AC.Rees.finalFibre}
+  \leanok
+  \uses{def:ac_rees_axis, def:ac_rees_clean}
+  Let $A$ be an operator ring and let $s,t$ be commuting
+  $A$-linear endomorphisms of $L$. For a class $D$ of $A$-modules
+  require both $L/(sL+tL)$ and $(sL\cap tL)/stL$ to belong to
+  $D$. Write $F(s,t)$ for the actual quotient obtained by reducing
+  modulo $t$, killing all $s$-power torsion and reducing modulo $s$.
+\end{definition}
+
+\begin{theorem}[Class equality for the actual fibres]
+  \label{thm:ac_rees_fibre_class}
+  \lean{BMSZ.AC.Rees.interval_iso, BMSZ.AC.Rees.interval_surj, BMSZ.AC.Rees.surjective_member, BMSZ.AC.Rees.interval_member, BMSZ.AC.Rees.origin_member, BMSZ.AC.Rees.interval_add, BMSZ.AC.Rees.interval_reading, BMSZ.AC.Rees.sup_le_denominator, BMSZ.AC.Rees.fibre_member, BMSZ.AC.Rees.common_symm, BMSZ.AC.Rees.same_fibre_class}
+  \leanok
+  \uses{def:ac_rees_common, lem:ac_rees_identification, thm:ac_rees_interchange, def:ac_orbit_filtration}
+  Suppose $L$ is Noetherian, $s,t$ are individually injective
+  and $D$ is closed under isomorphisms and subquotients and
+  contains the two common modules. Then $F(s,t)$ and $F(t,s)$
+  belong to $D$ and have equal classes there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Within either common interval, raise the lower endpoint by
+  taking a quotient and lower the upper endpoint by taking a
+  submodule. Thus every interval used by the interchange proof
+  belongs to $D$. A cut at an intermediate submodule identifies
+  the first interval with its image in the whole interval and
+  the second with the quotient. Each additive reading on $D$
+  therefore gives an additive reading on intervals. Apply the
+  interchange formula and the two fibre equivalences.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
