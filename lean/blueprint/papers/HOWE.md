@@ -349,6 +349,14 @@ The source must be genuine and unitarizable in the doubled applications.
 The set of all smooth vectors in the Hilbert completion is treated in
 [#215](https://github.com/jiajunma/unipotentrepn/issues/215).
 
+In [the strengthened unitary comparison](../../CombUnipotent/Howe/SobolevResidual.lean)
+the closed upper image gives Theorem 7.12(d) without a generation
+assumption. For [#215](https://github.com/jiajunma/unipotentrepn/issues/215)
+the [projection argument](../../CombUnipotent/Howe/CompactJetProjection.lean)
+approximates all compact derivatives together. The resulting
+[range theorem](../../CombUnipotent/Howe/CompactJetRange.lean)
+recovers even weak jets for a unitarizable Casselman–Wallach action.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

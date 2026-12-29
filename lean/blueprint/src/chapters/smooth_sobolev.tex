@@ -258,3 +258,86 @@ quotients of \S10. No smooth-vector globalization is assumed.
   condition. Combine the remaining orbit condition with real
   induction and the measured comparison.
 \end{proof}
+
+\begin{theorem}[All four comparisons for a unitarizable source]
+  \label{thm:ss_residual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12_unitary_all}
+  \uses{thm:ss_pair,thm:native_rallis_doubling_cw}
+  \leanok
+  In the row setup of Theorem 7.12 with the same genuine
+  unitarizable source, smooth dual and order $\mu>-\kappa-1$,
+  the residual comparison in part (d) also holds without the
+  generation hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Supply the two smooth actions and the smooth pair on their
+  given bilinear pairing to the closed upper image theorem.
+  The source of the upper map is Casselman--Wallach, so the
+  quotient carrying the smaller full lifts is Hausdorff.
+\end{proof}
+
+\section{Which vectors in the completion are smooth?}
+
+For any chosen compact axes, let $D_i$ be their generators
+and write $D_{i::w}=D_iD_w$, $D_{[]}=1$. The map
+$Jx=(jD_wx)_w$ takes values in a product of Hilbert spaces.
+A tuple $z$ is a weak jet when
+\[
+   \langle jx,z_{i::w}\rangle=-\langle jD_ix,z_w\rangle
+   \qquad\text{for all }x,i,w.
+\]
+
+\begin{lemma}[Simultaneous approximation of weak jets]
+  \label{lem:ss_projection}
+  \lean{BMSZ.Howe.CompactJet.Stable, BMSZ.Howe.CompactJet.orbit_stable, BMSZ.Howe.CompactJet.stable_sup}
+  \lean{BMSZ.Howe.CompactJet.stable_finite, BMSZ.Howe.CompactJet.Preserves, BMSZ.Howe.CompactJet.projection}
+  \lean{BMSZ.Howe.CompactJet.projection_inner, BMSZ.Howe.CompactJet.projection_step, BMSZ.Howe.CompactJet.projection_jet}
+  \lean{BMSZ.Howe.CompactJet.projection_limit, BMSZ.Howe.CompactJet.jet_approximation, BMSZ.Howe.CompactJet.jet_closure}
+  \uses{lem:gv_closed}
+  \leanok
+  Suppose the operators $D_i$ are skew for the Hilbert norm
+  and the images of a dense set lie, finitely many at a time,
+  in $jW$ for finite-dimensional $D_i$-stable subspaces
+  $W\subseteq E$. Every weak jet is in the closure of the
+  image of $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $P$ be the orthogonal projection onto $jW$ and choose
+  $x\in W$ with $jx=Pz_{[]}$. If $Pz_w=jv$ with $v\in W$,
+  test the weak equation against $jy$ with $y\in W$.
+  Since $D_iy\in W$, one may replace $z_w$ on the right
+  by $jv$. Skewness gives $Pz_{i::w}=jD_iv$. Hence the
+  entire projected tuple equals $Jx$. Direct the projections
+  by finite subsets of the dense set. Each distance to the
+  projected subspace is bounded by the distance to any
+  prescribed member once its index has been included.
+  The projections converge simultaneously on all coordinates.
+  For a compact action the finite-dimensional subspaces
+  can be taken as sums of spans of compact orbits.
+\end{proof}
+
+\begin{theorem}[The full weak domain]
+  \label{thm:ss_domain}
+  \lean{BMSZ.Howe.CompactJet.op_reverse, BMSZ.Howe.CompactJet.jet_inducing, BMSZ.Howe.CompactJet.jet_closed}
+  \lean{BMSZ.Howe.CompactJet.axis_delta, BMSZ.Howe.CompactJet.preserves, BMSZ.Howe.CompactJet.skew}
+  \lean{BMSZ.Howe.CompactJet.reverse_word, BMSZ.Howe.CompactJet.by_op, BMSZ.Howe.CompactJet.closed_range}
+  \lean{BMSZ.Howe.CompactJet.range_eq_domain, BMSZ.Howe.CompactJet.lifts, BMSZ.Howe.CompactJet.unique_lift}
+  \uses{thm:ss_topology,lem:ss_projection}
+  \leanok
+  For any continuous invariant inner product and Hilbert
+  completion of a Casselman--Wallach action, every weak jet
+  is $Jx$ for a unique $x\in E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compact finite vectors are dense. Each closed subspace
+  invariant under the compact group contains the limits of
+  its compact difference quotients. Thus the preceding lemma
+  applies. Reverse the order of each word in the seminorm
+  comparison to obtain the jet coordinates. The comparison
+  implies that $J$ induces the given topology. It therefore
+  induces the additive uniformity and has closed range by
+  completeness. Evaluation at the empty word gives uniqueness.
+\end{proof}
