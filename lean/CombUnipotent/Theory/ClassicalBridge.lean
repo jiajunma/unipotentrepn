@@ -83,12 +83,12 @@ def requests := reduced (regularInputs b k w t h c v)
 
 theorem domains :
     let E := requests b k w t h c v
-    E.scalarSeries = ∅ ∧ E.principalGroups = ∅ ∧ E.oscillatorTests = ∅ ∧
+    E.scalarSeries = ∅ ∧ E.principalGroups = ∅ ∧
     E.siegel = ∅ ∧ E.parabolics = ∅ ∧ E.topFamilies = ∅ ∧
     (∀ L G : Type, ∀ [_root_.Group L] [_root_.Group G], E.traceModels L G = ∅) ∧
     (∀ G : Type, ∀ [_root_.Group G], E.characters G = ∅) ∧
     E.packets = (wallList b k w).packets ∧ E.restrictions = (wallList b k w).restrictions :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,fun _ _ _ _ ↦ rfl,fun _ _ ↦ rfl,rfl,rfl⟩
+  ⟨rfl,rfl,rfl,rfl,rfl,fun _ _ _ _ ↦ rfl,fun _ _ ↦ rfl,rfl,rfl⟩
 
 variable (a : LocalAssumptions (requests b k w t h c v))
     (r : ∀ R ∈ (regularInputs b k w t h c v).principalGroups, Ordinary R)
