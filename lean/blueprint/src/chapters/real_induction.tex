@@ -617,6 +617,101 @@ the induction of Section 9.6 from the topology of $\mathcal F$.
   and supplies a maximal entry by Proposition~\ref{prop:leading_open}.
 \end{proof}
 
+\begin{lemma}[The admissible choices in (A.10) and (A.11)]
+  \label{lem:permitted_entry}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition.span, BMSZ.Orbit.Parabolic.PlaneDecomposition.separate}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition.le, BMSZ.Orbit.Parabolic.PlaneDecomposition.regular}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition.exists_decomposition, BMSZ.Orbit.Parabolic.PlaneDecomposition.restriction}
+  \lean{BMSZ.Orbit.Parabolic.WittData.starEntry, BMSZ.Orbit.Parabolic.WittData.starEntry_pair}
+  \lean{BMSZ.Orbit.Parabolic.WittData.leading_slice_iff, BMSZ.Orbit.Parabolic.WittData.Permitted}
+  \lean{BMSZ.Orbit.Parabolic.WittData.permitted_conditions, BMSZ.Orbit.Parabolic.WittData.permitted_iff}
+  \lean{BMSZ.Orbit.Parabolic.WittData.permitted_exists, BMSZ.Orbit.Parabolic.WittData.permitted_plane}
+  \lean{BMSZ.Orbit.Parabolic.WittData.plane_choice}
+  \leanok
+  \uses{lem:quotient_plane,prop:leading_quotient}
+  Let $\dim R_0\leq k<\dim K_0$, and let $A$ be a regular stable
+  $d$-plane in $Q$. There exists a stable direct sum
+  $K_0=R_0\oplus F\oplus F'$ with $\pi F=A$. Fix any such decomposition
+  and any slice $L_0$. A real map $S$ satisfies
+  \[
+      S^*|_{L_0^\perp\oplus F}=0,\qquad
+      S^*|_{R_0\oplus F'}:R_0\oplus F'\longrightarrow E
+      \quad\text{bijective}
+  \]
+  precisely when it is maximal, has image in $L_0$ and $F_S=F$.
+  Such maps exist for each choice and have $V_S=A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift $A$ through a real section and take a stable complement of
+  $R_0\oplus F$ in $K_0$. Conversely any stipulated $F$ lies in the
+  image of some real section, so it is regular. The block entry is
+  $-S^*$ with $\langle S^*v,w\rangle=\langle v,Sw\rangle$.
+  Taking orthogonal complements converts vanishing on $L_0^\perp$
+  to the image condition. In the displayed direct sum, vanishing
+  on $F$ and bijectivity on the other summands say exactly that
+  $S^*|_{K_0}$ is onto with kernel $F$. This kernel meets $R_0$
+  trivially. The prescribed-kernel construction of
+  Proposition~\ref{prop:leading_quotient} now gives existence.
+\end{proof}
+
+\begin{lemma}[Removing the corner in the smaller range]
+  \label{lem:small_corner}
+  \lean{BMSZ.Orbit.Parabolic.WittData.small_witt, BMSZ.Orbit.Parabolic.WittData.zero_corner_iff}
+  \leanok
+  \uses{prop:fixed_corner,lem:leading_fibre,lem:parabolic_transport}
+  Let $S$ be maximal with image transverse to $\operatorname{im}N$
+  and $k<\dim K_0$. Then $X_{S,0}$ is sharp. A real block
+  $X_{S',T'}$ over $N$ is conjugate to $X_{S,0}$ exactly when
+  $S'$ and $S$ have the same leading orbit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The small-block rank criterion gives sharpness. An ambient
+  conjugacy between these blocks can therefore be adjusted to
+  preserve the isotropic axis and gives equality of leading orbits.
+  Conversely, lift the leading conjugacy to the fixed fibre. This
+  leaves a possibly nonzero corner over $S$. Surjectivity of
+  $S^*|_{K_0}$ gives $\ker S=0$, so the two corner restrictions
+  coincide. The shear in Proposition~\ref{prop:fixed_corner}
+  removes the entire corner.
+\end{proof}
+
+\begin{proposition}[Small blocks, JAMS A.7]
+  \label{prop:small_plane_orbits}
+  \lean{BMSZ.Orbit.Parabolic.WittData.PlaneGraph, BMSZ.Orbit.Parabolic.WittData.plane_graph_iff}
+  \lean{BMSZ.Orbit.Parabolic.WittData.plane_independent, BMSZ.Orbit.Parabolic.WittData.permitted_induced}
+  \lean{BMSZ.Orbit.Parabolic.WittData.plane_surjective, BMSZ.Orbit.Parabolic.WittData.prop_A_7_a}
+  \lean{BMSZ.Orbit.Parabolic.WittData.small_index, BMSZ.Orbit.Parabolic.WittData.permitted_index}
+  \leanok
+  \uses{lem:permitted_entry,lem:small_corner,lem:induced_fibre,prop:leading_quotient,thm:parabolic_index}
+  Suppose $0<k$ and $\dim R_0\leq k<\dim K_0$. The prescription
+  $A\mapsto G\cdot X_{S_A,0}$ of (A.10)--(A.11) is independent of
+  the slice, the decomposition and the map $S_A$. It induces a
+  bijection
+  \[
+     G(Q)\backslash\operatorname{Gr}^{\rm reg}_d(Q)
+        \longrightarrow \mathcal I_N .
+  \]
+  Its multiplicity is two if $\epsilon=-1$ and $d$ is odd,
+  and one in all other cases.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each permitted block is sharp and hence belongs to an induced
+  orbit. By Lemma~\ref{lem:small_corner} and
+  Proposition~\ref{prop:leading_quotient}, two such blocks are
+  conjugate precisely when their planes are conjugate. This gives
+  independence and injectivity. By Lemma~\ref{lem:induced_fibre}
+  every induced orbit contains a sharp block over $N$. Project
+  its maximal leading entry to a plane and choose any permitted
+  lift of this plane. Lemma~\ref{lem:small_corner} gives a block
+  of the original orbit with corner zero. This proves surjectivity.
+  Apply Theorem~\ref{thm:parabolic_index} to that representative
+  with residual dimension $d=\dim K_0-k$.
+\end{proof}
+
 \begin{corollary}[Construction (9.38) on real orbit classes]
   \label{cor:open_map}
   \lean{BMSZ.Orbit.Isotropic.GeometricCycle, BMSZ.Orbit.Isotropic.GeometricCycle.unique, BMSZ.Orbit.Isotropic.open_columns, BMSZ.Orbit.Isotropic.geometric_basis, BMSZ.Orbit.Isotropic.geometric_cycle_iff}
