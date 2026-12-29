@@ -7263,6 +7263,11 @@ import CombUnipotent.AC.OrbitFiniteCover
 import CombUnipotent.AC.OrbitClosedPoints
 import CombUnipotent.AC.OrbitCoverRestrict
 import CombUnipotent.AC.OrbitDetectSupport
+import CombUnipotent.AC.ReesIntervalImage
+import CombUnipotent.AC.ReesIntervalProjection
+import CombUnipotent.AC.ReesCommon
+import CombUnipotent.AC.ReesAdditive
+import CombUnipotent.AC.ReesFibreClass
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
