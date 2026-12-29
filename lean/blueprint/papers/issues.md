@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 41 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 282 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 285 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -335,6 +335,9 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | WFSC | P1 | [#347](https://github.com/jiajunma/unipotentrepn/issues/347) | Recover the stabilizer representation from the symmetric branches of the induction family | [#241](https://github.com/jiajunma/unipotentrepn/issues/241), [#335](https://github.com/jiajunma/unipotentrepn/issues/335), [#336](https://github.com/jiajunma/unipotentrepn/issues/336), [#337](https://github.com/jiajunma/unipotentrepn/issues/337), [#338](https://github.com/jiajunma/unipotentrepn/issues/338) |
 | GDR | P1 | [#356](https://github.com/jiajunma/unipotentrepn/issues/356) | Compute the two geometric lifts in 10.5 directly on arbitrary stabilizer modules | [#263](https://github.com/jiajunma/unipotentrepn/issues/263), [#164](https://github.com/jiajunma/unipotentrepn/issues/164) |
 | ACZJ | P1 | [#357](https://github.com/jiajunma/unipotentrepn/issues/357) | Check the zero joint spaces of Theorem 10.2 on the actual compact covers | [#263](https://github.com/jiajunma/unipotentrepn/issues/263), [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |
+| ACJN | P1 | [#362](https://github.com/jiajunma/unipotentrepn/issues/362) | Lift a regular joint point to both classical groups over a nilpotent base | [#39](https://github.com/jiajunma/unipotentrepn/issues/39), [#54](https://github.com/jiajunma/unipotentrepn/issues/54) |
+| ACST | P1 | [#363](https://github.com/jiajunma/unipotentrepn/issues/363) | Control the failure of strictness of a filtered cokernel by the first symbol homology | [#55](https://github.com/jiajunma/unipotentrepn/issues/55) |
+| ACGK | P1 | [#364](https://github.com/jiajunma/unipotentrepn/issues/364) | Prove equality for the full algebraic theta lift at good descents by local exactness | [#363](https://github.com/jiajunma/unipotentrepn/issues/363), [#57](https://github.com/jiajunma/unipotentrepn/issues/57), [#138](https://github.com/jiajunma/unipotentrepn/issues/138), [#54](https://github.com/jiajunma/unipotentrepn/issues/54) |
 | ACX | P1 | [#149](https://github.com/jiajunma/unipotentrepn/issues/149) | Induce good filtrations through exact Harish-Chandra sequences and add their cycles | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | ACP | P1 | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) | Send the symbol support of every good filtration into the PBW annihilator variety | [#171](https://github.com/jiajunma/unipotentrepn/issues/171), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) |
 | ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#190](https://github.com/jiajunma/unipotentrepn/issues/190), [#191](https://github.com/jiajunma/unipotentrepn/issues/191), [#192](https://github.com/jiajunma/unipotentrepn/issues/192) |
