@@ -1641,6 +1641,91 @@
   needed for unitarity.
 \end{proof}
 
+\section{The symplectic contraction for the minimal complex orbit}
+
+\begin{definition}[Shifted minors and the signed contraction]
+  \label{def:jams_signed_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.unshift, BMSZ.Theory.Paper.JAMS.Minimal.Minors, BMSZ.Theory.Paper.JAMS.Minimal.pairingTerm}
+  \leanok
+  In a complex associative algebra let $E_{ij}$ be a family on
+  $N$ indices, $T_{ij}=E_{ij}-\delta_{ij}1/2$.
+  Write the shifted minor equations in the order
+  \[
+    T_{ij}T_{kl}-T_{il}T_{kj}=\delta_{jk}T_{il}-\delta_{lk}T_{ij}.
+  \]
+  Let $b$ be an involution and $s_{b(i)}=-s_i$ with $s_i^2=1$.
+  Write $F_{ij}(X)=s_i s_j X_{ij}X_{b(i)b(j)}$.
+\end{definition}
+
+\begin{lemma}[Contraction of the minor equations]
+  \label{lem:jams_symplectic_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.sum_pair_duplicate, BMSZ.Theory.Paper.JAMS.Minimal.sum_negative_diagonals, BMSZ.Theory.Paper.JAMS.Minimal.cancel_additive_double}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.signed_diagonal_correction, BMSZ.Theory.Paper.JAMS.Minimal.paired_reversal, BMSZ.Theory.Paper.JAMS.Minimal.paired_diagonal_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.diagonal_subtraction, BMSZ.Theory.Paper.JAMS.Minimal.shifted_trace_sum, BMSZ.Theory.Paper.JAMS.Minimal.diagonal_sum_correction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.contracted_shift_value, BMSZ.Theory.Paper.JAMS.Minimal.pair_rows, BMSZ.Theory.Paper.JAMS.Minimal.paired_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.paired_diagonal_change, BMSZ.Theory.Paper.JAMS.Minimal.contraction_change, BMSZ.Theory.Paper.JAMS.Minimal.signed_contraction}
+  \leanok
+  If the shifted minor equations hold and $\sum_i E_{ii}=0$, then
+  $\sum_{i,j} F_{ij}(E)=(N/4)1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Add $F_{ij}(T)$ and $F_{i,b(j)}(T)$. The signs turn the
+  minor with $(k,l)=(b(i),b(j))$ into the sum
+  $-\delta_{j,b(i)}T_{ii}-\delta_{ji}T_{ii}$. Thus
+  $\sum_{i,j}F_{ij}(T)=-\sum_iT_{ii}=(N/2)1$.
+  Replacing $T$ by $E$ adds only the diagonal corrections
+  $(E_{ii}+E_{b(i)b(i)})/2-1/4$. Their sum is $-(N/4)1$.
+\end{proof}
+
+\begin{definition}[The two compact directions]
+  \label{def:jams_compact_directions}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.symplecticEntry, BMSZ.Theory.Paper.JAMS.Minimal.compactP, BMSZ.Theory.Paper.JAMS.Minimal.compactQ}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.contractionTerm, BMSZ.Theory.Paper.JAMS.Minimal.symplecticProduct}
+  \leanok
+  Set $K_{ij}=E_{ij}-s_i s_j E_{b(j)b(i)}$ and
+  $G_{ij}=E_{ij}E_{ji}-F_{ij}(E)$. Use both
+  $P_{ij}=K_{ij}-K_{ji}$ and $Q_{ij}=\mathrm{i}(K_{ij}+K_{ji})$.
+\end{definition}
+
+\begin{theorem}[The scalar of the sum of squares]
+  \label{thm:jams_compact_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.sum_reverse_duplicate, BMSZ.Theory.Paper.JAMS.Minimal.sum_swap_duplicate, BMSZ.Theory.Paper.JAMS.Minimal.paired_sign_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.paired_compact_product, BMSZ.Theory.Paper.JAMS.Minimal.compact_two_squares, BMSZ.Theory.Paper.JAMS.Minimal.contracted_square_value}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.symplectic_expansion, BMSZ.Theory.Paper.JAMS.Minimal.contraction_total, BMSZ.Theory.Paper.JAMS.Minimal.compact_square_sum}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:jams_symplectic_contraction}
+  assume $\sum_{i,j} E_{ij}E_{ji}=c1$. Then
+  $\sum_{i,j}(P_{ij}^2+Q_{ij}^2)=(2N-8c)1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the ordered product $K_{ij}K_{ji}$ as
+  $G_{ij}+G_{b(j)b(i)}$. The two summands have identical sums,
+  each $(c-N/4)1$. The two squares add to
+  $-2(K_{ij}K_{ji}+K_{ji}K_{ij})$. Sum and interchange the indices.
+\end{proof}
+
+\begin{corollary}[Strict sign for the quaternionic test]
+  \label{cor:jams_minimal_strict}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.positive_compact_scalar, BMSZ.Theory.Paper.JAMS.Minimal.casimir_endomorphism, BMSZ.Theory.Paper.JAMS.Minimal.compact_action_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minimal_scalar_positive}
+  \leanok
+  Let $N=2m$ with $m>0$ and take the dual partition $[N-1,1]$.
+  The scalar $2N-8c$ prescribed by the trace Casimir has strictly
+  positive real part. For a differential killed by the specified
+  ideal, the square identity follows if its shifted minors hold.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The central equations give zero trace and the scalar $c$ on
+  the whole space. The partition has two positive rows, so the
+  strict bound for the squared neutral weights gives
+  $\operatorname{Re}c<0$. The application still requires the
+  minor equations for the actual annihilator and the compact
+  quaternionic paths realizing the two directions.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
