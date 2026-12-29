@@ -2411,6 +2411,13 @@ import CombUnipotent.Theory.JAMSVermaMap
 import CombUnipotent.Theory.JAMSVermaPresentation
 import CombUnipotent.Theory.JAMSCompactCoefficient
 import CombUnipotent.Theory.JAMSCompactAction
+import CombUnipotent.Theory.JAMSCircleLift
+import CombUnipotent.Theory.JAMSCircleLiftProofs
+import CombUnipotent.Theory.JAMSCircleFrequency
+import CombUnipotent.Theory.JAMSCircleFrequencyProofs
+import CombUnipotent.Theory.JAMSCircleFrequencyIdentities
+import CombUnipotent.Theory.JAMSCircleCoefficient
+import CombUnipotent.Theory.JAMSMatchedMode
 import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
