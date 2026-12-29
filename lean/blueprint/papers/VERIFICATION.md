@@ -87,6 +87,13 @@ The principal automorphism result requires exponential compatibility and
 preservation of the principal orbit. Applying this to all holomorphic
 automorphisms still requires the corresponding realization.
 
+At 0a79d17b7eb9, job 4887269 checked 251 original propositions against
+their published theorem names, the four analytic chapters (389 linked
+declarations) and the axiom audit in the 141-module import closure.
+Job 4887270 matched all input paths and bytes for the first 18 GX
+batches (272 targets) to their publication checkout with fresh receipts.
+These checks cover the indicated imports.
+
 The GX batches record 251 further theorems and 21 definitions.
 Each revision contains the exact replayed modules. The verification
 used private snapshots so that publication could separate proof bodies
