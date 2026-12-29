@@ -7389,6 +7389,10 @@ import CombUnipotent.AC.ReesLayerExtension
 import CombUnipotent.AC.ReesFilteredCorrection
 import CombUnipotent.AC.ReesCommonFromFibre
 import CombUnipotent.AC.ReesOriginComparison
+import CombUnipotent.AC.OrbitStableDomain
+import CombUnipotent.AC.OrbitStableRemoval
+import CombUnipotent.AC.OrbitWithinClosed
+import CombUnipotent.AC.ReesEquivariantDomain
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
