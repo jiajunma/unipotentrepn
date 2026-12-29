@@ -2,7 +2,7 @@ import CombUnipotent.Theory.InductionCartanPull
 import CombUnipotent.Howe.ChangeGroups
 import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Theory.GoodIntegralOscillatorModels
-import CombUnipotent.Theory.GoodCoinvariantScoped
+import CombUnipotent.Theory.GoodCoinvariantRelation
 
 /-!
 # Real Howe duality in the parameter catalog

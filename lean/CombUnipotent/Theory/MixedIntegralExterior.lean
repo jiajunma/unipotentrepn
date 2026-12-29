@@ -14,7 +14,7 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
@@ -28,12 +28,12 @@ theorem not_exceptional (hn : ¬Fits k.xs k.s k.z) : ¬Exceptional k.xs k.s := b
 
 variable [LocalAssumptions (core b)]
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
-    [LocalAssumptions (trim (scope b t h F))]
-    (e : Assembly b t h F) (f : Key → Bool)
+    [LocalAssumptions (trim (scope b hAtlas t h F))]
+    (e : Assembly b hAtlas t h F) (f : Key → Bool)
 
 def Exterior : Prop :=
-  MixedParameter.Boundary (MixedParameter.scope (output b t h F) (howe b t h F)) k
-    ((MixedParameter.charts (output b t h F) (howe b t h F) f).Unip k.xs k.s k.z)
+  MixedParameter.Boundary (MixedParameter.scope (output b hAtlas t h F) (howe b hAtlas t h F)) k
+    ((MixedParameter.charts (output b hAtlas t h F) (howe b hAtlas t h F) f).Unip k.xs k.s k.z)
 
 def EmptyAt : Prop :=
   let P := Special (underlying b) k.orbit k.form
@@ -50,9 +50,9 @@ def EmptyAt : Prop :=
         (GoodSiegel.action b k.orbit k.form Y) δ → ¬I ≤ Annihilator.ideal δ
 
 set_option maxHeartbeats 1800000 in
-theorem outside (a : e.Conclusion b t h F) (hn : ¬Fits k.xs k.s k.z)
-    (d : Exterior b k t h F f) : EmptyAt b k := by
-  let v := (e.fixed b t h F).siegel
+theorem outside (a : e.Conclusion b hAtlas t h F) (hn : ¬Fits k.xs k.s k.z)
+    (d : Exterior b hAtlas k t h F f) : EmptyAt b k := by
+  let v := (e.fixed b hAtlas t h F).siegel
   let j := GoodSiegel.Row.outside (m := v) k (f := f) hn
     (fun he ↦ (not_exceptional k hn he).elim) d
   have g := a.2.2 j k.form

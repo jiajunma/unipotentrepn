@@ -30,7 +30,7 @@ def lift (z : Signs) : Labels S.rows s z → C.Unip S.rows s z :=
 theorem classified (f : Full D (C.Unip S.rows s z) S.rows s z) :
     C.Classification S.rows s z (m.lift a hc ht h₀ o z) (GoodPacket.prediction o z) :=
   (m.model hc ht a.seed h₀).packet.theorem_3_16 o z
-    (ht.source (LocalAssumptions.howeBilinear (D := D))) f
+    ht.source f
 
 def classes : Labels S.rows s z → Paper.Classes (Paper.Special u (A s z).cw K) :=
   let r := a.differentiated u

@@ -1,6 +1,6 @@
 import CombUnipotent.Analysis.ThetaFock
 import CombUnipotent.Analysis.ThetaFiltration
-import CombUnipotent.Analysis.NativeTheta
+import CombUnipotent.Analysis.NativePair
 import CombUnipotent.Analysis.IntegralCycleFamilyRecognition
 
 /-! # The full lift on the summand with the required covering character -/

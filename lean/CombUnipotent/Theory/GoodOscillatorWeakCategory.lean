@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodOscillatorWeakAction
 import CombUnipotent.Theory.GoodOscillatorSections
 
 /-! # The same Lie action on the ordinary smooth category from weak scalar tests -/
@@ -24,23 +25,6 @@ open scoped ContDiff
 open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 open Analysis.OpenCell Analysis.OpenCell.Compact InducedUnitary
-
-theorem of_weak {S : ClassicalGroup} {E : Type} [AddCommGroup E] [Module ℂ E]
-    [TopologicalSpace E] [IsTopologicalAddGroup E] [PolynormableSpace ℂ E]
-    [FirstCountableTopology E] [T2Space E] (π : S.G →* (E →L[ℂ] E))
-    (h : @CompleteSpace E (IsTopologicalAddGroup.rightUniformSpace _))
-    (hs : ∀ u, Continuous (fun g ↦ π g u))
-    (hw : ∀ d : ℝ → S.G, Direction d → ∀ u (L : E →L[ℂ] ℂ),
-      ContDiff ℝ 2 (fun t ↦ L (π (d t) u))) : WeakAction π := by
-  let : UniformSpace E := IsTopologicalAddGroup.rightUniformSpace _
-  have : IsUniformAddGroup E := isUniformAddGroup_of_addCommGroup
-  refine ⟨hs,fun d hd ↦ ?_⟩
-  have hh : Closure.Weak (π ∘ d) := hw d hd
-  obtain ⟨Z,hZ⟩ := hh.derivative
-  refine ⟨Z,fun u L ↦ ?_⟩
-  have he := direction_derivative hd hh hZ u L 0
-  rw [hd.zero,map_one] at he
-  exact he
 
 variable {D : LocalData} {M : Models} {s : Kind} {z : Signs} {f : RealForm D M s z}
 
