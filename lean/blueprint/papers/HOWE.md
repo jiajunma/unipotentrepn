@@ -273,6 +273,35 @@ same properties. This supplies the preceding quotient map when
 comparing successive full and integral lifts. See [#184](https://github.com/jiajunma/unipotentrepn/issues/184)
 and [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
 
+## Integral steps on smooth rows
+
+The [actual margins](../../CombUnipotent/Howe/StepRange.lean)
+include equal lengths. For [any choice of the smooth dual](../../CombUnipotent/Howe/StepPositive.lean)
+the outputs have the predicted coefficient order, and are
+unitarizable for unitary input. The [twisted map](../../CombUnipotent/Howe/StepComparison.lean)
+is evaluated on every completed tensor. The [two tests](../../CombUnipotent/Howe/StepTest.lean)
+distinguish a nonzero integral on pure tensors from detection of
+every nonzero full class. For [two rows](../../CombUnipotent/Howe/StepTwo.lean)
+the predecessor is simple and unitarizable with the required
+bound. The tests remain separate obligations for the full
+simplicity assertion of Theorem 10.9. See [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
+
+## Iterated integral quotients
+
+The auxiliary [iteration](../../CombUnipotent/Howe/IterateRelation.lean)
+starts at the same line as (3.16) and uses the preceding integral
+quotient as its next source. The [projection from the full iteration](../../CombUnipotent/Howe/IterateProperties.lean)
+uses right exactness. The [tensor comparison](../../CombUnipotent/Howe/IterateTransport.lean)
+allows an equivalent source, an independent smooth dual, a different
+Haar measure and a different normalized frame. It gives
+[unique labels](../../CombUnipotent/Howe/IterateUnique.lean), including
+zero outputs. [Agreement](../../CombUnipotent/Howe/IterateAgreement.lean)
+holds through one row. The [tests on all suffixes](../../CombUnipotent/Howe/IterateAll.lean)
+reduce the full analytic assertions to nonvanishing and injectivity.
+See [#185](https://github.com/jiajunma/unipotentrepn/issues/185) and
+the further comparisons in [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
+and [#198](https://github.com/jiajunma/unipotentrepn/issues/198).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

@@ -2645,3 +2645,252 @@ of the calculations below uses a regular section of an orbit map.
   the cycle equality for each entry of the supplied tower
   and use Lemma~\ref{lem:hom_outer_det}.
 \end{proof}
+
+\begin{lemma}[Recognizing a single geometric datum]
+  \label{lem:hom_singleton}
+  \lean{BMSZ.Homogeneous.fixedMarks_single_mem, BMSZ.Homogeneous.fixedMarks_single_iff, BMSZ.Homogeneous.fixedValue_single_iff}
+  \leanok
+  \uses{lem:hom_geometric_support,thm:hom_geometric_markings}
+  An integral expansion represents one admissible orbit
+  datum if and only if its marking is a single generator
+  of the marked fibre of this shape and signature.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A single class has a mark in that fibre by the support
+  theorem. Conversely a single marked generator is nonzero.
+  Pick a term of the expansion. Its mark occurs in the
+  support of the generator, so it is exactly the prescribed
+  mark. Injectivity of marking then identifies the whole
+  expansion with that term taken once. Injectivity of
+  geometric summation gives the claim.
+\end{proof}
+
+\begin{proposition}[Proposition 4.11]
+  \label{prop:hom_411}
+  \lean{BMSZ.Homogeneous.quasi_marks, BMSZ.Homogeneous.quasi_label_mem, BMSZ.Homogeneous.quasi_label_injective}
+  \lean{BMSZ.Homogeneous.quasi_label_onto, BMSZ.Homogeneous.proposition_4_11, BMSZ.Homogeneous.quasiBijection_apply}
+  \lean{BMSZ.Homogeneous.quasiBijection}
+  \leanok
+  \uses{lem:hom_singleton,prop:hom_label_reading,thm:fixed_form,thm:qfull}
+  For a quasi-distinguished dual orbit the label map on
+  the fixed real form is a bijection onto the admissible
+  orbit data of (4.8).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The marked map is injective with image precisely the
+  marked fibre. For ordinary groups this is the
+  quasi-distinguished parametrization. For the quaternionic
+  groups apply the equivalence with signed diagrams and
+  attach their unique markings. Each label therefore gives
+  a single datum by Lemma~\ref{lem:hom_singleton}. The
+  mark of every geometric datum belongs to the fibre,
+  so it comes from a label. Equality of marks detects
+  equality of the expansions and hence of their geometric
+  classes. This proof also covers empty fibres.
+\end{proof}
+
+\begin{corollary}[The extra bit and the cardinality of (4.8)]
+  \label{cor:hom_411_labels}
+  \lean{BMSZ.Homogeneous.doubleLabels_bit, BMSZ.Homogeneous.singleLabels_trivial, BMSZ.Homogeneous.quasi_count}
+  \lean{BMSZ.Homogeneous.doubleLabels, BMSZ.Homogeneous.singleLabels, BMSZ.Homogeneous.quasiDouble}
+  \lean{BMSZ.Homogeneous.quasiSingle, BMSZ.Homogeneous.extPaint_spec, BMSZ.Homogeneous.source_eq_extPaint}
+  \lean{BMSZ.Homogeneous.labelClass_ext, BMSZ.Homogeneous.extCycle_zero, BMSZ.Homogeneous.extPaint}
+  \lean{BMSZ.Homogeneous.extCycle, BMSZ.Homogeneous.double_permitted, BMSZ.Homogeneous.quasiDouble_apply}
+  \lean{BMSZ.Homogeneous.quasiSingle_apply}
+  \leanok
+  \uses{prop:hom_411,lem:hom_outer_det}
+  Under the same hypotheses the domain in B and in
+  positive rank D is the product of the extended paintings
+  with $\mathbb Z/2\mathbb Z$. The map sends $(\tau,e)$
+  to $\mathrm{AC}(\tau)\otimes\det^e$. In all other cases,
+  including D of rank zero, the domain consists of the
+  extended paintings and the map is $\mathrm{AC}$.
+  The cardinality is the good-parity count at this
+  signature times the number of allowed twists.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The projection to the underlying painting is independent
+  of the outer bit. In the ordinary parametrization only
+  the first component enters this projection. In the
+  quaternionic cases the bit is forced to zero. Identify
+  its parameter set with a two-element set or a singleton
+  and evaluate the geometric bijection on each of these
+  domains. Taking cardinalities gives the formula.
+\end{proof}
+
+\begin{proposition}[Proposition 4.12]
+  \label{prop:hom_412}
+  \lean{BMSZ.Homogeneous.orthogonal_plain, BMSZ.Homogeneous.determinant_recovery, BMSZ.Homogeneous.proposition_4_12}
+  \lean{BMSZ.Homogeneous.paintEpsilon}
+  \leanok
+  \uses{lem:hom_outer_det,thm:det_cancel}
+  In type B and in positive rank D suppose
+  $\mathrm{AC}(\tau_1)\otimes\det^{e_1}
+    =\mathrm{AC}(\tau_2)\otimes\det^{e_2}$.
+  Then $e_1=e_2$ and the two painting signs coincide.
+  No quasi-distinguished hypothesis is needed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:hom_outer_det}. Both paintings
+  are ordinary and satisfy the tail condition of
+  Proposition~11.12, also for an empty diagram of type B.
+  The determinant comparison in the marked group recovers
+  the two bits and the common untwisted cycle.
+\end{proof}
+
+\begin{lemma}[Descent at the boundary of (3.10)]
+  \label{lem:hom_full_descent}
+  \lean{BMSZ.Homogeneous.projected_descent, BMSZ.Homogeneous.single_painting_domain, BMSZ.Homogeneous.descended_valid}
+  \lean{BMSZ.Homogeneous.root_of_d_lift, BMSZ.Homogeneous.descended_member, BMSZ.Homogeneous.descendedPaint_kind}
+  \lean{BMSZ.Homogeneous.descendedPaint_tail, BMSZ.Homogeneous.descendedPaint_ordinary, BMSZ.Homogeneous.descendedPaint_star}
+  \lean{BMSZ.Homogeneous.descendedPaint_empty_star, BMSZ.Homogeneous.descendStarC, BMSZ.Homogeneous.descendedPaint}
+  \leanok
+  \uses{lem:hom_paint_descent}
+  The descended painting has the dual type on the
+  partition of (3.10). On nonempty input it is the
+  recursive tail. For the empty D and $\mathrm D^*$ inputs
+  the target partition is $[1]$. In the latter case its
+  signature is $(0,0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the ordinary types descend the primitive selection
+  and the painting. In the exceptional D case the target
+  type is C. Both $[1]$ and the empty diagram have no
+  primitive pair and the corresponding two Weyl shapes
+  are empty. The lists of extended paintings thus agree.
+  For the quaternionic types use the descent of the
+  original paintings. The unique cut at $[1]$ has value
+  zero and gives the asserted signature.
+\end{proof}
+
+\begin{proposition}[Proposition 4.13]
+  \label{prop:hom_413}
+  \lean{BMSZ.Homogeneous.symplectic_plain, BMSZ.Homogeneous.symplectic_recovery, BMSZ.Homogeneous.selectionBit}
+  \lean{BMSZ.Homogeneous.orthogonal_star_paint, BMSZ.Homogeneous.orthogonal_star_recovery, BMSZ.Homogeneous.proposition_4_13}
+  \leanok
+  \uses{lem:hom_outer_det,lem:hom_full_descent,thm:cm_recover,thm:qfull}
+  In C, metaplectic type and $\mathrm D^*$, equality of
+  the geometric cycles implies equality of the ordered
+  signatures of the descended paintings. In C and
+  metaplectic type the two first selection bits also agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Read the equality in the marked group with both outer
+  bits zero. In C and metaplectic type the root labels
+  agree, so Proposition~11.17(b) applies to the two
+  descended paintings. For $\mathrm D^*$ forget the
+  canonical markings. Injectivity of the signed diagram
+  map in Proposition~11.18 recovers the entire painting.
+  Apply Lemma~\ref{lem:hom_full_descent}, including on
+  the empty diagram.
+\end{proof}
+
+\begin{corollary}[Recovery on the parameters of (3.8)]
+  \label{cor:hom_label_recovery}
+  \lean{BMSZ.Homogeneous.orthogonal_labels, BMSZ.Homogeneous.descended_labels, BMSZ.Homogeneous.labelClass_recovery}
+  \lean{BMSZ.Homogeneous.twist_trivial, BMSZ.Homogeneous.labelClass_descended}
+  \leanok
+  \uses{prop:hom_412,prop:hom_413,prop:hom_label_reading}
+  The same conclusions hold for the geometric classes
+  on the original fixed-signature label sets.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Separate the underlying extended painting from the
+  final bit. The bit is necessarily zero in the three
+  families of Proposition~\ref{prop:hom_413}. In the
+  two cases of Proposition~\ref{prop:hom_412} its image
+  in $\mathbb Z/2\mathbb Z$ determines the label bit.
+\end{proof}
+
+\subsection{Nonvanishing of the second geometric lift}
+
+\begin{lemma}[A rank test on the interval of (4.9)]
+  \label{lem:hom_rank_detection}
+  \lean{BMSZ.Homogeneous.TestsRanks.vanishes, BMSZ.Homogeneous.integral_detection, BMSZ.Homogeneous.TestsRanks.detects}
+  \lean{BMSZ.Homogeneous.TestsRanks, BMSZ.Homogeneous.rank_eq_of_extension, BMSZ.Homogeneous.complex_detection}
+  \lean{BMSZ.Homogeneous.complex_nonvanishing, BMSZ.Homogeneous.transfer_rank, BMSZ.Homogeneous.transfer_tests}
+  \lean{BMSZ.Homogeneous.transfer_detection}
+  \leanok
+  \uses{prop:hom_complex_order,prop:hom_transfer}
+  Let $p$ be an integral prediction and $L$ the second
+  additive map. Write $r_i$ and $s_j$ for the two sets
+  of orbit ranks. For each $i$ with $r_i(p)\ne 0$ suppose
+  there is a $j$ such that
+  \[
+     s_j(Lp)=r_i(p),\qquad
+     s_j(Lu)\le r_i(u)\quad\text{for every effective }u.
+  \]
+  Then $L$ detects nonzero effective subcycles of $p$.
+  The same holds after complexification, with the order
+  defined by the monoid of actual classes. The criterion
+  transfers from the full stabilizer groups to equivariant
+  bundles.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $Lx=0$. Choose effective integral representatives
+  $u,v$ of $x,p-x$. After complexification the sum of their
+  classes equals $p$. Applying the rank maps gives integer
+  identities
+  \[
+    r_i(p)=r_i(u)+r_i(v),\qquad s_j(Lp)=s_j(Lv).
+  \]
+  Indeed, the natural map from the free group of rank
+  vectors to its complexification is injective. If
+  $r_i(p)=0$, positivity gives $r_i(u)=0$. Otherwise
+  $r_i(p)=s_j(Lv)\le r_i(v)$ gives the same conclusion.
+  An effective class of zero rank everywhere vanishes.
+  For integral classes take $u=x$ and $v=p-x$ directly.
+  The equivalence with stabilizer representations preserves
+  both the order and the orbit ranks.
+\end{proof}
+
+\begin{lemma}[The rank of an incident quotient]
+  \label{lem:hom_quotient_rank}
+  \lean{BMSZ.Homogeneous.ranks_entry, BMSZ.Homogeneous.ranks_base, BMSZ.Homogeneous.ranks_summand_off}
+  \lean{BMSZ.Homogeneous.ranks_sum, BMSZ.Homogeneous.ranks_zero, BMSZ.Homogeneous.ranks}
+  \lean{BMSZ.Homogeneous.entryClass, BMSZ.Homogeneous.JointQuotient.finrank_le, BMSZ.Homogeneous.JointQuotient.finrank_eq}
+  \lean{BMSZ.Homogeneous.entry_quotient, BMSZ.Homogeneous.entry_rank_le, BMSZ.Homogeneous.entry_rank_eq}
+  \leanok
+  \uses{prop:hom_transfer,prop:hom_transfer_reduction}
+  For any regular finite-dimensional stabilizer representation
+  $A$ on a single orbit, the rank at a target orbit is zero
+  in the absence of an incident joint point. Otherwise it
+  is the dimension of the quotient in (4.19). It is at most
+  $\dim A$ and it equals $\dim A$ if the relations vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The rank of a single entry is supported on its base orbit.
+  At the given target all other summands vanish under
+  evaluation. The remaining summand has the stated quotient
+  presentation. Apply surjectivity, and use the kernel
+  formula when the relation space is zero.
+\end{proof}
+
+\begin{lemma}[The bound for arbitrary effective classes]
+  \label{lem:hom_quotient_bound}
+  \lean{BMSZ.Homogeneous.incident_source_label, BMSZ.Homogeneous.unique_source_orbit, BMSZ.Homogeneous.entry_rank_bound}
+  \lean{BMSZ.Homogeneous.quotient_bound, BMSZ.Homogeneous.regular_rank_bound}
+  \leanok
+  \uses{lem:hom_quotient_rank,lem:hom_marked_summand}
+  In a regular descent an incident target orbit $j$ has
+  just one source orbit $i$. The rank of the lift of any
+  effective class at $j$ is bounded by its rank at $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signed diagram of the source is obtained by
+  descending the target diagram to the prescribed ordered
+  signature. Uniqueness of the output as a row function
+  identifies the orbit. A generator at a different orbit
+  therefore contributes zero. Apply the quotient bound at
+  $i$ and add over effective generators.
+\end{proof}

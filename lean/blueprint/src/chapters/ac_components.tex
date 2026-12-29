@@ -1,0 +1,139 @@
+\chapter{Annihilators for disconnected classical groups}
+\label{chap:ac_components}
+
+\begin{lemma}[Covariance of PBW equations]
+  \label{lem:ac_twist}
+  \lean{BMSZ.AC.Isometry.twist_first, BMSZ.AC.Isometry.first, BMSZ.AC.Isometry.first_gen}
+  \lean{BMSZ.AC.Isometry.filtered, BMSZ.AC.Isometry.degree_zero}
+  \lean{BMSZ.AC.Isometry.rename, BMSZ.AC.Isometry.choose_rename, BMSZ.AC.Isometry.same_action}
+  \lean{BMSZ.AC.Isometry.unit_symbol, BMSZ.AC.Isometry.renames_equations}
+  \lean{BMSZ.AC.Isometry.dual_inv, BMSZ.AC.Isometry.translate_inv, BMSZ.AC.Isometry.variety_pull}
+  \lean{BMSZ.AC.Isometry.variety_translate, BMSZ.AC.Isometry.quotient_varieties}
+  \leanok
+  \uses{def:ac_translates,lem:ac_shift,thm:ac_finite_translates}
+  Write $T_g$ for the enveloping algebra automorphism extending
+  $\operatorname{Ad}(g)$ and $J^g=T_g^{-1}J$. For every two-sided
+  ideal of the classical enveloping algebra one has
+  \[
+    \mathcal V(J^g)=
+      \{\xi\circ\operatorname{Ad}(g)\mid \xi\in\mathcal V(J)\}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first filtered piece is spanned by the unit and the Lie
+  generators. It is stable under $T_g$, hence so are its powers.
+  Apply the shifted symbol map with shift zero. For each variable
+  in the redundant coordinate presentation, lift the transformed
+  degree-one operator to another variable. The map preserves the
+  unit symbol and sends the equations for $J^g$ into those for $J$.
+  Evaluation then pulls a solution back by $T_g$ on the first piece.
+  Restrict to the generators and apply the same argument to $g^{-1}$.
+\end{proof}
+
+\begin{lemma}[Finite cover by translates of the Cayley chart]
+  \label{lem:ac_full_chart}
+  \lean{BMSZ.AC.Isometry.positive, BMSZ.AC.Isometry.asStabilizer, BMSZ.AC.Isometry.Arc}
+  \lean{BMSZ.AC.Isometry.path}
+  \lean{BMSZ.AC.Isometry.determinant, BMSZ.AC.Isometry.nonzero, BMSZ.AC.Isometry.no_minus}
+  \lean{BMSZ.AC.Isometry.chart_cover}
+  \leanok
+  \uses{def:ac_translates}
+  Let $H$ be the full complex isometry group of the defining form.
+  There is a finite $T\subset H$ such that for every $h\in H$
+  some $g\in T$ has $hg^{-1}$ without eigenvalue $-1$. Each such
+  $hg^{-1}$ is joined to the identity by a rational matrix path
+  with rational inverse, defined near zero and at one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The polynomial $\det(h+g)$ in $h$ is nonzero at $h=g$.
+  A finite subfamily generates the same ideal of polynomial
+  functions. No isometry is a common zero, and invertibility
+  of $h+g$ excludes the eigenvalue $-1$ for $hg^{-1}$.
+  For the path, keep the original bilinear form and put the
+  grading operator equal to one. The positive conjugation for this
+  auxiliary classical space is $dLJ$. Now every full isometry
+  belongs to the compact complex stabilizer of the zero matrix.
+  Apply the rational Cayley path there and forget the grading.
+\end{proof}
+
+\begin{lemma}[A rational differential system]
+  \label{lem:ac_zero_system}
+  \lean{BMSZ.AC.Isometry.analytic, BMSZ.AC.Isometry.order_sum, BMSZ.AC.Isometry.zero_system}
+  \leanok
+  Suppose $f_i$ are rational on a domain containing a neighbourhood
+  of zero and the point one. Assume $f_i(0)=0$ and, near zero,
+  \[
+     f_i'=\sum_{j=1}^m a_j f_{s(i,j)}
+  \]
+  with $a_j$ analytic at zero. Then $f_i(1)=0$. The set of indices
+  $i$ can be infinite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Prove by simultaneous induction that all orders at zero are
+  at least $n$, for every natural number $n$. Given the bound,
+  it also holds for all derivatives by the displayed equations.
+  Vanishing at zero raises the bound by one. Each function
+  therefore vanishes as a germ and by rationality at one.
+\end{proof}
+
+\begin{lemma}[Variation of an enveloping operator]
+  \label{lem:ac_arc_derivative}
+  \lean{BMSZ.AC.Isometry.Arc.localArc, BMSZ.AC.Isometry.Arc.local_zero, BMSZ.AC.Isometry.Arc.Tangent}
+  \lean{BMSZ.AC.Isometry.Arc.tangent_exists, BMSZ.AC.Isometry.Arc.velocity, BMSZ.AC.Isometry.Arc.tangent}
+  \lean{BMSZ.AC.Isometry.Arc.coefficient, BMSZ.AC.Isometry.Arc.analytic_entry, BMSZ.AC.Isometry.Arc.analytic_coord}
+  \lean{BMSZ.AC.Isometry.matrix_test, BMSZ.AC.Isometry.variation_test, BMSZ.AC.Isometry.product_tests}
+  \lean{BMSZ.AC.Isometry.Arc.rational_lie, BMSZ.AC.Isometry.Arc.rational}
+  \lean{BMSZ.AC.Isometry.adjoint_derivative, BMSZ.AC.Isometry.comm, BMSZ.AC.Isometry.twist_derivative}
+  \leanok
+  \uses{lem:ac_twist,lem:ac_full_chart}
+  For a rational path $r$ as above, the left logarithmic derivative
+  $x(a)$ is skew and has analytic coordinates near zero.
+  Each scalar evaluation of $T_{r(a)}u$ is rational.
+  Its derivative there equals the same evaluation of
+  $T_{r(a)}[\iota(x(a)),u]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the form identity for $r(a)^{-1}r(a+z)$ at $z=0$
+  to obtain skewness. Its derivative is the product of the inverse
+  matrix with the derivative of $r$ and so has analytic entries.
+  Linear tests on the skew space extend to all matrices. On generators
+  the derivative of conjugation at the identity is the commutator.
+  For products, restrict the two factors to finite filtered pieces
+  containing their translates and first variations. Expand a scalar
+  test of multiplication in coordinates on these pieces. Rationality
+  and the product rule now pass to arbitrary enveloping operators by
+  induction. Left translation gives the formula at $a$.
+\end{proof}
+
+\begin{theorem}[Finite conjugacy and the component formula]
+  \label{thm:ac_components}
+  \lean{BMSZ.AC.Isometry.Arc.derivative, BMSZ.AC.Isometry.Arc.zero, BMSZ.AC.Isometry.Arc.preserves}
+  \lean{BMSZ.AC.Isometry.chart_invariant, BMSZ.AC.Isometry.chart_same, BMSZ.AC.Isometry.finite_conjugates}
+  \lean{BMSZ.AC.Isometry.components}
+  \leanok
+  \uses{lem:ac_zero_system,lem:ac_arc_derivative,thm:ac_ann_translates,thm:ac_finite_translates}
+  Every two-sided ideal has only finitely many full isometry
+  translates. For every nonzero irreducible pair $M$ and every
+  simple differentiated quotient $E$,
+  \[
+    \operatorname{AV}(M)=\bigcup_k
+    \{\xi\circ\operatorname{Ad}(k)\mid \xi\in\operatorname{AV}(E)\},
+  \]
+  with finitely many distinct sets in the union over the compact cover.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let a linear functional vanish on $J$. Apply it to $T_{r(a)}u$
+  for every $u\in J$. In a fixed Lie basis the commutator formula
+  gives the rational system above because each commutator still
+  lies in $J$. Thus every test vanishes at one. Linear separation
+  gives preservation on the chart. The inverse also belongs to the
+  chart. Two points $h,g$ whose quotient $hg^{-1}$ lies there give
+  the same translated ideal. The finite cover proves finiteness.
+  Now use separation by the compact translates of the quotient map,
+  the finite intersection formula and covariance of PBW equations.
+\end{proof}
