@@ -590,6 +590,8 @@ import CombUnipotent.CountingProof.DualPrincipal
 import CombUnipotent.CountingProof.DualAdjoint
 import CombUnipotent.CountingProof.AnalyticEvenness
 import CombUnipotent.CountingProof.AnalyticParity
+import CombUnipotent.CountingProof.DualFormRoot
+import CombUnipotent.CountingProof.DualClassical
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
