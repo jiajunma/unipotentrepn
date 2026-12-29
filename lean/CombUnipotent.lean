@@ -520,6 +520,15 @@ import CombUnipotent.CountingProof.ReplaceUnitary
 import CombUnipotent.CountingProof.StandardGroups
 import CombUnipotent.CountingProof.StandardAction
 import CombUnipotent.CountingProof.TypeBLine
+import CombUnipotent.CountingProof.UnitaryCoordinates
+import CombUnipotent.CountingProof.UnitaryMerge
+import CombUnipotent.CountingProof.UnitaryKernel
+import CombUnipotent.CountingProof.UnitaryRange
+import CombUnipotent.CountingProof.UnitaryTopology
+import CombUnipotent.CountingProof.UnitaryCoverings
+import CombUnipotent.CountingProof.UnitarySpace
+import CombUnipotent.CountingProof.UnitaryAction
+import CombUnipotent.CountingProof.UnitaryRows
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
