@@ -615,6 +615,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | FP4 | bd23352b4a | 2 | 5 | For every real setting, extend each filtered layer to the joint algebra and recover it by restriction, retaining the full compact action. PairSeries.joint_iff and RealLabels.perm supply uniqueness of composition lists up to permutation on every subspace. Existence of finite series and block finiteness remain (C-4.1, #41). |
 | AV53 | aa68fb63f6 | 2 | 14 | HighestExistence, common Verma and tensor realizations, Triangular, the Verma basis and regular evaluation, nested restriction with both actions in Counting 3.4. Fresh job 4890999, request f7c48975b3d34b93955b0b3ff5f813ea. Job 4891021 traced six structures. All centre, orbit, tensor, classification and triangularity projections in the applications are supplied by the local proof terms, with no VermaNumbers input. |
 | DUF1 | b66c8b50db | 2 | 5 | For every central parameter, a simple witness containing a nonzero finite Borel-stable subspace has the annihilator of a labelled head in that Weyl orbit. The existence of such witnesses for arbitrary primitive ideals is open. |
+| DUF2 | fb4a9d903f | 4 | 11 | Primitive ideals of finite complex codimension and arbitrary primitive ideals in the abelian case, over every parameter. The five DUF1 declarations were checked again because CW5 changed the imported scalar and centre proofs. Unrestricted Duflo remains open. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
