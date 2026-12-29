@@ -230,6 +230,220 @@
   Theorem~\ref{thm:jams_compact_unitary} and the family split.
 \end{proof}
 
+\section{Positive scalar matrices and the two linear rows}
+
+\begin{lemma}[The identity in the central kernel]
+  \label{lem:jams_identity_in_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.generators, BMSZ.Theory.Paper.JAMS.Family.central_generator, BMSZ.Theory.Paper.JAMS.SplitCenter.neutral_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.neutral_length, BMSZ.Theory.Paper.JAMS.SplitCenter.weight_entry_sum, BMSZ.Theory.Paper.JAMS.SplitCenter.linear_weight_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.identity_bracket, BMSZ.Theory.Paper.JAMS.SplitCenter.fixed_scalar_generator, BMSZ.Theory.Paper.JAMS.SplitCenter.verma_scalar_generator}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.killed_scalar_generator, BMSZ.Theory.Paper.JAMS.SplitCenter.linear_rho_sum, BMSZ.Theory.Paper.JAMS.SplitCenter.identity_in_kernel}
+  \leanok
+  For any partition of $N$, let $\lambda$ be the half-neutral
+  vector for the linear algebra of size $N$. The image of the
+  identity matrix in its enveloping algebra belongs to the
+  invariant kernel of (2.1).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each neutral string has sum zero and gives as many entries
+  as its part. Sorting preserves both properties. The doubled
+  coordinates of $\rho$ also sum to zero, by the sum of the
+  first $N$ integers. Hence the highest weight $\lambda-\rho$
+  vanishes on the identity. The upper triangular relation
+  places the generator in the Verma left ideal. It commutes
+  with every Lie generator, so it is central by generation
+  of the tensor algebra and passage to its quotient. Every
+  conjugation fixes it, by cancellation of the conjugating
+  matrix. Thus the generator acts by zero whenever an
+  ideal in (2.2) kills all vectors.
+\end{proof}
+
+\begin{theorem}[The split scalar action]
+  \label{thm:jams_positive_scalars}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.derivative_from_shift, BMSZ.Theory.Paper.JAMS.SplitCenter.constant_coefficient, BMSZ.Theory.Paper.JAMS.SplitCenter.operator_of_coefficients}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.exp_entry_derivative, BMSZ.Theory.Paper.JAMS.SplitCenter.dilation, BMSZ.Theory.Paper.JAMS.SplitCenter.dilation_val}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.dilation_direction, BMSZ.Theory.Paper.JAMS.SplitCenter.real_dilation_entry, BMSZ.Theory.Paper.JAMS.SplitCenter.quaternion_dilation_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.coefficient_shift, BMSZ.Theory.Paper.JAMS.SplitCenter.scalar_continuous, BMSZ.Theory.Paper.JAMS.SplitCenter.scalar_action}
+  \lean{BMSZ.Theory.Paper.JAMS.real_scalar, BMSZ.Theory.Paper.JAMS.quaternion_scalar}
+  \leanok
+  On every special action in the two linear rows the positive
+  real scalar subgroup acts trivially. For $\mathrm{GL}_n(\mathbb R)$
+  use $N=n$ and for $\mathrm{GL}_n(\mathbb H)$ use $N=2n$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The path $c(t)=\exp(t)1$ is an additive one-parameter
+  subgroup in either real form. In the two defining matrix
+  maps the entrywise derivative at zero is the identity.
+  Uniqueness of derivatives identifies the corresponding Lie
+  element in the differential of the given action. Apply
+  Lemma~\ref{lem:jams_identity_in_kernel} to this element.
+  For every continuous linear functional $L$ and vector $v$,
+  translate the coefficient $L(\pi(c(t))v)$ to zero at each
+  real $s$ by replacing $v$ with $\pi(c(s))v$. Its derivative
+  is zero everywhere, so it is constant. The continuous dual
+  separates vectors. Evaluate at the logarithm of each
+  positive scalar.
+\end{proof}
+
+\begin{definition}[Higher linear ranks]
+  \label{def:jams_higher_linear}
+  \lean{BMSZ.Theory.Paper.JAMS.HigherLinearStatement}
+  \leanok
+  Restrict the linear assertions to $n\geq 2$ over the
+  indicated division ring. Keep all valid dual orbits and
+  all the hypotheses on the original group actions.
+\end{definition}
+
+\begin{theorem}[The remaining ranks in Theorem 2.1]
+  \label{thm:jams_linear_reduction}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.unitary_of_real_norm, BMSZ.Theory.Paper.JAMS.SplitCenter.unitary_of_quaternion_norm, BMSZ.Theory.Paper.JAMS.SplitCenter.single_matrix}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.rank_zero, BMSZ.Theory.Paper.JAMS.SplitCenter.phase, BMSZ.Theory.Paper.JAMS.SplitCenter.phase_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.SplitCenter.polar, BMSZ.Theory.Paper.JAMS.SplitCenter.rank_one, BMSZ.Theory.Paper.JAMS.real_small}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_small, BMSZ.Theory.Paper.JAMS.linear_iff_higher, BMSZ.Theory.Paper.JAMS.reduced}
+  \leanok
+  Both linear assertions hold for $n=0,1$. Theorem 2.1 is
+  equivalent to the conjunction of the higher linear ranks,
+  the indefinite unitary signatures in both rows and the
+  positive real ranks of the six classical rows.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The rank-zero group is trivial. In rank one write the
+  nonzero entry of a group element as its strictly positive
+  norm times a unit vector. This vector belongs to the
+  compact norm-one group, including both signs over the reals.
+  Its image under the continuous scalar inclusion acts by the
+  same operator as the original element, by
+  Theorem~\ref{thm:jams_positive_scalars}. Compact averaging
+  therefore supplies an invariant positive definite form
+  for the whole action. Split the linear assertions at rank
+  two and apply Theorem~\ref{thm:jams_classical_rank}.
+\end{proof}
+
+\section{The full center in the definition of special representations}
+
+\begin{definition}[Finite models of commutators]
+  \label{def:jams_adjoint_model}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.Model, BMSZ.Theory.Paper.JAMS.AdjointSpace.Realized}
+  \leanok
+  Let $U$ be a complex algebra generated by $g(x)$, with a
+  specified operation $x\mapsto x^*$ on the indices. A model
+  consists of a finite dimensional complex inner product space
+  $V$, endomorphisms $d(x)$ with adjoint $d(x^*)$, and a linear
+  map $q\colon V\to U$ with
+  $q(d(x)v)=[g(x),q(v)]$. It realizes each element of its image.
+\end{definition}
+
+\begin{lemma}[Realization and fixed lifts]
+  \label{lem:jams_adjoint_lift}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.linear_gram, BMSZ.Theory.Paper.JAMS.AdjointSpace.trace_bracket_adjoint, BMSZ.Theory.Paper.JAMS.AdjointSpace.mem_skew_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.bracket_product, BMSZ.Theory.Paper.JAMS.AdjointSpace.gram_unit, BMSZ.Theory.Paper.JAMS.AdjointSpace.conjTranspose_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.adjoint_pair_sum, BMSZ.Theory.Paper.JAMS.AdjointSpace.orthogonal_lift, BMSZ.Theory.Paper.JAMS.AdjointSpace.orthogonal_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.adjoint_pair_tensor, BMSZ.Theory.Paper.JAMS.AdjointSpace.product_map_commutator, BMSZ.Theory.Paper.JAMS.AdjointSpace.scalarModel}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.sumModel, BMSZ.Theory.Paper.JAMS.AdjointSpace.tensorModel, BMSZ.Theory.Paper.JAMS.AdjointSpace.realize_all}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.central_of_fixed, BMSZ.Theory.Paper.JAMS.AdjointSpace.fixed_lift, BMSZ.Theory.Paper.JAMS.AdjointSpace.skew_star}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.dagger, BMSZ.Theory.Paper.JAMS.AdjointSpace.lieModel, BMSZ.Theory.Paper.JAMS.AdjointSpace.generator_realized}
+  \leanok
+  Take the linear, orthogonal or symplectic Lie algebra in
+  Table 2.1, its enveloping algebra and the canonical generators.
+  Every element is realized. A fixed vector always maps into
+  the center. Every central element in the image of a model
+  lifts to a fixed vector of that same model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate transpose preserves the Lie algebra. In the linear
+  case the defining form vanishes. In the other cases its signed
+  antidiagonal Gram matrix is unitary. The trace formula for
+  the Hilbert--Schmidt product gives
+  $\operatorname{ad}(x)^*=\operatorname{ad}(x^*)$.
+  This gives a model for the Lie generators. The trivial action
+  realizes the scalars. Direct sums with the sum map realize sums.
+  Tensor products with the derivation action and multiplication
+  map realize products. These constructions preserve the adjoint
+  identity. The tensor quotient gives generation in all ranks.
+
+  Commutation with all generators implies centrality. For the
+  converse take a preimage of the central element and project
+  it onto $(\ker q)^\perp$. The projection has the same image.
+  This complement is invariant since the kernel is invariant
+  under all the adjoints. Applying any $d(x)$ to the projection
+  gives a vector in both subspaces and hence zero.
+\end{proof}
+
+\begin{definition}[An ideal attached to a central character]
+  \label{def:jams_adjoint_ideal}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.ZeroComponent, BMSZ.Theory.Paper.JAMS.AdjointSpace.centralIdeal}
+  \leanok
+  For a character $\chi$ of the full center let $T$ consist of
+  those $u$ realized in some model whose fixed vectors all map
+  into $\ker\chi$. Put $M=\{u\mid aub\in T\text{ for all }a,b\in U\}$.
+\end{definition}
+
+\begin{theorem}[The full-center assertion on JAMS p.~5]
+  \label{thm:jams_duflo}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.zero_component_zero, BMSZ.Theory.Paper.JAMS.AdjointSpace.zero_component_add, BMSZ.Theory.Paper.JAMS.AdjointSpace.zero_component_neg}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.not_zero_component_one, BMSZ.Theory.Paper.JAMS.AdjointSpace.mem_centralIdeal, BMSZ.Theory.Paper.JAMS.AdjointSpace.centralIdeal_proper}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.commutator_in_ideal, BMSZ.Theory.Paper.JAMS.AdjointSpace.central_left_commutator, BMSZ.Theory.Paper.JAMS.AdjointSpace.character_zero_on_ideal}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.unique_maximal_of_greatest, BMSZ.Theory.Paper.JAMS.AdjointSpace.centralMultiple, BMSZ.Theory.Paper.JAMS.AdjointSpace.inverseIdeal}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.invariant_inverse, BMSZ.Theory.Paper.JAMS.AdjointSpace.restrictIdeal, BMSZ.Theory.Paper.JAMS.AdjointSpace.centralIdeal_over}
+  \lean{BMSZ.Theory.Paper.JAMS.AdjointSpace.le_centralIdeal, BMSZ.Theory.Paper.JAMS.Family.duflo, BMSZ.Theory.Paper.JAMS.Family.le_maximal}
+  \leanok
+  For every character of the full center in each of the three
+  matrix enveloping algebras there is a unique maximal two-sided
+  ideal above the character. It contains every proper ideal
+  containing the central kernel. This includes dimension zero
+  and the full center in even orthogonal type.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The set $T$ is an additive subgroup by direct sums and
+  negating the map $q$. It omits the unit by the fixed lift
+  in Lemma~\ref{lem:jams_adjoint_lift}, since $\chi(1)=1$.
+  Thus $M$ is a proper two-sided ideal. For $z\in\ker\chi$
+  realize $ab$ and multiply its model map by $z$. The new
+  map realizes $azb$ and every fixed vector has image killed
+  by $\chi$. Hence $z\in M$.
+
+  If a proper two-sided ideal $I$ contains $\ker\chi$, every
+  central $z$ in $I$ satisfies $\chi(z)=0$, since otherwise
+  $z-(z-\chi(z)1)$ is a nonzero scalar in $I$. For $u\in I$
+  realize $aub$ and restrict to $q^{-1}(I)$. This subspace
+  is invariant under the operators and their adjoints by the
+  ideal property. Its fixed vectors map to central elements
+  of $I$, so $aub\in T$. Thus $I\subseteq M$. This proves
+  existence and uniqueness as well as the greatest property.
+\end{proof}
+
+\begin{proposition}[Application to the stable test]
+  \label{prop:jams_full_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.greatest_over, BMSZ.Theory.Paper.JAMS.Family.killed_iff}
+  \leanok
+  Suppose the actual invariant kernel for a given weight
+  equals the kernel of a full central character as subsets
+  of the same enveloping algebra. Its maximal ideal from
+  Theorem~\ref{thm:jams_duflo} is greatest among the proper
+  stable ideals of (2.2). For a nonzero complex vector space
+  with an action of this algebra, the test in (2.2) is then
+  equivalent to equality of its annihilator with that ideal.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Every indicated adjoint automorphism fixes the kernel
+  pointwise. The image of the maximal ideal, computed as the
+  inverse image under the inverse automorphism, is proper and
+  contains this kernel. The greatest property gives stability.
+  Any maximal stable witness therefore equals this ideal.
+  Annihilation is containment in the kernel of the action,
+  which is proper since the space is nonzero. Maximality gives
+  equality and the converse is immediate. The hypothesis on the
+  invariant kernel remains a separate comparison in \#313.
+  In even orthogonal type one must still treat the action on
+  the full center by the outer component.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet

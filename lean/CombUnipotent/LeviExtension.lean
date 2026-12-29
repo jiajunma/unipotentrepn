@@ -142,3 +142,11 @@ import CombUnipotent.Orbit.Eigenflag.Opposite
 import CombUnipotent.Orbit.Eigenflag.CartanCount
 import CombUnipotent.Orbit.Eigenflag.TermCount
 import CombUnipotent.Orbit.Eigenflag.SignedTerms
+import CombUnipotent.Orbit.Eigenflag.Velocity
+import CombUnipotent.Orbit.Eigenflag.VelocityForm
+import CombUnipotent.Orbit.Eigenflag.Rigidity
+import CombUnipotent.Orbit.Eigenflag.SkewFrame
+import CombUnipotent.Orbit.Eigenflag.MinorEquations
+import CombUnipotent.Orbit.Eigenflag.KernelImage
+import CombUnipotent.Orbit.Eigenflag.MiddleMinors
+import CombUnipotent.Orbit.Eigenflag.InfinitesimalFlag

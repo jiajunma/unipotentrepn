@@ -1743,3 +1743,101 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   opposite eigenspace limit and the local length of each
   surviving branch to be proved in the family.
 \end{proof}
+
+\subsection{Rigidity of a flag at a fixed matrix}
+\begin{lemma}
+  \label{lem:eigenflag_minor}
+  \lean{BMSZ.Orbit.Eigenflag.minor_equations, BMSZ.Orbit.Eigenflag.det_one_velocity, BMSZ.Orbit.Eigenflag.coordinate_test, BMSZ.Orbit.Eigenflag.kernel_image}
+  \leanok
+  Take a linear map $M$ of rank $r$ and put $e^2=0$.
+  If all minors of order $r+1$ of $M+eN$ vanish, then
+  $N(\ker M)\subseteq\operatorname{im}M$. We use minors
+  evaluated on arbitrary input vectors and output covectors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $Mv=0$ and $Nv$ lies outside the image, append to
+  $Nv$ a basis $Mu_1,\ldots,Mu_r$ of the image.
+  Take coordinate functionals on this independent family
+  and extend them linearly. Use inputs $v,u_1,\ldots,u_r$.
+  The first column is $e$ times the first unit vector.
+  After extracting $e$ from this column the matrix has
+  constant term the identity. Its original determinant
+  is therefore $e$. This includes $r=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_frame}
+  \lean{BMSZ.Orbit.Eigenflag.adjoint_left, BMSZ.Orbit.Eigenflag.skew_frame}
+  \leanok
+  If $f:P\to V$ satisfies $B(fu,v)+B(u,fv)=0$ on $P$,
+  then $f$ extends to an element of $\mathfrak g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a projection $p$ onto $P$, put $H=fp$ and take
+  $D=H-H^*(1-p)$ for the bilinear adjoint.
+  The correction vanishes on $P$, and
+  $B(Du,v)+B(u,Dv)=B(fpu,pv)+B(pu,fpv)=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.middle_map, BMSZ.Orbit.Eigenflag.middle_rank, BMSZ.Orbit.Eigenflag.in_middle, BMSZ.Orbit.Eigenflag.middle_velocity_of_minors}
+  \lean{BMSZ.Orbit.Eigenflag.middle_velocity, BMSZ.Orbit.Eigenflag.FlagVelocity, BMSZ.Orbit.Eigenflag.velocity_lift, BMSZ.Orbit.Eigenflag.velocity_upper}
+  \leanok
+  \uses{lem:eigenflag_minor,lem:eigenflag_frame,thm:eigenflag_middle}
+  Fix the matrix and parameter at $(x,0)$. Lift the velocities
+  of $P$ and $P^\perp$ to endomorphisms $A$ and $F$, respectively.
+  Suppose isotropy, annihilation of the flag, orthogonality
+  and the upper minors of the middle hold to first order.
+  Write $D\in\mathfrak g$ for a skew extension of $A|_P$.
+  If $u\in P$, one can write
+  \[
+    u=x^jz,\qquad Du=x^jw,\qquad z,\ w-Dz\in P^\perp .
+  \]
+  In particular $DP\subseteq D_{j+1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In these frames the middle power is the map from
+  $P^\perp$ to $V/P$ given by
+  \[
+    (1-eA)x^j(1+eF)=x^j+e(x^jF-Ax^j).
+  \]
+  Its constant rank is the source rank by
+  Theorem~\ref{thm:eigenflag_middle}. Choose $z$ there
+  with $x^jz=u$. Lemma~\ref{lem:eigenflag_minor} gives
+  $x^jFz-Au\in x^j(P^\perp)+P$.
+  Differentiating orthogonality gives $Fz-Dz\in P^\perp$.
+  Since $P\subseteq x^j(P^\perp)$ we get
+  $Du-x^jDz\in x^j(P^\perp)$. This gives $w$.
+  Finally $xDu=0$ by the derivative of annihilation.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_rigid}
+  \lean{BMSZ.Orbit.Eigenflag.velocity_pairing, BMSZ.Orbit.Eigenflag.velocity_null, BMSZ.Orbit.Eigenflag.gap_rigidity, BMSZ.Orbit.Eigenflag.flag_rigidity, BMSZ.Orbit.Eigenflag.infinitesimal_flag}
+  \leanok
+  \uses{lem:eigenflag_velocity,lem:eigenflag_level_form,thm:eigenflag_count}
+  Every infinitesimal flag in the central fibre at fixed
+  top matrix has zero velocity in $\operatorname{Hom}(P,V/P)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In an ordinary row $P=D_{j+1}$, so the previous inclusion
+  suffices. In either exceptional row take $u=x^jz$ generating
+  the chosen null line modulo $D_{j+2}$, and $w$ as in
+  Lemma~\ref{lem:eigenflag_velocity}. For every $v\in P$,
+  \[
+    B(Dv,z)+B(v,w)=0 .
+  \]
+  With $v=u$ the two terms are equal by symmetry of the
+  level pairing. Thus $Du$ is orthogonal to the chosen
+  line for that pairing and belongs to $P$. Now repeat
+  the identity using $v=u$ and the lifts attached to any
+  other vector of $P$. The first term vanishes since
+  $Du\in P$, so the derivative of that vector belongs
+  to the same plane. Hence $DP\subseteq P$ throughout.
+  This proves the assertion on the vertical tangent in G6.
+\end{proof}
