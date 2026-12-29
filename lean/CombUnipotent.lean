@@ -3206,6 +3206,16 @@ import CombUnipotent.Annihilator.LayerIntersection
 import CombUnipotent.Annihilator.CompositionPermutation
 import CombUnipotent.Annihilator.PairFiltration
 import CombUnipotent.Annihilator.RealPermutation
+import CombUnipotent.Annihilator.PairTrans
+import CombUnipotent.Annihilator.PairRelabel
+import CombUnipotent.Annihilator.PairTransport
+import CombUnipotent.Annihilator.TestLength
+import CombUnipotent.Annihilator.CoverQuotient
+import CombUnipotent.Annihilator.CoverSeries
+import CombUnipotent.Annihilator.LayerOperators
+import CombUnipotent.Annihilator.FiniteGenerators
+import CombUnipotent.Annihilator.LayerActions
+import CombUnipotent.Annihilator.LayerPair
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3224,6 +3234,8 @@ import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
 import CombUnipotent.Annihilator.SingularAV
+import CombUnipotent.Annihilator.SimpleSystem
+import CombUnipotent.Annihilator.CartanTranspose
 import CombUnipotent.Annihilator.Generators
 import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.Annihilator.ProjectiveValue
@@ -3244,6 +3256,7 @@ import CombUnipotent.Annihilator.AdjointHeight
 import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
+import CombUnipotent.Annihilator.WeightOrder
 import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.TopHead
 import CombUnipotent.Annihilator.TopPairing
@@ -3279,6 +3292,13 @@ import CombUnipotent.Annihilator.CharacterInvariant
 import CombUnipotent.Annihilator.CorootSpan
 import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.Annihilator.CentreReduction
+import CombUnipotent.Annihilator.BorelWitness
+import CombUnipotent.Annihilator.DufloWitness
+import CombUnipotent.Annihilator.DufloFinite
+import CombUnipotent.Annihilator.DufloAbelian
+import CombUnipotent.Annihilator.BorelCriterion
+import CombUnipotent.Annihilator.BorelOrbit
+import CombUnipotent.Annihilator.DufloCriterion
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.Annihilator.IsolatedProjection
 import CombUnipotent.Annihilator.TranslationReduction

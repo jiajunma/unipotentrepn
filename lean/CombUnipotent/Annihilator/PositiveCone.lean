@@ -1,4 +1,4 @@
-import CombUnipotent.Annihilator.WeightLinkage
+import CombUnipotent.Annihilator.WeightOrder
 import CombUnipotent.Annihilator.PositiveHeight
 import CombUnipotent.Annihilator.RootInteger
 

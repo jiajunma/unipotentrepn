@@ -16,25 +16,21 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
 
 
 
-omit A C H in
-theorem linkage : Z.Linkage := Z.linkage_of_lowered R.lowered
-
-omit A C H in
+omit A H in
 theorem direct_coset (g : RootGeometry R) (q : Q.Q) (u v : R.weyl)
     (e : Z.mult (lam+q.val) u v ≠ 0) : u⁻¹ * v ∈ R.integralGroup lam :=
   Q.transfer g lam q u v (Z.linkage _ _ (List.count_pos_iff.mp (Nat.pos_of_ne_zero e)))
 
-omit A C H in
+omit A H in
 theorem numbers (translate : Z.RegularTranslation) (compare : Z.BlockComparison) :
-    BMSZ.LocalAssumptions.VermaNumbers Z := ⟨Z.linkage,translate,compare⟩
+    BMSZ.LocalAssumptions.VermaNumbers Z := ⟨translate,compare⟩
 
-/-- The class for the coherent basis is supplied here. Its linkage
-component has been proved from the given Verma presentations. -/
+/-- Translation and comparison suffice for inversion because linkage
+follows from the given Verma presentations. -/
 theorem inverse_coset (translate : Z.RegularTranslation) (compare : Z.BlockComparison)
     (u v : R.weyl) (h : u⁻¹ * v ∉ R.integralGroup lam) :
     let _ : BMSZ.LocalAssumptions.VermaNumbers Z := Z.numbers translate compare

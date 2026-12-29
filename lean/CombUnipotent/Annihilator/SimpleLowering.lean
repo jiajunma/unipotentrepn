@@ -1,4 +1,4 @@
-import CombUnipotent.Annihilator.Twist
+import CombUnipotent.Annihilator.SimpleSystem
 import CombUnipotent.Annihilator.ReducedRoots
 import CombUnipotent.Annihilator.RootNilpotent
 import CombUnipotent.Annihilator.BorelSign
