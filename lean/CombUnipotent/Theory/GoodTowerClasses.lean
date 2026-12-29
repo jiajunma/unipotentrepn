@@ -19,7 +19,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 namespace Families
 variable (m : Families D W b (a.continuous_neg d)) (hc : C.models ⊆ D.cycleStages)
-  (ht : T ∈ D.towers) (h₀ : W.ZeroSpace C) (o : OrbitInput S.rows (root s))
+  (ht : T.FromPairs D) (h₀ : W.ZeroSpace C) (o : OrbitInput S.rows (root s))
   (k : FullIdeal D u K)
 
 /-- All counting and central character comparisons use the original
@@ -29,7 +29,8 @@ def lift (z : Signs) : Labels S.rows s z → C.Unip S.rows s z :=
 
 theorem classified (f : Full D (C.Unip S.rows s z) S.rows s z) :
     C.Classification S.rows s z (m.lift a hc ht h₀ o z) (GoodPacket.prediction o z) :=
-  (m.model hc ht a.seed h₀).packet.theorem_3_16 o z ht f
+  (m.model hc ht a.seed h₀).packet.theorem_3_16 o z
+    (ht.source (LocalAssumptions.howeBilinear (D := D))) f
 
 def classes : Labels S.rows s z → Paper.Classes (Paper.Special u (A s z).cw K) :=
   let r := a.differentiated u

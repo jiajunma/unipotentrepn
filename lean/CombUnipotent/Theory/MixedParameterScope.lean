@@ -73,7 +73,9 @@ def construction [LocalAssumptions E] (g : ConstructionModel E (b.charts r)) :
     ConstructionModel (extendScope E) (charts b r f) where
   stages := g.stages
   rows := rows g.rows
-  tower := g.tower
+  tower := by
+    obtain ⟨N,k',v,e⟩ := g.tower
+    exact ⟨N,k',⟨v.categories,v.pairs⟩,e⟩
   scope := by
     rintro _ (h|⟨i,rfl⟩)
     · exact Or.inl (g.scope h)
