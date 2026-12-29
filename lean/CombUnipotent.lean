@@ -5715,6 +5715,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ChartCategory
+import CombUnipotent.Howe.ChartLength
+import CombUnipotent.Howe.Combined
+import CombUnipotent.Howe.CombinedApplication
 import CombUnipotent.Howe.TaylorAxis
 import CombUnipotent.Howe.TaylorEstimate
 import CombUnipotent.Howe.TaylorWord
