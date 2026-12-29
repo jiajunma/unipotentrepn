@@ -217,3 +217,62 @@ of coinvariants have the Hausdorff quotient topology.
   kernel with the range of that embedding, hence the middle
   quotient with the displayed lower sum.
 \end{proof}
+
+\section{Both orders of integration on the same family}
+
+\begin{lemma}[The list of inputs]
+  \label{lem:native_rallis_inputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.entry, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lowerPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.no_siegel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_mem}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.characters_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.normalizedProblem}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_agrees, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_scope, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.decomposition}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.strict}
+  \leanok
+  \uses{thm:native_rallis_nine,thm:native_rallis_simple}
+  Fix the two block embeddings. The local assumptions on the resulting
+  list are equivalent to closure and bilinear Howe for the upper pairs
+  and the positive lower pairs, together with character independence
+  on the one large group. The set of registered Siegel problems is empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the union of the two lists, with the positivity test in the
+  second one. For the character test take the singleton of the given
+  large group. Trace additivity there is a theorem. The other fields
+  have empty support. The lower oscillator chosen before imposing
+  these conditions is the one used in the exact sequence.
+\end{proof}
+
+\begin{theorem}[JAMS 7.9--7.11, simultaneous comparisons]
+  \label{thm:native_rallis_orders}
+  \lean{BMSZ.Analysis.QuotientDual.PairedEquiv.trans, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.RallisOrders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_orders}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.orders_of_summand}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.on_blocks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_appears, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_blocks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_orders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_orders}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.direct_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.all_orders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.all_rallis}
+  \leanok
+  \uses{lem:native_rallis_inputs,thm:native_rallis_ten,prop:native_double,lem:native_split}
+  For each size and cover in (7.19)--(7.21) one can fix the rows
+  before imposing any of the hypotheses in
+  Lemma~\ref{lem:native_rallis_inputs}. A prescribed exterior splitting
+  of residual size $\kappa>0$ can also be used. For this family let
+  $\pi'$ have continuous orbit maps and a $\mu$-bounded pairing, where
+  $\mu>-\kappa-1$. For every unitary twist of $\pi'$ both orders
+  converge on each upper term, and the reverse order uses its full
+  Rallis quotient with the Haar pairing. For $C^*$ the same conclusion
+  holds for each smaller term with the extra overconvergence margin,
+  including $k=2$. The direct sum or strict sequence holds on this
+  same family.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the prescribed splitting use the auxiliary columns of
+  Lemma~\ref{lem:native_rallis_range}. The two embeddings and the
+  ambient space are unchanged for every lower row. Apply the
+  corrected margins for each row, using the stronger estimate with
+  $D-2>0$ and $E=6$ for the smaller term. Pull back the coefficient
+  bound by the paired comparison of Theorem~\ref{thm:native_rallis_ten}.
+  Compose the reverse-order isomorphism with the inverse of that
+  comparison. This identifies both actions and their pairing.
+  Theorem~\ref{thm:native_rallis_nine} applies to these very rows.
+\end{proof}
