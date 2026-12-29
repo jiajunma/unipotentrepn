@@ -2407,3 +2407,41 @@ implements the formula on the given compact cover, real plane and
 middle slice. This proves the matrix identity of
 [CF1](ac/compact-generation.md#cf1-the-effective-matrix)
 before taking any scalar characters.
+
+### HW102. The two coefficient algebras
+
+A [finite list](../../CombUnipotent/LeviExtension/EffectiveTarget.lean)
+of dual basis coordinates and the two scalar parameters generates
+the target algebra $T$. [Adjoining regular coefficients](../../CombUnipotent/LeviExtension/EffectiveRegular.lean)
+from $A$ gives a Noetherian algebra $B$ of scalar functions.
+This uses finite type of $A$ and $T$ and permits arbitrary relations.
+
+### HW103. Finitely many functions from the given subspace
+
+[Regular vector values](../../CombUnipotent/LeviExtension/EffectiveAmbient.lean)
+mean the $A$-span of constants. When $B$ contains all constants
+and the value module is finite over its coefficient ring, its
+constants have finite $B$-span. The same holds for the span
+of any family of regular functions. [The finite choice](../../CombUnipotent/LeviExtension/EffectiveChoice.lean)
+takes generators from that very family.
+
+### HW104. Descent to the target
+
+[The two spans](../../CombUnipotent/LeviExtension/EffectiveSpan.lean)
+can be ordered with the scalar coefficients from $A$ on the outside.
+[The mean of HW97](../../CombUnipotent/LeviExtension/EffectiveMean.lean)
+then replaces them by orbit coordinates. If $T$ contains these,
+[the finite list](../../CombUnipotent/LeviExtension/EffectiveFinite.lean)
+generates over $T$. This applies to any stable space with an
+injective common covariance law on the real compact Levi.
+
+### HW105. Finite generation on the semisimple axis
+
+For the [given classical cover](../../CombUnipotent/LeviExtension/EffectiveOrbit.lean)
+the inverse conjugation coefficients are regular and the
+bilinear entries of the recovered grading give all orbit
+coefficients. [The source variables](../../CombUnipotent/LeviExtension/EffectiveSource.lean)
+are constants in $B$ by HW101. If these and the two parameters
+generate the scalar algebra, [semisimple_symbol_finite](../../CombUnipotent/LeviExtension/EffectiveTheorem.lean)
+proves [CF3](ac/compact-generation.md#cf3-a-finite-set-of-covariant-generators)
+on the whole effective module for [#580](https://github.com/jiajunma/unipotentrepn/issues/580).

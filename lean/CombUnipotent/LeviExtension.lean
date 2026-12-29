@@ -181,6 +181,16 @@ import CombUnipotent.LeviExtension.EffectiveColumns
 import CombUnipotent.LeviExtension.EffectiveAction
 import CombUnipotent.LeviExtension.EffectiveFamily
 import CombUnipotent.LeviExtension.EffectiveWitt
+import CombUnipotent.LeviExtension.EffectiveTarget
+import CombUnipotent.LeviExtension.EffectiveRegular
+import CombUnipotent.LeviExtension.EffectiveAmbient
+import CombUnipotent.LeviExtension.EffectiveChoice
+import CombUnipotent.LeviExtension.EffectiveSpan
+import CombUnipotent.LeviExtension.EffectiveMean
+import CombUnipotent.LeviExtension.EffectiveFinite
+import CombUnipotent.LeviExtension.EffectiveOrbit
+import CombUnipotent.LeviExtension.EffectiveSource
+import CombUnipotent.LeviExtension.EffectiveTheorem
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
