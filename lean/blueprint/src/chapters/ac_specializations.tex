@@ -1,0 +1,106 @@
+\chapter{The five lines of skew operators}
+\label{chap:ac_specializations}
+
+Use the convention of the preceding chapter. The row with vectors
+$e_0,\ldots,e_n$ has length $n+1$ and $D e_{i+1}=e_i$.
+
+\begin{lemma}[A skew direction and the unchanged summands]
+  \label{lem:ac_direction}
+  \lean{BMSZ.AC.Rows.bridge, BMSZ.AC.Rows.bridge_apply, BMSZ.AC.Rows.bridge_skew}
+  \lean{BMSZ.AC.Rows.EndAt.unscale, BMSZ.AC.Rows.range_of_power, BMSZ.AC.Rows.Family.constant}
+  \lean{BMSZ.AC.Rows.pairedParts.nil, BMSZ.AC.Rows.pairedParts.one, BMSZ.AC.Rows.pairedParts.two}
+  \lean{BMSZ.AC.Rows.Family.restore}
+  \leanok
+  \uses{thm:ac_family,thm:ac_block}
+  For a form of sign $\varepsilon$ put
+  $L(u,v)x=B(u,x)v-\varepsilon B(v,x)u$.
+  This is skew. Adding the same admissible multiset of rows to
+  both profiles of a skew line preserves the existence of such a line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $B(Lx,y)+B(x,Ly)$ using $\varepsilon^2=1$.
+  Discard zero rows. Remove one allowed single row or two equal
+  rows of the prohibited parity at a time. Add the corresponding
+  constant shifts by signed orthogonal sum.
+\end{proof}
+
+\begin{lemma}[Breaking an equal pair]
+  \label{lem:ac_equalize}
+  \lean{BMSZ.AC.Rows.Equal.change, BMSZ.AC.Rows.Equal.scalar, BMSZ.AC.Rows.Equal.scalar_ne}
+  \lean{BMSZ.AC.Rows.Equal.second, BMSZ.AC.Rows.Equal.e, BMSZ.AC.Rows.Equal.de}
+  \lean{BMSZ.AC.Rows.Equal.df, BMSZ.AC.Rows.Equal.bottom, BMSZ.AC.Rows.Equal.long}
+  \lean{BMSZ.AC.Rows.Equal.short, BMSZ.AC.Rows.Equal.profile, BMSZ.AC.Rows.equalize_family}
+  \leanok
+  \uses{lem:ac_direction,lem:ac_ends}
+  If $\varepsilon=-(-1)^n$, the paired rows $(n+1,n+1)$ occur at
+  zero on a skew line with generic rows $(n+2,n)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $T=D+zL(e_0,e_n)$ and $t=zB(e_0,f_n)$.
+  The two new arrows have the same coefficient, so
+  $T^{n+1}f_n=2t e_0$. This includes $n=0$.
+  For $n>0$ the chain $f_i-t e_{i+1}$ for $0\le i<n$
+  gives a second end independent of $e_0$.
+  For $z\ne0$ the ends certify the two displayed lengths.
+\end{proof}
+
+\begin{lemma}[Transferring two boxes]
+  \label{lem:ac_transfer_family}
+  \lean{BMSZ.AC.Rows.Join.form, BMSZ.AC.Rows.Join.dir, BMSZ.AC.Rows.Join.change}
+  \lean{BMSZ.AC.Rows.Join.t, BMSZ.AC.Rows.Join.u, BMSZ.AC.Rows.Join.t_ne}
+  \lean{BMSZ.AC.Rows.Join.u_ne, BMSZ.AC.Rows.Join.left, BMSZ.AC.Rows.Join.right}
+  \lean{BMSZ.AC.Rows.Join.long_ladder, BMSZ.AC.Rows.Join.partner_ladder, BMSZ.AC.Rows.Join.long_end}
+  \lean{BMSZ.AC.Rows.Join.partner_end, BMSZ.AC.Rows.Join.upper, BMSZ.AC.Rows.Join.short_ladder}
+  \lean{BMSZ.AC.Rows.Join.short_end, BMSZ.AC.Rows.Join.incoming, BMSZ.AC.Rows.Join.r}
+  \lean{BMSZ.AC.Rows.Join.bottom_untouched, BMSZ.AC.Rows.Join.short_other, BMSZ.AC.Rows.Join.corrected}
+  \lean{BMSZ.AC.Rows.Join.corrected_end}
+  \lean{BMSZ.AC.Rows.Join.high, BMSZ.AC.Rows.Join.extra, BMSZ.AC.Rows.Join.lengths}
+  \lean{BMSZ.AC.Rows.Join.starts, BMSZ.AC.Rows.Join.partner, BMSZ.AC.Rows.Join.high_ends}
+  \lean{BMSZ.AC.Rows.Join.remaining, BMSZ.AC.Rows.Join.profile, BMSZ.AC.Rows.transfer_family}
+  \leanok
+  \uses{lem:ac_direction,lem:ac_ends}
+  Suppose $n\ge m\ge0$. At zero take a single row or pair of
+  length $n+1$ and a single row or pair of length $m+1$.
+  Each single row has the permitted parity, and a single short row
+  has $m\ge1$. For all nonzero parameters the long row gains two
+  boxes or each long partner gains one. The short row loses two
+  boxes or each short partner loses one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $e,f$ for the long chains and $c,b$ for the short chains.
+  Partners coincide on a single row. On the signed sum take
+  $T=D+zL(c_0,e_n)$. Its extra arrows are $b_m\mapsto t e_n$
+  and $f_0\mapsto u c_0$ with $tu\ne0$ for $z\ne0$.
+  Since $m\le n$, $T^{n+1}b_m=t e_0$. For a long pair
+  $T^{n+1}f_n=u c_0$, and for a long single row
+  $T^{n+2}b_m=tu c_0$. Put $r=m-1$ for a short single row
+  and $r=m$ for a short pair. The corrected chain
+  $u c_{i+1}-f_i$ for $0\le i<r$ has length $r$.
+  For a short pair retain also $b_0,\ldots,b_{m-1}$.
+  Omit empty chains. The $f_0$ coordinate separates the corrected end
+  from the other ends, which are distinct coordinate vectors.
+  Their lengths exhaust the dimension.
+\end{proof}
+
+\begin{theorem}[All five elementary specializations]
+  \label{thm:ac_degenerations}
+  \lean{BMSZ.AC.Rows.pairedParts.add, BMSZ.AC.Rows.pairedParts.lengths, BMSZ.AC.Rows.family_of_active}
+  \lean{BMSZ.AC.Rows.family_of_transfer, BMSZ.AC.Rows.single_next, BMSZ.AC.Rows.single_two}
+  \lean{BMSZ.AC.Rows.step_family, BMSZ.AC.Rows.degenerations}
+  \leanok
+  \uses{lem:ac_profile,thm:ac_family,lem:ac_equalize,lem:ac_transfer_family}
+  Every change of rows in the two dominance chains gives the
+  specialization of the larger full stratum to the smaller one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Select the two, three or four active indices in the specified move.
+  The gap inequalities give $n\ge m$ in the transfer case and
+  the parity hypotheses allow exactly the single rows used above.
+  The remaining multiset in the special shape is admissible.
+  Restore it, conjugate the line to the prescribed special point
+  and apply the polynomial test for Zariski closure.
+\end{proof}

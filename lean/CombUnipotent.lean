@@ -5343,8 +5343,8 @@ import CombUnipotent.Howe.Relation
 import CombUnipotent.Howe.Chains
 import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
-import CombUnipotent.AC.Block
 import CombUnipotent.AC.Boundary
+import CombUnipotent.AC.Degenerate
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Restriction
