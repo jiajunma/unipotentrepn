@@ -1,0 +1,97 @@
+\chapter{Flatness along the source support}
+\label{chap:ac_graph_support}
+
+Keep the notation of the graph calculation. Suppose now that $k$
+is algebraically closed and $A$ is a finite type $k$-algebra.
+Write $\varphi:R\to A$ for the structure map. Fix $q\in A$.
+
+\begin{lemma}[Testing one obstruction]
+  \label{lem:ac_graph_point}
+  \lean{BMSZ.AC.Graph.away_zero, BMSZ.AC.Graph.away_imp}
+  \lean{BMSZ.AC.Graph.away_exact}
+  \lean{BMSZ.AC.Graph.point_torsion, BMSZ.AC.Graph.Along}
+  \lean{BMSZ.AC.Graph.Along.torsion}
+  \leanok
+  Suppose each $k$-point of $D(q)$ killing $\varphi(\operatorname{Ann}_R M)$
+  has a principal neighborhood $D(g)$ with $A_g$ flat over $R$.
+  An element $v$ of any $A$-module is killed by a power of $q$ if
+  $\varphi(\operatorname{Ann}_R M)v=0$ and $1\otimes v=0$ after
+  each such flat localization. An elementwise power suffices to
+  give exactness after localizing a complex whose middle homology
+  satisfies this condition.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $J=\operatorname{Ann}_A v$. At a point of $D(q)$ outside the
+  indicated support, an element of $J$ is nonzero there by hypothesis.
+  At a remaining point, localization gives $g^n\in J$ for some $n$.
+  Thus every maximal ideal containing $J$ contains $q$, since its
+  residue field is $k$. The Jacobson property gives $q\in\sqrt J$.
+  For a localized cycle clear one denominator and then multiply by
+  another power to obtain a cycle over $A$. Its class is killed by a
+  further power. Exactness follows since all three powers are units.
+\end{proof}
+
+\begin{proposition}[The tensor obstruction]
+  \label{prop:ac_graph_tensor}
+  \lean{BMSZ.AC.Graph.tensor_ann, BMSZ.AC.Graph.tensor_change}
+  \lean{BMSZ.AC.Graph.tensor_torsion, BMSZ.AC.Graph.tensor_away}
+  \leanok
+  Under the point hypothesis, for every injection $M\hookrightarrow N$
+  of $R$-modules, each vector in the kernel after tensoring with $A$
+  is killed by some power of $q$. Tensoring with $A_q$ preserves
+  this injection.
+\end{proposition}
+\begin{proof}
+  \uses{lem:ac_graph_point}
+  \leanok
+  An annihilator moves across the balanced tensor product. Over a
+  flat principal neighborhood the kernel vector vanishes by the
+  isomorphism $A_g\otimes_A(A\otimes_R M)\simeq A_g\otimes_R M$
+  and naturality in $M$. Apply the point test and clear denominators.
+\end{proof}
+
+\begin{lemma}[Moving an annihilator through the graph]
+  \label{lem:ac_graph_homotopy}
+  \lean{BMSZ.AC.Graph.variable_pair, BMSZ.AC.Graph.polynomial_pair}
+  \lean{BMSZ.AC.Graph.first_ann}
+  \leanok
+  For each $p\in R$ there is a single $A$-linear $h_p:U_A\to Q_A$
+  satisfying, for every $i$,
+  \[
+    B_i(a\otimes pm)=\varphi(p)B_i(a\otimes m)+h_pD_i(a\otimes m).
+  \]
+  Hence $\varphi(\operatorname{Ann}_R M)$ kills first homology.
+\end{lemma}
+\begin{proof}
+  \uses{lem:ac_graph_relations}
+  \leanok
+  For $p=t_j$ use $B_iD_j=B_jD_i$ and take $h_{t_j}=B_j$.
+  Constants have zero correction and the formula is additive.
+  Write $T_j=D_j+\varphi(t_j)$ for the action on the coefficient.
+  Since $T_jD_i=D_iT_j$, take
+  $h_{pt_j}=\varphi(p)B_j+h_pT_j$. This proves the formula by
+  polynomial induction. Add it over all entries of a cycle.
+  The correction is $h_p b_1 z=0$. For an annihilator the left
+  side vanishes as well.
+\end{proof}
+
+\begin{theorem}[The graph obstruction]
+  \label{thm:ac_graph_along}
+  \lean{BMSZ.AC.Graph.base_step, BMSZ.AC.Graph.base_exact_iff}
+  \lean{BMSZ.AC.Graph.first_torsion, BMSZ.AC.Graph.first_away}
+  \leanok
+  Under the point hypothesis, for every $b_1 z=0$ some $q^n z$
+  belongs to the image of $b_2$. The graph over $A_q$ is exact in
+  degree one. Neither assertion requires finite generation of $M$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:ac_graph_point, lem:ac_graph_homotopy, thm:ac_graph_flat}
+  \leanok
+  The preceding lemma gives the annihilator condition on $[z]\in Q_A$.
+  The natural change of coefficients intertwines each graph operator
+  and hence both arrows. Over a flat neighborhood exactness puts
+  $1\otimes z$ in the image of the second arrow, so $1\otimes[z]=0$.
+  Apply the point test in $Q_A$. Finally identify the two localized
+  arrows with those of the graph over $A_q$.
+\end{proof}

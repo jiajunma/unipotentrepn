@@ -215,20 +215,20 @@ The group at a signature is fixed before any source is chosen.
   maps between the two projections of the graph.
 \end{proof}
 
-\begin{theorem}[Simultaneous smooth inputs]
+\begin{theorem}[Simultaneous quotient towers]
   \label{thm:st_inputs}
   \lean{BMSZ.Howe.SmoothTower.scope, BMSZ.Howe.SmoothTower.in_scope, BMSZ.Howe.SmoothTower.registered}
   \lean{BMSZ.Howe.SmoothTower.inputs}
-  \uses{thm:st_duality,thm:st_series,thm:theta_closure,thm:hw_real_duality}
+  \uses{thm:st_duality,thm:st_series,thm:theta_closure,thm:hw_real_duality,lem:hw_real_model}
   \leanok
-  The native smooth categories and normalized Schrödinger pairs
-  on these covers satisfy the three underlying inputs. Every
-  simultaneous choice gives the corresponding quotient tower.
+  Each simultaneous choice of normalized Schrödinger pairs
+  gives a quotient tower in real coordinates. Its objects have
+  finite length on every chosen cover.
 \end{theorem}
 \begin{proof}
   \leanok
-  On a pair use the bilinear Howe theorem and closure of full
-  lifting. On a native category use the submodule and quotient
+  On each allowed pair use the identity charts and the identity
+  on the oscillator as in Lemma~\ref{lem:hw_real_model}. On a native category use the submodule and quotient
   argument of Theorem~\ref{thm:st_series}. Identify the tower
   of each simultaneous choice by its actual quotient construction.
   This requires no painting or orbit hypothesis.
@@ -2884,4 +2884,994 @@ every matching pair from triangular coefficients on the oscillator.
   Apply the head result after both twists. At a singleton bound
   detection makes nonvanishing sufficient for the point tests.
   Use the character of the history and the preceding theorem.
+\end{proof}
+
+\section{Testing the actual kernel over the invariant character}
+
+\begin{lemma}[One support suffices]
+  \label{lem:st_boundary_dim}
+  \lean{BMSZ.Theory.Paper.Howe.stratum, BMSZ.Theory.Paper.Howe.stratum_nonempty, BMSZ.Theory.Paper.Howe.traceDimension}
+  \lean{BMSZ.Theory.Paper.Howe.gradedSet, BMSZ.Theory.Paper.Howe.support_closure, BMSZ.Theory.Paper.Howe.dimension_point}
+  \lean{BMSZ.Theory.Paper.Howe.dimension_visible, BMSZ.Theory.Paper.Howe.null_dimension}
+  \uses{thm:ac_strict_boundary,lem:mixed_bound_polar}
+  \leanok
+  Fix a painting, let $O$ be the matrix stratum given by its column
+  ranks and measure dimensions in trace coordinates. Suppose a
+  nonzero action carries a cycle bounded by this orbit. If the
+  graded support $S$ of one good filtration satisfies
+  $2\dim S\geq \dim O$, then the marked cycle is nonzero.
+  Thus a zero cycle forces a strict inequality at every filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The marking gives a point of $O$. The support is nonempty, lies
+  in the noncompact summand and is contained in the closure of $O$.
+  If it missed $O$, the strict boundary estimate would contradict
+  the inequality. A point in the intersection belongs to the supports
+  for all other good filtrations by filtered comparison. Move it to
+  its marked representative and use positivity of its coefficient.
+\end{proof}
+
+\begin{lemma}[The central lower bound on a finite realization]
+  \label{lem:st_compact_dimension}
+  \lean{BMSZ.Theory.Paper.Howe.graded_inclusion, BMSZ.Theory.Paper.Howe.graded_image, BMSZ.Theory.Paper.Howe.image_good}
+  \lean{BMSZ.Theory.Paper.Howe.compare_support, BMSZ.Theory.Paper.Howe.compact_dimension, BMSZ.Theory.Paper.Howe.compact_visible}
+  \lean{BMSZ.Theory.Paper.Howe.matrixEnvelope, BMSZ.Theory.Paper.Howe.quotientLower, BMSZ.Theory.Paper.Howe.centralEquations}
+  \lean{BMSZ.Theory.Paper.Howe.finite_nontrivial, BMSZ.Theory.Paper.Howe.lower_visible, BMSZ.Theory.Paper.Howe.finite_equations}
+  \uses{lem:st_boundary_dim,thm:ac_growth,def:hw_real_coordinates}
+  \leanok
+  Let $M$ be a finite length realization on the compact-finite
+  vectors of a nonzero action with the given cycle bound. Suppose
+  a set $J$ of matrix enveloping algebra elements annihilates $M$,
+  and every proper two-sided ideal containing $J$ has PBW variety of
+  dimension at least $\dim O$. Then the cycle is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A good filtration on $M$ maps to a good filtration of the
+  compact-finite vectors. The induced map on the graded spaces
+  preserves the symbol support. Density gives $M\ne 0$, so its
+  annihilator is proper. The growth estimate gives
+  $\dim O\leq\dim\operatorname{AV}(M)\leq 2\dim S$.
+  Apply the preceding lemma. No irreducibility of the underlying
+  enveloping module is required.
+\end{proof}
+
+\begin{lemma}[The two enveloping actions]
+  \label{lem:st_matrix_map}
+  \lean{BMSZ.Theory.Paper.Howe.unchart, BMSZ.Theory.Paper.Howe.unchart_tangent, BMSZ.Theory.Paper.Howe.complexUEA}
+  \lean{BMSZ.Theory.Paper.Howe.matrixGenerator, BMSZ.Theory.Paper.Howe.toMatrix, BMSZ.Theory.Paper.Howe.toMatrix_axis}
+  \lean{BMSZ.Theory.Paper.Howe.compare_axis, BMSZ.Theory.Paper.Howe.compare_noncompact, BMSZ.Theory.Paper.Howe.along_real}
+  \lean{BMSZ.Theory.Paper.Howe.compact_motion, BMSZ.Theory.Paper.Howe.compact_motion_zero, BMSZ.Theory.Paper.Howe.motion_projects}
+  \lean{BMSZ.Theory.Paper.Howe.compare_compact, BMSZ.Theory.Paper.Howe.compare_generator, BMSZ.Theory.Paper.Howe.compare_envelope}
+  \lean{BMSZ.Theory.Paper.Howe.central_matrix}
+  \uses{def:hw_real_coordinates,lem:st_native_chi}
+  \leanok
+  For the stated smooth and algebraic cover comparison, the real
+  enveloping generators map to the same complex skew matrices in
+  the complex enveloping algebra. The enveloping actions intertwine
+  through the realization and the given equivariant map. If the
+  latter is injective, the central equations for its scalar character
+  belong to the annihilator of the algebraic module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invert the matrix chart on the tangent Lie algebra and extend
+  the resulting real Lie map to the complex enveloping algebra.
+  Compare derivatives in the noncompact directions using the trace
+  coordinates and in the compact directions by lifting the curve
+  through the compact cover at the identity. Use the real splitting
+  for a general generator and then induction on products and sums.
+  Apply injectivity to each central element minus its scalar.
+\end{proof}
+
+\begin{lemma}[Closed subquotients on the fixed cover]
+  \label{lem:st_layers}
+  \lean{BMSZ.Theory.Paper.Howe.finite_of_realization, BMSZ.Theory.Paper.Howe.restricted_category, BMSZ.Theory.Paper.Howe.toSubspace}
+  \lean{BMSZ.Theory.Paper.Howe.subspace_range, BMSZ.Theory.Paper.Howe.subspace_realization, BMSZ.Theory.Paper.Howe.layer_category}
+  \lean{BMSZ.Theory.Paper.Howe.layer_realization}
+  \uses{def:hw_real_coordinates}
+  \leanok
+  Given one realization of the compact-finite vectors of a
+  Casselman--Wallach representation on the indicated cover, every
+  closed invariant subspace and each successive closed quotient in
+  the construction have such a realization of finite length.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map each algebraic submodule into the compact-finite part of
+  the smooth action. Injectivity and compatibility with the
+  derivative preserve strict chains. Use finite length there.
+  Restrict to vectors in the closed subspace and then take the
+  quotient by the smaller subspace. Smoothness and the category
+  conditions pass to these actions. Surjectivity on compact-finite
+  vectors identifies the quotient realization with the required one.
+\end{proof}
+
+\begin{theorem}[Detection on the full painted row]
+  \label{thm:st_lower_detection}
+  \lean{BMSZ.Theory.Paper.Howe.rowSheet, BMSZ.Theory.Paper.Howe.row_sheet, BMSZ.Theory.Paper.Howe.row_matrix}
+  \lean{BMSZ.Theory.Paper.Howe.rowEquations, BMSZ.Theory.Paper.Howe.row_equations, BMSZ.Theory.Paper.Howe.nonzero_over_center}
+  \lean{BMSZ.Theory.Paper.Howe.layer_cycle, BMSZ.Theory.Paper.Howe.detects_from_lower, BMSZ.Theory.Paper.Howe.detects_history}
+  \uses{lem:st_compact_dimension,lem:st_matrix_map,lem:st_layers,lem:st_native_chi}
+  \leanok
+  Use the target compact cover of a nonempty row and the character
+  of the painting. Suppose the full row has a compact-finite
+  realization on this cover, the prescribed scalar action, and the
+  lower bound of Lemma~\ref{lem:st_compact_dimension} for the
+  central equations. Every nonzero closed invariant layer with a
+  cycle at this bound has nonzero cycle. In particular the detection
+  condition holds on each kernel, also when the scalar action is
+  obtained by the center comparisons along the history.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The oscillator supplies the compact matrix comparison. Apply
+  the preceding lemma to the row with its prescribed twists.
+  Its infinitesimal character passes to the layer. The intertwining
+  calculation puts the equations in its annihilator. Apply the
+  dimension test there.
+\end{proof}
+
+\begin{theorem}[The zero kernel under the dimension test]
+  \label{thm:st_lower_application}
+  \lean{BMSZ.Theory.Paper.Howe.terminal_lower, BMSZ.Theory.Paper.Howe.projection_lower, BMSZ.Theory.Paper.Howe.metric_lower}
+  \lean{BMSZ.Theory.Paper.Howe.two_lower, BMSZ.Theory.Paper.Howe.two_lower_map, BMSZ.Theory.Paper.Howe.common_point}
+  \uses{thm:st_lower_detection,thm:st_terminal,cor:st_two_head,lem:st_projection_test}
+  \leanok
+  Assume the realization, central lower bound and comparisons of
+  Theorem~\ref{thm:st_lower_detection}. For a terminal integral
+  action meeting the marked coefficients the full lift equals the
+  integral lift. For a prescribed step meeting these tests the
+  projection has zero kernel and the integral radical equals the
+  closed differences. With the input form and order one obtains
+  the invariant metric and the bounded contragredient pairing.
+  For two rows of type D*, balanced D, or type M of unequal lengths
+  with matching adjacent signs, no marked coefficient test is needed.
+  More generally, under the scalar and lower hypotheses a nonzero
+  bounded action with such a realization has a single top point
+  common to all its good filtrations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply detection to the actual kernel and use exactness at the
+  common orbit bound. The map sends each tensor class to its class
+  modulo the radical. Pull the reduced form and pairing back along
+  this map. In the two-row cases nonvanishing and the singleton bound
+  suffice by detection. The growth proof above gives the common
+  point by comparing all filtrations with the one on the realization.
+\end{proof}
+
+\section{The two invariant images in Lemma 10.7}
+
+\begin{lemma}[Order in a representation of the commutation relations]
+  \label{lem:st_weyl_order}
+  \lean{BMSZ.Howe.CCR, BMSZ.Howe.CCR.piece, BMSZ.Howe.CCR.algebra}
+  \lean{BMSZ.Howe.CCR.constant, BMSZ.Howe.CCR.unit_mem, BMSZ.Howe.CCR.letter}
+  \lean{BMSZ.Howe.CCR.product, BMSZ.Howe.CCR.left, BMSZ.Howe.CCR.increasing}
+  \lean{BMSZ.Howe.CCR.step, BMSZ.Howe.CCR.subalgebra, BMSZ.Howe.CCR.finite_degree}
+  \lean{BMSZ.Howe.CCR.delta, BMSZ.Howe.CCR.delta_apply, BMSZ.Howe.CCR.delta_one}
+  \lean{BMSZ.Howe.CCR.delta_gen, BMSZ.Howe.CCR.leibniz, BMSZ.Howe.CCR.delta_left}
+  \lean{BMSZ.Howe.CCR.commute, BMSZ.Howe.CCR.lower, BMSZ.Howe.CCR.vanish}
+  \lean{BMSZ.Howe.CCR.iterate, BMSZ.Howe.CCR.mixed_zero, BMSZ.Howe.CCR.mixed_iff}
+  \lean{BMSZ.Howe.CCR.dualLetter, BMSZ.Howe.CCR.dualLetter_apply, BMSZ.Howe.CCR.euler}
+  \lean{BMSZ.Howe.CCR.euler_add, BMSZ.Howe.CCR.euler_constant, BMSZ.Howe.CCR.euler_mem}
+  \lean{BMSZ.Howe.CCR.euler_left, BMSZ.Howe.CCR.defect, BMSZ.Howe.CCR.drop}
+  \lean{BMSZ.Howe.CCR.drop_iff, BMSZ.Howe.CCR.leading, BMSZ.Howe.CCR.centralizer_scalar}
+  \leanok
+  Let $B$ be a nondegenerate alternating form on a finite dimensional
+  complex vector space $E$. In a unital complex algebra take linear
+  generators $a(x)$ with $[a(x),a(y)]=B(x,y)1$. Let $F_n$ be the span
+  of products of at most $n$ generators. Write $\delta_x=[a(x),-]$.
+  For $u\in F_{n+1}$, the condition $\delta_x^{n+1}u=0$ for every $x$
+  is equivalent to $u\in F_n$. The centralizer of the generators
+  inside their algebra consists of scalars.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each commutator lowers the order and they commute with each other.
+  Polarize the diagonal test to allow arbitrary sequences of letters.
+  Take a basis $e_i$ and elements $d_i$ such that $B(d_i,e_j)$ is the
+  Kronecker delta. The operator $\sum_i a(e_i)\delta_{d_i}$ on
+  $F_k/F_{k-1}$ is multiplication by $k$, by commuting past the first
+  factor and using the dual basis expansion. Induction on order now
+  gives the assertion. For the centralizer descend to $F_0$.
+\end{proof}
+
+\begin{lemma}[Comparison and symbols]
+  \label{lem:st_weyl_symbol}
+  \lean{BMSZ.Howe.CCR.element, BMSZ.Howe.CCR.ext, BMSZ.Howe.CCR.image}
+  \lean{BMSZ.Howe.CCR.induced, BMSZ.Howe.CCR.onto, BMSZ.Howe.CCR.joint}
+  \lean{BMSZ.Howe.CCR.scalar_faithful, BMSZ.Howe.CCR.kernel_stable, BMSZ.Howe.CCR.faithful}
+  \lean{BMSZ.Howe.CCR.change, BMSZ.Howe.CCR.change_element, BMSZ.Howe.CCR.comparison}
+  \lean{BMSZ.Howe.CCR.comparison_element, BMSZ.Howe.CCR.readScalar, BMSZ.Howe.CCR.read_one}
+  \lean{BMSZ.Howe.CCR.symbol, BMSZ.Howe.CCR.evaluate, BMSZ.Howe.CCR.symbol_recover}
+  \lean{BMSZ.Howe.CCR.zero_symbol, BMSZ.Howe.CCR.symbol_iff, BMSZ.Howe.CCR.symbol_one}
+  \lean{BMSZ.Howe.CCR.symbol_step, BMSZ.Howe.CCR.linear_symbol, BMSZ.Howe.CCR.symbol_mul}
+  \lean{BMSZ.Howe.CCR.symbol_pow, BMSZ.Howe.CCR.symbol_word, BMSZ.Howe.CCR.symbol_exchange}
+  \lean{BMSZ.Howe.CCR.mul_linear, BMSZ.Howe.CCR.polynomial, BMSZ.Howe.CCR.symbol_image}
+  \lean{BMSZ.Howe.CCR.symbol_kernel, BMSZ.Howe.CCR.map_piece, BMSZ.Howe.CCR.map_delta}
+  \lean{BMSZ.Howe.CCR.map_symbol, BMSZ.Howe.CCR.restrict, BMSZ.Howe.CCR.restrict_full}
+  \lean{BMSZ.Howe.CCR.transformed, BMSZ.Howe.CCR.allOperators, BMSZ.Howe.CCR.rotate}
+  \lean{BMSZ.Howe.CCR.rotate_gen, BMSZ.Howe.CCR.gen_ext}
+  \uses{lem:st_weyl_order}
+  \leanok
+  In nontrivial algebras the generated subalgebras of two such
+  representations are canonically isomorphic by matching all
+  letters. On $F_n$ the scalar
+  $\sigma_n(u)(x)1=\delta_x^n(u)/n!$ gives a multiplicative symbol,
+  with image the homogeneous polynomials of degree $n$ and kernel
+  $F_{n-1}$ for positive $n$. Changes of generators preserving $B$
+  intertwine the symbols.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate words in the product of the two algebras. Each projection
+  is surjective onto the corresponding generated algebra. A word sum
+  in its kernel has all top commutators zero by injectivity on
+  constants. Lower its order until the sum vanishes.
+  The symbol of a letter at $x$ is $B(x,y)$ for the letter $a(y)$.
+  The Leibniz rule gives multiplication and hence every power of a
+  linear form. These span the homogeneous space. The order test gives
+  the kernel and applying a homomorphism to commutators gives covariance.
+\end{proof}
+
+\begin{lemma}[Generating fixed algebras]
+  \label{lem:st_weyl_fixed}
+  \lean{BMSZ.Howe.CCR.fixed, BMSZ.Howe.CCR.invariant_symbol, BMSZ.Howe.CCR.symbols}
+  \lean{BMSZ.Howe.CCR.symbols_mul, BMSZ.Howe.CCR.symbols_one, BMSZ.Howe.CCR.symbols_pow}
+  \lean{BMSZ.Howe.CCR.invariant_le, BMSZ.Howe.CCR.fixed_eq, BMSZ.Howe.CCR.moves}
+  \lean{BMSZ.Howe.CCR.delta_moves, BMSZ.Howe.CCR.twice, BMSZ.Howe.CCR.cut}
+  \lean{BMSZ.Howe.CCR.order_two, BMSZ.Howe.CCR.quadratic_symbol, BMSZ.Howe.CCR.moment_symbol}
+  \lean{BMSZ.Howe.CCR.opposite, BMSZ.Howe.CCR.oppositeMap, BMSZ.Howe.CCR.transpose}
+  \lean{BMSZ.Howe.CCR.transpose_gen, BMSZ.Howe.CCR.transpose_mul, BMSZ.Howe.CCR.transpose_scalar}
+  \lean{BMSZ.Howe.CCR.transpose_natural, BMSZ.Howe.CCR.transpose_moves, BMSZ.Howe.CCR.transpose_sum}
+  \lean{BMSZ.Howe.CCR.fixed_of_moves, BMSZ.Howe.CCR.invariant_algebra}
+  \uses{lem:st_weyl_symbol,lem:hw_symbols}
+  \leanok
+  Let $G$ preserve the form and suppose its homogeneous invariants
+  are generated by the quadratic ones. For an operator $u$ in the
+  generated algebra with $[u,a(x)]=a(Tx)$, its degree is at most two
+  and $-2\sigma_2(u)(x)=B(x,Tx)$. If $T$ commutes with $G$, then $u$
+  is fixed. A family of such operators realizing all commuting
+  infinitesimal symplectic maps generates the entire fixed algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute two and then three commutators for the symbol and order.
+  The map $a(x)\mapsto i a(x)$ into the opposite algebra gives a
+  linear transpose. The sum of $u$ and its transpose is scalar.
+  A rotation commuting with $T$ changes $u$ by a scalar and commutes
+  with transpose. Thus twice this change vanishes. Polarize any
+  invariant quadratic to obtain a commuting infinitesimal symplectic
+  map. Lift its symbol as above, lift products multiplicatively,
+  subtract and descend in order.
+\end{proof}
+
+\begin{lemma}[The opposite infinitesimal image]
+  \label{lem:st_weyl_opposite}
+  \lean{BMSZ.ClassicalSpace.commute_positive, BMSZ.ClassicalSpace.hom_positive, BMSZ.ClassicalSpace.positive_isometry}
+  \lean{BMSZ.ClassicalSpace.pre_positive_invariants, BMSZ.ClassicalSpace.post_compact_eq, BMSZ.ClassicalSpace.post_positive_invariants}
+  \lean{BMSZ.ClassicalSpace.pre_positive_preserves, BMSZ.ClassicalSpace.post_positive_preserves, BMSZ.ClassicalSpace.full_rect_pre}
+  \lean{BMSZ.ClassicalSpace.full_rect_post, BMSZ.ClassicalSpace.post_adjoint, BMSZ.ClassicalSpace.pre_adjoint}
+  \lean{BMSZ.ClassicalSpace.post_skew_test, BMSZ.ClassicalSpace.trace_skew_post, BMSZ.ClassicalSpace.trace_skew_pre}
+  \lean{BMSZ.ClassicalSpace.full_skew_post, BMSZ.ClassicalSpace.full_skew_pre, BMSZ.ClassicalSpace.postLie}
+  \lean{BMSZ.ClassicalSpace.preLie, BMSZ.ClassicalSpace.post_fixed, BMSZ.ClassicalSpace.pre_fixed}
+  \lean{BMSZ.Howe.CCR.fixedInside, BMSZ.Howe.CCR.restricted_moves, BMSZ.Howe.CCR.fixedInside_eq}
+  \lean{BMSZ.Howe.CCR.fixedInside_mem, BMSZ.ClassicalSpace.post_image, BMSZ.ClassicalSpace.pre_image}
+  \lean{BMSZ.ClassicalSpace.joint_image}
+  \uses{lem:st_weyl_fixed,lem:hw_rectangular}
+  \leanok
+  Let $P,Q$ be a classical dual pair in either order and use
+  $E=\operatorname{Hom}(V,W)$ with its given Howe form. Take the
+  compact real forms of the full complex groups of $P,Q$. The Weyl
+  algebra fixed by the first is generated by operators inducing
+  $f\mapsto Yf$, $Y\in\mathfrak g_Q$. The one fixed by the second
+  is generated by operators inducing $f\mapsto-fX$,
+  $X\in\mathfrak g_P$. This holds inside an arbitrary ambient algebra
+  when the specified operators belong to the Weyl subalgebra and have
+  the indicated commutators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace each grading by the identity and use the corresponding
+  positive real structure. The original Howe form and positive inner
+  product are preserved by these compact groups. Apply compact
+  invariant generation. The rectangular centralizer calculation
+  identifies the commuting maps as left or right multiplication.
+  Moving a factor through the trace form and testing rank one
+  matrices forces its skew adjointness. If either space vanishes,
+  use the zero operator. Apply the preceding lemma on the subalgebra
+  generated by the letters.
+\end{proof}
+
+\begin{lemma}[The two enveloping maps]
+  \label{lem:st_weyl_maps}
+  \lean{BMSZ.Howe.fockScale, BMSZ.Howe.fockScale_sq, BMSZ.Howe.fockScale_ne}
+  \lean{BMSZ.Howe.weyl, BMSZ.Howe.weyl_gen, BMSZ.Howe.weyl_letter}
+  \lean{BMSZ.Howe.weyl_operator, BMSZ.Howe.weyl_moves, BMSZ.Howe.letterIn}
+  \lean{BMSZ.Howe.letterIn_eq, BMSZ.Howe.operatorIn, BMSZ.Howe.operatorIn_eq}
+  \lean{BMSZ.Howe.compareWeyl, BMSZ.Howe.compare_letter, BMSZ.Howe.compare_operator}
+  \lean{BMSZ.Howe.targetMoment, BMSZ.Howe.sourceMoment, BMSZ.Howe.targetWeyl}
+  \lean{BMSZ.Howe.sourceWeyl, BMSZ.Howe.targetWeyl_gen, BMSZ.Howe.sourceWeyl_gen}
+  \lean{BMSZ.Howe.enveloping_range, BMSZ.Howe.targetWeyl_range, BMSZ.Howe.sourceWeyl_range}
+  \lean{BMSZ.Howe.map_letterIn, BMSZ.Howe.map_operatorIn, BMSZ.Howe.inside_mem}
+  \lean{BMSZ.Howe.targetIn, BMSZ.Howe.sourceIn, BMSZ.Howe.targetIn_gen}
+  \lean{BMSZ.Howe.sourceIn_gen, BMSZ.Howe.targetIn_natural, BMSZ.Howe.sourceIn_natural}
+  \lean{BMSZ.Howe.rotate_pair, BMSZ.Howe.joint_constancy}
+  \uses{lem:st_weyl_opposite,lem:fock_quantization}
+  \leanok
+  Use the Fock convention $[\rho(x),\rho(y)]=2iB(x,y)1$ on a
+  nonzero complex module. The two quadratic Lie actions extend to
+  the complex enveloping algebras. Their ranges are exactly the two
+  fixed algebras above. Changes of model preserve the quadratic
+  operators including their scalar terms. If two enveloping elements
+  have the same image, that image stays unchanged on both full
+  adjoint orbits separately.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $a=(1-i)\rho/2$. The original quadratic contraction belongs to
+  the generated algebra and has the required commutator. Use the
+  bracket identity to extend the Lie maps. A change of model takes
+  each original generator and hence the contraction to its counterpart.
+  Transport the dual bases to prove equivariance under $(g,h)$ on
+  both sets of generators. Use the universal property for all words,
+  then take $h=1$ or $g=1$ in the equality of images.
+\end{proof}
+
+\begin{theorem}[Both full invariant images]
+  \label{thm:st_weyl_images}
+  \lean{BMSZ.Howe.CenterImage.fullCover, BMSZ.Howe.CenterImage.adjoint_regular, BMSZ.Howe.CenterImage.twist_regular}
+  \lean{BMSZ.Howe.CenterImage.fullInvariants, BMSZ.Howe.CenterImage.invariant_lift, BMSZ.Howe.invariant_target}
+  \lean{BMSZ.Howe.invariant_source, BMSZ.Howe.invariant_intersection, BMSZ.Howe.invariant_images}
+  \lean{BMSZ.Howe.CenterImage.full_commutes, BMSZ.Howe.CenterImage.full_central, BMSZ.Howe.schrodingerCCR}
+  \lean{BMSZ.Howe.schrodingerTarget, BMSZ.Howe.schrodingerSource, BMSZ.Howe.schrodinger_intersection}
+  \lean{BMSZ.Howe.schrodinger_images}
+  \uses{lem:st_weyl_maps,lem:polar_reynolds,lem:ac_arc_derivative,thm:fock_schrodinger}
+  \leanok
+  For the two quadratic enveloping maps $w_P,w_Q$ on any such model,
+  including the full Schwartz space of a normalized classical pair,
+  \[
+    w_P(U(\mathfrak g_P)^{G_P})
+      =\operatorname{im}(w_P)\cap\operatorname{im}(w_Q)
+      =w_Q(U(\mathfrak g_Q)^{G_Q}).
+  \]
+  Here $G_P,G_Q$ are the full complex isometry groups. Their
+  invariants are central. Each preimage of a common operator can
+  be replaced by an invariant preimage of no larger PBW degree.
+  This requires no rank inequality.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The orbit of an enveloping element under conjugation is polynomial
+  in matrix entries, since inversion on the group is the bilinear
+  adjoint. Average this orbit for the algebraic cover with trivial
+  grading. Test by linear functionals on the image and on the
+  quotient by each PBW piece. Constancy of the image and preservation
+  of the filtration give the desired lift. Conversely a full invariant
+  maps to an operator fixed by the corresponding compact group and
+  hence lies in the other image. Differentiating the full invariance
+  along curves through the identity proves centrality. Finally use
+  the actual Schwartz commutation relations and the nonzero vacuum.
+\end{proof}
+
+\section{From quadratic operators to both maps in the real row}
+
+\begin{lemma}[The two compact vacuum derivatives]
+  \label{lem:st_weyl_vacuum}
+  \lean{BMSZ.Theory.Paper.Howe.vacuum_on_curve, BMSZ.Theory.Paper.Howe.lifted_weight, BMSZ.Theory.Paper.Howe.defining_velocity}
+  \lean{BMSZ.Theory.Paper.Howe.realSourceLine, BMSZ.Theory.Paper.Howe.realTargetLine, BMSZ.Theory.Paper.Howe.schrodinger_vacuum}
+  \lean{BMSZ.Theory.Paper.Howe.compact_target_scalar, BMSZ.Theory.Paper.Howe.compact_source_scalar, BMSZ.Theory.Paper.Howe.eigen_derives}
+  \lean{BMSZ.Theory.Paper.Howe.compact_target_derives, BMSZ.Theory.Paper.Howe.compact_source_derives}
+  \leanok
+  In a normalized Schrödinger pair write $S$ for the domain of the
+  rectangular space and $A$ for its codomain. On a compact real
+  direction $Y$ the quadratic operator applied to the vacuum is
+  multiplication by
+  \[
+       \tfrac12 n\,\operatorname{tr}(Y|_{V^+}).
+  \]
+  Here $V^+$ is the positive grading space of the moving group.
+  For $S$ the integer is $q_A-p_A$ and for $A$ it is $p_S-q_S$.
+  These are exactly the derivatives of the compact actions on that
+  vector along their given lifts.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_vacuum_trace,lem:st_matrix_map,thm:fock_schrodinger}
+  \leanok
+  Contract the quadratic action against the two complementary
+  isotropic subspaces. The annihilators kill the Schwartz vacuum,
+  leaving minus one half of the trace on their space. The two
+  restriction traces give the indicated signs. The square of each
+  vacuum character is the indicated integer power of the determinant
+  on the positive piece. Compare velocities with the Cayley curve,
+  using polynomiality of the square, and differentiate this power.
+  At zero the value of the character is one. Continuity allows
+  division by the sum of its value and one near zero. This computes
+  its derivative on the chosen sheet, also when the exponent is zero.
+\end{proof}
+
+\begin{theorem}[Actual actions on Schwartz space]
+  \label{thm:st_weyl_actual}
+  \lean{BMSZ.Theory.Paper.Howe.realLine_dense, BMSZ.Theory.Paper.Howe.realLine_test, BMSZ.Theory.Paper.Howe.skewImage}
+  \lean{BMSZ.Theory.Paper.Howe.target_compact_test, BMSZ.Theory.Paper.Howe.source_compact_test, BMSZ.Theory.Paper.Howe.skew_axis}
+  \lean{BMSZ.Theory.Paper.Howe.skew_noncompact, BMSZ.Theory.Paper.Howe.skew_real, BMSZ.Theory.Paper.Howe.skew_envelope}
+  \lean{BMSZ.Theory.Paper.Howe.target_is_weyl, BMSZ.Theory.Paper.Howe.source_is_weyl}
+  \leanok
+  For every normalized Schrödinger pair and every real covering
+  chart, both differentiated actions are the corresponding quadratic
+  algebra maps composed with the real-to-complex enveloping map.
+  This holds on all Schwartz vectors.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_weyl_vacuum,thm:fock_dense,lem:st_weyl_maps}
+  \leanok
+  From the vacuum test commute through each creation operator.
+  The embedded polynomials are dense. Integrating the scalar orbit
+  identities extends the derivative formula to all continuous linear
+  functionals on the whole space. Along each noncompact basis line
+  isolate a single coefficient by trace duality in the Weyl formula.
+  Uniqueness of scalar derivatives identifies the two weak operators
+  on these axes. Use the real Cartan decomposition, then algebra
+  generation. Inverse precomposition gives the negative sign on
+  the domain, even when the derivative chart differs from the one
+  used for the lift.
+\end{proof}
+
+\begin{lemma}[Matrix chart and its inverse]
+  \label{lem:st_weyl_chart}
+  \lean{BMSZ.Theory.Paper.Howe.skewChart, BMSZ.Theory.Paper.Howe.skewChart_lie, BMSZ.Theory.Paper.Howe.skewChart_fixed}
+  \lean{BMSZ.Theory.Paper.Howe.skewChart_inj, BMSZ.Theory.Paper.Howe.skewPair, BMSZ.Theory.Paper.Howe.skewPair_inj}
+  \lean{BMSZ.Theory.Paper.Howe.skewPair_surj, BMSZ.Theory.Paper.Howe.skewSplit, BMSZ.Theory.Paper.Howe.skewSplit_apply}
+  \lean{BMSZ.Theory.Paper.Howe.skew_decomposition, BMSZ.Theory.Paper.Howe.skewLinear, BMSZ.Theory.Paper.Howe.skewLinear_apply}
+  \lean{BMSZ.Theory.Paper.Howe.skewLinear_I, BMSZ.Theory.Paper.Howe.complexLinear, BMSZ.Theory.Paper.Howe.complexLinear_real}
+  \lean{BMSZ.Theory.Paper.Howe.skewLieExtension, BMSZ.Theory.Paper.Howe.unskew, BMSZ.Theory.Paper.Howe.unskew_axis}
+  \lean{BMSZ.Theory.Paper.Howe.fromMatrix, BMSZ.Theory.Paper.Howe.fromMatrix_axis, BMSZ.Theory.Paper.Howe.toMatrix_incl}
+  \lean{BMSZ.Theory.Paper.Howe.from_to_matrix, BMSZ.Theory.Paper.Howe.to_from_matrix, BMSZ.Theory.Paper.Howe.matrixEquiv}
+  \lean{BMSZ.Theory.Paper.Howe.matrix_onto, BMSZ.Theory.Paper.Howe.matrix_injective}
+  \leanok
+  The homomorphism from the scalar extension of the real enveloping
+  algebra onto the enveloping algebra of all complex skew matrices
+  is an isomorphism.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_matrix_map}
+  \leanok
+  Conjugation by the real or quaternionic structure is an antilinear
+  involution $\sigma$ of the skew matrices. Split $Y$ into
+  $(Y+\sigma Y)/2$ and $(Y-\sigma Y)/(2i)$. Both are fixed and
+  determine unique elements of the real chart. In these coordinates
+  multiplication by $i$ sends $(a,b)$ to $(-b,a)$. Thus the complex
+  extension of the real inclusion is linear. Bilinearity checks the
+  bracket on the real generators. Apply the universal property and
+  check both composites on generators.
+\end{proof}
+
+\begin{lemma}[Full isometries in a real presentation]
+  \label{lem:st_weyl_centers}
+  \lean{BMSZ.Theory.Paper.Howe.complexChart, BMSZ.Theory.Paper.Howe.realInvariants, BMSZ.Theory.Paper.Howe.realInvariants_mem}
+  \lean{BMSZ.Theory.Paper.Howe.realInvariants_central, BMSZ.Theory.Paper.Howe.realInvariants_map, BMSZ.Theory.Paper.Howe.realInvariants_image}
+  \lean{BMSZ.Theory.Paper.Howe.complexChart_range, BMSZ.Theory.Paper.Howe.skewElement, BMSZ.Theory.Paper.Howe.chart_skew}
+  \lean{BMSZ.Theory.Paper.Howe.skewElement_real, BMSZ.Theory.Paper.Howe.tangent_eq_range, BMSZ.Theory.Paper.Howe.chartTwist}
+  \lean{BMSZ.Theory.Paper.Howe.twist_skew, BMSZ.Theory.Paper.Howe.chartTwist_mem, BMSZ.Theory.Paper.Howe.realInvariants_twists}
+  \lean{BMSZ.Theory.Paper.Howe.realInvariants_criterion, BMSZ.Theory.Paper.Howe.chartFullCenter}
+  \leanok
+  Pull the full complex invariant subalgebra back by the chart.
+  It is central. The pulled back twists preserve the actual complex
+  tangent. For a given full center presentation, its indexed image
+  agrees with this subalgebra if and only if on central elements the
+  prescribed extra automorphisms and all the isometry twists have
+  the same fixed set.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_weyl_chart,thm:st_weyl_images}
+  \leanok
+  The chart sends the span of real generators onto the image of the
+  complex Lie algebra. Conjugate by the matrix isometry, then pull
+  back. Centrality follows from the differentiated isometry action.
+  Restrict the two fixed-set tests to central elements and apply the
+  defining equivalence of the full center.
+\end{proof}
+
+\begin{theorem}[The common image on every registered oscillator]
+  \label{thm:st_weyl_history}
+  \lean{BMSZ.Theory.Paper.Howe.left_chart_action, BMSZ.Theory.Paper.Howe.right_chart_action, BMSZ.Theory.Paper.Howe.real_intersection}
+  \lean{BMSZ.Theory.Paper.Howe.real_images, BMSZ.Theory.Paper.Howe.lifts_of_images, BMSZ.Theory.Paper.Howe.actual_lifts}
+  \lean{BMSZ.Theory.Paper.Howe.placed_lines, BMSZ.Theory.Paper.Howe.frame_images, BMSZ.Theory.Paper.Howe.frame_lifts}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.history_lines, BMSZ.Theory.GoodIntegral.Actual.history_intersection, BMSZ.Theory.GoodIntegral.Actual.history_lifts}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.combined_intersection, BMSZ.Theory.GoodIntegral.Actual.painted_indices, BMSZ.Theory.GoodIntegral.Actual.combined_lifts}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.transfer_of_indices_and_tests}
+  \leanok
+  On each full lift of the actual catalog, for any two compatible
+  real presentations, the images of the two full complex invariant
+  subalgebras are both the intersection of the two differentiated
+  ranges. If the center indices on each valid group enumerate these
+  subalgebras, this gives both operator lifts. With the joint highest
+  weight tests in the specified coordinates it gives the transfer
+  assertion of Lemma 10.7.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_weyl_actual,lem:st_weyl_centers,thm:st_hc_real}
+  \leanok
+  Transport the two image calculations through the chart
+  isomorphisms. The doubled family supplies both vacuum lines for
+  the oscillator used in the frame. Compatibility determines its
+  differential operators uniquely. Transport along the equality
+  specifying the middle group and specialize to the registered
+  histories. Equality of the two images gives a preimage in either
+  direction whenever the indicated indices enumerate them. Apply
+  spectral interpolation only to the last assertion. The single
+  group index comparison and the joint tests remain separate.
+  The smooth atlas supplies closure for the selected row.
+  The stage construction still uses Duflo.
+  The normalized Schrödinger pair and row-frame assertions precede
+  these choices.
+\end{proof}
+
+\section{Joint coefficients on an isotropic rectangle}
+
+\begin{lemma}[A polynomial for each partition]
+  \label{lem:st_joint_flag}
+  \lean{BMSZ.Howe.JointTest.cut, BMSZ.Howe.JointTest.mem_cut, BMSZ.Howe.JointTest.arrayOn}
+  \lean{BMSZ.Howe.JointTest.minor, BMSZ.Howe.JointTest.flag, BMSZ.Howe.JointTest.minor_eval}
+  \lean{BMSZ.Howe.JointTest.flag_ne, BMSZ.Howe.JointTest.outside_flag, BMSZ.Howe.JointTest.block}
+  \lean{BMSZ.Howe.JointTest.block_trace, BMSZ.Howe.JointTest.triangular_sum, BMSZ.Howe.JointTest.block_change}
+  \lean{BMSZ.Howe.JointTest.determinant_weight, BMSZ.Howe.JointTest.minor_weight, BMSZ.Howe.JointTest.sum_cut}
+  \lean{BMSZ.Howe.JointTest.product_weight, BMSZ.Howe.JointTest.flag_weight, BMSZ.Howe.JointTest.flag_killed}
+  \leanok
+  Label a square of independent variables by an injection $z$ on
+  $\{1,\ldots,l\}^2$. For a nonincreasing list $u$ of $l$ natural
+  numbers let $p$ be the product of the initial minors of sizes
+  $\#\{i:u_i>k\}$ for $0\le k<\sum u_i$. Then $p$ is nonzero.
+  A strictly upper triangular change of either index annihilates
+  $p$ infinitesimally. Diagonal changes with entries $a_i$ and
+  $c_i$ act by $\sum_i u_i(a_i+c_i)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:sg_jacobi_trace}
+  \leanok
+  Evaluate at the identity matrix. Each initial segment is closed
+  under moving to an earlier index. On it the derivation of the
+  matrix is the sum of a left and a right multiplication. The
+  determinant acquires the sum of their traces. Add the
+  contributions over $k$, counting each index $u_i$ times. A
+  derivative outside the square is zero. Empty products include
+  the zero partition and rank zero.
+\end{proof}
+
+\begin{lemma}[Polynomial letters in a symplectic basis]
+  \label{lem:st_joint_letters}
+  \lean{BMSZ.Howe.JointTest.Darboux, BMSZ.Howe.JointTest.up, BMSZ.Howe.JointTest.down}
+  \lean{BMSZ.Howe.JointTest.up_e, BMSZ.Howe.JointTest.down_f, BMSZ.Howe.JointTest.up_f}
+  \lean{BMSZ.Howe.JointTest.down_e, BMSZ.Howe.JointTest.synth, BMSZ.Howe.JointTest.up_synth}
+  \lean{BMSZ.Howe.JointTest.down_synth, BMSZ.Howe.JointTest.synth_bijective, BMSZ.Howe.JointTest.expand_skew}
+  \lean{BMSZ.Howe.JointTest.letters, BMSZ.Howe.JointTest.letters_apply, BMSZ.Howe.JointTest.letters_e}
+  \lean{BMSZ.Howe.JointTest.letters_f, BMSZ.Howe.JointTest.letter_e_comm, BMSZ.Howe.JointTest.letter_f_comm}
+  \lean{BMSZ.Howe.JointTest.darboux_ext, BMSZ.Howe.JointTest.letters_ccr}
+  \leanok
+  Suppose $e_i,f_i$ are two isotropic families of half the dimension
+  with $2\mathrm{i}B(f_i,e_j)=\delta_{ij}$. Send the first family
+  to multiplication by the variables and the second to their partial
+  derivatives. The resulting linear map satisfies the commutation
+  relation with scalar $2\mathrm{i}B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pair with each family to obtain the two coordinate systems.
+  They give a left inverse to synthesis and hence a basis by the
+  dimension equality. Check the identity on the four pairs of
+  letters by the product rule and use bilinearity.
+\end{proof}
+
+\begin{lemma}[Ordering the quadratic action]
+  \label{lem:st_joint_order}
+  \lean{BMSZ.Howe.JointTest.up_mates, BMSZ.Howe.JointTest.down_mates, BMSZ.Howe.JointTest.change_mates}
+  \lean{BMSZ.Howe.JointTest.quad_formula, BMSZ.Howe.JointTest.linearPart, BMSZ.Howe.JointTest.lowerPart}
+  \lean{BMSZ.Howe.JointTest.raisePart, BMSZ.Howe.JointTest.contract, BMSZ.Howe.JointTest.create}
+  \lean{BMSZ.Howe.JointTest.diagonalSum, BMSZ.Howe.JointTest.opposite_block, BMSZ.Howe.JointTest.first_sum}
+  \lean{BMSZ.Howe.JointTest.ordering, BMSZ.Howe.JointTest.second_sum, BMSZ.Howe.JointTest.normal_order}
+  \lean{BMSZ.Howe.JointTest.contract_flag, BMSZ.Howe.JointTest.create_transpose}
+  \leanok
+  In the preceding model let $A,D,R$ denote respectively the
+  $e$-component on $e$, the $f$-component on $e$, and the
+  $e$-component on $f$ of an infinitesimal symplectic matrix.
+  Its operator is
+  \[
+  \sum_{ij} A_{ij} x_i\partial_j+
+  \tfrac12\left(\sum_{ij} D_{ij}\partial_i\partial_j
+             -\sum_{ij} R_{ij}x_i x_j+\operatorname{tr}A\right).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_joint_letters,lem:st_weyl_maps,lem:gi_fischer_adj}
+  \leanok
+  Expand the canonical contraction in the two bases. The other
+  diagonal block is $-A^{\mathsf t}$ by skew adjointness.
+  Moving each derivative to the right contributes its commutator
+  with the corresponding variable. The diagonal terms give the
+  displayed half trace. The Fischer adjoint of the creation term
+  is contraction by the conjugate coefficients.
+\end{proof}
+
+\begin{lemma}[Entry tests for the two triangles]
+  \label{lem:st_joint_blocks}
+  \lean{BMSZ.Howe.JointTest.Strict, BMSZ.Howe.JointTest.Scales, BMSZ.Howe.JointTest.field_letter}
+  \lean{BMSZ.Howe.JointTest.Strict.kill, BMSZ.Howe.JointTest.Scales.weight, BMSZ.Howe.JointTest.PositiveBlock}
+  \lean{BMSZ.Howe.JointTest.NegativeBlock, BMSZ.Howe.JointTest.DiagonalBlock, BMSZ.Howe.JointTest.create_zero}
+  \lean{BMSZ.Howe.JointTest.contract_zero, BMSZ.Howe.JointTest.positive_flag, BMSZ.Howe.JointTest.negative_flag}
+  \lean{BMSZ.Howe.JointTest.diagonal_flag}
+  \leanok
+  An upper direction kills $p$ if $R$ and the trace vanish, $A$
+  acts on the square by strictly upper triangular index changes
+  and $D$ vanishes on pairs of its labels. An opposite direction
+  pairs to zero against $p$ on every input under the exchanged
+  conditions with $D,R$ interchanged and $A$ replaced in the index
+  test by its conjugate transpose. When $D=R=0$ and $A$ scales the
+  two indices, the weight includes $\operatorname{tr}(A)/2$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_joint_flag,lem:st_joint_order}
+  \leanok
+  Pure second derivatives can contribute only on pairs of active
+  variables. For the opposite action move both operators across the
+  Fischer pairing. Apply the triangular and diagonal formulas.
+\end{proof}
+
+\begin{theorem}[One coefficient and simultaneous change of model]
+  \label{thm:st_joint_coefficient}
+  \lean{BMSZ.Howe.JointTest.coefficient, BMSZ.Howe.JointTest.coefficient_one, BMSZ.Howe.JointTest.highest_of_vector}
+  \lean{BMSZ.Howe.JointTest.block_highest, BMSZ.Howe.JointTest.compare_target, BMSZ.Howe.JointTest.compare_source}
+  \lean{BMSZ.Howe.JointTest.change_tests}
+  \leanok
+  Under the entry tests on both sets of generators and the equality
+  of the diagonal weights with the specified parameters minus their
+  shifts, the functional $L(T)=(Tp,p)/(p,p)$ is a normalized
+  highest coefficient for both. Joint tests for one nontrivial
+  representation of the commutation relations transport to every
+  other such representation of the same Howe space.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_joint_blocks,lem:st_weyl_maps,thm:st_hc_spectral}
+  \leanok
+  Fischer positivity and evaluation at the identity give a nonzero
+  denominator. Apply each calculation on its prescribed side of $T$.
+  Restrict the functional to the Weyl algebra, transport by the
+  isomorphism preserving the letters, and extend linearly to the
+  new endomorphisms. The comparison respects both homomorphisms by
+  the generator identities. This step needs no map between the
+  underlying vector spaces.
+\end{proof}
+
+\section{Matrix tests for the six real families}
+
+\begin{lemma}[A common tensor convention]
+  \label{lem:st_joint_tensor}
+  \lean{BMSZ.Howe.JointTest.simple, BMSZ.Howe.JointTest.simple_apply, BMSZ.Howe.JointTest.simple_pre}
+  \lean{BMSZ.Howe.JointTest.simple_post, BMSZ.Howe.JointTest.adjoint_simple, BMSZ.Howe.JointTest.pairing_simple}
+  \lean{BMSZ.Howe.JointTest.TensorChart, BMSZ.Howe.JointTest.TensorChart.RowAction, BMSZ.Howe.JointTest.TensorChart.ColAction}
+  \lean{BMSZ.Howe.JointTest.TensorChart.direct, BMSZ.Howe.JointTest.TensorChart.reverse, BMSZ.Howe.JointTest.TensorChart.direct_row}
+  \lean{BMSZ.Howe.JointTest.TensorChart.direct_col, BMSZ.Howe.JointTest.TensorChart.reverse_row, BMSZ.Howe.JointTest.TensorChart.reverse_col}
+  \leanok
+  In both orders of a corrected Howe pair, keep the orthogonal
+  space first in the tensor notation. With $P$ the domain of the
+  Hom space the rank one map
+  $z\mapsto B_P(z,x)y$ has pairing with the map for $u,v$ equal to
+  $d_P B_P(x,u)B_Q(y,v)$. Each infinitesimal action operates on
+  its own tensor factor.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_weyl_maps}
+  \leanok
+  The adjoint sends $z$ to $B_Q(y,z)x$. Take the trace of its
+  composite with the second rank one map. Move the infinitesimal
+  precomposition to the second argument by skew adjointness.
+  For the other presentation exchange the two tensor arguments.
+\end{proof}
+
+\begin{lemma}[The two halves in the adapted bases]
+  \label{lem:st_joint_phase}
+  \lean{BMSZ.Howe.JointTest.first, BMSZ.Howe.JointTest.last, BMSZ.Howe.JointTest.first_injective}
+  \lean{BMSZ.Howe.JointTest.last_injective, BMSZ.Howe.JointTest.Adaptation, BMSZ.Howe.JointTest.Orthogonal}
+  \lean{BMSZ.Howe.JointTest.Symplectic, BMSZ.Howe.JointTest.Adaptation.v, BMSZ.Howe.JointTest.Adaptation.w}
+  \lean{BMSZ.Howe.JointTest.Adaptation.form, BMSZ.Howe.JointTest.Adaptation.dim, BMSZ.Howe.JointTest.Adaptation.dual}
+  \lean{BMSZ.Howe.JointTest.Adaptation.iso_v, BMSZ.Howe.JointTest.Adaptation.iso_w, BMSZ.Howe.JointTest.Adaptation.p}
+  \lean{BMSZ.Howe.JointTest.Adaptation.q, BMSZ.Howe.JointTest.Adaptation.qp, BMSZ.Howe.JointTest.Adaptation.pp}
+  \lean{BMSZ.Howe.JointTest.Adaptation.qq, BMSZ.Howe.JointTest.TensorChart.normalizer, BMSZ.Howe.JointTest.TensorChart.normalize}
+  \lean{BMSZ.Howe.JointTest.TensorChart.phase, BMSZ.Howe.JointTest.TensorChart.read_up, BMSZ.Howe.JointTest.TensorChart.read_down}
+  \lean{BMSZ.Howe.JointTest.Adaptation.entry, BMSZ.Howe.JointTest.Adaptation.expand, BMSZ.Howe.JointTest.Adaptation.read}
+  \lean{BMSZ.Howe.JointTest.Adaptation.read_row, BMSZ.Howe.JointTest.Adaptation.read_q, BMSZ.Howe.JointTest.Adaptation.read_p}
+  \lean{BMSZ.Howe.JointTest.TensorChart.row_linear, BMSZ.Howe.JointTest.TensorChart.row_lower, BMSZ.Howe.JointTest.TensorChart.row_raise}
+  \lean{BMSZ.Howe.JointTest.TensorChart.col_linear, BMSZ.Howe.JointTest.TensorChart.col_lower, BMSZ.Howe.JointTest.TensorChart.col_raise}
+  \lean{BMSZ.Howe.JointTest.TensorChart.row_sum, BMSZ.Howe.JointTest.TensorChart.row_trace, BMSZ.Howe.JointTest.TensorChart.col_trace}
+  \leanok
+  Write $m$ and $2n$ for the orthogonal and symplectic dimensions.
+  Use the antidiagonal forms of (2.1), with the first half of the
+  symplectic antidiagonal positive. Use increasing symplectic labels
+  $n+1,\ldots,2n$ for the variables, and all $m$ orthogonal rows.
+  The linear block acts on the row index by the orthogonal matrix
+  and on the other index by the last diagonal block of the
+  symplectic matrix. The two traces are zero and $m$ times the trace
+  of that last block, respectively.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_joint_tensor,lem:st_joint_letters}
+  \leanok
+  In both bases use the reflected labels for the dual vectors.
+  Multiply the dual tensor by $(2\mathrm{i}d_P)^{-1}$.
+  Both families are isotropic and the cross pairing gives the
+  Kronecker symbol with the required normalization. Read each
+  entry of the resulting three blocks by pairing. On one half of
+  the alternating basis this introduces a minus sign. For the row
+  action take the trace on the entire orthogonal space, which
+  vanishes by skew adjointness. For the other action sum over the
+  unchanged row label.
+\end{proof}
+
+\begin{lemma}[The initial square in both matrix triangles]
+  \label{lem:st_joint_matrix}
+  \lean{BMSZ.Howe.JointTest.square, BMSZ.Howe.JointTest.square_injective, BMSZ.Howe.JointTest.Upper}
+  \lean{BMSZ.Howe.JointTest.Lower, BMSZ.Howe.JointTest.Toral, BMSZ.Howe.JointTest.Lower.opposite_upper}
+  \lean{BMSZ.Howe.JointTest.Upper.restrict, BMSZ.Howe.JointTest.Upper.column, BMSZ.Howe.JointTest.rows}
+  \lean{BMSZ.Howe.JointTest.cols, BMSZ.Howe.JointTest.Upper.rows_strict, BMSZ.Howe.JointTest.Upper.cols_strict}
+  \lean{BMSZ.Howe.JointTest.opposite_rows, BMSZ.Howe.JointTest.opposite_cols, BMSZ.Howe.JointTest.Toral.rows_scale}
+  \lean{BMSZ.Howe.JointTest.Toral.cols_scale, BMSZ.Howe.JointTest.TensorChart.labels, BMSZ.Howe.JointTest.TensorChart.labels_injective}
+  \lean{BMSZ.Howe.JointTest.TensorChart.row_block, BMSZ.Howe.JointTest.TensorChart.row_torus, BMSZ.Howe.JointTest.TensorChart.row_positive}
+  \lean{BMSZ.Howe.JointTest.TensorChart.row_negative, BMSZ.Howe.JointTest.TensorChart.col_block, BMSZ.Howe.JointTest.TensorChart.no_creation}
+  \lean{BMSZ.Howe.JointTest.TensorChart.no_contraction, BMSZ.Howe.JointTest.TensorChart.active_contraction, BMSZ.Howe.JointTest.TensorChart.active_creation}
+  \lean{BMSZ.Howe.JointTest.TensorChart.col_positive, BMSZ.Howe.JointTest.TensorChart.col_negative, BMSZ.Howe.JointTest.TensorChart.col_torus}
+  \leanok
+  For each $l\le \min(\lfloor m/2\rfloor,n)$ use the first $l$ rows
+  and first $l$ variable columns. Every strictly upper triangular
+  direction on either space meets the positive block test. Every
+  strictly lower triangular direction meets the opposite test and
+  the diagonal matrices meet the scaling test.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_joint_phase,lem:st_joint_blocks}
+  \leanok
+  An earlier label stays in the initial segment. On the orthogonal
+  side both off-diagonal blocks vanish. For a symplectic upper
+  direction triangularity eliminates creation, and the chosen
+  orthogonal rows are mutually isotropic, eliminating contraction
+  on the square. The reflected rows satisfy the same isotropy for
+  a lower direction. Take the conjugate transpose in the affected
+  index, and restrict diagonal changes directly.
+\end{proof}
+
+\begin{lemma}[The two Cartan conventions]
+  \label{lem:st_joint_shift}
+  \lean{BMSZ.Howe.JointTest.parts, BMSZ.Howe.JointTest.antitone_parts, BMSZ.Howe.JointTest.shift}
+  \lean{BMSZ.Howe.JointTest.shift_length, BMSZ.Howe.JointTest.sample_entry, BMSZ.Howe.JointTest.shift_entry}
+  \lean{BMSZ.Howe.JointTest.pad_sum, BMSZ.Howe.JointTest.shifted_weight, BMSZ.Howe.JointTest.MatrixTriangle}
+  \lean{BMSZ.Howe.JointTest.OrthogonalChart, BMSZ.Howe.JointTest.SymplecticChart, BMSZ.Howe.JointTest.orthogonal_rho}
+  \lean{BMSZ.Howe.JointTest.symplectic_rho, BMSZ.Howe.JointTest.OrthogonalChart.evaluate, BMSZ.Howe.JointTest.SymplecticChart.evaluate}
+  \lean{BMSZ.Howe.JointTest.MatrixTriangle.pos, BMSZ.Howe.JointTest.MatrixTriangle.neg, BMSZ.Howe.JointTest.MatrixTriangle.diag}
+  \leanok
+  A normalized single-group chart identifies the upper, lower
+  and diagonal pieces with the corresponding skew matrices in an
+  adapted basis. The coordinates are the first orthogonal entries
+  or the last symplectic entries in increasing order. For $i$ starting
+  at one the shifts are $m/2-i$ and $-i$ respectively. In these
+  coordinates the simultaneous shifted parameter has entries
+  $u_i+m/2-i$ on each side, extending $u$ by zeroes.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_joint_phase,lem:st_joint_order}
+  \leanok
+  In the first coordinates the orthogonal shift is half the
+  prescribed twice-rho. For the symplectic entries take its
+  negative at the reflected index. The row action has weight
+  $\sum u_i a_i$, while the column weight adds $m/2$ times the
+  sum of all column coordinates. Add the two prescribed shifts
+  separately. The list calculation uses the initial-segment
+  inclusion and also holds when it is empty.
+\end{proof}
+
+\begin{theorem}[Joint tests and transfer on the registered histories]
+  \label{thm:st_joint_actual}
+  \lean{BMSZ.Howe.JointTest.TensorChart.test, BMSZ.Howe.JointTest.TensorChart.row_highest, BMSZ.Howe.JointTest.TensorChart.col_highest}
+  \lean{BMSZ.Howe.JointTest.target_list, BMSZ.Howe.JointTest.source_list, BMSZ.Howe.JointTest.pre_generator}
+  \lean{BMSZ.Howe.JointTest.post_generator, BMSZ.Howe.JointTest.direct_tests, BMSZ.Howe.JointTest.reverse_tests}
+  \lean{BMSZ.Howe.JointTest.NormalizedChart, BMSZ.Howe.JointTest.dual_order, BMSZ.Howe.JointTest.actual_tests}
+  \lean{BMSZ.Howe.JointTest.frame_tests, BMSZ.Howe.JointTest.frame_transfer, BMSZ.Theory.GoodIntegral.Actual.NormalizedModels}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.painted_chart, BMSZ.Theory.GoodIntegral.Actual.history_tests, BMSZ.Theory.GoodIntegral.Actual.combined_tests}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.transfer_of_normalized_indices}
+  \leanok
+  For a normalized Schrödinger pair with source rank at most
+  target rank and normalized single-group charts, the two actual
+  actions admit the simultaneous tests for every partition of
+  source rank. This holds in each of the six real types and on
+  every registered history with these charts. If the single-group
+  indices enumerate the full complex invariant centers, it gives
+  the transfer of Lemma 10.7 on that catalog.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_joint_matrix,lem:st_joint_shift,thm:st_joint_coefficient,thm:st_weyl_history}
+  \leanok
+  Use the same normalized flag coefficient for the two matrix
+  actions. Precomposition and postcomposition give their respective
+  generators under the two matrix charts. In either order the
+  longer list is the shifted padded partition, and the shorter
+  list has no padding. Transport the test to Schwartz space.
+  Uniqueness of the two compatible actions gives the test for
+  the frame. In a history, deletion supplies the rank inequality.
+  Compose with the indexed lifts and polynomial interpolation.
+  The construction of the catalog still uses its registered
+  inputs. The matrix normalization is a condition on the chosen
+  charts. The single-group fixed-set comparison is separate.
+\end{proof}
+
+\section{The center of a single classical group}
+
+\begin{lemma}[Separation before passing to invariants]
+  \label{lem:st_center_domain}
+  \lean{BMSZ.Howe.CenterIndex.enveloping_domain, BMSZ.Howe.CenterIndex.matrix_domain, BMSZ.Howe.CenterIndex.chart_domain}
+  \lean{BMSZ.Howe.CenterIndex.highest_product, BMSZ.Howe.CenterIndex.highest_of_projection, BMSZ.Howe.CenterIndex.swap_twice}
+  \lean{BMSZ.Howe.CenterIndex.norm_indexed, BMSZ.Howe.CenterIndex.vanishes_on_indices, BMSZ.Howe.CenterIndex.whole_separation}
+  \leanok
+  Fix a real group chart with its triangle, the indexed evaluation
+  rule and the diagram extension. The enveloping algebra has no
+  zero divisors. All normalized highest coefficients taken together
+  separate the entire center.
+\end{lemma}
+\begin{proof}
+  \uses{lem:av_leading_negative,lem:st_hc_curve,lem:st_weyl_chart}
+  \leanok
+  Use ordered words for the reductive matrix Lie algebra.
+  Right multiplication by a nonzero element preserves their
+  independence by the leading product calculation. Transport this
+  fact through the complex chart. For a highest coefficient $F$ and
+  a central element $z$, apply triangular vanishing after the
+  antipode to $x\mapsto F(xz)-F(x)F(z)$. If all $F(z)$ vanish, so
+  do all $F(z\,\sigma(z))$ for the diagram automorphism $\sigma$.
+  Splitting over the indexed subalgebra gives $\sigma^2(z)=z$,
+  so the product is indexed. Separation on the indices kills
+  the product. Cancellation and injectivity of $\sigma$ kill $z$.
+\end{proof}
+
+\begin{lemma}[Detection of the extra generator]
+  \label{lem:st_center_line}
+  \lean{BMSZ.Howe.CenterIndex.pfaffian_square, BMSZ.Howe.CenterIndex.inactive_pfaffian, BMSZ.Howe.CenterIndex.indexed_zero}
+  \lean{BMSZ.Howe.CenterIndex.fixed_extra, BMSZ.Howe.CenterIndex.ReflectsLast, BMSZ.Howe.CenterIndex.ReflectsLast.fixes}
+  \lean{BMSZ.Howe.CenterIndex.odd_line, BMSZ.Howe.CenterIndex.ReflectsLast.moves}
+  \leanok
+  Outside positive even orthogonal dimension the extra generator
+  vanishes. In positive even orthogonal dimension an automorphism
+  acting by the last sign on all highest coefficients fixes all
+  indices and moves the extra generator.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_center_domain,lem:st_hc_curve}
+  \leanok
+  The square of the extra generator is indexed. Multiplicativity
+  gives zero in the inactive types and the square of the product
+  of the coordinates in the active types. In the first case apply
+  separation. In the second case use separation again on each index,
+  whose evaluation depends only on the squares. Put all but the
+  last parameter equal to one. The forward value of the extra
+  generator is polynomial in the last variable $t$, with square
+  $t^2$. It agrees with one of $t,-t$ on an infinite set, hence
+  everywhere. Thus reflection moves it, including in rank one.
+  For a fixed element $a+bw$ with indexed $a,b$ and generator
+  $w$, cancel the nonzero change of $w$ to get $b=0$.
+\end{proof}
+
+\begin{lemma}[Action of complex isometries]
+  \label{lem:st_center_arc}
+  \lean{BMSZ.Howe.CenterIndex.forget, BMSZ.Howe.CenterIndex.complete, BMSZ.Howe.CenterIndex.centralAction}
+  \lean{BMSZ.Howe.CenterIndex.central_apply, BMSZ.Howe.CenterIndex.arc_center, BMSZ.Howe.CenterIndex.cayley_center}
+  \lean{BMSZ.Howe.CenterIndex.positive_grading, BMSZ.Howe.CenterIndex.orientation, BMSZ.Howe.CenterIndex.negative_empty}
+  \lean{BMSZ.Howe.CenterIndex.orientation_mul, BMSZ.Howe.CenterIndex.orientation_sign, BMSZ.Howe.CenterIndex.even_center}
+  \lean{BMSZ.Howe.CenterIndex.generated_center, BMSZ.Howe.CenterIndex.minus, BMSZ.Howe.CenterIndex.minus_action}
+  \lean{BMSZ.Howe.CenterIndex.minus_sign, BMSZ.Howe.CenterIndex.odd_center, BMSZ.Howe.CenterIndex.empty_center}
+  \leanok
+  Every symplectic isometry and every determinant-one orthogonal
+  isometry acts trivially on the whole center. In odd or zero
+  orthogonal dimension every isometry acts trivially.
+\end{lemma}
+\begin{proof}
+  \uses{lem:ac_arc_derivative,lem:hom_line}
+  \leanok
+  Along a rational Cayley arc, each linear functional evaluated on a
+  transported central element has derivative zero near the identity,
+  since this derivative evaluates a commutator. Rationality compares
+  the two endpoints. Apply the Cayley generation theorem to the
+  permutation action on the center with the entirely positive grading.
+  This leaves one determinant sign in the orthogonal case. In odd
+  dimension $-I$ represents the other sign and acts trivially by
+  conjugation. In dimension zero the group is trivial.
+\end{proof}
+
+\begin{lemma}[The middle exchange]
+  \label{lem:st_center_reflection}
+  \lean{BMSZ.Howe.CenterIndex.switch, BMSZ.Howe.CenterIndex.switch_rev, BMSZ.Howe.CenterIndex.switch_twice}
+  \lean{BMSZ.Howe.CenterIndex.interchange, BMSZ.Howe.CenterIndex.interchange_v, BMSZ.Howe.CenterIndex.interchange_form}
+  \lean{BMSZ.Howe.CenterIndex.swapLines, BMSZ.Howe.CenterIndex.interchange_symm, BMSZ.Howe.CenterIndex.interchange_entry}
+  \lean{BMSZ.Howe.CenterIndex.reflected_entry, BMSZ.Howe.CenterIndex.cross_zero, BMSZ.Howe.CenterIndex.switch_order}
+  \lean{BMSZ.Howe.CenterIndex.switch_upper, BMSZ.Howe.CenterIndex.switch_lower, BMSZ.Howe.CenterIndex.switch_diagonal}
+  \lean{BMSZ.Howe.CenterIndex.first_switch, BMSZ.Howe.CenterIndex.sign_coord, BMSZ.Howe.CenterIndex.sign_weight}
+  \lean{BMSZ.Howe.CenterIndex.last_reflection}
+  \leanok
+  For the normalized even orthogonal triangle, interchange the two
+  middle vectors in the adapted basis. Conjugation preserves the
+  two triangles and acts on shifted parameters by the last sign.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_joint_shift,lem:st_center_line}
+  \leanok
+  The exchange commutes with index reversal and preserves the
+  antidiagonal Gram matrix. It reverses the order of just one
+  pair. The corresponding two entries of every skew matrix vanish
+  by the infinitesimal isometry equation. The two diagonal entries
+  there are negatives of one another and the last orthogonal
+  shift is zero. Apply the highest identities to the conjugated
+  directions to obtain the required sign change.
+\end{proof}
+
+\begin{theorem}[Indexed center on all six signatures]
+  \label{thm:st_indexed_center}
+  \lean{BMSZ.Howe.CenterIndex.mappedCenter, BMSZ.Howe.CenterIndex.twist_fixed, BMSZ.Howe.CenterIndex.chart_oriented}
+  \lean{BMSZ.Howe.CenterIndex.chart_by_reflection, BMSZ.Howe.CenterIndex.chart_inactive, BMSZ.Howe.CenterIndex.indexed_inactive}
+  \lean{BMSZ.Howe.CenterIndex.indexed_even, BMSZ.Howe.CenterIndex.orthogonal_kind, BMSZ.Howe.CenterIndex.even_kind}
+  \lean{BMSZ.Howe.CenterIndex.odd_kind, BMSZ.Howe.CenterIndex.indexed_center}
+  \leanok
+  On each normalized group chart the image of the center indices
+  is exactly the subalgebra fixed by all complex isometries.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_center_arc,lem:st_center_line,lem:st_center_reflection,lem:st_weyl_centers}
+  \leanok
+  Isometry invariants are central. When the extra generator vanishes,
+  the whole center is indexed and fixed. In the other case the
+  middle exchange moves the generator, so its determinant cannot
+  be one. It represents the other sign. Its fixed elements in the
+  center are exactly the indexed elements, proving both inclusions.
+  The signature conditions put types D and D* in the even case
+  unless the space is zero. Type B is odd and the remaining
+  three types are alternating.
+\end{proof}
+
+\begin{theorem}[Przebinda transfer on the oscillator]
+  \label{thm:st_normalized_transfer}
+  \lean{BMSZ.Howe.CenterIndex.real_lifts, BMSZ.Howe.CenterIndex.real_transfer, BMSZ.Howe.CenterIndex.real_match}
+  \lean{BMSZ.Howe.CenterIndex.real_transposed_match, BMSZ.Theory.GoodIntegral.Actual.full_indices, BMSZ.Theory.GoodIntegral.Actual.history_transfer}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.normalized_lifts, BMSZ.Theory.GoodIntegral.Actual.normalized_transfer, BMSZ.Theory.GoodIntegral.Actual.normalized_matched}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.normalized_equations}
+  \leanok
+  Suppose both single-group charts have the matrix normalization.
+  On every normalized real pair the two indexed images agree.
+  From greater or equal rank to smaller rank the equality of
+  the operators, with or without the source antipode, is equivalent
+  to the specified substitution on all parameters. This gives
+  the unique transferred central element and the row character
+  identity on every registered history.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_indexed_center,thm:st_joint_actual,thm:st_hc_spectral,thm:st_weyl_history}
+  \leanok
+  Use the indexed comparison twice in the image theorem, before
+  imposing the rank condition. Apply the joint tests and polynomial
+  substitution from the long side. The antipode fixes each source
+  index. For a history the rank condition is the one from the
+  deletion, and evaluating at the deleted list gives the required
+  row character. The construction allows rank zero and empty tails.
+\end{proof}
+
+\begin{corollary}[Integral application on a normalized catalog]
+  \label{cor:st_normalized_application}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.normalized_wall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_transfer, BMSZ.Theory.GoodIntegral.Actual.GoodRows.normalized_inputs_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_normalized}
+  \leanok
+  For a smooth real atlas with normalized Lie charts the good
+  integral conclusion of Theorem 2.1 follows from the remaining
+  registry, without an independent transfer hypothesis.
+\end{corollary}
+\begin{proof}
+  \uses{thm:st_normalized_transfer,cor:hw_real_application}
+  \leanok
+  Restriction to a wall keeps the roots and the basis on each
+  group. Apply the transfer theorem on its histories and the real
+  input equivalence. The wall evaluation, cycle data and the other
+  registered hypotheses are still required.
 \end{proof}

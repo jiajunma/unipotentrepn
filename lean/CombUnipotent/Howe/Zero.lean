@@ -1,5 +1,5 @@
 import CombUnipotent.Howe.Line
-import CombUnipotent.Analysis.NativeTheta
+import CombUnipotent.Analysis.NativePair
 import CombUnipotent.Analysis.IntegralTenSumSignature
 import CombUnipotent.Analysis.IntegralTenZero
 

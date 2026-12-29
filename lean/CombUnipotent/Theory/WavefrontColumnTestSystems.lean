@@ -49,7 +49,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
@@ -59,19 +59,19 @@ open WavefrontRow.Incidence.Germs.Column
 
 /-- The two single-group character theories and a Haar measure on the
 radical determine all test spaces and their normalized constant terms. -/
-abbrev ClassicalSystems := ∀ z : Available b t h F, ClassicalSystem (F z.val).u
+abbrev ClassicalSystems := ∀ z : Available b hAtlas t h F, ClassicalSystem (F z.val).u
 
-variable {b t h F} (w : ClassicalSystems b t h F)
+variable {b hAtlas t h F} (w : ClassicalSystems b hAtlas t h F)
 
-def ClassicalSystems.tests : TestSystems b t h F :=
+def ClassicalSystems.tests : TestSystems b hAtlas t h F :=
   fun z ↦ (w z).tests _
 
-theorem ClassicalSystems.convention : testConvention b t h F w.tests :=
+theorem ClassicalSystems.convention : testConvention b hAtlas t h F w.tests :=
   fun z ↦ (w z).convention _
 
 theorem ClassicalSystems.formula
-    (tr : ∀ Q ∈ characterSet b t h F w.tests, Q.Valid) (c : CharacterCycles b t h F) :
-    ∀ R ∈ germSet b t h F c w.tests, R.p.Formula :=
-  formula_of_regular b t h F w.tests w.convention tr c
+    (tr : ∀ Q ∈ characterSet b hAtlas t h F w.tests, Q.Valid) (c : CharacterCycles b hAtlas t h F) :
+    ∀ R ∈ germSet b hAtlas t h F c w.tests, R.p.Formula :=
+  formula_of_regular b hAtlas t h F w.tests w.convention tr c
 
 end BMSZ.Theory.GoodIntegral.Actual

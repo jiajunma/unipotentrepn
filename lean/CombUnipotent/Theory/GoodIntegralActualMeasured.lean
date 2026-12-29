@@ -13,7 +13,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open SiegelRegistered (reduced trim)
 attribute [local instance] SiegelRegistered.assumptions
@@ -21,37 +21,37 @@ attribute [local instance] SiegelRegistered.assumptions
 variable [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-  [LocalAssumptions (trim (scope b t h F))]
-  (e : Assembly b t h F)
+  [LocalAssumptions (trim (scope b hAtlas t h F))]
+  (e : Assembly b hAtlas t h F)
 
 def Assembly.chart (i : Index (forms b).stages) :=
-  let m := base b t h F i
+  let m := base b hAtlas t h F i
   let u := (F i).u
-  on_registry (forms b) (listed b t h F) (registered b) (lie b t) (howe b t h F)
-    (groups b t h) (e.fixed b t h F) i.p i.hd
-    ((comparison_of_endpoint b t h F i (e.compact i)).fixed_chart m u
+  on_registry (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t) (howe b hAtlas t h F)
+    (groups b t h) (e.fixed b hAtlas t h F) i.p i.hd
+    ((comparison_of_endpoint b hAtlas t h F i (e.compact i)).fixed_chart m u
       (fixed_cells m u) (e.once i) (fun p ↦ (forms b).covers p))
 
 /-- For the exact flags specified by the compact models, the same
 chart is used in the integral estimate and in the marked reading. -/
 def Assembly.Measured : Prop :=
-  let d := (e.fixed b t h F).siegel
+  let d := (e.fixed b hAtlas t h F).siegel
   let L := d.parabolic.registered.plan
   MeasuredSteps L ∧
   ∀ i : Index (forms b).stages,
     MeasuredFlag L i (F i) ∧
-    d.OnChart i.p i.hd (e.chart b t h F i) ∧
-    ReadingsAt (base b t h F i) (F i).u (L.rep i.p.tail)
+    d.OnChart i.p i.hd (e.chart b hAtlas t h F i) ∧
+    ReadingsAt (base b hAtlas t h F i) (F i).u (L.rep i.p.tail)
 
-theorem Assembly.measured : e.Measured b t h F := by
-  let d := (e.fixed b t h F).siegel
+theorem Assembly.measured : e.Measured b hAtlas t h F := by
+  let d := (e.fixed b hAtlas t h F).siegel
   let L := d.parabolic.registered.plan
   refine ⟨measured_steps L,fun i ↦ ⟨measured_flag L i (F i),d.on_chart i.p i.hd _,?_⟩⟩
-  let m := base b t h F i
+  let m := base b hAtlas t h F i
   let u := (F i).u
   apply FixedCells.readings m u (fixed_cells m u) (e.once i) (fun p ↦ (forms b).covers p)
     ((forms b).cycles i.p.tail)
-  exact on_registry_history (forms b) (listed b t h F) (registered b) (lie b t)
-    (howe b t h F) (e.fixed b t h F) i.p.tail
+  exact on_registry_history (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t)
+    (howe b hAtlas t h F) (e.fixed b hAtlas t h F) i.p.tail
 
 end BMSZ.Theory.GoodIntegral.Actual

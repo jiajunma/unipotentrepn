@@ -1,0 +1,66 @@
+\chapter{The real space of infinitesimal unitary isometries}
+\label{chap:jams_unitary_tangent}
+
+For issue \#486, take a signature $(p,q)$ and either choice of the unitary row
+in Table 2.1. We use the actual matrix projection $T$ on the given group, with
+its phase coordinate still present. Write $A^\sharp=H A^* H$ for the adjoint
+defined by the signature matrix $H$.
+
+\begin{lemma}[Continuity and the covering kernel]
+  \label{lem:jun_projection}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_projection_continuous, BMSZ.Theory.Paper.JAMS.Family.unitary_projection_inverse, BMSZ.Theory.Paper.JAMS.Family.unitary_projection_kernel}
+  \leanok
+  \uses{def:jd_signature}
+  The map $T$ is continuous and has finite kernel. For every group element $x$,
+  one has $T(x)^\sharp=T(x^{-1})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection is a composition of continuous coordinate and unit maps. The
+  equation $T(x)^*HT(x)=H$ and $H^2=1$ give the stated left inverse, which equals
+  the group inverse. In the kernel, the phase is a sign. The matrix and phase
+  determine the group element, so its phase embeds the kernel into $\{1,-1\}$.
+\end{proof}
+
+\begin{lemma}[Addition of skew matrices]
+  \label{lem:jun_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_skew_add}
+  \leanok
+  \uses{def:jd_signature}
+  If $X^\sharp=-X$ and $Y^\sharp=-Y$ then $(X+Y)^\sharp=-(X+Y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply additivity of the signature adjoint and add the two identities.
+\end{proof}
+
+\begin{definition}[The real submodule]
+  \label{def:jun_real}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitaryTangent}
+  \leanok
+  \uses{lem:jun_sum}
+  Let $V$ be the real submodule of the signature block algebra given by
+  $X^\sharp=-X$. The defining equation is preserved by real scalars.
+\end{definition}
+
+\begin{theorem}[Exponentials and complex coordinates]
+  \label{thm:jun_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_projection_difference, BMSZ.Theory.Paper.JAMS.Family.unitary_exponentials, BMSZ.Theory.Paper.JAMS.Family.unitary_skew_pair}
+  \leanok
+  \uses{def:jun_real, lem:jun_projection, lem:jd_lift}
+  The difference $T(x)-T(x^{-1})$ lies in $V$. Every line $\exp(tX)$ for $X\in V$
+  lifts to a continuous one-parameter subgroup. The expansion $(X,Y)\mapsto X+iY$
+  is a bijection from $V\times V$ to the full matrix algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract the two adjoint identities for $x$ and $x^{-1}$. The exponential lift
+  includes the required determinant phase. Decompose an arbitrary matrix using
+  its signature adjoint. If two pairs have the same expansion, subtract them. The
+  skew real form intersects its imaginary multiple only at zero, so both
+  differences vanish. This argument includes $p=q=0$.
+\end{proof}
+
+The finite kernel suffices for the local calculation. It does not imply the
+genuine central action required for the covered row. That condition must be
+retained on the representation.

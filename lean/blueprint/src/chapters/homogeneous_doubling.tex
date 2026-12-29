@@ -298,3 +298,255 @@ from a single map in the corrected polarization.
   the layers and extend scalars. The integral rank map reads
   these same layers, and all sufficiently long readings coincide.
 \end{proof}
+
+\begin{lemma}[Compact symbols and determinant tests]
+  \label{lem:hom_double_character}
+  \lean{BMSZ.Homogeneous.associatedClass_cycle, BMSZ.Homogeneous.associatedClass_actual}
+  \lean{BMSZ.Homogeneous.symbol_valid_character, BMSZ.Homogeneous.fibre_character, BMSZ.Homogeneous.reduced_action_eq}
+  \lean{BMSZ.Homogeneous.fullWeak_determinant, BMSZ.Homogeneous.integral_class_zero}
+  \lean{BMSZ.Homogeneous.entry_action_eq, BMSZ.Homogeneous.fibre_entry_determinant, BMSZ.Homogeneous.determinant_term}
+  \lean{BMSZ.Homogeneous.determinant_reduced}
+  \lean{BMSZ.Homogeneous.associatedClass_determinant}
+  \lean{BMSZ.Homogeneous.matching_empty, BMSZ.Homogeneous.associatedClass_zero, BMSZ.Homogeneous.strict_both}
+  \leanok
+  \uses{lem:hom_double_associated}
+  The class of a valid compact symbol equals the class of every
+  compatible algebraic continuation in the full bundle model.
+  It is effective. Multiplication by the compact determinant
+  corresponds to tensoring with the determinant on the full
+  stabilizer class. The weak reading is unchanged. If the reading
+  is zero, both classes vanish, even before any lift. An empty
+  set of orbit representatives has zero matching sector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use a common power of the defining ideal and compare each
+  successive layer. The reduced action on a fibre comes from the
+  same representative in the module quotient. Its matrix for the
+  twisted symbol is the old matrix multiplied by the determinant
+  of the stabilizing element. Sum over the representatives, then
+  over all layers, and use the relation for tensoring a bundle.
+  Positivity and zero rank imply vanishing in the integral group
+  before extension of scalars. In the empty case there are no
+  generators of the matching span.
+\end{proof}
+
+\begin{lemma}[The actual intermediate groups]
+  \label{lem:hom_double_models}
+  \lean{BMSZ.Homogeneous.unshifted_member, BMSZ.Homogeneous.plainMember, BMSZ.Homogeneous.memberSignature}
+  \lean{BMSZ.Homogeneous.signature_count, BMSZ.Homogeneous.regroup_tests}
+  \lean{BMSZ.Homogeneous.shared_classical, BMSZ.Homogeneous.native_source_classical, BMSZ.Homogeneous.native_target_classical}
+  \lean{BMSZ.Homogeneous.symbol_change_vacuum, BMSZ.Homogeneous.native_dimension, BMSZ.Homogeneous.native_good}
+  \lean{BMSZ.Homogeneous.native_signature, BMSZ.Homogeneous.native_middle_cover}
+  \lean{BMSZ.Homogeneous.testGroup, BMSZ.Homogeneous.testGroup_kind, BMSZ.Homogeneous.testGroup_realizes}
+  \lean{BMSZ.Homogeneous.testGroup_signature, BMSZ.Homogeneous.testGroup_size, BMSZ.Homogeneous.testGroup_source}
+  \lean{BMSZ.Homogeneous.testGroup_last, BMSZ.Homogeneous.source_realizes, BMSZ.Homogeneous.last_realizes}
+  \lean{BMSZ.Homogeneous.standardFirst, BMSZ.Homogeneous.standard_last_unique, BMSZ.Homogeneous.standardDouble}
+  \lean{BMSZ.Homogeneous.standardDouble_geometric}
+  \lean{BMSZ.Homogeneous.testAction, BMSZ.Homogeneous.testAction_false, BMSZ.Homogeneous.testAction_true}
+  \lean{BMSZ.Homogeneous.good_testAction, BMSZ.Homogeneous.testAction_valid, BMSZ.Homogeneous.testAction_class}
+  \leanok
+  \uses{lem:hom_double_character}
+  Start with the source and last group of a good descent of
+  Definition~10.1, with size at least two and the prescribed
+  quaternionic parity. For each intermediate signature use the
+  standard group with the parameters of (7.19). The two legs use
+  opposite vacuum shifts on this same group. The ordinary and
+  determinant choices on a fixed source filtration give the
+  corresponding full classes. The test sum runs once over each
+  signature and uses both choices exactly in types $C$ and
+  $\widetilde C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The final signature adds the same $\kappa$ to both source
+  entries. The difference of the two entries is therefore
+  unchanged. Inverting the middle character identifies the two
+  covers. The first lift uses the given regular descent, and
+  the second uses the descent of Lemma~10.3. Restrict the
+  determinant to the compact group and use the preceding lemma.
+  The two choices have the same intermediate signature. Group
+  the finite sum by its first coordinate.
+\end{proof}
+
+\begin{theorem}[The geometric side on the actual source]
+  \label{thm:hom_double_actual}
+  \lean{BMSZ.Homogeneous.signatureRanks, BMSZ.Homogeneous.signature_read, BMSZ.Homogeneous.orbitRank_associated}
+  \lean{BMSZ.Homogeneous.signature_sum}
+  \lean{BMSZ.Homogeneous.geometricTest, BMSZ.Homogeneous.geometricTest_sum, BMSZ.Homogeneous.geometricSum}
+  \lean{BMSZ.Homogeneous.geometricSum_read}
+  \lean{BMSZ.Homogeneous.valid_of_actual, BMSZ.Homogeneous.geometricSum_actual, BMSZ.Homogeneous.geometricSum_assigned}
+  \leanok
+  \uses{thm:hom_double_all,lem:hom_double_associated,lem:hom_double_models}
+  With these groups let $z$ be the weak reading of the bounded
+  source, genuine on the metaplectic row. On every good filtration
+  the sum of the weak classes of the two successive geometric lifts
+  in Proposition~10.5 equals
+  \[
+    r\,(1\otimes\operatorname{Ind}_{\kappa}z),
+    \qquad r=2\text{ in } B,D,\qquad r=1\text{ otherwise}.
+  \]
+  Here $\operatorname{Ind}_{\kappa}$ is the signed diagram map.
+  This also applies to the weak reading of an actual marked
+  Casselman--Wallach source, without a multiplicity restriction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the chosen filtration take the compact symbol and extend it
+  with the genuine sign. The orbit reading is independent of this
+  filtration. Changing the vacuum exponent does not change the
+  ranks. Apply the fixed-signature rank calculation to each
+  intermediate group, use the two determinant quotients when
+  required, and sum the signed coefficients. For a marked
+  assignment the sign follows from the compact action and density.
+  This calculation leaves the signed formula for the actual
+  normalized induction in (9.38) as a separate question.
+\end{proof}
+
+\begin{lemma}[The isotropic flag and its Levi action]
+  \label{lem:hom_double_flag}
+  \lean{BMSZ.Homogeneous.induction_signature, BMSZ.Homogeneous.induction_ranges, BMSZ.Homogeneous.induction_dimensions}
+  \lean{BMSZ.Homogeneous.integral_test_coefficient, BMSZ.Homogeneous.integral_test_cancel}
+  \lean{BMSZ.Homogeneous.induction_row, BMSZ.Homogeneous.induction_rank, BMSZ.Homogeneous.induction_middle}
+  \lean{BMSZ.Homogeneous.induction_shape, BMSZ.Homogeneous.induction_bound}
+  \lean{BMSZ.Homogeneous.geometricSum_joint, BMSZ.Homogeneous.geometricSum_levi}
+  \lean{BMSZ.Homogeneous.geometricTest_zero, BMSZ.Homogeneous.geometricTest_strict}
+  \lean{BMSZ.Homogeneous.geometricSum_bounded, BMSZ.Homogeneous.geometricSum_smaller}
+  \leanok
+  \uses{thm:hom_double_actual}
+  On the same rows, take an isotropic plane in the last group
+  with the prescribed middle signature. Its dimension is
+  $\kappa$, the induced orbit is the doubled orbit and the
+  range and parity hypotheses of the support calculation hold.
+  Given the support inclusion for induction and the indicated
+  identifications of the two Levi spaces, every good filtration
+  of the target has support in the doubled orbit closure.
+  The geometric sum may be computed on the joint zero section
+  for an arbitrary commuting linear factor. A genuine
+  Casselman--Wallach source with an annihilating power of the
+  orbit ideal has a unique weak reading. For a strictly smaller
+  rank bound every geometric test vanishes separately.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract the middle signature from the final signature and
+  use the good descent inequalities. This identifies both the
+  rank of the plane and the partition in the support theorem.
+  On the source take the invariant good filtration from the
+  zero section theorem, then restrict the joint reading to the
+  original factor. With only the power bound, use the compact
+  symbol on its given good filtration. A strict tail inequality
+  forces zero rank at every representative of the larger orbit.
+  Effectivity gives zero before the first geometric lift.
+\end{proof}
+
+\begin{theorem}[Geometric comparison with normalized induction]
+  \label{thm:hom_double_normalized}
+  \lean{BMSZ.Homogeneous.normalized_transfer, BMSZ.Homogeneous.unchanged_model}
+  \lean{BMSZ.Homogeneous.integral_test_injective, BMSZ.Homogeneous.geometricSum_iff, BMSZ.Homogeneous.normalized_readings_equal}
+  \lean{BMSZ.Homogeneous.double_normalized, BMSZ.Homogeneous.double_joint_iff}
+  \lean{BMSZ.Homogeneous.flagParabolic, BMSZ.Homogeneous.flagParabolic_kernel, BMSZ.Homogeneous.double_on_flag}
+  \leanok
+  \uses{lem:hom_double_flag}
+  Consider the inverse image of the stabilizer of the plane,
+  with the full kernel of the cover. Take a genuine orbit-bounded
+  Casselman--Wallach source as above and a full normalized
+  realization for all the specified directions. Assuming (9.38)
+  on this realization, there is a unique weak reading $y$ of the
+  target for which the geometric sum on every good source
+  filtration is $r(1\otimes y)$. This reading is preserved by a
+  change of full model with the prescribed intertwining of the
+  Levi actions, including an allowed determinant twist.
+  On the joint zero section, for a given weak source reading,
+  existence and uniqueness in this comparison are equivalent
+  to the signed formula on the given induced representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The identity matrix preserves every plane, so the preimage
+  keeps the kernel. Apply (9.38) to the source reading supplied
+  by the previous lemma. The range calculation identifies the
+  two induction maps. Transport sections by the equivalence of
+  full models and use invariance of weak readings under the
+  allowed character. Uniqueness follows on the same action.
+  Conversely, evaluate the complexified equality at each diagram
+  and cancel the nonzero integer $r$. Injectivity of the integer
+  embedding recovers every coefficient of the proposed reading.
+  This argument also applies when the sum is zero.
+\end{proof}
+
+\begin{lemma}[Two sums on the given integral row]
+  \label{lem:hom_double_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.signed_inclusion_injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.sum_characters, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_rows}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_section_sum}
+  \leanok
+  \uses{thm:hom_double_actual}
+  Fix the genuine source and contragredient actions on the
+  prescribed blocks, a good descent as in Definition~10.1 and an
+  ordinary bound $\mu>-\kappa-1$. Take an assigned source cycle,
+  one normalized chart per character, and assigned cycles $b_i$
+  of the second integral quotients. Write $z$ for the weak source
+  cycle. There are weak readings $y_j$ on the actual sections with
+  \[
+     \sum_i b_i^{\rm weak}=\sum_j y_j.
+  \]
+  For every good source filtration the two successive geometric
+  lifts sum to $1\otimes(r\operatorname{Ind}_\kappa z)$. Neither
+  assertion needs (9.38).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the section sum on the actual second quotients. In the
+  quaternionic symplectic case the strict rank gap removes the
+  smaller quotient from the top reading. Apply the geometric
+  formula on the compact symbol of the chosen source filtration.
+  The number of prescribed characters accounts for $r$ in the
+  integer diagram group.
+\end{proof}
+
+\begin{theorem}[Comparison of the actual integral and geometric sums]
+  \label{thm:hom_double_quotients}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_geometric}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_mixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.ordinary_geometric}
+  \leanok
+  \uses{lem:hom_double_sections,thm:hom_double_normalized}
+  If (9.38) gives the assigned weak cycle on the chosen sections,
+  the weak integral sum is $r\operatorname{Ind}_\kappa z$ and its
+  complexification equals the actual geometric sum. The source
+  can have arbitrary multiplicities. For a mixed central action
+  keep the original second quotients and use the genuine summand
+  for the charts and the geometric source. For an assigned genuine
+  source the ordinary margin agrees with its prediction provided
+  that, in types $C$ and $M$, each term satisfies its own upper
+  bound. In those types both tests then attain their bounds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Uniqueness on each normalized action identifies $y_j$ with
+  $\operatorname{Ind}_\kappa z$. For mixed signs restrict the
+  pairing to the genuine summands and apply the comparison of the
+  second radical quotients. To separate the two tests recover the
+  integer total from its complexification and apply the marked
+  diagram sum on the assigned source class. The sum of the two
+  differences is zero. Nonnegativity forces both differences to
+  vanish. In the other types every test is ordinary.
+\end{proof}
+
+\begin{theorem}[Criterion on the marked locus]
+  \label{thm:hom_double_criterion}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.integral_geometric_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_iff_outputs}
+  \leanok
+  \uses{lem:hom_double_sections}
+  Under the same analytic hypotheses with a genuine marked
+  source, equality of the complexified sum of the chosen weak
+  section readings with the geometric sum on one good filtration
+  is equivalent to the prescribed first and second output cycles.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Recover the integer comparison by injectivity on diagrams and
+  apply the scalar lower criterion with weight one. The converse
+  is the necessary section sum, followed by complexification.
+  The lower estimate itself remains to be proved.
+\end{proof}

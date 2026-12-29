@@ -3079,3 +3079,332 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Transfer the power bound through the resulting isomorphism
   of the target with the product.
 \end{proof}
+
+\subsection{The union of formal graphs}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_minimal_primes}
+  \lean{BMSZ.Orbit.Eigenflag.graph_kernel, BMSZ.Orbit.Eigenflag.graph_kernel_mem, BMSZ.Orbit.Eigenflag.graph_prime, BMSZ.Orbit.Eigenflag.graph_intersection, BMSZ.Orbit.Eigenflag.prime_contains_graph}
+  \lean{BMSZ.Orbit.Eigenflag.graph_separator, BMSZ.Orbit.Eigenflag.graph_incomparable, BMSZ.Orbit.Eigenflag.graph_minimal, BMSZ.Orbit.Eigenflag.graph_minimal_primes}
+  \leanok
+  Let $D$ embed in a finite product of copies of a domain $S$.
+  Suppose the image contains $s^N\prod_i S$, where $s\in D$
+  has nonzero image in every factor. The kernels $P_i$ of the
+  coordinate maps are precisely the minimal primes of $D$.
+  They are pairwise distinct and have zero intersection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each $P_i$ is prime. Injectivity gives zero intersection.
+  A prime that contains none of the $P_i$ would omit a product
+  of elements, one from each $P_i$, and this product is zero.
+  Lift the product of $s^N$ with the idempotent supported on
+  the $i$-th factor. It lies in every $P_j$ with $j\ne i$ and
+  lies outside $P_i$. This proves incomparability and hence
+  the assertion on minimal primes.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_section}
+  \lean{BMSZ.Orbit.Eigenflag.common_section, BMSZ.Orbit.Eigenflag.common_section.surjective, BMSZ.Orbit.Eigenflag.common_section.injective, BMSZ.Orbit.Eigenflag.common_section.finite}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_polynomials, BMSZ.Orbit.Eigenflag.fixed_series}
+  \lean{BMSZ.Orbit.Eigenflag.series_in_completion}
+  \leanok
+  Put $S=k[[W_1,\ldots,W_d]]$. For an ideal $I$ in a
+  $k$-algebra $A$ and $w_j\in I$ there is a $k$-algebra
+  homomorphism $S\to\widehat A_I$ sending $W_j$ to $w_j$.
+  Every $k$-algebra endomorphism of $S$ fixing the $W_j$
+  is the identity. If $D$ embeds into a finite product of
+  copies of $S$ and a map $S\to D$ is a section of every
+  projection, the projections are surjective and $D$ is
+  finite over $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The polynomial substitution takes the variable ideal into
+  $I$. Complete it and identify the source with $S$.
+  An endomorphism fixing the variables fixes polynomials and
+  preserves every power of the variable ideal. Approximation
+  by polynomials and separatedness give uniqueness. A common
+  section makes the embedding $S$-linear, so the submodule
+  is finite by Noetherianity.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_graph_components}
+  \lean{BMSZ.Orbit.Eigenflag.graph_section, BMSZ.Orbit.Eigenflag.graph_components}
+  \lean{BMSZ.Orbit.Eigenflag.graphs_of_finite}
+  \leanok
+  \uses{thm:eigenflag_completed_image,lem:eigenflag_graph_minimal_primes,lem:eigenflag_graph_section}
+  In the finite projection of
+  Theorem~\ref{thm:eigenflag_completed_image}, identify every
+  completed ring above $p$ with $S$. Assume $s$ is nonzero
+  in each factor and the same functions $w_j\in\ker p$ on
+  the base give $W_j$ in all these identifications.
+  Then the completed image is finite over $S$. Its distinct
+  minimal primes are indexed by the points above $p$, the
+  quotients are $S$, and the map into their product becomes
+  an isomorphism on inverting $s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the injection and its uniform power bound to
+  the chosen product. The substitution $W_j\mapsto w_j$
+  composes to the identity on every factor by the preceding
+  lemma. Apply the minimal prime calculation and the finite
+  submodule argument. The graphs may still meet over $s=0$.
+\end{proof}
+
+\subsection{Finiteness near a fibre of the projective incidence}
+
+\begin{lemma}
+  \label{lem:eigenflag_vertex_reduction}
+  \lean{BMSZ.Orbit.Eigenflag.cone_ideal, BMSZ.Orbit.Eigenflag.linear_component, BMSZ.Orbit.Eigenflag.base_component}
+  \lean{BMSZ.Orbit.Eigenflag.vertex_fibre, BMSZ.Orbit.Eigenflag.vertex_fibre.high_degree, BMSZ.Orbit.Eigenflag.vertex_fibre.components}
+  \lean{BMSZ.Orbit.Eigenflag.degree_reduction, BMSZ.Orbit.Eigenflag.vertex_fibre.reduce, BMSZ.Orbit.Eigenflag.degree_reduction.no_infinity}
+  \leanok
+  Write $P=R[X_1,\dots,X_a]$ and $P_d$ for its forms of
+  degree $d$. Let $I$ be homogeneous, $h\in P_1$, and
+  $\mathfrak m$ an ideal of $R$. Suppose
+  \[
+     (X_1,\ldots,X_a)\ \subseteq\
+       \sqrt{I+(h)+\mathfrak m P}.
+  \]
+  There are $n\ge 0$ and $r\equiv1\bmod\mathfrak m$ such
+  that $rP_{n+1}\subseteq I+hP_n$. Every field point of the
+  cone over $D(r)$ with a nonzero coordinate has $h\ne0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The variable ideal is finitely generated, so some power
+  is contained in $I+(h)+\mathfrak m P$. Increase the
+  exponent to $n+1$ if necessary. Every form of this degree
+  belongs to that power. Taking components gives
+  $P_{n+1}\subseteq I+hP_n+\mathfrak m P_{n+1}$.
+  Indeed, projection to this degree is $R$-linear, preserves
+  $I$, and takes $hq$ to $h$ times the degree $n$ part of $q$.
+  Apply Nakayama's lemma to the image of the finite module
+  $P_{n+1}$ modulo $I+hP_n$ to obtain $r$. Evaluating the
+  resulting reduction on $X_i^{n+1}$ proves the point assertion.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_finite_away}
+  \lean{BMSZ.Orbit.Eigenflag.chart_piece, BMSZ.Orbit.Eigenflag.chart_piece_finite, BMSZ.Orbit.Eigenflag.chart_piece_one, BMSZ.Orbit.Eigenflag.degree_reduction.stable}
+  \lean{BMSZ.Orbit.Eigenflag.degree_reduction.clear}
+  \lean{BMSZ.Orbit.Eigenflag.finite_away_of_clear}
+  \leanok
+  Let $f:P\twoheadrightarrow A$ be an $R$-algebra map
+  killing $I$ with $f(h)=1$. If $rP_{n+1}\subseteq I+hP_n$,
+  every $a\in A$ satisfies $r^d a\in f(P_n)$ for some $d$.
+  More generally, a finite $R$-submodule of $A$ containing
+  such a multiple of each $a$ makes $A_r$ finite over $R_r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $P_n$ contains $1=f(h^n)$ and is stable
+  under multiplication by $r f(X_i)$ by degree reduction.
+  Induct on polynomials, adding the two denominator exponents
+  for a sum and increasing the exponent by one for multiplication
+  by a variable. In the general assertion, map a finite list
+  of generators to $A_r$. Their $R_r$-span contains all
+  numerators after multiplication by a unit, hence every fraction.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_finite_projective_chart}
+  \lean{BMSZ.Orbit.Eigenflag.finite_projective_chart}
+  \leanok
+  \uses{lem:eigenflag_vertex_reduction,lem:eigenflag_finite_away}
+  Under the radical hypothesis of
+  Lemma~\ref{lem:eigenflag_vertex_reduction}, there is a
+  principal open containing $V(\mathfrak m)$ over which the
+  projective incidence lies entirely in the chart $h\ne0$
+  and the coordinate algebra of the chart $h=1$ is finite
+  over the base. The finiteness holds for every quotient
+  of $P/(I,h-1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $r$ from the first lemma and apply the second
+  lemma with this same $r$ to the chart quotient. The
+  congruence ensures that $D(r)$ contains $V(\mathfrak m)$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cone_equations}
+  \lean{BMSZ.Orbit.Eigenflag.cone_eval, BMSZ.Orbit.Eigenflag.cone_eval_C, BMSZ.Orbit.Eigenflag.cone_eval_X, BMSZ.Orbit.Eigenflag.cone_eval_ext, BMSZ.Orbit.Eigenflag.cone_eval_smul}
+  \lean{BMSZ.Orbit.Eigenflag.components_vanish}
+  \lean{BMSZ.Orbit.Eigenflag.cone_equations, BMSZ.Orbit.Eigenflag.cone_closed, BMSZ.Orbit.Eigenflag.mem_cone_equations, BMSZ.Orbit.Eigenflag.point_on_cone, BMSZ.Orbit.Eigenflag.cone_homogeneous}
+  \leanok
+  Let $R$ be an algebra over an infinite field $k$.
+  Consider a set $S$ of pairs $(x,z)$ with $x:R\to k$
+  a $k$-point and $z\in k^a$. If $S$ is stable under
+  $(x,z)\mapsto(x,cz)$, its vanishing ideal in $R[X]$
+  is homogeneous in $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation at $(x,cz)$ of a degree $d$ form gives $c^d$
+  times its value at $(x,z)$. For a polynomial vanishing
+  on $S$, the resulting polynomial in $c$ is zero at every
+  element of $k$. Each coefficient vanishes, so each
+  homogeneous part belongs to the ideal.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_finite_cone_chart}
+  \lean{BMSZ.Orbit.Eigenflag.radical_of_points, BMSZ.Orbit.Eigenflag.cone_fibre_point, BMSZ.Orbit.Eigenflag.cone_closed.vertex}
+  \lean{BMSZ.Orbit.Eigenflag.cone_open, BMSZ.Orbit.Eigenflag.finite_cone_chart}
+  \leanok
+  \uses{lem:eigenflag_cone_equations,cor:eigenflag_fibre_completion,thm:eigenflag_finite_projective_chart}
+  Assume $k$ algebraically closed, $R$ of finite type and
+  $S$ the zero locus of its vanishing ideal $I$. If a linear
+  form $h$ is nonzero at every $(x,z)\in S$ with $x$ fixed
+  and $z\ne0$, some $r\in R$ with $x(r)=1$ has the following
+  properties. All projective points of $S$ over $D(r)$ have
+  $h\ne0$, and the chart $h=1$ is finite there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The finite type Nullstellensatz identifies a radical with
+  the intersection of kernels of all points annihilating the
+  ideal, allowing an empty intersection. Each point killing
+  $I+(h)+(\ker x)R[X]$ evaluates the coefficients by $x$
+  and the variables at some $z$. Closedness gives $(x,z)\in S$
+  and avoidance implies $z=0$. This proves the radical
+  inclusion. Apply the finite chart theorem and evaluate
+  $r-1\in\ker x$.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_projective_image}
+  \lean{BMSZ.Orbit.Eigenflag.projective_image, BMSZ.Orbit.Eigenflag.projective_separator, BMSZ.Orbit.Eigenflag.projective_image_closed}
+  \leanok
+  \uses{thm:eigenflag_finite_cone_chart}
+  The image of the projectivized cone, consisting of those
+  $x$ with some $(x,z)\in S$ and $z\ne0$, is closed.
+\end{corollary}
+\begin{proof}
+  \leanok
+  At a point outside the image take the zero linear form
+  in the avoidance argument. Its nonvanishing is vacuous
+  on that fibre, and the resulting open has no projective points
+  above it. Thus a function taking value one at the given point
+  vanishes throughout the image. The common zero locus of the
+  vanishing ideal of the image equals the image.
+\end{proof}
+
+\subsection{Projective coordinates of the flag}
+
+\begin{lemma}
+  \label{lem:eigenflag_plucker_columns}
+  \lean{BMSZ.Orbit.Eigenflag.plucker, BMSZ.Orbit.Eigenflag.Brackets, BMSZ.Orbit.Eigenflag.brackets_finite, BMSZ.Orbit.Eigenflag.plucker_det, BMSZ.Orbit.Eigenflag.plucker_independent, BMSZ.Orbit.Eigenflag.plucker_unit, BMSZ.Orbit.Eigenflag.bracket_nonzero}
+  \lean{BMSZ.Orbit.Eigenflag.replacement, BMSZ.Orbit.Eigenflag.bracket_column, BMSZ.Orbit.Eigenflag.bracket_column_eval, BMSZ.Orbit.Eigenflag.bracket_column_test}
+  \lean{BMSZ.Orbit.Eigenflag.normalized_columns, BMSZ.Orbit.Eigenflag.bracket_plane, BMSZ.Orbit.Eigenflag.normalized_test, BMSZ.Orbit.Eigenflag.normalized_bracket, BMSZ.Orbit.Eigenflag.normalized_independent, BMSZ.Orbit.Eigenflag.bracket_dimension}
+  \leanok
+  \uses{thm:eigenflag_graph_incidence}
+  Use the finite-dimensional space of alternating $k$-linear
+  forms on $V^*$. An ordered frame $v$ defines
+  $[v](L)=\det(L_i(v_j))$. This tensor is nonzero exactly
+  for independent columns. For any alternating tensor $p$,
+  define $Y_j(L,p)\in V$ by
+  \[
+       b(Y_j(L,p))=p(L_1,\ldots,L_{j-1},b,L_{j+1},\ldots,L_k).
+  \]
+  If $p(L)\ne0$, the columns $w_j=p(L)^{-1}Y_j(L,p)$
+  satisfy $L_i(w_j)=\delta_{ij}$ and span a $k$-plane.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Alternating forms embed in the finite-dimensional space
+  of multilinear forms. For independent columns use dual
+  coordinates to obtain determinant one. A nonzero determinant
+  implies independence after applying the row tests, hence
+  independence before applying them. The displayed formula
+  uses the bidual identification. Repeated covectors give
+  zero, and replacing a covector by itself gives $p(L)$.
+  Consequently the normalized columns have identity minor.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_plucker_reconstruction}
+  \lean{BMSZ.Orbit.Eigenflag.plane_line, BMSZ.Orbit.Eigenflag.plane_line.smul, BMSZ.Orbit.Eigenflag.plane_line_exists, BMSZ.Orbit.Eigenflag.plane_line.column, BMSZ.Orbit.Eigenflag.plane_line.recover}
+  \lean{BMSZ.Orbit.Eigenflag.frame_operator, BMSZ.Orbit.Eigenflag.frame_operator_apply, BMSZ.Orbit.Eigenflag.frame_operator_mem, BMSZ.Orbit.Eigenflag.frame_operator_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.frame_change, BMSZ.Orbit.Eigenflag.plane_line.change, BMSZ.Orbit.Eigenflag.plucker_reconstruction}
+  \lean{BMSZ.Orbit.Eigenflag.separates_plane, BMSZ.Orbit.Eigenflag.separates_plane.frame, BMSZ.Orbit.Eigenflag.plane_line.nonzero_iff}
+  \leanok
+  \uses{lem:eigenflag_plucker_columns}
+  Let $P$ be a $k$-plane. Its line consists of $p=c[v]$ for
+  $v_j\in P$. It has a nonzero representative. If $p(L)\ne0$,
+  the normalized frame $w$ spans $P$ and $p=p(L)[w]$.
+  For $p\ne0$, nonvanishing of $p(L)$ is equivalent to
+  injectivity of $L$ on $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use a basis to obtain a nonzero representative.
+  Each $Y_j$ belongs to $P$ because its pairing with a
+  covector from $(V/P)^*$ is a determinant with a zero
+  row. Independence now gives the plane assertion.
+  For any frame $w$ normalized by $L$ and spanning $P$,
+  the operator $u\mapsto\sum_j L_j(u)w_j$ fixes $P$
+  pointwise. For other row tests $M$ this gives the
+  matrix product $M(v)=M(w)L(v)$. Take determinants
+  and multiply by $c$ to get $p(M)=p(L)[w](M)$.
+  Conversely, an injective $L$ on $P$ is bijective by
+  dimension, so lifting the coordinate vectors supplies
+  a normalized frame. The formula forces $p(L)\ne0$
+  when $p\ne0$.
+\end{proof}
+
+\subsection{Closedness on affine charts}
+
+\begin{lemma}
+  \label{lem:eigenflag_chart_closed}
+  \lean{BMSZ.Orbit.Eigenflag.in_hull, BMSZ.Orbit.Eigenflag.dual_value.vanish_at, BMSZ.Orbit.Eigenflag.vector_value.vanish_at, BMSZ.Orbit.Eigenflag.vector_value.rank_at}
+  \lean{BMSZ.Orbit.Eigenflag.chart_points_closed}
+  \leanok
+  \uses{thm:eigenflag_graph_incidence,lem:eigenflag_chart_tangent}
+  In the affine graph chart, every ordinary point annihilating
+  the vanishing ideal of the incidence belongs to the incidence.
+  This holds over the whole parameter line, including the loci
+  of lower middle ranks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the polynomial representatives of the entries constructed
+  for the tangent calculation. Each isotropy pairing and each
+  scalar entry of the eigenvalue equation vanishes on the set,
+  so it vanishes at the given point. Apply the same argument to
+  every minor of order $r_i+1$ of the transported middle map
+  of the $i$-th power, where $r_i$ is the prescribed rank bound.
+  The scalar minor criterion and the graph description give all
+  the defining conditions.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_chart_specialization}
+  \lean{BMSZ.Orbit.Eigenflag.meets_origin, BMSZ.Orbit.Eigenflag.meets_origin.restrict, BMSZ.Orbit.Eigenflag.regular.origin_zero, BMSZ.Orbit.Eigenflag.regular_vector.origin_eq, BMSZ.Orbit.Eigenflag.regular_vector.hull}
+  \lean{BMSZ.Orbit.Eigenflag.chart_specialization, BMSZ.Orbit.Eigenflag.plane_specialization}
+  \leanok
+  \uses{lem:eigenflag_chart_closed,lem:eigenflag_regular_value,lem:eigenflag_flag_family}
+  Suppose $S$ meets every principal neighbourhood of zero
+  and a map into graph coordinates is regular at zero.
+  If the map lands in the incidence on $S$, its value at
+  zero belongs to the incidence. This also holds for a moving
+  plane $M(y)P$ with $M$ regular at zero and $M(0)=1$,
+  and regular matrix and scalar coordinates.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A regular function vanishing on $S$ vanishes at zero,
+  since otherwise a principal neighbourhood avoids its
+  zeros. Apply this to the pullbacks of all polynomials
+  in the vanishing ideal, then use the preceding lemma.
+  For a moving plane choose a section of the quotient by $P$.
+  The plane block at zero is invertible, so on a principal
+  neighbourhood the family has regular graph coordinates.
+  Intersecting $S$ with that neighbourhood preserves the
+  hypothesis. Specialize in those coordinates.
+\end{proof}

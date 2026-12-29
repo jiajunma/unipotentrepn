@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.NormalizedComparison
 import CombUnipotent.Howe.SmoothTensor
 
 /-!

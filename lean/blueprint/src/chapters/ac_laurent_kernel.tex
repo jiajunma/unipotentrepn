@@ -1,0 +1,82 @@
+\chapter{Mixed degrees in the Rees kernel}
+\label{chap:ac_laurent_kernel}
+
+\begin{lemma}[One coefficient at a time]
+  \label{lem:ac_laurent_atoms}
+  \lean{BMSZ.AC.Relative.atom, BMSZ.AC.Relative.atom_apply}
+  \lean{BMSZ.AC.Relative.decompose, BMSZ.AC.Relative.induction}
+  \lean{BMSZ.AC.Relative.atom_shift, BMSZ.AC.Relative.atom_lift}
+  \lean{BMSZ.AC.Relative.raise_term, BMSZ.AC.Relative.coefficients}
+  \lean{BMSZ.AC.Relative.add_to_saturation}
+  \leanok
+  \uses{lem:ac_rees_cokernel}
+  Let $F$ be an exhaustive increasing integer filtration and $L$
+  its space of finite Laurent sums. For any shift-stable subspace
+  $H\subseteq L$ the set of coefficients $x$ occurring as a
+  one-term section $xt^j\in H$ in some degree is a subspace.
+  Every section all of whose coefficients belong to that subspace
+  is in $H:t^\infty$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Shift two witnesses forward to the larger degree before adding.
+  For $xt^i$ with a witness in degree $j$, move the witness and
+  the section to $\max(i,j)$. This puts some nonnegative shift of
+  $xt^i$ in $H$. Now sum the finitely many terms in the saturation.
+\end{proof}
+
+\begin{theorem}[Mixed degrees]
+  \label{thm:ac_laurent_saturation}
+  \lean{BMSZ.AC.Relative.relations_le, BMSZ.AC.Relative.compact_mem}
+  \lean{BMSZ.AC.Relative.operator_mem, BMSZ.AC.Relative.upstairs}
+  \lean{BMSZ.AC.Relative.underlying, BMSZ.AC.Relative.upstairs_shift}
+  \lean{BMSZ.AC.Relative.eval_upstairs, BMSZ.AC.Relative.all_coefficients}
+  \lean{BMSZ.AC.Relative.laurent_saturation}
+  \leanok
+  \uses{lem:ac_laurent_atoms,def:ac_relative_lift}
+  Take compact operators preserving the filtration and arbitrary
+  operators $X_i$ of degree one. Let $H_0$ be the sum of the
+  compact differences and the images of $X_i$, and let $H$ be
+  the corresponding subspace on $L$ with the two degrees retained.
+  Then $H:t^\infty$ consists of sections with every coefficient in
+  $H_0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both sorts of operators commute with the shift. Each coefficient
+  of a lifted generator lies in $H_0$, so evaluating a shifted
+  section at the shifted index proves one containment. Conversely,
+  choose a level containing the input vector of each generator.
+  That generator has a one-term witness in the same degree for a
+  compact difference and one higher for a Lie action. Apply the lemma.
+  Exhaustion suffices, even for repeated levels and infinite families.
+\end{proof}
+
+\begin{theorem}[Kernel of the given quotient on symbols]
+  \label{thm:ac_laurent_kernel}
+  \lean{BMSZ.AC.Relative.filtered_onto, BMSZ.AC.Relative.quotient_kernel}
+  \lean{BMSZ.AC.Relative.quotient_symbol_kernel, BMSZ.AC.Relative.transported_kernel}
+  \lean{BMSZ.AC.Relative.kill_kernel}
+  \lean{BMSZ.AC.Relative.lift_intertwine, BMSZ.AC.Relative.lift_commute}
+  \lean{BMSZ.AC.Relative.compact_kernel, BMSZ.AC.Relative.compact_symbols}
+  \leanok
+  \uses{thm:ac_laurent_saturation,prop:ac_relative_kernel}
+  Let $d$ be a filtered surjection with kernel $H_0$ giving the
+  image filtration. The Rees projection is onto with kernel
+  $H:t^\infty$. Its symbol kernel is the image of $H:t^\infty$
+  under reduction. These statements hold in the two specified
+  models of the symbols and the kernels are stable under the
+  lifted compact action whenever $d$ intertwines it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lift target coefficients at the same degree and use zero for
+  the lift of zero. The result has finite support. The previous
+  theorem identifies its kernel. To compute the kernel of the
+  symbol map, lift a target shift preimage and subtract the
+  corresponding source shift. This also works after changing the
+  two reduction maps by isomorphisms. Intertwining is checked at
+  each coefficient. Applying the division theorem to a presentation
+  with this kernel gives elementwise annihilation of the extra
+  relations modulo the original symbol relations.
+\end{proof}

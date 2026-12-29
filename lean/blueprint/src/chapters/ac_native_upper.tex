@@ -1,0 +1,90 @@
+\chapter{The upper bound on the given oscillator}
+\label{chap:ac_native_upper}
+
+Work in the coordinates of Theorem~\ref{thm:ac_native_84}.
+The relation space in the vacuum tensor product is fixed before
+specifying an orbit or a good filtration. We compare filtrations
+only after identifying the underlying modules.
+
+\begin{lemma}[Changing realizations]
+  \label{lem:ac_iso_cycle}
+  \lean{BMSZ.AC.HC.Filtration.target_zero, BMSZ.AC.HC.Respects.equiv_cycle}
+  \lean{BMSZ.AC.Model.supported_equiv}
+  \leanok
+  \uses{lem:ac_exact_projection,lem:ac_target_symbols,thm:ac_bundle_graded}
+  Suppose the orbit of $x$ is nonempty. An equivariant linear
+  isomorphism carries the symbol support bound and preserves the
+  class at $x$, for independent good filtrations on its two sides.
+  In particular suppose the preimage of the source closure for $y$
+  is contained in the preimage of the target closure for $x$.
+  If the finite length source has annihilator variety bounded by
+  the former closure, every compatible good filtration in an
+  equivariantly isomorphic realization of the full lift satisfies
+  the target symbol bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the exact projection formula to the isomorphism. Its
+  kernel is zero, so every section of the kernel filtration and
+  hence every symbol is zero. The zero object has class zero.
+  For the second assertion take one good source filtration, apply
+  the forward direction of Lemma 8.2 and use the weighted
+  filtration on the polynomial quotient. Transfer its support
+  bound by the first assertion.
+\end{proof}
+
+\begin{proposition}[Two subsequent projections]
+  \label{prop:ac_iso_upper}
+  \lean{BMSZ.AC.Bundles.measurements_of_cycle}
+  \lean{BMSZ.AC.Bundles.Estimate, BMSZ.AC.Bundles.estimate_equiv}
+  \leanok
+  \uses{lem:ac_iso_cycle,prop:ac_four_losses,thm:ac_full_length}
+  Let $x$ admit regular descent $y$. Assume the hypotheses of
+  Proposition~\ref{prop:ac_four_losses}, allowing the initial full
+  lift to be any equivariantly isomorphic finite length realization.
+  Its class is bounded by the geometric transfer of the source
+  class. The same four kernel classes measure the difference
+  after two further equivariant surjections.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Keep the first two losses on the polynomial model. Substitute
+  the equality of full lift classes of Lemma~\ref{lem:ac_iso_cycle}
+  before applying additivity to each subsequent projection. The
+  kernel and quotient filtrations may be chosen independently.
+  The two new kernel classes are taken on the specified realization
+  and its first quotient.
+\end{proof}
+
+\begin{theorem}[Lemma 8.5 and Theorem 8.17 on the algebraic lift]
+  \label{thm:ac_native_upper}
+  \lean{BMSZ.AC.Native.Action}
+  \lean{BMSZ.AC.Native.Comparisons, BMSZ.AC.Native.comparisons}
+  \lean{BMSZ.AC.Native.symbols, BMSZ.AC.Native.annihilator}
+  \lean{BMSZ.AC.symbol_bounds_signatures, BMSZ.AC.theorem_8_17_signatures}
+  \leanok
+  \uses{thm:ac_native_84,prop:ac_iso_upper,thm:ac_positive,thm:ac_vogan}
+  For every normalized pair, in particular for any two signatures
+  of dual kinds, use a single polynomial model and a single vacuum
+  isomorphism. For every finite length source the vacuum quotient
+  has the stated compact and Lie actions. For every realization
+  satisfying these identifications the general moment inclusion
+  gives the symbol bound of Lemma~\ref{lem:ac_iso_cycle}. For
+  regular descent a single positive geometric map for the shape
+  works in Proposition~\ref{prop:ac_iso_upper} for every such
+  bounded source. If the target simple modules satisfy the dense
+  orbit hypothesis of Lemma 8.2, the target annihilator bound
+  holds as well.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The vacuum identification supplies a realization and an
+  equivariant isomorphism, compatible on every pure tensor.
+  Apply the lemma for a general inclusion. In regular descent
+  use the inclusion theorem and choose the geometric map on
+  orbit generators before the source module is specified.
+  Apply the proposition. Only for the final assertion, choose
+  a good filtration on the finite length target and apply the
+  reverse direction of Theorem~\ref{thm:ac_vogan}. No assertion
+  about a smooth globalization is used.
+\end{proof}
