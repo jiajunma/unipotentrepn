@@ -41,4 +41,20 @@ theorem discrete_defect_group {G : Type*} [Group G] [TopologicalSpace G] {L : Ty
   change defectGroup D p h ≤ N
   exact (Subgroup.closure_le N).2 (Set.singleton_subset_iff.mpr hk)
 
+/-- The same Lie algebra is valid after dividing by a discrete subgroup of the
+center. All chart properties are obtained from the covering projection. -/
+def quotientData {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G]
+    (N : Subgroup G) [N.Normal] (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) :
+    ExpData (G ⧸ N) L where
+  adj := quotientAdj D N hN
+  bracket := quotient_bracket D N hN
+  exp := quotientExp D N
+  continuous_exp := quotient_continuous D N
+  exp_zero := (congrArg (QuotientGroup.mk' N) D.exp_zero).trans (map_one _)
+  chart := quotient_chart D N hd
+  full := quotient_full D N
+  conjugate := quotient_conjugate D N hN
+  adj_exp := quotient_exp_action D N hN
+
 end BMSZ.Counting.Analytic
