@@ -2399,6 +2399,11 @@ import CombUnipotent.Theory.JAMSMatrixRealAction
 import CombUnipotent.Theory.JAMSSmoothA
 import CombUnipotent.Theory.JAMSTypeADerived
 import CombUnipotent.Theory.JAMSTypeADerivedLaws
+import CombUnipotent.Theory.JAMSAnnihilator
+import CombUnipotent.Theory.JAMSPaperCoordinates
+import CombUnipotent.Theory.JAMSPaperRows
+import CombUnipotent.Theory.JAMSPaperSpecial
+import CombUnipotent.Theory.JAMSTheoremIdeal
 import CombUnipotent.Theory.JAMSTypeAExtension
 import CombUnipotent.Theory.JAMSVelocityBracket
 import CombUnipotent.Theory.JAMSVelocityConjugacy
