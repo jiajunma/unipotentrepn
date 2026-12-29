@@ -1210,6 +1210,10 @@ import CombUnipotent.Symmetric.MarkedEigenlineComparison
 import CombUnipotent.Symmetric.MarkedClassConjugacyTests
 import CombUnipotent.Symmetric.MarkedClassConjugacyPullback
 import CombUnipotent.Symmetric.MarkedClassConjugacyTriple
+import CombUnipotent.Symmetric.MarkedIntegrateForm
+import CombUnipotent.Symmetric.MarkedIntegrateBases
+import CombUnipotent.Symmetric.MarkedIntegrateGenerators
+import CombUnipotent.Symmetric.MarkedIntegrateWeights
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3225,6 +3229,8 @@ import CombUnipotent.Annihilator.LayerActions
 import CombUnipotent.Annihilator.LayerPair
 import CombUnipotent.Annihilator.TestSeries
 import CombUnipotent.Annihilator.PairFiniteSeries
+import CombUnipotent.Annihilator.OrbitGenerators
+import CombUnipotent.Annihilator.LayerOrbit
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3326,6 +3332,7 @@ import CombUnipotent.Annihilator.OreAction
 import CombUnipotent.Annihilator.WeightSequence
 import CombUnipotent.Annihilator.TwistDiscrete
 import CombUnipotent.Annihilator.EulerAction
+import CombUnipotent.Annihilator.CentreSpecialization
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -6686,6 +6693,7 @@ import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.TwoDenominators
+import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.FilteredLift
