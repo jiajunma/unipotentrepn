@@ -2354,6 +2354,9 @@ import CombUnipotent.Theory.JAMSLinearDifferential
 import CombUnipotent.Theory.JAMSLinearSpans
 import CombUnipotent.Theory.JAMSQuaternionDecomposition
 import CombUnipotent.Theory.JAMSQuaternionPaths
+import CombUnipotent.Theory.JAMSColumnBijections
+import CombUnipotent.Theory.JAMSColumnProducts
+import CombUnipotent.Theory.JAMSQuaternionProduct
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
 import CombUnipotent.Theory.JAMSRealPaths
@@ -2389,6 +2392,10 @@ import CombUnipotent.Theory.JAMSFlagRelations
 import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
+import CombUnipotent.Theory.JAMSNativeComplexification
+import CombUnipotent.Theory.JAMSNativeOperator
+import CombUnipotent.Theory.JAMSNativeTangent
+import CombUnipotent.Theory.JAMSRealFormParts
 import CombUnipotent.Theory.JAMSClassicalCoefficients
 import CombUnipotent.Theory.JAMSClassicalSlots
 import CombUnipotent.Theory.JAMSReflectedIntervals
@@ -3461,6 +3468,7 @@ import CombUnipotent.Theory.MixedParameterPartner
 import CombUnipotent.Theory.MixedParameterPlainLevi
 import CombUnipotent.Theory.MixedParameterPullback
 import CombUnipotent.Theory.MixedParameterQuaternionAction
+import CombUnipotent.Theory.MixedParameterQuaternionParts
 import CombUnipotent.Theory.MixedParameterQuaternionLine
 import CombUnipotent.Theory.MixedParameterRealLine
 import CombUnipotent.Theory.MixedParameterRemainder
@@ -4148,6 +4156,7 @@ import CombUnipotent.Theory.GoodOscillatorTangent
 import CombUnipotent.Theory.GoodOscillatorTransport
 import CombUnipotent.Theory.GoodOscillatorTranspose
 import CombUnipotent.Theory.GoodOscillatorTriangle
+import CombUnipotent.Theory.GoodOscillatorTangentMatrix
 import CombUnipotent.Theory.GoodOscillatorUniversal
 import CombUnipotent.Theory.GoodOscillatorWeakAction
 import CombUnipotent.Theory.GoodOscillatorWeakCategory
