@@ -29,6 +29,21 @@ theorem defect_zpow_mem {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [
   rw [Subgroup.mem_closure_singleton]
   exact exists_congr fun _ => eq_comm
 
+theorem defect_downstairs {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
+    (hN : N ≤ Subgroup.center G) [PreconnectedSpace G] {p h : L} (hp : PrincipalGenerators p)
+    (hk : killsDefect D N p h) :
+    EvenWeights h := by
+  apply even_of_fixed D
+  apply adjoint_center D
+  have hcenter : neutralDefect D p h ∈ Subgroup.center G := hN hk
+  have hp_center : neutralExp D p ∈ Subgroup.center G := principal_central D hp
+  have hprod : neutralDefect D p h * neutralExp D p ∈ Subgroup.center G :=
+    (Subgroup.center G).mul_mem hcenter hp_center
+  have heq : neutralDefect D p h * neutralExp D p = neutralExp D h := by
+    rw [neutralDefect, mul_assoc, inv_mul_cancel, mul_one]
+  rwa [heq] at hprod
+
 theorem defect_same_orbit {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] [PreconnectedSpace G]
     [T2Space G] {h e f h' e' f' : L} (t : Triple h e f) (s : Triple h' e' f')

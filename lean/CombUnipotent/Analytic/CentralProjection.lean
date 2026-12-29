@@ -9,6 +9,17 @@ namespace BMSZ.Counting.Analytic
 open LieModule Module Filter Topology
 open scoped Real
 
+theorem quotient_full {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal] :
+    Set.range (quotientExp D N) ∈ 𝓝 (1 : G ⧸ N) := by
+  have h : (QuotientGroup.mk' N) '' Set.range D.exp ∈
+      𝓝 (QuotientGroup.mk' N 1) := by
+    exact (QuotientGroup.isOpenMap_coe (N := N)).image_mem_nhds D.full
+  simp only [map_one] at h
+  apply Filter.mem_of_superset h
+  rintro z ⟨g, ⟨x, rfl⟩, rfl⟩
+  exact ⟨x, rfl⟩
+
 theorem quotient_continuous {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal] :
     Continuous (quotientExp D N) := by
