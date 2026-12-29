@@ -549,6 +549,95 @@ The metaplectic case uses a different covering group.
 In particular the restriction to relevant Cartans and the identity
 component in the odd ordinary case belong to (6.24).
 
+\subsection{A continuous square root on positive frames}
+
+\begin{lemma}
+  \label{lem:mp_positive_frames}
+  \lean{BMSZ.Counting.Metaplectic.PIndex, BMSZ.Counting.Metaplectic.NIndex, BMSZ.Counting.Metaplectic.Rect, BMSZ.Counting.Metaplectic.Square}
+  \lean{BMSZ.Counting.Metaplectic.upper, BMSZ.Counting.Metaplectic.lower, BMSZ.Counting.Metaplectic.pad, BMSZ.Counting.Metaplectic.upper_pad}
+  \lean{BMSZ.Counting.Metaplectic.lower_pad, BMSZ.Counting.Metaplectic.pad_mul, BMSZ.Counting.Metaplectic.upper_mul, BMSZ.Counting.Metaplectic.Positive}
+  \lean{BMSZ.Counting.Metaplectic.Frame, BMSZ.Counting.Metaplectic.positive_iff, BMSZ.Counting.Metaplectic.upper_invertible, BMSZ.Counting.Metaplectic.upper_ne}
+  \lean{BMSZ.Counting.Metaplectic.origin, BMSZ.Counting.Metaplectic.reframe, BMSZ.Counting.Metaplectic.move, BMSZ.Counting.Metaplectic.move_one}
+  \lean{BMSZ.Counting.Metaplectic.move_mul, BMSZ.Counting.Metaplectic.move_change}
+  \lean{BMSZ.Counting.Metaplectic.shrinkMatrix, BMSZ.Counting.Metaplectic.shrink_positive, BMSZ.Counting.Metaplectic.shrink, BMSZ.Counting.Metaplectic.shrink_zero}
+  \lean{BMSZ.Counting.Metaplectic.shrink_one, BMSZ.Counting.Metaplectic.shrink_reframe, BMSZ.Counting.Metaplectic.shrink_origin, BMSZ.Counting.Metaplectic.shrink_cont}
+  \lean{BMSZ.Counting.Metaplectic.move_cont}
+  \lean{BMSZ.Counting.Metaplectic.weight, BMSZ.Counting.Metaplectic.weight_ne, BMSZ.Counting.Metaplectic.weight_origin, BMSZ.Counting.Metaplectic.weight_reframe}
+  \lean{BMSZ.Counting.Metaplectic.factor, BMSZ.Counting.Metaplectic.factor_ne, BMSZ.Counting.Metaplectic.factor_one, BMSZ.Counting.Metaplectic.factor_mul}
+  \lean{BMSZ.Counting.Metaplectic.factor_reframe, BMSZ.Counting.Metaplectic.weight_cont, BMSZ.Counting.Metaplectic.factor_cont, BMSZ.Counting.Metaplectic.base}
+  \lean{BMSZ.Counting.Metaplectic.base_ne, BMSZ.Counting.Metaplectic.base_cont, BMSZ.Counting.Metaplectic.ratio, BMSZ.Counting.Metaplectic.ratio_ne}
+  \lean{BMSZ.Counting.Metaplectic.ratio_origin, BMSZ.Counting.Metaplectic.ratio_zero, BMSZ.Counting.Metaplectic.ratio_cont}
+  \leanok
+  In the signed Hermitian space of signature $(p,q)$, write a positive
+  $p$-frame $X$ in two blocks $X_+,X_-$ and put $w(X)=\det X_+$.
+  Then $w(X)\ne 0$. The frames $X_t=(X_+,tX_-)$, $0\le t\le 1$,
+  are positive. For any isometry $g$ the factor
+  $j(g,X)=w(gX)/w(X)$ is continuous, never vanishes and depends only
+  on the span of $X$. It satisfies $j(gh,X)=j(g,hX)j(h,X)$.
+  With $E=(1,0)$, one has $j(g,X_0)=j(g,E)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:standard_unitary_coordinates}
+  \leanok
+  Positivity gives $\|X_-v\|^2<\|X_+v\|^2$ for every nonzero $v$.
+  This implies injectivity of $X_+$ and persists under contraction.
+  A right change of basis multiplies both determinants in the ratio
+  by the same nonzero number. Apply this to $X_0=E X_+$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mp_frame_root}
+  \lean{BMSZ.Counting.Metaplectic.Nonzero, BMSZ.Counting.Metaplectic.squaring, BMSZ.Counting.Metaplectic.squaring_cover, BMSZ.Counting.Metaplectic.roots_exist}
+  \lean{BMSZ.Counting.Metaplectic.roots_unique}
+  \lean{BMSZ.Counting.Metaplectic.family, BMSZ.Counting.Metaplectic.family_lift, BMSZ.Counting.Metaplectic.pathRoot, BMSZ.Counting.Metaplectic.pathRoot_cont}
+  \lean{BMSZ.Counting.Metaplectic.pathRoot_square, BMSZ.Counting.Metaplectic.pathRoot_zero, BMSZ.Counting.Metaplectic.pathRoot_ne, BMSZ.Counting.Metaplectic.root}
+  \lean{BMSZ.Counting.Metaplectic.root_square, BMSZ.Counting.Metaplectic.root_ne, BMSZ.Counting.Metaplectic.root_cont, BMSZ.Counting.Metaplectic.lift_end}
+  \lean{BMSZ.Counting.Metaplectic.root_origin, BMSZ.Counting.Metaplectic.root_one, BMSZ.Counting.Metaplectic.root_change}
+  \lean{BMSZ.Counting.Metaplectic.ratio_cocycle, BMSZ.Counting.Metaplectic.root_cocycle, BMSZ.Counting.Metaplectic.multiplier, BMSZ.Counting.Metaplectic.multiplier_ne}
+  \lean{BMSZ.Counting.Metaplectic.multiplier_one, BMSZ.Counting.Metaplectic.one_multiplier, BMSZ.Counting.Metaplectic.multiplier_identity, BMSZ.Counting.Metaplectic.base_mul}
+  \lean{BMSZ.Counting.Metaplectic.multiplier_cont}
+  \leanok
+  Write $b(g)=j(g,E)$. There is a continuous square root
+  $r(g,X)^2=j(g,X)/b(g)$ with $r(g,E)=1$, invariant under every
+  right change of frame. The multiplier $c(g,h)=r(g,hE)$ satisfies
+  \[
+    b(gh)=b(g)b(h)c(g,h)^2,\qquad
+    c(g,h)c(gh,k)=c(h,k)c(g,hk),\qquad c(g,1)=c(1,h)=1 .
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{lem:mp_positive_frames}
+  \leanok
+  Lift $j(g,X_t)/b(g)$ from the value $1$ through the squaring
+  covering of the nonzero complex numbers. The contraction commutes
+  with changes of frame, so uniqueness of lifts gives invariance.
+  The functions $r(gh,X_t)c(g,h)$ and $r(g,hX_t)r(h,X_t)$ have the
+  same square and agree at $t=0$. Evaluate at $t=1$ and $X=kE$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mp_frame_sum}
+  \lean{BMSZ.Counting.Metaplectic.cols, BMSZ.Counting.Metaplectic.rows, BMSZ.Counting.Metaplectic.matrixSum, BMSZ.Counting.Metaplectic.pos_axis}
+  \lean{BMSZ.Counting.Metaplectic.neg_axis, BMSZ.Counting.Metaplectic.upper_sum, BMSZ.Counting.Metaplectic.lower_sum, BMSZ.Counting.Metaplectic.left_sum}
+  \lean{BMSZ.Counting.Metaplectic.right_sum, BMSZ.Counting.Metaplectic.sum_positive, BMSZ.Counting.Metaplectic.frameSum, BMSZ.Counting.Metaplectic.weight_sum}
+  \lean{BMSZ.Counting.Metaplectic.move_sum}
+  \lean{BMSZ.Counting.Metaplectic.frame_ext, BMSZ.Counting.Metaplectic.sum_origin, BMSZ.Counting.Metaplectic.shrink_sum, BMSZ.Counting.Metaplectic.factor_sum}
+  \lean{BMSZ.Counting.Metaplectic.base_sum, BMSZ.Counting.Metaplectic.ratio_sum, BMSZ.Counting.Metaplectic.root_sum, BMSZ.Counting.Metaplectic.multiplier_sum}
+  \leanok
+  For the signed block embedding used in (6.23), taking a direct sum
+  multiplies $b$, $r$ and $c$ on the corresponding group elements
+  and frames. This includes zero-dimensional summands.
+\end{lemma}
+\begin{proof}
+  \uses{lem:mp_frame_root, lem:standard_unitary_merge}
+  \leanok
+  Order the positive rows and the columns by the same sum equivalence.
+  The positive determinant is the product of the two determinants.
+  The frame contraction commutes with this direct sum. The product
+  of the two lifts starts at $1$ and lifts the ratio on the sum,
+  so uniqueness fixes the sign.
+\end{proof}
+
 \section{Substitution in the diagonal count}
 
 \begin{proposition}[The full string spectrum in (8.4)--(8.9)]
