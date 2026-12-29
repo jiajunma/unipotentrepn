@@ -24,7 +24,7 @@ def family (m : Doubled D W b c p hd) : Doubled (expanded D) W b c p hd :=
   {m with scope := m.scope}
 
 variable [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D)
+  (b : Catalog D M) (r : M.Registered)
 
 /-- The geometric data left after verifying both sign actions. -/
 structure Data : Prop where
@@ -42,7 +42,7 @@ namespace Data
 variable {b r} (m : Data b r)
 include m
 
-theorem rows : GoodSingleton.Data (catalog b) (registered r) where
+theorem rows : GoodSingleton.Data (catalog b) r where
   smooth := smoothness b m.smooth
   pairs := m.pairs
   nonzero := m.nonzero

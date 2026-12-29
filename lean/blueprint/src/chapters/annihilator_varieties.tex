@@ -1659,18 +1659,18 @@
 
 \begin{definition}[Verma multiplicities and translation]
   \label{def:av_composition}
-  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.column}
+  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison}
   \leanok
   \uses{def:av_character_inputs,thm:av_verma_families}
   Write $d_\nu(u,v)=[M(u\nu):L(v\nu)]$.
   The integral roots of (3.7), their group and the
   representatives of (3.8) are unchanged by the lattice.
-  The remaining external statements concern invariance of $d$
-  under regular dominant translation, comparison of blocks under
-  a positive representative, and the multiplicities in a singular
-  column. Lemma~\ref{lem:av_weight_linkage} supplies linkage.
-  Theorem~\ref{thm:av_wall_lift} supplies the unique surviving lift.
-  The column formula remains a separate input.
+  Lemma~\ref{lem:av_weight_linkage} supplies linkage.
+  Theorem~\ref{thm:av_regular_translation} proves invariance of $d$
+  under regular dominant translation. Theorems~\ref{thm:av_wall_lift}
+  and~\ref{thm:av_wall_column} give the unique surviving lift and
+  its singular column. Comparison of blocks under a positive
+  representative is a separate question.
 \end{definition}
 
 \begin{lemma}[Images of roots under the Weyl group]
@@ -2264,7 +2264,7 @@
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
   \leanok
-  \uses{thm:av_simple_families,def:av_composition,thm:av_wall_lift}
+  \uses{thm:av_simple_families,def:av_composition,thm:av_wall_lift,thm:av_wall_column}
   For a dominant $\nu$, the simple coherent family indexed
   by $w$ has value $L(w\nu)$ if $w$ sends the simple
   stabilizer roots to negative roots and zero otherwise.
@@ -2274,11 +2274,60 @@
   \leanok
   Each simple at the singular character has a unique
   live lift $v$ by Theorem~\ref{thm:av_wall_lift}. Read this singular coordinate on
-  every standard family. By \#48 its values are the
+  every standard family. By Theorem~\ref{thm:av_wall_column} its values are the
   regular $v$-column, hence this functional is the
   $v$-coordinate in the simple basis. The values on
   the simple families are the Kronecker symbols, which
   proves both alternatives.
+\end{proof}
+
+\begin{theorem}[Jantzen evaluation from one regular value]
+  \label{thm:av_jantzen_full}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.lemma_3_15_full, BMSZ.Counting.Continuation.AV.Standards.jantzen_basis}
+  \leanok
+  \uses{lem:av_singular,thm:av_highest_full,thm:av_regular_translation}
+  In any admissible lattice coset suppose a coherent family $x$
+  takes the value $[L(u\eta)]$ at one regular dominant $\eta$.
+  Then for every dominant $\nu$ in that coset,
+  \[
+    x(\nu)=
+    \begin{cases}
+      [L(u\nu)] & \text{if $u$ sends each vanishing integral simple
+                            root to a negative root},\\
+      0 & \text{otherwise}.
+    \end{cases}
+  \]
+  There is one basis of such families for all $\nu$.
+  This proves the evaluation using (3.13 iii). Identifying this
+  root test with the polynomial definition of $\tau$ belongs to
+  the remaining comparison in Lemma~3.13.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the proved centre and highest character theorems.
+  Regular evaluation is injective and the simultaneous basis
+  has the required value at $\eta$ by (3.5). This identifies
+  $x$ with its $u$-th element. Apply Lemma~\ref{lem:av_singular}.
+\end{proof}
+
+\begin{lemma}[A sign test from paired rows]
+  \label{lem:av_paired_sign}
+  \lean{BMSZ.Counting.Continuation.AV.Jantzen.pair_independent, BMSZ.Counting.Continuation.AV.Jantzen.column_span, BMSZ.Counting.Continuation.AV.Jantzen.skew_span, BMSZ.Counting.Continuation.AV.Jantzen.live_not_skew, BMSZ.Counting.Continuation.AV.Jantzen.paired_criterion}
+  \leanok
+  Let $b,c$ be two bases on the same finite label set over a field of
+  characteristic zero. Let $T b_i=b_{r(i)}$ for an involution $r$, and
+  let $S$ be a set with $r(S)$ disjoint from $S$. Suppose the
+  coefficients of $b_i$ and $b_{r(i)}$ agree at every $c_j$ with
+  $j\notin S$. Then $T c_i=-c_i$ if and only if $i\in S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $i\in S$ the vectors $b_i-b_{r(i)}$ belong to the span of the
+  $c_j$ with $j\in S$. Their $b$-coordinates on $S$ form the identity
+  matrix. Equality of dimensions therefore makes them a basis of
+  that span, and $T$ negates each of them. For $j\notin S$ the
+  $c_j$-coordinate functional is $T$-invariant and has value one on
+  $c_j$. This excludes sign minus.
 \end{proof}
 
 \begin{proposition}[The annihilator support of a virtual coherent family]
@@ -3212,8 +3261,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Products.integralAction, BMSZ.Counting.Continuation.AV.Standards.integralBlock, BMSZ.Counting.Continuation.AV.Standards.integralTest, BMSZ.Counting.Continuation.AV.integral_span, BMSZ.Counting.Continuation.AV.Standards.integral_member, BMSZ.Counting.Continuation.AV.Standards.off_block, BMSZ.Counting.Continuation.AV.Standards.test_column, BMSZ.Counting.Continuation.AV.Standards.integral_test}
   \leanok
   \uses{lem:av_coeff,lem:av_inverse,lem:av_comparison,lem:av_singular,lem:av_projective_value}
-  Under the regular character and wall column inputs, for
-  a live $v\in W(\Lambda)$ the test with column $v\nu$ is
+  Under the regular character hypotheses, for a live $v\in W(\Lambda)$ the test with column $v\nu$ is
   \[
     T_v=\sum_{g\in W(\Lambda)}
        [\Psi_g^{\rm Verma}:\Psi_v]\,g .
@@ -3658,7 +3706,8 @@
   For the real coherent representation $B$ the preceding bound
   holds for the number of simple pairs over $\chi_\nu$ killed by $J$.
   Assume finite real blocks, the hypotheses of 4.1, the simultaneous
-  matrix, Verma top and wall column inputs. An arbitrary primitive
+  matrix and block comparison. The top and surviving columns are
+  proved above. An arbitrary primitive
   $J$ admits such a $k$ by the additional hypotheses of 3.17.
   This is the representation theoretic estimate before the
   classical calculation in JAMS Proposition 3.6.

@@ -28,7 +28,7 @@ namespace WavefrontRow.Plane
 open GoodOscillator
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} {u : LieModels b} (v : Plane b r u)
+  {b : Catalog D M} {r : M.Registered} {u : LieModels b} (v : Plane b r u)
 
 variable {x : ℕ} {xs : DualPart} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim)
 

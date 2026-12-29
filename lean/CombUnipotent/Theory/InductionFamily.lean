@@ -30,7 +30,7 @@ structure ParabolicFamily (D : LocalData) (C : Charts T)
   S : Stage
   rows : S.rows = xs
   pos : Position C S s z
-  block : pos.SmoothBlock D
+  block : pos.SmoothBlock
   cover : S.toClassicalGroup.CoverData
   cycles : S.cycles = Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.assignment
     cover block.tests.orbit

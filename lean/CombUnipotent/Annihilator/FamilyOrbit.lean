@@ -42,7 +42,7 @@ theorem regular_support (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     D.pbw.variety (Z.ideal (lam+q.val) u) = (Z.supportOrbit P c lam u).variety :=
   (Z.family_AV P c lam u q hr hd).symm.trans (Z.orbit_spec P c lam u)
 
-theorem singular_support [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
+theorem singular_support
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl)
     (hu : Disjoint (R.descents lam u) (Q.wall lam q : Set _)) :
     D.pbw.variety (Z.ideal (lam+q.val) u) = (Z.supportOrbit P c lam u).variety :=
@@ -77,7 +77,7 @@ theorem orbit_equal (u v : R.weyl) (h : v ∈ Z.doubleCell P c lam u) :
     (le_antisymm (Z.half_mono P c lam u v h.1) (Z.half_mono P c lam v u h.2))
 
 include Tw Sl in
-theorem strict_half [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
+theorem strict_half
     [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
     (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u) :
     (Z.supportOrbit P c lam v).half < (Z.supportOrbit P c lam u).half := by

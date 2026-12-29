@@ -58,11 +58,6 @@ theorem derived (l : (category R).FiniteLength) : ClosedAt R := by
   have b : Object R B := .base B hu
   exact length_closed m r (l A a) b p he
 
-theorem registered (c : category R ∈ D.smoothCategories)
-    (d : characters R ∈ D.characters R.G) : ClosedAt R :=
-  derived (ambient_multiplicity R) d
-    (LocalAssumptions.smoothFinite _ c)
-
 end CW.Images
 end OscillatorChoice.Rallis
 

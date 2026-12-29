@@ -49,7 +49,7 @@ theorem lemma_3_28 (S : Set (Dual ℂ D.L)) (u : R.weyl)
   exact iff_of_eq (congrArg (fun X ↦ X ⊆ S) (Z.family_AV P c lam u q hr hd).symm)
 
 include Tw Sl PB Gr Pr Ht in
-theorem lemma_3_29 [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
+theorem lemma_3_29
     [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
     (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u)
     (O T' : D.Orbit) (hu : Z.Corresponds P c lam u O) (hv : Z.Corresponds P c lam v T') :

@@ -28,7 +28,7 @@ open GoodIntegral
 namespace WavefrontRow.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (d : Data b r)
+  {b : Catalog D M} {r : M.Registered} (d : Data b r)
 
 variable {x : ℕ} {xs : DualPart} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim)
 

@@ -1,0 +1,73 @@
+\chapter{The prime ring for a filtered algebra}
+\label{chap:ac_rees_ring}
+
+Let $R$ be a possibly noncommutative algebra over a field $k$. Let
+$F_i$ be subspaces for $i\geq 0$, with $1\in F_0$ and
+$F_iF_j\subseteq F_{i+j}$. In the application to the annihilator
+variety $R$ will be a primitive quotient, with its image filtration.
+
+\begin{lemma}[Coefficients, divisibility and the parameter]
+  \label{lem:ac_rees_coefficients}
+  \lean{BMSZ.AC.Saturation.Rees.coeff_product, BMSZ.AC.Saturation.Rees.coefficient_insertion}
+  \lean{BMSZ.AC.Saturation.Rees.parameter_image}
+  \lean{BMSZ.AC.Saturation.Rees.ring, BMSZ.AC.Saturation.Rees.mem_ring}
+  \lean{BMSZ.AC.Saturation.Rees.mem_monomial, BMSZ.AC.Saturation.Rees.term}
+  \lean{BMSZ.AC.Saturation.Rees.X_mem, BMSZ.AC.Saturation.Rees.parameter}
+  \lean{BMSZ.AC.Saturation.Rees.parameter_val, BMSZ.AC.Saturation.Rees.in_parameter}
+  \leanok
+  \uses{lem:ac_saturation_words,lem:ac_rees_order}
+  The polynomials $\sum a_i t^i$ with $a_i\in F_i$ form a subalgebra
+  $B$ of $R[t]$. If the filtration is increasing then $t\in B$ is
+  central and regular. A polynomial in $B$ belongs to $tB$ precisely
+  when $a_0=0$ and $a_{i+1}\in F_i$ for all $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In each product coefficient all ordered products have the required
+  degree. A scalar is concentrated in degree zero. The order variable
+  is the central indeterminate, and multiplication by it shifts
+  coefficients injectively. For the converse divide the polynomial
+  by $t$ using its zero constant term and test the remaining coefficients.
+  We will also use the identity
+  \[
+    [t^{d+n+e}](p\,c t^n q)=p_d c q_e
+  \]
+  for polynomials $p,q$ of degrees $d,e$. The degree bound on the
+  first product suffices even when its top coefficient vanishes.
+\end{proof}
+
+\begin{lemma}[The nonnegative grading]
+  \label{lem:ac_rees_projections}
+  \lean{BMSZ.AC.Saturation.Rees.closed, BMSZ.AC.Saturation.Rees.part}
+  \lean{BMSZ.AC.Saturation.Rees.part_val, BMSZ.AC.Saturation.Rees.decomposition}
+  \lean{BMSZ.AC.Saturation.Rees.pieces}
+  \leanok
+  \uses{lem:ac_rees_coefficients,lem:ac_positive_grading,lem:ac_rees_order}
+  For an increasing filtration the degree projections on $B$ give
+  the grading required by the saturation and Noetherianity arguments.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each monomial of a polynomial in $B$ is itself in $B$. Apply the
+  order projections to this subalgebra. Their sum through the degree
+  of the polynomial recovers that polynomial.
+\end{proof}
+
+\begin{theorem}[Primeness without a domain hypothesis]
+  \label{thm:ac_rees_prime}
+  \lean{BMSZ.AC.Saturation.Rees.prime, BMSZ.AC.Saturation.Rees.constant_graded}
+  \lean{BMSZ.AC.Saturation.Rees.constant, BMSZ.AC.Saturation.Rees.constant_prime}
+  \leanok
+  \uses{lem:ac_rees_coefficients,lem:ac_separated_levels}
+  Suppose the filtration is exhaustive and $aRb=0$ implies $a=0$
+  or $b=0$. Then $pBq=0$ implies $p=0$ or $q=0$. The constant
+  filtration $F_i=R$ gives $B=R[t]$ and the same conclusion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $c\in R$ choose $n$ with $c\in F_n$ and insert $ct^n$.
+  The displayed coefficient identity gives $p_d c q_e=0$. Vary $c$
+  and apply primeness of $R$. A zero leading coefficient forces
+  the corresponding polynomial to vanish. For the constant filtration
+  every polynomial passes the coefficient test.
+\end{proof}

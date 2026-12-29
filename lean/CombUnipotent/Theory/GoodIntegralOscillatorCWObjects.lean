@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.ClosedSubquotient
 import CombUnipotent.Theory.GoodIntegralOscillatorCWAmbient
 import CombUnipotent.Theory.WavefrontGermActions
 
@@ -29,17 +30,6 @@ variable {R : ClassicalGroup}
 open WavefrontRow.Incidence.Germs (action)
 open Moment
 variable {A B : Theory.Action R.G}
-
-abbrev Stable (A : Theory.Action R.G) (N : Submodule ℂ A.V) :=
-  ∀ g x, x ∈ N → A.act g x ∈ N
-
-def cut (A : Theory.Action R.G) (N : Submodule ℂ A.V) (e : Stable A N) :
-    Theory.Action R.G :=
-  WavefrontRow.Incidence.Germs.action (restricted (operators A) N e)
-
-def out (A : Theory.Action R.G) (N : Submodule ℂ A.V)
-    (c : IsClosed (N : Set A.V)) (e : Stable A N) : Theory.Action R.G :=
-  WavefrontRow.Incidence.Germs.action (Globalization.quotient (operators A) N e)
 
 /-- Start with the actual representations, then take closed subspaces
 and Hausdorff quotients with their own topologies. -/

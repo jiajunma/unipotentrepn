@@ -27,7 +27,7 @@ open GoodIntegral
 namespace WavefrontRow.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (d : Data b r)
+  {b : Catalog D M} {r : M.Registered} (d : Data b r)
 
 attribute [local instance] Two.model_poly Analysis.CompletedTensor.polynormable
   Analysis.QuotientDual.polynormable_quotient

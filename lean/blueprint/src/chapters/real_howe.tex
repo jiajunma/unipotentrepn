@@ -1194,11 +1194,22 @@ Casselman--Wallach source in the target smooth category.
   quotient back in the prescribed category.
 \end{proof}
 
+\begin{definition}[The comparison on valid signatures]
+  \label{def:hw_smooth_atlas}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas}
+  \leanok
+  \uses{def:hw_smooth_chart}
+  On each valid signature require an action to belong to the chosen
+  category exactly when its pullback along the given real group
+  chart is a Casselman--Wallach object on the indicated cover.
+  This condition concerns all objects of the category.
+\end{definition}
+
 \begin{theorem}[The real form catalog]
   \label{thm:hw_catalog}
-  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_model, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.real_model, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
   \leanok
-  \uses{lem:hw_real_model,prop:gi_oscillator_models,prop:gc_verified}
+  \uses{lem:hw_real_model,prop:gi_oscillator_models,def:hw_smooth_atlas,prop:gc_verified}
   On every valid signature of the parameter catalog suppose membership
   in the atlas is equivalent, in the given group chart, to the native
   Casselman--Wallach conditions. For each valid target $(s,z)$ and
@@ -1381,7 +1392,7 @@ Casselman--Wallach source in the target smooth category.
   \label{lem:hw_smooth_chart}
   \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel.target_chart, BMSZ.Theory.GoodCoinvariant.Category.RealChart.finite, BMSZ.Howe.SmoothTower.atlas_chart, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_chart, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_series}
   \leanok
-  \uses{def:hw_smooth_chart,thm:st_series,thm:hw_catalog}
+  \uses{def:hw_smooth_chart,thm:st_series,def:hw_smooth_atlas}
   The target of a pair with real coordinates admits a real chart.
   Every category with a real chart has finite length. On the
   normalized tower the chart is the identity, including at the
@@ -1425,39 +1436,37 @@ Casselman--Wallach source in the target smooth category.
   every unitary character line is a twist of the trivial line.
 \end{proof}
 
-\begin{theorem}[Joint quotients and finite length on the combined list]
+\begin{theorem}[Joint quotients and central transfer on the combined list]
   \label{thm:hw_combined}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint, BMSZ.Theory.GoodIntegral.Actual.unusedCategories, BMSZ.Theory.GoodIntegral.Actual.remaining, BMSZ.Theory.GoodIntegral.Actual.restrict_remaining, BMSZ.Theory.GoodIntegral.Actual.combined_restore, BMSZ.Theory.GoodIntegral.Actual.combined_iff_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint, BMSZ.Theory.GoodIntegral.Actual.remaining, BMSZ.Theory.GoodIntegral.Actual.restrict_remaining, BMSZ.Theory.GoodIntegral.Actual.combined_restore, BMSZ.Theory.GoodIntegral.Actual.combined_iff_real}
   \leanok
   \uses{thm:hw_history,thm:hw_catalog,lem:hw_atlas_length,thm:gi_single}
-  On the combined list the joint quotient assertion holds for
-  every listed row. With the smooth atlas identification, the
-  original registered hypotheses are equivalent to the following
-  two requirements. Retain the independent Przebinda transfer on
-  those rows. In the remaining list remove the rows
-  and restrict finite length to categories also listed at signatures
-  outside the parameter range. Leave all other domains unchanged.
+  The joint quotient assertion holds for every row of the
+  combined list. The local hypotheses on that list are equivalent
+  to Przebinda's transfer on these rows together with the original
+  hypotheses on the other domains. The identification of smooth
+  objects in each valid catalog chart is an explicit hypothesis.
 \end{theorem}
 \begin{proof}
   \leanok
   Membership of a row supplies the witnesses that built the
   history, so Theorem~\ref{thm:hw_history} applies before choosing
   any global instance. Theorem~\ref{thm:hw_catalog} supplies the
-  pair comparison in the construction of the tower. Use the
-  preceding lemma on every valid signature. The transfer and
-  finite length assertions reconstruct the required fields. Conversely, restrict
-  the given instance to the smaller domains and read its
-  transfer field on the original rows.
+  pair comparison in the construction of the tower. The preceding
+  lemma gives length at every signature used in this construction.
+  Read the transfer field on the given rows and keep the other
+  domains unchanged. Conversely restore the transfer on exactly
+  those rows. The joint quotient theorem does not prove transfer.
 \end{proof}
 
 \begin{corollary}[The good parameter application]
   \label{cor:hw_real_application}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_core_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_core_empty, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
   \leanok
   \uses{thm:hw_combined,lem:gi_one_wall,thm:gi_good_application}
-  The initial scope for a real catalog reduces to Duflo on its
-  listed algebras and finite length on the unused signatures.
-  If these have empty categories only Duflo remains in that scope.
+  The initial scope for a real catalog reduces to Duflo on the
+  enveloping algebras of the actual groups. This uses no condition
+  at excluded signatures.
   At a good parameter with the specified wall, Lie models and
   character cycles, Theorem~\ref{thm:gi_good_application} holds
   under the reduced combined hypotheses of
@@ -1465,10 +1474,10 @@ Casselman--Wallach source in the target smooth category.
 \end{corollary}
 \begin{proof}
   \leanok
-  Split the length criterion according to validity of the
-  signature. On the one-wall list the chart and the underlying
-  smooth category have not changed. Recover the combined
-  hypotheses and apply the theorem at the given parameter.
+  The preliminary group list has only the enveloping algebras of
+  the given parameter groups. The one-wall construction keeps their
+  real charts. Apply the combined equivalence and specialize at the
+  given parameter.
 \end{proof}
 
 \section{The scalar pairs in the doubled problem}
@@ -1558,16 +1567,15 @@ Casselman--Wallach source in the target smooth category.
   \leanok
   \uses{thm:hw_scalar_graph,thm:hw_combined,cor:hw_real_application,thm:gi_by_characters}
   Under the same real atlas identification, the matched-limit
-  list uses the original smooth categories. Its orbit application
+  list uses the same representations. Its orbit application
   retains the other local inputs and the central character
   transfer on the original rows.
 \end{corollary}
 \begin{proof}
   \leanok
   The scalar models follow from Theorem~\ref{thm:hw_scalar_families}.
-  Replacing expansions by matched limits leaves the smooth
-  categories unchanged. Apply the finite length argument at
-  valid signatures.
+  Replacing expansions by matched limits preserves the original
+  group charts. Apply the series theorem at the valid signatures.
   Restore the character limits and specialize the orbit application.
 \end{proof}
 
@@ -3760,6 +3768,156 @@ module $M$.
   calculation does not infer injectivity of either projection.
 \end{proof}
 
+\subsection{Reading the integral history from normalized parabolic induction}
+
+\begin{theorem}[From induced sections to a specified entry]
+  \label{thm:hw_chart_ranks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ChartRanks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ranks_of_transfer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SectionEstimate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.estimate_of_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.ranks_of_real, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.measurements_of_estimate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.entry_of_estimate}
+  \leanok
+  Take the normalized Rallis problem for a doubled family with
+  source a smooth unitary pair of exponent $\mu>-\kappa-1$ and
+  assigned mark $v$ over the prescribed descent.
+  The real comparison on one chart for each character implies that
+  every normalized chart for that character has weak class
+  $\operatorname{InducedWeak}(v)$. This in turn implies the existence
+  of one chart per character with weak classes $y_j$ and a strictly
+  positive integer weight $w$ on signed orbits satisfying
+  \[
+    \langle w,d\,\operatorname{InducedWeak}(v)\rangle
+       \ \leq\ \langle w,\sum_j y_j\rangle ,
+    \qquad d=\#\{j\}.
+  \]
+  This last condition already suffices for the family equalities.
+  In particular the integral, full and algebraic coordinates at every
+  allowed entry agree with its geometric formula.
+\end{theorem}
+\begin{proof}
+  \uses{thm:native_rallis_real_charts,lem:native_rallis_cycles,thm:levi_section_lower}
+  \leanok
+  Transfer the real comparison across the equivalence of two
+  normalized section models and evaluate it on the given source
+  assignment. For the numerical estimate take any model provided
+  by the chart construction and weight every orbit by one. The
+  sum is $d$ times the common class, with the character count
+  of the given family. For the last implication apply the
+  section lower bound to the actual measurements and the two
+  cycle bounds. It treats the direct and residual sequences
+  separately. In the resulting agreement of readings substitute
+  the chosen case, retaining the witness for its integral.
+\end{proof}
+
+\begin{lemma}[A block system on the preceding group]
+  \label{lem:hw_painted_entry}
+  \lean{BMSZ.Theory.Paper.Howe.bigSignature, BMSZ.Theory.Paper.Howe.bigSignature_large, BMSZ.Theory.Paper.Howe.rowsOn, BMSZ.Theory.Paper.Howe.row_start, BMSZ.Theory.Paper.Howe.rowRows, BMSZ.Theory.Paper.Howe.rowCase, BMSZ.Theory.Paper.Howe.case_group, BMSZ.Theory.Paper.Howe.case_bit, BMSZ.Theory.Paper.Howe.placedPair, BMSZ.Theory.Paper.Howe.placed_entry, BMSZ.Theory.Paper.Howe.rowOscillator, BMSZ.Theory.Paper.Howe.case_character, BMSZ.Theory.Paper.Howe.case_entry, BMSZ.Theory.Paper.Howe.case_formula}
+  \leanok
+  Let $p$ be a nonempty extended good-parity painting in any
+  of the six families with target dimension at least two.
+  There are normalized doubled rows on the original source
+  cover, with a selected entry on the prescribed target.
+  Its oscillator is the transported Schr\"odinger pair, its
+  character is the pre-lift character of $p$, and its predicted
+  mark before the output twist is the raw mark of $p$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_step_margin,thm:native_rallis_doubling}
+  \leanok
+  The parity test gives a valid split signature for the ambient
+  group. Keep the first cover and form the other two standard
+  groups at the terminal and split signatures. Match the starting
+  signature using the duality of the two kinds and the two
+  individual ranks. The signature selected in the row program
+  gives the target group equality. Transport the pair along that
+  equality and use the first oscillator of its doubling.
+  Test the character on the chosen bit in both cases. Substitution
+  in the signed source and the orbit identity gives the raw formula.
+\end{proof}
+
+\begin{theorem}[Applying the numerical estimate on the preceding integral row]
+  \label{thm:hw_painted_step}
+  \lean{BMSZ.Theory.Paper.Howe.actionRanks, BMSZ.Theory.Paper.Howe.actionEstimate, BMSZ.Theory.Paper.Howe.actionInduction, BMSZ.Theory.Paper.Howe.action_ranks_of_real, BMSZ.Theory.Paper.Howe.action_estimate_of_ranks, BMSZ.Theory.Paper.Howe.action_reading, BMSZ.Theory.Paper.Howe.preceding_genuine, BMSZ.Theory.Paper.Howe.preceding_cycle, BMSZ.Theory.Paper.Howe.preceding_orbit, BMSZ.Theory.Paper.Howe.selected_margin, BMSZ.Theory.Paper.Howe.entry_integral, BMSZ.Theory.Paper.Howe.painted_ranks, BMSZ.Theory.Paper.Howe.painted_entry, BMSZ.Theory.Paper.Howe.painted_integral, BMSZ.Theory.Paper.Howe.painted_step}
+  \leanok
+  In the situation of Lemma~\ref{lem:hw_painted_entry}, take any
+  iterated integral realization of the preceding painting with
+  its prescribed marked cycle. Fix its contragredient with the
+  coefficient bound at the preceding order.
+  The section estimate of Theorem~\ref{thm:hw_chart_ranks} on
+  these actions gives the assigned painted class on every
+  iterated integral realization of $p$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_chart_ranks,lem:hw_painted_entry,thm:ss_pair,lem:st_step_margin,thm:st_iteration}
+  \leanok
+  The preceding integral supplies genuineness and the unitary
+  realization. Give both spaces the right uniformity and use the
+  actual bounded pairing to make the smooth pair. The descent
+  identity puts the previous cycle on the required orbit.
+  On the selected entry $\kappa$ is exactly the corrected
+  threshold parameter $p_0$. The strict inequality at the preceding
+  order is therefore the last margin of the step range.
+  Read the integral witness of the selected entry and use the
+  inverse pre-lift character on the contragredient. This gives
+  step data on the actual pair. The output character changes
+  the raw mark to the painted mark. Uniqueness of the iterated
+  index and transport of the reading along the chosen step
+  give the assertion for every choice.
+\end{proof}
+
+\begin{theorem}[Induction along the integral history]
+  \label{thm:hw_integral_induction}
+  \lean{BMSZ.Theory.Paper.Howe.alongIntegral, BMSZ.Theory.Paper.Howe.SignedInduction, BMSZ.Theory.Paper.Howe.WeightedInduction, BMSZ.Theory.Paper.Howe.RealComparisons, BMSZ.Theory.Paper.Howe.signed_of_real, BMSZ.Theory.Paper.Howe.weighted_of_signed, BMSZ.Theory.Paper.Howe.second_size, BMSZ.Theory.Paper.Howe.integral_cycle_of_weight, BMSZ.Theory.Paper.Howe.integral_cycle_of_induction}
+  \leanok
+  For each suffix with two or more rows, require the signed
+  chart identity on the previous integral action when its
+  cycle is the previous painted mark, with any contragredient
+  satisfying the coefficient estimate at its prescribed order.
+  The real chart comparison along these suffixes implies this
+  hypothesis. Either the signed hypothesis or the weaker positive
+  weighted estimate implies the painted integral class for
+  every iterated realization.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_painted_step,thm:st_first_cycle,lem:hw_mark_tiny,thm:st_iteration}
+  \leanok
+  Induct on the diagram. The initial line has the asserted
+  class and the one-row calculation uses no induced chart.
+  A target of dimension below two would force an empty tail.
+  On a longer diagram extract the actual previous index.
+  Apply induction there and take the bounded contragredient
+  supplied by the preceding integral estimate. The preceding
+  theorem applies at exactly this suffix and to the given
+  iterated realization. The two implications among the inputs
+  follow pointwise from Theorem~\ref{thm:hw_chart_ranks}.
+\end{proof}
+
+\begin{theorem}[Intermediate actions and the kernels at the top orbit]
+  \label{thm:hw_painted_equality}
+  \lean{BMSZ.Theory.Paper.Howe.between_cycles, BMSZ.Theory.Paper.Howe.between_kernel, BMSZ.Theory.Paper.Howe.row_endpoint, BMSZ.Theory.Paper.Howe.full_cycle_of_induction, BMSZ.Theory.Paper.Howe.integral_nonzero_of_induction, BMSZ.Theory.Paper.Howe.between_of_induction, BMSZ.Theory.Paper.Howe.algebraic_cycle_of_induction, BMSZ.Theory.Paper.Howe.algebraic_kernels_of_induction}
+  \leanok
+  Under the weighted hypothesis of Theorem~\ref{thm:hw_integral_induction}
+  the three histories have the prescribed painted class and
+  are nonzero. The integral realization is simple. Every
+  intermediate action between the chosen full smooth row and
+  an iterated integral realization by open equivariant surjections
+  has that same class. Every such intermediate arrow has zero
+  kernel class at the specified orbit. Both compact-finite
+  projection kernels have zero class for every compatible
+  filtration.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_integral_induction,thm:st_orbit_upper,thm:ten_kernel,thm:hw_history_weak}
+  \leanok
+  Bound an intermediate quotient from above by the full
+  estimate and from below by its integral quotient.
+  Antisymmetry proves equality and kernel additivity gives
+  the zero class. The painted mark is nonzero. Apply the
+  integral simplicity criterion and use density of the
+  compact-finite vectors of the smooth row and the polynomial
+  projection to obtain nonvanishing of the algebraic row.
+  Use the marked history comparison on the two prescribed
+  projections. An additional detector is needed to conclude
+  that either kernel vanishes.
+\end{proof}
+
 \subsection{The lattice at a singular induction parameter}
 
 \begin{lemma}[The two fibres on the same cover]
@@ -4312,4 +4470,355 @@ providing the individual powers at the prescribed parameter.
   and the two surjections at the second unit point. Apply the
   finite family theorem, retaining $A_1/zA_1$ as a separate
   auxiliary module throughout.
+\end{proof}
+
+\subsection{Lifting the single semisimple fibre}
+
+\begin{lemma}[The operator module at the first point]
+  \label{lem:hw_point_module}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.pointRelations, BMSZ.Theory.LeviExtension.CompactLift.mem_point, BMSZ.Theory.LeviExtension.CompactLift.point_stable, BMSZ.Theory.LeviExtension.CompactLift.relations, BMSZ.Theory.LeviExtension.CompactLift.symbolPoint, BMSZ.Theory.LeviExtension.CompactLift.point_eq, BMSZ.Theory.LeviExtension.CompactLift.point_eval, BMSZ.Theory.LeviExtension.CompactLift.polynomial_stable, BMSZ.Theory.LeviExtension.CompactLift.polynomial_image, BMSZ.Theory.LeviExtension.CompactLift.span_onto, BMSZ.Theory.LeviExtension.CompactLift.finite_of_polynomial}
+  \leanok
+  Write $U$ for the operator algebra of
+  Lemma~\ref{lem:hw_scaled_module}. The quotient
+  $Q=Y/(tY+(s-1)Y)$ is a $U$-module. Suppose a surjective
+  complex linear map $\sigma:Y\to N$ has kernel $tY+(s-1)Y$
+  and $N$ is a finite module over a polynomial algebra over
+  $\mathbf C$. If for every variable $x_i$ some $D(z_i)$
+  satisfies $\sigma(D(z_i)y)=x_i\sigma(y)$, then $Q$ is a
+  finite $U$-module.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_scaled_module}
+  \leanok
+  The defining relations are stable because every $D(z)$ is
+  coefficient linear. Lift polynomial generators of $N$ and
+  take their $U$-span. Its image is a complex subspace stable
+  under every $x_i$, hence under all polynomials by induction.
+  It maps onto $N$. The kernel identity now gives generation
+  in the quotient.
+\end{proof}
+
+\begin{lemma}[Lifts independent of the compact block]
+  \label{lem:hw_point_lifts}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.finite_point_lifts, BMSZ.Theory.LeviExtension.CompactLift.point_blocks}
+  \leanok
+  Suppose $Q$ is finite over $U$ and $\Omega$ spans $Y$ over
+  $\mathbf C$. Some finite subset of $\Omega$ generates under
+  $U$ a submodule surjecting onto $Q$. Its image in every
+  surjective coefficient projection to a free block generates
+  that block at $(0,1)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_point_module}
+  \leanok
+  Lift a finite generating set and take the union of finite
+  subsets of $\Omega$ needed to express those lifts. To hit
+  given coordinates, first lift the constant polynomial vector
+  through the projection. Replace this lift by a representative
+  in the generated submodule. Their difference is zero after
+  evaluation at $(0,1)$.
+\end{proof}
+
+\begin{lemma}[An initial graded compact lattice]
+  \label{lem:hw_point_compact}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.stable_bot, BMSZ.Theory.LeviExtension.CompactLift.graded_bot, BMSZ.Theory.LeviExtension.CompactLift.compact_point_lifts}
+  \leanok
+  If homogeneous vectors span, the two parameters and scaled
+  operators raise the grading and the conditions of
+  Lemma~\ref{lem:hw_scaled_translates} hold, this initial finite
+  set may be taken homogeneous and its enlargement of zero
+  graded and compact stable.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_point_lifts,lem:hw_scaled_translates,lem:hw_enlargement}
+  \leanok
+  Apply the lifting result to the homogeneous vectors, then
+  include finitely many translates spanning each orbit. The
+  original images still generate the quotient. The grade
+  projections and compact action preserve the resulting hull.
+\end{proof}
+
+\begin{theorem}[From one symbol fibre to both punctured maps]
+  \label{thm:hw_symbol_family}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.ambient, BMSZ.Theory.LeviExtension.LocalEvaluation.constants, BMSZ.Theory.LeviExtension.LocalEvaluation.family_of_symbol}
+  \leanok
+  Retain the local evaluation, compact actions, multiplicities,
+  polynomial grading and split block coordinates of
+  Theorem~\ref{thm:hw_local_family}. In place of an initial
+  lattice and the tests at $(0,1)$ assume finite generation of
+  $Q$ over $U$. The full fibre at the specified inducing
+  parameter has finite length. One graded compact lattice,
+  generated over $U$ by a finite homogeneous set and Noetherian
+  over $U$, gives both punctured bijections for every block.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_point_compact,lem:hw_point_lifts,thm:hw_local_family}
+  \leanok
+  Apply the two preceding lemmas. Each block projection is
+  surjective by its splitting. The constant sections and full
+  quotient depend only on the ambient family, so they apply
+  unchanged to this initial lattice. Use the local line theorem
+  and combine its two finite sets of homogeneous generators.
+\end{proof}
+
+\subsection{Regular functions on the semisimple base}
+
+\begin{lemma}[Exactness on finite vectors]
+  \label{lem:hw_base_convolution}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.left, BMSZ.Theory.LeviExtension.CompactBase.right, BMSZ.Theory.LeviExtension.CompactBase.left_apply, BMSZ.Theory.LeviExtension.CompactBase.right_apply, BMSZ.Theory.LeviExtension.CompactBase.left_continuous, BMSZ.Theory.LeviExtension.CompactBase.right_continuous, BMSZ.Theory.LeviExtension.CompactBase.right_finite, BMSZ.Theory.LeviExtension.CompactBase.in_right_orbit, BMSZ.Theory.LeviExtension.CompactBase.finite_average, BMSZ.Theory.LeviExtension.CompactBase.finite_in_closure}
+  \leanok
+  Let $K$ be compact and second countable with a nonzero finite
+  bi-invariant Borel measure. Suppose a complex subspace $P$ of
+  $C(K,\mathbf C)$ is left invariant and each of its elements
+  has finite left translation span. Every left finite vector
+  in the uniform closure of $P$ lies in $P$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_compact}
+  \leanok
+  For such a vector $f$ choose the reproducing coefficient $b$
+  of Lemma~\ref{lem:hw_compact}. The continuous operator
+  \[
+     A u(x)=\int_K b(k)u(k^{-1}x)\,dk
+           =\int_K b(xh)u(h^{-1})\,dh
+  \]
+  fixes $f$. The second integral takes values in the finite
+  right translation span of $b$, a closed subspace. For $u\in P$
+  the first takes values in the finite left translation span
+  of $u$. Thus $A(P)$ is closed and contained in $P$. Continuity
+  gives $f=Af\in A(P)$.
+\end{proof}
+
+\begin{lemma}[A compact image]
+  \label{lem:hw_base_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.values, BMSZ.Theory.LeviExtension.CompactBase.imageMap, BMSZ.Theory.LeviExtension.CompactBase.image_quotient, BMSZ.Theory.LeviExtension.CompactBase.polynomials, BMSZ.Theory.LeviExtension.CompactBase.imageAlgebra, BMSZ.Theory.LeviExtension.CompactBase.separates, BMSZ.Theory.LeviExtension.CompactBase.approximate, BMSZ.Theory.LeviExtension.CompactBase.star_closed, BMSZ.Theory.LeviExtension.CompactBase.left_mul, BMSZ.Theory.LeviExtension.CompactBase.invariant, BMSZ.Theory.LeviExtension.CompactBase.finite_in, BMSZ.Theory.LeviExtension.CompactBase.locally_finite, BMSZ.Theory.LeviExtension.CompactBase.recover}
+  \leanok
+  With $K$ as above, let $q_i$ be continuous left finite
+  complex functions. Suppose their unital algebra contains
+  every $\overline{q_i}$ and every left translate of every $q_i$.
+  Each continuous left finite function constant on the fibres
+  of $q=(q_i)$ belongs to this algebra.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_base_convolution}
+  \leanok
+  The map onto the compact image is a quotient map. The function
+  descends there, and the coordinate algebra is self-adjoint
+  and separates points. Pull back the Stone--Weierstrass
+  approximation. Products of two left finite vectors have
+  translation span contained in the span of the products of
+  their two finite spans. Induction gives the hypotheses of
+  Lemma~\ref{lem:hw_base_convolution}.
+\end{proof}
+
+\begin{lemma}[Removing the sheet coordinate]
+  \label{lem:hw_base_deck}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.matrix_polynomial, BMSZ.Theory.LeviExtension.CompactBase.polynomial_matrix, BMSZ.Theory.LeviExtension.CompactBase.on_compact, BMSZ.Theory.LeviExtension.CompactBase.matrix_regular, BMSZ.Theory.LeviExtension.CompactBase.matrix_dense, BMSZ.Theory.LeviExtension.CompactBase.matrix_finite, BMSZ.Theory.LeviExtension.CompactBase.square_matrix, BMSZ.Theory.LeviExtension.CompactBase.split_sheets, BMSZ.Theory.LeviExtension.CompactBase.equal_matrix, BMSZ.Theory.LeviExtension.CompactBase.matrix_of_invariant}
+  \leanok
+  For a classical cover of the complex compact group on a
+  finite dimensional classical space, each regular function
+  invariant under the kernel of the matrix action is polynomial
+  in the matrix entries. Such polynomials restrict to continuous
+  left finite vectors on the real compact preimage, and this
+  restriction is injective.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_sheet_density}
+  \leanok
+  Write $d$ for the vacuum character. Both $d^2$ and
+  $d^{-2}$ are matrix polynomials, the latter by the formula
+  for the inverse isometry. Use $d^{-1}=d\,d^{-2}$ and
+  reduce every expression to $p+dq$. Either $d$ itself is
+  polynomial or a kernel element negates $d$. In the latter
+  case invariance kills the odd term. The matrix action
+  on the real compact preimage is continuous. Translating a
+  polynomial of bounded degree gives coefficients in a fixed
+  finite span. Use Lemma~\ref{lem:hw_sheet_density} for injectivity.
+\end{proof}
+
+\begin{theorem}[Full stabilizer invariants]
+  \label{thm:hw_base_invariants}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.entry, BMSZ.Theory.LeviExtension.CompactBase.entry_conj, BMSZ.Theory.LeviExtension.CompactBase.entry_matrix, BMSZ.Theory.LeviExtension.CompactBase.entry_left, BMSZ.Theory.LeviExtension.CompactBase.entry_star, BMSZ.Theory.LeviExtension.CompactBase.entries_equal, BMSZ.Theory.LeviExtension.CompactBase.fixes, BMSZ.Theory.LeviExtension.CompactBase.orbit_fibre, BMSZ.Theory.LeviExtension.CompactBase.compactEntry, BMSZ.Theory.LeviExtension.CompactBase.compact_recovery, BMSZ.Theory.LeviExtension.CompactBase.orbitAlgebra, BMSZ.Theory.LeviExtension.CompactBase.orbit_invariant, BMSZ.Theory.LeviExtension.CompactBase.orbit_regular, BMSZ.Theory.LeviExtension.CompactBase.extend_polynomial, BMSZ.Theory.LeviExtension.CompactBase.stabilizer_invariants}
+  \leanok
+  Write $\rho$ for the matrix action of the preceding cover $G$.
+  For any complex linear $a$ commuting with $J$ let $H$ be the
+  full preimage of its centralizer. The right $H$-invariants of
+  the regular ring of $G$ are precisely the algebra generated by
+  the functions
+  \[
+      g\longmapsto B(\rho(g)a\rho(g)^{-1}v,w),\qquad v,w\in V .
+  \]
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_base_coordinates,lem:hw_base_deck}
+  \leanok
+  The entries are regular and invariant. Nondegeneracy of $B$
+  identifies their common fibres with the right cosets of $H$.
+  On the real compact preimage translation changes the two
+  vectors and conjugation replaces them by $Jv,Jw$.
+  An invariant regular function is a matrix polynomial by
+  Lemma~\ref{lem:hw_base_deck}. Apply Lemma~\ref{lem:hw_base_coordinates}
+  to its restriction. Lift the resulting polynomial expression
+  in the entries and use injectivity to conclude on all of $G$.
+\end{proof}
+
+\subsection{The compact Levi and the punctured symbol}
+
+\begin{lemma}[The split grading of a real plane]
+  \label{lem:hw_split_grading}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.grading, BMSZ.Theory.LeviExtension.CompactBase.grading_blocks, BMSZ.Theory.LeviExtension.CompactBase.grading_left, BMSZ.Theory.LeviExtension.CompactBase.grading_middle, BMSZ.Theory.LeviExtension.CompactBase.grading_right, BMSZ.Theory.LeviExtension.CompactBase.grading_positive, BMSZ.Theory.LeviExtension.CompactBase.grading_real, BMSZ.Theory.LeviExtension.CompactBase.grading_L, BMSZ.Theory.LeviExtension.CompactBase.grading_cartan, BMSZ.Theory.LeviExtension.CompactBase.grading_cubic, BMSZ.Theory.LeviExtension.CompactBase.grading_square, BMSZ.Theory.LeviExtension.CompactBase.grading_trace}
+  \leanok
+  Let $E$ be a $J$-stable totally isotropic subspace in a
+  finite dimensional classical space. On $E,V',LE$ of
+  Proposition~\ref{prop:witt_coordinates} the image $a$ of
+  the scalar generator under the Levi Lie map acts by $1,0,-1$, respectively.
+  It commutes with $J$, belongs to $\mathfrak p$, satisfies
+  $a^3=a$ and has $\operatorname{tr}(a^2)=2\dim E$.
+  Its $1$-eigenspace is $E$.
+\end{lemma}
+\begin{proof}
+  \uses{prop:witt_coordinates,lem:levi_affine}
+  \leanok
+  Apply the diagonal embedding of Lemma~\ref{lem:levi_affine}
+  to $(1,0)$. The negative transpose on $LE$ is $-1$.
+  The three blocks are $J$-stable and $L$ exchanges the outer
+  blocks while preserving the middle one. This gives reality
+  and the Cartan sign. Square and cube in the direct sum and
+  use trace invariance under the coordinate equivalence.
+\end{proof}
+
+\begin{theorem}[The entire compact Levi]
+  \label{thm:hw_split_levi}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.opposite_stable, BMSZ.Theory.LeviExtension.CompactBase.middle_stable, BMSZ.Theory.LeviExtension.CompactBase.centralizes_iff, BMSZ.Theory.LeviExtension.CompactBase.levi, BMSZ.Theory.LeviExtension.CompactBase.fixes_iff_levi, BMSZ.Theory.LeviExtension.CompactBase.levi_invariants}
+  \leanok
+  In a classical compact cover with matrix action $\rho$, let
+  $H$ be the preimage of the stabilizer of $E$. This is exactly
+  the stabilizer of $a$ for conjugation. Its right invariants
+  in the regular function ring are the polynomials in the entries
+  of $\operatorname{Ad}(\rho(g))a$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_split_grading,thm:hw_base_invariants}
+  \leanok
+  A commuting isometry preserves the $1$-eigenspace in both
+  directions. Conversely an element of the compact cover that
+  preserves $E$ also preserves $LE$ since it commutes with $L$.
+  Isometry then preserves the orthogonal middle block. Apply
+  Theorem~\ref{thm:hw_base_invariants} using the reality just proved.
+\end{proof}
+
+\begin{lemma}[Disjoint action of the two summands]
+  \label{lem:hw_split_middle}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.middle_diagonal, BMSZ.Theory.LeviExtension.CompactBase.middleLift, BMSZ.Theory.LeviExtension.CompactBase.middle_blocks, BMSZ.Theory.LeviExtension.CompactBase.middle_left, BMSZ.Theory.LeviExtension.CompactBase.middle_right, BMSZ.Theory.LeviExtension.CompactBase.middle_apply, BMSZ.Theory.LeviExtension.CompactBase.middle_injective, BMSZ.Theory.LeviExtension.CompactBase.middle_cartan, BMSZ.Theory.LeviExtension.CompactBase.middle_mul, BMSZ.Theory.LeviExtension.CompactBase.grading_mul_middle, BMSZ.Theory.LeviExtension.CompactBase.middle_mul_grading, BMSZ.Theory.LeviExtension.CompactBase.middle_pow, BMSZ.Theory.LeviExtension.CompactBase.middle_nilpotent, BMSZ.Theory.LeviExtension.CompactBase.middle_power}
+  \leanok
+  The middle Levi embedding $y\mapsto j(y)$ on endomorphisms
+  is injective, linear and multiplicative, carries the negative
+  Cartan space into the negative Cartan space and satisfies
+  $a j(y)=j(y)a=0$. For nilpotent $y$ one has
+  $j(y)^n=0$ as soon as $n\geq\dim V$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_split_grading,lem:levi_affine}
+  \leanok
+  Apply the same diagonal embedding to $(0,y)$. This extends
+  $y$ by zero on both outer blocks. Compute products on all
+  three blocks. On the middle block the Cartan operator is the
+  restriction of $L$. Positive powers are extensions of the
+  corresponding powers, so nilpotence transfers. Use stabilization
+  of the kernels of powers by the dimension of the ambient space.
+\end{proof}
+
+\begin{theorem}[Polynomial recovery at every nonzero scalar]
+  \label{thm:hw_split_recovery}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.orthogonal_pow, BMSZ.Theory.LeviExtension.CompactBase.cubic_odd, BMSZ.Theory.LeviExtension.CompactBase.splitPower, BMSZ.Theory.LeviExtension.CompactBase.splitPower_eq, BMSZ.Theory.LeviExtension.CompactBase.residual_eq, BMSZ.Theory.LeviExtension.CompactBase.total, BMSZ.Theory.LeviExtension.CompactBase.total_eq, BMSZ.Theory.LeviExtension.CompactBase.total_cartan, BMSZ.Theory.LeviExtension.CompactBase.total_grading, BMSZ.Theory.LeviExtension.CompactBase.total_middle, BMSZ.Theory.LeviExtension.CompactBase.source_recovery, BMSZ.Theory.LeviExtension.CompactBase.matrixOf, BMSZ.Theory.LeviExtension.CompactBase.matrixOf_at, BMSZ.Theory.LeviExtension.CompactBase.matrixOf_expression, BMSZ.Theory.LeviExtension.CompactBase.power_expression, BMSZ.Theory.LeviExtension.CompactBase.inputs, BMSZ.Theory.LeviExtension.CompactBase.power_formulas, BMSZ.Theory.LeviExtension.CompactBase.recover_entries}
+  \leanok
+  For $s\ne0$, nilpotent $y$ and any lift $g$ set
+  $x=\operatorname{Ad}(\rho(g))(sa+j(y))$. For even $m$ with
+  $m+1\geq\dim V$ the formulas
+  \[
+    q=s^{-(m+1)}x^{m+1}=\operatorname{Ad}(\rho(g))a,\qquad
+    v=x-sq=\operatorname{Ad}(\rho(g))j(y)
+  \]
+  recover both parts. Each linear coordinate of $q$ and $v$
+  is a polynomial in the linear coordinates of $x$ and $s,s^{-1}$,
+  independent of the lift and of $y$. For $y$ in the source
+  negative Cartan space, $x$ is in the target negative Cartan space.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_split_middle,lem:hw_split_grading}
+  \leanok
+  In any complex algebra, if $a^3=a$, $au=ua=0$ and
+  $u^{m+1}=0$, induction gives $(sa+u)^{m+1}=s^{m+1}a$.
+  Apply this with $u=j(y)$ and conjugate. Use a finite basis
+  to reconstruct a matrix from the coordinate variables.
+  Repeated composition, scalar multiplication and subtraction
+  are polynomial expressions. Apply the desired linear functional
+  to each. Compact conjugation preserves the negative Cartan space.
+\end{proof}
+
+\subsection{Averaging relations over the compact Levi}
+
+\begin{lemma}[The compact restriction of the mean]
+  \label{lem:hw_levi_mean_compact}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.compact_mean, BMSZ.Theory.LeviExtension.CompactBase.realLevi, BMSZ.Theory.LeviExtension.CompactBase.inclusion, BMSZ.Theory.LeviExtension.CompactBase.levi_closed}
+  \leanok
+  Let $H_0$ be the intersection of the compact Levi of
+  Theorem~\ref{thm:hw_split_levi} with the real compact
+  preimage. This is a closed subgroup of the real compact group.
+  For any subgroup $L$ containing $H_0$ there is a complex
+  linear functional $R$ on all functions $L\to\mathbf C$
+  which takes constants to their values and is invariant under
+  left translation by $H_0$ on functions with continuous restriction.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_split_levi,thm:hw_base_invariants}
+  \leanok
+  Closedness follows by equating all continuous entries of the
+  orbit map with their values at $1$. Integrate on the subspace
+  admitting continuous restriction using normalized Haar measure
+  on $H_0$. Extend the resulting linear functional using a vector
+  space complement.
+\end{proof}
+
+\begin{theorem}[Regular coefficients after averaging]
+  \label{thm:hw_levi_mean}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.polynomial_of_compact, BMSZ.Theory.LeviExtension.CompactBase.weighted, BMSZ.Theory.LeviExtension.CompactBase.averaged, BMSZ.Theory.LeviExtension.CompactBase.average_regular, BMSZ.Theory.LeviExtension.CompactBase.regular_left, BMSZ.Theory.LeviExtension.CompactBase.levi_mean}
+  \leanok
+  For a regular coefficient $b$ of the given classical cover,
+  $\bar b(k)=R(h\mapsto b(kh))$ is a polynomial in the entries
+  of $q(k)=\operatorname{Ad}(\rho(k))a$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_levi_mean_compact,thm:hw_base_invariants,lem:ac_kernel_sheets}
+  \leanok
+  Separate $b$ into a matrix polynomial and the vacuum character
+  times another one. Translating a polynomial gives a polynomial
+  with values in a space of functions. Apply the functional to
+  that space, weighting it by the character for the second term.
+  Thus $\bar b$ is regular. The integrands are continuous on the
+  real compact subgroup, so $H_0$ fixes $\bar b$ on the right.
+  This suffices in the proof of Theorem~\ref{thm:hw_base_invariants}.
+  Indeed the matrix kernel is contained in the real compact
+  preimage, and only compact invariance enters the calculation
+  of the fibres on that preimage.
+\end{proof}
+
+\begin{theorem}[Replacing regular coefficients]
+  \label{thm:hw_levi_relation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.replace_coefficients, BMSZ.Theory.LeviExtension.CompactBase.covariant_relation}
+  \leanok
+  Suppose functions $F,F_i$ on the cover with values in a complex
+  vector space satisfy $F(kh)=D(h)F(k)$ and the same law for
+  $F_i$ with common injective linear operators for $h\in L$.
+  In a finite relation $F=\sum_i b_iF_i$ with regular coefficients,
+  one may replace all $b_i$ by polynomials in the entries of $q$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_levi_mean}
+  \leanok
+  Evaluate at $kh$ and cancel $D(h)$. Apply any complex linear
+  functional on the value space. The right side now depends on
+  $h$ only through the scalar coefficients. Applying $R$ replaces
+  them by $\bar b_i$ and preserves the left side. Linear
+  functionals separate vectors, also in infinite dimension.
 \end{proof}

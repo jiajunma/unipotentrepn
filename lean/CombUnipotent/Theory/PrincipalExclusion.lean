@@ -26,7 +26,7 @@ variable {D : LocalData} [LocalAssumptions D] {T : Tower} {s : Kind} {z : Signs}
 /-- Transfer the bound from the full induction to one branch of its
 restriction. Only the individual irreducible restrictions are tested. -/
 theorem Reading.excludes (r : Reading T s z A) (hA : A ∈ D.characters G)
-    (j : u.SmoothBlock D) (ha : a ∈ T.cw s z) (hb : u.BoundedClass (j.reg a ha))
+    (j : u.SmoothBlock) (ha : a ∈ T.cw s z) (hb : u.BoundedClass (j.reg a ha))
     (eval : r.trace (T.rep s z a) = A.trace X) {w : I →₀ ℕ} (occ : A.Filtration b.π X w)
     (i : I) (excluded : ∀ y : C.Unip S.rows s z,
       (r.coordinates b hA).read (T.rep s z y.val) i = 0) : w i = 0 := by
@@ -41,7 +41,7 @@ theorem Reading.excludes (r : Reading T s z A) (hA : A ∈ D.characters G)
 
 
 theorem Reading.support (r : Reading T s z A) (hA : A ∈ D.characters G)
-    (j : u.SmoothBlock D) (ha : a ∈ T.cw s z) (hb : u.BoundedClass (j.reg a ha))
+    (j : u.SmoothBlock) (ha : a ∈ T.cw s z) (hb : u.BoundedClass (j.reg a ha))
     (eval : r.trace (T.rep s z a) = A.trace X) {w : I →₀ ℕ} (occ : A.Filtration b.π X w)
     {V : Type} (v : V ↪ I) (rel : C.Unip S.rows s z → V → Prop)
     (branch : ∀ y : C.Unip S.rows s z, Branching b v rel y (r.trace (T.rep s z y.val))) :

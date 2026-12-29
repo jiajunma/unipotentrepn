@@ -21,7 +21,7 @@ open GoodTower
 open GoodCoinvariant GoodParameter GoodDifferential GoodParabolic
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (k : Parameter)
+  {b : Catalog D M} {r : M.Registered} (k : Parameter)
 
 variable (m : GoodParabolic.Data b r)
 

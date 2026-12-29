@@ -44,7 +44,7 @@ theorem Row.localSections (m : Row W b p hd) (P : m.Z.family.SiegelFactors)
 end Row
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (u : LieModels b)
+  (r : M.Registered) (u : LieModels b)
 
 /-- All local tests are stated on the doubled family itself. Only the
 registration of the problem uses the resulting parabolic base. -/

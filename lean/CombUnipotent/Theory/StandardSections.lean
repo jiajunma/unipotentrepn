@@ -49,8 +49,8 @@ structure StandardSections (u : AmbientInduction D C h z L)
 namespace StandardSections
 variable {a : PureSections C' u.bad r} (c : StandardSections u a R V N i)
 
-def blocks : BlockData u r.small.extend R V N i where
-  pure := c.method.pure
+def blocks (len : r.p.target.category.FiniteLength) : BlockData u r.small.extend R V N i where
+  pure := c.method.pure len
   right := c.right
   view := c.view
   p := c.mixed.p
@@ -61,26 +61,26 @@ def blocks : BlockData u r.small.extend R V N i where
   member := c.member
   closed := c.closed
 
-theorem linear (x : L.model.U) : c.mixed.linear (a.tag x) = c.blocks.pure.gl x :=
-  (c.coordinates _).trans (c.method.basis x).symm
+theorem linear (len : r.p.target.category.FiniteLength) (x : L.model.U) : c.mixed.linear (a.tag x) = (c.blocks len).pure.gl x :=
+  (c.coordinates _).trans (c.method.basis len x).symm
 
-def model (x : L.model.U) (y : R) : c.blocks.Ordinary x y where
+def model (len : r.p.target.category.FiniteLength) (x : L.model.U) (y : R) : (c.blocks len).Ordinary x y where
   B := c.mixed.levi (a.tag x,c.right y)
   Y := c.ind x y
   cw := c.cw x y
   ind := c.ordinary x y
   source := by
     have h := c.mixed.source (a.tag x) (c.right y)
-    rw [c.linear] at h
+    rw [c.linear len] at h
     exact h
 
 /-- The equality in the entire ordinary block, including coordinates
 outside the proposed packet. -/
-theorem character (x : L.model.U) (y : R) :
+theorem character (len : r.p.target.category.FiniteLength) (x : L.model.U) (y : R) :
     c.mixed.p.target.trace (c.ind x y) = c.mixed.target.expand
-      (P.t.irr.repr (P.wall (P.b.irr (c.blocks.pure.label x) ⊗ₜ[ℂ] P.g.irr (c.right y)))) := by
+      (P.t.irr.repr (P.wall (P.b.irr ((c.blocks len).pure.label x) ⊗ₜ[ℂ] P.g.irr (c.right y)))) := by
   have e := c.mixed.actual (c.ordinary x y)
-  rw [c.linear,c.blocks.pure.image] at e
+  rw [c.linear len,(c.blocks len).pure.image] at e
   exact e
 
 end StandardSections
