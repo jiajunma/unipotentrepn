@@ -7664,6 +7664,13 @@ import CombUnipotent.AC.ReesJointLowering
 import CombUnipotent.AC.ReesComparisonOnTerms
 import CombUnipotent.AC.ReesFullComparison
 import CombUnipotent.AC.ReesFamilyOnTerms
+import CombUnipotent.AC.ReesExpansion
+import CombUnipotent.AC.ReesCartanSplit
+import CombUnipotent.AC.ReesTranslateLetter
+import CombUnipotent.AC.ReesIntertwine
+import CombUnipotent.AC.ReesSliceAlgebra
+import CombUnipotent.AC.ReesOperatorSymbols
+import CombUnipotent.AC.ReesJointSymbols
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
