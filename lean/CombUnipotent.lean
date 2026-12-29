@@ -3160,6 +3160,8 @@ import CombUnipotent.Annihilator.PairLabels
 import CombUnipotent.Annihilator.LayerKernel
 import CombUnipotent.Annihilator.LayerIntersection
 import CombUnipotent.Annihilator.CompositionPermutation
+import CombUnipotent.Annihilator.PairFiltration
+import CombUnipotent.Annihilator.RealPermutation
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3236,6 +3238,7 @@ import CombUnipotent.Annihilator.CharacterInvariant
 import CombUnipotent.Annihilator.CorootSpan
 import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.Annihilator.CentreReduction
+import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -6189,6 +6192,22 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.CompactPoints
+import CombUnipotent.Howe.CompactCoordinates
+import CombUnipotent.Howe.CompactFlow
+import CombUnipotent.Howe.SheetVelocity
+import CombUnipotent.Howe.CompactVelocity
+import CombUnipotent.Howe.CompactWords
+import CombUnipotent.Howe.TraceBrackets
+import CombUnipotent.Howe.TraceInteraction
+import CombUnipotent.Howe.TensorKernels
+import CombUnipotent.Howe.AlgebraicTraceCompact
+import CombUnipotent.Howe.TensorRelation
+import CombUnipotent.Howe.AlgebraicIntegral
+import CombUnipotent.Howe.AlgebraicAverage
+import CombUnipotent.Howe.AlgebraicDetector
+import CombUnipotent.Howe.AlgebraicCriterion
+import CombUnipotent.Howe.AlgebraicFull
 import CombUnipotent.Howe.SheetDensity
 import CombUnipotent.Howe.SheetSubspaces
 import CombUnipotent.Howe.CompactTests
@@ -6452,6 +6471,7 @@ import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.FilteredLift
+import CombUnipotent.AC.NilpotentLift
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open

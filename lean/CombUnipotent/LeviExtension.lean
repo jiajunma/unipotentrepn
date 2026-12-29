@@ -29,3 +29,8 @@ import CombUnipotent.LeviExtension.Doubling
 import CombUnipotent.LeviExtension.MarkedFibre
 import CombUnipotent.LeviExtension.SourceTerms
 import CombUnipotent.LeviExtension.FourCases
+import CombUnipotent.LeviExtension.SectionBound
+import CombUnipotent.LeviExtension.ChartInputs
+import CombUnipotent.LeviExtension.ChartTransfer
+import CombUnipotent.LeviExtension.ChartSum
+import CombUnipotent.LeviExtension.ChartMeasured
