@@ -327,6 +327,18 @@ See the [row maps](../../CombUnipotent/Howe/IntegralRowMap.lean)
 and [twisted metric and dual](../../CombUnipotent/Howe/IntegralRowMetric.lean)
 for the application to extended paintings.
 
+## Compact Sobolev topology on unitary actions
+
+For [#198](https://github.com/jiajunma/unipotentrepn/issues/198) use the
+[trace Casimir](../../CombUnipotent/Howe/SobolevCasimir.lean) and the
+[energy equality](../../CombUnipotent/Howe/SobolevEnergy.lean) to
+[reduce derivatives to compact words](../../CombUnipotent/Howe/SobolevCommutation.lean).
+The [smoothing estimate](../../CombUnipotent/Howe/SobolevMoment.lean)
+retains an explicit derivative seminorm. The [comparison](../../CombUnipotent/Howe/SobolevComparison.lean)
+applied to the identity gives the [original smooth topology](../../CombUnipotent/Howe/SobolevTopology.lean)
+for the norm of any continuous invariant inner product. The argument
+requires a Casselman–Wallach action.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

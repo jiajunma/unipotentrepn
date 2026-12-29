@@ -1,0 +1,171 @@
+\chapter{Compact Sobolev estimates for smooth theta lifts}
+\label{chap:smooth_sobolev}
+
+Fix one of the real covers and a Casselman--Wallach action
+$\pi$ on $E$. Give $E$ any continuous invariant positive
+definite Hermitian form and let $j:E\to\mathcal H$ be an
+isometric embedding for this form. We recover the given smooth
+topology by compact differentiation in this one Hilbert norm.
+The proof permits reducible actions, zero spaces, empty sets of
+axes and all compact signatures. It applies to the unitarizable
+sources of the doubling comparison in JAMS \S7 and to the integral
+quotients of \S10. No smooth-vector globalization is assumed.
+
+\section{The trace form and compact derivatives}
+
+\begin{lemma}[Algebraic symmetric operators]
+  \label{lem:ss_algebraic}
+  \lean{BMSZ.Howe.Sobolev.convex_recurrence, BMSZ.Howe.Sobolev.monic_norm, BMSZ.Howe.Sobolev.symmetric_bound}
+  \leanok
+  Suppose $T$ is symmetric on $E$ and $p(T)=0$ for a monic
+  complex polynomial $p$. Then
+  \[
+     \|jTx\|\leq
+     \left(1+\sum_{i<\deg p}|p_i|\right)\|jx\|.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $a_i=\|jT^ix\|$. Symmetry and Cauchy--Schwarz give
+  $a_{i+1}^2\leq a_i a_{i+2}$. If $a_1>C a_0$ for the displayed
+  constant, induction yields $a_{i+1}>C a_i$ for every $i$.
+  Yet the monic relation bounds $a_{\deg p}$ by the weighted
+  sum of the preceding values. For degree zero it gives $a_0=0$,
+  hence $a_1=0$ by the same inequality.
+\end{proof}
+
+\begin{theorem}[The two sums of energies]
+  \label{thm:ss_energy}
+  \lean{BMSZ.Howe.Sobolev.casimir, BMSZ.Howe.Sobolev.casimir_apply, BMSZ.Howe.Sobolev.casimir_continuous}
+  \lean{BMSZ.Howe.Sobolev.casimir_central, BMSZ.Howe.Sobolev.casimir_polynomial, BMSZ.Howe.Sobolev.skew_operator}
+  \lean{BMSZ.Howe.Sobolev.skew_derived, BMSZ.Howe.Sobolev.square_symmetric, BMSZ.Howe.Sobolev.casimir_symmetric}
+  \lean{BMSZ.Howe.Sobolev.casimir_bound, BMSZ.Howe.Sobolev.casimir_energy, BMSZ.Howe.Sobolev.split_axis_bound}
+  \uses{lem:ss_algebraic,lem:howe_trace_polynomial}
+  \leanok
+  Let $K_i,P_l$ be the compact and noncompact axes of the
+  native Cartan decomposition for the signed trace form. Write
+  $D$ for the derived action. The operator
+  $\Omega=\sum_i D_{K_i}^2-\sum_l D_{P_l}^2$ is bounded for
+  $\|j\cdot\|$ and
+  \[
+     \sum_l\|jD_{P_l}x\|^2-\sum_i\|jD_{K_i}x\|^2
+       =\operatorname{Re}\langle jx,j\Omega x\rangle.
+  \]
+  Thus the norm of $x$ and the compact first derivatives
+  uniformly bound all first derivatives on the noncompact axes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transfer the adjoint action across the two factors of the
+  inverse trace tensor. Its image under multiplication commutes
+  with every group element. This continuous endomorphism of
+  the smooth representation satisfies a monic identity.
+  Differentiate invariance by pairing against a fixed vector,
+  replacing the parameter by its negative on the opposite side.
+  Each derivative is skew, each square symmetric. Apply the
+  preceding lemma and evaluate the quadratic form on a vector.
+  Bound the compact sum by the number of terms times the square
+  of a common upper bound. Cauchy--Schwarz bounds the central
+  term by the operator bound times the square of the same number.
+\end{proof}
+
+\begin{theorem}[Reduction to compact words]
+  \label{thm:ss_words}
+  \lean{BMSZ.Howe.Sobolev.Dominated, BMSZ.Howe.Sobolev.Dominated.single, BMSZ.Howe.Sobolev.Dominated.zero}
+  \lean{BMSZ.Howe.Sobolev.Dominated.mono, BMSZ.Howe.Sobolev.Dominated.scale, BMSZ.Howe.Sobolev.Dominated.add}
+  \lean{BMSZ.Howe.Sobolev.Dominated.sum, BMSZ.Howe.Sobolev.Dominated.comp, BMSZ.Howe.Sobolev.Dominated.transfer}
+  \lean{BMSZ.Howe.Sobolev.generator, BMSZ.Howe.Sobolev.word, BMSZ.Howe.Sobolev.ByCompact}
+  \lean{BMSZ.Howe.Sobolev.word_bound, BMSZ.Howe.Sobolev.empty_bound, BMSZ.Howe.Sobolev.append_bound}
+  \lean{BMSZ.Howe.Sobolev.compact_bound, BMSZ.Howe.Sobolev.split_bound, BMSZ.Howe.Sobolev.axis_bound}
+  \lean{BMSZ.Howe.Sobolev.derived_bound, BMSZ.Howe.Sobolev.operator_bound, BMSZ.Howe.Sobolev.word_operator_bound}
+  \lean{BMSZ.Howe.Sobolev.differentiate, BMSZ.Howe.Sobolev.allWord, BMSZ.Howe.Sobolev.allWord_bound}
+  \uses{thm:ss_energy}
+  \leanok
+  If a function is dominated by finitely many compact word
+  seminorms, its composition with any infinitesimal generator
+  has the same property. This holds in particular for the
+  Hilbert norm applied after any word in the full real Lie algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Bounds by a finite family are stable under sums, nonnegative
+  multiples and right composition by a compact generator.
+  Decompose a general axis using the signed dual basis.
+  In a product of compact operators followed by $D_X$, commute
+  the last compact operator across $D_X$. Both the reordered
+  term and the bracket term reduce to a shorter compact word.
+  Apply this to each member of the finite family.
+\end{proof}
+
+\section{Recovering the original topology}
+
+\begin{lemma}[Seminorms of first derivatives under translation]
+  \label{lem:ss_jet}
+  \lean{BMSZ.Howe.Sobolev.jet, BMSZ.Howe.Sobolev.jet_apply, BMSZ.Howe.Sobolev.jet_continuous}
+  \lean{BMSZ.Howe.Sobolev.jet_zero, BMSZ.Howe.Sobolev.jet_one, BMSZ.Howe.Sobolev.sum_bound}
+  \lean{BMSZ.Howe.Sobolev.derived_jet, BMSZ.Howe.Sobolev.distortion, BMSZ.Howe.Sobolev.distortion_continuous}
+  \lean{BMSZ.Howe.Sobolev.jetCost, BMSZ.Howe.Sobolev.jetCost_pos, BMSZ.Howe.Sobolev.jetCost_continuous}
+  \lean{BMSZ.Howe.Sobolev.translated_axis, BMSZ.Howe.Sobolev.translated_jet, BMSZ.Howe.Sobolev.jetControl}
+  \leanok
+  Suppose $q(\pi(g)x)\leq b(g)q(x)$ with positive continuous
+  cost $b$. For the generators of the real coordinate lines,
+  $q_1(x)=q(x)+\sum_i q(D_i x)$ has a positive continuous
+  translation cost as well.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move a coordinate derivative through the translate. This
+  replaces its axis by the adjoint action of $g^{-1}$. The sum
+  of the absolute matrix entries of this action, increased by
+  one and multiplied by $b(g)$, suffices.
+\end{proof}
+
+\begin{lemma}[Smoothing with a specified error seminorm]
+  \label{lem:ss_recover}
+  \lean{BMSZ.Howe.Sobolev.jet_error, BMSZ.Howe.Sobolev.jet_residual, BMSZ.Howe.Sobolev.jet_moment}
+  \lean{BMSZ.Howe.Sobolev.initial_scale, BMSZ.Howe.Sobolev.tail_bound, BMSZ.Howe.Sobolev.recover}
+  \uses{lem:ss_jet,lem:hw_smoothing,thm:hw_dyadic}
+  \leanok
+  Suppose the scale comparison of order $m$ holds for the identity
+  from $q$ to $p$. Then $q$ is bounded by a nonnegative linear
+  combination of $p$ and a seminorm in any family containing $p$
+  and closed under the preceding first derivative construction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep $p_1$ as the explicit error seminorm for one application
+  of the smoothing kernel. Iterating $1-A_t$ gives a residual of
+  order $t^{m+1}$ with seminorm $p_{m+1}$. Apply the dyadic
+  difference estimate, sum the tail and use the initial scale
+  estimate. Choosing this scale small enough absorbs the term
+  involving $q$ on the right.
+\end{proof}
+
+\begin{theorem}[Compact Sobolev topology]
+  \label{thm:ss_topology}
+  \lean{BMSZ.Howe.Sobolev.embedding, BMSZ.Howe.Sobolev.embedding_injective, BMSZ.Howe.Sobolev.embedding_unitary}
+  \lean{BMSZ.Howe.Sobolev.unitControl, BMSZ.Howe.Sobolev.unitControl_separates, BMSZ.Howe.Sobolev.unit_comparison}
+  \lean{BMSZ.Howe.Sobolev.jet_compact, BMSZ.Howe.Sobolev.controlled_compact, BMSZ.Howe.Sobolev.compact_comparison}
+  \lean{BMSZ.Howe.Sobolev.weak_directions, BMSZ.Howe.Sobolev.weak_compact, BMSZ.Howe.Sobolev.generator_word}
+  \lean{BMSZ.Howe.Sobolev.compact_word, BMSZ.Howe.Sobolev.compact_topology}
+  \uses{thm:ss_words,lem:ss_recover,thm:hw_polynomial_bound}
+  \leanok
+  For every continuous seminorm $p$ on $E$ there are finitely
+  many compact words $T_i$ and a constant $C\geq 0$ such that
+  $\|jT_i x\|\leq r$ for all $i$ and $r\geq 0$ imply $p(x)\leq Cr$.
+  These words are actual limits of compact difference quotients
+  and their compositions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Enlarge $p$ using moderate growth to a seminorm with
+  continuous translation cost. The invariant norm has cost one
+  and separates vectors. The fixed-scale comparison and then
+  the polynomial comparison apply to the identity. The compact
+  word estimates are closed under the required derivatives,
+  so the specified error estimate finishes the bound. The
+  weak smoothness and completeness of the original action give
+  strong difference quotient limits. Testing against the
+  continuous dual identifies them with the derived operators
+  on the lifted compact lines.
+\end{proof}
