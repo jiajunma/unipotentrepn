@@ -6083,6 +6083,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.PolynomialBracket
+import CombUnipotent.Howe.PolynomialOperators
+import CombUnipotent.Howe.PolynomialLaws
+import CombUnipotent.Howe.PolynomialSheets
 import CombUnipotent.Howe.FiniteDirections
 import CombUnipotent.Howe.AdjointAverage
 import CombUnipotent.Howe.DualSimple
