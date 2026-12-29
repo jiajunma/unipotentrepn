@@ -127,3 +127,18 @@ Supply both flags together and choose a new output directory for every run.
 GitHub issues can change independently while the export is in progress.
 Check timestamps and the [live queue](https://github.com/jiajunma/unipotentrepn/issues)
 before assigning work. The preview never updates an existing TaskHub.
+
+### Preview a single proof chain
+
+When unrelated issue edits and index updates land at different times, add
+`--focus 9` to the command using `--issues` and `--revision`. Supply the
+complete indexed snapshot. The preview checks the selected open issue,
+all its open prerequisites recursively, and the status of the closed
+references on that path. Repeat `--focus` to take the union of several
+chains. The summary records the requested roots in `focus` and all
+reviewed issue numbers in `scoped_issues`. The counts, contracts and
+TaskHub graph cover just that scope. Omit `--focus` for the full check.
+
+The historical example always uses the full index. The selection tests
+also read the historical issues and commit. Run them on a CPU node with
+`"$py" -I -B -m unittest discover -s tools/formal_geyser`.

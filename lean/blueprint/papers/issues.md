@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 44 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 45 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -36,7 +36,7 @@ statement and a check of its hypotheses at each use.
 | WF | P0 | [#17](https://github.com/jiajunma/unipotentrepn/issues/17) | Apply orbit induction and wavefront cycles from the appendix to 9.5 and 10.5 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
 | PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27) |
-| TLF | P0 | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | Prove smooth closure and finite length for full theta on the classical covers | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
+| TLF | P0 | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | Prove smooth closure and finite length for full theta on the classical covers | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#60](https://github.com/jiajunma/unipotentrepn/issues/60) |
 | HD | P0 | [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | Prove the real Howe graph, multiplicity one and the unique simple head | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) for existence of the head |
 | DS | P1 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Prove the full image of descent at rank zero in Counting 10.8 | — |
 | WL | P1 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Construct the induced representation isomorphisms of Counting 8.4 | — |
@@ -53,6 +53,16 @@ statement and a check of its hypotheses at each use.
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
 | RF | P2 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | State the background results on real forms, Arthur packets and canonical quotients | — |
 | EE | P2 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Verify the paper examples and the recursive outputs in Lean | — |
+
+## Smooth theta lifts
+
+The [proof of the integral quotients](../../CombUnipotent/Analysis/ThetaRadical.lean)
+in [#2](https://github.com/jiajunma/unipotentrepn/issues/2) uses the two
+ascending chain conditions on the full lifts and the reduced pairing.
+For [#26](https://github.com/jiajunma/unipotentrepn/issues/26) the remaining
+step is the descending chain condition on the ordinary Hausdorff quotient
+before taking either radical. The [Howe work plan](HOWE.md) separates this
+from the irreducible graph assertion.
 
 ## External proof obligations for the Rallis decomposition
 
@@ -99,6 +109,7 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
+| TLD | P1 | [#60](https://github.com/jiajunma/unipotentrepn/issues/60) | Prove the descending chain condition for admissible finitely generated smooth modules on the classical covers | — |
 | HMO | P1 | [#61](https://github.com/jiajunma/unipotentrepn/issues/61) | Prove the polar moment argument for compact polynomial invariants | — |
 | HCLM | P1 | [#62](https://github.com/jiajunma/unipotentrepn/issues/62) | Compute the compact commutants and pure quadratic directions in an adapted pair | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | HFK | P1 | [#63](https://github.com/jiajunma/unipotentrepn/issues/63) | Identify the two triangular intertwiner formulas for finite oscillator grades | [#61](https://github.com/jiajunma/unipotentrepn/issues/61), [#62](https://github.com/jiajunma/unipotentrepn/issues/62) |

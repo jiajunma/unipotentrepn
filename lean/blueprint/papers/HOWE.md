@@ -10,9 +10,9 @@ nonvanishing of a particular integral.
 | Work | Common mathematical object | Responsibility |
 |---|---|---|
 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | The normalized Schwartz action and its vacuum | Construct and identify the oscillator. Use its actual compact action and derivatives. |
-| [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | [SchrödingerPair.howePair](../../CombUnipotent/Analysis/NativeTheta.lean) and [the smooth category](../../CombUnipotent/Analysis/NativeCategory.lean) | Prove closure for the Hausdorff lift of every finite length source, including zero. Share admissibility, smooth quotient and compact projection results with the graph proof. |
+| [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | [SchrödingerPair.howePair](../../CombUnipotent/Analysis/NativeTheta.lean) and [the smooth category](../../CombUnipotent/Analysis/NativeCategory.lean) | The [full lift](../../CombUnipotent/Analysis/ThetaGood.lean) is smooth, admissible and Noetherian for every finite length source. Prove the descending chain condition on its compact finite vectors. |
 | [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | [Pair.Joint and Pair.Howe](../../CombUnipotent/Theory/GoodCoinvariantHowe.lean) on that same pair | Work in CombUnipotent.Howe on first degree, joint harmonics, two-sided generation, uniqueness and multiplicity. Use the existing [projection](../../CombUnipotent/Theory/GoodCoinvariantJoint.lean). |
-| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) and [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | The two radical maps and the doubled models | Use closure for quotient membership and the simple head for uniqueness. Convergence and positivity have their own hypotheses. |
+| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) and [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | The two radical maps and the doubled models | The [paired integral quotients](../../CombUnipotent/Analysis/ThetaRadical.lean) already have finite length by duality. Use the simple head for uniqueness. Convergence and positivity have their own hypotheses. |
 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | The quotient graph in §5 and the actual joint maps in §10 | Use both directions on faithful labels. Apply the unique-kernel statement to the positive quotient in Theorem 10.9. |
 
 Keep these interfaces on the same source revision. Use the shared checkout
@@ -85,7 +85,8 @@ zero lift. The two results use no local assumptions.
 In arbitrary dimension the image of the source at one compact finite
 Schwartz vector has finite dimension. The space spanned by all such
 images can be infinite-dimensional. The derivatives on the full lift
-exist, and [chains](../../CombUnipotent/Howe/Chains.lean) transfers
+exist, and the common [chains](../../CombUnipotent/Analysis/NativeRallisLength.lean)
+used in [the simple head proof](../../CombUnipotent/Howe/Chains.lean) transfers
 algebraic length to the closed invariant lattice. Existence of a simple
 head requires a nonzero finite length lift. The separate uniqueness
 hypothesis in simple_head and positive_simple is the at-most-one

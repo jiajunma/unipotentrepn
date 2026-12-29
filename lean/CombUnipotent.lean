@@ -5066,6 +5066,8 @@ import CombUnipotent.Analysis.NativeVariation
 import CombUnipotent.Analysis.NativeOrbit
 import CombUnipotent.Analysis.NativePhase
 import CombUnipotent.Analysis.NativeSmooth
+import CombUnipotent.Analysis.ThetaGood
+import CombUnipotent.Analysis.ThetaRadical
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5181,3 +5183,11 @@ import CombUnipotent.Howe.Chains
 import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
 import CombUnipotent.AC.Boundary
+import CombUnipotent.Orbit.ParabolicKernelForm
+import CombUnipotent.Orbit.ParabolicExtendForm
+import CombUnipotent.Orbit.ParabolicQuotient
+import CombUnipotent.Orbit.ParabolicInducedFibre
+import CombUnipotent.Orbit.ParabolicKernelGraph
+import CombUnipotent.Orbit.ParabolicLarge
+import CombUnipotent.Orbit.ParabolicLargeIndex
+import CombUnipotent.Orbit.ParabolicLargeSlice

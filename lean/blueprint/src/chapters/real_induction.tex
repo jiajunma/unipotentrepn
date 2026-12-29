@@ -387,6 +387,89 @@ the induction of Section 9.6 from the topology of $\mathcal F$.
   required shape. Theorem~\ref{thm:real_open} applies in both sets.
 \end{proof}
 
+\begin{lemma}[Return to the fixed fibre]
+  \label{lem:induced_fibre}
+  \lean{BMSZ.Orbit.Parabolic.Induced, BMSZ.Orbit.Parabolic.inducedOrbits, BMSZ.Orbit.Parabolic.induced_real}
+  \lean{BMSZ.Orbit.Parabolic.WittData.induced_iff_sharp, BMSZ.Orbit.Parabolic.WittData.induced_meets, BMSZ.Orbit.Parabolic.WittData.induced_at_fixed}
+  \leanok
+  \uses{thm:open_cycle,thm:matrix_cycle,prop:leading_open}
+  Let $\mathcal I_N$ be the ambient orbits meeting the full induction
+  family over $G_0N$ in a nonempty relatively open set. Every point in
+  these orbits is real nilpotent. Each orbit has a sharp representative
+  over $N$. In the range $k\geq\dim K_0$, its leading entry may be
+  prescribed arbitrarily among the maximal entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $N^\ell=0$, each matrix in the family has power $\ell+2$ zero.
+  Transport this and reality along ambient conjugacy. The support of
+  Theorem~\ref{thm:open_cycle} consists of exactly the signed diagrams
+  realized over $N$ in Theorem~\ref{thm:matrix_cycle}. Equality of
+  diagrams gives real conjugacy. In the large range use transitivity in
+  Proposition~\ref{prop:leading_open} and lift the motion by
+  Lemma~\ref{lem:leading_fibre}.
+\end{proof}
+
+\begin{lemma}[Forms on the kernel, (A.8)]
+  \label{lem:extend_kernel_form}
+  \lean{BMSZ.Orbit.Parabolic.RegularOn, BMSZ.Orbit.Parabolic.restrict_radical, BMSZ.Orbit.Parabolic.regular_restrict}
+  \lean{BMSZ.Orbit.Parabolic.KernelForm, BMSZ.Orbit.Parabolic.projection_intertwines, BMSZ.Orbit.Parabolic.WittData.extend_form}
+  \lean{BMSZ.Orbit.Parabolic.WittData.extend_unique}
+  \leanok
+  \uses{lem:diagonal_fibre}
+  On $K=\ker S$ take a real bilinear form $b$ of symmetry $-\epsilon$.
+  For each stable splitting $E'=K\oplus L$ it extends uniquely to a
+  form on $E'$ with $L$ in its radical. We allow regular forms with
+  one-dimensional radical in the odd alternating case.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection $p$ onto $K$ along $L$ commutes with $J$. Define
+  $D(Tw,z)=b(pw,pz)$. Perfection gives the unique real map $T$.
+  Conversely, symmetry kills both cross terms, so any extension
+  annihilating $L$ has this formula. The inclusion of $K$ maps
+  the right kernel of $b$ isomorphically onto
+  $K\cap K^{\perp_{D\circ T}}$, giving the same test for regularity.
+\end{proof}
+
+\begin{proposition}[Large blocks, JAMS A.6]
+  \label{prop:large_kernel_orbits}
+  \lean{BMSZ.Orbit.Parabolic.WittData.bound_of_large, BMSZ.Orbit.Parabolic.WittData.maximal_iff_onto, BMSZ.Orbit.Parabolic.WittData.surjection_exists}
+  \lean{BMSZ.Orbit.Parabolic.KernelForm.congruence, BMSZ.Orbit.Parabolic.WittData.KernelGraph, BMSZ.Orbit.Parabolic.WittData.kernel_sharp}
+  \lean{BMSZ.Orbit.Parabolic.WittData.kernel_restriction, BMSZ.Orbit.Parabolic.WittData.kernel_graph_iff}
+  \lean{BMSZ.Orbit.Parabolic.quotient_of_relation, BMSZ.Orbit.Parabolic.WittData.kernel_point, BMSZ.Orbit.Parabolic.WittData.kernel_surjective}
+  \lean{BMSZ.Orbit.Parabolic.WittData.prop_A_6_a, BMSZ.Orbit.Parabolic.WittData.large_index}
+  \leanok
+  \uses{lem:induced_fibre,lem:extend_kernel_form,lem:parabolic_transport,prop:parabolic_action,thm:parabolic_index}
+  Suppose $k>0$ and $k\geq\dim K_0$. Take $S$ maximal with image in
+  $L_0$. These are exactly the real surjections onto $L_0$ and they
+  exist. The map $b\mapsto G\cdot X_{S,T}$ induces a bijection
+  \[
+    \operatorname{Herm}^{\rm reg}_{-\epsilon}(\ker S)/
+      \operatorname{GL}(\ker S)_J \ \longrightarrow\ \mathcal I_N .
+  \]
+  It is independent of (A.8). The index is two precisely for
+  $\epsilon=1$ and $\dim\ker S$ odd, and one otherwise.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The orthogonal complement of $\operatorname{im}N+\operatorname{im}S$
+  is $F_S$. Thus $F_S=0$ means surjectivity onto $L_0$. Existence follows
+  by normalizing a sharp block. For any real extension of $b$,
+  Proposition~\ref{prop:parabolic_action} identifies sharpness with
+  regularity of $b$. By Lemma~\ref{lem:parabolic_transport} the ambient
+  orbit relation here is exactly the parabolic one. Thus extensions
+  give the same ambient orbit precisely when their restrictions are
+  congruent, by Proposition~\ref{prop:fixed_corner}. This includes
+  distinct splittings. Every induced orbit occurs by
+  Lemma~\ref{lem:induced_fibre}. The resulting relation is total in
+  both directions and respects and reflects the two equivalences.
+  It specifies a unique bijection of quotient sets. Finally a shear
+  reduces any extension to one vanishing on a complement and preserves
+  the index. Use $\dim\ker S=k-\dim K_0$ in
+  Theorem~\ref{thm:parabolic_index} to obtain (A.9).
+\end{proof}
+
 \begin{corollary}[Construction (9.38) on real orbit classes]
   \label{cor:open_map}
   \lean{BMSZ.Orbit.Isotropic.GeometricCycle, BMSZ.Orbit.Isotropic.GeometricCycle.unique, BMSZ.Orbit.Isotropic.open_columns, BMSZ.Orbit.Isotropic.geometric_basis, BMSZ.Orbit.Isotropic.geometric_cycle_iff}
