@@ -257,6 +257,22 @@ negative initial line. See [#179](https://github.com/jiajunma/unipotentrepn/issu
 Orbit bounds and cycle calculations are separate parts of
 [#19](https://github.com/jiajunma/unipotentrepn/issues/19).
 
+## Maps and quotients of smooth lifts
+
+The [map on the full lift](../../CombUnipotent/Howe/FullTensor.lean)
+sends the class of a tensor to the class of its image under the
+source map tensored with the identity. A [continuous functional](../../CombUnipotent/Howe/FullDescend.lean)
+descends along a lifted quotient precisely when it vanishes on pure
+classes from the original kernel. Those classes generate the kernel
+after closure. The [right exactness theorem](../../CombUnipotent/Howe/FullExact.lean)
+uses closedness of the preceding image. [Compact sources](../../CombUnipotent/Howe/FullCompact.lean)
+also preserve injections by the fixed vector realization.
+
+The [twisted functor](../../CombUnipotent/Howe/FullRows.lean) has the
+same properties. This supplies the preceding quotient map when
+comparing successive full and integral lifts. See [#184](https://github.com/jiajunma/unipotentrepn/issues/184)
+and [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

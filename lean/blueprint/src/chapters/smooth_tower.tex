@@ -790,3 +790,108 @@ of $E\widehat\otimes W$ onto the full lift.
   positive line it is trivial. At dimension zero the diagonal
   action is trivial. These substitutions give the claimed images.
 \end{proof}
+
+\subsection{Maps of full smooth lifts}
+
+\begin{theorem}[Functor on the smooth representations]
+  \label{thm:st_functor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensorMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensorMap_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensorMap_target}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensorMap_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensorMap_differences, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_equivariant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_ext, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_id, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_comp, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_add, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_smul}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensorMap_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_closed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_surjective}
+  \uses{thm:theta_closure,thm:hw_strict}
+  \leanok
+  For any normalized real pair, a continuous source intertwiner
+  $f:X\to Y$ induces the continuous target intertwiner
+  \[
+     \check\Theta(f)[z]=[(f\widehat\otimes 1)z].
+  \]
+  This assignment is complex linear and respects identity and
+  composition. On Casselman--Wallach representations its image is
+  closed and surjections lift to open surjections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On pure tensors, $f\widehat\otimes1$ intertwines the diagonal
+  source action and the commuting target action. Continuity extends
+  the identities to the completion, giving descent modulo closed
+  differences. The functor identities can likewise be tested on
+  pure classes. The lifted spaces are Casselman--Wallach, so apply
+  Theorem~\ref{thm:hw_strict}. A surjective map of source objects is
+  open by the Fréchet open mapping theorem. The completed projective
+  tensor map is an open surjection, hence so is its descent.
+\end{proof}
+
+\begin{lemma}[Functionals and the kernel of a lifted quotient]
+  \label{lem:st_functional}
+  \lean{BMSZ.Analysis.CompletedTensor.descend_algebraic, BMSZ.Analysis.CompletedTensor.descend_left, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullClass_invariant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_descend, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_descend_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_ker_le}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_kernel}
+  \uses{thm:st_functor}
+  \leanok
+  Given a source quotient $q:X\to Y$, a continuous linear functional
+  on $\check\Theta(X)$ factors through $\check\Theta(q)$ precisely
+  when it kills $[x\otimes u]$ for all $x\in\ker q$ and all $u$.
+  The kernel of the lifted map is the closed span of these classes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull the functional back to the completed tensor product. Choose
+  an algebraic linear section of $q$ to descend it on the algebraic
+  tensor. The vanishing hypothesis removes the error in a lift of
+  a first factor. The open quotient property of the projective
+  tensor map gives continuity before completion, so the descended
+  functional extends to the completion. Surjectivity of the completed
+  tensor map and invariance of the original functional imply
+  invariance downstairs. It therefore annihilates the closed source
+  differences. The converse follows on pure classes. Now separate
+  any class outside the stated closed span by a continuous functional
+  on its Hausdorff quotient.
+\end{proof}
+
+\begin{theorem}[Right exactness and compact sources]
+  \label{thm:st_right_exact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_complex, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_exact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullMap_right_exact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensorMap_injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_fullMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_fullMap_injective}
+  \uses{lem:st_functional,thm:st_functor,thm:st_compact_split}
+  \leanok
+  Applying $\check\Theta$ to an exact sequence
+  $X_0\to X_1\to X_2\to0$ of smooth Casselman--Wallach
+  representations gives an exact sequence of the same form.
+  For a compact source the functor also preserves injections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Functoriality gives a complex. The image at the middle term
+  contains the generating classes in Lemma~\ref{lem:st_functional}
+  and is closed, proving equality with the kernel. At a compact
+  source carry the lifted map through the averaging sections. It
+  acts there by $f\widehat\otimes1$, since the tensor map takes
+  fixed vectors to fixed vectors. An injection between the finite
+  dimensional source objects has a continuous linear left inverse.
+  Tensoring this inverse with the identity gives injectivity on
+  the tensor product and hence on fixed vectors.
+\end{proof}
+
+\begin{corollary}[The two twists]
+  \label{cor:st_quotient_rows}
+  \lean{BMSZ.Howe.SmoothTower.quotient_comp, BMSZ.Howe.SmoothTower.intertwines_before, BMSZ.Howe.SmoothTower.calculationMap}
+  \lean{BMSZ.Howe.SmoothTower.calculationMap_class, BMSZ.Howe.SmoothTower.calculationMap_equivariant, BMSZ.Howe.SmoothTower.calculation_quotient}
+  \lean{BMSZ.Howe.SmoothTower.row_quotient, BMSZ.Howe.SmoothTower.calculation_right_exact, BMSZ.Howe.SmoothTower.calculation_injective}
+  \uses{thm:st_right_exact,thm:st_row_projection}
+  \leanok
+  The same exactness conclusions hold with the determinant and
+  negative-block twists of (3.16). In particular the twisted lift
+  of any smooth quotient of the preceding representation is a
+  quotient of the current full row.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The scalar characters occur on both sides of the intertwining
+  identity. They leave the linear maps, their kernels, images and
+  topologies unchanged. Compose with the isomorphism realizing
+  the current row on the chosen normalized model.
+\end{proof}

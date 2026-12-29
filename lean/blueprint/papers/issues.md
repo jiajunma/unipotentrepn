@@ -112,6 +112,12 @@ The [oscillator section](../../CombUnipotent/Howe/OneSpace.lean) realizes
 both the initial line and the two twists. The orbit bound and cycle
 identity of Theorem 10.9 are still needed.
 
+The [full smooth lift](../../CombUnipotent/Howe/FullExact.lean) preserves
+right exact sequences. This remains true with the two twists. See
+[#184](https://github.com/jiajunma/unipotentrepn/issues/184) for the
+maps and [#185](https://github.com/jiajunma/unipotentrepn/issues/185)
+for the iterated integral quotient.
+
 [Degree zero](../../CombUnipotent/Howe/VacuumGraph.lean) in
 [#105](https://github.com/jiajunma/unipotentrepn/issues/105) gives
 continuous multiplicity one for simple sources containing the inverse
@@ -238,6 +244,8 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HTR | P1 | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) | Realize the six smooth recursions of JAMS (3.16) on the actual groups | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) |
 | HCS | P1 | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) | Identify the full and integral smooth theta lifts for compact sources | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) |
 | HTO | P1 | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) | Prove nonvanishing, unitarity, decay and simplicity of the one-row smooth theta lifts | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |
+| HEQ | P1 | [#184](https://github.com/jiajunma/unipotentrepn/issues/184) | Prove right exactness of the full smooth theta lift on the real covers | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) |
+| HIQ | P1 | [#185](https://github.com/jiajunma/unipotentrepn/issues/185) | Construct positive integral quotients along the actual smooth theta tower | [#184](https://github.com/jiajunma/unipotentrepn/issues/184) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
 | ACD | P1 | [#52](https://github.com/jiajunma/unipotentrepn/issues/52) | Realize the five classical row changes by skew nilpotent specializations | — |
