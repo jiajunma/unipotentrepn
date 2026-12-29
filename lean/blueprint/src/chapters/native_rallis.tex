@@ -1316,3 +1316,92 @@ of coinvariants have the Hausdorff quotient topology.
   The comparison of the real action with the split coordinates
   identifies the plane without choosing a lift of the compact group.
 \end{proof}
+
+\section{Dilation in split plane coordinates}
+
+\begin{lemma}[Two moving blocks]
+  \label{lem:native_rallis_dilation_ratio}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.graph, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.top, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.bottom}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.pair_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.top_one, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.lin}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.bottom_lin, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.displacement_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.displacement_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.top_parabolic}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.stretch, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.stretch_rep, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.axes_stretch}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.block_stretch}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.entries, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.block_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.top_cont}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.bottom_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.height, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.det_finite}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.height_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.height_one, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.height_nonneg}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.back, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.ratio, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.ratio_pos}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.Factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.middle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.determinant_back}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.middle_det, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.blocks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.height_move}
+  \leanok
+  \uses{thm:native_rallis_dilation_regular}
+  In the chosen complex basis write $A(x),B(x)$ for the two blocks
+  of $x^{-1}|_X$ and set $d(x)=|\det A(x)|$. The entries on $K$
+  are compact-finite and $\delta(x)=\lVert B(x)\rVert$ for the real
+  operator norm. There is a fixed lift $g$ scaling the two summands
+  by $2$ and $1/2$. For $x,y\in K$ and $p$ in the parabolic with
+  $xg^{-n}=py$, put
+  \[
+    M=2^{-n}p^{-1}|_X,\qquad
+    \lambda=\frac{|\det(p|_X)|}{|\det(g^{-n}|_X)|}.
+  \]
+  Then $A(y)M=A(x)$, $B(y)M=2^{-2n}B(x)$,
+  $|\det M|\lambda=1$ and $d(y)=\lambda d(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the split torus at $\log 2$ and compute its powers on the
+  two summands. Apply the block product identity in the parabolic
+  frame. Taking the complex determinant on the plane gives the
+  last identities, including when $A(x)$ is singular.
+\end{proof}
+
+\begin{lemma}[Uniform contraction]
+  \label{lem:native_rallis_dilation_gain}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.lin_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.norm_lin_smul, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.norm_lin_mul}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.adjugate_estimate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.axes_turn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.first_row}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.left_inverse}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.compress, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.compress_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.amount}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.compressed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.compact_bounds}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.decay, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.contraction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.bounds}
+  \leanok
+  \uses{lem:native_rallis_dilation_ratio}
+  There is a single $C\geq 1$ with $d,\delta\leq C$,
+  $1\leq C\lambda$ and
+  $\delta(y)\leq 2^{-n} C\lambda\delta(x)$ in every such factorization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact elements commute with $L$. The first row of the inverse
+  gives a left inverse of the column of blocks. It expresses $M$
+  continuously in terms of $x,y$ and $2^{-2n}\in[0,1]$. Bound the
+  determinant and the adjugate on that compact image. Multiply the
+  lower block identity on the right by the adjugate and use the
+  operator norm estimate.
+\end{proof}
+
+\begin{lemma}[An invariant polynomial vanishing on the stabilizer]
+  \label{lem:native_rallis_dilation_defect}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.wall, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.bottom_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.on_wall}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.reversed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.cancel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.height_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.product_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.square, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.square_nonneg}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.square_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.square_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.reverse_finite}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.defect, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.defect_nonneg, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.defect_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.defect_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.defect_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.defect_zero}
+  \leanok
+  \uses{lem:native_rallis_dilation_gain}
+  The function $d$ is left invariant under $S=K\cap P$.
+  There is a continuous nonnegative left $S$-invariant function
+  $D$ with compact-finite complexification whose zero set is $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The restriction of the plane determinant to the compact subgroup
+  has modulus one. For $D$ take the sum of squared absolute values
+  of all entries of $A(x)B(x^{-1})$ and $B(x)B(x^{-1})$. The
+  stabilizer matrices cancel in these products. The left inverse
+  of the column shows that vanishing is equivalent to $B(x^{-1})=0$.
+  The entries of the reversed block are again coefficients of
+  a finite-dimensional representation.
+\end{proof}

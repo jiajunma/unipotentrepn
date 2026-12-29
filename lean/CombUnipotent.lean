@@ -2879,6 +2879,7 @@ import CombUnipotent.Annihilator.OrbitInteger
 import CombUnipotent.Annihilator.OrbitHeight
 import CombUnipotent.Annihilator.OrbitDrop
 import CombUnipotent.Annihilator.OrbitLeading
+import CombUnipotent.Annihilator.DominantModules
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -2914,6 +2915,7 @@ import CombUnipotent.Annihilator.DoubleVariety
 import CombUnipotent.Annihilator.Values
 import CombUnipotent.Annihilator.BorelSupport
 import CombUnipotent.Annihilator.FamilyOrbit
+import CombUnipotent.Annihilator.AdjointHeight
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5479,6 +5481,17 @@ import CombUnipotent.Analysis.NativeRallisDilationBlock
 import CombUnipotent.Analysis.NativeRallisDilationRegular
 import CombUnipotent.Analysis.NativeRallisDilationModel
 import CombUnipotent.Analysis.NativeRallisDilationSplit
+import CombUnipotent.Analysis.NativeRallisDilationGraph
+import CombUnipotent.Analysis.NativeRallisDilationScale
+import CombUnipotent.Analysis.NativeRallisDilationEntries
+import CombUnipotent.Analysis.NativeRallisDilationRatio
+import CombUnipotent.Analysis.NativeRallisDilationOperator
+import CombUnipotent.Analysis.NativeRallisDilationStack
+import CombUnipotent.Analysis.NativeRallisDilationCompress
+import CombUnipotent.Analysis.NativeRallisDilationGain
+import CombUnipotent.Analysis.NativeRallisDilationStabilizer
+import CombUnipotent.Analysis.NativeRallisDilationSquares
+import CombUnipotent.Analysis.NativeRallisDilationDefect
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists

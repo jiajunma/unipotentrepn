@@ -191,7 +191,7 @@ def main():
     job.add_argument("--minutes", type=int, default=15)
     job.add_argument("--concurrency", type=int, default=3, help="maximum local model clients")
     job.add_argument("--site-concurrency", type=int, default=4, help="maximum site jobs")
-    job.add_argument("--timeout", type=int, default=240, help="model timeout in seconds")
+    job.add_argument("--timeout", type=int, default=600, help="model and file timeout in seconds")
     job.add_argument("--group", default="fgkey-bmsz")
     action = job.add_mutually_exclusive_group()
     action.add_argument("--handoff", help="send only failed Kimi tasks from this run to Codex")

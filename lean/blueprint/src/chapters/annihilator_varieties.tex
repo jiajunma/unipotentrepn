@@ -778,6 +778,33 @@
   Apply Lemma~\ref{lem:av_orbit_extremal}.
 \end{proof}
 
+\begin{lemma}[From dominant modules to virtual orbit characters]
+  \label{lem:av_orbit_dominant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.DominantModules, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.lower_mem}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.DominantModules.weight_flag, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_dominantModules}
+  \leanok
+  \uses{def:av_highest,lem:av_orbit_leading}
+  Assume the root geometry of issue \#28 and the following finite
+  highest weight theorem of issue \#155. For each integral dominant
+  $\delta$ there is a simple quotient at Verma parameter
+  $\delta+\rho$ with a finite simultaneous Cartan eigenbasis.
+  One designated eigenvector has weight $\delta$ and the other
+  weights are obtained by subtracting nonempty sums of positive
+  roots. Then for every allowed intermediate lattice $Q$ the
+  orbit sums are virtual characters of the given tensor system.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a regular dominant direction in the root lattice and
+  move the desired weight into the dominant chamber. Every lower
+  weight still belongs to $Q$ because the difference belongs to
+  the root lattice. The regular direction separates each of
+  these weights from the designated one. The eigenbasis gives a
+  weight flag, and exhaustivity of the tensor system supplies a
+  representative with this multiset. Apply
+  Lemma~\ref{lem:av_orbit_leading}.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -2345,4 +2372,47 @@
   comparisons for other evaluations. Along the two-sided order
   use containment, then separation in case of equal dimension.
   For strict inclusion apply separation to exclude equality.
+\end{proof}
+
+\begin{lemma}[Degree bound for a family of derivations]
+  \label{lem:av_iter_degree}
+  \lean{BMSZ.Counting.Continuation.AV.IterDegree.Bound, BMSZ.Counting.Continuation.AV.IterDegree.linear, BMSZ.Counting.Continuation.AV.IterDegree.zero, BMSZ.Counting.Continuation.AV.IterDegree.Bound.scalar, BMSZ.Counting.Continuation.AV.IterDegree.Bound.add, BMSZ.Counting.Continuation.AV.IterDegree.Bound.smul, BMSZ.Counting.Continuation.AV.IterDegree.Bound.step, BMSZ.Counting.Continuation.AV.IterDegree.Bound.mul, BMSZ.Counting.Continuation.AV.IterDegree.filtered, BMSZ.Counting.Continuation.AV.IterDegree.successive, BMSZ.Counting.Continuation.AV.IterDegree.bracket, BMSZ.Counting.Continuation.AV.IterDegree.Leibniz, BMSZ.Counting.Continuation.AV.IterDegree.weight, BMSZ.Counting.Continuation.AV.IterDegree.bounded}
+  \leanok
+  If all words of more than $c$ right brackets on each linear
+  generator vanish, all words of more than $ck$ brackets vanish
+  on filtration degree $k$. On a finite-dimensional vector space
+  suppose the generators of a family of operators are eigenvectors
+  for commutation with one operator, of weights with real part
+  at most $-1$. Then all sufficiently long products vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The derivation rule shows that bounds add under multiplication,
+  by induction on the length of the word. No two derivations have
+  to commute. For the second assertion, the weight of the product
+  is the sum of the weights. A nonzero product would give an
+  eigenvalue of a fixed endomorphism. Its finite spectrum bounds
+  the length.
+\end{proof}
+
+\begin{proposition}[Uniform vanishing for all negative words]
+  \label{prop:av_height}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveDirection, BMSZ.Counting.Continuation.AV.Flag.Roots.direction, BMSZ.Counting.Continuation.AV.Flag.Roots.direction_eval, BMSZ.Counting.Continuation.AV.Flag.Roots.normalized, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_direction, BMSZ.Counting.Continuation.AV.Flag.Roots.rightBracket, BMSZ.Counting.Continuation.AV.Flag.Roots.right_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.iter_gen, BMSZ.Counting.Continuation.AV.Flag.Roots.height_of_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.height_bound}
+  \leanok
+  \uses{lem:av_iter_degree,def:av_orbit_input}
+  Under the root geometry input and with the given intermediate
+  lattice, the height assertion of \#144 holds on all of $U$,
+  including the centre. Only the existence of a Cartan direction
+  positive on the positive roots is needed for the operator step.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Average the real coroot pairings with a regular dominant
+  integral weight. The transpose Weyl action realizes the resulting
+  functional on roots by the real part of evaluation at a Cartan
+  element. Rescale by the sum of the reciprocals of its positive
+  values. Each negative root bracket on $\mathfrak g$ then has
+  weight with real part at most $-1$ for commutation with the
+  adjoint of this Cartan element. Apply the previous lemma and
+  transport the bracket identities through the enveloping map.
 \end{proof}

@@ -17,7 +17,8 @@ def translate(run, batch, task, assignment, request, route):
     client = assignment["client"]
     message = prompt(batch, task)
     row = dict(assignment, family=task["family"], prompt_sha256=sha(message.encode()),
-               started=started, status="service_error", complete=False)
+               started=started, status="service_error", complete=False,
+               translation_policy="elaboration-review-v2", timeout_s=request["timeout"])
     if "item" in task:
         row["item"] = task["item"]
     try:
