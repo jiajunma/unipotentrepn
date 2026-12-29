@@ -2933,6 +2933,7 @@ import CombUnipotent.Cartans.RealParameterSpEquivariance
 import CombUnipotent.Cartans.RealParameterSpLift
 import CombUnipotent.Cartans.RealParameterSpShift
 import CombUnipotent.Theory.DistributionFiltration
+import CombUnipotent.Theory.DistributionFiltered
 import CombUnipotent.Theory.DistributionVirtual
 import CombUnipotent.Theory.GoodGrowthSeries
 import CombUnipotent.Theory.GoodGrowthSmooth
