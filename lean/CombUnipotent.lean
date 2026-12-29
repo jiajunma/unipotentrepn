@@ -2967,6 +2967,11 @@ import CombUnipotent.Annihilator.RegularShift
 import CombUnipotent.Annihilator.ReducedRoots
 import CombUnipotent.Annihilator.CartanProduct
 import CombUnipotent.Annihilator.RootSeparation
+import CombUnipotent.Annihilator.SignedReflection
+import CombUnipotent.Annihilator.AffineMirror
+import CombUnipotent.Annihilator.MirrorTransport
+import CombUnipotent.Annihilator.WeightOrigin
+import CombUnipotent.Annihilator.RootTranslations
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.WallSystem

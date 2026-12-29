@@ -1610,6 +1610,46 @@
   follows from the assumption on individual reflections.
 \end{proof}
 
+\begin{lemma}[Affine reflections on the full complex dual]
+  \label{lem:av_affine_group}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.signed_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallForm, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_change, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_twice}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_transport}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_injective, BMSZ.Counting.Continuation.AV.Flag.Roots.through_mirror, BMSZ.Counting.Continuation.AV.Flag.Roots.through_integral}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mirrorGroup, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.linear_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.translate_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_mem}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_root_images,lem:av_finite_weyl,lem:av_distinct}
+  Put $L_{\alpha,k}(x)=x(\check\alpha)-k$ for a positive root
+  and an integer $k$. The transformations
+  $r_{\alpha,k}(x)=x-L_{\alpha,k}(x)\alpha$ are involutions.
+  Pullback carries each $L$ to a signed $L$ and conjugates the
+  corresponding reflections. The generated group contains all
+  root-lattice translations and the linear Weyl group.
+
+  For $wz-z$ in the root lattice the affine map
+  $w_z(x)=w(x-z)+z$ belongs to this group. The map $w\mapsto w_z$
+  is injective. Reflections with $L_{\alpha,k}(z)=0$ lie in the
+  image of the integral reflection subgroup.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $s_\alpha\beta=d\gamma$ with $d=\pm1$.
+  The product $s_\gamma s_\alpha s_\beta s_\alpha$ fixes $\gamma$
+  and sends every weight to itself plus a multiple of $\gamma$.
+  It has finite order, hence this multiple vanishes. This gives
+  $(s_\alpha x)(\check\beta)=d x(\check\gamma)$ on the entire dual.
+  Pullback by $r_{\alpha,k}$ sends $L_{\beta,l}$ to
+  $dL_{\gamma,d(l-k\alpha(\check\beta))}$. The level is integral,
+  and substitution gives the conjugation relation.
+
+  The level zero maps are the original generators. Composing
+  $r_{\alpha,1}$ with $r_{\alpha,0}$ gives translation by $\alpha$.
+  Apply closure under products and inverses. Now $w_z$ is $w$
+  followed by translation by $z-wz$. Evaluating at $x+z$ recovers
+  $wx$. At a wall through $z$, $(s_\alpha)_z=r_{\alpha,k}$
+  and $\alpha$ pairs integrally with $z$.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
