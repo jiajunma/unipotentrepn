@@ -2134,6 +2134,132 @@
   finite sum in the given family and use linear independence.
 \end{proof}
 
+\begin{lemma}[Negative simple string descent]
+  \label{lem:av_negative_string}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.string_descent, BMSZ.Counting.Continuation.AV.StringOperator.negative_step, BMSZ.Counting.Continuation.AV.StringOperator.power_into, BMSZ.Counting.Continuation.AV.StringOperator.range_stable, BMSZ.Counting.Continuation.AV.StringOperator.pull_primitive, BMSZ.Counting.Continuation.AV.StringOperator.compose_primitive, BMSZ.Counting.Continuation.AV.StringOperator.negative_entry, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_ad_nil, BMSZ.Counting.Continuation.AV.Flag.Roots.in_lower_image, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_trans, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_descent}
+  \leanok
+  \uses{def:av_primitive_in, lem:av_primitive_embedding}
+  Let $\alpha$ be simple and $\nu(\alpha^\vee)=m+1$ with
+  $m\geq0$ integral. A primitive vector of shifted parameter $\mu$
+  in $M(\nu)$ comes from $M(s_\alpha\nu)$ if
+  $(\mu-\rho)(\alpha^\vee)$ is not a nonnegative integer.
+  The preimage is a primitive vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The simple image contains $F_\alpha^{m+1}$ applied to the
+  highest vector. Local nilpotence of $\operatorname{ad} F_\alpha$
+  lets a sufficiently high power of $F_\alpha$ move each vector
+  of the cyclic module into this image. For a highest string
+  starting at the indicated weight the raising coefficients
+  $(i+1)((\mu-\rho)(\alpha^\vee)-i)$ never vanish. Raise back to
+  its initial vector and use injectivity to pull back all relations.
+\end{proof}
+
+\begin{definition}[Integral root criterion]
+  \label{def:av_integral_primitive}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.integralPrimitive}
+  \leanok
+  \uses{def:av_primitive_in}
+  For a positive root $\beta$ ask for a primitive vector of
+  shifted weight $s_\beta\nu$ in $M(\nu)$ whenever
+  $\nu(\beta^\vee)$ is a positive integer.
+\end{definition}
+
+\begin{lemma}[Reduction to infinitely many slices]
+  \label{lem:av_primitive_slices}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.induct_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_negative_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_transport, BMSZ.Counting.Continuation.AV.StringOperator.parallel_slice, BMSZ.Counting.Continuation.AV.StringOperator.integer_slices, BMSZ.Counting.Continuation.AV.StringOperator.negative_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_step, BMSZ.Counting.Continuation.AV.Flag.Roots.infinite_primitive}
+  \leanok
+  \uses{def:av_integral_primitive, lem:av_negative_string}
+  Suppose $\alpha$ is simple, $\beta$ is positive and distinct
+  from $\alpha$, and the integral root criterion holds for
+  $s_\alpha\beta$. For every $\nu(\beta^\vee)=k+1$ with $k\ge0$
+  integral, some line through $\nu$ in this hyperplane has
+  infinitely many distinct parameter values $z$ at which
+  $M(\nu+zd)$ contains a primitive vector of shifted weight
+  $\nu+zd-(k+1)\beta$. The simple cases and the step from
+  $s_\alpha\beta$ to $\beta$ suffice for all positive roots.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $d(\alpha^\vee)=1$ and $d(\beta^\vee)=0$ using the
+  nonsingular two by two Cartan pairing. Since
+  $\beta(\alpha^\vee)$ is integral, for infinitely many $z$
+  both $\eta=\nu+zd$ and $s_\beta\eta$ pair with $\alpha^\vee$
+  in negative integers. Reflect to the positive side. Compose
+  the embedding for $s_\alpha\beta$ with a simple embedding and
+  descend by Lemma~\ref{lem:av_negative_string}. For the last
+  assertion, positive roots missing from any property closed
+  under this step and containing all simple roots form a set
+  stable under every simple reflection. A nonempty such set
+  would contain both a root and its negative.
+\end{proof}
+
+\begin{lemma}[Polynomial raising operators in Verma coordinates]
+  \label{lem:av_verma_coordinates}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.presentedBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.presented_basis_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_tail, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_word, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_polynomial, BMSZ.Counting.Continuation.AV.Flag.Roots.exponentBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.exponent_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.exponent_eigen, BMSZ.Counting.Continuation.AV.Flag.Roots.weightIndex, BMSZ.Counting.Continuation.AV.Flag.Roots.weightColumns, BMSZ.Counting.Continuation.AV.Flag.Roots.columns_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.columns_span, BMSZ.Counting.Continuation.AV.Flag.Roots.raising, BMSZ.Counting.Continuation.AV.Flag.Roots.raising_column, BMSZ.Counting.Continuation.AV.Flag.Roots.raising_iff}
+  \leanok
+  Fix the relative weight $\delta$. For every shifted weight $\nu$
+  the weight space of weight $\nu-\rho-\delta$ in $M(\nu)$ has the
+  same finite set of basis indices, the nonnegative root exponents
+  summing to $\delta$. In these bases and the full negative PBW basis
+  on the target, all columns of the simultaneous positive root
+  action depend polynomially on each line of shifted parameters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split a PBW word into its negative part and its Borel tail.
+  The latter acts on the generator through the character at
+  $\nu-\rho$. The former gives a single basis coordinate. Extend
+  by linearity to a word with a raising operator on the left.
+  The weight decomposition selects exactly the indicated exponents,
+  which are finite in number by the positive Cartan direction.
+  One nonzero vector per positive root suffices since its root
+  space is a line.
+\end{proof}
+
+\begin{theorem}[Positive integral embeddings]
+  \label{thm:av_integral_embedding}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_kernel, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_dependent, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_specialize, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_primitive, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_embedding, BMSZ.Counting.Continuation.AV.Standards.verma_embedding}
+  \leanok
+  \uses{lem:av_verma_coordinates, lem:av_polynomial_kernel, lem:av_primitive_slices, lem:av_primitive_embedding}
+  For every positive root $\beta$ and every shifted weight
+  $\nu$ with $\nu(\beta^\vee)$ a positive integer there is an
+  injective intertwiner $M(s_\beta\nu)\to M(\nu)$. No dominance
+  or regularity condition on the other pairings is needed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A nonzero joint kernel vector at relative weight $\delta$
+  satisfies the full highest weight relations and conversely.
+  By the preceding lemma and Lemma~\ref{lem:av_polynomial_kernel},
+  existence of such a vector specializes from infinitely many
+  distinct points of a line to its origin. For
+  $\delta=\nu(\beta^\vee)\beta$ use the slices of
+  Lemma~\ref{lem:av_primitive_slices}. The simple root case is
+  the explicit lowering power, so induction proves the criterion
+  at every positive root. Apply the primitive-vector injection
+  and transport it to the indicated standard modules.
+\end{proof}
+
+\begin{theorem}[The surviving column in Counting v4, Lemma 3.15]
+  \label{thm:av_wall_column}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.wall_column}
+  \leanok
+  \uses{lem:av_column_reduction, thm:av_integral_embedding}
+  For a regular dominant shift $p$ and a dominant shift $q$ in
+  the same admissible lattice coset, each label $v$ with descent
+  set disjoint from the wall of $q$ satisfies
+  $[M(u(\lambda+q)):L(v(\lambda+q))]=
+    [M(u(\lambda+p)):L(v(\lambda+p))]$ for every Weyl element $u$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Supply the embeddings of Theorem~\ref{thm:av_integral_embedding}
+  to Lemma~\ref{lem:av_column_reduction}. This applies to every
+  regular lift of a singular row.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
