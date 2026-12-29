@@ -805,6 +805,26 @@
   Lemma~\ref{lem:av_orbit_leading}.
 \end{proof}
 
+\begin{lemma}[The cyclic generator of a simple highest weight quotient]
+  \label{lem:av_verma_generator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_quotient_iff, BMSZ.Counting.Continuation.AV.Flag.Roots.generator_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.shifted_generator}
+  \leanok
+  \uses{def:av_highest,lem:av_simple_quotient}
+  For every complex parameter $\nu$ the Verma presentation admits a
+  nonzero cyclic simple quotient if and only if its defining left
+  ideal is proper. A vector satisfying those relations transforms by
+  $(\nu-\rho)\circ\mathrm{pr}$ on the Borel. At $\nu=\delta+\rho$
+  its Cartan weight is $\delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the defining ideal contains the identity, the proposed generator
+  vanishes. Otherwise enlarge it to a maximal left ideal. The quotient
+  by this ideal is simple and the image of the identity generates it,
+  so that image is nonzero. Evaluate the generating relations and use
+  that the Borel projection fixes the Cartan.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
