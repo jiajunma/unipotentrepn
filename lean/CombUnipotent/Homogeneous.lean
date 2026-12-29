@@ -255,3 +255,9 @@ import CombUnipotent.Homogeneous.TransferRank
 import CombUnipotent.Homogeneous.QuotientBound
 import CombUnipotent.Homogeneous.IncidentSource
 import CombUnipotent.Homogeneous.EffectiveQuotient
+import CombUnipotent.Homogeneous.KernelPartner
+import CombUnipotent.Homogeneous.KernelVacuum
+import CombUnipotent.Homogeneous.SecondSummand
+import CombUnipotent.Homogeneous.RankConservation
+import CombUnipotent.Homogeneous.IntermediateCover
+import CombUnipotent.Homogeneous.ConsecutiveIncidence
