@@ -58,10 +58,10 @@ end Sharp
 
 variable {D : LocalData} [LocalAssumptions D] (P : SiegelProblem)
 
-theorem sharp_all (p : pairs P.R ⊆ D.howePairs) (j : characters P.R ∈ D.characters P.R.G)
+theorem sharp_all (j : characters P.R ∈ D.characters P.R.G)
     (i : Characters P.s) (r : ℕ) :
     AtMost (P.factors.series i).τ r ↔ SiegelLength.width P.s P.xs.sum (P.factors.ψ i) ≤ r :=
-  Sharp.exact_length P (of_pairs P p j (SiegelLength.bounds_all P)) (SiegelLength.bounds_all P) i r
+  Sharp.exact_length P (of_characters P j (SiegelLength.bounds_all P)) (SiegelLength.bounds_all P) i r
 
 end CW.Images
 end OscillatorChoice.Rallis

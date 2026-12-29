@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.GoodIntegralActualRegistry
 
-/-! # The combined assumptions are exactly the five separate lists -/
+/-! # The combined assumptions are exactly the core and the three lists on the chosen flags -/
 
 noncomputable section
 
@@ -18,14 +18,13 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 open GoodIntegral.OscillatorChoice.Rallis.CW
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b t h)
-variable [a : LocalAssumptions (core b)] [w : LocalAssumptions (testList b)]
+variable [a : LocalAssumptions (core b)]
 
 theorem without_factors (z : LocalAssumptions (onFlags b t h c)) :
     LocalAssumptions (SiegelCriterion.empty (scope b t h (actualChoices b))) where
   __ := z
   characterIndependent _ e := z.characterIndependent _ (.inl e)
   characterAdditive _ e := z.characterAdditive _ (.inl e)
-  oscillatorModel := vacant.oscillatorModel
   familySchmidVilonen := vacant.familySchmidVilonen
   topWavefront := vacant.topWavefront
 
@@ -50,31 +49,26 @@ theorem on_flags_iff :
   rintro ⟨s,p,d⟩
   rw [onFlags,Images.Ordinary.onAmbients_iff]
   refine ⟨{ s with
-    oscillatorModel := w.oscillatorModel
     familySchmidVilonen := d.familySchmidVilonen
     topWavefront := d.topWavefront },?_⟩
   rintro _ ⟨i,rfl⟩
   exact (principal_pair_iff b).mp p i
 
-omit a w in
+omit a in
 theorem single_iff :
     LocalAssumptions (combinedList b t h c) ↔
       ∃ k : LocalAssumptions (core b),
       letI := k
-      ∃ v : LocalAssumptions (testList b),
-      letI := v
       LocalAssumptions (SiegelCriterion.empty (scope b t h (actualChoices b))) ∧
       LocalAssumptions (principalList b) ∧
       LocalAssumptions (familyList b t h (actualChoices b) c) := by
   constructor
   · intro z
     let k := combined_core b t h c z
-    let v := combined_tests b t h c z
-    refine ⟨k,v,(on_flags_iff b t h c).mp ?_⟩
+    refine ⟨k,(on_flags_iff b t h c).mp ?_⟩
     rwa [← combined_eq]
-  rintro ⟨k,v,H⟩
+  rintro ⟨k,H⟩
   let _ := k
-  let _ := v
   rw [combined_eq]
   exact (on_flags_iff b t h c).mpr H
 

@@ -38,14 +38,12 @@ theorem lower_simple_iff (u : Tests b) :
   exact (LowerFamily.tests_iff _ hc).mpr (h i hc) a r
 
 theorem simple_tests_iff :
-    LocalAssumptions (testList b) ↔ ∃ u : Tests b, LowerSimple b u := by
+    (∀ P ∈ testList b, P.Model) ↔ ∃ u : Tests b, LowerSimple b u := by
   constructor
   · intro a
-    let _ := a
-    exact ⟨upper_models b,fun i hc ↦ (LowerFamily.tests_iff _ hc).mp
-      (lower_models b _ i hc)⟩
+    obtain ⟨u,r⟩ := (test_list_iff b).mp a
+    exact ⟨u,fun i hc ↦ (LowerFamily.tests_iff _ hc).mp (r u i hc)⟩
   rintro ⟨u,s⟩
-  refine {vacant with oscillatorModel := ?_}
   intro P h
   rw [required b u] at h
   exact h.elim ((tests_iff b).mp u P) ((lower_simple_iff b u).mpr s P)

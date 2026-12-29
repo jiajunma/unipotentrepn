@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Theory.GoodIntegralActualTested
 import CombUnipotent.Theory.GoodIntegralOscillatorSmaller
 
@@ -29,24 +30,24 @@ def lowerTests (F : Choices (forms b).stages) : Set OscillatorChoice.Rallis.Prob
       (a : 2 < (F i).problem.xs.sum) (r : Lower (F i).problem.xs),
       LowerFamily.problem (F i).problem e a r = P}
 
-def testList : LocalData where
-  oscillatorTests := Problems b ∪ {P | ∃ u : Tests b, P ∈ lowerTests b (standard b u)}
+def testList : Set OscillatorChoice.Rallis.Problem :=
+  Problems b ∪ {P | ∃ u : Tests b, P ∈ lowerTests b (standard b u)}
 
 theorem required (u : Tests b) :
-    (testList b).oscillatorTests = Problems b ∪ lowerTests b (standard b u) := by
+    testList b = Problems b ∪ lowerTests b (standard b u) := by
   apply Set.ext
   intro P
   change P ∈ Problems b ∨ (∃ w : Tests b, P ∈ lowerTests b (standard b w)) ↔ _
   exact or_congr Iff.rfl ⟨fun ⟨_,h⟩ ↦ h, fun h ↦ ⟨u,h⟩⟩
 
-variable [LocalAssumptions (testList b)]
-
+/-- The ordinary theorem constructs all upper flags directly from the raw data. -/
 theorem upper_models : Tests b :=
-  (tests_iff b).mpr fun P h ↦ LocalAssumptions.oscillatorModel (D := testList b) P (Or.inl h)
+  fun i ↦ Paper.Howe.actual_upper i (initial b i)
 
+/-- Each use of a lower member belongs to the same normalized family. -/
 theorem lower_models (u : Tests b) (i : Index (forms b).stages)
     (e : (standard b u i).problem.s = .Cstar) :
     LowerFamily.Tests (standard b u i).problem e :=
-  fun a r ↦ LocalAssumptions.oscillatorModel (D := testList b) _ (Or.inr ⟨u,i,e,a,r,rfl⟩)
+  fun a r ↦ Paper.Howe.actual_tests (initial b) (standard b u) _ (.inr ⟨i,e,a,r,rfl⟩)
 
 end BMSZ.Theory.GoodIntegral.Actual

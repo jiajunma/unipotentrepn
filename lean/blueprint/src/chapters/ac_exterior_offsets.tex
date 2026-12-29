@@ -1,0 +1,80 @@
+\chapter{The two symbol conventions and exterior degree}
+\label{chap:ac_exterior_offsets}
+
+\begin{lemma}[Finite sections with an offset]
+  \label{lem:ac_laurent_sections}
+  \lean{BMSZ.AC.Filtered.Natural.restrict_tail, BMSZ.AC.Filtered.Natural.extend_finite}
+  \lean{BMSZ.AC.Filtered.Natural.lower_indices}
+  \lean{BMSZ.AC.Filtered.Natural.levels, BMSZ.AC.Filtered.Natural.cutoff}
+  \lean{BMSZ.AC.Filtered.Natural.sections, BMSZ.AC.Filtered.Natural.lower_iff}
+  \lean{BMSZ.AC.Filtered.Natural.lower, BMSZ.AC.Filtered.Natural.symbols}
+  \lean{BMSZ.AC.Filtered.Natural.apply_symbol, BMSZ.AC.Filtered.Natural.pure}
+  \leanok
+  \uses{lem:ac_rees_cokernel,lem:ac_shifted_test}
+  Let $F$ be an exhaustive filtration by natural numbers with
+  $F_0=0$. For $j\in\mathbf Z$ put $D_i=F_{\max(0,i-j)}$.
+  There is a canonical isomorphism of complex vector spaces
+  \[
+    \mathcal R(D)/t\mathcal R(D)\simeq\operatorname{Gr} F
+  \]
+  taking the class of a section supported at $n+j$ with coefficient
+  $x\in F_n$ to the degree $n$ term of $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict a Laurent sum $z$ to $n\mapsto z_{n+j}$ and extend a
+  finite section $w$ by $i\mapsto w_{\max(0,i-j)}$. The latter is
+  finitely supported because $w_0=0$. All Laurent coefficients at
+  $i\le j$ vanish by $F_0=0$, proving the inverse identities.
+  Membership in $t\mathcal R(D)$ requires the coefficient at $i$
+  to lie in $D_{i-1}$. Above $j$ set $i=n+1+j$. This gives exactly
+  $w_{n+1}\in F_n$, the lower section condition in the original
+  convention. Taking quotients gives the isomorphism, including the
+  stated formula at $n=0$.
+\end{proof}
+
+\begin{lemma}[Degree of a relative differential]
+  \label{lem:ac_natural_shift}
+  \lean{BMSZ.AC.Filtered.Natural.raising, BMSZ.AC.Filtered.Natural.lifted}
+  \lean{BMSZ.AC.Filtered.Natural.shift_symbol, BMSZ.AC.Filtered.Natural.shift_term}
+  \leanok
+  \uses{lem:ac_laurent_sections,lem:ac_shift}
+  For exhaustive layers $F,G$ and $d(F_n)\subseteq G_{1+n}$,
+  use offset $j+1$ on $F$ and $j$ on $G$. The Laurent symbol
+  corresponds to the degree-one map of the original graded spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The extension preserves the degree bound, including a negative
+  index since then the input is zero. The coefficient at $n+j$ in
+  the output is $d$ applied to the input coefficient at $n+j$.
+  Thus in the original indices this is $d(w_{n-1})$ when $n>0$.
+  At $n=0$ both formulas vanish. Pass to the symbol quotients and
+  evaluate on a single term.
+\end{proof}
+
+\begin{proposition}[Weighted polynomial tensor]
+  \label{prop:ac_tensor_levels}
+  \lean{BMSZ.AC.Model.tensorRaising, BMSZ.AC.Model.tensor_exhaustive}
+  \lean{BMSZ.AC.Model.tensorLevels, BMSZ.AC.Model.tensor_piece}
+  \lean{BMSZ.AC.Model.tensor_terms, BMSZ.AC.Model.tensorSymbols}
+  \lean{BMSZ.AC.Model.tensor_symbol}
+  \leanok
+  \uses{lem:ac_laurent_sections,def:ac_model,thm:ac_weighted}
+  On the entire tensor product of the polynomial space with the
+  filtered input, the target trace action raises the weighted
+  filtration by at most one. With offset $j$, a polynomial of
+  degree $l$ tensored with $x\in F_m$ belongs to level
+  $\lfloor l/2\rfloor+m+j$. The levels are exhaustive and the
+  symbol comparison holds on every term.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Tensor the actual target operator with the identity. Its pure
+  creation term multiplies by the quadratic pullback of the
+  target coordinate. The remaining term is in the original
+  weighted level by the degree bound. This constructs the layers
+  on the unquotiented tensor space. Pure tensors span and the
+  input is exhausted by its levels, hence finite sums also have
+  a common finite bound. Apply the first lemma to these layers.
+\end{proof}

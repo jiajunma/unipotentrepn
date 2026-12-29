@@ -25,7 +25,6 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 For a compatible flag this specializes to the actual induced metric. -/
 def Conclusion : Prop :=
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r
@@ -39,7 +38,6 @@ def Conclusion : Prop :=
 
 theorem theorem_2_1_mixed : Conclusion b t h c (z := z) := by
   let _ := combined_core b t h c z
-  let _ := combined_tests b t h c z
   let r := selected_lists b t h c
   let _ := without_factors b t h c r
   let _ := at_series b t h c r
