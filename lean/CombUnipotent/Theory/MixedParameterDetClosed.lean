@@ -13,7 +13,7 @@ open scoped Classical ComplexConjugate
 
 namespace Flag
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  (r : M.Registered D) (f : Key → Bool) (k : Key) (a : b.Categories)
+  (r : M.Registered) (f : Key → Bool) (k : Key) (a : b.Categories)
 
 include a in
 theorem target_closed : (M.atlas k.s k.z).Closed (det (position b r f k)) := by

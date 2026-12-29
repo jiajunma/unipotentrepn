@@ -1,5 +1,6 @@
 import CombUnipotent.Howe.SmoothAtlas
-import CombUnipotent.Theory.GoodParameterKey
+import CombUnipotent.MYD.FixedFormCount
+import CombUnipotent.Theory.ParameterValidity
 
 /-!
 # Actual standard covers at every signature

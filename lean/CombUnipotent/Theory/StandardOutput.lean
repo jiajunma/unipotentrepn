@@ -28,31 +28,31 @@ variable {xs : DualPart} {s : Kind} {z : Signs} {h : DualOrbit xs (root s)}
 
 namespace OrdinaryStandards
 namespace Family
-variable (v : Family u a m B)
+variable (v : Family u a m B) (len : r.p.target.category.FiniteLength)
 
-include v in
+include v len in
 theorem separated (t t' : L.model.U × C.Residual xs s z) :
     Nonempty (Action.Match (T.rep s z (u.ind t)) (T.rep s z (u.ind t'))) ↔ t = t' := by
   refine ⟨?_,fun h ↦ by subst h; exact ⟨.refl _⟩⟩
   rintro ⟨e⟩
-  let d := ((v.identifies t).symm.trans e).trans (v.identifies t')
-  exact v.label.injective (m.target.separate _ _ (GoodTower.equivalence d) d.intertwines)
+  let d := ((v.identifies len t).symm.trans e).trans (v.identifies len t')
+  exact (v.label len).injective (m.target.separate _ _ (GoodTower.equivalence d) d.intertwines)
 
-include v in
+include v len in
 theorem belongs (e : u.Tested) (t : L.model.U × C.Residual xs s z) :
     C.Belongs xs s z (u.ind t) := by
-  have hi := v.irreducible t
+  have hi := v.irreducible len t
   have hb := e t
   have h₀ := (u.block.reg _ (u.cw t)).belongs_iff.mpr
     ⟨hi,hb.genuine,u.block.cut _ hb hi⟩
   rwa [u.rows] at h₀
 
 def output (e : u.Tested) : L.model.U × C.Residual xs s z ↪ C.Unip xs s z where
-  toFun t := ⟨u.ind t,v.belongs e t⟩
+  toFun t := ⟨u.ind t,v.belongs len e t⟩
   inj' := by
     intro x y h
     have hj : u.ind x = u.ind y := congrArg Subtype.val h
-    exact (v.separated x y).mp (by rw [hj]; exact ⟨.refl _⟩)
+    exact (v.separated len x y).mp (by rw [hj]; exact ⟨.refl _⟩)
 
 end Family
 end OrdinaryStandards

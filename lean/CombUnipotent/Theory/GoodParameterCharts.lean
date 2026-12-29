@@ -34,7 +34,7 @@ theorem coords_at (h : b.stage k ∈ Set.range b.stage) : b.coords h = b.inGroup
     rfl
   exact hm _
 
-variable (r : M.Registered D)
+variable (r : M.Registered)
 
 def charts : Charts (M.tower r.stable) where
   models := Set.range b.stage

@@ -39,12 +39,14 @@ def Spans : Prop :=
 
 /-- In the usual realization the ordinary chart consists of all objects
 at the central character. Only the inclusion on simples is used. -/
-theorem spans_of_chart (chart : d.bad.Chart D)
+theorem spans_of_chart (chart : d.bad.Chart)
     (hχ : ∀ X ∈ d.p.target.cw, X.Simple → ∀ j : Differential S (SpecialGroup S).subtype X,
       TypeAPacket.Over k.F.χ (Annihilator.ideal j.d) → X ∈ chart.objects) : k.Spans := by
   intro X hm hs j hj
-  obtain ⟨w,hw⟩ := chart.filtration (hχ X hm hs j hj)
-  exact ⟨_,hw.character d.tgt⟩
+  obtain ⟨i,⟨m⟩⟩ := chart.label X (hχ X hm hs j hj) hs
+  refine ⟨Finsupp.single i 1,?_⟩
+  rw [d.bad.single,one_smul]
+  exact trace_match d.tgt k.closed hm (d.bad.member i) m
 
 theorem stable_plus (y : Classes) (r : S.R)
     (x : (T.rep alt sig y.val).V) (hx : x ∈ (k.skew ht y).plus) :
@@ -174,9 +176,9 @@ theorem unique_above (hd : ∀ x y : Classes, x ≠ y → Separated v x.val y.va
       Central.Parameters.twisted (k.reg y) k.action⟩
 
 include ht hf in
-theorem all_below (hc : Connected D (cut k.pfaffian) brows alt sig .I) :
+theorem all_below (len : d.p.target.category.FiniteLength) (hc : Connected D (cut k.pfaffian) brows alt sig .I) :
     Function.Surjective f := by
-  obtain ⟨w,hw⟩ := (k.models ht hc).prop_9_3
+  obtain ⟨w,hw⟩ := (k.models ht len hc).prop_9_3 len
   intro i
   obtain ⟨x,rfl⟩ := w.surjective i
   by_contra! hn
@@ -191,7 +193,7 @@ theorem all_below (hc : Connected D (cut k.pfaffian) brows alt sig .I) :
       (Finsupp.single_eq_of_ne (fun e ↦ hn y (Subtype.ext e.symm)))
   have he : k.read.trace (T.rep alt sig (a.family.ind (x,a.unit))) =
       d.bad.expand (Finsupp.single (w x).val 1) := by
-    rw [k.compare ht,d.bad.single,one_smul]
+    rw [k.compare ht len,d.bad.single,one_smul]
     exact (trace_match d.tgt k.closed (d.bad.member _) (a.member x)
       (hw x).2.1.some).symm
   have hz := c.outside (a.family.ambient.series (a.family.tested a.registered) (x,a.unit))
@@ -204,18 +206,18 @@ include ht in
 /-- The same count on one connected branch gives the full bijection
 if the ordinary infinitesimal block spans and the full parameters
 represent distinct simple classes. -/
-theorem correspond (hc : Connected D (cut k.pfaffian) brows alt sig .I)
+theorem correspond (len : d.p.target.category.FiniteLength) (hc : Connected D (cut k.pfaffian) brows alt sig .I)
     (hs : k.Spans) (hd : ∀ x y : Classes, x ≠ y → Separated v x.val y.val) :
     ∃ g : Classes ≃ cut k.pfaffian, ∀ y,
       Nonempty (Action.Match (d.bad.π (g y).val) (k.skew ht y).positive) := by
   choose g hg using k.in_block ht hs
-  exact ⟨Equiv.ofBijective g ⟨k.unique_above ht g hg hd,k.all_below ht g hg hc⟩,hg⟩
+  exact ⟨Equiv.ofBijective g ⟨k.unique_above ht g hg hd,k.all_below ht g hg len hc⟩,hg⟩
 
 include ht in
-def via_block (hc : Connected D (cut k.pfaffian) brows alt sig .I)
+def via_block (len : d.p.target.category.FiniteLength) (hc : Connected D (cut k.pfaffian) brows alt sig .I)
     (hs : k.Spans) (hd : ∀ x y : Classes, x ≠ y → Separated v x.val y.val) : Partial a where
   count := by
-    obtain ⟨g,_⟩ := k.correspond ht hc hs hd
+    obtain ⟨g,_⟩ := k.correspond ht len hc hs hd
     obtain ⟨p,hp,⟨e⟩,hr⟩ := hc
     exact ⟨p,hp,⟨g.trans e⟩,hr⟩
   read := k.read
@@ -223,9 +225,9 @@ def via_block (hc : Connected D (cut k.pfaffian) brows alt sig .I)
   cw y := (k.projected ht y).1
   simple y := (k.skew ht y).simple y.property.irr
   project y := (k.projected ht y).2
-  compare := k.compare ht
+  compare := k.compare ht len
 
-theorem both [Subsingleton (T.G alt (reduced brows alt sig))]
+theorem both (len : d.p.target.category.FiniteLength) [Subsingleton (T.G alt (reduced brows alt sig))]
     (hc : Connected D (cut k.pfaffian) brows alt sig .I)
     (hs : k.Spans) (hd : ∀ x y : Classes, x ≠ y → Separated v x.val y.val)
     (hcd : s = .C ∨ s = .D) (hn : bad xs s ≠ []) :
@@ -236,18 +238,18 @@ theorem both [Subsingleton (T.G alt (reduced brows alt sig))]
       d.transfer (Finsupp.single (a.tag x) 1) = P.b.irr (e (g x)).val ∧
       Unitarizable (d.bad.π (e (g x)).val) ∧ Unitarizable (T.rep alt sig (g x).val) := by
   have t := BadGroup.two h hcd hn
-  let p := k.via_block t hc hs hd
-  obtain ⟨e,he⟩ := k.correspond t hc hs hd
-  refine ⟨p.classes,e,fun x ↦ ⟨p.full x,?_,?_,k.single_ideal hc hcd hn _,?_⟩⟩
-  · change Nonempty (Action.Match (d.bad.π (e (p.hit x)).val) (a.ind x))
-    rw [(p.label x _).mp (he (p.hit x))]
-    exact p.ordinary x
-  · change d.transfer (Finsupp.single (a.tag x) 1) = P.b.irr (e (p.hit x)).val
-    rw [(p.label x _).mp (he (p.hit x))]
-    exact p.transfer x
-  · have h := (a.family.ambient.normalized (x,a.unit)).pull (p.full x).some
+  let p := k.via_block t len hc hs hd
+  obtain ⟨e,he⟩ := k.correspond t len hc hs hd
+  refine ⟨p.classes len,e,fun x ↦ ⟨p.full len x,?_,?_,k.single_ideal len hc hcd hn _,?_⟩⟩
+  · change Nonempty (Action.Match (d.bad.π (e (p.hit len x)).val) (a.ind x))
+    rw [(p.label len x _).mp (he (p.hit len x))]
+    exact p.ordinary len x
+  · change d.transfer (Finsupp.single (a.tag x) 1) = P.b.irr (e (p.hit len x)).val
+    rw [(p.label len x _).mp (he (p.hit len x))]
+    exact p.transfer len x
+  · have h := (a.family.ambient.normalized (x,a.unit)).pull (p.full len x).some
     exact h.unitary a.family.bad a.family.registered (origin a.unit.property)
-      (p.hit x).property.irr.2
+      (p.hit len x).property.irr.2
 
 end BranchData
 end BMSZ.Theory.FinePaper

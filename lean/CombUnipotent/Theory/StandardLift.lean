@@ -29,7 +29,7 @@ variable {xs : DualPart} {s : Kind} {z : Signs} {h : DualOrbit xs (root s)}
 
 namespace OrdinaryStandards
 namespace Family
-variable (v : Family u a m B)
+variable (v : Family u a m B) (len : r.p.target.category.FiniteLength)
 
 variable (e : u.Tested) (hf : Fits xs s z)
     (hc : Connected D (C.Unip xs s z) xs s z .I)
@@ -40,24 +40,24 @@ open Counting.CrossAction.Canonical
 /-- Read the full regular label from the actual induction, including on
 singular walls. No choice of a surviving representative is required. -/
 theorem lift (t : L.model.U × C.Residual xs s z) (b : C.Unip xs s z) :
-    P.t.lift ((v.whole e hf hc hr).index (v.atlas s z) b) =
+    P.t.lift ((v.whole len e hf hc hr).index (v.atlas s z) b) =
       Singular.regular P
-        (P.b.lift (v.method.pure.label t.1),P.g.lift (v.right.index (v.atlas _ _) t.2)) ↔
+        (P.b.lift ((v.method.pure len).label t.1),P.g.lift (v.right.index (v.atlas _ _) t.2)) ↔
     b.val = u.ind t := by
-  have j : P.t.lift (v.label t) = Singular.regular P
-      (P.b.lift (v.method.pure.label t.1),P.g.lift (v.right.index (v.atlas _ _) t.2)) :=
-    Singular.join_spec P (v.method.pure.label t.1,v.right.index (v.atlas _ _) t.2)
-  rw [← j,P.t.lift_injective.eq_iff,v.graph e hf hc hr]
+  have j : P.t.lift (v.label len t) = Singular.regular P
+      (P.b.lift ((v.method.pure len).label t.1),P.g.lift (v.right.index (v.atlas _ _) t.2)) :=
+    Singular.join_spec P ((v.method.pure len).label t.1,v.right.index (v.atlas _ _) t.2)
+  rw [← j,P.t.lift_injective.eq_iff,v.graph len e hf hc hr]
 
 theorem image :
-    Set.range ((v.whole e hf hc hr).index (v.atlas s z)) = Set.range v.label := by
+    Set.range ((v.whole len e hf hc hr).index (v.atlas s z)) = Set.range (v.label len) := by
   ext i
   constructor
   · rintro ⟨b,rfl⟩
-    obtain ⟨t,rfl⟩ := (v.bijective e hf hc hr).surjective b
-    exact ⟨t,(v.read e hf hc hr t).symm⟩
+    obtain ⟨t,rfl⟩ := (v.bijective len e hf hc hr).surjective b
+    exact ⟨t,(v.read len e hf hc hr t).symm⟩
   · rintro ⟨t,rfl⟩
-    exact ⟨v.output e t,v.read e hf hc hr t⟩
+    exact ⟨v.output len e t,v.read len e hf hc hr t⟩
 
 end Family
 end OrdinaryStandards

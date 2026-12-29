@@ -16,22 +16,16 @@ attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-/-- The initial inputs are Duflo on the listed algebras and length on the atlas. -/
+/-- For the original group list only the enveloping algebra assertion remains. -/
 theorem basic_iff :
-    LocalAssumptions (core (plain b)) ↔
-      (∀ s z v, TypeAPacket.Duflo (b s z v).R) ∧
-      (∀ s z, (category (M.atlas s z)).FiniteLength) := by
+    LocalAssumptions (core (basic b)) ↔ (∀ s z v, TypeAPacket.Duflo (b s z v).R) := by
   constructor
-  · intro a
-    exact ⟨fun s z v ↦ a.duflo _ (AlgebraAt.group s z v),
-      fun s z ↦ a.smoothFinite _ ⟨s,z,rfl⟩⟩
-  rintro ⟨u,f⟩
-  refine {vacant with duflo := ?_,smoothFinite := ?_}
-  · intro R _ _ hR
-    cases hR with
-    | group s z v => exact u s z v
-  · rintro _ ⟨s,z,rfl⟩
-    exact f s z
+  · exact fun a s z v ↦ a.duflo _ (AlgebraAt.group s z v)
+  intro u
+  refine {vacant with duflo := ?_}
+  intro R _ _ hR
+  cases hR with
+  | group s z v => exact u s z v
 
 variable (k : Parameter) (w : WallAt b hAtlas k)
 

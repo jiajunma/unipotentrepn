@@ -67,15 +67,13 @@ theorem same_plan [LocalAssumptions E] (a : RegisteredPlan E L) :
   exact choice_eq (fun _ ↦ same_row) ((rows a).step p Y h) (a.step p Y h)
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (f : Key → Bool) (k : Key)
+  (r : M.Registered) (f : Key → Bool) (k : Key)
 
 def construction [LocalAssumptions E] (g : ConstructionModel E (b.charts r)) :
     ConstructionModel (extendScope E) (charts b r f) where
   stages := g.stages
   rows := rows g.rows
-  tower := by
-    obtain ⟨N,k',v,e⟩ := g.tower
-    exact ⟨N,k',⟨v.categories,v.pairs⟩,e⟩
+  tower := g.tower
   scope := by
     rintro _ (h|⟨i,rfl⟩)
     · exact Or.inl (g.scope h)

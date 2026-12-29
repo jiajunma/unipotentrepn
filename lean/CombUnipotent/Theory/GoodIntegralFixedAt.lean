@@ -29,7 +29,7 @@ namespace GoodIntegral
 open MixedParameter MeasureTheory GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} {d : GoodSiegel.Data b r}
+  {b : Catalog D M} {r : M.Registered} {d : GoodSiegel.Data b r}
   {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
   (w : GoodSiegel.Row d q z)
 

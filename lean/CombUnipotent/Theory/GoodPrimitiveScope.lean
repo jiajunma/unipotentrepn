@@ -33,9 +33,6 @@ instance expandedAssumptions [a : LocalAssumptions D] : LocalAssumptions (expand
 def catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
   {b s z h with registered := (b s z h).registered}
 
-theorem registered (r : M.Registered D) : M.Registered (expanded D) :=
-  ⟨r.categories,r.pairs⟩
-
 theorem smoothness {b : Catalog D M} (h : b.Categories) : (catalog b).Categories := by
   intro s z v
   exact ⟨(h s z v).poly,(h s z v).count,(h s z v).complete,(h s z v).strong,

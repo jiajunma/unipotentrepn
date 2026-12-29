@@ -23,7 +23,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
 
 open SiegelRegistered (endpoint)
 open GoodIntegral.OscillatorChoice.Rallis.CW
@@ -53,7 +53,7 @@ theorem nonorthogonal_bounds (P : ClassicalGroup.Family.SiegelProblem)
 /-- The doubled group is independent of both the oscillator test
 witness and the chosen flag in the induction program. -/
 def doubledDomain : Set ClassicalGroup :=
-  {R | ∃ a : LocalAssumptions (core b), ∃ i, @Images.doubledGroup D M b a i = R}
+  {R | ∃ a : LocalAssumptions (core D), ∃ i, @Images.doubledGroup D M b a i = R}
 
 theorem doubled_eq :
     doubledDomain b = {R | ∃ i, (actualChoices b i).problem.R = R} := by
@@ -136,19 +136,19 @@ theorem by_groups :
 
 omit p a in
 theorem empty_comparisons :
-    (core b).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
+    (core D).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
     (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).siegel = ∅ :=
   ⟨rfl,rfl,rfl⟩
 
 omit p a in
 theorem no_other_groups :
-    (core b).principalGroups = ∅ ∧
+    (core D).principalGroups = ∅ ∧
     (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).principalGroups = ∅ :=
   ⟨rfl,rfl⟩
 
 omit p a in
 theorem no_other_lengths :
-    (core b).scalarSeries = ∅ ∧
+    (core D).scalarSeries = ∅ ∧
     (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).scalarSeries = ∅ :=
   ⟨rfl,rfl⟩
 

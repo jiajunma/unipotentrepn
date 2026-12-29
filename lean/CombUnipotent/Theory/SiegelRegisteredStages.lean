@@ -16,11 +16,9 @@ open GoodTower
 variable (D : LocalData) {M : Models}
 attribute [local instance] assumptions
 variable [LocalAssumptions (trim D)] (b : Catalog (trim D) M)
-  (r : M.Registered (trim D)) (t : LieModels b)
+  (r : M.Registered) (t : LieModels b)
 
 theorem same_stages : (catalog D b).stages = b.stages := rfl
-
-theorem same_stable : ((registered D).mpr r).stable = r.stable := rfl
 
 theorem same_models {xs : DualPart} (p : Paint xs) :
     (lie D t).model p = t.model p := rfl
@@ -35,6 +33,6 @@ theorem groups (g : Groups b) : Groups (catalog D b) where
   constants := g.constants
 
 theorem same_coordinates (g : Catalog.Pairs M) :
-    (catalog D b).coordinates ((registered D).mpr r) g = b.coordinates r g := rfl
+    (catalog D b).coordinates r g = b.coordinates r g := rfl
 
 end BMSZ.Theory.SiegelRegistered

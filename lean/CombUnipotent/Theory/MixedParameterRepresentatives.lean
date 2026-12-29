@@ -14,7 +14,7 @@ open scoped Classical ComplexConjugate
 open Analysis.SectionTen
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (f : Key → Bool) (k : Key)
+  (r : M.Registered) (f : Key → Bool) (k : Key)
 
 theorem contained : (stable b r f k : Set (stage b k (f k)).R) ⊆ (stage b k (f k)).ideal := by
   by_cases he : Exceptional k.xs k.s

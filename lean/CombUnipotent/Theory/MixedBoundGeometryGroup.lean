@@ -26,7 +26,7 @@ variable (k : Key)
 def Requirements : Prop :=
   Estimates (frame b k false) (MixedParameter.point b k false (model b k).registered)
 
-theorem mixed_stage (h : Requirements b k) (r : M.Registered D) :
+theorem mixed_stage (h : Requirements b k) (r : M.Registered) :
     StableBound b r (fun _ ↦ false) k := by
   let t := (model b k).registered
   have ho : DualOrbit (stage b k false).rows (root (stage b k false).sig.kind) := by
@@ -40,16 +40,16 @@ theorem mixed_stage (h : Requirements b k) (r : M.Registered D) :
     q.smooth (model b k).cover ho h q.complete hi.2.1
     (Position.simple (u := position b r (fun _ ↦ false) k) hi) hb.central hb.genuine ⟨v,hv⟩
 
-theorem mixed_group (h : Requirements b k) (r : M.Registered D)
+theorem mixed_group (h : Requirements b k) (r : M.Registered)
     (a : SmoothCategory (M.representatives r.stable) (b.charts r)) :
     OnGroup b k := on_group b k r (fun _ ↦ false) a (mixed_stage b k h r)
 
 open GoodSiegel.Data
 
-variable {b} {r : M.Registered D}
+variable {b} {r : M.Registered}
 
 theorem onGroup (m : GoodSiegel.Data b r) (h : Requirements (enlarged b) k) :
     MixedParameter.OnGroup (enlarged b) k :=
-  mixed_group (enlarged b) k h (registration r) (originalCategory m.realized)
+  mixed_group (enlarged b) k h r (originalCategory m.realized)
 
 end BMSZ.Theory.MixedBound

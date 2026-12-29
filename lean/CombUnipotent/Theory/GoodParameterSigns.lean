@@ -40,7 +40,7 @@ theorem localSign (S : Stage) (d : S.toClassicalGroup.CoverData) (n : Bool) :
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 variable {b} (a : b.Categories)
 

@@ -18,8 +18,11 @@ still takes a composition series for its particular quotient. See
 For a full-group family, [the label comparison](../../CombUnipotent/Howe/SeriesMembership.lean)
 in [#468](https://github.com/jiajunma/unipotentrepn/issues/468) retains each
 short exact sequence when every labelled object belongs to the comparison
-category. Applying it requires the series on the tower. It does not supply
-a composition series after restriction to a subgroup.
+category. The [standard family](../../CombUnipotent/Theory/StandardFamily.lean)
+takes the series from its induction block at a valid signature and
+uses the equality of the two actions on those labels. Character additivity
+and independence remain explicit. Restriction to the special subgroup
+needs its own comparison in [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
 
 ## Shared work on main
 
@@ -857,9 +860,15 @@ closure and the graph. Composition with the open projection then
 gives source recovery and multiplicity for the quotient. None of
 these deductions uses a category length assumption. In the
 [initial catalog](../../CombUnipotent/Theory/GoodIntegralActualGroups.lean)
-the chart comparison is explicit. The local criteria on the good
-rows still concern Duflo and finite length. The two Howe fields,
-the list of pairs and the singleton scope have been removed.
+the chart comparison is explicit. In [#393](https://github.com/jiajunma/unipotentrepn/issues/393)
+the [tower](../../CombUnipotent/Theory/TowerFromPairs.lean) takes the
+validity witness from the row or induction block. Its real chart gives
+a series on the actual representative, including the zero object.
+The initial criterion on the good rows now concerns Duflo alone.
+The two Howe fields, the smooth length field, the lists of pairs
+and categories and the singleton scope have been removed.
+The [generated ambient category](../../CombUnipotent/Theory/GoodIntegralOscillatorCWObjects.lean)
+has separate length questions in [#437](https://github.com/jiajunma/unipotentrepn/issues/437).
 
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
@@ -914,16 +923,16 @@ may still have categories at indices outside the parameter range.
 
 For [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
 the [combined criterion](../../CombUnipotent/Howe/Combined.lean)
-gives the joint assertion at every listed row and proves
-finite length at valid signatures. Membership
-of a full lift supplies the witnesses for its history. The same list
+gives the joint assertion at every listed row. Membership
+of a full lift supplies the witnesses for its history. The tower
+already has composition series at each valid signature. The same list
 of rows still carries the equality of central actions and the spectral
 formula in [#173](https://github.com/jiajunma/unipotentrepn/issues/173).
 All other fields retain their original scope.
 The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplication.lean)
 has the original conclusion under these reduced inputs, the catalog
-identification, the given wall, Lie models and cycles. An empty category
-at every invalid index reduces the initial scope to Duflo.
+identification, the given wall, Lie models and cycles. No condition
+on categories outside the domain is used in this reduction.
 
 ## Spectral comparison in Lemma 10.7
 
@@ -1768,6 +1777,64 @@ forces equality and [zero top classes for both kernels](../../CombUnipotent/Howe
 [#430](https://github.com/jiajunma/unipotentrepn/issues/430)
 concerns how to obtain the lower bound. Injectivity also requires
 a detection argument.
+
+### HW59. What the induced sections must supply
+
+[The chart comparison](../../CombUnipotent/Howe/InducedReading.lean)
+takes a marked source and its actual bounded contragredient.
+For each prescribed character the direct input is (9.38) on
+normalized induced sections. The existing real chart comparison
+implies that input by transport. Its numerical consequence requires
+only one realization per character and a single positive integral
+weight on the signed orbits. Apply
+[the section lower bound](../../CombUnipotent/LeviExtension/SectionLower.lean)
+to the same measurements to get the family equalities in both
+branches. The computation of the section ranks is still
+[#17](https://github.com/jiajunma/unipotentrepn/issues/17).
+
+### HW60. Which groups and which case
+
+[The block system](../../CombUnipotent/Howe/PaintedBlocks.lean)
+retains the source of the given history, including its cover.
+The parity test fixes the ambient split signature.
+[The selected case](../../CombUnipotent/Howe/PaintedEntry.lean)
+has the specified target group, doubled first oscillator and
+pre-lift character. Its signed diagram formula before the last
+twist agrees with the raw marked cycle of the painting.
+
+### HW61. Evaluating the matrix integral
+
+[The action comparison](../../CombUnipotent/Howe/ActionReading.lean)
+uses the two original topologies with their right uniformities.
+[The previous integral realization](../../CombUnipotent/Howe/PaintedSource.lean)
+supplies the genuine source, the correct orbit and the strict
+inequality at the preceding order. Use its unitary realization and
+the actual coefficient bound. In
+[the selected step](../../CombUnipotent/Howe/PaintedStep.lean)
+the inverse source twist is on the contragredient. The matrix
+integral of the entry supplies the quotient before applying
+the final compact determinant. Uniqueness of the iterated
+index transfers this calculation to the given integral history.
+
+### HW62. Equality on the histories and every intermediate quotient
+
+[The induction](../../CombUnipotent/Howe/IntegralInduction.lean)
+starts with the line and uses the independent one-row theorem.
+Every longer suffix satisfies the dimension test. Only that
+suffix's previous integral representation needs an estimate.
+The real comparison gives the direct signed identity, and that
+identity gives the weighted test. Either implies the assigned
+cycle on every iterated realization.
+[Intermediate quotients](../../CombUnipotent/Howe/BetweenCycles.lean)
+are squeezed between the marked bounds for the full smooth and
+integral rows. The kernel calculation also applies to any arrow
+in such a factorization.
+[All three histories](../../CombUnipotent/Howe/PaintedEquality.lean)
+are nonzero with the painted class under the weighted hypothesis.
+The integral row is simple and both compact-finite kernels have
+zero class at the given orbit. The separate detector in
+[#316](https://github.com/jiajunma/unipotentrepn/issues/316)
+is needed to conclude that the kernels vanish.
 
 ### HW63. The two fibres in C6
 

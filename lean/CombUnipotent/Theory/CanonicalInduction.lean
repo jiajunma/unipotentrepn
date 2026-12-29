@@ -57,7 +57,7 @@ theorem induced_trace :
 
 include small ind in
 theorem induced_parameter (closed : a.p.target.ClosedUnderSubobjects)
-    (reg : a.p.target.category ∈ D.smoothCategories) (cw : Y' ∈ a.p.target.cw) :
+    (reg : GoodCoinvariant.Length a.p.target.category Y') (cw : Y' ∈ a.p.target.cw) :
     Y'.Simple ∧ ∃! z : S, q.lift z = m (s.lift w,r.lift y) ∧
       Nonempty (Action.Match (a.target.π z) Y') := by
   let P := stabilized ι κ s r q d

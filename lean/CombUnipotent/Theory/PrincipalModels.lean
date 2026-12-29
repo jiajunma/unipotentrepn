@@ -41,10 +41,10 @@ structure PureSections (C : Charts T) (b : BadModel D h L)
   unit : C.Residual (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s)
   compact : FineExterior.Family r.p.target
   pictures : ∀ x, FineExterior.Model (ind x) compact
-  stages : (quaternionic s ∧ r.p.target.category ∈ D.smoothCategories ∧
+  stages : (quaternionic s ∧
     r.p.target.ClosedUnderSubobjects ∧ ∀ x, ind x ∈ r.p.target.cw) ∨
     ∃ B : SplitX s (nb xs s), B ∈ D.splitCartans _ _ ∧ ∃ view : P.U → B.target,
-      ∀ t, ∃ d : SplitSeries D r.bad compact h (Equiv.cast b.source t) (ind (L.parameter t)),
+      ∀ t, ∃ d : SplitSeries r.bad compact h (Equiv.cast b.source t) (ind (L.parameter t)),
         d.Vogan B view
 
 namespace PureSections
@@ -59,20 +59,20 @@ theorem expansion (x : L.model.U) :
 /-- The quotient in induction by stages belongs to the given block,
 independently of the existence of a composition series. -/
 theorem member (x : L.model.U) : a.ind x ∈ r.p.target.cw := by
-  rcases a.stages with ⟨_,_,_,hx⟩|⟨B,_,v,hv⟩
+  rcases a.stages with ⟨_,_,hx⟩|⟨B,_,v,hv⟩
   · exact hx x
   obtain ⟨t,rfl⟩ := (A.Linear.thm_2_12 b.member).2 x
   obtain ⟨d,_⟩ := hv t
   obtain ⟨_,⟨e⟩⟩ := d.stages.quotient.sequence
   exact d.chart.cw (d.chart.exact e d.inBlock).2
 
-theorem series (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x) w := by
-  rcases a.stages with ⟨_,hr,hc,hx⟩|⟨B,_,v,hv⟩
-  · obtain ⟨w,hw,_⟩ := r.bad.of_expansion r.tgt hc hr (hx x) (a.expansion x)
+theorem series (len : r.p.target.category.FiniteLength) (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x) w := by
+  rcases a.stages with ⟨_,hc,hx⟩|⟨B,_,v,hv⟩
+  · obtain ⟨w,hw,_⟩ := r.bad.of_expansion r.tgt hc (len _ (hx x)) (hx x) (a.expansion x)
     exact ⟨w,hw⟩
   obtain ⟨t,rfl⟩ := (A.Linear.thm_2_12 b.member).2 x
   obtain ⟨d,_⟩ := hv t
-  exact d.quotient_series
+  exact d.quotient_series len
 
 end PureSections
 
@@ -93,14 +93,14 @@ theorem support (x : L.model.U) {m : P.U →₀ ℕ}
   a.read.support_of_sections r.bad a.packet r.tgt a.family a.registered (x,a.unit)
     a.restricts (a.compare x) hm
 
-def induction : PureInduction b r where
+def induction (len : r.p.target.category.FiniteLength) : PureInduction b r where
   tag := a.tag
   ind := a.ind
   ordinary := a.ordinary
   packet := a.packet
   connected := a.connected
   series x := by
-    obtain ⟨w,hw⟩ := a.series x
+    obtain ⟨w,hw⟩ := a.series len x
     exact ⟨w,hw,a.support x hw⟩
   compact := a.compact
   pictures := a.pictures
@@ -109,13 +109,13 @@ def induction : PureInduction b r where
     · exact Or.inl hq
     refine Or.inr ⟨B,hB,v,fun t ↦ ?_⟩
     obtain ⟨d,hd⟩ := hv t
-    exact ⟨d.comparison,d.fine hd⟩
+    exact ⟨d.comparison len,d.fine len hd⟩
 
-theorem prop_9_3 :
+theorem prop_9_3 (len : r.p.target.category.FiniteLength) :
     ∃ f : L.model.U ≃ a.packet, ∀ x,
       (a.ind x).Simple ∧ Nonempty (Action.Match (r.bad.π (f x).val) (a.ind x)) ∧
       r.transfer (Finsupp.single (a.tag x) 1) = P.b.irr (f x).val :=
-  a.induction.prop_9_3
+  (a.induction len).prop_9_3
 
 end PureModels
 end Langlands
