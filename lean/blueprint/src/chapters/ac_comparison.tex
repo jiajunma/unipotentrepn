@@ -354,6 +354,30 @@ Issue 16 records the applications to Sections 8 and 10.
   surjections through the quotient by the common kernel.
 \end{proof}
 
+\begin{theorem}[Reading the symbol of the saturated axis]
+  \label{thm:ac_rees_read}
+  \lean{BMSZ.AC.Rees.axisSequence, BMSZ.AC.Rees.axis_sequence_onto, BMSZ.AC.Rees.readSection, BMSZ.AC.Rees.read_section_apply, BMSZ.AC.Rees.readSymbol, BMSZ.AC.Rees.read_symbol_onto, BMSZ.AC.Rees.read_symbol_zero, BMSZ.AC.Rees.read_equivalence, BMSZ.AC.Rees.read_coordinate, BMSZ.AC.Rees.read_compact}
+  \leanok
+  \uses{lem:ac_rees_laurent_image,lem:ac_laurent_sections}
+  Suppose the image of a coefficient map $j$ is the delayed Rees
+  space of exhaustive layers $F$ with offset $b$. Reading coefficients
+  $n+b$ gives a surjection onto $\operatorname{gr} F$ with kernel
+  exactly $\{x:j(x)=t j(y)\text{ for some }y\}$. Any quotient by this
+  kernel is therefore identified with the symbol module on every
+  representative. A scaled raising operator acts there by its coordinate.
+  A coefficientwise compact operator acts by the graded operator for
+  the corresponding good filtration.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the section isomorphism for the offset. It sends the image of
+  multiplication by $t$ to the lower sequences. The kernel calculation
+  and the equivalence follow by surjectivity. For the coordinate compare
+  the coefficient of degree $n+1$ with the action on degree $n$ and
+  use the zero initial layer. For a compact element compare each
+  coefficient in the same degree before passing to the quotient.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}
