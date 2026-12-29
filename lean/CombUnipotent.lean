@@ -7130,6 +7130,7 @@ import CombUnipotent.AC.TwoDenominators
 import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
+import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.CompactRank

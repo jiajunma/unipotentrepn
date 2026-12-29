@@ -201,3 +201,10 @@ import CombUnipotent.Orbit.Eigenflag.SeriesComplete
 import CombUnipotent.Orbit.Eigenflag.SeriesCoordinates
 import CombUnipotent.Orbit.Eigenflag.SeriesTangent
 import CombUnipotent.Orbit.Eigenflag.LinearInverse
+import CombUnipotent.Orbit.Eigenflag.QuotientComplete
+import CombUnipotent.Orbit.Eigenflag.SeriesPoint
+import CombUnipotent.Orbit.Eigenflag.FormalEquations
+import CombUnipotent.Orbit.Eigenflag.EquationTangent
+import CombUnipotent.Orbit.Eigenflag.EquationChart
+import CombUnipotent.Orbit.Eigenflag.ExpandAtZero
+import CombUnipotent.Orbit.Eigenflag.PolynomialChart
