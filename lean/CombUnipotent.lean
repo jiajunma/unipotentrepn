@@ -7930,6 +7930,13 @@ import CombUnipotent.AC.ReesAxisCompact
 import CombUnipotent.AC.ReesAxisFinite
 import CombUnipotent.AC.ReesAxisRead
 import CombUnipotent.AC.ReesAxisFiltration
+import CombUnipotent.AC.ReesGradedSupport
+import CombUnipotent.AC.ReesGradedSlice
+import CombUnipotent.AC.ReesGradedCutoff
+import CombUnipotent.AC.ReesClearSingleton
+import CombUnipotent.AC.ReesLieCutoff
+import CombUnipotent.AC.ReesLaurentLocalized
+import CombUnipotent.AC.ReesPositiveAxis
 import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
