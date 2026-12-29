@@ -494,6 +494,12 @@ kind, statement specification, projection owner, type hash and axioms.
 | CC6 | fc84add2be | 4 | 16 | Family labels, actual block triples, joined linear basis and an adjoint orbit test for half-neutral representatives (#135) |
 | DB25 | 6a83d303 | 11 | 23 | The finite family action has both chain conditions. The actual signed iterated quotients therefore pass the closed image test after dividing out a kernel. Theorem 7.12(d) now gives the closed upper map and open surjection from the smaller full lifts without generation or #37. The smooth pair data on the fixed blocks remain. Fresh 4888186 / `5877db6ef84d4726ab707e4cd42e4126` on `88936adeb2c7`, no build or replay hit. All 18 theorem probes on 4887961 had empty paths. |
 | AV42 | e23d01e73d | 6 | 22 | Change of tensor basis, Cartan local finiteness and a filtration by successive coordinates. The two filtrations compute the same multiplicities, including repeated weights. This part assumes only the specified local finiteness and discrete weights in the supplied system. CPU job 4888286, request 4071643d0b3242f7bd2e3ccf03113acd. |
+| DWM4 | 36bc14d299 | 2 | 4 | Finiteness of simple highest quotients conditional only on stability of the weight set (#155) |
+| DWM5 | 4579a41746 | 4 | 7 | Raising coefficients, primitive vectors, the full string and a nonvanishing opposite weight without finite dimensionality (#155) |
+| DWM6 | fda4465301 | 2 | 3 | Iterated commutator and algebra stability, and reversal of the root string relations (#155) |
+| DWM7 | ca9337a995 | 1 | 3 | Local nilpotence on simple differentiated modules from a single nonzero locally nilpotent vector (#155) |
+| DWM8 | bd8f588c46 | 1 | 4 | Off-diagonal positive roots on a simple string, with the original Borel projection and Verma relations (#155) |
+| DWM9 | 6867747df1 | 3 | 3 | Cyclicity in simple representations, the generalized zero eigenspace and preservation by generating involutions (#155) |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.

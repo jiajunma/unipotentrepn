@@ -856,6 +856,135 @@
   separate obligations in \#157 and \#155.
 \end{proof}
 
+\begin{lemma}[A criterion using only the set of weights]
+  \label{lem:av_finite_support}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mean_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_ceiling, BMSZ.Counting.Continuation.AV.Flag.Roots.zero_mean_direction, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_of_weyl_weights}
+  \leanok
+  \uses{lem:av_highest_basis,lem:av_weight_linkage,lem:av_finite_weyl,lem:av_regular_shift,lem:av_orbit_average}
+  A simple highest weight quotient with Weyl-stable set of
+  simultaneous weights is finite dimensional. No bound on
+  weight multiplicities is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a regular dominant integral direction $q$ by shifting
+  zero. Scale the associated Cartan direction by the sum of the
+  reciprocals of the positive pairings with $q$. The resulting
+  $H$ has $\Re\alpha(H)\geq 1$ for every positive root. The sum
+  $\sum_{w\in W}\Re(w\mu)(H)$ vanishes by Weyl averaging.
+  This also works with no roots, when $H=0$.
+
+  If $\delta$ is the highest weight, negative generation gives
+  $\Re\mu(H)\leq b=\Re\delta(H)$ for every weight. Apply this
+  bound to the entire Weyl orbit. The nonnegative differences
+  $b-\Re(w\mu)(H)$ have sum $|W|b$, so each weight has real
+  part at least $b-|W|b$ on $H$. Now apply the negative word
+  length bound of Lemma~\ref{lem:av_highest_basis}.
+\end{proof}
+
+\begin{lemma}[The two ends of a root string]
+  \label{lem:av_root_string}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.commutator_stable, BMSZ.Counting.Continuation.AV.StringOperator.sl2_step, BMSZ.Counting.Continuation.AV.StringOperator.string_weight}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.commute_powers, BMSZ.Counting.Continuation.AV.StringOperator.primitive_above}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.primitive_string, BMSZ.Counting.Continuation.AV.StringOperator.opposite_power}
+  \leanok
+  Suppose $[E,F]=H$, $[H,E]=2E$ and $[H,F]=-2F$ on a complex
+  vector space. If $x\ne0$ has weight $m\in\mathbb N$ and a
+  power of $E$ kills $x$, then for some $k\geq0$ the vector
+  $F^{k+m}E^kx$ of weight $-m$ is nonzero. If $Ex=0$ then
+  $EF^{m+1}x=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commuting $H$ past a power shifts the eigenvalue by the
+  exponent times the root. Take the last nonzero $v=E^kx$,
+  of weight $r=m+2k$. Induction gives
+  $EF^{j+1}v=(j+1)(r-j)F^jv$. Thus the first $r+1$ vectors
+  starting with $v$ are nonzero and the next is killed by $E$.
+  Use $k+m\leq r$. An operator killing $v$ whose commutator
+  with $F$ kills each $F^jv$ kills the full string by induction.
+
+  More generally the subspace of vectors killed by some power
+  of $A$ is stable under $B$ if stable under $[A,B]$. Induct
+  on the exponent, using $ABx=[A,B]x+BAx$.
+\end{proof}
+
+\begin{lemma}[Iterated commutators and reversed strings]
+  \label{lem:av_string_stability}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.ad_string_stable, BMSZ.Counting.Continuation.AV.StringOperator.generated_stable, BMSZ.Counting.Continuation.AV.StringOperator.reverse_string}
+  \leanok
+  \uses{lem:av_root_string}
+  If the commutator of $A$ with $g(y)$ is $g(Dy)$, with $g(0)=0$,
+  then $g(y)$ preserves the locally nilpotent subspace of $A$
+  whenever $D^ny=0$. Stability for algebra generators suffices
+  for the full algebra. The reversed triple $(-H,F,E)$ also
+  satisfies the three root string relations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Descend along the commutators, starting at the zero operator
+  and using Lemma~\ref{lem:av_root_string}. Scalars, sums and
+  products preserve any common invariant subspace. The reversed
+  relations follow by antisymmetry and linearity.
+\end{proof}
+
+\begin{lemma}[Local nilpotence in a simple representation]
+  \label{lem:av_root_nilpotent}
+  \lean{BMSZ.Counting.Continuation.AV.gen_commutator, BMSZ.Counting.Continuation.AV.locally_nilpotent_stable, BMSZ.Counting.Continuation.AV.root_nilpotent}
+  \leanok
+  \uses{lem:av_string_stability,lem:av_inner_reflection}
+  Let $[h,x]=cx$ with $c\ne0$. If some power of $x$ kills a
+  nonzero vector in a simple module, $x$ acts locally
+  nilpotently on that module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The commutator with the action of $x$ agrees on generators
+  with the action of $\operatorname{ad}x$. This adjoint operator
+  is nilpotent. Lemma~\ref{lem:av_string_stability} makes the
+  locally nilpotent subspace invariant under the enveloping
+  algebra. Simplicity then gives the claim.
+\end{proof}
+
+\begin{lemma}[Other positive roots on a simple string]
+  \label{lem:av_simple_lowering}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.bracket_off_simple, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_projection, BMSZ.Counting.Continuation.AV.Flag.Roots.kills_highest, BMSZ.Counting.Continuation.AV.Flag.Roots.kills_off_simple}
+  \leanok
+  \uses{lem:av_root_nilpotent,lem:av_verma_generator,lem:av_borel_sign,lem:av_distinct}
+  If $v$ satisfies the Verma relations and $\alpha$ is simple,
+  each positive root vector of root $\beta\ne\alpha$ kills
+  $F_\alpha^k v$ for every $k\geq0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection from the Borel to the Cartan kills the positive
+  root vectors since they are brackets with half the coroot.
+  This proves the case $k=0$. A nonzero bracket with $F_\alpha$
+  has root $\beta-\alpha$. This root cannot be negative, as then
+  $\alpha$ would be decomposable. It cannot equal $\alpha$ since
+  $2\alpha$ is not a root. Commute past the first lowering factor
+  and apply induction to both terms.
+\end{proof}
+
+\begin{lemma}[Cyclic vectors and generation by involutions]
+  \label{lem:av_string_generators}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.simple_cyclic, BMSZ.Counting.Continuation.AV.StringOperator.zero_power_mem, BMSZ.Counting.Continuation.AV.StringOperator.preserved_by_generators}
+  \leanok
+  Every nonzero vector in a simple representation generates it.
+  A vector killed by a power of an operator belongs to its
+  generalized zero eigenspace. For an action generated by
+  involutions, stability under those generators implies stability
+  under the group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The range of evaluation at the vector is a nonzero invariant
+  subspace. Use the killing exponent in the generalized
+  eigenspace criterion. The elements preserving a predicate in
+  both directions form a subgroup. It contains the generators,
+  since a second application of a generator undoes the first.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
