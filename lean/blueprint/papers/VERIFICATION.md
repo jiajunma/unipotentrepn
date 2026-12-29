@@ -1300,6 +1300,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS18 | 53b980919c | 6 | 8 | Descend the finite reconstruction and all degree-one shifts to obtain separation on the ordinary origin independently of flatness. Fresh worker 4895620, paired sources 4895667, ledger 4895766. |
 | RS19 | bb22bc2d00 | 8 | 14 | Regularity of each axis, rationality and finite compact multiplicities over both parameters follow from an admissible polynomial embedding. Fresh workers 4895620 and 4895740, paired sources 4895758 and ledger 4895774. |
 | RS17SYNC | deb6ebfc53 | 8 | 10 | The import refactoring for oscillator directions and the quaternionic line affected ten declarations in RS10B–RS17. Fresh worker 4895765, paired sources 4895762 and ledger 4895823. |
+| RS23 | b232d5c1aa | 7 | 9 | Subtract the fibre of any stable submodule using the opposite filtrations of S2. This gives the saturated quotient without a flatness hypothesis. Nested lattices agree in the universal class and torsion-free quotients give additivity. Fresh worker 4895859, paired sources 4895912, ledger 4895926. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
