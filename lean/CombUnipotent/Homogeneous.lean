@@ -66,3 +66,10 @@ import CombUnipotent.Homogeneous.LinearSymbols
 import CombUnipotent.Homogeneous.ImageCoordinates
 import CombUnipotent.Homogeneous.RestrictionAlgebra
 import CombUnipotent.Homogeneous.ClosedStabilizer
+import CombUnipotent.Homogeneous.CoverFunctions
+import CombUnipotent.Homogeneous.CoverMatrixPoint
+import CombUnipotent.Homogeneous.CharacterSheet
+import CombUnipotent.Homogeneous.CoverPoints
+import CombUnipotent.Homogeneous.CoverRegular
+import CombUnipotent.Homogeneous.OrbitAlgebra
+import CombUnipotent.Homogeneous.ExpressionBridge
