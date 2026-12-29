@@ -2332,6 +2332,7 @@ import CombUnipotent.Theory.GoodTowerTensor
 import CombUnipotent.Theory.GoodTowerTwist
 import CombUnipotent.Theory.InductionCartanMatch
 import CombUnipotent.Theory.InductionCartanPull
+import CombUnipotent.Theory.ActionPullback
 import CombUnipotent.Theory.InductionCoherent
 import CombUnipotent.Theory.InductionWallSquare
 import CombUnipotent.Analysis.IntegralCycleFamilyWeakActual
@@ -6834,6 +6835,7 @@ import CombUnipotent.Howe.TaylorDilation
 import CombUnipotent.Howe.TaylorExistence
 import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
+import CombUnipotent.Howe.RealModel
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.Registered
 import CombUnipotent.Howe.AdmissibleSource
