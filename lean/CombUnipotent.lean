@@ -5322,6 +5322,17 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.OneGrade
+import CombUnipotent.Howe.Bidegree
+import CombUnipotent.Howe.WeightSelection
+import CombUnipotent.Howe.Components
+import CombUnipotent.Howe.Trinomial
+import CombUnipotent.Howe.Coherent
+import CombUnipotent.Howe.Kernel
+import CombUnipotent.Howe.KernelCovariance
+import CombUnipotent.Howe.MixedKernel
+import CombUnipotent.Howe.Triangular
+import CombUnipotent.Howe.ClassicalPhases
 import CombUnipotent.Howe.FockSymbols
 import CombUnipotent.Howe.Homogeneous
 import CombUnipotent.Howe.UnitaryExtension
