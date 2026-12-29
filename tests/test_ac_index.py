@@ -65,6 +65,8 @@ class ProofIndex(unittest.TestCase):
             ("E6", ("I5p", "J6", "IT3", "E3", "T6"),
              ("P7", "P6", "K4", "K4c", "K4g", "N2", "M4")),
             ("W2", ("O6a", "K4"), ("V6", "E6", "W6")),
+            ("FT4m", ("F2", "FT2", "FT3"), ("AI6", "AS6", "P7", "C7")),
+            ("FT4", ("FT4m", "AI6"), ("F6", "AS6", "P7")),
             ("AD8", ("AI5", "AD7"), ("AQ6", "AS6")),
             ("UR6", ("A4d", "UR2", "UR5"), ("PS3", "PB3", "A6", "X7")),
             ("UE4", ("UD5", "UE2", "UR6"), ("AQ5", "AI6", "AD8", "AH6", "AS3")),
