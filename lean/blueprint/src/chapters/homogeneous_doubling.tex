@@ -402,3 +402,75 @@ from a single map in the corrected polarization.
   This calculation leaves the signed formula for the actual
   normalized induction in (9.38) as a separate question.
 \end{proof}
+
+\begin{lemma}[The isotropic flag and its Levi action]
+  \label{lem:hom_double_flag}
+  \lean{BMSZ.Homogeneous.induction_signature, BMSZ.Homogeneous.induction_ranges, BMSZ.Homogeneous.induction_dimensions}
+  \lean{BMSZ.Homogeneous.integral_test_coefficient, BMSZ.Homogeneous.integral_test_cancel}
+  \lean{BMSZ.Homogeneous.induction_row, BMSZ.Homogeneous.induction_rank, BMSZ.Homogeneous.induction_middle}
+  \lean{BMSZ.Homogeneous.induction_shape, BMSZ.Homogeneous.induction_bound}
+  \lean{BMSZ.Homogeneous.geometricSum_joint, BMSZ.Homogeneous.geometricSum_levi}
+  \lean{BMSZ.Homogeneous.geometricTest_zero, BMSZ.Homogeneous.geometricTest_strict}
+  \lean{BMSZ.Homogeneous.geometricSum_bounded, BMSZ.Homogeneous.geometricSum_smaller}
+  \leanok
+  \uses{thm:hom_double_actual}
+  On the same rows, take an isotropic plane in the last group
+  with the prescribed middle signature. Its dimension is
+  $\kappa$, the induced orbit is the doubled orbit and the
+  range and parity hypotheses of the support calculation hold.
+  Given the support inclusion for induction and the indicated
+  identifications of the two Levi spaces, every good filtration
+  of the target has support in the doubled orbit closure.
+  The geometric sum may be computed on the joint zero section
+  for an arbitrary commuting linear factor. A genuine
+  Casselman--Wallach source with an annihilating power of the
+  orbit ideal has a unique weak reading. For a strictly smaller
+  rank bound every geometric test vanishes separately.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract the middle signature from the final signature and
+  use the good descent inequalities. This identifies both the
+  rank of the plane and the partition in the support theorem.
+  On the source take the invariant good filtration from the
+  zero section theorem, then restrict the joint reading to the
+  original factor. With only the power bound, use the compact
+  symbol on its given good filtration. A strict tail inequality
+  forces zero rank at every representative of the larger orbit.
+  Effectivity gives zero before the first geometric lift.
+\end{proof}
+
+\begin{theorem}[Geometric comparison with normalized induction]
+  \label{thm:hom_double_normalized}
+  \lean{BMSZ.Homogeneous.normalized_transfer, BMSZ.Homogeneous.unchanged_model}
+  \lean{BMSZ.Homogeneous.integral_test_injective, BMSZ.Homogeneous.geometricSum_iff, BMSZ.Homogeneous.normalized_readings_equal}
+  \lean{BMSZ.Homogeneous.double_normalized, BMSZ.Homogeneous.double_joint_iff}
+  \lean{BMSZ.Homogeneous.flagParabolic, BMSZ.Homogeneous.flagParabolic_kernel, BMSZ.Homogeneous.double_on_flag}
+  \leanok
+  \uses{lem:hom_double_flag}
+  Consider the inverse image of the stabilizer of the plane,
+  with the full kernel of the cover. Take a genuine orbit-bounded
+  Casselman--Wallach source as above and a full normalized
+  realization for all the specified directions. Assuming (9.38)
+  on this realization, there is a unique weak reading $y$ of the
+  target for which the geometric sum on every good source
+  filtration is $r(1\otimes y)$. This reading is preserved by a
+  change of full model with the prescribed intertwining of the
+  Levi actions, including an allowed determinant twist.
+  On the joint zero section, for a given weak source reading,
+  existence and uniqueness in this comparison are equivalent
+  to the signed formula on the given induced representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The identity matrix preserves every plane, so the preimage
+  keeps the kernel. Apply (9.38) to the source reading supplied
+  by the previous lemma. The range calculation identifies the
+  two induction maps. Transport sections by the equivalence of
+  full models and use invariance of weak readings under the
+  allowed character. Uniqueness follows on the same action.
+  Conversely, evaluate the complexified equality at each diagram
+  and cancel the nonzero integer $r$. Injectivity of the integer
+  embedding recovers every coefficient of the proposed reading.
+  This argument also applies when the sum is zero.
+\end{proof}
