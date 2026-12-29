@@ -577,6 +577,57 @@ Issue 16 records the applications to Sections 8 and 10.
   the preceding retraction applies.
 \end{proof}
 
+\begin{definition}[Support on points]
+  \label{def:ac_orbit_points}
+  \lean{BMSZ.AC.Orbit.onSet, BMSZ.AC.Orbit.points}
+  \leanok
+  \uses{def:ac_generic_length}
+  Write $\operatorname{Supp}(X)$ for the set of points where
+  $X$ does not vanish. Let $D(Z)$ consist of all $R$-modules
+  finite over $B$ with point support contained in $Z$.
+\end{definition}
+
+\begin{lemma}[Pointwise support gives the radical bound]
+  \label{lem:ac_pointwise_bound}
+  \lean{BMSZ.AC.Orbit.finite_image, BMSZ.AC.Orbit.denominator_product, BMSZ.AC.Orbit.finite_subobject, BMSZ.AC.Orbit.finite_product, BMSZ.AC.Orbit.point_of_maximal, BMSZ.AC.Orbit.onSet_parts, BMSZ.AC.Orbit.onSet_product, BMSZ.AC.Orbit.onSet_zero, BMSZ.AC.Orbit.mem_points, BMSZ.AC.Orbit.onSet_iff, BMSZ.AC.Orbit.points_stable, BMSZ.AC.Orbit.radical_bound}
+  \leanok
+  \uses{def:ac_orbit_points, lem:ac_minimal_length}
+  Suppose $B$ is of finite type over an algebraically closed
+  field. Then $D(Z)$ contains the zero modules and is stable
+  under isomorphisms, subquotients and finite products.
+  Its members satisfy $I(Z)\subseteq\sqrt{J_X}$. Their support
+  is stable under the given coordinate transformations implemented
+  by conjugation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Noetherianity for submodules, and multiply normalized
+  denominators in a product. The support test is $J_X\subseteq\ker x$,
+  which passes to translated points by conjugation. Every maximal
+  ideal is the kernel of a point by the residue field theorem.
+  Intersect the maximal ideals containing $J_X$ and use the
+  Jacobson property.
+\end{proof}
+
+\begin{theorem}[Detection at a separated point]
+  \label{thm:ac_class_at_point}
+  \lean{BMSZ.AC.Orbit.localized_length_iso, BMSZ.AC.Orbit.length_iso, BMSZ.AC.Orbit.same_length, BMSZ.AC.Orbit.class_at_point}
+  \leanok
+  \uses{lem:ac_pointwise_bound, thm:ac_separated_orbit}
+  Let $I(Z')\subseteq I(Z)$ and let $x\in Z'$ admit a principal
+  open neighbourhood in $Z'$ contained in its orbit as above.
+  Two modules of equal class in $D(Z)$ have the same support
+  test at $x$. If they avoid $x$, their classes are equal
+  in the subclass avoiding $x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Localization takes isomorphisms to isomorphisms. The generic
+  length through $x$ thus gives an integer valued additive reading.
+  Equal classes have equal length and in particular the same zero
+  test. When this length vanishes, apply the retraction.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

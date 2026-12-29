@@ -55,7 +55,6 @@ theorem restrict_remaining (M : Models) {L : LocalData} (z : LocalAssumptions L)
   __ := z
   howeBilinear := vacant.howeBilinear
   howeClosure := vacant.howeClosure
-  jointHowe := vacant.jointHowe
   przebinda := vacant.przebinda
   smoothFinite C hc := z.smoothFinite C hc.1
 
@@ -65,7 +64,6 @@ theorem combined_restore (a : OscillatorChoice.SmoothAtlas b)
   __ := z
   howeBilinear P hp := (combined_howe b t h c a P hp).1
   howeClosure P hp := (combined_howe b t h c a P hp).2
-  jointHowe := combined_joint b t h c
   przebinda := u
   smoothFinite C hc := by
     obtain ⟨s,k,rfl⟩ := hc
