@@ -169,3 +169,92 @@ quotients of \S10. No smooth-vector globalization is assumed.
   continuous dual identifies them with the derived operators
   on the lifted compact lines.
 \end{proof}
+
+\section{The prescribed dual and its theta integrals}
+
+\begin{theorem}[Smooth dual topology]
+  \label{thm:ss_pair}
+  \lean{BMSZ.Howe.Sobolev.wordFamily, BMSZ.Howe.Sobolev.word_topology, BMSZ.Howe.Sobolev.word_topology_iff}
+  \lean{BMSZ.Howe.Sobolev.with_compact_words, BMSZ.Howe.Sobolev.inverse_realization, BMSZ.Howe.Sobolev.reverseForm}
+  \lean{BMSZ.Howe.Sobolev.reverse_unitary, BMSZ.Howe.Sobolev.reverse_norm, BMSZ.Howe.Sobolev.oppositeEmbedding}
+  \lean{BMSZ.Howe.Sobolev.opposite_injective, BMSZ.Howe.Sobolev.opposite_dense, BMSZ.Howe.Sobolev.opposite_topology}
+  \lean{BMSZ.Howe.Sobolev.opposite_words, BMSZ.Howe.Sobolev.smoothPair, BMSZ.Howe.Sobolev.smoothPair_source}
+  \lean{BMSZ.Howe.Sobolev.has_smoothPair, BMSZ.Howe.Sobolev.stage_sobolev, BMSZ.Howe.Sobolev.stage_source}
+  \lean{BMSZ.Howe.Sobolev.HasSmoothPair, BMSZ.Howe.Sobolev.action_pair}
+  \uses{thm:ss_topology,thm:st_dual_choice,thm:st_dual_metric}
+  \leanok
+  The seminorms of compact words give the topology in the sense
+  of \texttt{WithSeminorms}. In particular the Sobolev assertion
+  for a unitary witness at a Casselman--Wallach stage holds.
+  If $(E,V,J)$ is a smooth contragredient pair and $\pi$ is
+  genuine and unitarizable, every invariant inner product $H$ on
+  $E$ gives a smooth pair for the doubled tests with that same
+  $J$. The images of $E$ and $V$ in the Hilbert space coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each seminorm choose finitely many compact words with
+  common comparison constant $C$. Bounds by $1/(1+C)$ on these
+  words give a neighborhood inside the open unit ball.
+  Conversely a basic neighborhood for the generated topology
+  depends on finitely many words. Rescale to obtain the bound.
+  Use the smooth dual comparison to get a conjugate-linear
+  equivariant bijection $e:V\to E$ with $J(x,y)=H(ey,x)$.
+  Give $V$ the reversed form. Its norm is $\|jey\|$.
+  Apply the topology theorem separately to the two actions,
+  with embeddings $j$ and $je$. The other smooth pair conditions
+  follow from smoothness, admissibility and invariance.
+\end{proof}
+
+\begin{theorem}[Analytic data at each row]
+  \label{thm:ss_row}
+  \lean{BMSZ.Howe.SmoothTower.smooth_pair_bound, BMSZ.Howe.SmoothTower.smooth_pair_exists, BMSZ.Howe.SmoothTower.IntegralModel.smooth_output}
+  \lean{BMSZ.Howe.SmoothTower.smooth_step_output, BMSZ.Howe.SmoothTower.smooth_integral_step, BMSZ.Howe.SmoothTower.integral_pair}
+  \lean{BMSZ.Howe.SmoothTower.row_pair_of_tests, BMSZ.Howe.SmoothTower.one_row_pair}
+  \uses{thm:ss_pair,thm:st_iteration,thm:st_iteration_tests}
+  \leanok
+  For a unitarizable genuine input with a coefficient estimate,
+  the prescribed smooth pairing gives both the smooth pair and
+  the same order. For an integral step from a unitarizable
+  source in the growth range this holds for the reduced matrix
+  pairing. It holds at every integral row with its prescribed
+  row order and for every full first row. For a longer full
+  tower one may use the tests on its successive quotients.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transfer the order across the unique dual identification.
+  Apply the smooth pair comparison to the integral output with
+  its two twists. Iterate with the prior bound and unitary
+  form. For the full tower use the first-row calculation or the
+  nonvanishing and agreement tests on the suffixes.
+\end{proof}
+
+\begin{theorem}[Normalized induction and successive doubling]
+  \label{thm:ss_doubling}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.theorem_7_5_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_unitary}
+  \uses{thm:ss_pair,thm:native_rallis_induction,thm:native_rallis_complete_applications,thm:native_rallis_real_outputs}
+  \leanok
+  On the fixed blocks and charts of Theorem 7.5 take the
+  prescribed smooth dual of a genuine unitarizable source,
+  dimension difference $2\kappa$, and coefficient order
+  $\mu>2|\nu|-\kappa-m$. The normalized comparison and
+  the integral formula hold for the given Siegel character
+  and the reciprocal test. For the row data of Theorem 7.12
+  with $\mu>-\kappa-1$ the successive doubled tests exist and
+  the induced sums hold in (a)--(c). The residual quotient in
+  (d) uses the stated generation property. For Lemma 10.6
+  assume the source cycle belongs to the prescribed fibre span,
+  the orbit condition holds and the real induction comparisons
+  are given. Then the measured equalities and the family outputs
+  hold without this residual generation hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the smooth pair just constructed with the given coefficient
+  bound. Apply the normalized open orbit comparison and the full
+  decomposition on the row data. In the cycle argument the
+  Casselman--Wallach source supplies the compact averaging
+  condition. Combine the remaining orbit condition with real
+  induction and the measured comparison.
+\end{proof}

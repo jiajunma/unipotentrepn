@@ -339,6 +339,16 @@ applied to the identity gives the [original smooth topology](../../CombUnipotent
 for the norm of any continuous invariant inner product. The argument
 requires a Casselman–Wallach action.
 
+The [dual comparison](../../CombUnipotent/Howe/SobolevInverse.lean)
+gives the [smooth pair](../../CombUnipotent/Howe/SobolevPair.lean) on a
+specified contragredient. See the [stage](../../CombUnipotent/Howe/SobolevStage.lean),
+[integral rows](../../CombUnipotent/Howe/SobolevRows.lean),
+[Theorem 7.5](../../CombUnipotent/Howe/SobolevInduction.lean) and
+[Theorem 7.12 and Lemma 10.6](../../CombUnipotent/Howe/SobolevDoubling.lean).
+The source must be genuine and unitarizable in the doubled applications.
+The set of all smooth vectors in the Hilbert completion is treated in
+[#215](https://github.com/jiajunma/unipotentrepn/issues/215).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
