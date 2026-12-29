@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import fgkey
-from geyserkey import clients, measure, queue, references, report, verify
+from geyserkey import clients, measure, queue, references, report, verify, worker
 
 HERE = Path(__file__).resolve().parent
 
@@ -185,6 +185,32 @@ class ReservationTests(Scratch):
 
 
 class BoundaryTests(Scratch):
+    def test_one_connection_failure_leaves_other_translators_running(self):
+        b = packet(1, 2, 3)
+        schedule = queue.assign(self.root, b, "fake")
+        calls = []
+        def direct(client, prompt, timeout):
+            calls.append(client)
+            if client == "kimi":
+                return dict(complete=False, error="connection_timeout")
+            return dict(complete=True, answer="by rfl")
+        def admit(batch, issues, project, revision, dispatch):
+            return {}, dispatch({})
+        request = dict(timeout=600, python="stub", group="test", revision="a"*40,
+                       project=str(self.root), issues=None, concurrency=2, site_concurrency=1)
+        with patch("geyserkey.intake.admit", side_effect=admit), \
+                patch.object(worker, "assign", return_value=schedule), \
+                patch.object(clients, "moonshot", side_effect=direct), \
+                patch.object(clients, "codex", return_value=dict(complete=True, answer="by rfl")), \
+                patch.object(clients.socket, "create_connection") as probe:
+            gen = worker.generate(self.root, request, b, 2)
+            probe.assert_not_called()
+        self.assertCountEqual(calls, ["kimi", "codex-kimi"])
+        self.assertEqual(gen["route"], "official_proxy")
+        self.assertEqual({r["client"]: r["status"] for r in gen["rows"]},
+                         {"kimi": "service_error", "codex-kimi": "review", "codex": "review"})
+        self.assertEqual(len(list((self.root/"candidates").glob("*.lean"))), 2)
+
     def test_missing_or_repeated_mathematics(self):
         for change in [dict(proof_by_gpt=""), dict(statement=""), dict(unreviewed="x"),
                        dict(id="../bad"), dict(item="unindexed")]:
