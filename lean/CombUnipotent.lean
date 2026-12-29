@@ -5806,6 +5806,7 @@ import CombUnipotent.Howe.SmoothFinite
 import CombUnipotent.Howe.SmoothScope
 import CombUnipotent.Howe.SmoothLine
 import CombUnipotent.Howe.SmoothRowHead
+import CombUnipotent.Howe.SmoothClassification
 import CombUnipotent.Howe.CompactSourceUnitary
 import CombUnipotent.Howe.CompactFixed
 import CombUnipotent.Howe.OneSpace
