@@ -1228,3 +1228,91 @@ of coinvariants have the Hausdorff quotient topology.
   integral comparison. The concentration estimates must still be
   verified in the scalar models.
 \end{proof}
+
+\section{First order estimates in the compact model}
+
+\begin{lemma}[Variation through a finite frame]
+  \label{lem:native_rallis_dilation_frame}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Slope, BMSZ.Analysis.StarExact.Dilation.Bound.slope, BMSZ.Analysis.StarExact.Dilation.along}
+  \lean{BMSZ.Analysis.StarExact.Dilation.word_bound}
+  \lean{BMSZ.Analysis.StarExact.Dilation.strict_control, BMSZ.Analysis.StarExact.Dilation.recover_frame}
+  \lean{BMSZ.Analysis.StarExact.Dilation.ConnectedAtOne, BMSZ.Analysis.StarExact.Dilation.connected, BMSZ.Analysis.StarExact.Dilation.MatrixBound}
+  \lean{BMSZ.Analysis.StarExact.Dilation.matrix_bound, BMSZ.Analysis.StarExact.Dilation.matrix_max, BMSZ.Analysis.StarExact.Dilation.conjugate_near}
+  \lean{BMSZ.Analysis.StarExact.Dilation.conjugate_norm, BMSZ.Analysis.StarExact.Dilation.MatrixBound.sides}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Displacement, BMSZ.Analysis.StarExact.Dilation.near_difference, BMSZ.Analysis.StarExact.Dilation.far_difference}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Displacement.variation}
+  \leanok
+  \uses{lem:native_rallis_dilation_kernel}
+  Fix a finite product of one-parameter subgroups giving a local
+  matrix frame for $K$ at $1$. There are connected neighbourhoods
+  inside every neighbourhood of $1$. Supremum bounds $a$ on a smooth
+  section and its first derivatives along the frame give a bound
+  $C a\lVert T(k)-1\rVert$ for the changes by left and right
+  translation near $1$, where $T$ is the matrix action. Suppose
+  $\delta\geq 0$ controls the distance in these coordinates of
+  $k^{-1}$ to the stabilizer $S$. For a smooth dual section $b$ with
+  $b(1)=1$, this gives the variation bound of the compact convolution
+  lemma.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Telescope along the factors and use the mean value theorem.
+  Project the matrix frame to its parameters by a linear left
+  inverse of the differential and use strict differentiability.
+  Conjugation by compact elements gives the other side uniformly.
+  Near $S$ correct by an element of $S$, using the section laws of
+  both functions. On the remaining set use the supremum bounds.
+\end{proof}
+
+\begin{lemma}[Distance to the plane stabilizer]
+  \label{lem:native_rallis_dilation_project}
+  \lean{BMSZ.Analysis.StarExact.Dilation.linear_retraction, BMSZ.Analysis.StarExact.Dilation.transverse}
+  \lean{BMSZ.Analysis.StarExact.Dilation.chart_estimate, BMSZ.Analysis.StarExact.Dilation.correct_local}
+  \lean{BMSZ.Analysis.StarExact.Dilation.small_set, BMSZ.Analysis.StarExact.Dilation.displacement}
+  \leanok
+  In a compact matrix action with finite kernel use Cayley
+  coordinates on a linear subspace $V$. Suppose the stabilizer
+  condition is $L(T(k))=0$ for a linear map $L$ and Cayley
+  transformation preserves its zero set in $V$. Near the stabilizer
+  the size of $L(T(k))$ bounds the size of a correction to the
+  stabilizer in a prescribed identity neighbourhood, provided this
+  estimate on $L$ is uniform under stabilizer translation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $Q$ splitting $L$ on its image from $V$, extend it linearly
+  and set $P=1-QL$ on $V$. The map $x\mapsto Px+QL(\mathrm{cay}(x))$
+  has differential $1$ at zero. Compare its values at $x$ and $Px$
+  by the strict derivative estimate. Transport the correction to
+  the group in a chart avoiding the other kernel elements.
+  Compactness gives a uniform neighbourhood of the zero set.
+\end{proof}
+
+\begin{theorem}[Regularity for the actual plane]
+  \label{thm:native_rallis_dilation_regular}
+  \lean{BMSZ.Analysis.StarExact.Dilation.topBlock, BMSZ.Analysis.StarExact.Dilation.offBlock, BMSZ.Analysis.StarExact.Dilation.off_zero}
+  \lean{BMSZ.Analysis.StarExact.Dilation.off_mul, BMSZ.Analysis.StarExact.Dilation.stable_cayley, BMSZ.Analysis.StarExact.Dilation.off_bound}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Regular, BMSZ.Analysis.StarExact.Dilation.regular}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compact_read, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.units_near, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compact_full}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.regular_block}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.axes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.axes_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.axes_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.realAxes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.action, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.realAxes_apply}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.rep_on_plane, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.plane_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.stabilizes_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.displacement, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.regularity}
+  \leanok
+  \uses{lem:native_rallis_dilation_project,lem:native_rallis_dilation_frame}
+  In the split coordinates $X\oplus LX$ of each native plane choose
+  any complex basis of $X$. The real operator norm $\delta(k)$ of
+  the lower left block of $T(k^{-1})$ is continuous and nonnegative.
+  A fixed finite set of compact directions gives the variation bound
+  for every stabilizer character and smooth dual section as above.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The block vanishes precisely on the stabilizer. Block
+  multiplication gives the uniform estimate there. The Cayley
+  chart preserves block triangularity and the defining and compact
+  forms give its tangent space in the actual representation.
+  The comparison of the real action with the split coordinates
+  identifies the plane without choosing a lift of the compact group.
+\end{proof}

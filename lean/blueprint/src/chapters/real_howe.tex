@@ -967,3 +967,150 @@ Casselman--Wallach source in the target smooth category.
   recovers each continuous seminorm from the target. Completeness
   now gives closed range.
 \end{proof}
+
+\begin{lemma}[Failure of polynomial comparison]
+  \label{lem:hw_bad_scale}
+  \lean{BMSZ.Howe.Scale.Compares, BMSZ.Howe.Scale.FixedBounds, BMSZ.Howe.Scale.Compares.weaken, BMSZ.Howe.Scale.FixedBounds.doubling, BMSZ.Howe.Scale.Failure, BMSZ.Howe.Scale.FixedBounds.failure}
+  \leanok
+  \uses{thm:hw_fixed_bound}
+  Fix the seminorms $q,p$, the operators $D_j$ and the intertwiner
+  $T$ in the fixed-scale comparison. Suppose there is no power bound
+  for $R\geq1$. Then there are $R_i\geq i+1$, constants $C_i>0$
+  valid at $R_i/2$ and vectors $v_i$ with
+  \[
+    q(v_i)=1,\qquad q(D_jv_i)\leq R_i,\qquad
+    C_i p(Tv_i)\leq 2^{-i}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  If every comparison at $R/2$ for large $R$ transfers to $R$
+  with loss at most $2^N$, induction at powers of two gives a
+  bound of degree $N$. Negate this for $N=i$ with threshold $i+1$.
+  A vector violating the larger comparison has positive seminorm.
+  Divide it by that seminorm.
+\end{proof}
+
+\begin{lemma}[A common scalar limit and its translates]
+  \label{lem:hw_translated}
+  \lean{BMSZ.Howe.Scale.along, BMSZ.Howe.Scale.bounded_limit, BMSZ.Howe.Scale.scalar_limit, BMSZ.Howe.Scale.translated_limit, BMSZ.Howe.Scale.direction, BMSZ.Howe.Scale.scaled_first, BMSZ.Howe.Scale.seminorm_transfer, BMSZ.Howe.Scale.translated_first, BMSZ.Howe.Scale.absolute_control, BMSZ.Howe.Scale.limit_bound, BMSZ.Howe.Scale.dominated, BMSZ.Howe.Scale.limit_nonzero, BMSZ.Howe.Scale.Failure.compare, BMSZ.Howe.Scale.Failure.negligible, BMSZ.Howe.Scale.Failure.inequality}
+  \leanok
+  \uses{lem:hw_bad_scale,thm:hw_scaled_word,lem:hw_smoothing}
+  Write $h_i=R_i^{-1}$ and $s_i(\varphi)=S_{h_i}(\chi,\varphi)v_i$.
+  There are functionals $|L_i|\leq q$ and a nonzero continuous
+  functional $M$ on Schwartz tests with
+  $M(\varphi)=\lim_i L_i(s_i(\varphi))$ along a fixed free
+  ultrafilter. For every $g$ the limits
+  $\ell_g(\varphi)=\lim_i q(\pi(g^{-1})s_i(\varphi))$ are bounded
+  by continuous seminorms and satisfy
+  \[
+    |M(\varphi)|\leq c_q(g)\ell_g(\varphi),\qquad
+    \ell_g(\varphi)\leq 2\sum_j
+       \ell_g(\partial_{\operatorname{Ad}(g)X_j}\varphi).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $L_i$ norming $v_i$. The uniform integral estimates give
+  the limits and continuity, and a fixed unit mass bump in a small
+  ball detects $M$ by the first order error estimate. Control
+  translation back by $g$ for the first inequality. For the second,
+  use
+  \[
+     q(y)\leq C_i p(Ty)+2\sum_j h_i q(D_j y)
+  \]
+  by testing the derivative condition at $R_i/2$.
+  On $y=\pi(g^{-1})s_i(\varphi)$ the first term tends to zero by
+  naturality. Norm the error $h_iD(u)s_i(\varphi)+
+  s_i(\partial_u\varphi)$ by a new sequence of functionals.
+  The rescaled word formula gives limit zero, also after a fixed
+  translation. Covariance gives the displayed conjugated directions.
+\end{proof}
+
+\begin{lemma}[Exclusion of small multipliers]
+  \label{lem:hw_exclude}
+  \lean{BMSZ.Howe.Scale.Frequency.word, BMSZ.Howe.Scale.Frequency.support, BMSZ.Howe.Scale.Frequency.costs, BMSZ.Howe.Scale.Frequency.derivatives, BMSZ.Howe.Scale.Frequency.geometric, BMSZ.Howe.Scale.Frequency.rate, BMSZ.Howe.Scale.Frequency.rate_pos, BMSZ.Howe.Scale.Frequency.rate_small, BMSZ.Howe.Scale.Frequency.exclude, BMSZ.Howe.Scale.Frequency.At, BMSZ.Howe.Scale.frequency_exclusion}
+  \leanok
+  \uses{lem:hw_translated}
+  Suppose a Schwartz space automorphism $f$ conjugates the $n$
+  operators in such an inequality to multiplication by smooth
+  functions $m_j$. At every support point of $M\circ f$, the
+  inequalities $|m_j|<\rho/2$ cannot hold simultaneously, where
+  $\rho=1/(4(n+1))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Otherwise take a compact ball on which the bounds hold and a
+  test $\psi$ supported there with $M(f\psi)\ne0$. In any continuous
+  Schwartz seminorm a product of $k$ multipliers times $\psi$ is
+  bounded by $C\rho^k$ independently of the word. Indeed the support
+  stays in the ball. Induct on derivative order in the Leibniz
+  formula, leaving the undifferentiated multiplier term with factor
+  $\rho/2$. The lower orders are bounded by the induction hypothesis.
+  The defining weighted seminorms then give the assertion by
+  continuity. Iterating the inequality for $\ell_g$ gives an upper
+  bound $C'(2n\rho)^k$ for $|M(f\psi)|$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Polynomial comparison on the real covers]
+  \label{thm:hw_polynomial_bound}
+  \lean{BMSZ.Howe.Scale.multiplier, BMSZ.Howe.Scale.multiplier_smooth, BMSZ.Howe.Scale.multiplier_identity, BMSZ.Howe.Scale.raw_multiplier, BMSZ.Howe.Scale.Failure.witness, BMSZ.Howe.Scale.polynomial_bound, BMSZ.Howe.Scale.closed_injection}
+  \leanok
+  \uses{lem:hw_exclude,thm:howe_scaled_trace,thm:hw_dyadic}
+  For a Casselman--Wallach domain and smooth moderate growth
+  target, fixed-scale comparison for every $R\geq0$ implies
+  polynomial comparison for $R\geq1$. An injective continuous
+  intertwiner from a smooth moderate growth object into a
+  Casselman--Wallach object has closed image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the failure case take a support point $\xi$ detected by the
+  common limit on forward Fourier transforms. For any $g$ the
+  multipliers are the pairings of $\xi$ with the conjugated basis
+  vectors times the fixed Fourier derivative constant. The exclusion
+  bound is independent of $g$. This contradicts the simultaneous
+  contraction from the rescaled trace equations. For an injection
+  into a Casselman--Wallach object the domain inherits algebraic
+  length and the fixed-scale estimates hold. Apply the power bound
+  and dyadic comparison.
+\end{proof}
+
+\begin{theorem}[Closed images and strict projections]
+  \label{thm:hw_strict}
+  \lean{BMSZ.Howe.Scale.subspace_bound, BMSZ.Howe.Scale.paired, BMSZ.Howe.Scale.paired_smooth, BMSZ.Howe.Scale.restricted_smooth, BMSZ.Howe.Scale.ClosedInjections, BMSZ.Howe.Scale.ClosedInjections.closed, BMSZ.Howe.Scale.ClosedInjections.projections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.closed_injections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.closed_image, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.strict_projections}
+  \leanok
+  \uses{thm:hw_polynomial_bound}
+  Every continuous intertwiner from a smooth moderate growth
+  Fréchet object into a Casselman--Wallach object has closed image.
+  For two Casselman--Wallach objects of a given classical cover,
+  the first projection of a closed invariant relation with dense
+  first projection is onto and open.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The kernel is closed and invariant. Its Fréchet quotient retains
+  smoothness and moderate growth, so apply the injection theorem to
+  the induced map. A closed invariant subspace of the product has
+  the required smoothness, growth and completeness. Apply the image
+  result to its first projection, then density and open mapping.
+\end{proof}
+
+\begin{theorem}[Real local Howe duality]
+  \label{thm:hw_real_duality}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howeData_bilinear, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_fields}
+  \leanok
+  \uses{thm:hw_consequences,thm:hw_strict,thm:theta_closure}
+  For every normalized real Schrödinger pair, a nonzero continuous
+  equivariant joint map $X\times\omega\to Y$ between simple objects
+  determines either object from the other up to continuous equivariant
+  isomorphism. The space of such maps for fixed $X,Y$ has dimension
+  at most one. The full Hausdorff lift of any object of the source
+  category belongs to the target category, including the zero lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply strict projection to each group in the joint map comparison
+  and use the multiplicity bound. The finite length theorem for
+  full lifts gives the last assertion for the very same pair.
+\end{proof}

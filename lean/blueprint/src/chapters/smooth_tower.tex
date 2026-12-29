@@ -1,0 +1,189 @@
+\chapter{The smooth tower on the real covers}
+\label{chap:smooth_tower}
+
+We construct the full-lift operation in JAMS (3.16), pp.~20--21.
+The labels used in the recursion must distinguish topological
+isomorphism classes, including reducible representations and zero.
+The group at a signature is fixed before any source is chosen.
+
+\begin{lemma}[A finite family of scalar tests]
+  \label{lem:st_samples}
+  \lean{BMSZ.Howe.SmoothTower.samples, BMSZ.Howe.SmoothTower.samples_continuous, BMSZ.Howe.SmoothTower.samples_act}
+  \lean{BMSZ.Howe.SmoothTower.silent, BMSZ.Howe.SmoothTower.silent_cons, BMSZ.Howe.SmoothTower.tests_of_dcc}
+  \lean{BMSZ.Howe.SmoothTower.finite_tests}
+  \uses{lem:hw_head}
+  \leanok
+  For every native Casselman--Wallach representation $X$ of $G$
+  there are $n$ continuous linear functionals $L_i$ on $X$ for which
+  \[
+    j_L:X\longrightarrow (\mathbb C^G)^n,\qquad
+    j_L(x)_i(g)=L_i(gx)
+  \]
+  is injective and continuous. The action on the right is by
+  right translation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every kernel is closed and invariant. The empty family is allowed.
+  Choose a minimal kernel by the descending chain condition.
+  For any nonzero vector in that kernel, the continuous dual supplies
+  a functional nonzero on it. Adjoining this functional eliminates
+  the vector by evaluation at the identity. This contradicts minimality.
+\end{proof}
+
+\begin{theorem}[A small set of faithful labels]
+  \label{thm:st_labels}
+  \lean{BMSZ.Howe.SmoothTower.images, BMSZ.Howe.SmoothTower.range_le, BMSZ.Howe.SmoothTower.continuous_of_images}
+  \lean{BMSZ.Howe.SmoothTower.equiv_of_images, BMSZ.Howe.SmoothTower.match_of_images, BMSZ.Howe.SmoothTower.images_comp}
+  \lean{BMSZ.Howe.SmoothTower.Label, BMSZ.Howe.SmoothTower.label, BMSZ.Howe.SmoothTower.label_le}
+  \lean{BMSZ.Howe.SmoothTower.label_eq, BMSZ.Howe.SmoothTower.label_iff, BMSZ.Howe.SmoothTower.admitted}
+  \lean{BMSZ.Howe.SmoothTower.model, BMSZ.Howe.SmoothTower.model_spec, BMSZ.Howe.SmoothTower.model_covers}
+  \lean{BMSZ.Howe.SmoothTower.representatives, BMSZ.Howe.SmoothTower.label_model}
+  \uses{lem:st_samples}
+  \leanok
+  There is a single small type of labels for all native smooth
+  representations of finite length on a given cover. Two objects
+  have the same label if and only if there is a continuous linear
+  equivariant bijection with continuous inverse. Each realized
+  label has a chosen representative.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For every $n$ record all families of sets
+  $\{j_L(U):U\subset X\text{ open}\}$ obtained from injective
+  tests of length $n$. These data belong to iterated power sets
+  of the fixed function spaces. An isomorphism carries any family
+  of tests to one with the same data. Conversely take a family
+  supplied by Lemma~\ref{lem:st_samples}. Equal labels provide
+  matching data on the second space. The ranges agree, since the
+  whole space is open on each side. Invert one linear injection
+  on this common range and compose with the other. Equality of
+  the images of open sets gives continuity in both directions
+  for the original topologies. Right translation gives equivariance.
+  Choose a witness for each realized label.
+\end{proof}
+
+\begin{theorem}[The tower of full lifts]
+  \label{thm:st_tower}
+  \lean{BMSZ.Howe.SmoothTower.valid_of_parameter, BMSZ.Howe.SmoothTower.signature, BMSZ.Howe.SmoothTower.groupAt}
+  \lean{BMSZ.Howe.SmoothTower.cover, BMSZ.Howe.SmoothTower.group_signature, BMSZ.Howe.SmoothTower.dual}
+  \lean{BMSZ.Howe.SmoothTower.pair, BMSZ.Howe.SmoothTower.Index, BMSZ.Howe.SmoothTower.tag}
+  \lean{BMSZ.Howe.SmoothTower.tag_injective, BMSZ.Howe.SmoothTower.atlas, BMSZ.Howe.SmoothTower.Choices}
+  \lean{BMSZ.Howe.SmoothTower.standard, BMSZ.Howe.SmoothTower.wave, BMSZ.Howe.SmoothTower.models}
+  \lean{BMSZ.Howe.SmoothTower.oscillator, BMSZ.Howe.SmoothTower.native_pair, BMSZ.Howe.SmoothTower.stable}
+  \lean{BMSZ.Howe.SmoothTower.tower, BMSZ.Howe.SmoothTower.pair_iff, BMSZ.Howe.SmoothTower.parameter_pair}
+  \lean{BMSZ.Howe.SmoothTower.closed, BMSZ.Howe.SmoothTower.degrees, BMSZ.Howe.SmoothTower.multiplicity}
+  \lean{BMSZ.Howe.SmoothTower.target_unique}
+  \uses{thm:st_labels,thm:theta_closure,thm:hw_tower,thm:hw_consequences}
+  \leanok
+  Use the standard group at each allowed signature in all six
+  series, including zero ranks. Any simultaneous choice of
+  normalized oscillators for the dual pairs gives a tower, closed
+  under full theta lifting. The space of continuous equivariant
+  maps from the full lift of a simple source to a given simple
+  target has dimension at most one. Two simple quotient labels
+  for a fixed simple source at the same pair coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The dimension and parity conditions on the counting parameters
+  imply the signature conditions. Tag each label by its kind and
+  signature, and take the chosen representatives of
+  Theorem~\ref{thm:st_labels}. At an allowed pair the oscillator
+  in the tower is the normalized action on the native Schwartz
+  model. Theorem~\ref{thm:theta_closure} puts the full quotient
+  in the target category. Apply the native degree spaces of
+  Theorem~\ref{thm:hw_consequences} to the open quotient and
+  multiplicity statements of Theorem~\ref{thm:hw_tower}.
+\end{proof}
+
+\begin{theorem}[Projection on all tensor classes]
+  \label{thm:st_projection}
+  \lean{BMSZ.Howe.SmoothTower.tensor_action, BMSZ.Howe.SmoothTower.quotient_classes, BMSZ.Howe.SmoothTower.output}
+  \lean{BMSZ.Howe.SmoothTower.classMap, BMSZ.Howe.SmoothTower.classMap_spec, BMSZ.Howe.SmoothTower.projection}
+  \lean{BMSZ.Howe.SmoothTower.projection_spec, BMSZ.Howe.SmoothTower.wave_equiv, BMSZ.Howe.SmoothTower.lift_comparison}
+  \lean{BMSZ.Howe.SmoothTower.member, BMSZ.Howe.SmoothTower.tagged, BMSZ.Howe.SmoothTower.chosen}
+  \lean{BMSZ.Howe.SmoothTower.lift_label, BMSZ.Howe.SmoothTower.lift_tagged, BMSZ.Howe.SmoothTower.lift_independent}
+  \lean{BMSZ.Howe.SmoothTower.comparison_nonzero}
+  \uses{thm:st_tower}
+  \leanok
+  Let $m:X\to X'$ identify a source with its chosen representative.
+  Use any normalized pair on the same two groups for the
+  calculation. There is an oscillator isomorphism $i$ and a
+  topological equivariant isomorphism $e$ from the calculated
+  full lift to the tower representative such that
+  \[
+     e([u])=q\big((m\widehat\otimes i)u\big)
+  \]
+  for every element $u$ of the completed tensor product. Here $q$
+  is the tower projection, an open surjection with kernel the
+  closed span of the diagonal differences. In particular the
+  lift label is independent of the simultaneous oscillator choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use equivalence of the normalized oscillators with the specified
+  vacuum lines. On pure tensors the product action intertwines
+  factor by factor. Extend this equality by continuity. The tensor
+  isomorphism and its inverse transport the relations, hence the
+  composite projection has exactly the computed kernel. Factor
+  the open surjection through its Hausdorff quotient. The target
+  action commutes with this factorization on every representative.
+  The common output label is the tagged label of the calculated
+  full lift, also for a zero or reducible source.
+\end{proof}
+
+\begin{theorem}[Occurrence and nonvanishing]
+  \label{thm:st_occurrence}
+  \lean{BMSZ.Howe.SmoothTower.quotient_after, BMSZ.Howe.SmoothTower.quotient_before, BMSZ.Howe.SmoothTower.quotient_nonzero}
+  \lean{BMSZ.Howe.SmoothTower.maximal_exists, BMSZ.Howe.SmoothTower.simple_factor, BMSZ.Howe.SmoothTower.irr_iff}
+  \lean{BMSZ.Howe.SmoothTower.occurs_of_quotient, BMSZ.Howe.SmoothTower.occurrence, BMSZ.Howe.SmoothTower.occurrence_iff}
+  \lean{BMSZ.Howe.SmoothTower.correspondence_iff}
+  \uses{thm:st_projection,lem:hw_head}
+  \leanok
+  For a fixed simple input and allowed pair there exists a unique
+  corresponding label if and only if the native full lift is nonzero.
+  For two simple representations, correspondence of their labels
+  is equivalent to an open continuous equivariant surjection from
+  the calculated full lift to the second representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A nonzero full lift has a maximal proper closed invariant
+  subspace by the ascending chain condition. Its simple quotient
+  is again in the smooth category. Transport the quotient through
+  the chosen representatives, then apply Theorem~\ref{thm:st_tower}.
+  Conversely a surjection onto a simple representation forces
+  the full lift to be nonzero. The projection comparison carries
+  open surjections in both directions.
+\end{proof}
+
+\begin{theorem}[Composition series of the actual representations]
+  \label{thm:st_series}
+  \lean{BMSZ.Howe.SmoothTower.growth_sub, BMSZ.Howe.SmoothTower.moderate_sub, BMSZ.Howe.SmoothTower.smooth_sub}
+  \lean{BMSZ.Howe.SmoothTower.proper_max, BMSZ.Howe.SmoothTower.range_invariant, BMSZ.Howe.SmoothTower.strict_step}
+  \lean{BMSZ.Howe.SmoothTower.simple_step, BMSZ.Howe.SmoothTower.length, BMSZ.Howe.SmoothTower.finite}
+  \lean{BMSZ.Howe.SmoothTower.series, BMSZ.Howe.SmoothTower.lift_series, BMSZ.Howe.SmoothTower.smoothScope}
+  \lean{BMSZ.Howe.SmoothTower.smooth_finite, BMSZ.Howe.SmoothTower.smooth_inputs}
+  \uses{lem:hw_head,thm:st_tower}
+  \leanok
+  Every object of the native smooth category has a finite
+  composition series with closed embeddings and open quotient
+  maps. The series transports to every admitted label and in
+  particular to every full lift. This discharges the smooth
+  finite length input on the scope of all these covers.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict to a closed invariant subspace. Control each
+  continuous seminorm by the restriction of an ambient seminorm
+  and extend each continuous linear functional by Hahn--Banach.
+  The restricted action is smooth and of moderate growth. The
+  injective intertwiner into the ambient object gives both
+  length conditions on its compact finite vectors.
+  For a nonzero space split off a simple quotient as above.
+  The range of the closed embedding of the kernel into the
+  original space is strictly smaller. Induct by the descending
+  chain condition in the original space. Transport the exact
+  sequences by the representative isomorphisms.
+\end{proof}
