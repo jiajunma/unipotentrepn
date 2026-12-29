@@ -949,3 +949,35 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   coordinate set every product of signs is one, so the subgroup
   inclusion is surjective.
 \end{proof}
+
+\begin{lemma}[Ordered Specht labels and the two diagonal branches]
+  \label{lem:weyl_ind_branch}
+  \lean{BMSZ.Counting.Induction.whole, BMSZ.Counting.Induction.includePart, BMSZ.Counting.Induction.includePart_eq, BMSZ.Counting.Induction.branch_bijective, BMSZ.Counting.Induction.inducedBranch, BMSZ.Counting.Induction.inducedBranch_mk}
+  \lean{BMSZ.Counting.Induction.equiv_label, BMSZ.Counting.Induction.twist_equiv, BMSZ.Counting.Induction.whole_equiv, BMSZ.Counting.Induction.branch_ind, BMSZ.Counting.Induction.prodRight, BMSZ.Counting.Induction.prodRight_apply, BMSZ.Counting.Induction.pair_ind}
+  \leanok
+  Write $V_{P,Q}$ for the representation with ordered label
+  $(P,Q)$ in positive rank. The induction of its full restriction
+  to $W'$ is $V_{P,Q}\oplus V_{Q,P}$. For $P=Q$, induction of
+  either individual branch of the restriction is $V_{P,P}$.
+  The identification allows independent choices of coordinates
+  for the paired and ordered models.
+\end{lemma}
+\begin{proof}
+  \uses{lem:weyl_ind_even,lem:weyl_ind_cosets,lem:even_pair,thm:weyl_diagonal,lem:frame_compare,thm:even_complete}
+  \leanok
+  The character of the parity twist is the character of the
+  reversed ordered label. Equality with a label character gives
+  an isomorphism because the two endomorphism dimensions and their
+  intertwining dimension are all one by the character pairing.
+  Apply this to the second summand in Lemma~\ref{lem:weyl_ind_even}.
+
+  For a diagonal pair use the exchange operator defining the
+  two branches in the $\eta$ test. Include the chosen eigenspace
+  into the paired model. An odd element carries this eigenspace
+  isomorphically onto the opposite one. For the negative
+  eigenspace use the inverse of the switch for the inverse
+  element. Since the two eigenspaces are complementary, the
+  two-coset isomorphism applies and sends $[g,v]$ to $g^{-1}v$.
+  The paired character in these coordinates agrees with that
+  of $V_{P,P}$, giving the asserted identification.
+\end{proof}
