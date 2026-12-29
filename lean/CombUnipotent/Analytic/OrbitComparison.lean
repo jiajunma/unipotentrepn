@@ -11,6 +11,33 @@ namespace BMSZ.Counting.Analytic
 open LieModule Module Filter Topology
 open scoped Real
 
+theorem orbit_after_faithful_comparison {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H]
+    [TopologicalSpace H] {M : Type*} [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M)
+    (φ : G →* H) (A : L ≃ₗ⁅ℂ⁆ M) (hc : ExpCompatible D E φ A.toLieHom.toLinearMap)
+    [IsTopologicalGroup G] [PreconnectedSpace G] [T2Space G] [IsTopologicalGroup H]
+    [PreconnectedSpace H] [T2Space H] {p : L} (hp : PrincipalGenerators p) {O : Set L} {h e f : L}
+    (r : Represents D O h e f) (hf : Function.Injective E.adj) :
+    AnalyticOrbit E (A p) (A '' O) ↔ EvenOrbit D O := by
+  have hφ : Function.Surjective φ :=
+    compatible_surjective D E φ A.toLieHom.toLinearMap hc A.surjective
+  exact (orbit_iff E ((generators_equiv A p).mpr hp) (A '' O) hf).trans
+    (even_orbit_image_iff D E φ A hc hφ r)
+
+theorem orbit_after_killing_center {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H]
+    [TopologicalSpace H] {M : Type*} [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M)
+    (φ : G →* H) (A : L ≃ₗ⁅ℂ⁆ M) (hc : ExpCompatible D E φ A.toLieHom.toLinearMap)
+    [IsTopologicalGroup G] [PreconnectedSpace G] [T2Space G] [IsTopologicalGroup H]
+    [PreconnectedSpace H] [T2Space H] {p : L} (hp : PrincipalGenerators p) {O : Set L} {h e f : L}
+    (r : Represents D O h e f) (hf : φ.ker = Subgroup.center G) :
+    AnalyticOrbit E (A p) (A '' O) ↔ EvenOrbit D O := by
+  have hφ : Function.Surjective φ :=
+    compatible_surjective D E φ A.toLieHom.toLinearMap hc A.surjective
+  have hs : SemisimpleElement h := neutral_span r.1
+  rw [orbit_image_iff D E φ A hc hφ hp r, hf]
+  exact (defect_central_iff D hp hs).trans (even_orbit_spec D r).symm
+
 theorem orbit_kernel_intersection {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
     [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H]
     [TopologicalSpace H] {M : Type*} [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M)
