@@ -3345,3 +3345,50 @@
   and freeness at a regular weight. Apply the ordering theorem to the composition factors
   and substitute these results into regular evaluation.
 \end{proof}
+
+\begin{lemma}[Faithfulness on a reductive Lie algebra]
+  \label{lem:av_faithful}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.central_of_radical, BMSZ.Counting.Continuation.AV.LieData.central_ad, BMSZ.Counting.Continuation.AV.LieData.represents, BMSZ.Counting.Continuation.AV.LieData.central_error, BMSZ.Counting.Continuation.AV.LieData.on_commutators, BMSZ.Counting.Continuation.AV.LieData.extends_centre, BMSZ.Counting.Continuation.AV.LieData.augmentation, BMSZ.Counting.Continuation.AV.LieData.gen_injective, BMSZ.Counting.Continuation.AV.LieData.augment_gen, BMSZ.Counting.Continuation.AV.LieData.first_jet}
+  \leanok
+  \uses{def:av_highest}
+  For a finite-dimensional complex reductive Lie algebra the
+  canonical map to its enveloping algebra is injective. Every
+  linear functional on the Lie algebra extends to a linear
+  functional on the enveloping algebra killing the unit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Killing radical is central by Cartan's solvability
+  criterion. For $f\in\mathfrak g^*$ the form $f([x,y])$
+  factors as $\kappa(Bx,y)$. Invariance of $\kappa$ and Jacobi
+  show that $[B,\mathrm{ad}(x)]-\mathrm{ad}(Bx)$ has central
+  image. Left multiplication by $\mathrm{ad}(y)$ kills this
+  error. Taking traces gives
+  $\mathrm{tr}(B\mathrm{ad}([x,y]))=\kappa(Bx,y)=f([x,y])$.
+  Thus $f-\mathrm{tr}(B\mathrm{ad}(-))$ is a character agreeing
+  with $f$ on the centre. The adjoint action and the characters
+  separate the Lie algebra. Extend linearly and subtract a
+  multiple of the counit.
+\end{proof}
+
+\begin{lemma}[Linear tests on the leading term]
+  \label{lem:av_word_jet}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.primitive, BMSZ.Counting.Continuation.AV.LieData.letter, BMSZ.Counting.Continuation.AV.LieData.onTensors, BMSZ.Counting.Continuation.AV.LieData.convolve, BMSZ.Counting.Continuation.AV.LieData.prefixDual, BMSZ.Counting.Continuation.AV.LieData.primitive_gen, BMSZ.Counting.Continuation.AV.LieData.primitive_letter, BMSZ.Counting.Continuation.AV.LieData.onTensors_pure, BMSZ.Counting.Continuation.AV.LieData.convolve_one, BMSZ.Counting.Continuation.AV.LieData.paired_mul, BMSZ.Counting.Continuation.AV.LieData.convolve_step, BMSZ.Counting.Continuation.AV.LieData.shifted, BMSZ.Counting.Continuation.AV.LieData.convolve_short, BMSZ.Counting.Continuation.AV.LieData.convolve_next, BMSZ.Counting.Continuation.AV.LieData.top_test}
+  \leanok
+  \uses{lem:av_faithful,def:av_pbw_verma}
+  For arbitrary generators $x_i$ and scalar shifts $a_i$,
+  each $f\in\mathfrak g^*$ and each $n\geq 0$ give a linear
+  functional on $U(\mathfrak g)$ killing all shorter words and
+  sending a word of length $n$ in $x_i-a_i$ to $n!$ times the
+  product of its $f(x_i)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Convolve the extension with itself $n$ times, beginning with
+  the counit. In the coproduct of a shifted generator put the
+  whole shift on the right. On words of length less than $n$
+  at least one factor evaluates on the unit. In degree $n$ the
+  new factor can receive exactly one unshifted letter, in any
+  position. Induction gives the factorial, including the empty
+  word. No basis theorem is used.
+\end{proof}
