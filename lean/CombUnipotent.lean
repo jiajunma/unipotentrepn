@@ -2449,6 +2449,10 @@ import CombUnipotent.Theory.JAMSAxisTrace
 import CombUnipotent.Theory.JAMSMetaplecticTrace
 import CombUnipotent.Theory.JAMSNeutralStringLists
 import CombUnipotent.Theory.JAMSTripleParameters
+import CombUnipotent.Theory.JAMSPrincipalEntries
+import CombUnipotent.Theory.JAMSPrincipalList
+import CombUnipotent.Theory.JAMSPrincipalShift
+import CombUnipotent.Theory.JAMSPrincipalWeight
 import CombUnipotent.Theory.JAMSTripleStrings
 import CombUnipotent.Theory.JAMSNeutralAxis
 import CombUnipotent.Theory.JAMSNeutralFunctional
@@ -2541,6 +2545,10 @@ import CombUnipotent.Theory.JAMSVermaMap
 import CombUnipotent.Theory.JAMSVermaPresentation
 import CombUnipotent.Theory.JAMSCompactCoefficient
 import CombUnipotent.Theory.JAMSCompactAction
+import CombUnipotent.Theory.JAMSWeightCoefficients
+import CombUnipotent.Theory.JAMSWeightCoefficientsProofs
+import CombUnipotent.Theory.JAMSWeightCoefficientsIdentities
+import CombUnipotent.Theory.JAMSCompactWeight
 import CombUnipotent.Theory.JAMSCircleLift
 import CombUnipotent.Theory.JAMSCircleLiftProofs
 import CombUnipotent.Theory.JAMSCircleFrequency
@@ -2723,6 +2731,11 @@ import CombUnipotent.Theory.JAMSOrdinaryCoordinates
 import CombUnipotent.Theory.JAMSOrdinaryCoordinatesIdentities
 import CombUnipotent.Theory.JAMSOrdinaryCoordinatesProofs
 import CombUnipotent.Theory.JAMSOrdinaryFlow
+import CombUnipotent.Theory.JAMSBlockCircle
+import CombUnipotent.Theory.JAMSBlockCircleProofs
+import CombUnipotent.Theory.JAMSBlockCircleIdentities
+import CombUnipotent.Theory.JAMSSignedBlock
+import CombUnipotent.Theory.JAMSUnitaryBlockMode
 import CombUnipotent.Theory.JAMSOrdinaryCompactPair
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
@@ -7631,6 +7644,7 @@ import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.ReesPrime
 import CombUnipotent.AC.ReesPieces
 import CombUnipotent.AC.ReesGeneration
+import CombUnipotent.AC.PBWImageCharacter
 import CombUnipotent.AC.ReesProjectProduct
 import CombUnipotent.AC.ReesProjectLetter
 import CombUnipotent.AC.ReesProjectTwice

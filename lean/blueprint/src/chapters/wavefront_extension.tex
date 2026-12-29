@@ -4665,3 +4665,88 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   exactly the flags classified at the top matrix. The count
   gives the formula for the full isometry group.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_empty_image}
+  \lean{BMSZ.Orbit.Eigenflag.ranks_one_zero, BMSZ.Orbit.Eigenflag.empty_incidence, BMSZ.Orbit.Eigenflag.empty_image}
+  \leanok
+  \uses{lem:eigenflag_rank,thm:eigenflag_central_locus_tangent}
+  When $k=0$ and $c'_2=0$, the top matrix is zero, the
+  only plane is zero and the projected image is the scalar
+  line, including in ambient dimension zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  All columns after the first vanish by monotonicity.
+  A plane of dimension zero is zero, so its two end terms
+  in the lost rank formula vanish. The residual rank bound
+  in degree one now forces the whole matrix to be zero.
+  The top point belongs to the central incidence image by
+  attainment. Its flag satisfies the same equations for
+  every scalar since the eigenvalue condition is vacuous.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_empty_ring}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_line, BMSZ.Orbit.Eigenflag.scalar_line_eval, BMSZ.Orbit.Eigenflag.scalar_line_X, BMSZ.Orbit.Eigenflag.scalar_line_surjective, BMSZ.Orbit.Eigenflag.empty_equations}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_line_quotient, BMSZ.Orbit.Eigenflag.empty_ring}
+  \leanok
+  \uses{lem:eigenflag_empty_image,lem:eigenflag_slice_kernel}
+  In any centred linear coordinates the image algebra is
+  $\mathbf C[t]$, the given scalar polynomial maps to $t$
+  and the origin ideal maps to $(t)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the coordinates of $(0,1)$ times $t$.
+  The scalar maps to $t$ by evaluation, so restriction is
+  surjective. A polynomial in one variable vanishing at all
+  complex numbers is zero. The kernel is therefore the full
+  vanishing ideal of the incidence image. Membership in the
+  variable ideal on both sides means vanishing at zero.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_empty_completion}
+  \lean{BMSZ.Orbit.Eigenflag.agrees_mod_powers.pre_equiv, BMSZ.Orbit.Eigenflag.complete_polynomial_model}
+  \lean{BMSZ.Orbit.Eigenflag.empty_completion, BMSZ.Orbit.Eigenflag.empty_planes}
+  \leanok
+  \uses{lem:eigenflag_empty_ring,lem:eigenflag_compare_powers,cor:eigenflag_completed_chart}
+  The completed image in this case is $\mathbf C[[t]]$,
+  carrying the original scalar to the variable of order one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A pointed change of presentation transfers the comparison
+  modulo each power by mapping the powers of the point
+  ideals onto one another. Apply the completion criterion
+  to expansion of the polynomial presentation at zero.
+  The monomial $t$ has degree one and coefficient one.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_top_specialization}
+  \lean{BMSZ.Orbit.Eigenflag.empty_branch, BMSZ.Orbit.Eigenflag.empty_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.empty_exceptional, BMSZ.Orbit.Eigenflag.top_specialization}
+  \leanok
+  \uses{lem:eigenflag_empty_completion,thm:eigenflag_local_branches,thm:eigenflag_local_special_length,thm:eigenflag_middle}
+  For the full isometry group and every $k\ge c'_2$,
+  use the collapse after adjoining two columns of height
+  $k$. At a matrix with these columns, the number of
+  central flags, the number of minimal primes of the completed
+  image and the generic length of its scalar fibre coincide.
+  They are two exactly in the two cases of
+  Theorem~\ref{thm:eigenflag_local_special_length}, and one
+  elsewhere.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At $k=0$ the completed projection is an isomorphism
+  indexed by the unique zero plane. Use the graph criterion
+  with denominator exponent zero. The common restriction is
+  automatic and the length lemma gives one. The symplectic
+  parity condition makes $c'_1$ even when $c'_2=0$, so neither
+  exception occurs. For $k>0$ the general collapse has the
+  same ranks as the three-column calculation. Apply the
+  positive-column count and length theorems.
+\end{proof}

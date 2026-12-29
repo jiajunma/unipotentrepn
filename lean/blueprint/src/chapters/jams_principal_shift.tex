@@ -1,0 +1,77 @@
+\chapter{The principal parameter and the Cartan shift}
+\label{chap:jams_principal_shift}
+
+For issue \#585 let $n$ be the dimension of the defining space and
+$r=\lfloor n/2\rfloor$. The entries in the list are twice those of
+the half-neutral parameter. We use the standard dual representation
+of Table 2.1, with zero rows omitted.
+
+\begin{lemma}[One string and the remaining zeros]
+  \label{lem:jpr_list}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_principal_entry, BMSZ.Theory.Paper.JAMS.Family.principal_positives, BMSZ.Theory.Paper.JAMS.Family.principal_parameter_rank}
+  \leanok
+  \uses{lem:jns_row, lem:jns_lists}
+  The list for the principal partition has length $r$. Its positive
+  part comes from one string of length $m$, where $m=2r$ in types
+  $B,M$, $m=2r+1$ in types $C,C^*$, and $m=\max(2r-1,0)$
+  in types $D,D^*$. Entry $i$ with zero default, indexed from zero, is
+  $\max(m-1-2i,0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The principal partition has one row except for the singleton
+  appended in positive rank in types $D,D^*$. That singleton contributes
+  no positive entries. Split the lookup at $\lfloor m/2\rfloor$.
+  The first part is read from the string, and both the remaining
+  replicated zeros and the default give zero. The length is half
+  the sum of the rows rounded down, including the singleton.
+\end{proof}
+
+\begin{lemma}[The entries in the five rows]
+  \label{lem:jpr_table}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.principal_orthogonal_entry, BMSZ.Theory.Paper.JAMS.Family.principal_symplectic_entry}
+  \leanok
+  \uses{lem:jpr_list}
+  For $0\leq i<r$ the entry is $n-2-2i$ for $B,D,D^*$ and
+  $n-2i$ for $C,C^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In type $B$ substitute $n=2r+1$. The other four signatures have
+  $n=2r$. In the even orthogonal case the last entry in positive rank
+  is zero. In rank zero the range of indices is empty.
+\end{proof}
+
+\begin{theorem}[Vanishing of the shifted highest weight]
+  \label{thm:jpr_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.principal_shift, BMSZ.Theory.Paper.JAMS.Family.principal_weight_zero}
+  \leanok
+  \uses{lem:jpr_table}
+  For every signature of the five rows the doubled parameter agrees with
+  $2\rho$ in each diagonal slot. The highest weight functional vanishes
+  on the entire Lie algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the orthogonal or symplectic formula according to the actual
+  row. In each term of the diagonal sum the index either lies outside
+  the list or the coefficient is half the difference of two equal
+  integers.
+\end{proof}
+
+\begin{lemma}[The first metaplectic entry]
+  \label{lem:jpr_metaplectic}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.metaplectic_principal_mismatch}
+  \leanok
+  \uses{lem:jpr_list, thm:jmt_pairing}
+  In type $M$ with $n>0$ the first doubled entry is $n-1$ and differs
+  from the first symplectic shift.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Here $n=2r$ and the row has length $2r$. Substitute $i=0$ in the
+  string formula and compare with $2\rho_0=n$.
+\end{proof}
+
+In particular the five-row argument in \#605 does not remove the
+positive real rank metaplectic row from \#322.
