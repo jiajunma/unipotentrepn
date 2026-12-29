@@ -18,32 +18,33 @@ open GoodTower GoodCoinvariant GoodParameter GoodOscillator
 open BMSZ.Theory.Paper.Howe BMSZ.Howe.CenterTransfer
 open scoped Classical
 
-variable {D : LocalData} {M : Models} (b : Catalog D M) [LocalAssumptions (core b)]
+variable {D : LocalData} {M : Models} (b : Catalog D M)
+  (hAtlas : OscillatorChoice.SmoothAtlas b) [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
 variable {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
 
-theorem history_lines (r : RowFrame T) (hr : r ∈ (scope b t h F).fullLifts T) :
+theorem history_lines (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T) :
     ∃ (m : S.toClassicalGroup.CoverData) (n : A.toClassicalGroup.CoverData),
       Two.Normalized T.Ω m.standard.line n.standard.line := by
-  change TransferAt b t h F r at hr
+  change TransferAt b hAtlas t h F r at hr
   cases hr with
   | atRow i _ =>
-    let m := row b t h F i
+    let m := row b hAtlas t h F i
     exact placed_lines m.Z.family _ m.same
 
-theorem history_intersection (r : RowFrame T) (hr : r ∈ (scope b t h F).fullLifts T)
+theorem history_intersection (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T)
     (v : ModelAt S) (v' : ModelAt A) :
     (realInvariants v).map r.w = r.w.range ⊓ r.w'.range ∧
     (realInvariants v').map r.w' = r.w.range ⊓ r.w'.range :=
-  frame_images r v v' (history_lines b t h F r hr)
+  frame_images r v v' (history_lines b hAtlas t h F r hr)
 
-theorem history_lifts (r : RowFrame T) (hr : r ∈ (scope b t h F).fullLifts T)
+theorem history_lifts (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T)
     (v : ModelAt S) (v' : ModelAt A)
     (hc : Set.range S.center.incl = (realInvariants v : Set S.R))
     (hc' : Set.range A.center.incl = (realInvariants v' : Set A.R)) :
     Lifts S.center A.center r.w r.w' ∧ Lifts A.center S.center r.w' r.w :=
-  frame_lifts r v v' (history_lines b t h F r hr) hc hc'
+  frame_lifts r v v' (history_lines b hAtlas t h F r hr) hc hc'
 
 end BMSZ.Theory.GoodIntegral.Actual

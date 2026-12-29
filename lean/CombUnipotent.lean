@@ -6303,6 +6303,8 @@ import CombUnipotent.Howe.WeylSchwartz
 import CombUnipotent.Howe.WeylCatalog
 import CombUnipotent.Howe.JointBlockTest
 import CombUnipotent.Howe.JointChangeModel
+import CombUnipotent.Howe.JointHistory
+import CombUnipotent.Howe.CenterApplication
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
