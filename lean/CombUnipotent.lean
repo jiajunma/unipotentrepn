@@ -1166,6 +1166,11 @@ import CombUnipotent.Symmetric.MarkedShiftPullback
 import CombUnipotent.Symmetric.MarkedShiftCoordinates
 import CombUnipotent.Symmetric.MarkedShiftLinear
 import CombUnipotent.Symmetric.MarkedShiftSheets
+import CombUnipotent.Symmetric.MarkedTopMaps
+import CombUnipotent.Symmetric.MarkedTopLines
+import CombUnipotent.Symmetric.MarkedTopClasses
+import CombUnipotent.Symmetric.MarkedTopComparison
+import CombUnipotent.Symmetric.MarkedTopAdmissible
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3122,6 +3127,9 @@ import CombUnipotent.Annihilator.SimpleRootLimit
 import CombUnipotent.Annihilator.WeightDifference
 import CombUnipotent.Annihilator.IntegralSupport
 import CombUnipotent.Annihilator.SimpleSupport
+import CombUnipotent.Annihilator.ReflectedWeight
+import CombUnipotent.Annihilator.FiniteDominant
+import CombUnipotent.Annihilator.DominantFlag
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -6395,6 +6403,7 @@ import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.CompactRank
+import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open

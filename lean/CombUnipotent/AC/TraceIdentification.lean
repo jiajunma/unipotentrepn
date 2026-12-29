@@ -82,6 +82,7 @@ theorem coadjoint {ξ η : Dual ℂ (matrixLie Q)} (h : η ∈ (data Q).coadjoin
   rw [recover] at ht
   rw [ht,he,retract z.prop]
 
+omit [FiniteDimensional ℂ V] in
 theorem dual_trace (g : Q.isometryGroup) (x : Module.End ℂ V) :
     Isometry.dual g (tracePoint Q x) = tracePoint Q (g.val.symm.conj x) :=
   trace_action (Isometry.adjoint g).toLinearMap g.val (fun _ ↦ rfl) x

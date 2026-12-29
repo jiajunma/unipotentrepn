@@ -1,0 +1,148 @@
+\chapter{The two coordinate estimates and the dense point}
+\label{chap:ac_chart_proofs}
+
+\begin{lemma}[Number of rational tests]
+  \label{lem:ac_rational_bound}
+  \lean{BMSZ.AC.Boundary.dominant_polynomials, BMSZ.AC.Boundary.scale}
+  \lean{BMSZ.AC.Boundary.Ratio, BMSZ.AC.Boundary.common_denominator, BMSZ.AC.Boundary.rational_bound}
+  \lean{BMSZ.AC.Boundary.Ratio.constant, BMSZ.AC.Boundary.Ratio.add, BMSZ.AC.Boundary.Ratio.mul}
+  \lean{BMSZ.AC.Boundary.Ratio.polynomial}
+  \leanok
+  \uses{def:ac_polynomial_tests,lem:ac_joint_tests}
+  Suppose that each point $y$ in a set $S$ has a parameter
+  $z\in\mathbb C^k$ and that the tests $f_i$ on $S$ are ratios of
+  polynomials in these parameters with nonvanishing denominators.
+  If $f=(f_1,\ldots,f_n)$ is dominant on $S$, then $n\le k$.
+  The parameter relation need not be single valued.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a common denominator $q$ and numerators $p_i$ so that
+  $p_i(z)=q(z)f_i(y)$ for every related pair. The polynomial
+  map in $k+1$ variables given by
+  \[
+     (u,z)\longmapsto (u q(z),u p_1(z),\ldots,u p_n(z))
+  \]
+  is dominant. Indeed its image includes $(t,t f(y))$ for every
+  $t$ and $y$. A vanishing polynomial vanishes on all $(t,t w)$
+  by dominance of $f$ for fixed $t$. After multiplication by the
+  first variable it vanishes everywhere, so it is zero. Thus the
+  $n+1$ output polynomials are algebraically independent in a
+  polynomial ring of transcendence degree $k+1$. This reasoning
+  includes the empty family.
+\end{proof}
+
+\begin{theorem}[The polynomial bound on the entire group]
+  \label{thm:ac_group_bound}
+  \lean{BMSZ.AC.Boundary.inverse_cayley, BMSZ.AC.Boundary.forget, BMSZ.AC.Boundary.chart}
+  \lean{BMSZ.AC.Boundary.chart_parameters, BMSZ.AC.Boundary.dominant_chart}
+  \lean{BMSZ.AC.Boundary.parameter, BMSZ.AC.Boundary.chartRelation, BMSZ.AC.Boundary.chart_point}
+  \lean{BMSZ.AC.Boundary.solve, BMSZ.AC.Boundary.chart_linear, BMSZ.AC.Boundary.group_bound}
+  \leanok
+  \uses{lem:ac_full_chart,lem:ac_rational_bound,lem:ac_joint_tests}
+  Every dominant family of polynomial tests on the complex group
+  preserving the form and grading has size at most $\dim\mathfrak k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The opens $\det(t+g)\ne0$ for $t\in K$ cover $K$. Keep a finite
+  subcover and choose a member on which the given tests are dominant.
+  For $h=gt^{-1}$, put $a=(h-1)(1+h)^{-1}$. In the skewness
+  identity for $a$, substitute $v+hv$ and $w+hw$ for the arguments.
+  The remaining terms cancel by the isometry condition.
+  Also $a$ commutes with the grading. Since
+  $(1-a)(1+h)=2$, we obtain
+  \[
+    g=\frac{\operatorname{adj}(1-a)(1+a)t}{\det(1-a)}.
+  \]
+  The adjugate and determinant are polynomial expressions.
+  All linear tests and then all polynomial tests are ratios in
+  the coordinates of $a$ with denominators nonzero on the chart.
+  Apply Lemma~\ref{lem:ac_rational_bound}. The finite cover keeps
+  every component of the group.
+\end{proof}
+
+\begin{lemma}[Curve directions imply algebraic independence]
+  \label{lem:ac_velocity_test}
+  \lean{BMSZ.AC.Boundary.displace, BMSZ.AC.Boundary.Directions, BMSZ.AC.Boundary.Directions.dominant}
+  \leanok
+  \uses{def:ac_polynomial_tests,lem:ac_strict_drop}
+  Suppose $f$ takes values in $\mathbb C^n$. If every $v\in\mathbb C^n$
+  is the derivative at zero of $f(c(t))$ for some curve in $S$
+  with $f(c(0))=b$ fixed, then $f$ is dominant on $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $P$ is a nonzero relation, $P(b+t w)$ is nonzero as a
+  polynomial in $t,w$, by setting $t=1$. As in the principal open
+  calculation, cancel its maximal power of $t$ and denote the result
+  by $A(t,w)$. Then $A(0,w)$ is nonzero. For $t\ne0$ substitute
+  $w=(f(c(t))-b)/t$. This gives zero. Passing to the limit gives
+  $A(0,v)=0$ for every $v$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Orbit and translated-centralizer coordinates]
+  \label{thm:ac_tangent_tests}
+  \lean{BMSZ.AC.Boundary.matrixCover, BMSZ.AC.Boundary.curve_in, BMSZ.AC.Boundary.curve_group}
+  \lean{BMSZ.AC.Boundary.inverse_curve, BMSZ.AC.Boundary.orbit_curve, BMSZ.AC.Boundary.coset_curve}
+  \lean{BMSZ.AC.Boundary.trace_parameters, BMSZ.AC.Boundary.orbit_lower, BMSZ.AC.Boundary.coset_dominant}
+  \lean{BMSZ.AC.Boundary.tangent_coordinates}
+  \leanok
+  \uses{lem:ac_velocity_test,lem:ac_arc_derivative,thm:ac_orbit_matrices}
+  For every $x\in\mathfrak g$ the trace image of $Kx$ has
+  dimension at least $r_{\mathfrak k}(x)$. For every $g\in K$,
+  linear tests surjective on $g\mathfrak k_x$ are dominant on $gK_x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the defining inclusion of $K$ with trivial vacuum to apply
+  the existing Cayley curve construction for the stabilizer of $x$.
+  Its curves through one with prescribed derivative $p\in\mathfrak k_x$
+  have velocity $gp$ after translation. The assertion on $gK_x$
+  follows from Lemma~\ref{lem:ac_velocity_test}.
+  For the orbit use the stabilizer of zero. The inverse curve is
+  given by the bilinear adjoint and has the opposite velocity.
+  A curve of velocity $-p$ gives velocity $[x,p]$ on the orbit.
+  Extend basis coordinates from $[x,\mathfrak k]$ and use the
+  perfect trace form on $\mathfrak g$ to represent these coordinates
+  by Lie algebra elements. All directions occur under this projection.
+  Apply the same lemma, then the definition of dimension.
+\end{proof}
+
+\begin{theorem}[Strict half dimension on the Cartan boundary]
+  \label{thm:ac_strict_boundary}
+  \lean{BMSZ.AC.Boundary.dimensions, BMSZ.AC.Boundary.strict_drop, BMSZ.AC.Boundary.strict_boundary}
+  \leanok
+  \uses{thm:ac_strict_charts,thm:ac_group_bound,thm:ac_tangent_tests}
+  For every nonempty part of the Cartan boundary of an occurring
+  full stratum, twice its dimension is less than the stratum dimension.
+  No covering group, module or central character is assumed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two coordinate theorems for the original and trivial
+  gradings. Theorem~\ref{thm:ac_strict_charts} gives the result
+  via the orbit dimension formula and strict drop on full orbits.
+\end{proof}
+
+\begin{theorem}[Meeting the top stratum]
+  \label{thm:ac_dimension_witness}
+  \lean{BMSZ.AC.dense_of_bounds, BMSZ.LocalAssumptions.DenseOrbit.of_bounds, BMSZ.AC.comparison_of_bounds}
+  \leanok
+  \uses{def:ac_dimensions,lem:ac_nonempty,thm:ac_pbw_forward,thm:ac_vogan,thm:ac_growth,thm:ac_top_stratum,thm:ac_strict_boundary}
+  Assume the single-orbit assertion for primitive central quotients
+  on the skew algebra.
+  The witness in Issue 151 and the equivalence of Lemma 8.2 follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $P$ by the top stratum estimate. The unconditional trace
+  inclusion puts $S$ in its closure. If $S$ misses $P$, it lies in
+  the boundary and is nonempty. Apply the strict boundary inequality
+  and Theorem~\ref{thm:ac_growth} to obtain
+  \[
+     2\dim S < \dim P \le \dim\operatorname{AV}(M) \le 2\dim S.
+  \]
+  A point in the intersection gives the witness, and
+  Theorem~\ref{thm:ac_vogan} handles the other constituents.
+\end{proof}
