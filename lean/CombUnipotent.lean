@@ -2687,6 +2687,10 @@ import CombUnipotent.Theory.JAMSCompactProducts
 import CombUnipotent.Theory.JAMSCompactProductsProofs
 import CombUnipotent.Theory.JAMSCompactProductsIdentities
 import CombUnipotent.Theory.JAMSSignedContraction
+import CombUnipotent.Theory.JAMSBlockProducts
+import CombUnipotent.Theory.JAMSBlockProductsProofs
+import CombUnipotent.Theory.JAMSBlockProductsIdentities
+import CombUnipotent.Theory.JAMSBlockCasimir
 import CombUnipotent.Theory.JAMSCompactContraction
 import CombUnipotent.Theory.JAMSCompactScalar
 import CombUnipotent.Theory.JAMSSymplecticReality
