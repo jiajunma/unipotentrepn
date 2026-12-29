@@ -1,0 +1,81 @@
+\chapter{A single polynomial model for each Howe pair}
+\label{chap:ac_polynomial_model}
+
+\begin{lemma}[Coordinates on the whole polarization]
+  \label{lem:ac_full_chart}
+  \lean{BMSZ.AC.FullChart.coordinates, BMSZ.AC.FullChart.substitution, BMSZ.AC.FullChart.pull_unique}
+  \lean{BMSZ.AC.FullChart.source_scalars, BMSZ.AC.FullChart.target_scalars}
+  \lean{BMSZ.AC.FullChart.interchange}
+  \leanok
+  \uses{def:ac_model,lem:polar_native_actions}
+  Fix a Howe pair $P,Q$ on $W,V$. There is a chart $(\alpha,\beta)$
+  with $\beta$ onto the entire polarization. The action of each
+  pair of compact matrices has a unique linear substitution on
+  the chart. Multiplication by a fixed vacuum scalar and substitution
+  determine a unique polynomial operator. The two operators
+  for separate factors commute. The target operator is linear
+  for the source moment pullback and semilinear for the target
+  moment pullback.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a basis of $U=P.\mathrm{polarization}(Q)$, compose the coordinate
+  isomorphism onto $U$ with the inclusion for $\beta$, then compose
+  with the bilinear adjoint for $\alpha$. Both steps include $U=0$.
+  The group preserves $U$. Use the inverse coordinate isomorphism
+  on its image, and injectivity of $\beta$ for uniqueness.
+  The two changes of variable commute after applying $\beta$,
+  hence before applying it as well. Evaluate the pulled-back
+  polynomials at every point. In the source ring the moment matrix
+  is unchanged, and in the target ring it is conjugated.
+\end{proof}
+
+\begin{proposition}[Both vacuum characters on the same chart]
+  \label{prop:ac_full_actions}
+  \lean{BMSZ.AC.FullChart.change, BMSZ.AC.FullChart.change_apply, BMSZ.AC.FullChart.source}
+  \lean{BMSZ.AC.FullChart.target, BMSZ.AC.FullChart.commute, BMSZ.AC.FullChart.action}
+  \lean{BMSZ.AC.FullChart.actions, BMSZ.AC.FullChart.unique_actions, BMSZ.AC.FullChart.model}
+  \leanok
+  \uses{lem:ac_full_chart,lem:fock_generators}
+  For arbitrary complex compact covers use the inverse matrix in
+  each change of variables and its full character on the given
+  group element. These operators satisfy both compact pullback
+  identities. Every other action with the same identities agrees
+  with them pointwise. They form a model with the polynomial
+  oscillator and the two prescribed scalar maps.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the scalar formulas and commutation in the lemma. Evaluation
+  proves additivity. For each compact operator the stipulated action
+  on $\beta$ determines the substitution, so evaluation with its
+  prescribed scalar proves uniqueness. Use the creation and
+  annihilation operators of Lemma~\ref{lem:fock_generators}.
+\end{proof}
+
+\begin{theorem}[Existence before choosing the module in 8.3 and 8.4]
+  \label{thm:ac_polynomial_model}
+  \lean{BMSZ.AC.Model.FiniteGeneration, BMSZ.AC.Model.finite_generation, BMSZ.AC.Model.PolynomialResults}
+  \lean{BMSZ.AC.Model.polynomial_results, BMSZ.AC.PolynomialModel, BMSZ.AC.polynomial_model}
+  \leanok
+  \uses{prop:ac_full_actions,thm:ac_finite,thm:ac_weighted,prop:hw_polynomial_realization,thm:ac_full_length}
+  On every Howe pair and its two covers there is one finite
+  coordinate model with the following properties. Under the
+  source sheet condition, 8.3 holds for every finite compatible
+  rational module and the weighted comparison of 8.4 holds for
+  every compatible good filtration. Under the two vacuum square
+  identities and the classical target cover condition, every source
+  has a unique realization of the prescribed actions. If the source
+  cover is also classical and the source has finite length, so does
+  that realization. No orbit or dimension inequality occurs in this
+  choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the two pullbacks as the algebra structures. Their scalar
+  towers follow from the substitutions. The two actions commute
+  by commutativity of the common polynomial algebra. Apply the
+  four conclusions to the same model constructed above. The
+  finite length assertion uses only the first conclusion of
+  Theorem~\ref{thm:ac_full_length}.
+\end{proof}

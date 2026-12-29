@@ -3607,3 +3607,121 @@ of coinvariants have the Hausdorff quotient topology.
   points give the compact comparison. With the pairings flipped
   its equivalence is the prescribed map on every vector.
 \end{proof}
+
+\begin{lemma}[Recovering the genuine sign from a graded representation]
+  \label{lem:native_rallis_deck}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.small, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.square, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.central}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.unique}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.filtered_sign, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_range, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_fixes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_natural, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_factor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.move_down, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.finite_sign}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.graded_sign}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.genuine_of_valid, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.genuine_of_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.genuine_of_orbit}
+  \leanok
+  Let $\pi$ be a Casselman--Wallach representation of the
+  specified cover. Suppose a good filtration has a valid
+  associated graded module for the vacuum normalization.
+  In metaplectic type every nonidentity element in the
+  defining kernel acts on $\pi$ by $-1$. This applies to
+  an assigned cycle with arbitrary multiplicities and to an
+  orbit reading with multiplicity-free marks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Such an element $z$ is a central involution in the compact
+  subgroup. The algebraic extension of the vacuum twist
+  factors through the defining group. Its value at $z$ is
+  the identity, whereas the vacuum character has value $-1$.
+  Thus $\pi(z)+1$ lowers the filtration. On a vector in the
+  next step its value is fixed by $\pi(z)$ and lies in a
+  subspace on which $\pi(z)$ already acts by $-1$. Induction
+  gives the sign on the compact finite vectors. Compact
+  approximation and continuity extend it to the smooth space.
+\end{proof}
+
+\begin{theorem}[The graded source reduction in JAMS Lemma 10.6, p. 72]
+  \label{thm:native_rallis_deck_cycles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_of_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_on_orbit}
+  \leanok
+  \uses{lem:native_rallis_deck,thm:native_rallis_cycles_native}
+  In the normalized rows assume the contragredient pairing,
+  the coefficient estimate with $\mu>-\kappa-1$, the source
+  fibre condition and real induction for each required character.
+  An assigned source class gives the weak formula for measured
+  second classes, with the full lift bounds in the two
+  determinant cases. For a marked orbit source there exist
+  measurements giving the equalities, and every iterate is
+  doubled.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Recover the genuine sign on the source. In the first case
+  forget the marks in the assigned class. In the second case
+  strong continuity supplies compact admissibility of the
+  averaging operators. Apply the two native comparisons.
+\end{proof}
+
+\begin{lemma}[Genuine projection of a smooth contragredient pair]
+  \label{lem:native_rallis_deck_source}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.Sign, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projection_trivial}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projection_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.sign_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projection_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.twice, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.equivariant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.space, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.project, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.inc}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.idempotent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.closed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.mem}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.retract, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.action}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.genuine, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.project_intertwines, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.universal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.left_separation, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.right_separation, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.paired_corner}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.paired_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.positive_remainder}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projection_zero_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.remainder, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.signed_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.decompose, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.zero_summand_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.smooth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.pair_project}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.orthogonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.paired, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.bounded}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.contragredient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.reduction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.convergence}
+  \leanok
+  \uses{lem:native_rallis_deck}
+  Let $(\pi,\sigma,B)$ be a Casselman--Wallach contragredient
+  pair on a prescribed source cover. If the defining kernel has
+  a nontrivial element $z$ in metaplectic type, put
+  $P=(1-\pi(z))/2$ and $Q=(1-\sigma(z))/2$. Otherwise use the
+  two identities. Their images with the restricted pairing are
+  a genuine Casselman--Wallach contragredient pair. The same
+  coefficient bound and the same strict convergence range hold
+  on this pair. The construction allows a zero image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Centrality and $z^2=1$ give equivariant projections and
+  uniquely decompose each vector into its two signs. The
+  image is zero exactly when the involution acts trivially,
+  in the case where $z$ is present. A closed invariant
+  subspace inherits smoothness, moderate growth and finite
+  length. The adjoint identity $B(Px,y)=B(x,Qy)$ gives
+  separation on both images, including when both vanish.
+  Restrict the two continuous seminorms and leave the
+  positive majorant unchanged.
+\end{proof}
+
+\begin{lemma}[Vacuum averaging for both determinant tests]
+  \label{lem:native_rallis_deck_twist}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.deck_rep, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.deck_sign, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.character}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.average}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.TrivialOnKernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.determinant_test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.twist_projection}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.twist_project, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.full_projection}
+  \leanok
+  \uses{lem:native_rallis_deck_source}
+  For any normalized Schrödinger pair the genuine projection
+  agrees with its vacuum average. It commutes with twists
+  trivial on the defining kernel, including both determinant
+  tests in the doubling construction. For every $x$ and
+  Schwartz vector $u$, $Px\otimes u$ and $x\otimes u$ give
+  the same class in the full lift of the twisted action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the second element in the kernel is present the middle
+  group is of type $B$. The compact vacuum formula gives
+  sign $-1$ on this element. For a trivial kernel the average
+  is the identity. The full determinant is one above the
+  identity. Apply the source relation on pure tensors.
+\end{proof}
