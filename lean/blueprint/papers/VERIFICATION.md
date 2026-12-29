@@ -16,6 +16,7 @@ are three different measures of progress.
 | [#333](https://github.com/jiajunma/unipotentrepn/issues/333) | Proved | [The action of the full group](../../CombUnipotent/Theory/JAMSFullGroupTests.lean) and [its invariant kernel](../../CombUnipotent/Theory/JAMSInvariantKernel.lean) include the determinant-negative orthogonal component and the determinant cover. The full center equals the fixed algebra in type A. In general only the inclusion of invariants in the center is asserted. |
 | [#345](https://github.com/jiajunma/unipotentrepn/issues/345) | Proved | [The type A kernel](../../CombUnipotent/Theory/JAMSLinearCentralKernel.lean), [Weyl orbit](../../CombUnipotent/Theory/JAMSLinearWeyl.lean) and [four rows](../../CombUnipotent/Theory/JAMSLinearRows.lean) use the upper triangular Verma module and half-neutral list in each valid dimension. The converse with the maximal annihilator is tracked in #358. |
 | [#360](https://github.com/jiajunma/unipotentrepn/issues/360) | Proved | [Uniqueness](../../CombUnipotent/Theory/JAMSDifferentialUnique.lean) and substitution on the [two linear](../../CombUnipotent/Theory/JAMSLinearDifferential.lean) and [two unitary](../../CombUnipotent/Theory/JAMSUnitaryDifferential.lean) actions include all ranks and signatures. The existence of a differential is a separate condition. |
+| [#375](https://github.com/jiajunma/unipotentrepn/issues/375) | Proved | [The radical is the center](../../CombUnipotent/Theory/JAMSMatrixRadical.lean) and [the diagonal is Cartan](../../CombUnipotent/Theory/JAMSDiagonalCartan.lean) on the matrix algebras of #312. The upper triangular Borel and its projection are tracked in #387. |
 | [#313](https://github.com/jiajunma/unipotentrepn/issues/313) | Full-center theorem proved | [Duflo for the three matrix families](../../CombUnipotent/Theory/JAMSDuflo.lean) holds at every full central character (#353). [The stable ideal and annihilator test](../../CombUnipotent/Theory/JAMSFullKernel.lean) follow when the two kernels coincide. The full group test and the type A central character are proved (#333, #345). The comparison of annihilators and the other six characters remain open. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The verified equivalence leaves exactly the signatures with both indices positive. The general ideal comparison remains in #313. |
 | [#316](https://github.com/jiajunma/unipotentrepn/issues/316) | Head, projection and upper estimates checked | The [native head](../../CombUnipotent/Howe/ProjectionHead.lean), [kernel and transport](../../CombUnipotent/Howe/ProjectionIntegral.lean) and [twists](../../CombUnipotent/Howe/ProjectionPainted.lean) apply to the actual projection. [Stabilizer upper bounds](../../CombUnipotent/Howe/ProjectionEstimate.lean) hold throughout the full and integral towers, including zero outputs. [Initial cycles](../../CombUnipotent/Howe/ProjectionTiny.lean) and [differentiation](../../CombUnipotent/Howe/ProjectionDerivatives.lean) are proved. The [terminal support criterion](../../CombUnipotent/Howe/ProjectionTerminal.lean) reduces the lower estimate to meeting the predicted points on the last integral action alone. The [central test](../../CombUnipotent/Howe/ProjectionCentral.lean) retains the infinitesimal character and primitive ideal inputs. See #16, #17, #173 and #19. |
@@ -162,6 +163,13 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+GJC1 and GJC2 cover 34 declarations in ten modules for #375. Job 4893649
+checked the 29 theorem types, transitive axioms and all 34 blueprint
+references on 11f29c138194. There are 18 Kimi proofs and 11 Codex
+takeovers. A preliminary build of a GPT definition failed on implicit
+matrix arguments. Verification resumed on the corrected definition with
+the original translation candidates.
 
 GJD1–GJD4 cover 77 declarations in 24 modules for #360. Job 4893626
 checked the 67 theorem statements, transitive axioms and 77 blueprint
@@ -475,6 +483,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJD2 | 12ff75043b6e | 3 | 8 | Differentials on the generated Lie algebra and real exponential paths. Fresh job 4893228, request 5a982dbb0808471f898ed7e540bc8d0a. |
 | GJD3 | f8b0c3ca015e | 8 | 32 | Complex columns, quaternionic blocks, the signature form and the lifted phase. Fresh job 4893410, request 67ec945ce57644258994a501bf1c4c1f. |
 | GJD4 | 1588b4295f02 | 9 | 23 | Spanning and uniqueness on the two linear and the two unitary groups. Fresh job 4893616, request f5cf25f1922647b9aea9e669512e2b9a. |
+| GJC1 | 1c79a7c2da76 | 9 | 30 | Matrix reductivity, reflection equations and separation on the diagonal. Fresh job 4893633, request 10c882d13f2049948427afae812a0a29. |
+| GJC2 | 60be425c8994 | 1 | 4 | The regular centralizer, the Cartan property and the diagonal projection. Fresh job 4893641, request 0e506fa3637f4d828a5f3fc5e3d4b8bd. |
 | AC38 | a6417a1abc | 14 | 96 | [AC18](AC.md#ac18-the-two-possible-losses) and [K3](ac/strictness.md#k3-a-filtered-cokernel-lemma), an equivariant comparison on the actual image filtration and its local isomorphism criterion. Fresh job 4893401, request 146aa3238bd54686aacc22691b7f803b. |
 | AC37 | 5afdd924cd | 4 | 11 | [AC03–AC04](AC.md#ac04-why-the-image-filtration-is-good), JAMS 8.4 on the actual vacuum quotient for every compatible good source filtration and all dual signatures. Fresh job 4893212, request 9f7c6b58b39648d9b86b99cb6f655368. |
 | AC36 | ef7c0c48de | 6 | 27 | [AC05](AC.md#ac05-the-two-support-conditions), lifting both Noetherian conditions through a regular central parameter in positive grading. Fresh job 4893020, request cdf1a4fa7ab949e1a574d3e5c78351fc. |
