@@ -443,6 +443,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TY28 | d3352cee68 | 7 | 21 | Counting §4.1 before (4.1) and Definition 4.2, #194. For topologically simple Hausdorff actions with a central compact subgroup deduce finite dimension from finite rank of compact convolution. Obtain finite rank from compact multiplicities on Fréchet spaces and classify simple commutative actions by continuous characters, including the converse and equivalence. Finite length without simplicity is #202. CPU jobs 4887292 and 4887648. |
 | AV39 | 37aa7c47fa | 4 | 22 | The negative root vectors are independent modulo the Borel. A triangular PBW basis with shifted Borel generators makes the defining left ideal a subspace of the span of nonempty Borel tails (#157). CPU job 4887784, request cb5e7e7e766d421995f6d0ee18cfff6e. |
 | TY29 | fad90b161d | 9 | 37 | Counting §4.1 before (4.2), #174. Prove the real tangent intersection and exclude nonzero real eigenvalues for compact subgroups in the real, quaternionic and unitary matrix models and both signature sheets. Apply to imaginary root pairs in #187. CPU jobs 4886752 and 4887781. |
+| RG5 | 303b96c9df | 5 | 20 | Affine mirrors on the full dual, coroot signs, integral transport, recentering and root translations (#28) |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
