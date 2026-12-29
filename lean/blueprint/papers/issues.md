@@ -7,7 +7,7 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
 | [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 66 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
@@ -28,7 +28,8 @@ statement and a check of its hypotheses at each use.
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
 | AT | P0 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Deduce convergence of the trivial source in JAMS Example 6.10 | — |
-| AN | P0 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Apply the corrected integral estimates to the smooth representations and their quotients | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) |
+| AN | P0 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Apply the corrected integral estimates to the smooth representations and their quotients | [#1](https://github.com/jiajunma/unipotentrepn/issues/1), [#76](https://github.com/jiajunma/unipotentrepn/issues/76) |
+| AUD | P0 | [#76](https://github.com/jiajunma/unipotentrepn/issues/76) | Prove A-6.15 for an independently prescribed smooth dual | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) |
 | DB | P0 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | Identify the doubling comparison, second lift and weak cycle | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#37](https://github.com/jiajunma/unipotentrepn/issues/37) |
 | CT | P0 | [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Deduce the six real group counts from weighted wall specialization | [#12](https://github.com/jiajunma/unipotentrepn/issues/12), [#13](https://github.com/jiajunma/unipotentrepn/issues/13), [#5](https://github.com/jiajunma/unipotentrepn/issues/5) |
 | RE | P0 | [#15](https://github.com/jiajunma/unipotentrepn/issues/15) | Prove parity reduction and the fine constituent comparison for normalized induction | [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#9](https://github.com/jiajunma/unipotentrepn/issues/9) |
