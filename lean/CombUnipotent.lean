@@ -2608,6 +2608,8 @@ import CombUnipotent.Annihilator.Scalar
 import CombUnipotent.Annihilator.Regular
 import CombUnipotent.Annihilator.RegularLeft
 import CombUnipotent.Annihilator.Dominance
+import CombUnipotent.Annihilator.Series
+import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
