@@ -1,4 +1,4 @@
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.Theory.TowerSource
 import CombUnipotent.Construction.Exhaustion
 
 /-! # Applying the local theorems to Construction (3.16) and Theorem 5.2 -/
@@ -23,7 +23,7 @@ structure Recursion (T : Tower) where
         (det p.source.kind p.source.sign p.pre (rep p.source)))
 
 namespace Recursion
-variable {D : LocalData} [LocalAssumptions D] {T : Tower} (r : Recursion T)
+variable {T : Tower} (r : Recursion T)
   {xs : DualPart} {s : Kind}
 
 /-- The two representation-theoretic conclusions needed from Theorem 5.1.
@@ -45,13 +45,13 @@ theorem graph (h : r.Cycles ac) {a : ℕ} (p : Node (a :: xs)) :
   · rw [r.eq_3_16 p, Equiv.symm_apply_apply]
     exact Action.quotient_self _
 
-/-- Supply the one use of Howe duality in the descent argument. -/
-def comparison (hT : T ∈ D.towers) (h : r.Cycles ac) : Howe T.A where
+/-- Descent uses only uniqueness of the source above a common target. -/
+def comparison (hs : T.SourceUnique) (h : r.Cycles ac) : Howe T.A where
   det := r.det
   negative := r.negative
   trivial := r.trivial
   theta := T.Corresponds
-  unique := (Tower.howeDuality hT).source
+  unique := hs
   rep := r.rep
   step := r.graph h
   ac := ac
@@ -63,10 +63,10 @@ def parameter (h : OrbitInput xs (root s)) (hr : quaternionic s = false) (z : Si
   let p := (nodeEquiv h hr z t.1).val
   r.det p.kind p.sign (t.2.castLE (twists_le xs s)) (r.rep p)
 
-theorem injective (hT : T ∈ D.towers) (hc : r.Cycles ac)
+theorem injective (hs : T.SourceUnique) (hc : r.Cycles ac)
     (h : OrbitInput xs (root s)) (hr : quaternionic s = false) (z : Signs) :
     Function.Injective (r.parameter h hr z) :=
-  (r.comparison hT hc).ordinary_injective h hr z
+  (r.comparison hs hc).ordinary_injective h hr z
 
 end Recursion
 end BMSZ.Theory

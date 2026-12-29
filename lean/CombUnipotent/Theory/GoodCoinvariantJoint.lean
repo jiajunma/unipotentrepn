@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.GoodCoinvariantQuotient
-import CombUnipotent.Theory.GoodTowerTensor
+import CombUnipotent.Theory.GoodTowerDiagonal
 
 /-! # Continuous bilinear maps obtained from maps on full lifts -/
 
@@ -7,10 +7,8 @@ noncomputable section
 
 namespace BMSZ.Theory.GoodCoinvariant
 open Analysis (Kind)
-open DualPart Orbit Counting Counting.BlockSigns
-open Construction
-open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
-open scoped Classical ComplexConjugate
+open Orbit
+open scoped Classical
 open GoodTower
 
 open Analysis (CompletedTensor pureTensor continuous_pureTensor)

@@ -47,6 +47,8 @@ def block : Position.SmoothBlock (extendScope E) (position b r f k) where
   tests := frame b k (f k)
   cut := h
   reg i hi := ((category b r f a).differentiated (position b r f k) i hi).some
-  tower := g.tower
+  tower := by
+    obtain ⟨N,k',v,e⟩ := g.tower
+    exact ⟨N,k',⟨v.categories,v.pairs⟩,e⟩
 
 end BMSZ.Theory.MixedParameter

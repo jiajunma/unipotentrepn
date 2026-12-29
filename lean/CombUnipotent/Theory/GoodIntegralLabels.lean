@@ -65,12 +65,12 @@ theorem at_cycle :
   exact at_label g h z t
 
 include g h in
-theorem at_class {D : LocalData} [LocalAssumptions D] (ht : T ∈ D.towers)
+theorem at_class {D : LocalData} [LocalAssumptions D] (hs : T.SourceUnique)
     (a : Full D (C.Unip xs s z) xs s z) (b : C.Unip xs s z) :
     ∃ t : Labels xs s z, g.lift h z t = b ∧
       ∃ R : Representative M C xs s z b.val (C.ac xs s z b.val),
         R.p = source h z t ∧ R.e = twist z t := by
-  obtain ⟨t,rfl⟩ := (g.theorem_3_16 h z ht a).bijective.surjective b
+  obtain ⟨t,rfl⟩ := (g.theorem_3_16 h z hs a).bijective.surjective b
   exact ⟨t,rfl,at_cycle g h z t⟩
 
 end BMSZ.Theory.GoodIntegral

@@ -46,7 +46,7 @@ variable {D : LocalData} [LocalAssumptions D]
 
 /-- Part (b) exhausts the specified packet. Part (a) then applies to
 every class, including when the packet is empty. -/
-theorem theorem_3_16 (ht : T ∈ D.towers) (a : Full D (C.Unip xs s z) xs s z) :
+theorem theorem_3_16 (hs : T.SourceUnique) (a : Full D (C.Unip xs s z) xs s z) :
     C.Classification xs s z (g.lift h z) (prediction h z) := by
   apply Charts.classify _ (g.theorem_3_16_a h z)
   unfold lift
@@ -55,12 +55,12 @@ theorem theorem_3_16 (ht : T ∈ D.towers) (a : Full D (C.Unip xs s z) xs s z) :
     have hq := (g.star.theorem_3_16 h q z a).1
     exact ⟨hq.bijective,hq.cardinal⟩
   · rename_i q
-    have hr := g.ordinary.theorem_3_16 h (Bool.eq_false_iff.mpr q) z ht a
+    have hr := g.ordinary.theorem_3_16 h (Bool.eq_false_iff.mpr q) z hs a
     exact ⟨hr.bijective,hr.cardinal⟩
 
 include g h in
-theorem theorem_2_1_good (ht : T ∈ D.towers) (a : Full D (C.Unip xs s z) xs s z) :
-    C.Unitarity xs s z := (g.theorem_3_16 h z ht a).unitary
+theorem theorem_2_1_good (hs : T.SourceUnique) (a : Full D (C.Unip xs s z) xs s z) :
+    C.Unitarity xs s z := (g.theorem_3_16 h z hs a).unitary
 
 end GoodPacket
 
