@@ -1103,6 +1103,32 @@
   system, where there are no nonempty lowering words.
 \end{proof}
 
+\begin{theorem}[Distinct orbit sums and virtual shifts]
+  \label{thm:av_orbit_characters}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.orbit_characters, BMSZ.Counting.Continuation.AV.Tensors.orbit_in_algebra, BMSZ.Counting.Continuation.AV.Tensors.virtual_action}
+  \leanok
+  \uses{thm:av_dominant_modules,thm:av_root_geometry,lem:av_orbit_dominant,def:av_character_inputs}
+  For any allowed lattice $Q$ and exhaustive tensor system, the
+  sum over the distinct weights in the Weyl orbit of any $\delta$
+  in $Q$ is a finite complex linear combination of tensor
+  characters. The sum lies in the character subalgebra of
+  $\mathbb C[Q]$. The same combination gives a virtual shift on
+  every coefficient module with an invariant action system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the triangular orbit reduction to the proved root
+  geometry and the finite dominant modules. This gives one
+  coefficient for each of finitely many genuine tensors and an
+  identity in the vector space with basis indexed by the lattice.
+  Extending $\beta\mapsto e^\beta$ linearly sends a weight
+  multiset to its tensor character, which belongs to the
+  character algebra by construction. Instead extending a test
+  function on $Q$ with values in the coefficient module gives
+  the defining equality of the virtual shift. The orbit is a
+  finite set, so stabilizers introduce no extra multiplicity.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -1530,6 +1556,34 @@
   cannot decompose, since then two smaller roots would already
   have strictly negative image pairings. It is therefore an
   integral simple root, contrary to the wall test.
+\end{proof}
+
+\begin{theorem}[The unique surviving Weyl label]
+  \label{thm:av_wall_lift}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_finite_sum, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_by_signs, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_unique, BMSZ.Counting.Continuation.AV.Standards.wall_lift}
+  \leanok
+  \uses{lem:av_wall_minimum,lem:av_wall_perturbation,lem:av_wall_signs,thm:av_root_geometry}
+  At every dominant parameter $z=\lambda+q$, each fibre of
+  $w\mapsto wz$ has exactly one label passing the descent test
+  of Counting (3.13 iii). This includes both a regular parameter
+  and one vanishing on every coroot.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take two surviving labels $u,v$ in a common fibre and set
+  $g=v^{-1}u$. This element fixes $z$. If a positive root
+  $\alpha$ vanishes at $z$, then $g\alpha=\pm\beta$ with $\beta$
+  a positive vanishing root. The negative sign would give
+  $u\alpha=-v\beta$, impossible because both images have negative
+  pairing with the same strictly positive direction $x$.
+
+  Sum the inverse iterates of $x$ over a full period of $g$.
+  The resulting weight $p$ is fixed by $g$. Its pairing with
+  any positive vanishing root is positive by invariance and the
+  sign assertion for the powers of $g$. Thus $p$ is nonzero on
+  the corresponding coroots. Choose a regular $z+tp$ as above.
+  Its stabilizer is trivial, so $g=1$. The minimizing representative
+  supplies existence.
 \end{proof}
 
 \begin{lemma}[Evaluation on the wall, Counting 3.15]

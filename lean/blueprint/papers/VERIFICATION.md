@@ -587,6 +587,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV49 | 1d1feb6daa | 4 | 18 | Simple reflections reverse only their own positive root. The rho shift and polynomial dependence of the Verma central character along any complex line are proved without the orbit criterion. CPU job 4889513, request c038933c2d33411985ad3011d5bf2ea4. |
 | TOP1 | d24ee7e7b5 | 3 | 3 | Highest line count at every parameter and strict pairing for a different constituent. The integral orbit claim assumes CentreOrbits (#29). The dominant orbit bound and its tensor column application remain in #85. |
 | AV50 | 4bf21108c4 | 3 | 8 | Singular vectors, integral reflection and full shifted Weyl invariance via polynomial interpolation. This direction is independent of orbit separation and finite character existence. CPU job 4889753, request 1e3049f1ec9b4cbf85bc904a30e63d8f. |
+| OC5 | 1647038729 | 3 | 3 | Distinct orbit sums for every allowed lattice, membership in the character subalgebra and a virtual shift for arbitrary invariant coefficient actions (#31). Uses proved root geometry and finite highest weight quotients. Removal of the old registered input is tracked separately. |
+| WL4 | abb605f8b9 | 3 | 4 | A sign-preserving stabilizer fixes a regular perturbation. The unique live label and Standards.wall_lift are proved at every dominant shift (#47), without a column assumption. Replacement of the old lifting field in applications is checked separately. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.

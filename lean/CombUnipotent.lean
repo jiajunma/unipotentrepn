@@ -3130,6 +3130,9 @@ import CombUnipotent.Annihilator.SimpleSupport
 import CombUnipotent.Annihilator.ReflectedWeight
 import CombUnipotent.Annihilator.FiniteDominant
 import CombUnipotent.Annihilator.DominantFlag
+import CombUnipotent.Annihilator.OrbitCharacters
+import CombUnipotent.Annihilator.OrbitAlgebra
+import CombUnipotent.Annihilator.VirtualAction
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -3147,6 +3150,9 @@ import CombUnipotent.Annihilator.RegularPerturbation
 import CombUnipotent.Annihilator.WallPairing
 import CombUnipotent.Annihilator.VanishingRoots
 import CombUnipotent.Annihilator.WallSigns
+import CombUnipotent.Annihilator.WallStabilizerFree
+import CombUnipotent.Annihilator.WallUnique
+import CombUnipotent.Annihilator.WallLift
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
