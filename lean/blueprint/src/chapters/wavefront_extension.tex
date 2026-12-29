@@ -1,0 +1,105 @@
+\chapter{The source of normalized parabolic induction}
+\label{chap:levi_extension}
+
+Proposition~9.5 on page 69 of JAMS allows an extension of the
+smaller representation to the Levi. In particular the linear
+factor can act on a multiplicity space. We work on the given
+representation space and allow any such action. This separates
+the source calculation from the geometric computation of
+(9.38) and from induction of the target character.
+
+\begin{lemma}[A common finite block]
+  \label{lem:levi_finite}
+  \lean{BMSZ.Theory.LeviExtension.invariant_le, BMSZ.Theory.LeviExtension.finite_block, BMSZ.Theory.LeviExtension.invariantPart}
+  \lean{BMSZ.Theory.LeviExtension.stable_rise, BMSZ.Theory.LeviExtension.stable_spaces}
+  \leanok
+  \uses{lem:theta_types}
+  Let $K$ act with finite compact types. Any finite-dimensional
+  $K$-stable subspace is contained in a finite-dimensional one
+  that is stable under $K$ and all its intertwiners. If an
+  endomorphism preserves the resulting block and commutes with
+  each infinitesimal generator, it preserves every space obtained
+  by successively applying the generators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:theta_types} the original block lies in a
+  finite space $W$ stable under all intertwiners. Take
+  $\{x\mid kx\in W\text{ for every }k\in K\}$. This space lies
+  in $W$ by evaluation at the identity and is invariant under
+  $K$ by multiplication. Intertwiners preserve it by commutation.
+  For the last assertion, the next space is the sum of the
+  preceding space with the span of the images of its elements
+  under the generators. Commute the endomorphism past each
+  generator and use induction.
+\end{proof}
+
+\begin{proposition}[A good filtration independent of the extension]
+  \label{prop:levi_filtration}
+  \lean{BMSZ.Theory.LeviExtension.good_filtration, BMSZ.Theory.LeviExtension.Invariant}
+  \leanok
+  \uses{lem:levi_finite,lem:theta_generation}
+  The restriction $\pi$ to the smaller classical group $G_1$
+  is Casselman--Wallach. Its compact finite vectors admit a
+  good filtration preserved at every step by all continuous
+  $G_1$-endomorphisms of the smooth space.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:theta_generation} to obtain a finite
+  compact generating space. Enlarge it by
+  Lemma~\ref{lem:levi_finite}, using admissibility. The derivative
+  filtration still exhausts the compact finite vectors. Compact
+  covariance and the Lie relations give a good filtration
+  generated in the first nonzero degree. Differentiate the
+  intertwining identity against each continuous linear
+  functional. Separation by the dual gives commutation with
+  the infinitesimal generators, so the last assertion of
+  Lemma~\ref{lem:levi_finite} applies.
+\end{proof}
+
+\begin{lemma}[Compact finite vectors for the Levi]
+  \label{lem:levi_finite_vectors}
+  \lean{BMSZ.Theory.LeviExtension.factors, BMSZ.Theory.LeviExtension.commuting, BMSZ.Theory.LeviExtension.linear_preserves}
+  \lean{BMSZ.Theory.LeviExtension.compact_preserves, BMSZ.Theory.LeviExtension.finite_iff, BMSZ.Theory.LeviExtension.restriction}
+  \lean{BMSZ.Theory.LeviExtension.linearAction, BMSZ.Theory.LeviExtension.compactImage}
+  \leanok
+  \uses{prop:levi_filtration}
+  Let $p:G_1\times H\to L$ be the product homomorphism to the
+  Levi and let $\tau$ restrict to $\pi$. For a compact subgroup
+  $U$ of $H$ the vectors finite under $p(K_1\times U)$ are
+  exactly the $K_1$-finite vectors. This applies also to a
+  product modulo a finite central subgroup.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The operators $\tau(p(1,h))$ commute with $\pi$ and preserve
+  the common filtration. Every $K_1$-finite vector therefore
+  belongs to a finite-dimensional space stable under the
+  product image. In the reverse direction use $h=1$. The
+  argument only requires $U$ to be a subgroup.
+\end{proof}
+
+\begin{lemma}[Vanishing in degree one]
+  \label{lem:levi_symbol}
+  \lean{BMSZ.Theory.LeviExtension.line_preserves, BMSZ.Theory.LeviExtension.derivative_preserves, BMSZ.Theory.LeviExtension.degree_one_zero}
+  \lean{BMSZ.Theory.LeviExtension.Principal.unique, BMSZ.Theory.LeviExtension.first_symbol, BMSZ.Theory.LeviExtension.zero_symbol}
+  \lean{BMSZ.Theory.LeviExtension.sum_symbol, BMSZ.Theory.LeviExtension.Principal}
+  \leanok
+  \uses{lem:levi_finite_vectors,lem:star_rank_transfer}
+  For the filtration above and a family of infinitesimal
+  directions of the linear factor, every such operator has
+  degree at most zero. Its degree-one symbol vanishes.
+  The symbol of a sum of directions from the two factors is
+  the symbol of its first component.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every finite piece is closed. Differentiate the orbit of
+  a vector in that piece after passing to the quotient by the
+  piece. The resulting derivative vanishes, so the original
+  derivative still lies in the piece. The same is true of all
+  complex linear combinations. In the next graded quotient its
+  image is zero. Homogeneous classes span the graded module,
+  which gives uniqueness of the indicated operator on it.
+\end{proof}
