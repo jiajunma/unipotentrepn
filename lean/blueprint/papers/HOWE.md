@@ -367,6 +367,27 @@ hypotheses of the general registered globalization are separate.
 The topology for nonunitary sources is tracked in
 [#219](https://github.com/jiajunma/unipotentrepn/issues/219).
 
+For [#219](https://github.com/jiajunma/unipotentrepn/issues/219),
+the [first derivative estimate](../../CombUnipotent/Howe/ModerateFamily.lean)
+uses the monic relation and [propagation along its powers](../../CombUnipotent/Howe/ModeratePropagation.lean).
+It proves the [original topology](../../CombUnipotent/Howe/ModerateTopology.lean)
+for every prescribed exact-cost Hilbert norm, also on nonunitary
+Casselman–Wallach actions. The [common realization](../../CombUnipotent/Howe/ModeratePair.lean)
+requires density of both embeddings and the exact estimate on the first.
+The construction of the second embedding for a prescribed first one
+is tracked in [#224](https://github.com/jiajunma/unipotentrepn/issues/224).
+
+For [#224](https://github.com/jiajunma/unipotentrepn/issues/224),
+[powers of the shifted compact Laplacian](../../CombUnipotent/Howe/PrescribedBound.lean)
+have [dense image](../../CombUnipotent/Howe/PrescribedDensity.lean).
+Their [adjoint identity](../../CombUnipotent/Howe/PrescribedEstimate.lean)
+proves the missing estimate on the pairing. The
+[unique dual map](../../CombUnipotent/Howe/PrescribedDual.lean)
+uses exactly the prescribed completion. Its Hilbert coefficient
+occurs in [normalized induction](../../CombUnipotent/Howe/PrescribedInduction.lean),
+[doubling and the marked calculation](../../CombUnipotent/Howe/PrescribedDoubling.lean)
+and the [actual integral steps](../../CombUnipotent/Howe/PrescribedRows.lean).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -817,3 +838,94 @@ change of input. These statements concern smooth quotients. The
 one-sided automatic continuity problem compares a further algebraic
 Hom space. [#208](https://github.com/jiajunma/unipotentrepn/issues/208)
 tracks existence of the smooth dual used in this comparison.
+
+## Smooth contragredients and the source alone
+
+For [#208](https://github.com/jiajunma/unipotentrepn/issues/208),
+the source in Tpf-smooth can be supplied on its own. The
+[smooth partner theorem](../../CombUnipotent/Howe/SmoothPartner.lean)
+constructs a continuous invariant nondegenerate bilinear pairing
+for every Casselman–Wallach action on a native classical cover. It
+includes reducible actions and zero. The compact subgroup, Lie
+directions and central normalization are unchanged. Compare
+[Bernstein–Krötz](https://arxiv.org/abs/0812.1684) and CW-pairingTest
+in the realreductivegroups manuscript. The latter tests a specified
+pairing. Existence here uses a direct averaging construction.
+
+Use the [separating Hilbert norm](../../CombUnipotent/Analysis/NativeRallisSourceSeparating.lean)
+and the [matrix height](../../CombUnipotent/Analysis/NativeRallisSourceHeight.lean)
+from the Rallis comparison. The
+[orbital integral](../../CombUnipotent/Howe/DualOrbital.lean) averages
+the form on two inverse translates against a Schwartz function of
+the defining matrix. The inverse translates keep the action of
+the covering kernel. A nonnegative bump at the identity matrix
+[detects each nonzero vector](../../CombUnipotent/Howe/DualDetection.lean).
+Divide by the radical on the test side. Finite rank of
+[adjoint compact averages](../../CombUnipotent/Howe/AdjointAverage.lean)
+and [stability under derivatives](../../CombUnipotent/Howe/FiniteDirections.lean)
+supply the compact finite pairing. Its annihilators
+[reverse strict inclusions](../../CombUnipotent/Howe/DualLength.lean)
+and transmit the two chain conditions. The pairing-preserving
+equivalence of [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
+identifies any two choices and supplies biduality.
+
+For every simple source X, [source duality](../../CombUnipotent/Howe/SourceDuality.lean)
+forms the diagonal lift at the constructed smooth dual of X. It
+is the multiplicity space in the full source quotient, even in the
+zero case. Its simple quotients are exactly the paired targets.
+A nonzero source map therefore gives a unique target up to isomorphism,
+with multiplicity one. The [graph comparison](../../CombUnipotent/Howe/SourceGraph.lean)
+uses X in the paired convention and its dual in the coinvariant
+convention of JAMS (3.16). This argument stays within the smooth
+category. The full polynomial quotient in JAMS §8.2 has its own
+Lie and compact relations under [#50](https://github.com/jiajunma/unipotentrepn/issues/50).
+
+## Target action on the algebraic oscillator
+
+The [algebraic plan](AC.md#ac02-leading-terms-and-the-full-quotient)
+for [#50](https://github.com/jiajunma/unipotentrepn/issues/50) concerns
+the full quotient of JAMS §8.2, pp. 49–50, and [Howe §4](https://doi.org/10.2307/1990942).
+Apply the normalized polynomial realization before any completion.
+For [#234](https://github.com/jiajunma/unipotentrepn/issues/234) the
+[quadratic bracket](../../CombUnipotent/Howe/PolynomialBracket.lean)
+uses the full symmetrized contraction, so there is no undetermined
+constant in the Lie identity. For the [target operations](../../CombUnipotent/Howe/PolynomialOperators.lean)
+the sign on the Hom variable is negative. The substitution on
+functions uses the inverse, with the prescribed vacuum factor.
+These formulas verify the bracket in
+[#228](https://github.com/jiajunma/unipotentrepn/issues/228) and
+the group law and covariance in
+[#229](https://github.com/jiajunma/unipotentrepn/issues/229).
+
+The [full quotient laws](../../CombUnipotent/Howe/PolynomialLaws.lean)
+refer to the original compact and Lie operators of AC.Full.
+For [rationality](../../CombUnipotent/Howe/PolynomialSheets.lean) use the
+adjoint chart and the given vacuum square. This works on both sheets
+and includes zero rank. Differentiation on complex compact directions
+and the two chain conditions have separate proof steps.
+
+### HW31. The compact derivative and the full algebraic action
+
+The five [action assertions](../../CombUnipotent/Howe/PolynomialStatements.lean)
+for [#228](https://github.com/jiajunma/unipotentrepn/issues/228) through
+[#232](https://github.com/jiajunma/unipotentrepn/issues/232) are
+[proved together](../../CombUnipotent/Howe/PolynomialAction.lean).
+If the source grading has dimensions $(p',q')$, the
+[vacuum operator](../../CombUnipotent/Howe/VacuumScalar.lean) on $1$
+is multiplication by $(q'-p')\operatorname{tr}(A|_{W^+})/2$. The
+[contraction](../../CombUnipotent/Howe/VacuumContraction.lean) first
+gives minus half the trace on the polarization. The
+[lift of the compact curve](../../CombUnipotent/Howe/VacuumCurve.lean)
+has this vacuum derivative for both sheets, without requiring a
+topology on the cover. These calculations give the normalization
+in [#242](https://github.com/jiajunma/unipotentrepn/issues/242).
+
+Use the [product rule](../../CombUnipotent/Howe/PolynomialVelocity.lean)
+in each algebraic linear test and
+[induct on polynomials](../../CombUnipotent/Howe/PolynomialCurve.lean).
+The [realization](../../CombUnipotent/Howe/PolynomialRealization.lean)
+on the entire quotient is unique for the specified operators.
+It uses the classical target cover and vacuum squares, allows arbitrary
+source modules and does not need a chain condition on either module.
+The length question in [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
+therefore reduces to the two chain conditions on this action.

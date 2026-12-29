@@ -20,17 +20,17 @@ theorem HighestLabels.lift_AV (Y : HighestLabels B I) (P : Products T Y.obj)
     [C : BMSZ.LocalAssumptions.FiniteCharacters T] (q : Q.Q)
     (z : Coh (P.system c.χ lam)) (S : Set (Dual ℂ D.L)) (h : classAV Y.obj (z.val q) ⊆ S) :
     ∃ x ∈ Y.CohS S P c lam, x.val q = z.val q := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
-  obtain ⟨p,hr,_⟩ := Q.regular lam A.geometry
+  obtain ⟨p,hr,_⟩ := Q.regular lam R.root_geometry
   let w := P.invariant c lam A.centre.2 T.invariantCharacters
-  let U := P.shifts c lam w A.geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)
+  let U := P.shifts c lam w R.root_geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)
   let M := P.coefficients c lam w
-  have dt := P.diagonal c lam w A.geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)
+  have dt := P.diagonal c lam w R.root_geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)
   have hx : (chart w).value q z ∈ M.space S := (classAV_subset _ _).mp h
   obtain ⟨x,he,hxS⟩ := U.average (M.space S) (M.tensor_stable S)
-    (M.projection_stable S U dt) (Q.free lam A.geometry hr) q z hx
+    (M.projection_stable S U dt) (Q.free lam R.root_geometry hr) q z hx
   refine ⟨x,?_,he⟩
   rw [Y.mem_CohS,Y.KS_eq]
   exact (mem_families (P := chart w) (M.space S) x).mp hxS
@@ -80,7 +80,7 @@ theorem singular_AV (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
     rw [he,simple,classAV_irr]
   refine Set.Subset.antisymm ?_ ?_
   · obtain ⟨x,hc,hx⟩ := Y.lift_AV P c lam q (Z.irreducible P c lam u) _ ha.subset
-    obtain ⟨p,hr,hp⟩ := Q.regular lam A.geometry
+    obtain ⟨p,hr,hp⟩ := Q.regular lam R.root_geometry
     rw [Z.family_AV P c lam u p hr hp]
     apply Z.support_coord P c lam p hr hp _ x hc u
     rw [Z.live_coord P c lam q hd u hu x (hx.trans he)]

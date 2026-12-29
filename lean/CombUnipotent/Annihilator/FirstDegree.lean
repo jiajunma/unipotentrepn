@@ -45,10 +45,10 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
 
 theorem nonzero_at (u : R.weyl) (ν : B.Weight) (hr : R.RegularWeight ν) :
     ∃ d < Nat.card R.weyl, Z.numerator P c lam u d ν ≠ 0 := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   rw [Nat.card_eq_fintype_card]
-  obtain ⟨x,hx⟩ := separate_forms (fun w : R.weyl ↦ w.val ν) (A.geometry.free ν hr)
+  obtain ⟨x,hx⟩ := separate_forms (fun w : R.weyl ↦ w.val ν) (R.root_geometry.free ν hr)
   by_contra! h
   have hz := vandermonde (fun w : R.weyl ↦ w.val ν x)
     (fun v ↦ (Z.jantzen P c lam u v : ℂ)) hx fun i hi ↦
@@ -59,7 +59,7 @@ theorem nonzero_at (u : R.weyl) (ν : B.Weight) (hr : R.RegularWeight ν) :
 
 theorem first_exists (u : R.weyl) :
     ∃ d < Nat.card R.weyl, Z.FirstDegree P c lam u d := by
-  obtain ⟨p,hr,_⟩ := Q.regular lam A.geometry
+  obtain ⟨p,hr,_⟩ := Q.regular lam R.root_geometry
   obtain ⟨k,hk,he⟩ := Z.nonzero_at P c lam u _ hr
   have h : ∃ d, ∃ ν, Z.numerator P c lam u d ν ≠ 0 := ⟨k,_,he⟩
   refine ⟨Nat.find h,lt_of_le_of_lt (Nat.find_min' h ⟨_,he⟩) hk,?_,Nat.find_spec h⟩

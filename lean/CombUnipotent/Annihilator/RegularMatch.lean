@@ -39,7 +39,7 @@ theorem match_reach (hr : R.RegularWeight (lam+q.val))
     (hv : Disjoint (R.descents lam v.val) (Q.wall lam p : Set _)) :
     reach (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action
       (Z.irreducible P c lam) u.val v.val := by
-  have := H.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (R.integralGroup lam) := Fintype.ofFinite _
   by_contra hn
   have h₁ := (U.regular_transfer c lam Z P hr hd x i hx u.val ha v.val).mpr

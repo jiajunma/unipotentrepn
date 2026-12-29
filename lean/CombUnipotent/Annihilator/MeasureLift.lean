@@ -35,8 +35,8 @@ theorem lift_test (i : labels X c lam q) (h : Z.ideal (lam+q.val) u.val ≤ (X.o
     (hn : ¬ reach (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action
       (Z.irreducible P c lam) u.val v.val) :
     Z.integralTest P c lam U.product v.val x = 0 := by
-  have := H.geometry.finite
-  obtain ⟨p,hr,hp,sep⟩ := Q.auxiliary lam H.geometry q
+  have := R.root_geometry.finite
+  obtain ⟨p,hr,hp,sep⟩ := Q.auxiliary lam R.root_geometry q
   obtain ⟨s,hs⟩ := Points.exists_points Q lam q
   obtain ⟨E,h₁,h₂⟩ := BG.simultaneous lam q p s hs hd hr hp
   obtain ⟨a⟩ := Z.integral_value P c lam U.product hs hd hr hp sep h₂

@@ -1923,6 +1923,170 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   measure. This argument places no independent measure
   or continuity-of-inversion hypothesis on a matrix group.
 \end{proof}
+\begin{theorem}[Tensor products and derivatives on families of classes]
+  \label{thm:am_class_family}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.representative_character, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.all_tensor_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.all_values_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.all_coefficients_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.transport_translation_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.transport_derivative_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.transport_value_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.ordinary_class_value, BMSZ.Counting.Symmetric.Marked.Cartan.classTensor, BMSZ.Counting.Symmetric.Marked.Cartan.classDerivative, BMSZ.Counting.Symmetric.Marked.Cartan.classValue, BMSZ.Counting.Symmetric.Marked.Cartan.classTensor_iff, BMSZ.Counting.Symmetric.Marked.Cartan.classDerivative_iff, BMSZ.Counting.Symmetric.Marked.Cartan.classValue_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.classValue_one, BMSZ.Counting.Symmetric.Marked.Cartan.ClassFamily, BMSZ.Counting.Symmetric.Marked.Cartan.ScalarFamily, BMSZ.Counting.Symmetric.Marked.Cartan.classFamily_iff, BMSZ.Counting.Symmetric.Marked.Cartan.familyEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.familyEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.familyEquiv_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.scalarFamily_transport_iff, BMSZ.Counting.Symmetric.Marked.Cartan.scalarTransport, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv_action}
+  \leanok
+  \uses{thm:am_irrep_classes,thm:am_character_differential}
+  Let $G$ be a commutative group. Fix the exponential
+  paths for a numbered Cartan, tensor characters $T_\beta$,
+  complex linear functionals $d_\nu$ and an element $z$
+  with prescribed scalar $c$. Families of finite-dimensional
+  irreducible action classes indexed by $\nu\in\mathbb Z^n$
+  satisfying the tensor isomorphisms, coefficient derivatives
+  and scalar test are in bijection with character families
+  satisfying
+  \[
+    \gamma_{\nu+\beta}=\gamma_\nu T_\beta,\qquad
+    d\gamma_\nu=d_\nu,\qquad \gamma_\nu(z)=c.
+  \]
+  The three tests do not depend on the choice of representatives.
+  They transport across every isomorphism $f:H\to G$,
+  including for $z=1,c=1$ and for the genuine test at the flip.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read each class by its unique character. The action on
+  the tensor product with the character line tests the
+  product of the two characters. The coefficient identity
+  for all vectors and linear forms tests the derivative of
+  the character. Testing the scalar on a nonzero vector
+  determines its value. Conversely these scalar conditions
+  give the three tests on every pair of representatives
+  where applicable. Restrict the pointwise bijection to
+  the subtypes of families. Pullback along $f$ preserves
+  products and evaluates on the pulled back paths and
+  on $f^{-1}(z)$. For the inverse take the class of each
+  line with character $\chi_\nu\circ f^{-1}$.
+\end{proof}
+\begin{theorem}[Finite length and dimension for central compact actions]
+  \label{thm:am_length}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.le_of_compact_finite, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.strict_part, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.acc_of_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.multiplicity_of_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.inv_mul_of_central, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.inv_range, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.stable_sup}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.le_of_maximal_finite, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_total, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.maximal_finite, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.inverseInclusion, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.inverse_finite, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_orbit_of_compact, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.maximal_finite_invariant}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_acc, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_cartan_of_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_of_length}
+  \leanok
+  \uses{thm:am_admissible}
+  Consider an action $X$ by continuous linear operators
+  on a complex Fréchet space. Let $i:K\to G$ have central
+  image, with $K$ a second countable compact Hausdorff
+  group bearing a finite right invariant Borel measure
+  positive on nonempty opens. Assume continuity of every
+  inverse $K$-orbit. Suppose a finite family of paths
+  has weak differential operators on $X$ and the space
+  of $K$-finite vectors has finite length under these
+  operators and the compact action. Then $X$ is finite
+  dimensional, including for nonsimple actions.
+
+  In particular this holds for a strongly continuous
+  action on a commutative topological group with $i$
+  continuous. A simple such action has dimension one
+  and is given by a unique continuous scalar character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Finite length and finitely many directions give a
+  countable exhaustion by finite-dimensional spaces.
+  The Baire argument for compact multiplicities gives
+  finite multiplicity of each irreducible compact type.
+  Thus the compact averages with finite translation
+  span have finite rank. Taking $K$-finite vectors
+  strictly preserves inclusions of closed invariant
+  subspaces, by stability under weak differentiation
+  and density in each closed subspace. Hence the
+  ascending chain condition holds for the closed
+  subrepresentations.
+
+  The map $k\mapsto i(k)^{-1}$ is a homomorphism and has
+  the same orbits as $i$. Reproduce a $K$-finite vector
+  by a finite-rank average using this inverse map.
+  Centrality puts its entire $G$-orbit in the image of
+  the average. Its orbit span is finite dimensional,
+  closed and invariant. Choose a maximal finite-dimensional
+  invariant subspace, starting with zero. Adding any
+  of these spans preserves finite dimension, so maximality
+  gives containment of every $K$-finite vector. Density
+  proves the claim. For the simple case use the scalar
+  classification above.
+\end{proof}
+\begin{theorem}[Weak differentiation and finite length of character lines]
+  \label{thm:am_line_length}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.OneParameterPaths, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.alongRays, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineRate}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.deriv_of_subgroup, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.weak_scalar_mul, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.unique_weak_scalar, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.scalar_sum_apply, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_submodules_acc, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_submodules_dcc, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.one_parameter_of_additive}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.derivative_scalar_apply, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineRate_hasDerivAt, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineDifferential, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineDifferential_unique, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineDifferential_act, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finiteSpace_top, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.length_of_finite}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.line_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.line_length_unique, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.alongRays_paths, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.diagonal_line, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.torus_line, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lift_line}
+  \leanok
+  \uses{thm:am_admissible,thm:am_character_differential}
+  Let $\chi$ be a continuous complex character of $G$,
+  let $i:K\to G$ be any group homomorphism, and let the
+  paths $p_j$ be continuous one-parameter subgroups of $G$.
+  The line action of $\chi$ admits unique weak operators
+  along these paths and has finite Harish-Chandra length.
+  For any finite combination of the operators, its scalar
+  is the same combination of the derivatives
+  $(\chi\circ p_j)'(0)$.
+
+  In the marked torus and on the determinant cover take
+  the corresponding compact inclusions. Along any chosen
+  set of exponential directions these operators act by
+  evaluation of the unique complex Cartan differential.
+  The assertion includes the lifted phase and rank zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Differentiate the restriction of the character to each
+  real one-parameter subgroup. Multiplication by the
+  resulting scalar gives the required derivative against
+  every continuous linear functional. Testing with the
+  identity functional gives uniqueness. On a finite-dimensional
+  continuous linear action every compact orbit spans
+  a finite-dimensional space. Thus the finite vectors form
+  the whole space, which is stable under the operators.
+  Both chain conditions descend from the full lattice
+  of submodules. Apply this to the line, then evaluate
+  the Cartan differential, characterized on all directions,
+  on each of the selected directions.
+\end{proof}
+\begin{theorem}[The shifted differential on the actual line groups]
+  \label{thm:am_matrix_shift}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrixDelta, BMSZ.Counting.Symmetric.Marked.Cartan.matrixShift}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.restrict_imaginary, BMSZ.Counting.Symmetric.Marked.Cartan.delta2_positive_congr, BMSZ.Counting.Symmetric.Marked.Cartan.actual_of_delta2, BMSZ.Counting.Symmetric.Marked.Cartan.correction_of_delta2, BMSZ.Counting.Symmetric.Marked.Cartan.shift_of_actual, BMSZ.Counting.Symmetric.Marked.Cartan.pullback_differential_iff, BMSZ.Counting.Symmetric.Marked.Cartan.pullback_lift_differential_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.classified_delta, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.matrixDelta_eq, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.matrixShift_eq, BMSZ.Counting.Symmetric.Marked.Cartan.linear_matrix_delta, BMSZ.Counting.Symmetric.Marked.Cartan.linear_shift, BMSZ.Counting.Symmetric.Marked.Cartan.linear_differential_iff, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_matrix_delta}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unitary_shift, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_differential_iff, BMSZ.Counting.Symmetric.Marked.Cartan.plain_matrix_delta, BMSZ.Counting.Symmetric.Marked.Cartan.plain_shift, BMSZ.Counting.Symmetric.Marked.Cartan.plain_differential_iff, BMSZ.Counting.Symmetric.Marked.Cartan.cover_matrix_delta, BMSZ.Counting.Symmetric.Marked.Cartan.cover_shift}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.cover_differential_iff}
+  \leanok
+  \uses{thm:am_compact_pairs,thm:am_root_correction,thm:am_character_differential}
+  Fix an adapted frame, a numbering $a$, a doubled integral
+  weight $w$ and any translate $\nu\in\mathbb Z^n$.
+  Use the image of the compact part of the Cartan to test
+  imaginary roots and all common compact subgroups of the
+  ambient group to test compactness. The functional
+  $\xi_a(w/2+\nu)+\delta(\xi_a)$ from (4.2) and
+  Definition 4.2 has coefficients
+  \[
+    \big(w_{a(i)}+2\nu_{a(i)}+\delta_{2,i}\big)/2 .
+  \]
+  Here $\delta_2$ is the doubled correction computed
+  with the quaternionic predicate in the linear case
+  and equality of signs in the unitary case. For every
+  scalar character the differential test is equivalent
+  to the weight test on its coordinate pullback, including
+  the lifted determinant phase on the genuine sheet.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Only positive imaginary pairs contribute to either
+  root sum. On that set the common compact subgroup
+  criterion is precisely the stated predicate. Substitute
+  it in the two sums and apply the formula for the
+  transpose inverse of the ordered Cartan identification.
+  Pulling back along each line group isomorphism commutes
+  with evaluation along the ordinary or lifted exponential.
+  The two directional derivative equivalences now give
+  both implications, including in rank zero.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

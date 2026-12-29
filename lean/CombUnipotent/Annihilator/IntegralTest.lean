@@ -74,7 +74,7 @@ theorem off_block (y : R.weyl) (hy : y ∉ R.integralGroup lam) :
   apply Finset.sum_eq_zero
   intro g _
   change (Z.irreducible P c lam).coord y ((Z.basis P c lam).b g.val) • _ = _
-  have hz : Z.mult (lam+(Q.regular lam A.geometry).choose.val) g.val y = 0 := by
+  have hz : Z.mult (lam+(Q.regular lam R.root_geometry).choose.val) g.val y = 0 := by
     by_contra h
     have ht := (R.integralGroup lam).mul_mem g.prop (Z.direct_support lam _ _ _ h)
     exact hy (by simpa using ht)

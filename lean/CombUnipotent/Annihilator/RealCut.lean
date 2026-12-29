@@ -89,14 +89,14 @@ theorem mem_retained (x : Coh (U.product.system c.χ lam)) :
 
 theorem finite (h : FiniteReal X) :
     FiniteDimensional ℂ (Coh (U.product.system c.χ lam)) := by
-  obtain ⟨q,hr,_⟩ := Q.regular lam H.geometry
+  obtain ⟨q,hr,_⟩ := Q.regular lam R.root_geometry
   let W := (U.product.system c.χ lam).block q
   let s := {i | Generalized (c.χ (lam+q.val)) (X.obj i).M}
   have : Finite s := (h.2.2 _).to_subtype
   have : FiniteDimensional ℂ W := Module.Finite.of_basis (basalBasis (irrBasis J) s W rfl)
   exact FiniteDimensional.of_injective (K := ℂ) (V := Coh (U.product.system c.χ lam))
     (V₂ := W) ((U.product.system c.χ lam).evaluation q)
-    (U.product.injective c lam H.geometry H.centre.2 T.invariantCharacters C.orbits
+    (U.product.injective c lam R.root_geometry H.centre.2 T.invariantCharacters C.orbits
       (fun i ↦ (X.simple i).1) q hr)
 
 variable (Z : Standards R Y) (P : Products T Y.obj)
@@ -109,18 +109,18 @@ def prop_5_1 (Z : Standards R Y) (P : Products T Y.obj)
     [E : BMSZ.LocalAssumptions.FunctorTest Z P U c] :
     (U.data c lam).quotient L (Q.wallIn lam μ) ≃ₗ[ℂ]
       (U.data c lam).fibre L μ := by
-  have := H.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
   let w := U.product.invariant c lam H.centre.2 T.invariantCharacters
   let live := fun i ↦ (X.simple i).1
-  let p := (Q.regular lam H.geometry).choose
-  have hr := (Q.regular lam H.geometry).choose_spec.1
+  let p := (Q.regular lam R.root_geometry).choose
+  have hr := (Q.regular lam R.root_geometry).choose_spec.1
   refine (U.data c lam).descend L
-    (U.product.shifts c lam w H.geometry H.centre.2 C.orbits live)
-    (Q.free lam H.geometry (q := p) hr) μ (Q.wallIn lam μ)
-    (Q.stabilizes lam μ H.geometry)
-    (U.product.diagonal c lam w H.geometry H.centre.2 C.orbits live) ?_
+    (U.product.shifts c lam w R.root_geometry H.centre.2 C.orbits live)
+    (Q.free lam R.root_geometry (q := p) hr) μ (Q.wallIn lam μ)
+    (Q.stabilizes lam μ R.root_geometry)
+    (U.product.diagonal c lam w R.root_geometry H.centre.2 C.orbits live) ?_
   intro y hy
   obtain ⟨x,hx⟩ := (U.theorem_4_1 c lam Z P μ).1 ⟨y,hy⟩
   exact ⟨x,congrArg Subtype.val hx⟩
@@ -132,7 +132,7 @@ include Z P V E in
 theorem count (h : FiniteReal X) :
     Nat.card (irreducibles X c lam L μ) =
       (U.data c lam).trivialMultiplicity L (Q.wallIn lam μ) := by
-  have := H.geometry.finite
+  have := R.root_geometry.finite
   have := U.finite c lam h
   exact (finrank_eq_nat_card_basis (U.fibreBasis c lam L μ)).symm.trans
     ((U.prop_5_1 c lam L μ Z P).finrank_eq.symm.trans ((U.data c lam).rank L (Q.wallIn lam μ)))
