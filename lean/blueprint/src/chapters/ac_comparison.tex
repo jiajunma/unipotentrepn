@@ -267,6 +267,39 @@ Issue 16 records the applications to Sections 8 and 10.
   The three shared terms cancel.
 \end{proof}
 
+\begin{definition}[Subquotients and extensions in the ambient category]
+  \label{def:ac_subquotients}
+  \lean{BMSZ.AC.Orbit.subquotients, BMSZ.AC.Orbit.extensionsIn}
+  \leanok
+  Let $D,S$ be classes of modules stable under isomorphisms,
+  submodules and quotients. Say that $S$ is closed under extensions
+  in $D$ if $X\in D$, $U\subset X$ and $U,X/U\in S$ imply $X\in S$.
+\end{definition}
+
+\begin{lemma}[Composition and base change along the open orbit]
+  \label{lem:ac_open_pullback}
+  \lean{BMSZ.AC.Orbit.iso_member, BMSZ.AC.Orbit.sub_member, BMSZ.AC.Orbit.quot_member, BMSZ.AC.Orbit.smaller, BMSZ.AC.Orbit.image_member, BMSZ.AC.Orbit.quotient_of_map, BMSZ.AC.Orbit.by_image, BMSZ.AC.Orbit.above_quotient, BMSZ.AC.Orbit.preimage_quotient, BMSZ.AC.Orbit.away_comp, BMSZ.AC.Orbit.square, BMSZ.AC.Orbit.first_range, BMSZ.AC.Orbit.second_range, BMSZ.AC.Orbit.away_first, BMSZ.AC.Orbit.away_second, BMSZ.AC.Orbit.index_projection, BMSZ.AC.Orbit.index_inclusion, BMSZ.AC.Orbit.index_equivalence}
+  \leanok
+  \uses{def:ac_subquotients, def:ac_open_index}
+  Suppose $S$ is closed under extensions in $D$.
+  Maps between objects in $D$ with kernels and cokernels in $S$
+  are closed under composition. Each projection from a fibre
+  product has kernel and cokernel in $S$ if the map it pulls back
+  has this property. For a reading vanishing on zero objects,
+  the indices of $U\to X$, $X\to X/U$ and an isomorphism are
+  $v(X/U)$, $-v(U)$ and zero respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the composite, use the kernel and cokernel decompositions
+  of Lemma~\ref{lem:ac_open_index} inside $D$. On $X\times_Z Y$,
+  the kernel of projection to $X$ embeds in $\ker(Y\to Z)$.
+  The image of the projection in $X$ is the inverse image of the image of $Y$ in $Z$.
+  Thus its cokernel embeds in $\operatorname{coker}(Y\to Z)$.
+  Interchange $X,Y$ for the other projection. The index
+  computations follow by taking kernels and cokernels.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

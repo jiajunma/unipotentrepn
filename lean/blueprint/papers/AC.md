@@ -71,6 +71,8 @@ only one variable on each side moves. Use a curve for $M$ through the identity w
 
 Second, identify the real compact image using all lifts over each matrix, as in [#264](https://github.com/jiajunma/unipotentrepn/issues/264). Compact invariance extends from that image by density of the matrix and vacuum coefficients. On the union of the smooth source levels, match the compact and trace actions, compare the images of each pure tensor, and take spans at each weight. This last comparison is only needed to identify the two presentations. The actual arrows in [#342](https://github.com/jiajunma/unipotentrepn/issues/342) and [#343](https://github.com/jiajunma/unipotentrepn/issues/343) may be constructed directly.
 
+[`Model.trace_generators`](../../CombUnipotent/AC/TraceGenerators.lean) identifies the real compact and trace span with the joint relations whenever the trace action and compact action on $X_0=\bigcup_m F_m$ match and the compact map covers the real compact subgroup. [`Model.joint_comparison`](../../CombUnipotent/AC/TraceFiltration.lean) transports the quotient **given equality of the relation subspaces**. The filtration on $X_0$ is the inverse image of $F_m$ under inclusion. The projection from the smooth module to $X_0$ restricts to the identity there. A vector of $F_m$ and its lift to $X_0$ therefore give corresponding pure classes with exactly the same weight $\lfloor d/2\rfloor+m$ for every homogeneous polynomial of degree $d$. Taking spans gives equality at each level. An operator on the polynomial factor commuting with the source actions has the same induced action on both sides. This comparison does not supply an algebraic source module for arbitrary smooth data.
+
 ### AC03. Lift every compatible good filtration
 
 Define $T_{-1}=0$ and
@@ -327,6 +329,8 @@ The second and third assertions of **8.5** concern representations. For the seco
 
 ### AC13. A tangent test with a possible cokernel
 
+For the specific moment maps [J2–J4](ac/regular.md#j2-proving-a-rank-bound-over-a-ring-with-nilpotents) give a second proof over truncated local rings. It proves both radical assertions, including the one after fixing the target.
+
 For 8.18 choose an affine neighbourhood of the given point in the target and an affine open of its inverse image. Write $f^*:B\to A$ and $p:B\to\mathbf C$. Put $I=A f^*(\ker p)$, $D=A/I$, $J=\sqrt{0_D}$ and $C=D/J=A/\sqrt I$. A tangent at a closed point $x$ is a complex-linear derivation into $\mathbf C$ with product law $d(ab)=x(a)d(b)+x(b)d(a)$. Suppose $x f^*=p$. The kernel of $df$ consists of the derivations killing $f^*(B)$, equivalently those killing $I$. Indeed $f^*b-p(b)$ belongs to $I$, the derivation kills constants and $x(I)=0$. The tangent space of the reduced fibre consists of those killing $\sqrt I$. If $I$ is radical the two spaces agree. Exactness in (8.4) compares the spaces only in the **middle**.
 
 For the converse $D$ is Noetherian and $J$ nilpotent. Smoothness of $C$ gives a complex algebra section $s:C\to D$ of the quotient $q$ by formal smoothness. If $J\ne0$, choose a simple quotient of the nonzero finite $D$-module $J$. It is $D/\mathfrak m=\mathbf C$ for a closed point $y$ by the weak Nullstellensatz. Write $\ell:J\to\mathbf C$ for this quotient. Then $\ell(au)=y(a)\ell(u)$ and $y(J)=0$, so $\ell$ kills $J^2$. Set $r(a)=a-s(q(a))$. The identity
@@ -435,6 +439,8 @@ The [two comparisons](../../CombUnipotent/AC/DeckReduction.lean) let us use the 
 
 ### AC18. The two possible losses
 
+The [small-excess argument](ac/strictness.md) shows in natural language that the two classes of defects below vanish on the top at every good descent. [A single module with two filtrations](ac/strictness.md#k5-a-regular-example-with-both-possible-sources-of-loss) realizes each source of loss separately in the larger regular range.
+
 For $N=\operatorname{gr}_F M$ put $N_i=(I')^iN/(I')^{i+1}N$, $0\le i<m$, and $U_i=\operatorname{im}(\Theta_c((I')^i N)\to\Theta_c(N))$. Then $U_0=\Theta_c(N)$ and $U_m=0$. Right exactness of tensor and coinvariants gives the canonical surjections
 $$
 p_i:\Theta_c(N_i)\twoheadrightarrow U_i/U_{i+1}.
@@ -528,6 +534,8 @@ The input of [`StageComparison`](../../CombUnipotent/AC/StageBound.lean) is a pa
 For the second lift use the corrected [7.11](entries.tsv) with $D=\mu+N-\nu_{s'}$, $E=N'+N''-2\nu_s$ and $L(D)=\max(\delta-D,0)$ in the estimate notation. The required test before (10.4) is $D>0$ and $E>L(D)$, **ordinary convergence**. In C* the smaller summand has margins $D-2>0$ and $6$. Apply the corresponding test also there. The doubled induction argument uses $N\ge2$. For $N\le1$ check the zero joint space and covering characters separately. In dimension one the skew algebra of the orthogonal line is zero and the good descent has zero partner. In target dimension zero the joint space is zero regardless of the allowed partner. The oscillator is a character, taking the source coinvariants selects the matching multiplicity and the surviving target is finite dimensional. The smooth and integral identifications in these cases still require the compact or zero-space comparison.
 
 ### AC20. Which summed identity is needed
+
+[The complete natural-language argument](ac/equality.md) checks 7.12 on the same signatures, compares its two sums with [the double geometric table](ac/doubling.md#t4-every-route-from-a-source-orbit-to-a-doubled-orbit) and removes the defects by effectivity. It uses the direct specialization of 9.5.
 
 Write $L_i$ for the second geometric lifting map. Denote the second three classes by $I_i^{(2)},S_i^{(2)},A_i^{(2)}$. Apply AC19 to the integral lift from the first step, which gives
 $$
