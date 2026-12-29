@@ -444,6 +444,238 @@
   the full center by the outer component.
 \end{proof}
 
+\section{Zero Lie action in the two linear rows}
+
+\begin{lemma}[Triviality on one-parameter subgroups]
+  \label{lem:jams_zero_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.zero_on_direction, BMSZ.Theory.Paper.JAMS.specialA_zero_on_direction}
+  \leanok
+  Suppose the action has a separating continuous dual and
+  its differential vanishes on the Lie algebra. Then every
+  continuous one-parameter subgroup acts trivially. This
+  applies in particular to the actions in the four type A rows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translate each scalar coefficient to zero as in
+  Theorem~\ref{thm:jams_positive_scalars}. The differential
+  supplies a Lie element for each direction. Its action is
+  zero, so every translate has derivative zero at the origin.
+  The coefficients are constant and separate the vectors.
+\end{proof}
+
+\begin{lemma}[Reduction by column shears]
+  \label{lem:jams_eliminate}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.diagonal_ne_zero, BMSZ.Theory.Paper.JAMS.Elimination.shear_mul, BMSZ.Theory.Paper.JAMS.Elimination.clear_column_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.pivot_outside, BMSZ.Theory.Paper.JAMS.Elimination.shear_preserves, BMSZ.Theory.Paper.JAMS.Elimination.column_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.shear_square, BMSZ.Theory.Paper.JAMS.Elimination.diagonal_of_clean, BMSZ.Theory.Paper.JAMS.Elimination.square_zero_add}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.unipotent, BMSZ.Theory.Paper.JAMS.Elimination.shear, BMSZ.Theory.Paper.JAMS.Elimination.Clean}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.clean_shear, BMSZ.Theory.Paper.JAMS.Elimination.make_pivot, BMSZ.Theory.Paper.JAMS.Elimination.extend_clean}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.diagonal_image}
+  \leanok
+  Let $A$ be an invertible matrix over a division ring on a
+  finite index set. Under any homomorphism trivial on shears
+  its image agrees with the image of a diagonal matrix.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on the set of columns to be cleared. If the pivot
+  $a_{ii}$ vanishes, the $ii$ entry of $A^{-1}A$ gives a row
+  $k$ outside the cleared columns with $a_{ki}\ne0$. Add
+  this row to row $i$. With a nonzero pivot, add to each row
+  $j\ne i$ the left multiple $-a_{ji}a_{ii}^{-1}$ of row $i$.
+  The off-diagonal part of the shear matrix squares to zero.
+  Neither operation changes any previously cleared column.
+  Invertibility gives a nonzero diagonal in the final matrix.
+\end{proof}
+
+\begin{theorem}[The original linear actions with zero differential]
+  \label{thm:jams_zero_linear}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.scaled_square, BMSZ.Theory.Paper.JAMS.Elimination.shearPath, BMSZ.Theory.Paper.JAMS.Elimination.shear_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.shear_time_one, BMSZ.Theory.Paper.JAMS.Elimination.diagonalPath, BMSZ.Theory.Paper.JAMS.Elimination.diagonalPath_val}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.diagonal_direction, BMSZ.Theory.Paper.JAMS.Elimination.diagonalPhase, BMSZ.Theory.Paper.JAMS.Elimination.phase_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.diagonal_normalization, BMSZ.Theory.Paper.JAMS.matrix_zero_lie, BMSZ.Theory.Paper.JAMS.real_zero_lie}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_zero_lie}
+  \leanok
+  For every $n\geq0$, a special action of
+  $\mathrm{GL}_n(\mathbb R)$ or $\mathrm{GL}_n(\mathbb H)$
+  with zero Lie action admits an invariant positive definite
+  form on its original space. The defining complex dimensions
+  are $n$ and $2n$ respectively.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A shear $1+x$ with $x^2=0$ lies on the path $1+tx$.
+  Lemmas~\ref{lem:jams_zero_direction} and
+  \ref{lem:jams_eliminate} reduce every operator to a diagonal
+  one. Write each diagonal entry as its positive norm times
+  a unit vector. The norms lie on the diagonal one-parameter
+  subgroup with exponents the logarithms of these norms.
+  Removing it leaves the image of a compact product of
+  norm-one groups. Compact averaging gives the desired form.
+  Real signs survive the reduction, so this covers both
+  components in positive real matrix size.
+\end{proof}
+
+\section{Compact representatives on both unitary groups}
+
+\begin{lemma}[Powers of the Gram matrix]
+  \label{lem:jams_gram_path}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.reciprocal_powers, BMSZ.Theory.Paper.JAMS.PolarPath.pair_reciprocal, BMSZ.Theory.Paper.JAMS.PolarPath.preserving_det_square}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.unitary_from_half, BMSZ.Theory.Paper.JAMS.PolarPath.metric_inverse_order, BMSZ.Theory.Paper.JAMS.PolarPath.metric_from_basis}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.positive_preserves, BMSZ.Theory.Paper.JAMS.PolarPath.metric_to_basis, BMSZ.Theory.Paper.JAMS.PolarPath.positive_spectrum}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.axis, BMSZ.Theory.Paper.JAMS.PolarPath.axis_zero, BMSZ.Theory.Paper.JAMS.PolarPath.axis_one}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.axis_add, BMSZ.Theory.Paper.JAMS.PolarPath.axis_star, BMSZ.Theory.Paper.JAMS.PolarPath.axis_metric}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.power, BMSZ.Theory.Paper.JAMS.PolarPath.power_continuous, BMSZ.Theory.Paper.JAMS.PolarPath.power_star}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.power_add, BMSZ.Theory.Paper.JAMS.PolarPath.det_one_path, BMSZ.Theory.Paper.JAMS.PolarPath.gram_path}
+  \leanok
+  Suppose $J^2=1$, $A$ is invertible and $A^*JA=J$.
+  There is a continuous one-parameter subgroup $p$ of
+  determinant-one isometries of $J$ with
+  $(A p(-1/2))^* A p(-1/2)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse relation gives $AJA^*=J$, hence the Gram
+  matrix $P=A^*A$ satisfies $PJP=J$. In an orthonormal
+  eigenbasis for $P$ write $d_i>0$ for its eigenvalues and
+  $J'$ for the matrix of $J$. Whenever $J'_{ij}\ne0$,
+  the equation $d_i J'_{ij}d_j=J'_{ij}$ gives $d_i d_j=1$.
+  Thus the diagonal entries $\exp(t\log d_i)$ define a
+  continuous Hermitian path $p(t)$ preserving $J$ in the
+  original basis. Multiplication adds the parameters and
+  $p(1)=P$. Taking determinants at time $t/2$ gives
+  $\det p(t)=(\det p(t/2))^2=1$. The Gram matrix of
+  $A p(-1/2)$ is $p(-1/2)p(1)p(-1/2)=1$.
+\end{proof}
+
+\begin{lemma}[Preservation of the phase]
+  \label{lem:jams_compact_representative}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.compactPart, BMSZ.Theory.Paper.JAMS.PolarPath.compact_part_compact, BMSZ.Theory.Paper.JAMS.PolarPath.includeCompact}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.include_continuous, BMSZ.Theory.Paper.JAMS.PolarPath.in_compact_part, BMSZ.Theory.Paper.JAMS.PolarPath.lift_path}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.compact_representative}
+  \leanok
+  In either unitary row of Table 2.1, every element can be
+  right multiplied by a point of a one-parameter subgroup
+  of phase one to reach the compact subgroup above the
+  positive definite unitary matrices. The phase is unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect the closed signature group with the product
+  of the compact matrix and scalar unitary groups. This
+  retains the entire kernel of the covering map. Apply
+  Lemma~\ref{lem:jams_gram_path} to the matrix projection.
+  Lift $p(t)$ by the constant scalar $1$ using the determinant
+  identity, with inverse matrix $p(-t)$. The two projections
+  give the group law. At time $-1/2$ the resulting product
+  belongs to the stated compact subgroup.
+\end{proof}
+
+\begin{theorem}[Zero Lie action in all signatures]
+  \label{thm:jams_zero_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_zero_lie}
+  \leanok
+  In every signature, including dimension zero, each special
+  action in (2.2) in either unitary row whose differential
+  vanishes on Lie generators is unitarizable on its given space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the signature matrix comparison of the defining
+  Hermitian form and apply Lemma~\ref{lem:jams_compact_representative}.
+  The path acts trivially by Lemma~\ref{lem:jams_zero_direction}.
+  Each operator therefore has a representative in the compact
+  subgroup. The compact averaging argument applies on the
+  original space and respects the genuine condition.
+\end{proof}
+
+\section{The quadratic character on the linear Lie algebra}
+
+\begin{definition}[The trace pairing and doubled coordinates]
+  \label{def:jams_quadratic}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.matrixLie, BMSZ.Theory.Paper.JAMS.Quadratic.entry, BMSZ.Theory.Paper.JAMS.Quadratic.generator}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.casimir, BMSZ.Theory.Paper.JAMS.Quadratic.shifted, BMSZ.Theory.Paper.JAMS.Quadratic.eigenvalue}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.scalar}
+  \leanok
+  Write $E_{ij}$ for the matrix units and their images in the
+  enveloping algebra of $\mathfrak{gl}_n(\mathbb C)$. The
+  Casimir element for the trace pairing is
+  $C=\sum_{i,j}E_{ij}E_{ji}$. For a list $l$ of $n$ integers
+  set $r_i=n-1-2i$ and $\mu_i=(l_i-r_i)/2$, starting at
+  $i=0$. Define
+  \[
+    b(\mu)=\sum_i\mu_i^2+\sum_{i<j}(\mu_i-\mu_j),
+    \qquad c(l)=\tfrac14\left(\sum_i l_i^2-\sum_i r_i^2\right).
+  \]
+\end{definition}
+
+\begin{lemma}[Centrality on the full matrix algebra]
+  \label{lem:jams_casimir_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.matrix_unit_product, BMSZ.Theory.Paper.JAMS.Quadratic.matrix_unit_expansion, BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_unit_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.commutator_product, BMSZ.Theory.Paper.JAMS.Quadratic.row_contraction, BMSZ.Theory.Paper.JAMS.Quadratic.column_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.commute_sum_of_differences, BMSZ.Theory.Paper.JAMS.Quadratic.commute_linear_combination, BMSZ.Theory.Paper.JAMS.Quadratic.lie_expansion}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_expansion, BMSZ.Theory.Paper.JAMS.Quadratic.entry_bracket, BMSZ.Theory.Paper.JAMS.Quadratic.generator_bracket}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.unit_commutes, BMSZ.Theory.Paper.JAMS.Quadratic.casimir_central}
+  \leanok
+  The element $C$ is central in the actual enveloping algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Matrix multiplication and the defining Lie relation give
+  $[E_{ab},E_{ij}]=\delta_{bi}E_{aj}-\delta_{ja}E_{ib}$.
+  In the commutator with $C$, acting on the first factor
+  contributes $\sum_j E_{aj}E_{jb}-\sum_i E_{ib}E_{ai}$.
+  Acting on the second gives its negative. The matrix units
+  span the Lie algebra, whose image generates the enveloping
+  algebra.
+\end{proof}
+
+\begin{lemma}[Evaluation on the highest line]
+  \label{lem:jams_casimir_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.unit_triangular, BMSZ.Theory.Paper.JAMS.Quadratic.upper_triangle_sum, BMSZ.Theory.Paper.JAMS.Quadratic.left_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.left_scalar_square, BMSZ.Theory.Paper.JAMS.Quadratic.left_raise_lower, BMSZ.Theory.Paper.JAMS.Quadratic.left_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_weight, BMSZ.Theory.Paper.JAMS.Quadratic.raising_weight, BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_relation}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.raising_relation, BMSZ.Theory.Paper.JAMS.Quadratic.pair_relation, BMSZ.Theory.Paper.JAMS.Quadratic.quadratic_relation}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.earlier_diagonal, BMSZ.Theory.Paper.JAMS.Quadratic.later_diagonal, BMSZ.Theory.Paper.JAMS.Quadratic.weighted_differences}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.difference_sum, BMSZ.Theory.Paper.JAMS.Quadratic.shifted_square, BMSZ.Theory.Paper.JAMS.Quadratic.eigenvalue_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.scalar_kernel}
+  \leanok
+  For every integral list $l$ of length $n$, including singular
+  parameters, $C-c(l)$ belongs to the invariant central kernel
+  of (2.1).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reduce modulo the left ideal of the upper triangular Verma
+  relations. The diagonal square at $i$ contributes $\mu_i^2$.
+  For $i<j$ the product $E_{ji}E_{ij}$ is in the left ideal,
+  so the two terms for this pair give the diagonal difference
+  $E_{ii}-E_{jj}$, hence $\mu_i-\mu_j$. The coefficient of
+  $\mu_i$ in the sum over pairs is the number of later indices
+  minus the number of earlier ones, which is $r_i$. Completing
+  the square gives $\mu_i^2+r_i\mu_i=(l_i^2-r_i^2)/4$.
+  Thus $b(\mu)=c(l)$. By Lemma~\ref{lem:jams_casimir_central}
+  the difference is central. The full complex linear group
+  fixes the center by the invariant comparison in (2.1).
+\end{proof}
+
+\begin{theorem}[Quadratic equation on the original action]
+  \label{thm:jams_quadratic_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.ideal_scalar_action, BMSZ.Theory.Paper.JAMS.quadratic_scalar}
+  \leanok
+  For any complex vector space $V$ with an enveloping action
+  $d$ satisfying the annihilator test of (2.2) at $l$,
+  one has $d(C)v=c(l)v$ for every $v\in V$. This includes
+  matrix size zero and has no finiteness hypothesis on $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The proper maximal stable ideal in the test contains the
+  kernel of (2.1). Apply its annihilation property to
+  $C-c(l)$ from Lemma~\ref{lem:jams_casimir_weight}.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet

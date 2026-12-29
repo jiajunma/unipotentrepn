@@ -28,6 +28,12 @@ $$
 $$
 The argument works more generally if $\mathfrak p_D=0$ at all relevant joint points, since the only missing skew block is then zero in the required grading. We use only $d\le1$ in (K).
 
+The Lean proof of [#390](https://github.com/jiajunma/unipotentrepn/issues/390) gives a criterion even without a nondegenerate image. For $g=f^*$ choose an inner inverse $q$ satisfying $gqg=g$ and write $r=qg$. For every skew $A$ put $b=Aq-\frac12 r^*Aq$. Then
+$$
+ Q(z,dy_f(b)y)=Q(z,Ay)-Q((1-r)z,A(1-r)y).
+$$
+Thus [the exact obstruction](../../../CombUnipotent/AC/DifferentialImage.lean) is the restriction of $(z,y)\mapsto Q(z,Ay)$ to $D\times D$. In normalized gradings the [averaging operator](../../../CombUnipotent/AC/PolarDifferential.lean) sends $b$ to $(b-S_VbS_W)/2$. For [small excess](../../../CombUnipotent/AC/SmallExcess.lean), the target shape and just the **upper** rank inequalities on the source imply the direct sum $V=\operatorname{im} f\oplus D$. If $D=\mathbf C u$, write $Au=fx+cu$. Then $Q(Au,u)=Q(u,Au)=cQ(u,u)$, so both terms vanish by skewness. This proof includes $u=0$. The formal surjectivity result ends at the differential. K2 still requires the local algebra on modules.
+
 ## K2. Exactness at the top for arbitrary nilpotent layers
 
 Fix a point $x_0$ of the target top and choose a product $q$ of minors of the powers of $x$ nonzero there, certifying every required lower bound $r_j$. Use $q=1$ for a vacuous list. In the inverse image of $\{q\ne0\}$ the condition $y\in\overline{\mathcal O'}$ forces the exact target shape by J1. All closed points there with $y$ in the source support satisfy K1. If there are none, every module below supported on that inverse image vanishes there by the maximal ideal test.
@@ -73,7 +79,15 @@ The kernel of the map in (K3) before localization is the image of $T$ in $H/tH$.
 
 For a test of the hypothesis take two one-dimensional spaces and the identity differential, with source in filtration degree $1$ and target in degree $0$. Its symbol is zero. The symbol cokernel is a line while the filtered cokernel is zero. The first homology of the symbol complex with $C_2=0$ is precisely the missing line.
 
+**Verified filtered statement.** [AC38](../VERIFICATION.md) implements this argument in [fourteen modules](../../src/chapters/ac_local_strictness.tex). The [filtration](../../../CombUnipotent/AC/LaurentLevels.lean) need not be bounded below. Its symbol quotient has the [coefficient test](../../../CombUnipotent/AC/LaurentSymbols.lean) $x_n\in F_{n-1}$ for vanishing. For the [projection](../../../CombUnipotent/AC/FilteredArrow.lean) we use the images of the original levels in the actual cokernel. [Its kernel on Rees terms](../../../CombUnipotent/AC/ImageSaturation.lean) is the saturation of the boundaries. The [connecting map](../../../CombUnipotent/AC/FirstSymbolHomology.lean) has image exactly $T_1$.
+
+For [the local isomorphism](../../../CombUnipotent/AC/SymbolLocalization.lean) the input on symbols is linearity of the three induced maps, additive generation by symbols of [homogeneous operators](../../../CombUnipotent/AC/FilteredOperators.lean) and exactness in the middle after localization. Indeed a filtered representative of degree $r$ acts from the coefficient at $n-r$ to that at $n$ and commutes with $d$ by hypothesis. Every element of the associated graded ring is a finite sum of such symbols. The weaker version only needs lifts of elements in $S$. If $dz=t^{n+1}x$, choose $s$ killing the class of $z$ in symbol homology. Its lifted action sends $t^n x$ into the boundaries. Apply [induction](../../../CombUnipotent/AC/ShiftDenominators.lean) to the lifted translate of $x$ and multiply the symbol denominators. A lift of a class in the comparison kernel can first be adjusted by a multiple of $t$ so that it maps to zero in $L(Q)$. This uses the surjectivity just proved.
+
+The result gives a linear equivalence over $S^{-1}B$ on the stated fractions. The [unlocalized map](../../../CombUnipotent/AC/SymbolCokernel.lean) is equivariant, also for operators changing the polynomial coordinates. The [offset calculation](../../../CombUnipotent/AC/DegreeShift.lean) applies to any two consecutive raising maps and to both Fock parities. In the [one-step test](../../../CombUnipotent/AC/ZeroPrincipal.lean), delay the source of the identity on a nonzero ring by one level. The original map is onto. Its symbol is zero and the image of the constant one represents a nonzero kernel class. Applying the criterion in K4 requires proving the actual symbol exactness of that complex.
+
 ## K4. Three terms suffice for the full algebraic lift
+
+The separate Lean obligations are [the relative complex and its cokernel](https://github.com/jiajunma/unipotentrepn/issues/403), [the comparison of the two index conventions](https://github.com/jiajunma/unipotentrepn/issues/392) and [the two principal operators on the unquotiented tensor product](https://github.com/jiajunma/unipotentrepn/issues/404). They precede the calculation in compact coinvariants and the application of K2.
 
 For the second assertion in (K), put $M=\operatorname{gr} E$ for a good filtration of $E$, and let $P=\mathbf C[X]\otimes_{\mathbf C} E$ with the vacuum twist in its compact action. For $B\in\mathfrak p_V$ write $\partial_B$ for the **diagonal** Lie action on $P$ in V5. Use the three terms
 $$

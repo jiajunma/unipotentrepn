@@ -1,0 +1,74 @@
+\chapter{The source differential at small excess}
+\label{chap:ac_small_excess}
+
+For the local equality question write $P,Q$ for the forms on the
+target $W$ and source $V$ of a classical Howe pair. For
+$f:W\to V$ set $g=f^*$, $D=\ker g$ and $y(f)=ff^*$.
+
+\begin{lemma}[Image on full Hom]
+  \label{lem:ac_differential_image}
+  \lean{BMSZ.AC.SourceMoment.VanishingBlock, BMSZ.AC.SourceMoment.pairing}
+  \lean{BMSZ.AC.SourceMoment.missing, BMSZ.AC.SourceMoment.lift}
+  \lean{BMSZ.AC.SourceMoment.image_iff}
+  \leanok
+  \uses{lem:moment_polar_exact}
+  For every skew $A$ on $V$ there exists $b:W\to V$ with
+  $d y_f(b)=bg+fb^*=A$ if and only if
+  $Q(z,Ay)=0$ for $z,y\in D$. The form restricted to $D$ may be
+  degenerate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The opposite symmetry types give
+  $Q(z,d y_f(b)y)=Q(z,bgy)-Q(bgz,y)$, proving necessity.
+  Choose $q:W\to V$ with $gqg=g$, put $r=qg$ and take
+  $b=Aq-\frac12r^*Aq$. Substitution gives
+  \[
+   Q(z,d y_f(b)y)=Q(z,Ay)-Q((1-r)z,A(1-r)y).
+  \]
+  The second term is zero since $g(1-r)=0$. In particular the
+  projection $r$ need not be self-adjoint.
+\end{proof}
+
+\begin{lemma}[Corrected fixed spaces]
+  \label{lem:ac_polar_differential}
+  \lean{BMSZ.AC.SourceMoment.flip, BMSZ.AC.SourceMoment.at_flip}
+  \lean{BMSZ.AC.SourceMoment.average, BMSZ.AC.SourceMoment.polar_image_iff}
+  \leanok
+  \uses{lem:ac_differential_image}
+  For polarized $f$ and $A\in\mathfrak p_V$ the same criterion is
+  equivalent to the existence of a polarized preimage.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the normalized gradings $S_V,S_W$ of A02 the adjoint $g$
+  commutes with the gradings. If $b$ lifts $A$, pair the differential
+  at $-S_V b S_W$ with $z,y$. Moving the two gradings across the
+  form gives $-d_V Q(S_Vz,A S_Vy)=Q(z,Ay)$ because $A$ anticommutes
+  with $S_V$ and $d_V^2=1$. Average $b$ and $-S_V b S_W$. This
+  average belongs to the polarization and still lifts $A$.
+\end{proof}
+
+\begin{theorem}[Surjectivity over a regular target orbit]
+  \label{thm:ac_small_excess}
+  \lean{BMSZ.AC.SourceMoment.line, BMSZ.AC.SourceMoment.excess}
+  \lean{BMSZ.AC.SourceMoment.small_excess}
+  \leanok
+  \uses{lem:ac_polar_differential,thm:ac_reduction,thm:ac_image}
+  Suppose the descent is regular, the target moment is in the target
+  orbit and the source moment is in the descended closure. If the
+  source dimension exceeds the target rank by at most one then the
+  source differential is onto the skew algebra. At a polarized point
+  it is onto $\mathfrak p_V$ from the polarization.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The upper rank inequalities and regularity give
+  $\ker f=\ker(f^*f)$. Thus $V=\operatorname{im}f\oplus D$, and
+  rank-nullity for $g,f,f^*f$ gives
+  $\dim D=\dim V-\operatorname{rank}(f^*f)$. Take a generator
+  $u$ of $D$, allowing $u=0$. Write $Au=fx+cu$. Pairing with $u$
+  in either order gives $cQ(u,u)$. Skewness forces this scalar to
+  vanish. Every pair in $D$ is a pair of multiples of $u$, so the
+  preceding two lemmas apply.
+\end{proof}
