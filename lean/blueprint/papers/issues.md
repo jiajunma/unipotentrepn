@@ -49,6 +49,16 @@ statement and a check of its hypotheses at each use.
 | RF | P2 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | State the background results on real forms, Arthur packets and canonical quotients | — |
 | EE | P2 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Verify the paper examples and the recursive outputs in Lean | — |
 
+## Smooth theta lifts
+
+The [proof of the integral quotients](../../CombUnipotent/Analysis/ThetaRadical.lean)
+in [#2](https://github.com/jiajunma/unipotentrepn/issues/2) uses the two
+ascending chain conditions on the full lifts and the reduced pairing.
+For [#26](https://github.com/jiajunma/unipotentrepn/issues/26) the remaining
+step is the descending chain condition on the ordinary Hausdorff quotient
+before taking either radical. The [Howe work plan](HOWE.md) separates this
+from the irreducible graph assertion.
+
 ## External proof obligations for Counting
 
 The names refer to the [continuation and annihilator variety modules](../../CombUnipotent/Annihilator). The verification ledger records the completed scope. A proof of a registered statement should replace the projection in all applications.
