@@ -1,0 +1,97 @@
+\chapter{Noetherianity from the special fibre}
+\label{chap:ac_noetherian}
+
+Let $B$ be a ring with a grading by the natural numbers. Let $t$ be a
+central regular element of degree one and let $p:B\to A$ be a surjection
+onto a commutative Noetherian ring with kernel $tB$. In the application,
+$B$ is the Rees algebra and the same grading is used for saturation.
+
+\begin{lemma}[The degree projections]
+  \label{lem:ac_positive_grading}
+  \lean{BMSZ.AC.Saturation.Pieces, BMSZ.AC.Saturation.Pieces.Homogeneous}
+  \lean{BMSZ.AC.Saturation.Pieces.bounded, BMSZ.AC.Saturation.Pieces.mul_piece}
+  \lean{BMSZ.AC.Saturation.Pieces.mul_small, BMSZ.AC.Saturation.Pieces.vanish}
+  \lean{BMSZ.AC.Saturation.Pieces.shift, BMSZ.AC.Saturation.Pieces.shift_pow}
+  \lean{BMSZ.AC.Saturation.Pieces.degrees}
+  \leanok
+  \uses{lem:ac_degree_cut}
+  Let $x_i$ denote the $i$-th homogeneous part. Then
+  $(a_i x)_{i+j}=a_i x_j$ and $(a_i x)_k=0$ for $k<i$. In particular
+  $(t^k x)_{d+k}=t^k x_d$. The projections thus give the degree data
+  used in the saturation argument for any homogeneous two-sided ideal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $x$ as a finite sum of its homogeneous parts. Degree additivity
+  and orthogonality select the indicated summand, or give zero if there
+  is none. Set $a_i=t$ and iterate.
+\end{proof}
+
+\begin{lemma}[Leading terms of an arbitrary left ideal]
+  \label{lem:ac_leading_ideal}
+  \lean{BMSZ.AC.Saturation.Pieces.possible, BMSZ.AC.Saturation.Pieces.leading}
+  \lean{BMSZ.AC.Saturation.Pieces.homogeneous_mul, BMSZ.AC.Saturation.Pieces.initial}
+  \lean{BMSZ.AC.Saturation.Pieces.initial_mono, BMSZ.AC.Saturation.Pieces.initial_homogeneous}
+  \lean{BMSZ.AC.Saturation.Pieces.of_initial}
+  \leanok
+  \uses{lem:ac_positive_grading}
+  The homogeneous left ideal $\mathrm{in}(L)$ in degree $d$ consists of
+  the parts $x_d$ of elements $x\in L$ supported in degrees at most $d$.
+  The construction preserves inclusions and detects equality under inclusion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  These parts are closed under addition and subtraction. To multiply
+  by a homogeneous element of degree $i$, multiply the representative
+  by it. This raises the degree bound by $i$ and gives the required
+  term. Now sum over the degrees of any multiplier. If $L\subseteq M$
+  and the leading ideals agree, the highest component of $x\in M$ has
+  a representative in $L$ of at most the same degree. Subtract this
+  representative and apply induction on the degree bound.
+\end{proof}
+
+\begin{lemma}[The images of the colon ideals]
+  \label{lem:ac_colon_images}
+  \lean{BMSZ.AC.Saturation.SpecialFibre.colonImage, BMSZ.AC.Saturation.SpecialFibre.colon_mono}
+  \lean{BMSZ.AC.Saturation.SpecialFibre.colon_step, BMSZ.AC.Saturation.Pieces.colon_parts}
+  \lean{BMSZ.AC.Saturation.Pieces.of_colons}
+  \leanok
+  \uses{lem:ac_positive_grading,thm:ac_nilpotent_torsion}
+  For a left ideal $H$ put $J_k(H)=p(\{x:t^k x\in H\})$.
+  These ideals increase with $H$ and $k$. If $H\subseteq K$ with $H$
+  homogeneous and $J_k(H)=J_k(K)$ for every $k$, then $H=K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Centrality of $t$ and surjectivity of $p$ give the ideal property.
+  Assume $t^k x\in K$. We prove $t^k x_d\in H$ by induction on $d$,
+  allowing arbitrary $k$. Choose $y$ with $p(x)=p(y)$ and $t^k y\in H$.
+  Then $t^k y_d\in H$ and $x-y=tu$ with $t^{k+1}u\in K$.
+  There is no error in degree zero. For $d>0$ the error after multiplying
+  by $t^k$ is $t^{k+1}u_{d-1}$, which belongs to $H$ by induction.
+  Sum over $d$ at $k=0$.
+\end{proof}
+
+\begin{theorem}[Both Noetherian conditions]
+  \label{thm:ac_noetherian_fibre}
+  \lean{BMSZ.AC.Saturation.uniform_colons}
+  \lean{BMSZ.AC.Saturation.Parameter.opposite, BMSZ.AC.Saturation.SpecialFibre.opposite}
+  \lean{BMSZ.AC.Saturation.Pieces.opposite}
+  \lean{BMSZ.AC.Saturation.left_noetherian, BMSZ.AC.Saturation.noetherian_of_fibre}
+  \leanok
+  \uses{lem:ac_leading_ideal,lem:ac_colon_images}
+  Under the stated hypotheses $B$ is left and right Noetherian.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For an ascending chain $L_n$ of left ideals consider
+  $J_k(\mathrm{in}(L_n))$. The diagonal stabilizes from some index $N$
+  by Noetherianity of $A$. When $n,k\ge N$, comparison with the diagonal
+  at $N$ and at $\max(n,k)$ proves constancy. For each of the finitely
+  many $k<N$ choose an index of stabilization in $n$. A common bound
+  therefore works for all $k$. The two preceding lemmas give stabilization
+  of the leading ideals and of the original chain. In the opposite ring
+  the projections still define a grading by commutativity of addition
+  of degrees. Centrality gives regularity on the other side and the same
+  commutative reduction applies. This proves the assertion for right ideals.
+\end{proof}
