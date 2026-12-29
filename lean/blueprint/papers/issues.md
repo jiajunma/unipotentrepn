@@ -99,6 +99,13 @@ applies the result to both inputs of the pairing. The
 [Howe work plan](HOWE.md) separates closure from the graph in
 [#27](https://github.com/jiajunma/unipotentrepn/issues/27).
 
+For [compact sources](../../CombUnipotent/Howe/CompactIntegral.lean)
+the two lift projections have the same kernel. Each such step in
+[the actual recursion](../../CombUnipotent/Howe/CompactRow.lean) gives
+unitarity and the growth order of Theorem 10.9. See [#170](https://github.com/jiajunma/unipotentrepn/issues/170)
+and [#179](https://github.com/jiajunma/unipotentrepn/issues/179) for
+the fixed vector test and its first application.
+
 [Degree zero](../../CombUnipotent/Howe/VacuumGraph.lean) in
 [#105](https://github.com/jiajunma/unipotentrepn/issues/105) gives
 continuous multiplicity one for simple sources containing the inverse
@@ -219,6 +226,8 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HTW | P1 | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) | Construct the smooth theta tower with faithful labels for all classical covers | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#66](https://github.com/jiajunma/unipotentrepn/issues/66), [#65](https://github.com/jiajunma/unipotentrepn/issues/65) |
 | HIC | P1 | [#173](https://github.com/jiajunma/unipotentrepn/issues/173) | Prove Przebinda’s central character transfer on the real oscillator rows of JAMS 10.7 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | HTR | P1 | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) | Realize the six smooth recursions of JAMS (3.16) on the actual groups | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) |
+| HCS | P1 | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) | Identify the full and integral smooth theta lifts for compact sources | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) |
+| HTO | P1 | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) | Prove nonvanishing, unitarity, decay and simplicity of the one-row smooth theta lifts | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
 | ACD | P1 | [#52](https://github.com/jiajunma/unipotentrepn/issues/52) | Realize the five classical row changes by skew nilpotent specializations | — |

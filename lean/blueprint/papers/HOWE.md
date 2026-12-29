@@ -213,6 +213,28 @@ input character. For a simple preceding row,
 [every nonzero unitarizable quotient is simple](../../CombUnipotent/Howe/SmoothRowHead.lean).
 The latter result is the Howe implication in the proof on JAMS p. 74.
 
+## Compact source and the row bound
+
+For [#170](https://github.com/jiajunma/unipotentrepn/issues/170)
+the [Haar section](../../CombUnipotent/Howe/CompactSourceSplit.lean)
+identifies the full lift with the fixed tensors. Interpolation in
+the given contragredient shows that these tensors are separated by
+the [integral pairing](../../CombUnipotent/Howe/CompactSourceKernel.lean).
+All choices of Haar measure give the same kernel. A compact smooth source
+is finite dimensional, including when it is reducible. Summing the
+inner products of the oscillator coordinates gives a continuous
+[positive invariant form](../../CombUnipotent/Howe/CompactSourceUnitary.lean)
+on the full quotient.
+
+Compactness is equivalent to [real rank zero](../../CombUnipotent/Howe/CompactRank.lean).
+All real exponents work on the source. A sufficiently large one makes
+the loss in the corrected Proposition 6.12 vanish. Thus the
+[actual twisted row](../../CombUnipotent/Howe/CompactRow.lean) is
+unitarizable and has the order of Theorem 10.9 whenever its source
+is compact. For a simple predecessor, a [nonzero fixed vector](../../CombUnipotent/Howe/CompactFixed.lean)
+suffices for simplicity. The application to one row is tracked in
+[#179](https://github.com/jiajunma/unipotentrepn/issues/179).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
