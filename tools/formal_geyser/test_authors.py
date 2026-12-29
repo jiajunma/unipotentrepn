@@ -45,6 +45,19 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(counts["GPT"], dict(proof_lines=1, takeovers=1, theorems=1))
         self.assertEqual(counts["all"]["proof_lines"], 2)
 
+    def test_jams_scope(self):
+        path = self.root / "lean/CombUnipotent/Theory/JAMSExample.lean"
+        path.parent.mkdir()
+        path.write_text(TEXT.replace("BMSZ.Counting.Analytic", "BMSZ.Theory.Paper.JAMS.Family"))
+        row = dict(self.row(), module="CombUnipotent.Theory.JAMSExample",
+                   declaration="BMSZ.Theory.Paper.JAMS.Family.first")
+        self.assertEqual(authors.audit([row], root=self.root)["Kimi"]["theorems"], 1)
+        for wrong in (dict(row, module=self.row()["module"]),
+                      dict(row, declaration=self.row()["declaration"]),
+                      dict(row, module="CombUnipotent.Theory.PaperTheorem")):
+            with self.assertRaisesRegex(ValueError, "Unexpected module"):
+                authors.audit([wrong], root=self.root)
+
     def test_rejects_tampering(self):
         row = self.row()
         for rows in [[row, row], [dict(row, first_client="codex")], [dict(row, proof_lines=90)],
