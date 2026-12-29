@@ -3235,6 +3235,11 @@ import CombUnipotent.Annihilator.CompactLift
 import CombUnipotent.Annihilator.CompactRestrict
 import CombUnipotent.Annihilator.CompactExtension
 import CombUnipotent.Annihilator.AllCompactTests
+import CombUnipotent.Annihilator.CompactFactor
+import CombUnipotent.Annihilator.CompactLayer
+import CombUnipotent.Annihilator.LayerAdmissible
+import CombUnipotent.Annihilator.LayerRecovery
+import CombUnipotent.Annihilator.PairDetection
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
