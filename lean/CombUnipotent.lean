@@ -3049,6 +3049,8 @@ import CombUnipotent.Annihilator.RootStringStep
 import CombUnipotent.Annihilator.RootStringWeight
 import CombUnipotent.Annihilator.RootStringTop
 import CombUnipotent.Annihilator.RootStringFull
+import CombUnipotent.Annihilator.StringStability
+import CombUnipotent.Annihilator.ReverseString
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
