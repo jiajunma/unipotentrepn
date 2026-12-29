@@ -1160,6 +1160,12 @@ import CombUnipotent.Symmetric.MarkedLineScalars
 import CombUnipotent.Symmetric.MarkedLineDifferential
 import CombUnipotent.Symmetric.MarkedLineLength
 import CombUnipotent.Symmetric.MarkedLineDiagonal
+import CombUnipotent.Symmetric.MarkedShiftDefinition
+import CombUnipotent.Symmetric.MarkedShiftPositive
+import CombUnipotent.Symmetric.MarkedShiftPullback
+import CombUnipotent.Symmetric.MarkedShiftCoordinates
+import CombUnipotent.Symmetric.MarkedShiftLinear
+import CombUnipotent.Symmetric.MarkedShiftSheets
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
