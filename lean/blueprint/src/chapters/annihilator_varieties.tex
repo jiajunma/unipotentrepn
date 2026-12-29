@@ -1229,3 +1229,105 @@
   the regular variety lies in $S$. The other inclusion
   follows from the single-point criterion.
 \end{proof}
+
+\subsection{Recovering a projective summand}
+
+\begin{definition}[Block splittings]
+  \label{def:av_splitting}
+  \lean{BMSZ.LocalAssumptions.VermaTop, BMSZ.LocalAssumptions.ProjectiveHigh, BMSZ.LocalAssumptions.ProjectiveReal, BMSZ.Counting.Continuation.AV.Points, BMSZ.Counting.Continuation.AV.Standards.TopColumn, BMSZ.Counting.Continuation.AV.Standards.multiplicity, BMSZ.Counting.Continuation.AV.Standards.Splits, BMSZ.Counting.Continuation.AV.Standards.HighestSplitting, BMSZ.Counting.Continuation.AV.Standards.SimultaneousSplitting, BMSZ.LocalAssumptions.VermaTop.top, BMSZ.LocalAssumptions.ProjectiveHigh.decomposition, BMSZ.LocalAssumptions.ProjectiveReal.simultaneous}
+  \leanok
+  \uses{lem:av_matrix,def:av_composition}
+  Fix a dominant input $\nu$ and a regular dominant output $\eta$
+  in the same coset $\Lambda$. Let $S=W\nu\cap\Lambda$.
+  For a finite tensor $F$ put
+  $n(F,y)=[F\otimes L(y):L(\eta)]$.
+  The highest weight splitting asks for matrices $E_y$ over the
+  enveloping algebra giving image classes $a_y(X)$ with
+  \[
+    [\operatorname{pr}_{\eta}(F\otimes X)]
+      =\sum_{y\in S}n(F,y)a_y(X)
+  \]
+  for every simple input of central character $\nu$.
+  The simultaneous version requires the same matrices for real pairs,
+  with classes taken in the real Grothendieck group.
+  These are Bernstein--Gelfand inputs \#86 and \#87.
+  They concern modules individually. One uses the adjoints of the
+  projective functors from the regular block, tested on $M(\eta)$.
+  Compatibility with the full compact action is part of \#87.
+  A separate input \#85 says that
+  $[M(\xi):L(\eta)]=\delta_{\xi,\eta}$.
+\end{definition}
+
+\begin{lemma}[Two finite matrices]
+  \label{lem:av_tensor_column}
+  \lean{BMSZ.Counting.Continuation.AV.SeparatingRows, BMSZ.Counting.Continuation.AV.sum_delta, BMSZ.Counting.Continuation.AV.weightSum_coord, BMSZ.Counting.Continuation.AV.sum_hits, BMSZ.Counting.Continuation.AV.sum_over_labels, BMSZ.Counting.Continuation.AV.SeparatingRows.kernel, BMSZ.Counting.Continuation.AV.cancel_rows, BMSZ.Counting.Continuation.AV.cancel_classes, BMSZ.Counting.Continuation.AV.Standards.pointLabel, BMSZ.Counting.Continuation.AV.Standards.point_injective, BMSZ.Counting.Continuation.AV.Standards.factor_label, BMSZ.Counting.Continuation.AV.Standards.verma_points, BMSZ.Counting.Continuation.AV.Standards.top_read, BMSZ.Counting.Continuation.AV.Standards.weight_entry, BMSZ.Counting.Continuation.AV.Standards.tensor_column}
+  \leanok
+  \uses{def:av_splitting,def:av_character_inputs}
+  Assume root geometry, the central orbit theorem,
+  the highest weight character results, linkage and \#85.
+  With $d(z,y)=[M(z):L(y)]$ one has
+  \[
+    w(F,z):=\dim F_{\eta-z}
+       =\sum_{y\in S} n(F,y)d(z,y).
+  \]
+  If the rows $w(F,-)$ separate vectors, the rows $n(F,-)$
+  determine any vector of classes indexed by $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the $L(\eta)$ coefficient in $F\otimes M(z)$.
+  The tensor formula and the top column give $w$.
+  All composition factors of $M(z)$ lie in $S$ by linkage
+  and equality of central characters. Expanding first gives
+  the other expression. Now $w=n d^{\mathsf t}$ as operators.
+  Injectivity of $w$ implies that of $d^{\mathsf t}$,
+  hence its surjectivity by finite dimensionality and then
+  the injectivity of $n$. Apply this in each simple coordinate.
+  The square matrix here is indexed by distinct weights in $S$.
+\end{proof}
+
+\begin{lemma}[Separating the output]
+  \label{lem:av_separating}
+  \lean{BMSZ.Counting.Continuation.AV.Points.index, BMSZ.Counting.Continuation.AV.Points.exists_points, BMSZ.Counting.Continuation.AV.Points.mem, BMSZ.Counting.Continuation.AV.Points.separated, BMSZ.Counting.Continuation.AV.Points.separate_rows, BMSZ.Counting.Continuation.AV.Tensors.count_translate, BMSZ.Counting.Continuation.AV.Products.project_tensor, BMSZ.Counting.Continuation.AV.Flag.Roots.strictly_dominant, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular_ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.auxiliary}
+  \leanok
+  \uses{lem:av_two_shifts,lem:av_dominance,thm:av_invariant}
+  Assume root geometry, the central orbit theorem and virtual
+  orbit characters. One can choose $\eta$ regular dominant
+  with the rows $w$ separating. For a coherent family $\Psi$,
+  at every regular output one has
+  \[
+    \operatorname{pr}_{\eta}(F\otimes\Psi(\nu))=
+    \sum_{g\in W_\Lambda} w(F,g\nu)\Psi(g^{-1}\eta).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move a regular dominant weight along a regular dominant
+  lattice ray. Each unwanted coincidence between two ambient
+  Weyl orbits of differences excludes at most one step.
+  Use a virtual orbit sum for each remaining difference.
+  For the formula, project the coherence identity. Regularity
+  makes the hits $g^{-1}\eta-\nu$ distinct. Their multiplicities
+  are the displayed weight counts by Weyl invariance.
+  All elements of the coset stabilizer occur even at singular input.
+\end{proof}
+
+\begin{lemma}[Coherent formula for the individual images]
+  \label{lem:av_projective_value}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.testAt, BMSZ.Counting.Continuation.AV.combine_projected, BMSZ.Counting.Continuation.AV.Standards.testAt_val, BMSZ.Counting.Continuation.AV.Standards.projective_value}
+  \leanok
+  \uses{lem:av_tensor_column,lem:av_separating,def:av_splitting}
+  Under the preceding character inputs and the indicated block
+  splitting, suppose $\Psi(\nu)=[X]$ is simple. For each $y\in S$
+  the class $a_y(X)$ is the evaluation at the separating $\eta$ of
+  \[
+     \sum_{g\in W_\Lambda} d(g\nu,y)\, g\Psi.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the two-matrix identity into the full stabilizer
+  sum, interchange the sums, and compare with the splitting.
+  Cancel $n$ in the basis of the category in question.
+  Only the computation of $n d^{\mathsf t}$ uses highest weights.
+\end{proof}

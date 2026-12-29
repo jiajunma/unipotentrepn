@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 73 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 76 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -120,6 +120,9 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TADD | P1 | [#70](https://github.com/jiajunma/unipotentrepn/issues/70) | Prove additivity of the rank one Euler class along a Verma filtration by simples | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
 | TVCH | P1 | [#71](https://github.com/jiajunma/unipotentrepn/issues/71) | Compute the twisted Verma character after localization at one root | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
 | DUF | P1 | [#72](https://github.com/jiajunma/unipotentrepn/issues/72) | Prove the highest weight realization of primitive ideals over a character | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
+| TOPV | P1 | [#85](https://github.com/jiajunma/unipotentrepn/issues/85) | Isolate a regular dominant head in the Verma composition matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#44](https://github.com/jiajunma/unipotentrepn/issues/44) |
+| BGH | P1 | [#86](https://github.com/jiajunma/unipotentrepn/issues/86) | Split projected tensor actions on the highest weight block by common matrices | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#36](https://github.com/jiajunma/unipotentrepn/issues/36) |
+| BGR | P1 | [#87](https://github.com/jiajunma/unipotentrepn/issues/87) | Use the same projected tensor summands on highest weight and Harish-Chandra modules | [#86](https://github.com/jiajunma/unipotentrepn/issues/86), [#42](https://github.com/jiajunma/unipotentrepn/issues/42) |
 
 ## Real Howe duality
 

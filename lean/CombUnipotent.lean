@@ -2679,6 +2679,7 @@ import CombUnipotent.Annihilator.WallOrder
 import CombUnipotent.Annihilator.SingularAV
 import CombUnipotent.Annihilator.Generators
 import CombUnipotent.Annihilator.Invariant
+import CombUnipotent.Annihilator.ProjectiveValue
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
