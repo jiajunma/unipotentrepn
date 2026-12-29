@@ -425,6 +425,16 @@ occurs in [normalized induction](../../CombUnipotent/Howe/PrescribedInduction.le
 [doubling and the marked calculation](../../CombUnipotent/Howe/PrescribedDoubling.lean)
 and the [actual integral steps](../../CombUnipotent/Howe/PrescribedRows.lean).
 
+For [#270](https://github.com/jiajunma/unipotentrepn/issues/270),
+[bounded extensions](../../CombUnipotent/Howe/HilbertOrbit.lean)
+are [jointly continuous](../../CombUnipotent/Howe/HilbertJoint.lean).
+The [inverse adjoint](../../CombUnipotent/Howe/HilbertAdjoint.lean)
+realizes the action on the prescribed dual image. The
+[Riesz comparison](../../CombUnipotent/Howe/HilbertRiesz.lean)
+transports the real mixed derivatives. The resulting
+[two linear models](../../CombUnipotent/Howe/HilbertModel.lean)
+satisfy the same local hypotheses.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
