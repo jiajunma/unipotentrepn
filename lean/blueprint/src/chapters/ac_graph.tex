@@ -1,0 +1,116 @@
+\chapter{First homology of the graph}
+\label{chap:ac_graph}
+
+Let $k$ be a field and $R=k[t_i:i\in I]$, with $I$ arbitrary,
+possibly empty. Suppose $M$ is any $R$-module and $A$ a commutative
+$R$-algebra, with the compatible $k$-structures. Put
+$U_A=A\otimes_k M$. Let $E_i$ denote the inclusion of the $i$th
+summand of a direct sum. Only finite sums occur below.
+
+\begin{lemma}[The pair relations]
+  \label{lem:ac_graph_relations}
+  \lean{BMSZ.AC.Graph.first, BMSZ.AC.Graph.second}
+  \lean{BMSZ.AC.Graph.first_single, BMSZ.AC.Graph.second_single}
+  \lean{BMSZ.AC.Graph.Relations, BMSZ.AC.Graph.pair}
+  \lean{BMSZ.AC.Graph.pair_relation, BMSZ.AC.Graph.complex}
+  \lean{BMSZ.AC.Graph.exact_of_difference}
+  \lean{BMSZ.AC.Graph.step, BMSZ.AC.Graph.step_tmul}
+  \lean{BMSZ.AC.Graph.step_commute, BMSZ.AC.Graph.step_complex}
+  \leanok
+  Write $D_i(a\otimes m)=a\otimes t_i m-t_i a\otimes m$. Define
+  \[
+    U_A^{(I\times I)}\xrightarrow{b_2} U_A^{(I)}
+         \xrightarrow{b_1}U_A,\qquad
+    b_2 E_{ij}u=E_iD_j u-E_jD_i u,\qquad b_1E_i u=D_i u .
+  \]
+  This is a complex. Write $Q_A=\operatorname{coker} b_2$ and
+  $B_i u=[E_i u]$. Exactness in the middle follows if an additive
+  map $\delta:U_A\to Q_A$ satisfies $\delta D_i=-B_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The operators commute on simple tensors, so $b_1b_2=0$.
+  The definition of $Q_A$ gives $B_iD_j=B_jD_i$. The displayed
+  test gives $\delta b_1 z=-[z]$ by adding the identities over the
+  support of $z$. This kills the class of each cycle.
+\end{proof}
+
+\begin{proposition}[Universal graph]
+  \label{prop:ac_graph_exact}
+  \lean{BMSZ.AC.Graph.commuting_eval, BMSZ.AC.Graph.extension_difference}
+  \lean{BMSZ.AC.Graph.vertical_eval}
+  \lean{BMSZ.AC.Graph.Pairs, BMSZ.AC.Graph.insert}
+  \lean{BMSZ.AC.Graph.insert_smul, BMSZ.AC.Graph.insert_difference}
+  \lean{BMSZ.AC.Graph.triangular, BMSZ.AC.Graph.triangular_apply}
+  \lean{BMSZ.AC.Graph.triangular_commute}
+  \lean{BMSZ.AC.Graph.difference, BMSZ.AC.Graph.difference_tmul}
+  \lean{BMSZ.AC.Graph.difference_step, BMSZ.AC.Graph.first_exact}
+  \leanok
+  \uses{lem:ac_graph_relations}
+  For $A=R$ the complex is exact in degree one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Put $v_i(m)=B_i(1\otimes m)$ in $Q_R$. Then
+  \[
+    v_i(t_jm)-t_j v_i(m)=v_j(t_im)-t_i v_j(m).
+  \]
+  It follows that the operators on $M\oplus Q_R$ given by
+  $T_i(m,q)=(t_i m,v_i(m)+t_iq)$ commute. Their generated
+  $k$-subalgebra is commutative, so substitution gives an algebra
+  homomorphism $T$ from $R$ to the endomorphism algebra.
+  Polynomial induction gives $T(r)(0,q)=(0,rq)$. Define
+  $\delta(r\otimes m)$ to be the second component of $T(r)(m,0)$.
+  Since $T(t_i r)=T(r)T_i$, subtraction gives
+  $\delta D_i(r\otimes m)=-r v_i(m)$. This is precisely the test
+  in Lemma~\ref{lem:ac_graph_relations}.
+\end{proof}
+
+\begin{lemma}[Evaluation]
+  \label{lem:ac_graph_augmentation}
+  \lean{BMSZ.AC.Graph.augment, BMSZ.AC.Graph.augment_tmul}
+  \lean{BMSZ.AC.Graph.augment_onto, BMSZ.AC.Graph.augment_step}
+  \lean{BMSZ.AC.Graph.reduce_tmul, BMSZ.AC.Graph.augment_exact}
+  \leanok
+  \uses{lem:ac_graph_relations}
+  The evaluation $U_R\to M$ sending $r\otimes m$ to $rm$ is onto
+  with kernel $\operatorname{im} b_1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The evaluation kills all graph relations. Conversely, modulo the
+  image one can move $t_i$ from the first factor to the second.
+  Polynomial induction, starting with the scalar balancing relation,
+  gives $[r\otimes m]=[1\otimes rm]$. Add these identities.
+\end{proof}
+
+\begin{theorem}[Scalar extension]
+  \label{thm:ac_graph_flat}
+  \lean{BMSZ.AC.Graph.family, BMSZ.AC.Graph.family_single}
+  \lean{BMSZ.AC.Graph.first_transport, BMSZ.AC.Graph.second_transport}
+  \lean{BMSZ.AC.Graph.flat_transport}
+  \lean{BMSZ.AC.Graph.change, BMSZ.AC.Graph.change_step}
+  \lean{BMSZ.AC.Graph.flat_exact}
+  \lean{BMSZ.AC.Graph.balance, BMSZ.AC.Graph.balance_tmul}
+  \lean{BMSZ.AC.Graph.balance_onto, BMSZ.AC.Graph.balance_exact}
+  \lean{BMSZ.AC.Graph.cokernel, BMSZ.AC.Graph.cokernel_tmul}
+  \leanok
+  \uses{prop:ac_graph_exact,lem:ac_graph_augmentation}
+  For every $A$ the cokernel of $b_1$ is $A\otimes_R M$ by the
+  formula $[a\otimes m]\mapsto a\otimes_R m$. If $A$ is flat over $R$,
+  then $\ker b_1=\operatorname{im} b_2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Tensor the universal graph over $R$ with $A$. The identification
+  $A\otimes_R U_R\simeq U_A$ sends $a\otimes(r\otimes m)$ to
+  $ra\otimes m$. It intertwines each $D_i$. Tensor products commute
+  with direct sums, so this identifies both arrows on each summand.
+  Right exactness gives the first assertion. Flatness preserves
+  exactness in the middle, proving the second.
+\end{proof}
+
+This computation takes place before compact coinvariants. It applies
+to nonreduced layers and at the flat localizations of
+Theorem~\ref{thm:ac_principal_flat} once the moment coordinates have
+been verified.

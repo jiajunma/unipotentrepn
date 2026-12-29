@@ -1,0 +1,89 @@
+\chapter{The half-neutral parameter on the six classical signatures}
+\label{chap:jams_parameters}
+
+In JAMS Table 2.1 and (2.1) we use the signature and dual partition already in
+the definition of the special action. Write $n$ for the dimension of the
+defining space and $m$ for the sum of the parts. Here the rows for the linear
+and unitary groups are treated separately.
+
+\begin{definition}[Functional on the Cartan]
+  \label{def:jn_form}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.cartanCoordinate, BMSZ.Theory.Paper.JAMS.Family.neutralFunctional, BMSZ.Theory.Paper.JAMS.Family.leadingPart}
+  \leanok
+  \uses{thm:jc_cartan}
+  Put $r=\lfloor n/2\rfloor$. For an integer list $l$ define
+  $\nu_l(H)=\sum_{i<r}(l_i/2)H_{ii}$ by linear combination of diagonal
+  evaluations, with missing entries set to zero. The leading part of a coordinate
+  vector keeps precisely the indices $i<r$.
+\end{definition}
+
+\begin{lemma}[Realization of independent tests]
+  \label{lem:jn_tests}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutralFunctional_apply, BMSZ.Theory.Paper.JAMS.Family.leadingPart_rev, BMSZ.Theory.Paper.JAMS.Family.leadingExtension}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.leading_coordinates, BMSZ.Theory.Paper.JAMS.Family.neutralFunctional_probe}
+  \leanok
+  \uses{def:jn_form, lem:jl_interval}
+  Every assignment to the first $r$ coordinates occurs on the Cartan. With a
+  single one at index $i<r$ and all other leading coordinates zero, the value of
+  $\nu_l$ is $l_i/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract the reflection of the leading part from itself. The difference changes
+  sign under reflection and hence gives a skew-adjoint diagonal. Its leading
+  entries are unchanged. Evaluate the linear combination, in which only the
+  indicated summand remains.
+\end{proof}
+
+\begin{proposition}[Recovery of the parameter]
+  \label{prop:jn_recover}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.half_entries_injective, BMSZ.Theory.Paper.JAMS.Family.neutralFunctional_injective}
+  \leanok
+  \uses{lem:jn_tests}
+  Two lists of length $r$ with equal functionals agree entry by entry.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluate at each test, cancel the factor $1/2$ and use injectivity of the
+  integer embedding into the complex numbers. The argument also applies at $r=0$.
+\end{proof}
+
+\begin{lemma}[Sizes for all six signatures]
+  \label{lem:jn_signature}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_neutral_size, BMSZ.Theory.Paper.JAMS.Family.classical_parameter_length, BMSZ.Theory.Paper.JAMS.Family.signature_classicalSize}
+  \leanok
+  \uses{def:jn_form}
+  Suppose the partition is a dual orbit of the given kind and $n$ is its
+  prescribed dimension. Then the form and size are admissible, and the doubled
+  parameter list has length $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In type B one has $n=m+1$ with $m$ even. In C and its quaternionic real form,
+  $m$ is odd and hence positive, so $n=m-1$ gives $n+1=m$ even when $n=0$. The
+  other rows, including the metaplectic cover, use $n=m$ with $m$ even. Thus
+  $\lfloor m/2\rfloor=r$. The signature conditions give even dimension for each
+  alternating form.
+\end{proof}
+
+\begin{theorem}[Evaluation in the defining relations]
+  \label{thm:jn_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_weight_split, BMSZ.Theory.Paper.JAMS.Family.classical_parameter_shift}
+  \leanok
+  \uses{lem:jn_signature, thm:jl_split}
+  At $l$ equal to the doubled neutral list, the scalar of the cyclic relations on
+  $H$ is
+  \[
+  \nu_l(H)-\frac12\sum_{(i,j)\in S}(H_{ii}-H_{jj}).
+  \]
+  The same identity holds for every list of the prescribed length.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the reflected sum formula to the underlying matrix. Its leading term is
+  the value of the functional by the coordinate expansion. The form and length
+  lemmas justify its use for the given orbit.
+\end{proof}
+
+This proves the parameter comparison of \#440. Identifying the second term with
+the half sum of the actual positive roots is required in \#449.
