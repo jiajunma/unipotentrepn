@@ -175,3 +175,98 @@ in the general theorems.
   of C-2.27 under the indicated hypotheses gives $2\cdot 4=8$.
   This step uses the representation theory recorded under C-2.27.
 \end{proof}
+
+\section{Descent on the printed bipartitions}
+
+\begin{lemma}[Shapes and real forms in the descent examples]
+  \label{lem:example_descent_data}
+  \lean{BMSZ.PaperExamples.M18, BMSZ.PaperExamples.B7, BMSZ.PaperExamples.D12, BMSZ.PaperExamples.descent_inputs}
+  \lean{BMSZ.PaperExamples.descent_special, BMSZ.PaperExamples.descent_signatures, BMSZ.PaperExamples.naive_examples}
+  \leanok
+  In the three examples below the dual inputs have good parity.
+  Each source has the special shape for its input. Each target,
+  before and after recoloring, has the special shape for the
+  diagram obtained by removing the first row. Their signatures are
+  respectively $(18,18)\to(14,15)$, $(10,5)\to(5,5)$
+  and $(11,13)\to(8,8)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows, lem:example_compare, thm:algorithm_inputs, thm:naive_unique}
+  \leanok
+  Apply the empty-selection column formulas to the three lists
+  and their tails. Compare cell sets with the rows below, and
+  count the letters in each diagram on the two sides. To obtain
+  the naive output, delete the indicated column and refill the
+  dots at the common positions. Surplus dots become $s$.
+\end{proof}
+
+\begin{lemma}[A-3.9, p.~18 and C-10.6, p.~68]
+  \label{lem:example_m_descent}
+  \lean{BMSZ.PaperExamples.mSource, BMSZ.PaperExamples.mTarget, BMSZ.PaperExamples.jams_3_9_counting_10_6}
+  \leanok
+  For $(8,6,6,6,4,4,2)$ the metaplectic source is
+  $(\bullet\bullet\bullet c/\bullet sc/sc/c,\ \bullet\bullet\bullet/\bullet rd/dd)$.
+  Both descents give
+  $(\bullet\bullet c/\bullet c/c,\ \bullet\bullet s/\bullet rd/dd,B^-)$.
+  The group in A is $\mathrm{O}(14,15)$ and the group in C is
+  $\mathrm{SO}(14,15)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_descent_data, thm:descent_colors, lem:checkedDescent}
+  \leanok
+  The $c$ in the first column on the left selects $B^-$.
+  The surviving dots have row lengths $2,1$. The last dot of
+  the first row on the right becomes $s$. Neither exceptional
+  recoloring applies to the metaplectic source.
+\end{proof}
+
+\begin{lemma}[A-3.11, p.~19]
+  \label{lem:example_b_descent}
+  \lean{BMSZ.PaperExamples.bSource, BMSZ.PaperExamples.bNaive, BMSZ.PaperExamples.bTarget, BMSZ.PaperExamples.b_corner, BMSZ.PaperExamples.jams_3_11}
+  \leanok
+  For $(4,4,4,2)$ the source $(\bullet c/c,\ \bullet r/rd,B^+)$
+  gives $(sc/c,\ r/d)$ by naive descent and $(sc/s,\ r/d)$
+  by descent. Both targets have metaplectic type.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_descent_data, thm:descent_colors, lem:checkedDescent}
+  \leanok
+  The left first column has height two. The right entry at
+  $(2,1)$ is $r$. Thus A-3.10 changes the lower $c$ on the left
+  to $s$ and leaves the right column unchanged.
+\end{proof}
+
+\begin{lemma}[A-3.13, p.~19 and C-10.7, p.~70]
+  \label{lem:example_d_descent}
+  \lean{BMSZ.PaperExamples.dSource, BMSZ.PaperExamples.dNaive, BMSZ.PaperExamples.dTarget, BMSZ.PaperExamples.d_corner, BMSZ.PaperExamples.jams_3_13_counting_10_7}
+  \leanok
+  For $(7,7,7,3)$ the source
+  $(\bullet\bullet/\bullet s/\bullet s/rc,\ \bullet\bullet/\bullet/\bullet,D)$
+  has group $\mathrm{O}(11,13)$ in A and $\mathrm{SO}(11,13)$ in C.
+  The naive target is $(\bullet/\bullet/\bullet/c,\ \bullet s/\bullet/\bullet,C)$.
+  The corrected target is $(\bullet/\bullet/\bullet/r,\ \bullet s/\bullet/\bullet,C)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_descent_data, thm:descent_colors, lem:checkedDescent}
+  \leanok
+  The first two column heights on the left are both four, and
+  the first on the right is three. The corrected interval in A01
+  is therefore $[4,4]$. The row there is $rc$, so the entire
+  interval passes the test of C, \S10.4. A-3.12 with this test
+  changes the final $c$ to $r$.
+\end{proof}
+
+\begin{corollary}[Exact locations of the two changes]
+  \label{cor:example_one_change}
+  \lean{BMSZ.PaperExamples.changes, BMSZ.PaperExamples.mem_changes, BMSZ.PaperExamples.single_changes}
+  \leanok
+  The left letters of naive and corrected descent differ precisely
+  at $(2,1)$ in A-3.11 and at $(4,1)$ in A-3.13 and C-10.7.
+\end{corollary}
+\begin{proof}
+  \uses{lem:example_b_descent, lem:example_d_descent}
+  \leanok
+  Compare the letters on the union of the cell sets. Each set of
+  differences is a singleton. At every other position outside
+  the union both functions return the dot.
+\end{proof}

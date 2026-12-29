@@ -23,17 +23,17 @@ are three different measures of progress.
 |---|---|---|---|
 | A-3.2 | Painted diagram example | Proved | [`jams_3_2`](../../CombUnipotent/PaperExamples/Hook.lean) |
 | A-3.4 | Painted bipartition example | Proved | [`jams_3_4`](../../CombUnipotent/PaperExamples/Hook.lean) |
-| A-3.9 | Naive descent example | Open | — |
-| A-3.11 | Recoloring in B | Open | — |
-| A-3.13 | Recoloring in D | Open | — |
+| A-3.9 | Naive descent example | Proved | [`jams_3_9_counting_10_6`](../../CombUnipotent/PaperExamples/Descent.lean) |
+| A-3.11 | Recoloring in B | Proved | [`jams_3_11`](../../CombUnipotent/PaperExamples/Descent.lean) |
+| A-3.13 | Recoloring in D | Proved | [`jams_3_13_counting_10_7`](../../CombUnipotent/PaperExamples/Descent.lean) |
 | A-12.4 | Unitary descent example | Open | — |
 | C-2.10 | Five-color painting example | Proved | [`counting_2_10`](../../CombUnipotent/PaperExamples/Rows.lean) |
 | C-2.14 | Unitary painting of signature (6,5) | Open | — |
 | C-2.23 | Primitive pairs and a C bipartition | Proved | [`counting_2_23`](../../CombUnipotent/PaperExamples/CountingPairs.lean) |
 | C-2.26 | B⁺ painting for SO(10,9) | Proved | [`counting_2_26`](../../CombUnipotent/PaperExamples/CountingPairs.lean) |
 | C-2.28 | Eight labels for Sp₄(ℝ) | Conditional | [`sp4_packet`](../../CombUnipotent/PaperExamples/Sp4Packet.lean) |
-| C-10.6 | Descent for Sp₃₆(ℝ) | Open | — |
-| C-10.7 | Descent for SO(11,13) | Open | — |
+| C-10.6 | Descent from the metaplectic cover of Sp₃₆(ℝ) | Proved | [`jams_3_9_counting_10_6`](../../CombUnipotent/PaperExamples/Descent.lean) |
+| C-10.7 | Descent for SO(11,13) | Proved | [`jams_3_13_counting_10_7`](../../CombUnipotent/PaperExamples/Descent.lean) |
 
 The papers share the calculations for A-3.9 and C-10.6, and for A-3.13 and
 C-10.7. Check each paper's group convention separately. A packet size
@@ -58,6 +58,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | R117 | cba8041 | 3 | 23 | Coset, external tensor and even-subgroup induction. |
 | R120 | 43feabf | 3 | 33 | Diagonal branches, diagram models and Counting 8.4. |
 | R121 | 3a0de85a | 2 | 11 | Finite test for paper paintings, JAMS 3.2 and 3.4 and Counting 2.10. |
+| R122 | 01895a6d | 2 | 13 | Counting 2.23, 2.26 and both parts of 2.28. The packet count is conditional. |
 
 The initial eight batches contain 748 distinct declarations, including 20
 matched statement specifications. The four projections are

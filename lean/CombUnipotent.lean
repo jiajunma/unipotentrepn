@@ -5000,3 +5000,4 @@ import CombUnipotent.PaperExamples.Rows
 import CombUnipotent.PaperExamples.Hook
 import CombUnipotent.PaperExamples.CountingPairs
 import CombUnipotent.PaperExamples.Sp4Packet
+import CombUnipotent.PaperExamples.Descent
