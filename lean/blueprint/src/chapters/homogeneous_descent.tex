@@ -1,0 +1,174 @@
+\chapter{Equivariant descent and the fibre at a point}
+\label{chap:homogeneous_descent}
+
+The groups in JAMS Section~4 use all finite ranks. We first work
+on the pullback to the acting group. The comparison of this
+presentation with locally trivial algebraic bundles on the original
+orbit requires a separate geometric argument. In particular, none
+of the calculations below uses a regular section of an orbit map.
+
+\begin{definition}[Transport and gluing]
+  \label{def:descent_datum}
+  \lean{BMSZ.Homogeneous.Poly, BMSZ.Homogeneous.Family, BMSZ.Homogeneous.pairCoords}
+  \lean{BMSZ.Homogeneous.Vec, BMSZ.Homogeneous.Datum}
+  \lean{BMSZ.Homogeneous.Datum.space, BMSZ.Homogeneous.Datum.transport}
+  \lean{BMSZ.Homogeneous.Datum.Hom, BMSZ.Homogeneous.Datum.Intertwiner}
+  \leanok
+  Write $G$ for the acting group with coordinates $r:G\to\mathbf C^I$,
+  and $U$ for the full stabilizer of a chosen point. A polynomial
+  family of linear maps is one whose value on each fixed vector
+  is a finite sum of vectors with polynomial coefficients in $r$.
+  On pairs we use both sets of coordinates. Choose a trivialization
+  upstairs with fibre $\mathbf C^n$. Write
+  $M_{g,h}$ for transport by $hg^{-1}$ from $g$ to $h$ and $D_{g,u}$
+  for the identification from $gu$ to $g$, where $u\in U$.
+  Both families are polynomial. In addition to the identity laws
+  they satisfy
+  \[
+    M_{h,k}M_{g,h}=M_{g,k},\qquad D_{g,u}D_{gu,v}=D_{g,uv},\qquad
+    M_{g,h}D_{g,u}=D_{h,u}M_{gu,hu}.
+  \]
+  A morphism over the same orbit is a polynomial family of linear
+  maps respecting transport and gluing.
+\end{definition}
+
+\begin{lemma}[Polynomial changes of frame]
+  \label{lem:polynomial_gauge}
+  \lean{BMSZ.Homogeneous.Poly.constant, BMSZ.Homogeneous.Poly.add, BMSZ.Homogeneous.Poly.smul}
+  \lean{BMSZ.Homogeneous.Poly.coord, BMSZ.Homogeneous.Poly.subst, BMSZ.Homogeneous.Poly.pull}
+  \lean{BMSZ.Homogeneous.Family.constant, BMSZ.Homogeneous.Family.apply}
+  \lean{BMSZ.Homogeneous.Family.comp, BMSZ.Homogeneous.Family.pull}
+  \lean{BMSZ.Homogeneous.Datum.move_from, BMSZ.Homogeneous.Datum.move_to}
+  \lean{BMSZ.Homogeneous.Datum.glue_at, BMSZ.Homogeneous.Datum.act}
+  \lean{BMSZ.Homogeneous.Datum.act_regular, BMSZ.Homogeneous.Datum.fibre}
+  \lean{BMSZ.Homogeneous.Datum.gauge, BMSZ.Homogeneous.Datum.inverse_gauge}
+  \leanok
+  \uses{def:descent_datum}
+  The operators $\rho(u)=D_{1,u}M_{1,u}$ give a polynomial
+  representation of $U$. They satisfy
+  \[
+      D_{g,u}M_{1,gu}=M_{1,g}\rho(u).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Polynomial families are closed under coordinate substitution
+  and composition. To see the second assertion about families,
+  expand the vector to which the outer map is applied as a sum of
+  polynomial multiples of constant vectors. In the compatibility
+  square take the two lifts $1,g$, and compose on the right with
+  $M_{1,u}$. This gives the displayed identity. Now multiply the
+  formula for $g=u$ and the second element $v$ on the left by
+  $D_{1,u}$. The gluing law gives $\rho(u)\rho(v)=\rho(uv)$.
+\end{proof}
+
+\begin{theorem}[Equivalence on the equivariant pullback]
+  \label{thm:polynomial_descent}
+  \lean{BMSZ.Homogeneous.associated, BMSZ.Homogeneous.fibre_associated, BMSZ.Homogeneous.descent}
+  \lean{BMSZ.Homogeneous.Datum.Hom.ext, BMSZ.Homogeneous.Datum.Intertwiner.ext}
+  \lean{BMSZ.Homogeneous.Datum.Hom.id, BMSZ.Homogeneous.Datum.Hom.comp}
+  \lean{BMSZ.Homogeneous.Datum.Hom.atOne, BMSZ.Homogeneous.Datum.Intertwiner.extend}
+  \lean{BMSZ.Homogeneous.Datum.Intertwiner.atOne_extend, BMSZ.Homogeneous.Datum.Hom.extend_atOne}
+  \lean{BMSZ.Homogeneous.Datum.evaluation, BMSZ.Homogeneous.Datum.Hom.determined}
+  \lean{BMSZ.Homogeneous.Datum.trivialize, BMSZ.Homogeneous.Datum.restore}
+  \lean{BMSZ.Homogeneous.Datum.restore_trivialize, BMSZ.Homogeneous.Datum.trivialize_restore}
+  \lean{BMSZ.Homogeneous.Datum.natural}
+  \lean{BMSZ.Homogeneous.Datum.ShortAt, BMSZ.Homogeneous.Datum.ShortAt.transport}
+  \lean{BMSZ.Homogeneous.Datum.Exact, BMSZ.Homogeneous.Datum.exact_iff}
+  \leanok
+  \uses{lem:polynomial_gauge}
+  Evaluation at the identity lift and the associated bundle
+  construction are inverse up to natural isomorphism. Evaluation
+  induces a bijection on morphisms. A sequence is short exact
+  on all fibres if and only if its evaluation is short exact as
+  a sequence of representations of the entire stabilizer.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a representation $\rho$ take all transports to be the
+  identity and put $D_{g,u}=\rho(u)$. This gives back $\rho$
+  on evaluation. For any datum the maps $M_{g,1}$ identify it
+  with this construction by Lemma~\ref{lem:polynomial_gauge},
+  with inverses $M_{1,g}$. These identifications are natural.
+  Indeed the only possible extension of an intertwiner $f$ is
+  \[
+          f_g=M'_{1,g} f M_{g,1}.
+  \]
+  This family is polynomial, respects transport and respects
+  gluing by the same lemma. Transport gives an isomorphism of
+  each fibre sequence with the one over $1$, so injectivity,
+  equality of image and kernel, and surjectivity transfer in
+  both directions. The construction uses no semisimplicity.
+\end{proof}
+
+\begin{proposition}[Positive classes and ranks on the pullback]
+  \label{prop:descent_order}
+  \lean{BMSZ.Homogeneous.class_ext, BMSZ.Homogeneous.Assignment, BMSZ.Homogeneous.evaluate}
+  \lean{BMSZ.Homogeneous.associate}
+  \lean{BMSZ.Homogeneous.Assignment.onK, BMSZ.Homogeneous.Assignment.on_bundle}
+  \lean{BMSZ.Homogeneous.Assignment.weak, BMSZ.Homogeneous.Assignment.effective}
+  \lean{BMSZ.Homogeneous.Assignment.monotone}
+  \lean{BMSZ.Homogeneous.class_of_fibre, BMSZ.Homogeneous.eval_assoc, BMSZ.Homogeneous.assoc_eval}
+  \lean{BMSZ.Homogeneous.linearEquiv, BMSZ.Homogeneous.orderedEquiv, BMSZ.Homogeneous.ordered_bundle}
+  \lean{BMSZ.Homogeneous.weak, BMSZ.Homogeneous.effective_iff, BMSZ.Homogeneous.Classes}
+  \lean{BMSZ.Homogeneous.actual, BMSZ.Homogeneous.complexRank, BMSZ.Homogeneous.complexRank_bundle}
+  \lean{BMSZ.Homogeneous.complexEquiv, BMSZ.Homogeneous.complex_pure}
+  \lean{BMSZ.Homogeneous.actual_iff, BMSZ.Homogeneous.complex_weak}
+  \leanok
+  \uses{thm:polynomial_descent,def:reflection_stabilizer}
+  Evaluation gives an isomorphism of the integral Grothendieck
+  groups of descent data and polynomial stabilizer representations.
+  It identifies their effective cones and commutes with orbitwise
+  rank. After extension of scalars to $\mathbf C$ it identifies
+  the images of the two monoids of actual classes.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the free abelian groups send each generator to its image.
+  Exactness makes each assignment vanish on the relations. The
+  composites are identities on generators. Indeed the isomorphism
+  between a datum and the one reconstructed from its fibre gives
+  a short exact sequence with zero cokernel. Both assignments
+  preserve the base orbit and fibre dimension, hence preserve
+  the rank map and carry positive-rank generators to positive-rank
+  generators. Tensor the inverse maps with $\mathbf C$ over
+  $\mathbf Z$ and apply them to $1\otimes x$ for each effective $x$.
+\end{proof}
+
+\begin{proposition}[The full classical cover]
+  \label{prop:descent_cover}
+  \lean{BMSZ.Homogeneous.stabilizer_iff, BMSZ.Homogeneous.kernel_le, BMSZ.Homogeneous.coset_iff}
+  \lean{BMSZ.Homogeneous.matrixOrbit, BMSZ.Homogeneous.cosetMap, BMSZ.Homogeneous.cosetMap_bijective}
+  \lean{BMSZ.Homogeneous.orbitEquiv, BMSZ.Homogeneous.orbitEquiv_mk, BMSZ.Homogeneous.orbitEquiv_smul}
+  \lean{BMSZ.Homogeneous.liftPair, BMSZ.Homogeneous.liftPair_formula, BMSZ.Homogeneous.matrixOrbit_mem}
+  \lean{BMSZ.Homogeneous.one_base, BMSZ.Homogeneous.presentation, BMSZ.Homogeneous.classicalEquiv}
+  \lean{BMSZ.Homogeneous.classical_bundle, BMSZ.Homogeneous.classical_rank, BMSZ.Homogeneous.classical_order}
+  \lean{BMSZ.Homogeneous.classical_actual, BMSZ.Homogeneous.kernel_central, BMSZ.Homogeneous.kernel_character}
+  \leanok
+  \uses{prop:descent_order,def:reflection_stabilizer}
+  For a nilpotent matrix $x$ of the prescribed shape in the
+  tangent space, the orbit table gives exactly one orbit index.
+  At its representative $e$, let $U$ be the inverse image of
+  the whole matrix stabilizer under the covering group $G$.
+  Then $gU\mapsto g e g^{-1}$ identifies $G/U$ equivariantly
+  with the matrix orbit. Pairs of lifts over one point are
+  parametrized by $(g,u)\mapsto(g,gu)$. The ordered group of
+  descent data is identified by evaluation with the full group
+  used to take stabilizer classes in Section~8. For a classical
+  cover, an element of the covering kernel acts by a specified
+  scalar on every fibre exactly when it does so over $e$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The orbit table distinguishes the matrix orbits by signed
+  diagrams. The cover maps onto the matrix group. Since its image
+  commutes with the grading operator, membership in $U$ amounts
+  to commuting with $e$. Thus two lifts $g,h$ give the same point
+  exactly when $g^{-1}h\in U$. This gives the indicated bijection
+  and the inverse $(g,h)\mapsto(g,g^{-1}h)$ on pairs of lifts.
+  The matrix and vacuum coordinates together are faithful and
+  each kernel element commutes with the group in both coordinates.
+  It is therefore central. Conjugation by transport gives the
+  scalar test, and Proposition~\ref{prop:descent_order} applies
+  with the full stabilizer and the chosen coordinates.
+\end{proof}
