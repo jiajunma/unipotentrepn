@@ -908,6 +908,11 @@ import CombUnipotent.Symmetric.MarkedHyperbolicBasis
 import CombUnipotent.Symmetric.MarkedFrameIsometry
 import CombUnipotent.Symmetric.MarkedLineConjugacy
 import CombUnipotent.Symmetric.MarkedUnitaryExistence
+import CombUnipotent.Symmetric.MarkedCartanJordan
+import CombUnipotent.Symmetric.MarkedCartanBasis
+import CombUnipotent.Symmetric.MarkedDiagonalLie
+import CombUnipotent.Symmetric.MarkedCartanDiagonal
+import CombUnipotent.Symmetric.MarkedCartanCentralizer
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
