@@ -1,30 +1,26 @@
 import CombUnipotent.AC.Closure
+import CombUnipotent.AC.Degenerate
 
 /-! # Passing from the rank statements to the orbit closures of JAMS §8.3 -/
 
 noncomputable section
 
-namespace BMSZ.LocalAssumptions
-
-/-- The geometric step in issue 52, scoped to one classical space. -/
-class SkewDegenerations {W : Type*} [AddCommGroup W] [Module ℂ W]
-    [FiniteDimensional ℂ W] (P : ClassicalSpace W) : Prop where
-  move : ∀ o, AC.Rows.Degenerations P o
-
-end BMSZ.LocalAssumptions
-
 namespace BMSZ.AC
 
-open Module Orbit Orbit.Levi LocalAssumptions Analysis.SectionTen.Moment
+open Module Orbit Orbit.Levi Analysis.SectionTen.Moment
 open ClassicalSpace ClassicalSpace.PolarOrbit
 
 variable {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
   [FiniteDimensional ℂ W] [FiniteDimensional ℂ V]
   {P : ClassicalSpace W} {Q : ClassicalSpace V} {xs : DualPart}
 
-theorem closure_eq [SkewDegenerations P] (ht : (shape P xs).Nonempty) :
+/-- Dominance via all five skew lines for either form sign. -/
+theorem closure_order (P : ClassicalSpace W) (xs : DualPart) : ClosureOrder P xs :=
+  Rows.closure_of_degenerations (Rows.degenerations P)
+
+theorem closure_eq (ht : (shape P xs).Nonempty) :
     shapeClosure P xs = rankLocus P xs :=
-  Set.Subset.antisymm (closure_rank P xs) (Rows.closure_of_degenerations (SkewDegenerations.move (P := P)) ht)
+  Set.Subset.antisymm (closure_rank P xs) (closure_order P xs ht)
 
 theorem descent_nonempty (hd : P.IsHoweDual Q)
     (h : DualPart.RegularDescent xs (finrank ℂ V)) (ht : (shape P xs).Nonempty) :
@@ -32,9 +28,8 @@ theorem descent_nonempty (hd : P.IsHoweDual Q)
   obtain ⟨f,hf,_⟩ := joint_orbit hd h ht
   exact ⟨_,hf.2⟩
 
-/-- The full set equality in Lemma 8.7 given the two closure comparisons. -/
-theorem lemma_8_7 [SkewDegenerations P]
-    [SkewDegenerations Q]
+/-- The full set equality in Lemma 8.7 on the entire Hom space. -/
+theorem lemma_8_7
     (hd : P.IsHoweDual Q) (h : DualPart.RegularDescent xs (finrank ℂ V))
     (ht : (shape P xs).Nonempty) :
     P.momentLeft Q '' (P.momentRight Q ⁻¹'
@@ -52,7 +47,7 @@ def away (P : ClassicalSpace W) (xs : DualPart) :=
 
 /-- The boundary equality in Lemma 8.9 needs only the target degeneration.
 The source is used in the direction given by minors. -/
-theorem lemma_8_9 [SkewDegenerations P] (hd : P.IsHoweDual Q)
+theorem lemma_8_9 (hd : P.IsHoweDual Q)
     (h : DualPart.RegularDescent xs (finrank ℂ V)) (ht : (shape P xs).Nonempty) :
     joint P Q xs = (P.momentLeft Q ⁻¹' away P xs) ∩
       (P.momentRight Q ⁻¹' shapeClosure Q (DualPart.momentDescent xs (finrank ℂ V))) := by

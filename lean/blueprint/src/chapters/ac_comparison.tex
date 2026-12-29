@@ -152,20 +152,25 @@ Issue 16 records the applications to Sections 8 and 10.
 
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
-  \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.Model.transport}
+  \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
+  \lean{BMSZ.AC.polarized_coordinates, BMSZ.AC.slice_transport, BMSZ.AC.commutative_8_8}
   \lean{BMSZ.AC.Model.lemma_8_5, BMSZ.AC.Model.graded_bounded, BMSZ.AC.Model.bounded_of_realizes}
   \lean{BMSZ.AC.Model.polar, BMSZ.AC.regular_inclusion, BMSZ.AC.rank_power, BMSZ.AC.Model.lemma_8_8}
   \leanok
   \uses{thm:ac_image,thm:ac_reduction,thm:ac_weighted,def:ac_support}
   Given the full moment preimage inclusion, one exponent $\ell$
   transports every input bound $m$ to the bound $\ell m$. For
-  regular descent the inclusion needs only target skew
-  specializations. For a finite-length realization, the two PBW
-  comparisons imply boundedness of the algebraic lift.
+  regular descent and an occurring target, the commutative
+  lift preserves boundedness on the actual slice ideals. This is
+  Lemma 8.8. For the separate finite-length assertion of Lemma 8.5
+  use the PBW comparisons on the two spaces.
 \end{theorem}
 \begin{proof}
   \leanok
-  Pull the slice ideals into $A$. The Nullstellensatz and finite
+  Choose a basis of the polarization and compose its coordinate
+  map with the adjoint. The two pullbacks give the algebra structures
+  on $A$. The closure theorem identifies the two slice ideals with
+  the rank ideals. The Nullstellensatz and finite
   generation of the target ideal there give $I^\ell A\subseteq I'A$.
   Pass to the tensor product, the coinvariants and the image of
   the graded map. Use AC08--AC12. The smooth quotient remains in Issue 26.
@@ -227,15 +232,20 @@ Issue 16 records the applications to Sections 8 and 10.
   \label{thm:ac_restrict}
   \lean{BMSZ.AC.Descends, BMSZ.AC.open_quotient, BMSZ.AC.lemma_8_15}
   \lean{BMSZ.AC.Descends.vanish, BMSZ.AC.lemma_8_13}
+  \lean{BMSZ.AC.DescendsOnOpen, BMSZ.AC.away_iff, BMSZ.AC.descends_iff}
+  \lean{BMSZ.AC.descends_8_15, BMSZ.AC.restrict_8_13}
   \leanok
-  \uses{prop:actual_reduced,lem:actual_fibre,prop:polar_formula}
-  Off the target boundary the ideal kills every localized quotient
+  \uses{prop:actual_reduced,lem:actual_fibre,thm:ac_transport,thm:ac_boundary}
+  Under regular descent, off the target boundary the ideal of the
+  orbit closure on the slice kills every localized quotient
   of the tensor product on reduced input. For a bounded module with
   this property and the equivariant fibre formula, only layer zero
   contributes to the cycle.
 \end{theorem}
 \begin{proof}
   \leanok
+  On the Cartan slice, a point is off the boundary exactly when
+  the rank inequalities imply all the rank equalities at that point.
   Apply local radicality near the top stratum and the power bound
   outside the closed locus. Each section of the first ideal multiple
   is killed by a function nonzero at the point, so every higher layer
@@ -289,7 +299,7 @@ Issue 16 records the applications to Sections 8 and 10.
   the image layers. Each class is nonnegative. The comparison for
   a bounded symbol module on the matching sheet needs no PBW
   assumption. For the annihilator version assume Issue 49 for each
-  side, Issue 50 for the model and Issue 52 for the target. Applying
+  side and Issue 50 for the model. Applying
   a geometric map uses only its reduced formula.
 \end{theorem}
 \begin{proof}

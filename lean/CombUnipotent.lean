@@ -5344,10 +5344,9 @@ import CombUnipotent.Howe.Chains
 import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
 import CombUnipotent.AC.Boundary
-import CombUnipotent.AC.Degenerate
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
-import CombUnipotent.AC.Restriction
+import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
 import CombUnipotent.AC.Transfer
