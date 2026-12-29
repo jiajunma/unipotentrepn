@@ -939,6 +939,28 @@ In these ranges the separate lower bound from #368 is unnecessary
 for this deduction. The open detection problem still prevents
 an unconditional identification.
 
+## Testing the integral projection
+
+The [scalar tests](../../CombUnipotent/Howe/ProjectionTests.lean) and
+[quotient comparison](../../CombUnipotent/Howe/ProjectionReading.lean)
+of #316 apply to the same Haar measure and normalized pair. The
+[weight test](../../CombUnipotent/Howe/ProjectionWeight.lean) uses
+strict positivity on nonzero effective cycles. The
+[coefficient test](../../CombUnipotent/Howe/ProjectionCoefficient.lean)
+needs a nonzero integral, and the
+[point test](../../CombUnipotent/Howe/ProjectionConclusion.lean)
+gives the radical equality with the stated character and primitive
+ideal inputs. It also gives the metric and the precise projection
+under the hypotheses on the source. See the
+[proof credits](howe_authors.tsv) for the four translations in THBC.
+
+The [height-two head](../../CombUnipotent/Howe/ProjectionOccupied.lean)
+is proved for D*, balanced D and M with unequal lengths and matching
+adjacent signs. The [two margins and application](../../CombUnipotent/Howe/ProjectionTwo.lean)
+separate convergence from the remaining algebraic hypotheses.
+In general #368 still has to supply the lower cycle test, #173 the
+character and #386 the central growth estimate.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
