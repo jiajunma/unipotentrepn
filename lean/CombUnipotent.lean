@@ -2367,6 +2367,9 @@ import CombUnipotent.Theory.JAMSUnitaryLines
 import CombUnipotent.Theory.JAMSUnitaryPhase
 import CombUnipotent.Theory.JAMSUnitaryProjection
 import CombUnipotent.Theory.JAMSUnitarySpans
+import CombUnipotent.Theory.JAMSUnitaryKernel
+import CombUnipotent.Theory.JAMSUnitaryRealForm
+import CombUnipotent.Theory.JAMSUnitaryTangent
 import CombUnipotent.Theory.JAMSWeakDerivative
 import CombUnipotent.Theory.JAMSPathCategory
 import CombUnipotent.Theory.JAMSPathExistence
