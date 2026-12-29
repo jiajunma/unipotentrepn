@@ -1,0 +1,152 @@
+\chapter{From the full quotient to the upper bound in (10.2)}
+\label{chap:ac_quotient_chain}
+
+Let $M$ be the source and $T$ its algebraic lift. Suppose given
+two surjective maps of Harish-Chandra modules
+\[
+                    T\xrightarrow{p} S\xrightarrow{q} I .
+\]
+In the intended application $S$ and $I$ are the compact-finite
+parts of the smooth lift and the integral lift. We separate the
+comparison for these arrows from the analytic construction of
+the arrows.
+
+\begin{lemma}[Target coordinates]
+  \label{lem:ac_target_symbols}
+  \lean{BMSZ.AC.HC.Filtration, BMSZ.AC.HC.filtration_nonempty}
+  \lean{BMSZ.AC.HC.Filtration.Supported, BMSZ.AC.HC.Filtration.supported_of_bounded}
+  \lean{BMSZ.AC.HC.Filtration.targetCycle, BMSZ.AC.HC.Filtration.valid}
+  \lean{BMSZ.AC.HC.Filtration.actual_target, BMSZ.AC.HC.Filtration.transport}
+  \leanok
+  \uses{thm:ac_filtration,thm:ac_pbw_forward,thm:ac_all_graded,thm:ac_bundle_cycle}
+  Every finite length module has a compatible good filtration.
+  An annihilator bound at a given partition implies that some
+  power of the slice ideal kills the symbols. On a classical cover
+  at a nonempty shape, this power condition for one filtration
+  suffices for every other compatible good filtration. The class in
+  the bundle group for the dual vacuum is actual and independent
+  of this choice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the good filtration constructed from a finite set of
+  generators, then the forward direction of Lemma 8.2. For a
+  nonempty full shape the slice and rank ideals agree. Apply
+  filtration independence with the dual character, and extend
+  scalars after passing to equivariant algebraic bundles.
+\end{proof}
+
+\begin{lemma}[An arbitrary projection]
+  \label{lem:ac_exact_projection}
+  \lean{BMSZ.AC.HC.Projection, BMSZ.AC.HC.Projection.seq}
+  \lean{BMSZ.AC.HC.Projection.length, BMSZ.AC.HC.Projection.kernel}
+  \lean{BMSZ.AC.HC.Projection.image, BMSZ.AC.HC.Projection.kernel_level}
+  \lean{BMSZ.AC.HC.Projection.image_level, BMSZ.AC.HC.Projection.induced}
+  \lean{BMSZ.AC.HC.Projection.formula}
+  \leanok
+  \uses{lem:ac_target_symbols,lem:ac_hc_sequence,thm:ac_hc_strict,thm:ac_hc_exact}
+  Let $T$ have the symbol bound of Lemma~\ref{lem:ac_target_symbols}.
+  The bound passes to $S$ and $\ker p$. Both inherit finite length
+  when $T$ has finite length. In the coordinates of the dual vacuum,
+  $C(T)=C(S)+C(\ker p)$ for any three compatible good filtrations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact and Lie actions preserve the kernel. Filter $S$ by
+  $pF_jT$ and $\ker p$ by $F_jT\cap\ker p$. If $x\in F_jT$ maps
+  into $pF_{j-1}T$, subtract an element of $F_{j-1}T$ with that
+  image. This proves exactness at the middle of the sequence of
+  symbols. Additivity gives the equation and the symbol bounds on
+  both ends. Only now replace the filtrations on the ends.
+\end{proof}
+
+\begin{lemma}[Detecting equality]
+  \label{lem:ac_bundle_losses}
+  \lean{BMSZ.AC.Bundles.Chain, BMSZ.AC.Bundles.chain}
+  \leanok
+  \uses{thm:ac_upper,prop:hom_complex_order}
+  Let $z,a,s,i,p_0,q_0,d,l_j$ be classes with complex coefficients.
+  Assume that $i,p_0,q_0,d,l_j$ are actual and
+  \[
+       a=s+p_0,\qquad s=i+q_0,\qquad z=a+d+\sum_{j<r}l_j.
+  \]
+  Then $0\preceq i\preceq s\preceq a\preceq z$. Equality of
+  orbitwise ranks of $i$ and $z$ is equivalent to $i=z$. This is
+  equivalent to vanishing of $p_0,q_0,d$ and each $l_j$ for $j<r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The order is translation invariant since it is defined by
+  actual differences. Subtract $i$ to obtain
+  $z-i=q_0+p_0+d+\sum_{j<r}l_j$. This difference is actual.
+  Its rank vanishes precisely when it vanishes, by
+  Proposition~\ref{prop:hom_complex_order}. The actual cone is
+  pointed, so each term of the sum must then vanish separately.
+\end{proof}
+
+\begin{proposition}[The four contributions]
+  \label{prop:ac_four_losses}
+  \lean{BMSZ.AC.Bundles.realized_cycle, BMSZ.AC.Bundles.Measurements}
+  \lean{BMSZ.AC.Bundles.measurements}
+  \leanok
+  \uses{lem:ac_bundle_losses,lem:ac_exact_projection,thm:ac_bundle_graded}
+  Suppose the full target action is realized and the target shape
+  is nonempty with regular descent. Suppose a compatible good
+  filtration on $M$ has symbols killed by a power of the slice
+  ideal for the descent. For the geometric map $L$ and the two
+  projections, the identities of Lemma~\ref{lem:ac_bundle_losses}
+  hold with
+  \[
+    (z,a,s,i)=(L C'(M),C(T),C(S),C(I)),\qquad
+    (p_0,q_0)=(C(\ker p),C(\ker q)).
+  \]
+  The term $d$ is the class of the kernel of the final graded
+  surjection of 8.4. Each $l_j$ is the class of the kernel of
+  the corresponding layer map of 8.16.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the exponent $r$ from the source. The forward closure
+  inclusion gives the rank ideal power needed in
+  Theorem~\ref{thm:ac_bundle_graded}. Its weighted image filtration
+  has the prescribed compact and Lie actions. Change to the chosen
+  filtration on $T$ by Lemma~\ref{lem:ac_target_symbols}.
+  Apply Lemma~\ref{lem:ac_exact_projection} first to $p$ and then
+  to $q$. The five target filtrations, including the two kernel
+  filtrations, can all be specified independently. Substitute the
+  three identities and apply Lemma~\ref{lem:ac_bundle_losses}.
+  The conclusion about the kernels is a statement about their
+  classes on the chosen top orbits.
+\end{proof}
+
+\begin{theorem}[The upper comparison on the given stages]
+  \label{thm:ac_quotient_chain}
+  \lean{BMSZ.AC.Bundles.QuotientComparison, BMSZ.AC.Bundles.quotient_comparison}
+  \lean{BMSZ.AC.Bundles.ProjectionModel, BMSZ.AC.Bundles.projection_model}
+  \lean{BMSZ.AC.Bundles.StageComparison, BMSZ.AC.Bundles.stage_comparison}
+  \leanok
+  \uses{prop:ac_four_losses,thm:ac_positive,thm:ac_full_length,thm:ac_compact_vacua}
+  Fix a pair of stages as in Theorem~\ref{thm:ac_compact_vacua}.
+  A single polynomial model works for all nonempty target shapes
+  with regular descent. For each shape a single positive geometric
+  map works for every finite length source bounded by its descent.
+  The full lift has finite length. For any two surjections as above,
+  the quotients and kernels have finite length, the five symbol
+  bounds hold and the cycle inequalities and equality criteria of
+  Proposition~\ref{prop:ac_four_losses} apply.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use both vacuum restrictions to choose the model with its moment
+  substitutions. For each regular shape, apply the positive orbit
+  map before choosing $M$. Use the proved finite length of the lift
+  and the forward implication of Lemma 8.2 on the source. The
+  weighted argument gives the bound on the full target symbols
+  even before choosing $p$ and $q$. Apply the proposition.
+  Finite length also passes to each submodule and quotient, so
+  compatible good filtrations exist throughout.
+\end{proof}
+
+The target annihilator bound additionally needs the converse in
+Lemma 8.2. Issue 151 tracks that input. The comparison with the
+vacuum-generated submodule of the given oscillator is Issue 264.
