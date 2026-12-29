@@ -1007,6 +1007,11 @@ import CombUnipotent.Symmetric.MarkedSheetComparison
 import CombUnipotent.Symmetric.MarkedSheetCases
 import CombUnipotent.Symmetric.MarkedSheetCross
 import CombUnipotent.Symmetric.MarkedSheetSign
+import CombUnipotent.Symmetric.MarkedMatrixTopology
+import CombUnipotent.Symmetric.MarkedDiagonalTopology
+import CombUnipotent.Symmetric.MarkedMatrixCompact
+import CombUnipotent.Symmetric.MarkedSheetTopology
+import CombUnipotent.Symmetric.MarkedSheetHomeo
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
