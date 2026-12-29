@@ -5652,6 +5652,7 @@ import CombUnipotent.Howe.CompactJetRange
 import CombUnipotent.Howe.CompactJetRows
 import CombUnipotent.Howe.ModeratePair
 import CombUnipotent.Howe.PrescribedRows
+import CombUnipotent.Howe.CompactTwo
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
