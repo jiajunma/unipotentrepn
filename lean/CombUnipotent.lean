@@ -7828,6 +7828,12 @@ import CombUnipotent.AC.ReesLaurentSpace
 import CombUnipotent.AC.ReesLaurentLayers
 import CombUnipotent.AC.ReesLaurentOffset
 import CombUnipotent.AC.ReesLaurentGood
+import CombUnipotent.AC.ReesLaurentInto
+import CombUnipotent.AC.ReesLaurentFrom
+import CombUnipotent.AC.ReesLaurentBounds
+import CombUnipotent.AC.ReesQuotientAgreement
+import CombUnipotent.AC.ReesLaurentImage
+import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
 import CombUnipotent.AC.ReesFamilyTypes
