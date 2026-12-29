@@ -800,6 +800,15 @@ import CombUnipotent.Symmetric.MarkedPeriods
 import CombUnipotent.Symmetric.MarkedBlocks
 import CombUnipotent.Symmetric.MarkedStrings
 import CombUnipotent.Symmetric.MarkedRelevant
+import CombUnipotent.Symmetric.MarkedLayout
+import CombUnipotent.Symmetric.MarkedWeightMap
+import CombUnipotent.Symmetric.MarkedFamilies
+import CombUnipotent.Symmetric.MarkedForm
+import CombUnipotent.Symmetric.MarkedTorus
+import CombUnipotent.Symmetric.MarkedCoordinateEquiv
+import CombUnipotent.Symmetric.MarkedVelocity
+import CombUnipotent.Symmetric.MarkedOrdinary
+import CombUnipotent.Symmetric.MarkedSignAt
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
