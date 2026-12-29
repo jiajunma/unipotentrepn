@@ -294,3 +294,10 @@ import CombUnipotent.Homogeneous.DoubleRankSignatures
 import CombUnipotent.Homogeneous.DoubleRankSupport
 import CombUnipotent.Homogeneous.DoubleRankIncidence
 import CombUnipotent.Homogeneous.DoubleRankCoefficients
+import CombUnipotent.Homogeneous.DoubleRankKernel
+import CombUnipotent.Homogeneous.DoubleRankReflection
+import CombUnipotent.Homogeneous.DoubleRankExtra
+import CombUnipotent.Homogeneous.DoubleRankSource
+import CombUnipotent.Homogeneous.DoubleRankEvaluation
+import CombUnipotent.Homogeneous.DoubleRankFirst
+import CombUnipotent.Homogeneous.DoubleRankDouble
