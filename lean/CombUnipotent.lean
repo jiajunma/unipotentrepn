@@ -7621,6 +7621,14 @@ import CombUnipotent.AC.ReesDegreeAction
 import CombUnipotent.AC.ReesDegreeKernel
 import CombUnipotent.AC.ReesFamilyGrading
 import CombUnipotent.AC.ReesOriginGrading
+import CombUnipotent.AC.ReesTensorMove
+import CombUnipotent.AC.ReesTensorExpansion
+import CombUnipotent.AC.ReesTensorGenerators
+import CombUnipotent.AC.ReesTensorInverseImage
+import CombUnipotent.AC.ReesTensorTypes
+import CombUnipotent.AC.ReesPlaneTypes
+import CombUnipotent.AC.ReesPlaneAction
+import CombUnipotent.AC.ReesPlaneRational
 import CombUnipotent.AC.ReesInvariantOperator
 import CombUnipotent.AC.ReesLeading
 import CombUnipotent.AC.ReesGradedSeparation
