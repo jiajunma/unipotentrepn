@@ -1397,6 +1397,52 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   identities and apply the marked orbit comparisons.
 \end{proof}
 
+\begin{theorem}[Irreducible actions on type A Cartans in finite dimension]
+  \label{thm:am_irrep_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep, BMSZ.Counting.Symmetric.Marked.irreducible_of_dimension_one, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.line, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.line_apply, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.dimension, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.setoid, BMSZ.Counting.Symmetric.Marked.IrrepClasses}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.classOf, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.class_eq, BMSZ.Counting.Symmetric.Marked.LinearFrame.linearCharacters, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitaryCharacters, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plainCharacters, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.coverCharacters, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.character_deck}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.character_phase, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.frame, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.frame_ne_zero, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.coefficient, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.acts, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_at, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_unique, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_line, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.same_character, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.intertwiner, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.class_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.characterEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.characterEquiv_apply, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.pull, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_pull, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.twistAction, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.twistAction_apply, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.twist, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_twist}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.twistEquiv, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.class_twist, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.transport, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.coordinates, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.coordinates_apply, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.coordinates_at, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.coordinates_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.coordinates_twist, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.simple_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.ofSimple, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.ofSimple_eq, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineAction, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineAction_simple, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineAction_class}
+  \leanok
+  \uses{thm:am_diagonal, thm:am_all_cartans}
+  For each adapted line group, the classes of irreducible
+  finite-dimensional complex representations under intertwining
+  linear isomorphism correspond bijectively to multiplicative
+  complex characters of its coordinate torus or determinant
+  cover. This includes both linear real forms, all signatures
+  and both unitary sheets, also in dimension zero for the standard
+  module. For a simple Hausdorff action in finite dimension the
+  same equivalence is detected by continuous linear isomorphisms.
+
+  Each group element acts by its character value on every
+  vector. A change of coordinates pulls back this character,
+  and tensoring with a character line multiplies it by that
+  character. On the determinant sheet the genuine condition
+  on the entire kernel is equivalent to character value $-1$
+  at the deck involution. This comparison concerns algebraic
+  group actions in finite dimension. Regularity in the group
+  variable and the passage from Casselman--Wallach
+  representations are separate questions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coordinate groups are abelian, so the dimension of
+  an irreducible action is one by the finite-dimensional
+  form of Schur's lemma. A basis vector reads off the scalar
+  character. Its uniqueness gives independence of the basis
+  and compatibility with intertwiners. Equal characters give
+  an intertwiner by identifying the two bases. The character
+  line supplies the inverse construction. In a Hausdorff
+  representation of finite dimension all subspaces are closed
+  and every linear equivalence is bicontinuous. For tensoring,
+  contract the character line with the vector by scalar
+  multiplication. The two elements of the kernel act by the
+  required phase precisely when the sign flip acts by $-1$.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

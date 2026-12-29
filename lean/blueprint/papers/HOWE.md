@@ -502,3 +502,24 @@ For each positive order one input seminorm controls all the kernels,
 with their absolute mass and support radius explicit. The kernel can
 be chosen before the representation. This single-window estimate
 complements the iterated error used for dyadic absorption in #120.
+
+## The combined list for the integral argument
+
+The [comparison of categories](../../CombUnipotent/Howe/ChartLength.lean)
+transports the actual finite composition series through each valid
+chart. Together with the [weak tests](../../CombUnipotent/Howe/ChartCategory.lean)
+this accounts for both uses of the native category. An arbitrary atlas
+may still have categories at indices outside the parameter range.
+
+For [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
+the [combined criterion](../../CombUnipotent/Howe/Combined.lean)
+eliminates both Howe fields, every joint assertion on a registered
+row and the finite length requirements at valid signatures. Membership
+of a full lift supplies the witnesses for its history. The same list
+of rows still carries the equality of central actions and the spectral
+formula in [#173](https://github.com/jiajunma/unipotentrepn/issues/173).
+All other fields retain their original scope.
+The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplication.lean)
+has the original conclusion under these reduced inputs, the catalog
+identification, the given wall, Lie models and cycles. An empty category
+at every invalid index reduces the initial scope to Duflo.

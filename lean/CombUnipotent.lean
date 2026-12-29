@@ -1029,6 +1029,12 @@ import CombUnipotent.Symmetric.MarkedLinearOrbit
 import CombUnipotent.Symmetric.MarkedLinearSum
 import CombUnipotent.Symmetric.MarkedSheetOrbit
 import CombUnipotent.Symmetric.MarkedSheetSum
+import CombUnipotent.Symmetric.MarkedFiniteIrrep
+import CombUnipotent.Symmetric.MarkedScalarIrrep
+import CombUnipotent.Symmetric.MarkedIrrepTwist
+import CombUnipotent.Symmetric.MarkedIrrepCoordinates
+import CombUnipotent.Symmetric.MarkedLineIrrep
+import CombUnipotent.Symmetric.MarkedSimpleAction
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -5543,6 +5549,13 @@ import CombUnipotent.Analysis.NativeRallisDilationNormalize
 import CombUnipotent.Analysis.NativeRallisDilationConcentrates
 import CombUnipotent.Analysis.NativeRallisDilationDirect
 import CombUnipotent.Analysis.NativeRallisDilationDoubling
+import CombUnipotent.Analysis.NativeRallisStarLift
+import CombUnipotent.Analysis.NativeRallisStarTest
+import CombUnipotent.Analysis.NativeRallisStarProjection
+import CombUnipotent.Analysis.NativeRallisStarDense
+import CombUnipotent.Analysis.NativeRallisStarFinite
+import CombUnipotent.Analysis.NativeRallisStarCompact
+import CombUnipotent.Analysis.NativeRallisStarEndpoint
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -5711,6 +5724,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ChartCategory
+import CombUnipotent.Howe.ChartLength
+import CombUnipotent.Howe.Combined
+import CombUnipotent.Howe.CombinedApplication
 import CombUnipotent.Howe.TaylorAxis
 import CombUnipotent.Howe.TaylorEstimate
 import CombUnipotent.Howe.TaylorWord
