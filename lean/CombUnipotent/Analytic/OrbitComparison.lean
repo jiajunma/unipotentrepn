@@ -76,4 +76,24 @@ theorem orbit_monotone_comparison {G : Type*} [Group G] [TopologicalSpace G] {L 
   exact (orbit_image_iff D E ψ B hk hψ hp r).mpr
     (hker ((orbit_image_iff D E φ A hc hφ hp r).mp hO))
 
+theorem orbit_natural_obstruction {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H]
+    [TopologicalSpace H] {M : Type*} [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M)
+    (φ : G →* H) (A : L ≃ₗ⁅ℂ⁆ M) (hc : ExpCompatible D E φ A.toLieHom.toLinearMap)
+    [IsTopologicalGroup G] [PreconnectedSpace G] [T2Space G] [IsTopologicalGroup H]
+    [PreconnectedSpace H] [T2Space H] {p : L} (hp : PrincipalGenerators p) {O : Set L} {h e f : L}
+    (r : Represents D O h e f) (ha : AnalyticOrbit E (A p) (A '' O)) (hb : ¬ AnalyticOrbit D p O) :
+    ∃ z ∈ φ.ker, z ≠ 1 ∧ z ∈ Subgroup.center G := by
+  have hsurj : Function.Surjective φ :=
+    compatible_surjective D E φ A.toLieHom.toLinearMap hc A.surjective
+  have hz : neutralDefect D p h ∈ φ.ker :=
+    (orbit_image_iff D E φ A hc hsurj hp r).mp ha
+  refine ⟨neutralDefect D p h, hz, ?_, ?_⟩
+  · intro h1
+    apply hb
+    apply (analytic_orbit_spec D hp r).mpr
+    apply (analytic_equation D p (neutral_span r.1)).mpr
+    exact mul_inv_eq_one.mp (show neutralExp D h * (neutralExp D p)⁻¹ = 1 from h1)
+  · exact compatible_kernel_central D E φ A.toLieHom.toLinearMap hc A.injective hz
+
 end BMSZ.Counting.Analytic
