@@ -168,6 +168,26 @@ K2 kills the first homology after localizing at any target test $q$ as there. By
 
 The proposed formal targets are `BMSZ.AC.Filtered.symbol_cokernel_of_first_homology`, `BMSZ.AC.Commutative.exact_at_good_top`, `BMSZ.AC.Model.top_symbol_iso` and `BMSZ.AC.Model.algebraic_good_equality`. The proof separates ordinary module localization, grading, the rank test and the two exterior differentials. It requires no general spectral sequence package.
 
+### K4a. Lifting the relation on representatives
+
+The following is a proof plan for [#478](https://github.com/jiajunma/unipotentrepn/issues/478) through [#481](https://github.com/jiajunma/unipotentrepn/issues/481). It spells out the division in K3 on representatives for the three terms in K4.
+
+Write $L$ for the Rees module of the weighted tensor before taking compact coinvariants, $t$ for its injective shift and $\pi:L\to U=L/tL$ for the symbol. Write $\Delta$ for the span of compact differences, separately in $L$ and $U$. For an invariant inclusion $A\subset B$ the equality
+$$
+  A\cap\Delta B=\Delta A
+$$
+follows by extending a linear functional on $A$ that kills differences to $B$ and applying the mean to the scalar coefficients. This argument uses the full compact cover. At $A=tL$ it gives $tL\cap\Delta L=t\Delta L$. At the image of the first symbol differential it allows a correction **before** division by $t$.
+
+Choose the basis of noncompact directions dual to the slice coordinates under the trace form. Let $X_i$ be the lifted diagonal operators with the exterior offset included, $D_i$ their symbols, and $H=\Delta L+\sum_i X_i L$. Set $b(z)=\sum_i D_i z_i$. Suppose
+$$
+ tv=\sum_i X_i w_i+c,\qquad c\in\Delta L .
+$$
+Then $b(\pi w)$ belongs to $\operatorname{im} b\cap\Delta U$. Write it as a finite sum of compact differences of elements of $\operatorname{im} b$. For each element choose a representative $\sum_i X_i w'_i$ upstairs. Its compact translate is another such sum by the adjoint formula. Subtracting these lifted differences leaves a first graph cycle downstairs and only changes $c$ by a compact difference.
+
+Let $Q$ lift the chosen target polynomial. It commutes with $t$, the $X_i$ and the compact action. By K2 a power of its symbol makes the corrected cycle a sum of pairs. Lift their coefficients to $L$. Each pair contributes $[X_i,X_j]u$, a compact difference by the second differential of K4. After subtracting them every remaining coefficient belongs to $tL$. The remaining compact difference then belongs to $tL$ as well. Divide it by $t$ inside $\Delta L$ and cancel the injective shift. This proves $Q^n v\in H$. Repeat for $t^r v\in H$, increasing the exponent as needed. Only a single operator $Q$ is used at a time, so there is no need to choose commuting lifts of different target coordinates.
+
+The image filtration of the actual quotient has Rees kernel $H:t^\infty$ by exhaustion as in K3. Thus the preceding calculation kills each extra relation in the image of this saturation modulo $t$ after localization. The image of $H$ itself is precisely the compact and balancing relations on the graded tensor. The resulting map is identified by its pure-class formula. Finally apply the same compact preimage test to the inclusions of successive powers of the rank ideal in K2. Vanishing on the open orbit erases the two terms of J6 separately.
+
 ## K5. A regular example with both possible sources of loss
 
 Let the target be $C$ of size zero and the source $D$ with signature $(1,1)$. Both orbit bounds are zero. Here $c_1=c_2=0$ on the target and $d=2$, so 8.6 holds and 10.1 does not. The joint space is zero, and the source vacuum is trivial. The compact group is $\mathrm O(1)\times\mathrm O(1)$, with product character $\chi=\det$. The source noncompact space is spanned by
