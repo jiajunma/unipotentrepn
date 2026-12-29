@@ -1,0 +1,170 @@
+\chapter{The full smooth theta lift}
+\label{chap:smooth_theta}
+
+Fix the normalized classical pair of Lemma~\ref{lem:native_full}.
+Write $A$ for the source, $S$ for the target, and $K_A,K_S$ for
+the inverse images of their maximal compact groups. The convention
+of JAMS, \S 3.4, p.~20, is
+\[
+  \Theta(E)=(E\widehat\otimes\omega)_{A}.
+\]
+The tensor product is projective and the coinvariants are Hausdorff.
+The source acts on $E$ itself. This construction requires no integral
+or irreducibility hypothesis. We first treat the compact finite vectors
+in this particular presentation.
+
+\section{Finite generation on both sides}
+
+\begin{lemma}[Generation by a finite compact space]
+  \label{lem:theta_generation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.weakAction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.admits, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.generated}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.mem_generated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.le_generated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.generated_mono}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.generated_stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.generating_space, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.good_of_acc}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.differential_unique, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.good}
+  \leanok
+  \uses{def:native_category,lem:native_admissible}
+  On a smooth Fréchet representation of moderate growth, assume
+  the compact finite vectors are stable under the lifted real axes
+  and satisfy the ascending chain condition for the resulting
+  Harish-Chandra submodules. They have a good filtration for those
+  axes. In particular every source in the specified Casselman--Wallach
+  category has one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Smooth scalar tests give a weak action, and the dual separates
+  points, so the derivatives on a given axis are unique. Starting
+  from a finite-dimensional compact submodule $B$, adjoin the
+  images of the previous space under all noncompact derivatives
+  at each step. Compact covariance and the bracket relation give
+  finite-dimensional stable steps with commuting symbols.
+  Their union is a Harish-Chandra submodule. Choose a maximal such
+  union by the ascending chain condition. Adding the compact orbit
+  span of an omitted compact finite vector would strictly enlarge
+  it. Thus the filtration exhausts all compact finite vectors.
+\end{proof}
+
+\begin{lemma}[Leading terms of algebraic submodules]
+  \label{lem:theta_symbols}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.symbols, BMSZ.Analysis.SectionTen.HarishChandra.symbols_strict, BMSZ.Analysis.SectionTen.HarishChandra.acc_of_filtration}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.chains}
+  \leanok
+  \uses{lem:theta_generation}
+  A good filtration gives stability and the ascending chain
+  condition on the compact finite module, including submodules
+  with no topological closedness hypothesis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The leading terms of a stable submodule form a submodule of the
+  polynomial module of symbols. If two nested submodules have the
+  same leading terms, subtract a representative of the leading
+  term in the smaller submodule and induct on degree. Strict
+  inclusions therefore give strict inclusions of polynomial
+  submodules. The graded module is Noetherian. The compact and
+  infinitesimal stability assertions follow from the filtration
+  steps and the expression for each axis as a linear coordinate.
+\end{proof}
+
+\begin{lemma}[The two nilpotent cones]
+  \label{lem:theta_nil}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Below.nil_transfer, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.nil_radical, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.nil_bound}
+  \leanok
+  \uses{thm:family_nil_bound}
+  For linear maps $a\colon V\to W$ and $b\colon W\to V$, nilpotence
+  of $ba$ implies nilpotence of $ab$ in every dimension. On the
+  polarized space the pullback of the target nilpotent cone ideal
+  lies in the radical of the pullback of the source cone ideal.
+  A power annihilating the source graded module therefore gives
+  a power annihilating the polynomial coinvariants on the target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The last rank inequality for the columns $(1^{\dim V})$
+  gives $(ba)^{\dim V}=0$. Use
+  $(ab)^{r+1}=a(ba)^r b$ and stabilization of the kernels in
+  dimension $\dim W$. The resulting bounds are those of
+  $(1^{\dim W})$, also when one space is zero. Apply the
+  Nullstellensatz on the finite-dimensional joint coordinates.
+  Finite generation of the pulled-back ideal turns radical
+  containment into containment of a power. This containment
+  passes to the balanced tensor product and its quotient.
+\end{proof}
+
+\begin{lemma}[The source with matching character]
+  \label{lem:theta_matching}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.multiplicity_of_nilpotent_support, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.SmoothTheta.fock, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.SmoothTheta.chart_indices}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.SmoothTheta.filtered, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceCharacter, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.character_action}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.real_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Compatible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.factors}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.good_compatible}
+  \leanok
+  \uses{lem:theta_generation,lem:theta_nil,thm:compact_domain,thm:fock_analytic,thm:fock_axes,thm:family_nil_bound}
+  Let $\chi$ be the character on the Gaussian line over $K_A$.
+  Suppose $\chi(z)\pi(z)=1$ for every $z$ in the defining kernel.
+  If $E$ is a Casselman--Wallach source, the compact finite vectors
+  of $\Theta(E)$ have a good filtration for $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The vacuum coefficient gives continuity of $\chi$. The twisted
+  compact action factors through the matrix group. Extend its action
+  on the graded module algebraically using compact covariance.
+  Admissibility gives nilpotent support on the source. Apply
+  Lemma~\ref{lem:theta_nil} in the polynomial model. The nilpotent
+  support bound on covariants, compact averaging and density give
+  finite compact multiplicities for the analytic quotient.
+  The graded Fock presentation now gives its good filtration.
+  The auxiliary list in the polarization chart supplies only
+  the two numerical identities of that interface. The support
+  ideals use the two actual dimensions independently, so no
+  dimension inequality or descent of an orbit is required.
+\end{proof}
+
+\begin{lemma}[Removing the restriction on the covering kernel]
+  \label{lem:theta_deck}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Deck, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deck_exists, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deck_action}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deckAverage, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deckAverage_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deck_invariant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deck_commutes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deck_reduction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_map}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.deck_tensor, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_surjection}
+  \leanok
+  \uses{lem:theta_matching,lem:native_quotient,lem:native_full}
+  For every source $E$ as above there is a Casselman--Wallach
+  quotient $E_+$ with matching character and a surjective
+  continuous equivariant map $\Theta(E_+)\to\Theta(E)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel consists of $1$ and at most one other element $z$.
+  In the trivial case take $z=1$. Since $z$ acts trivially on
+  phase space, uniqueness up to scalar and the vacuum vector show
+  $\omega(1,z)=\chi(z)$ on the entire Schwartz space. Set
+  $e=(1+\chi(z)\pi(z))/2$. Centrality and $z^2=1$ give a matching
+  quotient $E_+=E/\ker e$ and an intertwiner $s$ back to $E$
+  whose composite with the projection is $e$.
+  On pure tensors the source relation identifies
+  $\chi(z)\pi(z)x\otimes u$ with $x\otimes u$. Thus the map
+  induced by $e$ acts as the identity on the Hausdorff quotient
+  by continuity and density. The map induced by $s$ is surjective.
+\end{proof}
+
+\begin{theorem}[Admissibility and finite generation of the full lift]
+  \label{thm:theta_good}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_good, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_ascending}
+  \leanok
+  \uses{lem:theta_matching,lem:theta_deck,lem:theta_symbols,lem:native_full_smooth,lem:native_admissible,thm:moment_good}
+  For every normalized pair and every Casselman--Wallach source,
+  $\Theta(E)$ is smooth of moderate growth and admissible.
+  Its compact finite vectors have a good filtration, are stable
+  under the specified derivatives and satisfy the ascending
+  chain condition. This includes reducible sources, both covering
+  characters and the zero lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:theta_matching} to $E_+$. Compact averaging
+  lifts compact finite vectors along the surjection of
+  Lemma~\ref{lem:theta_deck}. The image filtration is good.
+  Countability of its finite steps and completeness of the
+  Hausdorff quotient give finite multiplicities. Apply
+  Lemma~\ref{lem:theta_symbols} to the image filtration.
+\end{proof}
