@@ -656,3 +656,29 @@ is the converse question in
 [#186](https://github.com/jiajunma/unipotentrepn/issues/186).
 Single-sided automatic continuity and nonvanishing at a prescribed
 level are separate questions.
+
+## From joint maps to scalar coefficients
+
+The inverse direction of the comparison in
+[#186](https://github.com/jiajunma/unipotentrepn/issues/186)
+starts with a specified smooth contragredient pairing between
+`X` and `U` on the source and a Casselman–Wallach target `Y`.
+The [finite tensor expansion](../../CombUnipotent/Howe/JointExpansion.lean)
+interpolates on a compact average of `U` and returns to `X` with
+the forward average. It is valid on every vector finite under the
+compact source. The [closed graph step](../../CombUnipotent/Howe/DenseGraph.lean)
+only uses smooth moderate growth for the oscillator. It gives
+[continuous scalar coefficients](../../CombUnipotent/Howe/JointScalar.lean)
+on the entire space. This treatment uses the dense projection
+argument from HW20 with the roles of domain and target exchanged
+after dividing out the horizontal part of the relation.
+
+[Uniformity on a dual ball](../../CombUnipotent/Howe/JointUniform.lean)
+holds after composition with any continuous operator from `Y` to a
+normed space. Neither simplicity nor nonvanishing is used for this
+bound. For a nonzero map with simple target,
+[one coefficient](../../CombUnipotent/Howe/JointQuotient.lean)
+presents `Y` as an open quotient of Schwartz space. The
+[phase action on the source](../../CombUnipotent/Howe/SourcePhase.lean)
+and the [two restrictions](../../CombUnipotent/Howe/SourceModerate.lean)
+use the same normalized oscillator as in the graph theorem.

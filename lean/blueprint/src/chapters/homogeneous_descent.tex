@@ -2582,3 +2582,66 @@ of the calculations below uses a regular section of an orbit map.
   The bound follows from distinctness of the underlying
   signed diagrams.
 \end{proof}
+
+\begin{lemma}[The final determinant on the prescribed form]
+  \label{lem:hom_outer_det}
+  \lean{BMSZ.Homogeneous.matchesAt, BMSZ.Homogeneous.shapeAt, BMSZ.Homogeneous.termsAt_marks}
+  \lean{BMSZ.Homogeneous.termsAt_nonneg, BMSZ.Homogeneous.termsAt_self, BMSZ.Homogeneous.beforeLift_eq}
+  \lean{BMSZ.Homogeneous.afterLift_eq, BMSZ.Homogeneous.AtForm, BMSZ.Homogeneous.termsAt}
+  \lean{BMSZ.Homogeneous.outer_orthogonal, BMSZ.Homogeneous.outerDet_marks, BMSZ.Homogeneous.outerDet_nonneg}
+  \lean{BMSZ.Homogeneous.outerDet_zero, BMSZ.Homogeneous.outerDet_one, BMSZ.Homogeneous.outerDet_involution}
+  \lean{BMSZ.Homogeneous.outerDet, BMSZ.Homogeneous.twistedTerms_marks, BMSZ.Homogeneous.twistedTerms_nonneg}
+  \lean{BMSZ.Homogeneous.cycleAt_eq_iff, BMSZ.Homogeneous.zero_permitted, BMSZ.Homogeneous.plainCycle_eq_iff}
+  \lean{BMSZ.Homogeneous.plainCycle_self, BMSZ.Homogeneous.twistedTerms, BMSZ.Homogeneous.cycleAt}
+  \lean{BMSZ.Homogeneous.plainCycle}
+  \leanok
+  \uses{thm:hom_recursive,prop:hom_det_data}
+  On a space of signature $s$, take the geometric
+  expansion of an extended painting and tensor its terms
+  by $\det^e$. Here $e$ runs through $0,1$ in type B
+  and in positive rank D, and through $0$ elsewhere.
+  This operation preserves nonnegative coefficients
+  and squares to the identity. Equality of the resulting
+  classes is equivalent to equality of the twisted
+  marked cycles, even for two different paintings.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the expansion along the equalities of
+  type and dual shape. At $e=0$ the actual class is
+  unchanged. At $e=1$ the permitted range guarantees
+  orthogonal type. Apply Proposition~\ref{prop:hom_det_data}
+  to see the two sign changes in the marking. Tensoring
+  permutes the line classes and its square fixes them.
+  Geometric summation and taking marks are both injective.
+\end{proof}
+
+\begin{proposition}[Geometric interpretation of the labels of (3.8)]
+  \label{prop:hom_label_reading}
+  \lean{BMSZ.Homogeneous.label_source, BMSZ.Homogeneous.label_mark, BMSZ.Homogeneous.label_prediction}
+  \lean{BMSZ.Homogeneous.twist_permitted, BMSZ.Homogeneous.labelExpansion_marks, BMSZ.Homogeneous.labelExpansion_nonneg}
+  \lean{BMSZ.Homogeneous.labelClass_eq, BMSZ.Homogeneous.labelClass_eq_iff, BMSZ.Homogeneous.labelClass_read}
+  \lean{BMSZ.Homogeneous.labelExpansion, BMSZ.Homogeneous.labelClass, BMSZ.Homogeneous.labelExpansion_prediction}
+  \lean{BMSZ.Homogeneous.labelClass_entry, BMSZ.Homogeneous.labelClass_cycle, BMSZ.Homogeneous.labelClass_cycle_eq_iff}
+  \leanok
+  \uses{lem:hom_outer_det,cor:hom_weak_cycle}
+  At each signature the marked expansion of the geometric
+  class attached to a label is the label cycle of the
+  counting program. This is also the prediction in
+  Theorem~3.16(a). Given a tower with the good-parity
+  packet construction, this class reads as the associated
+  cycle of the indicated lift. Two of these readings agree
+  exactly when the geometric classes agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the four ordinary families use the inverse painting
+  parametrization and the outer determinant just computed.
+  In both quaternionic families the final bit is zero
+  and the signed diagram has its canonical marking.
+  These are precisely the two branches of the analytic
+  prediction. Apply the stabilizer reading to the
+  nonnegative expansion. For the last assertion substitute
+  the cycle equality for each entry of the supplied tower
+  and use Lemma~\ref{lem:hom_outer_det}.
+\end{proof}
