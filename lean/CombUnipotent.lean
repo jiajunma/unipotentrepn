@@ -2610,6 +2610,9 @@ import CombUnipotent.Annihilator.RegularLeft
 import CombUnipotent.Annihilator.Dominance
 import CombUnipotent.Annihilator.Series
 import CombUnipotent.Annihilator.Evaluation
+import CombUnipotent.Annihilator.Sublattice
+import CombUnipotent.Annihilator.RealCategory
+import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
