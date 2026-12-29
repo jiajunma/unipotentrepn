@@ -21,6 +21,7 @@ KIMI = HOME / ".local/lib/kimi-hpc/kimi"
 KEY = HOME / ".config/kimi-hpc/api-key"
 HOST = "api.moonshot.cn"
 KMODEL = "kimi-k3.2-flash"
+EFFORT = {"kimi": "max", "codex-kimi": "xhigh"}
 SENSITIVE = re.compile(
     r"(?i)bearer\s+\S{10,}|sk-[\w-]{16,}|https?://[^/\s]+:[^/\s]+@|"
     r"-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY|(?:api[_-]?key|token|password)\s*[:=]\s*\S{8,}"
@@ -92,8 +93,11 @@ provider = "moonshot"
 model = "{model}"
 max_context_size = 262144
 capabilities = ["thinking", "always_thinking", "tool_use"]
+support_efforts = ["low", "high", "max"]
+default_effort = "{EFFORT[kind]}"
 [thinking]
 enabled = true
+effort = "{EFFORT[kind]}"
 [loop_control]
 max_attempts_per_step = 1
 max_steps_per_turn = 1
@@ -113,7 +117,7 @@ max_steps_per_turn = 1
     env["CODEX_SQLITE_HOME"] = str(root)
     (root / "config.toml").write_text(f"""model = "{model}"
 model_provider = "moonshot_kimi"
-model_reasoning_effort = "high"
+model_reasoning_effort = "{EFFORT[kind]}"
 approval_policy = "never"
 allow_login_shell = false
 web_search = "disabled"
@@ -148,7 +152,9 @@ def usage(data):
         return next((x for x in values if type(x) is int and x >= 0), None)
 
     detail = data.get("input_tokens_details") or data.get("prompt_tokens_details") or {}
+    generated = data.get("output_tokens_details") or data.get("completion_tokens_details") or {}
     return dict(
+        reasoning_tokens=nonneg(data.get("reasoning_output_tokens"), generated.get("reasoning_tokens")),
         input_tokens=nonneg(data.get("input_tokens"), data.get("prompt_tokens")),
         cached_tokens=nonneg(data.get("cached_input_tokens"), detail.get("cached_tokens"),
                              data.get("cached_tokens")),
@@ -220,7 +226,8 @@ def parse_events(kind, raw):
 def moonshot(kind, prompt, timeout):
     allocation()
     cx, site = codex_api()
-    result = dict(model=KMODEL, transport="official_proxy", provider=HOST, complete=False)
+    result = dict(model=KMODEL, transport="official_proxy", provider=HOST, complete=False,
+                  requested_effort=EFFORT[kind])
     if not private_key_file():
         return dict(result, error="key_permissions")
     with tempfile.TemporaryDirectory(prefix="fgkey-client-", dir="/tmp") as name:

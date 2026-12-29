@@ -166,8 +166,12 @@ class BoundaryTests(Scratch):
             self.assertNotIn("clash", cfg.lower())
             self.assertNotIn("HPC_MOONSHOT_KEY", env)
             if client == "kimi":
+                self.assertIn('support_efforts = ["low", "high", "max"]', cfg)
+                self.assertIn('default_effort = "max"', cfg)
+                self.assertIn('\neffort = "max"', cfg)
                 self.assertIn("tools: []", (self.root / "translate.md").read_text())
             else:
+                self.assertIn('model_reasoning_effort = "xhigh"', cfg)
                 self.assertIn("--no-subagents", args)
                 self.assertIn("shell_tool = false", cfg)
 
@@ -192,6 +196,9 @@ class BoundaryTests(Scratch):
                                       input_tokens_details={"cached_tokens": 11}))
         self.assertEqual(counters["cached_tokens"], 11)
         self.assertIsNone(counters["write_tokens"])
+        self.assertIsNone(counters["reasoning_tokens"])
+        self.assertEqual(clients.usage({"output_tokens_details": {"reasoning_tokens": 18}})
+                         ["reasoning_tokens"], 18)
         self.assertIsNone(clients.usage(dict(input_tokens=True))["input_tokens"])
 
 

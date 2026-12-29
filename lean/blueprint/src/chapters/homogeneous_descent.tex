@@ -1569,3 +1569,92 @@ of the calculations below uses a regular section of an orbit map.
   the coefficient calculation. The construction allows
   repeated summands and the empty sum.
 \end{proof}
+
+\section{Markings of admissible bundles}
+
+\begin{theorem}[The geometric domain of (9.16)]
+  \label{thm:hom_geometric_markings}
+  \lean{BMSZ.Homogeneous.baseOrbit_datum, BMSZ.Homogeneous.label_datum, BMSZ.Homogeneous.label_forget}
+  \lean{BMSZ.Homogeneous.label_injective, BMSZ.Homogeneous.label_read, BMSZ.Homogeneous.baseOrbit}
+  \lean{BMSZ.Homogeneous.label, BMSZ.Homogeneous.label_mem, BMSZ.Homogeneous.baseOrbit_nonempty}
+  \lean{BMSZ.Homogeneous.label_bijective, BMSZ.Homogeneous.label_range, BMSZ.Homogeneous.markings}
+  \leanok
+  \uses{thm:hom_916,thm:hom_aod,thm:reflection_decode}
+  Let $i$ index a nilpotent orbit of the specified shape on a
+  classical space. Use the full cover and the corrected character
+  $\eta$ in (9.16). The fibre of (4.8) over $i$ is empty
+  precisely when its stabilizer has no admissible line. Otherwise
+  (9.16) maps this fibre bijectively onto the marked diagrams of
+  the given type that fit the representative of $i$. The maps
+  are jointly injective, and forgetting the marks recovers $i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Invert Theorem~\ref{thm:hom_aod} on a class to obtain its
+  unique index and stabilizer line. Apply the normalized row
+  tests of Theorem~\ref{thm:hom_916}. The signed diagram of any
+  fitting marking is the signed diagram of this index. Thus two
+  equal markings have the same index and the same stabilizer
+  line. If the fibre contains a class, use its line as the
+  starting point for the independent changes of row signs in
+  Theorem~\ref{thm:hom_916}. This supplies every allowed marking.
+\end{proof}
+
+\begin{proposition}[Recovering all multiplicities]
+  \label{prop:hom_geometric_reading}
+  \lean{BMSZ.Homogeneous.paired_complex_iff, BMSZ.Homogeneous.paired_line, BMSZ.Homogeneous.paired_exists}
+  \lean{BMSZ.Homogeneous.paired_existsUnique, BMSZ.Homogeneous.readsIntegral.complex, BMSZ.Homogeneous.integral_marks_iff}
+  \lean{BMSZ.Homogeneous.cycle_marks_iff, BMSZ.Homogeneous.integral_reading, BMSZ.Homogeneous.cycle_reading}
+  \lean{BMSZ.Homogeneous.readsIntegral, BMSZ.Homogeneous.readsCycle, BMSZ.Homogeneous.integral_forget}
+  \lean{BMSZ.Homogeneous.cycle_forget, BMSZ.Homogeneous.label_rank, BMSZ.Homogeneous.cycle_label}
+  \lean{BMSZ.Homogeneous.rankMap}
+  \leanok
+  \uses{thm:hom_geometric_markings,prop:hom_aod_cone,thm:reflection_recover}
+  Each nonnegative integral sum of admissible bundles admits
+  a unique marked cycle. Equality of the cycles is equivalent
+  to equality of the classes in the integral group and also
+  in the complex group. The orbit ranks of the sum are the
+  coefficients of the cycle obtained by forgetting the marks.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pair each line with its marking and add the pairs.
+  For a fixed index and line, extend the coefficient functional
+  of Theorem~\ref{thm:reflection_recover} from $\mathbb Z$
+  to $\mathbb C$. Its value on $1\otimes x$ is the original
+  integral multiplicity at that marking. Outside the image
+  all coefficients vanish. Thus complexification retains every
+  multiplicity. Conversely the decoding map takes equal cycles
+  to equal stabilizer classes. For ranks, a single line contributes
+  one at its base orbit and zero elsewhere. Add these equalities
+  and use compatibility of evaluation with extension of scalars.
+\end{proof}
+
+\begin{theorem}[The free groups on the admissible classes]
+  \label{thm:hom_geometric_span}
+  \lean{BMSZ.Homogeneous.labelSum_single, BMSZ.Homogeneous.assemble_single, BMSZ.Homogeneous.assemble_injective}
+  \lean{BMSZ.Homogeneous.labelSum_injective, BMSZ.Homogeneous.assemble_eq_iff, BMSZ.Homogeneous.complex_assemble_eq_iff}
+  \lean{BMSZ.Homogeneous.assemble, BMSZ.Homogeneous.labelSum, BMSZ.Homogeneous.integralLine_complex}
+  \lean{BMSZ.Homogeneous.assembleInt_complex, BMSZ.Homogeneous.assembleInt_injective, BMSZ.Homogeneous.assembleInt_eq_iff}
+  \lean{BMSZ.Homogeneous.integral_stabilizer_eq_iff, BMSZ.Homogeneous.integralLine, BMSZ.Homogeneous.assembleInt}
+  \lean{BMSZ.Homogeneous.integralLabels}
+  \leanok
+  \uses{thm:hom_geometric_markings,thm:hom_line_independence,thm:hom_alg_order}
+  For arbitrary finite sums with integer or complex coefficients,
+  equality of the marked sums is equivalent to equality of
+  the bundle classes and to equality after evaluation on the
+  stabilizers. The integral and complex sums agree under the
+  respective changes of coefficients.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The marking map is injective on the indexing set, so the
+  induced map on finitely supported functions is injective.
+  For bundles with complex coefficients use the independence
+  of the line classes. For integral coefficients first check on
+  a single line that extending the sum gives the complex sum
+  with its coefficients embedded in $\mathbb C$. Extend by
+  additivity. Injectivity of $\mathbb Z\to\mathbb C$ on each
+  coefficient gives the integral assertion. Evaluation is an
+  isomorphism for both choices of coefficients.
+\end{proof}
