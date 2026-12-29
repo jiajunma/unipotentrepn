@@ -57,6 +57,106 @@ The space $\mathcal S(E)$ carries its Schwartz topology throughout.
   The integrands agree, giving $Tf=\langle Te,e\rangle f$.
 \end{proof}
 
+\section{Smoothness and growth on the Heisenberg group}
+
+\begin{definition}[The category in JAMS 6.1]
+  \label{def:heisenberg_category}
+  \lean{BMSZ.Analysis.Heisenberg.Parameters, BMSZ.Analysis.Heisenberg.coordinates, BMSZ.Analysis.Heisenberg.Moderate}
+  \lean{BMSZ.Analysis.Heisenberg.Smooth, BMSZ.Analysis.Heisenberg.InCategory, BMSZ.Analysis.Heisenberg.InVacuum}
+  \lean{BMSZ.Analysis.Heisenberg.VacuumIsLine, BMSZ.Analysis.Heisenberg.Equivalent, BMSZ.Analysis.Heisenberg.StoneVonNeumann}
+  \leanok
+  \uses{thm:heisenberg_model}
+  Take $a=(q,p,z)\in E\times E\times\mathbb R$ as exponential coordinates.
+  Let $F$ be a Hausdorff complete metrizable locally convex complex vector
+  space. For an action $\pi$ of $H$ by continuous linear automorphisms,
+  require $F\ne 0$, joint continuity, topological irreducibility, and
+  $\pi(0,0,t)=e^{it}$. Each $a\mapsto L(\pi(a)u)$ must be smooth for
+  $L\in F'$ and $u\in F$. For each continuous seminorm $P$ require a
+  continuous seminorm $Q$ and $k\in\mathbb N$ with
+  \[
+     P(\pi(a)u)\le (1+\|a\|)^k Q(u)\qquad (a\in H,\ u\in F).
+  \]
+  The vacuum consists of the $u$ for which the derivatives at zero of
+  $L(\pi(tv,0,0)u)$ and $L(\pi(0,tv,0)u)$ satisfy
+  $\partial_q-i\partial_p=0$ for every $v\in E$ and $L\in F'$.
+  Equivalence means an equivariant topological linear isomorphism.
+  The classification assertion says that every object in this category
+  is equivalent to the Schr\"odinger model.
+\end{definition}
+
+\begin{lemma}[Uniform moderate growth]
+  \label{lem:heisenberg_growth}
+  \lean{BMSZ.Analysis.Heisenberg.packetParameters, BMSZ.Analysis.Heisenberg.packet_displacement, BMSZ.Analysis.Heisenberg.rho_packet}
+  \lean{BMSZ.Analysis.Heisenberg.rho_joint, BMSZ.Analysis.Heisenberg.rho_moderate, BMSZ.Analysis.Heisenberg.orbit_continuous}
+  \leanok
+  \uses{lem:heisenberg_averages,lem:schwartz_window,def:heisenberg_category}
+  The action on $\mathcal S(E)$ is jointly continuous in $(a,u)$
+  and has the stated moderate growth.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the packet formula use the linear parameters
+  $y=-\sqrt2\,q$ and $\xi=\sqrt2\,p/(2\pi)$.
+  The remaining scalar is $e^{i(z+p\cdot q)}$.
+  Translation and modulation are jointly continuous.
+  The seminorm estimate for modulation changes $P$ to a seminorm $R$
+  at cost $(1+\|\xi\|)^k$, and translation changes $R$ to $Q$ at
+  cost $(1+\|y\|)^m$. Bound both weights by a constant times
+  $1+\|a\|$ and absorb the constant into $Q$.
+\end{proof}
+
+\begin{lemma}[Differentiation against distributions]
+  \label{lem:heisenberg_test_derivative}
+  \lean{BMSZ.Analysis.Heisenberg.derivative_from_lines, BMSZ.Analysis.Heisenberg.test_of_pointwise, BMSZ.Analysis.Heisenberg.ray_test}
+  \lean{BMSZ.Analysis.Heisenberg.line_coordinates, BMSZ.Analysis.Heisenberg.generator_add, BMSZ.Analysis.Heisenberg.generator_smul}
+  \lean{BMSZ.Analysis.Heisenberg.central, BMSZ.Analysis.Heisenberg.differential, BMSZ.Analysis.Heisenberg.differential_apply}
+  \lean{BMSZ.Analysis.Heisenberg.line_derivative, BMSZ.Analysis.Heisenberg.central_smooth, BMSZ.Analysis.Heisenberg.orbit_derivative}
+  \lean{BMSZ.Analysis.Heisenberg.rho_smooth}
+  \leanok
+  \uses{lem:heisenberg_growth,thm:heisenberg_vacuum}
+  For $v=(b,c,t)$ put $D_v=\mathrm{position}(b)+\mathrm{momentum}(c)$
+  and $s(a,v)=t+p\cdot b-c\cdot q$. Every scalar orbit
+  $f_u(a)=L(\rho(a)u)$ is smooth, with differential
+  \[
+      d f_u(a)v=f_{D_v u}(a)+i\,s(a,v)f_u(a).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the line $(rb,rc,0)$ the pointwise derivative is the translate
+  of $D_vu$. Integrate the continuous Schwartz-valued derivative over
+  a compact interval. Point evaluations identify its integral with the
+  increment of the orbit, so the fundamental theorem of calculus applies
+  after every $L$. The group law gives the additional central coordinate
+  $r s(a,v)$ when factoring $a+rv$ as $a$ times $(rb,rc,0)$.
+  This proves the formula along lines. The right hand side is linear
+  in $v$ and continuous in $a$ in operator norm by finite dimensionality.
+  The mean value estimate along a segment gives the Fréchet derivative.
+  Induction on the order of differentiation now proves the assertion
+  for all $u$ simultaneously.
+\end{proof}
+
+\begin{theorem}[Existence and the vacuum in JAMS 6.1]
+  \label{thm:heisenberg_smooth}
+  \lean{BMSZ.Analysis.Heisenberg.schrodinger_category, BMSZ.Analysis.Heisenberg.vacuum_iff}
+  \lean{BMSZ.Analysis.Heisenberg.schrodinger_vacuum, BMSZ.Analysis.Heisenberg.vacuum_transport}
+  \leanok
+  \uses{def:heisenberg_category,thm:heisenberg_irreducible,lem:heisenberg_test_derivative,thm:heisenberg_vacuum}
+  The Schr\"odinger model belongs to the stated category. Its vacuum
+  is the line of the Gaussian, and the vacuum of any equivalent
+  representation is one-dimensional.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Combine the preceding estimates with irreducibility and the central
+  character. Test the vacuum condition on the coordinate directions
+  and point evaluations to get the annihilator equations. Conversely,
+  the Gaussian satisfies these equations in every direction, and the
+  derivative formula above proves the identity after every continuous
+  linear functional. Composition of functionals with an intertwiner
+  and its inverse transports the common kernel.
+\end{proof}
+
 \section{The extension on the prescribed classical groups}
 
 \begin{lemma}[Comparison of extensions]
@@ -124,7 +224,6 @@ The space $\mathcal S(E)$ carries its Schwartz topology throughout.
   two isometries, and any closed invariant subspace is $H$-invariant.
 \end{proof}
 
-This proves uniqueness even among all extensions by continuous linear
-automorphisms on the fixed model. Smoothness of the orbit maps and the
-classification of arbitrary irreducible smooth Fréchet representations
-of moderate growth are separate obligations in JAMS 6.1 and 6.2.
+The classification assertion in Definition~\ref{def:heisenberg_category}
+and smoothness of this extension on the semidirect product still need
+proofs. Uniqueness already holds for all continuous linear automorphisms.
