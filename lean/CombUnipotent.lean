@@ -5196,6 +5196,9 @@ import CombUnipotent.Analysis.NativeRallisDetection
 import CombUnipotent.Analysis.NativeRallisDensity
 import CombUnipotent.Analysis.NativeRallisNonzero
 import CombUnipotent.Analysis.NativeRallisCriterion
+import CombUnipotent.Analysis.NativeRallisCycles
+import CombUnipotent.Analysis.NativeRallisParabolic
+import CombUnipotent.Analysis.NativeRallisMeasured
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
