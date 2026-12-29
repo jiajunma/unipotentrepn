@@ -1124,6 +1124,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | WE3 | fe7e758cf4 | 7 | 7 | The common kernel on a finite span specializes at zero from an infinite sequence of polynomial tuples. Independent of project inputs. The Verma application at a fixed relative weight remains open. Jobs 4894156 and 4894213, independent source check 4894243 and ledger 4894244. |
 | OA10 | 55ec10e741 | 4 | 12 | Closed injectivity and comparison on the actual support within a domain stable under isomorphisms, subquotients and sums and containing zero. No extension closure of that domain is required. Rational specialization and top stabilizer readings remain open. Job 4894242, independent source check 4894280 and ledger 4894294. |
 | RS7 | 60cea0057d | 6 | 18 | Proved rationality for the full compact cover is stable and inherited at the origin. Both iterated fibres thus have the same support and class inside the rational domain. The geometric cycle reading remains. Job 4894321, independent source check 4894419 and ledger 4894429. |
+| RS8 | 0a1f0042d1 | 7 | 19 | The integral full-stabilizer cycle reads the common supported class on each partition bound. This step assumes the common class and a bound on one module. Fresh jobs 4894321 and 4894489, paired sources 4894524 and ledger 4894801. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
