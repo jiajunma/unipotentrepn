@@ -7,7 +7,7 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 40 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 41 |
 | [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 282 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
@@ -51,8 +51,9 @@ The independent statement of Theorem 2.1 is tracked in [#312](https://github.com
 | WFCP | P0 | [#335](https://github.com/jiajunma/unipotentrepn/issues/335) | Derive the two-parameter symbol of normalized real induction in the compact picture | [#241](https://github.com/jiajunma/unipotentrepn/issues/241), [#238](https://github.com/jiajunma/unipotentrepn/issues/238) |
 | WFSP | P0 | [#336](https://github.com/jiajunma/unipotentrepn/issues/336) | Compare the two iterated special fibres of a finite equivariant Rees module | [#137](https://github.com/jiajunma/unipotentrepn/issues/137), [#209](https://github.com/jiajunma/unipotentrepn/issues/209) |
 | WFEF | P0 | [#337](https://github.com/jiajunma/unipotentrepn/issues/337) | Compute the top sheets of the classical eigenflag degeneration for parabolic induction | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#352](https://github.com/jiajunma/unipotentrepn/issues/352) |
-| WFSY | P0 | [#338](https://github.com/jiajunma/unipotentrepn/issues/338) | Determine the symmetric branches and multiplicities in the corrected signed induction formulas | [#337](https://github.com/jiajunma/unipotentrepn/issues/337), [#336](https://github.com/jiajunma/unipotentrepn/issues/336) |
+| WFSY | P0 | [#338](https://github.com/jiajunma/unipotentrepn/issues/338) | Determine the symmetric branches and multiplicities in the corrected signed induction formulas | [#337](https://github.com/jiajunma/unipotentrepn/issues/337), [#336](https://github.com/jiajunma/unipotentrepn/issues/336), [#359](https://github.com/jiajunma/unipotentrepn/issues/359) |
 | WFCT | P0 | [#352](https://github.com/jiajunma/unipotentrepn/issues/352) | Classify every complex flag above an induced top matrix by the bottom filtration | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
+| WFCE | P0 | [#359](https://github.com/jiajunma/unipotentrepn/issues/359) | Compute the Cartan permutation on the complex flags of the induced top orbit | [#352](https://github.com/jiajunma/unipotentrepn/issues/352) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
 | PAST | P0 | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | State JAMS Theorem 2.1 independently of LocalAssumptions on all ten real groups | – |
 | PADF | P0 | [#353](https://github.com/jiajunma/unipotentrepn/issues/353) | Prove the full-center Duflo theorem on the enveloping algebras of all three JAMS matrix families | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) |
