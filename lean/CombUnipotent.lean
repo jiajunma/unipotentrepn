@@ -647,6 +647,8 @@ import CombUnipotent.CountingProof.TripleChange
 import CombUnipotent.CountingProof.BlockWedge
 import CombUnipotent.CountingProof.BlockOrientation
 import CombUnipotent.CountingProof.VeryEvenPartner
+import CombUnipotent.CountingProof.ParityRestriction
+import CombUnipotent.CountingProof.ParityTriple
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -5732,6 +5734,17 @@ import CombUnipotent.Analysis.NativeRallisSpectrumNative
 import CombUnipotent.Analysis.NativeRallisComplete
 import CombUnipotent.Analysis.NativeRallisCompleteDoubling
 import CombUnipotent.Analysis.NativeRallisCompleteCycles
+import CombUnipotent.Analysis.NativeRallisJetAdjoint
+import CombUnipotent.Analysis.NativeRallisJetNorm
+import CombUnipotent.Analysis.NativeRallisJetSmoothing
+import CombUnipotent.Analysis.NativeRallisJetEmbedding
+import CombUnipotent.Analysis.NativeRallisJetCost
+import CombUnipotent.Analysis.NativeRallisJetCompact
+import CombUnipotent.Analysis.NativeRallisJetFactors
+import CombUnipotent.Analysis.NativeRallisJetInduced
+import CombUnipotent.Analysis.NativeRallisJetChart
+import CombUnipotent.Analysis.NativeRallisJetWeak
+import CombUnipotent.Analysis.NativeRallisJetStrict
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
