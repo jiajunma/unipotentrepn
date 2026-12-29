@@ -1,0 +1,94 @@
+\chapter{Matrix velocities and the derivative of conjugation}
+\label{chap:jams_velocity_space}
+
+The real and quaternionic linear groups and the two unitary groups use the same
+tangent calculation (issue \#482). Let $T$ be a continuous homomorphism into a
+finite-dimensional normed real algebra $M$. Let $V$ be a real subspace
+containing $T(g)-T(g^{-1})$ for every $g$. Suppose every exponential line in
+$V$ lifts to a continuous one-parameter subgroup. For conjugation we also use
+the topological group operations.
+
+\begin{lemma}[All real velocities]
+  \label{lem:jh_velocity}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_velocity_ambient, BMSZ.Theory.Paper.JAMS.Family.matrix_velocity_lift, BMSZ.Theory.Paper.JAMS.Family.matrix_velocity_mem}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_velocity_exists}
+  \leanok
+  \uses{lem:jd_exp}
+  The velocities of $T\circ c$ at zero for continuous one-parameter subgroups $c$
+  are precisely the elements of $V$. Each such curve has a velocity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A continuous one-parameter subgroup in the ambient algebra is an exponential
+  line. Its derivative at zero is its generator. The map $A\mapsto (A-A^{-1})/2$
+  near the identity has derivative the identity there. Composing with this map
+  gives the same derivative and a curve in $V$. The slopes remain in $V$ and so
+  does their limit since $V$ is closed. Conversely differentiate a lifted
+  exponential line.
+\end{proof}
+
+\begin{lemma}[Conjugate curves]
+  \label{lem:jh_conjugate}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_conjugate_velocity, BMSZ.Theory.Paper.JAMS.Family.matrix_adjoint_ambient, BMSZ.Theory.Paper.JAMS.Family.matrix_conjugate_mem}
+  \leanok
+  \uses{lem:jh_velocity}
+  Conjugating a curve of velocity $X$ by $g$ gives velocity $T(g)XT(g^{-1})\in
+  V$. With fixed $Y\in M$, the curve $T(c(t))YT(c(t)^{-1})$ has velocity $XY-YX$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the two constant multiplications in the first formula. The
+  conjugate is itself a continuous one-parameter subgroup, so its velocity
+  belongs to $V$. For the second formula use $c(t)^{-1}=c(-t)$ and the product
+  rule at the identity.
+\end{proof}
+
+\begin{definition}[Conjugation on the real submodule]
+  \label{def:jh_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixAdjoint}
+  \leanok
+  \uses{lem:jh_conjugate}
+  Write $\operatorname{Ad}_g X$ for $T(g)XT(g^{-1})$ as an element of $V$.
+\end{definition}
+
+\begin{lemma}[Closure under brackets]
+  \label{lem:jh_bracket}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_adjoint_one, BMSZ.Theory.Paper.JAMS.Family.matrix_bracket_mem}
+  \leanok
+  \uses{def:jh_adjoint, lem:jh_conjugate}
+  Conjugation by the identity fixes $V$ pointwise. For $X,Y\in V$ the commutator
+  $XY-YX$ belongs to $V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first assertion follows from $T(1)=1$. Choose a path of velocity $X$. The
+  slopes of its conjugation of $Y$ lie in $V$ and converge to the commutator. Use
+  closedness again.
+\end{proof}
+
+\begin{definition}[The tangent Lie algebra]
+  \label{def:jh_real}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixRealLie, BMSZ.Theory.Paper.JAMS.Family.matrixCommutator}
+  \leanok
+  \uses{lem:jh_bracket}
+  Equip $V$ with its real Lie subalgebra structure in $M$. We use the same
+  commutator as a vector of the normed subspace $V$.
+\end{definition}
+
+\begin{theorem}[Differentiation inside the real submodule]
+  \label{thm:jh_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_adjoint_derivative}
+  \leanok
+  \uses{def:jh_real}
+  For any path $c$ as above with velocity $X$ and for $Y\in V$, the derivative of
+  $\operatorname{Ad}_{c(t)}Y$ at zero in $V$ is $[X,Y]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compose the ambient derivative with a continuous real-linear projection onto
+  $V$. This projection fixes both the curve and its derivative.
+\end{proof}
+
+These calculations determine the Lie bracket of the matrix velocities. To
+obtain the bracket of the operators on the original space, one must
+differentiate their conjugation identity as well.
