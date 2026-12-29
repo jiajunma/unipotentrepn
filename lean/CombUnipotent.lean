@@ -2424,6 +2424,11 @@ import CombUnipotent.Theory.JAMSQuadratic
 import CombUnipotent.Theory.JAMSQuadraticVerma
 import CombUnipotent.Theory.JAMSQuadraticShift
 import CombUnipotent.Theory.JAMSQuadraticScalar
+import CombUnipotent.Theory.JAMSStringSquares
+import CombUnipotent.Theory.JAMSStringSquaresProofs
+import CombUnipotent.Theory.JAMSStringSquaresIdentities
+import CombUnipotent.Theory.JAMSNeutralNorm
+import CombUnipotent.Theory.JAMSNeutralSquare
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
