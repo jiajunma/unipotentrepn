@@ -2911,3 +2911,100 @@ of coinvariants have the Hausdorff quotient topology.
   the original residual rank. The two embeddings agree with the
   input maps and the character list is injective.
 \end{proof}
+
+\section{Doubling before imposing the Rallis dimension}
+
+\begin{lemma}[The complement in Section 7.2]
+  \label{lem:native_rallis_block_rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.FlagRank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.FlagRank.target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.flagRank_of}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.complement, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.exists_decomposition}
+  \leanok
+  Let the ambient space be split and fix both block embeddings
+  of Section 7. Suppose $p_1\leq p_2$ and $q_1\leq q_2$. The two
+  block kinds agree, $p_2-p_1=q_2-q_1=\kappa$, and the second space
+  has an isometric middle copy of the first and a stable null flag
+  of dimension $\kappa$ in its orthogonal complement.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature of the orthogonal sum and the splitting criterion
+  give the two equalities and the parity condition in the quaternionic
+  cases. Take the split complementary signature, using the even
+  orthogonal kind for an odd orthogonal source. Classify the direct
+  sum with this complement by its grading, form and real structure.
+  The positive weight space of the complement gives the flag.
+\end{proof}
+
+\begin{lemma}[The middle embedding and the stabilizers]
+  \label{lem:native_rallis_block_plane}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.toBlockRow, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.toBlockRow_maps}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.auxiliary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.exists_row}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.middle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.core, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.exists_middle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.embedding}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.acts}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.phase, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.native}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.blockFrame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.coordinates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.C₀, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.C₂}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.C₃, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.frame}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.forms, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.metric}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.right, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.lower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.lift_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.action, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.diagonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.image}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.orthogonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.components}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.form_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.left_preserves}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.source_chart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.maps_compact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.inclusion, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.stabilizers, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.quarter}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.isometry, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.middle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inter, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.c, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.forward}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.W, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.middleAction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.compactImage, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.covering, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.par}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Y, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.radical, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.closed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.hflag}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.ambient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.preserved, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.generators}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.ambient_basic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.ambient_ops, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.forms}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.space, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.splitCoordinates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.central, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.fixes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.on_plane}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inverse, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.large, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.large_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.diagonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.closed_large}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.enc_generator, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.enc_stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.X}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.E, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.J, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.conj_square}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.datum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.axis_I, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.axis_J}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.op_cancel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inverse_I, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inverse_J}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.paper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.small_ker, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.locally_small}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.locally_large}
+  \leanok
+  \uses{lem:native_rallis_block_rank}
+  A single block diagram supplies the two lifted actions,
+  the middle embedding on the covers and both parabolics.
+  The large stabilizer preserves the complex plane formed by
+  the graph of the middle copy and the null flag.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The standard diagram construction fixes the block maps and
+  cover signs for an auxiliary group of the dual kind. Its
+  dimension is unrestricted. Pass to real coordinates on all
+  three spaces. The diagonal action and the defining operators
+  identify the compact stabilizers. The Witt coordinates give
+  the small parabolic and its radical. On the large plane the
+  auxiliary operators restrict to the complex and real structures.
+  The two stabilizers are closed.
+\end{proof}
+
+\begin{theorem}[Unrestricted doubling chart]
+  \label{thm:native_rallis_block_chart}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.coordinates_of_family, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.doubling_chart}
+  \leanok
+  \uses{lem:native_rallis_block_plane}
+  The hypotheses of Section 7.2 alone supply the chart on the
+  prescribed blocks. If a family of intermediate signatures is
+  already given, its chart passes to the single diagram with the
+  same two metrics and splitting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the complement lemma, choose the normalized diagram on
+  the fixed orthogonal sum, and use its lifted middle map. For
+  an existing family the first coordinate of the target signature
+  identifies the index of its decomposition with $p_2-p_1$.
+  Changing this index along the equality preserves all the data.
+\end{proof}
