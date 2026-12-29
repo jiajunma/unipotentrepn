@@ -2591,6 +2591,9 @@ import CombUnipotent.Cartans.RealParameterSliceAction
 import CombUnipotent.Cartans.RealParameterSliceQuotient
 import CombUnipotent.Cartans.RealParameterWallRows
 import CombUnipotent.Annihilator.Foundations
+import CombUnipotent.Annihilator.Characters
+import CombUnipotent.Annihilator.Cutoff
+import CombUnipotent.Annihilator.Lift
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
