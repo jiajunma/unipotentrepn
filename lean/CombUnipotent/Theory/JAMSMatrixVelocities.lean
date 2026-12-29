@@ -19,4 +19,13 @@ theorem matrix_velocity_exists {G : Type} [Group G] [TopologicalSpace G] {M : Ty
   have hxV : x ∈ V := matrix_velocity_mem T V hr hc hx
   exact ⟨⟨x, hxV⟩, hx⟩
 
+theorem matrix_conjugate_mem {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {M :
+    Type} [NormedRing M] [NormedAlgebra ℝ M] [FiniteDimensional ℝ M] (T : G →* M) (V : Submodule ℝ
+    M) (hr : ∀ g, T g - T g⁻¹ ∈ V) (he : Exponentials T V) (g : G) (X : V) :
+    T g * X.val * T g⁻¹ ∈ V := by
+  obtain ⟨c, hc, hx⟩ := matrix_velocity_lift T V he X
+  exact matrix_velocity_mem T V hr
+    (BMSZ.Theory.GoodOscillator.conjugate_direction g hc)
+    (matrix_conjugate_velocity T hc hx g)
+
 end BMSZ.Theory.Paper.JAMS.Family
