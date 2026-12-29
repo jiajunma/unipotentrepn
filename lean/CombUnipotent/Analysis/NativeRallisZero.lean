@@ -77,9 +77,6 @@ theorem zero_scalar_simple (hz : S.sig.dim = 0) :
   obtain ⟨z,rfl⟩ := hq x
   exact (show z ∈ M.comap q from hM.symm ▸ Submodule.mem_top)
 
-variable {L : LocalData} [LocalAssumptions L]
-  (hd : 0 < S.sig.dim → (d.scalarPair p).howePair ∈ L.howePairs)
-
 include p h in
 theorem rallis_admissible :
     Admissible R.dk R.native.K.subtype (residual d.ambient) := by
@@ -87,13 +84,13 @@ theorem rallis_admissible :
   · exact d.zero_scalar_admissible h hz
   exact d.scalar_admissible p
 
-include hd in
+include p h in
 theorem rallis_simple_unitary :
     (Germs.action (residual d.ambient)).Simple ∧
       Positive.UnitaryForm (fun g ↦ residual d.ambient g) (Average.haar d h) := by
   rcases Nat.eq_zero_or_pos S.sig.dim with hz|hz
   · exact ⟨d.zero_scalar_simple p h hz,Orbital.haar_unitary h (OscillatorChoice.phases p)
       (Classical.choice (d.rallis_plane h)) (d.zero_scalar_admissible h hz)⟩
-  exact d.lemma_7_9_e p h (LocalAssumptions.howeBilinear _ (hd hz))
+  exact d.lemma_7_9_e p h
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram

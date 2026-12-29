@@ -1,3 +1,4 @@
+import CombUnipotent.Analysis.ThetaScalarLift
 import CombUnipotent.Analysis.NativeRallisLength
 import CombUnipotent.Analysis.NativeRallisFull
 import CombUnipotent.Analysis.NativeRallisPlane
@@ -5,8 +6,9 @@ import CombUnipotent.Analysis.NativeRallisPlane
 /-!
 # Lemma 7.9(e) for the actual scalar Howe pair
 
-The bilinear Howe theorem concerns the matrix source, including when
-the middle group is metaplectic. Full smooth closure is already proved.
+The vacuum argument applies to the descended matrix source, including
+the metaplectic case. The ordinary Howe implication without a
+specified integral parameter is retained separately.
 -/
 
 noncomputable section
@@ -15,7 +17,7 @@ open Theory Theory.GoodIntegral Theory.WavefrontRow.Incidence
 open Symplectic Symplectic.Two Heisenberg QuotientDual Sharp BMSZ.Analysis.SectionTen.Moment
 open OscillatorChoice.Rallis
 open OscillatorChoice.Rallis.OrdinaryPair (scalar unit scalar_simple)
-attribute [local instance] Two.model_poly polynormable_quotient StarExact.full_smul
+attribute [local instance] Two.model_poly polynormable_quotient first_quotient StarExact.full_smul
   StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open dk_inv
 
 local instance (n : ℕ) : UniformContinuousConstSMul ℂ (Model n) :=
@@ -53,22 +55,36 @@ theorem scalar_nonzero :
   apply SiegelVacuum.detects d h (OscillatorChoice.phases p)
   exact SiegelVacuum.relations_le d h ((Submodule.Quotient.mk_eq_zero _).mp he)
 
-include h in
+include p h
 /-- Every upper and lower summand is nonzero, irreducible and unitarizable. -/
-theorem lemma_7_9_e
-    (hb : (d.scalarPair p).howePair.Howe) :
+theorem lemma_7_9_e :
     (Germs.action (residual d.ambient)).Simple ∧
       Positive.UnitaryForm (fun g ↦ residual d.ambient g) (Average.haar d h) := by
   let D := Classical.choice (d.rallis_plane h)
   have hu := Orbital.haar_unitary h (OscillatorChoice.phases p) D
     (d.scalar_casselmanWallach p).admissible
-  exact ⟨⟨⟨_,_,d.scalar_nonzero p h⟩,OscillatorChoice.Rallis.simple
-    d.ambient (d.scalar_finiteHowe p hb) hu⟩,hu⟩
+  let N := relations (Symplectic.source d.ambient)
+  let : UniformSpace (Space d.ambient) := IsTopologicalAddGroup.rightUniformSpace _
+  have : IsUniformAddGroup (Space d.ambient) := isUniformAddGroup_of_addCommGroup
+  have : CompleteSpace (Space d.ambient) := OscillatorChoice.Rallis.complete d.ambient
+  have hn := d.scalar_nonzero p h
+  rw [SiegelVacuum.vector_eq] at hn
+  refine ⟨⟨⟨_,_,hn⟩,(d.scalarPair p).vacuum_irreducible (π := residual d.ambient)
+    N.mkQL N.mkQ_surjective ?_ ?_ hn hu⟩,hu⟩
+  · intro g x
+    exact congrArg N.mkQ (show ((d.linearOscillator p).atPoint (g,1)).op x =
+      (d.ambient.atPoint (g,1)).op x by
+        simpa only [map_one] using d.linear_op p g 1 x)
+  intro g
+  refine ⟨1,fun x ↦ ?_⟩
+  rw [one_smul]
+  apply (Submodule.Quotient.eq N).mpr
+  unfold N
+  rw [← d.scalar_relations p]
+  exact Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨g,x,rfl⟩)
 
-include h in
-theorem scalar_irreducible {L : LocalData} [LocalAssumptions L]
-    (hd : (d.scalarPair p).howePair ∈ L.howePairs) :
+theorem scalar_irreducible :
     Positive.Irreducible (trivialFull d.ambient) :=
-  (d.lemma_7_9_e p h (LocalAssumptions.howeBilinear _ hd)).1.2
+  (d.lemma_7_9_e p h).1.2
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram

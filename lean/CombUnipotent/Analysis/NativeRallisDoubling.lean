@@ -4,8 +4,8 @@ import CombUnipotent.Analysis.NativeRallisSequence
 # Simultaneous comparison for the same normalized sections
 
 Choose both systems of section spaces first. Apply the two forms of
-the star product comparison to them, using ordinary duality for just
-the given positive scalar pairs and the one large group.
+the star product comparison to them, using character independence
+on the large group.
 -/
 
 noncomputable section
@@ -50,7 +50,7 @@ theorem compare_induction (d : P.Rallis) (a : ∀ hc : P.s = .Cstar, Strict P (L
   let i := SiegelFactors.first P.s
   exact induced_residual P r.strong hb hμ T hc (LowerFamily.Z P hc) (a hc) (Y i) (p i) gen
 
-theorem theorem_7_12 {D : LocalData} [LocalAssumptions D] (m : LowerPairs P D)
+theorem theorem_7_12 {D : LocalData} [LocalAssumptions D]
     (t : CW.Images.Ordinary.characters P.R ∈ D.characters P.R.G) :
     Nonempty (P.family.Iterates π B μ) ∧
     (∀ (T : P.family.Iterates π B μ) i, P.family.Doubled i (T i)) ∧
@@ -59,7 +59,7 @@ theorem theorem_7_12 {D : LocalData} [LocalAssumptions D] (m : LowerPairs P D)
       (P.s ≠ .Cstar → ∀ T : P.family.Iterates π B μ, P.family.InducedSum T Y) ∧
       ∀ hc : P.s = .Cstar, (Y (SiegelFactors.first P.s)).Generated →
         ResidualQuotient P π B μ (LowerFamily.Z P hc) (Y (SiegelFactors.first P.s)) :=
-  compare_induction P r hb hμ (decompose P m t) (fun hc ↦ lemma_7_9_d P hc m t)
+  compare_induction P r hb hμ (decompose P t) (fun hc ↦ lemma_7_9_d P hc t)
 
 end RallisRange
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup
