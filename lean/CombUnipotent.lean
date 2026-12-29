@@ -637,6 +637,9 @@ import CombUnipotent.CountingProof.CartanCentralizer
 import CombUnipotent.CountingProof.CartanDeterminant
 import CombUnipotent.CountingProof.CartanSpecial
 import CombUnipotent.CountingProof.CartanConjugacy
+import CombUnipotent.CountingProof.CartanVeryEven
+import CombUnipotent.CountingProof.BlockShuffle
+import CombUnipotent.CountingProof.BlockVolume
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
