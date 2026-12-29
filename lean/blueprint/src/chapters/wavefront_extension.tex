@@ -4435,3 +4435,58 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Agreement on polynomial classes implies agreement on the
   entire completion by the density lemma.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_scalar_zero}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_part, BMSZ.Orbit.Eigenflag.scalar_zero, BMSZ.Orbit.Eigenflag.coeff_scalar_zero, BMSZ.Orbit.Eigenflag.scalar_zero_iff, BMSZ.Orbit.Eigenflag.ker_scalar_zero, BMSZ.Orbit.Eigenflag.scalar_prime, BMSZ.Orbit.Eigenflag.scalar_zero_sub}
+  \leanok
+  In $D=K[[X_i:i\in\Sigma]]$, setting $X_j$ to zero and
+  retaining the other variables defines a $K$-algebra
+  endomorphism. Its kernel is the prime ideal $(X_j)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep precisely the coefficients whose exponent at $j$ is
+  zero. In the coefficient of a product, two exponents add to
+  zero at $j$ exactly when both vanish there. This proves
+  multiplicativity. The coefficients removed are precisely
+  those of a multiple of $X_j$. The target is a domain.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_completion_pointed}
+  \lean{BMSZ.Orbit.Eigenflag.completion_pointed}
+  \leanok
+  For a finitely generated ideal $I$ in a $K$-algebra $A$,
+  every $K$-algebra map from its $I$-adic completion into a
+  $K$-algebra with a rational point carries $I$ into the
+  point ideal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose with the rational point. The resulting map is
+  surjective since it fixes the scalars. Its maximal kernel
+  contains the Jacobson radical, which contains the extended
+  ideal by adic completeness.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_branches_specialize}
+  \lean{BMSZ.Orbit.Eigenflag.branches_specialize, BMSZ.Orbit.Eigenflag.branches_agree_mod_scalar}
+  \leanok
+  \uses{lem:eigenflag_scalar_zero,lem:eigenflag_completion_pointed,thm:eigenflag_completed_central_agreement,thm:eigenflag_local_branches}
+  At a matrix with the collapsed induced columns, all graphs
+  in common orbit and scalar coordinates have identical
+  restrictions at $s=0$. For every $z\in\widehat Z$ and any
+  two components $P,Q$ we have $v_P(z)-v_Q(z)\in(s)$ in
+  $\mathbf C[[w,s]]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Follow each component by setting the scalar variable to
+  zero in the series ring. This ring is reduced and separated
+  at the origin. Both composites preserve the point by the
+  preceding lemma, annihilate the scalar and agree on the
+  orbit coordinates. Apply the comparison on the completed
+  image, then the description of the kernel of restriction.
+\end{proof}
