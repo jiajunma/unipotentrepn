@@ -1245,6 +1245,104 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   contains the original solution.
 \end{proof}
 
+\begin{theorem}[The unitary matrix parameter quotients on both sheets]
+  \label{thm:am_sheet_quotient}
+  \lean{BMSZ.Counting.Symmetric.Marked.matchingSigns, BMSZ.Counting.Symmetric.Marked.SheetParameter, BMSZ.Counting.Symmetric.Marked.SheetParameter.ordinary, BMSZ.Counting.Symmetric.Marked.SheetParameter.genuine, BMSZ.Counting.Symmetric.Marked.SheetParameter.characters, BMSZ.Counting.Symmetric.Marked.SheetParameter.triple, BMSZ.Counting.Symmetric.Marked.SheetParameter.tag}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.plain_character, BMSZ.Counting.Symmetric.Marked.SheetParameter.cover_character, BMSZ.Counting.Symmetric.Marked.matchingSigns_move, BMSZ.Counting.Symmetric.Marked.sheetRange, BMSZ.Counting.Symmetric.Marked.SheetParameter.signature, BMSZ.Counting.Symmetric.Marked.SheetParameter.parity, BMSZ.Counting.Symmetric.Marked.SheetParameter.mem_range}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.range_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.conjugacy, BMSZ.Counting.Symmetric.Marked.SheetParameter.Classes, BMSZ.Counting.Symmetric.Marked.SheetParameter.quotientEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.quotientEquiv_mk, BMSZ.Counting.Symmetric.Marked.SheetParameter.plain_agrees, BMSZ.Counting.Symmetric.Marked.SheetParameter.cover_agrees}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.agrees, BMSZ.Counting.Symmetric.Marked.SheetParameter.transport_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.conjugate_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.good_range, BMSZ.Counting.Symmetric.Marked.SheetParameter.bad_range, BMSZ.Counting.Symmetric.Marked.SheetParameter.goodEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.pairedEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.good_nonempty, BMSZ.Counting.Symmetric.Marked.SheetParameter.bad_nonempty, BMSZ.Counting.Symmetric.Marked.SheetParameter.changeFamily, BMSZ.Counting.Symmetric.Marked.SheetParameter.cross, BMSZ.Counting.Symmetric.Marked.SheetParameter.cross_order, BMSZ.Counting.Symmetric.Marked.SheetParameter.plain_cross, BMSZ.Counting.Symmetric.Marked.SheetParameter.cover_cross}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.cross_tag, BMSZ.Counting.Symmetric.Marked.SheetParameter.cross_conjugate_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.action, BMSZ.Counting.Symmetric.Marked.SheetParameter.action_mk, BMSZ.Counting.Symmetric.Marked.SheetParameter.equivariant, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizer, BMSZ.Counting.Symmetric.Marked.SheetParameter.unnumber}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv_image, BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv_val, BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv_carries, BMSZ.Counting.Symmetric.Marked.SheetParameter.sign}
+  \leanok
+  \uses{thm:am_linear_quotient, thm:am_real_weyl, thm:am_realize, thm:am_match_family, cor:am_unitary_families, prop:am_imaginary}
+  Use signature $(p,q)$ and either the ordinary group or
+  its determinant double cover. Take the same matrix
+  quotient with a signed adapted basis and an ordinary
+  or genuine family respectively. Use equality of
+  Hermitian signs for the compactness predicate on
+  imaginary pairs. Let $r$ be the common residue of
+  the doubled weight on $n$ letters. Put $b=n\bmod 2$
+  in the ordinary case and $b=(n+1)\bmod 2$ on the cover.
+
+  The quotient is equivariantly identified with the
+  signed involutions of signature $(p,q)$ subject to
+  \[
+     r\ne b\quad\text{or}\quad
+     \text{there are no fixed letters}.
+  \]
+  For $r\ne b$ it is nonempty exactly when $p+q=n$.
+  For $r=b$ it is nonempty exactly when $n=2t$ and
+  $(p,q)=(t,t)$ for some $t$, and it then consists of
+  all perfect involutions. These tests include $n=0$.
+  If $a$ is the numbering, the stabilizer identifies
+  with the real normalizer quotient via the permutation
+  $a^{-1}ka$ on the lines. The pullback (4.6) is the
+  sign on the single letters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A matrix carrying the lines identifies the Hermitian
+  signs. Conversely a matching of the signed letters
+  lifts to such a matrix on either sheet. The equality
+  of the transported dual maps fixes the numbering
+  relation. For this relation the compactness predicates
+  match. Transport of all translates agrees by uniqueness,
+  using preservation of the phase in the covered case.
+  Thus the numbered signed involution is a complete
+  invariant of simultaneous conjugacy.
+
+  The frame criterion supplies precisely the signature
+  condition. The period test and removal of the half
+  determinant give the disjunction. In the paired case
+  each pair contributes one positive and one negative
+  dimension. The cross formula uses the same lattice
+  character on the base and its pullback on the cover.
+  It changes the order to $ka$, giving descent. Undoing
+  the order now gives the full signed stabilizer, so
+  the normalizer computation and sign transport apply.
+\end{proof}
+
+\begin{theorem}[Topological comparison for the matrix line centralizers]
+  \label{thm:am_matrix_compact}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.coordinates, BMSZ.Counting.Symmetric.Marked.Frame.coordinates_injective, BMSZ.Counting.Symmetric.Marked.Frame.coordinates_change, BMSZ.Counting.Symmetric.Marked.Frame.continuous_change, BMSZ.Counting.Symmetric.Marked.Frame.matrixTopology, BMSZ.Counting.Symmetric.Marked.Frame.coordinates_continuous, BMSZ.Counting.Symmetric.Marked.Frame.matrixTopology_le}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.matrixTopology_eq, BMSZ.Counting.Symmetric.Marked.Frame.continuous_torus, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_coordinates, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_read, BMSZ.Counting.Symmetric.Marked.Frame.continuous_diagonal, BMSZ.Counting.Symmetric.Marked.Frame.continuous_read, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_homeomorph}
+  \lean{BMSZ.Counting.Symmetric.Marked.greatest_compact_map, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_homeomorph, BMSZ.Counting.Symmetric.Marked.LinearFrame.maximal_compact, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_homeomorph, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.maximal_compact, BMSZ.Counting.Symmetric.Marked.Sheet.projection_coordinates, BMSZ.Counting.Symmetric.Marked.Sheet.matrix_continuous}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.forget_continuous, BMSZ.Counting.Symmetric.Marked.Sheet.into_lines, BMSZ.Counting.Symmetric.Marked.Sheet.into_lines_of_base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_symm_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_homeomorph, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_maximal_compact}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_homeomorph, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_maximal_compact, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.flip_mem_compact}
+  \leanok
+  \uses{thm:am_diagonal, thm:am_maximal_compact}
+  Give the automorphism group the topology induced by
+  the matrix entries in any finite basis. This topology
+  is independent of that choice. The diagonal group
+  isomorphisms for the linear and unitary real forms
+  are homeomorphisms onto the corresponding line
+  centralizers. On either unitary sheet the same
+  conclusion holds for the original topology from the
+  matrix and scalar units, with the determinant cover
+  of the torus on the genuine sheet.
+
+  Consequently the compact groups computed above map
+  onto the greatest compact subgroups of the actual
+  centralizers. The compact group on the determinant
+  sheet contains the sign flip, including in rank zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Changing basis multiplies by two fixed matrices, so
+  continuity in one set of entries implies continuity
+  in every other. In the adapted basis the forward map
+  inserts the tuple on the diagonal and its inverse
+  reads these entries. For the signature sheets compare
+  with the standard matrix projection in the coordinate
+  basis. The remaining scalar is constant one on the
+  ordinary group and is the phase of the torus cover
+  upstairs. Reading the phase is continuous in the
+  inherited topology. Transport compact subgroups by
+  the two continuous homomorphisms in opposite
+  directions to preserve the greatest one.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

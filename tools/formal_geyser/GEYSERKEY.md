@@ -69,6 +69,18 @@ and a runtime environment key. Never source the login proxy in a compute job.
 Only the reviewed translation prompt goes to each service. Issue snapshots,
 project files outside the approved context and credentials stay out of prompts.
 
+For [#165](https://github.com/jiajunma/unipotentrepn/issues/165) the translator
+checks Lean elaboration against the supplied proof and signatures before replying.
+The same prompt policy applies on all routes. The Kimi Code model declares its
+[supported efforts](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files)
+and requests `thinking.effort = max`. The Codex client requests `reasoning.effort = xhigh`
+on the Moonshot Responses endpoint. The [published mapping](https://www.kimi.com/code/docs/en/kimi-code/models)
+maps this to the highest K3.2 Flash setting. The request does not measure server
+deliberation. The CSV stores `requested_effort`, `translation_policy` and `timeout_s`.
+Only a separately reported counter populates `reasoning_tokens`. It is part of the
+output total. Do not add it to that total or infer it from response latency.
+Prior receipts retain their original policy and leave the new fields blank.
+
 Use a private work directory and the current issue snapshot from the
 [export procedure](README.md#use-another-snapshot). Create a JSON packet
 with these fields.
@@ -91,7 +103,7 @@ and never call the services.
 umask 077
 fg=tools/formal_geyser/fgkey.py
 "$fg" run "$work/packet.json" -P . --issues "$work/issues.json" \
-  --client-cpus 4 --site-concurrency 10 --concurrency 8 --cpus 12 --minutes 40
+  --client-cpus 16 --site-concurrency 16 --concurrency 16 --cpus 32 --minutes 50 --timeout 600
 "$fg" list
 "$fg" status "$id"
 "$fg" review "$id"
@@ -107,7 +119,12 @@ fg=tools/formal_geyser/fgkey.py
 Choose limits to match the queue and available CPUs. The two model limits
 bound outstanding site calls and local I/O clients independently per batch.
 `--cpus` bounds the later verification pool. `--timeout` bounds the model
-request or single-file check. `--minutes` applies to each submitted stage,
+request or single-file check (600 seconds by default). Lower it for allocations
+of ten minutes or less. For a full batch of 32 distinct goals, the example
+allows sixteen independent site jobs and sixteen clients on the generation node.
+Reduce the site count to leave room for jobs already in the queue.
+The verification allocation scales down for smaller packets.
+`--minutes` applies to each submitted stage,
 including time waiting for the nested site jobs in generation. Check Slurm
 accounting and the job log before treating a delayed job as terminal. Never
 resubmit a pending or unconfirmed job. Each submission snapshots and hashes
