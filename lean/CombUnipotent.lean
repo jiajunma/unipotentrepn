@@ -3160,6 +3160,8 @@ import CombUnipotent.Annihilator.PairLabels
 import CombUnipotent.Annihilator.LayerKernel
 import CombUnipotent.Annihilator.LayerIntersection
 import CombUnipotent.Annihilator.CompositionPermutation
+import CombUnipotent.Annihilator.PairFiltration
+import CombUnipotent.Annihilator.RealPermutation
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -6450,6 +6452,7 @@ import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.FilteredLift
+import CombUnipotent.AC.NilpotentLift
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
