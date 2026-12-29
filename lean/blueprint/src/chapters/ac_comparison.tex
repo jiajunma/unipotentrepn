@@ -858,6 +858,40 @@ Issue 16 records the applications to Sections 8 and 10.
   extensions whose middle object already belongs to the domain.
 \end{proof}
 
+\begin{definition}[Rationality for the compact cover]
+  \label{def:ac_rees_rational}
+  \lean{BMSZ.AC.Rees.underlying, BMSZ.AC.Rees.forgetMap, BMSZ.AC.Rees.forgetIso, BMSZ.AC.Rees.move, BMSZ.AC.Rees.move_map, BMSZ.AC.Rees.linearMove, BMSZ.AC.Rees.linear_move_map, BMSZ.AC.Rees.rationalDomain}
+  \leanok
+  \uses{def:ac_stable_domain}
+  Work over $\mathbf C$. For a compact cover with operators
+  $u_g\in R^\times$, require the action on the underlying complex
+  space to be rational for this cover. The operator on an element
+  is multiplication by $u_g$ even when we restrict scalars to a
+  coordinate algebra on which the action is semilinear.
+\end{definition}
+
+\begin{theorem}[Specializations with rational compact action]
+  \label{thm:ac_rees_rational}
+  \lean{BMSZ.AC.Rees.identityAtZero, BMSZ.AC.Rees.identity_onto, BMSZ.AC.Rees.identity_intertwines, BMSZ.AC.Rees.rational_image, BMSZ.AC.Rees.rational_trivial, BMSZ.AC.Rees.rational_sub, BMSZ.AC.Rees.rational_sum, BMSZ.AC.Rees.rational_stable, BMSZ.AC.Rees.rational_at_zero, BMSZ.AC.Rees.rational_comparison}
+  \leanok
+  \uses{def:ac_rees_rational, thm:ac_stable_comparison}
+  In Theorem~\ref{thm:ac_stable_comparison}, let the operator
+  quotient be a complex algebra map carrying the operators of the
+  family to $u_g$. If the action on the family is rational for
+  the cover, the fibres have equal support and equal classes in
+  the rational domain on that support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a quotient, lift the vector and project the two polynomial
+  expressions for its orbit map. For a submodule, apply a linear
+  left inverse of the inclusion to both expressions. For a binary
+  sum, add the expressions after applying the two inclusions.
+  The identity on the underlying
+  vector space intertwines the operators after descent at the
+  origin. These give the stability and inheritance hypotheses.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
