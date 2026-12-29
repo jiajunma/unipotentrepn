@@ -41,4 +41,20 @@ theorem regular_line_endpoints {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] 
     rw [sub_sub_cancel]
     exact u.isUnit
 
+theorem regular_line_join {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u : Rˣ)
+    (hp : IsPathConnected (singularParameters (1 - (u:R)))ᶜ) :
+    JoinedIn {x : R | IsUnit x} 1 (u:R) := by
+  classical
+  have h0 : (0 : ℂ) ∈ (singularParameters (1 - (u : R)))ᶜ := by
+    simp [singularParameters]
+  have h1 : (1 : ℂ) ∈ (singularParameters (1 - (u : R)))ᶜ := by
+    simp [singularParameters, u.isUnit]
+  have hcont : ContinuousOn (fun z : ℂ => (1 : R) - z • (1 - (u : R))) ((singularParameters (1 - (u : R)))ᶜ) :=
+    (continuous_const.sub (continuous_id.smul continuous_const)).continuousOn
+  have hsub : (fun z : ℂ => (1 : R) - z • (1 - (u : R))) '' (singularParameters (1 - (u : R)))ᶜ ⊆ {y : R | IsUnit y} := by
+    rintro y ⟨z, hz, rfl⟩
+    exact not_not.mp hz
+  have hj := (hp.joinedIn 0 h0 1 h1).map hcont
+  simpa using hj.mono hsub
+
 end BMSZ.Counting.Analytic

@@ -26,6 +26,14 @@ theorem extension_preserves_product {R : Type*} [NormedRing R] [NormedAlgebra �
   rw [hunit, map_mul]
   rfl
 
+theorem extension_near_identity {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) {F : R → S}
+    (hf : ∀ u : Rˣ, F (u:R) = ↑(φ u)) :
+    F =ᶠ[𝓝 1] unitExtension φ := by
+  filter_upwards [Units.isOpen.mem_nhds isUnit_one] with x hx
+  rw [unitExtension, dif_pos hx]
+  exact hf hx.unit
+
 theorem unit_derivative_unique {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
     {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) (A : R →L[ℂ] S)
     (h : UnitDerivative φ A) {B : R →L[ℂ] S} (hb : UnitDerivative φ B) :
