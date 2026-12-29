@@ -3408,3 +3408,101 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Intersecting $S$ with that neighbourhood preserves the
   hypothesis. Specialize in those coordinates.
 \end{proof}
+
+\subsection{Closed image of the eigenflag projection}
+
+\begin{lemma}
+  \label{lem:eigenflag_frame_transport}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.add, BMSZ.Orbit.Eigenflag.regular_vector.sub, BMSZ.Orbit.Eigenflag.regular_vector.scale, BMSZ.Orbit.Eigenflag.regular_vector.sum, BMSZ.Orbit.Eigenflag.regular_vector.affine}
+  \lean{BMSZ.Orbit.Eigenflag.bracket_functional, BMSZ.Orbit.Eigenflag.regular_vector.bracket, BMSZ.Orbit.Eigenflag.regular_vector.normalized, BMSZ.Orbit.Eigenflag.regular_vector.frame, BMSZ.Orbit.Eigenflag.regular_vector.plucker_det}
+  \lean{BMSZ.Orbit.Eigenflag.frame_transport, BMSZ.Orbit.Eigenflag.frame_transport_self, BMSZ.Orbit.Eigenflag.frame_transport_apply, BMSZ.Orbit.Eigenflag.frame_transport_map}
+  \leanok
+  \uses{thm:eigenflag_plucker_reconstruction,lem:eigenflag_regular_value}
+  If the tensor $p(y)$ is regular at zero and $p(0)(L)\ne0$,
+  the normalized frame $w(y)$ for the bracket $L$ is regular
+  at zero. The operator
+  \[
+    M(y)=1-\sum_j w_j(0)L_j+\sum_j w_j(y)L_j
+  \]
+  carries the initial frame to the moving frame and $M(0)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each column is a linear function of the tensor divided by
+  the bracket. Regularity follows from the nonzero denominator.
+  The entries of the operator are regular by linearity. Apply
+  the formula to each initial column and use the identity minor.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_tensor_specialization}
+  \lean{BMSZ.Orbit.Eigenflag.flag_tensor, BMSZ.Orbit.Eigenflag.flag_tensor.scale, BMSZ.Orbit.Eigenflag.flag_tensor.chart, BMSZ.Orbit.Eigenflag.flag_tensor.of_chart}
+  \lean{BMSZ.Orbit.Eigenflag.specialize_bracket_plane, BMSZ.Orbit.Eigenflag.specialize_plucker}
+  \lean{BMSZ.Orbit.Eigenflag.flag_tensor_specialization, BMSZ.Orbit.Eigenflag.flag_tensor_exists}
+  \leanok
+  \uses{lem:eigenflag_frame_transport,thm:eigenflag_chart_specialization,thm:eigenflag_plucker_reconstruction}
+  Include the zero tensor over every base point. Over $(X,s)$
+  take the lines of all isotropic $k$-planes $P$ satisfying
+  $X|_P=s\,1$ and the prescribed bounds on the ranks of the
+  powers on $P^\perp/P$. This cone is preserved by regular
+  specialization along any set meeting every principal
+  neighbourhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a nonzero limiting tensor choose a nonzero bracket.
+  On the corresponding open the plane is given by the normalized
+  columns. Use the preceding operator to specialize the plane
+  incidence. Evaluate the tensor identity
+  $p(y)=p(y)(L)[w(y)]$ on arbitrary covectors. Both sides
+  are regular because all entries and determinants are regular.
+  They agree on the given set in that open and hence at zero.
+  This identifies the limiting tensor on the recovered plane.
+  A zero limiting tensor belongs to the cone by definition.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cone_translation}
+  \lean{BMSZ.Orbit.Eigenflag.centered_variables, BMSZ.Orbit.Eigenflag.point_difference, BMSZ.Orbit.Eigenflag.centered_eval, BMSZ.Orbit.Eigenflag.point_difference_self}
+  \lean{BMSZ.Orbit.Eigenflag.shifted_cone, BMSZ.Orbit.Eigenflag.left_shift, BMSZ.Orbit.Eigenflag.right_shift, BMSZ.Orbit.Eigenflag.shifted_meets, BMSZ.Orbit.Eigenflag.left_shift_difference, BMSZ.Orbit.Eigenflag.right_shift_difference}
+  \lean{BMSZ.Orbit.Eigenflag.regular_left_shift, BMSZ.Orbit.Eigenflag.regular_right_shift, BMSZ.Orbit.Eigenflag.left_shift_zero, BMSZ.Orbit.Eigenflag.right_shift_zero}
+  \leanok
+  A point satisfying the vanishing ideal in the relative
+  polynomial ring belongs to the closure in the joint affine
+  coordinates. In particular, translating the set by the
+  negative of that point gives a set meeting every principal
+  neighbourhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the base and projective coordinate differences
+  for the variables in a polynomial defining the neighbourhood.
+  If the translated set missed it, this relative polynomial
+  would vanish on the original set, yet take the nonzero
+  constant value at the given point. Both translated blocks
+  are affine functions of the joint displacement.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_incidence_image_closed}
+  \lean{BMSZ.Orbit.Eigenflag.base_pair, BMSZ.Orbit.Eigenflag.flag_cone, BMSZ.Orbit.Eigenflag.flag_cone_scale, BMSZ.Orbit.Eigenflag.flag_projection_iff}
+  \lean{BMSZ.Orbit.Eigenflag.flag_cone_closed}
+  \lean{BMSZ.Orbit.Eigenflag.incidence_image, BMSZ.Orbit.Eigenflag.base_pair_eval, BMSZ.Orbit.Eigenflag.incidence_image_closed, BMSZ.Orbit.Eigenflag.incidence_image_hull}
+  \leanok
+  \uses{lem:eigenflag_tensor_specialization,lem:eigenflag_cone_translation,cor:eigenflag_projective_image}
+  For any fixed $T\in\mathfrak g$, the set $Z$ of
+  $(A,s)\in\mathfrak g\times\mathbf C$ admitting an
+  eigenflag as above for $(T+A,s)$ is polynomially closed.
+  The rank bounds hold at every power and the statement
+  includes the fibre $s=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose linear coordinates in both blocks. At any point
+  satisfying the cone equations, translate as in the preceding
+  lemma and specialize the tensor and the base simultaneously.
+  This proves that the cone is closed. It is stable under scaling.
+  Its nonzero tensors project precisely to $Z$, since each
+  admissible plane admits a nonzero Plücker representative.
+  Now apply the projective image criterion.
+\end{proof}

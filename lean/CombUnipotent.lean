@@ -2361,6 +2361,12 @@ import CombUnipotent.Theory.JAMSQuaternionPaths
 import CombUnipotent.Theory.JAMSColumnBijections
 import CombUnipotent.Theory.JAMSColumnProducts
 import CombUnipotent.Theory.JAMSQuaternionProduct
+import CombUnipotent.Theory.JAMSTypeAColumn
+import CombUnipotent.Theory.JAMSTypeAColumnLaws
+import CombUnipotent.Theory.JAMSUnitColumns
+import CombUnipotent.Theory.JAMSUnitVelocities
+import CombUnipotent.Theory.JAMSUnitaryColumns
+import CombUnipotent.Theory.JAMSUnitaryReindex
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
 import CombUnipotent.Theory.JAMSConjugateVelocity
@@ -2407,6 +2413,10 @@ import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
 import CombUnipotent.Theory.JAMSNativeComplexification
+import CombUnipotent.Theory.JAMSNativeColumnLaws
+import CombUnipotent.Theory.JAMSNativeColumns
+import CombUnipotent.Theory.JAMSNativeRealAction
+import CombUnipotent.Theory.JAMSNativeVelocities
 import CombUnipotent.Theory.JAMSNativeOperator
 import CombUnipotent.Theory.JAMSNativeTangent
 import CombUnipotent.Theory.JAMSRealFormParts
@@ -2417,6 +2427,11 @@ import CombUnipotent.Theory.JAMSReflectedRows
 import CombUnipotent.Theory.JAMSReflectedSum
 import CombUnipotent.Theory.JAMSNeutralCoordinates
 import CombUnipotent.Theory.JAMSNeutralEvaluation
+import CombUnipotent.Theory.JAMSAxisEntries
+import CombUnipotent.Theory.JAMSAxisSpectrum
+import CombUnipotent.Theory.JAMSAxisTrace
+import CombUnipotent.Theory.JAMSMetaplecticTrace
+import CombUnipotent.Theory.JAMSNeutralAxis
 import CombUnipotent.Theory.JAMSNeutralFunctional
 import CombUnipotent.Theory.JAMSNeutralRecovery
 import CombUnipotent.Theory.JAMSSignatureShift
@@ -2547,6 +2562,11 @@ import CombUnipotent.Theory.JAMSCayleyDiagonalProofs
 import CombUnipotent.Theory.JAMSCayleyDiagonalIdentities
 import CombUnipotent.Theory.JAMSCayleyForms
 import CombUnipotent.Theory.JAMSCayleyImage
+import CombUnipotent.Theory.JAMSSignatureCoordinates
+import CombUnipotent.Theory.JAMSSignatureCoordinatesProofs
+import CombUnipotent.Theory.JAMSSignatureCoordinatesIdentities
+import CombUnipotent.Theory.JAMSCayleyLift
+import CombUnipotent.Theory.JAMSCayleyPaths
 import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
@@ -2614,6 +2634,15 @@ import CombUnipotent.Theory.JAMSSingleRow
 import CombUnipotent.Theory.JAMSMultirow
 import CombUnipotent.Theory.JAMSFinitePiece
 import CombUnipotent.Theory.JAMSQuadraticAction
+import CombUnipotent.Theory.JAMSPairedSums
+import CombUnipotent.Theory.JAMSPairedSumsProofs
+import CombUnipotent.Theory.JAMSPairedSumsIdentities
+import CombUnipotent.Theory.JAMSCompactProducts
+import CombUnipotent.Theory.JAMSCompactProductsProofs
+import CombUnipotent.Theory.JAMSCompactProductsIdentities
+import CombUnipotent.Theory.JAMSSignedContraction
+import CombUnipotent.Theory.JAMSCompactContraction
+import CombUnipotent.Theory.JAMSCompactScalar
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
 import CombUnipotent.Theory.JAMSCommonWeightIdentities
@@ -2722,6 +2751,7 @@ import CombUnipotent.Theory.FamilyDiagrams
 import CombUnipotent.Theory.GoodCoinvariantClassification
 import CombUnipotent.Theory.GoodCoinvariantJoint
 import CombUnipotent.Theory.GoodCoinvariantLength
+import CombUnipotent.Howe.SeriesMembership
 import CombUnipotent.Theory.GoodCoinvariantQuotient
 import CombUnipotent.Theory.GoodCoinvariantRelation
 import CombUnipotent.Theory.GoodCoinvariantScoped
@@ -3044,6 +3074,7 @@ import CombUnipotent.Cartans.RealParameterSpEquivariance
 import CombUnipotent.Cartans.RealParameterSpLift
 import CombUnipotent.Cartans.RealParameterSpShift
 import CombUnipotent.Theory.DistributionFiltration
+import CombUnipotent.Theory.DistributionFiltered
 import CombUnipotent.Theory.DistributionVirtual
 import CombUnipotent.Theory.GoodGrowthSeries
 import CombUnipotent.Theory.GoodGrowthSmooth
@@ -7327,6 +7358,9 @@ import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
+import CombUnipotent.Howe.ChartExact
+import CombUnipotent.Howe.RealLength
+import CombUnipotent.Howe.AtlasChart
 import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.Combined
 import CombUnipotent.Howe.CombinedApplication
@@ -7341,6 +7375,7 @@ import CombUnipotent.Howe.TaylorExistence
 import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
 import CombUnipotent.Howe.RealModel
+import CombUnipotent.Howe.RealChart
 import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.AdmissibleSource

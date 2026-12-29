@@ -22,7 +22,7 @@ The involution $a$ preserves $\mathcal O$ since the powers have the same ranks. 
 
 Every other compact letter is odd under $a$ and thus belongs to the ideal of the first $m$ parameters in the power series ring. The quotient by this ideal is itself a power series ring. Passing back to the local ring by [G5](eigenflags.md#g5-elementary-local-algebra-for-the-projection) proves both generation by $Y_1,\ldots,Y_m$ and reducedness of the quotient by the compact letters. This quotient is locally the orbit $F$, because its point set on the prescribed graded rank open is $F$ by [B3](cycles.md#b3-orbits-and-their-equivariant-bundles).
 
-Now [OC4](isometry-chain.md#oc4-smoothness-just-above-the-top) identifies the PBW ring with the reduced orbit ring here. The compact letters kill $P$ in degree one by stability of the filtration. Consequently the reduced slice ideal kills $P$ locally at $e$. This holds at every top point. Equivariance on the orbit makes the restriction locally free, as in [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). In particular no higher nilpotent layer at this orbit is being discarded in (OF).
+Now [SR5](single-reduction.md#sr5-recovering-the-local-ideal) identifies the PBW ring with the reduced orbit ring here. The compact letters kill $P$ in degree one by stability of the filtration. Consequently the reduced slice ideal kills $P$ locally at $e$. This holds at every top point. Equivariance on the orbit makes the restriction locally free, as in [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). In particular no higher nilpotent layer at this orbit is being discarded in (OF).
 
 ## OF2. A relation of one lower PBW degree
 
