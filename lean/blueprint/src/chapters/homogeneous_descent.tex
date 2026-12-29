@@ -2808,3 +2808,89 @@ of the calculations below uses a regular section of an orbit map.
   two cases of Proposition~\ref{prop:hom_412} its image
   in $\mathbb Z/2\mathbb Z$ determines the label bit.
 \end{proof}
+
+\subsection{Nonvanishing of the second geometric lift}
+
+\begin{lemma}[A rank test on the interval of (4.9)]
+  \label{lem:hom_rank_detection}
+  \lean{BMSZ.Homogeneous.TestsRanks.vanishes, BMSZ.Homogeneous.integral_detection, BMSZ.Homogeneous.TestsRanks.detects}
+  \lean{BMSZ.Homogeneous.TestsRanks, BMSZ.Homogeneous.rank_eq_of_extension, BMSZ.Homogeneous.complex_detection}
+  \lean{BMSZ.Homogeneous.complex_nonvanishing, BMSZ.Homogeneous.transfer_rank, BMSZ.Homogeneous.transfer_tests}
+  \lean{BMSZ.Homogeneous.transfer_detection}
+  \leanok
+  \uses{prop:hom_complex_order,prop:hom_transfer}
+  Let $p$ be an integral prediction and $L$ the second
+  additive map. Write $r_i$ and $s_j$ for the two sets
+  of orbit ranks. For each $i$ with $r_i(p)\ne 0$ suppose
+  there is a $j$ such that
+  \[
+     s_j(Lp)=r_i(p),\qquad
+     s_j(Lu)\le r_i(u)\quad\text{for every effective }u.
+  \]
+  Then $L$ detects nonzero effective subcycles of $p$.
+  The same holds after complexification, with the order
+  defined by the monoid of actual classes. The criterion
+  transfers from the full stabilizer groups to equivariant
+  bundles.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $Lx=0$. Choose effective integral representatives
+  $u,v$ of $x,p-x$. After complexification the sum of their
+  classes equals $p$. Applying the rank maps gives integer
+  identities
+  \[
+    r_i(p)=r_i(u)+r_i(v),\qquad s_j(Lp)=s_j(Lv).
+  \]
+  Indeed, the natural map from the free group of rank
+  vectors to its complexification is injective. If
+  $r_i(p)=0$, positivity gives $r_i(u)=0$. Otherwise
+  $r_i(p)=s_j(Lv)\le r_i(v)$ gives the same conclusion.
+  An effective class of zero rank everywhere vanishes.
+  For integral classes take $u=x$ and $v=p-x$ directly.
+  The equivalence with stabilizer representations preserves
+  both the order and the orbit ranks.
+\end{proof}
+
+\begin{lemma}[The rank of an incident quotient]
+  \label{lem:hom_quotient_rank}
+  \lean{BMSZ.Homogeneous.ranks_entry, BMSZ.Homogeneous.ranks_base, BMSZ.Homogeneous.ranks_summand_off}
+  \lean{BMSZ.Homogeneous.ranks_sum, BMSZ.Homogeneous.ranks_zero, BMSZ.Homogeneous.ranks}
+  \lean{BMSZ.Homogeneous.entryClass, BMSZ.Homogeneous.JointQuotient.finrank_le, BMSZ.Homogeneous.JointQuotient.finrank_eq}
+  \lean{BMSZ.Homogeneous.entry_quotient, BMSZ.Homogeneous.entry_rank_le, BMSZ.Homogeneous.entry_rank_eq}
+  \leanok
+  \uses{prop:hom_transfer,prop:hom_transfer_reduction}
+  For any regular finite-dimensional stabilizer representation
+  $A$ on a single orbit, the rank at a target orbit is zero
+  in the absence of an incident joint point. Otherwise it
+  is the dimension of the quotient in (4.19). It is at most
+  $\dim A$ and it equals $\dim A$ if the relations vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The rank of a single entry is supported on its base orbit.
+  At the given target all other summands vanish under
+  evaluation. The remaining summand has the stated quotient
+  presentation. Apply surjectivity, and use the kernel
+  formula when the relation space is zero.
+\end{proof}
+
+\begin{lemma}[The bound for arbitrary effective classes]
+  \label{lem:hom_quotient_bound}
+  \lean{BMSZ.Homogeneous.incident_source_label, BMSZ.Homogeneous.unique_source_orbit, BMSZ.Homogeneous.entry_rank_bound}
+  \lean{BMSZ.Homogeneous.quotient_bound, BMSZ.Homogeneous.regular_rank_bound}
+  \leanok
+  \uses{lem:hom_quotient_rank,lem:hom_marked_summand}
+  In a regular descent an incident target orbit $j$ has
+  just one source orbit $i$. The rank of the lift of any
+  effective class at $j$ is bounded by its rank at $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signed diagram of the source is obtained by
+  descending the target diagram to the prescribed ordered
+  signature. Uniqueness of the output as a row function
+  identifies the orbit. A generator at a different orbit
+  therefore contributes zero. Apply the quotient bound at
+  $i$ and add over effective generators.
+\end{proof}
