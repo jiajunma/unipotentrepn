@@ -85,3 +85,93 @@ in the general theorems.
   (3.3) are $4+6+2+1$ and $4+2+2$, with the extra positive
   unit from $B^+$. Neither first column contains $d$.
 \end{proof}
+
+\section{Primitive pairs and counting at a fixed real form}
+
+\begin{lemma}[C-2.23, p.~13]
+  \label{lem:example_c_2_23}
+  \lean{BMSZ.PaperExamples.numbered, BMSZ.PaperExamples.mem_numbered, BMSZ.PaperExamples.C9, BMSZ.PaperExamples.B9, BMSZ.PaperExamples.C2, BMSZ.PaperExamples.inputs, BMSZ.PaperExamples.counting_2_23}
+  \leanok
+  The diagram $(5,3,3,3,3,1,1)$ has good parity for $C$.
+  Its primitive pairs in the numbering of the paper are $(1,2)$
+  and $(5,6)$. Its special bipartition has rows $(3,2)$ and $(3,1)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:primitive_pairs, thm:algorithm_inputs}
+  \leanok
+  Test the two successive rows starting at $1,3,5,7$.
+  The differences are $2,0,2,1$. Only a positive even
+  difference contributes. The empty selection gives column
+  lengths $(2,2,1)$ and $(2,1,1)$. Transposing gives the stated rows.
+\end{proof}
+
+\begin{lemma}[C-2.26, p.~15]
+  \label{lem:example_c_2_26}
+  \lean{BMSZ.PaperExamples.bNine, BMSZ.PaperExamples.counting_2_26}
+  \leanok
+  For $(6,6,2,2,2)$ in type $B$, the painting
+  $(\bullet\bullet/\bullet/c,\ \bullet\bullet d/\bullet/d,B^+)$
+  belongs to the special bipartition and gives $\mathrm{SO}(10,9)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows, thm:algorithm_inputs}
+  \leanok
+  The shapes have rows $(2,1,1)$ and $(3,1,1)$.
+  The three dots on each side occupy the same positions. The
+  two $d$'s have different columns. The letters on these two
+  shapes contribute $(9,9)$ in total and $B^+$ adds $(1,0)$.
+\end{proof}
+
+\begin{lemma}[Comparing two paintings]
+  \label{lem:example_compare}
+  \lean{BMSZ.PaperExamples.Same, BMSZ.PaperExamples.same_iff, BMSZ.PaperExamples.equal_iff, BMSZ.PaperExamples.comparePaintings}
+  \leanok
+  Two painted bipartitions are equal if and only if their final
+  letters, their two cell sets and all corresponding entries agree.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows}
+  \leanok
+  Outside the common shapes both painting functions equal the dot.
+  Function extensionality then gives equality everywhere. The reverse
+  implication follows by substitution.
+\end{proof}
+
+\begin{lemma}[C-2.28, p.~15, the indices]
+  \label{lem:example_c_2_28}
+  \lean{BMSZ.PaperExamples.sp4_shapes, BMSZ.PaperExamples.sp4Base, BMSZ.PaperExamples.sp4Other, BMSZ.PaperExamples.sp4Base_eq, BMSZ.PaperExamples.sp4Other_eq}
+  \lean{BMSZ.PaperExamples.sp4Count, BMSZ.PaperExamples.counting_2_28}
+  \leanok
+  For $(3,1,1)$ in type $C$ the only primitive pair is $(1,2)$.
+  The special paintings at signature $(2,2)$ are precisely
+  $(\bullet,\bullet),(r,s),(c,s),(d,s)$. The full family has eight indices.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_c_2_23, lem:example_compare, thm:mixed_indices}
+  \leanok
+  The empty selection gives a single cell on either side. A dot on
+  the left forces a dot on the right. Otherwise the right entry is $s$.
+  Selecting $(1,2)$ gives a single left column of height two and an
+  empty right diagram. The left column is $r/r,r/c,r/d$ or $c/d$.
+  Both lists agree entry by entry with the enumerator. Every signature
+  is $(2,2)$. Equivalently, the four special paintings and the two
+  selections give $4\cdot2$ indices.
+\end{proof}
+
+\begin{corollary}[C-2.28, the representation count]
+  \label{cor:example_sp4_packet}
+  \lean{BMSZ.PaperExamples.sp4_dual, BMSZ.PaperExamples.sp4_packet}
+  \leanok
+  Given the resolution, catalogue, cut and evaluation of C-2.27 for
+  $\mathrm{Sp}_4(\mathbb R)$ and $(3,1,1)$, assume the cutoff and
+  Cartan comparisons at $(2,2)$ and compatibility of the cut.
+  Then the packet has cardinality eight.
+\end{corollary}
+\begin{proof}
+  \uses{lem:example_c_2_28, thm:cc_classical_route}
+  \leanok
+  All three rows are odd and the total size is five. Thus the dual
+  orthogonal orbit condition and good parity hold. The equality
+  of C-2.27 under the indicated hypotheses gives $2\cdot 4=8$.
+  This step uses the representation theory recorded under C-2.27.
+\end{proof}

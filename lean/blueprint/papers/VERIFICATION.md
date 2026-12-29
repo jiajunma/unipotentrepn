@@ -29,9 +29,9 @@ are three different measures of progress.
 | A-12.4 | Unitary descent example | Open | — |
 | C-2.10 | Five-color painting example | Proved | [`counting_2_10`](../../CombUnipotent/PaperExamples/Rows.lean) |
 | C-2.14 | Unitary painting of signature (6,5) | Open | — |
-| C-2.23 | Primitive pairs and a C bipartition | Open | — |
-| C-2.26 | B⁺ painting for SO(10,9) | Open | — |
-| C-2.28 | Eight labels for Sp₄(ℝ) | Open | — |
+| C-2.23 | Primitive pairs and a C bipartition | Proved | [`counting_2_23`](../../CombUnipotent/PaperExamples/CountingPairs.lean) |
+| C-2.26 | B⁺ painting for SO(10,9) | Proved | [`counting_2_26`](../../CombUnipotent/PaperExamples/CountingPairs.lean) |
+| C-2.28 | Eight labels for Sp₄(ℝ) | Conditional | [`sp4_packet`](../../CombUnipotent/PaperExamples/Sp4Packet.lean) |
 | C-10.6 | Descent for Sp₃₆(ℝ) | Open | — |
 | C-10.7 | Descent for SO(11,13) | Open | — |
 
@@ -59,6 +59,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | R120 | 43feabf | 3 | 33 | Diagonal branches, diagram models and Counting 8.4. |
 | I2A | ce4ce03a | 2 | 21 | JAMS 6.3, 6.4, corrected 6.8 and 6.13, and 6.16 on the classical groups. The first radial check was repeated after qualifying a namespace. The final oscillator check uses the corrected weight expansion. |
 | I2B | 38ab292c | 1 | 6 | JAMS 7.1 and 7.3 for the block embeddings and the induced integral on completed projective tensors. |
+| R121 | 3a0de85a | 2 | 11 | Finite test for paper paintings, JAMS 3.2 and 3.4 and Counting 2.10. |
 
 The initial eight batches contain 748 distinct declarations, including 20
 matched statement specifications. The four projections are

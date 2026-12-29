@@ -4998,3 +4998,5 @@ import CombUnipotent.CountingProof.WeylDiagramInduction
 import CombUnipotent.CountingProof.WeylLemma84
 import CombUnipotent.PaperExamples.Rows
 import CombUnipotent.PaperExamples.Hook
+import CombUnipotent.PaperExamples.CountingPairs
+import CombUnipotent.PaperExamples.Sp4Packet
