@@ -1,6 +1,5 @@
-import CombUnipotent.Annihilator.DirectLinkage
+import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.AllWeights
-import CombUnipotent.Annihilator.TopTensor
 import CombUnipotent.Annihilator.RootGeometry
 
 /-! # The integral orbit of a Verma constituent
