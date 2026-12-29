@@ -1,0 +1,53 @@
+import CombUnipotent.Analytic.UnitModel
+
+/-! # One-parameter subgroups and transport of the algebra exponential -/
+
+noncomputable section
+
+namespace BMSZ.Counting.Analytic
+open LieModule Module Filter Topology
+open scoped Real
+attribute [local instance] BMSZ.Counting.Analytic.assocComplexLie
+
+theorem unit_exp_zero {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] :
+    unitExp (0 : R) = 1 := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  apply Units.ext
+  change NormedSpace.exp (0 : R) = 1
+  apply NormedSpace.exp_zero
+
+theorem unit_exp_conjugate {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (u : Rˣ)
+    (x : R) :
+    unitExp (unitAdj R u x) = u * unitExp x * u⁻¹ := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  apply Units.ext
+  exact NormedSpace.exp_units_conj u x
+
+theorem unit_exp_centralizes {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {x y : R} (h : Commute x y) :
+    unitAdj R (unitExp x) y = y := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  have hc : y * (↑(unitExp x) : R) = (↑(unitExp x) : R) * y :=
+    SemiconjBy.exp_right h.symm
+  change (↑(unitExp x) : R) * y * (↑((unitExp x)⁻¹) : R) = y
+  rw [← hc, mul_assoc, Units.mul_inv, mul_one]
+
+theorem unit_exp_scalar {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (z : ℂ) :
+    (↑(unitExp (algebraMap ℂ R z)) : R) = algebraMap ℂ R (Complex.exp z) := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  rw [Complex.exp_eq_exp_ℂ]
+  exact (NormedSpace.map_exp (algebraMap ℂ R) (continuous_algebraMap ℂ R) z).symm
+
+theorem unit_exp_scalar_action {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    (z : ℂ) (v : R) :
+    unitAdj R (unitExp (algebraMap ℂ R z)) v = v := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  let a : R := algebraMap ℂ R z
+  have h : SemiconjBy v a a := (Algebra.commutes z v).symm
+  have he : v * NormedSpace.exp a = NormedSpace.exp a * v := h.exp_right
+  change NormedSpace.exp a * v * (↑(unitExp a)⁻¹ : R) = v
+  rw [← he, mul_assoc]
+  change v * ((↑(unitExp a) : R) * (↑(unitExp a)⁻¹ : R)) = v
+  rw [Units.mul_inv, mul_one]
+
+end BMSZ.Counting.Analytic
