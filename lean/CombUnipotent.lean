@@ -2839,6 +2839,8 @@ import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.OrbitElimination
 import CombUnipotent.Annihilator.OrbitExtremal
 import CombUnipotent.Annihilator.OrbitAverage
+import CombUnipotent.Annihilator.OrbitInteger
+import CombUnipotent.Annihilator.OrbitHeight
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -2869,6 +2871,7 @@ import CombUnipotent.Annihilator.PairWall
 import CombUnipotent.Annihilator.PacketBound
 import CombUnipotent.Annihilator.StrictAV
 import CombUnipotent.Annihilator.FirstDegree
+import CombUnipotent.Annihilator.Separate
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
