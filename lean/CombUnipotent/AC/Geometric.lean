@@ -26,6 +26,8 @@ variable {ι : Type} [Fintype ι] [Algebra (Poly V) (Pol ι)] [Algebra (Poly W) 
 
 variable (Z : Model s t α β b)
 
+omit [SMulCommClass (Poly V) (Poly W) (Pol ι)] [IsScalarTower ℂ (Poly V) (Pol ι)]
+  [IsScalarTower ℂ (Poly W) (Pol ι)] [SMulCommClass (Poly V) ℂ (Pol ι)] in
 /-- JAMS §§4 and 8. The same positive homomorphism works on every
 source module and all the layers of every thickening. -/
 theorem Model.geometric_map : GeometricMap Z xs := by
