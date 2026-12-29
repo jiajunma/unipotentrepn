@@ -79,6 +79,27 @@ $$
 $$
 For if $a$ vanishes on the displayed set then $a(X)$ is nilpotent in the left-hand ring of (IT3) by the Nullstellensatz. Its image in the associated graded quotient is nilpotent too. The strictness just proved identifies that quotient in actual PBW degrees. No equality between the symbol of a generated ideal and the ideal of its generators' symbols has been assumed.
 
+### IT2a. Coefficient proof of the two inclusions
+
+The verification uses only right multiplication before taking symbols. For [#635](https://github.com/jiajunma/unipotentrepn/issues/635), in the commutative special fibre $A$ of the Weyl algebra put
+$$
+  K=\{\bar b: b=\sum b_jt^j,\quad b_j\in H_J\cap F_j\mathcal W\}.
+$$
+To multiply an element of $K$ lift the other factor and put it on the **right**. This makes $K$ an ideal since $A$ is commutative. For any Rees polynomial $b$ its class belongs to $K$ exactly when
+$$
+ b_0\in H_J,\qquad b_{j+1}\in H_J+F_j\mathcal W\quad(j\ge0).
+$$
+For the reverse implication choose representatives on the finite support of $b$. The difference is a multiple of the parameter, including the condition on the constant coefficient.
+
+For [#636](https://github.com/jiajunma/unipotentrepn/issues/636) lift an arbitrary polynomial in Lie generators in two ways at once. Write $a=\sum a_it^i$ for a word polynomial in the enveloping Rees algebra and $b=\sum\phi(a_i)t^{2i}$ in the Weyl Rees algebra, with $\phi=\mu$ on the target and $\phi=\mu' S$ on the source. Their reductions evaluate the same polynomial on the corresponding principal generators. Prove this by multiplication by one Lie letter at a time. In the second case place the new Weyl factor on the opposite side. Equation transport has two distinct directions.
+
+* On the source suppose the reduction of $a$ in the PBW fibre of $U'/J$ is zero. Then $a_0\in J$, and $a_{i+1}$ is the sum of a member of $J$ and a word of length at most $i$. The latter maps into order at most $2i$. The former maps into $H_J$. Hence $\bar b\in K$.
+* On the target suppose $\bar b\in K$. The coefficient test gives a representative of $\mu(a_{i+1})$ modulo $H_J$ of order at most $2i+1$. Use [#597](https://github.com/jiajunma/unipotentrepn/issues/597) to lower the word length to $i$ modulo $I_J$. The constant term is already in $I_J$. Thus $a$ reduces to zero in the PBW fibre of $U/I_J$.
+
+For [#637](https://github.com/jiajunma/unipotentrepn/issues/637) the values of a character of $A$ on the linear generators are $B(f,-)$ for a unique joint vector $f$, by nondegeneracy. Induction on words identifies evaluation of the other symbols with the commutator formulas. In particular the source and target generators give the two half moments in (IT3). The source implication just proved and the character formula of [#576](https://github.com/jiajunma/unipotentrepn/issues/576) place $Y(f)$ in the source variety whenever the character kills $K$.
+
+Finally, for [#638](https://github.com/jiajunma/unipotentrepn/issues/638) the algebra $A$ is of finite type. If the pullback of a target polynomial vanishes at all characters killing $K$, it lies in every maximal ideal containing $K$, hence in its radical. A power then belongs to $K$. The target implication gives vanishing at each target PBW point, since a complex scalar with zero power vanishes. This proves (IT4) for arbitrary polynomials, even when $K=A$.
+
 ## IT3. Specialization to the given algebraic lift
 
 For a nonzero $\mathcal O'$-bounded source take $J$ equal to the intersection of the full translates of $\operatorname{Ann}_{U'}M$. The connected part fixes this two-sided ideal by [the rational curve argument](annihilator.md#p2-the-actual-special-fibre). This gives at most two ideals even in the orthogonal case. The PBW variety of a finite intersection is the union of their varieties by the initial-product argument in [P7](annihilator.md#p7-passage-to-a-full-pair-and-to-extensions). Here only this elementary assertion about ideals is needed. Hence $V(\operatorname{gr}J)\subseteq\overline{\mathcal O'}$. If the source is zero the assertion is immediate. Nilpotent full orbit closures are unchanged by a nonzero scalar, by the power ranks or conjugation by chain dilations. Thus (IT) and (IT4) give
