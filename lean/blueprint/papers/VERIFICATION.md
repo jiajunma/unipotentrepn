@@ -609,6 +609,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | FP3 | 9c0c6f0262 | 1 | 2 | Jordan–Hölder for the actual Wall.Series over any complex algebra. Move an arbitrary simple quotient to the end and compare series by permutation for pairwise inequivalent simple targets. Application to full pair filtrations and existence of series are separate (C-4.1, #41). |
 | TOP2 | 18b0340c0d | 2 | 2 | Top column at any integral Weyl orbit maximum under the centre criterion. For all regular dominant parameters it suffices to have the orbit inequality tested on regular dominant root lattice directions. The orbit bound (#102), centre separation (#29) and removal of VermaTop in the tensor calculation remain outstanding (C-3.19, #85). |
 | AV52 | f206956a0a | 9 | 25 | Orbit sums on the root lattice, polarization, central and mixed moments, interpolation on two finite orbits and the full CentreTheorem and CentreOrbits specifications. Fresh job 4890840, request 4c87836e8a584d0c958e69b0a3b9158d. Job 4890940 checked three keys against the four character classes and LocalAssumptions. |
+| DUF1 | b66c8b50db | 2 | 5 | For every central parameter, a simple witness containing a nonzero finite Borel-stable subspace has the annihilator of a labelled head in that Weyl orbit. The existence of such witnesses for arbitrary primitive ideals is open. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
