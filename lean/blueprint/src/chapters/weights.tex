@@ -843,6 +843,37 @@ string. In the transposed diagram $\mu$ it is a column.
   one by the dual pairing of the subspace with its quotient.
 \end{proof}
 
+\begin{lemma}[Cartan conjugacy in the actual dual group]
+  \label{lem:dual_cartan_conjugacy}
+  \lean{BMSZ.Counting.DualGroup.signed_intertwiner, BMSZ.Counting.DualGroup.det_of_special_diagonal, BMSZ.Counting.DualGroup.special_odd, BMSZ.Counting.DualGroup.even_of_zero, BMSZ.Counting.DualGroup.ambient_parity, BMSZ.Counting.DualGroup.paired_conjugate_iff}
+  \lean{BMSZ.Counting.DualGroup.CartanFrame.Compatible, BMSZ.Counting.DualGroup.CartanFrame.compatible_self, BMSZ.Counting.DualGroup.OrientedBasis.det_eq, BMSZ.Counting.DualGroup.cartan_conjugate_iff, BMSZ.Counting.DualGroup.half_neutral_conjugate_iff, BMSZ.Counting.DualGroup.oriented_conjugate_iff}
+  \leanok
+  \uses{lem:dual_centralizer,lem:dual_signed_basis,lem:dual_oriented_frame}
+  In two Cartan frames, require equal volume in even orthogonal
+  dimension. For integral diagonal coordinates, conjugacy by the
+  dual group is equivalent to conjugacy of the lists under the
+  ambient Weyl group. This applies in particular to the half-neutral
+  elements of triples, using the integral lists for the neutral
+  elements. In even orthogonal dimension a common prescribed top
+  wedge gives the required frame comparison.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the linear case apply the permutation criterion. In a paired
+  frame use a signed matching and the corresponding isometry.
+  In odd orthogonal dimension one may multiply the isometry by
+  $-1$ to obtain determinant one. In even orthogonal dimension
+  its determinant is the product of the signs, since both bases
+  have the same volume. A zero coordinate permits changing one
+  sign without changing the matching. Otherwise compare with a
+  special intertwiner by taking their quotient in the centralizer.
+  Its determinant is one by Lemma~\ref{lem:dual_centralizer}.
+  Conversely an even signed matching already gives a special
+  intertwiner. The alternating case has no parity restriction.
+  Simultaneous rescaling gives the assertion for half-neutral
+  elements.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
