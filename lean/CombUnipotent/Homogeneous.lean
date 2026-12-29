@@ -332,3 +332,8 @@ import CombUnipotent.Homogeneous.DoubleRankFlag
 import CombUnipotent.Homogeneous.DoubleRankNormalized
 import CombUnipotent.Homogeneous.DoubleRankBound
 import CombUnipotent.Homogeneous.DoubleRankOnFlag
+import CombUnipotent.Homogeneous.DoubleRankSections
+import CombUnipotent.Homogeneous.DoubleRankSectionSum
+import CombUnipotent.Homogeneous.DoubleRankCriterion
+import CombUnipotent.Homogeneous.DoubleRankMixed
+import CombUnipotent.Homogeneous.DoubleRankMargin
