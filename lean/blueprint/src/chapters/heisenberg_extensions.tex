@@ -224,7 +224,8 @@ The space $\mathcal S(E)$ carries its Schwartz topology throughout.
   two isometries, and any closed invariant subspace is $H$-invariant.
 \end{proof}
 
-Smoothness on the semidirect product remains to be proved in JAMS 6.2.
+Theorem~\ref{thm:jacobi_extension} below proves smoothness and gives the
+extension on an arbitrary model of the Heisenberg representation.
 
 \section{An intertwiner into an arbitrary smooth model}
 
@@ -423,4 +424,135 @@ Lemma~\ref{lem:heisenberg_averages}. Write $w(x)=1+\|x\|$.
   Fourier sign. Reconstruction gives $ST=1$. Then $TS=1$ on the
   dense image of $T$ and hence everywhere by continuity. Transport
   the vacuum by Theorem~\ref{thm:heisenberg_smooth}.
+\end{proof}
+
+\section{Smooth extension on the given space}
+
+\begin{lemma}[Smoothness in products of one-parameter subgroups]
+  \label{lem:jacobi_product}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Flow, BMSZ.Analysis.OpenCell.Closure.Generated, BMSZ.Analysis.OpenCell.Closure.Generated.First}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Generated.continuous, BMSZ.Analysis.OpenCell.Closure.Generated.First.const, BMSZ.Analysis.OpenCell.Closure.Generated.First.map}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Generated.First.add, BMSZ.Analysis.OpenCell.Closure.Generated.First.smul, BMSZ.Analysis.OpenCell.Closure.Generated.partials}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Generated.First.act, BMSZ.Analysis.OpenCell.Closure.Generated.first, BMSZ.Analysis.OpenCell.Closure.Generated.smooth}
+  \lean{BMSZ.Analysis.OpenCell.Closure.Smooth.flow, BMSZ.Analysis.OpenCell.Closure.generated_product, BMSZ.Analysis.OpenCell.Closure.smooth_product}
+  \leanok
+  \uses{lem:open_closure_differentiation}
+  Let $\sigma$ be a jointly continuous action by continuous linear
+  automorphisms on a complex Fréchet space $F$. Suppose that
+  $L(\sigma(d(t))v)$ is smooth in $t$ for every continuous real
+  one-parameter subgroup $d$, every $v\in F$ and every $L\in F'$.
+  For any fixed $g$, finite list of such subgroups $d_j$ and linear
+  forms $a_j$ on a finite-dimensional real space, the coefficient
+  \[
+    x\longmapsto L\bigl(\sigma(g\,d_1(a_1x)\cdots d_r(a_rx))v\bigr)
+  \]
+  is jointly smooth. In particular this applies in translated product
+  coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $T(t)=\sigma(d(t))$, take the continuous generator $D$ given by
+  Lemma~\ref{lem:open_closure_differentiation} at zero. Translation
+  gives $\partial_t L(T(t)u)=L(T(t)Du)$.
+  Start with constant vector-valued functions and close under addition,
+  fixed continuous linear maps, smooth scalar multiples and application
+  of $T(p(x))$ for smooth real $p$. Every resulting function is continuous.
+  We claim that its scalar tests are differentiable and that each
+  directional derivative is represented on all tests by another function
+  in the family. For the last operation consider $L(T(t)u(x))$.
+  Its two partial derivatives in directions $b,y$ are
+  \[
+    b L(T(t)Du(x)),\qquad L(T(t)u_y(x)),
+  \]
+  where $u_y$ represents the derivative of $u$. They are continuous
+  jointly by induction and joint continuity, also as linear maps since
+  the parameter spaces are finite dimensional. The partial derivative
+  criterion and the chain rule along $(p(x),x)$ prove the claim.
+  Induction on the order, testing the derivative on a basis, now gives
+  smoothness. Apply this to the product starting at its right end.
+\end{proof}
+
+\begin{lemma}[The conjugation matrix on the full semidirect product]
+  \label{lem:jacobi_conjugation}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.topology, BMSZ.Analysis.Heisenberg.Jacobi.LinearAction, BMSZ.Analysis.Heisenberg.Jacobi.coordinates_continuous}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.uncoordinate, BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.product, BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.product_continuous}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.group, BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.shear, BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.shear_apply}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.transform, BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.conjugation}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.matrix, BMSZ.Analysis.Heisenberg.Jacobi.LinearAction.matrix_continuous}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.symmetry, BMSZ.Analysis.Heisenberg.Jacobi.symmetry_apply, BMSZ.Analysis.Heisenberg.Jacobi.symmetry_covariant}
+  \leanok
+  \uses{thm:heisenberg_model}
+  Suppose a topological group $G$ acts by automorphisms of $H$ with a
+  continuous linear realization $A$ in exponential coordinates.
+  The product topology makes $H\rtimes G$ a topological group.
+  Conjugation on $H$ gives a continuous matrix representation
+  $B(a,g)=S_a A(g)$, where for $a=(q_0,p_0,z_0)$
+  \[
+    S_a(q,p,z)=(q,p,z+2(\langle p,q_0\rangle-\langle p_0,q\rangle)).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiplication and inversion use the polynomial operations on $H$,
+  $A(g)$ and $A(g^{-1})$. Multiplying $a(q,p,z)a^{-1}$ gives $S_a$,
+  including the factor two. Thus $B$ realizes conjugation on the
+  normal subgroup. Injectivity of that inclusion gives the
+  representation identities. Continuity on each vector suffices.
+\end{proof}
+
+\begin{theorem}[Smoothness of the normalized Schwartz action]
+  \label{thm:jacobi_smooth}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.SmoothAction, BMSZ.Analysis.Heisenberg.Jacobi.SmoothAction.product}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.implementer, BMSZ.Analysis.Heisenberg.Jacobi.extension_smooth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.jointPhase, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.jointPhase_continuous}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.jointAction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended_restrict}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended_joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended_smooth}
+  \leanok
+  \uses{thm:heisenberg_extension,lem:jacobi_conjugation,lem:open_parameter_direction,lem:native_implementer,lem:jacobi_product}
+  The action in Theorem~\ref{thm:heisenberg_extension} is jointly
+  continuous, and all scalar orbit maps are smooth in the translated
+  product coordinates of Lemma~\ref{lem:jacobi_product}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the adapted basis, precomposition by $g^{-1}$ and
+  postcomposition by $g'$ are continuous matrix actions. Compose
+  them and extend by the identity on the center. Joint continuity
+  on Schwartz space follows from that of the two actions in
+  $\rho(a)\omega(g,g')$. On any real one-parameter subgroup $d$ of the
+  semidirect product, $B\circ d$ is smooth by
+  Lemma~\ref{lem:open_parameter_direction}. The restriction to $H$ and
+  the group law give covariance. The operators are isometries for the
+  invariant pairing, so Lemma~\ref{lem:native_implementer} gives scalar
+  smoothness along $d$. Apply Lemma~\ref{lem:jacobi_product}.
+\end{proof}
+
+\begin{theorem}[Extension on any Fréchet model, JAMS 6.2]
+  \label{thm:jacobi_extension}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.transport, BMSZ.Analysis.Heisenberg.Jacobi.transport_apply}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.transport_inverse, BMSZ.Analysis.Heisenberg.Jacobi.SmoothAction.transport}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.intertwine_inverse, BMSZ.Analysis.Heisenberg.Jacobi.inVacuum_transport}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.Normalized, BMSZ.Analysis.Heisenberg.Jacobi.Normalized.transport}
+  \lean{BMSZ.Analysis.Heisenberg.Jacobi.unique_transport}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended_vacuum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.character}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.normalized_extension, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extension_eq}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.SmoothExtension, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.smooth_extension}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.lemma_6_2, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.standard_smooth_extension}
+  \leanok
+  \uses{thm:heisenberg_classification,thm:heisenberg_extension,thm:jacobi_smooth}
+  Fix the two covers and the corrected character $\zeta_{s,s'}$.
+  Every representation $\pi$ in Theorem~\ref{thm:heisenberg_classification}
+  extends uniquely on its given space to a smooth representation of
+  $H\rtimes (G_s\times G_{s'})$ on which $K_s\times K_{s'}$ acts by
+  $\zeta_{s,s'}$ on the entire vacuum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the normalized pair with the prescribed covering data. For a
+  continuous linear intertwining isomorphism $U$ from the Schwartz
+  model, conjugate its extension by $U$. Scalar tests compose with
+  $U$ and $U^{-1}$. This preserves the defining derivative equations
+  of the vacuum in both directions and gives smoothness. Conjugating
+  any second extension back gives the same normalized extension on the
+  Schwartz model. Hence the two extensions coincide.
 \end{proof}

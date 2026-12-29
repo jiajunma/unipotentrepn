@@ -686,3 +686,80 @@ arbitrary positive constants.
   Lemma~\ref{lem:native_quotient} to both maps. The reduced
   integral is continuous, nondegenerate in each slot and invariant.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:native_presentation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.transport, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.equiv_relations, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensor_presentation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_presentation}
+  \leanok
+  \uses{lem:native_full,lem:native_quotient}
+  Every presentation in Definition~\ref{def:native_howe} gives a
+  topological equivariant isomorphism with the ordinary full lift.
+  The Casselman--Wallach condition transfers along this isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The prescribed tensor isomorphism intertwines the actions on pure
+  tensors. Extend this identity by linearity and continuity. Both it
+  and its inverse preserve the closed span of source differences.
+  The quotient maps are open, giving continuous inverse maps on the
+  quotient spaces. Equivariance follows on representatives.
+  The resulting uniform isomorphism preserves completeness, and
+  the quotient theorem gives the remaining assertions.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_length}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.ThetaLength, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_of_closure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.closure_iff_length}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.registered_length}
+  \leanok
+  \uses{lem:native_presentation,lem:native_full_smooth,def:native_howe}
+  For a fixed normalized classical pair, the closure assertion of
+  Howe used on p.~20 is equivalent to the following assertion.
+  For each Casselman--Wallach input, the ordinary full lift admits
+  the indicated real differentials and its compact finite vectors
+  are stable with both chain conditions on Harish-Chandra submodules.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the canonical presentation in the forward direction. In the
+  reverse direction, Lemma~\ref{lem:native_full_smooth} gives all
+  the analytic conditions in the canonical presentation. Transfer
+  the category membership by Lemma~\ref{lem:native_presentation}.
+  The equivalence itself uses no registered input. The forward
+  direction applies to the registered assertion for this singleton.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:native_lift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.prescribed_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dual_of_length, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.proposition_6_12}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.lift_of_convergent}
+  \leanok
+  \uses{lem:native_first,lem:native_length,lem:native_radicals}
+  Fix a Casselman--Wallach input and a contragredient on the source
+  cover. For every Haar measure and every witness $\mu$ of
+  Definition 6.9 put $D=\mu+N-\nu'>0$. The left quotient in (6.9)
+  receives an open equivariant surjection from the full lift. Its
+  reduced pairing with the right quotient is nondegenerate and has
+  exponent
+  \[
+        N'-\nu-\max\{\delta-D,0\}.
+  \]
+  These conclusions hold for every continuous extension in (6.8).
+  With the length assertion of Lemma~\ref{lem:native_length},
+  the full lift is Casselman--Wallach and the right quotient
+  is a Casselman--Wallach contragredient of the left quotient.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:native_first} supplies the extension for the chosen
+  witness. Pull the quotient bound back to the tensor products.
+  Uniqueness of the extension identifies the two forms there,
+  including when the controlling seminorms differ. Descend the
+  estimate and use the same quotient projection. This proves the
+  unconditional assertions. For the last step apply the length
+  assertion to $\pi'$ and to $\overline{(\pi')^\vee}$, then apply
+  Lemma~\ref{lem:native_radicals}. The only registered input is
+  \texttt{howeClosure} for the fixed pair. Its proof is tracked in
+  issue~26.
+\end{proof}

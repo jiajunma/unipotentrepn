@@ -2591,6 +2591,9 @@ import CombUnipotent.Cartans.RealParameterSliceAction
 import CombUnipotent.Cartans.RealParameterSliceQuotient
 import CombUnipotent.Cartans.RealParameterWallRows
 import CombUnipotent.Annihilator.Foundations
+import CombUnipotent.Annihilator.Characters
+import CombUnipotent.Annihilator.Cutoff
+import CombUnipotent.Annihilator.Lift
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5014,8 +5017,11 @@ import CombUnipotent.Analysis.NativeVariation
 import CombUnipotent.Analysis.NativeOrbit
 import CombUnipotent.Analysis.NativePhase
 import CombUnipotent.Analysis.NativeSmooth
-import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.ThetaGood
+import CombUnipotent.Analysis.NativeRadicals
+import CombUnipotent.Analysis.NativePresentation
+import CombUnipotent.Analysis.NativeClosure
+import CombUnipotent.Analysis.NativeLift
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
@@ -5048,3 +5054,9 @@ import CombUnipotent.Analysis.HeisenbergWeylTests
 import CombUnipotent.Analysis.HeisenbergWeylPaths
 import CombUnipotent.Analysis.HeisenbergWeylDecay
 import CombUnipotent.Analysis.HeisenbergWeylInverse
+import CombUnipotent.Analysis.OpenCellClosureProductSmooth
+import CombUnipotent.Analysis.HeisenbergJacobi
+import CombUnipotent.Analysis.HeisenbergJacobiSmooth
+import CombUnipotent.Analysis.NativeJacobi
+import CombUnipotent.Analysis.HeisenbergJacobiTransport
+import CombUnipotent.Analysis.NativeJacobiExtension
