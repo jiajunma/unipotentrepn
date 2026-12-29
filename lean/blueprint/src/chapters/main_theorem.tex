@@ -444,6 +444,79 @@
   the full center by the outer component.
 \end{proof}
 
+\section{Zero Lie action in the two linear rows}
+
+\begin{lemma}[Triviality on one-parameter subgroups]
+  \label{lem:jams_zero_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.zero_on_direction, BMSZ.Theory.Paper.JAMS.specialA_zero_on_direction}
+  \leanok
+  Suppose the action has a separating continuous dual and
+  its differential vanishes on the Lie algebra. Then every
+  continuous one-parameter subgroup acts trivially. This
+  applies in particular to the actions in the four type A rows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translate each scalar coefficient to zero as in
+  Theorem~\ref{thm:jams_positive_scalars}. The differential
+  supplies a Lie element for each direction. Its action is
+  zero, so every translate has derivative zero at the origin.
+  The coefficients are constant and separate the vectors.
+\end{proof}
+
+\begin{lemma}[Reduction by column shears]
+  \label{lem:jams_eliminate}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.diagonal_ne_zero, BMSZ.Theory.Paper.JAMS.Elimination.shear_mul, BMSZ.Theory.Paper.JAMS.Elimination.clear_column_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.pivot_outside, BMSZ.Theory.Paper.JAMS.Elimination.shear_preserves, BMSZ.Theory.Paper.JAMS.Elimination.column_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.shear_square, BMSZ.Theory.Paper.JAMS.Elimination.diagonal_of_clean, BMSZ.Theory.Paper.JAMS.Elimination.square_zero_add}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.unipotent, BMSZ.Theory.Paper.JAMS.Elimination.shear, BMSZ.Theory.Paper.JAMS.Elimination.Clean}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.clean_shear, BMSZ.Theory.Paper.JAMS.Elimination.make_pivot, BMSZ.Theory.Paper.JAMS.Elimination.extend_clean}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.diagonal_image}
+  \leanok
+  Let $A$ be an invertible matrix over a division ring on a
+  finite index set. Under any homomorphism trivial on shears
+  its image agrees with the image of a diagonal matrix.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on the set of columns to be cleared. If the pivot
+  $a_{ii}$ vanishes, the $ii$ entry of $A^{-1}A$ gives a row
+  $k$ outside the cleared columns with $a_{ki}\ne0$. Add
+  this row to row $i$. With a nonzero pivot, add to each row
+  $j\ne i$ the left multiple $-a_{ji}a_{ii}^{-1}$ of row $i$.
+  The off-diagonal part of the shear matrix squares to zero.
+  Neither operation changes any previously cleared column.
+  Invertibility gives a nonzero diagonal in the final matrix.
+\end{proof}
+
+\begin{theorem}[The original linear actions with zero differential]
+  \label{thm:jams_zero_linear}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.scaled_square, BMSZ.Theory.Paper.JAMS.Elimination.shearPath, BMSZ.Theory.Paper.JAMS.Elimination.shear_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.shear_time_one, BMSZ.Theory.Paper.JAMS.Elimination.diagonalPath, BMSZ.Theory.Paper.JAMS.Elimination.diagonalPath_val}
+  \lean{BMSZ.Theory.Paper.JAMS.Elimination.diagonal_direction, BMSZ.Theory.Paper.JAMS.Elimination.diagonalPhase, BMSZ.Theory.Paper.JAMS.Elimination.phase_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.diagonal_normalization, BMSZ.Theory.Paper.JAMS.matrix_zero_lie, BMSZ.Theory.Paper.JAMS.real_zero_lie}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_zero_lie}
+  \leanok
+  For every $n\geq0$, a special action of
+  $\mathrm{GL}_n(\mathbb R)$ or $\mathrm{GL}_n(\mathbb H)$
+  with zero Lie action admits an invariant positive definite
+  form on its original space. The defining complex dimensions
+  are $n$ and $2n$ respectively.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A shear $1+x$ with $x^2=0$ lies on the path $1+tx$.
+  Lemmas~\ref{lem:jams_zero_direction} and
+  \ref{lem:jams_eliminate} reduce every operator to a diagonal
+  one. Write each diagonal entry as its positive norm times
+  a unit vector. The norms lie on the diagonal one-parameter
+  subgroup with exponents the logarithms of these norms.
+  Removing it leaves the image of a compact product of
+  norm-one groups. Compact averaging gives the desired form.
+  Real signs survive the reduction, so this covers both
+  components in positive real matrix size.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
