@@ -207,6 +207,34 @@ Issue 16 records the applications to Sections 8 and 10.
   identification with the induction families are separate questions.
 \end{proof}
 
+\begin{definition}[The fibre after removing power torsion]
+  \label{def:ac_rees_clean}
+  \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}
+  \leanok
+  \uses{def:ac_rees_axis}
+  On a module $E$ with operator $f$ put $T=\bigcup_n\ker(f^n)$.
+  Write $\overline f$ for the action on $E/T$ and reduce by its image.
+  For commuting $s,t$ on $L$, take $E=L/tL$ with $f$ induced by $s$.
+  The specialization is the composite from $L$ to this final quotient.
+\end{definition}
+
+\begin{lemma}[Identification of the iterated fibre]
+  \label{lem:ac_rees_identification}
+  \lean{BMSZ.AC.Rees.power_quotient, BMSZ.AC.Rees.saturation_stable, BMSZ.AC.Rees.saturation_mem, BMSZ.AC.Rees.torsion_iff, BMSZ.AC.Rees.clean_injective, BMSZ.AC.Rees.reduce_surjective, BMSZ.AC.Rees.reduce_zero, BMSZ.AC.Rees.quotient_torsion, BMSZ.AC.Rees.specialize_surjective, BMSZ.AC.Rees.specialize_zero, BMSZ.AC.Rees.fibre_equiv}
+  \leanok
+  \uses{def:ac_rees_clean, def:ac_rees_axis}
+  The action $\overline f$ is injective. The iterated fibre is isomorphic
+  over the ring of operators to $L/D_{s,t}$, with no injectivity or
+  Noetherian assumption for this identification.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $fx$ is killed by a power, the next power kills $x$.
+  Powers commute with passage to $L/tL$, so the preimage of $T$
+  is $\bigcup_n(tL:s^n)$. The last quotient adds $sL$ to that
+  kernel. Each quotient map is onto, giving the required isomorphism.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

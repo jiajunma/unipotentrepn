@@ -3295,6 +3295,14 @@ import CombUnipotent.Annihilator.WallSingleton
 import CombUnipotent.Annihilator.WallFibreOrder
 import CombUnipotent.Annihilator.WallFactorOrbit
 import CombUnipotent.Annihilator.WallSimpleImage
+import CombUnipotent.Annihilator.BackSymmetry
+import CombUnipotent.Annihilator.BackDistance
+import CombUnipotent.Annihilator.BackComponent
+import CombUnipotent.Annihilator.BackStabilizer
+import CombUnipotent.Annihilator.ProjectAway
+import CombUnipotent.Annihilator.ProjectOnto
+import CombUnipotent.Annihilator.ProjectLists
+import CombUnipotent.Annihilator.ProjectWeights
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
@@ -5869,6 +5877,7 @@ import CombUnipotent.Howe.PolarTower
 import CombUnipotent.Howe.PolarNoncompact
 import CombUnipotent.Howe.HilbertIntegral
 import CombUnipotent.Howe.ProjectionInduction
+import CombUnipotent.Howe.ProjectionEstimate
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -6812,6 +6821,7 @@ import CombUnipotent.AC.TwoDenominators
 import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
+import CombUnipotent.AC.CodimensionTwo
 import CombUnipotent.AC.FilteredLift
 import CombUnipotent.AC.NilpotentLift
 import CombUnipotent.AC.LiftMultiplicity
@@ -6837,6 +6847,14 @@ import CombUnipotent.AC.ReesStable
 import CombUnipotent.AC.ReesProduct
 import CombUnipotent.AC.ReesDifference
 import CombUnipotent.AC.ReesInterchange
+import CombUnipotent.AC.ReesPowers
+import CombUnipotent.AC.ReesInvariant
+import CombUnipotent.AC.ReesMembership
+import CombUnipotent.AC.ReesTorsion
+import CombUnipotent.AC.ReesFibre
+import CombUnipotent.AC.ReesPreimage
+import CombUnipotent.AC.ReesIterated
+import CombUnipotent.AC.ReesIdentification
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
