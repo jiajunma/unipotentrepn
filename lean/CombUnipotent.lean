@@ -1174,6 +1174,10 @@ import CombUnipotent.Symmetric.MarkedTopAdmissible
 import CombUnipotent.Symmetric.MarkedIndexGrid
 import CombUnipotent.Symmetric.MarkedIndexChart
 import CombUnipotent.Symmetric.MarkedIndexFamily
+import CombUnipotent.Symmetric.MarkedWordTensors
+import CombUnipotent.Symmetric.MarkedWordRegular
+import CombUnipotent.Symmetric.MarkedWordModel
+import CombUnipotent.Symmetric.MarkedWordWeights
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3146,6 +3150,12 @@ import CombUnipotent.Annihilator.Series
 import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.Annihilator.Sublattice
 import CombUnipotent.Annihilator.RealCategory
+import CombUnipotent.Annihilator.PairLift
+import CombUnipotent.Annihilator.PairAction
+import CombUnipotent.Annihilator.PairLabels
+import CombUnipotent.Annihilator.LayerKernel
+import CombUnipotent.Annihilator.LayerIntersection
+import CombUnipotent.Annihilator.CompositionPermutation
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3188,6 +3198,8 @@ import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.TopHead
 import CombUnipotent.Annihilator.TopPairing
 import CombUnipotent.Annihilator.TopOrbit
+import CombUnipotent.Annihilator.TopMaximum
+import CombUnipotent.Annihilator.TopBound
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
@@ -3214,6 +3226,9 @@ import CombUnipotent.Annihilator.TensorExistence
 import CombUnipotent.Annihilator.SimpleSigns
 import CombUnipotent.Annihilator.CharacterPolynomial
 import CombUnipotent.Annihilator.CharacterInvariant
+import CombUnipotent.Annihilator.CorootSpan
+import CombUnipotent.Annihilator.TraceSymbol
+import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
