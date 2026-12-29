@@ -2374,6 +2374,68 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   line class. Evaluation on every representative and the
   inverse class formula prove the two inverse identities.
 \end{proof}
+\begin{theorem}[Reconstruction from scalar differentials]
+  \label{thm:am_scalar_lie}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_vector_add, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_vector_scale, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_dual_add, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_dual_scale, BMSZ.Counting.Symmetric.Marked.Cartan.complex_dual_representable, BMSZ.Counting.Symmetric.Marked.Cartan.vector_dual_eq, BMSZ.Counting.Symmetric.Marked.Cartan.surjective_action_bracket}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_derived_unique, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_lie_form, BMSZ.Counting.Symmetric.Marked.Cartan.ScalarDifferentials, BMSZ.Counting.Symmetric.Marked.Cartan.scalar_dual_add, BMSZ.Counting.Symmetric.Marked.Cartan.scalar_dual_scale, BMSZ.Counting.Symmetric.Marked.Cartan.scalar_vector_add, BMSZ.Counting.Symmetric.Marked.Cartan.scalar_vector_scale}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_operator, BMSZ.Counting.Symmetric.Marked.Cartan.complex_coefficient_operator, BMSZ.Counting.Symmetric.Marked.Cartan.complex_derived_action, BMSZ.Counting.Symmetric.Marked.Cartan.complex_derived_iff}
+  \leanok
+  \uses{thm:am_derived_action}
+  Let $A$ be a smooth real group and
+  $p\colon\mathfrak a\to\mathfrak d$ a surjective real Lie map
+  into a complex Lie algebra. Let $\rho$ act on a finite-dimensional
+  complex space $U$. Suppose that for each $v\in U$ and $L\in U^*$
+  there exists a complex linear form $P_{v,L}$ on $\mathfrak d$
+  such that $g\mapsto L(\rho(g)v)$ has differential $P_{v,L}(pX)$
+  at the identity along every $X$. This holds if and only if
+  a complex Lie algebra homomorphism $r$ on $U$ gives all the
+  differentials as $L(r(pX)v)$. Such an $r$ is unique.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $Z\in\mathfrak d$ take $X$ with $pX=Z$. Uniqueness of
+  the coefficient differential shows that $P_{v,L}(Z)$ is
+  complex linear separately in $v$ and $L$, regardless of
+  the choices of forms. Finite-dimensional biduality realizes
+  the functional on $U^*$ as evaluation at $T_Zv$. Separation
+  by the dual makes $T_Z$ an endomorphism, complex linear
+  in $Z$. Apply the coefficient bracket formula to lifts
+  of $Z$ and $W$. As $p$ respects brackets this gives
+  $T_{[Z,W]}=[T_Z,T_W]$. The same lifting and separation
+  prove uniqueness. Conversely, take $P_{v,L}(Z)=L(r(Z)v)$.
+  This also works when $U=0$ and allows a kernel for $p$.
+\end{proof}
+\begin{theorem}[Left invariant derivations of a path]
+  \label{thm:am_path_derivation}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.smooth_partial_at_zero}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.smooth_joint_translation, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_path_test, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_constant_evaluation, BMSZ.Counting.Symmetric.Marked.Cartan.test_fderiv_scale, BMSZ.Counting.Symmetric.Marked.Cartan.test_fderiv_product, BMSZ.Counting.Symmetric.Marked.Cartan.test_left_at_one, BMSZ.Counting.Symmetric.Marked.Cartan.test_fderiv_at_one}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.test_fderiv_add, BMSZ.Counting.Symmetric.Marked.Cartan.test_left_invariance, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_test_velocity, BMSZ.Counting.Symmetric.Marked.Cartan.pathTest, BMSZ.Counting.Symmetric.Marked.Cartan.pathTest_apply, BMSZ.Counting.Symmetric.Marked.Cartan.pathTest_mul, BMSZ.Counting.Symmetric.Marked.Cartan.pathGlobal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.pathGlobal_left, BMSZ.Counting.Symmetric.Marked.Cartan.pathDerivation, BMSZ.Counting.Symmetric.Marked.Cartan.pathDerivation_apply, BMSZ.Counting.Symmetric.Marked.Cartan.pathDerivationLinear, BMSZ.Counting.Symmetric.Marked.Cartan.pathDerivation_one, BMSZ.Counting.Symmetric.Marked.Cartan.pathDerivation_pair}
+  \leanok
+  For any smooth real group $A$ let $p\colon\mathbb C\to A$
+  be real smooth with $p(0)=1$. There is a real linear map
+  $t\mapsto X_t$ from $\mathbb C$ to its Lie algebra of
+  left invariant derivations on global smooth real functions.
+  For every test $u$ and every $a\in A$ one has
+  \[
+    (X_tu)(a)=D_0(z\mapsto u(a p(z)))(t).
+  \]
+  In particular $X_1$ and $X_i$ at the identity give the
+  two values of the same real derivative of $u\circ p$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Multiplication makes $(a,z)\mapsto u(a p(z))$ jointly smooth.
+  Differentiate in the second variable along the constant section
+  $z=0$. In the model spaces for source and target the tangent
+  coordinates give the usual Fréchet derivative. It therefore
+  depends smoothly on $a$, and evaluation at $t$ is smooth as well.
+  The derivative rules give linearity in $u$ and the Leibniz law,
+  whose undifferentiated factors are evaluated at $a$ since $p(0)=1$.
+  Associativity gives left invariance. Linearity in the direction
+  follows from real linearity of each derivative. Setting $a=1$
+  gives both asserted values.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
