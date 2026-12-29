@@ -15,11 +15,43 @@ from .clients import SENSITIVE
 
 METRICS = Path.home() / ".local/share/formal-geyserkey/metrics/v1"
 
-BLOCK = ("codex", "codex", "kimi", "codex-kimi")
+BLOCK = ("codex", "kimi", "codex-kimi")
 NAME = re.compile(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}")
 MODULE = re.compile(r"[a-zA-Z][\w']*(?:\.[a-zA-Z][\w']*)*")
 SHA = re.compile("[0-9a-f]{64}")
 RUN = re.compile("[0-9a-f]{24}")
+KIMI_TRANSLATIONS = 4
+
+
+def translation(row):
+    """No model answer means no opportunity for the translator to pass."""
+    return row["status"] != "service_error" and not (
+        row["status"] == "timeout" and not row.get("complete"))
+
+
+def check_kimi_round(state, previous, handoff):
+    """Use the archived chain, including receipts from before this policy."""
+    key, route = previous["key"], previous["client"]
+    run, rounds = previous["run"], 0
+    for attempt in range(previous["attempt"], 0, -1):
+        require(isinstance(run, str) and RUN.fullmatch(run), "Missing retry predecessor")
+        path = state / (run + ".json")
+        require(path.is_file() and not path.is_symlink(), "Record result before a Kimi retry")
+        record = read(path)
+        found = [r for r in record["rows"] if r["key"] == key]
+        require(record["run"] == run and len(found) == 1, "Invalid repair receipt")
+        row = found[0]
+        require(row["run"] == run and row["client"] == row["first_client"] == route
+                and row["attempt"] == attempt and row["id"] == previous["id"]
+                and row["status"] != "verified" and not row.get("handoff"),
+                "Invalid Kimi retry chain")
+        rounds += int(translation(row))
+        run = row.get("previous")
+    require(run is None, "Truncated retry chain")
+    if handoff:
+        require(rounds >= KIMI_TRANSLATIONS, "Retry this Kimi route through translation four first")
+    else:
+        require(rounds < KIMI_TRANSLATIONS, "Four failed translations. Use a Codex handoff")
 
 
 def require(ok, message):
@@ -137,6 +169,8 @@ def assign(state, batch, run, retry=None, handoff=False, *, preview=False):
                         "A repair must name the last attempt on the same task")
                 if handoff:
                     require(previous["client"] in ("kimi", "codex-kimi"), "Only Kimi may hand off")
+                if mode == "paper" and previous["client"] in ("kimi", "codex-kimi"):
+                    check_kimi_round(state, previous, handoff)
                 row = dict(previous, run=run, attempt=previous["attempt"] + 1, previous=retry,
                            handoff=handoff, client="codex" if handoff else previous["client"])
             else:
@@ -145,11 +179,15 @@ def assign(state, batch, run, retry=None, handoff=False, *, preview=False):
                 if not pool["remaining"]:
                     pool["blocks"] += 1
                     pool["seed"] = secrets.token_hex(16)
+                    pool["distribution"] = "1:1:1"
                     pool["remaining"] = list(BLOCK)
                     random.Random(pool["seed"]).shuffle(pool["remaining"])
                 row = dict(id=task["id"], key=key, client=pool["remaining"].pop(), run=run,
+                           distribution=pool.get("distribution", "2:1:1"),
                            attempt=1, block=pool["blocks"], seed=pool["seed"])
                 row["first_client"] = row["client"]
+            if mode == "paper":
+                row["retry_policy"] = "four-translations-v1"
             book["owners"][key] = row
             book["ids"][name] = key
             result.append(row)
