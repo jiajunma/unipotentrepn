@@ -2416,3 +2416,86 @@
   adjoint of this Cartan element. Apply the previous lemma and
   transport the bracket identities through the enveloping map.
 \end{proof}
+
+\begin{lemma}[Uniform bounds for linear images]
+  \label{lem:av_cyclic_images}
+  \lean{BMSZ.Counting.Continuation.AV.NormalImages.Restricted, BMSZ.Counting.Continuation.AV.NormalImages.Leading, BMSZ.Counting.Continuation.AV.NormalImages.sparse, BMSZ.Counting.Continuation.AV.NormalImages.threshold, BMSZ.Counting.Continuation.AV.NormalImages.value, BMSZ.Counting.Continuation.AV.NormalImages.pieces, BMSZ.Counting.Continuation.AV.NormalImages.shifted_term, BMSZ.Counting.Continuation.AV.NormalImages.eliminate_add, BMSZ.Counting.Continuation.AV.NormalImages.eliminate, BMSZ.Counting.Continuation.AV.NormalImages.generated, BMSZ.Counting.Continuation.AV.NormalImages.uniform}
+  \leanok
+  Let $J$ be an ideal in a polynomial algebra on $r$ variables.
+  Assume every $d+1$ distinct coordinates satisfy a nonzero
+  polynomial relation on its zero locus. For any linear map
+  killing $J$, the image of the space of polynomials of degree
+  at most $n$ has dimension at most $C(n+1)^d$ for a constant
+  $C$ independent of the map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By the Nullstellensatz take a power of each relation in
+  $J$. Choose a bound for all leading monomials. Eliminate
+  their multiples in degree-lexicographic order. Each remaining
+  monomial has at most $d$ exponents exceeding the bound.
+  Apply the finite encoding of the normal monomial argument.
+  Only multiples of the chosen relations have to map to zero.
+\end{proof}
+
+\begin{lemma}[Filtered lift at a vector]
+  \label{lem:av_cyclic_lift}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.Cyclic.before, BMSZ.Counting.Continuation.AV.PBW.Cyclic.previous, BMSZ.Counting.Continuation.AV.PBW.Cyclic.takePart, BMSZ.Counting.Continuation.AV.PBW.Cyclic.graded, BMSZ.Counting.Continuation.AV.PBW.Cyclic.part, BMSZ.Counting.Continuation.AV.PBW.Cyclic.lift, BMSZ.Counting.Continuation.AV.PBW.Cyclic.in_before, BMSZ.Counting.Continuation.AV.PBW.Cyclic.prev_eq, BMSZ.Counting.Continuation.AV.PBW.Cyclic.graded_zero, BMSZ.Counting.Continuation.AV.PBW.Cyclic.lift_zero, BMSZ.Counting.Continuation.AV.PBW.Cyclic.finiteMap, BMSZ.Counting.Continuation.AV.PBW.Cyclic.level_value, BMSZ.Counting.Continuation.AV.PBW.Cyclic.before_le, BMSZ.Counting.Continuation.AV.PBW.Cyclic.spans, BMSZ.Counting.Continuation.AV.PBW.Cyclic.symbolIdeal, BMSZ.Counting.Continuation.AV.PBW.Cyclic.symbol_iff, BMSZ.Counting.Continuation.AV.PBW.Cyclic.finiteMap_zero, BMSZ.Counting.Continuation.AV.PBW.Cyclic.smaller, BMSZ.Counting.Continuation.AV.PBW.Cyclic.extension}
+  \leanok
+  \uses{def:av_orbit_input,lem:av_symbol_dual}
+  At each bound $n$ there is a linear map on a fixed finite
+  polynomial algebra killing the symbol equations of a vector
+  $v$. The degree at most $n$ image contains $U_n v$.
+  Every point of the symbol equations extends to redundant
+  coordinates on the graded algebra, satisfying the full graded
+  left ideal of $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split off $U_{i-1}v$ in the underlying vector space at each
+  level $i$. Apply the operator at level $i$ to $v$ and keep
+  its projection to the chosen complement. This kills lower
+  terms and operators in the left ideal. Sum up to $n$ and
+  use induction on $i$ for the spanning assertion. Use the
+  ordinary symbol calculations at the zero two-sided ideal
+  to pass to a finite basis and extend its coordinates.
+\end{proof}
+
+\begin{proposition}[Cyclic growth and the orbital pieces]
+  \label{prop:av_cyclic_growth}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.restricted, BMSZ.Counting.Continuation.AV.PBW.cyclic_growth, BMSZ.Counting.Continuation.AV.Flag.Roots.half, BMSZ.Counting.Continuation.AV.Flag.Roots.top_piece}
+  \leanok
+  \uses{lem:av_cyclic_images,lem:av_cyclic_lift,lem:av_dimension,prop:av_height,lem:av_half_dimension}
+  For any vector in a representation of a filtered algebra
+  with the stated PBW presentation, the filtered dimension
+  of the cyclic module grows at most as $(n+1)^d$, where $d$
+  is the dimension of the cyclic support (\#142). Consequently
+  the top component result needs only negative word generation
+  and the orbital slice theorem, given the root geometry and
+  the intermediate lattice.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A dense projection on $d+1$ of the finite coordinates would
+  give a dense projection on the Lie dual, since all the
+  redundant coordinates come from Lie directions there.
+  Apply the two lemmas. For the geometric corollary insert
+  this estimate and the preceding height calculation in
+  Lemma~\ref{lem:av_half_dimension}.
+\end{proof}
+
+\begin{lemma}[Separation without the slice dimension]
+  \label{lem:av_separation}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.orbit_of_closure, BMSZ.Counting.Continuation.AV.Standards.orbit_of_cell}
+  \leanok
+  \uses{prop:av_family_orbit,lem:av_double}
+  For constancy on a double cell one may omit the slice dimension
+  input, retaining only separation of equal-dimensional nested
+  orbits and the primitive orbit hypothesis besides the hypotheses
+  on the highest weight order.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two inclusions give equal closures. Taking dimension of
+  these sets gives equality of dimensions directly.
+\end{proof}

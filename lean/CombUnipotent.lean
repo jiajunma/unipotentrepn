@@ -2916,6 +2916,8 @@ import CombUnipotent.Annihilator.Values
 import CombUnipotent.Annihilator.BorelSupport
 import CombUnipotent.Annihilator.FamilyOrbit
 import CombUnipotent.Annihilator.AdjointHeight
+import CombUnipotent.Annihilator.TopPiece
+import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
