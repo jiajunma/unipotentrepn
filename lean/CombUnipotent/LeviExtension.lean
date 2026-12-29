@@ -311,3 +311,7 @@ import CombUnipotent.Orbit.Eigenflag.PlaneLine
 import CombUnipotent.Orbit.Eigenflag.FrameOperator
 import CombUnipotent.Orbit.Eigenflag.PluckerReconstruction
 import CombUnipotent.Orbit.Eigenflag.PlaneSeparator
+import CombUnipotent.Orbit.Eigenflag.PolynomialHull
+import CombUnipotent.Orbit.Eigenflag.ChartClosed
+import CombUnipotent.Orbit.Eigenflag.RegularSpecialization
+import CombUnipotent.Orbit.Eigenflag.ChartSpecialization
