@@ -63,6 +63,7 @@ kind, statement specification, projection owner, type hash and axioms.
 
 | Batch | Revision | Modules | Targets | Scope |
 |---|---|---:|---:|---|
+| AC3 | 8169d7f543 | 9 | 38 | [Port adaptations](../../CombUnipotent/ClassicalDominance/README.md) for Mathlib v4.37.1. Two scoped order instances, the drop construction and 35 dependent AC1 and AC2 declarations including both cover implications. Fresh job 4883979, request 2fb4510d049b4577b62be516e9cca859. |
 | AC2 | 7965d0a757 | 19 | 132 | [AC01–AC07 and AC12–AC21](AC.md). Source filtration, unique graded map, matched independence, two kernel terms, conditional bound, two-stage comparison and remaining formal statements. Fresh job 4883878, request f3ebf065ca57410e9d24aaed182afd4f. |
 | AC1 | c3ba20743d | 8 | 34 | Full classical ranks and joint stratum, [sun123zxy’s forward cover implications](https://github.com/sun123zxy/nilpotent-orbit-classical-formalization/tree/e67911d33af1f99cc17c6c583ff34a138d13c262), admissible dominance chains and reduction to skew specializations. The class and the two closure applications remain conditional. Fresh job 4883674, request 93972ea761054c6eb16877f1d1bc09d9. |
 | R103 | 43feabf | 46 | 132 | Integral estimates, their ranges, continuity and registered inputs. Four field projections supply assumptions. |
@@ -154,6 +155,8 @@ Lean declaration with its binders. It does not discharge an input model or
 certify that a paper statement has the same hypotheses.
 
 ### Associated cycles in [#16](https://github.com/jiajunma/unipotentrepn/issues/16)
+
+AC3 follows changes to the two scoped instances and the set difference lemma in the port. The impact review found 25 modules including the root. The two instance requests returned definition bodies. Every one of the 35 previously checked targets in the affected modules retained its type hash and axiom list. Fresh replay and receipt generation (jobs 4883979 and 4884043) both exited successfully. Independent Lake job 4884035 built both cover modules on the same revision with no diagnostics in the port.
 
 AC2 proves the polynomial model of 8.4 for any compatible good filtration, including both sheets and the zero quotient. It proves the matching algebraic independence theorem and the two-stage order deduction. The field inspection in job 4883880 used the same revision as AC2, built the regular comparison and checked all eight requested paths. Both 8.7 and 8.9 call `SkewDegenerations.move` through `closure_eq`. The first needs both spaces, the second only the target. The paths for `regular_inclusion`, `Model.lemma_8_8` and `Model.regular_bound` use the target. Both `Model.bounded_of_realizes` and `Model.regular_bound` use `GradedSupport.compare` for source and target. The latter also uses `FockLength.finite`. These checks supplement the statement review.
 
