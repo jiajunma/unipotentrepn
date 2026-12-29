@@ -2363,6 +2363,13 @@ import CombUnipotent.Theory.JAMSColumnProducts
 import CombUnipotent.Theory.JAMSQuaternionProduct
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
+import CombUnipotent.Theory.JAMSConjugateVelocity
+import CombUnipotent.Theory.JAMSGroupVelocities
+import CombUnipotent.Theory.JAMSMatrixAdjoint
+import CombUnipotent.Theory.JAMSMatrixAdjointDerivative
+import CombUnipotent.Theory.JAMSMatrixBracket
+import CombUnipotent.Theory.JAMSMatrixRealLie
+import CombUnipotent.Theory.JAMSMatrixVelocities
 import CombUnipotent.Theory.JAMSRealPaths
 import CombUnipotent.Theory.JAMSSignatureMetric
 import CombUnipotent.Theory.JAMSSkewDirections
