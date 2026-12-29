@@ -5348,3 +5348,43 @@
   map are finite dimensional. Apply the first isomorphism
   theorem and then add the two rank-nullity equalities.
 \end{proof}
+
+\begin{lemma}[Ordinary weights in a root localization]
+  \label{lem:av_local_weights}
+  \lean{BMSZ.Counting.Continuation.AV.RootLift.change, BMSZ.Counting.Continuation.AV.RootLift.change_action, BMSZ.Counting.Continuation.AV.RootLift.change_space, BMSZ.Counting.Continuation.AV.RootLift.change_basis, BMSZ.Counting.Continuation.AV.RootLift.down_iff, BMSZ.Counting.Continuation.AV.RootLift.localization_basis, BMSZ.Counting.Continuation.AV.RootLift.localization_rank}
+  \leanok
+  \uses{def:av_twist,lem:av_weight_basis}
+  Under the inner lift of a simple reflection $s$ the old
+  $\mu$-space becomes the $s\mu$-space. A localization of a
+  diagonal weight module satisfying the clearing and bijectivity
+  conditions is again diagonal. Its weight dimensions are
+  constant in the simple root direction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the reflection formula to the Cartan and then to the
+  coroot to obtain both inclusions of weight spaces. In the
+  localization the denominator maps the $\mu+\alpha$-space
+  bijectively to the $\mu$-space by the root commutator.
+  Hence its inverse preserves the span of all weight vectors.
+  The image of the original module lies in this span, so
+  clearing a power puts every vector in it.
+\end{proof}
+
+\begin{lemma}[Euler character of a supplied complex]
+  \label{lem:av_twist_discrete}
+  \lean{BMSZ.Counting.Continuation.AV.RootComplex.kernel_basis, BMSZ.Counting.Continuation.AV.RootComplex.cokernel_basis, BMSZ.Counting.Continuation.AV.RootComplex.kernel_discrete, BMSZ.Counting.Continuation.AV.RootComplex.cokernel_discrete, BMSZ.Counting.Continuation.AV.RootComplex.euler_character}
+  \leanok
+  \uses{lem:av_local_weights,lem:av_weight_basis}
+  Given a root complex on an ordinary weight module, the
+  twisted kernel and cokernel have finite ordinary weight
+  multiplicities. The Euler character is the difference
+  of the two profiles, with positive sign on the cokernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull a weight basis back along the first injection and
+  push a weight basis forward along the last surjection.
+  Apply the supplied composition series and finiteness of
+  simple weight spaces to compute both characters.
+\end{proof}
