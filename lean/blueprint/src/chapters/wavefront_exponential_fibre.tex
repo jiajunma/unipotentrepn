@@ -33,3 +33,59 @@
   for the covering map applies even when its fibres have more
   than one point.
 \end{proof}
+
+\begin{lemma}[Determinants on the three graded pieces]
+  \label{lem:wf_graded_modular}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.det_two, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded.levi_apply, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded.last, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded.determinant, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.det_paired, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded.modular}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded.mul, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded.pow, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Evaluates, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Graded.series}
+  \leanok
+  Let $f$ preserve the filtration of $U\oplus L\oplus W$ by the
+  first one and first two summands. Write $a,b,d$ for the induced
+  maps on the graded pieces. Suppose $W$ is paired perfectly
+  with $U$ and $\langle dy,u\rangle=\langle y,ga u\rangle$.
+  In finite dimension,
+  \[
+     |\det f|=|\det g|\,|\det b|\,|\det a|^2 .
+  \]
+  A common power series converging pointwise on all four operators
+  gives the corresponding filtered map and graded pieces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two applications of the block triangular determinant formula
+  give the product of the three determinants. The pairing
+  identifies $d$ with the transpose of $ga$. For the series,
+  compute the three quotient maps successively on powers.
+  Apply the continuous coordinate projections to the sums
+  and use uniqueness of the limits.
+\end{proof}
+
+\begin{proposition}[Normalization of the constant term on a common chart]
+  \label{prop:wf_exp_common}
+  \uses{prop:wf_exponential_fibre,cor:wf_vertical_coordinates}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.density, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.half_density, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.element, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Slice, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Slice.integrand, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Slice.inner, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.Slice.jacobian}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.LocalCharts, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.LocalCharts.multiplier, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.LocalCharts.source_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.LocalCharts.bounded, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.LocalCharts.jacobian, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.LocalCharts.common, BMSZ.Theory.WavefrontRow.Incidence.Germs.ExponentialFibre.LocalCharts.coordinates}
+  \leanok
+  Use the same compactly supported cutoff $\psi$ for both tests
+  in exponential coordinates. Suppose the compact map preserves
+  probability measure and the nilpotent coordinate map on a
+  slice sends Haar measure to $r\,dY$, with $r>0$.
+  Write $\delta$ for the parabolic modulus. Assume logarithms
+  agree on the support and the source and target amplitudes are
+  the respective cutoffs times $a^{-1/2}$ and $b^{-1/2}$,
+  where $b=\delta a r^2$ and $a$ is uniformly bounded below by
+  a positive constant on the active set. Off this set assume
+  both amplitudes vanish. The normalized constant term of the
+  target test against a continuous $F$ is the vertical integral
+  of $\psi F$ times the bounded source multiplier.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On each active slice change variables in the inner integral,
+  then apply Proposition~\ref{prop:wf_exponential_fibre} for the
+  compact variable. The scalar is
+  $\sqrt{\delta}\,r/\sqrt{b}=1/\sqrt{a}$.
+  Set the multiplier equal to zero elsewhere. This proves both
+  the bound and the common chart identity, hence the two
+  coordinate formulas of Corollary~\ref{cor:wf_vertical_coordinates}.
+\end{proof}

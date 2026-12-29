@@ -4979,4 +4979,7 @@ import CombUnipotent.Theory.GoodIntegralOscillatorCWHeckeCriterion
 import CombUnipotent.Theory.MixedBoundOrbitStage
 import CombUnipotent.Theory.TypeAPaperRank
 import CombUnipotent.Theory.WavefrontBoundaryStrict
+import CombUnipotent.Theory.WavefrontExponentialCommon
+import CombUnipotent.Theory.WavefrontExponentialDual
+import CombUnipotent.Theory.WavefrontExponentialSeries
 import CombUnipotent.Analysis.ConvergentUnit
