@@ -1,5 +1,5 @@
 import CombUnipotent.Annihilator.Blocks
-import CombUnipotent.Annihilator.Simple
+import CombUnipotent.Annihilator.HarishPrimitive
 import CombUnipotent.Annihilator.Coefficients
 import CombUnipotent.Annihilator.Translation
 import CombUnipotent.Annihilator.Tensor
@@ -13,7 +13,6 @@ namespace BMSZ.Counting.Continuation.AV
 def LieData.pbw (D : LieData) : PBW D.L D.U := enveloping D.L
 
 theorem LieData.pbw_gen (D : LieData) (X : D.L) : (D.pbw.gen X).val = D.gen X := rfl
-
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
   {I : Type} {T : Tensors Q} {M : I → Wall.Fibre D.U}
@@ -36,16 +35,17 @@ end BMSZ.Counting.Continuation.AV
 namespace BMSZ.LocalAssumptions
 open Counting.Continuation.AV
 
-/-- Algebraic obligations in the adjoint and PBW arguments. These are scoped
-to an actual enveloping algebra. No instance is installed globally. -/
+/-- The tensor theorem remains a separate proof obligation. -/
 class Enveloping (D : LieData) : Prop where
-  quotients : SimpleQuotients D.U
-  inner : InnerStability D
   symbols : D.pbw.TensorSymbols
 
-/-- The real input is indexed by the real group and the chosen complex map. -/
-class Pair {D : LieData} {A : SmoothGroup} {F : RealFormData A D}
-    (S : RealSetting F) : Prop where
-  primitive : HCPrimitive S
+theorem Enveloping.quotients (D : LieData) : SimpleQuotients D.U :=
+  simpleQuotients D.U
+
+theorem Enveloping.inner (D : LieData) : InnerStability D :=
+  D.innerStability
+
+theorem Pair.primitive {D : LieData} {A : SmoothGroup} {F : RealFormData A D}
+    (S : RealSetting F) : HCPrimitive S := hcPrimitive S
 
 end BMSZ.LocalAssumptions

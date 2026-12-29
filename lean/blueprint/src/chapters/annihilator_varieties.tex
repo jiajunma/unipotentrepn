@@ -174,26 +174,90 @@
   two-sided annihilator in the relations of any vector.
 \end{proof}
 
-\begin{definition}[Proof obligations for the algebraic reductions]
+\begin{definition}[Algebraic inputs for a simple pair]
   \label{def:av_algebra_inputs}
-  \lean{BMSZ.Counting.Continuation.AV.SimpleImage, BMSZ.Counting.Continuation.AV.SimpleQuotients, BMSZ.Counting.Continuation.AV.InnerStability, BMSZ.Counting.Continuation.AV.HCPrimitive, BMSZ.Counting.Continuation.AV.FiniteTensor, BMSZ.Counting.Continuation.AV.PBW.TensorSymbols, BMSZ.Counting.Continuation.AV.PBW.TensorBound, BMSZ.Counting.Continuation.AV.PBW.Step, BMSZ.Counting.Continuation.AV.Products.finiteTensor, BMSZ.LocalAssumptions.Enveloping, BMSZ.LocalAssumptions.Pair, BMSZ.LocalAssumptions.Enveloping.quotients, BMSZ.LocalAssumptions.Enveloping.inner, BMSZ.LocalAssumptions.Enveloping.symbols, BMSZ.LocalAssumptions.Pair.primitive}
+  \lean{BMSZ.Counting.Continuation.AV.SimpleImage, BMSZ.Counting.Continuation.AV.SimpleQuotients, BMSZ.Counting.Continuation.AV.InnerStability, BMSZ.Counting.Continuation.AV.HCPrimitive}
   \leanok
   \uses{def:av_real,def:av_pbw,def:av_blocks}
-  For the simple-quotient construction see issue \#22. For
-  invariance of every two-sided ideal under inner automorphisms
-  see \#23. Their application to primitivity of the annihilator of
-  a simple pair is \#24. Issue \#25 asks for the radical containment
-  on tensor symbols, with generator matrices equal to a scalar
-  diagonal copy of the generator up to constant entries.
-  These are named propositions. The registered projections are
-  inputs, scoped to a Lie algebra or a real setting.
+  Issue \#22 asks for an actual surjection onto a simple module.
+  Issue \#23 asks for invariance of every two-sided ideal under
+  inner automorphisms. The consequence for a simple pair with
+  exact central character is \#24.
+\end{definition}
+
+\begin{lemma}[A simple quotient]
+  \label{lem:av_simple_quotient}
+  \lean{BMSZ.Counting.Continuation.AV.differentiated, BMSZ.Counting.Continuation.AV.simple_differentiated, BMSZ.Counting.Continuation.AV.finite_differentiated, BMSZ.Counting.Continuation.AV.simpleQuotients, BMSZ.LocalAssumptions.Enveloping.quotients}
+  \leanok
+  \uses{def:av_algebra_inputs}
+  Every nonzero finitely generated module over a complex associative
+  algebra admits a simple quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the differentiated action to form the left module. Its finite
+  spanning condition gives finite generation over the algebra, so its
+  submodule lattice is coatomic. Quotient by a maximal proper submodule
+  and restrict the quotient map to the complex scalars.
+\end{proof}
+
+\begin{lemma}[Invariance under the connected adjoint group]
+  \label{lem:av_inner_stability}
+  \lean{BMSZ.Counting.Continuation.AV.AdPath, BMSZ.Counting.Continuation.AV.AdSteps, BMSZ.Counting.Continuation.AV.AdPath.scalar, BMSZ.Counting.Continuation.AV.AdPath.add, BMSZ.Counting.Continuation.AV.AdPath.mul, BMSZ.Counting.Continuation.AV.AdPath.recurrence, BMSZ.Counting.Continuation.AV.AdPath.preserves, BMSZ.Counting.Continuation.AV.AdSteps.scalar, BMSZ.Counting.Continuation.AV.AdSteps.add, BMSZ.Counting.Continuation.AV.AdSteps.mul, BMSZ.Counting.Continuation.AV.AdSteps.preserves, BMSZ.Counting.Continuation.AV.LieData.bracket_gen, BMSZ.Counting.Continuation.AV.LieData.gen_exponential, BMSZ.Counting.Continuation.AV.LieData.gen_steps, BMSZ.Counting.Continuation.AV.LieData.innerStability, BMSZ.LocalAssumptions.Enveloping.inner}
+  \leanok
+  \uses{def:av_algebra_inputs,lem:av_antitone}
+  If an automorphism of $U$ acts on the generators by a product of
+  nilpotent adjoint exponentials, it preserves every two-sided ideal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a single exponential join the endpoints by a polynomial
+  $p(t)$ with $p'=Xp-pX$. Its coefficients satisfy
+  $(n+1)p_{n+1}=Xp_n-p_nX$. Membership of $p_0$ in an ideal
+  implies membership of every coefficient and of $p(1)$.
+  For the generators the polynomial is the truncated exponential.
+  The equation is preserved by sums and products. Concatenate the
+  steps in the order of the product and use generation of $U$.
+\end{proof}
+
+\begin{theorem}[Primitivity for a simple pair]
+  \label{thm:av_hc_primitive}
+  \lean{BMSZ.Counting.Continuation.AV.SimpleQuotient, BMSZ.Counting.Continuation.AV.HCModule.quotient, BMSZ.Counting.Continuation.AV.SimpleQuotient.separates, BMSZ.Counting.Continuation.AV.SimpleQuotient.equal, BMSZ.Counting.Continuation.AV.SimpleQuotient.primitive, BMSZ.Counting.Continuation.AV.pair_primitive, BMSZ.Counting.Continuation.AV.hcPrimitive, BMSZ.LocalAssumptions.Pair.primitive}
+  \leanok
+  \uses{lem:av_simple_quotient,lem:av_inner_stability}
+  For a simple Harish-Chandra module $X$ in the stated class,
+  $\operatorname{Ann}_U X$ is the annihilator of a simple
+  $U$-module. It has the same prescribed exact central character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a simple quotient $q:X\to L$ of the differentiated module.
+  Write $N=\bigcap_{k\in K}\ker(qk)$. Compatibility makes $N$
+  stable under $U$ and under $K$. It is proper since $q$ is onto
+  a nonzero module, so $N=0$. If $r$ kills $L$, every
+  $\operatorname{Ad}(k)r$ kills $L$ by the preceding lemma and
+  the Harish-Chandra class hypothesis on all components. Thus
+  $rX\subseteq N=0$. The reverse inclusion of ideals follows from
+  surjectivity. Only the final assertion about the character uses
+  the given central character.
+\end{proof}
+
+\begin{definition}[The tensor estimate]
+  \label{def:av_symbol_input}
+  \lean{BMSZ.Counting.Continuation.AV.FiniteTensor, BMSZ.Counting.Continuation.AV.PBW.TensorSymbols, BMSZ.Counting.Continuation.AV.PBW.TensorBound, BMSZ.Counting.Continuation.AV.PBW.Step, BMSZ.Counting.Continuation.AV.Products.finiteTensor, BMSZ.LocalAssumptions.Enveloping, BMSZ.LocalAssumptions.Enveloping.symbols}
+  \leanok
+  \uses{def:av_pbw,def:av_blocks}
+  Issue \#25 asks for the radical containment on tensor symbols,
+  with generator matrices equal to a scalar diagonal copy of the
+  generator up to constant entries. This remains a separate
+  proposition in the input ledger.
 \end{definition}
 
 \begin{lemma}[Translation of a surviving module]
   \label{lem:av_translation}
   \lean{BMSZ.Counting.Continuation.AV.PBW.tensor_bound, BMSZ.Counting.Continuation.AV.PBW.Step.of_factor, BMSZ.Counting.Continuation.AV.PBW.Step.of_projection, BMSZ.Counting.Continuation.AV.PBW.Step.subset, BMSZ.Counting.Continuation.AV.PBW.translated, BMSZ.Counting.Continuation.AV.Products.step}
   \leanok
-  \uses{def:av_algebra_inputs,lem:av_antitone}
+  \uses{def:av_symbol_input,lem:av_antitone}
   Assume the radical containment on tensor symbols. The annihilator
   variety can only decrease on passing to a subquotient of a finite
   tensor product. If the two modules are obtained from one another
