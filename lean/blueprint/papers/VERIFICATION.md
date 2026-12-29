@@ -10,7 +10,7 @@ are three different measures of progress.
 
 | Issue | State | Verified scope and outstanding work |
 |---|---|---|
-| [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The uniform realization on connected complex reductive groups and the other background statements remain open. |
+| [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The [full matrix and product criteria](../src/chapters/analytic_products.tex) include discrete central quotients. Uniform realization for connected complex reductive groups and the other background statements remain open. |
 | [#97](https://github.com/jiajunma/unipotentrepn/issues/97) | Proved at the specified scope | [Independence](../../CombUnipotent/Analytic/Independent.lean), ordinary evenness and the [faithful converse](../../CombUnipotent/Analytic/Consequences.lean) for represented orbits, including the zero triple. |
 | [#107](https://github.com/jiajunma/unipotentrepn/issues/107) | Proved at the specified scope | [Principal centrality](../../CombUnipotent/Analytic/Criterion.lean) from generating root spaces. [Invariance](../../CombUnipotent/Analytic/OrbitCriteria.lean) assumes a compatible pair preserving the principal orbit. |
 | [#167](https://github.com/jiajunma/unipotentrepn/issues/167) | Proved at the specified scope | [Compatible maps](../src/chapters/analytic_comparison.tex) and represented orbits. Automorphism invariance uses a principal witness and a unique orbit of minimal centralizer. |
@@ -21,11 +21,11 @@ are three different measures of progress.
 | [#201](https://github.com/jiajunma/unipotentrepn/issues/201) | Proved at the specified scope | [The matrix corner and the two signs](../src/chapters/analytic_corners.tex). Neutral exponentials square to one in the unit model. Quotients of GL by discrete central subgroups containing −1 detect even orbits for the standard grading. |
 | [#225](https://github.com/jiajunma/unipotentrepn/issues/225) | Proved at the specified scope | [Intrinsic string coordinates](../src/chapters/analytic_strings.tex) give simultaneous raising and neutral coordinates and a triple for every nilpotent complex endomorphism. |
 | [#226](https://github.com/jiajunma/unipotentrepn/issues/226) | Proved at the specified scope | [Head interpolation and the column pairing](../src/chapters/analytic_strings.tex) compute the full intertwiner dimension. The square sum characterizes minimality, including dimension zero. |
-| [#227](https://github.com/jiajunma/unipotentrepn/issues/227) | Partial | [The matrix reference](../src/chapters/analytic_strings.tex) is a principal witness and its orbit is unique. The analytic tests with an arbitrary principal reference are pending. |
+| [#227](https://github.com/jiajunma/unipotentrepn/issues/227) | Proved at the specified scope | [Principal exponentials](../src/chapters/analytic_products.tex) identify every minimal reference in the full matrix group, including in dimensions zero and one. |
 | [#250](https://github.com/jiajunma/unipotentrepn/issues/250) | Proved at the specified scope | [Power rank inequalities](../src/chapters/analytic_strings.tex) imply monotonicity for every nilpotent source. The dimension increases by at least two on the boundary. Only the necessary direction of the closure order is used. |
-| [#253](https://github.com/jiajunma/unipotentrepn/issues/253) | Partial | [The row sign spectrum](../src/chapters/analytic_strings.tex) is computed for any triple. Rank tests for orbits on GL and its quotients are pending. |
-| [#260](https://github.com/jiajunma/unipotentrepn/issues/260) | Partial | [Coordinate evaluation](../src/chapters/analytic_strings.tex) identifies unit orbits and Lie fixed spaces. Generation and the principal comparison for the full product are pending. |
-| [#261](https://github.com/jiajunma/unipotentrepn/issues/261) | Partial | [The product model](../src/chapters/analytic_strings.tex) specifies the reference and simultaneous signs. The comparison of exponentials and the quotient test are pending. |
+| [#253](https://github.com/jiajunma/unipotentrepn/issues/253) | Proved at the specified scope | [Row parity and relative signs](../src/chapters/analytic_products.tex) give both orbit tests for all nilpotent matrices and the two cases of a discrete central quotient. |
+| [#260](https://github.com/jiajunma/unipotentrepn/issues/260) | Proved at the specified scope | [Product centralizers and generation](../src/chapters/analytic_products.tex) give the minimum, principal witness and unique principal orbit for every finite tuple. |
+| [#261](https://github.com/jiajunma/unipotentrepn/issues/261) | Proved at the specified scope | [The product sign tests](../src/chapters/analytic_products.tex) apply to every discrete central normal subgroup, including the trivial, simultaneous and independent sign subgroups. |
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
@@ -197,6 +197,24 @@ registered inputs. The comparison of the full reductive group and the
 general realization problem in [#20](https://github.com/jiajunma/unipotentrepn/issues/20)
 remain open.
 
+The last six GY batches cover 135 theorems and two definitions in 28
+modules. The original theorem types were checked in jobs 4891247,
+4891447, 4891586 and 4891636 with 67, 35, 25 and 8 targets respectively.
+Jobs 4891642 and 4891663 compared the fresh kernel receipts against the
+integrated sources at ecd3ed970817. There were no source differences or
+replay cache hits. These results use only standard axioms and introduce
+no registered inputs. The two GY series together account for 500 new
+theorems and 39 definitions. The [translation ledger](translation_authors.tsv)
+attributes the final proof bodies separately from the mathematical
+arguments and the theorem statements.
+
+The comparison uses all finite tuples of full complex matrix groups,
+including the empty tuple and zero sizes. The action on a discrete
+central quotient is induced by conjugation and retains the original
+Lie algebra. For any nilpotent tuple the sign intersection determines
+which even orbits are analytically even. The general problem in
+[#20](https://github.com/jiajunma/unipotentrepn/issues/20) remains open.
+
 Each row names a Git revision containing the verified inputs and an independent
 replay with no replay cache hits. R103 and R111 used frozen inputs matched to the
 listed checkout. The table counts inspections, including definitions, inductive
@@ -269,6 +287,12 @@ kind, statement specification, projection owner, type hash and axioms.
 | GY12 | 661bf2045b8d | 7 | 48 | Minimality, openness, parity, sign coordinates and the product model. Fresh job 4890636, request 146805d3f3cd4c84a117666f167c6575. |
 | GY13 | f38e9df77b4e | 6 | 37 | Matrix fixed spaces, principal orbits, sign multiplicities and product coordinates. Fresh job 4890927, request 6a5ad26e04da4e4da746b691e1ab22ae. |
 | GYFS | 1bce48130ace | 1 | 5 | Reference families, independent signs and evaluation. Fresh job 4890804, request f0cb64da69df4c9d8524bc470c788f29. |
+| GY14 | 928f78fd9957 | 5 | 37 | Unit orbit comparison, tuples of triples, centralizers and coordinate exponentials. Fresh job 4891047, request 82003f0b4677434d8b41c8a4ad0be8dd. |
+| GYFG | 7f9f8f005084 | 2 | 8 | Matrix quotients and the two sign kernels. Fresh job 4891197, request 1fd0c44bdece4ec3a0e8c0fa254a980b. |
+| GY15 | 95187c296801 | 4 | 24 | Minimum orbit, adjoint weights, generation and the two sign subgroups. Fresh job 4891246, request 9a01d38706fb4a6ebb6ded2c0e841dfc. |
+| GY16 | ee62fc83a7dc | 8 | 35 | Principal references, GL parity, product witnesses, the center and discreteness. Fresh job 4891446, request adc86c2e9f204b11b686e351ae71f3d0. |
+| GY17 | 30d25d621355 | 8 | 25 | Coordinate transport, generation, analytic periods and the product quotient criterion. Fresh job 4891585, request fbb896aeaf1a4bfe8e8fff69bd4f9676. |
+| GY18 | 584f5aa07138 | 1 | 8 | Finite tests, dependence on the intersection with signs and concrete kernels. Fresh job 4891635, request 314d83b91b644427a9bf4464b37e24d4. |
 | AC27 | f50a81beca | 5 | 14 | [AC18](AC.md#ac18-the-two-possible-losses), finite compact multiplicities on nilpotent symbols and on every realization of the full lift. Fresh job 4891044, request b36be32efcf64d59ae7baa7a6c422696. |
 | AC26 | b8655c721f | 8 | 38 | [AC04 and AC18](AC.md#ac18-the-two-possible-losses), central equations, nilpotent support for all finite length sources and all compatible lift filtrations. Fresh job 4890428, request 15421375303945fb8f18b791127d37d4. |
 | AC25 | 6fde38d57d | 6 | 18 | [AC04 and AC18](AC.md#ac18-the-two-possible-losses), nilpotent support on the fixed weighted image filtration. Fresh job 4889865, request 8bb52a1c3db744c3a568b6a4b4d32720. |
