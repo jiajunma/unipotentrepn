@@ -278,3 +278,9 @@ import CombUnipotent.Orbit.Eigenflag.FibreComponents
 import CombUnipotent.Orbit.Eigenflag.SplitCompletion
 import CombUnipotent.Orbit.Eigenflag.FibreRadical
 import CombUnipotent.Orbit.Eigenflag.FiniteFibreCompletion
+import CombUnipotent.Orbit.Eigenflag.ResidueMap
+import CombUnipotent.Orbit.Eigenflag.FiniteContraction
+import CombUnipotent.Orbit.Eigenflag.UniformPower
+import CombUnipotent.Orbit.Eigenflag.FiniteCompletion
+import CombUnipotent.Orbit.Eigenflag.CompletedInclusion
+import CombUnipotent.Orbit.Eigenflag.CompletedImage
