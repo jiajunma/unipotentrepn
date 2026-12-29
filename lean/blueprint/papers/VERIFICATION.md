@@ -733,6 +733,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | FP8 | 12f62673de | 2 | 6 | Both descended actions and their compatibility on arbitrary joint layers. Every finite-dimensional layer is the joint module of an actual Harish-Chandra pair, preserving simplicity. Arbitrary infinite-dimensional layers still require admissibility and finite generation. |
 | CW6 | 6ac83477c8 | 5 | 13 | Newly imported highest-weight translation and associated-cycle applications after CW5, including positive_translation, regular_translation, eq_3_5_full and the real lift admissibility result. The obsolete character instance was removed. The two AC targets passed in a fresh frozen project after a dependency build failed on the original node. The checked snapshot agrees with the merged sources. |
 | CW7 | 8c25ccd502 | 4 | 20 | The four character and weight modules added concurrently with CW6 now depend on the revised character imports. All 20 recorded declarations received fresh checks. No further targets were affected by the root localization additions. The wall column and comparison inputs remain in use. |
+| FP9 | 185280124b | 2 | 4 | Every finite-dimensional real pair, including the zero pair, has a series for any exhaustive set of simple representatives. The general algebra criterion uses a finite test space and labelling of the simple layers. No assertion of general block finiteness. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
