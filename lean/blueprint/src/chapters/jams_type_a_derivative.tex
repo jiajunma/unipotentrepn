@@ -1,0 +1,81 @@
+\chapter{The four type A derivatives}
+\label{chap:jams_type_a_derivative}
+
+Issue \#561 starts with the action of a real or quaternionic general linear
+group or either unitary group. We first construct its infinitesimal action on
+the original space. Growth, length and annihilation can then be tested at this
+same derivative.
+
+\begin{definition}[Smooth action before differentiation]
+  \label{def:jad_smooth}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.SmoothA}
+  \leanok
+  \uses{def:jams_action}
+  Require a polynormable first countable complete space, continuous orbit maps
+  and smooth scalar orbit maps along each continuous one-parameter subgroup.
+  These are the first five conditions of the type A category test.
+\end{definition}
+
+\begin{theorem}[Extension on a matrix chart]
+  \label{thm:jad_exists}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.typeA_differential_exists}
+  \leanok
+  \uses{def:jad_smooth, thm:jw_deriv, thm:jwb_action, thm:jtr_unique}
+  Let $G$ be a Hausdorff topological group with a continuous homomorphism to a
+  finite-dimensional real normed algebra with finite kernel. Suppose its
+  differences $T(g)-T(g^{-1})$ lie in the real subspace $V$ and its one-parameter
+  subgroups realize the exponentials of $V$. Suppose the real-linear column map
+  respects products, gives the specified matrices on $G$ and identifies the
+  complexification of $V$ with all complex matrices of the indicated size. Every
+  smooth action then admits a unique complex enveloping action satisfying the
+  path equations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Obtain continuous path operators on the given space. The matrix velocity and
+  commutator equations give a real Lie action. Complexify by the column
+  isomorphism and extend to the enveloping algebra. The path test fixes every
+  real generator and thus the extension.
+\end{proof}
+
+\begin{theorem}[The four projections]
+  \label{thm:jad_rows}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_differential_exists, BMSZ.Theory.Paper.JAMS.Family.quaternion_differential_exists, BMSZ.Theory.Paper.JAMS.Family.unitary_differential_exists}
+  \leanok
+  \uses{thm:jad_exists, lem:jta_units, lem:jta_unitary, thm:jun_pair}
+  The derivative exists uniquely for real matrices of size $n$, quaternionic
+  matrices with complex size $n+n$ and both unitary groups with size $p+q$,
+  including size zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the groups of units take the inclusion and the full real algebra. On the
+  unitary groups take the matrix projection and the skew tangent space. Apply the
+  product and two-column identities after the prescribed reindexing.
+\end{proof}
+
+\begin{definition}[Canonical derivative]
+  \label{def:jad_derived}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.typeADerived}
+  \leanok
+  \uses{thm:jad_rows}
+  Write $d\pi$ for the unique derivative selected by the smoothness test and the
+  existence theorem for the chosen projection.
+\end{definition}
+
+\begin{theorem}[The category and a predicate on the derivative]
+  \label{thm:jad_category}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.typeA_derived_test, BMSZ.Theory.Paper.JAMS.Family.typeA_category_iff}
+  \leanok
+  \uses{def:jad_derived, def:jams_action}
+  The chosen derivative satisfies the path equations. For any predicate $P$ on
+  enveloping actions, existence of a derivative satisfying those equations, the
+  type A category conditions and $P$ is equivalent to smoothness, uniform growth,
+  finite length at $d\pi$ and $P(d\pi)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extract the smoothness conditions from the category. Uniqueness identifies the
+  given derivative with $d\pi$ in both the length test and $P$. In the other
+  direction take this derivative and reassemble the seven conditions.
+\end{proof}
