@@ -1,0 +1,73 @@
+\chapter{Continuous infinitesimal operators on the original space}
+\label{chap:jams_paths}
+
+The action test of JAMS (2.2) evaluates derivatives on the entire
+representation. The following statements apply before any choice of a
+complex enveloping action.
+
+\begin{definition}[Infinitesimal operator of a path]
+  \label{def:jw_path}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.PathOperator}
+  \leanok
+  For an action $\pi$ on $V$ and a path $c$, a continuous complex-linear
+  operator $D$ represents the derivative if every scalar function
+  $t\mapsto L(\pi(c(t))v)$ has derivative $L(Dv)$ at zero. Here $v$ ranges
+  over $V$ and $L$ over its continuous complex dual.
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness]
+  \label{thm:jw_deriv}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.path_operator_exists, BMSZ.Theory.Paper.JAMS.Family.path_operator_unique}
+  \leanok
+  \uses{def:jw_path}
+  On a complete first-countable polynormable space, smoothness of the
+  scalar functions suffices for existence. The operator is unique on a
+  polynormable representation space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equip the space with its additive uniformity. Apply the smooth operator
+  curve theorem to $t\mapsto\pi(c(t))$ and take the derivative operator
+  at zero. Scalar derivatives are unique and the continuous dual
+  separates points.
+\end{proof}
+
+\begin{lemma}[Rescaling, translation and conjugation]
+  \label{lem:jw_laws}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.path_operator_conjugate, BMSZ.Theory.Paper.JAMS.Family.path_operator_translate, BMSZ.Theory.Paper.JAMS.Family.generator_path_operator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.path_operator_smul}
+  \leanok
+  \uses{def:jw_path}
+  Rescaling the parameter by $a\in\mathbb R$ multiplies $D$ by $a$.
+  Conjugating the path by $g$ conjugates $D$ by $\pi(g)$. For a
+  one-parameter subgroup the derivative at $u$ is represented by
+  $\pi(c(u))D$. In a differentiating action the enveloping generator for
+  the matrix velocity acts by $D$ on every vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the scalar chain rule. For conjugation replace $v$ by
+  $\pi(g^{-1})v$ and the functional by $L\pi(g)$. For translation use
+  $c(u+t)=c(u)c(t)$. Compare the scalar derivatives of the enveloping
+  action and use separation.
+\end{proof}
+
+\begin{corollary}[The original smooth categories]
+  \label{cor:jw_categories}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_path_operator, BMSZ.Theory.Paper.JAMS.Family.typeA_path_operator}
+  \leanok
+  \uses{thm:jw_deriv}
+  Each continuous one-parameter subgroup admits such an operator in the
+  native smooth moderate category and under the type A smooth category
+  conditions.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Extract polynormability, first countability, completeness and weak
+  smoothness. In type A these are the only components of the category
+  predicate used, independently of its enveloping action.
+\end{proof}
+
+This constructs one operator per subgroup. The real Lie algebra
+relations and the passage to the complex matrix generators are further
+requirements for the action test.

@@ -71,31 +71,31 @@ attribute [local instance] SiegelRegistered.assumptions
 
 open GoodRows
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable (k : Parameter) (w : WallAt b k)
+variable (k : Parameter) (w : WallAt b hAtlas k)
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
-variable (c : Cycles b k w t h) (v : CharacterTests (onWall b k w) (differential b k w t) (weak b k w h))
+variable (c : Cycles b hAtlas k w t h) (v : CharacterTests (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h))
 
 /-- The compact and ordinary trace hypotheses refer only to actual doubled groups. -/
-def requests := reduced (regularInputs b k w t h c v)
+def requests := reduced (regularInputs b hAtlas k w t h c v)
 
 theorem domains :
-    let E := requests b k w t h c v
+    let E := requests b hAtlas k w t h c v
     E.scalarSeries = ∅ ∧ E.principalGroups = ∅ ∧
     E.siegel = ∅ ∧ E.parabolics = ∅ ∧ E.topFamilies = ∅ ∧
     (∀ L G : Type, ∀ [_root_.Group L] [_root_.Group G], E.traceModels L G = ∅) ∧
     (∀ G : Type, ∀ [_root_.Group G], E.characters G = ∅) ∧
-    E.packets = (wallList b k w).packets ∧ E.restrictions = (wallList b k w).restrictions :=
+    E.packets = (wallList b hAtlas k w).packets ∧ E.restrictions = (wallList b hAtlas k w).restrictions :=
   ⟨rfl,rfl,rfl,rfl,rfl,fun _ _ _ _ ↦ rfl,fun _ _ ↦ rfl,rfl,rfl⟩
 
-variable (a : LocalAssumptions (requests b k w t h c v))
-    (r : ∀ R ∈ (regularInputs b k w t h c v).principalGroups, Ordinary R)
+variable (a : LocalAssumptions (requests b hAtlas k w t h c v))
+    (r : ∀ R ∈ (regularInputs b hAtlas k w t h c v).principalGroups, Ordinary R)
 
 include a r in
-theorem recover_regular : LocalAssumptions (regularInputs b k w t h c v) :=
-  recover (E := regularInputs b k w t h c v) rfl (by
+theorem recover_regular : LocalAssumptions (regularInputs b hAtlas k w t h c v) :=
+  recover (E := regularInputs b hAtlas k w t h c v) rfl (by
     intro G _ X hX
     rcases hX with hX | hX
     · exact False.elim hX
@@ -104,8 +104,8 @@ theorem recover_regular : LocalAssumptions (regularInputs b k w t h c v) :=
 /-- The same lift sequence, including both orders of integration on the
 large rows, gives the count, the unique label and the unitary form. -/
 theorem theorem_2_1 :
-    ConclusionAt (onWall b k w) (differential b k w t) (weak b k w h) c k
-      (z := recoverRegular b k w t h c v (recover_regular b k w t h c v a r)) :=
-  theorem_2_1_good_regular b k w t h c v (z := recover_regular b k w t h c v a r)
+    ConclusionAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c k
+      (z := recoverRegular b hAtlas k w t h c v (recover_regular b hAtlas k w t h c v a r)) :=
+  theorem_2_1_good_regular b hAtlas k w t h c v (z := recover_regular b hAtlas k w t h c v a r)
 
 end BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge
