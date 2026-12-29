@@ -973,6 +973,13 @@ import CombUnipotent.Symmetric.MarkedMatchVelocity
 import CombUnipotent.Symmetric.MarkedMatchFamily
 import CombUnipotent.Symmetric.MarkedMatchMarking
 import CombUnipotent.Symmetric.MarkedMatchNumbering
+import CombUnipotent.Symmetric.MarkedPermWeight
+import CombUnipotent.Symmetric.MarkedParityPerm
+import CombUnipotent.Symmetric.MarkedFlagWeyl
+import CombUnipotent.Symmetric.MarkedIntegralWeight
+import CombUnipotent.Symmetric.MarkedParityWeight
+import CombUnipotent.Symmetric.MarkedIntegralWeyl
+import CombUnipotent.Symmetric.MarkedLatticeAction
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
