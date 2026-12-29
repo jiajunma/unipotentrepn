@@ -592,6 +592,9 @@ import CombUnipotent.CountingProof.AnalyticEvenness
 import CombUnipotent.CountingProof.AnalyticParity
 import CombUnipotent.CountingProof.DualFormRoot
 import CombUnipotent.CountingProof.DualClassical
+import CombUnipotent.CountingProof.DualLinearTriple
+import CombUnipotent.CountingProof.DualSkewStrings
+import CombUnipotent.CountingProof.DualCompletion
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
