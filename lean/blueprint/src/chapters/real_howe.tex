@@ -2185,3 +2185,26 @@ module $M$.
   The two operator identities determine every field of the resulting
   structure up to proof irrelevance.
 \end{proof}
+
+\begin{proposition}[Ascending chains on the full quotient]
+  \label{prop:hw_ascending}
+  \lean{BMSZ.AC.HC.partSymbols, BMSZ.AC.HC.partSymbols_strict, BMSZ.AC.HC.good_ascending, BMSZ.AC.moment_tower, BMSZ.AC.moment_comm, BMSZ.AC.moment_scalar, BMSZ.AC.Model.Ascending, BMSZ.AC.Model.ascending}
+  \leanok
+  \uses{thm:ac_filtration,lem:ten_stable,thm:ac_weighted}
+  An algebraic Harish-Chandra module with a compatible good filtration
+  has the ascending chain condition. In particular, on the full
+  quotient for a finite-length source satisfying the sheet condition,
+  every realization of the target operations has this property.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Send an invariant subspace to the image of its leading terms in
+  the ambient graded module. This is a polynomial submodule by the
+  direction identity. If two nested subspaces have equal images, lift
+  a leading term to the smaller subspace and subtract. Induction on
+  the degree recovers the original vector in that subspace. Thus a
+  strict inclusion gives a strict inclusion in the Noetherian graded
+  module. On the full quotient the moment substitutions give both
+  scalar towers and commuting actions. Use the filtration of Lemma
+  8.4 and the two operator identities of the realization.
+\end{proof}

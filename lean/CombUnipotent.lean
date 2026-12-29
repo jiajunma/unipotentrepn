@@ -6111,6 +6111,8 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.GoodAscending
+import CombUnipotent.Howe.FullAscending
 import CombUnipotent.Howe.VacuumContraction
 import CombUnipotent.Howe.VacuumScalar
 import CombUnipotent.Howe.VacuumCurve
