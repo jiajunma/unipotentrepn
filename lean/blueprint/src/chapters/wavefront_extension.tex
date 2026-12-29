@@ -4341,3 +4341,54 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   the $n$-th power of the extended ideal by finite
   generation. Subtract the two images and vary $n$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_bounded_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.bounded_rank_velocity, BMSZ.Orbit.Eigenflag.bounded_orbit_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.bounded_tangent_separation}
+  \leanok
+  Consider any reduced locus in the translated base on
+  which the power ranks of the matrix are bounded by
+  those of a fixed nilpotent matrix $T$. At the origin,
+  projection to the orbit directions paired with the
+  scalar separates the dual-number points.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each exponent $n$, the minors of size
+  $1+\operatorname{rank}(T^n)$ of the $n$-th power
+  vanish on this locus. Evaluating these equations on
+  a dual-number point gives the power-rank velocity
+  conditions. The classical commutator criterion puts
+  its matrix velocity in the orbit directions.
+  The chosen projection is the identity on that space,
+  and the scalar coordinate is unchanged. This recovers
+  the full velocity, hence the dual-number point.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_central_locus_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.equation_coordinates, BMSZ.Orbit.Eigenflag.equation_dual_point, BMSZ.Orbit.Eigenflag.equation_tangent_injective}
+  \lean{BMSZ.Orbit.Eigenflag.central_locus, BMSZ.Orbit.Eigenflag.central_locus_bound, BMSZ.Orbit.Eigenflag.vanishing_point}
+  \lean{BMSZ.Orbit.Eigenflag.central_locus_origin, BMSZ.Orbit.Eigenflag.central_locus_tangent}
+  \leanok
+  \uses{lem:eigenflag_bounded_tangent,thm:eigenflag_central_maximum}
+  Take the reduced central locus of the image at a matrix
+  with the collapsed induced columns. Its coordinate
+  algebra at the centre satisfies the tangent injectivity
+  criterion for the projected coordinates at every
+  insertion depth.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The centre belongs to the image by attainment of the
+  induced columns. On the entire central locus the maximal
+  rank bounds are those of this matrix. An algebra map
+  from the reduced coordinate ring to the dual numbers
+  reducing to the origin gives a dual-number point by
+  evaluation on the ambient variables. Its polynomial
+  relations hold since their classes vanish. Equality
+  on the projected coordinates gives equality on these
+  points by the lemma, hence equality on all polynomial
+  classes.
+\end{proof}
