@@ -1179,6 +1179,89 @@
   using the left weak derivative to obtain the final equality.
 \end{proof}
 
+\section{The scalar circle and the odd genuine obstruction}
+
+\begin{definition}[The lifted scalar circle]
+  \label{def:jams_unitary_circle}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind, BMSZ.Theory.Paper.JAMS.ScalarCircle.windUnit, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalarPath}
+  \leanok
+  Let $n=p+q$ and write $\zeta_m(t)=\exp(imt)$ for real $t$.
+  On the actual signature space take the scalar matrix
+  $\zeta_2(t)I_n$. Use the phase $\zeta_n(t)$ on the determinant
+  cover and the constant phase one on the ordinary group.
+\end{definition}
+
+\begin{lemma}[The two coordinates and the velocity]
+  \label{lem:jams_lifted_circle}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_add, BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_unit, BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_square}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_derivative, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_as_smul, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_determinant}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_preserves, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_reindex, BMSZ.Theory.Paper.JAMS.ScalarCircle.circle_matrix_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_entry_tangent, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_continuous, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_two}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_zero, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_det, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_direction, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalarPath_val, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalarPath_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_det, BMSZ.Theory.Paper.JAMS.ScalarCircle.lifted_circle, BMSZ.Theory.Paper.JAMS.ScalarCircle.lifted_velocity}
+  \leanok
+  This gives a continuous one-parameter subgroup on each group of
+  Table 2.1 in the two unitary rows, including $n=0$. In the defining
+  matrix coordinates its derivative at zero is $2iI_n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The factors have modulus one and are multiplicative under addition
+  of parameters. Scalar multiplication preserves the signature form.
+  The determinant is $\zeta_2(t)^n=\zeta_n(t)^2$, also for the empty
+  matrix. Reindexing a scalar matrix preserves the scalar. Differentiate
+  the diagonal entries at zero.
+\end{proof}
+
+\begin{theorem}[Triviality and normalization]
+  \label{thm:jams_unitary_normalize}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.zero_scalar, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_action_trivial, BMSZ.Theory.Paper.JAMS.ScalarCircle.norm_from_star}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_surjective, BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_double, BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_surjective}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.wind_power, BMSZ.Theory.Paper.JAMS.ScalarCircle.match_coordinates, BMSZ.Theory.Paper.JAMS.ScalarCircle.action_cancel_left}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.unit_value_cancel, BMSZ.Theory.Paper.JAMS.ScalarCircle.scalar_det_cancel, BMSZ.Theory.Paper.JAMS.unitary_normalize}
+  \leanok
+  The lifted circle acts trivially in each special action of (2.2).
+  For $n>0$ every operator already comes from a group element with
+  determinant one and phase one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The trace generator belongs to the central kernel by the zero
+  sum of the neutral parameter in Theorem~\ref{thm:jams_positive_scalars}.
+  Its complex multiple $2iI_n$ acts by zero. Differentiate every
+  translated scalar coefficient along the path of
+  Lemma~\ref{lem:jams_lifted_circle}. The derivative vanishes, so
+  separation by the continuous dual gives the identity operator.
+  For positive $n$ each phase of modulus one is $\zeta_n(t)$ for
+  some $t$. Match the phase on the cover, which also matches the
+  determinant. On the ordinary group match the determinant by
+  $\zeta_{2n}(t)$. Left multiplication by the inverse path element
+  removes both coordinates without changing the operator.
+\end{proof}
+
+\begin{theorem}[The determinant cover in odd size]
+  \label{thm:jams_odd_genuine}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.winding_pi, BMSZ.Theory.Paper.JAMS.ScalarCircle.odd_winding, BMSZ.Theory.Paper.JAMS.ScalarCircle.deck_time}
+  \lean{BMSZ.Theory.Paper.JAMS.ScalarCircle.genuine_contradiction, BMSZ.Theory.Paper.JAMS.no_odd_genuine, BMSZ.Theory.Paper.JAMS.ParityUnitaryStatement}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_iff_parity}
+  \leanok
+  If $p+q$ is odd, there is no genuine special action on the
+  determinant cover of $\mathrm U(p,q)$ for any partition.
+  The two unitary assertions of Theorem 2.1 are equivalent to
+  the ordinary indefinite assertion and the indefinite covered
+  assertion in even total dimension.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At $t=\pi$ the matrix is the identity and the phase is
+  $(-1)^n=-1$. By Theorem~\ref{thm:jams_unitary_normalize} this
+  element acts trivially. Genuineness requires it to act by minus
+  the identity on a nonzero complex space, a contradiction. Remove
+  the definite signatures by Theorem~\ref{thm:jams_compact_unitary}
+  and use this contradiction for the covered odd cases.
+\end{proof}
+
 \section{The real general linear group in size two}
 
 \begin{definition}[Split basis and paths]
