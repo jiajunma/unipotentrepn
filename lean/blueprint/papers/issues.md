@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 90 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 92 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -156,7 +156,9 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | ACE | P1 | [#53](https://github.com/jiajunma/unipotentrepn/issues/53) | Prove invariant evaluation on every affine homogeneous space of a classical compact cover | [#103](https://github.com/jiajunma/unipotentrepn/issues/103) |
 | ACT | P1 | [#54](https://github.com/jiajunma/unipotentrepn/issues/54) | Prove the smooth reduced fibre criterion by exactness in the middle | — |
 | ACF | P1 | [#55](https://github.com/jiajunma/unipotentrepn/issues/55) | Lift every good filtration to the full algebraic quotient and identify each graded arrow | — |
-| ACB | P1 | [#56](https://github.com/jiajunma/unipotentrepn/issues/56) | Identify the full stabilizer lift on arbitrary equivariant source layers | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
+| ACK | P1 | [#124](https://github.com/jiajunma/unipotentrepn/issues/124) | Prove exactness of the twisted joint-kernel quotient on every regular stabilizer representation | [#53](https://github.com/jiajunma/unipotentrepn/issues/53) |
+| ACQ | P1 | [#125](https://github.com/jiajunma/unipotentrepn/issues/125) | Descend the regular quotient action along each joint stabilizer projection | [#53](https://github.com/jiajunma/unipotentrepn/issues/53), [#103](https://github.com/jiajunma/unipotentrepn/issues/103) |
+| ACB | P1 | [#56](https://github.com/jiajunma/unipotentrepn/issues/56) | Identify the full stabilizer lift on arbitrary equivariant source layers | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#124](https://github.com/jiajunma/unipotentrepn/issues/124), [#125](https://github.com/jiajunma/unipotentrepn/issues/125) |
 | ACU | P1 | [#57](https://github.com/jiajunma/unipotentrepn/issues/57) | Deduce the regular algebraic bound and identify the two kinds of cycle loss | [#39](https://github.com/jiajunma/unipotentrepn/issues/39), [#49](https://github.com/jiajunma/unipotentrepn/issues/49), [#50](https://github.com/jiajunma/unipotentrepn/issues/50), [#55](https://github.com/jiajunma/unipotentrepn/issues/55) |
 | ACS | P1 | [#58](https://github.com/jiajunma/unipotentrepn/issues/58) | Recover both full cycle equalities from the weak second lift identity | — |
 | ACI | P1 | [#59](https://github.com/jiajunma/unipotentrepn/issues/59) | Prove independence of the algebraic cycle from the good filtration | — |
