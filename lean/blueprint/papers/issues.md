@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 9 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 10 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 14 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -48,3 +48,14 @@ statement and a check of its hypotheses at each use.
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
 | RF | P2 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | State the background results on real forms, Arthur packets and canonical quotients | — |
 | EE | P2 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Verify the paper examples and the recursive outputs in Lean | — |
+
+## External proof obligations for Counting
+
+The names refer to the [continuation and annihilator variety modules](../../CombUnipotent/Annihilator). The verification ledger records the completed scope. A proof of a registered statement should replace the projection in all applications.
+
+| Task | Priority | Issue | Goal | Prerequisites |
+|---|---|---|---|---|
+| SQ | P1 | [#22](https://github.com/jiajunma/unipotentrepn/issues/22) | Construct a simple quotient of a nonzero finitely generated differentiated module | — |
+| INT | P1 | [#23](https://github.com/jiajunma/unipotentrepn/issues/23) | Prove invariance of two-sided ideals under the connected adjoint group | — |
+| HCP | P1 | [#24](https://github.com/jiajunma/unipotentrepn/issues/24) | Recover a primitive annihilator for a simple Harish-Chandra pair | [#22](https://github.com/jiajunma/unipotentrepn/issues/22), [#23](https://github.com/jiajunma/unipotentrepn/issues/23) |
+| TS | P1 | [#25](https://github.com/jiajunma/unipotentrepn/issues/25) | Compare PBW symbols before and after a finite tensor product | — |

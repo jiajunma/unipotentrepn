@@ -17,7 +17,8 @@ are three different measures of progress.
 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [unitary form](../../CombUnipotent/Analysis/NativeUnitarity.lean) is proved for the conjugate contragredient. The remaining claim is [A-6.12](entries.tsv#L51), in particular full theta and both smooth quotients. The comparison with an independently presented dual uses rapid generation. |
 | [#6](https://github.com/jiajunma/unipotentrepn/issues/6) | Active | [Maximal subspaces](../../CombUnipotent/Orbit/MaximalIsotropic.lean), [all six signatures](../../CombUnipotent/Theory/SiegelSplit.lean) and [the Siegel stabilizer and determinant](../../CombUnipotent/Theory/SiegelSplitPlane.lean) in JAMS 6.6, including dimension zero. Build and blueprint checked. The separate R125 kernel replay is pending. |
 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | Active | The [Schwartz model](../../CombUnipotent/Analysis/HeisenbergCategory.lean) has the required central character, irreducibility, smooth scalar orbits, uniform moderate growth and one-dimensional vacuum. The [normalized extension](../../CombUnipotent/Analysis/NativeHeisenberg.lean) is unique and isometric. General classification and smoothness of the extension remain open. R126 and R127 await final replay checks. |
-| [#3](https://github.com/jiajunma/unipotentrepn/issues/3), #8–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
+| [#11](https://github.com/jiajunma/unipotentrepn/issues/11), #12–#14 | Partial | [Coherent families](../../CombUnipotent/Annihilator/Coherent.lean), [actual tensor and block data](../../CombUnipotent/Annihilator/Blocks.lean), [PBW supports](../../CombUnipotent/Annihilator/PBW.lean) and [coefficient tests](../../CombUnipotent/Annihilator/Coefficients.lean) have been checked. The existence of the category models, projective functors, primitive ideal classification and orbit identification remain open. See [#22–#25](issues.md#external-proof-obligations-for-counting) for the algebraic inputs. |
+| [#3](https://github.com/jiajunma/unipotentrepn/issues/3), #8–#10, #15–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
 
 ### Worked examples in [#21](https://github.com/jiajunma/unipotentrepn/issues/21)
 
@@ -72,6 +73,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | R124 | 6e77ab68 | 1 | 10 | JAMS 12.4 and Counting 2.14, including the actual signed diagrams and unitary groups. |
 | I2E | 0a16e3e1 | 2 | 8 | JAMS 6.11 with any normalization and general JAMS 6.16 from the Cartan and Iwasawa decompositions at K. |
 | I2F | 87757d43 | 7 | 38 | JAMS 6.15 in the conjugate model, admissibility and descent from the Harish-Chandra chain conditions, and comparison with an independently given dual under rapid generation. |
+| AV1 | 79cfaa3530 | 13 | 183 | Definitions 3.1 and 3.2, the simple basis model, PBW varieties, matrix, coefficient and orbit tests. Four projections concern #22–#25 and are inputs. Request 466bf1882c5d45ffb5c01dca422784ae, job 4882975. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
