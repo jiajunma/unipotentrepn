@@ -1,0 +1,63 @@
+\chapter{Comparing the two polynomial presentations}
+\label{chap:ac_trace_levels}
+
+Fix a full polynomial realization. The presentation used in the smooth
+comparison restricts the source to the union of the levels of a filtration
+and uses a smaller list of generators for the relations.
+
+\begin{lemma}[Restricted generators]
+  \label{lem:ac_trace_generators}
+  \lean{BMSZ.AC.Model.traceRelations, BMSZ.AC.Model.realTraceRelations}
+  \lean{BMSZ.AC.Model.trace_le_full, BMSZ.AC.Model.real_le_trace}
+  \lean{BMSZ.AC.Model.trace_generators}
+  \leanok
+  \uses{def:ac_model,lem:fock_weyl,thm:fock_real_upper}
+  In the full tensor space let $R$ be the relation space of the
+  algebraic lift. Write $R_1$ for the span obtained using just the trace
+  directions and the entire complex compact group. Write $R_0$ for the
+  same span with only the real compact subgroup. Then
+  $R_0\subseteq R_1\subseteq R$.
+  Given smooth source levels $F_m$, suppose the union $X_0$ carries a
+  module of the pair with the stated trace operators and compact action
+  on the levels. Suppose the image of the compact map is the full real
+  compact subgroup of the cover. Then the relations of the joint
+  presentation on $X_0$ are exactly $R_0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each trace direction is a skew Lie element. Each real compact
+  element belongs to the complex compact group. These inclusions give
+  the two subspace inclusions on the generators. For the last assertion,
+  the two differential terms are equal on the polynomial factor by
+  definition and on $X_0$ by hypothesis. In one direction take a
+  preimage of a real compact element and in the other use that every
+  image is real. This accounts for the action on every sheet.
+\end{proof}
+
+\begin{proposition}[Exact transport of the weighted levels]
+  \label{prop:ac_joint_levels}
+  \lean{BMSZ.AC.Model.restrictedLayers, BMSZ.AC.Model.jointEquiv}
+  \lean{BMSZ.AC.Model.joint_pure, BMSZ.AC.Model.joint_weight}
+  \lean{BMSZ.AC.Model.joint_operator, BMSZ.AC.Model.JointComparison}
+  \lean{BMSZ.AC.Model.joint_comparison}
+  \leanok
+  \uses{lem:ac_trace_generators,lem:fock_levels}
+  Let $F^0_m$ denote the inverse image of $F_m$ in $X_0$.
+  Whenever the full and joint quotients use the same relation subspace,
+  the identity of the tensor space induces a linear equivalence $E$
+  taking $q(p,x)$ to the joint value on $p$ and $x$. For every $n$,
+  $E$ maps the weighted level for $F^0$ onto the weighted level for
+  $F$. The map intertwines each operator on the polynomial factor that
+  centralizes the indicated source operators in both presentations.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The restricted operators preserve the step and commutator bounds by
+  inclusion in the ambient space. The auxiliary projection onto $X_0$
+  is the identity on $X_0$, proving the formula for pure tensors.
+  For $p$ homogeneous of degree $d$, a vector in $F^0_m$ maps to one
+  in $F_m$ and every vector in $F_m$ has this lift. In both directions
+  the bound remains $\lfloor d/2\rfloor+m\le n$. Take spans. Finally,
+  on a tensor representative both induced operators act by the same
+  polynomial operator tensored with the identity.
+\end{proof}
