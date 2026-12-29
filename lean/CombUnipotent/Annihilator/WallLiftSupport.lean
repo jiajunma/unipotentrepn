@@ -24,4 +24,11 @@ theorem lift_support {I W : Type} (p q : W → I) (t : W → List I) (a b : I �
   · rw [hdj, hw]
     exact hpi
 
+theorem back_support {I W : Type} (q : W → I) (s t : W → List I) (b : I → List I) (h : ∀ w, q w ∈ t w)
+    (hf : ∀ w i, i ∈ (t w).flatMap b → ∃ v, q v = q w ∧ i ∈ s v)
+    {i j : I} (w : W) (hw : q w = j) (hi : i ∈ b j) :
+  ∃ v, q v = j ∧ i ∈ s v := by
+  subst j
+  exact hf w i (List.mem_flatMap.mpr ⟨q w, h w, hi⟩)
+
 end BMSZ.Counting.Continuation.AV.Translation
