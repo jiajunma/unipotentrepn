@@ -1171,6 +1171,13 @@ import CombUnipotent.Symmetric.MarkedTopLines
 import CombUnipotent.Symmetric.MarkedTopClasses
 import CombUnipotent.Symmetric.MarkedTopComparison
 import CombUnipotent.Symmetric.MarkedTopAdmissible
+import CombUnipotent.Symmetric.MarkedIndexGrid
+import CombUnipotent.Symmetric.MarkedIndexChart
+import CombUnipotent.Symmetric.MarkedIndexFamily
+import CombUnipotent.Symmetric.MarkedWordTensors
+import CombUnipotent.Symmetric.MarkedWordRegular
+import CombUnipotent.Symmetric.MarkedWordModel
+import CombUnipotent.Symmetric.MarkedWordWeights
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3143,6 +3150,12 @@ import CombUnipotent.Annihilator.Series
 import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.Annihilator.Sublattice
 import CombUnipotent.Annihilator.RealCategory
+import CombUnipotent.Annihilator.PairLift
+import CombUnipotent.Annihilator.PairAction
+import CombUnipotent.Annihilator.PairLabels
+import CombUnipotent.Annihilator.LayerKernel
+import CombUnipotent.Annihilator.LayerIntersection
+import CombUnipotent.Annihilator.CompositionPermutation
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3188,6 +3201,8 @@ import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.TopHead
 import CombUnipotent.Annihilator.TopPairing
 import CombUnipotent.Annihilator.TopOrbit
+import CombUnipotent.Annihilator.TopMaximum
+import CombUnipotent.Annihilator.TopBound
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
@@ -3214,6 +3229,8 @@ import CombUnipotent.Annihilator.TensorExistence
 import CombUnipotent.Annihilator.SimpleSigns
 import CombUnipotent.Annihilator.CharacterPolynomial
 import CombUnipotent.Annihilator.CharacterInvariant
+import CombUnipotent.Annihilator.CorootSpan
+import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5678,6 +5695,8 @@ import CombUnipotent.Howe.CompactJetRange
 import CombUnipotent.Howe.CompactJetRows
 import CombUnipotent.Howe.ModeratePair
 import CombUnipotent.Howe.PrescribedRows
+import CombUnipotent.Howe.CompactTwo
+import CombUnipotent.Howe.CompactAll
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -6426,6 +6445,7 @@ import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
+import CombUnipotent.AC.FilteredLift
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open

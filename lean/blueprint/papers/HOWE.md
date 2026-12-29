@@ -286,6 +286,29 @@ the predecessor is simple and unitarizable with the required
 bound. The tests remain separate obligations for the full
 simplicity assertion of Theorem 10.9. See [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
 
+For [#243](https://github.com/jiajunma/unipotentrepn/issues/243), a
+[common polynomial moment](../../CombUnipotent/Howe/CompactMoment.lean)
+and the [Fock evaluation](../../CombUnipotent/Howe/CompactFock.lean)
+give a [continuous left inverse](../../CombUnipotent/Howe/CompactSurjection.lean)
+on a single column of pure tensors, compatible with the
+[integral quotient](../../CombUnipotent/Howe/CompactIntegralColumn.lean).
+The exact [polarization test](../../CombUnipotent/Howe/CompactPolarization.lean)
+is sufficient for nonvanishing. For a
+[painted compact step](../../CombUnipotent/Howe/CompactStep.lean)
+this gives the tests when the tail already passes.
+[Two rows](../../CombUnipotent/Howe/CompactTwo.lean) with compact source
+satisfy this size condition except for equal rows with target of type M.
+
+For [#255](https://github.com/jiajunma/unipotentrepn/issues/255), the
+[positive truncation](../../CombUnipotent/Howe/CompactTie.lean)
+forces a positive definite source at a compact tie.
+The [negative determinant](../../CombUnipotent/Howe/CompactVacuum.lean)
+and the [first-row model](../../CombUnipotent/Howe/CompactFirst.lean)
+give a fixed input. Its tensor with the next vacuum survives
+[both quotient maps](../../CombUnipotent/Howe/CompactMetaplectic.lean)
+for every integral datum. This completes the
+[compact two-row analytic assertions](../../CombUnipotent/Howe/CompactAll.lean).
+
 ## Iterated integral quotients
 
 The auxiliary [iteration](../../CombUnipotent/Howe/IterateRelation.lean)
