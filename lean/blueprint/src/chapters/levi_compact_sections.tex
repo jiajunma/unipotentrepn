@@ -1,0 +1,156 @@
+\section{Compact sections of normalized induction}
+\label{chap:levi_compact_sections}
+
+We use right translations, as in the normalized open
+orbit charts. The following results implement the compact
+restriction argument in C3 of the direct proof of (9.38).
+The scalar functions below are continuous representative
+functions on the real compact group. Comparison with the
+coordinate ring of the complexified compact cover is a further
+step. We allow the zero module and the trivial group throughout.
+
+\begin{lemma}[Overlap and lifting]
+  \label{lem:levi_compact_overlap}
+  \lean{BMSZ.Theory.LeviExtension.compact_eval_translate, BMSZ.Theory.LeviExtension.compact_eval_overlap, BMSZ.Theory.LeviExtension.compact_eval_kernel}
+  \lean{BMSZ.Theory.LeviExtension.modulus_product, BMSZ.Theory.LeviExtension.compact_lift_unique}
+  \lean{BMSZ.Theory.LeviExtension.LeviLaw, BMSZ.Theory.LeviExtension.TrivialOverlap, BMSZ.Theory.LeviExtension.CompactLaw}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator, BMSZ.Theory.LeviExtension.compact_covariant, BMSZ.Theory.LeviExtension.normalizedOperator_one}
+  \lean{BMSZ.Theory.LeviExtension.extendCompact}
+  \lean{BMSZ.Theory.LeviExtension.LeviLaw.act_same, BMSZ.Theory.LeviExtension.LeviLaw.of_quotient, BMSZ.Theory.LeviExtension.LeviLaw.of_projection}
+  \lean{BMSZ.Theory.LeviExtension.modulus_on_compact, BMSZ.Theory.LeviExtension.TrivialOverlap.of_continuous}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator_mul, BMSZ.Theory.LeviExtension.normalizedOperator_overlap, BMSZ.Theory.LeviExtension.normalizedOperator_factor}
+  \lean{BMSZ.Theory.LeviExtension.extendCompact_factor, BMSZ.Theory.LeviExtension.extendCompact_restrict, BMSZ.Theory.LeviExtension.extendCompact_covariant}
+  \lean{BMSZ.Theory.LeviExtension.compact_restrict}
+  \leanok
+  Let $G=QK$ and write $D$ for the positive normalization on
+  $Q$. Use the smooth section model with compact directions
+  and coefficient module $X$. Suppose the chosen lifts of the
+  Levi projection act multiplicatively on $X$, with the unit
+  acting trivially, and $D|_{Q\cap K}=1$.
+  A smooth compact function $f$ satisfying
+  $f(uk)=\sigma(u)f(k)$ for every $u\in Q\cap K$ has a unique
+  section extending it. Its value at $qk$ is
+  $D(q)\sigma(q)f(k)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Triviality of the common kernel on $X$ suffices for the
+  operator law for lifts to a quotient. When $Q$ is closed,
+  $K$ compact and $D$ continuous, maximize $D$ on the
+  intersection. Multiplying a maximizer by any element gives
+  $D(u)\leq 1$, and inversion proves equality. The overlap
+  law identifies the values from any two factorizations.
+  Verify covariance on $G$ and use the smooth realization
+  property of the section model. Compact evaluations separate
+  sections.
+\end{proof}
+
+\begin{lemma}[Finite translates]
+  \label{lem:levi_compact_translation}
+  \lean{BMSZ.Theory.LeviExtension.compactCoefficients, BMSZ.Theory.LeviExtension.compactCoefficients_scalar, BMSZ.Theory.LeviExtension.compactCoefficients_map}
+  \lean{BMSZ.Theory.LeviExtension.compactCoefficients_smooth, BMSZ.Theory.LeviExtension.compactCoefficients_value, BMSZ.Theory.LeviExtension.compactModule}
+  \lean{BMSZ.Theory.LeviExtension.compactRestriction, BMSZ.Theory.LeviExtension.compactRestriction_injective, BMSZ.Theory.LeviExtension.compactRestriction_translate}
+  \lean{BMSZ.Theory.LeviExtension.compactRestriction_iff, BMSZ.Theory.LeviExtension.compactInclusion, BMSZ.Theory.LeviExtension.compactInclusion_injective}
+  \lean{BMSZ.Theory.LeviExtension.compactInclusion_surjective, BMSZ.Theory.LeviExtension.compactSectionImage, BMSZ.Theory.LeviExtension.compactSectionImage_apply}
+  \lean{BMSZ.Theory.LeviExtension.compactSectionImage_inverse}
+  \leanok
+  Suppose $G$ is a topological group, $K$ compact and each
+  chosen compact direction a continuous one-parameter subgroup.
+  In the preceding model compact restriction identifies
+  the $K$-finite vectors with the covariant continuous
+  functions on $K$ having finite-dimensional right translate span.
+  \uses{lem:levi_compact_overlap}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction intertwines right translations and is injective.
+  Thus the two spans have the same dimension. Every scalar
+  evaluation of a continuous function with finite translate
+  span has finite translate span and is smooth along all the
+  indicated directions. This is the smoothness required in the
+  lifting lemma.
+\end{proof}
+
+\begin{lemma}[Vector-valued representative functions]
+  \label{lem:levi_compact_tensor}
+  \lean{BMSZ.Theory.LeviExtension.compactTensor, BMSZ.Theory.LeviExtension.compactTensor_pure, BMSZ.Theory.LeviExtension.compactTensor_coord}
+  \lean{BMSZ.Theory.LeviExtension.compactTensor_injective, BMSZ.Theory.LeviExtension.compactTensor_mem}
+  \lean{BMSZ.Theory.LeviExtension.compactCoefficients_codRestrict, BMSZ.Theory.LeviExtension.compactTensor_surjective, BMSZ.Theory.LeviExtension.compactTensorEquiv}
+  \leanok
+  Write $R(K)$ for the scalar representative functions.
+  For a Hausdorff complex topological vector space $V$ the
+  evaluation map $R(K)\otimes V\longrightarrow V^K$
+  identifies the tensor product with the vector-valued
+  representative functions.
+  \uses{lem:levi_compact_translation}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Values lie in the image of the finite translate span by
+  evaluation at the identity. Restrict the codomain to this
+  finite-dimensional subspace and expand in coordinates.
+  The coordinate functions are again representative.
+  Conversely a finite tensor sum has finite translate span.
+  Applying the algebraic coordinate functionals to the
+  evaluations proves uniqueness of the tensor.
+\end{proof}
+
+\begin{theorem}[Compact realization]
+  \label{thm:levi_compact_sections}
+  \lean{BMSZ.Theory.LeviExtension.OverlapAction, BMSZ.Theory.LeviExtension.compact_value_finite, BMSZ.Theory.LeviExtension.sectionTensor}
+  \lean{BMSZ.Theory.LeviExtension.sectionTensor_injective, BMSZ.Theory.LeviExtension.compactInvariants, BMSZ.Theory.LeviExtension.compactInvariants_iff}
+  \lean{BMSZ.Theory.LeviExtension.compactRealization, BMSZ.Theory.LeviExtension.compactRealization_bijective}
+  \lean{BMSZ.Theory.LeviExtension.compact_sections, BMSZ.Theory.LeviExtension.compact_sections_apply, BMSZ.Theory.LeviExtension.compact_sections_inverse}
+  \lean{BMSZ.Theory.LeviExtension.compact_sections_inverted}
+  \leanok
+  In the setting of the lifting and finite translate lemmas let
+  $i$ be a group homomorphism into the coefficient group
+  whose action on $X$ is realized by elements of $Q\cap K$.
+  Denote the finite vectors for this action by $X_i$.
+  There is a linear isomorphism
+  \[
+      Y_{K\text{-fin}}\simeq
+      \{t\in R(K)\otimes X_i\mid
+      t(uk)=\sigma(u)t(k)\quad (u\in Q\cap K)\}.
+  \]
+  Here $Y$ is the given normalized section module.
+  \uses{lem:levi_compact_overlap,lem:levi_compact_translation,lem:levi_compact_tensor}
+\end{theorem}
+\begin{proof}
+  \leanok
+  The orbit of each value under $i$ lies in the finite space
+  spanned by all values, by the overlap law. Restrict the
+  codomain, apply the tensor identification and use injectivity
+  of evaluation to impose the full overlap condition.
+  The inverse uses the normalized extension at each $qk$.
+  Replacing $k$ by $k^{-1}$ gives the inverse multiplier on
+  the right in the left translation convention.
+\end{proof}
+
+\begin{theorem}[Compact Frobenius reciprocity]
+  \label{thm:levi_compact_reciprocity}
+  \lean{BMSZ.Theory.LeviExtension.compactWeights, BMSZ.Theory.LeviExtension.compactWeights_apply, BMSZ.Theory.LeviExtension.compactWeights_coefficient}
+  \lean{BMSZ.Theory.LeviExtension.compactWeights_finite}
+  \lean{BMSZ.Theory.LeviExtension.compactAtOne, BMSZ.Theory.LeviExtension.compactAtOne_apply, BMSZ.Theory.LeviExtension.compactAtOne_injective}
+  \lean{BMSZ.Theory.LeviExtension.compact_multiplicity}
+  \lean{BMSZ.Theory.LeviExtension.compactWeights_regular, BMSZ.Theory.LeviExtension.compactCoefficientMap, BMSZ.Theory.LeviExtension.compactAtOne_surjective}
+  \lean{BMSZ.Theory.LeviExtension.compactReciprocity, BMSZ.Theory.LeviExtension.compactReciprocity_inverse}
+  \leanok
+  With the same section hypotheses, let $T$ be a
+  finite-dimensional compact test representation with
+  continuous orbit maps. Evaluation at one identifies
+  continuous $K$-intertwiners $T\to Y$ with continuous
+  intertwiners $T\to X$ for the whole overlap action.
+  It suffices for finite multiplicity to have finite
+  multiplicity on a smaller group mapping into the overlap,
+  with the same actions on both factors up to equivalence.
+  \uses{lem:levi_compact_overlap,lem:levi_compact_translation}
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coefficient $k\mapsto p(T(k)v)$ of an overlap map $p$
+  has finite translate span and the required covariance.
+  Lift it for each $v$. Uniqueness proves linearity and
+  equivariance, and finite dimensionality gives continuity.
+  Restricting intertwiners to the smaller group is injective.
+\end{proof}
