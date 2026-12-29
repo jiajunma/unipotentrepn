@@ -2226,6 +2226,8 @@ import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
 import CombUnipotent.Theory.JAMSCompact
+import CombUnipotent.Theory.JAMSClassicalRank
+import CombUnipotent.Theory.JAMSClassicalCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
