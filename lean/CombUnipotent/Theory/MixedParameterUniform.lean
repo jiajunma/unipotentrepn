@@ -27,7 +27,7 @@ def OnGroup : Prop :=
       (core b k : Set (model b k).R) ⊆
         algebraicAnn (model b k).base.native.K.subtype (pull b k X) d
 
-variable (r : M.Registered D) (f : Key → Bool)
+variable (r : M.Registered) (f : Key → Bool)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
 theorem in_chart (p : OnGroup b k) : StableBound b r f k := by

@@ -1425,39 +1425,37 @@ Casselman--Wallach source in the target smooth category.
   every unitary character line is a twist of the trivial line.
 \end{proof}
 
-\begin{theorem}[Joint quotients and finite length on the combined list]
+\begin{theorem}[Joint quotients and central transfer on the combined list]
   \label{thm:hw_combined}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint, BMSZ.Theory.GoodIntegral.Actual.unusedCategories, BMSZ.Theory.GoodIntegral.Actual.remaining, BMSZ.Theory.GoodIntegral.Actual.restrict_remaining, BMSZ.Theory.GoodIntegral.Actual.combined_restore, BMSZ.Theory.GoodIntegral.Actual.combined_iff_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint, BMSZ.Theory.GoodIntegral.Actual.remaining, BMSZ.Theory.GoodIntegral.Actual.restrict_remaining, BMSZ.Theory.GoodIntegral.Actual.combined_restore, BMSZ.Theory.GoodIntegral.Actual.combined_iff_real}
   \leanok
   \uses{thm:hw_history,thm:hw_catalog,lem:hw_atlas_length,thm:gi_single}
-  On the combined list the joint quotient assertion holds for
-  every listed row. With the smooth atlas identification, the
-  original registered hypotheses are equivalent to the following
-  two requirements. Retain the independent Przebinda transfer on
-  those rows. In the remaining list remove the rows
-  and restrict finite length to categories also listed at signatures
-  outside the parameter range. Leave all other domains unchanged.
+  The joint quotient assertion holds for every row of the
+  combined list. The local hypotheses on that list are equivalent
+  to Przebinda's transfer on these rows together with the original
+  hypotheses on the other domains. The identification of smooth
+  objects in each valid catalog chart is an explicit hypothesis.
 \end{theorem}
 \begin{proof}
   \leanok
   Membership of a row supplies the witnesses that built the
   history, so Theorem~\ref{thm:hw_history} applies before choosing
   any global instance. Theorem~\ref{thm:hw_catalog} supplies the
-  pair comparison in the construction of the tower. Use the
-  preceding lemma on every valid signature. The transfer and
-  finite length assertions reconstruct the required fields. Conversely, restrict
-  the given instance to the smaller domains and read its
-  transfer field on the original rows.
+  pair comparison in the construction of the tower. The preceding
+  lemma gives length at every signature used in this construction.
+  Read the transfer field on the given rows and keep the other
+  domains unchanged. Conversely restore the transfer on exactly
+  those rows. The joint quotient theorem does not prove transfer.
 \end{proof}
 
 \begin{corollary}[The good parameter application]
   \label{cor:hw_real_application}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_core_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_core_empty, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
   \leanok
   \uses{thm:hw_combined,lem:gi_one_wall,thm:gi_good_application}
-  The initial scope for a real catalog reduces to Duflo on its
-  listed algebras and finite length on the unused signatures.
-  If these have empty categories only Duflo remains in that scope.
+  The initial scope for a real catalog reduces to Duflo on the
+  enveloping algebras of the actual groups. This uses no condition
+  at excluded signatures.
   At a good parameter with the specified wall, Lie models and
   character cycles, Theorem~\ref{thm:gi_good_application} holds
   under the reduced combined hypotheses of
@@ -1465,10 +1463,10 @@ Casselman--Wallach source in the target smooth category.
 \end{corollary}
 \begin{proof}
   \leanok
-  Split the length criterion according to validity of the
-  signature. On the one-wall list the chart and the underlying
-  smooth category have not changed. Recover the combined
-  hypotheses and apply the theorem at the given parameter.
+  The preliminary group list has only the enveloping algebras of
+  the given parameter groups. The one-wall construction keeps their
+  real charts. Apply the combined equivalence and specialize at the
+  given parameter.
 \end{proof}
 
 \section{The scalar pairs in the doubled problem}
@@ -1558,16 +1556,15 @@ Casselman--Wallach source in the target smooth category.
   \leanok
   \uses{thm:hw_scalar_graph,thm:hw_combined,cor:hw_real_application,thm:gi_by_characters}
   Under the same real atlas identification, the matched-limit
-  list uses the original smooth categories. Its orbit application
+  list uses the same representations. Its orbit application
   retains the other local inputs and the central character
   transfer on the original rows.
 \end{corollary}
 \begin{proof}
   \leanok
   The scalar models follow from Theorem~\ref{thm:hw_scalar_families}.
-  Replacing expansions by matched limits leaves the smooth
-  categories unchanged. Apply the finite length argument at
-  valid signatures.
+  Replacing expansions by matched limits preserves the original
+  group charts. Apply the series theorem at the valid signatures.
   Restore the character limits and specialize the orbit application.
 \end{proof}
 

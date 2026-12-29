@@ -15,7 +15,7 @@ open GoodTower
 
 namespace Models.Registered
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (r : M.Registered D)
+variable {D : LocalData} [LocalAssumptions D] {M : Models} (r : M.Registered)
   {C : Charts (M.tower r.stable)} {L : Stages} {b : Coordinates C L}
   {d : Components C (M.representatives r.stable)}
   (a : SmoothCategory (M.representatives r.stable) C)

@@ -25,7 +25,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter GoodOscillator
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
-  (r : M.Registered D) (u : LieModels B)
+  (r : M.Registered) (u : LieModels B)
 
 /-- The oscillator and its Lie action come from the real group data.
 Only the fixed section geometry and the registered wavefront pair

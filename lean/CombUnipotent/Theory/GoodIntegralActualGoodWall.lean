@@ -62,11 +62,11 @@ variable (k : Parameter)
 
 /-- Fix the geometric cut and give the ordinary translation problem.
 No assertion about the outcome of translation is part of these data. -/
-structure WallData [LocalAssumptions (core (plain b))] where
+structure WallData [LocalAssumptions (core (basic b))] where
   cut : TwoSidedIdeal ((forms (plain b)).stage k).R → Prop
   geometry : (forms (plain b)).Geometry (registered (plain b) hAtlas) k cut
   evaluation : BoundaryData k ((forms (plain b)).Point (registered (plain b) hAtlas) k cut)
 
-abbrev WallAt := ∀ [LocalAssumptions (core (plain b))], WallData b hAtlas k
+abbrev WallAt := ∀ [LocalAssumptions (core (basic b))], WallData b hAtlas k
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

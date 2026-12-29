@@ -20,7 +20,7 @@ open OscillatorChoice.Rallis
 
 /-- The lower family belongs to the same chosen upper diagram. -/
 def SmallerSimple : Prop :=
-  ∀ [LocalAssumptions (core b)], ∀ u : Tests b, LowerSimple b u
+  ∀ [LocalAssumptions (core D)], ∀ u : Tests b, LowerSimple b u
 
 theorem smaller_simple : SmallerSimple b := by
   intro _ u i

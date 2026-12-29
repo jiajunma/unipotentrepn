@@ -34,7 +34,6 @@ structure Data (C : Charts T) (b : BadModel D h L) (r : SmallStandards D q J M G
   family : ParabolicFamily D C (BadGroup.orbit h) (BadGroup.sign xs s) L
   registered : family.Registered
   unit : C.Residual (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s)
-  category : r.p.target.category ∈ D.smoothCategories
   closed : r.p.target.ClosedUnderSubobjects
   cw : ind ∈ r.p.target.cw
   reg : ∀ X ∈ r.p.target.cw, FineExterior.Regular r.p.K.subtype X
@@ -70,7 +69,7 @@ def sections : PureSections C b r where
   unit := d.unit
   compact := d.compact
   pictures _ := d.picture
-  stages := Or.inl ⟨d.field,d.category,d.closed,fun _ ↦ d.cw⟩
+  stages := Or.inl ⟨d.field,d.closed,fun _ ↦ d.cw⟩
 
 end Data
 

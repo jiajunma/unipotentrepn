@@ -18,8 +18,11 @@ still takes a composition series for its particular quotient. See
 For a full-group family, [the label comparison](../../CombUnipotent/Howe/SeriesMembership.lean)
 in [#468](https://github.com/jiajunma/unipotentrepn/issues/468) retains each
 short exact sequence when every labelled object belongs to the comparison
-category. Applying it requires the series on the tower. It does not supply
-a composition series after restriction to a subgroup.
+category. The [standard family](../../CombUnipotent/Theory/StandardFamily.lean)
+takes the series from its induction block at a valid signature and
+uses the equality of the two actions on those labels. Character additivity
+and independence remain explicit. Restriction to the special subgroup
+needs its own comparison in [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
 
 ## Shared work on main
 
@@ -857,9 +860,15 @@ closure and the graph. Composition with the open projection then
 gives source recovery and multiplicity for the quotient. None of
 these deductions uses a category length assumption. In the
 [initial catalog](../../CombUnipotent/Theory/GoodIntegralActualGroups.lean)
-the chart comparison is explicit. The local criteria on the good
-rows still concern Duflo and finite length. The two Howe fields,
-the list of pairs and the singleton scope have been removed.
+the chart comparison is explicit. In [#393](https://github.com/jiajunma/unipotentrepn/issues/393)
+the [tower](../../CombUnipotent/Theory/TowerFromPairs.lean) takes the
+validity witness from the row or induction block. Its real chart gives
+a series on the actual representative, including the zero object.
+The initial criterion on the good rows now concerns Duflo alone.
+The two Howe fields, the smooth length field, the lists of pairs
+and categories and the singleton scope have been removed.
+The [generated ambient category](../../CombUnipotent/Theory/GoodIntegralOscillatorCWObjects.lean)
+has separate length questions in [#437](https://github.com/jiajunma/unipotentrepn/issues/437).
 
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
@@ -914,16 +923,16 @@ may still have categories at indices outside the parameter range.
 
 For [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
 the [combined criterion](../../CombUnipotent/Howe/Combined.lean)
-gives the joint assertion at every listed row and proves
-finite length at valid signatures. Membership
-of a full lift supplies the witnesses for its history. The same list
+gives the joint assertion at every listed row. Membership
+of a full lift supplies the witnesses for its history. The tower
+already has composition series at each valid signature. The same list
 of rows still carries the equality of central actions and the spectral
 formula in [#173](https://github.com/jiajunma/unipotentrepn/issues/173).
 All other fields retain their original scope.
 The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplication.lean)
 has the original conclusion under these reduced inputs, the catalog
-identification, the given wall, Lie models and cycles. An empty category
-at every invalid index reduces the initial scope to Duflo.
+identification, the given wall, Lie models and cycles. No condition
+on categories outside the domain is used in this reduction.
 
 ## Spectral comparison in Lemma 10.7
 

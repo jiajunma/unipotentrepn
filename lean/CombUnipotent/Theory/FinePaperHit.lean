@@ -24,41 +24,41 @@ local notation "Classes" => C.Unip brows alt sig
 
 
 namespace Hit
-variable (a : PureSections C b r)
+variable (a : PureSections C b r) (len : r.p.target.category.FiniteLength)
 
-def occ (x : L.model.U) := (a.series x).choose
+def occ (x : L.model.U) := (a.series len x).choose
 
-theorem filtration (x : L.model.U) : r.p.target.Filtration r.bad.π (a.ind x) (occ a x) :=
-  (a.series x).choose_spec
+theorem filtration (x : L.model.U) : r.p.target.Filtration r.bad.π (a.ind x) (occ a len x) :=
+  (a.series len x).choose_spec
 
 theorem find (x : L.model.U) :
-    ∃ i ∈ (occ a x).support, 0 < a.compact.degree (r.bad.π i) := by
+    ∃ i ∈ (occ a len x).support, 0 < a.compact.degree (r.bad.π i) := by
   obtain ⟨hu,hd⟩ := (a.pictures x).one
-  rw [a.compact.formula (filtration a x) hu] at hd
+  rw [a.compact.formula (filtration a len x) hu] at hd
   by_contra! h
-  have hz : (occ a x).sum (fun i m ↦ m * a.compact.degree (r.bad.π i)) = 0 :=
+  have hz : (occ a len x).sum (fun i m ↦ m * a.compact.degree (r.bad.π i)) = 0 :=
     Finset.sum_eq_zero fun i hi ↦ by simp [Nat.eq_zero_of_le_zero (h i hi)]
   exact Nat.zero_ne_one (hz.symm.trans hd)
 
-def index (x : L.model.U) := (find a x).choose
+def index (x : L.model.U) := (find a len x).choose
 
 theorem spec (x : L.model.U) :
-    index a x ∈ (occ a x).support ∧ 0 < a.compact.degree (r.bad.π (index a x)) :=
-  (find a x).choose_spec
+    index a len x ∈ (occ a len x).support ∧ 0 < a.compact.degree (r.bad.π (index a len x)) :=
+  (find a len x).choose_spec
 
 /-- The parameter on the full principal series already distinguishes
 the chosen hits. This uses neither packet membership nor simplicity. -/
-theorem factor : b.Factor (index a) := by
+theorem factor : b.Factor (index a len) := by
   rcases a.stages with ⟨hq,_⟩|⟨B,hB,v,hv⟩
   · exact Or.inl hq
   refine Or.inr ⟨B,hB,v,fun t ↦ ?_⟩
   obtain ⟨d,hd⟩ := hv t
-  obtain ⟨j,hj,he⟩ := d.fine hd
-  rw [d.comparison.unique (d.comparison.quotient_carries r.tgt (filtration a _)
-    (spec a _).1 (spec a _).2) hj]
+  obtain ⟨j,hj,he⟩ := d.fine len hd
+  rw [(d.comparison len).unique ((d.comparison len).quotient_carries r.tgt (filtration a len _)
+    (spec a len _).1 (spec a len _).2) hj]
   exact he
 
-theorem injective : Function.Injective (index a) := (b.first (factor a)).injective
+theorem injective : Function.Injective (index a len) := (b.first (factor a len)).injective
 
 end Hit
 
@@ -79,17 +79,17 @@ structure Partial (a : PureSections C b r) where
 
 namespace Partial
 open Hit
-variable {a : PureSections C b r} (k : Partial a)
+variable {a : PureSections C b r} (k : Partial a) (len : r.p.target.category.FiniteLength)
 
 theorem occurs (x : L.model.U) :
-    ∃ y, Nonempty (Action.Match (r.bad.π (index a x)) (k.Y y)) := by
+    ∃ y, Nonempty (Action.Match (r.bad.π (index a len x)) (k.Y y)) := by
   by_contra hbad
   have hn := not_exists.mp hbad
-  apply Finsupp.mem_support_iff.mp (spec a x).1
+  apply Finsupp.mem_support_iff.mp (spec a len x).1
   apply k.read.excludes r.tgt a.family.block (a.family.cw (x,a.unit)) (a.family.tested a.registered _)
-    (k.compare x) (filtration a x)
+    (k.compare x) (filtration a len x)
   have hz (y : Classes) : k.read.trace (T.rep alt sig y.val) = r.bad.expand 0 ∨
-      ∃ j, j ≠ index a x ∧ k.read.trace (T.rep alt sig y.val) = r.bad.expand (Finsupp.single j 1) := by
+      ∃ j, j ≠ index a len x ∧ k.read.trace (T.rep alt sig y.val) = r.bad.expand (Finsupp.single j 1) := by
     rw [k.project]
     by_cases hm : ∃ j, Nonempty (Action.Match (r.bad.π j) (k.Y y))
     · obtain ⟨j,hj⟩ := hm
@@ -104,24 +104,24 @@ theorem occurs (x : L.model.U) :
   · exact k.read.coefficient r.bad r.tgt h _
   exact (k.read.coefficient r.bad r.tgt h _).trans (Finsupp.single_eq_of_ne (Ne.symm hj))
 
-def hit (x : L.model.U) : Classes := (k.occurs x).choose
+def hit (x : L.model.U) : Classes := ((k.occurs len) x).choose
 
 theorem matched (x : L.model.U) :
-    Nonempty (Action.Match (r.bad.π (index a x)) (k.Y (k.hit x))) :=
-  (k.occurs x).choose_spec
+    Nonempty (Action.Match (r.bad.π (index a len x)) (k.Y ((k.hit len) x))) :=
+  ((k.occurs len) x).choose_spec
 
-theorem injective : Function.Injective k.hit := by
+theorem injective : Function.Injective (k.hit len) := by
   intro x y h
-  have m := k.matched x
+  have m := (k.matched len) x
   rw [h] at m
-  let e := m.some.trans (k.matched y).some.symm
-  exact Hit.injective a (r.bad.separate _ _ (GoodTower.equivalence e) e.intertwines)
+  let e := m.some.trans ((k.matched len) y).some.symm
+  exact Hit.injective a len (r.bad.separate _ _ (GoodTower.equivalence e) e.intertwines)
 
 /-- The packet count now forces every positive summand into the
 ordinary block. No comparison of their associated varieties is used. -/
-theorem bijective : Function.Bijective k.hit := by
+theorem bijective : Function.Bijective (k.hit len) := by
   have := k.count.finite
-  exact Counting.prop_9_3 h k.hit k.injective (Nat.card_congr b.gl) (BadGroup.upper h k.count)
+  exact Counting.prop_9_3 h (k.hit len) (k.injective len) (Nat.card_congr b.gl) (BadGroup.upper h k.count)
 
 end Partial
 end BMSZ.Theory.FinePaper

@@ -58,29 +58,30 @@ inductive Method (C : Charts T) (b : BadModel D h L) (q : Standards P)
 variable {a : PureSections C b r} (k : Method C b q J M a)
 
 namespace Method
-include k
+variable (len : r.p.target.category.FiniteLength)
+include k len
 
 theorem realizes : ∃ m : PureModels C b r, m.toPureSections = a := by
   cases k with
-  | direct d => exact ⟨a.direct d,rfl⟩
-  | half d hs hn => exact ⟨d.models (BadGroup.two h hs hn),rfl⟩
+  | direct d => exact ⟨a.direct d len,rfl⟩
+  | half d hs hn => exact ⟨d.models len (BadGroup.two h hs hn),rfl⟩
 
-def models : PureModels C b r := k.realizes.choose
+def models : PureModels C b r := (k.realizes len).choose
 
-theorem source : k.models.toPureSections = a := k.realizes.choose_spec
+theorem source : (k.models len).toPureSections = a := (k.realizes len).choose_spec
 
-def pure : Pure b r.small.extend := k.models.induction.pure
+def pure : Pure b r.small.extend := ((k.models len).induction len).pure
 
-theorem basis (x : L.model.U) : k.pure.gl x = Finsupp.single (a.tag x) 1 := by
-  change Finsupp.single (k.models.toPureSections.tag x) (1 : ℂ) = _
-  rw [k.source]
+theorem basis (x : L.model.U) : (k.pure len).gl x = Finsupp.single (a.tag x) 1 := by
+  change Finsupp.single ((k.models len).toPureSections.tag x) (1 : ℂ) = _
+  rw [k.source len]
 
 theorem prop_9_3 :
     ∃ f : L.model.U ≃ a.packet, ∀ x,
       (a.ind x).Simple ∧ Nonempty (Action.Match (r.bad.π (f x).val) (a.ind x)) ∧
       r.transfer (Finsupp.single (a.tag x) 1) = P.b.irr (f x).val := by
-  obtain ⟨m,rfl⟩ := k.realizes
-  exact m.prop_9_3
+  obtain ⟨m,rfl⟩ := k.realizes len
+  exact m.prop_9_3 len
 
 end Method
 end PureSections

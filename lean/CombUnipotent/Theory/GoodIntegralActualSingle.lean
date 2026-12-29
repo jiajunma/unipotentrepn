@@ -18,7 +18,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b hAtlas t h)
 
-theorem results_on_flags [LocalAssumptions (core b)]
+theorem results_on_flags [LocalAssumptions (core D)]
     (r : LocalAssumptions (onFlags b hAtlas t h c)) :
     let _ := without_factors b hAtlas t h c r
     let _ := at_series b hAtlas t h c r

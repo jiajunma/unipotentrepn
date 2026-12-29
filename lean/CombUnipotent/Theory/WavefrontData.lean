@@ -25,7 +25,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D)
+  (r : M.Registered)
 
 /-- Keep the local geometry and register its actual filtered pair at
 each character. No open multiplicity, formula for the induced cycle or

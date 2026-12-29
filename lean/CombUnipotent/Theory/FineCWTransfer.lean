@@ -32,9 +32,8 @@ theorem recover {X : Action S.G} (h : Regular (u.group.toMonoidHom.comp f) (inCh
   change X.act (f k) x = X.act (u.group.symm (u.group (f k))) x
   rw [u.group.symm_apply_apply]
 
-variable {D : LocalData}
 include hf in
-theorem atlas (A : Atlas T) (c : u.SmoothBlock D) {X : Action S.G}
+theorem atlas (A : Atlas T) (c : u.SmoothBlock) {X : Action S.G}
     (hx : inChart u X ∈ (A s z).cw) : Regular f X := by
   obtain ⟨r,hr,⟨m⟩⟩ := (A s z).complete _ hx
   exact recover f (matched (representative f hf (c.reg r hr)) m)
@@ -47,7 +46,7 @@ def extension (u : Position C S s z) (Y : Action (SpecialGroup S)) : Action (T.G
 theorem finite_index (S : Stage) : Finite (Index (determinant S).val) :=
   finite _ (square S)
 
-theorem restricted (A : Atlas T) (c : u.SmoothBlock D) (g : K →* SpecialGroup S)
+theorem restricted (A : Atlas T) (c : u.SmoothBlock) (g : K →* SpecialGroup S)
     (hg : Continuous g) {Y : Action (SpecialGroup S)}
     (hy : extension u Y ∈ (A s z).cw) : Regular g Y :=
   summand (atlas ((SpecialGroup S).subtype.comp g)
