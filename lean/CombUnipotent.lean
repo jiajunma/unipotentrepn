@@ -7874,6 +7874,9 @@ import CombUnipotent.AC.ReesPowerClear
 import CombUnipotent.AC.ReesPowerValues
 import CombUnipotent.AC.ReesLaurentSaturation
 import CombUnipotent.AC.ReesLaurentReduction
+import CombUnipotent.AC.ReesReadPolynomial
+import CombUnipotent.AC.ReesReadEquivariant
+import CombUnipotent.AC.ReesReadFiltration
 import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
