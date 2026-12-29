@@ -1166,6 +1166,11 @@ import CombUnipotent.Symmetric.MarkedShiftPullback
 import CombUnipotent.Symmetric.MarkedShiftCoordinates
 import CombUnipotent.Symmetric.MarkedShiftLinear
 import CombUnipotent.Symmetric.MarkedShiftSheets
+import CombUnipotent.Symmetric.MarkedTopMaps
+import CombUnipotent.Symmetric.MarkedTopLines
+import CombUnipotent.Symmetric.MarkedTopClasses
+import CombUnipotent.Symmetric.MarkedTopComparison
+import CombUnipotent.Symmetric.MarkedTopAdmissible
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
