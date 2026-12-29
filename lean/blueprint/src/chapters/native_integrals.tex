@@ -763,3 +763,150 @@ arbitrary positive constants.
   \texttt{howeClosure} for the fixed pair. Its proof is tracked in
   issue~26.
 \end{proof}
+
+\section{Algebraic length for the paired quotients}
+
+\begin{lemma}
+  \label{lem:native_annihilator}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.algebraic_separation, BMSZ.Analysis.SectionTen.HarishChandra.transpose, BMSZ.Analysis.SectionTen.HarishChandra.descending_of_paired}
+  \leanok
+  \uses{def:native_category,lem:native_admissible}
+  Let two representations be paired continuously, invariantly
+  and nondegenerately. Assume compact admissibility on the first
+  side, continuous compact orbits and the existence of weak compact
+  averages on the second side. In the setting of
+  Definition~\ref{def:native_category}, a compact finite vector
+  outside a compact stable linear subspace of compact finite vectors
+  can be separated from it by a compact finite vector on the other
+  side. Annihilators reverse strict inclusions of Harish-Chandra
+  submodules when both modules are stable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose an algebraic linear functional vanishing on the subspace
+  and nonzero at the given vector. Take a compact convolution
+  reproducing that vector and interpolate the functional on the
+  finite-dimensional range of the convolution. Move the kernel
+  to the opposite side using invariance. The resulting vector
+  is compact finite. On each compact finite vector the original
+  average belongs to the finite-dimensional span of its orbit,
+  so this argument does not require the subspace to be closed.
+  Differentiation along a real axis gives
+  $J(x,d\sigma(X)y)=-J(d\pi(X)x,y)$. Intersect each annihilator
+  with the opposite compact finite module. These intersections
+  are stable, and separation makes the order reversal strict.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_chains}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.AdmissibleACC, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.AdmissibleACC.length, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.AdmissibleACC.dual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.AdmissibleACC.conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.AdmissibleACC.descend, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dual_of_ascending}
+  \leanok
+  \uses{lem:native_annihilator,lem:native_radicals,lem:native_quotient}
+  Suppose the ordinary lifts of $\pi'$ and
+  $\overline{(\pi')^\vee}$ are compactly admissible and have
+  stable compact finite modules with the ascending chain condition.
+  The two radical quotients of (6.8) are then contragredient
+  Casselman--Wallach representations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact admissibility passes to the conjugate by conjugating
+  the kernel and to a quotient by projecting the finite-dimensional
+  range. The ascending chain condition is preserved by conjugation
+  and by taking inverse images inside the compact finite vectors,
+  since compact finite vectors lift. Apply this to the two maps of
+  Lemma~\ref{lem:native_radicals}. On each side the annihilator
+  of Lemma~\ref{lem:native_annihilator} turns a strictly descending
+  chain into a strictly ascending one on the other side.
+  This argument only needs the ascending chain condition on the
+  ordinary lifts. It gives no descending chain condition for a
+  general unpaired full lift.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_initial}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.initial, BMSZ.Analysis.SectionTen.Moment.Fock.initial_mono, BMSZ.Analysis.SectionTen.Moment.Fock.top_mem_initial}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.initial_le_of_graded, BMSZ.Analysis.SectionTen.Moment.Fock.initial_reflect, BMSZ.Analysis.SectionTen.Moment.Fock.creation_part}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.normal_degree, BMSZ.Analysis.SectionTen.Moment.Fock.initial_creation, BMSZ.Analysis.SectionTen.Moment.Fock.initial_smul}
+  \leanok
+  For a polynomial subspace $U$, take the graded subspace whose
+  degree $d$ part consists of the degree $d$ components of the
+  vectors in $U$ of degree at most $d$. On nested subspaces
+  equality of these initial spaces implies equality. If $U$ is
+  stable under a normally ordered operator with leading term
+  multiplication by each moment coordinate, its initial space is
+  a module over the moment polynomials.
+\end{lemma}
+\begin{proof}
+  \leanok
+  To recover a vector of the larger subspace, subtract a vector
+  of the smaller one with the same top component. Induct on the
+  degree, starting with constants. The scalar, mixed and second
+  derivative terms in normal order have degree at most $d$ on
+  polynomials of degree at most $d$. The creation polynomial
+  has degree two. Thus the degree $d+2$ component is its product
+  with the degree $d$ component of the input. Extend from coordinates
+  to the full polynomial ring by addition and multiplication.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_copies}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.atKernel, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.postcompose, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.graded}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.translate, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.average, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.finite_type}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.effective}
+  \leanok
+  Let a compact group act multiplicatively by graded operators on
+  a polynomial ring with continuous finite orbits. Let the moment
+  coordinates be invariant. Suppose the group rotates each point
+  of the common zero fibre by a scalar whose $d$th power differs
+  from one, for each $d>0$. Take a finite-dimensional space of
+  kernel functions stable under right translations and evaluate
+  all its polynomial intertwiners at a fixed member of this space.
+  The resulting space is graded and contained in a finitely
+  generated module over the moment polynomials. For the quadratic
+  matrix pullback this module is Noetherian.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Homogeneous projections commute with the compact operators.
+  The polynomial span of the intertwiners is Noetherian by choosing
+  a basis in the kernel space. Choose finitely many intertwiners
+  generating this span. In an expression for another intertwiner,
+  translate all its polynomial coefficients together. The expression
+  still gives the same evaluation, since the argument of the
+  intertwiner can first be translated by the inverse. Average these
+  identities. The coefficients become invariant. Null-fibre rotations
+  and the invariant polynomial argument for Lemma~8.3 put them in
+  a finite span over the opposite moment ring. Finally, a finite
+  basis of matrix coordinates gives all the multiplication operators
+  even when the polynomial ring has redundant variables.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_weyl_chains}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.noetherian, BMSZ.Analysis.SectionTen.Moment.Fock.InvariantUnder, BMSZ.Analysis.SectionTen.Moment.Fock.InvariantParts}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.NoetherianAction, BMSZ.Analysis.SectionTen.Moment.Fock.noetherian_action, BMSZ.Analysis.SectionTen.Moment.Fock.NoetherianAction.generators}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.NoetherianAction.image, BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.generators}
+  \leanok
+  \uses{lem:native_copies,lem:native_initial,def:native_category}
+  Under the hypotheses of Lemma~\ref{lem:native_copies}, assume
+  the differential operators commute with the compact group and
+  their invariant subspaces are stable under the normally ordered
+  operators of Lemma~\ref{lem:native_initial}. Their action on the
+  evaluated type satisfies the ascending chain condition. The same
+  holds for equivariant images. Both these type spaces and the
+  compact finite module of a Casselman--Wallach source admit
+  finite generating sets for their indicated actions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The evaluation space is preserved by all commuting operators.
+  Send each stable subspace to its initial space in the finite
+  module of Lemma~\ref{lem:native_copies}. This map preserves
+  strict inclusions. For images, take inverse images and intersect
+  with the original module. To get generators, choose a maximal
+  submodule generated by a finite subset. Adjoining any vector
+  outside would contradict maximality. For the source, use the
+  union of the compact operators and the prescribed real derivatives.
+\end{proof}
