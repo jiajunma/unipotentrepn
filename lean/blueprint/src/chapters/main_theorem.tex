@@ -881,6 +881,224 @@
   $y$ at zero gives the contradiction.
 \end{proof}
 
+\section{The finite-dimensional obstruction for a type A orbit}
+
+\begin{definition}[A finite-dimensional Lie subspace]
+  \label{def:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.FinitePiece, BMSZ.Theory.Paper.JAMS.Highest.Relations, BMSZ.Theory.Paper.JAMS.Highest.TopWeight}
+  \lean{BMSZ.Theory.Paper.JAMS.SpecialPiece}
+  \leanok
+  For an action $d$ of $U(\mathfrak{gl}_n(\mathbb C))$ on $V$, consider
+  a nonzero finite-dimensional complex subspace stable under
+  $d(\mathfrak{gl}_n)$. In the test (2.2) require such a subspace
+  for the same $d$ that differentiates the action and satisfies the
+  annihilator condition. Write $X_{ij}=d(E_{ij})$. The matrix relations
+  are $[X_{ij},X_{kl}]=\delta_{jk}X_{il}-\delta_{li}X_{kj}$. A highest
+  vector of weight $\mu$ is a nonzero common eigenvector of $X_{ii}$
+  with eigenvalues $\mu_i$, killed by every $X_{ij}$ with $i<j$.
+\end{definition}
+
+\begin{lemma}[The sign on an invariant subspace]
+  \label{lem:jams_highest_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_maximum, BMSZ.Theory.Paper.JAMS.Highest.height_increases, BMSZ.Theory.Paper.JAMS.Highest.simultaneous_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.finite_weights, BMSZ.Theory.Paper.JAMS.Highest.weight_raise, BMSZ.Theory.Paper.JAMS.Highest.restrict_equation}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_sum_zero, BMSZ.Theory.Paper.JAMS.Highest.coroot_brackets, BMSZ.Theory.Paper.JAMS.Highest.diagonal_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.trace_vector, BMSZ.Theory.Paper.JAMS.Highest.diagonal_root, BMSZ.Theory.Paper.JAMS.Highest.primitive_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.diagonal_difference, BMSZ.Theory.Paper.JAMS.Highest.trace_restrict, BMSZ.Theory.Paper.JAMS.Highest.diagonal_commute}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.opposite_roots, BMSZ.Theory.Paper.JAMS.Highest.paired_product, BMSZ.Theory.Paper.JAMS.Highest.ordered_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.imaginary_equal, BMSZ.Theory.Paper.JAMS.Highest.square_sum_nonneg, BMSZ.Theory.Paper.JAMS.Highest.difference_sum_nonneg}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_diagonal_sum, BMSZ.Theory.Paper.JAMS.Highest.weight_pair_sum, BMSZ.Theory.Paper.JAMS.Highest.two_scalars}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_real, BMSZ.Theory.Paper.JAMS.Highest.highest_vector, BMSZ.Theory.Paper.JAMS.Highest.integral_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.highest_scalar, BMSZ.Theory.Paper.JAMS.Highest.highest_nonnegative, BMSZ.Theory.Paper.JAMS.Highest.restricted_relations}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.subspace_nonnegative}
+  \leanok
+  Suppose the $X_{ij}$ satisfy the matrix relations on a complex
+  vector space, $\sum_i X_{ii}=0$, and $\sum_{i,j}X_{ij}X_{ji}=cI$.
+  If a nonzero finite-dimensional subspace is stable under the $X_{ij}$,
+  then $\operatorname{Re}c\geq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the relations and both scalar identities to the subspace.
+  The commuting diagonal operators have a common eigenvector. Their
+  finite set of simultaneous weights contains one maximizing
+  $-\sum_i i\,\operatorname{Re}\mu_i$. An upper matrix unit acting
+  nontrivially would raise this number. For the resulting highest
+  vector, the root string for $i<j$ gives
+  $\mu_i-\mu_j\in\mathbb Z_{\geq 0}$. The zero trace identity forces
+  the common imaginary part of the weights to vanish. Pair the two
+  orders of each off-diagonal product on this vector. The result is
+  $c=\sum_i\mu_i^2+\sum_{i<j}(\mu_i-\mu_j)\geq 0$.
+\end{proof}
+
+\begin{theorem}[Criterion for a finite-dimensional Lie subspace]
+  \label{thm:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_piece_top, BMSZ.Theory.Paper.JAMS.Highest.generator_relations, BMSZ.Theory.Paper.JAMS.Highest.diagonal_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.casimir_action, BMSZ.Theory.Paper.JAMS.Highest.scalar_negative, BMSZ.Theory.Paper.JAMS.Highest.stable_line}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.finite_piece_length, BMSZ.Theory.Paper.JAMS.finite_piece_iff}
+  \leanok
+  Let $x$ be a list of positive parts of total size $n$ and $V\ne 0$.
+  Suppose $d$ satisfies the type A annihilator condition for the
+  neutral parameter of $x$. A nonzero finite-dimensional Lie subspace
+  exists if and only if $x$ has at most one row. This includes $n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On two or more rows, the trace acts by zero and the quadratic scalar
+  has negative real part by Theorem~\ref{thm:jams_neutral_square}.
+  This contradicts Lemma~\ref{lem:jams_highest_weight}. For the empty
+  list and single rows, Theorem~\ref{thm:jams_augmentation} gives zero
+  action of every Lie generator. The span of any nonzero vector works.
+\end{proof}
+
+\begin{corollary}[The four type A actions]
+  \label{cor:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.special_of_piece, BMSZ.Theory.Paper.JAMS.piece_of_finite, BMSZ.Theory.Paper.JAMS.special_piece_length}
+  \lean{BMSZ.Theory.Paper.JAMS.special_piece_iff, BMSZ.Theory.Paper.JAMS.multirow_infinite, BMSZ.Theory.Paper.JAMS.real_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_finite_piece, BMSZ.Theory.Paper.JAMS.unitary_finite_piece, BMSZ.Theory.Paper.JAMS.real_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_finite, BMSZ.Theory.Paper.JAMS.unitary_finite}
+  \leanok
+  The special representations in the two linear rows and the two
+  unitary rows, with the prescribed genuineness, are unitarizable
+  whenever their differential admits a nonzero finite-dimensional
+  invariant subspace. This covers all finite-dimensional special
+  actions. Each multirow special action is infinite-dimensional.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Simplicity gives a nonzero ambient space. For a finite-dimensional
+  action take the entire space. Apply Theorem~\ref{thm:jams_finite_piece}
+  to the witness for (2.2), then the single-row unitarity results in
+  Theorem~\ref{thm:jams_multirow}.
+\end{proof}
+
+\section{Matched rotation modes on the original space}
+
+\begin{lemma}[Fourier coefficient of a translated function]
+  \label{lem:jams_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.periodic_circle_map, BMSZ.Theory.Paper.JAMS.RankTwo.periodic_circle_product, BMSZ.Theory.Paper.JAMS.RankTwo.character_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.nonzero_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.cancel_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.frequency_norm_bound, BMSZ.Theory.Paper.JAMS.RankTwo.frequency_additive, BMSZ.Theory.Paper.JAMS.RankTwo.translate_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shifted_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.eigen_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.frequencyForm}
+  \leanok
+  A continuous complex function on $\mathbb R/T\mathbb Z$, $T>0$,
+  nonzero at the identity, has a nonzero Fourier coefficient.
+  With Haar probability measure and the weight $\chi_{-n}$, the
+  coefficient of the translate $t\mapsto f(s+t)$ is $\chi_n(s)$
+  times the coefficient of $f$. This functional is continuous for
+  the sup norm and takes $\chi_n c$ to $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If every coefficient vanished, the Fourier series would be
+  absolutely summable with sum zero at the identity. The translation
+  formula follows by invariance of the integral and cancellation of
+  opposite characters. Each character has modulus one. A continuous
+  periodic homomorphism descends to the circle by the interval lift.
+\end{proof}
+
+\begin{theorem}[Matched modes]
+  \label{thm:jams_matched_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.circleCoefficient, BMSZ.Theory.Paper.JAMS.RankTwo.vector_covariance, BMSZ.Theory.Paper.JAMS.RankTwo.dual_covariance}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_lift, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_joint, BMSZ.Theory.Paper.JAMS.RankTwo.circle_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.matched_mode}
+  \leanok
+  Let $\pi$ be an action with continuous operators and continuous
+  orbits on a nonzero complex Fr\'echet space. For a continuous
+  one-parameter subgroup $k$ with period $2\pi$ there exist an integer
+  $n$, a vector $w$ and a continuous linear functional $\lambda$ with
+  $\lambda(w)\ne0$ and
+  \[
+     \pi(k(t))w=e^{int}w,\qquad
+     \lambda(\pi(k(t))v)=e^{int}\lambda(v).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separate a nonzero vector $v$ by a functional $\ell$. Apply
+  Lemma~\ref{lem:jams_frequency} to $\ell(\pi(k(t))v)$. The compact
+  average of $\pi(k(t))v$ against $\chi_{-n}$ exists in the given
+  space. Its value $w$ has $\ell(w)\ne0$, and testing against all
+  continuous linear functionals proves its transformation law.
+  Define $\lambda$ by taking the same Fourier coefficient of
+  $\ell(\pi(k(t))\,\cdot\,)$. Joint continuity on the circle gives a
+  continuous map into the space of continuous functions. Thus
+  $\lambda$ is continuous, transforms by $\chi_n$, and agrees with
+  $\ell$ on $w$. The argument includes $n=0$.
+\end{proof}
+
+\section{The invariant form of a lower triangular coefficient}
+
+\begin{definition}[Coefficient equations and finite translates]
+  \label{def:jams_shear}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.ShearEquation, BMSZ.Theory.Paper.JAMS.RankTwo.CoefficientEquations, BMSZ.Theory.Paper.JAMS.RankTwo.FiniteTranslates}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.preservesNorm}
+  \leanok
+  Let $k$ be a one-parameter subgroup of period $2\pi$ and $u$ a
+  curve through the identity. Write $H,K,F$ for three complex linear
+  operators on the space of the given action. For a continuous linear
+  functional $L$, set $f_v(s,t)=L(\pi(k(t))\pi(u(s))v)$. Require joint
+  continuity for every $v$, angular derivative $L(Kw)$ with
+  $w=\pi(k(t))\pi(u(s))v$, and shear derivative $f_{Fv}(s,t)$, with
+  \[
+    \pi(k(t))\pi(u(s))Fv
+      = \sin t\cos t\,Hw-\sin^2 t\,Kw+(\cos^2 t-\sin^2 t)Fw.
+  \]
+  The subgroup $S$ generated by these curves has finite translates
+  on the action if there is a finite family $r_i$ containing the
+  identity such that for every $g$ a permutation $\sigma$ satisfies
+  $\pi(r_i g)=\pi(h_i r_{\sigma(i)})$ for some $h_i\in S$.
+  For a continuous linear map into a Hilbert space the elements
+  preserving the pullback seminorm form a subgroup.
+\end{definition}
+
+\begin{lemma}[Flux over a period]
+  \label{lem:jams_shear_norm}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rectangle_bound, BMSZ.Theory.Paper.JAMS.RankTwo.flux_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.flux_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.differentiation_on_period, BMSZ.Theory.Paper.JAMS.RankTwo.norm_shear_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.constant_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shear_norm, BMSZ.Theory.Paper.JAMS.RankTwo.coefficient_shear, BMSZ.Theory.Paper.JAMS.RankTwo.shear_preserves}
+  \leanok
+  Under the coefficient equations, if $LH=-L$ and $LF=0$, the
+  integral of $|f_v(s,t)|^2$ over $0\le t\le 2\pi$ is independent
+  of $s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two identities give
+  $\partial_s f_v=-\sin t\cos t\, f_v-\sin^2 t\,\partial_t f_v$.
+  Taking real inner products gives
+  $\partial_s |f_v|^2=\partial_t(-\sin^2 t\,|f_v|^2)$.
+  On compact rectangles the first derivative of the squared modulus
+  in $s$ is bounded by continuity of $f_v$ and $f_{Fv}$. Differentiate
+  the integral and evaluate the flux at the endpoints. Both values
+  vanish. This proof requires no continuity of $K$ on the whole space.
+\end{proof}
+
+\begin{theorem}[The form on the original action]
+  \label{thm:jams_lower_form}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_integral, BMSZ.Theory.Paper.JAMS.RankTwo.pairing_from_norm, BMSZ.Theory.Paper.JAMS.RankTwo.circle_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.translatedMap, BMSZ.Theory.Paper.JAMS.RankTwo.translated_apply, BMSZ.Theory.Paper.JAMS.RankTwo.translated_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.unitary_of_translates, BMSZ.Theory.Paper.JAMS.RankTwo.circle_square, BMSZ.Theory.Paper.JAMS.RankTwo.periodCoefficient}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.coefficient_hilbert, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_preserves, BMSZ.Theory.Paper.JAMS.RankTwo.unitary_of_coefficient}
+  \leanok
+  Suppose the original action is simple and its restriction to the
+  rotation circle is jointly continuous. Assume the coefficient
+  equations, the finite translates condition and a nonzero $L$ with
+  $LH=-L$ and $LF=0$. Then the action is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coefficient at $s=0$ gives a continuous linear map into
+  $L^2$ of the rotation circle. Its value at the identity detects
+  nonvanishing, since a continuous function nonzero at one point
+  is nonzero in $L^2$. Translation preserves its squared norm, and
+  Lemma~\ref{lem:jams_shear_norm} gives the same for the lower shear.
+  Thus $S$ preserves the seminorm. Take the Hilbert direct sum of
+  the maps evaluated at $\pi(r_i)v$. Polarization and permutation
+  of the summands give invariance under $g$. The kernel is closed,
+  invariant and proper, so simplicity makes the map injective.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet

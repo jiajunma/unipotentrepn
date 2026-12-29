@@ -3147,3 +3147,596 @@ module $M$.
   orbit span every algebraic test agrees with a continuous functional
   on the ambient space. Use strong continuity and the preceding lemma.
 \end{proof}
+
+\begin{lemma}[Complex extension of the infinitesimal action]
+  \label{lem:hw_finite_lie}
+  \lean{BMSZ.AC.realMix, BMSZ.AC.realMix_bijective, BMSZ.AC.realCoordinates, BMSZ.AC.real_split, BMSZ.AC.mixAction, BMSZ.AC.mixAction_apply, BMSZ.AC.mixAction_I, BMSZ.AC.extendReal, BMSZ.AC.extendReal_apply, BMSZ.AC.bracket_mix_left, BMSZ.AC.bracket_mix_right, BMSZ.AC.complex_bracket, BMSZ.AC.tangent_commutator, BMSZ.AC.infinitesimalAction, BMSZ.AC.infinitesimal_real, BMSZ.AC.infinitesimal_bracket, BMSZ.AC.direction_expansion, BMSZ.AC.infinitesimal_direction, BMSZ.AC.infinitesimal_mem, BMSZ.AC.finiteAction, BMSZ.AC.finiteAction_apply, BMSZ.AC.finiteAction_bracket, BMSZ.AC.finiteAction_direction}
+  \leanok
+  On a prescribed real classical cover let $\pi$ be smooth of
+  moderate growth. The derivative on the real Lie algebra extends
+  complex linearly to the matrix Lie algebra, respects brackets
+  and preserves $E_K$. Its value in a trace direction is the
+  indicated sum of derivatives on the native real axes.
+\end{lemma}
+\begin{proof}
+  \uses{def:hw_real_coordinates}
+  \leanok
+  For the defining real structure $\sigma$, the inverse of
+  $(x,y)\mapsto x+iy$ on the real form is given by
+  $(a+\sigma a)/2$ and $i(\sigma a-a)/2$.
+  The two coordinates of $ia$ are $-y,x$, which proves complex
+  linearity of the extension. The chart takes the commutator to
+  the matrix commutator. Apply the real weak bracket formula and
+  bilinearity in each argument. Stability of the compact-finite
+  vectors follows first on the real form. The coefficient identity
+  for the native frame then gives the formula in trace directions.
+\end{proof}
+
+\begin{lemma}[Covariance and the compact differential]
+  \label{lem:hw_finite_covariance}
+  \lean{BMSZ.AC.Rational.vector, BMSZ.AC.SheetVector.pair, BMSZ.AC.compactAd, BMSZ.AC.compactAd_regular, BMSZ.AC.Rational.covariance, BMSZ.AC.adjoint_lift, BMSZ.AC.finiteAction_real_cov, BMSZ.AC.finiteAction_cov, BMSZ.AC.MatrixDifferential, BMSZ.AC.MatrixDifferential.add, BMSZ.AC.MatrixDifferential.mul, BMSZ.AC.MatrixDifferential.polynomial, BMSZ.AC.MatrixDifferential.root_derivative, BMSZ.AC.MatrixDifferential.vacuum, BMSZ.AC.MatrixDifferential.coefficient, BMSZ.AC.compact_curve, BMSZ.AC.compact_split, BMSZ.AC.MatrixDifferential.real_test, BMSZ.AC.compactMotion, BMSZ.AC.compactMotion_direction, BMSZ.AC.compactMotion_entry, BMSZ.AC.compactMotion_velocity, BMSZ.AC.finiteAction_test, BMSZ.AC.finiteAction_compact}
+  \leanok
+  For a classical compact cover with the prescribed continuous
+  lifted matrix and vacuum coordinates, the rational extension
+  on $E_K$ is covariant for the extended Lie action. Along each
+  compact complex direction it has that action as its derivative,
+  tested on every algebraic linear functional.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_finite_lie,lem:hw_sheet_velocity,thm:hw_finite_compact}
+  \leanok
+  The real conjugation formula applies after evaluating the
+  two adjoint operators on the image of the given matrix.
+  Extend in the Lie variable by complex linearity and in the
+  compact variable by density, using polynomiality of conjugation.
+  For a scalar coefficient, differentiate the two-term expression
+  in the matrix entries. The vacuum equals one at the identity
+  and its square is polynomial, so a local square root gives its
+  derivative as half that of its square. This produces one linear
+  differential in the matrix entries. On a real compact motion
+  a given algebraic test agrees with a continuous test on the
+  finite orbit span enlarged by the one derived vector. The
+  velocity comparison identifies this derivative with the real
+  action. Splitting a complex compact direction into two real
+  compact directions proves the claim.
+\end{proof}
+
+\begin{theorem}[Action on compact-finite vectors]
+  \label{thm:hw_finite_derived}
+  \lean{BMSZ.AC.finite_derived}
+  \leanok
+  For the given real compact lift and classical cover,
+  the compact-finite subspace of any smooth moderate
+  representation has a Harish-Chandra action realized by
+  the inclusion. No finite length condition is used.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_finite_compact,lem:hw_finite_lie,lem:hw_finite_covariance}
+  \leanok
+  Take the rational compact extension and the restricted Lie
+  action. Lift one compact curve in each prescribed direction
+  with the continuous determination of the vacuum at one.
+  The bracket, covariance, curve derivative and trace identities
+  give the required laws and the two realization formulas.
+\end{proof}
+
+\begin{lemma}[Submodules and uniqueness in the prescribed coordinates]
+  \label{lem:hw_finite_unique}
+  \lean{BMSZ.AC.RealizesFinite.direction, BMSZ.AC.RealizesFinite.map_stable, BMSZ.AC.RealizesFinite.invariant_iff, BMSZ.AC.RealizesFinite.length, BMSZ.AC.RealizesFinite.unique, BMSZ.AC.finite_coordinates}
+  \leanok
+  For a realization by an injection onto $E_K$, with separating
+  continuous dual, the invariant algebraic submodules correspond
+  to the compact and axis stable subspaces of $E_K$. For fixed
+  real coordinates and classical cover the action is unique.
+  The finite part of a Casselman--Wallach action has finite length.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_compact_balance,thm:hw_finite_derived}
+  \leanok
+  On each native line, uniqueness of the weak derivative compares
+  any two choices. The coordinate for a single line recovers its
+  operator. In the other direction take sums in trace coordinates.
+  Compact stability passes from the real lifts to the whole compact
+  group by rationality and to its compact Lie algebra by differentiation.
+  These two subspaces of directions span the complex Lie algebra.
+  The map on submodules is strictly increasing, so both chain conditions
+  pass to the algebraic module. Two actions agree on the real compact
+  group and thus by density on the entire cover. Differentiate the
+  common action using the velocity comparison, then use the prescribed
+  noncompact derivatives.
+\end{proof}
+
+\begin{theorem}[The two arrows with the actual input module]
+  \label{thm:hw_native_projections}
+  \lean{BMSZ.AC.source_coordinates, BMSZ.AC.target_coordinates, BMSZ.AC.pair_squares, BMSZ.AC.Model.native_smooth, BMSZ.AC.Model.native_integral}
+  \leanok
+  For any normalized pair each factor has a unique finite-length
+  realization of the compact-finite vectors of a Casselman--Wallach
+  action by inclusion. In any of the prescribed polynomial models
+  the first projection exists for every such source. Given a
+  contragredient and the continuous matrix integral, the two
+  projections exist together on the same source and oscillator,
+  including for a zero integral quotient.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_finite_unique,thm:hw_smooth_projection,thm:hw_integral_projection}
+  \leanok
+  Both compact lifts have the required continuous coordinates.
+  The signature identities give the two vacuum squares with the
+  prescribed signs. Take the source coordinates, the vacuum
+  identification and the finite-length realization of the full
+  polynomial quotient. Apply the two projection theorems.
+\end{proof}
+
+\begin{lemma}[The chosen integral projection]
+  \label{lem:hw_step_restriction}
+  \lean{BMSZ.AC.Model.projection_determined, BMSZ.AC.Model.integral_step}
+  \leanok
+  For each integral realization of the given oscillator the second
+  compact-finite arrow is the restriction of its specified open
+  projection. Its kernel consists of the compact-finite vectors
+  belonging to the kernel of that projection.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_native_projections}
+  \leanok
+  Pull both continuous maps back along the quotient of the
+  completed tensor product. The prescribed matrix integral gives
+  the same value on every pure tensor. Density and surjectivity of
+  the quotient give equality everywhere, hence on the finite part.
+\end{proof}
+
+\begin{theorem}[The geometric comparison on a normalized real pair]
+  \label{thm:hw_real_comparison}
+  \lean{BMSZ.AC.Bundles.Projected, BMSZ.AC.Bundles.GivenMeasurements, BMSZ.AC.Bundles.analytic_measurements, BMSZ.AC.Bundles.real_comparison}
+  \leanok
+  Fix a normalized real pair. There is a polynomial realization on
+  its two compact covers with the vacuum comparison. For each
+  regular descent with nonempty target shape, one geometric map
+  $L$ works for all the integral realizations and all inputs
+  bounded by the descended shape. Use any compact-finite coordinates
+  or those constructed on the source itself. Write $A,S,I$ for
+  the full algebraic, full smooth and integral cycles, respectively,
+  on the target. For any independent choices of the good filtrations,
+  including those of the actual kernels, we have
+  \[
+     0\le I\le S\le A\le L(C),\qquad
+     L(C)-I=Q+P+D+\sum_{j<r}D_j .
+  \]
+  Here $C$ is the source cycle, $P,Q$ are the cycles of the two
+  projection kernels in their given order, and $D,D_j$ are
+  the graded comparison and layer losses. All these differences
+  are effective. Equality of the complex ranks at the two outer
+  endpoints is equivalent to $I=L(C)$ and to the vanishing of
+  all the displayed losses.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_vacuum_comparison,lem:hw_step_restriction,thm:ac_quotient_chain}
+  \leanok
+  Choose the moment coordinates and the full vacuum comparison
+  before fixing the shape. Use the quotient comparison to select
+  the geometric map before introducing the input. Its compact-finite
+  module has finite length. Take the realization supplied by the
+  comparison and use the actual projections, including the kernel
+  identification above, as its two surjective pair maps. Apply the
+  four-loss formula for the given filtrations. The endpoint condition
+  concerns cycle classes and gives no assertion that the kernel
+  spaces themselves are zero.
+\end{proof}
+
+\begin{lemma}[The full polynomial lift of a surjection]
+  \label{lem:hw_polynomial_projection}
+  \lean{BMSZ.AC.Model.projection_relations, BMSZ.AC.Model.polynomialMap, BMSZ.AC.Model.polynomialMap_apply, BMSZ.AC.Model.polynomialMap_onto, BMSZ.AC.Model.polynomialMap_respects, BMSZ.AC.Model.polynomialProjection, BMSZ.AC.Model.full_projection, BMSZ.AC.Model.polynomialMap_kernel, BMSZ.AC.Model.polynomialMap_comp, BMSZ.AC.Model.polynomialMap_id}
+  \leanok
+  For any surjection $f:M\to N$ of pair modules on the source
+  cover, the rule $[p,x]\mapsto[p,f(x)]$ gives a unique surjection
+  of the full polynomial lifts. The kernel is the span of $[p,x]$
+  with $x\in\ker f$. This construction preserves identities and
+  composition for arbitrary realizations of the actions.
+\end{lemma}
+\begin{proof}
+  \uses{prop:hw_polynomial_laws,prop:hw_polynomial_realization}
+  \leanok
+  The tensor map takes each Lie or compact relation to the
+  corresponding relation. To lift a relation, lift its source
+  vector. Thus the image of the relation space is the entire
+  relation space. The preimage of this image is the sum of the
+  old relations and the tensor kernel. Tensor exactness identifies
+  the latter with the image of the tensor product with $\ker f$.
+  Pass to the quotient. Check equivariance for the target
+  operators, uniqueness and both functor laws on the spanning classes.
+\end{proof}
+
+\begin{theorem}[First projection at a successor]
+  \label{thm:hw_history_projection}
+  \lean{BMSZ.AC.Model.history_projection}
+  \leanok
+  Fix a normalized real pair, its polynomial model and a
+  Casselman--Wallach source $E$. One choice of vacuum coordinates
+  and of the projection for $E_K$ works simultaneously for all
+  finite-length modules $M$ mapping onto $E_K$. The projection
+  from the full polynomial lift of $M$ onto the compact-finite
+  vectors of the smooth lift of $E$ takes $[p,x]$ to the class of
+  the vacuum vector for $p$ tensored with the image of $x$.
+  The projection is determined by this formula and factors through
+  the polynomial lift of $E_K$. All three modules have finite length.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_polynomial_projection,thm:hw_native_projections,thm:hw_algebraic_criterion}
+  \leanok
+  Apply the preceding lemma to the given projection onto $E_K$,
+  then compose with the first native projection. The algebraic
+  finite-length theorem applies on both prescribed covers.
+  Equality on pure classes gives uniqueness even among linear maps.
+\end{proof}
+
+\begin{lemma}[Vacuum exponents and the two compact differentials]
+  \label{lem:hw_signed_compact}
+  \lean{BMSZ.AC.HC.signedCompact, BMSZ.AC.HC.signedCompact_apply, BMSZ.AC.HC.signedCompact_weak, BMSZ.AC.HC.signedCompact_finite, BMSZ.AC.HC.signedCompact_extension, BMSZ.AC.HC.sign_on_line, BMSZ.AC.HC.compactMotion_on_module, BMSZ.AC.HC.signedCompact_test, BMSZ.AC.HC.signedCompact_derivative, BMSZ.AC.ClassicalCover.odd_exponent, BMSZ.AC.ClassicalCover.vacuum_correction, BMSZ.AC.Rational.change_exponent}
+  \leanok
+  Fix two classical vacuum exponents on a real classical group.
+  Rationality passes between them. Suppose both lifts have
+  continuous real matrix and vacuum coordinates. Multiply the
+  first compact action on real points by a continuous sign
+  character of the group. This gives a unique rational action
+  on the second cover and has the same infinitesimal compact action.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_compact_extension,thm:hw_finite_derived}
+  \leanok
+  On the metaplectic cover an even exponent would identify the
+  nonidentity deck element with the identity in the matrix and
+  vacuum coordinates. Hence both exponents are odd, also in rank
+  zero. In every case the ratio of the vacua is a polynomial in
+  the matrix entries by the determinant correction. Use this to
+  rewrite each rational coefficient. After multiplying by a sign
+  each real compact orbit still has finite span and continuous
+  coefficients, so extend on both sheets. A sign on a one-parameter
+  subgroup is the square of its value at half the parameter.
+  Compare derivatives along the lifted real compact motions.
+  They agree, and the real compact directions span over $\mathbb C$.
+\end{proof}
+
+\begin{theorem}[Transport of a full module and its projection]
+  \label{thm:hw_transport_sign}
+  \lean{BMSZ.AC.HC.signedCompact_cov, BMSZ.AC.HC.Signed, BMSZ.AC.HC.transport_sign, BMSZ.AC.HC.change_exponent, BMSZ.AC.HC.Signed.compact_apply, BMSZ.AC.HC.Signed.invariant, BMSZ.AC.HC.Signed.finite_length, BMSZ.AC.HC.Signed.respects, BMSZ.AC.HC.Signed.projection, BMSZ.AC.HC.Signed.projection_map, BMSZ.AC.HC.Signed.realizes, BMSZ.AC.HC.transport_projection, BMSZ.Howe.SmoothTower.op_square, BMSZ.Howe.SmoothTower.pre_square, BMSZ.Howe.SmoothTower.post_square, BMSZ.Howe.SmoothTower.input_sign, BMSZ.Howe.SmoothTower.output_sign}
+  \leanok
+  On any source module the preceding rule, with unchanged Lie
+  action, determines a unique pair module. It preserves the
+  invariant subspaces, finite length and the linear maps of
+  projections. If a receiver is the finite part of a smooth
+  action in given coordinates, the same coordinates realize
+  the twisted action. A pure change of exponent preserves both
+  operators. The input and output signs of every painting satisfy
+  these hypotheses on the given normalized pair.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_signed_compact,thm:hw_finite_compact}
+  \leanok
+  On real compact lifts the scalar factors cancel in covariance,
+  intertwining and stability, with the inverse sign giving the
+  converse for stability. Rationality extends each identity to
+  the whole compact group. Use the differential comparison to
+  obtain the pair module and the two chain conditions on its
+  invariant subspaces. On a smooth receiver compact-finiteness
+  is unchanged, and the sign is trivial along every native real
+  axis. For the trivial character use rationality at the other
+  exponent to identify the two compact actions. In the row
+  calculation the characters are the prescribed determinant and
+  negative-block determinant to the specified bits, each of square one.
+\end{proof}
+
+\subsection{The algebraic, smooth and integral histories}
+
+\begin{lemma}[The fixed arrow and the row cover]
+  \label{lem:hw_row_cover}
+  \lean{BMSZ.Howe.SmoothTower.rowExponent, BMSZ.Howe.SmoothTower.rowCover, BMSZ.Howe.SmoothTower.row_cover, BMSZ.Howe.SmoothTower.row_classical, BMSZ.Howe.SmoothTower.row_real, BMSZ.Howe.SmoothTower.AlgebraicRow, BMSZ.AC.HC.ProjectsFinite, BMSZ.AC.HC.ProjectsFinite.of_coordinates, BMSZ.AC.HC.ProjectsFinite.precomp, BMSZ.AC.HC.ProjectsFinite.signed, BMSZ.AC.HC.ProjectsFinite.continuous, BMSZ.AC.Model.history_arrow}
+  \leanok
+  Give each row its own cover with vacuum exponent $-1$ in the
+  metaplectic case and $0$ otherwise. Its vacuum is the inverse
+  of the compact root in the family normalization.
+  A projection from a finite-length pair module onto the compact-finite
+  part of an actual Casselman--Wallach action induces a projection
+  from any realization of its full polynomial lift onto the
+  compact-finite part of the full smooth lift. The image of $[p,x]$
+  is the analytic pure class of $e(p)$ and $j(x)$ for the chosen
+  vacuum coordinates $e$ and the given source map $j$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_finite_unique,thm:hw_history_projection,thm:hw_transport_sign}
+  \leanok
+  The square root is trivial on the linear groups. On the double
+  cover use the inverse of the root at the same compact matrix.
+  Keep the map to the ambient representation together with its
+  factor through the finite part. The source actions on this
+  finite part agree by uniqueness in the fixed coordinates.
+  The specified polynomial realization and the one produced by the
+  one-step projection agree on the entire Lie algebra and compact
+  group by their defining identities. Transporting across these
+  equalities preserves the pure formula.
+\end{proof}
+
+\begin{theorem}[Existence of the full algebraic recursion]
+  \label{thm:hw_algebraic_history}
+  \lean{BMSZ.Howe.SmoothTower.retypeRow, BMSZ.Howe.SmoothTower.AlgebraicSeed, BMSZ.Howe.SmoothTower.AlgebraicStep, BMSZ.Howe.SmoothTower.AlgebraicHistory, BMSZ.Howe.SmoothTower.algebraic_seed, BMSZ.Howe.SmoothTower.algebraic_step, BMSZ.Howe.SmoothTower.algebraic_exists}
+  \leanok
+  Every extended painting in the six families admits an algebraic
+  history. The seed realizes the actual initial line. Each deletion
+  uses the prescribed input sign, a full polynomial quotient for a
+  normalized pair in polarization coordinates and the prescribed
+  output sign. The data of this recursion contain no projection to
+  a smooth or integral row.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_native_projections,thm:hw_vacuum_comparison,thm:hw_transport_sign}
+  \leanok
+  At the empty painting use the finite coordinates of the initial
+  character. At a successor identify the dual type by the equality
+  attached to the tail. Choose the normalized pair and use the
+  polynomial coordinates of its vacuum. Transport the preceding
+  module to the source cover, take the full quotient with its
+  realized pair action, then transport to the new row cover.
+\end{proof}
+
+\begin{lemma}[The signed calculation]
+  \label{lem:hw_history_smooth}
+  \lean{BMSZ.AC.Model.signed_arrow, BMSZ.Howe.SmoothTower.ProjectsAction, BMSZ.Howe.SmoothTower.ProjectsAction.matched, BMSZ.Howe.SmoothTower.retype_projects, BMSZ.Howe.SmoothTower.AlgebraicSeed.projects, BMSZ.Howe.SmoothTower.AlgebraicStep.calculated, BMSZ.Howe.SmoothTower.AlgebraicStep.projects, BMSZ.Howe.SmoothTower.AlgebraicHistory.projects}
+  \leanok
+  For every algebraic history $A_\tau$ and every independent choice
+  of normalized smooth models $S_\tau$, the former has finite
+  length and projects onto $(S_\tau)_K$. Before identifying
+  the smooth model with the selected row, the signed step retains
+  the formula on pure classes.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_row_cover,thm:hw_transport_sign}
+  \leanok
+  Project the seed by its realization of the initial line.
+  In the induction transport the preceding projection by the
+  input character, use the fixed arrow, then transport the result by
+  the output character. Each operation preserves finite length,
+  and a sign leaves the linear map unchanged. The comparison of
+  normalized smooth models is a continuous equivalence. Restrict
+  it to the compact-finite vectors to obtain the required receiver.
+\end{proof}
+
+\begin{theorem}[The two arrows of H5]
+  \label{thm:hw_history_projections}
+  \lean{BMSZ.Howe.SmoothTower.rowPart, BMSZ.Howe.SmoothTower.restriction, BMSZ.Howe.SmoothTower.AlgebraicHistory.projections}
+  \leanok
+  Fix an algebraic history and a smooth history. There is a
+  finite-length realization of $(S_\tau)_K$ and a surjective pair
+  map $a$ onto it, chosen before the integral history. For every
+  iterated integral realization $I_\tau$ there is a quotient
+  $S_\tau\to I_\tau$. Every given continuous surjective intertwiner
+  $f$ between these actions restricts to the second arrow in
+  \[
+    A_\tau \xrightarrow{a} (S_\tau)_K \xrightarrow{b} (I_\tau)_K .
+  \]
+  Both arrows are surjective, both kernels have finite length, and
+  their underlying spaces are the kernel of the first ambient map
+  and $(S_\tau)_K\cap\ker f$, respectively.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_history_smooth,lem:hw_finite_projection}
+  \leanok
+  Use the smooth projection of the history and the quotient theorem
+  for iterated integral rows. The finite projection theorem applied
+  to $f$ gives the action on the second receiver and surjectivity
+  on the finite parts. The inclusion into the ambient space is
+  injective. This gives uniqueness of the restriction, both kernel
+  identities and the formula for the composite. Finite length
+  descends to the quotients and their kernels.
+\end{proof}
+
+\begin{lemma}[Comparison of the two filtrations]
+  \label{lem:hw_finite_filtration}
+  \lean{BMSZ.AC.RealizesFinite.level_range, BMSZ.AC.RealizesFinite.finite_filtration, BMSZ.AC.Mixed.compact_reading, BMSZ.AC.RealizesFinite.graded_equivalence, BMSZ.AC.RealizesFinite.graded_reading}
+  \leanok
+  Let $j$ realize the finite part of the prescribed smooth action
+  in a space with separating continuous dual. Pull each level
+  of a good analytic filtration back along $j$. This gives a
+  compatible good pair filtration, and its induced graded map is
+  a polynomial-linear isomorphism. Given the algebraic extension
+  witnessing validity of the analytic reading, this isomorphism
+  intertwines the actions of the whole compact cover. The mixed
+  stabilizer class of every compatible pair filtration equals
+  the analytic class.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_finite_unique,thm:hw_finite_compact}
+  \leanok
+  Every finite-dimensional invariant level lies in the image
+  of $j$. Inverting on that image identifies the levels, their
+  successive quotients and the actions of the symbols.
+  The compact operators agree on the real lifts. Those lifts
+  reach all real compact points, so the rational matrix coefficients
+  agree on both sheets. For the two cycle assignments use the
+  filtration by powers of the rank ideal. On each layer the ideal
+  acts by zero and both assignments compute the same reduced class.
+  Equivariant transport followed by independence of the good
+  filtration gives the claim.
+\end{proof}
+
+\begin{theorem}[Reading the full stabilizer class]
+  \label{thm:hw_finite_reading}
+  \lean{BMSZ.AC.rowIndex, BMSZ.AC.row_correction, BMSZ.AC.rowClass, BMSZ.AC.HC.Filtration.Marks, BMSZ.AC.HC.Filtration.Marks.value, BMSZ.AC.marked_at_row, BMSZ.AC.RealizesFinite.marked_cycle}
+  \leanok
+  Let an action on a prescribed real classical cover be
+  Casselman--Wallach and have marked reading $w$ in the family
+  normalization. In any realization of its compact-finite part on
+  the row cover, every compatible good filtration is valid and the
+  entire mixed class pairs with $w$. In particular it equals the
+  integral class decoded from $w$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_row_cover,lem:hw_finite_filtration}
+  \leanok
+  Identify the row vacuum with the family vacuum. Choose the
+  analytic filtration witnessing the marked reading. The comparison
+  gives validity and equality of classes on every pair filtration.
+  Apply the integral decoder to the pairing of the witness.
+\end{proof}
+
+\begin{theorem}[The two analytic readings and the kernel classes]
+  \label{thm:hw_history_reading}
+  \lean{BMSZ.AC.paired_at_row, BMSZ.AC.HC.Projection.kernel_cycle, BMSZ.AC.HC.Projection.marked_kernel, BMSZ.Theory.Paper.Howe.marked_restriction, BMSZ.Theory.Paper.Howe.history_reading}
+  \leanok
+  A projection between finite pair modules with marked classes $u,v$
+  on the same row has valid kernel class equal to the decoding of
+  $u-v$ in every compatible kernel filtration. This class vanishes
+  exactly when $u=v$. In H5 the smooth row has a marking bounded
+  by the painting. Every integral quotient has a marking bounded by
+  the smooth one. For each specified open quotient the second
+  kernel is marked by their difference.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_history_projections,thm:hw_finite_reading}
+  \leanok
+  Apply rank-ideal additivity to the pair sequence with arbitrary
+  good filtrations. Decode each endpoint and use injectivity on
+  paired readings. The smooth upper bound supplies its own marking.
+  Exactness on the given open analytic quotient supplies both the
+  integral marking and the effective kernel marking. Transfer the
+  endpoint readings and identify the second kernel class by
+  subtraction.
+\end{proof}
+
+\subsection{The marked upper bound before induction on the integral rows}
+
+\begin{lemma}[Marks on a full pair module]
+  \label{lem:hw_recorded}
+  \lean{BMSZ.AC.GradedMark, BMSZ.AC.row_normal, BMSZ.AC.GradedMark.below, BMSZ.AC.GradedMark.change, BMSZ.AC.GradedMark.normalize, BMSZ.AC.GradedMark.equiv, BMSZ.AC.row_covers, BMSZ.AC.HC.Recorded, BMSZ.AC.RealizesFinite.recorded, BMSZ.AC.HC.Filtration.complex_mark, BMSZ.AC.HC.Recorded.marks}
+  \leanok
+  Fix a real classical group with the specified compact cover.
+  Record a multiplicity-free mark by a compatible good filtration,
+  validity at the chosen orbit and the pairing of the entire
+  stabilizer class with the mark on the compact lifts.
+  Such a record transports through an equivariant graded isomorphism
+  and a change of the presenting cover with the same matrix action.
+  For a module on the row cover the mark is then valid for every
+  compatible good filtration. A valid graded class below a paired
+  multiplicity-free class has a submark.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_finite_reading}
+  \leanok
+  Use the positive comparison on the ideal-power layers. Every
+  weak coordinate of the upper class is at most one, which makes
+  the comparison a comparison of marks. The change of presentation
+  preserves the reduced class under the vacuum correction.
+  The rational actions agree on the real compact lifts and hence
+  on both sheets. Apply independence of the good filtration in
+  the mixed group.
+\end{proof}
+
+\begin{lemma}[The marks of the two twists]
+  \label{lem:hw_mark_twists}
+  \lean{BMSZ.AC.HC.Signed.grading, BMSZ.AC.HC.Recorded.unchanged, BMSZ.AC.HC.Recorded.twist, BMSZ.Howe.SmoothTower.input_recorded, BMSZ.Howe.SmoothTower.output_recorded}
+  \leanok
+  The input determinant and the output determinant on the
+  negative compact block carry recorded marks to the prescribed
+  input and output marks of the painting.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_recorded,thm:hw_transport_sign}
+  \leanok
+  Keep the levels and symbol operators and twist the compact
+  action on each graded layer. Restriction to the actual lift gives
+  the full determinant at the input and the negative-block
+  determinant at the output. Apply the corresponding character
+  calculation on the stabilizers. A vanishing bit acts trivially.
+\end{proof}
+
+\begin{theorem}[The marked estimate on a polynomial quotient]
+  \label{thm:hw_graded_full}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.algebraic_prediction, BMSZ.AC.GradedMark.to_row, BMSZ.AC.HC.record_upper, BMSZ.AC.Model.recorded_upper, BMSZ.Theory.Paper.Howe.retype_recorded, BMSZ.Theory.Paper.Howe.recorded_step}
+  \leanok
+  At a painted target of dimension at least two, suppose the
+  algebraic input has a recorded mark bounded by the predecessor
+  painting. The full algebraic step, including both twists,
+  has a recorded mark bounded by the new painting.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_recorded,lem:hw_mark_twists,thm:hw_vacuum_comparison}
+  \leanok
+  Use the signed mark in the geometric lift formula. Apply the
+  polarized prediction to every power of the source rank ideal,
+  using the ordinary and quaternionic calculations in their
+  respective ranges. The induced good filtration on the actual
+  polynomial quotient gives the graded upper bound. The
+  multiplicity-free prediction permits extraction of its submark.
+  Transport this mark from the dual target vacuum to the row
+  vacuum. Descent at the specified dimensions identifies the
+  predecessor orbit. Monotonicity on submarks and the output
+  character give the claimed estimate.
+\end{proof}
+
+\begin{lemma}[The seed and the small targets]
+  \label{lem:hw_mark_tiny}
+  \lean{BMSZ.AC.RealizesFinite.pullback, BMSZ.AC.HC.ProjectsFinite.line, BMSZ.AC.Model.zero_variables, BMSZ.AC.Model.zero_quotient, BMSZ.Theory.Paper.Howe.recorded_seed, BMSZ.Theory.Paper.Howe.retype_small, BMSZ.Theory.Paper.Howe.tiny_tail, BMSZ.Theory.Paper.Howe.tiny_dimension, BMSZ.Theory.Paper.Howe.recorded_tiny}
+  \leanok
+  The algebraic seed has its prescribed mark. A nonempty
+  painting with target dimension at most one has empty tail,
+  target dimension zero and the linear target cover. Its full
+  polynomial quotient has the exact painted mark.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_history_projections,lem:hw_recorded}
+  \leanok
+  Read the initial character on its line. The dimension and
+  parity formulas for nonempty paintings force the stated
+  small case. Injectivity of the polynomial chart leaves no
+  variables when the target dimension is zero. Thus the tensor
+  product with the source line and its quotient have dimension
+  at most one. The projection to the finite vectors of the
+  compact smooth row is onto a nonzero space. It identifies
+  the two modules, so the computed smooth mark applies.
+\end{proof}
+
+\begin{theorem}[The algebraic upper bound for all histories]
+  \label{thm:hw_algebraic_upper}
+  \lean{BMSZ.Theory.Paper.Howe.algebraic_recorded, BMSZ.Theory.Paper.Howe.algebraic_upper}
+  \leanok
+  For each extended painting $p$ of any of the six types, every
+  algebraic history has a multiplicity-free mark $u\leq c(p)$,
+  where $c(p)$ is its painted class. Every compatible good
+  filtration is valid at the painted orbit and has the integral
+  stabilizer class paired with $u$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_algebraic_history,thm:hw_graded_full,lem:hw_mark_tiny,lem:hw_recorded}
+  \leanok
+  Induct on the rows. Use the small calculation at the empty
+  painting or a target of dimension at most one. Otherwise
+  transport the preceding record along the duality of kinds
+  and use the polynomial step. The resulting record gives the
+  assertion for each good filtration.
+\end{proof}
+
+\begin{theorem}[Equality from the weak lower estimate]
+  \label{thm:hw_history_weak}
+  \lean{BMSZ.AC.HC.Projection.marks_le, BMSZ.AC.HC.Projection.zero_marks, BMSZ.Theory.Paper.Howe.history_bounds, BMSZ.Theory.Paper.Howe.iterates_of_weak_lower, BMSZ.Theory.Paper.Howe.history_equality, BMSZ.Theory.Paper.Howe.history_kernels, BMSZ.Theory.Paper.Howe.history_of_weak_lower}
+  \leanok
+  Write $u,w,v$ for the marks on the algebraic, smooth and
+  integral histories. They satisfy
+  \[
+    v\leq w\leq u\leq c(p).
+  \]
+  If the weak cycle of $v$ dominates that of $c(p)$, all three
+  marks equal $c(p)$. The two projection kernels have zero
+  mixed class at the specified orbit for all compatible
+  filtrations. This applies to the restriction of each given
+  equivariant surjection to the integral action.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_algebraic_upper,thm:hw_history_reading,thm:hw_history_projections}
+  \leanok
+  The mixed class of the first kernel is effective, so the upper
+  mark, whose weak multiplicities are at most one, dominates the
+  smooth mark. Exactness gives the second comparison. On the
+  interval below $c(p)$, reaching every occupied weak coordinate
+  recovers the entire mark. Subtracting the endpoint classes in
+  each exact sequence gives the two vanishing statements. This
+  calculation does not infer injectivity of either projection.
+\end{proof}
