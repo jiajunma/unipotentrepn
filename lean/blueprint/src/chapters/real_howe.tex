@@ -157,3 +157,52 @@ separate question.
   The positive quotient argument uses admissibility and uniqueness
   of the maximal kernel.
 \end{proof}
+
+\begin{lemma}[Compact tests for a column]
+  \label{lem:hw_compact}
+  \lean{BMSZ.Howe.reproducing_coefficient, BMSZ.Howe.reynolds, BMSZ.Howe.compact_column, BMSZ.Howe.compact_projection, BMSZ.Howe.compact_cyclic}
+  \leanok
+  \uses{def:hw_columns}
+  Let a compact group act strongly continuously on a complex Fréchet
+  space $E$ with a dense sum of invariant finite degree spaces $B_i$.
+  Fix a vector $v$ in a finite invariant space $D$. Suppose that for
+  every $i$ and every equivariant $T:D\to B_i$ the vector $Tv$ belongs
+  to a given closed subspace $H$. A continuous compact average with
+  finite translation span then fixes $v$ and maps $E$ into $H$.
+  For the test $B_i=D$, take a second compact action on $D$. If the
+  two commutant algebras commute with each other, every $Tv$ belongs
+  to the span of the second orbit of $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the identity on the first orbit span as a sum of rank one
+  operators, expressing each output vector as a combination of
+  translates of $v$. Right invariance of Haar measure gives a single
+  reproducing coefficient $k\mapsto L(k^{-1}v)$. Applied to $w\in B_i$,
+  the resulting average equals the evaluation at $v$ of the equivariant
+  average of $u\mapsto L(u)w$. Density and closedness finish the first
+  assertion. For the second, average a projection onto the second
+  orbit span over the second compact group. It fixes $v$ and commutes
+  with $T$, hence fixes $Tv$.
+\end{proof}
+
+\begin{lemma}[Lifting through a closed relation]
+  \label{lem:hw_lifting}
+  \lean{BMSZ.Howe.compact_average, BMSZ.Howe.compact_average_finite, BMSZ.Howe.lift_finite, BMSZ.Howe.lift_generated, BMSZ.Howe.projection_open}
+  \leanok
+  Let $L\subset E\times F$ be a closed invariant linear relation
+  between strongly continuous complex Fréchet representations. Assume
+  its first projection is dense and $E$ is admissible for the compact
+  subgroup. Every compact finite vector of $E$ lifts to $L$. If both
+  actions have moderate growth and rapid integrals of the compact
+  finite vectors generate $E$, the projection is open and onto.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the same reproducing kernel on both coordinates. The averages
+  preserve $L$ by separation. The average on $E$ has finite rank, so
+  the image of the dense projection under that average is its full
+  image. This gives the compact finite lifts. Integrate the lifted
+  vectors against the given rapid functions and sum to lift arbitrary
+  vectors. Apply the open mapping theorem to $L\to E$.
+\end{proof}
