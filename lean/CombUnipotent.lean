@@ -2797,6 +2797,10 @@ import CombUnipotent.Cartans.RealParameterWallRows
 import CombUnipotent.Annihilator.Foundations
 import CombUnipotent.Annihilator.AmbientTrace
 import CombUnipotent.Annihilator.Eigenfunctional
+import CombUnipotent.Annihilator.BorelEigenline
+import CombUnipotent.Annihilator.BorelExtension
+import CombUnipotent.Annihilator.BorelTrace
+import CombUnipotent.Annihilator.BorelSign
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.Cutoff
