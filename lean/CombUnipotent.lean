@@ -3295,6 +3295,14 @@ import CombUnipotent.Annihilator.WallSingleton
 import CombUnipotent.Annihilator.WallFibreOrder
 import CombUnipotent.Annihilator.WallFactorOrbit
 import CombUnipotent.Annihilator.WallSimpleImage
+import CombUnipotent.Annihilator.BackSymmetry
+import CombUnipotent.Annihilator.BackDistance
+import CombUnipotent.Annihilator.BackComponent
+import CombUnipotent.Annihilator.BackStabilizer
+import CombUnipotent.Annihilator.ProjectAway
+import CombUnipotent.Annihilator.ProjectOnto
+import CombUnipotent.Annihilator.ProjectLists
+import CombUnipotent.Annihilator.ProjectWeights
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
@@ -5869,6 +5877,7 @@ import CombUnipotent.Howe.PolarTower
 import CombUnipotent.Howe.PolarNoncompact
 import CombUnipotent.Howe.HilbertIntegral
 import CombUnipotent.Howe.ProjectionInduction
+import CombUnipotent.Howe.ProjectionEstimate
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
