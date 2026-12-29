@@ -158,6 +158,195 @@ $p(t)=\sum_i i|t_i|$ and $M(t,r)=\sum_{i,j}\min(|t_i|,|r_j|)$.
   $\phi=1$ the reference function at $-\nu'$ is $\exp(bp(r))$.
 \end{proof}
 
+\begin{theorem}[The full input range for the weighted kernel]
+  \label{thm:sharp_input_range}
+  \lean{BMSZ.Analysis.Sharp.inputCutoff, BMSZ.Analysis.Sharp.above_inputCutoff_iff, BMSZ.Analysis.Sharp.margins_input_iff}
+  \lean{BMSZ.Analysis.Sharp.weightedRangeSpec, BMSZ.Analysis.Sharp.weighted_input_range}
+  \leanok
+  \uses{thm:sharp_kernel}
+  Write $r_S,r_A$ for the real ranks of $S,A$. Define
+  \[
+    \theta(E)=\nu'-N+
+    \begin{cases}
+      \max(\delta-E,0) & r_S>0,\\
+      0 & r_S=0 .
+    \end{cases}
+  \]
+  For each pair of nonnegative integral polynomial degrees, the set of
+  input exponents $\mu$ giving an integrable weighted kernel is
+  \[
+    \begin{cases}
+      \varnothing & r_S>0\text{ and } E\le0,\\
+      (\theta(E),\infty) & \text{otherwise, if }r_A>0,\\
+      \mathbb R & \text{otherwise.}
+    \end{cases}
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  With both ranks positive, $D>0$ and $D+E>\delta$ together mean
+  $D>\max(\delta-E,0)$. When $r_S=0$, only the first of these
+  inequalities remains. When $r_A=0$, both disappear. The remaining
+  test $E>0$ is active exactly when $r_S>0$.
+\end{proof}
+
+\begin{theorem}[Absolute convergence for every scalar input of a fixed order]
+  \label{thm:sharp_uniform}
+  \lean{BMSZ.Analysis.Sharp.reference_input, BMSZ.Analysis.Sharp.AllInputs, BMSZ.Analysis.Sharp.uniformInputSpec}
+  \lean{BMSZ.Analysis.Sharp.uniform_input_iff, BMSZ.Analysis.Sharp.reference_obstruction}
+  \leanok
+  \uses{thm:sharp_joint,thm:sharp_input_range}
+  Fix a measurable final factor $q$ satisfying
+  $e^{-aWm(t)}\le |q(g)|\le C e^{-aWm(t)}$ and put $E=N'+W-2\nu$.
+  Then
+  \[
+    \int_{S\times A}|B(g,x)\phi(x)q(g)|\,dg\,dx<\infty
+  \]
+  for every measurable scalar $\phi$ with the upper bound of order
+  $\mu$ exactly for the input range above. The polynomial degree and
+  the multiplicative constant may depend on $\phi$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The upper estimate bounds the integral for each such $\phi$.
+  Conversely take $\phi(x)=R_{A,\mu}(r(x))$, viewed as a complex number.
+  It is measurable and satisfies both bounds with constant one and degree
+  zero. Thus all active inequalities are necessary. In particular, when
+  $r_A>0$ this same function witnesses failure for $\mu\le\theta(E)$.
+  The quantified class consists of scalar functions. A particular
+  matrix coefficient may decay faster.
+\end{proof}
+
+\begin{corollary}[The two final rates in the split case]
+  \label{cor:sharp_uniform_split}
+  \lean{BMSZ.Analysis.Sharp.split_cutoffs, BMSZ.Analysis.Sharp.uniform_split_iff}
+  \leanok
+  \uses{thm:sharp_uniform,thm:actual_split}
+  Suppose $r_S,r_A>0$ and the residual signature is $(\kappa,\kappa)$.
+  For $W=N''$ the uniform criterion is $\mu>-\kappa-1$.
+  For $W=N''-(\nu_S^+-\nu_S)$ it is $\mu>-\kappa$ in types
+  $\mathrm B,\mathrm C^*$ and $\mu>-\kappa-1$ in the remaining types.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Before the shift, $E=6$ in type $\mathrm D^*$ and $E=2$ otherwise.
+  Subtracting $\nu_S^+-\nu_S$ leaves $E>0$. Substitute these values
+  into $\theta(E)$ using $D=\mu+\kappa+3$ in type $\mathrm C^*$
+  and $D=\mu+\kappa+1$ in the other types.
+\end{proof}
+
+\begin{theorem}[A single vacuum test for all oscillator vectors]
+  \label{thm:sharp_vectors}
+  \lean{BMSZ.Analysis.Sharp.coefficientProduct, BMSZ.Analysis.Sharp.AllVectors, BMSZ.Analysis.Sharp.coefficient_upper}
+  \lean{BMSZ.Analysis.Sharp.translated_last_upper, BMSZ.Analysis.Sharp.translated_vacuum, BMSZ.Analysis.Sharp.AllVectors.vacuum}
+  \lean{BMSZ.Analysis.Sharp.vacuumVectorsSpec, BMSZ.Analysis.Sharp.all_vectors_vacuum_iff, BMSZ.Analysis.Sharp.AllVectors.fubini}
+  \leanok
+  \uses{thm:sharp_joint,thm:general_joint}
+  Fix both dual pairs and any $u\in U$. Write $B_{v,w}$ and $C_{z,z'}$
+  for their oscillator coefficients. For any measurable scalar function
+  $\phi$ on $A$, the following conditions are equivalent.
+  \begin{itemize}
+    \item For every $v,w,z,z'$ the function
+      $B_{v,w}(g,x)\,\phi(x)\,C_{z,z'}(u,g)$ is absolutely integrable
+      on $S\times A$.
+    \item The function $B(g,x)\,\phi(x)\,C(1,g)$ with the two vacuum
+      coefficients is absolutely integrable on $S\times A$.
+  \end{itemize}
+  Under either condition the two integration orders agree for each
+  choice of vectors. No growth hypothesis on $\phi$ is needed here.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Move $(u,1)$ onto the second test vector in $C_{z,z'}$. The
+  coefficient estimate at $(1,g)$ now applies, with a constant
+  depending on the translated vector. Each oscillator estimate is
+  bounded by a constant times the corresponding vacuum modulus.
+  Multiplying these bounds by $|\phi(x)|$ proves sufficiency.
+  Conversely, choose the two vacuum vectors for the first pair.
+  Moving $(u^{-1},1)$ from $(u^{-1},1)(u,g)=(1,g)$ onto the last
+  test vector realizes $C(1,g)$ at $(u,g)$ for every $g$, with
+  one fixed pair of vectors. Apply Fubini to the integrable product.
+\end{proof}
+
+\begin{theorem}[Exact range at each fixed target element]
+  \label{thm:sharp_oscillator_range}
+  \lean{BMSZ.Analysis.Sharp.all_vectors_sufficient, BMSZ.Analysis.Sharp.all_vectors_iff, BMSZ.Analysis.Sharp.oscillatorRangeSpec}
+  \lean{BMSZ.Analysis.Sharp.uniform_oscillator_iff, BMSZ.Analysis.Sharp.split_oscillator_iff}
+  \leanok
+  \uses{thm:sharp_vectors,thm:sharp_uniform,cor:sharp_uniform_split}
+  At each fixed $u$, the first condition in Theorem~\ref{thm:sharp_vectors}
+  holds for every measurable $\phi$ with the upper bound of order $\mu$
+  exactly when
+  \[
+    r_S>0\ \Longrightarrow\ E>0,\qquad
+    r_A>0\ \Longrightarrow\ D>0,\qquad
+    r_S r_A>0\ \Longrightarrow\ D+E>\delta .
+  \]
+  The same test works for a fixed $\phi$ satisfying the upper bound
+  and attaining the order. In the split case with both ranks positive
+  the range for the whole class is $\mu>-\kappa-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the vacuum test the last factor can be taken to be $C(1,g)$.
+  Apply the preceding criteria with $W=N''$. The reference function
+  supplies the necessary test for the whole class. For an individual
+  input attaining the order, use its lower bound on the thin region.
+\end{proof}
+
+\begin{corollary}[One attaining coefficient of a representation]
+  \label{cor:sharp_representation_vectors}
+  \lean{BMSZ.Analysis.Sharp.representation_vectors_iff}
+  \leanok
+  \uses{thm:sharp_oscillator_range,def:sharp_order}
+  Suppose the input representation has continuous orbits and the
+  pairing satisfies the bound of order $\mu$. If some coefficient
+  $x\mapsto J(\pi(x)e,e')$ attains that order, the same strict tests
+  characterize absolute integrability for all pairs $e,e'$ and all
+  oscillator vectors at each fixed $u$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The pairing is continuous by its seminorm estimate at the identity.
+  Every coefficient is measurable and satisfies the upper estimate.
+  This proves the forward implication from the strict tests. For
+  necessity apply the fixed-input criterion to the attaining pair.
+\end{proof}
+
+\begin{theorem}[A common majorant and joint continuity]
+  \label{thm:sharp_joint_continuity}
+  \lean{BMSZ.Analysis.Sharp.Parameters, BMSZ.Analysis.Sharp.varyingProduct, BMSZ.Analysis.Sharp.varying_measurable, BMSZ.Analysis.Sharp.varying_continuous}
+  \lean{BMSZ.Analysis.Sharp.continuous_majorant, BMSZ.Analysis.Sharp.CompactDominated, BMSZ.Analysis.Sharp.compact_dominated_iff}
+  \lean{BMSZ.Analysis.Sharp.continuous_integral_of_vacuum, BMSZ.Analysis.Sharp.continuitySpec, BMSZ.Analysis.Sharp.joint_continuity}
+  \leanok
+  \uses{thm:sharp_vectors}
+  Fix the two dual pairs and a measurable input $\phi$. Let
+  $p=(u,v,w,z,z')$ vary in the product of $U$ with the four
+  Schwartz spaces. Put
+  \[
+    F_p(g,x)=B_{v,w}(g,x)\phi(x)C_{z,z'}(u,g),\qquad
+    F_0(g,x)=B(g,x)\phi(x)C(1,g).
+  \]
+  Then $F_0$ is absolutely integrable if and only if on each
+  compact parameter set the family $|F_p|$ has a common integrable
+  majorant on $S\times A$. Under either condition, both
+  $p\mapsto\int F_p$ and $p\mapsto\int |F_p|$ are continuous
+  on the entire parameter space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Move $(u,1)$ onto the first vector of the second oscillator.
+  The map sending $(u,z)$ to this translated vector is jointly
+  continuous by equicontinuity on compact neighborhoods. The two
+  estimates by continuous seminorms and the vacuum lower bounds give
+  $|F_p|\le k(p)|F_0|$ for a continuous function $k$.
+  Bound $k$ on the compact set. Conversely, use singleton sets
+  and Theorem~\ref{thm:sharp_vectors}. Near any $p_0$ one has
+  $k(p)<k(p_0)+1$. The integrand is continuous in $p$ at each
+  $(g,x)$. Dominated convergence now applies to both integrals,
+  even though the Schwartz spaces need not be locally compact.
+\end{proof}
+
 \begin{theorem}[Classification of the failed Fubini assertion]
   \label{thm:sharp_failure}
   \lean{BMSZ.Analysis.Sharp.failure_iff, BMSZ.Analysis.Sharp.split_iff, BMSZ.Analysis.Sharp.unitOrder, BMSZ.Analysis.Sharp.even_initial, BMSZ.Analysis.Sharp.Exceptional, BMSZ.Analysis.Sharp.exceptional, BMSZ.Analysis.Sharp.exceptional_split}

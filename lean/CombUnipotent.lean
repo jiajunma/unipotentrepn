@@ -55,6 +55,7 @@ import CombUnipotent.Analysis.QuaternionRectangularSharp
 import CombUnipotent.Analysis.RadialPolynomialIntegral
 import CombUnipotent.Analysis.RegularPlaneCoordinatesLorentz
 import CombUnipotent.Analysis.SharpBothOrders
+import CombUnipotent.Analysis.SharpContinuity
 import CombUnipotent.Analysis.SphericalUpperBoundary
 import CombUnipotent.Analysis.StandardControlGrowth
 import CombUnipotent.Analysis.StarClosureFinite
