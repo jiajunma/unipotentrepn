@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 34 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 35 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -43,7 +43,7 @@ statement and a check of its hypotheses at each use.
 | FL | P1 | [#6](https://github.com/jiajunma/unipotentrepn/issues/6) | Construct complementary totally isotropic subspaces of a split standard space | — |
 | AH | P1 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | State the classical inputs on the Heisenberg action, extension and vacuum characters | — |
 | GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | — |
-| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | — |
+| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) |
 | WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | — |
 | CF | P1 | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) | Formalize the highest weight lattices and coherent families of Counting 3.1–3.11 | — |
 | CP | P1 | [#12](https://github.com/jiajunma/unipotentrepn/issues/12) | Pass from highest weight cells to primitive ideals and orbit bounds | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) |
@@ -88,3 +88,4 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | SCMP | P1 | [#46](https://github.com/jiajunma/unipotentrepn/issues/46) | Compare regular integral and shifted components of the direct Verma matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
 | WLIFT | P1 | [#47](https://github.com/jiajunma/unipotentrepn/issues/47) | Choose the unique surviving Weyl label above a dominant singular point | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
 | WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |
+| TYIM | P1 | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) | Identify the imaginary Weyl character on type A marked involutions | — |

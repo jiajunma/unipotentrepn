@@ -805,3 +805,104 @@
   singular column with its multiplicities. None assumes the
   claimed identities of the inverse matrix.
 \end{definition}
+
+\begin{lemma}[Right cosets of the integral group]
+  \label{lem:av_integral}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.rootStable, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root_stabilizer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.transfer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.representatives}
+  \leanok
+  \uses{def:av_composition,def:av_character_inputs}
+  The root lattice is admissible. Its coset stabilizer
+  is the integral Weyl group under the stabilizer input of
+  \#28. Every right coset has a representative in (3.8)
+  under \#28 and \#43.
+\end{lemma}
+\begin{proof}
+  Each reflection moves an integral weight by an integral
+  multiple of a root. For a regular dominant integral
+  direction $q$, maximize $(dq,q)$ over the right coset,
+  using the averaged real pairing. If $d\alpha$ is negative
+  for an integral positive root $\alpha$, right multiplication
+  by its reflection increases the pairing strictly.
+\end{proof}
+
+\begin{theorem}[The simultaneous simple basis, Counting (3.5)]
+  \label{thm:av_simple_families}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.read, BMSZ.Counting.Continuation.AV.Standards.atRegular, BMSZ.Counting.Continuation.AV.Standards.irreducible, BMSZ.Counting.Continuation.AV.Standards.read_verma, BMSZ.Counting.Continuation.AV.Standards.atRegular_coord, BMSZ.Counting.Continuation.AV.Standards.read_equal, BMSZ.Counting.Continuation.AV.Standards.same, BMSZ.Counting.Continuation.AV.Standards.eq_3_5, BMSZ.Counting.Continuation.AV.Standards.unique_3_5, BMSZ.Counting.Continuation.AV.Standards.direct}
+  \leanok
+  \uses{thm:av_verma_families,def:av_composition}
+  At a single regular point lift every simple by the inverse
+  of the evaluation isomorphism. At all regular dominant
+  points these choices give the same basis under regular
+  translation of the direct multiplicities (\#45).
+\end{theorem}
+\begin{proof}
+  The coefficient of $L(v\nu)$ after evaluation sends
+  the standard vector indexed by $u$ to $d_\nu(u,v)$.
+  Equality on the Verma basis gives equality of all the
+  dual coordinates. The two bases agree. Uniqueness of
+  each individual family follows from regular injectivity.
+\end{proof}
+
+\begin{lemma}[Integer coefficients and support, Counting 3.5]
+  \label{lem:av_inverse}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.jantzen, BMSZ.Counting.Continuation.AV.triangular_int, BMSZ.Counting.Continuation.AV.integer_coordinates, BMSZ.Counting.Continuation.AV.Standards.direct_support, BMSZ.Counting.Continuation.AV.Standards.inverse_span, BMSZ.Counting.Continuation.AV.Standards.integer, BMSZ.Counting.Continuation.AV.Standards.jantzen_cast, BMSZ.Counting.Continuation.AV.Standards.expansion, BMSZ.Counting.Continuation.AV.Standards.lemma_3_5}
+  \leanok
+  \uses{lem:av_integral,thm:av_simple_families}
+  The change from the simple to the Verma basis has integral
+  coefficients $a_\Lambda(u,v)$. A nonzero coefficient
+  requires $u^{-1}v\in W(\Lambda)$. At a single regular
+  dominant anchor the proof needs linkage (\#44) and
+  triangularity (\#35).
+\end{lemma}
+\begin{proof}
+  Linkage and the root lattice stabilizer force every
+  constituent of a standard in the right coset to have
+  its label in the same coset. Take the integer span of
+  those standard families and evaluate it at the anchor.
+  Descending induction on triangular rank puts the simple
+  classes of this coset into the image. Regular injectivity
+  lifts the assertion to coherent families.
+\end{proof}
+
+\begin{lemma}[Comparison of Jantzen matrices, Counting 3.6]
+  \label{lem:av_comparison}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.rightAction, BMSZ.Counting.Continuation.AV.Standards.leftCell, BMSZ.Counting.Continuation.AV.Standards.rightCell, BMSZ.Counting.Continuation.AV.Standards.doubleCell, BMSZ.Counting.Continuation.AV.Standards.leftSpan, BMSZ.Counting.Continuation.AV.left_coord, BMSZ.Counting.Continuation.AV.Standards.compare_row, BMSZ.Counting.Continuation.AV.Standards.compare_verma, BMSZ.Counting.Continuation.AV.Standards.compare_simple, BMSZ.Counting.Continuation.AV.Standards.lemma_3_6, BMSZ.Counting.Continuation.AV.Standards.same_left, BMSZ.Counting.Continuation.AV.Standards.integral_cell, BMSZ.Counting.Continuation.AV.Standards.principal, BMSZ.Counting.Continuation.AV.Standards.left_subset, BMSZ.Counting.Continuation.AV.Standards.right_subset}
+  \leanok
+  \uses{lem:av_inverse,lem:av_integral}
+  For $d\in D(\Lambda)$ and $u,v\in W(\Lambda)$ one has
+  $a_\Lambda(du,dv)=a_\Lambda(u,v)$ under the comparison
+  of direct multiplicities in \#46. Every left cell meets
+  the integral summand. The left, right and double cells are
+  those of Definition 3.11, with the right action restricted
+  to the integral group. The left and right cells through
+  each label lie in its double cell.
+\end{lemma}
+\begin{proof}
+  Extend the comparison by zero outside the integral
+  block. On the standards of the integral block the
+  actual left action of $d$ agrees with the permutation
+  $v\mapsto dv$ in the simple basis. The integer span
+  argument extends this equality to each simple of the
+  block. Read its Verma coefficients. Both $d$ and its
+  inverse now give edges in the left cell relation.
+\end{proof}
+
+\begin{lemma}[Evaluation on the wall, Counting 3.15]
+  \label{lem:av_singular}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
+  \leanok
+  \uses{thm:av_simple_families,def:av_composition}
+  For a dominant $\nu$, the simple coherent family indexed
+  by $w$ has value $L(w\nu)$ if $w$ sends the simple
+  stabilizer roots to negative roots and zero otherwise.
+  Here the descent test uses the root convention (3.13 iii).
+\end{lemma}
+\begin{proof}
+  Each simple at the singular character has a unique
+  live lift $v$ by \#47. Read this singular coordinate on
+  every standard family. By \#48 its values are the
+  regular $v$-column, hence this functional is the
+  $v$-coordinate in the simple basis. The values on
+  the simple families are the Kronecker symbols, which
+  proves both alternatives.
+\end{proof}

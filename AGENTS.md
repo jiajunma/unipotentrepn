@@ -25,6 +25,16 @@ user's preferred language for conversation.
   result, checks, remaining gaps, and next step to the user immediately.
   Keep issues open until all parts of their corrected statements are covered.
 
+## Issue-first workflow
+
+Before implementing a proof, port or comparison, open or link the GitHub
+issue that specifies the work. Split a larger argument into independently
+checkable tasks and link their prerequisites to the parent. Give each task
+a source, a precise statement, its intended Lean declaration and completion
+checks. Formalize the statement as part of the decomposition, then solve the
+issue. Record the proof, verified scope, remaining inputs and merged commit
+on that issue. Reuse a matching issue instead of creating a duplicate.
+
 ## Formalization order
 
 Follow these steps for each chain of results, including the coherent
