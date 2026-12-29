@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.DistributionFiltered
 import CombUnipotent.Theory.FinePaperIdeal
 
 /-! # Build the ordinary packet at the chosen Pfaffian value before counting -/
@@ -118,23 +119,25 @@ theorem restricts : k.read.Restricts d.bad (cut k.pfaffian) C brows :=
   fun y ↦ restrict (k.reg y) k.pfaffian k.action (k.det_odd ht) (k.nonzero ht)
     S.add (k.kill y) y.property.irr d.tgt k.closed (k.member _ y.property.irr.1)
 
-include k in
-theorem category (x : L.model.U) : d.p.target.category ∈ D.smoothCategories := by
-  rcases a.stages with ⟨_,hc,_⟩|⟨_,_,_,hd⟩
-  · exact hc
-  obtain ⟨w,_⟩ := (A.Linear.thm_2_12 b.member).2 x
-  obtain ⟨p,_⟩ := hd w
-  exact p.chart.finite
+include ht in
+theorem compare_filtered (x : L.model.U) {w : P.U →₀ ℕ}
+    (hw : d.p.target.Filtration d.bad.π (a.ind x) w) :
+    k.read.trace (T.rep alt sig (a.family.ind (x,a.unit))) = d.p.target.trace (a.ind x) := by
+  obtain ⟨u⟩ := (k.flag x).sequence (k.maximal x)
+    ((k.det _).trans (k.det_odd ht)) (outer_position v (k.odd ht))
+  refine d.bad.select_filtered (LocalAssumptions.characterAdditive _ d.tgt)
+    (outer (k.odd ht)) (k.stable _ (k.det_odd ht)) (projector d.bad d.tgt k.closed)
+    (projector_fixed d.tgt k.closed d.bad) ?_ (k.member _ (a.family.cw _)) hw u
+  intro i
+  exact projector_zero d.tgt k.closed d.bad
+    ((k.stable _ (k.det_odd ht)) _ (d.bad.member i))
+    (simplePull _ (outer_onto _) (d.bad.simple i)) (fun j ↦ k.disjoint ht j i)
 
 include ht in
 theorem compare (x : L.model.U) :
     k.read.trace (T.rep alt sig (a.family.ind (x,a.unit))) = d.p.target.trace (a.ind x) := by
-  obtain ⟨u⟩ := (k.flag x).sequence (k.maximal x)
-    ((k.det _).trans (k.det_odd ht)) (outer_position v (k.odd ht))
-  obtain ⟨w,hw⟩ := a.series x
-  exact d.bad.select d.tgt k.closed (outer (k.odd ht)) (outer_onto _)
-    (k.stable _ (k.det_odd ht)) (k.disjoint ht)
-    (k.category x) (k.member _ (a.family.cw _)) hw.member u (hw.character d.tgt)
+  obtain ⟨_,hw⟩ := a.series x
+  exact k.compare_filtered ht x hw
 
 include ht in
 /-- The precise support assertion, before using the counting inequality. -/
@@ -142,7 +145,7 @@ theorem support (x : L.model.U) {m : P.U →₀ ℕ}
     (hm : d.p.target.Filtration d.bad.π (a.ind x) m) (i : P.U) (hi : i ∈ m.support) :
     Annihilator.ideal (k.pfaffian.d i).d = k.F.left :=
   (cut_iff k.pfaffian i).mp (k.read.support_of_sections d.bad (cut k.pfaffian)
-    d.tgt a.family a.registered (x,a.unit) (k.restricts ht) (k.compare ht x) hm i hi)
+    d.tgt a.family a.registered (x,a.unit) (k.restricts ht) (k.compare_filtered ht x hm) hm i hi)
 
 def models (hc : Connected D (cut k.pfaffian) brows alt sig .I) : PureModels C b d where
   toPureSections := {a with packet := cut k.pfaffian, connected := hc}

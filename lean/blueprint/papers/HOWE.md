@@ -5,6 +5,22 @@ concerns the graph, the dimension of the space of maps and the simple head.
 These are different statements from preservation of finite length and from
 nonvanishing of a particular integral.
 
+## Characters of the ordinary quotient
+
+The [filtered projection proof](../../CombUnipotent/Theory/DistributionFiltered.lean)
+in [#453](https://github.com/jiajunma/unipotentrepn/issues/453) uses just the given
+filtration, stability under pullback, additivity and the two values of the
+projector on simple factor characters. The principal and single-ideal branches
+use this proof. The oriented ordinary section with only a character expansion
+still takes a composition series for its particular quotient. See
+[#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+
+For a full-group family, [the label comparison](../../CombUnipotent/Howe/SeriesMembership.lean)
+in [#468](https://github.com/jiajunma/unipotentrepn/issues/468) retains each
+short exact sequence when every labelled object belongs to the comparison
+category. Applying it requires the series on the tower. It does not supply
+a composition series after restriction to a subgroup.
+
 ## Shared work on main
 
 | Work | Common mathematical object | Responsibility |
@@ -88,6 +104,16 @@ coordinates at every allowed pair, including zero ranks. For a general
 select the covers. The atlas hypothesis identifies the objects in the
 chosen charts. This step still needs a comparison for any independently
 constructed catalog used to prove the packet theorem.
+
+[Issue #436](https://github.com/jiajunma/unipotentrepn/issues/436) uses
+the target equivalence to obtain a [real chart](../../CombUnipotent/Howe/RealChart.lean).
+The [length argument](../../CombUnipotent/Howe/RealLength.lean) transports an
+actual series through the chart in both directions. On each valid entry of
+a catalog with the given atlas comparison, [the representative series](../../CombUnipotent/Howe/ChartLength.lean)
+keeps the chosen top representative. The [identity chart](../../CombUnipotent/Howe/AtlasChart.lean)
+also works at the auxiliary entries of the normalized tower. This does
+not extend the domain of the correspondence. General character spaces
+and the larger generated ambient category still need their own arguments.
 
 ## Results on the native pair
 
@@ -1951,3 +1977,168 @@ generation on the two axes still need to be constructed for
 The equivariant class calculation in
 [#336](https://github.com/jiajunma/unipotentrepn/issues/336)
 is a separate step.
+
+### HW73. Generation at the two unit points
+
+Write $(u,v)$ for the surviving and transverse parameters in
+either order. [Substitution on the axis](../../CombUnipotent/LeviExtension/AxisRetraction.lean)
+sets $v=0$ and fixes $u$. Every polynomial differs from its
+substitution by a multiple of $v$. On a homogeneous input of
+degree $d$ the result is $u^d$ times its value at the unit point.
+
+[Raise the pieces](../../CombUnipotent/LeviExtension/AxisLift.lean)
+of any lift of the $i$th coordinate vector to a common degree $N$
+by multiplying by powers of $u$. In row $j$, multiplying the
+result by $u^{r_j}$ and restricting to the axis gives
+$u^N\delta_{ij}$. Cancel on the zero coordinates. Multiplication
+of the whole vector by $u^{r_i}$ now gives a lift of $u^N e_i$
+modulo the transverse variable.
+[The saturation](../../CombUnipotent/LeviExtension/AxisPoint.lean)
+therefore contains every basis vector of the block, including
+the vacuous case of a zero block. This gives
+[both identifications](../../CombUnipotent/LeviExtension/LatticePoints.lean)
+from the two point conditions.
+
+### HW74. A graded enlargement by finitely many lifts
+
+[Lift a finite compact generating space](../../CombUnipotent/LeviExtension/LiftStages.lean)
+by a linear section and express its basis vectors using a finite
+set of available homogeneous elements. Adjoin them to the initial
+lattice, taking the [smallest stable submodule](../../CombUnipotent/LeviExtension/LiftHull.lean)
+over the full polynomial ring. A second such enlargement is the
+same as adjoining the union of the two sets of lifts.
+[The grading](../../CombUnipotent/LeviExtension/LiftGrading.lean)
+is preserved because both parameters and the scaled Lie operators
+raise degree by one. At $(1,0)$ the image of the new lattice
+contains every stage of the inducing module. It therefore
+[fills every compact coordinate space](../../CombUnipotent/LeviExtension/LiftProjection.lean)
+as soon as the projections commute with evaluation.
+
+### HW75. One lattice on the two axes
+
+[The projection argument](../../CombUnipotent/LeviExtension/LiftAxes.lean)
+and [axes_of_lifts](../../CombUnipotent/LeviExtension/LatticeLifts.lean)
+use the same enlargement for all blocks. Begin with surjectivity
+of the initial lattice at the semisimple point $(0,1)$.
+HW72 and HW73 give a finite compact generating space at the
+inducing parameter. HW74 gives the other point condition at
+$(1,0)$ for the enlarged lattice. The result gives both localized
+isomorphisms and finite length of the inducing fibre.
+This completes the implications of
+[#510](https://github.com/jiajunma/unipotentrepn/issues/510).
+Generation at the first point, evaluation, the differential,
+the compact blocks with their coordinate maps, and the initial
+graded lattice are required from
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+The action of the full compact group and finiteness over
+the algebra of RS20 are tracked in
+[#524](https://github.com/jiajunma/unipotentrepn/issues/524).
+
+### HW76. The scaled Lie algebra on the lattice
+
+For [#524](https://github.com/jiajunma/unipotentrepn/issues/524)
+use the two scalars $t,s$ acting on the actual coefficient module
+$Y$ over $R=\mathbf C[t,s]$. The [operator algebra](../../CombUnipotent/LeviExtension/LiftLieRing.lean)
+inside $\operatorname{End}_R(Y)$ contains multiplication by every
+polynomial. A coefficient submodule stable under $D(x)$ is stable
+under this algebra, by induction on algebra expressions. Thus
+[the span over the operator algebra](../../CombUnipotent/LeviExtension/LiftLieSpan.lean)
+of $A\cup T$ agrees with the minimal enlargement of HW74. For an
+initial finite set $S$, the two enlargements amount to one with
+$S\cup T$. This proves finite generation. When the operator
+parameters are finite dimensional and $[D(x),D(y)]=tD(z)$ for
+some $z$ depending on $x,y$, centrality and
+[RS20](../../CombUnipotent/AC/ReesLieNoetherian.lean) give the
+ascending chain condition on this same module.
+
+### HW77. Finite homogeneous compact translates
+
+Let the compact group act $R$-linearly and preserve each degree.
+For each chosen lift, [extract finitely many actual translates](../../CombUnipotent/LeviExtension/LiftOrbits.lean)
+spanning its orbit and keep the lift as well. This uses only
+finite dimensionality of the orbit spans. The enlarged finite set
+is homogeneous and its complex span is stable. Given an invariant
+initial lattice and covariance of the operators,
+[pullback by a group element](../../CombUnipotent/LeviExtension/LiftCompact.lean)
+preserves the defining conditions of the minimal enlargement.
+Hence the group preserves it, as does every projection taking a
+vector to the complex span of its orbit. The argument uses the
+full action, including components and central sheets.
+
+### HW78. Both punctured maps on the finite family
+
+In [finite_family_of_lifts](../../CombUnipotent/LeviExtension/LatticeFamily.lean)
+first take the lifts of HW75 and then the finite sets of HW77.
+The evaluation image can only increase. Apply the two unit point
+criteria again on every block, and HW76 with the complex Lie
+algebra of the given finite dimensional classical space. This
+proves both punctured bijections on one graded stable enlargement
+finite over the scaled Lie operators. It assumes the compatible
+action, bracket, evaluation, generation of the initial local
+lattice and semisimple point conditions. Construction on the
+normalized induction is in [#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+The comparison of the two classes in
+[#336](https://github.com/jiajunma/unipotentrepn/issues/336)
+also needs the geometric support and the identification of the
+symbol.
+
+### HW79. The lattice on the inducing line
+
+In [#531](https://github.com/jiajunma/unipotentrepn/issues/531)
+take $e:Y\to X$ compatible with the polynomial substitution
+$(t,s)=(1,z)$ followed by localization at zero. It intertwines the
+full compact action and the scaled Lie operators with the given
+actions on $X$. Suppose the latter commute with local scalars and
+$z$ acts injectively. The [localized image](../../CombUnipotent/LeviExtension/LineEvaluation.lean)
+of $A$ is the span of $e(A)$ over $\mathcal O=\mathbf C[z]_{(z)}$.
+This span is stable by the two intertwining identities.
+If $A$ is generated by a finite set $S$, the
+[preimage of any local Lie submodule](../../CombUnipotent/LeviExtension/LineHull.lean)
+containing $e(S)$ is stable under the scaled operators and contains
+$S$. Minimality gives generation of $A_1=\mathcal O e(A)$.
+The [finite compact generating space](../../CombUnipotent/LeviExtension/LineGeneration.lean)
+is the sum of the compact spans taken **inside** $A_1$.
+
+### HW80. The projected columns and the full quotient
+
+Let $\pi$ project onto a free block and $b$ include it, with
+$b\pi(y)$ in the complex span of the translates of $y$.
+Then $b\pi(A)\subset A$. Expanding in the basis gives the
+[local column formula](../../CombUnipotent/LeviExtension/LineColumns.lean)
+$$
+ e(b\pi(y))=\sum_i \pi(y)_i(1,z)\, e(b(e_i)).
+$$
+If every constant section lies in the local span of one such
+block and those sections generate $X$, the local span of $e(Y)$
+is all of $X$ by [block generation](../../CombUnipotent/LeviExtension/LineBlocks.lean).
+Modulo $zX$ coefficients act by their residues. Thus
+[the map to the full quotient](../../CombUnipotent/LeviExtension/LineFibre.lean)
+is onto as a complex map, and it intertwines the Lie operators.
+The auxiliary quotient $A_1/zA_1$ remains separate.
+
+### HW81. Local coordinates on the full fibre
+
+[Evaluation at zero](../../CombUnipotent/LeviExtension/LineResidue.lean)
+extends uniquely to the local ring since the allowed denominators
+have nonzero value. Suppose $d$ is a local coordinate map on $X$
+with $d(e(y))=\pi(y)(1,z)$. The composition with the residue map
+kills $zX$ and [descends to the full fibre](../../CombUnipotent/LeviExtension/LineCoordinates.lean).
+It reads $\pi(y)(1,0)$ on evaluated vectors. If $\pi b$ is the
+identity, applying $b$ to arbitrary constant polynomials proves
+surjectivity, including the empty block.
+
+### HW82. Combining the line and the two axes
+
+[LocalEvaluation.finite_family](../../CombUnipotent/LeviExtension/LineFamily.lean)
+applies HW78 to this lattice, using HW79 for generation,
+HW80 for projected columns and evaluation and HW81 for the actual
+coordinates at the second point. It proves finite length of the
+full fibre and both punctured identifications on one finite
+graded compact enlargement over the scaled operators.
+The assumptions include the compact multiplicities, constant
+sections, grading, covariance and scaled bracket, split block
+maps, and generation of the initial lattice at $(0,1)$.
+The first point is treated in
+[#541](https://github.com/jiajunma/unipotentrepn/issues/541).
+Realization of the family and its symbol on the original
+sections remains part of [#335](https://github.com/jiajunma/unipotentrepn/issues/335).

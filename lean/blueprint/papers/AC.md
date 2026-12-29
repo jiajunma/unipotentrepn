@@ -450,7 +450,7 @@ The [two comparisons](../../CombUnipotent/AC/DeckReduction.lean) let us use the 
 
 ### AC18. The two possible losses
 
-The [small-excess argument](ac/strictness.md) shows in natural language that the two classes of defects below vanish on the top at every good descent. [A single module with two filtrations](ac/strictness.md#k5-a-regular-example-with-both-possible-sources-of-loss) realizes each source of loss separately in the larger regular range.
+The [small-excess argument](ac/strictness.md) treats both classes of defects at every good descent. AC56 proves [elementwise annihilation on the top](../../CombUnipotent/AC/GradedTorsion.lean) for the kernel of the graded comparison in AC03. The [pure class calculation](../../CombUnipotent/AC/WeightedCompare.lean) identifies that map for the given good filtration. The kernel calculation for the image of each power is separate. [A single module with two filtrations](ac/strictness.md#k5-a-regular-example-with-both-possible-sources-of-loss) realizes each source of loss separately in the larger regular range.
 
 For $N=\operatorname{gr}_F M$ put $N_i=(I')^iN/(I')^{i+1}N$, $0\le i<m$, and $U_i=\operatorname{im}(\Theta_c((I')^i N)\to\Theta_c(N))$. Then $U_0=\Theta_c(N)$ and $U_m=0$. Right exactness of tensor and coinvariants gives the canonical surjections
 $$
@@ -542,7 +542,9 @@ Here $I_i,S_i,A_i$ are the integral, smooth and algebraic cycles, and $P_i$ is t
 $$
 \vartheta C'(M)-C(J)= C(\ker q)+C(\ker p)+C(D)+\sum_{i<m} C(D_i).
 $$
-Every term is actual. The cone is pointed, so equality of the endpoints is equivalent to vanishing of each indicated class. This is a test on the chosen top orbits. It does not assert that a kernel supported on the boundary is the zero module.
+Every term is actual. The cone is pointed, so equality of the endpoints is equivalent to vanishing of each indicated class. This is a test on the chosen top orbits. A kernel supported on the boundary may still be a nonzero module.
+
+**Which proof needs which equality.** The direct method [K1–K4a](ac/strictness.md) for [#364](https://github.com/jiajunma/unipotentrepn/issues/364) targets $A_i=P_i$. It handles $D$ and the $D_i$ by the [all-layer test](../../CombUnipotent/AC/TopClass.lean). It leaves $C(\ker p)$ and $C(\ker q)$ undetermined. In the paper route to 10.2, [E4–E6](ac/equality.md#e4-the-smaller-quotient-has-zero-top-class) use the chain of inequalities and an independent lower estimate for the doubled **integral** classes. Once $I_i=P_i$ follows, all four kinds of loss vanish by the preceding formula. Using $A_i=P_i$ as evidence for that lower estimate would leave both analytic kernels unchecked. The short route therefore has no prerequisite on the stronger local equality in #364.
 
 [`Bundles.measurements`](../../CombUnipotent/AC/QuotientLoss.lean) proves this identity for a fixed realization and a power bound on the source symbols. The bound on the target symbols holds on all five independently filtered modules. [`Bundles.quotient_comparison`](../../CombUnipotent/AC/QuotientBound.lean) chooses the positive map before the bounded source. [`Bundles.stage_comparison`](../../CombUnipotent/AC/StageBound.lean) chooses the model and the two vacuum restrictions even before the target partition. The endpoints agree precisely when their rank functions on the full set of target orbits agree, by positivity of each term in [`Bundles.chain`](../../CombUnipotent/AC/ClassLoss.lean).
 
