@@ -807,7 +807,7 @@ For [#351](https://github.com/jiajunma/unipotentrepn/issues/351)
 uses the cycle assignment on the preceding stage, the computed cycle,
 completeness and the unitary input twist. Equality of the selected
 entry identifies the actual oscillator. The assignment follows by
-induction on [the preceding registrations](../../CombUnipotent/Theory/ScopedRows.lean).
+examining the seed or last row of [the preceding registrations](../../CombUnipotent/Theory/ScopedRows.lean).
 This proof uses no cycle or joint conclusion at the current step.
 [The histories of §10](../../CombUnipotent/Howe/History.lean) still
 supply a convenient specialization to integral rows. Its initial
