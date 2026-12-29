@@ -4152,6 +4152,7 @@ import CombUnipotent.Theory.GoodIntegralOscillatorBlocks
 import CombUnipotent.Theory.GoodIntegralOscillatorBuild
 import CombUnipotent.Theory.GoodIntegralOscillatorChange
 import CombUnipotent.Theory.NormalizedOscillator
+import CombUnipotent.Theory.NormalizedComparison
 import CombUnipotent.Theory.OperatorAction
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.GoodIntegralOscillatorChoices
