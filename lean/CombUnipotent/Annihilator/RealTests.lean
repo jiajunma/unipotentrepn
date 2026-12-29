@@ -28,7 +28,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
     [W : BMSZ.LocalAssumptions.WallNumbers Z Q] [D₀ : BMSZ.LocalAssumptions.Duflo Z]
-    [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+    [Tw : BMSZ.LocalAssumptions.Twisting Z]
     (q : Q.Q) (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
 
 /-- Choose a highest weight representative in the integral summand. -/

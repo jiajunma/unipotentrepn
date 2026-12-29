@@ -29,12 +29,12 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
   [PB : BMSZ.LocalAssumptions.OrdinaryBasis R]
   [Gr : BMSZ.LocalAssumptions.GradedTerms R]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+  [Tw : BMSZ.LocalAssumptions.Twisting Z]
   [Ht : BMSZ.LocalAssumptions.OrbitalPolynomials R]
 
 open Flag.Roots
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem in_gamma (u : R.weyl) {d : ℕ} {S : Submodule ℂ (B.h → ℂ)}
     (h : Z.FirstPart P c lam u d S) : S ≤ R.gamma (Z.supportOrbit P c lam u) := by
   obtain ⟨v,hv,p,hp,he⟩ := Z.rotated_witness P c lam u h.2.2.2
@@ -47,7 +47,7 @@ theorem in_gamma (u : R.weyl) {d : ℕ} {S : Submodule ℂ (B.h → ℂ)}
   rw [Z.first_order P c lam u h] at hdeg
   exact hw v⁻¹ _ (Z.matrix_below P c lam u v hv p hdeg)
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem orbit_label (u : R.weyl) {d : ℕ} {S : Submodule ℂ (B.h → ℂ)}
     (h : Z.FirstPart P c lam u d S) :
     Spread.span R.onCartan S = R.gamma (Z.supportOrbit P c lam u) :=
@@ -58,7 +58,7 @@ orbital polynomials. It contains no primitive ideal or support. -/
 def Corresponds (u : R.weyl) (O : D.Orbit) : Prop :=
   ∃ d S, Z.FirstPart P c lam u d S ∧ Spread.span R.onCartan S = R.gamma O
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem corresponds_iff (u : R.weyl) (O : D.Orbit) :
     Z.Corresponds P c lam u O ↔ O = Z.supportOrbit P c lam u := by
   constructor
@@ -68,7 +68,7 @@ theorem corresponds_iff (u : R.weyl) (O : D.Orbit) :
   obtain ⟨S,h⟩ := Z.first_part P c lam u
   exact ⟨_,S,h,Z.orbit_label P c lam u h⟩
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem unique_orbit (u : R.weyl) : ∃! O, Z.Corresponds P c lam u O :=
   ⟨_,(Z.corresponds_iff P c lam u _).mpr rfl,
     fun O h ↦ (Z.corresponds_iff P c lam u O).mp h⟩
