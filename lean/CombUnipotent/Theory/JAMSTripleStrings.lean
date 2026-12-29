@@ -34,4 +34,11 @@ theorem triple_half_coordinates {n : ℕ} {f : BMSZ.Counting.Roots.Family} {V : 
   exact congrArg (fun z : ℂ ↦ (2 : ℂ)⁻¹ • z)
     (BMSZ.Counting.Neutral.row_weight (xs.get j) (e v j) i)
 
+theorem paired_string_spectrum (xs : DualPart) :
+    (xs.flatMap Neutral.spectrum).Perm ((Neutral.values xs).flatMap (fun a ↦ [a, -a]) ++
+      List.replicate (xs.sum % 2) 0) := by
+  unfold Neutral.values
+  rw [List.flatMap_map]
+  exact Neutral.half_neutral xs
+
 end BMSZ.Theory.Paper.JAMS.Family
