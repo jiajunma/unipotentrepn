@@ -996,6 +996,55 @@ images still uses independence, and the general generated-category
 argument requires smooth finite length. The proof on one flag uses
 scalar length bounds and does not require this general length input.
 
+## Detecting the kernel by a dimension lower bound
+
+For [#386](https://github.com/jiajunma/unipotentrepn/issues/386),
+[the dimension test](../../CombUnipotent/Howe/ProjectionBoundary.lean)
+uses the strict boundary inequality on one good filtration. The
+[graded comparison](../../CombUnipotent/Howe/ProjectionPBW.lean) carries
+the growth bound to the same support. The hypothesis
+[quotientLower](../../CombUnipotent/Howe/ProjectionLower.lean)
+concerns every proper two-sided ideal containing the given equations,
+including ideals that have no additional stability.
+
+The [generator comparison](../../CombUnipotent/Howe/ProjectionGenerators.lean)
+and [enveloping comparison](../../CombUnipotent/Howe/ProjectionEnvelope.lean)
+transport the scalar equations. Given a realization for the full row
+on the target sheet, [closed layers](../../CombUnipotent/Howe/ProjectionLayers.lean)
+inherit realizations of finite length. The
+[application](../../CombUnipotent/Howe/ProjectionKernelTest.lean)
+tests the same projection as #316. The
+[two-row application](../../CombUnipotent/Howe/ProjectionTwoLower.lean)
+uses the known singleton and nonvanishing results in the three specified ranges.
+
+Still open are the realization on the full row (#348, #379, #394),
+the actual centers along the history (#173), the lower bound (#386)
+and the general integral coefficient tests (#368). The kernel argument
+does not prove the stable maximal ideal assertion of Lemma 10.8.
+
+## The full invariant images on the Schwartz space
+
+The [Weyl filtration](../../CombUnipotent/Howe/WeylWords.lean) and
+[comparison](../../CombUnipotent/Howe/WeylComparison.lean) for
+[#324](https://github.com/jiajunma/unipotentrepn/issues/324) use
+iterated commutators. For the two positive compact real forms,
+[the fixed algebras](../../CombUnipotent/Howe/WeylActions.lean)
+come from opposite multiplication on the rectangular space.
+
+This gives a second proof of the image equality in
+[O1–O3](ac/oscillator.md). [The two enveloping maps](../../CombUnipotent/Howe/WeylEnvelopes.lean)
+use the original Fock normalization. The [full groups act](../../CombUnipotent/Howe/WeylNatural.lean)
+on the generated algebra. The [polynomial orbit](../../CombUnipotent/Howe/WeylRegular.lean)
+of a common preimage can be [averaged](../../CombUnipotent/Howe/WeylAveraging.lean)
+within the same PBW degree. This keeps both orthogonal components.
+
+The [intersection theorem](../../CombUnipotent/Howe/WeylIntersection.lean)
+and [its Schwartz instance](../../CombUnipotent/Howe/WeylSchwartz.lean)
+compare the quadratic images before any quotient. To use this in #173,
+compare with the real actions in [CenterNative](../../CombUnipotent/Howe/CenterNative.lean)
+and identify the specified center coordinates. The joint highest weight
+tests of #327 concern the eigenvalues of these common operators.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
@@ -1567,3 +1616,80 @@ same linear maps and keeps [the embedding of the finite part](../../CombUnipoten
 Apply this to the [prescribed row characters](../../CombUnipotent/Howe/SignRows.lean)
 on the two given groups. The recursion using these maps is
 [#394](https://github.com/jiajunma/unipotentrepn/issues/394).
+
+### HW52. Full algebraic histories
+
+[The row cover](../../CombUnipotent/Howe/RowCover.lean)
+uses the inverse vacuum root on the compact metaplectic group.
+[AlgebraicHistory](../../CombUnipotent/Howe/AlgebraicHistory.lean)
+starts on the actual line. Each stage realizes the signed full
+polynomial lift with an arbitrary normalized pair. Existence uses
+the native polynomial model. Neither projection is part of this
+recursion.
+
+### HW53. Comparing the chosen arrows
+
+[The signed step](../../CombUnipotent/Howe/SignedHistory.lean)
+retains the formula on every polynomial pure tensor, including
+when the preceding map has a kernel. The [inductive projection](../../CombUnipotent/Howe/HistorySmooth.lean)
+is chosen on the smooth history before choosing any integral
+quotient. [Restriction](../../CombUnipotent/Howe/HistoryRestriction.lean)
+uses the given equivariant open surjection and intersects its
+kernel with the finite part. Both maps are on the same compact
+cover and commute with the differentiated action.
+
+### HW54. The marked class on finite vectors
+
+[Pullback of levels](../../CombUnipotent/Howe/FiniteFiltration.lean)
+and [graded comparison](../../CombUnipotent/Howe/FiniteGraded.lean)
+identify the symbol actions and both sheets of the compact group.
+[The mixed reading](../../CombUnipotent/Howe/FiniteReading.lean)
+computes the entire class on every compatible good filtration.
+[Kernel subtraction](../../CombUnipotent/Howe/FiniteKernel.lean)
+then gives the class of the specified kernel for independent choices
+of filtrations. In [the application to both analytic rows](../../CombUnipotent/Howe/HistoryReading.lean)
+the integral marking is bounded by the smooth marking, which is
+bounded by the painting. The lower estimate stays open in
+[#368](https://github.com/jiajunma/unipotentrepn/issues/368).
+
+### HW55. Markings and twists on the pair modules
+
+[Graded marks](../../CombUnipotent/Howe/GradedMark.lean)
+give the full stabilizer class on the compact lifts. They can be
+transported between vacua for the same matrix action.
+[Continuation to the complex group](../../CombUnipotent/Howe/RecordedRow.lean)
+and filtration independence give the class on every compatible
+filtration of the row module. [Both signs](../../CombUnipotent/Howe/RecordedSigns.lean)
+use the corresponding determinant on the existing graded module.
+
+### HW56. Regular descent on the algebraic history
+
+[The polynomial prediction](../../CombUnipotent/Howe/GradedPrediction.lean)
+takes the marking on the actual graded input. It uses the ordinary
+and quaternionic calculations on all layers of the rank ideal.
+[The quotient bound](../../CombUnipotent/Howe/GradedFull.lean)
+and [the signed row step](../../CombUnipotent/Howe/RecordedStep.lean)
+give a mark below the prediction on the row cover, independently
+of the output of the integral.
+
+### HW57. The algebraic upper estimate
+
+[The initial and small cases](../../CombUnipotent/Howe/RecordedTiny.lean)
+use the concrete initial characters and the zero-variable
+polynomial algebra. The latter has dimension one. The quotient
+maps onto the finite part of a nonzero compact smooth row.
+[Algebraic induction](../../CombUnipotent/Howe/AlgebraicUpper.lean)
+now gives validity and a multiplicity-free marked upper bound on
+every compatible good filtration at all six families.
+
+### HW58. From weak multiplicities to kernel classes
+
+[The projections](../../CombUnipotent/Howe/MarkedProjection.lean)
+compare the marks by effectivity of the kernel in the mixed group.
+[History bounds](../../CombUnipotent/Howe/HistoryBounds.lean)
+order the integral, smooth and polynomial readings below the
+painting. [A weak lower bound on the integral row](../../CombUnipotent/Howe/HistoryWeak.lean)
+forces equality and [zero top classes for both kernels](../../CombUnipotent/Howe/HistoryKernels.lean).
+[#430](https://github.com/jiajunma/unipotentrepn/issues/430)
+concerns how to obtain the lower bound. Injectivity also requires
+a detection argument.

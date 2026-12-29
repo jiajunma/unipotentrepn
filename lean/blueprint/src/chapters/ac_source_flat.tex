@@ -1,0 +1,78 @@
+\chapter{The actual substitution on the source slice}
+\label{chap:ac_source_flat}
+
+Let $V$ denote the source, $W$ the target and $Q,P$ the corresponding
+forms. Write $\mathfrak p'$ for the source slice, $B$ for the polynomial
+algebra on the joint chart and $\beta$ for the chart map to the polarization.
+
+\begin{lemma}[Independent variables on the slice]
+  \label{lem:ac_source_basis}
+  \lean{BMSZ.AC.Affine.Frame, BMSZ.AC.Affine.frameOf}
+  \lean{BMSZ.AC.Affine.linear_apply, BMSZ.AC.Affine.present}
+  \lean{BMSZ.AC.Affine.present_X, BMSZ.AC.Affine.evaluate_present}
+  \lean{BMSZ.AC.Affine.present_injective, BMSZ.AC.Affine.coordinate_sum}
+  \lean{BMSZ.AC.Affine.present_surjective, BMSZ.AC.Affine.basisEquiv}
+  \lean{BMSZ.AC.Affine.basisEquiv_X, BMSZ.AC.Affine.direction_sum}
+  \leanok
+  Let $b_i$ be a basis of $\mathfrak p'$. Extend its coordinate functions
+  to linear forms $\ell_i$ on $\operatorname{End}(V)$.
+  The assignment $X_i\mapsto \ell_i|_{\mathfrak p'}$ identifies
+  $R=\mathbb C[X_i]$ with $\mathbb C[\mathfrak p']$.
+  Every restricted linear coordinate $u$ and its trace direction are the
+  corresponding linear combinations with coefficients $u(b_i)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extension is linear algebra over the ground field. Evaluation at the
+  vector of prescribed coordinates proves injectivity. Expand each
+  ambient linear functional on the basis and pass to the quotient by
+  the ideal vanishing on the slice. This gives every algebra generator
+  and the same expansion for trace directions. The argument includes
+  the empty basis.
+\end{proof}
+
+\begin{proposition}[Moment substitution]
+  \label{prop:ac_source_substitution}
+  \lean{BMSZ.AC.Affine.Frame.substitution, BMSZ.AC.Model.source_atom}
+  \lean{BMSZ.AC.Model.source_eval, BMSZ.AC.Model.substitution_eval}
+  \lean{BMSZ.AC.Model.source_restrict, BMSZ.AC.Model.source_derivative}
+  \leanok
+  Let $m$ be the source moment and let $\varphi:R\to B$ send $X_i$
+  to the polynomial $z\mapsto\ell_i(m(\beta z))$. The composite through
+  the slice gives the original substitution on every ambient polynomial.
+  For each ambient linear coordinate $u$ one has
+  \[
+    \partial_v(u\circ m\circ\beta)(z)=u(d m_{\beta z}(\beta v)).
+  \]
+\end{proposition}
+\begin{proof}
+  \uses{lem:ac_source_basis}
+  \leanok
+  The polarized chart lands in the slice after applying $m$.
+  Evaluate the restricted coordinates on these points and use polynomial
+  extensionality. For the derivative, retain both cross terms of the
+  quadratic polynomial. The adjoint identity of the chart identifies
+  their sum with the differential for the same form $P$.
+\end{proof}
+
+\begin{theorem}[A flat principal neighborhood of a joint point]
+  \label{thm:ac_source_flat}
+  \lean{BMSZ.AC.Model.source_lift, BMSZ.AC.Model.source_dual}
+  \lean{BMSZ.AC.Model.source_flat_at}
+  \leanok
+  Let $x$ be a regular descent parameter to dimension $\dim V$ with
+  $\dim V-\sum_{i>1} x_i\leq 1$ in column notation.
+  Suppose the target moment at $\beta z$ lies in the orbit of shape $x$
+  and the source moment lies in the closure of the descended orbit.
+  There exists $g\in B$ with $g(z)=1$ such that $B_g$ is flat over $R$
+  for the substitution above.
+\end{theorem}
+\begin{proof}
+  \uses{prop:ac_source_substitution, thm:ac_small_excess, thm:ac_principal_flat}
+  \leanok
+  The small excess calculation lifts each $b_j$ through the differential
+  inside the polarization. Lift those vectors through the surjective chart,
+  obtaining $v_j$. The derivatives of $\varphi(X_i)$ along $v_j$ at $z$
+  are $\ell_i(b_j)=\delta_{ij}$. Apply the principal open criterion to
+  these constant directional derivations.
+\end{proof}
