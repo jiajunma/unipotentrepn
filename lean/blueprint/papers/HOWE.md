@@ -2365,3 +2365,83 @@ which replaces the coefficients by polynomials in $q$. The choices
 $L=H_0$ and $L=H$ cover real compact and full Levi covariance.
 The use of this identity on a finite set of generators belongs to
 [#580](https://github.com/jiajunma/unipotentrepn/issues/580).
+
+### HW98. Reading matrix entries over the coefficient algebra
+
+For [#580](https://github.com/jiajunma/unipotentrepn/issues/580),
+[linear forms](../../CombUnipotent/LeviExtension/EffectiveEntry.lean)
+on a matrix space read coefficients after scalar extension.
+[Expanding one factor](../../CombUnipotent/LeviExtension/EffectiveProduct.lean)
+shows that entries of powers lie in the corresponding ideal powers.
+[Specialization](../../CombUnipotent/LeviExtension/EffectiveScalar.lean)
+commutes with reading the entries.
+
+### HW99. A single matrix exponent
+
+[The universal matrix](../../CombUnipotent/LeviExtension/EffectiveUniversal.lean)
+uses a basis and its dual variables. The slice equations imply its
+entry formula in every algebra receiving the effective source ring.
+[uniform_power](../../CombUnipotent/LeviExtension/EffectiveCone.lean)
+uses the nilpotent support theorem and HW98 to kill one power of
+the whole matrix. It allows a nonreduced annihilator quotient,
+the zero module and a zero dimensional source.
+
+### HW100. Extending the split calculation
+
+[Middle inclusion](../../CombUnipotent/LeviExtension/EffectiveLift.lean)
+preserves multiplication and positive powers after scalar extension.
+The [split identity](../../CombUnipotent/LeviExtension/EffectiveSplit.lean)
+uses inverse scalars in the coefficient algebra.
+[Entries in a subalgebra](../../CombUnipotent/LeviExtension/EffectiveColumns.lean)
+are preserved by matrix operations and by
+[variable conjugation](../../CombUnipotent/LeviExtension/EffectiveAction.lean)
+with coefficients in that subalgebra.
+
+### HW101. The total symbol on every layer
+
+[The general recovery formulas](../../CombUnipotent/LeviExtension/EffectiveFamily.lean)
+express the orbit coordinates by the odd power $2n+1$ with the
+inverse parameter, and recover the source by inverse conjugation
+and a linear retraction. [The Witt symbol](../../CombUnipotent/LeviExtension/EffectiveWitt.lean)
+implements the formula on the given compact cover, real plane and
+middle slice. This proves the matrix identity of
+[CF1](ac/compact-generation.md#cf1-the-effective-matrix)
+before taking any scalar characters.
+
+### HW102. The two coefficient algebras
+
+A [finite list](../../CombUnipotent/LeviExtension/EffectiveTarget.lean)
+of dual basis coordinates and the two scalar parameters generates
+the target algebra $T$. [Adjoining regular coefficients](../../CombUnipotent/LeviExtension/EffectiveRegular.lean)
+from $A$ gives a Noetherian algebra $B$ of scalar functions.
+This uses finite type of $A$ and $T$ and permits arbitrary relations.
+
+### HW103. Finitely many functions from the given subspace
+
+[Regular vector values](../../CombUnipotent/LeviExtension/EffectiveAmbient.lean)
+mean the $A$-span of constants. When $B$ contains all constants
+and the value module is finite over its coefficient ring, its
+constants have finite $B$-span. The same holds for the span
+of any family of regular functions. [The finite choice](../../CombUnipotent/LeviExtension/EffectiveChoice.lean)
+takes generators from that very family.
+
+### HW104. Descent to the target
+
+[The two spans](../../CombUnipotent/LeviExtension/EffectiveSpan.lean)
+can be ordered with the scalar coefficients from $A$ on the outside.
+[The mean of HW97](../../CombUnipotent/LeviExtension/EffectiveMean.lean)
+then replaces them by orbit coordinates. If $T$ contains these,
+[the finite list](../../CombUnipotent/LeviExtension/EffectiveFinite.lean)
+generates over $T$. This applies to any stable space with an
+injective common covariance law on the real compact Levi.
+
+### HW105. Finite generation on the semisimple axis
+
+For the [given classical cover](../../CombUnipotent/LeviExtension/EffectiveOrbit.lean)
+the inverse conjugation coefficients are regular and the
+bilinear entries of the recovered grading give all orbit
+coefficients. [The source variables](../../CombUnipotent/LeviExtension/EffectiveSource.lean)
+are constants in $B$ by HW101. If these and the two parameters
+generate the scalar algebra, [semisimple_symbol_finite](../../CombUnipotent/LeviExtension/EffectiveTheorem.lean)
+proves [CF3](ac/compact-generation.md#cf3-a-finite-set-of-covariant-generators)
+on the whole effective module for [#580](https://github.com/jiajunma/unipotentrepn/issues/580).

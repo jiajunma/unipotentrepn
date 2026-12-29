@@ -4596,3 +4596,281 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   $g$ and multiplication by $s$ on $M$ are injective.
   Apply the preceding lemma with $r=n+1$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_residue_sum_length}
+  \lean{BMSZ.Orbit.Eigenflag.residue_local_length}
+  \lean{BMSZ.Orbit.Eigenflag.residue_sum_length}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_length, BMSZ.Orbit.Eigenflag.scalar_length_of_quotient}
+  \leanok
+  \uses{lem:eigenflag_cokernel_length,thm:ac_class_at_point}
+  If $\mathfrak p$ is a prime ideal of $A$, the length of
+  $(A/\mathfrak p)^r$ at $\mathfrak p$ is $r$.
+  One can compute the localized length of $M/sM$ using
+  any surjective $A$-linear map with kernel $sM$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Localization of $A/\mathfrak p$ is the quotient of the
+  local ring by its maximal ideal, a simple module.
+  Split off one coordinate at a time and use additivity.
+  The second assertion follows by localizing the isomorphism
+  of the quotient with the target.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.graph_product_quotient}
+  \lean{BMSZ.Orbit.Eigenflag.graph_product_length}
+  \lean{BMSZ.Orbit.Eigenflag.graph_special_length}
+  \leanok
+  \uses{thm:eigenflag_lattice_length,lem:eigenflag_residue_sum_length}
+  Let $v:A\hookrightarrow D^I$ be a family of $r$ graphs
+  over a domain $D$, with $s$ mapping to the same nonzero
+  $t$ in each component and $t^nD^I\subseteq v(A)$.
+  If each component induces the same isomorphism
+  $A/\mathfrak p\simeq D/(t)$ for a prime $\mathfrak p$,
+  then the length of $A/(s)$ at $\mathfrak p$ is $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Number the components and give the product its $A$-module
+  structure through $v$. Follow reduction modulo $t$ by
+  the inverse of the common isomorphism on each factor.
+  Equality of the residue maps makes this an $A$-linear
+  surjection onto $(A/\mathfrak p)^r$ with kernel $sD^I$.
+  Multiplication by $s$ on the product is injective.
+  Apply the lattice theorem to $v$, and then the length
+  calculation for the sum of residue modules.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_local_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.special_length, BMSZ.Orbit.Eigenflag.series_special_length, BMSZ.Orbit.Eigenflag.local_special_length}
+  \leanok
+  \uses{thm:eigenflag_count,thm:eigenflag_local_reduced_fibre,lem:eigenflag_graph_special_length}
+  Suppose $k>0$ and $k\ge c'_2$. At a top matrix with
+  the corrected induced columns, the full scalar fibre
+  $\widehat Z/(s)$ has generic length two if $k-c'_1$ is
+  positive odd in orthogonal type or $c'_1-k$ is positive
+  odd in symplectic type. In all other cases the length is one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the prime $\sqrt{(s)}$ computed above. In the series
+  rings the image of the given scalar polynomial is a
+  variable, hence nonzero. The common identification of
+  reductions and the uniform denominator bound allow us to
+  apply the graph length lemma. Its index set consists of
+  exactly the flags classified at the top matrix. The count
+  gives the formula for the full isometry group.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_empty_image}
+  \lean{BMSZ.Orbit.Eigenflag.ranks_one_zero, BMSZ.Orbit.Eigenflag.empty_incidence, BMSZ.Orbit.Eigenflag.empty_image}
+  \leanok
+  \uses{lem:eigenflag_rank,thm:eigenflag_central_locus_tangent}
+  When $k=0$ and $c'_2=0$, the top matrix is zero, the
+  only plane is zero and the projected image is the scalar
+  line, including in ambient dimension zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  All columns after the first vanish by monotonicity.
+  A plane of dimension zero is zero, so its two end terms
+  in the lost rank formula vanish. The residual rank bound
+  in degree one now forces the whole matrix to be zero.
+  The top point belongs to the central incidence image by
+  attainment. Its flag satisfies the same equations for
+  every scalar since the eigenvalue condition is vacuous.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_empty_ring}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_line, BMSZ.Orbit.Eigenflag.scalar_line_eval, BMSZ.Orbit.Eigenflag.scalar_line_X, BMSZ.Orbit.Eigenflag.scalar_line_surjective, BMSZ.Orbit.Eigenflag.empty_equations}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_line_quotient, BMSZ.Orbit.Eigenflag.empty_ring}
+  \leanok
+  \uses{lem:eigenflag_empty_image,lem:eigenflag_slice_kernel}
+  In any centred linear coordinates the image algebra is
+  $\mathbf C[t]$, the given scalar polynomial maps to $t$
+  and the origin ideal maps to $(t)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the coordinates of $(0,1)$ times $t$.
+  The scalar maps to $t$ by evaluation, so restriction is
+  surjective. A polynomial in one variable vanishing at all
+  complex numbers is zero. The kernel is therefore the full
+  vanishing ideal of the incidence image. Membership in the
+  variable ideal on both sides means vanishing at zero.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_empty_completion}
+  \lean{BMSZ.Orbit.Eigenflag.agrees_mod_powers.pre_equiv, BMSZ.Orbit.Eigenflag.complete_polynomial_model}
+  \lean{BMSZ.Orbit.Eigenflag.empty_completion, BMSZ.Orbit.Eigenflag.empty_planes}
+  \leanok
+  \uses{lem:eigenflag_empty_ring,lem:eigenflag_compare_powers,cor:eigenflag_completed_chart}
+  The completed image in this case is $\mathbf C[[t]]$,
+  carrying the original scalar to the variable of order one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A pointed change of presentation transfers the comparison
+  modulo each power by mapping the powers of the point
+  ideals onto one another. Apply the completion criterion
+  to expansion of the polynomial presentation at zero.
+  The monomial $t$ has degree one and coefficient one.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_top_specialization}
+  \lean{BMSZ.Orbit.Eigenflag.empty_branch, BMSZ.Orbit.Eigenflag.empty_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.empty_exceptional, BMSZ.Orbit.Eigenflag.top_specialization}
+  \leanok
+  \uses{lem:eigenflag_empty_completion,thm:eigenflag_local_branches,thm:eigenflag_local_special_length,thm:eigenflag_middle}
+  For the full isometry group and every $k\ge c'_2$,
+  use the collapse after adjoining two columns of height
+  $k$. At a matrix with these columns, the number of
+  central flags, the number of minimal primes of the completed
+  image and the generic length of its scalar fibre coincide.
+  They are two exactly in the two cases of
+  Theorem~\ref{thm:eigenflag_local_special_length}, and one
+  elsewhere.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At $k=0$ the completed projection is an isomorphism
+  indexed by the unique zero plane. Use the graph criterion
+  with denominator exponent zero. The common restriction is
+  automatic and the length lemma gives one. The symplectic
+  parity condition makes $c'_1$ even when $c'_2=0$, so neither
+  exception occurs. For $k>0$ the general collapse has the
+  same ranks as the three-column calculation. Apply the
+  positive-column count and length theorems.
+\end{proof}
+
+\section{The symmetric locus of the completed family}
+\label{sec:eigenflag_symmetric_locus}
+
+\begin{lemma}
+  \label{lem:eigenflag_incident_eigenspaces}
+  \lean{BMSZ.Orbit.Eigenflag.incidence.eigenspace_eq, BMSZ.Orbit.Eigenflag.incidence.shift_range, BMSZ.Orbit.Eigenflag.incidence.negative_dimension}
+  \leanok
+  \uses{lem:eigenflag_plane_operator}
+  At a nonzero scalar $s$, every incident plane $P$ is
+  the whole $s$-eigenspace. The image of $Y+s$ equals
+  $P^\perp$, and the $-s$-eigenspace has dimension $k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $Y^n(Y+s)$ lies in $P$ for $n$ the number
+  of middle columns. Every $s$-eigenvector is multiplied
+  by the nonzero number $2s^{n+1}$. Skewness and
+  nondegeneracy identify the perpendicular of the image
+  of $Y+s$ with the $s$-eigenspace. Take perpendiculars
+  again and use rank-nullity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_opposite_residual}
+  \lean{BMSZ.Orbit.Eigenflag.eigen_residual_rank, BMSZ.Orbit.Eigenflag.negative_eigen, BMSZ.Orbit.Eigenflag.negative_null, BMSZ.Orbit.Eigenflag.incidence.negative_residual_rank}
+  \lean{BMSZ.Orbit.Eigenflag.map_neg_power, BMSZ.Orbit.Eigenflag.residual_neg, BMSZ.Orbit.Eigenflag.incidence.negate}
+  \leanok
+  \uses{lem:eigenflag_incident_eigenspaces,lem:eigenflag_rank}
+  For $s\ne0$ both eigenplanes are null and give the same
+  residual ranks at every power. Negating the matrix
+  preserves the projected incidence at every scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Skewness makes each eigenspace for a nonzero eigenvalue
+  null. Every power acts invertibly on each plane, so both
+  intersection terms in the rank loss formula are the
+  entire plane. Subtract $2k$ in either case. Negation
+  does not change the images of the powers on a subspace.
+  Choose the opposite plane at $s\ne0$ and the original
+  plane at $s=0$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan_image}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_isometry, BMSZ.Orbit.Eigenflag.incidence.cartan, BMSZ.Orbit.Eigenflag.incidence.minus_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_matrix, BMSZ.Orbit.Eigenflag.cartan_base, BMSZ.Orbit.Eigenflag.cartan_matrix_apply, BMSZ.Orbit.Eigenflag.cartan_matrix_sq, BMSZ.Orbit.Eigenflag.cartan_base_sq, BMSZ.Orbit.Eigenflag.cartan_fixed_iff, BMSZ.Orbit.Eigenflag.cartan_translate, BMSZ.Orbit.Eigenflag.cartan_image_preserves, BMSZ.Orbit.Eigenflag.cartan_image_invariant}
+  \leanok
+  \uses{lem:eigenflag_opposite_residual,lem:eigenflag_moving_incidence}
+  At a centre $T\in\mathfrak p$, the involution
+  $\iota(A,s)=(-\theta A,s)$ preserves the entire projected
+  image in centred coordinates. Its fixed ambient space is
+  $\mathfrak p\times\mathbf C$. For $s\ne0$ the transformed
+  plane is $L$ applied to the opposite eigenplane.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The operator $L$ is an isometry with inverse $dL$ and
+  acts on endomorphisms by $\theta$. Transport the incidence
+  by $L$ and apply negation. Since $-\theta T=T$, translation
+  to the given centre commutes with the involution. Apply the
+  inclusion twice to obtain equality. The fixed space is
+  given by $\theta A=-A$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cartan_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_polynomial, BMSZ.Orbit.Eigenflag.cartan_polynomial_eval, BMSZ.Orbit.Eigenflag.cartan_polynomial_sq, BMSZ.Orbit.Eigenflag.cartan_polynomial_scalar, BMSZ.Orbit.Eigenflag.cartan_polynomial_point, BMSZ.Orbit.Eigenflag.cartan_polynomial_image}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_ordinary}
+  \leanok
+  \uses{thm:eigenflag_cartan_image,lem:eigenflag_linear_model}
+  Pullback by $\iota$ is an involution of the ambient
+  polynomial algebra. It descends to the projected image
+  algebra, preserves the point ideal and fixes any polynomial
+  giving the original scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the coordinate polynomials of the linear map.
+  Evaluation of the result is evaluation at the transformed
+  point. Thus two substitutions give the original polynomial,
+  by polynomial identity over $\mathbf C$. The scalar and
+  the origin are fixed. Invariance of the full image implies
+  preservation of its vanishing ideal. Taking the quotient
+  gives the assertion.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_complete_involution}
+  \lean{BMSZ.Orbit.Eigenflag.complete_involution}
+  \lean{BMSZ.Orbit.Eigenflag.comap_involutive, BMSZ.Orbit.Eigenflag.comap_minimal, BMSZ.Orbit.Eigenflag.minimal_permutation}
+  \leanok
+  \uses{lem:eigenflag_compare_powers,lem:eigenflag_finite_contraction}
+  An algebra involution preserving an ideal extends to
+  the adic completion. An involution of a commutative ring
+  gives an involutive permutation of its minimal primes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the compatible maps on all residues. Applying the
+  lifted map twice fixes every residue and therefore every
+  completed element. Contraction of ideals along the
+  involution preserves inclusion and primality. It is its
+  own inverse, hence preserves minimality.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_action, BMSZ.Orbit.Eigenflag.cartan_action.scalar, BMSZ.Orbit.Eigenflag.completed_cartan}
+  \leanok
+  \uses{lem:eigenflag_cartan_polynomial,lem:eigenflag_complete_involution}
+  The completed image at $T\in\mathfrak p$ has a complex
+  algebra involution acting by $\iota$ on polynomial classes,
+  fixing the original scalar and permuting the minimal primes
+  by contraction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding lemma to the point ideal in the
+  projected algebra. The value on ordinary classes follows
+  from the residue construction. In particular the scalar
+  is fixed. Take the permutation on the completed ring.
+\end{proof}
