@@ -110,6 +110,17 @@ against the published theorems through GX27, the eight analytic chapters
 The expanded unit and matrix import graph required a joint check.
 The checks are restricted to these imports.
 
+At f4b823ed63e7, job 4888678 checked every one of the 400 original
+propositions against its published theorem, including the final corner
+and quotient chain. The reader checked 546 declarations and 66 tags in
+eight analytic chapters. The axiom audit covered the 195 imported
+modules (5323 declarations, including 4073 theorems). Job 4888677
+compared all 37 fresh batches (429 targets) with no source changes.
+The final chain changes the import roots. Job 4888679 matched the 101
+new analytic modules to the reviewed sources and found all 9604 library
+modules reachable in the static import graph for that revision.
+The library-wide check only concerns import coverage.
+
 The GX batches record 400 further theorems and 29 definitions.
 Each revision contains the exact replayed modules. The verification
 used private snapshots so that publication could separate proof bodies
