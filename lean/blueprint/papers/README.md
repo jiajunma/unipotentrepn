@@ -40,9 +40,22 @@
 - P1 跟进 AH 的振子模型、GE 的稳定子和轨道几何、TY 的 A 型。P2 的 RF 用于 A-2.2 的一般实形，EE 单列图例核验。
 - 输入缩写中 HC、HOWE、DPS 指实群结构和 Harish-Chandra 理论、Howe 对应、退化主系列。CW、OSC、PAR、CLIFF 分别指光滑表示范畴、振子、抛物诱导、Clifford 理论。CELL、PRIM、FILT、BUNDLE、SV、AG 指胞腔与计数、原始理想、好滤过、齐性丛、Schmid–Vilonen、代数几何。MODEL 指必须构造的具体模型，TYPEA 与 RF 分别指 A 型及一般实形的额外定理。
 
-## 编号复核
+## 重建编号表
 
-页码表由 JAMS 与 Counting v4 的 PDF 逐项定位。当前完成 JAMS 的 139 项范围核对，C 的编号已登记，证据整理中。以下为 PDF 的 SHA-256。
+在 Lean 项目下运行，集群上使用已装入本地工具链的 Slurm 节点。两种文本提取各自保留分页，同页同编号、同种类的重复行只取首次。四个跨页引文在程序中显式排除。程序检查编号顺序、分类和页码相同。数学内容由逐条审阅确定。
+
+```bash
+work=$(mktemp -d)
+for mode in layout raw
+do
+  pdftotext "-$mode" ../papers/BMSZ_construction_unitarity.pdf "$work/A.$mode"
+  pdftotext "-$mode" ../papers/BMSZ_counting_reduction_v4.pdf "$work/C.$mode"
+done
+lean --run blueprint/papers/Headings.lean "$work"/{A.layout,A.raw,C.layout,C.raw} "$work/result.tsv"
+diff -u blueprint/papers/headings.tsv "$work/result.tsv"
+```
+
+PDF 的 SHA-256 分别为
 
 - A `7e8ca1d514d59edce5699dc156dda47280839637f5d0b2c18651d68b1ffda1c9`
 - C `1394994203fb811e0be4927614fd776945c8b47de46094a8ad1ea47828ba5e8f`
