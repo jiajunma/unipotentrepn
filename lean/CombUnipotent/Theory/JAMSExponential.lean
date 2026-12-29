@@ -59,4 +59,19 @@ theorem linear_full_matrix {n : ℕ} (x : Mat n) :
   change xᵀ * Family.linear.gram n = Family.linear.gram n * (-x)
   rw [hg, mul_zero, zero_mul]
 
+theorem exp_preserves_gram {f : Family} {n : ℕ} (x : f.Lie n) :
+    (unitExp x.val).valᵀ * f.gram n * (unitExp x.val).val = f.gram n := by
+  letI : NormedAlgebra ℚ (Mat n) := NormedAlgebra.restrictScalars ℚ ℂ (Mat n)
+  have hx := x.property
+  rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule] at hx
+  change x.valᵀ * f.gram n = f.gram n * (-x.val) at hx
+  have h : SemiconjBy (f.gram n) x.val (-x.valᵀ) := by
+    change f.gram n * x.val = (-x.valᵀ) * f.gram n
+    rw [neg_mul, hx, mul_neg, neg_neg]
+  have he := h.exp_neg_mul_mul_exp_eq_self
+  rw [neg_neg] at he
+  change (NormedSpace.exp x.val)ᵀ * f.gram n * NormedSpace.exp x.val = f.gram n
+  rw [← Matrix.exp_transpose x.val]
+  exact he
+
 end BMSZ.Theory.Paper.JAMS.Family
