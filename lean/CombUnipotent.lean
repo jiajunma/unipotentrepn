@@ -2189,6 +2189,7 @@ import CombUnipotent.Theory.PaperClasses
 import CombUnipotent.Theory.PaperRepresentatives
 import CombUnipotent.Theory.PaperRow
 import CombUnipotent.Theory.PaperTheorem
+import CombUnipotent.Theory.JAMSUnitarity
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
