@@ -1595,3 +1595,69 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   one. For a single source column of height two the deficit
   is one. Apply Theorem~\ref{thm:eigenflag_count}.
 \end{proof}
+
+\subsection{The normalized grading on the two complex flags}
+\begin{lemma}
+  \label{lem:eigenflag_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_image, BMSZ.Orbit.Eigenflag.cartan_square, BMSZ.Orbit.Eigenflag.graded_level, BMSZ.Orbit.Eigenflag.gap_multiplier}
+  \lean{BMSZ.Orbit.Eigenflag.graded_orthogonal, BMSZ.Orbit.Eigenflag.cartan_pair, BMSZ.Orbit.Eigenflag.cartan_dim, BMSZ.Orbit.Eigenflag.cartan_flag}
+  \leanok
+  \uses{thm:eigenflag_middle,lem:eigenflag_level_form}
+  Let $x\in\mathfrak p$ have the induced shape.
+  Write $L=\alpha S$ with $\alpha=1$ for $\eta=1$ and
+  $\alpha=i$ for $\eta=-1$. The action of $L$ on admissible
+  planes is an involution. The multiplier of $S$ on the
+  pairing of the exceptional layer is $\eta(-1)^j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar $\alpha$ is nonzero, so $LP=SP$ and
+  $L(LP)=P$. The identity $Sx^j=(-1)^jx^j S$
+  preserves the filtration $D_{j+1}$ and gives the
+  factor $(-1)^j$ in the pairing. The identity
+  $B(Su,Sv)=\eta B(u,v)$ supplies the other factor
+  and carries $P^\perp$ to $(SP)^\perp$. A lift $v$
+  for $u=x^jv$ therefore gives the lift $(-1)^j Sv$ for
+  $Su$. Theorem~\ref{thm:eigenflag_middle} applies.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_grades}
+  \lean{BMSZ.Orbit.Eigenflag.graded_end, BMSZ.Orbit.Eigenflag.end_project, BMSZ.Orbit.Eigenflag.graded_column, BMSZ.Orbit.Eigenflag.gap_grades}
+  \lean{BMSZ.Orbit.Eigenflag.split_sign, BMSZ.Orbit.Eigenflag.grade_absent, BMSZ.Orbit.Eigenflag.cartan_scalar, BMSZ.Orbit.Eigenflag.split_of_moved}
+  \leanok
+  \uses{lem:eigenflag_cartan,cor:eigenflag_gap}
+  If $L$ moves a flag in the exceptional fibre, the two
+  bottom sign dimensions of length $j+1$ are $(1,1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split each level by $u\mapsto (u\pm Su)/2$. The dimensions
+  of the two primitive pieces sum to the column difference,
+  which is two. If sign $a$ is absent, $u+aSu$ belongs to
+  $D_{j+2}$ for all $u\in D_{j+1}$. Every intermediate plane
+  is then stable. For a moved flag both dimensions must be
+  positive, which determines them.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_split}
+  \lean{BMSZ.Orbit.Eigenflag.stable_sign, BMSZ.Orbit.Eigenflag.sign_in_plane, BMSZ.Orbit.Eigenflag.sign_not_null, BMSZ.Orbit.Eigenflag.moved_of_split}
+  \leanok
+  \uses{lem:eigenflag_grades,lem:eigenflag_level_form,lem:mark_probe}
+  If the level pairing is symmetric, $S$ has multiplier one
+  and the bottom dimensions are $(1,1)$, then $L$ interchanges
+  the two flags.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $P$ is stable. Project a generator of $P/D_{j+2}$
+  to its signs. At least one component survives, say of
+  sign $a$. Since its primitive space has dimension one,
+  every bottom vector of that sign lies in $P$ after adding
+  a vector from $D_{j+2}\subseteq P$. The equalities
+  $\epsilon=\eta=(-1)^j$ allow us to apply
+  Lemma~\ref{lem:mark_probe}. It supplies a vector $v$
+  with $x^jv$ of sign $a$ in the level and $B(v,x^jv)\ne0$.
+  This contradicts the null condition on $P$.
+\end{proof}
