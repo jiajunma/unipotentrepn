@@ -7495,6 +7495,7 @@ import CombUnipotent.AC.TraceFiltration
 import CombUnipotent.AC.TraceRelations
 import CombUnipotent.AC.RelativeModel
 import CombUnipotent.AC.RelativeKernel
+import CombUnipotent.AC.LaurentEquiv
 import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
 import CombUnipotent.AC.SignatureBounds
