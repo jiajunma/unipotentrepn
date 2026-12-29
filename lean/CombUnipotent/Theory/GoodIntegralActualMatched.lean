@@ -16,7 +16,7 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open OscillatorChoice.Rallis
 
@@ -45,32 +45,32 @@ theorem restore_matched {E : LocalData} (a : LocalAssumptions (omitExpansions E)
   {a with expansions := fun R hR ↦ R.of_matched (v R hR)}
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-    (c : CycleDataAt b t h) (w : ClassicalAt b t h)
-    (r : FactorModels (ordinaryList b t h c w))
+    (c : CycleDataAt b hAtlas t h) (w : ClassicalAt b hAtlas t h)
+    (r : FactorModels (ordinaryList b hAtlas t h c w))
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-def ordinaryInputs := omitExpansions (omitLengths (expansionList b t h c w r))
+def ordinaryInputs := omitExpansions (omitLengths (expansionList b hAtlas t h c w r))
 
 theorem ordinary_empty :
-    (ordinaryInputs b t h c w r).expansionModels = ∅ ∧
-    (ordinaryInputs b t h c w r).scalarSeries = ∅ ∧
-    (ordinaryInputs b t h c w r).germs = ∅ ∧
-    (ordinaryInputs b t h c w r).siegel = ∅ := ⟨rfl,rfl,rfl,rfl⟩
+    (ordinaryInputs b hAtlas t h c w r).expansionModels = ∅ ∧
+    (ordinaryInputs b hAtlas t h c w r).scalarSeries = ∅ ∧
+    (ordinaryInputs b hAtlas t h c w r).germs = ∅ ∧
+    (ordinaryInputs b hAtlas t h c w r).siegel = ∅ := ⟨rfl,rfl,rfl,rfl⟩
 
-variable [a : LocalAssumptions (ordinaryInputs b t h c w r)]
-    (v : ∀ R ∈ flagGerms b t h c w, R.Matched)
-    (g : Edges (expansionList b t h c w r))
+variable [a : LocalAssumptions (ordinaryInputs b hAtlas t h c w r)]
+    (v : ∀ R ∈ flagGerms b hAtlas t h c w, R.Matched)
+    (g : Edges (expansionList b hAtlas t h c w r))
 
 include a v g in
-theorem from_matched : LocalAssumptions (combinedList b t h c) :=
-  from_expansions b t h c w r
-    (restore_matched (E := omitLengths (expansionList b t h c w r)) a v)
+theorem from_matched : LocalAssumptions (combinedList b hAtlas t h c) :=
+  from_expansions b hAtlas t h c w r
+    (restore_matched (E := omitLengths (expansionList b hAtlas t h c w r)) a v)
     g
 
 theorem theorem_2_1_at_matched (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := from_matched b t h c w r v g)) :
-    Application b t h c hz d (localProof := from_matched b t h c w r v g) :=
-  theorem_2_1_at b t h c hz d (localProof := from_matched b t h c w r v g)
+    (d : AtOrbit b hAtlas t h c q z (localProof := from_matched b hAtlas t h c w r v g)) :
+    Application b hAtlas t h c hz d (localProof := from_matched b hAtlas t h c w r v g) :=
+  theorem_2_1_at b hAtlas t h c hz d (localProof := from_matched b hAtlas t h c w r v g)
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -13,34 +13,34 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-  (c : CharacterCycles b t h F)
+  (c : CharacterCycles b hAtlas t h F)
 open WavefrontRow.Incidence.Germs
 
-variable (w : TestSystems b t h F)
+variable (w : TestSystems b hAtlas t h F)
 
 /-- The same Haar decomposition works at every natural character
 of a fixed flag. The filtration and the real cycles do not appear. -/
 def CompactTraces : Prop :=
-  ∀ z : Available b t h F, ∃ μ : ProductMeasure (F z.val).u (w z),
-    ∀ j, SmoothTraces (base b t h F z.val) (F z.val).u z.prop (w z) μ j
+  ∀ z : Available b hAtlas t h F, ∃ μ : ProductMeasure (F z.val).u (w z),
+    ∀ j, SmoothTraces (base b hAtlas t h F z.val) (F z.val).u z.prop (w z) μ j
 
-theorem induced_formula (tr : CompactTraces b t h F w)
-    (R : ScopedCharacter) (hr : R ∈ germSet b t h F c w) : R.p.Formula := by
+theorem induced_formula (tr : CompactTraces b hAtlas t h F w)
+    (R : ScopedCharacter) (hr : R ∈ germSet b hAtlas t h F c w) : R.p.Formula := by
   obtain ⟨z,f,rfl⟩ := hr
   obtain ⟨μ,hμ⟩ := tr z
-  exact row_formula (base b t h F z.val) (F z.val).u z.prop (w z) μ f
+  exact row_formula (base b hAtlas t h F z.val) (F z.val).u z.prop (w z) μ f
     (c.source z) (c.target z) ((forms b).covers z.val.p.tail)
     ((forms b).cycles z.val.p.tail) hμ
 
-theorem family_of_traces (tr : CompactTraces b t h F w)
-    (sv : ∀ R ∈ germSet b t h F c w, R.J.SchmidVilonen)
-    (ordinary : ∀ R ∈ germSet b t h F c w, R.Ordinary) :
-    LocalAssumptions (familyList b t h F c) :=
-  family_of_germs b t h F c w sv ordinary (induced_formula b t h F c w tr)
+theorem family_of_traces (tr : CompactTraces b hAtlas t h F w)
+    (sv : ∀ R ∈ germSet b hAtlas t h F c w, R.J.SchmidVilonen)
+    (ordinary : ∀ R ∈ germSet b hAtlas t h F c w, R.Ordinary) :
+    LocalAssumptions (familyList b hAtlas t h F c) :=
+  family_of_germs b hAtlas t h F c w sv ordinary (induced_formula b hAtlas t h F c w tr)
 
 end BMSZ.Theory.GoodIntegral.Actual

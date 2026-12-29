@@ -1,4 +1,4 @@
-import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryPair
+import CombUnipotent.Theory.GoodCoinvariantJoint
 import CombUnipotent.Analysis.IntegralTenJoint
 import CombUnipotent.Theory.InducedUnitaryHilbert
 
