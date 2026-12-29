@@ -5335,3 +5335,8 @@ import CombUnipotent.Orbit.ParabolicPermitted
 import CombUnipotent.Orbit.ParabolicSmallCorner
 import CombUnipotent.Orbit.ParabolicPlaneGraph
 import CombUnipotent.Orbit.ParabolicSmall
+import CombUnipotent.Homogeneous.Regular
+import CombUnipotent.Homogeneous.Datum
+import CombUnipotent.Homogeneous.Associated
+import CombUnipotent.Homogeneous.Transport
+import CombUnipotent.Homogeneous.Sequences
