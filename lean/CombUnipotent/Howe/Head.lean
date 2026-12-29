@@ -1,13 +1,13 @@
 import CombUnipotent.Howe.Chains
-import CombUnipotent.Howe.Finite
+import CombUnipotent.Analysis.NativeClosure
 import CombUnipotent.Howe.Joint
 
 /-!
 # The simple head and the positive quotient of JAMS Theorem 10.9
 
 Uniqueness on the full lift follows from the joint statement alone.
-Existence uses the length of the full lift and its nonvanishing. Positivity
-of an open quotient only requires length on that quotient.
+The native closure theorem supplies the length of the full lift.
+It also gives finite length on each Hausdorff open joint image.
 -/
 
 noncomputable section
@@ -28,19 +28,29 @@ theorem head_of_joint (j : JointHowe P.ω π) (m : CasselmanWallach P.target (fu
   exact m.simple_head (full_howe j)
 
 include a s in
-theorem CompactLayers.head (D : P.CompactLayers) (h : P.ThetaLength)
+theorem CompactLayers.head (D : P.CompactLayers)
     [Nontrivial (LiftSpace P.ω π)] :
     ∃! M : Invariant (full P.ω π), MaximalIn (whole (full P.ω π)) M :=
-  head_of_joint (D.joint a s) (P.full_of_closure (P.closure_iff_length.mpr h) a)
+  head_of_joint (D.joint a s) (P.full_casselmanWallach a)
 
 include a s in
 theorem head_zero (hz : S.sig.dim = 0 ∨ A.sig.dim = 0) [Nontrivial (LiftSpace P.ω π)] :
     ∃! M : Invariant (full P.ω π), MaximalIn (whole (full P.ω π)) M :=
-  head_of_joint (joint_zero (P := P) hz a s) (P.full_of_closure (P.closure_zero hz) a)
+  head_of_joint (joint_zero (P := P) hz a s) (P.full_casselmanWallach a)
 
 variable {Y : Type} [AddCommGroup Y] [Module ℂ Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
   {σ : S.G →* (Y →L[ℂ] Y)} {q : CompletedTensor E (Model P.dim) →L[ℂ] Y}
   {B : Positive.Form Y}
+
+omit [Nontrivial E] in
+include a in
+/-- Every open joint image in the given topology belongs to the target category. -/
+theorem JointMap.category (j : P.JointMap π σ q) : CasselmanWallach P.target σ := by
+  have := j.separated
+  obtain ⟨p, ho, hs, _, he⟩ := j.factors
+  have h := j.smooth a
+  have := h.count
+  exact (P.full_casselmanWallach a).descend p ho hs he h.complete
 
 omit [Nontrivial E] in
 /-- The target can be given by any open joint quotient. -/
@@ -51,8 +61,14 @@ theorem positive_of_joint (h : JointHowe P.ω π) (j : P.JointMap π σ q)
 
 include a s in
 theorem CompactLayers.positive (D : P.CompactLayers) (j : P.JointMap π σ q)
-    (m : CasselmanWallach P.target σ) (b : Positive.UnitaryForm (fun g ↦ σ g) B) :
+    (b : Positive.UnitaryForm (fun g ↦ σ g) B) :
     Positive.Irreducible (fun g ↦ (σ g).toLinearMap) :=
-  positive_of_joint (D.joint a s) j m b
+  positive_of_joint (D.joint a s) j (j.category a) b
+
+include a s in
+theorem positive_zero (hz : S.sig.dim = 0 ∨ A.sig.dim = 0) (j : P.JointMap π σ q)
+    (b : Positive.UnitaryForm (fun g ↦ σ g) B) :
+    Positive.Irreducible (fun g ↦ (σ g).toLinearMap) :=
+  positive_of_joint (joint_zero (P := P) hz a s) j (j.category a) b
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair

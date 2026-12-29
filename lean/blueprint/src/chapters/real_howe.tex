@@ -92,8 +92,8 @@ at a prescribed level of the tower.
 
 For a positive dimensional symplectic space the column conditions
 and the projection theorem still need to be verified in the native
-models. The full lift's membership in the smooth category is a
-separate question.
+models. Theorem~\ref{thm:theta_closure} places the full lift of a
+Casselman--Wallach source in the target smooth category.
 
 \section{The classical pair and the zero symplectic space}
 
@@ -331,27 +331,29 @@ separate question.
 
 \begin{theorem}[Joint quotients and the positive quotient]
   \label{thm:hw_native_joint}
-  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.openJoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_of_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_of_joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.positive, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.kernel_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.head_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.category, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.openJoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_of_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_of_joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.positive, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.kernel_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.head_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_zero}
   \leanok
-  \uses{lem:hw_native,lem:hw_head,thm:hw_graph,thm:hw_zero}
+  \uses{lem:hw_native,lem:hw_head,thm:hw_graph,thm:hw_zero,thm:theta_closure}
   Let the source be a nonzero simple Casselman--Wallach representation
   on the given cover. Assume the compact column conditions of the
   normalized oscillator. Any two open joint surjections with this
   source and irreducible Hausdorff targets have isomorphic targets.
   For a fixed target they are proportional. The full lift has at most
-  one maximal proper closed invariant subspace. When it is nonzero
-  and has finite length in the native smooth category, it has a
-  unique such subspace. A joint quotient belonging to that category
-  with an invariant positive definite Hermitian form is irreducible.
-  If either defining dimension is zero the joint uniqueness, kernel
-  and nonzero head assertions hold without the column hypothesis.
+  one maximal proper closed invariant subspace, and exactly one when
+  it is nonzero. Every Hausdorff open joint quotient belongs to the
+  target Casselman--Wallach category, even without the column hypothesis
+  or simplicity of the source. With the columns and simple source, a
+  nonzero joint quotient with an invariant positive definite Hermitian
+  form is irreducible. If either defining dimension is zero all these
+  assertions hold without the column hypothesis.
 \end{theorem}
 \begin{proof}
   \leanok
   An open surjection from the completed tensor induces the topological
   vector space operations on its image. The diagonal relations lie in
-  its closed kernel. Factor through the full lift and descend smooth
-  moderate growth through the open quotient. Apply the open comparison
+  its closed kernel. Factor through the full lift. Apply
+  Theorem~\ref{thm:theta_closure} and descend smooth moderate growth
+  and finite length through the open quotient. Apply the open comparison
   with this enlarged target category. Taking maximal proper closed
   invariant subspaces and their simple quotients gives uniqueness of
   the maximal kernel. Apply Lemma~\ref{lem:hw_head} to the full lift for
