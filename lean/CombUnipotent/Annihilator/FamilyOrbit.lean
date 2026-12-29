@@ -28,7 +28,7 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
 
 theorem hasOrbit (u : R.weyl) :
     ∃ O : D.Orbit, Z.support P c lam u = O.variety := by
-  obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
   rw [support,Z.family_AV P c lam u q hr hd]
   exact Pr.irreducible B.reductive _ _ (Z.primitive c A.centre.2 (lam+q.val) u)
 

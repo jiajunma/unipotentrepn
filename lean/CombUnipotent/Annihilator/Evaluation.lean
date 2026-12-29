@@ -54,9 +54,9 @@ theorem theorem_4_1 (μ : Q.Q) :
     Function.Surjective ((U.product.system c.χ lam).evaluation μ) ∧
       (R.RegularWeight (lam+μ.val) →
         Function.Bijective ((U.product.system c.χ lam).evaluation μ)) := by
-  have sur := U.surjective c lam Z P H.geometry H.centre.2 T.invariantCharacters C.orbits
+  have sur := U.surjective c lam Z P R.root_geometry H.centre.2 T.invariantCharacters C.orbits
     (V.tensor P) E.faithful μ
-  exact ⟨sur,fun h ↦ ⟨U.product.injective c lam H.geometry H.centre.2 T.invariantCharacters C.orbits
+  exact ⟨sur,fun h ↦ ⟨U.product.injective c lam R.root_geometry H.centre.2 T.invariantCharacters C.orbits
     (fun i ↦ (X.simple i).1) μ h,sur⟩⟩
 
 theorem family : LambdaFamily (U.product.system c.χ lam) (Q.action lam) :=

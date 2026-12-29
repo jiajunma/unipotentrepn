@@ -25,7 +25,7 @@ theorem atWall_coord (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
     Z.read P c lam q v = (Z.irreducible P c lam).coord v := by
   rw [irreducible,Z.atRegular_coord]
   exact Z.read_equal P c lam q _ v (W.column lam _ _
-    (Q.regular lam A.geometry).choose_spec.1 (Q.regular lam A.geometry).choose_spec.2 hd v hv)
+    (Q.regular lam R.root_geometry).choose_spec.1 (Q.regular lam R.root_geometry).choose_spec.2 hd v hv)
 
 include W H A in
 /-- The simple classes at the wall are indexed without repetitions by

@@ -40,7 +40,7 @@ theorem rotate_sum [Fintype R.weyl] (v : R.weyl) (p : B.h → ℂ) :
 theorem rotate_mem (v : R.weyl) {S : Submodule ℂ (B.h → ℂ)}
     (h : Preserves (integralPolys R lam) S) (p : B.h → ℂ) (hp : p ∈ S) :
     Z.rotate P c lam v p ∈ S := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   rw [Z.rotate_sum]
   apply Submodule.sum_mem
@@ -72,7 +72,7 @@ theorem pair_simple
     (v : R.weyl) (p : B.h → ℂ) :
     f (Z.irreducible P c lam v) p =
       f ((Z.basis P c lam).b v) (Z.rotate P c lam v p) := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   rw [Z.rotate_sum,Z.expansion P c lam,map_sum,LinearMap.sum_apply,map_sum]
   refine Finset.sum_congr rfl fun w _ ↦ ?_

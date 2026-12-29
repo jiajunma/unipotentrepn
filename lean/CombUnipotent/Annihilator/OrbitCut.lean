@@ -45,7 +45,7 @@ include Tw Sl PB Gr Pr Ht in
 theorem lemma_3_28 (S : Set (Dual ℂ D.L)) (u : R.weyl)
     (O : D.Orbit) (h : Z.Corresponds P c lam u O) :
     Z.irreducible P c lam u ∈ Y.CohS S P c lam ↔ O.variety ⊆ S := by
-  obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
   rw [Z.cutoff P c lam u S q hr hd,(Z.corresponds_iff P c lam u O).mp h,← Z.orbit_spec]
   exact iff_of_eq (congrArg (fun X ↦ X ⊆ S) (Z.family_AV P c lam u q hr hd).symm)
 
@@ -66,7 +66,7 @@ theorem lemma_3_30 (S : Set (Dual ℂ D.L)) :
     Preserves (E := Coh (P.system c.χ lam)) (Z.basis P c lam).action (Y.CohS S P c lam) ∧
     Preserves (E := Coh (P.system c.χ lam)) (RealTorus.Coherent.System.continuation
       (P.invariant c lam A.centre.2 T.invariantCharacters)) (Y.CohS S P c lam) := by
-  obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
   refine ⟨?_,Z.stable_left P c lam q hr hd S,Y.stable S P c lam _⟩
   rw [Z.cutoff_span P c lam S q hr hd]
   apply congrArg (basal (V := Coh (P.system c.χ lam)) (Z.irreducible P c lam))

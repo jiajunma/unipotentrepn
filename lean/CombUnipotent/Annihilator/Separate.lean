@@ -47,7 +47,7 @@ theorem rows_ne_bot (u : R.weyl) : Z.rows P c lam u ≠ ⊥ := by
 
 theorem row_power (u : R.weyl) (x : B.h) :
     Z.row P c lam u x ∈ Powers.space ⊤ (Z.order P c lam u) := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   have e : Z.row P c lam u x = ∑ v, (Z.jantzen P c lam u v : ℂ) •
       (⇑(R.weightForm x v) : B.Weight → ℂ)^(Z.order P c lam u) := by

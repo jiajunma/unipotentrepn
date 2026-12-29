@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.RootGeometry
 import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.Annihilator.Regular
 import CombUnipotent.Annihilator.RegularLeft
@@ -124,7 +125,7 @@ variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
 
 /-- The actual Verma basis obtained by applying the separately stated inputs. -/
 def basis : StandardBasis (R := R) (Q := Q) (P.system c.χ lam) lam Z.verma :=
-  (Z.eq_3_4 P c lam A.centre.2 T.invariantCharacters (H.tensor P) A.geometry
+  (Z.eq_3_4 P c lam A.centre.2 T.invariantCharacters (H.tensor P) R.root_geometry
     (H.classification c) H.triangular C.orbits).some
 
 /-- Restriction between two actual highest weight systems. A common

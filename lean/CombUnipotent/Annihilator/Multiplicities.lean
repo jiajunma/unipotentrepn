@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.VermaFamily
 
 /-!
@@ -18,10 +19,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {I : Type}
 
 namespace Flag.Roots
 variable (R : B.Roots)
-
-/-- Closure of the root system under the Weyl action. -/
-def RootImages : Prop :=
-  ∀ (w : R.weyl) (α : R.positive), w.val α.val ∈ R.positive ∨ -w.val α.val ∈ R.positive
 
 /-- The representatives of Counting (3.8). -/
 def PositiveRepresentative (lam : B.Weight) (d : R.weyl) : Prop :=

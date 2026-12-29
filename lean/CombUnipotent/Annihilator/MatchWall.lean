@@ -35,7 +35,7 @@ theorem zero_not_live (hr : R.RegularWeight (lam+q.val))
     (hx : x.val q = irrBasis J i.val) (hz : x.val p = 0) (u : R.integralGroup lam)
     (ha : (X.obj i.val).M.ann = Z.ideal (lam+q.val) u.val) :
     ¬ Disjoint (R.descents lam u.val) (Q.wall lam p : Set _) := by
-  have := H.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (R.integralGroup lam) := Fintype.ofFinite _
   intro hu
   have he := Z.test_zero P c lam U.product (fun j ↦ (X.simple j).1) hp x hz u hu
@@ -62,7 +62,7 @@ theorem match_wall (hr : R.RegularWeight (lam+q.val))
     exact he.ge.trans (Z.wall_le P c lam p hp _ _ h₁)
   have h₂ : reach (V := Coh (P.system c.χ lam))
       (Z.basis P c lam).action (Z.irreducible P c lam) v.val u.val := by
-    have := H.geometry.finite
+    have := R.root_geometry.finite
     let : Fintype (R.integralGroup lam) := Fintype.ofFinite _
     by_contra hn
     have he := (U.transfer_test c lam Z P hp x j hy _ hv hb.symm u hu).mpr

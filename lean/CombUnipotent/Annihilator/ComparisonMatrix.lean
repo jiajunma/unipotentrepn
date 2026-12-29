@@ -58,7 +58,7 @@ theorem compare_verma (d : R.weyl) (hp : R.PositiveRepresentative lam d)
   refine (left_coord (V := Coh (P.system c.χ lam)) (Z.irreducible P c lam) d
     ((Z.basis P c lam).b u.val) w).trans ?_
   rw [Z.direct,Z.direct,Z.compare_row lam _
-    (Q.regular lam A.geometry).choose_spec.1 (Q.regular lam A.geometry).choose_spec.2 d hp u]
+    (Q.regular lam R.root_geometry).choose_spec.1 (Q.regular lam R.root_geometry).choose_spec.2 d hp u]
 
 theorem principal (u : R.integralGroup lam) :
     Z.irreducible P c lam u.val ∈ basal (Z.basis P c lam).b
@@ -119,7 +119,7 @@ uniqueness of the positive representative. -/
 theorem integral_cell (w : R.weyl) :
     ∃ u : R.integralGroup lam,
       w ∈ cell (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action (Z.irreducible P c lam) u.val := by
-  obtain ⟨d,hp,u,rfl⟩ := Q.representatives A.geometry lam w
+  obtain ⟨d,hp,u,rfl⟩ := Q.representatives R.root_geometry lam w
   exact ⟨u,Z.same_left P c lam d hp u⟩
 
 /-- The right action in (3.11) uses the integral subgroup. -/
