@@ -327,6 +327,8 @@ The second and third assertions of **8.5** concern representations. For the seco
 
 ### AC13. A tangent test with a possible cokernel
 
+For the specific moment maps [J2–J4](ac/regular.md#j2-proving-a-rank-bound-over-a-ring-with-nilpotents) give a second proof over truncated local rings. It proves both radical assertions, including the one after fixing the target.
+
 For 8.18 choose an affine neighbourhood of the given point in the target and an affine open of its inverse image. Write $f^*:B\to A$ and $p:B\to\mathbf C$. Put $I=A f^*(\ker p)$, $D=A/I$, $J=\sqrt{0_D}$ and $C=D/J=A/\sqrt I$. A tangent at a closed point $x$ is a complex-linear derivation into $\mathbf C$ with product law $d(ab)=x(a)d(b)+x(b)d(a)$. Suppose $x f^*=p$. The kernel of $df$ consists of the derivations killing $f^*(B)$, equivalently those killing $I$. Indeed $f^*b-p(b)$ belongs to $I$, the derivation kills constants and $x(I)=0$. The tangent space of the reduced fibre consists of those killing $\sqrt I$. If $I$ is radical the two spaces agree. Exactness in (8.4) compares the spaces only in the **middle**.
 
 For the converse $D$ is Noetherian and $J$ nilpotent. Smoothness of $C$ gives a complex algebra section $s:C\to D$ of the quotient $q$ by formal smoothness. If $J\ne0$, choose a simple quotient of the nonzero finite $D$-module $J$. It is $D/\mathfrak m=\mathbf C$ for a closed point $y$ by the weak Nullstellensatz. Write $\ell:J\to\mathbf C$ for this quotient. Then $\ell(au)=y(a)\ell(u)$ and $y(J)=0$, so $\ell$ kills $J^2$. Set $r(a)=a-s(q(a))$. The identity
@@ -434,6 +436,8 @@ No annihilation hypothesis is needed for this identity of ordinary fibres. When 
 The [two comparisons](../../CombUnipotent/AC/DeckReduction.lean) let us use the matching formula on $N_+$. In the one-sheet case the polynomial vacuum already gives the needed matrix expansion. We obtain [Proposition 8.12](../../CombUnipotent/AC/Commutative.lean) on the whole source. The condition $I'N=0$ here concerns the source. It does not imply that $I$ kills the entire target. Use AC15 on the open set and keep the possible thickening on the boundary.
 
 ### AC18. The two possible losses
+
+The [small-excess argument](ac/strictness.md) shows in natural language that the two classes of defects below vanish on the top at every good descent. [A single module with two filtrations](ac/strictness.md#k5-a-regular-example-with-both-possible-sources-of-loss) realizes each source of loss separately in the larger regular range.
 
 For $N=\operatorname{gr}_F M$ put $N_i=(I')^iN/(I')^{i+1}N$, $0\le i<m$, and $U_i=\operatorname{im}(\Theta_c((I')^i N)\to\Theta_c(N))$. Then $U_0=\Theta_c(N)$ and $U_m=0$. Right exactness of tensor and coinvariants gives the canonical surjections
 $$
