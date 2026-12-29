@@ -19,7 +19,7 @@ def upperProjection (f : Family) (n : ℕ) :
     apply Subtype.ext
     apply Subtype.ext
     change Matrix.diagonal (Matrix.diag (x.val.val + y.val.val)) = _
-    exact Matrix.diagonal_add (Matrix.diag x.val.val) (Matrix.diag y.val.val)
+    exact (Matrix.diagonal_add (Matrix.diag x.val.val) (Matrix.diag y.val.val)).symm
   map_smul' := by
     intro c x
     apply Subtype.ext
