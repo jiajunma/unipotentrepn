@@ -5500,6 +5500,17 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.OrbitControl
+import CombUnipotent.Howe.OrbitNorm
+import CombUnipotent.Howe.UniformDetection
+import CombUnipotent.Howe.FiniteComparison
+import CombUnipotent.Howe.BoundedVectors
+import CombUnipotent.Howe.AxisEstimate
+import CombUnipotent.Howe.FixedBound
+import CombUnipotent.Howe.OrderedMatrix
+import CombUnipotent.Howe.RealCharts
+import CombUnipotent.Howe.InjectiveLength
+import CombUnipotent.Howe.EmbeddingBound
 import CombUnipotent.Howe.Consequences
 import CombUnipotent.Howe.Lowest
 import CombUnipotent.Howe.ReverseMaps

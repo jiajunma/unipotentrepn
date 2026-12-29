@@ -736,3 +736,90 @@ Casselman--Wallach source in the target smooth category.
   assertion apply Theorem~\ref{thm:hw_graph} with the indicated
   projection hypotheses.
 \end{proof}
+
+\section{Comparison of norms on the real covers}
+
+\begin{lemma}[Orbit norms and injective maps]
+  \label{lem:hw_controlled}
+  \lean{BMSZ.Howe.Scale.envelope, BMSZ.Howe.Scale.controlled, BMSZ.Howe.Scale.norm_of_dcc, BMSZ.Howe.Scale.orbit_norm, BMSZ.Howe.Scale.finite_preimage, BMSZ.Howe.Scale.injective_length}
+  \leanok
+  A native smooth representation of moderate growth has a cofinal
+  family of continuous seminorms $p$ satisfying
+  \[
+    p(\pi(g)x)\leq b(g)p(x)
+  \]
+  for a positive continuous function $b$ depending on $p$.
+  In the Casselman--Wallach category one such seminorm is a norm.
+  A smooth representation of moderate growth admitting a continuous
+  injective intertwiner into an object of this category belongs to
+  the category as well.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the supremum of weighted translates of the original seminorm,
+  dividing by a power of the Cartan weight given by moderate growth.
+  The triangle inequality for the Cartan mass, up to an additive
+  constant, gives the assertion about translates. The kernels are
+  closed and invariant. In finite length a minimal kernel is zero by
+  cofinality and separation. For the last assertion the intertwiner
+  detects finite compact orbits by injectivity and commutes with
+  the weak derivatives. Taking the direct image of submodules gives
+  a strictly increasing map on the partially ordered sets of
+  Harish-Chandra submodules, preserving both chain conditions.
+\end{proof}
+
+\begin{lemma}[Coordinates on the given cover]
+  \label{lem:hw_real_axes}
+  \lean{BMSZ.Howe.Scale.word_smooth, BMSZ.Howe.Scale.word_tangent, BMSZ.Howe.Scale.Coordinates.tangent, BMSZ.Howe.Scale.Coordinates.inverse, BMSZ.Howe.Scale.real_projection, BMSZ.Howe.Scale.real_lines, BMSZ.Howe.Scale.real_stable}
+  \leanok
+  In each native classical group with the prescribed cover data,
+  choose a real basis of the Lie algebra of skew endomorphisms
+  commuting with the real structure. The ordered product of the
+  lifted one-parameter groups has a local right inverse continuous
+  at the identity. Its matrix derivative at zero is the inclusion
+  of the real Lie algebra in the matrix algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Exponentiate on the matrix quotient, then lift each line starting
+  at the identity. The derivative follows from the product rule.
+  Every difference between a matrix in the group and its inverse
+  belongs to the real Lie algebra. Projection along any complement
+  therefore separates nearby matrices by the local projection lemma.
+  The kernel of the covering is finite. Apply the inverse function
+  theorem to the projected matrix product near zero.
+\end{proof}
+
+\begin{theorem}[Comparison at a fixed scale]
+  \label{thm:hw_fixed_bound}
+  \lean{BMSZ.Howe.Scale.finite_average_bound, BMSZ.Howe.Scale.zero_test, BMSZ.Howe.Scale.cone_bound, BMSZ.Howe.Scale.axis_bound, BMSZ.Howe.Scale.word_bound, BMSZ.Howe.Scale.fixed_bound, BMSZ.Howe.Scale.fixed_comparison}
+  \leanok
+  \uses{lem:hw_controlled,lem:hw_real_axes,lem:hw_lifting}
+  Let $T:E\to F$ be an injective continuous intertwiner from a
+  native smooth representation of moderate growth to a
+  Casselman--Wallach representation on the same cover. Choose an
+  orbit norm $p$ on $F$ and denote the generators from
+  Lemma~\ref{lem:hw_real_axes} on $E$ by $D_j$. For every
+  seminorm $q$ on $E$ as in Lemma~\ref{lem:hw_controlled} and
+  every $R\geq0$ there is $C>0$ such that
+  \[
+    \bigl(\forall j,\ q(D_jx)\leq Rq(x)\bigr)
+    \quad\Longrightarrow\quad q(x)\leq C p(Tx).
+  \]
+  This includes the zero seminorm and an empty set of generators.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Otherwise choose $x_m$ satisfying the derivative bounds with
+  $q(x_m)=1$ and $p(Tx_m)\to0$. For each $m$ take a norming functional
+  $L_m$ dominated by $q$. Applying the mean value theorem on each
+  axis and telescoping the product gives equicontinuity of
+  $k\mapsto L_m(\pi(k^{-1})x_m)$ on the compact subgroup. The
+  action estimate also bounds these functions uniformly. Against
+  each finite translation kernel their integrals tend to zero,
+  since the averaging operator has finite rank and the two
+  seminorms admit a comparison on its image by injectivity of $T$.
+  Arzelà--Ascoli gives a uniformly convergent subsequence. Finite
+  kernels separate its limit by Peter--Weyl and Stone--Weierstrass.
+  This contradicts absolute value one at the identity.
+\end{proof}
