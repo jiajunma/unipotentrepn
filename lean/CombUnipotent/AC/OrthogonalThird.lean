@@ -14,8 +14,6 @@ attribute [local instance 2000] LieRing.ofAssociativeRing
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
   {Q : ClassicalSpace V}
 
-variable [FiniteDimensional ℂ V]
-
 /-- The third basis vector is used only when it exists. -/
 theorem with_third {n : ℕ} (b : Basis (Fin n) ℂ V) (hb : Q.B.IsOrthoᵢ b)
     {i j k : Fin n} (hij : i ≠ j) (hki : k ≠ i) (hkj : k ≠ j) :
@@ -47,6 +45,8 @@ theorem with_third {n : ℕ} (b : Basis (Fin n) ℂ V) (hb : Q.B.IsOrthoᵢ b)
   rw [he]
   exact U.add_mem (Submodule.subset_span (aux c rfl))
     (Submodule.subset_span (aux (-c) (neg_sq c)))
+
+variable [FiniteDimensional ℂ V]
 
 theorem orthogonal (h : Q.ε = 1) : Submodule.span ℂ (short Q) = ⊤ := by
   have hs : LinearMap.IsSymm Q.B := ⟨fun x y ↦ by

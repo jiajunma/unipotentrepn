@@ -1,0 +1,193 @@
+\chapter{The top stratum of an irreducible classical pair}
+\label{chap:ac_primitive}
+
+\begin{lemma}[Scalar action of the entire centre]
+  \label{lem:ac_schur}
+  \lean{BMSZ.AC.ClassicalOrbit.no_eigenvalue, BMSZ.AC.ClassicalOrbit.finite_shifts, BMSZ.AC.ClassicalOrbit.singular_shift}
+  \lean{BMSZ.AC.ClassicalOrbit.bijective, BMSZ.AC.ClassicalOrbit.scalar, BMSZ.AC.ClassicalOrbit.scalar_center}
+  \lean{BMSZ.AC.ClassicalOrbit.CentralScalars, BMSZ.AC.ClassicalOrbit.character, BMSZ.AC.ClassicalOrbit.central}
+  \leanok
+  \uses{def:av_orbit_input}
+  Let $D$ be a finite dimensional complex Lie algebra and $E$ a
+  nonzero simple $U(D)$-module. There is a character $\chi$ of
+  $Z(U(D))$ through which the centre acts on $E$.
+  The annihilator is primitive over this character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $v\ne0$ in $E$. The spaces $U_n v$ are finite dimensional
+  and cover $E$ by simplicity. A nonzero endomorphism commuting
+  with $U(D)$ is bijective, by its kernel and image. Suppose every
+  shift of one such commuting operator $T$ is bijective and write
+  $w_a=(T-a)^{-1}v$ for $a\in\mathbb C$.
+  For one fixed $n$, let $W$ be the span of the $w_a$ in $U_n v$.
+  If $v\in W$, then $T$ preserves this nonzero finite dimensional
+  space and has an eigenvalue, a contradiction.
+  Project away from $v$ by an operator fixing $W$ pointwise.
+  Composing $T$ with this projection on the output gives an operator
+  on $W$ with eigenvalue $a$ for each such $w_a$. Thus each $n$
+  accounts for only finitely many $a$, which contradicts uncountability.
+  A scalar shift must vanish. Apply this to all central operators and
+  use faithfulness of the scalar action to obtain a single algebra
+  character. The given module supplies the primitive ideal witness.
+\end{proof}
+
+\begin{lemma}[The radical of the skew Lie algebra]
+  \label{lem:ac_reductive}
+  \lean{BMSZ.AC.ClassicalOrbit.data, BMSZ.AC.ClassicalOrbit.CentralRadical, BMSZ.AC.ClassicalOrbit.pairs}
+  \lean{BMSZ.AC.ClassicalOrbit.contains_perp, BMSZ.AC.ClassicalOrbit.third, BMSZ.AC.ClassicalOrbit.irreducible_large}
+  \lean{BMSZ.AC.ClassicalOrbit.irreducible_alternating}
+  \lean{BMSZ.AC.ClassicalOrbit.of_irreducible, BMSZ.AC.ClassicalOrbit.of_commuting, BMSZ.AC.ClassicalOrbit.small_orthogonal}
+  \lean{BMSZ.AC.ClassicalOrbit.reductive}
+  \leanok
+  \uses{lem:ac_short_skew}
+  For either sign of the nondegenerate bilinear form the solvable
+  radical of the skew algebra is its centre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A submodule of the defining representation containing a nonzero
+  vector $x$ contains $x^\perp$. Use the elementary skew tensor
+  $D(v,u)$ with $v\in x^\perp$ and $B(u,x)\ne0$.
+  In dimension greater than two, for any $y$ choose a nonzero
+  vector perpendicular to both $x$ and $y$ and apply the same
+  observation a second time. In alternating type $D(y,y)$ already
+  gives $y$ if $B(y,x)\ne0$. Thus in these cases the defining
+  action is faithful and irreducible. Use the radical criterion
+  for such actions. In symmetric dimension at most two the skew
+  generators commute. The zero algebra is included.
+\end{proof}
+
+\begin{lemma}[Translates and finite unions]
+  \label{lem:ac_dual_union}
+  \lean{BMSZ.AC.ClassicalOrbit.ProjectionBounds, BMSZ.AC.ClassicalOrbit.pull, BMSZ.AC.ClassicalOrbit.pull_equiv}
+  \lean{BMSZ.AC.ClassicalOrbit.union, BMSZ.AC.ClassicalOrbit.finite_union, BMSZ.AC.ClassicalOrbit.range_union}
+  \lean{BMSZ.AC.ClassicalOrbit.projection_bounds}
+  \leanok
+  \uses{lem:av_dimension}
+  Pullback along a linear map does not increase the projection
+  dimension of a set of covectors. It preserves dimension for a
+  linear isomorphism. The union of a family with finite range has
+  dimension at most any common upper bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the test vectors with the linear map. Apply the same
+  reasoning to the inverse for equality. On a pair of sets with
+  dimension at most $d$, any $d+1$ or more coordinates satisfy a
+  nonzero polynomial relation on each set. The product of the
+  relations is nonzero and vanishes on the union. Induct on the
+  finite range, allowing an empty family.
+\end{proof}
+
+\begin{lemma}[Inner exponentials and conjugation]
+  \label{lem:ac_exponential}
+  \lean{BMSZ.AC.ClassicalOrbit.exp_apply_series, BMSZ.AC.ClassicalOrbit.exp_left, BMSZ.AC.ClassicalOrbit.exp_right}
+  \lean{BMSZ.AC.ClassicalOrbit.commutator, BMSZ.AC.ClassicalOrbit.exp_inner, BMSZ.AC.ClassicalOrbit.exp_clip}
+  \lean{BMSZ.AC.ClassicalOrbit.one_inner, BMSZ.AC.ClassicalOrbit.inner}
+  \leanok
+  \uses{def:av_orbit_input,lem:ac_reductive}
+  In the defining representation each inner transformation used by
+  the primitive orbit theorem acts by conjugation by an invertible
+  matrix.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a basis to work in a complete normed matrix algebra.
+  Left multiplication by $X$ and right multiplication by $-X$
+  commute. Their exponentials act by multiplication by $\exp(X)$
+  on the left and $\exp(-X)$ on the right, by termwise evaluation
+  of the convergent series. Restrict their sum to the skew algebra.
+  If $(\operatorname{ad} X)^N=0$ there, only the first $N$ terms
+  of the series can contribute. This is the finite exponential in
+  the definition of the inner action. Take the ordered product of
+  the conjugations.
+\end{proof}
+
+\begin{theorem}[Full saturation of a nilpotent coadjoint orbit]
+  \label{thm:ac_orbit_matrices}
+  \lean{BMSZ.AC.ClassicalOrbit.traceMap, BMSZ.AC.ClassicalOrbit.traceEquiv, BMSZ.AC.ClassicalOrbit.matrix}
+  \lean{BMSZ.AC.ClassicalOrbit.skew, BMSZ.AC.ClassicalOrbit.recover, BMSZ.AC.ClassicalOrbit.retract}
+  \lean{BMSZ.AC.ClassicalOrbit.trace_action, BMSZ.AC.ClassicalOrbit.coadjoint, BMSZ.AC.ClassicalOrbit.dual_trace}
+  \lean{BMSZ.AC.ClassicalOrbit.pull_polynomial, BMSZ.AC.ClassicalOrbit.matrix_vanish, BMSZ.AC.ClassicalOrbit.matrix_closure}
+  \lean{BMSZ.AC.ClassicalOrbit.nilpotent}
+  \lean{BMSZ.AC.ClassicalOrbit.OrbitMatrices, BMSZ.AC.ClassicalOrbit.saturate, BMSZ.AC.ClassicalOrbit.closure_stable}
+  \lean{BMSZ.AC.ClassicalOrbit.orbit_matrices}
+  \leanok
+  \uses{lem:ac_exponential,thm:ac_reduction,lem:ac_word,lem:ac_twist}
+  For a nilpotent inner coadjoint orbit $O$ there is a nonempty
+  full Jordan stratum $P$ whose trace image is the saturation of
+  $O$ by the full isometry group. The polynomial closure of $O$
+  is contained in the trace image of the matrix closure of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Trace gives a linear isomorphism of the skew algebra with its
+  dual. For the inner transformations of Lemma~\ref{lem:ac_exponential}
+  the trace pairing changes pullback to inverse conjugation. The
+  inverse conjugate is skew by surjectivity on the skew algebra.
+  Thus the points of $O$ give similar matrices.
+  Every polynomial on matrices pulls back along the inverse trace
+  identification by linear substitution. In particular every conjugation
+  invariant polynomial takes the same value on these matrices as
+  at zero, since zero lies in the closure. Apply this to evaluations
+  of the characteristic polynomial, then apply Cayley--Hamilton.
+  The resulting nilpotent matrices have a common Jordan type.
+  The full isometry orbit of any one of them is the entire stratum
+  by Theorem~\ref{thm:ac_reduction}. This includes both special
+  orthogonal orbits in the very even case. The same polynomial
+  substitution proves the closure inclusion.
+\end{proof}
+
+\begin{theorem}[The maximal stratum under the primitive orbit theorem]
+  \label{thm:ac_top_stratum}
+  \lean{BMSZ.AC.ClassicalOrbit.finite_varieties, BMSZ.AC.ClassicalOrbit.saturation_dim, BMSZ.AC.ClassicalOrbit.stratum}
+  \lean{BMSZ.AC.ClassicalOrbit.quotient_le, BMSZ.AC.ClassicalOrbit.maximal, BMSZ.AC.ClassicalOrbit.top_stratum}
+  \leanok
+  \uses{thm:ac_components,lem:ac_schur,lem:ac_reductive,def:av_orbit_input,lem:ac_dual_union,thm:ac_orbit_matrices}
+  Assume the single-orbit assertion of Issue 140 on the concrete
+  skew algebra. For a nonzero irreducible module $M$ of a classical
+  cover, there is an occurring full stratum $P$ with
+  $\operatorname{AV}(M)\subseteq\overline P$ in trace coordinates
+  and $\dim P\le\dim\operatorname{AV}(M)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a simple quotient $E$ of the differentiated module.
+  Lemmas~\ref{lem:ac_schur} and~\ref{lem:ac_reductive} give the
+  hypotheses of the single-orbit assertion. Write
+  $\operatorname{AV}(E)=\overline O$. Use
+  Theorem~\ref{thm:ac_orbit_matrices} to obtain $P$.
+  Its closure is stable under the full group and contains every
+  translate of $\overline O$. In particular it contains their
+  union over the cover, which is $\operatorname{AV}(M)$.
+  Conversely $P$ is contained in the union over the full group
+  of translates of $\overline O$. This family has finite range
+  by Theorem~\ref{thm:ac_components} and covariance of varieties.
+  Its dimension is at most $\dim\operatorname{AV}(E)$ by
+  Lemma~\ref{lem:ac_dual_union}. The quotient map implies
+  $\operatorname{Ann}(M)\subseteq\operatorname{Ann}(E)$,
+  giving the final dimension inequality.
+\end{proof}
+
+\begin{theorem}[Meeting the top stratum]
+  \label{thm:ac_dimension_witness}
+  \lean{BMSZ.AC.dense_of_bounds, BMSZ.LocalAssumptions.DenseOrbit.of_bounds, BMSZ.AC.comparison_of_bounds}
+  \leanok
+  \uses{def:ac_dimensions,lem:ac_nonempty,thm:ac_pbw_forward,thm:ac_vogan,thm:ac_growth,thm:ac_top_stratum}
+  Assume the single-orbit assertion for primitive central quotients
+  on the skew algebra and the strict boundary estimate in Issue 192.
+  The witness in Issue 151 and the equivalence of Lemma 8.2 follow.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $P$ by the top stratum estimate. The unconditional trace
+  inclusion puts $S$ in its closure. If $S$ misses $P$, it lies in
+  the boundary and is nonempty. Apply the strict boundary inequality
+  and Theorem~\ref{thm:ac_growth} to obtain
+  \[
+     2\dim S < \dim P \le \dim\operatorname{AV}(M) \le 2\dim S.
+  \]
+  A point in the intersection gives the witness, and
+  Theorem~\ref{thm:ac_vogan} handles the other constituents.
+\end{proof}
