@@ -47,3 +47,12 @@ import CombUnipotent.LeviExtension.ChartWindow
 import CombUnipotent.LeviExtension.RegularFormula
 import CombUnipotent.LeviExtension.RegularCharts
 import CombUnipotent.LeviExtension.RegularTransfer
+import CombUnipotent.LeviExtension.MiddleLocus
+import CombUnipotent.LeviExtension.SupportPoint
+import CombUnipotent.LeviExtension.MatrixInclusion
+import CombUnipotent.LeviExtension.FrameInclusion
+import CombUnipotent.LeviExtension.JointInclusion
+import CombUnipotent.LeviExtension.FramePair
+import CombUnipotent.LeviExtension.FramedCharts
+import CombUnipotent.LeviExtension.FramedTransfer
+import CombUnipotent.LeviExtension.FramedPrescribed
