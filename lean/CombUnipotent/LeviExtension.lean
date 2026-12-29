@@ -191,3 +191,13 @@ import CombUnipotent.Orbit.Eigenflag.OppositeLimit
 import CombUnipotent.Orbit.Eigenflag.CartanFrame
 import CombUnipotent.Orbit.Eigenflag.StableLimit
 import CombUnipotent.Orbit.Eigenflag.StableCount
+import CombUnipotent.Orbit.Eigenflag.DualPoint
+import CombUnipotent.Orbit.Eigenflag.CotangentTest
+import CombUnipotent.Orbit.Eigenflag.AdicSurjection
+import CombUnipotent.Orbit.Eigenflag.KernelChain
+import CombUnipotent.Orbit.Eigenflag.FormalCoordinates
+import CombUnipotent.Orbit.Eigenflag.SeriesOrigin
+import CombUnipotent.Orbit.Eigenflag.SeriesComplete
+import CombUnipotent.Orbit.Eigenflag.SeriesCoordinates
+import CombUnipotent.Orbit.Eigenflag.SeriesTangent
+import CombUnipotent.Orbit.Eigenflag.LinearInverse
