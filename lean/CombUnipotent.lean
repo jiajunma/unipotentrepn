@@ -7567,6 +7567,8 @@ import CombUnipotent.AC.LaurentPresentation
 import CombUnipotent.AC.LiftProducts
 import CombUnipotent.AC.TargetLift
 import CombUnipotent.AC.GradedTorsion
+import CombUnipotent.AC.BalancedKernel
+import CombUnipotent.AC.LayerIdentity
 import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
 import CombUnipotent.AC.SignatureBounds
