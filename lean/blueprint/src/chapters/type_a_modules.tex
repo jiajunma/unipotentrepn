@@ -2507,6 +2507,42 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   subgroup conjugacy. The Cartan transport criterion then
   gives exactly the order equation.
 \end{proof}
+\begin{theorem}[The generators of an integrated fibre and their weight multiset]
+  \label{thm:am_integrated_generators}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_extension_at, BMSZ.Counting.Symmetric.Marked.Cartan.real_pullback_inverse, BMSZ.Counting.Symmetric.Marked.Cartan.real_pullback_generators, BMSZ.Counting.Symmetric.Marked.Cartan.enveloping_generator, BMSZ.Counting.Symmetric.Marked.Cartan.reindexed_eigenvector, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_weights_of, BMSZ.Counting.Symmetric.Marked.Cartan.label_multiplicity}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.real_form_decompose, BMSZ.Counting.Symmetric.Marked.Cartan.reindexed_multiset, BMSZ.Counting.Symmetric.Marked.Cartan.integration_on_generators, BMSZ.Counting.Symmetric.Marked.Cartan.integrates_iff_generators, BMSZ.Counting.Symmetric.Marked.Cartan.derivedFibre, BMSZ.Counting.Symmetric.Marked.Cartan.derivedFibre_gen, BMSZ.Counting.Symmetric.Marked.Cartan.derivedFibre_integrates}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.eigenLabels, BMSZ.Counting.Symmetric.Marked.Cartan.eigenLabels_mem, BMSZ.Counting.Symmetric.Marked.Cartan.eigenLabels_count, BMSZ.Counting.Symmetric.Marked.Cartan.eigenbasis_weights, BMSZ.Counting.Symmetric.Marked.Cartan.derived_eigenbasis, BMSZ.Counting.Symmetric.Marked.Cartan.integrated_weight}
+  \leanok
+  Let $S$ be a real setting with complexified Lie algebra
+  $\mathfrak g$ for the real group and complex Lie algebra
+  $\mathfrak c$ for the target group $C$. Suppose a complex
+  Lie isomorphism $e\colon\mathfrak g\to\mathfrak c$ agrees with
+  $d\iota$ on the real form under the given identifications.
+  A $U(\mathfrak g)$-module $M$ integrates in the sense of
+  Counting Section~4 exactly when $C$ acts on $M$ with all
+  coefficient differentials on $Z\in\mathfrak c$ given by
+  the action of the enveloping generator of $e^{-1}Z$.
+
+  Conversely a complex Lie action with such a group action gives
+  an integrated fibre. For a finite basis of simultaneous
+  eigenvectors of the Cartan of a flag, the multiset of labels
+  satisfies the triangular weight test with multiplicity equal
+  to the number of basis indices carrying each label. This includes
+  the empty basis. Every label is therefore an integration witness
+  for the corresponding weight in the analytic lattice test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every vector of $\mathfrak g$ has the form $X+iY$ for
+  $X,Y$ in the real form. The two complex linear operator maps
+  agree there by the pullback equations, so agree everywhere.
+  For the reverse implication precompose the action on generators
+  with $e^{-1}$. The universal property of $U(\mathfrak g)$
+  extends a Lie action and recovers that action on generators.
+  Reindex the basis by a finite ordinal. The error in each
+  triangular equation is zero, and reindexing leaves the multiset
+  unchanged. Counting the preimage of a label gives its multiplicity.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

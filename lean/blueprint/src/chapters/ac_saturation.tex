@@ -1,0 +1,183 @@
+\chapter{Boundary torsion in a graded prime ring}
+\label{chap:ac_saturation}
+
+We prove the algebraic criterion of Issue 299. Write $B$ for a prime
+ring which is left and right Noetherian, $t$ for a central regular
+element, and $A=B/tB$ for its commutative special fibre.
+For an ideal $I$ of $A$, write $H$ for its inverse image in $B$.
+
+\begin{lemma}[Ordered products in the saturation]
+  \label{lem:ac_saturation_words}
+  \lean{BMSZ.AC.Saturation.step, BMSZ.AC.Saturation.words}
+  \lean{BMSZ.AC.Saturation.words_succ, BMSZ.AC.Saturation.more}
+  \lean{BMSZ.AC.Saturation.words_mono, BMSZ.AC.Saturation.words_right}
+  \lean{BMSZ.AC.Saturation.sat, BMSZ.AC.Saturation.sat_two_sided}
+  \lean{BMSZ.AC.Saturation.le_sat, BMSZ.AC.Saturation.sat_mono}
+  \lean{BMSZ.AC.Saturation.uniform, BMSZ.AC.Saturation.of_step_sat}
+  \lean{BMSZ.AC.Saturation.sat_induction}
+  \lean{BMSZ.AC.Saturation.Parameter, BMSZ.AC.Saturation.Parameter.power}
+  \lean{BMSZ.AC.Saturation.Parameter.power_two_sided, BMSZ.AC.Saturation.Parameter.power_mem}
+  \lean{BMSZ.AC.Saturation.Parameter.power_sub, BMSZ.AC.Saturation.Parameter.power_step}
+  \lean{BMSZ.AC.Saturation.Parameter.level, BMSZ.AC.Saturation.Parameter.level_two_sided}
+  \lean{BMSZ.AC.Saturation.Parameter.in_level, BMSZ.AC.Saturation.Parameter.level_zero}
+  \lean{BMSZ.AC.Saturation.Parameter.decreasing, BMSZ.AC.Saturation.Parameter.shifted}
+  \lean{BMSZ.AC.Saturation.Parameter.shifted_pow, BMSZ.AC.Saturation.Parameter.product}
+  \lean{BMSZ.AC.Saturation.Parameter.level_pow}
+  \lean{BMSZ.AC.Saturation.SpecialFibre, BMSZ.AC.Saturation.torsion}
+  \lean{BMSZ.AC.Saturation.words_zero, BMSZ.AC.Saturation.mem_torsion}
+  \lean{BMSZ.AC.Saturation.SpecialFibre.reduces, BMSZ.AC.Saturation.SpecialFibre.torsion_iff}
+  \lean{BMSZ.AC.Saturation.SpecialFibre.nilpotent_of_le}
+  \leanok
+  Set $G_n=\{x\mid H^m x\subseteq t^nB\text{ for some }m\}$.
+  These are decreasing two-sided ideals, with $G_0=B$.
+  At each level a single exponent works for the whole ideal.
+  We have $tx\in G_{n+1}$ if and only if $x\in G_n$ and
+  $G_iG_j\subseteq G_{i+j}$. The image of $G_1$ in $A$ equals
+  $T=\{a\mid I^m a=0\text{ for some }m\}$. If $G_n\subseteq tB$,
+  then $T^n=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Start with $L=t^nB$ and iterate $L\mapsto\{x\mid Hx\subseteq L\}$.
+  Each iterate is an ideal since $H$ and $L$ are two-sided.
+  For the left ideal property use $h(bx)=(hb)x$.
+  The increasing sequence stabilizes by left Noetherianity.
+  Thus $Hx\subseteq G_n$ implies $x\in G_n$.
+  Move $t$ past each letter and cancel it.
+  For $x\in G_i$ and $y\in G_j$, clear $x$ first. Each resulting
+  product with $y$ lies in $t^iG_j\subseteq G_{i+j}$.
+  Remove the letters one at a time by saturation.
+  Reduction modulo $t$ takes the test with $m$ letters to the test
+  by all products of $m$ elements of $I$, which generate $I^m$.
+  Lift products from $T^n$ into $G_n$ and extend by addition.
+\end{proof}
+
+\begin{lemma}[The base ring acts on every layer]
+  \label{lem:ac_saturated_layers}
+  \lean{BMSZ.AC.Saturation.Parameter.next, BMSZ.AC.Saturation.Parameter.Layer}
+  \lean{BMSZ.AC.Saturation.Parameter.project, BMSZ.AC.Saturation.Parameter.project_surjective}
+  \lean{BMSZ.AC.Saturation.Parameter.project_zero, BMSZ.AC.Saturation.Parameter.raise}
+  \lean{BMSZ.AC.Saturation.Parameter.shift, BMSZ.AC.Saturation.Parameter.shift_apply}
+  \lean{BMSZ.AC.Saturation.Parameter.shift_injective, BMSZ.AC.Saturation.Parameter.kills}
+  \lean{BMSZ.AC.Saturation.Base, BMSZ.AC.Saturation.Base.acts}
+  \lean{BMSZ.AC.Saturation.Base.acts_apply, BMSZ.AC.Saturation.Base.scalars}
+  \lean{BMSZ.AC.Saturation.Base.Action, BMSZ.AC.Saturation.Base.descent}
+  \lean{BMSZ.AC.Saturation.Base.copy, BMSZ.AC.Saturation.Base.copy_apply}
+  \lean{BMSZ.AC.Saturation.Base.copy_injective, BMSZ.AC.Saturation.Base.transition}
+  \lean{BMSZ.AC.Saturation.Base.transition_copy, BMSZ.AC.Saturation.Base.multiple}
+  \lean{BMSZ.AC.Saturation.letter_pow, BMSZ.AC.Saturation.Base.no_boundary}
+  \lean{BMSZ.AC.Saturation.Base.uniform_copy, BMSZ.AC.Saturation.Base.regular}
+  \leanok
+  \uses{lem:ac_saturation_words}
+  Put $C=B/G_1$ and $D_n=G_n/G_{n+1}$. The layers are $C$-modules.
+  The maps $i_n:C\hookrightarrow D_n$ given by multiplication by $t^n$
+  commute with the embeddings $D_n\to D_{n+1}$ given by $t$.
+  Powers of each element of $H$ take $D_n$ into $i_n(C)$,
+  with a uniform exponent at each $n$. Each regular scalar of $C$
+  acts injectively on $D_n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two lifts of a scalar differ by an element of $G_1$,
+  which takes $G_n$ into $G_{n+1}$. The equivalence for $tx$
+  gives injectivity of all the maps. Apply the uniform exponent
+  to a word with identical letters to obtain the power assertion.
+  A class killed by every letter vanishes by saturation of $G_{n+1}$.
+  If $c$ is regular on $C$ and kills $v\in D_n$, take a word length
+  taking all products with $v$ into $i_n(C)$. Such products are
+  killed by $c$ since the scalars commute in $C$. They vanish by
+  the injectivity of $i_n$. Induct backwards on the length,
+  using the one-letter assertion.
+\end{proof}
+
+\begin{lemma}[Separation and stabilization]
+  \label{lem:ac_separated_levels}
+  \lean{BMSZ.AC.Saturation.detect, BMSZ.AC.Saturation.stable_preimages}
+  \lean{BMSZ.AC.Saturation.free_injection}
+  \lean{BMSZ.AC.Saturation.Prime, BMSZ.AC.Saturation.Parameter.intersection}
+  \lean{BMSZ.AC.Saturation.Parameter.divisibility, BMSZ.AC.Saturation.Parameter.Separated}
+  \lean{BMSZ.AC.Saturation.Parameter.separated}
+  \lean{BMSZ.AC.Saturation.Parameter.Exhausts, BMSZ.AC.Saturation.Parameter.exhausts_of_onto}
+  \lean{BMSZ.AC.Saturation.Base.over, BMSZ.AC.Saturation.Base.clears}
+  \lean{BMSZ.AC.Saturation.Base.scalar_regular, BMSZ.AC.Saturation.Base.eventual}
+  \leanok
+  \uses{lem:ac_saturated_layers,thm:ac_layer_stability}
+  Suppose $I$ contains a nonnilpotent element. Then $\bigcap_nG_n=0$.
+  Suppose further that $C$ is finite and torsion free over a
+  Noetherian domain $P$ with a decomposition monoid and that the
+  image of $H$ in $C$ contains the images of relatively prime
+  nonzero $f,g\in P$. For some $r$ and every $n\ge r$,
+  $G_{n+1}=tG_n+G_{n+2}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the intersection contains $y\ne0$, choose finite right generators
+  $x_i$ of the intersection by right Noetherianity. The left linear map
+  $F:b\mapsto(bx_i)_i$ is injective. An element in its kernel kills
+  every $ay$ on the left, so it vanishes by primeness.
+  The preimages of $\operatorname{im}F$ under multiplication by $t^n$
+  increase and stabilize at $c$ by left Noetherianity.
+  If $F(b)=t^{c+1}v$, then $t^cv=F(a)$, giving $b=ta$.
+  Lift the chosen nonnilpotent element to $u\in H$ and use the
+  uniform exponent $m$ for $G_{c+1}$. Then every $u^mx_i$ belongs
+  to $t^{c+1}B$, contrary to $u^m\notin tB$.
+
+  Choose a linearly independent subfamily of generators of $C$
+  whose span contains $aC$ for a single nonzero $a\in P$.
+  Multiplication by $a$ followed by coordinates gives a linear
+  embedding of $C$ into a finite free module. Apply
+  Theorem~\ref{thm:ac_layer_stability} to the copy of $C$ in each $D_n$.
+  The preceding lemma gives all its hypotheses, including injectivity
+  of multiplication by $f$. Surjectivity of the shifts from level $r$
+  gives the claimed equality of ideals.
+\end{proof}
+
+\begin{lemma}[Vanishing in a fixed degree]
+  \label{lem:ac_degree_cut}
+  \lean{BMSZ.AC.Saturation.Degrees, BMSZ.AC.Saturation.Degrees.small}
+  \lean{BMSZ.AC.Saturation.Degrees.graded_power, BMSZ.AC.Saturation.Degrees.graded_level}
+  \lean{BMSZ.AC.Saturation.Parameter.approximate, BMSZ.AC.Saturation.Parameter.deeper}
+  \lean{BMSZ.AC.Saturation.Degrees.cut, BMSZ.AC.Saturation.Degrees.bound}
+  \leanok
+  \uses{lem:ac_separated_levels}
+  Suppose also that $B$ is nonnegatively graded, $t$ has degree one,
+  and $H$ is homogeneous. The degree $d$ component of $G_{r+d+1}$
+  vanishes. In particular $G_{r+1}\subseteq tB$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Homogeneity of $G_n$ follows by induction on word length.
+  For a homogeneous letter of degree $i$, project its product
+  with $x$ to degree $i+d$ to test the degree $d$ part of $x$.
+  Decompose a general letter into homogeneous parts.
+  By induction, $G_{r+n}\subseteq t^nB+G_{r+n+1}$.
+  For $n>d$ the first summand has zero degree $d$ component,
+  so this component belongs to every deeper level and is zero
+  by separation. Each $x\in G_{r+1}$ is congruent modulo $tB$
+  to an element of $G_{r+d+1}$ by successive applications of the
+  shift equality. Thus its degree $d$ part belongs to $tB$.
+  Sum the finitely many components of $x$.
+\end{proof}
+
+\begin{theorem}[Nilpotent boundary torsion]
+  \label{thm:ac_nilpotent_torsion}
+  \lean{BMSZ.AC.Saturation.SpecialFibre.base, BMSZ.AC.Saturation.SpecialFibre.lift_over}
+  \lean{BMSZ.AC.Saturation.SpecialFibre.separated, BMSZ.AC.Saturation.NilpotentTorsion}
+  \lean{BMSZ.AC.Saturation.nilpotent_torsion}
+  \leanok
+  \uses{lem:ac_saturation_words,lem:ac_degree_cut}
+  Under these hypotheses with $C=A/T$, one has $T^{r+1}=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The reduction onto $A/T$ has kernel $G_1$. Lift the given two
+  scalars and the nonnilpotent element through $B\to A$.
+  The preceding bound and Lemma~\ref{lem:ac_saturation_words}
+  give the assertion. The algebra structure over $P$ is required
+  only on $A/T$.
+\end{proof}
+
+The skew enveloping quotient must still meet this criterion.
+Issue 300 supplies the graded Rees ring and the special fibre,
+Issues 301 and 302 address the boundary and the two denominators,
+and Issue 303 applies the theorem to the full isometry stratum.

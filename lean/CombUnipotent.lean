@@ -1210,6 +1210,10 @@ import CombUnipotent.Symmetric.MarkedEigenlineComparison
 import CombUnipotent.Symmetric.MarkedClassConjugacyTests
 import CombUnipotent.Symmetric.MarkedClassConjugacyPullback
 import CombUnipotent.Symmetric.MarkedClassConjugacyTriple
+import CombUnipotent.Symmetric.MarkedIntegrateForm
+import CombUnipotent.Symmetric.MarkedIntegrateBases
+import CombUnipotent.Symmetric.MarkedIntegrateGenerators
+import CombUnipotent.Symmetric.MarkedIntegrateWeights
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3332,6 +3336,8 @@ import CombUnipotent.Annihilator.OreAction
 import CombUnipotent.Annihilator.WeightSequence
 import CombUnipotent.Annihilator.TwistDiscrete
 import CombUnipotent.Annihilator.EulerAction
+import CombUnipotent.Annihilator.CentreSpecialization
+import CombUnipotent.Annihilator.GalleryInduction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -6235,6 +6241,15 @@ import CombUnipotent.Analysis.NativeRallisDeckGraded
 import CombUnipotent.Analysis.NativeRallisDeckValidity
 import CombUnipotent.Analysis.NativeRallisDeckMarked
 import CombUnipotent.Analysis.NativeRallisDeckCycles
+import CombUnipotent.Analysis.NativeRallisDeckProjection
+import CombUnipotent.Analysis.NativeRallisDeckSeparation
+import CombUnipotent.Analysis.NativeRallisDeckSpace
+import CombUnipotent.Analysis.NativeRallisDeckComplement
+import CombUnipotent.Analysis.NativeRallisDeckSmooth
+import CombUnipotent.Analysis.NativeRallisDeckPairing
+import CombUnipotent.Analysis.NativeRallisDeckVacuum
+import CombUnipotent.Analysis.NativeRallisDeckSource
+import CombUnipotent.Analysis.NativeRallisDeckTwist
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -6683,6 +6698,7 @@ import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.TwoDenominators
+import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.FilteredLift
