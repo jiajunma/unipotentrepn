@@ -2367,6 +2367,8 @@ import CombUnipotent.Theory.JAMSUnitColumns
 import CombUnipotent.Theory.JAMSUnitVelocities
 import CombUnipotent.Theory.JAMSUnitaryColumns
 import CombUnipotent.Theory.JAMSUnitaryReindex
+import CombUnipotent.Theory.JAMSDeckSigns
+import CombUnipotent.Theory.JAMSProjectionSigns
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
 import CombUnipotent.Theory.JAMSConjugateVelocity
