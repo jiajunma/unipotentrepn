@@ -545,3 +545,105 @@ inclusion and the two character comparisons. For a general
 source in the two switched types the weak upper estimates are
 a separate requirement. No equality between the two lifts is
 included in the chart data.
+
+\section{The constant term on the actual charts}
+
+We next replace the top character input in
+Theorem~\ref{thm:levi_chart_transfer}. We keep the source,
+the flag, the scalar character of the linear block and the
+chosen section representation fixed throughout.
+
+\begin{lemma}[Full vector realization]
+  \label{lem:levi_vector_chart}
+  \lean{BMSZ.Theory.LeviExtension.vector_chart}
+  \leanok
+  \uses{prop:wfv_analytic,thm:native_rallis_real_charts}
+  On any one of the prescribed normalized charts the section
+  action realizes all weakly smooth vector sections with the
+  transformation laws for the small parabolic and the middle
+  group. Evaluation is continuous and separates vectors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Standardize the compact open sections using the growth
+  estimate for the natural character. Its restriction to the
+  diagonal is trivial. The moderate growth of the smooth pair
+  gives the matrix estimate. Averaging the Schwartz presentation
+  controls the weak derivatives. The full vector realization
+  of Proposition~\ref{prop:wfv_analytic} now applies to the
+  original target action.
+\end{proof}
+
+\begin{definition}[The three trace problems]
+  \label{def:levi_trace_inputs}
+  \lean{BMSZ.Theory.LeviExtension.levi_trace, BMSZ.Theory.LeviExtension.section_trace, BMSZ.Theory.LeviExtension.chart_kernel, BMSZ.Theory.LeviExtension.TraceInputs}
+  \leanok
+  \uses{lem:levi_vector_chart,thm:wf_haar_exact,def:wf_compact_trace}
+  Use the Haar measure of the given ambient group and the
+  corresponding product disintegration for the Levi. The first
+  two inputs are nuclear trace rules, one for the inducing
+  action on the image of the Levi cover and one for right
+  translation on the chosen sections. The third is expansion
+  of the smooth kernel for each ambient test function in a
+  common series of compact evaluations. The linear character
+  and the action of the middle group descend together to the
+  Levi. In particular their common central elements are counted
+  only once.
+\end{definition}
+
+\begin{theorem}[Normalized constant term and top coefficients]
+  \label{thm:levi_chart_top}
+  \lean{BMSZ.Theory.LeviExtension.chart_trace, BMSZ.Theory.LeviExtension.chart_formula, BMSZ.Theory.LeviExtension.chart_character, BMSZ.Theory.LeviExtension.chart_top}
+  \leanok
+  \uses{def:levi_trace_inputs,thm:wf_compact_identity,thm:wf_germ_equation,def:wf_germ_scope}
+  For a test function $f$, write $f_P$ for its normalized
+  constant term. Under Definition~\ref{def:levi_trace_inputs}
+  and with $\tau$ the inducing action, one has
+  \[
+       \operatorname{tr}((\operatorname{Ind}_P^G\tau)(f))
+          =\operatorname{tr}(\tau(f_P)).
+  \]
+  Given also the two single-group local expansions in the same
+  coordinates, the top coefficients satisfy the real orbit
+  induction identity of Appendix~A.3 at the doubling flag.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The section action is strongly continuous by the open cell
+  construction. The scalar coefficients of the weighted Levi
+  action are continuous since their pullbacks to the product
+  cover are continuous. Evaluate the section trace by the kernel
+  series. Evaluating the Levi trace in the same series gives
+  the same compact diagonal by Theorem~\ref{thm:wf_compact_identity}.
+  This proves the first equality for every test. Take the limits
+  in the two expansions using Theorem~\ref{thm:wf_germ_equation}.
+  The size of the flag is positive and at least the second
+  column of the smaller orbit, and the sum of its columns is
+  the dimension of the middle space. These are precisely the
+  conditions used to identify the geometric induction rule.
+\end{proof}
+
+\begin{theorem}[Application to the second integral quotients]
+  \label{thm:levi_trace_outputs}
+  \lean{BMSZ.Theory.LeviExtension.ChartTraces, BMSZ.Theory.LeviExtension.trace_induction, BMSZ.Theory.LeviExtension.trace_transfer}
+  \lean{BMSZ.Theory.LeviExtension.trace_total, BMSZ.Theory.LeviExtension.trace_weak, BMSZ.Theory.LeviExtension.trace_marked}
+  \leanok
+  \uses{thm:levi_chart_top,lem:levi_section_bound,thm:levi_chart_weak}
+  Under the same assumptions on each chosen chart, assume the
+  support inclusion for normalized sections and the
+  Schmid--Vilonen comparisons. In the range $\mu>-\kappa-1$
+  the full weak sum and the separation criterion of
+  Theorem~\ref{thm:levi_chart_weak} hold. For a marked source,
+  iterates exist and every second integral quotient, with its
+  prescribed character, has the predicted weak cycle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  First use the support estimate to put the target graded
+  module in the domain of the comparison. Insert the top
+  coefficients from Theorem~\ref{thm:levi_chart_top} in the
+  two rank readings. Transfer from the chosen charts to all
+  realizations and apply the integral comparison. For a marked
+  source the measured upper bounds give exact cycles at both
+  stages. Forget the stabilizer action on the second quotient.
+\end{proof}
