@@ -1,3 +1,4 @@
+import CombUnipotent.AC.SliceModules
 import CombUnipotent.AC.SliceDescent
 import CombUnipotent.AC.SliceRegular
 
@@ -13,7 +14,7 @@ variable {V G : Type} [AddCommGroup V] [Module ℂ V] [Group G]
   {Q : ClassicalSpace V} {s : Cover G Q}
   {M : Type} [AddCommGroup M] [Module ℂ M]
 
-variable [Module (Poly V) M] [IsScalarTower ℂ (Poly V) M]
+variable [Module (Poly V) M]
 
 def rep {v : G → M →+ M} (d : Compatible s v) : G →* Module.End ℂ M where
   toFun := compactOp d

@@ -2922,6 +2922,10 @@ import CombUnipotent.Annihilator.OrbitDrop
 import CombUnipotent.Annihilator.OrbitLeading
 import CombUnipotent.Annihilator.DominantModules
 import CombUnipotent.Annihilator.VermaGenerator
+import CombUnipotent.Annihilator.GeneratorBasis
+import CombUnipotent.Annihilator.FiniteWords
+import CombUnipotent.Annihilator.VermaProper
+import CombUnipotent.Annihilator.HighestBasis
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -5411,6 +5415,8 @@ import CombUnipotent.Howe.SmoothFinite
 import CombUnipotent.Howe.SmoothScope
 import CombUnipotent.Howe.SmoothLine
 import CombUnipotent.Howe.SmoothRowHead
+import CombUnipotent.Howe.CompactSourceUnitary
+import CombUnipotent.Howe.CompactFixed
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5893,6 +5899,7 @@ import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
 import CombUnipotent.AC.HCBoundedCycles
 import CombUnipotent.AC.AffineBound
+import CombUnipotent.AC.PBWPower
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open

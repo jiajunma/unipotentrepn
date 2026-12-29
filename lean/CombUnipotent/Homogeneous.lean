@@ -185,3 +185,9 @@ import CombUnipotent.Homogeneous.VerticalData
 import CombUnipotent.Homogeneous.HorizontalMarks
 import CombUnipotent.Homogeneous.Proposition94
 import CombUnipotent.Homogeneous.DataValue
+import CombUnipotent.Homogeneous.DeterminantDatum
+import CombUnipotent.Homogeneous.DeterminantLabel
+import CombUnipotent.Homogeneous.DeterminantFibre
+import CombUnipotent.Homogeneous.DeterminantData
+import CombUnipotent.Homogeneous.DeterminantSquare
+import CombUnipotent.Homogeneous.DeterminantTransfer
