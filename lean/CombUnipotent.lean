@@ -5027,6 +5027,7 @@ import CombUnipotent.Analysis.NativeOrbit
 import CombUnipotent.Analysis.NativePhase
 import CombUnipotent.Analysis.NativeSmooth
 import CombUnipotent.Analysis.ThetaGood
+import CombUnipotent.Analysis.ThetaRadical
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
