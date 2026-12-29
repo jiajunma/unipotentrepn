@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.JAMSCharacter
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Analysis.Normed.Module.FiniteDimension
