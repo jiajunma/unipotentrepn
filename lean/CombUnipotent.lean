@@ -3255,6 +3255,13 @@ import CombUnipotent.Annihilator.WallSigns
 import CombUnipotent.Annihilator.WallStabilizerFree
 import CombUnipotent.Annihilator.WallUnique
 import CombUnipotent.Annihilator.WallLift
+import CombUnipotent.Annihilator.WallRay
+import CombUnipotent.Annihilator.WallRayDominant
+import CombUnipotent.Annihilator.ClassExpansion
+import CombUnipotent.Annihilator.OneLabel
+import CombUnipotent.Annihilator.WallSlope
+import CombUnipotent.Annihilator.OrbitScale
+import CombUnipotent.Annihilator.WallRayOrder
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix

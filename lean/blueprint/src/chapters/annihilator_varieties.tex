@@ -1842,6 +1842,35 @@
   supplies existence.
 \end{proof}
 
+\begin{lemma}[Weak order at a singular weight]
+  \label{lem:av_wall_ray}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDirection, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_sum_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_direction_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_direction_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_direction_regular, BMSZ.Counting.Continuation.AV.Translation.map_class, BMSZ.Counting.Continuation.AV.Translation.flat_count, BMSZ.Counting.Continuation.AV.Translation.pure_class, BMSZ.Counting.Continuation.AV.Flag.Roots.slope_nonnegative, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_nsmul_left, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_sub_scale, BMSZ.Counting.Continuation.AV.Standards.wall_pairing_le}
+  \leanok
+  \uses{def:av_composition,lem:av_integral,lem:av_top_orbit,thm:av_regular_translation}
+  Let $p$ be regular dominant and let $z$ be dominant with $p-z$
+  integral. Suppose $u^{-1}v$ belongs to the integral Weyl group
+  $H$ of $z$ and $L(vp)$ occurs in $M(up)$. Under regular translation
+  (\#45), for every $x$ pairing strictly positively with every
+  positive root one has $(vz,x)\leq (uz,x)$. The argument allows
+  singular $z$ and nonintegral parameters. We also verify substitution
+  of lists of simple factors under positive linear maps, detection
+  of a single label, and counting a column through a unique lift.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $d=|H|z-\sum_{s\in H}sz$. Each summand $z-sz$ belongs to the
+  root lattice. The orbit sum is fixed by $H$, hence vanishes on
+  the integral coroots. On such a positive coroot $d$ has value
+  $|H|$ times a nonnegative integer. The other coroots remain
+  nonintegral along $p+nd$ for $n\geq 0$. Thus regular translation
+  keeps the factor on this ray. The highest weight inequality gives
+  $(u(p+nd)-v(p+nd),x)\geq 0$. Its slope is $|H|(uz-vz,x)$, since
+  $u$ and $v$ agree on the orbit sum. The slope is nonnegative.
+  Substitution and counting follow by induction on a list of factors.
+  A class supported on one label is compared with a list of copies
+  of that label by equality of multiplicities.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
