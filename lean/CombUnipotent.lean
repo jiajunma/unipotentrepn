@@ -5285,6 +5285,7 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.FockSymbols
 import CombUnipotent.Howe.Homogeneous
 import CombUnipotent.Howe.UnitaryExtension
 import CombUnipotent.Howe.HomAction
