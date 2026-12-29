@@ -284,3 +284,10 @@ import CombUnipotent.Orbit.Eigenflag.UniformPower
 import CombUnipotent.Orbit.Eigenflag.FiniteCompletion
 import CombUnipotent.Orbit.Eigenflag.CompletedInclusion
 import CombUnipotent.Orbit.Eigenflag.CompletedImage
+import CombUnipotent.Orbit.Eigenflag.GraphKernels
+import CombUnipotent.Orbit.Eigenflag.GraphSeparation
+import CombUnipotent.Orbit.Eigenflag.CommonSection
+import CombUnipotent.Orbit.Eigenflag.FixedSeries
+import CombUnipotent.Orbit.Eigenflag.SeriesInCompletion
+import CombUnipotent.Orbit.Eigenflag.GraphComponents
+import CombUnipotent.Orbit.Eigenflag.GraphsOfFinite
