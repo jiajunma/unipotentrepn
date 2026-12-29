@@ -43,7 +43,6 @@ structure HalfFlag (p : Sheet D (C.Unip xs s z)) (a : p.system.Oriented)
     (b : BlockData u e (C.Residual xs s z) {y // a.first y} M (specialMap w)) where
   target : b.Selected w p a
   stable : ∀ W ∈ b.p.target.cw, pull (outer target.t) W ∈ b.p.target.cw
-  finite : b.p.target.category ∈ D.smoothCategories
   ind : ∀ x v, b.Ordinary x v
   flag : ∀ x v, Restricted (specialMap w) (MonoidHom.id _) (u.linear.rep x)
     (T.rep s (reduced xs s z) v.val) (T.rep s (reduced xs s z) v.val)
@@ -62,7 +61,6 @@ def sections (ht : TwoOrbits xs s) : OrientedSections u p a (b.selected d.target
   f := outer d.target.t
   conjugate := outer_position _ _
   stable := d.stable
-  finite := d.finite
   proj := rfl
   ind x v :=
     let o := d.ind x v
@@ -72,9 +70,10 @@ def sections (ht : TwoOrbits xs s) : OrientedSections u p a (b.selected d.target
 
 include d in
 theorem cases (ht : TwoOrbits xs s) (hc : Connected D {y // a.first y} xs s z .I)
-    (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I) :
+    (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
+    (len : ∀ x v, GoodCoinvariant.Length b.p.target.category (d.ind x v).Y) :
     TraceCases u :=
-  (d.sections ht).cases ht hc hr (d.target.disjoint b ht)
+  (d.sections ht).cases ht hc hr (d.target.disjoint b ht) len
 
 end HalfFlag
 end BlockData

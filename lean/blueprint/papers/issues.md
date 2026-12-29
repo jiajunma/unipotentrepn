@@ -7,8 +7,8 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 119 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 368 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 122 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 370 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -116,7 +116,10 @@ The independent statement of Theorem 2.1 is tracked in [#312](https://github.com
 | PAHS | P0 | [#365](https://github.com/jiajunma/unipotentrepn/issues/365) | Retire oscillatorModel by proving the actual scalar and flagged tests of JAMS Lemma 7.9(e) | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27), [#312](https://github.com/jiajunma/unipotentrepn/issues/312) |
 | PAHC | P0 | [#389](https://github.com/jiajunma/unipotentrepn/issues/389) | Identify the smooth catalog pairs by their actual Schrödinger coordinates before applying Howe duality | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27), [#312](https://github.com/jiajunma/unipotentrepn/issues/312) |
 | PAHP | P0 | [#391](https://github.com/jiajunma/unipotentrepn/issues/391) | Retire howeBilinear, howeClosure and howePairs throughout the quotient tower and the integral applications | [#334](https://github.com/jiajunma/unipotentrepn/issues/334), [#351](https://github.com/jiajunma/unipotentrepn/issues/351), [#365](https://github.com/jiajunma/unipotentrepn/issues/365), [#374](https://github.com/jiajunma/unipotentrepn/issues/374), [#389](https://github.com/jiajunma/unipotentrepn/issues/389) |
-| PAHL | P0 | [#393](https://github.com/jiajunma/unipotentrepn/issues/393) | Derive the smooth length input on the real tower and isolate the remaining category uses | [#334](https://github.com/jiajunma/unipotentrepn/issues/334), [#389](https://github.com/jiajunma/unipotentrepn/issues/389) |
+| PAHV | P0 | [#436](https://github.com/jiajunma/unipotentrepn/issues/436) | Transport composition series through the target chart and each valid real signature | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#334](https://github.com/jiajunma/unipotentrepn/issues/334), [#389](https://github.com/jiajunma/unipotentrepn/issues/389) |
+| PAHX | P0 | [#453](https://github.com/jiajunma/unipotentrepn/issues/453) | Apply the character projection to the given filtered quotient in the index-two argument | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) |
+| PAHY | P0 | [#468](https://github.com/jiajunma/unipotentrepn/issues/468) | Transfer an actual quotient-tower series to the full-group standard character calculation | [#334](https://github.com/jiajunma/unipotentrepn/issues/334) |
+| PAHL | P0 | [#393](https://github.com/jiajunma/unipotentrepn/issues/393) | Derive the smooth length input on the real tower and isolate the remaining category uses | [#334](https://github.com/jiajunma/unipotentrepn/issues/334), [#389](https://github.com/jiajunma/unipotentrepn/issues/389), [#436](https://github.com/jiajunma/unipotentrepn/issues/436), [#453](https://github.com/jiajunma/unipotentrepn/issues/453), [#468](https://github.com/jiajunma/unipotentrepn/issues/468) |
 | PAHR | P0 | [#317](https://github.com/jiajunma/unipotentrepn/issues/317) | Remove the registered Howe inputs from the good Siegel and doubled oscillator applications | [#312](https://github.com/jiajunma/unipotentrepn/issues/312), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27), [#334](https://github.com/jiajunma/unipotentrepn/issues/334), [#351](https://github.com/jiajunma/unipotentrepn/issues/351), [#374](https://github.com/jiajunma/unipotentrepn/issues/374), [#365](https://github.com/jiajunma/unipotentrepn/issues/365), [#389](https://github.com/jiajunma/unipotentrepn/issues/389), [#391](https://github.com/jiajunma/unipotentrepn/issues/391), [#393](https://github.com/jiajunma/unipotentrepn/issues/393) |
 | PALC | P0 | [#340](https://github.com/jiajunma/unipotentrepn/issues/340) | Prove triviality of the positive real center and the linear rows of Theorem 2.1 through rank one | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) |
 | PAAU | P0 | [#370](https://github.com/jiajunma/unipotentrepn/issues/370) | Identify the maximal stable ideal at a single dual row with the augmentation ideal in every type A rank | [#312](https://github.com/jiajunma/unipotentrepn/issues/312), [#353](https://github.com/jiajunma/unipotentrepn/issues/353), [#333](https://github.com/jiajunma/unipotentrepn/issues/333), [#345](https://github.com/jiajunma/unipotentrepn/issues/345) |
@@ -273,6 +276,8 @@ used in [#65](https://github.com/jiajunma/unipotentrepn/issues/65).
 
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
+| HAGL | P1 | [#437](https://github.com/jiajunma/unipotentrepn/issues/437) | Prove finite length in the generated ambient category used in the alternative closed-image argument | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#374](https://github.com/jiajunma/unipotentrepn/issues/374), [#365](https://github.com/jiajunma/unipotentrepn/issues/365) |
+| HDBL | P1 | [#439](https://github.com/jiajunma/unipotentrepn/issues/439) | Establish smooth finite length for the actual distribution character blocks and their restricted groups | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#436](https://github.com/jiajunma/unipotentrepn/issues/436) |
 | RCH | P1 | [#37](https://github.com/jiajunma/unipotentrepn/issues/37) | Prove character independence on the admissible modules in the Rallis comparison | — |
 
 ## External proof obligations for Counting

@@ -1364,11 +1364,51 @@ Casselman--Wallach source in the target smooth category.
 
 \section{Removing the Howe fields from the integral hypotheses}
 
+\begin{definition}[A real chart for one smooth category]
+  \label{def:hw_smooth_chart}
+  \lean{BMSZ.Theory.GoodCoinvariant.Category.RealChart}
+  \leanok
+  \uses{def:hw_real_model}
+  For a category $C$ of actions choose a classical group $S$ with
+  its cover data and a group isomorphism $i$ from the covering group
+  to the group of $C$. Require, for every action $X$ on the latter,
+  that $X$ belongs to $C$ if and only if $i^*X$ is a
+  Casselman--Wallach object on the given cover. The topology on
+  the representation space stays fixed.
+\end{definition}
+
+\begin{lemma}[The target chart and its length]
+  \label{lem:hw_smooth_chart}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel.target_chart, BMSZ.Theory.GoodCoinvariant.Category.RealChart.finite, BMSZ.Howe.SmoothTower.atlas_chart, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_chart, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_series}
+  \leanok
+  \uses{def:hw_smooth_chart,thm:st_series,thm:hw_catalog}
+  The target of a pair with real coordinates admits a real chart.
+  Every category with a real chart has finite length. On the
+  normalized tower the chart is the identity, including at the
+  auxiliary values used to define a total family. In a parameter
+  catalog with the stated atlas comparison, every chosen
+  representative at a valid signature has a composition series
+  in the same atlas.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use both directions of the comparison on target objects. The
+  inclusion on source objects alone would not suffice here.
+  Pull an object to the cover, take a native series and pull its
+  maps back along the inverse isomorphism. The actions return
+  to the original ones and all the embeddings and quotient maps
+  keep their topologies. At a valid signature the catalog supplies
+  the chart. Choose the prescribed representatives of the submodules
+  and simple factors and conjugate the arrows by the matching
+  isomorphisms. The zero object uses the empty series. This argument
+  requires no chart at an excluded catalog signature.
+\end{proof}
+
 \begin{lemma}[The smooth category in a chart]
   \label{lem:hw_atlas_length}
   \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.chart_twist, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_weak, BMSZ.Theory.GoodCoinvariant.undo_chart, BMSZ.Theory.GoodCoinvariant.chart_exact, BMSZ.Theory.GoodCoinvariant.chart_length, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_length}
   \leanok
-  \uses{thm:hw_catalog,thm:st_series}
+  \uses{thm:hw_catalog,thm:st_series,lem:hw_smooth_chart}
   Assume the atlas identification on the valid signatures.
   On every such signature its category has finite length and
   satisfies the weak scalar differentiability tests and character

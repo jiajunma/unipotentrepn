@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.DistributionFiltered
 import CombUnipotent.Theory.PrincipalModels
 import CombUnipotent.Theory.DistributionSelected
 
@@ -46,7 +47,6 @@ structure Half (v : Position C S alt sig) (a : PureSections C b d) where
   pfaffian : PfaffianBlock F (SpecialGroup S).subtype d.bad
   member : ∀ y ∈ T.cw alt sig, pull (specialMap v) (T.rep alt sig y) ∈ d.p.target.cw
   closed : d.p.target.ClosedUnderSubobjects
-  category : d.p.target.category ∈ D.smoothCategories
   stable : ∀ W ∈ d.p.target.cw, pull (outer t) W ∈ d.p.target.cw
   finite : ∀ x : C.Unip brows alt sig, (T.rep alt sig x.val).FiniteType
   piece : ∀ x : C.Unip brows alt sig, ∃ j ∈ a.packet, Nonempty (Piece v x.val (d.bad.π j))
@@ -99,8 +99,13 @@ theorem compare (ht : TwoOrbits brows alt) (x : L.model.U) :
   obtain ⟨u⟩ := (k.flag x).sequence (k.maximal x)
     ((k.det _).trans k.odd) (outer_position v k.t)
   obtain ⟨w,hw⟩ := a.series x
-  exact d.bad.select d.tgt k.closed (outer k.t) (outer_onto _) k.stable (k.disjoint ht)
-    k.category (k.member _ (a.family.cw _)) hw.member u (hw.character d.tgt)
+  refine d.bad.select_filtered (LocalAssumptions.characterAdditive _ d.tgt)
+    (outer k.t) k.stable (projector d.bad d.tgt k.closed)
+    (projector_fixed d.tgt k.closed d.bad) ?_ (k.member _ (a.family.cw _)) hw u
+  intro i
+  exact projector_zero d.tgt k.closed d.bad
+    (k.stable _ (d.bad.member i))
+    (simplePull _ (outer_onto _) (d.bad.simple i)) (fun j ↦ k.disjoint ht j i)
 
 def models (ht : TwoOrbits brows alt) : PureModels C b d where
   toPureSections := a
