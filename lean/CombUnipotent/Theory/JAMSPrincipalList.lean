@@ -30,8 +30,11 @@ theorem neutral_principal_entry {xs : DualPart} {m : ℕ} (h : Neutral.positives
     split <;> simp [hzero]
 
 theorem principal_positives (r : ℕ) (k : Kind) :
-    Neutral.positives (principalRows r (.classical k)) = Neutral.rowWeights (match k with | .B |
-      .M => 2*r | .C | .Cstar => 2*r+1 | .D | .Dstar => 2*r-1) := by
+    Neutral.positives (principalRows r (.classical k)) = Neutral.rowWeights
+      (match k with
+       | .B | .M => 2*r
+       | .C | .Cstar => 2*r+1
+       | .D | .Dstar => 2*r-1) := by
   cases k <;>
     by_cases hr : r = 0 <;>
       simp [principalRows, hr, Neutral.positives, Neutral.rowWeights]
