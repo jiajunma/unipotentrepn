@@ -242,3 +242,9 @@ import CombUnipotent.Homogeneous.Proposition411
 import CombUnipotent.Homogeneous.QuasiDomain
 import CombUnipotent.Homogeneous.UnderlyingPaint
 import CombUnipotent.Homogeneous.QuasiEvaluation
+import CombUnipotent.Homogeneous.OrthogonalRecovery
+import CombUnipotent.Homogeneous.PaintingDescentInput
+import CombUnipotent.Homogeneous.PaintingDescent
+import CombUnipotent.Homogeneous.SymplecticRecovery
+import CombUnipotent.Homogeneous.Proposition413
+import CombUnipotent.Homogeneous.LabelRecovery
