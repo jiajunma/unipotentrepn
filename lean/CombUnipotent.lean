@@ -7006,6 +7006,8 @@ import CombUnipotent.AC.RealizedLength
 import CombUnipotent.AC.PolynomialModel
 import CombUnipotent.AC.CompactVacua
 import CombUnipotent.AC.TraceFiltration
+import CombUnipotent.AC.TraceRelations
+import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
