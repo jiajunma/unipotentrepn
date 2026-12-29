@@ -331,6 +331,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | DWM2 | ed55ccff0d | 1 | 3 | Existence of a simple cyclic quotient iff the Verma ideal is proper for any parameter, with the Borel action on the generator. Finite dimension remains open. |
 | AV28 | 5edf304bf1 | 4 | 18 | Weight projection and additivity are proved for an arbitrary eigenbasis. The root lattice assertion is reduced to negative generation without using a Verma basis or central separation. Fresh job 4886003, request 7e1cd4ef0dd9423e8ccbf2dfab398942. |
 | DB17 | 04c4b5e5 | 12 | 42 | Scalar concentration holds in all six rows. Every joint comparison in 7.9(a)–(c) is a Fréchet isomorphism. The signed iterates in 7.12(a)–(c) give the full normalized direct sum for a SmoothPair on fixed blocks with the coefficient bound. Only (d) still uses #37. Fresh 4886062 / `04e905ecb8e84862a891c4d4d953aa6c` on `bc337182f200`, no build or replay hit. All 36 theorem probes on 4885800 had empty paths. |
+| CC2 | 1ee8546b84 | 3 | 12 | Cartan conjugacy for all families, including half-neutral elements, quotient models and zeros. Even orthogonal frames require matching volume. Block orientations and the very even case remain in #135. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
