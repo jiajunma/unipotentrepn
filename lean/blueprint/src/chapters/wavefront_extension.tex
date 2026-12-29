@@ -224,3 +224,129 @@ the source calculation from the geometric computation of
 This proves the source calculation in Proposition~9.5. Identifying
 the induced character on the target, comparing its wavefront cycle
 with the weak cycle and proving the target bound are separate steps.
+
+\section{The orbit bound and the two character comparisons}
+
+Write $P$ for the complex isotropic plane in the defining
+space of $G_2$, and $k=\dim_{\mathbf C} P$. Identify the middle
+quotient $P^\perp/P$ with the defining space of $G_1$ so that
+skew operators remain skew. Use the same classical type on
+both sides, with the signature of $G_1$ equal to that of
+the middle quotient. Each real group carries the specified
+cover and infinitesimal directions. In the next steps the
+top character cycles are data. We keep separate the results
+that identify them with graded ranks and the geometric rule
+that takes the source cycle to the target cycle.
+
+\begin{lemma}[Saturating both diagonal blocks]
+  \label{lem:levi_saturation}
+  \lean{BMSZ.Theory.LeviExtension.jointMatrices_iff, BMSZ.Theory.LeviExtension.saturation_eq, BMSZ.Theory.LeviExtension.jointSaturation}
+  \lean{BMSZ.Theory.LeviExtension.jointMatrices, BMSZ.Theory.LeviExtension.source_bounds, BMSZ.Theory.LeviExtension.moving_flag}
+  \leanok
+  \uses{thm:levi_zero_section,lem:family_parabolic_fixed}
+  For the given Levi extension, form the union of the full
+  complex orbits of the two diagonal blocks over the points of
+  the joint graded support. Add the strictly lowering endomorphisms
+  of the fixed flag and take the full complex isometry saturation.
+  This gives exactly the same set as using a zero block on $P$
+  and the support of the restriction on $P^\perp/P$.
+  If the restriction has a weak cycle at the prescribed shape,
+  the set is also the moving flag locus of
+  Lemma~\ref{lem:family_parabolic_fixed}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The zero section gives both inclusions before adjoining any
+  lowering operator. For the moving flag description, take a
+  matrix point in the support of the restriction. Its membership
+  in the Cartan summand makes it skew, and the annihilating power
+  of the orbit ideal gives the rank bounds at every exponent.
+  In particular the power indexed by the length of the column
+  list is zero. The middle point is therefore nilpotent even if
+  its orbit lies in the boundary. The fixed flag computation
+  applies to all such points at once.
+\end{proof}
+
+\begin{proposition}[The orbit bound from support induction]
+  \label{prop:levi_induced_bound}
+  \lean{BMSZ.Theory.LeviExtension.induced_point, BMSZ.Theory.LeviExtension.induced_bound, BMSZ.Theory.LeviExtension.SupportInclusion}
+  \leanok
+  \uses{lem:levi_saturation,lem:family_parabolic_points,prop:family_parabolic_bound}
+  Let $\lambda$ be the source columns, of the required parity.
+  Suppose $k>0$ and the target dimension is $|\lambda|+2k$.
+  Assume the matrix support of the normalized induction is
+  contained in the Zariski closure of the saturation of the
+  joint support just defined. Then the support of every good
+  target filtration lies in the rank variety of the induced
+  columns. The input inclusion uses no chosen orbit on the target.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the moving flag description and the power rank estimates
+  to all points before closure. Minors make the same estimates
+  valid after closure. A point of any good target filtration is a
+  point of the representation variety. The matrix tests imply
+  the support bound at all primes by
+  Lemma~\ref{lem:family_parabolic_points}.
+\end{proof}
+
+\begin{lemma}[The two graded readings at one flag]
+  \label{lem:levi_comparison}
+  \lean{BMSZ.Theory.LeviExtension.source_labels, BMSZ.Theory.LeviExtension.target_labels, BMSZ.Theory.LeviExtension.source_table}
+  \lean{BMSZ.Theory.LeviExtension.target_table, BMSZ.Theory.LeviExtension.source_bound, BMSZ.Theory.LeviExtension.encoded_source}
+  \lean{BMSZ.Theory.LeviExtension.target_reading, BMSZ.Theory.LeviExtension.comparison}
+  \leanok
+  \uses{lem:wfr_fibres,thm:levi_zero_section}
+  Take good filtrations on the source and target and real
+  character cycles $m,n$ at the corresponding shapes. Compare
+  them by Schmid--Vilonen on these two modules at bounded members.
+  The encoding of $m$ is the given weak cycle of the restriction.
+  If the target support satisfies the induced rank bound, the
+  target filtration reads the encoding of $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The types and signatures identify the two sets of labels with
+  the corresponding compact orbit tables, including the table
+  for the adapted middle space. On either bounded domain the
+  comparison gives the fibre ranks at each open orbit. Both
+  encoded cycles are supported on their tables. The finitely
+  generated graded modules therefore read these cycles.
+  Uniqueness of the reading on the source gives the first assertion.
+\end{proof}
+
+\begin{theorem}[Proposition 9.5 with the character inputs specified]
+  \label{thm:levi_938}
+  \lean{BMSZ.Theory.LeviExtension.encoded_induction, BMSZ.Theory.LeviExtension.induced_reading, BMSZ.Theory.LeviExtension.of_comparisons}
+  \lean{BMSZ.Theory.LeviExtension.proposition_9_5}
+  \leanok
+  \uses{prop:levi_induced_bound,lem:levi_comparison,cor:open_map,thm:induced_weak,prop:family_weak_actual}
+  Impose also $c_2(\lambda)\le k$ as in (9.34). Use a genuine
+  smooth moderate target with a good filtration on the specified
+  cover. Assume the support inclusion in
+  Proposition~\ref{prop:levi_induced_bound}. Register the two bounded
+  Schmid--Vilonen comparisons and the top wavefront identity
+  of Theorem~A.3 for this same pair of real character cycles.
+  Then the normalized induction is bounded at the induced shape
+  and its actual weak cycle is the image of the given weak
+  cycle under (9.38).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The bound follows from Proposition~\ref{prop:levi_induced_bound}.
+  On the bounded source the top wavefront identity applies to
+  the geometric induction map. Appendix~A identifies this map
+  uniquely and computes its encoding for $k>0$ and
+  $c_2(\lambda)\le k$. Thus the encoding of $n$ is the
+  induction of the encoding of $m$. Read the former on the
+  good target filtration using Lemma~\ref{lem:levi_comparison}.
+  Strong continuity gives compact covariance and compact
+  averaging. Genuineness permits the compact action to descend,
+  so the rank reading belongs to the actual weak assignment.
+\end{proof}
+
+The two registry fields used here are
+\texttt{familySchmidVilonen} and \texttt{topWavefront}.
+The parabolic support inclusion remains a separate hypothesis.
+The proof uses no registration that already asserts boundedness
+of the induced representation.
