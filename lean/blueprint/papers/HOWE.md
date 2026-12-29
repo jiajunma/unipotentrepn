@@ -996,6 +996,55 @@ images still uses independence, and the general generated-category
 argument requires smooth finite length. The proof on one flag uses
 scalar length bounds and does not require this general length input.
 
+## Detecting the kernel by a dimension lower bound
+
+For [#386](https://github.com/jiajunma/unipotentrepn/issues/386),
+[the dimension test](../../CombUnipotent/Howe/ProjectionBoundary.lean)
+uses the strict boundary inequality on one good filtration. The
+[graded comparison](../../CombUnipotent/Howe/ProjectionPBW.lean) carries
+the growth bound to the same support. The hypothesis
+[quotientLower](../../CombUnipotent/Howe/ProjectionLower.lean)
+concerns every proper two-sided ideal containing the given equations,
+including ideals that have no additional stability.
+
+The [generator comparison](../../CombUnipotent/Howe/ProjectionGenerators.lean)
+and [enveloping comparison](../../CombUnipotent/Howe/ProjectionEnvelope.lean)
+transport the scalar equations. Given a realization for the full row
+on the target sheet, [closed layers](../../CombUnipotent/Howe/ProjectionLayers.lean)
+inherit realizations of finite length. The
+[application](../../CombUnipotent/Howe/ProjectionKernelTest.lean)
+tests the same projection as #316. The
+[two-row application](../../CombUnipotent/Howe/ProjectionTwoLower.lean)
+uses the known singleton and nonvanishing results in the three specified ranges.
+
+Still open are the realization on the full row (#348, #379, #394),
+the actual centers along the history (#173), the lower bound (#386)
+and the general integral coefficient tests (#368). The kernel argument
+does not prove the stable maximal ideal assertion of Lemma 10.8.
+
+## The full invariant images on the Schwartz space
+
+The [Weyl filtration](../../CombUnipotent/Howe/WeylWords.lean) and
+[comparison](../../CombUnipotent/Howe/WeylComparison.lean) for
+[#324](https://github.com/jiajunma/unipotentrepn/issues/324) use
+iterated commutators. For the two positive compact real forms,
+[the fixed algebras](../../CombUnipotent/Howe/WeylActions.lean)
+come from opposite multiplication on the rectangular space.
+
+This gives a second proof of the image equality in
+[O1–O3](ac/oscillator.md). [The two enveloping maps](../../CombUnipotent/Howe/WeylEnvelopes.lean)
+use the original Fock normalization. The [full groups act](../../CombUnipotent/Howe/WeylNatural.lean)
+on the generated algebra. The [polynomial orbit](../../CombUnipotent/Howe/WeylRegular.lean)
+of a common preimage can be [averaged](../../CombUnipotent/Howe/WeylAveraging.lean)
+within the same PBW degree. This keeps both orthogonal components.
+
+The [intersection theorem](../../CombUnipotent/Howe/WeylIntersection.lean)
+and [its Schwartz instance](../../CombUnipotent/Howe/WeylSchwartz.lean)
+compare the quadratic images before any quotient. To use this in #173,
+compare with the real actions in [CenterNative](../../CombUnipotent/Howe/CenterNative.lean)
+and identify the specified center coordinates. The joint highest weight
+tests of #327 concern the eigenvalues of these common operators.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
