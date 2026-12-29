@@ -3028,6 +3028,7 @@ import CombUnipotent.Annihilator.AbsoluteGrowth
 import CombUnipotent.Annihilator.AllWeights
 import CombUnipotent.Annihilator.RegularSimples
 import CombUnipotent.Annihilator.LeadingWord
+import CombUnipotent.Annihilator.WordSpan
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
