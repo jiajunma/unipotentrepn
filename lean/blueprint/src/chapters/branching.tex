@@ -1026,3 +1026,56 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   irreducibility. Induction is along the whole group and
   $v\otimes z\mapsto zv$ removes this line from an outer product.
 \end{proof}
+
+\begin{lemma}[Counting 8.4 on the representations in (8.8) and (8.10)]
+  \label{lem:counting_8_4}
+  \lean{BMSZ.Counting.Induction.selected_rank, BMSZ.Counting.Induction.selectedFull, BMSZ.Counting.Induction.selectedEven, BMSZ.Counting.Induction.selected_complement, BMSZ.Counting.Induction.metaplectic_pair}
+  \lean{BMSZ.Counting.Induction.metaplectic, BMSZ.Counting.Induction.orthogonal_distinct, BMSZ.Counting.Induction.orthogonal, BMSZ.Counting.Induction.bad_size, BMSZ.Counting.Induction.badM, BMSZ.Counting.Induction.badD, BMSZ.Counting.Induction.good_D}
+  \lean{BMSZ.Counting.Induction.lemma_8_4_M, BMSZ.Counting.Induction.lemma_8_4_D}
+  \leanok
+  In the notation of Counting, p.~57, let $S$ be a selection
+  in the primitive pair set $P$ of the good orbit. Write $U_S$
+  for the label (8.10), $V_S$ for the corresponding full ordered
+  label and $A$ for (8.8). For $\widetilde C$ we have
+  $U_S\simeq U_{P\setminus S}$ and
+  \[
+    \operatorname{Ind}_{W_b\times W'_g}^{W_b\times W_g}
+       (A\boxtimes U_S)\simeq
+    \begin{cases}
+      A\boxtimes V_{\varnothing} & P=\varnothing,\\
+      (A\boxtimes V_S)\oplus(A\boxtimes V_{P\setminus S})
+        & P\ne\varnothing .
+    \end{cases}
+  \]
+  Here $W_b,W_g$ denote the full signed groups of the two ranks.
+  For $D,D^*$ put $B=\operatorname{Ind}_{W'_b}^{W_b} A$. Then
+  \[
+    \operatorname{Ind}_{W'_b\times W'_g}^{W_b\times W_g}
+       (A\boxtimes U_S)\simeq
+    \begin{cases}
+      B & n_g=0,\\
+      (B\boxtimes V_S)\oplus
+        (B\boxtimes(V_S\otimes\epsilon)) & n_g>0 .
+    \end{cases}
+  \]
+  At $n_g=0$ the action on $B$ is pulled back by the first
+  projection. The formulas hold for either allowed orientation.
+\end{lemma}
+\begin{proof}
+  \uses{lem:weyl_ind_outer,prop:weyl_pair_models,lem:weyl_labels,lem:bad_rank,thm:orbit_dimension}
+  \leanok
+  The bad diagrams in (8.6) and (8.7) have total size $n_b$.
+  The good pair in (8.9) has total size half the sum of the
+  good rows. In type $\widetilde C$ complementation exchanges
+  the diagrams, so it fixes the even label. The diagrams agree
+  exactly when $P$ is empty, in which case $S=\varnothing$.
+  The two alternatives now follow from
+  Proposition~\ref{prop:weyl_pair_models} by induction in the
+  second factor and the identity in the first.
+  In both orthogonal cases the first column of the left diagram
+  is strictly longer than that of the right whenever $n_g>0$.
+  Use the parity-twist form of the same proposition and induce
+  $A$ in the first factor. If $n_g=0$, remove the trivial line
+  on the right. Lemma~\ref{lem:weyl_ind_outer} identifies the
+  resulting maps with induction on the product.
+\end{proof}
