@@ -651,3 +651,88 @@ Casselman--Wallach source in the target smooth category.
   actions weakly gives commutation with each compact operator.
   Lemma~\ref{lem:hw_compact_model} now applies to both members.
 \end{proof}
+
+\section{The first surviving degree for the full compact groups}
+
+\begin{lemma}[The common lowest space]
+  \label{lem:hw_lowest}
+  \lean{BMSZ.Howe.Lowest, BMSZ.Howe.compact_lowest, BMSZ.Howe.partial_inverse, BMSZ.Howe.reverse_zero, BMSZ.Howe.Split.Symmetry.Models.propagate, BMSZ.Howe.Lowest.first, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.lowest}
+  \leanok
+  \uses{thm:hw_grade_model,lem:hw_compact}
+  Let $N_d$ be the closed span of all full-group translates of
+  grades of degree less than $d$. In the Schwartz grade of degree
+  $d$, choose a common compact complement $J_d$ to the intersection
+  with $N_d$. Such a complement exists. Every intertwiner for either
+  compact member from $J_d$ to an earlier grade is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The discarded subspace is stable under both full groups. Average
+  a projection onto its intersection with the current grade over
+  the product of the compact covers and take the kernel. The
+  retraction onto the complement intertwines the separate actions.
+  An increasing intertwiner to degree $d$ lands in $N_d$ by
+  Theorem~\ref{thm:hw_grade_model}. Indeed, the opposite derivative
+  preserves $N_d$, and both its input and the correction terms
+  belong there. Thus every compact map from an earlier grade to
+  $J_d$ is zero. A map in the reverse direction has an equivariant
+  partial inverse, obtained by averaging projections onto its kernel
+  and its image and inverting on the complement of its kernel.
+  Consequently the reverse map is zero as well.
+\end{proof}
+
+\begin{theorem}[Simultaneous compact columns]
+  \label{thm:hw_harmonics}
+  \lean{BMSZ.Howe.Lowest.first_mixed, BMSZ.Howe.Lowest.commuting, BMSZ.Howe.Lowest.generate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.first_generation, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.harmonics, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_layers}
+  \leanok
+  \uses{lem:hw_lowest,thm:hw_grade_model,lem:hw_native}
+  For every normalized pair, the two compact commutants on $J_d$
+  commute. Every compact intertwiner from $J_d$ to any grade sends
+  each $v$ into the closed span of $N_d$ and the opposite full-group
+  orbit of $v$. This gives the simultaneous compact columns on the
+  original Schwartz space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend the two endomorphisms by the retraction. In equal degrees
+  every raised term kills $J_d$ by Lemma~\ref{lem:hw_lowest}.
+  The mixed sums agree on $J_d$ with the original endomorphisms.
+  Since these sums commute on the full grade, their restrictions
+  commute. By Lemma~\ref{lem:hw_compact}, any endomorphism for one
+  compact group sends $v$ into the span of the other compact orbit.
+  Projection onto $J_d$ changes the value only by an element of
+  $N_d$. This handles equal degrees. Lower degrees vanish. Induct
+  on higher output degree, extending the map by the same retraction.
+  In every raised summand both the input to the derivative and all
+  correction terms belong to the indicated closed span by induction.
+  The span is stable under the derivative. Apply Lemma~\ref{lem:hw_native}
+  to the two resulting generation statements.
+\end{proof}
+
+\section{Consequences for real joint maps}
+\begin{theorem}[All ranks]
+  \label{thm:hw_consequences}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.degree_spaces, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.open_howe, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_multiplicity, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_of_strict, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_howe, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.simple_head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_quotient}
+  \leanok
+  \uses{thm:hw_harmonics,thm:hw_native_joint,lem:hw_multiplicity,thm:hw_graph}
+  Fix any normalized real pair, including zero ranks. For a nonzero
+  simple Casselman--Wallach source, two open joint surjections from
+  the completed tensor to simple Hausdorff targets give isomorphic
+  targets. The full lift has at most one maximal proper closed invariant
+  subspace and has one if nonzero. Every nonzero Hausdorff open joint
+  quotient admitting an invariant positive definite Hermitian form
+  is irreducible. Moreover for simple Casselman--Wallach objects on
+  the two sides, every continuous equivariant bilinear map is a
+  multiple of any given nonzero one. If dense projections of closed
+  invariant relations are open surjections in both smooth categories,
+  the relation defined by arbitrary nonzero continuous equivariant
+  bilinear maps is single valued in both directions on isomorphism classes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:hw_harmonics} supplies both columns in
+  Theorem~\ref{thm:hw_native_joint}. The same columns give the
+  degree spaces in Lemma~\ref{lem:hw_multiplicity}. For the last
+  assertion apply Theorem~\ref{thm:hw_graph} with the indicated
+  projection hypotheses.
+\end{proof}

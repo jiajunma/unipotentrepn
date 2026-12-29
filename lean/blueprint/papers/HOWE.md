@@ -114,8 +114,8 @@ reproducing coefficient with a prescribed vector. [Intertwiner](../../CombUnipot
 turns the finite degree tests into the compact operator required by the
 graph argument. [Commuting](../../CombUnipotent/Howe/Commuting.lean)
 proves the diagonal test if the two commutants commute on the chosen
-finite space. The off-diagonal tests and the identification of the
-harmonic spaces are still required.
+finite space. The joint lowest spaces below supply the off-diagonal
+tests and identify the harmonic spaces.
 
 [Average](../../CombUnipotent/Howe/Average.lean) and
 [Strict](../../CombUnipotent/Howe/Strict.lean) lift compact finite vectors
@@ -163,14 +163,14 @@ for complex-valued real linear forms gives
 [quadratic generation](../../CombUnipotent/Howe/Quadratic.lean).
 The hypotheses use the substitution convention $f(X_a z)$, so the
 change of variables on the parameter space absorbs $X_a g$. The
-remaining matrix calculation must implement this convention on the
+matrix and symbol calculations below implement this convention on the
 creation space and its conjugate for each compact member.
 
 ## The raw joint quotient
 
 [Grades](../../CombUnipotent/Howe/Grades.lean) uses the actual
-creation grades and compact actions. Both intertwiner conditions are
-still required to construct the columns. [Native](../../CombUnipotent/Howe/Native.lean)
+creation grades and compact actions. Both intertwiner conditions enter
+the construction of the columns. [Native](../../CombUnipotent/Howe/Native.lean)
 gives the bilinear graph from these columns and rapid generation.
 [Descent](../../CombUnipotent/Howe/Descent.lean) obtains smooth moderate
 growth for a Hausdorff open joint quotient without finite length on the
@@ -246,3 +246,70 @@ equivariant lower terms. The [native comparison](../../CombUnipotent/Howe/Native
 uses both covers and a single family of identifications. This supplies
 the triangular formulas on the original Schwartz grades for
 [#64](https://github.com/jiajunma/unipotentrepn/issues/64).
+
+## The remaining projection problem
+
+[The projection theorem](https://github.com/jiajunma/unipotentrepn/issues/65)
+concerns a closed invariant relation in a product of two objects of
+the same native category. A dense first projection must be onto and
+open. The rapid generation criterion above gives one sufficient
+condition. The following direct comparison is a proof plan. It does
+not assume the existence part of the general globalization theorem
+in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
+
+1. Factor out the vertical subspace. On the resulting graph compare
+   a continuous seminorm $q$ with the pullback $p$ of a continuous
+   norm on the first factor. Both should have locally bounded action
+   constants. Write $L_q(v)$ for the maximum of $q$ on the derivatives
+   along a fixed real basis. Use compact averaging and finite rank
+   to get a finite comparison constant $C(R)$ on $L_q(v)\le Rq(v)$
+   ([#116](https://github.com/jiajunma/unipotentrepn/issues/116)).
+2. Use products of lifted one-parameter subgroups to smooth at scale
+   $h$. Compute the effect of each rescaled Lie derivative by
+   integration by parts in these coordinates
+   ([#117](https://github.com/jiajunma/unipotentrepn/issues/117)).
+   Show that invariant trace tensors give operators satisfying monic
+   polynomials on the smooth representation. Every real covector
+   annihilating the leading symbols should have zero in its coadjoint
+   orbit closure ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
+3. Seek a polynomial bound on $C(R)$ by contradiction. At scales
+   where the ratio $C(R)/C(R/2)$ is unbounded, rescale at $h=1/R$.
+   The proposed limit seminorms on test functions should have
+   common Fourier support for all group translates. The derivatives
+   should exclude a neighborhood of zero for every conjugate, while
+   the central equations force support on the common characteristic
+   set ([#119](https://github.com/jiajunma/unipotentrepn/issues/119)).
+4. Given a bound of order $N$, apply it with $R=h^{-2}$ to
+   successive differences of smoothings whose first $2N+2$ moments
+   vanish. The derivative error should be bounded by $C h q(v)$,
+   allowing absorption after summing at small dyadic scales. This
+   would give continuity in the range topology
+   ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+
+## Joint lowest spaces
+
+For [#64](https://github.com/jiajunma/unipotentrepn/issues/64) the
+[common complement](../../CombUnipotent/Howe/NativeLowest.lean)
+uses one Haar average on the product compact group. The discarded
+space is the closure of the algebraic span of earlier full-group
+translates. The [partial inverse](../../CombUnipotent/Howe/ReverseMaps.lean)
+and [propagation](../../CombUnipotent/Howe/Propagation.lean) imply
+[vanishing to lower grades](../../CombUnipotent/Howe/FirstMaps.lean).
+Only the sums of the mixed lifts have to preserve the complement for
+the [commutation argument](../../CombUnipotent/Howe/FirstCommutants.lean).
+[Generation](../../CombUnipotent/Howe/FirstGeneration.lean) in every
+grade gives [both compact columns](../../CombUnipotent/Howe/Harmonics.lean).
+The construction works for all normalized pairs, including zero ranks.
+
+## Consequences in all ranks
+
+[Consequences](../../CombUnipotent/Howe/Consequences.lean) discharges
+the column hypotheses in the joint comparison, uniqueness of the maximal
+kernel, existence of the simple head for a nonzero full lift, and
+irreducibility of a nonzero positive open quotient. The source is a
+nonzero simple object of the native category. For simple objects on
+both sides the multiplicity bound holds for all continuous equivariant
+bilinear maps, with no openness assumption. For those same maps
+the two directions of uniqueness up to topological isomorphism in
+`howe_of_strict` use [#65](https://github.com/jiajunma/unipotentrepn/issues/65)
+on each side. No nonvanishing assertion for a prescribed input follows.

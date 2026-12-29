@@ -428,3 +428,186 @@ of the calculations below uses a regular section of an orbit map.
   as well. Specialize a generic lift where the new denominator
   is nonzero to conclude.
 \end{proof}
+
+\section{Local regularity on a homogeneous space}
+
+\begin{lemma}[Polynomial maps on products]
+  \label{lem:hom_product}
+  \lean{BMSZ.Homogeneous.CoordAlg, BMSZ.Homogeneous.evalAt, BMSZ.Homogeneous.evalAt_apply}
+  \lean{BMSZ.Homogeneous.AllPoints, BMSZ.Homogeneous.Separates, BMSZ.Homogeneous.tensorEval}
+  \lean{BMSZ.Homogeneous.tensor_at, BMSZ.Homogeneous.tensor_simple, BMSZ.Homogeneous.productRing}
+  \lean{BMSZ.Homogeneous.product_mem, BMSZ.Homogeneous.product_finite, BMSZ.Homogeneous.product_left}
+  \lean{BMSZ.Homogeneous.product_right, BMSZ.Homogeneous.AllPoints.prod, BMSZ.Homogeneous.Separates.prod}
+  \lean{BMSZ.Homogeneous.constant_mem, BMSZ.Homogeneous.RegularPull, BMSZ.Homogeneous.RegularPull.id}
+  \lean{BMSZ.Homogeneous.RegularPull.const, BMSZ.Homogeneous.RegularPull.comp, BMSZ.Homogeneous.RegularPull.pair}
+  \lean{BMSZ.Homogeneous.RegularPull.fst, BMSZ.Homogeneous.RegularPull.snd, BMSZ.Homogeneous.RegularPull.prod}
+  \lean{BMSZ.Homogeneous.product_le, BMSZ.Homogeneous.product_fibres, BMSZ.Homogeneous.product_split}
+  \leanok
+  \uses{lem:hom_tensor}
+  For subalgebras $A\subset k^X$ and $B\subset k^Y$, give
+  $X\times Y$ the algebra of finite sums of products of functions
+  from $A$ and $B$. Finite generation, separation of points and
+  realization of every $k$-valued character by a point each pass
+  to products. Two points of the product have equal evaluations
+  exactly when both coordinate evaluations agree. Polynomial
+  maps, defined by pullback of functions, admit products and
+  composition.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The product ring is the image of $A\otimes_k B$. Each
+  character pulls back to a pair of characters by restriction to
+  the two factors. Evaluation at a pair giving these restrictions
+  agrees on pure tensors and hence everywhere. Functions of just
+  one variable belong to the product algebra, giving the fibre
+  criterion. Pullbacks preserve finite sums of products.
+\end{proof}
+
+\begin{lemma}[Adding a group parameter]
+  \label{lem:hom_parameter}
+  \lean{BMSZ.Homogeneous.GroupCoords, BMSZ.Homogeneous.OrbitAlgebra, BMSZ.Homogeneous.GroupCoords.left}
+  \lean{BMSZ.Homogeneous.GroupCoords.right, BMSZ.Homogeneous.GroupCoords.quotient, BMSZ.Homogeneous.GroupCoords.prod}
+  \lean{BMSZ.Homogeneous.OrbitAlgebra.fixed, BMSZ.Homogeneous.OrbitAlgebra.preimage, BMSZ.Homogeneous.OrbitAlgebra.trivial}
+  \lean{BMSZ.Homogeneous.OrbitAlgebra.prod, BMSZ.Homogeneous.OrbitAlgebra.parameter}
+  \leanok
+  \uses{lem:hom_product}
+  Write $B\subset k^G$ for a finitely generated algebra separating
+  points of a group $G$. Assume every $k$-valued character is
+  evaluation at a point and multiplication and inverse are
+  polynomial. Let $A\subset B$ be stable under left translations
+  and have the right $U$-cosets as fibres. If $H$ is another such
+  affine group, the product with $H$ satisfies the corresponding
+  hypotheses for $\{1\}\times U\subset H\times G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:hom_product} to the two group laws,
+  inverse maps and translations. The two fibre criteria give
+  equality of the $H$-coordinates and equality modulo $U$ on
+  $G$. The argument needs no assertion about characters at
+  boundary points of the affine closure of the orbit.
+\end{proof}
+
+\begin{lemma}[Regular germs and affine functions]
+  \label{lem:hom_germs}
+  \lean{BMSZ.Homogeneous.RegAt, BMSZ.Homogeneous.regular_iff, BMSZ.Homogeneous.RegAt.polynomial}
+  \lean{BMSZ.Homogeneous.RegAt.mono, BMSZ.Homogeneous.RegAt.pull, BMSZ.Homogeneous.RegAt.add}
+  \lean{BMSZ.Homogeneous.RegAt.mul, BMSZ.Homogeneous.RegAt.constant, BMSZ.Homogeneous.RegAt.inv}
+  \lean{BMSZ.Homogeneous.RegAt.div, BMSZ.Homogeneous.RegAt.congr, BMSZ.Homogeneous.RegAt.sum}
+  \lean{BMSZ.Homogeneous.denominatorIdeal, BMSZ.Homogeneous.point_ideal, BMSZ.Homogeneous.polynomial_of_regular}
+  \leanok
+  \uses{lem:hom_generic}
+  A function $f$ on $X$ is regular at $x$ in the coordinates
+  $A\subset k^X$ if it agrees with $p/q$ on $D(q)$ for some
+  $p,q\in A$ with $q(x)\ne0$. Equivalently one can require
+  $p=qf$ on the whole set. Such germs form a ring, admit
+  division by germs nonzero at the point and pull back by
+  polynomial maps. If $k$ is algebraically closed, $A$ is
+  finitely generated and all its $k$-valued characters occur
+  on $X$, a function regular at every point belongs to $A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply the initial numerator and denominator by $q$ to
+  extend the cleared equality. Ordinary fraction arithmetic
+  gives the assertions about germs. For the last assertion the
+  ideal of $q\in A$ with $qf\in A$ has no common zero.
+  A proper ideal would give a character by applying the
+  Nullstellensatz to its quotient. Thus $1$ is a denominator.
+\end{proof}
+
+\begin{lemma}[Two coefficients of one vector]
+  \label{lem:hom_joint}
+  \lean{BMSZ.Homogeneous.translateSpan, BMSZ.Homogeneous.mem_translate, BMSZ.Homogeneous.translate_le}
+  \lean{BMSZ.Homogeneous.translate_finite, BMSZ.Homogeneous.translate_stable, BMSZ.Homogeneous.PolynomialAction}
+  \lean{BMSZ.Homogeneous.translateAction, BMSZ.Homogeneous.translate_coefficient, BMSZ.Homogeneous.translate_regular}
+  \lean{BMSZ.Homogeneous.parallel, BMSZ.Homogeneous.PolynomialAction.parallel, BMSZ.Homogeneous.joint_coefficients}
+  \leanok
+  \uses{lem:hom_product,lem:hom_parameter}
+  For $p,d\in B$ as in Lemma~\ref{lem:hom_parameter}, there is a
+  finite-dimensional representation $\rho$ of $G$ with polynomial
+  coefficients, a vector $w$ and two linear functionals $\ell,m$
+  such that
+  \[
+       p(x)=\ell(\rho(x)w),\qquad d(x)=m(\rho(x)w).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $p(xg)$ as a finite sum of products of a function of $x$
+  and a function of $g$. All right translates of $p$ lie in the
+  span of the first factors. Translation acts on their span.
+  Extend any linear functional on this space to all functions
+  and apply it to the first factors of the corresponding
+  expansion for any vector in the space. This gives polynomial
+  coefficients. Repeat for $d$, take the direct sum and use the
+  pair $(p,d)$ with evaluation at the identity in each summand.
+\end{proof}
+
+\begin{lemma}[Polynomial sections of a translated subspace]
+  \label{lem:hom_prescribe}
+  \lean{BMSZ.Homogeneous.Stable, BMSZ.Homogeneous.stabilizerSpan, BMSZ.Homogeneous.span_contains}
+  \lean{BMSZ.Homogeneous.span_stable, BMSZ.Homogeneous.subspace_coordinates, BMSZ.Homogeneous.restrictedMatrix}
+  \lean{BMSZ.Homogeneous.restricted_apply, BMSZ.Homogeneous.restricted_poly, BMSZ.Homogeneous.restricted_one}
+  \lean{BMSZ.Homogeneous.restricted_lift, BMSZ.Homogeneous.restricted_mul, BMSZ.Homogeneous.CosetCocycle}
+  \lean{BMSZ.Homogeneous.lift_entries, BMSZ.Homogeneous.OrbitAlgebra.cocycle, BMSZ.Homogeneous.OrbitAlgebra.frame}
+  \lean{BMSZ.Homogeneous.OrbitAlgebra.multiplier, BMSZ.Homogeneous.PolynomialVector, BMSZ.Homogeneous.PolynomialVector.linear}
+  \lean{BMSZ.Homogeneous.PolynomialVector.pull, BMSZ.Homogeneous.PolynomialVector.scale, BMSZ.Homogeneous.PolynomialVector.coordinate}
+  \lean{BMSZ.Homogeneous.PolynomialVector.apply, BMSZ.Homogeneous.OrbitAlgebra.vector_multiplier, BMSZ.Homogeneous.polynomial_column}
+  \lean{BMSZ.Homogeneous.Stable.cocycle, BMSZ.Homogeneous.Stable.column, BMSZ.Homogeneous.movedColumn}
+  \lean{BMSZ.Homogeneous.movedColumn_poly, BMSZ.Homogeneous.Stable.frame, BMSZ.Homogeneous.polynomial_combination}
+  \lean{BMSZ.Homogeneous.moved_sum, BMSZ.Homogeneous.column_surjective, BMSZ.Homogeneous.Stable.generation}
+  \lean{BMSZ.Homogeneous.Stable.prescribe}
+  \leanok
+  \uses{thm:hom_open_frame,prop:hom_ratios,lem:hom_parameter}
+  Keep the group and orbit algebras $(B,A)$ of
+  Lemma~\ref{lem:hom_parameter}, with $k$ algebraically closed
+  of characteristic zero. Let $\rho$ be a finite-dimensional
+  polynomial representation on $V$ and $P\subset V$ a
+  $U$-stable subspace. For $w\in P$ and $g\in G$ there is a map
+  $s\colon G\to V$ with all coordinates in $A$ satisfying
+  $s(x)\in\rho(x)P$ everywhere and $s(g)=\rho(g)w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose coordinates $i\colon k^n\hookrightarrow V$ on $P$ and
+  a linear retraction $r$. The matrix
+  $T(x,y)=r\rho(x^{-1}y)i$ is polynomial on the full product.
+  On a common fibre $x^{-1}y\in U$, so $iT(x,y)=\rho(x^{-1}y)i$.
+  This proves the two cocycle equations. Apply
+  Theorem~\ref{thm:hom_open_frame}. The columns of
+  $\rho(x)iM(x)$ are polynomial on $G$ and constant on each
+  fibre. Apply Proposition~\ref{prop:hom_ratios} to their
+  coordinates with denominator $1$. Multiplication by one
+  $b\in A$ puts all coordinates in $A$ and leaves the columns
+  independent at some $y$ with $b(y)\ne0$. At $y$ take a linear
+  combination evaluating to $\rho(y)w$. For $t=yg^{-1}$ replace
+  this section by $x\mapsto\rho(t^{-1})s(tx)$. Stability of $A$
+  under left translation gives the desired section at $g$.
+\end{proof}
+
+\begin{theorem}[Regularity at a single lift]
+  \label{thm:hom_regular}
+  \lean{BMSZ.Homogeneous.OnCosets, BMSZ.Homogeneous.OnCosets.span_ratio, BMSZ.Homogeneous.regular_coefficients}
+  \lean{BMSZ.Homogeneous.regular_quotient, BMSZ.Homogeneous.regular_parameter}
+  \leanok
+  \uses{lem:hom_germs,lem:hom_joint,lem:hom_prescribe,lem:hom_parameter}
+  Under the preceding hypotheses, let $F$ be a function on the
+  right cosets, written on $G$. At every $g\in G$, regularity of
+  $F$ in $A$ is equivalent to regularity in $B$. The equivalence
+  also holds with a parameter ranging in an affine group $H$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $A\subset B$, regularity pulls back. Conversely, write
+  $p=dF$ on $G$ with $p,d\in B$ and $d(g)\ne0$ using
+  Lemma~\ref{lem:hom_germs}. Use the simultaneous realization
+  of Lemma~\ref{lem:hom_joint} and put
+  $P=\operatorname{span}\{\rho(u)w:u\in U\}$. For fixed $x$ the
+  linear equation $\ell(v)=m(v)F(x)$ holds on $\rho(x)P$,
+  since it holds at every $\rho(xu)w$. Choose $s$ by
+  Lemma~\ref{lem:hom_prescribe}. Now $\ell(s)=m(s)F$ with both
+  coefficients in $A$ and $m(s(g))=d(g)\ne0$. The assertion
+  with parameters follows by applying this proof to
+  $\{1\}\times U\subset H\times G$.
+\end{proof}
