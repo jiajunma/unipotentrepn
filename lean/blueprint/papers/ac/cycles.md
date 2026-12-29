@@ -160,6 +160,8 @@ One implication is B5 and the forward inclusion. For the other, if $S(M)$ missed
 
 For $\mathcal O=0$ the criterion detects every nonzero object in the bounded category. Its symbol is finite-dimensional since a power of the origin ideal kills it, and the same holds for $M$ by summing the dimensions of the filtration layers. Conversely any finite-dimensional pair module has the stationary good filtration and its cycle at zero is its compact representation class. For a larger bound, vanishing at the top measures support on the boundary. The corresponding criterion for an arbitrary **family** of bounded objects is that each nonzero member one wants to detect must meet the top. When testing a finite-length kernel it suffices to prove this for each possible simple factor, by B6. This condition is logically separate from the proof of [5.1(b)](histories.md#h5-integral-and-full-histories).
 
+For the specified central character of JAMS 10.8, [N1–N5](detection.md) prove that a nonzero bounded module always has a nonzero cycle and prove maximal ideal annihilation under irreducibility. That proof uses the word growth estimate and the central trace, so it can also be used before completing the converse in P5.
+
 ## Minimal calculations for a formal proof
 
 | Operation | Data that have to be retained |
