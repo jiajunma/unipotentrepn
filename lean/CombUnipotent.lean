@@ -4983,3 +4983,4 @@ import CombUnipotent.Theory.WavefrontExponentialCommon
 import CombUnipotent.Theory.WavefrontExponentialDual
 import CombUnipotent.Theory.WavefrontExponentialSeries
 import CombUnipotent.Analysis.ConvergentUnit
+import CombUnipotent.Analysis.ConvergentLift
