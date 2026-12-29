@@ -2491,3 +2491,174 @@ for its projection from the full lift.
   Transport the marked cycle along this isomorphism and apply the
   equivalence for arbitrary good filtrations.
 \end{proof}
+
+\section{The spectral part of the invariant-center comparison}
+
+In the application of Przebinda's theorem to JAMS Lemma~10.7,
+existence of a match for an invariant operator and identification
+of its spectrum are distinct questions. We deduce the spectrum of
+every matching pair from triangular coefficients on the oscillator.
+
+\begin{lemma}[Translated dominant partitions]
+  \label{lem:st_grid}
+  \lean{BMSZ.Howe.CenterTransfer.polynomials, BMSZ.Howe.CenterTransfer.scalar, BMSZ.Howe.CenterTransfer.variable_mem}
+  \lean{BMSZ.Howe.CenterTransfer.infinite_eq, BMSZ.Howe.CenterTransfer.shifted_eq, BMSZ.Howe.CenterTransfer.detect}
+  \lean{BMSZ.Howe.CenterTransfer.Separate, BMSZ.Howe.CenterTransfer.sample, BMSZ.Howe.CenterTransfer.sample_length}
+  \lean{BMSZ.Howe.CenterTransfer.Separate.cons, BMSZ.Howe.CenterTransfer.Separate.tail, BMSZ.Howe.CenterTransfer.interpolate}
+  \leanok
+  Two separately polynomial functions of $r$ complex variables
+  agree if their values coincide at
+  $(a+u_1,a-1+u_2,\ldots,a-r+1+u_r)$ for all weakly decreasing
+  tuples of nonnegative integers $u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Hold the last $r-1$ parts fixed. The first part may vary from
+  their sum to infinity. Agreement on this progression gives
+  agreement on the whole complex line. Fix any value on this line
+  and induct with shift $a-1$. In rank zero the empty tuple is the
+  sole test.
+\end{proof}
+
+\begin{lemma}[Triangular evaluation on polynomial curves]
+  \label{lem:st_hc_curve}
+  \lean{BMSZ.Howe.CenterTransfer.coordinate_mem, BMSZ.Howe.CenterTransfer.weight_mem, BMSZ.Howe.CenterTransfer.projections}
+  \lean{BMSZ.Howe.CenterTransfer.projection_mem, BMSZ.Howe.CenterTransfer.forward_mem, BMSZ.Howe.CenterTransfer.curve_eval}
+  \lean{BMSZ.Howe.CenterTransfer.affine_eval, BMSZ.Howe.CenterTransfer.separate, BMSZ.Howe.CenterTransfer.Highest}
+  \lean{BMSZ.Howe.CenterTransfer.Highest.unique, BMSZ.Howe.CenterTransfer.Highest.eval}
+  \uses{prop:go_transpose,lem:st_grid}
+  \leanok
+  In a Harish--Chandra realization the forward evaluation of every
+  enveloping algebra element is polynomial along polynomial curves
+  of parameters, including arbitrary affine lines. A normalized
+  coefficient is determined by vanishing on an upper letter at
+  the right and a lower letter at the left, and by the shifted
+  torus eigenvalue at the right.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the opposite projection and split the first letter of a
+  tangent word into its upper, lower and torus parts. The upper
+  term vanishes and the torus term is polynomial times a shorter
+  projection. Commute the lower letter to the right, where it
+  vanishes. Each bracket produces a shorter word. More precisely,
+  compose with an algebraic linear functional killing the polynomial
+  functions. Word induction gives zero. Linear separation then gives
+  polynomiality, and precomposition by the principal antiautomorphism
+  gives the forward projection. Apply the same reduction to the
+  difference of two normalized coefficients for uniqueness.
+\end{proof}
+
+\begin{lemma}[The excess coordinates]
+  \label{lem:st_hc_tail}
+  \lean{BMSZ.Howe.CenterTransfer.orthDim, BMSZ.Howe.CenterTransfer.start, BMSZ.Howe.CenterTransfer.padding}
+  \lean{BMSZ.Howe.CenterTransfer.top, BMSZ.Howe.CenterTransfer.start_swap, BMSZ.Howe.CenterTransfer.point_length}
+  \lean{BMSZ.Howe.CenterTransfer.padding_length, BMSZ.Howe.CenterTransfer.top_length, BMSZ.Howe.CenterTransfer.empty_padding}
+  \lean{BMSZ.Howe.CenterTransfer.sample_append, BMSZ.Howe.CenterTransfer.padded, BMSZ.Howe.CenterTransfer.sample_zero}
+  \lean{BMSZ.Howe.CenterTransfer.padding_eq, BMSZ.Howe.CenterTransfer.point_eq, BMSZ.Howe.CenterTransfer.orthogonal_padding}
+  \lean{BMSZ.Howe.CenterTransfer.symplectic_padding, BMSZ.Howe.CenterTransfer.permuted, BMSZ.Howe.CenterTransfer.padding_eval}
+  \uses{lem:ten_prz}
+  \leanok
+  Let $m$ be the orthogonal dimension and $r\leq R$ the two
+  complex ranks. Use $u_i+m/2-i$ for $1\leq i\leq r$ on both
+  sides. Pad the partition by zeroes to length $R$ on the longer
+  side. The additional coordinates give the half-neutral tail on
+  an orthogonal longer member, and its negative in reverse order
+  on a symplectic longer member.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the orthogonal side the next entries are
+  $m/2-r-1,\ldots,m/2-R$. On the symplectic side use the even
+  dimension $2R$ in the neutral entry formula and replace the
+  zero-based excess index $i$ by $R-r-1-i$. The multiset of
+  squared coordinates is unchanged, including a zero coordinate.
+  For equal ranks the appended list is empty.
+\end{proof}
+
+\begin{theorem}[Spectral substitution on matching operators]
+  \label{thm:st_hc_spectral}
+  \lean{BMSZ.Howe.CenterTransfer.Tests, BMSZ.Howe.CenterTransfer.Tests.pull, BMSZ.Howe.CenterTransfer.Tests.coefficient}
+  \lean{BMSZ.Howe.CenterTransfer.Tests.smaller, BMSZ.Howe.CenterTransfer.Lifts, BMSZ.Howe.CenterTransfer.Substitution}
+  \lean{BMSZ.Howe.CenterTransfer.Tests.spectral, BMSZ.Howe.CenterTransfer.Tests.lift_iff, BMSZ.Howe.CenterTransfer.Tests.unique_lift}
+  \lean{BMSZ.Howe.CenterTransfer.Tests.larger_kernel, BMSZ.Howe.CenterTransfer.Tests.surjective, BMSZ.Howe.CenterTransfer.Tests.transfer}
+  \lean{BMSZ.Howe.CenterTransfer.Tests.onto, BMSZ.Howe.CenterTransfer.Tests.neutral, BMSZ.Howe.CenterTransfer.Tests.row}
+  \lean{BMSZ.Howe.CenterTransfer.Tests.matched, BMSZ.Howe.CenterTransfer.Tests.row_character}
+  \uses{lem:st_hc_curve,lem:st_hc_tail,thm:ten_10_7}
+  \leanok
+  Suppose that for each partition one functional on the common
+  operator algebra restricts to the two normalized triangular
+  coefficients above. The smaller full invariant center acts
+  faithfully. For target rank at least source rank, matching
+  operators have equal evaluations on every source parameter
+  and its extension by the neutral tail. If all target elements
+  have source matches, equality of these evaluations also implies
+  operator equality and determines the unique included source
+  element. The restricted evaluations determine the kernel on
+  the larger side. Both containments imply surjectivity onto the
+  included source center.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the same functional to the matching operators. Triangular
+  uniqueness identifies the values on the partition grid.
+  Interpolate after replacing the excess coordinates by the
+  neutral ones. The same argument on two elements of the smaller
+  center gives equality of all their values and hence of the
+  included elements. For the converse compare a proposed match
+  with one supplied by containment. This also gives the kernel
+  description. The source transpose fixes the included center,
+  and neutral deletion specializes the comparison to the characters
+  of the two rows.
+\end{proof}
+
+\begin{theorem}[Passage to the given oscillator]
+  \label{thm:st_hc_real}
+  \lean{BMSZ.Howe.CenterTransfer.Tests.push, BMSZ.Howe.CenterTransfer.Tests.change, BMSZ.Howe.CenterTransfer.Lifts.map}
+  \lean{BMSZ.Howe.CenterTransfer.Lifts.change, BMSZ.Howe.CenterTransfer.Tests.generators, BMSZ.Howe.CenterTransfer.Tests.realization}
+  \lean{BMSZ.Howe.CenterTransfer.Lifts.realization, BMSZ.Howe.CenterTransfer.Tests.real_transfer, BMSZ.Howe.CenterTransfer.registered_transfer}
+  \lean{BMSZ.Howe.CenterTransfer.Tests.central, BMSZ.Howe.CenterTransfer.registered_character}
+  \uses{thm:st_hc_spectral,thm:hw_combined}
+  \leanok
+  The tests transport across a faithful algebra representation.
+  Containment transports across any algebra representation.
+  On the actual oscillator it suffices to compare weak derivatives
+  on the given generators of both sides. For every specified list
+  of full lifts the two operator hypotheses imply transfer on
+  precisely the listed rows and carry the infinitesimal character
+  to the full lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend the functional using a linear left inverse. Restriction
+  gives the reverse direction. Map each operator equality by the
+  same homomorphism. Uniqueness of scalar derivatives, separation
+  by the continuous dual and generation identify the two algebra
+  actions. Apply the successor rank inequality, spectral comparison
+  and the twisted character calculation. The containment and the
+  existence of simultaneous coefficients remain hypotheses.
+\end{proof}
+
+\begin{lemma}[Initial invariant center]
+  \label{lem:st_hc_initial}
+  \lean{BMSZ.Theory.Paper.Howe.tiny_skew, BMSZ.Theory.Paper.Howe.tiny_lie, BMSZ.Theory.Paper.Howe.tiny_envelope}
+  \lean{BMSZ.Theory.Paper.Howe.tiny_center, BMSZ.Theory.Paper.Howe.seed_character, BMSZ.Theory.Paper.Howe.constants}
+  \lean{BMSZ.Theory.Paper.Howe.tiny_tangent, BMSZ.Theory.Paper.Howe.trivial_triangle, BMSZ.Theory.Paper.Howe.tiny_harish}
+  \lean{BMSZ.Theory.Paper.Howe.initial_harish}
+  \uses{prop:go_transpose,lem:st_orbit_data}
+  \leanok
+  In complex dimension at most one the scalar presentation gives
+  the full invariant center. Every Harish--Chandra realization
+  on the native envelope gives the prescribed infinitesimal
+  character on the initial line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An endomorphism in dimension one is scalar. The infinitesimal
+  isometry equation forces twice its pairing with every vector
+  to vanish. Thus real velocities vanish in both dimensions.
+  The enveloping algebra is scalar by generation. Both projections
+  are the augmentation and every algebra automorphism fixes the
+  entire algebra. Evaluation at the empty parameter identifies
+  the scalar in any realization.
+\end{proof}

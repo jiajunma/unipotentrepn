@@ -1,0 +1,207 @@
+\chapter{The differential on the four type A groups}
+\label{chap:jams_differential}
+
+We compare the derivative witnesses in JAMS (2.2) on the given action. The
+existence of such a witness for a smooth representation is a separate question
+in \#313.
+
+\begin{definition}[Directions in the given coordinates]
+  \label{def:jd_paths}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.directions, BMSZ.Theory.Paper.JAMS.Family.linearGenerator, BMSZ.Theory.Paper.JAMS.Family.spansLie}
+  \leanok
+  \uses{def:jams_action}
+  Let $m$ be the matrix map of the real group $G$. A direction is a matrix $A$
+  obtained by differentiating every entry of $m(c(t))$ at zero, for a continuous
+  homomorphism $c$ from the additive real line to $G$. Use the complex span of
+  the Lie elements with these matrices. The generator map of an enveloping action
+  $d$ sends $X$ to $d(\iota X)$.
+\end{definition}
+
+\begin{lemma}[Comparison on the complex span]
+  \label{lem:jd_generators}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.path_matrix_unique, BMSZ.Theory.Paper.JAMS.Family.path_derivative, BMSZ.Theory.Paper.JAMS.Family.weak_derivative_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.generator_ext, BMSZ.Theory.Paper.JAMS.Family.directions_bound, BMSZ.Theory.Paper.JAMS.Family.generator_on_directions}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.generator_ext_span, BMSZ.Theory.Paper.JAMS.Family.linear_spans_iff}
+  \leanok
+  \uses{def:jd_paths}
+  On a polynormable complex action space, two maps differentiating the same
+  action agree on the Lie generators associated to the directions, and on their
+  complex span. If a differential exists, every such matrix lies in the Lie
+  model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A path has at most one entrywise derivative. For every vector, the derivatives
+  of all its scalar orbit maps are thus the same for the two proposed
+  infinitesimal operators. Continuous complex linear functionals separate points
+  of this Hausdorff locally convex space. This identifies the operators. Extend
+  the equality by linearity and use the universal property of the enveloping
+  algebra for equality on all generators.
+\end{proof}
+
+\begin{theorem}[Uniqueness for a spanning system]
+  \label{thm:jd_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.differential_unique, BMSZ.Theory.Paper.JAMS.Family.specialA_iff_differential}
+  \leanok
+  \uses{lem:jd_generators}
+  When the directions span, a differential on a polynormable action space is
+  unique. In type A, given any differential $d$, the existential differential in
+  the special action test can be replaced by this $d$. The partition, simplicity,
+  category and annihilation conditions are unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The span is the whole complex Lie algebra, so equality on generators suffices.
+  In the forward implication the Casselman--Wallach hypothesis on the witness
+  supplies polynormability. Substitute the given differential by uniqueness. In
+  the reverse implication use that differential as witness.
+\end{proof}
+
+\begin{definition}[Real exponential with values in the units]
+  \label{def:jd_exp}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.realUnitExp}
+  \leanok
+  In a complete normed real algebra use the unit $\exp(tA)$ with inverse
+  $\exp(-tA)$.
+\end{definition}
+
+\begin{lemma}[Directions from exponentials]
+  \label{lem:jd_exp}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_exp_continuous, BMSZ.Theory.Paper.JAMS.Family.real_exp_zero, BMSZ.Theory.Paper.JAMS.Family.real_exp_add}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_exp_deriv, BMSZ.Theory.Paper.JAMS.Family.direction_coordinate, BMSZ.Theory.Paper.JAMS.Family.real_line}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.directions_of_linear, BMSZ.Theory.Paper.JAMS.Family.matrix_path_direction}
+  \leanok
+  \uses{def:jd_exp, def:jd_paths}
+  The real exponential line is a continuous homomorphism with velocity $A$ at
+  zero. A real linear coordinate map on a finite-dimensional algebra sends $A$ to
+  a direction whenever the corresponding exponential line lifts to the group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Real multiples of the same element commute. Apply the exponential addition law
+  and the derivative of the exponential at zero. Apply each entry of the linear
+  coordinate map as a continuous real linear functional. The same calculation
+  works after projection along the given lift.
+\end{proof}
+
+\begin{definition}[Real and quaternionic columns]
+  \label{def:jd_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.realColumns, BMSZ.Theory.Paper.JAMS.Family.quaternionBlocks, BMSZ.Theory.Paper.JAMS.Family.quaternionColumns}
+  \leanok
+  \uses{def:jams_action}
+  Use the complexification of real columns and the quaternionic block matrix
+  $Q(a,b)=\left(\begin{smallmatrix}a&-b\\ \bar b&\bar a\end{smallmatrix}\right)$
+  in the original order on the $2n$ columns. The real and first imaginary
+  coordinates give $a$, and the other two give $b$.
+\end{definition}
+
+\begin{lemma}[Spanning the two complex matrix spaces]
+  \label{lem:jd_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_columns_add, BMSZ.Theory.Paper.JAMS.Family.real_columns_smul, BMSZ.Theory.Paper.JAMS.Family.real_columns_decompose}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_columns_onto_blocks, BMSZ.Theory.Paper.JAMS.Family.quaternion_columns_smul, BMSZ.Theory.Paper.JAMS.Family.quaternion_columns_add}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_blocks_pair, BMSZ.Theory.Paper.JAMS.Family.conjugate_pair, BMSZ.Theory.Paper.JAMS.Family.complex_four_blocks}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_columns_decompose, BMSZ.Theory.Paper.JAMS.Family.quaternion_columns_injective}
+  \leanok
+  \uses{def:jd_columns}
+  These maps are real linear. Every complex matrix of the respective size is
+  $A+iB$ with both $A$ and $B$ in the real image. The quaternionic column map is
+  injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take real and imaginary parts in the real case. In the quaternionic case the
+  four blocks determine two pairs of equations of the form $a+ic=u$ and $\bar
+  a+i\bar c=v$. Solve by adding and subtracting the conjugate of the second
+  equation. Use the negative of the upper right block for the second pair. The
+  top two blocks determine all four real components of the original matrix.
+\end{proof}
+
+\begin{theorem}[The two general linear groups]
+  \label{thm:jd_gl}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_matrix_direction, BMSZ.Theory.Paper.JAMS.Family.real_tangent_full, BMSZ.Theory.Paper.JAMS.Family.spans_two_directions}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_matrix_direction, BMSZ.Theory.Paper.JAMS.Family.quaternion_tangent_full, BMSZ.Theory.Paper.JAMS.Family.real_spans}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_spans}
+  \leanok
+  \uses{lem:jd_exp, lem:jd_columns}
+  The complex Lie spans are $\mathfrak{gl}_n(\mathbb C)$ for
+  $\mathrm{GL}_n(\mathbb R)$ and $\mathfrak{gl}_{2n}(\mathbb C)$ for
+  $\mathrm{GL}_n(\mathbb H)$ for every $n\geq 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Exponentiate each of the two real matrices in the respective real matrix
+  algebra, using quaternionic multiplication in the second case. The projection
+  lemma realizes the two summands as directions. The zero Gram matrix imposes no
+  further equation.
+\end{proof}
+
+\begin{definition}[Adjoint and phase]
+  \label{def:jd_signature}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.formAdjoint, BMSZ.Theory.Paper.JAMS.Family.formSkew, BMSZ.Theory.Paper.JAMS.Family.phaseSlope}
+  \leanok
+  \uses{def:jams_action}
+  For the signature matrix $J$ put $A^\sharp=JA^*J$. A skew direction satisfies
+  $JA=-A^*J$. Use phase slope $\mathrm{tr}(A)/2$ on the determinant cover, and
+  zero on the ordinary group.
+\end{definition}
+
+\begin{lemma}[Exponentiation in either unitary group]
+  \label{lem:jd_lift}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.signature_metric_square, BMSZ.Theory.Paper.JAMS.Family.signature_metric_star, BMSZ.Theory.Paper.JAMS.Family.signature_pairing}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.skew_real_smul, BMSZ.Theory.Paper.JAMS.Family.signature_adjoint_add, BMSZ.Theory.Paper.JAMS.Family.skew_exp_metric}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.signature_adjoint_smul, BMSZ.Theory.Paper.JAMS.Family.unitary_of_metric, BMSZ.Theory.Paper.JAMS.Family.metric_of_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.signature_adjoint_involutive, BMSZ.Theory.Paper.JAMS.Family.skew_iff_adjoint, BMSZ.Theory.Paper.JAMS.Family.unitary_real_line}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.trace_phase_square, BMSZ.Theory.Paper.JAMS.Family.unit_phase_coordinate, BMSZ.Theory.Paper.JAMS.Family.lift_unitary_path}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.skew_exp_lift, BMSZ.Theory.Paper.JAMS.Family.unitary_projection_columns}
+  \leanok
+  \uses{def:jd_signature, lem:jd_exp}
+  The exponential of a skew direction lifts to a one-parameter subgroup in the
+  given unitary group, with the same projected complex columns after the
+  prescribed reindexing. On the cover its phase has square $\det\exp(tA)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature matrix is a self-adjoint involution. Move it through the
+  exponential series using the skew equation to obtain $\exp(tA)^*J\exp(tA)=J$.
+  This is precisely the signature pairing condition. Pair the path with the
+  exponential of $t$ times its phase slope. The determinant formula for the
+  exponential gives the phase equation. Multiplication and continuity hold in
+  each factor of the subgroup.
+\end{proof}
+
+\begin{theorem}[Every signature and the determinant cover]
+  \label{thm:jd_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.signature_adjoint_sub, BMSZ.Theory.Paper.JAMS.Family.skew_parts_sum, BMSZ.Theory.Paper.JAMS.Family.skew_imaginary_part}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.skew_real_part, BMSZ.Theory.Paper.JAMS.Family.unitary_skew_direction, BMSZ.Theory.Paper.JAMS.Family.unitary_spans}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_skew_decomposition, BMSZ.Theory.Paper.JAMS.Family.unitary_tangent_real_form}
+  \leanok
+  \uses{lem:jd_lift}
+  For every signature $(p,q)$ the skew matrices are a real form, and the
+  directions for both groups span $\mathfrak{gl}_{p+q}(\mathbb C)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The signature adjoint is a conjugate-linear involution. Write $A=X+iY$ with
+  $X=(A-A^\sharp)/2$ and $Y=-i(A+A^\sharp)/2$. Both are skew. Applying the
+  involution to a vanishing sum shows that each part vanishes. The lifted
+  exponential paths give the two required directions in the reindexed
+  coordinates.
+\end{proof}
+
+\begin{theorem}[Comparison on the four type A actions]
+  \label{thm:jd_actions}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_differential_unique, BMSZ.Theory.Paper.JAMS.Family.real_special_iff, BMSZ.Theory.Paper.JAMS.Family.quaternion_differential_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_special_iff, BMSZ.Theory.Paper.JAMS.Family.unitary_differential_unique, BMSZ.Theory.Paper.JAMS.Family.unitary_special_iff}
+  \leanok
+  \uses{thm:jd_unique, thm:jd_gl, thm:jd_unitary}
+  For each of the four groups a differential on a polynormable action space is
+  unique. Given such a map satisfying the derivative identities, the special
+  action condition is equivalent to the original tests with this one map. The
+  unitary test retains genuineness.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the uniqueness and substitution theorem to the computed spans. For the
+  two unitary groups keep the character of the kernel of the projection in the
+  second conjunct. None of these arguments divides by the dimension.
+\end{proof}

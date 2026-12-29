@@ -1,0 +1,95 @@
+\chapter{The graded surjection on the given oscillator}
+\label{chap:ac_native_lift}
+
+Take the normalized real pair, with target $S$ and source $A$.
+Write $U$ for the Heisenberg Lie submodule of the chosen vacuum.
+The moment chart, both compact covers and $e:\mathcal P\to U$ are
+fixed independently of the source module $M$.
+
+\begin{lemma}[Transport of the module]
+  \label{lem:ac_move_hc}
+  \lean{BMSZ.AC.HC.along, BMSZ.AC.HC.respects_along}
+  \lean{BMSZ.AC.HC.length_along}
+  \leanok
+  \uses{lem:ac_exact_projection,lem:hw_vacuum_coordinates}
+  A complex linear isomorphism transports the two actions of a
+  Harish-Chandra module, giving a morphism of the pair. Finite length
+  is preserved.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation preserves products and brackets. Postcompose each
+  polynomial coefficient with the isomorphism. In the derivative test
+  precompose the testing functional with it. Apply the quotient
+  length formula to the resulting surjection.
+\end{proof}
+
+\begin{lemma}[The formula in a quotient of the vacuum tensors]
+  \label{lem:ac_native_symbols}
+  \lean{BMSZ.AC.Native.Graded, BMSZ.AC.Native.Result}
+  \lean{BMSZ.AC.Model.VacuumMap.graded_native}
+  \leanok
+  \uses{lem:hw_vacuum_graded,thm:hw_vacuum_comparison,lem:ac_target_symbols}
+  Let $q$ be the bilinear class map of the vacuum quotient with
+  transferred actions. For every compatible good filtration $F$ of $M$
+  a good filtration on the quotient is given by
+  \[
+    L_n=\sum_{\lfloor d/2\rfloor+m\le n}q(e\mathcal P_d,F_m).
+  \]
+  The graded surjection from the commutative lift is linear over
+  the target polynomial ring, intertwines the target compact action
+  and sends $p\otimes[x]_m$ to $[q(e p,x)]_{\lfloor d/2\rfloor+m}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the weighted map by the quotient isomorphism of the
+  vacuum model. The weighted term in each degree has the displayed
+  representative. Substitution of the two action identities gives
+  the same recurrence, equivariance and surjectivity on these levels.
+\end{proof}
+
+\begin{proposition}[All the native relations]
+  \label{prop:ac_native_lift}
+  \lean{BMSZ.AC.Native.squares, BMSZ.AC.Native.lifted}
+  \leanok
+  \uses{lem:ac_move_hc,lem:ac_native_symbols,thm:hw_vacuum_comparison,thm:hom_theta_vacua,thm:ac_full_length}
+  Let $M$ have finite length. Divide $U\otimes M$ by the span of
+  \[
+    d\omega(B)u\otimes x+u\otimes Bx,\qquad
+    \omega(1,k)u\otimes kx-u\otimes x
+  \]
+  for the full complex source Lie algebra and the real compact cover.
+  There is a finite length action of the target pair on this quotient.
+  Its compact and Lie operators on classes act on the first factor by
+  $\omega(h,1)$ and $d\omega(C)$ respectively. With this one action
+  the preceding formula holds for every good $F$, and such $F$ exists.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two grading signatures determine the exponents of the
+  determinant covers with the negative exponent on the target.
+  The two vacuum square identities give the finite length realization
+  on the polynomial quotient. The native relation identity identifies
+  its quotient with the displayed one by $[p,x]\mapsto q(e p,x)$.
+  Transfer the action before choosing $F$. Use compact restriction and
+  the differentiated action on the vacuum for the two tensor formulas.
+  Apply the previous lemma and then the existence of a good source
+  filtration.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 8.4 on the prescribed pair]
+  \label{thm:ac_native_84}
+  \lean{BMSZ.AC.Native.Lemma84, BMSZ.AC.lemma_8_4_native}
+  \lean{BMSZ.AC.lemma_8_4_signatures}
+  \leanok
+  \uses{prop:ac_native_lift,thm:native_oscillator,thm:hw_vacuum_comparison}
+  The assertion holds simultaneously for all finite length inputs
+  on a given normalized pair, and in particular for the constructed
+  pair of any two valid signatures of dual kinds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the full chart and the vacuum map once. The preceding
+  proposition applies to every $M$. Specialize to the constructed
+  pair. No nonzero class, orbit bound or convergence estimate was used.
+\end{proof}
