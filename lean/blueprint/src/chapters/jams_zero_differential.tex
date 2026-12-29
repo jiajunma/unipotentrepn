@@ -1,0 +1,59 @@
+\chapter{A compact image at zero differential}
+\label{chap:jams_zero_differential}
+
+In issue \#584 we allow every signature of the six classical rows.
+The hypothesis concerns the derivative of the given smooth moderate
+representation in a single adapted basis.
+
+\begin{lemma}[A polar factorization on the actual group]
+  \label{lem:jzp_polar}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_polar_direction}
+  \leanok
+  Every element $g$ of a classical group with its cover data is of the
+  form $k c(1)$ with $k$ in the specified maximal compact subgroup and
+  $c$ a continuous one-parameter subgroup of the given group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the polar axis decomposition using finiteness of the projection
+  kernel. The lifted axis starts at the identity, is continuous and
+  respects addition. Its value at one gives the required second factor.
+\end{proof}
+
+\begin{lemma}[Operators on the compact subgroup]
+  \label{lem:jzp_image}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_zero_direction, BMSZ.Theory.Paper.JAMS.Family.native_zero_compact_image}
+  \leanok
+  \uses{lem:jzp_polar, thm:jnd_unique, lem:jams_zero_direction}
+  Suppose the derivative in an adapted basis kills each Lie generator.
+  Every continuous one-parameter subgroup acts trivially and every
+  operator of the group is realized by an element of the compact subgroup.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The coefficient derivative is zero along each translated path.
+  Continuous linear functionals separate the vectors in the given space,
+  so the operator at any time is the identity. In the preceding
+  factorization $X(g)=X(k)X(c(1))=X(k)$. This argument keeps all components
+  of the compact subgroup.
+\end{proof}
+
+\begin{theorem}[Unitarity on the given space]
+  \label{thm:jzp_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_zero_unitary}
+  \leanok
+  \uses{lem:jzp_image, thm:jams_compact_image}
+  If in addition the original action is simple, it has a continuous
+  invariant positive definite Hermitian form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the operators to the compact subgroup. Their continuity
+  on each vector and completeness of the original space give the
+  compact coefficient construction. Every group operator occurs in
+  that construction, hence the resulting form is invariant under
+  the full group. Simplicity makes its radical zero.
+\end{proof}
+
+We will apply this result in \#605. Triviality of the covering kernel
+does not follow from this argument.

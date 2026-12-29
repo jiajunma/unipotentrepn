@@ -305,3 +305,17 @@ import CombUnipotent.Orbit.Eigenflag.LocalReducedFibre
 import CombUnipotent.Orbit.Eigenflag.CokernelLength
 import CombUnipotent.Orbit.Eigenflag.CokernelPower
 import CombUnipotent.Orbit.Eigenflag.LatticeLength
+import CombUnipotent.Orbit.Eigenflag.ResidueLocalLength
+import CombUnipotent.Orbit.Eigenflag.ResidueSumLength
+import CombUnipotent.Orbit.Eigenflag.ScalarLength
+import CombUnipotent.Orbit.Eigenflag.GraphProductQuotient
+import CombUnipotent.Orbit.Eigenflag.GraphProductLength
+import CombUnipotent.Orbit.Eigenflag.GraphSpecialLength
+import CombUnipotent.Orbit.Eigenflag.LocalSpecialLength
+import CombUnipotent.Orbit.Eigenflag.EmptyImage
+import CombUnipotent.Orbit.Eigenflag.ScalarLine
+import CombUnipotent.Orbit.Eigenflag.EmptyRing
+import CombUnipotent.Orbit.Eigenflag.CompletePolynomialModel
+import CombUnipotent.Orbit.Eigenflag.EmptyCompletion
+import CombUnipotent.Orbit.Eigenflag.EmptyBranch
+import CombUnipotent.Orbit.Eigenflag.TopSpecialization
