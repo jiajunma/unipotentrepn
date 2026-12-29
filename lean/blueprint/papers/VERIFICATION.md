@@ -560,6 +560,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | DWM12 | b913ef2cfd | 5 | 7 | DWM11 and DWM12. Termination and local nilpotence in the simple highest quotient, integral weight differences and reduction to simple reflections (#155, #31). Includes fresh rechecks of the four DWM11 results after RG8 changed their dependencies. Does not yet assert Weyl stability or finite dimensionality. |
 | WL1 | 8b3884fc6c | 1 | 3 | The wall test, a minimizing Weyl representative on every fibre, and its sign on vanishing integral simple roots (#47). Fresh checks use the proved geometry after RG8. Uniqueness at a dominant shift and the column identity (#48) are separate. |
 | WL2 | 0fc5e5f918 | 3 | 3 | Pairing test at dominant shifts, cyclic sums and generic regular perturbation for arbitrary complex weights (#47). Fresh production replays after correcting an extra variable keyword in the draft binders. Uniqueness of the surviving lift remains separate. |
+| DWM13 | a7db6aae03 | 3 | 5 | Reflection stability for all integral dominant highest weights, finite dimension of the simple quotient, a simultaneous Cartan eigenbasis, its flag and the equivalent exhaustive tensor representative (#155). No postulated module, centre criterion or orbit character input. Includes rank zero and arbitrary central component. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
