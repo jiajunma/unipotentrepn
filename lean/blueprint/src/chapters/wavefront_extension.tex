@@ -441,3 +441,107 @@ of $|s|\le 1$ in Theorem~10.2 is separate.
   the support of the source. This last step requires no equality
   of the integrals defining the theta lift.
 \end{proof}
+
+\section{The normalized sections in Lemma 10.6}
+
+The source is now the actual representation $\pi$ of the smaller
+group, with contragredient $\sigma$. Use the prescribed doubling
+blocks and the parabolic of (7.21) on page 44 of JAMS. For the
+integral comparison we use the ordinary convergence range
+$\mu>-\kappa-1$ with the matrix coefficient bound for this pair.
+
+\begin{lemma}[The support of a normalized section]
+  \label{lem:levi_section_bound}
+  \lean{BMSZ.Theory.LeviExtension.section_bound, BMSZ.Theory.LeviExtension.section_cycles}
+  \leanok
+  \uses{lem:levi_doubling_flag,thm:wfs_inputs}
+  Suppose that the source has associated class $v$ on the
+  prescribed orbit. Assume the inclusion of the associated
+  variety of the normalized sections in the closure of the
+  saturation of the source variety plus the nilradical. The
+  linear block acts by a character. On every good filtration of
+  the sections the graded support lies over the closure of the
+  doubled orbit. If the Schmid--Vilonen comparisons and the top
+  character identity hold for this pair, its two real cycles
+  satisfy the transfer rule.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the source ranks on the filtration that realizes $v$.
+  Independence of the support under a change of good filtration
+  identifies the source variety with its matrix points. Every
+  matrix point on the chosen target filtration belongs to the
+  target variety by definition. The moving flag estimate and the
+  vanishing of the minors give the required inclusion at all
+  primes. This puts both classes in the domain of the two
+  comparisons. Apply the geometric rule to the top character
+  identity and sum over the support of the source.
+\end{proof}
+
+\begin{theorem}[Transfer for all normalized realizations]
+  \label{thm:levi_chart_transfer}
+  \lean{BMSZ.Theory.LeviExtension.ChartInputs, BMSZ.Theory.LeviExtension.source_readings, BMSZ.Theory.LeviExtension.chart_induction}
+  \lean{BMSZ.Theory.LeviExtension.chart_transfer, BMSZ.Theory.LeviExtension.marked_transfer}
+  \leanok
+  \uses{lem:levi_section_bound,lem:levi_marked,thm:native_rallis_real_charts}
+  For each of the characters in (7.21), choose one normalized
+  realization with the support inclusion and two registered
+  character inputs of Lemma~\ref{lem:levi_section_bound}. In the
+  ordinary convergence range these data and a smooth paired
+  source of class $v$ give parabolic transfer on every normalized
+  realization. The source ranks and membership in the marked
+  fibre follow from the same source class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Forget the stabilizer action to get the ranks and use
+  Lemma~\ref{lem:levi_marked} to locate the class in the fibre.
+  Apply Lemma~\ref{lem:levi_section_bound} separately to the
+  chosen charts. For each other realization, Theorem~7.5
+  identifies the integrals for that character. Transport the
+  transfer rule across this isomorphism by
+  Theorem~\ref{thm:native_rallis_real_charts}.
+\end{proof}
+
+\begin{theorem}[The weak sum in the native model]
+  \label{thm:levi_chart_weak}
+  \lean{BMSZ.Theory.LeviExtension.chart_total, BMSZ.Theory.LeviExtension.chart_weak}
+  \lean{BMSZ.Theory.LeviExtension.chart_marked_weak, BMSZ.Theory.LeviExtension.chart_measured}
+  \leanok
+  \uses{thm:levi_chart_transfer,thm:native_rallis_cycles_native,thm:native_rallis_real_outputs}
+  Use the hypotheses of Theorem~\ref{thm:levi_chart_transfer}
+  for a genuine Casselman--Wallach contragredient pair.
+  Let $b_i$ denote the measured class on the second integral
+  quotient and $p_i$ the weak class predicted by the two geometric
+  lifts. With $i$ ranging over all tests, including both choices
+  of determinant when present,
+  \[
+      \sum_i b_i^{\rm weak}=\sum_i p_i .
+  \]
+  This identity permits arbitrary multiplicities in $v$. The
+  untwisted sum of Lemma~10.6 follows directly outside types
+  $C,\widetilde C$. In those two types assume also
+  $b_i^{\rm weak}\leq p_i$ on each test. Then equality holds
+  term by term. In the multiplicity-free marked category the
+  geometric bounds, existence of the measurements and doubling
+  of all the iterates follow from the same hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the smooth pair from the contragredient model.
+  Theorem~\ref{thm:levi_chart_transfer} supplies the source ranks
+  and the required real induction on one chart per character.
+  The direct comparison, or the residual comparison in type
+  $C^*$ using the strict lower orbit bound, gives the full sum.
+  A sum of nonnegative differences is zero only if every term
+  vanishes. This proves the assertion for the two switched types.
+  For a marked source, the geometric upper bounds for the family
+  apply to each determinant choice. Apply the measured comparison
+  of Theorem~\ref{thm:native_rallis_cycles_native}.
+\end{proof}
+
+The remaining inputs on the chosen charts are the support
+inclusion and the two character comparisons. For a general
+source in the two switched types the weak upper estimates are
+a separate requirement. No equality between the two lifts is
+included in the chart data.
