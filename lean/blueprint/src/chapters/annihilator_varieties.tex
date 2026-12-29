@@ -106,6 +106,35 @@
   $\chi$, even if it lies in the kernel of $\phi$.
 \end{proof}
 
+\begin{lemma}[Detecting the sign of an adjoint weight]
+  \label{lem:av_borel_sign}
+  \lean{BMSZ.Counting.Continuation.AV.eigenline_mod_borel, BMSZ.Counting.Continuation.AV.solvable_extension, BMSZ.Counting.Continuation.AV.mem_of_borel_trace, BMSZ.Counting.Continuation.AV.opposite_weight, BMSZ.Counting.Continuation.AV.Flag.mem_borel_of_orthogonal, BMSZ.Counting.Continuation.AV.Flag.positive_or_neg_of_hasRoot}
+  \uses{def:av_highest}
+  \leanok
+  Let $\mathfrak b$ be the maximal solvable subalgebra of the flag.
+  The orthogonal complement of $[\mathfrak b,\mathfrak b]$ for
+  the ambient Killing form is $\mathfrak b$. For every nonzero
+  adjoint weight $\alpha$ of the Cartan, at least one of
+  $\alpha$ and $-\alpha$ occurs in $\mathfrak b$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:av_ambient_trace, lem:av_eigenfunctional}
+  \leanok
+  The ambient trace criterion gives one inclusion. Invariance of
+  the form and Jacobi make the orthogonal complement a
+  $\mathfrak b$-module. If its image modulo $\mathfrak b$ is
+  nonzero, lift a common eigenline to an element $x$ outside
+  $\mathfrak b$. Then $\mathfrak b+\mathbb Cx$ is a subalgebra.
+  Expand the trace criterion there. The terms with one $x$
+  vanish by orthogonality and invariance and those with two
+  $x$'s vanish by alternation. This gives a solvable extension,
+  contradicting maximality.
+  If a root vector lies outside $\mathfrak b$, pairing with it
+  gives a nonzero functional on $\mathfrak b$ and invariance gives
+  the weight $-\alpha$ on the argument. The eigenfunctional
+  lemma supplies an opposite root vector in $\mathfrak b$.
+\end{proof}
+
 \section{Coherent families on the whole lattice}
 
 \begin{definition}[Counting 3.1 and 3.2]
