@@ -5242,6 +5242,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Products
+import CombUnipotent.Howe.CompactAlgebra
+import CombUnipotent.Howe.MatrixSpectrum
+import CombUnipotent.Howe.CompactPolar
+import CombUnipotent.Howe.CompactShift
+import CombUnipotent.Howe.CompactSpan
+import CombUnipotent.Howe.ComplexSpan
+import CombUnipotent.Howe.MatrixInner
+import CombUnipotent.Howe.MatrixAction
 import CombUnipotent.Howe.Native
 import CombUnipotent.Howe.Open
 import CombUnipotent.Howe.Grades
