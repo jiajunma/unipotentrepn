@@ -85,14 +85,15 @@ the actual actions, including the twist on the shorter tower.
 
 \begin{definition}[Classical hypotheses for the full lift]
   \label{def:scoped_row}
-  \lean{BMSZ.Theory.RowFrame, BMSZ.Theory.RowFrame.Transfer, BMSZ.Theory.RowFrame.Filtered, BMSZ.Theory.RowFrame.FiniteTypes, BMSZ.Theory.RowFrame.Quotients, BMSZ.Theory.RegisteredRow}
+  \lean{BMSZ.Theory.RowFrame, BMSZ.Theory.RowFrame.Transfer, BMSZ.Theory.RowFrame.Filtered, BMSZ.Theory.RowFrame.FiniteTypes, BMSZ.Theory.RowFrame.Quotients, BMSZ.LocalData.adaptedLifts, BMSZ.Theory.RegisteredRow}
   \leanok
   \uses{def:scoped_orbit,def:ten_paths}
   For a row with oscillator $\omega$, fix its two infinitesimal
   actions, the antipode on the source side and its action on the
   centre. Register this choice for this particular row and register
-  its orbit tests for the target. The central transfer identity
-  is an input on this row. The joint assertion for nonzero,
+  its orbit tests for the target. Use the single-group coordinates
+  and the vacuum lines of Definition~\ref{def:st_matrix_row}.
+  The joint assertion for nonzero,
   irreducible, genuine twisted sources is proved at the selected
   oscillator in the next lemma.
 \end{definition}
@@ -130,7 +131,7 @@ the actual actions, including the twist on the shorter tower.
   \lean{BMSZ.Theory.RowFrame.theory, BMSZ.Theory.OrbitFrame.scopedCategory, BMSZ.Theory.RegisteredRow.theory, BMSZ.Theory.characterLaw, BMSZ.Theory.characterLaw_reset}
   \lean{BMSZ.Theory.RowFrame.Filtered.finiteTypes, BMSZ.LocalAssumptions.goodFiltration, BMSZ.LocalAssumptions.finiteTypes}
   \leanok
-  \uses{def:scoped_row,lem:scoped_read,lem:ten_full_types,cor:ten_native_selected,prop:family_lines,lem:howe_selected_row}
+  \uses{def:scoped_row,lem:scoped_read,lem:ten_full_types,cor:ten_native_selected,prop:family_lines,lem:howe_selected_row,thm:st_matrix_row}
   Suppose the target has dimension at least two. Use the cycle
   assignment of Proposition~\ref{prop:family_lines} on its prescribed
   orbit. Assume the registrations of Definition~\ref{def:scoped_row},
@@ -159,8 +160,9 @@ the actual actions, including the twist on the shorter tower.
   This argument uses the induction conclusion only at the shorter
   sequence. The target painting gives good parity, so we can
   combine both registered primitive-ideal assertions with
-  Lemma~\ref{lem:scoped_read}. Apply the transfer identity
-  to the two oscillator actions.
+  Lemma~\ref{lem:scoped_read}. Theorem~\ref{thm:st_matrix_row}
+  gives the transfer identity for the two oscillator actions
+  in the registered frame.
   Use a witness for the preceding unitary form in the real-form
   comparison. It supplies a doubled family and the equality of
   entries needed in Lemma~\ref{lem:howe_selected_row}. This

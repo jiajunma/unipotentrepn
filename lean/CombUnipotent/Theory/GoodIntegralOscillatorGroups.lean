@@ -34,7 +34,8 @@ def lie : LieModels (catalog b) := fun s z v ↦
     indexes := a.indexes
     diagram := a.diagram
     roots := a.roots
-    evaluations := a.evaluations }
+    evaluations := a.evaluations
+    normalized := a.normalized }
 
 include u in
 theorem constants : b.Constants := by

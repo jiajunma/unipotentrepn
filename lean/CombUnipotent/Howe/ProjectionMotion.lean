@@ -1,4 +1,5 @@
-import CombUnipotent.Howe.ProjectionAxes
+import CombUnipotent.Howe.ProjectionMatrix
+import CombUnipotent.Theory.GoodIntegralGeneratedCompact
 import CombUnipotent.Howe.RealCompactLift
 import CombUnipotent.Howe.CompactVelocity
 
@@ -14,12 +15,11 @@ noncomputable section
 namespace BMSZ.Theory.Paper.Howe
 open Analysis Analysis.SectionTen Analysis.SectionTen.InductionStep
 open Analysis.SectionTen.InductionStep.ClassicalGroup
-open BMSZ.Howe.SmoothTower InducedUnitary
 open Analysis.Positive Analysis.Symplectic Analysis.StarExact _root_.ILS
 open scoped Classical
-open Theory.GoodTower Analysis.QuotientDual Theory.WavefrontRow.Incidence UnitaryLift
+open Analysis.QuotientDual
 open Analysis.RootDensity Analysis.Heisenberg MeasureTheory
-open Analysis.Positive.ClassicalRoots Construction RowCharacters
+open Analysis.Positive.ClassicalRoots
 attribute [local instance] Two.model_poly CompletedTensor.polynormable
   CompletedTensor.first_countable QuotientDual.polynormable_quotient
   QuotientDual.first_quotient StarExact.full_t2 StarExact.full_smul

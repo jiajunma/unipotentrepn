@@ -1085,14 +1085,62 @@ other orthogonal component even in the plane.
 therefore applies on all six signatures. [Both actual actions](../../CombUnipotent/Howe/CenterRealTransfer.lean)
 give the parameter criterion of [#173](https://github.com/jiajunma/unipotentrepn/issues/173),
 including the source transpose. [The history theorem](../../CombUnipotent/Howe/CenterNormalized.lean)
-uses the exact deletion inequality. [The integral application](../../CombUnipotent/Howe/CenterApplication.lean)
+uses the exact deletion inequality.
+
+[The group catalog](../../CombUnipotent/Theory/GoodOscillatorCatalog.lean)
+retains the general single-group realization `AtGroup`.
+Its `MatrixModel` specifies the triangular subspaces, the
+diagonal coordinates and the half sum of the positive roots of
+that group. A triangular decomposition in arbitrary coordinates
+would leave the parameter convention undetermined. In particular
+the catalog has no reference to the action of one center in the
+oscillator of another group.
+
+For [one theta step](../../CombUnipotent/Howe/CenterAtStage.lean) use
+the two single-group presentations with their actual isometry
+actions and the standard vacuum lines. Every compatible frame has
+the prescribed transfer. [Lemma 10.7](../../CombUnipotent/Howe/CenterStageCharacter.lean)
+constructs both infinitesimal actions and proves the character of
+the whole step including both signs. It allows the zero representation.
+[The painted stages](../../CombUnipotent/Theory/GoodIntegralActualBase.lean)
+have the two presentations by the indexed comparison. The selected
+doubled family gives the vacuum lines on that same oscillator.
+
+[The integral application](../../CombUnipotent/Howe/CenterApplication.lean)
 still requires the smooth atlas, the catalog with matrix normalization,
-wall and cycle data and other registered assumptions. No comparison
-of central operators is an input there. Its registry has an empty
-full-lift list. The old proof of the equivalence and the integral
-callers still project the field internally. The unconditional
-single-group construction and the remaining registry migration are
-separate obligations.
+wall and cycle data and other registered assumptions. The class has
+no transfer projection. The full-lift list indexes the histories
+and keeps the assigned oscillator in the recursion. The [native tower](https://github.com/jiajunma/unipotentrepn/issues/491)
+uses predetermined covers at each signature.
+
+### Transport to the native tower
+
+For two adapted bases the [change of space](../../CombUnipotent/Howe/CenterSpaceChange.lean)
+preserves every matrix entry. [Conjugation](../../CombUnipotent/Howe/CenterAlgebraChange.lean)
+on the full isometry groups in both directions identifies the invariants.
+The [two triangular evaluations](../../CombUnipotent/Howe/CenterTriangleTransport.lean)
+pull back along the inverse algebra map. Their diagonal weights
+use the [same two blocks](../../CombUnipotent/Howe/CenterMatrixTransport.lean)
+and the same shifts. The real groups may have different presentations.
+[The signature comparison](../../CombUnipotent/Howe/CenterChartCatalog.lean)
+keeps each center index and its entire value function. This uses the
+[adapted basis of the standard group](../../CombUnipotent/Theory/JAMSAdaptedExistence.lean).
+
+[The induction](../../CombUnipotent/Howe/CenterTower.lean) now proves
+the central character for every full row, its open quotients and the
+iterated rows. In [catalog coordinates](../../CombUnipotent/Howe/CenterIndexedHistory.lean)
+these are the original half-neutral scalars acting through the
+chosen algebra isomorphism. The argument applies to zero output.
+The existence of the initial one-group models is a separate question.
+
+[The realization of the full row](../../CombUnipotent/Howe/CenterNativeProjection.lean)
+uses the unique compact-finite action of [#348](https://github.com/jiajunma/unipotentrepn/issues/348).
+Thus [the same projection as in 10.9](../../CombUnipotent/Howe/CenterIndexedProjection.lean)
+requires the PBW lower bound at the terminal catalog equations and the
+geometric point test. For two rows in type D*, balanced D and the
+specified adjacent metaplectic range the point theorem applies directly.
+The lower bound of [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
+remains a hypothesis in all three cases.
 
 ## Auxiliary scalar problems on split targets
 

@@ -3674,7 +3674,7 @@ every matching pair from triangular coefficients on the oscillator.
   \lean{BMSZ.Howe.JointTest.target_list, BMSZ.Howe.JointTest.source_list, BMSZ.Howe.JointTest.pre_generator}
   \lean{BMSZ.Howe.JointTest.post_generator, BMSZ.Howe.JointTest.direct_tests, BMSZ.Howe.JointTest.reverse_tests}
   \lean{BMSZ.Howe.JointTest.NormalizedChart, BMSZ.Howe.JointTest.dual_order, BMSZ.Howe.JointTest.actual_tests}
-  \lean{BMSZ.Howe.JointTest.frame_tests, BMSZ.Howe.JointTest.frame_transfer, BMSZ.Theory.GoodIntegral.Actual.NormalizedModels}
+  \lean{BMSZ.Howe.JointTest.frame_tests, BMSZ.Howe.JointTest.frame_transfer, BMSZ.Theory.GoodIntegral.Actual.NormalizedModels, BMSZ.Theory.GoodIntegral.Actual.models_normalized}
   \lean{BMSZ.Theory.GoodIntegral.Actual.painted_chart, BMSZ.Theory.GoodIntegral.Actual.history_tests, BMSZ.Theory.GoodIntegral.Actual.combined_tests}
   \lean{BMSZ.Theory.GoodIntegral.Actual.transfer_of_normalized_indices}
   \leanok
@@ -3858,6 +3858,48 @@ every matching pair from triangular coefficients on the oscillator.
   row character. The construction allows rank zero and empty tails.
 \end{proof}
 
+\begin{definition}[Matrix coordinates on a row]
+  \label{def:st_matrix_row}
+  \lean{BMSZ.Theory.Paper.Howe.StandardCenter, BMSZ.Theory.MatrixCenter, BMSZ.Theory.RowCoordinates}
+  \leanok
+  On each group take an enveloping algebra realization of its
+  directions and a Harish--Chandra chart with the prescribed
+  matrix convention. Take as extra automorphisms the conjugations
+  by all complex isometries of that defining space. For the
+  oscillator require the standard vacuum lines on the two covers.
+  These data do not specify a map between the centers.
+\end{definition}
+
+\begin{theorem}[Lemma 10.7 on the full smooth row]
+  \label{thm:st_matrix_row}
+  \lean{BMSZ.Theory.Paper.Howe.StandardCenter.indices, BMSZ.Theory.Paper.Howe.StandardCenter.of_indexed}
+  \lean{BMSZ.Theory.RowCoordinates.transfer, BMSZ.Theory.RowCoordinates.central, BMSZ.Theory.RowCoordinates.lemma_10_7}
+  \leanok
+  Let a theta step with its prescribed deletion and both quadratic
+  twists have the coordinates of Definition~\ref{def:st_matrix_row}.
+  The invariant-center operators transfer on every compatible frame.
+  If the source has character $\chi_\lambda$, the full smooth
+  representation at this step has character $\chi_{(x,\lambda)}$.
+  This includes zero output and requires no hypothesis on simplicity.
+\end{theorem}
+\begin{proof}
+  \uses{def:st_matrix_row,thm:st_joint_actual,thm:st_weyl_history,thm:ten_10_7}
+  \leanok
+  A central element fixed by the extra automorphisms is exactly one
+  fixed by all the defining isometries. In the other direction a
+  proved equality of the indexed image with the full invariants
+  permits this choice of automorphisms while preserving the two
+  triangular evaluations. Use the given oscillator with the two
+  covers and their vacuum lines. Uniqueness identifies the weak
+  actions in the image theorem with the two maps of any frame.
+  The deletion orders the ranks, so the simultaneous tests give
+  transfer. To obtain the character without a specified frame,
+  differentiate on each side and use the source antipode. The
+  opposite triangular evaluations give the transpose identity.
+  Apply Theorem~\ref{thm:ten_10_7} to the inner twist. The outer
+  twist leaves the differential unchanged along all generators.
+\end{proof}
+
 \begin{corollary}[Integral application on a normalized catalog]
   \label{cor:st_normalized_application}
   \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.normalized_wall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_transfer, BMSZ.Theory.GoodIntegral.Actual.GoodRows.normalized_inputs_iff}
@@ -3865,13 +3907,173 @@ every matching pair from triangular coefficients on the oscillator.
   \leanok
   For a smooth real atlas with normalized Lie charts the good
   integral conclusion of Theorem 2.1 follows from the remaining
-  registry, without an independent transfer hypothesis.
+  registry. This keeps all the chosen full lifts. Their
+  central transfer is a theorem.
 \end{corollary}
 \begin{proof}
-  \uses{thm:st_normalized_transfer,cor:hw_real_application}
+  \uses{thm:st_normalized_transfer,thm:st_matrix_row,cor:hw_real_application}
   \leanok
   Restriction to a wall keeps the roots and the basis on each
-  group. Apply the transfer theorem on its histories and the real
-  input equivalence. The wall evaluation, cycle data and the other
+  group. The selected oscillator supplies its two vacuum lines.
+  Use Theorem~\ref{thm:st_matrix_row} at each induction step.
+  The wall evaluation, cycle data and the other
   registered hypotheses are still required.
+\end{proof}
+
+\section{The characters on the independently chosen smooth tower}
+
+\begin{lemma}[Conjugating the two defining spaces]
+  \label{lem:st_space_change}
+  \lean{BMSZ.Howe.JointTest.Adaptation.change, BMSZ.Howe.JointTest.Adaptation.change_symm, BMSZ.Howe.JointTest.Adaptation.change_v}
+  \lean{BMSZ.Howe.JointTest.Adaptation.change_form, BMSZ.Howe.JointTest.Adaptation.change_skew, BMSZ.Howe.JointTest.Adaptation.lieChange}
+  \lean{BMSZ.Howe.JointTest.Adaptation.lieChange_apply, BMSZ.Howe.JointTest.Adaptation.lieChange_return, BMSZ.Howe.JointTest.Adaptation.lieChange_entry}
+  \lean{BMSZ.Howe.JointTest.Adaptation.changeMap, BMSZ.Howe.JointTest.Adaptation.changeMap_gen, BMSZ.Howe.JointTest.Adaptation.changeMap_return}
+  \lean{BMSZ.Howe.JointTest.Adaptation.algebraChange, BMSZ.Howe.JointTest.Adaptation.algebraChange_symm, BMSZ.Howe.JointTest.Adaptation.algebraChange_gen}
+  \lean{BMSZ.Howe.JointTest.Adaptation.isometryChange, BMSZ.Howe.JointTest.Adaptation.isometryChange_apply, BMSZ.Howe.JointTest.Adaptation.lieChange_adjoint}
+  \lean{BMSZ.Howe.JointTest.Adaptation.algebraChange_twist, BMSZ.Howe.JointTest.Adaptation.algebraChange_fixed}
+  \leanok
+  Take adapted bases of the same size for the same classical
+  bilinear form. The change of basis is an isometry. It induces
+  isomorphisms of the skew algebras and their enveloping algebras.
+  These preserve the ordered generator entries and identify the
+  fixed subalgebras under the two full isometry groups.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_weyl_centers}
+  \leanok
+  If the bases are $b$ and $c$, write $u=cb^{-1}$. Expand both
+  arguments in the columns of $b$. The two Gram matrices agree,
+  hence $u$ preserves the forms. Conjugation by $u$ preserves
+  brackets and takes the skew condition to the skew condition.
+  Reading $uXu^{-1}$ in $c$ gives exactly the entries of $X$ in $b$.
+  Extend this Lie map and the reverse map to the enveloping algebras.
+  Their composites are the identity on generators. For every
+  isometry $g$ the generator calculation intertwines its action
+  with that of $ugu^{-1}$. Apply the inverse calculation to an
+  arbitrary isometry on the second space. This includes the
+  nonidentity orthogonal component and works also in dimension zero.
+\end{proof}
+
+\begin{lemma}[The indexed triangular chart]
+  \label{lem:st_chart_change}
+  \lean{BMSZ.Theory.GoodOscillator.Triangle.back, BMSZ.Theory.GoodOscillator.Triangle.transport, BMSZ.Theory.GoodOscillator.Triangle.Evaluations.transport}
+  \lean{BMSZ.Theory.GoodOscillator.Triangle.Evaluations.transport_forward, BMSZ.Theory.GoodOscillator.Triangle.Evaluations.transport_backward}
+  \lean{BMSZ.Theory.Paper.Howe.changeChart, BMSZ.Theory.Paper.Howe.changeChart_symm, BMSZ.Theory.Paper.Howe.changeChart_skew}
+  \lean{BMSZ.Theory.Paper.Howe.changeChart_tangent, BMSZ.Theory.Paper.Howe.changeChart_back, BMSZ.Theory.Paper.Howe.changeChart_invariants}
+  \lean{BMSZ.Theory.Paper.Howe.changeIndex, BMSZ.Theory.Paper.Howe.changeChart_range, BMSZ.Theory.Paper.Howe.changeTriangle}
+  \lean{BMSZ.Theory.Paper.Howe.changeTriangle_matrix, BMSZ.Theory.Paper.Howe.changeTriangle_read, BMSZ.Theory.Paper.Howe.changeTriangle_orthogonal}
+  \lean{BMSZ.Theory.Paper.Howe.changeTriangle_symplectic, BMSZ.Theory.Paper.Howe.changeHarishChandra, BMSZ.Theory.Paper.Howe.family_alternating}
+  \lean{BMSZ.Theory.Paper.Howe.change_at_signature, BMSZ.Theory.Paper.Howe.StandardCenter.transport}
+  \leanok
+  Let two real presentations have the same signature. Take a
+  standard center in the sense of Definition~\ref{def:st_matrix_row}
+  on the first and an adapted basis on the second. There are an
+  algebra isomorphism $e$ and a standard center on the second
+  presentation with inclusion $e\circ\iota$ and the same value
+  function on every multiset of squared coordinates.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_space_change,lem:st_weyl_chart,lem:go_triangular,def:st_matrix_row}
+  \leanok
+  Pass to the complex matrix algebra by the first chart, use the
+  isometry of Lemma~\ref{lem:st_space_change} and return by the
+  second chart. The two tangent spaces correspond since the
+  complex skew generators span them. The full fixed subalgebra
+  calculation supplies the entire new index range. Transport the
+  upper, lower and diagonal spaces and precompose both triangular
+  functionals with $e^{-1}$. Each vanishing condition follows by
+  applying $e^{-1}$ to the indicated product. The diagonal
+  coordinates and $\rho$ pull back along the same map, so the
+  shifts are still $\lambda-\rho$ and $-\lambda+\rho$.
+  The ordered entries preserve the first diagonal block in
+  orthogonal type and the last block in symplectic type. Thus
+  both charts have precisely the matrix normalization used for
+  the joint tests.
+\end{proof}
+
+\begin{theorem}[Single-group data on the standard covers]
+  \label{thm:st_native_catalog}
+  \lean{BMSZ.Theory.Paper.Howe.standard_basis, BMSZ.Theory.Paper.Howe.realForm_signature, BMSZ.Theory.Paper.Howe.nativeIndex}
+  \lean{BMSZ.Theory.Paper.Howe.compare_native, BMSZ.Theory.Paper.Howe.standard_from_catalog, BMSZ.Theory.Paper.Howe.catalogChart}
+  \lean{BMSZ.Theory.Paper.Howe.catalogCenter, BMSZ.Theory.Paper.Howe.catalog_standard, BMSZ.Theory.Paper.Howe.paintedFormAt}
+  \lean{BMSZ.Theory.Paper.Howe.paintedCenter}
+  \leanok
+  A catalog with normalized single-group Lie models supplies a
+  standard chart on each native cover of admissible signature.
+  The index set and every central scalar are preserved. The choice
+  of comparison map depends only on the single group.
+\end{theorem}
+\begin{proof}
+  \uses{thm:ju_basis,thm:st_indexed_center,lem:st_chart_change}
+  \leanok
+  The kind and ordered signs determine the signature of the real
+  form. Validity ensures that the standard cover at those signs
+  has that very signature. Use Theorem~\ref{thm:ju_basis} for
+  its defining space. On the catalog side the full invariant
+  comparison permits all isometries as the extra automorphisms.
+  Apply Lemma~\ref{lem:st_chart_change}. Fix one resulting
+  algebra isomorphism at each signature. This argument requires
+  no isomorphism of the smooth representations of the two groups.
+\end{proof}
+
+\begin{theorem}[Characters of the smooth histories]
+  \label{thm:st_native_history}
+  \lean{BMSZ.Theory.Paper.Howe.StandardCenter.change, BMSZ.Theory.Paper.Howe.StandardCenter.step, BMSZ.Theory.Paper.Howe.StandardCharts}
+  \lean{BMSZ.Theory.Paper.Howe.standard_history, BMSZ.Theory.Paper.Howe.standard_character, BMSZ.Theory.Paper.Howe.standard_quotient_character}
+  \lean{BMSZ.Theory.Paper.Howe.standard_iterated_character}
+  \lean{BMSZ.Theory.Paper.Howe.catalog_history, BMSZ.Theory.Paper.Howe.catalog_character, BMSZ.Theory.Paper.Howe.catalog_quotient_character}
+  \lean{BMSZ.Theory.Paper.Howe.catalog_iterated_character}
+  \leanok
+  Suppose each admissible signature has a standard full chart.
+  For every painting the character at the half-neutral parameter
+  holds on the full smooth row, every open equivariant quotient
+  and every iterated row. One may specify any such chart at the
+  terminal group. In particular, on the native action the image
+  of each catalog index under the chosen comparison acts by its
+  original scalar. This includes zero output.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_native_catalog,thm:st_joint_actual,thm:st_weyl_history,lem:st_native_chi}
+  \leanok
+  Induct on the painted list. The empty history requires no
+  comparison. At a deletion choose the chart of the tail, transport
+  it along the equality of dual kinds and use the actual pair at
+  the two signatures. Deletion orders the ranks. The image and
+  joint coefficient theorems give the two operator conditions at
+  this step. Lemma~\ref{lem:st_native_chi} now gives the full
+  character. Surjectivity carries the scalar action to the chosen
+  quotient. Every iterated row has such a projection.
+\end{proof}
+
+\begin{corollary}[The integral arrow in the catalog coordinates]
+  \label{cor:st_indexed_projection}
+  \lean{BMSZ.Theory.Paper.Howe.row_coordinates, BMSZ.Theory.Paper.Howe.standard_detects, BMSZ.Theory.Paper.Howe.standard_terminal}
+  \lean{BMSZ.Theory.Paper.Howe.standard_projection, BMSZ.Theory.Paper.Howe.standard_two_projection, BMSZ.Theory.Paper.Howe.catalog_equations}
+  \lean{BMSZ.Theory.Paper.Howe.catalog_detects, BMSZ.Theory.Paper.Howe.catalog_terminal, BMSZ.Theory.Paper.Howe.catalog_projection}
+  \lean{BMSZ.Theory.Paper.Howe.catalog_metric, BMSZ.Theory.Paper.Howe.catalog_two, BMSZ.Theory.Paper.Howe.catalog_two_projection}
+  \leanok
+  For a nonempty painting and the preceding catalog assume the
+  PBW dimension bound for proper quotients satisfying the terminal
+  central equations. The equations use the transported indices
+  and their original half-neutral scalars. Under the point test
+  of Theorem~\ref{thm:st_lower_application} the integral map has
+  zero kernel, the radical equals the closed relations and the
+  induced isomorphism has the prescribed value on every class.
+  The terminal agreement and the metric conclusion hold with
+  their respective hypotheses. For two rows the point test
+  follows in type $D^*$, balanced $D$, and metaplectic type with
+  unequal rows and the specified adjacent signs.
+\end{corollary}
+\begin{proof}
+  \uses{thm:st_native_history,lem:hw_finite_unique,thm:hw_native_projections,thm:st_lower_application}
+  \leanok
+  The actual target of the normalized pair gives the unique
+  finite-length action on the compact-finite vectors of the full
+  row with its given inclusion. Use this action and the character
+  of Theorem~\ref{thm:st_native_history} to detect every nonzero
+  layer by its cycle. Apply the point criterion to the given
+  projection. Transport the positive form with its coefficient
+  estimate when the preceding representation has the required
+  order and unitary form. In the three two-row ranges use the
+  point theorem on the target of this very map.
 \end{proof}

@@ -1,6 +1,6 @@
 import CombUnipotent.Howe.WeylIntersection
 import CombUnipotent.AC.ArcDerivative
-import CombUnipotent.AC.ActualCurves
+import CombUnipotent.AC.CompactCurves
 
 /-!
 # Full invariants are central

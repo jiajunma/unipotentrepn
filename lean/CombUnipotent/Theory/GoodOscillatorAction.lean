@@ -1,4 +1,5 @@
-import CombUnipotent.Theory.GoodOscillatorHarishChandra
+import CombUnipotent.Theory.GoodDifferentialApplication
+import CombUnipotent.Theory.GoodOscillatorStage
 
 /-! # Canonical infinitesimal actions on the first oscillator in each row -/
 
@@ -20,15 +21,6 @@ attribute [local instance] Two.model_poly
 variable {S A : Stage} (f : First S.toClassicalGroup A.toClassicalGroup)
     (hd : A.sig.kind = S.sig.kind.dual)
 
-theorem separates (l : ℕ) : SeparatingDual ℂ (Model l) := by
-  constructor
-  intro u hu
-  by_contra! h
-  apply hu
-  apply pairing_eq
-  intro v
-  rw [← pairCLM_apply,← pairCLM_apply,h,map_zero]
-
 attribute [local instance] separates
 
 include hd in
@@ -40,8 +32,6 @@ include hd in
 theorem right_weak : WeakAction (S := A.toClassicalGroup) (rightAction f.Ω) where
   orbit u := (f.Ω.strong u).comp (continuous_const.prodMk continuous_id)
   along _ h := source_generator f hd h
-
-abbrev ModelAt (S : Stage) := Realization S.toClassicalGroup S.dirs
 
 variable (s : ModelAt S) (u : ModelAt A) (hc : u.HarishChandra A.center)
 

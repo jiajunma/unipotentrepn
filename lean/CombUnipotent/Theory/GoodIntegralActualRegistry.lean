@@ -58,7 +58,6 @@ theorem combined_core (z : LocalAssumptions (combinedList b hAtlas t h c)) :
     LocalAssumptions (core b) where
   __ := z
   primitive := vacant.primitive
-  przebinda := vacant.przebinda
   smoothVectors := vacant.smoothVectors
   characterIndependent _ e := z.characterIndependent _ (.inl e)
   characterAdditive _ e := z.characterAdditive _ (.inl e)

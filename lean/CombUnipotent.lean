@@ -6305,6 +6305,8 @@ import CombUnipotent.Howe.JointBlockTest
 import CombUnipotent.Howe.JointChangeModel
 import CombUnipotent.Howe.JointHistory
 import CombUnipotent.Howe.CenterApplication
+import CombUnipotent.Howe.CenterStageCharacter
+import CombUnipotent.Howe.CenterIndexedProjection
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

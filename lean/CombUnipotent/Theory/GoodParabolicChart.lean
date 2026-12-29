@@ -40,7 +40,7 @@ structure Base (D : LocalData) (W : Tensors T) (b : GoodTower.Coordinates C L)
   registered : tests ∈ D.orbitFrames (L.obj p)
   scope : ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     frame (L.labels p) (L.labels p.tail) hd Z.family same Z.tests
-      (d.last c (L.labels p) (b.out p)) X action tests ∈ D.fullLifts _
+      (d.last c (L.labels p) (b.out p)) X action tests ∈ D.adaptedLifts _
 
 structure Chart (D : LocalData) (W : Tensors T) (b : GoodTower.Coordinates C L)
     {d : Components C A} (c : d.ContinuousNeg) (p : Paint (x :: xs))

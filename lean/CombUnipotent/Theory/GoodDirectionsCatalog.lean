@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodDifferentialApplication
 import CombUnipotent.Theory.GoodDirectionsVelocity
 
 /-! # Full Lie generators across good-parity families -/

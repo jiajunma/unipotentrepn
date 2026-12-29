@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.ProjectionLower
 import CombUnipotent.Howe.ProjectionMatrix
 import CombUnipotent.Theory.GoodIntegralGeneratedCompact
 

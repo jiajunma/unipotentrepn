@@ -48,17 +48,15 @@ variable (a : SmoothAtlas b) (k : Parameter) (w : WallAt b a k) (t : LieModels b
 
 theorem real_inputs_iff :
     LocalAssumptions (inputs b a k w t (real_weak b a) c) ↔
-      LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c)) ∧
-      Transfers (inputs b a k w t (real_weak b a) c) :=
+      LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c)) :=
   combined_iff_real (onWall b a k w) a (differential b a k w t) (weak b a k w (real_weak b a)) c
 
-/-- The unmodified conclusion at the parameter. The remaining inputs
-include Przebinda's identity on the same rows as the joint quotients. -/
+/-- The original good-parameter conclusion. Each real row has
+the matrix chart and the two vacuum lines used to prove central transfer. -/
 theorem theorem_2_1_good_real
-    [z : LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c))]
-    (u : Transfers (inputs b a k w t (real_weak b a) c)) :
+    [z : LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c))] :
     ConclusionAt (onWall b a k w) a (differential b a k w t)
-      (weak b a k w (real_weak b a)) c k (z := (real_inputs_iff b a k w t c).mpr ⟨z,u⟩) :=
-  theorem_2_1_good b a k w t (real_weak b a) c (z := (real_inputs_iff b a k w t c).mpr ⟨z,u⟩)
+      (weak b a k w (real_weak b a)) c k (z := (real_inputs_iff b a k w t c).mpr z) :=
+  theorem_2_1_good b a k w t (real_weak b a) c (z := (real_inputs_iff b a k w t c).mpr z)
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

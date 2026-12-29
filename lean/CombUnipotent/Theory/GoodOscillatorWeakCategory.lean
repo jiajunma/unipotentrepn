@@ -72,6 +72,6 @@ structure Conditions (b : Catalog D M) : Prop where
   constants : b.Constants
 
 theorem Conditions.groups {b : Catalog D M} (r : Conditions b) (u : LieModels b) : Groups b :=
-  ⟨fun s z h ↦ (r.smooth s z h).category (u s z h),r.pairs,r.nonzero,r.constants⟩
+  ⟨fun s z h ↦ (r.smooth s z h).category (u s z h).toAtGroup,r.pairs,r.nonzero,r.constants⟩
 
 end BMSZ.Theory.GoodOscillator

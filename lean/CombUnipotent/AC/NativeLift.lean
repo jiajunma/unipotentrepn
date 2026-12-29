@@ -1,3 +1,4 @@
+import CombUnipotent.AC.NativeSquares
 import CombUnipotent.AC.NativeSymbols
 import CombUnipotent.AC.RealizedLength
 
@@ -25,27 +26,6 @@ variable {S A : ClassicalGroup} (P : ClassicalGroup.SchrödingerPair S A)
 variable [SMulCommClass (Poly A.V) (Poly S.V) (Pol ι)]
   [IsScalarTower ℂ (Poly A.V) (Pol ι)] [IsScalarTower ℂ (Poly S.V) (Pol ι)]
   [SMulCommClass (Poly A.V) ℂ (Pol ι)]
-
-theorem Native.squares (hd : A.sig.kind = S.sig.kind.dual) (h : S.space.IsHoweDual A.space) :
-    VacuumSquares (ClassicalLift.source S A) (ClassicalLift.target S A)
-      A.space.gradingSignature S.space.gradingSignature := by
-  have hb : Graded.Realizes S.space S.sig.kind := by
-    rw [Graded.Realizes,S.native.matched.d,S.native.matched.eps,
-      Analysis.Polar.Lie.sign,Analysis.Polar.Lie.grading,Analysis.Polar.Lie.diagonal]
-    cases S.sig.kind <;> exact ⟨rfl,rfl⟩
-  have hz (T : ClassicalGroup) :
-      Analysis.RootDensity.Valid T.sig.kind T.space.gradingSignature.1 T.space.gradingSignature.2 := by
-    rw [T.native.matched.signature]
-    exact T.sig.valid
-  have he (T : ClassicalGroup) :
-      Two.imbalance T.sig = (T.space.gradingSignature.1 : ℤ) - T.space.gradingSignature.2 := by
-    rw [T.native.matched.signature]
-    rfl
-  have hw := hz A
-  rw [hd] at hw
-  unfold ClassicalLift.source FamilyBounds.src ClassicalLift.target FamilyBounds.tgt
-  rw [hd,he S,he A]
-  exact (Homogeneous.theta_vacua h hb hw (hz S)).squares h hb hw (hz S)
 
 variable {P Z e} (h : Z.VacuumMap (Fock.Schrodinger.op P.model.basis)
   (Analysis.Vacuum.vector P.dim) e)

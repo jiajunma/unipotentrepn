@@ -54,6 +54,8 @@ structure LocalData where
   dualityModels : ∀ S : Stage, Set (BVDual.Datum S) := fun _ ↦ ∅
   orbitFrames : ∀ S, Set (OrbitFrame S) := fun _ ↦ ∅
   inductionFrames : ∀ S, Set (InductionFrame S) := fun _ ↦ ∅
+  /-- Indices for the chosen histories and oscillator models. Membership
+  supplies no assertion about the two central actions. -/
   fullLifts : ∀ {S A : Stage} {x : ℕ} {X : Smooth A} (t : Theta S X x),
     Set (RowFrame t) := fun _ ↦ ∅
   groups : Set RealGroup := ∅
@@ -114,8 +116,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   primitive : ∀ {S} (u : OrbitFrame S), u ∈ D.orbitFrames S → u.PrimitiveTheory
   normalizedCenter : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.CenterFormula
   inducedSupport : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.SupportInduction
-  przebinda : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
-    r ∈ D.fullLifts t → r.Transfer
   cartan : ∀ R ∈ D.groups, R.CartanFormula
   jacobian : ∀ R ∈ D.groups, R.JacobianBound
   harishChandra : ∀ R ∈ D.groups, R.HarishChandra

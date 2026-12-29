@@ -22,10 +22,9 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
   (w : ClassicalAt b hAtlas t h) (r : FactorModels (ordinaryList b hAtlas t h c w))
 
 theorem finite_restore_real
-    (z : LocalAssumptions (remaining M (finiteInputs b hAtlas t h c w r)))
-    (u : Transfers (combinedList b hAtlas t h c)) : LocalAssumptions (finiteInputs b hAtlas t h c w r) where
+    (z : LocalAssumptions (remaining M (finiteInputs b hAtlas t h c w r))) :
+    LocalAssumptions (finiteInputs b hAtlas t h c w r) where
   __ := z
-  przebinda := u
   smoothFinite C hc := by
     obtain ⟨s,k,rfl⟩ := hc
     by_cases e : Parameter.Valid s k
@@ -34,20 +33,18 @@ theorem finite_restore_real
 
 theorem finite_iff_real :
     LocalAssumptions (finiteInputs b hAtlas t h c w r) ↔
-      LocalAssumptions (remaining M (finiteInputs b hAtlas t h c w r)) ∧
-      Transfers (combinedList b hAtlas t h c) :=
-  ⟨fun z ↦ ⟨restrict_remaining M z,z.przebinda⟩,
-    fun ⟨z,u⟩ ↦ finite_restore_real b hAtlas t h c w r z u⟩
+      LocalAssumptions (remaining M (finiteInputs b hAtlas t h c w r)) :=
+  ⟨restrict_remaining M,finite_restore_real b hAtlas t h c w r⟩
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
 theorem theorem_2_1_at_finite_real
     [j : LocalAssumptions (remaining M (finiteInputs b hAtlas t h c w r))]
-    (u : Transfers (combinedList b hAtlas t h c)) (hz : Counting.Form xs s z)
+    (hz : Counting.Form xs s z)
     (d : AtOrbit b hAtlas t h c q z (localProof := finite_recover b hAtlas t h c w r
-      (finite_restore_real b hAtlas t h c w r j u))) :
+      (finite_restore_real b hAtlas t h c w r j))) :
     Application b hAtlas t h c hz d (localProof := finite_recover b hAtlas t h c w r
-      (finite_restore_real b hAtlas t h c w r j u)) :=
-  theorem_2_1_at_finite b hAtlas t h c w r hz d (a := finite_restore_real b hAtlas t h c w r j u)
+      (finite_restore_real b hAtlas t h c w r j)) :=
+  theorem_2_1_at_finite b hAtlas t h c w r hz d (a := finite_restore_real b hAtlas t h c w r j)
 
 end BMSZ.Theory.GoodIntegral.Actual
