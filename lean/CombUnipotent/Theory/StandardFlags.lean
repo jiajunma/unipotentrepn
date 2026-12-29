@@ -53,7 +53,6 @@ structure Oriented (p : Sheet D (C.Unip xs s z)) (o : p.system.Oriented)
     (c : StandardSections u a (C.Residual xs s z) {y // o.first y} N (specialMap w)) where
   target : c.blocks.Selected w p o
   stable : ∀ W ∈ c.mixed.p.target.cw, pull (outer target.t) W ∈ c.mixed.p.target.cw
-  finite : c.mixed.p.target.category ∈ D.smoothCategories
   flag : ∀ x y, Restricted (specialMap w) (MonoidHom.id _) (u.linear.rep x)
     (T.rep s (reduced xs s z) y.val) (T.rep s (reduced xs s z) y.val)
     (T.rep s z (u.ind (x,y))) (c.ind x y) (BlockData.fullDet w) 1
@@ -63,7 +62,6 @@ def oriented (c : StandardSections u a (C.Residual xs s z) {y // o.first y} N (s
     (d : Oriented p o c) : c.blocks.HalfFlag p o where
   target := d.target
   stable := d.stable
-  finite := d.finite
   ind := c.model
   flag := d.flag
   half := d.half

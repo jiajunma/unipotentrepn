@@ -1,0 +1,89 @@
+\chapter{The metaplectic trace pairing}
+\label{chap:jams_metaplectic_trace}
+
+Issue \#522 checks the normalization in Table 2.1 and (2.1). We use the same
+leading coordinates as the highest weight calculation. The two factors of $1/2$
+enter at different steps. One scales the neutral element and one occurs in the
+trace pairing.
+
+\begin{definition}[Full diagonal]
+  \label{def:jmt_axis}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.axisEntry, BMSZ.Theory.Paper.JAMS.Family.neutralAxis}
+  \leanok
+  \uses{def:jn_form}
+  Write $\bar i$ for the index opposite $i$ in the anti-diagonal model. For an
+  integer list $l$ let $d_i$ be its entry in the leading half and zero elsewhere,
+  with missing entries set to zero. Write $A_l$ for the diagonal matrix with
+  entries $d_i-d_{\bar i}$.
+\end{definition}
+
+\begin{lemma}[Diagonal entries and reflection]
+  \label{lem:jmt_leading}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.axis_entry_rev, BMSZ.Theory.Paper.JAMS.Family.axis_entry_leading, BMSZ.Theory.Paper.JAMS.Family.axis_entry_cast}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_axis_leading}
+  \leanok
+  \uses{def:jmt_axis}
+  The entries are opposite under reversal, and the leading entries are the
+  entries of $l$ extended by zero. The expression as a difference holds also over
+  $\mathbb C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reversal is an involution. For a leading index its reverse lies outside the
+  leading half. Evaluate the diagonal matrix and cast the integer difference to
+  complex numbers.
+\end{proof}
+
+\begin{lemma}[Trace of the full diagonal]
+  \label{lem:jmt_trace}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_axis_trace, BMSZ.Theory.Paper.JAMS.Family.reflected_coordinate_sum, BMSZ.Theory.Paper.JAMS.Family.leading_functional_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_full_trace}
+  \leanok
+  \uses{lem:jmt_leading, def:jn_form}
+  For an orthogonal space or an even-dimensional symplectic space and a diagonal
+  Cartan element $H$ we have $\operatorname{tr}(A_l H)=4\lambda_l(H)$, where
+  $\lambda_l$ is the half-neutral functional of the leading list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the trace into diagonal entries. The reflected part contributes the
+  negative of the leading sum before subtraction, since $H_{\bar i\bar
+  i}=-H_{ii}$. The leading sum itself is $2\lambda_l(H)$.
+\end{proof}
+
+\begin{theorem}[Metaplectic eigenvalues with multiplicity]
+  \label{thm:jmt_strings}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.axis_entries_even, BMSZ.Theory.Paper.JAMS.Family.axis_pair_perm, BMSZ.Theory.Paper.JAMS.Family.metaplectic_axis_size}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.metaplectic_axis_spectrum}
+  \leanok
+  \uses{lem:jmt_leading, lem:ten_neutral, lem:jn_signature}
+  For a metaplectic signature and a valid dual partition of the required size the
+  dimension is even and equals the partition size. With $l$ the list of neutral
+  parameters, the diagonal of $A_l$ is a permutation of the full list of neutral
+  strings.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In dimension twice the length of $l$, the list is $l$ followed by the reversed
+  list of its negatives. Undo the reversal, interleave opposite pairs and use the
+  full neutral spectrum formula. The parity term contributes no extra zero.
+\end{proof}
+
+\begin{theorem}[Normalization in the metaplectic row]
+  \label{thm:jmt_pairing}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_half_trace, BMSZ.Theory.Paper.JAMS.Family.metaplectic_half_trace}
+  \leanok
+  \uses{lem:jmt_trace, thm:jmt_strings}
+  For this same list and every diagonal test vector $H$,
+  \[
+    \tfrac12\operatorname{tr}((\tfrac12 A_l)H)=\lambda_l(H).
+  \]
+  The spectrum of the unscaled matrix is the complete neutral spectrum. Both
+  conclusions include the zero-dimensional case.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use linearity of matrix multiplication and of trace. The two factors cancel the
+  factor four above. Combine the equality with the permutation of the full
+  diagonal.
+\end{proof}
