@@ -210,6 +210,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TY13 | 129379ad47 | 4 | 26 | Counting Section 4.1 and 7.1–7.3, #121. Complexification and real intersection, normalizers, every upper central term, nilpotence and Cartan equivalence for any real form. Comparison with the bundled LieData convention. Fresh CPU job 4884782 after expanding scalar multiplication before simplification. |
 | TY14 | 4b7e9e971b | 6 | 43 | Counting Sections 4.1, 6.1 and 7.1–7.3, #126. Matrix Lie algebras for both linear forms and every regular Hermitian form. Fixed spaces of conjugations, descent and conjugation by the actual groups. Group centralizers for arbitrary actions through linear automorphisms. Fresh CPU job 4884782. |
 | WD15 | 2751366266 | 4 | 22 | Counting 2.4 and 2.7, #112. Principal triples, maximal ranks, conjugacy and relative Zariski openness on all dual models. Any dense orbit coincides with this orbit. The assertion does not assume density. |
+| ATC1 | fe96912f72 | 2 | 4 | Counting 3.1–3.3. Ambient solvability criterion (#122) in both directions for every Lie subalgebra and the eigenfunctional lemma for nilpotent Lie algebra actions. Borel sign detection remains in #123. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
