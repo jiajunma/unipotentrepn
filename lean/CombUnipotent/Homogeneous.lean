@@ -80,3 +80,13 @@ import CombUnipotent.Homogeneous.QuotientRegular
 import CombUnipotent.Homogeneous.CosetAction
 import CombUnipotent.Homogeneous.BundleAtlas
 import CombUnipotent.Homogeneous.OrbitChart
+import CombUnipotent.Homogeneous.MatrixQuotient
+import CombUnipotent.Homogeneous.InducedAction
+import CombUnipotent.Homogeneous.ActionCocycle
+import CombUnipotent.Homogeneous.InducedFrame
+import CombUnipotent.Homogeneous.BasisEvaluation
+import CombUnipotent.Homogeneous.AssociatedChart
+import CombUnipotent.Homogeneous.AssociatedRegular
+import CombUnipotent.Homogeneous.BundleIsotropy
+import CombUnipotent.Homogeneous.AlgebraicBundle
+import CombUnipotent.Homogeneous.ClassicalBundle

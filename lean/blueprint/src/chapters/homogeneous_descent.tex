@@ -853,3 +853,108 @@ of the calculations below uses a regular section of an orbit map.
   constant frame at $o$. The two transports are inverse by the
   group action law.
 \end{proof}
+
+\begin{lemma}[Stabilizer matrices and polynomial transition functions]
+  \label{lem:hom_assoc_cocycle}
+  \lean{BMSZ.Homogeneous.representative, BMSZ.Homogeneous.rep_origin, BMSZ.Homogeneous.coset_rep}
+  \lean{BMSZ.Homogeneous.factor, BMSZ.Homogeneous.factor_one, BMSZ.Homogeneous.factor_mul}
+  \lean{BMSZ.Homogeneous.factor_origin, BMSZ.Homogeneous.inducedAction, BMSZ.Homogeneous.induced_origin}
+  \lean{BMSZ.Homogeneous.induced_product, BMSZ.Homogeneous.extend_stabilizer, BMSZ.Homogeneous.action_cocycle}
+  \leanok
+  \uses{prop:hom_cover_coords,def:hom_atlas}
+  Let $\rho$ be an algebraic representation of $U$. Choose a
+  representative $s(y)$ of each coset, with $s(o)=1$. Then
+  \[
+     T(g,y)=\rho(s(gy)^{-1}g s(y))
+  \]
+  defines a set-theoretic action on the fibres. The gluing
+  matrices $\rho(x^{-1}z)$ on pairs with $\pi(x)=\pi(z)$ admit a
+  polynomial extension $D(x,z)$ to $G\times G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The factors in the action belong to $U$ and multiply by
+  cancellation of the intermediate representative. Extend the
+  entries of $\rho$ separately by polynomials in the ambient
+  coordinates, then substitute $x^{-1}z$. On each fibre the
+  unit and cocycle identities follow from the representation law.
+\end{proof}
+
+\begin{proposition}[A frame about every point]
+  \label{prop:hom_assoc_frame}
+  \lean{BMSZ.Homogeneous.OpenBasis, BMSZ.Homogeneous.OpenBasis.exists_somewhere, BMSZ.Homogeneous.OpenBasis.translate}
+  \lean{BMSZ.Homogeneous.OpenBasis.exists_at, BMSZ.Homogeneous.OpenBasis.value, BMSZ.Homogeneous.OpenBasis.inverse}
+  \lean{BMSZ.Homogeneous.OpenBasis.value_regular, BMSZ.Homogeneous.OpenBasis.inv_regular, BMSZ.Homogeneous.OpenBasis.nonsingular}
+  \lean{BMSZ.Homogeneous.OpenBasis.value_inverse, BMSZ.Homogeneous.OpenBasis.inverse_value, BMSZ.Homogeneous.OpenBasis.shift}
+  \leanok
+  \uses{lem:hom_assoc_cocycle,thm:hom_open_frame,lem:hom_regfamily}
+  For every $y\in Y$ there are $a_y\in C$ nonzero at $y$ and a
+  polynomial matrix $M_y$ on $G$ with
+  $\rho(u)M_y(xu)=M_y(x)$ for all $x,u$.
+  The inverse of $M_y$ is defined and regular over $D(a_y)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the open frame theorem to $D$ on a minimal component
+  of the base. Its polynomial matrix is covariant everywhere and
+  invertible over a nonempty principal open, say containing $z$.
+  Choose $k$ with $ky=z$ and replace $a(t)$ and $M(x)$ by
+  $a(kt)$ and $M(kx)$. These are polynomial by translation
+  stability. Left translation commutes with the right $U$-action.
+  Apply Lemma~\ref{lem:hom_regfamily} to the translated matrix.
+\end{proof}
+
+\begin{theorem}[The algebraic bundle associated to a stabilizer action]
+  \label{thm:hom_assoc_bundle}
+  \lean{BMSZ.Homogeneous.FibreAction.fromOrigin, BMSZ.Homogeneous.OpenBasis.basisEquiv, BMSZ.Homogeneous.OpenBasis.lift_independent}
+  \lean{BMSZ.Homogeneous.OpenBasis.chart, BMSZ.Homogeneous.OpenBasis.chart_apply, BMSZ.Homogeneous.OpenBasis.chart_inverse}
+  \lean{BMSZ.Homogeneous.OpenBasis.action_formula, BMSZ.Homogeneous.OpenBasis.action_regular, BMSZ.Homogeneous.OpenBasis.atlas}
+  \lean{BMSZ.Homogeneous.FibreAction.isotropy, BMSZ.Homogeneous.induced_isotropy, BMSZ.Homogeneous.FibreAtlas.isotropy_regular}
+  \lean{BMSZ.Homogeneous.FibreAtlas.polynomial_isotropy, BMSZ.Homogeneous.OrbitFamily, BMSZ.Homogeneous.Bundle}
+  \lean{BMSZ.Homogeneous.Bundle.fibre, BMSZ.Homogeneous.associatedBundle, BMSZ.Homogeneous.associated_fibre}
+  \lean{BMSZ.Homogeneous.associated_action, BMSZ.Homogeneous.bundle_exists}
+  \leanok
+  \uses{prop:hom_assoc_frame,prop:hom_coset_regular,lem:hom_chart,lem:hom_subgroup}
+  An equivariant algebraic bundle has a polynomial stabilizer
+  action on its fibre at $o$. Every polynomial representation of
+  $U$ occurs, with the given action on the fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the forward transport of Lemma~\ref{lem:hom_chart}
+  in the chart at $o$ to $U$. Removing the remaining constant
+  frame gives a regular action, hence polynomial by affineness
+  of $U$.
+
+  Conversely set $L_y(\pi(x))=T(x,o)M_y(x)$. This is independent
+  of the lift since $T(xu,o)=T(x,o)\rho(u)$. Where both frames
+  are defined the action in these charts pulls back to
+  \[
+      M_z(gx)^{-1}M_y(x).
+  \]
+  This formula is regular on the open cut out by
+  $a_z(\pi(gx))a_y(\pi(x))\ne0$. Descend it by
+  Proposition~\ref{prop:hom_coset_regular}, retaining $g$ as a
+  parameter. At $o$ the action of $u$ is $\rho(u)$ since
+  $s(o)=1$.
+\end{proof}
+
+\begin{corollary}[Bundles on the classical matrix orbits]
+  \label{cor:hom_matrix_bundle}
+  \lean{BMSZ.Homogeneous.cosetRing, BMSZ.Homogeneous.cosetRing_lift, BMSZ.Homogeneous.cosetRing_finite}
+  \lean{BMSZ.Homogeneous.classical_quotient, BMSZ.Homogeneous.classical_action, BMSZ.Homogeneous.classical_family}
+  \lean{BMSZ.Homogeneous.ClassicalBundle, BMSZ.Homogeneous.classical_bundle_exists, BMSZ.Homogeneous.classical_bundle_action}
+  \leanok
+  \uses{thm:hom_assoc_bundle,prop:hom_cover_coords}
+  For the classical covers the construction uses the coordinate
+  algebra of the actual matrix orbit and the action of its full
+  stabilizer, including the covering kernel.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the coset bijection with the matrix orbit. Its matrix
+  entries pull back to those of $R(g)xR(g)^{-1}$, so
+  Proposition~\ref{prop:hom_cover_coords} verifies the quotient
+  hypotheses. Apply Theorem~\ref{thm:hom_assoc_bundle} on each
+  orbit.
+\end{proof}
