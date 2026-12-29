@@ -581,6 +581,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | DB31 | 65f4f2ea | 11 | 32 | Theorem 7.12(a)–(d) for every prescribed (7.20) split with k ≥ 2 and κ ≥ 0. Compact conjugation identifies the normalized scalar factors, deck signs and all smooth sections. Both embeddings are preserved, with the residual open quotient from the smaller full lifts also at k = 2. No external input remains in 7.12. Fresh 4889471 / `87bceb931bcf4d8abc2ea5f2b3073c84` on `2aac5e184fcf`, no build or replay hit. All 24 theorem probes on 4889276 had empty paths. |
 | WL3 | f391ba626e | 2 | 3 | Transport of vanishing roots with signs and propagation from integral simples to the full vanishing subsystem at a dominant shift (#47). No realness or regularity assumption on the shifted weight. Stabilizer uniqueness is separate. |
 | AV49 | 1d1feb6daa | 4 | 18 | Simple reflections reverse only their own positive root. The rho shift and polynomial dependence of the Verma central character along any complex line are proved without the orbit criterion. CPU job 4889513, request c038933c2d33411985ad3011d5bf2ea4. |
+| TOP1 | d24ee7e7b5 | 3 | 3 | Highest line count at every parameter and strict pairing for a different constituent. The integral orbit claim assumes CentreOrbits (#29). The dominant orbit bound and its tensor column application remain in #85. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
