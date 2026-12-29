@@ -20,7 +20,7 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
 /-- Take the coefficient of L(vν) after evaluation, at any parameter. -/
 def read (q : Q.Q) (v : R.weyl) : Coh (P.system c.χ lam) →ₗ[ℂ] ℂ :=
   ((irrBasis I).coord (Z.label (v.val (lam+q.val)))).comp
-    ((chart (P.invariant c lam A.centre.2 C.invariance)).value q)
+    ((chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value q)
 
 theorem read_verma (q : Q.Q) (u v : R.weyl) :
     Z.read P c lam q v ((Z.basis P c lam).b u) = (Z.mult (lam+q.val) u v : ℂ) := by
@@ -33,8 +33,8 @@ def atRegular (p : Q.Q) (hr : R.RegularWeight (lam+p.val)) :
     {b : Basis R.weyl ℂ (Coh (P.system c.χ lam)) //
       ∀ u, (b u).val p = Z.simple (u.val (lam+p.val))} := by
   let ev : Coh (P.system c.χ lam) →ₗ[ℂ] KGroup I :=
-    (chart (P.invariant c lam A.centre.2 C.invariance)).value p
-  have hb := Z.regular_evaluation P c lam A.centre.2 C.invariance (H.tensor P)
+    (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value p
+  have hb := Z.regular_evaluation P c lam A.centre.2 T.invariantCharacters (H.tensor P)
     A.geometry (H.classification c) H.triangular C.orbits p hr
   have hi : Function.Injective ev := Chart.injective _ hb.1
   let j := Z.orbit c A.geometry (H.classification c) _ hr
@@ -113,7 +113,7 @@ theorem unique_3_5 (u : R.weyl) (x : Coh (P.system c.χ lam))
       x.val q = Z.simple (u.val (lam+q.val))) :
     x = Z.irreducible P c lam u := by
   obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
-  apply P.injective c lam A.geometry A.centre.2 C.invariance C.orbits
+  apply P.injective c lam A.geometry A.centre.2 T.invariantCharacters C.orbits
     (fun i ↦ (Y.simple i).1) q hr
   exact Subtype.ext ((hx q hr hd).trans (Z.eq_3_5 P c lam u q hr hd).symm)
 
