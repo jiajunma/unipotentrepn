@@ -6779,6 +6779,7 @@ import CombUnipotent.AC.RealizedLength
 import CombUnipotent.AC.PolynomialModel
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
+import CombUnipotent.AC.ReesAxis
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
