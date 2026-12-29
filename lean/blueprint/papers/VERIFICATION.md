@@ -341,6 +341,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV30 | 07ae9b92b7 | 6 | 35 | Finite root differences cancel the Kostant coefficients. The actual shifted simple character has numerator moments (3.10) at every regular dominant specialization. The translation, linkage, two basis inputs and #157 remain hypotheses. Fresh job 4886440, request 2ed8cd1f9df946b48cf92970077b8443. Field checks 4886512 on the same staged inputs, including monomials and the regular change of basis. Record 4886534. |
 | CC3 | 37fcd19385 | 3 | 12 | Even rows force zero kernel and one sign change separates the two half-neutral lists. The corrected pairing and block sign hold for (6.13). Still to relate the actual ordered frames and construct both triples. |
 | TY26 | 8dc1077089 | 7 | 30 | Counting §4.1 before (4.1), (4.2), (4.6) and 7.1–7.3, #169. Characterization of projected velocities from compact Cartan curves in each adapted basis, the lifted phase, complex span and the coroot test for every order. Fresh CPU job 4886055 after introducing the matrix derivative. |
+| DWM3 | 88ae993570 | 4 | 8 | Cyclic simple quotients from a Verma word basis, finite dimension from a weight bound, and a basis retaining the generator. Requires #157 and the lower bound in #155. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
