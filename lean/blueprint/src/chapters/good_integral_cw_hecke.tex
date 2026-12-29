@@ -1,0 +1,50 @@
+\chapter{Independence of the character distributions}
+\label{chap:gi_cw_hecke}
+
+\begin{lemma}[Finite compression of right translates]
+  \label{lem:gi_cw_hecke_compression}
+  \uses{prop:gi_cw_canonical,lem:gi_cw_matrix_integral}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.right_order, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.right_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.right_action, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.image_finite, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.in_image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probe, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.compress, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.compress_apply, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.compress_trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.compress_one}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.compress_cyclic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.compress_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.family, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.family_mul}
+  \leanok
+  Let $\pi$ be an admitted ordinary action, and let $f_j$ be a finite
+  family of tests. Put $U=\sum_j\operatorname{im}\pi(f_j)$.
+  The compressed operators $B(j,g)=\pi(f_j)\pi(g)|_U$ have trace
+  equal to the distribution character on $f_j(\,\cdot\,g^{-1})$.
+  For simple $\pi$, every nonzero vector of $U$ is cyclic under
+  these operators. For finitely many such actions the simultaneous
+  block operators have span closed under multiplication.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Right translation preserves the test space. A change of
+  variables identifies the translated operator with
+  $\pi(f_j)\pi(g)$. Its image lies in the finite-dimensional
+  space $U$, so restriction computes its finite trace.
+  For $0\ne v\in U$ the closed span of the translates of $v$
+  is the entire representation by simplicity. Applying each
+  continuous map $\pi(f_j)$, and using closedness of subspaces
+  in $U$, gives cyclicity. The product indexed by $(j,g)$ and
+  $(k,h)$ is the weak integral of $f_k(y)B(j,gyh)$ over $y$.
+  Apply Lemma~\ref{lem:gi_cw_matrix_integral} to all blocks at once.
+\end{proof}
+
+\begin{theorem}[Two character tests suffice]
+  \label{thm:gi_cw_hecke}
+  \uses{lem:gi_cw_hecke_compression,prop:gi_cw_matrix}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.finite_list, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.finite_relation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.Distinct, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.Nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.distinct_nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independent_iff}
+  \leanok
+  The characters of pairwise inequivalent simple admitted
+  actions are linearly independent if and only if each is
+  nonzero and equality of two characters implies equivalence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any finite list select one distinguishing test for each
+  pair of characters, including the zero functional in the list
+  of comparisons. The previous lemma and
+  Proposition~\ref{prop:gi_cw_matrix} give independence on
+  right translates of these tests. Any finite relation on the
+  original test space therefore has all coefficients zero.
+  Conversely, use families of one and two inequivalent actions.
+\end{proof}

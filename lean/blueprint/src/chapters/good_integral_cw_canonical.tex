@@ -1,0 +1,93 @@
+\chapter{Extension of the finite traces}
+\label{chap:gi_cw_canonical}
+
+\begin{definition}[Bound on the compact-finite tests]
+  \label{def:gi_cw_finite_bound}
+  \uses{def:gi_cw_order}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceBounds}
+  \leanok
+  A linear functional $t$ on $\mathcal T_R$ satisfies the
+  finite order bound if the estimate of
+  Definition~\ref{def:gi_cw_order} holds for $f\in\mathcal T_R$.
+  We use this condition for the explicit finite traces
+  $t_A(f)=\operatorname{tr} A(f)$ on simple admissible objects.
+\end{definition}
+
+\begin{lemma}[Extension on a compact set]
+  \label{lem:gi_cw_patch}
+  \uses{def:gi_cw_finite_bound,lem:gi_cw_order_density}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.readJet_vanish, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.finiteOrder_of_domination, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.finitePatch, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.underlying, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Patch, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound.patch}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Covers, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Covers.outside, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Covers.mono, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Covers.inter, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Covers.add, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Covers.scale, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.covering_compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Patch.agree}
+  \leanok
+  Given such a functional $t$ and a compact set $S$,
+  there exists a distribution $T_S$ of locally finite order
+  on $C_c^\infty(R)$ agreeing with $t$ on tests in
+  $\mathcal T_R$ supported in $S$.
+  If $K^{-1}\operatorname{supp} f\subseteq S\cap U$,
+  then $T_S(f)=T_U(f)$ for any two such choices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the indicated subspace take the seminorm
+  $M\|(D_w f|_S)_{w\in I}\|_\infty$. Apply complex
+  Hahn--Banach with this seminorm on all of $C_c^\infty(R)$.
+  The extension still satisfies a finite order bound on any
+  compact support since the derivatives vanish outside it.
+  For the overlap, $T_S-T_U$ vanishes on compact-finite
+  tests supported in $S\cap U$. Apply simultaneous approximation
+  there using the words for this difference.
+\end{proof}
+
+\begin{proposition}[Canonical extension]
+  \label{prop:gi_cw_canonical}
+  \uses{lem:gi_cw_patch,prop:gi_cw_order}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound.covers, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound.consistent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound.extend, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound.extend_apply}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound.extend_bounded, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteBound.extend_restrict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FiniteOrder.finiteBound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.finiteBound_iff}
+  \leanok
+  The finite order estimate on $\mathcal T_R$ is equivalent
+  to existence of a unique extension to a distribution of
+  locally finite order on all of $C_c^\infty(R)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Set $T(f)=T_S(f)$ whenever $S$ contains
+  $K^{-1}\operatorname{supp} f$. The overlap lemma proves
+  independence of $S$. A common compact set for two functions
+  gives linearity. For a fixed compact support $U$ use the
+  bound of $T_{K^{-1}U}$ on $U$. Restriction gives the
+  converse and Proposition~\ref{prop:gi_cw_order} gives
+  uniqueness.
+\end{proof}
+
+\begin{theorem}[The distribution character on its natural domain]
+  \label{thm:gi_cw_canonical}
+  \uses{prop:gi_cw_canonical,cor:gi_cw_order,lem:gi_cw_admitted}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.BoundedCharacter, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.canonical, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.canonical_trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.canonical_distribution, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution.boundedCharacter, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceDistribution.canonical_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.boundedCharacter_iff}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.canonical_restrict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.bounded_extension, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.canonical_additive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.canonical_independent}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceBounds.independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceBounds.independent_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceBounds.of_distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.TraceBounds.distributions}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.support_of_canonical, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.comparison_of_canonical, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.closed_upper_of_canonical}
+  \leanok
+  On admissible objects satisfying the finite trace bound,
+  canonical extension gives an additive ordinary character
+  distribution. Assume the bound for each simple admissible
+  object. Independence of these ordinary characters is then
+  equivalent to independence on $\mathcal T_R$. It suffices
+  for closedness of the upper image and, with the lower tests
+  in type $C^*$, the full comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The trace normalization follows from agreement on
+  $\mathcal T_R$ and uniqueness of convolution against
+  separating continuous functionals. Additivity on exact
+  sequences follows by uniqueness of extension. In particular
+  the middle term satisfies the bound if it is admissible
+  and both outer terms satisfy it. Restriction and uniqueness
+  identify the two spaces of finite linear relations.
+  Apply Corollary~\ref{cor:gi_cw_order}.
+\end{proof}
+
+The finite order estimate for the simple objects and
+independence of their ordinary characters remain classical
+inputs here. No separate distribution or trace normalization
+is prescribed.
