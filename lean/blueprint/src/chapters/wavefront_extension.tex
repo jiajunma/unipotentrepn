@@ -4132,3 +4132,57 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   of constants. Compose the inverse of the first with the
   second to obtain the asserted formula.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_branch_graph_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.branch_graph_equiv}
+  \leanok
+  \uses{thm:eigenflag_localized_completion_equiv,thm:eigenflag_based_graph_equiv}
+  The completion of the actual normalized slice on the
+  principal open at the character of a flag $P$ is isomorphic
+  to the completed incidence in its graph chart. For any
+  base polynomial $f$, the completed pullback corresponds to
+  the class of any polynomial representing $f$ on the graph.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the given character to the unlocalized slice.
+  The evaluation on each relative polynomial gives the
+  normalized tensor of $P$ above the origin. The isomorphism
+  of chart rings identifies the contracted ideal with the
+  graph variable ideal. Apply the comparison of completions
+  to the powers of the polynomial defining the open and use
+  the substitution formula on base polynomials.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_geometric_branch}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_base_projection, BMSZ.Orbit.Eigenflag.orbit_base_projection_chart, BMSZ.Orbit.Eigenflag.orbit_base_projection_exists}
+  \lean{BMSZ.Orbit.Eigenflag.completed_branch_model}
+  \lean{BMSZ.Orbit.Eigenflag.base_model_scalar, BMSZ.Orbit.Eigenflag.base_model_orbit, BMSZ.Orbit.Eigenflag.base_model_zero}
+  \lean{BMSZ.Orbit.Eigenflag.completed_geometric_branch}
+  \leanok
+  \uses{lem:eigenflag_branch_graph_equiv,thm:eigenflag_completed_incidence}
+  Assume $\kappa>0$ and $\kappa\ge c'_2$. At every flag
+  over the central top matrix, the completed localized slice
+  is a power series ring in the projected orbit directions
+  and the original scalar. One projection works for all the
+  flags. Each representative of the scalar maps to the
+  designated variable of order one and each orbit polynomial
+  maps to its own coordinate variable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict a linear retraction onto the orbit directions
+  to the ambient Lie algebra and adjoin the scalar coordinate.
+  Fix polynomial representatives of these linear functions.
+  At $P$ choose a section of the quotient by $P$ in the
+  common kernel of the bracket tests. Pulling back the
+  chosen polynomials gives the projected graph coordinates.
+  Compose the preceding comparison with the inverse of the
+  formal incidence parametrization. The resulting map sends
+  each chosen polynomial to its variable. Polynomial
+  representatives giving the same function on the whole base
+  agree over the infinite field $\mathbf C$. The scalar
+  variable has order one by its monomial expansion.
+\end{proof}

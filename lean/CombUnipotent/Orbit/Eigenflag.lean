@@ -272,3 +272,8 @@ import CombUnipotent.Orbit.Eigenflag.BasedGraphEquiv
 import CombUnipotent.Orbit.Eigenflag.LocalizationPowers
 import CombUnipotent.Orbit.Eigenflag.CompletionChart
 import CombUnipotent.Orbit.Eigenflag.LocalizedCompletion
+import CombUnipotent.Orbit.Eigenflag.BranchGraphEquiv
+import CombUnipotent.Orbit.Eigenflag.OrbitBaseProjection
+import CombUnipotent.Orbit.Eigenflag.CompletedBranchModel
+import CombUnipotent.Orbit.Eigenflag.BaseCoordinateClasses
+import CombUnipotent.Orbit.Eigenflag.CompletedGeometricBranch
