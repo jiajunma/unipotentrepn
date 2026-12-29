@@ -411,3 +411,107 @@
   weights. On the return trip the surviving points are indexed
   by the elements of the fibre because $\eta$ is regular.
 \end{proof}
+
+\begin{lemma}[Central projections]
+  \label{lem:av_centre}
+  \lean{BMSZ.Counting.Continuation.AV.Central, BMSZ.Counting.Continuation.AV.RootGeometry, BMSZ.Counting.Continuation.AV.Products.project, BMSZ.Counting.Continuation.AV.CentreOrbits, BMSZ.Counting.Continuation.AV.CentreTheorem, BMSZ.Counting.Continuation.AV.CentreTheorem.system, BMSZ.Counting.Continuation.AV.Generalized.nilpotent, BMSZ.Counting.Continuation.AV.Generalized.eigen, BMSZ.Counting.Continuation.AV.Generalized.unique, BMSZ.Counting.Continuation.AV.Products.project_apply, BMSZ.Counting.Continuation.AV.Products.project_keep, BMSZ.Counting.Continuation.AV.Products.project_kill, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.shift, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.shift_iff}
+  \leanok
+  \uses{def:av_highest,def:av_blocks,lem:av_groups}
+  A nonzero module has at most one generalized character of
+  the centre. On the complex Grothendieck space with nonzero
+  simple representatives, projection to a fixed generalized
+  character fixes that block and vanishes on the others.
+  Given the orbit part of the Harish-Chandra isomorphism,
+  two points of $\lambda+Q$ give the same character precisely
+  when they are conjugate by $W_\Lambda$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each central $z$, local nilpotence of $z-\chi(z)$
+  gives a nonzero $\chi(z)$-eigenvector. Apply a power of
+  $z-\psi(z)$ to this vector. Extend the resulting diagonal
+  rule linearly. If $w(\lambda+p)=\lambda+q$, then
+  $w\lambda-\lambda=q-wp\in Q$.
+\end{proof}
+
+\begin{definition}[External character and category statements]
+  \label{def:av_character_inputs}
+  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.FiniteCharacters, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.geometry, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.FiniteCharacters.invariance, BMSZ.LocalAssumptions.FiniteCharacters.orbits, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
+  \leanok
+  \uses{lem:av_centre,def:av_blocks}
+  The root geometry statement includes freeness at regular weights,
+  regularity of $2\rho$, a regular dominant translate and the
+  root-lattice stabilizer. The centre theorem asserts existence,
+  uniqueness and Weyl separation in Verma normalization. Finite
+  characters are invariant and span the distinct orbit sums.
+  The highest weight inputs specify finite length, independence
+  of composition series, tensor realizations, the simple heads
+  of the cyclic Verma modules, triangularity in regular blocks
+  and the character identity for tensoring a Verma module.
+  The scoped classes register statements only. None assumes a
+  basis of coherent families or a continuation isomorphism.
+\end{definition}
+
+\begin{lemma}[Two shifts]
+  \label{lem:av_two_shifts}
+  \lean{BMSZ.Counting.Continuation.AV.Shifts, BMSZ.Counting.Continuation.AV.chart, BMSZ.Counting.Continuation.AV.families, BMSZ.Counting.Continuation.AV.mem_families, BMSZ.Counting.Continuation.AV.families_stable, BMSZ.Counting.Continuation.AV.Shifts.forward, BMSZ.Counting.Continuation.AV.Shifts.backward, BMSZ.Counting.Continuation.AV.Shifts.all_iff, BMSZ.Counting.Continuation.AV.Shifts.injective}
+  \leanok
+  \uses{lem:av_shifts,prop:av_action}
+  Suppose a coherent system has a separating direction,
+  virtual orbit sums and block projections. Let $U$ be any
+  subspace stable under genuine tensors and these projections.
+  All the values of $\Psi$ belong to $U$ if and only if its
+  value at one free point belongs to $U$. Consequently
+  evaluation at this point is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose an auxiliary point separating the given free point
+  and the desired target. Translate from the free point to
+  the auxiliary point, where the reverse formula has one term.
+  Translate forward to the target. Take $U=0$ for injectivity.
+\end{proof}
+
+\begin{proposition}[One regular value detects a cutoff]
+  \label{prop:av_regular_cut}
+  \lean{BMSZ.Counting.Continuation.AV.Coefficients, BMSZ.Counting.Continuation.AV.Coefficients.Regular, BMSZ.Counting.Continuation.AV.Coefficients.selected, BMSZ.Counting.Continuation.AV.Coefficients.space, BMSZ.Counting.Continuation.AV.Coefficients.cutoff, BMSZ.Counting.Continuation.AV.Coefficients.Diagonal, BMSZ.Counting.Continuation.AV.Coefficients.stable, BMSZ.Counting.Continuation.AV.Coefficients.tensor_stable, BMSZ.Counting.Continuation.AV.Coefficients.projection_stable, BMSZ.Counting.Continuation.AV.Coefficients.Regular.read, BMSZ.Counting.Continuation.AV.Coefficients.Regular.at_point, BMSZ.Counting.Continuation.AV.Coefficients.Regular.criterion, BMSZ.Counting.Continuation.AV.Coefficients.Regular.basis_iff}
+  \leanok
+  \uses{lem:av_two_shifts,lem:av_translation}
+  Fix a set $S\subseteq\mathfrak g^*$. Assume the preceding
+  shift data, diagonal projections, an actual tensor
+  presentation and a basis $b_i$ whose regular values are
+  distinct simple classes with annihilators $\operatorname{Ann} X_i$.
+  Then the subspace of families taking values in the span of
+  simples with annihilator variety contained in $S$ is
+  \[
+      \operatorname{span}\{b_i\mid
+       \operatorname{AV}(\operatorname{Ann}X_i)\subseteq S\}.
+  \]
+  It is stable under coherent continuation. There is no
+  regularity or dominance restriction on the other values.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The tensor estimate applies to every member of a composition
+  series. Diagonal projections also preserve the selected
+  span. Apply the two shifts and read the coordinates at the
+  regular point. Distinct simple classes prevent cancellation.
+\end{proof}
+
+\begin{lemma}[Finite triangular lifting]
+  \label{lem:av_lift}
+  \lean{BMSZ.Counting.Continuation.AV.basisIn, BMSZ.Counting.Continuation.AV.basisIn_apply, BMSZ.Counting.Continuation.AV.triangular_span, BMSZ.Counting.Continuation.AV.basis_of_span}
+  \leanok
+  \uses{def:av_blocks}
+  The inverse image of a selected part of a simple basis under
+  an injection onto its span gives a basis. A finite collection
+  of vectors with unitriangular lists of simple constituents
+  spans all these simples. Any spanning family indexed like a
+  finite basis is itself a basis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the basis of the span and use descending induction
+  on the rank for triangularity. A surjective endomorphism of
+  a finite-dimensional vector space is injective.
+\end{proof}
