@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 165 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 415 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 418 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -95,6 +95,9 @@ The independent statement of Theorem 2.1 is tracked in [#312](https://github.com
 | WFLL | P0 | [#594](https://github.com/jiajunma/unipotentrepn/issues/594) | Prove invariance of generic length for lattices with a bounded scalar quotient | [#554](https://github.com/jiajunma/unipotentrepn/issues/554) |
 | WFXL | P0 | [#604](https://github.com/jiajunma/unipotentrepn/issues/604) | Compute the generic length of the actual completed scalar fibre in the positive top range | [#594](https://github.com/jiajunma/unipotentrepn/issues/594), [#588](https://github.com/jiajunma/unipotentrepn/issues/588), [#554](https://github.com/jiajunma/unipotentrepn/issues/554) |
 | WFXZ | P0 | [#609](https://github.com/jiajunma/unipotentrepn/issues/609) | Handle the empty inserted column as a scalar line at the top orbit | [#604](https://github.com/jiajunma/unipotentrepn/issues/604), [#554](https://github.com/jiajunma/unipotentrepn/issues/554) |
+| ACFLC | P1 | [#627](https://github.com/jiajunma/unipotentrepn/issues/627) | Lift a simple module to a coefficient differential module at the unique top parabolic flag | [#538](https://github.com/jiajunma/unipotentrepn/issues/538), [#539](https://github.com/jiajunma/unipotentrepn/issues/539), [#458](https://github.com/jiajunma/unipotentrepn/issues/458), [#602](https://github.com/jiajunma/unipotentrepn/issues/602) |
+| ACFLO | P1 | [#628](https://github.com/jiajunma/unipotentrepn/issues/628) | Exclude the unpaired radical of a bad isotropic flag by its two central characters | [#627](https://github.com/jiajunma/unipotentrepn/issues/627), [#458](https://github.com/jiajunma/unipotentrepn/issues/458), [#539](https://github.com/jiajunma/unipotentrepn/issues/539) |
+| ACFLA | P1 | [#629](https://github.com/jiajunma/unipotentrepn/issues/629) | Derive adjacent rank restrictions on both parts of a mixed isotropic flag | [#628](https://github.com/jiajunma/unipotentrepn/issues/628), [#611](https://github.com/jiajunma/unipotentrepn/issues/611), [#613](https://github.com/jiajunma/unipotentrepn/issues/613) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
 | PAST | P0 | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | State JAMS Theorem 2.1 independently of LocalAssumptions on all ten real groups | – |
 | PADF | P0 | [#353](https://github.com/jiajunma/unipotentrepn/issues/353) | Prove the full-center Duflo theorem on the enveloping algebras of all three JAMS matrix families | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) |
