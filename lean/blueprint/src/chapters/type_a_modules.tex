@@ -1540,6 +1540,106 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   inverse coordinate maps.
 \end{proof}
 
+\begin{theorem}[Simple actions with a central compact subgroup]
+  \label{thm:am_admissible}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.multiplicity_of_finite, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.rank_of_multiplicity, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.detected_coefficient}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_actionSpan_of_le, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.act_inv_commute, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_continuous, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineAction_strong, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_eq_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.mem_actionSpan, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.actionSpan_stable}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_simple_stable, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_average_orbit, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.exists_finite_actionSpan, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_admissible, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_multiplicity, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_cartan, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.dimension_of_multiplicity}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.continuous_character, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.equiv_character_line, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.simple_line_of_continuous, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.equiv_iff_same_scalar}
+  \leanok
+  \uses{thm:am_irrep_classes}
+  Let $X$ be a topologically simple action of $G$ by
+  continuous linear operators on a Hausdorff locally convex
+  complex space. Let $i:K\to G$ have central image, with
+  $K$ compact Hausdorff and $k\mapsto i(k)^{-1}x$ continuous
+  for every $x$. Give $K$ a finite Borel measure, positive
+  on nonempty opens. Suppose the weak averages
+  \[
+     A_\kappa x=\int_K\kappa(k)i(k)^{-1}x\,dk
+  \]
+  exist and have finite rank for each continuous $\kappa$
+  with finite-dimensional span of right translates. Then
+  $X$ is finite dimensional.
+
+  On a Fréchet space these averaging hypotheses follow
+  from finite multiplicity of the irreducible compact types
+  if $K$ is second countable and the measure is right
+  invariant. If $G$ is a commutative topological group,
+  $i$ is continuous and the action is strongly continuous,
+  such a simple action is a line with a unique continuous
+  character. Equality of characters is equivalent to
+  continuous linear equivalence. Every continuous character
+  on a line satisfies the conditions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $x\ne0$. If all averages at $x$ vanish, every
+  coefficient $k\mapsto\ell(i(k)^{-1}x)$ pairs to zero
+  with the compact finite translation algebra. This
+  algebra separates points by the compact group theorem.
+  Scalar detection at $1$ and separation by the continuous
+  dual force $x=0$. Thus $y=A_\kappa x\ne0$ for some
+  $\kappa$. Testing against $\ell\circ g$ gives
+  $g y=A_\kappa(g x)$ by centrality. Hence the full orbit
+  of $y$ spans a nonzero finite-dimensional invariant
+  subspace. It is closed and simplicity makes it all of $X$.
+
+  For the Fréchet assertion use the compact integration
+  theorem, the passage from irreducible multiplicity to
+  finite multiplicity and the finite rank theorem with the
+  separating dual. In the commutative case apply
+  Theorem~\ref{thm:am_irrep_classes}. Evaluation in a
+  fixed frame of the line proves continuity of the character.
+  Conversely on a line the spaces of intertwiners from
+  finite-dimensional compact types are finite dimensional.
+\end{proof}
+
+\begin{theorem}[Real eigenvalues of compact tangent directions]
+  \label{thm:am_no_expansion}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.span_parts, BMSZ.Counting.Symmetric.Marked.Cartan.span_real_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.velocity_zero, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.form_right, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.rescale, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_continuousMul_of_formula, BMSZ.Counting.Symmetric.Marked.Cartan.dual_normalize, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.intertwine_apply, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.product}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.product_curve, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_coordinates_mul, BMSZ.Counting.Symmetric.Marked.Cartan.continuous_coefficient, BMSZ.Counting.Symmetric.Marked.Cartan.exists_positive_max, BMSZ.Counting.Symmetric.Marked.Cartan.real_deriv_zero, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.smul, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.add}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.realTangent, BMSZ.Counting.Symmetric.Marked.Cartan.mem_realTangent, BMSZ.Counting.Symmetric.Marked.Cartan.real_velocity_iff, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.intertwine, BMSZ.Counting.Symmetric.Marked.Cartan.form_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.form, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.linear}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.unitary, BMSZ.Counting.Symmetric.Marked.Cartan.compact_no_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.compact_real_eigenvalue, BMSZ.Counting.Symmetric.Marked.Cartan.compact_real_form, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_continuousMul, BMSZ.Counting.Symmetric.Marked.Cartan.tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.subgroup_coordinates}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.linear_no_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_no_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_coordinates, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_no_expansion}
+  \leanok
+  \uses{thm:am_matrix_forms,thm:am_matrix_tangent}
+  In the real and quaternionic linear models, the
+  unitary model of any signature and either signature
+  sheet, let $K$ be a subgroup. Write $T$ for the
+  projected velocities of curves in $K$ through the identity
+  with the differentiability requirements of
+  Theorem~\ref{thm:am_matrix_tangent}. Then $T$ is a
+  real vector subspace of the matrix real form $\mathfrak g$
+  and
+  \[
+       \mathfrak g\cap\operatorname{span}_{\mathbb C}T=T.
+  \]
+  If $K$ is compact and $X$ belongs to this intersection,
+  $Xv=rv$ with $r$ real and nonzero implies $v=0$.
+  This includes rank zero and disconnected subgroups.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The constant curve gives zero. Reparametrization and
+  multiplication of curves give scaling and addition.
+  For the product rule expand each coefficient in a
+  finite basis. On a sheet the phase also satisfies the
+  product rule. Differentiation of the intertwining
+  identity or of the Hermitian form gives the real Lie
+  equation. Every element in the complex span is $A+iB$
+  with $A,B\in T$. Uniqueness for the ambient real form
+  forces $B=0$ on the intersection.
+
+  Rescale to $r=1$. If $v\ne0$, take a complex linear
+  functional $\ell$ with $\ell(v)=1$. The real part of
+  $\ell(\rho(g)v)$ has a positive maximum on $K$, say at
+  $g_0$. Along $g_0 c(t)$ with $c'(0)$ projecting to
+  $X$, its derivative at zero must vanish. The derivative
+  equals $\operatorname{Re}\ell(\rho(g_0)Xv)$, the
+  positive maximum itself. The coefficient argument uses
+  the continuous matrix projection on both sheets.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

@@ -22,7 +22,7 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
   [PB : BMSZ.LocalAssumptions.OrdinaryBasis R]
   [Gr : BMSZ.LocalAssumptions.GradedTerms R]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+  [Tw : BMSZ.LocalAssumptions.Twisting Z]
   [Ht : BMSZ.LocalAssumptions.OrbitalPolynomials R]
 
 open Flag.Roots
@@ -31,7 +31,7 @@ open Flag.Roots
 def selected (S : Set (Dual ℂ D.L)) : Set R.weyl :=
   {u | ∃ O, Z.Corresponds P c lam u O ∧ O.variety ⊆ S}
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem mem_selected (S : Set (Dual ℂ D.L)) (u : R.weyl) :
     u ∈ Z.selected P c lam S ↔ Z.support P c lam u ⊆ S := by
   rw [Z.orbit_spec]
@@ -41,7 +41,7 @@ theorem mem_selected (S : Set (Dual ℂ D.L)) (u : R.weyl) :
   intro he
   exact ⟨_,(Z.corresponds_iff P c lam u _).mpr rfl,he⟩
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem lemma_3_28 (S : Set (Dual ℂ D.L)) (u : R.weyl)
     (O : D.Orbit) (h : Z.Corresponds P c lam u O) :
     Z.irreducible P c lam u ∈ Y.CohS S P c lam ↔ O.variety ⊆ S := by
@@ -49,7 +49,7 @@ theorem lemma_3_28 (S : Set (Dual ℂ D.L)) (u : R.weyl)
   rw [Z.cutoff P c lam u S q hr hd,(Z.corresponds_iff P c lam u O).mp h,← Z.orbit_spec]
   exact iff_of_eq (congrArg (fun X ↦ X ⊆ S) (Z.family_AV P c lam u q hr hd).symm)
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem lemma_3_29 [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     [Top : BMSZ.LocalAssumptions.VermaTop Z] [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
     (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u)
@@ -59,7 +59,7 @@ theorem lemma_3_29 [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     ← Z.orbit_spec,← Z.orbit_spec]
   exact Z.strict_AV P c lam u v h
 
-include Tw Rm Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem lemma_3_30 (S : Set (Dual ℂ D.L)) :
     Y.CohS S P c lam = basal (V := Coh (P.system c.χ lam))
       (Z.irreducible P c lam) (Z.selected P c lam S) ∧

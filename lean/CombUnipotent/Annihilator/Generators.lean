@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.Twist
 import CombUnipotent.Annihilator.RootInteger
 
@@ -68,7 +69,7 @@ theorem fixes_positive (hg : RootGeometry R) (d : R.weyl)
 
 /-- Maximize the invariant form on a right coset. The regular point is in
 the root lattice by the dominant-direction input. -/
-theorem generated (hg : RootGeometry R) (hi : R.RootImages) : R.Generated := by
+theorem generated (hg : RootGeometry R) : R.Generated := by
   have := hg.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   let S := Subgroup.closure (Set.range fun a : R.simples ↦ R.reflection a.val)
@@ -83,7 +84,7 @@ theorem generated (hg : RootGeometry R) (hi : R.RootImages) : R.Generated := by
     (fun u : S ↦ R.pairing ((w*u.val).val q) q) Finset.univ_nonempty
   let d := w * u.val
   have ha (a : R.positive) : 0 < R.pairing (d.val a.val) q ∨ R.pairing (d.val a.val) q < 0 := by
-    rcases hi d a with h|h
+    rcases R.root_images d a with h|h
     · exact Or.inl (hp ⟨_,h⟩)
     · have ht : 0 < R.pairing (-d.val a.val) q := hp ⟨_,h⟩
       rw [R.pairing_neg_left] at ht
@@ -104,7 +105,7 @@ theorem generated (hg : RootGeometry R) (hi : R.RootImages) : R.Generated := by
   have h1 : d = 1 := by
     apply R.fixes_positive hg
     intro a
-    rcases hi d a with h|h
+    rcases R.root_images d a with h|h
     · exact h
     have ht : 0 < R.pairing (-d.val a.val) q := hp ⟨_,h⟩
     rw [R.pairing_neg_left] at ht
