@@ -619,6 +619,9 @@ import CombUnipotent.CountingProof.CartanReindex
 import CombUnipotent.CountingProof.CartanGram
 import CombUnipotent.CountingProof.CartanTransfer
 import CombUnipotent.CountingProof.CartanPaired
+import CombUnipotent.CountingProof.CartanOrder
+import CombUnipotent.CountingProof.CartanFlip
+import CombUnipotent.CountingProof.DualCartanFrame
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
