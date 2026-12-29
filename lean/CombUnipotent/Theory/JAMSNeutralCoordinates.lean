@@ -36,4 +36,22 @@ theorem half_entries_injective {n : ℕ} {l k : List ℤ} (hl : l.length = n / 2
     linear_combination (2 : ℂ) * he
   exact_mod_cast he'
 
+theorem neutralFunctional_apply {f : Family} {n : ℕ} (l : List ℤ) (H : matrixDiagonal f n) :
+    neutralFunctional f n l H = ∑ i : Fin n, if i.val < n / 2 then ((l.getD i.val 0 : ℂ) / 2) *
+      H.val.val i i else 0 := by
+  rw [neutralFunctional, LinearMap.sum_apply]
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  by_cases h : i.val < n / 2
+  · rw [if_pos h, if_pos h] <;> rfl
+  · rw [if_neg h, if_neg h] <;> rfl
+
+theorem leadingPart_rev {n : ℕ} (d : Fin n → ℂ) {i : Fin n} (hi : i.val < n / 2) :
+    leadingPart d i - leadingPart d i.rev = d i := by
+  have h : ¬ i.rev.val < n / 2 := by
+    rw [Fin.val_rev]
+    omega
+  unfold leadingPart
+  rw [if_pos hi, if_neg h, sub_zero]
+
 end BMSZ.Theory.Paper.JAMS.Family
