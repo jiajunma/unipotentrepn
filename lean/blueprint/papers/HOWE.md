@@ -892,3 +892,29 @@ For [rationality](../../CombUnipotent/Howe/PolynomialSheets.lean) use the
 adjoint chart and the given vacuum square. This works on both sheets
 and includes zero rank. Differentiation on complex compact directions
 and the two chain conditions have separate proof steps.
+
+### HW31. The compact derivative and the full algebraic action
+
+The five [action assertions](../../CombUnipotent/Howe/PolynomialStatements.lean)
+for [#228](https://github.com/jiajunma/unipotentrepn/issues/228) through
+[#232](https://github.com/jiajunma/unipotentrepn/issues/232) are
+[proved together](../../CombUnipotent/Howe/PolynomialAction.lean).
+If the source grading has dimensions $(p',q')$, the
+[vacuum operator](../../CombUnipotent/Howe/VacuumScalar.lean) on $1$
+is multiplication by $(q'-p')\operatorname{tr}(A|_{W^+})/2$. The
+[contraction](../../CombUnipotent/Howe/VacuumContraction.lean) first
+gives minus half the trace on the polarization. The
+[lift of the compact curve](../../CombUnipotent/Howe/VacuumCurve.lean)
+has this vacuum derivative for both sheets, without requiring a
+topology on the cover. These calculations give the normalization
+in [#242](https://github.com/jiajunma/unipotentrepn/issues/242).
+
+Use the [product rule](../../CombUnipotent/Howe/PolynomialVelocity.lean)
+in each algebraic linear test and
+[induct on polynomials](../../CombUnipotent/Howe/PolynomialCurve.lean).
+The [realization](../../CombUnipotent/Howe/PolynomialRealization.lean)
+on the entire quotient is unique for the specified operators.
+It uses the classical target cover and vacuum squares, allows arbitrary
+source modules and does not need a chain condition on either module.
+The length question in [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
+therefore reduces to the two chain conditions on this action.

@@ -3134,6 +3134,9 @@ import CombUnipotent.Annihilator.Sublattice
 import CombUnipotent.Annihilator.RealCategory
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
+import CombUnipotent.Annihilator.CyclicWeightSum
+import CombUnipotent.Annihilator.RegularPerturbation
+import CombUnipotent.Annihilator.WallPairing
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
@@ -6106,6 +6109,14 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.VacuumContraction
+import CombUnipotent.Howe.VacuumScalar
+import CombUnipotent.Howe.VacuumCurve
+import CombUnipotent.Howe.PolynomialVelocity
+import CombUnipotent.Howe.PolynomialCurve
+import CombUnipotent.Howe.PolynomialRealization
+import CombUnipotent.Howe.PolynomialStatements
+import CombUnipotent.Howe.PolynomialAction
 import CombUnipotent.Howe.PolynomialBracket
 import CombUnipotent.Howe.PolynomialOperators
 import CombUnipotent.Howe.PolynomialLaws
