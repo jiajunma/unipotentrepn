@@ -1906,3 +1906,104 @@ for its projection from the full lift.
   integral test for every representative, leaving injectivity
   of the projection as a separate question.
 \end{proof}
+
+\section{Explicit matching families}
+
+\begin{lemma}[Initial phase and neighbouring exponents]
+  \label{lem:st_polar_signs}
+  \lean{BMSZ.Howe.SmoothTower.compact_source_character, BMSZ.Howe.SmoothTower.compact_target_character, BMSZ.Howe.SmoothTower.source_character_one}
+  \lean{BMSZ.Howe.SmoothTower.phase_origin, BMSZ.Howe.SmoothTower.aligned_zero, BMSZ.Howe.SmoothTower.aligned_line}
+  \lean{BMSZ.Howe.SmoothTower.adjacentSign, BMSZ.Howe.SmoothTower.AdjacentSigns, BMSZ.Howe.SmoothTower.EqualExponents}
+  \lean{BMSZ.Howe.SmoothTower.adjacent_phase, BMSZ.Howe.SmoothTower.signs_off, BMSZ.Howe.SmoothTower.matched_exponents}
+  \lean{BMSZ.Howe.SmoothTower.aligned_adjacent, BMSZ.Howe.SmoothTower.aligned_next}
+  \uses{thm:st_first_space,thm:st_origin,thm:st_polar_iteration,lem:sharp_phase}
+  \leanok
+  The initial test holds for a zero-dimensional source. For a
+  one-dimensional source it holds exactly when the product of
+  the initial sign and the first pre-twist is trivial on the
+  maximal compact subgroup. At a subsequent step denote the
+  preceding source, middle group and new target by $A,S,U$.
+  Put $b(A)=p_A-q_A$ and let $e_S(v)$ be $v$ in type $M$,
+  $\lfloor v/2\rfloor$ in types $C,D^*$ and zero otherwise.
+  When $e_S(b(A))=e_S(b(U))$, the new compact test reduces
+  to the product of the preceding post-twist and the new
+  pre-twist being trivial on $K_S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At dimension zero use the trivial diagonal action on the
+  tensor product, including the two genuine signs on the
+  metaplectic kernel. Apply this equality to the nonzero vacuum.
+  At dimension one the source is orthogonal, with trivial vacuum
+  character, and the two possible determinants are precisely the
+  signs in the first space formula. For the middle group write
+  $z(k)$ for its compact line value on the actual cover.
+  The two normalized vacuum characters restricted to this group
+  are $z(k)^{-e_S(b(A))}$ and $z(k)^{e_S(b(U))}$.
+  The identification of kinds transports the preceding sign and
+  compact line to this same group. Since $z(k)$ is nonzero the
+  powers cancel under the stated equality.
+\end{proof}
+
+\begin{theorem}[Tests by kind and the two-row cases]
+  \label{thm:st_polar_kinds}
+  \lean{BMSZ.Howe.SmoothTower.signs_automatic, BMSZ.Howe.SmoothTower.exponents_automatic, BMSZ.Howe.SmoothTower.exponents_signed}
+  \lean{BMSZ.Howe.SmoothTower.aligned_symplectic, BMSZ.Howe.SmoothTower.aligned_orthogonal, BMSZ.Howe.SmoothTower.aligned_dstar}
+  \lean{BMSZ.Howe.SmoothTower.first_zero_of_kind, BMSZ.Howe.SmoothTower.aligned_two_dstar, BMSZ.Howe.SmoothTower.aligned_two_d}
+  \lean{BMSZ.Howe.SmoothTower.aligned_two_m, BMSZ.Howe.SmoothTower.aligned_two_m_off, BMSZ.Howe.SmoothTower.aligned_two_b}
+  \lean{BMSZ.Howe.SmoothTower.dstar_two_quotient}
+  \uses{lem:st_polar_signs,thm:st_polar_tower}
+  \leanok
+  For new targets of types $C,M$ the preceding exponents always
+  agree. For $B,D,C^*$ equality of the neighbouring signed
+  dimensions suffices, and the two middle signs are trivial.
+  For $D^*$ there is no new condition. In particular every
+  two-row $D^*$ painting and every two-row $D$ painting with
+  balanced target passes the test. For a two-row $M$ painting
+  it suffices to have both middle bits off. For $B$ with equal
+  neighbouring signed dimensions one only needs the initial
+  determinant test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The middle group is orthogonal in the first two cases.
+  Its exponent vanishes. Only an ordinary orthogonal group can
+  carry either twist. For new target $D^*$ the middle group
+  has type $C^*$ and exponent zero. At two rows the initial
+  group has dimension zero except in type $B$, when it has
+  dimension one. In the balanced $D$ case both neighbouring
+  imbalances are therefore zero. Apply Lemma~\ref{lem:st_polar_signs}
+  in each case and Theorem~\ref{thm:st_polar_tower} to the
+  resulting painting.
+\end{proof}
+
+\begin{theorem}[Two noncompact members]
+  \label{thm:st_polar_family}
+  \lean{BMSZ.Howe.SmoothTower.PolarFamily.rows, BMSZ.Howe.SmoothTower.PolarFamily.orbit, BMSZ.Howe.SmoothTower.PolarFamily.column}
+  \lean{BMSZ.Howe.SmoothTower.PolarFamily.column_sign, BMSZ.Howe.SmoothTower.PolarFamily.point, BMSZ.Howe.SmoothTower.PolarFamily.target}
+  \lean{BMSZ.Howe.SmoothTower.PolarFamily.source, BMSZ.Howe.SmoothTower.PolarFamily.source_sign, BMSZ.Howe.SmoothTower.PolarFamily.target_sign}
+  \lean{BMSZ.Howe.SmoothTower.PolarFamily.source_rank, BMSZ.Howe.SmoothTower.PolarFamily.target_rank, BMSZ.Howe.SmoothTower.PolarFamily.noncompact}
+  \lean{BMSZ.Howe.SmoothTower.PolarFamily.two_noncompact}
+  \uses{thm:st_polar_kinds,thm:qfull,cor:qreal,prop:qdescended}
+  \leanok
+  Let $r,s>0$ and $t\ge 0$ be integers. For
+  $[2(r+s+t)+1,2(r+s)+1]$ there is an extended painting
+  of type $D^*$ with target signature $(d,d)$,
+  $d=2(r+s)+t+1$, and source of type $C^*$ with signature
+  $(2r,2s)$. Both groups are noncompact. Every normalized
+  full row on this painting has a simple genuine unitarizable
+  integral quotient of the prescribed order.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two odd parts are positive and ordered. After deletion
+  the single pair of heights is $(0,r+s)$. Use the $C^*$ column
+  with intermediate height $s$. Its two strip inequalities across
+  distinct columns are vacuous. The sign formula gives
+  $(2(r+s-s),2(s-0))$. Apply the inverse of the equivalence
+  from extended paintings to these columns and then the inverse
+  of $D^*$ descent. The prescribed signature is recovered on
+  deletion. The two equal target dimensions add up to $2d$.
+  Hence the real ranks are $\min(r,s)$ and $\lfloor d/2\rfloor$,
+  both positive. Apply Theorem~\ref{thm:st_polar_kinds}.
+\end{proof}

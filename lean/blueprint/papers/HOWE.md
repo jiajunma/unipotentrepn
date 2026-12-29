@@ -354,6 +354,16 @@ restrictions of the two printed twists. The
 for every passing painting. Agreement of the labels requires an
 additional argument.
 
+The [first row](../../CombUnipotent/Howe/PolarStart.lean) and
+[adjacent exponents](../../CombUnipotent/Howe/PolarAdjacent.lean)
+reduce the test to signatures and compact signs. It holds on
+[all two-row D* paintings](../../CombUnipotent/Howe/PolarTwo.lean).
+For example, [the explicit family](../../CombUnipotent/Howe/PolarFamily.lean)
+with odd rows $2(r+s+t)+1$ and $2(r+s)+1$ has source signature
+$(2r,2s)$ and target signature $(d,d)$ with $d=2(r+s)+t+1$.
+[Both real ranks are positive](../../CombUnipotent/Howe/PolarNoncompact.lean)
+when $r,s$ are positive, for every nonnegative $t$.
+
 ## Smooth duals and prescribed forms
 
 The [compact interpolation argument](../../CombUnipotent/Howe/DualFinite.lean)
