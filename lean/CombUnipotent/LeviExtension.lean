@@ -175,3 +175,11 @@ import CombUnipotent.Orbit.Eigenflag.TangentSpace
 import CombUnipotent.Orbit.Eigenflag.Projection
 import CombUnipotent.Orbit.Eigenflag.TangentCoordinates
 import CombUnipotent.Orbit.Eigenflag.LieCoordinates
+import CombUnipotent.Orbit.Eigenflag.PositivePlane
+import CombUnipotent.Orbit.Eigenflag.NegativeImage
+import CombUnipotent.Orbit.Eigenflag.PolynomialTails
+import CombUnipotent.Orbit.Eigenflag.LimitDimension
+import CombUnipotent.Orbit.Eigenflag.PolynomialSection
+import CombUnipotent.Orbit.Eigenflag.FamilyMinor
+import CombUnipotent.Orbit.Eigenflag.PlaneLimit
+import CombUnipotent.Orbit.Eigenflag.NegativeFrame
