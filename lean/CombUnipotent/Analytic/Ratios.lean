@@ -28,6 +28,19 @@ theorem period_trivial_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*
   unfold AnalyticallyIntegral periodDefect
   rw [mul_inv_eq_one]
 
+theorem defect_central_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] [PreconnectedSpace G] {p h : L}
+    (hp : PrincipalGenerators p) (hs : SemisimpleElement h) :
+    neutralDefect D p h ∈ Subgroup.center G ↔ EvenWeights h := by
+  rw [← central_iff_even D hs]
+  have hP : neutralExp D p ∈ Subgroup.center G := principal_central D hp
+  constructor
+  · intro hdef
+    have h' := (Subgroup.center G).mul_mem hdef hP
+    simpa only [neutralDefect, mul_assoc, inv_mul_cancel, mul_one] using h'
+  · intro hX
+    exact (Subgroup.center G).mul_mem hX ((Subgroup.center G).inv_mem hP)
+
 theorem defect_change_base {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) (p q h : L) :
     neutralDefect D q h = neutralDefect D p h * neutralDefect D q p := by

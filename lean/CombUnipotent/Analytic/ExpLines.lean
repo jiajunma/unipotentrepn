@@ -44,6 +44,17 @@ theorem compatible_comp {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [
   change ψ (φ (D.exp x)) = F.exp (B (A x))
   rw [hc x, hd (A x)]
 
+theorem compatible_inverse {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (σ : G ≃* H) (A : L ≃ₗ[ℂ] M)
+    (hc : ExpCompatible D E σ.toMonoidHom A.toLinearMap) :
+    ExpCompatible E D σ.symm.toMonoidHom A.symm.toLinearMap := by
+  intro y
+  change σ.symm (E.exp y) = D.exp (A.symm y)
+  apply σ.injective
+  rw [σ.apply_symm_apply]
+  simpa using (hc (A.symm y)).symm
+
 theorem exp_kernel_criterion {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
@@ -51,6 +62,19 @@ theorem exp_kernel_criterion {G : Type*} [Group G] [TopologicalSpace G] {L : Typ
     D.exp x ∈ φ.ker ↔ E.exp (A x) = 1 := by
   change φ (D.exp x) = 1 ↔ E.exp (A x) = 1
   rw [hc x]
+
+theorem exp_range_image {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) :
+    φ '' Set.range D.exp = E.exp '' Set.range A := by
+  apply Set.ext
+  intro y
+  constructor
+  · rintro ⟨z, ⟨x, rfl⟩, rfl⟩
+    exact ⟨A x, ⟨x, rfl⟩, (hc x).symm⟩
+  · rintro ⟨u, ⟨x, rfl⟩, rfl⟩
+    exact ⟨D.exp x, ⟨x, rfl⟩, hc x⟩
 
 theorem compatible_surjective {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
