@@ -622,6 +622,10 @@ import CombUnipotent.CountingProof.CartanPaired
 import CombUnipotent.CountingProof.CartanOrder
 import CombUnipotent.CountingProof.CartanFlip
 import CombUnipotent.CountingProof.DualCartanFrame
+import CombUnipotent.CountingProof.CartanWedge
+import CombUnipotent.CountingProof.CartanOrient
+import CombUnipotent.CountingProof.DualOrientation
+import CombUnipotent.CountingProof.DualVolumes
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
