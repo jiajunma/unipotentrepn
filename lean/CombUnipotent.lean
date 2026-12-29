@@ -3229,6 +3229,8 @@ import CombUnipotent.Annihilator.LayerActions
 import CombUnipotent.Annihilator.LayerPair
 import CombUnipotent.Annihilator.TestSeries
 import CombUnipotent.Annihilator.PairFiniteSeries
+import CombUnipotent.Annihilator.OrbitGenerators
+import CombUnipotent.Annihilator.LayerOrbit
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3329,6 +3331,8 @@ import CombUnipotent.Annihilator.WeightMultiplicity
 import CombUnipotent.Annihilator.OreAction
 import CombUnipotent.Annihilator.WeightSequence
 import CombUnipotent.Annihilator.TwistDiscrete
+import CombUnipotent.Annihilator.EulerAction
+import CombUnipotent.Annihilator.CentreSpecialization
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -6226,6 +6230,12 @@ import CombUnipotent.Analysis.NativeRallisReductiveTopology
 import CombUnipotent.Analysis.NativeRallisReductiveDualNorm
 import CombUnipotent.Analysis.NativeRallisReductiveSmall
 import CombUnipotent.Analysis.NativeRallisReductiveSurjectivity
+import CombUnipotent.Analysis.NativeRallisDeckAlgebra
+import CombUnipotent.Analysis.NativeRallisDeckKernel
+import CombUnipotent.Analysis.NativeRallisDeckGraded
+import CombUnipotent.Analysis.NativeRallisDeckValidity
+import CombUnipotent.Analysis.NativeRallisDeckMarked
+import CombUnipotent.Analysis.NativeRallisDeckCycles
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -6674,6 +6684,7 @@ import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.TwoDenominators
+import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.FilteredLift

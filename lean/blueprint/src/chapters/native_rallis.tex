@@ -3607,3 +3607,56 @@ of coinvariants have the Hausdorff quotient topology.
   points give the compact comparison. With the pairings flipped
   its equivalence is the prescribed map on every vector.
 \end{proof}
+
+\begin{lemma}[Recovering the genuine sign from a graded representation]
+  \label{lem:native_rallis_deck}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.small, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.square, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.central}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.unique}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.filtered_sign, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_range, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_fixes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_natural, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.negative_factor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.move_down, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.finite_sign}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.graded_sign}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.genuine_of_valid, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.genuine_of_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.genuine_of_orbit}
+  \leanok
+  Let $\pi$ be a Casselman--Wallach representation of the
+  specified cover. Suppose a good filtration has a valid
+  associated graded module for the vacuum normalization.
+  In metaplectic type every nonidentity element in the
+  defining kernel acts on $\pi$ by $-1$. This applies to
+  an assigned cycle with arbitrary multiplicities and to an
+  orbit reading with multiplicity-free marks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Such an element $z$ is a central involution in the compact
+  subgroup. The algebraic extension of the vacuum twist
+  factors through the defining group. Its value at $z$ is
+  the identity, whereas the vacuum character has value $-1$.
+  Thus $\pi(z)+1$ lowers the filtration. On a vector in the
+  next step its value is fixed by $\pi(z)$ and lies in a
+  subspace on which $\pi(z)$ already acts by $-1$. Induction
+  gives the sign on the compact finite vectors. Compact
+  approximation and continuity extend it to the smooth space.
+\end{proof}
+
+\begin{theorem}[The graded source reduction in JAMS Lemma 10.6, p. 72]
+  \label{thm:native_rallis_deck_cycles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_of_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_on_orbit}
+  \leanok
+  \uses{lem:native_rallis_deck,thm:native_rallis_cycles_native}
+  In the normalized rows assume the contragredient pairing,
+  the coefficient estimate with $\mu>-\kappa-1$, the source
+  fibre condition and real induction for each required character.
+  An assigned source class gives the weak formula for measured
+  second classes, with the full lift bounds in the two
+  determinant cases. For a marked orbit source there exist
+  measurements giving the equalities, and every iterate is
+  doubled.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Recover the genuine sign on the source. In the first case
+  forget the marks in the assigned class. In the second case
+  strong continuity supplies compact admissibility of the
+  averaging operators. Apply the two native comparisons.
+\end{proof}
