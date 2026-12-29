@@ -38,7 +38,7 @@ theorem scoped_step :
   have fr : FamilyRow D s u (pickedTheta m) :=
     ⟨hc,fun h ↦ False.elim (by omega),fun _ ↦ ⟨m.scope,
       fixed_rows s u hd m.F m.same a hS m.tests m.readings hp m.principal m.last m.d⟩⟩
-  have rd := (fr.model d hA a hS r).data hs ha prev
+  have rd := (fr.model d hA a hS r).data hs ha prev ⟨d,_,hA⟩
   obtain ⟨la,ls,⟨th⟩,_⟩ := rd.large hd
   obtain ⟨b,z,hb,hz,he⟩ := ambient m a d hS hA prev la ls
   obtain ⟨hr,hi⟩ := z.advance (hc.actions s u hd la ls) th hp r

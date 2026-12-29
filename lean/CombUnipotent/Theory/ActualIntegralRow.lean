@@ -36,11 +36,12 @@ theorem actual_uppers (ht : AmbientTests F) (hr : FixedReadings F)
 include eb in
 theorem actual_theory [LocalAssumptions D] (reg : RegisteredRow D t)
     (c : t.Twists (p.program s u hd)) {w : Witness X}
-    (m : t.Ambient (p.program s u hd) w) : Nonempty t.Theory := by
+    (m : t.Ambient (p.program s u hd) w) (hq : RowFrame.Quotients t) :
+    Nonempty t.Theory := by
   have h (v : OrbitFrame S) : v.Reads := by
     apply v.reading b
     rwa [v.paint s] at eb
-  refine reg.theory (GoodParameter.stageInput s) h ?_
+  refine reg.theory (GoodParameter.stageInput s) h ?_ hq
   intro r
   have ht := c.output m.full
   rw [eb] at ht
@@ -63,7 +64,8 @@ theorem actual_row [LocalAssumptions D] (hs : background S ∈ D.cycleStages)
   have hg := actual_uppers s u hd F a ea ht hr r w
   obtain ⟨ho,⟨m⟩⟩ := t.actual_ambient (p.program s u hd) F he
     (t.source_data _ w c' hp r) hg d
-  obtain ⟨th⟩ := actual_theory s u hd b eb reg c' m
+  have hq := Paper.Howe.actual_row s u hd F he ⟨a,_,ea⟩ prev
+  obtain ⟨th⟩ := actual_theory s u hd b eb reg c' m hq
   have hrow : t.RowData s u :=
     ⟨c,fun h ↦ False.elim (by omega),fun _ ↦
       ⟨hA,hS,⟨th⟩,fun _ ↦ ⟨w,⟨m⟩⟩⟩⟩
