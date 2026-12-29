@@ -65,7 +65,7 @@ theorem projective_value (hr : R.RegularWeight (lam+p.val))
     (hj : Generalized (c.χ (lam+q.val)) (M j)) (x : Coh (U.system c.χ lam))
     (hx : x.val q = irrBasis J j) (y : s) :
     Nonempty ((E y).Value (M j) M (irrBasis J) ((Z.testAt c lam (q := q) U y x).val p)) := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   obtain ⟨a,ha,he⟩ := split j hj
   let w (f : T.F) (z : s) : ℂ := ((T.weights f).count (p-z.val) : ℂ)
@@ -78,7 +78,7 @@ theorem projective_value (hr : R.RegularWeight (lam+p.val))
     apply cancel_classes w n d (hs.separate_rows C.orbits sep) col
     intro f
     change ∑ y : s, (Z.multiplicity P (lam+p.val) f (lam+y.val.val) : ℂ) • a y = _
-    rw [← he,← hx,U.project_tensor c lam A.geometry A.centre.2 live q p hr f x]
+    rw [← he,← hx,U.project_tensor c lam R.root_geometry A.centre.2 live q p hr f x]
     exact combine_projected w n d col i v f
   rw [Z.testAt_val]
   have hh := ha y

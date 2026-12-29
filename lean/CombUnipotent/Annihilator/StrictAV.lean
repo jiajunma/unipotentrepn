@@ -39,7 +39,7 @@ theorem strict_ideal (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl
 include N W Top Tw BG in
 theorem strict_AV (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u) :
     P.familyAV c lam (Z.irreducible P c lam v) ⊂ P.familyAV c lam (Z.irreducible P c lam u) := by
-  obtain ⟨p,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨p,hr,hd⟩ := Q.regular lam R.root_geometry
   have hi := Z.strict_ideal P c lam p hd u v (Z.live_regular lam p hr hd u)
     (Z.live_regular lam p hr hd v) h
   rw [Z.family_AV P c lam v p hr hd,Z.family_AV P c lam u p hr hd]

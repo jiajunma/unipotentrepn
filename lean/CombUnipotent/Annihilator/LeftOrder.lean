@@ -107,9 +107,9 @@ theorem ideal_stable (q : Q.Q) (J : TwoSidedIdeal D.U) (g : R.weyl) :
     ∀ x : Coh (P.system c.χ lam),
       x.val q ∈ basal (irrBasis I) {i | J ≤ (Y.obj i).ann} →
       ((Z.basis P c lam).action g x).val q ∈ basal (irrBasis I) {i | J ≤ (Y.obj i).ann} := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let U := basal (irrBasis I) {i | J ≤ (Y.obj i).ann}
-  refine Cartans.OrbitTable.generators_induction (R.generated A.geometry)
+  refine Cartans.OrbitTable.generators_induction (R.generated R.root_geometry)
     (fun g ↦ ∀ x : Coh (P.system c.χ lam), x.val q ∈ U →
       ((Z.basis P c lam).action g x).val q ∈ U) ?_ ?_ ?_ g
   · rintro _ ⟨a,rfl⟩ x hx
@@ -142,7 +142,7 @@ theorem left_edge (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
   have hy := Z.ideal_stable P c lam q J g x hx
   have hv : Z.read P c lam q v y ≠ 0 := by
     have e : Z.read P c lam q v = (Z.irreducible P c lam).coord v := by
-      rw [irreducible,Z.same P c lam _ q _ (Q.regular lam A.geometry).choose_spec.2 hr hd,
+      rw [irreducible,Z.same P c lam _ q _ (Q.regular lam R.root_geometry).choose_spec.2 hr hd,
         Z.atRegular_coord]
     rw [e]
     exact hg
