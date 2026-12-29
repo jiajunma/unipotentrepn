@@ -943,6 +943,14 @@ import CombUnipotent.Symmetric.MarkedBorelClassification
 import CombUnipotent.Symmetric.MarkedBorelProjection
 import CombUnipotent.Symmetric.MarkedBorelAbelian
 import CombUnipotent.Symmetric.MarkedBorelUniversal
+import CombUnipotent.Symmetric.MarkedRootAction
+import CombUnipotent.Symmetric.MarkedReductive
+import CombUnipotent.Symmetric.MarkedRootVector
+import CombUnipotent.Symmetric.MarkedPositiveRoots
+import CombUnipotent.Symmetric.MarkedCartanFlag
+import CombUnipotent.Symmetric.MarkedOrderedCartan
+import CombUnipotent.Symmetric.MarkedOrderTransport
+import CombUnipotent.Symmetric.MarkedOrderWeight
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
