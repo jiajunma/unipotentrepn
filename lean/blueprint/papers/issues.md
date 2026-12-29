@@ -7,8 +7,8 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 9 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 24 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 44 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -29,25 +29,38 @@ statement and a check of its hypotheses at each use.
 |---|---|---|---|---|
 | AT | P0 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Deduce convergence of the trivial source in JAMS Example 6.10 | — |
 | AN | P0 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Apply the corrected integral estimates to the smooth representations and their quotients | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) |
-| DB | P0 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | Identify the doubling comparison, second lift and weak cycle | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) |
+| DB | P0 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | Identify the doubling comparison, second lift and weak cycle | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#37](https://github.com/jiajunma/unipotentrepn/issues/37) |
 | CT | P0 | [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Deduce the six real group counts from weighted wall specialization | [#12](https://github.com/jiajunma/unipotentrepn/issues/12), [#13](https://github.com/jiajunma/unipotentrepn/issues/13), [#5](https://github.com/jiajunma/unipotentrepn/issues/5) |
 | RE | P0 | [#15](https://github.com/jiajunma/unipotentrepn/issues/15) | Prove parity reduction and the fine constituent comparison for normalized induction | [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#9](https://github.com/jiajunma/unipotentrepn/issues/9) |
 | CY | P0 | [#16](https://github.com/jiajunma/unipotentrepn/issues/16) | Prove the moment map, graded module and associated cycle comparisons | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#3](https://github.com/jiajunma/unipotentrepn/issues/3) |
 | WF | P0 | [#17](https://github.com/jiajunma/unipotentrepn/issues/17) | Apply orbit induction and wavefront cycles from the appendix to 9.5 and 10.5 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
-| PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18) |
+| PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27) |
+| TLF | P0 | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | Prove smooth closure and finite length for full theta on the classical covers | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
+| HD | P0 | [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | Prove the real Howe graph, multiplicity one and the unique simple head | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) for existence of the head |
 | DS | P1 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Prove the full image of descent at rank zero in Counting 10.8 | — |
 | WL | P1 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Construct the induced representation isomorphisms of Counting 8.4 | — |
 | FL | P1 | [#6](https://github.com/jiajunma/unipotentrepn/issues/6) | Construct complementary totally isotropic subspaces of a split standard space | — |
 | AH | P1 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | State the classical inputs on the Heisenberg action, extension and vacuum characters | — |
 | GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | — |
-| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | — |
-| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | — |
+| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) |
+| MPF | P1 | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) | Construct the continuous determinant square root on positive frames | — |
+| MPS | P1 | [#74](https://github.com/jiajunma/unipotentrepn/issues/74) | Realize the metaplectic double cover on the original symplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) |
+| MPB | P1 | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) | Lift the two symplectic block actions to the metaplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73), [#74](https://github.com/jiajunma/unipotentrepn/issues/74) |
+| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) |
 | CF | P1 | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) | Formalize the highest weight lattices and coherent families of Counting 3.1–3.11 | — |
 | CP | P1 | [#12](https://github.com/jiajunma/unipotentrepn/issues/12) | Pass from highest weight cells to primitive ideals and orbit bounds | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) |
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
 | RF | P2 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | State the background results on real forms, Arthur packets and canonical quotients | — |
 | EE | P2 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Verify the paper examples and the recursive outputs in Lean | — |
+
+## External proof obligations for the Rallis decomposition
+
+The [ordinary Howe inputs](HOWE.md) are tracked in [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and [#27](https://github.com/jiajunma/unipotentrepn/issues/27). Character independence on the doubled group is a separate hypothesis in [the comparison](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean).
+
+| Task | Priority | Issue | Goal | Prerequisites |
+|---|---|---|---|---|
+| RCH | P1 | [#37](https://github.com/jiajunma/unipotentrepn/issues/37) | Prove character independence on the admissible modules in the Rallis comparison | — |
 
 ## External proof obligations for Counting
 
@@ -69,3 +82,26 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TRI | P1 | [#35](https://github.com/jiajunma/unipotentrepn/issues/35) | Prove unitriangularity of Verma composition multiplicities in regular blocks | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
 | VTF | P1 | [#36](https://github.com/jiajunma/unipotentrepn/issues/36) | Prove the Verma tensor filtration identity on simple classes | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#33](https://github.com/jiajunma/unipotentrepn/issues/33) |
 | VTEST | P1 | [#38](https://github.com/jiajunma/unipotentrepn/issues/38) | Transfer identities of tensor and central projection operators from a dominant Verma module | [#29](https://github.com/jiajunma/unipotentrepn/issues/29), [#33](https://github.com/jiajunma/unipotentrepn/issues/33), [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
+| CWG | P1 | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) | Prove Casselman–Wallach globalization for the real setting of Counting | — |
+| FREAL | P1 | [#41](https://github.com/jiajunma/unipotentrepn/issues/41) | Construct the real simple labels and prove finiteness in each infinitesimal character | — |
+| RTEX | P1 | [#42](https://github.com/jiajunma/unipotentrepn/issues/42) | Realize the analytic character action on real Harish-Chandra classes | [#41](https://github.com/jiajunma/unipotentrepn/issues/41), [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
+| RIM | P1 | [#43](https://github.com/jiajunma/unipotentrepn/issues/43) | Prove closure of the flag root set under Weyl reflections | — |
+| LNK | P1 | [#44](https://github.com/jiajunma/unipotentrepn/issues/44) | Locate all Verma constituents in the same root lattice coset | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
+| RTRANS | P1 | [#45](https://github.com/jiajunma/unipotentrepn/issues/45) | Compare direct Verma multiplicities at regular dominant translates | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#36](https://github.com/jiajunma/unipotentrepn/issues/36) |
+| SCMP | P1 | [#46](https://github.com/jiajunma/unipotentrepn/issues/46) | Compare regular integral and shifted components of the direct Verma matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
+| WLIFT | P1 | [#47](https://github.com/jiajunma/unipotentrepn/issues/47) | Choose the unique surviving Weyl label above a dominant singular point | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
+| WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |
+| TYIM | P1 | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) | Identify the imaginary Weyl character on type A marked involutions | — |
+
+## Real Howe duality
+
+The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) retain the hypotheses addressed in [#64](https://github.com/jiajunma/unipotentrepn/issues/64) and [#65](https://github.com/jiajunma/unipotentrepn/issues/65). The existence of the head also uses [#26](https://github.com/jiajunma/unipotentrepn/issues/26).
+
+| Task | Priority | Issue | Goal | Prerequisites |
+|---|---|---|---|---|
+| HMO | P1 | [#61](https://github.com/jiajunma/unipotentrepn/issues/61) | Prove the polar moment argument for compact polynomial invariants | — |
+| HCLM | P1 | [#62](https://github.com/jiajunma/unipotentrepn/issues/62) | Compute the compact commutants and pure quadratic directions in an adapted pair | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
+| HFK | P1 | [#63](https://github.com/jiajunma/unipotentrepn/issues/63) | Identify the two triangular intertwiner formulas for finite oscillator grades | [#61](https://github.com/jiajunma/unipotentrepn/issues/61), [#62](https://github.com/jiajunma/unipotentrepn/issues/62) |
+| HCO | P1 | [#64](https://github.com/jiajunma/unipotentrepn/issues/64) | Prove two-sided generation in the first surviving oscillator grade | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#63](https://github.com/jiajunma/unipotentrepn/issues/63) |
+| HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
+| HQT | P1 | [#66](https://github.com/jiajunma/unipotentrepn/issues/66) | Apply the open quotient comparison to the smooth tower and the positive quotient | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |

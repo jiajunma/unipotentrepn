@@ -734,3 +734,175 @@
   vanish there. Induct on the product. The simple coordinates
   are nonnegative integral multiplicities.
 \end{proof}
+
+\begin{definition}[The category cutoff and its coherent subspace]
+  \label{def:av_subcategory}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.RepS, BMSZ.Counting.Continuation.AV.HighestLabels.KS, BMSZ.Counting.Continuation.AV.HighestLabels.CohS, BMSZ.Counting.Continuation.AV.singletonSeries, BMSZ.Counting.Continuation.AV.HighestLabels.object_iff, BMSZ.Counting.Continuation.AV.HighestLabels.KS_eq, BMSZ.Counting.Continuation.AV.HighestLabels.tensor, BMSZ.Counting.Continuation.AV.HighestLabels.mem_CohS, BMSZ.Counting.Continuation.AV.HighestLabels.stable}
+  \leanok
+  \uses{prop:av_series,lem:av_translation}
+  For Counting 3.27 the full subcategory has object predicate
+  $\operatorname{AV}(\operatorname{Ann}X)\subseteq S$ in
+  $\operatorname{Rep}(\mathfrak g,\mathfrak b)$. Take the
+  span of its classes computed from all finite composition
+  lists. This span is exactly the selected simple span,
+  is tensor stable, and yields a coherent subspace stable
+  under $W_\Lambda$. These assertions work for any $S$,
+  in particular for the invariant closed nilpotent sets
+  of the paper.
+\end{definition}
+
+\begin{lemma}[Restriction to the root lattice, Counting 4.4]
+  \label{lem:av_sublattice}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.Small, BMSZ.Counting.Continuation.AV.Tensors.restrict, BMSZ.Counting.Continuation.AV.Products.restrict, BMSZ.Counting.Continuation.AV.Products.inclusion, BMSZ.Counting.Continuation.AV.Flag.Roots.weights_inclusion, BMSZ.Counting.Continuation.AV.Tensors.valid_of_equivalent, BMSZ.Counting.Continuation.AV.Products.restriction_bijective, BMSZ.Counting.Continuation.AV.RealProducts.lemma_4_4}
+  \leanok
+  \uses{thm:av_real_evaluation,prop:av_injective}
+  Restriction to a subcoset based at the common origin is a
+  linear isomorphism for the inherited tensor operators. In
+  the root-lattice case the representation-theoretic comparison
+  with the adjoint group action requires identifying its
+  holomorphic characters with this subring.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep all finite representations whose weights belong to
+  the smaller lattice. Their multiplicities and tensor
+  operations are unchanged. Restrict each tensor equation.
+  At a common regular point, lift any prescribed value from
+  the smaller system to the larger one. Regular injectivity
+  on each side proves existence and uniqueness of the extension.
+\end{proof}
+
+\begin{definition}[The real category inputs]
+  \label{def:av_globalization}
+  \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
+  \leanok
+  \uses{def:av_real,def:av_blocks,prop:av_series}
+  Smooth modules carry a Fréchet representation of moderate
+  growth with its full Harish-Chandra module. Globalization
+  asks for essential surjectivity and unique extension of
+  intertwining maps. Separate inputs assert existence of
+  the simple pair labels, finite length, uniqueness of
+  multiplicities, finiteness at a given character and
+  realization of the tensor operators for $Q_\iota$.
+  The finite-length variety criterion for pair filtrations
+  follows by forgetting the compact action on the maps
+  of the given series.
+\end{definition}
+
+\begin{definition}[Verma multiplicities and translation]
+  \label{def:av_composition}
+  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.LocalAssumptions.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.linkage, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.lifting, BMSZ.LocalAssumptions.WallNumbers.column, BMSZ.LocalAssumptions.RootImages.images}
+  \leanok
+  \uses{def:av_character_inputs,thm:av_verma_families}
+  Write $d_\nu(u,v)=[M(u\nu):L(v\nu)]$.
+  The integral roots of (3.7), their group and the
+  representatives of (3.8) are unchanged by the lattice.
+  The external statements concern Weyl invariance of the root system,
+  linkage modulo the root
+  lattice, invariance of $d$ under regular dominant
+  translation, comparison of blocks under a positive
+  representative, and the unique surviving lift of a
+  singular column with its multiplicities. None assumes the
+  claimed identities of the inverse matrix.
+\end{definition}
+
+\begin{lemma}[Right cosets of the integral group]
+  \label{lem:av_integral}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.rootStable, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root_stabilizer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.transfer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.representatives}
+  \leanok
+  \uses{def:av_composition,def:av_character_inputs}
+  The root lattice is admissible. Its coset stabilizer
+  is the integral Weyl group under the stabilizer input of
+  \#28. Every right coset has a representative in (3.8)
+  under \#28 and \#43.
+\end{lemma}
+\begin{proof}
+  Each reflection moves an integral weight by an integral
+  multiple of a root. For a regular dominant integral
+  direction $q$, maximize $(dq,q)$ over the right coset,
+  using the averaged real pairing. If $d\alpha$ is negative
+  for an integral positive root $\alpha$, right multiplication
+  by its reflection increases the pairing strictly.
+\end{proof}
+
+\begin{theorem}[The simultaneous simple basis, Counting (3.5)]
+  \label{thm:av_simple_families}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.read, BMSZ.Counting.Continuation.AV.Standards.atRegular, BMSZ.Counting.Continuation.AV.Standards.irreducible, BMSZ.Counting.Continuation.AV.Standards.read_verma, BMSZ.Counting.Continuation.AV.Standards.atRegular_coord, BMSZ.Counting.Continuation.AV.Standards.read_equal, BMSZ.Counting.Continuation.AV.Standards.same, BMSZ.Counting.Continuation.AV.Standards.eq_3_5, BMSZ.Counting.Continuation.AV.Standards.unique_3_5, BMSZ.Counting.Continuation.AV.Standards.direct}
+  \leanok
+  \uses{thm:av_verma_families,def:av_composition}
+  At a single regular point lift every simple by the inverse
+  of the evaluation isomorphism. At all regular dominant
+  points these choices give the same basis under regular
+  translation of the direct multiplicities (\#45).
+\end{theorem}
+\begin{proof}
+  The coefficient of $L(v\nu)$ after evaluation sends
+  the standard vector indexed by $u$ to $d_\nu(u,v)$.
+  Equality on the Verma basis gives equality of all the
+  dual coordinates. The two bases agree. Uniqueness of
+  each individual family follows from regular injectivity.
+\end{proof}
+
+\begin{lemma}[Integer coefficients and support, Counting 3.5]
+  \label{lem:av_inverse}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.jantzen, BMSZ.Counting.Continuation.AV.triangular_int, BMSZ.Counting.Continuation.AV.integer_coordinates, BMSZ.Counting.Continuation.AV.Standards.direct_support, BMSZ.Counting.Continuation.AV.Standards.inverse_span, BMSZ.Counting.Continuation.AV.Standards.integer, BMSZ.Counting.Continuation.AV.Standards.jantzen_cast, BMSZ.Counting.Continuation.AV.Standards.expansion, BMSZ.Counting.Continuation.AV.Standards.lemma_3_5}
+  \leanok
+  \uses{lem:av_integral,thm:av_simple_families}
+  The change from the simple to the Verma basis has integral
+  coefficients $a_\Lambda(u,v)$. A nonzero coefficient
+  requires $u^{-1}v\in W(\Lambda)$. At a single regular
+  dominant anchor the proof needs linkage (\#44) and
+  triangularity (\#35).
+\end{lemma}
+\begin{proof}
+  Linkage and the root lattice stabilizer force every
+  constituent of a standard in the right coset to have
+  its label in the same coset. Take the integer span of
+  those standard families and evaluate it at the anchor.
+  Descending induction on triangular rank puts the simple
+  classes of this coset into the image. Regular injectivity
+  lifts the assertion to coherent families.
+\end{proof}
+
+\begin{lemma}[Comparison of Jantzen matrices, Counting 3.6]
+  \label{lem:av_comparison}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.rightAction, BMSZ.Counting.Continuation.AV.Standards.leftCell, BMSZ.Counting.Continuation.AV.Standards.rightCell, BMSZ.Counting.Continuation.AV.Standards.doubleCell, BMSZ.Counting.Continuation.AV.Standards.leftSpan, BMSZ.Counting.Continuation.AV.left_coord, BMSZ.Counting.Continuation.AV.Standards.compare_row, BMSZ.Counting.Continuation.AV.Standards.compare_verma, BMSZ.Counting.Continuation.AV.Standards.compare_simple, BMSZ.Counting.Continuation.AV.Standards.lemma_3_6, BMSZ.Counting.Continuation.AV.Standards.same_left, BMSZ.Counting.Continuation.AV.Standards.integral_cell, BMSZ.Counting.Continuation.AV.Standards.principal, BMSZ.Counting.Continuation.AV.Standards.left_subset, BMSZ.Counting.Continuation.AV.Standards.right_subset}
+  \leanok
+  \uses{lem:av_inverse,lem:av_integral}
+  For $d\in D(\Lambda)$ and $u,v\in W(\Lambda)$ one has
+  $a_\Lambda(du,dv)=a_\Lambda(u,v)$ under the comparison
+  of direct multiplicities in \#46. Every left cell meets
+  the integral summand. The left, right and double cells are
+  those of Definition 3.11, with the right action restricted
+  to the integral group. The left and right cells through
+  each label lie in its double cell.
+\end{lemma}
+\begin{proof}
+  Extend the comparison by zero outside the integral
+  block. On the standards of the integral block the
+  actual left action of $d$ agrees with the permutation
+  $v\mapsto dv$ in the simple basis. The integer span
+  argument extends this equality to each simple of the
+  block. Read its Verma coefficients. Both $d$ and its
+  inverse now give edges in the left cell relation.
+\end{proof}
+
+\begin{lemma}[Evaluation on the wall, Counting 3.15]
+  \label{lem:av_singular}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
+  \leanok
+  \uses{thm:av_simple_families,def:av_composition}
+  For a dominant $\nu$, the simple coherent family indexed
+  by $w$ has value $L(w\nu)$ if $w$ sends the simple
+  stabilizer roots to negative roots and zero otherwise.
+  Here the descent test uses the root convention (3.13 iii).
+\end{lemma}
+\begin{proof}
+  Each simple at the singular character has a unique
+  live lift $v$ by \#47. Read this singular coordinate on
+  every standard family. By \#48 its values are the
+  regular $v$-column, hence this functional is the
+  $v$-coordinate in the simple basis. The values on
+  the simple families are the Kronecker symbols, which
+  proves both alternatives.
+\end{proof}
