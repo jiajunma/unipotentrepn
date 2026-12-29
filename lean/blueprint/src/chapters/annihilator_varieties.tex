@@ -2132,3 +2132,46 @@
   homogeneous and harmonic by the previous lemma. A product
   with nonzero factors recovers the line by evaluation.
 \end{proof}
+
+\begin{lemma}[The support on the two-sided order]
+  \label{lem:av_double}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.support, BMSZ.Counting.Continuation.AV.Standards.below, BMSZ.Counting.Continuation.AV.Standards.doubleSpan, BMSZ.Counting.Continuation.AV.Standards.right_AV, BMSZ.Counting.Continuation.AV.Standards.left_AV, BMSZ.Counting.Continuation.AV.Standards.reach_AV, BMSZ.Counting.Continuation.AV.Standards.double_AV}
+  \leanok
+  \uses{prop:av_one_point,lem:av_left_order}
+  Assume the highest weight character, multiplicity, root and
+  twisting inputs. If $c_v$ is in the two-sided basal span of $c_u$,
+  its annihilator variety is contained in that of $c_u$.
+  In particular this variety is constant in a double cell.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a regular dominant point, a left edge can only increase
+  the ideal by the rank one calculation. For a right edge
+  use the stable cutoff at the support of $c_u$. This cutoff
+  is basal, so each nonzero coordinate stays in it.
+  Compose the inclusions along a path.
+\end{proof}
+
+\begin{lemma}[Detection on the whole Cartan]
+  \label{lem:av_recover}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.difference, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.split_weight, BMSZ.Counting.Continuation.AV.remove_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.recover, BMSZ.Counting.Continuation.AV.Standards.matrix_fixed, BMSZ.Counting.Continuation.AV.Standards.recover_matrix, BMSZ.Counting.Continuation.AV.Standards.recover_order}
+  \leanok
+  \uses{lem:av_powers,lem:av_numerator,lem:av_first_degree}
+  Under the hypotheses for (3.10), suppose at every regular
+  dominant point of the coset the first $m$ powers give zero
+  and the power of degree $m$ gives an element of a fixed
+  subspace $V$. The same holds on every homogeneous polynomial
+  in the corresponding degrees, including in the presence of a
+  central torus. A single nonzero value in degree $m$ gives
+  the order of the numerator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each weight is $\beta+\delta$ with $\beta$ in the complex span
+  of the lattice and $\delta$ its Weyl average. Each reflection
+  changes a weight by a root multiple. This proves the assertion
+  about $\beta$ by taking the average. Multiplication by powers of
+  $\delta$ commutes with every Verma matrix. Expand the binomial
+  and use interpolation for the powers of $\beta$. Lower terms
+  vanish, so only the term of degree $m$ in $\beta$ remains.
+\end{proof}

@@ -130,3 +130,10 @@ import CombUnipotent.Homogeneous.OrbitLine
 import CombUnipotent.Homogeneous.LineClass
 import CombUnipotent.Homogeneous.LineCoefficients
 import CombUnipotent.Homogeneous.LineIndependence
+import CombUnipotent.Homogeneous.QuadraticExpansion
+import CombUnipotent.Homogeneous.MatrixDescent
+import CombUnipotent.Homogeneous.MatrixProjection
+import CombUnipotent.Homogeneous.TwistedIsotropy
+import CombUnipotent.Homogeneous.MatrixSubspaces
+import CombUnipotent.Homogeneous.TwistedSquare
+import CombUnipotent.Homogeneous.MatrixClassification
