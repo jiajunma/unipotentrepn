@@ -63,7 +63,11 @@ kind, statement specification, projection owner, type hash and axioms.
 | R121 | 3a0de85a | 2 | 11 | Finite test for paper paintings, JAMS 3.2 and 3.4 and Counting 2.10. |
 | R122 | 01895a6d | 2 | 13 | Counting 2.23, 2.26 and both parts of 2.28. The packet count is conditional. |
 | R123 | 0657d5a7 | 1 | 11 | JAMS 3.9, 3.11, 3.13 and Counting 10.6, 10.7. Exact cells changed by both recolorings. |
+| R124 | 6e77ab68 | 1 | 10 | JAMS 12.4 and Counting 2.14, including the actual signed diagrams and unitary groups. |
 
+R121–R124 cover the 45 new example theorems in six modules. Filtering
+the combined example manifest at 6e77ab68 leaves no pending targets.
+Retain these checks while their reviewed sources and dependencies match.
 The initial eight batches contain 748 distinct declarations, including 20
 matched statement specifications. The four projections are
 `LocalData.siegel`, `LocalData.globalizations`, `LocalAssumptions.rallis`
