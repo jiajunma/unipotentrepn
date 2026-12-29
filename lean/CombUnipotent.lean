@@ -5851,6 +5851,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.DenseLength
+import CombUnipotent.Howe.DenseFactor
+import CombUnipotent.Howe.DenseGraph
+import CombUnipotent.Howe.SourcePhase
+import CombUnipotent.Howe.SourceModerate
+import CombUnipotent.Howe.JointExpansion
+import CombUnipotent.Howe.JointScalar
+import CombUnipotent.Howe.JointQuotient
+import CombUnipotent.Howe.JointUniform
 import CombUnipotent.Howe.TensorSlice
 import CombUnipotent.Howe.TensorDetection
 import CombUnipotent.Howe.PairSlices
