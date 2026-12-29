@@ -5257,6 +5257,12 @@ import CombUnipotent.Howe.Chains
 import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
 import CombUnipotent.AC.Boundary
+import CombUnipotent.AC.Geometry
+import CombUnipotent.AC.Independence
+import CombUnipotent.AC.Restriction
+import CombUnipotent.AC.Second
+import CombUnipotent.AC.Transfer
+import CombUnipotent.AC.Weighted
 import CombUnipotent.Orbit.ParabolicKernelForm
 import CombUnipotent.Orbit.ParabolicExtendForm
 import CombUnipotent.Orbit.ParabolicQuotient

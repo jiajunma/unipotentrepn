@@ -7,6 +7,7 @@
 
 Use the [combined corrections](BMSZ_correction.pdf) for the changes to the papers.
 The [combinatorial notes](BMSZ_combinatorial_corrections.md) give examples and links to the Lean proofs.
+The [geometric comparison of associated cycles](../lean/blueprint/papers/AC.md) traces the good filtration, the two kernel contributions, the corrected summation and the remaining [proof issues](../lean/blueprint/papers/ac_steps.tsv).
 The [one-page integral correction](BMSZ_integral_correction.pdf) is the second page of the combined note.
 The [proofs of the estimates](BMSZ_estimate_proofs.pdf) include the quaternionic counterexamples on pages 8 and 9.
 The [note on Theorem 12.5](BMSZ_unitary_12_5.md) compares the two tensor actions on p. 91. For the conjugated second factor the original recursion works under the stated hypotheses. The ordinary tensor action requires a smooth dual.
