@@ -1,0 +1,424 @@
+\chapter{Compact Sobolev estimates for smooth theta lifts}
+\label{chap:smooth_sobolev}
+
+Fix one of the real covers and a Casselman--Wallach action
+$\pi$ on $E$. Give $E$ any continuous invariant positive
+definite Hermitian form and let $j:E\to\mathcal H$ be an
+isometric embedding for this form. We recover the given smooth
+topology by compact differentiation in this one Hilbert norm.
+The proof permits reducible actions, zero spaces, empty sets of
+axes and all compact signatures. It applies to the unitarizable
+sources of the doubling comparison in JAMS \S7 and to the integral
+quotients of \S10. No smooth-vector globalization is assumed.
+
+\section{The trace form and compact derivatives}
+
+\begin{lemma}[Algebraic symmetric operators]
+  \label{lem:ss_algebraic}
+  \lean{BMSZ.Howe.Sobolev.convex_recurrence, BMSZ.Howe.Sobolev.monic_norm, BMSZ.Howe.Sobolev.symmetric_bound}
+  \leanok
+  Suppose $T$ is symmetric on $E$ and $p(T)=0$ for a monic
+  complex polynomial $p$. Then
+  \[
+     \|jTx\|\leq
+     \left(1+\sum_{i<\deg p}|p_i|\right)\|jx\|.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $a_i=\|jT^ix\|$. Symmetry and Cauchy--Schwarz give
+  $a_{i+1}^2\leq a_i a_{i+2}$. If $a_1>C a_0$ for the displayed
+  constant, induction yields $a_{i+1}>C a_i$ for every $i$.
+  Yet the monic relation bounds $a_{\deg p}$ by the weighted
+  sum of the preceding values. For degree zero it gives $a_0=0$,
+  hence $a_1=0$ by the same inequality.
+\end{proof}
+
+\begin{theorem}[The two sums of energies]
+  \label{thm:ss_energy}
+  \lean{BMSZ.Howe.Sobolev.casimir, BMSZ.Howe.Sobolev.casimir_apply, BMSZ.Howe.Sobolev.casimir_continuous}
+  \lean{BMSZ.Howe.Sobolev.casimir_central, BMSZ.Howe.Sobolev.casimir_polynomial, BMSZ.Howe.Sobolev.skew_operator}
+  \lean{BMSZ.Howe.Sobolev.skew_derived, BMSZ.Howe.Sobolev.square_symmetric, BMSZ.Howe.Sobolev.casimir_symmetric}
+  \lean{BMSZ.Howe.Sobolev.casimir_bound, BMSZ.Howe.Sobolev.casimir_energy, BMSZ.Howe.Sobolev.split_axis_bound}
+  \uses{lem:ss_algebraic,lem:howe_trace_polynomial}
+  \leanok
+  Let $K_i,P_l$ be the compact and noncompact axes of the
+  native Cartan decomposition for the signed trace form. Write
+  $D$ for the derived action. The operator
+  $\Omega=\sum_i D_{K_i}^2-\sum_l D_{P_l}^2$ is bounded for
+  $\|j\cdot\|$ and
+  \[
+     \sum_l\|jD_{P_l}x\|^2-\sum_i\|jD_{K_i}x\|^2
+       =\operatorname{Re}\langle jx,j\Omega x\rangle.
+  \]
+  Thus the norm of $x$ and the compact first derivatives
+  uniformly bound all first derivatives on the noncompact axes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transfer the adjoint action across the two factors of the
+  inverse trace tensor. Its image under multiplication commutes
+  with every group element. This continuous endomorphism of
+  the smooth representation satisfies a monic identity.
+  Differentiate invariance by pairing against a fixed vector,
+  replacing the parameter by its negative on the opposite side.
+  Each derivative is skew, each square symmetric. Apply the
+  preceding lemma and evaluate the quadratic form on a vector.
+  Bound the compact sum by the number of terms times the square
+  of a common upper bound. Cauchy--Schwarz bounds the central
+  term by the operator bound times the square of the same number.
+\end{proof}
+
+\begin{theorem}[Reduction to compact words]
+  \label{thm:ss_words}
+  \lean{BMSZ.Howe.Sobolev.Dominated, BMSZ.Howe.Sobolev.Dominated.single, BMSZ.Howe.Sobolev.Dominated.zero}
+  \lean{BMSZ.Howe.Sobolev.Dominated.mono, BMSZ.Howe.Sobolev.Dominated.scale, BMSZ.Howe.Sobolev.Dominated.add}
+  \lean{BMSZ.Howe.Sobolev.Dominated.sum, BMSZ.Howe.Sobolev.Dominated.comp, BMSZ.Howe.Sobolev.Dominated.transfer}
+  \lean{BMSZ.Howe.Sobolev.generator, BMSZ.Howe.Sobolev.word, BMSZ.Howe.Sobolev.ByCompact}
+  \lean{BMSZ.Howe.Sobolev.word_bound, BMSZ.Howe.Sobolev.empty_bound, BMSZ.Howe.Sobolev.append_bound}
+  \lean{BMSZ.Howe.Sobolev.compact_bound, BMSZ.Howe.Sobolev.split_bound, BMSZ.Howe.Sobolev.axis_bound}
+  \lean{BMSZ.Howe.Sobolev.derived_bound, BMSZ.Howe.Sobolev.operator_bound, BMSZ.Howe.Sobolev.word_operator_bound}
+  \lean{BMSZ.Howe.Sobolev.differentiate, BMSZ.Howe.Sobolev.allWord, BMSZ.Howe.Sobolev.allWord_bound}
+  \uses{thm:ss_energy}
+  \leanok
+  If a function is dominated by finitely many compact word
+  seminorms, its composition with any infinitesimal generator
+  has the same property. This holds in particular for the
+  Hilbert norm applied after any word in the full real Lie algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Bounds by a finite family are stable under sums, nonnegative
+  multiples and right composition by a compact generator.
+  Decompose a general axis using the signed dual basis.
+  In a product of compact operators followed by $D_X$, commute
+  the last compact operator across $D_X$. Both the reordered
+  term and the bracket term reduce to a shorter compact word.
+  Apply this to each member of the finite family.
+\end{proof}
+
+\section{Recovering the original topology}
+
+\begin{lemma}[Seminorms of first derivatives under translation]
+  \label{lem:ss_jet}
+  \lean{BMSZ.Howe.Sobolev.jet, BMSZ.Howe.Sobolev.jet_apply, BMSZ.Howe.Sobolev.jet_continuous}
+  \lean{BMSZ.Howe.Sobolev.jet_zero, BMSZ.Howe.Sobolev.jet_one, BMSZ.Howe.Sobolev.sum_bound}
+  \lean{BMSZ.Howe.Sobolev.derived_jet, BMSZ.Howe.Sobolev.distortion, BMSZ.Howe.Sobolev.distortion_continuous}
+  \lean{BMSZ.Howe.Sobolev.jetCost, BMSZ.Howe.Sobolev.jetCost_pos, BMSZ.Howe.Sobolev.jetCost_continuous}
+  \lean{BMSZ.Howe.Sobolev.translated_axis, BMSZ.Howe.Sobolev.translated_jet, BMSZ.Howe.Sobolev.jetControl}
+  \leanok
+  Suppose $q(\pi(g)x)\leq b(g)q(x)$ with positive continuous
+  cost $b$. For the generators of the real coordinate lines,
+  $q_1(x)=q(x)+\sum_i q(D_i x)$ has a positive continuous
+  translation cost as well.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move a coordinate derivative through the translate. This
+  replaces its axis by the adjoint action of $g^{-1}$. The sum
+  of the absolute matrix entries of this action, increased by
+  one and multiplied by $b(g)$, suffices.
+\end{proof}
+
+\begin{lemma}[Smoothing with a specified error seminorm]
+  \label{lem:ss_recover}
+  \lean{BMSZ.Howe.Sobolev.jet_error, BMSZ.Howe.Sobolev.jet_residual, BMSZ.Howe.Sobolev.jet_moment}
+  \lean{BMSZ.Howe.Sobolev.initial_scale, BMSZ.Howe.Sobolev.tail_bound, BMSZ.Howe.Sobolev.recover}
+  \uses{lem:ss_jet,lem:hw_smoothing,thm:hw_dyadic}
+  \leanok
+  Suppose the scale comparison of order $m$ holds for the identity
+  from $q$ to $p$. Then $q$ is bounded by a nonnegative linear
+  combination of $p$ and a seminorm in any family containing $p$
+  and closed under the preceding first derivative construction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep $p_1$ as the explicit error seminorm for one application
+  of the smoothing kernel. Iterating $1-A_t$ gives a residual of
+  order $t^{m+1}$ with seminorm $p_{m+1}$. Apply the dyadic
+  difference estimate, sum the tail and use the initial scale
+  estimate. Choosing this scale small enough absorbs the term
+  involving $q$ on the right.
+\end{proof}
+
+\begin{theorem}[Compact Sobolev topology]
+  \label{thm:ss_topology}
+  \lean{BMSZ.Howe.Sobolev.embedding, BMSZ.Howe.Sobolev.embedding_injective, BMSZ.Howe.Sobolev.embedding_unitary}
+  \lean{BMSZ.Howe.Sobolev.unitControl, BMSZ.Howe.Sobolev.unitControl_separates, BMSZ.Howe.Sobolev.unit_comparison}
+  \lean{BMSZ.Howe.Sobolev.jet_compact, BMSZ.Howe.Sobolev.controlled_compact, BMSZ.Howe.Sobolev.compact_comparison}
+  \lean{BMSZ.Howe.Sobolev.weak_directions, BMSZ.Howe.Sobolev.weak_compact, BMSZ.Howe.Sobolev.generator_word}
+  \lean{BMSZ.Howe.Sobolev.compact_word, BMSZ.Howe.Sobolev.compact_topology}
+  \uses{thm:ss_words,lem:ss_recover,thm:hw_polynomial_bound}
+  \leanok
+  For every continuous seminorm $p$ on $E$ there are finitely
+  many compact words $T_i$ and a constant $C\geq 0$ such that
+  $\|jT_i x\|\leq r$ for all $i$ and $r\geq 0$ imply $p(x)\leq Cr$.
+  These words are actual limits of compact difference quotients
+  and their compositions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Enlarge $p$ using moderate growth to a seminorm with
+  continuous translation cost. The invariant norm has cost one
+  and separates vectors. The fixed-scale comparison and then
+  the polynomial comparison apply to the identity. The compact
+  word estimates are closed under the required derivatives,
+  so the specified error estimate finishes the bound. The
+  weak smoothness and completeness of the original action give
+  strong difference quotient limits. Testing against the
+  continuous dual identifies them with the derived operators
+  on the lifted compact lines.
+\end{proof}
+
+\section{The prescribed dual and its theta integrals}
+
+\begin{theorem}[Smooth dual topology]
+  \label{thm:ss_pair}
+  \lean{BMSZ.Howe.Sobolev.wordFamily, BMSZ.Howe.Sobolev.word_topology, BMSZ.Howe.Sobolev.word_topology_iff}
+  \lean{BMSZ.Howe.Sobolev.with_compact_words, BMSZ.Howe.Sobolev.inverse_realization, BMSZ.Howe.Sobolev.reverseForm}
+  \lean{BMSZ.Howe.Sobolev.reverse_unitary, BMSZ.Howe.Sobolev.reverse_norm, BMSZ.Howe.Sobolev.oppositeEmbedding}
+  \lean{BMSZ.Howe.Sobolev.opposite_injective, BMSZ.Howe.Sobolev.opposite_dense, BMSZ.Howe.Sobolev.opposite_topology}
+  \lean{BMSZ.Howe.Sobolev.opposite_words, BMSZ.Howe.Sobolev.smoothPair, BMSZ.Howe.Sobolev.smoothPair_source}
+  \lean{BMSZ.Howe.Sobolev.has_smoothPair, BMSZ.Howe.Sobolev.stage_sobolev, BMSZ.Howe.Sobolev.stage_source}
+  \lean{BMSZ.Howe.Sobolev.HasSmoothPair, BMSZ.Howe.Sobolev.action_pair}
+  \uses{thm:ss_topology,thm:st_dual_choice,thm:st_dual_metric}
+  \leanok
+  The seminorms of compact words give the topology in the sense
+  of \texttt{WithSeminorms}. In particular the Sobolev assertion
+  for a unitary witness at a Casselman--Wallach stage holds.
+  If $(E,V,J)$ is a smooth contragredient pair and $\pi$ is
+  genuine and unitarizable, every invariant inner product $H$ on
+  $E$ gives a smooth pair for the doubled tests with that same
+  $J$. The images of $E$ and $V$ in the Hilbert space coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each seminorm choose finitely many compact words with
+  common comparison constant $C$. Bounds by $1/(1+C)$ on these
+  words give a neighborhood inside the open unit ball.
+  Conversely a basic neighborhood for the generated topology
+  depends on finitely many words. Rescale to obtain the bound.
+  Use the smooth dual comparison to get a conjugate-linear
+  equivariant bijection $e:V\to E$ with $J(x,y)=H(ey,x)$.
+  Give $V$ the reversed form. Its norm is $\|jey\|$.
+  Apply the topology theorem separately to the two actions,
+  with embeddings $j$ and $je$. The other smooth pair conditions
+  follow from smoothness, admissibility and invariance.
+\end{proof}
+
+\begin{theorem}[Analytic data at each row]
+  \label{thm:ss_row}
+  \lean{BMSZ.Howe.SmoothTower.smooth_pair_bound, BMSZ.Howe.SmoothTower.smooth_pair_exists, BMSZ.Howe.SmoothTower.IntegralModel.smooth_output}
+  \lean{BMSZ.Howe.SmoothTower.smooth_step_output, BMSZ.Howe.SmoothTower.smooth_integral_step, BMSZ.Howe.SmoothTower.integral_pair}
+  \lean{BMSZ.Howe.SmoothTower.row_pair_of_tests, BMSZ.Howe.SmoothTower.one_row_pair}
+  \uses{thm:ss_pair,thm:st_iteration,thm:st_iteration_tests}
+  \leanok
+  For a unitarizable genuine input with a coefficient estimate,
+  the prescribed smooth pairing gives both the smooth pair and
+  the same order. For an integral step from a unitarizable
+  source in the growth range this holds for the reduced matrix
+  pairing. It holds at every integral row with its prescribed
+  row order and for every full first row. For a longer full
+  tower one may use the tests on its successive quotients.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transfer the order across the unique dual identification.
+  Apply the smooth pair comparison to the integral output with
+  its two twists. Iterate with the prior bound and unitary
+  form. For the full tower use the first-row calculation or the
+  nonvanishing and agreement tests on the suffixes.
+\end{proof}
+
+\begin{theorem}[Normalized induction and successive doubling]
+  \label{thm:ss_doubling}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.theorem_7_5_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_unitary}
+  \uses{thm:ss_pair,thm:native_rallis_induction,thm:native_rallis_complete_applications,thm:native_rallis_real_outputs}
+  \leanok
+  On the fixed blocks and charts of Theorem 7.5 take the
+  prescribed smooth dual of a genuine unitarizable source,
+  dimension difference $2\kappa$, and coefficient order
+  $\mu>2|\nu|-\kappa-m$. The normalized comparison and
+  the integral formula hold for the given Siegel character
+  and the reciprocal test. For the row data of Theorem 7.12
+  with $\mu>-\kappa-1$ the successive doubled tests exist and
+  the induced sums hold in (a)--(c). The residual quotient in
+  (d) uses the stated generation property. For Lemma 10.6
+  assume the source cycle belongs to the prescribed fibre span,
+  the orbit condition holds and the real induction comparisons
+  are given. Then the measured equalities and the family outputs
+  hold without this residual generation hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the smooth pair just constructed with the given coefficient
+  bound. Apply the normalized open orbit comparison and the full
+  decomposition on the row data. In the cycle argument the
+  Casselman--Wallach source supplies the compact averaging
+  condition. Combine the remaining orbit condition with real
+  induction and the measured comparison.
+\end{proof}
+
+\begin{theorem}[All four comparisons for a unitarizable source]
+  \label{thm:ss_residual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12_unitary_all}
+  \uses{thm:ss_pair,thm:native_rallis_doubling_cw}
+  \leanok
+  In the row setup of Theorem 7.12 with the same genuine
+  unitarizable source, smooth dual and order $\mu>-\kappa-1$,
+  the residual comparison in part (d) also holds without the
+  generation hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Supply the two smooth actions and the smooth pair on their
+  given bilinear pairing to the closed upper image theorem.
+  The source of the upper map is Casselman--Wallach, so the
+  quotient carrying the smaller full lifts is Hausdorff.
+\end{proof}
+
+\section{Which vectors in the completion are smooth?}
+
+For any chosen compact axes, let $D_i$ be their generators
+and write $D_{i::w}=D_iD_w$, $D_{[]}=1$. The map
+$Jx=(jD_wx)_w$ takes values in a product of Hilbert spaces.
+A tuple $z$ is a weak jet when
+\[
+   \langle jx,z_{i::w}\rangle=-\langle jD_ix,z_w\rangle
+   \qquad\text{for all }x,i,w.
+\]
+
+\begin{lemma}[Simultaneous approximation of weak jets]
+  \label{lem:ss_projection}
+  \lean{BMSZ.Howe.CompactJet.Stable, BMSZ.Howe.CompactJet.orbit_stable, BMSZ.Howe.CompactJet.stable_sup}
+  \lean{BMSZ.Howe.CompactJet.stable_finite, BMSZ.Howe.CompactJet.Preserves, BMSZ.Howe.CompactJet.projection}
+  \lean{BMSZ.Howe.CompactJet.projection_inner, BMSZ.Howe.CompactJet.projection_step, BMSZ.Howe.CompactJet.projection_jet}
+  \lean{BMSZ.Howe.CompactJet.projection_limit, BMSZ.Howe.CompactJet.jet_approximation, BMSZ.Howe.CompactJet.jet_closure}
+  \uses{lem:gv_closed}
+  \leanok
+  Suppose the operators $D_i$ are skew for the Hilbert norm
+  and the images of a dense set lie, finitely many at a time,
+  in $jW$ for finite-dimensional $D_i$-stable subspaces
+  $W\subseteq E$. Every weak jet is in the closure of the
+  image of $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $P$ be the orthogonal projection onto $jW$ and choose
+  $x\in W$ with $jx=Pz_{[]}$. If $Pz_w=jv$ with $v\in W$,
+  test the weak equation against $jy$ with $y\in W$.
+  Since $D_iy\in W$, one may replace $z_w$ on the right
+  by $jv$. Skewness gives $Pz_{i::w}=jD_iv$. Hence the
+  entire projected tuple equals $Jx$. Direct the projections
+  by finite subsets of the dense set. Each distance to the
+  projected subspace is bounded by the distance to any
+  prescribed member once its index has been included.
+  The projections converge simultaneously on all coordinates.
+  For a compact action the finite-dimensional subspaces
+  can be taken as sums of spans of compact orbits.
+\end{proof}
+
+\begin{theorem}[The full weak domain]
+  \label{thm:ss_domain}
+  \lean{BMSZ.Howe.CompactJet.op_reverse, BMSZ.Howe.CompactJet.jet_inducing, BMSZ.Howe.CompactJet.jet_closed}
+  \lean{BMSZ.Howe.CompactJet.axis_delta, BMSZ.Howe.CompactJet.preserves, BMSZ.Howe.CompactJet.skew}
+  \lean{BMSZ.Howe.CompactJet.reverse_word, BMSZ.Howe.CompactJet.by_op, BMSZ.Howe.CompactJet.closed_range}
+  \lean{BMSZ.Howe.CompactJet.range_eq_domain, BMSZ.Howe.CompactJet.lifts, BMSZ.Howe.CompactJet.unique_lift}
+  \uses{thm:ss_topology,lem:ss_projection}
+  \leanok
+  For any continuous invariant inner product and Hilbert
+  completion of a Casselman--Wallach action, every weak jet
+  is $Jx$ for a unique $x\in E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compact finite vectors are dense. Each closed subspace
+  invariant under the compact group contains the limits of
+  its compact difference quotients. Thus the preceding lemma
+  applies. Reverse the order of each word in the seminorm
+  comparison to obtain the jet coordinates. The comparison
+  implies that $J$ induces the given topology. It therefore
+  induces the additive uniformity and has closed range by
+  completeness. Evaluation at the empty word gives uniqueness.
+\end{proof}
+
+\begin{theorem}[Strong derivatives in the same completion]
+  \label{thm:ss_strong}
+  \lean{BMSZ.Howe.CompactJet.bridge, BMSZ.Howe.CompactJet.bridge_space, BMSZ.Howe.CompactJet.bridge_eq}
+  \lean{BMSZ.Howe.CompactJet.strong_embedded, BMSZ.Howe.CompactJet.derivative_zero, BMSZ.Howe.CompactJet.axis_derivative}
+  \lean{BMSZ.Howe.CompactJet.StrongJet, BMSZ.Howe.CompactJet.StrongVector, BMSZ.Howe.CompactJet.StrongJet.reindex}
+  \lean{BMSZ.Howe.CompactJet.StrongVector.reindex, BMSZ.Howe.CompactJet.strong_skew, BMSZ.Howe.CompactJet.axes}
+  \lean{BMSZ.Howe.CompactJet.axes_direction, BMSZ.Howe.CompactJet.strong_iff, BMSZ.Howe.CompactJet.vector_iff}
+  \uses{thm:ss_domain,lem:gv_strong}
+  \leanok
+  Write $U$ for the unitary action extending $\pi$ and $g_i(t)$
+  for the lifted compact lines. A tuple $z$ is a weak jet if and
+  only if each orbit $t\mapsto U(g_i(t))z_w$ has strong derivative
+  $z_{i::w}$ at zero. In particular the set of all possible
+  $z_{[]}$ is exactly $jE$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Along a real one-parameter subgroup the scalar derivatives
+  on $E$ hold at every time by translation. Test on the dense
+  set $jE$ and integrate the continuous proposed Hilbert derivative.
+  This proves strong differentiability on the image of $E$,
+  hence for all coordinates of any weak jet by the range theorem.
+  Conversely differentiate the constant inner product of the
+  translates of $jx$ and $z_w$ to obtain the weak equation.
+\end{proof}
+
+\begin{theorem}[Mixed words in all real directions]
+  \label{thm:ss_real}
+  \lean{BMSZ.Howe.CompactJet.Lines, BMSZ.Howe.CompactJet.allLines, BMSZ.Howe.CompactJet.operator_exists}
+  \lean{BMSZ.Howe.CompactJet.derivative, BMSZ.Howe.CompactJet.all_derivatives, BMSZ.Howe.CompactJet.all_jet}
+  \lean{BMSZ.Howe.CompactJet.restrict_axes, BMSZ.Howe.CompactJet.all_iff, BMSZ.Howe.CompactJet.compact_iff_all}
+  \lean{BMSZ.Howe.CompactJet.stage_vectors, BMSZ.Howe.CompactJet.stage, BMSZ.Howe.CompactJet.stage_all}
+  \uses{thm:ss_strong,thm:ss_pair}
+  \leanok
+  Requiring every mixed strong derivative along all continuous
+  real one-parameter subgroups of the full group gives the same
+  subspace of the completion as the compact axes. For every
+  stage with a Casselman--Wallach action and a witness, both
+  the assertion \texttt{GoodSobolev.Vectors} and the compact
+  Sobolev topology hold for the witness itself.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict a full tuple by mapping each list of compact indices
+  to its list of real directions. Conversely take the unique
+  antecedent $x$ given by the compact comparison. For each real
+  line the smooth action provides a continuous infinitesimal
+  operator. Apply these operators in the order of the word to
+  $x$ and embed the resulting vectors in the completion.
+  The strong orbit derivative at every time verifies these
+  equations simultaneously. At a stage use the right uniformity
+  and the witness's own completion. This statement uses the
+  Casselman--Wallach hypothesis. The separate globalization
+  assertion for \texttt{GoodGrowth.Regular} is wider.
+\end{proof}
+
+\begin{theorem}[Smooth vectors of the theta quotients]
+  \label{thm:ss_completions}
+  \lean{BMSZ.Howe.SmoothTower.Recovers, BMSZ.Howe.SmoothTower.recovers, BMSZ.Howe.SmoothTower.completion_of_unitary}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.metric_vectors, BMSZ.Howe.SmoothTower.stepMetric_vectors, BMSZ.Howe.SmoothTower.Iterates.completion}
+  \lean{BMSZ.Howe.SmoothTower.integral_vectors, BMSZ.Howe.SmoothTower.row_vectors, BMSZ.Howe.SmoothTower.row_completion_of_tests}
+  \lean{BMSZ.Howe.SmoothTower.one_row_completion}
+  \uses{thm:ss_real,thm:st_dual_metric,thm:st_iteration,thm:st_iteration_tests}
+  \leanok
+  The compact and real characterizations hold in the Hilbert
+  spaces for the actual lift of each prescribed invariant form
+  and each twisted row in the growth range. Every integral
+  iterate and every full first row has such a completion.
+  For longer full rows this applies to each invariant form,
+  with existence under the suffix tests.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the unitary form defined by the matrix integral with its
+  chosen Haar measure and the form after the row twist.
+  The smooth category theorem and the unitary comparison for
+  the integral iteration give the hypotheses at any depth,
+  including a zero quotient. On the full tower use its smoothness
+  and, for existence, the first-row theorem or the suffix tests.
+\end{proof}
