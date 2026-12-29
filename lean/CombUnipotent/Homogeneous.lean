@@ -137,3 +137,10 @@ import CombUnipotent.Homogeneous.TwistedIsotropy
 import CombUnipotent.Homogeneous.MatrixSubspaces
 import CombUnipotent.Homogeneous.TwistedSquare
 import CombUnipotent.Homogeneous.MatrixClassification
+import CombUnipotent.Homogeneous.BundleIsomorphism
+import CombUnipotent.Homogeneous.AdmissibleEntryLine
+import CombUnipotent.Homogeneous.AdmissibleIsomorphism
+import CombUnipotent.Homogeneous.AdmissibleClasses
+import CombUnipotent.Homogeneous.AdmissibleCone
+import CombUnipotent.Homogeneous.ComplexAdmissible
+import CombUnipotent.Homogeneous.ClassicalAdmissible

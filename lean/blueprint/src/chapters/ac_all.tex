@@ -1,0 +1,136 @@
+\chapter{The commutative comparison for arbitrary central action}
+\label{chap:ac_all}
+
+Fix a regular descent between the two full classical orbits. Use the
+classical compact covers, the polynomial pullbacks on a full
+polarization and the two vacuum actions. Write $\vartheta$ for the
+positive homomorphism on the stabilizer groups and $C',C$ for the
+full associated cycle assignments. We use the inverse vacuum as the
+target coordinate, keeping the given target action.
+
+\begin{lemma}[Projection on the source]
+  \label{lem:ac_deck_quotient}
+  \lean{BMSZ.AC.Commutative.tensorProjection, BMSZ.AC.Commutative.project, BMSZ.AC.Commutative.project_tmul}
+  \lean{BMSZ.AC.Commutative.project_equivariant}
+  \lean{BMSZ.AC.Commutative.recover, BMSZ.AC.Commutative.recover_tmul, BMSZ.AC.Commutative.quotientEquiv}
+  \lean{BMSZ.AC.Commutative.deck_neg, BMSZ.AC.Commutative.generator_neg, BMSZ.AC.Commutative.negative_zero}
+  \lean{BMSZ.AC.Commutative.deck_class, BMSZ.AC.Commutative.deck_equiv}
+  \leanok
+  \uses{thm:ac_finite,thm:ac_positive,thm:ac_mixed}
+  Let $c$ be the central involution over the identity and let
+  $D=\chi(c)\sigma(c)$ be its action twisted by the vacuum character.
+  Put $U=(D-1)N$. Then
+  $\Theta_c(N)\simeq\Theta_c(N/U)$ equivariantly. For $N$ killed
+  by the source orbit ideal, $\vartheta C'(N)=\vartheta C'(N/U)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project the second tensor factor, leaving the polynomial factor
+  fixed. All tensors with second factor in $U$ already vanish in
+  the coinvariants of the original tensor product by the relation
+  for $c$. Thus the reverse map taking any lift of the second factor
+  descends as well. The two composites and the target equivariance
+  may be checked on pure tensors. On $U$ the twisted action of $c$
+  is $-1$ since $D^2=1$. This passes to each ordinary fibre,
+  including after the basis change in its class. Every joint
+  quotient of such a fibre is zero. Apply additivity to the
+  equivariant submodule $U$ and its quotient.
+\end{proof}
+
+\begin{theorem}[Propositions 8.12 and 8.16]
+  \label{thm:ac_commutative}
+  \lean{BMSZ.AC.Commutative.matched_lift, BMSZ.AC.Commutative.lift_reduced, BMSZ.AC.Commutative.proposition_8_12}
+  \lean{BMSZ.AC.Commutative.reduced, BMSZ.AC.Commutative.target_valid}
+  \lean{BMSZ.AC.Commutative.loss, BMSZ.AC.Commutative.proposition_8_16}
+  \lean{BMSZ.AC.Commutative.OnReduced, BMSZ.AC.Commutative.OnBounded, BMSZ.AC.Commutative.Comparison}
+  \lean{BMSZ.AC.Commutative.reduced_slice, BMSZ.AC.Commutative.bounded_slice, BMSZ.AC.Commutative.comparison}
+  \lean{BMSZ.AC.Commutative.native_chart, BMSZ.AC.Commutative.native}
+  \leanok
+  \uses{lem:ac_deck_quotient,thm:ac_table,thm:ac_restrict,thm:ac_mixed_restrict,thm:ac_transport}
+  For every occurring target shape there is a unique positive map
+  with the specified geometric values on generators. For the actual
+  polynomial lift of every finite equivariant module on the source
+  slice killed by an orbit ideal power, the target is bounded and
+  \[
+    C(\Theta_c N)\ \leq\ \vartheta C'(N).
+  \]
+  Equality holds when the ideal itself kills $N$. This holds in all
+  polarization coordinates, including the actions by pullback and
+  the vacuum character on the space of polarized maps.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the linear case the vacuum is polynomial. In the double-cover
+  case pass to the quotient of Lemma~\ref{lem:ac_deck_quotient}. Its
+  twisted coefficients are matrix polynomials. The matching formula
+  computes the actual commutative lift by its joint fibres, and the
+  geometric homomorphism has exactly this value. For a general module
+  use the images of the tensors with second factor in $(I')^iN$.
+  The $i$th subquotient is an equivariant quotient of the commutative
+  lift of $(I')^iN/(I')^{i+1}N$. The kernel has a positive class.
+  Sum these identities to obtain the inequality. Boundedness follows
+  from transport of the orbit ideals. The two algebra structures on
+  the polynomial ring of the polarization are the two moment
+  pullbacks. Take the inverse basis isomorphism onto the polarization
+  for the chart and its bilinear adjoint for the other map.
+\end{proof}
+
+\begin{theorem}[The two losses in the graded comparison]
+  \label{thm:ac_all_graded}
+  \lean{BMSZ.AC.Model.graded_loss, BMSZ.AC.Model.graded_upper}
+  \lean{BMSZ.AC.Model.proposition_8_12, BMSZ.AC.Model.proposition_8_16, BMSZ.AC.Model.graded_slice}
+  \lean{BMSZ.AC.Commutative.rational_dual, BMSZ.AC.Commutative.valid_dual, BMSZ.AC.Commutative.independent_dual}
+  \lean{BMSZ.AC.Model.arbitrary_upper}
+  \leanok
+  \uses{thm:ac_weighted,thm:ac_mixed,thm:ac_commutative,thm:ac_upper}
+  Take any compatible good filtration $F$ of the source with
+  $(I')^m\operatorname{gr}_F M=0$. Write $B$ for the weighted image
+  filtration on the full algebraic lift. Let $p$ be the comparison
+  onto its graded module and $p_i$ the maps of the preceding proof.
+  In the full stabilizer group,
+  \[
+  \begin{aligned}
+    \vartheta C'(\operatorname{gr}_F M)
+    &={} C(\operatorname{gr}_B\Theta_{\rm alg} M)
+      + C(\ker p)\\
+    &\quad + \sum_{i<m} C(\ker p_i).
+  \end{aligned}
+  \]
+  Every kernel term is effective. This gives the graded upper bound
+  with bounded target. If the target actions realize a Harish-Chandra
+  module, the same bound holds for every compatible good filtration
+  of that module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply exactness of the reading first to each $p_i$, then to the
+  filtration by images, then to $p$. The power bound on the
+  commutative lift passes to the graded quotient. To change the
+  filtration on a realized target, multiply the expansion
+  $\chi(g)k(g)x=A(g)+\chi(g)B(g)$ by $\chi(g^{-1})^2$. This square
+  is a matrix polynomial, so the target action is rational in
+  the coordinates with the inverse vacuum. Apply the additive
+  comparison to these two filtrations with this same reading.
+\end{proof}
+
+\begin{theorem}[Theorem 8.17 with its remaining representation inputs]
+  \label{thm:ac_all_regular}
+  \lean{BMSZ.AC.Model.FullBound, BMSZ.AC.Model.full_bound}
+  \leanok
+  \uses{def:ac_support,thm:ac_transport,thm:ac_all_graded}
+  In the polynomial model assume the two graded support equivalences
+  and finite length with the prescribed target actions. For a regular
+  descent and the specified two vacuum squares, the full algebraic
+  lift of any bounded finite-length source is bounded and its
+  associated cycle is at most the geometric image of the source cycle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the positive map once for the pair and descent. Apply the
+  source support comparison to any good filtration. Transport its
+  ideal-power bound to the weighted filtration and apply the target
+  support comparison to the finite-length realization. The preceding
+  theorem gives the inequality on arbitrary good filtrations.
+  The PBW comparisons and the existence of this realization are
+  separate hypotheses tracked by issues 49 and 50.
+\end{proof}
