@@ -2330,6 +2330,67 @@
   $c_j$. This excludes sign minus.
 \end{proof}
 
+\begin{lemma}[Isolating a simple integral wall]\label{lem:av_integral_wall}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.acute_unit, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_reflected, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_image_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_difference, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_reverses, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_ray, BMSZ.Counting.Continuation.AV.Flag.Roots.conjugate_simple, BMSZ.Counting.Continuation.AV.Flag.Roots.rho_displacement, BMSZ.Counting.Continuation.AV.Flag.Roots.rho_integral_full, BMSZ.Counting.Continuation.AV.Flag.Roots.unit_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.shift_to_wall, BMSZ.Counting.Continuation.AV.Flag.Roots.single_integral_wall, BMSZ.Counting.Continuation.AV.Flag.Roots.opposite_label, BMSZ.Counting.Continuation.AV.Flag.Roots.paired_labels, BMSZ.Counting.Continuation.AV.Flag.Roots.isolated_survives, BMSZ.Counting.Continuation.AV.Flag.Roots.isolated_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.isolated_stabilizer}
+  \leanok
+  \uses{thm:av_wall_lift}
+  For any complex weight $\lambda$ and positive simple root $\alpha$
+  of its integral subsystem there is a dominant weight $\nu$ differing
+  from $\lambda$ by a full integral weight, with $\alpha$ the only
+  vanishing positive root. Its Weyl stabilizer is $\{1,s_\alpha\}$.
+  The surviving member of a pair $\{w,ws_\alpha\}$ sends $\alpha$ to a
+  negative root.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The reflection preserves the other positive integral roots. Indeed
+  distinct positive integral roots with positive pairing have a unit Cartan integer in
+  one of the two directions, so their difference up to sign is again
+  an integral root. A minimal positive root reversed by the reflection,
+  other than $\alpha$, would contradict simplicity by this difference
+  test. Apply the sum of the identity and this reflection to the sum
+  of all positive roots to obtain a lattice direction on the wall
+  that is strictly positive on every other positive integral coroot.
+
+  Conjugate $\alpha$ to a positive simple root of the full system.
+  Transporting $\rho$ back supplies an integral weight pairing to one,
+  so an integral multiple moves $\lambda$ to this wall. Add a sufficiently
+  large multiple of the wall direction. Nonintegral pairings remain
+  nonintegral. Now the surviving-label test amounts to the sign of
+  $w\alpha$. Uniqueness of a surviving lift gives the stated stabilizer.
+\end{proof}
+
+\begin{theorem}[Counting 3.13(ii) and (iii), with application to 3.15]
+  \label{thm:av_jantzen_sign}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.paired_columns, BMSZ.Counting.Continuation.AV.Standards.right_reflection, BMSZ.Counting.Continuation.AV.Standards.lemma_3_13_ii_iii, BMSZ.Counting.Continuation.AV.Standards.coherentDescents, BMSZ.Counting.Continuation.AV.Standards.coherent_descents, BMSZ.Counting.Continuation.AV.Standards.jantzen_coherent}
+  \leanok
+  \uses{lem:av_integral_wall, lem:av_paired_sign, thm:av_jantzen_full, thm:av_wall_column}
+  For the normalized standards and the tensor and central actions on
+  the flag, take any allowed lattice, coset $\Lambda$, integral simple
+  reflection $s=s_\alpha$ and $w\in W$. Then
+  \[
+    s\Psi_w=-\Psi_w\quad\Longleftrightarrow\quad w\alpha\in\Delta^+ .
+  \]
+  For every dominant $\nu\in\Lambda$ the value of $\Psi_w$ is
+  $L(w\nu)$ when none of the simple reflections negating $\Psi_w$
+  fixes $\nu$, and is zero otherwise. The passage to the polynomial
+  definition of $\tau$ in 3.14 requires the additional comparison
+  with 3.13(i).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compute the direct matrix on the original coherent space at a regular
+  dominant point. Compare its entries with the auxiliary full-lattice
+  wall of Lemma~\ref{lem:av_integral_wall}. For a surviving label the
+  multiplicity is unchanged by translation to that wall. The standards
+  at $v$ and $vs$ now coincide, so their coordinates at every surviving
+  label agree already at the regular point. The right action carries a
+  standard to the standard with label $vs^{-1}=vs$. Apply
+  Lemma~\ref{lem:av_paired_sign} with $S=\{w:w\alpha>0\}$.
+  Substitution in Theorem~\ref{thm:av_jantzen_full} proves the evaluation
+  formula on the original coset, even if that coset misses the test wall.
+\end{proof}
+
 \begin{proposition}[The annihilator support of a virtual coherent family]
   \label{prop:av_one_point}
   \lean{BMSZ.Counting.Continuation.AV.classAV, BMSZ.Counting.Continuation.AV.Products.familyAV, BMSZ.Counting.Continuation.AV.classAV_subset, BMSZ.Counting.Continuation.AV.classAV_irr, BMSZ.Counting.Continuation.AV.classAV_genuine, BMSZ.Counting.Continuation.AV.Products.cutoff_iff, BMSZ.Counting.Continuation.AV.Products.regular_AV, BMSZ.Counting.Continuation.AV.Products.two_regular, BMSZ.Counting.Continuation.AV.Standards.family_AV, BMSZ.Counting.Continuation.AV.Standards.cutoff, BMSZ.Counting.Continuation.AV.Standards.cutoff_span}
