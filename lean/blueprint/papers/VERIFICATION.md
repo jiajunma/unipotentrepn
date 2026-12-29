@@ -1201,6 +1201,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | WZ2 | a4e1ee2d | 1 | 2 | One dominant regular simple value determines the values at every dominant parameter, including repeated wall rows, simultaneously for a basis. The descent test uses 3.13(iii). Its comparison with the polynomial definition is separate. Fresh job 4894461, paired sources 4894654 and ledger 4894734. |
 | WZ3 | 5c13c2cb | 20 | 69 | Twenty additional Howe dependents of Multiplicities were merged during WZ1. Fresh job 4894684, paired sources 4894679 and ledger 4894961. The later QuotientLoss dependency change is reviewed in WZ4. |
 | WZ4 | 71291cfb | 55 | 169 | After integrating the revised QuotientLoss and NativeSymbols, repeat the affected 21 targets in eight modules, include the two new declarations there and add all 47 new transitive dependents. This extends WZ1–WZ3 and preserves the existing statement checks. Fresh job 4894926, paired sources 4894924 and ledger 4895345. |
+| WZ5 | 7c36deee | 3 | 10 | Three additional dependent modules for the compact cycle comparison entered during WZ4. Reviewed the new applications without replaying unaffected targets. Fresh job 4894926, paired sources 4895020 and ledger 4895343. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
