@@ -5430,3 +5430,7 @@ import CombUnipotent.Homogeneous.Equivalence
 import CombUnipotent.Homogeneous.Complex
 import CombUnipotent.Homogeneous.Orbits
 import CombUnipotent.Homogeneous.Classical
+import CombUnipotent.Homogeneous.GenericLift
+import CombUnipotent.Homogeneous.Specialization
+import CombUnipotent.Homogeneous.GenericOpen
+import CombUnipotent.Homogeneous.UniformOpen
