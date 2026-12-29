@@ -3270,6 +3270,13 @@ import CombUnipotent.Annihilator.CharacterInvariant
 import CombUnipotent.Annihilator.CorootSpan
 import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.Annihilator.CentreReduction
+import CombUnipotent.Annihilator.BorelWitness
+import CombUnipotent.Annihilator.DufloWitness
+import CombUnipotent.Annihilator.DufloFinite
+import CombUnipotent.Annihilator.DufloAbelian
+import CombUnipotent.Annihilator.BorelCriterion
+import CombUnipotent.Annihilator.BorelOrbit
+import CombUnipotent.Annihilator.DufloCriterion
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.Annihilator.IsolatedProjection
 import CombUnipotent.Annihilator.TranslationReduction

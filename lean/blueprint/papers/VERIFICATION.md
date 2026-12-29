@@ -681,6 +681,9 @@ kind, statement specification, projection owner, type hash and axioms.
 | FP5 | c6d6ac85b0 | 3 | 11 | Transport of pair series, generalized character blocks and FiniteReal between arbitrary exhaustive label families. RealExistence reduces to FiniteReal on the constructed family. Existence of finite series and finiteness of each block remain open. |
 | FP5R | d576dd04cd | 2 | 10 | Fresh checks after CW5 changed the Scalar and RealPermutation dependencies. All ten affected FP5 declarations were replayed. PairTrans is independent. The general existence problem remains open. |
 | FP6 | 133eb32c76 | 3 | 3 | Finite length from a finite-dimensional subspace detecting every proper interval, explicit simple layers and labelled series from covers for arbitrary complex algebras. The real application needs descent of the two actions and a detecting subspace. |
+| DUF1 | b66c8b50db | 2 | 5 | For every central parameter, a simple witness containing a nonzero finite Borel-stable subspace has the annihilator of a labelled head in that Weyl orbit. The existence of such witnesses for arbitrary primitive ideals is open. |
+| DUF2 | fb4a9d903f | 4 | 11 | Primitive ideals of finite complex codimension and arbitrary primitive ideals in the abelian case, over every parameter. The five DUF1 declarations were checked again because CW5 changed the imported scalar and centre proofs. Unrestricted Duflo remains open. |
+| DUF4 | 1c6d0f2d2e | 3 | 7 | The Duflo statement at every parameter is equivalent to existence of a simple witness with a nonzero finite Borel space at each primitive ideal. The image of the surviving map at a dominant parameter is exactly the primitive ideals with such a witness. The existence problem remains open. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.

@@ -2294,6 +2294,72 @@
   reverses inclusion of the PBW zero sets.
 \end{proof}
 
+\begin{proposition}[A finite Borel subspace in the primitive witness]
+  \label{prop:av_duflo_borel}
+  \lean{BMSZ.Counting.Continuation.AV.Equivalent.ann_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_quotient_of_borel, BMSZ.Counting.Continuation.AV.Standards.orbit_of_head, BMSZ.Counting.Continuation.AV.Standards.ideal_of_borel_space, BMSZ.Counting.Continuation.AV.Standards.ideal_of_finite_simple}
+  \leanok
+  \uses{lem:av_highest_modulo,lem:av_unique_head,thm:av_centre_theorem,lem:av_scalar,def:av_twist}
+  Fix a central parametrization and any weight $\nu$. Let $M$ be
+  a simple module whose annihilator lies over $\chi_\nu$. If $M$
+  contains a nonzero finite-dimensional Borel-stable subspace, its
+  annihilator equals that of a labelled simple at $w\nu$ for some
+  Weyl element $w$. This applies in particular to finite-dimensional
+  simple modules.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The subspace supplies a highest vector. Simplicity makes the
+  resulting Verma map surjective. Uniqueness of the simple quotient
+  identifies the annihilators, and the central orbit criterion places
+  the highest weight in the required orbit. In finite dimension use
+  the entire module.
+\end{proof}
+
+\begin{proposition}[Finite codimension and the abelian case]
+  \label{prop:av_duflo_finite}
+  \lean{BMSZ.Counting.Continuation.AV.finite_of_ann_quotient, BMSZ.Counting.Continuation.AV.Standards.duflo_finite_quotient, BMSZ.Counting.Continuation.AV.PrimitiveAt.central_iff, BMSZ.Counting.Continuation.AV.PrimitiveAt.eq_of_central, BMSZ.Counting.Continuation.AV.LieData.central_of_abelian, BMSZ.Counting.Continuation.AV.Standards.duflo_abelian}
+  \leanok
+  \uses{prop:av_duflo_borel,lem:av_scalar,def:av_twist}
+  For any parameter the highest weight realization holds for
+  primitive ideals of finite complex codimension in the enveloping
+  algebra. If the Lie bracket vanishes it holds for all primitive
+  ideals, with no restriction on the reductive central summand.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluation at a nonzero vector maps the algebra modulo the
+  annihilator onto its simple module. Finite codimension therefore
+  implies finite dimension. Independently, a primitive ideal over a
+  character intersects the centre in the kernel of that character,
+  as seen by testing on a nonzero eigenvector. If the bracket
+  vanishes, all the generators and hence the entire algebra are
+  central. The annihilator of the head at the original parameter
+  must then be the given ideal.
+\end{proof}
+
+\begin{theorem}[An equivalent existence problem for Duflo's theorem]
+  \label{thm:av_duflo_criterion}
+  \lean{BMSZ.Counting.Continuation.AV.HighestLabels.borel_in_label, BMSZ.Counting.Continuation.AV.Standards.live_orbit_iff, BMSZ.Counting.Continuation.AV.Flag.HasBorelWitness, BMSZ.Counting.Continuation.AV.Standards.same_ann_label, BMSZ.Counting.Continuation.AV.Standards.ideal_iff_borel, BMSZ.Counting.Continuation.AV.Standards.duflo_iff_borel, BMSZ.Counting.Continuation.AV.Standards.live_iff_borel}
+  \leanok
+  \uses{prop:av_duflo_borel,thm:av_centre_theorem,thm:av_wall_lift}
+  A primitive ideal over $\chi_\nu$ is the annihilator of a labelled
+  head at some $w\nu$ if and only if it is the annihilator of some
+  simple module containing a nonzero finite-dimensional Borel-stable
+  subspace. This equivalence holds for every shifted weight.
+  If $\nu=\lambda+q$ is dominant, the image of the surviving labels
+  consists exactly of the primitive ideals with this property.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In a labelled head, local Borel finiteness supplies the required
+  subspace through any nonzero vector. Conversely the subspace gives
+  a simple quotient of a Verma module, and the central criterion
+  places its parameter in the specified orbit. For the dominant
+  statement replace an arbitrary Weyl element by its unique
+  surviving lift with the same value at $\nu$. The assertion that
+  every primitive ideal has such a witness remains open.
+\end{proof}
+
 \begin{proposition}[Surjectivity in Counting 3.16 and a regular match in 4.6]
   \label{prop:av_primitive_live}
   \lean{BMSZ.Counting.Continuation.AV.Standards.primitive_iff_live, BMSZ.Counting.Continuation.AV.Standards.integral_representative, BMSZ.Counting.Continuation.AV.Standards.real_match}
