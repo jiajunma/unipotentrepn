@@ -2350,6 +2350,9 @@ import CombUnipotent.Theory.JAMSLinearDifferential
 import CombUnipotent.Theory.JAMSLinearSpans
 import CombUnipotent.Theory.JAMSQuaternionDecomposition
 import CombUnipotent.Theory.JAMSQuaternionPaths
+import CombUnipotent.Theory.JAMSColumnBijections
+import CombUnipotent.Theory.JAMSColumnProducts
+import CombUnipotent.Theory.JAMSQuaternionProduct
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
 import CombUnipotent.Theory.JAMSRealPaths
