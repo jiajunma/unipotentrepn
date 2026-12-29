@@ -21,4 +21,12 @@ theorem exp_rightOp_apply {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [Comp
   simpa only [rightOp_pow, mul_smul_comm] using
     (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) x).mul_left v
 
+theorem singular_parameter_iff {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x : R) {z : ℂ}
+    (hz : z ≠ 0) :
+    z ∈ singularParameters x ↔ z⁻¹ ∈ spectrum ℂ x := by
+  have h := spectrum.smul_mem_smul_iff (a := x) (s := z⁻¹) (r := Units.mk0 z hz)
+  change z * z⁻¹ ∈ spectrum ℂ (z • x) ↔ z⁻¹ ∈ spectrum ℂ x at h
+  rw [mul_inv_cancel₀ hz, spectrum.mem_iff, map_one] at h
+  exact h
+
 end BMSZ.Counting.Analytic
