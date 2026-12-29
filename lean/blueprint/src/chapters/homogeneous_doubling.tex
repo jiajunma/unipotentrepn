@@ -474,3 +474,79 @@ from a single map in the corrected polarization.
   embedding recovers every coefficient of the proposed reading.
   This argument also applies when the sum is zero.
 \end{proof}
+
+\begin{lemma}[Two sums on the given integral row]
+  \label{lem:hom_double_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.signed_inclusion_injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.sum_characters, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_rows}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_section_sum}
+  \leanok
+  \uses{thm:hom_double_actual}
+  Fix the genuine source and contragredient actions on the
+  prescribed blocks, a good descent as in Definition~10.1 and an
+  ordinary bound $\mu>-\kappa-1$. Take an assigned source cycle,
+  one normalized chart per character, and assigned cycles $b_i$
+  of the second integral quotients. Write $z$ for the weak source
+  cycle. There are weak readings $y_j$ on the actual sections with
+  \[
+     \sum_i b_i^{\rm weak}=\sum_j y_j.
+  \]
+  For every good source filtration the two successive geometric
+  lifts sum to $1\otimes(r\operatorname{Ind}_\kappa z)$. Neither
+  assertion needs (9.38).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the section sum on the actual second quotients. In the
+  quaternionic symplectic case the strict rank gap removes the
+  smaller quotient from the top reading. Apply the geometric
+  formula on the compact symbol of the chosen source filtration.
+  The number of prescribed characters accounts for $r$ in the
+  integer diagram group.
+\end{proof}
+
+\begin{theorem}[Comparison of the actual integral and geometric sums]
+  \label{thm:hom_double_quotients}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_geometric}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_mixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.ordinary_geometric}
+  \leanok
+  \uses{lem:hom_double_sections,thm:hom_double_normalized}
+  If (9.38) gives the assigned weak cycle on the chosen sections,
+  the weak integral sum is $r\operatorname{Ind}_\kappa z$ and its
+  complexification equals the actual geometric sum. The source
+  can have arbitrary multiplicities. For a mixed central action
+  keep the original second quotients and use the genuine summand
+  for the charts and the geometric source. For an assigned genuine
+  source the ordinary margin agrees with its prediction provided
+  that, in types $C$ and $M$, each term satisfies its own upper
+  bound. In those types both tests then attain their bounds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Uniqueness on each normalized action identifies $y_j$ with
+  $\operatorname{Ind}_\kappa z$. For mixed signs restrict the
+  pairing to the genuine summands and apply the comparison of the
+  second radical quotients. To separate the two tests recover the
+  integer total from its complexification and apply the marked
+  diagram sum on the assigned source class. The sum of the two
+  differences is zero. Nonnegativity forces both differences to
+  vanish. In the other types every test is ordinary.
+\end{proof}
+
+\begin{theorem}[Criterion on the marked locus]
+  \label{thm:hom_double_criterion}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.integral_geometric_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.geometric_iff_outputs}
+  \leanok
+  \uses{lem:hom_double_sections}
+  Under the same analytic hypotheses with a genuine marked
+  source, equality of the complexified sum of the chosen weak
+  section readings with the geometric sum on one good filtration
+  is equivalent to the prescribed first and second output cycles.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Recover the integer comparison by injectivity on diagrams and
+  apply the scalar lower criterion with weight one. The converse
+  is the necessary section sum, followed by complexification.
+  The lower estimate itself remains to be proved.
+\end{proof}
