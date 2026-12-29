@@ -60,4 +60,17 @@ theorem det_path_signed_sum {ι : Type*} [Fintype ι] [DecidableEq ι] (A : ℂ 
   intro σ _
   exact (hd σ).const_mul ((Equiv.Perm.sign σ : ℤ) : ℂ)
 
+theorem matrix_path_entry_deriv {ι : Type*} [Fintype ι] [DecidableEq ι] {A : ℂ → Matrix ι ι ℂ} {X :
+    Matrix ι ι ℂ} {z : ℂ} (hd : HasDerivAt A X z) (i j : ι) :
+    HasDerivAt (fun w ↦ A w i j) (X i j) z := by
+  let P : Matrix ι ι ℂ →L[ℂ] ℂ :=
+    (Matrix.entryLinearMap ℂ ℂ i j).toContinuousLinearMap
+  exact (P.hasFDerivAt (x := A z)).comp_hasDerivAt z hd
+
+theorem matrix_exp_line_deriv_zero {ι : Type*} [Fintype ι] [DecidableEq ι] (X : Matrix ι ι ℂ) :
+    HasDerivAt (fun z : ℂ ↦ NormedSpace.exp (z • X)) X 0 := by
+  have h := hasDerivAt_exp_smul_const X (0 : ℂ)
+  rw [zero_smul, NormedSpace.exp_zero, one_mul] at h
+  exact h
+
 end BMSZ.Counting.Analytic
