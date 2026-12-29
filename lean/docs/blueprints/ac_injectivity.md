@@ -1,177 +1,177 @@
-# 什么时候完整的 AC 能恢复参数
+# When the full AC recovers the parameter
 
-设 $s$ 是 $B,C,D,M,C^*,D^*$ 之一，$M=\widetilde C$。
-固定 **好奇偶** 对偶分拆 $\lambda$，行长从 1 编号，
-$r_1\ge r_2\ge\cdots$，末尾补零。对有序签名 $z=(p,q)$，
-令 $\mathcal L_z$ 为 Construction 定理 3.16 使用的全部组合标签。
-它包括合法的选择和行列式扭转，并保留 B 型两个末端标签。
-空 D 只取恒等扭转。
+Let $s$ be one of $B,C,D,M,C^*,D^*$, with $M=\widetilde C$.
+Fix a dual partition $\lambda$ of **good parity**, with row lengths indexed from 1,
+$r_1\ge r_2\ge\cdots$, padded with trailing zeros. For an ordered signature $z=(p,q)$,
+let $\mathcal L_z$ be the set of all combinatorial labels used in Construction Theorem 3.16.
+It includes the admissible choices and determinant twists and retains both terminal labels in type B.
+For empty D, only the identity twist is taken.
 
-一个普通标签的值是整系数标记图循环
+The value of an ordinary label is a cycle of marked diagrams with integer coefficients
 
 $$
   F_z(t)=\sum_E m_t(E)[E].
 $$
 
-相等指逐个标记图的整数系数相等。项的次序、末尾补零不影响相等性。
-这些循环非零，支撑上的系数都是 1。星型的标记由符号图唯一决定。
-下文保留所有项和全部标记。
+Equality means equality of the integer coefficients for each marked diagram. The order of the terms and trailing zero padding do not affect equality.
+These cycles are nonzero, and all coefficients on their supports are 1. In the starred types, the signed diagram uniquely determines the marks.
+We retain all terms and all marks throughout what follows.
 
-## 充要条件
+## Necessary and sufficient conditions
 
-以下三条等价。
+The following three statements are equivalent.
 
-1. 对每个有序签名 $z$，$F_z$ 都是单射。
-2. 在 $\coprod_z\mathcal L_z$ 上把标签送到其循环，所得映射单射。输出中无需再放一个签名标签。
-3. 下表中每一个指定的 $i$ 都满足 $r_i=0$ 或 $r_i>r_{i+3}$。
+1. For every ordered signature $z$, $F_z$ is injective.
+2. The map on $\coprod_z\mathcal L_z$ sending each label to its cycle is injective. No additional signature label is needed in the output.
+3. Every specified $i$ in the table below satisfies $r_i=0$ or $r_i>r_{i+3}$.
 
-| 类型 | 需要检查的起点 $i$ |
+| Type | Starting indices $i$ to check |
 |---|---|
 | $B,D$ | $2,4,6,\ldots$ |
 | $C,M$ | $3,5,7,\ldots$ |
-| $C^*,D^*$ | 无条件 |
+| $C^*,D^*$ | Unconditional |
 
-因此没有连续四条等长正行足够。弱递减保证 $r_i=r_{i+3}>0$
-等价于从 $i$ 开始有四行等长。须检查每个指定起点，包括较长等行段的内部。
-在 $C,M$ 型，第 1 行不单独触发检验。
+Thus it suffices that there be no four consecutive rows of equal positive length. Weak decrease ensures that $r_i=r_{i+3}>0$
+is equivalent to having four rows of equal positive length starting at $i$. Every specified starting index must be checked, including those inside longer runs of equal rows.
+In types $C,M$, row 1 does not independently trigger a check.
 
-Lean 中直接按行写出的定理是
+The Lean theorem stated directly in terms of rows is
 [`ordinaryCycle_injective_iff_rows`](../../CombUnipotent/MYD/ACCollisionIff.lean)。
-[六型定理](../../CombUnipotent/MYD/ACUniformLabels.lean)的
-`allLabelCycles_injective_iff` 同时处理普通型与星型。
-[统一标记图的版本](../../CombUnipotent/MYD/StarMarkLabels.lean)
-`allMarkedLabelCycles_injective_iff` 对每个类型都使用同一个标记图循环空间，
-无需用输出标签来区分两类对象。下面给出证明中需要的中间结论和构造。
+In the [six-type theorem](../../CombUnipotent/MYD/ACUniformLabels.lean),
+`allLabelCycles_injective_iff` handles both ordinary and starred types.
+In the [version with uniform marked diagrams](../../CombUnipotent/MYD/StarMarkLabels.lean),
+`allMarkedLabelCycles_injective_iff` uses the same space of cycles of marked diagrams for every type,
+with no need for output tags to distinguish the two classes of objects. We give below the intermediate results and constructions needed in the proof.
 
-## 充分性
+## Sufficiency
 
-每一项的底层带符号图都给出同一有序签名，所以不同签名的非零循环不可能相同。
-星型由固定签名下涂色与图的双射直接得到。对普通型按下降归纳。
+The underlying signed diagram of every term gives the same ordered signature, so nonzero cycles of different signatures cannot coincide.
+For the starred types, the result follows directly from the bijection between paintings and diagrams at fixed signature. For the ordinary types, we induct on descent.
 
-**正交步。** 先消去行列式扭转。完整循环相等时，尾位
-$\varepsilon_\tau$ 相同。只要 $r_2=r_3>0$ 就有 $r_3>r_5$，
-所以[修正后的引理 11.10](../../CombUnipotent/MYD/TailRecovery.lean)
-恢复尾签名。归纳时还要允许只知道两个循环的同一个非零单格截断。
-保留共同首标记的整族项即可。一项通过截断，其首标记相同的所有项都通过；
-把删去的一格放回就恢复这一整族。没有重项保证这一步保留所有系数。
+**Orthogonal step.** First cancel the determinant twist. When the full cycles are equal, the tail bits
+$\varepsilon_\tau$ agree. Whenever $r_2=r_3>0$, we have $r_3>r_5$,
+so [corrected Lemma 11.10](../../CombUnipotent/MYD/TailRecovery.lean)
+recovers the tail signature. The induction must also allow the case where we know only a common nonzero one-box truncation of the two cycles.
+It suffices to retain the entire family of terms with a common initial mark. If one term survives truncation, all terms with the same initial mark survive.
+Restoring the deleted box recovers this entire family. The absence of repeated terms ensures that this step preserves all coefficients.
 
-- 若 $r_2>r_3$，式 (11.11) 中只有一个首标记。撤销外层扭转和两次增广，
-  得到带原始对扭转的完整内层循环。行列式消去同时恢复选择位和内层循环。
-- 若 $r_2=r_3>0$，首对不能选。两支的首标记第一坐标分别是
-  $p_t$ 和 $p_t-1$，所以共同首标记确定同一分支。撤销公共操作后，
-  得到两个内层循环的同号非零截断。负截断非零强迫内层尾位为 0。
-  对正截断，$r_3>r_5$ 保证若一侧内层尾位为 0，就有一项的首标记两个
-  坐标都为正。它通过正截断后第二坐标仍为正，故另一侧的负截断也非零。
-  两侧的内层尾位再次相同。内层仍满足行长条件，可以继续用引理 11.10。
+- If $r_2>r_3$, there is only one initial mark in (11.11). Undoing the outer twist and the two augmentations
+  gives the full inner cycle with the primitive pair twist. Determinant cancellation recovers both the choice bit and the inner cycle.
+- If $r_2=r_3>0$, the first pair cannot be chosen. The first coordinates of the initial marks of the two branches are respectively
+  $p_t$ and $p_t-1$, so a common initial mark determines the same branch. Undoing the common operations
+  gives nonzero truncations of the same sign of the two inner cycles. A nonzero negative truncation forces the inner tail bit to be 0.
+  For the positive truncation, $r_3>r_5$ ensures that if the inner tail bit on one side is 0, some term has an initial mark with both
+  coordinates positive. Its second coordinate remains positive after positive truncation, so the negative truncation on the other side is also nonzero.
+  The inner tail bits on the two sides again agree. The inner partition still satisfies the row-length condition, so Lemma 11.10 remains applicable.
 
-至多两行时由单项情形完成归纳。向上恢复时，尾签名和尾位确定尾列多重集，
-双下降逆映射恢复涂色，接回首位恢复选择。详见
-[共同首标记](../../CombUnipotent/MYD/ACInjectionFocus.lean)、
-[两支匹配](../../CombUnipotent/MYD/ACInjectionMatch.lean)和
-[正交归纳](../../CombUnipotent/MYD/ACInjectionBD.lean)。
+For at most two rows, the single-term case completes the induction. In the upward reconstruction, the tail signature and tail bit determine the multiset of tail columns,
+the inverse of double descent recovers the painting, and restoring the initial bit recovers the choice. For details, see
+[Common initial mark](../../CombUnipotent/MYD/ACInjectionFocus.lean),
+[Matching the two branches](../../CombUnipotent/MYD/ACInjectionMatch.lean), and
+[Orthogonal induction](../../CombUnipotent/MYD/ACInjectionBD.lean).
 
-**辛型和覆盖型的第一步。** 先恢复首对选择位和下降签名 $(p,q)$。
-严格下降时可以恢复整个内层循环。首两行相等时，按朴素下降后的签名
-$(p-1,q)$ 与 $(p,q-1)$ 分出两支。撤销公共扭转和对角增广后得到两种截断。
-负截断是否非零确定内层尾位，正截断总非零，给出上述归纳所需的整族项。
-去掉一行后的正交检验恰从原图第 3 行开始。最后反演第一步下降。
-见[首步恢复](../../CombUnipotent/MYD/ACInjectionCM.lean)。
+**First step for the symplectic and metaplectic types.** First recover the choice bit for the first pair and the descent signature $(p,q)$.
+In the case of strict descent, the entire inner cycle can be recovered. When the first two rows are equal, distinguish the two branches by the signatures after naive descent,
+$(p-1,q)$ and $(p,q-1)$. Undoing the common twist and diagonal augmentation gives the two truncations.
+Whether the negative truncation is nonzero determines the inner tail bit. The positive truncation is always nonzero and gives the entire family of terms needed for the induction above.
+After removing one row, the orthogonal check starts precisely at row 3 of the original diagram. Finally, invert the first descent step.
+See [First-step recovery](../../CombUnipotent/MYD/ACInjectionCM.lean).
 
-## 必要性
+## Necessity
 
-**先把违规段置于第 2 至 5 行。** 对正交型设 $r_2=r_3=r_4=r_5>0$，
-记 $m=(r_1-r_2)/2$。删掉前两行后，剩下的分拆至少前三行相等。
-可以同时构造两幅涂色，第一幅为 $d$ 类，其负截断为单项 $[E]$。
-第二幅为 $r,c$ 类，其正截断为单项 $[CE]$，负截断为零。
-这里 $C$ 在行长模 4 余 1 的位置把两个标记同时取负。
+**First place the offending run in rows 2 through 5.** For the orthogonal types, suppose $r_2=r_3=r_4=r_5>0$,
+and write $m=(r_1-r_2)/2$. After deleting the first two rows, at least the first three rows of the remaining partition are equal.
+We can construct two paintings simultaneously. The first belongs to class $d$, and its negative truncation is the single term $[E]$.
+The second belongs to class $r,c$, its positive truncation is the single term $[CE]$, and its negative truncation is zero.
+Here $C$ simultaneously negates both marks at positions where the row length is congruent to 1 modulo 4.
 
-关键是该构造允许第 5 行以下有任意合法后缀。
-用 $A,B$ 分别表示 $(1,-1),(-1,1)$ 扭转，
-$D$ 表示行长模 4 余 3 处的同时取负，$J$ 表示前置两个零对。
-按模 4 轮换 $f_0=C,f_1=BD,f_2=D,f_3=BC$，有
-$AJf_{i+1}=f_iJ$。把上述两项间的变换由 $C$ 加强到任意 $f_i$。
-若删去两行后仍以三条等行开始，归纳给出 $f_{i+1}$ 的两项，
-接回单字尾 $d,c$ 即可。否则用[短等行段的构造](../../CombUnipotent/MYD/RepeatedSuffixLift.lean)
-得到 $AE=E$，以及分别给出 $E,DE$ 的两种截断。
-这时 $f_{i+1}E$ 等于 $CE$ 或 $DE$，可用尾字 $r$ 或 $c$ 实现。
-见[任意后缀的配对](../../CombUnipotent/MYD/RepeatedSuffixPair.lean)。
+The key point is that this construction allows any admissible suffix below row 5.
+Let $A,B$ denote the twists $(1,-1),(-1,1)$ respectively,
+let $D$ denote simultaneous negation at row lengths congruent to 3 modulo 4, and let $J$ denote prepending two zero pairs.
+Cycling modulo 4 through $f_0=C,f_1=BD,f_2=D,f_3=BC$, we have
+$AJf_{i+1}=f_iJ$. Strengthen the assertion about the transformation between the two terms above from $C$ to an arbitrary $f_i$.
+If the partition still begins with three equal rows after deleting two rows, induction gives the two terms for $f_{i+1}$,
+and it suffices to reattach the single-letter tails $d,c$. Otherwise, use the [construction for short runs of equal rows](../../CombUnipotent/MYD/RepeatedSuffixLift.lean)
+to obtain $AE=E$ and two truncations giving $E,DE$ respectively.
+Then $f_{i+1}E$ equals either $CE$ or $DE$ and can be realized using the tail letter $r$ or $c$.
+See [Pairing for arbitrary suffixes](../../CombUnipotent/MYD/RepeatedSuffixPair.lean).
 
-在最外层给两幅涂色分别接回 $r^{m+1}$ 和 $r^mc$。
-两次中间扭转的指数相差 1，正好抵消 $C$。
-第一幅只留下负支，第二幅只留下正支，首标记都是 $(2m+1,0)$，
-后续各标记也完全一致。两幅涂色的尾签名不同，完整循环相等，故总签名相同。
-这一步见[引理 11.10 的精确失效范围](../../CombUnipotent/MYD/RepeatedSuffix.lean)。
+At the outermost level, reattach $r^{m+1}$ and $r^mc$ to the two paintings respectively.
+The exponents of the two intermediate twists differ by 1, exactly canceling $C$.
+Only the negative branch survives for the first painting and only the positive branch for the second. Both initial marks are $(2m+1,0)$,
+and all subsequent marks agree exactly. The two paintings have different tail signatures and equal full cycles, hence the same total signature.
+For this step, see [Exact range of failure of Lemma 11.10](../../CombUnipotent/MYD/RepeatedSuffix.lean).
 
-**接回上方任意行。** 每次接回 $x\ge y$，两侧使用相同的尾
-$r^{(x-y)/2}c$。尾中有 $c$，即使 $y$ 和下一行相等也满足逆映射的像条件。
-双下降返回原来的两幅不同涂色。新签名相同，选择都为空，两个完整列表仍逐项相同。
-若原来是 $C,M$，最后还要接回一行。两幅内层涂色都属于 $r,c$ 类，
-即使首两行相等也都能提升。这样就在一个共同签名下得到两个不同的原像。
-见[恢复任意前缀](../../CombUnipotent/MYD/ACCollision.lean)。
+**Reattach arbitrary rows above.** Each time we reattach $x\ge y$, use the same tail on both sides,
+$r^{(x-y)/2}c$. The presence of $c$ in the tail ensures that the image condition for the inverse map holds even when $y$ equals the next row length.
+Double descent returns the original two distinct paintings. The new signatures agree, both choices are empty, and the two full lists still agree term by term.
+If the original type is $C,M$, one more row must be reattached at the end. Both inner paintings belong to class $r,c$,
+so both lift even when the first two rows are equal. This gives two distinct preimages with a common signature.
+See [Restoring arbitrary prefixes](../../CombUnipotent/MYD/ACCollision.lean).
 
-## 单项性、固定签名和表示包
+## Single-term property, fixed signatures, and representation packets
 
-**单项性。** 对普通四型，取所有满足 $r_i=r_{i+1}>0$ 的指定相邻对。
-这里 $B,D$ 取偶数 $i$，$C,M$ 取奇数 $i$，包括 $i=1$。
-令 $t$ 为这些对的不同公共行长数。对所有有序签名和标签取最大值，支撑大小
-恰为 $2^t$，忘去标记后的最大值相同。所有循环都是单项等价于 $t=0$，
-即 quasi-distinguished。单射判据允许 $t>0$。
-见[支撑上界及等号](../../CombUnipotent/MYD/QuasiCriterion.lean)。
+**Single-term property.** For the four ordinary types, take all specified adjacent pairs satisfying $r_i=r_{i+1}>0$.
+Here $B,D$ use even $i$, and $C,M$ use odd $i$, including $i=1$.
+Let $t$ be the number of distinct common row lengths among these pairs. Maximizing over all ordered signatures and labels, the support size
+is exactly $2^t$, and the maximum is the same after forgetting the marks. All cycles consist of a single term if and only if $t=0$,
+that is, the partition is quasi-distinguished. The injectivity criterion allows $t>0$.
+See [Support bound and equality](../../CombUnipotent/MYD/QuasiCriterion.lean).
 
-**只固定一个实形式。** 行长检验通过时各签名都单射。未通过时，
-上述构造保证至少一个签名有碰撞，并不保证每个签名都有。
-[固定签名判定](../../CombUnipotent/MYD/FixedACReport.lean)的
-`BMSZ.Construction.FixedAC.run` 对普通型有三个返回分支。
-输入超出定义域时报告无效。合法输入上，单射分支与该签名标签映射的单射性等价。
-碰撞分支给出同一签名的两个不同完整参数和共同循环。
-这是经证明的有限判定，最坏情形逐对比较。它也覆盖标签集为空或只有一点的情形。
+**Fixing just one real form.** When the row-length test passes, the map is injective for every signature. When it fails,
+the construction above guarantees a collision for at least one signature, with no guarantee for every signature.
+In the [fixed-signature decision procedure](../../CombUnipotent/MYD/FixedACReport.lean),
+`BMSZ.Construction.FixedAC.run` has three return branches for the ordinary types.
+It reports invalid input when the input lies outside the domain. On admissible inputs, the injective branch is equivalent to injectivity of the label map for that signature.
+The collision branch gives two distinct full parameters of the same signature and their common cycle.
+This is a proved finite decision procedure that compares all pairs in the worst case. It also covers empty and singleton label sets.
 
-C、M 只有一个符合总维数的有序签名。因此表中的条件在该签名上也是必要的。若指定的两坐标不相等或和不符，标签集为空。见[平衡签名的充要条件](../../CombUnipotent/MYD/FixedACBalanced.lean)。
+C and M have only one ordered signature compatible with the total dimension. Thus the condition in the table is also necessary for that signature. If the two specified coordinates are unequal or their sum is incorrect, the label set is empty. See [Necessary and sufficient conditions for balanced signatures](../../CombUnipotent/MYD/FixedACBalanced.lean).
 
-## 只比较特殊涂色的固定签名判据
+## A fixed-signature criterion comparing only special paintings
 
-下面考虑 $B,C,D,M$，固定一个有序签名。对每幅特殊涂色 $\tau$，只算一次空选择且行列式位为零的循环 $L_\tau$，B 型仍区分两种末端标签。**完整 AC 单射当且仅当任意两幅不同的特殊涂色都无法通过以下比较。**
+Consider $B,C,D,M$ and fix an ordered signature. For each special painting $\tau$, compute just once the cycle $L_\tau$ with empty choice and determinant bit zero, still distinguishing the two terminal labels in type B. **The full AC is injective if and only if no two distinct special paintings pass the following comparison.**
 
-1. 从第二幅涂色的循环取第一项 $E$，在第一幅的循环中找底层带符号图相同的项 $F$。找不到就排除这一对。若找到，则由重数一及带符号图互异，$F$ 唯一。
-2. 从 $E,F$ 的标记差读出唯一可能的相对选择 $(w,e)$，方法见下文。
-3. 用 $(w,e)$ 同时变换第二个循环的每一项，再按允许置换的列表与第一个循环比较。相等就得到一个碰撞，第一幅的选择集为空，行列式位为零。只匹配第一项不足以推出循环相等。
+1. Take the first term $E$ of the cycle of the second painting and look in the cycle of the first painting for a term $F$ with the same underlying signed diagram. If none exists, exclude this pair. If one exists, multiplicity one and distinctness of the signed diagrams ensure that $F$ is unique.
+2. Read off the unique possible relative choice $(w,e)$ from the differences between the marks of $E,F$, using the method below.
+3. Apply $(w,e)$ simultaneously to every term of the second cycle, then compare it with the first cycle as lists up to permutation. Equality gives a collision in which the first painting has empty choice set and determinant bit zero. Matching the first term alone does not suffice to establish equality of the cycles.
 
-[可执行入口](../../CombUnipotent/MYD/ChoiceReport.lean)是 `BMSZ.Construction.FixedAC.runReduced`。输入与 `run` 相同，输出包括无效、单射、碰撞三个分支。两者对输入有效性和单射性的判断相同，找到的第一对碰撞可能不同。证明见[候选恢复](../../CombUnipotent/MYD/ChoiceCandidate.lean)、[逐签名等价](../../CombUnipotent/MYD/ChoiceFixed.lean)和[有限搜索](../../CombUnipotent/MYD/ChoiceSearch.lean)。
+The [executable entry point](../../CombUnipotent/MYD/ChoiceReport.lean) is `BMSZ.Construction.FixedAC.runReduced`. It takes the same input as `run` and has three output branches for invalid input, injectivity, and collision. The two procedures agree on input validity and injectivity, though the first colliding pair they find may differ. For the proofs, see [Candidate recovery](../../CombUnipotent/MYD/ChoiceCandidate.lean), [Equivalence for each signature](../../CombUnipotent/MYD/ChoiceFixed.lean), and [Finite search](../../CombUnipotent/MYD/ChoiceSearch.lean).
 
-### 如何从一项读出选择
+### How to read off the choice from one term
 
-对原始对 $(i,i+1)$，加入这一对恰好在行长 $i+1,i+3,\ldots$ 上同时翻转两个标记。外行列式作用在全部奇数行长。这些作用互相交换，复合对应选择集的对称差和行列式位的模二和，故可把两边的选择集中到一边。见[单对公式](../../CombUnipotent/MYD/ChoiceAction.lean)、[累计公式](../../CombUnipotent/MYD/ChoiceMarks.lean)和[群作用](../../CombUnipotent/MYD/ChoiceGroup.lean)。
+For a primitive pair $(i,i+1)$, adding this pair simultaneously flips both marks precisely at row lengths $i+1,i+3,\ldots$. The outer determinant acts at all odd row lengths. These actions commute, and composition corresponds to symmetric difference of the choice sets and addition modulo two of the determinant bits, so the choices on both sides can be combined on one side. See the [single-pair formula](../../CombUnipotent/MYD/ChoiceAction.lean), [cumulative formula](../../CombUnipotent/MYD/ChoiceMarks.lean), and [group action](../../CombUnipotent/MYD/ChoiceGroup.lean).
 
-在 B 和非空 D，先比较长 1 的标记对是否改变，得到 $e$。其余情形取 $e=0$。以此为初值，把所有原始对按起始行 $i$ 递增排列。依次记录长 $i+1$ 的标记对在 $E,F$ 间是否改变。相邻的两次记录不同，就把当前对加入 $w$。这里相邻指原始对列表中相邻，中间可以隔过若干个不可选的位置。
+In B and nonempty D, first check whether the pair of marks at length 1 changes to obtain $e$. In all other cases, take $e=0$. Using this as the initial value, order all primitive pairs by increasing starting row $i$. Record in succession whether the pair of marks at length $i+1$ changes between $E,F$. Whenever two consecutive records differ, add the current pair to $w$. Here consecutive means consecutive in the list of primitive pairs, with possibly several ineligible positions in between.
 
-这一步有效的原因是对应 BV 列的高度严格下降，读出的标记对不可能为 $(0,0)$。每个记录给出截至该处的累计奇偶，取相邻差便恢复单独一位。[列高证明](../../CombUnipotent/MYD/ChoicePivot.lean)和[解码定理](../../CombUnipotent/MYD/ChoiceDecode.lean)覆盖末尾补零的原始对和空 D。
+This step works because the heights of the corresponding BV columns strictly decrease, so the pair of marks read off cannot be $(0,0)$. Each record gives the cumulative parity up to that point, and taking consecutive differences recovers each individual bit. The [column-height proof](../../CombUnipotent/MYD/ChoicePivot.lean) and [decoding theorem](../../CombUnipotent/MYD/ChoiceDecode.lean) cover primitive pairs involving trailing zero padding and empty D.
 
-### 同一涂色上的强弱循环
+### Strong and weak cycles on the same painting
 
-在同一幅特殊涂色上，两组不同的合法选择和行列式位给出[互不相交的标记支集](../../CombUnipotent/MYD/ChoiceSupport.lean)。若存在共同项，忘掉标记后便能在 $L_\tau$ 中找回同一项，解码得到相同选择，矛盾。该结论允许多项循环，也不要求四行条件。
+For the same special painting, two distinct admissible combinations of choices and determinant bits give [disjoint marked supports](../../CombUnipotent/MYD/ChoiceSupport.lean). If there were a common term, forgetting the marks would recover the same term in $L_\tau$, and decoding would give the same choice, a contradiction. This result allows cycles with multiple terms and requires no four-row condition.
 
-设 $k=d\,2^{\#\mathrm{PP}}$，其中 B 及非空 D 取 $d=2$，其余取 $d=1$。每幅特殊涂色给出 $k$ 个不同强循环，忘标后的整数循环完全相同。固定弱循环 $u$，若有 $a$ 幅特殊涂色映到 $u$，则弱原像有 $ka$ 个参数。每个忘标后等于 $u$ 的强循环至多有 $a$ 个原像。详见[强弱纤维基数](../../CombUnipotent/MYD/ChoiceCounts.lean)。
+Let $k=d\,2^{\#\mathrm{PP}}$, where $d=2$ for B and nonempty D and $d=1$ otherwise. Each special painting gives $k$ distinct strong cycles whose integer cycles after forgetting the marks are identical. Fix a weak cycle $u$. If $a$ special paintings map to $u$, then the weak fiber contains $ka$ parameters. Each strong cycle that becomes $u$ after forgetting the marks has at most $a$ preimages. For details, see [Cardinalities of strong and weak fibers](../../CombUnipotent/MYD/ChoiceCounts.lean).
 
-**实际表示。** [表示包定理](../../CombUnipotent/MYD/ACUniformPacket.lean)
-在 `CycleModel` 给定的提升、参数实现和循环恒等式下，
-把充要条件传到已构造表示的像上。得到整个表示包的充分性，还需要有限性及
-`UpperInput` 的重数和 Clifford 理论输入。若行长条件失败，已构造的像里
-已有碰撞，因而必要性无需计数上界。混合奇偶时还要处理一般线性因子与诱导对
-标记循环的作用，不能仅对剩余的好奇偶分拆套用本表。
+**Actual representations.** The [representation packet theorem](../../CombUnipotent/MYD/ACUniformPacket.lean)
+uses the lifting, parameter realization, and cycle identities supplied by `CycleModel`
+to transfer the necessary and sufficient conditions to the image of the constructed representations. Sufficiency for the entire representation packet additionally requires finiteness and
+the multiplicity and Clifford theory inputs of `UpperInput`. If the row-length condition fails, the constructed image
+already contains a collision, so necessity requires no counting upper bound. For mixed parity, one must also account for the action of general linear factors and induction on
+marked cycles. Applying this table solely to the remaining good parity partition does not suffice.
 
-## 混合奇偶
+## Mixed parity
 
-[混合奇偶的证明和适用范围](mixed_ac.md)说明一般扭转判据和四型反例。
-若两个参数的弱 AC 相同就能用扭转相连，强 AC 单射等价于下列条件。
-对每个参数 $t$，固定其强 AC 的每个扭转也固定 $t$。
+The [proof and scope for mixed parity](mixed_ac.md) explain the general twist criterion and counterexamples in the four types.
+If any two parameters with the same weak AC are related by a twist, injectivity of the strong AC is equivalent to the following condition.
+For every parameter $t$, every twist fixing its strong AC also fixes $t$.
 
-以 B、D 的全正交群为例。取 $n\ge4$，B 取奇数，D 取偶数，
-好行分别为 $(n-1)$ 和 $(n-1,1)$。加入正整数坏对 $(k,k)$，
-$k$ 与 $n$ 同奇偶，重排为分拆。在 $O(n+k,k)$ 上单射当且仅当 $k<n$。
-当 $k\ge n$ 时，长一的全部标记消失，丢失一个扭转位。
-详见[稳定子与分界](../../CombUnipotent/MYD/MixedACTwist.lean)。
-实际表示包的陈述使用所列的参数化、波前诱导和扭转相容性。
+Consider the full orthogonal groups of types B and D. Take $n\ge4$, odd for B and even for D,
+with good parity rows $(n-1)$ and $(n-1,1)$ respectively. Add a bad parity pair $(k,k)$ of positive integers,
+with $k$ of the same parity as $n$, and reorder to form a partition. On $O(n+k,k)$, injectivity holds if and only if $k<n$.
+When $k\ge n$, all marks at length one disappear, and one twist bit is lost.
+For details, see [Stabilizers and the threshold](../../CombUnipotent/MYD/MixedACTwist.lean).
+The statement for actual representation packets uses the listed parametrization, wavefront induction, and compatibility with twists.
 
-完整蓝图见[参数恢复](../../blueprint/src/chapters/recovery.tex)、
-[单项性](../../blueprint/src/chapters/quasi.tex)和
-[各签名、碰撞与穷尽性](../../blueprint/src/chapters/exhaustion.tex)。
+For the full blueprint, see [Parameter recovery](../../blueprint/src/chapters/recovery.tex),
+[Single-term property](../../blueprint/src/chapters/quasi.tex), and
+[Individual signatures, collisions, and exhaustiveness](../../blueprint/src/chapters/exhaustion.tex).

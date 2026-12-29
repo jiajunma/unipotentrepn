@@ -1,67 +1,67 @@
-# BMSZb 引理 10.3 的 C 型换形
+# Type C Shape Shifting in BMSZb Lemma 10.3
 
-Lean 的入口是 [ShapeShiftCFull.lean](../../CombUnipotent/CountingProof/ShapeShiftCFull.lean)
-中的 `shapeShiftCEquiv` 和 `card_PBPSet_C_shapeShift`。
+The Lean entry points in [ShapeShiftCFull.lean](../../CombUnipotent/CountingProof/ShapeShiftCFull.lean)
+are `shapeShiftCEquiv` and `card_PBPSet_C_shapeShift`.
 [ShapeShiftC.lean](../../CombUnipotent/CountingProof/ShapeShiftC.lean)
-保留了只编辑左边第一列的旧工具 `shapeShiftC`，其假设要求右图不动。
-它的恒等特例只验证工具本身。下文给出真正改变两个形状的映射。
+retains the old tool `shapeShiftC`, which edits only the first column on the left and whose hypotheses require the right diagram to remain unchanged.
+Its identity special case verifies only the tool itself. The map below genuinely changes both shapes.
 
-## 高度和坐标
+## Heights and Coordinates
 
-设源为 $(P,Q)$，目标为 $(P',Q')$。`ShapeShiftC.Rel` 要求第一列高度满足
+Let the source be $(P,Q)$ and the target be $(P',Q')$. `ShapeShiftC.Rel` requires the first-column heights to satisfy
 
 $$
 (h_P,h_Q)=(k+1,m),\qquad (h_{P'},h_{Q'})=(m+1,k),\qquad 0\le k<m,
 $$
 
-其余各列高度分别相同。这正是 §10.2 把首对 $(1,2)$ 加入 $\wp$ 时的换形条件。
-两侧高度变化量为 $m-k$，可能大于一。
+with the respective heights of all other columns unchanged. This is precisely the shape-shifting condition in §10.2 when the first pair $(1,2)$ is added to $\wp$.
+The magnitude of the height change on each side is $m-k$, which may exceed one.
 
-以下行列一律从 **零** 起算。纸面上的 $P(c_1(\iota_\wp),1)$
-是 `P.paint k 0`，新左图的末格是 $(m,0)$。旧工具 `shiftPaintP_C_concrete`
-的两个参数是这两个末格的行下标。第二列与原来第一列等高意味着第二列高度为 $k+1$。
+All row and column indices below start at **zero**. The expression $P(c_1(\iota_\wp),1)$ in the paper
+is `P.paint k 0`, and the last cell of the new left diagram is $(m,0)$. The two arguments of the old tool `shiftPaintP_C_concrete`
+are the row indices of these two last cells. The second column having the same height as the original first column means that its height is $k+1$.
 
-## 正向
+## Forward Map
 
-右图缩到新形状，保留所有仍在图中的颜色，外部填默认的点。
-左图按下表修改，未列出的格子保持原色。区间为空时无需填格。
+Shrink the right diagram to the new shape, retaining the colors of all cells still in the diagram and filling the exterior with the default dot.
+Modify the left diagram according to the following table, retaining the original colors of all unlisted cells. An empty interval requires no cells to be filled.
 
-| 条件 | 第一列置 $r$ 的行 | 第一列末端 | 其他修改 |
+| Condition | Rows filled with $r$ in the first column | End of the first column | Other changes |
 | --- | --- | --- | --- |
-| (a.1) $P(k,0)\ne\bullet$，$k>0$ 且 $P(k-1,0)=c$ | $k-1\le i<m-1$ | 第 $m-1,m$ 行填 $c,d$ | 无 |
-| (a.2) $P(k,0)\ne\bullet$ 的其他情况 | $k\le i<m$ | 第 $m$ 行填原来的 $P(k,0)$ | 无 |
-| (b.1) $P(k,0)=\bullet$ 且 $P(k,1)=r$ | $k\le i<m$ | 第 $m$ 行填 $d$ | 将 $P(k,1)$ 从 $r$ 改为 $c$ |
-| (b.2) $P(k,0)=\bullet$ 的其他情况 | $k\le i<m-1$ | 第 $m-1,m$ 行填 $c,d$ | 无 |
+| (a.1) $P(k,0)\ne\bullet$, $k>0$ and $P(k-1,0)=c$ | $k-1\le i<m-1$ | Fill rows $m-1,m$ with $c,d$ | None |
+| (a.2) All other cases with $P(k,0)\ne\bullet$ | $k\le i<m$ | Fill row $m$ with the original $P(k,0)$ | None |
+| (b.1) $P(k,0)=\bullet$ and $P(k,1)=r$ | $k\le i<m$ | Fill row $m$ with $d$ | Change $P(k,1)$ from $r$ to $c$ |
+| (b.2) All other cases with $P(k,0)=\bullet$ | $k\le i<m-1$ | Fill rows $m-1,m$ with $c,d$ | None |
 
-若 $P(k,1)=r$，由形状及行内 $r$ 唯一性可知第二列恰好高 $k+1$，
-且 $P(k,0)=\bullet$。`shapeShiftCEquiv_b1` 验证了这个分支的颜色变化。
+If $P(k,1)=r$, the shape and uniqueness of $r$ within each row imply that the second column has height exactly $k+1$,
+and $P(k,0)=\bullet$. `shapeShiftCEquiv_b1` verifies the color changes in this branch.
 
-## 逆向
+## Inverse Map
 
-记 $A=P'(m-1,0)$、$B=P'(m,0)$。左图截短到高度 $k+1$，再按次序处理下列情况。
+Write $A=P'(m-1,0)$ and $B=P'(m,0)$. Truncate the left diagram to height $k+1$, then handle the following cases in order.
 
-1. 若 $A=c$ 且 $k>0$、$P'(k-1,0)=r$，把 $k-1,k$ 两行首格还原成 $c,d$。
-2. 若 $A=c$ 且上一条不适用，把 $(k,0)$ 还原成点。
-3. 若 $A=r$、$B=d$ 且 $P'(k,1)=c$，把 $(k,0)$ 还原成点，$(k,1)$ 还原成 $r$。
-4. 其余情形把 $(k,0)$ 还原成 $B$。
+1. If $A=c$, $k>0$ and $P'(k-1,0)=r$, restore the first cells of rows $k-1,k$ to $c,d$.
+2. If $A=c$ and the preceding case does not apply, restore $(k,0)$ to a dot.
+3. If $A=r$, $B=d$ and $P'(k,1)=c$, restore $(k,0)$ to a dot and $(k,1)$ to $r$.
+4. In all other cases, restore $(k,0)$ to $B$.
 
-右图第一列补回 $k\le i<m$ 的格子。若还原后的 $P(k,0)$ 为点，
-则 $Q(k,0)$ 也填点，其余补回的格子填 $s$。对应的逐格公式是
-`shapeShiftCEquiv_Q` 和 `shapeShiftCEquiv_symm_Q`。
+Restore the cells with $k\le i<m$ in the first column of the right diagram. If the restored $P(k,0)$ is a dot,
+fill $Q(k,0)$ with a dot as well, and fill the remaining restored cells with $s$. The corresponding cellwise formulas are
+`shapeShiftCEquiv_Q` and `shapeShiftCEquiv_symm_Q`.
 
-## Lean 证明
+## Lean Proof
 
-`ShapeShiftC.gridEquiv` 用 $0,1,2,3$ 表示左图的 $\bullet,r,c,d$，
-用 $4$ 标识图外。左图的点决定了右图的全部颜色。具体地，点必须落在右图内，
-而右图第 $j+1$ 列存在的每一行，第 $j$ 列必须为点。这两个条件保证右图每行至多一个 $s$。
-左图还须满足横纵单调、横向不得重复 $r$、纵向不得重复 $c,d$。
-编码和解码互逆，因此这些条件与项目的 `PBPSet .C` 公理等价。
+`ShapeShiftC.gridEquiv` uses $0,1,2,3$ to represent $\bullet,r,c,d$ in the left diagram,
+and $4$ to mark positions outside the diagram. The dots in the left diagram determine all colors in the right diagram. Specifically, the dots must lie inside the right diagram,
+and in every row of the right diagram containing column $j+1$, column $j$ must contain a dot. These two conditions ensure that each row of the right diagram contains at most one $s$.
+The left diagram must also satisfy horizontal and vertical monotonicity, with no repeated $r$ horizontally and no repeated $c,d$ vertically.
+Encoding and decoding are mutually inverse, so these conditions are equivalent to the project's `PBPSet .C` axioms.
 
-`ShapeShiftC.patch` 只替换第一列和第二列的候选格 $(k,1)$。
-源的第一列中 $c$ 若出现在末格之前，只能位于 $k-1$，其下必为 $d$。
-目标第一列从第 $k$ 行起没有点，在倒数第二格之前只能是 $r$。
-这些限制给出 `ShapeShiftC.up` 和 `ShapeShiftC.down` 中的分支，
-使两向的合法性与逐格互逆性都能在编码中验证。最后 `shapeShiftCEquiv`
-经编码等价得到两个 `PBPSet` 的双射，再用 `Fintype.card_congr` 取基数。
+`ShapeShiftC.patch` replaces only the first column and the candidate cell $(k,1)$ in the second column.
+If $c$ occurs before the last cell in the first column of the source, it can occur only at $k-1$, and the cell below it must contain $d$.
+The first column of the target contains no dots from row $k$ onward, and only $r$ can occur in that range before the penultimate cell.
+These restrictions yield the branches in `ShapeShiftC.up` and `ShapeShiftC.down`,
+allowing both validity in each direction and the cellwise inverse property to be verified in the encoding. Finally, `shapeShiftCEquiv`
+uses the encoding equivalence to obtain a bijection between the two `PBPSet` types, then uses `Fintype.card_congr` to take cardinalities.
 
-这里证明的是首对的换形。命题 10.2 涉及任意原始对集合，仍需相应的下降或计数论证。
+The proof here establishes shape shifting for the first pair. Proposition 10.2 concerns arbitrary sets of primitive pairs and still requires the corresponding descent or counting argument.

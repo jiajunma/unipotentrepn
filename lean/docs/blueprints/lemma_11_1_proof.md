@@ -1,68 +1,68 @@
-# 引理 11.1 的首项与双射
+# The First Term and the Bijection in Lemma 11.1
 
-[OrthogonalBase.lean](../../CombUnipotent/MYD/OrthogonalBase.lean) 中
-`DualPart.lemma_11_1_a` 和 `DualPart.lemma_11_1_b` 证明了 JAMS 第 75 页的完整陈述。
-输入条件取 BV 对偶 $\mathcal O$ 的首行长。记 $\lambda=\check{\mathcal O}$。
-`bd_zero_columns` 和 `bd_one_column` 给出全部情形。
+In [OrthogonalBase.lean](../../CombUnipotent/MYD/OrthogonalBase.lean),
+`DualPart.lemma_11_1_a` and `DualPart.lemma_11_1_b` prove the full statement on page 75 of JAMS.
+The input condition uses the first-row length of the BV dual $\mathcal O$. Write $\lambda=\check{\mathcal O}$.
+`bd_zero_columns` and `bd_one_column` give all cases.
 
-| 型 | $\lambda$ | $r_1(\mathcal O)$ | $\lvert\mathcal O\rvert$ |
+| Type | $\lambda$ | $r_1(\mathcal O)$ | $\lvert\mathcal O\rvert$ |
 |---|---|---|---|
 | D | $\varnothing$ | 0 | 0 |
 | B | $\varnothing$ | 1 | 1 |
 | B | $(2k),\ k>0$ | 1 | $2k+1$ |
 | D | $(2k+1,1),\ k\ge0$ | 1 | $2k+2$ |
 
-首行长为 1 时选择集为空，下降图的深度为零。`signedFirstBD` 从实际循环读出
-加上行列式扭转的首标记。先消去行列式位，恢复原签名与涂色位，再用命题 3.15(b)
-从同一个空下降图恢复涂色。D 型零维的空表对应零行函数，只适用第 (a) 部分。
+When the first-row length is 1, the choice set is empty and the descent diagram has depth zero. `signedFirstBD` reads from the actual cycle
+the first label with the determinant twist applied. First remove the determinant bit to recover the original signature and painting bit, then use Proposition 3.15(b)
+to recover the painting from the same empty descent diagram. The empty tableau in dimension zero in type D corresponds to the zero row function, and only part (a) applies.
 
-## 递归基与提升
+## Recursion Bases and Lifting
 
-$B^+$、$B^-$ 的基分别为 $[(1,0)]$ 和 $[(0,-1)]$，$C,D,M$ 的基都是空图。
+The bases for $B^+$ and $B^-$ are $[(1,0)]$ and $[(0,-1)]$, respectively, and the bases for $C,D,M$ are all empty diagrams.
 
-提升到 $D$ 时取 $C$ 的空图，提升到 $B^\pm$ 时取 $M$ 的空图。
-空图的总签名和首列签名都为零。给定 $p,q\ge0$，提升就添上 $(p,q)$。
-正交群一侧的扭转只在 $\varepsilon_\tau=1$ 时改变第二个符号，所以结果为
-$[(p,(-1)^{\varepsilon_\tau}q)]$。见
-[递归基与单步公式](../../blueprint/src/chapters/main_bijection.tex)。
-源循环的条件由 `BDParam.column_base` 证明。
+Use the empty diagram of $C$ when lifting to $D$, and the empty diagram of $M$ when lifting to $B^\pm$.
+The total signature and first-column signature of the empty diagram are both zero. Given $p,q\ge0$, lifting appends $(p,q)$.
+The twist on the orthogonal group side changes the second sign only when $\varepsilon_\tau=1$, so the result is
+$[(p,(-1)^{\varepsilon_\tau}q)]$. See
+[Recursion Bases and the One-Step Formula](../../blueprint/src/chapters/main_bijection.tex).
+The condition on the source cycle is proved by `BDParam.column_base`.
 
-## D 型的单列族
+## The Single-Column Family in Type D
 
-设 $k>0$，对偶分拆为 $(2k-1,1)$。首个候选行对的差为 $1$，后续差都为零，
-故选择集为空。左图只有高为 $k$ 的一列，右图为空。下降给出空的 $C$ 型涂色。
+Let $k>0$ and let the dual partition be $(2k-1,1)$. The difference for the first candidate pair of rows is $1$, and all subsequent differences are zero,
+so the choice set is empty. The left diagram consists of a single column of height $k$, and the right diagram is empty. Descent gives the empty type $C$ painting.
 
-[AlgorithmTail.lean](../../CombUnipotent/MYD/AlgorithmTail.lean) 中的
-`signedColumnD_bijective` 证明以下映射为双射，其中 $e\in\mathbb Z/2\mathbb Z$。
+In [AlgorithmTail.lean](../../CombUnipotent/MYD/AlgorithmTail.lean),
+`signedColumnD_bijective` proves that the following map is a bijection, where $e\in\mathbb Z/2\mathbb Z$.
 
 $$
 (\tau,e)\longmapsto (-1)^e(p_\tau,(-1)^{\varepsilon_\tau}q_\tau),
-\qquad |a|+|b|=2k\quad\text{对像 }(a,b).
+\qquad |a|+|b|=2k\quad\text{for the image }(a,b).
 $$
 
-两个绝对值恢复签名。若两坐标均非零，两个符号就确定 $e$ 与 $\varepsilon_\tau$。
-若有一个坐标为零，由于 $d$ 对签名贡献 $(1,1)$，涂色中没有 $d$，
-故 $\varepsilon_\tau=1$，非零坐标确定 $e$。现在签名、$\varepsilon_\tau$
-和空的下降图共同恢复涂色，得到单射。计数递推给出 $4k$ 个涂色。
-添上 $e$ 后，定义域和目标的基数同为 $8k$，所以映射满射。
+The two absolute values recover the signature. If both coordinates are nonzero, the two signs determine $e$ and $\varepsilon_\tau$.
+If one coordinate is zero, the painting contains no $d$ because $d$ contributes $(1,1)$ to the signature,
+so $\varepsilon_\tau=1$, and the nonzero coordinate determines $e$. Now the signature, $\varepsilon_\tau$
+and the empty descent diagram together recover the painting, establishing injectivity. The counting recurrence gives $4k$ paintings.
+After adjoining $e$, the domain and codomain both have cardinality $8k$, so the map is surjective.
 
-## B 型的空对偶分拆
+## The Empty Dual Partition in Type B
 
-两种标签分别贡献 $(1,0)$ 和 $(0,-1)$，附加符号 $e$ 允许同时取负。
-四个像互异且穷尽 $|a|+|b|=1$ 的整点。见 `signedEmptyB_bijective` 和
-[带标签蓝图](../../blueprint/src/chapters/algorithm_tail.tex)。
+The two labels contribute $(1,0)$ and $(0,-1)$, respectively, and the additional sign $e$ allows simultaneous negation.
+The four images are distinct and exhaust the lattice points satisfying $|a|+|b|=1$. See `signedEmptyB_bijective` and
+[The Labeled Blueprint](../../blueprint/src/chapters/algorithm_tail.tex).
 
-## B 型的所有单列轨道
+## All Single-Column Orbits in Type B
 
-给定 $|a|+|b|=2k+1$。若 $a=0$，取尾类 $s$。若 $ab>0$，取尾类 $d$。
-其余情形取尾类 $\{r,c\}$。`single_signs` 证明符号位可以选取，
-`bd_one_B` 给出签名 $(|a|,|b|)$ 的原像。`preimage_one_B` 把两者合并。
-两个 B 标签都属于定义域。这一论证也覆盖 $k=0$。
+Given $|a|+|b|=2k+1$, if $a=0$, take the tail class $s$. If $ab>0$, take the tail class $d$.
+In all other cases, take the tail class $\{r,c\}$. `single_signs` proves that the sign bits can be chosen,
+and `bd_one_B` gives a preimage with signature $(|a|,|b|)$. `preimage_one_B` combines the two.
+Both B labels belong to the domain. This argument also covers $k=0$.
 
-## 全 1 分拆为什么不能用来证明双射
+## Why the All-Ones Partition Cannot Be Used to Prove the Bijection
 
-旧文件 [Lemma11_1_b.lean](../../CombUnipotent/MYD/Lemma11_1_b.lean)
-证明了 $\lambda=(1^{2m+2})$ 的基数等式。`bvCols_ones_D` 给出 BV 对偶的列高
-$(2,1^{2m})$。若 $m>0$，首标记的绝对值之和为 $c_1-c_2=1$，
-所需总量为 $2m+2$。`signed_ones_D_outside` 证明所有实际循环项和两种符号位都不满足
-目标条件。这是旧形式化的范围错误，论文引理 11.1 的陈述成立。
+The old file [Lemma11_1_b.lean](../../CombUnipotent/MYD/Lemma11_1_b.lean)
+proves the cardinality equality for $\lambda=(1^{2m+2})$. `bvCols_ones_D` gives the column heights of the BV dual as
+$(2,1^{2m})$. If $m>0$, the sum of the absolute values of the first label is $c_1-c_2=1$,
+and the required total is $2m+2$. `signed_ones_D_outside` proves that every actual cycle term, for both choices of the sign bit, fails to satisfy
+the target condition. This is a scope error in the old formalization. The statement of Lemma 11.1 in the paper holds.

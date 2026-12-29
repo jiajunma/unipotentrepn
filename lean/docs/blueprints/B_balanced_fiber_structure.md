@@ -1,26 +1,26 @@
-# B 型平衡步的双下降纤维
+# Double descent fibers for the balanced step in type B
 
-设对偶分拆的行长为正偶数，按弱降序排列。平衡条件给出 $r_2=r_3$。
-固定空选择集，置 $h_P=r_2/2$、$h_Q=r_1/2$、$k=h_Q-h_P+1$。
-去掉左右首列后，右图新首列的高度恰为 $h_P$。
-对下降后的 $B^+$ 涂色 $\sigma$，记 $x=Q_\sigma(h_P-1,0)$，下标从零起算。
+Suppose the row lengths of the dual partition are positive even integers in weakly decreasing order. The balance condition gives $r_2=r_3$.
+Fix the empty choice set and put $h_P=r_2/2$, $h_Q=r_1/2$, $k=h_Q-h_P+1$.
+After removing the first columns on the left and right, the new first column of the right diagram has height exactly $h_P$.
+For a $B^+$ painting $\sigma$ after descent, write $x=Q_\sigma(h_P-1,0)$, with indices starting at zero.
 
 [CorrespondenceB.lean](../../CombUnipotent/CountingProof/CorrespondenceB.lean)
-用 `ValidCol0_B` 描述待补回的两列。左首列全为点时，右首列需补长为 $k-1$ 的尾串。
-左首列末格为 $c$ 时，右首列尾串长为 $k$。长为 $j$ 的尾串由若干个 $s$、
-若干个 $r$ 及可选的末尾 $d$ 组成，故有 $(j+1)+j=2j+1$ 种。
-两支合计 $4k$ 种，尚需检查与 $x$ 的相容性。
+uses `ValidCol0_B` to describe the two columns to be restored. When the first column on the left consists entirely of dots, the first column on the right requires a tail string of length $k-1$.
+When the last cell of the first column on the left is $c$, the tail string of the first column on the right has length $k$. A tail string of length $j$ consists of zero or more $s$'s,
+zero or more $r$'s, and an optional final $d$, giving $(j+1)+j=2j+1$ possibilities.
+The two branches together give $4k$ possibilities, whose compatibility with $x$ remains to be checked.
 
-| $x$ | 相容条件 | 纤维大小 | Lean 定理 |
+| $x$ | Compatibility condition | Fiber size | Lean theorem |
 |---|---|---|---|
-| $d$ | 两支全部允许 | $4k$ | `fiber_card_B_bal_Qd` |
-| $r$ | 第二支的尾串必须以 $s$ 起始 | $4k-2$ | `fiber_card_B_bal_Qr` |
-| 点或 $s$ | 只允许第一支 | $2k-1$ | `fiber_card_B_bal_Qlow` |
+| $d$ | All possibilities in both branches are allowed | $4k$ | `fiber_card_B_bal_Qd` |
+| $r$ | The tail string in the second branch must begin with $s$ | $4k-2$ | `fiber_card_B_bal_Qr` |
+| Dot or $s$ | Only the first branch is allowed | $2k-1$ | `fiber_card_B_bal_Qlow` |
 
-当 $x=r$ 时，右首列的边界格不能大于 $r$，也不能在同一行再放一个 $r$。
-第二支因此排除全为 $r$ 及末格改为 $d$ 的两串。当 $x$ 为点或 $s$ 时，
-列间单调性和每行至多一个 $s$ 迫使边界格为点。这三种情形在 Lean 中各有
-首列提取、提升和往返证明，所以表中给出的是精确基数。
+When $x=r$, the boundary cell of the first column on the right cannot exceed $r$, and no additional $r$ may be placed in the same row.
+The second branch therefore excludes two strings, the string consisting entirely of $r$'s and the same string with the last cell changed to $d$. When $x$ is a dot or $s$,
+monotonicity across columns and the restriction to at most one $s$ per row force the boundary cell to be a dot. For each of these three cases, Lean provides
+proofs of first-column extraction, lifting, and the round-trip identities, so the table gives exact cardinalities.
 
-交换 $B^+$ 和 $B^-$ 标签保持图及其涂色。对两种标签求和得到
-[平衡递推](balanced_double_descent_theorem.md)。
+Exchanging the $B^+$ and $B^-$ labels preserves the diagram and its painting. Summing over both labels gives the
+[balanced recurrence](balanced_double_descent_theorem.md).

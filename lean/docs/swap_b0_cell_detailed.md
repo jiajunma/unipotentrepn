@@ -1,7 +1,7 @@
-# D 型边界格交换
+# Boundary cell swap in type D
 
-[Swap.lean](../CombUnipotent/CountingProof/Swap.lean) 中的 `swap_b0_cell` 交换边界格上的 r 和 c。
-下文逐项检查涂色条件，交换两次还原原图。
+In [Swap.lean](../CombUnipotent/CountingProof/Swap.lean), `swap_b0_cell` swaps r and c at the boundary cell.
+Below we check the painting conditions one by one and show that applying the swap twice restores the original diagram.
 
 ## Setup
 

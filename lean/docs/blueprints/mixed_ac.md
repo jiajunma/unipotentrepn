@@ -1,118 +1,118 @@
-# AC 单射的范围和混合奇偶的障碍
+# Scope of AC injectivity and obstructions from mixed parity
 
-以下的页码指仓库中 Counting v4 及 Construction 两份正文的印刷页码。写 M 表示 Construction 的 $\widetilde C$。B、D 用该文的全正交群。固定有序实型和对偶轨道 $\check O$，令 $O=d_{\rm BV}(\check O)$。所问的强 AC 是
+The page numbers below refer to the printed page numbers of the two papers Counting v4 and Construction in the repository. Write M for $\widetilde C$ in Construction. For B and D, use the full orthogonal groups of that paper. Fix an ordered real form and a dual orbit $\check O$, and let $O=d_{\rm BV}(\check O)$. The strong AC map in question is
 
 $$\operatorname{Unip}_{\check O}(G)\longrightarrow
 K(O)=\bigoplus_{\mathcal O\subset O\cap\mathfrak p^*}K(\mathcal O),
 \qquad\pi\longmapsto AC_O(\pi).$$
 
-每个分量保留等变向量丛的类。弱 AC 只保留各分量的秩，经 Kostant–Sekiguchi 对应成为波前循环。参见 Construction §§4.1、5、8.1、9.6。若考虑各有序实型的不交并，目标也保留实型，或者从非零带符号图读出实型。
+Each component retains the class of the equivariant vector bundle. Weak AC retains only the rank of each component and becomes the wavefront cycle under the Kostant–Sekiguchi correspondence. See Construction §§4.1, 5, 8.1, 9.6. If one considers the disjoint union over ordered real forms, the target also retains the real form, or the real form can be read off from a nonzero signed diagram.
 
-从[好奇偶的完整证明](ac_injectivity.md)可以进入六型定理。
-混合部分的 Lean 源码包括[旗标恢复](../../CombUnipotent/MYD/MixedACFlag.lean)、
-[星型轨道](../../CombUnipotent/MYD/MixedACStar.lean)、
-[四型反例](../../CombUnipotent/MYD/MixedACCollision.lean)和
-[扭转判据及正交族](../../CombUnipotent/MYD/MixedACTwist.lean)。
+The six-type theorem is accessible from the [complete proof for good parity](ac_injectivity.md).
+The Lean sources for the mixed case include [flag recovery](../../CombUnipotent/MYD/MixedACFlag.lean),
+[orbits of the starred types](../../CombUnipotent/MYD/MixedACStar.lean),
+[counterexamples in four types](../../CombUnipotent/MYD/MixedACCollision.lean) and
+[the twisting criterion and the orthogonal family](../../CombUnipotent/MYD/MixedACTwist.lean).
 
-## 结论
+## Conclusions
 
-* 好奇偶的 B、C、D、M，强 AC 在所有有序实型上都单射的充要条件见 ACUniform 系列。B、D 排除 $r_{2j+2}=r_{2j+5}>0$，C、M 排除 $r_{2j+3}=r_{2j+6}>0$，$j\ge0$。故无连续四等行充分。必要性是跨所有实型的断言，不能改成在每个预先指定的实型上必要。这里用扩展涂色、primitive 选择和全正交群的行列式位，D 空图没有多余的一位。包层面还用 Construction Thms 5.1、5.2 及 §3 的穷尽性。
-* 若允许混合奇偶，则每个普通型在某个固定实型上都有无连续四等行的无限反例族，甚至每个碰撞的弱 AC 都只有一个重数一的项。见下证。
-* C*、D* 在任意奇偶时已由波前集区分，不需要行长限制。这里用 Construction 的整轨道约定，D* 纯坏的 very even 分支只有相关分支非空。见下证。
-* U(p,q) 与相应双盖在符合相关性条件时，Counting Thm 7.7 的证明（第 52 页）已明确给出不同表示有不同波前集。Remark 7.8 允许混合时的波前集有多个顶维轨道。此结论给出强 AC 单射。Construction Thm 12.5 后的好奇偶 AOD 双射本身没有包含混合情形。
-* 对普通型，非空包中只要有坏行，弱 AC 一般无法做上述强区分。坏因子 $\mathrm{GL}_b(\mathbb R)$ 的全平凡和全符号两个涂色由 Counting §2.4、Thm 2.12 给出不同表示，相差符号扭转，波前循环相同。M 先乘 (2.6) 固定 genuine 字符。固定同一残余表示，由 Construction Thm 2.3 和 App. A Thm A.3 得到不同表示、相同弱 AC。这一步单独不能推出强 AC 碰撞。好奇偶 B、D 的非平凡行列式位同样不反映在弱 AC 中。
+* For B, C, D, M of good parity, see the ACUniform series for the necessary and sufficient conditions for strong AC to be injective on all ordered real forms. For B and D, exclude $r_{2j+2}=r_{2j+5}>0$, and for C and M, exclude $r_{2j+3}=r_{2j+6}>0$, $j\ge0$. Thus the absence of four consecutive equal rows suffices. Necessity is an assertion across all real forms and cannot be strengthened to necessity on each preassigned real form. This uses extended paintings, primitive choices and the determinant bit of the full orthogonal group, with no extra bit for the empty diagram in D. At the packet level, it also uses Construction Thms 5.1, 5.2 and the exhaustiveness in §3.
+* If mixed parity is allowed, each ordinary type has an infinite family of counterexamples on some fixed real form with no four consecutive equal rows, and even the weak AC of each collision has only one term of multiplicity one. See the proof below.
+* For C* and D*, wavefront sets already distinguish the representations for arbitrary parity, with no restriction on row lengths. Here we use the whole-orbit convention of Construction. Among the purely bad-parity very even branches of D*, only the relevant branch is nonempty. See the proof below.
+* For U(p,q) and the corresponding double cover, when the relevance conditions hold, the proof of Counting Thm 7.7 (page 52) already states explicitly that distinct representations have distinct wavefront sets. Remark 7.8 allows the wavefront set in the mixed case to have several top-dimensional orbits. This result gives injectivity of strong AC. The good-parity AOD bijection following Construction Thm 12.5 does not itself cover the mixed case.
+* For the ordinary types, whenever a nonempty packet has a bad-parity row, weak AC generally cannot make the strong distinctions above. By Counting §2.4, Thm 2.12, the all-trivial and all-sign paintings of the bad-parity factor $\mathrm{GL}_b(\mathbb R)$ give distinct representations differing by a sign twist and having the same wavefront cycle. For M, first multiply by the fixed genuine character of (2.6). Fixing the same residual representation, Construction Thm 2.3 and App. A Thm A.3 give distinct representations with the same weak AC. This step alone does not imply a collision of strong AC. The nontrivial determinant bit in B and D of good parity is likewise invisible to weak AC.
 
-## 普通四型的强 AC 反例
+## Counterexamples to strong AC injectivity in the four ordinary types
 
-取 $n\ge4$，B、M 取奇数，C、D 取偶数。记 $(d^n)$ 为有 $n$ 行、每行长 $d$ 的矩形。取下列对偶分拆、实型和好部分。
+Take $n\ge4$, odd for B and M and even for C and D. Write $(d^n)$ for the rectangle with $n$ rows of length $d$ each. Take the following dual partitions, real forms and good-parity parts.
 
-| 型 | $\check O$ | $\check O_g$ | $G_g$ | $G$ | $d$ |
+| Type | $\check O$ | $\check O_g$ | $G_g$ | $G$ | $d$ |
 |---|---|---|---|---|---|
 | B | $(n,n,n-1)$ | $(n-1)$ | $O(n,0)$ | $O(2n,n)$ | 1 |
 | D | $(n,n,n-1,1)$ | $(n-1,1)$ | $O(n,0)$ | $O(2n,n)$ | 1 |
 | C | $(n+1,n,n,n-1,1)$ | $(n+1,n-1,1)$ | $\operatorname{Sp}_{2n}(\mathbb R)$ | $\operatorname{Sp}_{4n}(\mathbb R)$ | 2 |
 | M | $(n+1,n,n,n-1)$ | $(n+1,n-1)$ | $\widetilde{\operatorname{Sp}}_{2n}(\mathbb R)$ | $\widetilde{\operatorname{Sp}}_{4n}(\mathbb R)$ | 2 |
 
-1. Construction (2.3)–(2.9) 和 Counting §2.6 给出 $\check O_b'=(n)$、$n_b=n$ 和表中的实型。所有输入都合法，只有 $n$ 重复两次。好部分的正行互异，故 quasi-distinguished。Construction Def 4.5 给出 $O_g=(d^n)$。Counting Lemma 2.17 或 Construction (9.33)–(9.35) 给出 $O=((d+2)^n)$。这里加的是两个高为 $n$ 的列。
-2. 取 $O_g\cap\mathfrak p_g$ 中的带符号图 $E$，只在长度 $d$ 有 $(n,0)$。Construction (9.9)–(9.12) 给出其有序签名，在 B、D 为 $(n,0)$，在 C、M 为 $(n,n)$。§9.3 的中心化子分解给出稳定子的 Levi 因子为 $\mathrm O(n,\mathbb C)$，M 时取其在紧群复化双盖中的逆像。幺幂根无代数字符。因 $n\ge4$，Levi 李代数半单，稳定子的代数字符微分都为零，连同定义 4.2 所用的伴随最高外幂字符也一样。因此平凡和行列式两个线丛都 admissible，M 时先乘 (4.7) 的 genuine 平方根，两个 genuine 字符之商下沉到 $\mathrm O(n,\mathbb C)$。这给出恰好两个残余 AOD。由好部分的 Thm 5.3(b) 得两个不同的残余表示，各自弱 AC 恰为 $[E]$。
-3. Counting 第 8 页 (2.4) 和 Thm 2.12 对 $(n)$ 给出平凡与 $\operatorname{sgn}\det$ 两个 GL 因子。M 按 Construction 第 8 页 (2.6) 先拉回再乘固定 genuine 字符，与 residual genuine 表示的外张量下沉到中心积。由 Thm 2.3，四个参数给出同一实型中四个互异的包成员。
-4. 此处 GL 因子是一维字符，满足 Prop 9.5 的延拓要求。$\kappa=n=c_1(O_g)\ge c_2(O_g)$，$\delta_0=0$。所以 (9.36) 或 (9.37) 加两个零项，(9.38) 给出所有四个表示相同的弱 AC $[F]$，其中 $F$ 仅在长度 $d+2$ 有 $(n,0)$，系数一。这没有使用负缺陷的分支。
-5. Construction §8.1（第 47–49 页）从实际等变丛的和构造 AC，故正性和重数一迫使强 AC 只在 $F$ 上有一个等变线丛。M 的中心核在滤过及分次上仍按 genuine 字符作用。对 $F$ 重复第 2 步的稳定子计算，所有线丛（M 要求 genuine）至多两个。四个互异表示只有两个可能的强 AC，单射失败。此处没有假设任意混合包的 AC 都属于 admissible span，也没有使用未知的强诱导公式。
+1. Construction (2.3)–(2.9) and Counting §2.6 give $\check O_b'=(n)$, $n_b=n$ and the real forms in the table. All inputs are valid, and only $n$ occurs twice. The positive row lengths of the good-parity part are distinct, so it is quasi-distinguished. Construction Def 4.5 gives $O_g=(d^n)$. Counting Lemma 2.17 or Construction (9.33)–(9.35) gives $O=((d+2)^n)$. Here two columns of height $n$ are added.
+2. Take the signed diagram $E$ in $O_g\cap\mathfrak p_g$ with $(n,0)$ only at length $d$. Construction (9.9)–(9.12) gives its ordered signature as $(n,0)$ in B and D and $(n,n)$ in C and M. The centralizer decomposition in §9.3 gives $\mathrm O(n,\mathbb C)$ as the Levi factor of the stabilizer, taking its inverse image in the double cover of the complexified compact group for M. The unipotent radical has no nontrivial algebraic characters. Since $n\ge4$, the Levi Lie algebra is semisimple, and the differentials of all algebraic characters of the stabilizer vanish, including that of the top exterior power of the adjoint action used in Definition 4.2. Thus both the trivial and determinant line bundles are admissible. For M, first multiply by the genuine square root of (4.7), and the quotient of two genuine characters descends to $\mathrm O(n,\mathbb C)$. This gives exactly two residual AODs. Thm 5.3(b) for the good-parity part gives two distinct residual representations, each with weak AC exactly $[E]$.
+3. Counting (2.4) on page 8 and Thm 2.12 give the two GL factors for $(n)$, the trivial character and $\operatorname{sgn}\det$. For M, following Construction (2.6) on page 8, first pull back and then multiply by the fixed genuine character. The external tensor product with the residual genuine representation descends to the central product. By Thm 2.3, the four parameters give four distinct packet members on the same real form.
+4. Here the GL factor is a one-dimensional character satisfying the extension requirement of Prop 9.5. $\kappa=n=c_1(O_g)\ge c_2(O_g)$, $\delta_0=0$. Thus (9.36) or (9.37) adds two zero terms, and (9.38) gives the same weak AC $[F]$ for all four representations, where $F$ has $(n,0)$ only at length $d+2$, with coefficient one. This does not use the negative-defect branch.
+5. Construction §8.1 (pages 47–49) constructs AC from sums of actual equivariant bundles, so positivity and multiplicity one force strong AC to consist of a single equivariant line bundle on $F$ alone. The central kernel for M still acts by the genuine character on the filtration and the associated graded object. Repeating the stabilizer computation of Step 2 for $F$ gives at most two line bundles in all (required to be genuine for M). The four distinct representations have only two possible strong ACs, so injectivity fails. Here we have neither assumed that the AC of every mixed packet lies in the admissible span nor used an unknown strong induction formula.
 
-在 B、D 还可直接给出一对。取 $\chi$ 在 $K=O(2n)\times O(n)$ 上为 $\det_+$ 的分支字符。它在 Levi 上限制成 $\operatorname{sgn}\det$ 与残余行列式的外积，交换 GL 的两个选择，故 $\pi\otimes\chi\not\simeq\pi$。目标 $F$ 的长三行在正空间出现两次，所以 $\chi$ 在其稳定子上平凡，强 AC 被固定。参见 (4.6)、(9.17)。此 $\chi$ 是单侧字符，与 Prop 12.1 的全行列式有别。对于 D 的非空纯坏全正交包，取全部平凡和全部符号的 GL 涂色，也可使用 $\det_+$。此时所有行长均偶，稳定子的 Levi 是连通 GL 因子的积，单侧字符在上面平凡。这里不能擅自把全 O 与两个 SO 定向包混为同一参数集。
+For B and D, one can also give a pair directly. Take $\chi$ to be the component character given by $\det_+$ on $K=O(2n)\times O(n)$. Its restriction to the Levi is the external product of $\operatorname{sgn}\det$ and the residual determinant, interchanging the two GL choices, so $\pi\otimes\chi\not\simeq\pi$. The rows of length three in the target $F$ occur twice in the positive space, so $\chi$ is trivial on its stabilizer and fixes strong AC. See (4.6), (9.17). This $\chi$ is a one-sided character, distinct from the full determinant of Prop 12.1. For a nonempty purely bad-parity full orthogonal packet in D, one can also use $\det_+$ with the all-trivial and all-sign GL paintings. In this case all row lengths are even, the Levi of the stabilizer is a product of connected GL factors, and the one-sided character is trivial on it. One must not identify the full O packet and the two oriented SO packets with a single parameter set without justification.
 
-## 星型的全奇偶结论
+## Results for all parities in the starred types
 
-1. 写 $\check O=\check O_g\sqcup 2\check O'_b$。Counting §2.4、Lemma 9.2 表明 $\mathrm{GL}_{b/2}(\mathbb H)$ 的参数唯一。Construction Thm 2.3 给出诱导的穷尽性，§12.1 第 89 页说明 D* 非空 very even 双轨道中恰有相关分支。由 Construction Thm 5.3 及随后第 32 页的 Remark，非空好部分的表示由各自单一的残余实轨道区分，弱 AC 系数为一。
-2. 外部表示论输入是 Construction App. A Defs A.1–A.2、Thm A.3 及 Schmid–Vilonen 对应。GL 因子可按 Counting §2.4 从平凡表示诱导，波前轨道的复化分拆为 $(\check O'_b)^t$。这里 GL 的诱导可直接取给定列的 Jordan 旗标，最高秩条件是非空开条件，在实点上同样成立。于是每个所取表示具有非空顶维波前支持。任取其中一点 $T$，经共轭后它落在诱导的 Levi 轨道加幺幂根内。移回旗标得到实稳定迷向子空间 $P$，$T|_P$ 的列为 $\check O'_b$ 的行，$P^\perp/P$ 上的块属于相应残余实轨道。顶维复形由 Counting (2.11) 给出。开交与复形的相容性也由实切片在复切片中 Zariski 稠密以及最高幂秩的开条件得到。
-3. Counting Lemma 2.17 只说旗标共轭类唯一。此处真正使用的是更强的逐点唯一性。原始 BV 列是好 BV 列与两份坏列的排序合并，没有塌缩，故仓库的 `Counting.eq_2_11`、`Orbit.Levi.unique_flag` 在每个 $T$ 上唯一恢复 $P$。由此还恢复实中间商算子的带符号轨道。两不同残余参数的诱导支持没有公共点。波前集已足以给出单射，因而弱和强 AC 都单射。本论证不需要 (9.34) 的 $\kappa\ge c_2$。
-4. Lean 的 `MixedACFlag.lean` 证明实中间商及其带符号图的唯一性，`MixedACStar.lean` 用实际 `Induced` 参数证明轨道集合不交和条件性的包层结论。外部输入只要求参数穷尽、每个顶维波前支持非空且其点具有上述旗标，以及相同 AC 给出相同波前支持。没有把包单射本身当成前提。
+1. Write $\check O=\check O_g\sqcup 2\check O'_b$. Counting §2.4, Lemma 9.2 show that the parameter for $\mathrm{GL}_{b/2}(\mathbb H)$ is unique. Construction Thm 2.3 gives exhaustiveness of induction, and §12.1 on page 89 explains that for a nonempty very even double orbit in D*, precisely the relevant branch occurs. By Construction Thm 5.3 and the subsequent Remark on page 32, the representations of the nonempty good-parity part are distinguished by their respective single residual real orbits, with weak AC coefficient one.
+2. The external representation-theoretic inputs are Construction App. A Defs A.1–A.2, Thm A.3 and the Schmid–Vilonen correspondence. The GL factor can be induced from trivial representations as in Counting §2.4, and the complexification of its wavefront orbit has partition $(\check O'_b)^t$. For GL induction here one can directly take the Jordan flag with the prescribed columns. The maximal-rank condition is a nonempty open condition, also on real points. Thus each chosen representation has nonempty top-dimensional wavefront support. Take any point $T$ in it. After conjugation it lies in the sum of the inducing Levi orbit and the nilpotent radical. Transporting the flag back gives a real invariant isotropic subspace $P$, the columns of $T|_P$ are the rows of $\check O'_b$, and the block on $P^\perp/P$ belongs to the corresponding residual real orbit. Counting (2.11) gives the top-dimensional complex shape. Compatibility of the open intersection with the complex shape also follows from the Zariski density of the real slice in the complex slice and the openness of the maximal-rank conditions on powers.
+3. Counting Lemma 2.17 asserts only uniqueness of the conjugacy class of the flag. What is actually used here is the stronger pointwise uniqueness. The raw BV columns are the sorted merge of the good-parity BV columns and two copies of the bad-parity columns, with no collapse, so `Counting.eq_2_11` and `Orbit.Levi.unique_flag` in the repository uniquely recover $P$ at each $T$. This also recovers the signed orbit of the operator on the real middle quotient. The induced supports of two distinct residual parameters have no common point. Wavefront sets alone suffice for injectivity, so both weak and strong AC are injective. This argument does not require $\kappa\ge c_2$ from (9.34).
+4. In Lean, `MixedACFlag.lean` proves uniqueness of the real middle quotient and its signed diagram, and `MixedACStar.lean` uses actual `Induced` parameters to prove disjointness of orbit sets and the conditional packet-level result. The external inputs require only that the parameters be exhaustive, that each top-dimensional wavefront support be nonempty and its points admit the above flag, and that equal ACs give equal wavefront supports. Packet injectivity itself is not assumed.
 
-## M 型的一个混合单射族
+## A mixed family with injective AC in type M
 
-令 $d>0$ 为偶数，$k>0$ 为奇数。将 $d,d,k,k$ 降序排列得到对偶分拆。
-它没有连续四条等长行。好部分是 $(d,d)$，半坏分拆是 $(k)$，
-全群的有序签名为 $(d+k,d+k)$，残余签名为 $(d,d)$。
+Let $d>0$ be even and $k>0$ odd. Arrange $d,d,k,k$ in decreasing order to obtain the dual partition.
+It has no four consecutive rows of equal length. The good-parity part is $(d,d)$, the half bad-parity partition is $(k)$,
+the ordered signature of the full group is $(d+k,d+k)$, and the residual signature is $(d,d)$.
 
-**从残余弱支集恢复参数。** 记残余标签为 $t$，其弱循环为 $w(t)$。
-结合 Construction 第 86 页 (11.33) 与命题 11.8 的截断判据，设下降后的 B 型签名为 $(p,q)$，
-则将支集各图再作朴素下降得到的签名集合为
+**Recovering the parameter from the residual weak support.** Write $t$ for the residual label and $w(t)$ for its weak cycle.
+Combining Construction (11.33) on page 86 with the truncation criterion of Proposition 11.8, let $(p,q)$ be the type B signature after descent,
+so that the set of signatures obtained by applying naive descent once more to each diagram in the support is
 
 $$
 \begin{cases}
-\{(p-1,q),(p,q-1)\},&\text{下降涂色的尾字母为 }\mathtt d,\\
-\{(p-1,q)\},&\text{其余情形}.
+\{(p-1,q),(p,q-1)\},&\text{if the final letter of the descended painting is }\mathtt d,\\
+\{(p-1,q)\},&\text{otherwise}.
 \end{cases}
 $$
 
-这个集合决定 $(p,q)$ 和尾位 $\varepsilon$。下降后的 B 型对偶分拆是 $(d)$，
-BV 图只有一列。固定外行列式位为零，首标记 $(p,(-1)^\varepsilon q)$
-就由引理 11.1(b) 唯一恢复下降参数。原首对平衡，选择位必为零，
-由命题 11.16 反演涂色。故单凭弱支集已能恢复 $t$。
-实际上有标签的残余弱支集恰有两个点。
-见[弱支集恢复](../../CombUnipotent/MYD/MixedACMResidual.lean)
-和[双项支集及两个 GL 选择](../../CombUnipotent/MYD/MixedACM.lean)。
+This set determines $(p,q)$ and the final bit $\varepsilon$. The type B dual partition after descent is $(d)$,
+and the BV diagram has only one column. With the external determinant bit fixed at zero, the first marking $(p,(-1)^\varepsilon q)$
+uniquely recovers the descended parameter by Lemma 11.1(b). The original first pair is balanced, so the choice bit must be zero,
+and Proposition 11.16 inverts the painting. Thus the weak support alone recovers $t$.
+In fact, the labeled residual weak support has exactly two points.
+See [weak support recovery](../../CombUnipotent/MYD/MixedACMResidual.lean)
+and [two-term support and the two GL choices](../../CombUnipotent/MYD/MixedACM.lean).
 
-**区分一般线性因子。** 设 $a$ 是单列 GL 涂色，$b(a)\in\{0,1\}$ 是底格决定的符号位。
-当 $d\le k$ 时，对任意依赖于 $t$ 的非零复数 $c(t)$，下列两个量共同决定 $(a,t)$。
+**Distinguishing the general linear factors.** Let $a$ be a single-column GL painting and $b(a)\in\{0,1\}$ the sign bit determined by the bottom box.
+When $d\le k$, for any nonzero complex number $c(t)$ depending on $t$, the following two quantities jointly determine $(a,t)$.
 
 $$
 \left(\operatorname{Ind}_k w(t),\quad c(t)(-1)^{k b(a)}\right).
 $$
 
-残余 BV 列高为 $(d,d)$，故 (9.34) 恰要求 $k\ge d$。
-固定列高和签名上的有符号诱导把非零循环送到非零循环，应用于差即可恢复 $w(t)$。
-再除以 $c(t)$，因 $k$ 为奇数就得到 GL 符号位。
-在同一残余标签上，两个 GL 选择给出相同的第一项和不同的第二项。
+The residual BV column heights are $(d,d)$, so (9.34) requires precisely $k\ge d$.
+Signed induction at fixed column heights and signature sends nonzero cycles to nonzero cycles, so applying it to differences recovers $w(t)$.
+Then dividing by $c(t)$ gives the GL sign bit since $k$ is odd.
+For the same residual label, the two GL choices give the same first term and different second terms.
 
-**整个表示包的结论有额外前提。** 需由 Construction 定理 2.3、5.2 及残余循环比较
-实现这些参数，由 (9.38) 给出弱循环。固定 $-I$ 的同一个中心提升，
-(2.6) 的固定 genuine 字符与残余中心值并入 $c(t)$。
-两个 GL 字符之商为 $\operatorname{sgn}\det$，在 $-I_k$ 上取 $(-1)^k$。
-按 §8.1，中心标量在分次和非零顶维等变丛上保留，因而强 AC 相等给出相同的中心值。
-在这些输入下，强 AC 单射。Lean 将这些外部输入列为定理
-`Metaplectic.packet` 的前提。
+**The conclusion for the entire representation packet has additional hypotheses.** Construction Theorems 2.3, 5.2 and the residual cycle comparison are needed
+to realize these parameters, and (9.38) gives the weak cycle. Fix the same central lift of $-I$,
+and absorb the fixed genuine character of (2.6) and the residual central value into $c(t)$.
+The quotient of the two GL characters is $\operatorname{sgn}\det$, which takes the value $(-1)^k$ on $-I_k$.
+By §8.1, the central scalar is preserved on the associated graded object and on nonzero top-dimensional equivariant bundles, so equal strong ACs give the same central value.
+Under these inputs, strong AC is injective. Lean lists these external inputs as hypotheses of the theorem
+`Metaplectic.packet`.
 
-**若 $k<d$，不能套用 (9.38)。** [旗标版本](../../CombUnipotent/MYD/MixedACMFlag.lean)
-对任意正奇数 $k$ 适用。它要求相同强 AC 给出相同的顶维波前支集，
-每个顶维点来自 $w(t)$ 中的一个残余轨道，而且每个残余轨道都在某个顶维点出现。
-最后一个条件对多项支集很重要。Construction 附录 A 定义 A.1、A.2 和定理 A.3
-给出所需的轨道诱导与正重数框架。将其识别为上述实旗标支撑是外部输入。
-此时逐点取中间商便恢复全部残余支集，中心字符论证不变。
-此处始终没有假设标记如何经过抛物诱导。
+**If $k<d$, (9.38) cannot be applied.** The [flag version](../../CombUnipotent/MYD/MixedACMFlag.lean)
+applies to every positive odd $k$. It requires that equal strong ACs give equal top-dimensional wavefront supports,
+that each top-dimensional point come from a residual orbit in $w(t)$, and that every residual orbit occur at some top-dimensional point.
+The last condition is important for supports with several terms. Construction Appendix A Definitions A.1, A.2 and Theorem A.3
+provide the required framework for orbit induction and positive multiplicities. Identifying this support with the real flag support above is an external input.
+Taking the middle quotient pointwise then recovers the entire residual support, and the central character argument remains unchanged.
+Throughout, no assumption is made about how markings pass through parabolic induction.
 
-## 一般混合的判断原则
+## Criteria for the general mixed case
 
-* **弱 AC 的相等类。** 由同一逐点恢复旗标的论证，不同残余实轨道的诱导顶维支持不交。坏 GL 的波前循环与符号无关。结合诱导的正整数系数，每个残余轨道的系数都可由一个诱导支持点读回（除以同一固定正整数）。所以弱 AC 相等当且仅当残余弱 AC 相等。对于固定实型，强 AC 单射可逐个弱纤维判断。
-* **扭转足以区分的条件。** 若一个弱纤维中任一对不同表示都相差一个分支字符，且该字符在至少一个重数一支持项的稳定子上非平凡，那么强 AC 分离这一对。理由是线丛张量非平凡字符后不等。若某字符在整个弱支持的每个稳定子上都平凡，且改变了表示，就必有强 AC 碰撞。两条都只需 (4.6)、(9.17) 和 §8.1 的扭转相容性。B、D 中奇数长度 $i$ 的正起始行看到 $\det_+^{(i+1)/2}\det_-^{(i-1)/2}$ 的奇偶贡献，负起始行交换两个指数。偶长度的 Levi 连通，不检测分支字符。
-* **一族有混合坏行的精确边界。** 保留表中 B、D 的紧好部分与 $n$，把坏行改为 $(k,k)$，$k>0$ 且 $k\equiv n\pmod2$。取 $O(n+k,k)$。残余恰有平凡和行列式两个表示，GL 也有两个，整个包四个。两侧分支字符在 $GL_k\times O(n)$ 上分别限制为 $(\operatorname{sgn}\det,\det)$ 与 $(\operatorname{sgn}\det,1)$，故它们在四个表示上自由传递。当 $k<n$ 时由 (9.36) 全部弱 AC 都是重数一的同一图，正起始长三行 $k$ 条、正起始长一行 $n-k$ 条。两个行列式限制在 $O(k)\times O(n-k)$ 上独立，强 AC 单射。当 $k\ge n$ 时，长三行 $n$ 条全正，另有长二行 $k-n$ 条平衡，$\det_+$ 在稳定子上平凡，强 AC 不单射。结论精确到 $k<n$ 当且仅当强 AC 单射。此处未使用强诱导公式。
-* **M 的一个充分条件。** 假定残余好包已由波前集区分，且坏部分恰为一对奇行 $k,k$。两个 GL 选择在 $-I_k$ 上取相反值。选定覆盖群中 $-I$ 的同一个中心提升，两个诱导表示的该中心字符相反。此中心在伴随空间上平凡，在非零 AC 上保留该特征值。因此强 AC 分离同一残余的两个选择。不同残余的分离由逐点旗标恢复给出。这里切勿把“残余强 AC 单射”替换为更强的“残余由波前集区分”而不加说明。
-* **容量限制。** 若固定弱纤维的所有项重数一，且相应稳定子只允许有限多个线丛，则该纤维大小不可超过各项允许的线丛数的乘积。若稳定子 Levi 含有 $\mathrm{GL}$ 因子，一般存在无限多个代数字符，不能仅据 (9.16) 宣称任意混合 AC 只有有限的标记选择。除非另证所有项 admissible，否则这个计数不能直接套用。四型反例特意使用无此问题的矩形轨道。
-* Construction (9.38) 给出弱 AC，并明确要求单个 GL 的一维延拓和 (9.34)。Counting Thm 2.20、Construction Thm 2.3 描述的是参数和表示。两者都没有给出任意混合的等变丛诱导法则。故不能直接把好部分的充分条件提升为任意混合的强 AC 单射，也不能把残余的强 AC 碰撞自动传上去。
+* **Equality classes of weak AC.** By the same pointwise flag recovery argument, the induced top-dimensional supports of distinct residual real orbits are disjoint. The wavefront cycle of the bad-parity GL factor is independent of the sign. Together with the positive integer coefficients of induction, this allows the coefficient of each residual orbit to be read off from a point of the induced support (by dividing by the same fixed positive integer). Thus weak ACs are equal if and only if the residual weak ACs are equal. For a fixed real form, injectivity of strong AC can be tested one weak fiber at a time.
+* **Conditions under which twisting suffices to distinguish representations.** If any two distinct representations in a weak fiber differ by a component character that is nontrivial on the stabilizer of at least one support term of multiplicity one, then strong AC separates the pair. This is because tensoring a line bundle with a nontrivial character changes it. If a character is trivial on every stabilizer throughout the weak support and changes the representation, a strong AC collision necessarily occurs. Both statements require only (4.6), (9.17) and compatibility with twisting in §8.1. In B and D, a row of odd length $i$ starting with a positive sign detects the parity contribution of $\det_+^{(i+1)/2}\det_-^{(i-1)/2}$, and a row starting with a negative sign interchanges the two exponents. The Levi for even lengths is connected and does not detect component characters.
+* **The exact boundary for a family with bad-parity rows in the mixed case.** Retain the compact good-parity part and $n$ for B and D in the table, and replace the bad-parity rows by $(k,k)$, with $k>0$ and $k\equiv n\pmod2$. Take $O(n+k,k)$. There are exactly two residual representations, the trivial and determinant representations, and two GL representations, giving four in the entire packet. The component characters on the two sides restrict to $(\operatorname{sgn}\det,\det)$ and $(\operatorname{sgn}\det,1)$ respectively on $GL_k\times O(n)$, so they act freely and transitively on the four representations. When $k<n$, by (9.36) all weak ACs are the same diagram with multiplicity one, with $k$ rows of length three starting with a positive sign and $n-k$ rows of length one starting with a positive sign. The restrictions of the two determinants to $O(k)\times O(n-k)$ are independent, and strong AC is injective. When $k\ge n$, all $n$ rows of length three start with a positive sign, and there are also $k-n$ balanced rows of length two. The character $\det_+$ is trivial on the stabilizer, and strong AC is not injective. The precise conclusion is that $k<n$ if and only if strong AC is injective. No strong induction formula is used here.
+* **A sufficient condition for M.** Assume that wavefront sets already distinguish the members of the residual good-parity packet and that the bad-parity part consists of exactly one pair of odd rows $k,k$. The two GL choices take opposite values on $-I_k$. Fixing the same central lift of $-I$ in the covering group, the two induced representations have opposite central character values there. This central element acts trivially on the adjoint space, and the eigenvalue is preserved on nonzero AC. Thus strong AC separates the two choices for the same residual representation. Pointwise flag recovery separates distinct residual representations. Here one must never replace “residual strong AC is injective” with the stronger “wavefront sets distinguish the residual representations” without explicitly saying so.
+* **Capacity bound.** If all terms in a fixed weak fiber have multiplicity one and the corresponding stabilizers allow only finitely many line bundles, the size of that fiber cannot exceed the product of the numbers of line bundles allowed for the individual terms. If the Levi of a stabilizer contains a $\mathrm{GL}$ factor, there are generally infinitely many algebraic characters, so (9.16) alone does not justify claiming that arbitrary mixed ACs have only finitely many choices of markings. This count cannot be applied directly unless all terms are separately proved admissible. The counterexamples in the four types deliberately use rectangular orbits that avoid this problem.
+* Construction (9.38) gives weak AC and explicitly requires a one-dimensional extension for a single GL factor and (9.34). Counting Thm 2.20 and Construction Thm 2.3 describe parameters and representations. Neither gives an induction rule for equivariant bundles in the arbitrary mixed case. Thus one cannot directly promote the sufficient condition for the good-parity part to injectivity of strong AC in the arbitrary mixed case, nor can one automatically propagate a residual strong AC collision through induction.
 
-## 紧残余正交族的核查细节
+## Verification details for the orthogonal family with compact residual group
 
-对于上面的 $O(n+k,k)$，(9.34) 中 $c_2=0$，所以任意 $k>0$ 都在范围内。按长度一、二、三列出的唯一带符号图为
+For $O(n+k,k)$ above, $c_2=0$ in (9.34), so every $k>0$ is in range. The unique signed diagram, listed by lengths one, two and three, is
 
 $$
   \big((n-k)_+,0\big),\qquad
@@ -120,12 +120,12 @@ $$
   \big(\min(n,k),0\big),\qquad t_+=\max(t,0).
 $$
 
-* $k<n$ 时，(9.36) 的截断必须取 $(n-k,0)$。长一、长三的稳定子 Levi 分别有 $\mathrm O(n-k,\mathbb C)$ 和 $\mathrm O(k,\mathbb C)$，能独立检测两侧行列式。
-* $k=n$ 时缺陷为零，只剩长三的正起始行，故只检测负侧行列式。
-* $k>n$ 时缺陷为正偶数，长二行各有 $(k-n)/2$ 条正、负起始，另有 $n$ 条长三正起始行。由 (9.6)–(9.8) 和 §9.3，新的稳定子 Levi 因子是 $\mathrm{GL}_{(k-n)/2}(\mathbb C)$，连通，故两个取值在 $\{\pm1\}$ 的分支字符在这里都平凡。任意初始线丛在这个因子上的代数字符可能非平凡，但沿整个扭转轨道恒定。加上长三正起始行只检测负侧行列式，得出正侧行列式固定强 AC。另一方面它在诱导参数上改变了 GL 符号位，因此改变表示。
+* When $k<n$, the truncation in (9.36) must be $(n-k,0)$. The Levi of the stabilizer has factors $\mathrm O(n-k,\mathbb C)$ and $\mathrm O(k,\mathbb C)$ for lengths one and three respectively, which can independently detect the determinants on the two sides.
+* When $k=n$, the defect is zero and only rows of length three starting with a positive sign remain, so only the determinant on the negative side is detected.
+* When $k>n$, the defect is a positive even number. Among the rows of length two, $(k-n)/2$ start with each of the positive and negative signs, and there are also $n$ rows of length three starting with a positive sign. By (9.6)–(9.8) and §9.3, the new Levi factor of the stabilizer is $\mathrm{GL}_{(k-n)/2}(\mathbb C)$, which is connected, so both component characters with values in $\{\pm1\}$ are trivial here. The algebraic character of any initial line bundle on this factor may be nontrivial, but it is constant along the entire twisting orbit. Together with the fact that rows of length three starting with a positive sign detect only the determinant on the negative side, this shows that the determinant on the positive side fixes strong AC. On the other hand, it changes the GL sign bit of the inducing parameter and hence changes the representation.
 
-这里的“初始线丛”来自 Prop 9.5 的弱循环公式和 §8.1 的正性。把这个线丛张量以分支字符即可得到整个扭转轨道。公式 (9.17) 只需用于核对各稳定子上字符的限制。这一步不将一般混合的等变线丛等同于 (9.16) 中的 admissible line。紧残余的两个表示由 Thm 5.3(b)、零轨道和稳定子 $\mathrm O(n,\mathbb C)$ 给出，GL 的两个表示由 Counting Thm 2.12 给出。分支字符可限制到 Levi 的极大紧子群 $\mathrm O(k)\times\mathrm O(n)$ 核对，$\mathrm O(k)$ 在正、负空间各出现一次。故分支位 $(a,b)$ 在 GL 和紧残余的字符位上作用为 $(a+b,a)$，加法模二。这是双射。Thm 2.3 保证它们恰好遍历全包。
+The “initial line bundle” here comes from the weak cycle formula of Prop 9.5 and positivity in §8.1. Tensoring this line bundle with component characters gives the entire twisting orbit. Formula (9.17) is needed only to check the restrictions of the characters to the individual stabilizers. This step does not identify a general mixed equivariant line bundle with an admissible line in (9.16). The two compact residual representations are given by Thm 5.3(b), the zero orbit and the stabilizer $\mathrm O(n,\mathbb C)$, and the two GL representations are given by Counting Thm 2.12. The component characters can be checked by restriction to the maximal compact subgroup $\mathrm O(k)\times\mathrm O(n)$ of the Levi, with $\mathrm O(k)$ occurring once in each of the positive and negative spaces. Thus the component bits $(a,b)$ act on the character bits of GL and the compact residual group by $(a+b,a)$, with addition modulo two. This is a bijection. Thm 2.3 ensures that they run through exactly the entire packet.
 
-一般形式的必要条件是所有表示的强循环在扭转作用下的稳定子与表示的稳定子相同。等变性自动给出一个方向。若任意两个同弱循环的表示都相差允许的扭转，稳定子相同也充分。若一个弱循环纤维含多个扭转轨道，还须另证轨道间无交，单独核对稳定子不够。
+The general necessary condition is that for every representation, the stabilizer of its strong cycle under twisting coincide with the stabilizer of the representation. Equivariance automatically gives one inclusion. If any two representations with the same weak cycle differ by an allowed twist, equality of stabilizers is also sufficient. If a weak cycle fiber contains several twisting orbits, one must also prove disjointness between the orbits. Checking stabilizers alone does not suffice.
 
-Lean 中 `MixedACTwist.lean` 证明稳定子判据、这一族的对偶输入、BV 形状、签名、弱诱导、Levi 位、单侧扭转以及轨道单射的精确界。`Compact.packet_iff` 的外部输入为参数与包的双射、扭转轨道的线丛解释和不同限制给出不同线丛。它不要求把整个标记循环空间嵌入所有强循环，只需在这一个扭转轨道上区分不同的限制。
+In Lean, `MixedACTwist.lean` proves the stabilizer criterion, the dual inputs for this family, the BV shape, the signature, weak induction, the Levi bits, one-sided twisting and the exact bound for orbit injectivity. The external inputs of `Compact.packet_iff` are a bijection between the parameters and the packet, the line bundle interpretation of the twisting orbit and the fact that distinct restrictions give distinct line bundles. It does not require embedding the entire space of marked cycles into the space of all strong cycles. It suffices to distinguish distinct restrictions on this single twisting orbit.

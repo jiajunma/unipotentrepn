@@ -1,82 +1,82 @@
-# 组合证明索引
+# Index of Combinatorial Proofs
 
-[带标签的蓝图](https://jiajunma.github.io/unipotentrepn/reader.html)将每条陈述链接到 Lean 声明。
-[证明范围](../../blueprint/src/chapters/status.tex)列出尚需引用的结果。
-两篇论文的页码和修正见[勘误](../../../papers/BMSZ_combinatorial_corrections.md)。
+The [labeled blueprint](https://jiajunma.github.io/unipotentrepn/reader.html) links each statement to a Lean declaration.
+The [scope of the proofs](../../blueprint/src/chapters/status.tex) lists the results that still need to be invoked.
+For page numbers and corrections to both papers, see the [errata](../../../papers/BMSZ_combinatorial_corrections.md).
 
-## 主定理和证明范围
+## Main Theorems and Scope of the Proofs
 
-| 位置 | 证明入口 |
+| Location | Proof entry points |
 |---|---|
-| JAMS (2.2) 和 Theorem 2.1 | [十类群逐项输入](../../CombUnipotent/Theory/PaperRow.lean)、[同构类商集](../../CombUnipotent/Theory/PaperClasses.lean)、[有限性、计数与任意表示上的正定形式](../../CombUnipotent/Theory/PaperTheorem.lean) |
-| JAMS §12.1 | [中心理想交与 Pfaffian](../../blueprint/src/chapters/central_ideals.tex)、[Proposition 12.1 的两个方向](../../blueprint/src/chapters/orthogonal_intertwiners.tex) |
-| JAMS 第 90 页 | [普通酉群的 weakly fair 定理与逐图实现](../../blueprint/src/chapters/type_a_columns.tex)、[单一签名和余群](../../CombUnipotent/Theory/TypeAPacketLocal.lean) |
-| JAMS §7–10 | [同一旗标上的波前诱导](../../blueprint/src/chapters/family_wavefront.tex)、[逐行退化主级数](../../CombUnipotent/Theory/FamilyNative.lean)、[逐次提升与积分估计](../../blueprint/src/chapters/induction_step.tex) |
+| JAMS (2.2) and Theorem 2.1 | [Inputs for each of the ten classes of groups](../../CombUnipotent/Theory/PaperRow.lean), [quotient by isomorphism](../../CombUnipotent/Theory/PaperClasses.lean), [finiteness, counting, and positive definite forms on arbitrary representations](../../CombUnipotent/Theory/PaperTheorem.lean) |
+| JAMS §12.1 | [Intersections of central ideals and the Pfaffian](../../blueprint/src/chapters/central_ideals.tex), [both directions of Proposition 12.1](../../blueprint/src/chapters/orthogonal_intertwiners.tex) |
+| JAMS p. 90 | [The weakly fair theorem for ordinary unitary groups and its realization for each diagram](../../blueprint/src/chapters/type_a_columns.tex), [a single signature and the residual group](../../CombUnipotent/Theory/TypeAPacketLocal.lean) |
+| JAMS §7–10 | [Wavefront induction on the same flag](../../blueprint/src/chapters/family_wavefront.tex), [degenerate principal series for each row](../../CombUnipotent/Theory/FamilyNative.lean), [successive lifts and integral estimates](../../blueprint/src/chapters/induction_step.tex) |
 
-以上主定理仍依赖[登记的经典结果](../../CombUnipotent/LocalAssumptions.lean)以及各行的模型与比较。
-例如混合宇称还需要把实际诱导表示的特征标与墙上取值联系起来。
+The main theorems above still depend on [registered classical results](../../CombUnipotent/LocalAssumptions.lean) and the models and comparisons for each row.
+For example, mixed parity also requires relating the character of the actual induced representation to its values on the wall.
 
-## 旧代码
+## Old Code
 
-[旧 Lean 代码核对表](lean_audit.md)分列旧版假设、证明缺口和现在使用的声明。
-[原程序核对表](program_audit.md)分列单选择、双标签、指定签名、空输入和辅助检查的结论。
-[原程序章](../../blueprint/src/chapters/original_programs.tex)给出对应的证明。
-其中[签名表与列串](program_audit.md#从列串到签名表)、[新旧标记何时相同](program_audit.md#原标记与勘误后的标记)和[直接下降的正确范围](program_audit.md#直接调用下降时的条件)可按函数查阅。
+The [old Lean code checklist](lean_audit.md) lists the old hypotheses, gaps in the proofs, and declarations currently in use separately.
+The [original program checklist](program_audit.md) lists the conclusions for a single selection, double labels, a specified signature, empty input, and auxiliary checks separately.
+The [chapter on the original programs](../../blueprint/src/chapters/original_programs.tex) gives the corresponding proofs.
+See [column words and signatures](program_audit.md#from-column-words-to-signature-tables), [original and corrected markings](program_audit.md#original-and-corrected-markings), and [the domain of direct descent](program_audit.md#conditions-for-calling-descent-directly) for the individual functions.
 
-## 实形式和幂零轨道
+## Real Forms and Nilpotent Orbits
 
-| 论文位置 | 证明入口 |
+| Location in the paper | Proof entry points |
 |---|---|
-| Construction §§4.1–4.3 | [型与 Cartan 算子的分类](../../CombUnipotent/Orbit/FormClassification.lean)、[Hom 上的符号](../../CombUnipotent/Classical/HoweTrace.lean)、[矩映射](../../blueprint/src/chapters/moment.tex) |
-| §9.1，(9.2)–(9.5) | [相容同态的存在性](../../CombUnipotent/Cayley/Realize.lean)、[紧群共轭唯一性](../../CombUnipotent/Cayley/Labels.lean)、[Kostant–Sekiguchi 对应](../../CombUnipotent/Cayley/Correspondence.lean) |
-| (9.8)–(9.12) 和引理 9.2 | [分次轨道分类](../../CombUnipotent/Moment/Classification.lean)、[同一复轨道内的逐行比较](../../CombUnipotent/Cayley/Fixed.lean)、[几何下降](../../CombUnipotent/Moment/Extract.lean) |
-| §9.6 和附录 A | [复轨道诱导](../../blueprint/src/chapters/complex_induction.tex)、[实轨道与重数](../../blueprint/src/chapters/real_induction.tex)、[开交条件与整数循环](../../CombUnipotent/Orbit/GeometricMap.lean) |
-| §12.2 | [三盒检验与张量约定](../../../papers/BMSZ_unitary_12_5.md)、[给定表示论输入后的结论](../../CombUnipotent/Unitary/Construction.lean) |
+| Construction §§4.1–4.3 | [Classification of forms and Cartan operators](../../CombUnipotent/Orbit/FormClassification.lean), [signs on Hom](../../CombUnipotent/Classical/HoweTrace.lean), [moment maps](../../blueprint/src/chapters/moment.tex) |
+| §9.1, (9.2)–(9.5) | [Existence of compatible homomorphisms](../../CombUnipotent/Cayley/Realize.lean), [uniqueness up to conjugation by the compact group](../../CombUnipotent/Cayley/Labels.lean), [Kostant–Sekiguchi correspondence](../../CombUnipotent/Cayley/Correspondence.lean) |
+| (9.8)–(9.12) and Lemma 9.2 | [Classification of graded orbits](../../CombUnipotent/Moment/Classification.lean), [row-by-row comparison within the same complex orbit](../../CombUnipotent/Cayley/Fixed.lean), [geometric descent](../../CombUnipotent/Moment/Extract.lean) |
+| §9.6 and Appendix A | [Induction of complex orbits](../../blueprint/src/chapters/complex_induction.tex), [real orbits and multiplicities](../../blueprint/src/chapters/real_induction.tex), [open intersection condition and integral cycles](../../CombUnipotent/Orbit/GeometricMap.lean) |
+| §12.2 | [Three-box test and tensor conventions](../../../papers/BMSZ_unitary_12_5.md), [conclusions given the representation-theoretic inputs](../../CombUnipotent/Unitary/Construction.lean) |
 
-在 (9.5) 中实侧代表为 $iE$。逐行公式取 $E$ 计算实侧的本原型，
-取 $X$ 计算分次侧的核与像的商。对所有相容同态，这两组重数相等。
-表示论中波前循环与弱关联循环的比较还要用 Schmid–Vilonen 定理。
+In (9.5), the representative on the real side is $iE$. The row-by-row formulas use $E$ to compute the primitive forms on the real side,
+and $X$ to compute the quotients of kernels by images on the graded side. These two sets of multiplicities agree for every compatible homomorphism.
+The representation-theoretic comparison of wavefront cycles and weak associated cycles also requires the Schmid–Vilonen theorem.
 
-## 计数
+## Counting
 
-| 主题 | 证明与源码 |
+| Topic | Proofs and source code |
 |---|---|
-| 定义 2.8、2.24 的逐层删除和每侧唯一性 | [原文绘色与 PBPSet 的等价](../../CombUnipotent/CountingProof/PaperPainting.lean) |
-| 引理 2.7、(6.14)–(6.19) 与 A 型计数 | [弦的奇偶](../../CombUnipotent/CountingProof/StringParity.lean)、[秩与相关性](../../CombUnipotent/CountingProof/AConditionsRank.lean)、[合法输入与非零判据](../../CombUnipotent/CountingProof/AConditionsCount.lean) |
-| 定义 8.5、引理 9.2 与命题 9.3 | [点图条件的必要性](../../CombUnipotent/CountingProof/RawCountExact.lean)、[逐签名误差](../../CombUnipotent/CountingProof/PaperOvercount.lean)、[由长度和标记恢复块](../../CombUnipotent/CountingProof/BlockSignsInduction.lean) |
-| 任意选择的 M 型符号 | [两种首对与错读标签的纤维](../../CombUnipotent/CountingProof/SelectedTagPairs.lean) |
-| 命题 8.2 的 D 型诱导子群 | [稳定子与重数](../../blueprint/src/chapters/branching.tex)、[独立的签名递推](../../CombUnipotent/CountingProof/SplitZero.lean) |
-| 命题 8.1–8.2 的 Cartan 代表 | [矩阵计算](../../blueprint/src/chapters/matrix_orbits.tex)、[整根系及双陪集](../../blueprint/src/chapters/integral_cartans.tex)、[代表系假设的准确范围](../../CombUnipotent/Cartans/RepresentativeIff.lean) |
-| 命题 10.2 与引理 10.3 | [任意选择集](../../blueprint/src/chapters/pair_shift.tex)、[C 型首列](lemma_10_3_C.md)、[M 型首列](lemma_10_3_M_shape_shifting.md) |
-| 命题 10.8–10.10 的下降与恢复 | [任意选择下的像与原像](../../blueprint/src/chapters/selected_descent.tex)、[端点规则的完整行长判据](../../CombUnipotent/MYD/EndpointShapeTail.lean) |
-| 命题 10.11 的逐系数修订 | [原始对判据](../../CombUnipotent/CountingProof/PrintedRecurrence.lean)、[平移唯一性](../../CombUnipotent/CountingProof/ShiftRigidity.lean)、[迭代公式](../../CombUnipotent/CountingProof/CMPrimitiveIteration.lean) |
-| 命题 10.12 | [按签名和尾类分解下降像](../../CombUnipotent/CountingProof/CMPrimitive.lean) |
-| 命题 10.11 的 B 型平衡步 | [双下降纤维](B_balanced_fiber_structure.md)、[按标签合并](balanced_double_descent_theorem.md) |
-| 命题 10.11 的 D 型平衡步 | [单格交换](../swap_b0_cell_detailed.md)、[RC 纤维合并](../RC_aggregate_detailed.md)、[总数递推](../card_PBPSet_D_balanced_step_proof.md) |
-| 各型计数与签名 | [基数](../../blueprint/src/chapters/counting.tex)、[签名系数](../../blueprint/src/chapters/signature_counts.tex)、[四元数情形](../../blueprint/src/chapters/quaternionic.tex) |
+| Layer-by-layer deletion and uniqueness on each side in Definitions 2.8 and 2.24 | [Equivalence between painting in the paper and PBPSet](../../CombUnipotent/CountingProof/PaperPainting.lean) |
+| Lemma 2.7, (6.14)–(6.19), and type A counting | [Parity of strings](../../CombUnipotent/CountingProof/StringParity.lean), [rank and relevance](../../CombUnipotent/CountingProof/AConditionsRank.lean), [valid inputs and the nonzero criterion](../../CombUnipotent/CountingProof/AConditionsCount.lean) |
+| Definition 8.5, Lemma 9.2, and Proposition 9.3 | [Necessity of the dot diagram condition](../../CombUnipotent/CountingProof/RawCountExact.lean), [error by signature](../../CombUnipotent/CountingProof/PaperOvercount.lean), [recovery of blocks from lengths and markings](../../CombUnipotent/CountingProof/BlockSignsInduction.lean) |
+| Type M signs for arbitrary selections | [The two kinds of first pairs and the fibers of misread labels](../../CombUnipotent/CountingProof/SelectedTagPairs.lean) |
+| Type D inducing subgroup in Proposition 8.2 | [Stabilizers and multiplicities](../../blueprint/src/chapters/branching.tex), [independent signature recurrence](../../CombUnipotent/CountingProof/SplitZero.lean) |
+| Cartan representatives in Propositions 8.1–8.2 | [Matrix calculations](../../blueprint/src/chapters/matrix_orbits.tex), [integral root systems and double cosets](../../blueprint/src/chapters/integral_cartans.tex), [precise scope of the hypothesis on the system of representatives](../../CombUnipotent/Cartans/RepresentativeIff.lean) |
+| Proposition 10.2 and Lemma 10.3 | [Arbitrary selection sets](../../blueprint/src/chapters/pair_shift.tex), [first column in type C](lemma_10_3_C.md), [first column in type M](lemma_10_3_M_shape_shifting.md) |
+| Descent and recovery in Propositions 10.8–10.10 | [Images and preimages for arbitrary selections](../../blueprint/src/chapters/selected_descent.tex), [complete row-length criterion for the endpoint rule](../../CombUnipotent/MYD/EndpointShapeTail.lean) |
+| Coefficientwise correction to Proposition 10.11 | [Primitive pair criterion](../../CombUnipotent/CountingProof/PrintedRecurrence.lean), [uniqueness of the shift](../../CombUnipotent/CountingProof/ShiftRigidity.lean), [iteration formula](../../CombUnipotent/CountingProof/CMPrimitiveIteration.lean) |
+| Proposition 10.12 | [Decomposition of the descent image by signature and tail class](../../CombUnipotent/CountingProof/CMPrimitive.lean) |
+| Type B balanced step in Proposition 10.11 | [Double descent fibers](B_balanced_fiber_structure.md), [aggregation by label](balanced_double_descent_theorem.md) |
+| Type D balanced step in Proposition 10.11 | [Single-cell swap](../swap_b0_cell_detailed.md), [aggregation of RC fibers](../RC_aggregate_detailed.md), [recurrence for the total count](../card_PBPSet_D_balanced_step_proof.md) |
+| Counts and signatures for each type | [Cardinalities](../../blueprint/src/chapters/counting.tex), [signature coefficients](../../blueprint/src/chapters/signature_counts.tex), [quaternionic cases](../../blueprint/src/chapters/quaternionic.tex) |
 
-从实际逐格涂色查起，可依次阅读 [A 型盒函数](../../CombUnipotent/CountingProof/APaper.lean)、[坏部分](../../CombUnipotent/CountingProof/BadPaper.lean)、[星型](../../CombUnipotent/CountingProof/QuaternionicPaperInput.lean)、[六型与两种形状](../../CombUnipotent/CountingProof/PaperFamily.lean)和[两个计数入口](../../CombUnipotent/CountingProof/PaperCount.lean)。
-[逐签名误差](../../CombUnipotent/CountingProof/PaperOvercount.lean)给出遗漏共同圆点的后果。
-[复群 §2.9](../../CombUnipotent/CountingProof/APaperComplex.lean)按每个复轨道计数。
+To start with the actual cell-by-cell painting, read [type A box functions](../../CombUnipotent/CountingProof/APaper.lean), [the bad parity part](../../CombUnipotent/CountingProof/BadPaper.lean), [starred types](../../CombUnipotent/CountingProof/QuaternionicPaperInput.lean), [six types and two shapes](../../CombUnipotent/CountingProof/PaperFamily.lean), and [two counting entry points](../../CombUnipotent/CountingProof/PaperCount.lean) in order.
+[Error by signature](../../CombUnipotent/CountingProof/PaperOvercount.lean) gives the consequences of omitting the common dots.
+[Complex groups §2.9](../../CombUnipotent/CountingProof/APaperComplex.lean) gives the count for each complex orbit.
 
-[有限性说明](../pitfalls_fintype.md)补充了 Lean 中按形状构造有限类型的方法。
+The [note on finiteness](../pitfalls_fintype.md) provides additional details on constructing finite types by shape in Lean.
 
-## 伴随循环
+## Associated Cycles
 
-[完整 AC 何时能恢复参数](ac_injectivity.md)给出好奇偶六型的行长充要条件、碰撞构造和固定签名判定。
-[只比较特殊涂色的判据](ac_injectivity.md#只比较特殊涂色的固定签名判据)给出逐项解码和固定签名的[可执行核验](../../CombUnipotent/MYD/ChoiceReport.lean)。
+[When the full AC determines the parameter](ac_injectivity.md) gives necessary and sufficient conditions on row lengths, constructions of collisions, and a fixed-signature test for the six types of good parity.
+The [criterion using only special paintings](ac_injectivity.md#a-fixed-signature-criterion-comparing-only-special-paintings) gives a termwise decoding and an [executable check](../../CombUnipotent/MYD/ChoiceReport.lean) at a fixed signature.
 
-- [统一标记图](../../CombUnipotent/MYD/StarMarkLabels.lean)、[逐签名判定](../../CombUnipotent/MYD/FixedACReport.lean)和[表示包所需的外部输入](../../CombUnipotent/MYD/ACUniformPacket.lean)
-- [第 9 节的截断、增广、扭转与提升](../../blueprint/src/chapters/nonvanishing.tex)、[第 10 节的复合提升](../../blueprint/src/chapters/matching.tex)和[星型正缺陷修订](../../CombUnipotent/MYD/StarMarkErratum.lean)
-- [首对选择方块](../../CombUnipotent/MYD/FirstPrimitiveSquare.lean)、[平衡提升](../../CombUnipotent/MYD/BalancedTheta.lean)和[(11.33) 的支撑与恢复](../../CombUnipotent/MYD/CMDescentTotalRecovery.lean)
+- [Unified marked diagrams](../../CombUnipotent/MYD/StarMarkLabels.lean), [test for each signature](../../CombUnipotent/MYD/FixedACReport.lean), and [external inputs required for representation packets](../../CombUnipotent/MYD/ACUniformPacket.lean)
+- [Truncation, augmentation, twisting, and lifting in Section 9](../../blueprint/src/chapters/nonvanishing.tex), [composite lifts in Section 10](../../blueprint/src/chapters/matching.tex), and [correction for positive defect in starred types](../../CombUnipotent/MYD/StarMarkErratum.lean)
+- [First-pair selection square](../../CombUnipotent/MYD/FirstPrimitiveSquare.lean), [balanced lifting](../../CombUnipotent/MYD/BalancedTheta.lean), and [support and recovery in (11.33)](../../CombUnipotent/MYD/CMDescentTotalRecovery.lean)
 
-[混合奇偶、扭转和强 AC](mixed_ac.md)给出普通型的碰撞族及紧剩余正交族的精确分界。
+[Mixed parity, twisting, and strong AC](mixed_ac.md) gives families of collisions for ordinary types and the precise boundary for orthogonal families with compact residual group.
 
-[第 11 节索引](BMSZ_section11.md)给出论文与 Lean 定义的对应关系。
+The [Section 11 index](BMSZ_section11.md) gives the correspondence between the paper and the Lean definitions.
 
-- [固定实形式上的基数](../../CombUnipotent/MYD/FixedFormCount.lean)、[直接标记图计数](../../CombUnipotent/MYD/MarkedCountFull.lean)与[逐轨道计数](../../CombUnipotent/MYD/MarkedProductFibre.lean)
-- [引理 11.10 的四行条件](../../CombUnipotent/MYD/TailRecovery.lean)、[恢复充要条件](../../CombUnipotent/MYD/SharpTailRecovery.lean)与[正负截断两族构造](../../CombUnipotent/MYD/RepeatedRows.lean)
-- [递归算法](../../blueprint/src/chapters/algorithm.tex)与[引理 11.1 的首项及符号双射](lemma_11_1_proof.md)
-- [完整尾列](../../blueprint/src/chapters/tail.tex)与[双下降恢复](../../blueprint/src/chapters/recovery.tex)
-- [两步公式](../../blueprint/src/chapters/lemma_11_5.tex)与[非消失](../../blueprint/src/chapters/nonvanishing.tex)
-- [引理 11.9 与交叉情形](../../blueprint/src/chapters/quasi.tex)和[单射及双射的条件](../../blueprint/src/chapters/main_bijection.tex)
+- [Cardinality for a fixed real form](../../CombUnipotent/MYD/FixedFormCount.lean), [direct count of marked diagrams](../../CombUnipotent/MYD/MarkedCountFull.lean), and [count for each orbit](../../CombUnipotent/MYD/MarkedProductFibre.lean)
+- [Four-row condition in Lemma 11.10](../../CombUnipotent/MYD/TailRecovery.lean), [necessary and sufficient conditions for recovery](../../CombUnipotent/MYD/SharpTailRecovery.lean), and [construction of the two families for positive and negative truncation](../../CombUnipotent/MYD/RepeatedRows.lean)
+- [Recursive algorithm](../../blueprint/src/chapters/algorithm.tex) and [first term and sign bijection in Lemma 11.1](lemma_11_1_proof.md)
+- [Full sequence of tail columns](../../blueprint/src/chapters/tail.tex) and [recovery from double descent](../../blueprint/src/chapters/recovery.tex)
+- [Two-step formulas](../../blueprint/src/chapters/lemma_11_5.tex) and [nonvanishing](../../blueprint/src/chapters/nonvanishing.tex)
+- [Lemma 11.9 and the crossing case](../../blueprint/src/chapters/quasi.tex) and [conditions for injectivity and bijectivity](../../blueprint/src/chapters/main_bijection.tex)
