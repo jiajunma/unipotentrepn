@@ -2390,6 +2390,10 @@ import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
 import CombUnipotent.Theory.JAMSNativeComplexification
+import CombUnipotent.Theory.JAMSNativeColumnLaws
+import CombUnipotent.Theory.JAMSNativeColumns
+import CombUnipotent.Theory.JAMSNativeRealAction
+import CombUnipotent.Theory.JAMSNativeVelocities
 import CombUnipotent.Theory.JAMSNativeOperator
 import CombUnipotent.Theory.JAMSNativeTangent
 import CombUnipotent.Theory.JAMSRealFormParts
