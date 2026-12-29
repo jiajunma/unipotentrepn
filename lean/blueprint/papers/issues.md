@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 131 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 136 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -178,6 +178,11 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | DJE | P1 | [#100](https://github.com/jiajunma/unipotentrepn/issues/100) | Realize all adjoint finite endomorphisms of ordinary Verma modules | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
 | TFV | P1 | [#101](https://github.com/jiajunma/unipotentrepn/issues/101) | Construct the actual Verma filtration of a tensor product | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
 | EXF | P1 | [#102](https://github.com/jiajunma/unipotentrepn/issues/102) | Find a finite tensor with one weight contributing to translation onto a wall | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
+| GIN | P1 | [#140](https://github.com/jiajunma/unipotentrepn/issues/140) | Obtain one nilpotent coadjoint orbit from a primitive central quotient | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
+| LSL | P1 | [#141](https://github.com/jiajunma/unipotentrepn/issues/141) | Establish dimension and separation for the orbital slices of a reductive flag | — |
+| CYG | P1 | [#142](https://github.com/jiajunma/unipotentrepn/issues/142) | Bound the size of a cyclic filtration by the dimension of its graded support | — |
+| LOW | P1 | [#143](https://github.com/jiajunma/unipotentrepn/issues/143) | Span a highest weight cyclic module by words in the negative root directions | — |
+| AHT | P1 | [#144](https://github.com/jiajunma/unipotentrepn/issues/144) | Bound iterated commutators with negative roots linearly in the PBW degree | — |
 
 ## Real Howe duality
 
