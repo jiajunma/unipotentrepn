@@ -49,17 +49,15 @@ theorem Flag.Roots.Lattice.auxiliary_two (Q : R.Lattice) (lam : B.Weight)
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
     [A : BMSZ.LocalAssumptions.RootAndCentre R]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z]
     {M : J → Fibre D.U} (U : Products T M)
     {q p : Q.Q} {s : Finset Q.Q}
 
-include Top in
 theorem dominant_test [Fintype (Q.stabilizer lam)] (hs : Points lam q s)
     (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
     (x : Coh (U.system c.χ lam)) :
     Z.testAt c lam (q := q) U (hs.index 1) x = x := by
   rw [testAt,Finset.sum_eq_single 1]
-  · simp only [pointLabel,Points.index,(Q.action lam).one,Top.top _ hr hd,
+  · simp only [pointLabel,Points.index,(Q.action lam).one,Z.top_column _ hr hd,
       ite_true,Nat.cast_one,one_smul,map_one,one_apply_eq_self]
   · intro g _ hg
     have hn : lam + ((Q.action lam).act g q).val ≠ lam + q.val := by
@@ -68,14 +66,14 @@ theorem dominant_test [Fintype (Q.stabilizer lam)] (hs : Points lam q s)
       apply Q.free lam R.root_geometry hr
       simp only [(Q.action lam).one]
       exact Subtype.ext (add_left_cancel e)
-    simp only [pointLabel,Points.index,(Q.action lam).one,Top.top _ hr hd,
+    simp only [pointLabel,Points.index,(Q.action lam).one,Z.top_column _ hr hd,
       ite_eq_right hn,Nat.cast_zero,zero_smul]
   · simp
 
 variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
 
-include Top H N in
+include H N in
 theorem dominant_value (hs : Points lam q s) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))

@@ -1,5 +1,6 @@
 import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.Tally
+import CombUnipotent.Annihilator.TopProof
 
 /-!
 # Reading the projective multiplicities on a single Verma column
@@ -61,14 +62,14 @@ theorem verma_points (hs : Points lam q s) (z : s) :
     sum_over_labels _ _ hi _ hx
 
 omit A H in
-theorem top_read [E : BMSZ.LocalAssumptions.VermaTop Z] (η : B.Weight)
+theorem top_read (η : B.Weight)
     (hr : R.RegularWeight η) (hd : R.DominantWeight η) (ξ : B.Weight) :
     (irrBasis I).coord (Z.label η) (Z.verma ξ) = if ξ = η then 1 else 0 := by
-  rw [verma,classOf,Basis.coord_apply,counted,E.top η hr hd ξ]
+  rw [verma,classOf,Basis.coord_apply,counted,Z.top_column η hr hd ξ]
   split <;> simp
 
 omit A in
-theorem weight_entry [E : BMSZ.LocalAssumptions.VermaTop Z] (p z : Q.Q)
+theorem weight_entry (p z : Q.Q)
     (hr : R.RegularWeight (lam+p.val)) (hd : R.DominantWeight (lam+p.val)) (f : T.F) :
     (irrBasis I).coord (Z.label (lam+p.val)) (P.tensor f (Z.verma (lam+z.val))) =
       ((T.weights f).count (p-z) : ℂ) := by
@@ -83,7 +84,7 @@ theorem weight_entry [E : BMSZ.LocalAssumptions.VermaTop Z] (p z : Q.Q)
 include c in
 /-- The multiplicity matrix of projected tensors times the transpose
 of the direct Verma matrix gives the tensor weight counts. -/
-theorem tensor_column [E : BMSZ.LocalAssumptions.VermaTop Z] (hs : Points lam q s)
+theorem tensor_column (hs : Points lam q s)
     (p : Q.Q) (hr : R.RegularWeight (lam+p.val)) (hd : R.DominantWeight (lam+p.val))
     (f : T.F) (z : s) :
     ((T.weights f).count (p-z.val) : ℂ) =

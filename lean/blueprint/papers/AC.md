@@ -2,6 +2,8 @@
 
 [Proof tasks](https://github.com/jiajunma/unipotentrepn/issues/16) · [Step index](ac_steps.tsv) · [Lean modules](../../CombUnipotent/AC) · [Concordance](entries.tsv) · [Verification ledger](VERIFICATION.md)
 
+The [AC proof companion](ac/README.md) follows the normalized induction in §9.6 through two specializations. It uses the individual orbit classes of AC06 and the full source Levi extension of [#241](https://github.com/jiajunma/unipotentrepn/issues/241).
+
 The comparison in [JAMS §§8 and 10](https://doi.org/10.1090/jams/1082) has three distinct maps. For a source Harish-Chandra module $M$ choose a good filtration $F$. In the algebraic polynomial realization construct the first arrow
 $$
 \Theta_c(\operatorname{gr}_F M)\twoheadrightarrow
