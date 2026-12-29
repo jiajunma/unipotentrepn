@@ -4069,3 +4069,85 @@ providing the individual powers at the prescribed parameter.
   argument applies. Exchanging the point and the two variables
   gives the last assertion.
 \end{proof}
+
+\subsection{Generating on both axes from one compact enlargement}
+
+\begin{lemma}[A graded block on a coordinate line]
+  \label{lem:hw_unit_point}
+  \lean{BMSZ.Theory.LeviExtension.Columns.project, BMSZ.Theory.LeviExtension.Columns.Coordinates, BMSZ.Theory.LeviExtension.Columns.symbol_coordinates, BMSZ.Theory.LeviExtension.Columns.inducing_coordinates, BMSZ.Theory.LeviExtension.Columns.Coordinates.nonzero, BMSZ.Theory.LeviExtension.Columns.Coordinates.divides, BMSZ.Theory.LeviExtension.Columns.project_homogeneous, BMSZ.Theory.LeviExtension.Columns.project_component, BMSZ.Theory.LeviExtension.Columns.common_degree, BMSZ.Theory.LeviExtension.Columns.basis_lift, BMSZ.Theory.LeviExtension.Columns.FullAt, BMSZ.Theory.LeviExtension.Columns.full_saturation, BMSZ.Theory.LeviExtension.Columns.point_iff, BMSZ.Theory.LeviExtension.Columns.point_surjective, BMSZ.Theory.LeviExtension.Columns.axes_of_points}
+  \leanok
+  In a finite shifted polynomial block let $A$ be a graded
+  submodule. Let $u$ be one of $s,t$ and $v$ the other. The
+  image of $A$ at $u=1,v=0$ is the entire vector space if and
+  only if $A/vA\longrightarrow M/vM$ is surjective after
+  inverting $u$. This includes the empty block.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_axes,thm:hw_free_blocks}
+  \leanok
+  For a lift $y$ of a basis vector, multiply its degree $k$
+  component by $u^{N-k}$ for a common $N$ and add. The resulting
+  $z$ belongs to $A$. If $\rho$ substitutes zero for $v$ and
+  fixes $u$, then
+  \[
+       u^{r_j}\rho(z_j)=u^N y_j\big|_{u=1,v=0}.
+  \]
+  Cancel the nonzero power in every off-diagonal coordinate.
+  For the $i$th basis vector, $u^{r_i}z$ is now $u^N e_i$
+  modulo $v$. Thus the saturation of $A+vM$ by $u$ contains
+  every basis vector. This is generation on the punctured
+  axis. Conversely lift a power multiple modulo $v$ and evaluate.
+\end{proof}
+
+\begin{lemma}[Adjoining homogeneous lifts]
+  \label{lem:hw_enlargement}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.finite_lifts, BMSZ.Theory.LeviExtension.CompactLift.stages_le, BMSZ.Theory.LeviExtension.CompactLift.range_top, BMSZ.Theory.LeviExtension.CompactLift.Preserves, BMSZ.Theory.LeviExtension.CompactLift.enlarge, BMSZ.Theory.LeviExtension.CompactLift.original_le, BMSZ.Theory.LeviExtension.CompactLift.lifts_mem, BMSZ.Theory.LeviExtension.CompactLift.enlarged_stable, BMSZ.Theory.LeviExtension.CompactLift.enlarge_le, BMSZ.Theory.LeviExtension.CompactLift.enlarge_twice, BMSZ.Theory.LeviExtension.CompactLift.homogeneous, BMSZ.Theory.LeviExtension.CompactLift.Graded, BMSZ.Theory.LeviExtension.CompactLift.Raises, BMSZ.Theory.LeviExtension.CompactLift.raised, BMSZ.Theory.LeviExtension.CompactLift.scalar_pieces, BMSZ.Theory.LeviExtension.CompactLift.graded_enlarge, BMSZ.Theory.LeviExtension.CompactLift.block_graded, BMSZ.Theory.LeviExtension.CompactLift.enlarged_onto, BMSZ.Theory.LeviExtension.CompactLift.full_block}
+  \leanok
+  Suppose a two-parameter module $Y$ is spanned over $\mathbf C$
+  by homogeneous elements. The parameters and scaled Lie
+  operators raise degree by one. Evaluation $e:Y\to I$ at
+  $(1,0)$ is onto and intertwines the scaled Lie action with
+  the given infinitesimal action on $I$. Suppose a finite compact
+  space generates $I$. For any graded lattice $A\subset Y$
+  there is a finite set $T$ of homogeneous lifts such that the
+  smallest operator-stable coefficient submodule containing
+  $A$ and $T$ is graded and evaluates onto $I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the compact space by a linear section and cover its
+  finite generating set by the span of finitely many homogeneous
+  vectors. Evaluation of the enlargement contains every stage
+  generated from that compact space, by induction on the number
+  of Lie letters. For the grading consider the subspace of
+  vectors all of whose degree components belong to the enlargement.
+  It contains the initial lattice and the lifts, and is stable
+  under the scaled operators and both variables. Polynomial
+  induction and minimality give the result.
+\end{proof}
+
+\begin{theorem}[Simultaneous identifications after lifting]
+  \label{thm:hw_lifted_axes}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.Both, BMSZ.Theory.LeviExtension.CompactLift.block_axes, BMSZ.Theory.LeviExtension.ParameterLattice.block_at_symbol, BMSZ.Theory.LeviExtension.ParameterLattice.axes_of_lifts}
+  \leanok
+  Use the lattice and constant sections of the singular fibre
+  calculation. Suppose the compact coefficient projections on $Y$
+  respect the degree components, evaluate at $(1,0)$ as the
+  surjective coordinates of $I$, and cover the constant sections
+  in the given free blocks at $(1,z)$. Assume the projected initial
+  lattice at $(1,z)$ lies in the smaller local lattice and fills
+  each block at $(0,1)$. Under the preceding action and evaluation
+  hypotheses $I$ has finite length, and one homogeneous enlargement
+  gives both punctured isomorphisms for every projection.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_unit_point,lem:hw_enlargement,thm:hw_free_blocks}
+  \leanok
+  The first point gives the required surjectivity on the
+  punctured symbol. Specialization gives finite length and a
+  finite compact generating space. Lift once on the entire
+  module. Projection to any block now fills the other point by
+  compatibility with evaluation. The projections of the two
+  lattices are graded. Apply the coordinate-line lemma twice and
+  the two axis identifications for the same enlargement.
+\end{proof}

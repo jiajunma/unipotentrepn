@@ -113,6 +113,16 @@ import CombUnipotent.LeviExtension.AxisCriterion
 import CombUnipotent.LeviExtension.ColumnPieces
 import CombUnipotent.LeviExtension.ColumnExtraction
 import CombUnipotent.LeviExtension.LatticeFreeBlocks
+import CombUnipotent.LeviExtension.AxisRetraction
+import CombUnipotent.LeviExtension.AxisLift
+import CombUnipotent.LeviExtension.AxisPoint
+import CombUnipotent.LeviExtension.LatticePoints
+import CombUnipotent.LeviExtension.LiftStages
+import CombUnipotent.LeviExtension.LiftHull
+import CombUnipotent.LeviExtension.LiftGrading
+import CombUnipotent.LeviExtension.LiftProjection
+import CombUnipotent.LeviExtension.LiftAxes
+import CombUnipotent.LeviExtension.LatticeLifts
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion

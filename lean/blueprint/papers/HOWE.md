@@ -1915,3 +1915,59 @@ generation on the two axes still need to be constructed for
 The equivariant class calculation in
 [#336](https://github.com/jiajunma/unipotentrepn/issues/336)
 is a separate step.
+
+### HW73. Generation at the two unit points
+
+Write $(u,v)$ for the surviving and transverse parameters in
+either order. [Substitution on the axis](../../CombUnipotent/LeviExtension/AxisRetraction.lean)
+sets $v=0$ and fixes $u$. Every polynomial differs from its
+substitution by a multiple of $v$. On a homogeneous input of
+degree $d$ the result is $u^d$ times its value at the unit point.
+
+[Raise the pieces](../../CombUnipotent/LeviExtension/AxisLift.lean)
+of any lift of the $i$th coordinate vector to a common degree $N$
+by multiplying by powers of $u$. In row $j$, multiplying the
+result by $u^{r_j}$ and restricting to the axis gives
+$u^N\delta_{ij}$. Cancel on the zero coordinates. Multiplication
+of the whole vector by $u^{r_i}$ now gives a lift of $u^N e_i$
+modulo the transverse variable.
+[The saturation](../../CombUnipotent/LeviExtension/AxisPoint.lean)
+therefore contains every basis vector of the block, including
+the vacuous case of a zero block. This gives
+[both identifications](../../CombUnipotent/LeviExtension/LatticePoints.lean)
+from the two point conditions.
+
+### HW74. A graded enlargement by finitely many lifts
+
+[Lift a finite compact generating space](../../CombUnipotent/LeviExtension/LiftStages.lean)
+by a linear section and express its basis vectors using a finite
+set of available homogeneous elements. Adjoin them to the initial
+lattice, taking the [smallest stable submodule](../../CombUnipotent/LeviExtension/LiftHull.lean)
+over the full polynomial ring. A second such enlargement is the
+same as adjoining the union of the two sets of lifts.
+[The grading](../../CombUnipotent/LeviExtension/LiftGrading.lean)
+is preserved because both parameters and the scaled Lie operators
+raise degree by one. At $(1,0)$ the image of the new lattice
+contains every stage of the inducing module. It therefore
+[fills every compact coordinate space](../../CombUnipotent/LeviExtension/LiftProjection.lean)
+as soon as the projections commute with evaluation.
+
+### HW75. One lattice on the two axes
+
+[The projection argument](../../CombUnipotent/LeviExtension/LiftAxes.lean)
+and [axes_of_lifts](../../CombUnipotent/LeviExtension/LatticeLifts.lean)
+use the same enlargement for all blocks. Begin with surjectivity
+of the initial lattice at the semisimple point $(0,1)$.
+HW72 and HW73 give a finite compact generating space at the
+inducing parameter. HW74 gives the other point condition at
+$(1,0)$ for the enlarged lattice. The result gives both localized
+isomorphisms and finite length of the inducing fibre.
+This completes the implications of
+[#510](https://github.com/jiajunma/unipotentrepn/issues/510).
+Generation at the first point, evaluation, the differential,
+the compact blocks with their coordinate maps, and the initial
+graded lattice are required from
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+The action of the full compact group and finiteness over
+the algebra of RS20 are tracked in
+[#524](https://github.com/jiajunma/unipotentrepn/issues/524).
