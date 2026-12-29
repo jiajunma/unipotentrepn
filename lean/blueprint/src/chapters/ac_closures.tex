@@ -1,0 +1,103 @@
+\chapter{Full orbit closures for the geometric comparison}
+\label{chap:ac_closures}
+
+The target space $W$ has form $P$ and the source $V$ has form $Q$ of
+the opposite sign. The domain here is the entire $\mathrm{Hom}(W,V)$.
+Use the full complex groups even when a very even stratum splits for the
+special orthogonal group. See Issues 16, 39, 51 and 52.
+
+\begin{definition}[The two closure questions]
+  \label{def:ac_closure}
+  \lean{BMSZ.AC.rankLocus, BMSZ.AC.ClosureOrder, BMSZ.AC.Rows.Degenerations}
+  \lean{BMSZ.AC.Rows.Change, BMSZ.AC.Rows.step, BMSZ.AC.Rows.allowed, BMSZ.AC.Rows.stratum}
+  \lean{BMSZ.LocalAssumptions.SkewDegenerations}
+  \leanok
+  For a column list $c$ let $r_j(c)=\sum_{i>j}c_i$, with columns
+  numbered from one. The rank locus consists of skew $x$ with
+  $\mathrm{rank}(x^j)\le r_j(c)$ for all $j\ge0$. The open problem
+  is containment in the Zariski closure of the stratum of equality,
+  assuming the latter stratum occurs. The scoped geometric input
+  asks for this specialization for a single allowed change of rows.
+\end{definition}
+
+\begin{theorem}[Dominance chains for both form signs]
+  \label{thm:ac_generation}
+  \lean{Nat.Partition.CPartition.isCMove_of_covBy, Nat.Partition.BDPartition.isBDMove_of_covBy}
+  \lean{BMSZ.AC.Rows.Generation, BMSZ.AC.Rows.generation, BMSZ.AC.Rows.admissible}
+  \lean{BMSZ.AC.Rows.area_le, BMSZ.AC.Rows.area_eq, BMSZ.AC.Rows.prefix_le}
+  \leanok
+  \uses{def:ac_closure}
+  For allowed partitions the power rank inequalities give a finite
+  chain of allowed row changes. The assertion includes dimension zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The sum of the first $k$ rows equals
+  $\min_j(kj+r_j(c))$. Equality is attained when $j$ counts the
+  columns of height strictly greater than $k$. Apply the two
+  cover implications ported from sun123zxy's classical dominance
+  library, revision \texttt{e67911d}, on the finite subtype of
+  partitions with the required parity. Only the direction from
+  covers to moves is used. See the attribution in
+  \texttt{CombUnipotent/ClassicalDominance/README.md}.
+\end{proof}
+
+\begin{theorem}[Geometric reduction of the closure criterion]
+  \label{thm:ac_reduction}
+  \lean{BMSZ.AC.closure_rank, BMSZ.AC.shape_orbit, BMSZ.AC.Rows.stratum_eq}
+  \lean{BMSZ.AC.Rows.chain_closure, BMSZ.AC.Rows.of_steps, BMSZ.AC.Rows.closure_of_degenerations}
+  \lean{BMSZ.AC.closure_eq}
+  \leanok
+  \uses{thm:ac_generation}
+  The full stratum is a single orbit. Its closure is contained in
+  the rank locus. Subject to the five skew specializations in
+  Issue 52, the two sets are equal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the classification by isometry and the closed minor equations.
+  Every point of the rank locus is nilpotent since the last bound
+  is zero. Form its padded column list, pass to the corresponding
+  row partition and apply the preceding chain. The assumed single
+  specializations compose by monotonicity and idempotence of closure.
+\end{proof}
+
+\begin{theorem}[Rank image and the full joint orbit]
+  \label{thm:ac_image}
+  \lean{BMSZ.AC.left_skew, BMSZ.AC.regular_partner, BMSZ.AC.attain, BMSZ.AC.rank_image}
+  \lean{BMSZ.AC.joint, BMSZ.AC.joint_iff, BMSZ.AC.joint_orbit, BMSZ.AC.descent_nonempty}
+  \leanok
+  \uses{def:ac_closure,thm:mf_columns,thm:mf_orbit}
+  Under regular descent the image under $f\mapsto f^*f$ of the
+  inverse image of the source rank locus under $f\mapsto ff^*$ is
+  the entire target rank locus. If the target stratum occurs, the
+  joint stratum is a nonempty single orbit, without any closure assumption.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Factor the powers through the opposite moment map for one inclusion.
+  To attain a smaller target $x$, realize the quotient by $\ker x$
+  with the induced opposite form as a nondegenerate subspace of $V$.
+  Then $\mathrm{rank}((ff^*)^j)=\mathrm{rank}(x^{j+1})$ for $j\ge1$.
+  At the top the regular rank test forces nondegenerate image.
+  Transitivity follows by extension of isometries.
+\end{proof}
+
+\begin{theorem}[JAMS 8.7 and 8.9 with the stated geometric inputs]
+  \label{thm:ac_boundary}
+  \lean{BMSZ.AC.away, BMSZ.AC.lemma_8_7, BMSZ.AC.lemma_8_9}
+  \leanok
+  \uses{thm:ac_image,thm:ac_reduction}
+  The full image equality for closures uses the specializations
+  on the two spaces. The description of the joint stratum as the
+  source closure condition away from the target boundary needs them
+  only on the target.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute the closure criterion in the rank image theorem.
+  For the second assertion the source condition gives the necessary
+  inequalities by minors. These put the target in its closure.
+  Excluding the boundary puts it in the stratum, where the full
+  image test forces equality of all source ranks.
+\end{proof}
