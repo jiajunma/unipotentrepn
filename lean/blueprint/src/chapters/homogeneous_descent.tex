@@ -2508,3 +2508,77 @@ of the calculations below uses a regular section of an orbit map.
   Lemma~\ref{lem:hom_paint_fibre}. Both the expansion
   and its geometric class are therefore nonzero.
 \end{proof}
+
+\begin{lemma}[From marked coefficients to matrix orbits]
+  \label{lem:hom_geometric_support}
+  \lean{BMSZ.Homogeneous.fixedLabel_injective, BMSZ.Homogeneous.fixedLabel_forget, BMSZ.Homogeneous.fixedMarks_single}
+  \lean{BMSZ.Homogeneous.fixedMarks_coeff, BMSZ.Homogeneous.fixedMarks_support, BMSZ.Homogeneous.fixedMarks_one}
+  \lean{BMSZ.Homogeneous.fixedOrbit_injective, BMSZ.Homogeneous.fixedLabel, BMSZ.Homogeneous.fixedOrbit}
+  \lean{BMSZ.Homogeneous.fixedBase_nonempty, BMSZ.Homogeneous.fixedBase_mem, BMSZ.Homogeneous.fixedBase_rank}
+  \lean{BMSZ.Homogeneous.fixedOrbit_eq, BMSZ.Homogeneous.fixedBase_disjoint, BMSZ.Homogeneous.fixedBase}
+  \leanok
+  \uses{thm:hom_geometric_markings,thm:hom_fixed_lift}
+  A virtual sum whose marks are multiplicity free has
+  coefficient one at each element of its support. The
+  underlying complex compact orbits of these bundle
+  classes are pairwise disjoint nonempty subsets of
+  the prescribed nilpotent slice. Each class has rank
+  one on its own orbit and zero on the others.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By injectivity of the label map a label has exactly the
+  coefficient of its preimage. Forgetting the label gives
+  the signed diagram of the base orbit. Thus multiplicity
+  freeness separates those orbits as well. Conjugation
+  preserves the slice and the column ranks. A point
+  common to two orbits would have two indices, contrary
+  to uniqueness of its signed diagram. The rank assertion
+  follows by evaluating the corresponding orbit line.
+\end{proof}
+
+\begin{proposition}[Proposition 4.10]
+  \label{prop:hom_410}
+  \lean{BMSZ.Homogeneous.geometricTerms_free, BMSZ.Homogeneous.geometricTerms_one, BMSZ.Homogeneous.geometricTerms_distinct}
+  \lean{BMSZ.Homogeneous.geometricCycle_sum, BMSZ.Homogeneous.geometricTerms_disjoint, BMSZ.Homogeneous.proposition_4_10}
+  \leanok
+  \uses{lem:hom_paint_fibre,thm:hom_recursive,cor:hom_824,lem:hom_geometric_support}
+  For every extended painting $\tau$ of the specified
+  classical signature, $\mathrm{AC}(\tau)$ is a nonzero
+  sum of admissible orbit data on pairwise distinct
+  $K_{\mathbb C}$-orbits in the intersection of the
+  BV orbit with $\mathfrak p$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the support of the unique geometric expansion.
+  Its marking $m(\tau)$ is nonzero and multiplicity free
+  by Lemma~\ref{lem:hom_paint_fibre}. Apply
+  Lemma~\ref{lem:hom_geometric_support} and sum the
+  resulting classes with unit coefficients. Nonvanishing
+  in the geometric group follows from Corollary~\ref{cor:hom_824}.
+\end{proof}
+
+\begin{corollary}[The weak cycle in the induction of Section 10]
+  \label{cor:hom_weak_cycle}
+  \lean{BMSZ.Homogeneous.fixedClass_read, BMSZ.Homogeneous.fixedValue_read, BMSZ.Homogeneous.fixedClass}
+  \lean{BMSZ.Homogeneous.geometricIntegral_read, BMSZ.Homogeneous.geometricCycle_read, BMSZ.Homogeneous.geometricCycle_weak}
+  \lean{BMSZ.Homogeneous.geometricIntegral_rank, BMSZ.Homogeneous.geometricIntegral_le_one, BMSZ.Homogeneous.geometricIntegral}
+  \leanok
+  \uses{prop:hom_410,prop:hom_geometric_reading}
+  The stabilizer reading of the integral geometric class
+  and that of its complexification are both $m(\tau)$.
+  At any signed diagram the integral rank is the
+  coefficient of that diagram after forgetting the marks.
+  It is at most one.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The pairs of stabilizer classes and readings form a
+  monoid. Each admissible line paired with its marking
+  belongs to it. Sum these pairs with their nonnegative
+  coefficients, then extend scalars. Apply the rank
+  identity of Proposition~\ref{prop:hom_geometric_reading}.
+  The bound follows from distinctness of the underlying
+  signed diagrams.
+\end{proof}
