@@ -64,6 +64,8 @@ theorem tensor_8_13 [Module ℂ M] [IsScalarTower ℂ (Poly V) M] [Module.Finite
   refine ⟨w,?_,hv,ht,he.trans eq⟩
   intro g p x
   apply e.symm_apply_eq.mpr
+  change hm.modulo g (e (Ideal.Quotient.mk I p ⊗ₜ[Poly V] x)) =
+    e (Ideal.Quotient.mk I (MvPolynomial.rename (conjugate (s.rep g⁻¹)) p) ⊗ₜ[Poly V] v g x)
   rw [et,et,Stable.modulo_mk,d.semi]
 
 theorem valid_graded (M : HC s X) (hF : Good F M.K)
