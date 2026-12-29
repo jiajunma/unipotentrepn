@@ -870,6 +870,44 @@ has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. An empty category
 at every invalid index reduces the initial scope to Duflo.
 
+## Spectral comparison in Lemma 10.7
+
+The [triangular projection](../../CombUnipotent/Howe/CenterFunctional.lean)
+is polynomial on polynomial curves of parameters. Interpolation on
+[translated partitions](../../CombUnipotent/Howe/CenterGrid.lean)
+therefore applies to the center. The
+[tail](../../CombUnipotent/Howe/CenterTails.lean) on the longer
+symplectic side is reversed and negated before squaring. This works
+with a zero coordinate or an empty tail. The argument in even
+orthogonal dimension uses the full group.
+
+For each partition the [test](../../CombUnipotent/Howe/CenterTests.lean)
+is one functional with both triangular restrictions. This gives
+[the spectral implication](../../CombUnipotent/Howe/CenterSpectral.lean)
+for every matching pair. The converse needs existence of the
+operator match. Faithfulness concerns included elements, since
+labels for the center may repeat. The [transpose and character](../../CombUnipotent/Howe/CenterRows.lean)
+use the original source directions. The [model comparison](../../CombUnipotent/Howe/CenterBridge.lean)
+uses weak derivatives on those same curves.
+
+Apply [registered_transfer](../../CombUnipotent/Howe/CenterRegistry.lean)
+with `L` equal to `combinedList b t h c` in
+[the integral criterion](../../CombUnipotent/Howe/Combined.lean).
+Both tests then concern that exact set of histories. This specialization
+was checked separately. Forming the original catalog at the reviewed
+revision still refers to Duflo, oscillator models and Howe closure.
+The uniform implication takes no instance on the list.
+In rank zero [the scalar center](../../CombUnipotent/Howe/CenterConstant.lean)
+is the full invariant center.
+
+The remaining inputs for [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
+are the invariant operator image comparison
+[#324](https://github.com/jiajunma/unipotentrepn/issues/324)
+and the joint highest weight construction in the normalized
+coordinates [#327](https://github.com/jiajunma/unipotentrepn/issues/327).
+A triangular decomposition alone does not identify the standard
+orthogonal or symplectic coordinates.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the

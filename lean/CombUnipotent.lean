@@ -2297,6 +2297,13 @@ import CombUnipotent.Theory.JAMSCentralTestProofs
 import CombUnipotent.Theory.JAMSAdjointIdeal
 import CombUnipotent.Theory.JAMSDuflo
 import CombUnipotent.Theory.JAMSFullKernel
+import CombUnipotent.Theory.JAMSZeroDirection
+import CombUnipotent.Theory.JAMSColumnShear
+import CombUnipotent.Theory.JAMSColumnShearProofs
+import CombUnipotent.Theory.JAMSColumnShearIdentities
+import CombUnipotent.Theory.JAMSElimination
+import CombUnipotent.Theory.JAMSShearPath
+import CombUnipotent.Theory.JAMSZeroLinear
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
@@ -5951,6 +5958,7 @@ import CombUnipotent.Howe.ProjectionInduction
 import CombUnipotent.Howe.ProjectionEstimate
 import CombUnipotent.Howe.ProjectionTerminal
 import CombUnipotent.Howe.ProjectionFirstCycle
+import CombUnipotent.Howe.CenterConstant
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
