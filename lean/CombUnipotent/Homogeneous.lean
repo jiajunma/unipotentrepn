@@ -57,3 +57,12 @@ import CombUnipotent.Homogeneous.StableFrame
 import CombUnipotent.Homogeneous.ColumnCombination
 import CombUnipotent.Homogeneous.FibreGeneration
 import CombUnipotent.Homogeneous.RegularQuotient
+import CombUnipotent.Homogeneous.CharacterValue
+import CombUnipotent.Homogeneous.VectorValue
+import CombUnipotent.Homogeneous.BilinearValue
+import CombUnipotent.Homogeneous.SymbolAlgebra
+import CombUnipotent.Homogeneous.SymbolCharacter
+import CombUnipotent.Homogeneous.LinearSymbols
+import CombUnipotent.Homogeneous.ImageCoordinates
+import CombUnipotent.Homogeneous.RestrictionAlgebra
+import CombUnipotent.Homogeneous.ClosedStabilizer
