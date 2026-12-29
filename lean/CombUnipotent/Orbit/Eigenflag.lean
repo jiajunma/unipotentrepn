@@ -284,3 +284,6 @@ import CombUnipotent.Orbit.Eigenflag.ImageGraphInclusion
 import CombUnipotent.Orbit.Eigenflag.GraphFamily
 import CombUnipotent.Orbit.Eigenflag.LocalBranches
 import CombUnipotent.Orbit.Eigenflag.LocalBranchCount
+import CombUnipotent.Orbit.Eigenflag.PointCongruence
+import CombUnipotent.Orbit.Eigenflag.PointedAgreement
+import CombUnipotent.Orbit.Eigenflag.CompletedPointAgreement
