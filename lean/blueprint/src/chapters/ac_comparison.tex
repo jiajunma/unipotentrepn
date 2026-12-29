@@ -1169,6 +1169,47 @@ Issue 16 records the applications to Sections 8 and 10.
   finite coordinates and use separation by linear forms for linearity.
 \end{proof}
 
+\begin{lemma}[Compact types on the unsaturated origin]
+  \label{lem:ac_rees_types}
+  \lean{BMSZ.AC.Rees.parameter_scalar, BMSZ.AC.Rees.finite_specializations, BMSZ.AC.Rees.averaged_section, BMSZ.AC.Rees.averaged_equivariant, BMSZ.AC.Rees.typesOver, BMSZ.AC.Rees.familyTypes, BMSZ.AC.Rees.compact_section, BMSZ.AC.Rees.types_descent, BMSZ.AC.Rees.specialize_types, BMSZ.AC.Rees.origin_types}
+  \leanok
+  \uses{lem:ac_rees_average}
+  Let the compact cover act rationally on the family. Suppose that
+  for each finite-dimensional test representation, the images of
+  all its intertwiners into the family lie in a common finitely
+  generated module over the subalgebra of the two parameters.
+  Then the ordinary fibre at the origin has finite compact
+  multiplicities, also after descending its operator action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a linear section of the quotient. Its average still
+  splits the quotient since the integrand projects to a constant.
+  Right invariance gives equivariance. Each intertwiner into the
+  quotient therefore lifts. The two parameters vanish there, so
+  their subalgebra acts by scalars. The images of finitely many
+  generators span a finite-dimensional complex space containing
+  the images of all the original intertwiners.
+\end{proof}
+
+\begin{theorem}[Comparison with multiplicities bounded on the family]
+  \label{thm:ac_rees_family}
+  \lean{BMSZ.AC.Rees.family_specialization}
+  \leanok
+  \uses{lem:ac_rees_types, thm:ac_rees_finite_origin}
+  In the generated residue algebra setting, one may replace
+  finiteness of compact multiplicities on the graded origin by
+  the preceding condition on the family. Both iterated fibres
+  have the same support and realize the same integral class
+  on every allowed partition closure containing that support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the compact type lemma to the ordinary quotient by the
+  sum of the two parameter images, then use the comparison for
+  the generated residue algebra.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

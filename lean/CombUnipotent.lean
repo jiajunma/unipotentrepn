@@ -7609,6 +7609,16 @@ import CombUnipotent.AC.ReesAverageLinear
 import CombUnipotent.AC.ReesCompactMean
 import CombUnipotent.AC.ReesConjugateRegular
 import CombUnipotent.AC.ReesConjugateAverage
+import CombUnipotent.AC.ReesParameterScalar
+import CombUnipotent.AC.ReesFiniteSpecialization
+import CombUnipotent.AC.ReesAverageSection
+import CombUnipotent.AC.ReesAverageIntertwines
+import CombUnipotent.AC.ReesFamilyTypes
+import CombUnipotent.AC.ReesCompactSection
+import CombUnipotent.AC.ReesTypeDescent
+import CombUnipotent.AC.ReesScalarTypes
+import CombUnipotent.AC.ReesOriginTypes
+import CombUnipotent.AC.ReesFamilyComparison
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
