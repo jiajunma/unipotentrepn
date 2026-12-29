@@ -1,0 +1,140 @@
+\chapter{The geometric map on associated cycles}
+\label{chap:ac_map}
+
+We use the regular polarized descent, the two classical compact
+covers, and the polynomial actions of the preceding chapters.
+Write $X_f$ for the quotient by the twisted differences at $f$.
+The groups are ordered by classes of actual representations.
+
+\begin{theorem}[A positive map on the full groups]
+  \label{thm:ac_positive}
+  \lean{BMSZ.AC.Joint.monotone, BMSZ.AC.Joint.positive}
+  \lean{BMSZ.AC.Joint.RegularAt, BMSZ.AC.Joint.action_exact, BMSZ.AC.Joint.piece}
+  \lean{BMSZ.AC.Joint.piece_add, BMSZ.AC.Joint.piece_is_summand, BMSZ.AC.Joint.piece_nonneg}
+  \lean{BMSZ.AC.Joint.total, BMSZ.AC.Joint.total_add}
+  \lean{BMSZ.AC.Joint.on_bundle, BMSZ.AC.Joint.unique, BMSZ.AC.Joint.positive_map}
+  \lean{BMSZ.AC.Joint.opposite_space, BMSZ.AC.Joint.opposite_zero}
+  \leanok
+  \uses{def:ac_geometric_map,thm:ac_kernel,thm:ac_summand,lem:reflection_presentation}
+  There is a unique positive homomorphism $\vartheta$ given on every
+  source stabilizer representation $X$ by the sum of its prescribed
+  classes at the target representatives. If a covering element acts
+  on the source space trivially and on the vacuum twist of $X$ by
+  $-1$, the image is zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At empty incidence all three summands in a short exact sequence
+  vanish. Otherwise choose the same $f$ and the same partner for a
+  given target element on all three quotients. The induced maps in
+  the kernel exactness theorem commute with the partner action on
+  representatives. This gives an exact sequence for the whole target
+  stabilizer. Sum the relations over the target list. The resulting
+  function on generators descends by linearity through the subgroup
+  of relations and is positive since every summand is effective.
+  Uniqueness on each generator gives uniqueness on the group. In
+  the last case $-2x$ is a twisted difference for every $x$.
+\end{proof}
+
+\begin{lemma}[The source representative at a target point]
+  \label{lem:ac_locate}
+  \lean{BMSZ.AC.Joint.locate}
+  \lean{BMSZ.AC.Joint.project, BMSZ.AC.Joint.FibreMove, BMSZ.AC.Joint.across_bijective}
+  \lean{BMSZ.AC.Joint.generator, BMSZ.AC.Joint.generator_base, BMSZ.AC.Joint.reduced_eq}
+  \lean{BMSZ.AC.Joint.coordinate_move}
+  \leanok
+  \uses{lem:ac_partners,thm:reflection_weak,thm:ac_layers}
+  For a chart point $f$ over the target representative $e$, there is
+  exactly one incident source representative $e'_i$. If $u$ takes
+  $ff^*$ to $e'_i$, the fibre of an equivariant module $N$ at
+  $ff^*$ is identified with its fibre at $e'_i$ by $[x]\mapsto[ux]$.
+  For a finite module with a rational action, pass to the coordinates
+  of the source generator $A_i$ for this fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The source moment has the prescribed columns and lies in the
+  source slice. Choose its orbit representative and lift the conjugator
+  to the cover. It takes $f$ to an incident point and fixes the target
+  moment. Fixed-fibre transitivity and moment equivariance give the
+  uniqueness of $i$. Semilinearity sends the point ideal multiple
+  to the new point ideal multiple. The inverse group element gives
+  the inverse map. In the chosen coordinates the fibre map $E$
+  satisfies $E([ax])=A_i(b)E([x])$ whenever $bu=ua$.
+\end{proof}
+
+\begin{lemma}[Transport of the quotient action]
+  \label{lem:ac_fibre_move}
+  \lean{BMSZ.AC.Joint.vacuum_eq, BMSZ.AC.Joint.intertwine_kernel, BMSZ.AC.Joint.relation_image}
+  \lean{BMSZ.AC.Joint.relation_equiv}
+  \lean{BMSZ.AC.Joint.partner_conj, BMSZ.AC.Joint.overPoint, BMSZ.AC.Joint.pointClass}
+  \lean{BMSZ.AC.Joint.pointClass_surjective, BMSZ.AC.Joint.over_equivariant}
+  \lean{BMSZ.AC.Joint.reading, BMSZ.AC.Joint.lift_eq_sum, BMSZ.AC.Joint.read_move}
+  \lean{BMSZ.AC.Joint.reading_at}
+  \leanok
+  \uses{lem:ac_locate,lem:ac_partner_action,thm:ac_summand,lem:reflection_table}
+  For $f'=uf$ the map $E$ takes the joint differences at $f$
+  onto the relation space for $A_i$ at $f'$. The induced linear
+  equivalence intertwines the target action in the orbit table
+  with the quotient action defining the summand at $(i,e)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $a$ fixes $f$, then $b=uau^{-1}$ fixes $f'$ and has the
+  same vacuum value. Thus $E$ takes a twisted difference for $a$
+  to one for $b$. Conjugation by $u^{-1}$ and surjectivity of $E$
+  give the other inclusion. Take quotients. If $af=fk$, then
+  $bf'=f'k$. Apply the two action formulas with these partners on
+  the classes of module elements. Both vacuum scalars agree.
+  These classes exhaust the quotient, so the representations
+  give the same stabilizer class.
+\end{proof}
+
+\begin{theorem}[The table on all source fibres]
+  \label{thm:ac_table}
+  \lean{BMSZ.AC.Joint.row, BMSZ.AC.Joint.on_fibres, BMSZ.AC.Joint.reduced}
+  \lean{BMSZ.AC.Model.geometric_map, BMSZ.AC.Model.geometric_upper}
+  \leanok
+  \uses{thm:ac_positive,lem:ac_fibre_move,thm:ac_layers,thm:ac_upper}
+  For a finite source module $N$ with a rational action of the
+  cover, applying $\vartheta$ to the sum of its ordinary open
+  fibres gives its geometric orbit table. This gives the reduced
+  formula when $I'N=0$ and the full layer formula for any
+  Noetherian $N$ killed by a power of $I'$. On the matching
+  summand the lifted good filtration gives
+  \[
+    \operatorname{AC}(\operatorname{gr}_T\Theta_{\rm alg} M)
+      \leq \vartheta(\operatorname{AC}(\operatorname{gr}_F M))
+  \]
+  whenever the source graded module has the ideal power bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write the fibre sum in the chosen coordinates. Interchange the
+  sums over source and target representatives. For an empty target
+  fibre every incidence set is empty, since the polarization chart
+  is onto. Otherwise only the source representative in the preceding
+  lemmas contributes. Its summand is the geometric reading at the
+  point actually selected in the table. Reindex along the finite
+  enumeration of the target. Sum this identity over the layers
+  and apply the graded comparison on the matching summand.
+\end{proof}
+
+\begin{corollary}[Marked and weak predictions]
+  \label{cor:ac_marked}
+  \lean{BMSZ.AC.Joint.rational_of_algebraic, BMSZ.AC.Joint.weak, BMSZ.AC.Joint.marked}
+  \leanok
+  \uses{thm:ac_table,thm:reflection_bounds,thm:reflection_geometric}
+  On the matching summand, for a normalized target marking,
+  forgetting to ranks gives the same weak prediction as the
+  marked table. Under the signature realization, normalizations,
+  character corrections, vacuum squares and line decompositions
+  of every source layer in the marked formula, the two predictions
+  form a paired class.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The matrix polynomial condition is a rational action with
+  second coefficient zero. Replace the image by the geometric
+  sum and use the weak and marked comparisons for that table.
+\end{proof}
