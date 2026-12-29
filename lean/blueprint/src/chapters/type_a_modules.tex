@@ -2931,6 +2931,89 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   then use the action on orders and the test for conjugacy to
   obtain equivariance and the stabilizer formula.
 \end{proof}
+\begin{theorem}[Invariant fields in real coordinates]
+  \label{thm:am_smooth_segment}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.segment_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.segment_slope_smooth, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_segment_integral, BMSZ.Counting.Symmetric.Marked.Cartan.segment_factor_at, BMSZ.Counting.Symmetric.Marked.Cartan.segment_slope_difference, BMSZ.Counting.Symmetric.Marked.Cartan.segment_expand_direction, BMSZ.Counting.Symmetric.Marked.Cartan.segment_integral_expand}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.sum_real_test_apply, BMSZ.Counting.Symmetric.Marked.Cartan.test_centered_product, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_real_pullback, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_real_coordinate, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_test_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.real_test, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_test_chain}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_test_zero}
+  \leanok
+  Let $E$ be a finite dimensional real normed space with basis
+  $(e_i)$ and dual basis $(u_i)$. For every smooth real function
+  $f$ on $E$ and every $y\in E$ there are smooth functions $g_i$
+  satisfying
+  \[
+    f(x)-f(y)=\sum_i (u_i(x)-u_i(y))g_i(x),\qquad
+    g_i(y)=D f(y)e_i.
+  \]
+  If $c$ is a smooth map from the real Lie group to $E$ and
+  $X$ is an invariant field on the test algebra, then
+  $X(f\circ c)(1)=\sum_i X(u_i\circ c)(1) D f(c(1))e_i$.
+  In particular the vanishing of all the coordinate derivatives
+  implies vanishing on every such pullback.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $g_i(x)$ to be the integral of $D f(y+t(x-y))e_i$
+  for $0\leq t\leq1$. Smoothness follows by parameter
+  differentiation on the compact interval. Expand $x-y$ in
+  the basis and integrate the derivative along the segment.
+  Set $y=c(1)$, pull back to the group and apply $X$.
+  Each centered coordinate vanishes at the identity, so
+  the product rule leaves only its derivative multiplied by
+  the corresponding value of $g_i$. The sums are empty when
+  $E=0$.
+\end{proof}
+
+\begin{theorem}[Local representatives of smooth tests]
+  \label{thm:am_chart_germ}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_exists, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_off, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_on, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_cancel, BMSZ.Counting.Symmetric.Marked.Cartan.derivation_ext_at_one, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_test_inverse, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_identity}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.cutoff_product_smooth, BMSZ.Counting.Symmetric.Marked.Cartan.test_pullback_ext, BMSZ.Counting.Symmetric.Marked.Cartan.chart_derivation_ext, BMSZ.Counting.Symmetric.Marked.Cartan.chart_coordinates_ext}
+  \leanok
+  Suppose that each smooth scalar test agrees with some
+  $f\circ c$ above a neighborhood of $c(1)$ on which $f$ is
+  smooth. Two invariant fields agreeing at the identity on
+  the pullbacks of global smooth functions coincide. In
+  particular, if $c$ admits a smooth left inverse on such
+  a neighborhood, equality on the pulled-back linear
+  coordinates suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each test choose a smooth cutoff supported in its
+  neighborhood and equal to one at $c(1)$. Its product with
+  the representative is smooth globally, by vanishing off
+  the support and the product rule on the open set. The
+  pullback of this product agrees everywhere with the test
+  times the pulled-back cutoff. The product rule cancels the
+  cutoff at the identity. Invariance gives equality at every
+  translate. In the last assertion compose the test with
+  the left inverse and apply Theorem~\ref{thm:am_smooth_segment}.
+\end{proof}
+
+\begin{theorem}[Real coordinates of finite dimensional operators]
+  \label{thm:am_operator_real}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.operator_column_exists, BMSZ.Counting.Symmetric.Marked.Cartan.operator_column_sum, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_real_test, BMSZ.Counting.Symmetric.Marked.Cartan.real_test_finite_sum, BMSZ.Counting.Symmetric.Marked.Cartan.real_test_derivative_unique, BMSZ.Counting.Symmetric.Marked.Cartan.real_dual_from_complex, BMSZ.Counting.Symmetric.Marked.Cartan.operator_complex_split}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.real_operator_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.operator_zero_of_real_tests, BMSZ.Counting.Symmetric.Marked.Cartan.real_operator_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.real_operator_zero_iff}
+  \leanok
+  Let $\pi$ act on a finite dimensional complex normed space.
+  Suppose that the complex coefficient differentials of $\pi$
+  are represented by endomorphisms $d(X)$. Then the evaluation
+  of any continuous real linear functional $L$ on the operator
+  map is a smooth real test with derivative $L(d(X))$ at the
+  identity. These derivatives vanish for every $L$ exactly
+  when $d(X)=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $L$ as the real part of a complex linear functional.
+  Decompose each operator into its columns in a finite basis
+  using the coordinate functionals. Composition with the
+  column maps expresses $L$ as a sum of real parts of
+  complex coefficients. Sum their test functions and their
+  derivatives. The real dual separates operators, which
+  gives both implications including dimension zero.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
