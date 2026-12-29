@@ -19,6 +19,13 @@ are three different measures of progress.
 | [#182](https://github.com/jiajunma/unipotentrepn/issues/182) | Proved at the specified scope | [Differentiable homomorphisms](../src/chapters/analytic_unit_maps.tex) on unit groups. Automorphism invariance in general algebras uses a principal witness and uniqueness of its orbit. |
 | [#193](https://github.com/jiajunma/unipotentrepn/issues/193) | Proved at the specified scope | [Matrix tests](../src/chapters/analytic_matrices.tex) on the full algebra for all sizes with the specified grading. No classification of principal triples is used. |
 | [#201](https://github.com/jiajunma/unipotentrepn/issues/201) | Proved at the specified scope | [The matrix corner and the two signs](../src/chapters/analytic_corners.tex). Neutral exponentials square to one in the unit model. Quotients of GL by discrete central subgroups containing −1 detect even orbits for the standard grading. |
+| [#225](https://github.com/jiajunma/unipotentrepn/issues/225) | Proved at the specified scope | [Intrinsic string coordinates](../src/chapters/analytic_strings.tex) give simultaneous raising and neutral coordinates and a triple for every nilpotent complex endomorphism. |
+| [#226](https://github.com/jiajunma/unipotentrepn/issues/226) | Proved at the specified scope | [Head interpolation and the column pairing](../src/chapters/analytic_strings.tex) compute the full intertwiner dimension. The square sum characterizes minimality, including dimension zero. |
+| [#227](https://github.com/jiajunma/unipotentrepn/issues/227) | Partial | [The matrix reference](../src/chapters/analytic_strings.tex) is a principal witness and its orbit is unique. The analytic tests with an arbitrary principal reference are pending. |
+| [#250](https://github.com/jiajunma/unipotentrepn/issues/250) | Proved at the specified scope | [Power rank inequalities](../src/chapters/analytic_strings.tex) imply monotonicity for every nilpotent source. The dimension increases by at least two on the boundary. Only the necessary direction of the closure order is used. |
+| [#253](https://github.com/jiajunma/unipotentrepn/issues/253) | Partial | [The row sign spectrum](../src/chapters/analytic_strings.tex) is computed for any triple. Rank tests for orbits on GL and its quotients are pending. |
+| [#260](https://github.com/jiajunma/unipotentrepn/issues/260) | Partial | [Coordinate evaluation](../src/chapters/analytic_strings.tex) identifies unit orbits and Lie fixed spaces. Generation and the principal comparison for the full product are pending. |
+| [#261](https://github.com/jiajunma/unipotentrepn/issues/261) | Partial | [The product model](../src/chapters/analytic_strings.tex) specifies the reference and simultaneous signs. The comparison of exponentials and the quotient test are pending. |
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
@@ -152,10 +159,9 @@ algebra model has an exponential chart. In finite dimension the unit
 group is path connected and its adjoint action has the required
 exponential identity. The full general linear group has a specified
 grading and scalar reference, so its invariance test needs no orbit
-uniqueness hypothesis. This does not identify an arbitrary principal
-triple, supply triples on all nilpotent orbits, or construct the data
-on a general reductive subgroup. No external input is registered by
-these deductions.
+uniqueness hypothesis. The string calculation below supplies the principal
+orbit and completion results in the full matrix case. The construction
+on arbitrary reductive subgroups remains open.
 
 The corner comparison proves the neutral square identity without
 assuming the adjoint representation is faithful. In the full matrix
@@ -163,6 +169,20 @@ algebra the two scalar signs are the only possible central involutions.
 A discrete central subgroup containing the negative identity kills both
 signs and the reference value. Hence the analytic orbit predicate in
 the quotient agrees with evenness for the original action.
+
+The first GY batches cover 365 theorems and 37 definitions in 60
+modules on intrinsic Jordan strings, the dimension comparison, the
+general linear group and product coordinates. Each of the 20 receipts
+was compared with the merged sources at a852b0329f91 in job 4891045.
+The source comparisons were empty. Jobs 4890112, 4890739 and 4890995
+checked the original 266, 70 and 29 theorem types against the final
+declarations. The first job used files matching 7317c569, including
+the boundary module added while it was queued. The attribution ledger
+tracks the reviewed proof bodies separately from the statements.
+All checks allow only the standard axioms. The results introduce no
+registered inputs. The comparison of the full reductive group and the
+general realization problem in [#20](https://github.com/jiajunma/unipotentrepn/issues/20)
+remain open.
 
 Each row names a Git revision containing the verified inputs and an independent
 replay with no replay cache hits. R103 and R111 used frozen inputs matched to the
@@ -216,6 +236,26 @@ kind, statement specification, projection owner, type hash and axioms.
 | GX29 | 972aa0d121c9 | 1 | 1 | The neutral involution in an algebra of units. Fresh job 4888290, request ec7818728d3b4f4e8506adc835d7d51a. |
 | GX30 | 080d1ab7545a | 1 | 1 | The two possible central matrix signs. Fresh job 4888551, request eb34dcb6be3b4d74914a13bb939c2d01. |
 | GX31 | a46422f4570d | 1 | 2 | Evenness and represented orbits after killing the signs. Fresh job 4888597, request 6c7fdf1077ce438bb982f5ed8248dbb8. |
+| GYA | 78a9cdf3ca97 | 1 | 8 | String coordinates, shifts and synthesis. Fresh job 4888972, request ac924276c26c4ee994998f153a2994f6. |
+| GY1 | d7627b778bac | 2 | 17 | Slot expansions and the three brackets. Fresh job 4889262, request 9eae09a76d1e4562b8fbdf46528f2b53. |
+| GY2 | 287b6078eb82 | 4 | 33 | Column sums, restriction to heads and operator comparison. Fresh job 4889368, request 0cfdc3b1adcf4fc28566a34efc8267da. |
+| GY3 | 60a28bf54911 | 3 | 27 | Width bounds, the cyclic shift and the matrix action. Fresh job 4889368, request 5d8566752f8a471ebdc29343e5fddb6b. |
+| GY4 | e932e71dd165 | 3 | 29 | Intrinsic head dimensions and the principal matrices. Fresh job 4889505, request e4835c8da469421d8f7727425da9b66e. |
+| GYBH | 70fecc6620a2 | 1 | 1 | Linear equivalence defined by restriction to heads. Fresh job 4889855, request 20ddf117608749cc88c6896b96ede9d1. |
+| GYBV | 03b49268b5ed | 1 | 3 | Head values, evaluation and extension. Fresh job 4889368, request 6f972feac86b42949880b5a7c13c0fac. |
+| GYCM | 5f42c8f7668d | 1 | 3 | Raising and lowering matrices and power ranks. Fresh job 4889153, request 470a31f3414f438faee0a1233ee55546. |
+| GYD | 08bdbfeeefa9 | 1 | 4 | Orbit closure, rank bounds and regularity. Fresh job 4889505, request 09668062ab514164bc761b0e59ac3d81. |
+| GYE | 4d111ca32979 | 1 | 4 | Row multiplicity and scalar signs. Fresh job 4889668, request 37af7ceba1dd46fe82a98d94a940b84b. |
+| GY5 | 638ed4451259 | 4 | 36 | Lifts, rank order, profiles and changes of basis. Fresh job 4889584, request ad27fc94ffe247a3a000cd7189d05312. |
+| GY6 | 02c61d512568 | 2 | 10 | Synthesis and the transported grading. Fresh job 4889668, request b40257e8fdba4d628000e95f0bb2f807. |
+| GY7 | c2d25c66431e | 2 | 10 | Equality in the square sum and the sign slices. Fresh job 4889855, request 532b903e5558407eb63341d4275e2a08. |
+| GY8 | 658e6b5c6e69 | 6 | 46 | Completion, interpolation, specialization and the matrix reference. Fresh job 4889855, request cfa24c4ff3914a9f9b23aec9408dadc7. |
+| GY9 | c0610c85bec5 | 3 | 27 | Intertwiner dimension, simultaneous grading and sign counts. Fresh job 4889989, request 0929f1f498c641f9ba5f599860e52c36. |
+| GY10 | 79fb7e1ea7ff | 8 | 27 | Head separation, uniqueness of extension, finite rank tests and matrix conjugacy. Fresh job 4890085, request 4e9c1f92e2fb43ed96451b36d876401b. |
+| GY11 | 320603c26ba5 | 3 | 27 | Strictness on the boundary and eigenspaces of the row sign. Fresh job 4890215, request 3fddbe9ef7e14237a32dfd0d20e96b04. |
+| GY12 | 661bf2045b8d | 7 | 48 | Minimality, openness, parity, sign coordinates and the product model. Fresh job 4890636, request 146805d3f3cd4c84a117666f167c6575. |
+| GY13 | f38e9df77b4e | 6 | 37 | Matrix fixed spaces, principal orbits, sign multiplicities and product coordinates. Fresh job 4890927, request 6a5ad26e04da4e4da746b691e1ab22ae. |
+| GYFS | 1bce48130ace | 1 | 5 | Reference families, independent signs and evaluation. Fresh job 4890804, request f0cb64da69df4c9d8524bc470c788f29. |
 | AC25 | 6fde38d57d | 6 | 18 | [AC04 and AC18](AC.md#ac18-the-two-possible-losses), nilpotent support on the fixed weighted image filtration. Fresh job 4889865, request 8bb52a1c3db744c3a568b6a4b4d32720. |
 | AC24 | cf6d7d0c62 | 14 | 46 | [AC05](AC.md#ac05-the-two-support-conditions), polynomial and tangent coordinates, both orbit dimensions and strict half dimension. Fresh job 4889121, request b62f680fc9ab4510a268a5a8dece2ce0. |
 | AC23 | e9eef3d5fb | 22 | 79 | [AC05](AC.md#ac05-the-two-support-conditions), finite signed orbits, tangent ranks and the reduction to two coordinate estimates. Fresh job 4888714, request ca5d0b21b7194320b22a18d06dcf572a. |

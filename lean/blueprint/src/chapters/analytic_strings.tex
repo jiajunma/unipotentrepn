@@ -1,0 +1,632 @@
+\chapter{Nilpotent strings and the principal orbit of the general linear group}
+\label{chap:analytic_strings}
+
+For Counting and Reduction, Definition 2.4 and Remarks 2.5, we first
+need triples representing actual nilpotent orbits and a comparison
+between principal choices. We prove these results for general linear
+groups from power ranks. We then compute the two multiplicities of
+the neutral exponential. All vector spaces and matrices in this
+chapter are over $\mathbb C$. No bilinear form is fixed.
+
+\begin{definition}[String coordinates]
+  \label{def:jc_space}
+  \lean{BMSZ.Counting.Analytic.ChainSpace, BMSZ.Counting.Analytic.chainRow, BMSZ.Counting.Analytic.chainExtension}
+  \lean{BMSZ.Counting.Analytic.chainSynthesis, BMSZ.Counting.Analytic.chainInclude, BMSZ.Counting.Analytic.chainShift}
+  \lean{BMSZ.Counting.Analytic.chainWeight, BMSZ.Counting.Analytic.chainDown}
+  \leanok
+  \uses{def:ae_triple, def:orbit_columns, lem:jordan_match}
+  Let $T$ act on a complex vector space $V$. Choose $H_i$ complementary to
+  $\ker T^{i+1}\cap(\ker T^i+TV)$ in $\ker T^{i+1}$. For a cut-off $m$
+  put $C=\prod_{0\le i<m} H_i^{i+1}$. Slot $j$ runs from $0$ to $i$.
+  The head is at $j=i$. Given $U$ on $W$ and $g_i:H_i\to W$, extend
+  by sending $v$ in slot $j$ to $U^{i-j}g_i(v)$ and summing.
+  Synthesis $S$ uses $U=T$ and the inclusions $H_i\to V$.
+\end{definition}
+
+\begin{lemma}[The three operators on a string]
+  \label{lem:jc_strings}
+  \lean{BMSZ.Counting.Analytic.chain_row_slot, BMSZ.Counting.Analytic.chain_row_head, BMSZ.Counting.Analytic.chain_row_sum}
+  \lean{BMSZ.Counting.Analytic.chain_extension_row, BMSZ.Counting.Analytic.chain_extension_head, BMSZ.Counting.Analytic.chain_extension_sum}
+  \lean{BMSZ.Counting.Analytic.chain_synthesis_power, BMSZ.Counting.Analytic.chain_synthesis_natural, BMSZ.Counting.Analytic.chain_synthesis_head}
+  \lean{BMSZ.Counting.Analytic.chain_shift_include, BMSZ.Counting.Analytic.chain_weight_include, BMSZ.Counting.Analytic.chain_triple}
+  \lean{BMSZ.Counting.Analytic.chain_weight_reflection, BMSZ.Counting.Analytic.chain_shift_iterate, BMSZ.Counting.Analytic.chain_product_dimension}
+  \lean{BMSZ.Counting.Analytic.chain_synthesis_injective_iff, BMSZ.Counting.Analytic.chain_down_include}
+  \lean{BMSZ.Counting.Analytic.chain_row_step, BMSZ.Counting.Analytic.chain_row_intertwines, BMSZ.Counting.Analytic.chain_shift_top_power}
+  \lean{BMSZ.Counting.Analytic.chain_shift_nilindex, BMSZ.Counting.Analytic.chain_shift_full_bound, BMSZ.Counting.Analytic.chain_row_bottom_defect}
+  \lean{BMSZ.Counting.Analytic.chain_row_forces_kernel, BMSZ.Counting.Analytic.chain_row_determined}
+  \lean{BMSZ.Counting.Analytic.chain_shift_kernel_iff, BMSZ.Counting.Analytic.chain_shift_kernel_head, BMSZ.Counting.Analytic.chain_shift_range_last}
+  \lean{BMSZ.Counting.Analytic.chain_shift_image_complement, BMSZ.Counting.Analytic.chain_shift_last_disjoint, BMSZ.Counting.Analytic.chain_shift_end_rank}
+  \lean{BMSZ.Counting.Analytic.chain_shift_kernel_dimension, BMSZ.Counting.Analytic.chain_shift_span, BMSZ.Counting.Analytic.chain_shift_eigenvector}
+  \lean{BMSZ.Counting.Analytic.chain_shift_kernel_range}
+  \leanok
+  \uses{def:jc_space, lem:ae_strings, lem:string_space}
+  On the $i$th row let $E$ move slot $j$ to $j-1$, let $H$ act there
+  by $i-2j$, and let $F$ move it to $j+1$ with coefficient
+  $(j+1)(i-j)$. Missing slots give zero. These operators form a triple
+  on $C$. A map intertwining a row shift with $U$ is determined by
+  its value $g_i$ on the head. It exists exactly when $U^{i+1}g_i=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a slot the two consecutive products in $EF-FE$ have coefficients
+  $(j+1)(i-j)$ and $j(i-j+1)$. Their difference is $i-2j$.
+  The change in grading gives the other two brackets. Apply the shift
+  $i-j$ times to a head to recover its image at slot $j$. Applying it once
+  more at the bottom gives the sole obstruction. Projection onto the last
+  slot splits the quotient by the image, and the first slot is the kernel.
+\end{proof}
+
+\begin{theorem}[Synthesis on intrinsic heads]
+  \label{thm:jc_synthesis}
+  \lean{BMSZ.Counting.Analytic.chain_extension_injective, BMSZ.Counting.Analytic.chain_extension_image, BMSZ.Counting.Analytic.chain_extension_annihilator}
+  \lean{BMSZ.Counting.Analytic.chain_synthesis_contains, BMSZ.Counting.Analytic.chain_synthesis_row_bound, BMSZ.Counting.Analytic.chain_weight_on_slot}
+  \lean{BMSZ.Counting.Analytic.chain_shift_at_start, BMSZ.Counting.Analytic.chain_shift_at_successor, BMSZ.Counting.Analytic.chain_shift_transport}
+  \lean{BMSZ.Counting.Analytic.chain_synthesis_bijective, BMSZ.Counting.Analytic.chain_synthesis_commutes_power, BMSZ.Counting.Analytic.chain_synthesis_preimage_invariant}
+  \lean{BMSZ.Counting.Analytic.chain_synthesis_image_invariant, BMSZ.Counting.Analytic.chain_synthesis_invariant_hull, BMSZ.Counting.Analytic.chain_head_disjoint_range}
+  \lean{BMSZ.Counting.Analytic.chain_head_vanish}
+  \lean{BMSZ.Counting.Analytic.chain_head_power_injective, BMSZ.Counting.Analytic.chain_head_separation}
+  \leanok
+  \uses{lem:jc_strings, lem:orbit_jordan}
+  Suppose $V$ is finite-dimensional and $T^m=0$. Then $S:C\to V$
+  is an isomorphism satisfying $TS=SE$. Each $T^j$ for $0\le j\le i$
+  is injective on $H_i$. The heads have zero intersection with the
+  image of $T$, and $H_i=0$ for $i\ge m$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The defining kernel bound kills the obstruction on each row. The image
+  of $S$ is $T$-stable and contains every chosen head below $m$.
+  Successively use the complements in $\ker T^k$ to see that the image
+  plus $TV$ is $V$. Iterate this equality until $T^m V=0$.
+  The head dimension identity gives $\sum_{i<m}(i+1)\dim H_i=\dim V$,
+  so surjectivity implies injectivity. The excluded subspace in the
+  definition of $H_i$ contains $\ker T^i$ and every vector of
+  $\ker T^{i+1}$ lying in $TV$.
+\end{proof}
+
+\begin{lemma}[Comparison of raising and neutral operators]
+  \label{lem:jc_compare}
+  \lean{BMSZ.Counting.Analytic.chain_operator_triple_iff, BMSZ.Counting.Analytic.chain_raising_nilpotent, BMSZ.Counting.Analytic.chain_lowering_nilpotent}
+  \lean{BMSZ.Counting.Analytic.chain_zero_raising, BMSZ.Counting.Analytic.chain_power_weights, BMSZ.Counting.Analytic.chain_neutral_comparison}
+  \lean{BMSZ.Counting.Analytic.chain_conjugate_triple}
+  \leanok
+  \uses{def:ae_triple, lem:ae_strings}
+  On finite-dimensional complex spaces the raising and lowering
+  operators of a triple are nilpotent. Two triples with identical
+  power ranks of the raising elements admit a single linear
+  isomorphism intertwining both the raising and neutral elements.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pass from commutators of endomorphisms to the three operator identities.
+  The zero triple gives three zero maps. Apply the nilpotence and
+  neutral similarity results for these identities. In particular the
+  comparison needs equality of the entire rank profile. Commuting the
+  neutral element past the $r$th power adds weight $2r$.
+\end{proof}
+
+\begin{definition}[The transported operators]
+  \label{def:jc_transport}
+  \lean{BMSZ.Counting.Analytic.chainEquiv, BMSZ.Counting.Analytic.chainGrading, BMSZ.Counting.Analytic.chainLowering}
+  \leanok
+  \uses{thm:jc_synthesis}
+  Use $S$ as a linear equivalence and set $h=SHS^{-1}$ and $f=SFS^{-1}$.
+  These operators depend on the chosen heads and the bound $m$.
+\end{definition}
+
+\begin{theorem}[Completion of a nilpotent operator]
+  \label{thm:jc_completion}
+  \lean{BMSZ.Counting.Analytic.chain_conjugate_shift, BMSZ.Counting.Analytic.chain_completed_triple, BMSZ.Counting.Analytic.nilpotent_has_triple}
+  \lean{BMSZ.Counting.Analytic.chain_inverse_shift, BMSZ.Counting.Analytic.chain_inverse_power, BMSZ.Counting.Analytic.chain_inverse_slot}
+  \lean{BMSZ.Counting.Analytic.chain_grading_power, BMSZ.Counting.Analytic.chain_grading_head, BMSZ.Counting.Analytic.chain_lowering_row}
+  \lean{BMSZ.Counting.Analytic.chain_grading_coordinates}
+  \lean{BMSZ.Counting.Analytic.chain_triple_iff_nilpotent, BMSZ.Counting.Analytic.chain_shift_profile, BMSZ.Counting.Analytic.chain_neutral_form}
+  \lean{BMSZ.Counting.Analytic.chain_neutral_basis, BMSZ.Counting.Analytic.chain_grading_compare, BMSZ.Counting.Analytic.chain_grading_initial_weight}
+  \lean{BMSZ.Counting.Analytic.chain_grading_rise, BMSZ.Counting.Analytic.chain_triple_uniform_bound}
+  \leanok
+  \uses{def:jc_transport, lem:jc_compare}
+  Every nilpotent endomorphism of a finite-dimensional complex space
+  is the raising element of a triple. For any such triple one may
+  choose simultaneous string coordinates for the raising and neutral
+  operators. This includes the empty product and the zero triple.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a nilpotence bound and heads. Conjugating the string brackets
+  by $S$ gives the required triple since $SES^{-1}=T$. The constructed
+  grading acts on $T^j H_i$ by $2j-i$. Given a second triple, compose
+  the synthesis equivalence with the comparison isomorphism. No equality
+  of the two choices of lowering operator is needed.
+\end{proof}
+
+\begin{lemma}[Columns and successive nullities]
+  \label{lem:jc_columns}
+  \lean{BMSZ.Counting.Analytic.chain_nullity_step, BMSZ.Counting.Analytic.chain_nullity_sum, BMSZ.Counting.Analytic.chain_head_concentration}
+  \lean{BMSZ.Counting.Analytic.chain_column_kernel_bound, BMSZ.Counting.Analytic.chain_heads_above_bound, BMSZ.Counting.Analytic.chain_rank_at_most}
+  \lean{BMSZ.Counting.Analytic.chain_rank_remainder, BMSZ.Counting.Analytic.chain_column_dimension, BMSZ.Counting.Analytic.chain_head_count}
+  \lean{BMSZ.Counting.Analytic.chain_column_product_partial}
+  \lean{BMSZ.Counting.Analytic.chain_column_vanish, BMSZ.Counting.Analytic.chain_column_width, BMSZ.Counting.Analytic.chain_column_gap}
+  \lean{BMSZ.Counting.Analytic.chain_rank_strict, BMSZ.Counting.Analytic.chain_square_eq_linear, BMSZ.Counting.Analytic.chain_column_rank_bound}
+  \lean{BMSZ.Counting.Analytic.chain_maximal_rank, BMSZ.Counting.Analytic.chain_square_sum_mono}
+  \lean{BMSZ.Counting.Analytic.chain_head_dimension_sum, BMSZ.Counting.Analytic.chain_head_total, BMSZ.Counting.Analytic.chain_kernel_cap}
+  \lean{BMSZ.Counting.Analytic.chain_column_pair_bound, BMSZ.Counting.Analytic.chain_square_kernel_cap, BMSZ.Counting.Analytic.chain_head_last_test}
+  \lean{BMSZ.Counting.Analytic.chain_kernel_width_growth, BMSZ.Counting.Analytic.chain_head_second_difference, BMSZ.Counting.Analytic.chain_value_dimension}
+  \lean{BMSZ.Counting.Analytic.chain_column_pair_zero_target}
+  \lean{BMSZ.Counting.Analytic.chain_rank_upper, BMSZ.Counting.Analytic.chain_vanish_at_dimension, BMSZ.Counting.Analytic.chain_kernel_profile}
+  \lean{BMSZ.Counting.Analytic.chain_column_profile, BMSZ.Counting.Analytic.chain_principal_similarity, BMSZ.Counting.Analytic.chain_principal_row_count}
+  \lean{BMSZ.Counting.Analytic.chain_principal_complement, BMSZ.Counting.Analytic.chain_zero_profile, BMSZ.Counting.Analytic.chain_principal_kernel_criterion}
+  \lean{BMSZ.Counting.Analytic.chain_principal_longest}
+  \leanok
+  \uses{def:jc_space, lem:orbit_jordan, lem:jordan_match}
+  Write $r_i(T)=\dim T^i V$ and $c_i(T)=r_i(T)-r_{i+1}(T)$, starting
+  at zero. The columns decrease weakly, $\dim H_i=c_i-c_{i+1}$, and
+  $\dim\ker T^k=\sum_{i<k} c_i$. For nilpotent $T$ in dimension $d$
+  we have $T^d=0$ and $r_k\le\max(d-k,0)$. Equality throughout is
+  equivalent to $\dim\ker T\le1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply rank and nullity to consecutive powers. The induced map from
+  the next kernel quotient into the preceding one is injective.
+  The head counts are the differences of consecutive column sizes.
+  The ranks of a nilpotent drop strictly until zero. If the first
+  column has size at most one, all nonzero columns have size one.
+  Conversely the rank at $k=1$ gives the kernel bound. For $d>0$ the
+  same condition is $T^{d-1}\ne0$.
+\end{proof}
+
+\begin{definition}[Values of an intertwiner]
+  \label{def:jc_values}
+  \lean{BMSZ.Counting.Analytic.ChainValues, BMSZ.Counting.Analytic.chainEvaluation, BMSZ.Counting.Analytic.chainLift}
+  \leanok
+  \uses{def:jc_space}
+  For $U$ on $W$ let $I(T,U)=\{A:V\to W\mid AT=UA\}$, with linear
+  maps understood. Evaluate on heads to obtain a map to
+  $\prod_{i<m}\operatorname{Hom}(H_i,\ker U^{i+1})$.
+  A tuple of values gives a map on $C$ by the row extension formula.
+\end{definition}
+
+\begin{theorem}[Interpolation of head values]
+  \label{thm:jc_interpolation}
+  \lean{BMSZ.Counting.Analytic.chain_map_kernels, BMSZ.Counting.Analytic.chain_map_images, BMSZ.Counting.Analytic.chain_map_level}
+  \lean{BMSZ.Counting.Analytic.chain_map_head, BMSZ.Counting.Analytic.chain_map_zero, BMSZ.Counting.Analytic.chain_map_ext}
+  \lean{BMSZ.Counting.Analytic.chain_map_head_injective, BMSZ.Counting.Analytic.chain_map_lower}
+  \lean{BMSZ.Counting.Analytic.chain_lift_head, BMSZ.Counting.Analytic.chain_lift_intertwines, BMSZ.Counting.Analytic.chain_lift_injective}
+  \lean{BMSZ.Counting.Analytic.chain_evaluation_injective, BMSZ.Counting.Analytic.chain_lift_after_evaluation, BMSZ.Counting.Analytic.chain_preimage_lifts}
+  \lean{BMSZ.Counting.Analytic.chain_extension_intertwiner_criterion, BMSZ.Counting.Analytic.chain_lift_slot}
+  \lean{BMSZ.Counting.Analytic.chain_evaluation_surjective, BMSZ.Counting.Analytic.chain_evaluation_bijective, BMSZ.Counting.Analytic.chain_extension_commutes}
+  \lean{BMSZ.Counting.Analytic.chain_reconstruct, BMSZ.Counting.Analytic.chain_interpolation_head, BMSZ.Counting.Analytic.chain_evaluation_zero}
+  \lean{BMSZ.Counting.Analytic.chain_evaluation_maps_kernel}
+  \lean{BMSZ.Counting.Analytic.chain_extension_realized}
+  \leanok
+  \uses{def:jc_values, thm:jc_synthesis}
+  For $T^m=0$ on finite-dimensional $V$, evaluation is bijective for
+  every endomorphism $U$ of a complex vector space $W$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Intertwining preserves the kernels and images of corresponding powers.
+  Thus head values land in the indicated kernels. Extend any tuple to $C$.
+  Each bottom obstruction vanishes, so the extension intertwines $E$ with
+  $U$. Composing with $S^{-1}$ gives a solution. If two maps have the same
+  head values, their difference vanishes on each shifted head, hence on
+  the entire image of synthesis.
+\end{proof}
+
+\begin{definition}[The linear equivalence on intertwiners]
+  \label{def:jc_hom}
+  \lean{BMSZ.Counting.Analytic.chainHomEquiv}
+  \leanok
+  \uses{thm:jc_interpolation}
+  Bundle the bijective linear evaluation as an equivalence between
+  $I(T,U)$ and the product of the spaces of head values.
+\end{definition}
+
+\begin{theorem}[The column pairing]
+  \label{thm:jc_dimension}
+  \lean{BMSZ.Counting.Analytic.chain_intertwiner_dimension, BMSZ.Counting.Analytic.chain_intertwiner_rows, BMSZ.Counting.Analytic.chain_intertwiner_cap}
+  \lean{BMSZ.Counting.Analytic.chain_intertwiner_to_zero, BMSZ.Counting.Analytic.chain_centralizer_square, BMSZ.Counting.Analytic.chain_intertwiner_transpose}
+  \lean{BMSZ.Counting.Analytic.chain_intertwiner_ranks, BMSZ.Counting.Analytic.chain_intertwiner_from_regular, BMSZ.Counting.Analytic.chain_hom_inverse_head}
+  \leanok
+  \uses{def:jc_hom, lem:jc_columns}
+  For finite-dimensional $V,W$ and $T^m=0$,
+  \[
+   \dim I(T,U)=\sum_{i<m}\dim H_i\,\dim\ker U^{i+1}
+               =\sum_{i<m} c_i(T)c_i(U).
+  \]
+  In particular the centralizer dimension $z(T)=\dim I(T,T)$ is
+  $\sum_{i<m}c_i(T)^2$. The target $U$ may be arbitrary.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take dimensions in the product equivalence. Substitute
+  $\dim H_i=c_i(T)-c_{i+1}(T)$ and sum the consecutive nullities
+  by parts. The end term vanishes since $c_m(T)=0$. When both
+  operators are nilpotent one may extend both sums by zero columns
+  to a common bound and exchange the factors.
+\end{proof}
+
+\begin{definition}[The orbit and the rank bounds]
+  \label{def:jc_loci}
+  \lean{BMSZ.Counting.Analytic.chainOrbit, BMSZ.Counting.Analytic.chainClosure, BMSZ.Counting.Analytic.chainRankCeiling}
+  \lean{BMSZ.Counting.Analytic.chainRegular}
+  \leanok
+  \uses{lem:jc_columns}
+  For an endomorphism $T$ of $V$, write $\mathcal O_T$ for its orbit
+  under all linear automorphisms. Use the topology whose basic opens
+  are the nonvanishing sets of polynomial functions. Write $B_T$ for
+  the set of $U$ with $r_i(U)\le r_i(T)$ for all $i$. The regular locus
+  consists of nilpotents with kernel of dimension at most one.
+\end{definition}
+
+\begin{proposition}[The rank order and the square sum]
+  \label{prop:jc_rank}
+  \lean{BMSZ.Counting.Analytic.chain_rank_order_iff, BMSZ.Counting.Analytic.chain_order_partial, BMSZ.Counting.Analytic.chain_order_nilpotent}
+  \lean{BMSZ.Counting.Analytic.chain_order_pairing, BMSZ.Counting.Analytic.chain_order_rank_recovery, BMSZ.Counting.Analytic.chain_order_column_recovery}
+  \lean{BMSZ.Counting.Analytic.chain_order_finite_test, BMSZ.Counting.Analytic.chain_pair_square_bound, BMSZ.Counting.Analytic.chain_pair_square_rigid}
+  \lean{BMSZ.Counting.Analytic.chain_order_profile_strict}
+  \lean{BMSZ.Counting.Analytic.chain_order_square_interval, BMSZ.Counting.Analytic.chain_order_square_mono, BMSZ.Counting.Analytic.chain_pair_symmetric_eq}
+  \lean{BMSZ.Counting.Analytic.chain_order_square_columns, BMSZ.Counting.Analytic.chain_order_square_equality, BMSZ.Counting.Analytic.chain_square_parity}
+  \lean{BMSZ.Counting.Analytic.chain_square_linear_gap, BMSZ.Counting.Analytic.chain_order_square_orbit}
+  \leanok
+  \uses{lem:jc_columns, def:jc_loci}
+  If $U\in B_T$, the partial sums of the columns of $U$ dominate those
+  of $T$. On any initial interval of indices we have
+  \[
+   \sum c_i(T)^2\le\sum c_i(T)c_i(U)\le\sum c_i(U)^2 .
+  \]
+  Equality between the extremes implies equality of the columns on the
+  interval. If $T^m=0$, it suffices to compare the ranks through $m$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The partial sums are nullities. Pair them by summation by parts
+  with any weakly decreasing nonnegative sequence, first the columns
+  of $T$ and then those of $U$. In the equality case expand the sum
+  of the squares of the differences. Each term must vanish.
+  Once a power of $T$ vanishes the same power of $U$ vanishes.
+\end{proof}
+
+\begin{theorem}[The sharp minimum]
+  \label{thm:jc_regular}
+  \lean{BMSZ.Counting.Analytic.chain_centralizer_minimum, BMSZ.Counting.Analytic.chain_centralizer_kernel, BMSZ.Counting.Analytic.chain_centralizer_height}
+  \lean{BMSZ.Counting.Analytic.chain_centralizer_upper, BMSZ.Counting.Analytic.chain_centralizer_parity, BMSZ.Counting.Analytic.chain_centralizer_gap}
+  \lean{BMSZ.Counting.Analytic.chain_tangent_dimension, BMSZ.Counting.Analytic.chain_tangent_even}
+  \lean{BMSZ.Counting.Analytic.chain_centralizer_ranks}
+  \leanok
+  \uses{thm:jc_dimension, prop:jc_rank}
+  For nilpotent $T$ the minimum possible value of $z(T)$ is $d=\dim V$.
+  It occurs precisely when all columns have size at most one, equivalently
+  when $\dim\ker T\le1$, or when $r_k(T)=\max(d-k,0)$ for every $k$.
+  Otherwise $z(T)\ge d+2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The columns sum to $d$. Subtracting this sum from the square sum
+  leaves $\sum_i c_i(c_i-1)$, an even nonnegative integer. It vanishes
+  exactly in the stated case. Use the first column and the rank
+  criterion for the equivalent descriptions. A single string gives the
+  minimum, with the empty string understood in dimension zero.
+\end{proof}
+
+\begin{lemma}[Specialization of the power ranks]
+  \label{lem:jc_closure}
+  \lean{BMSZ.Counting.Analytic.chain_orbit_reverse, BMSZ.Counting.Analytic.chain_orbit_transitive, BMSZ.Counting.Analytic.chain_orbit_equal}
+  \lean{BMSZ.Counting.Analytic.chain_closure_order, BMSZ.Counting.Analytic.chain_ceiling_nilpotent, BMSZ.Counting.Analytic.chain_rank_ceiling_nested}
+  \lean{BMSZ.Counting.Analytic.chain_orbit_profile, BMSZ.Counting.Analytic.chain_orbit_closed_bound, BMSZ.Counting.Analytic.chain_orbit_recovery}
+  \leanok
+  \uses{def:jc_loci, lem:rank_open, lem:jordan_match}
+  For any $T$, the Zariski closure of $\mathcal O_T$ lies in the closed
+  set $B_T$. If $T$ is nilpotent, $B_T$ consists of nilpotents.
+  The points with the same power ranks as $T$ form its orbit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Similarity preserves the ranks. If some bound fails at $U$, a
+  polynomial rank certificate nonzero at $U$ excludes all of $B_T$
+  from its nonvanishing set. A zero power rank detects a zero power.
+  For the final assertion apply Jordan similarity to the equal profiles
+  of the two nilpotents.
+\end{proof}
+
+\begin{theorem}[Intertwiners and the boundary of a nilpotent orbit]
+  \label{thm:jc_boundary}
+  \lean{BMSZ.Counting.Analytic.chain_intertwiner_mono, BMSZ.Counting.Analytic.chain_centralizer_interval, BMSZ.Counting.Analytic.chain_centralizer_order}
+  \lean{BMSZ.Counting.Analytic.chain_centralizer_equality, BMSZ.Counting.Analytic.chain_centralizer_strict, BMSZ.Counting.Analytic.chain_closure_nilpotent}
+  \lean{BMSZ.Counting.Analytic.chain_boundary_strict, BMSZ.Counting.Analytic.chain_boundary_rank_witness, BMSZ.Counting.Analytic.chain_closure_mutual}
+  \leanok
+  \uses{lem:jc_closure, thm:jc_dimension, prop:jc_rank}
+  Let $U\in B_T$. For any nilpotent $A$ on any finite-dimensional
+  complex space, $\dim I(A,T)\le\dim I(A,U)$. If $T$ is nilpotent,
+  $z(T)\le z(U)$, with equality exactly on $\mathcal O_T$.
+  On $\overline{\mathcal O_T}\setminus\mathcal O_T$ we have $z(U)\ge z(T)+2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pair the partial sum inequalities with the columns of $A$.
+  For the centralizers take a common vanishing bound and compare the two
+  square sums. Equality recovers all columns, hence all ranks and the
+  orbit. A different orbit has a strictly smaller rank at some index
+  below $d$. The dimensions of both centralizers have the parity of $d$.
+  This argument only uses the inclusion of the orbit closure in $B_T$.
+\end{proof}
+
+\begin{proposition}[Relative openness of the regular locus]
+  \label{prop:jc_open}
+  \lean{BMSZ.Counting.Analytic.chain_rank_upper_open, BMSZ.Counting.Analytic.chain_nilpotent_closed, BMSZ.Counting.Analytic.chain_regular_ceiling}
+  \lean{BMSZ.Counting.Analytic.chain_regular_orbit, BMSZ.Counting.Analytic.chain_regular_extremal, BMSZ.Counting.Analytic.chain_kernel_small_open}
+  \lean{BMSZ.Counting.Analytic.chain_regular_open, BMSZ.Counting.Analytic.chain_orbit_open_ceiling, BMSZ.Counting.Analytic.chain_orbit_open_closure}
+  \lean{BMSZ.Counting.Analytic.chain_regular_dimension, BMSZ.Counting.Analytic.chain_singular_dimension, BMSZ.Counting.Analytic.chain_regular_ceiling_origin}
+  \lean{BMSZ.Counting.Analytic.chain_critical_closure, BMSZ.Counting.Analytic.chain_critical_ceiling, BMSZ.Counting.Analytic.chain_boundary_singular}
+  \lean{BMSZ.Counting.Analytic.chain_centralizer_sublevel, BMSZ.Counting.Analytic.chain_centralizer_separation}
+  \leanok
+  \uses{thm:jc_regular, thm:jc_boundary}
+  The nilpotent cone is closed. The locus $z(T)\le b$ is relatively
+  open in it for every $b$. Its regular locus is a single orbit,
+  and its complement in the cone is cut out by $z(T)\ge d+2$.
+  Every nilpotent orbit is relatively open in its closure and in $B_T$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The cone is given by $T^d=0$. At each nilpotent $T$ a polynomial
+  certificate guarantees all the lower bounds $r_i(U)\ge r_i(T)$.
+  On this open set, nilpotent $U$ have $z(U)\le z(T)$.
+  Intersecting the same open set with $B_T$ recovers the orbit.
+  The regular rank profile and the minimum formula give the claim
+  about the complement, including $d=0$.
+\end{proof}
+
+\begin{lemma}[The matrix and endomorphism models]
+  \label{lem:jc_matrix}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_power_kernel, BMSZ.Counting.Analytic.matrix_chain_difference, BMSZ.Counting.Analytic.matrix_chain_centralizer}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_intertwiner, BMSZ.Counting.Analytic.chain_triple_lie_map, BMSZ.Counting.Analytic.matrix_chain_preserves_nilpotence}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_nilpotent_iff, BMSZ.Counting.Analytic.matrix_chain_fix_image, BMSZ.Counting.Analytic.matrix_chain_action_iff}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_change_injective, BMSZ.Counting.Analytic.matrix_chain_change_inverse, BMSZ.Counting.Analytic.matrix_chain_transport}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_similarity_diagonal, BMSZ.Counting.Analytic.matrix_chain_change_exists, BMSZ.Counting.Analytic.matrix_chain_similarity_rank}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_realize_similarity, BMSZ.Counting.Analytic.matrix_chain_kernel_conjugacy}
+  \leanok
+  \uses{def:jc_loci, def:aum_data}
+  For a finite set $J$, let $M$ be the complex matrices on $J$ acting
+  on column vectors. The map to endomorphisms identifies commutators
+  and their kernels. A change of coordinates on $\mathbb C^J$ is
+  realized by a unit of $M$, acting by conjugation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the matrix of a linear map in the coordinate basis and the
+  inverse construction by matrix multiplication. Multiplication
+  corresponds to composition, so brackets, powers, kernels and the
+  intertwining relation correspond. Apply this to a linear equivalence
+  and its inverse to obtain the two inverse matrices.
+\end{proof}
+
+\begin{definition}[The reference raising and lowering matrices]
+  \label{def:jc_shift}
+  \lean{BMSZ.Counting.Analytic.matrixRaising, BMSZ.Counting.Analytic.matrixLowering, BMSZ.Counting.Analytic.matrixPowerRank}
+  \leanok
+  \uses{def:am_grading, lem:jc_strings}
+  On $n$ coordinates take the matrices $e_n,f_n$ of the length $n$
+  raising and lowering operators. For $n=0$ both are zero. For a
+  matrix $X$ use the power ranks of its action on column vectors.
+\end{definition}
+
+\begin{proposition}[The principal string in all dimensions]
+  \label{prop:jc_shift}
+  \lean{BMSZ.Counting.Analytic.matrix_string_diagonal, BMSZ.Counting.Analytic.matrix_string_neutral, BMSZ.Counting.Analytic.matrix_string_lower_initial}
+  \lean{BMSZ.Counting.Analytic.matrix_string_empty_kernel, BMSZ.Counting.Analytic.matrix_string_extremal, BMSZ.Counting.Analytic.matrix_string_zero_rank}
+  \lean{BMSZ.Counting.Analytic.matrix_string_upper, BMSZ.Counting.Analytic.matrix_string_lower, BMSZ.Counting.Analytic.matrix_string_commutator}
+  \lean{BMSZ.Counting.Analytic.matrix_string_empty}
+  \lean{BMSZ.Counting.Analytic.matrix_string_triple, BMSZ.Counting.Analytic.matrix_string_kernel, BMSZ.Counting.Analytic.matrix_string_kernel_line}
+  \lean{BMSZ.Counting.Analytic.matrix_string_range_hyperplane, BMSZ.Counting.Analytic.matrix_string_cyclic_step, BMSZ.Counting.Analytic.matrix_string_endpoint}
+  \lean{BMSZ.Counting.Analytic.matrix_string_ranks}
+  \lean{BMSZ.Counting.Analytic.matrix_string_order}
+  \leanok
+  \uses{def:jc_shift, lem:jc_matrix}
+  The standard grading $p_n$ forms a triple with $e_n,f_n$.
+  The kernel dimension of $e_n$ is $\min(n,1)$, its $k$th power has
+  rank $\max(n-k,0)$, and $e_n^k=0$ exactly for $k\ge n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On $n=i+1$ entries, $p_n$ has diagonal $i-2j$. The two matrices
+  move in opposite directions along the coordinate vectors, with
+  the lowering coefficients of the string model. The first vector
+  spans the kernel and the last generates the whole string. Read the
+  ranks from the images of the powers. When $n=0$ every matrix is zero,
+  including the identity.
+\end{proof}
+
+\begin{theorem}[Triples and conjugacy by power ranks]
+  \label{thm:jc_orbit}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_fix_dimension, BMSZ.Counting.Analytic.matrix_chain_triple_iff, BMSZ.Counting.Analytic.matrix_chain_nilpotent}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_lower_nilpotent, BMSZ.Counting.Analytic.matrix_chain_profile, BMSZ.Counting.Analytic.matrix_chain_rank_drop}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_power_bound, BMSZ.Counting.Analytic.matrix_chain_neutrals, BMSZ.Counting.Analytic.matrix_chain_rank_test}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_difference_spectrum}
+  \lean{BMSZ.Counting.Analytic.matrix_orbit_linear, BMSZ.Counting.Analytic.matrix_orbit_power_ranks, BMSZ.Counting.Analytic.matrix_orbit_kernel}
+  \lean{BMSZ.Counting.Analytic.matrix_orbit_nilpotent, BMSZ.Counting.Analytic.matrix_orbit_full_profile, BMSZ.Counting.Analytic.matrix_orbit_intertwiner}
+  \lean{BMSZ.Counting.Analytic.matrix_orbit_profile_iff, BMSZ.Counting.Analytic.matrix_orbit_power_conjugate, BMSZ.Counting.Analytic.matrix_orbit_profile_finite}
+  \lean{BMSZ.Counting.Analytic.matrix_nilpotent_iff_triple, BMSZ.Counting.Analytic.matrix_nilpotent_represented, BMSZ.Counting.Analytic.matrix_chain_rank_ceiling}
+  \lean{BMSZ.Counting.Analytic.matrix_chain_regular_iff, BMSZ.Counting.Analytic.matrix_chain_long_power, BMSZ.Counting.Analytic.matrix_one_string_test}
+  \lean{BMSZ.Counting.Analytic.matrix_principal_power_profile, BMSZ.Counting.Analytic.matrix_neutral_pair_conjugate, BMSZ.Counting.Analytic.matrix_chain_bound_attained}
+  \leanok
+  \uses{prop:jc_shift, thm:jc_completion, lem:jc_columns}
+  A complex square matrix admits a triple with that raising element
+  exactly when it is nilpotent. For nilpotent $X$, membership of $Y$
+  in its unit group orbit is equivalent to equality of the power ranks.
+  On $n$ coordinates this compares $X$ to $e_n$ by the single condition
+  $\dim\ker X\le1$. Two triples with equal raising profiles can be
+  conjugated to agree simultaneously on the raising and neutral elements.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the completion and nilpotence results through the matrix
+  equivalence. The commutator of the neutral element with $X^k$ is
+  $2kX^k$. Similarity preserves the ranks, and equality forces
+  nilpotence of $Y$ by the dimension bound. Use Jordan similarity and
+  realize its intertwiner by a unit. Apply the same procedure to the
+  simultaneous comparison and specialize to the reference profile.
+\end{proof}
+
+\begin{theorem}[The principal witness and its orbit]
+  \label{thm:jc_principal}
+  \lean{BMSZ.Counting.Analytic.matrix_fix_kernel, BMSZ.Counting.Analytic.matrix_fix_cap, BMSZ.Counting.Analytic.matrix_string_minimum}
+  \lean{BMSZ.Counting.Analytic.matrix_minimal_of_kernel, BMSZ.Counting.Analytic.matrix_fix_columns, BMSZ.Counting.Analytic.matrix_fix_minimum}
+  \lean{BMSZ.Counting.Analytic.matrix_fix_gap, BMSZ.Counting.Analytic.matrix_fix_parity}
+  \lean{BMSZ.Counting.Analytic.matrix_fix_orbit}
+  \lean{BMSZ.Counting.Analytic.matrix_minimal_dimension, BMSZ.Counting.Analytic.matrix_minimal_kernel, BMSZ.Counting.Analytic.matrix_minimal_longest}
+  \lean{BMSZ.Counting.Analytic.matrix_reference_orbit, BMSZ.Counting.Analytic.matrix_minimal_ranks, BMSZ.Counting.Analytic.matrix_principal_witness}
+  \lean{BMSZ.Counting.Analytic.matrix_unique_principal, BMSZ.Counting.Analytic.matrix_minimal_joint}
+  \leanok
+  \uses{thm:jc_regular, thm:jc_orbit, prop:am_generation, def:ax_principal}
+  In the full matrix Lie algebra, the dimension of the centralizer of
+  nilpotent $X$ is $\sum_i c_i(X)^2$. The reference triple is a
+  principal witness. Every triple with minimal raising centralizer
+  has raising element conjugate to $e_n$ and the same conjugation can
+  be chosen to identify the neutral elements. In particular the
+  principal orbit is unique for the unit group, including $n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Identify the Lie fixed space with the kernel of the intertwining
+  equation. Its dimension is at least $n$. The reference attains $n$
+  and its three distinguished weight spaces generate. Minimality among
+  raising elements is therefore equality, since each such element is
+  nilpotent. Apply the kernel and power rank criteria, then the
+  simultaneous comparison. For positive dimension the equivalent test
+  is $X^{n-1}\ne0$.
+\end{proof}
+
+\begin{definition}[The row sign and its multiplicity]
+  \label{def:jc_signs}
+  \lean{BMSZ.Counting.Analytic.chainSign, BMSZ.Counting.Analytic.chainCount, BMSZ.Counting.Analytic.chainUniform}
+  \lean{BMSZ.Counting.Analytic.chainSignSize}
+  \lean{BMSZ.Counting.Analytic.chainSlice, BMSZ.Counting.Analytic.chainSliceIn}
+  \leanok
+  \uses{def:jc_space, lem:jc_columns}
+  Put $b_i=c_i-c_{i+1}$. On a row of length $i+1$ let $D$ act by
+  $(-1)^i$. The $s$-slice retains the row if that scalar equals $s$
+  and is zero otherwise. Let $m_s$ be the sum of $(i+1)b_i$ over the
+  retained rows with $i<\dim V$. Uniformity at $s$ means that every
+  $i$ with $b_i>0$ has sign $s$.
+\end{definition}
+
+\begin{proposition}[A test using consecutive ranks]
+  \label{prop:jc_counts}
+  \lean{BMSZ.Counting.Analytic.chain_count_head, BMSZ.Counting.Analytic.chain_count_rank_formula, BMSZ.Counting.Analytic.chain_count_positive}
+  \lean{BMSZ.Counting.Analytic.chain_count_vanish, BMSZ.Counting.Analytic.chain_count_weighted, BMSZ.Counting.Analytic.chain_count_total}
+  \lean{BMSZ.Counting.Analytic.chain_count_intrinsic, BMSZ.Counting.Analytic.chain_uniform_heads, BMSZ.Counting.Analytic.chain_sign_size_intrinsic}
+  \lean{BMSZ.Counting.Analytic.chain_sign_size_total}
+  \lean{BMSZ.Counting.Analytic.chain_parity_sign, BMSZ.Counting.Analytic.chain_uniform_parity, BMSZ.Counting.Analytic.chain_uniform_odd}
+  \lean{BMSZ.Counting.Analytic.chain_uniform_even, BMSZ.Counting.Analytic.chain_uniform_common, BMSZ.Counting.Analytic.chain_uniform_spectral}
+  \lean{BMSZ.Counting.Analytic.chain_uniform_rank_test, BMSZ.Counting.Analytic.chain_uniform_full_size, BMSZ.Counting.Analytic.chain_uniform_other_size}
+  \lean{BMSZ.Counting.Analytic.chain_uniform_character}
+  \leanok
+  \uses{def:jc_signs}
+  For nilpotent $T$, the dimension of $H_i$ is $b_i$ and
+  $b_i>0$ exactly when $2r_{i+1}<r_i+r_{i+2}$.
+  We have $m_1+m_{-1}=\dim V$. Uniformity at $(-1)^{n+1}$
+  is equivalent to $i+1\equiv n\pmod 2$ for every occurring length.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Subtract consecutive column drops and use weak decrease of the
+  columns. The head count gives the sum of all row lengths with
+  multiplicity. Split it by sign. Equality of two powers of $-1$
+  over $\mathbb C$ is equality of their exponents modulo two.
+  With no occurring rows the universal conditions are vacuous.
+\end{proof}
+
+\begin{lemma}[The eigenspaces of the row involution]
+  \label{lem:jc_slice}
+  \lean{BMSZ.Counting.Analytic.chain_sign_involution, BMSZ.Counting.Analytic.chain_sign_automorphism, BMSZ.Counting.Analytic.chain_sign_brackets}
+  \lean{BMSZ.Counting.Analytic.chain_row_decomposition, BMSZ.Counting.Analytic.chain_slot_decomposition, BMSZ.Counting.Analytic.chain_slot_ext}
+  \lean{BMSZ.Counting.Analytic.chain_slot_spans, BMSZ.Counting.Analytic.chain_sign_include, BMSZ.Counting.Analytic.chain_slot_detects_scalar}
+  \lean{BMSZ.Counting.Analytic.chain_slice_member, BMSZ.Counting.Analytic.chain_slice_injective, BMSZ.Counting.Analytic.chain_slice_range}
+  \lean{BMSZ.Counting.Analytic.chain_sign_eigen_iff, BMSZ.Counting.Analytic.chain_sign_eigen_range, BMSZ.Counting.Analytic.chain_eigenspace_transport}
+  \lean{BMSZ.Counting.Analytic.chain_slice_dimension, BMSZ.Counting.Analytic.chain_slice_count, BMSZ.Counting.Analytic.chain_eigenspace_conjugate_dimension}
+  \leanok
+  \uses{prop:jc_counts, lem:jc_strings}
+  The row involution commutes with the string operators.
+  The image of the product of $s$-slices is precisely its $s$-eigenspace.
+  For nilpotent $T$ with cut-off $\dim V$ the dimension is $m_s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project the eigenvector equation onto each row. If the scalars differ,
+  their difference is invertible and the entire row vanishes. Conversely
+  each retained row satisfies the equation. The inclusion is injective,
+  so dimensions add over the retained rows. A linear equivalence
+  intertwining two operators identifies their eigenspaces.
+\end{proof}
+
+\begin{theorem}[The sign on each row of an arbitrary triple]
+  \label{thm:jc_phase}
+  \lean{BMSZ.Counting.Analytic.matrix_phase_eigenvector, BMSZ.Counting.Analytic.matrix_phase_neutral, BMSZ.Counting.Analytic.matrix_phase_string}
+  \lean{BMSZ.Counting.Analytic.matrix_phase_on_string, BMSZ.Counting.Analytic.matrix_phase_scalar_action, BMSZ.Counting.Analytic.matrix_phase_unit_sign}
+  \lean{BMSZ.Counting.Analytic.matrix_phase_separates}
+  \lean{BMSZ.Counting.Analytic.matrix_phase_similar}
+  \lean{BMSZ.Counting.Analytic.matrix_sign_coordinates, BMSZ.Counting.Analytic.matrix_sign_graded_coordinates, BMSZ.Counting.Analytic.matrix_sign_slot}
+  \lean{BMSZ.Counting.Analytic.chain_uniform_finite_heads, BMSZ.Counting.Analytic.chain_uniform_operator, BMSZ.Counting.Analytic.chain_uniform_transport}
+  \lean{BMSZ.Counting.Analytic.matrix_sign_on_row, BMSZ.Counting.Analytic.matrix_sign_conjugation}
+  \lean{BMSZ.Counting.Analytic.matrix_sign_subspace, BMSZ.Counting.Analytic.matrix_sign_dimension, BMSZ.Counting.Analytic.matrix_sign_scalar}
+  \lean{BMSZ.Counting.Analytic.matrix_sign_unit, BMSZ.Counting.Analytic.matrix_sign_single_rank, BMSZ.Counting.Analytic.matrix_sign_even}
+  \leanok
+  \uses{lem:jc_slice, thm:jc_orbit, thm:acorner_sign}
+  For a triple $(h,X,f)$ of complex matrices, $\exp(\pi\mathrm i h)$
+  acts by $(-1)^i$ on every length $i+1$ string in simultaneous
+  coordinates. Its $s$-eigenspace has dimension $m_s(X)$. It is the
+  scalar $s$ precisely under uniformity at $s$. The adjoint grading
+  is even exactly under uniformity at $1$ or at $-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the simultaneous coordinates the grading on slot $j$ is $i-2j$.
+  Apply the exponential series on that eigenvector. Its scalar is
+  $\exp(\pi\mathrm i(i-2j))=(-1)^i$. Decompose each vector as a sum of
+  slots to intertwine the actual exponential with the row involution.
+  Transport the slice computation and apply the central sign criterion.
+\end{proof}
+
+\begin{definition}[The finite product model]
+  \label{def:jc_family}
+  \lean{BMSZ.Counting.Analytic.FamilyAlgebra, BMSZ.Counting.Analytic.familyUnitAt, BMSZ.Counting.Analytic.familyUnits}
+  \lean{BMSZ.Counting.Analytic.familyLieAt}
+  \lean{BMSZ.Counting.Analytic.familyPrincipal, BMSZ.Counting.Analytic.familyRaising, BMSZ.Counting.Analytic.familyLowering}
+  \lean{BMSZ.Counting.Analytic.familySigns, BMSZ.Counting.Analytic.familyAlgAt}
+  \leanok
+  \uses{def:aum_data, def:jc_shift}
+  For a finite set $I$ and $n:I\to\mathbb N$, take
+  $R=\prod_{a\in I} M_{n(a)}(\mathbb C)$ with pointwise operations and
+  the commutator bracket. Evaluate matrices and units at $a$ and
+  assemble a tuple of units by taking both values and inverses
+  componentwise. Write $p,e,f$ for the tuple of reference triples.
+  A sign tuple with exponents $k$ has entries $(-1)^{k(a)}$.
+  Empty products and zero sizes are allowed.
+\end{definition}
+
+\begin{lemma}[Coordinates and supported matrices]
+  \label{lem:jc_family}
+  \lean{BMSZ.Counting.Analytic.family_unit_coordinates, BMSZ.Counting.Analytic.family_conjugation_at, BMSZ.Counting.Analytic.family_conjugators}
+  \lean{BMSZ.Counting.Analytic.family_orbit_iff, BMSZ.Counting.Analytic.family_fix_iff, BMSZ.Counting.Analytic.family_bracket_equations}
+  \lean{BMSZ.Counting.Analytic.family_triple_at}
+  \lean{BMSZ.Counting.Analytic.family_single_bracket, BMSZ.Counting.Analytic.family_distinct_lie, BMSZ.Counting.Analytic.family_single_sum}
+  \lean{BMSZ.Counting.Analytic.family_single_conjugate, BMSZ.Counting.Analytic.family_single_eigen, BMSZ.Counting.Analytic.family_single_fix}
+  \lean{BMSZ.Counting.Analytic.family_fix_product}
+  \leanok
+  \uses{def:jc_family}
+  The units identify bijectively with the product of unit groups.
+  Their action and orbits are componentwise. Projection preserves
+  triples. The Lie centralizer of a tuple is linearly equivalent to
+  the product of the Lie centralizers of its entries. A matrix supported
+  on one factor has the same weight equation there as in the product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate using the componentwise inverses. For the reverse orbit
+  inclusion choose a conjugator in each factor and assemble them.
+  The projections preserve brackets, and a bracket vanishes exactly
+  when its components vanish. Restriction and assembly therefore give
+  inverse linear maps on fixed spaces. A supported entry brackets to
+  zero in every other position. Summing the supported entries
+  recovers any tuple.
+\end{proof}
