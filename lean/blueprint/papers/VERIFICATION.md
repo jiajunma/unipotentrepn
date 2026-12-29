@@ -288,6 +288,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TY20 | a7aaf3a08b | 6 | 51 | Counting (4.1) and (4.3)–(4.6), 7.1–7.2, #146. Simultaneous matrix conjugacy of all three entries, quotient classification on the linear real forms, descent and stabilizer map with sign. Uniform parity, either constant compactness predicate. Fresh CPU job 4885512 after the conjugacy and quotient checks. |
 | RG1 | a86b30bb9e | 3 | 6 | The raising-lowering composite is injective at weight two. Opposite roots bracket into the Cartan, both root spaces are lines and the normalized coroot is unique, with no added structural input. The Weyl group and stabilizer conclusions of #28 remain. |
 | AV23 | d83765223d | 5 | 40 | Projection dimension in the Lie dual equals filtered growth on two-sided quotients. Coadjoint orbit and orbital slice definitions. The graded support of a highest weight generator lies in the orbital slice. Fresh job 4885566, request 8f0574c9d1cc40f6aaa7bf7a203108fd. No registered input. |
+| OC4 | fa50176d19 | 2 | 2 | OrbitCharacters follows from finite W, a regular dominant lattice direction and an actual leading tensor in each orbit. Strict descent is verified for every nonempty positive-root difference. No character identity is assumed in the reduction. Existence of the modules is tracked in #155. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
