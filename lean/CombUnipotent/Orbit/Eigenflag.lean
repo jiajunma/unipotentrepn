@@ -312,3 +312,15 @@ import CombUnipotent.Orbit.Eigenflag.GraphProductQuotient
 import CombUnipotent.Orbit.Eigenflag.GraphProductLength
 import CombUnipotent.Orbit.Eigenflag.GraphSpecialLength
 import CombUnipotent.Orbit.Eigenflag.LocalSpecialLength
+import CombUnipotent.Orbit.Eigenflag.EmptyImage
+import CombUnipotent.Orbit.Eigenflag.ScalarLine
+import CombUnipotent.Orbit.Eigenflag.EmptyRing
+import CombUnipotent.Orbit.Eigenflag.CompletePolynomialModel
+import CombUnipotent.Orbit.Eigenflag.EmptyCompletion
+import CombUnipotent.Orbit.Eigenflag.EmptyBranch
+import CombUnipotent.Orbit.Eigenflag.TopSpecialization
+import CombUnipotent.Orbit.Eigenflag.IncidentEigenspaces
+import CombUnipotent.Orbit.Eigenflag.OppositeResidualRank
+import CombUnipotent.Orbit.Eigenflag.NegateIncidence
+import CombUnipotent.Orbit.Eigenflag.CartanIncidence
+import CombUnipotent.Orbit.Eigenflag.CartanImage
