@@ -82,7 +82,7 @@ lemma prefixSum_pos_of_rowLen_pos {n : ℕ} (p : Nat.Partition n) {i k : ℕ}
   have hi : i ∈ Finset.range k := by simpa using hik
   exact lt_of_lt_of_le hpos (Finset.single_le_sum (fun _ _ => Nat.zero_le _) hi)
 
-noncomputable def instLE (n : ℕ) : LE (Nat.Partition n) where
+@[instance_reducible] noncomputable def instLE (n : ℕ) : LE (Nat.Partition n) where
   le mu lam := lam.Dominates mu
 
 attribute [scoped instance] instLE
@@ -92,7 +92,7 @@ lemma le_iff_dominates {n : ℕ} {mu lam : Nat.Partition n} :
     mu ≤ lam ↔ lam.Dominates mu :=
   Iff.rfl
 
-noncomputable def instPartialOrder (n : ℕ) : PartialOrder (Nat.Partition n) where
+@[instance_reducible] noncomputable def instPartialOrder (n : ℕ) : PartialOrder (Nat.Partition n) where
   le := (· ≤ ·)
   lt p q := p ≤ q ∧ ¬q ≤ p
   le_refl p := by

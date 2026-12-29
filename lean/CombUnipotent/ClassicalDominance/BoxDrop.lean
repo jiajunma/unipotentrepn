@@ -46,7 +46,7 @@ noncomputable def boxDrop (μ : YoungDiagram) (s t : ℕ) (_hst : s < t)
     rcases x with ⟨a, b⟩
     rcases y with ⟨c, d⟩
     rcases hle with ⟨hc, hd⟩
-    simp only [Finset.coe_insert, Finset.coe_erase, Set.mem_insert_iff, Set.mem_diff,
+    simp only [Finset.coe_insert, Finset.coe_erase, Set.mem_insert_iff, Set.mem_sdiff,
       Set.mem_singleton_iff] at hcell ⊢
     rcases hcell with hab | ⟨hab, hab_ne⟩
     · rcases hab with ⟨rfl, rfl⟩
