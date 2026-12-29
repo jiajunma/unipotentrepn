@@ -832,7 +832,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_quotient_of_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.total_counts, BMSZ.Counting.Continuation.AV.Flag.Roots.shifted_word}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_basis_of_lowered, BMSZ.Counting.Continuation.AV.Flag.Roots.word_length_le, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_of_lower_bound}
   \leanok
-  \uses{lem:av_verma_generator,def:av_pbw_verma,lem:av_verma_eigen,lem:av_positive}
+  \uses{lem:av_verma_generator,def:av_pbw_verma,lem:av_verma_eigen,def:av_highest}
   An ordinary Verma word basis implies the existence of the cyclic
   simple quotient at every parameter. Suppose the negative words
   span such a quotient at $\delta+\rho$. If the quotient is finite
@@ -1910,11 +1910,23 @@
 
 \section{Left order on actual annihilators}
 
+\begin{definition}[A lift of a simple reflection]
+  \label{def:av_root_lift}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simples, BMSZ.Counting.Continuation.AV.RootLift}
+  \leanok
+  \uses{def:av_highest}
+  For an ambient simple root $\alpha$ take a negative root
+  vector $f$ with nilpotent adjoint action and an inner
+  automorphism inducing the reflection of the full Cartan
+  in $\alpha$. Include an algebra automorphism of the
+  enveloping algebra agreeing with it on the generators.
+\end{definition}
+
 \begin{definition}[Two-term complexes and highest weight representatives]
   \label{def:av_twist}
-  \lean{BMSZ.Counting.Continuation.AV.RootLift, BMSZ.Counting.Continuation.AV.RootComplex, BMSZ.Counting.Continuation.AV.Standards.Twisting, BMSZ.LocalAssumptions.Twisting, BMSZ.LocalAssumptions.Duflo, BMSZ.Counting.Continuation.AV.Flag.Roots.simples, BMSZ.Counting.Continuation.AV.Flag.Roots.Generated, BMSZ.Counting.Continuation.AV.RootComplex.euler, BMSZ.Counting.Continuation.AV.Standards.TwistExistence, BMSZ.Counting.Continuation.AV.Standards.TwistAdditivity, BMSZ.Counting.Continuation.AV.Standards.TwistVerma, BMSZ.Counting.Continuation.AV.Standards.DufloAt, BMSZ.LocalAssumptions.Twisting.existence, BMSZ.LocalAssumptions.Twisting.additivity, BMSZ.LocalAssumptions.Twisting.verma, BMSZ.LocalAssumptions.Duflo.primitive}
+  \lean{BMSZ.Counting.Continuation.AV.RootComplex, BMSZ.Counting.Continuation.AV.Standards.Twisting, BMSZ.LocalAssumptions.Twisting, BMSZ.LocalAssumptions.Duflo, BMSZ.Counting.Continuation.AV.Flag.Roots.Generated, BMSZ.Counting.Continuation.AV.RootComplex.euler, BMSZ.Counting.Continuation.AV.Standards.TwistExistence, BMSZ.Counting.Continuation.AV.Standards.TwistAdditivity, BMSZ.Counting.Continuation.AV.Standards.TwistVerma, BMSZ.Counting.Continuation.AV.Standards.DufloAt, BMSZ.LocalAssumptions.Twisting.existence, BMSZ.LocalAssumptions.Twisting.additivity, BMSZ.LocalAssumptions.Twisting.verma, BMSZ.LocalAssumptions.Duflo.primitive}
   \leanok
-  \uses{def:av_composition,lem:av_localized}
+  \uses{def:av_root_lift,def:av_composition,lem:av_localized}
   For an ambient simple positive root $\alpha$, choose
   a negative root vector $f$ and an inner lift of its
   reflection. For a simple or Verma module $M$ take
@@ -2018,7 +2030,7 @@
   \lean{BMSZ.Counting.Continuation.AV.LieData.enveloping_equiv, BMSZ.Counting.Continuation.AV.LieData.exponential_lie, BMSZ.Counting.Continuation.AV.LieData.exponential_quadratic}
   \lean{BMSZ.Counting.Continuation.AV.LieData.ad_nilpotent, BMSZ.Counting.Continuation.AV.Flag.Roots.inner_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.rootLift_nonempty}
   \leanok
-  \uses{def:av_highest,lem:neutral_nilpotent,def:av_twist}
+  \uses{def:av_highest,lem:neutral_nilpotent,def:av_root_lift}
   For every positive root $\alpha$, the reflection on the full Cartan
   $H\mapsto H-\alpha(H)\check\alpha$ is induced by an inner Lie
   automorphism. It extends to an automorphism of the enveloping
@@ -3564,7 +3576,7 @@
   \label{def:av_pbw_verma}
   \lean{BMSZ.LocalAssumptions.OrdinaryBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.Exponents, BMSZ.Counting.Continuation.AV.Flag.Roots.counts, BMSZ.Counting.Continuation.AV.Flag.Roots.WordBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.VermaPBW, BMSZ.Counting.Continuation.AV.Flag.Roots.presented, BMSZ.Counting.Continuation.AV.Flag.Roots.vector, BMSZ.Counting.Continuation.AV.Flag.Roots.acts, BMSZ.Counting.Continuation.AV.Flag.Roots.presented_kernel, BMSZ.Counting.Continuation.AV.Flag.Roots.presented_cyclic, BMSZ.LocalAssumptions.OrdinaryBasis.monomials}
   \leanok
-  \uses{def:av_orbit_input}
+  \uses{def:av_highest}
   For each cyclic presentation with exactly the shifted Borel
   relations, the PBW input (\#157) asks for a basis indexed by
   nonnegative exponents $m_\alpha$ for the positive roots.
@@ -3954,7 +3966,7 @@
   \label{lem:av_gen_two}
   \lean{BMSZ.Counting.Continuation.AV.LieData.ef_preserves, BMSZ.Counting.Continuation.AV.LieData.generalized_two, BMSZ.Counting.Continuation.AV.Flag.in_generalized, BMSZ.Counting.Continuation.AV.Flag.generalized_line, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_in_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_line, BMSZ.Counting.Continuation.AV.Flag.Roots.triangular_span}
   \leanok
-  \uses{def:av_highest,def:av_orbit_input}
+  \uses{def:av_highest,lem:av_root_line}
   Each nonzero generalized adjoint weight lies on the
   corresponding root line. The Borel and the chosen negative
   root vectors together span the Lie algebra.
@@ -4042,11 +4054,31 @@
   primitive vector theorem for $\mathfrak{sl}_2$.
 \end{proof}
 
+\begin{lemma}[A positive direction from the root pairs]
+  \label{lem:av_positive_cartan}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallsAt, BMSZ.Counting.Continuation.AV.Flag.Roots.dilate, BMSZ.Counting.Continuation.AV.Flag.Roots.fewer_walls, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_cartan}
+  \leanok
+  \uses{lem:av_wall_coroot}
+  For every flag with the specified root pairs there is a
+  Cartan element $H$ with $\operatorname{Re}\alpha(H)\geq 1$
+  for every positive root $\alpha$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Start at zero. At each step take a large positive real
+  multiple of the current element and add the coroot supplied
+  by Lemma~\ref{lem:av_wall_coroot}. The previously positive real parts remain
+  positive. Each vanishing root now takes a nonnegative integer
+  value, and $\beta$ takes value two. The set of zeros decreases
+  strictly. Rescale once it is empty. The same construction
+  works when the root system is empty.
+\end{proof}
+
 \begin{theorem}[Height and growth without root geometry]
   \label{thm:av_absolute_height}
-  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallsAt, BMSZ.Counting.Continuation.AV.Flag.Roots.dilate, BMSZ.Counting.Continuation.AV.Flag.Roots.fewer_walls, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.height_all, BMSZ.Counting.Continuation.AV.Flag.Roots.dimension_bound, BMSZ.Counting.Continuation.AV.Flag.Roots.equality_of_slices, BMSZ.Counting.Continuation.AV.Flag.Roots.first_of_slices}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.height_all, BMSZ.Counting.Continuation.AV.Flag.Roots.dimension_bound, BMSZ.Counting.Continuation.AV.Flag.Roots.equality_of_slices, BMSZ.Counting.Continuation.AV.Flag.Roots.first_of_slices}
   \leanok
-  \uses{lem:av_wall_coroot,prop:av_height,prop:av_linked,lem:av_first_orbital}
+  \uses{lem:av_positive_cartan,prop:av_height,prop:av_linked,lem:av_first_orbital}
   Every flag with the specified root pairs has a positive
   direction and satisfies the height bound (\#144). Every
   cyclic highest quotient satisfies the dimension inequality.
@@ -4057,13 +4089,7 @@
 \end{theorem}
 \begin{proof}
   \leanok
-  Start at zero. At each step take a large positive real
-  multiple of the current element and add the coroot supplied
-  by the lemma. The previously positive real parts remain
-  positive. Each vanishing root now takes a nonnegative integer
-  value, and $\beta$ takes value two. The set of zeros decreases
-  strictly. Rescale once it is empty. The same construction
-  works when the root system is empty. Apply the spectral
+  Use Lemma~\ref{lem:av_positive_cartan}. Apply the spectral
   height bound and the direct generation theorem in the
   dimension and first term comparisons.
 \end{proof}
@@ -4227,7 +4253,7 @@
   \label{lem:av_split_basis}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.outside, BMSZ.Counting.Continuation.AV.Flag.Roots.distinct_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_independent, BMSZ.Counting.Continuation.AV.Word.pair, BMSZ.Counting.Continuation.AV.Word.pair_coeff, BMSZ.Counting.Continuation.AV.Word.pair_bijective, BMSZ.Counting.Continuation.AV.Word.pair_word, BMSZ.Counting.Continuation.AV.Flag.Roots.combined, BMSZ.Counting.Continuation.AV.Flag.Roots.triangularBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.shiftFor, BMSZ.Counting.Continuation.AV.Flag.Roots.upper, BMSZ.Counting.Continuation.AV.Flag.Roots.splitBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_span, BMSZ.Counting.Continuation.AV.Flag.Roots.triangular_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.upper_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.split_eq}
   \leanok
-  \uses{thm:av_direct_generation,thm:av_absolute_height,thm:av_word_basis}
+  \uses{thm:av_direct_generation,lem:av_positive_cartan,thm:av_word_basis}
   The chosen negative vectors give a basis modulo the Borel.
   With a basis of the Borel they give an enveloping algebra
   basis indexed by pairs of multisets. The negative letters
