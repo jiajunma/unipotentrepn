@@ -2978,6 +2978,9 @@ import CombUnipotent.Annihilator.NextLevel
 import CombUnipotent.Annihilator.MirrorValues
 import CombUnipotent.Annihilator.IncidentBase
 import CombUnipotent.Annihilator.WallSeparation
+import CombUnipotent.Annihilator.IncidentSystem
+import CombUnipotent.Annihilator.IntegralStabilizer
+import CombUnipotent.Annihilator.RootGeometry
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.WallSystem
