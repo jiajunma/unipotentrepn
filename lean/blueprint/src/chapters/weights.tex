@@ -638,6 +638,135 @@ component in the odd ordinary case belong to (6.24).
   so uniqueness fixes the sign.
 \end{proof}
 
+\subsection{The metaplectic group of a real symplectic space}
+
+\begin{proposition}
+  \label{prop:mp_half_group}
+  \lean{BMSZ.Counting.Metaplectic.Half, BMSZ.Counting.Metaplectic.half_ext, BMSZ.Counting.Metaplectic.value_ne, BMSZ.Counting.Metaplectic.base_one}
+  \lean{BMSZ.Counting.Metaplectic.halfOne, BMSZ.Counting.Metaplectic.halfMul, BMSZ.Counting.Metaplectic.halfInv, BMSZ.Counting.Metaplectic.half_assoc}
+  \lean{BMSZ.Counting.Metaplectic.half_one_mul, BMSZ.Counting.Metaplectic.half_inv_mul, BMSZ.Counting.Metaplectic.halfGroup, BMSZ.Counting.Metaplectic.project}
+  \lean{BMSZ.Counting.Metaplectic.value_mul, BMSZ.Counting.Metaplectic.project_onto}
+  \lean{BMSZ.Counting.Metaplectic.centralSign, BMSZ.Counting.Metaplectic.sign_ne, BMSZ.Counting.Metaplectic.sign_value, BMSZ.Counting.Metaplectic.sign_central}
+  \lean{BMSZ.Counting.Metaplectic.sign_square, BMSZ.Counting.Metaplectic.projection_kernel, BMSZ.Counting.Metaplectic.projection_fiber, BMSZ.Counting.Metaplectic.sign_free}
+  \lean{BMSZ.Counting.Metaplectic.project_finite}
+  \lean{BMSZ.Counting.Metaplectic.coordinates, BMSZ.Counting.Metaplectic.halfTopology, BMSZ.Counting.Metaplectic.coordinates_embedding, BMSZ.Counting.Metaplectic.coordinates_closed}
+  \lean{BMSZ.Counting.Metaplectic.project_cont, BMSZ.Counting.Metaplectic.value_cont, BMSZ.Counting.Metaplectic.points_cont, BMSZ.Counting.Metaplectic.half_cont}
+  \lean{BMSZ.Counting.Metaplectic.halfTopologicalGroup, BMSZ.Counting.Metaplectic.halfHausdorff, BMSZ.Counting.Metaplectic.half_second_countable, BMSZ.Counting.Metaplectic.half_locally_compact}
+  \lean{BMSZ.Counting.Metaplectic.projection_covering}
+  \leanok
+  Let $S$ be a closed subgroup of the signed unitary group. On
+  $\{(g,z)\in S\times\mathbb C:z^2=b(g)\}$ the product
+  \[
+        (g,z)(h,w)=(gh,zwc(g,h))
+  \]
+  defines a locally compact second countable topological group.
+  The projection is a covering map. Its fibre over $g$ consists
+  of two distinct points interchanged by the central element $(1,-1)$.
+\end{proposition}
+\begin{proof}
+  \uses{lem:mp_frame_root, prop:standard_unitary_cover}
+  \leanok
+  The identities for $b$ and $c$ give closure and associativity.
+  The second coordinate of the inverse is $(zc(g^{-1},g))^{-1}$.
+  The graph of the square equation is closed and $b(g)$ never
+  vanishes. The projection is onto by existence of complex square
+  roots. Apply the finite kernel covering criterion to this projection.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mp_symplectic_space}
+  \lean{BMSZ.Counting.Metaplectic.balanced, BMSZ.Counting.Metaplectic.exchange, BMSZ.Counting.Metaplectic.exchange_square, BMSZ.Counting.Metaplectic.exchange_cont}
+  \lean{BMSZ.Counting.Metaplectic.exchange_form, BMSZ.Counting.Metaplectic.alternating, BMSZ.Counting.Metaplectic.alternating_apply, BMSZ.Counting.Metaplectic.alternating_swap}
+  \lean{BMSZ.Counting.Metaplectic.alternating_real, BMSZ.Counting.Metaplectic.alternating_regular, BMSZ.Counting.Metaplectic.symplecticForm, BMSZ.Counting.Metaplectic.symplecticSpace}
+  \lean{BMSZ.Counting.Metaplectic.symplectic_hermitian, BMSZ.Counting.Metaplectic.symplectic_indices, BMSZ.Counting.Metaplectic.symplectic_coordinates}
+  \lean{BMSZ.Counting.Metaplectic.ordinary, BMSZ.Counting.Metaplectic.ordinary_apply, BMSZ.Counting.Metaplectic.symp, BMSZ.Counting.Metaplectic.mem_symp}
+  \lean{BMSZ.Counting.Metaplectic.symp_closed, BMSZ.Counting.Metaplectic.symplectic_group, BMSZ.Counting.Metaplectic.symplectic_unitary, BMSZ.Counting.Metaplectic.matrixAction}
+  \lean{BMSZ.Counting.Metaplectic.matrixAction_bijective, BMSZ.Counting.Metaplectic.sympEquiv, BMSZ.Counting.Metaplectic.symp_apply, BMSZ.Counting.Metaplectic.Mp}
+  \lean{BMSZ.Counting.Metaplectic.symplectic_covering, BMSZ.Counting.Metaplectic.rank_zero}
+  \lean{BMSZ.Counting.Metaplectic.units_cont, BMSZ.Counting.Metaplectic.plain_cont, BMSZ.Counting.Metaplectic.into_symp, BMSZ.Counting.Metaplectic.symp_cont}
+  \lean{BMSZ.Counting.Metaplectic.symp_eval_cont}
+  \lean{BMSZ.Counting.Metaplectic.standardProjection, BMSZ.Counting.Metaplectic.standard_onto, BMSZ.Counting.Metaplectic.original, BMSZ.Counting.Metaplectic.original_apply}
+  \lean{BMSZ.Counting.Metaplectic.original_kernel, BMSZ.Counting.Metaplectic.coordinates_preserve, BMSZ.Counting.Metaplectic.original_range, BMSZ.Counting.Metaplectic.change_coordinates}
+  \leanok
+  In signature $(n,n)$ let $J(x,y)=(\overline y,\overline x)$.
+  Let $S_n$ be its centralizer in the ordinary signed unitary group.
+  With $Q$ linear in the first argument, the alternating form
+  $B(v,w)=-\mathrm i Q(v,Jw)$ gives a model of every real
+  symplectic standard space of complex dimension $2n$.
+  The matrix action identifies $S_n$ with its full real symplectic
+  group. The cover acts on the given space with kernel $\{(1,\pm1)\}$.
+  Two choices of coordinates give actions related by inner conjugacy.
+\end{lemma}
+\begin{proof}
+  \uses{prop:standard_unique, lem:standard_unitary_coordinates, prop:mp_half_group}
+  \leanok
+  The involution satisfies
+  $Q(Jv,Jw)=-\overline{Q(v,w)}$. The formula for $B$ recovers
+  the signed Hermitian form with the phase of Counting, Section 6.1.
+  The classification of these spaces gives the coordinate map.
+  An isometry commuting with $J$ preserves $B$ exactly when it
+  preserves $Q$. The commutation equations are closed.
+  The adjugate formula makes inversion continuous in matrix entries.
+  To compare two coordinate maps, lift their transition element
+  through the surjective projection.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mp_compact}
+  \lean{BMSZ.Counting.Metaplectic.CompactMatrix, BMSZ.Counting.Metaplectic.compactMatrix, BMSZ.Counting.Metaplectic.compactMatrix_one, BMSZ.Counting.Metaplectic.compactMatrix_mul}
+  \lean{BMSZ.Counting.Metaplectic.compactMatrix_cont, BMSZ.Counting.Metaplectic.split_q, BMSZ.Counting.Metaplectic.compact_dot, BMSZ.Counting.Metaplectic.compact_pos}
+  \lean{BMSZ.Counting.Metaplectic.compact_neg, BMSZ.Counting.Metaplectic.compact_unitary, BMSZ.Counting.Metaplectic.compact_exchange, BMSZ.Counting.Metaplectic.compact_exists}
+  \lean{BMSZ.Counting.Metaplectic.symp_ext, BMSZ.Counting.Metaplectic.compactAction, BMSZ.Counting.Metaplectic.compact_matrix, BMSZ.Counting.Metaplectic.compact_injective}
+  \lean{BMSZ.Counting.Metaplectic.compact_cont, BMSZ.Counting.Metaplectic.compact_embedding, BMSZ.Counting.Metaplectic.compact_image, BMSZ.Counting.Metaplectic.compact_move}
+  \lean{BMSZ.Counting.Metaplectic.compact_base, BMSZ.Counting.Metaplectic.compact_multiplier}
+  \lean{BMSZ.Counting.Metaplectic.compactSheets, BMSZ.Counting.Metaplectic.mem_compactSheets, BMSZ.Counting.Metaplectic.compactLift, BMSZ.Counting.Metaplectic.compactLift_projection}
+  \lean{BMSZ.Counting.Metaplectic.compactLift_value, BMSZ.Counting.Metaplectic.compactLift_embedding, BMSZ.Counting.Metaplectic.compactLift_range, BMSZ.Counting.Metaplectic.compactLift_closed}
+  \leanok
+  The map $A\mapsto\operatorname{diag}(A,\overline A)$ embeds
+  $\mathrm U(n)$ as a compact subgroup of $S_n$.
+  Its entire inverse image in the covering group is isomorphic,
+  as a topological group, to
+  $\{(A,z)\in\mathrm U(n)\times\mathbb C^\times:z^2=\det A\}$
+  with coordinatewise multiplication.
+\end{lemma}
+\begin{proof}
+  \uses{lem:mp_symplectic_space, lem:mp_frame_root}
+  \leanok
+  The block matrix commutes with $J$ and preserves both summand forms.
+  It takes $E$ to $EA$. Consequently $b=\det A$ on these elements
+  and $c(g,\operatorname{diag}(A,\overline A))=1$ for all $g$.
+  Reading the positive block and the phase gives a continuous inverse
+  on the full preimage.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:mp_connected}
+  \lean{BMSZ.Counting.Metaplectic.realAction, BMSZ.Counting.Metaplectic.realAction_apply, BMSZ.Counting.Metaplectic.realAction_cont, BMSZ.Counting.Metaplectic.realAction_range}
+  \lean{BMSZ.Counting.Metaplectic.realAction_preconnected, BMSZ.Counting.Metaplectic.realAction_injective, BMSZ.Counting.Metaplectic.realAction_inverse_cont, BMSZ.Counting.Metaplectic.symp_connected}
+  \lean{BMSZ.Counting.Metaplectic.clopen_saturated, BMSZ.Counting.Metaplectic.connected_of_sign}
+  \lean{BMSZ.Counting.Metaplectic.halfTurn, BMSZ.Counting.Metaplectic.halfTurn_cont, BMSZ.Counting.Metaplectic.halfTurn_zero, BMSZ.Counting.Metaplectic.halfTurn_one}
+  \lean{BMSZ.Counting.Metaplectic.halfTurn_unitary, BMSZ.Counting.Metaplectic.rotation, BMSZ.Counting.Metaplectic.rotation_cont, BMSZ.Counting.Metaplectic.rotation_det}
+  \lean{BMSZ.Counting.Metaplectic.rotation_end, BMSZ.Counting.Metaplectic.signPath, BMSZ.Counting.Metaplectic.signPath_cont, BMSZ.Counting.Metaplectic.signPath_zero}
+  \lean{BMSZ.Counting.Metaplectic.signPath_one}
+  \lean{BMSZ.Counting.Metaplectic.connected, BMSZ.Counting.Metaplectic.zero_disconnected, BMSZ.Counting.Metaplectic.connected_iff, BMSZ.Counting.Metaplectic.original_double_cover}
+  \leanok
+  The double cover of $S_n$ above is connected if and only if $n>0$.
+  In rank zero it consists of exactly the two central signs.
+  This realizes the metaplectic group of Counting, Section 6.1.
+\end{proposition}
+\begin{proof}
+  \uses{lem:mp_compact, prop:mp_half_group}
+  \leanok
+  Connectedness of the real symplectic group follows from the
+  connectedness of its realification. Evaluation on the standard
+  basis recovers the complex entries continuously. In positive
+  rank rotate one coordinate of $\mathrm U(n)$ by $e^{2\pi\mathrm i t}$
+  and take $z=e^{\pi\mathrm i t}$. This joins the two signs over
+  the identity. Its translates join every pair in a fibre, so
+  any clopen set is the inverse image of a clopen set in $S_n$.
+  In rank zero the base is trivial and each sign is isolated.
+\end{proof}
+
 \section{Substitution in the diagonal count}
 
 \begin{proposition}[The full string spectrum in (8.4)--(8.9)]
