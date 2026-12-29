@@ -2645,3 +2645,278 @@ module $M$.
   test module gives the two transports, using inversion on the
   source. The prescribed vacuum factors occur on both sheets.
 \end{proof}
+
+\section{Algebraic Howe duality}
+
+\begin{lemma}[Lowest degree on the two compact groups]
+  \label{lem:hw_algebraic_lowest}
+  \lean{BMSZ.AC.Orbits.conjugates, BMSZ.AC.Orbits.projection, BMSZ.AC.Orbits.Tested, BMSZ.AC.Orbits.retract, BMSZ.AC.Orbits.inverse_map, BMSZ.AC.Orbits.reverse_vanishing, BMSZ.AC.Orbits.lowest, BMSZ.AC.Orbits.cyclic, BMSZ.AC.Orbits.together, BMSZ.AC.Orbits.jointly_tested, BMSZ.AC.Orbits.joint_lowest}
+  \leanok
+  Suppose a compact action is locally finite and has continuous
+  scalar coefficients. For two commuting such actions, a stable
+  subspace in a finite-dimensional degree admits a simultaneous
+  invariant complement. In this degree a nonzero intertwiner in
+  either direction gives a nonzero intertwiner in the other.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_algebraic_average}
+  \leanok
+  Average a retraction onto a stable finite-dimensional space.
+  Use the product action for the complement. On the image of a
+  nonzero intertwiner, split off the kernel and extend the inverse
+  using an averaged projection.
+\end{proof}
+
+\begin{lemma}[Raising operators on the polynomial space]
+  \label{lem:hw_algebraic_raise}
+  \lean{BMSZ.AC.Orbits.testTopology, BMSZ.AC.Orbits.testAdd, BMSZ.AC.Orbits.test_continuous, BMSZ.AC.Orbits.weakAction, BMSZ.AC.Orbits.compact_motion, BMSZ.AC.Model.source_motion, BMSZ.AC.Model.target_motion, BMSZ.Howe.Split.Symmetry.Raises, BMSZ.Howe.Split.Symmetry.Raises.raised_mem, BMSZ.Howe.Split.Symmetry.Models.raise_value, BMSZ.Howe.Lowest.algebraic_first, BMSZ.Howe.Lowest.algebraic_generate, BMSZ.Howe.Coordinates.polynomialGrade, BMSZ.Howe.Coordinates.algebraic_models, BMSZ.Howe.Coordinates.algebraic_raises, BMSZ.AC.Model.source_slots, BMSZ.AC.Model.target_slots, BMSZ.AC.Model.source_stable, BMSZ.AC.Model.target_stable, BMSZ.AC.Model.algebraic_grade_model}
+  \leanok
+  On the algebraic polynomials, in either order, the opposite
+  infinitesimal action has the prescribed quadratic leading terms.
+  If $J$ is the invariant complement in the first degree $d$
+  surviving modulo $L$, then no lower degree receives an
+  intertwiner from $J$. A stable enlargement containing the
+  intertwiners in degree $d$ contains their values in every degree
+  whenever the opposite raising operators preserve the enlargement.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_algebraic_lowest,thm:hw_grade_model,lem:hw_leading}
+  \leanok
+  Give the polynomial space the weak topology for its full
+  algebraic dual. Finite-dimensional orbits and scalar regularity
+  give continuity of the compact action on each vector. Removing
+  the vacuum factor identifies the two linear substitutions. The
+  coordinate map in the polynomial realization is the identity.
+  Products of invariant quadrics act by the required operators
+  modulo terms of smaller degree. Degree induction now gives
+  vanishing into the complement from lower degrees. Reverse this
+  vanishing and use the projection onto the complement in degree
+  $d$. The same induction propagates the values to higher degrees.
+\end{proof}
+
+\begin{theorem}[Algebraic correspondence on the full polynomial quotient]
+  \label{thm:hw_algebraic_howe}
+  \lean{BMSZ.AC.Model.generates_slot, BMSZ.AC.Model.algebraic_harmonics, BMSZ.AC.Model.algebraic_howe, BMSZ.AC.Model.algebraic_head, BMSZ.AC.Model.algebraic_correspondence}
+  \leanok
+  On classical covers the joint relation of the polynomial model
+  satisfies multiplicity one and uniqueness on both sides. For a
+  simple source, the realized full algebraic lift is zero or has
+  a unique maximal proper submodule. With the vacuum square
+  equations the action on this quotient is determined by the
+  model. The simple quotients are precisely the joint partners.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_algebraic_raise,prop:hw_algebraic_transport,thm:hw_algebraic_columns,
+    prop:hw_algebraic_descent,prop:hw_algebraic_head}
+  \leanok
+  The two compact commutants on the first complement commute by
+  the two invariant calculations and commutation of the phase
+  actions. Apply cyclicity in each order and propagate from that
+  degree. This proves the generation hypothesis of the algebraic
+  column argument. Descent through both relations identifies the
+  maps on the full quotient. Finite length gives the head assertion.
+\end{proof}
+
+\begin{lemma}[Restricted contragredient]
+  \label{lem:hw_restricted_action}
+  \lean{BMSZ.AC.finite_evaluations, BMSZ.AC.transposeAction, BMSZ.AC.HC.restricted, BMSZ.AC.HC.in_restricted, BMSZ.AC.HC.restricted_stable, BMSZ.AC.HC.restrictedK, BMSZ.AC.HC.restrictedK_apply, BMSZ.AC.HC.restrictedK_finite, BMSZ.AC.HC.transposeD, BMSZ.AC.HC.transpose_cov, BMSZ.AC.HC.restricted_d_stable, BMSZ.AC.HC.restrictedD, BMSZ.AC.HC.restrictedD_apply, BMSZ.AC.HC.restricted_bracket, BMSZ.AC.HC.finite_test, BMSZ.AC.HC.restricted_coefficient, BMSZ.AC.HC.restricted_regular, BMSZ.AC.HC.inverse_velocity, BMSZ.AC.HC.restricted_curve, BMSZ.AC.HC.restrictedDual, BMSZ.AC.HC.dual_compact, BMSZ.AC.HC.dual_lie}
+  \leanok
+  For a module $X$ on a classical cover the functionals with
+  finite-dimensional compact orbit span form a Harish-Chandra
+  module $X^\vee$. The compact action is the inverse transpose and
+  the infinitesimal action is the negative transpose.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_sheet_density}
+  \leanok
+  The orbit of a differentiated functional lies in the image of
+  the tensor product of the Lie algebra and its original orbit
+  span. A scalar test on a finite-dimensional space of functionals
+  agrees there with evaluation at a vector of $X$. Use this on the
+  orbit of the functional, adjoining its derivative for derivative
+  tests. Inversion is polynomial on the projected matrices.
+  Multiplying by the vacuum square restores the original two-term
+  rationality law. Invert the compact curve with initial direction
+  $-a$ to differentiate the contragredient at $a$.
+\end{proof}
+
+\begin{theorem}[Algebraic biduality]
+  \label{thm:hw_restricted_dual}
+  \lean{BMSZ.AC.HC.pull_restricted, BMSZ.AC.HC.restricted_separates, BMSZ.AC.HC.evaluation, BMSZ.AC.HC.evaluation_injective, BMSZ.AC.HC.bidual_mem, BMSZ.AC.HC.toBidual, BMSZ.AC.HC.toBidual_laws, BMSZ.AC.HC.bidual_test, BMSZ.AC.HC.finiteTypes_of_length, BMSZ.AC.HC.restricted_bidual, BMSZ.AC.HC.bidualEquiv, BMSZ.AC.HC.bidualEquiv_apply, BMSZ.AC.HC.bidualEquiv_laws, BMSZ.AC.HC.polarPart, BMSZ.AC.HC.polar_mem, BMSZ.AC.HC.polar_anti, BMSZ.AC.HC.restricted_length, BMSZ.AC.HC.restricted_simple}
+  \leanok
+  The restricted dual separates vectors. With finite compact-type
+  multiplicities, evaluation is an isomorphism onto the restricted
+  bidual. The restricted dual preserves finite length and takes
+  simple modules to simple modules.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_restricted_action,lem:hw_algebraic_lowest,thm:hw_algebraic_criterion}
+  \leanok
+  Project onto the finite orbit span of a nonzero vector. Pull back
+  a separating functional on the span. For surjectivity, reproduce
+  a vector of the restricted bidual by one finite compact kernel.
+  Its averages on $X$ lie in a common finite-dimensional space $S$
+  by finite multiplicities. The bidual functional therefore kills
+  the kernel of restriction to $S$. Ordinary finite-dimensional
+  biduality supplies its representing vector in $S$. Annihilators
+  strictly reverse invariant inclusions by separation on quotients.
+  Apply both chain conditions and the finite multiplicities of a
+  finite-length module.
+\end{proof}
+
+\begin{lemma}[Contraction in the algebraic tensor product]
+  \label{lem:hw_algebraic_contraction}
+  \lean{BMSZ.AC.HC.Respects.inverse, BMSZ.AC.HC.Isomorphic.refl, BMSZ.AC.HC.Isomorphic.symm, BMSZ.AC.HC.Isomorphic.trans, BMSZ.AC.HC.Respects.pull, BMSZ.AC.HC.Respects.pull_laws, BMSZ.AC.HC.Isomorphic.dual, BMSZ.AC.HC.isomorphic_bidual, BMSZ.AC.HC.isomorphic_dual_iff, BMSZ.AC.HC.slice, BMSZ.AC.HC.slice_pure, BMSZ.AC.HC.eval_slice, BMSZ.AC.HC.slice_injective, BMSZ.AC.HC.in_slice, BMSZ.AC.Model.source_orbit, BMSZ.AC.Model.joint_test, BMSZ.AC.Model.joint_test_compact, BMSZ.AC.Model.joint_in_slice, BMSZ.AC.Model.PairedLaws, BMSZ.AC.Model.AlgebraicPaired, BMSZ.AC.Model.paired_laws, BMSZ.AC.HC.slice_compact, BMSZ.AC.HC.slice_lie, BMSZ.AC.HC.slice_left, BMSZ.AC.Model.slice_iff, BMSZ.AC.Model.contract_paired, BMSZ.AC.Model.contract_injective, BMSZ.AC.Model.contract_surjective, BMSZ.AC.Model.paired_equiv, BMSZ.AC.Model.paired_equiv_apply}
+  \leanok
+  For a source $X$ of finite compact multiplicities, contraction
+  identifies the space of paired polynomial maps into $X\otimes Y$
+  with the joint space for $X^\vee$ and $Y$. This identification
+  respects the compact and Lie actions.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_restricted_dual,def:hw_algebraic_joint}
+  \leanok
+  The restricted dual detects a finite tensor by evaluation. Fix a
+  polynomial and consider its finite source orbit span. A scalar
+  functional on $Y$ applied to a joint map gives a source
+  intertwiner on that span with values in the restricted bidual.
+  By biduality and finite multiplicities their values belong to a
+  common finite-dimensional subspace of $X$. Reconstruct the finite
+  tensor using a basis there. The inverse action and the negative
+  transpose give exactly the two source equations.
+\end{proof}
+
+\begin{theorem}[Paired multiplicity and the source projection]
+  \label{thm:hw_algebraic_paired}
+  \lean{BMSZ.AC.Model.Matches, BMSZ.AC.Model.unique_algebraic_source, BMSZ.AC.Model.unique_algebraic_target, BMSZ.AC.Model.algebraic_proportional, BMSZ.AC.Model.algebraic_multiplicity, BMSZ.AC.Model.paired_arrows, BMSZ.AC.Model.matches_iff_quotient, BMSZ.AC.Model.matches_iff_head, BMSZ.AC.Model.paired_algebraic_head, BMSZ.AC.Model.PolynomialOccurs, BMSZ.AC.Model.full_of_occurs, BMSZ.AC.Model.occurs_of_matches, BMSZ.AC.Model.matches_of_full, BMSZ.AC.Model.polynomial_occurrence, BMSZ.AC.Model.Matches.transport, BMSZ.AC.Model.matches_iso, BMSZ.AC.SimpleObject, BMSZ.AC.algebraicSetoid, BMSZ.AC.SimpleLabel, BMSZ.AC.SimpleObject.tag, BMSZ.AC.SimpleObject.tag_eq, BMSZ.AC.Model.partners, BMSZ.AC.Model.partners_tag, BMSZ.AC.Model.unique_left, BMSZ.AC.Model.unique_right, BMSZ.AC.Model.pairedSources, BMSZ.AC.Model.pairedTargets, BMSZ.AC.Model.algebraicGraph, BMSZ.AC.Model.algebraicGraph_iff, BMSZ.AC.Model.pairedSources_iff}
+  \leanok
+  For two simple modules the space of paired maps has dimension
+  zero or one and determines either partner from the other up to
+  isomorphism. With the vacuum square identities, a simple source
+  occurs on the polynomial space if and only if it has a partner.
+  This partner is the simple head of the full lift of the restricted
+  dual of the source.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_algebraic_contraction,thm:hw_algebraic_howe}
+  \leanok
+  Apply the joint uniqueness theorem to the contracted map. Duality
+  reflects isomorphisms of finite-length modules. A source map
+  pairs with evaluation to give a nonzero functional on the full
+  lift of $X^\vee$. Take a simple quotient and use inverse
+  contraction. Conversely a linear functional on the other tensor
+  factor detects a nonzero source map. The quotient of simple
+  objects by isomorphism carries the resulting bijection.
+\end{proof}
+
+\begin{lemma}[Exchange of the algebraic oscillator]
+  \label{lem:hw_algebraic_exchange}
+  \lean{BMSZ.AC.opposite_complex, BMSZ.AC.oppositeCover, BMSZ.AC.ClassicalCover.opposite, BMSZ.AC.opposite_lie, BMSZ.AC.reverseLie, BMSZ.AC.opposite_compact, BMSZ.AC.HC.restore, BMSZ.AC.HC.restore_simple, BMSZ.AC.opposite_grade, BMSZ.AC.reciprocal_grades, BMSZ.AC.exchange_vacuum, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.transport_axes, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.transport_quantize, BMSZ.AC.Model.exchangeIndex, BMSZ.AC.Model.exchange_dual, BMSZ.AC.Model.exchange_index, BMSZ.AC.Model.exchange_polarized, BMSZ.AC.Model.exchange_creation, BMSZ.AC.Model.exchange_chart, BMSZ.AC.Model.exchange_onto, BMSZ.AC.Model.exchangedOp, BMSZ.AC.Model.exchangedOp_apply, BMSZ.AC.Model.exchanged_scale, BMSZ.AC.Model.exchanged_lower, BMSZ.AC.Model.exchanged_upper, BMSZ.AC.Model.exchangeOscillator, BMSZ.AC.Model.exchange_lie, BMSZ.AC.Model.exchange_derivative, BMSZ.AC.Model.exchanged_source, BMSZ.AC.Model.exchanged_target, BMSZ.AC.Model.exchange_smul, BMSZ.AC.Model.exchange_semi, BMSZ.AC.Model.exchangeMove, BMSZ.AC.Model.exchanged, BMSZ.AC.Model.exchanged_omega, BMSZ.AC.Model.exchanged_omegaLeft}
+  \leanok
+  Interchange the two spaces and replace the old source by its
+  opposite. The compact projections and vacuum factors are
+  unchanged on the corresponding groups. On the same polynomials
+  the two infinitesimal and compact actions are exchanged. The
+  opposite module can be restored to the original group.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_vacuum_trace,lem:hw_polar}
+  \leanok
+  Exchanging the grading replaces a determinant by its reciprocal.
+  First check this on compact points and then by polynomial density.
+  Scale the exchanged chart maps by $\mathrm i$ so that the
+  switched Heisenberg map preserves the symplectic form. The
+  contraction of a basis with its symplectic dual is independent
+  of the chosen basis, giving the same quadratic operators.
+  Verify the two polynomial substitutions using the exchanged
+  moment maps and their pullback algebra structures.
+\end{proof}
+
+\begin{theorem}[Algebraic Howe duality on the occurrence sets]
+  \label{thm:hw_polynomial_duality}
+  \lean{BMSZ.AC.Model.PolynomialTargetOccurs, BMSZ.AC.Model.exchange_occurs, BMSZ.AC.Model.restore_match, BMSZ.AC.Model.target_of_matches, BMSZ.AC.Model.polynomial_target_occurrence, BMSZ.AC.Model.polynomialSources, BMSZ.AC.Model.polynomialTargets, BMSZ.AC.Model.pairedTargets_iff, BMSZ.AC.Model.polynomial_sources, BMSZ.AC.Model.polynomial_targets, BMSZ.AC.Model.polynomialGraph, BMSZ.AC.Model.polynomialGraph_iff, BMSZ.AC.Model.polynomial_duality}
+  \leanok
+  For a polynomial model on classical covers with the prescribed
+  vacuum squares, the two sets of isomorphism classes of simple
+  one-sided quotients are in bijection. The space of paired
+  intertwiners into the two modules has dimension one on this
+  graph and zero off it.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_algebraic_exchange,thm:hw_algebraic_paired}
+  \leanok
+  Apply the source occurrence theorem to the exchanged model.
+  Flip the two tensor factors and restore the opposite Lie action
+  to get a paired map on the original model. In the converse
+  direction evaluate against a restricted functional on the source.
+  Both occurrence sets now coincide with the respective projections
+  of the paired relation. Transport its graph and multiplicity.
+\end{proof}
+
+\section{The vacuum model and the two quotients}
+
+\begin{lemma}[Polynomial coordinates on the cyclic vacuum space]
+  \label{lem:hw_vacuum_coordinates}
+  \lean{BMSZ.AC.vacuumSpace, BMSZ.AC.vacuum_mem, BMSZ.AC.vacuum_stable, BMSZ.AC.vacuum_minimal, BMSZ.AC.vacuum_quantized, BMSZ.AC.vacuumOperator, BMSZ.AC.Model.generation, BMSZ.AC.Model.vacuum_range, BMSZ.AC.Model.vacuum_unique, BMSZ.AC.Model.VacuumMap, BMSZ.AC.Model.vacuum_map_of_embedding, BMSZ.AC.Model.VacuumMap.unique, BMSZ.AC.Model.VacuumMap.derived, BMSZ.AC.Model.vacuum_coordinates, BMSZ.AC.Model.vacuum_dense, BMSZ.AC.transferAction, BMSZ.AC.transfer_apply, BMSZ.AC.Rational.transfer, BMSZ.AC.extension_unique, BMSZ.AC.Model.VacuumMap.source, BMSZ.AC.Model.VacuumMap.target, BMSZ.AC.Model.VacuumMap.compact}
+  \leanok
+  In the given Schrödinger model, the smallest subspace containing
+  the normalized Gaussian and stable under all Heisenberg operators
+  is dense. There is a unique polynomial identification sending $1$
+  to that Gaussian and intertwining these operators. It transports
+  the two derived actions and both compact actions.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_polynomial_bracket,prop:hw_polynomial_laws}
+  \leanok
+  In the polynomial realization the opposite polarization supplies
+  creation operators for every variable. Induction on monomials
+  gives cyclicity and forces uniqueness. Apply the dense embedding
+  on the given basis. Quadratic quantization and compact covariance
+  give the two action identities, with the vacuum factor fixed by
+  the value at $1$. The argument includes an empty set of variables.
+\end{proof}
+
+\begin{lemma}[Transport of the full quotient and its graded map]
+  \label{lem:hw_vacuum_graded}
+  \lean{BMSZ.AC.tensorRelations, BMSZ.AC.Model.transport_relations, BMSZ.AC.Model.transport_quotient, BMSZ.AC.Model.transport_quotient_apply, BMSZ.AC.Model.vacuumSourceLie, BMSZ.AC.Model.vacuumTargetLie, BMSZ.AC.Model.vacuumRelations, BMSZ.AC.Model.VacuumFull, BMSZ.AC.Model.vacuumClass, BMSZ.AC.Model.VacuumMap.relations, BMSZ.AC.Model.VacuumMap.quotient, BMSZ.AC.Model.VacuumMap.quotient_apply, BMSZ.AC.Model.VacuumMap.K, BMSZ.AC.Model.VacuumMap.D, BMSZ.AC.Model.VacuumMap.K_class, BMSZ.AC.Model.VacuumMap.D_class, BMSZ.AC.move_act, BMSZ.AC.moveLayers, BMSZ.AC.forward_layers, BMSZ.AC.backward_layers, BMSZ.AC.gradedTransport, BMSZ.AC.gradedTransport_term, BMSZ.AC.Good.move, BMSZ.AC.gradedTransport_equivariant, BMSZ.AC.Model.VacuumMap.imageLayers, BMSZ.AC.Model.VacuumMap.image_space, BMSZ.AC.Model.VacuumMap.image_action, BMSZ.AC.Model.VacuumMap.imageTerm, BMSZ.AC.Model.VacuumMap.gradeEquiv, BMSZ.AC.Model.VacuumMap.gradeEquiv_term, BMSZ.AC.Model.VacuumMap.Weighted, BMSZ.AC.Model.VacuumMap.weighted}
+  \leanok
+  Tensoring the vacuum identification with the identity carries
+  both sets of relations onto the transported relations. The
+  induced isomorphism respects the target operators. For each
+  compatible good filtration the transported image filtration
+  gives a unique equivariant graded surjection with the pure
+  term formula in degree $\lfloor d/2\rfloor+m$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_vacuum_coordinates,prop:hw_polynomial_realization}
+  \leanok
+  Check the map and its inverse on each generating relation.
+  Both linear maps preserve the levels, so they give inverse maps
+  on the associated graded modules. Compose the polynomial
+  comparison with the graded isomorphism. The image span gives
+  the stated levels, and pure terms determine the map uniquely.
+\end{proof}
+
+\begin{theorem}[Comparison on the prescribed real pair]
+  \label{thm:hw_vacuum_comparison}
+  \lean{BMSZ.AC.ClassicalLift.Points, BMSZ.AC.ClassicalLift.source, BMSZ.AC.ClassicalLift.target, BMSZ.AC.ClassicalLift.compactLift, BMSZ.AC.ClassicalLift.stage_lift, BMSZ.AC.vacuumPart, BMSZ.AC.actual_vacua, BMSZ.AC.Model.VacuumMap.native_compact, BMSZ.AC.Model.VacuumMap.native_source, BMSZ.AC.Model.VacuumMap.native_target, BMSZ.AC.lift_onto, BMSZ.AC.actual_sheets, BMSZ.AC.Model.real_balance, BMSZ.AC.Model.realRelations, BMSZ.AC.Model.real_relations, BMSZ.AC.nativeRelations, BMSZ.AC.Model.VacuumMap.native_relations, BMSZ.AC.Model.VacuumMap.native_presentation, BMSZ.AC.VacuumComparison, BMSZ.AC.vacuum_comparison, BMSZ.AC.vacuum_model, BMSZ.AC.stage_vacuum_model}
+  \leanok
+  Every normalized real classical pair admits a single polynomial
+  model with these properties for every source module. The compact
+  relations may be formed using the actual real compact subgroup.
+  The two noncompact infinitesimal actions have the specified weak
+  derivatives in the real oscillator. These conclusions hold on
+  the prescribed stage covers as well.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_vacuum_graded,lem:hw_sheet_density}
+  \leanok
+  Use the compact lifts of the common family cover. On the
+  metaplectic group, specify the square root in addition to the
+  projected matrix to lift every real point. For each functional
+  on the tensor product, simultaneous invariance on these points
+  extends by the two-sheet coefficient identity. Double annihilation
+  now identifies the relation spaces before passage to the graded
+  objects. Apply the native weak derivative tests and the construction
+  of the polynomial model before choosing a source module.
+\end{proof}

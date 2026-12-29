@@ -168,6 +168,68 @@
   or a count of nonempty packets.
 \end{proof}
 
+\section{Real rank zero in the six classical rows}
+
+\begin{lemma}[The full compact inverse image]
+  \label{lem:jams_classical_compact}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.rank_zero_iff, BMSZ.Theory.Paper.JAMS.CompactRow.coord_vanishes, BMSZ.Theory.Paper.JAMS.CompactRow.compact_preimage_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.compact_of_full_subgroup, BMSZ.Theory.Paper.JAMS.rank_zero_compact}
+  \leanok
+  In the conventions for $p,q$ of Table 2.1, the real rank of
+  a valid classical signature is zero precisely when $p=0$ or
+  $q=0$, or the kind is $\mathrm D^*$ with $p=q=1$.
+  The standard group is then compact, including the full kernel
+  of its projection to the matrix group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In types $\mathrm B,\mathrm D$ take the minimum of the two
+  indices. For $\mathrm C$ and the metaplectic group the rank is
+  $p=q$. In $\mathrm C^*$ it is the minimum of the two halved
+  even indices. In $\mathrm D^*$ it is $\lfloor p/2\rfloor$ with
+  $p=q$. At rank zero every Cartan coordinate is the empty tuple.
+  The zero fibre on the matrix group is its compact subgroup.
+  The compact subgroup of the standard group is the inverse
+  image of that subgroup. Its continuous inclusion is therefore
+  surjective and its image is compact.
+\end{proof}
+
+\begin{definition}[Positive real rank]
+  \label{def:jams_positive_classical}
+  \lean{BMSZ.Theory.Paper.JAMS.PositiveRankClassicalStatement}
+  \leanok
+  Restrict the six classical assertions of Theorem~\ref{thm:jams_families}
+  to signatures of strictly positive real rank. Keep the entire
+  dual orbit condition, the same action and the genuine condition.
+\end{definition}
+
+\begin{theorem}[Classical unitarity at real rank zero]
+  \label{thm:jams_classical_rank}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.unitary_on_compact_classical, BMSZ.Theory.Paper.JAMS.compact_classical, BMSZ.Theory.Paper.JAMS.classical_iff_positive_rank}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_reduction}
+  \leanok
+  \uses{lem:jams_classical_compact,def:jams_positive_classical,thm:jams_compact_image,thm:jams_compact_unitary,thm:jams_families}
+  For every partition in the domain of (2.2), each special
+  action on one of the six standard groups at real rank zero
+  is unitarizable. The full classical assertion is equivalent to
+  Definition~\ref{def:jams_positive_classical}. Consequently the
+  independent Theorem 2.1 is equivalent to the linear assertions,
+  the two indefinite unitary assertions and this positive-rank
+  classical assertion together.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:jams_classical_compact}. The given
+  Casselman--Wallach hypothesis supplies the complete metrizable
+  locally convex space and continuous vector orbits. Use the
+  identity homomorphism in the compact coefficient construction
+  of the preceding section. It gives a continuous invariant
+  positive definite form on the given simple action. Restricting
+  to positive rank gives one implication. For the converse split
+  at rank zero and use this form there. Combine with
+  Theorem~\ref{thm:jams_compact_unitary} and the family split.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
