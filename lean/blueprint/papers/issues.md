@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 40 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 279 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 280 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -372,7 +372,8 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACZN | P1 | [#249](https://github.com/jiajunma/unipotentrepn/issues/249) | Put the PBW variety of a classical central quotient in the nilpotent cone | [#246](https://github.com/jiajunma/unipotentrepn/issues/246), [#247](https://github.com/jiajunma/unipotentrepn/issues/247), [#248](https://github.com/jiajunma/unipotentrepn/issues/248) |
 | ACEX | P1 | [#297](https://github.com/jiajunma/unipotentrepn/issues/297) | Extend coordinates across two relatively prime denominators in the orbit argument | – |
 | ACSA | P1 | [#299](https://github.com/jiajunma/unipotentrepn/issues/299) | Prove nilpotence of the special fibre torsion by saturation in a prime Rees algebra | [#297](https://github.com/jiajunma/unipotentrepn/issues/297) |
-| ACRE | P1 | [#300](https://github.com/jiajunma/unipotentrepn/issues/300) | Identify the special fibre of the quotient Rees algebra with the project PBW support | [#189](https://github.com/jiajunma/unipotentrepn/issues/189) |
+| ACNF | P1 | [#355](https://github.com/jiajunma/unipotentrepn/issues/355) | Lift both Noetherian conditions from the special fibre of a graded ring | [#299](https://github.com/jiajunma/unipotentrepn/issues/299) |
+| ACRE | P1 | [#300](https://github.com/jiajunma/unipotentrepn/issues/300) | Identify the special fibre of the quotient Rees algebra with the project PBW support | [#189](https://github.com/jiajunma/unipotentrepn/issues/189), [#355](https://github.com/jiajunma/unipotentrepn/issues/355) |
 | ACEV | P1 | [#301](https://github.com/jiajunma/unipotentrepn/issues/301) | Prove codimension at least two for every proper full nilpotent boundary stratum | [#213](https://github.com/jiajunma/unipotentrepn/issues/213), [#214](https://github.com/jiajunma/unipotentrepn/issues/214) |
 | ACNO | P1 | [#302](https://github.com/jiajunma/unipotentrepn/issues/302) | Choose the normalizing coordinates and two denominators on a maximal classical stratum | [#300](https://github.com/jiajunma/unipotentrepn/issues/300), [#301](https://github.com/jiajunma/unipotentrepn/issues/301), [#249](https://github.com/jiajunma/unipotentrepn/issues/249), [#206](https://github.com/jiajunma/unipotentrepn/issues/206), [#39](https://github.com/jiajunma/unipotentrepn/issues/39), [#205](https://github.com/jiajunma/unipotentrepn/issues/205) |
 | ACSS | P1 | [#303](https://github.com/jiajunma/unipotentrepn/issues/303) | Obtain the maximal full stratum directly for primitive classical enveloping quotients | [#299](https://github.com/jiajunma/unipotentrepn/issues/299), [#300](https://github.com/jiajunma/unipotentrepn/issues/300), [#302](https://github.com/jiajunma/unipotentrepn/issues/302), [#203](https://github.com/jiajunma/unipotentrepn/issues/203), [#189](https://github.com/jiajunma/unipotentrepn/issues/189) |
