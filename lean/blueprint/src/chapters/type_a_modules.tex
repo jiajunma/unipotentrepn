@@ -760,6 +760,46 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   projection test identifies the group centralizer.
 \end{proof}
 
+\begin{theorem}[Cartan subalgebras in a real form]
+  \label{thm:am_complexify}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.IsForm, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.IsForm.parts, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.IsForm.unique, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_real, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_add, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_lie}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_smul, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.complexify, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_mem, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mem_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.real_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.injective, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mem_normalizer_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.normalizer_eq, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.normalizer_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.joinParts, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.join_surjective, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.join_lie, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.join_zero_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mem_ucs_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.ucs_top_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.nilpotent_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.cartan_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.realForm_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.cartan_iff_of_realForm}
+  \leanok
+  Let $R$ be a real Lie subalgebra of a complex Lie algebra
+  $L$ with compatible real scalar action. Assume that
+  $R\times R\to L$, $(x,y)\mapsto x+iy$, is bijective,
+  as in the real form convention of Counting \S4.
+  For each real Lie subalgebra $A$ of $R$ put $A_{\mathbb C}=A+iA$.
+  Then $A_{\mathbb C}\cap R=A$ and
+  $N_L(A_{\mathbb C})=N_R(A)_{\mathbb C}$.
+  At each step $k$ of the upper central series,
+  \[
+      Z_k(A_{\mathbb C})=Z_k(A)+iZ_k(A).
+  \]
+  Consequently $A$ is Cartan in $R$ if and only if
+  $A_{\mathbb C}$ is Cartan in $L$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The bracket has real and imaginary parts
+  $[x,u]-[y,v]$ and $[x,v]+[y,u]$ for arguments
+  $x+iy$ and $u+iv$. This proves bracket closure.
+  Uniqueness of the two parts gives the intersection
+  formula. Bracketing against $u\in A$ tests the two
+  real parts of a normalizing element separately.
+  The full bracket formula proves the converse.
+  For the central series start with zero and apply
+  the same test to the condition that the bracket land
+  in the preceding term. Surjectivity gives equality
+  with the full algebra at exactly the same steps.
+  Thus nilpotence and self-normalization both descend
+  and ascend. The bundled real form hypothesis for
+  finite-dimensional Lie data unfolds to this bijection.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
