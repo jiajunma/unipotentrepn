@@ -226,3 +226,9 @@ import CombUnipotent.Orbit.Eigenflag.FiniteSlice
 import CombUnipotent.Orbit.Eigenflag.CoversFlags
 import CombUnipotent.Orbit.Eigenflag.FlagSlice
 import CombUnipotent.Orbit.Eigenflag.FiniteTopChart
+import CombUnipotent.Orbit.Eigenflag.PlaneOperator
+import CombUnipotent.Orbit.Eigenflag.PlaneNumerator
+import CombUnipotent.Orbit.Eigenflag.PluckerPolynomial
+import CombUnipotent.Orbit.Eigenflag.NumeratorPolynomial
+import CombUnipotent.Orbit.Eigenflag.SliceNumerator
+import CombUnipotent.Orbit.Eigenflag.RecoverSliceCoordinates
