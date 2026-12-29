@@ -25,18 +25,17 @@ variable {A U : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   {ι : Type} [Fintype ι] [DecidableEq ι]
 
 
-variable {v : MarkedCycle} (hs : Setup s xs q)
-    (hv : v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
-    {ψ : u.frame.native.large →* ℂ} (hψ : u.frame.native.Natural ψ)
+section
+variable {ψ : u.frame.native.large →* ℂ} {t : ℝ} (hψ : PowerControl ψ t)
     {Y : Sections R} (B : ScalarSection u ψ Y)
 
-include hs hv hψ
+include hψ
 
-theorem concentrates_in (e : (ι → ℂ) ≃ₗ[ℂ] u.frame.native.X) :
+theorem concentrates_in_of_control (e : (ι → ℂ) ≃ₗ[ℂ] u.frame.native.X) :
     Concentrates B := by
   obtain ⟨Y',⟨B'⟩⟩ := Directional.reciprocal_exists B hψ.continuous
   obtain ⟨b,hb⟩ := reciprocal_point B' hψ.continuous
-  obtain ⟨y,c,H,hy,hc,hH,h⟩ := estimates B B' b e hs hv hψ hb
+  obtain ⟨y,c,H,hy,hc,hH,h⟩ := estimates_of_control B B' b e hψ hb
   obtain ⟨_,hd,_,D,hD,hr⟩ := regularity e
   have hs' := ((B'.full _).mp ⟨b,rfl⟩).1
   have he : Covariant (fun m : wall u ↦ restricted ψ m⁻¹) (B'.compact b) := by
@@ -48,8 +47,27 @@ theorem concentrates_in (e : (ι → ℂ) ≃ₗ[ℂ] u.frame.native.X) :
   exact ⟨c⁻¹,‖(gamma ψ 1)⁻¹‖,by positivity,norm_nonneg _,
     weight_bound B y B' b hc (fun n ↦ (h n).1)⟩
 
+end
+
+variable {v : MarkedCycle} (hs : Setup s xs q)
+    (hv : v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
+    {ψ : u.frame.native.large →* ℂ} (hψ : u.frame.native.Natural ψ)
+    {Y : Sections R} (B : ScalarSection u ψ Y)
+
+include hs hv hψ
+
+theorem concentrates_in (e : (ι → ℂ) ≃ₗ[ℂ] u.frame.native.X) :
+    Concentrates B :=
+  concentrates_in_of_control (power_control hs hv hψ) B e
+
 theorem concentrates : Concentrates B :=
   concentrates_in hs hv hψ B (Module.finBasis ℂ u.frame.native.X).equivFun.symm
+
+open Diagonal.Forms in
+theorem concentrates_reciprocal {Y' : Sections R}
+    (B' : ScalarSection u (reciprocal ψ) Y') : Concentrates B' :=
+  concentrates_in_of_control (opposite_power_control hs hv hψ) B'
+    (Module.finBasis ℂ u.frame.native.X).equivFun.symm
 
 end DilationCoordinates
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange
