@@ -1254,3 +1254,91 @@ of the calculations below uses a regular section of an orbit map.
   each vector from that fibre and commute the kernel action
   with transport. A linear intertwiner preserves this scalar.
 \end{proof}
+
+\begin{lemma}[Lifting stabilizer curves through the identity]
+  \label{lem:hom_lift_curve}
+  \lean{BMSZ.Homogeneous.continuous_of_square, BMSZ.Homogeneous.derivative_square_iff, BMSZ.Homogeneous.curve_coordinate}
+  \lean{BMSZ.Homogeneous.curve_polynomial, BMSZ.Homogeneous.curve_vacuum_square, BMSZ.Homogeneous.LiftedCurve.differentiable}
+  \lean{BMSZ.Homogeneous.lift_curve, BMSZ.Homogeneous.lifted_curve_exists, BMSZ.Homogeneous.LiftedCurve}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal.curve_exists}
+  \leanok
+  \uses{thm:hom_cover,def:hom_admissible}
+  Let $p$ denote the matrix projection and $\omega$ the vacuum
+  character. Each curve through the identity whose projection
+  has a derivative at zero has a lift through the identity with
+  the same projection and with $\omega$ continuous at zero.
+  For every such lift $\omega$ is differentiable at zero. All
+  directions in the stabilizer Lie algebra occur.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a basis $(v_j)$ with dual basis $(v^j)$ write the matrix
+  $T$ as $\sum_j T(v_j)\otimes v^j$. Each linear coordinate
+  is a sum of matrix coefficients. Thus the projected velocity
+  differentiates all polynomials in the matrix, in particular
+  $\omega^2$. If $\omega$ itself is polynomial use the given
+  lift. Otherwise multiply by the central element of vacuum
+  $-1$ wherever the real part is negative. This fixes the
+  origin and the projection. Write $u$ for the new vacuum value.
+  Since $|u+1|\geq 1$ we have $|u-1|\leq |u^2-1|$, giving
+  continuity at zero. For every continuous choice through $1$,
+  dividing the difference quotient of $u^2$ by $u+1$ gives
+  the derivative of $u$. For each tangent direction start
+  with the projected Cayley curve of that velocity.
+\end{proof}
+
+\begin{proposition}[The square test for a line]
+  \label{prop:hom_half}
+  \lean{BMSZ.Homogeneous.unvacuum_unit, BMSZ.Homogeneous.unvacuum_square, BMSZ.Homogeneous.unvacuum_differentiable}
+  \lean{BMSZ.Homogeneous.half_trace_iff_square, BMSZ.Homogeneous.half_character, BMSZ.Homogeneous.HalfCharacter}
+  \leanok
+  \uses{lem:hom_lift_curve}
+  Let $A$ be a regular character on the matrix stabilizer
+  of $e$ and put $\chi(g)=A(p(g))/\omega(g)$ on its inverse
+  image. Write $t(P)=\operatorname{tr}(\operatorname{ad}P
+  |_{\mathfrak k_e})$. The identity
+  $(\chi\circ k)'(0)=t(P)/2$ on all continuous lifts of
+  projected velocity $P$ is equivalent to the square test
+  $((\chi\circ k)^2)'(0)=t(P)$ on all lifts of that velocity.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The character is differentiable on a lift continuous at
+  zero, by the polynomial numerator and the preceding lemma.
+  Its value at zero is $1$, so differentiation of the square
+  doubles the derivative. The square factors through the
+  projected curve because $\omega^2$ does. For an arbitrary
+  lift replace it by the lift of Lemma~\ref{lem:hom_lift_curve}
+  when computing the square.
+\end{proof}
+
+\begin{theorem}[Admissibility under evaluation and pullback]
+  \label{thm:hom_admissible_bundle}
+  \lean{BMSZ.Homogeneous.HalfTrace.of_equiv, BMSZ.Homogeneous.HalfTrace.equiv_iff, BMSZ.Homogeneous.AdmissibleFibre.equiv_iff}
+  \lean{BMSZ.Homogeneous.curveAt, BMSZ.Homogeneous.HalfTrace, BMSZ.Homogeneous.AdmissibleFibre}
+  \lean{BMSZ.Homogeneous.admissible_fibre_iff, BMSZ.Homogeneous.admissible_associated_iff, BMSZ.Homogeneous.admissible_pullback_iff}
+  \lean{BMSZ.Homogeneous.admissible_entry_iff, BMSZ.Homogeneous.AdmissibleEntry, BMSZ.Homogeneous.AdmissibleBundle}
+  \lean{BMSZ.Homogeneous.AdmissibleEntry.equiv_iff, BMSZ.Homogeneous.admissible_iso_iff, BMSZ.Homogeneous.admissible_bijective_iff}
+  \leanok
+  \uses{thm:hom_simple,prop:hom_genuine,lem:hom_lift_curve,thm:hom_pullback}
+  A bundle satisfies Definition 4.2 if and only if its
+  stabilizer representation is irreducible, genuine and has
+  derivative $P\mapsto t(P)I/2$. The same criterion holds
+  on the equivariantly trivialized pullback. It is preserved
+  in both directions by an equivariant isomorphism and by
+  taking the associated bundle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At the selected point, for every vector $v$ and functional
+  $\lambda$, test the derivative of
+  $\lambda(k(z)v)$ against $t(P)\lambda(v)/2$. These
+  coefficients agree before and after evaluation. The
+  stabilizer acts by this same operator on the pullback.
+  Under an intertwining isomorphism transport $v$ forward
+  and pull $\lambda$ back. Apply the inverse isomorphism
+  for the converse. The simple and genuine conditions
+  follow from Theorem~\ref{thm:hom_simple} and
+  Proposition~\ref{prop:hom_genuine}. No assumption about
+  the dimension of a simple fibre enters this comparison.
+\end{proof}
