@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.RealTransport
 import CombUnipotent.LocalAssumptions
 import CombUnipotent.Theory.GoodCoinvariantRelation
 
@@ -13,22 +14,28 @@ open GoodTower
 
 namespace Models
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
 
+/-- The category list is used only for the general series deduction.
+Every allowed pair must have actual real coordinates. -/
 structure Registered (D : LocalData) (M : Models) : Prop where
   categories : ∀ s z, category (M.atlas s z) ∈ D.smoothCategories
-  pairs : ∀ s z w, M.pair s z w → M.dualPair s z w ∈ D.howePairs
+  pairs : ∀ s z w, M.pair s z w → (M.dualPair s z w).RealModel
 
 namespace Registered
-variable (r : Registered D M) {s : Kind} {z w : Signs} {x y : M.A}
+
+theorem stable {D : LocalData} {M : Models} (r : M.Registered D) : M.Stable := by
+  intro s z w h
+  exact (r.pairs s z w h).closed
+
+theorem howe {D : LocalData} {M : Models} (r : M.Registered D)
+    {s : Kind} {z w : Signs} (hp : M.pair s z w) :
+  (M.dualPair s z w).Howe := by exact (r.pairs s z w hp).duality
+
+variable (r : Registered D M)
 include r
 
-theorem stable : M.Stable := fun s z w h ↦ LocalAssumptions.howeClosure _ (r.pairs s z w h)
-
-theorem howe (hp : M.pair s z w) : (M.dualPair s z w).Howe :=
-  LocalAssumptions.howeBilinear _ (r.pairs s z w hp)
-
-theorem finite (s : Kind) (z : Signs) (x : M.A) (hx : x ∈ M.valid s z) :
+theorem finite [LocalAssumptions D] (s : Kind) (z : Signs) (x : M.A) (hx : x ∈ M.valid s z) :
     UnitaryLift.Series (M.rep s z) (M.valid s z) x :=
   series (M.atlas s z) (LocalAssumptions.smoothFinite _ (r.categories s z)) x hx
 
