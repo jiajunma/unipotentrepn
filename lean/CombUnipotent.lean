@@ -1178,6 +1178,10 @@ import CombUnipotent.Symmetric.MarkedWordTensors
 import CombUnipotent.Symmetric.MarkedWordRegular
 import CombUnipotent.Symmetric.MarkedWordModel
 import CombUnipotent.Symmetric.MarkedWordWeights
+import CombUnipotent.Symmetric.MarkedFieldTests
+import CombUnipotent.Symmetric.MarkedFieldTranslate
+import CombUnipotent.Symmetric.MarkedFieldProducts
+import CombUnipotent.Symmetric.MarkedFieldCoefficient
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3231,6 +3235,7 @@ import CombUnipotent.Annihilator.CharacterPolynomial
 import CombUnipotent.Annihilator.CharacterInvariant
 import CombUnipotent.Annihilator.CorootSpan
 import CombUnipotent.Annihilator.TraceSymbol
+import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5697,6 +5702,7 @@ import CombUnipotent.Howe.ModeratePair
 import CombUnipotent.Howe.PrescribedRows
 import CombUnipotent.Howe.CompactTwo
 import CombUnipotent.Howe.CompactAll
+import CombUnipotent.Howe.CompactCompletions
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
