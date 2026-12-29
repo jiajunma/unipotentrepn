@@ -86,20 +86,26 @@ def paper_checklist(n, body, work, prereqs, items, pages):
     return [k for mark, k, _ in lines if mark == " "]
 
 
-def external_checklist(n, body, prereqs, definitions):
-    """Check an external statement independently of the paper numbering."""
-    _, heading, completion = body.partition("### Completion")
-    check(heading and "### Lean statement" in body, f"Missing external issue sections #{n}")
+def external_checklist(n, body, prereqs, declarations):
+    """Check each statement link independently of the paper numbering."""
+    before, heading, completion = body.partition("### Completion")
+    _, label, section = before.partition("### Lean statement")
+    check(heading and label, f"Missing external issue sections #{n}")
+    section = section.split("\n### ", 1)[0]
     links = re.findall(
         r"\[`(BMSZ\.[\w.]+)`\]\("
         + re.escape(REPO)
         + r"/blob/main/lean/(CombUnipotent/[\w/]+)\.lean\)",
-        body,
+        section,
     )
-    check(len(links) == 1, f"Expected one Lean statement link #{n}")
-    declaration, path = links[0]
-    module = path.replace("/", ".")
-    check((declaration, module) in definitions, f"Unrecognized statement or module #{n}")
+    check(links and len(links) == section.count("[`BMSZ."), f"Invalid Lean statement links #{n}")
+    names = [name for name, _ in links]
+    check(len(set(names)) == len(names), f"Repeated statement link #{n}")
+    for name, path in links:
+        check(
+            (name, path.replace("/", ".")) in declarations,
+            f"Unrecognized statement or module #{n} for {name}",
+        )
     # Parent issues and applications also appear in prose. Only work.tsv defines edges.
     references = {int(k) for k in re.findall(r"#(\d+)", body)}
     check(set(prereqs) <= references, f"Missing external prerequisite #{n}")
@@ -108,7 +114,7 @@ def external_checklist(n, body, prereqs, definitions):
         len(steps) == len(re.findall(r"^- \[[xX ]\]", body, re.MULTILINE)),
         f"Unsupported completion checklist #{n}",
     )
-    return declaration, [step for mark, step in steps if mark == " "]
+    return ",".join(names), [step for mark, step in steps if mark == " "]
 
 
 def load_issues(revision, issue_bytes):
@@ -129,7 +135,7 @@ def load_issues(revision, issue_bytes):
     check(set(pages) == {e["id"] for e in entries}, "Page and concordance IDs differ")
     check({e["work"] for e in entries} <= set(work_ids) | {"-"}, "Unknown work item")
     result = {}
-    definitions = None
+    declarations = None
     for w in rows:
         n = work_ids[w["work"]]
         i = issues[n]
@@ -151,13 +157,13 @@ def load_issues(revision, issue_bytes):
         if items:
             pending = paper_checklist(n, i["body"], w, prereqs, items, pages)
         else:
-            if definitions is None:
-                definitions = {
+            if declarations is None:
+                declarations = {
                     (r["declaration"], r["module"])
                     for r in table(revision, "replays")
-                    if r["kind"] == "definition"
+                    if r["kind"] in {"definition", "inductive"}
                 }
-            statement, pending = external_checklist(n, i["body"], prereqs, definitions)
+            statement, pending = external_checklist(n, i["body"], prereqs, declarations)
         check(pending, f"No unchecked statement in #{n}. Review scope manually.")
         result[n] = {
             "issue": n,
@@ -200,8 +206,8 @@ def command(revision, n, info=None):
         title = f"[{info['priority']}] #{n} {info['title']}"
         if "external_statement" in info:
             constraints.append(
-                f"{info['external_statement']} records a Lean proposition. "
-                "A checked definition leaves the proof of that proposition open."
+                f"Review the Lean declarations {info['external_statement']}. "
+                "Checking a definition or structure leaves the proof obligation open."
             )
         if review := info.get("review_before_assignment"):
             constraints.append(
