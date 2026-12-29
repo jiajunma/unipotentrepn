@@ -1840,3 +1840,108 @@ This proves the two algebraic implications in
 [#487](https://github.com/jiajunma/unipotentrepn/issues/487).
 The normalized realization and generation of the symbol for the
 actual family are still required in [#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+
+### HW70. Cancellation in the quotient of a compact block
+
+Let $A\subset L\subset M$ be modules over a commutative ring.
+Work on any Noetherian block $B$ in $M$ on which the image of
+$A\cap B$ generates modulo $t$ after inverting $s$.
+[Stabilization](../../CombUnipotent/AC/ReesStabilization.lean)
+applied to $B\cap L$ shows that $t$ is injective on
+$(B/(B\cap L))[s^{-1}]$.
+[The proof](../../CombUnipotent/LeviExtension/AxisBlock.lean)
+lifts a vector through as many powers of $t$ as the block needs.
+A vector in the kernel of $L/tL\to M/tM$ is represented by $ty$
+with $y\in M$. Taking a block containing $y$ proves that a power of
+$s$ takes the representative into $tL$. This works for every
+enlargement, including one that mixes different blocks.
+
+### HW71. The two punctured axes
+
+[Invert the parameter](../../CombUnipotent/LeviExtension/AxisLocalization.lean)
+on each quotient. The [actual map on fractions](../../CombUnipotent/LeviExtension/AxisInclusion.lean)
+comes from the inclusion on representatives. The first generation
+hypothesis on $A$ and the opposite generation hypothesis on $L$
+give both [isomorphisms on the punctured axes](../../CombUnipotent/LeviExtension/AxisOperator.lean).
+After removing power torsion the map on each axis is injective
+and its cokernel is power torsion. These maps commute with every
+coefficient-linear operator preserving $L$.
+[The converse for generation](../../CombUnipotent/LeviExtension/AxisCriterion.lean)
+on a Noetherian block clears the denominator of a preimage.
+The two identifications use no flatness at the origin.
+
+### HW72. From the punctured symbol to homogeneous columns
+
+In each shifted polynomial block use [the degree decomposition](../../CombUnipotent/LeviExtension/ColumnPieces.lean)
+row by row. Given a constant vector, use punctured generation to
+lift a power multiple modulo the transverse parameter. Evaluation
+at the unit point gives the constant vector itself. All
+[the homogeneous pieces](../../CombUnipotent/LeviExtension/ColumnExtraction.lean)
+belong to the graded lattice. This works at $(0,1)$ and also at
+$(1,0)$ with the opposite hypothesis.
+[Applying HW69](../../CombUnipotent/LeviExtension/LatticeFreeBlocks.lean)
+thus requires only surjectivity on the punctured symbol of each
+free block. This is the implication in
+[#504](https://github.com/jiajunma/unipotentrepn/issues/504).
+The action, compact blocks, graded submodule and the actual
+generation on the two axes still need to be constructed for
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+The equivariant class calculation in
+[#336](https://github.com/jiajunma/unipotentrepn/issues/336)
+is a separate step.
+
+### HW73. Generation at the two unit points
+
+Write $(u,v)$ for the surviving and transverse parameters in
+either order. [Substitution on the axis](../../CombUnipotent/LeviExtension/AxisRetraction.lean)
+sets $v=0$ and fixes $u$. Every polynomial differs from its
+substitution by a multiple of $v$. On a homogeneous input of
+degree $d$ the result is $u^d$ times its value at the unit point.
+
+[Raise the pieces](../../CombUnipotent/LeviExtension/AxisLift.lean)
+of any lift of the $i$th coordinate vector to a common degree $N$
+by multiplying by powers of $u$. In row $j$, multiplying the
+result by $u^{r_j}$ and restricting to the axis gives
+$u^N\delta_{ij}$. Cancel on the zero coordinates. Multiplication
+of the whole vector by $u^{r_i}$ now gives a lift of $u^N e_i$
+modulo the transverse variable.
+[The saturation](../../CombUnipotent/LeviExtension/AxisPoint.lean)
+therefore contains every basis vector of the block, including
+the vacuous case of a zero block. This gives
+[both identifications](../../CombUnipotent/LeviExtension/LatticePoints.lean)
+from the two point conditions.
+
+### HW74. A graded enlargement by finitely many lifts
+
+[Lift a finite compact generating space](../../CombUnipotent/LeviExtension/LiftStages.lean)
+by a linear section and express its basis vectors using a finite
+set of available homogeneous elements. Adjoin them to the initial
+lattice, taking the [smallest stable submodule](../../CombUnipotent/LeviExtension/LiftHull.lean)
+over the full polynomial ring. A second such enlargement is the
+same as adjoining the union of the two sets of lifts.
+[The grading](../../CombUnipotent/LeviExtension/LiftGrading.lean)
+is preserved because both parameters and the scaled Lie operators
+raise degree by one. At $(1,0)$ the image of the new lattice
+contains every stage of the inducing module. It therefore
+[fills every compact coordinate space](../../CombUnipotent/LeviExtension/LiftProjection.lean)
+as soon as the projections commute with evaluation.
+
+### HW75. One lattice on the two axes
+
+[The projection argument](../../CombUnipotent/LeviExtension/LiftAxes.lean)
+and [axes_of_lifts](../../CombUnipotent/LeviExtension/LatticeLifts.lean)
+use the same enlargement for all blocks. Begin with surjectivity
+of the initial lattice at the semisimple point $(0,1)$.
+HW72 and HW73 give a finite compact generating space at the
+inducing parameter. HW74 gives the other point condition at
+$(1,0)$ for the enlarged lattice. The result gives both localized
+isomorphisms and finite length of the inducing fibre.
+This completes the implications of
+[#510](https://github.com/jiajunma/unipotentrepn/issues/510).
+Generation at the first point, evaluation, the differential,
+the compact blocks with their coordinate maps, and the initial
+graded lattice are required from
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+The action of the full compact group and finiteness over
+the algebra of RS20 are tracked in
+[#524](https://github.com/jiajunma/unipotentrepn/issues/524).

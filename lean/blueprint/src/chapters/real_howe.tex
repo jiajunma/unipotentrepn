@@ -3948,3 +3948,166 @@ providing the individual powers at the prescribed parameter.
   own block. Apply the preceding specialization theorem with
   the ring action and parameter just computed.
 \end{proof}
+
+\subsection{The enlarged lattice on the punctured axes}
+
+\begin{lemma}[Cancellation on coefficient blocks]
+  \label{lem:hw_punctured}
+  \lean{BMSZ.Theory.LeviExtension.Punctured.Covers, BMSZ.Theory.LeviExtension.Punctured.Covers.enlarge, BMSZ.Theory.LeviExtension.Punctured.Covers.power, BMSZ.Theory.LeviExtension.Punctured.lift_power, BMSZ.Theory.LeviExtension.Punctured.Covers.cancel, BMSZ.Theory.LeviExtension.Punctured.Agreement, BMSZ.Theory.LeviExtension.Punctured.away, BMSZ.Theory.LeviExtension.Punctured.killed, BMSZ.Theory.LeviExtension.Punctured.killed_iff, BMSZ.Theory.LeviExtension.Punctured.fraction_zero, BMSZ.Theory.LeviExtension.Punctured.reflects_killed, BMSZ.Theory.LeviExtension.Punctured.bijective_away, BMSZ.Theory.LeviExtension.Punctured.cleaned, BMSZ.Theory.LeviExtension.Punctured.cleaned_injective, BMSZ.Theory.LeviExtension.Punctured.cleaned_power}
+  \leanok
+  Let $s,t$ be elements of a commutative ring $R$, and
+  $A\subset L\subset M$ be $R$-modules. Suppose each $x\in M$
+  lies in a Noetherian submodule $B$ such that for every $y\in B$
+  there are $n\geq0$ and $w\in B$ with $s^n y-tw\in A$.
+  If $tx\in L$, some $s^n x$ belongs to $L$.
+  A linear map with kernel and cokernel locally killed by
+  powers of $s$ becomes an isomorphism upon inverting $s$.
+  Its map after removing power torsion is injective.
+\end{lemma}
+\begin{proof}
+  \uses{lem:ac_rees_steps}
+  \leanok
+  On $B$ the chain of inverse images of $B\cap L$ under powers
+  of $t$ stabilizes, say at $k$. Iterating the generation hypothesis
+  gives $s^n x-t^k w\in L$ for some $n$ and $w\in B$.
+  Then $t^{k+1}w\in L$, so $t^kw\in L$ and $s^nx\in L$.
+  For the assertions about maps, a fraction is zero exactly when
+  its numerator is power torsion. A lift of a power multiple of a
+  numerator gives a lift of the fraction by multiplying the
+  denominator by the same power.
+\end{proof}
+
+\begin{theorem}[Identification away from both origins]
+  \label{thm:hw_axes}
+  \lean{BMSZ.Theory.LeviExtension.Punctured.multiples, BMSZ.Theory.LeviExtension.Punctured.multiple_zero, BMSZ.Theory.LeviExtension.Punctured.inclusion, BMSZ.Theory.LeviExtension.Punctured.inclusion_mk, BMSZ.Theory.LeviExtension.Punctured.Covers.agree, BMSZ.Theory.LeviExtension.Punctured.equivalence, BMSZ.Theory.LeviExtension.Punctured.equivalence_mk, BMSZ.Theory.LeviExtension.Punctured.specialize, BMSZ.Theory.LeviExtension.Punctured.natural, BMSZ.Theory.LeviExtension.Punctured.equivalence_natural, BMSZ.Theory.LeviExtension.axes_of_generation, BMSZ.Theory.LeviExtension.Punctured.clear_denominator, BMSZ.Theory.LeviExtension.Punctured.covers_iff, BMSZ.Theory.LeviExtension.Punctured.induced, BMSZ.Theory.LeviExtension.Punctured.cleaned_natural}
+  \leanok
+  Suppose the generation hypothesis of the preceding lemma holds
+  for $A$ and holds also with $s,t$ exchanged for $L$. Inclusion
+  then induces isomorphisms
+  \[
+    (L/tL)[s^{-1}]\longrightarrow(M/tM)[s^{-1}],
+    \qquad
+    (L/sL)[t^{-1}]\longrightarrow(M/sM)[t^{-1}].
+  \]
+  These maps, and the injections obtained by dividing the two
+  sides by the corresponding power torsion, intertwine every
+  coefficient-linear operator preserving $L$. On a Noetherian
+  block the generation hypothesis is equivalent to surjectivity
+  after localization.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_punctured}
+  \leanok
+  Modulo $t$ a kernel class is represented by $tx\in L$.
+  The preceding cancellation result makes a power of $s$ take it
+  into $tL$. The cokernel condition follows by generation.
+  Reverse the two parameters for the other map. On a Noetherian
+  block clear the denominator of a preimage to recover generation.
+  Intertwining follows on representatives and fractions.
+\end{proof}
+
+\begin{theorem}[Specialization using punctured generation]
+  \label{thm:hw_free_blocks}
+  \lean{BMSZ.Theory.LeviExtension.Columns.component, BMSZ.Theory.LeviExtension.Columns.component_degree, BMSZ.Theory.LeviExtension.Columns.component_sum, BMSZ.Theory.LeviExtension.Columns.piece, BMSZ.Theory.LeviExtension.Columns.piece_sum, BMSZ.Theory.LeviExtension.Columns.GradedBlock, BMSZ.Theory.LeviExtension.Columns.t, BMSZ.Theory.LeviExtension.Columns.s, BMSZ.Theory.LeviExtension.Columns.lifts_at_point, BMSZ.Theory.LeviExtension.Columns.columns, BMSZ.Theory.LeviExtension.Columns.columns_graded, BMSZ.Theory.LeviExtension.Columns.columns_mem, BMSZ.Theory.LeviExtension.Columns.span_point, BMSZ.Theory.LeviExtension.Columns.span_symbol, BMSZ.Theory.LeviExtension.Columns.span_inducing, BMSZ.Theory.LeviExtension.ParameterLattice.HasBlock, BMSZ.Theory.LeviExtension.ParameterLattice.HasBlock.columns, BMSZ.Theory.LeviExtension.ParameterLattice.finite_of_blocks}
+  \leanok
+  In the compact specialization theorem take a finite shifted free
+  $\mathbf C[t,s]$-block for each constant section, and a graded
+  submodule whose image at $(1,z)$ lies in the smaller lattice.
+  It suffices that the inclusion on the quotients by $t$ be
+  surjective after inverting $s$. The homogeneous columns also
+  span at $(1,0)$ under the opposite generation hypothesis.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_axes,thm:hw_from_columns}
+  \leanok
+  In the block lift a constant vector up to a power of $s$
+  modulo $t$. Evaluation at $(0,1)$ gives the required vector.
+  In row $i$ take the part of degree $k-r_i$ for $k\geq r_i$
+  and zero otherwise. Summing these pieces over a finite
+  common range recovers the lift. The graded submodule contains
+  each piece, so the corresponding columns span and the minor
+  argument applies. Exchanging the point and the two variables
+  gives the last assertion.
+\end{proof}
+
+\subsection{Generating on both axes from one compact enlargement}
+
+\begin{lemma}[A graded block on a coordinate line]
+  \label{lem:hw_unit_point}
+  \lean{BMSZ.Theory.LeviExtension.Columns.project, BMSZ.Theory.LeviExtension.Columns.Coordinates, BMSZ.Theory.LeviExtension.Columns.symbol_coordinates, BMSZ.Theory.LeviExtension.Columns.inducing_coordinates, BMSZ.Theory.LeviExtension.Columns.Coordinates.nonzero, BMSZ.Theory.LeviExtension.Columns.Coordinates.divides, BMSZ.Theory.LeviExtension.Columns.project_homogeneous, BMSZ.Theory.LeviExtension.Columns.project_component, BMSZ.Theory.LeviExtension.Columns.common_degree, BMSZ.Theory.LeviExtension.Columns.basis_lift, BMSZ.Theory.LeviExtension.Columns.FullAt, BMSZ.Theory.LeviExtension.Columns.full_saturation, BMSZ.Theory.LeviExtension.Columns.point_iff, BMSZ.Theory.LeviExtension.Columns.point_surjective, BMSZ.Theory.LeviExtension.Columns.axes_of_points}
+  \leanok
+  In a finite shifted polynomial block let $A$ be a graded
+  submodule. Let $u$ be one of $s,t$ and $v$ the other. The
+  image of $A$ at $u=1,v=0$ is the entire vector space if and
+  only if $A/vA\longrightarrow M/vM$ is surjective after
+  inverting $u$. This includes the empty block.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_axes,thm:hw_free_blocks}
+  \leanok
+  For a lift $y$ of a basis vector, multiply its degree $k$
+  component by $u^{N-k}$ for a common $N$ and add. The resulting
+  $z$ belongs to $A$. If $\rho$ substitutes zero for $v$ and
+  fixes $u$, then
+  \[
+       u^{r_j}\rho(z_j)=u^N y_j\big|_{u=1,v=0}.
+  \]
+  Cancel the nonzero power in every off-diagonal coordinate.
+  For the $i$th basis vector, $u^{r_i}z$ is now $u^N e_i$
+  modulo $v$. Thus the saturation of $A+vM$ by $u$ contains
+  every basis vector. This is generation on the punctured
+  axis. Conversely lift a power multiple modulo $v$ and evaluate.
+\end{proof}
+
+\begin{lemma}[Adjoining homogeneous lifts]
+  \label{lem:hw_enlargement}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.finite_lifts, BMSZ.Theory.LeviExtension.CompactLift.stages_le, BMSZ.Theory.LeviExtension.CompactLift.range_top, BMSZ.Theory.LeviExtension.CompactLift.Preserves, BMSZ.Theory.LeviExtension.CompactLift.enlarge, BMSZ.Theory.LeviExtension.CompactLift.original_le, BMSZ.Theory.LeviExtension.CompactLift.lifts_mem, BMSZ.Theory.LeviExtension.CompactLift.enlarged_stable, BMSZ.Theory.LeviExtension.CompactLift.enlarge_le, BMSZ.Theory.LeviExtension.CompactLift.enlarge_twice, BMSZ.Theory.LeviExtension.CompactLift.homogeneous, BMSZ.Theory.LeviExtension.CompactLift.Graded, BMSZ.Theory.LeviExtension.CompactLift.Raises, BMSZ.Theory.LeviExtension.CompactLift.raised, BMSZ.Theory.LeviExtension.CompactLift.scalar_pieces, BMSZ.Theory.LeviExtension.CompactLift.graded_enlarge, BMSZ.Theory.LeviExtension.CompactLift.block_graded, BMSZ.Theory.LeviExtension.CompactLift.enlarged_onto, BMSZ.Theory.LeviExtension.CompactLift.full_block}
+  \leanok
+  Suppose a two-parameter module $Y$ is spanned over $\mathbf C$
+  by homogeneous elements. The parameters and scaled Lie
+  operators raise degree by one. Evaluation $e:Y\to I$ at
+  $(1,0)$ is onto and intertwines the scaled Lie action with
+  the given infinitesimal action on $I$. Suppose a finite compact
+  space generates $I$. For any graded lattice $A\subset Y$
+  there is a finite set $T$ of homogeneous lifts such that the
+  smallest operator-stable coefficient submodule containing
+  $A$ and $T$ is graded and evaluates onto $I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the compact space by a linear section and cover its
+  finite generating set by the span of finitely many homogeneous
+  vectors. Evaluation of the enlargement contains every stage
+  generated from that compact space, by induction on the number
+  of Lie letters. For the grading consider the subspace of
+  vectors all of whose degree components belong to the enlargement.
+  It contains the initial lattice and the lifts, and is stable
+  under the scaled operators and both variables. Polynomial
+  induction and minimality give the result.
+\end{proof}
+
+\begin{theorem}[Simultaneous identifications after lifting]
+  \label{thm:hw_lifted_axes}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.Both, BMSZ.Theory.LeviExtension.CompactLift.block_axes, BMSZ.Theory.LeviExtension.ParameterLattice.block_at_symbol, BMSZ.Theory.LeviExtension.ParameterLattice.axes_of_lifts}
+  \leanok
+  Use the lattice and constant sections of the singular fibre
+  calculation. Suppose the compact coefficient projections on $Y$
+  respect the degree components, evaluate at $(1,0)$ as the
+  surjective coordinates of $I$, and cover the constant sections
+  in the given free blocks at $(1,z)$. Assume the projected initial
+  lattice at $(1,z)$ lies in the smaller local lattice and fills
+  each block at $(0,1)$. Under the preceding action and evaluation
+  hypotheses $I$ has finite length, and one homogeneous enlargement
+  gives both punctured isomorphisms for every projection.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_unit_point,lem:hw_enlargement,thm:hw_free_blocks}
+  \leanok
+  The first point gives the required surjectivity on the
+  punctured symbol. Specialization gives finite length and a
+  finite compact generating space. Lift once on the entire
+  module. Projection to any block now fills the other point by
+  compatibility with evaluation. The projections of the two
+  lattices are graded. Apply the coordinate-line lemma twice and
+  the two axis identifications for the same enlargement.
+\end{proof}
