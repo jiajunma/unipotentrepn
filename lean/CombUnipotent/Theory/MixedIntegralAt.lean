@@ -15,7 +15,7 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
@@ -23,13 +23,13 @@ open MixedParameter (Key)
 
 variable [LocalAssumptions (core b)]
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
-    [LocalAssumptions (trim (scope b t h F))]
-    (e : Assembly b t h F) (k : Key)
+    [LocalAssumptions (trim (scope b hAtlas t h F))]
+    (e : Assembly b hAtlas t h F) (k : Key)
 
 /-- The exact counted set and the integral formula on the actual action.
 The unique label uses the Pieri indices before transport to the flag. -/
-def ResultAt (d : Input (e.fixed b t h F).siegel k) : Prop :=
-  let m := (e.fixed b t h F).siegel
+def ResultAt (d : Input (e.fixed b hAtlas t h F).siegel k) : Prop :=
+  let m := (e.fixed b hAtlas t h F).siegel
   let P := Special (underlying b) k.orbit k.form
   let L := d.Realizes
   FixedFlags m ∧ m.IntegralCycles m.parabolic.registered.plan ∧
@@ -49,9 +49,9 @@ def ResultAt (d : Input (e.fixed b t h F).siegel k) : Prop :=
       I ≤ Annihilator.ideal δ → (∃! i, L i Y) ∧ UnitaryLift.Unitarizable Y
 
 set_option maxHeartbeats 2200000 in
-theorem specialize (a : e.Conclusion b t h F) (d : Input (e.fixed b t h F).siegel k) :
-    ResultAt b t h F e k d := by
-  let m := (e.fixed b t h F).siegel
+theorem specialize (a : e.Conclusion b hAtlas t h F) (d : Input (e.fixed b hAtlas t h F).siegel k) :
+    ResultAt b hAtlas t h F e k d := by
+  let m := (e.fixed b hAtlas t h F).siegel
   let R := m.parabolic.registered.plan
   have he : (fun i ↦ IntegralAt d.row R (fromPieri k.orbit k.z i)) = d.Realizes :=
     funext fun i ↦ funext fun Y ↦ propext (d.realizes_iff i Y).symm

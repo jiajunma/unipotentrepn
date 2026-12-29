@@ -13,7 +13,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
@@ -21,26 +21,26 @@ variable [LocalAssumptions (core b)]
   (i : Index (forms b).stages)
 
 abbrev placeOnTower :=
-  (forms b).coordinates (registered b) (groups b t h).pairs
+  (forms b).coordinates (registered b hAtlas) (groups b t h).pairs
 
-def row : GoodOscillator.Row ((OscillatorChoice.models b).tensors (registered b).stable)
-    (placeOnTower b t h) i.p i.hd :=
-  OscillatorChoice.row (underlying b) (registered b) _ (F i).a
+def row : GoodOscillator.Row ((OscillatorChoice.models b).tensors (registered b hAtlas).stable)
+    (placeOnTower b hAtlas t h) i.p i.hd :=
+  OscillatorChoice.row (underlying b) (registered b hAtlas) _ (F i).a
 
-abbrev comp := Catalog.components (registered b) (groups b t h).smooth
+abbrev comp := Catalog.components (registered b hAtlas) (groups b t h).smooth
 
-theorem continuousNeg : (comp b t h).ContinuousNeg :=
-  (Catalog.category (registered b) (groups b t h).smooth).continuous_neg (comp b t h)
+theorem continuousNeg : (comp b hAtlas t h).ContinuousNeg :=
+  (Catalog.category (registered b hAtlas) (groups b t h).smooth).continuous_neg (comp b hAtlas t h)
 
 def orbit : OrbitFrame ((forms b).stages.obj i.p) :=
   orbitFrame ((lie b t).model i.p)
 
 def full (X : Smooth ((forms b).stages.obj i.p.tail)) :=
   let L := (forms b).stages
-  let m := row b t h F i
+  let m := row b hAtlas t h F i
   let a := lie b t
   GoodDifferential.frame (L.labels i.p) (L.labels i.p.tail) i.hd m.Z.family m.same m.Z.tests
-    ((comp b t h).last (continuousNeg b t h) (L.labels i.p) ((placeOnTower b t h).out i.p))
+    ((comp b hAtlas t h).last (continuousNeg b hAtlas t h) (L.labels i.p) ((placeOnTower b hAtlas t h).out i.p))
     X (m.derived (a.model i.p) (a.model i.p.tail) (a.hc i.p.tail)) (orbit b t i)
 
 end BMSZ.Theory.GoodIntegral.Actual
