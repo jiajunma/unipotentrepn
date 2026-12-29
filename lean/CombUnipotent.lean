@@ -2549,6 +2549,10 @@ import CombUnipotent.Theory.JAMSCoefficientMaximum
 import CombUnipotent.Theory.JAMSCoefficientMaximumIdentities
 import CombUnipotent.Theory.JAMSCoefficientMaximumProofs
 import CombUnipotent.Theory.JAMSCompactSquares
+import CombUnipotent.Theory.JAMSOrdinaryPeriods
+import CombUnipotent.Theory.JAMSOrdinaryPeriodsProofs
+import CombUnipotent.Theory.JAMSOrdinaryPeriodsIdentities
+import CombUnipotent.Theory.JAMSOrdinaryPair
 import CombUnipotent.Theory.JAMSTwoUnits
 import CombUnipotent.Theory.JAMSTwoUnitsIdentities
 import CombUnipotent.Theory.JAMSTwoUnitsProofs
