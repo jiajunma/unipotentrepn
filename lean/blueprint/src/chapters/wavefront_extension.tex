@@ -969,3 +969,186 @@ Existence of these densities with the stated values is still a
 single-group character theorem. The equality for two presentations
 of one convolution does not identify an arbitrary distribution
 with its trace.
+
+\section{A numerical criterion for Theorem 10.2}
+
+An alternative to the character calculation in this application
+starts from the two upper estimates (10.3) and (10.4). Once they
+are available, a scalar lower estimate in the opposite direction
+suffices. It is useful to allow positive real weights since
+different top orbit closures need not have the same degree.
+
+\begin{lemma}[Testing the difference by a positive weight]
+  \label{lem:levi_weight}
+  \lean{BMSZ.Theory.LeviExtension.orbit_weight, BMSZ.Theory.LeviExtension.weight_value, BMSZ.Theory.LeviExtension.unit_weight}
+  \lean{BMSZ.Theory.LeviExtension.weight_detects, BMSZ.Theory.LeviExtension.weight_strict, BMSZ.Theory.LeviExtension.positive_total, BMSZ.Theory.LeviExtension.degree_total}
+  \lean{BMSZ.Theory.LeviExtension.positive_sums, BMSZ.Theory.LeviExtension.weighted_terms, BMSZ.Theory.LeviExtension.weighted_effective}
+  \leanok
+  For a finite family of integral weak cycles $x_i\le y_i$ and
+  weights $w_i$ on signed orbit labels put
+  $m_i(z)=\sum_{\mathcal D} z_{\mathcal D}w_i(\mathcal D)$.
+  Suppose that $w_i$ is strictly positive on the support of
+  $y_i-x_i$. If $\sum_i m_i(y_i)\le\sum_i m_i(x_i)$, then
+  $x_i=y_i$ for all $i$. A single common weight on the sum
+  suffices. The constant weight one gives the sum of the ranks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each nonzero difference contributes a strictly positive number
+  and each zero difference contributes zero. This contradicts the
+  scalar inequality unless all differences vanish. If $x_i$ is
+  effective, it suffices to test positivity on the finite support
+  of $y_i$. The argument does not require the supports of different
+  summands to be disjoint.
+\end{proof}
+
+\begin{theorem}[Full stabilizer classes]
+  \label{thm:levi_weighted_geometric}
+  \lean{BMSZ.Theory.LeviExtension.weighted_second, BMSZ.Theory.LeviExtension.weighted_geometric, BMSZ.Homogeneous.geometric_comparison_of_weight}
+  \leanok
+  \uses{lem:levi_weight,thm:ac_second,cor:hom_geometric_comparison}
+  In the geometric doubling step let $L_i$ denote the second
+  geometric lift, $a_i$ the predicted first class and $b_i$ the
+  actual second integral class. Assume the two upper estimates
+  and effectiveness of the first integral class. For a strictly
+  positive weight $w$, assume
+  \[
+     \sum_i m_w((L_i a_i)^{\mathrm{weak}})
+     \le \sum_i m_w(b_i^{\mathrm{weak}}).
+  \]
+  Then the integral, smooth and algebraic classes all equal the
+  geometric prediction at both steps, in the full stabilizer
+  groups. Multiplicities are arbitrary.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By monotonicity the second class is bounded above by $L_i a_i$.
+  Forgetting the stabilizer action preserves this order.
+  Lemma~\ref{lem:levi_weight} gives equality of the weak sums.
+  Apply Theorem~\ref{thm:ac_second} with the interval detection
+  supplied by Lemma 10.4. The rank calculation is used on an
+  effective difference only.
+\end{proof}
+
+\begin{theorem}[The weighted lower bound on second quotients]
+  \label{thm:levi_weighted_output}
+  \lean{BMSZ.Theory.LeviExtension.weak_target_upper, BMSZ.Theory.LeviExtension.weighted_weak_total, BMSZ.Theory.LeviExtension.weighted_theorem_10_2}
+  \lean{BMSZ.Theory.LeviExtension.weighted_measurement, BMSZ.Theory.LeviExtension.outputs_of_weighted}
+  \leanok
+  \uses{lem:levi_weight,lem:integral_margins,thm:integral_marked,thm:integral_10_2}
+  Fix the range of Theorem 10.2 with $\mu>-\kappa-1$ and
+  the two upper bounds. In the marked calculation let $v$
+  be the source class, $d$ the factor in Proposition 10.5
+  and $b_i$ the weak second classes. For a strictly positive
+  $w$, assume
+  \[
+    m_w\bigl(d\,\operatorname{Ind}(v^{\mathrm{weak}})\bigr)
+    \le m_w\bigl(\sum_i b_i\bigr).
+  \]
+  Both determinant choices are included whenever required.
+  Then the two full comparisons hold. On the actual integral
+  family the inequality for the second quotients gives measured
+  equalities and the two predicted classes on every realization.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The convergence margins allow both upper bounds. The first
+  bound, followed by the second geometric lift and the second
+  bound, gives (10.5) after forgetting the labels. The signed
+  diagram calculation of Proposition 10.5 gives the predicted
+  sum. Lemma~\ref{lem:levi_weight} now supplies its equality
+  with the measured weak sum. Apply the comparison in
+  Theorem~\ref{thm:integral_10_2}. For the integral family take
+  the two measurements on the same iteration and use its
+  second output classes in the scalar inequality. Transport
+  the resulting equalities to every choice of quotient.
+\end{proof}
+
+This proves an implication from a numerical lower bound. Deriving
+the bound independently of the wavefront calculation remains a
+separate step.
+
+\section{Comparing the actual normalized sections}
+
+\begin{lemma}[A separate weak class for each character]
+  \label{lem:levi_section_sum}
+  \lean{BMSZ.Theory.LeviExtension.sum_section_classes, BMSZ.Theory.LeviExtension.dense_section_sum}
+  \lean{BMSZ.Theory.LeviExtension.smaller_quotient, BMSZ.Theory.LeviExtension.on_boundary}
+  \lean{BMSZ.Theory.LeviExtension.compare_closure, BMSZ.Theory.LeviExtension.boundary_equality}
+  \lean{BMSZ.Theory.LeviExtension.residual_section_sum, BMSZ.Theory.LeviExtension.section_sum}
+  \leanok
+  \uses{lem:native_rallis_charts,lem:native_rallis_dense,thm:native_rallis_filtered,thm:native_rallis_complete}
+  Take the normalized Rallis family at $\mu>-\kappa-1$, with a
+  source class and the filtered weak assignment at the doubled
+  orbit. For each character $j$ of (7.21) choose one realization
+  $Y_j$ of normalized parabolic induction. Suppose its weak cycle
+  at this orbit is defined and is $y_j$. If the second quotients
+  in an iteration have weak cycles $b_i$, then
+  \[
+      \sum_i b_i=\sum_j y_j .
+  \]
+  The two characters in the switched cases may give different
+  weak cycles.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the open orbit integral formula to the chosen realization
+  of each character. Additivity measures the direct sum of the
+  second quotients by $\sum_i b_i$. Outside type $C^*$ the upper
+  map induces a dense injection of this sum of representations
+  into $\bigoplus_j Y_j$. The filtered comparison on compact
+  finite vectors identifies the two readings. Additivity on the
+  right gives $\sum_j y_j$.
+
+  In type $C^*$ there is one character. The strict sequence
+  in Lemma 7.9(d) gives the upper image in $Y_j$. Its closure
+  has weak class $\sum_i b_i$. The cokernel is a quotient of
+  the smaller full lifts. The source assignment supplies their
+  first filtrations and the smaller orbit bound excludes the
+  doubled orbit from their contribution. Thus the difference
+  $y_j-\sum_i b_i$ vanishes.
+\end{proof}
+
+\begin{theorem}[A numerical criterion on normalized induction]
+  \label{thm:levi_section_lower}
+  \lean{BMSZ.Theory.LeviExtension.outputs_from_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.outputs_of_section_lower}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.marked_of_section_lower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.sums_of_section_lower}
+  \lean{BMSZ.Theory.LeviExtension.necessary_section_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.section_lower_iff}
+  \leanok
+  \uses{lem:levi_section_sum,thm:levi_weighted_output}
+  Assume the hypotheses of Lemma~\ref{lem:levi_section_sum}
+  and the two upper estimates. With $d$ as in Proposition 10.5
+  and a strictly positive weight $w$, suppose that
+  \[
+      m_w\bigl(d\,\operatorname{Ind}(v^{\mathrm{weak}})\bigr)
+          \le m_w\bigl(\sum_j y_j\bigr).
+  \]
+  The measured equalities of Theorem 10.2 and the predicted
+  outputs on every realization follow. For a genuine marked
+  source with the prescribed contragredient pairing, the two
+  upper estimates follow from the moment maps. In that case
+  the inequality is equivalent to the output assertion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Replace the sum on the right by the sum on the second
+  quotients using Lemma~\ref{lem:levi_section_sum}. Apply
+  Theorem~\ref{thm:levi_weighted_output} to the same measured
+  iteration. This proves the full equalities for each member.
+  A second reading on the same quotient agrees by invariance
+  under the identity map. Summation gives both the complete
+  sum and the sum over the ordinary tests in Lemma 10.6.
+
+  Conversely, take any one iteration, which exists by the
+  convergence estimate. The output assertion gives the weak
+  second classes by forgetting the stabilizer representations.
+  Their sum is the prediction by Proposition 10.5. The preceding
+  lemma then gives equality of cycles on the two sides before
+  applying $m_w$.
+\end{proof}
+
+The criterion uses the existence of the weak readings $y_j$
+and the displayed lower bound. Neither the individual transfer
+formula (9.38) nor Schmid--Vilonen enters this implication.
+Computing the lower bound independently remains open. A bound
+on the support alone would leave the generic lengths undetermined.

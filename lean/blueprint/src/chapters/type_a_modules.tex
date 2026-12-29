@@ -2507,6 +2507,113 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   subgroup conjugacy. The Cartan transport criterion then
   gives exactly the order equation.
 \end{proof}
+\begin{theorem}[The generators of an integrated fibre and their weight multiset]
+  \label{thm:am_integrated_generators}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_extension_at, BMSZ.Counting.Symmetric.Marked.Cartan.real_pullback_inverse, BMSZ.Counting.Symmetric.Marked.Cartan.real_pullback_generators, BMSZ.Counting.Symmetric.Marked.Cartan.enveloping_generator, BMSZ.Counting.Symmetric.Marked.Cartan.reindexed_eigenvector, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_weights_of, BMSZ.Counting.Symmetric.Marked.Cartan.label_multiplicity}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.real_form_decompose, BMSZ.Counting.Symmetric.Marked.Cartan.reindexed_multiset, BMSZ.Counting.Symmetric.Marked.Cartan.integration_on_generators, BMSZ.Counting.Symmetric.Marked.Cartan.integrates_iff_generators, BMSZ.Counting.Symmetric.Marked.Cartan.derivedFibre, BMSZ.Counting.Symmetric.Marked.Cartan.derivedFibre_gen, BMSZ.Counting.Symmetric.Marked.Cartan.derivedFibre_integrates}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.eigenLabels, BMSZ.Counting.Symmetric.Marked.Cartan.eigenLabels_mem, BMSZ.Counting.Symmetric.Marked.Cartan.eigenLabels_count, BMSZ.Counting.Symmetric.Marked.Cartan.eigenbasis_weights, BMSZ.Counting.Symmetric.Marked.Cartan.derived_eigenbasis, BMSZ.Counting.Symmetric.Marked.Cartan.integrated_weight}
+  \leanok
+  Let $S$ be a real setting with complexified Lie algebra
+  $\mathfrak g$ for the real group and complex Lie algebra
+  $\mathfrak c$ for the target group $C$. Suppose a complex
+  Lie isomorphism $e\colon\mathfrak g\to\mathfrak c$ agrees with
+  $d\iota$ on the real form under the given identifications.
+  A $U(\mathfrak g)$-module $M$ integrates in the sense of
+  Counting Section~4 exactly when $C$ acts on $M$ with all
+  coefficient differentials on $Z\in\mathfrak c$ given by
+  the action of the enveloping generator of $e^{-1}Z$.
+
+  Conversely a complex Lie action with such a group action gives
+  an integrated fibre. For a finite basis of simultaneous
+  eigenvectors of the Cartan of a flag, the multiset of labels
+  satisfies the triangular weight test with multiplicity equal
+  to the number of basis indices carrying each label. This includes
+  the empty basis. Every label is therefore an integration witness
+  for the corresponding weight in the analytic lattice test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every vector of $\mathfrak g$ has the form $X+iY$ for
+  $X,Y$ in the real form. The two complex linear operator maps
+  agree there by the pullback equations, so agree everywhere.
+  For the reverse implication precompose the action on generators
+  with $e^{-1}$. The universal property of $U(\mathfrak g)$
+  extends a Lie action and recovers that action on generators.
+  Reindex the basis by a finite ordinal. The error in each
+  triangular equation is zero, and reindexing leaves the multiset
+  unchanged. Counting the preimage of a label gives its multiplicity.
+\end{proof}
+\begin{theorem}[Differentiation of a smooth finite-dimensional action]
+  \label{thm:am_smooth_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.smooth_coefficient_re, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_coefficient_im, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_parts, BMSZ.Counting.Symmetric.Marked.Cartan.point_dual_add, BMSZ.Counting.Symmetric.Marked.Cartan.point_dual_scale, BMSZ.Counting.Symmetric.Marked.Cartan.point_vector_add, BMSZ.Counting.Symmetric.Marked.Cartan.point_vector_scale}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.test_differential_pull, BMSZ.Counting.Symmetric.Marked.Cartan.real_derived_unique, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_coefficient_pair, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_coefficient_iff, BMSZ.Counting.Symmetric.Marked.Cartan.SmoothCoefficients, BMSZ.Counting.Symmetric.Marked.Cartan.derived_smooth, BMSZ.Counting.Symmetric.Marked.Cartan.point_operator}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.smooth_point_operator, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_derived_action, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_derived_iff, BMSZ.Counting.Symmetric.Marked.Cartan.derived_pullback, BMSZ.Counting.Symmetric.Marked.Cartan.derived_pullback_eq}
+  \leanok
+  Let $\rho$ be an action of a smooth group $A$ on a
+  finite-dimensional complex vector space $U$. All complex
+  coefficients are smooth over $\mathbb R$ if and only if
+  there is a unique real Lie homomorphism
+  $d\colon\mathfrak a\to\operatorname{End}_{\mathbb C}(U)$
+  such that the differential of $g\mapsto L(\rho(g)v)$ along
+  $X$ at one equals $L(d(X)v)$. For a smooth group map
+  $p\colon B\to A$, the derivative of the pullback action
+  is $d\circ dp$. No norm on $U$ or injectivity of $p$
+  is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The real and imaginary parts of a smooth complex coefficient
+  are global tests. Conversely the differential condition for
+  the zero field already exhibits the coefficient as a
+  combination of two smooth tests. For each field $X$ the
+  derivative is complex linear separately in $L$ and $v$.
+  Finite-dimensional duality recovers the operator, including
+  on the zero space. The coefficient identities yield real
+  linearity and bracket preservation, and separation by the
+  dual gives uniqueness. The chain identity on the two tests
+  gives the pullback formula.
+\end{proof}
+\begin{theorem}[The finite-length and admissible simple quotients]
+  \label{thm:am_length_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.line_has_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.comparison_is_inclusion, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.included_character, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.subclass_conditions, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.inverse_character_line, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.admissible_of_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.ordinary_chart_paths}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lengthActions, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.line_mem_length, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.length_subset_admissible, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lengthClassConditions, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lengthClassEquiv, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lengthClassEquiv_apply, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.ContinuousCharacters}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.charClassEquiv, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.simpleCharacterEquiv, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.simpleCharacterEquiv_action, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.simpleCharacterEquiv_include, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.simpleCharacterEquiv_symm, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.LengthComparison, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lengthComparison}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.alongRays_post, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.length_of_coordinates, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.ordinary_length_classes, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lifted_length_classes, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.linear_length_classes, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.unitary_length_classes, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.plain_length_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.cover_length_classes}
+  \leanok
+  Let $G$ be commutative with continuous inversion, let $K$
+  be a second countable compact Hausdorff group with a finite
+  right invariant Borel measure positive on nonempty open sets,
+  and let $i\colon K\to G$ be a continuous homomorphism.
+  Fix any finite system of continuous one-parameter subgroups
+  and its coordinate coefficients.
+  Consider strongly continuous Fréchet actions admitting a weak
+  differential with finite Harish-Chandra length on compact
+  finite vectors. Their inclusion into the admissible actions
+  induces a bijection on topologically simple classes modulo
+  bicontinuous equivalence. Both quotients identify with continuous
+  characters. The inclusion preserves the character, every
+  representative acts by that scalar, and the inverse gives
+  the character line.
+
+  This holds on the real, quaternionic and unitary line groups
+  in matrix coordinates and on both unitary sheets with their
+  maximal compact maps and arbitrary finite lists of exponential
+  directions, including the lifted phase on the cover.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Finite length gives the countability condition for compact
+  finite vectors and hence admissibility. The compact measure
+  argument applies on the larger class. Every continuous line
+  has the prescribed weak derivatives and finite length on the
+  chosen paths. Thus the classification of the larger class also
+  applies to the subclass. Comparing the characters of each
+  representative identifies the resulting equivalence with the
+  actual inclusion. The coordinate group isomorphisms transport
+  the compact subgroups and measures. A continuous homomorphism
+  preserves each one-parameter subgroup, also on the cover.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

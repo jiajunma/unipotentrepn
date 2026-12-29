@@ -1554,6 +1554,50 @@
   and carry the series back through the simultaneous action comparison.
 \end{proof}
 
+\begin{lemma}[Finite generation of simple joint layers]
+  \label{lem:av_layer_generated}
+  \lean{BMSZ.Counting.Continuation.AV.generated_of_orbit, BMSZ.Counting.Continuation.AV.Composition.layer_locally_finite, BMSZ.Counting.Continuation.AV.Composition.layer_orbit_generates, BMSZ.Counting.Continuation.AV.Composition.layer_generated}
+  \leanok
+  \uses{lem:av_pair_differential,prop:av_pair_recovery}
+  Let a joint layer be the quotient of two invariant subspaces
+  of a Harish-Chandra pair. Every vector of the layer spans a
+  finite-dimensional space under the compact group. If the layer
+  is simple, the enveloping algebra applied to the compact orbit of
+  any nonzero vector spans the layer. Hence it is finitely generated
+  over the enveloping algebra, with no dimension restriction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the vector and map the finite-dimensional orbit span of
+  its lift onto its orbit span in the quotient. The span obtained
+  by applying the enveloping algebra is stable under both actions,
+  by the compatibility relation. It contains the original vector,
+  so simplicity makes it the whole layer. A finite spanning set
+  of the compact orbit span now suffices as generators.
+\end{proof}
+
+\begin{lemma}[Admissibility for arbitrary compact tests]
+  \label{lem:av_all_compact}
+  \lean{BMSZ.Counting.Continuation.AV.compact_maps_equiv, BMSZ.Counting.Continuation.AV.compact_quotient_lift, BMSZ.Counting.Continuation.AV.compact_restriction, BMSZ.Counting.Continuation.AV.compact_extension, BMSZ.Counting.Continuation.AV.compact_tests_of_irreducible, BMSZ.Counting.Continuation.AV.intertwiners_of_compact_tests, BMSZ.Counting.Continuation.AV.HCModule.compact_tests}
+  \leanok
+  \uses{prop:hw_sheet_tests,lem:av_pair_layers}
+  For a representation of an arbitrary group on a complex vector
+  space, finite multiplicity of all finite-dimensional irreducibles
+  is equivalent to the following condition. For each finite-dimensional
+  test representation, the images of all its intertwiners lie in one
+  finite-dimensional subspace. In particular the compact action of every
+  Harish-Chandra pair has this property.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the two descriptions of intertwining maps by their underlying
+  linear maps. Restrict to a nonzero proper subrepresentation of a reducible
+  test. The maps in the kernel factor through the quotient. Induction
+  on dimension gives finiteness of both the range and the kernel. The
+  common image criterion for compact tests then gives the assertion.
+  This argument needs no continuity of the test representation.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -1796,6 +1840,35 @@
   the corresponding coroots. Choose a regular $z+tp$ as above.
   Its stabilizer is trivial, so $g=1$. The minimizing representative
   supplies existence.
+\end{proof}
+
+\begin{lemma}[Weak order at a singular weight]
+  \label{lem:av_wall_ray}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDirection, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_sum_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_direction_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_direction_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_direction_regular, BMSZ.Counting.Continuation.AV.Translation.map_class, BMSZ.Counting.Continuation.AV.Translation.flat_count, BMSZ.Counting.Continuation.AV.Translation.pure_class, BMSZ.Counting.Continuation.AV.Flag.Roots.slope_nonnegative, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_nsmul_left, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_sub_scale, BMSZ.Counting.Continuation.AV.Standards.wall_pairing_le}
+  \leanok
+  \uses{def:av_composition,lem:av_integral,lem:av_top_orbit,thm:av_regular_translation}
+  Let $p$ be regular dominant and let $z$ be dominant with $p-z$
+  integral. Suppose $u^{-1}v$ belongs to the integral Weyl group
+  $H$ of $z$ and $L(vp)$ occurs in $M(up)$. Under regular translation
+  (\#45), for every $x$ pairing strictly positively with every
+  positive root one has $(vz,x)\leq (uz,x)$. The argument allows
+  singular $z$ and nonintegral parameters. We also verify substitution
+  of lists of simple factors under positive linear maps, detection
+  of a single label, and counting a column through a unique lift.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $d=|H|z-\sum_{s\in H}sz$. Each summand $z-sz$ belongs to the
+  root lattice. The orbit sum is fixed by $H$, hence vanishes on
+  the integral coroots. On such a positive coroot $d$ has value
+  $|H|$ times a nonnegative integer. The other coroots remain
+  nonintegral along $p+nd$ for $n\geq 0$. Thus regular translation
+  keeps the factor on this ray. The highest weight inequality gives
+  $(u(p+nd)-v(p+nd),x)\geq 0$. Its slope is $|H|(uz-vz,x)$, since
+  $u$ and $v$ agree on the orbit sum. The slope is nonnegative.
+  Substitution and counting follow by induction on a list of factors.
+  A class supported on one label is compared with a list of copies
+  of that label by equality of multiplicities.
 \end{proof}
 
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
@@ -5413,4 +5486,142 @@
   push a weight basis forward along the last surjection.
   Apply the supplied composition series and finiteness of
   simple weight spaces to compute both characters.
+\end{proof}
+
+\begin{lemma}[The root complex on a weight space]
+  \label{lem:av_weight_exact}
+  \lean{BMSZ.Counting.Continuation.AV.WeightSequence.on_weight, BMSZ.Counting.Continuation.AV.WeightSequence.reflect_weight, BMSZ.Counting.Continuation.AV.WeightSequence.lift_weight, BMSZ.Counting.Continuation.AV.WeightSequence.shift_rho, BMSZ.Counting.Continuation.AV.WeightSequence.rank_weight, BMSZ.Counting.Continuation.AV.RootComplex.rank_balance, BMSZ.Counting.Continuation.AV.RootComplex.euler_value, BMSZ.Counting.Continuation.AV.RootComplex.euler_difference}
+  \leanok
+  \uses{lem:av_restrict_rank,lem:av_twist_discrete,lem:av_simple_rho}
+  Let $m_X(\mu)$ denote the multiplicity of $\mu-\rho$.
+  For a supplied root complex on $X$ with finite ordinary
+  weight multiplicities, let $E$ be its twisted Euler class
+  and $N$ the localized module. Its weight multiplicities
+  are finite and
+  \[
+      m_E(s\mu+\alpha)=m_N(\mu)-m_X(\mu),\qquad
+      (D_\alpha m_E)(s\mu)=(D_\alpha m_X)(\mu).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  An intertwiner preserves weights and an injection reflects
+  them. To lift a weight vector in the image, project a
+  preimage by the Cartan polynomial for its finite support.
+  Apply the rank lemma to the four-term sequence after
+  changing both middle actions by the inner lift. Restrict
+  to $s(\mu-\rho)=s\mu+\alpha-\rho$. This gives finiteness
+  and the first equality. Subtract it from the formula at
+  $\mu+\alpha$ and cancel the equal localized multiplicities.
+\end{proof}
+
+\begin{theorem}[Euler action of a simple reflection]
+  \label{thm:av_euler_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.euler_sum, BMSZ.Counting.Continuation.AV.Standards.twist_additivity, BMSZ.Counting.Continuation.AV.Standards.twist_verma, BMSZ.Counting.Continuation.AV.Standards.twisting_of_existence, BMSZ.Counting.Continuation.AV.Standards.Twisting.verma_action, BMSZ.Counting.Continuation.AV.Standards.left_euler_full}
+  \leanok
+  \uses{lem:av_weight_exact,lem:av_one_difference,thm:av_verma_pbw,def:av_twist}
+  For any choice of complexes for one simple root, the sum
+  of the Euler classes on the simple factors of a Verma
+  module is its Euler class. For every complex parameter
+  $\nu$ this class equals $[M(s\nu)]$. The induced operator
+  on the simple basis is the evaluation of the left action
+  (3.6) at every parameter, including singular ones.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding identity once to each simple factor
+  and once to the standard. Weight multiplicities add, and
+  $D_\alpha$ detects finite virtual characters. For a Verma
+  character compare the two differences by reflecting
+  partitions omitting $\alpha$. This gives the second
+  assertion by the same injectivity. The two linear maps
+  on families agree on the Verma basis, which proves the
+  evaluation formula. The only remaining part of the
+  twisting input is existence of the complexes.
+\end{proof}
+
+\begin{theorem}[Evaluation onto the cutoff in every central block]
+  \label{thm:av_centre_specialization}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.block_full, BMSZ.Counting.Continuation.AV.Standards.orbit_span, BMSZ.Counting.Continuation.AV.HighestLabels.controlled_value, BMSZ.Counting.Continuation.AV.Standards.surjective_full, BMSZ.Counting.Continuation.AV.Standards.controlled_specialization}
+  \leanok
+  \uses{thm:av_centre_theorem,prop:av_ordered,thm:av_highest_full,lem:av_average,lem:av_singular_support}
+  At every point in the coset the highest weight coherent
+  families evaluate onto the central block. For any set $S$
+  the classes in this block with annihilator variety contained
+  in $S$ are exactly the values of families with this bound
+  throughout the coset. The point may be singular.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Central separation identifies the block with the span of
+  the simple labels in the full orbit. The triangular
+  argument for spanning does not require that Weyl indices
+  be distinct as labels. Each standard is the value of a
+  Verma family, so evaluation is onto. Apply the stabilizer
+  average to replace an arbitrary lift of a class meeting
+  the bound by a lift with the bound everywhere. The converse
+  follows by evaluation at the specified point.
+\end{proof}
+
+\begin{lemma}[Nonintegral walls for simultaneous comparison]
+  \label{lem:av_gallery}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_inversion, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_progress, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_stays, BMSZ.Counting.Continuation.AV.Flag.Roots.invariant_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.integer_on_chain, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_nonintegral, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_induction}
+  \leanok
+  \uses{thm:av_root_geometry,lem:av_root_images,thm:av_orbit_pairing}
+  Suppose $d$ sends all positive integral roots at $\nu$ to
+  positive roots. The comparison for $d$ reduces to the
+  identity by simple reflections on the left. Each step is
+  nonintegral at $du\nu$ simultaneously for all $u\in W(\nu)$
+  with $d$ the current representative. In a fixed Weyl orbit,
+  if $\mu$ and $\mu-n\alpha$ both occur and $n>0$ is an
+  integer then $\mu(\alpha^\vee)=n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Unless $d=1$, some simple root $\alpha$ satisfies
+  $\beta=-d^{-1}\alpha>0$. Otherwise $d^{-1}$ preserves the
+  positive system, by generation from the simple roots.
+  Reflection on the left preserves positivity of every
+  positive image and adds $\beta$ to the set with positive
+  image. Thus induction on the number of negative images
+  terminates. Invariance of the form, verified first on
+  the generators, identifies the transported coroot with
+  $-\beta^\vee$. Integrality at $du\nu$ would imply
+  integrality at $\nu$ on $\beta$, since $u\nu-\nu$ is
+  integral. This contradicts $d\beta<0$. The last assertion
+  follows by expanding the invariant quadratic form at the
+  two points and cancelling $n$.
+\end{proof}
+
+\begin{lemma}[Finite envelopes along a root string]
+  \label{lem:av_inverse_string}
+  \lean{BMSZ.Counting.Continuation.AV.InverseString.weights, BMSZ.Counting.Continuation.AV.InverseString.raising, BMSZ.Counting.Continuation.AV.InverseString.cutoff, BMSZ.Counting.Continuation.AV.InverseString.off_string, BMSZ.Counting.Continuation.AV.InverseString.saturate, BMSZ.Counting.Continuation.AV.PowerEnvelope.uniform, BMSZ.Counting.Continuation.AV.PowerEnvelope.finite, BMSZ.Counting.Continuation.AV.PowerEnvelope.stable, BMSZ.Counting.Continuation.AV.PowerEnvelope.cartan, BMSZ.Counting.Continuation.AV.PowerEnvelope.nilradical, BMSZ.Counting.Continuation.AV.PowerEnvelope.enclose, BMSZ.Counting.Continuation.AV.InverseString.generates, BMSZ.Counting.Continuation.AV.InverseString.initial}
+  \leanok
+  For a highest vector $x_0$ of weight $h$ for an
+  $\mathfrak{sl}_2$ triple $(H,E,F)$, suppose $F$ is
+  injective and $Fx_{n+1}=x_n$. Then one $x_m$ generates
+  all the $x_n$ under $E,F$. Operators annihilating $x_0$
+  in a family stable and uniformly nilpotent under
+  $\operatorname{ad} F$ kill every $x_n$. After killing
+  $x_0$ an initial segment gives a finite $F$-stable
+  space stable under all operators diagonal on the string.
+  Conversely on a finite space of $F$-power torsion
+  the span of all its $F$-powers is finite, preserving
+  stability under Cartan operators and families closed
+  under commutator with $F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel $F$ successively to get
+  $Hx_n=(h+2n)x_n$ and $Ex_n=-n(h+n+1)x_{n+1}$.
+  The second coefficient has at most one positive integral
+  zero. Choose $m$ larger and apply $E$ upwards and $F$
+  downwards. For operators off this string commute with
+  $F$, inducting on the index and the nilpotence exponent.
+  After killing the first vector the span of the images
+  through index $m$ is stable by inspection. For the torsion
+  assertion take the maximum of the exponents on a finite
+  generating set. The resulting finite sum of images is
+  stable under the indicated operators by the commutator
+  identity and induction on the power.
 \end{proof}
