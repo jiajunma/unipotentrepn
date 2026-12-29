@@ -64,6 +64,48 @@
   The affine action has linear part the restriction to $Q$.
 \end{proof}
 
+\begin{lemma}[Testing solvability with the ambient trace]
+  \label{lem:av_ambient_trace}
+  \lean{BMSZ.Counting.Continuation.AV.trace_commutator_zero, BMSZ.Counting.Continuation.AV.solvable_of_ambient_trace, BMSZ.Counting.Continuation.AV.LieData.solvable_iff_killing}
+  \leanok
+  Let $\mathfrak c$ be a subalgebra of a finite dimensional complex
+  Lie algebra $\mathfrak g$. For the Killing form $K$ of $\mathfrak g$,
+  solvability of $\mathfrak c$ is equivalent to
+  $K(\mathfrak c,[\mathfrak c,\mathfrak c])=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a solvable algebra acting on a nonzero finite dimensional
+  module, Lie's theorem gives a nonzero common weight space. The
+  commutator kills this space. Induction on the dimension of the
+  quotient shows that the product of an action operator with a
+  commutator is nilpotent. Its trace vanishes. Apply this to the
+  restriction of the adjoint module.
+  Conversely the derived algebra $\mathfrak j$ of $\mathfrak c$
+  acts on $\mathfrak g$ with zero trace form. The trace criterion
+  makes $[\mathfrak j,\mathfrak j]$ act nilpotently. Restrict the
+  adjoint operators to this second derived algebra and use Engel's
+  theorem. Solvability now follows up the derived series.
+\end{proof}
+
+\begin{lemma}[A weight detected by a functional]
+  \label{lem:av_eigenfunctional}
+  \lean{BMSZ.Counting.Continuation.AV.weight_of_eigenfunctional}
+  \leanok
+  Let a nilpotent complex Lie algebra act on a finite dimensional
+  complex space $V$. If a nonzero functional $\phi$ satisfies
+  $\phi(Xv)=\chi(X)\phi(v)$ for all $X,v$, then $V$ contains a
+  nonzero simultaneous eigenvector with weight $\chi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Some generalized weight space has nonzero restriction of $\phi$.
+  Evaluating powers of the shifted operators under $\phi$ identifies
+  its weight with $\chi$. Apply Lie's theorem on this space.
+  The same powers force the resulting eigenvector to have weight
+  $\chi$, even if it lies in the kernel of $\phi$.
+\end{proof}
+
 \section{Coherent families on the whole lattice}
 
 \begin{definition}[Counting 3.1 and 3.2]
@@ -139,6 +181,25 @@
   from simple basis vectors by linearity. Forgetting the compact
   action takes a filtration of pairs to a filtration of differentiated
   modules with the same labels.
+\end{proof}
+
+\begin{lemma}[Splitting off an orbit of multiplicity one]
+  \label{lem:av_orbit_partition}
+  \lean{BMSZ.Counting.Continuation.AV.orbit_sum_partition}
+  \leanok
+  Suppose a finite multiset has constant multiplicity on each
+  orbit and a given element has multiplicity one. In any additive
+  commutative monoid the sum of a function over the multiset is
+  its sum on the given orbit plus a sum over representatives of
+  the other orbits in the support. Each further orbit sum occurs
+  with its common multiplicity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Count each element in the support, then choose a representative
+  of each remaining orbit by induction on the support. The selected
+  orbits are disjoint, and constancy of the multiplicities makes
+  each of them a subset of the support. Sum over their union.
 \end{proof}
 
 \section{Two different PBW supports}
@@ -1574,4 +1635,171 @@
   by the representative of the starting vertex. By
   semisimplicity a constituent of the subquotient occurs in
   that span. Apply the given order bound there.
+\end{proof}
+
+
+\subsection{Translation through an ordinary Verma module}
+
+\begin{definition}[Inputs at a singular target]
+  \label{def:av_ordinary_verma}
+  \lean{BMSZ.LocalAssumptions.VermaKernel, BMSZ.LocalAssumptions.VermaEndomorphisms, BMSZ.LocalAssumptions.VermaFiltration, BMSZ.LocalAssumptions.ExtremalWeights, BMSZ.Counting.Continuation.AV.FiniteAd, BMSZ.Counting.Continuation.AV.Standards.VermaAnnihilator, BMSZ.Counting.Continuation.AV.Standards.FiniteEnd, BMSZ.Counting.Continuation.AV.Standards.TensorFiltration, BMSZ.Counting.Continuation.AV.Tensors.Isolates, BMSZ.Counting.Continuation.AV.Tensors.Isolating, BMSZ.LocalAssumptions.VermaKernel.kernel, BMSZ.LocalAssumptions.VermaEndomorphisms.image, BMSZ.LocalAssumptions.VermaFiltration.filtration, BMSZ.LocalAssumptions.ExtremalWeights.isolating}
+  \leanok
+  Let $\eta$ be regular dominant and $\nu$ dominant in the
+  same coset. The extremal weight input (\#102) gives a finite
+  module $F$ for which $\nu-\eta$ occurs once and no other
+  weight $\beta$ has $\chi_{\eta+\beta}=\chi_\nu$. The Verma
+  filtration input (\#101) supplies an actual series of
+  $F\otimes M(\eta)$ with quotients $M(\eta+\beta)$ counted
+  with multiplicity. For ordinary Verma modules use both
+  Duflo--Joseph assertions (\#99 and \#100). The annihilator
+  of $M(\eta)$ is contained in every ideal over $\chi_\eta$,
+  and each adjoint finite endomorphism of $M(\nu)$ comes
+  from $U(\mathfrak g)$. These statements refer to individual
+  modules, independently of any real translation principle.
+\end{definition}
+
+\begin{lemma}[Central action through one subquotient]
+  \label{lem:av_through}
+  \lean{BMSZ.Counting.Continuation.AV.Through, BMSZ.Counting.Continuation.AV.centre_separates, BMSZ.Counting.Continuation.AV.centre_identity, BMSZ.Counting.Continuation.AV.centre_comm, BMSZ.Counting.Continuation.AV.Through.layer, BMSZ.Counting.Continuation.AV.Isolation.none, BMSZ.Counting.Continuation.AV.Isolation.slice, BMSZ.Counting.Continuation.AV.Isolation.through}
+  \leanok
+  A filtered module $T$ whose layers have exact central
+  characters, with just one layer $N$ of character $\chi$,
+  admits module maps $p:T\to N$ and $j:N\to T$ and a central
+  element $z$ such that $\chi(z)=1$ and $jp=z|_T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $N=V/U$. Multiply elements equalling one under
+  $\chi$ and zero under each successive unwanted character.
+  The upper product takes $T$ into $V$ and the lower one
+  kills $U$. Compose the upper action with the quotient map.
+  The lower action on $V$ descends to $N$. Both maps
+  intertwine because the products are central.
+\end{proof}
+
+\begin{lemma}[Adjoint finiteness of tensor matrices]
+  \label{lem:av_ad_finite}
+  \lean{BMSZ.Counting.Continuation.AV.UnderAd, BMSZ.Counting.Continuation.AV.UnderAd.scalar, BMSZ.Counting.Continuation.AV.UnderAd.generators, BMSZ.Counting.Continuation.AV.UnderAd.sup, BMSZ.Counting.Continuation.AV.UnderAd.mul, BMSZ.Counting.Continuation.AV.UnderAd.encloses, BMSZ.Counting.Continuation.AV.UnderAd.finite_set, BMSZ.Counting.Continuation.AV.UnderAd.entries, BMSZ.Counting.Continuation.AV.UnderAd.finite_entries, BMSZ.Counting.Continuation.AV.UnderAd.bracket, BMSZ.Counting.Continuation.AV.UnderAd.matrices, BMSZ.Counting.Continuation.AV.Arrays.apply, BMSZ.Counting.Continuation.AV.Arrays.action, BMSZ.Counting.Continuation.AV.Arrays.tensor, BMSZ.Counting.Continuation.AV.Arrays.realization, BMSZ.Counting.Continuation.AV.Arrays.entry, BMSZ.Counting.Continuation.AV.Arrays.act, BMSZ.Counting.Continuation.AV.Arrays.single, BMSZ.Counting.Continuation.AV.Arrays.kernel, BMSZ.Counting.Continuation.AV.Arrays.transfer, BMSZ.Counting.Continuation.AV.Arrays.on_tensor}
+  \leanok
+  For a finite tensor matrix $\Delta:U\to\operatorname{Mat}_n(U)$,
+  $U=U(\mathfrak g)$, each matrix belongs to a finite dimensional
+  subspace stable under commutators with all $\Delta(X)$. On
+  $M^n$ the kernel of the matrix action consists of the matrices
+  with entries in $\operatorname{Ann} M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar lines and the generator space are finite and
+  adjoint stable. So are sums and products by the derivation
+  rule, hence some such space contains all the given entries.
+  The matrix of $X$ is diagonal $X$ plus scalar entries. Thus
+  commutators are entrywise brackets plus linear combinations
+  of entries. Apply a matrix to a vector supported on a single
+  coordinate to read the kernel.
+\end{proof}
+
+\begin{lemma}[The corner of an extremal translation]
+  \label{lem:av_corner}
+  \lean{BMSZ.Counting.Continuation.AV.Corner, BMSZ.Counting.Continuation.AV.Through.compress, BMSZ.Counting.Continuation.AV.Through.eval, BMSZ.Counting.Continuation.AV.Through.ad, BMSZ.Counting.Continuation.AV.Through.finite, BMSZ.Counting.Continuation.AV.Through.corner, BMSZ.Counting.Continuation.AV.Corner.transfer, BMSZ.Counting.Continuation.AV.Tensors.Isolates.filter, BMSZ.Counting.Continuation.AV.Tensors.Isolates.shifted, BMSZ.Counting.Continuation.AV.Tensors.Isolates.value, BMSZ.Counting.Continuation.AV.Standards.through, BMSZ.Counting.Continuation.AV.Standards.verma_corner, BMSZ.Counting.Continuation.AV.Standards.corner}
+  \leanok
+  \uses{def:av_ordinary_verma,lem:av_through,lem:av_ad_finite}
+  Use an isolating $F$ as above. For any $X$ over the exact
+  source character there is a central $z$ with $\chi_\nu(z)=1$
+  such that on $F\otimes X$ for every matrix $A$ over $U$
+  there exists $u\in U$ with
+  \[
+      \Delta(z)A\Delta(z)=\Delta(u).
+  \]
+  For a coherent family $\Psi$, projection of $F\otimes
+  \Psi(\eta)$ at $\chi_\nu$ is $\Psi(\nu)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the central factorization to the Verma filtration.
+  The compression $pAj$ on $M(\nu)$ is adjoint finite since
+  compression intertwines commutators. Write $pAj=r|_{M(\nu)}$
+  by the image theorem. Then $jpAjp=\Delta(rz)$ on the Verma
+  tensor. The difference vanishes entrywise modulo
+  $\operatorname{Ann} M(\eta)$, so the kernel theorem gives
+  the identity on every $X$ as asserted. The class equality
+  follows directly from coherence by isolating one weight.
+\end{proof}
+
+\subsection{The real simple basis on the wall}
+
+\begin{lemma}[The central image of a subpair]
+  \label{lem:av_central_image}
+  \lean{BMSZ.Counting.Continuation.AV.AdPath.constant, BMSZ.Counting.Continuation.AV.AdSteps.central, BMSZ.Counting.Continuation.AV.LieData.innerCentre, BMSZ.Counting.Continuation.AV.HarishChandraClass.central, BMSZ.Counting.Continuation.AV.HCModule.central, BMSZ.Counting.Continuation.AV.TensorCompact, BMSZ.Counting.Continuation.AV.Corner.coords, BMSZ.Counting.Continuation.AV.TensorCompact.back, BMSZ.Counting.Continuation.AV.Corner.coords_mem, BMSZ.Counting.Continuation.AV.Corner.coords_lie, BMSZ.Counting.Continuation.AV.Corner.coords_compact, BMSZ.Counting.Continuation.AV.Corner.coords_full, BMSZ.Counting.Continuation.AV.Corner.elementary, BMSZ.Counting.Continuation.AV.Corner.single_mem, BMSZ.Counting.Continuation.AV.Corner.capture, BMSZ.Counting.Continuation.AV.Corner.leaves, BMSZ.Counting.Continuation.AV.Corner.one_layer}
+  \leanok
+  \uses{lem:av_corner,thm:av_hc_primitive}
+  Suppose $X$ is a simple Harish-Chandra pair in the stated
+  class and $Y=F\otimes X$ has the tensor compact action.
+  If the corner identity holds at a character $\chi$, at
+  most one composition factor of $Y$ has character $\chi$,
+  counting repetitions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The central element $z$ is fixed by every component by
+  innerness. Indeed the polynomial adjoint paths starting
+  at a central element are constant by coefficient recursion.
+  If a subpair $V$ has $zV\ne 0$, the $U$-span of all
+  coordinates of $zV$ is nonzero and stable under the compact
+  group. Apply the tensor formula at the inverse compact
+  element to express a translated coordinate as a linear
+  combination of coordinates of translated vectors.
+  Pair simplicity gives all of $X$. Using elementary matrices
+  in the corner identity gives $zY\subset V$.
+  A layer of character $\chi$ has exact central action by
+  pair primitivity, hence $z$ is the identity on that layer.
+  Thus the first such layer forces $zY$ into its upper
+  submodule and precludes a second one.
+\end{proof}
+
+\begin{lemma}[Evaluation, vanishing and matching]
+  \label{lem:av_onto}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.isolated_value, BMSZ.Counting.Continuation.AV.RealProducts.simple_or_zero, BMSZ.Counting.Continuation.AV.SeparatingRows.combine_zero, BMSZ.Counting.Continuation.AV.Standards.full_zero, BMSZ.Counting.Continuation.AV.Standards.test_zero, BMSZ.Counting.Continuation.AV.RealProducts.zero_not_live, BMSZ.Counting.Continuation.AV.RealProducts.match_wall}
+  \leanok
+  \uses{lem:av_central_image,lem:av_corner,lem:av_regular_match,lem:av_integral_test}
+  Given the four ordinary translation inputs, a coherent family
+  which is simple at a regular dominant point is zero or simple
+  at every dominant point. Under the regular matching
+  hypotheses, a vanishing value forces the regular label to
+  die at that point. A simple value forces the label to survive
+  with the correct annihilator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace the isolating character by an integrated
+  representative with the same weights. The two preceding
+  lemmas give zero or a single simple class. For a zero value,
+  all projected tensors from that point vanish. By separation
+  of the weight rows at an auxiliary regular point, every
+  linear combination with coefficients depending only on the
+  translated input point vanishes as well. This kills each
+  surviving test, whereas the test of the regular label detects
+  the family. For a simple value choose a surviving integral
+  label by Duflo. The regular label reaches it by transfer,
+  hence itself survives by the ideal order. Transfer its test
+  in reverse to obtain mutual reachability.
+\end{proof}
+
+\begin{proposition}[Counting 4.6 and 4.7]
+  \label{prop:av_real_wall}
+  \lean{BMSZ.Counting.Continuation.AV.PairAnn, BMSZ.Counting.Continuation.AV.PairAnn.zero, BMSZ.Counting.Continuation.AV.PairAnn.simple, BMSZ.Counting.Continuation.AV.RealProducts.wall_cases, BMSZ.Counting.Continuation.AV.RealProducts.lemma_4_7, BMSZ.Counting.Continuation.AV.RealProducts.match_ann, BMSZ.Counting.Continuation.AV.RealProducts.match_unique, BMSZ.Counting.Continuation.AV.RealProducts.lemma_4_6}
+  \leanok
+  \uses{lem:av_onto,prop:av_cell_ideal}
+  Each simple family of pairs has a unique highest weight
+  left cell matching its annihilator at every dominant point.
+  Evaluation there is a simple class exactly when the descents
+  of a representative miss the wall. Otherwise it is zero.
+  The hypotheses are those of the preceding lemma.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the regular match and the two cases just proved.
+  The ideal is independent of the representative by the
+  forward order theorem. At a regular point equality of ideals
+  forces equality of cells. We read the annihilator only on a
+  simple class or on zero, where the ideal is $U$.
 \end{proof}

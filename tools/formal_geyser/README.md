@@ -6,6 +6,10 @@ Lean service could not run on the XMU nodes tested. Use the [verification
 ledger](../../lean/blueprint/papers/VERIFICATION.md) and the existing Lean
 workflow for proofs.
 
+[Guided Lean translations](GEYSERKEY.md) documents the separately authorized
+`formal-geyserkey` adapter, CPU-only clients, exact proposition checks,
+performance records and cleanup. The offline preview remains independent.
+
 ## Reading a plan
 
 [preview.py](preview.py) reads saved issues and the paper index at a specified
