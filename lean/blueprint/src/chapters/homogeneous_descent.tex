@@ -2645,3 +2645,78 @@ of the calculations below uses a regular section of an orbit map.
   the cycle equality for each entry of the supplied tower
   and use Lemma~\ref{lem:hom_outer_det}.
 \end{proof}
+
+\begin{lemma}[Recognizing a single geometric datum]
+  \label{lem:hom_singleton}
+  \lean{BMSZ.Homogeneous.fixedMarks_single_mem, BMSZ.Homogeneous.fixedMarks_single_iff, BMSZ.Homogeneous.fixedValue_single_iff}
+  \leanok
+  \uses{lem:hom_geometric_support,thm:hom_geometric_markings}
+  An integral expansion represents one admissible orbit
+  datum if and only if its marking is a single generator
+  of the marked fibre of this shape and signature.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A single class has a mark in that fibre by the support
+  theorem. Conversely a single marked generator is nonzero.
+  Pick a term of the expansion. Its mark occurs in the
+  support of the generator, so it is exactly the prescribed
+  mark. Injectivity of marking then identifies the whole
+  expansion with that term taken once. Injectivity of
+  geometric summation gives the claim.
+\end{proof}
+
+\begin{proposition}[Proposition 4.11]
+  \label{prop:hom_411}
+  \lean{BMSZ.Homogeneous.quasi_marks, BMSZ.Homogeneous.quasi_label_mem, BMSZ.Homogeneous.quasi_label_injective}
+  \lean{BMSZ.Homogeneous.quasi_label_onto, BMSZ.Homogeneous.proposition_4_11, BMSZ.Homogeneous.quasiBijection_apply}
+  \lean{BMSZ.Homogeneous.quasiBijection}
+  \leanok
+  \uses{lem:hom_singleton,prop:hom_label_reading,thm:fixed_form,thm:qfull}
+  For a quasi-distinguished dual orbit the label map on
+  the fixed real form is a bijection onto the admissible
+  orbit data of (4.8).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The marked map is injective with image precisely the
+  marked fibre. For ordinary groups this is the
+  quasi-distinguished parametrization. For the quaternionic
+  groups apply the equivalence with signed diagrams and
+  attach their unique markings. Each label therefore gives
+  a single datum by Lemma~\ref{lem:hom_singleton}. The
+  mark of every geometric datum belongs to the fibre,
+  so it comes from a label. Equality of marks detects
+  equality of the expansions and hence of their geometric
+  classes. This proof also covers empty fibres.
+\end{proof}
+
+\begin{corollary}[The extra bit and the cardinality of (4.8)]
+  \label{cor:hom_411_labels}
+  \lean{BMSZ.Homogeneous.doubleLabels_bit, BMSZ.Homogeneous.singleLabels_trivial, BMSZ.Homogeneous.quasi_count}
+  \lean{BMSZ.Homogeneous.doubleLabels, BMSZ.Homogeneous.singleLabels, BMSZ.Homogeneous.quasiDouble}
+  \lean{BMSZ.Homogeneous.quasiSingle, BMSZ.Homogeneous.extPaint_spec, BMSZ.Homogeneous.source_eq_extPaint}
+  \lean{BMSZ.Homogeneous.labelClass_ext, BMSZ.Homogeneous.extCycle_zero, BMSZ.Homogeneous.extPaint}
+  \lean{BMSZ.Homogeneous.extCycle, BMSZ.Homogeneous.double_permitted, BMSZ.Homogeneous.quasiDouble_apply}
+  \lean{BMSZ.Homogeneous.quasiSingle_apply}
+  \leanok
+  \uses{prop:hom_411,lem:hom_outer_det}
+  Under the same hypotheses the domain in B and in
+  positive rank D is the product of the extended paintings
+  with $\mathbb Z/2\mathbb Z$. The map sends $(\tau,e)$
+  to $\mathrm{AC}(\tau)\otimes\det^e$. In all other cases,
+  including D of rank zero, the domain consists of the
+  extended paintings and the map is $\mathrm{AC}$.
+  The cardinality is the good-parity count at this
+  signature times the number of allowed twists.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The projection to the underlying painting is independent
+  of the outer bit. In the ordinary parametrization only
+  the first component enters this projection. In the
+  quaternionic cases the bit is forced to zero. Identify
+  its parameter set with a two-element set or a singleton
+  and evaluate the geometric bijection on each of these
+  domains. Taking cardinalities gives the formula.
+\end{proof}
