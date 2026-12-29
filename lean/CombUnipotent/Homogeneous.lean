@@ -205,3 +205,8 @@ import CombUnipotent.Homogeneous.PairVacua
 import CombUnipotent.Homogeneous.FixedData
 import CombUnipotent.Homogeneous.FixedLift
 import CombUnipotent.Homogeneous.GoodLift
+import CombUnipotent.Homogeneous.InitialAction
+import CombUnipotent.Homogeneous.InitialReading
+import CombUnipotent.Homogeneous.InitialRows
+import CombUnipotent.Homogeneous.InitialFibre
+import CombUnipotent.Homogeneous.InitialClass
