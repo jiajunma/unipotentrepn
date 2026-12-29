@@ -315,6 +315,96 @@ string. In the transposed diagram $\mu$ it is a column.
   coordinates also on the quotient.
 \end{proof}
 
+\begin{lemma}[The diagram in the dual standard representation]
+  \label{lem:dual_rows}
+  \lean{BMSZ.Counting.DualGroup.Triple, BMSZ.Counting.DualGroup.ofSl2, BMSZ.Counting.DualGroup.trivial, BMSZ.Counting.DualGroup.operators}
+  \lean{BMSZ.Counting.DualGroup.nilpotent, BMSZ.Counting.DualGroup.Rows, BMSZ.Counting.DualGroup.Rows.size, BMSZ.Counting.DualGroup.Rows.columns}
+  \lean{BMSZ.Counting.DualGroup.rows_basis}
+  \lean{BMSZ.Counting.DualGroup.rows_exist, BMSZ.Counting.DualGroup.Rows.unique, BMSZ.Counting.DualGroup.triple_has_rows, BMSZ.Counting.DualGroup.principal_sorted}
+  \lean{BMSZ.Counting.DualGroup.Principal, BMSZ.Counting.DualGroup.principal_iff}
+  \lean{BMSZ.Counting.DualGroup.semisimple_of_basis, BMSZ.Counting.DualGroup.neutral_semisimple, BMSZ.Counting.DualGroup.half_semisimple}
+  \uses{prop:neutral_basis, prop:dual_group}
+  \leanok
+  Let $(H,E,F)$ satisfy the three $\mathfrak{sl}_2$ equations
+  in the Lie algebra of the dual group. Include the zero triple.
+  The endomorphism $E$ is nilpotent. There is a unique decreasing
+  list of positive integers $d_j$ such that
+  $\operatorname{rank}(E^r)=\sum_j\max(d_j-r,0)$ for all $r\geq 0$.
+  Its size is the dimension of the standard representation.
+  Both $H$ and $H/2$ are semisimple.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the three equations to the standard representation.
+  From the nilpotent power filtration take the columns of heights
+  $\dim(\ker E\cap\operatorname{im}E^r)$. Transposing gives the
+  positive rows, dropping any trailing zeros. Successive differences
+  of ranks recover the column heights, so they determine the diagram.
+  In the eigenbasis of Proposition~\ref{prop:neutral_basis} the
+  product of $X-z$ over the distinct eigenvalues $z$ annihilates $H$.
+  That polynomial is squarefree. Semisimplicity passes to $H/2$.
+\end{proof}
+
+\begin{proposition}[Principal exponential and analytic integrality]
+  \label{prop:dual_principal}
+  \lean{BMSZ.Counting.DualGroup.piI, BMSZ.Counting.DualGroup.principalScalar, BMSZ.Counting.DualGroup.scalar_iff, BMSZ.Counting.DualGroup.neutral_exp_iff}
+  \lean{BMSZ.Counting.DualGroup.principal_scalar}
+  \lean{BMSZ.Counting.DualGroup.PrincipalTriple, BMSZ.Counting.DualGroup.principalValue, BMSZ.Counting.DualGroup.principal_independent, BMSZ.Counting.DualGroup.principal_central}
+  \lean{BMSZ.Counting.DualGroup.principal_cover}
+  \lean{BMSZ.Counting.DualGroup.AnalyticallyIntegral, BMSZ.Counting.DualGroup.AnalyticallyEven, BMSZ.Counting.DualGroup.integral_independent, BMSZ.Counting.DualGroup.even_exponential}
+  \lean{BMSZ.Counting.DualGroup.even_scalar_iff, BMSZ.Counting.DualGroup.even_diagonal_iff, BMSZ.Counting.DualGroup.principal_even}
+  \uses{lem:dual_rows, prop:dual_exp, thm:diagonal_even}
+  \leanok
+  Take a principal triple $P$ with the standard principal rows
+  of Theorem~\ref{thm:diagonal_even}. Write $a$ for the common
+  parity of its rows, with the table convention in dimension zero.
+  The lift of $z_P=\exp(\pi\mathrm i H_P)$ acts by $(-1)^{1-a}$.
+  The value $z_P$ is central and independent of $P$, and is the
+  identity in the dual of $\widetilde A$. In Definition 2.4 a
+  semisimple Lie algebra element $s$ is analytically integral
+  when $\exp(2\pi\mathrm i s)=z_P$. For $s=H/2$ this condition
+  reduces to the diagonal exponential test.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a principal string of length $d$ every weight $d-1-2j$
+  contributes the stated scalar. This includes the singleton
+  string for $\mathrm D$ and $\mathrm D^*$ in positive rank.
+  The lift is determined on a basis and commutes with every
+  linear transformation. Projecting gives centrality and
+  independence. For the given triple the two scalar factors
+  $2$ and $1/2$ cancel. Evaluate the resulting exponential on
+  its own eigenbasis, allowing the common sign precisely in
+  the quotient case.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 2.7, for representative triples]
+  \label{thm:analytic_parity}
+  \lean{BMSZ.Counting.DualGroup.inner, BMSZ.Counting.DualGroup.inner_apply, BMSZ.Counting.DualGroup.adjointLift, BMSZ.Counting.DualGroup.signs_kernel}
+  \lean{BMSZ.Counting.DualGroup.adjoint, BMSZ.Counting.DualGroup.adjoint_quotient, BMSZ.Counting.DualGroup.adjoint_lie, BMSZ.Counting.DualGroup.Conjugate}
+  \lean{BMSZ.Counting.DualGroup.Conjugate.ranks, BMSZ.Counting.DualGroup.Rows.conjugate}
+  \lean{BMSZ.Counting.DualGroup.analytic_even_iff, BMSZ.Counting.DualGroup.analytic_even_cover_iff, BMSZ.Counting.DualGroup.even_of_same_rows, BMSZ.Counting.DualGroup.even_independent}
+  \lean{BMSZ.Counting.DualGroup.OrbitEven, BMSZ.Counting.DualGroup.orbit_even_iff, BMSZ.Counting.DualGroup.orbit_even_conjugate}
+  \uses{prop:dual_principal, thm:diagonal_even}
+  \leanok
+  For the ten labels and ranks of the dual table, take principal
+  and representative triples as above. The represented orbit
+  is analytically even if and only if every row has good parity,
+  except that for $\widetilde A$ it suffices and is necessary
+  that all rows have the same parity. The result is independent
+  of both choices of triples and has the same value on the two
+  orbits of a very even diagram.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Scalar signs act trivially by conjugation. The adjoint action
+  therefore descends to the dual group. Similarity preserves
+  the ranks of all powers, hence the rows. Apply
+  Proposition~\ref{prop:dual_principal} and the two directions of
+  Theorem~\ref{thm:diagonal_even}. Only the diagram enters this
+  test, so distinct orbits with the same rows give the same answer.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

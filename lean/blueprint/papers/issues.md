@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 86 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 90 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -61,7 +61,11 @@ statement and a check of its hypotheses at each use.
 | NST | P1 | [#82](https://github.com/jiajunma/unipotentrepn/issues/82) | Realize the neutral weights of every Jordan diagram on a basis of the given triple | [#81](https://github.com/jiajunma/unipotentrepn/issues/81) |
 | DEX | P1 | [#83](https://github.com/jiajunma/unipotentrepn/issues/83) | Construct the classical dual groups and compare their exponential maps in the standard representation | — |
 | AEV | P1 | [#84](https://github.com/jiajunma/unipotentrepn/issues/84) | Prove the row parity test from the group-valued neutral and principal exponentials | [#82](https://github.com/jiajunma/unipotentrepn/issues/82), [#83](https://github.com/jiajunma/unipotentrepn/issues/83) |
-| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75), [#84](https://github.com/jiajunma/unipotentrepn/issues/84) |
+| DFM | P1 | [#110](https://github.com/jiajunma/unipotentrepn/issues/110) | Realize arbitrary bilinear dual models on compatible classical spaces | [#83](https://github.com/jiajunma/unipotentrepn/issues/83) |
+| DTR | P1 | [#111](https://github.com/jiajunma/unipotentrepn/issues/111) | Complete every nilpotent in a classical dual Lie algebra to a triple | [#84](https://github.com/jiajunma/unipotentrepn/issues/84), [#110](https://github.com/jiajunma/unipotentrepn/issues/110) |
+| DPN | P1 | [#112](https://github.com/jiajunma/unipotentrepn/issues/112) | Construct the principal triple and characterize its orbit by maximal power ranks | [#110](https://github.com/jiajunma/unipotentrepn/issues/110), [#111](https://github.com/jiajunma/unipotentrepn/issues/111) |
+| DOR | P1 | [#113](https://github.com/jiajunma/unipotentrepn/issues/113) | Apply the analytic parity criteria to every nilpotent in the dual table | [#84](https://github.com/jiajunma/unipotentrepn/issues/84), [#111](https://github.com/jiajunma/unipotentrepn/issues/111), [#112](https://github.com/jiajunma/unipotentrepn/issues/112) |
+| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75), [#84](https://github.com/jiajunma/unipotentrepn/issues/84), [#113](https://github.com/jiajunma/unipotentrepn/issues/113) |
 | CF | P1 | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) | Formalize the highest weight lattices and coherent families of Counting 3.1–3.11 | — |
 | CP | P1 | [#12](https://github.com/jiajunma/unipotentrepn/issues/12) | Pass from highest weight cells to primitive ideals and orbit bounds | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) |
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
