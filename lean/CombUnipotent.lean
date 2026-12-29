@@ -5537,6 +5537,12 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.PowerApproximation
+import CombUnipotent.Howe.SmallProfile
+import CombUnipotent.Howe.SmoothKernel
+import CombUnipotent.Howe.DyadicTail
+import CombUnipotent.Howe.DyadicBound
+import CombUnipotent.Howe.InducedTopology
 import CombUnipotent.Howe.CoordinateDerivative
 import CombUnipotent.Howe.MatrixJacobian
 import CombUnipotent.Howe.VariableOrbit
