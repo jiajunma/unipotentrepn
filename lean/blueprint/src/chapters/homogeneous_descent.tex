@@ -958,3 +958,95 @@ of the calculations below uses a regular section of an orbit map.
   hypotheses. Apply Theorem~\ref{thm:hom_assoc_bundle} on each
   orbit.
 \end{proof}
+
+\section{The exact equivalence on the orbit}
+
+\begin{lemma}[Equivariant fibre maps are regular]
+  \label{lem:hom_automatic}
+  \lean{BMSZ.Homogeneous.Bundle.coset_onto, BMSZ.Homogeneous.Bundle.base_transport, BMSZ.Homogeneous.Bundle.acts}
+  \lean{BMSZ.Homogeneous.Bundle.fibre_onto, BMSZ.Homogeneous.Bundle.fibre_inj, BMSZ.Homogeneous.Bundle.Hom.ext}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.transport, BMSZ.Homogeneous.Bundle.space, BMSZ.Homogeneous.Bundle.point}
+  \lean{BMSZ.Homogeneous.Bundle.atCoset, BMSZ.Homogeneous.Bundle.basepoint, BMSZ.Homogeneous.Bundle.Hom.id}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.target_coset, BMSZ.Homogeneous.Bundle.Hom.determined, BMSZ.Homogeneous.Bundle.Hom.comp_apply_coset}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.comp_base, BMSZ.Homogeneous.Bundle.Hom.id_comp, BMSZ.Homogeneous.Bundle.Hom.comp_id}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.assoc, BMSZ.Homogeneous.Bundle.Hom.target, BMSZ.Homogeneous.Bundle.Hom.comp}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.lift_formula, BMSZ.Homogeneous.Bundle.Hom.chart_formula, BMSZ.Homogeneous.Bundle.Hom.regular}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.inCharts, BMSZ.Homogeneous.Bundle.Hom}
+  \leanok
+  \uses{lem:hom_chart,prop:hom_coset_regular}
+  Let $E,F$ be equivariant algebraic vector bundles on the
+  same orbit. A fibrewise linear equivariant map $f:E\to F$
+  is determined by $f_o$. It is regular in every pair of charts.
+  Composition of these maps is composition on each fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport from $o$ to $\pi(x)$ is invertible. Equivariance
+  gives $f_{\pi(x)}=T_F(x,o) f_o T_E(x,o)^{-1}$, which proves
+  uniqueness. In the chosen charts the outer factors are the
+  forward and backward maps in Lemma~\ref{lem:hom_chart}.
+  Their product with the constant middle factor is regular on
+  the common open upstairs. Apply
+  Proposition~\ref{prop:hom_coset_regular}. The formula also
+  identifies composition and the identity.
+\end{proof}
+
+\begin{theorem}[Equivalence with polynomial descent data]
+  \label{thm:hom_pullback}
+  \lean{BMSZ.Homogeneous.Bundle.pullback_fibre, BMSZ.Homogeneous.Bundle.pullback_move, BMSZ.Homogeneous.Bundle.pullback_glue}
+  \lean{BMSZ.Homogeneous.Bundle.isotropy_at, BMSZ.Homogeneous.Bundle.Hom.pull_apply, BMSZ.Homogeneous.Bundle.Hom.pull_at}
+  \lean{BMSZ.Homogeneous.Bundle.pullback, BMSZ.Homogeneous.Bundle.Hom.evaluate, BMSZ.Homogeneous.Bundle.Hom.pull}
+  \lean{BMSZ.Homogeneous.Bundle.spread_at, BMSZ.Homogeneous.Bundle.extend_origin, BMSZ.Homogeneous.Bundle.spread}
+  \lean{BMSZ.Homogeneous.Bundle.extend, BMSZ.Homogeneous.Bundle.Hom.extend_evaluate, BMSZ.Homogeneous.Bundle.evaluate_extend}
+  \lean{BMSZ.Homogeneous.Bundle.pullEquiv_apply, BMSZ.Homogeneous.Bundle.pull_id, BMSZ.Homogeneous.Bundle.pull_comp}
+  \lean{BMSZ.Homogeneous.Bundle.pullback_associated, BMSZ.Homogeneous.Bundle.essential, BMSZ.Homogeneous.Bundle.intertwinerEquiv}
+  \lean{BMSZ.Homogeneous.Bundle.pullEquiv}
+  \leanok
+  \uses{lem:hom_automatic,thm:hom_assoc_bundle,thm:polynomial_descent}
+  Pullback along $\pi:G\to Y$ in the equivariant trivialization
+  defines a fully faithful and essentially surjective functor
+  from equivariant algebraic bundles to the polynomial data of
+  Definition~\ref{def:descent_datum}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the frames $T_E(x,o)$ the transport from $x$ to $z$ is the
+  identity matrix, since the corresponding group element is
+  $zx^{-1}$. Gluing from $xu$ to $x$ is the action of $u$ at $o$.
+  Thus the pullback is the polynomial datum attached to the
+  stabilizer action.
+
+  Given an intertwiner $a$ on the two fibres at $o$, define the
+  map over $\pi(x)$ by $T_F(x,o)aT_E(x,o)^{-1}$. A change of lift
+  cancels by intertwining. The action law gives equivariance and
+  Lemma~\ref{lem:hom_automatic} supplies regularity and uniqueness.
+  This construction inverts evaluation and hence pullback on
+  morphisms by Theorem~\ref{thm:polynomial_descent}. Pullback
+  preserves identities and composition. For any polynomial datum
+  take the bundle of its stabilizer representation by
+  Theorem~\ref{thm:hom_assoc_bundle}. The transport maps of the
+  original datum give inverse isomorphisms to its pullback.
+\end{proof}
+
+\begin{proposition}[Detection of short exact sequences]
+  \label{prop:hom_exact}
+  \lean{BMSZ.Homogeneous.LinearShort.transfer, BMSZ.Homogeneous.LinearShort.iff_of_equiv, BMSZ.Homogeneous.LinearShort}
+  \lean{BMSZ.Homogeneous.Bundle.origin_short, BMSZ.Homogeneous.Bundle.short_coset, BMSZ.Homogeneous.Bundle.short_iff}
+  \lean{BMSZ.Homogeneous.Bundle.short_pullback, BMSZ.Homogeneous.Bundle.exact_pullback, BMSZ.Homogeneous.Bundle.exact_iff}
+  \lean{BMSZ.Homogeneous.Bundle.ShortAt, BMSZ.Homogeneous.Bundle.Exact}
+  \leanok
+  \uses{thm:hom_pullback}
+  A pair of consecutive equivariant bundle maps is short exact
+  on every fibre if and only if it is short exact at $o$.
+  Equivalently the maps on the pullback are short exact at every
+  lift. The associated stabilizer representations have exactly
+  the corresponding short exact sequences.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport from $o$ gives three vertical isomorphisms making
+  both squares commute. They preserve and reflect injectivity,
+  equality of image and kernel, and surjectivity. Apply full
+  faithfulness to lift the two arrows of any sequence in the
+  target and use the preceding test.
+\end{proof}

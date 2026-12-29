@@ -90,3 +90,11 @@ import CombUnipotent.Homogeneous.AssociatedRegular
 import CombUnipotent.Homogeneous.BundleIsotropy
 import CombUnipotent.Homogeneous.AlgebraicBundle
 import CombUnipotent.Homogeneous.ClassicalBundle
+import CombUnipotent.Homogeneous.BundleMap
+import CombUnipotent.Homogeneous.BundleComposition
+import CombUnipotent.Homogeneous.AutomaticRegular
+import CombUnipotent.Homogeneous.BundlePullback
+import CombUnipotent.Homogeneous.ExtendMap
+import CombUnipotent.Homogeneous.FullFaithful
+import CombUnipotent.Homogeneous.TransportExact
+import CombUnipotent.Homogeneous.BundleExact
