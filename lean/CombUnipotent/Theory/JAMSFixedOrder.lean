@@ -76,4 +76,20 @@ theorem over_fixed_iff {f : Family} {n : ℕ} (χ : TypeAPacket.Character (f.U n
     Over l I ↔ OverFixed χ I := by
   rw [over_iff_full, hk] <;> rfl
 
+theorem fixed_nonempty {f : Family} {n : ℕ} (χ : TypeAPacket.Character (f.U n))  :
+    ∃ I, OverFixed χ I := by
+  let M := TypeAPacket.maximal (duflo f n) χ
+  have hm := TypeAPacket.maximal_spec (duflo f n) χ
+  refine ⟨stablePart M, ?_, ?_, stablePart_stable M⟩
+  · intro h
+    apply hm.1.1
+    exact top_unique (h ▸ stablePart_le M)
+  · intro x hx
+    obtain ⟨z, rfl, hzfixed, hzχ⟩ := hx
+    change z.val ∈ stablePart M
+    apply (mem_stablePart M z.val).mpr
+    intro g
+    rw [hzfixed g]
+    exact hm.2 z hzχ
+
 end BMSZ.Theory.Paper.JAMS.Family
