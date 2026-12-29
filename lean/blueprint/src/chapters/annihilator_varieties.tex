@@ -2824,3 +2824,47 @@
   Strict inequality gives zero even in degree $m$. Extend by
   linearity.
 \end{proof}
+
+\begin{lemma}[Detection by a pairing]
+  \label{lem:av_pair_extension}
+  \lean{BMSZ.Counting.Continuation.AV.Detects, BMSZ.Counting.Continuation.AV.Detects.inclusion, BMSZ.Counting.Continuation.AV.Detects.restrict, BMSZ.Counting.Continuation.AV.Detects.invariant, BMSZ.Counting.Continuation.AV.Detects.mono, BMSZ.Counting.Continuation.AV.Detects.nonzero, BMSZ.Counting.Continuation.AV.Detects.pullback, BMSZ.Counting.Continuation.AV.Detects.iff_hom, BMSZ.Counting.Continuation.AV.both_preserve, BMSZ.Counting.Continuation.AV.Standards.integralPolys, BMSZ.Counting.Continuation.AV.Standards.occursIn, BMSZ.Counting.Continuation.AV.Standards.detected, BMSZ.Counting.Continuation.AV.Standards.double_stable, BMSZ.Counting.Continuation.AV.Standards.double_left, BMSZ.Counting.Continuation.AV.Standards.double_self, BMSZ.Counting.Continuation.AV.Standards.occurs_iff, BMSZ.Counting.Continuation.AV.Standards.witness}
+  \leanok
+  \uses{lem:av_double,def:av_orbital_numerators}
+  Let $H=W(\Lambda)$ and $D_u$ be the two-sided basal span
+  of $\overline\Psi_u$. Write $E$ for the full space of
+  coherent families. For an $H$-stable subspace $S$ of
+  functions on the Cartan, the existence of an invariant
+  bilinear pairing on the two ambient spaces nonzero on
+  $D_u\times S$ is equivalent to
+  $\operatorname{Hom}_H(D_u,S^*)\ne 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reachability is closed under both actions. Restrict an
+  ambient pairing in both variables. Conversely, apply
+  Maschke's theorem twice to obtain equivariant retractions
+  onto the two subspaces and pull back the given pairing.
+\end{proof}
+
+\begin{lemma}[Return to the integral group]
+  \label{lem:av_rotate}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.rotate, BMSZ.Counting.Continuation.AV.Standards.rotate_sum, BMSZ.Counting.Continuation.AV.Standards.rotate_mem, BMSZ.Counting.Continuation.AV.Standards.pair_verma, BMSZ.Counting.Continuation.AV.Standards.pair_simple, BMSZ.Counting.Continuation.AV.Standards.pointPairing, BMSZ.Counting.Continuation.AV.Standards.detects_order, BMSZ.Counting.Continuation.AV.Standards.rotated_witness}
+  \leanok
+  \uses{lem:av_pair_extension,lem:av_inverse,lem:av_numerator}
+  For $A_v$ the Verma matrix of the simple family
+  $\overline\Psi_v$, set $T_v=R(v^{-1})A_v$.
+  It preserves every integral subrepresentation and
+  $f(\overline\Psi_v,p)=f(\Psi_v,T_v p)$ for every invariant
+  pairing $f$, where $\Psi_v$ denotes the Verma family as
+  in (3.4) and (3.17). Detection on a subspace gives some
+  $v$ below $u$ with $T_v$ nonzero there. Degree $m_u$
+  detects the span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The expansion of the simple family is supported in $vH$.
+  Its terms have the form $\Psi_{vh}=h^{-1}\Psi_v$, so
+  invariance moves $h$ to the second variable. To obtain
+  the last pairing evaluate the matrix at a Cartan point
+  where the leading expression in (3.10) is nonzero.
+\end{proof}
