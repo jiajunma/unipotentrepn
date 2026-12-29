@@ -4175,3 +4175,190 @@ every matching pair from triangular coefficients on the oscillator.
   entire dual. Distinct PBW multisets give independent monomials,
   contradicting the choice of $d$.
 \end{proof}
+
+\section{Signed spectral parameters for the two matrix flags}
+
+\begin{lemma}[All permutations and the short and long root sign changes]
+  \label{lem:st_signed_slots}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.probe, BMSZ.Theory.Paper.JAMS.Family.probe_apply, BMSZ.Theory.Paper.JAMS.Family.first_ne_rev}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.leading_probe, BMSZ.Theory.Paper.JAMS.Family.leading_separates, BMSZ.Theory.Paper.JAMS.Family.spectral}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.spectral_apply, BMSZ.Theory.Paper.JAMS.Family.spectral_probe, BMSZ.Theory.Paper.JAMS.Family.spectral_all}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.probe_trace, BMSZ.Theory.Paper.JAMS.Family.trace_bracket, BMSZ.Theory.Paper.JAMS.Family.coroot_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slot_reflect, BMSZ.Theory.Paper.JAMS.Family.probe_ext, BMSZ.Theory.Paper.JAMS.Family.swap_slot}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.difference_coroot, BMSZ.Theory.Paper.JAMS.Family.matrixCharacter, BMSZ.Theory.Paper.JAMS.Family.swap_lt}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.spectral_swap, BMSZ.Theory.Paper.JAMS.Family.spectral_permutation, BMSZ.Theory.Paper.JAMS.Family.signChange}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.single_coordinate_reflection, BMSZ.Theory.Paper.JAMS.Family.symplectic_spectral_sign, BMSZ.Theory.Paper.JAMS.Family.odd_spectral_sign}
+  \leanok
+  Use the orthogonal or even dimensional symplectic matrix algebra
+  with its upper flag. Every linear functional on its Cartan is
+  uniquely a linear combination of the first $\lfloor n/2\rfloor$
+  diagonal entries. Write $\chi_\lambda$ for the central character
+  at highest weight $\lambda-\rho$ in these coordinates.
+  It is unchanged by permuting the coordinates, and also by
+  changing any one sign in types $B$ and $C$.
+\end{lemma}
+\begin{proof}
+  \uses{thm:je_roots,thm:av_centre_theorem}
+  \leanok
+  The diagonal probes with entries $1,-1$ in opposite positions
+  are dual to the chosen coordinates. All remaining entries follow
+  by reflection, including zero at an unpaired middle position.
+  Pair the bracket of normalized root vectors with each probe
+  by trace. The entries of the coroot are proportional to the
+  values of the root on the probes. The normalization
+  $\alpha(H_\alpha)=2$ gives the constant. Reflection in a
+  difference of two coordinates gives their exchange. The entry
+  leading to the middle position in odd orthogonal dimension
+  gives a single coordinate, and an antidiagonal slot in
+  symplectic type gives its double. Each of these reflections
+  changes just the corresponding sign.
+\end{proof}
+
+\begin{lemma}[The disconnected isometry on the Verma relations]
+  \label{lem:st_signed_switch}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.switchMatrix, BMSZ.Theory.Paper.JAMS.Family.switchMatrix_left, BMSZ.Theory.Paper.JAMS.Family.switchMatrix_right}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.switchMatrix_square, BMSZ.Theory.Paper.JAMS.Family.switchMatrix_transpose, BMSZ.Theory.Paper.JAMS.Family.switchGroup}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.switchGroup_entry, BMSZ.Theory.Paper.JAMS.Family.switchGroup_upper, BMSZ.Theory.Paper.JAMS.Family.sum_leading}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.rhoList, BMSZ.Theory.Paper.JAMS.Family.rho_spectral, BMSZ.Theory.Paper.JAMS.Family.switch_spectral}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.switch_rho, BMSZ.Theory.Paper.JAMS.Family.transport_relations, BMSZ.Theory.Paper.JAMS.Family.transport_invariant}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.even_last_sign, BMSZ.Theory.Paper.JAMS.Family.sign_permutation, BMSZ.Theory.Paper.JAMS.Family.spectral_sign}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.spectral_signs}
+  \leanok
+  On elements fixed by the full orthogonal group in even
+  dimension the central character also permits independent
+  sign changes. The assertion includes dimension two.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_signed_slots,thm:je_roots,thm:av_normalized_centre}
+  \leanok
+  In positive even rank exchange the two middle basis vectors
+  of the split symmetric form. The only upper slot that could
+  become strictly lower is zero by skewness. Reindex the sum
+  in Theorem~\ref{thm:je_roots} on the first half of the
+  diagonal. Its final coefficient vanishes in even orthogonal
+  dimension. Thus the exchange preserves $\rho$ and changes
+  just the last sign of the spectral parameter. It transports
+  all the defining relations of one Verma module into those
+  of the other. Apply this to an invariant central element
+  minus its character and use the nonzero highest vector.
+  Conjugating the exchange by permutations gives every choice
+  of a coordinate. Induction on the set of sign changes gives
+  the assertion also at zero entries.
+\end{proof}
+
+\begin{theorem}[Evaluation on the full invariant center]
+  \label{thm:st_signed_squares}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.squaredList, BMSZ.Theory.Paper.JAMS.Family.squared_match, BMSZ.Theory.Paper.JAMS.Family.signed_evaluation}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.square_separates, BMSZ.Theory.Paper.JAMS.Family.squareValue, BMSZ.Theory.Paper.JAMS.Family.squareValue_apply}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.squareValue_separates}
+  \leanok
+  For either classical family the evaluations on the full
+  invariant center factor through the multiset of squares of
+  the complex parameters. These evaluations separate elements
+  of that center in every rank.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_signed_switch,thm:st_verma_separates}
+  \leanok
+  Order the two equal multisets by the same auxiliary order.
+  The resulting lists agree entrywise after squaring.
+  Match their square roots by the sign changes of the preceding
+  lemmas. This defines the value on multisets of the required
+  length, with an immaterial zero extension outside the range.
+  For separation use the probes to run over the entire dual
+  of the Cartan and apply Theorem~\ref{thm:st_verma_separates}.
+\end{proof}
+
+\section{The two evaluations on a single enveloping algebra}
+
+\begin{lemma}[Negative words and left multiplication by a Cartan element]
+  \label{lem:st_harish_left}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.lower_nonempty, BMSZ.Counting.Continuation.AV.Flag.Roots.top_lower_word, BMSZ.Counting.Continuation.AV.Flag.Roots.top_negative}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.top_lower_span, BMSZ.Counting.Continuation.AV.Flag.Roots.top_left_cartan, BMSZ.Theory.Paper.JAMS.Family.negative_strict}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.lower_span_iff}
+  \leanok
+  On a reductive flag the coefficient of the highest vector kills
+  left multiplication by any negative root vector. Left Cartan
+  multiplication acts through the same shifted weight as right
+  Cartan multiplication. In the matrix flag the negative span is
+  precisely the space of strictly lower matrices.
+\end{lemma}
+\begin{proof}
+  \uses{thm:av_verma_pbw,lem:av_highest_coefficient,thm:je_roots}
+  \leanok
+  Every bracket of negative root vectors is zero or again on a
+  negative root line. Reordering therefore produces shorter
+  nonempty words in the error terms. Their empty coefficients
+  vanish by induction. Expand in the split basis and evaluate the
+  Borel tail on the right. For a nonempty negative part, commuting
+  a Cartan element across the first factor still leaves a negative
+  factor on the left. For the empty part use the right Cartan
+  formula on the unit. In the matrix model conjugate transpose
+  takes a negative root vector into the Borel. Its diagonal
+  vanishes by the nonzero weight. Since the negative span and the
+  Borel span the algebra this identifies every strictly lower
+  matrix.
+\end{proof}
+
+\begin{lemma}[Opposite evaluations in the matrix triangle]
+  \label{lem:st_harish_triangle}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gram_transpose_inverse, BMSZ.Theory.Paper.JAMS.Family.flagExchange, BMSZ.Theory.Paper.JAMS.Family.flagExchange_apply}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.aboveLines, BMSZ.Theory.Paper.JAMS.Family.belowLines, BMSZ.Theory.Paper.JAMS.Family.split_matrix}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixLetter, BMSZ.Theory.Paper.JAMS.Family.matrixLetter_injective, BMSZ.Theory.Paper.JAMS.Family.diagonalLetter}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.diagonalRead, BMSZ.Theory.Paper.JAMS.Family.diagonalRead_val, BMSZ.Theory.Paper.JAMS.Family.matrixTriangle}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixTriangle_upper, BMSZ.Theory.Paper.JAMS.Family.matrixTriangle_lower, BMSZ.Theory.Paper.JAMS.Family.matrixTriangle_torus}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixTriangle_read, BMSZ.Theory.Paper.JAMS.Family.indexWeight, BMSZ.Theory.Paper.JAMS.Family.indexWeight_apply}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixTriangle_weight, BMSZ.Theory.Paper.JAMS.Family.matrixRho, BMSZ.Theory.Paper.JAMS.Family.vermaValue}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.vermaValue_one, BMSZ.Theory.Paper.JAMS.Family.vermaValue_upper, BMSZ.Theory.Paper.JAMS.Family.vermaValue_lower}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.vermaValue_right, BMSZ.Theory.Paper.JAMS.Family.vermaValue_left, BMSZ.Theory.Paper.JAMS.Family.vermaValue_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.flagExchange_diagonal, BMSZ.Theory.Paper.JAMS.Family.matrixEvaluations}
+  \leanok
+  For either form, the strictly upper, strictly lower and diagonal
+  matrices determine a triangle of actual generators. For every
+  choice of diagonal coordinates and every list of parameters,
+  the two opposite evaluations satisfy both shifted Cartan
+  identities of Lemma~\ref{lem:go_triangular}.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_harish_left,lem:go_triangular,lem:av_highest_coefficient}
+  \leanok
+  Use the injectivity of the Lie generators to read the diagonal
+  and its coordinates. The forward functional is the highest
+  coefficient. Right multiplication by the upper nilradical
+  vanishes by the Borel relations, and left multiplication by the
+  lower one vanishes by Lemma~\ref{lem:st_harish_left}. For the
+  other functional first conjugate by the Gram matrix, an
+  isometry whose inverse is its transpose. Skewness makes this
+  action negative transpose. It exchanges the two triangular
+  parts and negates every diagonal. The left Cartan formula
+  therefore gives $-\lambda+\rho$.
+\end{proof}
+
+\begin{theorem}[Evaluation with the two conventions of the oscillator]
+  \label{thm:st_harish_values}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.readingOrder, BMSZ.Theory.Paper.JAMS.Family.last_rev, BMSZ.Theory.Paper.JAMS.Family.last_read}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.last_spectral, BMSZ.Theory.Paper.JAMS.Family.diagonal_rho, BMSZ.Theory.Paper.JAMS.Family.first_rho}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.last_rho, BMSZ.Theory.Paper.JAMS.Family.fixedElement, BMSZ.Theory.Paper.JAMS.Family.listValue}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.listValue_separates, BMSZ.Theory.Paper.JAMS.Family.listValue_apply, BMSZ.Theory.Paper.JAMS.Family.vermaValue_invariant}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.forward_invariant, BMSZ.Theory.Paper.JAMS.Family.backward_invariant}
+  \leanok
+  Use the first half of the diagonal in orthogonal type and
+  the second half in symplectic type. For every complex list of
+  the stipulated rank the forward evaluation on an invariant
+  element gives its value on the squared list. The opposite
+  evaluation gives its value on the squares of the negated list.
+  These functions distinguish all full invariant elements.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_signed_squares,lem:st_harish_triangle,lem:je_central,lem:st_joint_shift}
+  \leanok
+  In zero-based indexing the coefficients of $\rho$ in the
+  orthogonal convention are $n/2-1-i$. On an alternating space
+  of even dimension the second half is the negative reversal of
+  the first, so the coefficients become $-1-i$. This change of
+  coordinates preserves the value by
+  Theorem~\ref{thm:st_signed_squares}. All full invariants are
+  central and fixed by the isometry used in the opposite
+  evaluation. The two stated formulas follow, including the
+  empty list.
+\end{proof}

@@ -6427,6 +6427,8 @@ import CombUnipotent.Howe.CenterApplication
 import CombUnipotent.Howe.CenterStageCharacter
 import CombUnipotent.Howe.CenterIndexedProjection
 import CombUnipotent.Howe.SymbolSeparation
+import CombUnipotent.Howe.SignedSquares
+import CombUnipotent.Howe.HarishCharacter
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

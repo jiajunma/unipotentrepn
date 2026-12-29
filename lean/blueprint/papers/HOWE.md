@@ -1182,6 +1182,27 @@ applies to the ordinary center before taking component invariants.
 [Issue #536](https://github.com/jiajunma/unipotentrepn/issues/536)
 concerns the signed spectral coordinates on the invariant center.
 
+## Opposite projections for one classical group
+
+For [#536](https://github.com/jiajunma/unipotentrepn/issues/536)
+the [Cartan probes](../../CombUnipotent/Howe/SignedCartan.lean)
+read every complex weight. A trace pairing gives the actual
+[coroot entries](../../CombUnipotent/Howe/SignedCoroot.lean).
+The exchange of the two middle basis vectors
+[transports the highest weight relations](../../CombUnipotent/Howe/SignedOuter.lean)
+even for the two-dimensional orthogonal form. Thus the
+[full invariant evaluations](../../CombUnipotent/Howe/SignedSquares.lean)
+at arbitrary complex parameters descend to multisets of squares.
+
+For [#548](https://github.com/jiajunma/unipotentrepn/issues/548)
+the [highest coefficient](../../CombUnipotent/Howe/HarishLeft.lean)
+also has the left Cartan and lower multiplication formulas.
+Conjugating by the Gram matrix gives the
+[opposite evaluation](../../CombUnipotent/Howe/HarishEvaluations.lean).
+[Both formulas](../../CombUnipotent/Howe/HarishCharacter.lean)
+hold with the first orthogonal half and the second symplectic half.
+These are statements on the matrix enveloping algebra.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
