@@ -1,0 +1,85 @@
+\chapter{Recovering the source compact Lie relations}
+\label{chap:ac_trace_equality}
+
+\begin{lemma}[Differentiating on a sheet]
+  \label{lem:ac_complex_velocity}
+  \lean{BMSZ.AC.SheetCoefficient.differentiable, BMSZ.AC.HC.complex_velocity}
+  \leanok
+  \uses{lem:hw_compact_balance}
+  Let a complex path through one on a classical cover have vacuum
+  character continuous at zero and matrix entries with derivative $A$,
+  a compact Lie element. Every sheet coefficient on the path has a
+  complex derivative there. For a module of the pair the derivative of
+  $\ell(K(c(z))x)$ is $\ell(D(A)x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Polynomial entries are differentiable by the sum and product rules.
+  The square of the character is polynomial in the matrix entries.
+  Continuity and the value one give positive real part near zero, so
+  the character agrees there with the holomorphic square root of its
+  square. A sheet coefficient is a sum of a polynomial divided by this
+  character and another polynomial. Restrict its derivative to the
+  real line and use uniqueness and the real velocity lemma.
+\end{proof}
+
+\begin{lemma}[The source sign]
+  \label{lem:ac_source_velocity}
+  \lean{BMSZ.AC.Model.source_one, BMSZ.AC.Model.source_scalar}
+  \lean{BMSZ.AC.Model.source_velocity, BMSZ.AC.Model.source_inverse}
+  \lean{BMSZ.AC.Model.source_balance}
+  \leanok
+  \uses{lem:ac_complex_velocity,lem:hw_compact_balance,lem:hw_vacuum_trace}
+  Write $W$ for the target, $V$ for the source and $A\in\mathfrak k_V$.
+  On the vacuum the source Lie operator is multiplication by
+  \[
+   -\tfrac12\operatorname{tr}(A\mid X_{W,V})
+    =\tfrac12(w_+-w_-)\operatorname{tr}(A\mid V^+).
+  \]
+  Under the vacuum square identities the source polynomial action has
+  coefficient derivative $\omega(A)$, and the inverse path has
+  derivative $\omega(-A)$. If $f$ is a bilinear form invariant for
+  the diagonal compact action, then
+  $f(\omega(A)p,x)+f(p,D(A)x)=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the oscillator commutator to the polarization. The
+  infinitesimal source action there is left composition. All lowering
+  operators kill $1$. The vacuum trace formula and the trace of this
+  left action give the two scalar expressions, including a zero
+  polarization. Apply the preceding lemma to the polynomial module.
+  Inversion is the form adjoint on the group, and the adjoint of $A$
+  is $-A$. The character on the inverse path is the reciprocal. Apply
+  compact balance to the polynomial module and the input with these
+  signs.
+\end{proof}
+
+\begin{theorem}[Equality of the tensor relations]
+  \label{thm:ac_trace_equality}
+  \lean{BMSZ.AC.Model.trace_relations, BMSZ.AC.Model.real_trace_relations}
+  \lean{BMSZ.AC.Model.trace_comparison}
+  \leanok
+  \uses{lem:ac_source_velocity,lem:ac_trace_generators,prop:ac_joint_levels,thm:hw_vacuum_comparison}
+  For the prescribed source cover and vacuum squares the three spans
+  $R,R_1,R_0$ of the restricted generator lemma are equal in the
+  tensor product. For the stated realization of the source on the
+  union of the levels, with full real compact image and matching
+  trace operators, the full quotient and the joint presentation
+  coincide on tensor classes, all weighted levels and each commuting
+  operator on the polynomial factor.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The tautological bilinear map to the quotient by $R_1$ is compact
+  invariant and kills the trace relations. Apply compact balance and
+  the splitting of the Lie directions to obtain every Lie relation.
+  Hence $R\subseteq R_1$. Test $R_0$ by an arbitrary linear functional
+  annihilating it. The resulting bilinear form is invariant under the
+  real compact subgroup. Sheet density extends this invariance to the
+  complex compact group. The double annihilator test gives
+  $R_1\subseteq R_0$. The two reverse inclusions hold on generators.
+  Now apply the restricted generator lemma and the transport of the
+  weighted levels. This argument takes place before the projection to
+  the smooth lift.
+\end{proof}

@@ -27,7 +27,6 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 /-- Data for a single orbit and signature on the automatically selected flags. -/
 abbrev AtOrbit (z : Signs) :=
     let _ := combined_core b t h c localProof
-    let _ := combined_tests b t h c localProof
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r
@@ -43,7 +42,6 @@ variable {q} (hz : Counting.Form xs s z) (a : AtOrbit b t h c q z)
 on the original group. The parameter data occur as an explicit argument. -/
 def Application : Prop :=
     let _ := combined_core b t h c localProof
-    let _ := combined_tests b t h c localProof
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r
@@ -56,7 +54,6 @@ def Application : Prop :=
 
 theorem theorem_2_1_at : Application b t h c hz a := by
   let _ := combined_core b t h c localProof
-  let _ := combined_tests b t h c localProof
   let r := selected_lists b t h c
   let _ := without_factors b t h c r
   let _ := at_series b t h c r

@@ -581,6 +581,23 @@ proved rank comparison on all filtrations. The BK and Vogan hypotheses,
 the infinitesimal character on the full row and the general support
 lower bound still require proofs.
 
+### The two parity spaces and the first marked cycle
+
+For the orthogonal line, [squared momentum](../../CombUnipotent/Howe/ProjectionParity.lean)
+preserves the image of the actual section for either sign. The lift
+cannot be finite-dimensional. On [every good filtration](../../CombUnipotent/Howe/ProjectionEscape.lean)
+the support therefore contains a nonzero matrix. The
+[rank-one test](../../CombUnipotent/Howe/ProjectionMinimal.lean)
+puts this matrix on the required complex orbit. The actual reading
+has a nonzero weak coefficient there. Since the upper bound is a
+single marked generator by the quasi-distinguished formula, it fixes
+both the multiplicity and the marking.
+
+The [first-row theorem](../../CombUnipotent/Howe/ProjectionFirstCycle.lean)
+holds for all six kinds and every iterated integral realization. It
+uses neither a transfer of infinitesimal character nor any primitive
+ideal comparison. It gives no identification of the annihilator.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -822,7 +839,7 @@ For [#351](https://github.com/jiajunma/unipotentrepn/issues/351)
 uses the cycle assignment on the preceding stage, the computed cycle,
 completeness and the unitary input twist. Equality of the selected
 entry identifies the actual oscillator. The assignment follows by
-induction on [the preceding registrations](../../CombUnipotent/Theory/ScopedRows.lean).
+examining the seed or last row of [the preceding registrations](../../CombUnipotent/Theory/ScopedRows.lean).
 This proof uses no cycle or joint conclusion at the current step.
 [The histories of §10](../../CombUnipotent/Howe/History.lean) still
 supply a convenient specialization to integral rows. Its initial
@@ -875,6 +892,97 @@ has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. An empty category
 at every invalid index reduces the initial scope to Duflo.
 
+## Spectral comparison in Lemma 10.7
+
+The [triangular projection](../../CombUnipotent/Howe/CenterFunctional.lean)
+is polynomial on polynomial curves of parameters. Interpolation on
+[translated partitions](../../CombUnipotent/Howe/CenterGrid.lean)
+therefore applies to the center. The
+[tail](../../CombUnipotent/Howe/CenterTails.lean) on the longer
+symplectic side is reversed and negated before squaring. This works
+with a zero coordinate or an empty tail. The argument in even
+orthogonal dimension uses the full group.
+
+For each partition the [test](../../CombUnipotent/Howe/CenterTests.lean)
+is one functional with both triangular restrictions. This gives
+[the spectral implication](../../CombUnipotent/Howe/CenterSpectral.lean)
+for every matching pair. The converse needs existence of the
+operator match. Faithfulness concerns included elements, since
+labels for the center may repeat. The [transpose and character](../../CombUnipotent/Howe/CenterRows.lean)
+use the original source directions. The [model comparison](../../CombUnipotent/Howe/CenterBridge.lean)
+uses weak derivatives on those same curves.
+
+Apply [registered_transfer](../../CombUnipotent/Howe/CenterRegistry.lean)
+with `L` equal to `combinedList b t h c` in
+[the integral criterion](../../CombUnipotent/Howe/Combined.lean).
+Both tests then concern that exact set of histories. This specialization
+was checked separately. Forming the original catalog at the reviewed
+revision still refers to Duflo, oscillator models and Howe closure.
+The uniform implication takes no instance on the list.
+In rank zero [the scalar center](../../CombUnipotent/Howe/CenterConstant.lean)
+is the full invariant center.
+
+The remaining inputs for [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
+are the invariant operator image comparison
+[#324](https://github.com/jiajunma/unipotentrepn/issues/324)
+and the joint highest weight construction in the normalized
+coordinates [#327](https://github.com/jiajunma/unipotentrepn/issues/327).
+A triangular decomposition alone does not identify the standard
+orthogonal or symplectic coordinates.
+
+## From the invariant center to the smooth tower
+
+The [two weak derivatives](../../CombUnipotent/Howe/CenterNative.lean)
+use exactly the normalized pair and the finite charts on its two
+covers. The [one-step argument](../../CombUnipotent/Howe/CenterStep.lean)
+handles both signs. The predicate
+[AlongCenters](../../CombUnipotent/Howe/CenterSeries.lean) requires
+a choice of triangular realizations, simultaneous coefficients
+and image containment along the deletions of one painting.
+The two comparison problems remain open under #327 and #324.
+All choices of the full tower and all its
+[open quotients](../../CombUnipotent/Howe/CenterQuotient.lean)
+then have the indicated character, even if zero.
+
+The [singleton argument](../../CombUnipotent/Howe/CenterSingleton.lean)
+uses the actual map onto a maximal layer. If every simple factor is
+detected then any nonzero full object with a singleton cycle bound
+is simple. For the [integral projection](../../CombUnipotent/Howe/CenterPoint.lean)
+the sole additional test is nonvanishing of its target. The two
+primitive ideal hypotheses of Lemma 10.8 and the above character
+supply [detection](../../CombUnipotent/Howe/CenterBound.lean).
+The hypotheses in the primitive ideal argument remain explicit.
+
+All [quaternionic markings](../../CombUnipotent/Howe/CenterStar.lean)
+are singletons. At [height two](../../CombUnipotent/Howe/CenterTwo.lean)
+the phase calculation supplies nonvanishing in type D*, balanced D
+and type M with unequal lengths and the indicated adjacent signs.
+In these ranges the separate lower bound from #368 is unnecessary
+for this deduction. The open detection problem still prevents
+an unconditional identification.
+
+## Testing the integral projection
+
+The [scalar tests](../../CombUnipotent/Howe/ProjectionTests.lean) and
+[quotient comparison](../../CombUnipotent/Howe/ProjectionReading.lean)
+of #316 apply to the same Haar measure and normalized pair. The
+[weight test](../../CombUnipotent/Howe/ProjectionWeight.lean) uses
+strict positivity on nonzero effective cycles. The
+[coefficient test](../../CombUnipotent/Howe/ProjectionCoefficient.lean)
+needs a nonzero integral, and the
+[point test](../../CombUnipotent/Howe/ProjectionConclusion.lean)
+gives the radical equality with the stated character and primitive
+ideal inputs. It also gives the metric and the precise projection
+under the hypotheses on the source. See the
+[proof credits](howe_authors.tsv) for the four translations in THBC.
+
+The [height-two head](../../CombUnipotent/Howe/ProjectionOccupied.lean)
+is proved for D*, balanced D and M with unequal lengths and matching
+adjacent signs. The [two margins and application](../../CombUnipotent/Howe/ProjectionTwo.lean)
+separate convergence from the remaining algebraic hypotheses.
+In general #368 still has to supply the lower cycle test, #173 the
+character and #386 the central growth estimate.
+
 ## Phased ambient diagrams
 
 For [#374](https://github.com/jiajunma/unipotentrepn/issues/374),
@@ -906,20 +1014,23 @@ the full lift and on all open quotients gives exactly the restricted
 target category. The
 [bilinear graph](../../CombUnipotent/Howe/ScalarGraph.lean)
 uses the actual trivial line on the source. The
-[selected integral tests](../../CombUnipotent/Howe/ScalarProblems.lean)
-follow by applying the existing ordinary criteria to the two selected
-families. This proves the auxiliary cases of the finite list, including
-the change of group on its metaplectic source.
+[restricted comparison](../../CombUnipotent/Howe/ScalarProblems.lean)
+gives the two assertions at every appearing scalar problem.
 
-In [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
-the [reduced combined list](../../CombUnipotent/Howe/ScalarRegistry.lean)
-also omits all selected oscillator tests. The
-[finite list](../../CombUnipotent/Howe/ScalarFinite.lean) splits the
-pair membership into its two alternatives and proves both assertions
-on each part. These are conditional applications at the same good
-parameter or orbit as the original statements. The smooth chart
-identification, independent transfer on the given rows and other
-inputs are explicit in the Lean statements.
+For [#365](https://github.com/jiajunma/unipotentrepn/issues/365),
+[the upper and lower models](../../CombUnipotent/Howe/ScalarFamilies.lean)
+use the selected coordinates of a raw diagram and the smaller
+quaternionic problems of strict size greater than two.
+[The union](../../CombUnipotent/Howe/ScalarFamilyTests.lean) works
+for any choice of the flags. At size two the lower index set is
+empty and the line argument supplies the endpoint. The catalog
+application uses the initial diagrams to construct the flags and
+then evaluates the lower theorem on those very flags. The set of
+problems records the scope of the proof. Both the combined list
+and the [matched-limit list](../../CombUnipotent/Howe/ScalarFinite.lean)
+keep only the original catalog pairs. The real chart identification,
+central transfer and the remaining character and orbit hypotheses
+are still explicit.
 
 ## The paired Hom space and the source convention
 
@@ -1355,3 +1466,46 @@ This proves [#264](https://github.com/jiajunma/unipotentrepn/issues/264).
 Passing to compact-finite vectors of the separated smooth quotient
 is the further projection in
 [#342](https://github.com/jiajunma/unipotentrepn/issues/342).
+
+### HW44. The first projection in JAMS (10.2)
+
+The [finite coordinates](../../CombUnipotent/Howe/SmoothCoordinates.lean)
+identify a source module with the actual compact-finite vectors, with
+both the lifted compact action and the trace-coordinate derivatives.
+The two vacuum squares and the oscillator comparison are explicit.
+[Compact balance](../../CombUnipotent/Howe/BalancedPolynomial.lean)
+uses the source infinitesimal action via exchange. It supplies the
+compact Lie relations needed in [#346](https://github.com/jiajunma/unipotentrepn/issues/346).
+The [pure tensor map](../../CombUnipotent/Howe/SmoothTensors.lean)
+therefore descends to the full algebraic lift. Its
+[range](../../CombUnipotent/Howe/SmoothImage.lean) is exactly the
+compact-finite part of the Hausdorff lift. The
+[first surjection](../../CombUnipotent/Howe/ProjectionToSmooth.lean)
+intertwines both target actions and has finite-length target.
+This argument allows a kernel.
+
+### HW45. The second projection
+
+[Exactness on compact-finite vectors](../../CombUnipotent/Howe/FiniteProjection.lean)
+applies to the [open quotient projection](../../CombUnipotent/Howe/ProjectionToIntegral.lean).
+Its composition with the first arrow has the pure tensor formula
+in the quotient by the left integral radical. The
+[convergent version](../../CombUnipotent/Howe/ConvergentProjection.lean)
+retains the integral, the contragredient and the corrected growth bound
+of Proposition 6.12 in the same existential statement. Neither a
+positive input form nor nonvanishing is required.
+
+### HW46. Rational continuation on the two sheets
+
+The [two summands](../../CombUnipotent/Howe/CompactSheets.lean)
+of a compact orbit vector reduce continuation to matrix polynomials,
+one after twisting by the vacuum. The
+[extension](../../CombUnipotent/Howe/CompactExtension.lean)
+allows both summands at once. The
+[real lifts](../../CombUnipotent/Howe/RealCompactLift.lean) are faithful
+also in the metaplectic case. On
+[compact-finite vectors](../../CombUnipotent/Howe/FiniteCompactExtension.lean)
+the construction requires smooth moderate growth only.
+Comparison with the full differentiated action and the source
+identification are tracked in [#350](https://github.com/jiajunma/unipotentrepn/issues/350)
+and [#348](https://github.com/jiajunma/unipotentrepn/issues/348).

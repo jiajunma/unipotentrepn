@@ -1,0 +1,420 @@
+\chapter{Full group invariants and the type A parameter}
+\label{chap:jams_invariants}
+
+We compare the ideal test of JAMS (2.1)--(2.2) with the matrix action in
+Definition~\ref{def:jams_character}. The group calculation applies to all three
+complex Lie algebras. The character calculation below uses the four rows with
+general linear complexification.
+
+\section{The full complex group}
+
+\begin{lemma}[Matrix conjugation and the enveloping generators]
+  \label{lem:ji_isometry}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.isometry_mul, BMSZ.Theory.Paper.JAMS.Family.skew_intertwiner_unique, BMSZ.Theory.Paper.JAMS.Family.skew_conjugate_lie}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.enveloping_ext, BMSZ.Theory.Paper.JAMS.Family.isometry_scalar, BMSZ.Theory.Paper.JAMS.Family.isometry_inv}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.skew_conjugate, BMSZ.Theory.Paper.JAMS.Family.gen_lie, BMSZ.Theory.Paper.JAMS.Family.commutator_leibniz}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.adjoint_refl, BMSZ.Theory.Paper.JAMS.Family.adjoint_comp, BMSZ.Theory.Paper.JAMS.Family.enveloping_induction}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gen_algebra_commute}
+  \leanok
+  \uses{def:jams_character}
+  Let $F$ be the matrix of the form and put $\mathfrak g=\{X:X^tF=-FX\}$,
+  $U=U(\mathfrak g)$. The invertible solutions of $g^tFg=F$ form a group.
+  Conjugation by such a $g$ preserves $\mathfrak g$ and its bracket. Its values
+  on the Lie generators determine at most one algebra map on $U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the two inverse equations to move $g$ through $F$. The equation $Yg=gX$
+  gives $Y=gXg^{-1}$, and inserting $g^{-1}g$ proves compatibility with products
+  and commutators. Apply the universal property of $U$. Induction from scalars
+  and Lie generators by sums and products also gives the Leibniz rule for
+  commutators. The proof uses no inverse of $F$.
+\end{proof}
+
+\begin{definition}[The full action]
+  \label{def:ji_group}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.fullGroup, BMSZ.Theory.Paper.JAMS.Family.onLie, BMSZ.Theory.Paper.JAMS.Family.liftAction}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.fullAction, BMSZ.Theory.Paper.JAMS.Family.invariants}
+  \leanok
+  \uses{lem:ji_isometry}
+  Write $H$ for this group. Extend $X\mapsto gXg^{-1}$ to the enveloping algebra.
+  The map for $g^{-1}$ gives its inverse. Write $\alpha$ for the resulting action
+  and $U^H$ for its fixed subalgebra.
+\end{definition}
+
+\begin{proposition}[The entire image in algebra automorphisms]
+  \label{prop:ji_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.onLie_intertwines, BMSZ.Theory.Paper.JAMS.Family.onLie_mul, BMSZ.Theory.Paper.JAMS.Family.lift_gen}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.lift_one, BMSZ.Theory.Paper.JAMS.Family.lift_mul, BMSZ.Theory.Paper.JAMS.Family.isometry_scalars_fix}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.lift_unique, BMSZ.Theory.Paper.JAMS.Family.fullAction_gen, BMSZ.Theory.Paper.JAMS.Family.fullAction_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.adjoint_iff, BMSZ.Theory.Paper.JAMS.Family.fullAction_scalar, BMSZ.Theory.Paper.JAMS.Family.invariants_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.stable_iff, BMSZ.Theory.Paper.JAMS.Family.over_iff_full}
+  \leanok
+  \uses{def:ji_group}
+  The automorphisms admitted by the adjoint test are precisely $\alpha(H)$. Fixed
+  elements and stable ideals can be tested against every $g\in H$. In particular,
+  the stable ideals above the specified kernel are exactly the proper ideals
+  containing it and preserved by $H$. Scalar matrices belonging to $H$ act
+  trivially.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The extension sends each generator to the generator of the conjugate. The group
+  laws follow by testing on generators. Conversely, any automorphism in the test
+  comes with an intertwining matrix $g$. Uniqueness in the equation $Yg=gX$
+  identifies its values on all generators. Substitution proves both implications
+  of the two tests.
+\end{proof}
+
+\begin{proposition}[The orthogonal component]
+  \label{prop:ji_outer}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.orthogonal_gram_rev, BMSZ.Theory.Paper.JAMS.Family.perm_gram, BMSZ.Theory.Paper.JAMS.Family.swap_det}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.rev_swap, BMSZ.Theory.Paper.JAMS.Family.orthogonal_negative}
+  \leanok
+  \uses{def:ji_group}
+  For the orthogonal form in dimension $n\geq 2$ the group tested above contains
+  an element of determinant $-1$. In particular the even orthogonal test includes
+  the other component.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The antidiagonal Gram matrix represents order reversal. The transposition of
+  the first and last basis vectors commutes with reversal and therefore preserves
+  the form. Its permutation matrix has determinant $-1$. The group definition
+  applies unchanged in dimensions zero and one.
+\end{proof}
+
+\begin{definition}[Projection of the determinant cover]
+  \label{def:ji_cover}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.detCover, BMSZ.Theory.Paper.JAMS.Family.detProjection, BMSZ.Theory.Paper.JAMS.Family.linearUnit}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.coveredAction}
+  \leanok
+  \uses{def:ji_group}
+  For $F=0$ use the group of pairs $(g,z)$ of an invertible matrix and a nonzero
+  scalar satisfying $z^2=\det g$. Pull back $\alpha$ along the projection to $g$.
+\end{definition}
+
+\begin{lemma}[The two sheets have the same action]
+  \label{lem:ji_sheets}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.cover_mem, BMSZ.Theory.Paper.JAMS.Family.cover_surjective, BMSZ.Theory.Paper.JAMS.Family.cover_coordinate}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.cover_fibre_values, BMSZ.Theory.Paper.JAMS.Family.cover_pair_distinct, BMSZ.Theory.Paper.JAMS.Family.cover_other_sheet}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.cover_full_surjective, BMSZ.Theory.Paper.JAMS.Family.cover_action_eq, BMSZ.Theory.Paper.JAMS.Family.cover_sheets}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.cover_range, BMSZ.Theory.Paper.JAMS.Family.linear_full_group, BMSZ.Theory.Paper.JAMS.Family.covered_adjoint_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.covered_fixed, BMSZ.Theory.Paper.JAMS.Family.covered_over}
+  \leanok
+  \uses{def:ji_cover, prop:ji_action}
+  Projection is surjective, each fibre consists of two distinct points, and both
+  points induce the same automorphism. The adjoint image, the fixed subalgebra
+  and the stable ideal test are unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The zero form imposes no equation. Every nonzero determinant has a nonzero
+  square root over $\mathbb C$, and the two possible values differ by sign. The
+  action factors through the first coordinate. Use surjectivity for the converse
+  in each test. This argument includes the determinant of the empty matrix.
+\end{proof}
+
+\section{Differentiating the adjoint action}
+
+\begin{definition}[Finite sums of scalar curves]
+  \label{def:ji_jet}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.FiniteJet}
+  \leanok
+  In a complex vector space record a curve and its derivative at zero
+  inductively. Start with constant curves and close under addition and
+  multiplication by scalar functions differentiable at zero, using the product
+  rule.
+\end{definition}
+
+\begin{lemma}[Differentiation detected by linear forms]
+  \label{lem:ji_calculus}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.jet_map, BMSZ.Theory.Paper.JAMS.Family.jet_sum, BMSZ.Theory.Paper.JAMS.Family.jet_mul_left}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.jet_mono, BMSZ.Theory.Paper.JAMS.Family.jet_const_deriv, BMSZ.Theory.Paper.JAMS.Family.jet_injective}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.jet_mul, BMSZ.Theory.Paper.JAMS.Family.jet_conjugate_lie, BMSZ.Theory.Paper.JAMS.Family.jet_commutator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.jet_dual, BMSZ.Theory.Paper.JAMS.Family.jet_of_deriv, BMSZ.Theory.Paper.JAMS.Family.jet_constant}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.jet_translate_zero, BMSZ.Theory.Paper.JAMS.Family.dual_const}
+  \leanok
+  \uses{def:ji_jet}
+  This calculus permits linear maps, products and commutators. On a
+  finite-dimensional normed space a differentiable curve admits such a
+  presentation. Every algebraic linear form reads off the indicated derivative. A
+  constant curve has derivative zero, and a curve with derivative zero on every
+  translate is constant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the product rule first for a scalar coefficient and then induct on
+  presentations of both factors. Expand a differentiable finite-dimensional curve
+  in a basis. Apply each linear form to the presentation and use uniqueness of
+  the ordinary scalar derivative. For the converse apply the scalar zero
+  derivative theorem to every linear form and use separation by the algebraic
+  dual.
+\end{proof}
+
+\begin{definition}[Exponential orbit]
+  \label{def:ji_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.expPath, BMSZ.Theory.Paper.JAMS.Family.curve}
+  \leanok
+  \uses{def:ji_group}
+  For $X\in\mathfrak g$ put $g_X(t)=\exp(tX)$ and $c_{X,u}(t)=\alpha(g_X(t))u$
+  for complex $t$.
+\end{definition}
+
+\begin{proposition}[Commutator formula in the actual enveloping algebra]
+  \label{prop:ji_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.exp_negative_inverse, BMSZ.Theory.Paper.JAMS.Family.exp_inverse_deriv, BMSZ.Theory.Paper.JAMS.Family.conjugate_deriv}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.exp_preserves_gram, BMSZ.Theory.Paper.JAMS.Family.expPath_zero, BMSZ.Theory.Paper.JAMS.Family.curve_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.onLie_deriv, BMSZ.Theory.Paper.JAMS.Family.curve_smul, BMSZ.Theory.Paper.JAMS.Family.expPath_add}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.curve_gen, BMSZ.Theory.Paper.JAMS.Family.curve_const, BMSZ.Theory.Paper.JAMS.Family.curve_add}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.curve_mul, BMSZ.Theory.Paper.JAMS.Family.curve_jet, BMSZ.Theory.Paper.JAMS.Family.curve_translate}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.curve_shift_zero}
+  \leanok
+  \uses{def:ji_flow, lem:ji_calculus, prop:ji_action}
+  The exponential line takes values in $H$. At zero, $c_{X,u}$ has derivative
+  $[\iota X,u]$ in the preceding sense. A zero derivative at zero gives a zero
+  derivative at every translate.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Exponentiate $FX=-X^tF$ and multiply by the inverse exponential. Differentiate
+  $g_X(t)Yg_X(-t)$ entrywise to obtain $XY-YX$ and pass through the injective
+  inclusion of the Lie algebra into matrices. Apply the linear map $\iota$ and
+  use induction on $u$, with the product rule for the inductive step. Translation
+  acts by the fixed linear automorphism $\alpha(g_X(s))$.
+\end{proof}
+
+\begin{theorem}[The invariant kernel of (2.1)]
+  \label{thm:ji_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.central_of_generators, BMSZ.Theory.Paper.JAMS.Family.fixed_central, BMSZ.Theory.Paper.JAMS.Family.curve_central_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.constant_from_translates, BMSZ.Theory.Paper.JAMS.Family.kernel_iff_fixed, BMSZ.Theory.Paper.JAMS.Family.covered_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.central_curve_fixed}
+  \leanok
+  \uses{prop:ji_derivative, prop:ji_action, lem:ji_sheets}
+  For every family and rank, $U^H\subseteq Z(U)$. If $L$ denotes the left ideal
+  of highest weight relations, the kernel in Definition~\ref{def:jams_character}
+  is exactly $U^H\cap L$. In the linear case one may use the determinant cover in
+  this formula. Every central element is fixed on each exponential line.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For an invariant $u$ the commutator formula gives $[\iota X,u]=0$ for every
+  $X$. Induction on the other factor gives centrality. The explicit centrality
+  clause in the intersection is therefore redundant. For central $u$ the
+  commutators vanish, so every translated curve has zero derivative. Apply
+  separation to obtain constancy. The test still uses the full group in
+  orthogonal type.
+\end{proof}
+
+\begin{corollary}[Full center in the linear case]
+  \label{cor:ji_linear_center}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_full_matrix, BMSZ.Theory.Paper.JAMS.Family.expPath_linear, BMSZ.Theory.Paper.JAMS.Family.linear_exp_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_invariants_eq_center}
+  \leanok
+  \uses{thm:ji_fixed, thm:aum_generation}
+  In type A, $U^H=Z(U)$ in every dimension.
+\end{corollary}
+\begin{proof}
+  \leanok
+  All complex matrices satisfy the infinitesimal equation for the zero form.
+  Hence every matrix exponential fixes a central element. Exponentials generate
+  the unit group of the complex matrix algebra, and the action law gives the
+  assertion.
+\end{proof}
+
+\section{The type A highest weight and its central character}
+
+\begin{definition}[Matrix and endomorphism coordinates]
+  \label{def:ji_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.asEnd, BMSZ.Theory.Paper.JAMS.Family.listEntry, BMSZ.Theory.Paper.JAMS.Family.extendLie}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.endEquiv, BMSZ.Theory.Paper.JAMS.Family.envelopingEquiv, BMSZ.Theory.Paper.JAMS.Family.linearModel}
+  \leanok
+  \uses{cor:ji_linear_center}
+  For a complex basis $B$ indexed by $0,\ldots,n-1$, use the endomorphism whose
+  matrix is the given element of $\mathfrak{gl}_n$. Extend this identification to
+  an algebra equivalence of enveloping algebras. Read a list of integers in the
+  order of the basis.
+\end{definition}
+
+\begin{lemma}[The flag and its diagonal projection]
+  \label{lem:ji_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.end_matrix, BMSZ.Theory.Paper.JAMS.Family.end_entry, BMSZ.Theory.Paper.JAMS.Family.end_column}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.end_injective, BMSZ.Theory.Paper.JAMS.Family.end_triangular, BMSZ.Theory.Paper.JAMS.Family.end_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.end_projected_entry, BMSZ.Theory.Paper.JAMS.Family.extendLie_comp, BMSZ.Theory.Paper.JAMS.Family.end_surjective}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.extendLie_gen, BMSZ.Theory.Paper.JAMS.Family.linear_projected_coord, BMSZ.Theory.Paper.JAMS.Family.linear_model_gen}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.borel_preimage}
+  \leanok
+  \uses{def:ji_columns}
+  The chosen coordinates take the upper triangular algebra onto the stabilizer of
+  the standard flag. The $i$th coordinate of its Cartan projection is the matrix
+  entry $X_{ii}$. The enveloping equivalence takes the generator of $X$ to the
+  generator of this endomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the matrix to each basis column and then recover its entries by the dual
+  basis. Vanishing below the diagonal is precisely the condition on each initial
+  subspace. Extract the diagonal in the same basis. Surjectivity follows by
+  taking the matrix of any endomorphism. Check the two extensions on generators
+  to obtain inverse algebra maps.
+\end{proof}
+
+\begin{lemma}[The shift in zero-based coordinates]
+  \label{lem:ji_rho}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.upper_count, BMSZ.Theory.Paper.JAMS.Family.lower_count, BMSZ.Theory.Paper.JAMS.Family.signed_count}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.root_sum_on_diagonal, BMSZ.Theory.Paper.JAMS.Family.positive_sum_coordinates, BMSZ.Theory.Paper.JAMS.Family.root_sum_split}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.positive_sum_twiceRho, BMSZ.Theory.Paper.JAMS.Family.linear_rho_sum, BMSZ.Theory.Paper.JAMS.Family.linear_half_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_weight_sum}
+  \leanok
+  \uses{lem:ji_columns, thm:am_integral_weyl}
+  For $l$ of length $n$ put $\lambda_i=l_i/2$. The sum of the positive roots has
+  coefficient $n-1-2i$ at the $i$th diagonal coordinate. The functional used in
+  the defining relations is $\sum_i(l_i-(n-1-2i))X_{ii}/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the sum of $e_i-e_j$ for $i<j$, the $i$th coordinate occurs $n-1-i$ times
+  positively and $i$ times negatively. Interchange the two finite sums and divide
+  by two. The length hypothesis keeps every coordinate in range.
+\end{proof}
+
+\begin{definition}[Generators on the flag]
+  \label{def:ji_flag}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.flagWeight, BMSZ.Theory.Paper.JAMS.Family.flagGenerator, BMSZ.Theory.Paper.JAMS.Family.matrixRelations}
+  \leanok
+  \uses{lem:ji_rho}
+  Use $\lambda$ as the parameter of the flag presentation. Its generator attached
+  to an upper triangular endomorphism $T$ is $\iota
+  T-(\lambda-\rho)(\operatorname{diag}T)$. Use the corresponding relation set in
+  matrix coordinates.
+\end{definition}
+
+\begin{definition}[The central character of a cyclic quotient]
+  \label{def:ji_cyclic}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.onGenerator, BMSZ.Theory.Paper.JAMS.Family.pullCharacter}
+  \leanok
+  For a left ideal $L$ in a complex algebra $A$, a character $\chi$ of the center
+  acts on the cyclic vector if $z-\chi(z)1\in L$ for all $z\in Z(A)$. Pull back
+  such a character along the induced equivalence of centers.
+\end{definition}
+
+\begin{lemma}[Transport of cyclic relations]
+  \label{lem:ji_transport}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.span_transport, BMSZ.Theory.Paper.JAMS.Family.center_transport, BMSZ.Theory.Paper.JAMS.Family.verma_scalar_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.span_image_generator, BMSZ.Theory.Paper.JAMS.Family.proper_relations, BMSZ.Theory.Paper.JAMS.Family.pullCharacter_symm}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.pullCharacter_injective, BMSZ.Theory.Paper.JAMS.Family.onGenerator_pull, BMSZ.Theory.Paper.JAMS.Family.onGenerator_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.proper_transport, BMSZ.Theory.Paper.JAMS.Family.onGenerator_transport, BMSZ.Theory.Paper.JAMS.Family.onGenerator_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.onGenerator_exists_unique}
+  \leanok
+  \uses{def:ji_cyclic}
+  An algebra equivalence transports the left ideal spanned by a set to the left
+  ideal spanned by its image. It preserves properness and the cyclic character
+  condition in both directions. For proper $L$ the cyclic character is unique
+  whenever it exists and $z\in L$ is equivalent to $\chi(z)=0$ for central $z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the spanning expressions and apply the inverse for the converse.
+  Centrality is preserved by surjectivity, and scalars are preserved by the
+  algebra map. A nonzero scalar in $L$ would put $1$ in $L$. Apply this to the
+  difference of two scalar actions and then to the action of an element of $L$.
+\end{proof}
+
+\begin{theorem}[The actual Verma ideal]
+  \label{thm:ji_verma}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_shift, BMSZ.Theory.Paper.JAMS.Family.flag_relations, BMSZ.Theory.Paper.JAMS.Family.linear_relation_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.flag_character_unique, BMSZ.Theory.Paper.JAMS.Family.flag_proper, BMSZ.Theory.Paper.JAMS.Family.matrix_verma_span}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_verma_map, BMSZ.Theory.Paper.JAMS.Family.linear_verma_proper, BMSZ.Theory.Paper.JAMS.Family.linear_character_unique}
+  \leanok
+  \uses{def:ji_flag, lem:ji_transport, thm:av_centre_theorem}
+  For every length $n$ list the equivalence takes the given Verma left ideal onto
+  the relations at $\lambda$ on the flag. The ideal is proper and a unique full
+  central character acts on the cyclic vector.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The diagonal projection and shift calculation identify each generator. Every
+  triangular endomorphism occurs, so transport of spans gives equality of the two
+  relation ideals. Use the nonzero Verma quotient and the center theorem for the
+  coordinate flag. Transport the character and use properness for uniqueness.
+\end{proof}
+
+\begin{definition}[The character in the original algebra]
+  \label{def:ji_character}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.flagChar, BMSZ.Theory.Paper.JAMS.Family.basisChar, BMSZ.Theory.Paper.JAMS.Family.linearChar}
+  \leanok
+  \uses{thm:ji_verma}
+  Write $\chi_l$ for the pullback of the flag character to the matrix center,
+  taking the usual coordinate basis of $\mathbb C^n$. We also allow the pullback
+  through any complex basis of cardinality $n$.
+\end{definition}
+
+\begin{theorem}[Central kernel and Weyl orbit]
+  \label{thm:ji_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.flagChar_on, BMSZ.Theory.Paper.JAMS.Family.flagChar_orbit, BMSZ.Theory.Paper.JAMS.Family.basisChar_eq}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.weyl_orbit_iff_arrange, BMSZ.Theory.Paper.JAMS.Family.halfWeight_injective, BMSZ.Theory.Paper.JAMS.Family.basisChar_on}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linearChar_on, BMSZ.Theory.Paper.JAMS.Family.linear_kernel_character, BMSZ.Theory.Paper.JAMS.Family.linear_kernel_center}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linearChar_eq_iff, BMSZ.Theory.Paper.JAMS.Family.flagChar_reorder, BMSZ.Theory.Paper.JAMS.Family.basisChar_eq_linearChar}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_character_iff, BMSZ.Theory.Paper.JAMS.Family.linear_kernel_iff, BMSZ.Theory.Paper.JAMS.Family.linear_kernel_eq_iff}
+  \leanok
+  \uses{def:ji_character, thm:am_integral_weyl, cor:ji_linear_center}
+  The pullback is independent of $B$. The kernel of (2.1) consists of the
+  underlying algebra elements of $z\in Z(U)$ with $\chi_l(z)=0$. For lists of
+  length $n$ equality of kernels, equality of characters and permutation
+  equivalence of the lists are equivalent, including repetitions and $n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  All pullbacks have the same action on the cyclic vector. Use the intersection
+  formula and properness to test central elements. Equality of kernels implies
+  equality of characters by applying it to $z-\chi_l(z)1$. The center theorem
+  identifies equality of flag characters with the Weyl orbit. In these
+  coordinates the Weyl action permutes the entries, and evaluation on diagonal
+  coordinate matrices recovers every half-weight.
+\end{proof}
+
+\begin{lemma}[The partition parameter]
+  \label{lem:ji_strings}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linearValues_length, BMSZ.Theory.Paper.JAMS.Family.linearValues_sorted, BMSZ.Theory.Paper.JAMS.Family.linearValues_multiset}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linearValues_valid, BMSZ.Theory.Paper.JAMS.Family.linearValues_empty, BMSZ.Theory.Paper.JAMS.Family.string_doubled_neutral}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linearValues_blocks}
+  \leanok
+  \uses{prop:jc_shift, def:jams_action}
+  For a valid partition of $n$ the list has length $n$ and is weakly decreasing.
+  Its multiset is the sum over rows of length $r$ of the strings
+  $r-1,r-3,\ldots,1-r$. These are the doubled half-neutral coordinates. The empty
+  partition gives the empty list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a single positive row use the diagonal calculation of the principal string.
+  Sum the row multisets and their cardinalities. Sorting preserves that multiset,
+  and validity supplies the required dimension.
+\end{proof}
+
+\begin{theorem}[Central action on the four linear rows]
+  \label{thm:ji_rows}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.partition_kernel_character, BMSZ.Theory.Paper.JAMS.Family.partition_character_unique, BMSZ.Theory.Paper.JAMS.Family.linear_killed_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_over_difference, BMSZ.Theory.Paper.JAMS.Family.real_central_character, BMSZ.Theory.Paper.JAMS.Family.quaternion_central_character}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_central_character, BMSZ.Theory.Paper.JAMS.Family.partition_kernel_description}
+  \leanok
+  \uses{thm:ji_kernel, lem:ji_strings}
+  The kernel formula holds at every valid type A parameter, without an assumption
+  that its packet is inhabited. For a special action of $\mathrm{GL}_n(\mathbb
+  R)$, $\mathrm{GL}_n(\mathbb H)$, $\mathrm U(p,q)$ or its genuine determinant
+  cover, the original enveloping action can be taken with $d(z)v=\chi_l(z)v$ for
+  every central $z$ and every $v$. The respective complex dimensions are
+  $n,2n,p+q,p+q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The partition length allows the preceding kernel test. Every ideal over the
+  kernel contains $z-\chi_l(z)1$. Apply annihilation to this difference on the
+  same vector and use the scalar law for the algebra map. Retain the category and
+  derivative conditions of the given witness. Nothing here asserts the converse
+  to the central scalar test.
+\end{proof}
+
+This proves the comparisons in \#333 and \#345. The greatest stable ideal and
+the converse annihilator test require further arguments in \#358 and \#313. In
+particular, a central character alone does not prove unitarity.

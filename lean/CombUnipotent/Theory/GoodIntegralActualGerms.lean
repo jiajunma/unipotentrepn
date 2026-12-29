@@ -32,28 +32,26 @@ theorem realized_germ [LocalAssumptions (core b)] (F : Choices (forms b).stages)
 /-- Test functions and Haar measures for the actual sections.
 They can be specified before asking for any character identity. -/
 abbrev TestsAt :=
-  ∀ [LocalAssumptions (core b)] [LocalAssumptions (testList b)],
+  ∀ [LocalAssumptions (core b)],
     TestSystems b t h (actualChoices b)
 
 variable (c : CycleDataAt b t h) (w : TestsAt b t h)
 
 def germEntries : Set ScopedCharacter :=
-  {R | ∃ (a : LocalAssumptions (core b)) (q : LocalAssumptions (@testList D M b a)),
+  {R | ∃ (a : LocalAssumptions (core b)),
     letI := a
-    letI := q
     R ∈ germSet b t h (actualChoices b) c w}
 
-theorem entries_eq [a : LocalAssumptions (core b)] [q : LocalAssumptions (testList b)] :
+theorem entries_eq [a : LocalAssumptions (core b)] :
     germEntries b t h c w = germSet b t h (actualChoices b) c w := by
   ext R
-  exact ⟨fun ⟨_,_,r⟩ ↦ r,fun r ↦ ⟨a,q,r⟩⟩
+  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
 
 theorem covered : Covers (combinedList b t h c) (germEntries b t h c w) := by
-  rintro _ ⟨a,q,i,f,rfl⟩
+  rintro _ ⟨a,i,f,rfl⟩
   let _ := a
-  let _ := q
   exact ⟨germAt b t h (actualChoices b) c w i f,
-    ⟨a,q,i,f,rfl⟩,rfl,realized_germ b t h (actualChoices b) c w i f⟩
+    ⟨a,i,f,rfl⟩,rfl,realized_germ b t h (actualChoices b) c w i f⟩
 
 /-- The ordinary expansions and normalized trace formula replace the
 induced top cycle formula. The other domains are unchanged. -/
@@ -73,7 +71,6 @@ theorem hc_iff :
 theorem theorem_2_1_HC [a : LocalAssumptions (hcList b t h c w)] :
     let z := hc_recover b t h c w a
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r

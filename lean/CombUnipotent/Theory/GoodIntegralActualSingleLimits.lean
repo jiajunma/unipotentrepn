@@ -29,9 +29,8 @@ open WavefrontRow.Incidence.Germs
 hold at every flag which can occur in the induction. -/
 theorem realized_entry (R : ScopedCharacter) (e : R ∈ flagGerms b t h c w) :
     Realized R := by
-  obtain ⟨a,q,i,f,rfl⟩ := e
+  obtain ⟨a,i,f,rfl⟩ := e
   let _ := a
-  let _ := q
   exact realized_germ b t h (actualChoices b) c (ordinaryTests b t h w).tests i f
 
 /-- Only the separate germ limits and their ordinary group coordinates.
@@ -54,12 +53,11 @@ def singleInputs := noLimits (characterInputs b t h c w r)
 
 theorem single_domains :
     let E := singleInputs b t h c w r
-    E.oscillatorTests = ∅ ∧ E.principalGroups = ∅ ∧ E.siegel = ∅ ∧ E.scalarSeries = ∅ ∧
+    E.principalGroups = ∅ ∧ E.siegel = ∅ ∧ E.scalarSeries = ∅ ∧
     E.matchedModels = ∅ ∧ E.expansionModels = ∅ ∧ E.germs = ∅ ∧ E.topFamilies = ∅ ∧
     E.smoothCategories = (core b).smoothCategories ∧
-    E.howePairs = (core b).howePairs ∪
-      OscillatorChoice.Rallis.Problem.howePair '' flagDomain b :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+    E.howePairs = (core b).howePairs :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem single_recover (a : LocalAssumptions (singleInputs b t h c w r))
     (l : SingleAt b t h c w) : LocalAssumptions (combinedList b t h c) :=

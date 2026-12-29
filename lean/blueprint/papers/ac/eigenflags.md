@@ -58,6 +58,8 @@ The zero in this formula is the linear-factor symbol from [#241](https://github.
 
 ## G3. The corrected complex table
 
+For a shorter argument uniform in the insertion depth, [I2–I3](insertion.md#i2-complex-bounds-and-attainment) use a single power rank and the induced pairing on its bottom space. They prove G3, G4 and the vertical tangent step of G6 together. The following calculation uses only the small powers in the range of 9.5.
+
 Now take $Y=\overline{\mathcal O'}$ with source columns $c'_j$, $u=c'_1$ and $r'_j=\sum_{d>j}c'_d$. Put $\delta=\kappa-u$. From here on assume $\kappa\ge c'_2$. At $s=0$ one has
 $$
  r_1\le \min(r'_1+2\kappa,\dim V'+\kappa),\qquad

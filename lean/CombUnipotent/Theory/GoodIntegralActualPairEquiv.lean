@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.GoodIntegralActualPairList
 
-/-! # The local compact input is equivalent to the tests that actually occur -/
+/-! # Partitioning the actual tests into the two families -/
 
 noncomputable section
 
@@ -21,22 +21,18 @@ open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 variable [LocalAssumptions (core b)]
 
 theorem test_list_iff :
-    LocalAssumptions (testList b) ↔
+    (∀ P ∈ testList b, P.Model) ↔
       Tests b ∧ ∀ (u : Tests b) (i : Index (forms b).stages)
         (e : (standard b u i).problem.s = .Cstar), LowerFamily.Tests (standard b u i).problem e := by
   constructor
   · intro H
-    exact ⟨upper_models b,lower_models b⟩
+    exact ⟨(tests_iff b).mpr (fun P hp ↦ H P (.inl hp)),
+      fun u i e a r ↦ H _ (.inr ⟨u,i,e,a,r,rfl⟩)⟩
   rintro ⟨w,f⟩
-  refine {vacant with oscillatorModel := ?_}
   intro P h
   change P ∈ Problems b ∨ (∃ u : Tests b, P ∈ lowerTests b (standard b u)) at h
   rcases h with h|⟨u,i,e,a,r,rfl⟩
   · exact (tests_iff b).mp w _ h
   exact f u i e a r
-
-theorem no_tests (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-    (F : Choices (forms b).stages) (f : FrameChoices b t h F) (c : CharacterCycles b t h F) :
-    (core b).oscillatorTests = ∅ ∧ (combined b t h F f c).oscillatorTests = ∅ := ⟨rfl,rfl⟩
 
 end BMSZ.Theory.GoodIntegral.Actual
