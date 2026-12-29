@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 152 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 418 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 419 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -433,6 +433,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HIANN | P1 | [#583](https://github.com/jiajunma/unipotentrepn/issues/583) | Deduce both conclusions of JAMS 10.8 on the actual smooth groups from one PBW dimension bound | [#575](https://github.com/jiajunma/unipotentrepn/issues/575), [#191](https://github.com/jiajunma/unipotentrepn/issues/191), [#192](https://github.com/jiajunma/unipotentrepn/issues/192) |
 | HIMEM | P1 | [#606](https://github.com/jiajunma/unipotentrepn/issues/606) | Put the smooth lifts in the actual JAMS packet and discharge the zero-orbit dimension bound | [#583](https://github.com/jiajunma/unipotentrepn/issues/583), [#361](https://github.com/jiajunma/unipotentrepn/issues/361), [#313](https://github.com/jiajunma/unipotentrepn/issues/313) |
 | HIEVEN | P1 | [#608](https://github.com/jiajunma/unipotentrepn/issues/608) | Identify the first metaplectic ideal by the even Weyl algebra and prove the one-row lower bound | [#606](https://github.com/jiajunma/unipotentrepn/issues/606), [#361](https://github.com/jiajunma/unipotentrepn/issues/361), [#575](https://github.com/jiajunma/unipotentrepn/issues/575) |
+| HITRC | P1 | [#617](https://github.com/jiajunma/unipotentrepn/issues/617) | Construct the normalized central trace and prove vanishing for the full and stable matrix ideals | [#575](https://github.com/jiajunma/unipotentrepn/issues/575), [#381](https://github.com/jiajunma/unipotentrepn/issues/381), [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
 | HTR | P1 | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) | Realize the six smooth recursions of JAMS (3.16) on the actual groups | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) |
 | HCS | P1 | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) | Identify the full and integral smooth theta lifts for compact sources | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) |
 | HTO | P1 | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) | Prove nonvanishing, unitarity, decay and simplicity of the one-row smooth theta lifts | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |

@@ -4859,3 +4859,107 @@ $d(J)=\dim V(\operatorname{gr}J)$ in the PBW filtration.
   orbit. Now apply the packet test to the simple full row and
   identify each integral realization by the history theorem.
 \end{proof}
+
+\section{The central trace on the matrix algebra}
+
+\begin{lemma}[Projection in the adjoint models]
+  \label{lem:st_trace_projection}
+  \lean{BMSZ.Theory.CentralTrace.brackets, BMSZ.Theory.CentralTrace.bracket_mem, BMSZ.Theory.CentralTrace.moved}
+  \lean{BMSZ.Theory.CentralTrace.moved_mem, BMSZ.Theory.CentralTrace.moved_image, BMSZ.Theory.CentralTrace.split_model}
+  \lean{BMSZ.Theory.CentralTrace.orthogonal_zero, BMSZ.Theory.CentralTrace.orthogonal_rep, BMSZ.Theory.CentralTrace.disjoint_brackets}
+  \lean{BMSZ.Theory.CentralTrace.split_unique, BMSZ.Theory.CentralTrace.split_exists, BMSZ.Theory.CentralTrace.project}
+  \lean{BMSZ.Theory.CentralTrace.residual, BMSZ.Theory.CentralTrace.project_eq, BMSZ.Theory.CentralTrace.project_center}
+  \lean{BMSZ.Theory.CentralTrace.project_brackets, BMSZ.Theory.CentralTrace.project_one, BMSZ.Theory.CentralTrace.project_mul}
+  \lean{BMSZ.Theory.CentralTrace.project_cyclic, BMSZ.Theory.CentralTrace.invariant_comap, BMSZ.Theory.CentralTrace.onInvariant}
+  \lean{BMSZ.Theory.CentralTrace.project_mem, BMSZ.Theory.CentralTrace.project_ideal, BMSZ.Theory.CentralTrace.bracket_degree}
+  \lean{BMSZ.Theory.CentralTrace.projection, BMSZ.Theory.CentralTrace.projection_piece, BMSZ.Theory.CentralTrace.projection_ideal}
+  \lean{BMSZ.Theory.CentralTrace.projection_center, BMSZ.Theory.CentralTrace.projection_cyclic, BMSZ.Theory.CentralTrace.projection_mul}
+  \leanok
+  In each matrix enveloping algebra $U$ let $C$ be the linear
+  span of the commutators of the Lie generators with $U$.
+  The decomposition $U=Z(U)\oplus C$ gives a cyclic projection
+  to $Z(U)$ which is linear over $Z(U)$. The projection preserves
+  each two-sided ideal and each step of the word filtration.
+\end{lemma}
+\begin{proof}
+  \uses{lem:jams_adjoint_lift}
+  \leanok
+  Split off the perpendicular complement of the span of the
+  infinitesimal images in a finite adjoint model. It is exactly
+  the fixed space by the adjoint identities. Its image is central
+  since the Lie elements generate. An element of $C$ lifts to a
+  vector orthogonal to the fixed space by taking sums of models.
+  If the image is central, project the lift to the perpendicular
+  complement of the kernel. This gives a fixed vector still
+  orthogonal to the fixed space, so the image is zero. This proves
+  independence of the model. Central multiplication preserves
+  $C$, and induction on products gives cyclicity. Restrict the
+  finite model to the preimage of an invariant subspace to see
+  preservation by the projection. This applies to ideals and to
+  each word degree by the commutator rule.
+\end{proof}
+
+\begin{theorem}[Full-center trace and its radical]
+  \label{thm:st_trace_full}
+  \lean{BMSZ.Theory.CentralTrace.normalized, BMSZ.Theory.CentralTrace.trace_center, BMSZ.Theory.CentralTrace.trace_one}
+  \lean{BMSZ.Theory.CentralTrace.cyclic, BMSZ.Theory.CentralTrace.trace_mul, BMSZ.Theory.CentralTrace.trace_vanishes}
+  \lean{BMSZ.Theory.CentralTrace.cyclic_projection, BMSZ.Theory.CentralTrace.unique_trace, BMSZ.Theory.CentralTrace.finite_trace}
+  \lean{BMSZ.Theory.CentralTrace.radical, BMSZ.Theory.CentralTrace.mem_radical, BMSZ.Theory.CentralTrace.radical_proper}
+  \lean{BMSZ.Theory.CentralTrace.radical_over, BMSZ.Theory.CentralTrace.radical_eq, BMSZ.Theory.CentralTrace.detected}
+  \leanok
+  For each character $\chi$ of $Z(U)$, the functional
+  $\tau_\chi=\chi\circ\operatorname{pr}$ is the unique cyclic
+  linear extension of $\chi$. It vanishes on every proper ideal
+  over $\chi$. Its trace pairing has radical equal to the maximal
+  ideal over $\chi$. On a finite-dimensional representation $E$
+  with scalar action $\chi$ one has
+  $\operatorname{tr}_E(u)=(\dim E)\tau_\chi(u)$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_trace_projection,thm:jams_duflo}
+  \leanok
+  A cyclic functional vanishes on $C$. Apply this also to the
+  ordinary trace. The projection of a member of a proper ideal
+  over $\chi$ is central and still in that ideal, so its value
+  under $\chi$ is zero. Cyclicity makes the radical a two-sided
+  ideal. It is proper by the value at $1$, contains the kernel
+  of $\chi$ by central linearity and contains the maximal ideal
+  by vanishing. Hence equality.
+\end{proof}
+
+\begin{theorem}[The full group and the painted trace test]
+  \label{thm:st_trace_fixed}
+  \lean{BMSZ.Theory.CentralTrace.comap_coatom, BMSZ.Theory.CentralTrace.columnFixed, BMSZ.Theory.CentralTrace.column_stable}
+  \lean{BMSZ.Theory.CentralTrace.column_lift, BMSZ.Theory.CentralTrace.column_return, BMSZ.Theory.CentralTrace.column_maximum}
+  \lean{BMSZ.Theory.CentralTrace.fixed_le_maximal, BMSZ.Theory.CentralTrace.classical_signature, BMSZ.Theory.CentralTrace.stable_le_maximal}
+  \lean{BMSZ.Theory.CentralTrace.stable_trace_vanishes, BMSZ.Theory.CentralTrace.stable_radical, BMSZ.Theory.CentralTrace.stable_detected}
+  \lean{BMSZ.Theory.CentralTrace.linear_trace_vanishes, BMSZ.Theory.CentralTrace.classical_trace_vanishes, BMSZ.Theory.CentralTrace.classical_radical}
+  \lean{BMSZ.Theory.Paper.Howe.paintChar, BMSZ.Theory.Paper.Howe.greatestMatrix_radical, BMSZ.Theory.Paper.Howe.paintTrace}
+  \lean{BMSZ.Theory.Paper.Howe.paintTrace_one, BMSZ.Theory.Paper.Howe.paintTrace_vanishes, BMSZ.Theory.Paper.Howe.paintTrace_test}
+  \leanok
+  In the linear and orthogonal cases of any size and the
+  symplectic case of even size, every proper stable ideal over
+  the restriction of $\chi$ to invariants lies in the radical
+  above. The greatest such ideal is the intersection of all
+  translates of that radical. This applies at the shifted Verma
+  characters of the prescribed lengths, including singular ones.
+  On a painted row in an adapted basis,
+  \[
+    u\in I \quad\Longleftrightarrow\quad
+    \tau_\chi(v\,g(u))=0\quad\text{for all $v$ and all isometries $g$},
+  \]
+  where $I$ is the stable ideal used in the dimension test.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_trace_full,thm:jf_greatest,thm:js_greatest,thm:je_action,lem:st_ideal_core,thm:st_ideal_minimum}
+  \leanok
+  In type A the invariants equal the center. For the skew Lie
+  algebras choose a valid signature and transport the fixed kernel
+  through an adapted basis. The comparison with the isometry
+  group preserves properness, maximality and the greatest stable
+  ideal. The intersection of translates of the maximal ideal
+  over $\chi$ is maximal among stable ideals over the restriction,
+  by the finite translate argument. Thus it equals the greatest
+  stable ideal. Transport back and apply the description of
+  the radical. Both components of the orthogonal group are used.
+\end{proof}

@@ -1297,6 +1297,23 @@ The general estimate of [#386](https://github.com/jiajunma/unipotentrepn/issues/
 remains open. The one-row calculation supplies both special membership
 and unitarity for the constructed rows. Exhaustion remains separate.
 
+## The normalized central trace
+
+[Z1](ac/trace.md#z1-central-projection-and-the-correct-ideal)
+of [#382](https://github.com/jiajunma/unipotentrepn/issues/382)
+is proved in [#617](https://github.com/jiajunma/unipotentrepn/issues/617).
+The [projection](../../CombUnipotent/Howe/CentralPieces.lean)
+preserves ideals and every PBW step. The [trace](../../CombUnipotent/Howe/CentralFunctional.lean)
+extends the full character uniquely among cyclic functionals.
+The [pairing radical](../../CombUnipotent/Howe/CentralRadical.lean)
+is the maximal ideal. Its [full-group core](../../CombUnipotent/Howe/CentralStable.lean)
+gives the greatest stable ideal for any extension of the invariant
+character. This includes both orthogonal components and dimension
+zero. The [Verma character](../../CombUnipotent/Howe/CentralVerma.lean)
+and [painted row test](../../CombUnipotent/Howe/CentralPaint.lean)
+use the actual half-neutral parameters. The diagonal exponential
+and the general dimension lower bound remain open.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
