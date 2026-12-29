@@ -3094,6 +3094,12 @@ import CombUnipotent.Annihilator.SimpleLowering
 import CombUnipotent.Annihilator.SimpleCyclic
 import CombUnipotent.Annihilator.NilpotentVector
 import CombUnipotent.Annihilator.GeneratedOrbits
+import CombUnipotent.Annihilator.BorelSpan
+import CombUnipotent.Annihilator.SingularRelations
+import CombUnipotent.Annihilator.NaturalHighest
+import CombUnipotent.Annihilator.StringShift
+import CombUnipotent.Annihilator.StringDescent
+import CombUnipotent.Annihilator.RootAction
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -3155,6 +3161,7 @@ import CombUnipotent.Annihilator.VermaCoherence
 import CombUnipotent.Annihilator.VermaCentral
 import CombUnipotent.Annihilator.SeriesCharacters
 import CombUnipotent.Annihilator.VermaLength
+import CombUnipotent.Annihilator.HighestLength
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -6297,6 +6304,7 @@ import CombUnipotent.AC.TranslateUnion
 import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
+import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
