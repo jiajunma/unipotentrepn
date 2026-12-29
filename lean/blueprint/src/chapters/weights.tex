@@ -509,6 +509,195 @@ string. In the transposed diagram $\mu$ it is a column.
   open set and coincides with the orbit through a point of intersection.
 \end{proof}
 
+\begin{theorem}[Counting, Lemma 2.7 on nilpotent orbits]
+  \label{thm:analytic_orbit}
+  \lean{BMSZ.Counting.DualGroup.AnalyticOrbit, BMSZ.Counting.DualGroup.analyticOrbit_iff, BMSZ.Counting.DualGroup.analyticOrbit_conjugate, BMSZ.Counting.DualGroup.analyticOrbit_representative}
+  \lean{BMSZ.Counting.DualGroup.analyticOrbit_nilpotent, BMSZ.Counting.DualGroup.orbit_parity_iff, BMSZ.Counting.DualGroup.orbit_cover_parity_iff}
+  \lean{BMSZ.Counting.DualGroup.jordanRows, BMSZ.Counting.DualGroup.rows_computed, BMSZ.Counting.DualGroup.analytic_orbit_iff, BMSZ.Counting.DualGroup.analytic_cover_iff}
+  \uses{thm:dual_completion, thm:dual_principal_orbit, thm:analytic_parity}
+  \leanok
+  Let $X$ be any nilpotent element in one of the dual Lie algebras
+  of the table. Quantify over the reference triple and a triple
+  representing the orbit of $X$ in Definition 2.4. For every row
+  except the covered unitary row, the orbit is analytically even
+  exactly when all positive Jordan rows have good parity as in
+  (2.2). In the covered unitary row the criterion is that all
+  positive rows have the same parity. Both tests can use the rows
+  computed from $X$ alone.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a principal triple by Theorem~\ref{thm:dual_principal_orbit}
+  and complete $X$ by Theorem~\ref{thm:dual_completion}. The
+  semisimplicity of the neutral half and the independence of
+  the chosen triples identify the group test with that in
+  Theorem~\ref{thm:analytic_parity}. Apply it to the positive
+  rows of $X$. The kernels of successive powers stabilize by the
+  dimension of the standard space, so the conjugate partition of
+  the column list up to that dimension gives precisely these rows.
+\end{proof}
+
+\begin{proposition}[Evenness of the adjoint grading]
+  \label{prop:dual_grading}
+  \lean{BMSZ.Counting.DualGroup.EvenGrading, BMSZ.Counting.DualGroup.even_of_weights, BMSZ.Counting.DualGroup.weights_of_even_linear, BMSZ.Counting.DualGroup.even_of_cells}
+  \lean{BMSZ.Counting.DualGroup.cells_of_even_linear}
+  \lean{BMSZ.Counting.DualGroup.EvenOrbit, BMSZ.Counting.DualGroup.AnalyticallyEven.even_grading, BMSZ.Counting.DualGroup.AnalyticOrbit.even, BMSZ.Counting.DualGroup.even_cover_iff_grading}
+  \lean{BMSZ.Counting.DualGroup.orbit_cover_even_iff, BMSZ.Counting.DualGroup.cover_grading_independent}
+  \uses{thm:analytic_orbit, lem:dual_rows, thm:diagonal_even}
+  \leanok
+  In the dual table analytic evenness implies evenness of the
+  adjoint grading. For the covered unitary row the converse
+  holds as well, as asserted in Lemma 2.7(b).
+\end{proposition}
+\begin{proof}
+  \leanok
+  In neutral eigenbases, a nonzero entry of an adjoint eigenvector
+  gives its eigenvalue as a difference of two neutral weights.
+  Analytic evenness forces the weights to have one common parity.
+  Conversely the dual Lie algebra of the covered unitary row is
+  the full endomorphism algebra, so every such difference occurs
+  on a matrix unit. An even grading therefore gives a common
+  parity of all neutral weights. Either common sign gives the
+  required equality in the quotient. This also covers the empty
+  diagram.
+\end{proof}
+
+\begin{lemma}[Perfect pairing of opposite eigenspaces]
+  \label{lem:dual_opposite_pair}
+  \lean{BMSZ.Counting.DualGroup.skew_pairing, BMSZ.Counting.DualGroup.opposite_perfect}
+  \leanok
+  Let $H$ be diagonalizable and skew for a nondegenerate complex
+  bilinear form $B$. The eigenspaces for $a$ and $-a$ pair
+  nondegenerately on both sides. In particular, the restriction
+  to the zero eigenspace is nondegenerate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $Hx=ax$ and $Hy=by$, then $(a+b)B(x,y)=0$.
+  A vector orthogonal to the opposite eigenspace therefore pairs
+  to zero with every vector of an eigenbasis. Apply left or right
+  nondegeneracy as appropriate.
+\end{proof}
+
+\begin{lemma}[Irreducible strings in the given representation]
+  \label{lem:neutral_irreducible}
+  \lean{BMSZ.Counting.Neutral.lowering_zero_of_highest_zero, BMSZ.Counting.Neutral.intertwine_lowering, BMSZ.Counting.Neutral.triple_strings, BMSZ.Counting.Neutral.Stable}
+  \lean{BMSZ.Counting.Neutral.Stable.neutral, BMSZ.Counting.Neutral.Simple, BMSZ.Counting.Neutral.paritySum, BMSZ.Counting.Neutral.Intertwines}
+  \lean{BMSZ.Counting.Neutral.Intertwines.image, BMSZ.Counting.Neutral.Intertwines.inverse, BMSZ.Counting.Neutral.Intertwines.simple_range, BMSZ.Counting.Neutral.Intertwines.bijective_restriction}
+  \lean{BMSZ.Counting.Neutral.row_simple, BMSZ.Counting.Neutral.simple_row, BMSZ.Counting.Neutral.rowProjection, BMSZ.Counting.Neutral.rowInclusion}
+  \lean{BMSZ.Counting.Neutral.rowInclusion_injective, BMSZ.Counting.Neutral.sum_rowInclusion, BMSZ.Counting.Neutral.projection_intertwines, BMSZ.Counting.Neutral.inclusion_intertwines}
+  \lean{BMSZ.Counting.Neutral.simple_projection, BMSZ.Counting.Neutral.rowInclusion_mem}
+  \leanok
+  \uses{lem:neutral_descent,prop:neutral_basis}
+  A simultaneous intertwiner for the raising and neutral operators
+  of finite dimensional complex triples also intertwines the lowering
+  operators. Each nonempty row is irreducible. In a decomposition
+  into rows, any irreducible invariant subspace projecting
+  nontrivially to a row has the dimension of that row.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the space of linear maps the intertwiner is a highest vector
+  of weight zero. The shortening argument for the lowering string
+  gives $Fv=0$, hence the last intertwining equation. A nonzero
+  invariant subspace of one row contains a nonzero vector killed by
+  $E$. This vector spans the first coordinate line. The successive
+  lowering coefficients are nonzero up to the last coordinate, so
+  the whole row lies in the subspace. A nonzero projection between
+  irreducibles is bijective by its invariant kernel and image. The
+  inclusions and projections used here are transported through the
+  simultaneous intertwiner on the original space.
+\end{proof}
+
+\begin{proposition}[The parity sums of (6.12)]
+  \label{prop:neutral_parity_sums}
+  \lean{BMSZ.Counting.Neutral.sum_stable, BMSZ.Counting.Neutral.parity_support, BMSZ.Counting.Neutral.parity_mem_iff, BMSZ.Counting.Neutral.parity_split}
+  \lean{BMSZ.Counting.Neutral.rows_for_triple, BMSZ.Counting.Neutral.parity_complement, BMSZ.Counting.Neutral.eigen_mem_parity, BMSZ.Counting.Neutral.weightSpan}
+  \lean{BMSZ.Counting.Neutral.weightSpan_le, BMSZ.Counting.Neutral.weightSpan_sup, BMSZ.Counting.Neutral.paritySum_eq}
+  \leanok
+  \uses{lem:neutral_irreducible}
+  For $p\in\{0,1\}$ let $V_p$ be the sum of all irreducible
+  submodules of dimension congruent to $p$ modulo two. Then
+  $V=V_p\oplus V_{1-p}$ and $V_p$ is the span of all neutral
+  eigenvectors of integral weights congruent to $1-p$ modulo two.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A vector in $V_p$ has zero projection to each row of the
+  other parity. Conversely the inclusions of all rows of parity
+  $p$ have image in $V_p$. This proves the support description
+  and complementarity. A nonzero coordinate $i$ in a row of
+  length $r$ forces the eigenvalue to be $r-1-2i$ with indices
+  starting at zero. Thus the indicated weight span lies in
+  $V_p$. The two spans together contain a neutral eigenbasis.
+  The direct sum forces equality in both inclusions. The argument
+  permits an empty list of rows.
+\end{proof}
+
+\begin{proposition}[Doubled coordinates on the actual parity blocks]
+  \label{prop:dual_summands}
+  \lean{BMSZ.Counting.DualGroup.parity_orthogonal, BMSZ.Counting.DualGroup.parity_nondegenerate, BMSZ.Counting.DualGroup.badBlock, BMSZ.Counting.DualGroup.goodBlock}
+  \lean{BMSZ.Counting.DualGroup.block_complement, BMSZ.Counting.DualGroup.block_orthogonal, BMSZ.Counting.DualGroup.parity_eigenvalue, BMSZ.Counting.DualGroup.bad_eigenvalue}
+  \lean{BMSZ.Counting.DualGroup.good_eigenvalue, BMSZ.Counting.DualGroup.block_cosets}
+  \leanok
+  \uses{prop:neutral_parity_sums,lem:dual_opposite_pair}
+  For every triple in the dual standard space the two summands
+  $\check V_b,\check V_g$ are orthogonal and each restricted form
+  is nondegenerate whenever the original form is nondegenerate.
+  Write $p$ for the good row parity at the ambient rank.
+  Every doubled coordinate from a nonzero eigenvector in
+  $\check V_b$ is integral of residue $p$. In $\check V_g$
+  the residue is $1-p$. These give the corrected cosets of (6.16),
+  including real type A and the odd rank unitary cover.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Opposite integer weights have equal parity. The skew-adjoint
+  pairing therefore vanishes between the two spans. Test a vector
+  in the radical of either restriction against both summands and
+  use nondegeneracy on the whole space. Finally read each doubling
+  from a nonzero row coordinate. The bad row parity is $1-p$ and
+  the good row parity is $p$, so their weight parities are as stated.
+\end{proof}
+
+\begin{lemma}[The paired diagonal list]
+  \label{lem:dual_paired_list}
+  \lean{BMSZ.Counting.DualGroup.diagonal_multiplicity, BMSZ.Counting.DualGroup.pair_integer_weights, BMSZ.Counting.DualGroup.opposite_dimension, BMSZ.Counting.DualGroup.skew_multiplicities}
+  \lean{BMSZ.Counting.DualGroup.Paired, BMSZ.Counting.DualGroup.pairedWeight, BMSZ.Counting.DualGroup.skew_reindex}
+  \leanok
+  \uses{lem:dual_opposite_pair}
+  Suppose $H$ is skew for a nondegenerate form, with an integral
+  eigenbasis in dimension $2n+d$ where $d=0$ or $1$. The basis
+  can be reordered to have weights $(z,-z,0_d)$ with
+  $z\in\mathbb Z^n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction of coordinates to the fibre of an eigenvalue
+  identifies its eigenspace with all functions on that fibre.
+  The perfect pairing gives equality of opposite multiplicities.
+  Match the positive indices with the negative indices by these
+  fibre bijections. Split the remaining zero indices into pairs
+  and $d$ unpaired indices.
+\end{proof}
+
+\begin{lemma}[A form correction preserving the given operator]
+  \label{lem:dual_commuting_correction}
+  \lean{BMSZ.Counting.DualGroup.formRatio_commute, BMSZ.Counting.DualGroup.form_isometry_commuting}
+  \leanok
+  \uses{prop:dual_classical}
+  If $H$ is skew for two nondegenerate forms of the same symmetry
+  on a classical space, an isometry between the forms can be
+  chosen to commute with $H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move $H$ to the other argument in both forms. Nondegeneracy
+  shows that $H$ commutes with their ratio. The polynomial square
+  root of that ratio used in Proposition~\ref{prop:dual_classical}
+  therefore commutes with $H$ as well.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

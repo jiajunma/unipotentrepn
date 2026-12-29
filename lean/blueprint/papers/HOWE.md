@@ -130,6 +130,20 @@ This proves [#105](https://github.com/jiajunma/unipotentrepn/issues/105).
 For a source missing this type, [joint harmonics](../../CombUnipotent/Howe/Harmonics.lean)
 provide the higher-degree argument.
 
+## Comparison of integral lifts
+
+In [#115](https://github.com/jiajunma/unipotentrepn/issues/115),
+[matching compact finite functionals](../../CombUnipotent/Analysis/ThetaCompactDual.lean)
+gives equality of the left radicals for any two smooth duals and Haar
+normalizations with fixed source and oscillator. This comparison needs
+no simplicity assumption. [The integral head](../../CombUnipotent/Analysis/ThetaIntegralHead.lean)
+uses the all-rank open quotient result to identify the kernel of the
+projection for a simple source with a nonzero positive integral lift.
+[The creation word test](../../CombUnipotent/Analysis/ThetaDiagonal.lean)
+allows a prescribed invariant source form and a prescribed nonzero
+compact finite vector. Finding a strictly positive coefficient for a
+particular row of the tower is a further nonvanishing problem.
+
 ## Compact averages and closed relations
 
 [Coefficient](../../CombUnipotent/Howe/Coefficient.lean) produces a
@@ -280,21 +294,34 @@ condition. The following direct comparison is a proof plan. It does
 not assume the existence part of the general globalization theorem
 in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
 
-1. Factor out the vertical subspace. On the resulting graph compare
-   a continuous seminorm $q$ with the pullback $p$ of a continuous
-   norm on the first factor. Both should have locally bounded action
-   constants. Write $L_q(v)$ for the maximum of $q$ on the derivatives
-   along a fixed real basis. Use compact averaging and finite rank
-   to get a finite comparison constant $C(R)$ on $L_q(v)\le Rq(v)$
-   ([#116](https://github.com/jiajunma/unipotentrepn/issues/116)).
-2. Use products of lifted one-parameter subgroups to smooth at scale
-   $h$. Compute the effect of each rescaled Lie derivative by
-   integration by parts in these coordinates
+1. Factor out the vertical subspace. On the resulting graph use
+   the [fixed-scale comparison](../../CombUnipotent/Howe/EmbeddingBound.lean)
+   proved for [#116](https://github.com/jiajunma/unipotentrepn/issues/116).
+   For an [orbit norm](../../CombUnipotent/Howe/OrbitNorm.lean) $p$ on
+   the ambient representation and a [controlled seminorm](../../CombUnipotent/Howe/OrbitControl.lean)
+   $q$ on the domain of an injective continuous intertwiner $T$,
+   write $L_q(v)$ for the maximum of $q$ on the derivatives along
+   the [chosen real basis](../../CombUnipotent/Howe/RealCharts.lean).
+   There is a finite $C(R)$ for which $q(v)\le C(R)p(Tv)$ whenever
+   $L_q(v)\le Rq(v)$. The [algebraic injection](../../CombUnipotent/Howe/InjectiveLength.lean)
+   preserves the finite length argument before the inverse is known
+   to be continuous.
+2. [Strong line derivatives](../../CombUnipotent/Howe/StrongDerivative.lean)
+   are proved in the lifted coordinates. For every Schwartz test the
+   [smoothing](../../CombUnipotent/Howe/ScaleIntegral.lean) uses a
+   smooth window on the scaled coordinate. The exact [integration by
+   parts formula](../../CombUnipotent/Howe/ScaleParts.lean) gives
+   the [leading term of each word](../../CombUnipotent/Howe/ScaledWord.lean)
+   assuming the zeroth order coefficients converge for all tests
    ([#117](https://github.com/jiajunma/unipotentrepn/issues/117)).
-   Show that invariant trace tensors give operators satisfying monic
-   polynomials on the smooth representation. Every real covector
-   annihilating the leading symbols should have zero in its coadjoint
-   orbit closure ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
+   The [ordered trace operators](../../CombUnipotent/Howe/TraceCentral.lean)
+   satisfy monic polynomials on the complete representation.
+   [Their first $d$ symbols](../../CombUnipotent/Howe/TraceSymbol.lean)
+   detect nilpotence, where $d$ is the complex dimension of the
+   defining space. [Minimizing the squared norm](../../CombUnipotent/Howe/TraceMinimum.lean)
+   proves contraction in the real group. The [equations in product coordinates](../../CombUnipotent/Howe/TraceFrequency.lean)
+   include all classical forms, arbitrary finite covers and zero ranks
+   ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
 3. Seek a polynomial bound on $C(R)$ by contradiction. At scales
    where the ratio $C(R)/C(R/2)$ is unbounded, rescale at $h=1/R$.
    The proposed limit seminorms on test functions should have
@@ -302,12 +329,20 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    should exclude a neighborhood of zero for every conjugate, while
    the central equations force support on the common characteristic
    set ([#119](https://github.com/jiajunma/unipotentrepn/issues/119)).
-4. Given a bound of order $N$, apply it with $R=h^{-2}$ to
-   successive differences of smoothings whose first $2N+2$ moments
-   vanish. The derivative error should be bounded by $C h q(v)$,
-   allowing absorption after summing at small dyadic scales. This
-   would give continuity in the range topology
+4. Given a polynomial bound of order $N$,
+   [uniform induction and closed range](../../CombUnipotent/Howe/InducedTopology.lean)
+   now follow by a [dyadic comparison](../../CombUnipotent/Howe/DyadicBound.lean)
    ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+   Take the [local smoothing](../../CombUnipotent/Howe/SmoothKernel.lean)
+   $A_h$ of mass one and use $B_h=1-(1-A_h)^{2N+1}$.
+   [Iteration](../../CombUnipotent/Howe/PowerApproximation.lean)
+   gains one factor of $h$ for each application of $1-A_h$ at
+   the cost of passing to a larger continuous seminorm. The comparison
+   with $R=h^{-2}$ on successive differences of $B_h$ leaves a
+   summable error, and one fixed initial scale permits absorption.
+   This gives the needed cancellation for the dyadic argument.
+   The estimate for arbitrary prescribed moments in #117 and the
+   passage to the quotient of the relation in #120 are separate.
 
 ## Joint lowest spaces
 

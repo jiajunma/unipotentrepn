@@ -816,3 +816,230 @@ of coinvariants have the Hausdorff quotient topology.
   the reciprocal section. The spherical average is independent of
   the plane and of the two section models.
 \end{proof}
+
+\section{The graph of a character comparison}
+
+\begin{lemma}[Matching the two finite images]
+  \label{lem:native_rallis_block_pair}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.off_diagonal_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.commutes_first, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.split_first}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.match_blocks, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.match_generators}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.match_list, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.match_compressions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.shared_probe}
+  \leanok
+  \uses{thm:native_rallis_nonzero}
+  Let $A$ and $B$ be simple admitted actions of the same group $R$
+  in the Rallis family. If their traces on the test space agree,
+  a common test with nonzero trace has nonzero finite images in
+  both spaces. These images admit a linear isomorphism commuting
+  with every compressed probe.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Nonvanishing supplies a single test. On its two images consider
+  the span of pairs of compressed operators. This span is closed
+  under multiplication. Cyclicity makes each image simple over
+  the multiplier algebra of the span. If they were inequivalent,
+  density on the two finite blocks would separate the identity on
+  the first block from zero on the second. Multiplying by a pair
+  with nonzero trace contradicts equality of traces on the span.
+\end{proof}
+
+\begin{theorem}[Equality of traces and a closed relation]
+  \label{thm:native_rallis_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_of_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.left_dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right_dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph_stable}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.has_probe}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.graph_of_trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.dense_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.preserves}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.onGraph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.onGraph_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.trace_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.trace_iff_graph}
+  \leanok
+  \uses{lem:native_rallis_block_pair}
+  For simple admitted $A,B$, equality of the finite rank characters
+  is equivalent to the existence of a nonzero closed invariant
+  subspace $N\subset A\times B$ whose two projections are injective.
+  Each projection has dense range.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Require equality of every translated probe after applying the
+  isomorphism of the preceding lemma. The resulting relation is
+  closed, stable and nonzero. The probes separate points, so both
+  kernels vanish. Simplicity gives density. Conversely, the pair of
+  operators of any test preserves $N$. Its restriction has finite
+  rank and its trace agrees with both traces by the dense injective
+  projections.
+\end{proof}
+
+\begin{lemma}[When the projections are onto]
+  \label{lem:native_rallis_scalar_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.first_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.second_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.match_of_closed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.test_image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right_surjective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.eigenvector}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.scalar_graph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.both_onto}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.FullGraphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.distinct_iff_fullGraphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_fullGraphs}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.of_closed_projections}
+  \leanok
+  \uses{thm:native_rallis_graph,lem:native_rallis_distinct}
+  If $A$ and $B$ are isomorphic, each such relation is the graph of a scalar
+  multiple of the given isomorphism, with nonzero
+  scalar. Conversely, closed ranges of both projections give a
+  topological isomorphism. Thus character independence is equivalent
+  to surjectivity of both projections for every such $N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the two spaces by the given map. A finite rank test with
+  nonzero trace reduces the relation to an endomorphism of a
+  nonzero finite image. Take an eigenvector over $\mathbb C$.
+  The equation with this eigenvalue defines a nonzero closed
+  invariant subspace, hence the entire space. Injectivity gives
+  equality of the two graphs. In the converse direction use density
+  and the open mapping theorem for Fréchet spaces.
+\end{proof}
+
+\begin{theorem}[Reduction to maps into simple representations]
+  \label{thm:native_rallis_onto}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.module_cover, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.relation_cover}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.contains_tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.reflects_top, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.simple_of_injective}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.SimpleOnto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.simple_onto_of_graphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.onto_simple}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.graphs_of_simple_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_simple_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_basic_onto}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_graphs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_simple_onto, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_simple_onto}
+  \leanok
+  \uses{lem:native_rallis_scalar_graph}
+  For a doubled group $R$ in the prescribed rows, the scoped
+  character input is equivalent to the following assertion.
+  Every injective continuous intertwiner between simple admitted
+  representations of $R$ is surjective. Equivalently, every nonzero
+  continuous intertwiner from a basic module of this family into a
+  simple admitted target is surjective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the graph of an injection for one implication. For the
+  converse, every object is a quotient of a basic module, since
+  basic modules allow products and closed invariant subspaces.
+  Pull the given relation back along two such quotient maps.
+  For a nonzero map into a simple target, divide out the kernel.
+  The resulting injection gives admissibility and reflects
+  simplicity. Indeed, if a closed invariant subspace has dense
+  image, it contains every test image by finite dimensionality.
+  Tests separate points in the quotient, so the subspace is the
+  whole space. Apply the asserted surjectivity to both projections.
+  This proves the equivalence. The surjectivity assertion itself
+  remains open in issue \#37.
+\end{proof}
+
+\section{Dense comparison for the direct sums}
+
+\begin{lemma}[The upper map and the integral quotient]
+  \label{lem:native_rallis_dense}
+  \lean{BMSZ.Analysis.StarExact.IntegralTests.Presents.dense_injection}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.dense_upper}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_dense}
+  \leanok
+  \uses{thm:native_rallis_doubling}
+  Away from the residual type $C^*$, the joint scalar comparison is
+  injective with dense image. The same conclusions hold for the map
+  from the product of the second integral quotients to the product
+  of the induced sections in Theorem 7.12, in the range of that theorem.
+  There is no character separation hypothesis here.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sharp bound on closed chains gives the two conclusions for
+  the joint upper map. Tensoring with the source preserves density.
+  Use the integral tests for injectivity after passing to the radical
+  and the surjective quotient map for density.
+\end{proof}
+
+\begin{lemma}[Weak sums from density]
+  \label{lem:native_rallis_dense_sum}
+  \lean{BMSZ.Analysis.SectionTen.WeakAC.Filtered.eq_of_dense}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.sum_dense}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_dense}
+  \leanok
+  \uses{lem:native_rallis_dense,lem:native_rallis_ranked}
+  For a filtered weak class, a continuous equivariant injection with
+  dense image preserves the value whenever both classes are measured.
+  In particular the direct sum formula of Lemma 10.6 follows from
+  the ranks of the source and parabolic transfer.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the class on the closure of the image by compact averaging.
+  This closure is the whole target. Apply the result to the integral
+  quotient map and read the ranks of the induced sections.
+\end{proof}
+
+\begin{theorem}[Compact vectors and generation for the scalar series]
+  \label{thm:native_rallis_compact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.monoid_of_injection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.contains_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compact_equivalence}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.onto_of_generation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.WholeGenerated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.DenseComparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Sections.dense_comparison}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.scalar_growth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.upper_growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.of_scalar_generation}
+  \leanok
+  \uses{lem:native_rallis_dense}
+  On the direct rows of Lemma 7.9 the comparison, for any of the
+  specified Frobenius maps, induces an isomorphism on compact-finite
+  vectors. If every target scalar series is generated by its compact-finite
+  vectors under convolution with rapidly decreasing kernels, the full
+  topological isomorphism follows.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compact reproduction puts each compact-finite vector in the actual
+  range. Injectivity makes its lift compact-finite. Transport growth
+  bounds along the given comparisons and lift each term in a finite
+  sum of convolutions. Use the open mapping theorem.
+\end{proof}
+
+\begin{theorem}[The direct rows of Theorem 7.12]
+  \label{thm:native_rallis_dense_doubling}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.induction_of_dense}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.theorem_7_12_dense}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling_direct}
+  \leanok
+  \uses{thm:native_rallis_compact,lem:native_rallis_dense,lem:native_rallis_signed}
+  Let $s\ne C^*$ and $\mu>-\kappa-1$ on the fixed blocks, with
+  a smooth paired source satisfying the coefficient bound. The signed
+  integral identities hold for every iteration. For the normalized
+  charts the dense injection above identifies the compact-finite
+  vectors. Generation as in the preceding theorem on either the
+  scalar series or the induced targets implies the full induced sum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the signed integrals and construct the normalized charts.
+  Apply compact reproduction to the same dense injection. Generation
+  on the scalar series gives an isomorphism before tensoring and
+  taking the radical. Generation on the induced targets gives
+  surjectivity after this operation.
+\end{proof}
+
+\begin{theorem}[Measured classes on the direct rows]
+  \label{thm:native_rallis_dense_actual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_10_6_direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.witnessed_direct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.weak_direct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.TotalReading, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.total_of_measurements, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.outputs_of_total}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.total_direct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.outputs_direct}
+  \leanok
+  \uses{lem:native_rallis_dense_sum,lem:native_rallis_separate}
+  In the same range, assume the source ranks in the prescribed fibre
+  span and real parabolic transfer. For measured second quotients
+  the weak sum holds, with upper bounds on full lifts required for
+  separating the two tests in types $C$ and $\widetilde C$.
+  With the full bounds in all types one obtains the measured
+  classes. On marked sources the upper bounds follow and the actual
+  triples satisfy the equalities of Section 10. Neither generation
+  nor character separation enters this calculation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the weak sum from density and the separate upper bounds.
+  Measure each integral quotient by projection from the full lift.
+  The sum with equality forces the equalities in the individual
+  comparisons, which give the triples on the actual quotient spaces.
+\end{proof}

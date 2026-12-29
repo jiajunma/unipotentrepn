@@ -106,6 +106,35 @@
   $\chi$, even if it lies in the kernel of $\phi$.
 \end{proof}
 
+\begin{lemma}[Detecting the sign of an adjoint weight]
+  \label{lem:av_borel_sign}
+  \lean{BMSZ.Counting.Continuation.AV.eigenline_mod_borel, BMSZ.Counting.Continuation.AV.solvable_extension, BMSZ.Counting.Continuation.AV.mem_of_borel_trace, BMSZ.Counting.Continuation.AV.opposite_weight, BMSZ.Counting.Continuation.AV.Flag.mem_borel_of_orthogonal, BMSZ.Counting.Continuation.AV.Flag.positive_or_neg_of_hasRoot}
+  \uses{def:av_highest}
+  \leanok
+  Let $\mathfrak b$ be the maximal solvable subalgebra of the flag.
+  The orthogonal complement of $[\mathfrak b,\mathfrak b]$ for
+  the ambient Killing form is $\mathfrak b$. For every nonzero
+  adjoint weight $\alpha$ of the Cartan, at least one of
+  $\alpha$ and $-\alpha$ occurs in $\mathfrak b$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:av_ambient_trace, lem:av_eigenfunctional}
+  \leanok
+  The ambient trace criterion gives one inclusion. Invariance of
+  the form and Jacobi make the orthogonal complement a
+  $\mathfrak b$-module. If its image modulo $\mathfrak b$ is
+  nonzero, lift a common eigenline to an element $x$ outside
+  $\mathfrak b$. Then $\mathfrak b+\mathbb Cx$ is a subalgebra.
+  Expand the trace criterion there. The terms with one $x$
+  vanish by orthogonality and invariance and those with two
+  $x$'s vanish by alternation. This gives a solvable extension,
+  contradicting maximality.
+  If a root vector lies outside $\mathfrak b$, pairing with it
+  gives a nonzero functional on $\mathfrak b$ and invariance gives
+  the weight $-\alpha$ on the argument. The eigenfunctional
+  lemma supplies an opposite root vector in $\mathfrak b$.
+\end{proof}
+
 \section{Coherent families on the whole lattice}
 
 \begin{definition}[Counting 3.1 and 3.2]
@@ -1802,4 +1831,63 @@
   forward order theorem. At a regular point equality of ideals
   forces equality of cells. We read the annihilator only on a
   simple class or on zero, where the ideal is $U$.
+\end{proof}
+
+\subsection{A bound using one annihilator at the input}
+
+\begin{lemma}[Averaging the coefficients of a lift]
+  \label{lem:av_measured}
+  \lean{BMSZ.Counting.Continuation.AV.mean, BMSZ.Counting.Continuation.AV.Verma.source, BMSZ.Counting.Continuation.AV.Verma.cut, BMSZ.Counting.Continuation.AV.Verma.into_highest, BMSZ.Counting.Continuation.AV.Verma.Measured, BMSZ.Counting.Continuation.AV.highFactors, BMSZ.Counting.Continuation.AV.weightedSum, BMSZ.Counting.Continuation.AV.Verma.Admissible, BMSZ.Counting.Continuation.AV.mean_apply, BMSZ.Counting.Continuation.AV.mean_fixed, BMSZ.Counting.Continuation.AV.mean_killed, BMSZ.Counting.Continuation.AV.mean_commutes, BMSZ.Counting.Continuation.AV.restriction_mult, BMSZ.Counting.Continuation.AV.weighted_bound, BMSZ.Counting.Continuation.AV.Verma.mem_source, BMSZ.Counting.Continuation.AV.Verma.source_stable, BMSZ.Counting.Continuation.AV.Verma.lift, BMSZ.Counting.Continuation.AV.Verma.maximal_bound, BMSZ.Counting.Continuation.AV.Verma.with_lifts}
+  \leanok
+  \uses{lem:av_coeff}
+  Let $B$ be a finite dimensional representation of the integral
+  Weyl group $H$, $W_\nu$ a subgroup with averaging operator $e$,
+  and $k$ a highest weight label. Write $D$ for the two-sided span
+  of $c_k$. Suppose $x_i\in B$ have linearly independent images
+  under a $W_\nu$-invariant linear map, and for each $y$ outside
+  the left span of $k$ either $T_y x_i=0$ or $ec_y=0$.
+  Then for any resolution of the regular character and any set $A$
+  containing the constituents of $D$ with a nonzero invariant,
+  \[
+    \#\{i\}\le\sum_{\sigma\in A}
+      [B:\sigma]\dim\sigma^{W_\nu}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $B'$ consist of vectors mapped into $D$ by every coefficient
+  map $\Phi_f$. These maps intertwine and separate, so $B'$ is
+  stable and embeds into finitely many copies of $D$. In
+  $\Phi_f(ex_i)=\sum_y f(T_yx_i)ec_y$ all terms belong to $D$.
+  The images of $ex_i$ in the coinvariants of $B'$ are still
+  independent. The rank formula there gives the desired bound
+  since every multiplicity for $B'$ is at most that for $B$.
+\end{proof}
+
+\begin{proposition}[The bound for the annihilator in JAMS Section 2.4]
+  \label{prop:av_weighted}
+  \lean{BMSZ.Counting.Continuation.AV.Products.evalAt, BMSZ.Counting.Continuation.AV.Shifts.mean_zero, BMSZ.Counting.Continuation.AV.Products.wall_mean, BMSZ.Counting.Continuation.AV.Products.wall_fixed, BMSZ.Counting.Continuation.AV.RealProducts.lift_test, BMSZ.Counting.Continuation.AV.RealProducts.measured, BMSZ.Counting.Continuation.AV.RealProducts.over, BMSZ.Counting.Continuation.AV.RealProducts.factors, BMSZ.Counting.Continuation.AV.RealProducts.finite_over, BMSZ.Counting.Continuation.AV.RealProducts.weighted_upper, BMSZ.Counting.Continuation.AV.RealProducts.primitive_upper, BMSZ.Counting.Continuation.AV.RealProducts.measured_exists}
+  \leanok
+  \uses{lem:av_measured,lem:av_integral_test,lem:av_coinvariant,thm:av_real_evaluation}
+  Take $\nu$ dominant, $k$ integral and surviving at $\nu$.
+  Suppose the ideal of $L(k\nu)$ is contained in $J$.
+  For the real coherent representation $B$ the preceding bound
+  holds for the number of simple pairs over $\chi_\nu$ killed by $J$.
+  Assume finite real blocks, the hypotheses of 4.1, the simultaneous
+  matrix, Verma top, linkage and wall inputs. An arbitrary primitive
+  $J$ admits such a $k$ by the additional hypotheses of 3.17.
+  This is the representation theoretic estimate before the
+  classical calculation in JAMS Proposition 3.6.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lift the simple classes by 4.1. Evaluation is invariant under
+  $W_\nu$. For $y$ outside the left span, the test annihilates
+  $c_k$. When $y$ is integral and survives, use the simultaneous
+  matrix at $\nu$ to transfer this vanishing to the lift by
+  inclusion of ideals. Outside the integral summand the test
+  is identically zero. A label that dies on the wall evaluates
+  to zero there, so the shift identity gives $ec_y=0$.
+  The previous lemma applies. This argument uses neither 4.6
+  nor 4.11. The stabilizer dimensions remain in the sum.
 \end{proof}
