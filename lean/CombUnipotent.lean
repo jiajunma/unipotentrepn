@@ -2559,6 +2559,10 @@ import CombUnipotent.Theory.JAMSOrdinaryPeriods
 import CombUnipotent.Theory.JAMSOrdinaryPeriodsProofs
 import CombUnipotent.Theory.JAMSOrdinaryPeriodsIdentities
 import CombUnipotent.Theory.JAMSOrdinaryPair
+import CombUnipotent.Theory.JAMSCompactOrbit
+import CombUnipotent.Theory.JAMSCompactOrbitIdentities
+import CombUnipotent.Theory.JAMSCompactOrbitProofs
+import CombUnipotent.Theory.JAMSFiniteCompactPiece
 import CombUnipotent.Theory.JAMSTwoUnits
 import CombUnipotent.Theory.JAMSTwoUnitsIdentities
 import CombUnipotent.Theory.JAMSTwoUnitsProofs
