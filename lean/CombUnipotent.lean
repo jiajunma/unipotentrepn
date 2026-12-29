@@ -5442,3 +5442,8 @@ import CombUnipotent.Homogeneous.GenericLift
 import CombUnipotent.Homogeneous.Specialization
 import CombUnipotent.Homogeneous.GenericOpen
 import CombUnipotent.Homogeneous.UniformOpen
+import CombUnipotent.Homogeneous.FixedVectors
+import CombUnipotent.Homogeneous.ConjugateSpan
+import CombUnipotent.Homogeneous.Denominators
+import CombUnipotent.Homogeneous.MixedSections
+import CombUnipotent.Homogeneous.SectionSpan
