@@ -16,9 +16,11 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 @[instance_reducible]
 def restrictedComplexLie {L : Type*} [ComplexLie L] (S : LieSubalgebra ℂ L) :
     ComplexLie S :=
-  { (inferInstanceAs (NormedAddCommGroup S.toSubmodule)),
+  letI : NormedAddCommGroup S := inferInstanceAs (NormedAddCommGroup S.toSubmodule)
+  letI : NormedSpace ℂ S := inferInstanceAs (NormedSpace ℂ S.toSubmodule)
+  { (inferInstance : NormedAddCommGroup S),
     (inferInstance : LieRing S),
-    (inferInstanceAs (NormedSpace ℂ S.toSubmodule)),
+    (inferInstance : NormedSpace ℂ S),
     (inferInstance : LieAlgebra ℂ S) with }
 
 attribute [local instance] restrictedComplexLie
