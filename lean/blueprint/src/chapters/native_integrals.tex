@@ -569,3 +569,120 @@ arbitrary positive constants.
   projection is open. Conjugating the domain makes the map complex
   linear, and the target action descends on every representative.
 \end{proof}
+
+\section{Smoothness of the full and integral lifts}
+
+\begin{lemma}[Differentiating the Heisenberg integral]
+  \label{lem:native_packet}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.quadratic_bound, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.family, BMSZ.Analysis.Heisenberg.Kernel.Polynomial.at_zero}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.amplitude_integrable, BMSZ.Analysis.Heisenberg.Kernel.differentiate_packet, BMSZ.Analysis.Heisenberg.arguments}
+  \lean{BMSZ.Analysis.Heisenberg.arguments_continuous, BMSZ.Analysis.Heisenberg.arguments_bound, BMSZ.Analysis.Heisenberg.rho_polynomial}
+  \lean{BMSZ.Analysis.Heisenberg.tangentAction, BMSZ.Analysis.Heisenberg.correction, BMSZ.Analysis.Heisenberg.variation}
+  \lean{BMSZ.Analysis.Heisenberg.variation_apply, BMSZ.Analysis.Heisenberg.correction_continuous, BMSZ.Analysis.Heisenberg.correction_smul}
+  \lean{BMSZ.Analysis.Heisenberg.tangent_bound, BMSZ.Analysis.Heisenberg.variation_polynomial}
+  \leanok
+  \uses{lem:heisenberg_averages,lem:heisenberg_growth,thm:heisenberg_smooth}
+  Let $d(z)$ be the displacement parameter of the rank-one formula
+  of Lemma~\ref{lem:heisenberg_averages}, and let $B(t)$ be a smooth
+  family of linear transformations in exponential coordinates on the
+  Heisenberg group. For a Schwartz vector $v$, differentiate the integral
+  of $\rho(B(t)d(z))v$ against the rank-one amplitude of any two
+  Schwartz functions. The derivative at zero is represented by a
+  single Schwartz vector in all continuous linear tests.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displacement has linear position and momentum coordinates and
+  a quadratic central coordinate. With $a=B(t)d(z)$ and
+  $w=B'(t)d(z)$, the differentiated packet is $\rho(a)$ applied to
+  the sum of the infinitesimal position and momentum terms and
+  \[
+    i\big(w_z+a_p\cdot w_q-w_p\cdot a_q\big)v .
+  \]
+  In each continuous seminorm this expression has polynomial growth
+  in $(a,w)$ by the uniform estimate for $\rho$. Both matrix families
+  are bounded on $[-1,1]$. Hence a single polynomial in $1+\|z\|$
+  dominates the derivative throughout that interval. The absolute
+  value of the amplitude times any such polynomial is integrable.
+  Apply differentiation under the integral in each scalar test and
+  synthesize the differentiated packet in Schwartz space.
+\end{proof}
+
+\begin{lemma}[The scalar ambiguity on a one-parameter subgroup]
+  \label{lem:native_implementer}
+  \lean{BMSZ.Analysis.Heisenberg.average_window, BMSZ.Analysis.Heisenberg.smooth_of_orbit_derivatives, BMSZ.Analysis.Heisenberg.moving_packet}
+  \lean{BMSZ.Analysis.Heisenberg.packet_derivative, BMSZ.Analysis.Heisenberg.implementer_smooth}
+  \leanok
+  \uses{lem:native_packet,lem:heisenberg_averages}
+  Let $T$ be a strongly continuous one-parameter group of
+  implementers of a smooth action $B$ in exponential coordinates.
+  For every Schwartz vector $f$ and tempered distribution $L$,
+  the function $t\mapsto L(T(t)f)$ is smooth.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the vacuum orbit from $0$ to $r$. Testing by the vacuum
+  gives a function of $r$ with derivative one at zero. Some average
+  $v$ is therefore nonzero. Translating the integral gives
+  differentiability of $b(t)=\langle v,T(t)v\rangle$, with
+  $b(0)\ne0$. Apply the rank-one identity to $T(t)^{-1}v$, with
+  window $v$, vector $f$, and test $L\circ T(t)$. Covariance writes
+  $b(t)L(T(t)f)$ as the integral in Lemma~\ref{lem:native_packet}.
+  The product rule and division by $b(0)$ give the derivative at zero
+  as $L$ applied to a vector independent of $L$. Translation by the
+  group law gives a derivative at every time. Iteration on the new
+  Schwartz vectors gives all orders.
+\end{proof}
+
+\begin{lemma}[Smooth moderate growth before finite length]
+  \label{lem:native_full_smooth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.phaseCoordinates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.phaseMatrix, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.phaseMatrix_continuous}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.phaseAction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.phaseAction_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.phaseAction_lift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.oscillator_smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.uniform_full, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_smooth}
+  \leanok
+  \uses{lem:native_implementer,lem:native_full,def:native_category}
+  For every normalized classical pair the oscillator is smooth
+  on the target along every continuous one-parameter subgroup.
+  For any first countable polynormable source the full lift is
+  Hausdorff, complete, first countable, polynormable and smooth.
+  For every continuous seminorm $p$ there are a continuous seminorm
+  $q$ and an integer $m\ge0$ such that
+  \[
+      p(gx)\le \exp\big(m\textstyle\sum_i |t_i(g)|\big)\,q(x).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the Hom space precompose by the inverse defining matrix of
+  the target. In the adapted real frame this action is continuous.
+  Append the identity on the center. The resulting matrix function
+  on any continuous one-parameter subgroup is smooth by the
+  exponential formula. Apply Lemma~\ref{lem:native_implementer}.
+  Smoothness passes through the completed tensor with an idle first
+  factor, then through the quotient by testing against the composite
+  functional. The closed span of differences gives a complete
+  Hausdorff quotient of the first countable completion. Pull back
+  $p$ to the tensor and push its controlling seminorm down by the
+  open projection. This gives the stated uniform estimate.
+\end{proof}
+
+\begin{lemma}[Both sides of (6.8)]
+  \label{lem:native_radicals}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.radical_smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dual_of_full}
+  \leanok
+  \uses{lem:native_full_smooth,lem:native_opposite,lem:native_quotient,lem:native_first}
+  For a source and contragredient as on p.~34 of the JAMS article,
+  both radical quotients of (6.8) are smooth Fréchet representations
+  of moderate growth. If the two ordinary full lifts of $\pi'$
+  and $\overline{(\pi')^\vee}$ have finite-length Harish-Chandra
+  modules, the two radical quotients are contragredient
+  Casselman--Wallach representations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Continuity makes both radicals closed. Descend the preceding
+  lemma along the two open projections, conjugating the full
+  lift on the second side. For the second assertion apply
+  Lemma~\ref{lem:native_quotient} to both maps. The reduced
+  integral is continuous, nondegenerate in each slot and invariant.
+\end{proof}

@@ -5007,6 +5007,14 @@ import CombUnipotent.Analysis.NativeUnitarity
 import CombUnipotent.Analysis.NativeTheta
 import CombUnipotent.Analysis.NativeOpposite
 import CombUnipotent.Analysis.NativeRight
+import CombUnipotent.Analysis.NativeAverage
+import CombUnipotent.Analysis.NativePacket
+import CombUnipotent.Analysis.NativeDerivative
+import CombUnipotent.Analysis.NativeVariation
+import CombUnipotent.Analysis.NativeOrbit
+import CombUnipotent.Analysis.NativePhase
+import CombUnipotent.Analysis.NativeSmooth
+import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
