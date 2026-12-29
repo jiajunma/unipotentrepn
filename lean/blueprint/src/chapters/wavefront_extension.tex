@@ -2737,3 +2737,125 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   variables. This verifies the remaining hypothesis of the
   completed chart theorem.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_variation}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.sub, BMSZ.Orbit.Eigenflag.rational_value.sum, BMSZ.Orbit.Eigenflag.regular.inv}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector, BMSZ.Orbit.Eigenflag.variation, BMSZ.Orbit.Eigenflag.variation.regular, BMSZ.Orbit.Eigenflag.vector_value.variation, BMSZ.Orbit.Eigenflag.variation.linear, BMSZ.Orbit.Eigenflag.variation.const, BMSZ.Orbit.Eigenflag.variation.map, BMSZ.Orbit.Eigenflag.variation.add, BMSZ.Orbit.Eigenflag.variation.sub, BMSZ.Orbit.Eigenflag.variation.zero_on}
+  \lean{BMSZ.Orbit.Eigenflag.variation.smul, BMSZ.Orbit.Eigenflag.variation.sum, BMSZ.Orbit.Eigenflag.variation.bilinear, BMSZ.Orbit.Eigenflag.variation.apply, BMSZ.Orbit.Eigenflag.variation.mul}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.fst, BMSZ.Orbit.Eigenflag.rational_value.scale, BMSZ.Orbit.Eigenflag.regular_vector.evaluate, BMSZ.Orbit.Eigenflag.regular_vector.map, BMSZ.Orbit.Eigenflag.regular_vector.congr}
+  \leanok
+  \uses{lem:eigenflag_regular_value,lem:eigenflag_vector_value}
+  On centered local points with values in the dual numbers,
+  each regular map to a finite-dimensional vector space admits
+  a first variation. The variations of sums and bilinear
+  products obey the usual sum and product rules. A germ
+  vanishing near zero has zero variation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate every coordinate in a fixed basis. The reduction
+  to the residue field gives its value at the origin. Multiply
+  the dual coordinate by the corresponding constant basis vector
+  and sum. This gives the required vector under all linear
+  functionals. The rules follow by taking scalar products of
+  the coordinates and using $\epsilon^2=0$. To detect zero,
+  use all linear forms and the vanishing test for regular germs.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_inverse}
+  \lean{BMSZ.Orbit.Eigenflag.regular.constant, BMSZ.Orbit.Eigenflag.regular.add, BMSZ.Orbit.Eigenflag.regular.sub, BMSZ.Orbit.Eigenflag.regular.neg, BMSZ.Orbit.Eigenflag.regular.mul, BMSZ.Orbit.Eigenflag.regular.sum, BMSZ.Orbit.Eigenflag.regular.prod, BMSZ.Orbit.Eigenflag.regular.det}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.matrix, BMSZ.Orbit.Eigenflag.regular.adjugate, BMSZ.Orbit.Eigenflag.regular_vector.matrix_inverse}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.entries, BMSZ.Orbit.Eigenflag.regular_vector.determinant, BMSZ.Orbit.Eigenflag.regular_vector.unit_near, BMSZ.Orbit.Eigenflag.regular_vector.inverse}
+  \leanok
+  \uses{lem:eigenflag_regular_variation}
+  Let $M$ be a regular family of endomorphisms of a
+  finite-dimensional complex vector space. If $M(0)$ is
+  invertible, $M$ stays invertible on a principal neighborhood
+  of zero and $M^{-1}$ is regular there after shrinking.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a fixed basis all entries are regular. So are the
+  determinant and all entries of the adjugate, by their
+  determinant expansions. Intersect the principal neighborhoods
+  where these formulas are defined and the determinant is
+  nonzero. Its reciprocal is regular by interchanging numerator
+  and denominator. The adjugate formula now gives each entry of
+  the inverse. The empty determinant is one, so the assertion
+  includes the zero space.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_inverse_variation}
+  \lean{BMSZ.Orbit.Eigenflag.variation.inverse, BMSZ.Orbit.Eigenflag.inverse_variation, BMSZ.Orbit.Eigenflag.variation.comp}
+  \leanok
+  \uses{lem:eigenflag_regular_inverse}
+  The first variation of $M^{-1}$ at zero is
+  $-M(0)^{-1} M' M(0)^{-1}$. In particular it is $-M'$ when
+  $M(0)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $K$ be the variation of the inverse. On the principal
+  neighborhood above, $MM^{-1}-1$ vanishes. The product rule
+  gives $M' M(0)^{-1}+M(0)K=0$. Multiply on the left by
+  $M(0)^{-1}$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cayley}
+  \lean{BMSZ.Orbit.Eigenflag.unit_equiv, BMSZ.Orbit.Eigenflag.cayley, BMSZ.Orbit.Eigenflag.cayley_zero, BMSZ.Orbit.Eigenflag.cayley_pairing, BMSZ.Orbit.Eigenflag.cayley_form, BMSZ.Orbit.Eigenflag.cayley_unit}
+  \lean{BMSZ.Orbit.Eigenflag.motion, BMSZ.Orbit.Eigenflag.local_point.zero, BMSZ.Orbit.Eigenflag.cayley_variation, BMSZ.Orbit.Eigenflag.motion_zero, BMSZ.Orbit.Eigenflag.motion_variation}
+  \lean{BMSZ.Orbit.Eigenflag.conjugated, BMSZ.Orbit.Eigenflag.motion_regular, BMSZ.Orbit.Eigenflag.motion_isometric, BMSZ.Orbit.Eigenflag.conjugated_equiv, BMSZ.Orbit.Eigenflag.variation.conjugated}
+  \leanok
+  \uses{lem:eigenflag_inverse_variation}
+  Let $d$ be a linear map from a complex parameter space into
+  $\mathfrak g$. On a principal neighborhood of zero,
+  \[
+    g(y)=(1+d(y)/2)(1-d(y)/2)^{-1}
+  \]
+  is a regular isometry with value one and first variation $d$.
+  For any regular family $Y$ the variation of $gYg^{-1}$ is
+  $[d,Y(0)]+Y'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $D=d(y)/2$ the two forms $B((1\pm D)v,(1\pm D)w)$
+  agree since the cross terms sum to zero. Invert $1-D$ near
+  zero. This proves preservation of the form, hence injectivity
+  by nondegeneracy, and invertibility by finite dimension.
+  The two factors of $g$ each contribute $d/2$ by the formula
+  for the inverse differential. In the conjugation formula the
+  final factor contributes $-d$ on the right.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_projected_family}
+  \lean{BMSZ.Orbit.Eigenflag.lifts_directions, BMSZ.Orbit.Eigenflag.moving_matrix, BMSZ.Orbit.Eigenflag.Parameters, BMSZ.Orbit.Eigenflag.lift_directions, BMSZ.Orbit.Eigenflag.moving_matrix_zero}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_shear, BMSZ.Orbit.Eigenflag.moving_matrix_variation, BMSZ.Orbit.Eigenflag.moving_matrix_regular, BMSZ.Orbit.Eigenflag.parameter_shear_injective}
+  \lean{BMSZ.Orbit.Eigenflag.variation.prod, BMSZ.Orbit.Eigenflag.regular_vector.prod, BMSZ.Orbit.Eigenflag.first_variation.of_vector}
+  \lean{BMSZ.Orbit.Eigenflag.projected_family, BMSZ.Orbit.Eigenflag.projected_family_variation}
+  \leanok
+  \uses{lem:eigenflag_cayley,thm:eigenflag_differential}
+  Write $U=[\mathfrak g,x]$. Choose a linear lift
+  $d:U\times\mathbb C\to\mathfrak g$ satisfying
+  $[d(u,s),x]=u$. For any $H$ set
+  \[
+    Y(u,s)=g(u,s)(x+sH)g(u,s)^{-1}.
+  \]
+  This is regular at zero and $Y(0,0)=x$. For any linear
+  projection $p$ onto $U$ the first variation of
+  $(p(Y-x),s)$ is the injective map
+  $(u,s)\mapsto(u+s\,p(H),s)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split the surjection $\mathfrak g\to U$ given by taking
+  the commutator with $x$, then precompose with projection
+  onto $U$. The preceding lemma gives $u+sH$ as the variation
+  of $Y$. Apply $p$ and keep $s$. Equality of the images
+  first gives equality of the scalars, and then equality of
+  the orbit directions.
+\end{proof}

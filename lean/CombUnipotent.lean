@@ -2363,6 +2363,12 @@ import CombUnipotent.Theory.JAMSFlagRelations
 import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
+import CombUnipotent.Theory.JAMSClassicalCoefficients
+import CombUnipotent.Theory.JAMSClassicalSlots
+import CombUnipotent.Theory.JAMSReflectedIntervals
+import CombUnipotent.Theory.JAMSReflectedRows
+import CombUnipotent.Theory.JAMSReflectedSum
+import CombUnipotent.Theory.JAMSWeightSplit
 import CombUnipotent.Theory.JAMSProjectionLaws
 import CombUnipotent.Theory.JAMSUpperEntries
 import CombUnipotent.Theory.JAMSUpperMatrices
@@ -7218,6 +7224,7 @@ import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
+import CombUnipotent.AC.PrincipalFlat
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
