@@ -218,3 +218,11 @@ import CombUnipotent.Orbit.Eigenflag.BoundaryCollapse
 import CombUnipotent.Orbit.Eigenflag.CentralAttainment
 import CombUnipotent.Orbit.Eigenflag.CentralMaximum
 import CombUnipotent.Orbit.Eigenflag.CentralFlags
+import CombUnipotent.Orbit.Eigenflag.PlanePolynomial
+import CombUnipotent.Orbit.Eigenflag.CommonBracket
+import CombUnipotent.Orbit.Eigenflag.BracketForm
+import CombUnipotent.Orbit.Eigenflag.AffineSlice
+import CombUnipotent.Orbit.Eigenflag.FiniteSlice
+import CombUnipotent.Orbit.Eigenflag.CoversFlags
+import CombUnipotent.Orbit.Eigenflag.FlagSlice
+import CombUnipotent.Orbit.Eigenflag.FiniteTopChart

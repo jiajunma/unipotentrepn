@@ -3597,3 +3597,78 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   the assertion about all maxima. The flag count concerns
   distinct points. The local lengths still need to be computed.
 \end{proof}
+
+\subsection{A common chart above a top matrix}
+\label{sec:eigenflag_common_chart}
+
+\begin{lemma}
+  \label{lem:eigenflag_common_bracket}
+  \lean{BMSZ.Orbit.Eigenflag.plane_line.polynomial, BMSZ.Orbit.Eigenflag.plane_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.common_bracket, BMSZ.Orbit.Eigenflag.top_bracket}
+  \lean{BMSZ.Orbit.Eigenflag.bracket_form, BMSZ.Orbit.Eigenflag.bracket_form_degree, BMSZ.Orbit.Eigenflag.bracket_form_eval}
+  \leanok
+  \uses{thm:eigenflag_plucker_reconstruction,thm:eigenflag_count}
+  For a finite set of $\kappa$-planes choose a single tuple
+  $L$ of $\kappa$ covectors whose restriction to each plane
+  is invertible. Evaluation at $L$ is a homogeneous linear
+  polynomial on the space of alternating tensors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a nonzero Plücker representative of each plane.
+  Its value on the variable tuple of tests is a nonzero
+  polynomial by the determinant formula. Their finite product
+  is nonzero, so it does not vanish at some common tuple over
+  $\mathbf C$. Fix this tuple and expand the linear functional
+  on the tensor coordinates.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_reduced_slice}
+  \lean{BMSZ.Orbit.Eigenflag.affine_slice, BMSZ.Orbit.Eigenflag.slice_ring, BMSZ.Orbit.Eigenflag.slice_le, BMSZ.Orbit.Eigenflag.slice_unit, BMSZ.Orbit.Eigenflag.slice_closed, BMSZ.Orbit.Eigenflag.slice_nonzero}
+  \lean{BMSZ.Orbit.Eigenflag.finite_over, BMSZ.Orbit.Eigenflag.projection_slice_iff, BMSZ.Orbit.Eigenflag.finite_affine_slice}
+  \leanok
+  \uses{thm:eigenflag_finite_cone_chart}
+  For a closed cone impose the normalization $h=1$ and
+  take the coordinate ring modulo all polynomials vanishing
+  on that slice. If the hyperplane $h=0$ misses the projective
+  fibre of a point, the slice is finite over a principal
+  neighbourhood of the point and its projection there is
+  the full projective image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The vanishing ideal contains the cone ideal and $h-1$.
+  This proves closedness and allows the degree reduction
+  in Theorem~\ref{thm:eigenflag_finite_cone_chart}.
+  On its principal open, divide any nonzero representative
+  by its value under $h$. Conversely the vertex cannot lie
+  on $h=1$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_finite_top_chart}
+  \lean{BMSZ.Orbit.Eigenflag.covers_flags, BMSZ.Orbit.Eigenflag.covers_flags_iff, BMSZ.Orbit.Eigenflag.covers_top}
+  \lean{BMSZ.Orbit.Eigenflag.flag_slice, BMSZ.Orbit.Eigenflag.flag_ring, BMSZ.Orbit.Eigenflag.flag_slice_iff, BMSZ.Orbit.Eigenflag.flag_slice_project, BMSZ.Orbit.Eigenflag.flag_slice_closed}
+  \lean{BMSZ.Orbit.Eigenflag.finite_flag_chart, BMSZ.Orbit.Eigenflag.finite_top_chart}
+  \leanok
+  \uses{lem:eigenflag_common_bracket,lem:eigenflag_reduced_slice,thm:eigenflag_incidence_image_closed,thm:eigenflag_central_maximum}
+  Let $T$ have the induced columns and $\kappa\ge c'_2$.
+  There is a single tuple $L$ of tests and a polynomial $r$
+  on the base with $r(0,0)=1$ such that above $D(r)$ every
+  incident plane is separated by $L$. The coordinate ring
+  of the normalized incidence $p(L)=1$ is finite over the
+  base after inverting $r$, and its projection there is
+  $Z\cap D(r)$ on complex points.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At the centre the flag count gives at most two choices
+  for positive $\kappa$. For $\kappa=0$ only the zero plane
+  is possible. Choose $L$ by the common bracket lemma.
+  A nonzero representative of a plane vanishes at $L$
+  precisely when the tests fail to separate the plane.
+  Apply the reduced slice lemma to the closed eigenflag cone
+  with $h(p)=p(L)$. It gives both the required neighbourhood
+  and the assertion on the image.
+\end{proof}
