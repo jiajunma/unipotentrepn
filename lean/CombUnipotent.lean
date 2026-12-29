@@ -2538,6 +2538,10 @@ import CombUnipotent.Theory.JAMSVermaMap
 import CombUnipotent.Theory.JAMSVermaPresentation
 import CombUnipotent.Theory.JAMSCompactCoefficient
 import CombUnipotent.Theory.JAMSCompactAction
+import CombUnipotent.Theory.JAMSWeightCoefficients
+import CombUnipotent.Theory.JAMSWeightCoefficientsProofs
+import CombUnipotent.Theory.JAMSWeightCoefficientsIdentities
+import CombUnipotent.Theory.JAMSCompactWeight
 import CombUnipotent.Theory.JAMSCircleLift
 import CombUnipotent.Theory.JAMSCircleLiftProofs
 import CombUnipotent.Theory.JAMSCircleFrequency
