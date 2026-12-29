@@ -8,17 +8,18 @@ namespace BMSZ.Counting.Continuation.AV
 open Module Wall TensorCoordinates
 open scoped Classical
 
-namespace Products
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q}
   {I : Type} {A : I → Fibre D.U} (P : Products T A) (f : T.F) (i : I)
   {n : ℕ} (e : Basis (Fin n) ℂ (T.obj f).V) (w : Fin n → B.Weight)
 
 /-- Only coordinates with index strictly below k are allowed. -/
-def «prefix» (k : ℕ) : Submodule ℂ (P.obj f i).V where
+def Products.prefix (k : ℕ) : Submodule ℂ (P.obj f i).V where
   carrier := {v | ∀ j : Fin n, k ≤ j.val → P.tuple f i e v j = 0}
   zero_mem' j _ := by simp
   add_mem' := fun {v u} hv hu j hj ↦ by rw [map_add,Pi.add_apply,hv j hj,hu j hj,add_zero]
   smul_mem' := fun c _ hv j hj ↦ by rw [map_smul,Pi.smul_apply,hv j hj,smul_zero]
+
+namespace Products
 
 theorem prefix_zero : P.prefix f i e 0 = ⊥ := by
   apply eq_bot_iff.mpr

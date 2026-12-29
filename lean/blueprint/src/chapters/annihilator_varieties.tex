@@ -3867,3 +3867,70 @@
   layers and along the given composition series, starting
   in both cases with the zero subspace.
 \end{proof}
+
+\begin{lemma}[Injectivity of the formal character]
+  \label{lem:av_character_faithful}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.finite_factor, BMSZ.Counting.Continuation.AV.Standards.head_occurs, BMSZ.Counting.Continuation.AV.Standards.simple_discrete, BMSZ.Counting.Continuation.AV.Standards.top_value, BMSZ.Counting.Continuation.AV.Standards.vanishes_below, BMSZ.Counting.Continuation.AV.Standards.faithful_character}
+  \leanok
+  \uses{thm:av_all_weights,thm:av_verma_pbw,lem:av_verma_profile}
+  In each supplied Verma system the simple objects have a
+  weight basis with finite multiplicities. The formal character
+  on the complexified Grothendieck group is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every simple class occurs in a Verma series. Weight projection
+  bounds its multiplicities by the finite Verma multiplicities.
+  In a putative finite linear relation choose a highest weight
+  maximizing the real part at the positive Cartan element.
+  The corresponding character takes value one there and every
+  other term vanishes, even when more than one weight gives
+  the maximum.
+\end{proof}
+
+\begin{theorem}[Tensor identity for all complex parameters]
+  \label{thm:av_tensor_identity}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.translations, BMSZ.Counting.Continuation.AV.Flag.Roots.shifts, BMSZ.Counting.Continuation.AV.Flag.Roots.shifts_single, BMSZ.Counting.Continuation.AV.Flag.Roots.shifts_sum, BMSZ.Counting.Continuation.AV.Standards.normalized_shifts, BMSZ.Counting.Continuation.AV.Standards.character_irr, BMSZ.Counting.Continuation.AV.Standards.tensor_character, BMSZ.Counting.Continuation.AV.Standards.shifted_profile, BMSZ.Counting.Continuation.AV.Standards.tensor_identity}
+  \leanok
+  \uses{prop:av_tensor_layers,lem:av_character_faithful,lem:av_verma_profile}
+  Tensor product on the Grothendieck group translates the
+  character by the actual weights of the finite factor.
+  Thus $[F]\cdot[M(\nu)]=\sum_{\beta}[M(\nu+\beta)]$
+  for all $\nu$, with multiplicities and the same
+  Harish-Chandra shift on both sides.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Act on arbitrary functions on weights by the group algebra
+  of the allowed lattice. Evaluation at $\mu$ after translation
+  by $\beta$ reads the original value at $\mu-\beta$.
+  The comparison of filtrations gives the intertwining relation
+  on the simple basis. Extend linearly and use the partition
+  formula on the Verma classes. The two multiplicities count
+  partitions of the same element $\nu+\beta-\mu$. Injectivity
+  removes the character map.
+\end{proof}
+
+\begin{theorem}[The character algebra and coherent Verma families]
+  \label{thm:av_coherence}
+  \lean{BMSZ.Counting.Continuation.AV.descend_generator, BMSZ.Counting.Continuation.AV.action_descent, BMSZ.Counting.Continuation.AV.Standards.module_law, BMSZ.Counting.Continuation.AV.Standards.verma_coherent, BMSZ.Counting.Continuation.AV.Standards.triangular_centre, BMSZ.Counting.Continuation.AV.Standards.highest_characters, BMSZ.Counting.Continuation.AV.Standards.verma_basis, BMSZ.Counting.Continuation.AV.Standards.evaluate_regular}
+  \leanok
+  \uses{thm:av_tensor_identity,thm:av_verma_families,thm:av_all_weights,thm:av_root_geometry}
+  For each supplied system the tensor operators descend to
+  the character algebra. Under the centre orbit criterion the
+  Verma functions are coherent. The centre theorem alone yields
+  the three highest weight character inputs. With the
+  virtual orbit characters we obtain the basis of (3.4)
+  and bijectivity of evaluation at every regular parameter.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The image of the injective character map is stable under
+  the generating characters. Close under addition, products
+  and scalars. Each resulting operator pulls back uniquely
+  and all algebra identities follow after applying the
+  character map. Use finite character invariance and the
+  tensor identity for the coherent equations. Apply the
+  preceding classification and triangularity results and the
+  regular evaluation argument.
+\end{proof}
