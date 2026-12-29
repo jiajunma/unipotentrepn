@@ -895,3 +895,155 @@ of $E\widehat\otimes W$ onto the full lift.
   topologies unchanged. Compose with the isomorphism realizing
   the current row on the chosen normalized model.
 \end{proof}
+
+\subsection{The integral quotient on an extended painting}
+
+\begin{lemma}[Orders after deletion]
+  \label{lem:st_step_margin}
+  \lean{BMSZ.Howe.SmoothTower.order, BMSZ.Howe.SmoothTower.order_cons, BMSZ.Howe.SmoothTower.successive}
+  \lean{BMSZ.Howe.SmoothTower.next_order, BMSZ.Howe.SmoothTower.step_range, BMSZ.Howe.SmoothTower.step_margin}
+  \uses{thm:induction_margin,thm:st_rows}
+  \leanok
+  Give the empty row order zero and every nonempty painting the
+  order $d'_\tau-\nu_s$. The order at the tail meets the growth
+  hypotheses of the next step. With first two lengths $x\ge y>0$
+  the margin is $D=x-y+\delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the three dimensions from the painting and its first two
+  deletions, including the shifts of the corresponding groups.
+  Sortedness and positivity give the hypotheses of the actual
+  row formula. For a single row use the last-step calculation
+  with a rank-zero source.
+\end{proof}
+
+\begin{theorem}[Integral projection and propagation of estimates]
+  \label{thm:st_step_analytic}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel, BMSZ.Howe.SmoothTower.IntegralModel.dual, BMSZ.Howe.SmoothTower.IntegralModel.left}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.right, BMSZ.Howe.SmoothTower.IntegralModel.smooth, BMSZ.Howe.SmoothTower.IntegralModel.pairing}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.projects, BMSZ.Howe.SmoothTower.IntegralModel.projection, BMSZ.Howe.SmoothTower.IntegralModel.projection_open}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.projection_onto, BMSZ.Howe.SmoothTower.IntegralModel.projection_class, BMSZ.Howe.SmoothTower.IntegralModel.projection_equivariant}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.quotient, BMSZ.Howe.SmoothTower.IntegralModel.InputBound, BMSZ.Howe.SmoothTower.IntegralModel.over}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.margin, BMSZ.Howe.SmoothTower.IntegralModel.reduced_bound, BMSZ.Howe.SmoothTower.IntegralModel.exists_bound}
+  \lean{BMSZ.Howe.SmoothTower.form_iff, BMSZ.Howe.SmoothTower.IntegralModel.compare, BMSZ.Howe.SmoothTower.IntegralModel.hasOrder}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.unitary}
+  \uses{lem:st_step_margin,prop:native_integral_radicals,thm:theta_integral_comparison,lem:estimate_positive}
+  \leanok
+  Let $X$ be a smooth Casselman--Wallach representation of the
+  source group, with the coefficient bound of the tail. For every
+  normalized pair and every Haar measure there is a smooth dual
+  pairing with this bound for which the integral of (6.8) converges.
+  Every realization of the integral lift on this $X$ has a smooth
+  contragredient, is a continuous open quotient of the full lift
+  and has order $d'_\tau-\nu_s$. If $X$ is unitarizable, so is
+  this quotient.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a pairing witnessing the bound and use the strict
+  overconvergence inequalities. On the quotient by the left
+  radical the reduced pairing gives the smooth duality. The
+  projection takes the class of $z$ to its class modulo the
+  radical. When the source has rank zero apply compact decay.
+  Otherwise $D\ge\delta$ and the loss in the corrected estimate
+  $N'-\nu-L(D)$ is zero. Apply positivity for the same lift.
+  Transport the order and the positive form to other choices
+  using the equivalence commuting with the two projections.
+\end{proof}
+
+\begin{theorem}[Two different integral tests]
+  \label{thm:st_step_tests}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.genuine, BMSZ.Howe.SmoothTower.IntegralModel.prior_nonzero, BMSZ.Howe.SmoothTower.IntegralModel.simple}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.simple_iff, BMSZ.Howe.SmoothTower.IntegralModel.difference_le, BMSZ.Howe.SmoothTower.IntegralModel.injective_iff}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.radical_iff, BMSZ.Howe.SmoothTower.IntegralModel.detects_iff, BMSZ.Howe.SmoothTower.IntegralModel.pure_iff}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.nonzero_iff, BMSZ.Howe.SmoothTower.onto_injective, BMSZ.Howe.SmoothTower.match_of_quotient}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.identification, BMSZ.Howe.SmoothTower.IntegralModel.identifies_class, BMSZ.Howe.SmoothTower.IntegralModel.full_simple_iff}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.full_unitary_iff}
+  \uses{thm:st_step_analytic,thm:st_maximal}
+  \leanok
+  Write $N$ for the closed source differences and $B$ for the
+  integral form. The integral lift is genuine. It is nonzero
+  precisely when for some $x,u,y,v$,
+  \[
+    B(x\otimes u,y\otimes v)
+      =\int J(X(k)x,y)\,\omega(1,k)_{u,v}\,dk\ne 0 .
+  \]
+  The full-to-integral projection is injective precisely when for
+  every completed tensor $z\notin N$ there exist $y,v$ with
+  $B(z,y\otimes v)\ne 0$. For a simple source and a nonzero
+  unitarizable integral quotient the latter test is equivalent
+  both to simplicity and to unitarizability of the full lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The covering action descends through the surjection. Use
+  continuity in the right argument to test radical membership on
+  pure tensors. If all pure left classes vanish the whole quotient
+  map vanishes by density. Injectivity asks that the left radical
+  equal $N$, which gives the second test. For a simple source,
+  smooth Howe duality gives simplicity of the nonzero positive
+  quotient. A simple full lift maps injectively onto it, and a
+  positive full lift is simple by the same Howe argument. Conversely
+  an injective projection is a topological isomorphism.
+\end{proof}
+
+\begin{theorem}[Twisted projection on the chosen representation]
+  \label{thm:st_step_twisted}
+  \lean{BMSZ.Howe.SmoothTower.simple_twist, BMSZ.Howe.SmoothTower.unitary_twist, BMSZ.Howe.SmoothTower.quotient_twist}
+  \lean{BMSZ.Howe.SmoothTower.beforeAction, BMSZ.Howe.SmoothTower.StepData, BMSZ.Howe.SmoothTower.afterIntegral}
+  \lean{BMSZ.Howe.SmoothTower.step_exists, BMSZ.Howe.SmoothTower.step_smooth, BMSZ.Howe.SmoothTower.step_genuine}
+  \lean{BMSZ.Howe.SmoothTower.step_order, BMSZ.Howe.SmoothTower.step_unitary, BMSZ.Howe.SmoothTower.step_simple}
+  \lean{BMSZ.Howe.SmoothTower.step_quotient, BMSZ.Howe.SmoothTower.row_integral_quotient, BMSZ.Howe.SmoothTower.rowToIntegral}
+  \lean{BMSZ.Howe.SmoothTower.rowToIntegral_class, BMSZ.Howe.SmoothTower.rowToIntegral_onto, BMSZ.Howe.SmoothTower.rowToIntegral_open}
+  \lean{BMSZ.Howe.SmoothTower.rowToIntegral_equivariant, BMSZ.Howe.SmoothTower.rowToIntegral_injective, BMSZ.Howe.SmoothTower.rowToIntegral_quotient}
+  \lean{BMSZ.Howe.SmoothTower.rowIdentification, BMSZ.Howe.SmoothTower.row_simple_iff, BMSZ.Howe.SmoothTower.same_iff}
+  \lean{BMSZ.Howe.SmoothTower.row_unitary_iff}
+  \uses{thm:st_row_projection,cor:st_quotient_rows,thm:st_step_analytic,thm:st_step_tests}
+  \leanok
+  Apply the prescribed character before integration and the
+  prescribed target character afterwards. The conclusions on
+  smoothness, genuineness, the order and positivity hold for the
+  twisted quotient. The quotient of any preceding full row gives
+  a surjection from the next full row onto this integral lift.
+  For a realization $X$ of the preceding full row the resulting
+  map takes the full row projection of $z$ to the integral class
+  of $z$. For a simple integral output this map is injective
+  exactly when the full row is simple, equivalently when the two
+  outputs are isomorphic.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The unitary twists preserve the bound, positive forms, simple
+  objects and quotients. The target character is trivial on the
+  covering kernel. Compose the lifted quotient with the integral
+  projection. In the case of an equivalent predecessor use the
+  inverse of the chosen full-row equivalence. This gives the
+  formula, and the criterion follows from the closed invariant
+  kernel of the resulting open surjection.
+\end{proof}
+
+\begin{corollary}[All two-row paintings]
+  \label{cor:st_step_two}
+  \lean{BMSZ.Howe.SmoothTower.prior_simple, BMSZ.Howe.SmoothTower.prior_unitary, BMSZ.Howe.SmoothTower.prior_order}
+  \lean{BMSZ.Howe.SmoothTower.row_exists, BMSZ.Howe.SmoothTower.row_integral, BMSZ.Howe.SmoothTower.two_exists}
+  \lean{BMSZ.Howe.SmoothTower.two_rows, BMSZ.Howe.SmoothTower.two_nonzero, BMSZ.Howe.SmoothTower.two_agreement}
+  \lean{BMSZ.Howe.SmoothTower.two_full_order}
+  \uses{thm:st_first_row,thm:st_step_twisted}
+  \leanok
+  For any two-row painting, including equal lengths, and every
+  normalized pair and Haar measure, the twisted integral lift of
+  the first step exists. It is smooth, genuine, unitarizable,
+  of the required order and either zero or simple. It is simple
+  precisely when the first integral test succeeds. In that case
+  the second test is equivalent to simplicity of the full second
+  row, to its unitarizability and to its agreement with the integral
+  quotient. Under injectivity the full row inherits the same order.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Identify the group after deletion with the actual source, then
+  apply Theorem~\ref{thm:st_first_row} to the tail. This supplies
+  all the hypotheses on the predecessor in
+  Theorems~\ref{thm:st_step_analytic}--\ref{thm:st_step_twisted}.
+\end{proof}

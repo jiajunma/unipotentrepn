@@ -273,6 +273,19 @@ same properties. This supplies the preceding quotient map when
 comparing successive full and integral lifts. See [#184](https://github.com/jiajunma/unipotentrepn/issues/184)
 and [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
 
+## Integral steps on smooth rows
+
+The [actual margins](../../CombUnipotent/Howe/StepRange.lean)
+include equal lengths. For [any choice of the smooth dual](../../CombUnipotent/Howe/StepPositive.lean)
+the outputs have the predicted coefficient order, and are
+unitarizable for unitary input. The [twisted map](../../CombUnipotent/Howe/StepComparison.lean)
+is evaluated on every completed tensor. The [two tests](../../CombUnipotent/Howe/StepTest.lean)
+distinguish a nonzero integral on pure tensors from detection of
+every nonzero full class. For [two rows](../../CombUnipotent/Howe/StepTwo.lean)
+the predecessor is simple and unitarizable with the required
+bound. The tests remain separate obligations for the full
+simplicity assertion of Theorem 10.9. See [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
