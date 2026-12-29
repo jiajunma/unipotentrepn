@@ -2911,6 +2911,12 @@ import CombUnipotent.Annihilator.BorelSign
 import CombUnipotent.Annihilator.WeightTwo
 import CombUnipotent.Annihilator.RootLine
 import CombUnipotent.Annihilator.CorootUnique
+import CombUnipotent.Annihilator.WallSystem
+import CombUnipotent.Annihilator.WallExtreme
+import CombUnipotent.Annihilator.WallGeneration
+import CombUnipotent.Annihilator.WallSimple
+import CombUnipotent.Annihilator.WallDescent
+import CombUnipotent.Annihilator.WallGenerators
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.OrbitElimination
