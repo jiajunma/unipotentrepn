@@ -2358,6 +2358,10 @@ import CombUnipotent.Theory.JAMSUnitaryPhase
 import CombUnipotent.Theory.JAMSUnitaryProjection
 import CombUnipotent.Theory.JAMSUnitarySpans
 import CombUnipotent.Theory.JAMSWeakDerivative
+import CombUnipotent.Theory.JAMSPathCategory
+import CombUnipotent.Theory.JAMSPathExistence
+import CombUnipotent.Theory.JAMSPathIdentities
+import CombUnipotent.Theory.JAMSPathOperator
 import CombUnipotent.Theory.JAMSLinearAnnihilator
 import CombUnipotent.Theory.JAMSLinearMaximal
 import CombUnipotent.Theory.JAMSSpecialCriterion
@@ -2383,6 +2387,13 @@ import CombUnipotent.Theory.JAMSNeutralFunctional
 import CombUnipotent.Theory.JAMSNeutralRecovery
 import CombUnipotent.Theory.JAMSSignatureShift
 import CombUnipotent.Theory.JAMSSignatureSizes
+import CombUnipotent.Theory.JAMSAdaptedExistence
+import CombUnipotent.Theory.JAMSAdaptedForm
+import CombUnipotent.Theory.JAMSAdaptedSymmetry
+import CombUnipotent.Theory.JAMSAdaptedTranspose
+import CombUnipotent.Theory.JAMSBilinearIdentification
+import CombUnipotent.Theory.JAMSFormComparison
+import CombUnipotent.Theory.JAMSMatrixFormSwap
 import CombUnipotent.Theory.JAMSWeightSplit
 import CombUnipotent.Theory.JAMSEarlierProbe
 import CombUnipotent.Theory.JAMSEntryRepresentative
@@ -7390,6 +7401,7 @@ import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
+import CombUnipotent.AC.TargetOpens
 import CombUnipotent.AC.PrincipalFlat
 import CombUnipotent.AC.SourceFlat
 import CombUnipotent.AC.GraphCokernel
