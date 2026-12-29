@@ -94,6 +94,113 @@ space. It also proves the dimension test used in [BMSZb, (2.12)].
   $D^*$ the choice of orientation is a separate condition.
 \end{proof}
 
+\section{Split signatures and the Siegel plane}
+
+\begin{lemma}[The pair of maximal isotropic subspaces in JAMS, p.~35]
+  \label{lem:split_maximal}
+  \lean{BMSZ.Orbit.Isotropic.opposite, BMSZ.Orbit.Isotropic.maximal_iff, BMSZ.Orbit.Isotropic.exists_maximal, BMSZ.Orbit.Isotropic.maximal_partner, BMSZ.Orbit.Isotropic.maximal_transitive}
+  \lean{BMSZ.Theory.SiegelSeed.matched_row, BMSZ.Theory.SiegelSeed.compact_conjugate}
+  \leanok
+  Let $X$ be maximal under inclusion among the complex $J$-stable
+  totally isotropic subspaces. Such an $X$ exists, and $Y=LX$ is
+  another such subspace. All the pairs $(X,Y)$ are conjugate by the
+  compact subgroup of the given group, including on a cover.
+\end{lemma}
+\begin{proof}
+  \uses{thm:real_flags, lem:cartan_opposite, prop:real_transitive, def:cartan_match}
+  \leanok
+  Write $m=\min(p,q)$. The greatest allowed dimension is $m$
+  when $J^2=1$ and $2\lfloor m/2\rfloor$ when $J^2=-1$.
+  The extension assertion of Theorem~\ref{thm:real_flags} shows that
+  an inclusion-maximal subspace has that dimension. Conversely a
+  subspace of that dimension has no proper isotropic extension.
+  The Cartan opposite is isotropic and has the same dimension.
+  Proposition~\ref{prop:real_transitive} carries one $X$ to any
+  other by a compact isometry. The isometry commutes with $L$,
+  so it carries the opposite along with $X$. Any lift belongs to
+  the inverse image of the compact subgroup.
+\end{proof}
+
+\begin{proposition}[Split signatures, JAMS Definition 6.6, p.~35]
+  \label{prop:split_6_6}
+  \lean{BMSZ.Orbit.Isotropic.complement_iff_half, BMSZ.Orbit.Isotropic.complement_iff_no_middle, BMSZ.Orbit.Isotropic.maximal_of_complement, BMSZ.Orbit.Isotropic.complement_iff_signature, BMSZ.Orbit.Isotropic.zero}
+  \lean{BMSZ.Theory.SiegelSeed.Split, BMSZ.Theory.SiegelSeed.maximal_rank, BMSZ.Theory.SiegelSeed.residual_rank, BMSZ.Theory.SiegelSeed.complement_iff}
+  \lean{BMSZ.Theory.SiegelSeed.split_iff_no_zero_weights, BMSZ.Theory.SiegelSeed.split_at, BMSZ.Theory.SiegelSeed.split_iff_grades, BMSZ.Theory.SiegelSeed.definition_6_6}
+  \leanok
+  For any maximal $X$ as above, $V=X\oplus LX$ if and only if
+  $p=q$ and, when $J^2=-1$, $p$ is even. Equivalently the defining
+  space has no zero restricted weights. In the six types the criterion is
+  \[
+    \begin{array}{c|c}
+      B & \text{never}\\
+      D & p=q\\
+      C,\ \widetilde C & \text{always}\\
+      C^* & p=q\\
+      D^* & p\ \text{even}.
+    \end{array}
+  \]
+  In $C^*$ both grade dimensions are already even. In $D^*$ they
+  are equal. The zero space is split.
+\end{proposition}
+\begin{proof}
+  \uses{lem:split_maximal, lem:cartan_opposite, lem:root_multiplicities}
+  \leanok
+  Positivity gives $X\cap LX=0$. Thus the sum is all of $V$
+  precisely when $2\dim X=p+q$. A subspace satisfying this
+  equality is automatically maximal. Substituting the dimension
+  from Lemma~\ref{lem:split_maximal} gives the criterion.
+  Indeed $\dim X$ is the real rank times the multiplicity of one
+  signed nonzero weight. Hence the residual dimension
+  $p+q-2\dim X$ equals the multiplicity of the zero weight. For
+  $\mathrm{O}^*(2n)$ this residual dimension is $2(n\bmod 2)$.
+\end{proof}
+
+\begin{lemma}[The two summands with their original operators]
+  \label{lem:split_coordinates}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.isotropic, BMSZ.Theory.SiegelSeed.Frame.maximal, BMSZ.Theory.SiegelSeed.frameEquiv, BMSZ.Theory.SiegelSeed.split_iff_frame}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.coordinates, BMSZ.Theory.SiegelSeed.Frame.coordinates_apply, BMSZ.Theory.SiegelSeed.Frame.coordinates_J, BMSZ.Theory.SiegelSeed.Frame.coordinates_L, BMSZ.Theory.SiegelSeed.Frame.coordinates_B, BMSZ.Theory.SiegelSeed.Frame.coordinates_h}
+  \leanok
+  In the split case $F(x,y)=x+Ly$ identifies $X\times X$ with $V$.
+  With $L^2=d$ and $B(v,u)=\epsilon B(u,v)$, we have
+  \[
+    JF(x,y)=F(Jx,Jy),\qquad LF(x,y)=F(dy,x),
+  \]
+  \[
+    B(F(x,y),F(z,w))=B(x,Lw)+\epsilon B(z,Ly),\qquad
+    h(F(x,y),F(z,w))=h(x,z)+h(y,w).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{prop:split_6_6, lem:sg_seed_real, prop:real_transitive}
+  \leanok
+  The sum decomposition gives surjectivity and the dimensions agree.
+  The operator identities use $JL=LJ$ and $L^2=d$. For $B$, the
+  terms on each individual summand vanish. For $h$, the two
+  summands are perpendicular and $L$ is an isometry.
+\end{proof}
+
+\begin{proposition}[Identification with the inducing plane]
+  \label{prop:split_inducing_plane}
+  \lean{BMSZ.Theory.SiegelSeed.Frame.stabilizer, BMSZ.Theory.SiegelSeed.Frame.action, BMSZ.Theory.SiegelSeed.Frame.action_apply, BMSZ.Theory.SiegelSeed.Frame.plane, BMSZ.Theory.SiegelSeed.Frame.plane_det}
+  \lean{BMSZ.Theory.SiegelSeed.plane_at, BMSZ.Theory.SiegelSeed.split_iff_plane, BMSZ.Theory.SiegelSeed.zero_plane, BMSZ.Theory.SiegelSeed.recover_plane, BMSZ.Theory.SiegelSeed.planeEquiv, BMSZ.Theory.SiegelSeed.planeEquiv_X}
+  \leanok
+  The inducing planes of Definition~\ref{def:sg_length_scalar} are
+  in bijection with maximal $J$-stable totally isotropic subspaces
+  $X$ satisfying $V=X\oplus LX$. For any prescribed maximal $X$
+  there is such a plane exactly in the split case. At dimension zero
+  both subspaces vanish and the stabilizer is the entire group.
+\end{proposition}
+\begin{proof}
+  \uses{prop:split_6_6, lem:split_coordinates, def:sg_length_scalar}
+  \leanok
+  Take the full stabilizer of $X$ in the given group and restrict
+  its defining action to $X$. Its complex determinant is the
+  required character. Conversely forgetting the stabilizer and
+  character leaves the same $X$. Rebuilding them recovers the
+  subgroup by pointwise membership and the character by equality
+  on every group element. This gives both inverse identities.
+\end{proof}
+
 \section{The actual stabilizer}
 
 \begin{proposition}[Witt coordinates for (A.2)]
