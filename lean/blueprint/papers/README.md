@@ -16,8 +16,8 @@ Both tables use the same 285 identifiers in source order. The following counts c
 |Paper|P|E|H|F|S|N|Y|T|X|Total|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |A|59|8|38|2|0|0|3|0|1|111|
-|C|18|0|46|11|2|0|12|1|2|92|
-|Total|77|8|84|13|2|0|15|1|3|203|
+|C|18|0|46|11|2|0|13|1|1|92|
+|Total|77|8|84|13|2|0|16|1|2|203|
 
 [Coherent continuation and annihilator varieties](../../../papers/BMSZ_annihilator_varieties.pdf) gives a short argument for the real comparison and the one-ideal bound, with a proposed orbit comparison by orbital varieties. The [source](../../../papers/BMSZ_annihilator_varieties.tex) links the Lean proofs and open inputs for Counting §§3–5 and JAMS 3.6.
 

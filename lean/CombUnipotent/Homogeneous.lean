@@ -117,3 +117,11 @@ import CombUnipotent.Homogeneous.SimpleBundle
 import CombUnipotent.Homogeneous.SimpleTransport
 import CombUnipotent.Homogeneous.KernelSign
 import CombUnipotent.Homogeneous.GenuineBundle
+import CombUnipotent.Homogeneous.SquareAtOne
+import CombUnipotent.Homogeneous.CurvePolynomial
+import CombUnipotent.Homogeneous.CoverCurve
+import CombUnipotent.Homogeneous.CoverLine
+import CombUnipotent.Homogeneous.HalfCharacter
+import CombUnipotent.Homogeneous.HalfTrace
+import CombUnipotent.Homogeneous.AdmissibleBundle
+import CombUnipotent.Homogeneous.AdmissibleTransport
