@@ -3279,3 +3279,69 @@
   height bound and the direct generation theorem in the
   dimension and first term comparisons.
 \end{proof}
+
+\begin{lemma}[Characters of the Borel]
+  \label{lem:av_borel_weight}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.restrictAction, BMSZ.Counting.Continuation.AV.Flag.commutator_action, BMSZ.Counting.Continuation.AV.Flag.borel_eigen, BMSZ.Counting.Continuation.AV.Flag.borelCartan, BMSZ.Counting.Continuation.AV.Flag.character, BMSZ.Counting.Continuation.AV.Flag.eigen_character}
+  \leanok
+  \uses{def:av_highest,lem:av_wall_coroot}
+  Every nonzero locally Borel-finite representation has a common
+  Borel eigenvector. Its eigencharacter is the restriction to
+  the Cartan composed with the given projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lie's theorem on a finite-dimensional stable subspace.
+  The eigencharacter kills brackets. Subtract its composite
+  with the projection and inclusion. The difference kills
+  brackets and vanishes on the Cartan, which is the generalized
+  zero space. If $\alpha(H)\ne 0$, applying this difference to
+  $(\operatorname{ad}(H)-\alpha(H))^n x$ multiplies its value
+  by $(-\alpha(H))^n$. Hence it vanishes on every other
+  generalized weight space as well.
+\end{proof}
+
+\begin{lemma}[Uniqueness by scalar projection]
+  \label{lem:av_unique_head}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.generates, BMSZ.Counting.Continuation.AV.PBW.cyclic_equivalent, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.top_scalar, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_le, BMSZ.Counting.Continuation.AV.Flag.Roots.unique_quotient}
+  \leanok
+  \uses{lem:av_borel_weight,thm:av_direct_generation,thm:av_absolute_height,lem:av_weight_layer,lem:av_head_sum}
+  Every simple locally Borel-finite module is a simple highest
+  weight quotient. Two simple quotients of the same Verma
+  presentation are isomorphic.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero vector in a simple module is cyclic. Given $u\in U$,
+  project $u$ applied to the universal highest vector to its top
+  weight by an element $p\in U$ fixing that weight in every
+  module. The top space is a line, so $pu$ acts on each highest
+  vector by the same scalar. If an element kills one generator
+  and has nonzero image on the other, multiply on the left to
+  return the second image to its generator. Scalar projection
+  now gives both zero and one. The kernels of the two cyclic
+  presentations coincide, giving the isomorphism.
+\end{proof}
+
+\begin{theorem}[Classification for a given Verma system]
+  \label{thm:av_all_weights}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.label_surjective, BMSZ.Counting.Continuation.AV.Standards.classification_all, BMSZ.Counting.Continuation.AV.Standards.triangular_of_centre, BMSZ.Counting.Continuation.AV.Standards.standard_basis, BMSZ.Counting.Continuation.AV.Standards.regularSimples, BMSZ.Counting.Continuation.AV.Standards.regularSimples_apply}
+  \leanok
+  \uses{lem:av_unique_head,prop:av_ordered,thm:av_verma_families}
+  The simple labels are bijective on all normalized weights
+  and carry the character of any given normalized central
+  system (\#34). With root geometry and the orbit criterion,
+  $w\mapsto [L(w\nu)]$ gives a basis of the full central
+  block at a regular $\nu$. Finiteness of $W$ and the centre theorem give
+  triangularity. The Verma basis in (3.4) thus requires only
+  the specified root and centre inputs, the orbit characters
+  and the tensor identity for the given products.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Existence and uniqueness give surjectivity. The order on
+  weights gives injectivity. Central scalars descend to the
+  head. Restrict the simple basis using the orbit criterion
+  and freeness at a regular weight. Apply the ordering theorem to the composition factors
+  and substitute these results into regular evaluation.
+\end{proof}
