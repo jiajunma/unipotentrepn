@@ -2509,6 +2509,51 @@
   every primitive ideal has such a witness remains open.
 \end{proof}
 
+\begin{lemma}[Extracting a primitive ideal from a filtration]
+  \label{lem:av_primitive_layer}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.prime_element, BMSZ.Counting.Continuation.AV.Composition.factor_intersection, BMSZ.Counting.Continuation.AV.Composition.factor_contains, BMSZ.Counting.Continuation.AV.Composition.primitive_layer}
+  \leanok
+  Let $M$ be a module over a complex algebra, $V$ a submodule with a
+  finite simple filtration and $W$ any submodule of $M$. Let $J$ be
+  the annihilator of a simple module. Suppose $JM\subseteq W$ and
+  every element carrying $V$ into $W$ belongs to $J$. Then some
+  filtration factor of $V$ has annihilator $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The zero module cannot satisfy the test. Remove the last factor
+  if the test still holds for its predecessor $U$. Otherwise take
+  $r\notin J$ with $rU\subseteq W$. The image of $V\cap W$ in
+  $V/U$ must vanish, since a nonzero image generates that factor
+  and would force $rV\subseteq W$. Hence $J$ kills the factor.
+  If $a$ kills it, then $rba\in J$ for every $b$. Acting on the
+  simple witness of $J$, a nonzero image of $a$ would generate
+  the witness and force $r\in J$. Thus $a\in J$.
+\end{proof}
+
+\begin{proposition}[The Verma quotient test for a primitive ideal]
+  \label{prop:av_verma_ideal_test}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.idealImage, BMSZ.Counting.Continuation.AV.Composition.ideal_apply, BMSZ.Counting.Continuation.AV.Composition.ideal_stable, BMSZ.Counting.Continuation.AV.Composition.ideal_to_kernel, BMSZ.Counting.Continuation.AV.Standards.ideal_of_verma_quotient, BMSZ.Counting.Continuation.AV.Standards.head_ideal_test, BMSZ.Counting.Continuation.AV.Standards.ideal_iff_verma_quotient}
+  \leanok
+  \uses{lem:av_primitive_layer,thm:av_centre_theorem,thm:av_duflo_criterion}
+  For a primitive ideal $J$ at $\chi(\nu)$, the existence of a Weyl
+  representative with annihilator $J$ is equivalent to the existence
+  of a shifted weight $\eta$ for which every element sending
+  $M(\eta)$ into $JM(\eta)$ belongs to $J$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the span of the ideal action as $W$ in the preceding lemma.
+  The composition series of the Verma module gives a label and the
+  centre identifies its orbit. Conversely take the weight of the
+  simple head with annihilator $J$. The maps on the two cyclic
+  generators induce the quotient since the relations of the first
+  generator kill the second. The span of the ideal action maps to
+  zero there. An element satisfying the test therefore kills the head.
+  The existence of a suitable Verma quotient for arbitrary $J$ is
+  still required in Issue 72.
+\end{proof}
+
 \begin{proposition}[The surviving Weyl representative for real pairs]
   \label{prop:av_duflo_real}
   \lean{BMSZ.Counting.Continuation.AV.ann_quotient_finite, BMSZ.Counting.Continuation.AV.finite_iff_ann_quotient, BMSZ.Counting.Continuation.AV.Standards.real_borel_iff, BMSZ.Counting.Continuation.AV.Standards.finite_live, BMSZ.Counting.Continuation.AV.Standards.finite_real_live, BMSZ.Counting.Continuation.AV.Standards.abelian_real_live}
