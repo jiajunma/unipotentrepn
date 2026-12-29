@@ -79,6 +79,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | HW8 | 3a95543bae | 1 | 7 | Coefficient extraction, multiplication and exact quadratic generation in every even degree under the polar and rotation hypotheses (#61). Fresh job 4883888, request e15ce16e079e48e7adb6cea6abf017d7. |
 | HW9 | 3a95543bae | 8 | 55 | Classical compact polar factorization, real and complex spans, right invariant inner product and invariant generation for unital adjoint preserving actions (#62). The Hom actions and the quadratic centralizers remain. Fresh job 4883888, request 5db7093d77bc4f0d8e64b4c8f57296cd. |
 | HW10 | 483fbd1677 | 4 | 24 | Joint factorization and descent of native closure, simple head for a nonzero full lift and positive irreducibility under columns with no extra length input (#26, #27, #66). Recheck Joint after Descent and Finite after NativeClosure changed. Fresh job 4884056, request c95e4583db66403987875fb641951162. |
+| HW11 | db7e8bd3e4 | 10 | 48 | Both compact actions on the classical Hom space, rectangular centralizers, commutation on either phase and exact equality of the pure invariant quadratics with the opposite noncompact symbols (#62). The operator comparison belongs to #63. Fresh job 4884039, request 0c428ba2b6424f4b865ca147d3803898. |
 | R108 | 32ac3f5 | 1 | 5 | JAMS 6.10. |
 | R109 | 26165ec | 1 | 2 | Definition 6.9 and the first integral quotient. |
 | R110 | 8a324bf | 1 | 4 | Joint convergence and the second quotient. |
