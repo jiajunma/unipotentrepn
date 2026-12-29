@@ -993,10 +993,10 @@ string. In the transposed diagram $\mu$ it is a column.
 
 \begin{lemma}[Restrictions of a triple to its two parity summands]
   \label{lem:dual_restricted}
-  \lean{BMSZ.Counting.DualGroup.parity_stable, BMSZ.Counting.DualGroup.skew_restrict, BMSZ.Counting.DualGroup.restricted_bracket, BMSZ.Counting.DualGroup.restricted_weight}
+  \lean{BMSZ.Counting.DualGroup.skew_restrict, BMSZ.Counting.DualGroup.restricted_bracket, BMSZ.Counting.DualGroup.restricted_weight}
   \lean{BMSZ.Counting.DualGroup.parityModel, BMSZ.Counting.DualGroup.onBlock, BMSZ.Counting.DualGroup.blockTriple, BMSZ.Counting.DualGroup.blockTriple_H}
   \leanok
-  \uses{prop:dual_summands}
+  \uses{prop:dual_summands,prop:neutral_parity_sums}
   Both parity summands are stable under all three operators.
   Fix a block family with the same kind of bilinear form and
   the prescribed block dimension, with even rank in the
@@ -1045,6 +1045,44 @@ string. In the transposed diagram $\mu$ it is a column.
   adjoint action. Cancel the common scalar and apply
   Lemma~\ref{lem:dual_cartan_conjugacy}. In the linear case the
   concatenation of the eigenbases has the appended list.
+\end{proof}
+
+\begin{lemma}[Simultaneous representatives with prescribed block orientations]
+  \label{lem:dual_simultaneous}
+  \lean{BMSZ.Counting.DualGroup.CartanFrame.Oriented, BMSZ.Counting.DualGroup.CartanFrame.volume, BMSZ.Counting.DualGroup.oriented_represents, BMSZ.Counting.DualGroup.CartanFrame.compatible_of_no_volume}
+  \lean{BMSZ.Counting.DualGroup.linear_list, BMSZ.Counting.DualGroup.paired_list, BMSZ.Counting.DualGroup.CompatibleBlocks}
+  \lean{BMSZ.Counting.DualGroup.linear_blocks, BMSZ.Counting.DualGroup.paired_blocks, BMSZ.Counting.DualGroup.orthogonal_blocks, BMSZ.Counting.DualGroup.simultaneous_lists}
+  \lean{BMSZ.Counting.DualGroup.paired_coordinates, BMSZ.Counting.DualGroup.compatible_blocks_exists}
+  \leanok
+  \uses{lem:dual_represents,lem:dual_joined,lem:dual_joined_volume,lem:dual_oriented_frame,lem:dual_very_even_partner}
+  Suppose the two restricted models have ranks $m,n$ with sum
+  the rank of the given model. Prescribe a Cartan frame on each.
+  An ambient frame compatible with (6.13) exists. Compatibility
+  in even orthogonal dimension means that the ambient volume
+  is the exterior product of the two prescribed volumes, in bad
+  then good order. The even bad factor retains its own orientation
+  also in odd orthogonal dimension.
+
+  In any such three frames one can choose doubled neutral lists
+  $x,y$ of the required parities simultaneously. For each of the
+  two blocks and the full space, all representatives of the half-neutral
+  class are exactly the Weyl translates of the corresponding list
+  $x$, $y$ or $x\sqcup y$, after division by two.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In even orthogonal dimension recover unit volumes from the
+  two reference frames. Joining their paired bases provides the
+  required ambient frame by Lemma~\ref{lem:dual_joined_volume}.
+  Elsewhere an ambient Cartan frame exists without a volume constraint.
+  Now diagonalize on each summand, matching the specified orientation
+  whenever the determinant condition is active. Join the two bases.
+  Lemma~\ref{lem:dual_joined} gives the appended diagonal and the
+  opposite parity tests. The product identity for top wedges guarantees
+  agreement with the ambient orientation. Apply
+  Lemma~\ref{lem:dual_represents} in all three spaces. No coordinate
+  is assumed nonzero, and the argument uses the even sign group
+  on each even orthogonal factor.
 \end{proof}
 
 \section{The two Weyl groups of a coset}

@@ -1787,6 +1787,57 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   dual coordinate in the other.
 \end{proof}
 
+\begin{theorem}[The compact imaginary roots of the type A matrix groups]
+  \label{thm:am_compact_pairs}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.exchange, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_flip}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.exchange_first, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_outside, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_eigenvector, BMSZ.Counting.Symmetric.Marked.Cartan.unscale_basis, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_mem, BMSZ.Counting.Symmetric.Marked.Cartan.opposite_square, BMSZ.Counting.Symmetric.Marked.Cartan.equal_signs_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.skew_swap, BMSZ.Counting.Symmetric.Marked.Cartan.partner_outside, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_second, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_expands, BMSZ.Counting.Symmetric.Marked.Cartan.commonCompact_scaled, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_real, BMSZ.Counting.Symmetric.Marked.Cartan.real_noncompact}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.skew_of_basis, BMSZ.Counting.Symmetric.Marked.Cartan.opposite_squares, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_first_skew, BMSZ.Counting.Symmetric.Marked.Cartan.exchange_unitary, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_noncompact, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_noncompact, BMSZ.Counting.Symmetric.Marked.Cartan.linear_commonCompact_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unitary_commonCompact_iff, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_commonCompact_iff, BMSZ.Counting.Symmetric.Marked.Cartan.parameter_commonCompact_iff}
+  \leanok
+  \uses{thm:am_no_expansion,thm:am_compact_plane,thm:am_matrix_tangent}
+  Use any numbered adapted basis. For an imaginary root
+  on two distinct lines, the two opposite root spaces
+  lie in the complexified Lie algebra of a common compact
+  subgroup precisely in the following cases.
+  In the linear groups the structure is quaternionic.
+  In the unitary group the two fixed lines have the
+  same sign for the given Hermitian form. This last
+  criterion holds on both unitary sheets, including the
+  phase in the velocities. It agrees with the sign test
+  of a marked unitary parameter.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The imaginary pairs are exchanged lines for the linear
+  groups and distinct single lines for the unitary groups.
+  The compact two-plane subgroups give sufficiency.
+  For necessity, one may rescale the basis vectors by
+  any units, since this preserves each root space and
+  the common subgroup condition in both directions.
+  In real general linear groups normalize the two vectors
+  so that the conjugate-linear involution interchanges
+  them. In the unitary case of opposite signs make
+  their squared norms $1$ and $-1$ in either order.
+
+  In these bases put $A=E_{ij}+E_{ji}$. In the real
+  case $A$ commutes with the involution, as the other
+  lines are permuted among themselves. In the unitary
+  case check $B(Av,w)+B(v,Aw)=0$ on basis vectors.
+  The only possible nonzero sum is that of the two
+  squared norms, which is zero. Sesquilinearity gives
+  the identity on the full space. Thus $A$ belongs to
+  the real Lie algebra in either case.
+
+  A common compact subgroup would have $A$ in its
+  complexified projected velocities, since it contains
+  the two root directions there. But $A$ has eigenvalue
+  $1$ on the nonzero sum of the two normalized vectors.
+  The compact tangent obstruction excludes this, also on
+  the determinant cover. The statements quantify over
+  distinct imaginary pairs, so they apply at ranks zero
+  and one as well.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
