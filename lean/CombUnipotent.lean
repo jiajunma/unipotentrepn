@@ -2369,6 +2369,15 @@ import CombUnipotent.Theory.JAMSReflectedIntervals
 import CombUnipotent.Theory.JAMSReflectedRows
 import CombUnipotent.Theory.JAMSReflectedSum
 import CombUnipotent.Theory.JAMSWeightSplit
+import CombUnipotent.Theory.JAMSEarlierProbe
+import CombUnipotent.Theory.JAMSEntryRepresentative
+import CombUnipotent.Theory.JAMSSlotEntries
+import CombUnipotent.Theory.JAMSSlotLie
+import CombUnipotent.Theory.JAMSSlotMatrices
+import CombUnipotent.Theory.JAMSSlotProbes
+import CombUnipotent.Theory.JAMSSlotRepresentatives
+import CombUnipotent.Theory.JAMSSlotSeparation
+import CombUnipotent.Theory.JAMSSlotWitness
 import CombUnipotent.Theory.JAMSProjectionLaws
 import CombUnipotent.Theory.JAMSUpperEntries
 import CombUnipotent.Theory.JAMSUpperMatrices
