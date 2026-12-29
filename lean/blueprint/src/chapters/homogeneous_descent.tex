@@ -853,3 +853,266 @@ of the calculations below uses a regular section of an orbit map.
   constant frame at $o$. The two transports are inverse by the
   group action law.
 \end{proof}
+
+\begin{lemma}[Stabilizer matrices and polynomial transition functions]
+  \label{lem:hom_assoc_cocycle}
+  \lean{BMSZ.Homogeneous.representative, BMSZ.Homogeneous.rep_origin, BMSZ.Homogeneous.coset_rep}
+  \lean{BMSZ.Homogeneous.factor, BMSZ.Homogeneous.factor_one, BMSZ.Homogeneous.factor_mul}
+  \lean{BMSZ.Homogeneous.factor_origin, BMSZ.Homogeneous.inducedAction, BMSZ.Homogeneous.induced_origin}
+  \lean{BMSZ.Homogeneous.induced_product, BMSZ.Homogeneous.extend_stabilizer, BMSZ.Homogeneous.action_cocycle}
+  \leanok
+  \uses{prop:hom_cover_coords,def:hom_atlas}
+  Let $\rho$ be an algebraic representation of $U$. Choose a
+  representative $s(y)$ of each coset, with $s(o)=1$. Then
+  \[
+     T(g,y)=\rho(s(gy)^{-1}g s(y))
+  \]
+  defines a set-theoretic action on the fibres. The gluing
+  matrices $\rho(x^{-1}z)$ on pairs with $\pi(x)=\pi(z)$ admit a
+  polynomial extension $D(x,z)$ to $G\times G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The factors in the action belong to $U$ and multiply by
+  cancellation of the intermediate representative. Extend the
+  entries of $\rho$ separately by polynomials in the ambient
+  coordinates, then substitute $x^{-1}z$. On each fibre the
+  unit and cocycle identities follow from the representation law.
+\end{proof}
+
+\begin{proposition}[A frame about every point]
+  \label{prop:hom_assoc_frame}
+  \lean{BMSZ.Homogeneous.OpenBasis, BMSZ.Homogeneous.OpenBasis.exists_somewhere, BMSZ.Homogeneous.OpenBasis.translate}
+  \lean{BMSZ.Homogeneous.OpenBasis.exists_at, BMSZ.Homogeneous.OpenBasis.value, BMSZ.Homogeneous.OpenBasis.inverse}
+  \lean{BMSZ.Homogeneous.OpenBasis.value_regular, BMSZ.Homogeneous.OpenBasis.inv_regular, BMSZ.Homogeneous.OpenBasis.nonsingular}
+  \lean{BMSZ.Homogeneous.OpenBasis.value_inverse, BMSZ.Homogeneous.OpenBasis.inverse_value, BMSZ.Homogeneous.OpenBasis.shift}
+  \leanok
+  \uses{lem:hom_assoc_cocycle,thm:hom_open_frame,lem:hom_regfamily}
+  For every $y\in Y$ there are $a_y\in C$ nonzero at $y$ and a
+  polynomial matrix $M_y$ on $G$ with
+  $\rho(u)M_y(xu)=M_y(x)$ for all $x,u$.
+  The inverse of $M_y$ is defined and regular over $D(a_y)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the open frame theorem to $D$ on a minimal component
+  of the base. Its polynomial matrix is covariant everywhere and
+  invertible over a nonempty principal open, say containing $z$.
+  Choose $k$ with $ky=z$ and replace $a(t)$ and $M(x)$ by
+  $a(kt)$ and $M(kx)$. These are polynomial by translation
+  stability. Left translation commutes with the right $U$-action.
+  Apply Lemma~\ref{lem:hom_regfamily} to the translated matrix.
+\end{proof}
+
+\begin{theorem}[The algebraic bundle associated to a stabilizer action]
+  \label{thm:hom_assoc_bundle}
+  \lean{BMSZ.Homogeneous.FibreAction.fromOrigin, BMSZ.Homogeneous.OpenBasis.basisEquiv, BMSZ.Homogeneous.OpenBasis.lift_independent}
+  \lean{BMSZ.Homogeneous.OpenBasis.chart, BMSZ.Homogeneous.OpenBasis.chart_apply, BMSZ.Homogeneous.OpenBasis.chart_inverse}
+  \lean{BMSZ.Homogeneous.OpenBasis.action_formula, BMSZ.Homogeneous.OpenBasis.action_regular, BMSZ.Homogeneous.OpenBasis.atlas}
+  \lean{BMSZ.Homogeneous.FibreAction.isotropy, BMSZ.Homogeneous.induced_isotropy, BMSZ.Homogeneous.FibreAtlas.isotropy_regular}
+  \lean{BMSZ.Homogeneous.FibreAtlas.polynomial_isotropy, BMSZ.Homogeneous.OrbitFamily, BMSZ.Homogeneous.Bundle}
+  \lean{BMSZ.Homogeneous.Bundle.fibre, BMSZ.Homogeneous.associatedBundle, BMSZ.Homogeneous.associated_fibre}
+  \lean{BMSZ.Homogeneous.associated_action, BMSZ.Homogeneous.bundle_exists}
+  \leanok
+  \uses{prop:hom_assoc_frame,prop:hom_coset_regular,lem:hom_chart,lem:hom_subgroup}
+  An equivariant algebraic bundle has a polynomial stabilizer
+  action on its fibre at $o$. Every polynomial representation of
+  $U$ occurs, with the given action on the fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the forward transport of Lemma~\ref{lem:hom_chart}
+  in the chart at $o$ to $U$. Removing the remaining constant
+  frame gives a regular action, hence polynomial by affineness
+  of $U$.
+
+  Conversely set $L_y(\pi(x))=T(x,o)M_y(x)$. This is independent
+  of the lift since $T(xu,o)=T(x,o)\rho(u)$. Where both frames
+  are defined the action in these charts pulls back to
+  \[
+      M_z(gx)^{-1}M_y(x).
+  \]
+  This formula is regular on the open cut out by
+  $a_z(\pi(gx))a_y(\pi(x))\ne0$. Descend it by
+  Proposition~\ref{prop:hom_coset_regular}, retaining $g$ as a
+  parameter. At $o$ the action of $u$ is $\rho(u)$ since
+  $s(o)=1$.
+\end{proof}
+
+\begin{corollary}[Bundles on the classical matrix orbits]
+  \label{cor:hom_matrix_bundle}
+  \lean{BMSZ.Homogeneous.cosetRing, BMSZ.Homogeneous.cosetRing_lift, BMSZ.Homogeneous.cosetRing_finite}
+  \lean{BMSZ.Homogeneous.classical_quotient, BMSZ.Homogeneous.classical_action, BMSZ.Homogeneous.classical_family}
+  \lean{BMSZ.Homogeneous.ClassicalBundle, BMSZ.Homogeneous.classical_bundle_exists, BMSZ.Homogeneous.classical_bundle_action}
+  \leanok
+  \uses{thm:hom_assoc_bundle,prop:hom_cover_coords}
+  For the classical covers the construction uses the coordinate
+  algebra of the actual matrix orbit and the action of its full
+  stabilizer, including the covering kernel.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the coset bijection with the matrix orbit. Its matrix
+  entries pull back to those of $R(g)xR(g)^{-1}$, so
+  Proposition~\ref{prop:hom_cover_coords} verifies the quotient
+  hypotheses. Apply Theorem~\ref{thm:hom_assoc_bundle} on each
+  orbit.
+\end{proof}
+
+\section{The exact equivalence on the orbit}
+
+\begin{lemma}[Equivariant fibre maps are regular]
+  \label{lem:hom_automatic}
+  \lean{BMSZ.Homogeneous.Bundle.coset_onto, BMSZ.Homogeneous.Bundle.base_transport, BMSZ.Homogeneous.Bundle.acts}
+  \lean{BMSZ.Homogeneous.Bundle.fibre_onto, BMSZ.Homogeneous.Bundle.fibre_inj, BMSZ.Homogeneous.Bundle.Hom.ext}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.transport, BMSZ.Homogeneous.Bundle.space, BMSZ.Homogeneous.Bundle.point}
+  \lean{BMSZ.Homogeneous.Bundle.atCoset, BMSZ.Homogeneous.Bundle.basepoint, BMSZ.Homogeneous.Bundle.Hom.id}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.target_coset, BMSZ.Homogeneous.Bundle.Hom.determined, BMSZ.Homogeneous.Bundle.Hom.comp_apply_coset}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.comp_base, BMSZ.Homogeneous.Bundle.Hom.id_comp, BMSZ.Homogeneous.Bundle.Hom.comp_id}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.assoc, BMSZ.Homogeneous.Bundle.Hom.target, BMSZ.Homogeneous.Bundle.Hom.comp}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.lift_formula, BMSZ.Homogeneous.Bundle.Hom.chart_formula, BMSZ.Homogeneous.Bundle.Hom.regular}
+  \lean{BMSZ.Homogeneous.Bundle.Hom.inCharts, BMSZ.Homogeneous.Bundle.Hom}
+  \leanok
+  \uses{lem:hom_chart,prop:hom_coset_regular}
+  Let $E,F$ be equivariant algebraic vector bundles on the
+  same orbit. A fibrewise linear equivariant map $f:E\to F$
+  is determined by $f_o$. It is regular in every pair of charts.
+  Composition of these maps is composition on each fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport from $o$ to $\pi(x)$ is invertible. Equivariance
+  gives $f_{\pi(x)}=T_F(x,o) f_o T_E(x,o)^{-1}$, which proves
+  uniqueness. In the chosen charts the outer factors are the
+  forward and backward maps in Lemma~\ref{lem:hom_chart}.
+  Their product with the constant middle factor is regular on
+  the common open upstairs. Apply
+  Proposition~\ref{prop:hom_coset_regular}. The formula also
+  identifies composition and the identity.
+\end{proof}
+
+\begin{theorem}[Equivalence with polynomial descent data]
+  \label{thm:hom_pullback}
+  \lean{BMSZ.Homogeneous.Bundle.pullback_fibre, BMSZ.Homogeneous.Bundle.pullback_move, BMSZ.Homogeneous.Bundle.pullback_glue}
+  \lean{BMSZ.Homogeneous.Bundle.isotropy_at, BMSZ.Homogeneous.Bundle.Hom.pull_apply, BMSZ.Homogeneous.Bundle.Hom.pull_at}
+  \lean{BMSZ.Homogeneous.Bundle.pullback, BMSZ.Homogeneous.Bundle.Hom.evaluate, BMSZ.Homogeneous.Bundle.Hom.pull}
+  \lean{BMSZ.Homogeneous.Bundle.spread_at, BMSZ.Homogeneous.Bundle.extend_origin, BMSZ.Homogeneous.Bundle.spread}
+  \lean{BMSZ.Homogeneous.Bundle.extend, BMSZ.Homogeneous.Bundle.Hom.extend_evaluate, BMSZ.Homogeneous.Bundle.evaluate_extend}
+  \lean{BMSZ.Homogeneous.Bundle.pullEquiv_apply, BMSZ.Homogeneous.Bundle.pull_id, BMSZ.Homogeneous.Bundle.pull_comp}
+  \lean{BMSZ.Homogeneous.Bundle.pullback_associated, BMSZ.Homogeneous.Bundle.essential, BMSZ.Homogeneous.Bundle.intertwinerEquiv}
+  \lean{BMSZ.Homogeneous.Bundle.pullEquiv}
+  \leanok
+  \uses{lem:hom_automatic,thm:hom_assoc_bundle,thm:polynomial_descent}
+  Pullback along $\pi:G\to Y$ in the equivariant trivialization
+  defines a fully faithful and essentially surjective functor
+  from equivariant algebraic bundles to the polynomial data of
+  Definition~\ref{def:descent_datum}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the frames $T_E(x,o)$ the transport from $x$ to $z$ is the
+  identity matrix, since the corresponding group element is
+  $zx^{-1}$. Gluing from $xu$ to $x$ is the action of $u$ at $o$.
+  Thus the pullback is the polynomial datum attached to the
+  stabilizer action.
+
+  Given an intertwiner $a$ on the two fibres at $o$, define the
+  map over $\pi(x)$ by $T_F(x,o)aT_E(x,o)^{-1}$. A change of lift
+  cancels by intertwining. The action law gives equivariance and
+  Lemma~\ref{lem:hom_automatic} supplies regularity and uniqueness.
+  This construction inverts evaluation and hence pullback on
+  morphisms by Theorem~\ref{thm:polynomial_descent}. Pullback
+  preserves identities and composition. For any polynomial datum
+  take the bundle of its stabilizer representation by
+  Theorem~\ref{thm:hom_assoc_bundle}. The transport maps of the
+  original datum give inverse isomorphisms to its pullback.
+\end{proof}
+
+\begin{proposition}[Detection of short exact sequences]
+  \label{prop:hom_exact}
+  \lean{BMSZ.Homogeneous.LinearShort.transfer, BMSZ.Homogeneous.LinearShort.iff_of_equiv, BMSZ.Homogeneous.LinearShort}
+  \lean{BMSZ.Homogeneous.Bundle.origin_short, BMSZ.Homogeneous.Bundle.short_coset, BMSZ.Homogeneous.Bundle.short_iff}
+  \lean{BMSZ.Homogeneous.Bundle.short_pullback, BMSZ.Homogeneous.Bundle.exact_pullback, BMSZ.Homogeneous.Bundle.exact_iff}
+  \lean{BMSZ.Homogeneous.Bundle.ShortAt, BMSZ.Homogeneous.Bundle.Exact}
+  \leanok
+  \uses{thm:hom_pullback}
+  A pair of consecutive equivariant bundle maps is short exact
+  on every fibre if and only if it is short exact at $o$.
+  Equivalently the maps on the pullback are short exact at every
+  lift. The associated stabilizer representations have exactly
+  the corresponding short exact sequences.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport from $o$ gives three vertical isomorphisms making
+  both squares commute. They preserve and reflect injectivity,
+  equality of image and kernel, and surjectivity. Apply full
+  faithfulness to lift the two arrows of any sequence in the
+  target and use the preceding test.
+\end{proof}
+
+\begin{theorem}[Ordered groups of equivariant bundles]
+  \label{thm:hom_alg_order}
+  \lean{BMSZ.Homogeneous.bundle_class_eq, BMSZ.Homogeneous.algebraic, BMSZ.Homogeneous.restrictBundle}
+  \lean{BMSZ.Homogeneous.induceBundle, BMSZ.Homogeneous.fibre_induce, BMSZ.Homogeneous.induce_fibre}
+  \lean{BMSZ.Homogeneous.fibreOrder_apply, BMSZ.Homogeneous.fibreOrder_symm, BMSZ.Homogeneous.fibreOrder_rank}
+  \lean{BMSZ.Homogeneous.fibreOrder_positive, BMSZ.Homogeneous.fibreLinear, BMSZ.Homogeneous.fibreOrder}
+  \lean{BMSZ.Homogeneous.algebraic_triangle, BMSZ.Homogeneous.algebraic_bundle, BMSZ.Homogeneous.algebraic_restore}
+  \lean{BMSZ.Homogeneous.algebraic_weak, BMSZ.Homogeneous.algebraic_positive, BMSZ.Homogeneous.algebraicEquiv}
+  \leanok
+  \uses{thm:hom_pullback,prop:hom_exact,prop:descent_order}
+  Take the direct sum over a family of orbits. Pullback induces
+  an order isomorphism from the integral Grothendieck group of
+  equivariant algebraic bundles to the group of polynomial descent
+  data. Evaluation identifies both with the integral group of
+  representations of the full stabilizers. All three maps preserve
+  the rank on each orbit.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The maps on generators respect short exact relations by
+  Proposition~\ref{prop:hom_exact}. Evaluation of the associated
+  bundle recovers the original action. If two fibres agree, the
+  identity there induces an isomorphism of bundles. Use the
+  exact sequences with this isomorphism and with the identity,
+  both ending in the same zero bundle, to obtain equality of the
+  two classes. The maps in both directions preserve the rank
+  and effective generators. Compose with the inverse of
+  Proposition~\ref{prop:descent_order} to obtain the pullback
+  comparison.
+\end{proof}
+
+\begin{proposition}[The monoid and the order in (4.9)]
+  \label{prop:hom_complex_order}
+  \lean{BMSZ.Homogeneous.fibreComplex_tmul, BMSZ.Homogeneous.fibreComplex_actual, BMSZ.Homogeneous.fibreComplex_rank}
+  \lean{BMSZ.Homogeneous.algebraicComplex_triangle, BMSZ.Homogeneous.algebraicComplex_tmul, BMSZ.Homogeneous.algebraicComplex_actual}
+  \lean{BMSZ.Homogeneous.algebraicComplex_rank, BMSZ.Homogeneous.fibreComplex, BMSZ.Homogeneous.algebraicComplex}
+  \lean{BMSZ.Homogeneous.injective_rank, BMSZ.Homogeneous.actual_zero, BMSZ.Homogeneous.actual_add}
+  \lean{BMSZ.Homogeneous.actual_rank_zero, BMSZ.Homogeneous.actual_pointed, BMSZ.Homogeneous.classOrder_iff}
+  \lean{BMSZ.Homogeneous.classOrder, BMSZ.Homogeneous.generates_actual, BMSZ.Homogeneous.stabilizer_generates}
+  \lean{BMSZ.Homogeneous.algebraic_nonneg, BMSZ.Homogeneous.algebraic_generates, BMSZ.Homogeneous.fibreComplex_order}
+  \lean{BMSZ.Homogeneous.algebraicComplex_order, BMSZ.Homogeneous.actualMonoid, BMSZ.Homogeneous.pureBundle}
+  \leanok
+  \uses{thm:hom_alg_order}
+  Extend scalars from $\mathbb Z$ to $\mathbb C$. On the
+  resulting vector spaces the monoid of actual classes is
+  generated additively by the individual bundle classes.
+  Comparison by the difference in this monoid defines a partial
+  order. The complex isomorphisms preserve and reflect the order
+  and preserve all ranks.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The monoid is the image of the integral effective monoid.
+  The zero bundle has zero class by its short exact sequence,
+  so allowing all ranks gives the same monoid. Coordinate
+  evaluations on the integral rank vectors extend to complex
+  linear maps, hence scalar extension is injective on rank
+  vectors. If two effective classes add to zero, so do their
+  nonnegative integral rank vectors. A class in the integral
+  effective monoid with zero rank is zero. This gives
+  antisymmetry, and addition gives transitivity. Finally the
+  scalar extensions commute with the rank map on pure tensors
+  and carry the integral monoids onto one another by
+  Theorem~\ref{thm:hom_alg_order}.
+\end{proof}

@@ -1,0 +1,138 @@
+\chapter{Descent of a stabilizer representation}
+\label{chap:ac_summands}
+
+\begin{lemma}[Projection of affine groups]
+  \label{lem:ac_projection}
+  \lean{BMSZ.AC.Joint.projection, BMSZ.AC.Joint.descend, BMSZ.AC.Joint.combined}
+  \lean{BMSZ.AC.Joint.combined_eq}
+  \leanok
+  \uses{thm:hom_regular,lem:hom_subgroup,lem:hom_product}
+  Let $\pi:G\to H$ be a surjective homomorphism of affine groups over
+  an algebraically closed field of characteristic zero. Assume the
+  coordinates on $H$ pull back to regular functions on $G$. A scalar
+  function $F$ on $H$ with regular pullback is regular.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull the target coordinates back to $G$. They generate a finite type
+  subalgebra whose fibres are exactly the right cosets of $\ker\pi$.
+  All characters of this subalgebra occur by surjectivity. Left
+  translation on $H$ gives left translation on this subalgebra.
+  The regular quotient theorem gives regularity at every point.
+  The denominator ideal is the unit ideal and hence the function is
+  polynomial in the pulled back coordinates. Surjectivity gives the same
+  formula on $H$. For products use the union of the two coordinate sets.
+\end{proof}
+
+\begin{lemma}[The two projections]
+  \label{lem:ac_partners}
+  \lean{BMSZ.AC.Joint.matches_one, BMSZ.AC.Joint.matches_mul, BMSZ.AC.Joint.joint}
+  \lean{BMSZ.AC.Joint.source_mem, BMSZ.AC.Joint.target_mem, BMSZ.AC.Joint.snd}
+  \lean{BMSZ.AC.Joint.Partners, BMSZ.AC.Joint.onto, BMSZ.AC.Joint.partners}
+  \lean{BMSZ.AC.Joint.transitive}
+  \leanok
+  \uses{def:ac_kernel,lem:polar_transitivity,prop:polar_partner}
+  Put $H_f=\{(g,k):gf=fk\}$ in source-first order. Its two projections
+  land in the source and target stabilizers $U$ and $T$. The second map
+  is onto. The group $U$ acts transitively on the joint points with
+  these two fixed moments.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both inclusions follow by equivariance of the moments. Lift $f$
+  to the polarization chart and apply fixed-fibre transitivity for the
+  target moment. A source element relating two such points belongs to
+  $U$ if their source moments also agree.
+\end{proof}
+
+\begin{lemma}[The joint coordinate ring]
+  \label{lem:ac_joint_ring}
+  \lean{BMSZ.AC.Joint.jointRing, BMSZ.AC.Joint.closed, BMSZ.AC.Joint.inclusion}
+  \lean{BMSZ.AC.Joint.fst_regular, BMSZ.AC.Joint.snd_regular, BMSZ.AC.Joint.joint_coords}
+  \lean{BMSZ.AC.Joint.descend_snd}
+  \leanok
+  \uses{lem:ac_partners,lem:ac_projection,prop:hom_cover_coords}
+  The joint group is closed in the product of the two classical covers.
+  For the restricted matrix and vacuum coordinates on $T$ one can
+  test polynomiality after pullback to $H_f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every $v$ and $\ell$ the difference
+  $\ell(gf(v))-\ell(f(kv))$ is regular. These equations suffice since
+  linear forms separate points. Apply the closed subgroup theorem and
+  the projection lemma. The target coordinates include the inverse
+  vacuum and realize all characters of the stabilizer ring.
+\end{proof}
+
+\begin{lemma}[Transport and the partner action]
+  \label{lem:ac_partner_action}
+  \lean{BMSZ.AC.Joint.Sends, BMSZ.AC.Joint.Sends.inverse, BMSZ.AC.Joint.Sends.mul}
+  \lean{BMSZ.AC.Joint.Sends.diff, BMSZ.AC.Joint.Sends.conj, BMSZ.AC.Joint.Space}
+  \lean{BMSZ.AC.Joint.quot, BMSZ.AC.Joint.scaled, BMSZ.AC.Joint.scaled_mul}
+  \lean{BMSZ.AC.Joint.scaled_one, BMSZ.AC.Joint.scaled_kernel, BMSZ.AC.Joint.stable}
+  \lean{BMSZ.AC.Joint.transport, BMSZ.AC.Joint.transport_apply, BMSZ.AC.Joint.transport_mul}
+  \lean{BMSZ.AC.Joint.transport_eq, BMSZ.AC.Joint.transport_id, BMSZ.AC.Joint.equivalence}
+  \lean{BMSZ.AC.Joint.chosen, BMSZ.AC.Joint.chosen_eq, BMSZ.AC.Joint.action}
+  \lean{BMSZ.AC.Joint.action_apply, BMSZ.AC.Joint.action_transport, BMSZ.AC.Joint.action_map}
+  \leanok
+  \uses{def:ac_kernel,lem:ac_partners}
+  For a representation $\rho$ of $U$ write $X_f=X/D_f(X)$. If
+  $gf=f'k$, $g\in U$, the rule
+  \[
+    [x]\longmapsto \zeta_t(k)\zeta_s(g)[\rho(g)x]
+  \]
+  defines an isomorphism $X_f\to X_{f'}$ depending only on the
+  endpoints and $k$. At equal endpoints it gives a representation
+  of $T$ and at $k=1$ it intertwines the two representations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation by $g$ carries the kernel at $f$ to that at $f'$.
+  Thus differences go to differences, and composition follows on
+  representatives. Two lifts differ on the left by an element of
+  $L_{f'}$, whose twisted action is the identity on the quotient.
+  The inverse pair gives the inverse map. For $k=1$ compare the two
+  composites with the same target element. Equivariant maps of the
+  original modules induce equivariant maps whenever they respect the
+  relation spaces.
+\end{proof}
+
+\begin{lemma}[Regularity of the target action]
+  \label{lem:ac_action_regular}
+  \lean{BMSZ.AC.Joint.action_coeff, BMSZ.AC.Joint.action_regular}
+  \leanok
+  \uses{lem:ac_partner_action,lem:ac_joint_ring,lem:ac_kernel_diffs}
+  If $X$ is finite dimensional and the action of $U$ is polynomial
+  then $X_f$ is polynomial in the coordinates of the dual target cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull a scalar coefficient back to the joint group. It becomes
+  $\zeta_t(k)\ell([\zeta_s(g)\rho(g)x])$, a product of restrictions
+  from the two covers. Descend the coefficient, recover the vector
+  expression in a basis and interchange the two vacuum coordinates.
+\end{proof}
+
+\begin{theorem}[One class for every pair of representatives]
+  \label{thm:ac_summand}
+  \lean{BMSZ.AC.Joint.bundle_action, BMSZ.AC.Joint.quotient_equiv, BMSZ.AC.Joint.value}
+  \lean{BMSZ.AC.Joint.presented, BMSZ.AC.Joint.universal}
+  \lean{BMSZ.AC.Joint.independent, BMSZ.AC.Joint.value_summand, BMSZ.AC.Joint.summand}
+  \leanok
+  \uses{lem:ac_action_regular,def:reflection_stabilizer}
+  The condition of Definition~\ref{def:ac_kernel} on the target
+  summand holds for every finite regular generator and every target
+  representative. The class is unique, with value zero for empty
+  incidence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A coordinate change gives the same generator class by an exact
+  sequence with zero cokernel. For nonempty incidence present the
+  quotient action in a basis. Its class is independent of $f$ by
+  transport with $k=1$. Any other allowed presentation yields a
+  quotient isomorphism which is equivariant by the partner equations
+  and surjectivity onto $T$. If incidence is empty the zero value is
+  forced and there are no partner equations.
+\end{proof}
