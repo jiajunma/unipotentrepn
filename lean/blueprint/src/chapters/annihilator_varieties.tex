@@ -1507,6 +1507,31 @@
   the indices equals the original first term.
 \end{proof}
 
+\begin{lemma}[Signs on the full vanishing root system]
+  \label{lem:av_wall_signs}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.vanishing_image, BMSZ.Counting.Continuation.AV.Flag.Roots.vanishing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_on_wall}
+  \leanok
+  \uses{lem:av_wall_minimum,lem:av_wall_perturbation,lem:av_affine_group}
+  The Weyl action transports the roots vanishing at $z$ to
+  the roots vanishing at its translate, up to sign. Suppose
+  $z=\lambda+q$ is dominant and $v$ survives the wall test.
+  For every positive root $\alpha$ vanishing at $z$, the pairing
+  of $v\alpha$ with a strictly positive direction is negative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the root and the coroot together under a generating
+  reflection. The sign drops out of a zero coroot value.
+  Composition and inversion give transport for the whole group.
+  Integrality is unchanged by the lattice shift. A decomposition
+  of a vanishing root into two positive integral roots gives two
+  nonnegative pairings with $z$ whose sum is zero, hence both
+  summands vanish. A counterexample of least positive height
+  cannot decompose, since then two smaller roots would already
+  have strictly negative image pairings. It is therefore an
+  integral simple root, contrary to the wall test.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}

@@ -3145,6 +3145,8 @@ import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
 import CombUnipotent.Annihilator.RegularPerturbation
 import CombUnipotent.Annihilator.WallPairing
+import CombUnipotent.Annihilator.VanishingRoots
+import CombUnipotent.Annihilator.WallSigns
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
