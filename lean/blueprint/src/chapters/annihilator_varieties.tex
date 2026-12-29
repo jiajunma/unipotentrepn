@@ -784,8 +784,8 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.DominantModules.weight_flag, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_dominantModules}
   \leanok
   \uses{def:av_highest,lem:av_orbit_leading}
-  Use Theorem~\ref{thm:av_root_geometry} and assume the following finite
-  highest weight theorem of issue \#155. For each integral dominant
+  Use Theorem~\ref{thm:av_root_geometry} and the following finite
+  highest weight statement proved in Theorem~\ref{thm:av_dominant_modules}. For each integral dominant
   $\delta$ there is a simple quotient at Verma parameter
   $\delta+\rho$ with a finite simultaneous Cartan eigenbasis.
   One designated eigenvector has weight $\delta$ and the other
@@ -852,8 +852,9 @@
   sum of its letters. The real part of this sum at $H$ is at least
   the length. Thus a uniform lower bound forces all sufficiently
   long words to vanish. The remaining words form a finite set and
-  span. The ordinary word basis and the lower bound remain
-  separate obligations in \#157 and \#155.
+  span. Theorem~\ref{thm:av_verma_pbw} supplies the word basis.
+  For integral dominant highest weights the required bound
+  follows from Weyl stability in Theorem~\ref{thm:av_dominant_modules}.
 \end{proof}
 
 \begin{lemma}[A criterion using only the set of weights]
@@ -1062,6 +1063,44 @@
   from the value of $\delta$. For the last assertion apply subgroup
   induction to the stabilizing property, using simple generation
   on the full Cartan dual and involutivity of each reflection.
+\end{proof}
+
+\begin{theorem}[Dominant integral simple modules]
+  \label{thm:av_dominant_modules}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflected_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_finite, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_modules}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.dominant_flag, BMSZ.Counting.Continuation.AV.Tensors.dominant_representative}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_integral_support,lem:av_simple_limit,lem:av_root_string,lem:av_singular_relations,lem:av_finite_support,lem:av_highest_basis,lem:av_orbit_dominant,thm:av_root_geometry}
+  Let $\delta$ be integral dominant on the coroots of the
+  reductive flag, with arbitrary central component. Every simple
+  quotient of the Verma module at $\delta+\rho$ is finite
+  dimensional. Such a quotient exists and has a simultaneous
+  weight basis with a single vector at $\delta$. Each other
+  weight is obtained by subtracting a nonempty sum of positive
+  roots. For every allowed lattice containing $\delta$, the
+  resulting weight flag is realized, with its multiplicities,
+  by a member of any exhaustive tensor system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix a nonzero vector $x$ of weight $\mu$ and a simple root
+  $\alpha$. The integer $\mu(\alpha^\vee)$ is either $m\geq 0$
+  or $-m<0$. In the first case the string lemma and local
+  nilpotence give $k$ with $F^{k+m}E^k x\ne 0$. Its weight
+  on the entire Cartan is $\mu-m\alpha$. In the second case
+  use $(-H,F,E)$ in place of $(H,E,F)$ to obtain weight
+  $\mu+m\alpha$. Thus the reflected weight occurs in both cases.
+  Simple generation gives Weyl stability and
+  Lemma~\ref{lem:av_finite_support} gives finite dimension.
+
+  The Verma monomial theorem keeps the cyclic vector nonzero
+  and supplies a simple quotient. In a basis of lowering words
+  retain the empty word. The strict decrease on a positive
+  Cartan direction excludes a second top weight. Root lattice
+  differences keep the whole flag in the chosen lattice.
+  Exhaustivity supplies an equivalent representative with the
+  same weight multiset. All arguments include the empty root
+  system, where there are no nonempty lowering words.
 \end{proof}
 
 \begin{proposition}[Injectivity for tensor and block systems]

@@ -3122,6 +3122,9 @@ import CombUnipotent.Annihilator.SimpleRootLimit
 import CombUnipotent.Annihilator.WeightDifference
 import CombUnipotent.Annihilator.IntegralSupport
 import CombUnipotent.Annihilator.SimpleSupport
+import CombUnipotent.Annihilator.ReflectedWeight
+import CombUnipotent.Annihilator.FiniteDominant
+import CombUnipotent.Annihilator.DominantFlag
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
