@@ -41,7 +41,6 @@ structure OrientedSections (u : AmbientInduction D C h z L)
   f : G →* G
   conjugate : ∀ x, d.reading.subgroup (f x) = t * d.reading.subgroup x * t⁻¹
   stable : ∀ W ∈ d.p.target.cw, pull f W ∈ d.p.target.cw
-  finite : d.p.target.category ∈ D.smoothCategories
   proj : d.reading.project = projector d.basis d.hx d.reading.closed
   ind : ∀ x v, d.Ordinary x v
   flag : ∀ x v, Restricted d.reading.subgroup (MonoidHom.id _) (u.linear.rep x)
@@ -54,7 +53,8 @@ variable {d : Branch u e (R := C.Residual xs s z)
       (fun x (y : {y // a.first y}) ↦ p.system.lies x y.val) M G} (j : OrientedSections u p a d)
 
 theorem model (dis : d.basis.DisjointPull j.f)
-    (x : L.model.U) (v : C.Residual xs s z) :
+    (x : L.model.U) (v : C.Residual xs s z)
+    (len : GoodCoinvariant.Length d.p.target.category (j.ind x v).Y) :
     d.Model x v v := by
   let o := j.ind x v
   let R := j.flag x v
@@ -64,14 +64,15 @@ theorem model (dis : d.basis.DisjointPull j.f)
   obtain ⟨m⟩ := R.sequence (j.maximal x v) j.odd j.conjugate
   refine ⟨o.V,o.Y,o.model,o.source,?_⟩
   rw [Reading.trace,j.proj]
-  exact d.basis.select d.hx d.reading.closed j.f onto j.stable dis j.finite
+  exact d.basis.select d.hx d.reading.closed j.f onto j.stable dis len
     (d.reading.member _ (u.cw _)) o.cw m (d.tests.actual d.hp o.model o.source)
 
 theorem cases (ht : TwoOrbits xs s)
     (hc : Connected D {y // a.first y} xs s z .I)
     (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
-    (dis : d.basis.DisjointPull j.f) : TraceCases u :=
-  .oriented ht p a hc hr d (j.model dis)
+    (dis : d.basis.DisjointPull j.f)
+    (len : ∀ x v, GoodCoinvariant.Length d.p.target.category (j.ind x v).Y) : TraceCases u :=
+  .oriented ht p a hc hr d (fun x v ↦ j.model dis x v (len x v))
 
 end OrientedSections
 end Langlands

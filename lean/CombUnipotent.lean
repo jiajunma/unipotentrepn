@@ -2407,6 +2407,10 @@ import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
 import CombUnipotent.Theory.JAMSNativeComplexification
+import CombUnipotent.Theory.JAMSNativeColumnLaws
+import CombUnipotent.Theory.JAMSNativeColumns
+import CombUnipotent.Theory.JAMSNativeRealAction
+import CombUnipotent.Theory.JAMSNativeVelocities
 import CombUnipotent.Theory.JAMSNativeOperator
 import CombUnipotent.Theory.JAMSNativeTangent
 import CombUnipotent.Theory.JAMSRealFormParts
@@ -2722,6 +2726,7 @@ import CombUnipotent.Theory.FamilyDiagrams
 import CombUnipotent.Theory.GoodCoinvariantClassification
 import CombUnipotent.Theory.GoodCoinvariantJoint
 import CombUnipotent.Theory.GoodCoinvariantLength
+import CombUnipotent.Howe.SeriesMembership
 import CombUnipotent.Theory.GoodCoinvariantQuotient
 import CombUnipotent.Theory.GoodCoinvariantRelation
 import CombUnipotent.Theory.GoodCoinvariantScoped
@@ -3044,6 +3049,7 @@ import CombUnipotent.Cartans.RealParameterSpEquivariance
 import CombUnipotent.Cartans.RealParameterSpLift
 import CombUnipotent.Cartans.RealParameterSpShift
 import CombUnipotent.Theory.DistributionFiltration
+import CombUnipotent.Theory.DistributionFiltered
 import CombUnipotent.Theory.DistributionVirtual
 import CombUnipotent.Theory.GoodGrowthSeries
 import CombUnipotent.Theory.GoodGrowthSmooth
@@ -7332,6 +7338,9 @@ import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
+import CombUnipotent.Howe.ChartExact
+import CombUnipotent.Howe.RealLength
+import CombUnipotent.Howe.AtlasChart
 import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.Combined
 import CombUnipotent.Howe.CombinedApplication
@@ -7346,6 +7355,7 @@ import CombUnipotent.Howe.TaylorExistence
 import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
 import CombUnipotent.Howe.RealModel
+import CombUnipotent.Howe.RealChart
 import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.AdmissibleSource
