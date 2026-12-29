@@ -2418,6 +2418,12 @@ import CombUnipotent.Theory.JAMSGramPath
 import CombUnipotent.Theory.JAMSCompactPart
 import CombUnipotent.Theory.JAMSLiftPath
 import CombUnipotent.Theory.JAMSZeroUnitary
+import CombUnipotent.Theory.JAMSCharacterIdeal
+import CombUnipotent.Theory.JAMSSingleWeight
+import CombUnipotent.Theory.JAMSSingleWeightProofs
+import CombUnipotent.Theory.JAMSAugmentation
+import CombUnipotent.Theory.JAMSSingleRow
+import CombUnipotent.Theory.JAMSMultirow
 import CombUnipotent.Theory.JAMSMatrixCommutator
 import CombUnipotent.Theory.JAMSMatrixCommutatorProofs
 import CombUnipotent.Theory.JAMSMatrixCommutatorIdentities
