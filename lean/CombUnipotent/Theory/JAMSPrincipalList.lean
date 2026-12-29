@@ -36,4 +36,12 @@ theorem principal_positives (r : ℕ) (k : Kind) :
     by_cases hr : r = 0 <;>
       simp [principalRows, hr, Neutral.positives, Neutral.rowWeights]
 
+theorem principal_parameter_rank (s : Signature) :
+    (Neutral.values (principalRows (s.dim / 2) (.classical s.kind))).length = s.dim / 2 := by
+  rw [Neutral.values_length]
+  have h := s.valid
+  cases e : s.kind <;>
+    simp [e, principalRows, Signature.dim, BMSZ.Analysis.RootDensity.Valid] at h ⊢ <;>
+    (try split_ifs) <;> (try simp_all) <;> omega
+
 end BMSZ.Theory.Paper.JAMS.Family
