@@ -529,6 +529,14 @@ import CombUnipotent.CountingProof.UnitaryCoverings
 import CombUnipotent.CountingProof.UnitarySpace
 import CombUnipotent.CountingProof.UnitaryAction
 import CombUnipotent.CountingProof.UnitaryRows
+import CombUnipotent.CountingProof.PositiveFrame
+import CombUnipotent.CountingProof.FrameContraction
+import CombUnipotent.CountingProof.FrameFactor
+import CombUnipotent.CountingProof.ContinuousRoots
+import CombUnipotent.CountingProof.FrameRoot
+import CombUnipotent.CountingProof.FrameCocycle
+import CombUnipotent.CountingProof.FrameSum
+import CombUnipotent.CountingProof.FrameCompatibility
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
