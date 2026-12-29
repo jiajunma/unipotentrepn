@@ -1,0 +1,100 @@
+\chapter{Independence of the adapted basis in the special action test}
+\label{chap:jams_transition}
+
+For the six native groups in JAMS Table 2.1 consider the same signature,
+dual partition and representation throughout. We change the coordinates
+of the defining representation in (2.1)--(2.2). In even orthogonal type
+the second component of the complex group matters.
+
+\begin{definition}[Column coordinates]
+  \label{def:jt_coordinates}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.coordinateChange, BMSZ.Theory.Paper.JAMS.Family.changeMatrix, BMSZ.Theory.Paper.JAMS.Family.gramAt}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.columnOperator}
+  \leanok
+  For bases $b,c$ viewed as isomorphisms from the column space, use the
+  coordinate map $b^{-1}c$, its matrix $P_{bc}$, the pullback of the
+  defining form by $b$ and the operator $b^{-1}A b$.
+\end{definition}
+
+\begin{lemma}[Change of coordinates]
+  \label{lem:jt_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.change_identity, BMSZ.Theory.Paper.JAMS.Family.change_mulVec, BMSZ.Theory.Paper.JAMS.Family.adapted_gram_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gramAt_change, BMSZ.Theory.Paper.JAMS.Family.columnOperator_change, BMSZ.Theory.Paper.JAMS.Family.classicalMatrix_columns}
+  \leanok
+  \uses{def:jt_coordinates}
+  The matrices $P_{bc}$ and $P_{cb}$ are inverse. The Gram matrix changes
+  by $G_c=P_{bc}^{t} G_b P_{bc}$ and the operator changes by conjugation.
+  Adaptation is equivalent to $G_b$ being the prescribed Gram matrix.
+  The group matrices in the path test are the coordinate matrices of the
+  defining action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the change on a column and cancel each successive basis with
+  its inverse. Evaluate the form on pairs of unit columns to identify its
+  Gram matrix. Evaluate the defining maps on the same columns.
+\end{proof}
+
+\begin{lemma}[Isometries and conjugation]
+  \label{lem:jt_gram}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.basis_change_isometry, BMSZ.Theory.Paper.JAMS.Family.classicalMatrix_change}
+  \leanok
+  \uses{lem:jt_columns}
+  For two adapted bases $P_{bc}$ preserves the prescribed form.
+  For any bases the group matrices satisfy $M_c(g)=P_{cb} M_b(g)P_{bc}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the common Gram matrix in the change formula and take
+  matrices of the conjugated operators.
+\end{proof}
+
+\begin{definition}[Transition in the full group]
+  \label{def:jt_full}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.basisTransition}
+  \leanok
+  \uses{lem:jt_gram}
+  Package $P_{bc}$ with its inverse and isometry proof in the full
+  complex group. There is no condition on the determinant.
+\end{definition}
+
+\begin{lemma}[Path derivatives and the stable ideal]
+  \label{lem:jt_transport}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.left_matrix_derivative, BMSZ.Theory.Paper.JAMS.Family.right_matrix_derivative, BMSZ.Theory.Paper.JAMS.Family.fullAction_inverse_generator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.killed_precompose, BMSZ.Theory.Paper.JAMS.Family.transport_differential}
+  \leanok
+  If a matrix model is replaced by $u^{-1}M(g)u$ with $u$ in the full
+  group, precomposition of the differentiating algebra action by the
+  action of $u$ supplies its differential. Annihilation of the original
+  representation by the designated stable ideal is preserved.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the finite sums for multiplication by a fixed matrix on
+  either side. Convert a velocity in the new coordinates to the old
+  coordinates. The inverse conjugations cancel on enveloping generators.
+  Membership in the stable ideal is preserved by the full group, so its
+  elements still act by zero on every vector.
+\end{proof}
+
+\begin{theorem}[The six tests in any fixed adapted basis]
+  \label{thm:jt_basis}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.change_adapted_action, BMSZ.Theory.Paper.JAMS.Family.specialClassical_at_basis}
+  \leanok
+  \uses{def:jt_full, lem:jt_transport}
+  Fix an adapted basis of the actual defining space. The original special
+  action test is equivalent to the same orbit, dimension, smooth category,
+  simplicity and genuineness tests together with a differentiating action
+  in this basis killed by the prescribed ideal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the witnesses from the basis in the original test to the
+  fixed basis using the full group transition. Conversely take the fixed
+  basis as the existential witness. All the other predicates refer to the
+  unchanged representation.
+\end{proof}
+
+This comparison assumes one adapted basis. Its existence and the
+construction of the differentiating action from smoothness are separate
+steps in the proof of (2.2).

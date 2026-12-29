@@ -15,7 +15,7 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open CharacterSpace.Parabolic
 
@@ -27,21 +27,21 @@ def realizeModels {E : LocalData} (r : FactorModels E) : Realizations E :=
   fun p h ↦ (r p h).realization
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-    (c : CycleDataAt b t h) (w : ClassicalAt b t h)
-    (r : FactorModels (ordinaryList b t h c w))
+    (c : CycleDataAt b hAtlas t h) (w : ClassicalAt b hAtlas t h)
+    (r : FactorModels (ordinaryList b hAtlas t h c w))
 
-def factorList : LocalData := groupList b t h c w (realizeModels r)
+def factorList : LocalData := groupList b hAtlas t h c w (realizeModels r)
 
-theorem factor_recover (a : LocalAssumptions (factorList b t h c w r)) :
-    LocalAssumptions (combinedList b t h c) :=
-  group_recover b t h c w (realizeModels r) a
+theorem factor_recover (a : LocalAssumptions (factorList b hAtlas t h c w r)) :
+    LocalAssumptions (combinedList b hAtlas t h c) :=
+  group_recover b hAtlas t h c w (realizeModels r) a
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-theorem theorem_2_1_at_factors [a : LocalAssumptions (factorList b t h c w r)]
+theorem theorem_2_1_at_factors [a : LocalAssumptions (factorList b hAtlas t h c w r)]
     (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := factor_recover b t h c w r a)) :
-    Application b t h c hz d (localProof := factor_recover b t h c w r a) :=
-  theorem_2_1_at_groups b t h c w (realizeModels r) hz d (a := a)
+    (d : AtOrbit b hAtlas t h c q z (localProof := factor_recover b hAtlas t h c w r a)) :
+    Application b hAtlas t h c hz d (localProof := factor_recover b hAtlas t h c w r a) :=
+  theorem_2_1_at_groups b hAtlas t h c w (realizeModels r) hz d (a := a)
 
 end BMSZ.Theory.GoodIntegral.Actual

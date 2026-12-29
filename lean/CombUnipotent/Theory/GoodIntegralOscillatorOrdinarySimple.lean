@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryPair
 import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryQuotient
 
 /-! # From bilinear Howe duality to maximal proper closed subspaces -/

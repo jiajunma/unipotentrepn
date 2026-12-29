@@ -13,26 +13,26 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-  (w : TestSystems b t h F)
+  (w : TestSystems b hAtlas t h F)
 open WavefrontRow.Incidence.Germs
 open WavefrontRow.Incidence.Germs.Column
 
 def testConvention : Prop :=
-  ∀ z : Available b t h F, TestConvention (base b t h F z.val).U.dk (w z).target
+  ∀ z : Available b hAtlas t h F, TestConvention (base b hAtlas t h F z.val).U.dk (w z).target
 
 def characterSet : Set CharacterModel :=
-  {Q | ∃ (z : Available b t h F) (j : NaturalAt b t h F z),
-    sourceCharacter (base b t h F z.val) (F z.val).u z.prop (w z) (canonicalHaar b t h F w z) j = Q ∨
-    targetCharacter (base b t h F z.val) (F z.val).u z.prop (w z) j = Q}
+  {Q | ∃ (z : Available b hAtlas t h F) (j : NaturalAt b hAtlas t h F z),
+    sourceCharacter (base b hAtlas t h F z.val) (F z.val).u z.prop (w z) (canonicalHaar b hAtlas t h F w z) j = Q ∨
+    targetCharacter (base b hAtlas t h F z.val) (F z.val).u z.prop (w z) j = Q}
 
 theorem character_image :
-    CharacterModel.toNuclearModel '' characterSet b t h F w =
-      traceSet b t h F w (canonicalHaar b t h F w) := by
+    CharacterModel.toNuclearModel '' characterSet b hAtlas t h F w =
+      traceSet b hAtlas t h F w (canonicalHaar b hAtlas t h F w) := by
   ext Q
   constructor
   · rintro ⟨M,⟨z,j,rfl|rfl⟩,rfl⟩
@@ -42,12 +42,12 @@ theorem character_image :
   · exact ⟨_,⟨z,j,Or.inl rfl⟩,rfl⟩
   exact ⟨_,⟨z,j,Or.inr rfl⟩,rfl⟩
 
-theorem formula_of_regular (test : testConvention b t h F w)
-    (tr : ∀ Q ∈ characterSet b t h F w, Q.Valid) (c : CharacterCycles b t h F) :
-    ∀ R ∈ germSet b t h F c w, R.p.Formula := by
+theorem formula_of_regular (test : testConvention b hAtlas t h F w)
+    (tr : ∀ Q ∈ characterSet b hAtlas t h F w, Q.Valid) (c : CharacterCycles b hAtlas t h F) :
+    ∀ R ∈ germSet b hAtlas t h F c w, R.p.Formula := by
   rintro _ ⟨z,f,rfl⟩
-  exact regular_formula (base b t h F z.val) (F z.val).u z.prop (w z)
-    (canonicalHaar b t h F w z) f (c.source z) (c.target z)
+  exact regular_formula (base b hAtlas t h F z.val) (F z.val).u z.prop (w z)
+    (canonicalHaar b hAtlas t h F w z) f (c.source z) (c.target z)
     ((forms b).covers z.val.p.tail) ((forms b).cycles z.val.p.tail)
     (test z) (fun j ↦ ⟨tr _ ⟨z,j,Or.inl rfl⟩,tr _ ⟨z,j,Or.inr rfl⟩⟩)
 
