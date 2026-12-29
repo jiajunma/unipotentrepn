@@ -1,7 +1,8 @@
+import CombUnipotent.Analysis.NativeRallisComplete
 import CombUnipotent.Theory.GoodParabolicSeries
 import CombUnipotent.Analysis.IntegralCycleFamilySiegelCharts
 
-/-! # Use the registered Siegel comparison on the same painted row -/
+/-! # The native Siegel decomposition on a painted row -/
 
 noncomputable section
 
@@ -32,8 +33,8 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 variable (m : Base D W b c p hd) (P : m.Z.family.SiegelFactors)
 
-/-- The comparison is registered once for the entire doubled family.
-Both the orbit and the determinant twists are read from this row. -/
+/-- The row supplies the support witness and the determinant twists.
+The scalar models are the given factors of this very family. -/
 def problem : ClassicalGroup.Family.SiegelProblem where
   A := (L.obj p.tail).toClassicalGroup
   U := m.U
@@ -47,18 +48,27 @@ def problem : ClassicalGroup.Family.SiegelProblem where
   twist _ := rfl
   factors := P
 
+/-- The native decomposition includes the strict quaternionic case at total size two. -/
+theorem rallis {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
+    {D : LocalData} {L : Stages} {x : ℕ} {xs : DualPart}
+    {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
+    {p : Paint (x :: xs)} {hd : 2 ≤ (L.obj p).sig.dim}
+    (m : GoodParabolic.Base D W b c p hd) (P : m.Z.family.SiegelFactors) :
+  (m.problem P).Rallis := by
+  exact (ClassicalGroup.RallisRange.decomposition (m.problem P)).1
+
 def Sections (P : m.Z.family.SiegelFactors) (domain : LiftDomain := .all) : Prop :=
   ∀ X : Smooth (L.obj p.tail), W.Admits C L domain p.tail X → P.Charts m.Z X
 
-def chartAt [LocalAssumptions D] (r : m.problem P ∈ D.siegel) {domain : LiftDomain}
+def chartAt {domain : LiftDomain}
     (h : m.Sections P domain) : GoodParabolic.Chart D W b c p hd domain where
   toBase := m
   comparison X hx :=
-    P.parabolic m.Z (LocalAssumptions.decomposition (m.problem P) r) (h X hx)
+    P.parabolic m.Z (m.rallis P) (h X hx)
 
-def chart [LocalAssumptions D] (r : m.problem P ∈ D.siegel) (h : m.Sections P) :
+def chart (h : m.Sections P) :
     GoodParabolic.Chart D W b c p hd :=
-  m.chartAt P r h
+  m.chartAt P h
 
 end GoodParabolic.Base
 
