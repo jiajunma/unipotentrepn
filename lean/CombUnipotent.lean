@@ -647,6 +647,8 @@ import CombUnipotent.CountingProof.TripleChange
 import CombUnipotent.CountingProof.BlockWedge
 import CombUnipotent.CountingProof.BlockOrientation
 import CombUnipotent.CountingProof.VeryEvenPartner
+import CombUnipotent.CountingProof.ParityRestriction
+import CombUnipotent.CountingProof.ParityTriple
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
