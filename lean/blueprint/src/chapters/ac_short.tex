@@ -1,0 +1,108 @@
+\chapter{Good filtrations and exact Harish-Chandra sequences}
+\label{chap:ac_short}
+
+We work with the algebraic pair of JAMS \S8.1 and the complex
+compact cover, keeping every component. A short exact sequence
+\[
+  0\longrightarrow U\xrightarrow{j} M\xrightarrow{p} V\longrightarrow 0
+\]
+consists of complex linear maps for both actions, with $j$ injective,
+$p$ surjective and $\operatorname{im}j=\ker p$.
+
+\begin{lemma}[The canonical sequence]
+  \label{lem:ac_hc_sequence}
+  \lean{BMSZ.AC.HC.Respects, BMSZ.AC.HC.Sequence, BMSZ.AC.HC.Respects.map}
+  \lean{BMSZ.AC.HC.Respects.comap, BMSZ.AC.HC.Respects.ker, BMSZ.AC.HC.Respects.range}
+  \lean{BMSZ.AC.HC.subK, BMSZ.AC.HC.subD, BMSZ.AC.HC.sub}
+  \lean{BMSZ.AC.HC.inclusion}
+  \lean{BMSZ.AC.HC.quotientK, BMSZ.AC.HC.quotientD, BMSZ.AC.HC.quotient}
+  \lean{BMSZ.AC.HC.projection, BMSZ.AC.HC.canonical}
+  \lean{BMSZ.AC.HC.FiniteLength.of_strictMono, BMSZ.AC.HC.Respects.of_injective, BMSZ.AC.HC.Respects.of_surjective}
+  \lean{BMSZ.AC.HC.Sequence.length}
+  \leanok
+  \uses{def:ac_module}
+  Images and preimages of invariant spaces are invariant. Every
+  joint invariant subspace yields a canonical exact sequence with
+  that submodule and the quotient. Both chain conditions pass to
+  the outside terms of any exact sequence as above.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the two actions to the submodule and descend them to
+  cosets. On the submodule, apply a linear retraction to each of
+  the two polynomial expressions for the compact action. Extend a
+  scalar test by the same retraction to differentiate on the
+  original path. On the quotient take a representative, project
+  both expressions and pull the scalar test back. The Lie bracket
+  and covariance commute with inclusion and projection. Images by
+  $j$ and preimages by $p$ preserve strict inclusion of subspaces
+  by injectivity and surjectivity, respectively. Pull back the two
+  well-founded relations along these maps.
+\end{proof}
+
+\begin{theorem}[Strict exactness for the induced filtrations]
+  \label{thm:ac_hc_strict}
+  \lean{BMSZ.AC.HC.inverse, BMSZ.AC.HC.inverse_maps, BMSZ.AC.HC.inverse_injective}
+  \lean{BMSZ.AC.HC.inverse_degree, BMSZ.AC.HC.inverse_finite}
+  \lean{BMSZ.AC.HC.strict_exact, BMSZ.AC.HC.equivariant}
+  \lean{BMSZ.AC.HC.Sequence.actions, BMSZ.AC.HC.Sequence.left_acts, BMSZ.AC.HC.Sequence.right_acts}
+  \lean{BMSZ.AC.HC.Sequence.pull, BMSZ.AC.HC.Sequence.push, BMSZ.AC.HC.Sequence.pull_space}
+  \lean{BMSZ.AC.HC.Sequence.push_space, BMSZ.AC.HC.Sequence.pull_maps, BMSZ.AC.HC.Sequence.push_maps}
+  \lean{BMSZ.AC.HC.Sequence.good_pull, BMSZ.AC.HC.Sequence.good_push}
+  \lean{BMSZ.AC.HC.Sequence.symbols, BMSZ.AC.HC.Sequence.left_symbols, BMSZ.AC.HC.Sequence.right_symbols}
+  \lean{BMSZ.AC.HC.Sequence.cycles}
+  \leanok
+  \uses{lem:ac_hc_sequence,thm:ac_filtration,thm:ac_mixed}
+  For any good filtration $F$ on $M$ with the prescribed Lie
+  operators, $A_n=j^{-1}F_n$ and $B_n=pF_n$ are compatible good
+  filtrations. The induced polynomial maps on symbols form an
+  equivariant short exact sequence. Under a power bound on the
+  middle term the three graded modules have defined classes,
+  with the middle class the sum of the outside classes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Commutation with the Lie action gives the degree bounds and
+  commutation with each trace symbol. Apply $j,p$ to finite
+  sequences of representatives term by term. Lower terms map to
+  lower terms. For $j$, mapping to a lower term implies being a
+  lower term by the inverse image definition. For $p$, lift at
+  each nonzero degree. If $x\in F_n$ maps into $B_{n-1}$, subtract
+  $y\in F_{n-1}$ with $p y=p x$. The difference is in $F_n\cap\ker p$.
+  Factoring $j$ through $\ker p$ is surjective at every level,
+  so this proves exactness also for a general injection.
+  The actions commute on representatives.
+  The middle graded module is Noetherian. Thus its submodule
+  and quotient are finitely generated, giving both eventual
+  recurrences by Theorem~\ref{thm:ac_filtration}. The power
+  bound passes through the exact sequence, so apply additivity
+  of the full stabilizer reading.
+\end{proof}
+
+\begin{theorem}[Additivity for arbitrary good filtrations]
+  \label{thm:ac_hc_exact}
+  \lean{BMSZ.AC.HC.rank_cycles, BMSZ.AC.HC.exact_cycles}
+  \lean{BMSZ.AC.HC.Sequence.bounded_cycles}
+  \leanok
+  \uses{thm:ac_hc_strict,thm:ac_bundle_cycle,thm:ac_transport,def:ac_support}
+  For an occurring orbit let a power of the slice ideal kill
+  $\operatorname{gr}_F M$. For any compatible good filtrations on
+  $U$ and $V$ each graded module has a power bound, and
+  \[
+     \operatorname{AC}(M)=\operatorname{AC}(U)+\operatorname{AC}(V)
+  \]
+  in the stabilizer group and the complex orbit bundle group.
+  With the support comparison of Lemma 8.2 these statements
+  apply to any exact sequence with finite length and the
+  two-sided annihilator bound on $M$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Replace the ideal by the equal rank ideal. Apply the preceding
+  theorem and compare each induced good filtration with the
+  independently chosen one. This both transports the power and
+  preserves the class. Apply the additive map to the complex
+  bundle group. For the last assertion use the support comparison
+  on the middle term, followed by the converse on each outside
+  term. Only this last assertion requires issue 49.
+\end{proof}

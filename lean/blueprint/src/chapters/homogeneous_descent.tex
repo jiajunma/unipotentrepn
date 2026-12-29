@@ -1658,3 +1658,98 @@ of the calculations below uses a regular section of an orbit map.
   coefficient gives the integral assertion. Evaluation is an
   isomorphism for both choices of coefficients.
 \end{proof}
+
+\section{The geometric quotient of a line}
+
+\begin{lemma}[Square test for the quotient]
+  \label{lem:hom_quotient_square}
+  \lean{BMSZ.Homogeneous.square_entry_line, BMSZ.Homogeneous.EntrySquare, BMSZ.Homogeneous.squareSpace}
+  \lean{BMSZ.Homogeneous.JointQuotient.partner, BMSZ.Homogeneous.JointQuotient.rank, BMSZ.Homogeneous.PartnerAction.genuine}
+  \lean{BMSZ.Homogeneous.PartnerAction, BMSZ.Homogeneous.partner_derivative, BMSZ.Homogeneous.partner_square}
+  \lean{BMSZ.Homogeneous.JointQuotient.admissible, BMSZ.Homogeneous.lineGenerator_rank, BMSZ.Homogeneous.lineGenerator_scalar}
+  \lean{BMSZ.Homogeneous.lineGenerator}
+  \leanok
+  \uses{prop:hom_matrix_twist,thm:hom_classify,lem:hom_dual_cover,lem:reflection_curve,lem:reflection_vacuum}
+  Consider a regular descent of a Howe pair of classical spaces
+  and classical covers with the vacuum squares of
+  Lemma~\ref{lem:reflection_vacuum}. Let $f$ be a joint point
+  for the two orbit representatives. For a source line of
+  character $\chi$, a nonzero regular quotient as in (4.18) has
+  dimension one. It is genuine on the dual target cover and its
+  square satisfies the derivative condition of Definition 4.2.
+  On the orbit representatives of the given classical type it
+  is the stabilizer representation of an admissible line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Surjectivity gives the dimension bound. For each pair of
+  matching elements $g,k$ on the source and target, the
+  operator on the quotient is scalar multiplication by
+  \[
+        \omega_t(k)\,\omega_s(g)\,\chi(g).
+  \]
+  If $k$ belongs to the covering kernel we may take $g=1$.
+  Since $\omega_t(k)^2=1$, this gives the required action of
+  the inverse vacuum on the dual cover, including both sheets.
+  For a curve $k(z)$ in the target stabilizer, choose the
+  source partners of Lemma~\ref{lem:reflection_curve}.
+  Lemma~\ref{lem:reflection_vacuum} differentiates the
+  square of the displayed scalar along this curve. Its
+  derivative is the trace on the target stabilizer.
+  Twisting by the vacuum descends the representation to the
+  matrix stabilizer. The operator square test survives this
+  descent because untwisting recovers the original operators.
+  The representative is nilpotent and lies in the minus
+  space, so the rank one case of the matrix classification
+  applies. Untwisting identifies the original quotient.
+\end{proof}
+
+\begin{proposition}[When a summand survives]
+  \label{prop:hom_quotient_survival}
+  \lean{BMSZ.Homogeneous.entry_nonzero_iff, BMSZ.Homogeneous.JointQuotient.nonzero_iff, BMSZ.Homogeneous.JointQuotient.equivalence}
+  \lean{BMSZ.Homogeneous.relations_iff, BMSZ.Homogeneous.summand_nonzero_at, BMSZ.Homogeneous.summand_nonzero_iff}
+  \leanok
+  \uses{prop:hom_transfer,lem:hom_quotient_square}
+  In (4.18) the summand for the two fixed orbits is nonzero
+  if and only if there is a joint point $f$ and
+  $\omega_s(g)\chi(g)=1$ for every $g$ fixing $f$.
+  For a nonempty joint fibre the test may be made at any
+  one of its points. In the nonzero case the quotient map
+  is an isomorphism of the underlying vector spaces.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At a joint point the relation subspace is spanned by
+  $(\omega_s(g)\chi(g)-1)v$ for the indicated $g$ and all
+  source vectors $v$. Every such $g$ stabilizes the source
+  moment value. The span vanishes exactly when all scalar
+  differences vanish. By rank and nullity a quotient of a
+  line is nonzero precisely in this case. The rank map
+  detects a nonzero single bundle, and the zero space gives
+  zero in the Grothendieck group. The presentation applies
+  at every point, while the empty fibre contributes zero.
+\end{proof}
+
+\begin{theorem}[Construction, Lemma 8.23]
+  \label{thm:hom_823}
+  \lean{BMSZ.Homogeneous.summand_character, BMSZ.Homogeneous.summand_admissible, BMSZ.Homogeneous.summand_cone}
+  \lean{BMSZ.Homogeneous.orbit_summand_line, BMSZ.Homogeneous.lemma_8_23, BMSZ.Homogeneous.summand_complex_nonzero}
+  \leanok
+  \uses{lem:hom_quotient_square,prop:hom_quotient_survival,cor:hom_iso_line,prop:hom_transfer}
+  Under the preceding hypotheses, every summand (4.19)
+  starting from an admissible orbit bundle is zero or the
+  class of an admissible orbit bundle on the specified
+  target orbit. The same zero criterion holds over the
+  integers and after extension of scalars to $\mathbb C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Corollary~\ref{cor:hom_iso_line} identifies the source
+  fibre with a stabilizer line. If the class survives, apply
+  Lemma~\ref{lem:hom_quotient_square} to the presentation at
+  a joint point. The target character agrees with the scalar
+  formula for every matched pair. Transport the resulting
+  line back by the equivalence on the target orbit.
+  Its class remains nonzero after extending scalars, since
+  it has rank one at this orbit.
+\end{proof}

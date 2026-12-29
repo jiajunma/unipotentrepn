@@ -2894,6 +2894,7 @@ import CombUnipotent.Annihilator.OrbitHeight
 import CombUnipotent.Annihilator.OrbitDrop
 import CombUnipotent.Annihilator.OrbitLeading
 import CombUnipotent.Annihilator.DominantModules
+import CombUnipotent.Annihilator.VermaGenerator
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -5828,6 +5829,7 @@ import CombUnipotent.AC.MixedClass
 import CombUnipotent.AC.Native
 import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
+import CombUnipotent.AC.HCBoundedCycles
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
