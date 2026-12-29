@@ -1,0 +1,185 @@
+\chapter{Local strictness of a filtered cokernel}
+\label{chap:ac_local_strictness}
+
+This is K3 of the proof companion. It concerns the possible loss in
+passing from the commutative lift to the symbol of the full quotient.
+The first symbol homology in its application is a separate calculation.
+Let $C_2\xrightarrow{i} C_1\xrightarrow{d} C_0$ be a complex over a
+commutative base, for example over $\mathbb Z$. The filtrations are
+increasing and exhaustive, indexed by all integers. Both maps preserve
+the levels. Write $Q=C_0/d C_1$ and $B$ for the commutative symbol ring.
+
+\begin{lemma}[The actual quotient filtration]
+  \label{lem:ac_rees_cokernel}
+  \lean{BMSZ.AC.Filtered.Levels, BMSZ.AC.Filtered.Levels.rees}
+  \lean{BMSZ.AC.Filtered.Levels.shift, BMSZ.AC.Filtered.Levels.shift_injective}
+  \lean{BMSZ.AC.Filtered.Levels.shift_pow, BMSZ.AC.Filtered.Levels.shift_pow_injective}
+  \lean{BMSZ.AC.Filtered.Levels.Gr, BMSZ.AC.Filtered.Levels.symbol}
+  \lean{BMSZ.AC.Filtered.Levels.symbol_onto, BMSZ.AC.Filtered.Levels.symbol_eq_zero}
+  \lean{BMSZ.AC.Filtered.Levels.symbol_shift, BMSZ.AC.Filtered.Arrow}
+  \lean{BMSZ.AC.Filtered.Arrow.lift, BMSZ.AC.Filtered.Arrow.lift_shift}
+  \lean{BMSZ.AC.Filtered.Arrow.lift_power, BMSZ.AC.Filtered.Arrow.shift_stable}
+  \lean{BMSZ.AC.Filtered.Arrow.gr, BMSZ.AC.Filtered.Arrow.gr_symbol}
+  \lean{BMSZ.AC.Filtered.Arrow.image, BMSZ.AC.Filtered.Arrow.projection}
+  \lean{BMSZ.AC.Filtered.Arrow.projection_onto, BMSZ.AC.Filtered.Arrow.gr_onto}
+  \lean{BMSZ.AC.Filtered.Levels.symbol_zero_iff, BMSZ.AC.Filtered.Levels.symbol_eq_iff}
+  \lean{BMSZ.AC.Filtered.Arrow.projection_lift, BMSZ.AC.Filtered.Arrow.projection_gr}
+  \lean{BMSZ.AC.Filtered.Arrow.clear_levels, BMSZ.AC.Filtered.Arrow.image_kernel}
+  \leanok
+  \uses{def:ac_rees_axis,lem:ac_rees_identification}
+  Put $L_j=\sum_n F_n C_j\,t^n$ using finite Laurent sums.
+  The shift $t$ is injective and the symbols are $L_j/t L_j$.
+  Give $Q$ the image filtration. Then
+  \[
+    L_0\longrightarrow L(Q)
+    \quad\text{is onto with kernel}\quad
+    \bigcup_{r\ge0}(d L_1:t^r).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The shift changes the index by one. Divisibility means precisely
+  that the coefficient at each $n$ is in $F_{n-1}$. Lift coefficients
+  of a finite sum in the quotient at their given levels, lifting zero
+  to zero. For a kernel element $x$, choose $y_n$ with $d y_n=x_n$,
+  again lifting zero to zero. Choose $m(n)$ with $y_n\in F_{m(n)}$.
+  A nonnegative upper bound for $m(n)-n$ on the finite support gives
+  $r$ with $t^r x\in dL_1$. The converse uses shift injectivity on $L(Q)$.
+\end{proof}
+
+\begin{lemma}[Divide a boundary by the shift]
+  \label{lem:ac_first_shift}
+  \lean{BMSZ.AC.Filtered.Arrow.chain_lift, BMSZ.AC.Filtered.Arrow.chain_gr}
+  \lean{BMSZ.AC.Filtered.Arrow.H, BMSZ.AC.Filtered.Arrow.parameter}
+  \lean{BMSZ.AC.Filtered.Arrow.parameter_mk, BMSZ.AC.Filtered.Arrow.divide}
+  \lean{BMSZ.AC.Filtered.Arrow.residue_exists, BMSZ.AC.Filtered.Arrow.residue}
+  \lean{BMSZ.AC.Filtered.Arrow.residue_apply}
+  \lean{BMSZ.AC.Filtered.Arrow.boundaries, BMSZ.AC.Filtered.Arrow.first}
+  \lean{BMSZ.AC.Filtered.Arrow.boundary_zero, BMSZ.AC.Filtered.Arrow.connecting}
+  \lean{BMSZ.AC.Filtered.Arrow.connecting_mk, BMSZ.AC.Filtered.Arrow.first_kernel}
+  \leanok
+  \uses{lem:ac_rees_cokernel}
+  For $H=L_0/dL_1$, first symbol homology maps onto $\ker(t:H\to H)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift a cycle to $z\in L_1$. Write $dz=t u$ and take the class of
+  $u$ in $H$. Changing $z$ by $tw$ changes $u$ by $dw$, using shift
+  injectivity. Adding $i v$ has no effect since $di=0$. Conversely
+  any class killed by $t$ has such a representative $u$.
+\end{proof}
+
+\begin{lemma}[Representatives of symbols]
+  \label{lem:ac_graded_operators}
+  \lean{BMSZ.AC.Filtered.Arrow.Lifts, BMSZ.AC.Filtered.Arrow.Lifts.right_power}
+  \lean{BMSZ.AC.Filtered.Arrow.Lifts.gr_smul, BMSZ.AC.Filtered.Arrow.Lifts.cycle}
+  \lean{BMSZ.AC.Filtered.Arrow.Lifts.onH, BMSZ.AC.Filtered.Arrow.Lifts.residue_natural}
+  \lean{BMSZ.AC.Filtered.Arrow.Lifts.kill_residue}
+  \lean{BMSZ.AC.Filtered.Operator, BMSZ.AC.Filtered.Operator.lift}
+  \lean{BMSZ.AC.Filtered.Operator.lift_shift, BMSZ.AC.Filtered.Arrow.Homogeneous}
+  \lean{BMSZ.AC.Filtered.Arrow.liftable, BMSZ.AC.Filtered.Arrow.lifts_of_homogeneous}
+  \lean{BMSZ.AC.Filtered.Arrow.lifts_of_spanning}
+  \leanok
+  \uses{lem:ac_first_shift}
+  A scalar $b\in B$ acts on the first obstruction by any operators
+  on $L_1,L_0$ commuting with $t,d$ and inducing $b$ on symbols.
+  Such operators exist whenever the symbols represented by homogeneous
+  filtered operators generate $B$ additively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A filtered operator of degree $r$ sends the coefficient at $n-r$
+  to the coefficient at $n$. This commutes with $t$. Take a finite
+  sum of such lifts for an inhomogeneous symbol. Applying the two
+  operators to $dz=tu$ proves naturality of the obstruction.
+  Multiplication of the chosen lifts need not agree with the choice
+  of lift for a product.
+\end{proof}
+
+\begin{lemma}[Torsion of arbitrary order]
+  \label{lem:ac_symbol_torsion}
+  \lean{BMSZ.AC.Filtered.Arrow.Clears, BMSZ.AC.Filtered.Arrow.lower_order}
+  \lean{BMSZ.AC.Filtered.Arrow.clear_power, BMSZ.AC.Filtered.Arrow.lift_to_saturation}
+  \lean{BMSZ.AC.Filtered.Arrow.symbol_kernel}
+  \lean{BMSZ.AC.Filtered.Compatible, BMSZ.AC.Filtered.Compatible.prevMap}
+  \lean{BMSZ.AC.Filtered.Compatible.nextMap, BMSZ.AC.Filtered.Compatible.quotientMap}
+  \lean{BMSZ.AC.Filtered.Compatible.Coker, BMSZ.AC.Filtered.Compatible.comparison}
+  \lean{BMSZ.AC.Filtered.Compatible.comparison_mk, BMSZ.AC.Filtered.Compatible.comparison_symbol}
+  \lean{BMSZ.AC.Filtered.Compatible.comparison_onto, BMSZ.AC.Filtered.Compatible.comparison_commutes}
+  \lean{BMSZ.AC.Filtered.Compatible.coker_torsion}
+  \leanok
+  \uses{lem:ac_graded_operators,lem:ac_rees_cokernel}
+  The canonical $B$-linear comparison
+  \[
+    p:\operatorname{coker}(\operatorname{gr}d)
+       \longrightarrow \operatorname{gr} Q
+  \]
+  is onto and equivariant for compatible actions. Fix a multiplicative
+  set $S\subset B$ whose elements lift as above. If every symbol cycle
+  becomes a boundary after multiplication by some element of $S$,
+  each element of $\ker p$ is killed by some element of $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $[x]$, the map takes the class of the projection of $x$.
+  This gives surjectivity and equivariance. A lift of an element of
+  the kernel projects into $t L(Q)$. Subtract $t$ times a lift of
+  its quotient by $t$. Now $t^n x$ is a boundary for some $n$ by the
+  image calculation. For $n=0$ take $1\in S$. If $t^{n+1}x=dz$,
+  choose $s\in S$ killing the symbol cycle of $z$ modulo boundaries.
+  Naturality shows that the lifted operator takes $t^n x$ into
+  $d L_1$. Commute it with $t^n$ and apply induction to the new
+  representative. Multiply the two denominators. Only the individual
+  element needs a finite exponent.
+\end{proof}
+
+\begin{theorem}[The localized comparison]
+  \label{thm:ac_local_strictness}
+  \lean{BMSZ.AC.Filtered.cycle_denominator, BMSZ.AC.Filtered.localized_bijective}
+  \lean{BMSZ.AC.Filtered.fractionMap, BMSZ.AC.Filtered.fractionMap_mk}
+  \lean{BMSZ.AC.Filtered.Compatible.clear_of_exact, BMSZ.AC.Filtered.symbol_cokernel_of_lifts}
+  \lean{BMSZ.AC.Filtered.symbol_cokernel_of_first_homology, BMSZ.AC.Filtered.symbol_isomorphism}
+  \leanok
+  \uses{lem:ac_symbol_torsion}
+  With these symbol actions, if the two localized symbol maps are
+  exact at the middle term, $p_S$ is an isomorphism over $S^{-1} B$.
+  It carries the class of $x/s$ to the projected class with the
+  same denominator.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Express $z/1$ as a boundary of $y/s$. Equality of fractions gives
+  $u\in S$ with $i(u y)=us z$ on symbols. Apply the preceding lemma.
+  If $p(x)/s=0$, some $u\in S$ has $ux\in\ker p$. A second
+  denominator kills $ux$, so $x/s=0$. Surjectivity passes to
+  fractions. This proof uses only commutative localization.
+\end{proof}
+
+\begin{lemma}[Degree test and obstruction]
+  \label{lem:ac_shifted_test}
+  \lean{BMSZ.AC.Filtered.Levels.delay, BMSZ.AC.Filtered.Raising}
+  \lean{BMSZ.AC.Filtered.Raising.delayed, BMSZ.AC.Filtered.Raising.delayed_chain}
+  \lean{BMSZ.AC.Filtered.Raising.delayed_eq, BMSZ.AC.Filtered.fock_offsets}
+  \lean{BMSZ.AC.Filtered.ZeroPrincipal.point, BMSZ.AC.Filtered.ZeroPrincipal.identity}
+  \lean{BMSZ.AC.Filtered.ZeroPrincipal.differential, BMSZ.AC.Filtered.ZeroPrincipal.onto}
+  \lean{BMSZ.AC.Filtered.ZeroPrincipal.gr_vanish, BMSZ.AC.Filtered.ZeroPrincipal.gr_nonzero}
+  \lean{BMSZ.AC.Filtered.ZeroPrincipal.prev, BMSZ.AC.Filtered.ZeroPrincipal.compatible}
+  \lean{BMSZ.AC.Filtered.ZeroPrincipal.not_injective}
+  \leanok
+  \uses{lem:ac_symbol_torsion}
+  A differential raising the level by at most one preserves
+  the filtration with exterior degree $j$ added to the level of
+  $C_j$. Terms preserving the original level disappear on symbols.
+  The comparison can fail to be injective even for a surjection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace $F_n$ by $F_{n-j}$. Both raising the polynomial degree
+  by two and raising the source level by one compensate for the
+  decrement of $j$ in the weight $\lfloor l/2\rfloor+m+j$.
+  A difference preserving the old degree is divisible by $t$
+  in the new indexing. As a test use the identity over a nonzero
+  ring with one jump, delaying the source by one. The symbol map
+  is zero but the target symbol of one survives in its cokernel.
+  The actual quotient is zero.
+\end{proof}

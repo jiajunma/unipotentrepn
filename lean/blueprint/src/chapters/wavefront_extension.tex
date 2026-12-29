@@ -2009,3 +2009,65 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Finally if $[D,x]=0$, the velocity defined by $D$ at fixed
   matrix satisfies Theorem~\ref{thm:eigenflag_rigid}.
 \end{proof}
+
+\subsection{The eigenflag differential}
+\begin{lemma}
+  \label{lem:eigenflag_moving}
+  \lean{BMSZ.Orbit.Eigenflag.plane_velocity, BMSZ.Orbit.Eigenflag.zero_plane_velocity, BMSZ.Orbit.Eigenflag.incidence_velocity, BMSZ.Orbit.Eigenflag.incidence_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.shifted_power, BMSZ.Orbit.Eigenflag.framed_minors, BMSZ.Orbit.Eigenflag.tangent_equations, BMSZ.Orbit.Eigenflag.tangent_equations_iff}
+  \leanok
+  \uses{thm:eigenflag_frame,lem:eigenflag_frame,lem:eigenflag_dual_rank}
+  Write $\pi:V\to V/P$. A tangent triple $(A,a,w)$ consists
+  of matrix, scalar and Grassmannian velocities. Write $F,G$
+  for lifts of the motions of $P,P^\perp$, with $w=\pi F|_P$.
+  Impose skewness of $A$, differentiated isotropy and
+  orthogonality, $(A+xF)|_P=a\,\mathrm{id}_P$, and the source
+  rank minors on the middle powers. For any parameter direction
+  $H$ of Theorem~\ref{thm:eigenflag_frame} the solutions are
+  exactly
+  \[
+      ([D,x]+aH,\ a,\ \pi D|_P),\qquad D\in\mathfrak g.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the given frames the middle velocity for power $i$ is
+  the restriction and projection of $Y_i+x^iG-Fx^i$.
+  Extend $F|_P$ to a skew map $E$ by Lemma~\ref{lem:eigenflag_frame}.
+  On $z\in P^\perp$ satisfying $x^iz\in P$, the difference
+  from $Y_i-[E,x^i]$ is $x^i(G-E)z\in x^i(P^\perp)$.
+  By Lemma~\ref{lem:eigenflag_dual_rank} this preserves
+  exactly the required minors. Now $Y_i-[E,x^i]$ is the
+  variation for $A-[E,x]$. Apply
+  Theorem~\ref{thm:eigenflag_frame} and add the stabilizer
+  velocity to $E$. Conversely one can use $F=G=D$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_differential}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_directions, BMSZ.Orbit.Eigenflag.mem_directions, BMSZ.Orbit.Eigenflag.tangent_space, BMSZ.Orbit.Eigenflag.tangent_space_mem, BMSZ.Orbit.Eigenflag.tangent_space_iff}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_projection, BMSZ.Orbit.Eigenflag.projection_exists, BMSZ.Orbit.Eigenflag.coordinate_map, BMSZ.Orbit.Eigenflag.coordinates_onto, BMSZ.Orbit.Eigenflag.coordinates_injective, BMSZ.Orbit.Eigenflag.tangent_coordinates}
+  \lean{BMSZ.Orbit.Eigenflag.directions_le, BMSZ.Orbit.Eigenflag.extend_projection, BMSZ.Orbit.Eigenflag.coordinates_unique}
+  \leanok
+  \uses{lem:eigenflag_moving}
+  Put $T_x=[\mathfrak g,x]$ and let $p:\mathfrak g\to T_x$
+  be any projection. At each admissible flag over $x$,
+  \[
+      (A,a,w)\longmapsto (pA,a)
+  \]
+  is a linear isomorphism from the solution space of the
+  first-order equations to $T_x\times\mathbf C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $(v,a)$ choose $D$ with $[D,x]=v-a\,pH$.
+  Lemma~\ref{lem:eigenflag_moving} gives a preimage.
+  In the kernel $a=0$, so $A\in T_x$ and $pA=0$
+  imply $A=0$. Now $D$ commutes with $x$, hence
+  $DP\subseteq P$ by Theorem~\ref{thm:eigenflag_frame}.
+  Thus $w=0$. For matrix coordinates extend $p$ by any
+  retraction onto $\mathfrak g$.
+  This proves the differential assertion of G6. Passing
+  to the completed local rings additionally requires a
+  family with this invertible linear term.
+\end{proof}

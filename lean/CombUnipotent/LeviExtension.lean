@@ -168,3 +168,10 @@ import CombUnipotent.Orbit.Eigenflag.Parameter
 import CombUnipotent.Orbit.Eigenflag.ConstantMiddle
 import CombUnipotent.Orbit.Eigenflag.FrameMotion
 import CombUnipotent.Orbit.Eigenflag.Stabilizer
+import CombUnipotent.Orbit.Eigenflag.IncidenceVelocity
+import CombUnipotent.Orbit.Eigenflag.FramedMinors
+import CombUnipotent.Orbit.Eigenflag.TangentEquations
+import CombUnipotent.Orbit.Eigenflag.TangentSpace
+import CombUnipotent.Orbit.Eigenflag.Projection
+import CombUnipotent.Orbit.Eigenflag.TangentCoordinates
+import CombUnipotent.Orbit.Eigenflag.LieCoordinates

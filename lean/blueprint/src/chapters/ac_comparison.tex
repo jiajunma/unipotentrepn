@@ -460,6 +460,66 @@ Issue 16 records the applications to Sections 8 and 10.
   The two pieces cannot both be small by stability under extensions.
 \end{proof}
 
+\begin{definition}[Filtrations for one orbit]
+  \label{def:ac_orbit_filtration}
+  \lean{BMSZ.AC.Orbit.single, BMSZ.AC.Orbit.total, BMSZ.AC.Orbit.openLength, BMSZ.AC.Orbit.extend, BMSZ.AC.Orbit.sameClass}
+  \leanok
+  \uses{def:ac_factor_value}
+  A single factor is small or elementary. A finite filtration total
+  is given recursively by the value of one factor or by adding
+  totals for a submodule and quotient. An open length is a natural
+  number additive on short exact sequences in $D$, zero precisely
+  on the small objects $S$ there. Choose a filtration total where
+  one exists and zero otherwise. Test equality of classes by every
+  isomorphism invariant function to an abelian group additive on
+  the specified class.
+\end{definition}
+
+\begin{lemma}[Refinement and independence]
+  \label{lem:ac_orbit_refinement}
+  \lean{BMSZ.AC.Orbit.single_sub, BMSZ.AC.Orbit.single_surj, BMSZ.AC.Orbit.single_parts, BMSZ.AC.Orbit.single_split, BMSZ.AC.Orbit.single_iso, BMSZ.AC.Orbit.intersection_swap, BMSZ.AC.Orbit.cross_quotient, BMSZ.AC.Orbit.quotient_swap, BMSZ.AC.Orbit.total.iso, BMSZ.AC.Orbit.total.of_single, BMSZ.AC.Orbit.total.split, BMSZ.AC.Orbit.total.unique}
+  \leanok
+  \uses{def:ac_orbit_filtration, lem:ac_elementary_split}
+  Under the preceding hypotheses on the ambient and small classes,
+  the scalar comparison and the additive reading, every filtration
+  total splits at every submodule. Any two totals agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Single factors are stable under subquotients. Their values
+  respect isomorphisms and split by the preceding lemma and
+  additivity on $S$. If the last split was at $U$ and the desired
+  split is at $V$, split $U$ at $U\cap V$ and the quotient by
+  $U$ at the image of $V$. Exchanging $U,V$ gives the same
+  intersection, the two pieces $U/(U\cap V)$ and $V/(U\cap V)$
+  in the opposite order, and the same quotient by $U+V$.
+  This proves the splitting assertion by induction. For uniqueness
+  split the second filtration at the last split of the first and
+  use induction. On a single factor every further refinement has
+  the prescribed total.
+\end{proof}
+
+\begin{theorem}[Removing one open orbit given an open length]
+  \label{thm:ac_remove_open}
+  \lean{BMSZ.AC.Orbit.total_exists, BMSZ.AC.Orbit.extend_spec, BMSZ.AC.Orbit.extend_reading, BMSZ.AC.Orbit.extend_small, BMSZ.AC.Orbit.remove_open, BMSZ.AC.Orbit.remove_point_orbit}
+  \leanok
+  \uses{lem:ac_orbit_refinement, lem:ac_finite_at_point}
+  In the setting of Lemma~\ref{lem:ac_finite_at_point}, suppose
+  there is an open length for $D$ and its indicated complement $S$.
+  Any two objects of $S$ with equal classes in $D$ have equal
+  classes in $S$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split a module that is not a single factor into two nonsmall
+  pieces. Both lengths decrease. Induction gives a finite
+  filtration, so the chosen total is defined on $D$. Refinement
+  and independence give additivity, and a small module retains
+  its original value. Apply equality in $D$ to this extension
+  of each reading on $S$. The geometric length still has to be
+  constructed for the orbit being removed.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
