@@ -2419,3 +2419,103 @@ of coinvariants have the Hausdorff quotient topology.
   prescribed seminorm. One last weighted average ensures the desired
   translation bound without losing the lower estimate.
 \end{proof}
+
+\section{The compact Laplacian on a Hilbert majorant}
+
+\begin{lemma}[Controlling a central operator]
+  \label{lem:native_rallis_casimir}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.top_power, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.next_power}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.graph_norm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.central_norm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.infinitesimal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.casimir, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.casimir_apply}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.casimir_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.casimir_commutes}
+  \leanok
+  \uses{thm:native_rallis_source_majorant,lem:howe_trace_polynomial}
+  For the trace-orthogonal Cartan axes $a_i$ and $p_j$, write
+  $D_X=d\pi(X)$,
+  $\Delta_K=\sum_i D_{a_i}^2$, and
+  $T=\Delta_K-\sum_j D_{p_j}^2$.
+  This signed Casimir commutes with the group. The preceding majorant
+  can be chosen so that $T$ is bounded for its norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transfer the adjoint action between the two factors of the trace
+  tensor. This proves commutation, and continuity follows from the
+  finite sum. Take a monic polynomial annihilating $T$, multiply
+  it by $X$ to ensure positive degree $m$, and replace $q(x)^2$
+  by $\sum_{j<m} q(T^j x)^2$. The polynomial bounds the next
+  power. Each summand has the same translation bound.
+\end{proof}
+
+\begin{lemma}[The real part of the infinitesimal action]
+  \label{lem:native_rallis_diagonal_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.toMetric, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.in_metric, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.matrix_velocity}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.factor_lip}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.derivative_estimate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.LocalGrowth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.local_of_exact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.form_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.diagonal_bound}
+  \leanok
+  \uses{lem:native_rallis_casimir}
+  Write $J(x,x)=q(x)^2$. For each real Lie algebra direction $X$,
+  there is $C\ge0$ such that
+  \[
+    |\operatorname{Re}J(x,D_Xx)|\le C q(x)^2 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the defining real matrices along the lifted
+  one-parameter subgroup. Near zero the translation cost is at most
+  $1+C|t|$. The real part of $J(x,\pi(\exp(tX))x)$ is therefore at
+  most $(1+C|t|)q(x)^2$, with equality at zero. Take the two one-sided
+  limits of its difference quotient. Continuity of $J(x,\cdot)$
+  for the original topology permits weak differentiation.
+\end{proof}
+
+\begin{theorem}[Split derivatives from compact derivatives]
+  \label{thm:native_rallis_split_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.polarized_squares, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.polarized_derivative, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.energy}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.split_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.sum_control}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.compactSquare, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.split_bound}
+  \leanok
+  \uses{lem:native_rallis_casimir,lem:native_rallis_diagonal_bound}
+  If $T$ is bounded for $q$ and the local translation bounds
+  above hold, then for a constant $C$ independent of $j$ and $x$,
+  \[
+    q(D_{p_j}x)\le C\max(q(x),q(\Delta_K x)).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a direction $D$ with diagonal bound $c$, use the upper
+  bound at $rx+Dx$ and the lower bound at $rx-Dx$, with
+  $r=2(1+c)$. Expansion gives
+  $q(Dx)^2\le 2crq(x)^2-2\operatorname{Re}J(x,D^2 x)$.
+  Sum over the noncompact axes, replace the sum of their squares by
+  $\Delta_K-T$, and use Cauchy--Schwarz and boundedness of $T$.
+\end{proof}
+
+\begin{lemma}[Transposition on a common inner product space]
+  \label{lem:native_rallis_dual_estimates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.motion_neg, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.infinitesimal_adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.casimir_adjoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.test_dense, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.transfer_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.transfer_shift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.ExactCost.controlled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.dual_controlled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.dual_growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.dual_casimir}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.normA_form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.normD_form}
+  \leanok
+  \uses{thm:native_rallis_split_bound}
+  Suppose the pairing has the form $B(x,y)=\langle v(y),j(x)\rangle$
+  with $j$ linear of dense range and $v$ conjugate-linear. A polynomial
+  translation bound of the indicated form on $\|j(x)\|$ gives the
+  inverse translation bound on $\|v(y)\|$. The latter norm also
+  satisfies the local estimate and the same bound on the signed
+  Casimir, so the split derivative theorem applies on either side.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invariance differentiates to the negative transpose relation.
+  Squaring gives the transpose relation without the sign. Test the
+  operator bounds against $j(x)$, extend the inequalities by density,
+  and evaluate them at the vector being estimated. For the local
+  bound replace $t$ by $-t$ on the same one-parameter subgroup.
+\end{proof}
