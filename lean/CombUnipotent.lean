@@ -2368,6 +2368,12 @@ import CombUnipotent.Theory.JAMSClassicalSlots
 import CombUnipotent.Theory.JAMSReflectedIntervals
 import CombUnipotent.Theory.JAMSReflectedRows
 import CombUnipotent.Theory.JAMSReflectedSum
+import CombUnipotent.Theory.JAMSNeutralCoordinates
+import CombUnipotent.Theory.JAMSNeutralEvaluation
+import CombUnipotent.Theory.JAMSNeutralFunctional
+import CombUnipotent.Theory.JAMSNeutralRecovery
+import CombUnipotent.Theory.JAMSSignatureShift
+import CombUnipotent.Theory.JAMSSignatureSizes
 import CombUnipotent.Theory.JAMSWeightSplit
 import CombUnipotent.Theory.JAMSProjectionLaws
 import CombUnipotent.Theory.JAMSUpperEntries
