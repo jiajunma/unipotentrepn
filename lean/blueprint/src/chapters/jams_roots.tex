@@ -1,0 +1,145 @@
+\chapter{Opposite roots in the matrix flag}
+\label{chap:jams_roots}
+
+For the flag of \#387 we construct the positive system required by the center
+theorem of \#29. Work throughout inside the given complex matrix algebra. Write
+$x^\dagger$ for the conjugate transpose. The argument applies to all three
+matrix families and includes abelian and zero Lie algebras.
+
+\begin{definition}[Entry differences]
+  \label{def:jr_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.entryWeight}
+  \leanok
+  \uses{def:jc_cartan}
+  On the actual diagonal subalgebra let $\epsilon_{ij}$ send $H$ to
+  $H_{ii}-H_{jj}$.
+\end{definition}
+
+\begin{lemma}[Recognizing weights on matrix entries]
+  \label{lem:jr_support}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_nonzero_entry, BMSZ.Theory.Paper.JAMS.Family.entryWeight_zero, BMSZ.Theory.Paper.JAMS.Family.entryWeight_separates}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.diagonal_left_bracket, BMSZ.Theory.Paper.JAMS.Family.weight_of_entry, BMSZ.Theory.Paper.JAMS.Family.root_of_support}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.entryWeight_ne_zero, BMSZ.Theory.Paper.JAMS.Family.entryWeight_swap, BMSZ.Theory.Paper.JAMS.Family.root_entry_characterization}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.root_nonzero_regular}
+  \leanok
+  \uses{def:jr_entry, lem:jc_separation}
+  The equation $[H,x]=\alpha(H)x$ for every diagonal $H$ holds precisely when
+  every nonzero entry $x_{ij}$ has $\epsilon_{ij}=\alpha$. A nonzero eigenvector
+  gives such an entry. Every nonzero root takes nonzero value at the separating
+  diagonal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $(i,j)$ entry of the bracket is $\epsilon_{ij}(H)x_{ij}$. Cancel a nonzero
+  entry and use linear extensionality. Conversely check each entry, allowing zero
+  entries. The weight $\epsilon_{ii}$ vanishes and
+  $\epsilon_{ji}=-\epsilon_{ij}$. The regular diagonal separates all unequal
+  indices.
+\end{proof}
+
+\begin{lemma}[The complete set of positive weights is finite]
+  \label{lem:jr_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_root_finite, BMSZ.Theory.Paper.JAMS.Family.positive_matrix_iff}
+  \leanok
+  \uses{def:jb_flag, lem:jr_support}
+  The positive weights are precisely the nonzero weights supported on the nonzero
+  entries of some nonzero upper triangular Lie element, with all those entries
+  having the same weight. Their set is finite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the entry criterion to the upper triangular Borel. The set is contained
+  in the image of the finite set of ordered pairs of indices under
+  $(i,j)\mapsto\epsilon_{ij}$.
+\end{proof}
+
+\begin{lemma}[The opposite weight in the same Lie algebra]
+  \label{lem:jr_opposite}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.root_dagger_nonzero, BMSZ.Theory.Paper.JAMS.Family.dagger_eigen, BMSZ.Theory.Paper.JAMS.Family.opposite_bracket_diagonal}
+  \leanok
+  \uses{lem:jr_support, thm:jc_cartan}
+  If $x$ has weight $\alpha$ and is nonzero then $x^\dagger$ is nonzero of weight
+  $-\alpha$. The bracket of any two vectors of opposite weights lies in the
+  diagonal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate transposition preserves the matrix Lie algebra and interchanges the
+  two entry indices. Thus it reverses the entry difference. The Jacobi identity
+  shows that the bracket commutes with the regular diagonal, whose centralizer is
+  the diagonal.
+\end{proof}
+
+\begin{proposition}[Nonvanishing on the opposite bracket]
+  \label{prop:jr_trace}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.trace_root_bracket, BMSZ.Theory.Paper.JAMS.Family.root_bracket_hermitian, BMSZ.Theory.Paper.JAMS.Family.root_square_nonzero}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.root_coroot_nonzero, BMSZ.Theory.Paper.JAMS.Family.root_bracket_ne_zero}
+  \leanok
+  \uses{lem:jr_opposite}
+  Let $x\ne 0$ have nonzero weight $\alpha$. The Hermitian diagonal
+  $D=[x,x^\dagger]$ is nonzero and $\alpha(D)\ne 0$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Cyclicity gives
+  \[
+   \operatorname{tr}(HD)=\operatorname{tr}([H,x]x^\dagger)
+  =\alpha(H)\operatorname{tr}(xx^\dagger)
+  \]
+  for every diagonal $H$. The last trace is positive. If $D=0$ the weight
+  vanishes identically. If $\alpha(D)=0$, substitute $H=D$. Since $D^\dagger=D$
+  this forces the squared Hilbert norm of $D$ to vanish.
+\end{proof}
+
+\begin{theorem}[Normalization of the coroot]
+  \label{thm:jr_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.normalize_opposite, BMSZ.Theory.Paper.JAMS.Family.matrix_root_pair}
+  \leanok
+  \uses{prop:jr_trace, lem:jr_finite}
+  For each positive weight choose nonzero vectors of that weight and its negative
+  whose bracket $h$ lies in the Cartan with $\alpha(h)=2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the positive vector $x$ from the definition of positivity. Multiply
+  $x^\dagger$ by $2/\alpha(D)$. This leaves a nonzero vector of opposite weight.
+  Bracketing $x$ with the rescaled vector gives $h=2D/\alpha(D)$.
+\end{proof}
+
+\begin{definition}[Positive weights and the coroot function]
+  \label{def:jr_positive}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixPositive, BMSZ.Theory.Paper.JAMS.Family.matrixCoroot}
+  \leanok
+  \uses{lem:jr_finite, thm:jr_pair}
+  Use the finite positive set and choose the normalized bracket for every
+  positive weight. Set the value of the coroot function to zero elsewhere.
+\end{definition}
+
+\begin{lemma}[The root identities]
+  \label{lem:jr_laws}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.mem_matrixPositive, BMSZ.Theory.Paper.JAMS.Family.matrix_coroot_properties, BMSZ.Theory.Paper.JAMS.Family.matrix_coroot_zero}
+  \leanok
+  \uses{def:jr_positive}
+  Membership is equivalent to positivity. The chosen coroot and the two root
+  vectors have the prescribed bracket and pairing. The function vanishes off the
+  set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pass from the finite set to its finset. On the positive branch use both
+  conclusions of the normalized pair, and on the remaining branch unfold the zero
+  value.
+\end{proof}
+
+\begin{definition}[Positive system on the given flag]
+  \label{def:jr_roots}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixRoots}
+  \leanok
+  \uses{lem:jr_laws}
+  Use this finite set, the coroot function and their identities as the root data
+  of the matrix flag. This construction also works when the positive set is
+  empty.
+\end{definition}
+
+This completes \#413. The coordinate enumeration needed to evaluate $\rho$ in
+the six classical rows is a further step of \#313.
