@@ -55,4 +55,29 @@ theorem adjoint_comp {f : Family} {n : ℕ} {a b : f.U n ≃ₐ[ℂ] f.U n} (ha 
       rw [hay]
       exact hbz
 
+theorem enveloping_induction {f : Family} {n : ℕ} (P : f.U n → Prop) (hs : ∀ c : ℂ, P (algebraMap ℂ
+    (f.U n) c)) (hg : ∀ x : f.Lie n, P (ι ℂ x)) (ha : ∀ a b, P a → P b → P (a + b)) (hm : ∀ a b, P
+    a → P b → P (a * b)) (a : f.U n) :
+    P a := by
+  let π := UniversalEnvelopingAlgebra.mkAlgHom ℂ (f.Lie n)
+  have hπ : Function.Surjective π :=
+    RingCon.mkₐ_surjective (α := ℂ) (UniversalEnvelopingAlgebra.ringCon ℂ (f.Lie n))
+  obtain ⟨b, rfl⟩ := hπ a
+  refine TensorAlgebra.induction (C := fun y ↦ P (π y)) ?_ ?_ ?_ ?_ b
+  · intro c
+    rw [π.commutes]
+    exact hs c
+  · intro x
+    exact hg x
+  · intro u v hu hv
+    rw [map_mul]
+    exact hm (π u) (π v) hu hv
+  · intro u v hu hv
+    rw [map_add]
+    exact ha (π u) (π v) hu hv
+
+theorem gen_algebra_commute {f : Family} {n : ℕ} (x : f.Lie n) (c : ℂ) :
+    ι ℂ x * algebraMap ℂ (f.U n) c - algebraMap ℂ (f.U n) c * ι ℂ x = 0 := by
+  exact sub_eq_zero.mpr (Algebra.commutes c (ι ℂ x)).symm
+
 end BMSZ.Theory.Paper.JAMS.Family
