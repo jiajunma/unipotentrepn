@@ -515,3 +515,103 @@
   on the rank for triangularity. A surjective endomorphism of
   a finite-dimensional vector space is injective.
 \end{proof}
+
+\begin{lemma}[Exact characters]
+  \label{lem:av_scalar}
+  \lean{BMSZ.Counting.Continuation.AV.generalized_of_over, BMSZ.Counting.Continuation.AV.Generalized.image, BMSZ.Counting.Continuation.AV.Generalized.over, BMSZ.Counting.Continuation.AV.HCModule.primitive, BMSZ.Counting.Continuation.AV.Central.cyclic, BMSZ.Counting.Continuation.AV.Standards.head, BMSZ.Counting.Continuation.AV.Standards.classification, BMSZ.Counting.Continuation.AV.Standards.over, BMSZ.Counting.Continuation.AV.Standards.factor, BMSZ.Counting.Continuation.AV.Standards.in_block}
+  \leanok
+  \uses{thm:av_hc_primitive,lem:av_centre,def:av_character_inputs}
+  Generalized characters pass to quotients. A simple module
+  with generalized character $\chi$ has annihilator containing
+  $\ker\chi$. The same holds for simple Harish-Chandra pairs
+  in the real setting, and their annihilator is primitive.
+  The normalized central character acts on each cyclic Verma
+  quotient and every member of its composition series.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel of $z$ for $z\in\ker\chi$ is a nonzero submodule.
+  On the real side apply this to the simple differentiated
+  quotient with the same annihilator. For a cyclic Verma
+  quotient, commute each central relation past an arbitrary
+  enveloping algebra element acting on the generator.
+\end{proof}
+
+\begin{lemma}[A dominant translate]
+  \label{lem:av_dominance}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_inv, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_sub, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_comm, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_dom, BMSZ.Counting.Continuation.AV.RootGeometry.hasDominant}
+  \leanok
+  \uses{lem:av_centre,lem:av_groups}
+  Assuming the root geometry statement and given an admissible
+  lattice, every complex weight has a dominant Weyl translate
+  in the sense of (3.3).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Average the sum of products of real parts of coroot
+  evaluations over the finite Weyl group. This symmetric form
+  is strictly positive on each root. For a regular integral
+  dominant $q$, reflection in $\alpha$ gives
+  $2(q,\alpha)=q(\check\alpha)(\alpha,\alpha)>0$ on positive
+  roots. Maximize $(w\nu,q)$. A negative integral pairing
+  would strictly increase it after reflection.
+\end{proof}
+
+\begin{proposition}[Injectivity for tensor and block systems]
+  \label{prop:av_injective}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
+  \leanok
+  \uses{def:av_character_inputs,lem:av_two_shifts,lem:av_centre,prop:av_regular_cut}
+  For a product presentation by nonzero modules, assume root
+  geometry, central orbit separation, character invariance and
+  virtual orbit sums. Evaluation on the space of solutions of
+  (3.1) and the tensor equations is injective at every regular
+  point, on any allowed lattice.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use $2\rho$ as the direction and the diagonal central
+  projections. Apply the linear map extending an arbitrary
+  function on the weight basis to the orbit sum identity.
+  The stabilizer of a regular weight is trivial. The two-shift
+  lemma now applies.
+\end{proof}
+
+\begin{lemma}[Restriction on nested lattices]
+  \label{lem:av_nested}
+  \lean{BMSZ.Counting.Continuation.AV.StandardBasis, BMSZ.Counting.Continuation.AV.left, BMSZ.Counting.Continuation.AV.integralVerma, BMSZ.Counting.Continuation.AV.StandardBasis.action, BMSZ.Counting.Continuation.AV.StandardBasis.integral, BMSZ.Counting.Continuation.AV.StandardBasis.restriction, BMSZ.Counting.Continuation.AV.left_apply, BMSZ.Counting.Continuation.AV.commute_left, BMSZ.Counting.Continuation.AV.StandardBasis.right, BMSZ.Counting.Continuation.AV.StandardBasis.eq_3_6, BMSZ.Counting.Continuation.AV.StandardBasis.commute, BMSZ.Counting.Continuation.AV.StandardBasis.agrees, BMSZ.Counting.Continuation.AV.StandardBasis.apply_restriction, BMSZ.Counting.Continuation.AV.StandardBasis.on_standard, BMSZ.Counting.Continuation.AV.StandardBasis.equivariant_left, BMSZ.Counting.Continuation.AV.StandardBasis.equivariant_right}
+  \leanok
+  \uses{lem:av_groups,prop:av_action,lem:av_coeff}
+  Given bases with the pointwise formula $\Psi_w(\nu)=M(w\nu)$,
+  the left translations commute with the coherent action and
+  give (3.6). On the integral subgroup the Verma coefficient
+  construction has the requisite normalization. Restriction
+  across any two nested lattices, based at a common point of
+  the smaller coset, is a linear isomorphism respecting both
+  left translation and the common right action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The right action sends $u$ to $ug^{-1}$. Both lattices have
+  the same index set $W$ and the corresponding vectors agree
+  pointwise after restriction. Transport across the two bases
+  and check each action on them.
+\end{proof}
+
+\begin{definition}[Dominant Verma test for real tensors]
+  \label{def:av_verma_test}
+  \lean{BMSZ.LocalAssumptions.FunctorTest, BMSZ.Counting.Continuation.AV.Programs.eval, BMSZ.Counting.Continuation.AV.Programs.graph, BMSZ.Counting.Continuation.AV.Programs.FaithfulAt, BMSZ.Counting.Continuation.AV.Products.ops, BMSZ.Counting.Continuation.AV.VermaTest, BMSZ.Counting.Continuation.AV.HasDominant, BMSZ.Counting.Continuation.AV.Programs.start, BMSZ.Counting.Continuation.AV.Programs.step, BMSZ.Counting.Continuation.AV.Programs.FaithfulAt.unique, BMSZ.LocalAssumptions.FunctorTest.faithful}
+  \leanok
+  \uses{def:av_character_inputs,lem:av_centre}
+  Evaluate the same word of genuine tensor operators and
+  central projections on $M(\nu)$ and on a real virtual class
+  $x$ of central character $\chi_\nu$. Span all pairs of
+  outputs. The external test for dominant $\nu$ asserts that
+  if $(0,y)$ lies in this span, then $y=0$. This is a
+  statement about tensor operators, with no quantification
+  over coherent families. The intended input is the
+  Bernstein--Gelfand description of projective functors
+  together with compatibility with the compact action.
+  The Lean proofs here check the empty word, stability under
+  prefixing an operation, and uniqueness conditional on the test.
+\end{definition}

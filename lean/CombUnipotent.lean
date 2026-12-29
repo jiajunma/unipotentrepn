@@ -2594,6 +2594,10 @@ import CombUnipotent.Annihilator.Foundations
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
+import CombUnipotent.Annihilator.Scalar
+import CombUnipotent.Annihilator.Regular
+import CombUnipotent.Annihilator.RegularLeft
+import CombUnipotent.Annihilator.Dominance
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
