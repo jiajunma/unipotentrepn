@@ -2135,3 +2135,66 @@ and finiteness on the actual symbol. The support and stabilizer
 calculation of [#336](https://github.com/jiajunma/unipotentrepn/issues/336)
 also uses information on the punctured family beyond generation
 in one fibre.
+
+### HW87. A finite vector in the uniform closure
+
+For [#553](https://github.com/jiajunma/unipotentrepn/issues/553)
+use the reproducing coefficient from [#27](../../CombUnipotent/Howe/Coefficient.lean)
+on the full compact group. Give $C(K,\mathbf C)$ its left and
+right [translation actions](../../CombUnipotent/LeviExtension/BaseTranslation.lean).
+If $f$ is left finite, its coefficient $b$ has finite right span
+and [convolution](../../CombUnipotent/LeviExtension/BaseConvolution.lean)
+$$
+ A u(x)=\int b(k)u(k^{-1}x)\,dk=\int b(xh)u(h^{-1})\,dh
+$$
+fixes $f$. The second expression confines the whole image to that
+finite right span. For any locally finite left invariant subspace
+$P$ the first integral on $u\in P$ lies in the finite left span
+of $u$. Thus $A(P)$ is closed and contained in $P$. By continuity
+[every left finite $f$ in the closure of $P$](../../CombUnipotent/LeviExtension/BaseFinite.lean)
+lies in $P$. This uses a nonzero finite bi-invariant measure on
+a second countable compact group.
+
+### HW88. Polynomial descent on a compact image
+
+Suppose the continuous coordinates $q_i$ are left finite and
+generate an algebra containing their conjugates and left
+translates. A continuous function constant on the common fibres
+descends along the quotient onto the compact image.
+[Approximate on that image](../../CombUnipotent/LeviExtension/BaseImage.lean)
+by Stone–Weierstrass and pull back. The [coordinate algebra](../../CombUnipotent/LeviExtension/BaseAlgebra.lean)
+is stable and locally finite because the span of products of two
+finite spans is finite. For a left finite function HW87 gives
+[exact recovery](../../CombUnipotent/LeviExtension/BasePolynomial.lean).
+
+### HW89. Matrix polynomials and both sheets
+
+Use the [regular ring](../../CombUnipotent/AC/Coordinates.lean)
+of the given classical cover. If $d$ is its vacuum character,
+$d^2$ is polynomial in the matrix and so is $d^{-2}$ by the
+bilinear adjoint formula. Since $d^{-1}=d\,d^{-2}$, reduce an
+arbitrary regular expression to $p+dq$ with matrix polynomials
+$p,q$. The sheet condition gives a polynomial formula for $d$
+or a deck element negating $d$. Invariance under the kernel
+therefore [removes the sheet variable](../../CombUnipotent/LeviExtension/BaseDeck.lean).
+[Matrix polynomials](../../CombUnipotent/LeviExtension/BaseMatrix.lean)
+restrict injectively to continuous left finite vectors on the
+real compact preimage by density and the finite expansion of
+the translated polynomial.
+
+### HW90. Invariants under the entire stabilizer
+
+For a complex linear $a$ commuting with $J$ take the
+[entries](../../CombUnipotent/LeviExtension/BaseOrbit.lean)
+$B(a\,\rho(g)^{-1}v,\rho(g)^{-1}w)$ for all pairs of vectors.
+Their fibres are the right cosets of the full preimage $H$ of the
+centralizer. Conjugation acts on both vectors by $J$ on the real
+compact preimage. Left translation changes the vectors by the
+matrix action. Apply [compact recovery](../../CombUnipotent/LeviExtension/BaseFibre.lean)
+there. By HW89 every right $H$-invariant regular expression is a
+matrix polynomial, so equality extends to the complex cover.
+[stabilizer_invariants](../../CombUnipotent/LeviExtension/BaseInvariant.lean)
+proves both inclusions, also for a zero space, disconnected
+groups and a nonfaithful action. For [C5](ac/compact.md#c5-finiteness-away-from-zero)
+this handles the functions on the base. The middle coordinate,
+action on the module and geometric fibres require further work.
