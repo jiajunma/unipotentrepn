@@ -77,4 +77,8 @@ theorem special_nonzero_weight_lifts {ι : Type*} [Fintype ι] [DecidableEq ι] 
     ∃ w : SpecialLie ι, specialIncl w = v := by
   exact ⟨⟨v, matrix_weight_trace ha hv⟩, rfl⟩
 
+theorem special_incl_continuous {ι : Type*} [Fintype ι] [DecidableEq ι]  :
+    Continuous (specialIncl : SpecialLie ι →ₗ[ℂ] Matrix ι ι ℂ) := by
+  exact continuous_subtype_val
+
 end BMSZ.Counting.Analytic
