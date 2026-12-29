@@ -121,4 +121,16 @@ theorem lie_map_principal_surj {L : Type*} [ComplexLie L] [FiniteDimensional ℂ
     simp
   simpa using hle hx
 
+theorem adjoint_series_map {L : Type*} [ComplexLie L] [FiniteDimensional ℂ L] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (A : L →ₗ⁅ℂ⁆ M) (x v : L) :
+    HasSum (fun n : ℕ ↦ (n.factorial : ℂ)⁻¹ • A (((LinearMap.toContinuousLinearMap (toEnd ℂ L L
+      x)) ^ n) v)) (A (NormedSpace.exp (LinearMap.toContinuousLinearMap (toEnd ℂ L L x)) v)) := by
+  let T := LinearMap.toContinuousLinearMap (toEnd ℂ L L x)
+  let B := A.toLinearMap.toContinuousLinearMap
+  have hm : HasSum (fun n : ℕ ↦ B ((n.factorial : ℂ)⁻¹ • ((T ^ n) v)))
+      (B (NormedSpace.exp T v)) :=
+    (adjoint_series_apply x v).map B.toLinearMap.toAddMonoidHom B.continuous
+  simp only [map_smul] at hm
+  exact hm
+
 end BMSZ.Counting.Analytic
