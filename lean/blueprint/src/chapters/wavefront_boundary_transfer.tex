@@ -1,0 +1,77 @@
+\chapter{From a Jacobian estimate to a strict mass bound}
+\label{chap:wavefront_boundary_transfer}
+
+Keep the canonical measure $\mu$ of $\mathcal O$ and the
+notation for its regular exponential charts. The following
+estimates apply before compact finiteness is known.
+
+\begin{lemma}[Local image formula]
+  \label{lem:wf_boundary_image}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity.local_eq, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_image, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_local_image, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.window, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.open_window, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.window_measurable, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.window_mono, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.window_image}
+  \leanok
+  \uses{thm:wf_kks_canonical}
+  For an injective differentiable parametrization $\phi$
+  on an open set $S$ of the orbit dimension, taking values
+  in $\mathcal O$ and having continuous orbital weight $w$ on
+  $S$, every Borel $B\subset S$ satisfies
+  \[
+       \mu(\phi(B))=\int_B w(x)\,dx .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend both functions by zero outside $S$ for measurability.
+  The value and derivative at every point of $S$ are unchanged.
+  Restrict the weighted image measure to the Borel image
+  $\phi(B)$. Its parameter preimage inside $S$ is exactly $B$.
+\end{proof}
+
+\begin{proposition}[Transfer from charts]
+  \label{prop:wf_boundary_transfer}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.JacobianBound, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.transfer, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_transfer}
+  \leanok
+  \uses{lem:wf_boundary_image,def:wf_kks_assembly}
+  Let $f$ be injective on an ambient open set $U$ and suppose
+  $f(y)\in\mathcal O$ if and only if $y\in\mathcal O$ there.
+  Assume that for each regular chart $\psi$ the composite
+  $f\circ\psi$ is differentiable on the part over $U$ and has
+  continuous orbital weight bounded above by $c w_\psi$,
+  $c\ge0$. Then $\mu(f(B))\le c\mu(B)$ for all Borel
+  $B\subset U$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Over one chart target, the preimage of $B$ parametrizes
+  precisely $B\cap\mathcal O$. Apply
+  Lemma~\ref{lem:wf_boundary_image} to $\psi$ and to
+  $f\circ\psi$, and integrate the pointwise bound. Split the
+  original set using the disjoint Borel regions of
+  Definition~\ref{def:wf_kks_assembly}. All points of $f(B)$
+  on the orbit come from these pieces. Sum using countable
+  subadditivity on the image and disjointness on the source.
+\end{proof}
+
+\begin{corollary}[Dimension gap]
+  \label{cor:wf_boundary_uniform}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.rank, BMSZ.Theory.WavefrontRow.Incidence.Germs.KKSChart.bound_of_ratio, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_small_near}
+  \leanok
+  \uses{prop:wf_boundary_transfer,prop:wf_boundary_shell}
+  Under the same injectivity and orbit hypotheses, suppose
+  the weight of $f\circ\psi$ equals
+  \[
+       t^n J(\psi(u)) w_\psi(u),\qquad 0<t<1 ,
+  \]
+  where $n$ is the orbit dimension in that chart.
+  If $J$ is continuous on $U$, $X\in U$, $t^m J(X)=1$ and
+  $n>m$ throughout $U\cap\mathcal O$, there is a neighborhood
+  of $X$ on which the compact set bound in
+  Proposition~\ref{prop:wf_boundary_shell} holds with $c<1$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Choose $t<c<1$ and shrink the neighborhood until
+  $t^{m+1}J<c$. The original weight is strictly positive,
+  and the new weight is nonnegative, so $J$ is nonnegative
+  at points of the orbit. Hence $t^n J\le t^{m+1}J<c$ there.
+  Apply Proposition~\ref{prop:wf_boundary_transfer}.
+\end{proof}

@@ -4978,3 +4978,4 @@ import CombUnipotent.Theory.ClassicalBridgePrimitive
 import CombUnipotent.Theory.GoodIntegralOscillatorCWHeckeCriterion
 import CombUnipotent.Theory.MixedBoundOrbitStage
 import CombUnipotent.Theory.TypeAPaperRank
+import CombUnipotent.Theory.WavefrontBoundaryStrict

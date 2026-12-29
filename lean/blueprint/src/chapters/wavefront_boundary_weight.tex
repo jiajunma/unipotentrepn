@@ -1,0 +1,77 @@
+\chapter{The Jacobian of a dilation followed by conjugation}
+\label{chap:wavefront_boundary_weight}
+
+All tangent dimensions and determinants in this chapter are
+real. We compare the ambient derivative with its restriction
+to the orbit even when the orbit dimension jumps at the center.
+
+\begin{lemma}[Tangential displacement]
+  \label{lem:wf_boundary_det}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.det_id_add_comp, BMSZ.Theory.WavefrontRow.Incidence.Germs.displacement_mem, BMSZ.Theory.WavefrontRow.Incidence.Germs.det_restrict_displacement, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameMatrix_det_comp, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_comp}
+  \leanok
+  \uses{lem:wf_kks_gram}
+  Let $L$ be an endomorphism of a finite-dimensional real
+  space $E$ such that $(L-I)E\subset T$ for some subspace
+  $T$. Then $L$ preserves $T$ and $\det(L|_T)=\det L$.
+  When $T$ is the tangent space of a real orbit, applying
+  $L$ to a list of $\dim T$ tangent vectors multiplies the
+  orbital weight by $|\det L|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $L-I=iB$ with $i:T\to E$ the inclusion. The two
+  determinants are $\det(I+Bi)$ and $\det(I+iB)$, which
+  agree. In a tangent basis, if $P$ has the given vectors
+  as columns, the two Gram matrices have the form
+  $P^tGP$ and $(LP)^tG(LP)$. Their determinants differ by
+  $\det(L|_T)^2$ even for dependent columns. Take square
+  roots of absolute values.
+\end{proof}
+
+\begin{lemma}[Scaling the symplectic density]
+  \label{lem:wf_boundary_scale}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.orbitDifferential_scale, BMSZ.Theory.WavefrontRow.Incidence.Germs.scaleVector, BMSZ.Theory.WavefrontRow.Incidence.Germs.scaleVector_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.scaleTransport, BMSZ.Theory.WavefrontRow.Incidence.Germs.scaleTransport_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_scale, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_scale, BMSZ.Theory.WavefrontRow.Incidence.Germs.scaledAd, BMSZ.Theory.WavefrontRow.Incidence.Germs.scaledAd_val, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_scaledAd, BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_correct, BMSZ.Theory.WavefrontRow.Incidence.Germs.ParamDensity.correct}
+  \leanok
+  \uses{lem:wf_boundary_det,lem:wf_atlas_transport}
+  At a point $Y$ of orbit dimension $n$, let
+  $f(Y)=t^2\operatorname{Ad}(g)Y$, $t>0$, where $g$ may
+  vary with $Y$. Suppose
+  \[
+    df_Y=t^2\operatorname{Ad}(g)L_Y,\qquad
+    (L_Y-I)E\subset T_Y(GY).
+  \]
+  For every orbit parametrization the new weight at this
+  point is the old weight times $t^n|\det L_Y|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation transports the Kirillov form unchanged.
+  Scaling a point and its tangent vectors by $t^2$ multiplies
+  this form by $t^2$, since $[a,t^2Y]=t^2[a,Y]$ and
+  $\omega_Y([a,Y],v)$ is the trace pairing of $a$ with $v$.
+  This contributes $\sqrt{(t^2)^n}=t^n$. The remaining
+  factor is given by Lemma~\ref{lem:wf_boundary_det}.
+\end{proof}
+
+\begin{proposition}[Normalization at the fixed orbit]
+  \label{prop:wf_boundary_fixed}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.frameDensity_same, BMSZ.Theory.WavefrontRow.Incidence.Germs.jacobian_at_center, BMSZ.Theory.WavefrontRow.Incidence.Germs.kirillov_small_correct}
+  \leanok
+  \uses{lem:wf_boundary_scale,cor:wf_boundary_uniform}
+  Suppose the hypotheses above hold on a neighborhood of a
+  real point $X$ with $0<t<1$ and $L_Y$ continuous, and
+  $f(X)=X$ with $df_X$ the identity on $T_X(GX)$. If $f$
+  is injective there, preserves membership in $\mathcal O$
+  in both directions, and the orbit dimension on $\mathcal O$
+  is strictly larger than $m=\dim GX$, the mass of each
+  compact set sufficiently near $X$ contracts by a uniform
+  factor less than one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A tangent basis at $X$ has positive weight and is fixed
+  by $df_X$. Comparing the weight with itself gives
+  $t^m|\det L_X|=1$. Apply
+  Corollary~\ref{cor:wf_boundary_uniform} with the continuous
+  ambient function $J(Y)=|\det L_Y|$.
+\end{proof}
