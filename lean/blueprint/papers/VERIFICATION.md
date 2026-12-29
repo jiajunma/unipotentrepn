@@ -616,6 +616,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV53 | aa68fb63f6 | 2 | 14 | HighestExistence, common Verma and tensor realizations, Triangular, the Verma basis and regular evaluation, nested restriction with both actions in Counting 3.4. Fresh job 4890999, request f7c48975b3d34b93955b0b3ff5f813ea. Job 4891021 traced six structures. All centre, orbit, tensor, classification and triangularity projections in the applications are supplied by the local proof terms, with no VermaNumbers input. |
 | FP5 | c6d6ac85b0 | 3 | 11 | Transport of pair series, generalized character blocks and FiniteReal between arbitrary exhaustive label families. RealExistence reduces to FiniteReal on the constructed family. Existence of finite series and finiteness of each block remain open. |
 | FP5R | d576dd04cd | 2 | 10 | Fresh checks after CW5 changed the Scalar and RealPermutation dependencies. All ten affected FP5 declarations were replayed. PairTrans is independent. The general existence problem remains open. |
+| FP6 | 133eb32c76 | 3 | 3 | Finite length from a finite-dimensional subspace detecting every proper interval, explicit simple layers and labelled series from covers for arbitrary complex algebras. The real application needs descent of the two actions and a detecting subspace. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
