@@ -992,6 +992,11 @@ import CombUnipotent.Symmetric.MarkedLinearParameter
 import CombUnipotent.Symmetric.MarkedLinearQuotient
 import CombUnipotent.Symmetric.MarkedLinearCross
 import CombUnipotent.Symmetric.MarkedLinearSign
+import CombUnipotent.Symmetric.MarkedCompactUnit
+import CombUnipotent.Symmetric.MarkedCircleTorus
+import CombUnipotent.Symmetric.MarkedCircleCover
+import CombUnipotent.Symmetric.MarkedCircleDirections
+import CombUnipotent.Symmetric.MarkedCircleSpan
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
