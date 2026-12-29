@@ -106,6 +106,12 @@ unitarity and the growth order of Theorem 10.9. See [#170](https://github.com/ji
 and [#179](https://github.com/jiajunma/unipotentrepn/issues/179) for
 the fixed vector test and its first application.
 
+For [one row](../../CombUnipotent/Howe/OneRow.lean) the source
+has dimension zero or one and the nonvanishing condition is discharged.
+The [oscillator section](../../CombUnipotent/Howe/OneSpace.lean) realizes
+both the initial line and the two twists. The orbit bound and cycle
+identity of Theorem 10.9 are still needed.
+
 [Degree zero](../../CombUnipotent/Howe/VacuumGraph.lean) in
 [#105](https://github.com/jiajunma/unipotentrepn/issues/105) gives
 continuous multiplicity one for simple sources containing the inverse
