@@ -1068,6 +1068,50 @@ Issue 16 records the applications to Sections 8 and 10.
   Noetherian property of $P$.
 \end{proof}
 
+\begin{lemma}[The single-axis lattice and its operator algebra]
+  \label{lem:ac_rees_first_lattice}
+  \lean{BMSZ.AC.Rees.firstLattice, BMSZ.AC.Rees.firstProjection, BMSZ.AC.Rees.first_onto, BMSZ.AC.Rees.first_zero, BMSZ.AC.Rees.firstParameter, BMSZ.AC.Rees.first_regular, BMSZ.AC.Rees.first_smul, BMSZ.AC.Rees.first_annihilator, BMSZ.AC.Rees.firstAlgebra, BMSZ.AC.Rees.firstMap, BMSZ.AC.Rees.first_map_onto, BMSZ.AC.Rees.first_kernel, BMSZ.AC.Rees.first_killed, BMSZ.AC.Rees.first_operator_zero}
+  \leanok
+  \uses{def:ac_rees_clean}
+  For commuting endomorphisms $p,q$ of an $A$-module $M$, the map
+  to $P=(M/qM)/(M/qM)[p^\infty]$ is onto with kernel the saturation
+  of $qM$ by $p$. The first parameter acts injectively on $P$.
+  The action descends to the quotient of $A$ by the annihilator of
+  $P$ and kills every operator mapping $M$ into $qM$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift through the two quotient maps. A representative maps to zero
+  exactly when one of its iterates is in $qM$. Cancellation of one
+  additional factor of $p$ proves regularity on the second quotient.
+  Check the operator statements on these representatives.
+\end{proof}
+
+\begin{lemma}[The closed limit after a change of operators]
+  \label{lem:ac_rees_scalar_locus}
+  \lean{BMSZ.AC.Rees.polynomial_operator, BMSZ.AC.Rees.polynomial_intertwine, BMSZ.AC.Rees.polynomial_point, BMSZ.AC.Rees.finite_from_span, BMSZ.AC.Rees.projection_points, BMSZ.AC.Rees.scalar_locus}
+  \leanok
+  A scalar commuting with the image of a commutative coordinate ring
+  $B$ in an operator algebra extends the action to $B[s]$. Finite
+  generation passes to any additive quotient on which the original
+  operators act through the new scalars. Let $k$ be algebraically closed,
+  let $B$ be of finite type over $k$, and let $P$ be finite over
+  $B[s]$ with $s$ injective. If a quotient onto a $B$-module $Y$
+  has kernel $sP$ and respects polynomial evaluation at zero, then
+  $x\in\operatorname{Supp}Y$ exactly when $(x,0)$ lies in the closure
+  of the support of $P$ away from $s=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate polynomial operators in the indicated order. Check the
+  quotient map on constants and positive powers, and take the inverse
+  image of the span of the finitely many generating images.
+  The functions equal to one at $x$ lift as constants. Functions equal
+  to one at $(x,0)$ restrict to functions equal to one at $x$.
+  They test the same local vanishing on $Y$ and $P/sP$. Apply the
+  closed-limit calculation to the latter.
+\end{proof}
+
 \begin{theorem}[Class equality for the actual fibres]
   \label{thm:ac_rees_fibre_class}
   \lean{BMSZ.AC.Rees.interval_iso, BMSZ.AC.Rees.interval_surj, BMSZ.AC.Rees.surjective_member, BMSZ.AC.Rees.interval_member, BMSZ.AC.Rees.origin_member, BMSZ.AC.Rees.interval_add, BMSZ.AC.Rees.interval_reading, BMSZ.AC.Rees.sup_le_denominator, BMSZ.AC.Rees.fibre_member, BMSZ.AC.Rees.common_symm, BMSZ.AC.Rees.same_fibre_class}
