@@ -2574,3 +2574,45 @@
   subset of indices. The word calculation applies to the
   stipulated basis in the Verma realization.
 \end{proof}
+
+\begin{lemma}[Weight projection on one vector]
+  \label{lem:av_weight_layer}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.FixesWeight, BMSZ.Counting.Continuation.AV.Flag.interpolate, BMSZ.Counting.Continuation.AV.Flag.interpolate_apply, BMSZ.Counting.Continuation.AV.Flag.interpolate_fixes, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.erase, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.project, BMSZ.Counting.Continuation.AV.Flag.layer, BMSZ.Counting.Continuation.AV.Flag.layer_kernel, BMSZ.Counting.Continuation.AV.Flag.layer_range, BMSZ.Counting.Continuation.AV.Flag.layer_dimension, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.occurrence, BMSZ.Counting.Continuation.AV.Flag.series_occurrence, BMSZ.Counting.Continuation.AV.Flag.series_dimension}
+  \leanok
+  \uses{lem:av_verma_eigen}
+  Given a Cartan eigenbasis and a vector $x$, there is an
+  element of $U$ which takes $x$ into a prescribed weight space
+  and is the identity on that weight in every module.
+  Every weight of a subquotient is therefore a weight of
+  the original module. The dimension of each finite weight
+  space is additive along an actual composition series.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every unwanted weight $\lambda$ in the finite expansion
+  of $x$, choose $H$ separating it from the desired $\mu$.
+  Multiply the factors $(H-\lambda(H))/(\mu(H)-\lambda(H))$.
+  Apply this product to a lift of a weight vector under a layer
+  map. Its image is still the same vector. The kernel on the
+  weight space is the preceding filtration step intersected with
+  that weight space. Apply rank-nullity and telescope.
+\end{proof}
+
+\begin{lemma}[Linkage from negative generation]
+  \label{lem:av_weight_linkage}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.total_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_le, BMSZ.Counting.Continuation.AV.Standards.label_le, BMSZ.Counting.Continuation.AV.Standards.linkage_of_lowered}
+  \leanok
+  \uses{lem:av_weight_layer, lem:av_verma_generation}
+  Under negative generation (\#143), if $L(\mu)$ occurs
+  in $M(\nu)$ then $\nu-\mu$ is a sum of positive roots,
+  for arbitrary complex parameters. In particular the
+  composition support satisfies \#44.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extract an eigenbasis from the spanning family of negative
+  words. Lift the highest weight $\mu-\rho$ of the specified
+  simple factor through the filtration. Comparison with the
+  weights of words cancels both shifts. The asserted lattice
+  membership follows by taking the negative of that sum.
+\end{proof}

@@ -2934,6 +2934,7 @@ import CombUnipotent.Annihilator.AdjointHeight
 import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
+import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
