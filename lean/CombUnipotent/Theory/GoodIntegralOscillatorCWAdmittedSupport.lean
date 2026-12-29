@@ -65,8 +65,6 @@ theorem support_of_families {D : LocalData} [LocalAssumptions D]
     (h : ∀ R ∈ S, finiteFamilies D R) : LocalAssumptions (support S) :=
   (support_iff S).mpr fun R hR ↦ independent_of_families (h R hR)
 
-theorem no_pairs : (support S).howePairs = ∅ := rfl
-
 end Ordinary
 end CW.Images
 end OscillatorChoice.Rallis

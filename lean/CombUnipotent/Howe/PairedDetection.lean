@@ -1,7 +1,7 @@
 import CombUnipotent.Howe.PairedQuotients
 import CombUnipotent.Howe.TensorDetection
 import CombUnipotent.Analysis.NativeAdmissible
-import CombUnipotent.Analysis.NativeTheta
+import CombUnipotent.Analysis.NativePair
 
 /-! # Recovering a map to the completed product from its continuous slices -/
 

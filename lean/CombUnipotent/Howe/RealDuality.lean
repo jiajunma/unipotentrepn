@@ -22,12 +22,4 @@ variable {S A : ClassicalGroup} (P : SchrödingerPair S A)
 theorem howe : P.howePair.Howe :=
   P.howe_of_strict (strict_projections P.source) (strict_projections P.target)
 
-theorem howeData_bilinear (Q : Pair) (hq : Q ∈ P.howeData.howePairs) : Q.Howe := by
-  rw [(P.howe_scope Q).mp hq]
-  exact P.howe
-
-/-- Simultaneous verification of the two Howe fields at this native pair. -/
-theorem howe_fields (Q : Pair) (hq : Q ∈ P.howeData.howePairs) : Q.Howe ∧ Q.Closed :=
-  ⟨P.howeData_bilinear Q hq, P.howeData_closed Q hq⟩
-
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair
