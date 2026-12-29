@@ -21,7 +21,7 @@ variable {V : Type} [AddCommGroup V] [Module ℂ V] {Q : ClassicalSpace V}
   [FiniteDimensional ℂ V]
 
 
-open Isometry Symbols DualSpace
+open BMSZ.AC.Isometry Symbols DualSpace
 
 variable {G X : Type} [Group G] [AddCommGroup X] [Module ℂ X]
   {s : Cover G Q} {M : HC s X}
