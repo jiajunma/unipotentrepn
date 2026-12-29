@@ -5200,6 +5200,7 @@ import CombUnipotent.Analysis.ThetaRadical
 import CombUnipotent.Analysis.ThetaCriterion
 import CombUnipotent.Analysis.ThetaLength
 import CombUnipotent.Analysis.ThetaScalarLift
+import CombUnipotent.Howe.VacuumPrescribed
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
