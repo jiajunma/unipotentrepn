@@ -881,6 +881,97 @@
   $y$ at zero gives the contradiction.
 \end{proof}
 
+\section{The finite-dimensional obstruction for a type A orbit}
+
+\begin{definition}[A finite-dimensional Lie subspace]
+  \label{def:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.FinitePiece, BMSZ.Theory.Paper.JAMS.Highest.Relations, BMSZ.Theory.Paper.JAMS.Highest.TopWeight}
+  \lean{BMSZ.Theory.Paper.JAMS.SpecialPiece}
+  \leanok
+  For an action $d$ of $U(\mathfrak{gl}_n(\mathbb C))$ on $V$, consider
+  a nonzero finite-dimensional complex subspace stable under
+  $d(\mathfrak{gl}_n)$. In the test (2.2) require such a subspace
+  for the same $d$ that differentiates the action and satisfies the
+  annihilator condition. Write $X_{ij}=d(E_{ij})$. The matrix relations
+  are $[X_{ij},X_{kl}]=\delta_{jk}X_{il}-\delta_{li}X_{kj}$. A highest
+  vector of weight $\mu$ is a nonzero common eigenvector of $X_{ii}$
+  with eigenvalues $\mu_i$, killed by every $X_{ij}$ with $i<j$.
+\end{definition}
+
+\begin{lemma}[The sign on an invariant subspace]
+  \label{lem:jams_highest_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_maximum, BMSZ.Theory.Paper.JAMS.Highest.height_increases, BMSZ.Theory.Paper.JAMS.Highest.simultaneous_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.finite_weights, BMSZ.Theory.Paper.JAMS.Highest.weight_raise, BMSZ.Theory.Paper.JAMS.Highest.restrict_equation}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_sum_zero, BMSZ.Theory.Paper.JAMS.Highest.coroot_brackets, BMSZ.Theory.Paper.JAMS.Highest.diagonal_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.trace_vector, BMSZ.Theory.Paper.JAMS.Highest.diagonal_root, BMSZ.Theory.Paper.JAMS.Highest.primitive_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.diagonal_difference, BMSZ.Theory.Paper.JAMS.Highest.trace_restrict, BMSZ.Theory.Paper.JAMS.Highest.diagonal_commute}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.opposite_roots, BMSZ.Theory.Paper.JAMS.Highest.paired_product, BMSZ.Theory.Paper.JAMS.Highest.ordered_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.imaginary_equal, BMSZ.Theory.Paper.JAMS.Highest.square_sum_nonneg, BMSZ.Theory.Paper.JAMS.Highest.difference_sum_nonneg}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_diagonal_sum, BMSZ.Theory.Paper.JAMS.Highest.weight_pair_sum, BMSZ.Theory.Paper.JAMS.Highest.two_scalars}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_real, BMSZ.Theory.Paper.JAMS.Highest.highest_vector, BMSZ.Theory.Paper.JAMS.Highest.integral_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.highest_scalar, BMSZ.Theory.Paper.JAMS.Highest.highest_nonnegative, BMSZ.Theory.Paper.JAMS.Highest.restricted_relations}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.subspace_nonnegative}
+  \leanok
+  Suppose the $X_{ij}$ satisfy the matrix relations on a complex
+  vector space, $\sum_i X_{ii}=0$, and $\sum_{i,j}X_{ij}X_{ji}=cI$.
+  If a nonzero finite-dimensional subspace is stable under the $X_{ij}$,
+  then $\operatorname{Re}c\geq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the relations and both scalar identities to the subspace.
+  The commuting diagonal operators have a common eigenvector. Their
+  finite set of simultaneous weights contains one maximizing
+  $-\sum_i i\,\operatorname{Re}\mu_i$. An upper matrix unit acting
+  nontrivially would raise this number. For the resulting highest
+  vector, the root string for $i<j$ gives
+  $\mu_i-\mu_j\in\mathbb Z_{\geq 0}$. The zero trace identity forces
+  the common imaginary part of the weights to vanish. Pair the two
+  orders of each off-diagonal product on this vector. The result is
+  $c=\sum_i\mu_i^2+\sum_{i<j}(\mu_i-\mu_j)\geq 0$.
+\end{proof}
+
+\begin{theorem}[Criterion for a finite-dimensional Lie subspace]
+  \label{thm:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_piece_top, BMSZ.Theory.Paper.JAMS.Highest.generator_relations, BMSZ.Theory.Paper.JAMS.Highest.diagonal_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.casimir_action, BMSZ.Theory.Paper.JAMS.Highest.scalar_negative, BMSZ.Theory.Paper.JAMS.Highest.stable_line}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.finite_piece_length, BMSZ.Theory.Paper.JAMS.finite_piece_iff}
+  \leanok
+  Let $x$ be a list of positive parts of total size $n$ and $V\ne 0$.
+  Suppose $d$ satisfies the type A annihilator condition for the
+  neutral parameter of $x$. A nonzero finite-dimensional Lie subspace
+  exists if and only if $x$ has at most one row. This includes $n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On two or more rows, the trace acts by zero and the quadratic scalar
+  has negative real part by Theorem~\ref{thm:jams_neutral_square}.
+  This contradicts Lemma~\ref{lem:jams_highest_weight}. For the empty
+  list and single rows, Theorem~\ref{thm:jams_augmentation} gives zero
+  action of every Lie generator. The span of any nonzero vector works.
+\end{proof}
+
+\begin{corollary}[The four type A actions]
+  \label{cor:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.special_of_piece, BMSZ.Theory.Paper.JAMS.piece_of_finite, BMSZ.Theory.Paper.JAMS.special_piece_length}
+  \lean{BMSZ.Theory.Paper.JAMS.special_piece_iff, BMSZ.Theory.Paper.JAMS.multirow_infinite, BMSZ.Theory.Paper.JAMS.real_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_finite_piece, BMSZ.Theory.Paper.JAMS.unitary_finite_piece, BMSZ.Theory.Paper.JAMS.real_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_finite, BMSZ.Theory.Paper.JAMS.unitary_finite}
+  \leanok
+  The special representations in the two linear rows and the two
+  unitary rows, with the prescribed genuineness, are unitarizable
+  whenever their differential admits a nonzero finite-dimensional
+  invariant subspace. This covers all finite-dimensional special
+  actions. Each multirow special action is infinite-dimensional.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Simplicity gives a nonzero ambient space. For a finite-dimensional
+  action take the entire space. Apply Theorem~\ref{thm:jams_finite_piece}
+  to the witness for (2.2), then the single-row unitarity results in
+  Theorem~\ref{thm:jams_multirow}.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
