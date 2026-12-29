@@ -214,6 +214,81 @@ the induction of Section 9.6 from the topology of $\mathcal F$.
   for the individual real orbit.
 \end{proof}
 
+\section{Orbits on the fixed fibre}
+
+\begin{definition}[The stabilizer over the middle nilpotent]
+  \label{def:parabolic_stabilizer}
+  \lean{BMSZ.Orbit.Parabolic.stabilizer, BMSZ.Orbit.Parabolic.SameOrbit}
+  \lean{BMSZ.Orbit.Parabolic.WittData.same_fibre, BMSZ.Orbit.Parabolic.WittData.over_iff_same}
+  \leanok
+  \uses{lem:diagonal_fibre,def:open_cycle}
+  Let $H$ be the subgroup of $G$ preserving $E$ whose action on
+  $E^\perp/E$ centralizes $N$. This is the inverse image of
+  $\mathrm{GL}(E')_J\times Z_{G_0}(N)$ in $P$. It acts by
+  conjugation on $\mathcal F_N$. For two elements of the fibre
+  any conjugating isometry preserving $E$ belongs to $H$, by the
+  assertion on the middle factor in Lemma~\ref{lem:diagonal_fibre}.
+\end{definition}
+
+\begin{lemma}[Conjugacy in the sharp locus]
+  \label{lem:parabolic_transport}
+  \lean{BMSZ.Orbit.Conjugate.level_mem, BMSZ.Orbit.fixed_image, BMSZ.Orbit.Conjugate.axis_exact}
+  \lean{BMSZ.Orbit.DoubleLevel.correct, BMSZ.Orbit.DoubleLevel.align_zero, BMSZ.Orbit.DoubleLevel.align_one}
+  \lean{BMSZ.Orbit.Parabolic.RealBlock.over_iff, BMSZ.Orbit.Parabolic.WittData.sharp_over_iff}
+  \lean{BMSZ.Orbit.Parabolic.WittData.fibre_over_iff, BMSZ.Orbit.Parabolic.WittData.sharp_corner_iff}
+  \leanok
+  \uses{lem:central_reflection,prop:real_sharp,prop:fixed_corner,def:parabolic_stabilizer}
+  For blocks in $\mathcal F_N$ satisfying the three rank bounds of
+  Proposition~\ref{prop:real_sharp}, $G$-conjugacy is equivalent to
+  $H$-conjugacy. Thus the kernel form in
+  Proposition~\ref{prop:fixed_corner} separates ambient orbits at
+  fixed transverse $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Normalize both blocks by Lemma~\ref{lem:real_shear}. Put $i=0$
+  if $k\ge\dim\ker N$ and $i=1$ otherwise. Write
+  $F_i(X)=\ker X\cap\operatorname{im}X^i$. The prescribed $E$ lies
+  in $F_i(X)$ and is null for the pairing of $X^ix$ with $y$.
+  Usually $F_i(X)=E$, so any conjugating isometry preserves $E$.
+  In the two exceptions of Theorem~\ref{thm:parabolic_index} it has
+  dimension $k+1$. Let $b$ conjugate $X$ to $Y$. The real reflection
+  $r$ of Lemma~\ref{lem:central_reflection} for $Y$ centralizes $Y$.
+  For each $x\in E$ either $bx\in E$ or $rbx\in E$, by the two
+  alternatives for null vectors in $F_i(Y)$. A vector space cannot
+  be the union of two proper subspaces, hence one of $b,rb$ takes
+  all of $E$ into $E$ and thus onto $E$. Undo the normalizations.
+\end{proof}
+
+\begin{proposition}[Openness and density, JAMS A.5]
+  \label{prop:parabolic_action}
+  \lean{BMSZ.Orbit.Parabolic.MaxLeading, BMSZ.Orbit.Parabolic.regular_congr, BMSZ.Orbit.Parabolic.Compatible.ker_zero_of_onto}
+  \lean{BMSZ.Orbit.Parabolic.Compatible.sharp_iff_extended, BMSZ.Orbit.Parabolic.WittData.transverse_iff, BMSZ.Orbit.Parabolic.RegularLocus}
+  \lean{BMSZ.Orbit.Parabolic.WittData.regular_locus_iff, BMSZ.Orbit.Parabolic.WittData.locus_eq, BMSZ.Orbit.Parabolic.WittData.locus_dense}
+  \lean{BMSZ.Orbit.Parabolic.WittData.locus_orbit_open, BMSZ.Orbit.Parabolic.WittData.prop_A_5_a, BMSZ.Orbit.Parabolic.WittData.prop_A_5}
+  \leanok
+  \uses{lem:real_shear,prop:real_sharp,thm:real_open,lem:parabolic_transport,prop:fixed_corner}
+  Fix a $J$-stable complement $L_0$ of $\operatorname{im}N$. Take the
+  blocks with $S$ valued in $L_0$, $A=-S^*$ maximal as in A.4 and
+  the corner regular on $\ker S$. Their $H$-saturation is open dense
+  in $\mathcal F_N$, and every $H$-orbit in it is open there for the
+  relative Euclidean topology. At fixed $S$ the orbit criterion is
+  Proposition~\ref{prop:fixed_corner}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For transverse $S$, compress the corner onto $\ker S$ by a shear.
+  Its restriction and radical there are unchanged. If
+  $A|_{\ker N}$ is onto, then $\ker S=0$ by perfect duality and
+  the compressed corner vanishes. Thus in both ranges the maximal
+  condition and corner regularity are equivalent to the three rank
+  bounds. Normalization into $L_0$ now identifies the saturation with
+  the sharp locus. The rank bounds are open and hold densely by
+  interpolation inside this very fibre. Apply
+  Theorem~\ref{thm:real_open} to the singleton middle orbit parameter
+  $\{N\}$ and Lemma~\ref{lem:parabolic_transport} to each intersection.
+\end{proof}
+
 \section{The integral map}
 
 \begin{theorem}[Induced real orbits and multiplicities]
