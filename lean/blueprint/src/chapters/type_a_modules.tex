@@ -246,6 +246,76 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   conjugation identity for the restricted permutations to pull it back.
 \end{proof}
 
+\begin{proposition}[The imaginary shift and the two block tests]
+  \label{prop:am_delta}
+  \lean{BMSZ.Counting.Symmetric.Marked.rootEntry, BMSZ.Counting.Symmetric.Marked.rootCoeff, BMSZ.Counting.Symmetric.Marked.delta2, BMSZ.Counting.Symmetric.Marked.contribution, BMSZ.Counting.Symmetric.Marked.delta2_sum, BMSZ.Counting.Symmetric.Marked.contribution_swap, BMSZ.Counting.Symmetric.Marked.imaginary_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.contribution_zero, BMSZ.Counting.Symmetric.Marked.contribution_unit, BMSZ.Counting.Symmetric.Marked.linear_entry, BMSZ.Counting.Symmetric.Marked.linear_delta}
+  \lean{BMSZ.Counting.Symmetric.Marked.singles, BMSZ.Counting.Symmetric.Marked.singles_card, BMSZ.Counting.Symmetric.Marked.rank_singles, BMSZ.Counting.Symmetric.Marked.unitary_moved, BMSZ.Counting.Symmetric.Marked.unitary_neighbours, BMSZ.Counting.Symmetric.Marked.unitary_congr, BMSZ.Counting.Symmetric.Marked.unitary_delta}
+  \lean{BMSZ.Counting.Symmetric.Marked.shifted, BMSZ.Counting.Symmetric.Marked.circleTest, BMSZ.Counting.Symmetric.Marked.compatible, BMSZ.Counting.Symmetric.Marked.pair_test, BMSZ.Counting.Symmetric.Marked.single_test, BMSZ.Counting.Symmetric.Marked.period_test_iff, BMSZ.Counting.Symmetric.Marked.linear_test}
+  \lean{BMSZ.Counting.Symmetric.Marked.unitary_test}
+  \leanok
+  \uses{lem:am_compact, prop:am_imaginary, lem:a_rank}
+  Let $w$ be any doubled integral weight and compute $D=2\delta$
+  from (4.2). In either linear form $D$ vanishes on single letters
+  and has opposite entries of absolute value one on each pair.
+  In the unitary forms it vanishes on pairs and is congruent to
+  $l-1$ modulo two on each single letter in rank $l$.
+
+  Test the difference of the shifted entries on a linear pair,
+  the sum on a unitary pair and the entry on a unitary single
+  for evenness. In the unitary case subtract $a$ on every letter
+  before testing, where $a=1$ for a determinant cover and $a=0$
+  otherwise. The tests are equivalent to equality of the parities
+  of $w$ on each pair and $w_i\not\equiv l+a\pmod 2$ on each
+  unitary single. There is no test on a real split single.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Sum each positive imaginary root with coefficient $-1$ for a
+  compact root and $+1$ otherwise. At letter $i$ the double sum is
+  the sum over its neighbours, each contributing $1$ or $-1$ and
+  contributing the opposite amount at the other endpoint.
+  Lemma~\ref{lem:am_compact} gives the asserted linear formula.
+  A unitary single has as neighbours all other singles, numbering
+  $l-2t-1$. The parity follows independently of the ordering and
+  the compact predicate. Substitution in the tests gives both
+  implications.
+\end{proof}
+
+\begin{corollary}[Relevance at the actual cosets of (6.16)]
+  \label{cor:am_period_blocks}
+  \lean{BMSZ.Counting.Symmetric.Marked.bad_tag_bit, BMSZ.Counting.Symmetric.Marked.good_tag_bit, BMSZ.Counting.Symmetric.Marked.odd_cover_excluded, BMSZ.Counting.Symmetric.Marked.unitary_blocks}
+  \lean{BMSZ.Counting.Symmetric.Marked.stringTranslate, BMSZ.Counting.Symmetric.Marked.translates_iff, BMSZ.Counting.Symmetric.Marked.badCells, BMSZ.Counting.Symmetric.Marked.goodCells, BMSZ.Counting.Symmetric.Marked.string_cosets, BMSZ.Counting.Symmetric.Marked.linear_strings, BMSZ.Counting.Symmetric.Marked.quaternionic_ranks}
+  \lean{BMSZ.Counting.Symmetric.Marked.combined, BMSZ.Counting.Symmetric.Marked.split_signature, BMSZ.Counting.Symmetric.Marked.split_exists, BMSZ.Counting.Symmetric.Marked.block_size, BMSZ.Counting.Symmetric.Marked.Bad, BMSZ.Counting.Symmetric.Marked.Good, BMSZ.Counting.Symmetric.Marked.CompactChoice}
+  \lean{BMSZ.Counting.Symmetric.Marked.relevant_iff, BMSZ.Counting.Symmetric.Marked.unitary_strings}
+  \leanok
+  \uses{prop:am_delta, prop:am_marked_sums, lem:a_rank}
+  For all numberings of the Jordan strings and all lattice
+  translations, both linear factors pass the pair tests. Both
+  quaternionic ranks are even in their admissible range.
+  For a unitary form of total signature $(p,q)$, a pair of marked
+  involutions with that combined signature satisfying the tests
+  for the factors in (6.19) exists exactly when
+  $n_b$ is even and $n_b\le 2\min(p,q)$. The bad block must be
+  perfect and the remaining signature is
+  $(p-n_b/2,q-n_b/2)$. In particular the odd-rank cover is excluded.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Read each letter in its numbered string. The integral translation
+  is recovered by taking half the difference from the base value.
+  Keep the parity bit at the original rank, including for real GL
+  in odd rank. For the unitary factors use the actual determinant
+  labels of (6.19), so an ordinary group of odd rank has a covered
+  bad factor. A bad letter cannot be a single, and each good letter
+  may be a single. A perfect block has signature
+  $(n_b/2,n_b/2)$. Conversely, construct that block and take an
+  involution of the remaining signature. This proves the
+  coordinate criterion for (6.17)--(6.18) before any condition on
+  row multiplicities. Existence of the character families requires
+  a further comparison with the tori.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
