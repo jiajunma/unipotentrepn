@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.JAMSAutomorphisms
 import CombUnipotent.Theory.JAMSCoverProjection
-import CombUnipotent.Theory.JAMSGenerators
+import CombUnipotent.Theory.JAMSExponential
 
 /-! # Adjoint action pulled back to the determinant cover -/
 
