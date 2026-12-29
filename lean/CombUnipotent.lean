@@ -3150,6 +3150,9 @@ import CombUnipotent.Annihilator.Series
 import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.Annihilator.Sublattice
 import CombUnipotent.Annihilator.RealCategory
+import CombUnipotent.Annihilator.PairLift
+import CombUnipotent.Annihilator.PairAction
+import CombUnipotent.Annihilator.PairLabels
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum

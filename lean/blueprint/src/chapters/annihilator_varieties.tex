@@ -1344,6 +1344,32 @@
   on each side proves existence and uniqueness of the extension.
 \end{proof}
 
+\begin{proposition}[Small labels for simple pairs]
+  \label{prop:av_pair_labels}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.stable_lift, BMSZ.Counting.Continuation.AV.HCModule.map_lift, BMSZ.Counting.Continuation.AV.HCModule.relations_map, BMSZ.Counting.Continuation.AV.RealSetting.PairAlgebra, BMSZ.Counting.Continuation.AV.HCModule.joint, BMSZ.Counting.Continuation.AV.HCModule.joint_left, BMSZ.Counting.Continuation.AV.HCModule.joint_right, BMSZ.Counting.Continuation.AV.HCModule.joint_stable, BMSZ.Counting.Continuation.AV.HCModule.joint_simple, BMSZ.Counting.Continuation.AV.HCModule.joint_equivalent, BMSZ.Counting.Continuation.AV.HCModule.relationSet, BMSZ.Counting.Continuation.AV.HCModule.same_relations, BMSZ.Counting.Continuation.AV.HCModule.equivalent_of_relations, BMSZ.Counting.Continuation.AV.RealSetting.SimpleIndex, BMSZ.Counting.Continuation.AV.RealSetting.simpleLabels}
+  \leanok
+  \uses{def:av_real,def:av_blocks,lem:av_unique_head}
+  For every real setting the simple Harish-Chandra modules admit
+  a set of representatives in the same universe as the underlying
+  vector spaces. Two of the chosen representatives are isomorphic
+  for the enveloping algebra and the full compact group precisely
+  when their labels agree. No finite length hypothesis is needed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Let $A$ be the free complex algebra on the disjoint union of the
+  underlying sets of $U(\mathfrak g)$ and $K$. Use the two actions
+  on the given vector space to define the action of $A$.
+  Induction on the free algebra identifies the stable spaces and
+  the intertwining maps, in both directions, so simplicity and
+  isomorphism retain the action of every component of $K$.
+  Label a simple module by the set of left ideals of relations of
+  its nonzero vectors in $A$. Isomorphisms preserve this set.
+  Conversely every nonzero vector is cyclic, so even one common
+  ideal identifies both modules with the same quotient.
+  Choose one representative for each realized set of ideals.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -1352,8 +1378,9 @@
   Smooth modules carry a Fréchet representation of moderate
   growth with its full Harish-Chandra module. Globalization
   asks for essential surjectivity and unique extension of
-  intertwining maps. Separate inputs assert existence of
-  the simple pair labels, finite length, uniqueness of
+  intertwining maps. The simple pair labels exist by
+  Proposition~\ref{prop:av_pair_labels}. The remaining
+  requirements include finite length, uniqueness of
   multiplicities, finiteness at a given character and
   realization of the tensor operators for $Q_\iota$.
   The finite-length variety criterion for pair filtrations
