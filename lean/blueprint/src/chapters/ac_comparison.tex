@@ -207,6 +207,104 @@ Issue 16 records the applications to Sections 8 and 10.
   identification with the induction families are separate questions.
 \end{proof}
 
+\begin{theorem}[Single-parameter torsion and lattice comparison]
+  \label{thm:ac_rees_lattice}
+  \lean{BMSZ.AC.Rees.layer_diamond, BMSZ.AC.Rees.lattice_saturation, BMSZ.AC.Rees.saturation_exact, BMSZ.AC.Rees.layer_restriction, BMSZ.AC.Rees.lattice_cuts, BMSZ.AC.Rees.lattice_endpoint, BMSZ.AC.Rees.lattice_difference, BMSZ.AC.Rees.nested_lattices, BMSZ.AC.Rees.special_additive}
+  \leanok
+  \uses{def:ac_rees_axis}
+  Let $M$ be Noetherian over an operator ring, $f$ an injective
+  module endomorphism, and $I\subset M$ stable under $f$.
+  Write $I^{\rm sat}=\bigcup_{n\geq0}(f^n)^{-1}I$.
+  In a domain closed under subquotients containing $M/fM$ and
+  $I/fI$, every additive reading gives
+  \[
+    [M/fM]-[I/fI]=[M/(fM+I^{\rm sat})].
+  \]
+  The right side vanishes when every vector enters $I$ after a
+  power of $f$. For a torsion-free quotient it is the ordinary
+  special fibre of $M/I$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Filter upward from $fM+I$ by adjoining $(f^n)^{-1}I$.
+  Filter downward from $fM\cap I$ by
+  $fI+(f^{n+1}M\cap I)$. Multiplication by $f^{n+1}$
+  identifies opposite successive layers. The two chains stop
+  at $fM+I^{\rm sat}$ and $fI$. The remaining cancellation uses
+  $(fM+I)/fM\simeq I/(fM\cap I)$.
+\end{proof}
+
+\begin{theorem}[Independence and additivity of specialization]
+  \label{thm:ac_rees_independence}
+  \lean{BMSZ.AC.Rees.special_range, BMSZ.AC.Rees.special_kernel, BMSZ.AC.Rees.special_preimage, BMSZ.AC.Rees.special_range_iso, BMSZ.AC.Rees.special_surj_iso, BMSZ.AC.Rees.clearing_class, BMSZ.AC.Rees.specialization_additive, BMSZ.AC.Rees.uniform_shift, BMSZ.AC.Rees.restricted_power, BMSZ.AC.Rees.lattice_independence}
+  \leanok
+  \uses{thm:ac_rees_lattice}
+  In a common module with injective parameter $f$, let $I,J$
+  be Noetherian stable lattices with $I^{\rm sat}=J^{\rm sat}$.
+  If the two special fibres lie in a domain closed under
+  subquotients they give the same class there. Also, for a short
+  exact sequence with commuting parameter actions, Noetherian
+  middle term and injective parameters on the middle and last
+  terms, the special class is additive provided the first two
+  special fibres belong to the domain.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Inside $I$ the preimages of $J$ under successive powers of $f$
+  exhaust $I$ and stabilize. Thus one shift embeds $I$ into $J$.
+  Each vector of $J$ reaches the image after a further power.
+  Apply the nested calculation to this embedding. In the exact
+  sequence the kernel is saturated by injectivity on the last
+  term. Identify its special fibre via the injection and the
+  quotient fibre via the surjection, and apply the same calculation.
+\end{proof}
+
+\begin{theorem}[Goodness for the filtration coming from an axis]
+  \label{thm:ac_rees_good}
+  \lean{BMSZ.AC.Rees.obstruction_scalars, BMSZ.AC.Rees.obstruction_hit, BMSZ.AC.Rees.controlled_preimage, BMSZ.AC.Rees.next_bounded, BMSZ.AC.Rees.obstruction_finite, BMSZ.AC.Rees.finite_levels, BMSZ.AC.Rees.finite_next, BMSZ.AC.Rees.good_of_symbol}
+  \leanok
+  \uses{thm:ac_filtration}
+  For a Harish-Chandra module on a finite-dimensional classical space,
+  consider exhaustive increasing layers starting at zero, preserved by the
+  cover, with raising operators the given infinitesimal actions in the
+  coordinate directions. If the symbol module is finite over the
+  polynomial ring then these layers form a good filtration.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At stage $n$ project the next coefficient modulo the space generated
+  by the current stage and its first derivatives. Each coordinate kills
+  this obstruction, so its image is spanned over the ground field by the
+  images of finitely many symbol generators. The derivative space is
+  finite-dimensional whenever the current stage is. Lifting the
+  obstruction image along the quotient proves finiteness of the next
+  stage by induction. Apply the graded criterion for eventual generation.
+\end{proof}
+
+\begin{theorem}[The closed limit on a single axis]
+  \label{thm:ac_rees_limit}
+  \lean{BMSZ.AC.Rees.special_support, BMSZ.AC.Rees.special_points, BMSZ.AC.Rees.cancel_parameter, BMSZ.AC.Rees.punctured_dense, BMSZ.AC.Rees.closed_limit}
+  \leanok
+  \uses{def:ac_orbit_points}
+  Over an algebraically closed field let $B$ be a finite type
+  commutative algebra acting through the operator algebra on $X$.
+  Suppose $X$ is finite over $B$ and $t\in B$ acts by an injective
+  module endomorphism. The support on rational points of $X/tX$
+  equals the intersection of $V(t)$ with the closure of the support
+  over $t\ne0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Nakayama's lemma gives the special support at each prime.
+  If $b$ vanishes on the punctured support then $tb$ vanishes on
+  the full support. By the Nullstellensatz a power of $tb$
+  annihilates the module. Cancel the power of $t$ by injectivity.
+  Thus every equation of the punctured support holds throughout
+  the support, which proves density. The support calculation uses
+  only the module and parameter and applies to each of the lattices
+  in the independence statement.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}
@@ -751,6 +849,49 @@ Issue 16 records the applications to Sections 8 and 10.
   modulo $t$, killing all $s$-power torsion and reducing modulo $s$.
 \end{definition}
 
+\begin{lemma}[Grading at the unsaturated origin]
+  \label{lem:ac_rees_family_grading}
+  \lean{BMSZ.AC.Rees.raises, BMSZ.AC.Rees.degree_descends, BMSZ.AC.Rees.degree_separates, BMSZ.AC.Rees.degrees_raise, BMSZ.AC.Rees.degree_kernel, BMSZ.AC.Rees.graded_quotient, BMSZ.AC.Rees.familyGrading, BMSZ.AC.Rees.origin_grading}
+  \leanok
+  Suppose the family has linear degree maps indexed by natural
+  numbers, with finite reconstruction for each vector. Suppose
+  each parameter and homogeneous Lie letter raises degree by one.
+  Then the ordinary origin has separating degree maps with the
+  degree-one shift for every slice coordinate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each degree map preserves $pL+qL$ by the two shift equations,
+  including the zero component. Descend the maps by surjectivity.
+  A finite reconstruction of one lift proves separation in the
+  quotient. Apply the remaining shift equations to the Lie
+  directions corresponding to the linear coordinates.
+\end{proof}
+
+\begin{lemma}[Admissibility on an embedded family]
+  \label{lem:ac_rees_embedded}
+  \lean{BMSZ.AC.Rees.tensor_move, BMSZ.AC.Rees.tensor_expand, BMSZ.AC.Rees.tensor_bound, BMSZ.AC.Rees.finite_preimage, BMSZ.AC.Rees.tensor_types, BMSZ.AC.Rees.enlarge_scalars, BMSZ.AC.Rees.Plane, BMSZ.AC.Rees.plane_image, BMSZ.AC.Rees.embedded_types, BMSZ.AC.Rees.planeAction, BMSZ.AC.Rees.plane_commute, BMSZ.AC.Rees.plane_regular, BMSZ.AC.Rees.rational_tensor, BMSZ.AC.Rees.embedded_rational}
+  \leanok
+  Let $P=\mathbf C[t,s]$ act centrally, and let $L$ embed
+  $P$-linearly and equivariantly in $P\otimes_{\mathbf C}E$.
+  Assume $E$ is rational for the full compact cover and has
+  finite compact multiplicities. Then the two parameter actions
+  on $L$ commute and are individually injective. The action on
+  $L$ is rational, and the images of the intertwiners from each
+  fixed finite-dimensional representation lie together in
+  a finitely generated $P$-submodule of $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both coordinate variables act injectively on the free ambient
+  module. Rationality follows on pure tensors, finite sums, and
+  then invariant subspaces. In a vector space basis of $P$, each
+  coefficient of each intertwiner is an intertwiner into $E$.
+  Their images lie in a common finite-dimensional subspace $U$.
+  Pull $P\otimes U$ back to $L$ and use injectivity and the
+  Noetherian property of $P$.
+\end{proof}
+
 \begin{theorem}[Class equality for the actual fibres]
   \label{thm:ac_rees_fibre_class}
   \lean{BMSZ.AC.Rees.interval_iso, BMSZ.AC.Rees.interval_surj, BMSZ.AC.Rees.surjective_member, BMSZ.AC.Rees.interval_member, BMSZ.AC.Rees.origin_member, BMSZ.AC.Rees.interval_add, BMSZ.AC.Rees.interval_reading, BMSZ.AC.Rees.sup_le_denominator, BMSZ.AC.Rees.fibre_member, BMSZ.AC.Rees.common_symm, BMSZ.AC.Rees.same_fibre_class}
@@ -1067,6 +1208,332 @@ Issue 16 records the applications to Sections 8 and 10.
   layer the projection singles out the indicated point. The regular
   action on its finite-dimensional fibre gives the corresponding
   bundle generator. This keeps all layers and both central characters.
+\end{proof}
+
+\begin{theorem}[Simultaneous realization on both special fibres]
+  \label{thm:ac_rees_homogeneous}
+  \lean{BMSZ.AC.Rees.realizes, BMSZ.AC.Rees.realizes_value, BMSZ.AC.Rees.homogeneous_specialization}
+  \leanok
+  \uses{thm:ac_rees_nil, thm:ac_rees_layers, thm:ac_bundle_cycle}
+  Under the hypotheses of the integral comparison, fix any partition
+  closure containing the first final support. A single integral class
+  realizes the top fibres on both sides. At each base orbit it reads
+  the sum of the ordinary point representations on all ideal layers.
+  For every classical cover its associated bundle class after extension
+  of scalars is the bundle cycle of each specialization.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On each module validity gives a killing exponent and a rational
+  compatible action. Project the class at each base orbit and apply
+  the layer formula with that exponent. The bundle assignment uses
+  the same mixed class by definition. Transport one realization along
+  the equality of integral classes. The two killing exponents need
+  not coincide.
+\end{proof}
+
+\begin{lemma}[Finite compact multiplicities and separated filtrations]
+  \label{lem:ac_rees_compact_cut}
+  \lean{BMSZ.AC.Rees.finite_cut, BMSZ.AC.Rees.orbit_finite, BMSZ.AC.Rees.bounded_powers, BMSZ.AC.Rees.uniform_kill, BMSZ.AC.Rees.locally_nil, BMSZ.AC.Rees.multiply, BMSZ.AC.Rees.invariant_commutes}
+  \leanok
+  \uses{thm:ac_rees_rational}
+  Suppose the compact representation is locally finite with finite
+  multiplicities. Let $T$ commute with it. If $T^n X$ lies in the
+  $n$th step of a separated decreasing filtration, then $T$ is
+  locally nilpotent. For multiplication by a polynomial on a
+  Noetherian module a single power suffices. On a slice module,
+  multiplication by a conjugation invariant polynomial commutes
+  with the full compact action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Saturate the finite orbit span of a vector under commuting
+  endomorphisms. Finite multiplicities keep this saturation finite
+  dimensional. The restricted filtration stabilizes, hence reaches
+  zero, and all powers of the chosen vector belong to the saturation.
+  For a polynomial use the ascending chain of kernels to obtain
+  a uniform exponent. Semilinearity and the vanishing ideal of
+  the slice give the commutation assertion.
+\end{proof}
+
+\begin{lemma}[Nilpotence on the graded origin]
+  \label{lem:ac_rees_graded_cone}
+  \lean{BMSZ.AC.Rees.leading_term, BMSZ.AC.Rees.graded_separation, BMSZ.AC.Rees.symbol_power, BMSZ.AC.Rees.high_power, BMSZ.AC.Rees.invariant_radical, BMSZ.AC.Rees.nilpotent_support, BMSZ.AC.Rees.operators, BMSZ.AC.Rees.positiveDegrees, BMSZ.AC.Rees.separated_of_positive, BMSZ.AC.Rees.graded_cone}
+  \leanok
+  \uses{lem:ac_rees_compact_cut, def:ac_rees_reading}
+  Let $X$ be a rational equivariant module finite over the
+  slice ring, with finite compact multiplicities. Suppose its
+  nonnegative degree projections separate vectors and multiplication
+  by any linear coordinate raises degree by one. Then every point
+  $x$ of its support satisfies $x^{\dim V}=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $\mathfrak m$ for the point ideal of zero. If all components
+  below $n$ vanish then on the $n$th component multiplication by a
+  polynomial acts by its constant term. Thus $\mathfrak m^n X$ has
+  no components below $n$ and the power filtration is separated.
+  Each conjugation invariant vanishing at zero lies in the radical
+  of the annihilator by the compact multiplicity lemma. At a support
+  point its value is zero. Apply this to the difference of the
+  characteristic polynomial at an arbitrary scalar and its value
+  at the zero matrix. Cayley--Hamilton gives the stated bound,
+  including dimension zero.
+\end{proof}
+
+\begin{theorem}[Comparison with a graded ordinary origin]
+  \label{thm:ac_rees_graded}
+  \lean{BMSZ.AC.Rees.graded_specialization}
+  \leanok
+  \uses{lem:ac_rees_graded_cone, thm:ac_rees_homogeneous}
+  For the rational two-parameter module, finiteness over the slice,
+  finite compact multiplicities and the degree conditions on the
+  ordinary quotient suffice for equality of support and simultaneous
+  realization of all homogeneous top fibres.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Rationality descends to the ordinary origin quotient. Apply the
+  graded cone lemma there before removing any parameter torsion.
+  This supplies the required power bound for the homogeneous comparison.
+\end{proof}
+
+\begin{lemma}[Forgetting the compact operators]
+  \label{lem:ac_rees_finite_coordinates}
+  \lean{BMSZ.AC.Rees.generated_stable, BMSZ.AC.Rees.span_stable, BMSZ.AC.Rees.bound_translates, BMSZ.AC.Rees.stable_top, BMSZ.AC.Rees.finite_coordinates}
+  \leanok
+  Let $R$ be generated by a commutative coordinate algebra and a
+  group of units normalizing its image. A finite $R$-module on which
+  each vector has finite-dimensional group span is finite over the
+  coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Enclose the translates of finitely many generators in the coordinate
+  span of a finite-dimensional subspace. The coordinate span of the
+  translates themselves is stable under the group by normalization.
+  It therefore contains the whole operator span of the generators.
+\end{proof}
+
+\begin{theorem}[Finite generation at the ordinary origin]
+  \label{thm:ac_rees_finite_origin}
+  \lean{BMSZ.AC.Rees.killed_origin, BMSZ.AC.Rees.finite_at_zero, BMSZ.AC.Rees.finite_on_slice, BMSZ.AC.Rees.originModule, BMSZ.AC.Rees.finite_origin, BMSZ.AC.Rees.generated_specialization}
+  \leanok
+  \uses{lem:ac_rees_finite_coordinates, thm:ac_rees_graded}
+  Suppose the kernel of the operator specialization is generated by
+  the two parameters and the specialized algebra is generated by slice
+  coordinates and compact operators. The ordinary quotient is finite
+  over the slice. Its positive degree condition and finite compact
+  multiplicities then suffice for the homogeneous comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The kernel acts trivially on the ordinary quotient. Finite
+  generation descends to the specialized action. The rational
+  action has finite orbit spans and conjugates the slice coordinates
+  by their specified action. Apply the lemma and then the graded
+  comparison.
+\end{proof}
+
+\begin{lemma}[Averaging conjugates on locally algebraic modules]
+  \label{lem:ac_rees_average}
+  \lean{BMSZ.AC.Rees.finite_expansion, BMSZ.AC.Rees.finite_average, BMSZ.AC.Rees.finite_varying, BMSZ.AC.Rees.average_linear, BMSZ.AC.Rees.whole_mean, BMSZ.AC.Rees.inverse_regular, BMSZ.AC.Rees.conjugate_regular, BMSZ.AC.Rees.conjugate_average}
+  \leanok
+  \uses{thm:ac_rees_rational}
+  For a classical cover let $v,u$ act rationally on $X,Y$ and
+  let $j:Y\to X$ be complex linear. The functions
+  $g\mapsto v(g^{-1})j(u(g)y)$ have finite-dimensional range span
+  and regular scalar coefficients. A right invariant normalized
+  linear functional on regular functions exists. Applying it to
+  these coefficients defines a linear map $Y\to X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the mean on the whole cover, including its kernel. Inversion
+  preserves matrix functions and exchanges the two vacuum characters
+  $\chi$ and $\chi^{-1}$. Expand the orbit of $y$ in a finite basis
+  with extended linear coordinates. Each term uses a fixed vector
+  in $X$, so its translates also lie in a finite-dimensional space.
+  Its coefficients are products of regular functions. Average in
+  finite coordinates and use separation by linear forms for linearity.
+\end{proof}
+
+\begin{lemma}[Compact types on the unsaturated origin]
+  \label{lem:ac_rees_types}
+  \lean{BMSZ.AC.Rees.parameter_scalar, BMSZ.AC.Rees.finite_specializations, BMSZ.AC.Rees.averaged_section, BMSZ.AC.Rees.averaged_equivariant, BMSZ.AC.Rees.typesOver, BMSZ.AC.Rees.familyTypes, BMSZ.AC.Rees.compact_section, BMSZ.AC.Rees.types_descent, BMSZ.AC.Rees.specialize_types, BMSZ.AC.Rees.origin_types}
+  \leanok
+  \uses{lem:ac_rees_average}
+  Let the compact cover act rationally on the family. Suppose that
+  for each finite-dimensional test representation, the images of
+  all its intertwiners into the family lie in a common finitely
+  generated module over the subalgebra of the two parameters.
+  Then the ordinary fibre at the origin has finite compact
+  multiplicities, also after descending its operator action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a linear section of the quotient. Its average still
+  splits the quotient since the integrand projects to a constant.
+  Right invariance gives equivariance. Each intertwiner into the
+  quotient therefore lifts. The two parameters vanish there, so
+  their subalgebra acts by scalars. The images of finitely many
+  generators span a finite-dimensional complex space containing
+  the images of all the original intertwiners.
+\end{proof}
+
+\begin{theorem}[Comparison with multiplicities bounded on the family]
+  \label{thm:ac_rees_family}
+  \lean{BMSZ.AC.Rees.family_specialization}
+  \leanok
+  \uses{lem:ac_rees_types, thm:ac_rees_finite_origin}
+  In the generated residue algebra setting, one may replace
+  finiteness of compact multiplicities on the graded origin by
+  the preceding condition on the family. Both iterated fibres
+  have the same support and realize the same integral class
+  on every allowed partition closure containing that support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the compact type lemma to the ordinary quotient by the
+  sum of the two parameter images, then use the comparison for
+  the generated residue algebra.
+\end{proof}
+
+\begin{lemma}[A joint operator quotient]
+  \label{lem:ac_rees_joint}
+  \lean{BMSZ.AC.Rees.lowering_maps, BMSZ.AC.Rees.lowering_swap, BMSZ.AC.Rees.vanishes_on_interval, BMSZ.AC.Rees.vanishes_on_origin, BMSZ.AC.Rees.simultaneous_annihilator}
+  \lean{BMSZ.AC.Rees.jointModule, BMSZ.AC.Rees.jointAlgebra, BMSZ.AC.Rees.jointMap, BMSZ.AC.Rees.joint_onto, BMSZ.AC.Rees.joint_kernel, BMSZ.AC.Rees.joint_origin, BMSZ.AC.Rees.joint_correction, BMSZ.AC.Rees.joint_vanish, BMSZ.AC.Rees.joint_lowering, BMSZ.AC.Rees.joint_parameters}
+  \leanok
+  \uses{def:ac_rees_common}
+  For the ordinary origin $C=L/(pL+qL)$ and the correction
+  $J=(pL\cap qL)/pqL$ use the operator algebra
+  $R=A/\operatorname{Ann}_A(C\oplus J)$.
+  The parameter operators vanish there. So does any operator of the
+  form $p\,d$ on $L$ with $dq=qd$, even if $d$ is only a map on $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the annihilator on each summand separately. The operator
+  lands in $pL$ on $L$. On the intersection, write $x=qy$ and obtain
+  $p\,d(x)=pq\,d(y)$. Both induced quotient maps are zero. Take $d$
+  to be the identity, then interchange the two parameters.
+\end{proof}
+
+\begin{theorem}[Comparison on the two common terms]
+  \label{thm:ac_rees_on_terms}
+  \lean{BMSZ.AC.Rees.comparison_on_terms, BMSZ.AC.Rees.complete_comparison, BMSZ.AC.Rees.family_on_terms}
+  \leanok
+  \uses{lem:ac_rees_joint, thm:ac_rees_family, thm:ac_rees_homogeneous}
+  For a surjective operator map it suffices that its kernel kill
+  $C$ and $J$. Keep the rational action, finite multiplicities over
+  the two parameters, generation by the compact operators and slice
+  coordinates after reduction, and the positive symbol grading.
+  The two iterated fibres agree in the group with exact relations
+  on the nilpotent locus and on their common support, and realize
+  one integral top class on each allowed partition closure.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Filter $J$ using the same increasing and decreasing chains as
+  in the interchange argument. Its successive pieces are subquotients
+  of $C$. Existence of the operator action on $J$ therefore suffices
+  to extend the support condition through the filtration. Apply
+  the comparison to all additive readings, descend to the detected
+  support, and evaluate the layer and bundle classes there.
+\end{proof}
+
+\begin{lemma}[Algebra generators after projection]
+  \label{lem:ac_rees_commuting}
+  \lean{BMSZ.AC.Rees.generate_image, BMSZ.AC.Rees.commuting_residues, BMSZ.AC.Rees.evaluate_commuting}
+  \leanok
+  Under a surjection the images of generators generate. If the
+  commutators of a set of letters belong to a parameter ideal
+  killed by the map, its images give a polynomial evaluation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift each target element and induct on algebra generation.
+  Apply the projection to the commutator identities. Evaluate
+  the polynomial variables in the commutative subalgebra generated
+  by the images, then include it into the target.
+\end{proof}
+
+\begin{theorem}[Symbol action on the common origin quotient]
+  \label{thm:ac_rees_symbols}
+  \lean{BMSZ.AC.Rees.expand_coordinates, BMSZ.AC.Rees.eliminate_compact, BMSZ.AC.Rees.action_letter, BMSZ.AC.Rees.intertwine_slice, BMSZ.AC.Rees.slice_algebra, BMSZ.AC.Rees.slice_equivariant, BMSZ.AC.Rees.symbols_generate, BMSZ.AC.Rees.operator_symbols, BMSZ.AC.Rees.jointUnits, BMSZ.AC.Rees.joint_symbols}
+  \leanok
+  \uses{lem:ac_rees_joint, lem:ac_rees_commuting}
+  Let the family algebra be generated by the two central parameters,
+  the homogeneous Lie operators and the full compact cover.
+  Assume the scaled commutator and covariance relations.
+  Suppose each compact Lie operator acts as $p\,d$ with $dq=qd$.
+  On the common quotient the slice coordinate algebra acts
+  equivariantly. Its image together with the cover generates the
+  quotient as a complex algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The commutators and the compact summands vanish on both terms.
+  Evaluate the polynomial generators on the remaining directions.
+  Expand a linear coordinate in a basis to check that evaluation
+  intertwines the action on every generator with conjugation.
+  The Cartan decomposition puts each surviving Lie operator
+  in the image. Project the original generating set.
+\end{proof}
+
+\begin{theorem}[The two specializations of an admissible graded family]
+  \label{thm:ac_rees_embedded}
+  \lean{BMSZ.AC.Rees.operator_comparison, BMSZ.AC.Rees.embedded_comparison}
+  \leanok
+  \uses{thm:ac_rees_noetherian, thm:ac_rees_on_terms, thm:ac_rees_symbols, lem:ac_rees_family_grading, lem:ac_rees_embedded}
+  Let $Q$ be a finite-dimensional classical space with the full
+  compact group and cover satisfying the classical sheet, faithfulness
+  and square-character conditions. Let $L$ be a graded equivariant
+  family, finite over the two central parameters $t,s$ and the
+  operators $D(x)$ with
+  $[D(x),D(y)]=tD([x,y])$. Require covariance, and on compact
+  directions require $D(c)=t\,d_c$ with $d_c s=s d_c$.
+  Take the operator algebra generated by these data and the cover.
+  Suppose $L$ embeds equivariantly over the plane in
+  $\mathbf C[t,s]\otimes E$, where $E$ is rational and admissible.
+  Then the two iterated fibres, each taken after removing power
+  torsion on its first axis, have the same supported class on the
+  nilpotent cone and on their common support. At each permitted
+  partition closure a single integral stabilizer class realizes both
+  full layer sums and both associated cycles of bundles.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Finiteness over the parameters and Lie letters gives the ascending
+  chain condition even after including the compact operators.
+  The embedding gives injectivity of each parameter, rationality
+  and the bounds on types. The homogeneous maps descend to the
+  ordinary origin. On the common quotient the compact Lie letters
+  vanish and the remaining ones give the slice coordinates.
+  Apply the comparison on the two origin terms.
+\end{proof}
+
+\begin{theorem}[An arbitrary ambient operator algebra]
+  \label{thm:ac_rees_admissible_family}
+  \lean{BMSZ.AC.Rees.restricted_generation, BMSZ.AC.Rees.restricted_units, BMSZ.AC.Rees.restricted_finite, BMSZ.AC.Rees.restricted_image, BMSZ.AC.Rees.actionPart, BMSZ.AC.Rees.inside_plane, BMSZ.AC.Rees.inside_action, BMSZ.AC.Rees.inside_generation, BMSZ.AC.Rees.inside_finite, BMSZ.AC.Rees.inside_grading, BMSZ.AC.Rees.admissible_family}
+  \leanok
+  \uses{thm:ac_rees_embedded}
+  Let the two central parameters, Lie letters and compact group
+  act through any complex algebra $A$. Under the other hypotheses
+  of Theorem~\ref{thm:ac_rees_embedded}, its conclusion holds
+  after restricting to the subalgebra they generate. In particular
+  $A$ may be the entire endomorphism algebra over the coefficient
+  plane.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The subalgebra contains all polynomial scalars. Every compact
+  operator is a unit there since the group includes the inverse.
+  The Lie letters and two parameters generate the same associative
+  algebra on the family before and after restriction.
+  Reuse the finite spanning set, retain the degree maps,
+  and check both operator identities by the injective inclusion.
+  Apply Theorem~\ref{thm:ac_rees_embedded}.
 \end{proof}
 
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]

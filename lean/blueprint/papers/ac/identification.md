@@ -54,7 +54,7 @@ This gives injectivity in (5.1)–(5.2). Compare [the proved ordinary implicatio
 
 ## HC4. Unconditional tests for arbitrary members
 
-Let $X$ be *any* member of (2.2). In this paragraph the parameter may even be mixed. Its annihilator contains the prescribed ideal. Hence [W6](witness.md#w6-equality-including-both-components) gives the required bound, and N2 gives a nonzero AC at the specified BV shape. The same applies to any nonzero finite pair module killed by that ideal. More generally for a bounded finite-length module with the given scalar central action,
+Let $X$ be *any* member of (2.2). In this paragraph the parameter may even be mixed. Its annihilator contains the prescribed ideal. For good parity [SR4](single-reduction.md#sr4-central-action-quotient-and-support) gives the required bound directly. For arbitrary parity use [PB2](mixed-pbw.md#pb2-one-flag-for-each-added-bad-pair), or the witness proof in [W6](witness.md#w6-equality-including-both-components). Now N2 gives a nonzero AC at the specified BV shape. The same applies to any nonzero finite pair module killed by that ideal. More generally for a bounded finite-length module with the given scalar central action,
 $$
        \operatorname{length}_{(\mathfrak g,K)} X
           \ \le\ \sum_F \operatorname{rk}_F \operatorname{AC}(X),
@@ -78,5 +78,7 @@ $$
  \end{gathered}
 $$
 It is enough even to restrict this test to the compact-finite modules of actual smooth actions. The entire list $f_s(L_s)$ passes the hypotheses by HC2–HC3 and AS3–AS6. Any omitted smooth class adjoined to this list would contradict the inequality. Thus there is no a priori finiteness requirement on the packet. Once the inequality holds, HC3 gives the two AC conclusions at once, including the individual coefficient one over each signed orbit in the support. The finite argument compares the *full* orthogonal packet, with determinant twists present exactly as in HC3.
+
+The inequality (HC5) is proved in [OS3](divisors.md#os3-exhaustion-in-the-stated-ranges) for the two starred types and in [PC1–PC6](exhaustion.md) for all ordinary types. In particular [PC3](exhaustion.md#pc3-symplectic-target-with-a-balanced-first-pair) uses the construction of the **shorter** orthogonal precursor only. The [individual multiplicity argument](ordinary.md#od1-multiplicities-including-repeated-pairs) also works before this count.
 
 For [#19](https://github.com/jiajunma/unipotentrepn/issues/19) the proposed applications are `BMSZ.Theory.Paper.Howe.painted_identification`, `constructed_packet_injective` and `empty_signed_packet`. The natural-language argument uses the integral results of [#2](https://github.com/jiajunma/unipotentrepn/issues/2), the actual joint quotient results of [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and [#27](https://github.com/jiajunma/unipotentrepn/issues/27), and the finite corrected descent. The [counting program](../issues.md) of [#14](https://github.com/jiajunma/unipotentrepn/issues/14) is one route to (HC5). Injectivity, detection and existence of every admissible datum in the quasi-distinguished case by themselves do not prove uniqueness for an arbitrary extra packet member.

@@ -10,6 +10,8 @@ $$
 $$
 Here the notation means that on a neighbourhood of the top in the ambient space the defining ideal equals the reduced ideal of $\overline{\mathcal O}$. In particular the equality retains all normal infinitesimal information. Merely tensoring the ring with the reduced orbit would give a much weaker assertion. We make no claim that the graded algebra is reduced everywhere.
 
+For a proof that also gives the one-step strict maps use [SR1–SR5](single-reduction.md). The argument here gives a separate realization of the reduction with all matrix variables at once.
+
 The method uses a finite chain of rectangular matrices. We first map the enveloping algebra onto a filtered algebra of invariants. Its *kernel is contained in* $I_\lambda$. A surjection from the classical chain then gives the required upper bound on the size of each local ring.
 
 ## OC1. The quantum equations and the side of the ideal

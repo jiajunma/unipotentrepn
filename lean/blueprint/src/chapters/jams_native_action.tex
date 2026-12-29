@@ -1,0 +1,75 @@
+\chapter{Real velocities in adapted classical coordinates}
+\label{chap:jams_native_action}
+
+Fix one of the six classical signatures and any adapted basis. Write $S$ for
+the actual standard group with native representation $T$. The following
+comparison for issue \#512 uses the given action on its original space. It
+applies in dimension zero as well.
+
+\begin{definition}[Column maps on the native space]
+  \label{def:jna_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.nativeColumn, BMSZ.Theory.Paper.JAMS.Family.nativeCoordinates}
+  \leanok
+  \uses{thm:jy_real, thm:jz_g}
+  Let $r$ take a native matrix to the column matrix of its endomorphism in this
+  basis. It is real linear. For a real tangent vector $x$ let $i(x)$ be the
+  element in the prescribed complex Lie algebra with column matrix $r(x)$.
+\end{definition}
+
+\begin{theorem}[Real form in column coordinates]
+  \label{thm:jna_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_column_smul, BMSZ.Theory.Paper.JAMS.Family.native_column_lie, BMSZ.Theory.Paper.JAMS.Family.native_column_pair}
+  \leanok
+  \uses{def:jna_columns, def:jx_pair, thm:jy_real}
+  The additive map $i$ preserves real scalars and brackets. The map $(x,y)\mapsto
+  i(x)+\mathrm{i}i(y)$ from pairs of native real tangent vectors onto the complex
+  matrix Lie algebra is bijective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The column equivalence is multiplicative, so it takes commutators to
+  commutators. Scalar compatibility follows from linearity. Pull the matrix back
+  to the original space, use the unique real and imaginary decomposition there,
+  and apply the column equivalence to both parts.
+\end{proof}
+
+\begin{lemma}[Group matrices and all path velocities]
+  \label{lem:jna_velocity}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_coordinates_group, BMSZ.Theory.Paper.JAMS.Family.native_coordinates_velocity, BMSZ.Theory.Paper.JAMS.Family.native_velocity_lift}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_velocity_exists}
+  \leanok
+  \uses{def:jna_columns}
+  The prescribed group matrix of $g$ is $r(T(g))$. The underlying matrix of
+  $i(x)$ is $r(x)$. Every real tangent vector is the velocity of $T\circ c$ for
+  some continuous one-parameter subgroup $c$, and every such $c$ has a real
+  tangent velocity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel the inverse native matrix maps. Lift the exponential line for a tangent
+  vector and use the exponential derivative at zero. In the converse direction
+  the native axis theorem gives the generator of the one-parameter subgroup.
+\end{proof}
+
+\begin{theorem}[Real action on the given smooth space]
+  \label{thm:jna_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_real_action}
+  \leanok
+  \uses{lem:jna_velocity, cor:jw_categories}
+  Suppose that the action $\pi$ on $E$ is smooth moderate. There is a real Lie
+  homomorphism $d$ to the complex-linear endomorphisms of $E$ such that each $c$
+  as above has a real tangent velocity $x$ with
+  \[
+    \left.\frac{d}{dt}L(\pi(c(t))u)\right|_{t=0}=L(d(x)u)
+  \]
+  for all $u\in E$ and all continuous complex-linear functionals $L$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Polynormability gives a separating dual. Strong continuity and the path
+  operator theorem give the weak action required by the native Lie construction.
+  Apply its coefficient derivative formula to the velocity just obtained.
+\end{proof}
+
+This result supplies real operators. The extension to the complex enveloping
+algebra and its uniqueness require the pair expansion and the path comparison.
