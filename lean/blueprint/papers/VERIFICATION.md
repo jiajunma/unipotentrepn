@@ -264,6 +264,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TY17 | 5cef0a599e | 8 | 87 | Counting (4.1), (6.8) and 7.1–7.3, #130. Reductivity, root spaces, positive roots and coroots, the complex flag, the ordered abelianization, inverse transpose, doubled differential and transport of the numberings. Fresh CPU jobs 4885088 and 4885141 after the adjoint and root calculations and the explicit dual projection type in the ordered map. |
 | TY18 | d953ed4681 | 5 | 36 | Counting (4.2)–(4.3) and 7.1–7.3, #139. Matched partner involutions, reindexing of velocities and lifts, lattice products, shift on positive imaginary roots, full family equivalences and comparison at a common translate. Fresh CPU job 4885312 after the reindexing, sign and numbering checks. |
 | OC2 | 28a2c5dc31 | 3 | 5 | Triangular elimination reduces orbit sums for any intermediate lattice to characters with a single leading orbit and a strictly decreasing natural rank. For finite W the averaged pairing sums to zero on each orbit. The extremal modules and rank are still needed. |
+| DCF3 | eae0cb8a3f | 3 | 14 | A prescribed monomial Gram form is nondegenerate and skew-compatible for the paired list. A commuting isometry supplies the required basis including residual zero lines in the symmetric case. Assembly on dual models and orientation remain. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
