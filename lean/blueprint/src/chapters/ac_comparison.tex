@@ -892,6 +892,60 @@ Issue 16 records the applications to Sections 8 and 10.
   origin. These give the stability and inheritance hypotheses.
 \end{proof}
 
+\begin{definition}[Reading a cycle on an operator module]
+  \label{def:ac_rees_reading}
+  \lean{BMSZ.AC.Rees.validAt, BMSZ.AC.Rees.cycleValue, BMSZ.AC.Rees.cycleReading, BMSZ.AC.Rees.ambient, BMSZ.AC.Rees.symbolSupport}
+  \leanok
+  \uses{def:ac_rees_rational, thm:ac_slice_ring, def:ac_orbit_points}
+  An operator algebra acts on $X$ and receives the coordinate ring
+  of the Cartan slice. Restrict the action to ambient polynomials.
+  Use their annihilator to define the symbol support. For a given
+  assignment take its value on this module with the specified group
+  operators. Extend the reading by zero outside its domain.
+\end{definition}
+
+\begin{lemma}[Additive readings on a restricted domain]
+  \label{lem:ac_rees_additive}
+  \lean{BMSZ.AC.Rees.cycle_value, BMSZ.AC.Rees.cycle_equiv, BMSZ.AC.Rees.cycle_iso, BMSZ.AC.Rees.cycle_short, BMSZ.AC.Rees.cycle_additive, BMSZ.AC.Rees.read_cycle}
+  \leanok
+  \uses{def:ac_rees_reading}
+  Equality of operator module classes in a domain where an
+  equivariant cycle assignment is valid implies equality of its
+  values on any two members of that domain.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A module isomorphism restricts to an equivariant isomorphism.
+  Validity travels in both directions, so the extension by zero
+  is invariant. The inclusion of an operator submodule and the
+  quotient map form a short exact sequence after restriction.
+  The assignment is additive on that sequence.
+\end{proof}
+
+\begin{theorem}[Reading the full integral cycle on a common bound]
+  \label{thm:ac_rees_reading}
+  \lean{BMSZ.AC.Rees.slice_tower, BMSZ.AC.Rees.complex_tower, BMSZ.AC.Rees.eval_mem_points, BMSZ.AC.Rees.symbolSupport_mono, BMSZ.AC.Rees.slice_action, BMSZ.AC.Rees.valid_on_support, BMSZ.AC.Rees.valid_within, BMSZ.AC.Rees.same_cycle}
+  \leanok
+  \uses{lem:ac_rees_additive, thm:ac_support_power, thm:ac_mixed, thm:ac_rees_rational}
+  Suppose the group operators form a representation and conjugate
+  coordinate operators by the action on the slice. On rational
+  modules finite over the slice ring, the equality on common
+  support of Theorem~\ref{thm:ac_rees_rational} implies equality
+  in the integral stabilizer group for every partition whose
+  orbit closure contains the symbol support of the first module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restriction of scalars gives the two required scalar towers.
+  The annihilator test for membership of a point agrees with
+  localization of the slice module there. Thus the same closed
+  bound holds on the entire domain supported in this set.
+  Its vanishing ideal kills each member after a power, and so
+  does the smaller rank ideal. Conjugation gives semilinearity
+  for the polynomial action. This verifies the hypotheses of
+  the assignment of Theorem~\ref{thm:ac_mixed}.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

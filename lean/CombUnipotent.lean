@@ -7400,6 +7400,13 @@ import CombUnipotent.AC.ReesRationalImage
 import CombUnipotent.AC.ReesRationalParts
 import CombUnipotent.AC.ReesRationalDomain
 import CombUnipotent.AC.ReesRationalComparison
+import CombUnipotent.AC.ReesCycleValue
+import CombUnipotent.AC.ReesCycleAdditive
+import CombUnipotent.AC.ReesSliceScalars
+import CombUnipotent.AC.ReesSliceSupport
+import CombUnipotent.AC.ReesSliceAction
+import CombUnipotent.AC.ReesSliceDomain
+import CombUnipotent.AC.ReesSliceReading
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
