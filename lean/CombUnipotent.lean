@@ -6821,6 +6821,7 @@ import CombUnipotent.AC.TwoDenominators
 import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
+import CombUnipotent.AC.CodimensionTwo
 import CombUnipotent.AC.FilteredLift
 import CombUnipotent.AC.NilpotentLift
 import CombUnipotent.AC.LiftMultiplicity
