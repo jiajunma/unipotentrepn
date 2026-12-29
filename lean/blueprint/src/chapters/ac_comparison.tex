@@ -336,6 +336,59 @@ Issue 16 records the applications to Sections 8 and 10.
   to $Y$. The automorphism hypothesis still requires a fibre argument.
 \end{proof}
 
+\begin{definition}[Denominators and point fibre]
+  \label{def:ac_point_fibre}
+  \lean{BMSZ.AC.Orbit.vanishes, BMSZ.AC.Orbit.pointKernel, BMSZ.AC.Orbit.fibreMap}
+  \leanok
+  \uses{def:ac_open_compare}
+  Let $R$ be an operator algebra over a field $k$ and $J$ a
+  multiplicative submonoid of $R$. A module vanishes at the point
+  if every vector is killed by some member of $J$. Its fibre is
+  the $k$-linear quotient by the span of $rx-x$ for $r\in J$.
+  In the geometric application the denominators are functions
+  normalized to have value one at the point.
+\end{definition}
+
+\begin{lemma}[Fibre isomorphisms]
+  \label{lem:ac_point_iso}
+  \lean{BMSZ.AC.Orbit.vanish_sub, BMSZ.AC.Orbit.vanish_quot, BMSZ.AC.Orbit.vanish_extension, BMSZ.AC.Orbit.vanishes_parts, BMSZ.AC.Orbit.vanishes_extensions, BMSZ.AC.Orbit.vanishes_zero, BMSZ.AC.Orbit.point_relation, BMSZ.AC.Orbit.point_stable, BMSZ.AC.Orbit.point_map, BMSZ.AC.Orbit.fibre_apply, BMSZ.AC.Orbit.lift_after_scaling, BMSZ.AC.Orbit.fibre_onto, BMSZ.AC.Orbit.lift_relation, BMSZ.AC.Orbit.fibre_injective, BMSZ.AC.Orbit.fibre_bijective}
+  \leanok
+  \uses{def:ac_point_fibre, def:ac_subquotients}
+  Vanishing is preserved by subquotients and extensions. When the
+  denominators commute with one another, an $R$-linear map whose
+  kernel and cokernel vanish induces an isomorphism on fibres.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift a vector after multiplying by a denominator killing its
+  cokernel class. The denominator acts as the identity on the fibre.
+  Lift relations in the target by the same procedure, multiplying
+  the denominators for a sum. Commutation preserves the form of a
+  relation. The remaining error is in the kernel, so one further
+  denominator kills it. Multiplication of denominators also proves
+  the extension assertion.
+\end{proof}
+
+\begin{lemma}[Scalar comparison on a point fibre]
+  \label{lem:ac_point_scalar}
+  \lean{BMSZ.AC.Orbit.same_direction, BMSZ.AC.Orbit.singular_pencil, BMSZ.AC.Orbit.scalar_lift, BMSZ.AC.Orbit.fibre_scalar, BMSZ.AC.Orbit.elementary_comparison}
+  \leanok
+  \uses{lem:ac_point_iso, lem:ac_open_compare}
+  Suppose $k$ is algebraically closed, the denominators commute
+  and smallness means vanishing. Let $f,g:M\to N$ be open
+  isomorphisms between modules with finite-dimensional fibres.
+  If $N$ is elementary with nonzero fibre, there is a global
+  automorphism $a$ of $N$ for which $f-ag$ has small image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the fibre choose an eigenvalue $c$ of $\bar f\bar g^{-1}$.
+  It is nonzero, so $a=c\,\mathrm{id}_N$ is an automorphism.
+  The fibre map of $f-ag$ is singular and hence fails to be
+  surjective. Its cokernel upstairs cannot be small by the lifting
+  argument. Elementarity therefore forces the image to be small.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
