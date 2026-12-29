@@ -1022,6 +1022,59 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   give the same transport law on vectors and covectors.
 \end{proof}
 
+\begin{theorem}[Character transport between numbered line tori]
+  \label{thm:am_match_family}
+  \lean{BMSZ.Counting.Symmetric.Marked.SameCompact, BMSZ.Counting.Symmetric.Marked.Matches.fixed_iff, BMSZ.Counting.Symmetric.Marked.Matches.imaginary_iff, BMSZ.Counting.Symmetric.Marked.Matches.positive_iff, BMSZ.Counting.Symmetric.Marked.Matches.rootCoeff, BMSZ.Counting.Symmetric.Marked.Matches.delta2, BMSZ.Counting.Symmetric.Marked.Matches.baseWeight}
+  \lean{BMSZ.Counting.Symmetric.Marked.Matches.actualWeight}
+  \lean{BMSZ.Counting.Symmetric.Marked.Matches.moveVelocity, BMSZ.Counting.Symmetric.Marked.Matches.velocity, BMSZ.Counting.Symmetric.Marked.Matches.velocity_apply, BMSZ.Counting.Symmetric.Marked.Matches.relabel_ray, BMSZ.Counting.Symmetric.Marked.Matches.derivative_velocity, BMSZ.Counting.Symmetric.Marked.Matches.relabel_lattice, BMSZ.Counting.Symmetric.Marked.Matches.relabel_up}
+  \lean{BMSZ.Counting.Symmetric.Marked.Matches.relabel_weight, BMSZ.Counting.Symmetric.Marked.Matches.relabel_liftWeight, BMSZ.Counting.Symmetric.Marked.arrange_symm, BMSZ.Counting.Symmetric.Marked.arrange_back, BMSZ.Counting.Symmetric.Marked.arrange_translate, BMSZ.Counting.Symmetric.Marked.Matches.pullOrdinary, BMSZ.Counting.Symmetric.Marked.Matches.pullOrdinary_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Matches.ordinary, BMSZ.Counting.Symmetric.Marked.Matches.ordinary_apply, BMSZ.Counting.Symmetric.Marked.Matches.pullGenuine, BMSZ.Counting.Symmetric.Marked.Matches.pullGenuine_apply, BMSZ.Counting.Symmetric.Marked.Matches.genuine, BMSZ.Counting.Symmetric.Marked.Matches.genuine_apply, BMSZ.Counting.Symmetric.Marked.Matches.relabel_signAt}
+  \lean{BMSZ.Counting.Symmetric.Marked.Matches.marking, BMSZ.Counting.Symmetric.Marked.Matches.ordinary_eq_iff, BMSZ.Counting.Symmetric.Marked.Matches.marking_iff, BMSZ.Counting.Symmetric.Marked.Matches.linear_at, BMSZ.Counting.Symmetric.Marked.Matches.linear_iff, BMSZ.Counting.Symmetric.Marked.Matches.unitary, BMSZ.Counting.Symmetric.Marked.Matches.covered}
+  \leanok
+  \uses{thm:am_ordinary, thm:am_genuine, prop:am_delta, prop:am_transport, cor:am_cross_marks}
+  Suppose $\sigma$ intertwines the partner involutions
+  for two systems of lines. Pullback of characters along
+  the line isomorphism, with the corresponding permutation
+  of the weight coordinates, gives an equivalence of
+  ordinary families, and likewise of genuine families on
+  the determinant cover. This holds for every doubled
+  integral weight, including weights failing the period
+  test.
+
+  Let the orderings satisfy $b\sigma=a$ and suppose the
+  compactness predicates correspond on the positive
+  imaginary roots. Then the two shifts (4.2) and all
+  shifted weights correspond. Two linear families agree
+  under transport on every abstract lattice translate
+  exactly when their markings at any one common translate
+  agree under $\sigma$. In particular one may take the
+  central translate used for the cross action. Two given
+  ordinary unitary families agree automatically, as do
+  two given genuine families.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Permute velocities by precomposition with $\sigma^{-1}$.
+  This commutes with exponentiation and preserves the
+  sum of the coordinates. It therefore also commutes
+  with the lifted exponential, whose phase uses half
+  the sum. Reindexing the product for a lattice character
+  gives the translation identity. Reindexing the sum
+  for the differential gives the other equation of
+  Definition~4.2. Pullback for $\sigma^{-1}$ inverts the
+  construction. The deck element maps to the deck element.
+
+  The partner relation transports the imaginary roots
+  and the ordering preserves positivity. Compactness is
+  needed only for the nonzero terms of the correction.
+  Reindex its sum to get equality of the base weights.
+  Each split sign generator maps to the generator on the
+  corresponding line. The markings at the chosen translate
+  determine the ordinary linear family. Uniqueness on
+  the unitary torus, and removal of the half determinant
+  on its cover, prove the remaining assertions.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
