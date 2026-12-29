@@ -2132,3 +2132,56 @@ module $M$.
   The twist in the definition of rationality leaves the vacuum
   square, which is polynomial on the classical cover.
 \end{proof}
+
+\begin{lemma}[The vacuum and the compact derivative]
+  \label{lem:hw_vacuum_trace}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.projection_adjoint, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.trace_project, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.mate_trace, BMSZ.Analysis.SectionTen.Moment.Fock.Quantization.CCR.vacuum, BMSZ.AC.Model.compactAxis, BMSZ.AC.Model.omega_vacuum, BMSZ.AC.Model.omega_scalar, BMSZ.AC.curve_entry, BMSZ.AC.curve_polynomial, BMSZ.AC.Sheet.curve_root, BMSZ.AC.ClassicalCover.vacuum_curve}
+  \leanok
+  \uses{lem:hw_polynomial_bracket}
+  Suppose the source grading has dimensions $(p',q')$. For a target
+  compact Lie direction $A$, the value of $\omega(A)$ on $1$ is
+  \[
+    \frac{q'-p'}2\operatorname{tr}(A|_{W^+})\,1.
+  \]
+  On a classical target cover with the prescribed vacuum squares
+  there is a curve through the identity with projected velocity $A$,
+  continuous vacuum and this derivative of the vacuum at zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The annihilation subspace kills the vacuum. Commuting the two
+  factors in the quadratic expression leaves a contraction with the
+  projection onto that subspace. Its adjoint is the complementary
+  projection by isotropy. The scalar is minus half the trace on
+  the polarization. Compute that trace using the two graded
+  multiplicities and the action $f\mapsto-fA$.
+  Lift the Cayley curve at the origin. In the polynomial case the
+  vacuum is continuous along the lift. In the double cover case
+  choose the sign near one with the central involution. Differentiate
+  the graded determinant and divide by the sum of the vacuum with
+  one. The argument includes zero-dimensional summands.
+\end{proof}
+
+\begin{proposition}[The full algebraic action]
+  \label{prop:hw_polynomial_realization}
+  \lean{BMSZ.AC.finite_product_rule, BMSZ.AC.target_velocity, BMSZ.AC.Model.polynomialOp, BMSZ.AC.Model.move_op, BMSZ.AC.Model.move_constant, BMSZ.AC.Model.lie_constant, BMSZ.AC.Model.move_step, BMSZ.AC.Model.move_derivative, BMSZ.AC.Model.full_derivative, BMSZ.AC.Model.fullHC, BMSZ.AC.Model.realizes_full, BMSZ.AC.Model.realize_full, BMSZ.AC.VacuumDirections, BMSZ.AC.Model.PolynomialLie, BMSZ.AC.Model.PolynomialCompact, BMSZ.AC.Model.PolynomialDifferential, BMSZ.AC.Model.Realization, BMSZ.AC.vacuum_directions, BMSZ.AC.Model.polynomial_lie, BMSZ.AC.Model.polynomialCompact, BMSZ.AC.Model.polynomial_rational, BMSZ.AC.Model.polynomial_compact, BMSZ.AC.Model.polynomial_differential, BMSZ.AC.Model.realization_unique, BMSZ.AC.Model.realization}
+  \leanok
+  \uses{lem:hw_vacuum_trace,prop:hw_polynomial_laws}
+  For each target compact Lie direction the same curve differentiates
+  the prescribed polynomial action to $\omega(A)$ on every polynomial
+  in every algebraic linear test. On the full quotient for any source
+  Harish-Chandra module there is a unique target Harish-Chandra
+  structure with the prescribed group and Lie operators. This uses
+  the classical target cover and the two vacuum squares.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The scalar formula treats constants. Commute the group and
+  Lie actions past each creation operator. For the product rule
+  expand the moving argument in a finite basis of the joint space.
+  This differentiates every polynomial without a topology on the
+  polynomial module. Compose a test on the quotient with the class
+  map holding the source factor fixed and use induction on tensors.
+  The two operator identities determine every field of the resulting
+  structure up to proof irrelevance.
+\end{proof}

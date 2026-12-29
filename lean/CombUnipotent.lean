@@ -6100,6 +6100,14 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.VacuumContraction
+import CombUnipotent.Howe.VacuumScalar
+import CombUnipotent.Howe.VacuumCurve
+import CombUnipotent.Howe.PolynomialVelocity
+import CombUnipotent.Howe.PolynomialCurve
+import CombUnipotent.Howe.PolynomialRealization
+import CombUnipotent.Howe.PolynomialStatements
+import CombUnipotent.Howe.PolynomialAction
 import CombUnipotent.Howe.PolynomialBracket
 import CombUnipotent.Howe.PolynomialOperators
 import CombUnipotent.Howe.PolynomialLaws
