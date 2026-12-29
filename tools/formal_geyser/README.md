@@ -8,11 +8,11 @@ workflow for proofs.
 
 ## Reading a plan
 
-[preview.py](preview.py) reads saved issues and the work, entry and page
-tables at a specified Git revision. It checks the issue set, titles, priorities
-and completion reasons. For open issues it also checks the objectives,
-prerequisites, paper identifiers, order and page numbers. It builds a temporary
-TaskHub with Git synchronization disabled. Task 0 coordinates the plan. Each
+[preview.py](preview.py) reads saved issues and the paper index at a specified
+Git revision. It checks the issue set, titles, priorities and completion
+reasons. For open paper issues it also checks the objectives, prerequisites,
+paper identifiers, order and page numbers. It builds a temporary TaskHub
+with Git synchronization disabled. Task 0 coordinates the plan. Each
 other task keeps its GitHub issue number. The script submits each draft twice
 with the same key and checks that the second submission returns the same task.
 
@@ -29,6 +29,19 @@ with the same key and checks that the second submission returns the same task.
 - The output directory also contains `issues-by-number.json` and every draft
   under `contracts/`. Each run uses a new database. Nothing starts a worker,
   assigns an issue, records a proof acceptance or changes GitHub.
+
+External obligations such as [#24](https://github.com/jiajunma/unipotentrepn/issues/24)
+have a work code and no numbered paper entry. The preview uses the objective
+and dependencies from [work.tsv](../../lean/blueprint/papers/work.tsv).
+It checks that the issue mentions each prerequisite and links a single Lean
+statement whose name and module match a definition in
+[replays.tsv](../../lean/blueprint/papers/replays.tsv). Checking that definition
+leaves its proof open. Only the explicit prerequisites become graph edges.
+For example, #24 waits for #22 and #23. Its parent #13 is an application.
+For these issues, `unchecked_ids` gives the statement name and
+`unchecked_count` counts the unchecked steps under **Completion**.
+The summary includes those steps in `unchecked` and reports their subtotal in
+`external_unchecked`.
 
 ### A historical example
 
