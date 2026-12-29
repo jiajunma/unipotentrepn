@@ -5224,6 +5224,7 @@ import CombUnipotent.Howe.VacuumGraph
 import CombUnipotent.Analysis.ThetaIntegralHead
 import CombUnipotent.Analysis.ThetaEvaluation
 import CombUnipotent.Analysis.ThetaWord
+import CombUnipotent.Analysis.ThetaHaarMetric
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
