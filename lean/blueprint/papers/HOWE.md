@@ -564,6 +564,23 @@ proved rank comparison on all filtrations. The BK and Vogan hypotheses,
 the infinitesimal character on the full row and the general support
 lower bound still require proofs.
 
+### The two parity spaces and the first marked cycle
+
+For the orthogonal line, [squared momentum](../../CombUnipotent/Howe/ProjectionParity.lean)
+preserves the image of the actual section for either sign. The lift
+cannot be finite-dimensional. On [every good filtration](../../CombUnipotent/Howe/ProjectionEscape.lean)
+the support therefore contains a nonzero matrix. The
+[rank-one test](../../CombUnipotent/Howe/ProjectionMinimal.lean)
+puts this matrix on the required complex orbit. The actual reading
+has a nonzero weak coefficient there. Since the upper bound is a
+single marked generator by the quasi-distinguished formula, it fixes
+both the multiplicity and the marking.
+
+The [first-row theorem](../../CombUnipotent/Howe/ProjectionFirstCycle.lean)
+holds for all six kinds and every iterated integral realization. It
+uses neither a transfer of infinitesimal character nor any primitive
+ideal comparison. It gives no identification of the annihilator.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -1320,3 +1337,46 @@ This proves [#264](https://github.com/jiajunma/unipotentrepn/issues/264).
 Passing to compact-finite vectors of the separated smooth quotient
 is the further projection in
 [#342](https://github.com/jiajunma/unipotentrepn/issues/342).
+
+### HW44. The first projection in JAMS (10.2)
+
+The [finite coordinates](../../CombUnipotent/Howe/SmoothCoordinates.lean)
+identify a source module with the actual compact-finite vectors, with
+both the lifted compact action and the trace-coordinate derivatives.
+The two vacuum squares and the oscillator comparison are explicit.
+[Compact balance](../../CombUnipotent/Howe/BalancedPolynomial.lean)
+uses the source infinitesimal action via exchange. It supplies the
+compact Lie relations needed in [#346](https://github.com/jiajunma/unipotentrepn/issues/346).
+The [pure tensor map](../../CombUnipotent/Howe/SmoothTensors.lean)
+therefore descends to the full algebraic lift. Its
+[range](../../CombUnipotent/Howe/SmoothImage.lean) is exactly the
+compact-finite part of the Hausdorff lift. The
+[first surjection](../../CombUnipotent/Howe/ProjectionToSmooth.lean)
+intertwines both target actions and has finite-length target.
+This argument allows a kernel.
+
+### HW45. The second projection
+
+[Exactness on compact-finite vectors](../../CombUnipotent/Howe/FiniteProjection.lean)
+applies to the [open quotient projection](../../CombUnipotent/Howe/ProjectionToIntegral.lean).
+Its composition with the first arrow has the pure tensor formula
+in the quotient by the left integral radical. The
+[convergent version](../../CombUnipotent/Howe/ConvergentProjection.lean)
+retains the integral, the contragredient and the corrected growth bound
+of Proposition 6.12 in the same existential statement. Neither a
+positive input form nor nonvanishing is required.
+
+### HW46. Rational continuation on the two sheets
+
+The [two summands](../../CombUnipotent/Howe/CompactSheets.lean)
+of a compact orbit vector reduce continuation to matrix polynomials,
+one after twisting by the vacuum. The
+[extension](../../CombUnipotent/Howe/CompactExtension.lean)
+allows both summands at once. The
+[real lifts](../../CombUnipotent/Howe/RealCompactLift.lean) are faithful
+also in the metaplectic case. On
+[compact-finite vectors](../../CombUnipotent/Howe/FiniteCompactExtension.lean)
+the construction requires smooth moderate growth only.
+Comparison with the full differentiated action and the source
+identification are tracked in [#350](https://github.com/jiajunma/unipotentrepn/issues/350)
+and [#348](https://github.com/jiajunma/unipotentrepn/issues/348).
