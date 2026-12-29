@@ -340,6 +340,10 @@ to check each blueprint tag, Lean declaration and its axiom dependencies and
 write the static reader and the declaration index. The PDF uses the same chapters via
 `lean/blueprint/src/print.tex`. Run pdfLaTeX there until references settle.
 
+The [offline FormalGeyser preview](tools/formal_geyser/README.md) checks
+issue dependencies against the paper index and flags unchecked items that
+already have proofs in the concordance.
+
 ## Historical Python package
 
 The original implementation uses the earlier B to M marking. The
