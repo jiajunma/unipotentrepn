@@ -15,19 +15,12 @@ variable {s : Kind} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
 
 /-- Pairwise equivalence is the only remaining character question here. -/
 theorem support_iff_distinct :
-    LocalAssumptions Z.support ↔
-      (∀ i, (Z.upper i).Howe) ∧
-      (∀ (hc : s = .Cstar) (j : Lower xs), 0 < (LowerFamily.group j).sig.dim →
-        (Z.lowerPair hc j).Howe) ∧ Ordinary.Hecke.Distinct R := by
+    LocalAssumptions Z.support ↔ Ordinary.Hecke.Distinct R := by
   rw [Z.support_iff,Ordinary.Hecke.independence_iff_distinct]
 
-theorem of_distinct (hu : ∀ i, (Z.upper i).Howe)
-    (hl : ∀ (hc : s = .Cstar) (j : Lower xs), 0 < (LowerFamily.group j).sig.dim →
-      (Z.lowerPair hc j).Howe) (hd : Ordinary.Hecke.Distinct R) :
-    letI := Z.support_iff_distinct.mpr ⟨hu,hl,hd⟩
+theorem of_distinct (hd : Ordinary.Hecke.Distinct R) :
     Z.normalizedProblem.Rallis ∧ ∀ hc : s = .Cstar,
-      Strict Z.normalizedProblem (LowerFamily.Z Z.normalizedProblem hc) := by
-  have := Z.support_iff_distinct.mpr ⟨hu,hl,hd⟩
-  exact ⟨Z.decomposition,Z.strict⟩
+      Strict Z.normalizedProblem (LowerFamily.Z Z.normalizedProblem hc) :=
+  Z.of_independent (Ordinary.Hecke.independence_iff_distinct.mpr hd)
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows

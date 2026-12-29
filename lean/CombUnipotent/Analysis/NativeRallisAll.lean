@@ -11,7 +11,7 @@ the scalar source for either intermediate group is symplectic.
 noncomputable section
 namespace BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange
 
-open Theory Theory.GoodIntegral Orbit Orbit.SYD Orbit.MYD _root_.ILS _root_.ACResult
+open Theory Theory.GoodIntegral Theory.WavefrontRow.Incidence Orbit Orbit.SYD Orbit.MYD _root_.ILS _root_.ACResult
 open Symplectic Symplectic.Two RootDensity OscillatorChoice.Rallis Family.SiegelFactors
 open Family ActualExtension ActualMargins QuotientDual Heisenberg Sharp
 open scoped Classical
@@ -93,5 +93,25 @@ theorem lemma_7_10_all (a : Allowed s k) (r : R.CoverData) (e : Large s k R.sig)
   obtain ⟨ho,hI⟩ := d.lemma_7_10 p hu
   exact ⟨S,l,m,n,d,p,hu,hs,hj,hi,ho,scalar_unitary d p hu,
     fun I ↦ d.scalar_comparison_all p hu I,hI⟩
+
+/-- All the signatures of JAMS 7.9(e) on one choice of exterior blocks, with the
+same scalar lift and integral comparisons as in 7.10. -/
+theorem lemma_7_9_e_all (a : Allowed s k) (r : R.CoverData) (e : Large s k R.sig) :
+    ∃ (xs : DualPart) (q : Signs) (A U : ClassicalGroup) (Z : Rows s xs q A U R),
+      xs.sum = k ∧ ∀ t : Signature, t.kind = Positive.source s →
+      (t.dim = k ∨ s = .Cstar ∧ t.dim+2 = k) →
+      ∃ (S : ClassicalGroup) (l m n : ℕ) (d : Diagram S A U R l m n)
+        (p : Block.StandardDiagram d) (h : Appears S.sig A.sig U.sig k (kappa s k (q.1+q.2))),
+        S.linearPart.sig = t ∧ d.j = Z.block.j ∧ d.ι = Z.block.ι ∧
+        (Germs.action (residual d.ambient)).Simple ∧
+        Positive.UnitaryForm (fun g ↦ residual d.ambient g) (Average.haar d h) ∧
+        Overconvergent R S.linearPart (unitRep S.linearPart) (LinearMap.mul ℂ ℂ) ∧
+        (∀ {x y z} (I : d.ScalarIntegral p x y z), d.ScalarComparison p h I) ∧
+        ∃ x y z, ∃ I : d.ScalarIntegral p x y z, 0 < z ∧
+          Projects (d.linearOscillator p) I (unitRep S.linearPart) ∧ d.ScalarComparison p h I := by
+  obtain ⟨xs,q,A,U,Z,hk,hZ⟩ := lemma_7_10_all a r e
+  refine ⟨xs,q,A,U,Z,hk,fun t ht hd ↦ ?_⟩
+  obtain ⟨S,l,m,n,d,p,h,hs,hj,hi,ho,hu,hw⟩ := hZ t ht hd
+  exact ⟨S,l,m,n,d,p,h,hs,hj,hi,(d.lemma_7_9_e p h).1,hu,ho,hw⟩
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange

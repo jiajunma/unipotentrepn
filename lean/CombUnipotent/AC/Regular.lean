@@ -37,13 +37,20 @@ theorem Model.polar (h : DualPart.RegularDescent xs (finrank ℂ V))
   ⟨Z.chart.dual,Z.onto,LinearMap.ker_eq_bot.mpr Z.chart.injective,Z.chart.adj,
     h,hx.choose_spec.2.size,Z.src,Z.tgt⟩
 
-theorem regular_inclusion [SkewDegenerations P] (hd : P.IsHoweDual Q)
+theorem regular_inclusion (hd : P.IsHoweDual Q)
     (h : DualPart.RegularDescent xs (finrank ℂ V)) (hx : (shape P xs).Nonempty) :
     P.momentRight Q ⁻¹' shapeClosure Q (DualPart.momentDescent xs (finrank ℂ V)) ⊆
       P.momentLeft Q ⁻¹' shapeClosure P xs := by
   rw [closure_eq hx]
   intro f hf
   exact ⟨left_skew hd f,Below.transfer _ _ h hx.choose_spec.2.size (closure_rank Q _ hf).2⟩
+
+omit [FiniteDimensional ℂ W] in
+/-- The ideal cut out by the actual full orbit closure agrees on the
+Cartan slice with the rank ideal for any occurring diagram. -/
+theorem slice_rank {ys : DualPart} (hy : (shape Q ys).Nonempty) :
+    sliceIdeal Q ys = output Q ys :=
+  slice_eq Q ys (closure_order Q ys hy)
 
 omit [FiniteDimensional ℂ W] in
 theorem rank_power {ys : DualPart} {N : Type} [AddCommGroup N] [Module (Poly V) N]
@@ -62,7 +69,7 @@ variable [SMulCommClass (Poly V) (Poly W) (Pol ι)]
 
 include Z in
 /-- JAMS Lemma 8.8 with the actual slice ideals and uniform exponent. -/
-theorem Model.lemma_8_8 [SkewDegenerations P]
+theorem Model.lemma_8_8
     (h : DualPart.RegularDescent xs (finrank ℂ V)) (hx : (shape P xs).Nonempty) :
     ∃ l, ∀ {N : Type} [AddCommGroup N] [Module (Poly V) N] (u : G → N →+ N) (m : ℕ),
       power N (sliceIdeal Q (DualPart.momentDescent xs (finrank ℂ V))) m = ⊥ →
@@ -92,7 +99,7 @@ def RegularBound (xs : DualPart) : Prop :=
               E.value hT.graded ≤
                 (table t xs).upper Z.actions (Z.polar h hx) (M.compatible hF ha) m)
 
-theorem Model.regular_bound [SkewDegenerations P] [FockLength Z]
+theorem Model.regular_bound [FockLength Z]
     [GradedSupport s (DualPart.momentDescent xs (finrank ℂ V))] [GradedSupport t xs] :
     RegularBound Z xs := by
   intro hs ht hv h hx X _ _ M hl hm
@@ -104,7 +111,8 @@ theorem Model.regular_bound [SkewDegenerations P] [FockLength Z]
   intro hk F hF ha
   obtain ⟨m,hp⟩ := (GradedSupport.compare (s := s)
     (xs := DualPart.momentDescent xs (finrank ℂ V)) hs hy X M hl F hF ha).mp hm
-  exact ⟨m,rank_power hp,Model.theorem_8_17 M hF ha Z (Z.polar h hx) hs.sheets hk (rank_power hp)⟩
+  rw [slice_rank hy] at hp
+  exact ⟨m,hp,Model.theorem_8_17 M hF ha Z (Z.polar h hx) hs.sheets hk hp⟩
 
 end AC
 end BMSZ

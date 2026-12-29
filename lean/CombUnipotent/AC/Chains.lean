@@ -58,7 +58,7 @@ theorem Ends.profile (h : Ends T s fun _ ↦ True) (hd : finrank ℂ V = s.sum) 
         apply List.map_congr_left
         intro a ha
         exact Nat.sub_eq_zero_of_le ((List.le_sum_of_mem ha).trans hi)
-      simpa [residual, he] using Nat.zero_le (powerRank T i)
+      simp [residual, he]
     | succ k ih =>
       intro i hi
       rw [residual_step, rank_step]
