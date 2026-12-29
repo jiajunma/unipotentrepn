@@ -55,4 +55,8 @@ theorem descend_card {a : I} (ha : S.Simple a) {x : X} (hx : S.val a x < 0)
   rw [himage] at hle
   exact lt_of_le_of_lt hle (Finset.card_erase_lt_of_mem ha_mem)
 
+theorem descent {a : I} (ha : S.Simple a) {x : X} (hx : S.val a x < 0) :
+    (S.crossed (S.act a x)).card < (S.crossed x).card :=
+  S.descend_card ha hx (S.pull_twice a) (S.pull_self a)
+
 end BMSZ.Counting.Continuation.AV.WallSystem
