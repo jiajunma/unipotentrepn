@@ -1012,6 +1012,12 @@ import CombUnipotent.Symmetric.MarkedDiagonalTopology
 import CombUnipotent.Symmetric.MarkedMatrixCompact
 import CombUnipotent.Symmetric.MarkedSheetTopology
 import CombUnipotent.Symmetric.MarkedSheetHomeo
+import CombUnipotent.Symmetric.MarkedCrossOrbits
+import CombUnipotent.Symmetric.MarkedOrbitInduction
+import CombUnipotent.Symmetric.MarkedLinearOrbit
+import CombUnipotent.Symmetric.MarkedLinearSum
+import CombUnipotent.Symmetric.MarkedSheetOrbit
+import CombUnipotent.Symmetric.MarkedSheetSum
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
