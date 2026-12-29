@@ -1503,3 +1503,106 @@ of coinvariants have the Hausdorff quotient topology.
   left invariant and compact-finite. The reciprocal character on
   the stabilizer is the inverse, of order dividing four.
 \end{proof}
+
+\section{Fréchet isomorphisms in the direct cases}
+
+\begin{lemma}[Uniform control of the translated dual test]
+  \label{lem:native_rallis_dilation_dual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.gamma, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.gamma_ne, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.factors_exist}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_one}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.unit_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.near_factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.small_dual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_size, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_right, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_margin}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.both_upper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_upper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.normalized_lower}
+  \leanok
+  \uses{lem:native_rallis_dilation_seed,lem:native_rallis_dilation_ratio,lem:native_rallis_dilation_gain,lem:native_rallis_dilation_character}
+  Write $\gamma_n=\beta(g^{-n})$. For $2N\geq\nu+1$ put
+  \[
+    Z_n(x)=f(x)d(x)^{2N}\frac{(\tau'(g^{-n})b)(x)}{\gamma_n}.
+  \]
+  These functions are left $S$-invariant and uniformly bounded on $K$.
+  They take the value one at $1$. On one neighbourhood of $1$ their
+  absolute values have a common positive lower bound and
+  $\Re(Z_n^4)>0$ for all $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two characters cancel on $S$. For any factorization $xg^{-n}=py$
+  the absolute value of the normalized dual factor is $\lambda^\nu |b(y)|$.
+  The determinant estimate gives the global bound. Near $1$, $d(x)$
+  is bounded away from zero. The bounds for $\lambda$ and for the
+  displacement of $y$ keep $\lambda$ in a fixed compact interval of
+  positive numbers and $y$ near $S$, uniformly in $n$. Use $b^4=1$
+  on $S$, $f(1)=1$, and the positive fourth power of the character ratio.
+\end{proof}
+
+\begin{lemma}[Moments before normalization]
+  \label{lem:native_rallis_dilation_absolute}
+  \lean{BMSZ.Analysis.StarExact.Dilation.push_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.scaled, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.scaled_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.shift_back}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.shifted, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.abs_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.Attenuated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.attenuated_seed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.absolute_bounds}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.denominator, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.denominator_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.denominator_test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.estimates}
+  \leanok
+  \uses{lem:native_rallis_dilation_dual,lem:native_rallis_dilation_polynomial,lem:native_rallis_dilation_gain}
+  For the compact-finite vector $v$ weighted by $d^{2N}$ and the
+  polynomial of degree $j$ chosen for $Z_n$, let
+  $\Phi_n=\gamma_n^{-1}\tau(g^n)v$ in the compact model. There are
+  constants $c>0$ and $H\geq 0$ such that
+  \[
+    \left|\int_K\Phi_n b\right|\geq c,\qquad
+    \int_K|\Phi_n|\leq H,\qquad
+    \int_K|\Phi_n|\delta\leq 2^{-n}H .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Adjointness gives the first integral as the polynomially weighted
+  integral of $Z_n$. Apply the Jacobian formula to the absolute integrals.
+  At $xg^{-n}=py$ the Jacobian times $|\Phi_n(y)|$ is
+  $\lambda^\nu |v(x)|$. Bound $|v(x)|$ by a constant times $d(x)^{2N}$.
+  The displacement estimate contributes $2^{-n}$ and one more power
+  of $\lambda$, covered by the choice of $N$. The estimates hold for
+  every factorization and require no measurable choice of $p$.
+\end{proof}
+
+\begin{theorem}[Scalar concentration in all six rows]
+  \label{thm:native_rallis_dilation_concentrates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.weight, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.weight_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.gamma_pow}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.weight_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.normalized_moments}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.concentrates_in, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.concentrates}
+  \leanok
+  \uses{lem:native_rallis_dilation_absolute,thm:native_rallis_dilation_regular}
+  For each supported setup and each natural scalar character the
+  normalized scalar section satisfies the concentration hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Divide $\Phi_n$ by $\int_K\Phi_n b$. Its pairing with $b$ is now
+  one, and the two absolute bounds change by at most $c^{-1}$.
+  The norm of the total coefficient is at most
+  $c^{-1}|\gamma_1|^{-n}$. Compact variation applies to the smooth
+  reciprocal test.
+\end{proof}
+
+\begin{theorem}[Lemma 7.9(a)--(c) and Theorem 7.12(a)--(c)]
+  \label{thm:native_rallis_dilation_direct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.scalar_concentration, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.joint_equiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_direct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_direct_all}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12_abc}
+  \leanok
+  \uses{thm:native_rallis_dilation_concentrates,thm:native_rallis_dilation}
+  On every allowed large block with $s\ne C^*$ the joint map of
+  any nonzero Frobenius copies is a Fréchet isomorphism with the
+  normalized scalar sum. For the corresponding iterates of a smooth
+  pair with the stated coefficient bound and $\mu>-\kappa-1$, the
+  signed integral maps give the normalized induced direct sum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the scalar lifting theorem to the joint map. Its compact-finite
+  surjectivity, moderate growth and injectivity have already been
+  proved. The open mapping theorem supplies the continuous inverse.
+  Apply the doubling comparison to the resulting isomorphism.
+\end{proof}
