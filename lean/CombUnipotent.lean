@@ -4256,6 +4256,8 @@ import CombUnipotent.Theory.GoodIntegralOscillatorActual
 import CombUnipotent.Theory.GoodIntegralOscillatorBlocks
 import CombUnipotent.Theory.GoodIntegralOscillatorBuild
 import CombUnipotent.Theory.GoodIntegralOscillatorChange
+import CombUnipotent.Theory.NormalizedOscillator
+import CombUnipotent.Theory.OperatorAction
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.GoodIntegralOscillatorChoices
 import CombUnipotent.Theory.GoodIntegralOscillatorCriterion
@@ -5999,6 +6001,8 @@ import CombUnipotent.Analysis.NativeConjugate
 import CombUnipotent.Analysis.NativeBar
 import CombUnipotent.Analysis.NativePositive
 import CombUnipotent.Analysis.NativeUnitarity
+import CombUnipotent.Analysis.NativePair
+import CombUnipotent.Analysis.NativeOpenQuotient
 import CombUnipotent.Analysis.NativeTheta
 import CombUnipotent.Analysis.NativeOpposite
 import CombUnipotent.Analysis.NativeRight
@@ -6061,6 +6065,7 @@ import CombUnipotent.Howe.ProjectionEstimate
 import CombUnipotent.Howe.ProjectionTerminal
 import CombUnipotent.Howe.ProjectionFirstCycle
 import CombUnipotent.Howe.CenterConstant
+import CombUnipotent.Howe.CenterTwo
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -7119,6 +7124,8 @@ import CombUnipotent.AC.RealizedLength
 import CombUnipotent.AC.PolynomialModel
 import CombUnipotent.AC.CompactVacua
 import CombUnipotent.AC.TraceFiltration
+import CombUnipotent.AC.TraceRelations
+import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.Geometry
