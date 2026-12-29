@@ -1,4 +1,4 @@
-import CombUnipotent.Theory.GoodIntegralOscillatorLadderSource
+import CombUnipotent.Theory.GoodIntegralOscillatorLadderDense
 
 /-! # Compact symplectic changes of axes preserve every real creation grade -/
 

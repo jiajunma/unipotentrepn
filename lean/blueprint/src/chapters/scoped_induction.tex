@@ -91,22 +91,51 @@ the actual actions, including the twist on the shorter tower.
   For a row with oscillator $\omega$, fix its two infinitesimal
   actions, the antipode on the source side and its action on the
   centre. Register this choice for this particular row and register
-  its orbit tests for the target. The two oscillator inputs are
-  the central transfer identity and the joint Howe theorem. The
-  latter applies when the twisted source is nonzero, irreducible
-  and genuine.
+  its orbit tests for the target. The central transfer identity
+  is an input on this row. The joint assertion for nonzero,
+  irreducible, genuine twisted sources is proved at the selected
+  oscillator in the next lemma.
 \end{definition}
+
+\begin{lemma}[The selected oscillator and the previous row]
+  \label{lem:howe_selected_row}
+  \lean{BMSZ.Theory.Paper.Howe.actual_row}
+  \uses{thm:hw_admissible_joint,def:scoped_row,thm:ten_series,cor:ten_native_selected}
+  \leanok
+  Fix a nonempty painting and stages realizing it and its tail,
+  with target dimension at least two. Use the compact cycle
+  assignment at the source and take the previous series on the
+  tail. Suppose the entry of the doubled family at the selected
+  index agrees with the theta step, including the first oscillator
+  and the input character. For a nonzero irreducible genuine
+  twisted source, the simple targets of open joint quotients are
+  unique up to equivalence, with proportional maps to the same
+  target. No condition on the next full lift is imposed here.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The preceding series supplies completeness and the associated
+  cycle of the source. The cycle assignment gives a good filtration,
+  hence finite rank for the compact averages. Multiplication by the
+  unitary character of the selected step preserves this property.
+  Read the joint assertion as a predicate of the entry, using its
+  oscillator on the fixed twisted source. Rewrite by the equality of
+  entries. The first oscillator of the family is normalized on the
+  two prescribed covers, so Theorem~\ref{thm:hw_admissible_joint}
+  applies.
+\end{proof}
 
 \begin{lemma}[Using the classical hypotheses]
   \label{lem:scoped_theory}
-  \lean{BMSZ.Theory.RowFrame.theory, BMSZ.Theory.OrbitFrame.scopedCategory, BMSZ.Theory.RowFrame.scopedTheory, BMSZ.Theory.RegisteredRow.theory, BMSZ.Theory.characterLaw, BMSZ.Theory.characterLaw_reset}
+  \lean{BMSZ.Theory.RowFrame.theory, BMSZ.Theory.OrbitFrame.scopedCategory, BMSZ.Theory.RegisteredRow.theory, BMSZ.Theory.characterLaw, BMSZ.Theory.characterLaw_reset}
   \lean{BMSZ.Theory.RowFrame.Filtered.finiteTypes, BMSZ.LocalAssumptions.goodFiltration, BMSZ.LocalAssumptions.finiteTypes}
   \leanok
-  \uses{def:scoped_row,lem:scoped_read,lem:ten_full_types,cor:ten_native_selected,prop:family_lines}
+  \uses{def:scoped_row,lem:scoped_read,lem:ten_full_types,cor:ten_native_selected,prop:family_lines,lem:howe_selected_row}
   Suppose the target has dimension at least two. Use the cycle
   assignment of Proposition~\ref{prop:family_lines} on its prescribed
   orbit. Assume the registrations of Definition~\ref{def:scoped_row},
-  the character rules and the real-form data of
+  the compact cycle assignment at the source, the character rules
+  and the real-form data of
   Corollary~\ref{cor:ten_native_selected}. For every source obtained
   from the shorter sequence, the full output has a good filtration
   and finite compact multiplicities. Together with the registered
@@ -132,13 +161,16 @@ the actual actions, including the twist on the shorter tower.
   combine both registered primitive-ideal assertions with
   Lemma~\ref{lem:scoped_read}. Apply the transfer identity
   to the two oscillator actions.
-  The twisted input meets the conditions for joint Howe duality.
+  Use a witness for the preceding unitary form in the real-form
+  comparison. It supplies a doubled family and the equality of
+  entries needed in Lemma~\ref{lem:howe_selected_row}. This
+  proves the joint assertion before the current induction step.
 \end{proof}
 
 \begin{proposition}[Local data sufficient for the induction]
   \label{prop:scoped_plan}
   \lean{BMSZ.Theory.ScalarModel, BMSZ.Theory.ScalarModel.origin, BMSZ.Theory.ModelRow, BMSZ.Theory.ModelRow.data, BMSZ.Theory.RegisteredPrefix, BMSZ.Theory.RegisteredPlan, BMSZ.Theory.RegisteredPlan.ofSeries, BMSZ.Theory.RegisteredPlan.plan}
-  \lean{BMSZ.Theory.GoodTower.selected, BMSZ.Theory.GoodTower.registered}
+  \lean{BMSZ.Theory.GoodTower.selected, BMSZ.Theory.GoodTower.registered, BMSZ.Theory.Paper.Howe.cycle_assignment}
   \leanok
   \uses{lem:scoped_theory,lem:scoped_read,lem:ten_initial,cor:ten_native_selected,def:good_plan}
   Fix the stages of a painting and all its tails with the cycle
@@ -151,7 +183,9 @@ the actual actions, including the twist on the shorter tower.
   earlier large row registered in the same list, supply a registered
   row with the prescribed characters and the real-form data of
   Corollary~\ref{cor:ten_native_selected}.
-  These conditions give a lift plan. At dimension at least two
+  Each such history determines the compact cycle assignment
+  on its last stage. These conditions give a lift plan. At
+  dimension at least two
   the full lift used by the recursion has the stated registration.
 \end{proposition}
 \begin{proof}
@@ -159,7 +193,14 @@ the actual actions, including the twist on the shorter tower.
   At the origin, combine the scalar action and the line reading
   with the category of Definition~\ref{def:scoped_orbit}, using
   Lemma~\ref{lem:scoped_read} for its rank formula.
-  This also treats a small target. Otherwise both the target and
+  To identify the cycle assignment along a history, use the scalar
+  model at the empty painting. At a nonempty painting recover the
+  previous object and its history. Apply the step hypothesis to them.
+  At dimension at most one take the scalar model's assignment.
+  Otherwise the large row supplies the required assignment at the
+  same stage, independently of the representative chosen there.
+
+  The scalar argument also treats a small target. Otherwise both the target and
   the shorter stage have registered character actions.
   Lemma~\ref{lem:scoped_theory} provides the category and oscillator
   data for the chosen row. The same real-form data give the

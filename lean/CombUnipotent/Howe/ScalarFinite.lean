@@ -37,7 +37,6 @@ theorem finite_restore_real (a : SmoothAtlas b)
   __ := z
   howeBilinear P hp := (finite_howe b t h c w r a P hp).1
   howeClosure P hp := (finite_howe b t h c w r a P hp).2
-  jointHowe := combined_joint b t h c
   przebinda := u
   smoothFinite C hc := by
     obtain ⟨s,k,rfl⟩ := hc
