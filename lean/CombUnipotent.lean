@@ -6142,6 +6142,7 @@ import CombUnipotent.Howe.ProjectionTerminal
 import CombUnipotent.Howe.ProjectionFirstCycle
 import CombUnipotent.Howe.CenterConstant
 import CombUnipotent.Howe.CenterTwo
+import CombUnipotent.Howe.ProjectionTwo
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
