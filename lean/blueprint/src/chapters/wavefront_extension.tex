@@ -2541,3 +2541,73 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   extend the coordinate functionals on their span to obtain
   an identity minor. This also works for $r'_i=0$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_dual_value}
+  \lean{BMSZ.Orbit.Eigenflag.vanishing_set, BMSZ.Orbit.Eigenflag.dual_value, BMSZ.Orbit.Eigenflag.dual_value.zero_on, BMSZ.Orbit.Eigenflag.dual_value.constant, BMSZ.Orbit.Eigenflag.dual_value.coord, BMSZ.Orbit.Eigenflag.dual_value.add, BMSZ.Orbit.Eigenflag.dual_value.mul}
+  \lean{BMSZ.Orbit.Eigenflag.dual_value.sub, BMSZ.Orbit.Eigenflag.dual_value.sum, BMSZ.Orbit.Eigenflag.dual_value.det}
+  \lean{BMSZ.Orbit.Eigenflag.affine_direction, BMSZ.Orbit.Eigenflag.affine_direction_injective, BMSZ.Orbit.Eigenflag.linear_coordinate_sum, BMSZ.Orbit.Eigenflag.dual_value.linear}
+  \leanok
+  \uses{lem:eigenflag_equation_point}
+  Let $S\subset E$ be a subset of a complex vector space with
+  finite linear coordinates $e$. Write $I(S)$ for all polynomials
+  vanishing on $S$. A centered dual point $a$ killing $I(S)$
+  determines a direction $d$ in $E$ by its coefficients of
+  $\epsilon$, where $\epsilon^2=0$. Evaluation at $a$ preserves
+  sums, products and determinants of polynomial functions,
+  takes each linear form $\ell$ to $\epsilon\ell(d)$, and
+  kills any polynomial function vanishing on $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each function take a representing polynomial, evaluating
+  it both on ordinary points and at $a$. The evaluation maps
+  are algebra homomorphisms, and the defining formula for a
+  determinant commutes with these maps. Expand a linear form
+  in the coordinate basis. Its dual value follows by replacing
+  each variable by its value at $a$. A representative vanishing
+  on $S$ belongs to $I(S)$ by definition.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_vector_value}
+  \lean{BMSZ.Orbit.Eigenflag.vector_value, BMSZ.Orbit.Eigenflag.vector_value.zero_on, BMSZ.Orbit.Eigenflag.vector_value.const, BMSZ.Orbit.Eigenflag.vector_value.linear, BMSZ.Orbit.Eigenflag.vector_value.map, BMSZ.Orbit.Eigenflag.vector_value.add, BMSZ.Orbit.Eigenflag.vector_value.sub}
+  \lean{BMSZ.Orbit.Eigenflag.vector_value.smul, BMSZ.Orbit.Eigenflag.vector_value.sum, BMSZ.Orbit.Eigenflag.vector_value.bilinear}
+  \lean{BMSZ.Orbit.Eigenflag.vector_value.apply, BMSZ.Orbit.Eigenflag.vector_value.mul, BMSZ.Orbit.Eigenflag.vector_value.pow, BMSZ.Orbit.Eigenflag.vector_value.minors}
+  \leanok
+  \uses{lem:eigenflag_dual_value,thm:eigenflag_graph_incidence}
+  For a polynomial map $F$ with values in a finite-dimensional
+  complex vector space write $F(0)+\epsilon F'$ for its value
+  at $a$, tested by all linear forms. Bilinear operations have
+  the product rule, including application and composition of
+  operators. If an operator $M$ has rank at most $n$ on $S$,
+  all minors of order $n+1$ vanish on $M(0)+\epsilon M'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linear forms detect zero. Express a bilinear operation as a
+  sum of products of coordinates in the first variable with
+  linear maps of the second. Multiply modulo $\epsilon^2$ and
+  sum. Induction on the power gives the variation of $M^i$.
+  For the rank test fix any $n+1$ source vectors and output
+  covectors. Their determinant is a polynomial vanishing on $S$,
+  so the preceding lemma gives the asserted dual determinant.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_linear_model}
+  \lean{BMSZ.Orbit.Eigenflag.linear_model, BMSZ.Orbit.Eigenflag.polynomial_ext, BMSZ.Orbit.Eigenflag.dual_value.unique, BMSZ.Orbit.Eigenflag.linear_model_exists, BMSZ.Orbit.Eigenflag.linear_model.origin, BMSZ.Orbit.Eigenflag.linear_model.direction, BMSZ.Orbit.Eigenflag.linear_model.projected}
+  \leanok
+  \uses{lem:eigenflag_dual_value}
+  A linear projection $p$ to a vector space with coordinates $v$
+  has coordinate polynomials centered at zero. Equality of their
+  values at centered dual points implies equality of the two
+  projected directions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take polynomials representing the linear forms $(vp)_i$.
+  Such representatives are unique since $\mathbb C$ is infinite
+  and $e$ is surjective. Compare the coefficients of $\epsilon$
+  and use injectivity of $v$.
+\end{proof}
