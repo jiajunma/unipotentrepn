@@ -75,4 +75,15 @@ theorem det_path_identity_deriv {ι : Type*} [Fintype ι] [DecidableEq ι] {A : 
   rw [he] at h
   exact h
 
+theorem det_path_constant_one {ι : Type*} [Fintype ι] [DecidableEq ι] {A : ℂ → Matrix ι ι ℂ} {X :
+    Matrix ι ι ℂ} {z : ℂ} (hd : HasDerivAt A X z) (ha : A z = 1) (hc : ∀ᶠ w in 𝓝 z, (A w).det = 1)
+    :
+    X.trace = 0 := by
+  exact (det_path_identity_deriv hd ha).unique
+    ((hasDerivAt_const z (1 : ℂ)).congr_of_eventuallyEq hc)
+
+theorem matrix_det_exp_at_zero {ι : Type*} [Fintype ι] [DecidableEq ι] (X : Matrix ι ι ℂ) :
+    HasDerivAt (fun w : ℂ ↦ (NormedSpace.exp (w • X)).det) X.trace 0 := by
+  exact det_path_identity_deriv (matrix_exp_line_deriv_zero X) (by simp only [zero_smul, NormedSpace.exp_zero])
+
 end BMSZ.Counting.Analytic
