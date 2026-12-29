@@ -2393,6 +2393,16 @@ import CombUnipotent.Theory.JAMSUpperSolvable
 import CombUnipotent.Theory.JAMSEntryWeight
 import CombUnipotent.Theory.JAMSFiniteSystem
 import CombUnipotent.Theory.JAMSMatrixRoots
+import CombUnipotent.Theory.JAMSClassicalCentralTest
+import CombUnipotent.Theory.JAMSClassicalCharacter
+import CombUnipotent.Theory.JAMSClassicalCriterion
+import CombUnipotent.Theory.JAMSClassicalKernel
+import CombUnipotent.Theory.JAMSClassicalVerma
+import CombUnipotent.Theory.JAMSPositiveCoordinates
+import CombUnipotent.Theory.JAMSRootEnumeration
+import CombUnipotent.Theory.JAMSRootHalfSum
+import CombUnipotent.Theory.JAMSSignatureCriterion
+import CombUnipotent.Theory.JAMSSlotWeights
 import CombUnipotent.Theory.JAMSOppositeWeight
 import CombUnipotent.Theory.JAMSPositiveSystem
 import CombUnipotent.Theory.JAMSRootEntries
