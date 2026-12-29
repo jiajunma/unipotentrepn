@@ -53,29 +53,27 @@ variable {E V : Type} [AddCommGroup E] [Module ℂ E] [TopologicalSpace E]
   (hπ : ∀ x, Continuous fun g ↦ π g x)
   (hb : Bounded A.native.geometry A.sig.kind.mult μ A.native.profile π J)
   (hμ : -(kappa s xs.sum (q.1+q.2) : ℝ) - 1 < μ)
-  {L : LocalData} [LocalAssumptions L]
 
 include hπ hb hμ
 
-theorem upper_orders (i : Cases s xs) (m : Z.upper i ∈ L.howePairs) :
+theorem upper_orders (i : Cases s xs) :
     let F := Z.doubled i
     F.d.RallisOrders F.standard (Z.appears i) π J μ 0 ∧
     (strictExtra s (kappa s xs.sum (q.1+q.2)) < μ →
       F.d.RallisOrders F.standard (Z.appears i) π J μ s.extra) := by
   let F := Z.doubled i
-  have h := F.d.orders_of_summand F.standard (Z.appears i) (fun _ ↦ m) hπ hb hμ
+  have h := F.d.orders_of_summand F.standard (Z.appears i) hπ hb hμ
   have he : (Z.group i).sig.kind = s := by rw [Z.signature]; rfl
   exact ⟨h.1,fun t ↦ by simpa only [he] using h.2 (.inr (by rwa [he]))⟩
 
-theorem lower_orders (hc : s = .Cstar) (j : Lower xs)
-    (m : 0 < (LowerFamily.group j).sig.dim → Z.lowerPair hc j ∈ L.howePairs) :
+theorem lower_orders (hc : s = .Cstar) (j : Lower xs) :
     let F := Z.entry hc j
     let p := OscillatorChoice.standard F.phases
     F.row.RallisOrders p (Z.lower_appears hc j) π J μ 0 ∧
     F.row.RallisOrders p (Z.lower_appears hc j) π J μ Kind.Cstar.extra := by
   let F := Z.entry hc j
   have h := F.row.orders_of_summand (OscillatorChoice.standard F.phases)
-    (Z.lower_appears hc j) m hπ hb hμ
+    (Z.lower_appears hc j) hπ hb hμ
   exact ⟨h.1,by simpa only [LowerFamily.kind] using h.2 (.inl (LowerFamily.size Z.setup.size j))⟩
 
 end Rows

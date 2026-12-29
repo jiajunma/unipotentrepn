@@ -46,8 +46,8 @@ theorem all_orders (hπ : ∀ x, Continuous fun g ↦ π g x)
       ∀ j, let F := Z.entry hc j
            let p := OscillatorChoice.standard F.phases
            F.row.RallisOrders p (Z.lower_appears hc j) π J μ Kind.Cstar.extra :=
-  ⟨Z.decomposition,fun i ↦ (Z.upper_orders hπ hb hμ i (Z.upper_mem i)).1,
-    fun hc ↦ ⟨Z.strict hc,fun j ↦ (Z.lower_orders hπ hb hμ hc j (Z.lower_mem hc j)).2⟩⟩
+  ⟨Z.decomposition,fun i ↦ (Z.upper_orders hπ hb hμ i).1,
+    fun hc ↦ ⟨Z.strict hc,fun j ↦ (Z.lower_orders hπ hb hμ hc j).2⟩⟩
 
 end Rows
 

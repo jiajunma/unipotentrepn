@@ -413,3 +413,59 @@ Casselman--Wallach source in the target smooth category.
   elements. This supplies the rotations for substitution in
   Lemma~\ref{lem:hw_products}.
 \end{proof}
+
+\begin{lemma}[Rectangular compact actions]
+  \label{lem:hw_rectangular}
+  \lean{BMSZ.Howe.matrix_invariants, BMSZ.ClassicalSpace.extend_unitary, BMSZ.ClassicalSpace.preHowe_invariants, BMSZ.ClassicalSpace.postHowe_invariants, BMSZ.ClassicalSpace.rectangular_block, BMSZ.ClassicalSpace.rectangular_pre, BMSZ.ClassicalSpace.rectangular_post, BMSZ.Howe.mixed_commute}
+  \leanok
+  \uses{lem:hw_polar}
+  For every classical dual pair $(C,D)$ on $(V,W)$, both full compact
+  actions on $E=\operatorname{Hom}_{\mathbb C}(V,W)$ satisfy quadratic
+  generation. Fix an eigenphase of $L_E$. Any linear operator on $E$
+  commuting with the first compact group agrees on this phase with
+  left multiplication by a single endomorphism of $W$. For the second
+  compact group it agrees with right multiplication by an endomorphism
+  of $V$. Thus if both operators preserve the phase their restrictions
+  commute.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the two actions by precomposition with the bilinear adjoint
+  and by postcomposition respectively. Unitarity on the compact groups
+  gives the adjoint identities on the full real algebras by linearity.
+  Apply Lemma~\ref{lem:hw_polar}. For the centralizer, let
+  $P=1+sS_C$, $s=\pm1$. If $P$ is nonzero choose $\psi=\phi P$
+  and $v$ with $\psi(v)=1$. For every $x$ the operator
+  $y\mapsto\psi(y)Px$ commutes with $L_C$. Its membership in the
+  complex compact span gives $T(f)(Px)=A(f(Px))$, where
+  $A(w)=T(y\mapsto\psi(y)w)(v)$. A zero block contributes nothing.
+  On the $z$-phase $fS_C=i^{-1}z S_D f$. Hence the two blocks give
+  a single left multiplier. Apply bilinear adjunction to exchange
+  the members. With the unmodified forms this sends the phase $z$
+  to $-z$. Left and right multiplication commute.
+\end{proof}
+
+\begin{lemma}[Pure quadratic symbols]
+  \label{lem:hw_symbols}
+  \lean{BMSZ.Howe.quadratic_map, BMSZ.ClassicalSpace.noncompact_representative, BMSZ.ClassicalSpace.preSymbol_adjoint, BMSZ.ClassicalSpace.postSymbol_adjoint, BMSZ.Howe.preSymbol_mem, BMSZ.Howe.postSymbol_mem, BMSZ.Howe.pure_pre, BMSZ.Howe.pure_post, BMSZ.Howe.creation_span}
+  \leanok
+  \uses{lem:hw_rectangular}
+  On either phase $z^2=-1$, the restrictions of the quadratic invariants
+  for the first compact group are exactly
+  $f\mapsto B_E(f,Xf)$ with $X\in\mathfrak p_D$. For the second they
+  are $f\mapsto B_E(f,fY)$ with $Y\in\mathfrak p_C$.
+  Here $B_E$ is the signed trace form. The infinitesimal action on
+  the domain has a minus sign, absorbed by replacing $Y$ by $-Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Polarize and use nondegeneracy to represent the invariant as
+  $B_E(f,Tf)$. The symmetry of the polarization and invariance imply
+  that $T$ centralizes the compact action. Lemma~\ref{lem:hw_rectangular}
+  gives a multiplier on the chosen phase. Its bilinear adjoint changes
+  the sign of the symbol, by cyclicity of trace and alternation of
+  $B_E$. Take the skew part. The compact part preserves the phase,
+  which is isotropic, so the noncompact projection gives the same
+  quadratic. Conversely every opposite multiplier commutes with the
+  compact action and hence gives an invariant quadratic.
+\end{proof}
