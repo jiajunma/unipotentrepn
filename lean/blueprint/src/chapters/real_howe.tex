@@ -1114,3 +1114,133 @@ Casselman--Wallach source in the target smooth category.
   and use the multiplicity bound. The finite length theorem for
   full lifts gives the last assertion for the very same pair.
 \end{proof}
+
+\begin{lemma}[Equivalent seminorms on the test space]
+  \label{lem:hw_equivalent_limits}
+  \lean{BMSZ.Howe.Scale.Window.testMap, BMSZ.Howe.Scale.translated_seminorm, BMSZ.Howe.Scale.translated_le, BMSZ.Howe.Scale.equivalent_limits}
+  \leanok
+  \uses{lem:hw_translated}
+  For any normalized family with the first derivative bound of
+  Lemma~\ref{lem:hw_bad_scale}, the translated limits are continuous
+  seminorms on Schwartz space. A single test has positive value for
+  every translate, and
+  $\ell_g(\varphi)\leq c_q(g^{-1}h)\ell_h(\varphi)$ for all $g,h$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the smoothing against all continuous functionals to see
+  linearity in the test function. Pass the triangle inequality,
+  absolute homogeneity and the translation bound to the common
+  ultralimit. The continuous majorant gives continuity. A small
+  bump detected by the norming functionals works simultaneously
+  for every translate.
+\end{proof}
+
+\section{The real group charts and the induction histories}
+
+\begin{lemma}[Change of coordinates for both groups]
+  \label{lem:hw_change}
+  \lean{BMSZ.Theory.GoodCoinvariant.simple_pull, BMSZ.Theory.GoodCoinvariant.reflect_iso, BMSZ.Theory.GoodCoinvariant.relations_pull, BMSZ.Theory.GoodCoinvariant.coinvariants_pull, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.joint, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.nonzero, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.related, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.howe, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.closed}
+  \leanok
+  \uses{def:gc_howe}
+  Let the two group labels change by group isomorphisms and
+  let a continuous linear equivalence identify the oscillator
+  actions in these coordinates. Suppose pullback takes source
+  objects to source objects and characterizes membership in the
+  target category. Then the bilinear Howe theorem and the closure
+  theorem transfer to the new pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Surjectivity of the group maps identifies the invariant subspaces
+  and the closed spaces of differences. Pull back joint maps by
+  precomposing in the oscillator variable. Surjectivity of the
+  oscillator comparison reflects nonvanishing and proportionality,
+  and surjectivity on the groups reflects the intertwining identities.
+  On the completed tensor use the identity on the source and the
+  prescribed comparison on the oscillator. Check the action on pure
+  tensors and retain the given open quotient with the same kernel.
+\end{proof}
+
+\begin{theorem}[The real form catalog]
+  \label{thm:hw_catalog}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
+  \leanok
+  \uses{lem:hw_change,thm:hw_real_duality,prop:gi_oscillator_models,prop:gc_verified}
+  On every valid signature of the parameter catalog suppose membership
+  in the atlas is equivalent, in the given group chart, to the native
+  Casselman--Wallach conditions. Then the normalized catalog satisfies
+  bilinear Howe duality and closure at every valid pair. The resulting
+  tower has multiplicity at most one and both directions of uniqueness
+  as equalities of labels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the two covers specified in the catalog to construct a normalized
+  oscillator. The comparison of normalized models gives the required
+  equivariant continuous linear equivalence with the chosen action.
+  Apply the preceding lemma. A nonzero map out of the full quotient
+  gives a nonzero joint map, and separation in the atlas turns the
+  equivariant isomorphism into equality of labels.
+\end{proof}
+
+\begin{corollary}[Registered pair inputs]
+  \label{cor:hw_registered}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_assumptions, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_basic_iff}
+  \leanok
+  \uses{thm:hw_real_duality,thm:hw_catalog,lem:gi_one_wall}
+  The singleton scope of every normalized real pair has all its
+  registered inputs. Under the atlas identification of
+  Theorem~\ref{thm:hw_catalog}, the initial good-row scope is
+  equivalent to Duflo on its listed algebras and finite length in
+  the listed categories.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use both conclusions at the given pair and the empty domains for
+  all other fields of the singleton. In the initial scope apply the
+  explicit criterion for the three families of inputs and fill the
+  last family from the real form catalog.
+\end{proof}
+
+\begin{theorem}[Joint quotients for compact-admissible sources]
+  \label{thm:hw_admissible_joint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.averagingPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.averagingColumn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactColumn.averaging, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.averagingDegrees, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.target_smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.averaging, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.admissible_joint}
+  \leanok
+  \uses{thm:hw_harmonics,thm:hw_native_joint}
+  On a normalized pair, let the nonzero topologically simple source
+  act on a complex Fréchet space with continuous compact orbits. Assume
+  the compact convolutions with finite kernels have finite rank.
+  The open joint quotients satisfy the uniqueness and proportionality
+  assertions of the joint theorem in Section~10.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The source column uses just the finite rank hypothesis and the
+  integral identity on the oscillator. Smooth moderate growth on the
+  targets descends from the full lift, so the target column still
+  applies. Use the same compact layers and compare the two open maps.
+  This argument needs no smoothness or moderate growth of the source.
+\end{proof}
+
+\begin{theorem}[The joint input at a row of the actual recursion]
+  \label{thm:hw_history}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.compact_twist, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.first_joint, BMSZ.Theory.GoodIntegral.Actual.history_source, BMSZ.Theory.GoodIntegral.Actual.joint_howe}
+  \leanok
+  \uses{thm:hw_admissible_joint,lem:gi_actual_scope,thm:ten_series,def:scoped_row}
+  At each row registered from a previous series in the actual flag
+  scope, the first oscillator and the source after the inner twist
+  satisfy the required joint quotient assertion. The statement uses
+  the initial scope that defines the stages. It has no joint input
+  at the current row.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The previous series supplies completeness and its computed cycle.
+  Read the good filtration on the source, obtain finite compact
+  multiplicities and apply compact convolution. Twisting multiplies
+  the kernel by a character and preserves finite rank. After transport
+  along the selected equality of real groups the first oscillator is
+  normalized by the two prescribed vacuum lines. Apply the preceding
+  theorem with the simplicity premise of the row.
+\end{proof}

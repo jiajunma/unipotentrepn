@@ -1343,6 +1343,60 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   directions to preserve the greatest one.
 \end{proof}
 
+\begin{theorem}[The four induced sums on matrix parameters]
+  \label{thm:am_matrix_orbit_sums}
+  \lean{BMSZ.Counting.Symmetric.Marked.orbit_compare, BMSZ.Counting.Symmetric.Marked.orbitEquiv, BMSZ.Counting.Symmetric.Marked.orbitEquiv_mk, BMSZ.Counting.Symmetric.Marked.Represents, BMSZ.Counting.Symmetric.Marked.represents_iff, BMSZ.Counting.Symmetric.Marked.representatives_exist, BMSZ.Counting.Symmetric.Marked.Represents.move}
+  \lean{BMSZ.Counting.Symmetric.Marked.imSign_congr, BMSZ.Counting.Symmetric.Marked.summand_move, BMSZ.Counting.Symmetric.Marked.induced_eq_summand, BMSZ.Counting.Symmetric.Marked.inducedSum, BMSZ.Counting.Symmetric.Marked.inducedSum_standard, BMSZ.Counting.Symmetric.Marked.inducedSum_iso, BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerAt}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerAt_eq, BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerSign, BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerSign_eq, BMSZ.Counting.Symmetric.Marked.LinearParameter.same_sign, BMSZ.Counting.Symmetric.Marked.LinearParameter.Index, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitEquiv, BMSZ.Counting.Symmetric.Marked.LinearParameter.represents_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.representatives, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum_standard, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum_iso, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum_independent, BMSZ.Counting.Symmetric.Marked.LinearParameter.real_sum, BMSZ.Counting.Symmetric.Marked.LinearParameter.quaternionic_sum}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.real_formula, BMSZ.Counting.Symmetric.Marked.LinearParameter.quaternionic_formula, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerAt, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerAt_eq, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerSign, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerSign_eq, BMSZ.Counting.Symmetric.Marked.SheetParameter.same_sign}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.identify, BMSZ.Counting.Symmetric.Marked.SheetParameter.identify_equivariant, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.represents_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.representatives, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum_standard}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum_iso, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum_independent, BMSZ.Counting.Symmetric.Marked.SheetParameter.good_sum, BMSZ.Counting.Symmetric.Marked.SheetParameter.bad_sum}
+  \leanok
+  \uses{thm:am_linear_quotient, thm:am_sheet_quotient, thm:am_integral_weyl, prop:am_marked_sums}
+  Work in the symmetric group coordinates of either
+  uniform residue in the matrix models above. Form
+  the right side of Theorem~4.5 on the cross orbits of
+  the matrix conjugacy quotient. Use the sign pulled
+  back from the real normalizer quotient on each actual
+  stabilizer. Representatives exist and their choice
+  does not affect the isomorphism class. The resulting
+  modules are as follows.
+  \begin{itemize}
+    \item For real linear rank $n$ take the sum over $2t+c+d=n$
+      of the modules induced from
+      $\epsilon\boxtimes1\boxtimes1$ on
+      $W_t\times S_c\times S_d$.
+    \item For quaternionic groups in complex dimension $2t$ take
+      induction of $\epsilon$ from $W_t$.
+    \item A unitary sheet with $r=b$, rank $2t$ and signature
+      $(t,t)$ gives induction of the trivial character from $W_t$.
+    \item A unitary sheet with $r\ne b$ and signature $(p,q)$ gives
+      the sum over $t+d=p$, $t+c=q$ of the modules
+      induced from $1\boxtimes\operatorname{sgn}\boxtimes
+      \operatorname{sgn}$ on $W_t\times S_c\times S_d$.
+  \end{itemize}
+  Here $b$ is the sheet-dependent residue of the preceding
+  unitary quotient theorem. The compactness predicates
+  are those of the matrix models. Identifying the sum
+  with the coherent continuation representation still
+  requires the analytic comparisons and Theorem~4.5.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equivariance gives a bijection from cross orbits on
+  the actual quotient to the orbits of the admissible
+  markings. Choose a matrix lift of the specified marking
+  in each orbit. More generally any lift with the same
+  profile gives a system of representatives, and conversely.
+  The pullback character on each stabilizer agrees with
+  the marked sign, independently of the matrix lift.
+  Moving to another marking in the orbit conjugates
+  both the subgroup and its character. Induction then
+  preserves the character of the summand. Sum these
+  identities and apply the marked orbit comparisons.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

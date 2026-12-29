@@ -427,3 +427,37 @@ isomorphism by applying the proof of [#65](https://github.com/jiajunma/unipotent
 on each side. Together with [full closure](../../CombUnipotent/Analysis/NativeClosure.lean)
 this verifies the two Howe fields on the singleton native scope.
 No nonvanishing assertion for a prescribed input follows.
+
+## Group charts, labels and histories
+
+[Change of groups](../../CombUnipotent/Howe/ChangeGroups.lean)
+identifies the closed relation spaces and the joint maps, retaining
+the given Hausdorff quotient and its open projection. In the
+[real catalog](../../CombUnipotent/Howe/RealCatalog.lean) the oscillator
+comparison comes from the two prescribed normalizations. The hypothesis
+`SmoothAtlas` identifies the categories on valid signatures with the
+native Casselman–Wallach categories in the given coordinates.
+The labels are already separated by the atlas. Hence both directions
+of the graph and multiplicity one hold for those labels.
+[The singleton scope](../../CombUnipotent/Howe/Registered.lean)
+is discharged outright. In the initial good-row scope this removes
+the two Howe requirements, leaving Duflo and finite length.
+
+The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
+also works for a nonzero topologically simple Fréchet source with
+continuous orbits and finite compact multiplicities. The proof only
+needs finite rank after compact averaging on this side. For the
+[twisted source](../../CombUnipotent/Howe/RowSource.lean) this follows
+from the computed cycle of the previous series. Consequently
+[the histories of §10](../../CombUnipotent/Howe/History.lean) satisfy
+the joint quotient field for each registered row. The initial context
+`LocalAssumptions (core b)` supplies the stage data in that statement.
+The proof takes no joint or transfer assertion about the current row.
+The independent transfer assertion concerns the moment map and cycles.
+
+For [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
+the [translated limits](../../CombUnipotent/Howe/LimitSeminorm.lean)
+are continuous seminorms on the Schwartz test space. A single test
+detects all translates, and the action bound compares any two.
+The frequency argument in the polynomial bound uses a scalar limit
+dominated by these seminorms.

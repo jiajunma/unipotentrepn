@@ -796,6 +796,53 @@ string. In the transposed diagram $\mu$ it is a column.
   to obtain an initial normalized volume.
 \end{proof}
 
+\begin{lemma}[Matching weights and realizing signed permutations]
+  \label{lem:dual_signed_basis}
+  \lean{BMSZ.Counting.DualGroup.conjugate_smul_iff, BMSZ.Counting.DualGroup.Conjugate.multiplicities, BMSZ.Counting.DualGroup.linear_conjugate_iff, BMSZ.Counting.DualGroup.match_paired}
+  \lean{BMSZ.Counting.DualGroup.signed_induction, BMSZ.Counting.DualGroup.permutePairs, BMSZ.Counting.DualGroup.permutePairs_gram, BMSZ.Counting.DualGroup.permutePairs_det, BMSZ.Counting.DualGroup.permutePairs_weight}
+  \lean{BMSZ.Counting.DualGroup.exchange_pair, BMSZ.Counting.DualGroup.signed_basis, BMSZ.Counting.DualGroup.paired_isometry}
+  \leanok
+  \uses{prop:dual_principal,lem:dual_cartan_frame,lem:dual_flag_order}
+  Conjugacy is unchanged by simultaneous nonzero rescaling. For
+  a linear dual group, including the covered type A quotient,
+  two integral diagonal lists give conjugate operators exactly
+  when they differ by a permutation. For paired bases the full
+  weight multiplicities determine the coordinates up to a signed
+  permutation. Each signed permutation gives an adapted Gram
+  basis. Its determinant relative to the starting basis in the
+  symmetric case is the product of its signs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift a conjugation to a linear intertwiner, which carries an
+  eigenbasis to an eigenbasis. Match equal weight fibres. In the
+  paired case each absolute coordinate occurs twice in addition
+  to the common residual zeros. Permute both halves together, then
+  exchange one pair at a time. For an alternating form rescale the
+  second exchanged vector by $-1$. For a symmetric form each exchange
+  changes the determinant by $-1$. Bases with equal Gram matrices
+  and identical weight lists give an isometric intertwiner.
+\end{proof}
+
+\begin{lemma}[The positive eigenspace in even orthogonal dimension]
+  \label{lem:dual_centralizer}
+  \lean{BMSZ.Counting.DualGroup.positive_span, BMSZ.Counting.DualGroup.positive_half, BMSZ.Counting.DualGroup.positive_null, BMSZ.Counting.DualGroup.centralizer_det}
+  \leanok
+  \uses{lem:dual_cartan_frame}
+  For a symmetric paired diagonal frame with no residual line
+  and no zero weights, every isometry commuting with the operator
+  has determinant one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The strictly positive weight vectors span a null space, since
+  each Gram partner has strictly negative weight. The partner
+  involution shows that this space has half the total dimension.
+  Coordinate expansion places every positive eigenvector in the
+  span. Commuting isometries stabilize it and hence have determinant
+  one by the dual pairing of the subspace with its quotient.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

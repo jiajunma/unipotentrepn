@@ -1405,3 +1405,101 @@ of coinvariants have the Hausdorff quotient topology.
   The entries of the reversed block are again coefficients of
   a finite-dimensional representation.
 \end{proof}
+
+\section{Compact-finite weights and phases}
+
+\begin{lemma}[An integral lower bound]
+  \label{lem:native_rallis_dilation_polynomial}
+  \lean{BMSZ.Analysis.StarExact.Dilation.on_diagonal, BMSZ.Analysis.StarExact.Dilation.component, BMSZ.Analysis.StarExact.Dilation.uniform_real}
+  \lean{BMSZ.Analysis.StarExact.Dilation.taper, BMSZ.Analysis.StarExact.Dilation.tent, BMSZ.Analysis.StarExact.Dilation.taper_nonneg}
+  \lean{BMSZ.Analysis.StarExact.Dilation.taper_lt, BMSZ.Analysis.StarExact.Dilation.taper_le}
+  \lean{BMSZ.Analysis.StarExact.Dilation.polynomial_lower}
+  \leanok
+  \uses{lem:native_rallis_dilation_defect,thm:native_rallis_dilation_regular}
+  Let $Z_n$ be continuous left $S$-invariant functions on $K$, with
+  $Z_n(1)=1$ and uniformly bounded absolute values. Suppose that on
+  one neighbourhood of $1$ all $|Z_n|$ are bounded below by $a>0$
+  and $\Re(Z_n^4)>0$. Then for some $H>E>0$, $j\geq 0$ and $c>0$,
+  \[
+    \left|\int_K Z_n(x)\left(\frac{H-D(x)}{H-E}\right)^j\,dx\right|
+    \geq c
+  \]
+  for all $n$. Here $D$ is the polynomial of the preceding lemma
+  and the finite measure is positive on nonempty open sets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a connected neighbourhood of $1$. The image of $Z_n$ cannot
+  cross the lines $\Re z=|\Im z|$, so $\Re Z_n\geq a/2$ there.
+  Left invariance and compactness extend this to $D<2E$ for some
+  $E>0$. Choose $H$ larger than both $2E$ and the maximum of $D$.
+  On $D\leq E$ the weight is at least one. Use the continuous minorant
+  $(a/2)\max(0,1-D/E)$ there. The possible loss outside $D<2E$
+  is bounded by a constant times $((H-2E)/(H-E))^j$. Fix $j$ so
+  the loss is smaller than half the integral of the minorant.
+\end{proof}
+
+\begin{lemma}[The dual exponent]
+  \label{lem:native_rallis_dilation_character}
+  \lean{BMSZ.Analysis.StarExact.Dilation.even_degree, BMSZ.Analysis.StarExact.Dilation.power_bound, BMSZ.Analysis.StarExact.Dilation.two_powers}
+  \lean{BMSZ.Analysis.StarExact.Dilation.power_lower}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Fourth, BMSZ.Analysis.StarExact.Dilation.Fourth.real, BMSZ.Analysis.StarExact.Dilation.Fourth.root}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Fourth.inv, BMSZ.Analysis.StarExact.Dilation.Fourth.mul, BMSZ.Analysis.StarExact.Dilation.Fourth.div}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Fourth.right_half, BMSZ.Analysis.StarExact.Dilation.size_of_fourth, BMSZ.Analysis.StarExact.Dilation.positive_ball}
+  \lean{BMSZ.Analysis.StarExact.Dilation.good_near_one}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.dualPower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.dualRatio, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.dual_ne}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.dualRatio_ne, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.power_character, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.power_dual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.dualRatio_fourth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.dualRatio_norm}
+  \leanok
+  \uses{lem:native_rallis_dilation_ratio}
+  Write $\beta$ for the normalized reciprocal character and $\nu$
+  for its real exponent in the complex plane determinant. With
+  $xg^{-n}=py$, the ratio $\beta(p)/\beta(g^{-n})$ has absolute
+  value $\lambda^\nu$ and fourth power equal to the fourth power
+  of this absolute value. For $2N\geq \nu+1$ both
+  $\lambda^\nu d(x)^{2N}$ and $\lambda^{\nu+1}d(x)^{2N}$
+  are uniformly bounded.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the exact reciprocal exponent $(\sum x_i-4\,\mathrm{parameter}(s))/2$
+  in all six rows. The ordinary character powers and the positive
+  quaternionic roots give the phase assertion. For $t=\nu,\nu+1$
+  compare $(C\lambda)^t$ with $(C\lambda)^{2N}$ and use
+  $\lambda d(x)=d(y)$. This argument allows a negative exponent.
+\end{proof}
+
+\begin{lemma}[A compact-finite vector and a dual test]
+  \label{lem:native_rallis_dilation_seed}
+  \lean{BMSZ.Analysis.StarExact.Dilation.average, BMSZ.Analysis.StarExact.Dilation.average_cont, BMSZ.Analysis.StarExact.Dilation.averageL}
+  \lean{BMSZ.Analysis.StarExact.Dilation.finite_detect}
+  \lean{BMSZ.Analysis.StarExact.Dilation.average_fixed, BMSZ.Analysis.StarExact.Dilation.point}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.restricted, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.restricted_unit, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.restricted_mul}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.restricted_inv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.compact_point, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.covariant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.reciprocal_point, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.dual_on_wall}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.section_orbit, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.realize_finite}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.finite_pow, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.finite_even, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.finite_taper}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.seed}
+  \leanok
+  \uses{lem:native_rallis_dilation_character,lem:native_rallis_dilation_polynomial}
+  There is a compact-finite section $f$ of the normalized character
+  with $f(1)=1$. The function
+  \[
+    f(x)d(x)^{2N}\left(\frac{H-D(x)}{H-E}\right)^j
+  \]
+  is again realized by a compact-finite vector of the given scalar
+  series. There is also a smooth reciprocal section $b$ with $b(1)=1$
+  and $b(m)^4=1$ for $m\in S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a continuous nonnegative function equal to one at the
+  identity, vanishing where the real part of the inverse stabilizer
+  character is nonpositive. Its twisted stabilizer integral has
+  positive real part. By density some compact-finite function has
+  nonzero twisted integral. Average, divide by the value at one and
+  use the finite-dimensional orbit span. Right finite functions are
+  smooth for the compact section test. The polynomial factors are
+  left invariant and compact-finite. The reciprocal character on
+  the stabilizer is the inverse, of order dividing four.
+\end{proof}
