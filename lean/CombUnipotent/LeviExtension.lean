@@ -220,3 +220,12 @@ import CombUnipotent.Orbit.Eigenflag.ExpansionPowers
 import CombUnipotent.Orbit.Eigenflag.PolynomialCompletion
 import CombUnipotent.Orbit.Eigenflag.CompletedEquation
 import CombUnipotent.Orbit.Eigenflag.EquationPoint
+import CombUnipotent.Orbit.Eigenflag.GraphBase
+import CombUnipotent.Orbit.Eigenflag.GraphPlane
+import CombUnipotent.Orbit.Eigenflag.GraphProjection
+import CombUnipotent.Orbit.Eigenflag.GraphChart
+import CombUnipotent.Orbit.Eigenflag.GraphDual
+import CombUnipotent.Orbit.Eigenflag.GraphPerp
+import CombUnipotent.Orbit.Eigenflag.GraphMiddle
+import CombUnipotent.Orbit.Eigenflag.GraphIncidence
+import CombUnipotent.Orbit.Eigenflag.ScalarMinors
