@@ -1245,6 +1245,64 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   contains the original solution.
 \end{proof}
 
+\begin{theorem}[The unitary matrix parameter quotients on both sheets]
+  \label{thm:am_sheet_quotient}
+  \lean{BMSZ.Counting.Symmetric.Marked.matchingSigns, BMSZ.Counting.Symmetric.Marked.SheetParameter, BMSZ.Counting.Symmetric.Marked.SheetParameter.ordinary, BMSZ.Counting.Symmetric.Marked.SheetParameter.genuine, BMSZ.Counting.Symmetric.Marked.SheetParameter.characters, BMSZ.Counting.Symmetric.Marked.SheetParameter.triple, BMSZ.Counting.Symmetric.Marked.SheetParameter.tag}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.plain_character, BMSZ.Counting.Symmetric.Marked.SheetParameter.cover_character, BMSZ.Counting.Symmetric.Marked.matchingSigns_move, BMSZ.Counting.Symmetric.Marked.sheetRange, BMSZ.Counting.Symmetric.Marked.SheetParameter.signature, BMSZ.Counting.Symmetric.Marked.SheetParameter.parity, BMSZ.Counting.Symmetric.Marked.SheetParameter.mem_range}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.range_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.conjugacy, BMSZ.Counting.Symmetric.Marked.SheetParameter.Classes, BMSZ.Counting.Symmetric.Marked.SheetParameter.quotientEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.quotientEquiv_mk, BMSZ.Counting.Symmetric.Marked.SheetParameter.plain_agrees, BMSZ.Counting.Symmetric.Marked.SheetParameter.cover_agrees}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.agrees, BMSZ.Counting.Symmetric.Marked.SheetParameter.transport_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.conjugate_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.good_range, BMSZ.Counting.Symmetric.Marked.SheetParameter.bad_range, BMSZ.Counting.Symmetric.Marked.SheetParameter.goodEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.pairedEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.good_nonempty, BMSZ.Counting.Symmetric.Marked.SheetParameter.bad_nonempty, BMSZ.Counting.Symmetric.Marked.SheetParameter.changeFamily, BMSZ.Counting.Symmetric.Marked.SheetParameter.cross, BMSZ.Counting.Symmetric.Marked.SheetParameter.cross_order, BMSZ.Counting.Symmetric.Marked.SheetParameter.plain_cross, BMSZ.Counting.Symmetric.Marked.SheetParameter.cover_cross}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.cross_tag, BMSZ.Counting.Symmetric.Marked.SheetParameter.cross_conjugate_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.action, BMSZ.Counting.Symmetric.Marked.SheetParameter.action_mk, BMSZ.Counting.Symmetric.Marked.SheetParameter.equivariant, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizer, BMSZ.Counting.Symmetric.Marked.SheetParameter.unnumber}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv_image, BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv_val, BMSZ.Counting.Symmetric.Marked.SheetParameter.realEquiv_carries, BMSZ.Counting.Symmetric.Marked.SheetParameter.sign}
+  \leanok
+  \uses{thm:am_linear_quotient, thm:am_real_weyl, thm:am_realize, thm:am_match_family, cor:am_unitary_families, prop:am_imaginary}
+  Use signature $(p,q)$ and either the ordinary group or
+  its determinant double cover. Take the same matrix
+  quotient with a signed adapted basis and an ordinary
+  or genuine family respectively. Use equality of
+  Hermitian signs for the compactness predicate on
+  imaginary pairs. Let $r$ be the common residue of
+  the doubled weight on $n$ letters. Put $b=n\bmod 2$
+  in the ordinary case and $b=(n+1)\bmod 2$ on the cover.
+
+  The quotient is equivariantly identified with the
+  signed involutions of signature $(p,q)$ subject to
+  \[
+     r\ne b\quad\text{or}\quad
+     \text{there are no fixed letters}.
+  \]
+  For $r\ne b$ it is nonempty exactly when $p+q=n$.
+  For $r=b$ it is nonempty exactly when $n=2t$ and
+  $(p,q)=(t,t)$ for some $t$, and it then consists of
+  all perfect involutions. These tests include $n=0$.
+  If $a$ is the numbering, the stabilizer identifies
+  with the real normalizer quotient via the permutation
+  $a^{-1}ka$ on the lines. The pullback (4.6) is the
+  sign on the single letters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A matrix carrying the lines identifies the Hermitian
+  signs. Conversely a matching of the signed letters
+  lifts to such a matrix on either sheet. The equality
+  of the transported dual maps fixes the numbering
+  relation. For this relation the compactness predicates
+  match. Transport of all translates agrees by uniqueness,
+  using preservation of the phase in the covered case.
+  Thus the numbered signed involution is a complete
+  invariant of simultaneous conjugacy.
+
+  The frame criterion supplies precisely the signature
+  condition. The period test and removal of the half
+  determinant give the disjunction. In the paired case
+  each pair contributes one positive and one negative
+  dimension. The cross formula uses the same lattice
+  character on the base and its pullback on the cover.
+  It changes the order to $ka$, giving descent. Undoing
+  the order now gives the full signed stabilizer, so
+  the normalizer computation and sign transport apply.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
