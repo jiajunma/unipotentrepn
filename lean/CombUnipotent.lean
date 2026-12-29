@@ -2695,6 +2695,7 @@ import CombUnipotent.Annihilator.WallOrder
 import CombUnipotent.Annihilator.SingularAV
 import CombUnipotent.Annihilator.Generators
 import CombUnipotent.Annihilator.Invariant
+import CombUnipotent.Annihilator.ProjectiveValue
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5293,6 +5294,7 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.FockSymbols
 import CombUnipotent.Howe.Homogeneous
 import CombUnipotent.Howe.UnitaryExtension
 import CombUnipotent.Howe.HomAction

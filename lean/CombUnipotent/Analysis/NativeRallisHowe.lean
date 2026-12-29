@@ -5,9 +5,8 @@ import CombUnipotent.Analysis.NativeRallisPlane
 /-!
 # Lemma 7.9(e) for the actual scalar Howe pair
 
-The only representation-theoretic hypotheses here are closure of the smooth
-category under full theta lifting and the bilinear Howe theorem on that category.
-They concern the matrix source, including when the middle group is metaplectic.
+The bilinear Howe theorem concerns the matrix source, including when
+the middle group is metaplectic. Full smooth closure is already proved.
 -/
 
 noncomputable section
@@ -36,9 +35,9 @@ def scalar_projection :
     fun g a z x ↦ (congrArg q (OrdinaryPair.tensor_equivariant
       (d.scalarPair p).standard g a z x)).trans (he _ _ _)⟩
 
-theorem scalar_finiteHowe (hc : (d.scalarPair p).HoweClosure)
+theorem scalar_finiteHowe
     (hb : (d.scalarPair p).howePair.Howe) : FiniteHowe d.ambient := by
-  have cw := d.scalar_casselmanWallach p hc
+  have cw := d.scalar_casselmanWallach p
   obtain ⟨D,hD⟩ := cw.length
   have := cw.poly
   have := cw.separated
@@ -56,21 +55,20 @@ theorem scalar_nonzero :
 
 include h in
 /-- Every upper and lower summand is nonzero, irreducible and unitarizable. -/
-theorem lemma_7_9_e (hc : (d.scalarPair p).HoweClosure)
+theorem lemma_7_9_e
     (hb : (d.scalarPair p).howePair.Howe) :
     (Germs.action (residual d.ambient)).Simple ∧
       Positive.UnitaryForm (fun g ↦ residual d.ambient g) (Average.haar d h) := by
   let D := Classical.choice (d.rallis_plane h)
   have hu := Orbital.haar_unitary h (OscillatorChoice.phases p) D
-    (d.scalar_casselmanWallach p hc).admissible
+    (d.scalar_casselmanWallach p).admissible
   exact ⟨⟨⟨_,_,d.scalar_nonzero p h⟩,OscillatorChoice.Rallis.simple
-    d.ambient (d.scalar_finiteHowe p hc hb) hu⟩,hu⟩
+    d.ambient (d.scalar_finiteHowe p hb) hu⟩,hu⟩
 
 include h in
 theorem scalar_irreducible {L : LocalData} [LocalAssumptions L]
     (hd : (d.scalarPair p).howePair ∈ L.howePairs) :
     Positive.Irreducible (trivialFull d.ambient) :=
-  (d.lemma_7_9_e p h (LocalAssumptions.howeClosure _ hd)
-    (LocalAssumptions.howeBilinear _ hd)).1.2
+  (d.lemma_7_9_e p h (LocalAssumptions.howeBilinear _ hd)).1.2
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram

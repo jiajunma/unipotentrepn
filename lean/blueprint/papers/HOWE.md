@@ -192,3 +192,14 @@ opposite noncompact summand. The signed form, both signature blocks
 and zero spaces are retained. Realization of these symbols as the
 leading terms of differential operators on actual creation grades is
 part of [#63](https://github.com/jiajunma/unipotentrepn/issues/63).
+
+[The leading terms](../../CombUnipotent/Howe/FockSymbols.lean) use
+the full polarization chart and both actual polynomial differential
+actions. Normal order gives a polynomial multiplier with exactly the
+required evaluation on the polarization and a remainder of degree
+at most the input degree. The source coordinate has the negative
+trace sign and the target has the positive sign. This completes the
+symbol calculation of [#62](https://github.com/jiajunma/unipotentrepn/issues/62).
+The intertwiner calculation in [#63](https://github.com/jiajunma/unipotentrepn/issues/63)
+will use the realization on Schwartz space and equivariance of the
+lower degree maps.
