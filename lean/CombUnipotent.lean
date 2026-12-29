@@ -5267,6 +5267,7 @@ import CombUnipotent.Analysis.ThetaWord
 import CombUnipotent.Analysis.ThetaHaarMetric
 import CombUnipotent.Howe.TraceCentral
 import CombUnipotent.Howe.TraceSymbol
+import CombUnipotent.Howe.TraceEquation
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
