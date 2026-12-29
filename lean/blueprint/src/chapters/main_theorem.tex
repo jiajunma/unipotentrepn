@@ -1802,6 +1802,62 @@
   still be proved on the given representation.
 \end{proof}
 
+\section{Compact pairs in an ordinary unitary signature}
+
+\begin{definition}[Compact flow with a specified return]
+  \label{def:jams_ordinary_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.OrdinaryFlow, BMSZ.Theory.Paper.JAMS.Minimal.blockAction}
+  \leanok
+  In the ordinary group require an actual one-parameter subgroup
+  in the compact part with the stated weak generator. For a
+  coordinate circle also require return to the group identity at
+  $2\pi$. Apply the differential to block matrices by reindexing
+  both axes in the original sum order.
+\end{definition}
+
+\begin{lemma}[From a skew direction to a compact flow]
+  \label{lem:jams_ordinary_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.entry_reindex, BMSZ.Theory.Paper.JAMS.Minimal.block_entry, BMSZ.Theory.Paper.JAMS.Minimal.ordinary_identity}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.positive_skew_line, BMSZ.Theory.Paper.JAMS.Minimal.ordinary_flow_of_skew}
+  \leanok
+  Suppose the given differential differentiates the original
+  matrix action. A skew Hermitian block matrix commuting with the
+  signature matrix gives a compact flow. A return of the matrix
+  exponential gives a return in the ordinary group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commutation gives the infinitesimal signed form equation.
+  Lift the exponential by the signature path theorem. Positive
+  skew symmetry places each value in the compact part.
+  Differentiate each coordinate after the prescribed reindexing.
+  The ordinary scalar is one, so projection determines the lift.
+\end{proof}
+
+\begin{theorem}[Two indices of the same sign]
+  \label{thm:jams_ordinary_compact_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.two_in_one_block, BMSZ.Theory.Paper.JAMS.Minimal.signed_single_commute, BMSZ.Theory.Paper.JAMS.Minimal.root_difference_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.root_imaginary_skew, BMSZ.Theory.Paper.JAMS.Minimal.imaginary_entry_skew, BMSZ.Theory.Paper.JAMS.Minimal.coordinate_line_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.coordinate_diagonal_period, BMSZ.Theory.Paper.JAMS.Minimal.recover_pair_in_span, BMSZ.Theory.Paper.JAMS.ordinary_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.ordinary_root_flows, BMSZ.Theory.Paper.JAMS.ordinary_compact_pair}
+  \leanok
+  For each ordinary signature with $p+q\geq3$ there are
+  distinct indices $a,b$ with the same sign and compact flows
+  for $i E_{aa}$, $i E_{bb}$, $E_{ab}-E_{ba}$ and
+  $i(E_{ab}+E_{ba})$ on the given action. Both diagonal flows
+  return at $2\pi$. A complex subspace stable under the last
+  two generators is stable under both opposite root operators.
+\end{theorem}
+\begin{proof}
+  \leanok
+  One block has at least two coordinates. Matrix units in that
+  block commute with the metric and the four combinations are
+  skew Hermitian. Apply Lemma~\ref{lem:jams_ordinary_flow}.
+  Exponentiate the diagonal entries individually and use
+  $\exp(2\pi i)=1$. Recover the two root operators by complex
+  linear combinations of the last two generators.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
