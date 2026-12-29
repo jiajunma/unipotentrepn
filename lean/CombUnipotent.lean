@@ -5309,6 +5309,7 @@ import CombUnipotent.Howe.TracePatching
 import CombUnipotent.Howe.TraceRescaled
 import CombUnipotent.Howe.SmoothTower
 import CombUnipotent.Howe.SmoothOccurrence
+import CombUnipotent.Howe.SmoothFinite
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
