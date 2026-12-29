@@ -7054,6 +7054,9 @@ import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
+import CombUnipotent.Howe.ChartExact
+import CombUnipotent.Howe.RealLength
+import CombUnipotent.Howe.AtlasChart
 import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.Combined
 import CombUnipotent.Howe.CombinedApplication
