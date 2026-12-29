@@ -93,11 +93,52 @@ def checked(run, phase):
     return record, slurm
 
 
-def submit(run, phase, **extra):
+def resume_verification(run, request, revision, extra):
+    """Under queue.lock, retire a terminal CPU failure without touching the translation."""
+    old = read(run / "verify.order")
+    job = state(run, "verify")
+    require(request["mode"] == "paper" and re.fullmatch("[0-9a-f]{40}", revision),
+            "Pin a reviewed paper commit")
+    require(job["state"] in {"FAILED", "TIMEOUT", "NODE_FAIL", "OUT_OF_MEMORY", "PREEMPTED"}
+            and job["name"] == "fgk-verify-" + run.name and job["partition"] == "cpu"
+            and job["account"] == "yushilingroup" and not (run / "verify.json").exists()
+            and not (run / "record.json").exists(), "No confirmed failed verification")
+    require(old["run"] == run.name and old["phase"] == "verify"
+            and old["request"] == digest(request)
+            and all(old[k] == extra[k] for k in ("generation", "review", "exclude")),
+            "Changed verification order")
+    batch, gen = read(run / "batch.json"), read(run / "generate.json")
+    require(digest(batch) == request["batch"] and digest(gen) == old["generation"],
+            "Original verification inputs changed")
+    for row in gen["rows"]:
+        if "source" in row:
+            path = run / "candidates" / (row["id"] + ".lean")
+            require(not path.is_symlink() and sha(path.read_bytes()) == row["source"],
+                    "Candidate changed")
+    base = old.get("verify_revision", request["revision"])
+    git = ["git", "-C", request["project"]]
+    require(subprocess.run(git + ["merge-base", "--is-ancestor", base, revision]).returncode == 0
+            and subprocess.run(git + ["diff", "--quiet", base, revision, "--", "lean/lean-toolchain",
+                                      "lean/lakefile.toml", "lean/lake-manifest.json"]).returncode == 0,
+            "Expected a descendant with the same toolchain and package pins")
+    previous = dict(allocation=job, order=digest(old), revision=base)
+    extra.update(verify_revision=revision, failures=[*old.get("failures", []), previous])
+    history = private(run / "failed-verifications") / job["job"]
+    history.mkdir(mode=0o700)
+    for name in ("verify.job", "verify-driver", "diagnostics", "verify.order"):
+        source = run / name
+        if source.exists():
+            source.rename(history / name)
+
+
+def submit(run, phase, *, resume_at=None, **extra):
     request = read(run / "request.json")
     require(PYTHON.is_file(), "Install the pinned FormalGeyser environment")
     with locked(run):
         path = run / (phase + ".order")
+        if resume_at is not None:
+            require(phase == "verify" and path.is_file(), "No previous verification")
+            resume_verification(run, request, resume_at, extra)
         require(not path.exists(), f"Already attempted. Check status {run.name}")
         # Archive exactly the worker sources to avoid following a later checkout
         # while the job is pending. The job loads no modules from the issue input.
@@ -214,6 +255,10 @@ def main():
         p = commands.add_parser(command)
         p.add_argument("id")
         if command == "verify":
+            p.add_argument("--project-build", metavar="SHA256",
+                           help="use this project's registered lean4hpc dependency build seed")
+            p.add_argument("--resume-failed-at", metavar="COMMIT",
+                           help="reuse identical candidates after a confirmed failed CPU job")
             p.add_argument("--reviewed", required=True, help="digest of inspected candidate sources")
             p.add_argument("--exclude", action="append", default=[], help="task ID to withhold")
     amend = commands.add_parser("reconcile", help="confirm unchanged proof with explicit section parameters")
@@ -251,8 +296,14 @@ def main():
                         "Review digest mismatch")
                 names = {r["id"] for r in gen["rows"] if "source" in r}
                 require(set(args.exclude) < names, "Review at least one candidate and check excluded IDs")
-                result = submit(run, "verify", review=args.reviewed, exclude=sorted(set(args.exclude)),
-                                generation=digest(gen))
+                options = {}
+                if args.project_build is not None:
+                    require(SHA.fullmatch(args.project_build)
+                            and read(run / "request.json")["mode"] == "paper", "Pin a paper build")
+                    options["project_build"] = args.project_build
+                result = submit(run, "verify", review=args.reviewed, generation=digest(gen),
+                                exclude=sorted(set(args.exclude)), resume_at=args.resume_failed_at,
+                                **options)
             elif args.action == "review":
                 result = dict(review=gen["review"], directory=str(run / "candidates"),
                               rows=gen["rows"], slurm=allocation)

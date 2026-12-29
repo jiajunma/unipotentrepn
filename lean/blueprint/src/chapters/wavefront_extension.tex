@@ -1251,3 +1251,83 @@ This gives the doubled orbit bound on the stated dense rows.
 The numerical inequality and the general parabolic matrix
 inclusion are separate assertions. For $C^*$ the upper map
 need not have dense image in the middle term.
+
+\subsection{Removing a smaller quotient on the open orbits}
+
+\begin{lemma}
+  \label{lem:levi_fibre_separation}
+  \lean{BMSZ.Theory.LeviExtension.fibre_map, BMSZ.Theory.LeviExtension.fibre_map_mk, BMSZ.Theory.LeviExtension.power_restriction, BMSZ.Theory.LeviExtension.power_composite}
+  \lean{BMSZ.Theory.LeviExtension.scalar_retraction, BMSZ.Theory.LeviExtension.fibre_left_inverse, BMSZ.Theory.LeviExtension.fibre_rank_off_quotient}
+  \lean{BMSZ.Theory.LeviExtension.multiplicity_off_quotient, BMSZ.Theory.LeviExtension.weight_off_quotient}
+  \leanok
+  Let $E\stackrel f\longrightarrow F\stackrel q\longrightarrow Q$
+  be exact at $F$ over a complex polynomial ring $R$, with
+  $f$ injective and $Q$ finitely generated. Suppose that
+  $x\notin\operatorname{Supp} Q$. For any ideal $I$ vanishing
+  at $x$ and every $n\geq 0$, the fibres at $x$ of
+  $I^n E/I^{n+1} E$ and $I^n F/I^{n+1} F$ have equal dimension.
+  Hence the open multiplicities agree at each such point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a polynomial annihilating $Q$ and nonzero at $x$.
+  Scale it to a polynomial $c$ with $c(x)=1$. Exactness gives
+  $cF\subseteq f(E)$, so $g(y)=f^{-1}(cy)$ defines an
+  $R$-linear map. Both composites are multiplication by $c$.
+  Restrict the two maps to the $n$th ideal powers and reduce
+  modulo the maximal ideal $\mathfrak m_x$. The composites
+  become the identity. Since $I\subseteq\mathfrak m_x$, the
+  fibres of the powers are the fibres of the stated layers.
+  Sum the dimensions at the given point and then take the
+  weighted sum over the chosen open points.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:levi_kernel_weight}
+  \lean{BMSZ.Theory.LeviExtension.reading_on_closed, BMSZ.Theory.LeviExtension.weight_on_kernel}
+  \leanok
+  \uses{lem:levi_fibre_separation,lem:levi_graded_onto}
+  Suppose $q:Y\to Q$ is a continuous equivariant surjection,
+  $Y$ is a genuine strongly continuous Fréchet representation
+  with a good filtration, and $Q$ is Hausdorff with separating
+  continuous dual. Suppose a representation $X$ with weak
+  cycle $a$ injects continuously and equivariantly into $\ker q$
+  with image containing all its compact finite vectors.
+  If the graded quotient misses every chosen open point,
+  the open weight of $\operatorname{gr}Y$ equals $m_w(a)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the image filtration on $Q$ and the intersection filtration
+  on $\ker q$. The compact averaging lift gives exhaustivity on
+  the quotient. The intersection filtration is good by
+  Noetherianity. The graded sequence is exact by construction.
+  The injection from $X$ identifies the compact finite modules,
+  so the intersection filtration computes $a$.
+  Apply Lemma~\ref{lem:levi_fibre_separation} to the graded sequence.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:levi_weight_separation}
+  \lean{BMSZ.Theory.LeviExtension.smaller_disjoint, BMSZ.Theory.LeviExtension.weight_separation}
+  \leanok
+  \uses{lem:levi_kernel_weight,cor:actual_residual}
+  In type $C^*$ suppose a measured subrepresentation is
+  closed in a normalized middle term and its cokernel is
+  a quotient of the sum of the smaller full lifts of
+  Theorem~7.12(d). Assume the smaller rank bounds and compact
+  averaging hypotheses. For every good filtration on the middle
+  term the open weight equals that of the subrepresentation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the sum of the good filtrations realizing the smaller
+  bounds and its image in the cokernel. At every point in
+  its support the rank is bounded by the smaller rank.
+  Support is independent of the good filtration. Each chosen
+  doubled orbit has strictly larger rank by the column formula.
+  Lemma~\ref{lem:levi_kernel_weight} applies to the quotient
+  by the given closed subrepresentation. This proof requires
+  no inclusion of the full graded support of the middle term
+  in the doubled orbit closure.
+\end{proof}
