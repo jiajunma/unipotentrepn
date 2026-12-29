@@ -3242,6 +3242,9 @@ import CombUnipotent.Annihilator.BorelWitness
 import CombUnipotent.Annihilator.DufloWitness
 import CombUnipotent.Annihilator.DufloFinite
 import CombUnipotent.Annihilator.DufloAbelian
+import CombUnipotent.Annihilator.BorelCriterion
+import CombUnipotent.Annihilator.BorelOrbit
+import CombUnipotent.Annihilator.DufloCriterion
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
