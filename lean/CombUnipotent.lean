@@ -2702,6 +2702,11 @@ import CombUnipotent.Theory.JAMSOrdinaryCoordinates
 import CombUnipotent.Theory.JAMSOrdinaryCoordinatesIdentities
 import CombUnipotent.Theory.JAMSOrdinaryCoordinatesProofs
 import CombUnipotent.Theory.JAMSOrdinaryFlow
+import CombUnipotent.Theory.JAMSBlockCircle
+import CombUnipotent.Theory.JAMSBlockCircleProofs
+import CombUnipotent.Theory.JAMSBlockCircleIdentities
+import CombUnipotent.Theory.JAMSSignedBlock
+import CombUnipotent.Theory.JAMSUnitaryBlockMode
 import CombUnipotent.Theory.JAMSOrdinaryCompactPair
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
