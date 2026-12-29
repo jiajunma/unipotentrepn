@@ -110,7 +110,7 @@ variable {Y : HighestLabels B I} {A : SmoothGroup} {F : RealFormData A D}
 include Z P H C C' V E in
 theorem lemma_4_4 : Function.Bijective
     (RealTorus.Coherent.map (U.product.inclusion c lam h).compatible) :=
-  U.product.restriction_bijective c lam h H.geometry H.centre.2
+  U.product.restriction_bijective c lam h R.root_geometry H.centre.2
     T.invariantCharacters C.orbits (T.restrict h).invariantCharacters C'.orbits (fun i ↦ (X.simple i).1)
     (fun q ↦ (U.theorem_4_1 c lam Z P q).1)
 

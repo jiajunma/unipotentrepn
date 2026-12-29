@@ -70,7 +70,7 @@ def numerator (u : R.weyl) (d : ℕ) (ν : B.Weight) : B.h → ℂ :=
 omit N in
 theorem matrix_power (z : Coh (P.system c.χ lam)) (d : ℕ) (ν : B.Weight) :
     Z.matrix P c lam z ((⇑ν : B.h → ℂ)^d) ∈ Powers.space ⊤ d := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   rw [← (Z.basis P c lam).b.sum_repr z,map_sum,LinearMap.sum_apply]
   refine Submodule.sum_mem _ fun v _ ↦ ?_

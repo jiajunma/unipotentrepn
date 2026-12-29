@@ -35,7 +35,7 @@ theorem orbital_sample (u : R.weyl) (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     Z.numerator P c lam u (Z.codimension P c lam u) (lam+q.val) ≠ 0 ∧
     Z.numerator P c lam u (Z.codimension P c lam u) (lam+q.val) ∈
       R.gamma (Z.supportOrbit P c lam u) := by
-  have e := R.simple_term A.geometry (Z.quotient (u.val (lam+q.val)))
+  have e := R.simple_term R.root_geometry (Z.quotient (u.val (lam+q.val)))
     (Z.supportOrbit P c lam u) (Z.regular_support P c lam q hr hd u)
   refine ⟨fun j hj ↦ ?_,?_⟩
   · rw [← Z.moment_simple P c lam u q hr hd j]
@@ -47,7 +47,7 @@ theorem orbital_sample (u : R.weyl) (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
 module. There is no factorization or multiplicity-one hypothesis here. -/
 theorem order_orbit (u : R.weyl) :
     Z.order P c lam u = R.positive.card - (Z.supportOrbit P c lam u).half := by
-  obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
   exact Z.recover_order P c lam u (Z.codimension P c lam u)
     (fun j hj p hp hp' ↦ (Z.orbital_sample P c lam u p hp hp').1 j hj)
     ⟨_,(Z.orbital_sample P c lam u q hr hd).2.1⟩

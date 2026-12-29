@@ -1,6 +1,5 @@
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.BorelSign
-import CombUnipotent.Annihilator.Multiplicities
 
 /-!
 # Images of roots under the generated Weyl group
@@ -13,6 +12,10 @@ namespace BMSZ.Counting.Continuation.AV.Flag.Roots
 open scoped Classical
 
 variable {D : LieData} {B : Flag D} (R : B.Roots)
+
+/-- Closure of the root system under the Weyl action. -/
+def RootImages : Prop :=
+  ∀ (w : R.weyl) (α : R.positive), w.val α.val ∈ R.positive ∨ -w.val α.val ∈ R.positive
 
 theorem weyl_hasRoot (w : R.weyl) {β : B.Weight} {x : D.L}
     (h : B.HasRoot β x) : ∃ y : D.L, B.HasRoot (w.val β) y := by

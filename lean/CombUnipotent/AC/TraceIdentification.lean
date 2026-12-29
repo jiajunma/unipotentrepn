@@ -51,6 +51,7 @@ theorem retract {x : Module.End ℂ V} (hx : x ∈ Q.g) :
     matrix Q (tracePoint Q x) = x :=
   Symbols.trace_inj (Q := Q) (skew _) hx (recover _)
 
+omit [FiniteDimensional ℂ V] in
 theorem trace_action (f : Module.End ℂ (matrixLie Q)) (g : V ≃ₗ[ℂ] V)
     (h : ∀ y : matrixLie Q, (f y).val = g.conj y.val) (x : Module.End ℂ V) :
     (tracePoint Q x).comp f = tracePoint Q (g.symm.conj x) := by
@@ -81,6 +82,7 @@ theorem coadjoint {ξ η : Dual ℂ (matrixLie Q)} (h : η ∈ (data Q).coadjoin
   rw [recover] at ht
   rw [ht,he,retract z.prop]
 
+omit [FiniteDimensional ℂ V] in
 theorem dual_trace (g : Q.isometryGroup) (x : Module.End ℂ V) :
     Isometry.dual g (tracePoint Q x) = tracePoint Q (g.val.symm.conj x) :=
   trace_action (Isometry.adjoint g).toLinearMap g.val (fun _ ↦ rfl) x

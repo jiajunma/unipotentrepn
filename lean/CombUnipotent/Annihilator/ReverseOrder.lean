@@ -34,7 +34,7 @@ theorem ideal_reach (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (h : Z.wallIdeal lam q u ≤ Z.wallIdeal lam q v) :
     reach (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action
       (Z.irreducible P c lam) u v := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (R.integralGroup lam) := Fintype.ofFinite _
   obtain ⟨a,ha⟩ := Z.integral_cell P c lam u
   obtain ⟨b,hb⟩ := Z.integral_cell P c lam v
@@ -78,7 +78,7 @@ theorem live_regular (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (u : R.weyl) :
     Disjoint (R.descents lam u) (Q.wall lam q : Set _) := by
   obtain ⟨v,⟨hv,he⟩,_⟩ := W.lifting lam q hd u
-  exact (A.geometry.free _ hr (show v.val (lam+q.val) = u.val (lam+q.val) from he) :
+  exact (R.root_geometry.free _ hr (show v.val (lam+q.val) = u.val (lam+q.val) from he) :
     v = u) ▸ hv
 
 include N W Top Tw BG in
@@ -94,7 +94,7 @@ theorem lemma_3_12_ideals (u v : R.weyl) :
       R.DominantWeight (lam+q.val) ∧ Z.ideal (lam+q.val) u = Z.ideal (lam+q.val) v) ∧
     (v ∈ Z.leftCell P c lam u ↔ ∀ q : Q.Q, R.RegularWeight (lam+q.val) →
       R.DominantWeight (lam+q.val) → Z.ideal (lam+q.val) u = Z.ideal (lam+q.val) v) := by
-  obtain ⟨p,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨p,hr,hd⟩ := Q.regular lam R.root_geometry
   refine ⟨⟨fun h ↦ ⟨p,hr,hd,Z.cell_ann P c lam p hr hd u v h⟩,?_⟩,
     ⟨fun h q h₁ h₂ ↦ Z.cell_ann P c lam q h₁ h₂ u v h,
       fun h ↦ (Z.regular_cell P c lam p hr hd u v).mp (h p hr hd)⟩⟩

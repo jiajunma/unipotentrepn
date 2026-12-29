@@ -1451,3 +1451,214 @@ for its projection from the full lift.
   cancel in the pairing and have modulus one in the metric.
   Thus the formulas hold on the same tensor representatives.
 \end{proof}
+
+\section{Detecting every source vector by a single Fock vector}
+
+\begin{lemma}[Matrix entries and one common moment]
+  \label{lem:st_moment}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compact_mem_maximal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.entries, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.continuous_entries}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.entries_conj, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.entries_determine, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.kernel_metaplectic}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.factors}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.testMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.testMap_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.testMap_range}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.identity_moment}
+  \uses{lem:st_coordinates,thm:st_compact_unitary}
+  \leanok
+  Let $A$ be the compact source of a normalized pair, $E$ a genuine
+  Casselman--Wallach representation of $A$, and $\chi$ a continuous
+  character equal to $-1$ on the nonidentity elements in the kernel
+  of the defining action. For any Haar measure there is a polynomial
+  $p$ in the entries $e(g)$ of the inverse defining matrix such that
+  \[
+    \int_A p(e(g))\chi(g)L(\pi(g)x)\,dg=L(x)
+  \]
+  for all $x\in E$ and all continuous linear forms $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The whole compact source lies in the chosen maximal compact subgroup.
+  Equality of the entries forces equality of the defining matrices.
+  In the kernel the two signs in the product cancel, so every twisted
+  coefficient is constant on the fibres. The real or quaternionic
+  structure expresses the conjugate of each entry by another linear
+  coordinate. Apply polynomial approximation on the compact image.
+  Integration against polynomials separates the coefficient space by
+  full support of Haar measure. This space is the image of
+  $E\otimes E^*$ and is finite dimensional by compactness and
+  admissibility. Thus polynomial integrals realize every functional
+  on it, in particular evaluation at the identity.
+\end{proof}
+
+\begin{lemma}[Polynomial tests from an onto map]
+  \label{lem:st_onto_test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.linear_polynomial, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.polynomial_substitution, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.polynomial_orbit}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.evaluate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.orbit_functional, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.sectionK}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.sectionK_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactOccurrence.fock_test}
+  \uses{lem:st_moment}
+  \leanok
+  Suppose the negative Fock polarization contains an onto linear
+  map from the target defining space to the source defining space.
+  There is a character $\chi$ as above such that for each polynomial
+  $p$ there are an oscillator vector $u$ and a continuous linear form
+  $M$ with $M(\omega(1,g)u)=\chi(g)p(e(g))$ for all $g\in A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the normalized polynomial model and its vacuum character.
+  The constant polynomial gives the character on the kernel by
+  genuineness. Write the onto map as $\beta(z)$ and choose a
+  right inverse $R$. If $q_g$ is substitution in the source action,
+  then $\beta(q_g z)R$ is the inverse defining matrix of $g$.
+  Substitute linear polynomials and use evaluation at $z$.
+  On the span of the translates of this polynomial the evaluation
+  functional is continuous by finite dimensionality, so it extends
+  continuously to the oscillator space.
+\end{proof}
+
+\begin{theorem}[A split column of pure tensors]
+  \label{thm:st_split_column}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_reconstruction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_surjective_column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_surjective_pure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_surjective_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_surjective_simple}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_integral_column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_integral_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_integral_test}
+  \uses{lem:st_moment,lem:st_onto_test,thm:st_compact_split,thm:st_compact_kernel}
+  \leanok
+  Under the two lemmas' hypotheses with the vacuum character, a
+  single vector $u$ gives a continuous linear map
+  $x\mapsto [x\otimes u]$ into the full lift with a continuous linear
+  left inverse. For the matrix integral of any given contragredient
+  and Haar measure the same vector works in the integral quotient.
+  The two retractions agree after composition with the quotient maps.
+  Every nonzero source therefore has nonzero lifts, and an irreducible
+  source has simple full lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the polynomial for evaluation at the identity, then choose
+  $u,M$ for that polynomial. Test the compact averaging section of the
+  full quotient with $L\otimes M$, multiplying by the total Haar mass
+  to undo normalization. On the indicated column the result is $L(x)$
+  for every $L$. Assemble these functionals in coordinates of a basis
+  of $E$. Transport along the compact quotient identification to get
+  the second retraction. Apply the compact simple quotient result.
+\end{proof}
+
+\begin{lemma}[The polarization size test]
+  \label{lem:st_onto_size}
+  \lean{BMSZ.ClassicalSpace.polarized_iff_anticommutes, BMSZ.ClassicalSpace.onto_of_dimension, BMSZ.ClassicalSpace.polarized_rank}
+  \lean{BMSZ.ClassicalSpace.polarization_surjective_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.polarization_iff}
+  \leanok
+  For a Howe pair with target $S$ and source $A$, an onto map in the
+  polarization exists exactly when $p_A\le q_S$ and $q_A\le p_S$,
+  using the complex grading dimensions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The polarization equation is $S_A T=-T S_S$ for the two gradings.
+  An onto map thus sends each graded piece onto the opposite one.
+  Project a preimage onto that piece to see surjectivity on it.
+  Conversely take surjections in the two allowed directions and add
+  them after precomposition with the grading projections.
+\end{proof}
+
+\begin{theorem}[Compact steps and the two-row range]
+  \label{thm:st_onto_row}
+  \lean{BMSZ.Howe.SmoothTower.FitsPolarization, BMSZ.Howe.SmoothTower.compact_row_column, BMSZ.Howe.SmoothTower.compact_row_nonzero}
+  \lean{BMSZ.Howe.SmoothTower.compact_nonzero_passes, BMSZ.Howe.SmoothTower.passes_compact, BMSZ.Howe.SmoothTower.compact_integral_tests}
+  \lean{BMSZ.Howe.SmoothTower.two_sizes, BMSZ.Howe.SmoothTower.fits_two, BMSZ.Howe.SmoothTower.passes_two_compact}
+  \lean{BMSZ.Howe.SmoothTower.compact_two}
+  \uses{thm:st_split_column,lem:st_onto_size,thm:st_row_projection,thm:st_iteration_tests,lem:st_iteration_first,lem:st_step_margin}
+  \leanok
+  For a painted step with compact source the size test gives a split
+  column even with both prescribed twists. If the tail passes its
+  tests, the step passes exactly when its full row is nonzero, and
+  the size test suffices. On two rows $x\ge y>0$ with compact source
+  the size test is equivalent to requiring $x>y$ when the target is
+  of type $\mathrm M$. Throughout this range the full row is simple,
+  unitarizable, genuine, satisfies the stated order bound and has
+  the same label as the integral row.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the column through the identification of the row and
+  use the compact kernel equality. The first row already passes.
+  For the second row the twice deleted dimension excludes the two
+  types with shift $-1$. For ordinary orthogonal target the compact
+  symplectic source has dimension zero. For $\mathrm D^*$ each target
+  piece has size $(x+y)/2$ and the source has size $y-1$.
+  For $\mathrm M$ the source is definite of size $y+1$, so the
+  condition is $2(y+1)\le x+y$, equivalent to strict inequality of
+  the rows by parity. Failure of this size test alone gives no
+  vanishing assertion.
+\end{proof}
+
+\section{The metaplectic two-row tie}
+
+\begin{lemma}[The two twist values]
+  \label{lem:st_tie_labels}
+  \lean{BMSZ.Howe.SmoothTower.truncation_positive, BMSZ.Howe.SmoothTower.tie_labels, BMSZ.Howe.SmoothTower.tie_compact}
+  \lean{BMSZ.Howe.SmoothTower.definite_negative, BMSZ.Howe.SmoothTower.definite_post}
+  \uses{lem:cm_parameter,lem:balanced_image,thm:cm_nonzero,lem:st_negative}
+  \leanok
+  At an ordinary symplectic or metaplectic tie the pre-lift twist is
+  trivial. If the source is compact, its negative multiplicity is zero.
+  The post-lift character on that preceding row is then trivial on
+  the whole compact group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equal first rows exclude the first primitive pair. The positive
+  truncation in the combinatorial algorithm is nonempty and its
+  signature is $(p-1,q)$. Nonnegativity of each contribution in
+  (9.11) gives $p>0$. Rank zero now gives $q=0$. The positive
+  eigenspace has full dimension, so the grading is the identity
+  and the operator defining the negative determinant is the identity.
+  This uses only the computed diagram cycle.
+\end{proof}
+
+\begin{lemma}[Fixed vacuum classes]
+  \label{lem:st_fixed_classes}
+  \lean{BMSZ.Howe.SmoothTower.source_vacuum_fixed, BMSZ.Howe.SmoothTower.target_vacuum_fixed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_fixed_pure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_vacuum_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_vacuum_integral}
+  \uses{thm:st_compact_split,thm:st_compact_kernel}
+  \leanok
+  Either compact member of grading type
+  $\mathrm B,\mathrm D,\mathrm C^*$ fixes the oscillator vacuum.
+  For a compact source, a nonzero invariant pure tensor survives
+  projection to the full lift. In particular a nonzero fixed input
+  vector tensored with the fixed vacuum survives both projections.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact normalization gives exponent zero on the indicated
+  side. Apply the vacuum line formula. The compact section has image
+  equal to the fixed vectors, so a fixed tensor in the kernel must
+  be zero. Contracting with source coordinates shows that the pure
+  tensor of nonzero factors cannot be zero. Use equality of the
+  two kernels for the integral assertion.
+\end{proof}
+
+\begin{theorem}[No exception for compact two-row steps]
+  \label{thm:st_compact_all_two}
+  \lean{BMSZ.Howe.SmoothTower.first_fixed, BMSZ.Howe.SmoothTower.tie_fixed, BMSZ.Howe.SmoothTower.tie_vacuum}
+  \lean{BMSZ.Howe.SmoothTower.passes_tie, BMSZ.Howe.SmoothTower.passes_compact_two_all, BMSZ.Howe.SmoothTower.compact_two_all}
+  \lean{BMSZ.Howe.SmoothTower.compact_two_match}
+  \uses{lem:st_tie_labels,lem:st_fixed_classes,thm:st_first_space,thm:st_onto_row,cor:st_step_two}
+  \leanok
+  Every two-row painting with compact source passes the tests.
+  The full lift is simple, unitarizable, genuine, satisfies its
+  prescribed bound, agrees with the integral label and is equivalent
+  to every actual integral step on the preceding full row.
+  At a metaplectic tie one fixed source vector works with the vacuum
+  of every normalized next oscillator. For every contragredient
+  and Haar measure in the step, a pure dual tensor detects this class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the size criterion only the metaplectic tie needs a new vector.
+  The preceding positive definite group is of type $\mathrm B$.
+  Its own predecessor has dimension zero, so the first row realizes
+  the entire oscillator space. Lift the vacuum through this realization.
+  The two twist computations give a nonzero fixed input to the next step.
+  Apply the fixed class lemma and test the integral radical on pure
+  tensors. The compact identification and the iteration criterion
+  give the remaining assertions.
+\end{proof}
