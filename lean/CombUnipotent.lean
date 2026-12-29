@@ -2916,6 +2916,8 @@ import CombUnipotent.Annihilator.Values
 import CombUnipotent.Annihilator.BorelSupport
 import CombUnipotent.Annihilator.FamilyOrbit
 import CombUnipotent.Annihilator.AdjointHeight
+import CombUnipotent.Annihilator.TopPiece
+import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5792,6 +5794,7 @@ import CombUnipotent.AC.Marked
 import CombUnipotent.AC.MixedClass
 import CombUnipotent.AC.Native
 import CombUnipotent.AC.MixedBound
+import CombUnipotent.AC.BundleBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
