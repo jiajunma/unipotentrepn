@@ -595,6 +595,10 @@ import CombUnipotent.CountingProof.DualClassical
 import CombUnipotent.CountingProof.DualLinearTriple
 import CombUnipotent.CountingProof.DualSkewStrings
 import CombUnipotent.CountingProof.DualCompletion
+import CombUnipotent.CountingProof.PrincipalBound
+import CombUnipotent.CountingProof.PrincipalElement
+import CombUnipotent.CountingProof.PrincipalConjugacy
+import CombUnipotent.CountingProof.PrincipalOpen
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
