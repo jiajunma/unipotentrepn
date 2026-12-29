@@ -276,6 +276,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV20 | 4add1703a9 | 6 | 36 | Homogeneous powers on the Cartan, lattice interpolation, the Verma numerator in (3.10) and existence of a least nonzero degree. Fresh job 4885423, request 3bbb215603a94d5b9d06f90e762d2094. The fields reviewed in 4885472 include linkage for the numerator but no Verma numbers for right equivariance. |
 | DB13 | 8dfd566d | 15 | 48 | Compact averages with a first moment bound give rapid decay of successive errors in the supremum norm. The lifted corrections converge in every seminorm. This reduces both direct Fréchet isomorphisms to concentration of one compact-finite section in each scalar series. Fresh 4885451 / `faf9c1451366472f968586cc761ba26b` on `c6fdc2d2123a`, no build or replay hit. All 33 theorem probes on 4885443 had empty paths. |
 | DCF4 | c9e3c7c5f9 | 3 | 17 | Integral eigenbases yield Cartan frames on all ten actual dual models. The same frame diagonalizes the half-neutral operator from the row data. The flag order and single exchange are checked. The top wedge condition for even orthogonal frames is still open. |
+| OC3 | ff721a1be2 | 2 | 3 | For finite W the averaged pairing is integral on any admissible lattice. Its orbit maximum gives a natural height attained by an actual translate. Strict decrease and the extremal modules remain. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
