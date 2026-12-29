@@ -2198,3 +2198,59 @@ proves both inclusions, also for a zero space, disconnected
 groups and a nonfaithful action. For [C5](ac/compact.md#c5-finiteness-away-from-zero)
 this handles the functions on the base. The middle coordinate,
 action on the module and geometric fibres require further work.
+
+### HW91. The actual split scalar
+
+For [#569](https://github.com/jiajunma/unipotentrepn/issues/569)
+use the [Witt coordinates](../../CombUnipotent/Orbit/WittCoordinates.lean)
+of the given $J$-stable totally isotropic $E$ and the [diagonal
+embedding](../../CombUnipotent/Orbit/LeviDiagonal.lean). At $(1,0)$
+the partner operator is $-1$ by the perfect pairing. Thus
+[the grading](../../CombUnipotent/LeviExtension/WittGrading.lean)
+acts by $1,0,-1$ on $E,V',LE$. All three spaces are real, and
+$L$ exchanges the two outer blocks. This gives
+[reality and the Cartan sign](../../CombUnipotent/LeviExtension/WittCartan.lean).
+Compute the [cubic and trace](../../CombUnipotent/LeviExtension/WittTrace.lean)
+on this direct sum to obtain $a^3=a$ and $\operatorname{tr}(a^2)=2\dim E$.
+
+### HW92. The compact Levi as a full stabilizer
+
+A matrix commuting with $a$ and its inverse preserve the
+$1$-eigenspace $E$. Conversely a compact isometry preserving $E$
+also preserves $LE$ and the orthogonal complement of their sum.
+This [centralizer criterion](../../CombUnipotent/LeviExtension/WittStabilizer.lean)
+uses the full complex compact group. Pull back to the given cover
+and apply HW90. [levi_invariants](../../CombUnipotent/LeviExtension/WittBase.lean)
+now identifies the whole algebra of regular right Levi invariants
+with the orbit coordinate algebra of this particular $a$.
+
+### HW93. Extension of the middle operator
+
+At $(0,y)$ the same embedding gives the [injective linear
+extension](../../CombUnipotent/LeviExtension/WittMiddle.lean)
+$j(y)$ by zero on $E,LE$. The source Cartan operator is the
+restriction to $V'$. Hence $j$ respects the negative Cartan
+spaces. Direct [multiplication](../../CombUnipotent/LeviExtension/WittSeparation.lean)
+gives $aj(y)=j(y)a=0$ and $j(yz)=j(y)j(z)$. A nilpotent $y$
+gives $j(y)^n=0$ for $n\geq\dim V$, by stabilization of kernels.
+
+### HW94. The two coordinates after inverting the scalar
+
+Write $x=\operatorname{Ad}(\rho(g))(sa+j(y))$. Use any even
+$m$ with $m+1\geq\dim V$. For $s\ne0$ and nilpotent $y$,
+[recover the two parts](../../CombUnipotent/LeviExtension/WittPunctured.lean)
+$$
+ q=s^{-(m+1)}x^{m+1}=\operatorname{Ad}(\rho(g))a,\qquad
+ v=x-sq=\operatorname{Ad}(\rho(g))j(y).
+$$
+The [power calculation](../../CombUnipotent/LeviExtension/WittPower.lean)
+holds in any complex algebra under the cubic, zero products and
+vanishing of the indicated power of the second summand. For a
+source symbol, $x$ lies in the target negative Cartan space.
+Using a [finite basis](../../CombUnipotent/LeviExtension/WittEntries.lean)
+among the full coordinate system and polynomial matrix composition,
+[recover_entries](../../CombUnipotent/LeviExtension/WittLaurent.lean)
+produces one pair of polynomials for each linear functional. They
+work on every lift and at every nonzero scalar, including either
+empty block. For [C5](ac/compact.md#c5-finiteness-away-from-zero)
+one still needs the action on the module with its nilpotent layers.

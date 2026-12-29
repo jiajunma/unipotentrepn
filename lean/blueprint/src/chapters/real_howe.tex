@@ -4503,3 +4503,97 @@ providing the individual powers at the prescribed parameter.
   to its restriction. Lift the resulting polynomial expression
   in the entries and use injectivity to conclude on all of $G$.
 \end{proof}
+
+\subsection{The compact Levi and the punctured symbol}
+
+\begin{lemma}[The split grading of a real plane]
+  \label{lem:hw_split_grading}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.grading, BMSZ.Theory.LeviExtension.CompactBase.grading_blocks, BMSZ.Theory.LeviExtension.CompactBase.grading_left, BMSZ.Theory.LeviExtension.CompactBase.grading_middle, BMSZ.Theory.LeviExtension.CompactBase.grading_right, BMSZ.Theory.LeviExtension.CompactBase.grading_positive, BMSZ.Theory.LeviExtension.CompactBase.grading_real, BMSZ.Theory.LeviExtension.CompactBase.grading_L, BMSZ.Theory.LeviExtension.CompactBase.grading_cartan, BMSZ.Theory.LeviExtension.CompactBase.grading_cubic, BMSZ.Theory.LeviExtension.CompactBase.grading_square, BMSZ.Theory.LeviExtension.CompactBase.grading_trace}
+  \leanok
+  Let $E$ be a $J$-stable totally isotropic subspace in a
+  finite dimensional classical space. On $E,V',LE$ of
+  Proposition~\ref{prop:witt_coordinates} the image $a$ of
+  the scalar generator under the Levi Lie map acts by $1,0,-1$, respectively.
+  It commutes with $J$, belongs to $\mathfrak p$, satisfies
+  $a^3=a$ and has $\operatorname{tr}(a^2)=2\dim E$.
+  Its $1$-eigenspace is $E$.
+\end{lemma}
+\begin{proof}
+  \uses{prop:witt_coordinates,lem:levi_affine}
+  \leanok
+  Apply the diagonal embedding of Lemma~\ref{lem:levi_affine}
+  to $(1,0)$. The negative transpose on $LE$ is $-1$.
+  The three blocks are $J$-stable and $L$ exchanges the outer
+  blocks while preserving the middle one. This gives reality
+  and the Cartan sign. Square and cube in the direct sum and
+  use trace invariance under the coordinate equivalence.
+\end{proof}
+
+\begin{theorem}[The entire compact Levi]
+  \label{thm:hw_split_levi}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.opposite_stable, BMSZ.Theory.LeviExtension.CompactBase.middle_stable, BMSZ.Theory.LeviExtension.CompactBase.centralizes_iff, BMSZ.Theory.LeviExtension.CompactBase.levi, BMSZ.Theory.LeviExtension.CompactBase.fixes_iff_levi, BMSZ.Theory.LeviExtension.CompactBase.levi_invariants}
+  \leanok
+  In a classical compact cover with matrix action $\rho$, let
+  $H$ be the preimage of the stabilizer of $E$. This is exactly
+  the stabilizer of $a$ for conjugation. Its right invariants
+  in the regular function ring are the polynomials in the entries
+  of $\operatorname{Ad}(\rho(g))a$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_split_grading,thm:hw_base_invariants}
+  \leanok
+  A commuting isometry preserves the $1$-eigenspace in both
+  directions. Conversely an element of the compact cover that
+  preserves $E$ also preserves $LE$ since it commutes with $L$.
+  Isometry then preserves the orthogonal middle block. Apply
+  Theorem~\ref{thm:hw_base_invariants} using the reality just proved.
+\end{proof}
+
+\begin{lemma}[Disjoint action of the two summands]
+  \label{lem:hw_split_middle}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.middle_diagonal, BMSZ.Theory.LeviExtension.CompactBase.middleLift, BMSZ.Theory.LeviExtension.CompactBase.middle_blocks, BMSZ.Theory.LeviExtension.CompactBase.middle_left, BMSZ.Theory.LeviExtension.CompactBase.middle_right, BMSZ.Theory.LeviExtension.CompactBase.middle_apply, BMSZ.Theory.LeviExtension.CompactBase.middle_injective, BMSZ.Theory.LeviExtension.CompactBase.middle_cartan, BMSZ.Theory.LeviExtension.CompactBase.middle_mul, BMSZ.Theory.LeviExtension.CompactBase.grading_mul_middle, BMSZ.Theory.LeviExtension.CompactBase.middle_mul_grading, BMSZ.Theory.LeviExtension.CompactBase.middle_pow, BMSZ.Theory.LeviExtension.CompactBase.middle_nilpotent, BMSZ.Theory.LeviExtension.CompactBase.middle_power}
+  \leanok
+  The middle Levi embedding $y\mapsto j(y)$ on endomorphisms
+  is injective, linear and multiplicative, carries the negative
+  Cartan space into the negative Cartan space and satisfies
+  $a j(y)=j(y)a=0$. For nilpotent $y$ one has
+  $j(y)^n=0$ as soon as $n\geq\dim V$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_split_grading,lem:levi_affine}
+  \leanok
+  Apply the same diagonal embedding to $(0,y)$. This extends
+  $y$ by zero on both outer blocks. Compute products on all
+  three blocks. On the middle block the Cartan operator is the
+  restriction of $L$. Positive powers are extensions of the
+  corresponding powers, so nilpotence transfers. Use stabilization
+  of the kernels of powers by the dimension of the ambient space.
+\end{proof}
+
+\begin{theorem}[Polynomial recovery at every nonzero scalar]
+  \label{thm:hw_split_recovery}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.orthogonal_pow, BMSZ.Theory.LeviExtension.CompactBase.cubic_odd, BMSZ.Theory.LeviExtension.CompactBase.splitPower, BMSZ.Theory.LeviExtension.CompactBase.splitPower_eq, BMSZ.Theory.LeviExtension.CompactBase.residual_eq, BMSZ.Theory.LeviExtension.CompactBase.total, BMSZ.Theory.LeviExtension.CompactBase.total_eq, BMSZ.Theory.LeviExtension.CompactBase.total_cartan, BMSZ.Theory.LeviExtension.CompactBase.total_grading, BMSZ.Theory.LeviExtension.CompactBase.total_middle, BMSZ.Theory.LeviExtension.CompactBase.source_recovery, BMSZ.Theory.LeviExtension.CompactBase.matrixOf, BMSZ.Theory.LeviExtension.CompactBase.matrixOf_at, BMSZ.Theory.LeviExtension.CompactBase.matrixOf_expression, BMSZ.Theory.LeviExtension.CompactBase.power_expression, BMSZ.Theory.LeviExtension.CompactBase.inputs, BMSZ.Theory.LeviExtension.CompactBase.power_formulas, BMSZ.Theory.LeviExtension.CompactBase.recover_entries}
+  \leanok
+  For $s\ne0$, nilpotent $y$ and any lift $g$ set
+  $x=\operatorname{Ad}(\rho(g))(sa+j(y))$. For even $m$ with
+  $m+1\geq\dim V$ the formulas
+  \[
+    q=s^{-(m+1)}x^{m+1}=\operatorname{Ad}(\rho(g))a,\qquad
+    v=x-sq=\operatorname{Ad}(\rho(g))j(y)
+  \]
+  recover both parts. Each linear coordinate of $q$ and $v$
+  is a polynomial in the linear coordinates of $x$ and $s,s^{-1}$,
+  independent of the lift and of $y$. For $y$ in the source
+  negative Cartan space, $x$ is in the target negative Cartan space.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_split_middle,lem:hw_split_grading}
+  \leanok
+  In any complex algebra, if $a^3=a$, $au=ua=0$ and
+  $u^{m+1}=0$, induction gives $(sa+u)^{m+1}=s^{m+1}a$.
+  Apply this with $u=j(y)$ and conjugate. Use a finite basis
+  to reconstruct a matrix from the coordinate variables.
+  Repeated composition, scalar multiplication and subtraction
+  are polynomial expressions. Apply the desired linear functional
+  to each. Compact conjugation preserves the negative Cartan space.
+\end{proof}

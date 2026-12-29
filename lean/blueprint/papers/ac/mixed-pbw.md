@@ -63,6 +63,8 @@ The maximal quotient just obtained has support inside this closure. Its dimensio
 
 ## PB3. The kernel flag in type A
 
+For a route through power minors with no projective calculation see [AM1–AM3](type-a-minors.md). Here we retain the flag proof as an application of PJ3.
+
 For $\mathfrak{gl}_n$ let the dual rows be $c_1\ge\cdots\ge c_s>0$, $\sum c_i=n$, with no parity restriction. Use the ordinary flag with these successive block dimensions and the scalar quotient of PB1 on all blocks. The indicated parameter is the entire multiset $\coprod_i\rho_{c_i}$. It is already the required half-neutral parameter. No formula for the antipode on a general linear center is required on this side of the calculation.
 
 The incidence consists of flags
