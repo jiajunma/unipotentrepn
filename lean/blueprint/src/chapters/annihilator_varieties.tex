@@ -4871,3 +4871,148 @@
   reflection calculation and the proved root stabilizer
   theorem.
 \end{proof}
+
+\subsection{Isolation by a finite tensor}
+
+\begin{lemma}[The linear chamber of integral roots]
+  \label{lem:av_integral_chamber}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.integralRoots, BMSZ.Counting.Continuation.AV.Flag.Roots.realTest, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_nonneg, BMSZ.Counting.Continuation.AV.Flag.Roots.realTest_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.realTest_separate, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_mirror, BMSZ.Counting.Continuation.AV.Flag.Roots.test_change, BMSZ.Counting.Continuation.AV.Flag.Roots.test_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_system, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_chamber}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_complex_walls,thm:av_wall_stabilizer}
+  If $\mu$ is regular dominant and $w\ne 1$ is in its
+  integral reflection group, then some positive integral root
+  has negative real coroot value on $w\mu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use linear tests $x\mapsto\operatorname{Re} x(H_\alpha)$
+  normalized at $\mu$ on the integral roots only.
+  The normalizing factors are positive integers.
+  Transport of a root and its coroot preserves the integral
+  subset and conjugates the corresponding reflections.
+  These functions therefore form a wall system. Apply the
+  chamber freeness argument to the resulting permutations
+  of the whole Cartan dual.
+\end{proof}
+
+\begin{theorem}[The strict pairing test]
+  \label{thm:av_orbit_pairing}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.moved_integral, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_natural, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_rise, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_strict, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_maximum, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_pairing}
+  \leanok
+  \uses{lem:av_integral_chamber,thm:av_root_geometry}
+  Suppose that $\mu,\nu$ are dominant, that $\mu$ is regular,
+  and that $\nu-\mu$ is integral. For the averaged real
+  pairing, every $w$ in the integral reflection group at $\mu$
+  with $w\nu\ne\nu$ satisfies
+  \[
+     (\mu,w\nu)<(\mu,\nu).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equivalently, compare $(w\mu,\nu)$ with $(\mu,\nu)$.
+  Choose a counterexample maximizing $(w\mu,\mu)$.
+  A negative test at $w\mu$ gives a reflection strictly
+  increasing this last pairing. It weakly increases the
+  first pairing. Equality requires the reflection to fix
+  $\nu$, so the reflected element is again a counterexample.
+  This contradicts maximality. The proof uses only integral
+  coroot values, and allows complex parameters and any centre.
+\end{proof}
+
+\begin{theorem}[One contributing weight, even on a wall]
+  \label{thm:av_isolating}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_diff, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_square, BMSZ.Counting.Continuation.AV.Flag.Roots.nearest, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_sum, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_square, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_coset, BMSZ.Counting.Continuation.AV.Flag.Roots.extreme_bound, BMSZ.Counting.Continuation.AV.Tensors.isolating}
+  \leanok
+  \uses{thm:av_orbit_pairing,thm:av_centre_theorem,thm:av_dominant_modules}
+  If $\mu$ is regular dominant and $\nu$ dominant in the
+  same lattice coset, there exists a finite tensor factor
+  whose weight $\delta=\nu-\mu$ has multiplicity one and is
+  the only weight $\beta$ with $\chi_{\mu+\beta}=\chi_\nu$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a dominant translate of $\delta$ and take its simple
+  module. Weyl invariance gives the multiplicity.
+  To bound the squared length of a weight, move it to a dominant
+  weight $\gamma$ in the same module. Its difference from the
+  highest weight is a negative sum of positive roots, whose
+  pairing with both dominant weights is nonpositive.
+  If $\mu+\beta=w\nu$, the root difference $\beta-\delta$
+  puts $w$ in the common integral reflection group. Unless
+  $w\nu=\nu$, the strict pairing test gives
+  $\|\beta\|^2>\|\delta\|^2$, a contradiction. Here squared
+  lengths use the averaged semidefinite pairing.
+\end{proof}
+
+\begin{corollary}[A single projected tensor]
+  \label{cor:av_single_projection}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.extremal_input, BMSZ.Counting.Continuation.AV.Tensors.isolated_projection, BMSZ.Counting.Continuation.AV.RealProducts.simple_or_zero_of_verma}
+  \leanok
+  \uses{thm:av_isolating,lem:av_corner,lem:av_onto}
+  A fixed finite representation, depending only on the two
+  points, computes translation by projection on every coherent
+  family. In each Verma flag with the prescribed shifts the
+  target filter leaves a single translated Verma factor.
+  Under the Verma filtration, finite endomorphism and kernel
+  hypotheses the real simple class therefore specializes to
+  a simple class or zero.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use the isolated weight in the defining tensor equation
+  and in the list of shifts. In the real case take an
+  integrated representative with the same weights, and apply
+  the corner argument to this representative.
+\end{proof}
+
+\begin{lemma}[Positive changes of regular simple basis]
+  \label{lem:av_change_regular}
+  \lean{BMSZ.Counting.Continuation.AV.Genuine.same_coordinate, BMSZ.Counting.Continuation.AV.Genuine.same_basis, BMSZ.Counting.Continuation.AV.Products.positive_value, BMSZ.Counting.Continuation.AV.Standards.positive_translation}
+  \leanok
+  \uses{lem:av_positive,lem:av_corner,thm:av_simple_families}
+  A tensor isolating a dominant target from a regular dominant
+  source preserves genuine classes after projection. With
+  isolation in both directions the regular simple bases differ
+  by a permutation. A common list of standards with nonzero
+  heads in the first basis and rank triangular support in the
+  second forces the permutation to be the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Tensor products have nonnegative integral multiplicities and
+  the projection deletes simple classes outside the specified
+  central block. Use coherence to identify the composite with
+  evaluation at the target. At a regular target evaluation
+  identifies the lifted basis with simple classes.
+  The two positive changes of basis preserve the indecomposable
+  elements of the integral cone. If $i$ goes to $j$, the nonzero
+  head at $i$ gives a nonzero $j$-coordinate in the $i$-th
+  standard. Thus $j=i$ or the rank strictly increases. Descending
+  induction on the finite set of ranks fixes every label.
+\end{proof}
+
+\begin{theorem}[Regular translation and (3.5)]
+  \label{thm:av_regular_translation}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.same_of_isolating, BMSZ.Counting.Continuation.AV.Standards.mult_of_isolating, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_of_isolating, BMSZ.Counting.Continuation.AV.Standards.regular_translation, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_full, BMSZ.Counting.Continuation.AV.Standards.unique_3_5_full, BMSZ.Counting.Continuation.AV.Standards.direct_full}
+  \leanok
+  \uses{lem:av_change_regular,thm:av_isolating,thm:av_centre_theorem,thm:av_root_geometry,thm:av_highest_full}
+  The direct Verma multiplicities coincide for all pairs
+  of regular dominant parameters differing by an integral
+  weight. The simple family at one regular dominant point
+  evaluates to the corresponding simple at every other, and
+  is uniquely determined by those evaluations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the Verma families as common standards. Composition
+  series supply a head at the first parameter and strict rank
+  growth after the head at the second. The preceding lemma
+  therefore identifies the two bases and hence the coordinates
+  of every standard. Apply this calculation in the full group
+  of integral weights. The Weyl group preserves this group by
+  its signed action on the coroots. The category and tensor
+  products exist by the earlier results, and finite highest
+  weight modules give orbit characters, central separation
+  and the required isolating tensors.
+\end{proof}
