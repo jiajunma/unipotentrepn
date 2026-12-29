@@ -3380,6 +3380,16 @@ import CombUnipotent.Annihilator.ProjectAway
 import CombUnipotent.Annihilator.ProjectOnto
 import CombUnipotent.Annihilator.ProjectLists
 import CombUnipotent.Annihilator.ProjectWeights
+import CombUnipotent.Annihilator.LeadingMultiset
+import CombUnipotent.Annihilator.LeadingSummand
+import CombUnipotent.Annihilator.LeadingDistinct
+import CombUnipotent.Annihilator.LowerBracket
+import CombUnipotent.Annihilator.LeadingShort
+import CombUnipotent.Annihilator.LeadingCoefficient
+import CombUnipotent.Annihilator.LeadingInjective
+import CombUnipotent.Annihilator.LowerIndependentAt
+import CombUnipotent.Annihilator.LowerEmbedding
+import CombUnipotent.Annihilator.VermaPrimitive
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix

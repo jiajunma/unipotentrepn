@@ -1977,6 +1977,53 @@
   two sums projection acts respectively by the identity and zero.
 \end{proof}
 
+\begin{lemma}[A leading term in the negative algebra]
+  \label{lem:av_leading_negative}
+  \lean{BMSZ.Counting.Continuation.AV.Word.unique_multiset, BMSZ.Counting.Continuation.AV.Word.top_summand, BMSZ.Counting.Continuation.AV.Word.below_unique, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_bracket, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_closed, BMSZ.Counting.Continuation.AV.Word.short_zero, BMSZ.Counting.Continuation.AV.Word.leading_product, BMSZ.Counting.Continuation.AV.Word.unique_coefficient, BMSZ.Counting.Continuation.AV.Word.leading_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.independent_at}
+  \leanok
+  \uses{thm:av_verma_pbw}
+  The ordered negative monomials applied to any nonzero vector of
+  a Verma module are linearly independent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A bracket of negative root vectors is zero or belongs to a
+  negative root line. Exchanging letters therefore changes a word
+  by terms of lower degree. At the top degree the basis coordinate
+  of a product is determined by addition of the two multisets.
+  In a putative relation take the highest degree part of the
+  operator and the highest degree part of the vector. Among the
+  sums of their two finite nonempty supports one occurs just once,
+  by embedding multisets into finitely supported natural functions.
+  Its coefficient is a product of two nonzero scalars.
+\end{proof}
+
+\begin{definition}[Primitive vector for shifted parameters]
+  \label{def:av_primitive_in}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.primitiveIn}
+  \leanok
+  For parameters $\nu,\mu$, ask for a nonzero vector in $M(\nu)$
+  annihilated by the defining relations of $M(\mu)$.
+\end{definition}
+
+\begin{lemma}[An embedding from a primitive vector]
+  \label{lem:av_primitive_embedding}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.embed_vector, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_primitive, BMSZ.Counting.Continuation.AV.Flag.Roots.embedding}
+  \leanok
+  \uses{def:av_primitive_in, lem:av_leading_negative, thm:av_singular_vector}
+  Every such vector defines an injective intertwiner
+  $M(\mu)\to M(\nu)$. For an ambient simple root $\alpha$
+  and positive integral $\nu(\alpha^\vee)$ such a vector exists
+  for $\mu=s_\alpha\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Factor evaluation on the primitive vector through the cyclic
+  presentation. The spanning monomials map to an independent
+  family by Lemma~\ref{lem:av_leading_negative}. For a simple
+  root use the indicated power of the negative root vector.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
