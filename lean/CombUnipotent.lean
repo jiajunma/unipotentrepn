@@ -502,6 +502,11 @@ import CombUnipotent.Specht.DoubleDiagram
 import CombUnipotent.Specht.DoubleLabels
 import CombUnipotent.Specht.DoubleCount
 import CombUnipotent.CountingProof.WeightCoset
+import CombUnipotent.CountingProof.SplitUnitary
+import CombUnipotent.CountingProof.CompatibleMetric
+import CombUnipotent.CountingProof.StandardForm
+import CombUnipotent.CountingProof.SplitStable
+import CombUnipotent.CountingProof.SplitStandard
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -2594,6 +2599,10 @@ import CombUnipotent.Annihilator.Foundations
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
+import CombUnipotent.Annihilator.Scalar
+import CombUnipotent.Annihilator.Regular
+import CombUnipotent.Annihilator.RegularLeft
+import CombUnipotent.Annihilator.Dominance
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5069,3 +5078,8 @@ import CombUnipotent.Analysis.HeisenbergJacobiSmooth
 import CombUnipotent.Analysis.NativeJacobi
 import CombUnipotent.Analysis.HeisenbergJacobiTransport
 import CombUnipotent.Analysis.NativeJacobiExtension
+import CombUnipotent.Orbit.ParabolicDiagonal
+import CombUnipotent.Orbit.ParabolicCornerOrbit
+import CombUnipotent.Orbit.ParabolicLift
+import CombUnipotent.Orbit.ParabolicLevi
+import CombUnipotent.Orbit.ParabolicFixed

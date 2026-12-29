@@ -225,6 +225,89 @@ string. In the transposed diagram $\mu$ it is a column.
   coordinates are odd so the last entry, if present, is nonzero.
 \end{proof}
 
+\section{Split standard spaces}
+
+\begin{definition}[Counting \S6.1 and Definition 6.7]
+  \label{def:standard_split}
+  \lean{BMSZ.Counting.Standard.LinearData, BMSZ.Counting.Standard.UnitaryData, BMSZ.Counting.Standard.FormSpace, BMSZ.Counting.Standard.PairedList, BMSZ.Counting.Standard.Volume, BMSZ.Counting.Standard.ClassicalData, BMSZ.Counting.Standard.Space}
+  \lean{BMSZ.Counting.Standard.HermitianSplit, BMSZ.Counting.Standard.FormSpace.HalfPlane, BMSZ.Counting.Standard.FormSpace.Split, BMSZ.Counting.Standard.Split}
+  \leanok
+  \uses{lem:coset, prop:top_pairing}
+  Let $V$ be a finite-dimensional complex vector space. For
+  $A^{\mathbb R},A^{\mathbb H}$ take a conjugate-linear $J$ with
+  $J^2=1,-1$, respectively. For $A,\widetilde A$ take a
+  nondegenerate Hermitian form, linear in the first variable.
+  For the other six labels take a nondegenerate bilinear form
+  $B$ and $J$ with $B(Jx,Jy)=\overline{B(x,y)}$.
+  The form is symmetric for $B,D,D^*$ and alternating otherwise.
+  The square of $J$ is $-1$ for $C^*,D^*$ and $1$ otherwise.
+  A symmetric form also carries a normalized top wedge.
+  We represent it by a basis with the corrected reverse pairing
+  in (6.4), the successive pairs $(i u_j,J u_j)$ in (6.5)
+  for $D^*$, and the empty basis in (6.6). In particular
+  $[B]=[D]$ places no parity restriction on $\dim V$.
+
+  The two general linear cases and $C,M$ are split by definition.
+  In the unitary cases one needs a totally isotropic complex
+  subspace $X$ with $2\dim X=\dim V$. For $B,D,C^*,D^*$ one
+  needs such a subspace for $B$ with $JX=X$.
+\end{definition}
+
+\begin{lemma}[Recovering the Cartan operator]
+  \label{lem:standard_polar}
+  \lean{BMSZ.Counting.Standard.averageCore, BMSZ.Counting.Standard.average_anti, BMSZ.Counting.Standard.polar, BMSZ.Counting.Standard.symmetry, BMSZ.Counting.Standard.dot, BMSZ.Counting.Standard.dot_cases, BMSZ.Counting.Standard.sign_product}
+  \lean{BMSZ.Counting.Standard.FormSpace.phase_conj, BMSZ.Counting.Standard.FormSpace.form, BMSZ.Counting.Standard.FormSpace.nonsingular, BMSZ.Counting.Standard.FormSpace.form_J, BMSZ.Counting.Standard.FormSpace.grading, BMSZ.Counting.Standard.FormSpace.space, BMSZ.Counting.Standard.FormSpace.rowType}
+  \lean{BMSZ.Counting.Standard.FormSpace.signature, BMSZ.Counting.Standard.FormSpace.allowed, BMSZ.Counting.Standard.FormSpace.dimension, BMSZ.Counting.Standard.FormSpace.classify}
+  \leanok
+  \uses{def:standard_split, lem:polar_grading, thm:cartan_classification}
+  Write $\epsilon$ for the symmetry sign of $B$ and put
+  $d=\epsilon J^2$ as a scalar. With $c=1$ for $d=1$ and
+  $c=i$ for $d=-1$, the Hermitian form $H(x,y)=cB(x,Jy)$
+  has inertia indices equal to the dimensions of the two
+  grades of a compatible Cartan operator on $V$. For fixed
+  signs these indices classify $(B,J)$ before choosing a top wedge.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any positive coordinate metric $g$ use
+  $g(x,y)+g(Jy,Jx)$. Its two terms exchange under $J$
+  and conjugation. The identities on $B$ give
+  $H(Jx,Jy)=d\overline{H(x,y)}$. Surjectivity of $J$
+  gives nondegeneracy. Apply Lemma~\ref{lem:polar_grading}
+  and multiply its involution by $c$. The resulting $L$
+  extends the original $B,J$. The degree-zero primitive form
+  is $H$, so its indices give the grading signature.
+  Apply Theorem~\ref{thm:cartan_classification} and forget $L$.
+\end{proof}
+
+\begin{proposition}[Split test on the given space]
+  \label{prop:standard_split}
+  \lean{BMSZ.Counting.Standard.reverseForm, BMSZ.Counting.Standard.hermitianSplit_iff, BMSZ.Counting.Standard.FormSpace.halfPlane_iff, BMSZ.Counting.Standard.FormSpace.split_iff_plane}
+  \lean{BMSZ.Counting.Standard.FormSpace.split_iff, BMSZ.Counting.Standard.FormSpace.dstar_iff, BMSZ.Counting.Standard.FormSpace.split_of_zero, BMSZ.Counting.Standard.SplitTest, BMSZ.Counting.Standard.split_iff_test, BMSZ.Counting.Standard.split_zero}
+  \leanok
+  \uses{lem:standard_polar, lem:uc_regular, prop:split_6_6}
+  In $A,\widetilde A,B,D,C^*$ the criterion is $p=q$
+  for the two inertia indices. For $D^*$ it is $4\mid\dim V$.
+  In $C,M$ a $J$-stable totally isotropic subspace of half
+  the dimension always exists. This accounts for every
+  orientation and includes dimension zero.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In a unitary space a null plane meets each definite summand
+  trivially, so its dimension is at most both indices.
+  Conversely, for equal indices reverse the sign on the
+  negative summand. The graph of an isometry from the positive
+  summand to this space is the required plane.
+  For a bilinear form, use Lemma~\ref{lem:standard_polar}.
+  A half-dimensional stable null plane is maximal. Conversely
+  Proposition~\ref{prop:split_6_6} applied to a maximal plane
+  gives exactly $p=q$ with $p$ even in the quaternionic cases.
+  For $C^*$ both indices are already even. For $D^*$ the
+  indices agree, so the remaining condition is divisibility
+  of $p+q$ by four. For $C,M$ the indices agree automatically.
+\end{proof}
+
 \section{Substitution in the diagonal count}
 
 \begin{proposition}[The full string spectrum in (8.4)--(8.9)]
