@@ -2332,6 +2332,16 @@ import CombUnipotent.Theory.JAMSUnitaryPhase
 import CombUnipotent.Theory.JAMSUnitaryProjection
 import CombUnipotent.Theory.JAMSUnitarySpans
 import CombUnipotent.Theory.JAMSWeakDerivative
+import CombUnipotent.Theory.JAMSClassicalCoordinates
+import CombUnipotent.Theory.JAMSClassicalEntries
+import CombUnipotent.Theory.JAMSClassicalIdeals
+import CombUnipotent.Theory.JAMSDiagonalCartan
+import CombUnipotent.Theory.JAMSDiagonalElements
+import CombUnipotent.Theory.JAMSDiagonalModel
+import CombUnipotent.Theory.JAMSGramProducts
+import CombUnipotent.Theory.JAMSMatrixRadical
+import CombUnipotent.Theory.JAMSReflectedEntries
+import CombUnipotent.Theory.JAMSReflectedSigns
 import CombUnipotent.Theory.JAMSLinearStrings
 import CombUnipotent.Theory.JAMSLinearWeyl
 import CombUnipotent.Theory.JAMSOrbitDifferentiation
