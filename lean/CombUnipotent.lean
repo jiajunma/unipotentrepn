@@ -2503,6 +2503,7 @@ import CombUnipotent.Theory.GoodTowerTensor
 import CombUnipotent.Theory.GoodTowerTwist
 import CombUnipotent.Theory.InductionCartanMatch
 import CombUnipotent.Theory.InductionCartanPull
+import CombUnipotent.Theory.ActionPullback
 import CombUnipotent.Theory.InductionCoherent
 import CombUnipotent.Theory.InductionWallSquare
 import CombUnipotent.Analysis.IntegralCycleFamilyWeakActual
@@ -3575,6 +3576,13 @@ import CombUnipotent.Annihilator.LayerPullSeries
 import CombUnipotent.Annihilator.WallCoroot
 import CombUnipotent.Annihilator.WallRootStep
 import CombUnipotent.Annihilator.WallInclusion
+import CombUnipotent.Annihilator.SingularMatrix
+import CombUnipotent.Annihilator.TestingColumns
+import CombUnipotent.Annihilator.DualColumns
+import CombUnipotent.Annihilator.DependentSpecialization
+import CombUnipotent.Annihilator.PolynomialTuple
+import CombUnipotent.Annihilator.DependentOfKernel
+import CombUnipotent.Annihilator.KernelOfDependent
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
@@ -7059,6 +7067,8 @@ import CombUnipotent.Howe.TaylorDilation
 import CombUnipotent.Howe.TaylorExistence
 import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
+import CombUnipotent.Howe.RealModel
+import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.Registered
 import CombUnipotent.Howe.AdmissibleSource
@@ -7211,6 +7221,7 @@ import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
+import CombUnipotent.AC.TensorPrincipal
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo
