@@ -11,6 +11,14 @@ namespace BMSZ.Counting.Analytic
 open LieModule Module Filter Topology
 open scoped Real
 
+theorem tower_compatible {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
+    (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) (P : Subgroup G) [P.Normal]
+    (hP : P ≤ Subgroup.center G) (hz : IsDiscrete (P : Set G)) (hNP : N ≤ P) :
+    ExpCompatible (quotientData D N hN hd) (quotientData D P hP hz) (QuotientGroup.map N P (MonoidHom.id G) hNP) LinearMap.id := by
+  intro x
+  rfl
+
 theorem tower_surjective {G : Type*} [Group G] (N P : Subgroup G) [N.Normal] [P.Normal] (hNP : N ≤ P) :
     Function.Surjective (QuotientGroup.map N P (MonoidHom.id G) hNP) := by
   intro q
@@ -49,6 +57,18 @@ theorem tower_period_lift {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
       (h'.symm.trans ((QuotientGroup.eq_one_iff (N := P) y).mpr hy))
   · intro h
     exact ⟨periodDefect D p x, h, rfl⟩
+
+theorem tower_integral {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
+    (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) (P : Subgroup G) [P.Normal]
+    (hP : P ≤ Subgroup.center G) (hz : IsDiscrete (P : Set G)) (hNP : N ≤ P) {p x : L}
+    (hx : AnalyticallyIntegral (quotientData D N hN hd) p x) :
+    AnalyticallyIntegral (quotientData D P hP hz) p x := by
+  refine ⟨hx.1, ?_⟩
+  first
+  | exact congrArg (fun g => QuotientGroup.map N P (MonoidHom.id G) hNP g) hx.2
+  | simpa [neutralExp, quotientData, map_mul, map_inv] using
+      congrArg (fun g => QuotientGroup.map N P (MonoidHom.id G) hNP g) hx.2
 
 theorem tower_defect_group {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
