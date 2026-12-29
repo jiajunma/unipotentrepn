@@ -582,6 +582,14 @@ import CombUnipotent.CountingProof.DualExponential
 import CombUnipotent.CountingProof.DualChange
 import CombUnipotent.CountingProof.DualEquivariance
 import CombUnipotent.CountingProof.DualExistence
+import CombUnipotent.CountingProof.DualTriple
+import CombUnipotent.CountingProof.DualRows
+import CombUnipotent.CountingProof.DualSemisimple
+import CombUnipotent.CountingProof.DualScalar
+import CombUnipotent.CountingProof.DualPrincipal
+import CombUnipotent.CountingProof.DualAdjoint
+import CombUnipotent.CountingProof.AnalyticEvenness
+import CombUnipotent.CountingProof.AnalyticParity
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
