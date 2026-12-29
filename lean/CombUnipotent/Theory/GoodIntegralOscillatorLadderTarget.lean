@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodIntegralOscillatorLadderSource
 import CombUnipotent.Theory.GoodIntegralOscillatorLadderCompact
 
 /-! # Compact rotations on the residual side of the full quotient -/

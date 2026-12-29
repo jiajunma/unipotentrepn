@@ -284,3 +284,13 @@ import CombUnipotent.Homogeneous.DoubleRankSecond
 import CombUnipotent.Homogeneous.DoubleRankDeterminant
 import CombUnipotent.Homogeneous.DoubleRankSectors
 import CombUnipotent.Homogeneous.DoubleRankFirstStatement
+import CombUnipotent.Homogeneous.DoubleRankRoute
+import CombUnipotent.Homogeneous.DoubleRankNaive
+import CombUnipotent.Homogeneous.DoubleRankCut
+import CombUnipotent.Homogeneous.DoubleRankCoordinate
+import CombUnipotent.Homogeneous.DoubleRankPair
+import CombUnipotent.Homogeneous.DoubleRankCount
+import CombUnipotent.Homogeneous.DoubleRankSignatures
+import CombUnipotent.Homogeneous.DoubleRankSupport
+import CombUnipotent.Homogeneous.DoubleRankIncidence
+import CombUnipotent.Homogeneous.DoubleRankCoefficients
