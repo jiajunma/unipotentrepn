@@ -50,11 +50,11 @@ def packet : GoodPacket g.rows.plan C :=
 def lift := g.packet.lift h z
 
 theorem realized : Realized h z (g.lift h z) :=
-  g.packet.realized (g.tower.source (LocalAssumptions.howeBilinear (D := D))) h z
+  g.packet.realized g.tower.source h z
 
 theorem theorem_3_16 (a : Full D (C.Unip xs s z) xs s z) :
     C.Classification xs s z (g.lift h z) (GoodPacket.prediction h z) :=
-  g.packet.theorem_3_16 h z (g.tower.source (LocalAssumptions.howeBilinear (D := D))) a
+  g.packet.theorem_3_16 h z g.tower.source a
 
 theorem theorem_2_4 (a : Full D (C.Unip xs s z) xs s z) :
     Function.Bijective (g.lift h z) :=

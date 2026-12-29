@@ -15,21 +15,21 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open WavefrontRow.Incidence.Germs
 open WavefrontRow.Incidence.Germs.Column
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-    (c : CycleDataAt b t h) (w : ClassicalAt b t h)
+    (c : CycleDataAt b hAtlas t h) (w : ClassicalAt b hAtlas t h)
 
-abbrev flagGerms := germEntries b t h c (ordinaryTests b t h w).tests
+abbrev flagGerms := germEntries b hAtlas t h c (ordinaryTests b hAtlas t h w).tests
 
 /-- Both expansion lists have exactly the same indices. Local
 integrability already required for the trace supplies the cutoff bound. -/
 theorem flag_expansions_iff
-    (hc : ∀ Q ∈ charactersAt b t h (ordinaryTests b t h w), Q.Valid) :
-    (∀ R ∈ flagGerms b t h c w, R.Ordinary) ↔
-    (∀ R ∈ flagGerms b t h c w, R.Expansions) := by
+    (hc : ∀ Q ∈ charactersAt b hAtlas t h (ordinaryTests b hAtlas t h w), Q.Valid) :
+    (∀ R ∈ flagGerms b hAtlas t h c w, R.Ordinary) ↔
+    (∀ R ∈ flagGerms b hAtlas t h c w, R.Expansions) := by
   constructor
   · intro a R hR
     obtain ⟨D,e⟩ := a R hR

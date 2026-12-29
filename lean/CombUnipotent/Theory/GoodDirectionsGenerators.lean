@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodDifferentialApplication
 import CombUnipotent.Theory.GoodDirectionsLift
 
 /-! # Canonical full real Lie generators of the complex enveloping algebra -/

@@ -14,9 +14,9 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable (k : Parameter) (w : WallAt b k)
+variable (k : Parameter) (w : WallAt b hAtlas k)
 
 /-- Add one evaluation and, precisely in the disconnected case, a
 single Clifford datum. There are no general induction hypotheses. -/
@@ -26,10 +26,10 @@ def wallList : LocalData :=
     restrictions := {r | ∃ a : LocalAssumptions (core (plain b)),
       r ∈ (@w a).evaluation.indexTwo} }
 
-def onWall : Catalog (wallList b k w) M :=
-  change b (E := wallList b k w) (fun s z v ↦ AlgebraAt.group s z v)
+def onWall : Catalog (wallList b hAtlas k w) M :=
+  change b (E := wallList b hAtlas k w) (fun s z v ↦ AlgebraAt.group s z v)
 
-theorem forget_wall (z : LocalAssumptions (core (onWall b k w))) :
+theorem forget_wall (z : LocalAssumptions (core (onWall b hAtlas k w))) :
     LocalAssumptions (core (plain b)) where
   __ := z
   clifford := vacant.clifford
@@ -38,16 +38,16 @@ theorem forget_wall (z : LocalAssumptions (core (onWall b k w))) :
   geometricCut := vacant.geometricCut
 
 theorem packets_eq [a : LocalAssumptions (core (plain b))] :
-    (wallList b k w).packets = {w.evaluation.packet} := by
+    (wallList b hAtlas k w).packets = {w.evaluation.packet} := by
   ext p
   exact ⟨fun ⟨_,e⟩ ↦ e,fun e ↦ ⟨a,e⟩⟩
 
 theorem restrictions_eq [a : LocalAssumptions (core (plain b))] :
-    (wallList b k w).restrictions = w.evaluation.indexTwo := by
+    (wallList b hAtlas k w).restrictions = w.evaluation.indexTwo := by
   ext r
   exact ⟨fun ⟨_,e⟩ ↦ e,fun e ↦ ⟨a,e⟩⟩
 
-variable [a : LocalAssumptions (core (onWall b k w))]
+variable [a : LocalAssumptions (core (onWall b hAtlas k w))]
 
 /-- The new classical inputs at the wall consist of three results
 on the specified connected problem and the restriction theorem. -/
@@ -58,12 +58,12 @@ def WallTheorems [LocalAssumptions (core (plain b))] : Prop :=
 
 omit a in
 theorem wall_iff :
-    LocalAssumptions (core (onWall b k w)) ↔
-      ∃ a : LocalAssumptions (core (plain b)), letI := a; WallTheorems b k w := by
+    LocalAssumptions (core (onWall b hAtlas k w)) ↔
+      ∃ a : LocalAssumptions (core (plain b)), letI := a; WallTheorems b hAtlas k w := by
   constructor
   · intro v
-    let z := forget_wall b k w v
-    have hp : w.evaluation.packet ∈ (core (onWall b k w)).packets := ⟨z,rfl⟩
+    let z := forget_wall b hAtlas k w v
+    have hp : w.evaluation.packet ∈ (core (onWall b hAtlas k w)).packets := ⟨z,rfl⟩
     exact ⟨z,v.regularCharacters _ hp,v.familyOrder _ hp,v.geometricCut _ hp,
       fun R hR ↦ v.clifford R ⟨z,hR⟩⟩
   rintro ⟨z,u⟩
@@ -79,9 +79,9 @@ theorem wall_iff :
     exact u.2.2.1
 
 theorem at_wall :
-    (forms (onWall b k w)).Wall (registered (onWall b k w)) k := by
-  let z := forget_wall b k w a
-  exact ⟨w.cut,w.geometry,w.evaluation.problems (core (onWall b k w)) ⟨z,rfl⟩
+    (forms (onWall b hAtlas k w)).Wall (registered (onWall b hAtlas k w) hAtlas) k := by
+  let z := forget_wall b hAtlas k w a
+  exact ⟨w.cut,w.geometry,w.evaluation.problems (core (onWall b hAtlas k w)) ⟨z,rfl⟩
     (fun _ hr ↦ ⟨z,hr⟩)⟩
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

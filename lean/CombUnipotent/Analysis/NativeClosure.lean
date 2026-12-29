@@ -72,13 +72,4 @@ theorem full_casselmanWallach (a : CasselmanWallach P.source π) :
     CasselmanWallach P.target (full P.ω π) :=
   P.full_of_closure P.howeClosure a
 
-theorem howeData_closed (Q : GoodCoinvariant.Pair) (hq : Q ∈ P.howeData.howePairs) :
-    Q.Closed := by
-  rw [(P.howe_scope Q).mp hq]
-  exact P.howeClosure
-
-/-- The former registry entry needs no assumption on the other pairs in the scope. -/
-theorem registered_length {D : LocalData} (_hp : P.howePair ∈ D.howePairs) : P.ThetaLength :=
-  P.thetaLength
-
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair
