@@ -187,6 +187,11 @@ including 5040 theorems across 289 modules. It checked the complete
 blueprint tag graph, proof markers and 948 distinct Lean references
 in the analytic chapters. Declaration checks were restricted to this
 closure. Fresh kernel replay covers the targets in the receipts.
+The upstream reader changed before publication. At 8ed51f4c5706
+job 4891458 matched all 291 input files and found 10245 reachable
+library modules with none missing. Job 4891459 checked the same
+analytic closure with the amended reader and all 5321 tags across
+559 chapters. It resolved all 948 analytic declarations.
 All checks allow only the standard axioms. The results introduce no
 registered inputs. The comparison of the full reductive group and the
 general realization problem in [#20](https://github.com/jiajunma/unipotentrepn/issues/20)
