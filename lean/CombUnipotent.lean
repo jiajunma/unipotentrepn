@@ -5692,6 +5692,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.TaylorAxis
+import CombUnipotent.Howe.TaylorEstimate
+import CombUnipotent.Howe.TaylorWord
+import CombUnipotent.Howe.TaylorMonomial
+import CombUnipotent.Howe.TaylorMoments
+import CombUnipotent.Howe.TaylorKernel
+import CombUnipotent.Howe.TaylorDilation
+import CombUnipotent.Howe.TaylorExistence
+import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.Registered
