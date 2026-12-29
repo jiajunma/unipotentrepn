@@ -27,8 +27,6 @@ def BlockRanks (m n : ℕ) : Prop :=
 
 variable (h : BlockRanks A m n)
 
-include h
-
 /-- The bad factor in (6.15). -/
 def badModel : Model m (badFamily r f) (badBlock A) :=
   parityModel A (1-goodBit r f) (bad_label r f).1 h.1
@@ -40,9 +38,9 @@ def goodModel : Model n (goodFamily r f) (goodBlock A) :=
     (fun e ↦ (h.2.2 ((good_label r f).2.2.2.mp e)).2) (bit_lt r f)
 
 def badTriple : Triple (badModel A h) :=
-  blockTriple A _ (parity_stable (operators A) (1-goodBit r f)) rfl
+  blockTriple A _ (Neutral.sum_stable (operators A) (1-goodBit r f)) rfl
 
 def goodTriple : Triple (goodModel A h) :=
-  blockTriple A _ (parity_stable (operators A) (goodBit r f)) rfl
+  blockTriple A _ (Neutral.sum_stable (operators A) (goodBit r f)) rfl
 
 end BMSZ.Counting.DualGroup

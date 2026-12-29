@@ -42,9 +42,6 @@ def AC.StrictBoundary (Q : ClassicalSpace V) : Prop :=
     2 * AV.DualSpace.dim (tracePoint Q '' S) <
       AV.DualSpace.dim (tracePoint Q '' shape Q ys)
 
-class LocalAssumptions.MaximalStratum (s : Cover G Q) : Prop where
-  stratum : TopStratum s
-
 class LocalAssumptions.CartanBoundary (Q : ClassicalSpace V) : Prop where
   strict : StrictBoundary Q
 

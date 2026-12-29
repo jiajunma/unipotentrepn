@@ -89,3 +89,76 @@
   allows several support components and requires no algebraic
   irreducibility of the smooth representation.
 \end{proof}
+
+\section{The stable ideal at a good-parity stage}
+
+\begin{lemma}[The central character in JAMS Lemma 4.6]
+  \label{lem:bv_stable}
+    \lean{BMSZ.Theory.BVDual.zero_pfaffian, BMSZ.Theory.BVDual.fixed_character, BMSZ.Theory.BVDual.branches}
+  \lean{BMSZ.Theory.BVDual.stable_ideal, BMSZ.Theory.BVDual.stable_maximal}
+  \leanok
+  \uses{lem:central_pfaffian,thm:central_core}
+  Take the registered enveloping algebra with Duflo uniqueness
+  and the central parameters at a good-parity stage. The two
+  extensions of the invariant character agree. The maximal
+  stable ideal of Section 2.1 is the maximal ideal of either
+  extension, for the full isometry group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The only possible difference between the extensions is the
+  sign of the Pfaffian coordinate. For a nonempty dual input
+  in $D,D^*$ the total size is even and every row length is
+  odd. Lemma~\ref{lem:central_pfaffian} forces this coordinate
+  to vanish. The coordinate equation also gives zero for the
+  empty input and in the other types. The intersection in
+  Theorem~\ref{thm:central_core} is therefore one maximal ideal.
+\end{proof}
+
+\begin{lemma}[The orbit of Definition 4.5]
+  \label{lem:bv_component}
+    \lean{BMSZ.Theory.BVDual.dual_form, BMSZ.Theory.BVDual.row_dimension, BMSZ.Theory.BVDual.dual_partition}
+  \lean{BMSZ.Theory.BVDual.dual_size, BMSZ.Theory.BVDual.dual_orbit, BMSZ.Theory.BVDual.dual_closure}
+  \lean{BMSZ.Theory.BVDual.orthogonal_root, BMSZ.Theory.BVDual.odd_or_empty, BMSZ.Theory.BVDual.one_component}
+  \lean{BMSZ.Theory.BVDual.component_eq}
+  \leanok
+  \uses{thm:bv_diagram,thm:bv_descent,thm:special_classes,thm:ac_reduction}
+  The columns of Definition~4.5 occur on the given classical
+  space. Their full complex orbit is a single special isometry
+  group orbit. Its Zariski closure is the locus given by the
+  power rank bounds in the skew Lie algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The dimension shift gives the column sum, and the paired
+  parity rule gives the form sign and a skew representative.
+  In the orthogonal case the first two heights are strictly
+  decreasing except in dimension zero. Hence there is an odd
+  row and Theorem~\ref{thm:special_classes} applies. In
+  dimension zero there is only one operator. The symplectic
+  isometry group imposes no further condition. Now use the
+  closure criterion of Theorem~\ref{thm:ac_reduction}.
+\end{proof}
+
+\begin{corollary}[From the ideal variety to the lower bound]
+  \label{cor:bv_lower}
+    \lean{BMSZ.Theory.BVDual.rank_equations, BMSZ.Theory.BVDual.stable_contains, BMSZ.Theory.BVDual.lower_inclusion}
+  \lean{BMSZ.Theory.BVDual.dimension_lower}
+  \leanok
+  \uses{lem:bv_stable,lem:bv_component,thm:mixed_bound_orbit}
+  Assuming the variety equality of Lemma~4.6, the PBW variety
+  of the maximal stable ideal equals the power rank locus.
+  The maximal ideal for the first extension contains the
+  specified special orbit in its variety. With the orbit
+  dimension formula this gives the lower bound in
+  Theorem~\ref{thm:mixed_bound_orbit}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:bv_stable} to replace the chosen maximal
+  ideal by the stable one. Every operator with the exact ranks
+  satisfies the weak inequalities. By Lemma~\ref{lem:bv_component}
+  there is such an operator, and its whole special orbit has
+  the exact ranks. Restriction of polynomial relations now
+  gives the dimension estimate.
+\end{proof}

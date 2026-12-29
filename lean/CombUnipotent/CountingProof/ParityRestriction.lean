@@ -1,7 +1,7 @@
 import CombUnipotent.CountingProof.StringSubmodules
 import CombUnipotent.CountingProof.DualModels
 
-/-! # Stability and the three bracket identities on a parity summand
+/-! # The three bracket identities on a parity summand
 -/
 
 noncomputable section
@@ -14,30 +14,6 @@ open scoped Classical
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
-
-theorem parity_stable (A : BMSZ.Counting.Neutral.Triple V) (p : ℕ) :
-  BMSZ.Counting.Neutral.Stable A (BMSZ.Counting.Neutral.paritySum A p) := by
-  have hE : paritySum A p ≤ (paritySum A p).comap A.E := by
-    conv_lhs => unfold paritySum
-    refine iSup_le fun U => iSup_le fun h => iSup_le fun hp => ?_
-    intro x hx
-    change A.E x ∈ paritySum A p
-    have hU : U ≤ paritySum A p :=
-      le_iSup_of_le U (le_iSup_of_le h (le_iSup_of_le hp le_rfl))
-    exact hU (h.raise x hx)
-  have hF : paritySum A p ≤ (paritySum A p).comap A.F := by
-    conv_lhs => unfold paritySum
-    refine iSup_le fun U => iSup_le fun h => iSup_le fun hp => ?_
-    intro x hx
-    change A.F x ∈ paritySum A p
-    have hU : U ≤ paritySum A p :=
-      le_iSup_of_le U (le_iSup_of_le h (le_iSup_of_le hp le_rfl))
-    exact hU (h.lower x hx)
-  constructor
-  · intro x hx
-    exact hE hx
-  · intro x hx
-    exact hF hx
 
 theorem skew_restrict (B : LinearMap.BilinForm ℂ V) (U : Submodule ℂ V) (H : End ℂ V) (hH : B.IsSkewAdjoint H) (h : ∀ x ∈ U, H x ∈ U) :
   (B.restrict U).IsSkewAdjoint (H.restrict h) := by
