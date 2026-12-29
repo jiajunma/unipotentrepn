@@ -1,0 +1,109 @@
+# Project instructions
+
+## Language
+
+Write all GitHub issues and project documentation in English. This includes
+issue titles, bodies, checklists, priority descriptions, progress notes,
+the blueprint, the paper concordance, correction notes, and Lean doc comments.
+Preserve mathematical notation, source identifiers, and links. Use the
+user's preferred language for conversation.
+
+## Proof work
+
+- Check statements against the corrected papers. Use the published JAMS
+  version of Construction and Unitarity and v4 of Counting and Reduction.
+  Specify the admissible range and all hypotheses in each Lean statement.
+- Distinguish proved results, conditional deductions, formal statements,
+  and open questions. State external theorems explicitly in Lean and identify
+  their scope in the blueprint. Use `LocalAssumptions` for registered inputs.
+- Use Lean for mathematical code and verification. Keep the proof, blueprint,
+  paper index and GitHub issue in sync.
+- Check the current upstream `main` of
+  [Lean 4 Skills](https://github.com/cameronfreer/lean4-skills/tree/main)
+  and use `lean4:lean4` before editing Lean.
+- Verify each milestone, merge it into `main`, and push it. Report the
+  result, checks, remaining gaps, and next step to the user immediately.
+  Keep issues open until all parts of their corrected statements are covered.
+
+## XMU execution
+
+On a configured checkout, read the site supplement in
+`$(git rev-parse --git-path info/AGENTS-hpc.md)` if present. It gives local
+commands, allocation details, and the restrictions on delegated work.
+
+Use the login node for editing, synchronization, cache preparation, and job
+submission. Run Lean, the language server, Lake, kernel replays, and substantial
+tests on Slurm CPU nodes. Follow the local site instructions for the allocation,
+cost rules, and authorized network access. Compute jobs must use local toolchains
+and caches. Clear all proxy variables in the job environment.
+
+Use the shared `lean4hpc` installation for dependency planning, batch verification,
+and final review. Read its skill and the operational and portable references first.
+Check the queue, reuse compatible workers, and avoid concurrent writes to a Lake
+build tree. Inspect downstream uses before changing shared declarations.
+Do not resubmit pending work. Run these commands from the repository root with
+the appropriate modules and local target files.
+
+```sh
+H="$HOME/.local/bin/lean4hpc"
+squeue -u "$USER" -o '%i %j %t %R %Z'
+"$H" -P lean diagnose
+"$H" -P lean status
+"$H" -P lean coverage CombUnipotent --strict
+"$H" -P lean impact CombUnipotent CombUnipotent.Analysis.Joint
+"$H" -P lean locate CombUnipotent BMSZ.Analysis.mixed_bound
+"$H" -P lean plan lean/hpc/integrals.json
+"$H" -P lean run lean/hpc/integrals.json --fresh
+"$H" -P lean stats --limit 5
+sacct -j "$JOB" -o JobID,State,ExitCode,Elapsed
+"$H" -P lean result "$ID" --fresh
+```
+
+- Review the declaration locations suggested by `impact` and `locate`.
+  Preserve any reviewed statement specifications. Check named instances
+  with `kind` set to `instance`. Inspect `evidence.kind` for the actual
+  declaration type and `projection_of` for projection proofs.
+- Use `field-paths` to inspect registered inputs on a CPU node. Review the
+  theorem statements and model data independently of the dependency paths.
+  A missing field path does not settle whether an assumption is needed.
+- Run strict coverage before library-wide verification. Plans include local
+  changes. Check additional roots in independent copies and confirm the
+  modules that Lean actually loaded. A target batch covers only its own list.
+- Use fully qualified names and group targets by owning module. The local
+  `lean/hpc` manifests cover foundation results, integral estimates, corrections,
+  parameter ranges, matrix heights, coefficient bounds, continuity, and
+  registered inputs. Use `blueprint` with `--specs` for reviewed statements.
+  The name filter `--exclude-index` does not detect a change in a declaration.
+- Use `run` for automatic submission and worker reuse. The default request
+  uses one node, four cores, fifteen minutes and a sixty-second idle timeout.
+  Resume an interrupted queue with `submit` only after confirming that the
+  previous worker has exited. Check the job log, accounting record, exit code,
+  request identifier, source revision, declarations and axioms.
+- During development a shared dependency cache is useful. For the final
+  review use `--fresh` on both `run` and `result`. Check `build_cache.hit`
+  separately from `replay.cache_hit`. Every final replay must be fresh.
+  Wait for the original job to exit on `job-unconfirmed`.
+- If several contributors are editing shared inputs, use `freeze`, then run
+  on the returned project and target file. Use `result ID --fresh --compare-with`
+  against the working tree and inspect any changes. State which snapshot passed.
+- Single-file CPU jobs may use `lean-cpu check File.lean` in `lean/` and
+  `lean-cpu build +CombUnipotent.Module:olean` for dependencies. Inspect
+  `--dry-run` first. Use the project batch procedure for large rebuilds.
+  Keep legacy and shared request identifiers separate.
+- Implement general scheduling improvements in the shared `lean4hpc` project.
+  Update documentation and tests and check compatibility in another workspace.
+
+## Delegated reviews
+
+Follow the machine-specific instructions for authorized `codex-slurm` work.
+Read its skill, check `doctor` and the queue, and use `plan`, `submit`,
+`status` and `result`. Keep the same budget group for related work. Only use
+the CPU partition and the authorized external model service. Keep credentials
+out of logs. Do not launch local models or additional clients on the login node.
+
+For shared reviews, give the children only reviewed, read-only attachments.
+Record the actual number of replies, attachment reads and peak concurrency.
+Verify `external_turn_completed` and `children_with_reply`. For an exact
+single-child quotation check `child_matches_answer` too. Review the attachment
+scope and hashes. Use `--compare-with` and the original relative paths for
+historical snapshots. Verify all mathematical drafts independently with Lean.
