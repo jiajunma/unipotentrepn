@@ -3043,6 +3043,19 @@ import CombUnipotent.Annihilator.GeneratorBasis
 import CombUnipotent.Annihilator.FiniteWords
 import CombUnipotent.Annihilator.VermaProper
 import CombUnipotent.Annihilator.HighestBasis
+import CombUnipotent.Annihilator.WeightCeiling
+import CombUnipotent.Annihilator.WeylWeightBound
+import CombUnipotent.Annihilator.RootStringStep
+import CombUnipotent.Annihilator.RootStringWeight
+import CombUnipotent.Annihilator.RootStringTop
+import CombUnipotent.Annihilator.RootStringFull
+import CombUnipotent.Annihilator.StringStability
+import CombUnipotent.Annihilator.ReverseString
+import CombUnipotent.Annihilator.RootNilpotent
+import CombUnipotent.Annihilator.SimpleLowering
+import CombUnipotent.Annihilator.SimpleCyclic
+import CombUnipotent.Annihilator.NilpotentVector
+import CombUnipotent.Annihilator.GeneratedOrbits
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -3099,6 +3112,8 @@ import CombUnipotent.Annihilator.BorelTail
 import CombUnipotent.Annihilator.AbsoluteNumerator
 import CombUnipotent.Annihilator.VermaTransport
 import CombUnipotent.Annihilator.GeneralSeries
+import CombUnipotent.Annihilator.TensorMultiplicity
+import CombUnipotent.Annihilator.VermaCoherence
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -6179,6 +6194,7 @@ import CombUnipotent.AC.PBWPower
 import CombUnipotent.AC.WitnessDimension
 import CombUnipotent.AC.TranslateUnion
 import CombUnipotent.AC.FiniteTwists
+import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
