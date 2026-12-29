@@ -10,6 +10,7 @@ are three different measures of progress.
 
 | Issue | State | Verified scope and outstanding work |
 |---|---|---|
+| [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | Statement and reduction checked | [JAMS Theorem 2.1](../../CombUnipotent/Theory/JAMSUnitarity.lean) has no registration parameter. JAM1–JAM3 cover its matrix and ideal definitions and both equivalences. The independent import audit (4892137) also checked that the [unfinished proof](../../Drafts/JAMS21.lean) has exactly this type. Only the draft uses `sorryAx`. The ideal comparison (#313), linear (#320), unitary (#321) and classical proofs (#322) remain open under #19. |
 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The [full matrix and product criteria](../src/chapters/analytic_products.tex) include discrete central quotients. Uniform realization for connected complex reductive groups and the other background statements remain open. |
 | [#97](https://github.com/jiajunma/unipotentrepn/issues/97) | Proved at the specified scope | [Independence](../../CombUnipotent/Analytic/Independent.lean), ordinary evenness and the [faithful converse](../../CombUnipotent/Analytic/Consequences.lean) for represented orbits, including the zero triple. |
 | [#107](https://github.com/jiajunma/unipotentrepn/issues/107) | Proved at the specified scope | [Principal centrality](../../CombUnipotent/Analytic/Criterion.lean) from generating root spaces. [Invariance](../../CombUnipotent/Analytic/OrbitCriteria.lean) assumes a compatible pair preserving the principal orbit. |
@@ -111,6 +112,15 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+At 40c060faaf, JAM1–JAM3 check the [independent statement](../src/chapters/main_theorem.tex)
+of JAMS Theorem 2.1. All four modules had fresh kernel replays and all
+40 declarations use at most `propext`, `Classical.choice` and `Quot.sound`.
+Job 4892137 checked that the import closure contains none of `LocalData`,
+`LocalAssumptions`, the packet row or the representative table. It printed the
+full group, action and orbit binders and checked the explicit invariant form.
+Its separate check of the unfinished proof reported three holes and confirmed
+`sorryAx` in that proof. No draft appears in the replay ledger.
 
 GA1b through GA7 cover 100 theorems, 15 definitions and two structural
 types. The scoped reader and axiom audit at 19a6186c2e checked the new
@@ -518,6 +528,9 @@ kind, statement specification, projection owner, type hash and axioms.
 | R191 | da610ce4 | 9 | 22 | A visible residual orbit and the two-shape support estimate imply the full inclusion. Only the estimate is required for the regular transfer and measured weak sum, even when the top class vanishes. Explicit assumptions include the frame bound, two characters, separate limits and bounded Schmid–Vilonen. All 20 theorems are free of registration fields. Fresh 4891695 / `e8fd317cfeb24d51a43f87ac1c269bc8`. |
 | R192 | e15e0a83 | 9 | 24 | Intrinsic image traces, independence of the probe family, vector convolution and the exact equivalence on actual Levi and section charts. No registration fields. The existence and trace values of Harish-Chandra densities remain external in #290. Fresh 4891800 / `3835921439194bc487e2223ad7f10c47`. |
 | R193 | 11993ac2 | 7 | 18 | Strictly positive real and integer weights recover both full comparisons in (10.3)–(10.7) given the upper bounds and one scalar lower estimate. Fresh 4891896 / `6d0b270ec0b64758ab691bd562ea97ca`. |
+| JAM1 | 40c060faaf | 1 | 12 | The three complex matrix families, upper triangular Verma ideal, invariant center and proper maximal stable ideal test. Fresh, job 4892046, request `50d625987b35487d81475c9104c9ff51`. |
+| JAM2 | 40c060faaf | 1 | 7 | The derived action along real subgroups and the smooth moderate-growth and compact-finite length tests in type A. Fresh, job 4892046, request `8bc9abf019874f2889025149f790f03d`. |
+| JAM3 | 40c060faaf | 2 | 21 | Table 2.1, special actions, the closed proposition, the split by real form and the invariant form equivalence. The three unitarity obligations are open. Fresh, job 4892046, request `f7047db14ca240748c25425c5705bb18`. |
 | AV1 | 79cfaa3530 | 13 | 183 | Definitions 3.1 and 3.2, the simple basis model, PBW varieties, matrix, coefficient and orbit tests. Four projections concern #22–#25 and are inputs. Request 466bf1882c5d45ffb5c01dca422784ae, job 4882975. |
 | AV2 | 4420886338 | 4 | 35 | Simple quotients, adjoint exponentials and primitivity. Four matches with the AV1 specifications. Recheck Foundations after replacing three fields by proofs. The remaining projection is #25. Request 3c2d2935074742378291f65d7c8751d9, job 4883135. |
 | AV3 | 99dc8ea1f8 | 5 | 47 | Comparison, graded images, matrix entries and the tensor estimate of #25. Rechecked Foundations without an assumption for tensor symbols. All three named specifications matched. Fresh CPU job 4883300, request b7d93f332a6845fe8396cf12a146ad24. |
