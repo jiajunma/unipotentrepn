@@ -1328,6 +1328,7 @@ import CombUnipotent.Cayley.Coincidence
 import CombUnipotent.Cayley.Transport
 import CombUnipotent.Cayley.Realize
 import CombUnipotent.Cayley.Action
+import CombUnipotent.Analytic.OrbitCriteria
 import CombUnipotent.Cayley.Primitive
 import CombUnipotent.Cayley.Project
 import CombUnipotent.Cayley.Difference
