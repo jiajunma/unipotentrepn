@@ -22,6 +22,17 @@ theorem integral_sum_fixed (g : R.integralGroup z) :
   rw [map_sum]
   exact (Equiv.sum_comp (Equiv.mulLeft g) (fun w : R.integralGroup z ↦ w.val.val z))
 
+theorem orbit_direction_mem :
+  R.orbitDirection z ∈ R.rootLattice := by
+  unfold orbitDirection
+  have h : (∑ _w : R.integralGroup z, z) = Fintype.card (R.integralGroup z) • z := by
+    rw [Finset.sum_const, Finset.card_univ]
+  rw [← h, ← Finset.sum_sub_distrib]
+  apply R.rootLattice.sum_mem
+  intro w _
+  rw [← neg_sub]
+  exact R.rootLattice.neg_mem (R.fullWeights.root.integral_le z w.prop)
+
 theorem orbit_direction_pair (a : R.positive) (ha : R.integral z a.val) :
   R.orbitDirection z (R.coroot a.val) =
        (Fintype.card (R.integralGroup z) : ℂ) * z (R.coroot a.val) := by
