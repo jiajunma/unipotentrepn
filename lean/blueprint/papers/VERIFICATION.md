@@ -1126,6 +1126,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS7 | 60cea0057d | 6 | 18 | Proved rationality for the full compact cover is stable and inherited at the origin. Both iterated fibres thus have the same support and class inside the rational domain. The geometric cycle reading remains. Job 4894321, independent source check 4894419 and ledger 4894429. |
 | RS8 | 0a1f0042d1 | 7 | 19 | The integral full-stabilizer cycle reads the common supported class on each partition bound. This step assumes the common class and a bound on one module. Fresh jobs 4894321 and 4894489, paired sources 4894524 and ledger 4894801. |
 | RS9 | d9c3201ba1 | 5 | 9 | Under a nilpotent bound at the ordinary origin the two specializations agree on support and each integral mixed top class. Uses a surjective compact cover. Fresh job 4894489, paired sources 4894682 and ledger 4894803. |
+| RS10 | b3f60356b7 | 6 | 12 | Projection to each full stabilizer reads all the ideal layers, including the nonreduced contribution. Joint detection applies to the integral mixed class. Fresh job 4894489, paired sources 4894791 and ledger 4894799. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
