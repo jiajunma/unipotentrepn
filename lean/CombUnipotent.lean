@@ -2338,6 +2338,10 @@ import CombUnipotent.Theory.JAMSColumnsLinear
 import CombUnipotent.Theory.JAMSDifferentialExt
 import CombUnipotent.Theory.JAMSDifferentialUnique
 import CombUnipotent.Theory.JAMSAdaptedTest
+import CombUnipotent.Theory.JAMSColumnCoordinates
+import CombUnipotent.Theory.JAMSColumnIdentities
+import CombUnipotent.Theory.JAMSColumnSkew
+import CombUnipotent.Theory.JAMSCoordinatesLie
 import CombUnipotent.Theory.JAMSBasisTransition
 import CombUnipotent.Theory.JAMSChangeAction
 import CombUnipotent.Theory.JAMSChangeIdentities
