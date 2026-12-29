@@ -73,7 +73,7 @@ applies the result to both inputs of the pairing. The
 
 ## External proof obligations for the Rallis decomposition
 
-The [ordinary Howe inputs](HOWE.md) are tracked in [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and [#27](https://github.com/jiajunma/unipotentrepn/issues/27). Character independence on the doubled group is a separate hypothesis in [the comparison](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean).
+[JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) applies the proved [closure theorem](../../CombUnipotent/Analysis/NativeClosure.lean) to all scalar sources. The [bilinear Howe theorem](HOWE.md) in [#27](https://github.com/jiajunma/unipotentrepn/issues/27) remains an input in 7.9 and 7.12 at positive dimension. Character independence on the doubled group is a separate hypothesis in [the comparison](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean).
 
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|

@@ -86,19 +86,21 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.HarishChandra.stable_line, BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.part, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.chains}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.open_quotient_frechet, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.smooth_quotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.smooth_simple_quotients}
   \leanok
-  \uses{def:native_category,def:native_howe,lem:native_linear,lem:native_admissible}
+  \uses{def:native_category,thm:theta_closure,lem:native_linear,lem:native_admissible}
   The trivial line is Casselman--Wallach. The scalar full quotient is
   the coinvariant object of the ordinary normalized pair on the
-  matrix source. Closure under full lifting for this pair implies
-  compact admissibility and both chain conditions on closed
-  invariant subspaces. Every open Hausdorff quotient in the smooth
+  matrix source. This quotient is Casselman--Wallach, with compact
+  admissibility and both chain conditions on closed invariant
+  subspaces. Every open Hausdorff quotient in the smooth
   category belongs to the same category.
 \end{lemma}
 \begin{proof}
   \leanok
   Surjectivity of the covering projection identifies the two spans
   of differences before taking closures. Tensoring by the trivial
-  line is the identity on the Schwartz space. Intersect a closed
+  line is the identity on the Schwartz space. Apply
+  Theorem~\ref{thm:theta_closure} to this presentation.
+  Intersect a closed
   invariant subspace with the compact finite vectors. Weak
   derivatives preserve the subspace by separation in the quotient,
   and compact approximation recovers it by closure. Thus strict
@@ -115,10 +117,10 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_simple, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_simple_unitary}
   \leanok
   \uses{lem:native_rallis_full,lem:native_rallis_columns,prop:gi_rallis_haar,thm:gi_rallis_unitary}
-  Assume closure under full lifting and bilinear Howe duality on
-  the specified ordinary pair when $|S|>0$. Each full scalar lift
+  Assume bilinear Howe duality on the specified ordinary pair
+  when $|S|>0$. Each full scalar lift
   in the two lists is nonzero, irreducible and unitarizable with
-  its Haar form. The term $|S|=0$ needs neither hypothesis.
+  its Haar form. The term $|S|=0$ is unconditional.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -138,27 +140,29 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_summand}
   \lean{BMSZ.Analysis.QuotientDual.PairedEquiv.of_right_quotients, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_paired}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.ScalarComparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_comparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_exists}
-  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.lemma_7_10}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_comparison_all, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.lemma_7_10}
   \leanok
   \uses{lem:native_rallis_columns,lem:native_rallis_full,prop:gi_rallis_haar,prop:native_double}
   The trivial line is overconvergent on every listed matrix
   source. A scalar matrix integral $I$ with positive vacuum
-  coefficient exists. For every such integral, compact admissibility
-  of the full quotient implies that the canonical map from the
-  full lift to the integral lift is a topological isomorphism.
+  coefficient exists. For every extension of the prescribed integral,
+  the canonical map from the full lift to the integral lift is a
+  topological isomorphism.
   On the left it sends $[x]$ to $[1\otimes x]$, and on the
   conjugate it sends $\overline{[\bar y]}$ to $[1\otimes y]$ in
   the right quotient. The two maps preserve the bilinear pairing
-  and intertwine the large group. In the registered version only
-  closure under full lifting is used for positive source dimension.
+  and intertwine the large group. This covers all upper terms
+  and the smaller terms of size $k-2$, including zero.
 \end{theorem}
 \begin{proof}
   \leanok
   Apply the strict numerical margin to the exponent $-\nu_{[S]}$.
   The completed tensor unit and the pushforward of Haar measure give
   $I(1\otimes x,1\otimes y)=H([\bar y],[x])$ for the Haar form
-  $H$. Its radical on representatives is the closed difference
-  space by the admissible kernel theorem. This identifies the
+  $H$. Lemma~\ref{lem:native_rallis_full} gives compact
+  admissibility at every size. The admissible kernel theorem
+  identifies the radical on representatives with the closed
+  difference space. This identifies the
   integral projection on every class. The two open surjections
   onto the dual spaces now have equal kernels by separation of
   the pairings. Factoring them gives the second isomorphism.
@@ -182,7 +186,7 @@ of coinvariants have the Hausdorff quotient topology.
   \leanok
   \uses{lem:native_rallis_range,thm:native_rallis_simple,thm:gi_cw_admitted_comparison,prop:gi_orbital_tests}
   Fix the blocks and normalized oscillators constructed above.
-  Assume the two ordinary Howe inputs of
+  Assume the bilinear Howe hypothesis of
   Theorem~\ref{thm:native_rallis_simple} at the positive-dimensional
   sources. Assume also independence of the characters of inequivalent
   simple admissible objects on the large group, on the compact finite
@@ -222,22 +226,25 @@ of coinvariants have the Hausdorff quotient topology.
 
 \begin{lemma}[The list of inputs]
   \label{lem:native_rallis_inputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_closed}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.entry, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lowerPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.no_siegel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_mem}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.characters_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.normalizedProblem}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_agrees, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_scope, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.decomposition}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.strict}
   \leanok
-  \uses{thm:native_rallis_nine,thm:native_rallis_simple}
+  \uses{thm:native_rallis_nine,thm:native_rallis_simple,thm:theta_closure}
   Fix the two block embeddings. The local assumptions on the resulting
-  list are equivalent to closure and bilinear Howe for the upper pairs
+  list are equivalent to bilinear Howe for the upper pairs
   and the positive lower pairs, together with character independence
   on the one large group. The set of registered Siegel problems is empty.
 \end{lemma}
 \begin{proof}
   \leanok
   Use the union of the two lists, with the positivity test in the
-  second one. For the character test take the singleton of the given
+  second one. Apply Theorem~\ref{thm:theta_closure} to each
+  normalized matrix pair to supply the closure field. For the
+  character test take the singleton of the given
   large group. Trace additivity there is a theorem. The other fields
   have empty support. The lower oscillator chosen before imposing
   these conditions is the one used in the exact sequence.
@@ -261,8 +268,9 @@ of coinvariants have the Hausdorff quotient topology.
   converge on each upper term, and the reverse order uses its full
   Rallis quotient with the Haar pairing. For $C^*$ the same conclusion
   holds for each smaller term with the extra overconvergence margin,
-  including $k=2$. The direct sum or strict sequence holds on this
-  same family.
+  including $k=2$. These row comparisons need no registered input.
+  Under the hypotheses of Lemma~\ref{lem:native_rallis_inputs}
+  the direct sum or strict sequence holds on this same family.
 \end{theorem}
 \begin{proof}
   \leanok
