@@ -18,6 +18,11 @@ user's preferred language for conversation.
   their scope in the blueprint. Use `LocalAssumptions` for registered inputs.
 - Use Lean for mathematical code and verification. Keep the proof, blueprint,
   paper index and GitHub issue in sync.
+- The blueprint reader checks each statement and its proof separately.
+  For a verified result, include `\leanok` in both environments. For a
+  conditional proof, name the hypotheses in the statement and retain the
+  corresponding status in the paper index. The marker alone never discharges
+  an external input.
 - Check the current upstream `main` of
   [Lean 4 Skills](https://github.com/cameronfreer/lean4-skills/tree/main)
   and use `lean4:lean4` before editing Lean.
