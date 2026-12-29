@@ -197,6 +197,15 @@ for a simple source is equivalent to nonvanishing at that level.
 Both [composition series](../../CombUnipotent/Howe/SmoothFinite.lean) and
 multiplicity one are proved on the actual tower.
 
+[Strict projections](../../CombUnipotent/Howe/ClosedImages.lean) give the
+[reverse direction and graph bijection](../../CombUnipotent/Howe/SmoothDuality.lean)
+on the occurring labels. [All seven scoped inputs](../../CombUnipotent/Howe/SmoothScope.lean)
+are verified for the native smooth categories, the normalized pairs
+and the towers they define. For [#154](https://github.com/jiajunma/unipotentrepn/issues/154)
+the [two signs](../../CombUnipotent/Howe/SmoothCharacters.lean) have the
+compact values prescribed in (3.16). The [initial lines](../../CombUnipotent/Howe/SmoothLine.lean)
+are simple, unitary and genuine where required.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

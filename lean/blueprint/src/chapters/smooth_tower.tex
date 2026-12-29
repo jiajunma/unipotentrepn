@@ -187,3 +187,149 @@ The group at a signature is fixed before any source is chosen.
   chain condition in the original space. Transport the exact
   sequences by the representative isomorphisms.
 \end{proof}
+
+\begin{theorem}[Howe duality on the actual tower]
+  \label{thm:st_duality}
+  \lean{BMSZ.Howe.SmoothTower.duality, BMSZ.Howe.SmoothTower.source_unique, BMSZ.Howe.SmoothTower.sources}
+  \lean{BMSZ.Howe.SmoothTower.targets, BMSZ.Howe.SmoothTower.mem_sources, BMSZ.Howe.SmoothTower.unique_quotient}
+  \lean{BMSZ.Howe.SmoothTower.graph, BMSZ.Howe.SmoothTower.graph_iff}
+  \uses{thm:st_occurrence,thm:hw_tower,thm:hw_strict}
+  \leanok
+  Fix an allowed pair. The graph of simple quotients of full
+  lifts is the graph of a bijection from the simple sources
+  with nonzero full lift to the simple targets which occur.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:st_occurrence} gives precisely the stated
+  domain and uniqueness of the quotient label. For a fixed
+  target, apply the closed relation argument of
+  Theorem~\ref{thm:hw_tower} to the two nonzero joint maps.
+  Theorem~\ref{thm:hw_strict} supplies strict projections on
+  the source category. The resulting isomorphism identifies
+  the two source labels by Theorem~\ref{thm:st_labels}.
+  Choosing the unique element in each fiber now gives inverse
+  maps between the two projections of the graph.
+\end{proof}
+
+\begin{theorem}[Simultaneous smooth inputs]
+  \label{thm:st_inputs}
+  \lean{BMSZ.Howe.SmoothTower.scope, BMSZ.Howe.SmoothTower.in_scope, BMSZ.Howe.SmoothTower.registered}
+  \lean{BMSZ.Howe.SmoothTower.inputs}
+  \uses{thm:st_duality,thm:st_series,thm:theta_closure,thm:hw_real_duality}
+  \leanok
+  There is a scope containing every such tower, every native
+  classical smooth category and every normalized Schrödinger
+  pair on these covers for which all the registered assertions
+  hold.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use closure, graph uniqueness in both directions, multiplicity
+  one and finite composition series on every tower. For pairs,
+  use the bilinear form of Howe duality on the two native
+  categories and closure there. For each native category use
+  the submodule and quotient argument of
+  Theorem~\ref{thm:st_series}. All seven inputs have thus been
+  proved without a choice of painting or an orbit hypothesis.
+\end{proof}
+
+\section{The two characters and the initial row}
+
+\begin{lemma}[Quadratic compact characters]
+  \label{lem:st_negative}
+  \lean{BMSZ.Howe.SmoothTower.signs_agree, BMSZ.Howe.SmoothTower.signs_mul, BMSZ.Howe.SmoothTower.compact_sign}
+  \lean{BMSZ.Howe.SmoothTower.orthogonal, BMSZ.Howe.SmoothTower.negativeDet, BMSZ.Howe.SmoothTower.continuous_negative}
+  \lean{BMSZ.Howe.SmoothTower.negative_square, BMSZ.Howe.SmoothTower.negative_product, BMSZ.Howe.SmoothTower.char_ext}
+  \lean{BMSZ.Howe.SmoothTower.negative_character, BMSZ.Howe.SmoothTower.negativeSign, BMSZ.Howe.SmoothTower.negativeSign_square}
+  \lean{BMSZ.Howe.SmoothTower.negativeSign_compact, BMSZ.Howe.SmoothTower.negative_stage}
+  \leanok
+  On the standard classical covers a continuous compact character
+  of square one extends uniquely to a continuous character of
+  square one. For a real orthogonal group this applies to the
+  determinant of the negative compact block.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Polar decomposition extends the compact function continuously
+  and preserves its square. Continuous sign functions agreeing
+  on the compact group agree on the whole group, since every
+  element can be joined to the compact group by a path.
+  Apply this observation first to one argument and then to the
+  other in the multiplication law. For the compact formula write
+  $P_+$ and $P_-$ for the two grading projections. The determinant
+  of $P_+ + gP_-$ varies continuously with $g$. On the compact
+  group the grading is preserved, so this is the determinant of
+  the negative block and has square one. Only the compact
+  restriction is used in the extension.
+\end{proof}
+
+\begin{lemma}[Normalization of the signs]
+  \label{lem:st_signs}
+  \lean{BMSZ.Howe.SmoothTower.fullDet, BMSZ.Howe.SmoothTower.fullDet_square, BMSZ.Howe.SmoothTower.continuous_fullDet}
+  \lean{BMSZ.Howe.SmoothTower.determinant, BMSZ.Howe.SmoothTower.determinant_kernel, BMSZ.Howe.SmoothTower.determinant_stage}
+  \lean{BMSZ.Howe.SmoothTower.negative_kernel, BMSZ.Howe.SmoothTower.signAt, BMSZ.Howe.SmoothTower.sign_square}
+  \lean{BMSZ.Howe.SmoothTower.sign_kernel, BMSZ.Howe.SmoothTower.sign_stage, BMSZ.Howe.SmoothTower.sign_unique}
+  \uses{lem:st_negative}
+  \leanok
+  The determinant of the defining representation and the
+  negative-block character give the prescribed quadratic signs
+  at an orthogonal level. Both are trivial on the covering kernel.
+  Their values agree with the stage formulas of (3.16).
+\end{lemma}
+\begin{proof}
+  \leanok
+  The full determinant is a continuous pullback of the matrix
+  determinant. Preservation of the form gives its square.
+  Every kernel element is compact and both determinant formulas
+  are one there. For the second formula use uniqueness in
+  Lemma~\ref{lem:st_negative}.
+\end{proof}
+
+\begin{theorem}[The initial characters of JAMS, p.~21]
+  \label{thm:st_origin}
+  \lean{BMSZ.Howe.SmoothTower.deck_nonempty, BMSZ.Howe.SmoothTower.defining_dim, BMSZ.Howe.SmoothTower.zero_kernel}
+  \lean{BMSZ.Howe.SmoothTower.zero_defining, BMSZ.Howe.SmoothTower.zero_line, BMSZ.Howe.SmoothTower.zero_sign}
+  \lean{BMSZ.Howe.SmoothTower.InitialCharacter, BMSZ.Howe.SmoothTower.origin, BMSZ.Howe.SmoothTower.origin_correct}
+  \lean{BMSZ.Howe.SmoothTower.origin_unique, BMSZ.Howe.SmoothTower.origin_square, BMSZ.Howe.SmoothTower.origin_stage}
+  \lean{BMSZ.Howe.SmoothTower.painted_signature, BMSZ.Howe.SmoothTower.painted_dimension, BMSZ.Howe.SmoothTower.empty_dimension}
+  \lean{BMSZ.Howe.SmoothTower.negative_signature, BMSZ.Howe.SmoothTower.empty_zero, BMSZ.Howe.SmoothTower.first}
+  \uses{lem:st_signs}
+  \leanok
+  The empty partition gives a unique prescribed character.
+  It is the determinant on $\mathrm O(0,1)$ for the negative
+  odd label, the genuine character on the metaplectic group
+  at zero, and trivial in the other cases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The dimension equation gives dimension one in type B and
+  zero in every other allowed case. In the negative odd case
+  the positive dimension is zero. For the metaplectic cover,
+  lift the pair consisting of the identity matrix and $-1$
+  in the compact pullback. This gives a nontrivial kernel element.
+  At zero every element is in the kernel and the group is finite.
+  The compact line is therefore a continuous character on the
+  whole group. It is $-1$ at every nonidentity element, which
+  determines it uniquely. The two linear cases are determined
+  by their formulas on the whole group.
+\end{proof}
+
+\begin{theorem}[The smooth initial representation]
+  \label{thm:st_seed}
+  \lean{BMSZ.Howe.SmoothTower.line_cw, BMSZ.Howe.SmoothTower.line_simple, BMSZ.Howe.SmoothTower.line_unitary}
+  \lean{BMSZ.Howe.SmoothTower.genuine_match, BMSZ.Howe.SmoothTower.line_genuine, BMSZ.Howe.SmoothTower.seed}
+  \lean{BMSZ.Howe.SmoothTower.seed_simple, BMSZ.Howe.SmoothTower.seed_unitary, BMSZ.Howe.SmoothTower.seed_genuine}
+  \uses{thm:st_origin,thm:st_labels}
+  \leanok
+  Each initial representative is simple, unitarizable and
+  Casselman--Wallach. It is genuine when the group is metaplectic.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Twist the trivial line by its continuous unitary character.
+  The only subspaces of the line are zero and the line itself.
+  The usual metric is preserved. The character on the covering
+  kernel is preserved by the equivariant isomorphism to the
+  chosen representative.
+\end{proof}
