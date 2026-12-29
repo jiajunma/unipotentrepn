@@ -1,0 +1,99 @@
+\chapter{Matrix coefficient integrals on the specified groups}
+\label{chap:native_integrals}
+
+\section{One choice of groups, Haar measures and oscillators}
+
+For a classical signature $s$, let $N=|s|$ and write $G_s$ for
+the matrix group, or its metaplectic double cover in type $M$.
+The notation $\nu_s$ includes the small dimensions. Write $t(g)$
+for the Cartan coordinates of the projection to the matrix group.
+The compact subgroup upstairs is the inverse image of the matrix
+compact subgroup. All Haar measures below may be scaled by
+arbitrary positive constants.
+
+\begin{lemma}[The two radial estimates, JAMS 6.3 and 6.4]
+  \label{lem:native_radial}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.standardGroup, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.standardGroup_sig, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.standardGroup_cover}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.polarPsi, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.polarPsi_eigenvalues, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.polarPsi_compact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compact_factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.radial_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.lemma_6_3, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.lemma_6_4}
+  \leanok
+  \uses{thm:spherical_matrix_model,lem:spherical_cover_data,lem:radial_6_3,lem:radial_6_4}
+  Every valid signature has such a group. On it the defining
+  eigenvalue function satisfies $\Psi_s^{\nu_s}\le C\Xi_s$ for some
+  $C>0$. If $f$ is bi-invariant under the compact subgroup and
+  polynomial on the Cartan subspace, then $f\Psi_s^\lambda\Xi_s^2$
+  is absolutely integrable for every $\lambda>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the matrix realization and the genuine square root of the
+  compact character in the metaplectic case. The weights of the
+  polar factor give the defining product for $\Psi_s$. Two points
+  with equal coordinates have the same compact double coset.
+  Indeed, lift a common Cartan representative and the left compact
+  factor. The residual right factor projects to the compact subgroup.
+  Thus the radial polynomial criterion applies to the original $f$.
+  Use the Haar formula for this measure and the two estimates for
+  the normalized Iwasawa integral. The rank-zero argument allows
+  $\nu_s<0$. Positivity of $f$ is unnecessary.
+\end{proof}
+
+\begin{theorem}[Corrected joint estimate, JAMS 6.8]
+  \label{thm:native_oscillator}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.schrodinger_exists, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.standardPair}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.uniform_iff_compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.jointRate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.rate_eq}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.lemma_6_8, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.majorant_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.separated_iff}
+  \leanok
+  \uses{lem:native_radial,lem:gi_oscillator_choice,thm:general_joint}
+  For every pair of dual types take the normalized oscillator on
+  $G_s\times G_{s'}$. With $c=2$ in quaternionic type and $1$
+  otherwise, put $t=t(g)$, $r=t(g')$ and
+  \[
+   B(g,g')=\exp\left(-\tfrac c2 N'\sum_i|t_i|
+       -\tfrac c2 N\sum_j|r_j|+c^2\sum_{i,j}\min(|t_i|,|r_j|)\right).
+  \]
+  Two continuous seminorms bound all Schwartz coefficients with
+  this weight. The modulus of the vacuum coefficient is at least
+  $B$. A weight works precisely when it dominates $B$ up to a
+  positive constant. The product $\Psi_s^{N'}\Psi_{s'}^N$ works
+  precisely when one of the groups is compact.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix the two vacuum characters before choosing the oscillator.
+  The frame estimate uses the same number of copies on both sides.
+  Count the zero weights separately to recover $N$ and $N'$.
+  Testing at the vacuum proves necessity for any majorant.
+  The mass of the Cartan coordinates is continuous and proper,
+  since the covering map is proper and the matrix sublevel sets
+  are compact. Hence bounded mass is equivalent to compactness.
+\end{proof}
+
+\begin{lemma}[Weak containment and Gram integrals, JAMS 6.13 and 6.16]
+  \label{lem:native_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.lemma_6_13, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.lemma_6_16}
+  \leanok
+  \uses{thm:native_oscillator,thm:verified_weak,thm:regular_plane,cor:spherical_hls}
+  If $N\ge\nu_{s'}$, the Hilbert completion of this oscillator
+  restricted to $G_{s'}$ is weakly contained in its regular
+  representation. On each of the groups above, take strongly
+  continuous unitary representations $\pi$ and $\tau$, with $\tau$
+  weakly contained in the regular representation. For finite
+  families $u_i$ and compact-finite $v_i$, assume that each
+  $\langle\pi(g)u_i,u_j\rangle\Xi(g)$ is absolutely integrable.
+  Then the diagonal coefficient of $\sum_i u_i\otimes v_i$ is
+  absolutely integrable and has nonnegative integral.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the oscillator to its dense space of Schwartz waves.
+  The diagonal coefficient is the bilinear coefficient with the
+  conjugate wave in the second slot. Use the one-sided estimate
+  and the actual Jacobian. For a zero partner on the split plane,
+  the constant coefficient need not be almost square integrable.
+  The regular approximation using the length on $O(1,1)$ applies
+  directly. For the second claim, the native spherical formula
+  and inversion invariance give the hypotheses of
+  Corollary~\ref{cor:spherical_hls}. That corollary also handles
+  general groups equipped with a unimodular Iwasawa decomposition.
+\end{proof}
