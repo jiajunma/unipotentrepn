@@ -2585,6 +2585,15 @@ import CombUnipotent.Theory.JAMSSingleRow
 import CombUnipotent.Theory.JAMSMultirow
 import CombUnipotent.Theory.JAMSFinitePiece
 import CombUnipotent.Theory.JAMSQuadraticAction
+import CombUnipotent.Theory.JAMSPairedSums
+import CombUnipotent.Theory.JAMSPairedSumsProofs
+import CombUnipotent.Theory.JAMSPairedSumsIdentities
+import CombUnipotent.Theory.JAMSCompactProducts
+import CombUnipotent.Theory.JAMSCompactProductsProofs
+import CombUnipotent.Theory.JAMSCompactProductsIdentities
+import CombUnipotent.Theory.JAMSSignedContraction
+import CombUnipotent.Theory.JAMSCompactContraction
+import CombUnipotent.Theory.JAMSCompactScalar
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
 import CombUnipotent.Theory.JAMSCommonWeightIdentities
