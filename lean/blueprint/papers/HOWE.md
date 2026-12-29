@@ -127,7 +127,8 @@ and simplicity of positive quotients without that hypothesis.
 [The integral test](../../CombUnipotent/Howe/VacuumPrescribed.lean)
 applies under JAMS 6.15 with the prescribed contragredient.
 This proves [#105](https://github.com/jiajunma/unipotentrepn/issues/105).
-A source missing this compact type still needs the higher-degree argument.
+For a source missing this type, [joint harmonics](../../CombUnipotent/Howe/Harmonics.lean)
+provide the higher-degree argument.
 
 ## Compact averages and closed relations
 
@@ -136,8 +137,8 @@ reproducing coefficient with a prescribed vector. [Intertwiner](../../CombUnipot
 turns the finite degree tests into the compact operator required by the
 graph argument. [Commuting](../../CombUnipotent/Howe/Commuting.lean)
 proves the diagonal test if the two commutants commute on the chosen
-finite space. The off-diagonal tests and the identification of the
-harmonic spaces are still required.
+finite space. The joint lowest spaces below supply the off-diagonal
+tests and identify the harmonic spaces.
 
 [Average](../../CombUnipotent/Howe/Average.lean) and
 [Strict](../../CombUnipotent/Howe/Strict.lean) lift compact finite vectors
@@ -185,14 +186,14 @@ for complex-valued real linear forms gives
 [quadratic generation](../../CombUnipotent/Howe/Quadratic.lean).
 The hypotheses use the substitution convention $f(X_a z)$, so the
 change of variables on the parameter space absorbs $X_a g$. The
-remaining matrix calculation must implement this convention on the
+matrix and symbol calculations below implement this convention on the
 creation space and its conjugate for each compact member.
 
 ## The raw joint quotient
 
 [Grades](../../CombUnipotent/Howe/Grades.lean) uses the actual
-creation grades and compact actions. Both intertwiner conditions are
-still required to construct the columns. [Native](../../CombUnipotent/Howe/Native.lean)
+creation grades and compact actions. Both intertwiner conditions enter
+the construction of the columns. [Native](../../CombUnipotent/Howe/Native.lean)
 gives the bilinear graph from these columns and rapid generation.
 [Descent](../../CombUnipotent/Howe/Descent.lean) obtains smooth moderate
 growth for a Hausdorff open joint quotient without finite length on the
@@ -322,3 +323,16 @@ the [commutation argument](../../CombUnipotent/Howe/FirstCommutants.lean).
 [Generation](../../CombUnipotent/Howe/FirstGeneration.lean) in every
 grade gives [both compact columns](../../CombUnipotent/Howe/Harmonics.lean).
 The construction works for all normalized pairs, including zero ranks.
+
+## Consequences in all ranks
+
+[Consequences](../../CombUnipotent/Howe/Consequences.lean) discharges
+the column hypotheses in the joint comparison, uniqueness of the maximal
+kernel, existence of the simple head for a nonzero full lift, and
+irreducibility of a nonzero positive open quotient. The source is a
+nonzero simple object of the native category. For simple objects on
+both sides the multiplicity bound holds for all continuous equivariant
+bilinear maps, with no openness assumption. For those same maps
+the two directions of uniqueness up to topological isomorphism in
+`howe_of_strict` use [#65](https://github.com/jiajunma/unipotentrepn/issues/65)
+on each side. No nonvanishing assertion for a prescribed input follows.

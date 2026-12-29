@@ -592,6 +592,9 @@ import CombUnipotent.CountingProof.AnalyticEvenness
 import CombUnipotent.CountingProof.AnalyticParity
 import CombUnipotent.CountingProof.DualFormRoot
 import CombUnipotent.CountingProof.DualClassical
+import CombUnipotent.CountingProof.DualLinearTriple
+import CombUnipotent.CountingProof.DualSkewStrings
+import CombUnipotent.CountingProof.DualCompletion
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -5421,6 +5424,7 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Consequences
 import CombUnipotent.Howe.Lowest
 import CombUnipotent.Howe.ReverseMaps
 import CombUnipotent.Howe.Propagation
@@ -5501,6 +5505,7 @@ import CombUnipotent.Howe.Chains
 import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
 import CombUnipotent.AC.Boundary
+import CombUnipotent.AC.Evaluation
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
