@@ -55,4 +55,16 @@ theorem generator_path_operator {G : Type} [Group G] {X : Action G} [Topological
   exact weak_derivative_unique (n := n) X (fun t ↦ X.act (c t) v)
     (path_derivative hd c hc x hx v) (hD v)
 
+theorem path_operator_smul {G : Type} [Group G] {X : Action G} {c : ℝ → G} {D : X.V →L[ℂ] X.V} (hD
+    : PathOperator X c D) (a : ℝ) :
+    PathOperator X (fun t ↦ c (a * t)) ((a : ℂ) • D) := by
+  intro v L
+  have hout : HasDerivAt (fun t ↦ L (X.act (c t) v)) (L (D v)) (a * 0) := by
+    simpa using hD v L
+  have hinner : HasDerivAt (fun t : ℝ ↦ a * t) a 0 := by
+    simpa using (hasDerivAt_id' (0 : ℝ)).const_mul a
+  have hcomp := hout.scomp (h := fun t : ℝ ↦ a * t) 0 hinner
+  change HasDerivAt (fun t : ℝ ↦ L (X.act (c (a * t)) v)) (L ((a : ℂ) • D v)) 0
+  simpa only [Function.comp_def, map_smul, Complex.real_smul, smul_eq_mul] using hcomp
+
 end BMSZ.Theory.Paper.JAMS.Family
