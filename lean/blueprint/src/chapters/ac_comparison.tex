@@ -985,6 +985,42 @@ Issue 16 records the applications to Sections 8 and 10.
   mixed integral class on either module.
 \end{proof}
 
+\begin{lemma}[Restriction to one summand of the orbit group]
+  \label{lem:ac_rees_projection}
+  \lean{BMSZ.AC.Rees.choose_orbit, BMSZ.AC.Rees.project_read, BMSZ.AC.Rees.project_sum, BMSZ.AC.Rees.sum_projections, BMSZ.AC.Rees.project, BMSZ.AC.Rees.project_formula, BMSZ.AC.Rees.project_ext}
+  \leanok
+  \uses{thm:ac_mixed}
+  The projection retaining the class at one base orbit is a positive
+  additive endomorphism. For finitely many orbits these maps sum to
+  the identity and jointly detect equality.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Retain each bundle at the selected orbit and send the other bundles
+  to zero. All three terms of an exact relation have the same base.
+  The sum acts as the identity on each generator, hence on the group.
+\end{proof}
+
+\begin{theorem}[Reading the entire top fibre at one orbit]
+  \label{thm:ac_rees_layers}
+  \lean{BMSZ.AC.Rees.atOrbit, BMSZ.AC.Rees.orbit_ext, BMSZ.AC.Rees.orbit_reduced, BMSZ.AC.Rees.layerClass, BMSZ.AC.Rees.orbit_layers}
+  \leanok
+  \uses{lem:ac_rees_projection, thm:ac_mixed, thm:ac_bundle_cycle}
+  Let a rational equivariant Noetherian polynomial module be killed
+  by a power $I^m$ of the output ideal. At each base orbit the projected
+  integral class is the sum, for $0\le n<m$, of the full stabilizer
+  representations on the ordinary point fibres of $I^n M/I^{n+1}M$.
+  Equality at all these orbits is equivalent to equality of the mixed
+  classes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the mixed class in ideal layers. In the reduced class of each
+  layer the projection singles out the indicated point. The regular
+  action on its finite-dimensional fibre gives the corresponding
+  bundle generator. This keeps all layers and both central characters.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
