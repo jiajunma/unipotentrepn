@@ -6836,6 +6836,7 @@ import CombUnipotent.Howe.TaylorExistence
 import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
 import CombUnipotent.Howe.RealModel
+import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.Registered
 import CombUnipotent.Howe.AdmissibleSource
