@@ -38,6 +38,9 @@ class ProofIndex(unittest.TestCase):
     def test_short_routes(self):
         for goal, expected, excluded in (
             ("B7z", ("P1", "B6"), ("P5", "P7")),
+            ("CF3", ("CF1", "CF2"), ("C3", "C4", "C5", "S1", "B4")),
+            ("C6", ("CF3r", "C4"), ("CF4", "C5m", "S3")),
+            ("C7", ("C6", "CF4", "S4"), ("G2", "Y1", "P7")),
             ("Y7f", ("C7", "I2"), ("P7", "G2", "Y3")),
             ("Y7w", ("Y3", "C7"), ("P7", "R4", "I3")),
             ("I5p", ("Y7w", "PJ6b", "PS3"), ("P7", "G2", "G5", "PJ5", "I3", "R4")),
