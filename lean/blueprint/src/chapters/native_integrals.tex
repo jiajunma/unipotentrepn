@@ -280,3 +280,76 @@ arbitrary positive constants.
   particular unitary twist. The full coinvariant term of
   Lemma 7.9(d) is unchanged.
 \end{proof}
+
+\section{The first integral and positivity}
+
+\begin{lemma}[General Gram integral, JAMS 6.16]
+  \label{lem:native_gram}
+  \lean{BMSZ.Analysis.Positive.CartanIwasawa, BMSZ.Analysis.Positive.CartanIwasawa.coordinates, BMSZ.Analysis.Positive.CartanIwasawa.spherical}
+  \lean{BMSZ.Analysis.Positive.CartanIwasawa.compact_character, BMSZ.Analysis.Positive.CartanIwasawa.inversion, BMSZ.Analysis.Positive.CartanIwasawa.lemma_6_16}
+  \leanok
+  \uses{thm:spherical_iwasawa,cor:spherical_hls,thm:hls_11}
+  Let $H$ be a real reductive group with maximal compact subgroup
+  $K$ and choose Cartan and Iwasawa decompositions for $K$.
+  Put $B=AN$. Write $x=\beta(x)\kappa(x)$ in $BK$ and use
+  probability Haar measure $dk$ on $K$. The spherical function is
+  \[
+    \Xi_H(x)=\int_K \Delta_B(\beta(kx))^{1/2}\,dk,
+    \qquad \int_B f(yb)\,dy=\Delta_B(b)\int_B f(y)\,dy.
+  \]
+  For strongly continuous unitary representations $\pi,\tau$
+  suppose $\tau$ is weakly contained in the regular representation.
+  Let $u_i,v_i$ be two finite families, with the $v_i$ $K$-finite.
+  If all $\langle\pi(x)u_i,u_j\rangle\Xi_H(x)$ are absolutely
+  integrable, then the diagonal coefficient of
+  $\sum_i u_i\otimes v_i$ is absolutely integrable and its integral
+  is a nonnegative real number for every choice of Haar measure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The argument works for any second countable locally compact
+  Hausdorff group with the following two algebraic decompositions.
+  In the Cartan decomposition $x=k\exp X$, the Cartan involution
+  sends $p=\exp X$ to $p^{-1}$. Only the factorization $x=kp$
+  and this identity are used. The modular character is unchanged
+  by this automorphism, so its value at $p$ is one. Its restriction
+  to the compact group $K$ is trivial. Thus Haar measure on $H$
+  is invariant under inversion. In the Iwasawa decomposition,
+  $B$ is closed and multiplication $B\times K\to H$ is bijective.
+  Over a compact set $C$ its inverse image is closed in
+  $(B\cap CK)\times K$, hence compact. The inverse factors are
+  therefore continuous. Apply the compact-picture change of
+  variables and the regular approximation theorem to the indicated
+  integral defining $\Xi_H$. There is no restriction to the six
+  classical families and no assumed estimate for the matrix
+  coefficients of $\tau$.
+\end{proof}
+
+\begin{lemma}[The first integral, JAMS 6.11]
+  \label{lem:native_first}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.lemma_6_11}
+  \leanok
+  \uses{lem:native_radial,thm:native_oscillator,thm:matrix_integral,cor:ten_convergent_lift}
+  Fix the normalized oscillator of a dual pair. For a strongly
+  continuous source action with a pairing satisfying Definition 6.9,
+  the integral
+  \[
+     \int_{G_{s'}} J(\pi'(g)x,u)
+       \langle\omega(1,g)y,v\rangle\,dg
+  \]
+  converges absolutely and is jointly continuous and multilinear
+  in all four variables. It has a unique continuous bilinear
+  extension to the completed projective tensor products. This holds
+  for every normalization of $dg$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take one witness $\mu$ to Definition 6.9. In the one-sided
+  restriction of the oscillator estimate the mixed term vanishes.
+  The radial integral with $D=\mu+N-\nu'>0$ bounds the product
+  uniformly by continuous seminorms. The completed integral
+  restricts to a four-linear map on pure tensors and density gives
+  uniqueness. Keeping the mixed term for translation in the target
+  gives order $N'-\nu_s-L(D)$ on the two radical quotients of
+  this very form.
+\end{proof}

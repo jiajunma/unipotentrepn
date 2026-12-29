@@ -4994,6 +4994,8 @@ import CombUnipotent.Analysis.NativeUnit
 import CombUnipotent.Analysis.NativeAmbient
 import CombUnipotent.Analysis.NativeDouble
 import CombUnipotent.Analysis.NativeSplit
+import CombUnipotent.Analysis.NativeGram
+import CombUnipotent.Analysis.NativeFirst
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
