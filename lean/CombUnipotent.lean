@@ -2361,6 +2361,12 @@ import CombUnipotent.Theory.JAMSQuaternionPaths
 import CombUnipotent.Theory.JAMSColumnBijections
 import CombUnipotent.Theory.JAMSColumnProducts
 import CombUnipotent.Theory.JAMSQuaternionProduct
+import CombUnipotent.Theory.JAMSTypeAColumn
+import CombUnipotent.Theory.JAMSTypeAColumnLaws
+import CombUnipotent.Theory.JAMSUnitColumns
+import CombUnipotent.Theory.JAMSUnitVelocities
+import CombUnipotent.Theory.JAMSUnitaryColumns
+import CombUnipotent.Theory.JAMSUnitaryReindex
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
 import CombUnipotent.Theory.JAMSConjugateVelocity
