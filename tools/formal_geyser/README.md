@@ -34,12 +34,15 @@ with the same key and checks that the second submission returns the same task.
 External obligations such as [#24](https://github.com/jiajunma/unipotentrepn/issues/24)
 have a work code and no numbered paper entry. The preview uses the objective
 and dependencies from [work.tsv](../../lean/blueprint/papers/work.tsv).
-It checks that the issue mentions each prerequisite and links a single Lean
-statement whose name and module match a definition in
-[replays.tsv](../../lean/blueprint/papers/replays.tsv). Checking that definition
-leaves its proof open. Only the explicit prerequisites become graph edges.
+It checks that the issue mentions each prerequisite. The **Lean statement**
+section must link at least one declaration. Each name and module must match a
+definition or inductive type in [replays.tsv](../../lean/blueprint/papers/replays.tsv).
+This includes structures such as `RootGeometry` in
+[#28](https://github.com/jiajunma/unipotentrepn/issues/28) and the three
+declarations in [#32](https://github.com/jiajunma/unipotentrepn/issues/32).
+These checks leave the proof open. Only explicit prerequisites become graph edges.
 For example, #24 waits for #22 and #23. Its parent #13 is an application.
-For these issues, `unchecked_ids` gives the statement name and
+For these issues, `unchecked_ids` lists the declaration names in issue order and
 `unchecked_count` counts the unchecked steps under **Completion**.
 The summary includes those steps in `unchecked` and reports their subtotal in
 `external_unchecked`.
