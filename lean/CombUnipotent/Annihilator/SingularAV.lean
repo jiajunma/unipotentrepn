@@ -24,7 +24,7 @@ theorem HighestLabels.lift_AV (Y : HighestLabels B I) (P : Products T Y.obj)
   let : Fintype R.weyl := Fintype.ofFinite _
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
   obtain ⟨p,hr,_⟩ := Q.regular lam A.geometry
-  let w := P.invariant c lam A.centre.2 C.invariance
+  let w := P.invariant c lam A.centre.2 T.invariantCharacters
   let U := P.shifts c lam w A.geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)
   let M := P.coefficients c lam w
   have dt := P.diagonal c lam w A.geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)

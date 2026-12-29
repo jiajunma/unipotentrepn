@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.Annihilator.Regular
 import CombUnipotent.Annihilator.RegularLeft
 import CombUnipotent.Annihilator.Scalar
@@ -123,7 +124,7 @@ variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
 
 /-- The actual Verma basis obtained by applying the separately stated inputs. -/
 def basis : StandardBasis (R := R) (Q := Q) (P.system c.χ lam) lam Z.verma :=
-  (Z.eq_3_4 P c lam A.centre.2 C.invariance (H.tensor P) A.geometry
+  (Z.eq_3_4 P c lam A.centre.2 T.invariantCharacters (H.tensor P) A.geometry
     (H.classification c) H.triangular C.orbits).some
 
 /-- Restriction between two actual highest weight systems. A common
@@ -141,8 +142,8 @@ theorem lemma_3_4 (x : Coh (P.system c.χ lam)) :
       (Z.basis P' c lam).action g (Z.restriction P c lam P' h x)) ∧
     (∀ (g : Q.stabilizer lam) (g' : Q'.stabilizer lam), g.val = g'.val →
       Z.restriction P c lam P' h
-        (RealTorus.Coherent.System.continuation (P.invariant c lam A.centre.2 C.invariance) g x) =
-      RealTorus.Coherent.System.continuation (P'.invariant c lam A.centre.2 C'.invariance) g'
+        (RealTorus.Coherent.System.continuation (P.invariant c lam A.centre.2 T.invariantCharacters) g x) =
+      RealTorus.Coherent.System.continuation (P'.invariant c lam A.centre.2 T'.invariantCharacters) g'
         (Z.restriction P c lam P' h x)) :=
   ⟨fun q ↦ StandardBasis.apply_restriction _ _ h x q,
     fun g ↦ StandardBasis.equivariant_left _ _ h g x,

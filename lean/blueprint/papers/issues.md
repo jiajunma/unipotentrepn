@@ -59,17 +59,17 @@ statement and a check of its hypotheses at each use.
 
 ## Smooth theta lifts
 
-The [proof of the integral quotients](../../CombUnipotent/Analysis/ThetaRadical.lean)
-in [#2](https://github.com/jiajunma/unipotentrepn/issues/2) uses the two
-ascending chain conditions on the full lifts and the reduced pairing.
-For [#26](https://github.com/jiajunma/unipotentrepn/issues/26) the remaining
-step is the descending chain condition on the ordinary Hausdorff quotient
-before taking either radical. The [Howe work plan](HOWE.md) separates this
-from the irreducible graph assertion.
-The [tensor criterion](../../CombUnipotent/Analysis/ThetaCriterion.lean)
-of [#60](https://github.com/jiajunma/unipotentrepn/issues/60) detects
-each nonzero factor by one convolution. Applying this criterion requires
-the classical trace tensor and the compact chart on the actual cover.
+[Full smooth closure](../../CombUnipotent/Analysis/NativeClosure.lean)
+in [#26](https://github.com/jiajunma/unipotentrepn/issues/26) holds for
+every normalized classical pair and every finite-length source. The
+[descending condition](../../CombUnipotent/Analysis/ThetaLength.lean)
+in [#60](https://github.com/jiajunma/unipotentrepn/issues/60) follows
+from a uniform trace bound and one convolution detecting all nonzero
+algebraic factors. Batches THA–THF and THR are recorded in the
+[ledger](VERIFICATION.md). [JAMS 6.12](../../CombUnipotent/Analysis/NativeLift.lean)
+applies the result to both inputs of the pairing. The
+[Howe work plan](HOWE.md) separates closure from the graph in
+[#27](https://github.com/jiajunma/unipotentrepn/issues/27).
 
 ## External proof obligations for the Rallis decomposition
 
@@ -91,7 +91,7 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TS | P1 | [#25](https://github.com/jiajunma/unipotentrepn/issues/25) | Compare PBW symbols before and after a finite tensor product | — |
 | RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | — |
 | CTR | P1 | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) | Prove the Harish-Chandra centre theorem in Verma normalization | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
-| WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
+| WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | — |
 | OSC | P1 | [#31](https://github.com/jiajunma/unipotentrepn/issues/31) | Write distinct Weyl orbit sums as virtual finite characters | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
 | HEX | P1 | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) | Realize the finite length highest weight category and its Verma quotients | — |
 | TEX | P1 | [#33](https://github.com/jiajunma/unipotentrepn/issues/33) | Realize finite tensors and the character algebra action on highest weight classes | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
@@ -109,7 +109,7 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | WLIFT | P1 | [#47](https://github.com/jiajunma/unipotentrepn/issues/47) | Choose the unique surviving Weyl label above a dominant singular point | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
 | WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |
 | TYIM | P1 | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) | Identify the imaginary Weyl character on type A marked involutions | — |
-| GENS | P1 | [#68](https://github.com/jiajunma/unipotentrepn/issues/68) | Generate the full Weyl group by the simple positive roots | [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
+| GENS | P1 | [#68](https://github.com/jiajunma/unipotentrepn/issues/68) | Generate the full Weyl group by the simple positive roots | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
 | RONE | P1 | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) | Construct the rank one localized two-term complexes in the highest weight category | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
 | TADD | P1 | [#70](https://github.com/jiajunma/unipotentrepn/issues/70) | Prove additivity of the rank one Euler class along a Verma filtration by simples | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
 | TVCH | P1 | [#71](https://github.com/jiajunma/unipotentrepn/issues/71) | Compute the twisted Verma character after localization at one root | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |

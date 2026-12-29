@@ -312,3 +312,160 @@ convex space $E$. Write $s$ for the action on $V$.
   eigenvalue on each factor. One kernel now detects every strict
   inclusion, proving the assertion.
 \end{proof}
+
+\section{Classical covers}
+
+Let $G$ be one of the specified covers, $V$ the defining space of
+its matrix quotient and $K$ the full inverse image of the compact
+group. The Cartan involution on the real matrix Lie algebra is
+$\theta X=SXS$ for the fixed $S$ on $V$. Write
+\[
+  B(X,Y)=-\Re\operatorname{tr}(XY)/m,\qquad
+  (X,Y)=B(\theta X,Y)
+\]
+with $m>0$ the mass used for the trace form of this signature.
+
+\begin{lemma}[Dual axes for the trace form]
+  \label{lem:theta_real_axes}
+  \lean{BMSZ.Analysis.Polar.Lie.compactReal, BMSZ.Analysis.Polar.Lie.real_axes, BMSZ.Analysis.Polar.Lie.trace_compact_real}
+  \lean{BMSZ.Analysis.Polar.Lie.trace_compact_pair, BMSZ.Analysis.Polar.Lie.tracePair, BMSZ.Analysis.Polar.Lie.tracePair_symm}
+  \lean{BMSZ.Analysis.Polar.Lie.tracePair_neg, BMSZ.Analysis.Polar.Lie.CompactIndex, BMSZ.Analysis.Polar.Lie.SplitIndex}
+  \lean{BMSZ.Analysis.Polar.Lie.CartanAxes, BMSZ.Analysis.Polar.Lie.CartanAxes.exists_axes, BMSZ.Analysis.Polar.Lie.CartanAxes.compact_trace}
+  \lean{BMSZ.Analysis.Polar.Lie.CartanAxes.expansion, BMSZ.Analysis.Polar.Lie.CartanAxes.decomposition, BMSZ.Analysis.Polar.Lie.CartanAxes.axis}
+  \lean{BMSZ.Analysis.Polar.Lie.CartanAxes.dualAxis, BMSZ.Analysis.Polar.Lie.CartanAxes.forward, BMSZ.Analysis.Polar.Lie.CartanAxes.backward}
+  \leanok
+  There are orthonormal real axes $a_i$ and $p_j$ for the positive
+  form $(\, ,\, )$ on the compact and noncompact summands, respectively.
+  In the defining representation
+  $\operatorname{tr}a_i=0$ and
+  $\operatorname{tr}(a_i a_j)=-m\delta_{ij}$.
+  The bases $(a_i,p_j)$ and $(a_i,-p_j)$ are dual under $B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply real orthogonalization separately on the two summands.
+  The skew relation for the invariant bilinear form gives trace zero.
+  The compact axes are skew-adjoint for the positive Hermitian form.
+  Express the trace of a product in an orthonormal basis and take its
+  complex conjugate. The skew relations interchange the two factors
+  and cyclicity recovers the original trace, proving reality.
+  Orthogonality of the two Cartan summands and the difference of
+  signs give both expansion formulas.
+\end{proof}
+
+\begin{lemma}[The signed trace tensor]
+  \label{lem:theta_trace_tensor}
+  \lean{BMSZ.Analysis.Polar.Lie.adjointOp, BMSZ.Analysis.Polar.Lie.adjointOp_apply, BMSZ.Analysis.Polar.Lie.adjointOp_compact}
+  \lean{BMSZ.Analysis.Polar.Lie.trace_adjoint, BMSZ.Analysis.Polar.Lie.transfer_sum, BMSZ.Analysis.Polar.Lie.CartanAxes.transfer_compact}
+  \lean{BMSZ.Analysis.Polar.Lie.CartanAxes.transfer, BMSZ.Analysis.Polar.Lie.adjointOp_cancel, BMSZ.Analysis.Polar.Lie.CartanAxes.laplace_commutes}
+  \lean{BMSZ.Analysis.Polar.Lie.CartanAxes.tensor, BMSZ.Analysis.Polar.Lie.CartanAxes.tensor_apply, BMSZ.Analysis.Polar.Lie.CartanAxes.tensor_equivariant}
+  \lean{BMSZ.Analysis.Polar.Lie.CartanAxes.tensor_mirror}
+  \leanok
+  \uses{lem:theta_real_axes}
+  Let $D$ be any real linear action of the real infinitesimal
+  directions covariant under the given group action.
+  The compact Laplacian commutes with $K$ and
+  \[
+      T(f)=\sum_i D(a_i) f a_i-\sum_j D(p_j) f p_j
+  \]
+  commutes with the group action on Hom spaces. Also
+  $T(f)+T(fS)S=2\sum_i D(a_i)f a_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cyclicity moves conjugation by any group element across $B$
+  as conjugation by its inverse. For a real bilinear map $F$,
+  write $e_l,e^l$ for the two dual bases and expand the conjugated
+  argument in
+  \[
+      \sum_l F(\operatorname{Ad}(g)e_l,e^l)
+        =\sum_l F(e_l,\operatorname{Ad}(g^{-1})e^l).
+  \]
+  The sums agree by exchanging the two indices. For $g\in K$ the
+  same calculation applies to the compact axes alone. Use covariance
+  to obtain the two commutations. Conjugating the defining axes by
+  $S$ reverses exactly the noncompact signs.
+\end{proof}
+
+\begin{lemma}[The actual compact inverse image]
+  \label{lem:theta_native_chart}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compactLine, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.line_direction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compactMatrices}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compactAxis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compactCoordinate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compact_coordinates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compact_matrix_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compact_words, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.defining}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.matrixTest, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.matrix_test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.defining_continuous}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.defining_velocity, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.defining_cartan, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.defining_laplace}
+  \leanok
+  \uses{lem:theta_kernel,lem:theta_trace_tensor}
+  The lifted compact lines satisfy the small product hypothesis of
+  Lemma~\ref{lem:theta_kernel}. The defining module has continuous
+  coefficients and velocities $a_i$, and both $S$ and $C_a$ commute
+  with the entire compact inverse image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project to the matrix group. The difference of each compact
+  matrix and its inverse lies in the real compact summand.
+  The ordered product of the lifted exponentials has derivative
+  equal to the inclusion in the coordinates furnished by the trace
+  form. The covering kernel is finite, so the chart argument applies
+  on the cover. Evaluate the matrices against algebraic coefficients
+  to get the velocities. The compact defining matrices commute with
+  $S$, and the signed tensor argument gives Laplacian invariance.
+\end{proof}
+
+\begin{theorem}[Finite length on the classical covers]
+  \label{thm:theta_smooth_length}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.derived, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.compact_derivative, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.tangent_adjoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.derived_conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.derived_laplace, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.derived_tensor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.derived_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.derived_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Theta.tensor_respects}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.descending, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.finiteLength}
+  \leanok
+  \uses{lem:theta_generation,thm:theta_tensor_dcc,lem:theta_trace_tensor,lem:theta_native_chart}
+  Let $E$ be a smooth Fréchet representation of moderate growth of
+  $G$. Suppose it is compact convolution admissible and its compact
+  finite vectors are stable under the specified axes. If they satisfy
+  the ascending chain condition for algebraic Harish-Chandra submodules,
+  then they have finite length.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the actual weak differential for $D$. Scalar tests identify
+  the differential on the given axes and give covariance under the
+  full group. Each $D(X)$ is a continuous linear operator, so $T$
+  is pointwise continuous. For a vector in an algebraic submodule,
+  start with its finite compact orbit span there. The tangent operator
+  sends it into the span obtained by adjoining the noncompact
+  derivatives in one step. Thus $T$ preserves maps into every such
+  submodule. Take a finite compact generating space from
+  Lemma~\ref{lem:theta_generation} and apply
+  Theorem~\ref{thm:theta_tensor_dcc}. This gives the descending
+  condition for the same differential.
+\end{proof}
+
+\begin{theorem}[Full smooth theta lifting, JAMS §3.4, p. 20]
+  \label{thm:theta_closure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_length, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.thetaLength, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howeClosure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_casselmanWallach, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howeData_closed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.registered_length}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.thetaDescending}
+  \leanok
+  \uses{thm:theta_smooth_length,thm:theta_good,lem:native_length,lem:native_full_acc}
+  Let $(G_{s},G_{s'})$ be any of the normalized classical pairs on
+  the specified covers. For every Casselman--Wallach source $E$
+  the full lift $(E\widehat\otimes\omega)_{G_{s'}}$ is
+  Casselman--Wallach. The conclusion holds for every equivariantly
+  identified completed tensor product and every open quotient with
+  the prescribed closed relation space. It includes zero output,
+  arbitrary input length and both covering characters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:theta_good} supplies stability, compact
+  admissibility and the ascending chain condition on the ordinary
+  quotient. Its compact finite vectors have finite length by
+  Theorem~\ref{thm:theta_smooth_length}. Transfer by
+  Lemma~\ref{lem:native_length} to all presentations. Uniqueness of
+  the differential gives the descending condition for every choice
+  of derivatives along the prescribed axes. This proves the closure
+  property on the singleton scope of the given pair. The graph,
+  multiplicity and nonvanishing questions require separate arguments.
+\end{proof}

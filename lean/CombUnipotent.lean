@@ -2668,6 +2668,8 @@ import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
 import CombUnipotent.Annihilator.SingularAV
+import CombUnipotent.Annihilator.Generators
+import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5094,6 +5096,7 @@ import CombUnipotent.Analysis.NativeSmooth
 import CombUnipotent.Analysis.ThetaGood
 import CombUnipotent.Analysis.ThetaRadical
 import CombUnipotent.Analysis.ThetaCriterion
+import CombUnipotent.Analysis.ThetaLength
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

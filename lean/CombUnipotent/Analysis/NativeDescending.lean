@@ -2,7 +2,7 @@ import CombUnipotent.Analysis.NativeAscending
 import CombUnipotent.Analysis.NativeClosure
 
 /-!
-# What remains of full closure after compact generation
+# The descending condition for the full smooth lift
 
 For arbitrary full lifts the descending condition is separate from
 the two conditions for a pair of mutually separating quotients.
@@ -51,5 +51,8 @@ theorem closure_iff_descending : P.HoweClosure ↔ P.ThetaDescending := by
   intro h X a
   obtain ⟨D, hd, ha⟩ := (P.full_ascending a).ascending
   exact ⟨D, hd, ha, h X a D⟩
+
+/-- The descending condition holds for every differential with these real axes. -/
+theorem thetaDescending : P.ThetaDescending := P.closure_iff_descending.mp P.howeClosure
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair
