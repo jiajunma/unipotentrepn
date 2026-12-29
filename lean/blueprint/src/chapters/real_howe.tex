@@ -1850,3 +1850,115 @@ tensor representatives. We prove it for open Schwartz quotients.
   Apply the comparison on each actual tower representative and use
   the occurrence criterion on the quotient graph.
 \end{proof}
+
+\section{The full smooth source quotient}
+
+Take the target factor first. Write $W$ for the normalized oscillator,
+$X$ for the source output and $U$ for the input of the coinvariants.
+Fix a smooth contragredient pairing $J:X\times U\to\mathbb C$.
+All maps of representations in this section are continuous.
+
+\begin{lemma}[One line in the tensor image]
+  \label{lem:hw_isotypic_line}
+  \lean{BMSZ.Howe.minimum_image, BMSZ.Howe.compressed_scalar, BMSZ.Howe.simple_orbit, BMSZ.Howe.rank_one_image, BMSZ.Howe.Tensor.preserving, BMSZ.Howe.Tensor.preserving_comp, BMSZ.Howe.Tensor.preserving_sub, BMSZ.Howe.Tensor.preserving_average, BMSZ.Howe.Tensor.right_rank_one, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.nonzero_average, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.image_column}
+  \leanok
+  \uses{lem:hw_pair_detect,lem:hw_pair_columns}
+  Suppose $X$ and $Y$ are Casselman--Wallach and $X$ is simple.
+  For any product intertwiner $f:W\to Y\widehat\otimes X$ there are
+  a nonzero $x\in X$ and a continuous functional $L$ on $X$ taking
+  the value one, such that
+  $((1\otimes L)f(w))\otimes x\in f(W)$ for every $w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Consider operators $R$ on $X$ for which $1\otimes R$ preserves
+  $f(W)$. Simultaneous compact averaging on the source and on $W$
+  produces such an operator of finite positive rank. Choose one of
+  minimum positive rank. On its range the restriction of
+  $R X(g)$ is scalar for every $g$. Otherwise subtracting an
+  eigenvalue and composing with $R$ gives a smaller positive rank.
+  A nonzero vector in the range has dense orbit. Applying $R$
+  to that orbit shows that the range is a line. Normalize its
+  defining functional and use the tensor slice identities.
+\end{proof}
+
+\begin{proposition}[Lifting a joint quotient]
+  \label{prop:hw_isotypic_open}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.OpenJoint.dense_values, BMSZ.Theory.GoodCoinvariant.Pair.OpenJoint.single_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.open_coefficient, BMSZ.Theory.GoodCoinvariant.Pair.Slices.reverse_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.onto_slice, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.complete_column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.pure_range, BMSZ.Howe.Tensor.continuous_lift, BMSZ.Howe.Tensor.bilinear_lift, BMSZ.Howe.Tensor.pure_inverse, BMSZ.Howe.Tensor.pure_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensor_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.open_tensor}
+  \leanok
+  \uses{lem:hw_isotypic_line,thm:hw_pair_inverse,thm:hw_strict}
+  Suppose $X$ and $U$ are simple. Every open joint quotient
+  $U\widehat\otimes W\to Y$ with Casselman--Wallach target lifts
+  by inverse contraction to a unique open surjective product
+  intertwiner $f:W\to Y\widehat\otimes X$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At any nonzero $u$ the coefficient on $W$ has closed image
+  by strictness. Cyclicity of $u$ and density of the pure tensors
+  give surjectivity, so this coefficient presents $Y$ as an open
+  Schwartz quotient. Apply inverse contraction. For the functional
+  $L$ above the $L$-slice of $f$ has closed image. If a functional
+  on $Y$ vanishes there, the reverse slice has image in $\ker L$,
+  hence vanishes by simplicity of $X$. The joint quotient then
+  forces the functional to vanish. Thus every $y\otimes x$ lifts
+  for the fixed $x\ne 0$ above. For each $y$ project the closed
+  invariant relation $f(w)=y\otimes z$ onto $X$. Strictness
+  and simplicity give all $z$.
+
+  Each pure tensor now has a unique lift modulo $\ker f$. The
+  closed graph theorem in each variable and uniform boundedness
+  give a jointly continuous bilinear lift. It extends into the
+  complete quotient to give an inverse on the completed tensor.
+  This proves openness and surjectivity, including $Y=0$.
+\end{proof}
+
+\begin{proposition}[All source intertwiners]
+  \label{prop:hw_isotypic_kernel}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceMaps, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceKernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.mem_sourceKernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceKernel_closed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullProjection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullProjection_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fullProjection_cw, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_descent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceCoefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceCoefficient_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceCoefficient_bijective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceHomEquiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.SourceOccurs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceOccurs_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceKernel_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_occurrence, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.commute_factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceKernel_stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceQuotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceProjection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceProjection_intertwines, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceProjection_onto, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceProjection_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceProjection_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_equivalence}
+  \leanok
+  \uses{prop:hw_joint_scalar,thm:hw_real_duality}
+  Put $\Theta(U)=(U\widehat\otimes W)_A$ with Hausdorff
+  coinvariants for the source $A$. There is a linear bijection
+  from its continuous dual to $\operatorname{Hom}_A(W,X)$,
+  characterized by $J(T_\lambda w,u)=\lambda([u\otimes w])$.
+  The common kernel $N$ of these maps is closed and stable under
+  the product group. It consists of the $w$ with $[u\otimes w]=0$
+  for all $u$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the full quotient as the joint map in the scalar coefficient
+  theorem. Conversely the invariant bilinear form $J(Tw,u)$
+  extends to the tensor product and kills the closed span of
+  differences. Density gives uniqueness and separation gives
+  the kernel formula. Source equivariance and commutation of the
+  two actions give stability. Any open product surjection with
+  this kernel induces a continuous equivariant linear equivalence
+  on $W/N$, uniquely determined by the projection.
+\end{proof}
+
+\begin{theorem}[Smooth isotypic quotient and source occurrence]
+  \label{thm:hw_isotypic}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.isotypic_projection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.smooth_isotypic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_isomorphic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_open_iff, BMSZ.Howe.SmoothTower.source_paired, BMSZ.Howe.SmoothTower.source_row, BMSZ.Howe.SmoothTower.source_paired_unique}
+  \leanok
+  \uses{prop:hw_isotypic_open,prop:hw_isotypic_kernel,thm:hw_paired_head}
+  For every normalized real pair and simple $X,U$ in the given
+  duality there is a unique topological product isomorphism
+  \[
+    W/N\simeq\Theta(U)\widehat\otimes X
+  \]
+  whose contraction at $u$ on the class of $w$ equals
+  $[u\otimes w]$. Source occurrence of $X$ is equivalent to
+  $\Theta(U)\ne 0$, to a unique paired target at $X$, and to a
+  unique coinvariant row at $U$, for any normalized tower.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the open lifting result to the full quotient, which
+  has finite length. Separation by the $J$-slices identifies the
+  kernel and gives uniqueness. A nonzero source map is an open
+  surjection by strictness and simplicity. The dual description
+  detects its existence, and the paired graph comparison supplies
+  both uniqueness statements.
+\end{proof}

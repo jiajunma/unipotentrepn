@@ -40,3 +40,80 @@ brackets but need not preserve the identity.
   Equip $\iota$ with the proved linear and commutator identities
   to obtain the Lie homomorphism $R\to M_2(R)$.
 \end{definition}
+
+\begin{lemma}[The exponential in a two-by-two corner]
+  \label{lem:acorner_diag}
+  \lean{BMSZ.Counting.Analytic.unit_corner_exp, BMSZ.Counting.Analytic.unit_corner_square_test}
+  \leanok
+  \uses{def:acorner_lie, prop:aum_orbits}
+  Assume completeness. The underlying value of $\exp(t\iota(x))$ is
+  $\operatorname{diag}(\exp(tx),1)$. If a unit of the form
+  $\operatorname{diag}(y,1)$ has central square, then $y^2=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the exponential series on a diagonal matrix and evaluate both
+  coordinates. A central unit commutes with every element of the algebra.
+  Apply this to the square and compare the upper right entries of its
+  products with the matrix having the single entry $1$ there.
+\end{proof}
+
+\begin{theorem}[The square of the neutral exponential]
+  \label{thm:acorner_square}
+  \lean{BMSZ.Counting.Analytic.unit_neutral_square}
+  \leanok
+  \uses{lem:acorner_diag, prop:aum_orbits}
+  In a finite-dimensional complete complex normed algebra, let
+  $(x,e,f)$ be any triple for the commutator bracket. Then
+  $\exp(\pi i x)^2=1$ in the unit group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the Lie homomorphism $\iota$ to the triple. The general
+  centrality result applied in $M_2(R)$ says the square of the neutral
+  exponential of the image triple is central. By the corner calculation
+  its first diagonal entry is the identity of $R$. Equality of the
+  underlying algebra elements gives equality of units.
+\end{proof}
+
+\begin{theorem}[The two signs on a full matrix algebra]
+  \label{thm:acorner_sign}
+  \lean{BMSZ.Counting.Analytic.matrix_even_sign}
+  \leanok
+  \uses{thm:acorner_square, lem:am_entries}
+  For a triple on a full complex matrix algebra, the adjoint
+  weights of its neutral element $x$ are even if and only if
+  $\exp(\pi i x)$ is $1$ or $-1$. This includes the empty index type.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The neutral element is semisimple. Evenness therefore makes the
+  adjoint action of $\exp(\pi i x)$ the identity. The unit commutes
+  with all matrices and is central. Its square is one by the preceding
+  theorem, so it is a scalar sign. Conversely either sign is central.
+  The trivial adjoint action implies the weight condition.
+\end{proof}
+
+\begin{theorem}[Even orbits on quotients that kill the signs]
+  \label{thm:acorner_quotient}
+  \lean{BMSZ.Counting.Analytic.matrix_signed_quotient_even, BMSZ.Counting.Analytic.matrix_signed_quotient_orbit}
+  \leanok
+  \uses{thm:acorner_sign, thm:am_lattices, thm:aq_descent}
+  Let $G=\mathrm{GL}_n(\mathbb C)$, $n\geq 0$, and let $N$ be a
+  discrete central normal subgroup containing $-1$. Use the specified
+  standard grading $p_n$. For the neutral element of any triple the
+  analytic evenness condition in $G/N$ is equivalent to evenness of
+  the adjoint weights. On every subset of the Lie algebra the analytic
+  orbit predicate for $G/N$ is equivalent to the even orbit predicate
+  for $G$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The principal generator condition for $p_n$ implies that the
+  quotient analytic condition forces even weights. Conversely both
+  scalar signs lie in $N$. Thus the neutral exponential of an even
+  triple and the standard reference $(-1)^{n+1}$ have ratio in $N$.
+  Apply the quotient defect criterion. A triple represents the same
+  orbit in the two actions, so the two implications pass to represented
+  orbits. Each predicate supplies its own witness.
+\end{proof}
