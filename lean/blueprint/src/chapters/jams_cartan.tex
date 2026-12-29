@@ -1,0 +1,119 @@
+\chapter{The Cartan subalgebra in the classical matrix models}
+\label{chap:jams_cartan}
+
+We work in the coordinates of JAMS (2.1) before choosing a highest weight. This
+supplies reductivity and the Cartan subalgebra for the six classical rows. The
+upper triangular Borel and its projection are tracked in \#387.
+
+\begin{lemma}[Splitting in the adjoint space]
+  \label{lem:jc_ideals}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_ideal_lift, BMSZ.Theory.Paper.JAMS.Family.central_derived_commute, BMSZ.Theory.Paper.JAMS.Family.commuting_ideal_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.solvable_step_descent}
+  \leanok
+  \uses{lem:jams_adjoint_lift}
+  For any ideal $I$ of one of the three matrix Lie algebras and any $v$ there is
+  $w$ with $v-w\in I$ such that $[x,w]\in I$ implies $[x,w]=0$. Where this holds
+  for every ideal, an ideal with central derived ideal is abelian, an abelian
+  ideal is central, and every solvable ideal is central.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the orthogonal representative of the coset. The adjoints of the bracket
+  operators preserve $I$, so the bracket with $w$ is orthogonal to $I$. If
+  $[I,I]$ is central, split $y\in I$ modulo $[I,I]$. The representative is in
+  $I$, hence its bracket with $x\in I$ lies in $[I,I]$ and vanishes. If $I$ is
+  abelian, split an arbitrary $x$ modulo $I$ and bracket with $y\in I$ to obtain
+  the same conclusion. Descend the derived series from its zero term.
+\end{proof}
+
+\begin{theorem}[Reductivity in the given representation]
+  \label{thm:jc_reductive}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_reductive, BMSZ.Theory.Paper.JAMS.Family.solvable_matrix_ideal}
+  \leanok
+  \uses{lem:jc_ideals}
+  The solvable radical of each matrix Lie algebra is its center. Every member of
+  a solvable ideal commutes with the whole Lie algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The algebra is finite dimensional, so its radical is solvable and the preceding
+  lemma applies. The reverse inclusion holds because the center is an abelian
+  ideal.
+\end{proof}
+
+\begin{definition}[Coordinates on the defining columns]
+  \label{def:jc_sign}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classicalSize, BMSZ.Theory.Paper.JAMS.Family.gramSign, BMSZ.Theory.Paper.JAMS.Family.separatingEntry}
+  \leanok
+  \uses{def:jams_character}
+  Put $i'=n-1-i$ in zero-based coordinates, $s_i=F_{i,i'}$ for the defining
+  matrix $F$ and $d_i=n-1-2i$. The classical cases are the symmetric form in
+  every dimension and the alternating form in even dimension.
+\end{definition}
+
+\begin{lemma}[The form equations]
+  \label{lem:jc_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gram_entry, BMSZ.Theory.Paper.JAMS.Family.gram_sign_sq, BMSZ.Theory.Paper.JAMS.Family.orthogonal_sign}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.symplectic_sign, BMSZ.Theory.Paper.JAMS.Family.gram_mul_entry, BMSZ.Theory.Paper.JAMS.Family.mul_gram_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_entry, BMSZ.Theory.Paper.JAMS.Family.classical_diagonal_rev, BMSZ.Theory.Paper.JAMS.Family.diagonal_part_mem}
+  \leanok
+  \uses{def:jc_sign}
+  The only possible nonzero entry of row $i$ of $F$ is $s_i$. The Lie condition
+  is $s_i X_{ij}=-s_j X_{j',i'}$. Taking the diagonal part preserves the
+  condition. In the classical cases $s_i^2=1$ and $X_{i'i'}=-X_{ii}$. The
+  orthogonal signs are $1$, and the symplectic signs reverse under reflection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In $X^t F=F(-X)$ take entry $(j,i')$. Each product collapses to one summand.
+  Reflection permutes the indices, so these equations also suffice. Retaining
+  only the diagonal preserves both sides and the nonzero signs cancel there. Even
+  dimension interchanges the two halves in the alternating case.
+\end{proof}
+
+\begin{lemma}[A diagonal element detecting the off-diagonal entries]
+  \label{lem:jc_separation}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.separating_rev, BMSZ.Theory.Paper.JAMS.Family.separating_injective, BMSZ.Theory.Paper.JAMS.Family.diagonal_matrices_commute}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.diagonal_skew_of_rev, BMSZ.Theory.Paper.JAMS.Family.diagonal_bracket_entry, BMSZ.Theory.Paper.JAMS.Family.matrix_bracket_apply}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.coordinate_diagonal_commutes, BMSZ.Theory.Paper.JAMS.Family.diagonal_detects}
+  \leanok
+  \uses{def:jc_sign}
+  The $d_i$ are distinct and $d_{i'}=-d_i$. A diagonal with reflected entries of
+  opposite sign belongs to the Lie algebra. For diagonal $Y$ one has
+  $[X,Y]_{ij}=(Y_{jj}-Y_{ii})X_{ij}$. If the diagonal entries of $Y$ are
+  distinct, a diagonal bracket forces $X$ to be diagonal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The index formula gives the two identities for $d$. In the form equation the
+  only terms to compare lie on the antidiagonal. Expand the bracket as a
+  difference of matrix products. Diagonal matrices commute. For $i\ne j$, cancel
+  the nonzero difference in the displayed formula.
+\end{proof}
+
+\begin{definition}[The chosen diagonal]
+  \label{def:jc_cartan}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixDiagonal, BMSZ.Theory.Paper.JAMS.Family.regularDiagonal}
+  \leanok
+  \uses{lem:jc_separation}
+  Use the Lie subalgebra of all diagonal matrices in the given Lie algebra and
+  let $D$ have diagonal entries $d_i$.
+\end{definition}
+
+\begin{theorem}[The diagonal is a Cartan subalgebra]
+  \label{thm:jc_cartan}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.regular_mem_diagonal, BMSZ.Theory.Paper.JAMS.Family.regular_diagonal_injective, BMSZ.Theory.Paper.JAMS.Family.matrix_diagonal_abelian}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.mem_matrix_diagonal, BMSZ.Theory.Paper.JAMS.Family.regular_centralizer, BMSZ.Theory.Paper.JAMS.Family.diagonal_cartan}
+  \leanok
+  \uses{def:jc_cartan, lem:jc_separation}
+  The diagonal subalgebra is abelian, is the centralizer of $D$ and equals its
+  normalizer. Hence it is a Cartan subalgebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The diagonal elements commute. An element of the normalizer brackets $D$ into
+  the diagonal. The separation argument forces it to lie there itself. This gives
+  both the centralizer and normalizer assertions. An abelian Lie algebra is
+  nilpotent. The empty index set and the abelian orthogonal algebra in size two
+  require no exception.
+\end{proof}
