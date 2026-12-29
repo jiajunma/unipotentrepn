@@ -1,0 +1,46 @@
+\chapter{Real and quaternionic columns in the linear rows}
+\label{chap:jams_gl_columns}
+
+The two general linear rows of Table 2.1 use different real forms of the
+complex matrix algebra. For issue \#484 we check the products and the
+uniqueness of the two real coordinates in the column maps already used to test
+paths.
+
+\begin{lemma}[Multiplication in the prescribed order]
+  \label{lem:jgl_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_columns_mul, BMSZ.Theory.Paper.JAMS.Family.second_quaternion_matrix_mul, BMSZ.Theory.Paper.JAMS.Family.quaternion_blocks_mul}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.first_quaternion_matrix_mul, BMSZ.Theory.Paper.JAMS.Family.quaternion_columns_mul}
+  \leanok
+  \uses{def:jd_columns}
+  Both column maps preserve products. For quaternionic matrices with coefficient
+  pairs $(a,b)$ and $(c,d)$ the pair of the product is $(ac-b\overline
+  d,ad+b\overline c)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For real entries, the inclusion in $\mathbb C$ commutes with each finite sum of
+  products. In the quaternionic case, apply the scalar multiplication formula to
+  each summand of a matrix entry. Summing gives the two stated coefficients.
+  Multiply the block matrices with rows $(a,-b)$ and $(\overline b,\overline a)$
+  before applying the common reindexing. The four resulting blocks are the two
+  coefficients with the required signs and conjugates.
+\end{proof}
+
+\begin{theorem}[Unique real coordinates]
+  \label{thm:jgl_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_columns_pair, BMSZ.Theory.Paper.JAMS.Family.quaternion_columns_pair}
+  \leanok
+  \uses{lem:jd_columns}
+  For each column map $r$, the map $(X,Y)\mapsto r(X)+i r(Y)$ is bijective onto
+  the full complex matrix algebra, of size $n$ in the real case and $2n$ in the
+  quaternionic case.
+\end{theorem}
+\begin{proof}
+  \leanok
+  This is a real-linear map. The column decompositions give surjectivity. The
+  real dimensions on the two sides are $2n^2$ in the first case and $8n^2$ in the
+  second. Hence the kernels vanish, including at $n=0$.
+\end{proof}
+
+These statements concern the defining matrices. Passing from paths to operators
+on a smooth representation still requires the derivative of that action.

@@ -2354,6 +2354,9 @@ import CombUnipotent.Theory.JAMSLinearDifferential
 import CombUnipotent.Theory.JAMSLinearSpans
 import CombUnipotent.Theory.JAMSQuaternionDecomposition
 import CombUnipotent.Theory.JAMSQuaternionPaths
+import CombUnipotent.Theory.JAMSColumnBijections
+import CombUnipotent.Theory.JAMSColumnProducts
+import CombUnipotent.Theory.JAMSQuaternionProduct
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
 import CombUnipotent.Theory.JAMSRealPaths
@@ -2389,6 +2392,10 @@ import CombUnipotent.Theory.JAMSFlagRelations
 import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
+import CombUnipotent.Theory.JAMSNativeComplexification
+import CombUnipotent.Theory.JAMSNativeOperator
+import CombUnipotent.Theory.JAMSNativeTangent
+import CombUnipotent.Theory.JAMSRealFormParts
 import CombUnipotent.Theory.JAMSClassicalCoefficients
 import CombUnipotent.Theory.JAMSClassicalSlots
 import CombUnipotent.Theory.JAMSReflectedIntervals
@@ -3463,6 +3470,7 @@ import CombUnipotent.Theory.MixedParameterPartner
 import CombUnipotent.Theory.MixedParameterPlainLevi
 import CombUnipotent.Theory.MixedParameterPullback
 import CombUnipotent.Theory.MixedParameterQuaternionAction
+import CombUnipotent.Theory.MixedParameterQuaternionParts
 import CombUnipotent.Theory.MixedParameterQuaternionLine
 import CombUnipotent.Theory.MixedParameterRealLine
 import CombUnipotent.Theory.MixedParameterRemainder
@@ -4150,6 +4158,7 @@ import CombUnipotent.Theory.GoodOscillatorTangent
 import CombUnipotent.Theory.GoodOscillatorTransport
 import CombUnipotent.Theory.GoodOscillatorTranspose
 import CombUnipotent.Theory.GoodOscillatorTriangle
+import CombUnipotent.Theory.GoodOscillatorTangentMatrix
 import CombUnipotent.Theory.GoodOscillatorUniversal
 import CombUnipotent.Theory.GoodOscillatorWeakAction
 import CombUnipotent.Theory.GoodOscillatorWeakCategory
@@ -7456,6 +7465,17 @@ import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.TwoDenominators
 import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
+import CombUnipotent.AC.ReesProjectProduct
+import CombUnipotent.AC.ReesProjectLetter
+import CombUnipotent.AC.ReesProjectTwice
+import CombUnipotent.AC.ReesShiftedCommutator
+import CombUnipotent.AC.ReesOrderPieces
+import CombUnipotent.AC.ReesCommutingImage
+import CombUnipotent.AC.ReesOrderNoetherian
+import CombUnipotent.AC.ReesOrderGenerators
+import CombUnipotent.AC.ReesOrderCommutators
+import CombUnipotent.AC.ReesOrderEvaluation
+import CombUnipotent.AC.ReesLieNoetherian
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.TargetOpens
@@ -7463,6 +7483,7 @@ import CombUnipotent.AC.PrincipalFlat
 import CombUnipotent.AC.SourceFlat
 import CombUnipotent.AC.GraphCokernel
 import CombUnipotent.AC.GraphAlong
+import CombUnipotent.AC.CompactOrbits
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
@@ -7479,6 +7500,8 @@ import CombUnipotent.AC.CompactVacua
 import CombUnipotent.AC.TraceFiltration
 import CombUnipotent.AC.TraceRelations
 import CombUnipotent.AC.RelativeModel
+import CombUnipotent.AC.RelativeKernel
+import CombUnipotent.AC.LaurentEquiv
 import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
 import CombUnipotent.AC.SignatureBounds

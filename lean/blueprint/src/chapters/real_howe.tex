@@ -3911,3 +3911,161 @@ module $M$.
 The normalized chart computation still has to exhibit the compact
 picture, the finite generating lattice and the full-rank minors
 providing the individual powers at the prescribed parameter.
+
+\subsection{The compact generators and the minor at the symbol point}
+
+\begin{lemma}[Changing parameter charts in a shifted free block]
+  \label{lem:hw_minor}
+  \lean{BMSZ.Theory.LeviExtension.Columns.Scaled, BMSZ.Theory.LeviExtension.Columns.scaling_matrix, BMSZ.Theory.LeviExtension.Columns.minor_ne_zero, BMSZ.Theory.LeviExtension.Columns.Plane, BMSZ.Theory.LeviExtension.Columns.atSymbol, BMSZ.Theory.LeviExtension.Columns.atFibre, BMSZ.Theory.LeviExtension.Columns.eval_symbol, BMSZ.Theory.LeviExtension.Columns.eval_fibre, BMSZ.Theory.LeviExtension.Columns.Graded, BMSZ.Theory.LeviExtension.Columns.scaled_of_graded, BMSZ.Theory.LeviExtension.Columns.choose_minor, BMSZ.Theory.LeviExtension.Columns.clear_graded}
+  \leanok
+  Take finitely many rows with degrees $r_i$, and any family of
+  columns with degrees $d_j$, over $\mathbf C[t,s]$. Suppose
+  $t^{r_i}F_{ij}$ is homogeneous of degree $d_j$. If the columns
+  at $(0,1)$ span all rows, there is a square submatrix whose
+  determinant at $(0,1)$ is nonzero. The determinant of this
+  submatrix at $(1,z)$ is a nonzero polynomial.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a basis among the columns at $(0,1)$ and reindex it
+  by the rows. Let $D(u)=F(u,1)$ and $P(z)=F(1,z)$ on this
+  selection. For $u\ne0$ homogeneity gives
+  \[
+    \operatorname{diag}(u^{r_i})D(u)
+       =P(u^{-1})\operatorname{diag}(u^{d_j}).
+  \]
+  If $\det P$ were zero, then $u\det D(u)$ would vanish at every
+  complex number. This contradicts $\det D(0)\ne0$.
+  In particular no rank condition at $(1,0)$ is required.
+\end{proof}
+
+\begin{lemma}[Clearing a block over the local coefficient ring]
+  \label{lem:hw_column_powers}
+  \lean{BMSZ.Theory.LeviExtension.Columns.origin, BMSZ.Theory.LeviExtension.Columns.origin_prime, BMSZ.Theory.LeviExtension.Columns.Scalars, BMSZ.Theory.LeviExtension.Columns.coeffMap, BMSZ.Theory.LeviExtension.Columns.parameter, BMSZ.Theory.LeviExtension.Columns.unit_at_origin, BMSZ.Theory.LeviExtension.Columns.power_times_unit, BMSZ.Theory.LeviExtension.Columns.residue_at_origin, BMSZ.Theory.LeviExtension.Columns.adjugate_combination, BMSZ.Theory.LeviExtension.Columns.clear_columns, BMSZ.Theory.LeviExtension.Columns.parameter_nonzero, BMSZ.Theory.LeviExtension.Columns.parameter_nonunit, BMSZ.Theory.LeviExtension.Columns.exact_order, BMSZ.Theory.LeviExtension.Columns.empty_minor}
+  \leanok
+  Let $\mathcal O=\mathbf C[z]_{(z)}$, let $v_i$ belong to an
+  $\mathcal O$-module, and let $A$ be a submodule containing
+  every $\sum_i F_{ij}(1,z)v_i$ in the preceding lemma.
+  Some power of $z$ takes every $v_i$ into $A$. Any prescribed
+  order $b\geq0$ occurs for a single column. The empty minor
+  has determinant one.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_minor}
+  \leanok
+  Evaluation at zero gives the residue of a fraction by division
+  by the nonvanishing denominator. Every nonzero polynomial
+  factors as $z^b u$ with $u$ a unit of $\mathcal O$. Multiply
+  the selected columns by the adjugate and use this factorization
+  for the determinant. This gives $z^b v_i\in A$. For sharpness
+  take $F=s^b$, which is $1$ on the symbol chart and $z^b$ on
+  the other chart. The parameter is nonzero and a nonunit, so
+  $z^b$ divides $z^n$ precisely when $b\leq n$.
+\end{proof}
+
+\begin{theorem}[Specialization from homogeneous compact columns]
+  \label{thm:hw_from_columns}
+  \lean{BMSZ.Theory.LeviExtension.ParameterLattice.Axis.Generated, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.auxiliary_generated, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.auxiliary_ascending, BMSZ.Theory.LeviExtension.ParameterLattice.localAxis, BMSZ.Theory.LeviExtension.ParameterLattice.parameter_power, BMSZ.Theory.LeviExtension.ParameterLattice.clear_span, BMSZ.Theory.LeviExtension.ParameterLattice.HasColumns, BMSZ.Theory.LeviExtension.ParameterLattice.clear_of_columns, BMSZ.Theory.LeviExtension.ParameterLattice.finite_of_columns}
+  \leanok
+  Use the two fibres $W=A/zA$ and $I=B/zB$ on a classical
+  cover, with finite compact multiplicities on $I$ and
+  compact-equivariant generators $e(I)$ over $\mathcal O$ in $B$.
+  Suppose a finite compact space generates $A$ under the ring,
+  compact and Lie actions. Suppose each $e(v)$ belongs to the
+  span over $\mathcal O$ of a block as above whose evaluated
+  columns lie in $A$. Then $W$ and $I$ have finite length, one
+  exponent $N$ works for all of $B$, and a finite compact space
+  generates $I$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_column_powers,thm:hw_constant_sections}
+  \leanok
+  Project the finite compact space to $W$. The inverse image of
+  its Lie hull is stable under the ring since a scalar acts on
+  $W$ by its residue. It contains the generators, so the hull
+  is all of $W$. Its good filtration gives the ascending chain
+  condition. Each section is cleared by the exponent of its
+  own block. Apply the preceding specialization theorem with
+  the ring action and parameter just computed.
+\end{proof}
+
+\subsection{The enlarged lattice on the punctured axes}
+
+\begin{lemma}[Cancellation on coefficient blocks]
+  \label{lem:hw_punctured}
+  \lean{BMSZ.Theory.LeviExtension.Punctured.Covers, BMSZ.Theory.LeviExtension.Punctured.Covers.enlarge, BMSZ.Theory.LeviExtension.Punctured.Covers.power, BMSZ.Theory.LeviExtension.Punctured.lift_power, BMSZ.Theory.LeviExtension.Punctured.Covers.cancel, BMSZ.Theory.LeviExtension.Punctured.Agreement, BMSZ.Theory.LeviExtension.Punctured.away, BMSZ.Theory.LeviExtension.Punctured.killed, BMSZ.Theory.LeviExtension.Punctured.killed_iff, BMSZ.Theory.LeviExtension.Punctured.fraction_zero, BMSZ.Theory.LeviExtension.Punctured.reflects_killed, BMSZ.Theory.LeviExtension.Punctured.bijective_away, BMSZ.Theory.LeviExtension.Punctured.cleaned, BMSZ.Theory.LeviExtension.Punctured.cleaned_injective, BMSZ.Theory.LeviExtension.Punctured.cleaned_power}
+  \leanok
+  Let $s,t$ be elements of a commutative ring $R$, and
+  $A\subset L\subset M$ be $R$-modules. Suppose each $x\in M$
+  lies in a Noetherian submodule $B$ such that for every $y\in B$
+  there are $n\geq0$ and $w\in B$ with $s^n y-tw\in A$.
+  If $tx\in L$, some $s^n x$ belongs to $L$.
+  A linear map with kernel and cokernel locally killed by
+  powers of $s$ becomes an isomorphism upon inverting $s$.
+  Its map after removing power torsion is injective.
+\end{lemma}
+\begin{proof}
+  \uses{lem:ac_rees_steps}
+  \leanok
+  On $B$ the chain of inverse images of $B\cap L$ under powers
+  of $t$ stabilizes, say at $k$. Iterating the generation hypothesis
+  gives $s^n x-t^k w\in L$ for some $n$ and $w\in B$.
+  Then $t^{k+1}w\in L$, so $t^kw\in L$ and $s^nx\in L$.
+  For the assertions about maps, a fraction is zero exactly when
+  its numerator is power torsion. A lift of a power multiple of a
+  numerator gives a lift of the fraction by multiplying the
+  denominator by the same power.
+\end{proof}
+
+\begin{theorem}[Identification away from both origins]
+  \label{thm:hw_axes}
+  \lean{BMSZ.Theory.LeviExtension.Punctured.multiples, BMSZ.Theory.LeviExtension.Punctured.multiple_zero, BMSZ.Theory.LeviExtension.Punctured.inclusion, BMSZ.Theory.LeviExtension.Punctured.inclusion_mk, BMSZ.Theory.LeviExtension.Punctured.Covers.agree, BMSZ.Theory.LeviExtension.Punctured.equivalence, BMSZ.Theory.LeviExtension.Punctured.equivalence_mk, BMSZ.Theory.LeviExtension.Punctured.specialize, BMSZ.Theory.LeviExtension.Punctured.natural, BMSZ.Theory.LeviExtension.Punctured.equivalence_natural, BMSZ.Theory.LeviExtension.axes_of_generation, BMSZ.Theory.LeviExtension.Punctured.clear_denominator, BMSZ.Theory.LeviExtension.Punctured.covers_iff, BMSZ.Theory.LeviExtension.Punctured.induced, BMSZ.Theory.LeviExtension.Punctured.cleaned_natural}
+  \leanok
+  Suppose the generation hypothesis of the preceding lemma holds
+  for $A$ and holds also with $s,t$ exchanged for $L$. Inclusion
+  then induces isomorphisms
+  \[
+    (L/tL)[s^{-1}]\longrightarrow(M/tM)[s^{-1}],
+    \qquad
+    (L/sL)[t^{-1}]\longrightarrow(M/sM)[t^{-1}].
+  \]
+  These maps, and the injections obtained by dividing the two
+  sides by the corresponding power torsion, intertwine every
+  coefficient-linear operator preserving $L$. On a Noetherian
+  block the generation hypothesis is equivalent to surjectivity
+  after localization.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_punctured}
+  \leanok
+  Modulo $t$ a kernel class is represented by $tx\in L$.
+  The preceding cancellation result makes a power of $s$ take it
+  into $tL$. The cokernel condition follows by generation.
+  Reverse the two parameters for the other map. On a Noetherian
+  block clear the denominator of a preimage to recover generation.
+  Intertwining follows on representatives and fractions.
+\end{proof}
+
+\begin{theorem}[Specialization using punctured generation]
+  \label{thm:hw_free_blocks}
+  \lean{BMSZ.Theory.LeviExtension.Columns.component, BMSZ.Theory.LeviExtension.Columns.component_degree, BMSZ.Theory.LeviExtension.Columns.component_sum, BMSZ.Theory.LeviExtension.Columns.piece, BMSZ.Theory.LeviExtension.Columns.piece_sum, BMSZ.Theory.LeviExtension.Columns.GradedBlock, BMSZ.Theory.LeviExtension.Columns.t, BMSZ.Theory.LeviExtension.Columns.s, BMSZ.Theory.LeviExtension.Columns.lifts_at_point, BMSZ.Theory.LeviExtension.Columns.columns, BMSZ.Theory.LeviExtension.Columns.columns_graded, BMSZ.Theory.LeviExtension.Columns.columns_mem, BMSZ.Theory.LeviExtension.Columns.span_point, BMSZ.Theory.LeviExtension.Columns.span_symbol, BMSZ.Theory.LeviExtension.Columns.span_inducing, BMSZ.Theory.LeviExtension.ParameterLattice.HasBlock, BMSZ.Theory.LeviExtension.ParameterLattice.HasBlock.columns, BMSZ.Theory.LeviExtension.ParameterLattice.finite_of_blocks}
+  \leanok
+  In the compact specialization theorem take a finite shifted free
+  $\mathbf C[t,s]$-block for each constant section, and a graded
+  submodule whose image at $(1,z)$ lies in the smaller lattice.
+  It suffices that the inclusion on the quotients by $t$ be
+  surjective after inverting $s$. The homogeneous columns also
+  span at $(1,0)$ under the opposite generation hypothesis.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_axes,thm:hw_from_columns}
+  \leanok
+  In the block lift a constant vector up to a power of $s$
+  modulo $t$. Evaluation at $(0,1)$ gives the required vector.
+  In row $i$ take the part of degree $k-r_i$ for $k\geq r_i$
+  and zero otherwise. Summing these pieces over a finite
+  common range recovers the lift. The graded submodule contains
+  each piece, so the corresponding columns span and the minor
+  argument applies. Exchanging the point and the two variables
+  gives the last assertion.
+\end{proof}
