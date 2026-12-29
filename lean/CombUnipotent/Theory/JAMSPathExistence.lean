@@ -27,4 +27,12 @@ theorem path_operator_exists {G : Type} [Group G] {X : Action G} [PolynormableSp
   intro v L
   exact hr 0 v L
 
+theorem path_operator_unique {G : Type} [Group G] {X : Action G} [TopologicalSpace G]
+    [PolynormableSpace ℂ X.V] {c : ℝ → G} {D E : X.V →L[ℂ] X.V} (hd : PathOperator X c D) (he :
+    PathOperator X c E) :
+    D = E := by
+  apply ContinuousLinearMap.ext
+  intro v
+  exact weak_derivative_unique (n := 0) X (fun t ↦ X.act (c t) v) (hd v) (he v)
+
 end BMSZ.Theory.Paper.JAMS.Family
