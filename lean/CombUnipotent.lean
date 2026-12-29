@@ -6378,6 +6378,7 @@ import CombUnipotent.Howe.JointHistory
 import CombUnipotent.Howe.CenterApplication
 import CombUnipotent.Howe.CenterStageCharacter
 import CombUnipotent.Howe.CenterIndexedProjection
+import CombUnipotent.Howe.SymbolSeparation
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

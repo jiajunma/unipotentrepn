@@ -4077,3 +4077,99 @@ every matching pair from triangular coefficients on the oscillator.
   order and unitary form. In the three two-row ranges use the
   point theorem on the target of this very map.
 \end{proof}
+
+\section{Separation of the center by its actual Verma evaluations}
+
+\begin{definition}[Tests for the degree of a central element]
+  \label{def:st_symbol_test}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ShortTest, BMSZ.Counting.Continuation.AV.LieData.bracketTest}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.killedSymbols}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.cartanForms}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mixedTest}
+  \leanok
+  Let $z$ be central in the enveloping algebra of a complex
+  reductive Lie algebra $\mathfrak g$. Write $V_d(z)$ for the
+  space of functions $X\mapsto t(X^d)$ where $t$ is a linear
+  functional killing $z$ and every word of length less than $d$.
+  Use the Cartan projection along all root spaces to regard
+  Cartan forms as forms on $\mathfrak g$.
+\end{definition}
+
+\begin{lemma}[Infinitesimal invariance and polarization]
+  \label{lem:st_symbol_deriv}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.bracketTest_apply, BMSZ.Counting.Continuation.AV.LieData.ShortTest.bracket, BMSZ.Counting.Continuation.AV.LieData.bracket_power}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.killedSymbols_deriv, BMSZ.Counting.Continuation.AV.LieData.dual_deriv, BMSZ.Counting.Continuation.AV.LieData.killedSymbols_powers}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ShortTest.prefix_gen, BMSZ.Counting.Continuation.AV.LieData.ShortTest.swap, BMSZ.Counting.Continuation.AV.LieData.ShortTest.power_deriv}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ShortTest.polarize}
+  \leanok
+  The space $V_d(z)$ is stable under differentiation in the
+  directions $X\mapsto[Y,X]$. If $t$ kills the shorter words and
+  $t(X^d)=c f(X)^d$, then $t(X_1\cdots X_d)=c\prod_i f(X_i)$.
+\end{lemma}
+\begin{proof}
+  \uses{def:st_symbol_test}
+  \leanok
+  A commutator with $Y$ replaces one letter by its bracket
+  with $Y$. Thus $u\mapsto t([Y,u])$ kills the shorter words
+  and $z$. Its value on $X^d$ is the derivative of
+  $t((X+a[Y,X])^d)$ at zero by the product rule. This calculation
+  differentiates only scalar functions. In an arbitrary direction $U$,
+  commute the inserted letter to the front. Each error has shorter
+  length. For $d>0$ the derivative is $d\,t(UX^{d-1})$. Cancel $d$
+  and apply induction to $v\mapsto t(Uv)$. The empty word starts
+  the induction.
+\end{proof}
+
+\begin{lemma}[The Cartan powers suffice]
+  \label{lem:st_symbol_regular}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement_onto, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_spans, BMSZ.Counting.Continuation.AV.Powers.factor_mem}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.regular_interpolation, BMSZ.Counting.Continuation.AV.LieData.orbit_factor}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.extend_symbols, BMSZ.Counting.Continuation.AV.Flag.Roots.all_symbols}
+  \leanok
+  If $V_d(z)$ contains the $d$th powers of the Cartan forms,
+  it contains the $d$th powers of all forms.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_symbol_deriv,lem:av_coroot_span,lem:av_regular_shift,lem:av_all_moments}
+  \leanok
+  For $k+n=d$ prove membership of $f^k g^n$ for arbitrary $f$
+  and Cartan $g$, by induction on $k$. Suppose $n>0$.
+  Vary $g$ along the Cartan to obtain $f^k g^{n-1}h$ for all
+  Cartan $h$. Infinitesimal invariance gives the same conclusion
+  for $h=g\circ\mathrm{ad}(Y)$. Indeed the derivative on the
+  $f$ factors is already covered by varying $f$ at step $k$.
+  At regular $g$, use the invariant form to identify it with a
+  Cartan element $H$. The image of $\mathrm{ad}(H)$ contains
+  each positive and negative root space, since the root takes
+  a nonzero value there. Together with the Cartan these spaces
+  exhaust $\mathfrak g$. Take $h=f$. For singular $g$, vary $g$
+  along the sum of the positive roots. Only finitely many complex
+  parameters can lie on walls. Interpolation against every linear
+  functional vanishing on $V_d(z)$ gives the result at zero.
+\end{proof}
+
+\begin{theorem}[Central elements on all Verma modules]
+  \label{thm:st_verma_separates}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.radial_coefficient, BMSZ.Counting.Continuation.AV.Flag.Roots.cartan_coefficient, BMSZ.Counting.Continuation.AV.Flag.Roots.cartan_symbol}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.symbols_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.canonical_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.canonical_separates}
+  \leanok
+  For every reductive algebra and flag as above, the ordinary
+  Verma characters taken together separate all central elements.
+  This includes central directions and the empty root system.
+\end{theorem}
+\begin{proof}
+  \uses{lem:av_highest_coefficient,lem:av_leading_symbol,lem:av_word_independent,lem:st_symbol_deriv,lem:st_symbol_regular}
+  \leanok
+  Subtract two elements with equal characters to obtain $z$.
+  Its highest coefficient vanishes at every parameter. Restrict
+  to any line through the origin in parameter space and extract
+  the coefficient of degree $d$. Extend this linear test on
+  polynomial functions to functions on the line. By the leading
+  symbol calculation it kills shorter words and gives the
+  $d$th power of the corresponding Cartan form on $X^d$.
+  Apply the preceding lemma. If $z$ has a nonzero PBW coefficient,
+  take $d$ maximal among those lengths. Polarization now makes the
+  degree $d$ polynomial with these coefficients zero on the
+  entire dual. Distinct PBW multisets give independent monomials,
+  contradicting the choice of $d$.
+\end{proof}

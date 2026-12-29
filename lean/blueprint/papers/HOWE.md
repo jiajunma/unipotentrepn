@@ -1142,6 +1142,20 @@ specified adjacent metaplectic range the point theorem applies directly.
 The lower bound of [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
 remains a hypothesis in all three cases.
 
+### Separation of central elements
+
+For [#529](https://github.com/jiajunma/unipotentrepn/issues/529) use
+the [ordinary highest coefficient](../../CombUnipotent/Annihilator/HighestCoefficient.lean)
+at every complex weight. To prove injectivity, [take its leading term](../../CombUnipotent/Howe/SymbolCartan.lean)
+on each Cartan line. [The regular tangent calculation](../../CombUnipotent/Howe/SymbolRegular.lean)
+and [interpolation](../../CombUnipotent/Howe/SymbolInterpolation.lean)
+give every linear form to the required power. Recover ordered words by
+[polarization](../../CombUnipotent/Howe/SymbolPolarization.lean).
+[The resulting separation theorem](../../CombUnipotent/Howe/SymbolSeparation.lean)
+applies to the ordinary center before taking component invariants.
+[Issue #536](https://github.com/jiajunma/unipotentrepn/issues/536)
+concerns the signed spectral coordinates on the invariant center.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
