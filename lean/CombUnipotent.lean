@@ -6393,6 +6393,7 @@ import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
+import CombUnipotent.AC.FilteredLift
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open

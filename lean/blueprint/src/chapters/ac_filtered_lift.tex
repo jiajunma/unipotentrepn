@@ -1,0 +1,130 @@
+\chapter{Nilpotent support on the specified image filtration}
+\label{chap:ac_filtered_lift}
+
+\begin{definition}[The two support questions]
+  \label{def:ac_nil_symbols}
+  \lean{BMSZ.AC.HC.NilpotentSymbols, BMSZ.AC.Model.NilpotentTransfer}
+  \leanok
+  \uses{def:ac_support,lem:ac_symbol_slice,def:ac_model}
+  On a classical cover, Issue 235 asks whether every good filtration
+  of a finite length Harish-Chandra module has nilpotent support.
+  Issue 236 starts with any compatible good filtration $F$ with this
+  support property and asks for the same conclusion on the prescribed
+  image filtration on the full quotient. Here compatibility means
+  equality of the given raising operators with the differentiated
+  action in the indicated directions.
+\end{definition}
+
+\begin{lemma}[One exponent for the whole nilpotent slice]
+  \label{lem:ac_nil_ideal}
+  \lean{BMSZ.AC.nilIdeal, BMSZ.AC.nilIdeal_zero, BMSZ.AC.Symbols.nil_of_power}
+  \lean{BMSZ.AC.Symbols.power_of_nil}
+  \leanok
+  \uses{def:ac_nil_symbols,thm:ac_slice_ring,thm:ac_support_power}
+  Write $I$ for the ideal of all polynomials vanishing on the
+  nilpotent points of $\mathfrak p$. For a module whose action
+  descends to the slice ring, its support there consists of
+  nilpotent points if and only if $I^m$ kills it for some $m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $t\in\mathbb C$ the polynomial in $x$ given by
+  $\det(t-x)-t^{\dim V}$ lies in $I$. A common zero thus has
+  characteristic polynomial $X^{\dim V}$ and is nilpotent.
+  If a power kills the module, every support point is a common
+  zero. Conversely, pass to the finite type ring of the slice.
+  Its closed points are the actual complex points. The image of
+  $I$ lies in the radical of the annihilator by the Nullstellensatz.
+  This image is finitely generated there, so a single power works.
+  Pull the action back to the polynomial variables.
+\end{proof}
+
+\begin{theorem}[Transport without regular descent]
+  \label{thm:ac_nil_transport}
+  \lean{BMSZ.AC.switch_nilpotent, BMSZ.AC.Model.transport_nil}
+  \leanok
+  \uses{lem:ac_nil_ideal,lem:howe_trace_nilpotent,thm:ac_transport}
+  Write $I'$ for the source ideal and $I$ for the target ideal.
+  In the polynomial ring $A$ of the polarization one has
+  $(M^*I)^\ell\subset (M'^* I')$ for some $\ell$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At a common zero of the source equations the product $f g$ is
+  nilpotent. Since $(g f)^{n+1}=g(f g)^n f$, the other product
+  is nilpotent as well. The polarization gives its membership in
+  the target slice. Apply the Nullstellensatz in $A$ and use finite
+  generation there. No rank restriction was used.
+\end{proof}
+
+\begin{lemma}[Detection and the central quotient condition]
+  \label{lem:ac_trace_detection}
+  \lean{BMSZ.AC.PowerTraces.Detection, BMSZ.AC.PowerTraces.detection, BMSZ.AC.PowerTraces.CentralCone}
+  \leanok
+  \uses{lem:howe_trace_nilpotent,thm:ac_orbit_matrices}
+  An endomorphism of a finite-dimensional complex space whose
+  positive powers all have zero trace is nilpotent. Define the
+  central quotient condition to say that the trace matrix of every
+  point of the PBW variety of an ideal over a central character is
+  nilpotent. The ideal may be any two-sided ideal over that character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the first $\dim V$ traces in the characteristic equation
+  argument of Lemma~\ref{lem:howe_trace_nilpotent}. This includes
+  dimension zero.
+\end{proof}
+
+\begin{proposition}[From central quotients to every source filtration]
+  \label{prop:ac_nil_source}
+  \lean{BMSZ.AC.PowerTraces.translate_nil, BMSZ.AC.PowerTraces.simple_nil, BMSZ.AC.PowerTraces.nil_variety}
+  \lean{BMSZ.AC.PowerTraces.nilpotent_of_cone}
+  \leanok
+  \uses{lem:ac_trace_detection,lem:ac_schur,thm:ac_components,thm:ac_av_sequence,lem:ac_composition,thm:ac_pbw_forward}
+  The central quotient condition implies the support assertion of
+  Issue 235 for all classical covers of the same space.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take a simple differentiated quotient of an irreducible pair.
+  Its annihilator lies over a central character. The trace matrix
+  for a translate is the inverse conjugate of the original one,
+  hence is also nilpotent. Use all the translates in the component
+  formula. The zero module has empty variety. The exact sequence
+  formula and induction on finite length now give nilpotence on
+  the whole annihilator variety. Apply the forward PBW inclusion
+  and trace recovery to each good filtration.
+\end{proof}
+
+\begin{theorem}[A fixed realization for all the filtrations]
+  \label{thm:ac_filtered_lift}
+  \lean{BMSZ.AC.Model.filtered_lift, BMSZ.AC.Model.nilpotent_transfer, BMSZ.AC.Model.realized_filtrations}
+  \leanok
+  \uses{thm:ac_weighted,thm:ac_nil_transport,lem:ac_symbol_slice,prop:hw_polynomial_realization,prop:hw_ascending,def:ac_nil_symbols}
+  Given the source sheet condition, every compatible good $F$
+  gives a good filtration $T$ of the full quotient with its
+  prescribed operators. It has the surjection of JAMS 8.4 and
+  inherits nilpotence of support. This proves Issue 236.
+  For classical covers with the prescribed vacuum squares, suppose
+  the source satisfies Issue 235. For every finite length input
+  there is a unique realization with the prescribed operators,
+  the ascending chain condition and this nilpotent image
+  filtration for every compatible good $F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The quotient map $q$ is fixed before $F$. Take
+  \[
+    T_i=\sum_{\lfloor d/2\rfloor+m\le i} q(A_d\otimes F_m).
+  \]
+  The source symbols act through the slice. Take $m_0$ with
+  $(I')^{m_0}\operatorname{gr}_F=0$. The preceding transport
+  gives exponent $\ell m_0$ on the balanced tensor over the
+  source ring. It still kills the compact coinvariants and
+  their graded quotient $\operatorname{gr}_T$. Apply
+  Lemma~\ref{lem:ac_nil_ideal}. For the last assertion choose
+  the unique realization and apply the ascending chain argument.
+  The prescribed compact and Lie operators identify the actions
+  for every $T$ without changing its spaces. This step makes no
+  assertion about descending chains.
+\end{proof}
