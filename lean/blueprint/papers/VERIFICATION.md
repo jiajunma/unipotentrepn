@@ -1344,6 +1344,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS23 | b232d5c1aa | 7 | 9 | Subtract the fibre of any stable submodule using the opposite filtrations of S2. This gives the saturated quotient without a flatness hypothesis. Nested lattices agree in the universal class and torsion-free quotients give additivity. Fresh worker 4895859, paired sources 4895912, ledger 4895926. |
 | RS24 | cf649c84f2 | 9 | 10 | For any two Noetherian lattices of equal saturation, a uniform shift identifies their special classes. Specialization is additive for an intertwined short exact sequence with Noetherian middle term and injective parameters on the middle and last terms, on the indicated subquotient-closed domain. Fresh worker 4895931, paired sources 4895957, ledger 4895973. |
 | RS25 | f774a3a23e | 6 | 8 | S4 recovers finite levels and eventual recurrence from a finite polynomial symbol module with the HC directions, exhaustive layers and compact stability. Identification of the specified axis remains open. Fresh worker 4895994, paired sources 4896019, ledger 4896044. |
+| RS26 | b3dce37757 | 4 | 5 | S2 support at a regular central parameter, including density off the divisor over an algebraically closed field. Does not yet identify the two prescribed axes. Fresh worker 4895994, paired sources 4896035, ledger 4896043. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
