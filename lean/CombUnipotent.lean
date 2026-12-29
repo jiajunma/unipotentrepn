@@ -75,6 +75,7 @@ import CombUnipotent.Orbit.InductionCycle
 import CombUnipotent.Orbit.Truncation
 import CombUnipotent.Orbit.SignatureSum
 import CombUnipotent.Orbit.Matching
+import CombUnipotent.Orbit.BundleMatching
 import CombUnipotent.Orbit.Boundary
 import CombUnipotent.Orbit.Nonvanishing
 import CombUnipotent.Orbit.Algorithm
@@ -1216,6 +1217,14 @@ import CombUnipotent.Cartans.BCross
 import CombUnipotent.Cartans.BInducing
 import CombUnipotent.Cartans.BCharacter
 import CombUnipotent.Analysis.IntegralCycleReflectionRank
+import CombUnipotent.Analysis.IntegralBundleRank
+import CombUnipotent.Analysis.IntegralBundlePolar
+import CombUnipotent.Analysis.IntegralBundleReturn
+import CombUnipotent.Analysis.IntegralBundleIncidence
+import CombUnipotent.Analysis.IntegralBundleVacuum
+import CombUnipotent.Analysis.IntegralBundlePath
+import CombUnipotent.Analysis.IntegralBundleSummation
+import CombUnipotent.Analysis.IntegralBundleRepresentatives
 import CombUnipotent.Theory.OrdinarySeries
 import CombUnipotent.Theory.OrdinaryExhaust
 import CombUnipotent.Theory.StarSeries

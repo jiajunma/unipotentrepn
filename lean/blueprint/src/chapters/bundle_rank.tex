@@ -1,0 +1,200 @@
+\chapter{Ranks of successive quotient fibres}
+\label{chap:bundle_rank}
+
+The distinction between two versions of Proposition 10.5 matters here.
+Theorem~\ref{thm:double_formula} starts with the linear span of
+admissible markings. A general stabilizer module of finite rank need
+not have a filtration by those lines. We compute the ranks in the
+two-step bundle construction directly, orbit by orbit. In particular
+the letter $r$ below denotes the dimension of the whole source fibre.
+
+\section{Complement and determinant}
+
+\begin{lemma}[The two coinvariants]
+  \label{lem:bundle_sign_quotient}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Bundle.Reflects.fixed_iff, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Bundle.Reflects.moving_at, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Bundle.Reflects.moving_twist}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Bundle.Reflects.rank, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Bundle.Reflects.rank_pair}
+  \leanok
+  Let $L$ act on a finite dimensional complex space $B$ through
+  $\delta:L\twoheadrightarrow\{1,-1\}$. Then
+  \[
+    \dim B_L + \dim(B\otimes\delta)_L = \dim B .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $\delta(a)=-1$, then $T=\rho(a)$ satisfies $T^2=1$.
+  The span of the differences $\rho(g)v-v$ is exactly the image
+  of $T-1$. For the twisted action it is the image of $-T-1$,
+  which equals the fixed space of the original action. Indeed, a
+  fixed vector $v$ is the image of $-v/2$ under $-T-1$.
+  Rank-nullity gives the formula. This calculation includes
+  zero-dimensional fibres and arbitrary multiplicities.
+\end{proof}
+
+\begin{lemma}[The defect is the complement dimension]
+  \label{lem:bundle_defect}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.Incident.kernel, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Incident.defect, BMSZ.ClassicalSpace.PolarOrbit.Bundle.no_complement}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.determinant_action, BMSZ.ClassicalSpace.PolarOrbit.Bundle.orientation_negative, BMSZ.ClassicalSpace.PolarOrbit.Bundle.reflects}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.joint_twist, BMSZ.ClassicalSpace.PolarOrbit.Bundle.rank_pair, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Incident.naive_rank, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Incident.boundary_rank}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.descended_of_linear, BMSZ.ClassicalSpace.PolarOrbit.Bundle.descended_of_scalar, BMSZ.ClassicalSpace.PolarOrbit.Bundle.descended_twist}
+  \leanok
+  \uses{lem:bundle_sign_quotient}
+  Let $f:V\to W$ be a polarized match at a regular descent.
+  Put $x=f^*f$, $y=ff^*$ and let $(c_1,c_2,\ldots)$ be the
+  columns of $x$. Set $d=\dim W-\sum_{j\ge2}c_j$.
+  Assume the action on the source fibre, including the prescribed
+  vacuum character, is trivial on the kernel of the defining cover.
+  If $d=0$, the first quotient fibre has rank $r$. If $d=1$, the
+  ranks for the original and determinant-twisted inputs add to $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Regularity gives $\ker f=\ker x$, so that
+  $\dim\operatorname{im}f=\operatorname{rank}x=\sum_{j\ge2}c_j$ and
+  $W=\operatorname{im}f\oplus\ker f^*$.
+  The source stabilizer fixes the image pointwise. In dimension zero
+  on the complement this leaves only the covering kernel. In dimension
+  one the scalar action on the complement is the full determinant,
+  which takes both signs since reflection in the complementary line
+  preserves the polarized decomposition and lifts to the cover.
+  The determinant-one subgroup acts trivially by the kernel hypothesis.
+  On the quotient defining the graded fibre the input twist multiplies
+  the joint action by this same determinant. Apply
+  Lemma~\ref{lem:bundle_sign_quotient}. The kernel hypothesis follows
+  either from injectivity of the defining action or directly from
+  cancellation of the two scalar actions on the graded module.
+\end{proof}
+
+\section{The return map}
+
+\begin{lemma}[Matching at the same point]
+  \label{lem:bundle_common_point}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.incident_iff, BMSZ.ClassicalSpace.PolarOrbit.Bundle.reads_iff, BMSZ.ClassicalSpace.PolarOrbit.Bundle.finish_descends, BMSZ.ClassicalSpace.PolarOrbit.Bundle.drop_descends}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.Representatives.maps_iff, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Representatives.forbidden}
+  \leanok
+  Fix two Howe pairs and three representatives $y,x,z$ of signed
+  diagrams $E,F,J$ in the compatible graded spaces. Assume both
+  column descents are regular with the indicated source and target
+  shapes, and that the spaces and diagrams have the required types.
+  A pair of polarized matches $f,g$ with
+  \[
+     ff^*=y,\qquad f^*f=x=gg^*,\qquad g^*g=z
+  \]
+  exists exactly when $F$ descends to $E$ and $J$ descends to $F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the single-step incidence theorem to each pair of prescribed
+  matrices using the same $x$. Each signed descent supplies the
+  corresponding map. Conversely the two maps force the two descents.
+  In the two ordinary branches the operations used below either prepend
+  a pair or remove an allowed one-box pair and prepend zero. Their
+  tails are the source and the truncated source respectively, up to
+  zero padding. Thus they satisfy the signed descent test.
+\end{proof}
+
+
+\begin{lemma}[Return through an orthogonal intermediate space]
+  \label{lem:bundle_return_orthogonal}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.unit_partner, BMSZ.ClassicalSpace.PolarOrbit.Bundle.partner_identity, BMSZ.ClassicalSpace.PolarOrbit.Bundle.returning_eq, BMSZ.ClassicalSpace.PolarOrbit.Bundle.orthogonal_vacuum}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.return_rank, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Path.kernel_agreement, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Path.orthogonalRank_eq}
+  \leanok
+  \uses{lem:bundle_defect, lem:bundle_common_point}
+  In the $B,D$ cases each allowed return has rank $r$, assuming
+  source descent and the orthogonal vacuum normalization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first defect is zero by good descent. If $h$ stabilizes the
+  second match then $(h-1)V$ lies in $\ker gg^*=\ker f^*f=\ker f$.
+  Consequently $fh=f$. We can pair $h$ with the identity at the
+  source. The action it induces on the first quotient is trivial,
+  since the intermediate vacuum is trivial. The second coinvariants
+  therefore leave the full first quotient.
+\end{proof}
+
+\begin{lemma}[Kernel characters at a naive return]
+  \label{lem:bundle_return_naive}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.grade_kernel, BMSZ.ClassicalSpace.PolarOrbit.Bundle.KernelPair.cm, BMSZ.ClassicalSpace.PolarOrbit.Bundle.KernelPair.star}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.star_source_kernel, BMSZ.ClassicalSpace.PolarOrbit.Bundle.star_target_kernel, BMSZ.ClassicalSpace.PolarOrbit.Bundle.identity_match, BMSZ.ClassicalSpace.PolarOrbit.Bundle.fibre_at_one}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.unit_scalar, BMSZ.ClassicalSpace.PolarOrbit.Bundle.scalar_at_kernel, BMSZ.ClassicalSpace.PolarOrbit.Bundle.KernelPair.trivial_rep, BMSZ.ClassicalSpace.PolarOrbit.Bundle.KernelPair.acts_trivially}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.KernelPair.return_rank, BMSZ.ClassicalSpace.PolarOrbit.Bundle.NaivePath.first_rank, BMSZ.ClassicalSpace.PolarOrbit.Bundle.NaivePath.both_naive}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.NaivePath.naive_twists, BMSZ.ClassicalSpace.PolarOrbit.Bundle.NaivePath.determinant_pair}
+  \leanok
+  \uses{lem:bundle_defect, lem:bundle_common_point}
+  Suppose the second defect is zero. Give the two intermediate covers
+  the same defining action and assume their vacuum characters are
+  reciprocal on its kernel. The second quotient has the first rank.
+  Under the source kernel hypothesis, if the first defect is zero,
+  both twists have rank $r$. If it is one in a good descent, the two
+  ranks add to $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every element of the second stabilizer acts as the identity on the
+  defining intermediate space. The identity is an eligible original
+  partner, so the only remaining action on the first output is the
+  target vacuum scalar. Multiplication by the vacuum of the second
+  source cancels it. For $C,M$ the two vacuum formulae give this
+  cancellation when their intermediate half-determinant is the same,
+  since the graded determinant is one on the kernel. In the two
+  quaternionic cases each vacuum restricts to one by its defining
+  formula. Now apply Lemma~\ref{lem:bundle_defect} to the first match.
+  The determinant twist itself is trivial on the defining kernel.
+\end{proof}
+
+\section{Summing the ranks}
+
+\begin{theorem}[Proposition 10.5 for the quotient construction]
+  \label{thm:bundle_sum}
+  \lean{BMSZ.Orbit.SYD.Bundle.cut_full, BMSZ.Orbit.SYD.Bundle.orthogonal_sum, BMSZ.Orbit.SYD.Bundle.symplectic_pair, BMSZ.Orbit.SYD.Bundle.term, BMSZ.Orbit.SYD.Bundle.prop_10_5}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.Choices.bdData, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Choices.cmData, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Choices.valid}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Bundle.Choices.formula, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Choices.independent, BMSZ.ClassicalSpace.PolarOrbit.Bundle.Choices.sum}
+  \leanok
+  \uses{thm:double_matching, lem:bundle_return_orthogonal, lem:bundle_return_naive}
+  Work in the good descent situation of
+  Theorem~\ref{thm:double_matching}, with even target size in
+  quaternionic types. For each signed source diagram $E_i$ take a
+  finite graded module over the polynomial algebra, a compatible
+  action and a source point of fibre rank $r_i$. Assume the source
+  kernel condition. In the branches with a one-dimensional complement
+  supply incident paths with the stated vacuum laws, or compatible
+  orbit representatives as in Lemma~\ref{lem:bundle_common_point}.
+  At two naive steps use the source rank, as justified by
+  Lemma~\ref{lem:bundle_return_naive} on each such path.
+  Write $L_i$ for the resulting signed sum, with both twists in
+  $C,M$ and all intermediate signatures in $B,D,C^*$. Then for any
+  integers $a_i$ and any finite index set,
+  \[
+    \sum_i a_i L_i =
+      b_s I\left(\sum_i a_i r_i [E_i]\right),\qquad
+    b_s=\begin{cases}2&s=B,D,\\1&\text{otherwise}.\end{cases}
+  \]
+  Here $I$ is signed induction for the common descent data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $B,D$, after fixing the final split, the two intermediate
+  signatures insert either one positive or one negative row. Each
+  possible deletion has weight $r_i$. For $C,M$ in defect one, at
+  each legal deletion the two complementary ranks add to $r_i$.
+  Thus the unsigned split formula applies to their sum. At defect
+  zero both twists contribute $r_i$ to the same term. The two
+  quaternionic sums use only the naive rule. Apply the four signed
+  identities of Theorem~\ref{thm:double_matching} with these weights.
+  The result is independent of the incident maps after taking the
+  indicated sums. Linearity gives the formula, even if several
+  modules occur on one orbit or some $a_i$ are negative.
+\end{proof}
+
+\paragraph{Scope of the comparison.}
+The equality is in the free abelian group on signed orbits. Existence
+of the graded representatives with the stated sizes, the identification
+of these quotient terms and their multiplicities with geometric theta
+transfer on all orbit-bounded classes, and comparison with actual
+representation cycles are separate inputs. The rank computation alone
+does not supply those comparisons or a decomposition into admissible
+lines. The effective-difference argument of
+Proposition~\ref{prop:reflection_rank_step} applies once the actual
+classes and their inequalities have been supplied.

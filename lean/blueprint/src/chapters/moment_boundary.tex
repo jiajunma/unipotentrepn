@@ -1090,6 +1090,41 @@ $i$ with $i f k^{-1}=f$. Equivariance gives $iYi^{-1}=Y$ at $Y=ff^*$.
 Lift $i$ through the given surjection.
 \end{proof}
 
+\begin{lemma}[The two pullbacks in polarization coordinates]
+  \label{lem:polar_native_actions}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Pull, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.twist, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.pull_twist, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.change_exists}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.act, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.shift, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.source, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.target}
+  \lean{BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.commute, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.shift_smul, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.shift_semi, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.action, BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Native.actions}
+  \leanok
+  \uses{lem:moment_maps}
+  Fix a finite coordinate system $\beta$ on the polarization in
+  $\operatorname{Hom}(W,V)$ with the two moment pullbacks. Let
+  $s,t$ be the source and target covering maps, with vacuum
+  characters $\zeta_s,\zeta_t$. Define $q_g,r_k$ by
+  \[
+    \beta(q_g z)=s(g)^{-1}\beta(z),\qquad
+    \beta(r_k z)=\beta(z)t(k).
+  \]
+  The operators $p\mapsto\zeta_s(g)\,p\circ q_g$ and
+  $p\mapsto\zeta_t(k)\,p\circ r_k$ commute. The target operator
+  is linear over the source polynomial algebra and semilinear
+  over the target polynomial algebra, with substitution by
+  conjugation by $t(k)^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both matrix operations preserve the polarization. Transport each
+  through the linear isomorphism from the coordinate space onto
+  the image of $\beta$. The two changes commute by injectivity of
+  $\beta$, since they act on opposite sides of each matrix.
+  Evaluate the polynomial substitutions at a coordinate vector.
+  The right multiplication by $t(k)$ fixes the source moment and
+  conjugates the target moment by $t(k)^{-1}$. These identities give
+  the two scalar multiplication rules. Polynomial extensionality
+  gives the claimed identities of operators.
+\end{proof}
+
 \begin{proposition}
   \label{prop:polar_partner}
 \lean{BMSZ.ClassicalSpace.PolarOrbit.Cover.Matches.normalizes,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Compatible.joint,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.Compatible.partner,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.fixes,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.covariant,BMSZ.Analysis.SectionTen.Moment.OrbitFibre.Polarized.PolynomialActions.contribution}

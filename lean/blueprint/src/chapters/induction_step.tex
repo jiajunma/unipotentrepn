@@ -1044,6 +1044,40 @@ Write $N',N,N''$ for the first three dimensions, respectively.
   split tests, including the residual dimension.
 \end{proof}
 
+\begin{proposition}[Construction of the diagram for Proposition 7.4]
+  \label{prop:ten_block_integral}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.nonempty, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.diagram}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.StandardDiagram, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.StandardDiagram.normalization, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.standard, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.exists_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.StandardDiagram.integral, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.proposition_7_4, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.proposition_7_4}
+  \leanok
+  \uses{lem:ten_native_diagram,thm:ten_native_range,thm:general_double}
+  Fix the cover data of $S,A,U,R$. A standard diagram with continuous
+  injective block maps $A\to R$ and $U\to R$ whose images commute
+  exists precisely when $A,U$ have the type dual to $S$ and $R$ has
+  the ambient signature of $(-A)\oplus U$. Here
+  $p_R=q_A+p_U$, $q_R=p_A+q_U$, and the three types for $A,U,R$
+  are all orthogonal or are all equal.
+
+  Under these compatibility conditions, impose the strict tests on
+  $D,E$ of Theorem~\ref{thm:ten_native_range}, including the extra
+  test when $E=2$ in types $C^*,D^*$. One can choose the diagram
+  before choosing the input representation and pairing. For every
+  input with continuous orbit maps and the prescribed coefficient
+  bound of order $\mu$, on a first countable polynormable space,
+  this diagram gives the two iterated integrals and (7.7).
+\end{proposition}
+\begin{proof}
+  \leanok
+  Reading the two dual pairs and the orthogonal sum in a diagram
+  gives the type and signature conditions. Conversely, realize the
+  orthogonal sum and lift its block inclusions using the cover data.
+  Keep those inclusions fixed while constructing the first, second
+  and ambient Fock models. Their vacuum normalizations give the
+  splitting of the ambient model. The strict tests give the joint
+  margin $D+E>\delta$. Apply the normalized comparison of
+  Theorem~\ref{thm:general_double} to each input.
+\end{proof}
+
 \begin{corollary}[One member of the comparison family]
   \label{cor:ten_native_member}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.dk, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.Comparisons, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.member}
