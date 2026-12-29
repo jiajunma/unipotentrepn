@@ -169,3 +169,64 @@ from a single map in the corrected polarization.
   columns depend only on the first source column and the flag
   dimension, leaving the remaining column function unchanged.
 \end{proof}
+
+\begin{lemma}[The two first quotients]
+  \label{lem:hom_double_reflection}
+  \lean{BMSZ.Homogeneous.jointKernelAction, BMSZ.Homogeneous.kernel_moving, BMSZ.Homogeneous.kernel_determinant}
+  \lean{BMSZ.Homogeneous.incident_data}
+  \lean{BMSZ.Homogeneous.kernel_naive_rank, BMSZ.Homogeneous.kernel_reflection, BMSZ.Homogeneous.kernel_pair_rank}
+  \leanok
+  At an incident pair for a good descent, take a regular source
+  stabilizer module in the matching sector. If the defect is zero,
+  the first quotient has the rank of the whole module. If the
+  defect is one, the ranks of the first quotient and of the
+  corresponding quotient after the determinant twist add up to
+  the rank of the module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The relations are precisely the differences for the kernel of
+  the projection from the joint stabilizer. The normalized action
+  there is trivial when the orthogonal complement has dimension
+  zero. In dimension one the orientation character is onto the two
+  signs by reflection, and its kernel acts trivially after
+  normalization. The extra determinant multiplies this action by
+  the orientation. The two coinvariant dimensions are therefore
+  the two complementary eigenspace dimensions. This argument
+  allows nonfaithful covers.
+\end{proof}
+
+\begin{lemma}[Arbitrary first fibres and the second rank at fixed signature]
+  \label{lem:hom_double_fixed}
+  \lean{BMSZ.Homogeneous.determinant_genuine, BMSZ.Homogeneous.determinant_opposite, BMSZ.Homogeneous.entry_quotient_rank}
+  \lean{BMSZ.Homogeneous.opposite_entry, BMSZ.Homogeneous.good_defect}
+  \lean{BMSZ.Homogeneous.source_rank_entry}
+  \lean{BMSZ.Homogeneous.entry_at_incidence, BMSZ.Homogeneous.entry_off_incidence, BMSZ.Homogeneous.entry_opposite}
+  \lean{BMSZ.Homogeneous.entry_tested}
+  \lean{BMSZ.Homogeneous.first_rank_at}
+  \lean{BMSZ.Homogeneous.double_rank_at, BMSZ.Homogeneous.double_opposite}
+  \leanok
+  \uses{lem:hom_double_reflection,lem:hom_double_second}
+  In the setting of Lemma~\ref{lem:hom_double_second}, for any
+  complex class $x$ in the matching sector and any doubled orbit
+  $Z$, the rank of the two consecutive lifts at one signature $p$
+  is
+  \[
+    a\sum_{F:\,Z\to F}\sum_{E:\,F\to E}\operatorname{rk}_E x ,
+  \]
+  with $F$ of signature $p$. Use the sum of the two prescribed
+  determinant tests in $C,\widetilde C$ and the original input
+  otherwise. Here $a$ is as in Lemma~\ref{lem:hom_double_count}.
+  In the opposite sector each first lift and hence each composite
+  vanishes separately, with or without the twist.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a single source orbit, restrict the transfer to the incident
+  terms. Off incidence the corresponding rank is zero. On incidence
+  apply Lemma~\ref{lem:hom_double_reflection}. In the opposite
+  sector a central relation kills the whole quotient. The
+  determinant preserves both sectors, since it factors through
+  the matrix action. Pass to the complex spans by linearity and
+  evaluate the second rank formula.
+\end{proof}
