@@ -323,3 +323,12 @@ import CombUnipotent.Homogeneous.DoubleRankStandard
 import CombUnipotent.Homogeneous.DoubleRankInput
 import CombUnipotent.Homogeneous.DoubleRankTerms
 import CombUnipotent.Homogeneous.DoubleRankActual
+import CombUnipotent.Homogeneous.DoubleRankModels
+import CombUnipotent.Homogeneous.DoubleRankRange
+import CombUnipotent.Homogeneous.DoubleRankRecover
+import CombUnipotent.Homogeneous.DoubleRankStrict
+import CombUnipotent.Homogeneous.DoubleRankLevi
+import CombUnipotent.Homogeneous.DoubleRankFlag
+import CombUnipotent.Homogeneous.DoubleRankNormalized
+import CombUnipotent.Homogeneous.DoubleRankBound
+import CombUnipotent.Homogeneous.DoubleRankOnFlag
