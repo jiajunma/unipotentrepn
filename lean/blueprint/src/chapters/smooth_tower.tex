@@ -4510,3 +4510,214 @@ every matching pair from triangular coefficients on the oscillator.
   projection tests to this center. The height-two point theorem
   supplies the remaining geometric test in the three stated cases.
 \end{proof}
+
+\section{The greatest stable ideal and the smooth annihilator}
+
+Write $U$ for the enveloping algebra of the complex skew endomorphisms
+of the defining space. For a two-sided ideal $J$, put
+$d(J)=\dim V(\operatorname{gr}J)$ in the PBW filtration.
+
+\begin{lemma}[Intersecting the isometric translates]
+  \label{lem:st_ideal_core}
+  \lean{BMSZ.AC.Isometry.core, BMSZ.AC.Isometry.mem_core, BMSZ.AC.Isometry.core_le}
+  \lean{BMSZ.AC.Isometry.core_stable, BMSZ.AC.Isometry.StableOver, BMSZ.AC.Isometry.core_over}
+  \lean{BMSZ.AC.Isometry.core_variety, BMSZ.AC.Isometry.core_dimension, BMSZ.AC.Isometry.greatest_dimension}
+  \leanok
+  Write $J^c=\bigcap_g\operatorname{Ad}(g)^{-1}J$, where $g$
+  ranges over all complex isometries. Then $d(J^c)=d(J)$.
+  If $J$ is proper and contains a stable set $K$, then $J^c$
+  is a proper stable ideal containing $K$. Whenever there is
+  a greatest such stable ideal $I$, we have $d(I)\le d(J)$.
+\end{lemma}
+\begin{proof}
+  \uses{thm:ac_components,thm:ac_finite_translates,lem:ac_dual_union}
+  \leanok
+  There are finitely many translated ideals. Their intersection
+  has variety the union of the translated varieties. Each one is
+  a linear pullback on the skew dual, of dimension at most $d(J)$.
+  Apply the finite union bound. The identity translate gives the
+  reverse inequality. The core contains $K$ by stability, is
+  stable by the group law and is contained in $J$. Use $J^c\subset I$
+  and antitonicity of the variety for the last assertion.
+\end{proof}
+
+\begin{theorem}[The minimum dimension over the prescribed character]
+  \label{thm:st_ideal_minimum}
+  \lean{BMSZ.Howe.JointTest.Adaptation.inverse_proper, BMSZ.Howe.JointTest.Adaptation.column_core, BMSZ.Howe.JointTest.Adaptation.columnKernel}
+  \lean{BMSZ.Howe.JointTest.Adaptation.columnKernel_fixed, BMSZ.Howe.JointTest.Adaptation.columnKernel_stable, BMSZ.Howe.JointTest.Adaptation.column_over}
+  \lean{BMSZ.Howe.JointTest.Adaptation.inverse_column_over, BMSZ.Howe.JointTest.Adaptation.column_greatest, BMSZ.Howe.JointTest.Adaptation.transition}
+  \lean{BMSZ.Howe.JointTest.Adaptation.column_transition, BMSZ.Howe.JointTest.Adaptation.columnKernel_subset, BMSZ.Howe.JointTest.Adaptation.columnKernel_eq}
+  \lean{BMSZ.Theory.Paper.Howe.signatureFamily, BMSZ.Theory.Paper.Howe.signatureSize, BMSZ.Theory.Paper.Howe.greatestMatrix}
+  \lean{BMSZ.Theory.Paper.Howe.greatestMatrix_spec, BMSZ.Theory.Paper.Howe.greatestIdeal, BMSZ.Theory.Paper.Howe.greatestIdeal_spec}
+  \lean{BMSZ.Theory.Paper.Howe.rowVariety, BMSZ.Theory.Paper.Howe.greatest_dimension_min, BMSZ.Theory.Paper.Howe.greatest_lower_iff}
+  \lean{BMSZ.Theory.Paper.Howe.lower_of_top, BMSZ.Theory.Paper.Howe.definingKernel_eq, BMSZ.Theory.Paper.Howe.greatestIdeal_eq}
+  \lean{BMSZ.Theory.Paper.Howe.rowBasis, BMSZ.Theory.Paper.Howe.rowIdeal, BMSZ.Theory.Paper.Howe.rowIdeal_spec}
+  \lean{BMSZ.Theory.Paper.Howe.rowIdeal_minimum, BMSZ.Theory.Paper.Howe.rowIdeal_lower}
+  \leanok
+  For any admissible painting let $K$ be the inverse image in $U$
+  of the invariant kernel in (2.1). The inverse image $I$ of the
+  greatest stable ideal of (2.1) is greatest over $K$. Both inverse
+  images are independent of the adapted basis.
+  The minimum of $d(J)$ over \emph{all} proper two-sided ideals
+  $J$ containing $K$ is $d(I)$. Consequently the dimension condition
+  of Corollary~\ref{cor:st_harish_projection} is equivalent to
+  \[
+               b\le d(I),\qquad
+    b=\dim\{\operatorname{tr}(x\,\cdot)\mid x\in\mathcal O\},
+  \]
+  with $\mathcal O$ the specified full stratum. Inclusion of its
+  trace image in $V(\operatorname{gr} I)$ suffices.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_ideal_core,lem:st_harish_columns,thm:je_action,thm:st_harish_lift}
+  \leanok
+  Pull back the greatest proper stable ideal through the enveloping
+  isomorphism. Transporting any competitor in the reverse direction
+  proves maximality in the order of inclusion. The change of adapted
+  basis acts by a full isometry. Its conjugation on generators
+  intertwines the two column maps. Invariance of each element of
+  the kernel gives the same $K$ and uniqueness gives the same $I$.
+  Lemma~\ref{lem:st_ideal_core} applies also to competitors that
+  are not stable. The ideal $I$ itself attains the bound.
+\end{proof}
+
+\begin{corollary}[A single dimension test for projection]
+  \label{cor:st_ideal_projection}
+  \lean{BMSZ.Theory.Paper.Howe.ideal_detects, BMSZ.Theory.Paper.Howe.ideal_terminal, BMSZ.Theory.Paper.Howe.ideal_projection}
+  \lean{BMSZ.Theory.Paper.Howe.top_projection, BMSZ.Theory.Paper.Howe.ideal_two}
+  \leanok
+  For a nonempty painting assume $b\le d(I)$. Every layer of the full
+  row by a maximal proper subobject has nonzero cycle whenever
+  its cycle is assigned. A terminal
+  integral iterate meeting the marked points agrees with the
+  full row. For a chosen integral step meeting those points,
+  projection has zero kernel and the radical upstairs is the
+  closed space of coinvariant relations. In the three height-two
+  cases of Corollary~\ref{cor:st_two_head} these conclusions hold
+  under the single dimension inequality alone.
+\end{corollary}
+\begin{proof}
+  \uses{thm:st_ideal_minimum,cor:st_harish_projection,cor:st_two_head}
+  \leanok
+  Apply the equivalence to one adapted basis. The projection result
+  then uses exactly the equations of the invariant center. At
+  height two the point test follows from the occupied coefficient
+  and the detection of nonzero subobjects.
+\end{proof}
+
+\begin{lemma}[From prime quotients to a power of the stable ideal]
+  \label{lem:st_ideal_power}
+  \lean{BMSZ.AC.Isometry.simultaneous_unit, BMSZ.AC.Isometry.translate_unit, BMSZ.AC.Isometry.maximal_core}
+  \lean{BMSZ.AC.Isometry.greatest_le_maximal, BMSZ.Theory.Paper.Howe.prime_is_maximal, BMSZ.Theory.Paper.Howe.rowIdeal_power}
+  \leanok
+  The full isometry core of a maximal proper two-sided ideal
+  containing $K$ is maximal among proper stable ideals over $K$.
+  For the preceding $b,K,I$ assume $b\le d(I)$.
+  If $J$ contains $K$ and $d(J)\le b$, some power of $I$ lies in $J$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_ideal_core,thm:st_ideal_minimum,lem:mixed_bound_power,prop:av_strict,lem:av_dimension}
+  \leanok
+  Let $P$ be maximal and let $M$ be proper and stable, containing
+  $P^c$. If $M$ is not contained in $P$, then $P+M=U$. Conjugating
+  gives in each of the finitely many translates an element congruent
+  to $1$ modulo $M$. Their product lies in $P^c$ and remains congruent
+  to $1$, a contradiction. Thus $M\subset P$ and stability implies
+  $M\subset P^c$.
+
+  Now any prime above $J$ has dimension at most $b$. A strictly
+  larger proper ideal would have dimension strictly smaller than
+  $b$ by the growth drop for a prime quotient. This contradicts
+  Theorem~\ref{thm:st_ideal_minimum}. Each such prime is therefore
+  maximal. Its core equals $I$ by the first assertion. The
+  Noetherian power lemma gives the claim for $J$ itself.
+\end{proof}
+
+\begin{lemma}[The dimension comparison on a smooth action]
+  \label{lem:st_ideal_fibre}
+  \lean{BMSZ.AC.Boundary.piece_upper, BMSZ.AC.Boundary.support_upper, BMSZ.Theory.Paper.Howe.realIsometry}
+  \lean{BMSZ.Theory.Paper.Howe.skew_motion, BMSZ.Theory.Paper.Howe.skewDiff, BMSZ.Theory.Paper.Howe.skewDiff_real}
+  \lean{BMSZ.Theory.Paper.Howe.skewDiff_generator, BMSZ.Theory.Paper.Howe.skewDiff_conjugate, BMSZ.Theory.Paper.Howe.skewDiff_derived}
+  \lean{BMSZ.Theory.Paper.Howe.skewDiff_fixes, BMSZ.Theory.Paper.Howe.skewDiff_kills, BMSZ.Theory.Paper.Howe.skewDiff_finite}
+  \lean{BMSZ.Theory.Paper.Howe.skewDiff_ann, BMSZ.Theory.Paper.Howe.graded_upper, BMSZ.Theory.Paper.Howe.skewDiff_upper}
+  \leanok
+  Let $Y$ be a Casselman--Wallach action at a nonempty painting
+  with an assigned marked cycle at the prescribed bound.
+  The differential on the complex skew algebra is equivariant
+  for the original group. Its annihilator $J$ agrees with the
+  annihilator of the compact-finite action and satisfies $d(J)\le b$.
+  On a simple smooth action a stable ideal with a power in $J$
+  lies in $J$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_matrix_map,lem:st_native_chi,lem:st_compact_dimension,lem:st_weyl_chart,lem:st_orbit_data,lem:ac_finite_pieces,lem:ac_half_rank,thm:ac_strict_boundary,lem:mixed_bound_power}
+  \leanok
+  Conjugation of a real velocity by the defining matrices
+  acts by conjugation of the corresponding weak derivative.
+  Extend from the generators to $U$. These operators are derived
+  on the given space, so testing on compact-finite vectors detects
+  their annihilator. The generator comparison identifies it with
+  the annihilator of the algebraic action.
+  A good filtration bounds $d(J)$ by twice the dimension of its
+  graded support in trace coordinates. Cover the support by
+  finitely many graded orbits in the prescribed closure.
+  Each boundary piece satisfies the strict half-dimension estimate.
+  On the top, the rank of the full orbit map is twice the rank of
+  the graded orbit map. The finite union bound gives $d(J)\le b$.
+  Finally, the common kernel of the stable ideal is closed by
+  weak continuity and invariant by covariance. If it is zero,
+  a vanishing power can be shortened by one factor. Irreducibility
+  therefore implies vanishing of the ideal itself.
+\end{proof}
+
+\begin{theorem}[Both conclusions of Lemma 10.8 under one dimension inequality]
+  \label{thm:st_ideal_lemma}
+  \lean{BMSZ.Theory.Paper.Howe.skewDiff_power, BMSZ.Theory.Paper.Howe.skewDiff_nonzero, BMSZ.Theory.Paper.Howe.skewDiff_simple}
+  \lean{BMSZ.Theory.Paper.Howe.row_kernel_test, BMSZ.Theory.Paper.Howe.row_killed_test, BMSZ.Theory.Paper.Howe.paper_kernel_test}
+  \lean{BMSZ.Theory.Paper.Howe.paper_killed_test, BMSZ.Theory.Paper.Howe.bounded_power, BMSZ.Theory.Paper.Howe.bounded_top}
+  \lean{BMSZ.Theory.Paper.Howe.lemma_10_8_of_kernel, BMSZ.Theory.Paper.Howe.lemma_10_8_of_dimension}
+  \leanok
+  Retain the preceding smooth action and assume $b\le d(I)$.
+  Suppose the invariant center acts through the half-neutral
+  character. Then $J$ contains a power of $I$. If the action
+  is nonzero, $d(J)=b$ and its marked cycle is nonzero.
+  If the action is simple then the original matrix differential
+  satisfies the ideal test of (2.2) in every adapted basis.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_ideal_power,lem:st_ideal_fibre,thm:st_ideal_minimum,lem:st_harish_derived,thm:st_lower_detection}
+  \leanok
+  Transfer the kernel test through the chosen column map to
+  obtain $K\subset J$. Apply the power lemma. For a nonzero
+  action $J$ is proper, so the minimum formula forces equality
+  in the upper bound. Detection on the same compact-finite
+  module gives the nonzero cycle. In the simple case remove
+  the power by Lemma~\ref{lem:st_ideal_fibre}. Transport the
+  resulting inclusion back through the column map. Every
+  maximal proper stable ideal over the character equals the
+  greatest such ideal, giving precisely the existential test
+  on the original full-path action.
+\end{proof}
+
+\begin{corollary}[The ideal on the full row, simple quotients and iterates]
+  \label{cor:st_ideal_lifts}
+  \lean{BMSZ.Theory.Paper.Howe.full_killed, BMSZ.Theory.Paper.Howe.quotient_killed, BMSZ.Theory.Paper.Howe.iterated_killed}
+  \lean{BMSZ.Theory.Paper.Howe.terminal_killed}
+  \leanok
+  For every nonempty painting assume $b\le d(I)$. Every simple
+  open quotient of the full smooth row satisfies the ideal test
+  of (2.2), with nonzero cycle bounded by the predicted cycle.
+  This includes the full row or an integral iterate whenever
+  simple. If an integral iterate meets the marked points, the
+  full row is simple and unitarizable, has the prescribed order
+  and cycle, and satisfies the ideal test.
+\end{corollary}
+\begin{proof}
+  \uses{thm:st_ideal_lemma,thm:st_harish_lift,cor:st_ideal_projection}
+  \leanok
+  The full upper estimate and its quotient inequality supply
+  the bounded cycles. The character statement supplies the
+  other hypothesis of Theorem~\ref{thm:st_ideal_lemma}.
+  In the last case the projection comparison gives simplicity
+  and equality of cycles.
+\end{proof}

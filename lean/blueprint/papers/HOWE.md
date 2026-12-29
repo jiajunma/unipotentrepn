@@ -1227,6 +1227,33 @@ still need the lower bound of [#386](https://github.com/jiajunma/unipotentrepn/i
 For a general step they also use the marked point test of
 [#368](https://github.com/jiajunma/unipotentrepn/issues/368).
 
+## From the invariant kernel to the stable ideal
+
+For [#575](https://github.com/jiajunma/unipotentrepn/issues/575)
+[intersection with all isometric translates](../../CombUnipotent/Howe/CoreDimension.lean)
+preserves PBW variety dimension. The [minimum dimension](../../CombUnipotent/Howe/CoreIntrinsic.lean)
+over all proper quotients at the invariant character is attained by the
+greatest stable ideal of (2.1). Thus a single inequality suffices for
+the [projection theorem](../../CombUnipotent/Howe/CoreProjection.lean).
+
+For [#583](https://github.com/jiajunma/unipotentrepn/issues/583)
+the [annihilator on compact-finite vectors](../../CombUnipotent/Howe/CoreFibre.lean)
+is the original smooth annihilator. The graded support gives its
+[upper dimension bound](../../CombUnipotent/Howe/CoreSupport.lean).
+Under the single lower estimate, every prime above this annihilator
+is maximal. The [finite intersection argument](../../CombUnipotent/Howe/CoreMaximal.lean)
+then yields a [vanishing power](../../CombUnipotent/Howe/CorePower.lean).
+[Covariance](../../CombUnipotent/Howe/CoreMotion.lean) lets us remove
+the power on a topologically simple action.
+
+The [conditional Lemma 10.8](../../CombUnipotent/Howe/CoreLemma.lean)
+and [tower applications](../../CombUnipotent/Howe/CoreLifts.lean)
+use the given marked cycle bound. On a nonempty smooth lift or a
+quotient the upper estimate supplies that bound. The lower dimension
+calculation in [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
+and the general recovery of all marked points in
+[#368](https://github.com/jiajunma/unipotentrepn/issues/368) remain open.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
