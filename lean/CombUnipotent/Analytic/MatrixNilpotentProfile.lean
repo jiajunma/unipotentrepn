@@ -90,4 +90,13 @@ theorem matrix_chain_neutrals {ι : Type*} [Fintype ι] [DecidableEq ι] {h e f 
   let L := (@lieEquivMatrix' ℂ _ ι _ _).symm
   exact chain_neutral_comparison (chain_triple_lie_map L t) (chain_triple_lie_map L s) hr
 
+theorem matrix_chain_rank_test {ι : Type*} [Fintype ι] [DecidableEq ι] (X : Matrix ι ι ℂ) (k : ℕ)
+    :
+    matrixPowerRank X k = 0 ↔ X ^ k = 0 := by
+  unfold matrixPowerRank BMSZ.Orbit.powerRank
+  rw [Submodule.finrank_eq_zero, LinearMap.range_eq_bot]
+  let A : Matrix ι ι ℂ ≃ₐ[ℂ] Module.End ℂ (ι → ℂ) := Matrix.toLinAlgEquiv'
+  change A X ^ k = 0 ↔ X ^ k = 0
+  rw [← map_pow, ← map_zero A, A.injective.eq_iff]
+
 end BMSZ.Counting.Analytic
