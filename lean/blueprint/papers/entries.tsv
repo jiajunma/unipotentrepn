@@ -249,3 +249,23 @@ C-6.13	H	RE	HC	C04	cor:root_index prop:cross_frames prop:star_integral_orbits	�
 C-6.14	H	RE	CELL,HC	-	prop:cross_klv@prop_6_14 thm:klv_transfer	相干模上的单射及基元保持	由标准基、KLV 局部关系与归一化公式推出。实际的标准生成元作用及边界条件待识别。
 C-6.15	H	RE	CELL,HC	-	thm:cross_ind prop:cross_klv	两块相干表示的诱导或张量分解	在三组 C-4.5 及参数、虚根比较输入下处理四元数型和普通型。
 C-6.16	H	RE	CELL,HC	-	prop:packet_wall@prop_6_16 thm:klv_transfer	奇异权的唯一特化单射	从交织、基元保持和稳定子余不变取值推出交换方块、单射与不可约像。实际取值仍依赖 C-5.1。
+C-7.1	H	TY	CELL,TYPEA	C04	def:am_inducer prop:am_charts	实 GL 的 Cartan 诱导和	给定 Cartan 枚举、稳定子和符号识别及标准特征公式，构造两段的重数。待实现相干模同构。
+C-7.2	H	TY	CELL,TYPEA	-	def:am_inducer prop:am_charts	四元数 GL 的配对诱导	使用偶秩和配对块上的 ε，仍需实际 Cartan 及相干模比较。
+C-7.3	H	TY	CELL,TYPEA	C04	def:am_inducer prop:am_charts lem:a_rank	酉群及双盖的好坏 Cartan 模	保留 t＋r、t＋s 的签名和覆盖 A 的奇数秩规则，需给出实际稳定子识别。
+C-7.4	H	TY	CELL,TYPEA	-	cor:a_gl_rep cor:am_product prop:a_paper_boxes	实、四元数 GL 乘积计数	双段计数到纸面着色的等势已证，左端需 C-7.1、7.2 的相干重数公式。
+C-7.5	Y	TY	TYPEA,SV,CELL	-	thm:am_wavefront thm:ap_unitary thm:a_signed prop:fair-rank	好奇偶酉群的计数与波前双射	已证签名着色等势和符号秩计算。波前部分使用顶胞腔、轨道闭包区分和非零平移保持闭包等输入。
+C-7.6	H	TY	CELL,TYPEA	-	lem:a_split cor:am_product@lemma_7_6	非空推出坏行成对	已证坏因子重数非零时的分拆命题，实际非空尚需与相干计数相接。
+C-7.7	H	TY	TYPEA,PAR,SV	-	thm:ap_reduction thm:a_count	酉群的归约双射	给定混合形参数、归一化诱导和波前区分后，计数相等并推出双射。
+C-7.8	R	-	SV	-	thm:am_wavefront	混合情形的波前范围	好奇偶的单轨道结论不用于一般混合形。
+C-8.1	H	CT	HC,CELL	C05	def:orbit_lists thm:matrix_packet_frames prop:cartan_family_tables cor:direct_bad	坏部分相干表示的 Cartan 诱导和	六型矩阵表及稳定子已有。向偶符号群直接诱导需先作取向共轭。仍依赖 C-4.5 的实际比较。
+C-8.2	H	CT	HC,CELL	C05	lem:cartan_range thm:odd_induced thm:sp_tables thm:even_table thm:quat_tables lem:direct_split	好部分相干表示的 Cartan 诱导和	D 型改用 W_c，加入范围 n_b−c−d≤2t，根系及成对块按取向修订。有限表到相干模仍用特征输入。
+C-8.3	H	CT	CELL,PRIM	C02,C05	thm:symbol_cell@prop_8_3 thm:j_springer thm:springer_pair thm:cartan_split_label	左胞腔参数、特殊元和 Springer 标号	已有商集双射、唯一特殊成员及截断诱导的二商计算。需把实际 Lusztig 支撑、(8.11) 的 Springer 对应接到同一标号。
+C-8.4	F	WD	-	C05	prop:weyl_lifts prop:lift_trace prop:joint_parity lem:first_product	偶符号群到全符号群的诱导分解	已得两种顺序的提升、重数和零秩项。须把标号计算组装成两条指定外张量模同构。
+C-8.5	D	-	-	C06	def:bad_dots thm:bad_paper	坏部分的着色双分拆	在原条件中要求两幅图的点集相同，与 C-2.24(1) 一致。
+C-8.6	H	CT	CELL	C05,C06	thm:pieri_count thm:cell_multiplicity@prop_8_6 cor:direct_bad	左胞腔上的重数和	给定逐项 Cartan 比较后证好坏着色数之积。D* 非相关分支为零，坏部分采用直接诱导。
+C-8.7	H	CT	CELL,PRIM	C01,C05,C06	cor:cell_main@cor_8_7 thm:cc_classical_route thm:packet_source_count	混合轨道的表示数	在带权特化、经典族去权和上述 Cartan 比较下得到完整公式。仍需实际相干及几何输入。
+C-9.1	H	RE	CELL,PAR	C01,C07	cor:mixed_induction@prop_9_1 thm:sr_all	奇异参数乘积双射	给定墙上的取值识别及相关性后，用单射与 C-8.7 的基数比较。两组实际包尚需识别。
+C-9.2	H	RE	TYPEA,CELL	C06	prop:bad_gl@lemma_9_2 cor:bad_paper_blocks cor:a_gl_rep	坏着色与一般线性因子的计数	公共点集条件下两种着色有显式对应。等于 GL 实际表示数还用 C-2.12。
+C-9.3	H	RE	PAR,CELL,PRIM	C07	thm:fpp_ordinary@prop_9_3 thm:fpp_both cor:block_induction	纯坏奇偶归一化诱导的不可约与双射	先作用于精细成分，仅保留轨道上界。由紧型重数一、支撑和总数推出穷尽。尚需具体诱导、特征及相干比较。
+C-9.4	H	RE	PAR,CELL	-	prop:langlands_94@lemma_9_4 prop:langlands_95	诱导与相干拼合的交换方块	给定标准参数上的两种诱导规则和 Cartan 识别，证明 (9.4)，再由满射得 (9.5)。
+C-9.5	H	RE	PAR,CELL	C07	thm:packet_induction thm:sr_all prop:langlands_95	一般诱导落入目标包且不可约	由 (9.5)、C-9.1、9.3 得出分类，需实际归一化诱导公式及不可约类的识别。
