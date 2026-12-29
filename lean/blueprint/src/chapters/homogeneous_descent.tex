@@ -293,3 +293,41 @@ of the calculations below uses a regular section of an orbit map.
   nonzero element of $L$ for every $x$. This preserves the
   equations and gives the required polynomial vectors.
 \end{proof}
+
+\begin{theorem}[A frame over the generic point]
+  \label{thm:hom_generic_frame}
+  \lean{BMSZ.Homogeneous.FibreCocycle, BMSZ.Homogeneous.compatible, BMSZ.Homogeneous.FibreCocycle.column}
+  \lean{BMSZ.Homogeneous.FibreCocycle.diagonal, BMSZ.Homogeneous.FibreCocycle.det, BMSZ.Homogeneous.FibreCocycle.frame_det}
+  \lean{BMSZ.Homogeneous.extract_basis, BMSZ.Homogeneous.det_of_basis, BMSZ.Homogeneous.sectionValues}
+  \lean{BMSZ.Homogeneous.frame_from_span, BMSZ.Homogeneous.SeparatedColumns, BMSZ.Homogeneous.ClosedLifts}
+  \lean{BMSZ.Homogeneous.generic_span, BMSZ.Homogeneous.generic_frame, BMSZ.Homogeneous.closed_lifts}
+  \lean{BMSZ.Homogeneous.lift_frame}
+  \leanok
+  \uses{prop:hom_poly_solutions,lem:hom_generic}
+  Let $A\hookrightarrow B$ be an inclusion of $k$-algebras with
+  $B$ of finite type over $k$. Fix a minimal prime $p$ of $A$
+  and an algebraic closure $L$ of $F=\operatorname{Frac}(A/p)$
+  with $L/F$ Galois, as in characteristic zero. Write $X$
+  for all $k$-algebra maps $B\to L$ over the given generic
+  point. Suppose $D(x,x)=1$ and $D(x,y)D(y,z)=D(x,z)$ on $X$.
+  Suppose each column of $D(x,y)$ is a finite sum of products
+  $x(b)y(c)$ with $b\in B^n$ and $c\in B$.
+  There is a matrix $U\in M_n(B)$ such that
+  \[
+      D(x,y)y(U)=x(U),\qquad \det x(U)\ne0
+      \quad(x,y\in X).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix $z\in X$ by Lemma~\ref{lem:hom_generic}. The columns of
+  $D(x,z)$ satisfy the linear system $D(x,y)s(y)=s(x)$.
+  Conjugating just the coefficients $z(c)$ replaces $z$ by
+  another lift, so the same system holds. Apply
+  Proposition~\ref{prop:hom_poly_solutions} and evaluate at $z$.
+  As $D(z,z)=1$, the values of compatible polynomial sections
+  span $L^n$. Choose a basis among them and put the corresponding
+  polynomial vectors in the columns of $U$. The cocycle gives
+  $D(x,z)D(z,x)=1$, so $x(U)=D(x,z)z(U)$ is invertible for
+  every $x$. The argument includes the empty basis in rank zero.
+\end{proof}
