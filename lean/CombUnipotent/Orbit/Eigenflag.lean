@@ -232,3 +232,9 @@ import CombUnipotent.Orbit.Eigenflag.PluckerPolynomial
 import CombUnipotent.Orbit.Eigenflag.NumeratorPolynomial
 import CombUnipotent.Orbit.Eigenflag.SliceNumerator
 import CombUnipotent.Orbit.Eigenflag.RecoverSliceCoordinates
+import CombUnipotent.Orbit.Eigenflag.ClearingIdeal
+import CombUnipotent.Orbit.Eigenflag.CoordinateDenominators
+import CombUnipotent.Orbit.Eigenflag.SliceKernel
+import CombUnipotent.Orbit.Eigenflag.ImageEquations
+import CombUnipotent.Orbit.Eigenflag.ChartDenominator
+import CombUnipotent.Orbit.Eigenflag.SliceAway
