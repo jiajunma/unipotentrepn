@@ -763,6 +763,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | WC1 | 1b16343bdd | 7 | 12 | Weak order at the wall from regular translation and an integral ray that scales orbit differences, plus composition-list substitution and counting. No assumption of wall evaluation. Fresh job 4892035. The surviving column equality remains open. |
 | TOP4 | c31ba0084a | 155 | 720 | Removed VermaTop and its projection, separated the ordinary profile from the orbit calculation and used the proved top column in tensor and dominant tests. Dependency changes on 805e330d require fresh replay of 155 modules including associated cycles. Job 4891940. Field check 4892087 found no paths from the top column or top coordinate to the four checked classes. The tensor calculation uses classification, the tensor identity and central orbits. Counting 3.19 still uses the block comparisons and projective splitting, among other inputs. |
 | TOP5 | 0131bc5702 | 10 | 31 | New dependent centre and twisting results on a90a8c6c after the import split and removal of the top-column input. CPU job 4892194 checks 31 additional declarations including the two reviewed twisting statements. |
+| TOP6 | a8e299d910 | 10 | 23 | Additional dependents through 43a2847b, including WC1, the gallery argument and the polynomial model. Fresh CPU job 4892377. Total TOP4 to TOP6 coverage is 774 declarations across 175 modules. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
