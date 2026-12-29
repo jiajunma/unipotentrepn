@@ -2367,6 +2367,8 @@ import CombUnipotent.Theory.JAMSUnitColumns
 import CombUnipotent.Theory.JAMSUnitVelocities
 import CombUnipotent.Theory.JAMSUnitaryColumns
 import CombUnipotent.Theory.JAMSUnitaryReindex
+import CombUnipotent.Theory.JAMSDeckSigns
+import CombUnipotent.Theory.JAMSProjectionSigns
 import CombUnipotent.Theory.JAMSRealExponential
 import CombUnipotent.Theory.JAMSRealLines
 import CombUnipotent.Theory.JAMSConjugateVelocity
@@ -2394,6 +2396,10 @@ import CombUnipotent.Theory.JAMSWeakDerivative
 import CombUnipotent.Theory.JAMSPathCategory
 import CombUnipotent.Theory.JAMSLinearVelocity
 import CombUnipotent.Theory.JAMSMatrixRealAction
+import CombUnipotent.Theory.JAMSSmoothA
+import CombUnipotent.Theory.JAMSTypeADerived
+import CombUnipotent.Theory.JAMSTypeADerivedLaws
+import CombUnipotent.Theory.JAMSTypeAExtension
 import CombUnipotent.Theory.JAMSVelocityBracket
 import CombUnipotent.Theory.JAMSVelocityConjugacy
 import CombUnipotent.Theory.JAMSScalarVelocities
@@ -2438,6 +2444,9 @@ import CombUnipotent.Theory.JAMSAxisEntries
 import CombUnipotent.Theory.JAMSAxisSpectrum
 import CombUnipotent.Theory.JAMSAxisTrace
 import CombUnipotent.Theory.JAMSMetaplecticTrace
+import CombUnipotent.Theory.JAMSNeutralStringLists
+import CombUnipotent.Theory.JAMSTripleParameters
+import CombUnipotent.Theory.JAMSTripleStrings
 import CombUnipotent.Theory.JAMSNeutralAxis
 import CombUnipotent.Theory.JAMSNeutralFunctional
 import CombUnipotent.Theory.JAMSNeutralRecovery

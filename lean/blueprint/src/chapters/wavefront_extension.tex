@@ -4132,3 +4132,212 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   of constants. Compose the inverse of the first with the
   second to obtain the asserted formula.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_branch_graph_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.branch_graph_equiv}
+  \leanok
+  \uses{thm:eigenflag_localized_completion_equiv,thm:eigenflag_based_graph_equiv}
+  The completion of the actual normalized slice on the
+  principal open at the character of a flag $P$ is isomorphic
+  to the completed incidence in its graph chart. For any
+  base polynomial $f$, the completed pullback corresponds to
+  the class of any polynomial representing $f$ on the graph.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the given character to the unlocalized slice.
+  The evaluation on each relative polynomial gives the
+  normalized tensor of $P$ above the origin. The isomorphism
+  of chart rings identifies the contracted ideal with the
+  graph variable ideal. Apply the comparison of completions
+  to the powers of the polynomial defining the open and use
+  the substitution formula on base polynomials.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_geometric_branch}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_base_projection, BMSZ.Orbit.Eigenflag.orbit_base_projection_chart, BMSZ.Orbit.Eigenflag.orbit_base_projection_exists}
+  \lean{BMSZ.Orbit.Eigenflag.completed_branch_model}
+  \lean{BMSZ.Orbit.Eigenflag.base_model_scalar, BMSZ.Orbit.Eigenflag.base_model_orbit, BMSZ.Orbit.Eigenflag.base_model_zero}
+  \lean{BMSZ.Orbit.Eigenflag.completed_geometric_branch}
+  \leanok
+  \uses{lem:eigenflag_branch_graph_equiv,thm:eigenflag_completed_incidence}
+  Assume $\kappa>0$ and $\kappa\ge c'_2$. At every flag
+  over the central top matrix, the completed localized slice
+  is a power series ring in the projected orbit directions
+  and the original scalar. One projection works for all the
+  flags. Each representative of the scalar maps to the
+  designated variable of order one and each orbit polynomial
+  maps to its own coordinate variable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict a linear retraction onto the orbit directions
+  to the ambient Lie algebra and adjoin the scalar coordinate.
+  Fix polynomial representatives of these linear functions.
+  At $P$ choose a section of the quotient by $P$ in the
+  common kernel of the bracket tests. Pulling back the
+  chosen polynomials gives the projected graph coordinates.
+  Compose the preceding comparison with the inverse of the
+  formal incidence parametrization. The resulting map sends
+  each chosen polynomial to its variable. Polynomial
+  representatives giving the same function on the whole base
+  agree over the infinite field $\mathbf C$. The scalar
+  variable has order one by its monomial expansion.
+\end{proof}
+
+\section{The branches of the reduced image}
+\label{sec:eigenflag_local_branches}
+
+\begin{lemma}
+  \label{lem:eigenflag_open_graph_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.geometric_coordinate_family}
+  \lean{BMSZ.Orbit.Eigenflag.open_graph_inclusion}
+  \leanok
+  \uses{thm:eigenflag_completed_geometric_branch,thm:eigenflag_character_fibre,thm:eigenflag_graph_components}
+  Write $D=\mathbf C[[w,s]]$ in the chosen orbit coordinates
+  and scalar. Complete the image on the separating open at
+  the centre. The result injects into the product of copies
+  of $D$ indexed by the admissible planes. The coordinates
+  map to the same variables on each factor and some power
+  of $s$ times the entire product lies in the image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the characters above the centre by the planes,
+  using their normalized tensors. The separating tests
+  apply to every one of these planes. The same orbit
+  retraction therefore gives the formal coordinates on all
+  the factors. These functions vanish at the centre and
+  the distinguished variable is nonzero on every factor,
+  as its linear coefficient is one. Apply the finite
+  inclusion comparison to obtain injectivity and the
+  uniform power bound.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_image_graph_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.image_origin, BMSZ.Orbit.Eigenflag.image_class, BMSZ.Orbit.Eigenflag.image_completion, BMSZ.Orbit.Eigenflag.image_origin_contraction, BMSZ.Orbit.Eigenflag.image_completion_open}
+  \lean{BMSZ.Orbit.Eigenflag.image_graph_inclusion}
+  \leanok
+  \uses{lem:eigenflag_open_graph_inclusion,thm:eigenflag_finite_image_inclusion,thm:eigenflag_localized_completion_equiv}
+  The same inclusion, power bound and coordinate formulas
+  hold for the completion $\widehat Z$ of the full reduced
+  image at its central point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the translated coordinates the contraction of the
+  origin character is the image of the ideal of the
+  variables. The comparison of completions identifies
+  the class of each ambient polynomial before and after
+  restriction. Choose the finite chart and apply the
+  preceding lemma. The polynomial representing the scalar
+  equals the prescribed scalar coordinate by evaluation
+  on all ambient points. Compose with the comparison
+  isomorphism, using its inverse on numerators in the
+  power bound.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_graph_family}
+  \lean{BMSZ.Orbit.Eigenflag.GraphFamily}
+  \leanok
+  A family of graphs over the specified coordinates consists
+  of an inclusion into the product of the series rings
+  with a uniform scalar power bound, bijective after
+  inverting the scalar. Its projections are surjective.
+  Their kernels are the distinct minimal primes with zero
+  intersection. A single finite ring map from the series
+  ring is a section of every projection and sends each
+  variable to its specified coordinate.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_local_branches}
+  \lean{BMSZ.Orbit.Eigenflag.graph_family}
+  \lean{BMSZ.Orbit.Eigenflag.local_branches_in_coordinates, BMSZ.Orbit.Eigenflag.local_branches}
+  \lean{BMSZ.Orbit.Eigenflag.local_branch_count}
+  \leanok
+  \uses{lem:eigenflag_image_graph_inclusion,def:eigenflag_graph_family,thm:eigenflag_graph_components,thm:eigenflag_count}
+  Let $\kappa>0$, $\kappa\ge c'_2$, and let $T$ have the
+  induced columns. The completion $\widehat Z$ is a family
+  of graphs indexed by the central flags, over any specified
+  projection onto the orbit directions and the original
+  scalar. Such projections exist. The number of minimal
+  primes is two in the exceptional cases of the flag table
+  and one otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the component calculation to the preceding inclusion.
+  The orbit and scalar polynomials vanish at the centre,
+  so evaluating series in their completed classes gives
+  the common section. The uniform power bound separates
+  the components over the nonzero scalar and the
+  intersection of the kernels is zero by injectivity.
+  A linear retraction gives the required projection.
+  Finally count the range of the injective kernel map
+  by the central flag formula. This counts minimal primes.
+  The length at specialization requires a further argument.
+\end{proof}
+
+\section{Agreement at scalar zero}
+\label{sec:eigenflag_agreement}
+
+\begin{lemma}
+  \label{lem:eigenflag_point_congruence}
+  \lean{BMSZ.Orbit.Eigenflag.square_congruence, BMSZ.Orbit.Eigenflag.mapped_congruence}
+  \leanok
+  Let $u,v:B\to D$ be algebra maps over a field, carrying
+  an ideal $I$ into $J$ and congruent modulo $J^n$. Assume
+  $uf=vf$ for $f:A\to B$. Then $u$ and $v$ agree modulo
+  $J^{n+1}$ on $I^2$ and on the ideal generated by $f(H)$
+  whenever $H$ is an ideal of $A$ with $f(H)\subseteq I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On products $ab$ in the first ideal use
+  $(u(a)-v(a))u(b)+(u(b)-v(b))v(a)$. Both terms belong to
+  $J^{n+1}$. For $cf(a)$ in the second ideal the difference
+  is $(u(c)-v(c))u(f(a))$. Extend by addition.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_pointed_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.equal_of_all_orders, BMSZ.Orbit.Eigenflag.tangent_injective.agree}
+  \leanok
+  \uses{lem:eigenflag_point_congruence}
+  Suppose $I$ is the ideal at a rational point $p$ of $B$,
+  and restriction along $f$ is injective on its dual-number
+  tangent vectors. If $D$ is $J$-adically separated,
+  the maps in the lemma agree on $B$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For every $b$, subtract the constant $p(b)$. The
+  cotangent criterion puts the difference in the sum of
+  $I^2$ and the extension of $\ker(pf)$. Starting at order
+  zero, the lemma raises the order of agreement by one.
+  The maps agree on constants, so this induction applies
+  to all $b$. Separatedness gives equality.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_completed_point_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.completed_point_order, BMSZ.Orbit.Eigenflag.completed_point_agreement}
+  \leanok
+  If $I$ is finitely generated and two algebra maps
+  $\widehat B_I\to D$ agree on $B$ and send $I$ into $J$,
+  they agree on the completion whenever $D$ is separated
+  for the $J$-adic filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both maps send the $n$-th power of the extended ideal
+  into $J^n$. Lift the residue of any completed element
+  modulo $I^n$ to an ordinary element. The error is in
+  the $n$-th power of the extended ideal by finite
+  generation. Subtract the two images and vary $n$.
+\end{proof}

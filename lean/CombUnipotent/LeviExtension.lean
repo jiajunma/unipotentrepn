@@ -142,6 +142,17 @@ import CombUnipotent.LeviExtension.SymbolLifts
 import CombUnipotent.LeviExtension.SymbolCoordinates
 import CombUnipotent.LeviExtension.SymbolCompact
 import CombUnipotent.LeviExtension.SymbolFamily
+import CombUnipotent.LeviExtension.BaseTranslation
+import CombUnipotent.LeviExtension.BaseConvolution
+import CombUnipotent.LeviExtension.BaseFinite
+import CombUnipotent.LeviExtension.BaseImage
+import CombUnipotent.LeviExtension.BaseAlgebra
+import CombUnipotent.LeviExtension.BasePolynomial
+import CombUnipotent.LeviExtension.BaseMatrix
+import CombUnipotent.LeviExtension.BaseDeck
+import CombUnipotent.LeviExtension.BaseOrbit
+import CombUnipotent.LeviExtension.BaseFibre
+import CombUnipotent.LeviExtension.BaseInvariant
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
