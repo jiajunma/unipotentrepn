@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryQuotient
 import CombUnipotent.Howe.SmoothLift
 
 /-! # Simple quotients and their labels -/

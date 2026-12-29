@@ -21,7 +21,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core b)]
 
@@ -121,14 +121,14 @@ theorem endpoint_group (i : Index (forms b).stages) :
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
 theorem group_comparison (i : Index (forms b).stages) :
-    Compared (base b t h (actualChoices b) i) (actualChoices b i).u :=
-  comparison_of_endpoint b t h _ i (endpoint_group b i)
+    Compared (base b hAtlas t h (actualChoices b) i) (actualChoices b i).u :=
+  comparison_of_endpoint b hAtlas t h _ i (endpoint_group b i)
 
-variable [a : LocalAssumptions (SiegelCriterion.empty (scope b t h (actualChoices b)))]
+variable [a : LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
 
 include a in
 theorem by_groups :
-    LocalAssumptions (SiegelRegistered.trim (scope b t h (actualChoices b))) := by
+    LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h (actualChoices b))) := by
   refine {a with rallis := ?_}
   intro P hP
   obtain ⟨⟨i,rfl⟩,_⟩ := (SiegelRegistered.trim_mem _ _).mp hP
@@ -137,19 +137,19 @@ theorem by_groups :
 omit p a in
 theorem empty_comparisons :
     (core b).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
-    (SiegelCriterion.empty (scope b t h (actualChoices b))).siegel = ∅ :=
+    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).siegel = ∅ :=
   ⟨rfl,rfl,rfl⟩
 
 omit p a in
 theorem no_other_groups :
     (core b).principalGroups = ∅ ∧
-    (SiegelCriterion.empty (scope b t h (actualChoices b))).principalGroups = ∅ :=
+    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).principalGroups = ∅ :=
   ⟨rfl,rfl⟩
 
 omit p a in
 theorem no_other_lengths :
     (core b).scalarSeries = ∅ ∧
-    (SiegelCriterion.empty (scope b t h (actualChoices b))).scalarSeries = ∅ :=
+    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).scalarSeries = ∅ :=
   ⟨rfl,rfl⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

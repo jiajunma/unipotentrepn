@@ -15,21 +15,21 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-    (c : CycleDataAt b t h) (w : CharacterTests b t h)
+    (c : CycleDataAt b hAtlas t h) (w : CharacterTests b hAtlas t h)
 
-theorem theorem_2_1_mixed_regular [z : LocalAssumptions (regularList b t h c w)] :
-    Conclusion b t h c (z := regular_recover b t h c w z) :=
-  theorem_2_1_mixed b t h c
-    (z := regular_recover b t h c w z)
+theorem theorem_2_1_mixed_regular [z : LocalAssumptions (regularList b hAtlas t h c w)] :
+    Conclusion b hAtlas t h c (z := regular_recover b hAtlas t h c w z) :=
+  theorem_2_1_mixed b hAtlas t h c
+    (z := regular_recover b hAtlas t h c w z)
 
 theorem theorem_2_1_mixed_regular_transitions
-    [z : LocalAssumptions (omitLengths (regularList b t h c w))]
-    (d : Edges (combinedList b t h c)) :
-    Conclusion b t h c
-      (z := regular_recover b t h c w (from_edges z d)) :=
-  theorem_2_1_mixed_regular b t h c w (z := from_edges z d)
+    [z : LocalAssumptions (omitLengths (regularList b hAtlas t h c w))]
+    (d : Edges (combinedList b hAtlas t h c)) :
+    Conclusion b hAtlas t h c
+      (z := regular_recover b hAtlas t h c w (from_edges z d)) :=
+  theorem_2_1_mixed_regular b hAtlas t h c w (z := from_edges z d)
 
 end BMSZ.Theory.GoodIntegral.Actual.MixedRows

@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Theory.GoodIntegralOscillatorRows
 import CombUnipotent.Theory.GoodIntegralFixedInduced
 import CombUnipotent.Theory.SiegelRegisteredSameIdeal
@@ -17,13 +18,11 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-/-- Only the two smooth categories and the oscillator made from their
-real forms enter a Howe problem. The lift and Siegel lists start empty. -/
+/-- The category list records the original atlas. The oscillator pairs will
+be identified by the two group charts. No lift or Siegel family is used here. -/
 def core : LocalData :=
   { D with
-    smoothCategories := {C | ∃ s z, C = category (M.atlas s z)}
-    howePairs := {P | ∃ s z w, (OscillatorChoice.models b).pair s z w ∧
-      P = (OscillatorChoice.models b).dualPair s z w}
+    smoothCategories := {C | ∃ s z, C = category ((OscillatorChoice.models b).atlas s z)}
     globalizations := ∅
     principalGroups := ∅
     characterFamilies := ∅
@@ -39,16 +38,12 @@ def core : LocalData :=
     fullLifts := fun _ ↦ ∅
     siegel := ∅ }
 
-theorem registered : (OscillatorChoice.models b).Registered (core b) where
+/-- On a valid pair the two charts identify the actual smooth categories
+and the normalized oscillator. The core contributes no Howe theorem. -/
+theorem registered (hAtlas : OscillatorChoice.SmoothAtlas b) :
+    (OscillatorChoice.models b).Registered (core b) where
   categories s z := ⟨s,z,rfl⟩
-  pairs s z w h := ⟨s,z,w,h,rfl⟩
-
-theorem howe_iff (P : Pair) :
-    P ∈ (core b).howePairs ↔
-      ∃ s z w, Parameter.Valid s z ∧ Parameter.Valid s.dual w ∧
-        P = (OscillatorChoice.models b).dualPair s z w := by
-  change (∃ s z w, (Parameter.Valid s z ∧ Parameter.Valid s.dual w) ∧ _) ↔ _
-  simp only [and_assoc]
+  pairs s z w h := OscillatorChoice.real_model b hAtlas s z w h.1 h.2
 
 /-- The same real form in a different list of local assumptions. -/
 def forms : Catalog (core b) (OscillatorChoice.models b) :=

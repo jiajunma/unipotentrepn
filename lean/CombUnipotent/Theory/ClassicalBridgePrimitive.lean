@@ -232,17 +232,17 @@ theorem geometry (A : Symbols (b.stage k).R) (h : HasSeed b r k) :
 
 end Application
 
-variable {D : LocalData} {M : Models} (b : Catalog D M) (k : Parameter)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b) (k : Parameter)
 
 structure EvaluationData [LocalAssumptions (core (plain b))] where
   symbols : Symbols ((forms (plain b)).stage k).R
-  seed : HasSeed (forms (plain b)) (registered (plain b)) k
-  evaluate : BoundaryData k ((forms (plain b)).Point (registered (plain b)) k
+  seed : HasSeed (forms (plain b)) (registered (plain b) hAtlas) k
+  evaluate : BoundaryData k ((forms (plain b)).Point (registered (plain b) hAtlas) k
     (bound (forms (plain b)) k symbols))
 
-abbrev Evaluations := ∀ [LocalAssumptions (core (plain b))], EvaluationData b k
+abbrev Evaluations := ∀ [LocalAssumptions (core (plain b))], EvaluationData b hAtlas k
 
-def atWall (g : Evaluations b k) : WallAt b k := by
+def atWall (g : Evaluations b hAtlas k) : WallAt b hAtlas k := by
   intro z
   exact ⟨bound (forms (plain b)) k g.symbols,
     geometry _ _ _ g.symbols g.seed,g.evaluate⟩
