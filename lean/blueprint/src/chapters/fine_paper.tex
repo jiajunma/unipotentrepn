@@ -63,9 +63,10 @@ derive the required restriction statement before counting constituents.
 \begin{proposition}[Support at one maximal ideal]
   \label{prop:fpp_support}
   \lean{BMSZ.Theory.FinePaper.derivative,BMSZ.Theory.FinePaper.excludes,BMSZ.Theory.FinePaper.project_positive}
+  \lean{BMSZ.Theory.Langlands.PureSections.member,BMSZ.Theory.FinePaper.BranchData.compare_filtered}
   \lean{BMSZ.Theory.FinePaper.cut_iff,BMSZ.Theory.FinePaper.divide,BMSZ.Theory.FinePaper.enters,BMSZ.Theory.FinePaper.BranchData.support,BMSZ.Theory.FinePaper.BranchData.incidence}
   \leanok
-  \uses{def:fpp_data,lem:fpp_split,lem:primitive_blocks,lem:primitive_transport,prop:ve_sequence,prop:ve_separate,lem:ve_project,lem:fp_support}
+  \uses{def:fpp_data,lem:fpp_split,lem:primitive_blocks,lem:primitive_transport,prop:ve_sequence,prop:ve_separate,lem:ve_project,lem:ve_filtered,lem:fp_support}
   In any ordinary filtration of $X_x$, every constituent has annihilator
   exactly $I_+$. No comparison of the number of full and ordinary
   classes is required.
@@ -83,7 +84,11 @@ derive the required restriction statement before counting constituents.
   Project the restricted character onto the ordinary coordinates.
   The conjugate summand vanishes there. The positive summand contributes
   either zero or a single label in $J_+$. On $Y_x$ the two-flag sequence
-  has end terms $X_x^t,X_x$, and the first is killed by projection.
+  has end terms $X_x^t,X_x$. The ordinary filtration in the
+  statement suffices for Lemma~\ref{lem:ve_filtered}. Its projected
+  pullback has character zero by disjointness. Membership of the
+  quotient also follows directly from closure of the block under
+  the quotient in induction by stages, or from the quaternionic input.
   The orbit bound puts every full constituent in the full packet.
   Character additivity and independence now give, for every $i$,
   \[

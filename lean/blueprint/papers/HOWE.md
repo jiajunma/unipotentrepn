@@ -5,6 +5,22 @@ concerns the graph, the dimension of the space of maps and the simple head.
 These are different statements from preservation of finite length and from
 nonvanishing of a particular integral.
 
+## Characters of the ordinary quotient
+
+The [filtered projection proof](../../CombUnipotent/Theory/DistributionFiltered.lean)
+in [#453](https://github.com/jiajunma/unipotentrepn/issues/453) uses just the given
+filtration, stability under pullback, additivity and the two values of the
+projector on simple factor characters. The principal and single-ideal branches
+use this proof. The oriented ordinary section with only a character expansion
+still takes a composition series for its particular quotient. See
+[#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+
+For a full-group family, [the label comparison](../../CombUnipotent/Howe/SeriesMembership.lean)
+in [#468](https://github.com/jiajunma/unipotentrepn/issues/468) retains each
+short exact sequence when every labelled object belongs to the comparison
+category. Applying it requires the series on the tower. It does not supply
+a composition series after restriction to a subgroup.
+
 ## Shared work on main
 
 | Work | Common mathematical object | Responsibility |
@@ -88,6 +104,16 @@ coordinates at every allowed pair, including zero ranks. For a general
 select the covers. The atlas hypothesis identifies the objects in the
 chosen charts. This step still needs a comparison for any independently
 constructed catalog used to prove the packet theorem.
+
+[Issue #436](https://github.com/jiajunma/unipotentrepn/issues/436) uses
+the target equivalence to obtain a [real chart](../../CombUnipotent/Howe/RealChart.lean).
+The [length argument](../../CombUnipotent/Howe/RealLength.lean) transports an
+actual series through the chart in both directions. On each valid entry of
+a catalog with the given atlas comparison, [the representative series](../../CombUnipotent/Howe/ChartLength.lean)
+keeps the chosen top representative. The [identity chart](../../CombUnipotent/Howe/AtlasChart.lean)
+also works at the auxiliary entries of the normalized tower. This does
+not extend the domain of the correspondence. General character spaces
+and the larger generated ambient category still need their own arguments.
 
 ## Results on the native pair
 

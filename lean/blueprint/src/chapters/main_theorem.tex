@@ -1519,6 +1519,52 @@
   the height is $1+4a\leq5a$.
 \end{proof}
 
+\section{A maximum principle on the given representation}
+
+\begin{lemma}[The sign of a weak square]
+  \label{lem:jams_weak_square}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.coefficient_real_derivative, BMSZ.Theory.Paper.JAMS.CompactTest.peak_first_derivative, BMSZ.Theory.Paper.JAMS.CompactTest.positive_derivative_interval}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.peak_interval_contradiction, BMSZ.Theory.Paper.JAMS.peak_second, BMSZ.Theory.Paper.JAMS.weak_square_nonpos}
+  \leanok
+  Let $A$ be a weak flow with generator $D$ as in
+  Definition~\ref{def:jams_weak_flow}. If $v$ is a vector and $L$
+  a continuous linear functional such that
+  $\operatorname{Re}L(A(t)v)\leq\operatorname{Re}L(v)$ for all real $t$,
+  then $\operatorname{Re}L(D^2v)\leq0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real coefficient has derivative $g(t)=\operatorname{Re}L(A(t)Dv)$
+  by the weak flow law. Hence $g(0)=0$ at the maximum and
+  $g'(0)=\operatorname{Re}L(D^2v)$. A positive value of $g'(0)$
+  would force $g$ to be positive on a short interval to the right
+  of zero. The mean value theorem on that interval contradicts maximality.
+\end{proof}
+
+\begin{theorem}[Compact directions]
+  \label{thm:jams_compact_squares}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.compact_peak, BMSZ.Theory.Paper.JAMS.CompactTest.peak_scale, BMSZ.Theory.Paper.JAMS.peak_coefficient}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactTest.square_scalar_sign, BMSZ.Theory.Paper.JAMS.compact_squares}
+  \leanok
+  Let $X$ be a nonzero action with continuous orbit maps and a
+  separating continuous dual. Let $K$ be a compact subset of the
+  group containing the identity. Suppose that $c_j(t)$ act by
+  weak flows with generators $D_j$ for finitely many $j$, and
+  $Kc_j(t)\subseteq K$ for every $j,t$. If
+  $\sum_j D_j^2v=zv$ for every $v$, then $\operatorname{Re}z\leq0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix a nonzero vector $v$ and choose a continuous functional $\ell$
+  with $\ell(v)\ne0$. The modulus of $f(g)=\ell(X(g)v)$ attains
+  its maximum on $K$ at some $k$, with $f(k)\ne0$.
+  Then $L=\ell\circ X(k)/f(k)$ has $L(v)=1$ and
+  $|L(X(c_j(t))v)|\leq1$ for every $j,t$. Apply
+  Lemma~\ref{lem:jams_weak_square} and sum over $j$.
+  The application to the minimal nonzero complex orbit requires the
+  compact paths and the square identity on the same quaternionic action.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet

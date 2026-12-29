@@ -74,12 +74,13 @@ projection to the required infinitesimal character.
 \begin{lemma}[Selecting a block by characters]
   \label{lem:ve_project}
   \lean{BMSZ.Theory.CharacterSpace.simple_match, BMSZ.Theory.CharacterSpace.Spectrum, BMSZ.Theory.CharacterSpace.spectrum, BMSZ.Theory.CharacterSpace.ClosedUnderSubobjects, BMSZ.Theory.CharacterSpace.linearize, BMSZ.Theory.CharacterSpace.linearize_simple}
-  \lean{BMSZ.Theory.CharacterSpace.projector, BMSZ.Theory.CharacterSpace.projector_fixed, BMSZ.Theory.CharacterSpace.projector_zero, BMSZ.Theory.CharacterSpace.category, BMSZ.Theory.CharacterSpace.transport, BMSZ.Theory.CharacterSpace.matchPull, BMSZ.Theory.CharacterSpace.simplePull, BMSZ.Theory.CharacterSpace.transport_simple, BMSZ.Theory.CharacterSpace.transport_finite, BMSZ.Theory.CharacterSpace.transport_trace}
+  \lean{BMSZ.Theory.CharacterSpace.projector, BMSZ.Theory.CharacterSpace.projector_fixed, BMSZ.Theory.CharacterSpace.projector_zero, BMSZ.Theory.CharacterSpace.category, BMSZ.Theory.CharacterSpace.transport, BMSZ.Theory.CharacterSpace.matchPull, BMSZ.Theory.CharacterSpace.simplePull, BMSZ.Theory.CharacterSpace.transport_simple, BMSZ.Theory.CharacterSpace.transport_finite}
   \lean{BMSZ.Theory.CharacterSpace.Block.fixed, BMSZ.Theory.CharacterSpace.Block.DisjointPull, BMSZ.Theory.CharacterSpace.Block.kill, BMSZ.Theory.CharacterSpace.Block.select}
   \leanok
   \uses{def:distribution_hc,lem:distribution_coordinates,prop:ve_sequence}
-  Work in a registered finite length category closed under
-  subobjects and pullback by $\alpha$. Let $B$ be a block of
+  Assume character additivity and independence on the given
+  category, which is closed under subobjects and pullback by
+  $\alpha$. Assume that $W$ has a composition series in this category. Let $B$ be a block of
   irreducibles. There is a linear operation $P_B$ on distributions
   fixing the irreducible characters in $B$ and killing every other
   irreducible character. If $B$ and $\alpha^*B$ are disjoint and
@@ -104,12 +105,34 @@ projection to the required infinitesimal character.
   On every simple action $U$ it satisfies
   $A\Theta_U=\Theta_{\alpha^*U}$ by transport of isomorphisms.
   Pullback preserves strict exact sequences with the same maps,
-  so induction on a composition series proves the identity for
-  all the actions under consideration. Since $\alpha$ is onto,
+  so induction on the given composition series proves the identity
+  for $W$. Since $\alpha$ is onto,
   pullback preserves simplicity. Hence $P_B A$ vanishes on the
   span of $B$. Apply $P_B$ to
   $\Theta_{Y|_H}=A\Theta_W+\Theta_W$. All choices outside the
   span of the irreducible characters disappear.
+\end{proof}
+
+\begin{lemma}[Projection using a given filtration]
+  \label{lem:ve_filtered}
+  \lean{BMSZ.Theory.CharacterSpace.Filtration.length_of_block, BMSZ.Theory.CharacterSpace.Block.select_filtered}
+  \leanok
+  \uses{def:distribution_hc,prop:ve_sequence}
+  Suppose $W$ has a filtration by the simple objects of $B$.
+  This is a composition series in the same smooth category. In the
+  sequence with subobject $\alpha^* W$, middle term $V$ and quotient
+  $W$, assume character additivity and stability under pullback.
+  Let $P$ fix each character of $B$ and kill its pullback.
+  Then $P\Theta_V=\Theta_W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each step has a simple quotient and the required strict maps.
+  The zero object has length zero. Use the same maps for the pullback.
+  At each step, additivity and linearity give both
+  $P\Theta_W=\Theta_W$ and $P\Theta_{\alpha^*W}=0$ from the two
+  corresponding identities for the smaller object and the hypotheses
+  on the simple factor. Apply additivity to the final sequence.
 \end{proof}
 
 \begin{proposition}[The two signs of the Pfaffian]
@@ -157,7 +180,8 @@ projection to the required infinitesimal character.
   infinitesimal coordinates and tests of
   Proposition~\ref{prop:distribution_wall}. Read the restriction
   by the projector of Lemma~\ref{lem:ve_project}. Under the
-  hypotheses of that lemma and Proposition~\ref{prop:ve_separate},
+  hypotheses of that lemma, including a composition series for each
+  indicated quotient, and Proposition~\ref{prop:ve_separate},
   the projected character equals the character of the ordinary
   connected induction. Together with the stated connected counts
   and branching on individual irreducibles this supplies the
