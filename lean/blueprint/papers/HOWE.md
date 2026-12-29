@@ -285,3 +285,18 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    allowing absorption after summing at small dyadic scales. This
    would give continuity in the range topology
    ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+
+## Joint lowest spaces
+
+For [#64](https://github.com/jiajunma/unipotentrepn/issues/64) the
+[common complement](../../CombUnipotent/Howe/NativeLowest.lean)
+uses one Haar average on the product compact group. The discarded
+space is the closure of the algebraic span of earlier full-group
+translates. The [partial inverse](../../CombUnipotent/Howe/ReverseMaps.lean)
+and [propagation](../../CombUnipotent/Howe/Propagation.lean) imply
+[vanishing to lower grades](../../CombUnipotent/Howe/FirstMaps.lean).
+Only the sums of the mixed lifts have to preserve the complement for
+the [commutation argument](../../CombUnipotent/Howe/FirstCommutants.lean).
+[Generation](../../CombUnipotent/Howe/FirstGeneration.lean) in every
+grade gives [both compact columns](../../CombUnipotent/Howe/Harmonics.lean).
+The construction works for all normalized pairs, including zero ranks.
