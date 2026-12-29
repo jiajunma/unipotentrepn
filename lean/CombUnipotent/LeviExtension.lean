@@ -229,3 +229,10 @@ import CombUnipotent.Orbit.Eigenflag.GraphPerp
 import CombUnipotent.Orbit.Eigenflag.GraphMiddle
 import CombUnipotent.Orbit.Eigenflag.GraphIncidence
 import CombUnipotent.Orbit.Eigenflag.ScalarMinors
+import CombUnipotent.Orbit.Eigenflag.PolynomialValue
+import CombUnipotent.Orbit.Eigenflag.PolynomialDet
+import CombUnipotent.Orbit.Eigenflag.AffineDirection
+import CombUnipotent.Orbit.Eigenflag.VectorValue
+import CombUnipotent.Orbit.Eigenflag.BilinearValue
+import CombUnipotent.Orbit.Eigenflag.OperatorValue
+import CombUnipotent.Orbit.Eigenflag.LinearModel
