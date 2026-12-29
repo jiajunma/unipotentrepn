@@ -1129,6 +1129,45 @@ Write $N',N,N''$ for the first three dimensions, respectively.
   Theorem~\ref{thm:general_double} to each input.
 \end{proof}
 
+\begin{corollary}[One exponent for both lifts in 7.4 and 7.11]
+  \label{cor:ten_convergent_double}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.AtLevel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.source_test_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.estimates_at_level, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.estimates_of_convergent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.estimates_of_summand}
+  \leanok
+  \uses{thm:ten_native_range,thm:general_double,cor:general_split,thm:actual_split}
+  Use the preceding diagram with compatible phases and an input
+  with continuous orbit maps on a first countable polynormable
+  space. Fix $\varepsilon\geq 0$ and write $L(x)=\max(\delta-x,0)$.
+  The following test on the source is equivalent to the existence of
+  a coefficient exponent $\mu$ with the three joint margins and
+  $N'-\nu-L(D)>\nu+\varepsilon-N''$:
+  \[
+    E>\varepsilon,\qquad
+    \mu>\nu'-N+L(E-\varepsilon)
+    \quad\text{for some coefficient exponent }\mu.
+  \]
+  One such $\mu$ works for every unitary twist. For each twist the
+  two iterated integrals exist and give (7.7). For every choice of
+  the controlling seminorms the actual first quotient satisfies
+  the second convergence test with increment $\varepsilon$.
+  The equivalence concerns the guaranteed exponent of Proposition~6.12.
+
+  For all summands of 7.9, $\mu>-\kappa-1$ suffices for
+  $\varepsilon=0$. At dimension $k-2$ it also suffices for
+  $\varepsilon=\nu^+-\nu$. At dimension $k$ the latter test follows
+  with $\mu>-\kappa$ in types $B,C^*$ and with the ordinary
+  threshold in the other types.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The source inequality says exactly $D>0$ and
+  $D+E>\delta+\varepsilon$. Together with $E>\varepsilon$ these
+  give the joint margins and are equivalent to $D>0$ and
+  $E>\varepsilon+L(D)$. A twist preserves absolute values.
+  Apply the comparison with this exponent and use the first
+  quotient bound on the same integral. The two split signature
+  computations give the last assertions.
+\end{proof}
+
 \begin{corollary}[One member of the comparison family]
   \label{cor:ten_native_member}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.dk, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.Comparisons, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.member}
