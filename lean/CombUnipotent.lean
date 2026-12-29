@@ -7405,6 +7405,17 @@ import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.TwoDenominators
 import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
+import CombUnipotent.AC.ReesProjectProduct
+import CombUnipotent.AC.ReesProjectLetter
+import CombUnipotent.AC.ReesProjectTwice
+import CombUnipotent.AC.ReesShiftedCommutator
+import CombUnipotent.AC.ReesOrderPieces
+import CombUnipotent.AC.ReesCommutingImage
+import CombUnipotent.AC.ReesOrderNoetherian
+import CombUnipotent.AC.ReesOrderGenerators
+import CombUnipotent.AC.ReesOrderCommutators
+import CombUnipotent.AC.ReesOrderEvaluation
+import CombUnipotent.AC.ReesLieNoetherian
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.TargetOpens
