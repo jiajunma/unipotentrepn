@@ -7868,6 +7868,12 @@ import CombUnipotent.AC.ReesReadSection
 import CombUnipotent.AC.ReesReadKernel
 import CombUnipotent.AC.ReesReadCoordinate
 import CombUnipotent.AC.ReesReadCompact
+import CombUnipotent.AC.ReesCoordinateMap
+import CombUnipotent.AC.ReesShiftedKernel
+import CombUnipotent.AC.ReesPowerClear
+import CombUnipotent.AC.ReesPowerValues
+import CombUnipotent.AC.ReesLaurentSaturation
+import CombUnipotent.AC.ReesLaurentReduction
 import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
