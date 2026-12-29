@@ -565,6 +565,12 @@ import CombUnipotent.CountingProof.NeutralDescent
 import CombUnipotent.CountingProof.NeutralDefect
 import CombUnipotent.CountingProof.NeutralCorrection
 import CombUnipotent.CountingProof.NeutralSimilarity
+import CombUnipotent.CountingProof.StringPower
+import CombUnipotent.CountingProof.StringColumns
+import CombUnipotent.CountingProof.StringSumRank
+import CombUnipotent.CountingProof.StringOperators
+import CombUnipotent.CountingProof.StringCoordinates
+import CombUnipotent.CountingProof.NeutralBasis
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -2724,6 +2730,7 @@ import CombUnipotent.Annihilator.SingularAV
 import CombUnipotent.Annihilator.Generators
 import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.Annihilator.ProjectiveValue
+import CombUnipotent.Annihilator.CellOrder
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5431,3 +5438,7 @@ import CombUnipotent.Homogeneous.Equivalence
 import CombUnipotent.Homogeneous.Complex
 import CombUnipotent.Homogeneous.Orbits
 import CombUnipotent.Homogeneous.Classical
+import CombUnipotent.Homogeneous.GenericLift
+import CombUnipotent.Homogeneous.Specialization
+import CombUnipotent.Homogeneous.GenericOpen
+import CombUnipotent.Homogeneous.UniformOpen
