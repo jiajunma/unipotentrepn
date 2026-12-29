@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.JAMSDiagonalCartan
 import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Prod
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 
 /-! # Canonical column pairs of the reflected diagonal -/
 
