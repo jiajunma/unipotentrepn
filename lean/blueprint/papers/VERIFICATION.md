@@ -690,6 +690,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | DUF4 | 1c6d0f2d2e | 3 | 7 | The Duflo statement at every parameter is equivalent to existence of a simple witness with a nonzero finite Borel space at each primitive ideal. The image of the surviving map at a dominant parameter is exactly the primitive ideals with such a witness. The existence problem remains open. |
 | FP7 | 3ecac07a9f | 2 | 3 | Every layer inherits operator relations. The compact differential test passes to any joint factor by extension of the functional. Finite-dimensional modules have a finite generating set. Admissibility for arbitrary quotients remains to be verified. |
 | FP8 | 12f62673de | 2 | 6 | Both descended actions and their compatibility on arbitrary joint layers. Every finite-dimensional layer is the joint module of an actual Harish-Chandra pair, preserving simplicity. Arbitrary infinite-dimensional layers still require admissibility and finite generation. |
+| CW6 | 6ac83477c8 | 5 | 13 | Newly imported highest-weight translation and associated-cycle applications after CW5, including positive_translation, regular_translation, eq_3_5_full and the real lift admissibility result. The obsolete character instance was removed. The two AC targets passed in a fresh frozen project after a dependency build failed on the original node. The checked snapshot agrees with the merged sources. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
