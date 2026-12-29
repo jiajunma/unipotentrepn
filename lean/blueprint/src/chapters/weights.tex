@@ -464,9 +464,90 @@ string. In the transposed diagram $\mu$ it is a column.
   The resulting product has signature $(k,k+1)$ even for $k=0$.
 \end{proof}
 
-These assertions concern the spaces and their ordinary groups.
-The lift to covering groups and the matching of relevant Cartans
-in Section~6.4 are separate questions.
+\subsection{The determinant cover in (6.19)}
+
+\begin{lemma}[Signed coordinates on the product]
+  \label{lem:standard_unitary_coordinates}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.ambient, BMSZ.Counting.Standard.UnitaryBlocks.axes, BMSZ.Counting.Standard.UnitaryBlocks.left, BMSZ.Counting.Standard.UnitaryBlocks.right, BMSZ.Counting.Standard.UnitaryBlocks.split, BMSZ.Counting.Standard.UnitaryBlocks.split_form}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.diagonal, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_one, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_mul, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_det, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_left, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_right, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_preserves, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_injective}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.signatureSpace, BMSZ.Counting.Standard.UnitaryBlocks.plusAxes, BMSZ.Counting.Standard.UnitaryBlocks.minusAxes, BMSZ.Counting.Standard.UnitaryBlocks.coordinate_pos, BMSZ.Counting.Standard.UnitaryBlocks.signature_indices, BMSZ.Counting.Standard.UnitaryBlocks.coordinates, BMSZ.Counting.Standard.UnitaryBlocks.split_preserves}
+  \leanok
+  \uses{def:cov-signature, prop:standard_unique, lem:standard_product}
+  For signatures $b,g$ the positive coordinates of both
+  summands, followed by the negative coordinates of both,
+  identify their Hermitian product with signature $b+g$.
+  Block diagonal matrices act componentwise in this identification.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The positive and negative coordinate maps give definite
+  subspaces of the specified dimensions by summing squared
+  norms. They exhaust the dimension. The coordinate permutation
+  respects each sign and separates the two sums in the form.
+  Conjugation by this permutation preserves the determinant.
+\end{proof}
+
+\begin{lemma}[Block maps on determinant sheets]
+  \label{lem:standard_unitary_merge}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.plain_injective, BMSZ.Counting.Standard.UnitaryBlocks.signFlip, BMSZ.Counting.Standard.UnitaryBlocks.flip_matrix, BMSZ.Counting.Standard.UnitaryBlocks.flip_phase, BMSZ.Counting.Standard.UnitaryBlocks.flip_ne, BMSZ.Counting.Standard.UnitaryBlocks.flip_central, BMSZ.Counting.Standard.UnitaryBlocks.sheet_iff}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.joinMatrix, BMSZ.Counting.Standard.UnitaryBlocks.join_one, BMSZ.Counting.Standard.UnitaryBlocks.join_mul, BMSZ.Counting.Standard.UnitaryBlocks.merge, BMSZ.Counting.Standard.UnitaryBlocks.merge_matrix, BMSZ.Counting.Standard.UnitaryBlocks.merge_phase}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.merge_base, BMSZ.Counting.Standard.UnitaryBlocks.ordinary_injective, BMSZ.Counting.Standard.UnitaryBlocks.sign_kernel, BMSZ.Counting.Standard.UnitaryBlocks.odd_kernel, BMSZ.Counting.Standard.UnitaryBlocks.covered_kernel, BMSZ.Counting.Standard.UnitaryBlocks.flip_image}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.lift_matrix, BMSZ.Counting.Standard.UnitaryBlocks.firstBlock, BMSZ.Counting.Standard.UnitaryBlocks.lastBlock, BMSZ.Counting.Standard.UnitaryBlocks.first_diagonal, BMSZ.Counting.Standard.UnitaryBlocks.last_diagonal, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_iff, BMSZ.Counting.Standard.UnitaryBlocks.merge_lift, BMSZ.Counting.Standard.UnitaryBlocks.merge_range}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.automorphism, BMSZ.Counting.Standard.UnitaryBlocks.automorphism_apply, BMSZ.Counting.Standard.UnitaryBlocks.automorphism_det, BMSZ.Counting.Standard.UnitaryBlocks.action, BMSZ.Counting.Standard.UnitaryBlocks.action_apply, BMSZ.Counting.Standard.UnitaryBlocks.action_onto, BMSZ.Counting.Standard.UnitaryBlocks.action_plain, BMSZ.Counting.Standard.UnitaryBlocks.action_phase, BMSZ.Counting.Standard.UnitaryBlocks.action_merge}
+  \leanok
+  \uses{lem:standard_unitary_coordinates, lem:op-forget, lem:standard_action}
+  For a covered target send $(A,z),(D,w)$ to the block matrix
+  with phase $zw$. For an ordinary target take phase one.
+  The image is the entire inverse image of the ordinary block
+  subgroup. The induced action is the ordinary action of
+  Lemma~\ref{lem:standard_action}. The kernel is trivial for
+  ordinary inputs and target, the sign of the first factor
+  when only that factor is covered, and the diagonal sign
+  when all three groups are covered.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant identity gives $(zw)^2=\det A\det D$.
+  Recover each matrix by extracting its diagonal block and
+  each form by setting the other vector coordinates to zero.
+  Each unitary matrix has a lift. For a covered target, changing
+  the first sign changes the output sign, so both sheets occur.
+  Over the identity the possible phases are $1,-1$ and the
+  kernel follows from the phase formula. The matrix-to-linear
+  equivalence preserves determinants and intertwines the actions
+  on every vector.
+\end{proof}
+
+\begin{proposition}[Unitary coverings at the ranks of (6.19)]
+  \label{prop:standard_unitary_cover}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.closed_unitary, BMSZ.Counting.Standard.UnitaryBlocks.closed_group, BMSZ.Counting.Standard.UnitaryBlocks.projection_cont, BMSZ.Counting.Standard.UnitaryBlocks.scalar_cont, BMSZ.Counting.Standard.UnitaryBlocks.into_group, BMSZ.Counting.Standard.UnitaryBlocks.forget_cont, BMSZ.Counting.Standard.UnitaryBlocks.diagonal_cont, BMSZ.Counting.Standard.UnitaryBlocks.merge_cont, BMSZ.Counting.Standard.UnitaryBlocks.covering_of_finite, BMSZ.Counting.Standard.UnitaryBlocks.locally_compact, BMSZ.Counting.Standard.UnitaryBlocks.second_countable, BMSZ.Counting.Standard.UnitaryBlocks.forget_covering}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.closed_range, BMSZ.Counting.Standard.UnitaryBlocks.merge_ker_finite, BMSZ.Counting.Standard.UnitaryBlocks.merge_covering, BMSZ.Counting.Standard.UnitaryBlocks.fiber_iff, BMSZ.Counting.Standard.UnitaryBlocks.covered_fiber, BMSZ.Counting.Standard.UnitaryBlocks.odd_fiber}
+  \lean{BMSZ.Counting.Standard.UnitaryBlocks.badTag, BMSZ.Counting.Standard.UnitaryBlocks.goodTag, BMSZ.Counting.Standard.UnitaryBlocks.bad_tag, BMSZ.Counting.Standard.UnitaryBlocks.good_tag, BMSZ.Counting.Standard.UnitaryBlocks.sheet_labels, BMSZ.Counting.Standard.UnitaryBlocks.ambient_tag, BMSZ.Counting.Standard.UnitaryBlocks.unitary_cover_6_19}
+  \leanok
+  \uses{lem:standard_unitary_merge, prop:standard_replacement, lem:a_rank, prop:a_relevance}
+  At the two unitary labels and the full range of (6.17)--(6.18)
+  the maps onto the block image are topological covering maps.
+  For ordinary $A$ of odd rank the bad factor alone is covered.
+  For $\widetilde A$ both factors are covered. This includes
+  the double cover of the zero space.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The defining equations of the unitary and phase groups are
+  closed in matrix and scalar units. The block image is closed
+  by the two corner extractions. The resulting locally compact
+  groups are second countable. The open mapping theorem makes
+  the surjections quotient maps, and their finite kernels are
+  discrete. This gives the covering property for the projection
+  and for the maps onto the block image. Substitute $k=n_b/2$,
+  $b=(k,k)$ and $g=(p-k,q-k)$, using relevance before division.
+  For a covered target relevance forces even rank. The tag
+  formulas now agree with (6.14)--(6.15).
+\end{proof}
+
+The metaplectic case uses a different covering group.
+In particular the restriction to relevant Cartans and the identity
+component in the odd ordinary case belong to (6.24).
 
 \section{Substitution in the diagonal count}
 
