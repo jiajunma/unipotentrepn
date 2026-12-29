@@ -451,9 +451,12 @@ needs finite rank after compact averaging on this side. For the
 from the computed cycle of the previous series. Consequently
 [the histories of §10](../../CombUnipotent/Howe/History.lean) satisfy
 the joint quotient field for each registered row. The initial context
-`LocalAssumptions (core b)` supplies the stage data in that statement.
+`LocalAssumptions (core b)` supplies Duflo for the stage data. The
+registration also uses closure through the tower stability proof.
 The proof takes no joint or transfer assertion about the current row.
-The independent transfer assertion concerns the moment map and cycles.
+The independent Przebinda assertion in [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
+identifies the two central actions
+and specifies the transferred infinitesimal character.
 
 For [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
 the [translated limits](../../CombUnipotent/Howe/LimitSeminorm.lean)
@@ -461,3 +464,19 @@ are continuous seminorms on the Schwartz test space. A single test
 detects all translates, and the action bound compares any two.
 The frequency argument in the polynomial bound uses a scalar limit
 dominated by these seminorms.
+
+## Arbitrary order on a fixed local test
+
+For [#117](https://github.com/jiajunma/unipotentrepn/issues/117)
+the [ordered Taylor expansion](../../CombUnipotent/Howe/TaylorWord.lean)
+uses total degree and preserves the order of the lifted directions.
+The [scalar cancellations](../../CombUnipotent/Howe/TaylorMoments.lean)
+test each monomial, with repeated indices allowed. The
+[compact kernels](../../CombUnipotent/Howe/TaylorExistence.lean)
+are successive linear combinations of a mass-one bump and its
+normalized dilates. The [estimate on native covers](../../CombUnipotent/Howe/TaylorNative.lean)
+holds for arbitrary smooth moderate representations and output seminorms.
+For each positive order one input seminorm controls all the kernels,
+with their absolute mass and support radius explicit. The kernel can
+be chosen before the representation. This single-window estimate
+complements the iterated error used for dyadic absorption in #120.

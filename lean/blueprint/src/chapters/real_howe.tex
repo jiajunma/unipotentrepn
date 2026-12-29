@@ -1244,3 +1244,106 @@ Casselman--Wallach source in the target smooth category.
   normalized by the two prescribed vacuum lines. Apply the preceding
   theorem with the simplicity premise of the row.
 \end{proof}
+
+\section{Compact kernels with prescribed moments}
+
+\begin{lemma}[Ordered Taylor estimate]
+  \label{lem:hw_taylor_word}
+  \lean{BMSZ.Howe.Scale.Taylor.weight, BMSZ.Howe.Scale.Taylor.weight_zero, BMSZ.Howe.Scale.Taylor.weight_bound, BMSZ.Howe.Scale.Taylor.weight_deriv, BMSZ.Howe.Scale.Taylor.partialSum, BMSZ.Howe.Scale.Taylor.at_zero, BMSZ.Howe.Scale.Taylor.sum_deriv, BMSZ.Howe.Scale.Taylor.axis_remainder, BMSZ.Howe.Scale.Taylor.Error, BMSZ.Howe.Scale.Taylor.Error.add, BMSZ.Howe.Scale.Taylor.Error.sum, BMSZ.Howe.Scale.Taylor.Error.project, BMSZ.Howe.Scale.Taylor.suffix, BMSZ.Howe.Scale.Taylor.suffix_cost, BMSZ.Howe.Scale.Taylor.first_axis, BMSZ.Howe.Scale.Taylor.polynomial, BMSZ.Howe.Scale.Taylor.word_remainder}
+  \leanok
+  \uses{lem:hw_coordinate_derivative,lem:hw_smoothing}
+  Let $d_1,\ldots,d_n$ be one-parameter subgroups with continuous
+  infinitesimal generators $D_j$ on the given Fréchet space, in the
+  sense of scalar differentiation at every point. Assume the
+  controlled seminorms are cofinal. For each such seminorm $q$
+  and integer $m\geq 0$ there is a continuous seminorm $p$ with
+  \[
+    q\left(\pi(d_1(t_1)\cdots d_n(t_n))v-
+       \sum_{|\alpha|<m}\frac{t^\alpha}{\alpha!}
+       D_1^{\alpha_1}\cdots D_n^{\alpha_n}v\right)
+       \leq p(v)\|t\|^m
+       \qquad(\|t\|\leq 1).
+  \]
+  Here the coordinates have the maximum norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On one axis differentiate the partial sum after applying a
+  functional bounded by $q$. The scalar mean value bound and
+  induction give the error $C q(D^m v)|t|^m$ with $C$ an action
+  bound on the unit interval. For a product apply this estimate to
+  the first factor on the vector translated by the suffix. Control
+  the seminorm of the translated vector by compactness and
+  cofinality. For each power $k<m$ of the first generator use the
+  inductive estimate of order $m-k$ on the suffix for a seminorm
+  dominating $q\circ D_1^k$. Add the finitely many bounds.
+  This keeps every factor in its original position.
+\end{proof}
+
+\begin{lemma}[Cancellation on the test space]
+  \label{lem:hw_taylor_moments}
+  \lean{BMSZ.Howe.Scale.Taylor.monomial, BMSZ.Howe.Scale.Taylor.mono_zero, BMSZ.Howe.Scale.Taylor.mono_smul, BMSZ.Howe.Scale.Taylor.Deg, BMSZ.Howe.Scale.Taylor.Deg.sum, BMSZ.Howe.Scale.Taylor.Deg.extend, BMSZ.Howe.Scale.Taylor.Deg.weighted, BMSZ.Howe.Scale.Taylor.evaluation, BMSZ.Howe.Scale.Taylor.at_origin, BMSZ.Howe.Scale.Taylor.mono_cont, BMSZ.Howe.Scale.Taylor.moment, BMSZ.Howe.Scale.Taylor.Moments, BMSZ.Howe.Scale.Taylor.support_bound, BMSZ.Howe.Scale.Taylor.moment_int, BMSZ.Howe.Scale.Taylor.Deg.integral, BMSZ.Howe.Scale.Taylor.cancellation}
+  \leanok
+  \uses{lem:hw_taylor_word}
+  Write $M_w(x)$ for the product of coordinates indexed by a
+  list $w$, including the empty product. Let $\varphi$ be compactly
+  supported in Schwartz space with
+  $\int \varphi(x) M_w(x)\,dx=M_w(0)$ whenever $|w|<m+1$.
+  For the ordered polynomial of order $m+1$, substitution $t=h x$
+  and integration against $\varphi$ give $v$ after evaluation
+  by any continuous functional.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiplying a monomial by the $k$th power of one coordinate
+  prepends $k$ indices. The recursion on the suffix therefore
+  gives total degree less than $m+1$. Compact support ensures
+  integrability term by term. By linearity the integral equals the
+  value at the origin, where only the identity operator remains.
+\end{proof}
+
+\begin{proposition}[Existence in any ball]
+  \label{prop:hw_taylor_kernels}
+  \lean{BMSZ.Howe.Scale.Taylor.halved, BMSZ.Howe.Scale.Taylor.moment_sub, BMSZ.Howe.Scale.Taylor.raise_order, BMSZ.Howe.Scale.Taylor.kernel_exists}
+  \leanok
+  \uses{lem:hw_taylor_moments,lem:hw_smoothing}
+  For all $n,m\geq 0$ and $b>0$ there is such a test function on
+  $\mathbb R^n$ supported in the closed ball of radius $b$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Begin with a smooth bump of mass one. For a kernel $\varphi$
+  with the required moments in degrees less than $k$, $k>0$, let
+  $\psi(x)=2^n\varphi(2x)$. The moment of degree $j$ is multiplied
+  by $2^{-j}$, by change of variables for additive Haar measure.
+  Replace the kernel by $(2^k\psi-\varphi)/(2^k-1)$.
+  This preserves its mass, kills degree $k$ and preserves the
+  earlier zeros. The construction also works in dimension zero.
+\end{proof}
+
+\begin{theorem}[Approximation of arbitrary order on the real covers]
+  \label{thm:hw_native_taylor}
+  \lean{BMSZ.Howe.Scale.kernel_estimate, BMSZ.Howe.Scale.native_average, BMSZ.Howe.Scale.native_moment_estimate, BMSZ.Howe.Scale.moment_approximation}
+  \leanok
+  \uses{lem:hw_taylor_word,lem:hw_taylor_moments,prop:hw_taylor_kernels}
+  Use the ordered coordinates of any native real cover. For every
+  smooth moderate representation, continuous seminorm $q$ and
+  $m\geq 0$, a continuous seminorm $p$ works for every radius
+  $b>0$ and all sufficiently small $h>0$ depending on $b$.
+  For every kernel of the preceding proposition and every $v$,
+  the unit-window average satisfies
+  \[
+    q(v-S_h(\varphi)v)
+       \leq \|\varphi\|_1 p(v)(hb)^{m+1}.
+  \]
+  The choice of the kernel for fixed $b,m$ can precede the choice
+  of representation and seminorm.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Dominate $q$ by a controlled seminorm and test the difference
+  with a norming functional. The window is one on the scaled
+  support. Replace evaluation at zero by integration of the ordered
+  Taylor polynomial, apply the remainder bound under the integral
+  and use $\|hx\|\leq hb$. The absolute mass allows signed kernels.
+\end{proof}

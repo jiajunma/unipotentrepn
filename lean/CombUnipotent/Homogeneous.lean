@@ -159,3 +159,9 @@ import CombUnipotent.Homogeneous.QuotientRank
 import CombUnipotent.Homogeneous.QuotientSurvival
 import CombUnipotent.Homogeneous.SummandLine
 import CombUnipotent.Homogeneous.OrbitAdmissibility
+import CombUnipotent.Homogeneous.LiftCone
+import CombUnipotent.Homogeneous.RegularTransfer
+import CombUnipotent.Homogeneous.GeometricAdmissibility
+import CombUnipotent.Homogeneous.LiftMultiplicity
+import CombUnipotent.Homogeneous.ExtendedRank
+import CombUnipotent.Homogeneous.LiftRank
