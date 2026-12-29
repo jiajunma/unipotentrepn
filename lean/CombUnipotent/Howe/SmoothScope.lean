@@ -2,11 +2,10 @@ import CombUnipotent.Theory.QuotientTowers
 import CombUnipotent.Howe.SmoothDuality
 
 /-!
-# A simultaneous scope for the actual smooth lifts
+# Coordinates and finite length for every normalized smooth lift
 
-The same scope includes all normalized choices, all the standard
-categories and the actual Schrödinger pairs. Only the two pair properties and finite
-length of the smooth category are needed here.
+The tower identifies each allowed pair directly. Only the category
+list is used to compare its series with the older conditional results.
 -/
 
 noncomputable section
@@ -18,21 +17,15 @@ open scoped Classical
 open Analysis (Kind)
 open Analysis.RootDensity Orbit Theory.GoodParameter Theory.GoodCoinvariant
 
-def scope : LocalData where
-  howePairs := {W | ∃ (S A : ClassicalGroup) (Q : SchrödingerPair S A), W = Q.howePair}
-  smoothCategories := smoothScope.smoothCategories
+abbrev scope : LocalData := smoothScope
 
 theorem registered (P : Choices) : (models P).Registered scope where
   categories s z := ⟨_,cover s z,rfl⟩
-  pairs _ _ _ h := ⟨_,_,P h,native_pair P h⟩
+  pairs _ _ _ h := real_model P h
 
 theorem in_scope (P : Choices) : (tower P).FromPairs scope :=
   (registered P).tower (stable P)
 
-theorem inputs : LocalAssumptions scope := by
-  constructor <;> simp [scope,smoothScope]
-  · exact fun _ _ Q ↦ Q.howe
-  · exact fun _ _ Q ↦ Q.howeClosure
-  · exact fun _ d ↦ finite d
+theorem inputs : LocalAssumptions scope := smooth_inputs
 
 end BMSZ.Howe.SmoothTower

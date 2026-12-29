@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.NativeRallisLength
+import CombUnipotent.Analysis.NativeSmoothChains
 import CombUnipotent.Analysis.StarGenerationTransfer
 import CombUnipotent.Analysis.IntegralTenChain
 import CombUnipotent.Analysis.PositivePeterNative
