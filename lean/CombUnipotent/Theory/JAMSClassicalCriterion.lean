@@ -33,4 +33,26 @@ theorem classical_greatest {f : Family} {n : ℕ} (hc : classicalSize f n) {l : 
   rw [hset]
   exact hM
 
+theorem fixed_character_action {f : Family} {n : ℕ} (χ : TypeAPacket.Character (f.U n)) {V : Type}
+    [AddCommGroup V] [Module ℂ V] (d : f.U n →ₐ[ℂ] Module.End ℂ V) (h : OverFixed χ (stablePart
+    (Annihilator.ideal d))) (z : Subalgebra.center ℂ (f.U n)) (hz : z.val ∈ f.invariants n) :
+    d z.val = algebraMap ℂ (Module.End ℂ V) (χ z) := by
+  let t : Subalgebra.center ℂ (f.U n) :=
+    z - algebraMap ℂ (Subalgebra.center ℂ (f.U n)) (χ z)
+  have htχ : χ t = 0 := by
+    dsimp only [t]
+    rw [map_sub, χ.commutes]
+    exact sub_self _
+  have htf : t.val ∈ f.invariants n :=
+    (f.invariants n).sub_mem hz ((f.invariants n).algebraMap_mem (χ z))
+  have hmem : t.val ∈ stablePart (Annihilator.ideal d) :=
+    h.2.1 ⟨t, rfl, htf, htχ⟩
+  have hann : t.val ∈ Annihilator.ideal d :=
+    stablePart_le (Annihilator.ideal d) hmem
+  unfold Annihilator.ideal at hann
+  rw [TwoSidedIdeal.mem_ker] at hann
+  change d (z.val - algebraMap ℂ (f.U n) (χ z)) = 0 at hann
+  rw [map_sub, d.commutes] at hann
+  exact sub_eq_zero.mp hann
+
 end BMSZ.Theory.Paper.JAMS.Family
