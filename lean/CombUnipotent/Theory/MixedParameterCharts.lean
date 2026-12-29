@@ -13,7 +13,7 @@ open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (f : Key → Bool) (k : Key)
+  (r : M.Registered) (f : Key → Bool) (k : Key)
 
 def extra : Set Stage := Set.range fun l ↦ stage b l (f l)
 

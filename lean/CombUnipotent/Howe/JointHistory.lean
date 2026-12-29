@@ -28,11 +28,11 @@ variable (hn : NormalizedModels b t)
   {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
 include hn
 
-theorem painted_chart [LocalAssumptions (core b)] {ys : DualPart} (p : Paint ys) :
+theorem painted_chart [LocalAssumptions (core D)] {ys : DualPart} (p : Paint ys) :
     NormalizedChart ((lie b t).hc p) :=
   hn _ _ (parameter p).valid
 
-theorem history_tests [LocalAssumptions (core b)] (F : Choices (forms b).stages)
+theorem history_tests [LocalAssumptions (core D)] (F : Choices (forms b).stages)
     (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T) :
     ∃ (v : ModelAt S) (v' : ModelAt A)
       (H : v.HarishChandra S.center) (H' : v'.HarishChandra A.center),

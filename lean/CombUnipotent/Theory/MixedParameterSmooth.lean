@@ -39,7 +39,7 @@ theorem actual_intrinsic (hx : X ∈ (M.atlas k.s k.z).cw)
 namespace Bundle
 open Verified
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
+  {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
   (H : Bundle b r f k c p)
 

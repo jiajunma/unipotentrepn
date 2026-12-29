@@ -20,7 +20,7 @@ open GoodTower
 open GoodCoinvariant GoodParameter GoodDifferential GoodParabolic
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (k : Parameter)
+  {b : Catalog D M} {r : M.Registered} (k : Parameter)
 
 theorem singleton (m : GoodSingleton.Data b r) :
     Gives (b.charts r) k.orbit k.z (m.label k) := by

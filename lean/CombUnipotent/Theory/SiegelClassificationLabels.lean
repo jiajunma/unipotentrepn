@@ -27,7 +27,7 @@ open GoodIntegral
 namespace GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 def SingleHaar (k : Parameter) (t : Labels k.xs k.s k.z) (Y : Action (M.G k.s k.z)) : Prop :=
   ∃ W : Actual (b.position k r) k.orbit t (label k m.parabolic t) Y,

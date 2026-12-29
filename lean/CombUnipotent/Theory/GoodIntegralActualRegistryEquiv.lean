@@ -18,7 +18,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 open GoodIntegral.OscillatorChoice.Rallis.CW
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b hAtlas t h)
-variable [a : LocalAssumptions (core b)]
+variable [a : LocalAssumptions (core D)]
 
 theorem without_factors (z : LocalAssumptions (onFlags b hAtlas t h c)) :
     LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))) where
@@ -57,7 +57,7 @@ theorem on_flags_iff :
 omit a in
 theorem single_iff :
     LocalAssumptions (combinedList b hAtlas t h c) ↔
-      ∃ k : LocalAssumptions (core b),
+      ∃ k : LocalAssumptions (core D),
       letI := k
       LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))) ∧
       LocalAssumptions (principalList b) ∧

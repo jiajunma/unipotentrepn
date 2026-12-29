@@ -32,7 +32,7 @@ theorem evaluated (he : Exceptional k.xs k.s) :
   rw [opposite,selector,dite_eq_left he,Bool.not_not]
   exact (h k he).choose_spec
 
-variable (r : M.Registered D)
+variable (r : M.Registered)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
 include a in

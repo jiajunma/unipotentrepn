@@ -16,7 +16,7 @@ open GoodTower
 variable (D : LocalData) {M : Models}
 attribute [local instance] assumptions
 variable [LocalAssumptions (trim D)] (b : Catalog (reduced D) M)
-  (r : M.Registered (reduced D)) (t : LieModels b)
+  (r : M.Registered) (t : LieModels b)
 open Directional WavefrontRow
 
 /-- All external assumptions are on the trimmed ledger. On an exceptional

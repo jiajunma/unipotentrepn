@@ -9,6 +9,8 @@ import authors
 
 
 TEXT = """
+namespace BMSZ.Counting.Analytic
+
 /-- A comment outside the counted body. -/
 theorem first (x : Nat) :
     x = x := by
@@ -55,9 +57,27 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(authors.audit([row], root=self.root)["Kimi"]["theorems"], 1)
         for wrong in (dict(row, module=self.row()["module"]),
                       dict(row, declaration=self.row()["declaration"]),
+                      dict(row, declaration="BMSZ.Theory.Paper.JAMS.Other.first"),
                       dict(row, module="CombUnipotent.Theory.PaperTheorem")):
             with self.assertRaisesRegex(ValueError, "Unexpected module"):
                 authors.audit([wrong], root=self.root)
+
+    def test_jams_top_level_and_family_are_distinct(self):
+        path = self.root / "lean/CombUnipotent/Theory/JAMSPaper.lean"
+        path.parent.mkdir()
+        ns = "BMSZ.Theory.Paper.JAMS"
+        row = dict(self.row(), module="CombUnipotent.Theory.JAMSPaper",
+                   declaration=ns + ".first")
+        family = dict(row, declaration=ns + ".Family.first")
+        for expected, wrong in [(row, family), (family, row)]:
+            source = TEXT.replace("BMSZ.Counting.Analytic", expected["declaration"].rsplit(".", 1)[0])
+            path.write_text(source)
+            self.assertEqual(authors.audit([expected], root=self.root)["all"]["theorems"], 1)
+            with self.assertRaisesRegex(ValueError, "Wrong source namespace"):
+                authors.audit([wrong], root=self.root)
+        path.write_text(TEXT + "\nnamespace " + ns + "\nend " + ns + "\n")
+        with self.assertRaisesRegex(ValueError, "Wrong source namespace"):
+            authors.audit([row], root=self.root)
 
     def test_rejects_tampering(self):
         row = self.row()

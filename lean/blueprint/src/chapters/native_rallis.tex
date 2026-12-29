@@ -4014,3 +4014,56 @@ of coinvariants have the Hausdorff quotient topology.
   This proves existence and the common sum independently of the
   lower estimate for the induced cycle.
 \end{proof}
+
+\begin{lemma}[Ranks of the genuine summand]
+  \label{lem:native_rallis_projected_rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.layer_surjection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.weak_le}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.zero_orbit}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.projected_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Quotients.projected_zero}
+  \leanok
+  \uses{lem:native_rallis_deck_bound}
+  For a Casselman--Wallach action with a rank reading on the
+  source orbit, the genuine summand has an assigned class.
+  Its weak value is bounded pointwise by the original reading.
+  A zero original reading gives the zero assignment on this
+  summand, with the zero class in the full stabilizer group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the central projection to the given filtration. The
+  surjection on symbols is onto on each ideal power and remains
+  so modulo the ideal of each representative. This bounds the
+  dimensions of the fibres of all the corresponding layers.
+  Sum with a common cutoff, using independence of the filtration
+  on the genuine summand. A positive full stabilizer class
+  with zero rank at every point is zero. The pair of zero
+  classes belongs to the monoid of marked pairs.
+\end{proof}
+
+\begin{theorem}[Lemma 10.6 on an empty top orbit]
+  \label{thm:native_rallis_zero_reading}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.actual_nonnegative, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.vanishing_prediction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_empty}
+  \leanok
+  \uses{lem:native_rallis_projected_rank,thm:native_rallis_actual_sections,thm:levi_section_lower}
+  In the rows of Lemma 10.6 assume the ordinary bound
+  $\mu>-\kappa-1$ for the contragredient pair and a zero
+  reading at the prescribed source orbit. Then all the lift
+  equations hold. Each second integral quotient has zero
+  class on the doubled orbit, including both determinant
+  tests. More generally, for a marked source it suffices that
+  the signed induction of the weak class vanish.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the latter case choose the actual normalized sections.
+  Each reading is the weak image of an effective assignment.
+  Their total therefore satisfies the lower inequality with
+  constant weight one. Apply the individual upper estimates
+  and the section criterion. For a zero reading on the original
+  module, the lemma supplies a marked zero on the genuine part.
+  Transfer the equations through the two radical projections.
+  Both determinant twists and both linear lift maps preserve zero.
+  The argument allows nonzero representations supported on
+  smaller orbits and the smaller quotient in type $C^*$.
+\end{proof}

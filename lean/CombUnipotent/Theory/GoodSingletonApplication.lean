@@ -18,7 +18,7 @@ open Analysis.Heisenberg Analysis.SectionTen
 namespace Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r) (k : Parameter)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
 
 def label : Labels k.xs k.s k.z → M.A := m.rows.label k m.spaces
 

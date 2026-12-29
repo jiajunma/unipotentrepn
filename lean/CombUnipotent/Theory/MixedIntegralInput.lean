@@ -29,7 +29,7 @@ namespace GoodIntegral.Actual.MixedRows
 open GoodSiegel GoodSiegel.Data MixedParameter
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : GoodSiegel.Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : GoodSiegel.Data b r)
   (k : Key)
 
 /-- Data for normalized induction at one mixed parameter. Neither
@@ -40,9 +40,9 @@ structure Input where
   family : TypeAPacket.Linear.Family linear
   segment : Segment.Data family
   flag : MixedParameter.Flag (enlarged b) k
-  principal : Direct (enlarged b) (registration r) choice k segment flag
-  second : Second (enlarged b) (registration r) choice k
-    (MixedParameter.scope (enlarged b) (registration r))
+  principal : Direct (enlarged b) r choice k segment flag
+  second : Second (enlarged b) r choice k
+    (MixedParameter.scope (enlarged b) r)
   group : OnGroup (enlarged b) k
   frames : (principal.matrix.family m.realized second group).Registered
   standard : Langlands.BlockData.Models (principal.matrix.family m.realized second group).ambient

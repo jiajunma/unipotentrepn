@@ -58,7 +58,7 @@ theorem geometry (d : FineMaximal.Geometry D F e t.phase P) (j : (t.family hc B)
 
 end
 
-variable {D₀ : LocalData} {I : Type} {b : A.Block I} {c : b.Chart D₀}
+variable {I : Type} {b : A.Block I} {c : b.Chart}
     {t : Setup A xs s}
 
 def order (t : Setup A xs s) : t.family.J ≃ Fin (Fintype.card (Fin (nb xs s)) + 1) := by

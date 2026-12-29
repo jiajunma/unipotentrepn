@@ -15,8 +15,8 @@ open CharacterSpace
 open Orbit FinePure
 variable {G I J : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {A : CharacterSpace G} {s : Kind} {xs : DualPart}
-    {b : A.Block I} {D : LocalData} {h : DualOrbit xs (root s)}
-    {t : Setup A xs s} {c : b.Chart D}
+    {b : A.Block I} {h : DualOrbit xs (root s)}
+    {t : Setup A xs s} {c : b.Chart}
     {a : J → Bad.PAP (badDiagram h) s} {X : J → Action G}
     (d : ∀ j, Split t c h (a j) (X j))
 

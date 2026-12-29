@@ -21,7 +21,7 @@ open GoodDifferential
 
 namespace Data
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 variable (k : Parameter) {Y : Action (M.G k.s k.z)}
 
 /-- The positive form and the two averages use one registered plan,

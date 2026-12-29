@@ -20,7 +20,7 @@ namespace Actual
 open OscillatorChoice OscillatorChoice.SignatureData OscillatorChoice.Rallis
 open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-  [LocalAssumptions (core b)]
+  [LocalAssumptions (core D)]
 
 def ordinaryDiagram (i : Index (forms b).stages)
     (h : ∀ k, ((initial b i).problem k).Ordinary) :

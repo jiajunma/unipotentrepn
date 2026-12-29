@@ -18,8 +18,11 @@ still takes a composition series for its particular quotient. See
 For a full-group family, [the label comparison](../../CombUnipotent/Howe/SeriesMembership.lean)
 in [#468](https://github.com/jiajunma/unipotentrepn/issues/468) retains each
 short exact sequence when every labelled object belongs to the comparison
-category. Applying it requires the series on the tower. It does not supply
-a composition series after restriction to a subgroup.
+category. The [standard family](../../CombUnipotent/Theory/StandardFamily.lean)
+takes the series from its induction block at a valid signature and
+uses the equality of the two actions on those labels. Character additivity
+and independence remain explicit. Restriction to the special subgroup
+needs its own comparison in [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
 
 ## Shared work on main
 
@@ -857,9 +860,15 @@ closure and the graph. Composition with the open projection then
 gives source recovery and multiplicity for the quotient. None of
 these deductions uses a category length assumption. In the
 [initial catalog](../../CombUnipotent/Theory/GoodIntegralActualGroups.lean)
-the chart comparison is explicit. The local criteria on the good
-rows still concern Duflo and finite length. The two Howe fields,
-the list of pairs and the singleton scope have been removed.
+the chart comparison is explicit. In [#393](https://github.com/jiajunma/unipotentrepn/issues/393)
+the [tower](../../CombUnipotent/Theory/TowerFromPairs.lean) takes the
+validity witness from the row or induction block. Its real chart gives
+a series on the actual representative, including the zero object.
+The initial criterion on the good rows now concerns Duflo alone.
+The two Howe fields, the smooth length field, the lists of pairs
+and categories and the singleton scope have been removed.
+The [generated ambient category](../../CombUnipotent/Theory/GoodIntegralOscillatorCWObjects.lean)
+has separate length questions in [#437](https://github.com/jiajunma/unipotentrepn/issues/437).
 
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
@@ -914,16 +923,16 @@ may still have categories at indices outside the parameter range.
 
 For [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
 the [combined criterion](../../CombUnipotent/Howe/Combined.lean)
-gives the joint assertion at every listed row and proves
-finite length at valid signatures. Membership
-of a full lift supplies the witnesses for its history. The same list
+gives the joint assertion at every listed row. Membership
+of a full lift supplies the witnesses for its history. The tower
+already has composition series at each valid signature. The same list
 of rows still carries the equality of central actions and the spectral
 formula in [#173](https://github.com/jiajunma/unipotentrepn/issues/173).
 All other fields retain their original scope.
 The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplication.lean)
 has the original conclusion under these reduced inputs, the catalog
-identification, the given wall, Lie models and cycles. An empty category
-at every invalid index reduces the initial scope to Duflo.
+identification, the given wall, Lie models and cycles. No condition
+on categories outside the domain is used in this reduction.
 
 ## Spectral comparison in Lemma 10.7
 
@@ -1769,6 +1778,64 @@ forces equality and [zero top classes for both kernels](../../CombUnipotent/Howe
 concerns how to obtain the lower bound. Injectivity also requires
 a detection argument.
 
+### HW59. What the induced sections must supply
+
+[The chart comparison](../../CombUnipotent/Howe/InducedReading.lean)
+takes a marked source and its actual bounded contragredient.
+For each prescribed character the direct input is (9.38) on
+normalized induced sections. The existing real chart comparison
+implies that input by transport. Its numerical consequence requires
+only one realization per character and a single positive integral
+weight on the signed orbits. Apply
+[the section lower bound](../../CombUnipotent/LeviExtension/SectionLower.lean)
+to the same measurements to get the family equalities in both
+branches. The computation of the section ranks is still
+[#17](https://github.com/jiajunma/unipotentrepn/issues/17).
+
+### HW60. Which groups and which case
+
+[The block system](../../CombUnipotent/Howe/PaintedBlocks.lean)
+retains the source of the given history, including its cover.
+The parity test fixes the ambient split signature.
+[The selected case](../../CombUnipotent/Howe/PaintedEntry.lean)
+has the specified target group, doubled first oscillator and
+pre-lift character. Its signed diagram formula before the last
+twist agrees with the raw marked cycle of the painting.
+
+### HW61. Evaluating the matrix integral
+
+[The action comparison](../../CombUnipotent/Howe/ActionReading.lean)
+uses the two original topologies with their right uniformities.
+[The previous integral realization](../../CombUnipotent/Howe/PaintedSource.lean)
+supplies the genuine source, the correct orbit and the strict
+inequality at the preceding order. Use its unitary realization and
+the actual coefficient bound. In
+[the selected step](../../CombUnipotent/Howe/PaintedStep.lean)
+the inverse source twist is on the contragredient. The matrix
+integral of the entry supplies the quotient before applying
+the final compact determinant. Uniqueness of the iterated
+index transfers this calculation to the given integral history.
+
+### HW62. Equality on the histories and every intermediate quotient
+
+[The induction](../../CombUnipotent/Howe/IntegralInduction.lean)
+starts with the line and uses the independent one-row theorem.
+Every longer suffix satisfies the dimension test. Only that
+suffix's previous integral representation needs an estimate.
+The real comparison gives the direct signed identity, and that
+identity gives the weighted test. Either implies the assigned
+cycle on every iterated realization.
+[Intermediate quotients](../../CombUnipotent/Howe/BetweenCycles.lean)
+are squeezed between the marked bounds for the full smooth and
+integral rows. The kernel calculation also applies to any arrow
+in such a factorization.
+[All three histories](../../CombUnipotent/Howe/PaintedEquality.lean)
+are nonzero with the painted class under the weighted hypothesis.
+The integral row is simple and both compact-finite kernels have
+zero class at the given orbit. The separate detector in
+[#316](https://github.com/jiajunma/unipotentrepn/issues/316)
+is needed to conclude that the kernels vanish.
+
 ### HW63. The two fibres in C6
 
 For the lattice argument in
@@ -2198,3 +2265,103 @@ proves both inclusions, also for a zero space, disconnected
 groups and a nonfaithful action. For [C5](ac/compact.md#c5-finiteness-away-from-zero)
 this handles the functions on the base. The middle coordinate,
 action on the module and geometric fibres require further work.
+
+### HW91. The actual split scalar
+
+For [#569](https://github.com/jiajunma/unipotentrepn/issues/569)
+use the [Witt coordinates](../../CombUnipotent/Orbit/WittCoordinates.lean)
+of the given $J$-stable totally isotropic $E$ and the [diagonal
+embedding](../../CombUnipotent/Orbit/LeviDiagonal.lean). At $(1,0)$
+the partner operator is $-1$ by the perfect pairing. Thus
+[the grading](../../CombUnipotent/LeviExtension/WittGrading.lean)
+acts by $1,0,-1$ on $E,V',LE$. All three spaces are real, and
+$L$ exchanges the two outer blocks. This gives
+[reality and the Cartan sign](../../CombUnipotent/LeviExtension/WittCartan.lean).
+Compute the [cubic and trace](../../CombUnipotent/LeviExtension/WittTrace.lean)
+on this direct sum to obtain $a^3=a$ and $\operatorname{tr}(a^2)=2\dim E$.
+
+### HW92. The compact Levi as a full stabilizer
+
+A matrix commuting with $a$ and its inverse preserve the
+$1$-eigenspace $E$. Conversely a compact isometry preserving $E$
+also preserves $LE$ and the orthogonal complement of their sum.
+This [centralizer criterion](../../CombUnipotent/LeviExtension/WittStabilizer.lean)
+uses the full complex compact group. Pull back to the given cover
+and apply HW90. [levi_invariants](../../CombUnipotent/LeviExtension/WittBase.lean)
+now identifies the whole algebra of regular right Levi invariants
+with the orbit coordinate algebra of this particular $a$.
+
+### HW93. Extension of the middle operator
+
+At $(0,y)$ the same embedding gives the [injective linear
+extension](../../CombUnipotent/LeviExtension/WittMiddle.lean)
+$j(y)$ by zero on $E,LE$. The source Cartan operator is the
+restriction to $V'$. Hence $j$ respects the negative Cartan
+spaces. Direct [multiplication](../../CombUnipotent/LeviExtension/WittSeparation.lean)
+gives $aj(y)=j(y)a=0$ and $j(yz)=j(y)j(z)$. A nilpotent $y$
+gives $j(y)^n=0$ for $n\geq\dim V$, by stabilization of kernels.
+
+### HW94. The two coordinates after inverting the scalar
+
+Write $x=\operatorname{Ad}(\rho(g))(sa+j(y))$. Use any even
+$m$ with $m+1\geq\dim V$. For $s\ne0$ and nilpotent $y$,
+[recover the two parts](../../CombUnipotent/LeviExtension/WittPunctured.lean)
+$$
+ q=s^{-(m+1)}x^{m+1}=\operatorname{Ad}(\rho(g))a,\qquad
+ v=x-sq=\operatorname{Ad}(\rho(g))j(y).
+$$
+The [power calculation](../../CombUnipotent/LeviExtension/WittPower.lean)
+holds in any complex algebra under the cubic, zero products and
+vanishing of the indicated power of the second summand. For a
+source symbol, $x$ lies in the target negative Cartan space.
+Using a [finite basis](../../CombUnipotent/LeviExtension/WittEntries.lean)
+among the full coordinate system and polynomial matrix composition,
+[recover_entries](../../CombUnipotent/LeviExtension/WittLaurent.lean)
+produces one pair of polynomials for each linear functional. They
+work on every lift and at every nonzero scalar, including either
+empty block. For [C5](ac/compact.md#c5-finiteness-away-from-zero)
+one still needs the action on the module with its nilpotent layers.
+
+### HW95. Haar integration on the compact Levi
+
+For [#579](https://github.com/jiajunma/unipotentrepn/issues/579)
+follow [CF2](ac/compact-generation.md#cf2-replacing-the-coefficients-of-a-relation).
+In the real compact preimage, the [subgroup](../../CombUnipotent/LeviExtension/MeanClosed.lean)
+$H_0$ fixing the plane is the common level set of all continuous
+orbit entries at the identity. This uses HW92. For any subgroup
+$L$ containing $H_0$, [integrate](../../CombUnipotent/LeviExtension/MeanCompact.lean)
+the restriction of a function on $L$ whenever that restriction is
+continuous. Extend the linear functional $R$ to all scalar functions.
+It fixes constants and is left $H_0$-invariant on the subspace
+just described.
+
+### HW96. Descent of the averaged regular coefficient
+
+In HW89 the split into two matrix expressions now uses the existing
+[Joint.expand](../../CombUnipotent/AC/Deck.lean). Apply $R$ to
+$h\mapsto b(kh)$ for regular $b$. Matrix multiplication gives
+polynomial families of translates. Multiply the functional by
+the vacuum character in the second term to obtain
+[regularity of the average](../../CombUnipotent/LeviExtension/MeanRegular.lean).
+On $H_0$ the integrand is continuous. Thus $\bar b$ is right
+$H_0$-invariant. [polynomial_of_compact](../../CombUnipotent/LeviExtension/BaseInvariant.lean)
+uses just this real compact invariance in the argument of HW90.
+The matrix kernel lies in $H_0$, so the odd term disappears on
+a genuine cover. Compact recovery and density give the
+[orbit polynomial](../../CombUnipotent/LeviExtension/MeanLevi.lean)
+on the whole group.
+
+### HW97. A relation with arbitrary vector values
+
+Consider $F=\sum_i b_i F_i$ with regular coefficients and a
+common covariance law $F(kh)=D(h)F(k)$ for $h\in L$ using injective
+complex linear operators on any complex vector space. Evaluate
+at $kh$ and cancel the common operator. Apply a linear functional
+on the space of values and then $R$ to the [finite scalar
+relation](../../CombUnipotent/LeviExtension/MeanRelation.lean).
+The separating dual and HW96 give
+[covariant_relation](../../CombUnipotent/LeviExtension/MeanCovariance.lean),
+which replaces the coefficients by polynomials in $q$. The choices
+$L=H_0$ and $L=H$ cover real compact and full Levi covariance.
+The use of this identity on a finite set of generators belongs to
+[#580](https://github.com/jiajunma/unipotentrepn/issues/580).

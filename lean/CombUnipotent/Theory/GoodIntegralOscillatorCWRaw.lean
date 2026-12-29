@@ -22,7 +22,7 @@ open OscillatorChoice OscillatorChoice.SignatureData OscillatorChoice.Rallis
 open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 namespace OscillatorChoice.Rallis.CW.Images
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-  [LocalAssumptions (core b)]
+  [LocalAssumptions (core D)]
 
 def doubledGroup (i : Index (forms b).stages) : ClassicalGroup :=
   large ((forms b).stages.obj i.p)

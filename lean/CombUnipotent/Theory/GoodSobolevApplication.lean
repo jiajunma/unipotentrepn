@@ -21,7 +21,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential
 open _root_.ACResult _root_.ILS Orbit.MYD
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D)
+  (r : M.Registered)
 
 /-- The Harish-Chandra input is now only a statement about the
 vectors of the completion, without a topology comparison. -/
