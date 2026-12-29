@@ -3279,3 +3279,116 @@
   height bound and the direct generation theorem in the
   dimension and first term comparisons.
 \end{proof}
+
+\begin{lemma}[Characters of the Borel]
+  \label{lem:av_borel_weight}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.restrictAction, BMSZ.Counting.Continuation.AV.Flag.commutator_action, BMSZ.Counting.Continuation.AV.Flag.borel_eigen, BMSZ.Counting.Continuation.AV.Flag.borelCartan, BMSZ.Counting.Continuation.AV.Flag.character, BMSZ.Counting.Continuation.AV.Flag.eigen_character}
+  \leanok
+  \uses{def:av_highest,lem:av_wall_coroot}
+  Every nonzero locally Borel-finite representation has a common
+  Borel eigenvector. Its eigencharacter is the restriction to
+  the Cartan composed with the given projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lie's theorem on a finite-dimensional stable subspace.
+  The eigencharacter kills brackets. Subtract its composite
+  with the projection and inclusion. The difference kills
+  brackets and vanishes on the Cartan, which is the generalized
+  zero space. If $\alpha(H)\ne 0$, applying this difference to
+  $(\operatorname{ad}(H)-\alpha(H))^n x$ multiplies its value
+  by $(-\alpha(H))^n$. Hence it vanishes on every other
+  generalized weight space as well.
+\end{proof}
+
+\begin{lemma}[Uniqueness by scalar projection]
+  \label{lem:av_unique_head}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.generates, BMSZ.Counting.Continuation.AV.PBW.cyclic_equivalent, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.top_scalar, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_le, BMSZ.Counting.Continuation.AV.Flag.Roots.unique_quotient}
+  \leanok
+  \uses{lem:av_borel_weight,thm:av_direct_generation,thm:av_absolute_height,lem:av_weight_layer,lem:av_head_sum}
+  Every simple locally Borel-finite module is a simple highest
+  weight quotient. Two simple quotients of the same Verma
+  presentation are isomorphic.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero vector in a simple module is cyclic. Given $u\in U$,
+  project $u$ applied to the universal highest vector to its top
+  weight by an element $p\in U$ fixing that weight in every
+  module. The top space is a line, so $pu$ acts on each highest
+  vector by the same scalar. If an element kills one generator
+  and has nonzero image on the other, multiply on the left to
+  return the second image to its generator. Scalar projection
+  now gives both zero and one. The kernels of the two cyclic
+  presentations coincide, giving the isomorphism.
+\end{proof}
+
+\begin{theorem}[Classification for a given Verma system]
+  \label{thm:av_all_weights}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.label_surjective, BMSZ.Counting.Continuation.AV.Standards.classification_all, BMSZ.Counting.Continuation.AV.Standards.triangular_of_centre, BMSZ.Counting.Continuation.AV.Standards.standard_basis, BMSZ.Counting.Continuation.AV.Standards.regularSimples, BMSZ.Counting.Continuation.AV.Standards.regularSimples_apply}
+  \leanok
+  \uses{lem:av_unique_head,prop:av_ordered,thm:av_verma_families}
+  The simple labels are bijective on all normalized weights
+  and carry the character of any given normalized central
+  system (\#34). With root geometry and the orbit criterion,
+  $w\mapsto [L(w\nu)]$ gives a basis of the full central
+  block at a regular $\nu$. Finiteness of $W$ and the centre theorem give
+  triangularity. The Verma basis in (3.4) thus requires only
+  the specified root and centre inputs, the orbit characters
+  and the tensor identity for the given products.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Existence and uniqueness give surjectivity. The order on
+  weights gives injectivity. Central scalars descend to the
+  head. Restrict the simple basis using the orbit criterion
+  and freeness at a regular weight. Apply the ordering theorem to the composition factors
+  and substitute these results into regular evaluation.
+\end{proof}
+
+\begin{lemma}[Faithfulness on a reductive Lie algebra]
+  \label{lem:av_faithful}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.central_of_radical, BMSZ.Counting.Continuation.AV.LieData.central_ad, BMSZ.Counting.Continuation.AV.LieData.represents, BMSZ.Counting.Continuation.AV.LieData.central_error, BMSZ.Counting.Continuation.AV.LieData.on_commutators, BMSZ.Counting.Continuation.AV.LieData.extends_centre, BMSZ.Counting.Continuation.AV.LieData.augmentation, BMSZ.Counting.Continuation.AV.LieData.gen_injective, BMSZ.Counting.Continuation.AV.LieData.augment_gen, BMSZ.Counting.Continuation.AV.LieData.first_jet}
+  \leanok
+  \uses{def:av_highest}
+  For a finite-dimensional complex reductive Lie algebra the
+  canonical map to its enveloping algebra is injective. Every
+  linear functional on the Lie algebra extends to a linear
+  functional on the enveloping algebra killing the unit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Killing radical is central by Cartan's solvability
+  criterion. For $f\in\mathfrak g^*$ the form $f([x,y])$
+  factors as $\kappa(Bx,y)$. Invariance of $\kappa$ and Jacobi
+  show that $[B,\mathrm{ad}(x)]-\mathrm{ad}(Bx)$ has central
+  image. Left multiplication by $\mathrm{ad}(y)$ kills this
+  error. Taking traces gives
+  $\mathrm{tr}(B\mathrm{ad}([x,y]))=\kappa(Bx,y)=f([x,y])$.
+  Thus $f-\mathrm{tr}(B\mathrm{ad}(-))$ is a character agreeing
+  with $f$ on the centre. The adjoint action and the characters
+  separate the Lie algebra. Extend linearly and subtract a
+  multiple of the counit.
+\end{proof}
+
+\begin{lemma}[Linear tests on the leading term]
+  \label{lem:av_word_jet}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.primitive, BMSZ.Counting.Continuation.AV.LieData.letter, BMSZ.Counting.Continuation.AV.LieData.onTensors, BMSZ.Counting.Continuation.AV.LieData.convolve, BMSZ.Counting.Continuation.AV.LieData.prefixDual, BMSZ.Counting.Continuation.AV.LieData.primitive_gen, BMSZ.Counting.Continuation.AV.LieData.primitive_letter, BMSZ.Counting.Continuation.AV.LieData.onTensors_pure, BMSZ.Counting.Continuation.AV.LieData.convolve_one, BMSZ.Counting.Continuation.AV.LieData.paired_mul, BMSZ.Counting.Continuation.AV.LieData.convolve_step, BMSZ.Counting.Continuation.AV.LieData.shifted, BMSZ.Counting.Continuation.AV.LieData.convolve_short, BMSZ.Counting.Continuation.AV.LieData.convolve_next, BMSZ.Counting.Continuation.AV.LieData.top_test}
+  \leanok
+  \uses{lem:av_faithful,def:av_pbw_verma}
+  For arbitrary generators $x_i$ and scalar shifts $a_i$,
+  each $f\in\mathfrak g^*$ and each $n\geq 0$ give a linear
+  functional on $U(\mathfrak g)$ killing all shorter words and
+  sending a word of length $n$ in $x_i-a_i$ to $n!$ times the
+  product of its $f(x_i)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Convolve the extension with itself $n$ times, beginning with
+  the counit. In the coproduct of a shifted generator put the
+  whole shift on the right. On words of length less than $n$
+  at least one factor evaluates on the unit. In degree $n$ the
+  new factor can receive exactly one unshifted letter, in any
+  position. Induction gives the factorial, including the empty
+  word. No basis theorem is used.
+\end{proof}

@@ -2048,3 +2048,104 @@ of coinvariants have the Hausdorff quotient topology.
   the prescribed projection. Apply the polynomial division bound
   to both scalar operators.
 \end{proof}
+
+\section{The strict quaternionic sequence and the full decomposition}
+
+\begin{lemma}[The compact directions of the graded model]
+  \label{lem:native_rallis_spectrum_circles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.scalar, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_mul, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_star, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_unit}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_det, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.turn_cont}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.block_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.block_mul, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.block_cont}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.line}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.rotated_line, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.pull}
+  \leanok
+  Let $k=2n$ in the $C^*$ row. For each paired coordinate $r$
+  let $M_r(t)$ be the diagonal matrix with entry $e^{\mathrm i t}$
+  at $r$ and all other diagonal entries one. There is a compact
+  one-parameter subgroup $d_r$ whose rotation is $M_r(t)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the two grades use the transpose and the conjugate transpose
+  of $M_r(t)$. They preserve the two defining forms and the grading.
+  The separation by the two coordinates proves the group law and
+  the entries are continuous. Lift this path through the finite
+  cover starting at the identity and take its inverse to agree
+  with right translation. The bottom block acting on the adapted
+  basis determines the rotation. Consequently the skew matrix
+  changes by congruence and a polynomial in shift $a$ carries
+  the determinant factor $\det(M_r(t))^{-a-n}$.
+\end{proof}
+
+\begin{lemma}[Cancellation of the weight shift]
+  \label{lem:native_rallis_spectrum_modes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.begin_turn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.tangent_turn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.tangent_det}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.weight_derivative}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.velocity, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Circles.modes}
+  \leanok
+  \uses{lem:native_rallis_spectrum_circles}
+  The generator for $r=(i,\mathrm{false})$ has eigenvalue
+  $\mathrm i(w_i-n)$ on the nonzero highest vector of label $w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the vector as the section of a highest polynomial of
+  weight $w+a$. Differentiation of the tensor substitution gives
+  $\mathrm i$ times the row Euler field, hence $\mathrm i(w_i+a)$.
+  The determinant contributes $\mathrm i(-a-n)$. Test the product
+  rule by point evaluations in the injective compact picture.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 7.9, all rows]
+  \label{thm:native_rallis_complete}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_d_strict, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.decomposition, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_all}
+  \leanok
+  \uses{lem:native_rallis_range,thm:native_rallis_dilation_direct,thm:native_rallis_all,lem:native_rallis_spectrum_modes,thm:native_rallis_spectrum_synthesis}
+  For every allowed $k\ge 2$, on the given large classical cover
+  of (7.19)--(7.20), the two sums of (a), the signed pair of (b)
+  and the single term of (c) give the stated Fréchet isomorphisms.
+  In (d) there is a strict sequence
+  \[
+    0\longrightarrow \bigoplus_{p+q=k}Q_{p,q}
+      \longrightarrow I(\chi)
+      \longrightarrow \bigoplus_{p+q=k-2}Q_{p,q}
+      \longrightarrow 0
+  \]
+  with both sums over the allowed even signatures. The upper map
+  is a closed embedding. The lower map is open and induces a
+  topological isomorphism from the quotient, including at $k=2$.
+  Part (e) holds for all the indicated full lifts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the simultaneous family for the prescribed size.
+  For (a)--(c) use scalar concentration. For (d) the graded
+  basis supplies the compact directions above. Apply smooth
+  synthesis and the two closed range tests to the nonzero
+  Frobenius copies. This proves exactness on the smooth spaces
+  without the character hypothesis of the earlier comparison.
+  The scalar simplicity and positive Haar form give (e).
+\end{proof}
+
+\begin{theorem}[Application to doubling and the weak comparison]
+  \label{thm:native_rallis_complete_applications}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_weak, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_measured}
+  \leanok
+  \uses{thm:native_rallis_complete,thm:native_rallis_doubling,thm:native_rallis_real_outputs}
+  On fixed blocks for a smooth pair in the range of Theorem 7.12,
+  the direct comparisons and the residual comparison with generation
+  on closed invariant subspaces hold without character independence.
+  In the weak comparison of Lemma 10.6 use the real induction
+  hypothesis for each character and the same source and cycle
+  hypotheses as in Theorem~\ref{thm:native_rallis_real_outputs}.
+  No generation hypothesis is needed there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the integral comparison to the strict maps on the same
+  blocks. For the weak equality insert the strict sequence into
+  the real comparison with measured second classes, or use the
+  marked source to obtain the measurements themselves.
+\end{proof}

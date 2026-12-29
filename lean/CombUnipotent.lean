@@ -3025,6 +3025,9 @@ import CombUnipotent.Annihilator.OrbitCut
 import CombUnipotent.Annihilator.DirectLinkage
 import CombUnipotent.Annihilator.CyclicSlice
 import CombUnipotent.Annihilator.AbsoluteGrowth
+import CombUnipotent.Annihilator.AllWeights
+import CombUnipotent.Annihilator.RegularSimples
+import CombUnipotent.Annihilator.LeadingWord
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5685,6 +5688,16 @@ import CombUnipotent.Analysis.NativeRallisSpectrumSeries
 import CombUnipotent.Analysis.NativeRallisSpectrumReconstruct
 import CombUnipotent.Analysis.NativeRallisSpectrumRealization
 import CombUnipotent.Analysis.NativeRallisSpectrumCriterion
+import CombUnipotent.Analysis.NativeRallisSpectrumCircle
+import CombUnipotent.Analysis.NativeRallisSpectrumBlock
+import CombUnipotent.Analysis.NativeRallisSpectrumLift
+import CombUnipotent.Analysis.NativeRallisSpectrumRotation
+import CombUnipotent.Analysis.NativeRallisSpectrumVelocity
+import CombUnipotent.Analysis.NativeRallisSpectrumEigen
+import CombUnipotent.Analysis.NativeRallisSpectrumNative
+import CombUnipotent.Analysis.NativeRallisComplete
+import CombUnipotent.Analysis.NativeRallisCompleteDoubling
+import CombUnipotent.Analysis.NativeRallisCompleteCycles
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
