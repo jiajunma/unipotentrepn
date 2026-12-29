@@ -5279,6 +5279,14 @@ import CombUnipotent.Analysis.NativeRallisUntwisted
 import CombUnipotent.Analysis.NativeRallisProjected
 import CombUnipotent.Analysis.NativeRallisWeak
 import CombUnipotent.Analysis.NativeRallisOrdinary
+import CombUnipotent.Analysis.NativeRallisSplitPlane
+import CombUnipotent.Analysis.NativeRallisTriangular
+import CombUnipotent.Analysis.NativeRallisAbsolute
+import CombUnipotent.Analysis.NativeRallisMean
+import CombUnipotent.Analysis.NativeRallisMeanBound
+import CombUnipotent.Analysis.NativeRallisCompactCoefficient
+import CombUnipotent.Analysis.NativeRallisAllSeries
+import CombUnipotent.Analysis.NativeRallisFunctions
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
