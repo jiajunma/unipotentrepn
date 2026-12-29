@@ -2665,6 +2665,11 @@ import CombUnipotent.Theory.JAMSQuaternionBounds
 import CombUnipotent.Theory.JAMSQuaternionBoundsProofs
 import CombUnipotent.Theory.JAMSQuaternionBoundsIdentities
 import CombUnipotent.Theory.JAMSQuaternionCompact
+import CombUnipotent.Theory.JAMSOrdinaryCoordinates
+import CombUnipotent.Theory.JAMSOrdinaryCoordinatesIdentities
+import CombUnipotent.Theory.JAMSOrdinaryCoordinatesProofs
+import CombUnipotent.Theory.JAMSOrdinaryFlow
+import CombUnipotent.Theory.JAMSOrdinaryCompactPair
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
 import CombUnipotent.Theory.JAMSCommonWeightIdentities
