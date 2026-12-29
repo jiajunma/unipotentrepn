@@ -153,6 +153,17 @@ import CombUnipotent.LeviExtension.BaseDeck
 import CombUnipotent.LeviExtension.BaseOrbit
 import CombUnipotent.LeviExtension.BaseFibre
 import CombUnipotent.LeviExtension.BaseInvariant
+import CombUnipotent.LeviExtension.WittGrading
+import CombUnipotent.LeviExtension.WittCartan
+import CombUnipotent.LeviExtension.WittTrace
+import CombUnipotent.LeviExtension.WittStabilizer
+import CombUnipotent.LeviExtension.WittBase
+import CombUnipotent.LeviExtension.WittMiddle
+import CombUnipotent.LeviExtension.WittSeparation
+import CombUnipotent.LeviExtension.WittPower
+import CombUnipotent.LeviExtension.WittPunctured
+import CombUnipotent.LeviExtension.WittEntries
+import CombUnipotent.LeviExtension.WittLaurent
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
