@@ -502,6 +502,11 @@ import CombUnipotent.Specht.DoubleDiagram
 import CombUnipotent.Specht.DoubleLabels
 import CombUnipotent.Specht.DoubleCount
 import CombUnipotent.CountingProof.WeightCoset
+import CombUnipotent.CountingProof.SplitUnitary
+import CombUnipotent.CountingProof.CompatibleMetric
+import CombUnipotent.CountingProof.StandardForm
+import CombUnipotent.CountingProof.SplitStable
+import CombUnipotent.CountingProof.SplitStandard
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
