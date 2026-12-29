@@ -333,3 +333,147 @@ The group at a signature is fixed before any source is chosen.
   kernel is preserved by the equivariant isomorphism to the
   chosen representative.
 \end{proof}
+
+\section{The twisted full quotient at every row}
+
+\begin{theorem}[Maximal kernels and positive quotients]
+  \label{thm:st_maximal}
+  \lean{BMSZ.Howe.SmoothTower.pull, BMSZ.Howe.SmoothTower.pull_maximal, BMSZ.Howe.SmoothTower.howe_quotient}
+  \lean{BMSZ.Howe.SmoothTower.positive_simple, BMSZ.Howe.SmoothTower.lift_kernel, BMSZ.Howe.SmoothTower.lift_head}
+  \lean{BMSZ.Howe.SmoothTower.lift_positive, BMSZ.Howe.SmoothTower.positive_label}
+  \uses{thm:st_projection,thm:st_duality,thm:hw_consequences}
+  \leanok
+  For any simple source, every nonzero full lift in the tower
+  has a unique maximal proper closed invariant subspace. Every
+  nonzero unitarizable quotient is simple and has the label
+  specified by the Howe graph.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Preimages under an open equivariant surjection take maximal
+  proper closed submodules to maximal proper closed submodules.
+  In fact, every submodule containing such a preimage contains
+  the kernel, and is therefore saturated. Its image is closed by
+  the quotient topology and its preimage recovers the submodule.
+  Thus uniqueness descends. Transport the joint Howe result by
+  the isomorphism in Theorem~\ref{thm:st_projection}. Finite
+  length supplies a maximal submodule when the lift is nonzero.
+  Apply the positive quotient criterion to the descended uniqueness
+  and the invariant form. Now use Theorem~\ref{thm:st_duality}.
+\end{proof}
+
+\begin{lemma}[The two permutations]
+  \label{lem:st_op}
+  \lean{BMSZ.Howe.SmoothTower.twist_cw, BMSZ.Howe.SmoothTower.twist_genuine, BMSZ.Howe.SmoothTower.opChar}
+  \lean{BMSZ.Howe.SmoothTower.op_kernel, BMSZ.Howe.SmoothTower.twisted_match, BMSZ.Howe.SmoothTower.match_twist}
+  \lean{BMSZ.Howe.SmoothTower.op, BMSZ.Howe.SmoothTower.op_value, BMSZ.Howe.SmoothTower.op_zero}
+  \lean{BMSZ.Howe.SmoothTower.op_independent, BMSZ.Howe.SmoothTower.op_tagged, BMSZ.Howe.SmoothTower.op_genuine}
+  \uses{lem:st_signs,thm:st_labels}
+  \leanok
+  The two quadratic characters give permutations of the actual
+  labels. The exponent zero acts identically. Twisting a chosen
+  representative or any other representative gives the same
+  permuted label. Neither operation changes genuineness.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The smooth category is closed under unitary twists.
+  Apply the same isomorphism to the two twisted actions.
+  Twisting twice by the same quadratic character undoes the
+  operation. Use Lemma~\ref{lem:st_signs} on the kernel.
+\end{proof}
+
+\begin{theorem}[Recursion for extended paintings]
+  \label{thm:st_rows}
+  \lean{BMSZ.Howe.SmoothTower.row_pair, BMSZ.Howe.SmoothTower.row, BMSZ.Howe.SmoothTower.start}
+  \lean{BMSZ.Howe.SmoothTower.step, BMSZ.Howe.SmoothTower.row_member, BMSZ.Howe.SmoothTower.row_smooth}
+  \lean{BMSZ.Howe.SmoothTower.row_series, BMSZ.Howe.SmoothTower.tail_member, BMSZ.Howe.SmoothTower.input_member}
+  \lean{BMSZ.Howe.SmoothTower.row_independent, BMSZ.Howe.SmoothTower.recursion, BMSZ.Howe.SmoothTower.full_genuine}
+  \lean{BMSZ.Howe.SmoothTower.lift_genuine, BMSZ.Howe.SmoothTower.row_genuine, BMSZ.Howe.SmoothTower.input_genuine}
+  \uses{thm:st_seed,lem:st_op,thm:st_projection,thm:st_series}
+  \leanok
+  For every extended painting in the six series, (3.16) gives
+  a Casselman--Wallach object with a finite composition series.
+  It is genuine on a metaplectic group. The label is independent
+  of all choices of normalized oscillator models. The restriction
+  to ordinary paintings defines the recursion used in Section~5.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Begin with Theorem~\ref{thm:st_seed}. The corrected descent
+  gives the dual kind at the next source. Both signatures are
+  valid. Apply the determinant permutation at the source, form
+  the full lift and apply the negative-block permutation at
+  the target. Both membership and independence now follow by
+  induction on the number of rows. At a metaplectic target the
+  source is odd orthogonal. The covering involution acts by
+  minus one on the oscillator and therefore on the quotient.
+  The permutations preserve this property. In the ordinary
+  case the two bits are precisely the exponents of the descent
+  formula for the node.
+\end{proof}
+
+\begin{theorem}[The actual twisted projection]
+  \label{thm:st_row_projection}
+  \lean{BMSZ.Howe.SmoothTower.TargetGroup, BMSZ.Howe.SmoothTower.SourceGroup, BMSZ.Howe.SmoothTower.pre}
+  \lean{BMSZ.Howe.SmoothTower.post, BMSZ.Howe.SmoothTower.pre_off, BMSZ.Howe.SmoothTower.pre_on}
+  \lean{BMSZ.Howe.SmoothTower.post_off, BMSZ.Howe.SmoothTower.post_on, BMSZ.Howe.SmoothTower.quaternionic_off}
+  \lean{BMSZ.Howe.SmoothTower.stage_before, BMSZ.Howe.SmoothTower.stage_after, BMSZ.Howe.SmoothTower.inputAction}
+  \lean{BMSZ.Howe.SmoothTower.calculation, BMSZ.Howe.SmoothTower.calculation_cw, BMSZ.Howe.SmoothTower.step_formula}
+  \lean{BMSZ.Howe.SmoothTower.row_rep, BMSZ.Howe.SmoothTower.comparison, BMSZ.Howe.SmoothTower.step_iff}
+  \lean{BMSZ.Howe.SmoothTower.tail_smooth, BMSZ.Howe.SmoothTower.tail_label, BMSZ.Howe.SmoothTower.rowProjection}
+  \lean{BMSZ.Howe.SmoothTower.row_projection, BMSZ.Howe.SmoothTower.row_invariant, BMSZ.Howe.SmoothTower.row_equivariant}
+  \lean{BMSZ.Howe.SmoothTower.row_nonzero, BMSZ.Howe.SmoothTower.row_pure_test}
+  \uses{thm:st_rows,thm:st_projection,lem:st_negative}
+  \leanok
+  At a nonempty painting write $X$ for any representative of
+  the preceding row, $\omega$ for any normalized oscillator on
+  the given groups, $\chi$ for the indicated input determinant
+  power and $\eta$ for the output power of the negative-block
+  sign. Both characters are trivial in the quaternionic cases.
+  There is an open continuous linear surjection
+  \[
+    q:X\widehat\otimes\omega\longrightarrow\pi_\tau
+  \]
+  with kernel the closed linear span of the differences for
+  $(\chi X)\otimes\omega$ on the source. It satisfies
+  $\pi_\tau(g)q(u)=\eta(g)q((1\otimes\omega(g,1))u)$.
+  A row is nonzero precisely when some pure tensor has nonzero
+  image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The input bit can be set only at an orthogonal source and the
+  output bit only at an orthogonal target. The compact formula
+  and the square determine the second character uniquely.
+  Theorem~\ref{thm:st_projection} identifies the intermediate
+  label with the full quotient calculated using the given pair.
+  Lemma~\ref{lem:st_op} identifies the resulting twist.
+  Compose the literal projection with the equivariant topological
+  isomorphism to the representative of the final label. This
+  preserves the kernel and openness. The two action identities
+  hold on every tensor by the quotient definitions. Continuous
+  linear maps out of the completion are determined by pure
+  tensors, giving the last assertion.
+\end{proof}
+
+\begin{theorem}[A positive quotient in the induction of JAMS, p.~74]
+  \label{thm:st_row_head}
+  \lean{BMSZ.Howe.SmoothTower.input_irr, BMSZ.Howe.SmoothTower.row_kernel, BMSZ.Howe.SmoothTower.row_head}
+  \lean{BMSZ.Howe.SmoothTower.row_positive, BMSZ.Howe.SmoothTower.simple_of_positive}
+  \uses{thm:st_maximal,thm:st_row_projection}
+  \leanok
+  If the preceding row is simple then a nonzero new row has a
+  unique maximal proper closed submodule. Every nonzero
+  unitarizable quotient of the new row is simple. This includes
+  the whole row when it is nonzero and unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The source permutation preserves simplicity. Apply
+  Theorem~\ref{thm:st_maximal} before the output twist.
+  Multiplication of the action by a character preserves the
+  ordered set of invariant subspaces. Pass to the representative
+  by the equivariant isomorphism, then apply the positive quotient
+  criterion. This argument requires no associated cycle identity.
+\end{proof}

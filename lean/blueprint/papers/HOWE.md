@@ -205,6 +205,13 @@ and the towers they define. For [#154](https://github.com/jiajunma/unipotentrepn
 the [two signs](../../CombUnipotent/Howe/SmoothCharacters.lean) have the
 compact values prescribed in (3.16). The [initial lines](../../CombUnipotent/Howe/SmoothLine.lean)
 are simple, unitary and genuine where required.
+The [actual row recursion](../../CombUnipotent/Howe/SmoothRows.lean)
+is closed in the smooth category and independent of the normalized
+oscillator choices. Its [projection](../../CombUnipotent/Howe/SmoothProjection.lean)
+is an open surjection with the exact closed kernel prescribed by the
+input character. For a simple preceding row,
+[every nonzero unitarizable quotient is simple](../../CombUnipotent/Howe/SmoothRowHead.lean).
+The latter result is the Howe implication in the proof on JAMS p. 74.
 
 ## Compact invariant generation
 
