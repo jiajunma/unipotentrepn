@@ -6936,6 +6936,7 @@ import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.TwoDenominators
 import CombUnipotent.AC.NilpotentTorsion
+import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo
