@@ -28,6 +28,15 @@ theorem even_lie_equiv {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A 
   · exact fun he => pull_even A.toLieHom A.injective he
   · exact fun he => push_even_bijective A.toLieHom A.surjective he A.injective
 
+theorem pull_minimal_rank {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
+    {x : L} (hx : MinimalCentralizer (A x))
+    (dim : ∀ y : L, finrank ℂ (lieFix (A y)) = finrank ℂ (lieFix y)) :
+    MinimalCentralizer x := by
+  intro h e f t
+  have h' := hx (A h) (A e) (A f) (map_triple A t)
+  rw [dim x, dim e] at h'
+  exact h'
+
 theorem triple_reflect_embedding {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M]
     (A : L →ₗ⁅ℂ⁆ M) (hi : Function.Injective A) {h e f : L} (t : Triple (A h) (A e) (A f)) :
     Triple h e f := by
@@ -77,5 +86,17 @@ theorem positive_push {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A :
   refine ⟨j, hj, ?_⟩
   change ⁅A h, A v⁆ = (j : ℂ) • A v
   rw [← A.map_lie, hv, map_smul]
+
+theorem triple_kernel_propagation {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M]
+    (A : L →ₗ⁅ℂ⁆ M) {h e f : L} (u : Triple h e f) :
+    A h = 0 ↔ A e = 0 := by
+  have ht := map_triple A u
+  constructor
+  · intro hh
+    cases ht with
+    | inl h1 => exact (h1.h_ne_zero hh).elim
+    | inr h0 => exact h0.2.1
+  · intro he
+    exact (zero_orbit (map_triple A u) he).1
 
 end BMSZ.Counting.Analytic

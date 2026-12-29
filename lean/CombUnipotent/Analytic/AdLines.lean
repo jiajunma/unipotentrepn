@@ -33,6 +33,18 @@ theorem exp_line_action {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [
   rw [h] at hv
   exact hv
 
+theorem commute_exp_of_bracket {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {x v : L} (hv : ⁅x, v⁆ = 0) (t s : ℂ) :
+    Commute (D.exp (t • x)) (D.exp (s • v)) := by
+  have hfix : D.adj (D.exp (t • x)) v = v := by
+    have h := adjoint_weight D x v 0 t (by simpa using hv)
+    simpa using h
+  have hconj := D.conjugate (D.exp (t • x)) (s • v)
+  rw [map_smul, hfix] at hconj
+  have hmul := congrArg (fun z => z * D.exp (t • x)) hconj
+  simp only [mul_assoc, inv_mul_cancel, mul_one] at hmul
+  exact hmul.symm
+
 theorem kernel_line_fixed {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
