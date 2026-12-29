@@ -1680,3 +1680,107 @@ of coinvariants have the Hausdorff quotient topology.
   the closure in the kernel identity, so the two maps give the
   required topological sequence.
 \end{proof}
+
+\section{Two scalar intertwiners for Lemma 7.9(d)}
+
+\begin{lemma}[The reciprocal orientation]
+  \label{lem:native_rallis_star_reciprocal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.FixedPhase, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.PowerControl, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.FixedPhase.fourth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.FixedPhase.on_wall, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.fixed_phase, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.double_reciprocal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.power_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.opposite_power_control}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.small_dual_of_control}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_size_of_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_right_of_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_margin_of_control}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.both_upper_of_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.test_upper_of_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.normalized_lower_of_control}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.absolute_bounds_of_control}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.estimates_of_control}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.concentrates_in_of_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.DilationCoordinates.concentrates_reciprocal}
+  \leanok
+  \uses{lem:native_rallis_dilation_character,lem:native_rallis_dilation_seed,lem:native_rallis_dilation_gain,thm:native_rallis_dilation_regular}
+  Scalar concentration also holds on the reciprocal series.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The estimates need a continuous character, the fourth power phase
+  identity for its normalized dual and the real exponent of the
+  determinant ratio. In the reciprocal orientation the double
+  reciprocal is the original character and the exponent becomes
+  $k/2$. Choose the even degree again for this exponent and use
+  the same compact variation, displaced moments and normalization.
+\end{proof}
+
+\begin{lemma}[The adjoint of a scalar embedding]
+  \label{lem:native_rallis_star_adjoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.paired, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.smoothing}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.returnChart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.invariant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.adjoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.barMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.barMap_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.functional}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.transpose}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.same_compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.dense}
+  \leanok
+  \uses{lem:native_rallis_star_projection,lem:native_rallis_star_reciprocal}
+  Suppose the two scalar models have the same compact range and the
+  target of a continuous equivariant injection $e:X\to I$ has real
+  normalized character. For an admitted module $X$ of moderate growth
+  with invariant positive definite form $H$, concentration in the
+  reciprocal model gives an equivariant continuous map $q:I'\to X$
+  with dense image, determined by
+  \[
+    H(w,qy)=\int_K y(a)\overline{(ew)(a)}\,da .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Regard $H$ as a bilinear pairing on the conjugate space and $X$.
+  Finite-rank compact convolution represents every smoothed functional
+  by this form. The Jacobian identity gives adjointness and the
+  transpose lemma gives $q$. If the closure of its image were proper,
+  compact separation would give a nonzero perpendicular vector $w$.
+  Choose $y$ with compact function $ew$. The integral is then the
+  squared compact norm of $ew$, contradicting injectivity.
+\end{proof}
+
+\begin{lemma}[Both families inside scalar series]
+  \label{lem:native_rallis_star_images}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.unitary_twist, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.sumForm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.sumForm_apply}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.unitary_sum}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.untwist_rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.row_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.upper_unitary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.upper_transpose}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerMap_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerMap_equivariant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerPair_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerPair_ext}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerMap_adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lowerMap_injective}
+  \leanok
+  \uses{lem:native_rallis_star_adjoint,thm:native_rallis_star_compact,thm:native_rallis_all}
+  Write $U$ and $V$ for the upper and lower sums. The upper injection
+  $f:U\to I$ has a continuous equivariant adjoint $q:I'\to U$ with
+  dense image. The smaller copies give an injection $\ell:V\to I'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull admissibility back along each copy and undo its unitary twist.
+  The scalar Haar forms are positive definite. Sum the twisted forms
+  and use the preceding lemma. For the smaller copies pair the sum of
+  their images with $I$. This is the sum of the opposite-signature
+  pairings against the dense lower projection. Its vanishing forces
+  each entry to vanish by testing a single coordinate.
+\end{proof}
+
+\begin{theorem}[Reduction to closed images in the scalar models]
+  \label{thm:native_rallis_star_operators}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.image_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.onto_of_image, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.lower_injection}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarAdjoint.two_operators}
+  \leanok
+  \uses{lem:native_rallis_star_images,lem:native_rallis_star_endpoint}
+  There are continuous equivariant maps $a:I'\to I$ and $b:I\to I'$
+  with $\mathrm{im}\,a\subseteq\mathrm{im}\, f$ and
+  $\ker b=\overline{\mathrm{im}\, f}$. If both images are closed then
+  the given pair of families satisfies the strict sequence. At $k=2$
+  closedness of the image of $a$ suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $a=fq$ and $b=\ell p$. Density of $q$ and $p$ gives
+  $\mathrm{im}\, f\subseteq\overline{\mathrm{im}\, a}$ and
+  $\mathrm{im}\,\ell\subseteq\overline{\mathrm{im}\, b}$.
+  Closedness gives equality in each case. The second equality
+  implies surjectivity of $p$ by injectivity of $\ell$. At the
+  endpoint this surjectivity is known.
+\end{proof}

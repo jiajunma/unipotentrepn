@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.NativeRallisDilationTest
+import CombUnipotent.Analysis.NativeRallisDilationControl
 
 /-! # The transformed compact point stays near the stabilizer uniformly in the dilation -/
 
@@ -63,16 +63,25 @@ theorem near_factors (η : ℝ) (hη : 0 < η) :
     _ ≤ 1 * C * (2*C) * displacement e x := by gcongr
     _ = _ := by rw [one_mul]
 
+section
 omit [DecidableEq ι] in
-theorem small_dual (hψ : u.frame.native.Natural ψ) (hb : B'.compact b 1 = 1)
+theorem small_dual_of_control (hψ : FixedPhase ψ) (hb : B'.compact b 1 = 1)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ η > 0, ∀ y, displacement e y < η → ‖(B'.compact b y)^4-1‖ < ε := by
   apply small_set (regularity e).2.1 (regularity e).2.2.1
   intro y hy
   let m : wall u := ⟨y,(displacement_zero e y).mp hy⟩
-  have he : (B'.compact b y)^4 = 1 := dual_on_wall B' hψ hb m
+  have he : (B'.compact b y)^4 = 1 := hψ.on_wall B' hb m
   have hc : Continuous (fun y ↦ ‖(B'.compact b y)^4-1‖) := by fun_prop
   exact (hc.tendsto y).eventually (gt_mem_nhds (by simpa [he] using hε))
+
+end
+
+omit [DecidableEq ι] in
+theorem small_dual (hψ : u.frame.native.Natural ψ) (hb : B'.compact b 1 = 1)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ η > 0, ∀ y, displacement e y < η → ‖(B'.compact b y)^4-1‖ < ε :=
+  small_dual_of_control B' b e (fixed_phase hψ) hb ε hε
 
 end DilationCoordinates
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange
