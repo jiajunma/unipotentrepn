@@ -59,7 +59,7 @@ namespace FamilyPlan
 variable [LocalAssumptions D] (h : FamilyPlan D L domain) {T : Tower} {C : Charts T}
 
 /-- This plan has all the rows needed by the existing packet construction. -/
-def model (ht : T ∈ D.towers) (hc : C.models ⊆ D.cycleStages)
+def model (ht : T.FromPairs D) (hc : C.models ⊆ D.cycleStages)
     (c : TowerPlan h.register.plan C) : ConstructionModel D C :=
   ⟨L,h.register,ht,hc,c⟩
 

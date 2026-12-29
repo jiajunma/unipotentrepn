@@ -1,3 +1,4 @@
+import CombUnipotent.LocalAssumptions
 import CombUnipotent.Theory.Parameters
 
 /-! # Connected and full packets from the local hypotheses -/

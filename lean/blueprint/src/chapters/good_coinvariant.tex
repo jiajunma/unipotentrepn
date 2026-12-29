@@ -136,13 +136,14 @@ the full lift to vanish and to be reducible.
 
 \begin{proposition}[The quotient graph]
   \label{prop:gc_verified}
-  \lean{BMSZ.Theory.GoodCoinvariant.Models.Registered, BMSZ.Theory.GoodCoinvariant.Models.Registered.stable, BMSZ.Theory.GoodCoinvariant.Models.Registered.howe, BMSZ.Theory.GoodCoinvariant.Models.Registered.finite, BMSZ.Theory.GoodCoinvariant.Models.Registered.related, BMSZ.Theory.GoodCoinvariant.Models.Registered.duality, BMSZ.Theory.GoodCoinvariant.Models.Registered.multiplicity, BMSZ.Theory.GoodCoinvariant.verified, BMSZ.Theory.GoodCoinvariant.verifiedAssumptions, BMSZ.Theory.GoodCoinvariant.Models.Registered.tower}
+  \lean{BMSZ.Theory.GoodCoinvariant.Models.Registered, BMSZ.Theory.GoodCoinvariant.Models.Registered.stable, BMSZ.Theory.GoodCoinvariant.Models.Registered.howe, BMSZ.Theory.GoodCoinvariant.Models.Registered.finite, BMSZ.Theory.GoodCoinvariant.Models.Registered.related, BMSZ.Theory.GoodCoinvariant.Models.Registered.duality, BMSZ.Theory.GoodCoinvariant.Models.Registered.multiplicity, BMSZ.Theory.Tower.FromPairs, BMSZ.Theory.GoodCoinvariant.Models.Registered.tower}
   \leanok
   \uses{lem:gc_bilinear,lem:gc_length,def:howe_input}
   Assume the three inputs of Definition~\ref{def:gc_howe}.
   The constructed tower satisfies the two directions of Howe
   duality and multiplicity one on the graph used in the induction.
-  It may be included in the scope of the tower results.
+  Its atlas, tensor, and full lift are the ones built from those
+  smooth categories and pairs.
 \end{proposition}
 \begin{proof}
   \leanok
@@ -151,15 +152,39 @@ the full lift to vanish and to be reducible.
   joint map. The two uniqueness statements give isomorphisms, hence
   equality of representative indices. The dimension bound descends
   by the proportionality assertion. Combine this with closure and
-  Lemma~\ref{lem:gc_length}. Retain the previous scope on all other
-  data.
+  Lemma~\ref{lem:gc_length}. The identification of the constructed
+  tower with itself is the identity.
+\end{proof}
+
+\begin{lemma}[Inputs used by the quotient tower]
+  \label{lem:gc_from_pairs}
+  \lean{BMSZ.Theory.Tower.FromPairs.closed, BMSZ.Theory.Tower.FromPairs.source, BMSZ.Theory.Tower.FromPairs.series}
+  \leanok
+  \uses{lem:gc_bilinear,lem:gc_length,def:howe_input}
+  Suppose the given tower is the Hausdorff quotient tower for the
+  indicated categories, representatives and stable pairs. Full
+  lifting preserves its smooth category. The bilinear Howe theorem
+  for those pairs implies uniqueness of the source. Finite length
+  in the given categories gives a composition series on the same
+  representative. Each implication uses only its stated input.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the tower with the one obtained from the models.
+  For closure, the quotient label belongs to the target category
+  by its construction. For uniqueness, restrict both quotient maps
+  to pure tensors as in Lemma~\ref{lem:gc_bilinear}. The common
+  target gives an isomorphism of the sources. Separation in the
+  source atlas gives equality of the labels. For the last assertion
+  take the series in the original category and transport its closed
+  embeddings and open surjections by Lemma~\ref{lem:gc_length}.
 \end{proof}
 
 \begin{theorem}[The labels for the actual full lifts]
   \label{thm:gc_classes}
-  \lean{BMSZ.Theory.GoodCoinvariant.transfer_row, BMSZ.Theory.GoodCoinvariant.transfer_families, BMSZ.Theory.GoodCoinvariant.transfer_ideal, BMSZ.Theory.GoodCoinvariant.Models.Registered.label, BMSZ.Theory.GoodCoinvariant.Models.Registered.classification}
+  \lean{BMSZ.Theory.GoodCoinvariant.Models.Registered.label, BMSZ.Theory.GoodCoinvariant.Models.Registered.classification}
   \leanok
-  \uses{prop:gc_verified,thm:gt_center}
+  \uses{prop:gc_verified,lem:gc_from_pairs,thm:gt_center}
   For the six good-parity families the conclusion of
   Theorem~\ref{thm:gt_center} holds with the actual full lift of
   Theorem~\ref{thm:gc_tower} at every row. For the tower input it
@@ -167,12 +192,9 @@ the full lift to vanish and to be reducible.
 \end{theorem}
 \begin{proof}
   \leanok
-  Extend the scope by Proposition~\ref{prop:gc_verified}.
-  The chosen doubled families and their row registrations are
-  unchanged. The single-ideal test and the two oriented tests use
-  the same counting data as before. Apply the construction at this
-  extended scope and read the resulting representative at each
-  label.
+  Apply Lemma~\ref{lem:gc_from_pairs} in the original scope.
+  Use the given doubled families and the same single or oriented
+  ideal tests. The comparison gives the representative at each label.
 \end{proof}
 
 The geometric inputs of Theorem~\ref{thm:gt_construction} remain

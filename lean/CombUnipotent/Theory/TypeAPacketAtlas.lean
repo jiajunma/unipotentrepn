@@ -17,28 +17,6 @@ open UnitaryLift
 variable {G α : Type} [Group G] {F : Frame G} {k : Deck G}
   {X Y : Action G} {xs : DualPart} {P : α → Action G}
 
-theorem matched_simple (m : Action.Match X Y) (hx : X.Simple) : Y.Simple := by
-  have := hx.1
-  refine ⟨m.top.injective.nontrivial,?_⟩
-  intro W hc hw
-  let U := W.comap m.f.toLinearMap
-  have hu : IsClosed (U : Set X.V) := hc.preimage m.f.continuous
-  have hg (g : G) (x : X.V) (h : x ∈ U) : X.act g x ∈ U := by
-    change m.f (X.act g x) ∈ W
-    rw [m.intertwines]
-    exact hw _ _ h
-  rcases hx.2 U hu hg with h|h
-  · left
-    apply (Submodule.eq_bot_iff W).mpr
-    intro v hv
-    obtain ⟨x,rfl⟩ := m.onto v
-    rw [(Submodule.eq_bot_iff U).mp h _ hv,map_zero]
-  · right
-    apply Submodule.eq_top_iff'.mpr
-    intro v
-    obtain ⟨x,rfl⟩ := m.onto v
-    exact Submodule.eq_top_iff'.mp h x
-
 theorem matched_deck (m : Action.Match X Y) (hk : k.Genuine X) : k.Genuine Y := by
   intro g hg v
   obtain ⟨x,rfl⟩ := m.onto v

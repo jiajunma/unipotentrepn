@@ -53,7 +53,7 @@ theorem all_flags : FixedFlags v.siegel := by
   have g := fixed_cells w u
   refine ⟨w,k,u,e,g,a,v.siegel.on_chart p hd _,?_⟩
   apply FixedCells.readings w u g a (fun p ↦ b.covers p) (b.cycles p.tail)
-  exact Tensors.earlier (D := verified (GoodCharacter.expanded (GoodPrimitive.expanded D)))
+  exact Tensors.earlier (D := GoodCharacter.expanded (GoodPrimitive.expanded D))
     (v.siegel.parabolic.registered.plan.history p.tail)
 
 end FixedData
