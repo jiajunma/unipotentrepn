@@ -5088,6 +5088,10 @@ import CombUnipotent.Analysis.NativeRallisFamily
 import CombUnipotent.Analysis.NativeRallisDecomposition
 import CombUnipotent.Analysis.NativeRallisStrict
 import CombUnipotent.Analysis.NativeRallisExact
+import CombUnipotent.Analysis.NativeRallisSupport
+import CombUnipotent.Analysis.NativeRallisOrders
+import CombUnipotent.Analysis.NativeRallisRows
+import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeSeparation
 import CombUnipotent.Analysis.NativeAnnihilator
 import CombUnipotent.Analysis.NativeChains
