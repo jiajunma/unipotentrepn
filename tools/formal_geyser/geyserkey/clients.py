@@ -1,9 +1,7 @@
 """One external, tool-free Lean translation per attempt. Never log a CLI transcript."""
 
 from functools import lru_cache
-import http.client
 import socket
-import ssl
 import json
 import os
 import re
@@ -59,22 +57,6 @@ def allocation():
             or any(v for k, v in os.environ.items() if k.lower().endswith("_proxy"))):
         raise ValueError("clean_cpu_allocation_required")
     return min(len(os.sched_getaffinity(0)), int(os.environ["SLURM_CPUS_PER_TASK"]))
-
-
-def kimi_preflight():
-    allocation()
-    _, site = codex_api()
-    site.site_proxy()
-    connection = http.client.HTTPSConnection(*site.SITE_ADDRESS, timeout=12,
-                                              context=ssl.create_default_context())
-    connection.set_tunnel(HOST, 443)
-    try:
-        connection.connect()
-        return "tls_ok"
-    except (OSError, http.client.HTTPException):
-        return "tls_failed"
-    finally:
-        connection.close()
 
 
 def configuration(kind, root, env, codex):
@@ -246,6 +228,8 @@ def moonshot(kind, prompt, timeout):
         if not ver or version.returncode:
             return dict(result, error="cli_version")
         result["version"] = ver[1].decode()
+        # The CLI opens one HTTPS request through the published HTTP proxy.
+        # Certificate and hostname verification stay with the native client.
         env.update(site.site_proxy())
         env["HPC_MOONSHOT_KEY"] = KEY.read_text().strip()
         result["generation_started"] = time.time()

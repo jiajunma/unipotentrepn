@@ -71,6 +71,15 @@ and a runtime environment key. Never source the login proxy in a compute job.
 Only the reviewed translation prompt goes to each service. Issue snapshots,
 project files outside the approved context and credentials stay out of prompts.
 
+Each Kimi client makes its own native HTTPS request through the published
+site proxy. The adapter validates the local site configuration and leaves
+TLS and hostname verification enabled in the client. A separate network
+probe is unnecessary for these clients. A failed connection affects only
+that task, and its service receipt remains visible. Retry affected tasks
+on their assigned route. If the site is congested, limit simultaneous
+Moonshot calls with `--concurrency`, independently of `--cpus`. The Codex
+site worker retains its own mandatory route check.
+
 For [#165](https://github.com/jiajunma/unipotentrepn/issues/165) the translator
 checks Lean elaboration against the supplied proof and signatures before replying.
 The same prompt policy applies on all routes. The temporary Kimi Code profile
