@@ -235,6 +235,28 @@ is compact. For a simple predecessor, a [nonzero fixed vector](../../CombUnipote
 suffices for simplicity. The application to one row is tracked in
 [#179](https://github.com/jiajunma/unipotentrepn/issues/179).
 
+## The first actual row
+
+The [nonvanishing proof](../../CombUnipotent/Howe/OneTensor.lean) uses
+the source action on the completed tensor product. At dimension zero
+the two covering signs cancel. At dimension one, a nonidentity element
+implements reflection on phase space. The [momentum relation](../../CombUnipotent/Howe/OneParity.lean)
+excludes a scalar operator. In particular [both characters](../../CombUnipotent/Howe/OneBoth.lean)
+occur. A single coordinate in a basis of the source rules out a
+negative identity on the whole tensor product. This also proves
+nonvanishing for a reducible nonzero source with the indicated genuine
+action when the defining dimension is at most one and the target is
+nonzero in the line case.
+
+For every [one-row painting](../../CombUnipotent/Howe/OneRow.lean)
+the source falls in this range. The proof gives simplicity,
+unitarizability, the genuine action and the growth bound on the actual
+full quotient. Its [section into the oscillator](../../CombUnipotent/Howe/OneSpace.lean)
+specifies the effect of both signs, including the determinant on the
+negative initial line. See [#179](https://github.com/jiajunma/unipotentrepn/issues/179).
+Orbit bounds and cycle calculations are separate parts of
+[#19](https://github.com/jiajunma/unipotentrepn/issues/19).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
