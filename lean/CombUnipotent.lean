@@ -2398,6 +2398,14 @@ import CombUnipotent.Theory.JAMSColumnShearIdentities
 import CombUnipotent.Theory.JAMSElimination
 import CombUnipotent.Theory.JAMSShearPath
 import CombUnipotent.Theory.JAMSZeroLinear
+import CombUnipotent.Theory.JAMSSpectrum
+import CombUnipotent.Theory.JAMSSpectrumProofs
+import CombUnipotent.Theory.JAMSSpectrumIdentities
+import CombUnipotent.Theory.JAMSPositivePower
+import CombUnipotent.Theory.JAMSGramPath
+import CombUnipotent.Theory.JAMSCompactPart
+import CombUnipotent.Theory.JAMSLiftPath
+import CombUnipotent.Theory.JAMSZeroUnitary
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
