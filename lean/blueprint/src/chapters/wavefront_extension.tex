@@ -4392,3 +4392,46 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   points by the lemma, hence equality on all polynomial
   classes.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_central_equations_radical}
+  \lean{BMSZ.Orbit.Eigenflag.central_equations_radical, BMSZ.Orbit.Eigenflag.central_equations_le_ker}
+  \leanok
+  \uses{thm:eigenflag_incidence_image_closed}
+  Let $I$ be the vanishing ideal of the full image and
+  $s$ the scalar polynomial. The vanishing ideal of its
+  central locus lies in $\sqrt{I+(s)}$. Every map to a
+  reduced algebra killing $I$ and $s$ kills all these
+  central equations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By closedness, every complex point of $I$ is in the
+  image. Those annihilating $s$ therefore lie in the central
+  locus. Apply the Nullstellensatz. A power of each central
+  equation maps to zero, so its image is zero by reducedness.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_central_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.pointed_pullback, BMSZ.Orbit.Eigenflag.central_polynomial_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.completed_image_equations, BMSZ.Orbit.Eigenflag.pointed_image_class, BMSZ.Orbit.Eigenflag.completed_central_agreement}
+  \leanok
+  \uses{lem:eigenflag_central_equations_radical,thm:eigenflag_central_locus_tangent,thm:eigenflag_pointed_agreement,lem:eigenflag_completed_point_agreement}
+  Let $T$ have the collapsed induced columns. Let $D$ be a
+  reduced complex algebra separated for an ideal $J$.
+  Two maps $\widehat Z\to D$ sending the ordinary point
+  ideal into $J$, killing $s$ and agreeing on the orbit
+  coordinates coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compose with the ordinary polynomial maps. The preceding
+  lemma factors both composites through the reduced central
+  coordinate algebra. They send its point ideal into $J$,
+  since vanishing at this point means vanishing of the
+  constant term. Apply the tangent test for the reduced
+  central locus and the pointed agreement theorem.
+  Agreement on polynomial classes implies agreement on the
+  entire completion by the density lemma.
+\end{proof}

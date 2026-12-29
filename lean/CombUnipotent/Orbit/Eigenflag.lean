@@ -292,3 +292,6 @@ import CombUnipotent.Orbit.Eigenflag.BoundedTangentSeparation
 import CombUnipotent.Orbit.Eigenflag.EquationTangentTest
 import CombUnipotent.Orbit.Eigenflag.CentralLocus
 import CombUnipotent.Orbit.Eigenflag.CentralLocusTangent
+import CombUnipotent.Orbit.Eigenflag.CentralEquationsRadical
+import CombUnipotent.Orbit.Eigenflag.CentralPolynomialAgreement
+import CombUnipotent.Orbit.Eigenflag.CompletedCentralAgreement
