@@ -2386,6 +2386,9 @@ import CombUnipotent.Theory.JAMSUnitaryRealForm
 import CombUnipotent.Theory.JAMSUnitaryTangent
 import CombUnipotent.Theory.JAMSWeakDerivative
 import CombUnipotent.Theory.JAMSPathCategory
+import CombUnipotent.Theory.JAMSLinearVelocity
+import CombUnipotent.Theory.JAMSScalarVelocities
+import CombUnipotent.Theory.JAMSVelocityCoefficients
 import CombUnipotent.Theory.JAMSPathExistence
 import CombUnipotent.Theory.JAMSPathIdentities
 import CombUnipotent.Theory.JAMSPathOperator
@@ -2507,6 +2510,10 @@ import CombUnipotent.Theory.JAMSLeadingLimits
 import CombUnipotent.Theory.JAMSBoundaryLimit
 import CombUnipotent.Theory.JAMSBoundaryForm
 import CombUnipotent.Theory.JAMSMatrixFlow
+import CombUnipotent.Theory.JAMSCoefficientMaximum
+import CombUnipotent.Theory.JAMSCoefficientMaximumIdentities
+import CombUnipotent.Theory.JAMSCoefficientMaximumProofs
+import CombUnipotent.Theory.JAMSCompactSquares
 import CombUnipotent.Theory.JAMSTwoUnits
 import CombUnipotent.Theory.JAMSTwoUnitsIdentities
 import CombUnipotent.Theory.JAMSTwoUnitsProofs
