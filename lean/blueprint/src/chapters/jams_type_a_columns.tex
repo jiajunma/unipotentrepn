@@ -1,0 +1,81 @@
+\chapter{Real velocity coordinates for the four type A rows}
+\label{chap:jams_type_a_columns}
+
+Issue \#525 compares the matrix models of Table 2.1 with the full Lie algebra
+for the zero form. This is a computation of the coordinates needed for the path
+derivative. It applies also when the underlying space has dimension zero.
+
+\begin{definition}[Passage to the zero form]
+  \label{def:jta_column}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.typeAColumn}
+  \leanok
+  \uses{def:jh_real}
+  For a real matrix chart $T$ with velocity submodule $V$ and real-linear
+  coordinates $r$ on the ambient algebra, send $x\in V$ to the Lie element with
+  matrix $r(x)$. Every matrix preserves the zero form infinitesimally.
+\end{definition}
+
+\begin{lemma}[Real form in matrix coordinates]
+  \label{lem:jta_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.typeA_column_smul, BMSZ.Theory.Paper.JAMS.Family.typeA_column_bracket, BMSZ.Theory.Paper.JAMS.Family.typeA_column_pair}
+  \leanok
+  \uses{def:jta_column, def:jx_pair}
+  This map respects real scalars. If $r$ preserves multiplication it respects
+  brackets. If $(x,y)\mapsto r(x)+\mathrm{i}r(y)$ is bijective on $V\times V$,
+  its pair expansion into the complex Lie algebra is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pass through the underlying matrices of the subtype. Use the real scalar tower
+  and the expression for the commutator. The inverse on matrices takes values in
+  the same pairs of real vectors, and the zero form imposes no further
+  restriction.
+\end{proof}
+
+\begin{definition}[Coordinates for the actual matrix groups]
+  \label{def:jta_models}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.realMatrixColumns, BMSZ.Theory.Paper.JAMS.Family.quaternionMatrixColumns, BMSZ.Theory.Paper.JAMS.Family.unitaryColumns}
+  \leanok
+  \uses{lem:jgl_product}
+  Use the real-linear entry map for the real group and the specified two by two
+  complex block representation for the quaternionic group. For the two unitary
+  groups use the same complex-linear reindexing on both signature blocks and
+  restrict scalars to $\mathbb R$.
+\end{definition}
+
+\begin{lemma}[Real and quaternionic units]
+  \label{lem:jta_units}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.units_continuous, BMSZ.Theory.Paper.JAMS.Family.units_finite_kernel, BMSZ.Theory.Paper.JAMS.Family.units_exponentials}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.top_column_pair, BMSZ.Theory.Paper.JAMS.Family.real_matrix_columns, BMSZ.Theory.Paper.JAMS.Family.quaternion_matrix_columns}
+  \leanok
+  \uses{def:jta_models, thm:jgl_pair}
+  The unit projection is continuous with finite kernel, and all exponential lines
+  in the full real algebra lift. The bijection for pairs passes to the top
+  submodule. The two column maps on units give the prescribed real and
+  quaternionic group matrices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel is contained in the singleton of the identity. Exponentiate each
+  real line in the finite-dimensional algebra to get a line of units. Use subtype
+  extensionality and the canonical lift of each ordered pair. The defining matrix
+  formulas agree entry by entry.
+\end{proof}
+
+\begin{lemma}[Ordinary and covered unitary matrices]
+  \label{lem:jta_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_reindexed_pair, BMSZ.Theory.Paper.JAMS.Family.unitary_reindexed_mul}
+  \leanok
+  \uses{def:jta_models, thm:jun_pair}
+  In either unitary row the reindexed projection coordinates preserve products.
+  The pair expansion on the skew submodule in these coordinates is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reindexing is an algebra equivalence. Its complex linearity lets us apply the
+  equivalence after expanding a pair in the signature blocks. Compose the two
+  bijections.
+\end{proof}
+
+The previously verified projection formula identifies this reindexing with the
+original group matrix for both values of the cover parameter.
