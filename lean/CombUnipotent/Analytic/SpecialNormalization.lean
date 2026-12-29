@@ -78,4 +78,23 @@ theorem special_scalar_conj_invariant {ι : Type*} [Fintype ι] [DecidableEq ι]
     (z.val • g.val) * x * ((z⁻¹).val • (g⁻¹).val) = g.val * x * (g⁻¹).val := by
   rw [smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, Units.mul_inv, one_smul]
 
+theorem special_matrix_normalization {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (g :
+    Matrix.GeneralLinearGroup ι ℂ) :
+    ∃ z : ℂ, z ≠ 0 ∧ (z • g.val).det = 1 := by
+  obtain ⟨z, hz⟩ : ∃ z : ℂ, z ^ Fintype.card ι = g.val.det⁻¹ := by
+    apply IsAlgClosed.exists_pow_nat_eq
+    exact Fintype.card_pos
+  have hg := Matrix.GeneralLinearGroup.det_ne_zero g
+  refine ⟨z, ?_, ?_⟩
+  · intro h
+    rw [h, zero_pow Fintype.card_ne_zero] at hz
+    exact inv_ne_zero hg hz.symm
+  · rw [Matrix.det_smul, hz, inv_mul_cancel₀ hg]
+
+theorem special_lift_matrix {ι : Type*} [Fintype ι] [DecidableEq ι] (g : Matrix.GeneralLinearGroup
+    ι ℂ) {z : ℂ} (hz : (z • g.val).det = 1) :
+    ∃ s : Matrix.SpecialLinearGroup ι ℂ, s.val = z • g.val ∧ (s⁻¹).val * (z • g.val) = 1 := by
+  refine ⟨⟨z • g.val, hz⟩, rfl, ?_⟩
+  exact (toGL (⟨z • g.val, hz⟩ : Matrix.SpecialLinearGroup ι ℂ)).inv_val
+
 end BMSZ.Counting.Analytic
