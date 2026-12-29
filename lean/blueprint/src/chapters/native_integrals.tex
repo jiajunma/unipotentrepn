@@ -511,10 +511,9 @@ arbitrary positive constants.
   $(X\widehat\otimes\omega)_{G_{s'}}$ belong to the target category.
   The assertion quantifies over all equivariantly identified completed
   tensors and all open quotient presentations with the indicated
-  kernel. The singleton defines the scope of the
-  \texttt{howeClosure} field of \texttt{LocalAssumptions}.
-  No integral or growth bound occurs in this input. The assertion
-  itself is a separate proof obligation.
+  kernel. The singleton records the scope for this pair.
+  Theorem~\ref{thm:theta_closure} proves the assertion without a
+  registered input or a convergence hypothesis.
 \end{definition}
 
 \begin{lemma}[The full lift in the analytic model]
@@ -711,7 +710,6 @@ arbitrary positive constants.
 \begin{lemma}
   \label{lem:native_length}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.ThetaLength, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_of_closure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.closure_iff_length}
-  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.registered_length}
   \leanok
   \uses{lem:native_presentation,lem:native_full_smooth,def:native_howe}
   For a fixed normalized classical pair, the closure assertion of
@@ -726,8 +724,8 @@ arbitrary positive constants.
   reverse direction, Lemma~\ref{lem:native_full_smooth} gives all
   the analytic conditions in the canonical presentation. Transfer
   the category membership by Lemma~\ref{lem:native_presentation}.
-  The equivalence itself uses no registered input. The forward
-  direction applies to the registered assertion for this singleton.
+  Theorem~\ref{thm:theta_closure} establishes the length assertion
+  for every such pair.
 \end{proof}
 
 \begin{proposition}
@@ -735,7 +733,7 @@ arbitrary positive constants.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.prescribed_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dual_of_length, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.proposition_6_12}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.lift_of_convergent}
   \leanok
-  \uses{lem:native_first,lem:native_length,lem:native_radicals}
+  \uses{lem:native_first,lem:native_length,lem:native_radicals,thm:theta_closure}
   Fix a Casselman--Wallach input and a contragredient on the source
   cover. For every Haar measure and every witness $\mu$ of
   Definition 6.9 put $D=\mu+N-\nu'>0$. The left quotient in (6.9)
@@ -746,8 +744,7 @@ arbitrary positive constants.
         N'-\nu-\max\{\delta-D,0\}.
   \]
   These conclusions hold for every continuous extension in (6.8).
-  With the length assertion of Lemma~\ref{lem:native_length},
-  the full lift is Casselman--Wallach and the right quotient
+  The full lift is Casselman--Wallach and the right quotient
   is a Casselman--Wallach contragredient of the left quotient.
 \end{proposition}
 \begin{proof}
@@ -756,12 +753,11 @@ arbitrary positive constants.
   witness. Pull the quotient bound back to the tensor products.
   Uniqueness of the extension identifies the two forms there,
   including when the controlling seminorms differ. Descend the
-  estimate and use the same quotient projection. This proves the
-  unconditional assertions. For the last step apply the length
-  assertion to $\pi'$ and to $\overline{(\pi')^\vee}$, then apply
-  Lemma~\ref{lem:native_radicals}. The only registered input is
-  \texttt{howeClosure} for the fixed pair. Its proof is tracked in
-  issue~26. Proposition~\ref{prop:native_integral_radicals}
+  estimate and use the same quotient projection. Apply
+  Theorem~\ref{thm:theta_closure} to $\pi'$ and to
+  $\overline{(\pi')^\vee}$, then apply
+  Lemma~\ref{lem:native_radicals}.
+  Proposition~\ref{prop:native_integral_radicals}
   below proves all assertions about the integral radicals
   independently of this stronger assertion about the full lift.
 \end{proof}
@@ -1084,8 +1080,8 @@ arbitrary positive constants.
   For any Casselman--Wallach input the compact finite module of
   the full lift is stable under the real axes and satisfies the
   ascending chain condition. For the fixed pair, closure of all
-  full lifts in the category is equivalent to the remaining
-  descending chain condition for these modules.
+  full lifts in the category is equivalent to the descending
+  chain condition for these modules.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1100,8 +1096,7 @@ arbitrary positive constants.
   sum with the entire compact finite module. Restrict the chain
   condition to Harish-Chandra submodules. Uniqueness of weak
   derivatives and Lemma~\ref{lem:native_length} give the equivalence.
-  The descending condition for arbitrary full lifts remains
-  open in issue~26.
+  Theorem~\ref{thm:theta_closure} gives this condition for all ranks.
 \end{proof}
 
 \begin{proposition}[Integral radicals, corrected JAMS 6.12]
