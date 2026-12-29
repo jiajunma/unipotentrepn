@@ -187,6 +187,17 @@ strictness hypothesis on the target is needed for this application.
 The conclusions apply to every allowed pair once these hypotheses
 are supplied.
 
+The [construction on the standard groups](../../CombUnipotent/Howe/SmoothTower.lean)
+in [#145](https://github.com/jiajunma/unipotentrepn/issues/145)
+takes all six series. [Finite families of translates](../../CombUnipotent/Howe/SmoothTests.lean)
+separate vectors, and recording the images of all open sets gives
+[small faithful labels](../../CombUnipotent/Howe/SmoothLabels.lean).
+The [projection](../../CombUnipotent/Howe/SmoothComparison.lean) agrees on all
+completed tensor classes with any normalized model. [Occurrence](../../CombUnipotent/Howe/SmoothOccurrence.lean)
+for a simple source is equivalent to nonvanishing at that level.
+Both [composition series](../../CombUnipotent/Howe/SmoothFinite.lean) and
+multiplicity one are proved on the actual tower.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
