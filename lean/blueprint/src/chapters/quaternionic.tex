@@ -653,3 +653,27 @@ conjugacy classes on a specified real space.
   intermediate diagram exists and uniquely determines the target.
   Reading column heights gives the two cut formulas.
 \end{proof}
+
+\begin{theorem}[Counting 10.8(a) for every fixed selection in type $D^*$]
+  \label{thm:qpaper_image}
+  \lean{BMSZ.Counting.Pieri.Paper.shiftD, BMSZ.Counting.Pieri.Paper.unique_shift_D, BMSZ.Counting.Pieri.Dstar_shapes, BMSZ.Counting.Pieri.prop_10_8_Dstar_cells}
+  \leanok
+  \uses{thm:qpaper_descent, thm:qpaper_columns, prop:q_tail_partition}
+  For every admissible selection on a good-parity $D^*$ diagram
+  the two cell conditions in Lemma~10.5 are the graph of a unique
+  bijection onto the $C^*$ paintings of the descended selection.
+  The empty diagram descends to $[1]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  With primitive pairs numbered from zero the selection on this
+  step keeps its indices. Formula (8.9) gives shapes $(P^-,Q)$,
+  also for the empty input where both shapes are empty.
+  Theorem~\ref{thm:qpaper_descent} supplies a unique image for
+  each source. Its intermediate diagram is unchanged and recovers
+  the source, proving injectivity. When the selection is nonempty
+  both sets are empty by Proposition~10.1. For the empty selection
+  they are the whole source and target of the finite bijection
+  in Proposition~\ref{prop:q_tail_partition}. Thus the cell map is
+  surjective as well.
+\end{proof}
