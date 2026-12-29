@@ -1855,6 +1855,7 @@ import CombUnipotent.Analysis.IntegralCycleReflectionStabilizer
 import CombUnipotent.Analysis.IntegralCycleReflectionFibre
 import CombUnipotent.Analysis.IntegralCycleReflectionWeak
 import CombUnipotent.Analysis.IntegralCycleReflectionTwists
+import CombUnipotent.Theory.ParabolicInducedWeak
 import CombUnipotent.Theory.InducedUnitary
 import CombUnipotent.Theory.InducedUnitaryPicture
 import CombUnipotent.Theory.InducedUnitaryParabolic
@@ -2301,6 +2302,12 @@ import CombUnipotent.Theory.JAMSCyclicDescent
 import CombUnipotent.Theory.JAMSDetCover
 import CombUnipotent.Theory.JAMSExponential
 import CombUnipotent.Theory.JAMSExtendLie
+import CombUnipotent.Theory.JAMSExtendedLie
+import CombUnipotent.Theory.JAMSRealEnveloping
+import CombUnipotent.Theory.JAMSRealGenerators
+import CombUnipotent.Theory.JAMSRealPair
+import CombUnipotent.Theory.JAMSRealPairExtension
+import CombUnipotent.Theory.JAMSRealPairLaws
 import CombUnipotent.Theory.JAMSFlagCoordinates
 import CombUnipotent.Theory.JAMSFlagPresentation
 import CombUnipotent.Theory.JAMSFlow
@@ -2357,6 +2364,10 @@ import CombUnipotent.Theory.JAMSUnitaryPhase
 import CombUnipotent.Theory.JAMSUnitaryProjection
 import CombUnipotent.Theory.JAMSUnitarySpans
 import CombUnipotent.Theory.JAMSWeakDerivative
+import CombUnipotent.Theory.JAMSPathCategory
+import CombUnipotent.Theory.JAMSPathExistence
+import CombUnipotent.Theory.JAMSPathIdentities
+import CombUnipotent.Theory.JAMSPathOperator
 import CombUnipotent.Theory.JAMSLinearAnnihilator
 import CombUnipotent.Theory.JAMSLinearMaximal
 import CombUnipotent.Theory.JAMSSpecialCriterion
@@ -2382,6 +2393,13 @@ import CombUnipotent.Theory.JAMSNeutralFunctional
 import CombUnipotent.Theory.JAMSNeutralRecovery
 import CombUnipotent.Theory.JAMSSignatureShift
 import CombUnipotent.Theory.JAMSSignatureSizes
+import CombUnipotent.Theory.JAMSAdaptedExistence
+import CombUnipotent.Theory.JAMSAdaptedForm
+import CombUnipotent.Theory.JAMSAdaptedSymmetry
+import CombUnipotent.Theory.JAMSAdaptedTranspose
+import CombUnipotent.Theory.JAMSBilinearIdentification
+import CombUnipotent.Theory.JAMSFormComparison
+import CombUnipotent.Theory.JAMSMatrixFormSwap
 import CombUnipotent.Theory.JAMSWeightSplit
 import CombUnipotent.Theory.JAMSEarlierProbe
 import CombUnipotent.Theory.JAMSEntryRepresentative
@@ -2629,6 +2647,7 @@ import CombUnipotent.Theory.GoodCoinvariantClassification
 import CombUnipotent.Theory.GoodCoinvariantJoint
 import CombUnipotent.Theory.GoodCoinvariantLength
 import CombUnipotent.Theory.GoodCoinvariantQuotient
+import CombUnipotent.Theory.GoodCoinvariantRelation
 import CombUnipotent.Theory.GoodCoinvariantScoped
 import CombUnipotent.Theory.GoodCoinvariantTower
 import CombUnipotent.Theory.TowerFromPairs
@@ -4090,6 +4109,7 @@ import CombUnipotent.Theory.GoodOscillatorTransport
 import CombUnipotent.Theory.GoodOscillatorTranspose
 import CombUnipotent.Theory.GoodOscillatorTriangle
 import CombUnipotent.Theory.GoodOscillatorUniversal
+import CombUnipotent.Theory.GoodOscillatorWeakAction
 import CombUnipotent.Theory.GoodOscillatorWeakCategory
 import CombUnipotent.Theory.GoodOscillatorWords
 import CombUnipotent.Theory.MixedIntegralAction
@@ -4468,6 +4488,7 @@ import CombUnipotent.Theory.GoodIntegralOscillatorBlocks
 import CombUnipotent.Theory.GoodIntegralOscillatorBuild
 import CombUnipotent.Theory.GoodIntegralOscillatorChange
 import CombUnipotent.Theory.NormalizedOscillator
+import CombUnipotent.Theory.NormalizedComparison
 import CombUnipotent.Theory.OperatorAction
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.GoodIntegralOscillatorChoices
@@ -6214,7 +6235,6 @@ import CombUnipotent.Analysis.NativePositive
 import CombUnipotent.Analysis.NativeUnitarity
 import CombUnipotent.Analysis.NativePair
 import CombUnipotent.Analysis.NativeOpenQuotient
-import CombUnipotent.Analysis.NativeTheta
 import CombUnipotent.Analysis.NativeOpposite
 import CombUnipotent.Analysis.NativeRight
 import CombUnipotent.Analysis.NativeAverage
@@ -6286,6 +6306,7 @@ import CombUnipotent.Analysis.NativeClosure
 import CombUnipotent.Analysis.NativeLift
 import CombUnipotent.Analysis.NativeRallisFull
 import CombUnipotent.Analysis.NativeRallisPlane
+import CombUnipotent.Analysis.NativeSmoothChains
 import CombUnipotent.Analysis.NativeRallisLength
 import CombUnipotent.Analysis.NativeRallisHowe
 import CombUnipotent.Analysis.NativeRallisZero
@@ -7244,7 +7265,6 @@ import CombUnipotent.Howe.ChangeGroups
 import CombUnipotent.Howe.RealModel
 import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
-import CombUnipotent.Howe.Registered
 import CombUnipotent.Howe.AdmissibleSource
 import CombUnipotent.Howe.RowSource
 import CombUnipotent.Howe.History
@@ -7392,6 +7412,7 @@ import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
+import CombUnipotent.AC.TargetOpens
 import CombUnipotent.AC.PrincipalFlat
 import CombUnipotent.AC.SourceFlat
 import CombUnipotent.AC.GraphCokernel
