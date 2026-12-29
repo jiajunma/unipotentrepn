@@ -2304,6 +2304,10 @@ import CombUnipotent.Theory.JAMSExponential
 import CombUnipotent.Theory.JAMSExtendLie
 import CombUnipotent.Theory.JAMSExtendedLie
 import CombUnipotent.Theory.JAMSRealEnveloping
+import CombUnipotent.Theory.JAMSRealPathAction
+import CombUnipotent.Theory.JAMSRealPathTests
+import CombUnipotent.Theory.JAMSRealVelocities
+import CombUnipotent.Theory.JAMSUniqueRealDifferential
 import CombUnipotent.Theory.JAMSRealGenerators
 import CombUnipotent.Theory.JAMSRealPair
 import CombUnipotent.Theory.JAMSRealPairExtension
