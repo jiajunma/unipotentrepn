@@ -72,11 +72,10 @@ theorem dominant_test [Fintype (Q.stabilizer lam)] (hs : Points lam q s)
       ite_eq_right hn,Nat.cast_zero,zero_smul]
   · simp
 
-variable [C : BMSZ.LocalAssumptions.FiniteCharacters T]
-    [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
 
-include Top H C N in
+include Top H N in
 theorem dominant_value (hs : Points lam q s) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))

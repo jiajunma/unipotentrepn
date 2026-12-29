@@ -17,19 +17,17 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 theorem Products.regular_zero {L : Type} {M : L → Fibre D.U}
     (U : Products T M) (c : Central R) (lam : B.Weight)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
     (live : ∀ i, Nontrivial (M i).V) {p : Q.Q} (hp : R.RegularWeight (lam+p.val))
     (x : Coh (U.system c.χ lam)) :
     x = 0 ↔ x.val p = 0 := by
   refine ⟨fun h ↦ by rw [h]; rfl,fun he ↦ ?_⟩
-  apply U.injective c lam R.root_geometry H.centre.2 T.invariantCharacters C.orbits live p hp
+  apply U.injective c lam R.root_geometry H.centre.2 T.invariantCharacters T.orbit_characters live p hp
   exact Subtype.ext he
 
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     [Top : BMSZ.LocalAssumptions.VermaTop Z]
@@ -68,8 +66,8 @@ theorem regular_transfer (hr : R.RegularWeight (lam+q.val))
     Z.integralTest P c lam U.product y x = 0 ↔
       Z.integralTest P c lam P y (Z.irreducible P c lam u) = 0 := by
   by_cases h : y ∈ R.integralGroup lam
-  · exact U.transfer_test c lam Z P hd x i hx u (Z.live_regular lam q hr hd u)
-      ha ⟨y,h⟩ (Z.live_regular lam q hr hd y)
+  · exact U.transfer_test c lam Z P hd x i hx u (Standards.live_regular (Q := Q) lam q hr hd u)
+      ha ⟨y,h⟩ (Standards.live_regular (Q := Q) lam q hr hd y)
   rw [Z.off_block P c lam U.product y h,Z.off_block P c lam P y h]
   simp
 
@@ -90,7 +88,7 @@ theorem positive_test (hr : R.RegularWeight (lam+q.val))
     obtain ⟨E,_,he⟩ := BG.simultaneous lam q p s hs hd hp hdp
     obtain ⟨t⟩ := Z.integral_value P c lam U.product hs hd hp hdp sep he
       (fun j ↦ (X.simple j).1) i.val i.prop _ (U.basis_value c lam Z P q hr i)
-      ⟨y,hy⟩ (Z.live_regular lam q hr hd y)
+      ⟨y,hy⟩ (Standards.live_regular (Q := Q) lam q hr hd y)
     rw [← U.genuine_at]
     exact U.positive c lam Z P hp hdp hr hd _ ⟨t.factors,t.formula⟩
   rw [Z.off_block P c lam U.product y hy,LinearMap.zero_apply]

@@ -1,5 +1,5 @@
 import CombUnipotent.Annihilator.HighestBasis
-import CombUnipotent.Annihilator.WeightLinkage
+import CombUnipotent.Annihilator.WeightOrder
 import CombUnipotent.Annihilator.PositiveCone
 
 /-! # Weight bounds for nonzero weight vectors in a highest quotient

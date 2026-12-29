@@ -19,7 +19,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
@@ -27,7 +26,7 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [Fintype (R.integralGroup lam)]
   {q p : Q.Q} {s : Finset Q.Q} {E : s → MatrixLift D.U}
 
-include W H N C Top in
+include W H N Top in
 theorem integral_value {J : Type} {M : J → Fibre D.U} (U : Products T M)
     (hs : Points lam q s) (hd : R.DominantWeight (lam+q.val))
     (hr : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
@@ -50,7 +49,7 @@ theorem generalized_orbit (ν : B.Weight) (u : R.weyl) :
   rw [(A.centre.2 c ν (u.val ν)).mpr ⟨u,rfl⟩]
   exact (H.classification c).2 _
 
-include W H N C Top in
+include W H N Top in
 /-- The image on a highest weight simple is the regular evaluation of
 the corresponding integral test. -/
 theorem high_value (hs : Points lam q s) (hd : R.DominantWeight (lam+q.val))
@@ -72,7 +71,7 @@ theorem detect_at (hr : R.RegularWeight (lam+p.val)) (v : R.integralGroup lam) :
     (Z.integralTest P c lam P v.val (Z.irreducible P c lam v.val)).val p ≠ 0 := by
   intro he
   apply (Z.integralBlock P c lam).detects (Z.irreducible P c lam) (Z.integral_member P c lam v)
-  apply P.injective c lam R.root_geometry A.centre.2 T.invariantCharacters C.orbits
+  apply P.injective c lam R.root_geometry A.centre.2 T.invariantCharacters T.orbit_characters
     (fun i ↦ (Y.simple i).1) p hr
   exact Subtype.ext he
 
@@ -84,7 +83,7 @@ theorem vanish_integral (u : R.integralGroup lam) (v : R.weyl)
     Z.integralTest P c lam P v (Z.irreducible P c lam u.val) = 0 :=
   (Z.integralBlock P c lam).vanish (Z.irreducible P c lam) (Z.integral_member P c lam u) hn
 
-include W H N C Top in
+include W H N Top in
 /-- An inclusion of ideals forces the second integral label to be
 in the left span of the first. No real group hypothesis is used. -/
 theorem integral_converse [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]

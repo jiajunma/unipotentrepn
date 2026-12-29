@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.OrbitCharacters
 import CombUnipotent.Annihilator.RootGeometry
 import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.Annihilator.Regular
@@ -120,21 +121,20 @@ theorem eq_3_4 : Nonempty (StandardBasis (R := R) (Q := Q) (P.system c.χ lam) l
   exact ⟨⟨a,fun u p ↦ by rw [he]; rfl⟩⟩
 
 variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
 
 /-- The actual Verma basis obtained by applying the separately stated inputs. -/
 def basis : StandardBasis (R := R) (Q := Q) (P.system c.χ lam) lam Z.verma :=
   (Z.eq_3_4 P c lam A.centre.2 T.invariantCharacters (H.tensor P) R.root_geometry
-    (H.classification c) H.triangular C.orbits).some
+    (H.classification c) H.triangular T.orbit_characters).some
 
 /-- Restriction between two actual highest weight systems. A common
 point in the smaller coset is used as origin for both lattices. -/
-def restriction (P' : Products T' Y.obj) [BMSZ.LocalAssumptions.FiniteCharacters T']
+def restriction (P' : Products T' Y.obj)
     (h : Q'.Q ≤ Q.Q) : Coh (P.system c.χ lam) ≃ₗ[ℂ] Coh (P'.system c.χ lam) :=
   (Z.basis P c lam).restriction (Z.basis P' c lam) h
 
-variable (P' : Products T' Y.obj) [C' : BMSZ.LocalAssumptions.FiniteCharacters T']
+variable (P' : Products T' Y.obj)
   (h : Q'.Q ≤ Q.Q)
 
 theorem lemma_3_4 (x : Coh (P.system c.χ lam)) :

@@ -996,3 +996,38 @@ kernel among maps from a fixed test to restrictions of rational modules.
 Every map from that test to the given rational module then factors through
 the same finite-dimensional rational quotient. This applies to arbitrary
 finite-dimensional tests. It does not require extending the test itself.
+
+### HW34. Finite length in the algebraic category
+
+The [algebraic criterion](../../CombUnipotent/Howe/AlgebraicCriterion.lean)
+for [#238](https://github.com/jiajunma/unipotentrepn/issues/238)
+uses the ascending chain condition and finite compact multiplicities.
+It applies in particular to a compatible good filtration. It imposes
+no topology on the module and uses no smooth globalization. The
+[real compact group](../../CombUnipotent/Howe/CompactCoordinates.lean)
+is obtained from the projected matrix and the vacuum. Its lifted
+[infinitesimal actions](../../CombUnipotent/Howe/CompactVelocity.lean)
+agree with the prescribed Lie operators by taking the same local
+square root along both curves through the identity.
+
+The [tensor identity](../../CombUnipotent/Howe/TensorRelation.lean)
+is uniform because the rank kernels for polynomial multiples form a
+directed family of invariant submodules. Apply the two trace moments
+of [#60](https://github.com/jiajunma/unipotentrepn/issues/60)
+to every nonzero algebraic subquotient. The scale parameter for
+the trace pairing can be any positive mass from the signature
+family and is unrelated to the choice of the classical space.
+The [finite-orbit integral](../../CombUnipotent/Howe/AlgebraicIntegral.lean)
+and finite compact multiplicities give a common finite-dimensional
+[detector](../../CombUnipotent/Howe/AlgebraicDetector.lean).
+Its intersection with invariant subspaces strictly increases under
+strict inclusions. This gives the descending chain condition even
+for reducible modules and includes the zero case.
+
+The [full quotient application](../../CombUnipotent/Howe/AlgebraicFull.lean)
+takes a finite-length source and uses the exact operators of HW31.
+For [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
+it remains to supply finite multiplicities on the target in
+[#237](https://github.com/jiajunma/unipotentrepn/issues/237) using
+the nilpotence results of [#235](https://github.com/jiajunma/unipotentrepn/issues/235)
+and [#236](https://github.com/jiajunma/unipotentrepn/issues/236).

@@ -50,12 +50,11 @@ theorem testAt_val (y : s) (x : Coh (U.system c.χ lam)) (p : Q.Q) :
   simp_rw [map_smul]
   rfl
 
-variable [C : BMSZ.LocalAssumptions.FiniteCharacters T]
-    [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     [Etop : BMSZ.LocalAssumptions.VermaTop Z]
 
-include C H N Etop hs in
+include H N Etop hs in
 /-- The same test on any compatible family computes the class of the
 image of the same matrix on its value at the input. -/
 theorem projective_value (hr : R.RegularWeight (lam+p.val))
@@ -75,7 +74,7 @@ theorem projective_value (hr : R.RegularWeight (lam+p.val))
   let v := fun g : Q.stabilizer lam ↦ x.val ((Q.action lam).act g⁻¹ p)
   have col : ∀ f z, w f z = ∑ y, n f y * d z y := Z.tensor_column P c lam hs p hr hd
   have b : a = fun y ↦ ∑ g, d (i g) y • v g := by
-    apply cancel_classes w n d (hs.separate_rows C.orbits sep) col
+    apply cancel_classes w n d (hs.separate_rows T.orbit_characters sep) col
     intro f
     change ∑ y : s, (Z.multiplicity P (lam+p.val) f (lam+y.val.val) : ℂ) • a y = _
     rw [← he,← hx,U.project_tensor c lam R.root_geometry A.centre.2 live q p hr f x]
