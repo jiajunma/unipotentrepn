@@ -1,6 +1,4 @@
-import CombUnipotent.Analysis.NativeRallisSource
-import CombUnipotent.Analysis.NativeRallisTarget
-import CombUnipotent.Theory.GoodIntegralFullIntegral
+import CombUnipotent.Analysis.NativeRallisGeneral
 
 /-!
 # The star product for the normalized open orbit on arbitrary paired spaces
@@ -39,40 +37,47 @@ variable {π : AG.G →* (E →L[ℂ] E)} {σ : AG.G →* (H →L[ℂ] H)} {B : 
 variable {u : Z.Coordinates k} {ψ : u.frame.native.large →* ℂ}
   {L : Sections RG} {Y : Sections UG}
 
+namespace SiegelCharacter
+
+theorem natural_restriction (hψ : u.frame.native.Natural ψ) :
+    restriction u ψ = 1 := by
+  let p := u.frame.native
+  let a := p.splitCoordinates
+  have hj := a.middle p.space p.form
+  have hY := a.stabilizers p.hflag
+  obtain ⟨hc,hm,_⟩ := a.continuous p.space hj p.diagonal p.form hY
+  have hdef := (Z.d k).defining u.C₀ u.C₃ (Z.phase k)
+  have ht := Z.diagonal_type u.C₀ u.C₃ p.forms p.space hj p.paper k p.quaternionic
+  obtain ⟨ha,hb,hm'⟩ := Z.embeddings u.C₀ u.C₂ k p.diagonal (fun _ ↦ u.frame.injective)
+  exact (hψ.power.restrictions p.forms p.space (a.isometry p.space p.form)
+    hj p.form p.diagonal a.image p.size p.paper ψ hψ.continuous ht hY hdef
+    ha hb hm' u.C₃.cont hc Z.cont hm).1
+
+omit [FirstCountableTopology E] [T2Space E] [CompleteSpace E] in
+theorem twist_of_natural (hψ : u.frame.native.Natural ψ)
+    (π : AG.G →* (E →L[ℂ] E)) : (of_natural hψ).diagonal.twist π = π := by
+  apply MonoidHom.ext
+  intro g
+  change (restriction u ψ) g • π g = π g
+  rw [natural_restriction hψ,MonoidHom.one_apply,one_smul]
+
+end SiegelCharacter
+
 include h r hb hμ
 
-set_option maxHeartbeats 5200000 in
 theorem InducedCharts.integral (hψ : u.frame.native.Natural ψ)
     (S : ScalarSection u ψ L) (w : InducedCharts π σ u ψ Y) :
     Z.IntegralData π B L Y := by
   obtain ⟨L',⟨S'⟩⟩ := reciprocal_exists S hψ.continuous
-  obtain ⟨hτ,hτ'⟩ := (automatic_scalar u ψ hψ.continuous).regular hψ S S'
-  obtain ⟨a,b⟩ := scalar_bounds u hψ
-  cases w with
-  | charts P P' hpr hσ hπ =>
-    obtain ⟨V₁,_,hT₁,h₁⟩ := P.standard a hσ
-    obtain ⟨V₂,_,hT₂,h₂⟩ := P'.standard b hπ
-    let R := TargetSections.mk V₁ (NativeCoordinates.in_matrix u.first r.moderate)
-    let R' := TargetSections.mk V₂ (NativeCoordinates.in_matrix u.first r.dualModerate)
-    have wk := InfinitesimalAction.weak
-      (averaged V₁.source _ (fun g y z ↦ by rw [Induction.Model.rightF,V₁.right]) h₁)
-    have wk' := InfinitesimalAction.weak
-      (averaged V₂.source _ (fun g y z ↦ by rw [Induction.Model.rightF,V₂.right]) h₂)
-    obtain ⟨hcont,hpow,hdeck⟩ := hψ
-    obtain ⟨⟨_,hc⟩,⟨_,hc'⟩⟩ :=
-      Chart.controlled u h (Submodule.zero_mem _) r.genuine r.paired Measure.haar ψ hcont hpow hdeck
-    have hd := Chart.elementary u R hpr hc r.strong wk
-    have hd' := Chart.elementary u R' hpr hc' r.dualStrong wk'
-    exact Z.native_7_5_integral (j := r.j) (v := r.v)
-      (P₁ := {d | Direction d}) (π₀ := L.τ) (σ₀ := L'.τ)
-      k h (Submodule.zero_mem _) u ψ hcont R R' hpr (scalarValues S) (scalarValues S')
-      hpow r.genuine hdeck (scalarValues_right S) (scalarValues_right S')
-      (scalarValues_injective S) (scalarValues_injective S') characterValue_on characterValue_on
-      S.full S'.full (Chart.compact u hτ) (Chart.compact u hτ') hd hd' r.invariant r.admissible
-      r.form r.injective r.dualInjective r.dense r.dualDense r.isometry
-      r.smooth r.dualSmooth r.weak r.dualWeak hT₁ hT₂ (fun _ hd ↦ hd)
-      (Chart.regular u wk) (Chart.regular u wk') (Chart.restrict u hτ)
-      (Chart.restrict u hτ').smooth r.strong hb hμ
+  have split := Z.split h (Submodule.zero_mem _) k
+  have hmax := (NativePlane.full_rank h (Submodule.zero_mem _) Z k).1
+  have hβ := (parameter_gap split.src _ _).mpr hμ
+  rw [Z.kind] at hβ
+  let c := SiegelCharacter.of_natural hψ
+  have hw : InducedCharts (c.diagonal.twist π) (c.diagonal.twist σ) u ψ Y := by
+    rw [SiegelCharacter.twist_of_natural hψ,SiegelCharacter.twist_of_natural hψ]
+    exact w
+  exact (c.compare r hmax split.target hb hβ S S' hw).integralData
 
 /-- Both models are computed before using any decomposition of the
 principal series. -/
