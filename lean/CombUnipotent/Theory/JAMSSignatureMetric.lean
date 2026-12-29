@@ -59,4 +59,17 @@ theorem signature_adjoint_add {g : GroupLabel} (A B : Sq g) :
     formAdjoint g (A + B) = formAdjoint g A + formAdjoint g B := by
   simp [formAdjoint, Matrix.conjTranspose_add, mul_add, add_mul]
 
+theorem skew_exp_metric {g : GroupLabel} {A : Sq g} (hA : formSkew g A) :
+    (NormedSpace.exp A)ᴴ * metric g * NormedSpace.exp A = metric g := by
+  letI : NormedAlgebra ℚ (Sq g) := NormedAlgebra.restrictScalars ℚ ℂ (Sq g)
+  have h : SemiconjBy (metric g) A (-Aᴴ) := hA
+  have he := h.exp_neg_mul_mul_exp_eq_self
+  rw [neg_neg] at he
+  rw [← Matrix.exp_conjTranspose A]
+  exact he
+
+theorem signature_adjoint_smul {g : GroupLabel} (c : ℂ) (A : Sq g) :
+    formAdjoint g (c • A) = conj c • formAdjoint g A := by
+  simp only [formAdjoint, Matrix.conjTranspose_smul, Matrix.mul_smul, Matrix.smul_mul] <;> rfl
+
 end BMSZ.Theory.Paper.JAMS.Family
