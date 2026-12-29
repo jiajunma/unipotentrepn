@@ -1419,6 +1419,32 @@
   quotient of the second series and induct on that series.
 \end{proof}
 
+\begin{theorem}[Multiplicity uniqueness for Harish-Chandra pairs]
+  \label{thm:av_pair_permutation}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.jointFactor, BMSZ.Counting.Continuation.AV.HCModule.separateFactor, BMSZ.Counting.Continuation.AV.PairSeries.joint_iff, BMSZ.Counting.Continuation.AV.RealLabels.perm, BMSZ.Counting.Continuation.AV.RealLabels.finite_iff}
+  \leanok
+  \uses{prop:av_pair_labels,thm:av_simple_series,def:av_blocks}
+  For any real setting and any family of distinct simple pair
+  representatives, two pair series of the same subspace have
+  the same labels up to permutation. Thus the finiteness
+  condition on a given simple presentation reduces to existence
+  of finite series and finiteness of the set of simple labels at
+  each generalized infinitesimal character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A pair filtration is equivalent to a filtration over the joint
+  algebra with the same underlying subspaces and list. For each
+  layer restrict the generating operators to its domain. Extend
+  the intertwining equations for both inclusion and quotient
+  maps to the free algebra. Conversely evaluate at the two
+  kinds of generators to recover all stability and equivariance
+  conditions. The joint simple modules are pairwise inequivalent,
+  so Theorem~\ref{thm:av_simple_series} applies. This supplies
+  the uniqueness clause without any assumption on the lengths
+  of other modules.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -1428,9 +1454,10 @@
   growth with its full Harish-Chandra module. Globalization
   asks for essential surjectivity and unique extension of
   intertwining maps. The simple pair labels exist by
-  Proposition~\ref{prop:av_pair_labels}. The remaining
-  requirements include finite length, uniqueness of
-  multiplicities, finiteness at a given character and
+  Proposition~\ref{prop:av_pair_labels} and multiplicities
+  are unique by Theorem~\ref{thm:av_pair_permutation}.
+  The remaining requirements include existence of finite
+  series, finiteness at a given character and
   realization of the tensor operators for $Q_\iota$.
   The finite-length variety criterion for pair filtrations
   follows by forgetting the compact action on the maps
@@ -2340,6 +2367,28 @@
   the Verma module and its constituent agree. The orbit criterion
   gives a Weyl element carrying $\eta$ to $\xi$ and the root
   lattice difference places it in the integral group at $\eta$.
+\end{proof}
+
+\begin{lemma}[An extremal Verma column]
+  \label{lem:av_top_bound}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.top_at_maximum, BMSZ.Counting.Continuation.AV.Standards.top_column_of_bound}
+  \leanok
+  \uses{lem:av_top_orbit,lem:av_dominance,thm:av_root_geometry}
+  Assume the centre orbit criterion. Suppose $\eta$ maximizes
+  pairing with a strictly positive direction on its integral
+  Weyl orbit. Then the multiplicity of $L(\eta)$ in $M(\xi)$
+  is one for $\xi=\eta$ and zero otherwise. To obtain this
+  column for all regular dominant $\eta$ it suffices to know
+  the orbit inequality for directions that are regular dominant
+  elements of the root lattice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A proper occurrence would put $\xi$ in that orbit and pair
+  strictly higher than $\eta$. The diagonal multiplicity is one.
+  For the second assertion take a regular dominant translate of
+  zero by the root lattice. Its integral coroot values and
+  regular dominance give the required strict positivity.
 \end{proof}
 
 \begin{lemma}[Two finite matrices]
@@ -4705,4 +4754,75 @@
   The scalar matrix is the action of $H_\nu^K$, triangular
   in the chosen basis. Its power has the corresponding powers
   of the weights on the diagonal. Apply symmetry of the pairing.
+\end{proof}
+
+
+\begin{lemma}[Individual lattice directions]
+  \label{lem:av_lattice_moment}
+  \lean{BMSZ.Counting.Continuation.AV.OrbitCharacters.test, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff_central, BMSZ.Counting.Continuation.AV.Flag.Roots.power_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.power_invariant, BMSZ.Counting.Continuation.AV.Flag.Roots.lattice_moment}
+  \leanok
+  \uses{lem:av_trace_symbol,thm:av_character_invariant}
+  Let $t(f)=\sum_{w\in W}(f(w\mu)-f(w\nu))$ with
+  $\chi_\mu=\chi_\nu$. Assume $t$ kills degrees below $d$.
+  If distinct orbit sums on $Q$ are virtual characters,
+  then $t(\xi\mapsto \xi(H_\delta^K)^d)=0$ for every $\delta\in Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The function of $\delta$ on the left is Weyl invariant by
+  self-adjointness of simple reflections and reindexing the sum.
+  Its sum on any finite weight multiset is zero by the trace
+  formula and invariance of the central character. Extend the
+  function linearly to the group algebra and evaluate it on the
+  sum of the distinct members of an orbit. The result is zero
+  and the orbit cardinality is nonzero in $\mathbb C$.
+\end{proof}
+
+\begin{lemma}[Polarization and the linear centre]
+  \label{lem:av_all_moments}
+  \lean{BMSZ.Counting.Continuation.AV.Powers.one_factor, BMSZ.Counting.Continuation.AV.Powers.mixed_powers, BMSZ.Counting.Continuation.AV.Powers.word_of_powers, BMSZ.Counting.Continuation.AV.Flag.Roots.central_letter, BMSZ.Counting.Continuation.AV.Flag.Roots.central_value, BMSZ.Counting.Continuation.AV.Flag.Roots.central_equal, BMSZ.Counting.Continuation.AV.Flag.Roots.central_factor, BMSZ.Counting.Continuation.AV.Flag.Roots.latticeEval, BMSZ.Counting.Continuation.AV.Flag.Roots.append_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.mixed_moments, BMSZ.Counting.Continuation.AV.Flag.Roots.all_moments}
+  \leanok
+  \uses{lem:av_lattice_moment,lem:av_coroot_span}
+  Under the virtual character hypothesis, equal central
+  characters imply equality of the two orbit sums of every
+  product of Cartan linear functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on the number of factors $d$. The preceding result
+  treats pure powers from $Q$. To obtain mixed products replace
+  $x$ by $x+ny$ in the last $k+1$ equal factors, keeping all
+  other factors fixed. The polynomial in $n$ vanishes on the
+  nonnegative integers. Its linear coefficient gives $k+1$
+  times the required product with one new factor $y$.
+  This step uses only addition in the lattice.
+
+  A Cartan letter is a linear combination of coroots and
+  central directions. Each coroot is a multiple of a lattice
+  direction. A central direction has constant value on both
+  orbits by evaluating the corresponding central generator.
+  Pull out that constant and apply the induction hypothesis.
+  This also covers flags of semisimple rank zero.
+\end{proof}
+
+\begin{theorem}[Central characters from finite highest weights]
+  \label{thm:av_centre_theorem}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_test, BMSZ.Counting.Continuation.AV.Flag.Roots.character_separates, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_of_characters, BMSZ.Counting.Continuation.AV.Flag.Roots.allIntegral, BMSZ.Counting.Continuation.AV.Flag.Roots.fullWeights, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_theorem, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_orbits}
+  \leanok
+  \uses{lem:av_all_moments,thm:av_orbit_characters,thm:av_root_geometry,thm:av_normalized_centre}
+  The centre of the enveloping algebra acts on Verma modules by
+  the unique characters parametrized by Weyl orbits, for all
+  complex parameters in the normalization of Counting §3.2.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The integral weights form the largest admissible lattice by
+  the signed coroot action. Take its root sublattice.
+  Finite highest weight modules supply its virtual orbit sums.
+  The preceding calculation gives equal sums of all products of
+  linear forms. On the union of the two finite orbits, products
+  of affine linear forms interpolate each indicator function.
+  The orbit multisets, with stabilizer multiplicities, therefore
+  agree. Membership of $\nu$ in its own orbit gives $w\mu=\nu$.
+  The converse is Weyl invariance.
 \end{proof}

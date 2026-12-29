@@ -1662,3 +1662,124 @@ for its projection from the full lift.
   tensors. The compact identification and the iteration criterion
   give the remaining assertions.
 \end{proof}
+
+\section{All compact steps of the smooth tower}
+
+\begin{lemma}[Compact target]
+  \label{lem:st_compact_predecessor}
+  \lean{BMSZ.Howe.SmoothTower.painted_diagram, BMSZ.Howe.SmoothTower.tail_signature, BMSZ.Howe.SmoothTower.definite_tail}
+  \lean{BMSZ.Howe.SmoothTower.definite_shape, BMSZ.Howe.SmoothTower.source_size, BMSZ.Howe.SmoothTower.target_size}
+  \lean{BMSZ.Howe.SmoothTower.source_columns, BMSZ.Howe.SmoothTower.definite_source_size, BMSZ.Howe.SmoothTower.compact_target_size}
+  \uses{lem:st_coordinates,thm:cm_nonzero,thm:orthogonal_nonzero}
+  \leanok
+  Each painting has a signed diagram of the prescribed signature
+  and BV column lengths. At a nonempty painting $p$, compactness
+  of the target forces the dimension of the preceding defining
+  space to be zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For ordinary types take a term of the computed cycle and forget
+  the marks. For quaternionic types use the two fixed-signature
+  correspondences. For a signed diagram $E$, the signature is the
+  sum of the signature after removing the first column and the
+  signature of that column. In the latter summand the signs on
+  the next column are interchanged. Induction shows that a definite
+  diagram has zero total size after removing the first column.
+
+  Lemma 4.7 expresses the preceding dimension as this remaining size
+  plus the extra box count. For ordinary orthogonal target the extra
+  count is zero. For compact $\mathrm C^*$ the dimension is at most
+  one and is even. For $\mathrm C,\mathrm M$ rank zero gives zero
+  total dimension. In type $\mathrm D^*$ rank zero allows dimension
+  two as well, but deleting a positive row and applying the shift
+  $-1$ gives zero in either case.
+\end{proof}
+
+\begin{lemma}[The only possible obstruction to the size test]
+  \label{lem:st_compact_sizes}
+  \lean{BMSZ.Howe.SmoothTower.compact_source_iff, BMSZ.Howe.SmoothTower.zero_fits, BMSZ.Howe.SmoothTower.passes_compact_target}
+  \lean{BMSZ.Howe.SmoothTower.compact_tail_passes, BMSZ.Howe.SmoothTower.compact_next_zero, BMSZ.Howe.SmoothTower.compact_top_dimension}
+  \lean{BMSZ.Howe.SmoothTower.compact_preceding_dimension, BMSZ.Howe.SmoothTower.compact_fits_iff}
+  \lean{BMSZ.Howe.SmoothTower.fits_first}
+  \uses{lem:st_compact_predecessor,thm:st_onto_row,lem:st_step_margin}
+  \leanok
+  Every compact target passes all suffix tests. When the source
+  is compact and the first two rows are $x\ge y>0$, the target
+  dimension is $x+y$ and the source dimension is
+  $y+\operatorname{shift}(s^\vee)-\operatorname{shift}(s)$, where $s$ is the target type. The two polarization
+  inequalities are equivalent to $x>y$ if $s$ is $\mathrm C$ or
+  $\mathrm M$, and hold automatically in the other types.
+  They also hold for the first step of the recursion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For compact target the zero predecessor is compact and satisfies
+  the size test. Induct on the number of rows. For compact source
+  apply the preceding lemma one step lower. Subtract the twice
+  deleted dimension formula from the other two. In the ordinary
+  symplectic cases the test becomes $2(y+1)\le x+y$ and parity
+  gives strict inequality. The compact source of an ordinary
+  orthogonal target has dimension zero. For $\mathrm D^*$ each
+  target piece has size $(x+y)/2$ against a total source size
+  of $y-1$. For $\mathrm C^*$ each source piece has size at most
+  one. A missing target piece would force the entire source to
+  be zero by compactness. For a first step with source dimension
+  one the target is metaplectic with positive dimension.
+\end{proof}
+
+\begin{theorem}[One split column for every compact source step]
+  \label{thm:st_compact_recovery}
+  \lean{BMSZ.Howe.SmoothTower.definite_fixed, BMSZ.Howe.SmoothTower.compact_tie_fixed, BMSZ.Howe.SmoothTower.split_from_fixed}
+  \lean{BMSZ.Howe.SmoothTower.compact_tie_column}
+  \lean{BMSZ.Howe.SmoothTower.compact_step_column, BMSZ.Howe.SmoothTower.compact_step_nonzero, BMSZ.Howe.SmoothTower.passes_compact_all}
+  \lean{BMSZ.Howe.SmoothTower.compact_step_integral, BMSZ.Howe.SmoothTower.compact_step_test}
+  \uses{lem:st_compact_sizes,lem:st_tie_labels,lem:st_fixed_classes,thm:st_onto_row,thm:st_iteration_tests}
+  \leanok
+  For any actual painting with compact source, one can choose
+  an oscillator vector $u$ before specifying the next integral
+  datum. The full row projection on $x\otimes u$ has a continuous
+  linear left inverse. Every integral datum admits a compatible
+  left inverse on its quotient, and for every $x\ne0$ the matrix
+  integral is nonzero on $x\otimes u$ against some pure test.
+  At either exceptional tie the vacuum itself works.
+  Every such painting passes all suffix tests.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the onto-map test when it holds. At a tie the source is
+  positive definite and its own predecessor has dimension zero.
+  The diagonal action of that predecessor is trivial by genuineness,
+  so the preceding lift contains a fixed vector obtained by tensoring
+  with the vacuum. Both twists preserve this vector. Its tensor
+  with the new vacuum has nonzero class. Choose a continuous linear
+  form taking value one on that class. Multiplication by the fixed
+  input gives a retraction on the orbit, hence everywhere by simplicity
+  of the twisted input. Transport it along the compact quotient
+  isomorphism. Pure tests detect membership in the integral radical.
+\end{proof}
+
+\begin{theorem}[Analytic conclusions at all compact steps]
+  \label{thm:st_compact_analytic}
+  \lean{BMSZ.Howe.SmoothTower.compact_target_all, BMSZ.Howe.SmoothTower.compact_source_all, BMSZ.Howe.SmoothTower.compact_step_match}
+  \lean{BMSZ.Howe.SmoothTower.compact_step_data, BMSZ.Howe.SmoothTower.compact_row_completions, BMSZ.Howe.SmoothTower.compact_step_completions}
+  \uses{thm:st_compact_recovery,thm:st_iteration_tests,thm:ss_completions,thm:ss_prescribed_rows}
+  \leanok
+  If either member of the current pair is compact, the full smooth
+  row is nonzero, simple, unitarizable and genuine, has the required
+  growth order, and represents the iterated integral label. For compact
+  source the integral step exists for every next normalized pair and
+  Haar measure, and every such step is isomorphic to the full row.
+  The full row and the integral step have unitary completions whose
+  compact and full smooth vectors recover the given spaces.
+  The growth estimate is realized in each exact-cost completion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding tests and the iteration theorem. On the preceding
+  row choose a unitary form and use the established order to construct
+  integral data. The map to each integral quotient has zero kernel
+  by compactness. Apply the compact smooth vector theorem to the full
+  form and to the induced metric. Apply dual transfer at the same
+  order. No associated cycle identity is used in this argument.
+\end{proof}
