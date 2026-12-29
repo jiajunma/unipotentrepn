@@ -30,65 +30,65 @@ def entry (hc : s = .Cstar) (j : Lower xs) :
 def lowerPair (hc : s = .Cstar) (j : Lower xs) :=
   ((Z.entry hc j).row.scalarPair (OscillatorChoice.standard (Z.entry hc j).phases)).howePair
 
-def support : LocalData where
-  howePairs := Set.range Z.upper ∪
-    {Q | ∃ (hc : s = .Cstar) (j : Lower xs), 0 < (LowerFamily.group j).sig.dim ∧
-      Z.lowerPair hc j = Q}
-  characters := (Ordinary.support {R}).characters
+/-- Geometric list of pairs. None of the corresponding Howe statements is an input. -/
+def scalarPairs : Set GoodCoinvariant.Pair :=
+  Set.range Z.upper ∪ LowerPairs Z.problem
+
+def support (_Z : Rows s xs q A U R) : LocalData :=
+  Ordinary.support {R}
+
+theorem no_pairs : Z.support.howePairs = ∅ := rfl
 
 theorem no_siegel : Z.support.siegel = ∅ := rfl
 
-theorem upper_mem (i : Cases s xs) : Z.upper i ∈ Z.support.howePairs := .inl ⟨i,rfl⟩
+theorem upper_mem (i : Cases s xs) : Z.upper i ∈ Z.scalarPairs := .inl ⟨i,rfl⟩
 
 theorem lower_mem (hc : s = .Cstar) (j : Lower xs) (h : 0 < (LowerFamily.group j).sig.dim) :
-    Z.lowerPair hc j ∈ Z.support.howePairs := .inr ⟨hc,j,h,rfl⟩
+    Z.lowerPair hc j ∈ Z.scalarPairs := .inr ⟨hc,j,h,rfl⟩
 
 theorem characters_mem : Ordinary.characters R ∈ Z.support.characters R.G :=
   Ordinary.support_characters {R} rfl
 
 /-- All upper and lower scalar pairs are actual normalized classical pairs. -/
-theorem support_closed (Q : GoodCoinvariant.Pair) (e : Q ∈ Z.support.howePairs) : Q.Closed := by
+theorem support_closed (Q : GoodCoinvariant.Pair) (e : Q ∈ Z.scalarPairs) : Q.Closed := by
   rcases e with ⟨i,rfl⟩|⟨hc,j,_,rfl⟩
   · exact ((Z.doubled i).d.scalarPair (Z.doubled i).standard).howeClosure
   exact ((Z.entry hc j).row.scalarPair (OscillatorChoice.standard
     (Z.entry hc j).phases)).howeClosure
 
-/-- The remaining inputs are bilinear Howe for the listed nonzero sources
-and the character independence theorem on the large group. -/
+/-- The only registered input concerns ordinary characters on the large group. -/
 theorem support_iff :
-    LocalAssumptions Z.support ↔
-      (∀ i, (Z.upper i).Howe) ∧
-      (∀ (hc : s = .Cstar) (j : Lower xs), 0 < (LowerFamily.group j).sig.dim →
-        (Z.lowerPair hc j).Howe) ∧
-      (Ordinary.characters R).Independent := by
+    LocalAssumptions Z.support ↔ (Ordinary.characters R).Independent := by
   constructor
-  · intro a
-    exact ⟨fun i ↦ a.howeBilinear _ (Z.upper_mem i),
-      fun hc j e ↦ a.howeBilinear _ (Z.lower_mem hc j e),
-      a.characterIndependent _ Z.characters_mem⟩
-  rintro ⟨hu,hl,hi⟩
-  have a := (Ordinary.support_iff {R}).mpr (by rintro T (rfl : T = R); exact hi)
-  have h (Q : GoodCoinvariant.Pair) (e : Q ∈ Z.support.howePairs) : Q.Howe := by
-    rcases e with ⟨i,rfl⟩|⟨hc,j,hj,rfl⟩
-    · exact hu i
-    exact hl hc j hj
-  exact {a with howeClosure := Z.support_closed, howeBilinear := h}
+  · exact fun a ↦ a.characterIndependent _ Z.characters_mem
+  intro hi
+  exact (Ordinary.support_iff {R}).mpr (by rintro T (rfl : T = R); exact hi)
 
-variable [LocalAssumptions Z.support]
-
-abbrev normalizedProblem := Z.problem Z.upper_mem
+abbrev normalizedProblem := Z.problem
 
 theorem lower_agrees (hc : s = .Cstar) (j : Lower xs) :
     lower Z.normalizedProblem hc j = Z.lowerPair hc j := rfl
 
-theorem lower_scope : LowerPairs Z.normalizedProblem Z.support :=
-  fun hc j hj ↦ Z.lower_mem hc j hj
+theorem lower_scope : LowerPairs Z.normalizedProblem ⊆ Z.scalarPairs :=
+  Set.subset_union_right
+
+section
+variable [a : LocalAssumptions Z.support]
+include a
 
 theorem decomposition : Z.normalizedProblem.Rallis :=
-  Z.lemma_7_9 Z.upper_mem Z.lower_scope Z.characters_mem
+  Z.lemma_7_9 Z.characters_mem
 
 theorem strict (hc : s = .Cstar) :
     Strict Z.normalizedProblem (LowerFamily.Z Z.normalizedProblem hc) :=
-  lemma_7_9_d _ hc Z.lower_scope Z.characters_mem
+  lemma_7_9_d _ hc Z.characters_mem
+
+end
+
+theorem of_independent (hi : (Ordinary.characters R).Independent) :
+    Z.normalizedProblem.Rallis ∧ ∀ hc : s = .Cstar,
+      Strict Z.normalizedProblem (LowerFamily.Z Z.normalizedProblem hc) := by
+  let := Z.support_iff.mpr hi
+  exact ⟨Z.decomposition,Z.strict⟩
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows

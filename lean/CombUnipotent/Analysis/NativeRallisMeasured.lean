@@ -81,7 +81,7 @@ theorem doubling_outputs :
       ∀ (T : P.family.Iterates π B μ) i, P.family.Doubled i (T i) := by
   intro P E H _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ μ π σ B v r hb hμ hv a w
   exact marked_doubling P r hb hμ hv a w Z.decomposition Z.strict
-    (Z.diagrams Z.upper_mem).readings ((Z.diagrams Z.upper_mem).filtered xs)
+    Z.diagrams.readings (Z.diagrams.filtered xs)
 
 end Rows
 end RallisRange

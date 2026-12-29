@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 86 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 95 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -61,7 +61,11 @@ statement and a check of its hypotheses at each use.
 | NST | P1 | [#82](https://github.com/jiajunma/unipotentrepn/issues/82) | Realize the neutral weights of every Jordan diagram on a basis of the given triple | [#81](https://github.com/jiajunma/unipotentrepn/issues/81) |
 | DEX | P1 | [#83](https://github.com/jiajunma/unipotentrepn/issues/83) | Construct the classical dual groups and compare their exponential maps in the standard representation | — |
 | AEV | P1 | [#84](https://github.com/jiajunma/unipotentrepn/issues/84) | Prove the row parity test from the group-valued neutral and principal exponentials | [#82](https://github.com/jiajunma/unipotentrepn/issues/82), [#83](https://github.com/jiajunma/unipotentrepn/issues/83) |
-| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75), [#84](https://github.com/jiajunma/unipotentrepn/issues/84) |
+| DFM | P1 | [#110](https://github.com/jiajunma/unipotentrepn/issues/110) | Realize arbitrary bilinear dual models on compatible classical spaces | [#83](https://github.com/jiajunma/unipotentrepn/issues/83) |
+| DTR | P1 | [#111](https://github.com/jiajunma/unipotentrepn/issues/111) | Complete every nilpotent in a classical dual Lie algebra to a triple | [#84](https://github.com/jiajunma/unipotentrepn/issues/84), [#110](https://github.com/jiajunma/unipotentrepn/issues/110) |
+| DPN | P1 | [#112](https://github.com/jiajunma/unipotentrepn/issues/112) | Construct the principal triple and characterize its orbit by maximal power ranks | [#110](https://github.com/jiajunma/unipotentrepn/issues/110), [#111](https://github.com/jiajunma/unipotentrepn/issues/111) |
+| DOR | P1 | [#113](https://github.com/jiajunma/unipotentrepn/issues/113) | Apply the analytic parity criteria to every nilpotent in the dual table | [#84](https://github.com/jiajunma/unipotentrepn/issues/84), [#111](https://github.com/jiajunma/unipotentrepn/issues/111), [#112](https://github.com/jiajunma/unipotentrepn/issues/112) |
+| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75), [#84](https://github.com/jiajunma/unipotentrepn/issues/84), [#113](https://github.com/jiajunma/unipotentrepn/issues/113) |
 | CF | P1 | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) | Formalize the highest weight lattices and coherent families of Counting 3.1–3.11 | — |
 | CP | P1 | [#12](https://github.com/jiajunma/unipotentrepn/issues/12) | Pass from highest weight cells to primitive ideals and orbit bounds | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) |
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
@@ -84,7 +88,7 @@ applies the result to both inputs of the pairing. The
 
 ## External proof obligations for the Rallis decomposition
 
-[JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) applies the proved [closure theorem](../../CombUnipotent/Analysis/NativeClosure.lean) to all scalar sources. The [bilinear Howe theorem](HOWE.md) in [#27](https://github.com/jiajunma/unipotentrepn/issues/27) remains an input in 7.9 and 7.12 at positive dimension. Character independence on the doubled group is a separate hypothesis in [the comparison](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean).
+[JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) applies the proved [closure theorem](../../CombUnipotent/Analysis/NativeClosure.lean) to all scalar sources. The [two vacuum tests](../../CombUnipotent/Analysis/ThetaScalarLift.lean) prove irreducibility of the positive scalar lifts at all signatures in [7.9(e)](../../CombUnipotent/Analysis/NativeRallisAll.lean), including the smaller quaternionic terms ([#93](https://github.com/jiajunma/unipotentrepn/issues/93)). Only character independence on the doubled group is registered for [7.9(a)–(d)](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean) and the scalar comparison in 7.12. General bilinear duality remains in [#27](https://github.com/jiajunma/unipotentrepn/issues/27).
 
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
@@ -140,7 +144,12 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | HCLM | P1 | [#62](https://github.com/jiajunma/unipotentrepn/issues/62) | Compute the compact commutants and pure quadratic directions in an adapted pair | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | HFK | P1 | [#63](https://github.com/jiajunma/unipotentrepn/issues/63) | Identify the two triangular intertwiner formulas for finite oscillator grades | [#61](https://github.com/jiajunma/unipotentrepn/issues/61), [#62](https://github.com/jiajunma/unipotentrepn/issues/62) |
 | HCO | P1 | [#64](https://github.com/jiajunma/unipotentrepn/issues/64) | Prove two-sided generation in the first surviving oscillator grade | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#63](https://github.com/jiajunma/unipotentrepn/issues/63) |
-| HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
+| HBN | P1 | [#116](https://github.com/jiajunma/unipotentrepn/issues/116) | Control seminorms at a fixed derivative bound in the real smooth category | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) |
+| HLI | P1 | [#117](https://github.com/jiajunma/unipotentrepn/issues/117) | Construct the rescaled test operators on the real classical covers | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) |
+| HCE | P1 | [#118](https://github.com/jiajunma/unipotentrepn/issues/118) | Control the real characteristic covectors using invariant differential operators | [#117](https://github.com/jiajunma/unipotentrepn/issues/117) |
+| HFR | P1 | [#119](https://github.com/jiajunma/unipotentrepn/issues/119) | Exclude slow comparison by localization of the limiting seminorms | [#116](https://github.com/jiajunma/unipotentrepn/issues/116), [#117](https://github.com/jiajunma/unipotentrepn/issues/117), [#118](https://github.com/jiajunma/unipotentrepn/issues/118) |
+| HDY | P1 | [#120](https://github.com/jiajunma/unipotentrepn/issues/120) | Recover the Fréchet topology from polynomial derivative bounds | [#117](https://github.com/jiajunma/unipotentrepn/issues/117), [#119](https://github.com/jiajunma/unipotentrepn/issues/119) |
+| HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#120](https://github.com/jiajunma/unipotentrepn/issues/120) |
 | HQT | P1 | [#66](https://github.com/jiajunma/unipotentrepn/issues/66) | Apply the open quotient comparison to the smooth tower and the positive quotient | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |

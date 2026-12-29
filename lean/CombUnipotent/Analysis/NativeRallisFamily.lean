@@ -9,7 +9,7 @@ import CombUnipotent.Analysis.IntegralCycleFamilyWeakDiagrams
 # Simultaneous Rallis quotients on the prescribed blocks
 
 The common embedding, choice of oscillator and determinant twist are fixed
-before applying the scalar Howe theorem. In (b) both indices use a single
+before applying the vacuum criterion. In (b) both indices use a single
 oscillator, including for the metaplectic intermediate group.
 -/
 
@@ -75,8 +75,6 @@ theorem same_pair {i j : Cases s xs} (e : i.val.1 = j.val.1) :
 def upper (i : Cases s xs) :=
   ((Z.doubled i).d.scalarPair (Z.doubled i).standard).howePair
 
-variable {L : LocalData} [LocalAssumptions L] (m : ∀ i, Z.upper i ∈ L.howePairs)
-
 /-- Irreducibility is deduced for the diagrams with common block maps. -/
 def diagrams : Weak.Diagrams A U R s xs q Z.index where
   source := by rw [Z.left]; rfl
@@ -92,10 +90,10 @@ def diagrams : Weak.Diagrams A U R s xs q Z.index where
   left i := (Z.doubled i).source.trans (Z.doubled _).source.symm
   right i := (Z.doubled i).target.trans (Z.doubled _).target.symm
   cont := by rw [(Z.doubled _).target]; exact Z.block.cont_ι
-  simple i := (Z.doubled i).d.scalar_irreducible (Z.doubled i).standard (Z.appears i) (m i)
+  simple i := (Z.doubled i).d.scalar_irreducible (Z.doubled i).standard (Z.appears i)
 
-def factors : (Z.diagrams m).family.SiegelFactors :=
-  let F := (Z.diagrams m).family
+def factors : (Z.diagrams).family.SiegelFactors :=
+  let F := (Z.diagrams).family
   let u := F.coordinates Z.index Z.setup (Submodule.zero_mem _)
   Directional.factors u (SiegelCharacter.ambient_positive Z.setup
     (Submodule.zero_mem _) F Z.index) (SiegelSeed.seed u)
@@ -107,14 +105,14 @@ def problem : Family.SiegelProblem where
   s := s
   xs := xs
   q := q
-  family := (Z.diagrams m).family
+  family := (Z.diagrams).family
   setup := Z.setup
   supported := ⟨0,Submodule.zero_mem _⟩
   twist _ := rfl
-  factors := Z.factors m
+  factors := Z.factors
 
 theorem fixed_blocks :
-    (Z.problem m).family.j = Z.block.j ∧ (Z.problem m).family.ι = Z.block.ι :=
+    (Z.problem).family.j = Z.block.j ∧ (Z.problem).family.ι = Z.block.ι :=
   ⟨(Z.doubled Z.index).source,(Z.doubled Z.index).target⟩
 
 end Rows
