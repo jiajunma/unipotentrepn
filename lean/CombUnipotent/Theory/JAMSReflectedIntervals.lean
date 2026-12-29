@@ -82,4 +82,32 @@ theorem classicalSlots_sum {f : Family} {n : ℕ} (d : Fin n → ℂ) :
   rw [← Finset.sum_filter]
   exact Finset.sum_congr (by ext j; simp) (fun j _ => rfl)
 
+theorem mem_classicalSlots {f : Family} {n : ℕ} (i j : Fin n) :
+    (i,j) ∈ classicalSlots f n ↔ i < j ∧ (j < i.rev ∨ (f = .symplectic ∧ j = i.rev)) := by
+  have ii : (i, j) ∈ classicalSlots f n ↔ j ∈ classicalColumns f i := by
+    unfold classicalSlots
+    constructor
+    · intro h
+      exact (Finset.mem_filter.mp h).2
+    · intro h
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩
+  rw [ii]
+  unfold classicalColumns
+  by_cases hc : f = .symplectic ∧ i < i.rev
+  · rw [if_pos hc, Finset.mem_insert, Finset.mem_Ioo]
+    constructor
+    · rintro (rfl | ⟨hij, hj⟩)
+      · exact ⟨hc.2, Or.inr ⟨hc.1, rfl⟩⟩
+      · exact ⟨hij, Or.inl hj⟩
+    · rintro ⟨hij, hj | ⟨_, hj⟩⟩
+      · exact Or.inr ⟨hij, hj⟩
+      · exact Or.inl hj
+  · rw [if_neg hc, Finset.mem_Ioo]
+    constructor
+    · rintro ⟨hij, hj⟩
+      exact ⟨hij, Or.inl hj⟩
+    · rintro ⟨hij, hj | ⟨hf, hj⟩⟩
+      · exact ⟨hij, hj⟩
+      · exact (hc ⟨hf, hj ▸ hij⟩).elim
+
 end BMSZ.Theory.Paper.JAMS.Family
