@@ -1595,3 +1595,326 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   one. For a single source column of height two the deficit
   is one. Apply Theorem~\ref{thm:eigenflag_count}.
 \end{proof}
+
+\subsection{The normalized grading on the two complex flags}
+\begin{lemma}
+  \label{lem:eigenflag_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_image, BMSZ.Orbit.Eigenflag.cartan_square, BMSZ.Orbit.Eigenflag.graded_level, BMSZ.Orbit.Eigenflag.gap_multiplier}
+  \lean{BMSZ.Orbit.Eigenflag.graded_orthogonal, BMSZ.Orbit.Eigenflag.cartan_pair, BMSZ.Orbit.Eigenflag.cartan_dim, BMSZ.Orbit.Eigenflag.cartan_flag}
+  \leanok
+  \uses{thm:eigenflag_middle,lem:eigenflag_level_form}
+  Let $x\in\mathfrak p$ have the induced shape.
+  Write $L=\alpha S$ with $\alpha=1$ for $\eta=1$ and
+  $\alpha=i$ for $\eta=-1$. The action of $L$ on admissible
+  planes is an involution. The multiplier of $S$ on the
+  pairing of the exceptional layer is $\eta(-1)^j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar $\alpha$ is nonzero, so $LP=SP$ and
+  $L(LP)=P$. The identity $Sx^j=(-1)^jx^j S$
+  preserves the filtration $D_{j+1}$ and gives the
+  factor $(-1)^j$ in the pairing. The identity
+  $B(Su,Sv)=\eta B(u,v)$ supplies the other factor
+  and carries $P^\perp$ to $(SP)^\perp$. A lift $v$
+  for $u=x^jv$ therefore gives the lift $(-1)^j Sv$ for
+  $Su$. Theorem~\ref{thm:eigenflag_middle} applies.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_grades}
+  \lean{BMSZ.Orbit.Eigenflag.graded_end, BMSZ.Orbit.Eigenflag.end_project, BMSZ.Orbit.Eigenflag.graded_column, BMSZ.Orbit.Eigenflag.gap_grades}
+  \lean{BMSZ.Orbit.Eigenflag.split_sign, BMSZ.Orbit.Eigenflag.grade_absent, BMSZ.Orbit.Eigenflag.cartan_scalar, BMSZ.Orbit.Eigenflag.split_of_moved}
+  \leanok
+  \uses{lem:eigenflag_cartan,cor:eigenflag_gap}
+  If $L$ moves a flag in the exceptional fibre, the two
+  bottom sign dimensions of length $j+1$ are $(1,1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split each level by $u\mapsto (u\pm Su)/2$. The dimensions
+  of the two primitive pieces sum to the column difference,
+  which is two. If sign $a$ is absent, $u+aSu$ belongs to
+  $D_{j+2}$ for all $u\in D_{j+1}$. Every intermediate plane
+  is then stable. For a moved flag both dimensions must be
+  positive, which determines them.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_split}
+  \lean{BMSZ.Orbit.Eigenflag.stable_sign, BMSZ.Orbit.Eigenflag.sign_in_plane, BMSZ.Orbit.Eigenflag.sign_not_null, BMSZ.Orbit.Eigenflag.moved_of_split}
+  \leanok
+  \uses{lem:eigenflag_grades,lem:eigenflag_level_form,lem:mark_probe}
+  If the level pairing is symmetric, $S$ has multiplier one
+  and the bottom dimensions are $(1,1)$, then $L$ interchanges
+  the two flags.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $P$ is stable. Project a generator of $P/D_{j+2}$
+  to its signs. At least one component survives, say of
+  sign $a$. Since its primitive space has dimension one,
+  every bottom vector of that sign lies in $P$ after adding
+  a vector from $D_{j+2}\subseteq P$. The equalities
+  $\epsilon=\eta=(-1)^j$ allow us to apply
+  Lemma~\ref{lem:mark_probe}. It supplies a vector $v$
+  with $x^jv$ of sign $a$ in the level and $B(v,x^jv)\ne0$.
+  This contradicts the null condition on $P$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.quaternionic_ordinary, BMSZ.Orbit.Eigenflag.permitted_second}
+  \lean{BMSZ.Orbit.Eigenflag.exceptional_multipliers, BMSZ.Orbit.Eigenflag.cartan_exchange_iff}
+  \leanok
+  \uses{lem:eigenflag_split,thm:signed_induction}
+  For a permitted source in any of the six rows, $L$
+  interchanges the flags in an exceptional fibre exactly
+  when the bottom pair at length $j+1$ is $(1,1)$.
+  Neither quaternionic row has an exceptional fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In either quaternionic row $\kappa$ and the number of
+  source rows are even. In the other rows $\epsilon\eta=1$.
+  In an exceptional case $\epsilon(-1)^j=1$ by
+  Corollary~\ref{cor:eigenflag_gap}, hence $\eta(-1)^j=1$
+  as well. Apply Lemmas~\ref{lem:eigenflag_grades}
+  and~\ref{lem:eigenflag_split}.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_opposite}
+  \lean{BMSZ.Orbit.Eigenflag.opposite, BMSZ.Orbit.Eigenflag.fixed_choice}
+  \leanok
+  \uses{thm:eigenflag_count}
+  Say $Q$ is the opposite choice to $P$ if both are flags
+  over the same matrix and they exhaust its fibre.
+  Write $F_L(x)$ for the set of flags $P$ such that
+  $LQ=P$ for an opposite choice $Q$.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_iff, BMSZ.Orbit.Eigenflag.fixed_choice_iff}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_count, BMSZ.Orbit.Eigenflag.split_sign_iff, BMSZ.Orbit.Eigenflag.marked_count}
+  \leanok
+  \uses{def:eigenflag_opposite,thm:eigenflag_cartan}
+  On an ordinary fibre $|F_L(x)|=1$. On an exceptional
+  fibre it equals two for the pair $(1,1)$ and zero for
+  either of the other pairs. These are the unmarked
+  bottom signs of (9.8).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The opposite choice is the same flag on a singleton and
+  the other flag on a pair. Since $L^2$ acts trivially on
+  planes, $LQ=P$ is equivalent to $Q=LP$. In the second
+  case we therefore need $LP\ne P$. Theorem~\ref{thm:eigenflag_cartan}
+  gives the test independently of $P$. The two dimensions
+  are read from the marked diagram by forgetting its markings.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_term}
+  \lean{BMSZ.Orbit.Eigenflag.multiplicity_eq, BMSZ.Orbit.Eigenflag.exceptional_term, BMSZ.Orbit.Eigenflag.term_count}
+  \lean{BMSZ.Orbit.Eigenflag.signed_term_count, BMSZ.Orbit.Eigenflag.signed_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_fixed,thm:signed_induction,thm:induction_cycle}
+  Suppose $E$ is permitted and $x\in\mathfrak p$ is nilpotent
+  with the signed diagram of an allowed term $D$ of $E$.
+  For every integral cycle $m$ over the source shape with
+  prescribed signature,
+  \[
+      (\operatorname{Ind}_{\kappa}m)(D)=m(E)\,|F_L(x)|
+  \]
+  for the combinatorial induction of (9.36)--(9.38).
+\end{corollary}
+\begin{proof}
+  \leanok
+  The columns read from the primitive pieces coincide with
+  those of the allowed term, even with trailing zero rows.
+  For positive odd excess the length-one pair is $(1,1)$.
+  For negative odd excess the length-two pair is $(1,1)$,
+  independently of the corrected truncation in (9.37).
+  Theorem~\ref{thm:eigenflag_fixed} gives precisely the
+  coefficient of Theorem~\ref{thm:induction_cycle}.
+  This calculation concerns the central flags. It leaves the
+  opposite eigenspace limit and the local length of each
+  surviving branch to be proved in the family.
+\end{proof}
+
+\subsection{Rigidity of a flag at a fixed matrix}
+\begin{lemma}
+  \label{lem:eigenflag_minor}
+  \lean{BMSZ.Orbit.Eigenflag.minor_equations, BMSZ.Orbit.Eigenflag.det_one_velocity, BMSZ.Orbit.Eigenflag.coordinate_test, BMSZ.Orbit.Eigenflag.kernel_image}
+  \leanok
+  Take a linear map $M$ of rank $r$ and put $e^2=0$.
+  If all minors of order $r+1$ of $M+eN$ vanish, then
+  $N(\ker M)\subseteq\operatorname{im}M$. We use minors
+  evaluated on arbitrary input vectors and output covectors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $Mv=0$ and $Nv$ lies outside the image, append to
+  $Nv$ a basis $Mu_1,\ldots,Mu_r$ of the image.
+  Take coordinate functionals on this independent family
+  and extend them linearly. Use inputs $v,u_1,\ldots,u_r$.
+  The first column is $e$ times the first unit vector.
+  After extracting $e$ from this column the matrix has
+  constant term the identity. Its original determinant
+  is therefore $e$. This includes $r=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_frame}
+  \lean{BMSZ.Orbit.Eigenflag.adjoint_left, BMSZ.Orbit.Eigenflag.skew_frame}
+  \leanok
+  If $f:P\to V$ satisfies $B(fu,v)+B(u,fv)=0$ on $P$,
+  then $f$ extends to an element of $\mathfrak g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a projection $p$ onto $P$, put $H=fp$ and take
+  $D=H-H^*(1-p)$ for the bilinear adjoint.
+  The correction vanishes on $P$, and
+  $B(Du,v)+B(u,Dv)=B(fpu,pv)+B(pu,fpv)=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.middle_map, BMSZ.Orbit.Eigenflag.middle_rank, BMSZ.Orbit.Eigenflag.in_middle, BMSZ.Orbit.Eigenflag.middle_velocity_of_minors}
+  \lean{BMSZ.Orbit.Eigenflag.middle_velocity, BMSZ.Orbit.Eigenflag.FlagVelocity, BMSZ.Orbit.Eigenflag.velocity_lift, BMSZ.Orbit.Eigenflag.velocity_upper}
+  \leanok
+  \uses{lem:eigenflag_minor,lem:eigenflag_frame,thm:eigenflag_middle}
+  Fix the matrix and parameter at $(x,0)$. Lift the velocities
+  of $P$ and $P^\perp$ to endomorphisms $A$ and $F$, respectively.
+  Suppose isotropy, annihilation of the flag, orthogonality
+  and the upper minors of the middle hold to first order.
+  Write $D\in\mathfrak g$ for a skew extension of $A|_P$.
+  If $u\in P$, one can write
+  \[
+    u=x^jz,\qquad Du=x^jw,\qquad z,\ w-Dz\in P^\perp .
+  \]
+  In particular $DP\subseteq D_{j+1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In these frames the middle power is the map from
+  $P^\perp$ to $V/P$ given by
+  \[
+    (1-eA)x^j(1+eF)=x^j+e(x^jF-Ax^j).
+  \]
+  Its constant rank is the source rank by
+  Theorem~\ref{thm:eigenflag_middle}. Choose $z$ there
+  with $x^jz=u$. Lemma~\ref{lem:eigenflag_minor} gives
+  $x^jFz-Au\in x^j(P^\perp)+P$.
+  Differentiating orthogonality gives $Fz-Dz\in P^\perp$.
+  Since $P\subseteq x^j(P^\perp)$ we get
+  $Du-x^jDz\in x^j(P^\perp)$. This gives $w$.
+  Finally $xDu=0$ by the derivative of annihilation.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_rigid}
+  \lean{BMSZ.Orbit.Eigenflag.velocity_pairing, BMSZ.Orbit.Eigenflag.velocity_null, BMSZ.Orbit.Eigenflag.gap_rigidity, BMSZ.Orbit.Eigenflag.flag_rigidity, BMSZ.Orbit.Eigenflag.infinitesimal_flag}
+  \leanok
+  \uses{lem:eigenflag_velocity,lem:eigenflag_level_form,thm:eigenflag_count}
+  Every infinitesimal flag in the central fibre at fixed
+  top matrix has zero velocity in $\operatorname{Hom}(P,V/P)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In an ordinary row $P=D_{j+1}$, so the previous inclusion
+  suffices. In either exceptional row take $u=x^jz$ generating
+  the chosen null line modulo $D_{j+2}$, and $w$ as in
+  Lemma~\ref{lem:eigenflag_velocity}. For every $v\in P$,
+  \[
+    B(Dv,z)+B(v,w)=0 .
+  \]
+  With $v=u$ the two terms are equal by symmetry of the
+  level pairing. Thus $Du$ is orthogonal to the chosen
+  line for that pairing and belongs to $P$. Now repeat
+  the identity using $v=u$ and the lifts attached to any
+  other vector of $P$. The first term vanishes since
+  $Du\in P$, so the derivative of that vector belongs
+  to the same plane. Hence $DP\subseteq P$ throughout.
+  This proves the assertion on the vertical tangent in G6.
+\end{proof}
+
+\subsection{The ambient orbit directions}
+\begin{lemma}
+  \label{lem:eigenflag_dual_rank}
+  \lean{BMSZ.Orbit.Eigenflag.det_through_smaller, BMSZ.Orbit.Eigenflag.velocity_factor, BMSZ.Orbit.Eigenflag.coordinate_sum, BMSZ.Orbit.Eigenflag.composite_minor, BMSZ.Orbit.Eigenflag.minor_equations_iff}
+  \leanok
+  \uses{lem:eigenflag_minor}
+  For $M$ of rank $r$, the minors of order $r+1$ of $M+eN$
+  vanish over the dual numbers if and only if
+  $N(\ker M)\subseteq \operatorname{im} M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the converse write $M=RU$, where $R$ includes the image
+  and $U$ maps onto it. Choose a section $q$ of $U$.
+  Then $N(1-qU)$ takes values in the image, so it has the
+  form $RH$. Put $S=Nq$. We have
+  \[
+       M+eN=(R+eS)(U+eH).
+  \]
+  Every minor in question factors through a free module of
+  rank $r$. Pad the two rectangular matrices by one zero
+  column and one zero row and multiply determinants.
+  The other direction is Lemma~\ref{lem:eigenflag_minor}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_lifted}
+  \lean{BMSZ.Orbit.Eigenflag.power_variation, BMSZ.Orbit.Eigenflag.first_order, BMSZ.Orbit.Eigenflag.first_order_pow, BMSZ.Orbit.Eigenflag.rank_velocity, BMSZ.Orbit.Eigenflag.rank_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.lift_head, BMSZ.Orbit.Eigenflag.lifted_span, BMSZ.Orbit.Eigenflag.lifted_mem, BMSZ.Orbit.Eigenflag.lifted_stable, BMSZ.Orbit.Eigenflag.lifted_dimension, BMSZ.Orbit.Eigenflag.lifted_surjective, BMSZ.Orbit.Eigenflag.gl_velocity}
+  \leanok
+  \uses{lem:eigenflag_dual_rank,lem:jordan_match}
+  Let $x$ be nilpotent. If the upper minors of $(x+eA)^d$
+  vanish at the ranks of $x^d$ for every $d$, then
+  $A=[D,x]$ for an endomorphism $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Represent $x+eA$ by $U(v,w)=(xv,Av+xw)$.
+  Iteration computes the two coefficients of each power.
+  Lemma~\ref{lem:eigenflag_dual_rank} says exactly that each
+  $v\in\ker x^d$ has a lift $(v,w)\in\ker U^d$.
+  Choose these lifts linearly on the space of Jordan heads
+  of each length $d$. Span their first $d$ translates by
+  $U$, including the heads themselves. This subspace of
+  $V\oplus V$ is invariant. Its projection to the first
+  coordinate is onto by generation, and its dimension is
+  at most the sum of the string lengths with multiplicities.
+  This sum is $\dim V$ by Lemma~\ref{lem:jordan_match}.
+  Thus the subspace is the graph of $D:V\to V$ and invariance
+  gives $Dxv=Av+xDv$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_orbit_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.commutator_power, BMSZ.Orbit.Eigenflag.commutator_velocity, BMSZ.Orbit.Eigenflag.skew_velocity, BMSZ.Orbit.Eigenflag.orbit_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.velocity_components, BMSZ.Orbit.Eigenflag.cartan_velocity_iff, BMSZ.Orbit.Eigenflag.anti_velocity_iff}
+  \leanok
+  \uses{lem:eigenflag_lifted,thm:cartan}
+  At a skew nilpotent matrix $x$, the skew solutions of
+  the linearized power rank equations form $[\mathfrak g,x]$.
+  For $x\in\mathfrak p$ their intersections with
+  $\mathfrak p$ and $\mathfrak k$ are respectively
+  $[\mathfrak k,x]$ and $[\mathfrak p,x]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Obtain $D$ from Lemma~\ref{lem:eigenflag_lifted}.
+  Taking bilinear adjoints gives $[D^*,x]=-A$, so
+  $(D-D^*)/2$ is a skew solution. Conversely, the variation
+  of $x^d$ under $[D,x]$ is $[D,x^d]$. It maps the kernel
+  of $x^d$ into its image. Apply
+  Lemma~\ref{lem:eigenflag_dual_rank}.
+  For $x\in\mathfrak p$ split the skew solution by
+  Theorem~\ref{thm:cartan}. Bracketing with $x$ reverses
+  the two summands and their intersection is zero.
+\end{proof}

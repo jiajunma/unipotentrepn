@@ -2732,6 +2732,124 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   result with the zero differential of the constant pairing.
   Apply this to the preservation equation on the defining group.
 \end{proof}
+\begin{theorem}[Simple topological families on the four line centralizers]
+  \label{thm:am_top_chart}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.top_coordinate_action, BMSZ.Counting.Symmetric.Marked.Cartan.top_coordinate_line, BMSZ.Counting.Symmetric.Marked.Cartan.top_coordinate_read, BMSZ.Counting.Symmetric.Marked.Cartan.top_coordinate_ext, BMSZ.Counting.Symmetric.Marked.Cartan.plain_automatic, BMSZ.Counting.Symmetric.Marked.Cartan.cover_automatic, BMSZ.Counting.Symmetric.Marked.Cartan.linear_matrix_regular}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_automatic, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_matrix_regular, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_automatic, BMSZ.Counting.Symmetric.Marked.Cartan.linearTopFamilies, BMSZ.Counting.Symmetric.Marked.Cartan.linearTopForget, BMSZ.Counting.Symmetric.Marked.Cartan.linearTopEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.linearTopEquiv_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linearTopEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.unitaryTopFamilies, BMSZ.Counting.Symmetric.Marked.Cartan.unitaryTopForget, BMSZ.Counting.Symmetric.Marked.Cartan.unitaryTopEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.unitaryTopEquiv_action, BMSZ.Counting.Symmetric.Marked.Cartan.unitaryTopEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.plainTopFamilies}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.plainTopForget, BMSZ.Counting.Symmetric.Marked.Cartan.plainTopEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.plainTopEquiv_action, BMSZ.Counting.Symmetric.Marked.Cartan.plainTopEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.coverTopFamilies, BMSZ.Counting.Symmetric.Marked.Cartan.coverTopForget, BMSZ.Counting.Symmetric.Marked.Cartan.coverTopEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.coverTopEquiv_action, BMSZ.Counting.Symmetric.Marked.Cartan.coverTopEquiv_symm}
+  \leanok
+  Take the real or quaternionic linear frame, the unitary frame,
+  or either sheet of the unitary construction with its specified
+  central test. Give each line centralizer its matrix topology and
+  fix an ordering and a base weight. Assume the simple objects
+  are finite dimensional with continuous orbits and that all
+  continuous lines belong to the category. The families of simple
+  topological classes satisfying the three tests of Definition 4.2
+  correspond bijectively to the ordinary or genuine families of
+  the chart. On every representative the action on the translate
+  $\nu$ is scalar multiplication by the character at the reordered
+  weight. The inverse takes the class of its continuous line.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shifted differential in each model is the ordinary or
+  lifted weight differential. The resulting regular character
+  is continuous in inverse coordinates. Apply the equivalence
+  for simple topological classes to every translate, then use
+  the corresponding algebraic chart. Reading the action on a
+  representative gives the scalar formula. The continuous line
+  recovers that class by injectivity of the character.
+\end{proof}
+
+\begin{proposition}[Coordinate exponentials in the general linear group]
+  \label{prop:am_axis_unit}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.operator_unit_mul, BMSZ.Counting.Symmetric.Marked.Cartan.operator_unit_back, BMSZ.Counting.Symmetric.Marked.Cartan.operator_unit_forth, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_diagonal_zero, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_diagonal_add, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_affine_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_affine_smooth}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_smooth_into_units, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_scalar_entry, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_diagonal_basis, BMSZ.Counting.Symmetric.Marked.Cartan.operatorUnits, BMSZ.Counting.Symmetric.Marked.Cartan.operatorUnits_apply, BMSZ.Counting.Symmetric.Marked.Cartan.operatorUnits_symm_apply, BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit_zero, BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit_add, BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit_apply, BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit_val, BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit_smooth, BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.axisUnit_entry}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SmoothOperatorChart, BMSZ.Counting.Symmetric.Marked.Cartan.matrixCoordinate, BMSZ.Counting.Symmetric.Marked.Cartan.matrixAxis, BMSZ.Counting.Symmetric.Marked.Cartan.matrixAxis_zero, BMSZ.Counting.Symmetric.Marked.Cartan.matrixAxis_add, BMSZ.Counting.Symmetric.Marked.Cartan.matrixAxis_smooth, BMSZ.Counting.Symmetric.Marked.Cartan.matrixAxis_value}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrixAxis_derivative}
+  \leanok
+  For a basis of a finite dimensional complex normed space let
+  $P_i$ be the projection onto the $i$-th basis line along the
+  others. The coordinate subgroup in the units of the continuous
+  endomorphism algebra has underlying operator
+  $A_i(z)=1+(\exp z-1)P_i$. It takes sums to products, is real
+  smooth, and has complex derivative $P_i$ at zero. Through a
+  group identification with smooth inverse the resulting path
+  in the smooth group is smooth. In the indicated operator
+  coordinates the derivative of $L(A_i(z)v)$ is $L(P_i v)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pass from linear automorphisms to continuous units using finite
+  dimensionality on the map and its inverse. Evaluate on the basis
+  to obtain the displayed expression and multiply diagonal entries
+  to check the group law. Differentiate the affine expression in
+  the exponential and compose with evaluation and $L$. Smoothness
+  into the units follows from the open chart and then passes through
+  the smooth inverse.
+\end{proof}
+
+\begin{proposition}[Transport in the simple topological quotient]
+  \label{prop:am_top_pull}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.simple_space_isomorphic, BMSZ.Counting.Symmetric.Marked.Cartan.transport_detects_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.top_representative, BMSZ.Counting.Symmetric.Marked.Cartan.top_character_injective, BMSZ.Counting.Symmetric.Marked.Cartan.top_read_line, BMSZ.Counting.Symmetric.Marked.Cartan.top_continuous_comp, BMSZ.Counting.Symmetric.Marked.Cartan.top_pull_cancel}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.top_pull_compose, BMSZ.Counting.Symmetric.Marked.Cartan.transport_of_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.topTransport, BMSZ.Counting.Symmetric.Marked.Cartan.topCharacter, BMSZ.Counting.Symmetric.Marked.Cartan.topCharacter_continuous, BMSZ.Counting.Symmetric.Marked.Cartan.topCharacter_injective, BMSZ.Counting.Symmetric.Marked.Cartan.top_intertwiner_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.topTransport_iff, BMSZ.Counting.Symmetric.Marked.Cartan.topTransport_representatives, BMSZ.Counting.Symmetric.Marked.Cartan.topPullClass, BMSZ.Counting.Symmetric.Marked.Cartan.topPull_character, BMSZ.Counting.Symmetric.Marked.Cartan.topPull_cancel, BMSZ.Counting.Symmetric.Marked.Cartan.topPullEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.topPullEquiv_character}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.topPullEquiv_iff, BMSZ.Counting.Symmetric.Marked.Cartan.topPullEquiv_refl, BMSZ.Counting.Symmetric.Marked.Cartan.topPullEquiv_trans}
+  \leanok
+  Let $e\colon G\to H$ be a group isomorphism of commutative
+  groups. On both sides assume the finite dimensionality, orbit
+  continuity and inclusion of continuous lines of
+  Theorem~\ref{thm:am_top_chart}. A continuous linear equivalence
+  intertwines a pair of representatives along $e$ exactly when
+  their characters satisfy $\chi_G=\chi_H\circ e$. This existence
+  test is independent of representatives. A bicontinuous $e$
+  gives an equivalence of simple classes by pullback, respecting
+  identity maps and reversing composition.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a simple object the scalar character determines the action
+  and its class. An intertwining equivalence compares these
+  scalars on a nonzero vector. Conversely an isomorphism between
+  the two lines intertwines when the scalars agree. For continuous
+  $e$ the composite character defines a continuous line. Apply
+  the construction also to $e^{-1}$ and use injectivity of the
+  class character to verify both inverses and the composition laws.
+\end{proof}
+
+\begin{theorem}[The complex Lie map of the real homomorphism]
+  \label{thm:am_setting_lie}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.form_coordinates_bijective, BMSZ.Counting.Symmetric.Marked.Cartan.form_coordinates_smul, BMSZ.Counting.Symmetric.Marked.Cartan.form_coordinates_lie, BMSZ.Counting.Symmetric.Marked.Cartan.setting_scalar_compatibility, BMSZ.Counting.Symmetric.Marked.Cartan.setting_bracket_compatibility, BMSZ.Counting.Symmetric.Marked.Cartan.setting_mixed_zero, BMSZ.Counting.Symmetric.Marked.Cartan.setting_kernel_bracket}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.setting_injective_necessary, BMSZ.Counting.Symmetric.Marked.Cartan.form_coordinates_add, BMSZ.Counting.Symmetric.Marked.Cartan.setting_mixed_surjective, BMSZ.Counting.Symmetric.Marked.Cartan.sourcePair, BMSZ.Counting.Symmetric.Marked.Cartan.sourcePair_apply, BMSZ.Counting.Symmetric.Marked.Cartan.extendOnPair, BMSZ.Counting.Symmetric.Marked.Cartan.extendOnPair_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.extendOnPair_add, BMSZ.Counting.Symmetric.Marked.Cartan.extendOnPair_smul, BMSZ.Counting.Symmetric.Marked.Cartan.extendOnPair_lie, BMSZ.Counting.Symmetric.Marked.Cartan.extendRealLieMap, BMSZ.Counting.Symmetric.Marked.Cartan.extendRealLieMap_apply, BMSZ.Counting.Symmetric.Marked.Cartan.extendRealLieMap_unique, BMSZ.Counting.Symmetric.Marked.Cartan.realSettingMap}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap_apply, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap_unique, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap_mixed, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap_surjective, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap_ker, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap_central}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.settingLieMap_bijective, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.settingLieEquiv_iff}
+  \leanok
+  In the real setting of Section 4 write $j$ for the source
+  real form inclusion, $d\iota$ for the differential of the
+  given group map and $b$ for the target identification.
+  The unique complex Lie map extending $b\,d\iota$ is onto.
+  Its kernel consists of the $jX+i\,jY$ with both $X$ and $Y$
+  in $\ker d\iota$, and is central. A compatible complex Lie
+  isomorphism exists exactly when $d\iota$ is injective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Real form coordinates express each source element uniquely
+  as $jX+i\,jY$. Send it to $b(d\iota X)+i\,b(d\iota Y)$.
+  Additivity, scalar compatibility and the four terms of the
+  bracket give the unique complex Lie map. The real form
+  hypothesis on the image gives surjectivity and separates
+  the real and imaginary parts in the kernel. Centrality of
+  the real kernel is a hypothesis of the setting and annihilates
+  each term of the complex bracket. Injectivity now follows from
+  the kernel description, and conversely any compatible
+  isomorphism is injective on the real form.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

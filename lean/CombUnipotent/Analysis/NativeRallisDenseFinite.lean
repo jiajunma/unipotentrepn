@@ -44,7 +44,7 @@ theorem monoid_of_injection : ∃ π : U.G →* X →L[ℂ] X, ⇑π = t := by
 
 variable {Z : Type} [AddCommGroup Z] [Module ℂ Z] [TopologicalSpace Z]
   {ρ : U.G → Z →L[ℂ] Z} {M : Pairing Y Z}
-  (c : CompactSource U.dk U.native.K.subtype r ρ M)
+  (c : BMSZ.Analysis.StarExact.CompactSource U.dk U.native.K.subtype r ρ M)
   (ha : Accepts U.dk (fun k ↦ (U.native.K.subtype k)⁻¹) t {κ | Continuous κ})
   (hd : DenseRange d)
 

@@ -2,7 +2,7 @@ import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryWitness
 import CombUnipotent.Theory.GoodIntegralOscillatorCWRegistered
 import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryList
 
-/-! # The same ambient Howe pairs recover all upper and lower oscillator tests -/
+/-! # The ambient comparison recovers the upper and lower oscillator tests -/
 
 noncomputable section
 
@@ -27,23 +27,18 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 def doubledGroup (i : Index (forms b).stages) : ClassicalGroup :=
   large ((forms b).stages.obj i.p)
 
-variable {E : LocalData} [LocalAssumptions E]
-  (p : ∀ i, pairs (doubledGroup b i) ⊆ E.howePairs)
-
-include p
-
 theorem upper_ordinary (i : Index (forms b).stages)
     (k : Source (program (forms b).stages i.p i.hd)) :
     ((Actual.initial b i).problem k).Ordinary := by
   let z := (Actual.initial b i).read k
   let e := phases z.standard
-  exact Problem.ordinary_iff.mpr ⟨ambient z.d e,actual_howe z.d e (p i)⟩
+  exact Problem.ordinary_iff.mpr ⟨ambient z.d e,actual_howe z.d e⟩
 
-theorem raw_upper : Tests b := fun i ↦ upper_of_ordinary b i (upper_ordinary b p i)
+theorem raw_upper : Tests b := fun i ↦ upper_of_ordinary b i (upper_ordinary b i)
 
 theorem raw_tests : ∀ P ∈ testList b, P.Model := by
   apply (test_list_iff b).mpr
-  exact ⟨raw_upper b p,fun u i ↦ lower_tests (Actual.standard b u i).problem (p i)⟩
+  exact ⟨raw_upper b,fun u i ↦ lower_tests (Actual.standard b u i).problem⟩
 
 end OscillatorChoice.Rallis.CW.Images
 

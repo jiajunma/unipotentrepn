@@ -9,26 +9,56 @@
   Fix $R$. Start with the actual modules of Definition~\ref{def:gi_cw}
   and close under closed invariant subspaces and Hausdorff quotients,
   keeping the given topologies. For every normalized diagram with
-  ambient group $R$ register the scalar-source pair of
+  ambient group $R$ form the scalar-source pair of
   Definition~\ref{def:gi_ordinary_restricted}.
   The signatures match for every such diagram. In the orthogonal
   case the two summands have the same parity, so the ambient
   dimension is even. The given cover fixes the metaplectic choice.
 \end{definition}
 
+\begin{theorem}[The restricted Howe assertions on a phased ambient diagram]
+  \label{thm:hw_ambient_fields}
+  \uses{def:gi_cw_subquotients,lem:hw_scalar_matrix,thm:hw_real_duality,prop:gi_ordinary_closed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.filtered_of_matrix, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.closed_of_filtered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.howe_of_matrix}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.ambient_fields, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.ambient_multiplicity}
+  \leanok
+  Let $d$ be any diagram of Definition~\ref{def:gi_cw_subquotients}
+  with its phases and ambient group $R$. The restricted pair is
+  closed under full lifts and satisfies bilinear Howe duality.
+  Each compact type in the scalar lift has finite multiplicity.
+  The assertion includes diagrams outside the two families of
+  auxiliary tests.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equip $d$ with its normalized phases. For $g$ in the ambient
+  group and $k$ in the covered source, the matrix action at
+  $(g,\operatorname{pr}(k))$ agrees with the ambient action at
+  $(g,k)$ on the original oscillator space. Thus the identity
+  is a continuous linear comparison in both directions.
+  Transport the good filtration along this comparison and take
+  its image on any open quotient. This gives closure, and the
+  same filtration gives the compact multiplicity bound. Pull
+  a joint map back along the comparison. Surjectivity of the
+  projection accounts for all source operators, including the
+  action of its kernel. Apply matrix Howe duality to these maps
+  and transport uniqueness and multiplicity back. The source
+  is the trivial line throughout. This uses the operator comparison
+  directly and imposes no further rank hypothesis.
+\end{proof}
+
 \begin{lemma}[Compact admissibility on all subquotients]
   \label{lem:gi_cw_subquotients}
-  \uses{def:gi_cw_subquotients,prop:gi_ordinary_closed,cor:gi_cw_howe}
+  \uses{def:gi_cw_subquotients,prop:gi_ordinary_closed,cor:gi_cw_howe,thm:hw_ambient_fields}
   \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.rank_of_closure, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.frechet, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.inverse, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.compact, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.accepts, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.dual, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.weak}
   \leanok
-  Suppose the registered scalar-source pairs satisfy closure
-  under full theta lifts. All generated objects are Fr\'echet,
+  All generated objects are Fr\'echet,
   and convolution by a continuous compact-finite kernel on
   the maximal compact subgroup has finite rank on each object.
 \end{lemma}
 \begin{proof}
   \leanok
-  On the oscillator quotients apply Proposition~\ref{prop:gi_ordinary_closed}
+  On the oscillator quotients use Theorem~\ref{thm:hw_ambient_fields}
   and the Baire argument for compact multiplicities. For scalar
   induction use evaluation at the identity. The earlier finite
   rank arguments give the result on the original family.
