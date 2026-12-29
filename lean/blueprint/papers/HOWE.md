@@ -1971,3 +1971,51 @@ graded lattice are required from
 The action of the full compact group and finiteness over
 the algebra of RS20 are tracked in
 [#524](https://github.com/jiajunma/unipotentrepn/issues/524).
+
+### HW76. The scaled Lie algebra on the lattice
+
+For [#524](https://github.com/jiajunma/unipotentrepn/issues/524)
+use the two scalars $t,s$ acting on the actual coefficient module
+$Y$ over $R=\mathbf C[t,s]$. The [operator algebra](../../CombUnipotent/LeviExtension/LiftLieRing.lean)
+inside $\operatorname{End}_R(Y)$ contains multiplication by every
+polynomial. A coefficient submodule stable under $D(x)$ is stable
+under this algebra, by induction on algebra expressions. Thus
+[the span over the operator algebra](../../CombUnipotent/LeviExtension/LiftLieSpan.lean)
+of $A\cup T$ agrees with the minimal enlargement of HW74. For an
+initial finite set $S$, the two enlargements amount to one with
+$S\cup T$. This proves finite generation. When the operator
+parameters are finite dimensional and $[D(x),D(y)]=tD(z)$ for
+some $z$ depending on $x,y$, centrality and
+[RS20](../../CombUnipotent/AC/ReesLieNoetherian.lean) give the
+ascending chain condition on this same module.
+
+### HW77. Finite homogeneous compact translates
+
+Let the compact group act $R$-linearly and preserve each degree.
+For each chosen lift, [extract finitely many actual translates](../../CombUnipotent/LeviExtension/LiftOrbits.lean)
+spanning its orbit and keep the lift as well. This uses only
+finite dimensionality of the orbit spans. The enlarged finite set
+is homogeneous and its complex span is stable. Given an invariant
+initial lattice and covariance of the operators,
+[pullback by a group element](../../CombUnipotent/LeviExtension/LiftCompact.lean)
+preserves the defining conditions of the minimal enlargement.
+Hence the group preserves it, as does every projection taking a
+vector to the complex span of its orbit. The argument uses the
+full action, including components and central sheets.
+
+### HW78. Both punctured maps on the finite family
+
+In [finite_family_of_lifts](../../CombUnipotent/LeviExtension/LatticeFamily.lean)
+first take the lifts of HW75 and then the finite sets of HW77.
+The evaluation image can only increase. Apply the two unit point
+criteria again on every block, and HW76 with the complex Lie
+algebra of the given finite dimensional classical space. This
+proves both punctured bijections on one graded stable enlargement
+finite over the scaled Lie operators. It assumes the compatible
+action, bracket, evaluation, generation of the initial local
+lattice and semisimple point conditions. Construction on the
+normalized induction is in [#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+The comparison of the two classes in
+[#336](https://github.com/jiajunma/unipotentrepn/issues/336)
+also needs the geometric support and the identification of the
+symbol.
