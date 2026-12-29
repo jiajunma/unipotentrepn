@@ -2066,6 +2066,50 @@
   still requires a separate vanishing argument.
 \end{proof}
 
+\begin{lemma}[Pulling back a composition series]
+  \label{lem:av_subrow}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.pull_onto, BMSZ.Counting.Continuation.AV.Composition.subrow_pivot, BMSZ.Counting.Continuation.AV.Composition.subrow_layer, BMSZ.Counting.Continuation.AV.Composition.pull_factor, BMSZ.Counting.Continuation.AV.Composition.pull_series, BMSZ.Counting.Continuation.AV.Composition.factors_of_injection, BMSZ.Counting.Continuation.AV.Standards.subrow_of_injection}
+  \leanok
+  Under an injective intertwiner the factors of the source occur
+  with their multiplicities among those of the target. For Verma
+  modules with distinct parameters the head of the target can be
+  taken among the remaining factors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull each submodule of a composition series back to the source.
+  Each step is either stationary or maps onto the original simple
+  quotient. Drop the stationary steps and compare composition
+  series. If the target head also occurred in the source, the
+  highest weight inequalities in both directions would give
+  equality of the parameters.
+\end{proof}
+
+\begin{lemma}[Eliminating the other lifts]
+  \label{lem:av_column_reduction}
+  \lean{BMSZ.Counting.Continuation.AV.Translation.active_preimage, BMSZ.Counting.Continuation.AV.Translation.kill_head, BMSZ.Counting.Continuation.AV.Translation.unique_preimage, BMSZ.Counting.Continuation.AV.Translation.fibre_count, BMSZ.Counting.Continuation.AV.Standards.column_of_subrow, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_transport, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_positive_image, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_integral_step, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_root_step, BMSZ.Counting.Continuation.AV.Standards.column_of_embeddings}
+  \leanok
+  \uses{lem:av_subrow, thm:av_wall_simple_images}
+  Assume that for every positive root $\beta$ and every shifted
+  parameter $\nu$ with $\nu(\beta^\vee)$ a positive integer there
+  is an embedding $M(s_\beta\nu)\hookrightarrow M(\nu)$.
+  Then for every surviving lift $v$ the multiplicity of $L(vz)$
+  in $M(uz)$ equals that of $L(vp)$ in $M(up)$ for every row $u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a nonsurviving $w$ take a simple integral reflection fixing
+  $z$ whose root has positive image under $w$. Transport of the
+  coroot pairing gives the required positive integer for $wp$.
+  The two regular rows related by this reflection have the same
+  singular row. By Lemma~\ref{lem:av_subrow}, one contains the
+  other with the target head left over. Positivity forces that
+  head to map to zero. Every singular head occurs in some image.
+  The unique surviving lift in its fibre must therefore supply it.
+  Counting the preimages in each row proves the equality, including
+  repeated singular rows.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
