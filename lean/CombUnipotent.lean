@@ -3240,6 +3240,8 @@ import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.Annihilator.BorelWitness
 import CombUnipotent.Annihilator.DufloWitness
+import CombUnipotent.Annihilator.DufloFinite
+import CombUnipotent.Annihilator.DufloAbelian
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
