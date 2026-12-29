@@ -507,6 +507,11 @@ import CombUnipotent.CountingProof.CompatibleMetric
 import CombUnipotent.CountingProof.StandardForm
 import CombUnipotent.CountingProof.SplitStable
 import CombUnipotent.CountingProof.SplitStandard
+import CombUnipotent.CountingProof.PairedVolume
+import CombUnipotent.CountingProof.OrientedClass
+import CombUnipotent.CountingProof.SplitClass
+import CombUnipotent.CountingProof.StandardProduct
+import CombUnipotent.CountingProof.VolumeProduct
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
