@@ -43,4 +43,14 @@ theorem quaternion_columns_smul {n : ℕ} (t : ℝ) (x : Matrix (Fin n) (Fin n) 
     apply Complex.ext <;>
     simp [Matrix.smul_apply, Complex.smul_re, Complex.smul_im, smul_eq_mul]
 
+theorem quaternion_columns_add {n : ℕ} (x y : Matrix (Fin n) (Fin n) (Quaternion ℝ)) :
+    quaternionColumns (x+y) = quaternionColumns x + quaternionColumns y := by
+  apply Matrix.ext
+  intro i j
+  simp only [quaternionColumns, quaternionBlocks, Matrix.reindex_apply,
+    Matrix.submatrix_apply, Matrix.add_apply]
+  cases hi : (finSumFinEquiv : Fin n ⊕ Fin n ≃ Fin (n + n)).symm i <;>
+    cases hj : (finSumFinEquiv : Fin n ⊕ Fin n ≃ Fin (n + n)).symm j <;>
+    apply Complex.ext <;> simp [neg_add] <;> exact add_comm _ _
+
 end BMSZ.Theory.Paper.JAMS.Family
