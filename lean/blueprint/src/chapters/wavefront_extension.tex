@@ -2859,3 +2859,78 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   first gives equality of the scalars, and then equality of
   the orbit directions.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_moving_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.pencil_middle, BMSZ.Orbit.Eigenflag.incidence_pencil}
+  \lean{BMSZ.Orbit.Eigenflag.incidence.transport, BMSZ.Orbit.Eigenflag.moving_incidence}
+  \leanok
+  \uses{lem:eigenflag_pencil,thm:eigenflag_projected_family}
+  Let $P$ be admissible for $x$ and take a skew $H$ acting
+  as the identity on $P$ and taking $P^\perp$ into $P$.
+  For every $s$ the triple $(x+sH,s,P)$ belongs to the rank
+  incidence. So does $(Y(u,s),s,g(u,s)P)$ on a principal
+  neighborhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The pencil acts by $s$ on $P$. For $v\in P^\perp$,
+  $(x+sH)^iv-x^iv$ belongs to $P$ by induction. Indeed,
+  multiply the previous difference by $x+sH$ and add $sHx^iv$.
+  Both terms lie in $P$ because $x$ preserves $P^\perp$.
+  Thus all middle maps are unchanged. An isometry transports
+  the plane and its perpendicular, intertwines every power
+  after conjugation and preserves all quotient dimensions.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_flag_family}
+  \lean{BMSZ.Orbit.Eigenflag.plane_block, BMSZ.Orbit.Eigenflag.plane_coordinate, BMSZ.Orbit.Eigenflag.plane_block_one, BMSZ.Orbit.Eigenflag.plane_coordinate_one, BMSZ.Orbit.Eigenflag.plane_coordinate_spec, BMSZ.Orbit.Eigenflag.regular_vector.comp}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.const, BMSZ.Orbit.Eigenflag.regular_vector.block, BMSZ.Orbit.Eigenflag.regular_vector.plane, BMSZ.Orbit.Eigenflag.regular_vector.near_graph}
+  \lean{BMSZ.Orbit.Eigenflag.lie_retraction, BMSZ.Orbit.Eigenflag.flag_family, BMSZ.Orbit.Eigenflag.lie_retraction_exists, BMSZ.Orbit.Eigenflag.flag_family_zero, BMSZ.Orbit.Eigenflag.flag_family_regular}
+  \lean{BMSZ.Orbit.Eigenflag.flag_family_incidence, BMSZ.Orbit.Eigenflag.lie_retraction.projection, BMSZ.Orbit.Eigenflag.flag_family_variation}
+  \leanok
+  \uses{lem:eigenflag_graph_plane,lem:eigenflag_regular_inverse,lem:eigenflag_moving_incidence}
+  The moving flag gives a centered regular map to the graph
+  chart of the incidence. Its composite with the projected
+  coordinates has first variation $(u+s\,p(H),s)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the frame $d_0=g|_P$ the base block $bd_0$ equals
+  one at zero. Shrink to a principal neighborhood on which
+  it is invertible. Then $\pi d_0(bd_0)^{-1}$ is regular,
+  gives the required plane, and vanishes at zero.
+  To define a total map into the affine chart, apply a
+  linear retraction onto $\mathfrak g$ to $Y-x$. This fixes
+  the displacement on the neighborhood. Composing the given
+  projection with the retraction gives the projection used
+  in the calculation of the first variation.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.chart_equations, BMSZ.Orbit.Eigenflag.completed_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_coordinates, BMSZ.Orbit.Eigenflag.scalar_coordinate, BMSZ.Orbit.Eigenflag.orbit_coordinate}
+  \lean{BMSZ.Orbit.Eigenflag.completed_parameter}
+  \leanok
+  \uses{thm:eigenflag_chart_separation,cor:eigenflag_regular_chart,lem:eigenflag_flag_family}
+  Under the hypotheses of the separation theorem the completed
+  local ring of the reduced incidence at $(x,0,P)$ is
+  $\mathbb C[[w,s]]$, where $w=p(Y-x)$ in any linear coordinates
+  on $[\mathfrak g,x]$. The original parameter is the variable
+  $s$ itself and has order one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the parameter direction supplied by the differential
+  theorem, a linear lift of the commutator map and a retraction.
+  The preceding lemma provides a regular family with injective
+  projected first variation. The projected coordinates separate
+  the dual points of the full vanishing ideal. Applying the
+  regular chart criterion proves the isomorphism with the claimed
+  coordinate classes. Index the scalar separately from the
+  orbit coordinates. Polynomial identity shows that any
+  representative of the scalar gives this same class. Its
+  image is a monomial of degree one with coefficient one.
+\end{proof}

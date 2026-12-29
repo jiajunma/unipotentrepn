@@ -262,3 +262,12 @@ import CombUnipotent.Orbit.Eigenflag.OrbitParameters
 import CombUnipotent.Orbit.Eigenflag.MovingMatrix
 import CombUnipotent.Orbit.Eigenflag.ProductVariation
 import CombUnipotent.Orbit.Eigenflag.ProjectedFamily
+import CombUnipotent.Orbit.Eigenflag.PencilIncidence
+import CombUnipotent.Orbit.Eigenflag.MovingIncidence
+import CombUnipotent.Orbit.Eigenflag.PlaneCoordinate
+import CombUnipotent.Orbit.Eigenflag.RegularPlane
+import CombUnipotent.Orbit.Eigenflag.FlagFamily
+import CombUnipotent.Orbit.Eigenflag.FamilyIncidence
+import CombUnipotent.Orbit.Eigenflag.CompletedIncidence
+import CombUnipotent.Orbit.Eigenflag.ParameterCoordinates
+import CombUnipotent.Orbit.Eigenflag.CompletedParameter
