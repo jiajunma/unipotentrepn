@@ -1,0 +1,91 @@
+\chapter{Two geometric inclusions on the actual Lie model}
+\label{chap:mixed_bound_orbit}
+
+\begin{lemma}[Finite union of full orbits]
+  \label{lem:mixed_bound_orbit}
+  \lean{BMSZ.Theory.MixedBound.projection_empty, BMSZ.Theory.MixedBound.projection_union, BMSZ.Theory.MixedBound.projection_finite}
+  \lean{BMSZ.Theory.MixedBound.vanishing_column, BMSZ.Theory.MixedBound.nilpotent_degree, BMSZ.Theory.MixedBound.Profile, BMSZ.Theory.MixedBound.profile, BMSZ.Theory.MixedBound.profile_equal, BMSZ.Theory.MixedBound.common_orbit}
+  \lean{BMSZ.Theory.MixedBound.fullSet, BMSZ.Theory.MixedBound.complexSaturation, BMSZ.Theory.MixedBound.full_trans, BMSZ.Theory.MixedBound.finite_saturation, BMSZ.Theory.MixedBound.dense_orbit}
+  \uses{lem:mixed_bound_geometry}
+  \leanok
+  For a subset $U$ of the nilpotent cone in $\mathfrak g$,
+  its saturation under the full complex isometry group is a
+  finite union of orbits. A linear projection dominant on this
+  saturation is dominant on at least one orbit meeting $U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nilpotent endomorphism of an $n$-dimensional vector space
+  has zero $n$th power. Indeed its column heights decrease
+  weakly and cannot stay positive past the $n$th column.
+  The first $n$ power ranks therefore give a finite list of
+  invariants, complete for full isometry by the nilpotent
+  orbit classification. If every orbit had a nondominant
+  projection, the product of the corresponding nonzero
+  polynomial relations would give a relation on the union.
+\end{proof}
+
+\begin{lemma}[A projection of largest dimension]
+  \label{lem:mixed_bound_orbit_top}
+  \lean{BMSZ.Theory.MixedBound.nonempty_zeroes, BMSZ.Theory.MixedBound.variety_nonempty, BMSZ.Theory.MixedBound.zero_projection}
+  \lean{BMSZ.Theory.MixedBound.top_projection, BMSZ.Theory.MixedBound.inClosure, BMSZ.Theory.MixedBound.transfer_projection}
+  \uses{lem:mixed_bound_projected,prop:mixed_bound_matrix}
+  \leanok
+  For a proper ideal $I$ the variety $\mathcal V(I)$ is nonempty
+  and admits a dominant projection of dimension $d(\mathcal V(I))$.
+  If $\mathcal V(I)$ lies in the Zariski closure of $W$, the
+  same projection is dominant on $W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Otherwise a power of $1$ would vanish on the graded generator,
+  putting $1$ in $I$ by the degree-zero symbol calculation.
+  Dominance in dimension zero follows from nonemptiness. The set
+  of projection dimensions is then a bounded nonempty set of
+  natural numbers, hence attains its supremum. A polynomial
+  relation on the image of $W$ pulls back to a polynomial
+  vanishing on its closure.
+\end{proof}
+\begin{theorem}[One-sided geometric inputs]
+  \label{thm:mixed_bound_orbit}
+  \lean{BMSZ.Theory.MixedBound.specialSet, BMSZ.Theory.MixedBound.OrbitBounds, BMSZ.Theory.MixedBound.ContainsDual, BMSZ.Theory.MixedBound.Saturated, BMSZ.Theory.MixedBound.maximal_lower}
+  \lean{BMSZ.Theory.MixedBound.support_upper, BMSZ.Theory.MixedBound.SaturationTheorem, BMSZ.Theory.MixedBound.estimates_of_orbits}
+  \lean{BMSZ.Theory.MixedBound.CompactSaturation, BMSZ.Theory.MixedBound.saturates, BMSZ.Theory.MixedBound.from_compact}
+  \lean{BMSZ.Theory.MixedBound.lieAt, BMSZ.Theory.MixedBound.onGroup_of_orbits, BMSZ.Theory.MixedBound.goodLie, BMSZ.Theory.MixedBound.good_of_orbits}
+  \uses{lem:mixed_bound_orbit,lem:mixed_bound_orbit_top,cor:mixed_bound_matrix,thm:mixed_bound_geometry}
+  \leanok
+  Suppose the ordinary nilpotent orbit dimension formula holds,
+  so a special orbit of shape $y$ has a dominant linear projection
+  of dimension at least $D(y)/2$ and every dominant projection
+  of the full orbit has dimension at most $D(y)/2$.
+  The following two classical inclusions suffice for
+  Theorem~\ref{thm:mixed_bound_geometry}.
+  \begin{enumerate}
+    \item The variety of the designated maximal ideal contains
+    one special orbit of shape $b$.
+    \item For a compact-finite module at the prescribed central
+    character, $\mathcal V(\operatorname{Ann} X)$ lies in the
+    Zariski closure of the full complex saturation of the support
+    of a good filtration.
+  \end{enumerate}
+  The first inclusion uses a single extension of the character.
+  In type $D$ with very even shape it only requires one of the
+  two special orbits.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The first inclusion gives the lower estimate by restriction
+  of polynomial relations. On the representation side the
+  annihilator on compact-finite vectors equals the kernel of the
+  differentiated action on the complete space. Use
+  Lemma~\ref{lem:mixed_bound_orbit_top} to transfer a largest
+  dominant projection to the saturation. For nilpotent support,
+  Lemma~\ref{lem:mixed_bound_orbit} gives an orbit on which this
+  projection remains dominant. The upper half of the ordinary
+  dimension formula gives the second estimate of
+  Corollary~\ref{cor:mixed_bound_matrix}. A nonnilpotent point
+  has no Jordan columns in the sense used here and cannot occur
+  under the rank bound in the application. This argument
+  allows several support components and requires no algebraic
+  irreducibility of the smooth representation.
+\end{proof}

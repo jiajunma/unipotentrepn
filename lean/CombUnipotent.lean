@@ -4976,4 +4976,5 @@ import CombUnipotent.Theory.GoodIntegralOscillatorCWOrderList
 import CombUnipotent.Theory.GoodIntegralActualDistributionLimits
 import CombUnipotent.Theory.ClassicalBridgePrimitive
 import CombUnipotent.Theory.GoodIntegralOscillatorCWHeckeCriterion
+import CombUnipotent.Theory.MixedBoundOrbitStage
 import CombUnipotent.Theory.TypeAPaperRank

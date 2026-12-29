@@ -1,0 +1,81 @@
+\chapter{The actual annihilator variety in the defining matrices}
+\label{chap:mixed_bound_matrix}
+
+\begin{lemma}[Linear trace symbols]
+  \label{lem:mixed_bound_matrix}
+  \lean{BMSZ.Theory.MixedBound.trace_pairing, BMSZ.Theory.MixedBound.trace_dual, BMSZ.Theory.MixedBound.real_span}
+  \lean{BMSZ.Theory.MixedBound.PBW, BMSZ.Theory.MixedBound.defining, BMSZ.Theory.MixedBound.liftReal, BMSZ.Theory.MixedBound.lift_mem, BMSZ.Theory.MixedBound.defining_lift, BMSZ.Theory.MixedBound.full_lie, BMSZ.Theory.MixedBound.symbol, BMSZ.Theory.MixedBound.symbol_full}
+  \lean{BMSZ.Theory.MixedBound.lift_zero, BMSZ.Theory.MixedBound.lift_add, BMSZ.Theory.MixedBound.lift_smul, BMSZ.Theory.MixedBound.complex_lift}
+  \lean{BMSZ.Theory.MixedBound.first_piece, BMSZ.Theory.MixedBound.separate_real}
+  \lean{BMSZ.Theory.MixedBound.linearSymbol, BMSZ.Theory.MixedBound.scalar_kernel}
+  \uses{cor:mixed_bound_filtered,prop:go_enveloping}
+  \leanok
+  Let $R$ be the complex enveloping algebra in the Lie model
+  of a row, with defining representation $\rho$ and first
+  filtered piece $R_1$. The linear map
+  \[
+      R_1 \longrightarrow \mathfrak g^*,\qquad
+      w\longmapsto \bigl(x\longmapsto
+                  \operatorname{tr}(\rho(w)x)\bigr)
+  \]
+  is surjective with kernel $\mathbb C\,1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The trace form on $\mathfrak g$ is nondegenerate by the
+  Cartan inequality applied to $\theta\sigma(x)$ and $x$.
+  The image of $R_1$ contains the real Lie algebra and hence
+  its complex span. Every $w$ in the first filtered piece is
+  a scalar plus $X+iY$ for real generators $X,Y$. Scalars
+  pair trivially with $\mathfrak g$ because its elements have
+  trace zero. If the trace symbol vanishes, nondegeneracy gives
+  $\rho(X)+i\rho(Y)=0$. Conjugation and faithfulness on the real
+  Lie algebra give $X=Y=0$.
+\end{proof}
+
+\begin{proposition}[Matrix support and growth]
+  \label{prop:mixed_bound_matrix}
+  \lean{BMSZ.Theory.MixedBound.support_descends, BMSZ.Theory.MixedBound.matrixPoint, BMSZ.Theory.MixedBound.variety, BMSZ.Theory.MixedBound.support_image, BMSZ.Theory.MixedBound.variety_support}
+  \lean{BMSZ.Theory.MixedBound.denseProjection, BMSZ.Theory.MixedBound.projects, BMSZ.Theory.MixedBound.symbol_project, BMSZ.Theory.MixedBound.matrix_projection, BMSZ.Theory.MixedBound.growth_matrix}
+  \lean{BMSZ.Theory.MixedBound.projectionDimension, BMSZ.Theory.MixedBound.bounded_projection, BMSZ.Theory.MixedBound.projection_bound, BMSZ.Theory.MixedBound.growth_by_dimension, BMSZ.Theory.MixedBound.growth_at_dimension, BMSZ.Theory.MixedBound.dimension_mono, BMSZ.Theory.MixedBound.dimension_quotient}
+  \uses{lem:mixed_bound_matrix,thm:mixed_bound_normal}
+  \leanok
+  For a two-sided ideal $I$, let $\mathcal V(I)$ consist of
+  those $x\in\mathfrak g$ whose trace evaluations lie in the
+  support of $\operatorname{gr}(R/I)$. The least growth exponent
+  of $R/I$ equals the supremum of dimensions of dominant
+  linear projections of $\mathcal V(I)$ in the defining matrix
+  coordinates. Write $d(\mathcal V(I))$ for this number.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Every evaluation point of the support is linear. It kills the
+  kernel in Lemma~\ref{lem:mixed_bound_matrix}, since a scalar has
+  zero symbol in degree one. The dual map therefore writes the
+  point as evaluation at an actual matrix in $\mathfrak g$.
+  Surjectivity in the lemma allows arbitrary linear projections
+  of these matrices. Theorem~\ref{thm:mixed_bound_normal} now
+  applies in both directions.
+\end{proof}
+
+\begin{corollary}[Remaining geometric estimates]
+  \label{cor:mixed_bound_matrix}
+  \lean{BMSZ.Theory.MixedBound.MaximalDimension, BMSZ.Theory.MixedBound.SupportDimension, BMSZ.Theory.MixedBound.lower_matrix, BMSZ.Theory.MixedBound.upper_matrix, BMSZ.Theory.MixedBound.Comparison, BMSZ.Theory.MixedBound.estimates_matrix}
+  \uses{prop:mixed_bound_matrix,cor:mixed_bound_filtered,def:mixed_bound_geometry}
+  \leanok
+  In a Lie model the inputs of Definition~\ref{def:mixed_bound_geometry}
+  are equivalent to the following two inequalities. With $J$
+  the designated maximal ideal and $b$ the dual columns, one needs
+  $D(b)\leq 2d(\mathcal V(J))$. For each module in the comparison
+  one needs a point $x$ of the support of the given good
+  filtration with $2d(\mathcal V(\operatorname{Ann} X))\leq D(y)$
+  whenever $x$ has columns $y$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:mixed_bound_matrix} separately to
+  the maximal ideal and to the actual annihilator.
+  Corollary~\ref{cor:mixed_bound_filtered} supplies left
+  Noetherianity. The two geometric inequalities remain inputs
+  at this point.
+\end{proof}
