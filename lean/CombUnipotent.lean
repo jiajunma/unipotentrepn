@@ -7569,8 +7569,10 @@ import CombUnipotent.AC.TargetLift
 import CombUnipotent.AC.GradedTorsion
 import CombUnipotent.AC.BalancedKernel
 import CombUnipotent.AC.LayerIdentity
+import CombUnipotent.AC.TopSymbolIso
 import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
+import CombUnipotent.AC.GoodSignatures
 import CombUnipotent.AC.SignatureBounds
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.IntegralCycles

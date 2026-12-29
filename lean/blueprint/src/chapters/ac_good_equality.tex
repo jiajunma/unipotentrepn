@@ -1,0 +1,125 @@
+\chapter{Equality for the algebraic quotient at small excess}
+\label{chap:ac_good_equality}
+
+Throughout this chapter the target shape $x$ occurs in the complex
+Lie algebra. Its descent to the source of dimension $n$ is regular
+with $n-\sum_{i\ge2}x_i\le1$. Use the full covers and compatible
+vacuum characters on the given pair. Write $y$ for the descended
+source shape. The source module is $y$-bounded. The support here
+refers to the graded module unless an annihilator is specified.
+
+\begin{theorem}[The map at a top point]
+  \label{thm:ac_top_symbol_iso}
+  \lean{BMSZ.AC.Model.top_symbol_iso}
+  \leanok
+  \uses{thm:ac_graded_kernel}
+  For every compatible good filtration $F$, the canonical map from
+  the commutative lift of $\operatorname{gr}_F M$ to the symbol of
+  the algebraic quotient with the weighted image filtration is an
+  isomorphism after localization at any multiplicative set containing
+  a rank product at the chosen top point.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The original map is surjective. Each vector in its kernel is
+  killed by a power of that rank product. This suffices on fractions
+  with no choice of a uniform exponent.
+\end{proof}
+
+\begin{theorem}[The two geometric losses]
+  \label{thm:ac_good_classes}
+  \lean{BMSZ.AC.Bundles.small_excess_equality, BMSZ.AC.Bundles.integral_equality}
+  \lean{BMSZ.AC.Bundles.algebraic_equality}
+  \leanok
+  \uses{thm:ac_graded_kernel,thm:ac_top_class,thm:ac_power_identity}
+  Fix the map $L$ on integral stabilizer classes given on generators
+  by geometric lifting. Then every layer loss and the kernel class
+  of the weighted map vanish. For any compatible good filtrations $F$
+  of $M$ and $U$ of the full algebraic quotient $A$,
+  \[
+     [\operatorname{gr}_U A]_x=L([\operatorname{gr}_F M]_y).
+  \]
+  This holds in the integral group and hence after complexification,
+  with the target dual convention and without restricting either
+  central character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The forward support theorem supplies a power of the source rank
+  ideal killing $\operatorname{gr}_F M$. Apply the equality on image
+  quotients for every layer. The weighted map is a surjection and its
+  kernel has zero class by the top vanishing test, which also applies
+  with no labels over the target. Additivity gives the identity for
+  the weighted filtration. Transport its compact action along the
+  realization and use independence of filtration in the integral
+  group. Finally extend scalars.
+\end{proof}
+
+\begin{theorem}[What remains after two projections]
+  \label{thm:ac_two_projections}
+  \lean{BMSZ.AC.Bundles.equality_equiv, BMSZ.AC.Bundles.two_projections}
+  \leanok
+  \uses{thm:ac_good_classes,lem:ac_iso_cycle,lem:ac_exact_projection,thm:ac_quotient_chain}
+  For finite-length source and equivariant projections from a
+  realization of $A$ onto $S$ and then from $S$ onto $I$, denote
+  the two kernels by $K$ and $D$. For arbitrary compatible good
+  filtrations the five symbols are supported over the target and
+  the predicted class $z$ satisfies
+  \[
+     z=[A]=[S]+[K],\qquad z-[I]=[D]+[K].
+  \]
+  Equality of total ranks of $z$ and $[I]$ is equivalent to class
+  equality, hence to simultaneous vanishing of the two kernel classes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the identity by the equivariant realization. Apply the
+  projection formula twice. The two kernel classes are actual, so
+  the rank test in the quotient chain applies with all geometric
+  losses zero.
+\end{proof}
+
+\begin{theorem}[The full quotient for all compatible filtrations]
+  \label{thm:ac_good_model}
+  \lean{BMSZ.AC.Model.full_equality, BMSZ.AC.Model.algebraic_good_equality}
+  \leanok
+  \uses{thm:ac_good_classes}
+  For a finite-length source the unique realizing target action has
+  finite length. Its class equals the geometric lift for every choice
+  of the geometric map and both filtrations. With the target
+  dense-orbit hypothesis one also obtains the target annihilator
+  bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the finite-length realization and identify the chosen geometric
+  map on the spanning bundle classes. Apply the preceding equality.
+  Only the additional annihilator conclusion uses the converse in
+  Lemma 8.2.
+\end{proof}
+
+\begin{theorem}[Normalized pairs and Definition 10.1]
+  \label{thm:ac_good_signature}
+  \lean{BMSZ.AC.Native.Equality, BMSZ.AC.Native.equality_of_support}
+  \lean{BMSZ.AC.Native.symbol_equality, BMSZ.AC.Native.bounded_equality}
+  \lean{BMSZ.AC.Native.good_symbol_equality, BMSZ.AC.good_equality_signatures}
+  \lean{BMSZ.AC.good_bounded_signatures}
+  \leanok
+  \uses{thm:ac_two_projections,thm:ac_native_upper}
+  On any normalized pair choose the chart, vacuum equivalence and
+  geometric map before the source. The algebraic equality holds for
+  every native action on the actual quotient, with all compatible
+  filtrations. This applies to every dual pair of signatures in
+  Definition 10.1, including either sign. Only the strengthened version
+  asserting boundedness of the target annihilator requires the
+  target dense-orbit hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the native realization on pure tensors to transport the
+  equivariant identity. Retain the same map in the estimates on
+  further projections. Definition 10.1 supplies regularity and the
+  required inequality on the excess. For the second version choose
+  a compatible good filtration on the finite-length target and
+  apply the target implication of Lemma 8.2.
+\end{proof}
