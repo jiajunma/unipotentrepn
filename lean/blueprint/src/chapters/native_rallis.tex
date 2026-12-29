@@ -488,3 +488,31 @@ of coinvariants have the Hausdorff quotient topology.
   pairing on both sides. Specializing to (7.21) makes $\chi_1$
   trivial and gives Lemma~\ref{lem:native_rallis_charts}.
 \end{proof}
+
+\section{Simultaneous scalar witnesses}
+
+\begin{theorem}[Unitarity in 7.9(e) and the full range of 7.10]
+  \label{thm:native_rallis_all}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.scalar_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_signature, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lower_signature}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.scalar_witness, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_10_all}
+  \leanok
+  \uses{lem:native_rallis_range,thm:native_rallis_ten,thm:gi_rallis_unitary}
+  Fix the cover of the split large group and a size allowed by
+  (7.19)--(7.20). There is a common choice of the two exterior blocks
+  for every matrix source in Lemma 7.9, including the smaller sources
+  in (d). Each full scalar quotient is unitarizable for its Haar form.
+  The scalar line is overconvergent. An integral witness exists and the
+  paired comparison in Theorem~\ref{thm:native_rallis_ten} holds for
+  every such witness.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the upper row use its two signs with the untwisted index of
+  (7.19). Passing from $M$ to the matrix source $C$ preserves both
+  signs. For a lower row use the two even signs of sum $k-2$,
+  allowing $(0,0)$ when $k=2$. The replacement lemma preserves both
+  block maps. Apply full smooth closure and the Haar form theorem on
+  each of these diagrams. This proves positive definiteness without
+  any uniqueness assumption. Apply the canonical projection theorem
+  on that very diagram to get the last assertion.
+\end{proof}
