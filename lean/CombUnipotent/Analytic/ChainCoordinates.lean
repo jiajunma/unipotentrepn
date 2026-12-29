@@ -106,4 +106,14 @@ theorem chain_shift_at_successor {V : Type*} [AddCommGroup V] [Module ℂ V] {H 
     chainShift H m (chainInclude H m i (slot j.succ x)) = chainInclude H m i (slot j.castSucc x)
       := by rw [chain_shift_include, StringSpace.lower j x]
 
+theorem chain_shift_transport {V : Type*} [AddCommGroup V] [Module ℂ V] {H : ℕ → Submodule ℂ V} {m
+    : ℕ} {T : Module.End ℂ V} (hh : ∀ i, Head T i (H i)) (x : ChainSpace H m) :
+    T (chainSynthesis H m T x) = chainSynthesis H m T (chainShift H m x) := by
+  unfold chainSynthesis
+  rw [chain_extension_sum, chain_extension_sum, map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact chain_row_intertwines T (H i.val).subtype
+    (fun v ↦ mem_ker.mp ((hh i.val).le v.property)) (x i)
+
 end BMSZ.Counting.Analytic
